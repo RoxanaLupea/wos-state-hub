@@ -74,6 +74,7 @@ import {
   ALLIANCE_RESULT_EVENTS, addResultsHead, allianceResultsPage, championshipStars, opponentNotesPage, resultsTab, resultsTabActions, showdownScoreOf,
   svsHistorySection, sunfireHistorySection
 } from './ui/results.ts';
+import { drawFoundryResults } from './ui/foundry-result.ts';
 import { SVS_EDIT_FORM_ID, preparationOutcome, totalsOutcome, typeHoldTime, updateSvsEditor } from './ui/svs-results.ts';
 import { moveRankingRow, rankingFromForm, toggleChampionshipLane } from './ui/championship-results.ts';
 import { planFirstRow, planNoteEdit } from './ui/plan-note.ts';
@@ -743,7 +744,11 @@ function openEventMarkup(key: string, day: number, myAllianceIds: string[]): str
     stateNumber: Number(STATE_NUMBER), isSwitchedOff: resultsSwitchedOff,
     canRecord: canRecordResults(occurrence, wholeEvent?.startMinute ?? occurrence.startMinute, nearby),
     roundsFought: roundsFoughtIn(occurrence),
-    playerOf
+    playerOf,
+    // Our alliance's legions whose time has passed (Foundry): only those can get a result.
+    legionsPlayed: times ? nearby.filter(one => one.eventTypeId === occurrence.eventTypeId && one.startDay === times.day &&
+        one.allianceIds.includes(view.myAllianceId ?? '') && one.startMinute <= nowMinute())
+      .map(one => String(one.groupNumber ?? 1)).sort() : []
   };
   return eventPanel(occurrence, {
     tree, day, dayOfEvent: dayInEvent,
@@ -1632,6 +1637,7 @@ function draw(): void {
   app.classList.toggle('sheet-open', view.isPanelOpen && view.openPage === 'calendar');
   watchScrollEdges(app);
   layOutTimelineDots(app);
+  drawFoundryResults(app);
   fitRewardLabels(app);
   showOpenTab(app);
   const svsEditor = document.getElementById(SVS_EDIT_FORM_ID);
@@ -2048,6 +2054,20 @@ function handleClicks(event: MouseEvent): void {
   if (answerWhichAccount(target)) return;
   if (handlePlayerSearchClick(target)) return;
   if (handleTimesTap(target)) return;
+  // A Foundry result's Victory or Defeat, picked in place without redrawing what is typed.
+  const outcomePick = target.closest<HTMLElement>('[data-result-outcome]');
+  if (outcomePick) {
+    const banner = outcomePick.closest('.fb');
+    const outcome = outcomePick.dataset.resultOutcome as string;
+    const hidden = outcomePick.closest('.fb-outcome')?.querySelector<HTMLInputElement>('input[name="outcome"]');
+    if (hidden) hidden.value = outcome;
+    for (const one of Array.from(outcomePick.parentElement?.querySelectorAll('.pick-word') ?? [])) {
+      one.classList.toggle('on', one === outcomePick);
+    }
+    banner?.classList.toggle('won', outcome === 'win');
+    banner?.classList.toggle('lost', outcome === 'loss');
+    return;
+  }
 
   // Transfers · Invites and Records handle their own taps; leaving Invites with changes
   // not saved asks first.
@@ -4427,7 +4447,7 @@ async function start(): Promise<void> {
     };
     window.addEventListener('resize', layOutCalendarAgain);
     // The dots between a timeline's points follow its rows' heights.
-    window.addEventListener('resize', () => layOutTimelineDots(document));
+    window.addEventListener('resize', () => { layOutTimelineDots(document); drawFoundryResults(document); });
     void document.fonts?.ready.then(() => layOutTimelineDots(document));
     // On a phone the day names stay under the top bar while the weeks scroll; they take
     // the bar's tone only once they are held there.

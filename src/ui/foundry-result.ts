@@ -1,0 +1,187 @@
+// A Foundry legion's result, drawn as the game's banner (accepted by Roxanne, 28 Nov night; mockups
+// tools/render/mockups/foundry-legion-result-game.py and -pc): Victory or Defeat above blue and red
+// glass halves with VS between the alliances, the two totals, the five reward rows, then the MVPs
+// as players. Edit puts a small box on each value in the same layout (the site's editing rule);
+// Cancel and Save sit on the tab line. It is also the template for Tundra Arms League's games.
+import './foundry-result.css';
+import { escapeForPage } from './escape.ts';
+import { pictureOf } from './player-profile.ts';
+
+// The battle mail's rows: our value, the row's name, theirs. Keys are the result's details.
+export const FOUNDRY_RESULT_ROWS: [string, string, string][] = [
+  ['control_rewards_ours', 'Control Rewards', 'control_rewards_theirs'],
+  ['gathering_rewards_ours', 'Gathering Rewards', 'gathering_rewards_theirs'],
+  ['loot_rewards_ours', 'Loot Rewards', 'loot_rewards_theirs'],
+  ['ko_rewards_ours', 'KO Rewards', 'ko_rewards_theirs'],
+  ['control_duration', 'Foundry Control', 'control_duration_theirs']
+];
+// The MVPs: what for, and the details holding the player's name and amount.
+export const FOUNDRY_MVPS: [string, string, string][] = [
+  ['Control', 'control_mvp', 'control_amount'],
+  ['Gathering', 'gathering_mvp', 'gathering_amount'],
+  ['Loot', 'loot_mvp', 'loot_amount'],
+  ['KO', 'ko_mvp', 'ko_amount']
+];
+// Every detail the banner shows or edits; any other detail a result has is kept as it is.
+const SHOWN = new Set(['legion', 'our_points', 'their_points', 'opponent_name',
+  ...FOUNDRY_RESULT_ROWS.flatMap(([ours, , theirs]) => [ours, theirs]),
+  ...FOUNDRY_MVPS.flatMap(([, name, amount]) => [name, amount])]);
+
+export const FOUNDRY_RESULT_FORM_ID = 'foundry-result-form';
+
+export interface FoundryResultView {
+  legion: string;
+  ourState: number;
+  ourTag: string;
+  ourName: string;
+  outcome: string;
+  opponentState: string;
+  opponentTag: string;
+  details: Map<string, string>;
+  // Our alliance's members (name and picture), to show the MVPs as the game does.
+  members: { name: string; avatar: string | null }[];
+  editing: null | { formKey: string; note: string };
+  // The legion tabs and, at their right, Edit (or Cancel and Save while editing).
+  tabsHtml: string;
+  actionsHtml: string;
+}
+
+// The axe on the totals, as the game draws it.
+const AXE = '<svg viewBox="0 0 16 16" aria-hidden="true"><g transform="rotate(-40 8 8)"><rect x="5.5" y="5" width="5" height="9" rx="1" fill="#E9B44C"/>' +
+  '<path d="M5.5 6 Q8 -1 10.5 6 Z" fill="#F6D27A"/><rect x="5.5" y="11.5" width="5" height="1.2" fill="#B9852A"/></g></svg>';
+
+export function foundryResult(view: FoundryResultView): string {
+  const detail = (key: string) => view.details.get(key) ?? '';
+  const editing = view.editing;
+  // A value, or its small box while editing.
+  const value = (name: string, shown: string, wide = false, placeholder = '') => editing
+    ? `<input class="fb-box${wide ? ' wide' : ''}" name="${name}" value="${escapeForPage(shown)}" placeholder="${escapeForPage(placeholder)}" autocomplete="off">`
+    : escapeForPage(shown || '—');
+  const won = view.outcome === 'win';
+  const lost = view.outcome === 'loss';
+
+  const verdict = editing
+    ? `<span class="fb-outcome"><input type="hidden" name="outcome" value="${escapeForPage(view.outcome)}">` +
+      `<button type="button" class="pick-word${won ? ' on' : ''}" data-result-outcome="win">Victory!</button>` +
+      `<button type="button" class="pick-word${lost ? ' on' : ''}" data-result-outcome="loss">Defeat</button></span>`
+    : won ? '<b>Victory!</b>' : lost ? '<b>Defeat</b>' : '';
+
+  const theirs = editing
+    ? `<b class="fb-pair">${value('opponent_alliance', view.opponentTag, false, 'Tag')}${value('opponent_state', view.opponentState, false, 'State')}</b>` +
+      `<small>${value('detail_opponent_name', detail('opponent_name'), true, 'Alliance name')}</small>`
+    : `<b>${view.opponentTag ? `[${escapeForPage(view.opponentTag)}] ` : ''}${view.opponentState ? '#' + escapeForPage(view.opponentState) : ''}</b>` +
+      `<small>${escapeForPage(detail('opponent_name'))}</small>`;
+
+  const rows = FOUNDRY_RESULT_ROWS.map(([ours, label, theirsKey]) =>
+    `<div class="fb-row"><span>${value('detail_' + ours, detail(ours))}</span><em>${escapeForPage(label)}</em>` +
+    `<span>${value('detail_' + theirsKey, detail(theirsKey))}</span></div>`).join('');
+
+  const memberNamed = (name: string) => view.members.find(one => one.name === name);
+  const mvps = FOUNDRY_MVPS.map(([what, nameKey, amountKey]) => {
+    const name = detail(nameKey);
+    const member = memberNamed(name);
+    const person = editing
+      ? `<span class="name">${value('detail_' + nameKey, name, true, 'Player')}</span>`
+      : `<span class="name">${name ? `<i>[${escapeForPage(view.ourTag)}]</i>${escapeForPage(name)}` : '—'}</span>`;
+    return `<div class="fb-mvp"><span class="what">${escapeForPage(what)}</span>` +
+      `<span class="pic">${pictureOf(member?.avatar ?? null, name || what)}</span>${person}` +
+      `<span class="amount">${value('detail_' + amountKey, detail(amountKey))}</span></div>`;
+  }).join('');
+
+  // While editing: the legion, the note and any detail the banner does not show are kept.
+  const kept = editing ? `<input type="hidden" name="detail_legion" value="${escapeForPage(view.legion)}">` +
+    `<input type="hidden" name="note" value="${escapeForPage(editing.note)}">` +
+    Array.from(view.details).filter(([key]) => !SHOWN.has(key))
+      .map(([key, text]) => `<input type="hidden" name="detail_${escapeForPage(key)}" value="${escapeForPage(text)}">`).join('') +
+    `<datalist id="foundry-result-members">${view.members.map(one => `<option value="${escapeForPage(one.name)}">`).join('')}</datalist>` : '';
+
+  const banner = `<div class="fb${won ? ' won' : lost ? ' lost' : ''}${editing ? ' editing' : ''}">` +
+    `<svg class="art" aria-hidden="true"></svg><div class="verdict">${verdict}</div>` +
+    `<div class="sides"><span class="side"><b>#${view.ourState} [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small></span>` +
+    `<div class="vs">VS</div><span class="side theirs">${theirs}</span></div>` +
+    `<div class="totals"><strong class="ours">${AXE}${value('detail_our_points', detail('our_points'))}</strong>` +
+    `<strong class="theirs">${AXE}${value('detail_their_points', detail('their_points'))}</strong></div>` +
+    `<div class="rows">${rows}</div></div>` +
+    `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${mvps}</div>`;
+
+  const tabLine = `<div class="fb-tab-line">${view.tabsHtml}<span class="fb-actions">${view.actionsHtml}</span></div>`;
+  const body = `<div class="foundry-result">${tabLine}${banner}${kept}</div>`;
+  if (!editing) return body;
+  // The MVP boxes offer our members' names as they are typed.
+  return `<form id="${FOUNDRY_RESULT_FORM_ID}" class="foundry-result-form" data-form="result" data-key="${escapeForPage(editing.formKey)}">` +
+    body.replace(/name="detail_(control|gathering|loot|ko)_mvp"/g, match => match + ' list="foundry-result-members"') +
+    '<p class="form-message" data-form-message></p></form>';
+}
+
+// The banner's glass halves and its sizes depend on its width, so they are drawn once the page is
+// laid out (and again when the window changes size), from the measurements of the game's own screen.
+export function drawFoundryResults(root: ParentNode): void {
+  for (const banner of Array.from(root.querySelectorAll<HTMLElement>('.foundry-result .fb'))) drawBanner(banner);
+}
+
+function roundedPath(points: number[][], radii: number[]): string {
+  const count = points.length;
+  let path = '';
+  for (let index = 0; index < count; index++) {
+    const point = points[index], before = points[(index + count - 1) % count], after = points[(index + 1) % count];
+    const toward = (from: number[], to: number[], length: number) => {
+      const dx = to[0] - from[0], dy = to[1] - from[1], distance = Math.hypot(dx, dy) || 1;
+      const share = Math.min(length, distance / 2) / distance;
+      return [from[0] + dx * share, from[1] + dy * share];
+    };
+    const start = toward(point, before, radii[index]), end = toward(point, after, radii[index]);
+    path += (index ? 'L' : 'M') + start[0].toFixed(1) + ' ' + start[1].toFixed(1) +
+      ' Q' + point[0].toFixed(1) + ' ' + point[1].toFixed(1) + ' ' + end[0].toFixed(1) + ' ' + end[1].toFixed(1) + ' ';
+  }
+  return path + 'Z';
+}
+
+function drawBanner(banner: HTMLElement): void {
+  const width = banner.clientWidth;
+  if (!width) return;
+  banner.style.setProperty('--w', width + 'px');
+  banner.style.height = '';
+  banner.style.marginBottom = '';
+  const above = width * 0.13;                       // room above the halves for Victory
+  banner.style.paddingTop = (above + width * 0.035) + 'px';
+  // Measured from the content (the rows' bottom), never from the art drawn last time.
+  const rows = banner.querySelector<HTMLElement>('.rows');
+  const contentBottom = rows ? rows.offsetTop + rows.offsetHeight : banner.scrollHeight;
+  const height = contentBottom + width * 0.30;       // the halves run on below the rows and fade
+  banner.style.height = height + 'px';
+  banner.style.marginBottom = -(width * 0.30) + 'px';
+  const middle = width / 2, top = above, flat = width * 0.37, dip = width * 0.075;
+  const left = roundedPath([[0, top], [flat, top], [middle, top + dip], [middle, height], [0, height]], [30, 5, 0, 0, 0]);
+  const right = roundedPath([[width, top], [width - flat, top], [middle, top + dip], [middle, height], [width, height]], [30, 5, 0, 0, 0]);
+  const art = banner.querySelector('.art');
+  if (!art) return;
+  art.setAttribute('width', String(width));
+  art.setAttribute('height', String(height));
+  art.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  art.innerHTML = `<defs>
+    <linearGradient id="fb-blue" x1="1" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="rgb(124,157,214)" stop-opacity="0.44"/><stop offset="0.55" stop-color="rgb(79,120,200)" stop-opacity="0.32"/><stop offset="1" stop-color="rgb(60,95,170)" stop-opacity="0.36"/></linearGradient>
+    <linearGradient id="fb-red" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="rgb(245,120,95)" stop-opacity="0.42"/><stop offset="0.55" stop-color="rgb(190,60,46)" stop-opacity="0.30"/><stop offset="1" stop-color="rgb(160,44,36)" stop-opacity="0.34"/></linearGradient>
+    <linearGradient id="fb-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.10"/><stop offset="0.3" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="fb-shade" cx="0.5" cy="0.2" r="0.85"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.08"/></radialGradient>
+    <radialGradient id="fb-light" cx="0.5" cy="0.08" r="0.55"><stop offset="0" stop-color="#fff" stop-opacity="0.20"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="fb-streak" x1="0" y1="0" x2="1" y2="1"><stop offset="0.30" stop-color="#fff" stop-opacity="0"/><stop offset="0.40" stop-color="#fff" stop-opacity="0.07"/><stop offset="0.47" stop-color="#fff" stop-opacity="0"/><stop offset="0.62" stop-color="#fff" stop-opacity="0"/><stop offset="0.66" stop-color="#fff" stop-opacity="0.04"/><stop offset="0.70" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="fb-grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <clipPath id="fb-both"><path d="${left}"/><path d="${right}"/></clipPath>
+    <linearGradient id="fb-fade-colour" gradientUnits="userSpaceOnUse" x1="0" y1="${height - width * 0.36}" x2="0" y2="${height}"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="fb-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><rect x="0" y="0" width="${width}" height="${height}" fill="url(#fb-fade-colour)"/></mask></defs>
+    <g mask="url(#fb-fade)"><path d="${left}" fill="url(#fb-blue)"/><path d="${right}" fill="url(#fb-red)"/>
+    ${['fb-shade', '', 'fb-sheen', 'fb-light', 'fb-streak'].map(fill => fill
+      ? `<rect x="0" y="${top}" width="${width}" height="${height - top}" fill="url(#${fill})" clip-path="url(#fb-both)"/>`
+      : `<rect x="0" y="${top}" width="${width}" height="${height - top}" fill="#fff" filter="url(#fb-grain)" clip-path="url(#fb-both)"/>`).join('')}</g>`;
+  // VS is slanted: its letters, not its box, sit on the seam.
+  const vs = banner.querySelector<HTMLElement>('.vs');
+  if (vs) {
+    vs.style.transform = '';
+    const range = document.createRange();
+    range.selectNodeContents(vs);
+    const ink = range.getBoundingClientRect(), box = banner.getBoundingClientRect();
+    vs.style.transform = `translateX(${(middle - (ink.left + ink.width / 2 - box.left)).toFixed(1)}px)`;
+  }
+  const verdict = banner.querySelector<HTMLElement>('.verdict');
+  if (verdict) verdict.style.top = (top - width * 0.125) + 'px';
+}
