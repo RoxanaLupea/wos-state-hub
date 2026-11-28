@@ -85,6 +85,12 @@
 .foundry-result .fb-member .name i { font-style: normal; color: var(--text-muted); font-weight: 700; }
 .foundry-result .fb-member .points { font-size: 13px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
 .foundry-result .fb-member.zero .points { color: var(--text-faint); }
+.foundry-result .fb-member-list.editing .fb-member { grid-template-columns: 22px minmax(0,1fr) auto; }
+.foundry-result .fb-member .player-search { min-width: 0; }
 .foundry-result .fb-member .fb-box { color: var(--text); }
-.foundry-result .fb-member .fb-box:last-child { width: 7em; text-align: right; }
+.foundry-result .fb-member > .fb-box { width: 7em; text-align: right; }
+.foundry-result .fb-mvp .player-search { display: block; width: 100%; }
+.foundry-result .fb-mvp .player-search .ps-list { left: 50%; transform: translateX(-50%); min-width: 200px; text-align: left; }
 .foundry-result .fb-add-member { margin: 12px 0 0 12px; }
+/* The search's list keeps room for a whole name, however narrow its box is. */
+.foundry-result .player-search .ps-list { min-width: 220px; }

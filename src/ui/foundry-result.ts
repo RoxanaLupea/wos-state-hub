@@ -6,6 +6,7 @@
 import './foundry-result.css';
 import { escapeForPage } from './escape.ts';
 import { pictureOf } from './player-profile.ts';
+import { playerSearchField, type FoundPlayer } from './player-search.ts';
 
 // The battle mail's rows: our value, the row's name, theirs. Keys are the result's details.
 export const FOUNDRY_RESULT_ROWS: [string, string, string][] = [
@@ -24,6 +25,7 @@ export const FOUNDRY_MVPS: [string, string, string][] = [
 ];
 // Every detail the banner shows or edits; any other detail a result has is kept as it is.
 const SHOWN = new Set(['legion', 'our_points', 'their_points', 'opponent_name', 'members',
+  ...FOUNDRY_MVPS.flatMap(([, name]) => [name + '_id', name + '_avatar']),
   ...FOUNDRY_RESULT_ROWS.flatMap(([ours, , theirs]) => [ours, theirs]),
   ...FOUNDRY_MVPS.flatMap(([, name, amount]) => [name, amount])]);
 
@@ -76,15 +78,18 @@ export function foundryResult(view: FoundryResultView): string {
     `<div class="fb-row"><span>${value('detail_' + ours, detail(ours))}</span><em>${escapeForPage(label)}</em>` +
     `<span>${value('detail_' + theirsKey, detail(theirsKey))}</span></div>`).join('');
 
-  const memberNamed = (name: string) => view.members.find(one => one.name === name);
   const mvps = FOUNDRY_MVPS.map(([what, nameKey, amountKey]) => {
-    const name = detail(nameKey);
-    const member = memberNamed(name);
+    const written = detail(nameKey);
+    const shown = writtenPlayer(written, detail(nameKey + '_id'), detail(nameKey + '_avatar'));
+    // Picked with the site's player search (Roxanne, 28 Nov: "we start typing a name, we get options, select the right one").
     const person = editing
-      ? `<span class="name">${value('detail_' + nameKey, name, true, 'Player')}</span>`
-      : `<span class="name">${name ? `<i>[${escapeForPage(view.ourTag)}]</i>${escapeForPage(name)}` : '—'}</span>`;
+      ? `<span class="name">${playerSearchField({
+          key: `foundry-mvp-${view.legion}-${nameKey}`, shown, placeholder: 'Name or ID', label: `${what} MVP`, gameWriting: true,
+          fieldClass: 'fb-box wide', formNames: { text: 'detail_' + nameKey, id: 'detail_' + nameKey + '_id', avatar: 'detail_' + nameKey + '_avatar' }
+        })}</span>`
+      : `<span class="name">${shown ? gameName(shown) : '—'}</span>`;
     return `<div class="fb-mvp"><span class="what">${escapeForPage(what)}</span>` +
-      `<span class="pic">${pictureOf(member?.avatar ?? null, name || what)}</span>${person}` +
+      `<span class="pic">${pictureOf(shown?.avatar ?? null, shown?.name || what)}</span>${person}` +
       `<span class="amount">${value('detail_' + amountKey, detail(amountKey))}</span></div>`;
   }).join('');
 
@@ -92,8 +97,7 @@ export function foundryResult(view: FoundryResultView): string {
   const kept = editing ? `<input type="hidden" name="detail_legion" value="${escapeForPage(view.legion)}">` +
     `<input type="hidden" name="note" value="${escapeForPage(editing.note)}">` +
     Array.from(view.details).filter(([key]) => !SHOWN.has(key))
-      .map(([key, text]) => `<input type="hidden" name="detail_${escapeForPage(key)}" value="${escapeForPage(text)}">`).join('') +
-    `<datalist id="foundry-result-members">${view.members.map(one => `<option value="${escapeForPage(one.name)}">`).join('')}</datalist>` : '';
+      .map(([key, text]) => `<input type="hidden" name="detail_${escapeForPage(key)}" value="${escapeForPage(text)}">`).join('') : '';
 
   const banner = `<div class="fb${won ? ' won' : lost ? ' lost' : ''}${editing ? ' editing' : ''}">` +
     `<svg class="art" aria-hidden="true"></svg><div class="verdict">${verdict}</div>` +
@@ -107,17 +111,26 @@ export function foundryResult(view: FoundryResultView): string {
   const tabLine = `<div class="fb-tab-line">${view.tabsHtml}<span class="fb-actions">${view.actionsHtml}</span></div>`;
   const body = `<div class="foundry-result">${tabLine}${banner}${membersFold(view)}${kept}</div>`;
   if (!editing) return body;
-  // The MVP boxes offer our members' names as they are typed.
   return `<form id="${FOUNDRY_RESULT_FORM_ID}" class="foundry-result-form" data-form="result" data-key="${escapeForPage(editing.formKey)}">` +
-    body.replace(/name="detail_(control|gathering|loot|ko)_mvp"/g, match => match + ' list="foundry-result-members"') +
-    '<p class="form-message" data-form-message></p></form>';
+    body + '<p class="form-message" data-form-message></p></form>';
+}
+
+// A player as the game writes them ("[DVL]name"), with their in-game ID and picture when known.
+function writtenPlayer(written: string, id: string, avatar: string): FoundPlayer | null {
+  if (!written) return null;
+  const match = /^\[([^\]]+)\](.*)$/.exec(written);
+  return { id: id || written, name: match ? match[2] : written, alliance: match ? match[1] : null, avatar: avatar || null };
+}
+
+function gameName(player: FoundPlayer): string {
+  return `${player.alliance ? `<i>[${escapeForPage(player.alliance)}]</i>` : ''}${escapeForPage(player.name)}`;
 }
 
 // The legion's members and their Personal Arsenal Points (the accepted mockup's Members, folded
 // under the MVPs): ranked by points, each as the game shows them (picture, [tag] and name), a zero
-// faint. While editing, a name box (offering our members) and a points box per row; a row left empty
-// is not saved, and "Add member" adds one. Kept as the result's "members" detail.
-export interface FoundryMember { name: string; points: string }
+// faint. While editing, each row picks its player with the site's player search and has a points box;
+// a row with no player is not saved, and "Add member" adds one. Kept as the result's "members" detail.
+export interface FoundryMember { name: string; id: string; avatar: string; points: string }
 
 function pointsOf(text: string): number {
   const number = Number(text.replace(/[^0-9.]/g, ''));
@@ -127,34 +140,41 @@ function pointsOf(text: string): number {
 export function membersOf(details: Map<string, string>): FoundryMember[] {
   try {
     const list = JSON.parse(details.get('members') ?? '[]');
-    return Array.isArray(list) ? list.map(one => ({ name: String(one?.name ?? ''), points: String(one?.points ?? '') }))
-      .filter(one => one.name) : [];
+    return Array.isArray(list) ? list.map(one => ({ name: String(one?.name ?? ''), id: String(one?.id ?? ''),
+      avatar: String(one?.avatar ?? ''), points: String(one?.points ?? '') })).filter(one => one.name) : [];
   } catch {
     return [];
   }
 }
 
-export const MEMBER_ROW = '<div class="fb-member"><span class="rank"></span><span class="pic"></span>' +
-  '<input class="fb-box wide" name="member_name" placeholder="Player" autocomplete="off" list="foundry-result-members">' +
-  '<input class="fb-box" name="member_points" placeholder="Points" autocomplete="off" inputmode="numeric"></div>';
+// One member row being edited; "Add member" adds another with the next number.
+export function foundryMemberRow(legion: string, index: number, member?: FoundryMember): string {
+  const shown = member ? writtenPlayer(member.name, member.id, member.avatar) : null;
+  return `<div class="fb-member"><span class="rank">${member ? index + 1 : ''}</span>` +
+    playerSearchField({
+      key: `foundry-member-${legion}-${index}`, shown, placeholder: 'Name or ID', label: 'Member', gameWriting: true, picture: true,
+      fieldClass: 'fb-box wide', formNames: { text: 'member_name', id: 'member_id', avatar: 'member_avatar' }
+    }) +
+    `<input class="fb-box" name="member_points" value="${escapeForPage(member?.points ?? '')}" placeholder="Points" autocomplete="off" inputmode="numeric"></div>`;
+}
 
 function membersFold(view: FoundryResultView): string {
   const listed = membersOf(view.details).sort((left, right) => pointsOf(right.points) - pointsOf(left.points));
-  const picture = (name: string) => pictureOf(view.members.find(one => one.name === name)?.avatar ?? null, name);
   if (view.editing) {
-    const rows = listed.map((one, index) => `<div class="fb-member"><span class="rank">${index + 1}</span><span class="pic">${picture(one.name)}</span>` +
-      `<input class="fb-box wide" name="member_name" value="${escapeForPage(one.name)}" placeholder="Player" autocomplete="off" list="foundry-result-members">` +
-      `<input class="fb-box" name="member_points" value="${escapeForPage(one.points)}" placeholder="Points" autocomplete="off" inputmode="numeric"></div>`).join('');
+    const rows = listed.map((one, index) => foundryMemberRow(view.legion, index, one)).join('') + foundryMemberRow(view.legion, listed.length);
     return '<details class="points-list fb-members" open><summary><span class="fb-members-title">Members</span>' +
-      `<span class="count">${listed.length || ''}</span></summary><div class="fb-member-list">${rows}${MEMBER_ROW}</div>` +
+      `<span class="count">${listed.length || ''}</span></summary><div class="fb-member-list editing">${rows}</div>` +
       '<button type="button" class="edit-button fb-add-member" data-result-add-member>' +
       '<svg class="edit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' +
       '<span><span class="words">Add member</span></span></button></details>';
   }
   if (!listed.length) return '';
-  const rows = listed.map((one, index) => `<div class="fb-member${pointsOf(one.points) ? '' : ' zero'}"><span class="rank">${index + 1}</span>` +
-    `<span class="pic">${picture(one.name)}</span><span class="name"><i>[${escapeForPage(view.ourTag)}]</i>${escapeForPage(one.name)}</span>` +
-    `<span class="points">${escapeForPage(one.points || '0')}</span></div>`).join('');
+  const rows = listed.map((one, index) => {
+    const player = writtenPlayer(one.name, one.id, one.avatar) as FoundPlayer;
+    return `<div class="fb-member${pointsOf(one.points) ? '' : ' zero'}"><span class="rank">${index + 1}</span>` +
+      `<span class="pic">${pictureOf(player.avatar, player.name)}</span><span class="name">${gameName(player)}</span>` +
+      `<span class="points">${escapeForPage(one.points || '0')}</span></div>`;
+  }).join('');
   return `<details class="points-list fb-members"><summary><span class="fb-members-title">Members</span><span class="count">${listed.length}</span></summary>` +
     `<div class="fb-member-list">${rows}</div></details>`;
 }

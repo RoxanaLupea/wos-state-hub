@@ -74,7 +74,7 @@ import {
   ALLIANCE_RESULT_EVENTS, addResultsHead, allianceResultsPage, championshipStars, opponentNotesPage, resultsTab, resultsTabActions, showdownScoreOf,
   svsHistorySection, sunfireHistorySection
 } from './ui/results.ts';
-import { FOUNDRY_RESULT_FORM_ID, MEMBER_ROW, drawFoundryResults } from './ui/foundry-result.ts';
+import { FOUNDRY_RESULT_FORM_ID, drawFoundryResults, foundryMemberRow } from './ui/foundry-result.ts';
 import { SVS_EDIT_FORM_ID, preparationOutcome, totalsOutcome, typeHoldTime, updateSvsEditor } from './ui/svs-results.ts';
 import { moveRankingRow, rankingFromForm, toggleChampionshipLane } from './ui/championship-results.ts';
 import { planFirstRow, planNoteEdit } from './ui/plan-note.ts';
@@ -739,6 +739,8 @@ function openEventMarkup(key: string, day: number, myAllianceIds: string[]): str
 
   view.rewardView.ownBand = ownRewardBands();
   const times = timesOf(occurrence, tree, nearby, myAllianceIds);
+  // A result being edited picks players with the search: the state's players are read ahead.
+  if ((view.editing ?? '').startsWith('add-result|')) statePlayers();
   const resultsOptions = {
     context: workContext(), eventTypeId: occurrence.eventTypeId, runDate: resultRunDate(occurrence, nearby),
     stateNumber: Number(STATE_NUMBER), isSwitchedOff: resultsSwitchedOff,
@@ -2057,7 +2059,9 @@ function handleClicks(event: MouseEvent): void {
   // Another member row on a Foundry result being edited, without redrawing what is typed.
   const addMember = target.closest<HTMLElement>('[data-result-add-member]');
   if (addMember) {
-    addMember.closest('.fb-members')?.querySelector('.fb-member-list')?.insertAdjacentHTML('beforeend', MEMBER_ROW);
+    const list = addMember.closest('.fb-members')?.querySelector('.fb-member-list');
+    const legion = addMember.closest('form')?.querySelector<HTMLInputElement>('input[name="detail_legion"]')?.value ?? '1';
+    list?.insertAdjacentHTML('beforeend', foundryMemberRow(legion, list.children.length));
     return;
   }
   // A Foundry result's Victory or Defeat, picked in place without redrawing what is typed.
@@ -2729,9 +2733,9 @@ function handleSubmits(event: SubmitEvent): void {
   event.preventDefault();
   // A Foundry result's member rows are kept as one list in its details; a row with no name is left out.
   if (form.id === FOUNDRY_RESULT_FORM_ID) {
+    const field = (row: HTMLElement, name: string) => (row.querySelector<HTMLInputElement>(`input[name="${name}"]`)?.value ?? '').trim();
     const members = Array.from(form.querySelectorAll<HTMLElement>('.fb-member')).map(row => ({
-      name: (row.querySelector<HTMLInputElement>('input[name="member_name"]')?.value ?? '').trim(),
-      points: (row.querySelector<HTMLInputElement>('input[name="member_points"]')?.value ?? '').trim()
+      name: field(row, 'member_name'), id: field(row, 'member_id'), avatar: field(row, 'member_avatar'), points: field(row, 'member_points')
     })).filter(one => one.name);
     let kept = form.querySelector<HTMLInputElement>('input[name="detail_members"]');
     if (!kept) {

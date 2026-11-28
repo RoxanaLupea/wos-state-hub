@@ -88,6 +88,16 @@ notes/rules-and-open-items.md (game rules).
 - Never change saved data from your own reading of a screenshot or a theory: say what you
   think it shows and wait for her to confirm before changing anything (25 Nov).
 
+- Every place that names a player (a member, an MVP, a manager, a president) uses the site's player search
+  (src/ui/player-search.ts): typing lists the state's players from our database with picture and tag, and one is
+  picked (Roxanne, 28 Nov: "Everywhere we add a member or a name or anything, we're gonna use the search ... we start
+  typing a name, we get options, select the right one"). Never a plain text box or a suggestion list.
+  Every name already stored (presidents, former presidents, transfer managers, records) is matched to an in-game ID
+  through our players and their name history, and once linked it shows the player's current name and picture; the
+  record keeps the alliance they were in then (Roxanne, 28 Nov: "Once we linked it to a player, it's gonna be that
+  player, even if they move. The record will just say their old alliance ... try to match all the names we have in
+  places to actual IDs"). Matches are shown to her before any ID is written.
+
 ## How to design
 
 Within what she asks, you are the designer: think, bring quality, and flag problems
