@@ -361,7 +361,7 @@
   }
   .top-bar .me-button:has(.me-pic) { padding-left: 0; }
   .me-button .me-pic {
-    width: 40px; height: 40px; border-radius: 50%; font-size: 17px; color: var(--text);
+    width: 40px; height: 40px; border-radius: 25%; font-size: 17px; color: var(--text);
     box-shadow: 0 0 0 2px var(--page-color, #141B2C), 0 0 0 4px var(--section),
       0 0 12px 2px color-mix(in srgb, var(--section) 45%, transparent);
   }

@@ -30,6 +30,9 @@ parts, never from glass sections, browser dropdowns, filled buttons or filled pi
   in the page's colour (#2).
 - The game's own pictures wherever the thing has one: troops, heroes, rewards, events,
   alliances. Rewards in the game's own tile, untouched.
+- A player's picture is always the profile's square with rounded corners, never a circle
+  (Roxanne, 28 Nov): the corner is a quarter of the picture's size (border-radius 25%), so
+  it holds at every size. Only dots, ticks and badges are round.
 - An alliance is its pill in its own colours (Fortress) or its badge, the tag over the
   logo (player page).
 - Three text tones: white for what matters, muted for names of values, faint for what is

@@ -2074,3 +2074,8 @@ alliance-time forms it opened go to the admin menu (to be designed).
 - Foundry's battle MVP (Roxanne, 28 Nov, after three options): "the battle MVP doesn't belong there, so I'm thinking just
   replace the text where it says MVPs and put the battle MVP there. You center it and you make it bigger than the others."
   Mockup: tools/render/mockups/foundry-battle-mvp.py, option D (ours or theirs, so with its alliance tag).
+  Rejected (28 Nov): "battle MVP written like that is just taking up space. I don't like it at all. The picture is way too
+  big for the text in all the cases." Where the battle MVP goes is open again.
+- Player pictures (Roxanne, 28 Nov): "when did we decide that we are gonna make pictures round? Because that was not me. When
+  we added people and profiles and everything, like, we made it a square rounded at the corners. That's our standard ... We
+  are gonna go and make every single one of it the square with the rounded corners that we used for the profile."

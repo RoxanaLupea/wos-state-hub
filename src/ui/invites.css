@@ -24,7 +24,7 @@
 .inv .il h2:not(.in-card *) {align-items: center; }
 .inv .il h2 .view-icons:not(.in-card *) {margin: -6px 0 -4px; }
 .inv .ic:not(.in-card *) {display: grid; grid-template-columns: 50px 1fr auto; column-gap: 12px; row-gap: 7px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
-.inv .av:not(.in-card *) {width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,.10); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: var(--text-muted); }
+.inv .av:not(.in-card *) {width: 50px; height: 50px; border-radius: 25%; background: rgba(255,255,255,.10); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: var(--text-muted); }
 .inv .ic.grouped:not(.in-card *) {--gshade: linear-gradient(90deg, color-mix(in srgb, var(--gc) 30%, transparent), transparent 160px); margin-left: -10px !important; padding-left: 10px !important; background: var(--gshade); }
 .inv .ic.grouped.g-first:not(.in-card *) {border-top-left-radius: 14px; }
 .inv .ic.grouped.g-last:not(.in-card *) {border-bottom-left-radius: 14px; }
@@ -255,7 +255,7 @@
 .inv .gopt:not(.in-card *) {justify-content: flex-start; gap: 10px; height: 46px; color: var(--text); background: linear-gradient(90deg, color-mix(in srgb, var(--gc) 26%, transparent), transparent 120px); margin-bottom: 3px; }
 .inv .gopt:first-child:not(.in-card *) {background: none; }
 .inv .gfaces:not(.in-card *) {display: inline-flex; flex: none; width: 62px; }
-.inv .gfaces i:not(.in-card *) {width: 26px; height: 26px; border-radius: 50%; margin-left: -8px; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 11px; font-weight: 800; color: var(--text-muted); background: #232D4A; box-shadow: inset 0 0 0 1.5px var(--gc), 0 0 0 2px #18213A; }
+.inv .gfaces i:not(.in-card *) {width: 26px; height: 26px; border-radius: 25%; margin-left: -8px; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 11px; font-weight: 800; color: var(--text-muted); background: #232D4A; box-shadow: inset 0 0 0 1.5px var(--gc), 0 0 0 2px #18213A; }
 .inv .gfaces i:first-child:not(.in-card *) {margin-left: 0; }
 .inv .gnew:not(.in-card *) {width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; --edit-colour: var(--section); }
 .inv .gnew .edit-icon:not(.in-card *) {width: 18px; height: 18px; }
@@ -309,7 +309,7 @@
 .inv .ng-opts + .ng-who:not(.in-card *) {margin-top: 20px; }
 .inv .ng-who:not(.in-card *) {display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; padding: 0 6px; }
 .inv .ng-p:not(.in-card *) {display: flex; align-items: center; gap: 9px; min-width: 0; }
-.inv .ng-p i:not(.in-card *) {flex: none; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 12px; font-weight: 800; color: var(--text-muted); background: var(--glass-strong); }
+.inv .ng-p i:not(.in-card *) {flex: none; width: 30px; height: 30px; border-radius: 25%; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 12px; font-weight: 800; color: var(--text-muted); background: var(--glass-strong); }
 .inv .ng-p span:not(.in-card *) {font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .inv .ng .ng-who + .saverow:not(.in-card *) {margin-top: 25px !important; }
 .inv .ng .ng-opts + .ng-who:not(.in-card *) {margin-top: 20px !important; }
@@ -385,7 +385,7 @@
 .inv .sugg:not(.in-card *) {width: 280px; margin-top: 6px; padding: 5px; border-radius: 11px; background: #18213A; border: 1px solid var(--glass-border); display: flex; flex-direction: column; }
 .inv .sg-row:not(.in-card *) {display: flex; align-items: center; gap: 9px; height: 38px; padding: 0 9px; border: none; border-radius: 8px; background: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--text); text-align: left; cursor: pointer; }
 .inv .sg-row.on:not(.in-card *) {background: var(--glass); }
-.inv .sg-row i:not(.in-card *) {width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 11px; font-weight: 800; background: var(--glass-strong); color: var(--text-muted); }
+.inv .sg-row i:not(.in-card *) {width: 24px; height: 24px; border-radius: 25%; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 11px; font-weight: 800; background: var(--glass-strong); color: var(--text-muted); }
 .inv .sg-row > span:not(.tag):not(.in-card *) {flex: 1; }
 .inv .sg-row .tag:not(.in-card *) {padding: 2px 7px; font-size: 11.5px; }
 .inv .sg-row.on > span:not(.tag):not(.in-card *) {color: var(--text-muted); font-weight: 600; font-size: 12.5px; }
@@ -398,7 +398,7 @@
 .inv .ng .ng-how + .ng-list:not(.in-card *) {margin-top: 15px; }
 .inv .ng-list:not(.in-card *) {display: flex; flex-direction: column; max-height: 300px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), transparent); mask-image: linear-gradient(#000 calc(100% - 22px), transparent); }
 .inv .ng-pick:not(.in-card *) {display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 8px; border: none; border-radius: 9px; background: none; font: inherit; color: var(--text); cursor: pointer; text-align: left; }
-.inv .ng-pick i:not(.in-card *) {width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 12px; font-weight: 800; background: var(--glass-strong); color: var(--text-muted); }
+.inv .ng-pick i:not(.in-card *) {width: 30px; height: 30px; border-radius: 25%; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 12px; font-weight: 800; background: var(--glass-strong); color: var(--text-muted); }
 .inv .ng-pick span:not(.in-card *) {flex: 1; font-size: 14.5px; font-weight: 700; }
 .inv .ng-pick b:not(.in-card *) {width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--glass-border); }
 .inv .ng-pick.on:not(.in-card *) {background: var(--glass); }
@@ -448,7 +448,7 @@
 .inv .facts dd:not(.in-card *) {margin: 0; justify-self: end; font-size: 18px; font-weight: 900; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .inv .facts .who-m:not(.in-card *) {display: flex; align-items: center; gap: 8px; }
 .inv .facts .who-m b:not(.in-card *) {font-size: 18px; font-weight: 800; }
-.inv .facts .who-m .mp:not(.in-card *) {width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; background: var(--glass-strong); color: var(--text-muted); }
+.inv .facts .who-m .mp:not(.in-card *) {width: 26px; height: 26px; border-radius: 25%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; background: var(--glass-strong); color: var(--text-muted); }
 .inv .facts .who-m .tag:not(.in-card *) {padding: 2px 7px; font-size: 11.5px; }
 .inv .tstat .cd-v + .facts:not(.in-card *) {margin-top: 22px; }
 .inv .gcp:not(.in-card *) {display: flex; justify-content: space-between; margin: 0 0 14px; text-align: left; }
@@ -564,7 +564,7 @@
 .inv .rs .sti:not(.in-card *) {width: 15px; height: 15px; }
 .inv .rs b:not(.in-card *) {font-size: 15px; font-weight: 900; color: var(--text); }
 .inv .rmg:not(.in-card *) {display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
-.inv .rmg .mp:not(.in-card *) {width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; background: var(--glass-strong); color: var(--text-muted); flex: none; }
+.inv .rmg .mp:not(.in-card *) {width: 22px; height: 22px; border-radius: 25%; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; background: var(--glass-strong); color: var(--text-muted); flex: none; }
 .inv .rmg b:not(.in-card *) {font-size: 14.5px; font-weight: 800; color: var(--text); white-space: nowrap; }
 .inv .rmg .tag:not(.in-card *) {padding: 2px 7px; font-size: 11px; }
 .inv .rar:not(.in-card *) {margin-left: auto; display: inline-flex; align-items: baseline; gap: 10px; white-space: nowrap; font-size: 12.5px; font-weight: 700; color: var(--text-faint); }
@@ -656,9 +656,9 @@
    What the real page adds to the mockup: phone or computer parts, the picture as a
    button, the tip on hover, the profile card, moving rows. */
 .inv .av { padding: 0; border: none; cursor: pointer; overflow: visible; }
-.inv .av > img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.inv .av > img { width: 100%; height: 100%; border-radius: 25%; object-fit: cover; }
 .inv .av > span { color: var(--text-muted); }
-.inv .mp > img, .inv .gfaces i > img, .inv .ng-pick i > img, .inv .ng-p i > img, .inv .found .pic > img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.inv .mp > img, .inv .gfaces i > img, .inv .ng-pick i > img, .inv .ng-p i > img, .inv .found .pic > img { width: 100%; height: 100%; border-radius: 25%; object-fit: cover; }
 .inv .mp > span, .inv .gfaces i > span, .inv .ng-pick i > span:not(.in-card *), .inv .ng-p i > span { flex: none; width: auto; text-align: center; font: inherit; color: inherit; white-space: nowrap; }
 .inv .mp { overflow: hidden; }
 .inv .nm .on-site-name { color: var(--text-muted); }
@@ -712,7 +712,7 @@
 /* The transfer manager's line under its title: picture, name, alliance; editing puts the
    search box in its place, the picture and the name where they are shown. */
 .inv .tstat .mgr-line { display: flex; align-items: center; gap: 8px; height: 30px; min-width: 0; }
-.inv .tstat .mgr-line .mp { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none;
+.inv .tstat .mgr-line .mp { width: 26px; height: 26px; border-radius: 25%; display: inline-flex; align-items: center; justify-content: center; flex: none;
   font-size: 11px; font-weight: 800; background: var(--glass-strong); color: var(--text-muted); }
 .inv .tstat .mgr-line b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 18px; font-weight: 800; color: var(--text); }
 .inv .tstat .mgr-line .tag { flex: none; padding: 2px 7px; font-size: 11.5px; }
