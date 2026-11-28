@@ -1389,6 +1389,28 @@ export function groupPanel(options: GroupPanelOptions): string {
     }).join('') + '</div></div></section>';
 }
 
+// Bear Hunt, Crazy Joe and Mercenaries: the event's head (its Edit at the top right, in Add results'
+// place) over the alliances' times on a short timeline (alliance-times-rows.ts).
+export interface TimesPanelOptions {
+  eventTypeId: string;
+  note: string;
+  backToDay: number | null;
+  headButtons: string;
+  bodyHtml: string;
+  askHtml: string;
+}
+
+export function timesPanel(options: TimesPanelOptions): string {
+  const color = eventTypeColor(options.eventTypeId);
+  return backLinks(options.backToDay) +
+    `<section class="day-section glass event-page" data-event-type="${escapeForPage(options.eventTypeId)}" style="${tintedPanelStyle(color, eventTypeColorEnd(options.eventTypeId))}--event-color:${escapeForPage(color)};">` +
+    `<div class="event-page-head">${eventBadge(options.eventTypeId, 'large')}` +
+    `<div class="event-page-title"><h2>${escapeForPage(eventTypeName(options.eventTypeId))}</h2>` +
+    `<span class="event-note">${escapeForPage(options.note)}</span></div>` +
+    `<div class="row-buttons">${options.headButtons}</div></div>` +
+    `<div class="event-page-body">${options.bodyHtml}</div></section>` + options.askHtml;
+}
+
 // Kept so the colour helpers have one home, used by the panel and by anything that
 // paints something to match a bar.
 export { fadeColorAt, colorWithAlpha, phaseName };

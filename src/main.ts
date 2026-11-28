@@ -34,7 +34,7 @@ import {
 import { allianceTimesPage, statePage } from './ui/state-page.ts';
 import { loadDateChanges, loadSchedules, loadSettings } from './data/schedules.ts';
 import {
-  categoryOf, dayNameOf, eventStepsByEventType, eventTypeById, eventTypeName, eventTypeShortName, eventTypeStageName, wholeEventTypeOf,
+  categoryOf, dayNameOf, eventStepsByEventType, eventTypeById, eventTypeColor, eventTypeName, eventTypeShortName, eventTypeStageName, wholeEventTypeOf,
   isDetailsOnly, partOfByEventTypeId, phaseName, phaseNameForDay, phaseShortName, phasesByEventType,
   phaseNote, pointSourcesForDay, seasonOf, showsTimesInLine, sortOrderOf, stepDetail, stepLabel, stepNote,
   rewardsOf
@@ -51,7 +51,9 @@ import { fortBattlesSection } from './ui/fort-battles.ts';
 import { showdownScoreSection } from './ui/showdown-score.ts';
 import { fortFullName } from './calendar/fort-season.ts';
 import { buildEventTree, familyOccurrences, type EventTree } from './calendar/event-tree.ts';
-import { clockText, currentTimeMode, gameClockText, nowMinute, setTimeMode, type TimeMode } from './calendar/time-mode.ts';
+import { clockText, currentTimeMode, gameClockText, nowMinute, setTimeMode, shownDayOf, type TimeMode } from './calendar/time-mode.ts';
+import { spanText } from './calendar/spans.ts';
+import { shortDayText } from './ui/day-names.ts';
 import { preferencesFrom, readPreferences, savePreferencesWithLogin, writePreferences, type Preferences } from './data/preferences.ts';
 import {
   isAdmin, isOwner, leadsAlliance, managesBattles, managesState, signInWith, signOut,
@@ -61,7 +63,8 @@ import {
   addAllianceTime, cleanTime, removeAllianceTime, saveAllianceTime, saveDateChange, saveFortAssignment, saveScheduleRepeat
 } from './data/editing.ts';
 import {
-  allianceTimesAsk, allianceTimesHead, allianceTimesRows, freeSlots, type AllianceTimeEntry, type AllianceTimesRowsOptions
+  allianceTimesAsk, allianceTimesHead, allianceTimesRows, allianceTimesTimeline, freeSlots, type AllianceTimeEntry,
+  type AllianceTimesRowsOptions, type TimesTimelineRow
 } from './ui/alliance-times-rows.ts';
 import { EDIT_ICON, allianceTimeForm, dateChangeForm, editButton, fortForm, pencilButton, scheduleForm } from './ui/edit-forms.ts';
 import { deleteRow, loadRows, saveRow, type Row } from './data/records.ts';
@@ -99,7 +102,7 @@ import { weekTitle, weekView } from './ui/week-view.ts';
 import { yearView } from './ui/year-view.ts';
 import { yearOverview } from './ui/year-overview.ts';
 import { dayPanel } from './ui/day-panel.ts';
-import { eventPanel, groupPanel, layOutTimelineDots, type RewardViewState, setOpenPointRows } from './ui/event-panel.ts';
+import { eventPanel, groupPanel, layOutTimelineDots, type RewardViewState, setOpenPointRows, timesPanel } from './ui/event-panel.ts';
 import { partOpenings } from './ui/bar.ts';
 import { fitNextTiles, nextUpTiles } from './ui/next-up.ts';
 import { watchForNewVersion } from './ui/new-version.ts';
@@ -449,6 +452,7 @@ function groupPanelMarkup(key: string, myAllianceIds: string[]): string | null {
   const eventTypeId = parts[1];
   const day = Number(parts[2]);
   if (!eventTypeById(eventTypeId) || Number.isNaN(day)) return null;
+  if (eventTypeById(eventTypeId)?.timesPanel) return timesPanelMarkup(eventTypeId, day, myAllianceIds);
 
   // An event whose times are set in its own panel (Foundry) opens the run that day belongs to.
   if (eventTypeById(eventTypeId)?.allianceTimesOpenPanel) {
@@ -556,6 +560,8 @@ interface OpenTimes {
   repeatEveryDays: number | null;
   label: string;
   options: AllianceTimesRowsOptions;
+  // The day each group falls on, where groups are days (Crazy Joe's Tuesday and Thursday).
+  dayOfGroup?: (group: number) => number;
 }
 let openTimes: OpenTimes | null = null;
 
@@ -583,13 +589,7 @@ function timesOf(occurrence: Occurrence, tree: EventTree, nearby: Occurrence[], 
     });
   const runKey = occurrence.eventTypeId + '|' + day;
   const mode = view.timesMode?.runKey === runKey ? view.timesMode.mode : 'view';
-  // Admins may set every alliance's times; an R4 or R5 their own alliance's and its academies'.
-  const here = alliances.filter(one => !one.leftOn);
-  const ordered = here.filter(one => !one.mainAllianceId).sort((left, right) => left.sortOrder - right.sortOrder)
-    .flatMap(main => [main, ...here.filter(one => one.mainAllianceId === main.id)]);
-  const editableAlliances = ordered
-    .filter(one => isAdmin(person) || leadsAlliance(person, one.id) || (one.mainAllianceId !== null && leadsAlliance(person, one.mainAllianceId)))
-    .map(one => ({ id: one.id, tag: one.tag }));
+  const editableAlliances = timesEditableAlliances();
   const schedule = schedules.find(one => one.id === occurrence.scheduleId);
   openTimes = {
     runKey, eventTypeId: occurrence.eventTypeId, day, repeatEveryDays: schedule?.repeatEveryDays ?? null,
@@ -600,6 +600,117 @@ function timesOf(occurrence: Occurrence, tree: EventTree, nearby: Occurrence[], 
     }
   };
   return openTimes;
+}
+
+// Admins may set every alliance's times; an R4 or R5 their own alliance's and its academies'.
+function timesOrderedAlliances(): Alliance[] {
+  const here = alliances.filter(one => !one.leftOn);
+  return here.filter(one => !one.mainAllianceId).sort((left, right) => left.sortOrder - right.sortOrder)
+    .flatMap(main => [main, ...here.filter(one => one.mainAllianceId === main.id)]);
+}
+
+// The state's alliances in their order, each main alliance followed by its academies.
+function timesAllianceOrder(): string[] {
+  return timesOrderedAlliances().map(one => one.id);
+}
+
+function timesEditableAlliances(): { id: string; tag: string }[] {
+  return timesOrderedAlliances()
+    .filter(one => isAdmin(person) || leadsAlliance(person, one.id) || (one.mainAllianceId !== null && leadsAlliance(person, one.mainAllianceId)))
+    .map(one => ({ id: one.id, tag: one.tag }));
+}
+
+// Bear Hunt, Crazy Joe and Mercenaries: the alliances' times on a short timeline of their own (Roxanne, 28 Nov,
+// mockup tools/render/mockups/alliance-times-timeline.py). Bear: the day's row with every alliance's traps;
+// Crazy Joe: a row for Tuesday and one for Thursday, each day a time of its own; Mercenaries: the event's line
+// from its start to its end, the Captains' times under their day.
+function timesPanelMarkup(eventTypeId: string, day: number, myAllianceIds: string[]): string | null {
+  const type = eventTypeById(eventTypeId);
+  if (!type?.timesPanel) return null;
+  const nearby = runsBetween(day - 40, day + 40);
+  const timed = nearby.filter(one => one.eventTypeId === eventTypeId && one.allianceIds.length > 0);
+  const rowLabel = type.timesRow ?? eventTypeName(eventTypeId);
+  let rows: TimesTimelineRow[] = [];
+  let end: { dayText: string; timeText: string } | null = null;
+  let note = shortDayText(day);
+  let days = [day];
+  let repeatEveryDays = type.timesRepeatDays ?? null;
+  let groupDays: Map<number, number> | null = null;
+
+  if (type.timesPanel === 'day') {
+    rows = [{ dayText: shortDayText(day), label: rowLabel, day }];
+  } else if (type.timesPanel === 'days') {
+    // This cycle's days: the days with a time within three days of the one opened.
+    const near = timed.filter(one => Math.abs(one.startDay - day) <= 3);
+    days = Array.from(new Set(near.map(one => one.startDay).concat(near.length ? [] : [day]))).sort((left, right) => left - right);
+    groupDays = new Map();
+    for (const one of near) groupDays.set(one.groupNumber ?? 1, one.startDay);
+    rows = days.map(one => ({ dayText: shortDayText(one), label: rowLabel, day: one }));
+    note = spanText(days[0] * MINUTES_PER_DAY, (days[days.length - 1] + 1) * MINUTES_PER_DAY);
+  } else {
+    const run = nearby.find(one => one.eventTypeId === eventTypeId && one.allianceIds.length === 0 &&
+      one.startDay <= day && one.endDay >= day);
+    if (!run) return null;
+    const inRun = timed.filter(one => one.startDay >= run.startDay && one.startDay <= run.endDay);
+    const bossDay = inRun.length ? inRun[0].startDay : run.endDay;
+    days = [bossDay];
+    rows = [
+      { dayText: shortDayText(shownDayOf(run.startMinute)), timeText: clockText(run.startMinute), label: type.timesRunRow ?? eventTypeName(eventTypeId) },
+      { dayText: shortDayText(bossDay), label: rowLabel, day: bossDay }
+    ];
+    end = { dayText: shortDayText(shownDayOf(run.endMinute)), timeText: clockText(run.endMinute) };
+    note = spanText(run.startMinute, run.endMinute);
+    repeatEveryDays = schedules.find(one => one.id === run.scheduleId)?.repeatEveryDays ?? repeatEveryDays;
+  }
+
+  const tagOf = (id: string) => allianceTag(id);
+  const editableAlliances = timesEditableAlliances();
+  // In time order, and at one time the main alliance before its academy.
+  const allianceOrder = timesAllianceOrder();
+  const placeOf = (id: string) => { const at = allianceOrder.indexOf(id); return at < 0 ? allianceOrder.length : at; };
+  const entries: AllianceTimeEntry[] = timed
+    .filter(one => days.includes(one.startDay))
+    .sort((left, right) => left.startMinute - right.startMinute ||
+      placeOf(left.allianceIds[0]) - placeOf(right.allianceIds[0]) || (left.groupNumber ?? 0) - (right.groupNumber ?? 0))
+    .map(one => {
+      const isOurs = one.allianceIds.some(id => myAllianceIds.includes(id));
+      const schedule = schedules.find(each => each.id === one.scheduleId);
+      return {
+        scheduleId: one.scheduleId, allianceId: one.allianceIds[0], tag: tagOf(one.allianceIds[0]),
+        group: one.groupNumber ?? 1, timeText: clockText(one.startMinute),
+        timeUtc: (schedule?.startTimeUtc ?? '').slice(0, 5), isOurs,
+        isShown: isOurs ? !view.hiddenScheduleIds.has(one.scheduleId) : view.followedScheduleIds.has(one.scheduleId),
+        day: one.startDay
+      };
+    });
+  const runKey = eventTypeId + '|' + days[0];
+  const mode = view.timesMode?.runKey === runKey ? view.timesMode.mode : 'view';
+  const groupCount = Number(type.groupCount ?? 1) || 1;
+  const groupLabels = type.timesName === 'trap'
+    ? Array.from({ length: groupCount }, (_, index) => eventTypeShortName(eventTypeId) + (index + 1))
+    : groupDays ? Array.from({ length: groupCount }, (_, index) => {
+      const groupDay = groupDays?.get(index + 1);
+      return groupDay === undefined ? `${type.groupWord ?? 'Time'} ${index + 1}` : shortDayText(groupDay);
+    }) : undefined;
+  const firstDay = days[0];
+  openTimes = {
+    runKey, eventTypeId, day: firstDay, repeatEveryDays, label: rowLabel,
+    dayOfGroup: groupDays ? group => groupDays?.get(group) ?? firstDay : undefined,
+    options: {
+      groupWord: type.groupWord ?? 'Time', groupCount, entries, mode,
+      mayEdit: editableAlliances.length > 0, editableAlliances, draft: view.timesDraft,
+      nameStyle: type.timesName ?? 'legion', groupLabels,
+      timeSuffix: currentTimeMode() === 'game' ? 'UTC' : ''
+    }
+  };
+  const options = openTimes.options;
+  const headButtons = options.mayEdit && options.mode !== 'edit'
+    ? `<button type="button" class="add-results-top edit-results-top" data-times="edit">${EDIT_ICON}<span>Edit</span></button>` : '';
+  return timesPanel({
+    eventTypeId, note, backToDay: view.openedFromDay, headButtons,
+    bodyHtml: allianceTimesTimeline(options, rows, end, eventTypeColor(eventTypeId)),
+    askHtml: allianceTimesAsk(options)
+  });
 }
 
 function closeTimes(): void {
@@ -635,6 +746,13 @@ function handleTimesTap(target: HTMLElement): boolean {
     }
   }
   else if (action === 'add') { const next = suggestedTime(times); if (next) draft.adding.push(next); }
+  // Add under the short timelines opens editing with a new time ready.
+  else if (action === 'add-new') {
+    closeTimes();
+    view.timesMode = { runKey: times.runKey, mode: 'edit' };
+    const next = suggestedTime(times);
+    if (next) view.timesDraft.adding.push(next);
+  }
   else if (action === 'pick-alliance' || action === 'pick-group') {
     const [, index, picked] = (button.dataset.times as string).split('|');
     const adding = draft.adding[Number(index)];
@@ -677,8 +795,9 @@ async function saveTimes(times: OpenTimes): Promise<void> {
     const time = cleanTime(adding.time);
     if (!time) throw new Error('Type a time for every new ' + times.options.groupWord.toLowerCase() + '.');
     await addAllianceTime({
-      eventTypeId: times.eventTypeId, allianceId: adding.allianceId, group: adding.group,
-      firstDate: textFromDay(times.day), repeatEveryDays: times.repeatEveryDays, startTimeUtc: time
+      eventTypeId: times.eventTypeId, allianceId: adding.allianceId,
+      group: times.options.groupCount > 1 ? adding.group : null,
+      firstDate: textFromDay(times.dayOfGroup?.(adding.group) ?? times.day), repeatEveryDays: times.repeatEveryDays, startTimeUtc: time
     }, userId);
   }
   closeTimes();
@@ -704,6 +823,8 @@ function openEventMarkup(key: string, day: number, myAllianceIds: string[]): str
   const occurrence = nearby.find(one => one.key === key) ??
     nearby.find(one => key.startsWith(one.key + '|'));
   if (!occurrence) return null;
+  // Bear Hunt, Crazy Joe and Mercenaries open their short timeline, from the event or from one alliance's time.
+  if (eventTypeById(occurrence.eventTypeId)?.timesPanel) return timesPanelMarkup(occurrence.eventTypeId, occurrence.startDay, myAllianceIds);
 
   const tree = buildEventTree(occurrence, nearby, {
     phasesByEventType, stepsByEventType: eventStepsByEventType, minutesFromTime,

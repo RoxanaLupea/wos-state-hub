@@ -196,7 +196,12 @@
     "colorEnd": "#61BEAE",
     "icon": "paw",
     "groupCount": "2",
-    "sortOrder": 11
+    "sortOrder": 11,
+    "timesPanel": "day",
+    "timesRow": "Bear Hunt",
+    "groupWord": "Trap",
+    "timesName": "trap",
+    "timesRepeatDays": 2
   },
   {
     "id": "winter-siege",
@@ -218,7 +223,12 @@
     "icon": "skull",
     "imageFile": "crazy-joe",
     "groupCount": "2",
-    "sortOrder": 12
+    "sortOrder": 12,
+    "timesPanel": "days",
+    "timesRow": "Crazy Joe Attack",
+    "groupWord": "Time",
+    "timesName": "alliance",
+    "timesRepeatDays": 14
   },
   {
     "id": "foundry",
@@ -266,7 +276,13 @@
     "colorEnd": "#93394A",
     "icon": "target",
     "imageFile": "mercs",
-    "sortOrder": 13
+    "sortOrder": 13,
+    "timesPanel": "run",
+    "timesRow": "Summon Captains",
+    "timesRunRow": "Hunt Phaethon Soldiers",
+    "groupWord": "Time",
+    "timesName": "alliance",
+    "noPersonalEntry": true
   },
   {
     "id": "frostfire",

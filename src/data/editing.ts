@@ -113,7 +113,8 @@ export async function saveFortAssignment(
 export interface NewAllianceTime {
   eventTypeId: string;
   allianceId: string;
-  group: number;
+  // Null for an event with one time per alliance (Mercenaries).
+  group: number | null;
   firstDate: string;
   repeatEveryDays: number | null;
   startTimeUtc: string;
@@ -121,7 +122,7 @@ export interface NewAllianceTime {
 
 export async function addAllianceTime(time: NewAllianceTime, userId: string): Promise<void> {
   const { error } = await database().from('schedules').upsert({
-    id: `d-${time.allianceId}-${time.eventTypeId}-${time.group}`,
+    id: `d-${time.allianceId}-${time.eventTypeId}-${time.group ?? 1}`,
     event_type_id: time.eventTypeId,
     first_date: time.firstDate,
     repeat_every_days: time.repeatEveryDays,

@@ -844,3 +844,11 @@
 .event-tree .times-picks .pick-word.on { font-weight: 800; }
 .event-tree .times-actions { display: flex; gap: 22px; }
 .times-nowrap { white-space: nowrap; }
+
+/* A time shown in UTC carries a small uppercase UTC after it (Roxanne, 28 Nov). */
+.tree-when small.time-zone { margin-left: 3px; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; color: var(--text-muted); }
+
+/* Bear Hunt, Crazy Joe and Mercenaries: the times on a short timeline of their own (alliance-times-rows.ts,
+   mockup tools/render/mockups/alliance-times-timeline.py). Add and Follow sit side by side under the times. */
+.event-tree.times-tree .times-actions { flex-wrap: wrap; align-items: center; gap: 6px 22px; }
+.event-tree.times-tree .times-actions > button { margin: 0; padding-top: 2px; padding-bottom: 2px; line-height: 20px; white-space: nowrap; flex: none; }

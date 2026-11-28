@@ -96,6 +96,17 @@ export interface EventType {
   // event with set times (Roxanne, 28 Nov: "it's one feature for all of them").
   timesOnRow?: string;
   groupWord?: string;
+  // Bear Hunt, Crazy Joe and Mercenaries: the alliances' times on a short timeline of their own (Roxanne, 28 Nov,
+  // mockup tools/render/mockups/alliance-times-timeline.py). "day": one day's row (BEAR HUNT); "days": a row per
+  // day of the cycle (CRAZY JOE ATTACK on Tuesday and Thursday), each a time of its own; "run": the event's own
+  // line from its start to its end (HUNT PHAETHON SOLDIERS), the times under their day's row (SUMMON CAPTAINS).
+  timesPanel?: 'day' | 'days' | 'run';
+  timesRow?: string;
+  timesRunRow?: string;
+  // How a time is named: "trap" (DVL BT1), "alliance" (DVL); the legions' "DVL · Legion 1" otherwise.
+  timesName?: 'trap' | 'alliance';
+  // How often a time set here comes back, in days, for events with no state-wide run to take it from.
+  timesRepeatDays?: number;
   // Reward rows split by tile colour, 4 and 3 (Foundry, Roxanne 28 Nov night: "the golden one, then the
   // 3 purple one, on the second round the blue... below it will be all the golden ones, then the purple
   // gems on the second row first, and then the 2 blue"); Showdown's Daily, "split by purple and blue".
