@@ -54,7 +54,7 @@ PUT = r"""([parts, EDIT_ICON, days, word, leads, note, end]) => {
   panel.querySelector('.event-page-body').innerHTML = `<div class="event-tree att">${html}</div>`;
 }"""
 BEAR = [['Thu 26 Nov', 'Bear Hunt', [['DVL', 'BT1', '15:00'], ['DVL', 'BT2', '19:00']]]]
-MERCS = [['Sat 14 Nov', 'Mercenary Prestige', [], '00:00'], ['Mon 16 Nov', 'Mercenary Bosses', [['DVL', '', '19:00'], ['dvl', '', '19:00']]]]
+MERCS = [['Sat 14 Nov', 'Mercenary Prestige', [], '00:00'], ['Mon 16 Nov', 'Summon Bosses', [['DVL', '', '19:00'], ['dvl', '', '19:00']]]]
 JOE = [['Tue 24 Nov', 'Crazy Joe Attack', [['dvl', '', '15:00'], ['DVL', '', '19:00']]],
        ['Thu 26 Nov', 'Crazy Joe Attack', [['DVL', '', '15:00'], ['dvl', '', '19:00']]]]
 tag = sys.argv[1] if len(sys.argv) > 1 else 'phone'

@@ -2142,3 +2142,6 @@ alliance-time forms it opened go to the admin menu (to be designed).
   push.
 - Mercenaries (Roxanne, 28 Nov): "mercs have the personal thing to them too, so you can hunt those things for the entire
   duration of the event, and the alliance summons, like mercenary bosses, that is set at a time."
+- Mercenaries' row names (Roxanne, 28 Nov): the line for the whole event is the event itself ("the line is for the entire
+  event is not called personal challenges. That's just what it includes"); the alliances' times sit under "Summon Bosses"
+  ("Name it summon bosses ... because that's what's happening. We are summoning our bosses").
