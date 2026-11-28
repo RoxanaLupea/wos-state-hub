@@ -126,15 +126,15 @@ She found agreed rules missing from some panels. Found by rendering every panel:
   in the site's pop-up, "Add legion" (clock icon) with the alliance and the legion picked apart, suggested on the first one
   not set, before Cancel and Save. Times are kept for every following run. Built 28 Nov for Foundry and Canyon
   (src/ui/alliance-times-rows.ts, catalog timesOnRow/groupWord; follows kept in the player's choices: followedScheduleIds
-  for other alliances' times, hiddenScheduleIds for their own). Still to do: Bear, Crazy Joe and Mercenaries ("add time
-  per event", where it sits to settle with her); Tundra Arms League (state planners or admins, legions without a preset
+  for other alliances' times, hiddenScheduleIds for their own). Bear, Crazy Joe and Mercenaries built and live 28 Nov
+  on their short timeline (allianceTimesTimeline). Still to do: Tundra Arms League (state planners or admins, legions without a preset
   time, each match's time set after the game shows it); R4s adding and removing times needs a database change (today only
   the owner may insert and delete schedules, supabase/access-by-role.sql) — ask her before; the calendar still shows every
   legion, not only the followed ones (27 Nov decision; ask her).
 - Following ("add to my timeline") is now part of the feature above ("Follow another legion").
 - Alliance times (28 Nov): only DVL's 9 and dvl's 3 times from Ace007's chat are saved; every other alliance adds its own.
 
-- Adding results in place for Foundry, Canyon, Showdown, Winter Siege, TAL and Tyrant (their
+- Adding results in place for Canyon, Winter Siege, TAL and Tyrant (Foundry and Showdown done 28 Nov) (their
   Results button opens the old forms meanwhile). Foundry's results element is also TAL's.
 - The admin menu, where event dates and repeats will be changed.
 - Submissions page design and its GIFs (remind her).
