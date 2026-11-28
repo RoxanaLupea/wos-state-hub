@@ -144,3 +144,11 @@ She found agreed rules missing from some panels. Found by rendering every panel:
 
 tools/render/README.md. Phone 384 x 832 at 2.8125, her laptop 1536 x 864 at 1.25, her monitor
 2560 x 1440 at 1. Whole panels: tools/render/panels.py.
+
+## Ideas to do later (Roxanne's, kept here until we get to them)
+- Move the work tracking to Jira (Roxanne, 28 Nov): "link these to a Jira project and have everything there with different
+  categories like bugs, features, improvements ... it goes into the ticket descriptions with pictures and everything, data,
+  requirements". Plan: the Atlassian connector; CLAUDE.md and the standing rules stay in the repo; every open item becomes a
+  ticket. After Bear, Crazy Joe and Mercenaries ("we're gonna do the Jira thing after").
+- Personal rally tracking for Bear (Roxanne, 28 Nov): maybe later, each player keeps how much their rallies hit, private.
+
