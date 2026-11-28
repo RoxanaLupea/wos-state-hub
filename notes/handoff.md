@@ -155,5 +155,6 @@ tools/render/README.md. Phone 384 x 832 at 2.8125, her laptop 1536 x 864 at 1.25
   categories like bugs, features, improvements ... it goes into the ticket descriptions with pictures and everything, data,
   requirements". Plan: the Atlassian connector; CLAUDE.md and the standing rules stay in the repo; every open item becomes a
   ticket. After Bear, Crazy Joe and Mercenaries ("we're gonna do the Jira thing after").
+  Her Jira site: wos-state-hub.atlassian.net (made 29 Nov); the Atlassian connector still to finish connecting.
 - Personal rally tracking for Bear (Roxanne, 28 Nov): maybe later, each player keeps how much their rallies hit, private.
 
