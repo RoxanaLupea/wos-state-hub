@@ -329,7 +329,9 @@ function rewardLines(rows: RewardRow[]): string {
     // list alike; lists whose rows all fit stay one line (Showdown's Star and Ranking).
     const tileBreak = eventType?.rewardLinesByTile && anyRowOverflows
       ? inRow.findIndex(row => row.section.startsWith('personal') ? row.tile !== 'orange' : row.tile === 'blue')
-      : eventType?.skinsOnTop && inRow[0]?.tile === 'none' ? inRow.findIndex(row => row.tile !== 'none') : -1;
+      // Fishing, split 4 and 3 by colour as Foundry (Roxanne, 28 Nov night: "So again, 4 and 3"): the skins and the
+      // gems on the first line, the blue rewards under them.
+      : eventType?.skinsOnTop && inRow[0]?.tile === 'none' ? inRow.findIndex(row => row.tile === 'blue') : -1;
     const tiles = tileBreak > 0
       ? inRow.slice(0, tileBreak).map(rewardTile).join('') + '<span class="reward-break"></span>' + inRow.slice(tileBreak).map(rewardTile).join('')
       : extrasOnOwnLine && extras.length && shared.length

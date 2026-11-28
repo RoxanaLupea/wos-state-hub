@@ -1969,6 +1969,8 @@ alliance-time forms it opened go to the admin menu (to be designed).
   then the purple gems on the second row first, and then the 2 blue. So again, 4 and 3." Applied to Foundry
   only: the shared rule (a row of 7 or 8 with nothing extra splits shorter line first, Fishing and Showdown)
   is unchanged until she says otherwise.
+  Fishing's Master Fisher Leaderboard split the same way (built 28 Nov, to show her): the skins and the gems on the first
+  line, the blue rewards under them.
 - Foundry's expert (Roxanne, 28 Nov night): "I want to add Fabian with his skills, but maybe after. For now
   it's okay to just have expert skill." For now the Rewards tab shows the Expert Bonus only.
 - Fishing's rewards as tabs (Roxanne, 28 Nov night): "Ice Fishing Club, it's the text and then the rewards. That's
