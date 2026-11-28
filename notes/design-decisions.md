@@ -2148,3 +2148,7 @@ alliance-time forms it opened go to the admin menu (to be designed).
   Replaced the same day once the game's names were known: the line reads "Hunt Phaethon Soldiers" and the row "Summon
   Captains" (Roxanne, 28 Nov, asking for "2 better names": "if it's Phaethon captains, then the others, what are they?
   ... Aren't they Phaethon too?"; on the result: "Better yes").
+- Mercenaries' Mine tab dropped (Roxanne, 28 Nov, asked whether to keep the player's own entry under the timeline: "Drop
+  Mine").
+- Showdown's Results tab waits for its editing (Roxanne, 28 Nov: the timeline pushed first, "Push timeline now"); the
+  accepted mockup is the view only. Next: a mockup of how Edit records each day's points and the MVP (player search).
