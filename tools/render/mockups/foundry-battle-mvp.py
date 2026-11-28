@@ -28,12 +28,12 @@ MOCK = r"""
     .foundry-result .fb-mvps.five .fb-mvp .name, .foundry-result .fb-mvps.five .fb-mvp .amount { font-size: 11.5px; }
     .bmvp-c { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 12px; border-radius: 10px;
       background: rgba(10,14,26,0.40); box-shadow: inset 0 0 0 1px rgba(246,214,106,0.45); }
-    .bmvp-d { display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: 22px; }
-    .bmvp-d .what { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #F6D66A; }
-    .bmvp-d .pic { margin-top: 8px; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      background: rgba(255,255,255,0.1); box-shadow: 0 0 0 2.5px #F6D66A, 0 0 16px rgba(246,214,106,0.35); font-size: 24px; font-weight: 800; color: #fff; }
-    .bmvp-d .name { margin-top: 8px; font-size: 15px; font-weight: 800; color: var(--text); } .bmvp-d .name i { font-style: normal; color: var(--text-muted); }
-    .bmvp-d .amount { margin-top: 2px; font-size: 15px; font-weight: 800; color: #F4CF63; font-variant-numeric: tabular-nums; }
+    .bmvp-d { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 22px; white-space: nowrap; }
+    .bmvp-d .what { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #F6D66A; }
+    .bmvp-d .pic { width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none;
+      background: rgba(255,255,255,0.1); box-shadow: 0 0 0 2px #F6D66A; font-size: 20px; font-weight: 800; color: #fff; }
+    .bmvp-d .name { font-size: 14.5px; font-weight: 700; color: var(--text); } .bmvp-d .name i { font-style: normal; color: var(--text-muted); }
+    .bmvp-d .amount { font-size: 15px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
     .bmvp-c em { font-style: normal; font-size: 11.5px; font-weight: 800; color: #F6D66A; white-space: nowrap; letter-spacing: .02em; }
     .bmvp-c .bm-side { display: flex; align-items: center; gap: 7px; min-width: 0; margin-left: auto; white-space: nowrap; }`;
   document.head.appendChild(style);
