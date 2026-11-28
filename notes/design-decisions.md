@@ -2176,4 +2176,6 @@ alliance-time forms it opened go to the admin menu (to be designed).
   the top20/50/100 apply to all of them at once".
 - Every board the same, the alliance boards included (Roxanne, 29 Nov: "the leaderboards will have the same format, with
   the pic and everything the same"): an alliance shows its game badge where a player's picture goes.
+- Phone and computer differ (Roxanne, 29 Nov): "For the mobile we can only see 1 leaderboard at a time so no filters, but
+  we need to be able to select them, on the pc we need the filter and the order".
 
