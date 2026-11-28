@@ -2110,3 +2110,11 @@ alliance-time forms it opened go to the admin menu (to be designed).
   and edit, they swap places, and the edit has the design we agreed on? What's an edit on that line doing there?" Edit
   takes Add results' place in the event's head, drawn the same way (the site's edit icon over its word), for every
   event's results; Cancel and Save stay on the tab line while editing.
+- Bear, Crazy Joe and Mercenaries times (Roxanne, 28 Nov, the timeline mockup rejected: "that looks terrible. Absolutely
+  terrible ... there won't be a timeline like this ... because it's only 2 things, it happens every 2 days. We're not gonna
+  show a huge timeline for this. The edit will stay on the right, like where the results, add results are ... edit goes top
+  right, and we're just gonna have DVL BT1. I said it a million times ... Bear trap BT, that's the name in game. BT1, BT2,
+  and then the time for them. The follow another trap can just go underneath." Same practice for Mercenaries and Crazy Joe.
+  No results for traps: "if people are that crazy, then we'll come back and add results ... Maybe we will allow them to
+  record how much they scored in their rallies ... But that will be like a personal thing, not for us, not for everyone to
+  see."
