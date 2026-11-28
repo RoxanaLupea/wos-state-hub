@@ -321,10 +321,13 @@ function calendarBody(range: { from: number; to: number }): string {
   }
   // A week either side, so a bar reaching into the view is whole.
   const runs = runsBetween(range.from - 8, range.to + 8);
-  const bars = buildBarsForRange(runs, range.from, range.to, barOptions());
   if (view.calendarView === 'week') {
-    return weekView(startOfWeek(view.focusDay), bars, weekRowOptions());
+    // The week follows the month (Roxanne, 28 Nov night: "It's exactly like the month, but for a week"): its bars are
+    // built over the weeks around it, as the month builds them, so a bar going on past the week is drawn the same way.
+    const weekBars = buildBarsForRange(runsBetween(range.from - 15, range.to + 15), range.from - 7, range.to + 7, barOptions());
+    return weekView(startOfWeek(view.focusDay), weekBars, weekRowOptions());
   }
+  const bars = buildBarsForRange(runs, range.from, range.to, barOptions());
   const { year, month } = yearAndMonthOf(view.focusDay);
   return monthView(year, month, bars, weekRowOptions());
 }

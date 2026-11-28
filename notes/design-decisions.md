@@ -2010,6 +2010,8 @@ alliance-time forms it opened go to the admin menu (to be designed).
   giving me white horns. And also the records, the whatever history you're keeping, that's not a thing." No list of
   earlier runs on the tab; the horns are the gold horn (items/horn-gold).
 - Week view (Roxanne, 28 Nov night): "the week should just follow the month. It's exactly like the month, but for a week."
+  Invites on the computer (Roxanne, 28 Nov): "it's fine even if it doesn't fit right now, because that is one of the things
+  we have to redesign, because they were designed on the bad format resolution thing."
 - Alliance times are added, never placeholders (Roxanne, 28 Nov): "for bear, just like the legions and mercenaries and
   everything, we should be able to add a time and select the alliance we're gonna play in ... if both DVL are full, then
   we can add the academies too. They're optional ... We should be able to add them, but they shouldn't appear there if we
