@@ -1058,7 +1058,18 @@ const playerSources: PlayerSources = {
     const found = await lookUpGameAccount(id);
     return found ? { id, name: found.name, avatar: found.avatar, alliance: found.alliance } : null;
   },
-  tagPill: tag => allianceTagPill(tag, alliancesStillHere(alliances))
+  tagPill: tag => allianceTagPill(tag, alliancesStillHere(alliances)),
+  // An invite's contact may also be a player already on the transfer lists, or one of the state's alliances.
+  listedPlayers: () => Array.from(new Map(invites.map(one =>
+    [one.playerId, { id: one.playerId, name: one.name || one.playerId, avatar: one.avatar, alliance: null }])).values()),
+  stateAlliances: () => {
+    const known = alliancesStillHere(alliances).map(one => ({ tag: one.tag, name: one.name }));
+    const tags = new Set(known.map(one => one.tag));
+    for (const player of statePlayers() ?? []) {
+      if (player.alliance && !tags.has(player.alliance)) { tags.add(player.alliance); known.push({ tag: player.alliance, name: '' }); }
+    }
+    return known;
+  }
 };
 
 // The SvS (or Sunfire, as the Transfers setting says) that comes before a transfer, as

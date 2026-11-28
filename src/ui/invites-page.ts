@@ -285,7 +285,8 @@ function listSection(list: InviteList, shown: Shown, context: InvitesContext, al
       editing: state.editing && context.mayChangeLists ? {
         inGroup: group !== null,
         groupPickOpen: state.groupPickFor === invite.id,
-        groupPick: state.groupPickFor === invite.id ? groupPick(invite, all, colours) : ''
+        groupPick: state.groupPickFor === invite.id ? groupPick(invite, all, colours) : '',
+        contact: contactSearch(contactSearchKey(invite.id), contactShown(invite), true)
       } : null,
       statusPickOpen: state.statusPickFor === invite.id,
       tipOpen: state.tipFor === invite.id
@@ -352,6 +353,42 @@ function managerPart(shown: Shown, context: InvitesContext): string {
 }
 
 const MANAGER_SEARCH = 'transfer-manager';
+
+// An invite's contact (Roxanne, 26 and 28 Nov): "we either add an alliance or a name", the name
+// one of our state's players or a player already on the transfer lists, the alliance one of the
+// state's. Picked with the site's player search, in Add and on each row while editing.
+const ADD_CONTACT_SEARCH = 'invite-add-contact';
+const contactSearchKey = (id: number) => 'invite-contact-' + id;
+
+function contactShown(invite: Invite): FoundPlayer | null {
+  if (invite.contactPlayerId || invite.contactName) {
+    return { id: invite.contactPlayerId, name: invite.contactName, avatar: null, alliance: invite.contactTag || null };
+  }
+  return invite.contactTag ? { id: 'alliance:' + invite.contactTag, name: invite.contactTag, avatar: null, alliance: invite.contactTag, isAlliance: true } : null;
+}
+
+// The contact boxes drawn while editing, forgotten when editing ends.
+const contactKeys = new Set<string>();
+
+// In Add it is the pop-up's own box; on a row, the small glass box the contact already had in the
+// accepted mockup (invites_status.py, ".con.editable"), the contact typed in it.
+function contactSearch(key: string, shown: FoundPlayer | null, onRow = false): string {
+  contactKeys.add(key);
+  return playerSearchField({ key, label: 'Contact', placeholder: 'Contact', picture: !onRow, contact: true, shown,
+    fieldClass: onRow ? 'con-field' : undefined });
+}
+
+// The contact's fields as picked: undefined when the box was not touched.
+function contactFields(key: string): Record<string, unknown> | undefined {
+  const choice = playerSearchChoice(key);
+  if (choice === undefined) return undefined;
+  if (choice === null) {
+    if (playerSearchTyped(key)?.trim()) throw new Error('Pick the contact from the players and alliances found.');
+    return { contact_tag: null, contact_name: null, contact_player_id: null };
+  }
+  if (choice.isAlliance) return { contact_tag: choice.alliance, contact_name: null, contact_player_id: null };
+  return { contact_tag: choice.alliance, contact_name: choice.name, contact_player_id: Number(choice.id) || null };
+}
 
 const transferDraft: { cap?: string; type?: 'ordinary' | 'leading' } = {};
 
@@ -455,7 +492,8 @@ function addPopup(popup: Extract<Popup, { kind: 'add' }>, shown: Shown): string 
   return '<div class="leave-prompt" data-invite-popup-close><div class="leave-prompt-box glass add-invite from-bottom" role="dialog" aria-modal="true">' +
     '<div class="pp adding"><section class="add"><h2>Add player</h2>' +
     `<div class="add-id"><input class="info-field id-entry" id="invite-add-id" data-invite-add-id inputmode="numeric" autocomplete="off" placeholder="In-game ID"` +
-    ` aria-label="In-game ID" value="${escapeForPage(popup.id)}"></div>` + answer + note + kinds +
+    ` aria-label="In-game ID" value="${escapeForPage(popup.id)}"></div>` + answer + note +
+    (found && !listed ? `<div class="add-contact">${contactSearch(ADD_CONTACT_SEARCH, null)}</div>` : '') + kinds +
     '<div class="saverow"><button type="button" class="ghost-button" data-invite-popup-close>Cancel</button>' +
     `<button type="button" class="primary-button save" data-invite-add-save${canSave ? '' : ' disabled'}>Save</button></div>` +
     (state.problem ? `<p class="add-answer problem">${escapeForPage(state.problem)}</p>` : '') +
@@ -717,6 +755,8 @@ export function stepTransfer(context: InvitesContext, direction: number, page: '
 
 function leaveEditing(): void {
   state.editing = false;
+  for (const key of Array.from(contactKeys)) forgetPlayerSearch(key);
+  contactKeys.clear();
   state.groupDraft.clear();
   state.groupPickFor = null;
   leaveCardEditing();
@@ -784,6 +824,8 @@ async function saveGroups(shown: Shown, stayEditing = false): Promise<void> {
     if (original.groupNumber !== group) fields.group_number = group;
     const position = newPosition.get(invite.id);
     if (position !== undefined && position !== original.position) fields.position = position;
+    const contact = contactFields(contactSearchKey(invite.id));
+    if (contact) Object.assign(fields, contact);
     if (Object.keys(fields).length) changes.push(changeInvite(invite.id, fields));
   }
   await Promise.all(changes);
@@ -984,7 +1026,8 @@ function handlePopupClick(target: HTMLElement, context: InvitesContext, shown: S
       popup.saving = true;
       context.redraw();
       void run(context, async () => {
-        await addInvite(shown.date, popup.id, chosen, (last?.position ?? 0) + 1);
+        await addInvite(shown.date, popup.id, chosen, (last?.position ?? 0) + 1, contactFields(ADD_CONTACT_SEARCH) ?? {});
+        forgetPlayerSearch(ADD_CONTACT_SEARCH);
         state.popup = null;
       }).then(() => { if (state.popup?.kind === 'add') state.popup.saving = false; });
     }
@@ -1053,6 +1096,12 @@ export function handleInvitesInput(target: HTMLElement, context: InvitesContext)
     keepTyping();
     return true;
   }
+  // The lists' Save lights once a contact is typed.
+  if (target instanceof HTMLInputElement && target.matches('.con.editable [data-player-search-input]')) {
+    const save = document.querySelector<HTMLButtonElement>('[data-invites-edit="save"]');
+    if (save) save.disabled = false;
+    return true;
+  }
   // The card's Save lights once the transfer manager is typed (player-search.ts lists the
   // players found).
   if (target instanceof HTMLInputElement && target.matches('.tstat [data-player-search-input]')) {
@@ -1080,7 +1129,7 @@ function keepTyping(): void {
 
 // The lists' Save is lit once a group changed; the card's once one of its settings did.
 export function invitesSaveLit(): boolean {
-  return state.groupDraft.size > 0;
+  return state.groupDraft.size > 0 || Array.from(contactKeys).some(key => playerSearchChoice(key) !== undefined);
 }
 
 function cardSaveLit(): boolean {

@@ -99,10 +99,11 @@ export async function transferIdOf(date: string): Promise<number> {
   return Number(made.data.id);
 }
 
-export async function addInvite(date: string, playerId: string, list: InviteList, position: number): Promise<void> {
+export async function addInvite(date: string, playerId: string, list: InviteList, position: number,
+  contact: Record<string, unknown> = {}): Promise<void> {
   const windowId = await transferIdOf(date);
   const { error } = await database().from('transfer_invites')
-    .insert({ window_id: windowId, player_id: Number(playerId), list, position });
+    .insert({ window_id: windowId, player_id: Number(playerId), list, position, ...contact });
   if (error) throw new Error('Could not add the player: ' + error.message);
 }
 

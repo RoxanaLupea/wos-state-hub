@@ -8,7 +8,9 @@ import './player-search.css';
 import { escapeForPage } from './escape.ts';
 import { pictureOf } from './player-profile.ts';
 
-export interface FoundPlayer { id: string; name: string; avatar: string | null; alliance: string | null }
+export interface FoundPlayer { id: string; name: string; avatar: string | null; alliance: string | null;
+  // A contact on the Invites can be an alliance instead of a player: its tag is in alliance.
+  isAlliance?: boolean }
 
 export interface PlayerSources {
   // The state's players (its alliances' rosters); null while they are being read.
@@ -16,6 +18,9 @@ export interface PlayerSources {
   lookUp(id: string): Promise<FoundPlayer | null>;
   // An alliance tag as the site draws it.
   tagPill(tag: string): string;
+  // For an invite's contact: the players already on the transfer lists, and the state's alliances.
+  listedPlayers?(): FoundPlayer[];
+  stateAlliances?(): { tag: string; name: string }[];
 }
 
 interface SearchState {
@@ -51,6 +56,10 @@ export interface SearchFieldOptions {
   picture?: boolean;
   // The name in the box as the game writes it, with its alliance: "[DVL]name".
   gameWriting?: boolean;
+  // An invite's contact (Roxanne, 28 Nov: "The contact can be a name or an alliance ... The name has to
+  // be from our state members, or ... names that are already on the transfer list"): the list also
+  // holds the players on the transfer lists and the state's alliances.
+  contact?: boolean;
 }
 
 function asGameWrites(player: FoundPlayer): string {
@@ -62,7 +71,7 @@ export function playerSearchField(options: SearchFieldOptions): string {
   if (searches.get(options.key)?.origin !== undefined && searches.get(options.key)?.origin !== origin) forgetPlayerSearch(options.key);
   const search = searches.get(options.key);
   const player = search ? search.chosen : options.shown;
-  const nameOf = (one: FoundPlayer) => options.gameWriting ? asGameWrites(one) : one.name;
+  const nameOf = (one: FoundPlayer) => one.isAlliance ? one.alliance ?? '' : options.gameWriting ? asGameWrites(one) : one.name;
   const typed = search ? search.typed : options.shown ? nameOf(options.shown) : '';
   const names = options.formNames;
   const hidden = names
@@ -72,8 +81,9 @@ export function playerSearchField(options: SearchFieldOptions): string {
     : '';
   const list = search && !search.chosen && search.listMarkup ? search.listMarkup : '';
   return `<span class="player-search${options.className ? ' ' + options.className : ''}${options.picture ? ' with-picture' : ''}"` +
-    ` data-player-search="${escapeForPage(options.key)}" data-origin="${escapeForPage(origin)}"${options.gameWriting ? ' data-game-writing' : ''}>` +
-    (options.picture ? `<span class="ps-pic">${player ? pictureOf(player.avatar, player.name) : ''}</span>` : '') +
+    ` data-player-search="${escapeForPage(options.key)}" data-origin="${escapeForPage(origin)}"${options.gameWriting ? ' data-game-writing' : ''}` +
+    `${options.contact ? ' data-contact' : ''}>` +
+    (options.picture ? `<span class="ps-pic">${player && !player.isAlliance ? pictureOf(player.avatar, player.name) : ''}</span>` : '') +
     `<input class="${options.fieldClass ?? 'info-field'} ps-field" data-player-search-input autocomplete="off" spellcheck="false" placeholder="${escapeForPage(options.placeholder)}"` +
     ` aria-label="${escapeForPage(options.label)}" value="${escapeForPage(typed)}">` + hidden +
     `<span class="ps-list" role="listbox"${list ? '' : ' hidden'}>${list}</span></span>`;
@@ -97,6 +107,10 @@ export function forgetPlayerSearch(key: string): void {
 }
 
 function optionMarkup(player: FoundPlayer, sources: PlayerSources): string {
+  if (player.isAlliance) {
+    return `<button type="button" class="ps-option alliance" data-player-pick="${escapeForPage(player.id)}">` +
+      `<span class="ps-who">${sources.tagPill(player.alliance ?? '')}<span class="ps-name">${escapeForPage(player.name)}</span></span></button>`;
+  }
   return `<button type="button" class="ps-option" data-player-pick="${escapeForPage(player.id)}">` +
     `<span class="ps-who"><span class="ps-pic">${pictureOf(player.avatar, player.name)}</span><span class="ps-name">${escapeForPage(player.name)}</span></span>` +
     `${player.alliance ? sources.tagPill(player.alliance) : ''}</button>`;
@@ -112,6 +126,12 @@ function matchesOf(typed: string, people: FoundPlayer[]): FoundPlayer[] {
   const starts = people.filter(one => one.name.toLowerCase().startsWith(wanted));
   const holds = people.filter(one => !one.name.toLowerCase().startsWith(wanted) && one.name.toLowerCase().includes(wanted));
   return [...starts, ...holds].slice(0, 6);
+}
+
+// The state's players with the players on the transfer lists who are not among them.
+function withListed(state: FoundPlayer[], listed: FoundPlayer[]): FoundPlayer[] {
+  const known = new Set(state.map(one => one.id));
+  return [...state, ...listed.filter(one => one.id && !known.has(one.id))];
 }
 
 function showList(box: HTMLElement, search: SearchState): void {
@@ -167,12 +187,20 @@ export function handlePlayerSearchInput(target: HTMLElement, sources: PlayerSour
       }, 350);
     }
   } else {
-    const people = sources.statePlayers();
+    const isContact = box.hasAttribute('data-contact');
+    const state = sources.statePlayers();
+    const people = state && isContact ? withListed(state, sources.listedPlayers?.() ?? []) : state;
     if (!people) search.listMarkup = noteMarkup('Reading the state\'s players.');
     else {
-      search.listed = matchesOf(typed, people);
+      // A contact: the alliances whose tag or name starts with what is typed come first.
+      const wanted = typed.toLowerCase();
+      const teams: FoundPlayer[] = isContact ? (sources.stateAlliances?.() ?? [])
+        .filter(one => one.tag.toLowerCase().startsWith(wanted) || one.name.toLowerCase().startsWith(wanted)).slice(0, 3)
+        .map(one => ({ id: 'alliance:' + one.tag, name: one.name || one.tag, avatar: null, alliance: one.tag, isAlliance: true })) : [];
+      search.listed = [...teams, ...matchesOf(typed, people)].slice(0, 6);
       search.listMarkup = search.listed.length ? search.listed.map(one => optionMarkup(one, sources)).join('')
-        : noteMarkup('No player of the state has this name. Type the in-game ID instead.');
+        : noteMarkup(isContact ? 'No player or alliance of the state has this name. Type the in-game ID instead.'
+          : 'No player of the state has this name. Type the in-game ID instead.');
     }
   }
   showList(box, search);
@@ -197,11 +225,11 @@ export function handlePlayerSearchClick(target: HTMLElement): string | null {
   const player = search?.listed.find(one => one.id === option.dataset.playerPick);
   if (!search || !player) return null;
   search.chosen = player;
-  search.typed = box.hasAttribute('data-game-writing') ? asGameWrites(player) : player.name;
+  search.typed = player.isAlliance ? player.alliance ?? '' : box.hasAttribute('data-game-writing') ? asGameWrites(player) : player.name;
   const field = box.querySelector<HTMLInputElement>('[data-player-search-input]');
   if (field) field.value = search.typed;
   const picture = box.querySelector<HTMLElement>(':scope > .ps-pic');
-  if (picture) picture.innerHTML = pictureOf(player.avatar, player.name);
+  if (picture) picture.innerHTML = player.isAlliance ? '' : pictureOf(player.avatar, player.name);
   showList(box, search);
   fillHidden(box, search);
   return key;

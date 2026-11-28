@@ -122,7 +122,9 @@ export interface RowOptions {
   compact: boolean;
   canMove: boolean;
   canSetStatus: boolean;
-  editing: { inGroup: boolean; groupPickOpen: boolean; groupPick: string } | null;
+  // While editing, the contact is the search box that picks it (Roxanne, 28 Nov: "I am supposed to be
+  // able to edit the contact when I want to edit a player").
+  editing: { inGroup: boolean; groupPickOpen: boolean; groupPick: string; contact: string } | null;
   // The status list opened under the status.
   statusPickOpen: boolean;
   tipOpen: boolean;
@@ -218,7 +220,7 @@ export function inviteRow(options: RowOptions): string {
     `<div class="cn t">${shortNumber(invite.migrantScore)}</div>` +
     `<div class="cstc">${invite.state ?? ''}</div>` +
     `<div class="cpw">${options.editing ? '' : `<span class="pwn">${power}</span>`}${options.compact ? status : ''}</div>` +
-    `<div class="side">${options.compact ? '' : status}<div class="con">${contactOf(invite, options.alliances)}</div></div>` +
+    `<div class="side">${options.compact ? '' : status}<div class="con${options.editing ? ' editable' : ''}">${options.editing ? options.editing.contact + (invite.contactName ? allianceTagPill(invite.contactTag, options.alliances) : '') : contactOf(invite, options.alliances)}</div></div>` +
     `<div class="line2"><div class="troops">${troops}</div><div class="vals">` +
       `<div><i>Kills</i><b>${shortNumber(invite.kills)}</b></div>` +
       `<div><i>Labyrinth</i><b>${invite.labyrinth !== null ? invite.labyrinth.toLocaleString('en-US') : ''}</b></div>` +
