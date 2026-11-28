@@ -2155,3 +2155,5 @@ alliance-time forms it opened go to the admin menu (to be designed).
 - Foundry's and Canyon's legion times get the small UTC too (Roxanne, 28 Nov: "Yes").
 - No UTC on the timelines after all (Roxanne, 28 Nov: "do not add utc in the timeline, I was wrong, remove them"):
   taken off the legion times and off Bear, Crazy Joe and Mercenaries.
+- Showdown keeps only our own MVP of each day (Roxanne, 28 Nov, asked how to record an opponent's MVP: "We will not
+  register the other [MVP], only if we have it"). A day the opponent's player was MVP shows no MVP.
