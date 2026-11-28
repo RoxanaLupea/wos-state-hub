@@ -1,24 +1,93 @@
 # Mercenary Prestige
 
-Guide material, looked up 28 Nov 2026 at Roxanne's request. Not her confirmation: her screenshots from 1252 (running
-now) confirm or correct it. Sources: wiki.wosforge.org/wiki/Mercenary_Prestige (6 days old), heaven-guardian.com
-Mercenary Prestige guide (2026), outof.games guide (work in progress, its picture outdated), whiteoutsurvival-community.com.
+## Seen in game (Roxanne's screenshots, state 1252, 28 Nov 2026)
+Source: her 21 screenshots on the screenshots branch, mercenary-prestige/2026-11-28-1252-*.png.
 
-## The event
+### Names
+- The event: Mercenary Prestige. Its personal part is Mercenary Challenge (Personal); its alliance part is Elite
+  Bounties (Alliance). The enemies are Phaethon Soldiers (Lv. 1 is a Phaethon Scout); the bosses are Phaethon Captains.
+- Difficulties: Champion's Initiation, Epic Initiation, Legend's Initiation, Fearless; each has Easy, Normal, Hard,
+  Nightmare and Insane (1 to 5 stars).
+- Her account: Champion's and Epic all cleared, Legend's Easy cleared, Legend's Normal chosen (the pin), Legend's Hard
+  to Insane and Fearless locked.
+- Timer at the time: 2d 07:00 left (personal) and 2d 06:56 (alliance), sent 17:07 UTC.
+
+### Rules (in-game text)
+- Mercenary Challenge (Personal): chiefs can attempt it on multiple difficulties. Chiefs who scout and defeat the
+  Phaethon Soldiers earn rewards depending on the level of defeated enemies. Chiefs can request rallies from allies
+  against Phaethon Soldiers above a certain level; each request needs a Mercenary Contract. Chiefs receive 5 Mercenary
+  Contracts at the start of the event; unused contracts are removed at the end.
+- Elite Bounties (Alliance): R4 or higher officers of alliances where enough members have defeated a certain number of
+  high-level Phaethon Soldiers can ask Gina's Eagles for the right to challenge a Phaethon Captain. All alliance members
+  can then take part. Defeating a Phaethon Captain earns big rewards for all alliance participants.
+- Scouting costs 15 Stamina. Lv. 1 Phaethon Scout on Legend's Normal: recommended power 228.4M.
+- Rewards are based on the highest level enemy defeated and are mailed after the event (not added up per stage).
+
+### Stage rewards, Legend's Initiation Normal (the level with her pin; other levels differ)
+Items as the icons show them: Fire Crystal; grey chest with "?" (orange tile); gold chest (orange tile); hero shard
+(gold puzzle piece, orange tile); 100 Gems (purple tile); 1 h speedup; 5K Hero EXP; resources chest (blue tile).
+| Lv. | Fire Crystal | Grey chest | Gold chest | Shards | 100 Gems | 1 h speedups | 5K EXP | Resources chest |
+|---|---|---|---|---|---|---|---|---|
+| 1 | | | | | | | 2 | 24 |
+| 2 | | | | | | | 4 | 48 |
+| 3 | | | | | | 12 | 6 | 72 |
+| 4 | | | | | | 12 | 8 | 96 |
+| 5 | 15 | | | 1 | 16 | 13 | 10 | 120 |
+| 6 | 17 | | | 1 | 16 | 13 | 12 | 144 |
+| 7 | 19 | | | 1 | 16 | 13 | 14 | 168 |
+| 8 | 21 | | | 2 | 19 | 14 | 16 | 192 |
+| 9 | 23 | | | 2 | 19 | 14 | 18 | 216 |
+| 10 | 26 | | 9 | 3 | 22 | 15 | 20 | 240 |
+| 11 | 29 | | 9 | 3 | 22 | 15 | 22 | 264 |
+| 12 | 31 | | 9 | 3 | 22 | 15 | 24 | 288 |
+| 13 | 34 | | 9 | 4 | 26 | 16 | 26 | 312 |
+| 14 | 37 | | 9 | 4 | 26 | 16 | 28 | 336 |
+| 15 | 40 | 2 | 10 | 5 | 30 | 17 | 30 | 360 |
+| 16 | 43 | 2 | 10 | 5 | 34 | 17 | 32 | 384 |
+| 17 | 46 | 3 | 10 | 5 | 37 | 17 | 34 | 408 |
+| 18 | 48 | 3 | 10 | 6 | 43 | 18 | 36 | 432 |
+| 19 | 51 | 4 | 10 | 6 | 47 | 18 | 38 | 456 |
+| 20 | 54 | 4 | 11 | 7 | 49 | 19 | 40 | 480 |
+| 21 | 57 | 5 | 11 | 7 | 55 | 21 | 42 | 504 |
+| 22 | 60 | 5 | 11 | 8 | 61 | 23 | 44 | 528 |
+| 23 | 63 | 6 | 11 | 9 | 67 | 25 | 46 | 552 |
+| 24 | 66 | 6 | 11 | 11 | 73 | 27 | 48 | 576 |
+| 25 | 69 | 7 | 12 | 15 | 79 | 29 | 50 | 600 |
+The Challenge pop-up for Legend's Normal shows the Lv. 25 row as its preview (69, 7, 12, 15, 79...).
+
+### Phaethon Captains (Elite Bounties)
+"All participants have a chance to obtain this after defeating the Captain." Unlock: the number of alliance members who
+defeated a personal target of that level on that difficulty or higher. Progress shown is her alliance's in 1252.
+| Lv. | Captain | Shards | 10 Gems | 1 h speedups | Hero EXP | Resources chest | Unlock condition |
+|---|---|---|---|---|---|---|---|
+| 1 | Dr. Toxin Theodore | 2 | 10 | 1 | 1K ×5 | ×50 (green tile) | 10 members, Lv. 5, Champion's Easy or higher (3/10) |
+| 2 | Zenobia Queen of Violence | 2 | 10 | 1 | 1K ×10 | ×50 (green tile) | 10 members, Lv. 5, Champion's Normal or higher (2/10) |
+| 3 | Helios Cannon | 2 | 10 | 2 | 1K ×15 | ×15 (blue tile) | 15 members, Lv. 10, Champion's Normal or higher (0/15) |
+| 4 | Callisto Mark II | 2 | 10 | 2 | 5K ×4 | ×20 (blue tile) | 15 members, Lv. 15, Champion's Hard or higher (0/15) |
+| 5 | Behemoth | 2 | 10 | 3 | 10K ×3 | ×30 (blue tile) | 20 members, Lv. 20, Champion's Nightmare or higher (0/20) |
+
+## Guide material (looked up 28 Nov 2026, before her screenshots)
+Not her confirmation. Checked against her screenshots: the Legends Normal row below matches her Lv. 25 row exactly,
+so the wosforge table gives each level's Lv. 25 reward, not a total. The Captains table matches hers, but the game
+says participants have a chance at the rewards, not that everyone gets them. Not seen in game yet: +1 contract per
+help answered, the stamina for solo and rally attacks, the 30 minutes for a Captain, and every 5th stage being harder.
+Sources: wiki.wosforge.org/wiki/Mercenary_Prestige, heaven-guardian.com, outof.games, whiteoutsurvival-community.com.
+
+### The event
 - Every 4 weeks, 3 days (our schedule: seen in game 14–16 Nov 2026).
 - Two parts: personal (each player's own 25 Phaethon Mercenaries) and alliance (the Phaethon Captains, the bosses an
   R4 or R5 calls).
 
-## Personal
+### Personal
 - A difficulty is chosen at the start and stays locked for the event: a tier (Champions, Epic, Legends, Fearless) and a
   level in it (Easy, Normal, Hard, Nightmare, Insane). The next level opens by clearing the current one in an earlier
   event. Fearless opens for states after Generation 7 heroes.
 - 25 stages; every 5th (5, 10, 15, 20, 25) is harder.
 - Scouting costs 15 Stamina; the mercenary stays on the map 1 hour. Solo attack +10 Stamina, rally +25 (Gina 4★: 8 and
   20). 5 free Mercenary Contracts (help requests) at the start, +1 for each help answered.
-- Rewards per stage: not found in any guide (each stage gives a victory reward; amounts not published).
+- Rewards per stage: not in any guide; the game shows them (see Legend's Normal above).
 
-### Rewards for the whole difficulty (wosforge table)
+### Lv. 25 reward of each level (wosforge table)
 | Tier | Level | Fire Crystal | Verity chests | Materials chests | Mythic hero shards | Gems | 1h speedups | Hero XP | Resources chest |
 |---|---|---|---|---|---|---|---|---|---|
 | Champions | Easy | — | — | — | 5 | 2,000 | 18 | 50,000 | Lv.1 ×500 |
@@ -45,7 +114,7 @@ The heaven-guardian guide agrees on the Fire Crystals, chests, shards and speedu
 Fearless. The game's Stage Rewards Preview (outof.games picture, older) shows Champion's Initiation and Legend's
 Initiation with the same Champions amounts.
 
-## Alliance: the Phaethon Captains
+### Alliance: the Phaethon Captains
 - Called by an R4 or R5 once enough members have defeated high-level stages (the number is not published). Calling one
   mails every member and opens 30 minutes; members attack with single marches. Everyone who hit it is rewarded when it
   falls. Each Captain is defeated once per event; one that survives its 30 minutes can be called again.
@@ -57,5 +126,3 @@ Initiation with the same Champions amounts.
 | 4 | Callisto Mark II | 2 | 100 | 2 | 20,000 | Lv.2 ×20 |
 | 5 | Behemoth | 2 | 100 | 3 | 30,000 | Lv.2 ×30 |
 
-## Still to confirm from Roxanne's screenshots (1252, 28 Nov)
-- The 25 stages' own rewards; the difficulty she sees and its reward; the Captains and how many members unlock them.
