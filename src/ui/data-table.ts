@@ -3,6 +3,7 @@
 // that opens in place. They carry the information until each page is designed.
 import './data-table.css';
 import { timeField } from './time-field.ts';
+import { EDIT_ICON } from './edit-icon.ts';
 import { escapeForPage } from './escape.ts';
 import type { Row } from '../data/records.ts';
 
@@ -65,7 +66,8 @@ function smallIcon(paths: string): string {
     ` stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 }
 const ROW_ICONS: Record<string, string> = {
-  change: smallIcon('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
+  // The site's edit icon, never a pencil (Roxanne, 28 Nov).
+  change: EDIT_ICON.replace('class="edit-icon"', 'class="row-icon edit-icon"'),
   flag: smallIcon('<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>'),
   approve: smallIcon('<path d="M4.5 12.5l5 5L19.5 6.5"/>'),
   status: smallIcon('<path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4h4"/>')

@@ -63,7 +63,7 @@ import {
 import {
   allianceTimesAsk, allianceTimesHead, allianceTimesRows, freeSlots, type AllianceTimeEntry, type AllianceTimesRowsOptions
 } from './ui/alliance-times-rows.ts';
-import { EDIT_ICON, PENCIL_ICON, allianceTimeForm, dateChangeForm, editButton, fortForm, pencilButton, scheduleForm } from './ui/edit-forms.ts';
+import { EDIT_ICON, allianceTimeForm, dateChangeForm, editButton, fortForm, pencilButton, scheduleForm } from './ui/edit-forms.ts';
 import { deleteRow, loadRows, saveRow, type Row } from './data/records.ts';
 import { removeGameAccount, saveGameAccount, setGameAccountKinds } from './data/player-profile.ts';
 import {
@@ -870,8 +870,8 @@ function fortProblemLine(): string {
 // State managers and admins plan the forts: the pencil switches picking in place on.
 function fortressPencil(): string {
   return managesState(person)
-    ? `<button type="button" class="pencil-button${view.fortressEditing ? ' on' : ''}" data-fortress-edit` +
-      ` aria-label="Plan the forts" title="Plan the forts">${PENCIL_ICON}</button>`
+    ? `<button type="button" class="edit-button${view.fortressEditing ? ' on' : ''}" data-fortress-edit title="Plan the forts">` +
+      `${EDIT_ICON}<span><span class="words">Edit</span></span></button>`
     : '';
 }
 

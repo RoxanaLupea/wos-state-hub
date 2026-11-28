@@ -51,8 +51,8 @@
 .fort-card-credit {
   font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted);
 }
-.fort-board-title .pencil-button { margin-left: 8px; vertical-align: middle; }
-.fort-board-title .pencil-button.on { color: var(--event-mark); background: rgba(255, 255, 255, 0.1); }
+.fort-board-title .edit-button { margin-left: 12px; vertical-align: middle; }
+.fort-board-title .edit-button.on .words { color: var(--event-mark); }
 /* Planning in place. The choices are drawn as the alliances' own labels, so what is
    picked looks like what it makes; the picked one is ringed. */
 .fort-card.editable, .fort-cell.editable { cursor: pointer; }
@@ -157,7 +157,8 @@
 .fort-season-title span { font-size: 12px; font-weight: 700; color: var(--text-muted); }
 /* The season being played is written in the section's colour. */
 .fort-season-title.now .fort-phase-title { color: var(--event-mark); }
-.fort-season-title .pencil-button.on { color: var(--event-mark); background: rgba(255, 255, 255, 0.1); }
+.fort-season-title .edit-button { margin-left: 12px; vertical-align: middle; }
+.fort-season-title .edit-button.on .words { color: var(--event-mark); }
 .fort-grid { --tile-size: 52px; border-collapse: collapse; margin: 0 auto; }
 .fort-grid th {
   padding: 0 4px 8px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em;

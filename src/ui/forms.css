@@ -24,11 +24,6 @@ select.text-input option { color: #1C2333; }
 .edit-form .form-message:empty { display: none; }
 
 /* The pencil: the cue to edit or add, next to what it changes. */
-.pencil-button {
-  width: 32px; height: 32px; flex: none; display: inline-flex; align-items: center; justify-content: center;
-  border-radius: 999px; border: 1px solid var(--glass-border); background: var(--glass); color: var(--text-muted); cursor: pointer;
-}
-@media (hover: hover) { .pencil-button:hover { color: var(--text); background: rgba(255, 255, 255, 0.1); } }
 
 /* The sign-in page: a fixed title, Discord first and filled, Google outlined, and
    "Continue as a guest" under a line. */
