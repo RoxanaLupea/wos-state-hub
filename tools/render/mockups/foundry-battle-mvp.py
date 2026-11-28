@@ -28,6 +28,12 @@ MOCK = r"""
     .foundry-result .fb-mvps.five .fb-mvp .name, .foundry-result .fb-mvps.five .fb-mvp .amount { font-size: 11.5px; }
     .bmvp-c { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 12px; border-radius: 10px;
       background: rgba(10,14,26,0.40); box-shadow: inset 0 0 0 1px rgba(246,214,106,0.45); }
+    .bmvp-d { display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: 22px; }
+    .bmvp-d .what { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #F6D66A; }
+    .bmvp-d .pic { margin-top: 8px; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.1); box-shadow: 0 0 0 2.5px #F6D66A, 0 0 16px rgba(246,214,106,0.35); font-size: 24px; font-weight: 800; color: #fff; }
+    .bmvp-d .name { margin-top: 8px; font-size: 15px; font-weight: 800; color: var(--text); } .bmvp-d .name i { font-style: normal; color: var(--text-muted); }
+    .bmvp-d .amount { margin-top: 2px; font-size: 15px; font-weight: 800; color: #F4CF63; font-variant-numeric: tabular-nums; }
     .bmvp-c em { font-style: normal; font-size: 11.5px; font-weight: 800; color: #F6D66A; white-space: nowrap; letter-spacing: .02em; }
     .bmvp-c .bm-side { display: flex; align-items: center; gap: 7px; min-width: 0; margin-left: auto; white-space: nowrap; }`;
   document.head.appendChild(style);
@@ -47,6 +53,12 @@ MOCK = r"""
       `<div class="bmvp bmvp-c"><em>Battle MVP</em><span class="bm-side">${pic}<span class="who"><i>[MIS]</i>Kraken</span>` +
       `<span class="score">211,300</span></span></div>`);
   }
+  if (option === 'D') {
+    // Her idea (28 Nov): the battle MVP in place of the "MVPs" title, centred and bigger than the four under it.
+    document.querySelector('.foundry-result .fb-mvps-title').outerHTML =
+      `<div class="bmvp-d"><span class="what">Battle MVP</span><span class="pic">K</span><span class="name"><i>[MIS]</i>Kraken</span><span class="amount">211,300</span></div>`;
+    document.querySelector('.foundry-result .fb-mvps').style.marginTop = '20px';
+  }
   window.dispatchEvent(new Event('resize'));
 }
 """
@@ -55,7 +67,7 @@ shoot.serve('/tmp/rb', 8841)
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
     for W, H, S, tag in [(384, 832, 2.8125, 'phone'), (1536, 864, 1.25, 'laptop'), (2560, 1440, 1, 'monitor')]:
-        for option in ['A', 'B', 'C']:
+        for option in ['D']:
             pg = page.open_site(b, 8841, W, H, S)
             pg.evaluate(f"window.localStorage.setItem('stateHub.preferences', {json.dumps(json.dumps(PREFS))})"); pg.reload(); pg.clock.run_for(3000); pg.wait_for_selector('.calendar-panel'); pg.clock.run_for(2000)
             pg.evaluate(OPEN, 's-foundry|2026-11-09'); pg.clock.run_for(1500)

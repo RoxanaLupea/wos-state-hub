@@ -2071,3 +2071,6 @@ alliance-time forms it opened go to the admin menu (to be designed).
 - Foundry MVPs (Roxanne, 28 Nov): "I don't think it's necessary to add the alliance for the MVPs because those MVPs are from
   our alliance ... just the name and the score is enough for MVPs." The battle's own MVP (a fifth, ours or theirs): "I don't
   think we're recording that, and I'm not sure if we should. I'm not sure where we can put it." Not recorded for now.
+- Foundry's battle MVP (Roxanne, 28 Nov, after three options): "the battle MVP doesn't belong there, so I'm thinking just
+  replace the text where it says MVPs and put the battle MVP there. You center it and you make it bigger than the others."
+  Mockup: tools/render/mockups/foundry-battle-mvp.py, option D (ours or theirs, so with its alliance tag).
