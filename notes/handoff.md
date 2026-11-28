@@ -30,11 +30,14 @@ chats applied her rules only on the page she was looking at; she found the gaps 
   event, timelines without mail rows), the shops as game cards, SvS results from the numbers, ticket
   lines, Flame and Fangs (Timeline and Shop, its plan with preparation dots and cores, the shop's
   extra day dashed, red colours, its preparation on the calendar as growing dots).
+- Pushed 28 Nov, 16:10 (her yes, build green): DVL and dvl times from Ace007's chat, other alliances' placeholder times
+  removed, Foundry's battle-day card opens its panel, and the alliance-times feature on Foundry's and Canyon's Battle row
+  (follow with the eye, Edit, add with only free choices, remove with the pop-up). Mockups and her words in the notes.
 - Pushed 28 Nov, 04:31 (her yes, build green): Foundry (plain panel, Buildings tab, Rules, Rewards split 4 and 3 by
   colour, no rule line, no Mine, no Alliance times; result banner and times not built), Fishing's rewards as tabs
   (Club bright, skins first), Showdown's Rewards as Daily / Star / Ranking tabs with Daily by colour and Victory Points
   kept for results only, her crops list (notes/crops.md), the mockups (Foundry result, Foundry tabs, Showdown Results).
-- wip-27-nov: same as main; delete it once the live site is checked with her.
+- wip-27-nov: behind main; delete it once the live site is checked with her.
 - screenshots: her game screenshots, a folder per event (no code).
 
 ## Now: the panel audit (27 Nov, night)
