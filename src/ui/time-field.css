@@ -1,0 +1,16 @@
+/* One box for every time and duration (time-field.ts): the box keeps the look of where it sits
+   (svs-field, fb-box, text-input, times-box); inside, each pair of digits and the colons. */
+.time-field.time-field { display: inline-flex; align-items: center; justify-content: center; gap: 0;
+  font-variant-numeric: tabular-nums; cursor: text; }
+.time-field .tf-part { flex: none; width: calc(2ch + 2px); height: 100%; min-height: 0; margin: 0; padding: 0;
+  border: none; border-radius: 3px; background: none; outline: none; box-shadow: none;
+  font: inherit; font-variant-numeric: tabular-nums; letter-spacing: 0; color: inherit; text-align: center; color-scheme: dark; }
+.time-field .tf-part::placeholder { color: var(--text-faint); font-weight: 600; opacity: 1; }
+.time-field .tf-part:focus { background: color-mix(in srgb, var(--section, #7FA8FF) 28%, transparent); }
+.time-field > i { flex: none; padding: 0 1px; font-style: normal; color: inherit; opacity: 0.7; }
+.time-field:focus-within { border-color: var(--section); background: rgba(255, 255, 255, 0.1); }
+
+/* Where a box's text sat on one side, its time sits there too. */
+.time-field.svs-time-field, .foundry-result .fb-row span:last-child .time-field { justify-content: flex-end; }
+.foundry-result .fb-row span:first-child .time-field, .time-field.text-input { justify-content: flex-start; }
+.event-tree .time-field.times-box { display: flex; width: fit-content; }

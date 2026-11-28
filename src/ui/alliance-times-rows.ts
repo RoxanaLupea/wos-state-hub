@@ -9,6 +9,7 @@
 // legion" adds a row where the alliance and the legion are picked apart, then Cancel and Save.
 
 import { escapeForPage } from './escape.ts';
+import { timeField } from './time-field.ts';
 
 export interface AllianceTimeEntry {
   scheduleId: string;
@@ -118,8 +119,8 @@ export function allianceTimesRows(options: AllianceTimesRowsOptions, line: strin
       const bin = `<button type="button" class="quiet-word remove times-remove" style="--word-tint: var(--notice-red)"` +
         ` data-times="remove|${escapeForPage(entry.scheduleId)}" aria-label="Remove ${escapeForPage(entry.tag)} · ${escapeForPage(groupWord)} ${entry.group}">` +
         `${lineIcon(BIN)}</button>`;
-      html += row(`<input class="svs-field times-box" inputmode="numeric" maxlength="5" placeholder="--:--" value="${escapeForPage(time)}"` +
-        ` data-times-box="${escapeForPage(entry.scheduleId)}" aria-label="${escapeForPage(entry.tag)} · ${escapeForPage(groupWord)} ${entry.group}, time in UTC">`,
+      html += row(timeField({ value: time, className: 'svs-field times-box', extra: ` data-times-box="${escapeForPage(entry.scheduleId)}"`,
+        label: `${entry.tag} · ${groupWord} ${entry.group}, time in UTC` }),
         solid, `<span class="times-line">${nameOf(entry, groupWord)}${bin}</span>`);
     }
     draft.adding.forEach((adding, index) => {
@@ -134,8 +135,8 @@ export function allianceTimesRows(options: AllianceTimesRowsOptions, line: strin
       const picks = (choices: [string, string][], chosen: string, data: string) =>
         `<span class="pick-words">${choices.map(([value, text]) =>
           `<button type="button" class="pick-word${value === chosen ? ' on' : ''}" data-times="${data}|${index}|${escapeForPage(value)}">${escapeForPage(text)}</button>`).join('')}</span>`;
-      html += row(`<input class="svs-field times-box" inputmode="numeric" maxlength="5" placeholder="--:--" value="${escapeForPage(adding.time)}"` +
-        ` data-times-box="new|${index}" aria-label="New time in UTC">`, hollow,
+      html += row(timeField({ value: adding.time, className: 'svs-field times-box', extra: ` data-times-box="new|${index}"`,
+        label: 'New time in UTC' }), hollow,
         `<span class="times-picks">${picks(freeAlliances.map(one => [one.id, one.tag]), adding.allianceId, 'pick-alliance')}` +
         `${options.groupCount > 1 ? picks(groups, String(adding.group), 'pick-group') : ''}</span>`);
     });

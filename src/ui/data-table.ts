@@ -2,6 +2,7 @@
 // small spaced capitals and its actions on the same line, a table of rows, and a form
 // that opens in place. They carry the information until each page is designed.
 import './data-table.css';
+import { timeField } from './time-field.ts';
 import { escapeForPage } from './escape.ts';
 import type { Row } from '../data/records.ts';
 
@@ -160,6 +161,10 @@ export function formField(field: Field): string {
       choices.map(([choice, text]) =>
         `<option value="${escapeForPage(choice)}"${choice === value ? ' selected' : ''}>${escapeForPage(text)}</option>`).join('') +
       '</select></label>';
+  }
+  if (field.kind === 'time') {
+    return `<div class="work-field">${label}` +
+      timeField({ name: field.name, value, className: 'text-input', label: field.label, isRequired: field.isRequired }) + '</div>';
   }
   const isWide = field.isWide || field.kind === 'textarea';
   const input = field.kind === 'textarea'

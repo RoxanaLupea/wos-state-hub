@@ -31,7 +31,7 @@ export function personalEntryForm(options: PersonalEntryOptions): string {
     slots.length
       ? { name: 'my_time', label: 'Your slot (UTC)', kind: 'select', value: time,
           choices: [['', 'Not picked'], ...slots.map(slot => [slot, slot] as [string, string])] }
-      : { name: 'my_time', label: 'Your time (UTC)', kind: 'text', value: time, placeholder: '00:00' },
+      : { name: 'my_time', label: 'Your time (UTC)', kind: 'time', value: time },
     { name: 'rank', label: 'Your rank', kind: 'number', value: entry?.rank ?? '' },
     { name: 'note', label: 'Note', kind: 'textarea', value: entry?.note ?? '' }
   ];

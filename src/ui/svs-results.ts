@@ -5,6 +5,7 @@
 // A part that is not recorded is simply not shown.
 import './svs-results.css';
 import { escapeForPage } from './escape.ts';
+import { timeField } from './time-field.ts';
 import { imageUrl } from './event-icon.ts';
 import { allianceByTag } from '../data/alliances.ts';
 import { pageButton } from './edit-forms.ts';
@@ -227,7 +228,8 @@ function holdRow(place: number, hold: SvsHold | null, longest = 1): string {
     `<span class="svs-rank" data-row-number>${place}</span>` +
     field('hold_tag', hold?.tag ?? '', ' maxlength="4" aria-label="Alliance tag"', 'svs-field svs-pill-field') +
     `<span class="svs-track"><i style="--share:${hold ? ((100 * hold.seconds) / longest).toFixed(1) : 0}"></i></span>` +
-    field('hold_time', hold ? holdTime(hold.seconds) : '', ' placeholder="00:00:00" inputmode="numeric" aria-label="Time held"', 'svs-field svs-time-field') +
+    timeField({ name: 'hold_time', value: hold ? holdTime(hold.seconds) : '', withSeconds: true, isDuration: true,
+      className: 'svs-field svs-time-field', label: 'Time held' }) +
   '</div>';
 }
 
@@ -300,17 +302,6 @@ export function secondsOf(text: string): number {
   const parts = text.trim().split(':').map(Number);
   if (!text.trim() || parts.length > 3 || parts.some(part => !Number.isInteger(part) || part < 0)) return NaN;
   return parts.reduce((total, part) => total * 60 + part, 0);
-}
-
-// A time held is typed as digits only, on a phone's number pad: the colons are always
-// there, and each digit comes in from the right, as on a timer (2, 1, 4, 0, 1 reads
-// 00:21:40, then 02:14:01). Deleting a digit takes it back out.
-export function typeHoldTime(input: HTMLInputElement): void {
-  const digits = input.value.replace(/\D/g, '');
-  if (!digits) { input.value = ''; return; }
-  const six = digits.slice(-6).padStart(6, '0');
-  input.value = `${six.slice(0, 2)}:${six.slice(2, 4)}:${six.slice(4)}`;
-  input.setSelectionRange(input.value.length, input.value.length);
 }
 
 // Preparation is won on the totals, once all five days are in.

@@ -142,6 +142,11 @@ there before discussing it again.
 - Contact (Roxanne, 26 Nov): "keep it as contact and we either add an alliance or a name,
   when we add a name we can link it to a player or select the alliance". Contacts seen:
   利姆魯 (RUU, R3, ID 175635265) and Kat (on the same list, ID 155007799).
+  Editing and adding it (Roxanne, 28 Nov): "I am supposed to be able to edit the contact when I want to edit a player, or
+  even add it when I add a player, because that's an input that we give." "The contact can be a name or an alias [alliance].
+  The alias has to be from this state, obviously. The name has to be from our state members, or we can also input names that
+  are already on the transfer list ... because maybe Dave is moving and everyone else comes with Dave, so then we add Dave as
+  a contact."
 - Statuses (Roxanne, 26 Nov): "It's overcap, send, transferred. I don't think it's revoked.
   Rejected, I think. That's if they do reject it, like transfer to another state. Otherwise,
   we have expired if they did not reply and they're still in their old state." So: Over cap,
@@ -2075,7 +2080,10 @@ alliance-time forms it opened go to the admin menu (to be designed).
   replace the text where it says MVPs and put the battle MVP there. You center it and you make it bigger than the others."
   Mockup: tools/render/mockups/foundry-battle-mvp.py, option D (ours or theirs, so with its alliance tag).
   Rejected (28 Nov): "battle MVP written like that is just taking up space. I don't like it at all. The picture is way too
-  big for the text in all the cases." Where the battle MVP goes is open again.
+  big for the text in all the cases."
+  Her new idea (Roxanne, 28 Nov): "the one that's gonna be our battle MVP will be the KO MVP, and it's either the one from
+  our team or theirs. So what we care about here is just adding, like in golden, on like a label on their picture, the MVP,
+  if they got it. Like, are they also the battle MVP, or someone had a bigger KO score than him?"
 - Player pictures (Roxanne, 28 Nov): "when did we decide that we are gonna make pictures round? Because that was not me. When
   we added people and profiles and everything, like, we made it a square rounded at the corners. That's our standard ... We
   are gonna go and make every single one of it the square with the rounded corners that we used for the profile."

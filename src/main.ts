@@ -75,7 +75,8 @@ import {
   svsHistorySection, sunfireHistorySection
 } from './ui/results.ts';
 import { FOUNDRY_RESULT_FORM_ID, drawFoundryResults, foundryMemberRow } from './ui/foundry-result.ts';
-import { SVS_EDIT_FORM_ID, preparationOutcome, totalsOutcome, typeHoldTime, updateSvsEditor } from './ui/svs-results.ts';
+import { SVS_EDIT_FORM_ID, preparationOutcome, totalsOutcome, updateSvsEditor } from './ui/svs-results.ts';
+import { handleTimeFieldBlur, handleTimeFieldFocus, handleTimeFieldInput, handleTimeFieldKeys, handleTimeFieldPaste } from './ui/time-field.ts';
 import { moveRankingRow, rankingFromForm, toggleChampionshipLane } from './ui/championship-results.ts';
 import { planFirstRow, planNoteEdit } from './ui/plan-note.ts';
 import { SUBMITTED_EVENTS, fieldsOfForm, hasSubmissionsDot, submissionsPage } from './ui/submissions.ts';
@@ -2753,7 +2754,8 @@ function handleSubmits(event: SubmitEvent): void {
   const missingPick = Array.from(form.querySelectorAll<HTMLInputElement>('input[type="hidden"][data-required]'))
     .find(one => !one.value);
   if (missingPick) {
-    if (message) message.textContent = `Pick one under ${missingPick.dataset.required}.`;
+    if (message) message.textContent = missingPick.closest('.time-field')
+      ? `Type the time under ${missingPick.dataset.required}.` : `Pick one under ${missingPick.dataset.required}.`;
     return;
   }
   const signedIn = person;
@@ -4411,10 +4413,12 @@ async function start(): Promise<void> {
     // An SvS being edited works out its totals and results as the numbers are typed in.
     const svsEditorOf = (target: EventTarget | null) =>
       target instanceof HTMLElement ? target.closest<HTMLFormElement>('#' + SVS_EDIT_FORM_ID) : null;
-    // A time held (SvS Battle, Sunfire Castle) keeps its colons; only digits are typed.
-    document.addEventListener('input', event => {
-      if (event.target instanceof HTMLInputElement && event.target.classList.contains('svs-time-field')) typeHoldTime(event.target);
-    });
+    // Every time and duration box: pairs of digits between colons that stay in place (time-field.ts).
+    document.addEventListener('input', event => { if (event.target instanceof HTMLElement) handleTimeFieldInput(event.target); });
+    document.addEventListener('focusin', event => { if (event.target instanceof HTMLElement) handleTimeFieldFocus(event.target); });
+    document.addEventListener('focusout', event => { if (event.target instanceof HTMLElement) handleTimeFieldBlur(event.target); });
+    document.addEventListener('keydown', handleTimeFieldKeys);
+    document.addEventListener('paste', handleTimeFieldPaste);
     for (const kind of ['input', 'change'] as const) {
       document.addEventListener(kind, event => {
         const form = svsEditorOf(event.target);

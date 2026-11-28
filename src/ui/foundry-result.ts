@@ -5,6 +5,7 @@
 // Cancel and Save sit on the tab line. It is also the template for Tundra Arms League's games.
 import './foundry-result.css';
 import { escapeForPage } from './escape.ts';
+import { timeField } from './time-field.ts';
 import { pictureOf } from './player-profile.ts';
 import { playerSearchField, type FoundPlayer } from './player-search.ts';
 
@@ -56,9 +57,12 @@ export function foundryResult(view: FoundryResultView): string {
   const detail = (key: string) => view.details.get(key) ?? '';
   const editing = view.editing;
   // A value, or its small box while editing.
-  const value = (name: string, shown: string, wide = false, placeholder = '') => editing
-    ? `<input class="fb-box${wide ? ' wide' : ''}" name="${name}" value="${escapeForPage(shown)}" placeholder="${escapeForPage(placeholder)}" autocomplete="off">`
-    : escapeForPage(shown || '—');
+  // The control time is a duration, typed in its pairs of digits (time-field.ts).
+  const value = (name: string, shown: string, wide = false, placeholder = '') => !editing
+    ? escapeForPage(shown || '—')
+    : name.startsWith('detail_control_duration')
+      ? timeField({ name, value: shown, withSeconds: true, isDuration: true, className: 'fb-box', label: 'Foundry Control' })
+      : `<input class="fb-box${wide ? ' wide' : ''}" name="${name}" value="${escapeForPage(shown)}" placeholder="${escapeForPage(placeholder)}" autocomplete="off">`;
   const won = view.outcome === 'win';
   const lost = view.outcome === 'loss';
 

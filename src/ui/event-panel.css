@@ -833,7 +833,7 @@
 .event-tree .times-row .quiet-word { font-size: 12.5px; }
 .event-tree .times-remove { padding: 2px; margin: -2px 0; }
 .event-tree .times-remove .line-icon { width: 16px; height: 16px; }
-.event-tree .times-box { width: 3.4em; height: 22px; padding: 0 4px; margin-left: auto; display: block;
+.event-tree .times-box { width: auto; height: 22px; padding: 0 4px; margin-left: auto; display: block;
   font-size: 12px; font-weight: 700; text-align: center; color: var(--text); }
 .event-tree .times-picks { display: flex; flex-direction: column; gap: 2px; }
 .event-tree .times-picks .pick-words { gap: 0 14px; }

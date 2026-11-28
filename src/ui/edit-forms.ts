@@ -3,6 +3,7 @@
 // is filled with what is there now; Save writes it, Cancel closes it.
 import './forms.css';
 import { escapeForPage } from './escape.ts';
+import { timeField } from './time-field.ts';
 import type { Schedule, DateChange } from '../calendar/occurrences.ts';
 import type { Alliance } from '../data/alliances.ts';
 import { formField, formHead } from './data-table.ts';
@@ -59,6 +60,12 @@ function field(label: string, name: string, value: string, extra = ''): string {
     `<input class="text-input" name="${name}" value="${escapeForPage(value)}"${extra}></label>`;
 }
 
+// A time of day in its pairs of digits (time-field.ts), in the form's own box.
+function timeOfDayField(label: string, name: string, value: string, isRequired = false): string {
+  return `<div class="work-field"><span class="work-field-name">${escapeForPage(label)}</span>` +
+    timeField({ name, value, className: 'text-input', label, isRequired }) + '</div>';
+}
+
 function formEnd(): string {
   return '<p class="form-message" data-form-message></p></form>';
 }
@@ -73,9 +80,9 @@ export function scheduleForm(schedule: Schedule): string {
     field('Repeats every (days)', 'repeatEveryDays', schedule.repeatEveryDays ? String(schedule.repeatEveryDays) : '', ' inputmode="numeric"') +
     '</div><div class="form-row">' +
     field('Length (days)', 'lengthDays', schedule.lengthDays ? String(schedule.lengthDays) : '', ' inputmode="numeric"') +
-    field('Starts at (UTC)', 'startTimeUtc', schedule.startTimeUtc ?? '', ' placeholder="00:00"') +
+    timeOfDayField('Starts at (UTC)', 'startTimeUtc', schedule.startTimeUtc ?? '') +
     '</div><div class="form-row">' +
-    field('Ends at (UTC)', 'endTimeUtc', schedule.endTimeUtc ?? '', ' placeholder="none"') +
+    timeOfDayField('Ends at (UTC)', 'endTimeUtc', schedule.endTimeUtc ?? '') +
     '<span></span></div>' +
     formField({ name: 'datesAreEstimated', label: 'The dates are an estimate until confirmed', kind: 'checkbox',
       value: schedule.datesAreEstimated }) +
@@ -87,8 +94,8 @@ export function scheduleForm(schedule: Schedule): string {
 export function allianceTimeForm(schedule: Schedule, title: string): string {
   return `<form class="edit-form work-form" data-form="edit-alliance-time" data-key="${escapeForPage(schedule.id)}">` +
     formHead(title) + '<div class="form-row">' +
-    field('Starts at (UTC)', 'startTimeUtc', schedule.startTimeUtc ?? '', ' placeholder="00:00" required') +
-    field('Ends at (UTC)', 'endTimeUtc', schedule.endTimeUtc ?? '', ' placeholder="none"') +
+    timeOfDayField('Starts at (UTC)', 'startTimeUtc', schedule.startTimeUtc ?? '', true) +
+    timeOfDayField('Ends at (UTC)', 'endTimeUtc', schedule.endTimeUtc ?? '') +
     '</div>' + formEnd();
 }
 

@@ -33,6 +33,9 @@ parts, never from glass sections, browser dropdowns, filled buttons or filled pi
 - A player's picture is always the profile's square with rounded corners, never a circle
   (Roxanne, 28 Nov): the corner is a quarter of the picture's size (border-radius 25%), so
   it holds at every size. Only dots, ticks and badges are round.
+- Every time or duration typed on the site is the one time box (src/ui/time-field.ts): the colons
+  always drawn, each pair of digits its own spot on the number pad, a full pair jumps to the next
+  (Roxanne, 28 Nov: "I can input 1900, and that's not gonna tell anyone anything").
 - An alliance is its pill in its own colours (Fortress) or its badge, the tag over the
   logo (player page).
 - Three text tones: white for what matters, muted for names of values, faint for what is

@@ -3,6 +3,7 @@
 // its own colours (as on the Fortress page) instead of SvS's blue for us and red for them.
 // It is entered from the game's screenshots; admins edit it in place.
 import { escapeForPage } from './escape.ts';
+import { timeField } from './time-field.ts';
 import { imageUrl } from './event-icon.ts';
 import { bannerStyle } from './fortress.ts';
 import { allianceByTag } from '../data/alliances.ts';
@@ -59,7 +60,8 @@ function holdRow(place: number, hold: SvsHold | null, longest = 1): string {
     `<span class="svs-rank" data-row-number>${place}</span>` +
     field('hold_tag', hold?.tag ?? '', ' maxlength="4" aria-label="Alliance tag"', 'svs-field svs-pill-field') +
     `<span class="svs-track"><i style="--share:${hold ? ((100 * hold.seconds) / longest).toFixed(1) : 0}"></i></span>` +
-    field('hold_time', hold ? holdTime(hold.seconds) : '', ' placeholder="00:00:00" inputmode="numeric" aria-label="Time held"', 'svs-field svs-time-field') +
+    timeField({ name: 'hold_time', value: hold ? holdTime(hold.seconds) : '', withSeconds: true, isDuration: true,
+      className: 'svs-field svs-time-field', label: 'Time held' }) +
   '</div>';
 }
 
