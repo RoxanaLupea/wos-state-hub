@@ -2167,4 +2167,11 @@ alliance-time forms it opened go to the admin menu (to be designed).
   Center, Gear Forge and Gaia Heart (the Labyrinth's stages) shown apart, at the bottom.
 - "I want a filter at top, like we have for calendar, I also want to be able to pick in which order I see them. So
   move items up and down a priority list".
+- One line per rank, ours on the left and the opponent mirrored on the right (Roxanne, 29 Nov: "I want them to fit on
+  one line, 1458 aligned to the left, opponent to the right, it's gonna mirror 1458, the rank doesn't need to be
+  displayed twice"), as cards like the invites' lists, with full numbers ("I want them to be cards, lists like we did
+  the invites, but i also want full numbers"). Blue for us and red for them only on the numbers ("I like the blue and
+  red tho", then on the coloured glow and frames: "That's a little too much ... Red and blue").
+- "State numbers can be a little bigger, on the pc they can be closer together, to fit 3 leaderboards for 1 row, and
+  the top20/50/100 apply to all of them at once".
 
