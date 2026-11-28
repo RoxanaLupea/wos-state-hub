@@ -2174,4 +2174,6 @@ alliance-time forms it opened go to the admin menu (to be designed).
   red tho", then on the coloured glow and frames: "That's a little too much ... Red and blue").
 - "State numbers can be a little bigger, on the pc they can be closer together, to fit 3 leaderboards for 1 row, and
   the top20/50/100 apply to all of them at once".
+- Every board the same, the alliance boards included (Roxanne, 29 Nov: "the leaderboards will have the same format, with
+  the pic and everything the same"): an alliance shows its game badge where a player's picture goes.
 
