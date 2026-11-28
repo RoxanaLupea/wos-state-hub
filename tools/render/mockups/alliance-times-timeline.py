@@ -46,9 +46,11 @@ PUT = r"""([parts, EDIT_ICON, days, word, leads, note]) => {
   html = html.replace(/(<div class="tree-row nested times-row">(?:(?!<div class="tree-row).)*)$/s, m => m.replace('class="tree-line"', 'class="tree-line last"'));
   html += `<div class="tree-row nested times-row"><span class="tree-when"></span><span class="tree-line first last"></span>` +
     `<span class="tree-label"><span class="times-actions">${leads ? add : ''}${follow}</span></span><span></span></div>`;
+  for (const tabs of Array.from(panel.querySelectorAll('.info-tab-line, .info-tabs'))) tabs.remove();
   panel.querySelector('.event-page-body').innerHTML = `<div class="event-tree att">${html}</div>`;
 }"""
 BEAR = [['Thu 26 Nov', 'Bear Hunt', [['DVL', 'BT1', '15:00'], ['DVL', 'BT2', '19:00']]]]
+MERCS = [['Sat 14 Nov', 'Personal Challenges', []], ['Mon 16 Nov', 'Mercenary Bosses', [['DVL', '', '19:00'], ['dvl', '', '19:00']]]]
 JOE = [['Tue 24 Nov', 'Crazy Joe Attack', [['dvl', '', '15:00'], ['DVL', '', '19:00']]],
        ['Thu 26 Nov', 'Crazy Joe Attack', [['DVL', '', '15:00'], ['dvl', '', '19:00']]]]
 tag = sys.argv[1] if len(sys.argv) > 1 else 'phone'
@@ -67,7 +69,8 @@ with sync_playwright() as p:
     page.click(pg, '[data-times="cancel"]'); pg.clock.run_for(500)
     for name, key, days, word, leads, note in [('bear-r4', 'group|bear|20783', BEAR, 'trap', True, ''),
                                               ('bear-member', 'group|bear|20783', BEAR, 'trap', False, ''),
-                                              ('joe-r4', 'group|crazy-joe|20781', JOE, 'time', True, 'Tue 24 – Thu 26 Nov')]:
+                                              ('joe-r4', 'group|crazy-joe|20781', JOE, 'time', True, 'Tue 24 – Thu 26 Nov'),
+                                              ('mercs-r4', 's-mercs|2026-11-14', MERCS, 'time', True, '')]:
         pg.evaluate(OPEN, key); pg.clock.run_for(1500)
         pg.evaluate(PUT, [parts, EDIT_ICON, days, word, leads, note]); pg.clock.run_for(400)
         pg.screenshot(path=f'{out}/{name}-{tag}.png')

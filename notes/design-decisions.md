@@ -2140,3 +2140,5 @@ alliance-time forms it opened go to the admin menu (to be designed).
   time, Edit at the top right for R4s and admins, under the times "Add trap" (R4s) and "Follow another trap" (everyone),
   show and hide with the eye after each name once "Follow another" is open. Mercenaries the same way. To build for the next
   push.
+- Mercenaries (Roxanne, 28 Nov): "mercs have the personal thing to them too, so you can hunt those things for the entire
+  duration of the event, and the alliance summons, like mercenary bosses, that is set at a time."
