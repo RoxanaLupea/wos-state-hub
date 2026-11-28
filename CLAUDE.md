@@ -170,6 +170,10 @@ just keep track so you can tell me which ones they are"). When showing a page th
   in the future, per event, we'll probably have to look back at things"). Work on it in a
   worktree: `git worktree add /home/claude/wos-screenshots screenshots` after fetching it
   (`git fetch --depth=1 origin screenshots:screenshots`).
+- An accepted design is built and goes out with the next push, never left as "still to build" (Roxanne, 28 Nov: "If we
+  marked and agreed on, yes, this is how an event should look like, results should look like, then I expect it out with
+  the next push"). Before any push, check notes/handoff.md and design-decisions.md for accepted designs not built yet and
+  name them to her first.
 - Her "ok" on a design accepts it; it goes live with the next push. When she says push,
   everything she accepted goes live together.
 - Whatever she accepts is committed right away, so the work is always on a branch (27 Nov:
