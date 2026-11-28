@@ -2130,3 +2130,7 @@ alliance-time forms it opened go to the admin menu (to be designed).
   one single trap, because we can only play one." Bear's point tiers and their rewards: "I think we already have them. You
   know already what rewards we get for which tier. And then there is also the personal achievement, but that can stay in
   game."
+- Bear and Crazy Joe on a timeline after all (Roxanne, 28 Nov): "For Crazy Joe, use a timeline because it has more than one
+  day. And it's just the Crazy Joe attack. That's what's it called. And then it works normally. And for Bear Hunt, we can use
+  kind of a timeline. It's only gonna be like Bear Hunt and then the Alliance BT1 time and all of that ... I think we're gonna
+  keep the timelines, but like there's no end point, I think."
