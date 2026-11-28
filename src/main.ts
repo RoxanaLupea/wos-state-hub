@@ -2044,11 +2044,25 @@ function currentEventTypeId(): string | null {
   return currentEventRun()?.eventTypeId ?? null;
 }
 
-// The run the event section is about: the planned event running now, or the next one.
+// The run the event section is about: the planned event running now, or the next one. SvS is kept as its parts
+// (matchmaking, preparation, battle, triage): each SvS counts as one run, from its first part's start to its last
+// part's end, under the name svs (Roxanne, 28 Nov: "why the hell do I have Tyrant on the top when the next one is SVS?").
 function currentEventRun(): Occurrence | null {
   const today = todayNumber();
-  const runs = runsBetween(today - 30, today + 200)
-    .filter(one => PLANNED_EVENT_TYPE_IDS.includes(one.eventTypeId))
+  const nearby = runsBetween(today - 30, today + 200);
+  const wholeOf = (one: Occurrence) => partOfByEventTypeId.get(one.eventTypeId) ?? one.eventTypeId;
+  const parts = nearby.filter(one => wholeOf(one) !== one.eventTypeId && PLANNED_EVENT_TYPE_IDS.includes(wholeOf(one)))
+    .sort((left, right) => left.startMinute - right.startMinute);
+  const wholes: Occurrence[] = [];
+  for (const part of parts) {
+    const last = wholes[wholes.length - 1];
+    // A part starting within a week of the run before it belongs to the same run.
+    if (last && last.eventTypeId === wholeOf(part) && part.startMinute <= last.endMinute + 7 * 1440) {
+      last.endMinute = Math.max(last.endMinute, part.endMinute);
+      last.endDay = Math.max(last.endDay, part.endDay);
+    } else wholes.push({ ...part, eventTypeId: wholeOf(part) });
+  }
+  const runs = nearby.filter(one => PLANNED_EVENT_TYPE_IDS.includes(one.eventTypeId)).concat(wholes)
     .sort((left, right) => left.startMinute - right.startMinute);
   const now = nowMinute();
   const running = runs.find(one => one.startMinute <= now && one.endMinute > now);

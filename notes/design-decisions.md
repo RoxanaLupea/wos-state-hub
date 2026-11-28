@@ -2122,3 +2122,11 @@ alliance-time forms it opened go to the admin menu (to be designed).
   names ... then leave a little space and add the times ... And when the time is in UTC, add the UTC after it in smaller,
   like uppercase, smaller fonts. And underneath, our R4s will add another trap or follow another trap ... 2 options for our
   R4s. For the rest of them, it will just be follow another trap."
+- Crazy Joe, Bear show and hide (Roxanne, 28 Nov): "for Crazy Joe ... we only play one per day. So ... we do need kind of a
+  timeline here because we need to display what's happening on Tuesday and then what's happening on Thursday. And in those
+  days, we will have things happening in 2 alliances, both in the main alliance and the academy ... It's still gonna work the
+  same, like we are gonna add it. The way we display it is, it has to be a little different. And we're also missing the show
+  or hide thing. Because we need to be able to not see one of the traps. Like, in the end, ideally, we only see the date for
+  one single trap, because we can only play one." Bear's point tiers and their rewards: "I think we already have them. You
+  know already what rewards we get for which tier. And then there is also the personal achievement, but that can stay in
+  game."
