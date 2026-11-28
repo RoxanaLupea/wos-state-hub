@@ -2103,3 +2103,6 @@ alliance-time forms it opened go to the admin menu (to be designed).
   (利姆魯, Menno, Norr, PHOCA, Momo_27, TokeNaut, VSP Pathfinder, こむぎ, Aina, Queen ᵏˢᵃ, MAK MAK, Ace). Still to pick with
   her: Kat (155007799 is now in #1252), Vivi (three TOP accounts), Napo, Ali（SKY）, Ryoko and Ryokobaby (#1545), ماك.
   The database keeps no name history, so matches are by current names only.
+- Showdown's Daily rewards split 4 and 4 (Roxanne, 28 Nov): "4 and 4 works this time because the second row is all
+  resources." How each list splits is set per event and per list, since rewards do not change: "these will be decided by
+  ... events, rewards, and whatever, because they don't change. So we can get particular with all types of rewards."

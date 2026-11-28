@@ -151,6 +151,7 @@
     "sortOrder": 6,
     "resultsBy": "alliance",
     "rewardLinesByTile": true,
+    "rewardLinesEven": true,
     "rewardListTabs": true
   },
   {

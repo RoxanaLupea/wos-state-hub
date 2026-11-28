@@ -327,7 +327,9 @@ function rewardLines(rows: RewardRow[]): string {
     // Skins first, then the rewards every rank gets (Fishing): the break comes after the skins.
     // By colour only in a list where a row runs over a line (Showdown's Daily, Foundry's), every row of that
     // list alike; lists whose rows all fit stay one line (Showdown's Star and Ranking).
-    const tileBreak = eventType?.rewardLinesByTile && anyRowOverflows
+    // Showdown's Daily, 4 and 4 (Roxanne, 28 Nov: "4 and 4 works this time because the second row is all resources").
+    const tileBreak = eventType?.rewardLinesEven && inRow.length > REWARDS_PER_PHONE_LINE ? half
+      : eventType?.rewardLinesByTile && anyRowOverflows
       ? inRow.findIndex(row => row.section.startsWith('personal') ? row.tile !== 'orange' : row.tile === 'blue')
       // Fishing, split 4 and 3 by colour as Foundry (Roxanne, 28 Nov night: "So again, 4 and 3"): the skins and the
       // gems on the first line, the blue rewards under them.
