@@ -2178,4 +2178,7 @@ alliance-time forms it opened go to the admin menu (to be designed).
   the pic and everything the same"): an alliance shows its game badge where a player's picture goes.
 - Phone and computer differ (Roxanne, 29 Nov): "For the mobile we can only see 1 leaderboard at a time so no filters, but
   we need to be able to select them, on the pc we need the filter and the order".
+- On the computer each board is its own card, narrow, three to a row (Roxanne, 29 Nov: "i need them each to have a card
+  on pc, and there's too much spacing in between the values from the states and they're still too wide, they don't read
+  like 3 separate leaderboards right now").
 
