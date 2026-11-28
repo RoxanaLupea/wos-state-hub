@@ -2134,3 +2134,9 @@ alliance-time forms it opened go to the admin menu (to be designed).
   day. And it's just the Crazy Joe attack. That's what's it called. And then it works normally. And for Bear Hunt, we can use
   kind of a timeline. It's only gonna be like Bear Hunt and then the Alliance BT1 time and all of that ... I think we're gonna
   keep the timelines, but like there's no end point, I think."
+- Accepted (Roxanne, 28 Nov: "these seem good enough. Commit them"): Bear Hunt and Crazy Joe on a short timeline with no end
+  point (tools/render/mockups/alliance-times-timeline.py): the day row (BEAR HUNT; CRAZY JOE ATTACK on Tuesday and Thursday),
+  each alliance's time under it (DVL BT1, DVL BT2; the alliance and its academy for Crazy Joe) with a small UTC after the
+  time, Edit at the top right for R4s and admins, under the times "Add trap" (R4s) and "Follow another trap" (everyone),
+  show and hide with the eye after each name once "Follow another" is open. Mercenaries the same way. To build for the next
+  push.
