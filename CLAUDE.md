@@ -22,8 +22,10 @@ Read this first in every chat. Roxanne should never have to explain the setup ag
    at 1. Her PC and Chrome are usually open: Claude in Chrome for game guides, the web and the
    live site on her two monitors.
 
-Then read notes/handoff.md (why we are redesigning, where the work stands, what is next, the
-questions still open; notes/history.md is only the record of past sessions),
+Then read notes/handoff.md (why we are redesigning, where the work stands; notes/history.md is only the
+record of past sessions), and look at the open tickets in Jira: every open item, idea, bug and question is a
+ticket in project WSH on wos-state-hub.atlassian.net (Atlassian connector; cloudId
+60a08eef-fc1d-44cc-92ba-072907f5e96a; how the tickets are kept: notes/handoff.md, "Open work: Jira"). Then
 notes/rewards-requests.md (her rewards requests in her words), notes/what-this-is.md and the
 notes for the part being worked on: notes/design-decisions.md (her decisions),
 notes/page-style.md and notes/visual-language.md (the site's look),
@@ -83,11 +85,11 @@ notes/rules-and-open-items.md (game rules).
   mocking or proposing anything: she usually has the idea already (27 Nov). Send screenshots as
   soon as they exist, never hold them back.
 - One question at a time, and only when it is truly open.
-- Ideas she drops while we work on something else are written down at once (notes/handoff.md, "Ideas to do later") and
+- Ideas she drops while we work on something else are written down at once (a Jira ticket in her words) and
   done when she says, not right away (Roxanne, 28 Nov: "If I have ideas, I'm just gonna note them here because you are
   supposed to keep track of them. Doesn't mean we're doing it right away").
 - Anything waiting on her (a verdict, screenshots, a yes) is asked in the chat when it comes up and shown again, never
-  only written in the notes (Roxanne, 28 Nov: "I am not aware about what I am not doing, because you're just burying it
+  only written in the notes or a ticket (Roxanne, 28 Nov: "I am not aware about what I am not doing, because you're just burying it
   in notes, and then I'm gonna get frustrated because I'm explaining the same thing 4 times").
 - What she asked for is decided. Never list it as open or waiting for her ok, and never ask
   her a question her own words already answer (26 Nov).
@@ -188,8 +190,8 @@ just keep track so you can tell me which ones they are"). When showing a page th
   (`git fetch --depth=1 origin screenshots:screenshots`).
 - An accepted design is built and goes out with the next push, never left as "still to build" (Roxanne, 28 Nov: "If we
   marked and agreed on, yes, this is how an event should look like, results should look like, then I expect it out with
-  the next push"). Before any push, check notes/handoff.md and design-decisions.md for accepted designs not built yet and
-  name them to her first.
+  the next push"). Before any push, check the Jira tickets labelled "accepted" and design-decisions.md for accepted designs
+  not built yet and name them to her first.
 - Her "ok" on a design accepts it; it goes live with the next push. When she says push,
   everything she accepted goes live together.
 - Whatever she accepts is committed right away, so the work is always on a branch (27 Nov:
@@ -207,4 +209,4 @@ just keep track so you can tell me which ones they are"). When showing a page th
 - A rule she sets goes into this file or the notes in the same chat. Her decisions go to
   notes/design-decisions.md in her words, never yours.
 - Never suggest starting a new chat or stopping: she decides when (25 Nov). Keep
-  notes/handoff.md up to date after every push.
+  notes/handoff.md and the Jira tickets up to date after every push.
