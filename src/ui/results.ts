@@ -4,7 +4,7 @@
 // collected from the game before the site existed is shown with them.
 import { currentName, currentAvatar } from '../data/current-players.ts';
 import { escapeForPage } from './escape.ts';
-import { editButton } from './edit-forms.ts';
+import { EDIT_ICON, editButton } from './edit-forms.ts';
 import { cancelWord, dataTable, formSection, rowForm, saveWord, text, type Column, type Field } from './data-table.ts';
 import type { Row } from '../data/records.ts';
 import { allianceTag } from '../data/alliances.ts';
@@ -187,8 +187,18 @@ export function addResultsHead(options: ResultsOptions): string {
     const missing = foundryLegionsMissing(options);
     return missing.length ? addResultsButton(resultsKey(options) + '|' + missing[0]) : '';
   }
-  if (runHasResults(options) !== false || isEditing(options)) return '';
-  return addResultsButton(resultsKey(options));
+  if (isEditing(options)) return '';
+  // Once results are kept, Edit takes the place of Add results, drawn the same way (Roxanne, 28 Nov: "add results and
+  // edit, they swap places, and the edit has the design we agreed on").
+  const has = runHasResults(options);
+  if (has === true && resultsEventOf(options.eventTypeId) !== 'alliance-championship') return editResultsButton(resultsKey(options));
+  return has === false ? addResultsButton(resultsKey(options)) : '';
+}
+
+// Edit in the event's head, in Add results' place and shape: the site's edit icon over its word.
+function editResultsButton(edit: string): string {
+  return `<button type="button" class="add-results-top edit-results-top" data-edit="${escapeForPage(edit)}">` +
+    `${EDIT_ICON}<span>Edit</span></button>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -272,10 +282,10 @@ export function resultsTabActions(options: ResultsOptions): string {
   const eventTypeId = resultsEventOf(options.eventTypeId);
   if (eventTypeId === 'alliance-championship') return championshipTabActions(options);
   if (!keepsResults(eventTypeId) || !mayRecord(options)) return '';
-  const key = resultsKey(options);
   // Foundry's sit on its legion tabs' line, inside the Results tab (foundryResults).
   if (eventTypeId === 'foundry') return '';
-  if (!isEditing(options)) return runHasResults(options) ? editButton(key) : '';
+  // Edit sits in the event's head (addResultsHead); the tab line holds Cancel and Save while editing.
+  if (!isEditing(options)) return '';
   if (eventTypeId !== 'svs' && eventTypeId !== 'sunfire') return '';
   const formId = eventTypeId === 'sunfire' ? SUNFIRE_EDIT_FORM_ID : SVS_EDIT_FORM_ID;
   return cancelWord() + saveWord('Save').replace('type="submit"', `type="submit" form="${formId}"`);

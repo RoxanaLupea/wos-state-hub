@@ -3,10 +3,13 @@ import sys, json
 sys.path.insert(0, '/home/claude/wos-state-hub/tools/render')
 import shoot, page
 from playwright.sync_api import sync_playwright
+import re
+SRC = '/home/claude/wos-state-hub/src/ui/'
+EDIT_ICON = eval(re.search(r"export const EDIT_ICON = ('.*?');\n", open(SRC + 'edit-forms.ts').read(), re.S).group(1).replace("' +\n  '", ''))
 PREFS = {'categories': ['state','alliance','personal','deals'], 'hiddenEvents': [], 'followedScheduleIds': [], 'calendarView': 'month', 'timeMode': 'game', 'myAllianceId': 'dvl'}
 OPEN = "key => { const b = document.createElement('button'); b.setAttribute('data-open-event', key); document.body.appendChild(b); b.click(); b.remove(); }"
 MOCK = r"""
-() => {
+(EDIT_ICON) => {
   const panel = document.querySelector('.event-page');
   const style = document.createElement('style');
   style.textContent = `
@@ -59,8 +62,10 @@ MOCK = r"""
   const tabStyle = tabs.getAttribute('style');
   (tabs.closest('.info-tab-line') ?? tabs).outerHTML = `<div class="info-tab-line"><div class="info-tabs" role="tablist" style="${tabStyle}">` +
     ['Timeline', 'Rules', 'Rewards', 'Results'].map(t => `<button type="button" class="info-tab" role="tab" aria-selected="${t === 'Results'}">${t}</button>`).join('') + '</div>' +
-    `<span class="tab-actions"><button type="button" class="edit-button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="words">Edit</span></span></button></span></div>`;
-  panel.querySelector('.row-buttons')?.replaceChildren();
+    '</div>';
+  // Edit in Add results' place and shape (Roxanne, 28 Nov: "add results and edit, they swap places").
+  const head = panel.querySelector('.row-buttons');
+  if (head) head.innerHTML = `<button type="button" class="add-results-top edit-results-top">${EDIT_ICON}<span>Edit</span></button>`;
   const horn = '<img src="./images/items/horn-gold.webp" alt="">';
   const pics = ['heroes/jeronimo', 'heroes/natalia', 'heroes/molly', 'heroes/zinman', 'heroes/gordon', 'heroes/hector', 'heroes/flint'];
   const user = (i, tag, n) => `<span class="p"><span class="pic"><img src="./images/${pics[i]}.webp" alt=""></span><span><i>[${tag}]</i>${n}</span></span>`;
@@ -94,7 +99,7 @@ with sync_playwright() as p:
         pg = page.open_site(b, 8836, W, H, S)
         pg.evaluate(f"window.localStorage.setItem('stateHub.preferences', {json.dumps(json.dumps(PREFS))})"); pg.reload(); pg.clock.run_for(3000); pg.wait_for_selector('.calendar-panel'); pg.clock.run_for(2000)
         pg.evaluate(OPEN, 's-showdown|2026-11-09'); pg.clock.run_for(1200)
-        pg.evaluate(MOCK); pg.clock.run_for(600)
+        pg.evaluate(MOCK, EDIT_ICON); pg.clock.run_for(600)
         if tag == 'phone':
             h = pg.evaluate(MEASURE); pg.set_viewport_size({'width': 384, 'height': max(832, int(h))}); pg.clock.run_for(500)
         pg.evaluate("() => { for (const i of Array.from(document.images)) i.loading = 'eager'; }"); pg.wait_for_timeout(1200); pg.clock.run_for(300)

@@ -48,6 +48,7 @@ button.ac-lane::after { content: ''; position: absolute; inset: -9px 0; }
 /* The Results button at the top right of an event's head: a trophy with a plus. */
 .add-results-top { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; border: none; background: none; cursor: pointer; font: inherit; }
 .add-results-icon { display: block; width: 28px; height: 28px; }
+.edit-results-top .edit-icon { display: block; width: 26px; height: 26px; margin: 1px; --edit-colour: var(--event-color); }
 .add-results-top span { font-size: 9.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
 /* A round's flags take only the room they need, so the opponent's name fits between them. */
 .ac-round .svs-day-values > span:first-child, .ac-round .svs-day-values > span:last-child { min-width: 28px; flex: none; }

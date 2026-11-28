@@ -2106,3 +2106,7 @@ alliance-time forms it opened go to the admin menu (to be designed).
 - Showdown's Daily rewards split 4 and 4 (Roxanne, 28 Nov): "4 and 4 works this time because the second row is all
   resources." How each list splits is set per event and per list, since rewards do not change: "these will be decided by
   ... events, rewards, and whatever, because they don't change. So we can get particular with all types of rewards."
+- Showdown's Results tab mockup accepted (Roxanne, 28 Nov: "That is good"), with Edit fixed: "Isn't it like add results
+  and edit, they swap places, and the edit has the design we agreed on? What's an edit on that line doing there?" Edit
+  takes Add results' place in the event's head, drawn the same way (the site's edit icon over its word), for every
+  event's results; Cancel and Save stay on the tab line while editing.
