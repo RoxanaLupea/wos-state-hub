@@ -15,18 +15,22 @@ GRAB = """() => ({ follow: document.querySelector('.times-follow')?.outerHTML ??
 GRAB_EDIT = """() => ({ bin: document.querySelector('.times-remove')?.outerHTML ?? '', add: document.querySelector('.times-add')?.outerHTML ?? '',
   box: document.querySelector('.time-field.times-box')?.outerHTML ?? '', cancel: document.querySelector('[data-times="cancel"]')?.outerHTML ?? '',
   save: document.querySelector('[data-times="save"]')?.outerHTML ?? '' })"""
-PUT = """([parts, rows, word, editing, EDIT_ICON]) => {
+PUT = r"""([parts, rows, word, editing, EDIT_ICON, leads]) => {
   const panel = document.querySelector('.event-page');
   const style = document.createElement('style');
   style.textContent = `
-    .atl { display: flex; flex-direction: column; margin-top: 4px; }
-    .atl .row { display: flex; align-items: center; gap: 10px; min-height: 40px; border-bottom: 1px solid var(--glass-border); }
-    .atl .row:first-child { border-top: 1px solid var(--glass-border); }
-    .atl .name { font-size: 15px; font-weight: 600; color: var(--text); }
+    .atl { display: flex; flex-direction: column; align-items: center; margin-top: 20px; }
+    .atl .rows { display: grid; grid-template-columns: auto auto; column-gap: 14px; row-gap: 12px; align-items: center; }
+    .atl .name { font-size: 15px; font-weight: 600; color: var(--text); white-space: nowrap; }
     .atl .name b { font-weight: 800; }
-    .atl .time { margin-left: auto; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
-    .atl .time-field.times-box { margin-left: auto; width: fit-content; display: flex; height: 26px; font-size: 14px; }
-    .atl .after { margin-top: 10px; display: flex; align-items: center; }
+    .atl .rows.editing { grid-template-columns: auto auto auto; }
+    .atl .time { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
+    .atl .time small { margin-left: 4px; font-size: 10px; font-weight: 800; letter-spacing: .06em; color: var(--text-muted); }
+    .atl .time-field.times-box { width: fit-content; display: flex; height: 26px; font-size: 14px; margin: 0; }
+    .atl .after { margin-top: 16px; display: flex; align-items: center; gap: 24px; }
+    .atl .after > button { margin: 0; padding-top: 2px; padding-bottom: 2px; align-self: center; line-height: 20px; }
+    .atl .after > button .words, .atl .after > button span { line-height: 20px; }
+    .atl .times-remove { padding: 0; }
     .atl .times-remove .line-icon { width: 16px; height: 16px; }
     .event-page-head .head-actions { margin-left: auto; align-self: flex-start; display: flex; gap: 18px; align-items: center; }
   `;
@@ -39,12 +43,15 @@ PUT = """([parts, rows, word, editing, EDIT_ICON]) => {
     : `<span class="head-actions"><button type="button" class="add-results-top edit-results-top">${EDIT_ICON}<span>Edit</span></button></span>`);
   const list = rows.map(([tag, group, time]) => {
     const name = `<span class="name"><b>${tag}</b>${group ? ' ' + group : ''}</span>`;
-    const box = parts.box.replace(/value="\\d\\d" data-tf-part="0"/, `value="${time.slice(0, 2)}" data-tf-part="0"`)
-      .replace(/value="\\d\\d" data-tf-part="1"/, `value="${time.slice(3)}" data-tf-part="1"`);
-    return `<div class="row">${name}${editing ? parts.bin : ''}${editing ? box : `<span class="time">${time}</span>`}</div>`;
+    const box = parts.box.replace(/value="\d\d" data-tf-part="0"/, `value="${time.slice(0, 2)}" data-tf-part="0"`)
+      .replace(/value="\d\d" data-tf-part="1"/, `value="${time.slice(3)}" data-tf-part="1"`);
+    return name + (editing ? box + parts.bin : `<span class="time">${time}<small>UTC</small></span>`);
   }).join('');
-  const after = editing ? parts.add.replace(/Add legion/g, 'Add ' + word.toLowerCase()) : parts.follow.replace(/legion/g, word.toLowerCase());
-  panel.querySelector('.event-page-body').innerHTML = `<div class="atl">${list}<div class="after">${after}</div></div>`;
+  const add = parts.add.replace(/Add legion/g, 'Add ' + word.toLowerCase());
+  const follow = parts.follow.replace(/legion/g, word.toLowerCase());
+  // Underneath: R4s add another or follow another; everyone else follows another.
+  const after = editing ? add : (leads ? add + follow : follow);
+  panel.querySelector('.event-page-body').innerHTML = `<div class="atl"><div class="rows${editing ? ' editing' : ''}">${list}</div><div class="after">${after}</div></div>`;
 }"""
 EVENTS = [
   ('bear', 'group|bear|20783', 'trap', [['DVL', 'BT1', '15:00'], ['DVL', 'BT2', '19:00']]),
@@ -66,8 +73,10 @@ with sync_playwright() as p:
     parts.update(pg.evaluate(GRAB_EDIT))
     page.click(pg, '[data-times="cancel"]'); pg.clock.run_for(500)
     for name, key, word, rows in EVENTS:
-        for editing in ([False, True] if name == 'bear' else [False]):
+        # A member, an R4, and the R4 editing (Bear only).
+        for mode in (['member', 'r4', 'edit'] if name == 'bear' else ['r4']):
             pg.evaluate(OPEN, key); pg.clock.run_for(1500)
-            pg.evaluate(PUT, [parts, rows, word, editing, EDIT_ICON]); pg.clock.run_for(400)
-            pg.screenshot(path=f"{out}/{name}-{'edit' if editing else 'view'}-{tag}.png")
+            pg.evaluate(PUT, [parts, rows, word, mode == 'edit', EDIT_ICON, mode != 'member']); pg.clock.run_for(400)
+            if mode == 'member': pg.evaluate("() => document.querySelector('.event-page-head .head-actions')?.remove()")
+            pg.screenshot(path=f"{out}/{name}-{mode}-{tag}.png")
     b.close()

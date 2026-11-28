@@ -2118,3 +2118,7 @@ alliance-time forms it opened go to the admin menu (to be designed).
   No results for traps: "if people are that crazy, then we'll come back and add results ... Maybe we will allow them to
   record how much they scored in their rallies ... But that will be like a personal thing, not for us, not for everyone to
   see."
+- Bear, Crazy Joe and Mercenaries list (Roxanne, 28 Nov): "I hate those lists with the tiny lines. No, center it ... the
+  names ... then leave a little space and add the times ... And when the time is in UTC, add the UTC after it in smaller,
+  like uppercase, smaller fonts. And underneath, our R4s will add another trap or follow another trap ... 2 options for our
+  R4s. For the rest of them, it will just be follow another trap."
