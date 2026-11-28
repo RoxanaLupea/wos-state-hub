@@ -2068,3 +2068,6 @@ alliance-time forms it opened go to the admin menu (to be designed).
   in DVL, then we do not get the option to pick DVL anymore when we add a new one ... if we pick DVL and we already have the
   first legion set, then we can only add the second legion. Same with Bear. An alliance can only have BT1 and BT2. An alliance
   can only have one-time set for Mercs or Crazy Joe at a time, so yeah, let's not offer options we cannot save."
+- Foundry MVPs (Roxanne, 28 Nov): "I don't think it's necessary to add the alliance for the MVPs because those MVPs are from
+  our alliance ... just the name and the score is enough for MVPs." The battle's own MVP (a fifth, ours or theirs): "I don't
+  think we're recording that, and I'm not sure if we should. I'm not sure where we can put it." Not recorded for now.

@@ -84,10 +84,11 @@ export function foundryResult(view: FoundryResultView): string {
     // Picked with the site's player search (Roxanne, 28 Nov: "we start typing a name, we get options, select the right one").
     const person = editing
       ? `<span class="name">${playerSearchField({
-          key: `foundry-mvp-${view.legion}-${nameKey}`, shown, placeholder: 'Name or ID', label: `${what} MVP`, gameWriting: true,
+          key: `foundry-mvp-${view.legion}-${nameKey}`, shown, placeholder: 'Name or ID', label: `${what} MVP`,
           fieldClass: 'fb-box wide', formNames: { text: 'detail_' + nameKey, id: 'detail_' + nameKey + '_id', avatar: 'detail_' + nameKey + '_avatar' }
         })}</span>`
-      : `<span class="name">${shown ? gameName(shown) : '—'}</span>`;
+      // The name and the score, no alliance: the MVPs are ours (Roxanne, 28 Nov: "just the name and the score is enough").
+      : `<span class="name">${shown ? escapeForPage(shown.name) : '—'}</span>`;
     return `<div class="fb-mvp"><span class="what">${escapeForPage(what)}</span>` +
       `<span class="pic">${pictureOf(shown?.avatar ?? null, shown?.name || what)}</span>${person}` +
       `<span class="amount">${value('detail_' + amountKey, detail(amountKey))}</span></div>`;
