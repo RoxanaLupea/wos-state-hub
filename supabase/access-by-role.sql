@@ -153,11 +153,20 @@ create policy "admins change roles" on account_roles for all to authenticated
 
 -- Event dates: the owner sets dates and repeats; alliance managers change their own
 -- alliance's times; admins change one date.
+drop policy if exists "owner and leaders change schedules" on schedules;
 create policy "owner and leaders change schedules" on schedules for update to authenticated
-  using (public.is_owner() or (alliance_ids is not null and public.leads_schedule_alliances(alliance_ids)))
-  with check (public.is_owner() or (alliance_ids is not null and public.leads_schedule_alliances(alliance_ids)));
-create policy "owner adds and removes schedules" on schedules for insert to authenticated with check (public.is_owner());
-create policy "owner removes schedules" on schedules for delete to authenticated using (public.is_owner());
+  using (public.is_owner() or (alliance_ids is not null and (public.is_admin() or public.leads_schedule_alliances(alliance_ids))))
+  with check (public.is_owner() or (alliance_ids is not null and (public.is_admin() or public.leads_schedule_alliances(alliance_ids))));
+-- An alliance's own times (legions, traps, Crazy Joe, Mercenaries) are added and removed by admins and by its R4s
+-- (Roxanne, 28 Nov: "I want our R4s to be able to save legion changes"); the state's dates stay the owner's.
+drop policy if exists "owner adds and removes schedules" on schedules;
+drop policy if exists "owner removes schedules" on schedules;
+drop policy if exists "owner, admins and leaders add schedules" on schedules;
+drop policy if exists "owner, admins and leaders remove schedules" on schedules;
+create policy "owner, admins and leaders add schedules" on schedules for insert to authenticated
+  with check (public.is_owner() or (alliance_ids is not null and (public.is_admin() or public.leads_schedule_alliances(alliance_ids))));
+create policy "owner, admins and leaders remove schedules" on schedules for delete to authenticated
+  using (public.is_owner() or (alliance_ids is not null and (public.is_admin() or public.leads_schedule_alliances(alliance_ids))));
 create policy "admins change one date" on event_occurrences for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
 
