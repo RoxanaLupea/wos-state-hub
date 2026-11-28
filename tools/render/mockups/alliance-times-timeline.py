@@ -54,7 +54,7 @@ PUT = r"""([parts, EDIT_ICON, days, word, leads, note, end]) => {
   panel.querySelector('.event-page-body').innerHTML = `<div class="event-tree att">${html}</div>`;
 }"""
 BEAR = [['Thu 26 Nov', 'Bear Hunt', [['DVL', 'BT1', '15:00'], ['DVL', 'BT2', '19:00']]]]
-MERCS = [['Sat 14 Nov', 'Mercenary Prestige', [], '00:00'], ['Mon 16 Nov', 'Summon Bosses', [['DVL', '', '19:00'], ['dvl', '', '19:00']]]]
+MERCS = [['Sat 14 Nov', os.environ.get('MERCS_LINE', 'Mercenary Prestige'), [], '00:00'], ['Mon 16 Nov', os.environ.get('MERCS_BOSSES', 'Summon Bosses'), [['DVL', '', '19:00'], ['dvl', '', '19:00']]]]
 JOE = [['Tue 24 Nov', 'Crazy Joe Attack', [['dvl', '', '15:00'], ['DVL', '', '19:00']]],
        ['Thu 26 Nov', 'Crazy Joe Attack', [['DVL', '', '15:00'], ['dvl', '', '19:00']]]]
 tag = sys.argv[1] if len(sys.argv) > 1 else 'phone'
@@ -76,7 +76,8 @@ with sync_playwright() as p:
                                               ('bear-member', 'group|bear|20783', BEAR, 'trap', False, ''),
                                               ('joe-r4', 'group|crazy-joe|20781', JOE, 'time', True, 'Tue 24 – Thu 26 Nov'),
                                               ('mercs-r4', 's-mercs|2026-11-14', MERCS, 'time', True, '')]:
+        if os.environ.get('ONLY') and name != os.environ['ONLY']: continue
         pg.evaluate(OPEN, key); pg.clock.run_for(1500)
         pg.evaluate(PUT, [parts, EDIT_ICON, days, word, leads, note, ENDS.get(name)]); pg.clock.run_for(400)
-        pg.screenshot(path=f'{out}/{name}-{tag}.png')
+        pg.screenshot(path=f'{out}/{name}{os.environ.get("SUFFIX", "")}-{tag}.png')
     b.close()

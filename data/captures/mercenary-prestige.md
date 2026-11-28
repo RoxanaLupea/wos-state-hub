@@ -7,7 +7,7 @@ only: 1252's dates, timers and progress say nothing about 1458's schedule.
 ### Names
 - The event: Mercenary Prestige. Its personal part is Mercenary Challenge (Personal); its alliance part is Elite
   Bounties (Alliance). The enemies are Phaethon Soldiers (Lv. 1 is a Phaethon Scout); the bosses are Phaethon Captains.
-- Difficulties: Champion's Initiation, Epic Initiation, Legend's Initiation, Fearless; each has Easy, Normal, Hard,
+- Difficulties: Champion's Initiation, Epic Initiation, Legend's Initiation, Fearless Initiation; each has Easy, Normal, Hard,
   Nightmare and Insane (1 to 5 stars).
 
 ### Rules (in-game text)
@@ -52,6 +52,41 @@ Items as the icons show them: Fire Crystal; grey chest with "?" (orange tile); g
 | 24 | 66 | 6 | 11 | 11 | 73 | 27 | 48 | 576 |
 | 25 | 69 | 7 | 12 | 15 | 79 | 29 | 50 | 600 |
 The Challenge pop-up for Legend's Normal shows the Lv. 25 row as its preview (69, 7, 12, 15, 79...).
+
+### Stage rewards, Fearless Initiation Insane (her main account, 28 Nov 2026)
+Source: her 11 screenshots, mercenary-prestige/2026-11-28-main-*.png. Same items and columns as the table above.
+| Lv. | Fire Crystal | Grey chest | Gold chest | Shards | 100 Gems | 1 h speedups | 5K EXP | Resources chest |
+|---|---|---|---|---|---|---|---|---|
+| 1 |  |  |  |  |  | 2 | 40 |
+| 2 |  |  |  |  |  | 4 | 80 |
+| 3 |  |  |  |  | 20 | 6 | 120 |
+| 4 |  |  |  |  | 20 | 8 | 160 |
+| 5 | 31 |  |  | 1 | 32 | 21 | 10 | 200 |
+| 6 | 33 |  |  | 1 | 32 | 21 | 12 | 240 |
+| 7 | 35 |  |  | 1 | 32 | 21 | 14 | 280 |
+| 8 | 37 |  |  | 2 | 35 | 22 | 16 | 320 |
+| 9 | 39 |  |  | 2 | 35 | 22 | 18 | 360 |
+| 10 | 42 |  | 17 | 3 | 38 | 23 | 20 | 400 |
+| 11 | 45 |  | 17 | 3 | 38 | 23 | 22 | 440 |
+| 12 | 47 |  | 17 | 3 | 38 | 23 | 24 | 480 |
+| 13 | 50 |  | 17 | 4 | 42 | 24 | 26 | 520 |
+| 14 | 53 |  | 17 | 4 | 42 | 24 | 28 | 560 |
+| 15 | 56 | 10 | 18 | 5 | 46 | 25 | 30 | 600 |
+| 16 | 59 | 10 | 18 | 5 | 50 | 25 | 32 | 640 |
+| 17 | 62 | 11 | 18 | 5 | 53 | 25 | 34 | 680 |
+| 18 | 64 | 11 | 18 | 6 | 59 | 26 | 36 | 720 |
+| 19 | 67 | 12 | 18 | 6 | 63 | 26 | 38 | 760 |
+| 20 | 70 | 12 | 19 | 7 | 65 | 27 | 40 | 800 |
+| 21 | 73 | 13 | 19 | 7 | 71 | 29 | 42 | 840 |
+| 22 | 76 | 13 | 19 | 8 | 77 | 31 | 44 | 880 |
+| 23 | 79 | 14 | 19 | 9 | 83 | 33 | 46 | 920 |
+| 24 | 82 | 14 | 19 | 11 | 89 | 35 | 48 | 960 |
+| 25 | 85 | 15 | 20 | 15 | 95 | 37 | 50 | 1,000 |
+Matches the wosforge Fearless Insane row; its resources chest (not in the guide) is ×1,000.
+- Alliance Member Challenge Details (alliance tab): each member with picture, name and the highest level defeated
+  (Lv. 0 to 25); tapping a member shows their difficulty (e.g. "Fearless Initiation·Insane"). A Help Rewards button
+  sits under the list.
+- The fourth difficulty's full name is Fearless Initiation.
 
 ### Phaethon Captains (Elite Bounties)
 "All participants have a chance to obtain this after defeating the Captain." Unlock: the number of alliance members who
