@@ -2186,4 +2186,10 @@ alliance-time forms it opened go to the admin menu (to be designed).
 - "The state numbers have to be closer to the rest of the table. And again, don't waste too much space at the top" (29 Nov).
 - "give them a tint different than the background, subtle so we can still read the numbers, make sure all leaderboards
   have the same width, and show me how smaller numbers look like" (29 Nov).
+- One line per rank on every board (Roxanne, 29 Nov): "the rank number is the utmost left, the player numbers have to be
+  next to each other in the middle, and somehow we have to display the leaderboards that have millions or hundreds in the
+  same way".
+- How numbers are written (Roxanne, 29 Nov): "Personal power and alliance power can be written with b". Hero's Total
+  Power, Research Power, Total Expert Power, Total Pet Power, Chief Charm Power, Hero Equip Power, Chief Gear Power, Hero
+  Power Without Equip, Hero Power and Building Power: "These should be displayed in full".
 
