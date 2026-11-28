@@ -596,7 +596,8 @@ function timesOf(occurrence: Occurrence, tree: EventTree, nearby: Occurrence[], 
     label: type.timesOnRow,
     options: {
       groupWord: type.groupWord ?? 'Time', groupCount: Number(type.groupCount ?? 1) || 1, entries, mode,
-      mayEdit: editableAlliances.length > 0, editableAlliances, draft: view.timesDraft
+      mayEdit: editableAlliances.length > 0, editableAlliances, draft: view.timesDraft,
+      timeSuffix: currentTimeMode() === 'game' ? 'UTC' : ''
     }
   };
   return openTimes;
