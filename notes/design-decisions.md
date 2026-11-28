@@ -2181,4 +2181,6 @@ alliance-time forms it opened go to the admin menu (to be designed).
 - On the computer each board is its own card, narrow, three to a row (Roxanne, 29 Nov: "i need them each to have a card
   on pc, and there's too much spacing in between the values from the states and they're still too wide, they don't read
   like 3 separate leaderboards right now").
+- How many entries, one choice for every board: 10, 20, 50, 75 or 100 (Roxanne, 29 Nov: "we're gonna select how many
+  entries we can see 10/20/50/75/100").
 
