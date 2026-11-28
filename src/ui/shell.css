@@ -312,7 +312,7 @@
   padding: 8px; display: none; flex-direction: column; gap: 2px;
   /* Solid, so the page under it does not show through, and in the page's two colours: a
      line of the first along its top, its words in the second. */
-  background: linear-gradient(var(--glass-strong), var(--glass-strong)), var(--popup-ground);
+  background: var(--popup-glass);
   border-top: 1px solid color-mix(in srgb, var(--section) 45%, transparent); }
 .account-menu .account-menu-item { color: var(--section-second); }
 .account-menu .account-menu-plus { color: var(--section); }

@@ -10,8 +10,8 @@
   padding: 8px 18px 22px; border-radius: 22px 22px 0 0;
   border: 1px solid var(--glass-border); border-bottom: none;
   border-top-color: color-mix(in srgb, var(--section) 45%, transparent);
-  background: linear-gradient(var(--glass-strong), var(--glass-strong)), var(--popup-ground);
-  box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.5);
+  background: var(--popup-glass);
+  box-shadow: var(--popup-edge), 0 -16px 40px rgba(0, 0, 0, 0.5);
 }
 .filters-grab { width: 40px; height: 4px; margin: 4px auto 12px; border-radius: 2px; background: var(--glass-border); }
 .filters-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }

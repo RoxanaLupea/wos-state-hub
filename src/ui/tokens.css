@@ -52,6 +52,14 @@
   --accent-ink: var(--section-ink);
   /* What a pop-up is drawn on, so the page under it does not show through. */
   --popup-ground: #121A2B;
+  /* Every pop-up, sheet, menu and search list: glass in the page's colours, as the event panels are, on the solid
+     ground so the page under it does not show through (Roxanne, 28 Nov: "they shouldn't be simply blue ... more colors
+     or fading or whatever, depending on the page ... we should be consistent, and they're all glass"). */
+  --popup-glass: linear-gradient(135deg, color-mix(in srgb, var(--section) 38%, transparent),
+      color-mix(in srgb, var(--section) 4%, transparent) 65%),
+    linear-gradient(315deg, color-mix(in srgb, var(--section) 18%, transparent), transparent 55%),
+    linear-gradient(var(--glass-strong), var(--glass-strong)), var(--popup-ground);
+  --popup-edge: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -3px 0 color-mix(in srgb, var(--section) 60%, transparent);
   --danger: #F2A0A0;
   /* The red dot of a notification, as on "Update skill level". */
   --notice-red: #E0503A;
