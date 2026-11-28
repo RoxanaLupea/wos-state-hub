@@ -52,12 +52,15 @@ create or replace function public.leads_any_alliance() returns boolean language 
   select public.has_any_role(array['owner', 'admin', 'alliance_manager']);
 $$;
 
--- An admin, or a manager of one of the alliances in a schedule's list ("dvl,top").
+-- An admin, or a manager of one of the alliances in a schedule's list ("dvl,top"), or of the main alliance of an
+-- academy in it: R4s set their academy's times too (Roxanne, 28 Nov).
 create or replace function public.leads_schedule_alliances(alliance_list text)
 returns boolean language sql stable as $$
   select public.is_admin() or exists (
     select 1 from unnest(string_to_array(coalesce(alliance_list, ''), ',')) as one
-    where length(trim(one)) > 0 and public.leads_alliance(trim(one)));
+    left join alliances a on a.id = trim(one)
+    where length(trim(one)) > 0 and (public.leads_alliance(trim(one))
+      or (a.main_alliance_id is not null and public.leads_alliance(a.main_alliance_id))));
 $$;
 
 -- ---------------------------------------------------------------------------
