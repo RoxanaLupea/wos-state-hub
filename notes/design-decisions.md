@@ -2192,4 +2192,6 @@ alliance-time forms it opened go to the admin menu (to be designed).
 - How numbers are written (Roxanne, 29 Nov): "Personal power and alliance power can be written with b". Hero's Total
   Power, Research Power, Total Expert Power, Total Pet Power, Chief Charm Power, Hero Equip Power, Chief Gear Power, Hero
   Power Without Equip, Hero Power and Building Power: "These should be displayed in full".
+- "The rank number can be smaller, aligned to the right and centered vertically, with just a tiny space in between that
+  and the pic, the names don't have to be bold, we need to be able to read the numbers well" (Roxanne, 29 Nov).
 
