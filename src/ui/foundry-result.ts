@@ -23,7 +23,7 @@ export const FOUNDRY_MVPS: [string, string, string][] = [
   ['KO', 'ko_mvp', 'ko_amount']
 ];
 // Every detail the banner shows or edits; any other detail a result has is kept as it is.
-const SHOWN = new Set(['legion', 'our_points', 'their_points', 'opponent_name',
+const SHOWN = new Set(['legion', 'our_points', 'their_points', 'opponent_name', 'members',
   ...FOUNDRY_RESULT_ROWS.flatMap(([ours, , theirs]) => [ours, theirs]),
   ...FOUNDRY_MVPS.flatMap(([, name, amount]) => [name, amount])]);
 
@@ -105,12 +105,58 @@ export function foundryResult(view: FoundryResultView): string {
     `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${mvps}</div>`;
 
   const tabLine = `<div class="fb-tab-line">${view.tabsHtml}<span class="fb-actions">${view.actionsHtml}</span></div>`;
-  const body = `<div class="foundry-result">${tabLine}${banner}${kept}</div>`;
+  const body = `<div class="foundry-result">${tabLine}${banner}${membersFold(view)}${kept}</div>`;
   if (!editing) return body;
   // The MVP boxes offer our members' names as they are typed.
   return `<form id="${FOUNDRY_RESULT_FORM_ID}" class="foundry-result-form" data-form="result" data-key="${escapeForPage(editing.formKey)}">` +
     body.replace(/name="detail_(control|gathering|loot|ko)_mvp"/g, match => match + ' list="foundry-result-members"') +
     '<p class="form-message" data-form-message></p></form>';
+}
+
+// The legion's members and their Personal Arsenal Points (the accepted mockup's Members, folded
+// under the MVPs): ranked by points, each as the game shows them (picture, [tag] and name), a zero
+// faint. While editing, a name box (offering our members) and a points box per row; a row left empty
+// is not saved, and "Add member" adds one. Kept as the result's "members" detail.
+export interface FoundryMember { name: string; points: string }
+
+function pointsOf(text: string): number {
+  const number = Number(text.replace(/[^0-9.]/g, ''));
+  return Number.isFinite(number) ? number : 0;
+}
+
+export function membersOf(details: Map<string, string>): FoundryMember[] {
+  try {
+    const list = JSON.parse(details.get('members') ?? '[]');
+    return Array.isArray(list) ? list.map(one => ({ name: String(one?.name ?? ''), points: String(one?.points ?? '') }))
+      .filter(one => one.name) : [];
+  } catch {
+    return [];
+  }
+}
+
+export const MEMBER_ROW = '<div class="fb-member"><span class="rank"></span><span class="pic"></span>' +
+  '<input class="fb-box wide" name="member_name" placeholder="Player" autocomplete="off" list="foundry-result-members">' +
+  '<input class="fb-box" name="member_points" placeholder="Points" autocomplete="off" inputmode="numeric"></div>';
+
+function membersFold(view: FoundryResultView): string {
+  const listed = membersOf(view.details).sort((left, right) => pointsOf(right.points) - pointsOf(left.points));
+  const picture = (name: string) => pictureOf(view.members.find(one => one.name === name)?.avatar ?? null, name);
+  if (view.editing) {
+    const rows = listed.map((one, index) => `<div class="fb-member"><span class="rank">${index + 1}</span><span class="pic">${picture(one.name)}</span>` +
+      `<input class="fb-box wide" name="member_name" value="${escapeForPage(one.name)}" placeholder="Player" autocomplete="off" list="foundry-result-members">` +
+      `<input class="fb-box" name="member_points" value="${escapeForPage(one.points)}" placeholder="Points" autocomplete="off" inputmode="numeric"></div>`).join('');
+    return '<details class="points-list fb-members" open><summary><span class="fb-members-title">Members</span>' +
+      `<span class="count">${listed.length || ''}</span></summary><div class="fb-member-list">${rows}${MEMBER_ROW}</div>` +
+      '<button type="button" class="edit-button fb-add-member" data-result-add-member>' +
+      '<svg class="edit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' +
+      '<span><span class="words">Add member</span></span></button></details>';
+  }
+  if (!listed.length) return '';
+  const rows = listed.map((one, index) => `<div class="fb-member${pointsOf(one.points) ? '' : ' zero'}"><span class="rank">${index + 1}</span>` +
+    `<span class="pic">${picture(one.name)}</span><span class="name"><i>[${escapeForPage(view.ourTag)}]</i>${escapeForPage(one.name)}</span>` +
+    `<span class="points">${escapeForPage(one.points || '0')}</span></div>`).join('');
+  return `<details class="points-list fb-members"><summary><span class="fb-members-title">Members</span><span class="count">${listed.length}</span></summary>` +
+    `<div class="fb-member-list">${rows}</div></details>`;
 }
 
 // The banner's glass halves and its sizes depend on its width, so they are drawn once the page is

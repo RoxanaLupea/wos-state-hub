@@ -67,3 +67,24 @@
 .foundry-result .fb-tab-line .legion-tabs { margin: 0 auto; }
 .foundry-result .fb-actions { display: flex; align-items: center; gap: 18px; flex: none; }
 .foundry-result .fb-pair { display: flex; gap: 6px; justify-content: flex-end; }
+
+/* Members: folded under the MVPs (the accepted mockup), the site's fold with its arrow. */
+.foundry-result details.fb-members { margin-top: 22px; }
+.foundry-result details.fb-members > summary { list-style: none; display: flex; align-items: center; cursor: pointer;
+  font-size: 14px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text); }
+.foundry-result details.fb-members > summary::-webkit-details-marker { display: none; }
+.foundry-result details.fb-members > summary .count { margin-left: auto; margin-right: 14px; color: var(--text-muted);
+  font-size: 13px; font-weight: 700; letter-spacing: 0; }
+.foundry-result .fb-member-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 12px 0; }
+.foundry-result .fb-member { display: grid; grid-template-columns: 22px 26px minmax(0,1fr) auto; align-items: center; column-gap: 8px; }
+.foundry-result .fb-member .rank { font-size: 12px; font-weight: 800; color: var(--text-muted); text-align: right; }
+.foundry-result .fb-member .pic { width: 26px; height: 26px; border-radius: 50%; overflow: hidden; display: flex; align-items: center;
+  justify-content: center; background: rgba(255,255,255,0.08); font-size: 12px; font-weight: 800; color: var(--text-muted); }
+.foundry-result .fb-member .pic img { width: 100%; height: 100%; object-fit: cover; }
+.foundry-result .fb-member .name { font-size: 13px; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.foundry-result .fb-member .name i { font-style: normal; color: var(--text-muted); font-weight: 700; }
+.foundry-result .fb-member .points { font-size: 13px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+.foundry-result .fb-member.zero .points { color: var(--text-faint); }
+.foundry-result .fb-member .fb-box { color: var(--text); }
+.foundry-result .fb-member .fb-box:last-child { width: 7em; text-align: right; }
+.foundry-result .fb-add-member { margin: 12px 0 0 12px; }

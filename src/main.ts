@@ -74,7 +74,7 @@ import {
   ALLIANCE_RESULT_EVENTS, addResultsHead, allianceResultsPage, championshipStars, opponentNotesPage, resultsTab, resultsTabActions, showdownScoreOf,
   svsHistorySection, sunfireHistorySection
 } from './ui/results.ts';
-import { drawFoundryResults } from './ui/foundry-result.ts';
+import { FOUNDRY_RESULT_FORM_ID, MEMBER_ROW, drawFoundryResults } from './ui/foundry-result.ts';
 import { SVS_EDIT_FORM_ID, preparationOutcome, totalsOutcome, typeHoldTime, updateSvsEditor } from './ui/svs-results.ts';
 import { moveRankingRow, rankingFromForm, toggleChampionshipLane } from './ui/championship-results.ts';
 import { planFirstRow, planNoteEdit } from './ui/plan-note.ts';
@@ -2054,6 +2054,12 @@ function handleClicks(event: MouseEvent): void {
   if (answerWhichAccount(target)) return;
   if (handlePlayerSearchClick(target)) return;
   if (handleTimesTap(target)) return;
+  // Another member row on a Foundry result being edited, without redrawing what is typed.
+  const addMember = target.closest<HTMLElement>('[data-result-add-member]');
+  if (addMember) {
+    addMember.closest('.fb-members')?.querySelector('.fb-member-list')?.insertAdjacentHTML('beforeend', MEMBER_ROW);
+    return;
+  }
   // A Foundry result's Victory or Defeat, picked in place without redrawing what is typed.
   const outcomePick = target.closest<HTMLElement>('[data-result-outcome]');
   if (outcomePick) {
@@ -2721,6 +2727,21 @@ function handleSubmits(event: SubmitEvent): void {
   const form = (event.target as HTMLElement | null)?.closest<HTMLFormElement>('form[data-form]');
   if (!form || !person) return;
   event.preventDefault();
+  // A Foundry result's member rows are kept as one list in its details; a row with no name is left out.
+  if (form.id === FOUNDRY_RESULT_FORM_ID) {
+    const members = Array.from(form.querySelectorAll<HTMLElement>('.fb-member')).map(row => ({
+      name: (row.querySelector<HTMLInputElement>('input[name="member_name"]')?.value ?? '').trim(),
+      points: (row.querySelector<HTMLInputElement>('input[name="member_points"]')?.value ?? '').trim()
+    })).filter(one => one.name);
+    let kept = form.querySelector<HTMLInputElement>('input[name="detail_members"]');
+    if (!kept) {
+      kept = document.createElement('input');
+      kept.type = 'hidden';
+      kept.name = 'detail_members';
+      form.appendChild(kept);
+    }
+    kept.value = members.length ? JSON.stringify(members) : '';
+  }
   const values = new FormData(form);
   const text = (name: string) => String(values.get(name) ?? '').trim();
   const message = form.querySelector<HTMLElement>('[data-form-message]');
