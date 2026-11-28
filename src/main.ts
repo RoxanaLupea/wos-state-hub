@@ -48,7 +48,7 @@ import { daySegments } from './calendar/day-segments.ts';
 import { contentsOfDay, timelineOrder, windowOfDay, type Moment } from './calendar/day-timeline.ts';
 import { fortBattleIsShown, fortBattlesOnDay, fortPhaseOfDay } from './calendar/fort-battles.ts';
 import { fortBattlesSection } from './ui/fort-battles.ts';
-import { showdownScoreSection } from './ui/showdown-score.ts';
+import { SHOWDOWN_RESULT_FORM_ID, updateShowdownForm } from './ui/showdown-result.ts';
 import { fortFullName } from './calendar/fort-season.ts';
 import { buildEventTree, familyOccurrences, type EventTree } from './calendar/event-tree.ts';
 import { clockText, currentTimeMode, gameClockText, nowMinute, setTimeMode, shownDayOf, type TimeMode } from './calendar/time-mode.ts';
@@ -75,7 +75,7 @@ import {
 } from './ui/player-profile.ts';
 import { askGameRefresh, lookUpGameAccount, readGamePlayers, readGameRosters, readPlayerAlliances, readStateRanks, readSkillLevels, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
 import {
-  ALLIANCE_RESULT_EVENTS, addResultsHead, allianceResultsPage, championshipStars, opponentNotesPage, resultsTab, resultsTabActions, showdownScoreOf,
+  ALLIANCE_RESULT_EVENTS, addResultsHead, allianceResultsPage, championshipStars, opponentNotesPage, resultsTab, resultsTabActions,
   svsHistorySection, sunfireHistorySection
 } from './ui/results.ts';
 import { FOUNDRY_RESULT_FORM_ID, drawFoundryResults, foundryMemberRow } from './ui/foundry-result.ts';
@@ -911,16 +911,8 @@ function openEventMarkup(key: string, day: number, myAllianceIds: string[]): str
       occurrence, category: categoryOf(occurrence.eventTypeId), userId: person?.userId ?? null,
       entries: person ? rowsOf('personal_entries') : []
     }),
-    // A day without a recorded winner shows a dash.
-    // Showdown's Total score is its results: shown only once they exist (Roxanne, 27 Nov).
-    scoreHtml: occurrence.eventTypeId === 'showdown' && !showdownScoreOf(workContext(), textFromDay(occurrence.startDay))
-      ? '' : showdownScoreSection({
-      eventTypeId: occurrence.eventTypeId, stateNumber: STATE_NUMBER,
-      allianceId: view.myAllianceId,
-      score: occurrence.eventTypeId === 'showdown' ? showdownScoreOf(workContext(), textFromDay(occurrence.startDay)) : null,
-      todayInRun: todayNumber() >= occurrence.startDay && todayNumber() <= occurrence.endDay
-        ? todayNumber() - occurrence.startDay + 1 : 0
-    })
+    // Showdown's score is its Results tab (showdown-result.ts).
+    scoreHtml: ''
   });
 }
 
@@ -1915,9 +1907,11 @@ function showOpenTab(app: HTMLElement): void {
     if (open && rowSelector === '.main-nav') centreOpenSection(row, open);
     else if (open) {
       const left = open.offsetLeft - row.offsetLeft;
+      // The room kept at the right for Edit, or Cancel and Save, is not room the open tab can be seen in.
+      const seen = row.clientWidth - (row.parentElement?.classList.contains('info-tab-line') ? parseFloat(getComputedStyle(row).paddingRight) || 0 : 0);
       if (left - ROW_FADE_WIDTH < row.scrollLeft) row.scrollLeft = Math.max(0, left - ROW_FADE_WIDTH);
-      else if (left + open.offsetWidth + ROW_FADE_WIDTH > row.scrollLeft + row.clientWidth) {
-        row.scrollLeft = left + open.offsetWidth + ROW_FADE_WIDTH - row.clientWidth;
+      else if (left + open.offsetWidth + ROW_FADE_WIDTH > row.scrollLeft + seen) {
+        row.scrollLeft = left + open.offsetWidth + ROW_FADE_WIDTH - seen;
       }
     }
     const update = () => {
@@ -2935,6 +2929,8 @@ function handleSubmits(event: SubmitEvent): void {
     }
     kept.value = members.length ? JSON.stringify(members) : '';
   }
+  // Showdown's winners follow its points as they are saved.
+  if (form.id === SHOWDOWN_RESULT_FORM_ID) updateShowdownForm(form, 'showdown');
   const values = new FormData(form);
   const text = (name: string) => String(values.get(name) ?? '').trim();
   const message = form.querySelector<HTMLElement>('[data-form-message]');
@@ -4586,6 +4582,11 @@ async function start(): Promise<void> {
     document.addEventListener('submit', handleSubmits);
     document.addEventListener('input', filterPlayerTyping);
     document.addEventListener('input', event => { if (event.target instanceof HTMLElement) handleTimesTyping(event.target); });
+    // Showdown's bars, horns and total follow its points as they are typed.
+    document.addEventListener('input', event => {
+      const form = event.target instanceof HTMLElement ? event.target.closest<HTMLFormElement>('#' + SHOWDOWN_RESULT_FORM_ID) : null;
+      if (form) updateShowdownForm(form, 'showdown');
+    });
     document.addEventListener('input', event => {
       if (event.target instanceof HTMLElement) handlePlayerSearchInput(event.target, playerSources);
     });

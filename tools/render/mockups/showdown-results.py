@@ -5,7 +5,7 @@ import shoot, page
 from playwright.sync_api import sync_playwright
 import re
 SRC = '/home/claude/wos-state-hub/src/ui/'
-EDIT_ICON = eval(re.search(r"export const EDIT_ICON = ('.*?');\n", open(SRC + 'edit-forms.ts').read(), re.S).group(1).replace("' +\n  '", ''))
+EDIT_ICON = eval(re.search(r"export const EDIT_ICON = ('.*?');\n", open(SRC + 'edit-icon.ts').read(), re.S).group(1).replace("' +\n  '", ''))
 PREFS = {'categories': ['state','alliance','personal','deals'], 'hiddenEvents': [], 'followedScheduleIds': [], 'calendarView': 'month', 'timeMode': 'game', 'myAllianceId': 'dvl'}
 OPEN = "key => { const b = document.createElement('button'); b.setAttribute('data-open-event', key); document.body.appendChild(b); b.click(); b.remove(); }"
 MOCK = r"""
@@ -36,7 +36,7 @@ MOCK = r"""
     .sd .mvp { white-space: nowrap; }
     .sd .mvp .p { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; line-height: 1.2; color: var(--text); }
     .sd .mvp .p + .p { margin-top: 4px; }
-    .sd .mvp .pic { width: 22px; height: 22px; border-radius: 50%; overflow: hidden; flex: none; }
+    .sd .mvp .pic { width: 22px; height: 22px; border-radius: 25%; overflow: hidden; flex: none; }
     .sd .mvp .pic img { width: 100%; height: 100%; object-fit: cover; }
     .sd .mvp i { display: block; font-style: normal; font-size: 10.5px; color: var(--text-muted); }
     .sd .days { display: flex; flex-direction: column; gap: 18px; margin-top: 4px; }
@@ -52,7 +52,7 @@ MOCK = r"""
     .sd .horns { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 800; color: #F4CF63; }
     .sd .horns img { width: 18px; height: 18px; object-fit: contain; }
     .sd .line2 .p { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--text); }
-    .sd .line2 .pic { width: 22px; height: 22px; border-radius: 50%; overflow: hidden; flex: none; }
+    .sd .line2 .pic { width: 22px; height: 22px; border-radius: 25%; overflow: hidden; flex: none; }
     .sd .line2 .pic img { width: 100%; height: 100%; object-fit: cover; }
     .sd .line2 .p i { font-style: normal; color: var(--text-muted); }
   `;
@@ -70,8 +70,8 @@ MOCK = r"""
   const pics = ['heroes/jeronimo', 'heroes/natalia', 'heroes/molly', 'heroes/zinman', 'heroes/gordon', 'heroes/hector', 'heroes/flint'];
   const user = (i, tag, n) => `<span class="p"><span class="pic"><img src="./images/${pics[i]}.webp" alt=""></span><span><i>[${tag}]</i>${n}</span></span>`;
   // day, its horns, the winner, our points, theirs, its MVPs
-  const days = [['Rise of the City', 1, 'us', '18.4M', '15.2M', [[0, 'DVL', 'Roxanne']]], ['Hero Development', 2, 'them', '9.6M', '12.1M', [[5, 'MIS', 'Starling']]],
-    ['Pet Training', 2, 'us', '14.0M', '8.7M', [[2, 'DVL', 'Moonfang']]], ['Gear Enhancement', 2, 'tie', '11.3M', '11.3M', [[6, 'MIS', 'Noirin']]],
+  const days = [['Rise of the City', 1, 'us', '18.4M', '15.2M', [[0, 'DVL', 'Roxanne']]], ['Hero Development', 2, 'them', '9.6M', '12.1M', []],
+    ['Pet Training', 2, 'us', '14.0M', '8.7M', [[2, 'DVL', 'Moonfang']]], ['Gear Enhancement', 2, 'tie', '11.3M', '11.3M', []],
     ['Trade Dominion', 2, 'us', '20.7M', '16.9M', [[0, 'DVL', 'Roxanne']]], ['Full-Scale Competition', 4, 'us', '35.2M', '28.4M', [[1, 'DVL', 'Kael']]]];
   const roman = ['I', 'II', 'III', 'IV', 'V', 'VI'];
   const html = '<div class="event-folds"><div class="points-list tab-page results-tab"><div class="sd">' +
@@ -81,12 +81,11 @@ MOCK = r"""
     '<div class="days">' + days.map(([day, worth, who, ours, theirs, mvps]) => {
       const value = v => parseFloat(v);
       const share = (100 * value(ours) / (value(ours) + value(theirs))).toFixed(1);
-      const [p, tag, n] = mvps[0];
       const won = side => who === side ? `<span class="horns">${worth}${horn}</span>` : '<span></span>';
       return `<div class="day-item"><div class="line1"><span class="${value(ours) >= value(theirs) ? 'led' : ''}">${ours}</span>` +
         `<b class="dname">${day}</b><span class="${value(theirs) >= value(ours) ? 'led' : ''}">${theirs}</span></div>` +
         `<div class="svs-split" style="--share:${share}"></div>` +
-        `<div class="line2">${won('us')}${user(p, tag, n)}${won('them')}</div></div>`; }).join('') + '</div>' +
+        `<div class="line2">${won('us')}${mvps.length ? user(...mvps[0]) : '<span></span>'}${won('them')}</div></div>`; }).join('') + '</div>' +
     '</div></div></div>';
   panel.querySelector('.event-page-body').innerHTML = html;
 }

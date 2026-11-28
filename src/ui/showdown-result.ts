@@ -1,0 +1,156 @@
+// Alliance Showdown's Results tab (accepted by Roxanne, 28 Nov; mockups tools/render/mockups/showdown-results.py
+// and showdown-results-edit.py): our tag, the Victory Points total and theirs at the top, the alliances' names and
+// states under them; then each day: both sides' points with the day's name between them, the bar they share, the
+// horns on the winner's side and our MVP in the middle. Edit puts a small box on each value in the same layout;
+// who won each day, the horns and the total follow from the points. Only our own MVP is kept (Roxanne, 28 Nov:
+// "We will not register the other [MVP], only if we have it").
+import './showdown-result.css';
+import { dayNameOf, itemImageFile, rewardsOf } from '../data/catalog.ts';
+import { currentAvatar, currentName } from '../data/current-players.ts';
+import { escapeForPage } from './escape.ts';
+import { imageUrl } from './event-icon.ts';
+import { pictureOf } from './player-profile.ts';
+import { playerSearchField, type FoundPlayer } from './player-search.ts';
+
+export const SHOWDOWN_RESULT_FORM_ID = 'showdown-result-form';
+
+export interface ShowdownResultView {
+  eventTypeId: string;
+  ourState: number;
+  ourTag: string;
+  ourName: string;
+  opponentState: string;
+  opponentTag: string;
+  details: Map<string, string>;
+  editing: null | { formKey: string; note: string };
+}
+
+// The days and the Victory Points each is worth.
+function daysOf(eventTypeId: string): { day: number; worth: number; name: string }[] {
+  return rewardsOf(eventTypeId, 'horns').map(one => ({
+    day: Number(one.band), worth: one.quantity, name: dayNameOf(eventTypeId, Number(one.band)) || 'Day ' + one.band
+  }));
+}
+
+// Points as the game writes them ("18.4M", "950K", "12,345,678") as a number.
+export function showdownPoints(text: string): number | null {
+  const match = /^([0-9][0-9,]*(?:\.[0-9]+)?)\s*([kmbKMB]?)$/.exec(text.trim());
+  if (!match) return null;
+  const number = Number(match[1].replace(/,/g, ''));
+  const scale = { k: 1e3, m: 1e6, b: 1e9 }[match[2].toLowerCase() as 'k' | 'm' | 'b'] ?? 1;
+  return Number.isFinite(number) ? number * scale : null;
+}
+
+// Who won a day, from its two points: "us", "them", "tie", or "" while not both are known.
+export function showdownWinner(ours: string, theirs: string): string {
+  const us = showdownPoints(ours);
+  const them = showdownPoints(theirs);
+  if (us === null || them === null) return '';
+  return us > them ? 'us' : them > us ? 'them' : 'tie';
+}
+
+function horn(): string {
+  const file = itemImageFile('showdown-win-horn');
+  const url = file ? imageUrl(file.replace(/\.png$/, '')) : '';
+  return url ? `<img src="${escapeForPage(url)}" alt="" aria-hidden="true">` : '';
+}
+
+// A player as the game writes them ("[DVL]name"), shown with their current name and picture once linked.
+function writtenPlayer(written: string, id: string, avatar: string): FoundPlayer | null {
+  if (!written) return null;
+  const match = /^\[([^\]]+)\](.*)$/.exec(written);
+  const kept = match ? match[2] : written;
+  return { id: id || written, name: currentName(id, kept), alliance: match ? match[1] : null, avatar: currentAvatar(id, avatar) };
+}
+
+export function showdownResult(view: ShowdownResultView): string {
+  const detail = (key: string) => view.details.get(key) ?? '';
+  const editing = view.editing;
+  const box = (name: string, value: string, cls: string, label: string, placeholder = '') =>
+    `<input class="svs-field ${cls}" name="${name}" value="${escapeForPage(value)}" placeholder="${escapeForPage(placeholder)}"` +
+    ` aria-label="${escapeForPage(label)}" autocomplete="off">`;
+  const days = daysOf(view.eventTypeId);
+  const hornImage = horn();
+
+  let ours = 0;
+  let theirs = 0;
+  const items = days.map(({ day, worth, name }) => {
+    const ourPoints = detail('our_points' + day);
+    const theirPoints = detail('their_points' + day);
+    const winner = showdownWinner(ourPoints, theirPoints) || detail('winner' + day);
+    if (winner === 'us') ours += worth;
+    if (winner === 'them') theirs += worth;
+    const us = showdownPoints(ourPoints);
+    const them = showdownPoints(theirPoints);
+    const share = us !== null && them !== null && us + them > 0 ? (100 * us / (us + them)).toFixed(1) : '50';
+    const horns = (side: string) => `<span class="sd-horns"${winner === side ? '' : ' hidden'}>${worth}${hornImage}</span>`;
+    const mvp = writtenPlayer(detail('mvp' + day), detail('mvp' + day + '_id'), detail('mvp' + day + '_avatar'));
+    const person = editing
+      ? playerSearchField({
+          key: `showdown-mvp-${day}`, shown: mvp, placeholder: 'Name or ID', label: `${name} MVP`, gameWriting: true, picture: true,
+          fieldClass: 'svs-field sd-mvp-box', formNames: { text: 'detail_mvp' + day, id: 'detail_mvp' + day + '_id', avatar: 'detail_mvp' + day + '_avatar' }
+        })
+      : mvp ? `<span class="sd-player"><span class="pic">${pictureOf(mvp.avatar, mvp.name)}</span>` +
+          `<span>${mvp.alliance ? `<i>[${escapeForPage(mvp.alliance)}]</i>` : ''}${escapeForPage(mvp.name)}</span></span>` : '<span></span>';
+    const points = (key: string, value: string, side: string, led: boolean) => editing
+      ? box(`detail_${key}${day}`, value, `sd-points ${side}`, `${side === 'us' ? 'Our' : 'Their'} points, ${name}`)
+      : `<span class="${led ? 'led' : ''}">${escapeForPage(value || '—')}</span>`;
+    return `<div class="sd-day" data-showdown-day="${day}">` +
+      `<div class="sd-line1">${points('our_points', ourPoints, 'us', us !== null && (them === null || us >= them))}` +
+      `<b class="sd-name">${escapeForPage(name)}</b>${points('their_points', theirPoints, 'them', them !== null && (us === null || them >= us))}</div>` +
+      `<div class="svs-split" style="--share:${share}"></div>` +
+      `<div class="sd-line2">${horns('us')}${person}${horns('them')}</div></div>`;
+  }).join('');
+
+  const theirSide = editing
+    ? box('opponent_alliance', view.opponentTag, 'sd-tag-box', 'Opponent tag', 'Tag')
+    : `<span class="sd-tag them">${escapeForPage(view.opponentTag || '—')}</span>`;
+  const theirName = editing
+    ? `<span class="sd-them-boxes">${box('detail_opponent_name', detail('opponent_name'), 'sd-name-box', 'Opponent name', 'Alliance name')}` +
+      `${box('opponent_state', view.opponentState, 'sd-state-box', 'Opponent state', 'State')}</span>`
+    : `<span class="sd-alliance them">${escapeForPage(detail('opponent_name'))}${view.opponentState ? ` <b>#${escapeForPage(view.opponentState)}</b>` : ''}</span>`;
+  const head = '<div class="sd-head">' +
+    `<span class="sd-tag us">${escapeForPage(view.ourTag)}</span>` +
+    `<span class="sd-total">${hornImage}<span class="us" data-showdown-total="us">${ours}</span><span class="dash">–</span>` +
+    `<span class="them" data-showdown-total="them">${theirs}</span>${hornImage}</span>${theirSide}` +
+    `<span class="sd-names"><span class="sd-alliance">${escapeForPage(view.ourName)} <b>#${view.ourState}</b></span>${theirName}</span></div>`;
+
+  // While editing: who won each day follows the points as they are typed and is saved with them; the note is kept.
+  const kept = editing ? `<input type="hidden" name="note" value="${escapeForPage(editing.note)}">` +
+    days.map(({ day }) => `<input type="hidden" name="detail_winner${day}" value="${escapeForPage(detail('winner' + day))}">`).join('') : '';
+  const body = `<div class="sd${editing ? ' editing' : ''}">${head}<div class="sd-days">${items}</div>${kept}</div>`;
+  if (!editing) return body;
+  return `<form id="${SHOWDOWN_RESULT_FORM_ID}" class="showdown-result-form" data-form="result" data-key="${escapeForPage(editing.formKey)}">` +
+    body + '<p class="form-message" data-form-message></p></form>';
+}
+
+// While editing: a day's bar, its horns and the total follow the points as they are typed.
+export function updateShowdownForm(form: HTMLFormElement, eventTypeId: string): void {
+  let ours = 0;
+  let theirs = 0;
+  for (const { day, worth } of daysOf(eventTypeId)) {
+    const item = form.querySelector<HTMLElement>(`[data-showdown-day="${day}"]`);
+    if (!item) continue;
+    const ourText = item.querySelector<HTMLInputElement>(`input[name="detail_our_points${day}"]`)?.value ?? '';
+    const theirText = item.querySelector<HTMLInputElement>(`input[name="detail_their_points${day}"]`)?.value ?? '';
+    const winner = showdownWinner(ourText, theirText);
+    const us = showdownPoints(ourText);
+    const them = showdownPoints(theirText);
+    item.querySelector<HTMLElement>('.svs-split')?.style.setProperty('--share',
+      us !== null && them !== null && us + them > 0 ? (100 * us / (us + them)).toFixed(1) : '50');
+    const horns = Array.from(item.querySelectorAll<HTMLElement>('.sd-horns'));
+    if (horns[0]) horns[0].hidden = winner !== 'us';
+    if (horns[1]) horns[1].hidden = winner !== 'them';
+    const kept = form.querySelector<HTMLInputElement>(`input[name="detail_winner${day}"]`);
+    if (kept && (winner || (!ourText.trim() && !theirText.trim()))) kept.value = winner;
+    const shown = winner || kept?.value || '';
+    if (shown === 'us') ours += worth;
+    if (shown === 'them') theirs += worth;
+  }
+  const total = (side: string, value: number) => {
+    const spot = form.querySelector<HTMLElement>(`[data-showdown-total="${side}"]`);
+    if (spot) spot.textContent = String(value);
+  };
+  total('us', ours);
+  total('them', theirs);
+}

@@ -146,8 +146,7 @@ tools/render/README.md. Phone 384 x 832 at 2.8125, her laptop 1536 x 864 at 1.25
 2560 x 1440 at 1. Whole panels: tools/render/panels.py.
 
 ## Accepted, to build for the next push
-- Showdown's Results tab (accepted 28 Nov, mockup tools/render/mockups/showdown-results.py): the view is accepted; its
-  editing (each day's points on both sides, the MVP with the player search) is to mock next, then build.
+- Nothing waiting.
 
 ## Waiting on Roxanne
 

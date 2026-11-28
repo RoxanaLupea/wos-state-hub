@@ -12,7 +12,7 @@ import { SVS_FAMILY, dayNameOf, eventTypeById, eventTypeName, eventsWithResults 
 import { longDayText, shortDayText } from './day-names.ts';
 import { dayFromText } from '../calendar/days.ts';
 import type { WorkContext } from './working-pages.ts';
-import type { ShowdownScore } from './showdown-score.ts';
+import { SHOWDOWN_RESULT_FORM_ID, showdownResult } from './showdown-result.ts';
 import { SUNFIRE_EDIT_FORM_ID, sunfireResult, sunfireResultEditor, type SunfireRun } from './sunfire-results.ts';
 import { SVS_EDIT_FORM_ID, historyLink, svsResult, svsResultEditor, type Outcome, type SvsHold, type SvsPart, type SvsRun } from './svs-results.ts';
 import svsHistory from '../../seed/svs-results.json';
@@ -286,8 +286,8 @@ export function resultsTabActions(options: ResultsOptions): string {
   if (eventTypeId === 'foundry') return '';
   // Edit sits in the event's head (addResultsHead); the tab line holds Cancel and Save while editing.
   if (!isEditing(options)) return '';
-  if (eventTypeId !== 'svs' && eventTypeId !== 'sunfire') return '';
-  const formId = eventTypeId === 'sunfire' ? SUNFIRE_EDIT_FORM_ID : SVS_EDIT_FORM_ID;
+  if (eventTypeId !== 'svs' && eventTypeId !== 'sunfire' && eventTypeId !== 'showdown') return '';
+  const formId = eventTypeId === 'sunfire' ? SUNFIRE_EDIT_FORM_ID : eventTypeId === 'showdown' ? SHOWDOWN_RESULT_FORM_ID : SVS_EDIT_FORM_ID;
   return cancelWord() + saveWord('Save').replace('type="submit"', `type="submit" form="${formId}"`);
 }
 
@@ -613,6 +613,7 @@ function allianceResults(options: ResultsOptions): string {
   if (!allianceId || !recorded) return '';
   if (eventTypeId === 'alliance-championship') return championshipResults(options, allianceId, recorded);
   if (eventTypeId === 'foundry') return foundryResults(options, allianceId, recorded);
+  if (eventTypeId === 'showdown') return showdownResults(options, allianceId, recorded);
   const ours = recorded.filter(one => one.row.alliance_id === allianceId);
   const runTitle = `${allianceTag(allianceId)} · ${eventTypeName(eventTypeId)} of ${longDayText(dayFromText(options.runDate))}`;
 
@@ -640,17 +641,19 @@ function showdownTotalText(view: ResultView | undefined): string {
   return wins || losses ? `${wins}–${losses} days` : '—';
 }
 
-// The Showdown score of a run, for the Total score tab.
-export function showdownScoreOf(context: WorkContext, runDate: string): ShowdownScore | null {
-  const recorded = resultsOf(context, 'showdown');
-  const view = recorded?.find(one => one.row.event_date === runDate && one.row.alliance_id === context.myAllianceId);
-  if (!view) return null;
-  return {
-    opponentState: String(view.opponents[0]?.opponent_state ?? ''),
-    opponentAlliance: String(view.opponents[0]?.opponent_alliance ?? ''),
-    winners: [1, 2, 3, 4, 5, 6].map(day => view.details.get('winner' + day) ?? ''),
-    mvps: [1, 2, 3, 4, 5, 6].map(day => view.details.get('mvp' + day) ?? '')
-  };
+// Showdown: the run's result as its own page (showdown-result.ts), edited in place.
+function showdownResults(options: ResultsOptions, allianceId: string, recorded: ResultView[]): string {
+  const existing = recorded.find(one => one.row.event_date === options.runDate && one.row.alliance_id === allianceId);
+  const editing = isEditing(options) && options.context.leads(allianceId);
+  if (!existing && !editing) return '';
+  const opponent = existing?.opponents.find(one => Number(one.slot) === 1);
+  const alliance = options.context.alliances.find(one => one.id === allianceId);
+  return showdownResult({
+    eventTypeId: 'showdown', ourState: options.stateNumber, ourTag: allianceTag(allianceId), ourName: alliance?.name ?? '',
+    opponentState: String(opponent?.opponent_state ?? ''), opponentTag: String(opponent?.opponent_alliance ?? ''),
+    details: existing?.details ?? new Map(),
+    editing: editing ? { formKey: formKey('showdown', options.runDate, allianceId, existing), note: String(existing?.row.note ?? '') } : null
+  });
 }
 
 // ---------------------------------------------------------------------------
