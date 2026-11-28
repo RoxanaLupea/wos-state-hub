@@ -2,6 +2,7 @@
 // it. State results (SvS, Tyrant, TAL played by a state alliance) are entered by
 // admins; an alliance's own results by its alliance managers. The SvS and TAL history
 // collected from the game before the site existed is shown with them.
+import { currentName, currentAvatar } from '../data/current-players.ts';
 import { escapeForPage } from './escape.ts';
 import { editButton } from './edit-forms.ts';
 import { cancelWord, dataTable, formSection, rowForm, saveWord, text, type Column, type Field } from './data-table.ts';
@@ -319,8 +320,10 @@ function svsRunOf(view: ResultView, known: Record<string, unknown> | undefined):
     preparation: outcomeOf(view.details.get('preparation')) || (fromHistory?.preparation ?? ''),
     battle: outcomeOf(view.details.get('castle_battle')) || (fromHistory?.battle ?? ''),
     points, holds,
-    president: view.row.president_name ? { tag: presidentTag, name: String(view.row.president_name),
-      id: view.details.get('president_id'), avatar: view.details.get('president_avatar') } : fromHistory?.president ?? null
+    president: view.row.president_name ? { tag: presidentTag,
+      name: currentName(view.details.get('president_id'), String(view.row.president_name)),
+      id: view.details.get('president_id'), avatar: currentAvatar(view.details.get('president_id'), view.details.get('president_avatar')) ?? undefined }
+      : fromHistory?.president ?? null
   };
 }
 
@@ -336,8 +339,9 @@ function sunfireRunOf(view: ResultView | undefined, known: Record<string, unknow
   }
   const recordedTag = view?.row.president_alliance_id ? allianceTag(String(view.row.president_alliance_id))
     : view?.details.get('president_tag') ?? '';
-  const president = view?.row.president_name ? { tag: recordedTag, name: String(view.row.president_name),
-      id: view.details.get('president_id'), avatar: view.details.get('president_avatar') }
+  const president = view?.row.president_name ? { tag: recordedTag,
+      name: currentName(view.details.get('president_id'), String(view.row.president_name)),
+      id: view.details.get('president_id'), avatar: currentAvatar(view.details.get('president_id'), view.details.get('president_avatar')) ?? undefined }
     : known?.presidentName ? { tag: String(known.presidentTag ?? ''), name: String(known.presidentName) } : null;
   return { holds, president };
 }

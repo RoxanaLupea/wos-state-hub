@@ -3,6 +3,7 @@
 // looks of the same element: Compact, one line (picture, name and ID, FC, the numbers,
 // power and status, contact), and Details, the card (the troops with their FC and skill
 // level, Kills, Labyrinth and Transfer).
+import { currentName } from '../data/current-players.ts';
 import { escapeForPage } from './escape.ts';
 import { imageUrl } from './event-icon.ts';
 import { pictureOf, type TroopKind } from './player-profile.ts';
@@ -138,7 +139,8 @@ export interface RowOptions {
 export const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.6l-5.6 3.2 1.3-6.2L3 9.3l6.3-.7z"/></svg>';
 
 function contactOf(invite: Invite, alliances: Alliance[]): string {
-  const name = invite.contactName ? `<span class="via">${escapeForPage(invite.contactName)}</span>` : '';
+  const shown = currentName(invite.contactPlayerId, invite.contactName);
+  const name = shown ? `<span class="via">${escapeForPage(shown)}</span>` : '';
   return name + allianceTagPill(invite.contactTag, alliances);
 }
 

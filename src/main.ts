@@ -18,6 +18,7 @@ import {
   invitesPage, recordsPage, handleInvitesClick, handleInvitesInput, stepTransfer, invitesMayLeave, startInviteDrag,
   moveInviteDrag, endInviteDrag, afterInvitesDrawn, inviteDragActive, invitesOverlayCount, closeInvitesOverlays, type InvitesContext
 } from './ui/invites-page.ts';
+import { setCurrentPlayers, currentName, currentAvatar } from './data/current-players.ts';
 import { handlePlayerSearchInput, handlePlayerSearchClick, type FoundPlayer, type PlayerSources } from './ui/player-search.ts';
 import { allianceTagPill } from './ui/invite-row.ts';
 import svsSeed from '../seed/svs-results.json';
@@ -1042,14 +1043,16 @@ function statePlayers(): FoundPlayer[] | null {
   if (!rostersRead) {
     if (person && !rostersAsked) {
       rostersAsked = true;
-      void readGameRosters().then(rosters => { rosterEntries = rosterEntriesOf(rosters); rostersRead = true; draw(); })
+      void readGameRosters().then(rosters => { rosterEntries = rosterEntriesOf(rosters); rostersRead = true; statePlayers(); draw(); })
         .catch(() => { rostersAsked = false; });
     }
     return null;
   }
-  return Array.from(rosterEntries.entries()).filter(([, entry]) => entry.state === Number(STATE_NUMBER))
+  const found = Array.from(rosterEntries.entries()).filter(([, entry]) => entry.state === Number(STATE_NUMBER))
     .map(([id, entry]) => ({ id, name: String(entry.member.nick_name ?? ''), avatar: entry.member.avatar_url ?? null, alliance: entry.tag }))
     .filter(one => one.name);
+  setCurrentPlayers(found);
+  return found;
 }
 let rostersAsked = false;
 
@@ -1098,7 +1101,8 @@ function formerPresident(date: string): { id: string; name: string; avatar: stri
   if (!before) return null;
   const detail = (key: string) => String(details.find(one => one.result_id === before.id && one.detail_key === key)?.detail_value ?? '');
   const alliance = before.president_alliance_id ? alliances.find(one => one.id === before.president_alliance_id)?.tag ?? '' : detail('president_tag');
-  return { id: detail('president_id'), name: String(before.president_name), avatar: detail('president_avatar'), alliance };
+  const id = detail('president_id');
+  return { id, name: currentName(id, String(before.president_name)), avatar: currentAvatar(id, detail('president_avatar')) ?? '', alliance };
 }
 
 // Every president known, oldest first: the SvS and Sunfire Castle results kept on the site,
@@ -1108,9 +1112,9 @@ function presidentsKnown(): { date: string; eventTypeId: string; name: string; t
   const details = rowsOf('result_details') ?? [];
   const detail = (row: Row, key: string) => String(details.find(one => one.result_id === row.id && one.detail_key === key)?.detail_value ?? '');
   const kept = results.filter(one => (one.event_type_id === 'svs' || one.event_type_id === 'sunfire') && !one.alliance_id).map(row => ({
-    date: String(row.event_date), eventTypeId: String(row.event_type_id), name: String(row.president_name ?? ''),
+    date: String(row.event_date), eventTypeId: String(row.event_type_id), name: currentName(detail(row, 'president_id'), String(row.president_name ?? '')),
     tag: row.president_alliance_id ? alliances.find(one => one.id === row.president_alliance_id)?.tag ?? '' : detail(row, 'president_tag'),
-    id: detail(row, 'president_id'), avatar: detail(row, 'president_avatar'),
+    id: detail(row, 'president_id'), avatar: currentAvatar(detail(row, 'president_id'), detail(row, 'president_avatar')) ?? '',
     preparation: detail(row, 'preparation'), battle: detail(row, 'castle_battle')
   }));
   const keptKeys = new Set(kept.map(one => one.eventTypeId + one.date));
@@ -1625,6 +1629,8 @@ const afterEachDraw: (() => void)[] = [];
 function draw(): void {
   const app = document.getElementById('app');
   if (!app) return;
+  // Linked players show their current names (data/current-players.ts): the rosters are read once someone signs in.
+  if (person && !rostersRead && !rostersAsked) statePlayers();
   const place = view.openPage + '|' + (view.openEventKey ?? '') + '|' + view.chosenDay;
   if (place !== editingPlace) {
     if (editingPlace) view.editing = null;

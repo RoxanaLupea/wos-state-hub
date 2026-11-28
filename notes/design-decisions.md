@@ -2098,3 +2098,8 @@ alliance-time forms it opened go to the admin menu (to be designed).
   they're the battle MVP or not."
 - Calendar and legions (Roxanne, 28 Nov): "the calendar will show the whole day anyway, with maybe a mark where on the time
   where the legion were fighting in is, and besides that it's all in the timeline".
+- Stored names linked to players (Roxanne's yes, 28 Nov: "Write everything that is certain, yes"): the three presidents
+  (SvS 10 Oct Ace 178408442, SvS 7 Nov 利姆魯 175635265, Sunfire 21 Nov Choco 200267514) and the sure invite contacts
+  (利姆魯, Menno, Norr, PHOCA, Momo_27, TokeNaut, VSP Pathfinder, こむぎ, Aina, Queen ᵏˢᵃ, MAK MAK, Ace). Still to pick with
+  her: Kat (155007799 is now in #1252), Vivi (three TOP accounts), Napo, Ali（SKY）, Ryoko and Ryokobaby (#1545), ماك.
+  The database keeps no name history, so matches are by current names only.
