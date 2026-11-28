@@ -34,7 +34,7 @@ parts, never from glass sections, browser dropdowns, filled buttons or filled pi
   (Roxanne, 28 Nov): the corner is a quarter of the picture's size (border-radius 25%), so
   it holds at every size. Only dots, ticks and badges are round.
 - No lists with thin lines between rows (Roxanne, 28 Nov: "I hate those lists with the tiny lines").
-- A time shown in UTC carries a small uppercase "UTC" after it (Roxanne, 28 Nov).
+- No "UTC" after the times on a timeline (Roxanne, 28 Nov: "do not add utc in the timeline, I was wrong, remove them").
 - Every pop-up, sheet, menu and search list is glass in the page's colours (tokens.css --popup-glass and --popup-edge),
   never a flat colour (Roxanne, 28 Nov: "we should be consistent, and they're all glass").
 - Every time or duration typed on the site is the one time box (src/ui/time-field.ts): the colons

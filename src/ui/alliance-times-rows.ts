@@ -47,9 +47,6 @@ export interface AllianceTimesRowsOptions {
   draft: AllianceTimesDraft;
   // How a time is named: "trap" (DVL BT1), "alliance" (DVL); the legions' "DVL · Legion 1" otherwise.
   nameStyle?: 'legion' | 'trap' | 'alliance';
-  // What follows a shown time: "UTC" when the page shows UTC (Roxanne, 28 Nov: "add the UTC after it in
-  // smaller, like uppercase, smaller fonts").
-  timeSuffix?: string;
   // The words for each group when adding (BT1 and BT2; Crazy Joe's two days), in place of "Legion 1".
   groupLabels?: string[];
 }
@@ -109,9 +106,9 @@ function plainName(entry: { tag: string; group: number }, options: AllianceTimes
   return `${entry.tag} · ${options.groupWord} ${entry.group}`;
 }
 
-// A shown time, with its small UTC when the page shows UTC.
-function timeShown(text: string, options: AllianceTimesRowsOptions): string {
-  return `<span>${escapeForPage(text)}${options.timeSuffix ? `<small class="time-zone">${escapeForPage(options.timeSuffix)}</small>` : ''}</span>`;
+// A shown time. No UTC after the times on a timeline (Roxanne, 28 Nov: "do not add utc in the timeline").
+function timeShown(text: string, _options: AllianceTimesRowsOptions): string {
+  return `<span>${escapeForPage(text)}</span>`;
 }
 
 // The Edit button that goes after the row's name, for those who may edit (not while editing).

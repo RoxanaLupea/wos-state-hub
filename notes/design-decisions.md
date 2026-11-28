@@ -2153,3 +2153,5 @@ alliance-time forms it opened go to the admin menu (to be designed).
 - Showdown's Results tab waits for its editing (Roxanne, 28 Nov: the timeline pushed first, "Push timeline now"); the
   accepted mockup is the view only. Next: a mockup of how Edit records each day's points and the MVP (player search).
 - Foundry's and Canyon's legion times get the small UTC too (Roxanne, 28 Nov: "Yes").
+- No UTC on the timelines after all (Roxanne, 28 Nov: "do not add utc in the timeline, I was wrong, remove them"):
+  taken off the legion times and off Bear, Crazy Joe and Mercenaries.

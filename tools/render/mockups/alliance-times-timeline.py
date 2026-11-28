@@ -1,7 +1,7 @@
 # Mockup (Roxanne, 28 Nov): Bear Hunt and Crazy Joe on a short timeline with no end point. "For Crazy Joe, use a timeline
 # because it has more than one day. And it's just the Crazy Joe attack ... And for Bear Hunt ... It's only gonna be like
 # Bear Hunt and then the Alliance BT1 time ... there's no end point." Edit at the top right (Add results' place), the time
-# with a small UTC after it, R4s get Add and Follow underneath, everyone else Follow.
+#, R4s get Add and Follow underneath, everyone else Follow.
 # The rows use the site's own timeline classes and buttons. Pictures go to /tmp/att.
 import sys, json, os, re
 sys.path.insert(0, '/home/claude/wos-state-hub/tools/render')
@@ -31,11 +31,11 @@ PUT = r"""([parts, EDIT_ICON, days, word, leads, note, end]) => {
   const line = (extra, inner) => `<span class="tree-line${extra}" style="--line-above:var(--event-color);--line-below:var(--event-color)">${inner}</span>`;
   let html = '';
   days.forEach(([day, label, rows, at], index) => {
-    html += `<div class="tree-row main"><span class="tree-when"><b>${day}</b>${at ? `<span>${at}<small>UTC</small></span>` : ''}</span>` +
+    html += `<div class="tree-row main"><span class="tree-when"><b>${day}</b>${at ? `<span>${at}</span>` : ''}</span>` +
       line(index === 0 ? ' first' : '', '<span class="tree-dot" style="background:var(--event-color)"></span>') +
       `<span class="tree-label main stage">${label}</span><span></span></div>`;
     for (const [tag, group, time] of rows) {
-      html += `<div class="tree-row nested times-row"><span class="tree-when"><span>${time}<small>UTC</small></span></span>` +
+      html += `<div class="tree-row nested times-row"><span class="tree-when"><span>${time}</span></span>` +
         line('', '<span class="tree-step-dot" style="background:var(--event-color)"></span>') +
         `<span class="tree-label"><span class="times-name"><b>${tag}</b>${group ? ' ' + group : ''}</span></span><span></span></div>`;
     }
@@ -48,7 +48,7 @@ PUT = r"""([parts, EDIT_ICON, days, word, leads, note, end]) => {
   html += `<div class="tree-row nested times-row"><span class="tree-when"></span>` +
     (end ? line('', '') : '<span class="tree-line first last"></span>') +
     `<span class="tree-label"><span class="times-actions">${leads ? add : ''}${follow}</span></span><span></span></div>`;
-  if (end) html += `<div class="tree-row main"><span class="tree-when"><b>${end[0]}</b><span>${end[1]}<small>UTC</small></span></span>` +
+  if (end) html += `<div class="tree-row main"><span class="tree-when"><b>${end[0]}</b><span>${end[1]}</span></span>` +
     line(' last', '<span class="tree-cap" style="background:var(--event-color)"></span>') + '<span class="tree-label side-row"></span><span></span></div>';
   for (const tabs of Array.from(panel.querySelectorAll('.info-tab-line, .info-tabs'))) tabs.remove();
   panel.querySelector('.event-page-body').innerHTML = `<div class="event-tree att">${html}</div>`;
