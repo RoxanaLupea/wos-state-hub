@@ -1,7 +1,7 @@
 # Mockup (Roxanne, 28 Nov): Bear Hunt and Crazy Joe on a short timeline with no end point. "For Crazy Joe, use a timeline
 # because it has more than one day. And it's just the Crazy Joe attack ... And for Bear Hunt ... It's only gonna be like
-# Bear Hunt and then the Alliance BT1 time ... there's no end point." Edit at the top right (Add results' place), the time
-#, R4s get Add and Follow underneath, everyone else Follow.
+# Bear Hunt and then the Alliance BT1 time ... there's no end point." Edit at the top right (Add results' place);
+# R4s get Add and Follow underneath, everyone else Follow.
 # The rows use the site's own timeline classes and buttons. Pictures go to /tmp/att.
 import sys, json, os, re
 sys.path.insert(0, '/home/claude/wos-state-hub/tools/render')
