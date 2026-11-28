@@ -150,7 +150,8 @@ tools/render/README.md. Phone 384 x 832 at 2.8125, her laptop 1536 x 864 at 1.25
   editing (each day's points on both sides, the MVP with the player search) is to mock next, then build.
 
 ## Waiting on Roxanne
-- Whether Foundry's and Canyon's legion times also get the small UTC, like Bear, Crazy Joe and Mercenaries.
+- Whether every timeline's times (the phases' 00:00 on every event) also get the small UTC, as the legion times now do.
+- Push of the legion times' UTC (committed 28 Nov, not pushed).
 
 ## Ideas to do later (Roxanne's, kept here until we get to them)
 - Move the work tracking to Jira (Roxanne, 28 Nov): "link these to a Jira project and have everything there with different
