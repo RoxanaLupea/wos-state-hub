@@ -892,3 +892,7 @@
 .inv .con.editable .con-field::placeholder { color: var(--text-faint); font-weight: 600; }
 .inv .con.editable:focus-within { border-color: var(--section); }
 .inv .con.editable .ps-list { left: auto; right: -7px; min-width: 240px; white-space: normal; }
+/* Details while editing: Group or Ungroup and Remove side by side on one line (Roxanne, 28 Nov: "those can be like next to
+   each other. You have space to put them on the same line"). */
+.inv .il:not(.cmp) .side .eacts:not(.in-card *) { flex-direction: row; align-items: center; gap: 14px; }
+.inv .il:not(.cmp) .side .eacts > .remove:not(.in-card *) { margin-left: 14px; }
