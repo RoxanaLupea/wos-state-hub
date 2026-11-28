@@ -1,16 +1,14 @@
 # Mercenary Prestige
 
 ## Seen in game (Roxanne's screenshots, state 1252, 28 Nov 2026)
-Source: her 21 screenshots on the screenshots branch, mercenary-prestige/2026-11-28-1252-*.png.
+Source: her 21 screenshots on the screenshots branch, mercenary-prestige/2026-11-28-1252-*.png. Event information
+only: 1252's dates, timers and progress say nothing about 1458's schedule.
 
 ### Names
 - The event: Mercenary Prestige. Its personal part is Mercenary Challenge (Personal); its alliance part is Elite
   Bounties (Alliance). The enemies are Phaethon Soldiers (Lv. 1 is a Phaethon Scout); the bosses are Phaethon Captains.
 - Difficulties: Champion's Initiation, Epic Initiation, Legend's Initiation, Fearless; each has Easy, Normal, Hard,
   Nightmare and Insane (1 to 5 stars).
-- Her account: Champion's and Epic all cleared, Legend's Easy cleared, Legend's Normal chosen (the pin), Legend's Hard
-  to Insane and Fearless locked.
-- Timer at the time: 2d 07:00 left (personal) and 2d 06:56 (alliance), sent 17:07 UTC.
 
 ### Rules (in-game text)
 - Mercenary Challenge (Personal): chiefs can attempt it on multiple difficulties. Chiefs who scout and defeat the
@@ -23,7 +21,7 @@ Source: her 21 screenshots on the screenshots branch, mercenary-prestige/2026-11
 - Scouting costs 15 Stamina. Lv. 1 Phaethon Scout on Legend's Normal: recommended power 228.4M.
 - Rewards are based on the highest level enemy defeated and are mailed after the event (not added up per stage).
 
-### Stage rewards, Legend's Initiation Normal (the level with her pin; other levels differ)
+### Stage rewards, Legend's Initiation Normal (the level pinned in the screenshots; other levels differ)
 Items as the icons show them: Fire Crystal; grey chest with "?" (orange tile); gold chest (orange tile); hero shard
 (gold puzzle piece, orange tile); 100 Gems (purple tile); 1 h speedup; 5K Hero EXP; resources chest (blue tile).
 | Lv. | Fire Crystal | Grey chest | Gold chest | Shards | 100 Gems | 1 h speedups | 5K EXP | Resources chest |
@@ -57,14 +55,14 @@ The Challenge pop-up for Legend's Normal shows the Lv. 25 row as its preview (69
 
 ### Phaethon Captains (Elite Bounties)
 "All participants have a chance to obtain this after defeating the Captain." Unlock: the number of alliance members who
-defeated a personal target of that level on that difficulty or higher. Progress shown is her alliance's in 1252.
+defeated a personal target of that level on that difficulty or higher.
 | Lv. | Captain | Shards | 10 Gems | 1 h speedups | Hero EXP | Resources chest | Unlock condition |
 |---|---|---|---|---|---|---|---|
-| 1 | Dr. Toxin Theodore | 2 | 10 | 1 | 1K ×5 | ×50 (green tile) | 10 members, Lv. 5, Champion's Easy or higher (3/10) |
-| 2 | Zenobia Queen of Violence | 2 | 10 | 1 | 1K ×10 | ×50 (green tile) | 10 members, Lv. 5, Champion's Normal or higher (2/10) |
-| 3 | Helios Cannon | 2 | 10 | 2 | 1K ×15 | ×15 (blue tile) | 15 members, Lv. 10, Champion's Normal or higher (0/15) |
-| 4 | Callisto Mark II | 2 | 10 | 2 | 5K ×4 | ×20 (blue tile) | 15 members, Lv. 15, Champion's Hard or higher (0/15) |
-| 5 | Behemoth | 2 | 10 | 3 | 10K ×3 | ×30 (blue tile) | 20 members, Lv. 20, Champion's Nightmare or higher (0/20) |
+| 1 | Dr. Toxin Theodore | 2 | 10 | 1 | 1K ×5 | ×50 (green tile) | 10 members, Lv. 5, Champion's Easy or higher |
+| 2 | Zenobia Queen of Violence | 2 | 10 | 1 | 1K ×10 | ×50 (green tile) | 10 members, Lv. 5, Champion's Normal or higher |
+| 3 | Helios Cannon | 2 | 10 | 2 | 1K ×15 | ×15 (blue tile) | 15 members, Lv. 10, Champion's Normal or higher |
+| 4 | Callisto Mark II | 2 | 10 | 2 | 5K ×4 | ×20 (blue tile) | 15 members, Lv. 15, Champion's Hard or higher |
+| 5 | Behemoth | 2 | 10 | 3 | 10K ×3 | ×30 (blue tile) | 20 members, Lv. 20, Champion's Nightmare or higher |
 
 ## Guide material (looked up 28 Nov 2026, before her screenshots)
 Not her confirmation. Checked against her screenshots: the Legends Normal row below matches her Lv. 25 row exactly,
