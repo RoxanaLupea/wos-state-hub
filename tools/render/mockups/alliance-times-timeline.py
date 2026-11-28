@@ -14,7 +14,7 @@ PREFS = {'categories': ['state','alliance','personal','deals'], 'hiddenEvents': 
 OPEN = "key => { const b = document.createElement('button'); b.setAttribute('data-open-event', key); document.body.appendChild(b); b.click(); b.remove(); }"
 GRAB = r"""() => ({ follow: document.querySelector('.times-follow')?.outerHTML ?? '' })"""
 GRAB_EDIT = r"""() => ({ add: document.querySelector('.times-add')?.outerHTML ?? '' })"""
-PUT = r"""([parts, EDIT_ICON, days, word, leads, note]) => {
+PUT = r"""([parts, EDIT_ICON, days, word, leads, note, end]) => {
   const panel = document.querySelector('.event-page');
   const style = document.createElement('style');
   style.textContent = `
@@ -30,8 +30,8 @@ PUT = r"""([parts, EDIT_ICON, days, word, leads, note]) => {
   if (leads) head.insertAdjacentHTML('beforeend', `<span class="head-actions"><button type="button" class="add-results-top edit-results-top">${EDIT_ICON}<span>Edit</span></button></span>`);
   const line = (extra, inner) => `<span class="tree-line${extra}" style="--line-above:var(--event-color);--line-below:var(--event-color)">${inner}</span>`;
   let html = '';
-  days.forEach(([day, label, rows], index) => {
-    html += `<div class="tree-row main"><span class="tree-when"><b>${day}</b></span>` +
+  days.forEach(([day, label, rows, at], index) => {
+    html += `<div class="tree-row main"><span class="tree-when"><b>${day}</b>${at ? `<span>${at}<small>UTC</small></span>` : ''}</span>` +
       line(index === 0 ? ' first' : '', '<span class="tree-dot" style="background:var(--event-color)"></span>') +
       `<span class="tree-label main stage">${label}</span><span></span></div>`;
     for (const [tag, group, time] of rows) {
@@ -42,13 +42,19 @@ PUT = r"""([parts, EDIT_ICON, days, word, leads, note]) => {
   });
   const add = parts.add.replace(/Add legion/g, 'Add ' + word.toLowerCase());
   const follow = parts.follow.replace(/legion/g, word.toLowerCase());
-  // No end point: the line stops with the last time; the actions sit under it.
-  html = html.replace(/(<div class="tree-row nested times-row">(?:(?!<div class="tree-row).)*)$/s, m => m.replace('class="tree-line"', 'class="tree-line last"'));
-  html += `<div class="tree-row nested times-row"><span class="tree-when"></span><span class="tree-line first last"></span>` +
+  // Bear and Crazy Joe have no end point: the line stops with the last time and the actions sit under it. An event that
+  // runs for days (Mercenaries' Personal Challenges) keeps its start and its end, the line going on to the end.
+  if (!end) html = html.replace(/(<div class="tree-row nested times-row">(?:(?!<div class="tree-row).)*)$/s, m => m.replace('class="tree-line"', 'class="tree-line last"'));
+  html += `<div class="tree-row nested times-row"><span class="tree-when"></span>` +
+    (end ? line('', '') : '<span class="tree-line first last"></span>') +
     `<span class="tree-label"><span class="times-actions">${leads ? add : ''}${follow}</span></span><span></span></div>`;
+  if (end) html += `<div class="tree-row main"><span class="tree-when"><b>${end[0]}</b><span>${end[1]}<small>UTC</small></span></span>` +
+    line(' last', '<span class="tree-cap" style="background:var(--event-color)"></span>') + '<span class="tree-label side-row"></span><span></span></div>';
+  for (const tabs of Array.from(panel.querySelectorAll('.info-tab-line, .info-tabs'))) tabs.remove();
   panel.querySelector('.event-page-body').innerHTML = `<div class="event-tree att">${html}</div>`;
 }"""
 BEAR = [['Thu 26 Nov', 'Bear Hunt', [['DVL', 'BT1', '15:00'], ['DVL', 'BT2', '19:00']]]]
+MERCS = [['Sat 14 Nov', 'Personal Challenges', [], '00:00'], ['Mon 16 Nov', 'Mercenary Bosses', [['DVL', '', '19:00'], ['dvl', '', '19:00']]]]
 JOE = [['Tue 24 Nov', 'Crazy Joe Attack', [['dvl', '', '15:00'], ['DVL', '', '19:00']]],
        ['Thu 26 Nov', 'Crazy Joe Attack', [['DVL', '', '15:00'], ['dvl', '', '19:00']]]]
 tag = sys.argv[1] if len(sys.argv) > 1 else 'phone'
@@ -65,10 +71,12 @@ with sync_playwright() as p:
     page.click(pg, '[data-times="edit"]'); pg.clock.run_for(500)
     parts.update(pg.evaluate(GRAB_EDIT))
     page.click(pg, '[data-times="cancel"]'); pg.clock.run_for(500)
+    ENDS = {'mercs-r4': ['Tue 17 Nov', '00:00']}
     for name, key, days, word, leads, note in [('bear-r4', 'group|bear|20783', BEAR, 'trap', True, ''),
                                               ('bear-member', 'group|bear|20783', BEAR, 'trap', False, ''),
-                                              ('joe-r4', 'group|crazy-joe|20781', JOE, 'time', True, 'Tue 24 – Thu 26 Nov')]:
+                                              ('joe-r4', 'group|crazy-joe|20781', JOE, 'time', True, 'Tue 24 – Thu 26 Nov'),
+                                              ('mercs-r4', 's-mercs|2026-11-14', MERCS, 'time', True, '')]:
         pg.evaluate(OPEN, key); pg.clock.run_for(1500)
-        pg.evaluate(PUT, [parts, EDIT_ICON, days, word, leads, note]); pg.clock.run_for(400)
+        pg.evaluate(PUT, [parts, EDIT_ICON, days, word, leads, note, ENDS.get(name)]); pg.clock.run_for(400)
         pg.screenshot(path=f'{out}/{name}-{tag}.png')
     b.close()
