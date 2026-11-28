@@ -2157,3 +2157,14 @@ alliance-time forms it opened go to the admin menu (to be designed).
   taken off the legion times and off Bear, Crazy Joe and Mercenaries.
 - Showdown keeps only our own MVP of each day (Roxanne, 28 Nov, asked how to record an opponent's MVP: "We will not
   register the other [MVP], only if we have it"). A day the opponent's player was MVP shows no MVP.
+
+## State page: Leaderboards (29 Nov, Jira WSH-50)
+- Roxanne, 29 Nov: "I need to be able to see the leaderboards from our state next to the leaderboard from our svs
+  opponent once we know who that is, so in the state tab, leaderboards tab we will display our state leaderboards and
+  during svs week we will have them side by side, I also want to filter them fast and see top20/top50/top100".
+- Which boards (Roxanne, 29 Nov): "i want all of it, but 20-25 are labyrinth stages and we will display them
+  separately at the bottom". All 26 of the game's boards; Land of Heroes, Cave of Monsters, Charm Mine, Research
+  Center, Gear Forge and Gaia Heart (the Labyrinth's stages) shown apart, at the bottom.
+- "I want a filter at top, like we have for calendar, I also want to be able to pick in which order I see them. So
+  move items up and down a priority list".
+
