@@ -2194,4 +2194,8 @@ alliance-time forms it opened go to the admin menu (to be designed).
   Power Without Equip, Hero Power and Building Power: "These should be displayed in full".
 - "The rank number can be smaller, aligned to the right and centered vertically, with just a tiny space in between that
   and the pic, the names don't have to be bold, we need to be able to read the numbers well" (Roxanne, 29 Nov).
+- Only our state, no opponent set (Roxanne, 29 Nov): "that means the card looks normal, and of course it's gonna take less
+  width".
+- On the wide screen, 4 boards to a row during SvS (Roxanne, 29 Nov: "4"); the laptop keeps 3.
+- "I still want to order them in both phone and pc" (Roxanne, 29 Nov): the order is set on the phone too.
 
