@@ -147,7 +147,8 @@ tools/render/README.md. Phone 384 x 832 at 2.8125, her laptop 1536 x 864 at 1.25
 
 ## Accepted, to build for the next push
 - Bear Hunt, Crazy Joe and Mercenaries times on a short timeline (accepted 28 Nov, mockup
-  tools/render/mockups/alliance-times-timeline.py).
+  tools/render/mockups/alliance-times-timeline.py). Mercenaries: the line "Hunt Phaethon Soldiers", the alliances'
+  times under "Summon Captains" (accepted 28 Nov).
 - Showdown's Results tab (accepted 28 Nov, mockup tools/render/mockups/showdown-results.py).
 
 ## Ideas to do later (Roxanne's, kept here until we get to them)

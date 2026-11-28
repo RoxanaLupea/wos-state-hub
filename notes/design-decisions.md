@@ -2145,3 +2145,6 @@ alliance-time forms it opened go to the admin menu (to be designed).
 - Mercenaries' row names (Roxanne, 28 Nov): the line for the whole event is the event itself ("the line is for the entire
   event is not called personal challenges. That's just what it includes"); the alliances' times sit under "Summon Bosses"
   ("Name it summon bosses ... because that's what's happening. We are summoning our bosses").
+  Replaced the same day once the game's names were known: the line reads "Hunt Phaethon Soldiers" and the row "Summon
+  Captains" (Roxanne, 28 Nov, asking for "2 better names": "if it's Phaethon captains, then the others, what are they?
+  ... Aren't they Phaethon too?"; on the result: "Better yes").
