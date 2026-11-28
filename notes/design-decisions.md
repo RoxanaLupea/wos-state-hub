@@ -2183,4 +2183,5 @@ alliance-time forms it opened go to the admin menu (to be designed).
   like 3 separate leaderboards right now").
 - How many entries, one choice for every board: 10, 20, 50, 75 or 100 (Roxanne, 29 Nov: "we're gonna select how many
   entries we can see 10/20/50/75/100").
+- "The state numbers have to be closer to the rest of the table. And again, don't waste too much space at the top" (29 Nov).
 
