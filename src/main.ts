@@ -1667,8 +1667,28 @@ function draw(): void {
   if (svsEditor instanceof HTMLFormElement) updateSvsEditor(svsEditor);
   for (const step of afterEachDraw) step();
   watchTableEdges(app);
+  app.insertAdjacentHTML('beforeend', removeAskMarkup());
   syncHistory();
   rememberChoices();
+}
+
+// Remove and Unlink on the working pages ask in the site's pop-up, never "Tap again to remove" (Roxanne, 28 Nov:
+// "I need the pop-up that confirms the deletion. That's how we did it everywhere").
+function removeAskMarkup(): string {
+  const edit = view.editing ?? '';
+  const parts = edit.split('|');
+  if (parts[0] !== 'remove' && parts[0] !== 'unlink') return '';
+  const row = parts[0] === 'remove' ? (rowsOf(parts[1]) ?? []).find(one => String(one.id) === parts[2]) : undefined;
+  const named = (text: unknown) => text ? `<span class="times-nowrap">${escapeForPage(String(text))}</span>` : '';
+  const question = parts[0] === 'unlink'
+    ? `Unlink ${named(allianceTag(parts[1])) || 'this academy'} from its main alliance?`
+    : parts[1] === 'account_roles' ? `Remove this role${row?.role ? ' (' + escapeForPage(String(row.role).replace(/_/g, ' ')) + ')' : ''}?`
+    : `Are you sure you want to remove ${named(row?.in_game_name) || 'this row'}?`;
+  return '<div class="leave-prompt" data-cancel-edit><div class="leave-prompt-box glass" role="dialog" aria-modal="true">' +
+    `<p class="leave-prompt-text">${question}</p>` +
+    '<div class="leave-prompt-actions"><button type="button" class="ghost-button" data-cancel-edit>Cancel</button>' +
+    `<button type="button" class="danger-button" data-remove-yes="${escapeForPage(edit)}">${parts[0] === 'unlink' ? 'Unlink' : 'Remove'}</button>` +
+    '</div></div></div>';
 }
 
 // The player's choices are kept between visits, as the old app kept them.
@@ -2450,12 +2470,14 @@ function handleClicks(event: MouseEvent): void {
 
   // A pencil opens its form in place; Cancel closes it.
   const editButton = target.closest<HTMLElement>('[data-edit]');
-  // A remove or unlink asks first; the second tap does it.
-  if (editButton && view.editing === editButton.dataset.edit &&
-      /^(remove|unlink)\|/.test(editButton.dataset.edit ?? '')) {
-    void removeFromWorkingPage(editButton.dataset.edit as string);
+  // A remove or unlink asks in the pop-up (removeAskMarkup); its Remove does it.
+  const removeYes = target.closest<HTMLElement>('[data-remove-yes]');
+  if (removeYes) {
+    void removeFromWorkingPage(removeYes.dataset.removeYes as string);
     return;
   }
+  // A tap inside the pop-up's box, not on its buttons, keeps it open.
+  if (target.closest('.leave-prompt-box') && !target.closest('button') && /^(remove|unlink)\|/.test(view.editing ?? '')) return;
   // Adding results: a lane tapped turns won or lost, a ranking row moves up or down.
   const lane = target.closest<HTMLElement>('[data-ac-lane]');
   if (lane) { toggleChampionshipLane(lane); return; }

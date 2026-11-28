@@ -82,12 +82,12 @@ export function saveWord(label = 'Save'): string {
   return `<button type="submit" class="quiet-word confirm">${SAVE_ICON}<span class="words">${escapeForPage(label)}</span></button>`;
 }
 
-// A row's action as an icon and a word, no box. "Remove" and "Unlink" ask first: the
-// first tap turns the words red, the second does it.
+// A row's action as an icon and a word, no box. "Remove" and "Unlink" ask first, in the site's pop-up (main.ts
+// removeAskMarkup).
 export function rowWord(attributes: string, label: string, icon: keyof typeof ROW_ICONS | 'remove', isAsking = false): string {
   if (icon === 'remove') {
     return `<button type="button" class="quiet-word remove${isAsking ? ' asking' : ''}" ${attributes}>${REMOVE_ICON}` +
-      `<span class="words">${escapeForPage(isAsking ? 'Tap again to remove' : label)}</span></button>`;
+      `<span class="words">${escapeForPage(label)}</span></button>`;
   }
   return `<button type="button" class="row-word ${icon}" ${attributes} aria-label="${escapeForPage(label)}">` +
     `${ROW_ICONS[icon]}<span>${escapeForPage(label)}</span></button>`;
