@@ -103,7 +103,7 @@ export function allianceTimesRows(options: AllianceTimesRowsOptions, line: strin
   const hollow = `background:transparent;box-shadow:inset 0 0 0 1.5px ${dot}`;
   const row = (when: string, dotStyle: string | null, inner: string) =>
     `<div class="tree-row nested times-row"><span class="tree-when">${when}</span>` +
-    `<span class="tree-line" style="${lineStyle}">${dotStyle === null ? '' : `<span class="tree-step-dot" style="${dotStyle}"></span>`}</span>` +
+    `<span class="tree-line${dotStyle === hollow ? ' hollow' : ''}" style="${lineStyle}">${dotStyle === null ? '' : `<span class="tree-step-dot" style="${dotStyle}"></span>`}</span>` +
     `<span class="tree-label">${inner}</span><span></span></div>`;
   const word = (cls: string, tint: string, path: string, words: string, data: string, disabled = false) =>
     `<button type="button" class="quiet-word ${cls}" style="--word-tint: ${tint}" data-times="${data}"${disabled ? ' disabled' : ''}>` +

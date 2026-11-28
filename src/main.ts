@@ -2066,6 +2066,18 @@ function handleClicks(event: MouseEvent): void {
     return;
   }
   // A Foundry result's Victory or Defeat, picked in place without redrawing what is typed.
+  // Foundry: is our KO MVP also the battle's MVP? The gold label on his picture follows the check.
+  const battleCheck = target.closest<HTMLElement>('[data-result-battle-mvp]');
+  if (battleCheck) {
+    const isOn = !battleCheck.classList.contains('on');
+    battleCheck.classList.toggle('on', isOn);
+    battleCheck.setAttribute('aria-pressed', String(isOn));
+    const hidden = battleCheck.querySelector<HTMLInputElement>('input[name="detail_ko_battle_mvp"]');
+    if (hidden) hidden.value = isOn ? 'yes' : '';
+    const label = battleCheck.closest('.fb-mvp')?.querySelector<HTMLElement>('.fb-battle-mvp');
+    if (label) label.hidden = !isOn;
+    return;
+  }
   const outcomePick = target.closest<HTMLElement>('[data-result-outcome]');
   if (outcomePick) {
     const banner = outcomePick.closest('.fb');

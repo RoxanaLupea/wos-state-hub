@@ -2087,3 +2087,10 @@ alliance-time forms it opened go to the admin menu (to be designed).
 - Player pictures (Roxanne, 28 Nov): "when did we decide that we are gonna make pictures round? Because that was not me. When
   we added people and profiles and everything, like, we made it a square rounded at the corners. That's our standard ... We
   are gonna go and make every single one of it the square with the rounded corners that we used for the profile."
+
+- Tundra Arms League legions (Roxanne, 28 Nov): set only by "those who can plan, not all R4s, because some might be
+  clueless. And we're gonna make those lists after we start having people."
+- Foundry MVPs while editing (Roxanne, 28 Nov): "it's name or ID and then the score. For KO, we need to be able to check if
+  they're the battle MVP or not."
+- Calendar and legions (Roxanne, 28 Nov): "the calendar will show the whole day anyway, with maybe a mark where on the time
+  where the legion were fighting in is, and besides that it's all in the timeline".

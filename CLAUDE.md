@@ -83,6 +83,9 @@ notes/rules-and-open-items.md (game rules).
   mocking or proposing anything: she usually has the idea already (27 Nov). Send screenshots as
   soon as they exist, never hold them back.
 - One question at a time, and only when it is truly open.
+- Anything waiting on her (a verdict, screenshots, a yes) is asked in the chat when it comes up and shown again, never
+  only written in the notes (Roxanne, 28 Nov: "I am not aware about what I am not doing, because you're just burying it
+  in notes, and then I'm gonna get frustrated because I'm explaining the same thing 4 times").
 - What she asked for is decided. Never list it as open or waiting for her ok, and never ask
   her a question her own words already answer (26 Nov).
 - Never change saved data from your own reading of a screenshot or a theory: say what you

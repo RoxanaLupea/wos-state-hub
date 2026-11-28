@@ -25,7 +25,7 @@ export const FOUNDRY_MVPS: [string, string, string][] = [
   ['KO', 'ko_mvp', 'ko_amount']
 ];
 // Every detail the banner shows or edits; any other detail a result has is kept as it is.
-const SHOWN = new Set(['legion', 'our_points', 'their_points', 'opponent_name', 'members',
+const SHOWN = new Set(['legion', 'our_points', 'their_points', 'opponent_name', 'members', 'ko_battle_mvp',
   ...FOUNDRY_MVPS.flatMap(([, name]) => [name + '_id', name + '_avatar']),
   ...FOUNDRY_RESULT_ROWS.flatMap(([ours, , theirs]) => [ours, theirs]),
   ...FOUNDRY_MVPS.flatMap(([, name, amount]) => [name, amount])]);
@@ -93,9 +93,20 @@ export function foundryResult(view: FoundryResultView): string {
         })}</span>`
       // The name and the score, no alliance: the MVPs are ours (Roxanne, 28 Nov: "just the name and the score is enough").
       : `<span class="name">${shown ? escapeForPage(shown.name) : '—'}</span>`;
+    // The battle's MVP is the one with the most KO, ours or theirs: when it is our KO MVP, a gold
+    // MVP label sits on his picture (Roxanne, 28 Nov: "just adding, like in golden, on like a label
+    // on their picture, the MVP, if they got it"). While editing, KO has the check for it.
+    const isKo = nameKey === 'ko_mvp';
+    const isBattleMvp = isKo && detail('ko_battle_mvp') === 'yes';
+    const label = isKo ? `<b class="fb-battle-mvp"${isBattleMvp ? '' : ' hidden'}>MVP</b>` : '';
+    const check = isKo && editing
+      ? `<button type="button" class="fb-battle-check${isBattleMvp ? ' on' : ''}" data-result-battle-mvp aria-pressed="${isBattleMvp}">` +
+        `<input type="hidden" name="detail_ko_battle_mvp" value="${isBattleMvp ? 'yes' : ''}">` +
+        '<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Battle MVP</button>'
+      : '';
     return `<div class="fb-mvp"><span class="what">${escapeForPage(what)}</span>` +
-      `<span class="pic">${pictureOf(shown?.avatar ?? null, shown?.name || what)}</span>${person}` +
-      `<span class="amount">${value('detail_' + amountKey, detail(amountKey))}</span></div>`;
+      `<span class="pic-spot"><span class="pic">${pictureOf(shown?.avatar ?? null, shown?.name || what)}</span>${label}</span>${person}` +
+      `<span class="amount">${value('detail_' + amountKey, detail(amountKey))}</span>${check}</div>`;
   }).join('');
 
   // While editing: the legion, the note and any detail the banner does not show are kept.

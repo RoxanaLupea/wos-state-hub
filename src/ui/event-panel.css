@@ -99,6 +99,9 @@
 .tree-line::before { top: 0; height: 50%; background: var(--line-above); }
 .tree-line::after { top: 50%; bottom: 0; background: var(--line-below); }
 .tree-line.first::before, .tree-line.last::after { display: none; }
+/* An empty circle: the line stops at its edge, so it is not seen through it. */
+.tree-line.hollow::before { height: calc(50% - 4.5px); }
+.tree-line.hollow::after { top: calc(50% + 4.5px); }
 .tree-dot { position: relative; z-index: 1; width: 13px; height: 13px; border-radius: 50%; }
 /* Where the event's line ends during a day: a short bar across the line. */
 .tree-cap { position: relative; z-index: 1; width: 15px; height: 3px; border-radius: 2px; }
