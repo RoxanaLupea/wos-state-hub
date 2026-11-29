@@ -77,6 +77,12 @@ ticket descriptions with pictures and everything, data, requirements").
   and profiles, Records profile) closes when dragged down, from its grab bar or from anywhere once its list is at the top
   (src/ui/sheet-drag.ts). Her words: "When i have a pop-up open from the bottom on the phone, closing it by dragging it
   down from the top doesn't work".
+- Live since 29 Nov, 04:18 UTC (360b78c, her "push what we already established", build green): every reward row stays on
+  one line and scrolls sideways, 6 tiles fully shown and the 7th dimmed, at one tile size everywhere; labels at one size
+  and centred, "Ch. 1"; Ice Fishing Club 4 on a row, bigger. Daily chests left the timeline for a Daily Chests tab under
+  Rewards, all days in it (Showdown only so far). Open, WSH-55: the tab leaves out each chest's points, which are saved
+  (rowLabel in data/text/en.json, from the old app). She wants to reconsider how chests unlocked one by one at a
+  points threshold are shown, for Showdown, SvS and others. Ask her how she wants it before mocking anything.
 - State page Leaderboards (WSH-50, done): live since 29 Nov (e86ba0c): src/ui/state-leaderboards.ts (+ .css), the SvS
   opponent on the Matchmaking line src/ui/svs-opponent.ts (+ .css). The opponent's boards are read by the database as
   soon as it is set (supabase/svs-opponent-state.sql, already live), then daily; ours every hour.
