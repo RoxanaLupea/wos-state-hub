@@ -108,7 +108,7 @@ import { weekTitle, weekView } from './ui/week-view.ts';
 import { yearView } from './ui/year-view.ts';
 import { yearOverview } from './ui/year-overview.ts';
 import { dayPanel } from './ui/day-panel.ts';
-import { eventPanel, groupPanel, layOutTimelineDots, type RewardViewState, setOpenPointRows, timesPanel } from './ui/event-panel.ts';
+import { eventPanel, eventRewardsHtml, groupPanel, layOutTimelineDots, type RewardViewState, setOpenPointRows, timesPanel } from './ui/event-panel.ts';
 import { partOpenings } from './ui/bar.ts';
 import { fitNextTiles, nextUpTiles } from './ui/next-up.ts';
 import { watchForNewVersion } from './ui/new-version.ts';
@@ -723,7 +723,9 @@ function timesPanelMarkup(eventTypeId: string, day: number, myAllianceIds: strin
   return timesPanel({
     eventTypeId, note, backToDay: view.openedFromDay, headButtons,
     bodyHtml: allianceTimesTimeline(options, rows, end, eventTypeColor(eventTypeId)),
-    askHtml: allianceTimesAsk(options)
+    askHtml: allianceTimesAsk(options),
+    rewardsHtml: eventRewardsHtml(eventTypeId, view.rewardView),
+    mock: (window as unknown as { __mercMock?: string }).__mercMock
   });
 }
 
@@ -2213,10 +2215,14 @@ function fitRewardLabels(app: HTMLElement): void {
       const room = () => label.clientWidth - parseFloat(getComputedStyle(label).paddingLeft) - parseFloat(getComputedStyle(label).paddingRight);
       const textWidth = () => { const range = document.createRange(); range.selectNodeContents(label); return range.getBoundingClientRect().width; };
       let size = parseFloat(getComputedStyle(label).fontSize);
+      // What a level's number carries beside it is left out of the measure.
+      const extras = Array.from(label.querySelectorAll<HTMLElement>('.label-extra'));
+      extras.forEach(extra => { extra.style.display = 'none'; });
       while (size > 8 && (label.scrollWidth > label.clientWidth + 0.5 || textWidth() > room() + 0.5)) {
         size -= 0.5;
         label.style.fontSize = size + 'px';
       }
+      extras.forEach(extra => { extra.style.display = ''; });
     }
   }
   // A row of tabs inside a page that is wider than the panel (Winter Siege's six tiers, King of
@@ -3046,6 +3052,15 @@ function handleClicks(event: MouseEvent): void {
   // A row's arrow opens or closes its points, any number of them at once. Only that
   // fold changes: nothing is redrawn, so the panel does not move. What is open is
   // kept, so a later redraw leaves it open.
+  // A level's top number opens and closes the levels before it (Mercenary Prestige), kept on redraw.
+  const levelMore = target.closest<HTMLElement>('[data-level-more]');
+  if (levelMore) {
+    const key = levelMore.dataset.levelMore as string;
+    if (view.openPointRows.has(key)) view.openPointRows.delete(key);
+    else view.openPointRows.add(key);
+    draw();
+    return;
+  }
   const pointsArrow = target.closest('.tree-arrow');
   if (pointsArrow) {
     event.preventDefault();

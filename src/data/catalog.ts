@@ -54,6 +54,10 @@ export interface EventType {
   rewardListsTogether?: boolean;
   // Each reward list on a tab of its own inside Rewards (Tundra Arms League, Roxanne 27 Nov).
   rewardListTabs?: boolean;
+  // A list whose bands are every tier and level of the game, each band "<tier> <level>", all shown as tabs
+  // even before their rewards are known (Mercenary Prestige, Roxanne 29 Nov: "Even if we have only 2 we show
+  // all categories").
+  rewardBandGrid?: { list: string; tiers: string[]; levels: string[] };
   // An event that changes season each run, once a month (Fishing): the seasons in their
   // order and one run whose season is known. Fishing's order is from Century Games' help
   // centre; Summer for 24 Nov 2026 is from Roxanne's screenshot (27 Nov).

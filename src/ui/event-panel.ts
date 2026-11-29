@@ -490,6 +490,19 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
       `${escapeForPage(itemName(row.itemId) + (row.quantity ? ' ×' + row.quantity : ''))}</span></span></div>`)
       .join('') + '</div>';
   }
+  // MOCKUP: Mercenary Prestige's Phaethon Captains, each with its picture, name, rewards and unlock condition.
+  if (list === 'captains' && eventTypeId === 'mercenaries') {
+    const levels: string[] = [];
+    for (const row of shown) if (!levels.includes(row.rowLabel)) levels.push(row.rowLabel);
+    return '<div class="captain-list">' + levels.map(level => {
+      const captain = PHAETHON_CAPTAINS[Number(level) - 1];
+      return `<div class="captain-row"><img class="captain-pic" src="${escapeForPage(imageUrl('captains/phaethon-lv' + level))}" alt="">` +
+        `<div class="captain-body"><div class="captain-name"><span class="captain-level">Lv. ${escapeForPage(level)}</span>` +
+        `<span>${escapeForPage(captain?.name ?? '')}</span></div>` +
+        `<div class="captain-unlock">${escapeForPage(captain?.unlock ?? '')}</div></div>` +
+        `<div class="captain-items">${shown.filter(row => row.rowLabel === level).map(rewardTile).join('')}</div></div>`;
+    }).join('') + '</div>';
+  }
   if (RANKED_REWARD_LISTS.includes(list)) {
     // Ranks of three digits ("101–150") get a wider column, so they stay on one line.
     const hasWideLabels = shown.some(row => /\d{3}/.test(row.rowLabel));
@@ -558,10 +571,54 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
   }).join('');
 }
 
+// The levels of one tier one under another (Mercenary Prestige), each under its name with its last stage's rewards
+// (Roxanne, 29 Nov: "show easy/normal and so on, one underneath the other with the rewards from lvl 25 showing";
+// "They're gonna be centered. No line"). How the other stages open is still to be decided with her.
+function levelFolds(rows: RewardRow[], tier: string, levels: string[]): string {
+  const html = levels.map(level => {
+    const inLevel = rows.filter(row => row.band === tier + ' ' + level);
+    const last = String(Math.max(0, ...inLevel.map(row => Number(row.rowLabel) || 0)));
+    const before = inLevel.filter(row => row.rowLabel !== last);
+    // The top level's number opens the levels before it (Roxanne, 29 Nov: "25 is the max level and we can expand it,
+    // that should show in the 25 in some way"; "make it look like we need to tap it"). MOCKUP: looks to choose from.
+    const key = 'level|' + tier + ' ' + level;
+    const open = openPointRows.has(key);
+    const look = (window as unknown as { __moreLook?: string }).__moreLook || 'dots';
+    let lastHtml = inLevel.length ? rewardLines(inLevel.filter(row => row.rowLabel === last)) : '';
+    if (before.length) {
+      const extra = look === 'dots' && !open ? '<i class="label-extra more-dots"><b></b><b></b><b></b></i>'
+        : look === 'count' && !open ? `<i class="label-extra more-count">1–${Number(last) - 1}</i>` : '';
+      lastHtml = lastHtml.replace('<span class="reward-label">',
+        `<span class="reward-label level-more look-${look}${open ? ' open' : ''}" role="button" tabindex="0"` +
+        ` data-level-more="${escapeForPage(key)}">${extra}`);
+    }
+    // Each level under the game's emblem and its name in capitals, in the space above its row (Roxanne, 29 Nov: "they
+    // will be written in caps lock, and you're gonna ... crop the tiny logos for every one of them ... without shifting
+    // the reward lines").
+    const emblem = imageUrl('mercenary-levels/' + level.toLowerCase());
+    // The name in the emblem's own metal, a little bigger (Roxanne, 29 Nov: "write the name of each stage in the style of
+    // the logo and like a little bigger").
+    return `<div class="level-block"><div class="reward-sub level-name level-${escapeForPage(level.toLowerCase())}">` +
+      `<img class="level-emblem" src="${escapeForPage(emblem)}" alt=""><span class="level-word">${escapeForPage(level)}</span></div>` +
+      (open ? rewardLines(before) : '') + lastHtml + '</div>';
+  }).join('');
+  // No "from guides" line: the rewards are to come from the game (Roxanne, 29 Nov).
+  return '<div class="level-list">' + html + '</div>';
+}
+
 // The snow on top of a shop card, as the game draws it: thicker at the corners, with a drip
 // near each, thin in the middle.
 const SHOP_CAP = '<svg class="shop-cap" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">' +
   '<path d="M0 0H100V7.5C97.5 7.5 97 11.5 94.5 11.5C92 11.5 92 6.2 88 5.4C72 4 28 4 12 5.4C8 6.2 8 11.5 5.5 11.5C3 11.5 2.5 7.5 0 7.5Z"/></svg>';
+
+// MOCKUP: the five Phaethon Captains of Mercenary Prestige, from her 1252 screenshots (28 Nov).
+const PHAETHON_CAPTAINS = [
+  { name: 'Dr. Toxin Theodore', unlock: "Unlocks when 10 alliance members defeat a Lv. 5 personal target on Champion's Initiation Easy or higher." },
+  { name: 'Zenobia Queen of Violence', unlock: "Unlocks when 10 alliance members defeat a Lv. 5 personal target on Champion's Initiation Normal or higher." },
+  { name: 'Helios Cannon', unlock: "Unlocks when 15 alliance members defeat a Lv. 10 personal target on Champion's Initiation Normal or higher." },
+  { name: 'Callisto Mark II', unlock: "Unlocks when 15 alliance members defeat a Lv. 15 personal target on Champion's Initiation Hard or higher." },
+  { name: 'Behemoth', unlock: "Unlocks when 20 alliance members defeat a Lv. 20 personal target on Champion's Initiation Nightmare or higher." }
+];
 
 // The crown on top of an exclusive item's card, in place of the snow.
 const SHOP_CROWN = '<svg class="shop-crown" viewBox="0 0 40 14" aria-hidden="true">' +
@@ -630,22 +687,36 @@ function rewardsFold(eventTypeId: string, state: RewardViewState, merchant = fal
     }
     for (const one of listTabs ? [list] : lists) {
       const oneRows = rewardsOf(eventTypeId, one);
-      const oneBands: string[] = [];
-      for (const row of oneRows) if (row.band && !oneBands.includes(row.band)) oneBands.push(row.band);
+      const savedBands: string[] = [];
+      for (const row of oneRows) if (row.band && !savedBands.includes(row.band)) savedBands.push(row.band);
+      // A list with every tier and level of the game has all of them as bands, known or not.
+      const grid = eventTypeById(eventTypeId)?.rewardBandGrid;
+      const gridHere = grid && grid.list === one ? grid : null;
+      const oneBands = gridHere
+        ? gridHere.tiers.flatMap(tier => gridHere.levels.map(level => tier + ' ' + level)) : savedBands;
       // The alliance's own tier opens first; the other tiers stay one tap away.
       const chosenOne = state.openBand.get(eventTypeId + '|' + one);
       const ownOne = state.ownBand.get(eventTypeId + '|' + one);
       const oneBand = chosenOne && oneBands.includes(chosenOne) ? chosenOne
-        : ownOne && oneBands.includes(ownOne) ? ownOne : oneBands[0] ?? '';
+        : ownOne && oneBands.includes(ownOne) ? ownOne : savedBands[0] ?? oneBands[0] ?? '';
       const oneShown = oneBand ? oneRows.filter(row => row.band === oneBand) : oneRows;
       // The tiers are tabs like the event's own tabs (Roxanne, 27 Nov).
-      const bandButtons = oneBands.length > 1
-        ? `<div class="info-tabs rank-tabs${listTabs ? ' sub-tabs' : ''}" role="tablist" style="--tab-color:${escapeForPage(eventTypeColor(eventTypeId))}">` +
-          oneBands.map(item =>
-            `<button type="button" class="info-tab" role="tab" aria-selected="${item === oneBand}"` +
-            ` data-reward-band="${escapeForPage(eventTypeId + '|' + one + '|' + item)}">` +
-            `${escapeForPage(one === 'chests' ? 'Day ' + item : rewardBandName(item))}</button>`).join('') + '</div>'
-        : '';
+      const tabRow = (items: { band: string; label: string; open: boolean }[]) =>
+        `<div class="info-tabs rank-tabs${listTabs ? ' sub-tabs' : ''}" role="tablist" style="--tab-color:${escapeForPage(eventTypeColor(eventTypeId))}">` +
+        items.map(item =>
+          `<button type="button" class="info-tab" role="tab" aria-selected="${item.open}"` +
+          ` data-reward-band="${escapeForPage(eventTypeId + '|' + one + '|' + item.band)}">` +
+          `${escapeForPage(item.label)}</button>`).join('') + '</div>';
+      let bandButtons = '';
+      let openTier = '';
+      if (gridHere) {
+        // The tiers are tabs; the open tier's levels are listed under them.
+        openTier = gridHere.tiers.find(tier => oneBand.startsWith(tier + ' ')) ?? gridHere.tiers[0];
+        bandButtons = tabRow(gridHere.tiers.map(tier => ({ band: tier + ' ' + gridHere.levels[0], label: tier, open: tier === openTier })));
+      } else if (oneBands.length > 1) {
+        bandButtons = tabRow(oneBands.map(item => ({ band: item,
+          label: one === 'chests' ? 'Day ' + item : rewardBandName(item), open: item === oneBand })));
+      }
       // Rewards that depend on winning or losing are tabs, one or the other (Roxanne, 27 Nov:
       // "if we have rewards separated by if, if it's a win or a rank or a tier, we will show
       // them in tabs").
@@ -679,7 +750,9 @@ function rewardsFold(eventTypeId: string, state: RewardViewState, merchant = fal
           rewardListHtml(one, oneBand, 1, oneShown, eventTypeId, noteHtml, bandButtons)
         // A list of one event says what its rows count when that is not obvious (Reapers Captured, Coins Collected).
         : ((lists.length > 1 && !listTabs) || TITLED_LISTS.includes(one) ? `<div class="reward-sub">${escapeForPage(rewardListName(eventTypeId, one))}</div>` : '') +
-          bandButtons + noteHtml + (one === 'combatant'
+          bandButtons + noteHtml + (gridHere
+            ? levelFolds(oneRows, openTier, gridHere.levels)
+            : one === 'combatant'
             ? combatantRewards(oneShown, side, sideButtons)
             : sideButtons + rewardListHtml(one, oneBand, oneBands.length, sideShown, eventTypeId));
     }
@@ -1443,6 +1516,26 @@ export interface TimesPanelOptions {
   headButtons: string;
   bodyHtml: string;
   askHtml: string;
+  // MOCKUP (not committed): the event's rewards, shown as a tab or under the times.
+  rewardsHtml?: string;
+  mock?: string;
+}
+
+export function eventRewardsHtml(eventTypeId: string, state: RewardViewState): string {
+  return rewardsFold(eventTypeId, state);
+}
+
+function timesBody(options: TimesPanelOptions, color: string): string {
+  if (!options.rewardsHtml || !options.mock) return options.bodyHtml;
+  const rewards = `<div class="event-folds" style="--fold-color:${escapeForPage(color)}">` +
+    `<div class="points-list tab-page rewards-tab">${options.rewardsHtml}</div></div>`;
+  if (options.mock === 'below') return options.bodyHtml + rewards;
+  const open = options.mock === 'tabs-rewards' ? 'rewards' : 'times';
+  const tabRow = `<div class="info-tabs" role="tablist" style="--tab-color:${escapeForPage(color)}">` +
+    [['times', 'Timeline'], ['rewards', 'Rewards']].map(([id, label]) =>
+      `<button type="button" class="info-tab" role="tab" aria-selected="${id === open}">${label}</button>`).join('') + '</div>';
+  return tabRow + (open === 'times' ? options.bodyHtml
+    : rewards.replace('<details class="points-list rewards-fold"', '<details class="points-list rewards-fold no-title"'));
 }
 
 export function timesPanel(options: TimesPanelOptions): string {
@@ -1453,7 +1546,7 @@ export function timesPanel(options: TimesPanelOptions): string {
     `<div class="event-page-title"><h2>${escapeForPage(eventTypeName(options.eventTypeId))}</h2>` +
     `<span class="event-note">${escapeForPage(options.note)}</span></div>` +
     `<div class="row-buttons">${options.headButtons}</div></div>` +
-    `<div class="event-page-body">${options.bodyHtml}</div></section>` + options.askHtml;
+    `<div class="event-page-body">${timesBody(options, color)}</div></section>` + options.askHtml;
 }
 
 // Kept so the colour helpers have one home, used by the panel and by anything that

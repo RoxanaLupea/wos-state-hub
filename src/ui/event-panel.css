@@ -925,3 +925,48 @@
   .reward-flat:not(.day-chests .reward-flat), .mission-row > .reward-items:not(.day-chests .reward-items):not(.rate-lines .reward-items)) {
   transform: translateX(calc(var(--reward-shift) / 2));
 }
+
+/* MOCKUP: Phaethon Captains: picture beside the name and unlock line, the rewards in a full row under them. */
+.captain-list { display: flex; flex-direction: column; gap: 20px; }
+.captain-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-areas: "pic body" "items items";
+  column-gap: 12px; row-gap: 10px; align-items: center; }
+.captain-pic { grid-area: pic; width: 64px; height: 64px; border-radius: 12px; object-fit: cover; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
+.captain-body { grid-area: body; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.captain-name { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; color: var(--text); }
+.captain-level { flex: none; white-space: nowrap; padding: 1px 5px; border-radius: 5px; background: #b04fd6; color: #fff; font-size: 11px; }
+.captain-items { grid-area: items; display: flex; gap: 6px; }
+.captain-items .reward-tile { flex: 0 0 var(--reward-tile, 50px); width: var(--reward-tile, 50px); height: var(--reward-tile, 50px); }
+.captain-unlock { font-size: 11px; line-height: 1.35; color: var(--muted, rgba(255, 255, 255, 0.7)); }
+@media (min-width: 1000px) { .captain-row { grid-template-columns: 80px minmax(0, 1fr); } .captain-pic { width: 80px; height: 80px; }
+  .captain-name { font-size: 15px; } .captain-level { font-size: 12px; padding: 1px 6px; } .captain-unlock { font-size: 12px; } }
+
+/* Mercenary Prestige's levels: each name centred over its row, no lines (Roxanne, 29 Nov). */
+.event-folds .rewards-tab .reward-sub.level-name { text-align: center; margin: 0 0 4px; }
+/* In capitals with the level's emblem before it; the emblem reaches into the space around the line, so the rows stay put. */
+.event-folds .rewards-tab .reward-sub.level-name { display: flex; justify-content: center; align-items: center; gap: 7px; height: 16px;
+  font-size: 13px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; }
+.level-emblem { width: 40px; height: 40px; object-fit: contain; flex: none; }
+/* Each level's name in plain metal letters in its emblem's colours, with a thin dark edge (Roxanne, 29 Nov: "just like simple metal letters"). */
+.event-folds .rewards-tab .reward-sub.level-name { font-size: 22px; gap: 8px; }
+.level-word { font-family: var(--tag-font); font-weight: 700; letter-spacing: 0.08em;
+  background: var(--metal); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.65)); }
+.level-easy { --metal: linear-gradient(180deg, #ffffff 0%, #c9d1dc 45%, #7d8899 55%, #b9c3d0 100%); }
+.level-normal { --metal: linear-gradient(180deg, #ffe4d6 0%, #e2a48c 45%, #9a5f58 55%, #d79a86 100%); }
+.level-hard { --metal: linear-gradient(180deg, #ffffff 0%, #d9e2f6 45%, #8697c4 55%, #c7d3f0 100%); }
+.level-nightmare { --metal: linear-gradient(180deg, #fff6c8 0%, #f6cf6a 45%, #b97c25 55%, #f0c25a 100%); }
+.level-insane { --metal: linear-gradient(180deg, #fff1a0 0%, #ffb53a 45%, #e0431a 60%, #ff8a2a 100%); }
+.level-block + .level-block { margin-top: 14px; }
+
+/* MOCKUP: the top level's number shows it opens the levels before it. */
+.reward-label.level-more { cursor: pointer; position: relative; }
+/* Dots: the levels before it folded into three dots above the number, in the event's colour, as a sequence cut short. */
+.more-dots { position: absolute; left: 50%; bottom: calc(50% + 0.7em); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; }
+.more-dots b { display: block; width: 5px; height: 5px; border-radius: 50%; background: var(--text-muted); }
+.more-dots b:nth-child(1) { opacity: 0.3; } .more-dots b:nth-child(2) { opacity: 0.6; }
+/* Link: the number in the event's colour with a dotted underline, as tappable text is drawn. */
+.level-more.look-link { color: var(--fold-color, var(--accent)) !important; text-decoration: underline dotted 2px; text-underline-offset: 4px; }
+/* Count: how many levels it holds under the number, small, in the event's colour. */
+/* The levels it holds over the number, the two centred together in the row. */
+.reward-label.level-more.look-count:not(.open) { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; padding-top: 0.17em !important; }
+.more-count { display: block; margin-bottom: 0.3em; font-style: normal; font-size: 0.6em; font-weight: 800; color: var(--text-muted); opacity: 0.7; white-space: nowrap; pointer-events: none; }

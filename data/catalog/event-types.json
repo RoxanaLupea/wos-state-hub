@@ -284,7 +284,12 @@
     "groupWord": "Time",
     "timesName": "alliance",
     "noPersonalEntry": true,
-    "rewardListTabs": true
+    "rewardListTabs": true,
+    "rewardBandGrid": {
+      "list": "stages",
+      "tiers": ["Champion's", "Epic", "Legend's", "Fearless"],
+      "levels": ["Easy", "Normal", "Hard", "Nightmare", "Insane"]
+    }
   },
   {
     "id": "frostfire",
