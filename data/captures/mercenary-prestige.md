@@ -18,7 +18,7 @@ only: 1252's dates, timers and progress say nothing about 1458's schedule.
 - Elite Bounties (Alliance): R4 or higher officers of alliances where enough members have defeated a certain number of
   high-level Phaethon Soldiers can ask Gina's Eagles for the right to challenge a Phaethon Captain. All alliance members
   can then take part. Defeating a Phaethon Captain earns big rewards for all alliance participants.
-- Scouting costs 15 Stamina. Lv. 1 Phaethon Scout on Legend's Normal: recommended power 228.4M.
+- Scouting costs 15 Stamina.
 - Rewards are based on the highest level enemy defeated and are mailed after the event (not added up per stage).
 
 ### Stage rewards, Legend's Initiation Normal (the level pinned in the screenshots; other levels differ)
