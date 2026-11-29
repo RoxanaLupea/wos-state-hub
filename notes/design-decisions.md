@@ -2306,3 +2306,9 @@ alliance-time forms it opened go to the admin menu (to be designed).
   need to tap it"). Rejected: a fold row with a chevron ("I don't like how the expand thing looks like"), an arrow
   under or beside the 25 ("Neither looks good"), a pile of cards behind the rewards, the row before peeking above,
   the 25 on a raised button ("I hate all"). How it looks is still open.
+
+## Every date, event and pack (WSH-57, 30 Nov)
+- Deals that are always on are left out (Roxanne, 30 Nov, about Endless Wayfarer, Journey Treasures, Hero Rally, Intel
+  Monthly Card and Sign-in & Earn: "ignore these cause they're on all the time"). Weekly Benefits Card: "irrelevant".
+- Her in-game screenshots decide the dates; other sources only fill in what they don't show (Roxanne, 30 Nov, on Artisan's
+  Trove: "these are ss from in game, so they're correct so try to figure out how long it lasts to determine when it starts").
