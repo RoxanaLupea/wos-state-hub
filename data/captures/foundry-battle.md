@@ -160,3 +160,17 @@ tabs Legion 1 and Legion 2; "Battle Starts In 1d 18:51:30"; the two sides as blu
 rounded tops that dip toward a dark VS diamond and fade out downwards: #1252 [DUB]BAKinDUB, power
 269,132, 30 combatants, against ???, 266,598, 21 (the opponent shows as ??? before the battle);
 Combatants and Enter Battlefield at the bottom.
+
+## Result seen on her 1252 account (29 Nov 2026, about 20:00 UTC)
+Source: her screenshots of 29 Nov 21:48–22:03, foundry-battle/2026-11-29-1252-*.png on the screenshots branch.
+- Battlefield Details during the battle: [DUB]BAKinDUB (#1252, 22 members) 396,406 at +7,560 a minute against
+  [ThE]ChosenWarriors (#1161, 19 members) 24,538 at +0 a minute. The list ranks chiefs by Personal Arsenal Points.
+- End: Victory, S Tier, 22/30 members took part. Arsenal Points 501,366 against 26,686.
+- Legion Tally: Imperial Foundry control 00:43:43 (theirs 00:00:00); Control Rewards 395,811 (theirs 6,500), MVP
+  Excellans 160,583; Gathering Rewards 95,748 (9,708), MVP Mr Boom 8 38,100; Loot Rewards 9,807 (10,478), MVP Bahaa12
+  3,889; KO Rewards 52,626,960 (18,285,480), MVP Lord Daddy Tif 12,184,760; Sieges by Mercenaries 21.
+- Personal Tally shows four counts, each with the battle's average and highest: Building Control Points, Enemy KO
+  Points and two Gathering Points (the gathering site and the supply crate).
+- Reward Tally (sent by mail): 24K Arsenal steel(?), 100 Gems ×20, puzzle piece ×10, grey "?" chest ×16, gold ticket
+  ×3, 1h troop speedup ×20, 5K EXP ×60, then the Rewards part of the mail: 4,000 steel(?), 100 Gems ×6 (purple), a
+  purple building-move item ×2, purple key ×4, 10K Meat ×80, 10K Wood ×80, 10K Coal ×16.

@@ -48,3 +48,28 @@ Top-up Center (each bought once):
   XP, 130 × 10K meat, 130 × 10K wood, 240 × 1K coal (more cut off). 24,99 RON, 2,500 bubble.
 - More tabs not shown: Starter Booster, Refined Fire Crystal.
 - So these end at 00:00 UTC on 30 Nov, and Custom Artistry Chest at 00:00 UTC on 1 Dec.
+
+## Seen 29 Nov 2026 (her main account, 17:54–17:57 UTC)
+Source: her screenshots, events/2026-11-29-*.png on the screenshots branch.
+- Harvests and Feasts: 1d 06:03 left at 17:56 UTC, so it ends 1 Dec 00:00 UTC. Tabs: Fertile Symphony, Top-up
+  Benefits, Gourmet Quest, Harvest Festival.
+- Harvest Festival: Event Time (UTC) 12/01 00:01 – 12/02 00:01. The top 10 alliances on the Feast Preparations
+  Leaderboard host Feasts: No. 1 Feastmaster's Hall, No. 2–3 Celebration Square, No. 4–10 Banquet Pavilion. Her
+  alliance's rank: 1.
+- Gourmet Quest: Gourmet Bags from spending gems (1 per 1,000 Gems), speedup items (1 per 7,200 seconds; gems to finish
+  do not count), gathering (1 or 2 per 3,600 seconds, each 1/2) and beasts (1, 2 or 3 per beast, each 1/3). Limits
+  shown: gathering 300, Beast Slay 700.
+- Fertile Symphony: missions give rewards; a full row or column unlocks a Stage Chest; all missions give Fertile
+  Treasure; unclaimed rewards come by mail.
+- King of the Meadows: 7 stages of 1 day each (Power Boost, Beast Slay, Hero Development, Troop Training, Hero Gear,
+  Gather Resources, Chief Gear); stage ranking rewards after each stage, total ranking rewards at the end; ties go to
+  whoever finished first.
+- Top-up Benefits: milestones at 2,500, 7,500, 12,500, 20,000 and 30,000 top-up points (30,000 gives a beaver
+  mount(?) with puzzle pieces and speedups).
+- Kasia's Wish House: commissions or Wishful Packs give Wish Vouchers; the Wish House and Commissions run 5 days and
+  Kasia's Shop is still open on Day 6. Each wish gives 1 Wish Point; 100 Wish Points make a Sincere Wish that
+  guarantees one of the four corner Rare Rewards. Wishes give Dream Marks for Kasia's Shop. At the end, unclaimed
+  rewards come by mail, every 100 Wish Points left become Dream Marks, the rest are cleared; Wish Vouchers and Dream
+  Marks carry over to the next event.
+- Sign-in Rewards: 12 days, 7d 06:05 left at 17:54 UTC (ends 7 Dec 00:00 UTC). Day 7 and Day 12 are the big days.
+- Mark of Valor – Dauntless: redeems Mythic Hero Shards in the Hall of Heroes (Hervor), 150 Gems each.
