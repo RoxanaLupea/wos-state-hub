@@ -271,7 +271,7 @@ const STAR_PICTURE = '<svg class="note-star" viewBox="0 0 24 24" aria-label="sta
 // combatants' rewards by points ranges sit under Win and Loss tabs.
 function combatantRewards(shown: RewardRow[], side: string, sideButtons: string): string {
   const members = shown.filter(row => row.section === 'win' || row.section === 'lose')
-    .map(row => ({ ...row, rowLabel: row.section === 'win' ? 'Win' : 'Loss' }));
+    .map(row => ({ ...row, rowLabel: row.section === 'win' ? 'W' : 'L' }));
   const ranges = shown.filter(row => row.section === (side ? 'personal-' + side : 'personal-win'));
   const ownTitle = membersRewardsTitle(shown[0]?.eventTypeId ?? '');
   return (members.length
@@ -331,6 +331,10 @@ function rewardLines(rows: RewardRow[]): string {
     };
     // A chapter is written short (Roxanne, 29 Nov: "chapter 1 is Ch. 1").
     label = label.replace(/^Chapter\s+(?=\d)/, 'Ch. ');
+    // No words on the left, only short forms (Roxanne, 29 Nov: "We are not gonna write sentences or full words on the
+    // left", then "Yeah, they're okay" to: Own 10 as ×10, Defeat as L, Win as W, Loss as L, Loss or draw as L/D,
+    // Win Streak as WS, and a tier change as its number alone).
+    label = label.replace(/^Own\s+(?=\d)/, '×').replace(/^Defeat$/, 'L');
     const range = label.match(/^(\d{1,3}(?:,\d{3})+)[–-](\d{1,3}(?:,\d{3})+)$/);
     const from = label.match(/^(\d{1,3}(?:,\d{3})+)\+$/);
     const labelHtml = range ? escapeForPage('≥' + points(range[1])) + '<br>' + escapeForPage('<' + points(range[2]))
@@ -482,7 +486,7 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
   if (list === 'star' || list === 'daily') {
     // Win and Loss or draw on the left, like a rank (Roxanne, 27 Nov).
     const sided = shown.filter(row => row.section === 'win' || row.section === 'lose')
-      .map(row => ({ ...row, rowLabel: rewardSideName(list, row.section) }));
+      .map(row => ({ ...row, rowLabel: row.section === 'win' ? 'W' : 'L/D' }));
     const others = shown.filter(row => row.section !== 'win' && row.section !== 'lose');
     return (sided.length ? withRankBadges(`<div class="range-lines">${rewardLines(sided)}</div>`, '', false) : '') +
       (others.length ? `<div class="reward-flat">${others.map(rewardTile).join('')}</div>` : '');
@@ -492,8 +496,9 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
     return '<div class="tier-rows">' + ['streak', 'win', 'lose'].map(section => {
       const inSection = shown.filter(row => row.section === section);
       if (!inSection.length) return '';
-      return `<div class="reward-row"><span class="reward-label">${escapeForPage(rewardSectionName(list, section))}` +
-        `<small>Tier ${escapeForPage(inSection[0].rowLabel.replace('-', '−'))}</small></span>` +
+      const short: Record<string, string> = { streak: 'WS', win: 'W', lose: 'L' };
+      return `<div class="reward-row"><span class="reward-label">${escapeForPage(short[section] ?? rewardSectionName(list, section))}` +
+        `<small>${escapeForPage(inSection[0].rowLabel.replace('-', '−'))}</small></span>` +
         `<span class="reward-items">${inSection.map(rewardTile).join('')}</span></div>`;
     }).join('') + '</div>';
   }

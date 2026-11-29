@@ -2250,3 +2250,14 @@ alliance-time forms it opened go to the admin menu (to be designed).
   see ways to show each chest with the points that unlock it ("I don't know which is why you are gonna think if the
   best ways to do that and show me"); of the three shown she chose "B but the days are tabs", then "Ok" to it: a tab
   per day, each chest a row with its points, the expert's extra chests (Baldur) under every day.
+- KoI's stages (Roxanne, 29 Nov): "Use days instead of stages": its tabs read Day 1 to Day 7, Day 1 and Days 2–7.
+- Reward rows (Roxanne, 29 Nov): "That will be considered a 7th label, and then I need that label and the gifts to start
+  where ... the timeline starts. The rewards have to end when that line ends ... that space gets divided by 7 plus what
+  you need left and right for the swapping when we have more than 6 gifts", "And this applies for both phone and PC",
+  "maybe going a full tile to the right when we have less than 6 is too much, so move them only half a tile". On the
+  computer the row has the same space on both sides ("we have more space padding on the right than on the left").
+- Reward labels (Roxanne, 29 Nov): each as big as its slot allows, a different size for each if needed ("Can we set the
+  width to make sure the label fits the tile space, even though that is a different size for them?"); a range stays on
+  one line ("Make it small enough for that to fit 1 row"); no words on the left ("We are not gonna write sentences or
+  full words on the left"), then "Yeah, they're okay" to: Own 10 as ×10, Defeat as L, Win as W, Loss as L, Loss or draw
+  as L/D, Win Streak as WS, a tier change as its number alone.
