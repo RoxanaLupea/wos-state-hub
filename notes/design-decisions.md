@@ -2198,4 +2198,8 @@ alliance-time forms it opened go to the admin menu (to be designed).
   width".
 - On the wide screen, 4 boards to a row during SvS (Roxanne, 29 Nov: "4"); the laptop keeps 3.
 - "I still want to order them in both phone and pc" (Roxanne, 29 Nov): the order is set on the phone too.
+- "4 is good, I don't like that the filters row is further than the tables in the right, but this looks good enough to
+  build now, with 1 exception, on mobile everything is too small, I think we can probably show full numbers when it's
+  just 1 state" (Roxanne, 29 Nov): the tabs and the filters row line up with the boards; with only our state, full numbers
+  and bigger rows on the phone. Accepted to build (mockup tools/render/mockups/state-leaderboards.py).
 
