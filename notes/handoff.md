@@ -95,6 +95,14 @@ ticket descriptions with pictures and everything, data, requirements").
 - Renders of the leaderboards need "game_states" rows in tools/render/data/main.json ({state_number, read_at,
   data: {boards}}); the stand-in answers "boards:data->boards". Renders run at a fixed 26 Nov clock: fast-forward 60 h to be inside SvS.
 
+- Live since 29 Nov, 22:00 UTC (e9f50d3, her yes "finish it with what we have, we'll update after", build green): the 22 Nov
+  events, SvS rewards (Preparation, Battle, Castle Battle Ranking, Grants; WSH-13 done) and the merged SvS shop (exclusive
+  items in orange, Valeria's in red, the rest blue; the Common Expert Sigil's price shows "?", WSH-56), Officer Project,
+  Mercenary Prestige stage reward data, the epic shard and Mercenary Contract pictures, and the notes. Screenshots branch
+  pushed too (21b80d7).
+- Not committed, kept in the working tree for the next chat: the Mercenary Prestige panel mockup (WSH-16 comment says what
+  is open). Its switches window.__mercMock and window.__moreLook (look 'count') are mockup only and come out when built.
+
 ## Renders
 
 tools/render/README.md. Phone 384 x 832 at 2.8125, her laptop 1536 x 864 at 1.25, her monitor
