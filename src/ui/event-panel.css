@@ -903,3 +903,7 @@
   .reward-flat:not(.day-chests .reward-flat), .mission-row > .reward-items:not(.day-chests .reward-items):not(.rate-lines .reward-items)) {
   transform: translateX(calc(var(--reward-tile) / 2));
 }
+.event-folds.balanced-row:not(.fewer-rewards) :is(.reward-row:not(.day-chests .reward-row):not(.rate-lines .reward-row):not(.with-notes:not(.group-ranking) .reward-row),
+  .reward-flat:not(.day-chests .reward-flat), .mission-row > .reward-items:not(.day-chests .reward-items):not(.rate-lines .reward-items)) {
+  transform: translateX(calc(var(--reward-shift) / 2));
+}

@@ -1958,13 +1958,14 @@ function draw(): void {
   // it is hidden, so the sheet can fade at its edges into the same background.
   app.classList.toggle('sheet-open', view.isPanelOpen && view.openPage === 'calendar');
   watchScrollEdges(app);
-  watchSidewaysEdges(app);
   layOutTimelineDots(app);
   drawFoundryResults(app);
   showOpenTab(app);
   sizeLabelSlots(app);
   fitRewardLabels(app);
   placeRewardLines(app);
+  // After the rows have their final size, so a row of more than six knows it scrolls and fades its seventh reward.
+  watchSidewaysEdges(app);
   const svsEditor = document.getElementById(SVS_EDIT_FORM_ID);
   if (svsEditor instanceof HTMLFormElement) updateSvsEditor(svsEditor);
   for (const step of afterEachDraw) step();
@@ -2198,9 +2199,16 @@ function fitRewardLabels(app: HTMLElement): void {
     // Each label on its own: a range stays on one line, written as much smaller as it needs, so "11-20" may be
     // smaller than "6-10" beside it (Roxanne, 29 Nov: "Make it small enough for that to fit 1 row. So it's fine if the
     // font for 1120, 2150 will be smaller than the one from 610").
-    const labels = every.filter(label => !/^\d{1,3}$/.test((label.textContent ?? '').trim()));
+    // Each label as big as its slot allows, up to 36% of a reward, so a short one fills the space of a reward and a
+    // longer one comes out smaller (Roxanne, 29 Nov: "Can we set the width to make sure the label fits the tile space,
+    // even though that is a different size for them?").
+    const tile = parseFloat(getComputedStyle(list).getPropertyValue('--reward-tile'));
+    const labels = every;
     for (const label of labels) {
       if (/\d\s*[-–]/.test(label.textContent ?? '')) label.style.whiteSpace = 'nowrap';
+      // A computer's labels a little smaller beside their rewards than a phone's ("It is too big").
+      const share = window.matchMedia('(min-width: 1000px)').matches ? 0.3 : 0.36;
+      if (tile > 0) label.style.fontSize = (Math.round(tile * share * 2) / 2) + 'px';
       // Measured on the text itself: centred text that is too wide spills out on both sides, which scrollWidth misses.
       const room = () => label.clientWidth - parseFloat(getComputedStyle(label).paddingLeft) - parseFloat(getComputedStyle(label).paddingRight);
       const textWidth = () => { const range = document.createRange(); range.selectNodeContents(label); return range.getBoundingClientRect().width; };
@@ -2237,6 +2245,10 @@ function sizeLabelSlots(root: ParentNode): void {
     const tabs = page.closest('.event-page')?.querySelector<HTMLElement>('.info-tabs:not(.rank-tabs)') ?? page;
     const line = tabs.getBoundingClientRect();
     const peek = parseFloat(getComputedStyle(page).getPropertyValue('--reward-shift')) || 16;
+    // On a computer the row moves half a peek to the right, so it sits with the same space on both sides, the rewards
+    // keeping their size (Roxanne, 29 Nov: "It's obvious that we have more space padding on the right than on the
+    // left", "Gifts are set"); the phone stays as it is ("On the phone they were right").
+    page.classList.toggle('balanced-row', window.matchMedia('(min-width: 1000px)').matches);
     const tile = (line.width - 2 * peek - 20) / 7;
     page.style.setProperty('--reward-tile', tile.toFixed(2) + 'px');
     page.style.setProperty('--line-width', line.width.toFixed(1) + 'px');
