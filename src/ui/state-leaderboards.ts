@@ -3,12 +3,15 @@
 // to the right, it's gonna mirror 1458, the rank doesn't need to be displayed twice". Every board is a card, one line per
 // rank: the rank at the far left, then our picture, name and number, then their number, name and picture, so the two
 // numbers sit together in the middle. How many ranks show (10 to 100) is one choice for every board. The boards are
-// put in order, and on a computer shown or hidden, in a priority list built like the calendar's filters; the
-// Labyrinth's six stages keep their own part at the bottom. On a phone one board shows at a time, picked from that
-// same list by tapping the board's title. The accepted mockup: tools/render/mockups/state-leaderboards.py.
+// put in order, by their arrows or by dragging, and shown or hidden in a priority list built like the calendar's
+// filters; the Labyrinth's six stages keep their own part at the bottom. The list is one filter for the phone and the
+// computer alike (Roxanne, 29 Nov: "i want it to be a filter and if i filter something on the pc it will be mirrored on
+// the phone"). Since 29 Nov our boards alone are on the State page, and the two states' side by side on SvS > Side by
+// side, under one title, "1458 vs 1453" in blue and red. The accepted mockup: tools/render/mockups/state-leaderboards.py.
 import './state-leaderboards.css';
 import { escapeForPage } from './escape.ts';
 import { pictureOf } from './player-profile.ts';
+import { GRIP_ICON } from './invite-row.ts';
 
 export interface BoardRow {
   rank: number;
@@ -29,6 +32,9 @@ export interface Board {
 
 export interface LeaderboardsOptions {
   ourState: number;
+  // SvS > Side by side: the opponent's boards beside ours. The State page shows ours alone (Roxanne, 29 Nov: "the
+  // leaderboards under state will show only 1458 leaderboards").
+  sideBySide: boolean;
   // The SvS opponent while an SvS runs and it is set, with its boards once they are read.
   opponentState: number | null;
   ours: Board[] | null;
@@ -36,8 +42,6 @@ export interface LeaderboardsOptions {
   order: string[];
   hidden: Set<string>;
   count: number;
-  // The board a phone shows.
-  picked: string;
   sheetOpen: boolean;
 }
 
@@ -85,13 +89,22 @@ const CHEVRON_UP = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden=
 const CHEVRON_DOWN = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 6l4.5 4.5 4.5-4.5" fill="none" ' +
   'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-// The page's own controls on the tabs' line: how many ranks, and the Filters button that opens the list.
-export function leaderboardsControls(count: number, sheetOpen: boolean, funnelIcon: string): string {
+// The page's own controls on the tabs' line: how many ranks, and the Filters button that opens the list. On Side by side
+// a phone has the two states at the left of that line and the filters at its right, the line staying put while the boards
+// scroll under it (Roxanne, 29 Nov: "On the phone the states can be on the left and filter on the right ... The filter
+// line will not scroll down, only the list under will on the phone"); a computer keeps the title over the boards.
+export function leaderboardsControls(count: number, sheetOpen: boolean, funnelIcon: string, versus = ''): string {
   const counts = LEADERBOARD_COUNTS.map(one =>
     `<button type="button" class="pick-word${one === count ? ' on' : ''}" data-lb-count="${one}" aria-pressed="${one === count}">${one}</button>`).join('');
-  return `<span class="lb-controls"><span class="lb-top"><span class="lb-top-word">Top</span>${counts}</span>` +
+  return `<span class="lb-controls">${versus ? `<span class="lb-versus lb-versus-line">${versus}</span>` : ''}` +
+    `<span class="lb-top"><span class="lb-top-word">Top</span>${counts}</span>` +
     `<button type="button" class="quiet-button filters-button lb-filters${sheetOpen ? ' open' : ''}" data-filters-open` +
     ` aria-expanded="${sheetOpen}" aria-label="Filters">${funnelIcon}<span class="phone-hidden">Filters</span></button></span>`;
+}
+
+// "1458 vs 1453": our state in blue, theirs in red.
+export function versusMarkup(ourState: number, opponentState: number): string {
+  return `<b class="us">${ourState}</b><span>vs</span><b class="them">${opponentState}</b>`;
 }
 
 function side(row: BoardRow | undefined, which: 'us' | 'them', key: string, isAlone: boolean): string {
@@ -108,28 +121,28 @@ function boardCard(board: Board, theirs: Board | undefined, options: Leaderboard
     rows += `<div class="lb-row${index < 3 ? ' top3' : ''}"><span class="rank">${index + 1}</span>` +
       side(board.rows[index], 'us', board.key, isAlone) + (isAlone ? '' : side(theirs?.rows[index], 'them', board.key, isAlone)) + '</div>';
   }
-  return `<section class="lb-board glass${board.key === options.picked ? ' picked' : ''}" data-board="${escapeForPage(board.key)}">` +
-    `<button type="button" class="lb-title" data-filters-open>${escapeForPage(board.name)}${CHEVRON_DOWN}</button>` +
-    (isAlone ? '' : `<div class="lb-board-sides"><b class="us">${options.ourState}</b><b class="them">${options.opponentState}</b></div>`) +
-    `<div class="lb-list">${rows}</div></section>`;
+  return `<section class="lb-board glass" data-board="${escapeForPage(board.key)}">` +
+    `<h3 class="lb-title">${escapeForPage(board.name)}</h3><div class="lb-list">${rows}</div></section>`;
 }
 
-// The priority list: every board with its arrows; on a computer a name shows or hides its board, on a phone it opens
-// that board. Built like the calendar's "Show on the calendar".
+// The priority list: every board with its arrows; a name shows or hides its board, grey when hidden as in the
+// calendar's filters (Roxanne, 29 Nov: "The colours don't change in the filters when I deselect a leaderboard"). A
+// board is dragged by its three lines on a computer, by a long press on a phone, as on the Invites lists (Roxanne,
+// 29 Nov: "I want to be able to drag leaderboards up and down too on top of moving them with arrows").
 function prioritySheet(boards: Board[], options: LeaderboardsOptions): string {
   const { main, stages } = orderedBoardKeys(boards, options.order);
   const nameOf = (key: string) => boards.find(board => board.key === key)?.name ?? key;
   const part = (title: string, keys: string[]) => {
     const shown = keys.filter(key => !options.hidden.has(key)).length;
-    const rows = keys.map((key, index) => `<div class="lb-order-row${options.hidden.has(key) ? ' off' : ''}` +
-      `${key === options.picked ? ' current' : ''}">` +
+    const rows = keys.map((key, index) => `<div class="lb-order-row${options.hidden.has(key) ? ' off' : ''}" data-lb-row="${escapeForPage(key)}">` +
+      `<i class="lb-grip" data-lb-grip title="Drag to move">${GRIP_ICON}</i>` +
       `<button type="button" class="lb-order-name" data-lb-board="${escapeForPage(key)}">${escapeForPage(nameOf(key))}</button>` +
       `<button type="button" class="lb-order-move" data-lb-move="${escapeForPage(key)}|up"${index === 0 ? ' disabled' : ''}` +
       ` aria-label="Move ${escapeForPage(nameOf(key))} up">${CHEVRON_UP}</button>` +
       `<button type="button" class="lb-order-move" data-lb-move="${escapeForPage(key)}|down"${index === keys.length - 1 ? ' disabled' : ''}` +
       ` aria-label="Move ${escapeForPage(nameOf(key))} down">${CHEVRON_DOWN}</button></div>`).join('');
     return `<section class="filter-category"><div class="filter-category-head"><span class="filter-category-name">${title}` +
-      `<small class="lb-count">${shown} of ${keys.length}</small></span></div><div class="lb-order-list">${rows}</div></section>`;
+      `<small class="lb-count">${shown} of ${keys.length}</small></span></div><div class="lb-order-list" data-lb-part="${title}">${rows}</div></section>`;
   };
   return '<div class="filters-shade" data-filters-close></div>' +
     '<div class="filters-sheet lb-sheet" role="dialog" aria-label="Leaderboards">' +
@@ -139,24 +152,101 @@ function prioritySheet(boards: Board[], options: LeaderboardsOptions): string {
 }
 
 export function leaderboardsPage(options: LeaderboardsOptions): string {
-  if (!options.ours) return '<div class="work-page lb-page"><p class="work-empty">Loading…</p></div>';
+  const sheet = options.sheetOpen && options.ours ? prioritySheet(options.ours, options) : '';
+  if (options.sideBySide && !options.opponentState) return '<div class="work-page lb-page"><p class="work-empty">No opponent yet.</p></div>' + sheet;
+  if (!options.ours || (options.sideBySide && !options.theirs)) return '<div class="work-page lb-page"><p class="work-empty">Loading…</p></div>' + sheet;
   const ours = options.ours;
-  // With the opponent set but its boards not read yet, our boards show alone until they arrive.
-  const isAlone = !options.opponentState || !options.theirs || options.theirs.length === 0;
+  const isAlone = !options.sideBySide;
   const { main, stages } = orderedBoardKeys(ours, options.order);
   const byKey = new Map(ours.map(board => [board.key, board]));
   const theirsByKey = new Map((options.theirs ?? []).map(board => [board.key, board]));
-  const cards = main.concat(stages).filter(key => !options.hidden.has(key) || key === options.picked)
-    .map(key => {
-      const board = byKey.get(key) as Board;
-      // A board hidden on the computer still opens on the phone when it is the one picked there.
-      const card = boardCard(board, theirsByKey.get(key), options, isAlone);
-      return options.hidden.has(key) ? card.replace('class="lb-board glass', 'class="lb-board glass hidden-here') : card;
-    }).join('');
-  return `<div class="work-page lb-page${isAlone ? ' alone' : ''}">` +
-    (isAlone ? '' : `<div class="lb-sides"><b class="us">${options.ourState}</b><b class="them">${options.opponentState}</b></div>`) +
-    `<div class="lb-boards">${cards}</div></div>` +
-    (options.sheetOpen ? prioritySheet(ours, options) : '');
+  const cards = main.concat(stages).filter(key => !options.hidden.has(key))
+    .map(key => boardCard(byKey.get(key) as Board, theirsByKey.get(key), options, isAlone)).join('');
+  // One title for the page, our state in blue and theirs in red, instead of the two numbers on every card (Roxanne,
+  // 29 Nov: "I want 1458 vs 1454 as a title for the page and removed from each individual card. Keep the blue and red").
+  const title = isAlone ? '' : `<h2 class="lb-versus lb-versus-page">${versusMarkup(options.ourState, options.opponentState as number)}</h2>`;
+  return `<div class="work-page lb-page${isAlone ? ' alone' : ''}">${title}<div class="lb-boards">${cards}</div></div>` + sheet;
+}
+
+// Dragging a board in the list: it lifts and follows, a line shows where it lands, and it lands only inside its own part
+// (the boards, or the Labyrinth's stages). Built as the Invites lists' dragging is (invites-page.ts).
+const LONG_PRESS = 450;
+let pressTimer = 0;
+let carried: { key: string; row: HTMLElement; list: HTMLElement; ghost: HTMLElement; startY: number; before: string | null } | null = null;
+let dragEndedAt = 0;
+
+export function boardDragActive(): boolean {
+  return carried !== null || Date.now() - dragEndedAt < 400;
+}
+
+export function startBoardDrag(event: PointerEvent): void {
+  const target = event.target as HTMLElement;
+  const row = target.closest<HTMLElement>('[data-lb-row]');
+  if (!row || target.closest('[data-lb-move]')) return;
+  const grip = target.closest('[data-lb-grip]');
+  const begin = () => {
+    const list = row.closest<HTMLElement>('.lb-order-list');
+    if (!list) return;
+    const box = row.getBoundingClientRect();
+    const ghost = document.createElement('div');
+    ghost.className = 'lb-order-ghost';
+    ghost.style.cssText = `left: ${box.left}px; top: ${box.top}px; width: ${box.width}px;`;
+    ghost.appendChild(row.cloneNode(true));
+    document.body.appendChild(ghost);
+    row.classList.add('carried');
+    list.classList.add('dragging');
+    carried = { key: row.dataset.lbRow as string, row, list, ghost, startY: event.clientY - box.top, before: null };
+  };
+  if (grip && event.pointerType !== 'touch') { event.preventDefault(); begin(); return; }
+  if (event.pointerType === 'touch') {
+    const startX = event.clientX, startY = event.clientY;
+    window.clearTimeout(pressTimer);
+    pressTimer = window.setTimeout(() => { navigator.vibrate?.(15); begin(); }, LONG_PRESS);
+    const cancel = (move: PointerEvent) => {
+      if (!carried && Math.hypot(move.clientX - startX, move.clientY - startY) > 8) {
+        window.clearTimeout(pressTimer);
+        window.removeEventListener('pointermove', cancel);
+      }
+    };
+    window.addEventListener('pointermove', cancel);
+    window.addEventListener('pointerup', () => { window.clearTimeout(pressTimer); window.removeEventListener('pointermove', cancel); }, { once: true });
+  }
+}
+
+export function moveBoardDrag(event: PointerEvent): void {
+  if (!carried) return;
+  event.preventDefault();
+  carried.ghost.style.top = (event.clientY - carried.startY) + 'px';
+  // Near the list's top or bottom edge the list scrolls on.
+  const sheet = carried.list.closest<HTMLElement>('.filters-sheet');
+  if (sheet) {
+    const edge = sheet.getBoundingClientRect();
+    if (event.clientY < edge.top + 48) sheet.scrollTop -= 12;
+    else if (event.clientY > edge.bottom - 48) sheet.scrollTop += 12;
+  }
+  for (const line of Array.from(document.querySelectorAll('.lb-land'))) line.remove();
+  const rows = Array.from(carried.list.querySelectorAll<HTMLElement>('[data-lb-row]')).filter(row => row !== carried?.row);
+  const before = rows.find(row => { const box = row.getBoundingClientRect(); return event.clientY < box.top + box.height / 2; });
+  carried.before = before ? before.dataset.lbRow as string : null;
+  const line = document.createElement('div');
+  line.className = 'lb-land';
+  if (before) before.before(line); else carried.list.appendChild(line);
+}
+
+// Where it was dropped: the part's new order, or null when nothing was carried.
+export function endBoardDrag(): string[] | null {
+  window.clearTimeout(pressTimer);
+  if (!carried) return null;
+  dragEndedAt = Date.now();
+  const { key, list, ghost, before } = carried;
+  ghost.remove();
+  for (const line of Array.from(document.querySelectorAll('.lb-land'))) line.remove();
+  carried = null;
+  const keys = Array.from(list.querySelectorAll<HTMLElement>('[data-lb-row]')).map(row => row.dataset.lbRow as string)
+    .filter(one => one !== key);
+  const index = before === null ? keys.length : keys.indexOf(before);
+  keys.splice(index < 0 ? keys.length : index, 0, key);
+  return keys;
 }
 
 // The boards as the database keeps them (game_states' data->boards), our alliances' logos put where their badges go.

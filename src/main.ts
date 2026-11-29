@@ -74,7 +74,10 @@ import {
   type AllianceMove, type BarAccount, type BoardEntry, type GameRead, type LookUpState, type RosterEntry, type SkillLevels, type TroopKind
 } from './ui/player-profile.ts';
 import { askGameRefresh, lookUpGameAccount, readGamePlayers, readGameRosters, readPlayerAlliances, readStateBoards, readStateRanks, readSkillLevels, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
-import { LABYRINTH_STAGES, boardsFrom, leaderboardsControls, leaderboardsPage, orderedBoardKeys, type Board } from './ui/state-leaderboards.ts';
+import {
+  LABYRINTH_STAGES, boardDragActive, boardsFrom, endBoardDrag, leaderboardsControls, leaderboardsPage, moveBoardDrag, orderedBoardKeys,
+  startBoardDrag, versusMarkup, type Board
+} from './ui/state-leaderboards.ts';
 import {
   ALLIANCE_RESULT_EVENTS, addResultsHead, allianceResultsPage, championshipStars, opponentNotesPage, resultsTab, resultsTabActions,
   svsHistorySection, sunfireHistorySection
@@ -94,7 +97,7 @@ import {
 } from './ui/working-pages.ts';
 import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.ts';
 import { evenColour } from './ui/even-colour.ts';
-import { FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, pageById, sectionNav, topBar, type CalendarView } from './ui/shell.ts';
+import { FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, pageById, sectionNav, shownSubPages, topBar, type CalendarView } from './ui/shell.ts';
 import { pagePlan } from './ui/page-plan.ts';
 import { playerPage } from './ui/player-page.ts';
 import type { AddOptions, ProfileOptions } from './ui/player-profile.ts';
@@ -137,14 +140,13 @@ const view = {
   // then no alliance times show, the same as in the old app.
   myAllianceId: null as string | null,
   hiddenEvents: new Set<string>(),
-  // Whether "Show on the calendar" is open (on the State page's Leaderboards, the boards' priority list).
+  // Whether "Show on the calendar" is open (on the leaderboards, the boards' priority list).
   filtersOpen: false,
-  // The State page's Leaderboards: the boards' order, those hidden on a computer, how many ranks, and the board a phone
-  // shows (Roxanne, 29 Nov).
+  // The leaderboards (State > Leaderboards and SvS > Side by side): the boards' order, those hidden (on the phone and
+  // the computer alike), and how many ranks (Roxanne, 29 Nov).
   leaderboardOrder: [] as string[],
   leaderboardHidden: new Set<string>(),
   leaderboardCount: 20,
-  leaderboardPicked: '',
   pickedYearRun: null as string | null,
   // The first of the transfer dates on screen, and what is filtered out.
   predictionFirstDate: '',
@@ -1159,21 +1161,39 @@ function allianceLogoOf(tag: string): string {
   return alliance?.logoFile ? imageUrl('alliances/' + alliance.logoFile.replace(/\.png$/, '')) : '';
 }
 
-function leaderboardsMarkup(): string {
+// State > Leaderboards shows our boards alone; SvS > Side by side shows the opponent's beside them.
+function leaderboardsMarkup(sideBySide: boolean): string {
   const ourState = Number(STATE_NUMBER);
-  const runDate = svsRunNow();
+  const runDate = sideBySide ? svsRunNow() : null;
   const opponentState = runDate ? svsOpponentOf(runDate).state : null;
   const oursValue = boardsValueOf(ourState);
   const ours: Board[] | null = oursValue === null ? null : boardsFrom(oursValue, allianceLogoOf);
   const theirsValue = opponentState ? boardsValueOf(opponentState) : null;
   const theirs: Board[] | null = theirsValue === null ? null : boardsFrom(theirsValue, () => '');
-  const ordered = ours ? orderedBoardKeys(ours, view.leaderboardOrder) : { main: [], stages: [] };
-  const all = ordered.main.concat(ordered.stages);
-  const picked = all.includes(view.leaderboardPicked) ? view.leaderboardPicked : all[0] ?? '';
   return leaderboardsPage({
-    ourState, opponentState, ours, theirs, order: view.leaderboardOrder, hidden: view.leaderboardHidden,
-    count: view.leaderboardCount, picked, sheetOpen: view.filtersOpen
+    ourState, sideBySide, opponentState, ours, theirs, order: view.leaderboardOrder, hidden: view.leaderboardHidden,
+    count: view.leaderboardCount, sheetOpen: view.filtersOpen
   });
+}
+
+// The open page of the open section: the one picked, else the first the section shows now.
+function openSubPageId(): string {
+  if (view.openSubPage) return view.openSubPage;
+  const page = pageById(view.openPage);
+  return page ? shownSubPages(page, currentEventTypeId())[0]?.id ?? '' : '';
+}
+
+function isOnLeaderboards(): boolean {
+  const subPage = openSubPageId();
+  return (view.openPage === 'state' && subPage === 'leaderboards') || (view.openPage === 'event' && subPage === 'side-by-side');
+}
+
+// A board dropped in the list: its part's new order, the other part as it was.
+function dropLeaderboard(part: string[]): void {
+  const value = boardsByState.get(Number(STATE_NUMBER))?.value;
+  if (!value) return;
+  const { main, stages } = orderedBoardKeys(boardsFrom(value, () => ''), view.leaderboardOrder);
+  view.leaderboardOrder = LABYRINTH_STAGES.includes(part[0]) ? main.concat(part) : part.concat(stages);
 }
 
 // The boards' order as it stands, every board in it: the list moves a board up or down inside its own part.
@@ -1647,7 +1667,12 @@ function workingPageMarkup(openPage: string, subPage: string): string {
 // The controls that belong to the open page, shown in the page head.
 function pageControls(openPage: string, subPage: string): string {
   if (openPage === 'transfers' && subPage === 'timeline') return predictionsControlsMarkup();
-  if (openPage === 'state' && subPage === 'leaderboards') return leaderboardsControls(view.leaderboardCount, view.filtersOpen, FUNNEL_ICON);
+  if ((openPage === 'state' && subPage === 'leaderboards') || (openPage === 'event' && subPage === 'side-by-side')) {
+    const runDate = openPage === 'event' && currentEventTypeId() === 'svs' ? svsRunNow() : null;
+    const opponentState = runDate ? svsOpponentOf(runDate).state : null;
+    return leaderboardsControls(view.leaderboardCount, view.filtersOpen, FUNNEL_ICON,
+      opponentState ? versusMarkup(Number(STATE_NUMBER), opponentState) : '');
+  }
   return '';
 }
 
@@ -1919,7 +1944,7 @@ function rememberChoices(): void {
     },
     leaderboards: {
       order: view.leaderboardOrder, hidden: Array.from(view.leaderboardHidden),
-      count: view.leaderboardCount, picked: view.leaderboardPicked
+      count: view.leaderboardCount
     }
   };
   writePreferences(choices);
@@ -1950,7 +1975,6 @@ function applyKeptChoices(): void {
     view.leaderboardOrder = kept.leaderboards.order;
     view.leaderboardHidden = new Set(kept.leaderboards.hidden);
     view.leaderboardCount = kept.leaderboards.count;
-    view.leaderboardPicked = kept.leaderboards.picked;
   }
   if (typeof kept.activeGameAccountId === 'number') openGameAccount = kept.activeGameAccountId;
   if (kept.opponentNotes) {
@@ -2162,13 +2186,13 @@ function drawPage(app: HTMLElement): void {
   }
 
   if (view.openPage !== 'calendar') {
-    const page = pageById(view.openPage);
-    const subPage = view.openSubPage || page?.pages[0]?.id || '';
+    const subPage = openSubPageId();
     const built =
       view.openPage === 'fortress' && subPage === 'phase' ? fortressBoardMarkup() :
       view.openPage === 'fortress' && subPage === 'season' ? fortressSeasonMarkup() :
       view.openPage === 'fortress' && subPage === 'rewards' ? fortressRewardsMarkup() :
-      view.openPage === 'state' && subPage === 'leaderboards' ? leaderboardsMarkup() :
+      view.openPage === 'state' && subPage === 'leaderboards' ? leaderboardsMarkup(false) :
+      view.openPage === 'event' && subPage === 'side-by-side' && currentEventTypeId() === 'svs' ? leaderboardsMarkup(true) :
       view.openPage === 'state'
         ? '<div class="work-page">' + statePage({ stateNumber: STATE_NUMBER, alliances: alliancesStillHere(alliances), schedules }) +
           svsHistorySection(workContext()) + sunfireHistorySection(workContext()) + '</div>' :
@@ -2180,11 +2204,11 @@ function drawPage(app: HTMLElement): void {
       workingPageMarkup(view.openPage, subPage);
     app.innerHTML = bar +
       `<main class="page" data-section="${view.openPage}">` +
-      `${sectionNav(view.openPage, subPage, pageControls(view.openPage, subPage))}` +
+      `${sectionNav(view.openPage, subPage, pageControls(view.openPage, subPage), currentEventTypeId())}` +
       `${built || pagePlan(view.openPage, subPage)}</main>`;
     layoutPredictions(app);
     if (view.openPage === 'transfers') afterInvitesDrawn(app);
-    if (view.openPage === 'state') placeFiltersPanel(app);
+    if (isOnLeaderboards()) placeFiltersPanel(app);
     return;
   }
 
@@ -2639,15 +2663,13 @@ function handleClicks(event: MouseEvent): void {
     draw();
     return;
   }
-  // In the leaderboards' list: on a phone a name opens its board; on a computer it shows or hides it.
+  // In the leaderboards' list a name shows or hides its board, on the phone and the computer alike; the tap that ends
+  // a drag does not count.
   const boardName = target.closest<HTMLElement>('[data-lb-board]');
   if (boardName) {
+    if (boardDragActive()) return;
     const key = boardName.dataset.lbBoard as string;
-    if (window.innerWidth < PHONE_WIDTH) {
-      view.leaderboardPicked = key;
-      view.filtersOpen = false;
-      startAtTop.wholePage = true;
-    } else if (view.leaderboardHidden.has(key)) view.leaderboardHidden.delete(key);
+    if (view.leaderboardHidden.has(key)) view.leaderboardHidden.delete(key);
     else view.leaderboardHidden.add(key);
     draw();
     return;
@@ -4428,7 +4450,7 @@ function backLevel(): number {
   // Invites and Records: each pop-up, Details or profile open over the page is a step.
   if (isOnInvitesOrRecords()) return invitesOverlayCount();
   // The leaderboards' list is one step above the page.
-  if (view.openPage === 'state') return view.filtersOpen ? 1 : 0;
+  if (isOnLeaderboards()) return view.filtersOpen ? 1 : 0;
   if (view.openPage !== 'calendar') return 0;
   // Open filters are one step above whatever is under them, so back closes them first.
   const filters = view.filtersOpen ? 1 : 0;
@@ -4744,6 +4766,16 @@ async function start(): Promise<void> {
     document.addEventListener('input', event => {
       if (isOnInvitesOrRecords() && event.target instanceof HTMLElement) handleInvitesInput(event.target, invitesContext());
     });
+    // Dragging boards in the leaderboards' list.
+    document.addEventListener('pointerdown', event => { if (isOnLeaderboards() && view.filtersOpen) startBoardDrag(event); });
+    document.addEventListener('pointermove', moveBoardDrag, { passive: false });
+    document.addEventListener('touchmove', event => { if (boardDragActive() && isOnLeaderboards()) event.preventDefault(); }, { passive: false });
+    const dropBoard = () => {
+      const part = endBoardDrag();
+      if (part) { dropLeaderboard(part); draw(); }
+    };
+    document.addEventListener('pointerup', dropBoard);
+    document.addEventListener('pointercancel', dropBoard);
     // Moving players on the Invites lists.
     document.addEventListener('pointerdown', event => { if (isOnInvitesOrRecords()) startInviteDrag(event, invitesContext()); });
     document.addEventListener('pointermove', moveInviteDrag, { passive: false });

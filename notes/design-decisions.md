@@ -2210,3 +2210,22 @@ alliance-time forms it opened go to the admin menu (to be designed).
   is underneath and cancel and save will align with it" (29 Nov): Edit at the right of Matchmaking's line, VS #1252
   under the name with the state in the opponent's red; while editing, Cancel and Save on the VS line at its right.
 
+- Roxanne, 29 Nov night, four changes:
+  1. "I want to be able to drag leaderboards up and down too on top of moving them with arrows": the list's rows are
+     dragged by their three lines on a computer and by a long press on a phone, as on the Invites lists; the arrows stay.
+  2. "The colours don't change in the filters when I deselect a leaderboard": a hidden board is grey in the list, as an
+     event that is off in the calendar's filters.
+  3. "I want 1458 vs 1454 as a title for the page and removed from each individual card. Keep the blue and red": one
+     title, "1458 vs 1453" (the opponent saved on the Matchmaking line, 1453, confirmed by her screenshot), our state in
+     blue and theirs in red; the cards no longer carry the two numbers.
+  4. "I want a page under svs tab called side by side where we're gonna show this, and the leaderboards under state will
+     show only 1458 leaderboards": SvS > Side by side shows the two states' boards; State > Leaderboards shows 1458's alone.
+  5. "It looks like the filter on the phone is a selection, i want it to be a filter and if i filter something on the pc
+     it will be mirrored on the phone": the list shows and hides boards on the phone as on the computer, one setting for
+     both (replaces "on mobile ... no filters, but we need to be able to select them"); the phone shows every board that
+     is shown, one under the other.
+- Roxanne, 29 Nov night, on the shown result: "The line with the filters has to be aligned with the card on the right",
+  "On the phone the states can be on the left and filter on the right", "The filter line will not scroll down, only the
+  list under will on the phone", and "Put the side by side first": the filter line's ends line up with the boards' edges;
+  on the phone "1458 vs 1453" sits at its left and Top and the filter at its right, and only the boards scroll under it;
+  Side by side is the SvS tab's first page (and so the one it opens on while it is SvS).

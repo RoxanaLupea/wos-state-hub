@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 build, out, port = sys.argv[1], sys.argv[2], int(sys.argv[3])
 shoot.serve(build, port)
 session = json.dumps({"user": {"id": "1096141f-8fab-4476-9b28-f707e86731da", "user_metadata": {"full_name": "Roxanne"}}})
-FIXED = '2026-11-26T17:50:00Z'
+FIXED = __import__('os').environ.get('RENDER_TIME', '2026-11-26T17:50:00Z')
 def page(b, w, h, dpr):
     pg = b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=dpr)
     pg.clock.install(time=FIXED); pg.clock.pause_at(FIXED)
@@ -50,7 +50,10 @@ STATES = [
     ('invites-newgroup', nav('transfers', 'invites') + ['[data-invites-edit="open"]', '[data-invite-group]', '[data-invite-join$="|new"]']),
     ('invites-add', nav('transfers', 'invites') + ['[data-invites-add]']),
     ('records', nav('transfers', 'records')), ('records-profile', nav('transfers', 'records') + ['[data-invite-profile]']),
-    ('state', nav('state')), ('alliance-times', nav('alliance', 'times')), ('alliance-members', nav('alliance', 'members')),
+    ('state', nav('state')), ('state-leaderboards', nav('state', 'leaderboards')),
+    ('state-leaderboards-filters', nav('state', 'leaderboards') + ['.filters-button']),
+    ('svs-side-by-side', nav('event', 'side-by-side')), ('svs-side-by-side-filters', nav('event', 'side-by-side') + ['.filters-button']),
+    ('alliance-times', nav('alliance', 'times')), ('alliance-members', nav('alliance', 'members')),
     ('map', nav('map')), ('profile', ['[data-account-menu]', '.account-menu [data-page="player"]']),
 ]
 JS = r'''() => {

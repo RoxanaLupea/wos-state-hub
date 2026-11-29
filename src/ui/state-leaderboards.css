@@ -1,5 +1,5 @@
-/* The State page's Leaderboards (state-leaderboards.ts), as the accepted mockup draws them
-   (tools/render/mockups/state-leaderboards.py). Our state in blue, the SvS opponent in red
+/* The leaderboards (state-leaderboards.ts): our state's on the State page, the two states' on SvS > Side by side, as
+   the accepted mockup draws them (tools/render/mockups/state-leaderboards.py). Our state in blue, the SvS opponent in red
    (Roxanne, 29 Nov: "I like the blue and red tho"). */
 
 /* How many ranks, and the Filters button that opens the boards' list. */
@@ -11,20 +11,34 @@
 .lb-page { display: block; max-width: none; padding-top: 0; }
 main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 4px; }
 
-/* The two states' numbers over the board, kept in view while it scrolls (the phone's). */
-.lb-sides { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; padding: 0 0 2px; }
-.lb-sides b, .lb-board-sides b { font-size: 20px; font-weight: 900; letter-spacing: .02em; }
-.lb-sides .us, .lb-board-sides .us { color: #8EC5FF; }
-.lb-sides .them, .lb-board-sides .them { color: #F2A0A0; }
-.lb-board-sides { display: none; padding-left: 18px; }
+/* Side by side: one title, "1458 vs 1453", our state in blue and theirs in red (Roxanne, 29 Nov: "I want 1458 vs 1454 as
+   a title for the page and removed from each individual card. Keep the blue and red"). On the phone it is at the left of
+   the filter line ("On the phone the states can be on the left and filter on the right"); on a computer over the boards. */
+.lb-versus { display: flex; align-items: baseline; gap: 10px; margin: 0; font-weight: 900; letter-spacing: .02em; line-height: 1.2; }
+.lb-versus .us { color: #8EC5FF; }
+.lb-versus .them { color: #F2A0A0; }
+.lb-versus > span { font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
+.lb-versus-line { font-size: 20px; margin-right: auto; }
+.lb-versus-line > span { font-size: 12px; }
+.lb-versus-page { display: none; }
+
+/* The phone: the filter line stays put and only the boards scroll under it, in their own box with the site's fade
+   (Roxanne, 29 Nov: "The filter line will not scroll down, only the list under will on the phone"). The line's ends
+   line up with the boards' edges; the boards shown sit one under the other. */
+@media (max-width: 999px) {
+  .app:has(> main.page > .lb-page) { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+  .app > main.page:has(> .lb-page) { flex: 1 1 auto; min-height: 0; overflow: hidden; padding-bottom: 0; }
+  main.page:has(> .lb-page) > .section-nav { padding: 0 16px 10px; }
+  .lb-controls { align-self: stretch; justify-content: flex-end; }
+  .lb-page { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-top: 2px; }
+}
+.lb-boards { display: flex; flex-direction: column; gap: 20px; }
 
 /* A subtle tint of the page's own colour sets each board apart from the background (Roxanne, 29 Nov: "give them a
    tint different than the background, subtle so we can still read the numbers"). */
 .lb-board.glass { background: color-mix(in srgb, var(--section) 9%, var(--glass)); padding: 10px 10px 4px; }
-.lb-title { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin: 0 0 4px; padding: 2px 0;
-  border: none; background: none; font: inherit; font-size: 12px; font-weight: 800; letter-spacing: .06em;
-  text-transform: uppercase; color: var(--text-muted); cursor: pointer; }
-.lb-title svg { color: var(--section); flex: none; }
+.lb-title { margin: 0 0 4px; padding: 2px 0; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-align: center;
+  text-transform: uppercase; color: var(--text-muted); }
 
 /* One line per rank for every board (Roxanne, 29 Nov: "the rank number is the utmost left, the player numbers have to
    be next to each other in the middle, and somehow we have to display the leaderboards that have millions or hundreds
@@ -64,21 +78,27 @@ main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 4px
 
 /* The priority list (Roxanne, 29 Nov: "move items up and down a priority list"): the calendar's filters, with arrows. */
 .lb-order-list { display: flex; flex-direction: column; margin-top: 6px; }
-.lb-order-row { display: grid; grid-template-columns: minmax(0, 1fr) 32px 32px; align-items: center; }
+.lb-order-row { display: grid; grid-template-columns: minmax(0, 1fr) 32px 32px; align-items: center;
+  -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .lb-order-row + .lb-order-row { border-top: 1px solid rgba(255, 255, 255, .06); }
 .lb-order-name { border: none; background: none; padding: 8px 0; font: inherit; font-size: 14px; font-weight: 700; text-align: left;
   color: var(--section-second); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+/* A hidden board is grey, as an event that is off in the calendar's filters. */
+.lb-order-row.off .lb-order-name { color: var(--text-faint); }
 .lb-order-move { border: none; background: none; padding: 0; height: 32px; display: flex; align-items: center; justify-content: center;
   color: var(--text-muted); cursor: pointer; }
 .lb-order-move:disabled { opacity: .25; cursor: default; }
 
-/* The phone: one board at a time, picked from the list (its Filters button, as the calendar's, or the board's title);
-   there the list orders and picks (Roxanne, 29 Nov: "I am missing the filter button on mobile"). */
-@media (max-width: 999px) {
-  .lb-boards > .lb-board:not(.picked) { display: none; }
-  .lb-count { display: none; }
-  .lb-order-row.current .lb-order-name { color: var(--section); }
-}
+/* Dragging, as on the Invites lists: the three lines before the name on a computer (a long press on a phone), the row
+   lifted under the pointer, its place faded, and a line where it lands. */
+.lb-grip { display: none; color: var(--text-faint); cursor: grab; }
+.lb-grip .grip { width: 16px; height: 16px; display: block; }
+.lb-order-row.carried { opacity: .25; }
+.lb-order-ghost { position: fixed; z-index: 90; pointer-events: none; padding: 0 10px; margin-left: -10px; box-sizing: content-box;
+  border-radius: 10px; background: #1B2440; box-shadow: 0 14px 34px rgba(0, 0, 0, .6), 0 0 0 1px var(--glass-border); }
+.lb-order-ghost .lb-order-row { border-top: none; }
+.lb-land { height: 3px; border-radius: 2px; background: var(--section);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--section) 60%, transparent); }
 
 /* A computer: each board its own card (Roxanne, 29 Nov: "i need them each to have a card on pc"), every card the same
    width, as many to a row as fit: three on a laptop, four on a wide screen ("4 is good"); our state alone takes less
@@ -90,15 +110,12 @@ main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 4px
   main.page:has(> .lb-page) > .section-nav { width: calc(var(--lb-cols) * var(--lb-card) + (var(--lb-cols) - 1) * 24px);
     max-width: 100%; margin-left: auto; margin-right: auto; }
   .lb-page { margin: 0; width: 100%; padding-top: 0; }
-  .lb-page > .lb-sides { display: none; }
+  .lb-versus-line { display: none; }
+  .lb-versus-page { display: flex; justify-content: center; padding: 2px 0 14px; font-size: 24px; }
+  .lb-versus-page > span { font-size: 14px; }
   .lb-boards { display: grid; grid-template-columns: repeat(var(--lb-cols), var(--lb-card)); justify-content: center; gap: 24px;
     align-items: start; }
-  .lb-board.hidden-here { display: none; }
   .lb-board.glass { padding: 14px 16px 6px; }
-  .lb-title { pointer-events: none; cursor: default; }
-  .lb-title svg { display: none; }
-  .lb-board-sides { display: flex; justify-content: space-between; margin-bottom: 2px; padding-left: 22px; }
-  .lb-board-sides b { font-size: 18px; }
   .lb-row { grid-template-columns: 22px minmax(0, 1fr) minmax(0, 1fr); padding: 6px 0; }
   .lb-side.us { padding-right: 5px; }
   .lb-side.them { padding-left: 5px; }
@@ -114,6 +131,9 @@ main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 4px
   .lb-page.alone .lb-row .rank { font-size: 11px; }
   .lb-page.alone .lb-title { font-size: 12px; }
   .filters-sheet.lb-sheet { width: 380px; }
+  .lb-order-row { grid-template-columns: 26px minmax(0, 1fr) 28px 28px; }
+  .lb-grip { display: flex; }
+  .lb-order-ghost { padding: 0 12px; margin-left: -12px; }
   .lb-order-name { font-size: 13px; padding: 6px 0; }
   .lb-order-move { height: 28px; }
 }

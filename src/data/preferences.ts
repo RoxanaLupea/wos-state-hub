@@ -27,7 +27,7 @@ export interface Preferences {
   // Transfers: which battles' transfers show, all or our group, ranges or groups.
   transfers?: { svs: boolean; sunfire: boolean; scope: 'all' | 'mine'; groups: boolean };
   // The State page's Leaderboards: the boards' order, those hidden on a computer, how many ranks, the board a phone shows.
-  leaderboards?: { order: string[]; hidden: string[]; count: number; picked: string };
+  leaderboards?: { order: string[]; hidden: string[]; count: number };
 }
 
 // Storage can be missing or refuse (private browsing, a full disk), so every read and
@@ -83,8 +83,7 @@ export function preferencesFrom(value: unknown): Partial<Preferences> {
       const count = Number(boards.count);
       read.leaderboards = {
         order: strings(boards.order) ?? [], hidden: strings(boards.hidden) ?? [],
-        count: [10, 20, 50, 75, 100].includes(count) ? count : 20,
-        picked: typeof boards.picked === 'string' ? boards.picked : ''
+        count: [10, 20, 50, 75, 100].includes(count) ? count : 20
       };
     }
     return read;

@@ -8,7 +8,12 @@ import { logoSvg } from './logo.ts';
 import { eventIcon, imageUrl } from './event-icon.ts';
 import { eventTypeName } from '../data/catalog.ts';
 
-export interface SubPage { id: string; label: string; }
+export interface SubPage {
+  id: string;
+  label: string;
+  // A page that belongs to one event only: shown in the event section while it is about that event.
+  onlyFor?: string;
+}
 export interface Page {
   id: string;
   label: string;
@@ -39,13 +44,16 @@ export const PAGES: Page[] = [
   },
   {
     id: 'event', label: 'Event', pages: [
+      // The two states' leaderboards side by side, first while it is SvS (Roxanne, 29 Nov: "I want a page under svs tab
+      // called side by side", then "Put the side by side first").
+      { id: 'side-by-side', label: 'Side by side', onlyFor: 'svs' },
       { id: 'availability', label: 'Availability' },
       { id: 'roster', label: 'Roster' },
       { id: 'plan', label: 'Plan' },
       { id: 'battle-map', label: 'Battle map' }
     ]
   },
-  // The state at a glance, and its leaderboards beside the SvS opponent's (Roxanne, 29 Nov).
+  // The state at a glance, and its leaderboards (Roxanne, 29 Nov).
   { id: 'state', label: 'State', pages: [{ id: 'overview', label: 'Overview' }, { id: 'leaderboards', label: 'Leaderboards' }] },
   {
     id: 'alliance', label: 'My alliance', pages: [
@@ -72,6 +80,11 @@ export const ADMIN_PAGE: Page = {
     { id: 'requests', label: 'Alliance requests' }
   ]
 };
+
+// The pages a section shows now: a page that belongs to one event only shows while the section is about it.
+export function shownSubPages(page: Page, eventTypeId: string | null): SubPage[] {
+  return page.pages.filter(sub => !sub.onlyFor || sub.onlyFor === eventTypeId);
+}
 
 export function pageById(id: string): Page | undefined {
   return id === ADMIN_PAGE.id ? ADMIN_PAGE : PAGES.find(page => page.id === id);
@@ -165,12 +178,14 @@ export function topBar(options: TopBarOptions): string {
 // The row under the top bar: the pages inside the open section, and the page's own
 // controls. A section with only one page has no row. The section's name and logo are in
 // the band above, so the row does not repeat them.
-export function sectionNav(pageId: string, openSubPage: string, controls = ''): string {
+export function sectionNav(pageId: string, openSubPage: string, controls = '', eventTypeId: string | null = null): string {
   const page = pageById(pageId);
   if (!page || page.pages.length === 0) return '';
+  const pages = shownSubPages(page, eventTypeId);
+  if (pages.length === 0) return '';
   // With no page named, the first one is the open one.
-  const openId = openSubPage || page.pages[0].id;
-  const tabs = page.pages.map(sub =>
+  const openId = openSubPage || pages[0].id;
+  const tabs = pages.map(sub =>
     `<button type="button" class="section-tab" data-sub-page="${sub.id}"` +
     `${sub.id === openId ? ' aria-current="page"' : ''}>${escapeForPage(sub.label)}</button>`).join('');
 
