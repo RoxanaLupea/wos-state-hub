@@ -65,7 +65,7 @@ ticket descriptions with pictures and everything, data, requirements").
   from the old shared one), the computer's Side by side title kept bigger and centred (the left title is the phone's
   only), and every filter panel solid with a 24 px bottom fade (WSH-52). Next to discuss: WSH-53, the admin comparison of
   any 2 states (Tif has no role on the site yet).
-- Committed (29 Nov night, WSH-53): Admin > Compare. "Build it" (her answer when asked whether the
+- Live since 29 Nov, 02:37 UTC (99f3136, her yes, build green, WSH-53 done): Admin > Compare. "Build it" (her answer when asked whether the
   Admin tab holds only Compare or also Settings, Roles and Alliance requests): the Admin tab at the end of the top bar is
   the admin section itself, Compare first, the other three for admins only; the gear in the name's menu is unchanged.
   One pair of states for everyone, kept and overwritten when someone types other states, read once and then only on
@@ -73,7 +73,6 @@ ticket descriptions with pictures and everything, data, requirements").
   filter; "No leaderboards for state N." when the game has none. Tif gets the role state_comparer (Compare only).
   supabase/compare-states.sql run with her yes (29 Nov, 02:36 UTC): the role, Tif's role, table state_comparison,
   compare_states, read_comparison every minute; tested with 1458 vs 1453 (26 boards each), which is the pair now.
-  Not pushed yet.
 - State page Leaderboards (WSH-50, done): live since 29 Nov (e86ba0c): src/ui/state-leaderboards.ts (+ .css), the SvS
   opponent on the Matchmaking line src/ui/svs-opponent.ts (+ .css). The opponent's boards are read by the database as
   soon as it is set (supabase/svs-opponent-state.sql, already live), then daily; ours every hour.
