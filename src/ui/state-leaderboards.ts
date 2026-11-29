@@ -85,7 +85,7 @@ const CHEVRON_UP = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden=
 const CHEVRON_DOWN = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 6l4.5 4.5 4.5-4.5" fill="none" ' +
   'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-// The page's own controls on the tabs' line: how many ranks, and on a computer the Filters button that opens the list.
+// The page's own controls on the tabs' line: how many ranks, and the Filters button that opens the list.
 export function leaderboardsControls(count: number, sheetOpen: boolean, funnelIcon: string): string {
   const counts = LEADERBOARD_COUNTS.map(one =>
     `<button type="button" class="pick-word${one === count ? ' on' : ''}" data-lb-count="${one}" aria-pressed="${one === count}">${one}</button>`).join('');

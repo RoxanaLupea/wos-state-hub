@@ -2,7 +2,7 @@
    (tools/render/mockups/state-leaderboards.py). Our state in blue, the SvS opponent in red
    (Roxanne, 29 Nov: "I like the blue and red tho"). */
 
-/* How many ranks, and the Filters button (the computer's only). */
+/* How many ranks, and the Filters button that opens the boards' list. */
 .lb-controls { display: flex; align-items: center; gap: 16px; margin-left: auto; }
 .lb-top { display: inline-flex; align-items: baseline; gap: 12px; }
 .lb-top-word { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--text-faint); }
@@ -72,9 +72,9 @@ main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 4px
   color: var(--text-muted); cursor: pointer; }
 .lb-order-move:disabled { opacity: .25; cursor: default; }
 
-/* The phone: one board at a time, its title picks it; no filters, the list only orders and picks. */
+/* The phone: one board at a time, picked from the list (its Filters button, as the calendar's, or the board's title);
+   there the list orders and picks (Roxanne, 29 Nov: "I am missing the filter button on mobile"). */
 @media (max-width: 999px) {
-  .lb-filters { display: none; }
   .lb-boards > .lb-board:not(.picked) { display: none; }
   .lb-count { display: none; }
   .lb-order-row.current .lb-order-name { color: var(--section); }
