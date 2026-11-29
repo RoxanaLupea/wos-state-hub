@@ -77,12 +77,16 @@ ticket descriptions with pictures and everything, data, requirements").
   and profiles, Records profile) closes when dragged down, from its grab bar or from anywhere once its list is at the top
   (src/ui/sheet-drag.ts). Her words: "When i have a pop-up open from the bottom on the phone, closing it by dragging it
   down from the top doesn't work".
-- Live since 29 Nov, 04:18 UTC (360b78c, her "push what we already established", build green): every reward row stays on
-  one line and scrolls sideways, 6 tiles fully shown and the 7th dimmed, at one tile size everywhere; labels at one size
-  and centred, "Ch. 1"; Ice Fishing Club 4 on a row, bigger. Daily chests left the timeline for a Daily Chests tab under
-  Rewards, all days in it (Showdown only so far). Open, WSH-55: the tab leaves out each chest's points, which are saved
-  (rowLabel in data/text/en.json, from the old app). She wants to reconsider how chests unlocked one by one at a
-  points threshold are shown, for Showdown, SvS and others. Ask her how she wants it before mocking anything.
+- Live since 29 Nov, 10:41 UTC (18c6465, build green), all accepted by her:
+  - Reward rows span the line under the panel's tabs: the label is a 7th column as wide as a gift, starting where the
+    first tab starts; the 6 gifts and a peek each side share the rest (sizeLabelSlots in main.ts). Phone gifts 41,
+    laptop 51, monitor 59. On a computer rows with 6 move half a peek right so both sides are equal; a page with no
+    row of 6 moves half a gift right (placeRewardLines). The 7th gift fades (watchSidewaysEdges runs after sizing).
+  - Labels fill their slot, each on its own size (36% of a gift on the phone, 30% on a computer), ranges on one line,
+    short forms only: ×10, W, L, L/D, WS, a tier change as "+4".
+  - Daily Chests: a tab per day, each chest with its points, Baldur under every day (Lv. 6 / Lv. 10 notes).
+  - KoI's stage tabs read Day 1–7, Day 1, Days 2–7.
+  - Open, WSH-55: SvS's and other events' daily chests are not recorded yet.
 - State page Leaderboards (WSH-50, done): live since 29 Nov (e86ba0c): src/ui/state-leaderboards.ts (+ .css), the SvS
   opponent on the Matchmaking line src/ui/svs-opponent.ts (+ .css). The opponent's boards are read by the database as
   soon as it is set (supabase/svs-opponent-state.sql, already live), then daily; ours every hour.
