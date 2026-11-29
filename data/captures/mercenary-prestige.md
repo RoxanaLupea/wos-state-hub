@@ -163,6 +163,15 @@ speedups 11, 13, 15, 17, 19, 21; EXP 160–200; resources chests 1,600–2,000.
 
 Fearless Insane (1746–1748) and Legend's Normal (1723) were taken again on other accounts: the same numbers as above.
 
+### Helping (guides, looked up 29 Nov 2026; not her confirmation, not in the in-game Rules text)
+Her own words (29 Nov): chests for helping alliance members defeat theirs, with a daily limit; rewards for joining those
+rallies, also with a daily limit. In game there is a Help Rewards button under Alliance Member Challenge Details.
+- outof.games: the chief who calls the rally for another member's request gets a Mercenary Chest as a bonus, only for
+  the first 7 each day; the requester gets the stage reward by mail without joining the rally. A scouted soldier stays
+  60 minutes. Says nothing about rewards for joining rallies or what the chest holds.
+- heaven-guardian and wosforge: answering a member's request earns one more Mercenary Contract.
+- wiuwi: helping members earns chests and contracts; no limits or contents given.
+
 ### The pattern (worked out 29 Nov from the levels above; not her confirmation)
 - The 20 levels are steps 0 (Champion's Easy) to 19 (Fearless Insane).
 - From Epic Insane (step 9) up, every stage equals Legend's Normal plus, per step: Fire +2, 100 Gems +2, speedups +1,
