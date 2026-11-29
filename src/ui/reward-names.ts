@@ -35,9 +35,10 @@ export const EVENT_REWARD_TABS: Record<string, [string, string][]> = {
   'lucky-wheel': [['rates', 'Reward Rates'], ['targets', 'Progress Chests']],
   'heros-mission': [['reapers', 'Reapers Captured']],
   'vision-of-dawn': [['coins', 'Coins Collected']],
-  svs: [['ranking', 'Castle Battle Ranking'], ['commendation', 'Grants']],
+  svs: [['prep', 'Preparation'], ['battle', 'Battle'], ['ranking', 'Castle Battle Ranking'], ['commendation', 'Grants']],
   tyrant: [['exclusive', 'Tyrant'], ['commendation', 'Commendations'], ['ranking', 'Rankings'], ['tiers', 'Point Tiers']],
   mobilization: [['milestones', 'Alliance Milestones']],
+  mercenaries: [['stages', 'Mercenary Challenge'], ['captains', 'Phaethon Captains']],
   dreamscape: [['targets', 'Chapter Rewards'], ['recall', 'Recall Road']]
 };
 
@@ -84,8 +85,15 @@ const SECTIONS: Record<string, string> = {
   'tyrant-marshal': "Marshal's Commendation, 15 to grant", 'tyrant-general': "General's Commendation, 35 to grant",
   'tyrant-warrior': "Warrior's Commendation, 130 to grant",
   'svs-general': "General's Commendation, 1 to grant", 'svs-officer': "Officer's Commendation, 5 to grant",
-  'svs-soldier': "Soldier's Commendation, 30 to grant"
+  'svs-soldier': "Soldier's Commendation, 30 to grant",
+  // SvS's Preparation and Battle rewards, named as the game names them.
+  'svs-winner': 'Winner Rewards', 'svs-runner': 'Runner-up Rewards', 'svs-bye': 'Matchmaking Bye Reward',
+  'svs-prep-individual': 'Individual Total Ranking', 'svs-prep-alliance': 'Alliance Total Ranking',
+  'svs-battle-personal': 'Personal Ranking', 'svs-battle-alliance': 'Alliance Ranking'
 };
+
+// Lists whose left words are ranks, drawn with the game's medals for 1 to 3.
+export const RANKED_REWARD_LISTS = ['ranking', 'conquest', 'prep', 'battle'];
 
 // Lists whose rows are a ladder of numbers and so are shown smallest first.
 export const NUMBERED_REWARD_LISTS = ['targets', 'medals'];

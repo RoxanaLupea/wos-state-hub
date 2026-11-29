@@ -1060,7 +1060,8 @@
     "imageFile": "items/cloud-fantasy-skin.png"
   },
   {
-    "id": "officer-project-ticket"
+    "id": "officer-project-ticket",
+    "imageFile": "items/officer-project-ticket.png"
   },
   {
     "id": "coal-1k-unsecured",
@@ -1069,5 +1070,61 @@
   {
     "id": "iron-1k-unsecured",
     "imageFile": "items/iron.png"
+  },
+  {
+    "id": "svs-castle-item",
+    "imageFile": "items/svs-castle-item.png"
+  },
+  {
+    "id": "svs-troops-purple",
+    "imageFile": "items/svs-troops-purple.png"
+  },
+  {
+    "id": "svs-troops-blue",
+    "imageFile": "items/svs-troops-blue.png"
+  },
+  {
+    "id": "svs-bye-scroll",
+    "imageFile": "items/svs-bye-scroll.png"
+  },
+  {
+    "id": "svs-lv1-building",
+    "imageFile": "items/svs-lv1-building.png"
+  },
+  {
+    "id": "svs-blue-chest",
+    "imageFile": "items/svs-blue-chest.png"
+  },
+  {
+    "id": "svs-city-skin",
+    "imageFile": "items/svs-city-skin.png"
+  },
+  {
+    "id": "svs-march-skin",
+    "imageFile": "items/svs-march-skin.png"
+  },
+  {
+    "id": "svs-nameplate",
+    "imageFile": "items/svs-nameplate.png"
+  },
+  {
+    "id": "svs-avatar-frame",
+    "imageFile": "items/svs-avatar-frame.png"
+  },
+  {
+    "id": "svs-star-emblem",
+    "imageFile": "items/svs-star-emblem.png"
+  },
+  {
+    "id": "gems-10",
+    "imageFile": "items/gems.png"
+  },
+  {
+    "id": "svs-hero-chest",
+    "imageFile": "items/svs-hero-chest.png"
+  },
+  {
+    "id": "sunfire-token",
+    "imageFile": "items/sunfire-token.png"
   }
 ]

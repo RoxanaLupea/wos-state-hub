@@ -24895,5 +24895,5358 @@
     "tile": "blue",
     "quantity": 125,
     "sortOrder": 5771
+  },
+  {
+    "id": "rw-svs-prep-svs-winner-all-svs-coin",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-winner",
+    "itemId": "sunfire-token",
+    "tile": "orange",
+    "quantity": 30,
+    "sortOrder": 5772
+  },
+  {
+    "id": "rw-svs-prep-svs-winner-all-gems",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-winner",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1500,
+    "sortOrder": 5773
+  },
+  {
+    "id": "rw-svs-prep-svs-winner-all-svs-castle-item",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-winner",
+    "itemId": "svs-castle-item",
+    "tile": "purple",
+    "quantity": 2,
+    "sortOrder": 5774
+  },
+  {
+    "id": "rw-svs-prep-svs-winner-all-svs-troops-purple",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-winner",
+    "itemId": "svs-troops-purple",
+    "tile": "purple",
+    "quantity": 2,
+    "sortOrder": 5775
+  },
+  {
+    "id": "rw-svs-prep-svs-winner-all-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-winner",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 150,
+    "sortOrder": 5776
+  },
+  {
+    "id": "rw-svs-prep-svs-runner-all-svs-coin",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-runner",
+    "itemId": "sunfire-token",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5777
+  },
+  {
+    "id": "rw-svs-prep-svs-runner-all-gems",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-runner",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 500,
+    "sortOrder": 5778
+  },
+  {
+    "id": "rw-svs-prep-svs-runner-all-svs-castle-item",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-runner",
+    "itemId": "svs-castle-item",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5779
+  },
+  {
+    "id": "rw-svs-prep-svs-runner-all-svs-troops-purple",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-runner",
+    "itemId": "svs-troops-purple",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5780
+  },
+  {
+    "id": "rw-svs-prep-svs-runner-all-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-runner",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 50,
+    "sortOrder": 5781
+  },
+  {
+    "id": "rw-svs-prep-svs-bye-all-svs-bye-scroll",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-bye",
+    "itemId": "svs-bye-scroll",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5782
+  },
+  {
+    "id": "rw-svs-prep-svs-bye-all-gems",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-bye",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 5783
+  },
+  {
+    "id": "rw-svs-prep-svs-bye-all-mythic-general-hero-shard",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-bye",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5784
+  },
+  {
+    "id": "rw-svs-prep-svs-bye-all-svs-coin",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-bye",
+    "itemId": "sunfire-token",
+    "tile": "orange",
+    "quantity": 100,
+    "sortOrder": 5785
+  },
+  {
+    "id": "rw-svs-prep-svs-bye-all-speedup-general-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-bye",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 5786
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-1-svs-lv1-building",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "svs-lv1-building",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5787
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-1-svs-blue-chest",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "svs-blue-chest",
+    "tile": "orange",
+    "quantity": 400,
+    "sortOrder": 5788
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-1-gems",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 100000,
+    "sortOrder": 5789
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-1-speedup-research-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 40,
+    "sortOrder": 5790
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-1-speedup-training-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 40,
+    "sortOrder": 5791
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-2-svs-lv1-building",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "svs-lv1-building",
+    "tile": "orange",
+    "quantity": 4,
+    "sortOrder": 5792
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-2-svs-blue-chest",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "svs-blue-chest",
+    "tile": "orange",
+    "quantity": 300,
+    "sortOrder": 5793
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-2-gems",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 80000,
+    "sortOrder": 5794
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-2-speedup-research-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 32,
+    "sortOrder": 5795
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-2-speedup-training-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 32,
+    "sortOrder": 5796
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-3-svs-lv1-building",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "svs-lv1-building",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 5797
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-3-svs-blue-chest",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "svs-blue-chest",
+    "tile": "orange",
+    "quantity": 200,
+    "sortOrder": 5798
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-3-gems",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 65000,
+    "sortOrder": 5799
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-3-speedup-research-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 28,
+    "sortOrder": 5800
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-3-speedup-training-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 28,
+    "sortOrder": 5801
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-4-5-svs-lv1-building",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "svs-lv1-building",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5802
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-4-5-svs-blue-chest",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "svs-blue-chest",
+    "tile": "orange",
+    "quantity": 150,
+    "sortOrder": 5803
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-4-5-gems",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 48000,
+    "sortOrder": 5804
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-4-5-speedup-research-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 24,
+    "sortOrder": 5805
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-4-5-speedup-training-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 24,
+    "sortOrder": 5806
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-6-10-svs-lv1-building",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "svs-lv1-building",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5807
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-6-10-svs-blue-chest",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "svs-blue-chest",
+    "tile": "orange",
+    "quantity": 80,
+    "sortOrder": 5808
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-6-10-gems",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 30000,
+    "sortOrder": 5809
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-6-10-speedup-research-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 18,
+    "sortOrder": 5810
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-6-10-speedup-training-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 18,
+    "sortOrder": 5811
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-11-20-svs-blue-chest",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "svs-blue-chest",
+    "tile": "orange",
+    "quantity": 40,
+    "sortOrder": 5812
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-11-20-gems",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 15000,
+    "sortOrder": 5813
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-11-20-speedup-research-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 13,
+    "sortOrder": 5814
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-11-20-speedup-training-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 13,
+    "sortOrder": 5815
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-21-50-svs-blue-chest",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "svs-blue-chest",
+    "tile": "orange",
+    "quantity": 20,
+    "sortOrder": 5816
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-21-50-gems",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 6000,
+    "sortOrder": 5817
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-21-50-speedup-research-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 9,
+    "sortOrder": 5818
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-21-50-speedup-training-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 9,
+    "sortOrder": 5819
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-51-100-svs-blue-chest",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "svs-blue-chest",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5820
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-51-100-gems",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 3000,
+    "sortOrder": 5821
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-51-100-speedup-research-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 6,
+    "sortOrder": 5822
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-51-100-speedup-training-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 6,
+    "sortOrder": 5823
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-101-150-svs-blue-chest",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "svs-blue-chest",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5824
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-101-150-gems",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1500,
+    "sortOrder": 5825
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-101-150-speedup-research-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 3,
+    "sortOrder": 5826
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-101-150-speedup-training-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 3,
+    "sortOrder": 5827
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-151-gems",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 500,
+    "sortOrder": 5828
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-151-speedup-research-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 5829
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-individual-151-speedup-training-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-individual",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 5830
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-1-gems",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 3500,
+    "sortOrder": 5831
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-1-speedup-research-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 4,
+    "sortOrder": 5832
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-1-speedup-training-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 4,
+    "sortOrder": 5833
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-1-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 200,
+    "sortOrder": 5834
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-2-gems",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2500,
+    "sortOrder": 5835
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-2-speedup-research-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 3,
+    "sortOrder": 5836
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-2-speedup-training-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 3,
+    "sortOrder": 5837
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-2-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 150,
+    "sortOrder": 5838
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-3-gems",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 5839
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-3-speedup-research-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 3,
+    "sortOrder": 5840
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-3-speedup-training-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 3,
+    "sortOrder": 5841
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-3-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 120,
+    "sortOrder": 5842
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-4-5-gems",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1500,
+    "sortOrder": 5843
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-4-5-speedup-research-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 5844
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-4-5-speedup-training-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 5845
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-4-5-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 100,
+    "sortOrder": 5846
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-6-10-gems",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 5847
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-6-10-speedup-research-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 5848
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-6-10-speedup-training-1h",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 5849
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-6-10-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 60,
+    "sortOrder": 5850
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-11-20-gems",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 800,
+    "sortOrder": 5851
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-11-20-speedup-research-5m",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "speedup-research-5m",
+    "tile": "green",
+    "quantity": 6,
+    "sortOrder": 5852
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-11-20-speedup-training-5m",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 6,
+    "sortOrder": 5853
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-11-20-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 30,
+    "sortOrder": 5854
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-21-50-gems",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 500,
+    "sortOrder": 5855
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-21-50-speedup-research-5m",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "speedup-research-5m",
+    "tile": "green",
+    "quantity": 3,
+    "sortOrder": 5856
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-21-50-speedup-training-5m",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 3,
+    "sortOrder": 5857
+  },
+  {
+    "id": "rw-svs-prep-svs-prep-alliance-21-50-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "prep",
+    "section": "svs-prep-alliance",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 5858
+  },
+  {
+    "id": "rw-svs-battle-svs-winner-all-svs-coin",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-winner",
+    "itemId": "sunfire-token",
+    "tile": "orange",
+    "quantity": 50,
+    "sortOrder": 5859
+  },
+  {
+    "id": "rw-svs-battle-svs-winner-all-gems",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-winner",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1500,
+    "sortOrder": 5860
+  },
+  {
+    "id": "rw-svs-battle-svs-winner-all-svs-castle-item",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-winner",
+    "itemId": "svs-castle-item",
+    "tile": "purple",
+    "quantity": 2,
+    "sortOrder": 5861
+  },
+  {
+    "id": "rw-svs-battle-svs-winner-all-svs-troops-blue",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-winner",
+    "itemId": "svs-troops-blue",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 5862
+  },
+  {
+    "id": "rw-svs-battle-svs-winner-all-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-winner",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 225,
+    "sortOrder": 5863
+  },
+  {
+    "id": "rw-svs-battle-svs-runner-all-svs-coin",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-runner",
+    "itemId": "sunfire-token",
+    "tile": "orange",
+    "quantity": 15,
+    "sortOrder": 5864
+  },
+  {
+    "id": "rw-svs-battle-svs-runner-all-gems",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-runner",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 500,
+    "sortOrder": 5865
+  },
+  {
+    "id": "rw-svs-battle-svs-runner-all-svs-castle-item",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-runner",
+    "itemId": "svs-castle-item",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5866
+  },
+  {
+    "id": "rw-svs-battle-svs-runner-all-svs-troops-blue",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-runner",
+    "itemId": "svs-troops-blue",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 5867
+  },
+  {
+    "id": "rw-svs-battle-svs-runner-all-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-runner",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 75,
+    "sortOrder": 5868
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-1-svs-lv1-building",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-lv1-building",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5869
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-1-svs-blue-chest",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-blue-chest",
+    "tile": "orange",
+    "quantity": 100,
+    "sortOrder": 5870
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-1-gems",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 25000,
+    "sortOrder": 5871
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-1-fire-crystal",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 250,
+    "sortOrder": 5872
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-1-svs-city-skin",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-city-skin",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5873
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-2-svs-lv1-building",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-lv1-building",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5874
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-2-svs-blue-chest",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-blue-chest",
+    "tile": "orange",
+    "quantity": 60,
+    "sortOrder": 5875
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-2-gems",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 20000,
+    "sortOrder": 5876
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-2-fire-crystal",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 150,
+    "sortOrder": 5877
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-2-svs-city-skin",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-city-skin",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5878
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-3-svs-lv1-building",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-lv1-building",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5879
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-3-svs-blue-chest",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-blue-chest",
+    "tile": "orange",
+    "quantity": 45,
+    "sortOrder": 5880
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-3-gems",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 16000,
+    "sortOrder": 5881
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-3-fire-crystal",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 120,
+    "sortOrder": 5882
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-3-svs-city-skin",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-city-skin",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5883
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-4-5-svs-lv1-building",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-lv1-building",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5884
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-4-5-svs-blue-chest",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-blue-chest",
+    "tile": "orange",
+    "quantity": 36,
+    "sortOrder": 5885
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-4-5-gems",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 12000,
+    "sortOrder": 5886
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-4-5-fire-crystal",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 100,
+    "sortOrder": 5887
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-4-5-svs-city-skin",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-city-skin",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5888
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-6-10-svs-lv1-building",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-lv1-building",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5889
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-6-10-svs-blue-chest",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-blue-chest",
+    "tile": "orange",
+    "quantity": 18,
+    "sortOrder": 5890
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-6-10-gems",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 7200,
+    "sortOrder": 5891
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-6-10-fire-crystal",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 60,
+    "sortOrder": 5892
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-6-10-svs-city-skin",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-city-skin",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5893
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-11-20-svs-blue-chest",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-blue-chest",
+    "tile": "orange",
+    "quantity": 9,
+    "sortOrder": 5894
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-11-20-gems",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2500,
+    "sortOrder": 5895
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-11-20-fire-crystal",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 30,
+    "sortOrder": 5896
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-11-20-svs-city-skin",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-city-skin",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5897
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-21-50-svs-blue-chest",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-blue-chest",
+    "tile": "orange",
+    "quantity": 4,
+    "sortOrder": 5898
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-21-50-gems",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1500,
+    "sortOrder": 5899
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-21-50-fire-crystal",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 15,
+    "sortOrder": 5900
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-21-50-svs-city-skin",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-city-skin",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5901
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-51-100-svs-blue-chest",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-blue-chest",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5902
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-51-100-gems",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 800,
+    "sortOrder": 5903
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-51-100-meat-10k-unsecured",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 5904
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-51-100-wood-10k-unsecured",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 5905
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-101-150-svs-blue-chest",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "svs-blue-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5906
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-101-150-gems",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 400,
+    "sortOrder": 5907
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-101-150-meat-10k-unsecured",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 5908
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-101-150-wood-10k-unsecured",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 5909
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-151-gems",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 100,
+    "sortOrder": 5910
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-151-meat-10k-unsecured",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 5911
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-151-wood-10k-unsecured",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 5912
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-personal-151-coal-10k-unsecured",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-personal",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 5913
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-1-svs-coin",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "sunfire-token",
+    "tile": "orange",
+    "quantity": 150,
+    "sortOrder": 5914
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-1-gems",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 5915
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-1-gold-key",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 5,
+    "sortOrder": 5916
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-1-speedup-training-5m",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 36,
+    "sortOrder": 5917
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-2-svs-coin",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "sunfire-token",
+    "tile": "orange",
+    "quantity": 120,
+    "sortOrder": 5918
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-2-gems",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1500,
+    "sortOrder": 5919
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-2-gold-key",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 4,
+    "sortOrder": 5920
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-2-speedup-training-5m",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 30,
+    "sortOrder": 5921
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-3-svs-coin",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "sunfire-token",
+    "tile": "orange",
+    "quantity": 110,
+    "sortOrder": 5922
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-3-gems",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1200,
+    "sortOrder": 5923
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-3-gold-key",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 4,
+    "sortOrder": 5924
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-3-speedup-training-5m",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 27,
+    "sortOrder": 5925
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-4-5-svs-coin",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "sunfire-token",
+    "tile": "orange",
+    "quantity": 100,
+    "sortOrder": 5926
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-4-5-gems",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 5927
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-4-5-gold-key",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 3,
+    "sortOrder": 5928
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-4-5-speedup-training-5m",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 24,
+    "sortOrder": 5929
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-6-10-svs-coin",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "sunfire-token",
+    "tile": "orange",
+    "quantity": 80,
+    "sortOrder": 5930
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-6-10-gems",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 800,
+    "sortOrder": 5931
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-6-10-gold-key",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 2,
+    "sortOrder": 5932
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-6-10-speedup-training-5m",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 18,
+    "sortOrder": 5933
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-11-20-svs-coin",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "sunfire-token",
+    "tile": "orange",
+    "quantity": 60,
+    "sortOrder": 5934
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-11-20-gems",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 600,
+    "sortOrder": 5935
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-11-20-gold-key",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5936
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-11-20-speedup-training-5m",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 12,
+    "sortOrder": 5937
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-21-50-gems",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 300,
+    "sortOrder": 5938
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-21-50-silver-key",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "silver-key",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 5939
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-21-50-meat-10k-unsecured",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 5940
+  },
+  {
+    "id": "rw-svs-battle-svs-battle-alliance-21-50-wood-10k-unsecured",
+    "eventTypeId": "svs",
+    "list": "battle",
+    "section": "svs-battle-alliance",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 5941
+  },
+  {
+    "id": "rw-svs-shop-winner-only-30-svs-avatar-frame",
+    "eventTypeId": "svs",
+    "list": "shop",
+    "itemId": "svs-avatar-frame",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5942,
+    "section": "exclusive"
+  },
+  {
+    "id": "rw-svs-shop-winner-only-2-fire-crystal",
+    "eventTypeId": "svs",
+    "list": "shop",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5943,
+    "section": "exclusive"
+  },
+  {
+    "id": "rw-svs-shop-winner-only-25-mythic-general-hero-shard",
+    "eventTypeId": "svs",
+    "list": "shop",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5944,
+    "section": "exclusive"
+  },
+  {
+    "id": "rw-svs-shop-18-svs-hero-chest",
+    "eventTypeId": "svs",
+    "list": "shop",
+    "itemId": "svs-hero-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5945,
+    "section": "valeria"
+  },
+  {
+    "id": "rw-svs-shop-valeria-book-of-knowledge",
+    "eventTypeId": "svs",
+    "list": "shop",
+    "section": "valeria",
+    "itemId": "book-of-knowledge",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5946
+  },
+  {
+    "id": "rw-svs-shop-valeria-common-expert-sigil",
+    "eventTypeId": "svs",
+    "list": "shop",
+    "section": "valeria",
+    "itemId": "common-expert-sigil",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5947
+  },
+  {
+    "id": "rw-svs-shop-everyone-150-svs-march-skin",
+    "eventTypeId": "svs",
+    "list": "shop",
+    "itemId": "svs-march-skin",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5948
+  },
+  {
+    "id": "rw-svs-shop-everyone-30-svs-nameplate",
+    "eventTypeId": "svs",
+    "list": "shop",
+    "itemId": "svs-nameplate",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5949
+  },
+  {
+    "id": "rw-svs-shop-everyone-40-svs-star-emblem",
+    "eventTypeId": "svs",
+    "list": "shop",
+    "itemId": "svs-star-emblem",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5950
+  },
+  {
+    "id": "rw-svs-shop-everyone-1-fire-crystal-shard",
+    "eventTypeId": "svs",
+    "list": "shop",
+    "itemId": "fire-crystal-shard",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5951
+  },
+  {
+    "id": "rw-svs-shop-everyone-2-fire-crystal",
+    "eventTypeId": "svs",
+    "list": "shop",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5952
+  },
+  {
+    "id": "rw-svs-shop-everyone-6-design-plans",
+    "eventTypeId": "svs",
+    "list": "shop",
+    "itemId": "design-plans",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5953
+  },
+  {
+    "id": "rw-svs-shop-everyone-6-charm-design",
+    "eventTypeId": "svs",
+    "list": "shop",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5954
+  },
+  {
+    "id": "rw-svs-shop-everyone-6-charm-guide",
+    "eventTypeId": "svs",
+    "list": "shop",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5955
+  },
+  {
+    "id": "rw-svs-shop-everyone-6-mythic-exploration-manual",
+    "eventTypeId": "svs",
+    "list": "shop",
+    "itemId": "mythic-exploration-manual",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5956
+  },
+  {
+    "id": "rw-svs-shop-everyone-6-mythic-expedition-skill-manual",
+    "eventTypeId": "svs",
+    "list": "shop",
+    "itemId": "mythic-expedition-skill-manual",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 6308
+  },
+  {
+    "id": "rw-svs-shop-everyone-5-speedup-general-1h",
+    "eventTypeId": "svs",
+    "list": "shop",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 6309
+  },
+  {
+    "id": "rw-svs-shop-everyone-2-speedup-training-5m",
+    "eventTypeId": "svs",
+    "list": "shop",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 1,
+    "sortOrder": 6310
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-1-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 5957
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-1-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 24,
+    "sortOrder": 5958
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-2-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 4,
+    "sortOrder": 5959
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-2-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 48,
+    "sortOrder": 5960
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-3-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 12,
+    "sortOrder": 5961
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-3-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 6,
+    "sortOrder": 5962
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-3-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 72,
+    "sortOrder": 5963
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-4-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 12,
+    "sortOrder": 5964
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-4-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 8,
+    "sortOrder": 5965
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-4-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 96,
+    "sortOrder": 5966
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-5-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 15,
+    "sortOrder": 5967
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-5-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5968
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-5-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 16,
+    "sortOrder": 5969
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-5-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 13,
+    "sortOrder": 5970
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-5-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 5971
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-5-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 120,
+    "sortOrder": 5972
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-6-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 17,
+    "sortOrder": 5973
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-6-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5974
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-6-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 16,
+    "sortOrder": 5975
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-6-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 13,
+    "sortOrder": 5976
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-6-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 12,
+    "sortOrder": 5977
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-6-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 144,
+    "sortOrder": 5978
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-7-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 19,
+    "sortOrder": 5979
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-7-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5980
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-7-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 16,
+    "sortOrder": 5981
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-7-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 13,
+    "sortOrder": 5982
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-7-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 14,
+    "sortOrder": 5983
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-7-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 168,
+    "sortOrder": 5984
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-8-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 21,
+    "sortOrder": 5985
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-8-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5986
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-8-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 19,
+    "sortOrder": 5987
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-8-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 14,
+    "sortOrder": 5988
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-8-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 16,
+    "sortOrder": 5989
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-8-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 192,
+    "sortOrder": 5990
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-9-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 23,
+    "sortOrder": 5991
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-9-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5992
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-9-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 19,
+    "sortOrder": 5993
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-9-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 14,
+    "sortOrder": 5994
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-9-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 18,
+    "sortOrder": 5995
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-9-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 216,
+    "sortOrder": 5996
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-10-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 26,
+    "sortOrder": 5997
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-10-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 9,
+    "sortOrder": 5998
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-10-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 5999
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-10-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 22,
+    "sortOrder": 6000
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-10-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 6001
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-10-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 6002
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-10-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 240,
+    "sortOrder": 6003
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-11-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 29,
+    "sortOrder": 6004
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-11-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 9,
+    "sortOrder": 6005
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-11-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 6006
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-11-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 22,
+    "sortOrder": 6007
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-11-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 6008
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-11-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 22,
+    "sortOrder": 6009
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-11-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 264,
+    "sortOrder": 6010
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-12-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 31,
+    "sortOrder": 6011
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-12-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 9,
+    "sortOrder": 6012
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-12-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 6013
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-12-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 22,
+    "sortOrder": 6014
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-12-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 6015
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-12-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 24,
+    "sortOrder": 6016
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-12-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 288,
+    "sortOrder": 6017
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-13-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 34,
+    "sortOrder": 6018
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-13-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 9,
+    "sortOrder": 6019
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-13-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 4,
+    "sortOrder": 6020
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-13-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 26,
+    "sortOrder": 6021
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-13-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 16,
+    "sortOrder": 6022
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-13-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 26,
+    "sortOrder": 6023
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-13-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 312,
+    "sortOrder": 6024
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-14-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 37,
+    "sortOrder": 6025
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-14-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 9,
+    "sortOrder": 6026
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-14-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 4,
+    "sortOrder": 6027
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-14-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 26,
+    "sortOrder": 6028
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-14-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 16,
+    "sortOrder": 6029
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-14-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 28,
+    "sortOrder": 6030
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-14-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 336,
+    "sortOrder": 6031
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-15-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 40,
+    "sortOrder": 6032
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-15-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 6033
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-15-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 6034
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-15-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 6035
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-15-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 30,
+    "sortOrder": 6036
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-15-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 17,
+    "sortOrder": 6037
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-15-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 30,
+    "sortOrder": 6038
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-15-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 360,
+    "sortOrder": 6039
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-16-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 43,
+    "sortOrder": 6040
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-16-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 6041
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-16-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 6042
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-16-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 6043
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-16-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 34,
+    "sortOrder": 6044
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-16-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 17,
+    "sortOrder": 6045
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-16-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 32,
+    "sortOrder": 6046
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-16-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 384,
+    "sortOrder": 6047
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-17-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 46,
+    "sortOrder": 6048
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-17-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 6049
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-17-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 6050
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-17-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 6051
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-17-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 37,
+    "sortOrder": 6052
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-17-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 17,
+    "sortOrder": 6053
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-17-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 34,
+    "sortOrder": 6054
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-17-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 408,
+    "sortOrder": 6055
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-18-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 48,
+    "sortOrder": 6056
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-18-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 6057
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-18-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 6058
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-18-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 6,
+    "sortOrder": 6059
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-18-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 43,
+    "sortOrder": 6060
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-18-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 18,
+    "sortOrder": 6061
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-18-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 36,
+    "sortOrder": 6062
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-18-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 432,
+    "sortOrder": 6063
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-19-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 51,
+    "sortOrder": 6064
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-19-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 4,
+    "sortOrder": 6065
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-19-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 6066
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-19-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 6,
+    "sortOrder": 6067
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-19-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 47,
+    "sortOrder": 6068
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-19-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 18,
+    "sortOrder": 6069
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-19-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 38,
+    "sortOrder": 6070
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-19-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 456,
+    "sortOrder": 6071
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-20-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 54,
+    "sortOrder": 6072
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-20-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 4,
+    "sortOrder": 6073
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-20-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 11,
+    "sortOrder": 6074
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-20-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 7,
+    "sortOrder": 6075
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-20-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 49,
+    "sortOrder": 6076
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-20-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 19,
+    "sortOrder": 6077
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-20-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 40,
+    "sortOrder": 6078
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-20-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 480,
+    "sortOrder": 6079
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-21-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 57,
+    "sortOrder": 6080
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-21-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 6081
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-21-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 11,
+    "sortOrder": 6082
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-21-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 7,
+    "sortOrder": 6083
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-21-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 55,
+    "sortOrder": 6084
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-21-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 21,
+    "sortOrder": 6085
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-21-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 42,
+    "sortOrder": 6086
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-21-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 504,
+    "sortOrder": 6087
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-22-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 60,
+    "sortOrder": 6088
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-22-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 6089
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-22-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 11,
+    "sortOrder": 6090
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-22-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 8,
+    "sortOrder": 6091
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-22-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 61,
+    "sortOrder": 6092
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-22-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 23,
+    "sortOrder": 6093
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-22-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 44,
+    "sortOrder": 6094
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-22-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 528,
+    "sortOrder": 6095
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-23-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 63,
+    "sortOrder": 6096
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-23-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 6,
+    "sortOrder": 6097
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-23-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 11,
+    "sortOrder": 6098
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-23-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 9,
+    "sortOrder": 6099
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-23-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 67,
+    "sortOrder": 6100
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-23-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 25,
+    "sortOrder": 6101
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-23-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 46,
+    "sortOrder": 6102
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-23-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 552,
+    "sortOrder": 6103
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-24-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 66,
+    "sortOrder": 6104
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-24-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 6,
+    "sortOrder": 6105
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-24-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 11,
+    "sortOrder": 6106
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-24-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 11,
+    "sortOrder": 6107
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-24-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 73,
+    "sortOrder": 6108
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-24-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 27,
+    "sortOrder": 6109
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-24-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 48,
+    "sortOrder": 6110
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-24-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 576,
+    "sortOrder": 6111
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-25-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 69,
+    "sortOrder": 6112
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-25-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 7,
+    "sortOrder": 6113
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-25-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 12,
+    "sortOrder": 6114
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-25-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 15,
+    "sortOrder": 6115
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-25-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 79,
+    "sortOrder": 6116
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-25-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 29,
+    "sortOrder": 6117
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-25-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 50,
+    "sortOrder": 6118
+  },
+  {
+    "id": "rw-mercenaries-stages-legend-s-normal-25-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Legend's Normal",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 600,
+    "sortOrder": 6119
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-1-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 6120
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-1-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 40,
+    "sortOrder": 6121
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-2-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 4,
+    "sortOrder": 6122
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-2-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 80,
+    "sortOrder": 6123
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-3-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 6124
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-3-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 6,
+    "sortOrder": 6125
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-3-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 120,
+    "sortOrder": 6126
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-4-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 6127
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-4-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 8,
+    "sortOrder": 6128
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-4-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 160,
+    "sortOrder": 6129
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-5-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 31,
+    "sortOrder": 6130
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-5-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 6131
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-5-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 32,
+    "sortOrder": 6132
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-5-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 21,
+    "sortOrder": 6133
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-5-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 6134
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-5-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 200,
+    "sortOrder": 6135
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-6-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 33,
+    "sortOrder": 6136
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-6-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 6137
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-6-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 32,
+    "sortOrder": 6138
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-6-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 21,
+    "sortOrder": 6139
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-6-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 12,
+    "sortOrder": 6140
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-6-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 240,
+    "sortOrder": 6141
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-7-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 35,
+    "sortOrder": 6142
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-7-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 6143
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-7-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 32,
+    "sortOrder": 6144
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-7-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 21,
+    "sortOrder": 6145
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-7-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 14,
+    "sortOrder": 6146
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-7-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 280,
+    "sortOrder": 6147
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-8-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 37,
+    "sortOrder": 6148
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-8-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 6149
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-8-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 35,
+    "sortOrder": 6150
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-8-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 22,
+    "sortOrder": 6151
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-8-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 16,
+    "sortOrder": 6152
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-8-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 320,
+    "sortOrder": 6153
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-9-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 39,
+    "sortOrder": 6154
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-9-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 6155
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-9-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 35,
+    "sortOrder": 6156
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-9-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 22,
+    "sortOrder": 6157
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-9-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 18,
+    "sortOrder": 6158
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-9-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 360,
+    "sortOrder": 6159
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-10-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 42,
+    "sortOrder": 6160
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-10-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 17,
+    "sortOrder": 6161
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-10-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 6162
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-10-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 38,
+    "sortOrder": 6163
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-10-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 23,
+    "sortOrder": 6164
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-10-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 6165
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-10-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 400,
+    "sortOrder": 6166
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-11-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 45,
+    "sortOrder": 6167
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-11-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 17,
+    "sortOrder": 6168
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-11-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 6169
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-11-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 38,
+    "sortOrder": 6170
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-11-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 23,
+    "sortOrder": 6171
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-11-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 22,
+    "sortOrder": 6172
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-11-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 440,
+    "sortOrder": 6173
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-12-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 47,
+    "sortOrder": 6174
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-12-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 17,
+    "sortOrder": 6175
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-12-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 6176
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-12-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 38,
+    "sortOrder": 6177
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-12-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 23,
+    "sortOrder": 6178
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-12-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 24,
+    "sortOrder": 6179
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-12-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 480,
+    "sortOrder": 6180
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-13-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 50,
+    "sortOrder": 6181
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-13-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 17,
+    "sortOrder": 6182
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-13-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 4,
+    "sortOrder": 6183
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-13-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 42,
+    "sortOrder": 6184
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-13-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 24,
+    "sortOrder": 6185
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-13-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 26,
+    "sortOrder": 6186
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-13-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 520,
+    "sortOrder": 6187
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-14-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 53,
+    "sortOrder": 6188
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-14-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 17,
+    "sortOrder": 6189
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-14-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 4,
+    "sortOrder": 6190
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-14-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 42,
+    "sortOrder": 6191
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-14-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 24,
+    "sortOrder": 6192
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-14-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 28,
+    "sortOrder": 6193
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-14-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 560,
+    "sortOrder": 6194
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-15-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 56,
+    "sortOrder": 6195
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-15-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 6196
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-15-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 18,
+    "sortOrder": 6197
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-15-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 6198
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-15-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 46,
+    "sortOrder": 6199
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-15-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 25,
+    "sortOrder": 6200
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-15-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 30,
+    "sortOrder": 6201
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-15-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 600,
+    "sortOrder": 6202
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-16-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 59,
+    "sortOrder": 6203
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-16-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 6204
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-16-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 18,
+    "sortOrder": 6205
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-16-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 6206
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-16-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 50,
+    "sortOrder": 6207
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-16-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 25,
+    "sortOrder": 6208
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-16-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 32,
+    "sortOrder": 6209
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-16-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 640,
+    "sortOrder": 6210
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-17-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 62,
+    "sortOrder": 6211
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-17-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 11,
+    "sortOrder": 6212
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-17-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 18,
+    "sortOrder": 6213
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-17-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 6214
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-17-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 53,
+    "sortOrder": 6215
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-17-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 25,
+    "sortOrder": 6216
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-17-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 34,
+    "sortOrder": 6217
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-17-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 680,
+    "sortOrder": 6218
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-18-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 64,
+    "sortOrder": 6219
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-18-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 11,
+    "sortOrder": 6220
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-18-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 18,
+    "sortOrder": 6221
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-18-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 6,
+    "sortOrder": 6222
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-18-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 59,
+    "sortOrder": 6223
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-18-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 26,
+    "sortOrder": 6224
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-18-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 36,
+    "sortOrder": 6225
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-18-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 720,
+    "sortOrder": 6226
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-19-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 67,
+    "sortOrder": 6227
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-19-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 12,
+    "sortOrder": 6228
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-19-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 18,
+    "sortOrder": 6229
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-19-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 6,
+    "sortOrder": 6230
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-19-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 63,
+    "sortOrder": 6231
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-19-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 26,
+    "sortOrder": 6232
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-19-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 38,
+    "sortOrder": 6233
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-19-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 760,
+    "sortOrder": 6234
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-20-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 70,
+    "sortOrder": 6235
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-20-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 12,
+    "sortOrder": 6236
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-20-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 19,
+    "sortOrder": 6237
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-20-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 7,
+    "sortOrder": 6238
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-20-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 65,
+    "sortOrder": 6239
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-20-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 27,
+    "sortOrder": 6240
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-20-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 40,
+    "sortOrder": 6241
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-20-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 800,
+    "sortOrder": 6242
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-21-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 73,
+    "sortOrder": 6243
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-21-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 13,
+    "sortOrder": 6244
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-21-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 19,
+    "sortOrder": 6245
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-21-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 7,
+    "sortOrder": 6246
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-21-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 71,
+    "sortOrder": 6247
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-21-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 29,
+    "sortOrder": 6248
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-21-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 42,
+    "sortOrder": 6249
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-21-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 840,
+    "sortOrder": 6250
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-22-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 76,
+    "sortOrder": 6251
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-22-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 13,
+    "sortOrder": 6252
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-22-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 19,
+    "sortOrder": 6253
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-22-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 8,
+    "sortOrder": 6254
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-22-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 77,
+    "sortOrder": 6255
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-22-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 31,
+    "sortOrder": 6256
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-22-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 44,
+    "sortOrder": 6257
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-22-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 880,
+    "sortOrder": 6258
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-23-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 79,
+    "sortOrder": 6259
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-23-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 14,
+    "sortOrder": 6260
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-23-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 19,
+    "sortOrder": 6261
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-23-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 9,
+    "sortOrder": 6262
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-23-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 83,
+    "sortOrder": 6263
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-23-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 33,
+    "sortOrder": 6264
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-23-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 46,
+    "sortOrder": 6265
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-23-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 920,
+    "sortOrder": 6266
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-24-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 82,
+    "sortOrder": 6267
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-24-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 14,
+    "sortOrder": 6268
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-24-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 19,
+    "sortOrder": 6269
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-24-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 11,
+    "sortOrder": 6270
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-24-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 89,
+    "sortOrder": 6271
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-24-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 35,
+    "sortOrder": 6272
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-24-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 48,
+    "sortOrder": 6273
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-24-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 960,
+    "sortOrder": 6274
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-25-fire-crystal",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 85,
+    "sortOrder": 6275
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-25-lucky-hero-gear-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 15,
+    "sortOrder": 6276
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-25-chief-gear-materials-chest",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 20,
+    "sortOrder": 6277
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-25-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 15,
+    "sortOrder": 6278
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-25-gems-100",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 95,
+    "sortOrder": 6279
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-25-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 37,
+    "sortOrder": 6280
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-25-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 50,
+    "sortOrder": 6281
+  },
+  {
+    "id": "rw-mercenaries-stages-fearless-insane-25-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "stages",
+    "band": "Fearless Insane",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 1000,
+    "sortOrder": 6282
+  },
+  {
+    "id": "rw-mercenaries-captains-1-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 6283
+  },
+  {
+    "id": "rw-mercenaries-captains-1-gems-10",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "gems-10",
+    "tile": "purple",
+    "quantity": 10,
+    "sortOrder": 6284
+  },
+  {
+    "id": "rw-mercenaries-captains-1-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 6285
+  },
+  {
+    "id": "rw-mercenaries-captains-1-hero-xp-1k",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "hero-xp-1k",
+    "tile": "green",
+    "quantity": 5,
+    "sortOrder": 6286
+  },
+  {
+    "id": "rw-mercenaries-captains-1-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "custom-resource-chest-1",
+    "tile": "green",
+    "quantity": 50,
+    "sortOrder": 6287
+  },
+  {
+    "id": "rw-mercenaries-captains-2-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 6288
+  },
+  {
+    "id": "rw-mercenaries-captains-2-gems-10",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "gems-10",
+    "tile": "purple",
+    "quantity": 10,
+    "sortOrder": 6289
+  },
+  {
+    "id": "rw-mercenaries-captains-2-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 6290
+  },
+  {
+    "id": "rw-mercenaries-captains-2-hero-xp-1k",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "hero-xp-1k",
+    "tile": "green",
+    "quantity": 10,
+    "sortOrder": 6291
+  },
+  {
+    "id": "rw-mercenaries-captains-2-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "custom-resource-chest-1",
+    "tile": "green",
+    "quantity": 50,
+    "sortOrder": 6292
+  },
+  {
+    "id": "rw-mercenaries-captains-3-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 6293
+  },
+  {
+    "id": "rw-mercenaries-captains-3-gems-10",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "gems-10",
+    "tile": "purple",
+    "quantity": 10,
+    "sortOrder": 6294
+  },
+  {
+    "id": "rw-mercenaries-captains-3-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 6295
+  },
+  {
+    "id": "rw-mercenaries-captains-3-hero-xp-1k",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "hero-xp-1k",
+    "tile": "green",
+    "quantity": 15,
+    "sortOrder": 6296
+  },
+  {
+    "id": "rw-mercenaries-captains-3-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 6297
+  },
+  {
+    "id": "rw-mercenaries-captains-4-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 6298
+  },
+  {
+    "id": "rw-mercenaries-captains-4-gems-10",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "gems-10",
+    "tile": "purple",
+    "quantity": 10,
+    "sortOrder": 6299
+  },
+  {
+    "id": "rw-mercenaries-captains-4-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 6300
+  },
+  {
+    "id": "rw-mercenaries-captains-4-hero-xp-5k",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 4,
+    "sortOrder": 6301
+  },
+  {
+    "id": "rw-mercenaries-captains-4-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 6302
+  },
+  {
+    "id": "rw-mercenaries-captains-5-mythic-general-hero-shard",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 6303
+  },
+  {
+    "id": "rw-mercenaries-captains-5-gems-10",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "gems-10",
+    "tile": "purple",
+    "quantity": 10,
+    "sortOrder": 6304
+  },
+  {
+    "id": "rw-mercenaries-captains-5-speedup-general-1h",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 3,
+    "sortOrder": 6305
+  },
+  {
+    "id": "rw-mercenaries-captains-5-hero-xp-10k",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "hero-xp-10k",
+    "tile": "blue",
+    "quantity": 3,
+    "sortOrder": 6306
+  },
+  {
+    "id": "rw-mercenaries-captains-5-custom-resource-chest-1",
+    "eventTypeId": "mercenaries",
+    "list": "captains",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 30,
+    "sortOrder": 6307
   }
 ]

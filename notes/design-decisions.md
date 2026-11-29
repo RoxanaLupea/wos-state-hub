@@ -2279,3 +2279,13 @@ alliance-time forms it opened go to the admin menu (to be designed).
   like the game's calendar card: "How many times are we going over this?", then "So i never told
   you that there is nothing to do after the last battle?"). Alliance Championship stays Monday
   00:00 to Friday 12:00, the end of the last battle; the game's card shows Mon 00:00 to Sun 24:00.
+- SvS shop (Roxanne, 29 Nov): "Merge winner and everyone shop, keep the special format for the winner items". One grid;
+  the items only the winner may buy come first, each in a gold card with a crown on top as in the game, with the game's
+  line "Only the State of Power winner can purchase the exclusive items" on hover. A shop row marked section
+  "exclusive" is drawn this way on any shop. Drawn after her screenshot of the winner's shop: bright orange cards, the
+  crown standing on the top edge, "Exclusive Item" under it.
+- SvS shop colours (Roxanne, 29 Nov): "The normal ones are blue. We have to much red tint, we'll keep that for
+  valeria's". The State of Power Shop's cards are blue (SHOP_COLORS); the extra item Valeria's Radiant Honor adds keeps
+  the event's own blue-to-red colours. The shop is paid in Sunfire Tokens.
+- Valeria's shop items (Roxanne, 29 Nov, asked whether to add the Lv. 6 and Lv. 10 items without a price until a
+  screenshot: "Yes. And I'll send a ss later"). All three show in the red-tinted card; an unknown price shows "?".

@@ -55,12 +55,13 @@ The Challenge pop-up for Legend's Normal shows the Lv. 25 row as its preview (69
 
 ### Stage rewards, Fearless Initiation Insane (her main account, 28 Nov 2026)
 Source: her 11 screenshots, mercenary-prestige/2026-11-28-main-*.png. Same items and columns as the table above.
+Lv. 1 to 4 read again from her screenshot on 29 Nov: they had been written one column off.
 | Lv. | Fire Crystal | Grey chest | Gold chest | Shards | 100 Gems | 1 h speedups | 5K EXP | Resources chest |
 |---|---|---|---|---|---|---|---|---|
-| 1 |  |  |  |  |  | 2 | 40 |
-| 2 |  |  |  |  |  | 4 | 80 |
-| 3 |  |  |  |  | 20 | 6 | 120 |
-| 4 |  |  |  |  | 20 | 8 | 160 |
+| 1 |  |  |  |  |  |  | 2 | 40 |
+| 2 |  |  |  |  |  |  | 4 | 80 |
+| 3 |  |  |  |  |  | 20 | 6 | 120 |
+| 4 |  |  |  |  |  | 20 | 8 | 160 |
 | 5 | 31 |  |  | 1 | 32 | 21 | 10 | 200 |
 | 6 | 33 |  |  | 1 | 32 | 21 | 12 | 240 |
 | 7 | 35 |  |  | 1 | 32 | 21 | 14 | 280 |

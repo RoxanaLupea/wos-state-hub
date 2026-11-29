@@ -37,7 +37,8 @@ Not named yet (need the name and the picture; the notes only describe them):
 | Purple puzzle piece | Alliance Mobilization, 9K, 20K, 49K | items/mobilization-puzzle-piece.png |
 | Grey "?" chest of chief gear items | Dreamscape Memory, Recall Road | items/recall-road-chest.png |
 | Level 15 nameplate | Dreamscape Memory, Recall Road 15 | items/recall-road-nameplate.png |
-| Gold ticket with a gear | Officer Project, 339K | items/officer-project-ticket.png |
+| Gold ticket with a gear (cropped, name needed) | Officer Project, 339K | items/officer-project-ticket.png |
+| SvS items I cropped, names needed: castle on a platform, troops (purple and blue), scroll, Lv. 1 building, blue chest, 7-day city skin, march skin, nameplate, star emblem | SvS Preparation, Battle, Shop | items/svs-*.png (notes/crops.md) |
 
 The Tyrant pack's purple-tile resource chest uses the "?" resource chest picture for now; its
 name was not shown.

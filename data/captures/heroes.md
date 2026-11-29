@@ -24,3 +24,21 @@
   against the portraits already in public/images/heroes/.
 - 13 cards (9 epic, 4 rare) have no portrait to match and are not saved yet; their names
   are still to come from the owner.
+
+## Valeria (her screenshots, 29 Nov 2026; screenshots branch heroes/2026-11-29-valeria-*)
+
+High Marshal, an expert (her page: Acquaintance 3, Lv. 30, Troops' Lethality and Health +7.40%, 2,432,000 power).
+Max Affinity Stats: Talent (Lv. 11) all troops' Attack and Defense +30% in State of Power Battle Phase; Expedition
+Troops' Lethality +20.00% and Health +20.00%; skills Lv. 10, 10, 20, 20.
+
+Skills:
+- Well Prepared: State of Power Preparation Phase Point gains +2% per level, and bonus tiers for daily (+1 at Lv. 1 to
+  5, +2 at Lv. 6 to 9, +3 at Lv. 10). Lv. 1 to 10: 2% to 20%; power 30,000 per level (300,000 at Lv. 10).
+- Radiant Honor: Sunfire Tokens earned when claiming Medal Rewards +5 per level (5 to 50), and extra items in the State
+  of Power Shop (1 at Lv. 1 to 5, 2 at Lv. 6 to 9, 3 at Lv. 10); power 30,000 per level. The chest with cards in the
+  shop (Limit 3, 18 coins) is the extra item her account sees (Roxanne, 29 Nov: "we'll keep that for valeria's").
+  The shop's coin is the Sunfire Token, by this skill's text (my reading).
+- Battle Concerto: all troops' Lethality and Health in State of Power Battle Phase +1.5% per level (1.5% to 30% at
+  Lv. 20); power 156,000 per level (3,120,000 at Lv. 20).
+- Crushing Force: Rally Capacity in State of Power Battle Phase +7,500 per level (7,500 to 150,000 at Lv. 20); power
+  156,000 per level.

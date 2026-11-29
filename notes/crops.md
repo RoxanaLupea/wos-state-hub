@@ -64,3 +64,25 @@ the tiles' colours), so the whole Club shows bright.
 Club level 1's free reward (the claimed chest, club-1-0.png) is no longer shown: the Club shows the Foundry
 "?" chest crop (public/images/foundry/item-chest.png) in its place, with x5 (28 Nov night). That it is the
 same chest is read from the pictures; she confirms.
+
+# SvS and Officer Project (29 Nov 2026), in public/images/items/, not checked yet
+
+Cut from her game screenshots of 29 Nov (screenshots branch, svs/ and officer-project/), the tile
+background, the count and the game's own top label ("Lv.1", "7 day(s)") taken off; the site draws
+its own label.
+
+| File | What | From |
+|---|---|---|
+| svs-castle-item.png | Castle on a platform, name not shown | svs/2026-11-29-rewards-prep-1.png (Runner-up) |
+| svs-troops-purple.png | Troops with arrows, purple tile, name not shown | svs/2026-11-29-rewards-prep-1.png (Runner-up) |
+| svs-troops-blue.png | Troops with shields, blue tile, name not shown | svs/2026-11-29-rewards-battle-1.png (Runner-up) |
+| svs-bye-scroll.png | Scroll of the Matchmaking Bye Reward, name not shown | svs/2026-11-29-rewards-prep-1.png |
+| svs-lv1-building.png | Lv. 1 building, name not shown | svs/2026-11-29-rewards-battle-2-personal.png (rank 1) |
+| svs-blue-chest.png | Blue chest, name not shown | svs/2026-11-29-rewards-battle-3-personal.png (101–150) |
+| svs-city-skin.png | 7-day city skin | svs/2026-11-29-rewards-battle-2-personal.png (rank 1) |
+| svs-march-skin.png | 7-day march skin (train) | svs/2026-11-29-shop-1.png |
+| svs-nameplate.png | 7-day nameplate; the small wings on top are cut off with the "7 day(s)" label | svs/2026-11-29-shop-1.png |
+| svs-star-emblem.png | Star emblem, name not shown | svs/2026-11-29-shop-1.png |
+| svs-hero-chest.png | Chest with cards (the item with a hero portrait on its card), name not shown | svs/2026-11-29-shop-winner-view.png |
+| svs-avatar-frame.png | 7-day avatar frame (Winner only); its top edge is cut off with the "7 day(s)" label | svs/2026-11-29-shop-winner-view-2.png |
+| officer-project-ticket.png | Gold ticket with a gear, name not shown | officer-project/2026-11-29-target-points.png (339K) |

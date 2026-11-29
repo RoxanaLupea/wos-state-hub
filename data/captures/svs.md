@@ -291,3 +291,25 @@ Ranks 1 to 400 match the 22 Nov table above. Three more ranks:
 
 The chest in these screenshots has a blue badge on the front, not a "?"; the 22 Nov notes
 called it the blue-tile chest with "?". Not settled which chest it is.
+
+### State of Power Shop, winner's view (her screenshot, 29 Nov 2026, about 13:15 UTC)
+- The Exclusive Items are bright orange cards with a gold crown on top and "Exclusive Item" written under it; the
+  price shows in red on a white bar. Sold-out items turn grey with "Sold out".
+- An item not in the first screenshot: a chest with a "?" and cards, its card blue with a hero portrait in the corner,
+  Limit 3, 18 coins (name not shown).
+- Limits here are lower where things were bought (fire crystal shards 99, Fire Crystal 3); the full limits are the
+  first screenshot's.
+
+### State of Power Shop, a second winner's view (her screenshot, 29 Nov 2026, about 13:16 UTC)
+Same items and full limits as the first screenshot, the Exclusive Items bright; no chest with cards on this account.
+
+### Valeria's extra items in the State of Power Shop (guide, read 29 Nov 2026)
+From heaven-guardian.com's Valeria guide, not yet seen in her game: Radiant Honor Lv. 1 adds a Random Chief Charm
+Material Chest (Limit 3), Lv. 6 adds 10 Books of Knowledge (Limit 25), Lv. 10 adds a Common Expert Sigil (Limit 5); no
+prices given. The Lv. 1 chest matches her screenshot (Limit 3, 18 Sunfire Tokens). On the site with "?" for the two
+prices (Roxanne, 29 Nov: "Yes. And I'll send a ss later").
+Her screenshots, 29 Nov 2026 (about 14:00 UTC): two accounts with Valeria. One shows all three items with the hero
+portrait on each card (the chest Limit 3 for 18; the 10 Books of Knowledge and the Common Expert Sigil sold out); the
+other shows the chest and the 10 Books of Knowledge, Limit 25 for 2 Sunfire Tokens. The Common Expert Sigil's price is
+not seen yet (she sends one after the reset). Valeria's cards are deep blue to indigo with her portrait in the top
+right corner.

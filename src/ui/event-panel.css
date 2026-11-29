@@ -371,6 +371,18 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.22),
     inset 0 -6px 10px -4px rgba(0, 0, 0, 0.28), 0 3px 8px rgba(0, 0, 0, 0.38); }
 .shop-cap { position: absolute; top: 0; left: 0; width: 100%; height: 8px; fill: #f4fbff; }
+/* An item only the winner may buy, as the game draws it: a bright orange card with a gold crown standing on its top
+   edge and "Exclusive Item" under the crown (her screenshot of the winner's shop, 29 Nov). */
+.shop-card.exclusive { overflow: visible; margin-top: 8px;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.06) 34%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(to bottom, #f7b23c 0%, #ef9a2c 55%, #d9781f 100%);
+  box-shadow: inset 0 0 0 2px #ffd56a, inset 0 -6px 10px -4px rgba(0, 0, 0, 0.22), 0 3px 8px rgba(0, 0, 0, 0.38); }
+.shop-crown { position: absolute; top: -8px; left: 50%; width: 34px; height: 12px; transform: translateX(-50%);
+  fill: #ffd25a; stroke: #c98a1e; stroke-width: 1; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35)); }
+.shop-exclusive { margin-top: 6px; font-size: 9.5px; font-weight: 800; line-height: 1; color: #fff; white-space: nowrap;
+  text-shadow: 0 1px 0 rgba(120, 60, 0, 0.7), 0 0 2px rgba(120, 60, 0, 0.6); }
+.shop-card.exclusive .shop-item { margin-top: 3px; }
 .shop-item { margin-top: 12px; }
 .shop-item .reward-tile { width: 54px; height: 54px; border-radius: 10px; border-width: 2px; }
 .shop-item .reward-tile .tile-top { font-size: 9px; }

@@ -23,7 +23,7 @@ import { MINUTES_PER_DAY } from '../calendar/days.ts';
 import { eventsHeroOnDay } from '../data/heroes.ts';
 import { barFadeColors } from './bar.ts';
 import {
-  EXPERT_CHEST_HOSTS, NUMBERED_REWARD_LISTS, rewardBandName, rewardListName,
+  EXPERT_CHEST_HOSTS, NUMBERED_REWARD_LISTS, RANKED_REWARD_LISTS, rewardBandName, rewardListName,
   rewardListsOf, rewardSectionName, rewardSideName
 } from './reward-names.ts';
 import { colorWithAlpha, hexToHsl, hslToHex, mixColors, darkerFirst } from './colors.ts';
@@ -402,7 +402,8 @@ const TITLED_LISTS = ['reapers', 'coins'];
 // What an event's shop is paid with.
 const SHOP_CURRENCIES: Record<string, string> = {
   'winter-siege': 'winter-badge', 'flame-and-fang': 'crystallite-core',
-  'emporium-of-enigma': 'thorn-of-enigma', 'wander-theater': 'wonderstar-coin', 'wild-brawl': 'pioneer-badge'
+  'emporium-of-enigma': 'thorn-of-enigma', 'wander-theater': 'wonderstar-coin', 'wild-brawl': 'pioneer-badge',
+  svs: 'sunfire-token'
 };
 // Shops of one event paid with different currencies (Tundra Arms League: Match Stakes in the
 // Ordinary Shop, Champion Stakes in the Champion Shop).
@@ -489,13 +490,13 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
       `${escapeForPage(itemName(row.itemId) + (row.quantity ? ' ×' + row.quantity : ''))}</span></span></div>`)
       .join('') + '</div>';
   }
-  if (list === 'ranking' || list === 'conquest') {
+  if (RANKED_REWARD_LISTS.includes(list)) {
     // Ranks of three digits ("101–150") get a wider column, so they stay on one line.
     const hasWideLabels = shown.some(row => /\d{3}/.test(row.rowLabel));
     const body = sectionsOf(shown).map(section =>
       sectionHeading(list, section) + rewardLines(shown.filter(row => row.section === section))).join('');
     // Winter Siege's strongholds are numbered, not ranked: no medals there.
-    return withRankBadges(body, hasWideLabels ? 'wide-labels' : '', list === 'ranking');
+    return withRankBadges(body, hasWideLabels ? 'wide-labels' : '', list !== 'conquest');
   }
   if (list === 'star' || list === 'daily') {
     // Win and Loss or draw on the left, like a rank (Roxanne, 27 Nov).
@@ -526,14 +527,27 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
     // its limit, and the price on a light bar at the bottom (Roxanne, 27 Nov: "we'll use these
     // to design the shops to keep the familiarity ... a graphical element that is drawn based
     // on event").
-    const shopStyle = `--shop-a:${eventTypeColor(eventTypeId)};--shop-b:${eventTypeColorEnd(eventTypeId)}`;
-    return `<div class="shop-grid" style="${escapeForPage(shopStyle)}">` + shown.map(row =>
-      '<div class="shop-card">' + SHOP_CAP +
+    const eventStyle = `--shop-a:${eventTypeColor(eventTypeId)};--shop-b:${eventTypeColorEnd(eventTypeId)}`;
+    const ownColors = SHOP_COLORS[eventTypeId];
+    const shopStyle = ownColors ? `--shop-a:${ownColors[0]};--shop-b:${ownColors[1]}` : eventStyle;
+    // Items only the winner may buy sit first in a gold card with a crown, as the game draws them (Roxanne, 29 Nov:
+    // "Merge winner and everyone shop, keep the special format for the winner items").
+    const exclusiveFirst = shown.filter(row => row.section === 'exclusive').concat(shown.filter(row => row.section !== 'exclusive'));
+    return `<div class="shop-grid" style="${escapeForPage(shopStyle)}">` + exclusiveFirst.map(row =>
+      (row.section === 'exclusive'
+        ? `<div class="shop-card exclusive" title="${escapeForPage(SHOP_EXCLUSIVE_TEXT[eventTypeId] ?? 'Exclusive item')}">` + SHOP_CROWN
+        // A hero's extra item keeps the event's own colours, so it stands out from the blue cards (Roxanne, 29 Nov:
+        // "The normal ones are blue. We have to much red tint, we'll keep that for valeria's").
+        : row.section === 'valeria'
+          ? `<div class="shop-card hero-item" style="${escapeForPage(eventStyle)}"` +
+            ` title="${escapeForPage(`Valeria's Radiant Honor adds this item to the shop from Lv. ${VALERIA_SHOP_LEVELS[row.itemId] ?? 1}`)}">` + SHOP_CAP
+          : '<div class="shop-card">' + SHOP_CAP) +
       `<span class="shop-item">${rewardTile(row)}</span>` +
       (row.note ? `<span class="shop-limit">${escapeForPage(row.note.replace(/^(Daily Limit|Limit|Stock)\s*/, '$1: '))}</span>` : '') +
       '<span class="shop-price">' +
       (currencyUrl ? `<img src="${escapeForPage(currencyUrl)}" alt="${escapeForPage(itemName(currency))}">` : '') +
-      `${escapeForPage(row.rowLabel)}</span></div>`).join('') +
+      // A price not seen in the game yet shows as "?" (Valeria's Lv. 6 and Lv. 10 items, from a guide).
+      `${escapeForPage(row.rowLabel || '?')}</span></div>`).join('') +
       '</div>';
   }
   // Any other list: a row per left words where the rewards have them, else one grid.
@@ -548,6 +562,24 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
 // near each, thin in the middle.
 const SHOP_CAP = '<svg class="shop-cap" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">' +
   '<path d="M0 0H100V7.5C97.5 7.5 97 11.5 94.5 11.5C92 11.5 92 6.2 88 5.4C72 4 28 4 12 5.4C8 6.2 8 11.5 5.5 11.5C3 11.5 2.5 7.5 0 7.5Z"/></svg>';
+
+// The crown on top of an exclusive item's card, in place of the snow.
+const SHOP_CROWN = '<svg class="shop-crown" viewBox="0 0 40 14" aria-hidden="true">' +
+  '<path d="M4 13L2 3L11 8L20 1L29 8L38 3L36 13Z"/></svg><span class="shop-exclusive">Exclusive Item</span>';
+// The Radiant Honor level at which Valeria adds each item to the State of Power Shop (a guide: Lv. 1 the Random Chief
+// Charm Material Chest, Lv. 6 10 Books of Knowledge, Lv. 10 a Common Expert Sigil; the first seen in her screenshot).
+const VALERIA_SHOP_LEVELS: Record<string, number> = {
+  'svs-hero-chest': 1, 'book-of-knowledge': 6, 'common-expert-sigil': 10
+};
+
+// Shops whose cards are not in the event's colours: State of Power's are blue, as in the game.
+const SHOP_COLORS: Record<string, [string, string]> = {
+  svs: ['#5AACEB', '#2A66BE']
+};
+// The game's words for who may buy an exclusive item.
+const SHOP_EXCLUSIVE_TEXT: Record<string, string> = {
+  svs: 'Only the State of Power winner can purchase the exclusive items'
+};
 
 // An event's merchant or shop is a tab of its own, apart from its rewards (Roxanne, 27 Nov:
 // "merchant has to be separate from rewards because many events have one").
@@ -1296,7 +1328,9 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
     { id: 'alliance-times', label: 'Alliance times', html: eventTypeById(eventTypeId)?.noAllianceTimesTab ? '' : allianceTimesHtml },
     tabFromFold('missions', missionsFold(eventTypeId, options.rewardView)),
     // The shop always comes after Missions (Roxanne, 27 Nov night: "shop is always after missions").
-    tabFromFold('merchant', rewardsFold(eventTypeId, options.rewardView, true)),
+    tabFromFold('merchant', rewardsFold(eventTypeId, options.rewardView, true) ||
+      // A part of a bigger event (SvS's Battle) shows the whole event's shop, as it shows its rewards.
+      (options.wholeEvent ? rewardsFold(options.wholeEvent.eventTypeId, options.rewardView, true) : '')),
     { id: 'results', label: 'Results', html: options.resultsHtml },
     { id: 'mine', label: 'Mine', html: options.personalHtml }
   ].filter(tab => tab.html);

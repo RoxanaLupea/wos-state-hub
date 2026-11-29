@@ -283,7 +283,8 @@
     "timesRunRow": "Hunt Phaethon Soldiers",
     "groupWord": "Time",
     "timesName": "alliance",
-    "noPersonalEntry": true
+    "noPersonalEntry": true,
+    "rewardListTabs": true
   },
   {
     "id": "frostfire",
