@@ -2246,3 +2246,7 @@ alliance-time forms it opened go to the admin menu (to be designed).
   requests 2 states they show for everyone until other states are requested, we are not gonna store all these states or
   get updates on them, we manually refresh them", then "I mean, we're gonna store it, but overwrite it when we type other
   states".
+- Daily chests (Roxanne, 29 Nov): "they shouldn't be in the timeline, we have a separate rewards tabs". She asked to
+  see ways to show each chest with the points that unlock it ("I don't know which is why you are gonna think if the
+  best ways to do that and show me"); of the three shown she chose "B but the days are tabs", then "Ok" to it: a tab
+  per day, each chest a row with its points, the expert's extra chests (Baldur) under every day.

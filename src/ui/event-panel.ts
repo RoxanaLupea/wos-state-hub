@@ -182,28 +182,24 @@ function rewardTile(row: RewardRow): string {
     '</span>';
 }
 
-// An event's daily chests, every day one under the other, in its Rewards tab (Roxanne, 29 Nov: "they shouldn't be in
-// the timeline, we have a separate rewards tabs", "Or we show them for all days, without a tab per day"): each day's
-// name over its chests in one row, then the extra chest tiers its expert adds (Showdown's Baldur).
-function dailyChests(eventTypeId: string, rows: RewardRow[]): string {
-  const days: string[] = [];
-  for (const row of rows) if (!days.includes(row.band)) days.push(row.band);
-  let html = days.map(day => {
-    const name = dayNameOf(eventTypeId, Number(day)) || 'Day ' + day;
-    return `<div class="reward-sub">${escapeForPage(name)}</div>` +
-      `<div class="reward-flat">${rows.filter(row => row.band === day).map(rewardTile).join('')}</div>`;
-  }).join('');
+// An event's daily chests in its Rewards tab, a tab per day (Roxanne, 29 Nov: "they shouldn't be in the timeline, we
+// have a separate rewards tabs"; of the options shown, "B but the days are tabs"): the day's name, then each chest as a
+// row with the points that unlock it, then the extra chests its expert adds (Showdown's Baldur).
+function dailyChests(eventTypeId: string, band: string, rows: RewardRow[]): string {
+  const points = (row: RewardRow) => Number(row.rowLabel.replace(/,/g, '')) || 0;
+  const name = dayNameOf(eventTypeId, Number(band));
+  let html = (name ? `<div class="reward-sub">${escapeForPage(name)}</div>` : '') +
+    rewardLines(rows.slice().sort((first, second) => points(first) - points(second)));
   const extra = rewardsOf(eventTypeId, 'expert');
   const host = EXPERT_CHEST_HOSTS[eventTypeId];
   if (extra.length) {
     const url = host ? imageUrl(host.imageFile) : '';
     html += '<div class="reward-sub with-picture">' +
       (url ? `<img src="${escapeForPage(url)}" alt="">` : '') +
-      `${escapeForPage(host ? host.name : 'Expert')}</div>` +
-      `<div class="reward-flat">${extra.map(rewardTile).join('')}</div>`;
+      `${escapeForPage(host ? host.name : 'Expert')}</div>` + rewardLines(extra);
   }
   if (rows.some(row => row.source === 'guides')) {
-    html += '<p class="reward-source">Some days are from guides, not checked in game yet.</p>';
+    html += '<p class="reward-source">From guides, not checked in game yet.</p>';
   }
   return html;
 }
@@ -404,7 +400,7 @@ const SHOP_BAND_CURRENCIES: Record<string, string> = {
 // app did.
 function rewardListHtml(list: string, band: string, bandCount: number, shown: RewardRow[],
     eventTypeId: string, listNoteHtml = '', tierTabsHtml = ''): string {
-  if (list === 'chests') return dailyChests(eventTypeId, shown);
+  if (list === 'chests') return dailyChests(eventTypeId, band, shown);
   if (list === 'glory') {
     // The big rewards under the game's own name for who wins them, centred (Roxanne, 27 Nov: "the
     // 1 and 2-4 are too vague and should stand at the top with the rewards centered", "why are you
@@ -584,8 +580,7 @@ function rewardsFold(eventTypeId: string, state: RewardViewState, merchant = fal
     for (const one of listTabs ? [list] : lists) {
       const oneRows = rewardsOf(eventTypeId, one);
       const oneBands: string[] = [];
-      // The daily chests' days are not tabs: every day shows (dailyChests).
-      if (one !== 'chests') for (const row of oneRows) if (row.band && !oneBands.includes(row.band)) oneBands.push(row.band);
+      for (const row of oneRows) if (row.band && !oneBands.includes(row.band)) oneBands.push(row.band);
       // The alliance's own tier opens first; the other tiers stay one tap away.
       const chosenOne = state.openBand.get(eventTypeId + '|' + one);
       const ownOne = state.ownBand.get(eventTypeId + '|' + one);
@@ -598,7 +593,7 @@ function rewardsFold(eventTypeId: string, state: RewardViewState, merchant = fal
           oneBands.map(item =>
             `<button type="button" class="info-tab" role="tab" aria-selected="${item === oneBand}"` +
             ` data-reward-band="${escapeForPage(eventTypeId + '|' + one + '|' + item)}">` +
-            `${escapeForPage(rewardBandName(item))}</button>`).join('') + '</div>'
+            `${escapeForPage(one === 'chests' ? 'Day ' + item : rewardBandName(item))}</button>`).join('') + '</div>'
         : '';
       // Rewards that depend on winning or losing are tabs, one or the other (Roxanne, 27 Nov:
       // "if we have rewards separated by if, if it's a win or a rank or a tier, we will show
