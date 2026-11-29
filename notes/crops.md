@@ -86,3 +86,14 @@ its own label.
 | svs-hero-chest.png | Chest with cards (the item with a hero portrait on its card), name not shown | svs/2026-11-29-shop-winner-view.png |
 | svs-avatar-frame.png | 7-day avatar frame (Winner only); its top edge is cut off with the "7 day(s)" label | svs/2026-11-29-shop-winner-view-2.png |
 | officer-project-ticket.png | Gold ticket with a gear, name not shown | officer-project/2026-11-29-target-points.png (339K) |
+
+## Mercenary Prestige (public/images/captains/ and public/images/mercenary-levels/, 29 Nov)
+| File | What | Cut from |
+|---|---|---|
+| captains/phaethon-lv1.png … phaethon-lv5.png | The five Phaethon Captains' pictures | mercenary-prestige/2026-11-28-1252-captain-lv1…lv5 |
+| mercenary-levels/easy.png | Easy emblem (1 star) | mercenary-prestige/2026-11-28-1252-champions-initiation-levels.png |
+| mercenary-levels/normal.png | Normal emblem (2 stars) | same |
+| mercenary-levels/hard.png | Hard emblem (3 stars) | same |
+| mercenary-levels/nightmare.png | Nightmare emblem (4 stars); its glow is cut where it met the tile | same |
+| mercenary-levels/insane.png | Insane emblem (5 stars), with its flames | same |
+The emblems are the same in every tier (Champion's, Epic, Legend's); only the tile behind them changes colour.
