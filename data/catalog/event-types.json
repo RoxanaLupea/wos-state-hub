@@ -894,5 +894,45 @@
     "colorEnd": "#5E78C2",
     "icon": "gift",
     "sortOrder": 67
+  },
+  {
+    "id": "custom-armament-chest",
+    "category": "packs",
+    "color": "#B8A0E8",
+    "colorEnd": "#7A62C2",
+    "icon": "gift",
+    "sortOrder": 68
+  },
+  {
+    "id": "dawn-market",
+    "category": "packs",
+    "color": "#F0987A",
+    "colorEnd": "#C45A44",
+    "icon": "gift",
+    "sortOrder": 69
+  },
+  {
+    "id": "conqueror-pack",
+    "category": "packs",
+    "color": "#E8C27A",
+    "colorEnd": "#B88A3E",
+    "icon": "gift",
+    "sortOrder": 70
+  },
+  {
+    "id": "combat-medic-pack",
+    "category": "packs",
+    "color": "#8CD0A8",
+    "colorEnd": "#4E9A72",
+    "icon": "gift",
+    "sortOrder": 71
+  },
+  {
+    "id": "custom-artistry-chest",
+    "category": "packs",
+    "color": "#D49AE0",
+    "colorEnd": "#9A5AB0",
+    "icon": "gift",
+    "sortOrder": 72
   }
 ]
