@@ -46,6 +46,19 @@ export async function lookUpGameAccount(id: string): Promise<LookedUp | null> {
 
 // Asks for a fresh read of one account. The database allows it once the game was last
 // read over an hour ago; within the hour it only answers when that was.
+// Admin > Compare: the one pair of states everyone sees, and asking for a pair (or the same pair again, to refresh); the
+// database reads both within the minute (supabase/compare-states.sql; admins and those let compare states only).
+export async function readComparison(): Promise<Row | null> {
+  const { data, error } = await database().from('state_comparison').select('*').eq('id', 1).maybeSingle();
+  if (error) throw new Error(error.message);
+  return (data ?? null) as Row | null;
+}
+
+export async function askComparison(first: number | null, second: number | null): Promise<void> {
+  const { error } = await database().rpc('compare_states', { first_state: first, second_state: second });
+  if (error) throw new Error(error.message);
+}
+
 export async function askGameRefresh(id: string): Promise<void> {
   const { error } = await database().rpc('ask_game_refresh', { player_number: Number(id) });
   if (error) throw new Error(error.message);

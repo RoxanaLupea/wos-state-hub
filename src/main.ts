@@ -56,7 +56,7 @@ import { spanText } from './calendar/spans.ts';
 import { shortDayText } from './ui/day-names.ts';
 import { preferencesFrom, readPreferences, savePreferencesWithLogin, writePreferences, type Preferences } from './data/preferences.ts';
 import {
-  isAdmin, isOwner, leadsAlliance, managesBattles, managesState, signInWith, signOut,
+  comparesStates, isAdmin, isOwner, leadsAlliance, managesBattles, managesState, signInWith, signOut,
   signedInPerson, type SignedInPerson, type SignInProvider
 } from './data/auth.ts';
 import {
@@ -73,10 +73,10 @@ import {
   accountColour, accountMenu, accountQuestion, playerProfile, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS, withRoster,
   type AllianceMove, type BarAccount, type BoardEntry, type GameRead, type LookUpState, type RosterEntry, type SkillLevels, type TroopKind
 } from './ui/player-profile.ts';
-import { askGameRefresh, lookUpGameAccount, readGamePlayers, readGameRosters, readPlayerAlliances, readStateBoards, readStateRanks, readSkillLevels, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
+import { askComparison, askGameRefresh, lookUpGameAccount, readComparison, readGamePlayers, readGameRosters, readPlayerAlliances, readStateBoards, readStateRanks, readSkillLevels, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
 import {
   LABYRINTH_STAGES, boardDragActive, boardsFrom, endBoardDrag, leaderboardsControls, leaderboardsPage, moveBoardDrag, orderedBoardKeys,
-  startBoardDrag, versusMarkup, type Board
+  compareBoxesMarkup, startBoardDrag, versusMarkup, type Board
 } from './ui/state-leaderboards.ts';
 import {
   ALLIANCE_RESULT_EVENTS, addResultsHead, allianceResultsPage, championshipStars, opponentNotesPage, resultsTab, resultsTabActions,
@@ -147,7 +147,9 @@ const view = {
   // and the computer alike), and how many ranks.
   boardFilters: {
     state: { order: [] as string[], hidden: new Set<string>(), count: 20 },
-    svs: { order: [] as string[], hidden: new Set<string>(), count: 20 }
+    svs: { order: [] as string[], hidden: new Set<string>(), count: 20 },
+    // Admin > Compare's own (Roxanne, 29 Nov: "It comes with a separate set of filters too").
+    compare: { order: [] as string[], hidden: new Set<string>(), count: 20 }
   },
   pickedYearRun: null as string | null,
   // The first of the transfer dates on screen, and what is filtered out.
@@ -1157,24 +1159,76 @@ function boardsValueOf(state: number): unknown {
   return kept ? kept.value : null;
 }
 
+// Admin > Compare's one pair, the same for everyone, kept until someone types other states (Roxanne, 29 Nov: "we're gonna
+// store it, but overwrite it when we type other states"): read when the page opens, every 15 seconds while the database
+// reads it, otherwise every five minutes (someone else may have typed other states).
+let comparison: { row: Record<string, unknown> | null; readAt: number } | null = null;
+let comparisonBeingRead = false;
+function comparisonNow(): Record<string, unknown> | null {
+  const wait = comparison?.row?.refresh_asked_at ? 15 * 1000 : 5 * 60 * 1000;
+  if ((!comparison || Date.now() - comparison.readAt > wait) && !comparisonBeingRead) {
+    comparisonBeingRead = true;
+    readComparison()
+      .then(row => { comparison = { row, readAt: Date.now() }; })
+      .catch(() => { comparison = { row: comparison?.row ?? null, readAt: Date.now() }; })
+      .finally(() => { comparisonBeingRead = false; draw(); });
+  }
+  return comparison?.row ?? null;
+}
+
+// A pair asked for (other states, or the same again to refresh): shown as being read at once, then read back.
+function askForComparison(first: number | null, second: number | null): void {
+  const row: Record<string, unknown> = { ...(comparison?.row ?? {}), left_state: first, right_state: second,
+    refresh_asked_at: new Date().toISOString() };
+  if (comparison?.row?.left_state !== first) row.left_boards = null;
+  if (comparison?.row?.right_state !== second) row.right_boards = null;
+  row.missing = [];
+  comparison = { row, readAt: Date.now() };
+  void askComparison(first, second).catch(() => undefined).finally(() => {
+    comparison = { row: comparison?.row ?? null, readAt: Date.now() - 4 * 60 * 1000 };
+    draw();
+  });
+}
+
 // Our alliances' logos where the game's badge would go.
 function allianceLogoOf(tag: string): string {
   const alliance = alliancesStillHere(alliances).find(one => one.tag === tag);
   return alliance?.logoFile ? imageUrl('alliances/' + alliance.logoFile.replace(/\.png$/, '')) : '';
 }
 
-// State > Leaderboards shows our boards alone; SvS > Side by side shows the opponent's beside them.
-function leaderboardsMarkup(sideBySide: boolean): string {
-  const ourState = Number(STATE_NUMBER);
-  const runDate = sideBySide ? svsRunNow() : null;
+// State > Leaderboards shows our boards alone; SvS > Side by side shows the opponent's beside them; Admin > Compare shows
+// the pair typed in last, by anyone (one state alone until a second is typed).
+type BoardsMode = 'state' | 'svs' | 'compare';
+function leaderboardsMarkup(mode: BoardsMode): string {
+  const home = Number(STATE_NUMBER);
+  if (mode === 'compare') {
+    const pair = comparisonNow();
+    const left = pair?.left_state ? Number(pair.left_state) : null;
+    const right = pair?.right_state ? Number(pair.right_state) : null;
+    const asked = Boolean(pair?.refresh_asked_at);
+    // A state's boards: null while they are being read, empty when the game had none.
+    const boardsOf = (value: unknown, state: number) => Array.isArray(value) && value.length
+      ? boardsFrom(value, state === home ? allianceLogoOf : () => '') : asked ? null : [];
+    const first = left ?? right;
+    const second = left !== null ? right : null;
+    return leaderboardsPage({
+      ourState: first ?? 0, sideBySide: second !== null, opponentState: second,
+      ours: first === null ? [] : boardsOf(left !== null ? pair?.left_boards : pair?.right_boards, first),
+      theirs: second === null ? null : boardsOf(pair?.right_boards, second),
+      order: boardFilter().order, hidden: boardFilter().hidden, count: boardFilter().count, sheetOpen: view.filtersOpen,
+      compare: { left, right, readAt: pair?.read_at ? String(pair.read_at) : null, asked, loaded: comparison !== null },
+      missing: Array.isArray(pair?.missing) ? (pair?.missing as number[]) : []
+    });
+  }
+  const runDate = mode === 'svs' ? svsRunNow() : null;
   const opponentState = runDate ? svsOpponentOf(runDate).state : null;
-  const oursValue = boardsValueOf(ourState);
+  const oursValue = boardsValueOf(home);
   const ours: Board[] | null = oursValue === null ? null : boardsFrom(oursValue, allianceLogoOf);
   const theirsValue = opponentState ? boardsValueOf(opponentState) : null;
   const theirs: Board[] | null = theirsValue === null ? null : boardsFrom(theirsValue, () => '');
   return leaderboardsPage({
-    ourState, sideBySide, opponentState, ours, theirs, order: boardFilter().order, hidden: boardFilter().hidden,
-    count: boardFilter().count, sheetOpen: view.filtersOpen
+    ourState: home, sideBySide: mode === 'svs', opponentState, ours, theirs, order: boardFilter().order,
+    hidden: boardFilter().hidden, count: boardFilter().count, sheetOpen: view.filtersOpen
   });
 }
 
@@ -1182,22 +1236,24 @@ function leaderboardsMarkup(sideBySide: boolean): string {
 function openSubPageId(): string {
   if (view.openSubPage) return view.openSubPage;
   const page = pageById(view.openPage);
-  return page ? shownSubPages(page, currentEventTypeId())[0]?.id ?? '' : '';
+  return page ? shownSubPages(page, currentEventTypeId(), isAdmin(person))[0]?.id ?? '' : '';
 }
 
 // The open leaderboards page's own filter.
 function boardFilter(): { order: string[]; hidden: Set<string>; count: number } {
-  return view.openPage === 'event' ? view.boardFilters.svs : view.boardFilters.state;
+  return view.openPage === 'event' ? view.boardFilters.svs : view.openPage === 'admin' ? view.boardFilters.compare
+    : view.boardFilters.state;
 }
 
 function isOnLeaderboards(): boolean {
   const subPage = openSubPageId();
-  return (view.openPage === 'state' && subPage === 'leaderboards') || (view.openPage === 'event' && subPage === 'side-by-side');
+  return (view.openPage === 'state' && subPage === 'leaderboards') || (view.openPage === 'event' && subPage === 'side-by-side') ||
+    (view.openPage === 'admin' && subPage === 'compare');
 }
 
 // A board dropped in the list: its part's new order, the other part as it was.
 function dropLeaderboard(part: string[]): void {
-  const value = boardsByState.get(Number(STATE_NUMBER))?.value;
+  const value = boardsByState.get(Number(STATE_NUMBER))?.value ?? comparison?.row?.left_boards ?? comparison?.row?.right_boards;
   if (!value) return;
   const { main, stages } = orderedBoardKeys(boardsFrom(value, () => ''), boardFilter().order);
   boardFilter().order = LABYRINTH_STAGES.includes(part[0]) ? main.concat(part) : part.concat(stages);
@@ -1205,7 +1261,7 @@ function dropLeaderboard(part: string[]): void {
 
 // The boards' order as it stands, every board in it: the list moves a board up or down inside its own part.
 function moveLeaderboard(key: string, direction: string): void {
-  const value = boardsByState.get(Number(STATE_NUMBER))?.value;
+  const value = boardsByState.get(Number(STATE_NUMBER))?.value ?? comparison?.row?.left_boards ?? comparison?.row?.right_boards;
   if (!value) return;
   const { main, stages } = orderedBoardKeys(boardsFrom(value, () => ''), boardFilter().order);
   const part = LABYRINTH_STAGES.includes(key) ? stages : main;
@@ -1680,6 +1736,11 @@ function pageControls(openPage: string, subPage: string): string {
     return leaderboardsControls(boardFilter().count, view.filtersOpen, FUNNEL_ICON,
       opponentState ? versusMarkup(Number(STATE_NUMBER), opponentState) : '');
   }
+  if (openPage === 'admin' && subPage === 'compare') {
+    return leaderboardsControls(boardFilter().count, view.filtersOpen, FUNNEL_ICON,
+      compareBoxesMarkup(comparison?.row?.left_state ? Number(comparison.row.left_state) : null,
+        comparison?.row?.right_state ? Number(comparison.row.right_state) : null));
+  }
   return '';
 }
 
@@ -1954,6 +2015,10 @@ function rememberChoices(): void {
     },
     svsLeaderboards: {
       order: view.boardFilters.svs.order, hidden: Array.from(view.boardFilters.svs.hidden), count: view.boardFilters.svs.count
+    },
+    compareLeaderboards: {
+      order: view.boardFilters.compare.order, hidden: Array.from(view.boardFilters.compare.hidden),
+      count: view.boardFilters.compare.count
     }
   };
   writePreferences(choices);
@@ -1986,6 +2051,7 @@ function applyKeptChoices(): void {
   if (kept.leaderboards) view.boardFilters.state = filterFrom(kept.leaderboards);
   const svsKept = kept.svsLeaderboards ?? kept.leaderboards;
   if (svsKept) view.boardFilters.svs = filterFrom(svsKept);
+  if (kept.compareLeaderboards) view.boardFilters.compare = filterFrom(kept.compareLeaderboards);
   if (typeof kept.activeGameAccountId === 'number') openGameAccount = kept.activeGameAccountId;
   if (kept.opponentNotes) {
     workChoices.set('opponents-others', kept.opponentNotes.others);
@@ -2165,7 +2231,8 @@ function drawPage(app: HTMLElement): void {
     playerPicture: onAccount ? barAccountOf(onAccount).avatar : null,
     accountMenu: person ? accountMenu(isAdmin(person), submissionsDot()) : null,
     menuDot: submissionsDot(),
-    eventTypeId: currentEventTypeId()
+    eventTypeId: currentEventTypeId(),
+    adminTab: comparesStates(person)
   });
   // The open section's colour goes on the page's root, so the band, the page and any
   // pop-up over it all take it.
@@ -2201,8 +2268,9 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'fortress' && subPage === 'phase' ? fortressBoardMarkup() :
       view.openPage === 'fortress' && subPage === 'season' ? fortressSeasonMarkup() :
       view.openPage === 'fortress' && subPage === 'rewards' ? fortressRewardsMarkup() :
-      view.openPage === 'state' && subPage === 'leaderboards' ? leaderboardsMarkup(false) :
-      view.openPage === 'event' && subPage === 'side-by-side' && currentEventTypeId() === 'svs' ? leaderboardsMarkup(true) :
+      view.openPage === 'state' && subPage === 'leaderboards' ? leaderboardsMarkup('state') :
+      view.openPage === 'event' && subPage === 'side-by-side' && currentEventTypeId() === 'svs' ? leaderboardsMarkup('svs') :
+      view.openPage === 'admin' && subPage === 'compare' && comparesStates(person) ? leaderboardsMarkup('compare') :
       view.openPage === 'state'
         ? '<div class="work-page">' + statePage({ stateNumber: STATE_NUMBER, alliances: alliancesStillHere(alliances), schedules }) +
           svsHistorySection(workContext()) + sunfireHistorySection(workContext()) + '</div>' :
@@ -2212,10 +2280,19 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'transfers' && subPage === 'invites' ? invitesPage(invitesContext()) :
       view.openPage === 'transfers' && subPage === 'records' ? recordsPage(invitesContext()) :
       workingPageMarkup(view.openPage, subPage);
+    // A state being typed on Admin > Compare keeps its box, text and caret through a drawing.
+    const typing = document.activeElement instanceof HTMLInputElement && document.activeElement.matches('[data-compare-state]')
+      ? { index: document.activeElement.dataset.compareState, value: document.activeElement.value,
+          caret: document.activeElement.selectionStart ?? document.activeElement.value.length } : null;
     app.innerHTML = bar +
       `<main class="page" data-section="${view.openPage}">` +
-      `${sectionNav(view.openPage, subPage, pageControls(view.openPage, subPage), currentEventTypeId())}` +
+      `${sectionNav(view.openPage, subPage, pageControls(view.openPage, subPage), currentEventTypeId(), isAdmin(person))}` +
       `${built || pagePlan(view.openPage, subPage)}</main>`;
+    if (typing) {
+      const box = Array.from(app.querySelectorAll<HTMLInputElement>(`[data-compare-state="${typing.index}"]`))
+        .find(one => one.offsetParent !== null);
+      if (box) { box.value = typing.value; box.focus(); box.setSelectionRange(typing.caret, typing.caret); }
+    }
     layoutPredictions(app);
     if (view.openPage === 'transfers') afterInvitesDrawn(app);
     if (isOnLeaderboards()) placeFiltersPanel(app);
@@ -2675,6 +2752,13 @@ function handleClicks(event: MouseEvent): void {
   }
   // In the leaderboards' list a name shows or hides its board, on the phone and the computer alike; the tap that ends
   // a drag does not count.
+  // Admin > Compare's Refresh: the same pair read again, for everyone.
+  if (target.closest('[data-compare-refresh]')) {
+    const pair = [comparison?.row?.left_state, comparison?.row?.right_state].map(one => one ? Number(one) : null);
+    askForComparison(pair[0], pair[1]);
+    draw();
+    return;
+  }
   const boardName = target.closest<HTMLElement>('[data-lb-board]');
   if (boardName) {
     if (boardDragActive()) return;
@@ -4776,6 +4860,22 @@ async function start(): Promise<void> {
     });
     document.addEventListener('input', event => {
       if (isOnInvitesOrRecords() && event.target instanceof HTMLElement) handleInvitesInput(event.target, invitesContext());
+    });
+    // Admin > Compare: a state typed in counts once its box is left or Enter is pressed; it changes the pair for everyone.
+    document.addEventListener('change', event => {
+      const box = event.target instanceof HTMLInputElement && event.target.matches('[data-compare-state]') ? event.target : null;
+      if (!box) return;
+      const typed = Number(box.value.replace(/\D/g, ''));
+      const pair = [comparison?.row?.left_state, comparison?.row?.right_state].map(one => one ? Number(one) : null);
+      const next = typed >= 1 && typed <= 9999 ? typed : null;
+      const index = Number(box.dataset.compareState);
+      if (pair[index] === next) return;
+      pair[index] = next;
+      askForComparison(pair[0], pair[1]);
+      draw();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && event.target instanceof HTMLInputElement && event.target.matches('[data-compare-state]')) event.target.blur();
     });
     // Dragging boards in the leaderboards' list.
     document.addEventListener('pointerdown', event => { if (isOnLeaderboards() && view.filtersOpen) startBoardDrag(event); });

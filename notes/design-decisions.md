@@ -2241,3 +2241,8 @@ alliance-time forms it opened go to the admin menu (to be designed).
   through it. Shown 48 px and 24 px renders with the panel solid and only its rows fading; Roxanne: "24". Every filter
   panel (the calendar's, State > Leaderboards', Side by side's) scrolls inside its solid glass now, fading 24 px at the
   bottom.
+  Tif: asked whether she becomes a full admin or sees only this page, Roxanne: "Just this" (29 Nov night).
+  The pair (Roxanne, 29 Nov night): "I only want to fetch the info for the 2 states, i don't want to keep it, once someone
+  requests 2 states they show for everyone until other states are requested, we are not gonna store all these states or
+  get updates on them, we manually refresh them", then "I mean, we're gonna store it, but overwrite it when we type other
+  states".

@@ -22,6 +22,23 @@ main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 4px
 .lb-versus-line { font-size: 20px; margin-right: auto; }
 .lb-versus-line > span { font-size: 12px; }
 .lb-versus-page { display: none; }
+/* Admin > Compare: each state in a small box that fits its number, in its blue or red, a slightly smaller font so the
+   line keeps its height (the site's editing boxes, Roxanne, 25 Nov). */
+.lb-state-box { width: 4.6ch; box-sizing: content-box; padding: 2px 5px; margin: 0; border: 1px solid var(--glass-border);
+  border-radius: 6px; background: rgba(255, 255, 255, .06); font: inherit; font-size: .9em; font-weight: 900;
+  letter-spacing: .02em; text-align: center; font-variant-numeric: tabular-nums; }
+.lb-state-box.us { color: #8EC5FF; }
+.lb-state-box.them { color: #F2A0A0; }
+.lb-state-box::placeholder { color: var(--text-faint); font-weight: 700; font-size: .7em; letter-spacing: .04em; }
+.lb-state-box:focus { outline: none; border-color: color-mix(in srgb, var(--section) 70%, transparent); }
+.lb-versus:has(.lb-state-box) { align-items: center; }
+/* When Compare's boards were read, and Refresh, as on the player's profile (player-profile.css .fresh). */
+.lb-fresh { display: flex; justify-content: flex-end; align-items: center; margin: 0 0 10px; font-size: 13px; font-weight: 600;
+  color: var(--text-faint); line-height: 1; }
+.lb-fresh .refresh { margin-left: 12px; padding: 0; border: none; background: none; font: inherit; font-weight: 800; color: var(--text-faint); }
+.lb-fresh .refresh svg { width: 13px; height: 13px; margin-right: 5px; vertical-align: -1px; }
+.lb-fresh .refresh.on { color: var(--accent); cursor: pointer; }
+.lb-fresh .refresh.waiting svg { animation: player-reading 1.4s linear infinite; }
 
 /* The phone: the filter line stays put and only the boards scroll under it, in their own box with the site's fade
    (Roxanne, 29 Nov: "The filter line will not scroll down, only the list under will on the phone"). The line's ends
@@ -30,7 +47,10 @@ main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 4px
   .app:has(> main.page > .lb-page) { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
   .app > main.page:has(> .lb-page) { flex: 1 1 auto; min-height: 0; overflow: hidden; padding-bottom: 0; }
   main.page:has(> .lb-page) > .section-nav { padding: 0 16px 10px; }
-  .lb-controls { align-self: stretch; justify-content: flex-end; }
+  .lb-controls { align-self: stretch; margin-left: 0; justify-content: flex-end; }
+  /* Compare's boxes on the phone's filter line: small enough that the line keeps its filter in view. */
+  .lb-versus-line:has(.lb-state-box) { gap: 6px; }
+  .lb-versus-line .lb-state-box { width: 4ch; padding: 2px 3px; font-size: 16px; }
   .lb-page { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-top: 2px; }
 }
 .lb-boards { display: flex; flex-direction: column; gap: 20px; }
@@ -114,6 +134,8 @@ main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 4px
   .lb-versus-line { display: none; }
   .lb-versus-page { display: flex; justify-content: center; padding: 2px 0 14px; font-size: 24px; }
   .lb-versus-page > span { font-size: 14px; }
+  .lb-versus-page:has(+ .lb-fresh) { padding-bottom: 8px; }
+  .lb-fresh { justify-content: center; margin-bottom: 14px; }
   .lb-boards { display: grid; grid-template-columns: repeat(var(--lb-cols), var(--lb-card)); justify-content: center; gap: 24px;
     align-items: start; }
   .lb-board.glass { padding: 14px 16px 6px; }

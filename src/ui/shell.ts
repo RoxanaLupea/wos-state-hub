@@ -13,6 +13,8 @@ export interface SubPage {
   label: string;
   // A page that belongs to one event only: shown in the event section while it is about that event.
   onlyFor?: string;
+  // A page only admins see (the Admin section's own pages, apart from Compare).
+  adminOnly?: boolean;
 }
 export interface Page {
   id: string;
@@ -72,18 +74,22 @@ export const PAGES: Page[] = [
   }
 ];
 
-// Behind the gear, for admins only.
+// Behind the gear for admins, and the Admin tab at the end of the top bar for admins and for those let compare states
+// (Roxanne, 29 Nov: "I want a page that does a comparison between 2 states that I input, this will be a feature that only
+// admins can use or see, add it in an Admin tab at the end and let Tif see it", Tif "Just this").
 export const ADMIN_PAGE: Page = {
   id: 'admin', label: 'Admin', pages: [
-    { id: 'settings', label: 'Settings' },
-    { id: 'roles', label: 'Roles' },
-    { id: 'requests', label: 'Alliance requests' }
+    { id: 'compare', label: 'Compare' },
+    { id: 'settings', label: 'Settings', adminOnly: true },
+    { id: 'roles', label: 'Roles', adminOnly: true },
+    { id: 'requests', label: 'Alliance requests', adminOnly: true }
   ]
 };
 
-// The pages a section shows now: a page that belongs to one event only shows while the section is about it.
-export function shownSubPages(page: Page, eventTypeId: string | null): SubPage[] {
-  return page.pages.filter(sub => !sub.onlyFor || sub.onlyFor === eventTypeId);
+// The pages a section shows now: a page that belongs to one event only shows while the section is about it, an admin's
+// page only to admins.
+export function shownSubPages(page: Page, eventTypeId: string | null, isAdmin = true): SubPage[] {
+  return page.pages.filter(sub => (!sub.onlyFor || sub.onlyFor === eventTypeId) && (!sub.adminOnly || isAdmin));
 }
 
 export function pageById(id: string): Page | undefined {
@@ -116,6 +122,8 @@ export interface TopBarOptions {
   menuDot?: boolean;
   // The event the event section is about, so the open section can show its logo and name.
   eventTypeId: string | null;
+  // The Admin tab at the end, for admins and those let compare states.
+  adminTab?: boolean;
 }
 
 // The Calendar's own logo; the other sections borrow their event's.
@@ -145,7 +153,7 @@ function openTab(page: Page, options: TopBarOptions): string {
 }
 
 export function topBar(options: TopBarOptions): string {
-  const tabs = PAGES.map(page => {
+  const tabs = (options.adminTab ? PAGES.concat(ADMIN_PAGE) : PAGES).map(page => {
     const isOpen = page.id === options.openPage;
     const label = page.id === 'event' ? options.eventLabel : page.label;
     return `<button type="button" class="nav-tab" data-page="${page.id}"` +
@@ -178,10 +186,11 @@ export function topBar(options: TopBarOptions): string {
 // The row under the top bar: the pages inside the open section, and the page's own
 // controls. A section with only one page has no row. The section's name and logo are in
 // the band above, so the row does not repeat them.
-export function sectionNav(pageId: string, openSubPage: string, controls = '', eventTypeId: string | null = null): string {
+export function sectionNav(pageId: string, openSubPage: string, controls = '', eventTypeId: string | null = null,
+  isAdmin = true): string {
   const page = pageById(pageId);
   if (!page || page.pages.length === 0) return '';
-  const pages = shownSubPages(page, eventTypeId);
+  const pages = shownSubPages(page, eventTypeId, isAdmin);
   if (pages.length === 0) return '';
   // With no page named, the first one is the open one.
   const openId = openSubPage || pages[0].id;

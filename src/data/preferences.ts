@@ -30,6 +30,8 @@ export interface Preferences {
   leaderboards?: { order: string[]; hidden: string[]; count: number };
   // SvS > Side by side has its own (Roxanne, 29 Nov: "it should be a filter for the svs and a separate one for state").
   svsLeaderboards?: { order: string[]; hidden: string[]; count: number };
+  // Admin > Compare: its own filter.
+  compareLeaderboards?: { order: string[]; hidden: string[]; count: number };
 }
 
 // Storage can be missing or refuse (private browsing, a full disk), so every read and
@@ -93,6 +95,8 @@ export function preferencesFrom(value: unknown): Partial<Preferences> {
     if (stateBoards) read.leaderboards = stateBoards;
     const svsBoards = boardsOf(stored.svsLeaderboards);
     if (svsBoards) read.svsLeaderboards = svsBoards;
+    const compareBoards = boardsOf(stored.compareLeaderboards);
+    if (compareBoards) read.compareLeaderboards = compareBoards;
     return read;
   } catch {
     return {};

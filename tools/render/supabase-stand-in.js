@@ -133,6 +133,15 @@ async function rpc(name, args) {
     for (const row of tables.result_submissions ?? []) if (row.status !== 'open') row.seen_by_submitter = true;
     return { data: null, error: null };
   }
+  // Admin > Compare: the one pair, "read" from the copy's states at once; a state the copy lacks counts as missing.
+  if (name === 'compare_states') {
+    const boardsOf = state => (tables.game_states ?? []).find(one => one.state_number === state)?.data?.boards ?? null;
+    const missing = [args.first_state, args.second_state].filter(state => state && !boardsOf(state));
+    tables.state_comparison = [{ id: 1, left_state: args.first_state, right_state: args.second_state,
+      left_boards: args.first_state ? boardsOf(args.first_state) : null, right_boards: args.second_state ? boardsOf(args.second_state) : null,
+      missing, read_at: new Date().toISOString(), refresh_asked_at: null }];
+    return { data: null, error: null };
+  }
   if (name === 'ask_game_refresh') {
     const row = players.find(one => one.player_id === args.player_number);
     if (row) row.refresh_asked_at = new Date().toISOString();

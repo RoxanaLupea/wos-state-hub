@@ -301,7 +301,7 @@ function planForm(plan: Row | null, canCancel: boolean): string {
 
 const ROLE_NAMES: Record<string, string> = {
   owner: 'Owner', admin: 'Admin', alliance_manager: 'Alliance manager',
-  state_manager: 'State manager', battle_manager: 'Battle manager', member: 'Member'
+  state_manager: 'State manager', battle_manager: 'Battle manager', state_comparer: 'Compares states', member: 'Member'
 };
 
 function powerText(value: unknown): string {

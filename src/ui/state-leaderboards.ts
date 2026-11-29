@@ -10,7 +10,7 @@
 // side, under one title, "1458 vs 1453" in blue and red. The accepted mockup: tools/render/mockups/state-leaderboards.py.
 import './state-leaderboards.css';
 import { escapeForPage } from './escape.ts';
-import { pictureOf } from './player-profile.ts';
+import { REFRESH_ICON, pictureOf, readAgo } from './player-profile.ts';
 import { GRIP_ICON } from './invite-row.ts';
 
 export interface BoardRow {
@@ -43,6 +43,10 @@ export interface LeaderboardsOptions {
   hidden: Set<string>;
   count: number;
   sheetOpen: boolean;
+  // Admin > Compare: the pair typed in last (by anyone), when it was read and whether a read is on its way; a state the
+  // game does not have shows as missing.
+  compare?: { left: number | null; right: number | null; readAt: string | null; asked: boolean; loaded: boolean };
+  missing?: number[];
 }
 
 export const LEADERBOARD_COUNTS = [10, 20, 50, 75, 100];
@@ -103,6 +107,25 @@ export function leaderboardsControls(count: number, sheetOpen: boolean, funnelIc
     ` aria-expanded="${sheetOpen}" aria-label="Filters">${funnelIcon}<span class="phone-hidden">Filters</span></button></span>`;
 }
 
+// Admin > Compare: the title's two states typed in, each in a small box that fits the space the number takes, in the same
+// blue and red (Roxanne, 29 Nov: "a comparison between 2 states that I input").
+export function compareBoxesMarkup(left: number | null, right: number | null): string {
+  const box = (index: number, value: number | null, side: string, label: string) =>
+    `<input class="lb-state-box ${side}" type="text" inputmode="numeric" maxlength="4" autocomplete="off" spellcheck="false"` +
+    ` data-compare-state="${index}" value="${value ?? ''}" placeholder="State" aria-label="${label}">`;
+  return box(0, left, 'us', 'First state') + '<span>vs</span>' + box(1, right, 'them', 'Second state');
+}
+
+// Compare's boards are read only when asked (Roxanne, 29 Nov: "we manually refresh them"): when they were read, and
+// Refresh, as on the player's profile.
+function compareFreshLine(compare: NonNullable<LeaderboardsOptions['compare']>): string {
+  if (compare.left === null && compare.right === null) return '';
+  const button = compare.asked ? `<button type="button" class="refresh waiting" disabled>${REFRESH_ICON}Updating</button>`
+    : `<button type="button" class="refresh on" data-compare-refresh>${REFRESH_ICON}Refresh</button>`;
+  const when = compare.readAt && !compare.asked ? `Updated ${escapeForPage(readAgo(compare.readAt, Date.now()))}` : '';
+  return `<p class="lb-fresh">${when}${button}</p>`;
+}
+
 // "1458 vs 1453": our state in blue, theirs in red.
 export function versusMarkup(ourState: number, opponentState: number): string {
   return `<b class="us">${ourState}</b><span>vs</span><b class="them">${opponentState}</b>`;
@@ -153,9 +176,17 @@ function prioritySheet(boards: Board[], options: LeaderboardsOptions): string {
 }
 
 export function leaderboardsPage(options: LeaderboardsOptions): string {
-  const sheet = options.sheetOpen && options.ours ? prioritySheet(options.ours, options) : '';
-  if (options.sideBySide && !options.opponentState) return '<div class="work-page lb-page"><p class="work-empty">No opponent yet.</p></div>' + sheet;
-  if (!options.ours || (options.sideBySide && !options.theirs)) return '<div class="work-page lb-page"><p class="work-empty">Loading…</p></div>' + sheet;
+  const sheet = options.sheetOpen && options.ours && options.ours.length ? prioritySheet(options.ours, options) : '';
+  // Admin > Compare has its two boxes in the title on a computer (the phone has them on the filter line).
+  const compare = options.compare;
+  const compareTitle = compare
+    ? `<h2 class="lb-versus lb-versus-page">${compareBoxesMarkup(compare.left, compare.right)}</h2>${compareFreshLine(compare)}` : '';
+  const empty = (text: string) => `<div class="work-page lb-page">${compareTitle}${text ? `<p class="work-empty">${text}</p>` : ''}</div>` + sheet;
+  if (compare && !compare.loaded) return empty('Loading…');
+  if (compare && compare.left === null && compare.right === null) return empty('');
+  if (options.missing && options.missing.length) return empty(`No leaderboards for state ${options.missing.join(' or ')}.`);
+  if (!compare && options.sideBySide && !options.opponentState) return empty('No opponent yet.');
+  if (!options.ours || !options.ours.length || (options.sideBySide && (!options.theirs || !options.theirs.length))) return empty('Loading…');
   const ours = options.ours;
   const isAlone = !options.sideBySide;
   const { main, stages } = orderedBoardKeys(ours, options.order);
@@ -164,7 +195,8 @@ export function leaderboardsPage(options: LeaderboardsOptions): string {
   const cards = main.concat(stages).filter(key => !options.hidden.has(key))
     .map(key => boardCard(byKey.get(key) as Board, theirsByKey.get(key), options, isAlone)).join('');
   // A computer has the title centred over the boards; a phone has it on the filter line (leaderboardsControls).
-  const title = isAlone ? '' : `<h2 class="lb-versus lb-versus-page">${versusMarkup(options.ourState, options.opponentState as number)}</h2>`;
+  const title = options.compare ? compareTitle
+    : isAlone ? '' : `<h2 class="lb-versus lb-versus-page">${versusMarkup(options.ourState, options.opponentState as number)}</h2>`;
   return `<div class="work-page lb-page${isAlone ? ' alone' : ''}">${title}<div class="lb-boards">${cards}</div></div>` + sheet;
 }
 
