@@ -36,6 +36,10 @@
     "imageFile": "items/mythic-general-hero-shard.png"
   },
   {
+    "id": "epic-general-hero-shard",
+    "imageFile": "items/epic-general-hero-shard.png"
+  },
+  {
     "id": "speedup-general-1h",
     "imageFile": "items/speedup-general.png"
   },
@@ -1126,5 +1130,9 @@
   {
     "id": "sunfire-token",
     "imageFile": "items/sunfire-token.png"
+  },
+  {
+    "id": "mercenary-contract",
+    "imageFile": "items/mercenary-contract.png"
   }
 ]

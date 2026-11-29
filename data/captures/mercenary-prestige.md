@@ -163,6 +163,17 @@ speedups 11, 13, 15, 17, 19, 21; EXP 160–200; resources chests 1,600–2,000.
 
 Fearless Insane (1746–1748) and Legend's Normal (1723) were taken again on other accounts: the same numbers as above.
 
+### Helping and rallies, seen in game (her 1252 account, 29 Nov 2026)
+Source: mercenary-prestige/2026-11-29-1252-request-help-*.png and -auto-join-limit*.png on the screenshots branch.
+- A scouted Phaethon Soldier stays on the map 60 minutes. Rally costs 25 Stamina, Attack 10 Stamina.
+- Request Help is paid with a Mercenary Contract, the horn icon on the button ("5/1": 5 held, 1 per request). The tip:
+  help requests need a Mercenary Contract, and the Personal Challenge becomes an Alliance Challenge so allies can help.
+- Joining rallies: the Auto-Join list shows Mercenary Prestige with "Team rewards claimed: 1/50", so rewards for joining
+  rallies stop after 50 (her words: there is a daily limit). Auto-Join can join a rally 1 minute after it is called.
+- Lv. 1 Phaethon Scout on her 1252 account: recommended power 650,220,721.
+Still not seen in game: the chest for answering a help request, its daily limit (guides: the first 7 each day) and
+what it holds.
+
 ### Helping (guides, looked up 29 Nov 2026; not her confirmation, not in the in-game Rules text)
 Her own words (29 Nov): chests for helping alliance members defeat theirs, with a daily limit; rewards for joining those
 rallies, also with a daily limit. In game there is a Help Rewards button under Alliance Member Challenge Details.
