@@ -110,7 +110,8 @@ Championship Badge. Prestige Rewards show only in the Ultimate tier.
 ## Calendar card (her screenshot, 29 Nov 2026, 12:10 UTC)
 
 - Alliance Championship runs 2026-11-23 00:00 to 2026-11-29 24:00 (Mon to Sun, 7 days); the
-  next one starts Mon 30 Nov. The site has it as Mon to Fri (5 days).
+  next one starts Mon 30 Nov. The site keeps Mon to Fri 12:00: nothing is left to do after the
+  last battle (Roxanne, 29 Nov).
 - "Win glory with your allies!" Rewards shown: four items, each 14 day(s), the same as the
   site's Prestige Rewards (Knight of the Watch, Knight of Conquest, Knight's Glory avatar frame
   and nameplate).

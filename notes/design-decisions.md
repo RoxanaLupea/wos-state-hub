@@ -2274,7 +2274,8 @@ alliance-time forms it opened go to the admin menu (to be designed).
 - "Prices will be the bubble amounts" (pack prices are the orange bubble amount, not her RON price).
 - Rewards written as text turned into pictures (Hero's Mission, Vision of Dawn, Wander Theater,
   Wild Brawl, SvS Castle Battle ranking): accepted, "Yes".
-- Event dates follow the game (Roxanne, 29 Nov, when asked whether Alliance Championship should
-  run Monday to Sunday like the game's calendar card: "How many times are we going over this?").
-  When her game screenshots show an event's dates, the site takes them; it is not asked about.
-  Alliance Championship: Mon 00:00 to Sun 24:00 (her calendar card, 29 Nov).
+- An event's bar ends when there is nothing left to do in it, even when the game's calendar runs
+  longer (Roxanne, 29 Nov, when asked whether Alliance Championship should run Monday to Sunday
+  like the game's calendar card: "How many times are we going over this?", then "So i never told
+  you that there is nothing to do after the last battle?"). Alliance Championship stays Monday
+  00:00 to Friday 12:00, the end of the last battle; the game's card shows Mon 00:00 to Sun 24:00.
