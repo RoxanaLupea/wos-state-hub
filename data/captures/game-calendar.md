@@ -99,3 +99,27 @@ Hero Rally, Journey Treasures, Sign-in & Earn):
   00:00 UTC). A pack with a reward per day (Day 1 to 18 and more seen; Day 1: 120 fire crystals, 5 puzzle pieces), bought
   rewards straight after purchase (10K gems, 80 of a purple chest, 60 × 100 VIP points, 1 crate). "Lv. 30 Furnace required for
   purchase."
+
+## Pack timers from her DriveSyncFiles screenshots, 20–29 Nov (read 30 Nov)
+Source: her screenshots in Google Drive, folder DriveSyncFiles; the UTC time each was taken is Drive's modified time; the
+end is that time plus the timer shown. No state shows on these screens. The gem balance differs between them (18,787 on
+23 Nov, 242,837 on 24 Nov, 29,060 on 25 Nov, 38,100 on 26 Nov, 40,140 and 26,488 on 29 Nov), so they come from more than one
+of her accounts; the same pack ends at the same moment on every account seen.
+- Mix & Match: 2d 21:42 left on 23 Nov 02:17 UTC, so it ends 26 Nov 00:00 (23–25 Nov).
+- Custom Pet Chest: 6d 21:40 left on 23 Nov 02:19 UTC, so it ends 30 Nov 00:00 (23–29 Nov).
+- Exclusive Gear Enhancement Special: 6d 21:39 left on 23 Nov 02:20 UTC, so it ends 30 Nov 00:00; it was already on on
+  23 Nov.
+- Artisan's Trove, Charms version (Charm Designs and Charm Secrets; Exquisite and Sublime grades): 1d 03:30 left on 25 Nov
+  20:29 UTC and 03:38 on 26 Nov 20:21 UTC, so it ends 27 Nov 00:00.
+- Artisan's Trove, Chief Gear version (Design Plans and Chief Gear Materials Chests; Classic grade): 19:56 left on 29 Nov
+  04:03 UTC, so it ends 30 Nov 00:00. Its start is not seen.
+- Custom Armament Chest: 1d 03:38 left on 26 Nov 20:21 UTC, so it ends 28 Nov 00:00.
+- Conqueror Pack: 2d 03:39 left on 26 Nov 20:20 UTC, so it ends 29 Nov 00:00.
+- Dawn Market, Combat Medic Pack: 19:56 left on 29 Nov 04:03 UTC, so they end 30 Nov 00:00.
+- Custom Artistry Chest: 1d 19:56 left on 29 Nov 04:03 UTC, so it ends 1 Dec 00:00.
+- Fire Crystal Shard Pack, Fire Crystal Pack, Charm Design Pack (Get Gems): 5d 01:46 left on 24 Nov 22:13 UTC, so they end
+  30 Nov 00:00.
+- Fertile Blessing Pack 2 and Hope's Villa Decoration Pack (Harvests and Feasts): end 1 Dec 00:00.
+- Value Hero Pack (with Hero Ascension Training): ends 21 Dec 00:00.
+- A Hero's Witness (Mark of Valor packs): ends 2 Dec 00:00.
+- Crystal Reactivation (Deals): 1d 23:57 left on 20 Nov 00:02 UTC, so it ends 22 Nov 00:00 (20–21 Nov).
