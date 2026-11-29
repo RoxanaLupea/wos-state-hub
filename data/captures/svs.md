@@ -139,3 +139,143 @@ Sunfire Castle, Occupation Ranking (Defend Phase ends in 13d 15:45:49):
 2. (Invader) [Hel]HelNeverDies, leader FoxXxY (with symbols around it, as read), 00:53:39
 3. (Invader) [UNX]XXXUnited, leader Clyde, 00:44:49
 4. [T60]Team1060, leader Mr Boom 7, 00:32:03
+
+## Sent 29 Nov 2026 (her screenshots, about 12:13 UTC; screenshots branch svs/2026-11-29-*)
+
+Item names marked "my reading" are matched by picture, not named in the screenshots.
+
+### State of Power Shop
+Paid in the gold sun coin (name not shown). Refreshes in 11:47:01, so at 00:00 UTC.
+Exclusive Items, "Only the [State of Power] winner can purchase the exclusive items":
+- 7-day avatar frame (purple): Limit 1, 30.
+- Fire Crystal: Limit 50, 2.
+- Orange puzzle piece: Limit 3, 25.
+Everyone:
+- 7-day march skin (train, purple): Limit 1, 150.
+- 7-day nameplate (purple): Limit 1, 30.
+- Orange star emblem (not named): Limit 3, 40.
+- Fire crystal shards in a cart (my reading): Limit 100, 1.
+- Fire Crystal: Limit 50, 2.
+- Design Plans (my reading): Limit 5, 6.
+- Scroll with a hexagon, Charm Design (my reading): Limit 5, 6.
+- Book with a hexagon, Charm Guide (my reading): Limit 5, 6.
+- Book with crossed swords, Mythic Exploration Manual (my reading): Limit 50, 6.
+- Book with a flag, Mythic Expedition Skill Manual (my reading): Limit 50, 6.
+- 1h General Speedup: Limit 3, 5.
+- 5 min Training Speedup: Limit 100, 2.
+
+### Rules (Overview, Rules tab)
+- State of Power is fought between two States: first they compete in points, then battle for
+  the occupation of Sunfire Castle. Points are won for the State by completing the Preparation
+  Phase missions in time. Whoever occupies Sunfire Castle longer in the Battle Phase wins the
+  Cross-State Castle Battle. Reach Furnace Lv. 16 to join.
+- Matchmaking Phase: detailed rules, opponent info, start time and reward details can be checked.
+- Preparation Phase: completing tasks adds the full points to My Points and Alliance Points.
+  State Points depend on Furnace level (requirements may change with State progression):
+  Lv. ≥ Fire Crystal 4: 100%; Fire Crystal 2 to Fire Crystal 3: 50%; Lv. 16 to Fire Crystal 1: 0.
+  The State with the higher total points at the end of the Preparation Phase gains the State
+  Bonus; the Cross-State Castle Battle is held in the State with lower points.
+- Battle Phase:
+  1. The State with higher Preparation points attacks the opponent's Sunfire Castle; the
+     attacker's own Sunfire Castle is protected and cannot be attacked.
+  2. Chiefs of both sides may enter the opposing State. Points for enemy troops eliminated or
+     own troops injured count only when the Furnace Level difference is not greater than 3
+     (rallies: the Rally Captain's Furnace Level; reinforcements: the assisted chief's).
+  3. If the attacker wins, the leader of the alliance occupying Sunfire Castle may appoint
+     themselves or an ally as Supreme President of both States; the loser's presidency for that
+     round is vacant.
+  4. Fighting for Sunfire Castle and the turrets gives more points.
+- Field Triage Phase:
+  1. Troops lost in the Battle Phase can be revived: base revival rate 30%, up to 90%.
+  2. Revival Potion, bought with gems: +1% each, up to 10%.
+  3. Each chief gets 20 Rebirth Tomes: +1% each for alliance members who asked for Revival
+     Assistance; each chief can be assisted up to 50 times.
+  4. Troops revived are based on the losses in the Battle Phase battle report (not troops in
+     the Enlistment Office).
+- Other Rules:
+  1. When the Cross-State Castle Battle begins, position perks of both sides are cleared.
+  2. The first State to hold Sunfire Castle 2.5 hours continuously wins; otherwise the State
+     whose alliance held it longest when the battle ends wins.
+  3. If the attacker wins, the alliance with the longest occupation in the winning State
+     appoints the Supreme President of both States, who handles appointments and reward
+     issuance for both.
+  4. If the defender wins, the alliance with the longest occupation from each State appoints
+     its own State's President.
+  5. Cross-State Teleport can go to any alliance's territory in the opposing State.
+  6. Neither side can attack the other's Alliance Buildings.
+  7. Turrets do not attack Sunfire Castle when both are held by alliances of the same State.
+  8. Alliance rewards are not given to members who leave before the tally phase.
+
+### Rewards: Preparation Phase (the all-days tab)
+"Hero of the Season": rank top 150 on the Total Personal Ranking to get the season's Hero Shard.
+
+| | Rewards |
+|---|---|
+| Winner | sun coin 30; Gems 1,500; purple castle-on-platform item ×2 (not named); purple troops-with-arrows item ×2 (not named); blue "?" resource chest ×150 |
+| Runner-up | sun coin 10; Gems 500 (purple tile); castle item ×1; troops item ×1; "?" chest ×50 |
+| Matchmaking Bye | scroll-cannon item ×5 (not named); Gems 2,000; orange puzzle piece ×10; sun coin 100; 1h General Speedup ×10 |
+
+Individual Total Ranking (Lv. 1 building = orange "Lv. 1" decoration, not named; blue chest =
+blue custom chest with a lock badge, not named):
+
+| Rank | Lv. 1 building | Blue chest | Gems | 1h Research | 1h Training |
+|---|---|---|---|---|---|
+| 1 | 5 | 400 | 100K | 40 | 40 |
+| 2 | 4 | 300 | 80K | 32 | 32 |
+| 3 | 3 | 200 | 65K | 28 | 28 |
+| 4–5 | 2 | 150 | 48K | 24 | 24 |
+| 6–10 | 1 | 80 | 30K | 18 | 18 |
+| 11–20 | – | 40 | 15K | 13 | 13 |
+| 21–50 | – | 20 | 6,000 | 9 | 9 |
+| 51–100 | – | 10 | 3,000 | 6 | 6 |
+| 101–150 | – | 5 | 1,500 | 3 | 3 |
+| 151+ | – | – | 500 (purple) | 1 | 1 |
+
+Alliance Total Ranking (blue "?" resource chest):
+
+| Rank | Gems | 1h Research | 1h Training | Chest |
+|---|---|---|---|---|
+| 1 | 3,500 | 4 | 4 | 200 |
+| 2 | 2,500 | 3 | 3 | 150 |
+| 3 | 2,000 | 3 | 3 | 120 |
+| 4–5 | 1,500 | 2 | 2 | 100 |
+| 6–10 | 1,000 | 1 | 1 | 60 |
+| 11–20 | 800 (purple) | 5 min Research 6 | 5 min Training 6 | 30 |
+| 21–50 | 500 (purple) | 5 min Research 3 | 5 min Training 3 | 15 |
+Ranks after 21–50 were not in the screenshots.
+
+### Rewards: Battle Phase
+"Rank top 50 on the Total Personal Ranking to obtain a fancy and luxurious City Skin."
+
+| | Rewards |
+|---|---|
+| Winner | sun coin 50; Gems 1,500; castle item ×2; blue troops item ×2 (not named); "?" chest ×225 |
+| Runner-up | sun coin 15; Gems 500 (purple); castle item ×1; blue troops item ×1; "?" chest ×75 |
+
+Personal Ranking (7-day city skin, purple):
+
+| Rank | Rewards |
+|---|---|
+| 1 | Lv. 1 building 1; blue chest 100; Gems 25K; Fire Crystal 250; city skin 7d |
+| 2 | Lv. 1 building 1; blue chest 60; Gems 20K; Fire Crystal 150; city skin 7d |
+| 3 | Lv. 1 building 1; blue chest 45; Gems 16K; Fire Crystal 120; city skin 7d |
+| 4–5 | Lv. 1 building 1; blue chest 36; Gems 12K; Fire Crystal 100; city skin 7d |
+| 6–10 | Lv. 1 building 1; blue chest 18; Gems 7,200; Fire Crystal 60; city skin 7d |
+| 11–20 | blue chest 9; Gems 2,500; Fire Crystal 30; city skin 7d |
+| 21–50 | blue chest 4; Gems 1,500; Fire Crystal 15; city skin 7d |
+| 51–100 | blue chest 2; Gems 800 (purple); 10K Meat 20; 10K Wood 20 |
+| 101–150 | blue chest 1; Gems 400 (purple); 10K Meat 20; 10K Wood 20 |
+| 151+ | Gems 100 (purple); 10K Meat 10; 10K Wood 10; 10K Coal 10 |
+
+Alliance Ranking:
+
+| Rank | Rewards |
+|---|---|
+| 1 | sun coin 150; Gems 2,000; Gold Key 5; 5 min Training 36 |
+| 2 | sun coin 120; Gems 1,500; Gold Key 4; 5 min Training 30 |
+| 3 | sun coin 110; Gems 1,200; Gold Key 4; 5 min Training 27 |
+| 4–5 | sun coin 100; Gems 1,000; Gold Key 3; 5 min Training 24 |
+| 6–10 | sun coin 80; Gems 800 (purple); Gold Key 2; 5 min Training 18 |
+| 11–20 | sun coin 60; Gems 600 (purple); Gold Key 1; 5 min Training 12 |
+| 21–50 | Gems 300 (purple); Silver Key 1; 10K Meat 10; 10K Wood 10 |
+Ranks after 21–50 were not in the screenshots.
