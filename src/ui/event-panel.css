@@ -757,9 +757,8 @@
   white-space: normal; overflow-wrap: normal; font-size: var(--reward-label-size);
   /* Every label centred in its column, whatever the list (Roxanne, 27 Nov: "we're not consistent"). */
   text-align: center;
-  /* Moved 10 px into the panel's margin and kept 10 px from the rewards (Roxanne, 27 Nov: "it's a
-     little too close to rewards for my liking"), so the tiles keep their size. */
-  margin-left: calc(-10px - var(--reward-shift) / 2); padding-right: 6px;
+  /* In a slot one reward wide, right before the rewards (sizeLabelSlots, main.ts). */
+  width: auto; margin: 0; padding: 0 2px; box-sizing: border-box;
 }
 /* Labels and medals as big as the rank column lets them be (Roxanne, 27 Nov: "fix the numbers too.
    See which one is the biggest and how big can it be ... Make them fit", "1, 2, 3 logos too"): the
@@ -767,7 +766,7 @@
    computer's 52 px column at 13 px. A medal is as big as a tile, never wider than the column. */
 .event-folds .ranking-badges { container-type: inline-size; }
 .event-folds .ranking-badges .reward-label .rank-badge {
-  width: min(var(--rank-column) - var(--reward-shift), (100cqw - var(--rank-column) - 24px) / 6);
+  width: 100%;
   height: auto; aspect-ratio: 1;
 }
 /* A list with no rank column (and a mission's rewards under its name) keeps the same tiles,
@@ -882,3 +881,25 @@
    mockup tools/render/mockups/alliance-times-timeline.py). Add and Follow sit side by side under the times. */
 .event-tree.times-tree .times-actions { flex-wrap: wrap; align-items: center; gap: 6px 22px; }
 .event-tree.times-tree .times-actions > button { margin: 0; padding-top: 2px; padding-bottom: 2px; line-height: 20px; white-space: nowrap; flex: none; }
+
+
+/* Reward rows span the line under the panel's tabs, the label a seventh column as wide as a reward (sizeLabelSlots,
+   main.ts). The rewards sit between two peeks, one each side, where a row that scrolls shows the next reward dimmed. */
+.event-folds .reward-row:not(.day-chests .reward-row):not(.rate-lines .reward-row):not(.with-notes:not(.group-ranking) .reward-row) {
+  width: var(--line-width); margin-left: var(--line-offset, 0px); margin-right: 0;
+  grid-template-columns: var(--reward-tile) minmax(0, 1fr); gap: 0;
+}
+.event-folds .reward-row:not(.day-chests .reward-row):not(.rate-lines .reward-row):not(.with-notes:not(.group-ranking) .reward-row) > .reward-items,
+.event-folds .reward-flat:not(.day-chests .reward-flat),
+.event-folds .mission-row > .reward-items:not(.day-chests .reward-items):not(.rate-lines .reward-items) {
+  grid-auto-columns: var(--reward-tile); margin-left: 0; margin-right: 0;
+  padding-left: var(--reward-shift); padding-right: var(--reward-shift); scroll-padding-left: var(--reward-shift);
+}
+.event-folds .reward-flat:not(.day-chests .reward-flat) {
+  width: calc(var(--line-width) - var(--reward-tile)); margin-left: calc(var(--line-offset, 0px) + var(--reward-tile));
+}
+.event-page-body { overflow-x: hidden; }
+.event-folds.fewer-rewards :is(.reward-row:not(.day-chests .reward-row):not(.rate-lines .reward-row):not(.with-notes:not(.group-ranking) .reward-row),
+  .reward-flat:not(.day-chests .reward-flat), .mission-row > .reward-items:not(.day-chests .reward-items):not(.rate-lines .reward-items)) {
+  transform: translateX(calc(var(--reward-tile) / 2));
+}

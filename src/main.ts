@@ -1961,8 +1961,10 @@ function draw(): void {
   watchSidewaysEdges(app);
   layOutTimelineDots(app);
   drawFoundryResults(app);
-  fitRewardLabels(app);
   showOpenTab(app);
+  sizeLabelSlots(app);
+  fitRewardLabels(app);
+  placeRewardLines(app);
   const svsEditor = document.getElementById(SVS_EDIT_FORM_ID);
   if (svsEditor instanceof HTMLFormElement) updateSvsEditor(svsEditor);
   for (const step of afterEachDraw) step();
@@ -2188,13 +2190,25 @@ function fitRewardLabels(app: HTMLElement): void {
     if (row.parentElement) lists.add(row.parentElement);
   }
   for (const list of Array.from(lists)) {
-    const labels = Array.from(list.querySelectorAll<HTMLElement>(':scope > .reward-row > .reward-label'));
-    labels.forEach(label => { label.style.fontSize = ''; });
-    let size = labels.length ? parseFloat(getComputedStyle(labels[0]).fontSize) : 0;
-    const tooWide = () => labels.some(label => label.scrollWidth > label.clientWidth + 0.5);
-    while (size > 9 && tooWide()) {
-      size -= 0.5;
-      labels.forEach(label => { label.style.fontSize = size + 'px'; });
+    const every = Array.from(list.querySelectorAll<HTMLElement>(':scope > .reward-row > .reward-label'));
+    every.forEach(label => { label.style.fontSize = ''; label.style.whiteSpace = ''; });
+    // A rank of one to three digits keeps its size; ranges, points and words are written smaller until they fit
+    // (Roxanne, 29 Nov: "When we have a rank, it's okay to have that font ... But when we have ranges and words, if we
+    // write them at that size, it's gonna be a problem").
+    // Each label on its own: a range stays on one line, written as much smaller as it needs, so "11-20" may be
+    // smaller than "6-10" beside it (Roxanne, 29 Nov: "Make it small enough for that to fit 1 row. So it's fine if the
+    // font for 1120, 2150 will be smaller than the one from 610").
+    const labels = every.filter(label => !/^\d{1,3}$/.test((label.textContent ?? '').trim()));
+    for (const label of labels) {
+      if (/\d\s*[-–]/.test(label.textContent ?? '')) label.style.whiteSpace = 'nowrap';
+      // Measured on the text itself: centred text that is too wide spills out on both sides, which scrollWidth misses.
+      const room = () => label.clientWidth - parseFloat(getComputedStyle(label).paddingLeft) - parseFloat(getComputedStyle(label).paddingRight);
+      const textWidth = () => { const range = document.createRange(); range.selectNodeContents(label); return range.getBoundingClientRect().width; };
+      let size = parseFloat(getComputedStyle(label).fontSize);
+      while (size > 8 && (label.scrollWidth > label.clientWidth + 0.5 || textWidth() > room() + 0.5)) {
+        size -= 0.5;
+        label.style.fontSize = size + 'px';
+      }
     }
   }
   // A row of tabs inside a page that is wider than the panel (Winter Siege's six tiers, King of
@@ -2207,6 +2221,43 @@ function fitRewardLabels(app: HTMLElement): void {
       size -= 0.5;
       tabs.forEach(tab => { tab.style.fontSize = size + 'px'; tab.style.letterSpacing = '0.02em'; });
     }
+  }
+}
+
+// Reward rows span the line under the panel's tabs: the label starts where the first tab starts and the rewards end
+// where that line ends. The label is a seventh column as wide as a reward, so the width is shared by the label, six
+// rewards, their gaps and room on each side for a row that scrolls (Roxanne, 29 Nov: "That will be considered a 7th
+// label, and then I need that label and the gifts to start where ... the timeline starts. The rewards have to end when
+// that line ends ... that space gets divided by 7 plus what you need left and right for the swapping when we have more
+// than 6 gifts"). A page where no row holds six moves its rows half a reward to the right ("maybe going a full tile to
+// the right when we have less than 6 is too much, so move them only half a tile").
+function sizeLabelSlots(root: ParentNode): void {
+  for (const page of Array.from(root.querySelectorAll<HTMLElement>('.event-folds'))) {
+    if (!page.offsetParent) continue;
+    const tabs = page.closest('.event-page')?.querySelector<HTMLElement>('.info-tabs:not(.rank-tabs)') ?? page;
+    const line = tabs.getBoundingClientRect();
+    const peek = parseFloat(getComputedStyle(page).getPropertyValue('--reward-shift')) || 16;
+    const tile = (line.width - 2 * peek - 20) / 7;
+    page.style.setProperty('--reward-tile', tile.toFixed(2) + 'px');
+    page.style.setProperty('--line-width', line.width.toFixed(1) + 'px');
+    const parents = new Set<HTMLElement>();
+    for (const row of Array.from(page.querySelectorAll<HTMLElement>(REWARD_LINES))) if (row.parentElement) parents.add(row.parentElement);
+    for (const parent of Array.from(parents)) {
+      const box = parent.getBoundingClientRect();
+      const inset = parseFloat(getComputedStyle(parent).paddingLeft) || 0;
+      parent.style.setProperty('--line-offset', (line.left - box.left - inset).toFixed(1) + 'px');
+    }
+  }
+}
+
+const REWARD_LINES = '.reward-row:not(.day-chests .reward-row):not(.rate-lines .reward-row):not(.with-notes:not(.group-ranking) .reward-row), ' +
+  '.reward-flat:not(.day-chests .reward-flat), .mission-row > .reward-items:not(.day-chests .reward-items):not(.rate-lines .reward-items)';
+function placeRewardLines(root: ParentNode): void {
+  for (const page of Array.from(root.querySelectorAll<HTMLElement>('.event-folds'))) {
+    if (!page.offsetParent) continue;
+    const six = Array.from(page.querySelectorAll<HTMLElement>(REWARD_LINES)).some(line => line.offsetParent
+      && line.querySelectorAll('.reward-tile').length >= 6);
+    page.classList.toggle('fewer-rewards', !six);
   }
 }
 
@@ -4979,7 +5030,7 @@ async function start(): Promise<void> {
     };
     window.addEventListener('resize', layOutCalendarAgain);
     // The dots between a timeline's points follow its rows' heights.
-    window.addEventListener('resize', () => { layOutTimelineDots(document); drawFoundryResults(document); });
+    window.addEventListener('resize', () => { layOutTimelineDots(document); drawFoundryResults(document); sizeLabelSlots(document); fitRewardLabels(document.body); placeRewardLines(document); });
     void document.fonts?.ready.then(() => layOutTimelineDots(document));
     // On a phone the day names stay under the top bar while the weeks scroll; they take
     // the bar's tone only once they are held there.

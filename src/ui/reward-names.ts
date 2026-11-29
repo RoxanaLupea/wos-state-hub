@@ -109,5 +109,11 @@ export function rewardSectionName(list: string, section: string): string {
 
 // A band written the way the game writes it: a star range reads "1–2 ★".
 export function rewardBandName(band: string): string {
-  return /^\d/.test(band) ? band.replace('-', '–') + ' ★' : band;
+  if (/^\d/.test(band)) return band.replace('-', '–') + ' ★';
+  // King of Icefield's stages are its days, named as days (Roxanne, 29 Nov: "Use days instead of stages").
+  const roman = (numeral: string) => String(['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'].indexOf(numeral) + 1);
+  return band
+    .replace(/^Stage (\d+)$/, 'Day $1')
+    .replace(/^Stage ([IVX]+)$/, (_, numeral: string) => 'Day ' + roman(numeral))
+    .replace(/^Stages ([IVX]+)–([IVX]+)$/, (_, first: string, last: string) => 'Days ' + roman(first) + '–' + roman(last));
 }
