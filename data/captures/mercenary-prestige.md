@@ -170,12 +170,10 @@ Source: mercenary-prestige/2026-11-29-1252-request-help-*.png and -auto-join-lim
   help requests need a Mercenary Contract, and the Personal Challenge becomes an Alliance Challenge so allies can help.
 - Joining rallies: the Auto-Join list shows Mercenary Prestige with "Team rewards claimed: 1/50", so rewards for joining
   rallies stop after 50 (her words: there is a daily limit). Auto-Join can join a rally 1 minute after it is called.
-- Lv. 1 Phaethon Scout on her 1252 account: recommended power 650,220,721.
 - Her words, 29 Nov 23:45 (1252 account; Mercenary Prestige is not running in 1458 then): "I called 6 rallies, I have 1
   left for the box", so the chest for calling rallies on others' help requests is limited to 7 a day (as the guides say).
   "only 10 help requests, so they probably max at 10, I'll check tomorrow too": her screenshot shows Request Help 10/1
   (mercenary-prestige/2026-11-29-1252-request-help-10-contracts.png). Contracts held may stop at 10; to check on 30 Nov.
-- Lv. 9 Phaethon Infantry on her 1252 account: recommended power 826,383,824.
 Still not seen in game: what the chest for answering a help request holds.
 
 ### Helping (guides, looked up 29 Nov 2026; not her confirmation, not in the in-game Rules text)
