@@ -1173,14 +1173,14 @@ function buildingsPage(eventTypeId: string): string {
       '</div></div>').join('') + '</div>';
 }
 
-// An event's rewards as tabs of their own (Fishing): each tab its text, without the name the tab already
-// gives, then its reward list without a heading.
+// An event's rewards as tabs of their own (Fishing): each tab only its rewards, with no text above them and no
+// Rewards heading (Roxanne, 29 Nov: "The text on the top and the word rewards is not necessarily, in the ice fishing
+// club is the same").
 function rewardTabsOf(eventTypeId: string, rewardView: RewardViewState): InfoTab[] {
-  return (eventTypeById(eventTypeId)?.rewardTabs ?? []).map(tab => {
-    const written = pointSourceTask(tab.note, heroDay).replace(/^[^:\n]{1,40}:\s*/, '');
-    const text = written ? `<details class="points-list no-title" open><summary>${escapeForPage(tab.label)}</summary>${noteRow(written, '')}</details>` : '';
-    return { id: 'reward-' + tab.id, label: tab.label, html: text + rewardsFold(eventTypeId, rewardView, false, tab.list) };
-  });
+  return (eventTypeById(eventTypeId)?.rewardTabs ?? []).map(tab => ({
+    id: 'reward-' + tab.id, label: tab.label,
+    html: rewardsFold(eventTypeId, rewardView, false, tab.list).replace('<details class="points-list rewards-fold"', '<details class="points-list rewards-fold no-title"')
+  }));
 }
 
 function rulesPage(eventTypeId: string, requirements: string): string {
@@ -1328,9 +1328,9 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
     `</div><div class="row-buttons">${options.headPencils}</div></div>` +
     // The other name, the event's note and this date's note go with the name, not in a tab.
     (notes.length ? `<div class="event-notes">${notes.join('')}</div>` : '') +
-    // The tabs stay at the top with the head; only what is under them scrolls.
-    tabsHtml +
-    '<div class="event-page-body">';
+    // The tabs scroll with what is under them, on every panel (Roxanne, 29 Nov: "I want the tab, meaning the tab on
+    // the top is gonna scroll along with the content", "every panel, not just this one").
+    '<div class="event-page-body">' + tabsHtml;
 
   if (!factsInHead) html += factsHtml;
 

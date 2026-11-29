@@ -2261,3 +2261,8 @@ alliance-time forms it opened go to the admin menu (to be designed).
   one line ("Make it small enough for that to fit 1 row"); no words on the left ("We are not gonna write sentences or
   full words on the left"), then "Yeah, they're okay" to: Own 10 as ×10, Defeat as L, Win as W, Loss as L, Loss or draw
   as L/D, Win Streak as WS, a tier change as its number alone.
+- Event panel tabs (Roxanne, 29 Nov): "I want the tab, meaning the tab on the top is gonna scroll along with the
+  content", "every panel, not just this one". The event's name stays; the tabs scroll up with the page.
+- Fishing's reward tabs (Roxanne, 29 Nov): "The text on the top and the word rewards is not necessarily, in the ice
+  fishing club is the same": each reward tab shows only its rewards.
+- Ice Fishing Club columns (Roxanne, 29 Nov): stronger glass behind them, of the versions shown "Strong".

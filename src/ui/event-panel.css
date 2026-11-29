@@ -316,9 +316,11 @@
   display: grid; grid-template-columns: var(--club-level) auto auto auto; justify-content: start; column-gap: var(--club-gap); margin-top: 4px; }
 .club-level { display: flex; align-items: center; justify-content: flex-end; padding-right: 4px; font-size: 12.5px; font-weight: 800; color: var(--text-muted); }
 .club-cell { display: flex; justify-content: center; gap: var(--club-tile-gap); padding: 4px var(--club-pad); }
-.club-cell.free { background: rgba(255, 255, 255, 0.05); }
-.club-cell.silver { background: rgba(170, 205, 255, 0.14); }
-.club-cell.gold { background: rgba(240, 180, 70, 0.24); }
+.club-cell.free { background: rgba(255, 255, 255, 0.10); }
+.club-cell.silver { background: rgba(170, 205, 255, 0.24); }
+/* Stronger, so the gold does not turn muddy over the panel's colour (Roxanne, 29 Nov: "the glass panels behind, are a
+   little stronger", then "Strong"). */
+.club-cell.gold { background: rgba(240, 180, 70, 0.40); }
 .club-cell.head { padding-top: 6px; border-radius: 8px 8px 0 0; }
 .club-grid > .club-cell:nth-last-child(-n+3) { padding-bottom: 6px; border-radius: 0 0 8px 8px; }
 .club-cell.head img { width: 34px; height: 34px; object-fit: contain; border-radius: 6px; }
@@ -531,7 +533,7 @@
 
 /* An event's info, one tab per piece. The names sit in one row that scrolls sideways
    when they do not fit; the open one is underlined in the event's own colour. The row
-   stays at the top with the head, and only the page under it scrolls. */
+   scrolls up with the page under it. */
 .info-tabs {
   display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; flex: none;
   margin: 2px 0 0; padding: 0 2px; border-bottom: 1px solid var(--glass-border);
