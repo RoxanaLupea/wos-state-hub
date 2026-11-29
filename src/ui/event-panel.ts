@@ -418,7 +418,11 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
     return combatantRewards(shown, '', '');
   }
   if (list === 'targets' || list === 'medals' || list === 'ko') {
-    // A row per points target, medal count, chapter, level or KO round.
+    // A row per points target, medal count, chapter, level or KO round; medal counts in number order (×2 before ×10).
+    if (list === 'medals') {
+      const count = (row: RewardRow) => Number((row.rowLabel.match(/\d+/) ?? ['0'])[0]);
+      shown = shown.slice().sort((first, second) => count(first) - count(second));
+    }
     const hasNotes = shown.some(row => row.note);
     return (list === 'targets' && band && bandCount === 1
       ? `<div class="reward-sub">${escapeForPage(band)}</div>` : '') +
@@ -1176,11 +1180,18 @@ function buildingsPage(eventTypeId: string): string {
 // An event's rewards as tabs of their own (Fishing): each tab only its rewards, with no text above them and no
 // Rewards heading (Roxanne, 29 Nov: "The text on the top and the word rewards is not necessarily, in the ice fishing
 // club is the same").
+// A tab with no rewards saved yet (Sunken Treasure Hunt, Collection) keeps its text, so the tab still shows.
 function rewardTabsOf(eventTypeId: string, rewardView: RewardViewState): InfoTab[] {
-  return (eventTypeById(eventTypeId)?.rewardTabs ?? []).map(tab => ({
-    id: 'reward-' + tab.id, label: tab.label,
-    html: rewardsFold(eventTypeId, rewardView, false, tab.list).replace('<details class="points-list rewards-fold"', '<details class="points-list rewards-fold no-title"')
-  }));
+  return (eventTypeById(eventTypeId)?.rewardTabs ?? []).map(tab => {
+    const rewards = rewardsFold(eventTypeId, rewardView, false, tab.list);
+    if (rewards) {
+      return { id: 'reward-' + tab.id, label: tab.label,
+        html: rewards.replace('<details class="points-list rewards-fold"', '<details class="points-list rewards-fold no-title"') };
+    }
+    const written = pointSourceTask(tab.note, heroDay).replace(/^[^:\n]{1,40}:\s*/, '');
+    return { id: 'reward-' + tab.id, label: tab.label,
+      html: written ? `<details class="points-list no-title" open><summary>${escapeForPage(tab.label)}</summary>${noteRow(written, '')}</details>` : '' };
+  });
 }
 
 function rulesPage(eventTypeId: string, requirements: string): string {

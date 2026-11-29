@@ -906,7 +906,8 @@
     "imageFile": "items/fishing-mockup/club-21-3.png"
   },
   {
-    "id": "custom-mythic-hero-gear-chest"
+    "id": "custom-mythic-hero-gear-chest",
+    "imageFile": "items/custom-mythic-hero-gear-chest.png"
   },
   {
     "id": "storm-of-destruction"
