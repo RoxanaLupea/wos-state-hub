@@ -48,6 +48,9 @@ notes/rules-and-open-items.md (game rules).
 - When she says "me" about who may do something, she means admins. She says "owner" when
   she wants something locked that tight (25 Nov).
 
+- Her game screenshots arrive in Google Drive, folder DriveSyncFiles (id 1fBA3eyRM7yZJJ8Nx8ltlHRs841DBBNre), synced
+  from her phone; she says when she has added 1458 events or packs (30 Nov). They come from several accounts: read the
+  state on each screenshot before writing anything down, and never file one state's results as another's.
 - Use her Chrome (Claude in Chrome) to look things up and to see pictures on the web yourself:
   guides, in-game screenshots on guide sites. Never ask her to fetch what the browser can reach
   (27 Nov night: "Use the chrome from my pc ffs, why do you have it if not to use it so I don't

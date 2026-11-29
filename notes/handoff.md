@@ -3,6 +3,23 @@
 Do CLAUDE.md's setup first. Rewritten 27 Nov, night. Keep this file short and current: what
 is live, what is next, what is open. What was done goes to notes/history.md, not here.
 
+## Next chat: every date, event and pack on the site (Roxanne, 30 Nov 00:05)
+Her words: "I want to start a new chat and work on having all the dates and events/packs we can get on the site, we have
+plenty examples to follow, we're gonna build all of it based on the design we have defined and we also need to add the
+missing elements, like, we're missing the fishing even though I told you it's a monthly event, same for dreamscape,
+Snowbusters, mergeventure, these are all minigames". "I need the chat to know to look for them using the browser, and I
+will tell you when I add ss of events from 1458 on the drive or packs".
+- Start here (Jira WSH-57). Every event and pack the game has, with its dates, on the calendar, built on the designs
+  already accepted (notes/page-style.md, design-decisions.md); the minigames that repeat (Fishing monthly, Dreamscape
+  Memory, Snowbusters, Mergeventure Caravan and the rest) scheduled for the months ahead.
+- Look events, schedules and packs up yourself with her PC's Chrome (Claude in Chrome); never ask her to fetch them. Packs
+  and future estimates: Torxim (her earlier ask: "we will take the entire schedule for packs and special events and
+  estimate the future ones"; prices are the bubble amounts). Guide pictures are guide material, not her confirmation.
+- Her 1458 screenshots of events and packs come into Google Drive, folder DriveSyncFiles (id
+  1fBA3eyRM7yZJJ8Nx8ltlHRs841DBBNre, synced from her phone); she says when she has added some. Her other accounts (1252
+  and others) are in the same folder: check the state shown on each screenshot, and never write another state's
+  alliance results or ranks as 1458's. 1458's dates so far: data/captures/game-calendar.md.
+
 ## Why we are redesigning
 
 The site was first built squeezed into narrow widths, and poor decisions were made for lack
@@ -100,8 +117,8 @@ ticket descriptions with pictures and everything, data, requirements").
   items in orange, Valeria's in red, the rest blue; the Common Expert Sigil's price shows "?", WSH-56), Officer Project,
   Mercenary Prestige stage reward data, the epic shard and Mercenary Contract pictures, and the notes. Screenshots branch
   pushed too (21b80d7).
-- Not committed, kept in the working tree for the next chat: the Mercenary Prestige panel mockup (WSH-16 comment says what
-  is open). Its switches window.__mercMock and window.__moreLook (look 'count') are mockup only and come out when built.
+- The Mercenary Prestige panel mockup is on the branch mercenary-panel (not live; WSH-16's comment says what is open). Its
+  switches window.__mercMock and window.__moreLook (look 'count') are mockup only and come out when it is built.
 
 ## Renders
 
