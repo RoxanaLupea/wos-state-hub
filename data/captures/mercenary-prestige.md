@@ -100,6 +100,79 @@ defeated a personal target of that level on that difficulty or higher.
 | 4 | Callisto Mark II | 2 | 10 | 2 | 5K ×4 | ×20 (blue tile) | 15 members, Lv. 15, Champion's Hard or higher |
 | 5 | Behemoth | 2 | 10 | 3 | 10K ×3 | ×30 (blue tile) | 20 members, Lv. 20, Champion's Nightmare or higher |
 
+### Stage rewards from her other accounts (29 Nov 2026)
+Source: her screenshots of 29 Nov, mercenary-prestige/2026-11-29-<level>-<time>.png on the screenshots branch. Only the
+numbers read are written; "·" is a number cut off in the screenshot. Columns as above; Champion's has its own items
+(1K EXP on green tiles, a green Lv. 1 resources chest, purple shards on Lv. 5–7, orange from Lv. 8).
+
+Epic Insane (two accounts, 1727–1728 and 1744–1745): every number equals Legend's Normal with 4 Fire Crystals,
+4 × 100 Gems, 2 speedups and 2 gold chests fewer, no grey chest, and 20 resources chests per level (Lv. 25: 65, 0, 10,
+15, 75, 27, 50, 500).
+
+Epic Hard (1731–1732)
+| Lv. | Fire | Gold | Shards | 100 Gems | 1 h | 5K EXP | Res. chest |
+|---|---|---|---|---|---|---|---|
+| 1 | | | | | | 2 | 16 |
+| 2 | | | | | | 4 | 32 |
+| 3 | | | | | 8 | 6 | 48 |
+| 4 | | | | | 8 | 8 | 64 |
+| 5 | 9 | | 1 | 10 | 9 | 10 | 80 |
+| 6 | 11 | | 1 | 10 | 9 | 12 | 96 |
+| 7 | 13 | | 1 | 10 | 9 | 14 | 112 |
+| 8 | 16 | | 2 | 13 | 10 | 16 | 128 |
+| 9 | 18 | | 2 | 13 | 10 | 18 | 144 |
+| 10 | 20 | 5 | 3 | 16 | 11 | 20 | 160 |
+| 11 | 23 | 5 | 3 | 16 | 11 | 22 | 176 |
+| 12 | 25 | 5 | 3 | 16 | 11 | 24 | 192 |
+| 13 | 28 | 5 | 4 | 19 | 12 | 26 | 208 |
+| 14 | 31 | 5 | 4 | 19 | 12 | 28 | 224 |
+| 15 | 33 | 6 | 5 | 22 | 13 | 30 | 240 |
+| 16 | 36 | 6 | 5 | 26 | 13 | 32 | 256 |
+| 17 | 39 | 6 | 5 | 29 | 13 | 34 | 272 |
+| 18 | 41 | 6 | 6 | 34 | 14 | 36 | 288 |
+| 19 | 44 | 6 | 6 | 37 | 14 | 38 | 304 |
+| 20 | 47 | 7 | 7 | 39 | 15 | 40 | 320 |
+| 21 | 49 | 7 | 7 | 44 | 17 | 42 | 336 |
+| 22 | 52 | 7 | 8 | 49 | 19 | 44 | 352 |
+| 23 | 55 | 7 | 9 | 54 | 21 | 46 | 368 |
+| 24 | 58 | 7 | 11 | 59 | 23 | 48 | 384 |
+| 25 | 60 | 8 | 15 | 65 | 25 | 50 | 400 |
+
+Epic Easy (1729–1730), read so far: Lv. 1–4 EXP 2, 4, 6, 8 and resources chests 12, 24, 36, 48, speedups 6 from Lv. 3;
+Lv. 5 Fire 7, shards 1, Gems 8, speedups 7, EXP 10; Lv. 6 Fire 9. Lv. 19–25: shards 6, 7, 7, 8, 9, 11, 15; Gems 31, 33,
+38, 42, 46, 50, 55; speedups 12, 13, 15, 17, 19, 21, 23; EXP 38–50; resources chests 228–300; Lv. 23–25 Fire 51, 53, 56
+and gold chests 5, 5, 6.
+
+Champion's Insane (1733)
+| Lv. | Fire | Shards | 100 Gems | 1 h | 1K EXP | Lv. 1 res. chest |
+|---|---|---|---|---|---|---|
+| 1–4 | | | | 5 from Lv. 3 | 10 per level | 100 per level |
+| 5–7 | 6, 8, 10 | 5 purple | 7 | 6 | | |
+| 8–9 | 13, 15 | 1 | 10 | 7 | | |
+| 10–12 | 18, 20, 22 | 2 | 12 | 8 | | |
+| 13–14 | 25, 27 | 3 | 15 | 9 | | |
+| 15 | 30 | 4 | 17 | 10 | | |
+| 16–17 | 32, 34 | 4 | 20, 22 | 10 | | |
+| 18–19 | 37, 39 | 5 | 25, 27 | 11 | | |
+| 20–24 | 42, 44, 46, 49, 51 | 6, 6, 7, 8, 10 | 30, 34, 38, 42, 46 | 12, 14, 16, 18, 20 | | |
+| 25 | · | 13 | 50 | 22 | 250 | 2,500 |
+
+Champion's Nightmare (1735), read so far: Lv. 1–4 1K EXP 8 per level and resources chests 80 per level, speedups 4 from
+Lv. 3; Lv. 5–6 purple shards 4, Gems 6, speedups 5. Lv. 20–25: shards 5, 5, 6, 7, 8, 11; Gems 25, 27, 29, 31, 34, 40;
+speedups 11, 13, 15, 17, 19, 21; EXP 160–200; resources chests 1,600–2,000.
+
+Fearless Insane (1746–1748) and Legend's Normal (1723) were taken again on other accounts: the same numbers as above.
+
+### The pattern (worked out 29 Nov from the levels above; not her confirmation)
+- The 20 levels are steps 0 (Champion's Easy) to 19 (Fearless Insane).
+- From Epic Insane (step 9) up, every stage equals Legend's Normal plus, per step: Fire +2, 100 Gems +2, speedups +1,
+  gold chest +1, grey chest +1 (none at step 9), resources chests per level 2 × step + 2; shards and EXP the same.
+  Checked on every stage of Epic Insane and Fearless Insane.
+- Inside Epic and Champion's the steps are not even at every stage (Epic Hard to Insane: Gems +2 at Lv. 5, +10 at
+  Lv. 25), so their Normal and Nightmare can only be estimated.
+- The wosforge Lv. 25 table matched every level seen in game (Champion's Nightmare and Insane, Epic Easy, Hard and
+  Insane, Legend's Normal, Fearless Insane).
+
 ## Guide material (looked up 28 Nov 2026, before her screenshots)
 Not her confirmation. Checked against her screenshots: the Legends Normal row below matches her Lv. 25 row exactly,
 so the wosforge table gives each level's Lv. 25 reward, not a total. The Captains table matches hers, but the game
