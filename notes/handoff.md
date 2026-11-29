@@ -73,6 +73,10 @@ ticket descriptions with pictures and everything, data, requirements").
   filter; "No leaderboards for state N." when the game has none. Tif gets the role state_comparer (Compare only).
   supabase/compare-states.sql run with her yes (29 Nov, 02:36 UTC): the role, Tif's role, table state_comparison,
   compare_states, read_comparison every minute; tested with 1458 vs 1453 (26 boards each), which is the pair now.
+- Committed, not pushed (29 Nov night, WSH-54): every pop-up from the bottom of a phone (filter lists, Invites details
+  and profiles, Records profile) closes when dragged down, from its grab bar or from anywhere once its list is at the top
+  (src/ui/sheet-drag.ts). Her words: "When i have a pop-up open from the bottom on the phone, closing it by dragging it
+  down from the top doesn't work".
 - State page Leaderboards (WSH-50, done): live since 29 Nov (e86ba0c): src/ui/state-leaderboards.ts (+ .css), the SvS
   opponent on the Matchmaking line src/ui/svs-opponent.ts (+ .css). The opponent's boards are read by the database as
   soon as it is set (supabase/svs-opponent-state.sql, already live), then daily; ours every hour.

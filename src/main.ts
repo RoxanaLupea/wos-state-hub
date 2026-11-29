@@ -1,5 +1,6 @@
 import './ui/tokens.css';
 import './ui/layout.css';
+import { watchSheetDrags } from './ui/sheet-drag.ts';
 import { allianceById, allianceFamilyOf, allianceTag, alliancesStillHere, loadAlliances, rememberAlliances, type Alliance } from './data/alliances.ts';
 import {
   loadFortAssignments, loadRallyLeads, loadBuffAllocations,
@@ -4877,6 +4878,8 @@ async function start(): Promise<void> {
     document.addEventListener('keydown', event => {
       if (event.key === 'Enter' && event.target instanceof HTMLInputElement && event.target.matches('[data-compare-state]')) event.target.blur();
     });
+    // A pop-up from the bottom of a phone closes when dragged down (sheet-drag.ts), unless a row is being moved in it.
+    watchSheetDrags(() => boardDragActive() || inviteDragActive());
     // Dragging boards in the leaderboards' list.
     document.addEventListener('pointerdown', event => { if (isOnLeaderboards() && view.filtersOpen) startBoardDrag(event); });
     document.addEventListener('pointermove', moveBoardDrag, { passive: false });
