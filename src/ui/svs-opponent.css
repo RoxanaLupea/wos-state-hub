@@ -1,27 +1,29 @@
-/* The SvS opponent on the Matchmaking line (svs-opponent.ts): "VS #1252" on the same line as Matchmaking, the state in
-   the opponent's red and bigger (Roxanne, 29 Nov: "The vs 1252 has to be aligned with matchmaking, #1252 should be red
-   and bigger"). While it is set, the state is in a small box and Cancel and Save sit under the line at its right, as
-   they do for an alliance's plan (plan-note.css). */
-.svs-opponent { display: inline-flex; align-items: baseline; gap: 3px; margin-left: 4px; vertical-align: baseline; }
-.svs-opponent-vs { font-size: 10px; font-weight: 800; letter-spacing: .03em; color: var(--text-muted); }
-.svs-opponent-state { font-size: 13.5px; font-weight: 800; letter-spacing: 0; color: #F2A0A0; }
+/* The SvS opponent on the Matchmaking line (svs-opponent.ts): Edit at the right of Matchmaking's line, "VS #1252" under
+   the name, the state in the opponent's red and bigger (Roxanne, 29 Nov: "Edit has to be on the same line as
+   matchmaking ... vs #state is underneath and cancel and save will align with it"; "#1252 should be red and bigger").
+   While it is set, the state is in a small box, with Cancel and Save at the right of that same line. The date, the
+   dot and the name stay where they are on every other line. */
+.svs-opponent, form.svs-opponent { display: flex; align-items: baseline; gap: 4px; }
+.svs-opponent { margin-top: 2px; }
+.svs-opponent-vs { font-size: 11px; font-weight: 800; letter-spacing: .04em; color: var(--text-muted); }
+.svs-opponent-state { font-size: 14px; font-weight: 800; letter-spacing: .02em; color: #F2A0A0; }
 .svs-opponent-field { width: 4ch; box-sizing: content-box; margin-left: 2px; padding: 0 5px; border-radius: 6px; font: inherit;
-  line-height: 1.2; letter-spacing: 0; color: #F2A0A0; border: 1px solid color-mix(in srgb, #F2A0A0 55%, transparent);
+  line-height: 1.2; letter-spacing: .02em; color: #F2A0A0; border: 1px solid color-mix(in srgb, #F2A0A0 55%, transparent);
   background: rgba(255, 255, 255, .06); }
 .svs-opponent-field:focus { outline: none; border-color: #F2A0A0; }
+form.svs-opponent { flex-wrap: wrap; }
 form.svs-opponent .form-message { flex-basis: 100%; margin: 4px 0 0; color: var(--danger); font-size: 12px; font-weight: 600;
   letter-spacing: 0; text-transform: none; }
 form.svs-opponent .form-message:empty { display: none; }
-form.svs-opponent { flex-wrap: wrap; }
-.svs-opponent-actions { display: flex; justify-content: flex-end; gap: 14px; margin-top: 10px; margin-right: -16px; text-transform: none; letter-spacing: 0; }
-/* Edit gets a column of its own, so the opponent never runs under it. */
-.event-tree .tree-row:has(.svs-opponent-edit) { grid-template-columns: 84px 24px 26px minmax(0, 1fr) auto; }
+/* The second line while it is set: the box at the left, Cancel and Save at the panel's right edge, as the rows' arrows. */
+.svs-opponent-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 2px; margin-right: -16px; }
+.svs-opponent-actions { display: flex; gap: 14px; text-transform: none; letter-spacing: 0; }
+
+/* The row's first line stays level with its date and dot; Edit sits on it, at the right. */
+.event-tree .tree-row:has(.svs-opponent) { align-items: start; }
+.event-tree .tree-row:has(.svs-opponent) .tree-line { align-items: flex-start; }
+.event-tree .tree-row:has(.svs-opponent) .tree-dot { margin-top: 15px; }
+.event-tree .tree-row:has(.svs-opponent) .tree-label { padding-top: 14px; }
+.event-tree .tree-row:has(.svs-opponent) .tree-line::after { top: 22px; }
 .event-tree .tree-row .svs-opponent-edit { justify-self: end; white-space: nowrap; }
-/* While it is set, the line keeps its date, dot and name where they were; Cancel and Save add a line under it. */
-.event-tree .tree-row:has(form.svs-opponent) { align-items: start; }
-.event-tree .tree-row:has(form.svs-opponent) .tree-line { align-items: flex-start; }
-.event-tree .tree-row:has(form.svs-opponent) .tree-dot { margin-top: 15px; }
-.event-tree .tree-row:has(form.svs-opponent) .tree-line::after { top: 22px; }
-/* One line with Matchmaking; a phone narrower than 380 px lets it go under the name rather than under Edit. */
-.event-tree .tree-row:has(.svs-opponent-edit) .tree-label { white-space: nowrap; }
-@media (max-width: 379px) { .event-tree .tree-row:has(.svs-opponent-edit) .tree-label { white-space: normal; } }
+.event-tree .tree-row:has(.svs-opponent) .svs-opponent-edit { margin-top: 9px; }
