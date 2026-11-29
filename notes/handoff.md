@@ -56,6 +56,9 @@ ticket descriptions with pictures and everything, data, requirements").
 
 ## Where the work stands (29 Nov night)
 
+- Not pushed yet (29 Nov night): the leaderboards' Filters button on the phone (fdab5e0, her words: "I am missing the
+  filter button on mobile") and this handoff. Asked her, not answered yet: keep the arrow on a board's title (it opens
+  the same list) or leave only the Filters button.
 - State page Leaderboards (WSH-50, done): live since 29 Nov (e86ba0c): src/ui/state-leaderboards.ts (+ .css), the SvS
   opponent on the Matchmaking line src/ui/svs-opponent.ts (+ .css). The opponent's boards are read by the database as
   soon as it is set (supabase/svs-opponent-state.sql, already live), then daily; ours every hour.
