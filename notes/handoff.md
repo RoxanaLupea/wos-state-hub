@@ -86,6 +86,8 @@ ticket descriptions with pictures and everything, data, requirements").
     short forms only: ×10, W, L, L/D, WS, a tier change as "+4".
   - Daily Chests: a tab per day, each chest with its points, Baldur under every day (Lv. 6 / Lv. 10 notes).
   - KoI's stage tabs read Day 1–7, Day 1, Days 2–7.
+  - Live since 29 Nov, 11:17 UTC (71bca93): every panel's tabs scroll up with the page (the name stays); Fishing's
+    reward tabs show only their rewards; Ice Fishing Club columns have stronger glass.
   - Open, WSH-55: SvS's and other events' daily chests are not recorded yet.
 - State page Leaderboards (WSH-50, done): live since 29 Nov (e86ba0c): src/ui/state-leaderboards.ts (+ .css), the SvS
   opponent on the Matchmaking line src/ui/svs-opponent.ts (+ .css). The opponent's boards are read by the database as
