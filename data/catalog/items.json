@@ -966,5 +966,108 @@
   {
     "id": "bertha-shards",
     "imageFile": "heroes/bertha-shard.png"
+  },
+  {
+    "id": "dragonhold-skin",
+    "imageFile": "items/dragonhold-skin.png"
+  },
+  {
+    "id": "frost-dragon-skin"
+  },
+  {
+    "id": "tyrant-third-skin"
+  },
+  {
+    "id": "dragonis-dominion"
+  },
+  {
+    "id": "frostwing-avatar-frame",
+    "imageFile": "items/frostwing-avatar-frame.png"
+  },
+  {
+    "id": "frostwing-nameplate",
+    "imageFile": "items/frostwing-nameplate.png"
+  },
+  {
+    "id": "triumph-of-tyrant"
+  },
+  {
+    "id": "serpent-sanctuary"
+  },
+  {
+    "id": "dragon-pagoda"
+  },
+  {
+    "id": "speedup-general-8h",
+    "imageFile": "items/speedup-general.png"
+  },
+  {
+    "id": "tyrant-pack-resource-chest",
+    "imageFile": "items/resource-chest-lvl-1-2.png"
+  },
+  {
+    "id": "tyrant-tower-skin-30d"
+  },
+  {
+    "id": "tyrant-tower-skin-14d"
+  },
+  {
+    "id": "tyrant-silver-trophy"
+  },
+  {
+    "id": "tyrant-bronze-trophy"
+  },
+  {
+    "id": "speedup-healing-1h"
+  },
+  {
+    "id": "speedup-healing-5m"
+  },
+  {
+    "id": "resource-chest-1-2",
+    "imageFile": "items/resource-chest-lvl-1-2.png"
+  },
+  {
+    "id": "meat-1k",
+    "imageFile": "items/meat.png"
+  },
+  {
+    "id": "wood-1k",
+    "imageFile": "items/wood.png"
+  },
+  {
+    "id": "custom-mission-voucher",
+    "imageFile": "items/custom-mission-voucher.png"
+  },
+  {
+    "id": "mobilization-puzzle-piece"
+  },
+  {
+    "id": "dream-odyssey-avatar-frame",
+    "imageFile": "items/dream-odyssey-avatar-frame.png"
+  },
+  {
+    "id": "recall-road-chest"
+  },
+  {
+    "id": "recall-road-nameplate"
+  },
+  {
+    "id": "ninja-meow"
+  },
+  {
+    "id": "cloud-fantasy",
+    "imageFile": "items/cloud-fantasy-skin.png"
+  },
+  {
+    "id": "officer-project-ticket"
+  },
+  {
+    "id": "coal-1k-unsecured",
+    "imageFile": "items/coal.png"
+  },
+  {
+    "id": "iron-1k-unsecured",
+    "imageFile": "items/iron.png"
   }
 ]

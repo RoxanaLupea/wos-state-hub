@@ -249,6 +249,8 @@
 .reward-tile.no-picture.tile-none { background: rgba(255, 255, 255, 0.08); border: 1.5px solid rgba(255, 255, 255, 0.22); }
 .reward-tile.no-picture::after { content: '?'; position: absolute; inset: 12%; display: flex; align-items: center; justify-content: center;
   border: 1px dashed rgba(255, 255, 255, 0.7); border-radius: 5px; font-size: 13px; font-weight: 900; color: #fff; }
+/* Below a tile's top mark ("1 hr(s)"), so the dashed line never runs through it. */
+.reward-tile.no-picture:has(.tile-top)::after { top: 24%; }
 .reward-tile .tile-top { position: absolute; top: 0; left: 0; right: 0; padding: 1px 0 2px; text-align: center; font-size: 7px; font-weight: 700; line-height: 1;
   color: #fff; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)); }
 /* Amounts lighter and smaller than the game's heavy outlined ones, which read too

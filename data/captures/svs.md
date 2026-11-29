@@ -279,3 +279,15 @@ Alliance Ranking:
 | 11–20 | sun coin 60; Gems 600 (purple); Gold Key 1; 5 min Training 12 |
 | 21–50 | Gems 300 (purple); Silver Key 1; 10K Meat 10; 10K Wood 10 |
 Ranks after 21–50 were not in the screenshots.
+
+### Castle Battle Leaderboard, Ranking Rewards (her screenshots, 29 Nov 2026)
+Ranks 1 to 400 match the 22 Nov table above. Three more ranks:
+
+| Rank | Gems | Charm Design | Charm Guide | Chest |
+|---|---|---|---|---|
+| 401–450 | 1,700 | 25 | 35 | 150 |
+| 451–500 | 1,100 | 18 | 25 | 125 |
+| 501–550 | 800 (purple) | 10 | 20 | 125 |
+
+The chest in these screenshots has a blue badge on the front, not a "?"; the 22 Nov notes
+called it the blue-tile chest with "?". Not settled which chest it is.

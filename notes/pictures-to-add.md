@@ -18,3 +18,26 @@ Remove an item from this list once its picture is in.
 | Chief Stamina | Vision of Dawn, rewards | items/chief-stamina.png |
 | War Chant Custom Chest | Vision of Dawn, rewards | items/war-chant-custom-chest.png |
 | Wonderstar Coin | Wander Theater, shop prices | items/wonderstar-coin.png |
+| Frost Dragon (march skin, 30-Day) | Frostdragon Tyrant, Tyrant Rewards and Rankings | items/frost-dragon-skin.png |
+| Dragonis Dominion (30-Day) | Frostdragon Tyrant, Tyrant Rewards and Rankings | items/dragonis-dominion.png |
+| Triumph of Tyrant | Frostdragon Tyrant, Rankings | items/triumph-of-tyrant.png |
+| Serpent Sanctuary Lv. 1 | Frostdragon Tyrant, Rankings | items/serpent-sanctuary.png |
+| Dragon Pagoda Lv. 1 | Frostdragon Tyrant, every list | items/dragon-pagoda.png |
+| 1h Healing Speedup | Frostdragon Tyrant, SvS Grants | items/speedup-healing.png |
+| 5m Healing Speedup | SvS Grants | items/speedup-healing.png |
+| Ninja Meow (march skin) | Dreamscape Memory, Recall Road 25 | items/ninja-meow.png |
+
+Not named yet (need the name and the picture; the notes only describe them):
+
+| Item | Where it shows | File the catalog expects |
+|---|---|---|
+| Third Tyrant skin (snowy landscape, 30-Day) | Frostdragon Tyrant | items/tyrant-third-skin.png |
+| Purple tower skin (30-Day and 14-Day) | Frostdragon Tyrant, Rankings 2 to 10 | items/tyrant-tower-skin.png |
+| Silver trophy and bronze trophy | Frostdragon Tyrant, Rankings 2 to 10 | items/tyrant-silver-trophy.png, items/tyrant-bronze-trophy.png |
+| Purple puzzle piece | Alliance Mobilization, 9K, 20K, 49K | items/mobilization-puzzle-piece.png |
+| Grey "?" chest of chief gear items | Dreamscape Memory, Recall Road | items/recall-road-chest.png |
+| Level 15 nameplate | Dreamscape Memory, Recall Road 15 | items/recall-road-nameplate.png |
+| Gold ticket with a gear | Officer Project, 339K | items/officer-project-ticket.png |
+
+The Tyrant pack's purple-tile resource chest uses the "?" resource chest picture for now; its
+name was not shown.

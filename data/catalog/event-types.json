@@ -13,7 +13,8 @@
     "imageFile": "svs-prep",
     "opponentCount": "1",
     "sortOrder": 2,
-    "resultsBy": "state"
+    "resultsBy": "state",
+    "rewardListTabs": true
   },
   {
     "id": "svs-matchmaking",
@@ -470,7 +471,8 @@
     "category": "personal",
     "color": "#B19FEC",
     "icon": "star",
-    "sortOrder": 15
+    "sortOrder": 15,
+    "rewardListTabs": true
   },
   {
     "id": "mergeventure",
@@ -538,7 +540,8 @@
     "resultType": "rank",
     "sortOrder": 18,
     "resultsBy": "state",
-    "resultsFrom": "ph27"
+    "resultsFrom": "ph27",
+    "rewardListTabs": true
   },
   {
     "id": "frostwind-journey",

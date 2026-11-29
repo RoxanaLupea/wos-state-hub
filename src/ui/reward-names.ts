@@ -31,12 +31,14 @@ export const EVENT_REWARD_TABS: Record<string, [string, string][]> = {
   koi: [['targets', 'Target Points'], ['medals', 'Medal of Honor'], ['ranking', 'Ranking']],
   'crazy-joe': [['targets', 'Defense Point'], ['ranking', 'Ranking']],
   frostfire: [['targets', 'Gathering Rewards'], ['ranking', 'Ranking Rewards']],
-  dreamscape: [['targets', 'Chapter Rewards']],
   'defeat-beasts': [['targets', 'Target Points'], ['ranking', 'Honor Ranking']],
   'lucky-wheel': [['rates', 'Reward Rates'], ['targets', 'Progress Chests']],
   'heros-mission': [['reapers', 'Reapers Captured']],
   'vision-of-dawn': [['coins', 'Coins Collected']],
-  svs: [['ranking', 'Castle Battle Ranking']]
+  svs: [['ranking', 'Castle Battle Ranking'], ['commendation', 'Grants']],
+  tyrant: [['exclusive', 'Tyrant'], ['commendation', 'Commendations'], ['ranking', 'Rankings'], ['tiers', 'Point Tiers']],
+  mobilization: [['milestones', 'Alliance Milestones']],
+  dreamscape: [['targets', 'Chapter Rewards'], ['recall', 'Recall Road']]
 };
 
 const GLORY_SECTIONS: Record<string, string> = {
@@ -76,7 +78,13 @@ const TIER_SECTIONS: Record<string, string> = {
 
 const SECTIONS: Record<string, string> = {
   win: 'Winning alliance', lose: 'Losing or drawing alliance', streak: 'Win Streak',
-  prestige: 'Prestige'
+  prestige: 'Prestige',
+  // Each with how many can be granted, as the game shows it.
+  'tyrant-skins': 'Tyrant Exclusive Skin', 'tyrant-pack': 'Tyrant Exclusive Pack',
+  'tyrant-marshal': "Marshal's Commendation, 15 to grant", 'tyrant-general': "General's Commendation, 35 to grant",
+  'tyrant-warrior': "Warrior's Commendation, 130 to grant",
+  'svs-general': "General's Commendation, 1 to grant", 'svs-officer': "Officer's Commendation, 5 to grant",
+  'svs-soldier': "Soldier's Commendation, 30 to grant"
 };
 
 // Lists whose rows are a ladder of numbers and so are shown smallest first.

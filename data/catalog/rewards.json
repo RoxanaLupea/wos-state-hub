@@ -20600,5 +20600,4300 @@
     "tile": "blue",
     "quantity": 175,
     "sortOrder": 5327
+  },
+  {
+    "id": "rw-tyrant-exclusive-tyrant-skins-all-dragonhold-skin",
+    "eventTypeId": "tyrant",
+    "list": "exclusive",
+    "section": "tyrant-skins",
+    "itemId": "dragonhold-skin",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5328
+  },
+  {
+    "id": "rw-tyrant-exclusive-tyrant-skins-all-frost-dragon-skin",
+    "eventTypeId": "tyrant",
+    "list": "exclusive",
+    "section": "tyrant-skins",
+    "itemId": "frost-dragon-skin",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5329
+  },
+  {
+    "id": "rw-tyrant-exclusive-tyrant-skins-all-tyrant-third-skin",
+    "eventTypeId": "tyrant",
+    "list": "exclusive",
+    "section": "tyrant-skins",
+    "itemId": "tyrant-third-skin",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5330
+  },
+  {
+    "id": "rw-tyrant-exclusive-tyrant-skins-all-dragonis-dominion",
+    "eventTypeId": "tyrant",
+    "list": "exclusive",
+    "section": "tyrant-skins",
+    "itemId": "dragonis-dominion",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5331
+  },
+  {
+    "id": "rw-tyrant-exclusive-tyrant-skins-all-frostwing-avatar-frame",
+    "eventTypeId": "tyrant",
+    "list": "exclusive",
+    "section": "tyrant-skins",
+    "itemId": "frostwing-avatar-frame",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5332
+  },
+  {
+    "id": "rw-tyrant-exclusive-tyrant-skins-all-frostwing-nameplate",
+    "eventTypeId": "tyrant",
+    "list": "exclusive",
+    "section": "tyrant-skins",
+    "itemId": "frostwing-nameplate",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5333
+  },
+  {
+    "id": "rw-tyrant-exclusive-tyrant-pack-all-dragon-pagoda",
+    "eventTypeId": "tyrant",
+    "list": "exclusive",
+    "section": "tyrant-pack",
+    "itemId": "dragon-pagoda",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 5334
+  },
+  {
+    "id": "rw-tyrant-exclusive-tyrant-pack-all-gems-1000",
+    "eventTypeId": "tyrant",
+    "list": "exclusive",
+    "section": "tyrant-pack",
+    "itemId": "gems-1000",
+    "tile": "orange",
+    "quantity": 50,
+    "sortOrder": 5335
+  },
+  {
+    "id": "rw-tyrant-exclusive-tyrant-pack-all-mithril",
+    "eventTypeId": "tyrant",
+    "list": "exclusive",
+    "section": "tyrant-pack",
+    "itemId": "mithril",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5336
+  },
+  {
+    "id": "rw-tyrant-exclusive-tyrant-pack-all-custom-mythic-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "exclusive",
+    "section": "tyrant-pack",
+    "itemId": "custom-mythic-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5337
+  },
+  {
+    "id": "rw-tyrant-exclusive-tyrant-pack-all-lucky-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "exclusive",
+    "section": "tyrant-pack",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 20,
+    "sortOrder": 5338
+  },
+  {
+    "id": "rw-tyrant-exclusive-tyrant-pack-all-speedup-general-8h",
+    "eventTypeId": "tyrant",
+    "list": "exclusive",
+    "section": "tyrant-pack",
+    "itemId": "speedup-general-8h",
+    "tile": "purple",
+    "quantity": 8,
+    "sortOrder": 5339
+  },
+  {
+    "id": "rw-tyrant-exclusive-tyrant-pack-all-enhancement-xp-component",
+    "eventTypeId": "tyrant",
+    "list": "exclusive",
+    "section": "tyrant-pack",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 50,
+    "sortOrder": 5340
+  },
+  {
+    "id": "rw-tyrant-exclusive-tyrant-pack-all-tyrant-pack-resource-chest",
+    "eventTypeId": "tyrant",
+    "list": "exclusive",
+    "section": "tyrant-pack",
+    "itemId": "tyrant-pack-resource-chest",
+    "tile": "purple",
+    "quantity": 100,
+    "sortOrder": 5341
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-marshal-all-dragon-pagoda",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-marshal",
+    "itemId": "dragon-pagoda",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5342
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-marshal-all-gems-1000",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-marshal",
+    "itemId": "gems-1000",
+    "tile": "orange",
+    "quantity": 20,
+    "sortOrder": 5343
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-marshal-all-mithril",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-marshal",
+    "itemId": "mithril",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5344
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-marshal-all-lucky-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-marshal",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5345
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-marshal-all-enhancement-xp-component",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-marshal",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 20,
+    "sortOrder": 5346
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-marshal-all-speedup-general-3h",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-marshal",
+    "itemId": "speedup-general-3h",
+    "tile": "purple",
+    "quantity": 10,
+    "sortOrder": 5347
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-marshal-all-resource-supply-chest-10k",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-marshal",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 500,
+    "sortOrder": 5348
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-general-all-dragon-pagoda",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-general",
+    "itemId": "dragon-pagoda",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5349
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-general-all-gems-1000",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-general",
+    "itemId": "gems-1000",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5350
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-general-all-lucky-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-general",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5351
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-general-all-enhancement-xp-component",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-general",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 10,
+    "sortOrder": 5352
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-general-all-speedup-training-1h",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-general",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 5353
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-general-all-speedup-healing-1h",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-general",
+    "itemId": "speedup-healing-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 5354
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-general-all-speedup-research-1h",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-general",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 5355
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-general-all-resource-supply-chest-10k",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-general",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 200,
+    "sortOrder": 5356
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-warrior-all-dragon-pagoda",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-warrior",
+    "itemId": "dragon-pagoda",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5357
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-warrior-all-gems-1000",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-warrior",
+    "itemId": "gems-1000",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5358
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-warrior-all-lucky-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-warrior",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 5359
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-warrior-all-enhancement-xp-component",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-warrior",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 5,
+    "sortOrder": 5360
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-warrior-all-speedup-training-1h",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-warrior",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 5361
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-warrior-all-speedup-healing-1h",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-warrior",
+    "itemId": "speedup-healing-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 5362
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-warrior-all-speedup-research-1h",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-warrior",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 5363
+  },
+  {
+    "id": "rw-tyrant-commendation-tyrant-warrior-all-resource-supply-chest-10k",
+    "eventTypeId": "tyrant",
+    "list": "commendation",
+    "section": "tyrant-warrior",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 100,
+    "sortOrder": 5364
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-1-dragonhold-skin",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "dragonhold-skin",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5365
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-1-frost-dragon-skin",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "frost-dragon-skin",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5366
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-1-tyrant-third-skin",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "tyrant-third-skin",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5367
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-1-dragonis-dominion",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "dragonis-dominion",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5368
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-1-frostwing-avatar-frame",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "frostwing-avatar-frame",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5369
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-1-frostwing-nameplate",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "frostwing-nameplate",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5370
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-1-triumph-of-tyrant",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "triumph-of-tyrant",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5371
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-1-serpent-sanctuary",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "serpent-sanctuary",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5372
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-1-dragon-pagoda",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "dragon-pagoda",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 5373
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-1-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 30000,
+    "sortOrder": 5374
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-1-mithril",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "mithril",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5375
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-1-custom-mythic-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "custom-mythic-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5376
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-2-tyrant-tower-skin-30d",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "tyrant-tower-skin-30d",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5377
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-2-tyrant-silver-trophy",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "tyrant-silver-trophy",
+    "tile": "none",
+    "quantity": 1,
+    "sortOrder": 5378
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-2-dragon-pagoda",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "dragon-pagoda",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5379
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-2-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 25000,
+    "sortOrder": 5380
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-2-mithril",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "mithril",
+    "tile": "orange",
+    "quantity": 4,
+    "sortOrder": 5381
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-2-custom-mythic-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "custom-mythic-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 4,
+    "sortOrder": 5382
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-3-tyrant-tower-skin-30d",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "tyrant-tower-skin-30d",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5383
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-3-tyrant-silver-trophy",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "tyrant-silver-trophy",
+    "tile": "none",
+    "quantity": 1,
+    "sortOrder": 5384
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-3-dragon-pagoda",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "dragon-pagoda",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5385
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-3-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 20000,
+    "sortOrder": 5386
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-3-mithril",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "mithril",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 5387
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-3-custom-mythic-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "custom-mythic-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 5388
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-4-10-tyrant-tower-skin-14d",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "tyrant-tower-skin-14d",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5389
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-4-10-tyrant-bronze-trophy",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "tyrant-bronze-trophy",
+    "tile": "none",
+    "quantity": 1,
+    "sortOrder": 5390
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-4-10-dragon-pagoda",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "dragon-pagoda",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5391
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-4-10-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 15000,
+    "sortOrder": 5392
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-4-10-mithril",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "mithril",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5393
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-4-10-custom-mythic-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "custom-mythic-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5394
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-11-20-dragon-pagoda",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "dragon-pagoda",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5395
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-11-20-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 10000,
+    "sortOrder": 5396
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-11-20-mithril",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "mithril",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5397
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-11-20-custom-mythic-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "custom-mythic-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5398
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-21-50-dragon-pagoda",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "dragon-pagoda",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5399
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-21-50-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 8000,
+    "sortOrder": 5400
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-21-50-mithril",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "mithril",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5401
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-21-50-custom-mythic-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "custom-mythic-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5402
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-51-100-dragon-pagoda",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "dragon-pagoda",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5403
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-51-100-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 5000,
+    "sortOrder": 5404
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-51-100-mithril",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "mithril",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5405
+  },
+  {
+    "id": "rw-tyrant-ranking-occupation-51-100-custom-mythic-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Occupation",
+    "itemId": "custom-mythic-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5406
+  },
+  {
+    "id": "rw-tyrant-ranking-state-1-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "State",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 5000,
+    "sortOrder": 5407
+  },
+  {
+    "id": "rw-tyrant-ranking-state-1-fire-crystal",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "State",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 50,
+    "sortOrder": 5408
+  },
+  {
+    "id": "rw-tyrant-ranking-state-1-mythic-general-hero-shard",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "State",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5409
+  },
+  {
+    "id": "rw-tyrant-ranking-state-1-enhancement-xp-component",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "State",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 10,
+    "sortOrder": 5410
+  },
+  {
+    "id": "rw-tyrant-ranking-state-2-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "State",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 4000,
+    "sortOrder": 5411
+  },
+  {
+    "id": "rw-tyrant-ranking-state-2-fire-crystal",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "State",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 40,
+    "sortOrder": 5412
+  },
+  {
+    "id": "rw-tyrant-ranking-state-2-mythic-general-hero-shard",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "State",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 4,
+    "sortOrder": 5413
+  },
+  {
+    "id": "rw-tyrant-ranking-state-2-enhancement-xp-component",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "State",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 8,
+    "sortOrder": 5414
+  },
+  {
+    "id": "rw-tyrant-ranking-state-3-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "State",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 3000,
+    "sortOrder": 5415
+  },
+  {
+    "id": "rw-tyrant-ranking-state-3-fire-crystal",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "State",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 30,
+    "sortOrder": 5416
+  },
+  {
+    "id": "rw-tyrant-ranking-state-3-mythic-general-hero-shard",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "State",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 5417
+  },
+  {
+    "id": "rw-tyrant-ranking-state-3-enhancement-xp-component",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "State",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 7,
+    "sortOrder": 5418
+  },
+  {
+    "id": "rw-tyrant-ranking-state-4-10-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "State",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 5419
+  },
+  {
+    "id": "rw-tyrant-ranking-state-4-10-fire-crystal",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "State",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 20,
+    "sortOrder": 5420
+  },
+  {
+    "id": "rw-tyrant-ranking-state-4-10-mythic-general-hero-shard",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "State",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5421
+  },
+  {
+    "id": "rw-tyrant-ranking-state-4-10-enhancement-xp-component",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "State",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 5,
+    "sortOrder": 5422
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-1-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 30000,
+    "sortOrder": 5423
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-1-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 700,
+    "sortOrder": 5424
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-1-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 700,
+    "sortOrder": 5425
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-1-custom-resource-chest-3",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 300,
+    "sortOrder": 5426
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-2-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 25000,
+    "sortOrder": 5427
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-2-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 650,
+    "sortOrder": 5428
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-2-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 650,
+    "sortOrder": 5429
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-2-custom-resource-chest-3",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 280,
+    "sortOrder": 5430
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-3-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 22000,
+    "sortOrder": 5431
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-3-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 600,
+    "sortOrder": 5432
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-3-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 600,
+    "sortOrder": 5433
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-3-custom-resource-chest-3",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 260,
+    "sortOrder": 5434
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-4-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 20000,
+    "sortOrder": 5435
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-4-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 580,
+    "sortOrder": 5436
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-4-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 580,
+    "sortOrder": 5437
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-4-custom-resource-chest-3",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 250,
+    "sortOrder": 5438
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-5-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 18000,
+    "sortOrder": 5439
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-5-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 570,
+    "sortOrder": 5440
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-5-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 570,
+    "sortOrder": 5441
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-5-custom-resource-chest-3",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 240,
+    "sortOrder": 5442
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-6-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 16000,
+    "sortOrder": 5443
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-6-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 550,
+    "sortOrder": 5444
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-6-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 550,
+    "sortOrder": 5445
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-6-custom-resource-chest-3",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 230,
+    "sortOrder": 5446
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-7-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 15000,
+    "sortOrder": 5447
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-7-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 530,
+    "sortOrder": 5448
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-7-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 530,
+    "sortOrder": 5449
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-7-custom-resource-chest-3",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 220,
+    "sortOrder": 5450
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-8-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 14000,
+    "sortOrder": 5451
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-8-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 500,
+    "sortOrder": 5452
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-8-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 500,
+    "sortOrder": 5453
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-8-custom-resource-chest-3",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 210,
+    "sortOrder": 5454
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-9-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 13000,
+    "sortOrder": 5455
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-9-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 480,
+    "sortOrder": 5456
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-9-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 480,
+    "sortOrder": 5457
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-9-custom-resource-chest-3",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 200,
+    "sortOrder": 5458
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-10-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 12000,
+    "sortOrder": 5459
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-10-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 450,
+    "sortOrder": 5460
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-10-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 450,
+    "sortOrder": 5461
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-10-custom-resource-chest-3",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 190,
+    "sortOrder": 5462
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-11-20-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 11000,
+    "sortOrder": 5463
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-11-20-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 400,
+    "sortOrder": 5464
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-11-20-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 400,
+    "sortOrder": 5465
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-11-20-custom-resource-chest-3",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 180,
+    "sortOrder": 5466
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-21-50-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 10000,
+    "sortOrder": 5467
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-21-50-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 360,
+    "sortOrder": 5468
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-21-50-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 360,
+    "sortOrder": 5469
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-21-50-custom-resource-chest-3",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 170,
+    "sortOrder": 5470
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-51-100-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 9000,
+    "sortOrder": 5471
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-51-100-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 320,
+    "sortOrder": 5472
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-51-100-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 320,
+    "sortOrder": 5473
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-51-100-custom-resource-chest-3",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 160,
+    "sortOrder": 5474
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-101-150-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 8000,
+    "sortOrder": 5475
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-101-150-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 280,
+    "sortOrder": 5476
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-101-150-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 280,
+    "sortOrder": 5477
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-101-150-custom-resource-chest-3",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 150,
+    "sortOrder": 5478
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-151-200-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 7000,
+    "sortOrder": 5479
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-151-200-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 240,
+    "sortOrder": 5480
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-151-200-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 240,
+    "sortOrder": 5481
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-151-200-custom-resource-chest-3",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 140,
+    "sortOrder": 5482
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-201-400-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 6000,
+    "sortOrder": 5483
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-201-400-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 200,
+    "sortOrder": 5484
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-201-400-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 200,
+    "sortOrder": 5485
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-201-400-custom-resource-chest-3",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 130,
+    "sortOrder": 5486
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-401-600-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 5000,
+    "sortOrder": 5487
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-401-600-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 150,
+    "sortOrder": 5488
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-401-600-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 150,
+    "sortOrder": 5489
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-401-600-custom-resource-chest-3",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 120,
+    "sortOrder": 5490
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-601-800-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 4000,
+    "sortOrder": 5491
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-601-800-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 100,
+    "sortOrder": 5492
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-601-800-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 100,
+    "sortOrder": 5493
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-601-800-custom-resource-chest-3",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 110,
+    "sortOrder": 5494
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-801-1000-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 3000,
+    "sortOrder": 5495
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-801-1000-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 80,
+    "sortOrder": 5496
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-801-1000-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 80,
+    "sortOrder": 5497
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-801-1000-custom-resource-chest-3",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 100,
+    "sortOrder": 5498
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-1001-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 5499
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-1001-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 60,
+    "sortOrder": 5500
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-1001-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 60,
+    "sortOrder": 5501
+  },
+  {
+    "id": "rw-tyrant-ranking-personal-points-1001-custom-resource-chest-3",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Personal Points",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 90,
+    "sortOrder": 5502
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-1-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 5503
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-1-lucky-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 20,
+    "sortOrder": 5504
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-1-speedup-healing-1h",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "speedup-healing-1h",
+    "tile": "blue",
+    "quantity": 50,
+    "sortOrder": 5505
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-1-resource-chest-1-2",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "resource-chest-1-2",
+    "tile": "blue",
+    "quantity": 200,
+    "sortOrder": 5506
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-2-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1500,
+    "sortOrder": 5507
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-2-lucky-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 15,
+    "sortOrder": 5508
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-2-speedup-healing-1h",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "speedup-healing-1h",
+    "tile": "blue",
+    "quantity": 40,
+    "sortOrder": 5509
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-2-resource-chest-1-2",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "resource-chest-1-2",
+    "tile": "blue",
+    "quantity": 180,
+    "sortOrder": 5510
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-3-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1200,
+    "sortOrder": 5511
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-3-lucky-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 12,
+    "sortOrder": 5512
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-3-speedup-healing-1h",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "speedup-healing-1h",
+    "tile": "blue",
+    "quantity": 30,
+    "sortOrder": 5513
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-3-resource-chest-1-2",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "resource-chest-1-2",
+    "tile": "blue",
+    "quantity": 160,
+    "sortOrder": 5514
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-4-10-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 5515
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-4-10-lucky-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5516
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-4-10-speedup-healing-1h",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "speedup-healing-1h",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 5517
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-4-10-resource-chest-1-2",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "resource-chest-1-2",
+    "tile": "blue",
+    "quantity": 140,
+    "sortOrder": 5518
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-11-20-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 800,
+    "sortOrder": 5519
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-11-20-lucky-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 8,
+    "sortOrder": 5520
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-11-20-speedup-healing-1h",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "speedup-healing-1h",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 5521
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-11-20-resource-chest-1-2",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "resource-chest-1-2",
+    "tile": "blue",
+    "quantity": 120,
+    "sortOrder": 5522
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-21-50-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 600,
+    "sortOrder": 5523
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-21-50-lucky-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 6,
+    "sortOrder": 5524
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-21-50-speedup-healing-1h",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "speedup-healing-1h",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 5525
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-21-50-resource-chest-1-2",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "resource-chest-1-2",
+    "tile": "blue",
+    "quantity": 100,
+    "sortOrder": 5526
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-51-gems",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 400,
+    "sortOrder": 5527
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-51-lucky-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 4,
+    "sortOrder": 5528
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-51-speedup-healing-1h",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "speedup-healing-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 5529
+  },
+  {
+    "id": "rw-tyrant-ranking-alliance-points-51-resource-chest-1-2",
+    "eventTypeId": "tyrant",
+    "list": "ranking",
+    "band": "Alliance Points",
+    "itemId": "resource-chest-1-2",
+    "tile": "blue",
+    "quantity": 50,
+    "sortOrder": 5530
+  },
+  {
+    "id": "rw-tyrant-tiers-150-000-speedup-healing-1h",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "speedup-healing-1h",
+    "tile": "blue",
+    "quantity": 30,
+    "sortOrder": 5531
+  },
+  {
+    "id": "rw-tyrant-tiers-150-000-meat-10k-unsecured",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 500,
+    "sortOrder": 5532
+  },
+  {
+    "id": "rw-tyrant-tiers-350-000-speedup-construction-1h",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 5533
+  },
+  {
+    "id": "rw-tyrant-tiers-350-000-wood-10k-unsecured",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 500,
+    "sortOrder": 5534
+  },
+  {
+    "id": "rw-tyrant-tiers-500-000-speedup-training-1h",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 5535
+  },
+  {
+    "id": "rw-tyrant-tiers-500-000-coal-10k-unsecured",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 100,
+    "sortOrder": 5536
+  },
+  {
+    "id": "rw-tyrant-tiers-700-000-speedup-research-1h",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 5537
+  },
+  {
+    "id": "rw-tyrant-tiers-700-000-iron-10k-unsecured",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 25,
+    "sortOrder": 5538
+  },
+  {
+    "id": "rw-tyrant-tiers-900-000-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 50,
+    "sortOrder": 5539
+  },
+  {
+    "id": "rw-tyrant-tiers-900-000-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 50,
+    "sortOrder": 5540
+  },
+  {
+    "id": "rw-tyrant-tiers-900-000-custom-resource-chest-1",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 100,
+    "sortOrder": 5541
+  },
+  {
+    "id": "rw-tyrant-tiers-3-800-000-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 50,
+    "sortOrder": 5542
+  },
+  {
+    "id": "rw-tyrant-tiers-3-800-000-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 50,
+    "sortOrder": 5543
+  },
+  {
+    "id": "rw-tyrant-tiers-3-800-000-custom-resource-chest-1",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 100,
+    "sortOrder": 5544
+  },
+  {
+    "id": "rw-tyrant-tiers-6-700-000-charm-design",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 50,
+    "sortOrder": 5545
+  },
+  {
+    "id": "rw-tyrant-tiers-6-700-000-charm-guide",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 50,
+    "sortOrder": 5546
+  },
+  {
+    "id": "rw-tyrant-tiers-6-700-000-custom-resource-chest-1",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 100,
+    "sortOrder": 5547
+  },
+  {
+    "id": "rw-tyrant-tiers-10-000-000-mithril",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "mithril",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5548
+  },
+  {
+    "id": "rw-tyrant-tiers-10-000-000-lucky-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 15,
+    "sortOrder": 5549
+  },
+  {
+    "id": "rw-tyrant-tiers-10-000-000-custom-resource-chest-1",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 150,
+    "sortOrder": 5550
+  },
+  {
+    "id": "rw-tyrant-tiers-20-000-000-mithril",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "mithril",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5551
+  },
+  {
+    "id": "rw-tyrant-tiers-20-000-000-lucky-hero-gear-chest",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 30,
+    "sortOrder": 5552
+  },
+  {
+    "id": "rw-tyrant-tiers-20-000-000-custom-resource-chest-1",
+    "eventTypeId": "tyrant",
+    "list": "tiers",
+    "itemId": "custom-resource-chest-1",
+    "tile": "blue",
+    "quantity": 150,
+    "sortOrder": 5553
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-100-speedup-construction-1h",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 5554
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-100-strength-in-unity",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "strength-in-unity",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5555
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-100-wood-10k-unsecured",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 5556
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-1-200-speedup-training-1h",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 5557
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-1-200-gems",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 100,
+    "sortOrder": 5558
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-1-200-iron-10k-unsecured",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 5559
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-2-000-speedup-research-1h",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 5560
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-2-000-strength-in-unity",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "strength-in-unity",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5561
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-2-000-hero-xp-5k",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 5562
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-3-000-mythic-exploration-manual",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "mythic-exploration-manual",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5563
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-3-000-mythic-expedition-skill-manual",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "mythic-expedition-skill-manual",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5564
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-3-000-meat-10k-unsecured",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 30,
+    "sortOrder": 5565
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-4-000-gold-key",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5566
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-4-000-mythic-expedition-skill-manual",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "mythic-expedition-skill-manual",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5567
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-4-000-meat-10k-unsecured",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 5568
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-5-000-mythic-exploration-manual",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "mythic-exploration-manual",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5569
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-5-000-gems",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 300,
+    "sortOrder": 5570
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-5-000-custom-mission-voucher",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "custom-mission-voucher",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5571
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-6-000-speedup-research-1h",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 3,
+    "sortOrder": 5572
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-6-000-meat-10k-unsecured",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 5573
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-6-000-fire-crystal",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5574
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-7-000-speedup-training-1h",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 3,
+    "sortOrder": 5575
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-7-000-strength-in-unity",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "strength-in-unity",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5576
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-7-000-mythic-expedition-skill-manual",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "mythic-expedition-skill-manual",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5577
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-8-000-speedup-construction-1h",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 3,
+    "sortOrder": 5578
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-8-000-hero-xp-5k",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 5579
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-8-000-meat-10k-unsecured",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 5580
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-9-000-mobilization-puzzle-piece",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "mobilization-puzzle-piece",
+    "tile": "purple",
+    "quantity": 5,
+    "sortOrder": 5581
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-9-000-speedup-training-1h",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 5582
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-9-000-wood-10k-unsecured",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 40,
+    "sortOrder": 5583
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-10-000-gems",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 500,
+    "sortOrder": 5584
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-10-000-fire-crystal",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 5585
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-10-000-meat-10k-unsecured",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 40,
+    "sortOrder": 5586
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-12-000-gold-key",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 2,
+    "sortOrder": 5587
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-12-000-strength-in-unity",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "strength-in-unity",
+    "tile": "purple",
+    "quantity": 2,
+    "sortOrder": 5588
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-12-000-coal-10k-unsecured",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 50,
+    "sortOrder": 5589
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-14-000-gems",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 800,
+    "sortOrder": 5590
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-14-000-iron-10k-unsecured",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 40,
+    "sortOrder": 5591
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-14-000-custom-mission-voucher",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "custom-mission-voucher",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5592
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-16-000-mythic-exploration-manual",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "mythic-exploration-manual",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5593
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-16-000-speedup-training-1h",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 5594
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-16-000-gold-key",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5595
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-20-000-mobilization-puzzle-piece",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "mobilization-puzzle-piece",
+    "tile": "purple",
+    "quantity": 10,
+    "sortOrder": 5596
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-20-000-hero-xp-5k",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 5597
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-20-000-mythic-expedition-skill-manual",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "mythic-expedition-skill-manual",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5598
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-25-000-speedup-training-1h",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 5599
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-25-000-mythic-expedition-skill-manual",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "mythic-expedition-skill-manual",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5600
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-25-000-fire-crystal",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5601
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-30-000-mythic-exploration-manual",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "mythic-exploration-manual",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5602
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-30-000-gems",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1200,
+    "sortOrder": 5603
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-30-000-hero-xp-5k",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 25,
+    "sortOrder": 5604
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-35-000-speedup-research-1h",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 5605
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-35-000-speedup-research-1h-2",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 4,
+    "sortOrder": 5606
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-35-000-mythic-expedition-skill-manual",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "mythic-expedition-skill-manual",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5607
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-42-000-gems",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 5608
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-42-000-mythic-exploration-manual",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "mythic-exploration-manual",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5609
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-42-000-hero-xp-5k",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 40,
+    "sortOrder": 5610
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-49-000-mythic-general-hero-shard",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5611
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-49-000-speedup-construction-1h",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 6,
+    "sortOrder": 5612
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-49-000-mobilization-puzzle-piece",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "mobilization-puzzle-piece",
+    "tile": "purple",
+    "quantity": 15,
+    "sortOrder": 5613
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-56-000-essence-stones",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5614
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-56-000-speedup-general-1h",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 3,
+    "sortOrder": 5615
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-56-000-fire-crystal",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 7,
+    "sortOrder": 5616
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-63-000-gems",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 5617
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-63-000-mythic-general-hero-shard",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 5618
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-63-000-speedup-general-1h",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 5619
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-70-000-mythic-exploration-manual",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "mythic-exploration-manual",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5620
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-70-000-strength-in-unity",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "strength-in-unity",
+    "tile": "purple",
+    "quantity": 2,
+    "sortOrder": 5621
+  },
+  {
+    "id": "rw-mobilization-milestones-senior-70-000-wood-10k-unsecured",
+    "eventTypeId": "mobilization",
+    "list": "milestones",
+    "band": "Senior",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 40,
+    "sortOrder": 5622
+  },
+  {
+    "id": "rw-svs-commendation-svs-general-all-gems",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-general",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 5000,
+    "sortOrder": 5623
+  },
+  {
+    "id": "rw-svs-commendation-svs-general-all-enhancement-xp-component",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-general",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 10,
+    "sortOrder": 5624
+  },
+  {
+    "id": "rw-svs-commendation-svs-general-all-hero-xp-1k",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-general",
+    "itemId": "hero-xp-1k",
+    "tile": "green",
+    "quantity": 20,
+    "sortOrder": 5625
+  },
+  {
+    "id": "rw-svs-commendation-svs-general-all-speedup-training-1h",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-general",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 6,
+    "sortOrder": 5626
+  },
+  {
+    "id": "rw-svs-commendation-svs-general-all-speedup-healing-1h",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-general",
+    "itemId": "speedup-healing-1h",
+    "tile": "blue",
+    "quantity": 6,
+    "sortOrder": 5627
+  },
+  {
+    "id": "rw-svs-commendation-svs-general-all-speedup-research-1h",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-general",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 6,
+    "sortOrder": 5628
+  },
+  {
+    "id": "rw-svs-commendation-svs-general-all-meat-10k-unsecured",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-general",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 100,
+    "sortOrder": 5629
+  },
+  {
+    "id": "rw-svs-commendation-svs-general-all-wood-10k-unsecured",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-general",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 100,
+    "sortOrder": 5630
+  },
+  {
+    "id": "rw-svs-commendation-svs-general-all-coal-10k-unsecured",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-general",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 5631
+  },
+  {
+    "id": "rw-svs-commendation-svs-general-all-iron-10k-unsecured",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-general",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 5632
+  },
+  {
+    "id": "rw-svs-commendation-svs-officer-all-gems",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-officer",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 5633
+  },
+  {
+    "id": "rw-svs-commendation-svs-officer-all-enhancement-xp-component",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-officer",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 7,
+    "sortOrder": 5634
+  },
+  {
+    "id": "rw-svs-commendation-svs-officer-all-hero-xp-1k",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-officer",
+    "itemId": "hero-xp-1k",
+    "tile": "green",
+    "quantity": 10,
+    "sortOrder": 5635
+  },
+  {
+    "id": "rw-svs-commendation-svs-officer-all-speedup-training-5m",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-officer",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 10,
+    "sortOrder": 5636
+  },
+  {
+    "id": "rw-svs-commendation-svs-officer-all-speedup-healing-5m",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-officer",
+    "itemId": "speedup-healing-5m",
+    "tile": "green",
+    "quantity": 10,
+    "sortOrder": 5637
+  },
+  {
+    "id": "rw-svs-commendation-svs-officer-all-speedup-research-5m",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-officer",
+    "itemId": "speedup-research-5m",
+    "tile": "green",
+    "quantity": 10,
+    "sortOrder": 5638
+  },
+  {
+    "id": "rw-svs-commendation-svs-officer-all-meat-1k",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-officer",
+    "itemId": "meat-1k",
+    "tile": "green",
+    "quantity": 200,
+    "sortOrder": 5639
+  },
+  {
+    "id": "rw-svs-commendation-svs-officer-all-wood-1k",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-officer",
+    "itemId": "wood-1k",
+    "tile": "green",
+    "quantity": 200,
+    "sortOrder": 5640
+  },
+  {
+    "id": "rw-svs-commendation-svs-officer-all-coal-1k-unsecured",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-officer",
+    "itemId": "coal-1k-unsecured",
+    "tile": "green",
+    "quantity": 40,
+    "sortOrder": 5641
+  },
+  {
+    "id": "rw-svs-commendation-svs-officer-all-iron-1k-unsecured",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-officer",
+    "itemId": "iron-1k-unsecured",
+    "tile": "green",
+    "quantity": 10,
+    "sortOrder": 5642
+  },
+  {
+    "id": "rw-svs-commendation-svs-soldier-all-gems",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-soldier",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 500,
+    "sortOrder": 5643
+  },
+  {
+    "id": "rw-svs-commendation-svs-soldier-all-enhancement-xp-component",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-soldier",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 5,
+    "sortOrder": 5644
+  },
+  {
+    "id": "rw-svs-commendation-svs-soldier-all-hero-xp-1k",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-soldier",
+    "itemId": "hero-xp-1k",
+    "tile": "green",
+    "quantity": 5,
+    "sortOrder": 5645
+  },
+  {
+    "id": "rw-svs-commendation-svs-soldier-all-meat-1k",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-soldier",
+    "itemId": "meat-1k",
+    "tile": "green",
+    "quantity": 100,
+    "sortOrder": 5646
+  },
+  {
+    "id": "rw-svs-commendation-svs-soldier-all-wood-1k",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-soldier",
+    "itemId": "wood-1k",
+    "tile": "green",
+    "quantity": 100,
+    "sortOrder": 5647
+  },
+  {
+    "id": "rw-svs-commendation-svs-soldier-all-coal-1k-unsecured",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-soldier",
+    "itemId": "coal-1k-unsecured",
+    "tile": "green",
+    "quantity": 20,
+    "sortOrder": 5648
+  },
+  {
+    "id": "rw-svs-commendation-svs-soldier-all-iron-1k-unsecured",
+    "eventTypeId": "svs",
+    "list": "commendation",
+    "section": "svs-soldier",
+    "itemId": "iron-1k-unsecured",
+    "tile": "green",
+    "quantity": 5,
+    "sortOrder": 5649
+  },
+  {
+    "id": "rw-svs-ranking-301-350-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2700,
+    "sortOrder": 5650
+  },
+  {
+    "id": "rw-svs-ranking-301-350-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 40,
+    "sortOrder": 5651
+  },
+  {
+    "id": "rw-svs-ranking-301-350-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 60,
+    "sortOrder": 5652
+  },
+  {
+    "id": "rw-svs-ranking-301-350-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 175,
+    "sortOrder": 5653
+  },
+  {
+    "id": "rw-svs-ranking-351-400-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2200,
+    "sortOrder": 5654
+  },
+  {
+    "id": "rw-svs-ranking-351-400-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 35,
+    "sortOrder": 5655
+  },
+  {
+    "id": "rw-svs-ranking-351-400-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 45,
+    "sortOrder": 5656
+  },
+  {
+    "id": "rw-svs-ranking-351-400-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 150,
+    "sortOrder": 5657
+  },
+  {
+    "id": "rw-dreamscape-recall-1-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 100,
+    "sortOrder": 5658
+  },
+  {
+    "id": "rw-dreamscape-recall-2-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 200,
+    "sortOrder": 5659
+  },
+  {
+    "id": "rw-dreamscape-recall-2-speedup-general-1h",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 5660
+  },
+  {
+    "id": "rw-dreamscape-recall-3-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 300,
+    "sortOrder": 5661
+  },
+  {
+    "id": "rw-dreamscape-recall-3-enhancement-xp-component",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 2,
+    "sortOrder": 5662
+  },
+  {
+    "id": "rw-dreamscape-recall-4-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 500,
+    "sortOrder": 5663
+  },
+  {
+    "id": "rw-dreamscape-recall-4-essence-stones",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5664
+  },
+  {
+    "id": "rw-dreamscape-recall-5-dream-nest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "dream-nest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5665
+  },
+  {
+    "id": "rw-dreamscape-recall-6-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 500,
+    "sortOrder": 5666
+  },
+  {
+    "id": "rw-dreamscape-recall-6-mythic-general-hero-shard",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5667
+  },
+  {
+    "id": "rw-dreamscape-recall-7-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 500,
+    "sortOrder": 5668
+  },
+  {
+    "id": "rw-dreamscape-recall-7-essence-stones",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5669
+  },
+  {
+    "id": "rw-dreamscape-recall-8-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 500,
+    "sortOrder": 5670
+  },
+  {
+    "id": "rw-dreamscape-recall-8-enhancement-xp-component",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 5,
+    "sortOrder": 5671
+  },
+  {
+    "id": "rw-dreamscape-recall-9-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 500,
+    "sortOrder": 5672
+  },
+  {
+    "id": "rw-dreamscape-recall-9-lucky-hero-gear-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 5673
+  },
+  {
+    "id": "rw-dreamscape-recall-10-dream-odyssey-avatar-frame",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "dream-odyssey-avatar-frame",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5674
+  },
+  {
+    "id": "rw-dreamscape-recall-11-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 5675
+  },
+  {
+    "id": "rw-dreamscape-recall-11-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 1,
+    "sortOrder": 5676
+  },
+  {
+    "id": "rw-dreamscape-recall-11-hardened-alloy",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "hardened-alloy",
+    "tile": "blue",
+    "quantity": 1500,
+    "sortOrder": 5677
+  },
+  {
+    "id": "rw-dreamscape-recall-12-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 5678
+  },
+  {
+    "id": "rw-dreamscape-recall-12-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 1,
+    "sortOrder": 5679
+  },
+  {
+    "id": "rw-dreamscape-recall-12-polishing-solution",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "polishing-solution",
+    "tile": "purple",
+    "quantity": 15,
+    "sortOrder": 5680
+  },
+  {
+    "id": "rw-dreamscape-recall-13-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 5681
+  },
+  {
+    "id": "rw-dreamscape-recall-13-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 1,
+    "sortOrder": 5682
+  },
+  {
+    "id": "rw-dreamscape-recall-13-design-plans",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "design-plans",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 5683
+  },
+  {
+    "id": "rw-dreamscape-recall-14-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 5684
+  },
+  {
+    "id": "rw-dreamscape-recall-14-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 1,
+    "sortOrder": 5685
+  },
+  {
+    "id": "rw-dreamscape-recall-14-chief-gear-materials-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5686
+  },
+  {
+    "id": "rw-dreamscape-recall-15-recall-road-nameplate",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-nameplate",
+    "tile": "none",
+    "quantity": 1,
+    "sortOrder": 5687
+  },
+  {
+    "id": "rw-dreamscape-recall-16-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1500,
+    "sortOrder": 5688
+  },
+  {
+    "id": "rw-dreamscape-recall-16-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 1,
+    "sortOrder": 5689
+  },
+  {
+    "id": "rw-dreamscape-recall-16-hardened-alloy",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "hardened-alloy",
+    "tile": "blue",
+    "quantity": 2500,
+    "sortOrder": 5690
+  },
+  {
+    "id": "rw-dreamscape-recall-17-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1500,
+    "sortOrder": 5691
+  },
+  {
+    "id": "rw-dreamscape-recall-17-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 1,
+    "sortOrder": 5692
+  },
+  {
+    "id": "rw-dreamscape-recall-17-polishing-solution",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "polishing-solution",
+    "tile": "purple",
+    "quantity": 25,
+    "sortOrder": 5693
+  },
+  {
+    "id": "rw-dreamscape-recall-18-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1500,
+    "sortOrder": 5694
+  },
+  {
+    "id": "rw-dreamscape-recall-18-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 1,
+    "sortOrder": 5695
+  },
+  {
+    "id": "rw-dreamscape-recall-18-design-plans",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "design-plans",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5696
+  },
+  {
+    "id": "rw-dreamscape-recall-19-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1500,
+    "sortOrder": 5697
+  },
+  {
+    "id": "rw-dreamscape-recall-19-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 1,
+    "sortOrder": 5698
+  },
+  {
+    "id": "rw-dreamscape-recall-19-chief-gear-materials-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 5699
+  },
+  {
+    "id": "rw-dreamscape-recall-20-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 5000,
+    "sortOrder": 5700
+  },
+  {
+    "id": "rw-dreamscape-recall-20-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 10,
+    "sortOrder": 5701
+  },
+  {
+    "id": "rw-dreamscape-recall-20-chief-gear-materials-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5702
+  },
+  {
+    "id": "rw-dreamscape-recall-21-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 5703
+  },
+  {
+    "id": "rw-dreamscape-recall-21-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 2,
+    "sortOrder": 5704
+  },
+  {
+    "id": "rw-dreamscape-recall-21-hardened-alloy",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "hardened-alloy",
+    "tile": "blue",
+    "quantity": 2500,
+    "sortOrder": 5705
+  },
+  {
+    "id": "rw-dreamscape-recall-22-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 5706
+  },
+  {
+    "id": "rw-dreamscape-recall-22-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 2,
+    "sortOrder": 5707
+  },
+  {
+    "id": "rw-dreamscape-recall-22-polishing-solution",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "polishing-solution",
+    "tile": "purple",
+    "quantity": 25,
+    "sortOrder": 5708
+  },
+  {
+    "id": "rw-dreamscape-recall-23-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 5709
+  },
+  {
+    "id": "rw-dreamscape-recall-23-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 2,
+    "sortOrder": 5710
+  },
+  {
+    "id": "rw-dreamscape-recall-23-design-plans",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "design-plans",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5711
+  },
+  {
+    "id": "rw-dreamscape-recall-24-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 5712
+  },
+  {
+    "id": "rw-dreamscape-recall-24-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 2,
+    "sortOrder": 5713
+  },
+  {
+    "id": "rw-dreamscape-recall-24-chief-gear-materials-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 5714
+  },
+  {
+    "id": "rw-dreamscape-recall-25-ninja-meow",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "ninja-meow",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5715
+  },
+  {
+    "id": "rw-dreamscape-recall-26-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 5716
+  },
+  {
+    "id": "rw-dreamscape-recall-26-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 2,
+    "sortOrder": 5717
+  },
+  {
+    "id": "rw-dreamscape-recall-26-hardened-alloy",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "hardened-alloy",
+    "tile": "blue",
+    "quantity": 2500,
+    "sortOrder": 5718
+  },
+  {
+    "id": "rw-dreamscape-recall-27-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 5719
+  },
+  {
+    "id": "rw-dreamscape-recall-27-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 2,
+    "sortOrder": 5720
+  },
+  {
+    "id": "rw-dreamscape-recall-27-polishing-solution",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "polishing-solution",
+    "tile": "purple",
+    "quantity": 25,
+    "sortOrder": 5721
+  },
+  {
+    "id": "rw-dreamscape-recall-28-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 5722
+  },
+  {
+    "id": "rw-dreamscape-recall-28-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 2,
+    "sortOrder": 5723
+  },
+  {
+    "id": "rw-dreamscape-recall-28-design-plans",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "design-plans",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5724
+  },
+  {
+    "id": "rw-dreamscape-recall-29-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 5725
+  },
+  {
+    "id": "rw-dreamscape-recall-29-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 2,
+    "sortOrder": 5726
+  },
+  {
+    "id": "rw-dreamscape-recall-29-chief-gear-materials-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 5727
+  },
+  {
+    "id": "rw-dreamscape-recall-30-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 5000,
+    "sortOrder": 5728
+  },
+  {
+    "id": "rw-dreamscape-recall-30-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 10,
+    "sortOrder": 5729
+  },
+  {
+    "id": "rw-dreamscape-recall-30-chief-gear-materials-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5730
+  },
+  {
+    "id": "rw-dreamscape-recall-31-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 5731
+  },
+  {
+    "id": "rw-dreamscape-recall-31-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 2,
+    "sortOrder": 5732
+  },
+  {
+    "id": "rw-dreamscape-recall-31-hardened-alloy",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "hardened-alloy",
+    "tile": "blue",
+    "quantity": 2500,
+    "sortOrder": 5733
+  },
+  {
+    "id": "rw-dreamscape-recall-32-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 5734
+  },
+  {
+    "id": "rw-dreamscape-recall-32-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 2,
+    "sortOrder": 5735
+  },
+  {
+    "id": "rw-dreamscape-recall-32-polishing-solution",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "polishing-solution",
+    "tile": "purple",
+    "quantity": 25,
+    "sortOrder": 5736
+  },
+  {
+    "id": "rw-dreamscape-recall-33-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 5737
+  },
+  {
+    "id": "rw-dreamscape-recall-33-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 2,
+    "sortOrder": 5738
+  },
+  {
+    "id": "rw-dreamscape-recall-33-design-plans",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "design-plans",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5739
+  },
+  {
+    "id": "rw-dreamscape-recall-34-gems",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 5740
+  },
+  {
+    "id": "rw-dreamscape-recall-34-recall-road-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "recall-road-chest",
+    "tile": "none",
+    "quantity": 2,
+    "sortOrder": 5741
+  },
+  {
+    "id": "rw-dreamscape-recall-34-chief-gear-materials-chest",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 5742
+  },
+  {
+    "id": "rw-dreamscape-recall-35-cloud-fantasy",
+    "eventTypeId": "dreamscape",
+    "list": "recall",
+    "itemId": "cloud-fantasy",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5743
+  },
+  {
+    "id": "rw-officer-project-targets-14-800-meat-10k",
+    "eventTypeId": "officer-project",
+    "list": "targets",
+    "itemId": "meat-10k",
+    "tile": "blue",
+    "quantity": 25,
+    "sortOrder": 5744
+  },
+  {
+    "id": "rw-officer-project-targets-14-800-wood-10k",
+    "eventTypeId": "officer-project",
+    "list": "targets",
+    "itemId": "wood-10k",
+    "tile": "blue",
+    "quantity": 25,
+    "sortOrder": 5745
+  },
+  {
+    "id": "rw-officer-project-targets-14-800-coal-10k",
+    "eventTypeId": "officer-project",
+    "list": "targets",
+    "itemId": "coal-10k",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 5746
+  },
+  {
+    "id": "rw-officer-project-targets-14-800-iron-10k",
+    "eventTypeId": "officer-project",
+    "list": "targets",
+    "itemId": "iron-10k",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 5747
+  },
+  {
+    "id": "rw-officer-project-targets-82-000-hero-xp-1k",
+    "eventTypeId": "officer-project",
+    "list": "targets",
+    "itemId": "hero-xp-1k",
+    "tile": "green",
+    "quantity": 12,
+    "sortOrder": 5748
+  },
+  {
+    "id": "rw-officer-project-targets-82-000-speedup-construction-5m",
+    "eventTypeId": "officer-project",
+    "list": "targets",
+    "itemId": "speedup-construction-5m",
+    "tile": "green",
+    "quantity": 32,
+    "sortOrder": 5749
+  },
+  {
+    "id": "rw-officer-project-targets-82-000-speedup-research-5m",
+    "eventTypeId": "officer-project",
+    "list": "targets",
+    "itemId": "speedup-research-5m",
+    "tile": "green",
+    "quantity": 32,
+    "sortOrder": 5750
+  },
+  {
+    "id": "rw-officer-project-targets-82-000-speedup-training-5m",
+    "eventTypeId": "officer-project",
+    "list": "targets",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 32,
+    "sortOrder": 5751
+  },
+  {
+    "id": "rw-officer-project-targets-170-000-gems",
+    "eventTypeId": "officer-project",
+    "list": "targets",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 3800,
+    "sortOrder": 5752
+  },
+  {
+    "id": "rw-officer-project-targets-170-000-secured-resource-supply-chest-10k",
+    "eventTypeId": "officer-project",
+    "list": "targets",
+    "itemId": "secured-resource-supply-chest-10k",
+    "tile": "green",
+    "quantity": 440,
+    "sortOrder": 5753
+  },
+  {
+    "id": "rw-officer-project-targets-170-000-meat-10k",
+    "eventTypeId": "officer-project",
+    "list": "targets",
+    "itemId": "meat-10k",
+    "tile": "blue",
+    "quantity": 220,
+    "sortOrder": 5754
+  },
+  {
+    "id": "rw-officer-project-targets-170-000-wood-10k",
+    "eventTypeId": "officer-project",
+    "list": "targets",
+    "itemId": "wood-10k",
+    "tile": "blue",
+    "quantity": 220,
+    "sortOrder": 5755
+  },
+  {
+    "id": "rw-officer-project-targets-339-000-charm-design",
+    "eventTypeId": "officer-project",
+    "list": "targets",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 13,
+    "sortOrder": 5756
+  },
+  {
+    "id": "rw-officer-project-targets-339-000-officer-project-ticket",
+    "eventTypeId": "officer-project",
+    "list": "targets",
+    "itemId": "officer-project-ticket",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5757
+  },
+  {
+    "id": "rw-officer-project-targets-339-000-mythic-exploration-manual",
+    "eventTypeId": "officer-project",
+    "list": "targets",
+    "itemId": "mythic-exploration-manual",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5758
+  },
+  {
+    "id": "rw-officer-project-targets-339-000-mythic-expedition-skill-manual",
+    "eventTypeId": "officer-project",
+    "list": "targets",
+    "itemId": "mythic-expedition-skill-manual",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5759
+  },
+  {
+    "id": "rw-svs-ranking-401-450-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1700,
+    "sortOrder": 5760
+  },
+  {
+    "id": "rw-svs-ranking-401-450-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 25,
+    "sortOrder": 5761
+  },
+  {
+    "id": "rw-svs-ranking-401-450-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 35,
+    "sortOrder": 5762
+  },
+  {
+    "id": "rw-svs-ranking-401-450-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 150,
+    "sortOrder": 5763
+  },
+  {
+    "id": "rw-svs-ranking-451-500-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1100,
+    "sortOrder": 5764
+  },
+  {
+    "id": "rw-svs-ranking-451-500-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 18,
+    "sortOrder": 5765
+  },
+  {
+    "id": "rw-svs-ranking-451-500-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 25,
+    "sortOrder": 5766
+  },
+  {
+    "id": "rw-svs-ranking-451-500-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 125,
+    "sortOrder": 5767
+  },
+  {
+    "id": "rw-svs-ranking-501-550-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 800,
+    "sortOrder": 5768
+  },
+  {
+    "id": "rw-svs-ranking-501-550-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5769
+  },
+  {
+    "id": "rw-svs-ranking-501-550-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 20,
+    "sortOrder": 5770
+  },
+  {
+    "id": "rw-svs-ranking-501-550-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 125,
+    "sortOrder": 5771
   }
 ]
