@@ -22,6 +22,11 @@ Read this first in every chat. Roxanne should never have to explain the setup ag
    at 1. Her PC and Chrome are usually open: Claude in Chrome for game guides, the web and the
    live site on her two monitors.
 
+6. Connectors, before any other work: Jira (Atlassian, cloudId 60a08eef-fc1d-44cc-92ba-072907f5e96a, project WSH),
+   Google Drive (her screenshots: folder DriveSyncFiles, id 1fBA3eyRM7yZJJ8Nx8ltlHRs841DBBNre) and Claude in Chrome
+   (her PC). Load their tools with ToolSearch and make one call to each (a JQL search on WSH, a search in that folder,
+   the Chrome tabs). If one is not connected, tell her which in one line and keep working with the rest.
+
 Then read notes/handoff.md (why we are redesigning, where the work stands; notes/history.md is only the
 record of past sessions), and look at the open tickets in Jira: every open item, idea, bug and question is a
 ticket in project WSH on wos-state-hub.atlassian.net (Atlassian connector; cloudId
