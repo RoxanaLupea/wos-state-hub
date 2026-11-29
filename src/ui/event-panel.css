@@ -312,9 +312,10 @@
 .rank-stars { display: inline-flex; align-items: center; justify-content: flex-end; gap: 2px; white-space: nowrap; }
 .rank-stars .note-star { width: 16px; height: 16px; vertical-align: 0; }
 .note-star { width: 1.1em; height: 1.1em; margin-left: 1px; vertical-align: -0.18em; fill: #F0C070; }
-.club-grid { display: grid; grid-template-columns: 56px auto auto auto; justify-content: start; column-gap: 8px; margin-top: 4px; }
+.club-grid { --club-level: 56px; --club-gap: 8px; --club-pad: 6px; --club-tile-gap: 4px;
+  display: grid; grid-template-columns: var(--club-level) auto auto auto; justify-content: start; column-gap: var(--club-gap); margin-top: 4px; }
 .club-level { display: flex; align-items: center; justify-content: flex-end; padding-right: 4px; font-size: 12.5px; font-weight: 800; color: var(--text-muted); }
-.club-cell { display: flex; justify-content: center; gap: 4px; padding: 4px 6px; }
+.club-cell { display: flex; justify-content: center; gap: var(--club-tile-gap); padding: 4px var(--club-pad); }
 .club-cell.free { background: rgba(255, 255, 255, 0.05); }
 .club-cell.silver { background: rgba(170, 205, 255, 0.14); }
 .club-cell.gold { background: rgba(240, 180, 70, 0.24); }
@@ -322,8 +323,8 @@
 .club-grid > .club-cell:nth-last-child(-n+3) { padding-bottom: 6px; border-radius: 0 0 8px 8px; }
 .club-cell.head img { width: 34px; height: 34px; object-fit: contain; border-radius: 6px; }
 @media (max-width: 999.98px) {
-  .club-grid { grid-template-columns: 40px auto auto auto; column-gap: 6px; }
-  .club-cell { gap: 3px; padding: 3px 5px; }
+  .club-grid { --club-level: 40px; --club-gap: 6px; --club-pad: 5px; --club-tile-gap: 3px; }
+  .club-cell { padding-top: 3px; padding-bottom: 3px; }
   .club-cell.head img { width: 30px; height: 30px; }
 }
 .reward-tile img[src*="fishing-mockup"] { inset: 0; width: 100%; height: 100%; border-radius: inherit; }
@@ -343,7 +344,6 @@
 .reward-label small { display: block; font-size: 10px; font-weight: 700; color: var(--text-faint); }
 .reward-items, .reward-flat { display: flex; flex-wrap: wrap; gap: 4px; }
 /* Ends a line of rewards early: the top ranks' extra rewards, then the ones every rank gets. */
-.reward-break { flex-basis: 100%; height: 0; }
 .reward-source { margin: 8px 0 2px; font-size: 11px; font-style: italic; color: var(--text-faint); }
 /* Shops (Roxanne, 27 Nov night): each offer a card drawn like the game's shop cards, in the
    event's colours: snow on top, the item, its limit, the price on a light bar. Three a line,
@@ -708,13 +708,20 @@
    36 px (32 px on a 360 px phone). */
 .event-folds { --rank-column: 52px; }
 @media (max-width: 480px) { .event-folds { --rank-column: 56px; } }
-/* Reward lists, the standard for every event (Roxanne, 27 Nov: "6 works"): six tiles a line,
+/* The tiles keep that size, and the rewards sit a quarter of a tile and a gap further left, so a row longer than six
+   shows all six and the start of the seventh, dimmed (Roxanne, 29 Nov: "Move the gifts more to the left a little, show
+   6 fully and dim on the start of the 7th"): 13 px beside your phone's 36 px tiles, 16 px beside the laptop's 50 px,
+   19 px beside the monitor's 60 px. */
+.event-folds { --reward-shift: 16px; --reward-peek: calc(var(--reward-shift) - 4px); }
+@media (max-width: 480px) { .event-folds { --reward-shift: 13px; } }
+@media (min-width: 1950px) { .event-folds { --reward-shift: 19px; } }
+/* Reward lists, the standard for every event (Roxanne, 27 Nov: "6 works"): six tiles in view,
    as wide together as the panel leaves after the rank column, so every tile on a screen is
-   the same size and the amounts grow with it. Longer rows go onto a second line (the extras
-   first, see rewardLines). Rate lines (a tile and its name) and a timeline's day chests keep
-   their own shape. */
+   the same size and the amounts grow with it. Every row stays on one line, as in the game, and a
+   longer one scrolls sideways (Roxanne, 29 Nov: "keep each on one row"). Rate lines (a tile and
+   its name) and a timeline's day chests keep their own shape. */
 .event-folds .reward-row:not(.day-chests .reward-row):not(.rate-lines .reward-row):not(.with-notes:not(.group-ranking) .reward-row) {
-  grid-template-columns: var(--rank-column) minmax(0, 1fr); gap: 4px;
+  grid-template-columns: calc(var(--rank-column) - var(--reward-shift)) minmax(0, 1fr); gap: 4px;
 }
 /* The rank column fits the widest word of any rank ("Stronghold"); longer ranks break after
    their dash ("2,000–" over "19,999"). */
@@ -722,13 +729,37 @@
    the laptop's 50 px and about 22 px beside the monitor's 60 px (Roxanne, 27 Nov: "the numbers are
    still tiny"). A label that still does not fit is made smaller by fitRewardLabels (main.ts). */
 .event-folds .rewards-fold, .event-folds .missions-tab { container-type: inline-size; }
+/* Every list that holds reward rows is its own measure, so its labels come out the same size as every other list's
+   (Roxanne, 29 Nov: "Some of the fonts are huge too ... the text from the gifts has to be the same everywhere too, same
+   alignment, centered"); lists outside a rewards fold (Winter Siege's tiers, KoI's targets, Dreamscape's chapters) were
+   measured against the whole screen. */
+.event-folds :has(> .reward-row) { container-type: inline-size; }
+/* Lucky Wheel's chances too: the same size and centred, like every other reward label. */
+.event-folds .rate-lines .reward-row > .reward-label { font-size: var(--reward-label-size); text-align: center; }
+/* Ice Fishing Club's tracks are a type of their own, always four rewards a level, so its tiles fill the row's width
+   four across and its level numbers grow with them (Roxanne, 29 Nov: "Also fix ice fishing club sizes", then "The ice
+   fishing club type of rewards are always gonna be 4 on 1 row so they can be bigger, the numbers in front too, it's a
+   different type of rewards"). */
+.event-folds .club-grid { container-type: inline-size;
+  --club-tile: calc((100cqw - var(--club-level) - 6 * var(--club-pad) - 3 * var(--club-gap) - var(--club-tile-gap)) / 4); }
+.event-folds .club-cell > .reward-tile { width: var(--club-tile); height: auto; aspect-ratio: 1;
+  border-radius: 16%; container-type: inline-size; }
+.event-folds .club-cell > .reward-tile .tile-top { font-size: 16cqw; }
+.event-folds .club-cell > .reward-tile .tile-qty { font-size: 20cqw; }
+.event-folds .club-level { justify-content: center; padding-right: 0; font-size: calc(var(--club-tile) * 0.36); }
+/* One label size on a screen, the one the widest label anywhere fits (KoI's "301–500"), so every list in every event
+   reads the same (Roxanne, 29 Nov: "the text from the gifts has to be the same everywhere too", then "A of course"):
+   12.5 px on a phone, 11 px on a computer. */
+.event-folds { --reward-label-size: 11px; }
+@media (max-width: 480px) { .event-folds { --reward-label-size: 12.5px; } }
+.event-folds .reward-row:not(.day-chests .reward-row) > .reward-label { font-size: var(--reward-label-size); }
 .event-folds .reward-row:not(.day-chests .reward-row):not(.rate-lines .reward-row):not(.with-notes:not(.group-ranking) .reward-row) > .reward-label {
-  white-space: normal; overflow-wrap: normal; font-size: calc((100cqw - var(--rank-column) - 24px) / 6 * 0.36);
+  white-space: normal; overflow-wrap: normal; font-size: var(--reward-label-size);
   /* Every label centred in its column, whatever the list (Roxanne, 27 Nov: "we're not consistent"). */
   text-align: center;
   /* Moved 10 px into the panel's margin and kept 10 px from the rewards (Roxanne, 27 Nov: "it's a
      little too close to rewards for my liking"), so the tiles keep their size. */
-  margin-left: -10px; padding-right: 6px;
+  margin-left: calc(-10px - var(--reward-shift) / 2); padding-right: 6px;
 }
 /* Labels and medals as big as the rank column lets them be (Roxanne, 27 Nov: "fix the numbers too.
    See which one is the biggest and how big can it be ... Make them fit", "1, 2, 3 logos too"): the
@@ -736,23 +767,44 @@
    computer's 52 px column at 13 px. A medal is as big as a tile, never wider than the column. */
 .event-folds .ranking-badges { container-type: inline-size; }
 .event-folds .ranking-badges .reward-label .rank-badge {
-  width: min(var(--rank-column), (100cqw - var(--rank-column) - 24px) / 6);
+  width: min(var(--rank-column) - var(--reward-shift), (100cqw - var(--rank-column) - 24px) / 6);
   height: auto; aspect-ratio: 1;
 }
 /* A list with no rank column (and a mission's rewards under its name) keeps the same tiles,
    lined up under the rows' tiles (Roxanne, 27 Nov: "they have no excuse to be bigger ... they all
    start at the same left coordinates"). */
-.event-folds .reward-flat:not(.day-chests .reward-flat), .event-folds .mission-row > .reward-items { padding-left: calc(var(--rank-column) + 4px); }
+/* As a margin, not a padding, so a row that scrolls starts at the tiles' edge instead of sliding into the rank column. */
+.event-folds .reward-flat:not(.day-chests .reward-flat), .event-folds .mission-row > .reward-items:not(.day-chests .reward-items):not(.rate-lines .reward-items) { margin-left: calc(var(--rank-column) - var(--reward-shift) + 4px - var(--reward-shift)); }
 .event-folds .reward-items:not(.day-chests .reward-items):not(.rate-lines .reward-items),
 .event-folds .reward-flat:not(.day-chests .reward-flat) {
-  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px;
+  /* Six tiles across the row's own width, so every list's tiles are the same size (Roxanne, 29 Nov: "they should have the
+     same sizes everywhere, to fit 6 fully"). */
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 20px) / 6); gap: 4px;
+  /* The row reaches a peek further left than the tiles' starting line, so what scrolls past that line shows dimmed to
+     its left, while every row's tiles start on the same line (Roxanne, 29 Nov: "I don't like to fade a row on the left
+     where the other rows are fully displayed, so I would fade if starting fron that point to the left"). */
+  margin-left: calc(-1 * var(--reward-shift)); padding-left: var(--reward-shift); padding-right: var(--reward-shift);
+  /* Wherever it is let go, a scrolled row settles with a tile on that starting line, its tiles under the other rows'. */
+  scroll-snap-type: x mandatory; scroll-padding-left: var(--reward-shift);
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none;
 }
+.event-folds :is(.reward-items, .reward-flat)::-webkit-scrollbar { display: none; }
+/* A row that scrolls: the start of the next reward shows dimmed past the six, and once scrolled, what went past the
+   starting line shows dimmed to its left, the same on both sides. */
+.event-folds :is(.reward-items, .reward-flat).more-right {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--reward-peek)), rgba(0, 0, 0, .45) calc(100% - var(--reward-peek)), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - var(--reward-peek)), rgba(0, 0, 0, .45) calc(100% - var(--reward-peek)), transparent); }
+.event-folds :is(.reward-items, .reward-flat).more-left {
+  -webkit-mask-image: linear-gradient(to right, transparent, rgba(0, 0, 0, .45) var(--reward-peek), #000 var(--reward-peek));
+  mask-image: linear-gradient(to right, transparent, rgba(0, 0, 0, .45) var(--reward-peek), #000 var(--reward-peek)); }
+.event-folds :is(.reward-items, .reward-flat).more-left.more-right {
+  -webkit-mask-image: linear-gradient(to right, transparent, rgba(0, 0, 0, .45) var(--reward-peek), #000 var(--reward-peek), #000 calc(100% - var(--reward-peek)), rgba(0, 0, 0, .45) calc(100% - var(--reward-peek)), transparent);
+  mask-image: linear-gradient(to right, transparent, rgba(0, 0, 0, .45) var(--reward-peek), #000 var(--reward-peek), #000 calc(100% - var(--reward-peek)), rgba(0, 0, 0, .45) calc(100% - var(--reward-peek)), transparent); }
 .event-folds :is(.reward-items, .reward-flat):not(.day-chests *):not(.rate-lines .reward-items) > .reward-tile {
-  width: 100%; height: auto; aspect-ratio: 1; border-radius: 16%; container-type: inline-size;
+  width: 100%; height: auto; aspect-ratio: 1; border-radius: 16%; container-type: inline-size; scroll-snap-align: start;
 }
 .event-folds :is(.reward-items, .reward-flat):not(.day-chests *):not(.rate-lines .reward-items) > .reward-tile .tile-top { font-size: 16cqw; }
 .event-folds :is(.reward-items, .reward-flat):not(.day-chests *):not(.rate-lines .reward-items) > .reward-tile .tile-qty { font-size: 20cqw; }
-.event-folds .reward-break { grid-column: 1 / -1; height: 0; margin-bottom: -4px; }
 
 /* The dots between a timeline's points (layOutTimelineDots): the preparation's grow toward each
    point where something is done, as on the calendar; the shop's extra day is a dashed line. */

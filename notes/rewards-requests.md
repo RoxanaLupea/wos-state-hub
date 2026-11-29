@@ -110,9 +110,27 @@ rephrased. Where a message answers a question, the question is in brackets befor
 59. "ok, are you sure that's all, seems like there should be at least one more row for the
     ordinary shop"
 
+60. (29 Nov night, replaces the second lines of 23, 24 and 28 Nov) "we should display the rewards on one row, like
+    in game, and be able to scroll the rows, still show 6, but keep each on one row"
+
+61. "Move the gifts more to the left a little, show 6 fully and dim on the start of the 7th"
+62. "I don't like to fade a row on the left where the other rows are fully displayed, so I would fade if starting fron
+    that point to the left"
+
+63. "I see rewards that are still too big on some things, they should have the same sizes everywhere, to fit 6 fully,
+    some of those renders are scary, also, chapter 1 is Ch. 1"
+
+64. "Some of the fonts are huge too and idk why, the text from the gifts has to be the same everywhere too, same
+    alignment, centered, use the 1,2,3 images for ranking rewards, what is happening with those?"
+65. (one smaller size on each screen, or full size with ranges broken after the dash) "A of course, b is a problem"
+
+66. (are Winter Siege's Stronghold Conquest rows 1 to 6 ranks, to get the 1, 2, 3 medals?) "No"
+67. "Also fix ice fishing club sizes"
+
+68. "The ice fishing club type of rewards are always gonna be 4 on 1 row so they can be bigger, the numbers in front
+    too, it's a different type of rewards"
+
 ## Questions to her still open
 
-- Fishing's ranks with 7 rewards: how should the 7 sit? (built for now as 3 on the first line, 4 on
-  the second; not confirmed)
 - How many days old is 1458? (the Champion Shop's amounts depend on the state's age; saved are
   the amounts for states over 448 days)

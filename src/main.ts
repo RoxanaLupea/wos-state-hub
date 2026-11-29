@@ -1958,6 +1958,7 @@ function draw(): void {
   // it is hidden, so the sheet can fade at its edges into the same background.
   app.classList.toggle('sheet-open', view.isPanelOpen && view.openPage === 'calendar');
   watchScrollEdges(app);
+  watchSidewaysEdges(app);
   layOutTimelineDots(app);
   drawFoundryResults(app);
   fitRewardLabels(app);
@@ -2158,6 +2159,22 @@ function watchScrollEdges(app: HTMLElement): void {
     };
     update();
     box.addEventListener('scroll', update, { passive: true });
+  }
+}
+
+// A reward row longer than the six in view scrolls sideways and fades at the side where more rewards are (Roxanne,
+// 29 Nov: "keep each on one row").
+// The same more-left and more-right fades as the tab rows and tables (shell.css), shorter so the sixth tile still shows.
+const REWARD_ROWS = '.event-folds .reward-items, .event-folds .reward-flat';
+function watchSidewaysEdges(app: HTMLElement): void {
+  for (const row of Array.from(app.querySelectorAll<HTMLElement>(REWARD_ROWS))) {
+    const update = () => {
+      const scrolls = getComputedStyle(row).overflowX === 'auto' && row.scrollWidth > row.clientWidth + 1;
+      row.classList.toggle('more-left', scrolls && row.scrollLeft > 1);
+      row.classList.toggle('more-right', scrolls && row.scrollLeft + row.clientWidth < row.scrollWidth - 1);
+    };
+    update();
+    row.addEventListener('scroll', update, { passive: true });
   }
 }
 

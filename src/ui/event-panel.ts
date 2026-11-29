@@ -10,7 +10,8 @@ import {
   eventTypeLabel, itemImageFile, itemLabel, itemName, phaseName, playerRequirement,
   pointSourceDayName, pointSourceTask, pointSourcesForDay, pointSourcesInList, pointsNote,
   pointsTitle, rewardsOf, type PointSource, type RewardRow
-, listTitle, seasonOf, buildingsOf, buildingName, buildingDescription, buildingBonusName, membersRewardsTitle
+, listTitle, seasonOf, buildingsOf, buildingName, buildingDescription, buildingBonusName, membersRewardsTitle,
+  dayNameOf
 } from '../data/catalog.ts';
 import { clockText, nowMinute, shownDayOf } from '../calendar/time-mode.ts';
 import { spanText } from '../calendar/spans.ts';
@@ -181,14 +182,17 @@ function rewardTile(row: RewardRow): string {
     '</span>';
 }
 
-// The chests a day of an event unlocks, opened from that day's row in the timeline.
-export function dayChests(eventTypeId: string, dayNumber: number): string {
-  const chests = rewardsOf(eventTypeId, 'chests', String(dayNumber));
-  if (!chests.length) return '';
-
-  let html = '<div class="reward-sub">Daily Chests</div>' +
-    `<div class="reward-flat">${chests.map(rewardTile).join('')}</div>`;
-
+// An event's daily chests, every day one under the other, in its Rewards tab (Roxanne, 29 Nov: "they shouldn't be in
+// the timeline, we have a separate rewards tabs", "Or we show them for all days, without a tab per day"): each day's
+// name over its chests in one row, then the extra chest tiers its expert adds (Showdown's Baldur).
+function dailyChests(eventTypeId: string, rows: RewardRow[]): string {
+  const days: string[] = [];
+  for (const row of rows) if (!days.includes(row.band)) days.push(row.band);
+  let html = days.map(day => {
+    const name = dayNameOf(eventTypeId, Number(day)) || 'Day ' + day;
+    return `<div class="reward-sub">${escapeForPage(name)}</div>` +
+      `<div class="reward-flat">${rows.filter(row => row.band === day).map(rewardTile).join('')}</div>`;
+  }).join('');
   const extra = rewardsOf(eventTypeId, 'expert');
   const host = EXPERT_CHEST_HOSTS[eventTypeId];
   if (extra.length) {
@@ -198,10 +202,10 @@ export function dayChests(eventTypeId: string, dayNumber: number): string {
       `${escapeForPage(host ? host.name : 'Expert')}</div>` +
       `<div class="reward-flat">${extra.map(rewardTile).join('')}</div>`;
   }
-  if (chests.some(row => row.source === 'guides')) {
-    html += '<p class="reward-source">From guides, not checked in game yet.</p>';
+  if (rows.some(row => row.source === 'guides')) {
+    html += '<p class="reward-source">Some days are from guides, not checked in game yet.</p>';
   }
-  return `<div class="day-chests">${html}</div>`;
+  return html;
 }
 
 // The missions of an event and what each pays, with a tab per kind when it has more
@@ -294,9 +298,6 @@ function withRankBadges(body: string, extraClass = '', medals = true): string {
   return `<div class="ranking-badges${extraClass ? ' ' + extraClass : ''}">${drawn}</div>`;
 }
 
-// The most rewards a phone fits on one line.
-const REWARDS_PER_PHONE_LINE = 6;
-
 function rewardLines(rows: RewardRow[]): string {
   const order: string[] = [];
   const byLabel = new Map<string, RewardRow[]>();
@@ -304,43 +305,21 @@ function rewardLines(rows: RewardRow[]): string {
     if (!byLabel.has(row.rowLabel)) { byLabel.set(row.rowLabel, []); order.push(row.rowLabel); }
     byLabel.get(row.rowLabel)?.push(row);
   }
-  // The rewards every rank gets, so the top ranks' extra rewards can go on a line above them
-  // (Roxanne, 27 Nov: "first row the skins and mithril and the rest on the 2nd row, like the
-  // rest of the lines").
-  // The practice for every list whose rows run over one line (Roxanne, 27 Nov: "keep it as a
-  // practice for other rewards that overflow"), when the shared rewards make a line of their own.
+  // The rewards every rank gets, which come after a rank's own (Roxanne, 27 Nov: "first row the skins and mithril and
+  // the rest on the 2nd row").
   const everyRank = Array.from(new Set(rows.map(row => row.itemId)))
     .filter(itemId => order.every(label => (byLabel.get(label) ?? []).some(row => row.itemId === itemId)));
-  const extrasOnOwnLine = order.length > 1 && everyRank.length > 1 &&
-    order.some(label => (byLabel.get(label) ?? []).length > REWARDS_PER_PHONE_LINE);
-  const anyRowOverflows = order.some(label => (byLabel.get(label) ?? []).length > REWARDS_PER_PHONE_LINE);
+  // Only in a list where a row is longer than the six in view, as when those rows took a second line.
+  const extrasFirst = order.length > 1 && everyRank.length > 1 && order.some(label => (byLabel.get(label) ?? []).length > 6);
   return order.map(label => {
     const inRow = byLabel.get(label) ?? [];
+    // Every row on one line, as in the game, six in view and the rest a sideways scroll away (Roxanne, 29 Nov: "we
+    // should display the rewards on one row, like in game, and be able to scroll the rows, still show 6, but keep each
+    // on one row"); replaces the second lines of 27 and 28 Nov. A rank's own rewards still come before the ones every
+    // rank gets.
     const extras = inRow.filter(row => !everyRank.includes(row.itemId));
     const shared = inRow.filter(row => everyRank.includes(row.itemId));
-    // A row with no extras of its own that still runs over a line (Fishing's 7, Showdown's daily 8)
-    // splits into two even lines, the shorter first, so no line is left with a single reward.
-    const half = Math.floor(inRow.length / 2);
-    // An event whose rewards split by colour (Foundry): every member's rewards break before the
-    // first blue tile, a combatant's before the first tile that is not gold.
-    const eventType = eventTypeById(inRow[0]?.eventTypeId ?? '');
-    // Skins first, then the rewards every rank gets (Fishing): the break comes after the skins.
-    // By colour only in a list where a row runs over a line (Showdown's Daily, Foundry's), every row of that
-    // list alike; lists whose rows all fit stay one line (Showdown's Star and Ranking).
-    // Showdown's Daily, 4 and 4 (Roxanne, 28 Nov: "4 and 4 works this time because the second row is all resources").
-    const tileBreak = eventType?.rewardLinesEven && inRow.length > REWARDS_PER_PHONE_LINE ? half
-      : eventType?.rewardLinesByTile && anyRowOverflows
-      ? inRow.findIndex(row => row.section.startsWith('personal') ? row.tile !== 'orange' : row.tile === 'blue')
-      // Fishing, split 4 and 3 by colour as Foundry (Roxanne, 28 Nov night: "So again, 4 and 3"): the skins and the
-      // gems on the first line, the blue rewards under them.
-      : eventType?.skinsOnTop && inRow[0]?.tile === 'none' ? inRow.findIndex(row => row.tile === 'blue') : -1;
-    const tiles = tileBreak > 0
-      ? inRow.slice(0, tileBreak).map(rewardTile).join('') + '<span class="reward-break"></span>' + inRow.slice(tileBreak).map(rewardTile).join('')
-      : extrasOnOwnLine && extras.length && shared.length
-      ? extras.map(rewardTile).join('') + '<span class="reward-break"></span>' + shared.map(rewardTile).join('')
-      : inRow.length > REWARDS_PER_PHONE_LINE
-        ? inRow.slice(0, half).map(rewardTile).join('') + '<span class="reward-break"></span>' + inRow.slice(half).map(rewardTile).join('')
-        : inRow.map(rewardTile).join('');
+    const tiles = (extrasFirst ? extras.concat(shared) : inRow).map(rewardTile).join('');
     const note = inRow[0]?.note ?? '';
     // A star in a note ("+2 ★", Alliance Championship's Star Rating) is drawn as the
     // game's star (Roxanne, 27 Nov: "we're gonna put 1 star there and be done with it").
@@ -354,6 +333,8 @@ function rewardLines(rows: RewardRow[]): string {
       const value = Number(text.replace(/,/g, ''));
       return rewardAmount((value + 1) % 1000 === 0 ? value + 1 : value);
     };
+    // A chapter is written short (Roxanne, 29 Nov: "chapter 1 is Ch. 1").
+    label = label.replace(/^Chapter\s+(?=\d)/, 'Ch. ');
     const range = label.match(/^(\d{1,3}(?:,\d{3})+)[–-](\d{1,3}(?:,\d{3})+)$/);
     const from = label.match(/^(\d{1,3}(?:,\d{3})+)\+$/);
     const labelHtml = range ? escapeForPage('≥' + points(range[1])) + '<br>' + escapeForPage('<' + points(range[2]))
@@ -423,6 +404,7 @@ const SHOP_BAND_CURRENCIES: Record<string, string> = {
 // app did.
 function rewardListHtml(list: string, band: string, bandCount: number, shown: RewardRow[],
     eventTypeId: string, listNoteHtml = '', tierTabsHtml = ''): string {
+  if (list === 'chests') return dailyChests(eventTypeId, shown);
   if (list === 'glory') {
     // The big rewards under the game's own name for who wins them, centred (Roxanne, 27 Nov: "the
     // 1 and 2-4 are too vague and should stand at the top with the rewards centered", "why are you
@@ -562,10 +544,10 @@ function rewardsFold(eventTypeId: string, state: RewardViewState, merchant = fal
 
   const present: string[] = [];
   for (const row of all) if (!present.includes(row.list)) present.push(row.list);
-  // Missions and the daily chests have folds of their own.
+  // Missions have a fold of their own; an expert's extra chests show with the daily chests.
   // Showdown's Victory Points per day are what its results are counted with, not a reward (Roxanne, 28 Nov
   // night: "those are the results, aren't they?"): the Total score reads them; Rewards does not show them.
-  const lists = rewardListsOf(eventTypeId, present.filter(one => one !== 'missions' && one !== 'chests' && one !== 'expert' && one !== 'horns' &&
+  const lists = rewardListsOf(eventTypeId, present.filter(one => one !== 'missions' && one !== 'expert' && one !== 'horns' &&
     MERCHANT_LISTS.includes(one) === merchant));
   if (!lists.length) return '';
   const chosenList = state.openList.get(eventTypeId);
@@ -602,7 +584,8 @@ function rewardsFold(eventTypeId: string, state: RewardViewState, merchant = fal
     for (const one of listTabs ? [list] : lists) {
       const oneRows = rewardsOf(eventTypeId, one);
       const oneBands: string[] = [];
-      for (const row of oneRows) if (row.band && !oneBands.includes(row.band)) oneBands.push(row.band);
+      // The daily chests' days are not tabs: every day shows (dailyChests).
+      if (one !== 'chests') for (const row of oneRows) if (row.band && !oneBands.includes(row.band)) oneBands.push(row.band);
       // The alliance's own tier opens first; the other tiers stay one tap away.
       const chosenOne = state.openBand.get(eventTypeId + '|' + one);
       const ownOne = state.ownBand.get(eventTypeId + '|' + one);
@@ -987,8 +970,7 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
     const isTimesRow = Boolean(timesAt) && row.level === 0 && !row.isEndRow && !row.isSideRow &&
       row.label.toLowerCase() === (timesAt?.label ?? '').toLowerCase();
     const timesRows = isTimesRow && timesAt ? timesAt.rows(lineBelow, dotColor) : '';
-    const chestsHtml = row.dayNumber ? dayChests(row.eventTypeId, row.dayNumber) : '';
-    const hasPoints = row.pointSourceIds.length > 0 || Boolean(chestsHtml);
+    const hasPoints = row.pointSourceIds.length > 0;
     const noteHtml = row.note ? `<p class="tree-instructions">${escapeForPage(row.note)}</p>` : '';
 
     // The date only where the day changes; the time on every row.
@@ -1055,7 +1037,7 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
       ` style="--line-below:${lineBelow}` +
       (sideGoesOn && side
         ? `;--side-color:${fadeColorAt(side.occurrence.eventTypeId, sideAt(index + 0.5))}` : '') +
-      `">${noteHtml}${pointRows(row.eventTypeId, sources)}${chestsHtml}</div></details>`;
+      `">${noteHtml}${pointRows(row.eventTypeId, sources)}</div></details>`;
   }).join('');
 
   const dotColors = isPlan || dottedFrom >= 0
