@@ -2204,4 +2204,8 @@ alliance-time forms it opened go to the admin menu (to be designed).
   and bigger rows on the phone. Accepted to build (mockup tools/render/mockups/state-leaderboards.py).
 - The SvS opponent is set on the SvS timeline (Roxanne, 29 Nov: "the opponent in svs will be set from the timeline in the
   matchmaking line"); once set, the Leaderboards tab shows our boards next to theirs.
+- "No, I need it built along with the rest of this, the edit button on the right and we put in the state" (29 Nov).
+- "The cancel and save on the matchmaking are placed wrong. The vs 1252 has to be aligned with matchmaking, #1252 should
+  be red and bigger" (29 Nov): VS #1252 on the Matchmaking line, the state in the opponent's red; Cancel and Save under
+  the line at its right, as for an alliance's plan.
 

@@ -23,21 +23,25 @@ export function svsOpponentEdit(runDate: string): string {
 }
 
 export function svsOpponentFirstRow(options: SvsOpponentOptions): FirstRowPlan | undefined {
+  // On the line, after Matchmaking (Roxanne, 29 Nov: "The vs 1252 has to be aligned with matchmaking, #1252 should be
+  // red and bigger"); while it is set, Cancel and Save sit under the line at its right, as for an alliance's plan.
   if (options.isEditing && options.mayEdit) {
     const save = saveWord('Save').replace('type="submit"', `type="submit" form="${SVS_OPPONENT_FORM_ID}"`);
     return {
-      button: `<span class="svs-opponent-actions">${cancelWord()}${save}</span>`, banner: '',
+      button: '', banner: '',
       after: `<form class="svs-opponent editing" id="${SVS_OPPONENT_FORM_ID}" data-form="svs-opponent"` +
-        ` data-key="${escapeForPage(options.runDate + '|' + options.resultId)}"><span class="svs-opponent-vs">VS #</span>` +
-        `<input class="svs-opponent-field" name="opponent_state" inputmode="numeric" autocomplete="off" maxlength="5"` +
-        ` value="${options.opponentState ?? ''}" aria-label="Opponent's state">` +
-        '<p class="form-message" data-form-message></p></form>'
+        ` data-key="${escapeForPage(options.runDate + '|' + options.resultId)}"><span class="svs-opponent-vs">VS</span>` +
+        '<span class="svs-opponent-state">#<input class="svs-opponent-field" name="opponent_state" inputmode="numeric"' +
+        ` autocomplete="off" maxlength="5" value="${options.opponentState ?? ''}" aria-label="Opponent's state"></span>` +
+        '<p class="form-message" data-form-message></p></form>' +
+        `<span class="svs-opponent-actions">${cancelWord()}${save}</span>`
     };
   }
   if (!options.opponentState && !options.mayEdit) return undefined;
   return {
     button: options.mayEdit ? editButton(svsOpponentEdit(options.runDate)).replace('class="edit-button"', 'class="edit-button svs-opponent-edit"') : '',
     banner: '',
-    after: options.opponentState ? `<span class="svs-opponent"><span class="svs-opponent-vs">VS</span> #${options.opponentState}</span>` : ''
+    after: options.opponentState ? `<span class="svs-opponent"><span class="svs-opponent-vs">VS</span>` +
+      `<span class="svs-opponent-state">#${options.opponentState}</span></span>` : ''
   };
 }
