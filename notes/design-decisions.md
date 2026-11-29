@@ -2312,3 +2312,15 @@ alliance-time forms it opened go to the admin menu (to be designed).
   Monthly Card and Sign-in & Earn: "ignore these cause they're on all the time"). Weekly Benefits Card: "irrelevant".
 - Her in-game screenshots decide the dates; other sources only fill in what they don't show (Roxanne, 30 Nov, on Artisan's
   Trove: "these are ss from in game, so they're correct so try to figure out how long it lasts to determine when it starts").
+- The game is always right (Roxanne, 30 Nov: "Game is always right"); the Hub must match what the game showed ("The hub
+  should have already be in sync with the game"). Torxim "doesn't seem to have good dates for many things"; the minigames
+  were added when they were on in 1458, and 1252 has a different schedule.
+- Her Top-up Center screenshots show every relevant tab; the tabs to the right are always there (Roxanne, 30 Nov: "i take
+  ss of all the relevant tabs, everything that's to the right is there all the time"). So a pack missing from a set of her
+  screenshots was not on then. The Regular Pack tab (weekly limits) is always on and is not added ("No").
+- A pack whose start is not seen gets the shortest length the screenshots prove, corrected later (Roxanne, 30 Nov: Combat
+  Medic Pack "It's at least 2 days, maybe 3, so add it as 3 and we'll see in the next weeks"; Custom Artistry Chest "So it
+  is 2 days for sure, add it as that and we correct it later if it proves to be on for 3 or more").
+- To add (Roxanne, 30 Nov): Custom Armament Chest ("Add it"), Dawn Market ("Add it"), Conqueror Pack ("Add it like that",
+  26–28 Nov). Exclusive Gear Enhancement Special runs 23–29 Nov as the game showed. Custom Pet Chest: "We'll see in less
+  than 1h if this repeats next week too".
