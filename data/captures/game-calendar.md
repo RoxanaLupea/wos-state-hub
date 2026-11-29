@@ -49,7 +49,7 @@ Top-up Center (each bought once):
 - More tabs not shown: Starter Booster, Refined Fire Crystal.
 - So these end at 00:00 UTC on 30 Nov, and Custom Artistry Chest at 00:00 UTC on 1 Dec.
 
-## Seen 29 Nov 2026 (her main account, 17:54–17:57 UTC)
+## Seen 29 Nov 2026, 17:54–17:57 UTC (which account is not confirmed: the gem count, 244,417, is close to her 1252 account's)
 Source: her screenshots, events/2026-11-29-*.png on the screenshots branch.
 - Harvests and Feasts: 1d 06:03 left at 17:56 UTC, so it ends 1 Dec 00:00 UTC. Tabs: Fertile Symphony, Top-up
   Benefits, Gourmet Quest, Harvest Festival.
