@@ -117,7 +117,8 @@ ticket descriptions with pictures and everything, data, requirements").
   items in orange, Valeria's in red, the rest blue; the Common Expert Sigil's price shows "?", WSH-56), Officer Project,
   Mercenary Prestige stage reward data, the epic shard and Mercenary Contract pictures, and the notes. Screenshots branch
   pushed too (21b80d7).
-- The Mercenary Prestige panel mockup is on the branch mercenary-panel (not live; WSH-16's comment says what is open). Its
+- The Mercenary Prestige panel mockup is on the branch mercenary-panel (not live; WSH-16's comment says what is open); work
+  on it there only when she picks the Mercenary panel up again. The next chat's work (WSH-57) is done on main. Its
   switches window.__mercMock and window.__moreLook (look 'count') are mockup only and come out when it is built.
 
 ## Renders
