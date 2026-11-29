@@ -133,6 +133,65 @@ UNIT_BOARDS = os.environ.get('UNIT_BOARDS', '').split(',')
 SINGLE = os.environ.get('SINGLE') == '1'
 WIDE_COLS = int(os.environ.get('WIDE_COLS', '4'))
 COUNT = int(os.environ.get('COUNT', '20'))
+
+SHEET_JS = r"""
+() => {
+  // The boards' priority list (Roxanne, 29 Nov: "I also want to be able to pick in which order I see them. So move items up
+  // and down a priority list"; "20-25 are labyrinth stages and we will display them separately at the bottom"; "I still want
+  // to order them in both phone and pc"). Built like the calendar's "Show on the calendar".
+  const phone = innerWidth < 900;
+  const all = ['Personal Power', 'Alliance Power', 'Troop Power', 'Kill Count', 'Alliance Kills', 'Migrant Score',
+    'Island Prosperity', 'Furnace Level', 'Exploration Stage', 'The Labyrinth', 'Hero Power', "Hero's Total Power",
+    'Building Power', 'Research Power', 'Hero Power Without Equip', 'Hero Equip Power', 'Chief Gear Power',
+    'Chief Charm Power', 'Total Pet Power', 'Total Expert Power'];
+  const stages = ['Land of Heroes', 'Cave of Monsters', 'Charm Mine', 'Research Center', 'Gear Forge', 'Gaia Heart'];
+  const shown = new Set(window.__boards);
+  const arrow = up => `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="${up ? 'M3.5 10l4.5-4.5 4.5 4.5' : 'M3.5 6l4.5 4.5 4.5-4.5'}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const row = (name, i, count, on, current) => `<div class="lb-order-row${on ? '' : ' off'}${current ? ' current' : ''}">` +
+    `<button type="button" class="lb-order-name">${name}</button>` +
+    `<button type="button" class="lb-order-move"${i === 0 ? ' disabled' : ''} aria-label="Move ${name} up">${arrow(true)}</button>` +
+    `<button type="button" class="lb-order-move"${i === count - 1 ? ' disabled' : ''} aria-label="Move ${name} down">${arrow(false)}</button></div>`;
+  const section = (title, names) => {
+    const on = names.filter(name => phone || shown.has(name) || names === stages).length;
+    return `<section class="filter-category"><div class="filter-category-head"><span class="filter-category-name">${title}` +
+      (phone ? '' : `<small>${on} of ${names.length}</small>`) + '</span></div><div class="lb-order-list">' +
+      names.map((name, i) => row(name, i, names.length, phone || shown.has(name) || names === stages, phone && i === 0 && names === all)).join('') + '</div></section>';
+  };
+  const style = document.createElement('style');
+  style.textContent = `
+    /* It scrolls: the site's fade at its bottom. */
+    .filters-sheet.lb-sheet { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent); }
+    .lb-order-list { display: flex; flex-direction: column; margin-top: 6px; }
+    .lb-order-row { display: grid; grid-template-columns: minmax(0, 1fr) 32px 32px; align-items: center; }
+    .lb-order-row + .lb-order-row { border-top: 1px solid rgba(255,255,255,.06); }
+    .lb-order-name { border: none; background: none; padding: 8px 0; font: inherit; font-size: 14px; font-weight: 700; text-align: left;
+      color: var(--section-second); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+    .lb-order-row.off .lb-order-name { color: var(--text-faint); }
+    .lb-order-row.current .lb-order-name { color: var(--section); }
+    .lb-order-move { border: none; background: none; padding: 0; height: 32px; display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); cursor: pointer; }
+    .lb-order-move:disabled { opacity: .25; cursor: default; }
+    @media (min-width: 1000px) { .filters-sheet.lb-sheet { width: 380px; } .lb-order-name { font-size: 13px; padding: 6px 0; } .lb-order-move { height: 28px; } }
+    /* The phone shows one board at a time; its title picks the board. */
+    @media (max-width: 899px) {
+      .lb-boards > .lb-board:not(:first-child) { display: none; }
+      .lb-title-pick { display: inline-flex; align-items: center; gap: 6px; }
+      .lb-title-pick svg { color: var(--section); }
+    }`;
+  document.head.appendChild(style);
+  if (phone) {
+    const title = document.querySelector('.lb-board .lb-title');
+    title.innerHTML = `<span class="lb-title-pick">${title.textContent}${arrow(false)}</span>`;
+  }
+  if (!window.__sheetOpen) return;
+  document.body.insertAdjacentHTML('beforeend', '<div class="filters-shade"></div><div class="filters-sheet lb-sheet" role="dialog" aria-label="Leaderboards">' +
+    '<div class="filters-grab" aria-hidden="true"></div><div class="filters-head"><h2>Leaderboards</h2>' +
+    '<button type="button" class="filters-done">Done</button></div>' + section('Leaderboards', all) + section('Labyrinth stages', stages) + '</div>');
+  const sheet = document.querySelector('.lb-sheet'), button = document.querySelector('.filters-button');
+  if (!phone && button) { sheet.style.top = Math.round(button.getBoundingClientRect().bottom + 10) + 'px';
+    sheet.style.right = Math.round(document.documentElement.clientWidth - button.getBoundingClientRect().right) + 'px'; }
+}
+"""
 MEASURE = "() => document.documentElement.scrollHeight"
 shoot.serve('/tmp/rb', 9051)
 with sync_playwright() as p:
@@ -150,6 +209,9 @@ with sync_playwright() as p:
           const left = cards[0].getBoundingClientRect().left, right = Math.max(...Array.from(cards).map(c => c.getBoundingClientRect().right));
           const nav = document.querySelector('main.page > nav.section-nav'); const r = nav.getBoundingClientRect();
           nav.style.marginLeft = (left - r.left) + 'px'; nav.style.marginRight = (r.right - right) + 'px'; }"""); pg.clock.run_for(300)
+        if os.environ.get('SHEET'):
+            pg.evaluate("v => { window.__sheetOpen = v; }", os.environ.get('SHEET') == 'open')
+            pg.evaluate(SHEET_JS); pg.clock.run_for(400)
         pg.screenshot(path=f'/tmp/lbmock/lb{os.environ.get("SUF", "")}-{tag}.png')
         if tag != 'phone':
             pg.evaluate("() => document.querySelectorAll('.lb-board')[3].scrollIntoView({block: 'start'})"); pg.clock.run_for(400)

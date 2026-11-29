@@ -2202,4 +2202,6 @@ alliance-time forms it opened go to the admin menu (to be designed).
   build now, with 1 exception, on mobile everything is too small, I think we can probably show full numbers when it's
   just 1 state" (Roxanne, 29 Nov): the tabs and the filters row line up with the boards; with only our state, full numbers
   and bigger rows on the phone. Accepted to build (mockup tools/render/mockups/state-leaderboards.py).
+- The SvS opponent is set on the SvS timeline (Roxanne, 29 Nov: "the opponent in svs will be set from the timeline in the
+  matchmaking line"); once set, the Leaderboards tab shows our boards next to theirs.
 
