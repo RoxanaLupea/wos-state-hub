@@ -74,3 +74,28 @@ Source: her screenshots, events/2026-11-29-*.png on the screenshots branch.
   Marks carry over to the next event.
 - Sign-in Rewards: 12 days, 7d 06:05 left at 17:54 UTC (ends 7 Dec 00:00 UTC). Day 7 and Day 12 are the big days.
 - Mark of Valor – Dauntless: redeems Mythic Hero Shards in the Hall of Heroes (Hervor), 150 Gems each.
+
+## Seen 29 Nov 2026, 22:47–22:48 UTC (her 1458 screenshots from DriveSyncFiles, 30 Nov)
+Source: her screenshots, calendar/, packs/ and deals/2026-11-29-2247-*.png on the screenshots branch. No state number shows on
+them; the calendar is the same as her 1458 calendar from 11:46 UTC above.
+
+Calendar: the same bars as at 11:46 UTC (Fri 27 Nov to Thu 3 Dec), nothing new.
+
+Top-up Center: the same packs and contents as at 11:46 UTC. At 22:47 UTC Artisan's Trove, Dawn Market, Custom Pet Chest,
+Combat Medic Pack and Exclusive Gear Enhancement Special had 01:12 left (end 30 Nov 00:00 UTC); Custom Artistry Chest
+1d 01:12 (ends 1 Dec 00:00 UTC). Tabs seen: Artisan's Trove, Dawn Market, Custom Artistry Chest, Custom Pet Chest, Combat
+Medic Pack, Enhance Gear.
+
+Deals (tabs seen: Hero Ascension Training, Hall of Heroes, Weekly Benefits Card, Intel Monthly Card, Endless Wayfarer,
+Hero Rally, Journey Treasures, Sign-in & Earn):
+- Hero Ascension Training: 21d 01:12 left at 22:47 UTC, so it ends 21 Dec 00:00 UTC. Free and Battle Stars tracks, 20
+  points per level.
+- Hall of Heroes: 2d 01:12 left, so it ends 2 Dec 00:00 UTC (calendar: Sun 29 Nov to Tue 1 Dec). Shop paid in its
+  tickets: a hero shard with her portrait 10 (360 left), a plain shard 12 (100), S11 chests 9 and 18, S10 8 and 16, S9 7 and 14, S8 6, S7
+  (more below).
+- Endless Wayfarer: 7d 01:12 left at 22:48 UTC, so it ends 7 Dec 00:00 UTC. Levels with a free track and two paid tracks
+  (Lv. 10 to 14 seen).
+- Journey Treasures: 7d 01:11 left at 22:48 UTC, so it ends 7 Dec 00:00 UTC; its chest offer had 01:11 left (ends 30 Nov
+  00:00 UTC). A pack with a reward per day (Day 1 to 18 and more seen; Day 1: 120 fire crystals, 5 puzzle pieces), bought
+  rewards straight after purchase (10K gems, 80 of a purple chest, 60 × 100 VIP points, 1 crate). "Lv. 30 Furnace required for
+  purchase."
