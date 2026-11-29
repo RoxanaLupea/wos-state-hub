@@ -2289,3 +2289,5 @@ alliance-time forms it opened go to the admin menu (to be designed).
   the event's own blue-to-red colours. The shop is paid in Sunfire Tokens.
 - Valeria's shop items (Roxanne, 29 Nov, asked whether to add the Lv. 6 and Lv. 10 items without a price until a
   screenshot: "Yes. And I'll send a ss later"). All three show in the red-tinted card; an unknown price shows "?".
+- SvS Rules (Roxanne, 29 Nov: "Yes" to the Rules tab written from her Rules screenshots): Overview, Matchmaking,
+  Preparation, Battle, Winning, Presidents, Field Triage, Other rules; every SvS phase panel shows the whole event's rules.

@@ -1308,7 +1308,9 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
     { id: 'timeline', label: 'Timeline', html: timelineHtml },
     // An event whose rules are split into tabs (Fishing: Guide and Rewards,
     // Roxanne 27 Nov) writes no heading inside them: the tab already names its page.
-    { id: 'rules', label: 'Rules', html: rulesPage(eventTypeId, requirements) },
+    // A part of a bigger event (SvS's Battle) shows the whole event's rules, as it shows its rewards.
+    { id: 'rules', label: 'Rules', html: rulesPage(eventTypeId, requirements) ||
+      (options.wholeEvent ? rulesPage(options.wholeEvent.eventTypeId, '') : '') },
     { id: 'buildings', label: 'Buildings', html: buildingsPage(eventTypeId) },
     { id: 'how-to', label: listTitle(eventTypeId, 'how-to', 'How to play'),
       html: notesFold(eventTypeId, 'how-to', listTitle(eventTypeId, 'how-to', 'How to play'), true) },

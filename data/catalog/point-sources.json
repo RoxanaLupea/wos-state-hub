@@ -2872,5 +2872,53 @@
     "list": "rewards",
     "imageFile": "items/arsenal-token.png",
     "sortOrder": 1651
+  },
+  {
+    "id": "psvr1",
+    "eventTypeId": "svs",
+    "list": "rules",
+    "sortOrder": 1724
+  },
+  {
+    "id": "psvr2",
+    "eventTypeId": "svs",
+    "list": "rules",
+    "sortOrder": 1725
+  },
+  {
+    "id": "psvr3",
+    "eventTypeId": "svs",
+    "list": "rules",
+    "sortOrder": 1726
+  },
+  {
+    "id": "psvr4",
+    "eventTypeId": "svs",
+    "list": "rules",
+    "sortOrder": 1727
+  },
+  {
+    "id": "psvr5",
+    "eventTypeId": "svs",
+    "list": "rules",
+    "sortOrder": 1728
+  },
+  {
+    "id": "psvr6",
+    "eventTypeId": "svs",
+    "list": "rules",
+    "sortOrder": 1729
+  },
+  {
+    "id": "psvr7",
+    "eventTypeId": "svs",
+    "list": "rules",
+    "sortOrder": 1730
+  },
+  {
+    "id": "psvr8",
+    "eventTypeId": "svs",
+    "list": "rules",
+    "sortOrder": 1731
   }
 ]
