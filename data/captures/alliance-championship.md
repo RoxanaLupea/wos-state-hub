@@ -106,3 +106,11 @@ Championship Badge. Prestige Rewards show only in the Ultimate tier.
 | Gold | +3: 35, 455, 16.7K | +2: 30, 395, 13.3K | +1: 26, 345, 10K | 0: 23, 300, 6,700 |
 | Diamond | +3: 47, 615, 20.2K | +2: 41, 535, 16.2K | +1: 35, 465, 12.1K | −1: 31, 405, 8,100 |
 | Ultimate | +2: 63, 830, 23.8K | +1: 55, 720, 19K | −1: 48, 625, 14.3K | −2: 41, 545, 9,500 |
+
+## Calendar card (her screenshot, 29 Nov 2026, 12:10 UTC)
+
+- Alliance Championship runs 2026-11-23 00:00 to 2026-11-29 24:00 (Mon to Sun, 7 days); the
+  next one starts Mon 30 Nov. The site has it as Mon to Fri (5 days).
+- "Win glory with your allies!" Rewards shown: four items, each 14 day(s), the same as the
+  site's Prestige Rewards (Knight of the Watch, Knight of Conquest, Knight's Glory avatar frame
+  and nameplate).

@@ -18,8 +18,8 @@ Calendar:
 - State of Power: from Sat 28 Nov, goes on past Thu 3 Dec.
 - Foundry Battle: until Sun 29 Nov.
 - Office… (name cut off, likely Officer Project): Sun 29 to Mon 30 Nov.
-- Alliance… (green, name cut off, crossed-swords shield icon): until Sun 29 Nov. Not known
-  which event.
+- Alliance… (green, name cut off): Alliance Championship, 23 Nov 00:00 to 29 Nov 24:00 (her
+  card screenshot, 12:10 UTC).
 - Flame… (Flame and Fangs): Mon 30 Nov to Tue 1 Dec.
 - Alliance Championship: from Mon 30 Nov, goes on past Thu 3 Dec.
 - Blue volcano icon, no name shown: Tue 1 Dec only.
