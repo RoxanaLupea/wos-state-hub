@@ -85,3 +85,13 @@ export async function settleAllianceMove(id: string, choice: 'confirm' | 'dismis
   const { error } = await database().rpc(choice + '_alliance_move', { player_number: Number(id) });
   if (error) throw new Error(error.message);
 }
+
+// The states' top-100 boards, as the database last read them (supabase/state-ranks.sql): ours every hour, the SvS
+// opponent's as soon as it is set and then every day (svs-opponent-state.sql). Only the boards are asked for.
+export async function readStateBoards(states: number[]): Promise<Row[]> {
+  if (states.length === 0) return [];
+  const { data, error } = await database().from('game_states')
+    .select('state_number, read_at, boards:data->boards').in('state_number', states);
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Row[];
+}

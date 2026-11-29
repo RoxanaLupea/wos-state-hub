@@ -23,10 +23,23 @@ function query(table) {
   let firstRow = 0;
   let rowCount = Infinity;
   let wantsCount = false;
+  // A column read inside a JSON value ("boards:data->boards"), as the database answers it.
+  let picked = '';
+  const fromJson = row => {
+    const parts = picked.split(',').map(one => one.trim()).filter(one => one.includes('->'));
+    if (!parts.length) return row;
+    const copy = { ...row };
+    for (const part of parts) {
+      const [alias, path] = part.includes(':') ? part.split(':') : [part.split('->').pop(), part];
+      const [column, ...keys] = path.split('->');
+      copy[alias] = keys.reduce((value, key) => (value == null ? value : value[key]), row[column]) ?? null;
+    }
+    return copy;
+  };
 
   const matches = row => filters.every(test => test(row));
   const builder = {
-    select(columns, options = {}) { wantsCount = options.count === 'exact'; return builder; },
+    select(columns, options = {}) { wantsCount = options.count === 'exact'; picked = columns ?? ''; return builder; },
     eq(column, value) { filters.push(row => row[column] === value); rows = rows.filter(row => row[column] === value); return builder; },
     neq(column, value) { filters.push(row => row[column] !== value); rows = rows.filter(row => row[column] !== value); return builder; },
     in(column, values) { filters.push(row => values.includes(row[column])); rows = rows.filter(row => values.includes(row[column])); return builder; },
@@ -57,7 +70,7 @@ function query(table) {
       });
       const count = rows.length;
       // Like the real project, one request hands back at most 1000 rows.
-      let data = rows.slice(firstRow, firstRow + Math.min(rowCount, 1000));
+      let data = rows.slice(firstRow, firstRow + Math.min(rowCount, 1000)).map(fromJson);
       if (action === 'insert' || action === 'upsert') {
         const list = Array.isArray(payload) ? payload : [payload];
         data = list.map(values => {

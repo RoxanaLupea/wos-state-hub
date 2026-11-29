@@ -1,0 +1,122 @@
+/* The State page's Leaderboards (state-leaderboards.ts), as the accepted mockup draws them
+   (tools/render/mockups/state-leaderboards.py). Our state in blue, the SvS opponent in red
+   (Roxanne, 29 Nov: "I like the blue and red tho"). */
+
+/* How many ranks, and the Filters button (the computer's only). */
+.lb-controls { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+.lb-top { display: inline-flex; align-items: baseline; gap: 12px; }
+.lb-top-word { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--text-faint); }
+.lb-top .pick-word { padding: 2px 0; }
+
+.lb-page { display: block; max-width: none; padding-top: 0; }
+main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 4px; }
+
+/* The two states' numbers over the board, kept in view while it scrolls (the phone's). */
+.lb-sides { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; padding: 0 0 2px; }
+.lb-sides b, .lb-board-sides b { font-size: 20px; font-weight: 900; letter-spacing: .02em; }
+.lb-sides .us, .lb-board-sides .us { color: #8EC5FF; }
+.lb-sides .them, .lb-board-sides .them { color: #F2A0A0; }
+.lb-board-sides { display: none; padding-left: 18px; }
+
+/* A subtle tint of the page's own colour sets each board apart from the background (Roxanne, 29 Nov: "give them a
+   tint different than the background, subtle so we can still read the numbers"). */
+.lb-board.glass { background: color-mix(in srgb, var(--section) 9%, var(--glass)); padding: 10px 10px 4px; }
+.lb-title { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin: 0 0 4px; padding: 2px 0;
+  border: none; background: none; font: inherit; font-size: 12px; font-weight: 800; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--text-muted); cursor: pointer; }
+.lb-title svg { color: var(--section); flex: none; }
+
+/* One line per rank for every board (Roxanne, 29 Nov: "the rank number is the utmost left, the player numbers have to
+   be next to each other in the middle, and somehow we have to display the leaderboards that have millions or hundreds
+   in the same way"). The rank small, right-aligned, a tiny space before the picture ("The rank number can be smaller,
+   aligned to the right and centered vertically, with just a tiny space in between that and the pic, the names don't
+   have to be bold, we need to be able to read the numbers well"). */
+.lb-row { display: grid; grid-template-columns: 18px minmax(0, 1fr) minmax(0, 1fr); align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, .07); padding: 5px 0; }
+.lb-row:last-child { border-bottom: none; }
+.lb-row .rank { font-size: 10px; line-height: 1; font-weight: 800; color: var(--text-faint); font-variant-numeric: tabular-nums;
+  text-align: right; padding-right: 4px; }
+.lb-row.top3 .rank { color: #F4CF63; }
+.lb-side { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 6px; align-items: center; min-width: 0; }
+.lb-side.us { padding-right: 4px; }
+.lb-side.them { grid-template-columns: auto minmax(0, 1fr) 24px; padding-left: 4px; text-align: right; }
+.lb-side .av { width: 24px; height: 24px; border-radius: 25%; overflow: hidden; background: rgba(255, 255, 255, .10);
+  display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 800; color: var(--text-muted); }
+.lb-side .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lb-side .av .pic-broken { width: 100%; height: 100%; }
+.lb-side .nm { font-size: 12.5px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; min-width: 0; padding: 2px 0; }
+.lb-side .pw { font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lb-side.us .pw { color: #8EC5FF; }
+.lb-side.them .pw { color: #F2A0A0; order: 0; }
+.lb-side.them .nm { order: 1; }
+.lb-side.them .av { order: 2; }
+
+/* Our state alone: one side per row, and bigger on the phone (Roxanne, 29 Nov: "on mobile everything is too small, I
+   think we can probably show full numbers when it's just 1 state"). */
+.lb-page.alone .lb-row { grid-template-columns: 22px minmax(0, 1fr); padding: 7px 0; }
+.lb-page.alone .lb-side.us { padding-right: 0; }
+.lb-page.alone .lb-row .rank { font-size: 12px; }
+.lb-page.alone .lb-side { grid-template-columns: 30px minmax(0, 1fr) auto; column-gap: 10px; }
+.lb-page.alone .lb-side .av { width: 30px; height: 30px; font-size: 13px; }
+.lb-page.alone .lb-side .nm, .lb-page.alone .lb-side .pw { font-size: 15px; }
+.lb-page.alone .lb-title { font-size: 13px; }
+
+/* The priority list (Roxanne, 29 Nov: "move items up and down a priority list"): the calendar's filters, with arrows. */
+.lb-order-list { display: flex; flex-direction: column; margin-top: 6px; }
+.lb-order-row { display: grid; grid-template-columns: minmax(0, 1fr) 32px 32px; align-items: center; }
+.lb-order-row + .lb-order-row { border-top: 1px solid rgba(255, 255, 255, .06); }
+.lb-order-name { border: none; background: none; padding: 8px 0; font: inherit; font-size: 14px; font-weight: 700; text-align: left;
+  color: var(--section-second); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.lb-order-move { border: none; background: none; padding: 0; height: 32px; display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); cursor: pointer; }
+.lb-order-move:disabled { opacity: .25; cursor: default; }
+
+/* The phone: one board at a time, its title picks it; no filters, the list only orders and picks. */
+@media (max-width: 999px) {
+  .lb-filters { display: none; }
+  .lb-boards > .lb-board:not(.picked) { display: none; }
+  .lb-count { display: none; }
+  .lb-order-row.current .lb-order-name { color: var(--section); }
+}
+
+/* A computer: each board its own card (Roxanne, 29 Nov: "i need them each to have a card on pc"), every card the same
+   width, as many to a row as fit: three on a laptop, four on a wide screen ("4 is good"); our state alone takes less
+   width ("of course it's gonna take less width"), four and five. The tabs and the filters line up with the boards ("I
+   don't like that the filters row is further than the tables in the right"). */
+@media (min-width: 1000px) {
+  main.page:has(> .lb-page) { --lb-cols: 2; --lb-card: 460px; }
+  main.page:has(> .lb-page.alone) { --lb-cols: 2; --lb-card: 340px; }
+  main.page:has(> .lb-page) > .section-nav { width: calc(var(--lb-cols) * var(--lb-card) + (var(--lb-cols) - 1) * 24px);
+    max-width: 100%; margin-left: auto; margin-right: auto; }
+  .lb-page { margin: 0; width: 100%; padding-top: 0; }
+  .lb-page > .lb-sides { display: none; }
+  .lb-boards { display: grid; grid-template-columns: repeat(var(--lb-cols), var(--lb-card)); justify-content: center; gap: 24px;
+    align-items: start; }
+  .lb-board.hidden-here { display: none; }
+  .lb-board.glass { padding: 14px 16px 6px; }
+  .lb-title { pointer-events: none; cursor: default; }
+  .lb-title svg { display: none; }
+  .lb-board-sides { display: flex; justify-content: space-between; margin-bottom: 2px; padding-left: 22px; }
+  .lb-board-sides b { font-size: 18px; }
+  .lb-row { grid-template-columns: 22px minmax(0, 1fr) minmax(0, 1fr); padding: 6px 0; }
+  .lb-side.us { padding-right: 5px; }
+  .lb-side.them { padding-left: 5px; }
+  .lb-side { grid-template-columns: 28px minmax(0, 1fr) auto; column-gap: 8px; }
+  .lb-side.them { grid-template-columns: auto minmax(0, 1fr) 28px; }
+  .lb-side .av { width: 28px; height: 28px; font-size: 12px; }
+  .lb-side .nm, .lb-side .pw { font-size: 13.5px; }
+  .lb-row .rank { font-size: 11px; }
+  .lb-page.alone .lb-row { grid-template-columns: 22px minmax(0, 1fr); padding: 6px 0; }
+  .lb-page.alone .lb-side { grid-template-columns: 28px minmax(0, 1fr) auto; column-gap: 8px; }
+  .lb-page.alone .lb-side .av { width: 28px; height: 28px; font-size: 12px; }
+  .lb-page.alone .lb-side .nm, .lb-page.alone .lb-side .pw { font-size: 13.5px; }
+  .lb-page.alone .lb-row .rank { font-size: 11px; }
+  .lb-page.alone .lb-title { font-size: 12px; }
+  .filters-sheet.lb-sheet { width: 380px; }
+  .lb-order-name { font-size: 13px; padding: 6px 0; }
+  .lb-order-move { height: 28px; }
+}
+@media (min-width: 1116px) { main.page:has(> .lb-page.alone) { --lb-cols: 3; } }
+@media (min-width: 1480px) { main.page:has(> .lb-page) { --lb-cols: 3; } main.page:has(> .lb-page.alone) { --lb-cols: 4; } }
+@media (min-width: 1950px) { main.page:has(> .lb-page) { --lb-cols: 4; --lb-card: 456px; } main.page:has(> .lb-page.alone) { --lb-cols: 5; --lb-card: 340px; } }

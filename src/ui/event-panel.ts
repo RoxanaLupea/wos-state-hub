@@ -745,6 +745,8 @@ export function setOpenPointRows(rows: Set<string>): void {
 export interface FirstRowPlan {
   button: string;
   banner: string;
+  // What goes under the row's name without a banner (the SvS opponent on Matchmaking, svs-opponent.ts).
+  after?: string;
 }
 
 // The alliances' own times under one of the timeline's rows (alliance-times-rows.ts): the row by its
@@ -1021,7 +1023,8 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
     // a row's arrow would be.
     const rowInside = plan
       ? inside.replace(/(<span class="tree-label[^"]*"[^>]*>)([\s\S]*?)<\/span><span><\/span>$/, (_whole, open: string, name: string) =>
-          `${open}<span class="plan-stack"><span class="plan-name">${name}</span>${plan.banner}</span></span>${plan.button || '<span></span>'}`)
+          `${open}${plan.banner || plan.after === undefined ? `<span class="plan-stack"><span class="plan-name">${name}</span>${plan.banner}</span>` : name}` +
+          `${plan.after ?? ''}</span>${plan.button || '<span></span>'}`)
       : inside;
     const rowClass = 'tree-row' +
       (plan?.banner ? ' has-plan' : '') +

@@ -45,7 +45,8 @@ export const PAGES: Page[] = [
       { id: 'battle-map', label: 'Battle map' }
     ]
   },
-  { id: 'state', label: 'State', pages: [] },
+  // The state at a glance, and its leaderboards beside the SvS opponent's (Roxanne, 29 Nov).
+  { id: 'state', label: 'State', pages: [{ id: 'overview', label: 'Overview' }, { id: 'leaderboards', label: 'Leaderboards' }] },
   {
     id: 'alliance', label: 'My alliance', pages: [
       { id: 'times', label: 'Times' },
@@ -200,7 +201,7 @@ const SWAP_ICON = lineIcon('swap-icon-colour',
   '<path d="M4 12.5V11a5 5 0 0 1 5-5h10.5"/><path d="M16 2.5L19.5 6 16 9.5"/>' +
   '<path d="M20 11.5V13a5 5 0 0 1-5 5H4.5"/><path d="M8 21.5L4.5 18 8 14.5"/>');
 // A funnel with what it sorts falling in.
-const FUNNEL_ICON = lineIcon('funnel-icon-colour',
+export const FUNNEL_ICON = lineIcon('funnel-icon-colour',
   '<rect x="3.5" y="8" width="17" height="3.2" rx="1.6"/><path d="M5 11.2l5.2 6V22l3.6-2.2v-2.6l5.2-6"/>' +
   '<circle cx="9" cy="4.2" r="1.5" fill="url(#funnel-icon-colour)" stroke="none" opacity=".8"/>' +
   '<circle cx="14.6" cy="3" r="1.9" fill="url(#funnel-icon-colour)" stroke="none" opacity=".8"/>', 2);

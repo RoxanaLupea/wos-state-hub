@@ -73,7 +73,8 @@ import {
   accountColour, accountMenu, accountQuestion, playerProfile, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS, withRoster,
   type AllianceMove, type BarAccount, type BoardEntry, type GameRead, type LookUpState, type RosterEntry, type SkillLevels, type TroopKind
 } from './ui/player-profile.ts';
-import { askGameRefresh, lookUpGameAccount, readGamePlayers, readGameRosters, readPlayerAlliances, readStateRanks, readSkillLevels, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
+import { askGameRefresh, lookUpGameAccount, readGamePlayers, readGameRosters, readPlayerAlliances, readStateBoards, readStateRanks, readSkillLevels, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
+import { LABYRINTH_STAGES, boardsFrom, leaderboardsControls, leaderboardsPage, orderedBoardKeys, type Board } from './ui/state-leaderboards.ts';
 import {
   ALLIANCE_RESULT_EVENTS, addResultsHead, allianceResultsPage, championshipStars, opponentNotesPage, resultsTab, resultsTabActions,
   svsHistorySection, sunfireHistorySection
@@ -83,6 +84,7 @@ import { SVS_EDIT_FORM_ID, preparationOutcome, totalsOutcome, updateSvsEditor } 
 import { handleTimeFieldBlur, handleTimeFieldFocus, handleTimeFieldInput, handleTimeFieldKeys, handleTimeFieldPaste } from './ui/time-field.ts';
 import { moveRankingRow, rankingFromForm, toggleChampionshipLane } from './ui/championship-results.ts';
 import { planFirstRow, planNoteEdit } from './ui/plan-note.ts';
+import { svsOpponentEdit, svsOpponentFirstRow } from './ui/svs-opponent.ts';
 import { SUBMITTED_EVENTS, fieldsOfForm, hasSubmissionsDot, submissionsPage } from './ui/submissions.ts';
 import { markOwnSubmissionsSeen } from './data/submissions.ts';
 import { personalEntryForm, personalEntryOf } from './ui/personal-entry.ts';
@@ -92,7 +94,7 @@ import {
 } from './ui/working-pages.ts';
 import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.ts';
 import { evenColour } from './ui/even-colour.ts';
-import { PAGES, YEAR_VIEW_SHOWN, calendarToolbar, pageById, sectionNav, topBar, type CalendarView } from './ui/shell.ts';
+import { FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, pageById, sectionNav, topBar, type CalendarView } from './ui/shell.ts';
 import { pagePlan } from './ui/page-plan.ts';
 import { playerPage } from './ui/player-page.ts';
 import type { AddOptions, ProfileOptions } from './ui/player-profile.ts';
@@ -107,7 +109,7 @@ import { partOpenings } from './ui/bar.ts';
 import { fitNextTiles, nextUpTiles } from './ui/next-up.ts';
 import { watchForNewVersion } from './ui/new-version.ts';
 import { problemPanel } from './ui/problem-panel.ts';
-import { installIconFallback } from './ui/event-icon.ts';
+import { imageUrl, installIconFallback } from './ui/event-icon.ts';
 import { fitBarLabels, layoutBars, sizeLanes } from './ui/layout-bars.ts';
 
 // The browser's own scroll memory is off from the very start, before it can put a
@@ -135,8 +137,14 @@ const view = {
   // then no alliance times show, the same as in the old app.
   myAllianceId: null as string | null,
   hiddenEvents: new Set<string>(),
-  // Whether "Show on the calendar" is open.
+  // Whether "Show on the calendar" is open (on the State page's Leaderboards, the boards' priority list).
   filtersOpen: false,
+  // The State page's Leaderboards: the boards' order, those hidden on a computer, how many ranks, and the board a phone
+  // shows (Roxanne, 29 Nov).
+  leaderboardOrder: [] as string[],
+  leaderboardHidden: new Set<string>(),
+  leaderboardCount: 20,
+  leaderboardPicked: '',
   pickedYearRun: null as string | null,
   // The first of the transfer dates on screen, and what is filtered out.
   predictionFirstDate: '',
@@ -896,7 +904,7 @@ function openEventMarkup(key: string, day: number, myAllianceIds: string[]): str
       ? fortBattlesHtmlOf(occurrence.startDay, occurrence.endDay, myAllianceIds) : '',
     resultsHtml: resultsTab(resultsOptions),
     tabActions: { results: resultsTabActions(resultsOptions) },
-    firstRowPlan: planFirstRow({
+    firstRowPlan: wholeEvent?.eventTypeId === 'svs' ? svsOpponentRow(resultsOptions.runDate) : planFirstRow({
       eventTypeId: occurrence.eventTypeId, allianceId: view.myAllianceId, note: planNoteOf(occurrence.eventTypeId),
       mayEdit: Boolean(view.myAllianceId) && leadsAlliance(person, view.myAllianceId as string),
       isEditing: view.editing === planNoteEdit(occurrence.eventTypeId)
@@ -913,6 +921,14 @@ function openEventMarkup(key: string, day: number, myAllianceIds: string[]): str
     }),
     // Showdown's score is its Results tab (showdown-result.ts).
     scoreHtml: ''
+  });
+}
+
+// The SvS's Matchmaking line: the opponent under its name, set there by admins (svs-opponent.ts).
+function svsOpponentRow(runDate: string) {
+  const { resultId, state } = svsOpponentOf(runDate);
+  return svsOpponentFirstRow({
+    runDate, resultId, opponentState: state, mayEdit: isAdmin(person), isEditing: view.editing === svsOpponentEdit(runDate)
   });
 }
 
@@ -1095,6 +1111,82 @@ function predictionsMarkup(): string {
 function predictionsControlsMarkup(): string {
   const options = predictionsOptions();
   return options ? predictionsControls(options) : '';
+}
+
+// The SvS being played, from the start of its Matchmaking to the end of its Field Triage, by the date its results are
+// kept under (its Battle day).
+function svsRunNow(): string | null {
+  const now = nowMinute();
+  const today = todayNumber();
+  const nearby = runsBetween(today - 14, today + 14);
+  const matchmaking = nearby.filter(one => one.eventTypeId === 'svs-matchmaking' && one.startMinute <= now)
+    .sort((left, right) => right.startMinute - left.startMinute)[0];
+  if (!matchmaking) return null;
+  const triage = nearby.filter(one => one.eventTypeId === 'svs-triage' && one.startMinute >= matchmaking.startMinute)
+    .sort((left, right) => left.startMinute - right.startMinute)[0];
+  if (!triage || triage.endMinute <= now) return null;
+  return resultRunDate(matchmaking, nearby);
+}
+
+// The SvS's results row and the opponent it names (set on the Matchmaking line, or in its Results).
+function svsOpponentOf(runDate: string): { resultId: string; state: number | null } {
+  const result = (rowsOf('results') ?? []).find(one => one.event_type_id === 'svs' && one.event_date === runDate);
+  if (!result) return { resultId: '', state: null };
+  const opponent = (rowsOf('result_opponents') ?? []).find(one => one.result_id === result.id && Number(one.slot) === 1);
+  return { resultId: String(result.id), state: opponent?.opponent_state ? Number(opponent.opponent_state) : null };
+}
+
+// The states' boards, read when the tab opens and again when they are ten minutes old; a state not read yet by the
+// database (an opponent just set) is asked for again after a minute.
+const boardsByState = new Map<number, { value: unknown; readAt: number }>();
+const boardsBeingRead = new Set<number>();
+function boardsValueOf(state: number): unknown {
+  const kept = boardsByState.get(state);
+  const wait = kept && Array.isArray(kept.value) && kept.value.length ? 10 * 60 * 1000 : 60 * 1000;
+  if ((!kept || Date.now() - kept.readAt > wait) && !boardsBeingRead.has(state)) {
+    boardsBeingRead.add(state);
+    readStateBoards([state])
+      .then(rows => boardsByState.set(state, { value: rows[0]?.boards ?? [], readAt: Date.now() }))
+      .catch(() => boardsByState.set(state, { value: kept?.value ?? [], readAt: Date.now() }))
+      .finally(() => { boardsBeingRead.delete(state); draw(); });
+  }
+  return kept ? kept.value : null;
+}
+
+// Our alliances' logos where the game's badge would go.
+function allianceLogoOf(tag: string): string {
+  const alliance = alliancesStillHere(alliances).find(one => one.tag === tag);
+  return alliance?.logoFile ? imageUrl('alliances/' + alliance.logoFile.replace(/\.png$/, '')) : '';
+}
+
+function leaderboardsMarkup(): string {
+  const ourState = Number(STATE_NUMBER);
+  const runDate = svsRunNow();
+  const opponentState = runDate ? svsOpponentOf(runDate).state : null;
+  const oursValue = boardsValueOf(ourState);
+  const ours: Board[] | null = oursValue === null ? null : boardsFrom(oursValue, allianceLogoOf);
+  const theirsValue = opponentState ? boardsValueOf(opponentState) : null;
+  const theirs: Board[] | null = theirsValue === null ? null : boardsFrom(theirsValue, () => '');
+  const ordered = ours ? orderedBoardKeys(ours, view.leaderboardOrder) : { main: [], stages: [] };
+  const all = ordered.main.concat(ordered.stages);
+  const picked = all.includes(view.leaderboardPicked) ? view.leaderboardPicked : all[0] ?? '';
+  return leaderboardsPage({
+    ourState, opponentState, ours, theirs, order: view.leaderboardOrder, hidden: view.leaderboardHidden,
+    count: view.leaderboardCount, picked, sheetOpen: view.filtersOpen
+  });
+}
+
+// The boards' order as it stands, every board in it: the list moves a board up or down inside its own part.
+function moveLeaderboard(key: string, direction: string): void {
+  const value = boardsByState.get(Number(STATE_NUMBER))?.value;
+  if (!value) return;
+  const { main, stages } = orderedBoardKeys(boardsFrom(value, () => ''), view.leaderboardOrder);
+  const part = LABYRINTH_STAGES.includes(key) ? stages : main;
+  const index = part.indexOf(key);
+  const other = direction === 'up' ? index - 1 : index + 1;
+  if (index < 0 || other < 0 || other >= part.length) return;
+  [part[index], part[other]] = [part[other], part[index]];
+  view.leaderboardOrder = main.concat(stages);
 }
 
 // Every transfer date known: the published groups' and the transfers kept.
@@ -1555,6 +1647,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
 // The controls that belong to the open page, shown in the page head.
 function pageControls(openPage: string, subPage: string): string {
   if (openPage === 'transfers' && subPage === 'timeline') return predictionsControlsMarkup();
+  if (openPage === 'state' && subPage === 'leaderboards') return leaderboardsControls(view.leaderboardCount, view.filtersOpen, FUNNEL_ICON);
   return '';
 }
 
@@ -1823,6 +1916,10 @@ function rememberChoices(): void {
     transfers: {
       svs: view.predictionShowsSvs, sunfire: view.predictionShowsSunfire,
       scope: view.predictionScope === 'mine' ? 'mine' : 'all', groups: view.predictionMergesGroups
+    },
+    leaderboards: {
+      order: view.leaderboardOrder, hidden: Array.from(view.leaderboardHidden),
+      count: view.leaderboardCount, picked: view.leaderboardPicked
     }
   };
   writePreferences(choices);
@@ -1849,6 +1946,12 @@ function applyKeptChoices(): void {
     view.predictionMergesGroups = kept.transfers.groups;
   }
   if (kept.openInfoTab) view.openInfoTab = kept.openInfoTab;
+  if (kept.leaderboards) {
+    view.leaderboardOrder = kept.leaderboards.order;
+    view.leaderboardHidden = new Set(kept.leaderboards.hidden);
+    view.leaderboardCount = kept.leaderboards.count;
+    view.leaderboardPicked = kept.leaderboards.picked;
+  }
   if (typeof kept.activeGameAccountId === 'number') openGameAccount = kept.activeGameAccountId;
   if (kept.opponentNotes) {
     workChoices.set('opponents-others', kept.opponentNotes.others);
@@ -2065,6 +2168,7 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'fortress' && subPage === 'phase' ? fortressBoardMarkup() :
       view.openPage === 'fortress' && subPage === 'season' ? fortressSeasonMarkup() :
       view.openPage === 'fortress' && subPage === 'rewards' ? fortressRewardsMarkup() :
+      view.openPage === 'state' && subPage === 'leaderboards' ? leaderboardsMarkup() :
       view.openPage === 'state'
         ? '<div class="work-page">' + statePage({ stateNumber: STATE_NUMBER, alliances: alliancesStillHere(alliances), schedules }) +
           svsHistorySection(workContext()) + sunfireHistorySection(workContext()) + '</div>' :
@@ -2080,6 +2184,7 @@ function drawPage(app: HTMLElement): void {
       `${built || pagePlan(view.openPage, subPage)}</main>`;
     layoutPredictions(app);
     if (view.openPage === 'transfers') afterInvitesDrawn(app);
+    if (view.openPage === 'state') placeFiltersPanel(app);
     return;
   }
 
@@ -2390,6 +2495,7 @@ function handleClicks(event: MouseEvent): void {
     if (pageButton.dataset.page === 'player') { openListed = null; lookUp = { kind: 'none' }; dropDraft('listed'); playerEditing.delete('listed'); }
     view.openPage = pageButton.dataset.page as string;
     view.openSubPage = '';
+    view.filtersOpen = false;
     // Opening Submissions clears the member's red dot at once.
     if (view.openPage === 'submissions') markSubmissionsSeen();
     startAtTop.wholePage = true;
@@ -2490,6 +2596,7 @@ function handleClicks(event: MouseEvent): void {
   const subPageButton = target.closest<HTMLElement>('[data-sub-page]');
   if (subPageButton) {
     view.openSubPage = subPageButton.dataset.subPage as string;
+    view.filtersOpen = false;
     startAtTop.wholePage = true;
     draw();
     return;
@@ -2522,6 +2629,33 @@ function handleClicks(event: MouseEvent): void {
   const timeButton = target.closest<HTMLElement>('[data-time-mode]');
   if (timeButton) {
     setTimeMode(timeButton.dataset.timeMode as TimeMode);
+    draw();
+    return;
+  }
+
+  const countButton = target.closest<HTMLElement>('[data-lb-count]');
+  if (countButton) {
+    view.leaderboardCount = Number(countButton.dataset.lbCount) || 20;
+    draw();
+    return;
+  }
+  // In the leaderboards' list: on a phone a name opens its board; on a computer it shows or hides it.
+  const boardName = target.closest<HTMLElement>('[data-lb-board]');
+  if (boardName) {
+    const key = boardName.dataset.lbBoard as string;
+    if (window.innerWidth < PHONE_WIDTH) {
+      view.leaderboardPicked = key;
+      view.filtersOpen = false;
+      startAtTop.wholePage = true;
+    } else if (view.leaderboardHidden.has(key)) view.leaderboardHidden.delete(key);
+    else view.leaderboardHidden.add(key);
+    draw();
+    return;
+  }
+  const moveButton = target.closest<HTMLElement>('[data-lb-move]');
+  if (moveButton) {
+    const [key, direction] = (moveButton.dataset.lbMove as string).split('|');
+    moveLeaderboard(key, direction);
     draw();
     return;
   }
@@ -2729,6 +2863,8 @@ function handleClicks(event: MouseEvent): void {
 
   // Any other tap on a row marks the row. The fold under it must not open or close.
   // Tapping a picture's tip in a timeline shows the tip; it does not pick the row.
+  // The SvS opponent's box and Save on the Matchmaking line take the tap themselves.
+  if (target.closest('form.svs-opponent, .svs-opponent-actions')) return;
   const rowButton = target.closest('.plan-tip') ? null : target.closest<HTMLElement>('[data-row-key]');
   if (rowButton) {
     event.preventDefault();
@@ -2762,7 +2898,7 @@ function handleClicks(event: MouseEvent): void {
 }
 
 const WORKING_FORMS = ['rally-lead', 'fort-reserve', 'buff-share', 'availability', 'roster', 'roster-member', 'plan', 'academy', 'facility', 'setting', 'role',
-  'result', 'personal', 'alliance-records', 'opponent-note', 'blacklist', 'plan-note'];
+  'result', 'personal', 'alliance-records', 'opponent-note', 'blacklist', 'plan-note', 'svs-opponent'];
 
 // An SvS's points as whole numbers: "7,480,314,895" and "7480314895" are the same; "11.03B"
 // and "645.9M" are read too.
@@ -3990,6 +4126,19 @@ async function saveWorkingForm(
     });
     return ['personal_entries'];
   }
+  // The SvS opponent set on the Matchmaking line: its results row is made when it has none yet, and the opponent kept
+  // as in its Results (slot 1).
+  if (formName === 'svs-opponent') {
+    const [runDate, resultId] = key.split('|');
+    const state = text('opponent_state').replace(/^#/, '');
+    if (state && !/^\d+$/.test(state)) throw new Error(`"${state}" is not a state number.`);
+    const saved = await saveRow('results', {
+      ...(resultId ? { id: Number(resultId) } : { event_type_id: 'svs', event_date: runDate }), updated_by: userId, updated_at: now
+    });
+    await deleteRow('result_opponents', 'result_id', saved.id);
+    if (state) await saveRow('result_opponents', { result_id: saved.id, slot: 1, opponent_state: Number(state), opponent_alliance: null }, 'result_id,slot');
+    return ['results', 'result_opponents'];
+  }
   // An alliance's plan for an event, kept for every run of it after (Roxanne, 27 Nov).
   if (formName === 'plan-note') {
     const [eventTypeId, allianceId] = key.split('|');
@@ -4278,6 +4427,8 @@ function stepWithKeys(event: KeyboardEvent): void {
 function backLevel(): number {
   // Invites and Records: each pop-up, Details or profile open over the page is a step.
   if (isOnInvitesOrRecords()) return invitesOverlayCount();
+  // The leaderboards' list is one step above the page.
+  if (view.openPage === 'state') return view.filtersOpen ? 1 : 0;
   if (view.openPage !== 'calendar') return 0;
   // Open filters are one step above whatever is under them, so back closes them first.
   const filters = view.filtersOpen ? 1 : 0;

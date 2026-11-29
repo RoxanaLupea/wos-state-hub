@@ -54,6 +54,14 @@ ticket descriptions with pictures and everything, data, requirements").
 - Accepted designs not built yet: a ticket labelled "accepted"; before any push, search them and name them to her.
 - Still asked in the chat when it comes up: a ticket never replaces asking her.
 
+## Where the work stands (29 Nov night)
+
+- State page Leaderboards (WSH-50): built on main, not pushed yet: src/ui/state-leaderboards.ts (+ .css), the SvS
+  opponent on the Matchmaking line src/ui/svs-opponent.ts (+ .css). The opponent's boards are read by the database as
+  soon as it is set (supabase/svs-opponent-state.sql, already live), then daily; ours every hour.
+- Renders of the leaderboards need "game_states" rows in tools/render/data/main.json ({state_number, read_at,
+  data: {boards}}); the stand-in answers "boards:data->boards". Renders run at a fixed 26 Nov clock: fast-forward 60 h to be inside SvS.
+
 ## Renders
 
 tools/render/README.md. Phone 384 x 832 at 2.8125, her laptop 1536 x 864 at 1.25, her monitor
