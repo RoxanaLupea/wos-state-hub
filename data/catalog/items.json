@@ -927,5 +927,44 @@
   {
     "id": "foundry-ticket",
     "imageFile": "foundry/item-ticket.png"
+  },
+  {
+    "id": "chief-stamina",
+    "imageFile": "items/chief-stamina.png"
+  },
+  {
+    "id": "war-chant-custom-chest",
+    "imageFile": "items/war-chant-custom-chest.png"
+  },
+  {
+    "id": "wonderstar-coin",
+    "imageFile": "items/wonderstar-coin.png"
+  },
+  {
+    "id": "events-hero-shard"
+  },
+  {
+    "id": "charm-secrets",
+    "imageFile": "items/charm-secrets.png"
+  },
+  {
+    "id": "gisela-shards",
+    "imageFile": "heroes/gisela-shard.png"
+  },
+  {
+    "id": "dominic-shards",
+    "imageFile": "heroes/dominic-shard.png"
+  },
+  {
+    "id": "viveca-shards",
+    "imageFile": "heroes/viveca-shard.png"
+  },
+  {
+    "id": "seigel-shards",
+    "imageFile": "heroes/seigel-shard.png"
+  },
+  {
+    "id": "bertha-shards",
+    "imageFile": "heroes/bertha-shard.png"
   }
 ]

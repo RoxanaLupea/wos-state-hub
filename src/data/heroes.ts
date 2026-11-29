@@ -49,6 +49,14 @@ export function fillHeroNames(text: string, day: number): string {
     .replace(/\{luckyWheelHero\}/g, heroes ? heroes.luckyWheel : 'Lucky Wheel hero');
 }
 
+// The hero whose shards the events give on a day (Hero's Mission), or null when the generation is not known
+// (Roxanne, 29 Nov: "we should know which hero we get in each generation ... when the generation changes so do the
+// rewards").
+export function eventsHeroOnDay(day: number): string | null {
+  const generation = generationOnDay(day);
+  return generation === null ? null : HEROES_BY_GENERATION[generation - REWARD_GENERATIONS_BACK]?.events ?? null;
+}
+
 // Puts the generation into an item's name ("Gen {generation} Custom Hero Widget
 // Chest"). Without a known generation, the generation is left out of the name.
 export function fillGeneration(text: string, day: number): string {

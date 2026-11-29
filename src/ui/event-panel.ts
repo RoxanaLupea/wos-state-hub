@@ -20,6 +20,7 @@ import { escapeForPage } from './escape.ts';
 import { rewardAmount } from './reward-amount.ts';
 import { eventBadge, eventIcon, imageUrl } from './event-icon.ts';
 import { MINUTES_PER_DAY } from '../calendar/days.ts';
+import { eventsHeroOnDay } from '../data/heroes.ts';
 import { barFadeColors } from './bar.ts';
 import {
   EXPERT_CHEST_HOSTS, NUMBERED_REWARD_LISTS, rewardBandName, rewardListName,
@@ -164,6 +165,12 @@ function firstNumberIn(written: string): number {
 }
 
 function rewardTile(row: RewardRow): string {
+  // The events hero's shards are that generation's hero (Hero's Mission).
+  if (row.itemId === 'events-hero-shard') {
+    const hero = eventsHeroOnDay(heroDay);
+    const shards = hero ? hero.toLowerCase() + '-shards' : '';
+    if (shards && itemImageFile(shards)) row = { ...row, itemId: shards };
+  }
   const file = itemImageFile(row.itemId);
   const url = file ? imageUrl(file.replace(/\.png$/, '')) : '';
   const drawn = !url ? DRAWN_ITEM_PICTURES[row.itemId] ?? '' : '';
@@ -389,10 +396,13 @@ function sectionHeading(list: string, section: string): string {
   return heading ? `<div class="reward-sub">${escapeForPage(heading)}</div>` : '';
 }
 
+// Lists that always show their name, even alone on their page.
+const TITLED_LISTS = ['reapers', 'coins'];
+
 // What an event's shop is paid with.
 const SHOP_CURRENCIES: Record<string, string> = {
   'winter-siege': 'winter-badge', 'flame-and-fang': 'crystallite-core',
-  'emporium-of-enigma': 'thorn-of-enigma'
+  'emporium-of-enigma': 'thorn-of-enigma', 'wander-theater': 'wonderstar-coin', 'wild-brawl': 'pioneer-badge'
 };
 // Shops of one event paid with different currencies (Tundra Arms League: Match Stakes in the
 // Ordinary Shop, Champion Stakes in the Champion Shop).
@@ -520,7 +530,7 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
     return `<div class="shop-grid" style="${escapeForPage(shopStyle)}">` + shown.map(row =>
       '<div class="shop-card">' + SHOP_CAP +
       `<span class="shop-item">${rewardTile(row)}</span>` +
-      (row.note ? `<span class="shop-limit">${escapeForPage(row.note.replace(/^Limit\s*/, 'Limit: '))}</span>` : '') +
+      (row.note ? `<span class="shop-limit">${escapeForPage(row.note.replace(/^(Daily Limit|Limit|Stock)\s*/, '$1: '))}</span>` : '') +
       '<span class="shop-price">' +
       (currencyUrl ? `<img src="${escapeForPage(currencyUrl)}" alt="${escapeForPage(itemName(currency))}">` : '') +
       `${escapeForPage(row.rowLabel)}</span></div>`).join('') +
@@ -635,7 +645,8 @@ function rewardsFold(eventTypeId: string, state: RewardViewState, merchant = fal
       html += one === 'group'
         ? `<div class="reward-sub">${escapeForPage(rewardListName(eventTypeId, one))}</div>` +
           rewardListHtml(one, oneBand, 1, oneShown, eventTypeId, noteHtml, bandButtons)
-        : (lists.length > 1 && !listTabs ? `<div class="reward-sub">${escapeForPage(rewardListName(eventTypeId, one))}</div>` : '') +
+        // A list of one event says what its rows count when that is not obvious (Reapers Captured, Coins Collected).
+        : ((lists.length > 1 && !listTabs) || TITLED_LISTS.includes(one) ? `<div class="reward-sub">${escapeForPage(rewardListName(eventTypeId, one))}</div>` : '') +
           bandButtons + noteHtml + (one === 'combatant'
             ? combatantRewards(oneShown, side, sideButtons)
             : sideButtons + rewardListHtml(one, oneBand, oneBands.length, sideShown, eventTypeId));
@@ -1277,7 +1288,9 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
       ? { id: 'rewards', label: 'Rewards', html: joinFolds(
         notesFold(eventTypeId, 'rewards', 'Rewards', true), rewardsFold(eventTypeId, options.rewardView)) }
       : tabFromFold('rewards', joinFolds(
-        notesFold(eventTypeId, 'rewards', 'Rewards'), rewardsFold(eventTypeId, options.rewardView))),
+        notesFold(eventTypeId, 'rewards', 'Rewards'), rewardsFold(eventTypeId, options.rewardView) ||
+        // A part of a bigger event (SvS's Battle) shows the whole event's rewards.
+        (options.wholeEvent ? rewardsFold(options.wholeEvent.eventTypeId, options.rewardView) : ''))),
     { id: 'battles', label: 'Battles', html: options.fortBattlesHtml },
     { id: 'score', label: 'Total score', html: options.scoreHtml },
     { id: 'alliance-times', label: 'Alliance times', html: eventTypeById(eventTypeId)?.noAllianceTimesTab ? '' : allianceTimesHtml },

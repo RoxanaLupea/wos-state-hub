@@ -33,7 +33,10 @@ export const EVENT_REWARD_TABS: Record<string, [string, string][]> = {
   frostfire: [['targets', 'Gathering Rewards'], ['ranking', 'Ranking Rewards']],
   dreamscape: [['targets', 'Chapter Rewards']],
   'defeat-beasts': [['targets', 'Target Points'], ['ranking', 'Honor Ranking']],
-  'lucky-wheel': [['rates', 'Reward Rates'], ['targets', 'Progress Chests']]
+  'lucky-wheel': [['rates', 'Reward Rates'], ['targets', 'Progress Chests']],
+  'heros-mission': [['reapers', 'Reapers Captured']],
+  'vision-of-dawn': [['coins', 'Coins Collected']],
+  svs: [['ranking', 'Castle Battle Ranking']]
 };
 
 const GLORY_SECTIONS: Record<string, string> = {

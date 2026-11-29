@@ -2266,3 +2266,11 @@ alliance-time forms it opened go to the admin menu (to be designed).
 - Fishing's reward tabs (Roxanne, 29 Nov): "The text on the top and the word rewards is not necessarily, in the ice
   fishing club is the same": each reward tab shows only its rewards.
 - Ice Fishing Club columns (Roxanne, 29 Nov): stronger glass behind them, of the versions shown "Strong".
+
+## Packs and special events schedule (29 Nov)
+
+- "Yes, we will take the entire schedule for packs and special events and estimate the future
+  ones" (answer to: should Torxim's Artisan's Trove pattern go on the site as weekly estimates).
+- "Prices will be the bubble amounts" (pack prices are the orange bubble amount, not her RON price).
+- Rewards written as text turned into pictures (Hero's Mission, Vision of Dawn, Wander Theater,
+  Wild Brawl, SvS Castle Battle ranking): accepted, "Yes".

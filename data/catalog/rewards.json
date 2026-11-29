@@ -19133,5 +19133,1472 @@
     "tile": "blue",
     "quantity": 35,
     "sortOrder": 1782
+  },
+  {
+    "id": "rw-heros-mission-reapers-1-events-hero-shard",
+    "eventTypeId": "heros-mission",
+    "list": "reapers",
+    "itemId": "events-hero-shard",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5165
+  },
+  {
+    "id": "rw-heros-mission-reapers-1-custom-secured-resource-chest-2",
+    "eventTypeId": "heros-mission",
+    "list": "reapers",
+    "itemId": "custom-secured-resource-chest-2",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 5166
+  },
+  {
+    "id": "rw-heros-mission-reapers-3-events-hero-shard",
+    "eventTypeId": "heros-mission",
+    "list": "reapers",
+    "itemId": "events-hero-shard",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5167
+  },
+  {
+    "id": "rw-heros-mission-reapers-3-lucky-hero-gear-chest",
+    "eventTypeId": "heros-mission",
+    "list": "reapers",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5168
+  },
+  {
+    "id": "rw-heros-mission-reapers-3-custom-secured-resource-chest-2",
+    "eventTypeId": "heros-mission",
+    "list": "reapers",
+    "itemId": "custom-secured-resource-chest-2",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 5169
+  },
+  {
+    "id": "rw-heros-mission-reapers-5-events-hero-shard",
+    "eventTypeId": "heros-mission",
+    "list": "reapers",
+    "itemId": "events-hero-shard",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5170
+  },
+  {
+    "id": "rw-heros-mission-reapers-5-lucky-hero-gear-chest",
+    "eventTypeId": "heros-mission",
+    "list": "reapers",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5171
+  },
+  {
+    "id": "rw-heros-mission-reapers-5-custom-secured-resource-chest-2",
+    "eventTypeId": "heros-mission",
+    "list": "reapers",
+    "itemId": "custom-secured-resource-chest-2",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 5172
+  },
+  {
+    "id": "rw-heros-mission-reapers-7-events-hero-shard",
+    "eventTypeId": "heros-mission",
+    "list": "reapers",
+    "itemId": "events-hero-shard",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5173
+  },
+  {
+    "id": "rw-heros-mission-reapers-7-essence-stones",
+    "eventTypeId": "heros-mission",
+    "list": "reapers",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5174
+  },
+  {
+    "id": "rw-heros-mission-reapers-7-lucky-hero-gear-chest",
+    "eventTypeId": "heros-mission",
+    "list": "reapers",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5175
+  },
+  {
+    "id": "rw-heros-mission-reapers-7-custom-secured-resource-chest-2",
+    "eventTypeId": "heros-mission",
+    "list": "reapers",
+    "itemId": "custom-secured-resource-chest-2",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 5176
+  },
+  {
+    "id": "rw-heros-mission-reapers-10-events-hero-shard",
+    "eventTypeId": "heros-mission",
+    "list": "reapers",
+    "itemId": "events-hero-shard",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 5177
+  },
+  {
+    "id": "rw-heros-mission-reapers-10-essence-stones",
+    "eventTypeId": "heros-mission",
+    "list": "reapers",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 5178
+  },
+  {
+    "id": "rw-heros-mission-reapers-10-lucky-hero-gear-chest",
+    "eventTypeId": "heros-mission",
+    "list": "reapers",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 5179
+  },
+  {
+    "id": "rw-heros-mission-reapers-10-custom-secured-resource-chest-2",
+    "eventTypeId": "heros-mission",
+    "list": "reapers",
+    "itemId": "custom-secured-resource-chest-2",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 5180
+  },
+  {
+    "id": "rw-vision-of-dawn-coins-10-gems-1000",
+    "eventTypeId": "vision-of-dawn",
+    "list": "coins",
+    "itemId": "gems-1000",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5181
+  },
+  {
+    "id": "rw-vision-of-dawn-coins-10-chief-stamina",
+    "eventTypeId": "vision-of-dawn",
+    "list": "coins",
+    "itemId": "chief-stamina",
+    "tile": "none",
+    "quantity": 5,
+    "sortOrder": 5182
+  },
+  {
+    "id": "rw-vision-of-dawn-coins-30-speedup-general-3h",
+    "eventTypeId": "vision-of-dawn",
+    "list": "coins",
+    "itemId": "speedup-general-3h",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5183
+  },
+  {
+    "id": "rw-vision-of-dawn-coins-30-chief-stamina",
+    "eventTypeId": "vision-of-dawn",
+    "list": "coins",
+    "itemId": "chief-stamina",
+    "tile": "none",
+    "quantity": 5,
+    "sortOrder": 5184
+  },
+  {
+    "id": "rw-vision-of-dawn-coins-50-enhancement-xp-component",
+    "eventTypeId": "vision-of-dawn",
+    "list": "coins",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 5,
+    "sortOrder": 5185
+  },
+  {
+    "id": "rw-vision-of-dawn-coins-50-chief-stamina",
+    "eventTypeId": "vision-of-dawn",
+    "list": "coins",
+    "itemId": "chief-stamina",
+    "tile": "none",
+    "quantity": 5,
+    "sortOrder": 5186
+  },
+  {
+    "id": "rw-vision-of-dawn-coins-80-fire-crystal",
+    "eventTypeId": "vision-of-dawn",
+    "list": "coins",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 15,
+    "sortOrder": 5187
+  },
+  {
+    "id": "rw-vision-of-dawn-coins-80-chief-stamina",
+    "eventTypeId": "vision-of-dawn",
+    "list": "coins",
+    "itemId": "chief-stamina",
+    "tile": "none",
+    "quantity": 5,
+    "sortOrder": 5188
+  },
+  {
+    "id": "rw-vision-of-dawn-coins-110-war-chant-custom-chest",
+    "eventTypeId": "vision-of-dawn",
+    "list": "coins",
+    "itemId": "war-chant-custom-chest",
+    "tile": "none",
+    "quantity": 3,
+    "sortOrder": 5189
+  },
+  {
+    "id": "rw-vision-of-dawn-coins-110-chief-stamina",
+    "eventTypeId": "vision-of-dawn",
+    "list": "coins",
+    "itemId": "chief-stamina",
+    "tile": "none",
+    "quantity": 20,
+    "sortOrder": 5190
+  },
+  {
+    "id": "rw-wander-theater-shop-1-chief-gear-materials-chest",
+    "eventTypeId": "wander-theater",
+    "list": "shop",
+    "itemId": "chief-gear-materials-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5191
+  },
+  {
+    "id": "rw-wander-theater-shop-2-custom-mythic-hero-gear-chest",
+    "eventTypeId": "wander-theater",
+    "list": "shop",
+    "itemId": "custom-mythic-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5192
+  },
+  {
+    "id": "rw-wander-theater-shop-3-fire-crystal",
+    "eventTypeId": "wander-theater",
+    "list": "shop",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5193
+  },
+  {
+    "id": "rw-wander-theater-shop-4-common-expert-sigil",
+    "eventTypeId": "wander-theater",
+    "list": "shop",
+    "itemId": "common-expert-sigil",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5194
+  },
+  {
+    "id": "rw-wander-theater-shop-5-book-of-knowledge",
+    "eventTypeId": "wander-theater",
+    "list": "shop",
+    "itemId": "book-of-knowledge",
+    "tile": "orange",
+    "quantity": 100,
+    "sortOrder": 5195
+  },
+  {
+    "id": "rw-wander-theater-shop-6-sail-of-conquest",
+    "eventTypeId": "wander-theater",
+    "list": "shop",
+    "itemId": "sail-of-conquest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5196
+  },
+  {
+    "id": "rw-wander-theater-shop-7-charm-secrets",
+    "eventTypeId": "wander-theater",
+    "list": "shop",
+    "itemId": "charm-secrets",
+    "tile": "none",
+    "quantity": 1,
+    "sortOrder": 5197
+  },
+  {
+    "id": "rw-wander-theater-shop-8-charm-guide",
+    "eventTypeId": "wander-theater",
+    "list": "shop",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5198
+  },
+  {
+    "id": "rw-wander-theater-shop-9-charm-design",
+    "eventTypeId": "wander-theater",
+    "list": "shop",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5199
+  },
+  {
+    "id": "rw-wander-theater-shop-10-design-plans",
+    "eventTypeId": "wander-theater",
+    "list": "shop",
+    "itemId": "design-plans",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5200
+  },
+  {
+    "id": "rw-wander-theater-shop-11-polishing-solution",
+    "eventTypeId": "wander-theater",
+    "list": "shop",
+    "itemId": "polishing-solution",
+    "tile": "purple",
+    "quantity": 25,
+    "sortOrder": 5201
+  },
+  {
+    "id": "rw-wander-theater-shop-12-hardened-alloy",
+    "eventTypeId": "wander-theater",
+    "list": "shop",
+    "itemId": "hardened-alloy",
+    "tile": "blue",
+    "quantity": 2500,
+    "sortOrder": 5202
+  },
+  {
+    "id": "rw-wander-theater-shop-13-mythic-general-hero-shard",
+    "eventTypeId": "wander-theater",
+    "list": "shop",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5203
+  },
+  {
+    "id": "rw-wander-theater-shop-14-lucky-hero-gear-chest",
+    "eventTypeId": "wander-theater",
+    "list": "shop",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5204
+  },
+  {
+    "id": "rw-wander-theater-shop-15-essence-stones",
+    "eventTypeId": "wander-theater",
+    "list": "shop",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5205
+  },
+  {
+    "id": "rw-wander-theater-shop-16-enhancement-xp-component",
+    "eventTypeId": "wander-theater",
+    "list": "shop",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5206
+  },
+  {
+    "id": "rw-wander-theater-shop-17-speedup-general-1h",
+    "eventTypeId": "wander-theater",
+    "list": "shop",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 5207
+  },
+  {
+    "id": "rw-wander-theater-shop-18-custom-secured-resource-chest-2",
+    "eventTypeId": "wander-theater",
+    "list": "shop",
+    "itemId": "custom-secured-resource-chest-2",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 5208
+  },
+  {
+    "id": "rw-wild-brawl-missions-m1-pioneer-badge",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "pioneer-badge",
+    "tile": "none",
+    "quantity": 1000,
+    "sortOrder": 5209
+  },
+  {
+    "id": "rw-wild-brawl-missions-m1-charm-design",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5210
+  },
+  {
+    "id": "rw-wild-brawl-missions-m1-charm-guide",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5211
+  },
+  {
+    "id": "rw-wild-brawl-missions-m1-fire-crystal",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5212
+  },
+  {
+    "id": "rw-wild-brawl-missions-m2-pioneer-badge",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "pioneer-badge",
+    "tile": "none",
+    "quantity": 1000,
+    "sortOrder": 5213
+  },
+  {
+    "id": "rw-wild-brawl-missions-m2-charm-design",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5214
+  },
+  {
+    "id": "rw-wild-brawl-missions-m2-charm-guide",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5215
+  },
+  {
+    "id": "rw-wild-brawl-missions-m2-fire-crystal",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5216
+  },
+  {
+    "id": "rw-wild-brawl-missions-m3-pioneer-badge",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "pioneer-badge",
+    "tile": "none",
+    "quantity": 1000,
+    "sortOrder": 5217
+  },
+  {
+    "id": "rw-wild-brawl-missions-m3-charm-design",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5218
+  },
+  {
+    "id": "rw-wild-brawl-missions-m3-charm-guide",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5219
+  },
+  {
+    "id": "rw-wild-brawl-missions-m3-fire-crystal",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5220
+  },
+  {
+    "id": "rw-wild-brawl-missions-m4-pioneer-badge",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "pioneer-badge",
+    "tile": "none",
+    "quantity": 1000,
+    "sortOrder": 5221
+  },
+  {
+    "id": "rw-wild-brawl-missions-m4-charm-design",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5222
+  },
+  {
+    "id": "rw-wild-brawl-missions-m4-charm-guide",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5223
+  },
+  {
+    "id": "rw-wild-brawl-missions-m4-fire-crystal",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5224
+  },
+  {
+    "id": "rw-wild-brawl-missions-m5-pioneer-badge",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "pioneer-badge",
+    "tile": "none",
+    "quantity": 1000,
+    "sortOrder": 5225
+  },
+  {
+    "id": "rw-wild-brawl-missions-m5-charm-design",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5226
+  },
+  {
+    "id": "rw-wild-brawl-missions-m5-charm-guide",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5227
+  },
+  {
+    "id": "rw-wild-brawl-missions-m5-fire-crystal",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5228
+  },
+  {
+    "id": "rw-wild-brawl-missions-m6-pioneer-badge",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "pioneer-badge",
+    "tile": "none",
+    "quantity": 1000,
+    "sortOrder": 5229
+  },
+  {
+    "id": "rw-wild-brawl-missions-m6-charm-design",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5230
+  },
+  {
+    "id": "rw-wild-brawl-missions-m6-charm-guide",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5231
+  },
+  {
+    "id": "rw-wild-brawl-missions-m6-fire-crystal",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5232
+  },
+  {
+    "id": "rw-wild-brawl-missions-m6-shot-token",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "shot-token",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5233
+  },
+  {
+    "id": "rw-wild-brawl-missions-m7-pioneer-badge",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "pioneer-badge",
+    "tile": "none",
+    "quantity": 1000,
+    "sortOrder": 5234
+  },
+  {
+    "id": "rw-wild-brawl-missions-m7-charm-design",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5235
+  },
+  {
+    "id": "rw-wild-brawl-missions-m7-charm-guide",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5236
+  },
+  {
+    "id": "rw-wild-brawl-missions-m7-fire-crystal",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5237
+  },
+  {
+    "id": "rw-wild-brawl-missions-m8-pioneer-badge",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "pioneer-badge",
+    "tile": "none",
+    "quantity": 1500,
+    "sortOrder": 5238
+  },
+  {
+    "id": "rw-wild-brawl-missions-m8-charm-design",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5239
+  },
+  {
+    "id": "rw-wild-brawl-missions-m8-charm-guide",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5240
+  },
+  {
+    "id": "rw-wild-brawl-missions-m8-fire-crystal",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 5241
+  },
+  {
+    "id": "rw-wild-brawl-missions-m9-pioneer-badge",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "pioneer-badge",
+    "tile": "none",
+    "quantity": 1500,
+    "sortOrder": 5242
+  },
+  {
+    "id": "rw-wild-brawl-missions-m9-charm-design",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5243
+  },
+  {
+    "id": "rw-wild-brawl-missions-m9-charm-guide",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5244
+  },
+  {
+    "id": "rw-wild-brawl-missions-m9-fire-crystal",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5245
+  },
+  {
+    "id": "rw-wild-brawl-missions-m9-shot-token",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "shot-token",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5246
+  },
+  {
+    "id": "rw-wild-brawl-missions-m10-pioneer-badge",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "pioneer-badge",
+    "tile": "none",
+    "quantity": 5000,
+    "sortOrder": 5247
+  },
+  {
+    "id": "rw-wild-brawl-missions-m10-charm-design",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5248
+  },
+  {
+    "id": "rw-wild-brawl-missions-m10-charm-guide",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5249
+  },
+  {
+    "id": "rw-wild-brawl-missions-m10-fire-crystal",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 5250
+  },
+  {
+    "id": "rw-wild-brawl-missions-m10-shot-token",
+    "eventTypeId": "wild-brawl",
+    "list": "missions",
+    "itemId": "shot-token",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 5251
+  },
+  {
+    "id": "rw-wild-brawl-shop-s1-fire-crystal",
+    "eventTypeId": "wild-brawl",
+    "list": "shop",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5252
+  },
+  {
+    "id": "rw-wild-brawl-shop-s2-fire-crystal-shard",
+    "eventTypeId": "wild-brawl",
+    "list": "shop",
+    "itemId": "fire-crystal-shard",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5253
+  },
+  {
+    "id": "rw-wild-brawl-shop-s3-refined-fire-crystal",
+    "eventTypeId": "wild-brawl",
+    "list": "shop",
+    "itemId": "refined-fire-crystal",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5254
+  },
+  {
+    "id": "rw-wild-brawl-shop-s4-charm-design",
+    "eventTypeId": "wild-brawl",
+    "list": "shop",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5255
+  },
+  {
+    "id": "rw-wild-brawl-shop-s5-charm-guide",
+    "eventTypeId": "wild-brawl",
+    "list": "shop",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5256
+  },
+  {
+    "id": "rw-wild-brawl-shop-s6-mythic-general-decoration-component",
+    "eventTypeId": "wild-brawl",
+    "list": "shop",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5257
+  },
+  {
+    "id": "rw-wild-brawl-shop-s7-lucky-hero-gear-chest",
+    "eventTypeId": "wild-brawl",
+    "list": "shop",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 5258
+  },
+  {
+    "id": "rw-wild-brawl-shop-s8-enhancement-xp-component",
+    "eventTypeId": "wild-brawl",
+    "list": "shop",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 5259
+  },
+  {
+    "id": "rw-svs-ranking-1-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 17300,
+    "sortOrder": 5260
+  },
+  {
+    "id": "rw-svs-ranking-1-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 240,
+    "sortOrder": 5261
+  },
+  {
+    "id": "rw-svs-ranking-1-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 320,
+    "sortOrder": 5262
+  },
+  {
+    "id": "rw-svs-ranking-1-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 500,
+    "sortOrder": 5263
+  },
+  {
+    "id": "rw-svs-ranking-2-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 16200,
+    "sortOrder": 5264
+  },
+  {
+    "id": "rw-svs-ranking-2-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 230,
+    "sortOrder": 5265
+  },
+  {
+    "id": "rw-svs-ranking-2-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 310,
+    "sortOrder": 5266
+  },
+  {
+    "id": "rw-svs-ranking-2-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 475,
+    "sortOrder": 5267
+  },
+  {
+    "id": "rw-svs-ranking-3-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 15200,
+    "sortOrder": 5268
+  },
+  {
+    "id": "rw-svs-ranking-3-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 210,
+    "sortOrder": 5269
+  },
+  {
+    "id": "rw-svs-ranking-3-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 300,
+    "sortOrder": 5270
+  },
+  {
+    "id": "rw-svs-ranking-3-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 450,
+    "sortOrder": 5271
+  },
+  {
+    "id": "rw-svs-ranking-4-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 14100,
+    "sortOrder": 5272
+  },
+  {
+    "id": "rw-svs-ranking-4-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 200,
+    "sortOrder": 5273
+  },
+  {
+    "id": "rw-svs-ranking-4-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 280,
+    "sortOrder": 5274
+  },
+  {
+    "id": "rw-svs-ranking-4-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 425,
+    "sortOrder": 5275
+  },
+  {
+    "id": "rw-svs-ranking-5-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 13900,
+    "sortOrder": 5276
+  },
+  {
+    "id": "rw-svs-ranking-5-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 195,
+    "sortOrder": 5277
+  },
+  {
+    "id": "rw-svs-ranking-5-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 265,
+    "sortOrder": 5278
+  },
+  {
+    "id": "rw-svs-ranking-5-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 400,
+    "sortOrder": 5279
+  },
+  {
+    "id": "rw-svs-ranking-6-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 13700,
+    "sortOrder": 5280
+  },
+  {
+    "id": "rw-svs-ranking-6-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 190,
+    "sortOrder": 5281
+  },
+  {
+    "id": "rw-svs-ranking-6-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 250,
+    "sortOrder": 5282
+  },
+  {
+    "id": "rw-svs-ranking-6-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 375,
+    "sortOrder": 5283
+  },
+  {
+    "id": "rw-svs-ranking-7-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 13500,
+    "sortOrder": 5284
+  },
+  {
+    "id": "rw-svs-ranking-7-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 185,
+    "sortOrder": 5285
+  },
+  {
+    "id": "rw-svs-ranking-7-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 230,
+    "sortOrder": 5286
+  },
+  {
+    "id": "rw-svs-ranking-7-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 350,
+    "sortOrder": 5287
+  },
+  {
+    "id": "rw-svs-ranking-8-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 13300,
+    "sortOrder": 5288
+  },
+  {
+    "id": "rw-svs-ranking-8-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 165,
+    "sortOrder": 5289
+  },
+  {
+    "id": "rw-svs-ranking-8-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 210,
+    "sortOrder": 5290
+  },
+  {
+    "id": "rw-svs-ranking-8-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 325,
+    "sortOrder": 5291
+  },
+  {
+    "id": "rw-svs-ranking-9-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 13000,
+    "sortOrder": 5292
+  },
+  {
+    "id": "rw-svs-ranking-9-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 150,
+    "sortOrder": 5293
+  },
+  {
+    "id": "rw-svs-ranking-9-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 195,
+    "sortOrder": 5294
+  },
+  {
+    "id": "rw-svs-ranking-9-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 300,
+    "sortOrder": 5295
+  },
+  {
+    "id": "rw-svs-ranking-10-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 12800,
+    "sortOrder": 5296
+  },
+  {
+    "id": "rw-svs-ranking-10-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 130,
+    "sortOrder": 5297
+  },
+  {
+    "id": "rw-svs-ranking-10-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 185,
+    "sortOrder": 5298
+  },
+  {
+    "id": "rw-svs-ranking-10-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 275,
+    "sortOrder": 5299
+  },
+  {
+    "id": "rw-svs-ranking-11-20-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 10800,
+    "sortOrder": 5300
+  },
+  {
+    "id": "rw-svs-ranking-11-20-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 115,
+    "sortOrder": 5301
+  },
+  {
+    "id": "rw-svs-ranking-11-20-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 165,
+    "sortOrder": 5302
+  },
+  {
+    "id": "rw-svs-ranking-11-20-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 250,
+    "sortOrder": 5303
+  },
+  {
+    "id": "rw-svs-ranking-21-50-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 7600,
+    "sortOrder": 5304
+  },
+  {
+    "id": "rw-svs-ranking-21-50-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 100,
+    "sortOrder": 5305
+  },
+  {
+    "id": "rw-svs-ranking-21-50-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 130,
+    "sortOrder": 5306
+  },
+  {
+    "id": "rw-svs-ranking-21-50-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 250,
+    "sortOrder": 5307
+  },
+  {
+    "id": "rw-svs-ranking-51-100-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 5700,
+    "sortOrder": 5308
+  },
+  {
+    "id": "rw-svs-ranking-51-100-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 80,
+    "sortOrder": 5309
+  },
+  {
+    "id": "rw-svs-ranking-51-100-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 115,
+    "sortOrder": 5310
+  },
+  {
+    "id": "rw-svs-ranking-51-100-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 225,
+    "sortOrder": 5311
+  },
+  {
+    "id": "rw-svs-ranking-101-150-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 4900,
+    "sortOrder": 5312
+  },
+  {
+    "id": "rw-svs-ranking-101-150-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 75,
+    "sortOrder": 5313
+  },
+  {
+    "id": "rw-svs-ranking-101-150-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 100,
+    "sortOrder": 5314
+  },
+  {
+    "id": "rw-svs-ranking-101-150-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 225,
+    "sortOrder": 5315
+  },
+  {
+    "id": "rw-svs-ranking-151-200-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 4400,
+    "sortOrder": 5316
+  },
+  {
+    "id": "rw-svs-ranking-151-200-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 70,
+    "sortOrder": 5317
+  },
+  {
+    "id": "rw-svs-ranking-151-200-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 80,
+    "sortOrder": 5318
+  },
+  {
+    "id": "rw-svs-ranking-151-200-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 200,
+    "sortOrder": 5319
+  },
+  {
+    "id": "rw-svs-ranking-201-250-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 3800,
+    "sortOrder": 5320
+  },
+  {
+    "id": "rw-svs-ranking-201-250-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 60,
+    "sortOrder": 5321
+  },
+  {
+    "id": "rw-svs-ranking-201-250-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 75,
+    "sortOrder": 5322
+  },
+  {
+    "id": "rw-svs-ranking-201-250-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 200,
+    "sortOrder": 5323
+  },
+  {
+    "id": "rw-svs-ranking-251-300-gems",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 3300,
+    "sortOrder": 5324
+  },
+  {
+    "id": "rw-svs-ranking-251-300-charm-design",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 45,
+    "sortOrder": 5325
+  },
+  {
+    "id": "rw-svs-ranking-251-300-charm-guide",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 70,
+    "sortOrder": 5326
+  },
+  {
+    "id": "rw-svs-ranking-251-300-resource-supply-chest-10k",
+    "eventTypeId": "svs",
+    "list": "ranking",
+    "itemId": "resource-supply-chest-10k",
+    "tile": "blue",
+    "quantity": 175,
+    "sortOrder": 5327
   }
 ]
