@@ -2229,3 +2229,15 @@ alliance-time forms it opened go to the admin menu (to be designed).
   list under will on the phone", and "Put the side by side first": the filter line's ends line up with the boards' edges;
   on the phone "1458 vs 1453" sits at its left and Top and the filter at its right, and only the boards scroll under it;
   Side by side is the SvS tab's first page (and so the one it opens on while it is SvS).
+- Roxanne, 29 Nov night: "The filter applies to both pages, it should be a filter for the svs and a separate one for
+  state leaderboards" and "The 1458 vs 1453 has to be aligned to the left the filters to the right": each page keeps its
+  own order, hidden boards and Top number (Side by side starting from the one both pages had). The title at the left was
+  for the phone only (Roxanne, 29 Nov: "the states on the left was for mobile, on pc they were fine bigger and
+  centered"): on the computer it stays bigger and centred over the boards.
+- Admin comparison of 2 states (WSH-53, not built, to discuss): "I want a page that does a comparison between 2 states that
+  I input, this will be a feature that only admins can use or see, add it in an Admin tab at the end and let Tif see it",
+  then "It comes with a separate set of filters too".
+- Filter panels' fade (WSH-52, 29 Nov night): the bottom fade made the whole panel see-through, so the page behind showed
+  through it. Shown 48 px and 24 px renders with the panel solid and only its rows fading; Roxanne: "24". Every filter
+  panel (the calendar's, State > Leaderboards', Side by side's) scrolls inside its solid glass now, fading 24 px at the
+  bottom.

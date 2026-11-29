@@ -61,6 +61,10 @@ ticket descriptions with pictures and everything, data, requirements").
   and computer, hidden boards grey, boards dragged (three lines on a computer, long press on a phone); on the phone the
   filter line stays and only the boards scroll, with the states at its left. Her screenshot of the matchmaking is on the
   screenshots branch (pushed). Open: WSH-52, the filter panels' bottom fade shows the page behind (asked her). The old question on the board title's arrow is settled: the title is plain.
+- Committed, not pushed (29 Nov night): separate filters for State > Leaderboards and Side by side (Side by side starts
+  from the old shared one), the computer's Side by side title kept bigger and centred (the left title is the phone's
+  only), and every filter panel solid with a 24 px bottom fade (WSH-52). Next to discuss: WSH-53, the admin comparison of
+  any 2 states (Tif has no role on the site yet).
 - State page Leaderboards (WSH-50, done): live since 29 Nov (e86ba0c): src/ui/state-leaderboards.ts (+ .css), the SvS
   opponent on the Matchmaking line src/ui/svs-opponent.ts (+ .css). The opponent's boards are read by the database as
   soon as it is set (supabase/svs-opponent-state.sql, already live), then daily; ours every hour.

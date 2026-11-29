@@ -92,7 +92,8 @@ const CHEVRON_DOWN = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidde
 // The page's own controls on the tabs' line: how many ranks, and the Filters button that opens the list. On Side by side
 // a phone has the two states at the left of that line and the filters at its right, the line staying put while the boards
 // scroll under it (Roxanne, 29 Nov: "On the phone the states can be on the left and filter on the right ... The filter
-// line will not scroll down, only the list under will on the phone"); a computer keeps the title over the boards.
+// line will not scroll down, only the list under will on the phone"); a computer keeps the title bigger and centred over
+// the boards ("the states on the left was for mobile, on pc they were fine bigger and centered").
 export function leaderboardsControls(count: number, sheetOpen: boolean, funnelIcon: string, versus = ''): string {
   const counts = LEADERBOARD_COUNTS.map(one =>
     `<button type="button" class="pick-word${one === count ? ' on' : ''}" data-lb-count="${one}" aria-pressed="${one === count}">${one}</button>`).join('');
@@ -145,10 +146,10 @@ function prioritySheet(boards: Board[], options: LeaderboardsOptions): string {
       `<small class="lb-count">${shown} of ${keys.length}</small></span></div><div class="lb-order-list" data-lb-part="${title}">${rows}</div></section>`;
   };
   return '<div class="filters-shade" data-filters-close></div>' +
-    '<div class="filters-sheet lb-sheet" role="dialog" aria-label="Leaderboards">' +
+    '<div class="filters-sheet lb-sheet" role="dialog" aria-label="Leaderboards"><div class="filters-scroll">' +
     '<div class="filters-grab" aria-hidden="true"></div>' +
     '<div class="filters-head"><h2>Leaderboards</h2><button type="button" class="filters-done" data-filters-close>Done</button></div>' +
-    part('Leaderboards', main) + (stages.length ? part('Labyrinth stages', stages) : '') + '</div>';
+    part('Leaderboards', main) + (stages.length ? part('Labyrinth stages', stages) : '') + '</div></div>';
 }
 
 export function leaderboardsPage(options: LeaderboardsOptions): string {
@@ -162,8 +163,7 @@ export function leaderboardsPage(options: LeaderboardsOptions): string {
   const theirsByKey = new Map((options.theirs ?? []).map(board => [board.key, board]));
   const cards = main.concat(stages).filter(key => !options.hidden.has(key))
     .map(key => boardCard(byKey.get(key) as Board, theirsByKey.get(key), options, isAlone)).join('');
-  // One title for the page, our state in blue and theirs in red, instead of the two numbers on every card (Roxanne,
-  // 29 Nov: "I want 1458 vs 1454 as a title for the page and removed from each individual card. Keep the blue and red").
+  // A computer has the title centred over the boards; a phone has it on the filter line (leaderboardsControls).
   const title = isAlone ? '' : `<h2 class="lb-versus lb-versus-page">${versusMarkup(options.ourState, options.opponentState as number)}</h2>`;
   return `<div class="work-page lb-page${isAlone ? ' alone' : ''}">${title}<div class="lb-boards">${cards}</div></div>` + sheet;
 }
@@ -218,7 +218,7 @@ export function moveBoardDrag(event: PointerEvent): void {
   event.preventDefault();
   carried.ghost.style.top = (event.clientY - carried.startY) + 'px';
   // Near the list's top or bottom edge the list scrolls on.
-  const sheet = carried.list.closest<HTMLElement>('.filters-sheet');
+  const sheet = carried.list.closest<HTMLElement>('.filters-scroll');
   if (sheet) {
     const edge = sheet.getBoundingClientRect();
     if (event.clientY < edge.top + 48) sheet.scrollTop -= 12;

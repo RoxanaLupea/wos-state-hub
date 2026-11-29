@@ -13,7 +13,8 @@ main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 4px
 
 /* Side by side: one title, "1458 vs 1453", our state in blue and theirs in red (Roxanne, 29 Nov: "I want 1458 vs 1454 as
    a title for the page and removed from each individual card. Keep the blue and red"). On the phone it is at the left of
-   the filter line ("On the phone the states can be on the left and filter on the right"); on a computer over the boards. */
+   the filter line ("On the phone the states can be on the left and filter on the right"); on a computer bigger and
+   centred over the boards ("the states on the left was for mobile, on pc they were fine bigger and centered"). */
 .lb-versus { display: flex; align-items: baseline; gap: 10px; margin: 0; font-weight: 900; letter-spacing: .02em; line-height: 1.2; }
 .lb-versus .us { color: #8EC5FF; }
 .lb-versus .them { color: #F2A0A0; }

@@ -107,7 +107,7 @@ html:has(.leave-prompt), html:has(.filters-sheet) { overflow: hidden; }
    It should just be scrollable ... That's the standard practice for the entire site"). */
 * { scrollbar-width: none !important; }
 *::-webkit-scrollbar { display: none; width: 0; height: 0; }
-.leave-prompt, .sheet, .filters-sheet { overscroll-behavior: contain; }
+.leave-prompt, .sheet, .filters-scroll { overscroll-behavior: contain; }
 
 /* The sections' colours. Set on the page's root, so the band, the page and the pop-ups
    over it all take the open section's colour. */

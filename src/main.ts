@@ -142,11 +142,13 @@ const view = {
   hiddenEvents: new Set<string>(),
   // Whether "Show on the calendar" is open (on the leaderboards, the boards' priority list).
   filtersOpen: false,
-  // The leaderboards (State > Leaderboards and SvS > Side by side): the boards' order, those hidden (on the phone and
-  // the computer alike), and how many ranks (Roxanne, 29 Nov).
-  leaderboardOrder: [] as string[],
-  leaderboardHidden: new Set<string>(),
-  leaderboardCount: 20,
+  // The leaderboards' filters, one for State > Leaderboards and one for SvS > Side by side (Roxanne, 29 Nov: "it should
+  // be a filter for the svs and a separate one for state leaderboards"): the boards' order, those hidden (on the phone
+  // and the computer alike), and how many ranks.
+  boardFilters: {
+    state: { order: [] as string[], hidden: new Set<string>(), count: 20 },
+    svs: { order: [] as string[], hidden: new Set<string>(), count: 20 }
+  },
   pickedYearRun: null as string | null,
   // The first of the transfer dates on screen, and what is filtered out.
   predictionFirstDate: '',
@@ -1171,8 +1173,8 @@ function leaderboardsMarkup(sideBySide: boolean): string {
   const theirsValue = opponentState ? boardsValueOf(opponentState) : null;
   const theirs: Board[] | null = theirsValue === null ? null : boardsFrom(theirsValue, () => '');
   return leaderboardsPage({
-    ourState, sideBySide, opponentState, ours, theirs, order: view.leaderboardOrder, hidden: view.leaderboardHidden,
-    count: view.leaderboardCount, sheetOpen: view.filtersOpen
+    ourState, sideBySide, opponentState, ours, theirs, order: boardFilter().order, hidden: boardFilter().hidden,
+    count: boardFilter().count, sheetOpen: view.filtersOpen
   });
 }
 
@@ -1181,6 +1183,11 @@ function openSubPageId(): string {
   if (view.openSubPage) return view.openSubPage;
   const page = pageById(view.openPage);
   return page ? shownSubPages(page, currentEventTypeId())[0]?.id ?? '' : '';
+}
+
+// The open leaderboards page's own filter.
+function boardFilter(): { order: string[]; hidden: Set<string>; count: number } {
+  return view.openPage === 'event' ? view.boardFilters.svs : view.boardFilters.state;
 }
 
 function isOnLeaderboards(): boolean {
@@ -1192,21 +1199,21 @@ function isOnLeaderboards(): boolean {
 function dropLeaderboard(part: string[]): void {
   const value = boardsByState.get(Number(STATE_NUMBER))?.value;
   if (!value) return;
-  const { main, stages } = orderedBoardKeys(boardsFrom(value, () => ''), view.leaderboardOrder);
-  view.leaderboardOrder = LABYRINTH_STAGES.includes(part[0]) ? main.concat(part) : part.concat(stages);
+  const { main, stages } = orderedBoardKeys(boardsFrom(value, () => ''), boardFilter().order);
+  boardFilter().order = LABYRINTH_STAGES.includes(part[0]) ? main.concat(part) : part.concat(stages);
 }
 
 // The boards' order as it stands, every board in it: the list moves a board up or down inside its own part.
 function moveLeaderboard(key: string, direction: string): void {
   const value = boardsByState.get(Number(STATE_NUMBER))?.value;
   if (!value) return;
-  const { main, stages } = orderedBoardKeys(boardsFrom(value, () => ''), view.leaderboardOrder);
+  const { main, stages } = orderedBoardKeys(boardsFrom(value, () => ''), boardFilter().order);
   const part = LABYRINTH_STAGES.includes(key) ? stages : main;
   const index = part.indexOf(key);
   const other = direction === 'up' ? index - 1 : index + 1;
   if (index < 0 || other < 0 || other >= part.length) return;
   [part[index], part[other]] = [part[other], part[index]];
-  view.leaderboardOrder = main.concat(stages);
+  boardFilter().order = main.concat(stages);
 }
 
 // Every transfer date known: the published groups' and the transfers kept.
@@ -1670,7 +1677,7 @@ function pageControls(openPage: string, subPage: string): string {
   if ((openPage === 'state' && subPage === 'leaderboards') || (openPage === 'event' && subPage === 'side-by-side')) {
     const runDate = openPage === 'event' && currentEventTypeId() === 'svs' ? svsRunNow() : null;
     const opponentState = runDate ? svsOpponentOf(runDate).state : null;
-    return leaderboardsControls(view.leaderboardCount, view.filtersOpen, FUNNEL_ICON,
+    return leaderboardsControls(boardFilter().count, view.filtersOpen, FUNNEL_ICON,
       opponentState ? versusMarkup(Number(STATE_NUMBER), opponentState) : '');
   }
   return '';
@@ -1686,7 +1693,7 @@ const startAtTop = { calendar: false, panel: false, wholePage: false };
 // lists, Records, a profile, the New group list, the filters, a pop-up's list, and a
 // working page on a computer. Each is put back where it was after a drawing.
 const KEPT_BOXES = '.inv .lists, .inv .rscroll, .inv .prof-card, .inv .sheet, .inv .ng-list, .inv .ng-who, ' +
-  '.filters-sheet, .leave-prompt-box, .fort-board.fort-season, .work-page, .admin-page';
+  '.filters-scroll, .leave-prompt-box, .fort-board.fort-season, .work-page, .admin-page';
 
 // The kept boxes, each named by its classes (the ones that change with what is shown,
 // like the faded edges, left out) and its place among the boxes named the same.
@@ -1943,8 +1950,10 @@ function rememberChoices(): void {
       scope: view.predictionScope === 'mine' ? 'mine' : 'all', groups: view.predictionMergesGroups
     },
     leaderboards: {
-      order: view.leaderboardOrder, hidden: Array.from(view.leaderboardHidden),
-      count: view.leaderboardCount
+      order: view.boardFilters.state.order, hidden: Array.from(view.boardFilters.state.hidden), count: view.boardFilters.state.count
+    },
+    svsLeaderboards: {
+      order: view.boardFilters.svs.order, hidden: Array.from(view.boardFilters.svs.hidden), count: view.boardFilters.svs.count
     }
   };
   writePreferences(choices);
@@ -1971,11 +1980,12 @@ function applyKeptChoices(): void {
     view.predictionMergesGroups = kept.transfers.groups;
   }
   if (kept.openInfoTab) view.openInfoTab = kept.openInfoTab;
-  if (kept.leaderboards) {
-    view.leaderboardOrder = kept.leaderboards.order;
-    view.leaderboardHidden = new Set(kept.leaderboards.hidden);
-    view.leaderboardCount = kept.leaderboards.count;
-  }
+  // Side by side starts from the one filter both pages had until 29 Nov, so nothing set there is lost.
+  const filterFrom = (kept: { order: string[]; hidden: string[]; count: number }) =>
+    ({ order: kept.order, hidden: new Set(kept.hidden), count: kept.count });
+  if (kept.leaderboards) view.boardFilters.state = filterFrom(kept.leaderboards);
+  const svsKept = kept.svsLeaderboards ?? kept.leaderboards;
+  if (svsKept) view.boardFilters.svs = filterFrom(svsKept);
   if (typeof kept.activeGameAccountId === 'number') openGameAccount = kept.activeGameAccountId;
   if (kept.opponentNotes) {
     workChoices.set('opponents-others', kept.opponentNotes.others);
@@ -2065,7 +2075,7 @@ function watchTableEdges(app: HTMLElement): void {
 
 // The boxes that scroll on their own. Each fades at an edge while there is more to
 // scroll past it, instead of cutting the rows off.
-const FADING_BOXES = '.event-page-body, .day-panel, .calendar-panel, .calendar-panel .weeks, .admin-page, .filters-sheet, .fort-board.fort-season, .work-page';
+const FADING_BOXES = '.event-page-body, .day-panel, .calendar-panel, .calendar-panel .weeks, .admin-page, .filters-scroll, .fort-board.fort-season, .work-page';
 
 function watchScrollEdges(app: HTMLElement): void {
   for (const box of Array.from(app.querySelectorAll<HTMLElement>(FADING_BOXES))) {
@@ -2659,7 +2669,7 @@ function handleClicks(event: MouseEvent): void {
 
   const countButton = target.closest<HTMLElement>('[data-lb-count]');
   if (countButton) {
-    view.leaderboardCount = Number(countButton.dataset.lbCount) || 20;
+    boardFilter().count = Number(countButton.dataset.lbCount) || 20;
     draw();
     return;
   }
@@ -2669,8 +2679,9 @@ function handleClicks(event: MouseEvent): void {
   if (boardName) {
     if (boardDragActive()) return;
     const key = boardName.dataset.lbBoard as string;
-    if (view.leaderboardHidden.has(key)) view.leaderboardHidden.delete(key);
-    else view.leaderboardHidden.add(key);
+    const hidden = boardFilter().hidden;
+    if (hidden.has(key)) hidden.delete(key);
+    else hidden.add(key);
     draw();
     return;
   }

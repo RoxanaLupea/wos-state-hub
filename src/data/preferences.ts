@@ -26,8 +26,10 @@ export interface Preferences {
   activeGameAccountId?: number | null;
   // Transfers: which battles' transfers show, all or our group, ranges or groups.
   transfers?: { svs: boolean; sunfire: boolean; scope: 'all' | 'mine'; groups: boolean };
-  // The State page's Leaderboards: the boards' order, those hidden on a computer, how many ranks, the board a phone shows.
+  // State > Leaderboards: the boards' order, those hidden, how many ranks.
   leaderboards?: { order: string[]; hidden: string[]; count: number };
+  // SvS > Side by side has its own (Roxanne, 29 Nov: "it should be a filter for the svs and a separate one for state").
+  svsLeaderboards?: { order: string[]; hidden: string[]; count: number };
 }
 
 // Storage can be missing or refuse (private browsing, a full disk), so every read and
@@ -78,14 +80,19 @@ export function preferencesFrom(value: unknown): Partial<Preferences> {
       const sunfire = transfers.sunfire !== false || !svs;
       read.transfers = { svs, sunfire, scope: transfers.scope === 'mine' ? 'mine' : 'all', groups: transfers.groups === true };
     }
-    const boards = stored.leaderboards as Record<string, unknown> | undefined;
-    if (boards && typeof boards === 'object') {
+    const boardsOf = (value: unknown) => {
+      const boards = value as Record<string, unknown> | undefined;
+      if (!boards || typeof boards !== 'object') return undefined;
       const count = Number(boards.count);
-      read.leaderboards = {
+      return {
         order: strings(boards.order) ?? [], hidden: strings(boards.hidden) ?? [],
         count: [10, 20, 50, 75, 100].includes(count) ? count : 20
       };
-    }
+    };
+    const stateBoards = boardsOf(stored.leaderboards);
+    if (stateBoards) read.leaderboards = stateBoards;
+    const svsBoards = boardsOf(stored.svsLeaderboards);
+    if (svsBoards) read.svsLeaderboards = svsBoards;
     return read;
   } catch {
     return {};

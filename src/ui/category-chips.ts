@@ -63,9 +63,9 @@ export function filtersSheet(options: FilterOptions): string {
   }).join('');
 
   return '<div class="filters-shade" data-filters-close></div>' +
-    '<div class="filters-sheet" role="dialog" aria-label="Show on the calendar">' +
+    '<div class="filters-sheet" role="dialog" aria-label="Show on the calendar"><div class="filters-scroll">' +
     '<div class="filters-grab" aria-hidden="true"></div>' +
     '<div class="filters-head"><h2>Show on the calendar</h2>' +
     '<button type="button" class="filters-done" data-filters-close>Done</button></div>' +
-    categories + '</div>';
+    categories + '</div></div>';
 }
