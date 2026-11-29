@@ -60,8 +60,8 @@ ticket descriptions with pictures and everything, data, requirements").
   is SvS) with one "1458 vs 1453" title; State > Leaderboards with 1458 alone; the boards' list as one filter for phone
   and computer, hidden boards grey, boards dragged (three lines on a computer, long press on a phone); on the phone the
   filter line stays and only the boards scroll, with the states at its left. Her screenshot of the matchmaking is on the
-  screenshots branch (pushed). Open: WSH-52, the filter panels' bottom fade shows the page behind (asked her). The old question on the board title's arrow is settled: the title is plain.
-- Committed, not pushed (29 Nov night): separate filters for State > Leaderboards and Side by side (Side by side starts
+  screenshots branch (pushed). The old question on the board title's arrow is settled: the title is plain.
+- Live since 29 Nov, 02:20 UTC (3afbe80, her yes, build green, WSH-52 done): separate filters for State > Leaderboards and Side by side (Side by side starts
   from the old shared one), the computer's Side by side title kept bigger and centred (the left title is the phone's
   only), and every filter panel solid with a 24 px bottom fade (WSH-52). Next to discuss: WSH-53, the admin comparison of
   any 2 states (Tif has no role on the site yet).
