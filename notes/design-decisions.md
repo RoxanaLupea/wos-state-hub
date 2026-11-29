@@ -2206,6 +2206,7 @@ alliance-time forms it opened go to the admin menu (to be designed).
   matchmaking line"); once set, the Leaderboards tab shows our boards next to theirs.
 - "No, I need it built along with the rest of this, the edit button on the right and we put in the state" (29 Nov).
 - "The cancel and save on the matchmaking are placed wrong. The vs 1252 has to be aligned with matchmaking, #1252 should
-  be red and bigger" (29 Nov): VS #1252 on the Matchmaking line, the state in the opponent's red; Cancel and Save under
-  the line at its right, as for an alliance's plan.
+  be red and bigger" (29 Nov), then "Edit has to be on the same line as matchmaking, after it not to the left, vs #state
+  is underneath and cancel and save will align with it" (29 Nov): Edit at the right of Matchmaking's line, VS #1252
+  under the name with the state in the opponent's red; while editing, Cancel and Save on the VS line at its right.
 
