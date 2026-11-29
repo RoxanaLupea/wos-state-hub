@@ -91,9 +91,5 @@ its own label.
 | File | What | Cut from |
 |---|---|---|
 | captains/phaethon-lv1.png … phaethon-lv5.png | The five Phaethon Captains' pictures | mercenary-prestige/2026-11-28-1252-captain-lv1…lv5 |
-| mercenary-levels/easy.png | Easy emblem (1 star) | mercenary-prestige/2026-11-28-1252-champions-initiation-levels.png |
-| mercenary-levels/normal.png | Normal emblem (2 stars) | same |
-| mercenary-levels/hard.png | Hard emblem (3 stars) | same |
-| mercenary-levels/nightmare.png | Nightmare emblem (4 stars); its glow is cut where it met the tile | same |
-| mercenary-levels/insane.png | Insane emblem (5 stars), with its flames | same |
+| mercenary-levels/easy.png … insane.png | The five level emblems, cut by Claude from the five pictures she sent (29 Nov), with see-through glow, sheen, sparkles (Hard, Nightmare, Insane) and flames (Insane) added by Claude | her 29 Nov uploads (made with Gemini on white) |
 The emblems are the same in every tier (Champion's, Epic, Legend's); only the tile behind them changes colour.
