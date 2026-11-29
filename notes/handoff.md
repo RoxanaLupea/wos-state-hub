@@ -56,7 +56,7 @@ ticket descriptions with pictures and everything, data, requirements").
 
 ## Where the work stands (29 Nov night)
 
-- State page Leaderboards (WSH-50): built on main, not pushed yet: src/ui/state-leaderboards.ts (+ .css), the SvS
+- State page Leaderboards (WSH-50, done): live since 29 Nov (e86ba0c): src/ui/state-leaderboards.ts (+ .css), the SvS
   opponent on the Matchmaking line src/ui/svs-opponent.ts (+ .css). The opponent's boards are read by the database as
   soon as it is set (supabase/svs-opponent-state.sql, already live), then daily; ours every hour.
 - Renders of the leaderboards need "game_states" rows in tools/render/data/main.json ({state_number, read_at,
