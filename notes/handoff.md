@@ -73,7 +73,7 @@ ticket descriptions with pictures and everything, data, requirements").
   filter; "No leaderboards for state N." when the game has none. Tif gets the role state_comparer (Compare only).
   supabase/compare-states.sql run with her yes (29 Nov, 02:36 UTC): the role, Tif's role, table state_comparison,
   compare_states, read_comparison every minute; tested with 1458 vs 1453 (26 boards each), which is the pair now.
-- Committed, not pushed (29 Nov night, WSH-54): every pop-up from the bottom of a phone (filter lists, Invites details
+- Live since 29 Nov, 02:48 UTC (dbac05e, her yes, build green, WSH-54 done): every pop-up from the bottom of a phone (filter lists, Invites details
   and profiles, Records profile) closes when dragged down, from its grab bar or from anywhere once its list is at the top
   (src/ui/sheet-drag.ts). Her words: "When i have a pop-up open from the bottom on the phone, closing it by dragging it
   down from the top doesn't work".
