@@ -1316,13 +1316,16 @@
     "imageFile": "items/resource-chest-lvl-1-2.png"
   },
   {
-    "id": "rare-general-hero-shard"
+    "id": "rare-general-hero-shard",
+    "imageFile": "items/rare-general-hero-shard.png"
   },
   {
-    "id": "rare-exploration-manual"
+    "id": "rare-exploration-manual",
+    "imageFile": "items/rare-exploration-manual.png"
   },
   {
-    "id": "rare-expedition-skill-manual"
+    "id": "rare-expedition-skill-manual",
+    "imageFile": "items/rare-expedition-skill-manual.png"
   },
   {
     "id": "hero-exclusive-gear-widget"
@@ -1351,39 +1354,50 @@
     "imageFile": "items/trade-voucher.png"
   },
   {
-    "id": "fantasy-aquarium"
+    "id": "fantasy-aquarium",
+    "imageFile": "items/fantasy-aquarium.png"
   },
   {
-    "id": "snowbuster-fuel"
+    "id": "snowbuster-fuel",
+    "imageFile": "items/snowbuster-fuel.png"
   },
   {
     "id": "grey-snowflake-chest-unnamed"
   },
   {
-    "id": "dream-mark"
+    "id": "dream-mark",
+    "imageFile": "items/dream-mark.png"
   },
   {
-    "id": "wish-voucher"
+    "id": "wish-voucher",
+    "imageFile": "items/wish-voucher.png"
   },
   {
-    "id": "resource-chest-purple-unnamed"
+    "id": "resource-chest-purple-unnamed",
+    "imageFile": "items/resource-chest-purple-unnamed.png"
   },
   {
-    "id": "wishful-crate-grey"
+    "id": "wishful-crate-grey",
+    "imageFile": "items/wishful-crate-grey.png"
   },
   {
-    "id": "wishful-crate-green"
+    "id": "wishful-crate-green",
+    "imageFile": "items/wishful-crate-green.png"
   },
   {
-    "id": "wishful-crate-blue"
+    "id": "wishful-crate-blue",
+    "imageFile": "items/wishful-crate-blue.png"
   },
   {
-    "id": "wishful-crate-purple"
+    "id": "wishful-crate-purple",
+    "imageFile": "items/wishful-crate-purple.png"
   },
   {
-    "id": "wishful-crate-gold"
+    "id": "wishful-crate-gold",
+    "imageFile": "items/wishful-crate-gold.png"
   },
   {
-    "id": "red-pouch-unnamed"
+    "id": "red-pouch-unnamed",
+    "imageFile": "items/red-pouch-unnamed.png"
   }
 ]

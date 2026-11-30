@@ -413,6 +413,31 @@ const SHOP_CURRENCIES: Record<string, string> = {
   'emporium-of-enigma': 'thorn-of-enigma', 'wander-theater': 'wonderstar-coin', 'wild-brawl': 'pioneer-badge',
   svs: 'sunfire-token', 'trading-station': 'trade-voucher', 'kasias-wish-house': 'dream-mark'
 };
+// Events whose chances are not rewards: they open from an "i" in the event's head, in a pop-up drawn like the game's
+// Reward Rates (Roxanne, 30 Nov: "The rewards from [Kasia's] are not rewards, it's the chance of getting each one, that
+// can be in a "i" for information, try to mimic the ui there").
+const RATES_IN_INFO = ['kasias-wish-house'];
+
+// The "i" in the head and its pop-up: each section on a bar with "Chances of Rewards" on the right, then a line per
+// reward (its picture, its name and count, its chance), as the game draws them.
+function ratesInfo(eventTypeId: string): string {
+  if (!RATES_IN_INFO.includes(eventTypeId)) return '';
+  const rows = rewardsOf(eventTypeId, 'rates');
+  if (!rows.length) return '';
+  const body = sectionsOf(rows).map(section =>
+    '<div class="rates-section"><div class="rates-bar">' +
+    `<span>${escapeForPage(rewardSectionName('rates', section) || 'Rewards')}</span><small>Chances of Rewards</small></div>` +
+    rows.filter(row => row.section === section).map(row =>
+      `<div class="rates-row">${rewardTile(row)}` +
+      `<span class="rates-name">${escapeForPage(itemName(row.itemId) + ' ×' + row.quantity.toLocaleString('en-US'))}</span>` +
+      `<span class="rates-chance">${escapeForPage(row.rowLabel)}</span></div>`).join('') + '</div>').join('');
+  // A dialog, so it opens over the whole page even when the event is in the calendar's side panel.
+  return '<button type="button" class="rates-i" data-rates-open title="Reward Rates" aria-label="Reward Rates">i</button>' +
+    '<dialog class="rates-box glass" aria-label="Reward Rates">' +
+    '<div class="rates-head"><h3>Reward Rates</h3><button type="button" class="rates-close" data-rates-close aria-label="Close">&times;</button></div>' +
+    `<div class="rates-scroll">${body}</div></dialog>`;
+}
+
 // What an event's trades are paid in, written beside each trade (Tundra Trading Station).
 const RATE_CURRENCIES: Record<string, string> = { 'trading-station': 'trade-voucher' };
 // Shops of one event paid with different currencies (Tundra Arms League: Match Stakes in the
@@ -703,7 +728,7 @@ function rewardsFold(eventTypeId: string, state: RewardViewState, merchant = fal
   // Showdown's Victory Points per day are what its results are counted with, not a reward (Roxanne, 28 Nov
   // night: "those are the results, aren't they?"): the Total score reads them; Rewards does not show them.
   const lists = rewardListsOf(eventTypeId, present.filter(one => one !== 'missions' && one !== 'expert' && one !== 'horns' && one !== 'pack' &&
-    MERCHANT_LISTS.includes(one) === merchant));
+    !(one === 'rates' && RATES_IN_INFO.includes(eventTypeId)) && MERCHANT_LISTS.includes(one) === merchant));
   if (!lists.length) return '';
   const chosenList = state.openList.get(eventTypeId);
   const list = chosenList && lists.includes(chosenList) ? chosenList : lists[0];
@@ -1494,7 +1519,7 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
     // 27 Nov: "we are not gonna write tier").
     (options.tierLineHtml ?? '') +
     (factsInHead ? factsHtml : '') +
-    `</div><div class="row-buttons">${options.headPencils}</div></div>` +
+    `</div><div class="row-buttons">${ratesInfo(headEventTypeId)}${options.headPencils}</div></div>` +
     // The other name, the event's note and this date's note go with the name, not in a tab.
     (notes.length ? `<div class="event-notes">${notes.join('')}</div>` : '') +
     // The tabs scroll with what is under them, on every panel (Roxanne, 29 Nov: "I want the tab, meaning the tab on

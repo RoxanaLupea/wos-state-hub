@@ -1022,3 +1022,31 @@
   .reward-flat:not(.day-chests .reward-flat), .mission-row > .reward-items:not(.day-chests .reward-items):not(.rate-lines .reward-items)) {
   transform: translateX(calc(var(--reward-shift) / 2));
 }
+
+/* Reward Rates, opened from the "i" at the head's top right (Kasia's Wish House), drawn like the game's: a bar per section
+   with "Chances of Rewards" on its right, then a line per reward with its picture, name and chance (Roxanne, 30 Nov:
+   "it's the chance of getting each one, that can be in a "i" for information, try to mimic the ui there"). */
+.rates-i { display: inline-flex; padding: 0; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%;
+  box-sizing: border-box; border: 2px solid color-mix(in srgb, var(--event-color) 70%, white); cursor: pointer;
+  font: italic 800 15px/1 Georgia, 'Times New Roman', serif; color: var(--text); background: rgba(255, 255, 255, 0.08); }
+.rates-i:hover { background: rgba(255, 255, 255, 0.16); }
+.rates-box { --section: var(--event-color); width: min(420px, calc(100% - 40px)); max-height: min(80dvh, 720px); margin: auto;
+  flex-direction: column; gap: 10px; padding: 16px 14px 14px; box-sizing: border-box; color: var(--text);
+  background: var(--popup-glass); box-shadow: var(--popup-edge), var(--glass-shadow);
+  border-top-color: color-mix(in srgb, var(--event-color) 45%, transparent); overflow: hidden; }
+.rates-box[open] { display: flex; }
+.rates-box::backdrop { background: rgba(5, 8, 16, 0.55); }
+.rates-head { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+.rates-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
+.rates-close { font-size: 26px; line-height: 1; padding: 0 4px; cursor: pointer; color: var(--text-muted); background: none; border: none; }
+.rates-scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; display: flex; flex-direction: column; gap: 20px; }
+.rates-scroll::-webkit-scrollbar { display: none; }
+.rates-section { display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; flex: none; }
+.rates-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px;
+  background: color-mix(in srgb, var(--event-color) 45%, transparent); font-size: 15px; font-weight: 800; }
+.rates-bar small { font-size: 11px; font-weight: 800; text-align: right; color: var(--text-muted); }
+.rates-row { display: flex; align-items: center; gap: 12px; padding: 6px 12px; background: rgba(255, 255, 255, 0.05); }
+.rates-row:nth-child(odd) { background: rgba(255, 255, 255, 0.09); }
+.rates-name { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; }
+.rates-chance { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rates-close:focus, .rates-box:focus { outline: none; }

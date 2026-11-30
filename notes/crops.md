@@ -108,3 +108,21 @@ The emblems are the same in every tier (Champion's, Epic, Legend's); only the ti
 | ../packs/dawn-market-essence.png | Dawn Market essence category crate, background removed | packs/2026-11-29-2247-dawn-market.png (second crate) |
 | ../packs/dawn-market-chief-gear.png | Dawn Market chief gear category crate, background removed | packs/2026-11-29-2347-dawn-market-gleam-of-hope-essence.png (third crate) |
 | ../packs/dawn-market-hero-gear.png | Dawn Market hero gear category crate, background removed | packs/2026-11-29-2347-dawn-market-gleam-of-hope-essence.png (fourth crate) |
+
+# Event items (30 Nov 2026), in public/images/items/, not checked yet
+
+Roxanne, 30 Nov: "Crop them yourself for now and add them to the list". Cut with /home/claude/scripts/crop_tile.py
+(tile background and count taken off); a few have small specks left where the count touched the picture.
+| File | What | From |
+|---|---|---|
+| wish-voucher.png | Wish Voucher | harvests-and-feasts/2026-11-27 Wishful Pack (Pack 2) |
+| wishful-crate-grey.png, -green, -blue, -purple, -gold | the crates with a snowflake in Wishful Packs 1–5, names not seen | same screenshot |
+| red-pouch-unnamed.png | red pouch, Wishful Packs 3–5, name not seen | same screenshot (Pack 3) |
+| resource-chest-purple-unnamed.png | purple resource chest, Wishful Packs, name not seen | same screenshot (Pack 2) |
+| dream-mark.png | Dream Mark | Kasia's Wish House Reward Rates, 27 Nov |
+| snowbuster-fuel.png | Fuel (yellow lantern, named from the picture) | snowbusters/2026-11-24-daily-missions-1.png |
+| fantasy-aquarium.png | Fantasy Aquarium (the game's "Lv.1" label taken off) | fishing/2026-11-24-missions-season-1.png |
+| rare-general-hero-shard.png | Rare General Hero Shard (blue puzzle) | trading-station/2026-11-23-obtain-vouchers-1.png |
+| rare-exploration-manual.png | Rare Exploration Manual | same screenshot |
+| rare-expedition-skill-manual.png | Rare Expedition Skill Manual | same screenshot |
+

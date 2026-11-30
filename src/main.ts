@@ -2141,12 +2141,30 @@ function watchTableEdges(app: HTMLElement): void {
     };
     update();
     box.addEventListener('scroll', update, { passive: true });
+    // A pop-up's list (Reward Rates) is hidden until its "i" opens it: measure it again when it opens.
+    box.closest('dialog')?.addEventListener('rates-open', () => requestAnimationFrame(update));
   }
 }
 
 // The boxes that scroll on their own. Each fades at an edge while there is more to
 // scroll past it, instead of cutting the rows off.
-const FADING_BOXES = '.event-page-body, .day-panel, .calendar-panel, .calendar-panel .weeks, .admin-page, .filters-scroll, .fort-board.fort-season, .work-page';
+const FADING_BOXES = '.event-page-body, .rates-scroll, .day-panel, .calendar-panel, .calendar-panel .weeks, .admin-page, .filters-scroll, .fort-board.fort-season, .work-page';
+
+// Reward Rates (Kasia's Wish House): the "i" opens its dialog; the cross or a tap outside it closes it.
+document.addEventListener('click', event => {
+  const target = event.target as HTMLElement;
+  const opener = target.closest<HTMLElement>('[data-rates-open]');
+  if (opener) {
+    const dialog = opener.nextElementSibling;
+    if (dialog instanceof HTMLDialogElement) {
+      dialog.showModal();
+      dialog.dispatchEvent(new Event('rates-open'));
+    }
+    return;
+  }
+  if (target.closest('[data-rates-close]')) target.closest('dialog')?.close();
+  else if (target instanceof HTMLDialogElement && target.classList.contains('rates-box')) target.close();
+});
 
 function watchScrollEdges(app: HTMLElement): void {
   for (const box of Array.from(app.querySelectorAll<HTMLElement>(FADING_BOXES))) {
@@ -2162,6 +2180,8 @@ function watchScrollEdges(app: HTMLElement): void {
     };
     update();
     box.addEventListener('scroll', update, { passive: true });
+    // A pop-up's list (Reward Rates) is hidden until its "i" opens it: measure it again when it opens.
+    box.closest('dialog')?.addEventListener('rates-open', () => requestAnimationFrame(update));
   }
 }
 

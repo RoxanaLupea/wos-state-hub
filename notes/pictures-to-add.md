@@ -69,14 +69,6 @@ name was not shown.
 | Snowbuster Toolkit | Snowbusters, Area Rewards (her screenshot 23 Nov) | items/snowbuster-toolkit.png |
 | Snowbuster Arena | Snowbusters, Area 16, 19, 23 (her screenshot 23 Nov) | items/snowbuster-arena.png |
 | Steel | Mix & Match picks (her screenshot 23 Nov) | items/steel.png |
-| Rare General Hero Shard | Tundra Trading Station | items/rare-general-hero-shard.png |
-| Rare Exploration Manual | Tundra Trading Station | items/rare-exploration-manual.png |
-| Rare Expedition Skill Manual | Tundra Trading Station | items/rare-expedition-skill-manual.png |
 | Hero Exclusive Gear Widget (any older hero's widget) | Tundra Trading Station | items/hero-exclusive-gear-widget.png |
 | Pet item, a can marked 10 (name not seen) | Tundra Trading Station | items/pet-can-unnamed.png |
-| Fantasy Aquarium (decoration, marked Lv.1) | Fishing Tournament, Season Missions | items/fantasy-aquarium.png (then set its imageFile) |
-| Fuel (yellow lantern, read from the picture) | Snowbusters, Daily Missions | items/snowbuster-fuel.png |
 | Grey chest with a snowflake (name not seen) | Artisan's Trove, Charms, Classic | items/<name>.png |
-| Dream Mark | Kasia's Wish House (rates, shop price, commissions) | items/dream-mark.png |
-| Wish Voucher | Kasia's Wish House (packs, commissions) | items/wish-voucher.png |
-| Purple resource chest; grey, green, blue, purple and gold snowflake crates; red pouch (names not seen) | Kasia's Wishful Packs | items/<name>.png |
