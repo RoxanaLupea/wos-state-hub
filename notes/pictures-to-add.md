@@ -64,3 +64,5 @@ name was not shown.
 | Skin Token | themed King event, targets | items/skin-token.png |
 | Twin Star Dice | themed King event, targets | items/twin-star-dice.png |
 | Lantern of Blessings | themed King event, targets | items/lantern-of-blessings.png |
+| Bees VS Beavers Name Card | King of the Meadows, Total Ranking (her screenshot 29 Nov 12:39) | items/meadows-name-card.png |
+| Skin Token | Fertile Symphony (her screenshot 29 Nov 12:40) | items/skin-token.png |
