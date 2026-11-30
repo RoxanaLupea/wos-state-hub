@@ -424,18 +424,28 @@ function ratesInfo(eventTypeId: string): string {
   if (!RATES_IN_INFO.includes(eventTypeId)) return '';
   const rows = rewardsOf(eventTypeId, 'rates');
   if (!rows.length) return '';
-  const body = sectionsOf(rows).map(section =>
+  return '<button type="button" class="rates-i" data-rates-open title="Reward Rates" aria-label="Reward Rates">i</button>' +
+    ratesSheet('Reward Rates', '', ratesSections(rows));
+}
+
+// Rates drawn as the game's Reward Rates: a bar per section with "Chances of Rewards" on its right, a line per reward.
+function ratesSections(rows: RewardRow[]): string {
+  return sectionsOf(rows).map(section =>
     '<div class="rates-section"><div class="rates-bar">' +
     `<span>${escapeForPage(rewardSectionName('rates', section) || 'Rewards')}</span><small>Chances of Rewards</small></div>` +
     rows.filter(row => row.section === section).map(row =>
       `<div class="rates-row">${rewardTile(row)}` +
       `<span class="rates-name">${escapeForPage(itemName(row.itemId) + ' ×' + row.quantity.toLocaleString('en-US'))}</span>` +
       `<span class="rates-chance">${escapeForPage(row.rowLabel)}</span></div>`).join('') + '</div>').join('');
-  // A dialog, so it opens over the whole page even when the event is in the calendar's side panel.
-  return '<button type="button" class="rates-i" data-rates-open title="Reward Rates" aria-label="Reward Rates">i</button>' +
-    '<dialog class="rates-box" aria-label="Reward Rates"><div class="rates-grab" aria-hidden="true"></div>' +
-    '<div class="rates-head"><h3>Reward Rates</h3><button type="button" class="rates-close" data-rates-close aria-label="Close">&times;</button></div>' +
-    `<div class="rates-scroll">${body}</div></dialog>`;
+}
+
+// A sheet that comes up from the bottom on a phone and takes the event card's place on a computer (main.ts opens it from
+// the button just before it). A dialog, so it opens over the whole page even in the calendar's side panel.
+function ratesSheet(title: string, intro: string, body: string): string {
+  return `<dialog class="rates-box" aria-label="${escapeForPage(title)}"><div class="rates-grab" aria-hidden="true"></div>` +
+    `<div class="rates-head"><h3>${escapeForPage(title)}</h3>` +
+    '<button type="button" class="rates-close" data-rates-close aria-label="Close">&times;</button></div>' +
+    `<div class="rates-scroll">${intro}${body}</div></dialog>`;
 }
 
 // Kasia's Wish House as the game lays it out (Roxanne, 30 Nov: "The Cassia page is still missing"): the wish milestones on
@@ -452,9 +462,14 @@ function wishHousePage(eventTypeId: string): string {
   // The game's board, row by row: 4 on top, 2 on each side of the middle, 4 at the bottom.
   const corners = [0, 3, 8, 11];
   const cells = board.map((row, index) => cell(row, corners.includes(index)));
-  const middle = '<div class="wish-middle">' + SHOP_CAP +
-    `<img src="${escapeForPage(imageUrl('items/kasia-wish-gift'))}" alt="">` +
-    '<div><b>Sincere Wish</b><span>Every 100 wishes gives one of the four rewards in the corners.</span></div></div>';
+  // The middle shows the gift alone; tapping it opens the Sincere Wish, the game's words and its chances (Roxanne, 30 Nov:
+  // "That text that you put in the middle, that will not be visible. We will show that as a pop-up when we tap on the middle").
+  const sincere = rewardsOf(eventTypeId, 'rates').filter(row => row.section === 'kasia-sincere');
+  const middle = '<button type="button" class="wish-middle" data-rates-open aria-label="Sincere Wish">' + SHOP_CAP +
+    `<img src="${escapeForPage(imageUrl('items/kasia-wish-gift'))}" alt=""></button>` +
+    ratesSheet('Sincere Wish', '<p class="rates-intro">For every 100 wishes made, you can make a Sincere Wish once. ' +
+      'A Sincere Wish spends 100 Wish Points and gives one of the Rare Rewards in the four corners.</p>',
+      sincere.length ? ratesSections(sincere) : '');
   const grid = '<div class="wish-board">' + SHOP_CAP + cells.slice(0, 4).join('') + cells[4] + middle + cells[5] +
     cells[6] + cells[7] + cells.slice(8).join('') + '</div>';
   const line = milestones.length ? '<div class="wish-milestones">' + milestones.map(row =>
