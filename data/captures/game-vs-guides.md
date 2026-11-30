@@ -23,3 +23,6 @@ Same as WoSTools: all five chests, prices, fixed contents and picks.
 - Season Missions: the game has 10,000 / 16,000 / 25,000 / 35,000 / 50,000; WoS Guru says 20,000 where the game has
   25,000. The rest (one Fantasy Aquarium token each, daily steps 100 / 500 / 1,000 / 1,500 / 2,000) matches.
 
+## Hope's Villa Decoration Pack 1 (her screenshot 26 Nov 2026)
+The game also gives 100 VIP XP ×40, which Torxim's list leaves out.
+

@@ -65,6 +65,9 @@ the Meadows, Harvest Festival Menu, Gourmet Rally. From WoSTools: Bountiful Bles
   1,000/1,000/200/50 100K resources.
 - Hope's Villa Decoration Pack, Nov 26 to Nov 30, 2026 UTC:
   1 $10: 1 Hope's Villa, 5,000 Gems, 10 1h General Speedup, 1,000/1,000/200/50 10K resources.
+  Her screenshot 26 Nov 00:00 UTC (4d 23:59 left, so it ends 1 Dec 00:00): Hope's Villa Decoration Pack 1, 49,99 RON,
+  5,000 points, 3220%: Gems 5,000, Hope's Villa Lv.1 ×1, 1h General Speedup ×10, 100 VIP XP ×40, 10K Meat ×1,000 (the
+  list scrolls; the rest not seen). Torxim leaves out the 100 VIP XP ×40; added from her screenshot.
   2 $20: 2 Hope's Villa, 10,000 Gems, 20 1h General Speedup, 2,000/2,000/400/100 10K resources.
   3 $50: 5 Hope's Villa, 25,000 Gems, 50 1h General Speedup, 500/500 100K Meat/Wood, 1,000/250 10K Coal/Iron.
   4 $100 (×5): 10 Hope's Villa, 50,000 Gems, 100 1h General Speedup, 1,000/1,000 100K Meat/Wood, 2,000/500 10K Coal/Iron.

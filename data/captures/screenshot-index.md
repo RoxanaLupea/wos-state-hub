@@ -44,12 +44,12 @@ Each burst: UTC time, count, first Drive file id, and what it shows once read. '
 - B039 11-25 20:29–20:29 UTC, 4 shots, first 15kaHThzsKoeRRd5jWVV2KSSDoz28Y6Wi: Top-up Center: Artisan's Trove Charms Exquisite, Mix & Match, Custom Pet Chest, Exclusive Gear Enhancement Special; all match the site
 - B040 11-25 20:32–20:32 UTC, 1 shots, first 1e-tXG3viqNFsusoQT4Mnikb2UzL3jAWu: Hero Ascension Training, Free and Battle Stars levels 1–5 (game-calendar.md); not on the site, a new element
 - B041 11-25 21:33–21:34 UTC, 3 shots, first 1WaZOJxvJL6j7CowDgkTuPsu70zR_x7Mb: Canyon Clash Legion 1 combatants, 1252 account; nothing to file
-- B042 11-26 00:00–00:00 UTC, 1 shots, first 1P1UZ6KlKSjd5Hrj-iGSpMaXAotw4bgTq: not read
-- B043 11-26 01:26–01:26 UTC, 1 shots, first 1vnJjNLJaQPgjKXyrdGUvE97dBPqTLiKg: not read
-- B044 11-26 01:35–01:35 UTC, 2 shots, first 13-2hXly-jvfFA7oJ69_vTOxh1hp8oNAm: not read
-- B045 11-26 07:17–07:17 UTC, 1 shots, first 1RJxHEf9kR1f1Q804HPZnhxpvSytlqBFQ: not read
-- B046 11-26 12:47–12:48 UTC, 3 shots, first 1hpkZXLt7A_GerztKcg2VnzCHccCuZ9pV: not read
-- B047 11-26 18:02–18:02 UTC, 1 shots, first 1-gzitmLmNrhOy2o9D8L21xrLuwam_Kqu: not read
+- B042 11-26 00:00–00:00 UTC, 1 shots, first 1P1UZ6KlKSjd5Hrj-iGSpMaXAotw4bgTq: Hope's Villa Decoration Pack 1 (harvests-and-feasts.md); adds 100 VIP XP ×40 that Torxim leaves out
+- B043 11-26 01:26–01:26 UTC, 1 shots, first 1vnJjNLJaQPgjKXyrdGUvE97dBPqTLiKg: calendar with Snowbusters (1252): Icefire Warhymn League 30 Nov – 6 Dec (game-calendar.md)
+- B044 11-26 01:35–01:35 UTC, 2 shots, first 13-2hXly-jvfFA7oJ69_vTOxh1hp8oNAm: Backpack, 10K and 100K Secured Resource Supply Chest descriptions (game-calendar.md)
+- B045 11-26 07:17–07:17 UTC, 1 shots, first 1RJxHEf9kR1f1Q804HPZnhxpvSytlqBFQ: Helios Lancer troop screen; matches troops.md
+- B046 11-26 12:47–12:48 UTC, 3 shots, first 1hpkZXLt7A_GerztKcg2VnzCHccCuZ9pV: Chief Profile [DUB]Stew, 1252, and more 1252 screens; nothing to file (first shot read)
+- B047 11-26 18:02–18:02 UTC, 1 shots, first 1-gzitmLmNrhOy2o9D8L21xrLuwam_Kqu: Alliance chat, 1252; nothing to file
 - B048 11-26 18:21–18:21 UTC, 2 shots, first 1kpjSDvqtIJjrK30AMZcC1QPfXDSuTSWQ: not read
 - B049 11-26 18:30–18:30 UTC, 1 shots, first 1GufleVztimpg4HRd4wUH1fFx-Jj9zEBB: not read
 - B050 11-26 20:20–20:21 UTC, 7 shots, first 1lMN8C_PBfEKJCg6yRt2vYW1_1KpXwc0K: not read

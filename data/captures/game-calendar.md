@@ -220,3 +220,14 @@ Level 1 of 20 points (0/20 seen). Free track and Battle Stars track (locked, bou
 | 5 | Gems 2,000 | Gems 5,000; grey chest 36; orange scroll 60 |
 Not on the site (the event has no rewards there yet); a two-track pass would be a new element.
 
+## 26 Nov 2026 01:26 UTC, a calendar with a Snowbusters row (so most likely her 1252 account)
+Icefire Warhymn League 2026-11-30 00:00 – 12-06 24:00 (7 days; rewards a 30-day skin, two Lv.1 decorations); the site has
+1458's run as 30 Nov – 5 Dec (6 days, every 28 days). Not changed: this calendar is not 1458's.
+
+## Backpack (her screenshot, 26 Nov 03:35 UTC)
+The blue chest with a "?" and a shield is the "10K Secured Resource Supply Chest": "Grants 10K Secured Meat, Wood, Coal,
+or Iron resources at random". The purple one beside it has the same picture.
+The purple one is the "100K Secured Resource Supply Chest" ("Grants 100K Secured Meat, Wood, Coal, or Iron resources at
+random"). The blue chest with a "?" in the Fishing, Snowbusters and Trading Station rewards (filed as "secured resource
+chest, name not seen") looks like the 10K one; not renamed until she confirms.
+

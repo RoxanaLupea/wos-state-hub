@@ -83274,8 +83274,7 @@
     "itemId": "hopes-villa",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 11342,
-    "source": "torxim"
+    "sortOrder": 11342
   },
   {
     "id": "rw-harvest-festival-pack-hopes-villa-pack-1--gems",
@@ -83285,8 +83284,7 @@
     "itemId": "gems",
     "tile": "orange",
     "quantity": 5000,
-    "sortOrder": 11343,
-    "source": "torxim"
+    "sortOrder": 11343
   },
   {
     "id": "rw-harvest-festival-pack-hopes-villa-pack-1--speedup-general-1h",
@@ -83296,8 +83294,17 @@
     "itemId": "speedup-general-1h",
     "tile": "blue",
     "quantity": 10,
-    "sortOrder": 11344,
-    "source": "torxim"
+    "sortOrder": 11344
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-1--vip-points",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 1",
+    "itemId": "vip-points",
+    "tile": "blue",
+    "quantity": 40,
+    "sortOrder": 11344
   },
   {
     "id": "rw-harvest-festival-pack-hopes-villa-pack-1--meat-10k-unsecured",
@@ -83307,8 +83314,7 @@
     "itemId": "meat-10k-unsecured",
     "tile": "blue",
     "quantity": 1000,
-    "sortOrder": 11345,
-    "source": "torxim"
+    "sortOrder": 11345
   },
   {
     "id": "rw-harvest-festival-pack-hopes-villa-pack-1--wood-10k-unsecured",
