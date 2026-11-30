@@ -302,6 +302,10 @@ Exalted only on FC10 (confirmed 22 Nov). Not confirmed: skill levels 0 to 3.
   wosguru.com's ranges (400 to 1,500 gems, 1 to 3 speedups each), filled in like Defeat
   nearby beasts. To check against her screenshot at the next run.
 
+- King of the Meadows (Harvests and Feasts, 23–29 Nov 2026): rules from her screenshot of 29 Nov
+  (screenshots branch, events/2026-11-29-king-of-the-meadows-rules.png); points and targets from WoSTools.
+  Its Stage Ranking and Total Ranking rewards are still missing. Gourmet Bag's tile colour (orange) is a guess.
+
 - How long before bear and foundry someone must be in the alliance, and when they can
   leave, as catalog values.
 - The tyrant qualification bar, recorded after the next run.

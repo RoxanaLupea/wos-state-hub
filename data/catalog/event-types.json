@@ -982,5 +982,13 @@
     "colorEnd": "#9A5AB0",
     "icon": "gift",
     "sortOrder": 72
+  },
+  {
+    "id": "king-of-the-meadows",
+    "category": "special",
+    "color": "#E0A24A",
+    "colorEnd": "#A8662A",
+    "icon": "crown",
+    "sortOrder": 61
   }
 ]

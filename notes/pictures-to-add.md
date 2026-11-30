@@ -24,7 +24,7 @@ Remove an item from this list once its picture is in.
 | Serpent Sanctuary Lv. 1 | Frostdragon Tyrant, Rankings | items/serpent-sanctuary.png |
 | Dragon Pagoda Lv. 1 | Frostdragon Tyrant, every list | items/dragon-pagoda.png |
 | 1h Healing Speedup | Frostdragon Tyrant, SvS Grants | items/speedup-healing.png |
-| 5m Healing Speedup | SvS Grants | items/speedup-healing.png |
+| 5m Healing Speedup | SvS Grants, King of the Meadows | items/speedup-healing.png |
 | Ninja Meow (march skin) | Dreamscape Memory, Recall Road 25 | items/ninja-meow.png |
 
 Not named yet (need the name and the picture; the notes only describe them):
@@ -42,3 +42,6 @@ Not named yet (need the name and the picture; the notes only describe them):
 
 The Tyrant pack's purple-tile resource chest uses the "?" resource chest picture for now; its
 name was not shown.
+| Gourmet Bag | King of the Meadows, targets | items/gourmet-bag.png |
+| Epic Exploration Manual | King of the Meadows, targets | items/epic-exploration-manual.png |
+| Epic Expedition Skill Manual | King of the Meadows, targets | items/epic-expedition-skill-manual.png |

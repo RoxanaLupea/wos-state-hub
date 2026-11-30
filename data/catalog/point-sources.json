@@ -3211,5 +3211,362 @@
     "eventTypeId": "bia",
     "list": "rewards",
     "sortOrder": 1781
+  },
+  {
+    "id": "pkm-rule1",
+    "list": "rules",
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1782
+  },
+  {
+    "id": "pkm-rule2",
+    "list": "rules",
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1783
+  },
+  {
+    "id": "pkm-rule3",
+    "list": "rules",
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1784
+  },
+  {
+    "id": "pkm-rule4",
+    "list": "rules",
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1785
+  },
+  {
+    "id": "pkm-rule5",
+    "list": "rules",
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1786
+  },
+  {
+    "id": "pkm0",
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1787
+  },
+  {
+    "id": "pkm1",
+    "dayNumber": 1,
+    "points": 1,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1788
+  },
+  {
+    "id": "pkm2",
+    "dayNumber": 1,
+    "points": 1,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1789
+  },
+  {
+    "id": "pkm3",
+    "dayNumber": 1,
+    "points": 1,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1790
+  },
+  {
+    "id": "pkm4",
+    "dayNumber": 1,
+    "points": 11000,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1791
+  },
+  {
+    "id": "pkm5",
+    "dayNumber": 1,
+    "points": 3300,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1792
+  },
+  {
+    "id": "pkm6",
+    "dayNumber": 1,
+    "points": 500,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1793
+  },
+  {
+    "id": "pkm7",
+    "dayNumber": 1,
+    "points": 2200,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1794
+  },
+  {
+    "id": "pkm8",
+    "dayNumber": 1,
+    "points": 6000,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1795
+  },
+  {
+    "id": "pkm9",
+    "dayNumber": 2,
+    "points": 30000,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1796
+  },
+  {
+    "id": "pkm10",
+    "dayNumber": 2,
+    "points": 9900,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1797
+  },
+  {
+    "id": "pkm11",
+    "dayNumber": 3,
+    "points": 11000,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1798
+  },
+  {
+    "id": "pkm12",
+    "dayNumber": 3,
+    "points": 3300,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1799
+  },
+  {
+    "id": "pkm13",
+    "dayNumber": 3,
+    "points": 500,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1800
+  },
+  {
+    "id": "pkm14",
+    "dayNumber": 3,
+    "points": 2200,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1801
+  },
+  {
+    "id": "pkm15",
+    "dayNumber": 3,
+    "points": 6000,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1802
+  },
+  {
+    "id": "pkm16",
+    "dayNumber": 3,
+    "points": 60,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1803
+  },
+  {
+    "id": "pkm17",
+    "dayNumber": 3,
+    "points": 60,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1804
+  },
+  {
+    "id": "pkm18",
+    "dayNumber": 3,
+    "points": 60,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1805
+  },
+  {
+    "id": "pkm19",
+    "dayNumber": 3,
+    "points": 60,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1806
+  },
+  {
+    "id": "pkm20",
+    "dayNumber": 4,
+    "points": 5,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1807
+  },
+  {
+    "id": "pkm21",
+    "dayNumber": 4,
+    "points": 7,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1808
+  },
+  {
+    "id": "pkm22",
+    "dayNumber": 4,
+    "points": 10,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1809
+  },
+  {
+    "id": "pkm23",
+    "dayNumber": 4,
+    "points": 16,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1810
+  },
+  {
+    "id": "pkm24",
+    "dayNumber": 4,
+    "points": 23,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1811
+  },
+  {
+    "id": "pkm25",
+    "dayNumber": 4,
+    "points": 36,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1812
+  },
+  {
+    "id": "pkm26",
+    "dayNumber": 4,
+    "points": 50,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1813
+  },
+  {
+    "id": "pkm27",
+    "dayNumber": 4,
+    "points": 68,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1814
+  },
+  {
+    "id": "pkm28",
+    "dayNumber": 4,
+    "points": 90,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1815
+  },
+  {
+    "id": "pkm29",
+    "dayNumber": 4,
+    "points": 118,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1816
+  },
+  {
+    "id": "pkm30",
+    "dayNumber": 4,
+    "points": 140,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1817
+  },
+  {
+    "id": "pkm31",
+    "dayNumber": 4,
+    "points": 170,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1818
+  },
+  {
+    "id": "pkm32",
+    "dayNumber": 5,
+    "points": 25000,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1819
+  },
+  {
+    "id": "pkm33",
+    "dayNumber": 5,
+    "points": 50000,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1820
+  },
+  {
+    "id": "pkm34",
+    "dayNumber": 5,
+    "points": 10,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1821
+  },
+  {
+    "id": "pkm35",
+    "dayNumber": 6,
+    "points": 10,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1822
+  },
+  {
+    "id": "pkm36",
+    "dayNumber": 6,
+    "points": 10,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1823
+  },
+  {
+    "id": "pkm37",
+    "dayNumber": 6,
+    "points": 10,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1824
+  },
+  {
+    "id": "pkm38",
+    "dayNumber": 6,
+    "points": 10,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1825
+  },
+  {
+    "id": "pkm39",
+    "dayNumber": 6,
+    "points": 1,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1826
+  },
+  {
+    "id": "pkm40",
+    "dayNumber": 6,
+    "points": 1,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1827
+  },
+  {
+    "id": "pkm41",
+    "dayNumber": 6,
+    "points": 1,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1828
+  },
+  {
+    "id": "pkm42",
+    "dayNumber": 7,
+    "points": 50,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1829
+  },
+  {
+    "id": "pkm43",
+    "dayNumber": 7,
+    "points": 60,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1830
+  },
+  {
+    "id": "pkm44",
+    "dayNumber": 7,
+    "points": 60,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1831
+  },
+  {
+    "id": "pkm45",
+    "dayNumber": 7,
+    "points": 60,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1832
+  },
+  {
+    "id": "pkm46",
+    "dayNumber": 7,
+    "points": 60,
+    "eventTypeId": "king-of-the-meadows",
+    "sortOrder": 1833
   }
 ]

@@ -1165,5 +1165,14 @@
   },
   {
     "id": "pick-slot"
+  },
+  {
+    "id": "gourmet-bag"
+  },
+  {
+    "id": "epic-exploration-manual"
+  },
+  {
+    "id": "epic-expedition-skill-manual"
   }
 ]
