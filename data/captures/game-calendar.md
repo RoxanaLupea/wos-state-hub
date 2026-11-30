@@ -253,8 +253,8 @@ chest, name not seen") looks like the 10K one; not renamed until she confirms.
 - Fishing Tournament main screen (03:38 left, ends 27 Nov 00:00 UTC).
 
 ## 26 Nov 2026 21:09–21:10 UTC, the 1458 calendar (her screenshots; Tundra Arms League row, no Snowbusters)
-- Icefire Warhymn League 2026-11-30 00:00 – 12-06 24:00 (7 days), "Starts in: 3d 02:50". The site has 6 days
-  (30 Nov – 5 Dec); waiting for her yes to make it 7.
+- Icefire Warhymn League 2026-11-30 00:00 – 12-06 24:00 (7 days), "Starts in: 3d 02:50". Made 7 days in the database
+  with her yes (30 Nov).
 - Gourmet Quest 2026-11-24 00:00 – 11-30 24:00, "Find Gourmet Bags scattered all over the Tundra"; reward the Gourmet
   Bag. Matches the site.
 - [State of Power] Matchmaking Phase 2026-11-28 00:00 – 11-29 24:00, "A battle between States!" (gems, a chest, a Lv.1

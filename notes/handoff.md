@@ -40,7 +40,7 @@ Still to build, in this order:
   cut; not seen yet: troop-down items, the 14-day city skin, Kasia's 400-wish chest.
   Later 30 Nov: every item at 75% of its tile; rates always in the "i"; Lucky Wheel drawn as the game's wheel on her
   picture (boards/, kept at 1000 px by make-webp.py), its hero the state's own generation's (Karol from Gen 12).
-  Waiting on her: Icefire Warhymn League as 7 days (30 Nov - 6 Dec, a database write).
+  Icefire Warhymn League is 7 days in the database (her yes, 30 Nov).
 - Now (30 Nov): going through all her Drive screenshots burst by burst (data/captures/screenshot-index.md), then guides
   for what they don't show, then data/captures/game-vs-guides.md. Done so far: B009 Snowbusters, B010 Alliance
   Mobilization (Legendary monuments, Baldur's Acclaim, Ranking tab), B013 Mix & Match, B097 Gourmet Rally, B098 King of
