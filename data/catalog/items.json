@@ -1362,7 +1362,8 @@
     "imageFile": "items/snowbuster-fuel.png"
   },
   {
-    "id": "grey-snowflake-chest-unnamed"
+    "id": "grey-snowflake-chest-unnamed",
+    "imageFile": "items/wishful-crate-grey.png"
   },
   {
     "id": "dream-mark",
