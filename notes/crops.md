@@ -104,3 +104,7 @@ The emblems are the same in every tier (Champion's, Epic, Legend's); only the ti
 | ../packs/artisans-trove-gear-classic.png | Artisan's Trove Classic chest, background removed | packs/2026-11-29-2308-artisans-trove-exquisite.png (left chest) |
 | ../packs/artisans-trove-gear-exquisite.png | Artisan's Trove Exquisite chest, background removed | packs/2026-11-29-2308-artisans-trove-sublime.png (left chest) |
 | ../packs/artisans-trove-gear-sublime.png | Artisan's Trove Sublime chest, background removed; a few pixels of the character's hand and fur may be left above the lid | packs/2026-11-29-2308-artisans-trove-exquisite.png (right chest) |
+| ../packs/dawn-market-fire-crystal.png | Dawn Market fire crystal category crate, background removed | packs/2026-11-29-2347-dawn-market-gleam-of-hope-essence.png (first crate) |
+| ../packs/dawn-market-essence.png | Dawn Market essence category crate, background removed | packs/2026-11-29-2247-dawn-market.png (second crate) |
+| ../packs/dawn-market-chief-gear.png | Dawn Market chief gear category crate, background removed | packs/2026-11-29-2347-dawn-market-gleam-of-hope-essence.png (third crate) |
+| ../packs/dawn-market-hero-gear.png | Dawn Market hero gear category crate, background removed | packs/2026-11-29-2347-dawn-market-gleam-of-hope-essence.png (fourth crate) |

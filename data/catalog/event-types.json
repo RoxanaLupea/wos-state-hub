@@ -928,7 +928,9 @@
     "color": "#F0987A",
     "colorEnd": "#C45A44",
     "icon": "gift",
-    "sortOrder": 69
+    "sortOrder": 69,
+    "packsByGrade": true,
+    "packGradePictures": "packs/dawn-market-"
   },
   {
     "id": "conqueror-pack",

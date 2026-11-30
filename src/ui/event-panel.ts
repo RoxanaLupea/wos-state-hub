@@ -583,11 +583,15 @@ function packsFold(eventTypeId: string): string {
   // Packs that come in grades (Classic, Exquisite, Sublime): the grades' pictures on top, and picking one shows that grade's
   // packs (Roxanne, 30 Nov: "Classic exquisite and sublime are 3 different types of the pack so we should have their
   // logos at the top and be able to select one or another and all the packs swap").
+  // A band names its grade alone ("Classic"), or its grade and its pack ("Fire Crystal · Gleam of Hope") when a grade
+  // holds several packs (Dawn Market: 4 categories of 5 packs).
   const eventType = eventTypeById(eventTypeId);
-  const grades = eventType?.packsByGrade ? bands : [];
+  const gradeOf = (band: string) => band.split(' · ')[0];
+  const grades: string[] = [];
+  if (eventType?.packsByGrade) for (const band of bands) if (!grades.includes(gradeOf(band))) grades.push(gradeOf(band));
   const picturesFrom = eventType?.packGradePictures ?? '';
   const gradePicker = grades.length > 1 ? '<div class="pack-grades">' + grades.map((grade, index) => {
-    const pictureUrl = picturesFrom ? imageUrl(picturesFrom + grade.toLowerCase()) : '';
+    const pictureUrl = picturesFrom ? imageUrl(picturesFrom + grade.toLowerCase().replace(/ /g, '-')) : '';
     return `<label class="pack-grade"><input type="radio" name="pack-grade-${escapeForPage(eventTypeId)}" ` +
       `class="grade-${index}"${index === 0 ? ' checked' : ''}>` +
       (pictureUrl ? `<img src="${escapeForPage(pictureUrl)}" alt="">` : '') +
@@ -620,7 +624,7 @@ function packsFold(eventTypeId: string): string {
         (pointsUrl ? `<img src="${escapeForPage(pointsUrl)}" alt="${escapeForPage(itemName('top-up-points'))}">` : '') +
         `${escapeForPage(price.quantity.toLocaleString('en-US'))}</span>` : '');
     const itemLines = lines.map(line => `<span class="pack-line">${line.map(rewardTile).join('')}</span>`).join('');
-    const gradeClass = grades.length ? ` grade-${grades.indexOf(band)}` : '';
+    const gradeClass = grades.length ? ` grade-${grades.indexOf(gradeOf(band))}` : '';
     // No title on the cards; a pack's grade shows in its colour, green, blue, purple, then orange, as the game colours
     // its Common to Mythic packs (Roxanne, 30 Nov: "no titles for the cards, but also they will follow the colours,
     // green, blue, and so on").

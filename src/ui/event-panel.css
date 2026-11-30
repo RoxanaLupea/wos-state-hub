@@ -457,12 +457,12 @@
 .pack-tall .pack-gems { flex: 1; }
 /* The grades of a pack, each its picture and name; the picked one full size with a glow under it as in the game, the
    others smaller and dimmed. Picking one shows only that grade's packs. */
-.pack-grades { display: flex; justify-content: center; align-items: flex-end; gap: 18px; margin: 2px 0 12px; }
+.pack-grades { display: flex; justify-content: center; align-items: flex-end; gap: 14px; margin: 2px 0 12px; }
 .pack-grade { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
   opacity: 0.55; transform: scale(0.86); transform-origin: bottom center; transition: opacity 0.15s, transform 0.15s; }
 .pack-grade input { position: absolute; opacity: 0; pointer-events: none; }
-.pack-grade img { width: 64px; height: auto; position: relative; z-index: 1; }
-.pack-grade span { font-size: 13px; font-weight: 800; color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45); }
+.pack-grade img { width: 64px; height: 52px; object-fit: contain; position: relative; z-index: 1; }
+.pack-grade span { font-size: 13px; font-weight: 800; color: #fff; white-space: nowrap; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45); }
 .pack-grade:has(input:checked) { opacity: 1; transform: none; }
 .pack-grade:has(input:checked)::before { content: ''; position: absolute; left: -6px; right: -6px; top: 28px; height: 30px;
   border-radius: 50%; background: radial-gradient(closest-side, rgba(220, 255, 190, 0.75), rgba(220, 255, 190, 0)); }
