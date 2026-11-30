@@ -292,3 +292,5 @@ Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is n
   Token ×20, Fire Crystal ×15, plus Mythic Exploration Manual ×2 (one column) or Mythic Expedition Skill Manual ×4
   (another); the third column's chest is not clearly shown. Fertile Treasure: Gourmet Bag ×100, Fire Crystal ×50, Mythic
   General Hero Shard ×2, Skin Token ×100. Which board cell holds which mission is not recorded.
+- Gourmet Rally Lv 15: the 14-day city skin is Golden Kingdom Ruins (14-Day), the same skin as the Lv 5 3-day one
+  (Roxanne, 1 Dec 01:46 local: "It's the same city skin, 3 and 14 days").
