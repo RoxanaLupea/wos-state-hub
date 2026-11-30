@@ -413,15 +413,16 @@ const SHOP_CURRENCIES: Record<string, string> = {
   'emporium-of-enigma': 'thorn-of-enigma', 'wander-theater': 'wonderstar-coin', 'wild-brawl': 'pioneer-badge',
   svs: 'sunfire-token', 'trading-station': 'trade-voucher', 'kasias-wish-house': 'dream-mark'
 };
-// Events whose chances are not rewards: they open from an "i" in the event's head, in a pop-up drawn like the game's
+// Chances are not rewards: every event's chances open from an "i" in the event's head, in a pop-up drawn like the game's
 // Reward Rates (Roxanne, 30 Nov: "The rewards from [Kasia's] are not rewards, it's the chance of getting each one, that
-// can be in a "i" for information, try to mimic the ui there").
-const RATES_IN_INFO = ['kasias-wish-house'];
+// can be in a "i" for information, try to mimic the ui there", then "rates are always in an i"). A "rates" list paid in
+// a currency (Tundra Trading Station's trades) is a price list, not chances, and stays in the event's tabs.
+const ratesInInfo = (eventTypeId: string) => !RATE_CURRENCIES[eventTypeId];
 
 // The "i" in the head and its pop-up: each section on a bar with "Chances of Rewards" on the right, then a line per
 // reward (its picture, its name and count, its chance), as the game draws them.
 function ratesInfo(eventTypeId: string): string {
-  if (!RATES_IN_INFO.includes(eventTypeId)) return '';
+  if (!ratesInInfo(eventTypeId)) return '';
   const rows = rewardsOf(eventTypeId, 'rates');
   if (!rows.length) return '';
   return '<button type="button" class="rates-i" data-rates-open title="Reward Rates" aria-label="Reward Rates">i</button>' +
@@ -775,7 +776,7 @@ function rewardsFold(eventTypeId: string, state: RewardViewState, merchant = fal
   // night: "those are the results, aren't they?"): the Total score reads them; Rewards does not show them.
   const lists = rewardListsOf(eventTypeId, present.filter(one => one !== 'missions' && one !== 'expert' && one !== 'horns' && one !== 'pack' &&
     one !== 'wish-board' && one !== 'wish-milestones' &&
-    !(one === 'rates' && RATES_IN_INFO.includes(eventTypeId)) && MERCHANT_LISTS.includes(one) === merchant));
+    !(one === 'rates' && ratesInInfo(eventTypeId)) && MERCHANT_LISTS.includes(one) === merchant));
   if (!lists.length) return '';
   const chosenList = state.openList.get(eventTypeId);
   const list = chosenList && lists.includes(chosenList) ? chosenList : lists[0];

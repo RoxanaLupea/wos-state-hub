@@ -2383,3 +2383,5 @@ alliance-time forms it opened go to the admin menu (to be designed).
   (her question, 30 Nov: "Why doesn't the first one have any limit or price").
 - Items in their tiles (30 Nov): "it has to look like they do in game and it has to be the same for everyone". Every
   item's longest side is 75% of its tile, centred (measured on her Wishful Pack screenshot: 71-75%).
+- Rates (30 Nov): "rates are always in an i". Every event's chances open from the "i" in its head as the Reward Rates
+  sheet (Kasia, Lucky Wheel); a price list in a currency (Tundra Trading Station's trades) is not chances and stays in its tab.
