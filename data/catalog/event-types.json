@@ -848,6 +848,14 @@
     "sortOrder": 61
   },
   {
+    "id": "kasias-wish-house",
+    "category": "special",
+    "color": "#B98AE0",
+    "colorEnd": "#7A52B0",
+    "icon": "star",
+    "sortOrder": 61
+  },
+  {
     "id": "christmas",
     "category": "special",
     "color": "#5EBB86",
