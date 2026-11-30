@@ -278,3 +278,17 @@ Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is n
 - Gourmet Rally Lv 3, Fine Dining (her screenshot 1 Dec 01:34 local): Action Emote: Yawn ×1, "Use to permanently
   activate [Chat Emote: Yawn] and [Map Emote: Yawn]. After activation, further use of this item will convert to Gems."
   (the chef decoration). She confirmed the two Golden Kingdom Ruins (3-Day) pictures are the same skin.
+- Fertile Symphony, every mission and chest (her screen recording 1 Dec 01:36 local, 00:23:42 to 00:23:00 left; an
+  account whose Arena is still locked, "Reach Furnace Lv.8 to unlock Arena"). The board is 5 rows by 3 columns, 15
+  missions (corrects the "4x4" above): a chest at the end of each of the 5 rows, one under each of the 3 columns, and
+  the corner chest is Fertile Treasure. Every mission gives 10K Secured resources (the shield badge):
+  Fight in 20 Arena Challenge(s): Iron ×15. Train up 300,000 Troop Power: Coal ×55. Make 60 Alliance Contribution(s):
+  Meat ×270. Recruit 30 Hero(es): Coal ×55. Log in for 1 day(s): Meat ×270. Claim Alliance Chests 60 time(s): Wood
+  ×270. Spend 1,000 Chief Stamina: Meat ×270. Build up 8,000 Building Power: Wood ×270. Claim 15 Online Reward(s): Iron
+  ×15. Carry out 15 Intel Mission(s): Wood ×270. Gather 10,000,000 resources: Iron ×15. Use 2,000m of Any Speedup:
+  Coal ×55. Provide [Alliance Help] 80 Time(s): Iron ×15. Call rally and hunt down 5 Polar Terror(s): Coal ×55.
+  Purchase 1 pack(s) with prices not lower than 24,99 RON: Meat ×270.
+  Row chests (each row seen): Gourmet Bag ×10, Skin Token ×10, Fire Crystal ×8. Column chests: Gourmet Bag ×30, Skin
+  Token ×20, Fire Crystal ×15, plus Mythic Exploration Manual ×2 (one column) or Mythic Expedition Skill Manual ×4
+  (another); the third column's chest is not clearly shown. Fertile Treasure: Gourmet Bag ×100, Fire Crystal ×50, Mythic
+  General Hero Shard ×2, Skin Token ×100. Which board cell holds which mission is not recorded.
