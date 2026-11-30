@@ -990,8 +990,7 @@
     "colorEnd": "#A8662A",
     "icon": "crown",
     "sortOrder": 61,
-    "rewardListTabs": true,
-    "partOf": "harvest-festival"
+    "rewardListTabs": true
   },
   {
     "id": "hall-of-chiefs",

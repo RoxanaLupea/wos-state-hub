@@ -3465,6 +3465,12 @@
     "sortOrder": 1818
   },
   {
+    "id": "pkm31-promo",
+    "eventTypeId": "king-of-the-meadows",
+    "dayNumber": 4,
+    "sortOrder": 1818.5
+  },
+  {
     "id": "pkm32",
     "dayNumber": 5,
     "points": 25000,
@@ -4441,6 +4447,12 @@
     "sortOrder": 1958
   },
   {
+    "id": "pkg1-28-promo",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 4,
+    "sortOrder": 1958.5
+  },
+  {
     "id": "pkg1-29",
     "eventTypeId": "king-of-easter",
     "dayNumber": 5,
@@ -4738,6 +4750,12 @@
     "dayNumber": 4,
     "points": 118,
     "sortOrder": 2001
+  },
+  {
+    "id": "pkg2-28-promo",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 4,
+    "sortOrder": 2001.5
   },
   {
     "id": "pkg2-29",
@@ -5058,6 +5076,12 @@
     "dayNumber": 4,
     "points": 170,
     "sortOrder": 2047
+  },
+  {
+    "id": "pkg3-31-promo",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 4,
+    "sortOrder": 2047.5
   },
   {
     "id": "pkg3-32",
@@ -5387,6 +5411,12 @@
     "sortOrder": 2094
   },
   {
+    "id": "pkg4-31-promo",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 4,
+    "sortOrder": 2094.5
+  },
+  {
     "id": "pkg4-32",
     "eventTypeId": "king-of-phantoms",
     "dayNumber": 5,
@@ -5712,6 +5742,12 @@
     "dayNumber": 4,
     "points": 170,
     "sortOrder": 2141
+  },
+  {
+    "id": "pkg5-31-promo",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 4,
+    "sortOrder": 2141.5
   },
   {
     "id": "pkg5-32",
@@ -6041,6 +6077,12 @@
     "sortOrder": 2188
   },
   {
+    "id": "pkg6-31-promo",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 4,
+    "sortOrder": 2188.5
+  },
+  {
     "id": "pkg6-32",
     "eventTypeId": "king-of-the-roses",
     "dayNumber": 5,
@@ -6366,6 +6408,12 @@
     "dayNumber": 4,
     "points": 170,
     "sortOrder": 2235
+  },
+  {
+    "id": "pkg7-31-promo",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 4,
+    "sortOrder": 2235.5
   },
   {
     "id": "pkg7-32",
@@ -6695,6 +6743,12 @@
     "sortOrder": 2282
   },
   {
+    "id": "pkg8-31-promo",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 4,
+    "sortOrder": 2282.5
+  },
+  {
     "id": "pkg8-32",
     "eventTypeId": "eggciting-fiesta",
     "dayNumber": 5,
@@ -7020,6 +7074,12 @@
     "dayNumber": 4,
     "points": 170,
     "sortOrder": 2329
+  },
+  {
+    "id": "pkg9-31-promo",
+    "eventTypeId": "party-expert",
+    "dayNumber": 4,
+    "sortOrder": 2329.5
   },
   {
     "id": "pkg9-32",
@@ -7349,6 +7409,12 @@
     "sortOrder": 2376
   },
   {
+    "id": "pkg10-31-promo",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 4,
+    "sortOrder": 2376.5
+  },
+  {
     "id": "pkg10-32",
     "eventTypeId": "king-of-treasure",
     "dayNumber": 5,
@@ -7674,6 +7740,12 @@
     "dayNumber": 4,
     "points": 170,
     "sortOrder": 2423
+  },
+  {
+    "id": "pkg11-31-promo",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 4,
+    "sortOrder": 2423.5
   },
   {
     "id": "pkg11-32",
@@ -8003,6 +8075,12 @@
     "sortOrder": 2470
   },
   {
+    "id": "pkg12-31-promo",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 4,
+    "sortOrder": 2470.5
+  },
+  {
     "id": "pkg12-32",
     "eventTypeId": "king-of-spring",
     "dayNumber": 5,
@@ -8328,6 +8406,12 @@
     "dayNumber": 4,
     "points": 170,
     "sortOrder": 2517
+  },
+  {
+    "id": "pkg13-31-promo",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 4,
+    "sortOrder": 2517.5
   },
   {
     "id": "pkg13-32",
@@ -8657,6 +8741,12 @@
     "sortOrder": 2564
   },
   {
+    "id": "pkg14-31-promo",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 4,
+    "sortOrder": 2564.5
+  },
+  {
     "id": "pkg14-32",
     "eventTypeId": "chief-of-melody",
     "dayNumber": 5,
@@ -8982,6 +9072,12 @@
     "dayNumber": 4,
     "points": 170,
     "sortOrder": 2611
+  },
+  {
+    "id": "pkg15-31-promo",
+    "eventTypeId": "football-king",
+    "dayNumber": 4,
+    "sortOrder": 2611.5
   },
   {
     "id": "pkg15-32",
@@ -9311,6 +9407,12 @@
     "sortOrder": 2658
   },
   {
+    "id": "pkg16-31-promo",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 4,
+    "sortOrder": 2658.5
+  },
+  {
     "id": "pkg16-32",
     "eventTypeId": "twin-kings-of-winter",
     "dayNumber": 5,
@@ -9636,6 +9738,12 @@
     "dayNumber": 4,
     "points": 170,
     "sortOrder": 2705
+  },
+  {
+    "id": "pkg17-31-promo",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 4,
+    "sortOrder": 2705.5
   },
   {
     "id": "pkg17-32",

@@ -56,6 +56,13 @@ notes/rules-and-open-items.md (game rules).
 - Her game screenshots arrive in Google Drive, folder DriveSyncFiles (id 1fBA3eyRM7yZJJ8Nx8ltlHRs841DBBNre), synced
   from her phone; she says when she has added 1458 events or packs (30 Nov). They come from several accounts: read the
   state on each screenshot before writing anything down, and never file one state's results as another's.
+- The workflow for game data (Roxanne, 30 Nov: "the source of truth is always the game, so ... explore all my
+  screenshots, because they have a bunch of information on a bunch of items, on a bunch of events, rankings, and then
+  you fill up what we're missing with what you can find online. That is the workflow here"): first go through every
+  screenshot of hers in DriveSyncFiles that covers the event (all tabs, rules, rankings, rewards, items), write what
+  each shows, and only then fill what is still missing from guides, WoSTools and Torxim, marked as such. Never build
+  an event from guides while her screenshots of it sit unread. data/captures/screenshot-index.md lists every
+  screenshot already read and what it shows.
 - Use her Chrome (Claude in Chrome) to look things up and to see pictures on the web yourself:
   guides, in-game screenshots on guide sites. Never ask her to fetch what the browser can reach
   (27 Nov night: "Use the chrome from my pc ffs, why do you have it if not to use it so I don't
