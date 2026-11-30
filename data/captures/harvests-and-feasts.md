@@ -177,11 +177,16 @@ Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is n
   11-25: a 30-day city skin ×1 (purple tile), 5,000, ×8 each
   26-50: 3,000, ×5 each
   51-200: 1,000, ×2 each
-  "Rewards will be sent through mail." The gold chest's name is not seen (WoSTools: the top 10 get Custom City Skin:
-  Harvest).
-- Alliance Ranking (12:23:55-12:23:58): 1: a feast-building item ×1, Gems 5,000, 1h ×10 each; 2: item ×1, 3,000, ×7;
-  3: item ×1, 2,000, ×6; 4-5: item ×1, 1,500, ×5; 6-10: item ×1, 1,000, ×3; 11-25: 500 (purple tile), ×2; 26-50:
-  300 (purple), ×1. Her alliance was 6th then. The building item's name is not seen.
+  "Rewards will be sent through mail." The gold chest is Custom City Skin: Harvest (her screenshot 1 Dec 01:24 local):
+  "Select any item", five choices: Golden Kingdom Ruins (Permanent; Stat Bonus activated upon acquisition, Troops'
+  Attack +2.0%), three other city skins whose names are not seen (a bread airship, a pumpkin and turkey house, a dark
+  tower) and Mythic General Hero Shard ×100. The 125,000-point banner shows Golden Kingdom Ruins; the 11-25 reward is
+  its 30-day version (same picture, "30 day(s)").
+- Alliance Ranking (12:23:55-12:23:58, and her screenshots 1 Dec 01:24 local, her alliance 7th): 1: Feastmaster's Hall
+  ×1, Gems 5,000, 1h ×10 each; 2: Celebration Square ×1, 3,000, ×7; 3: Celebration Square ×1, 2,000, ×6; 4-5: Banquet
+  Pavilion ×1, 1,500, ×5; 6-10: Banquet Pavilion ×1, 1,000, ×3; 11-25: Gems 500 (purple tile), ×2; 26-50: 300 (purple),
+  ×1. The hall tooltips: "The Alliance ranked 1st on the Alliance Leaderboard when [Feast Preparations] is settled can
+  host their Feast at the Feastmaster's Hall"; 2nd-3rd at the Celebration Square; 4th-10th at the Banquet Pavilion.
 - Daily Rewards (12:24:17): "Submit Dishes daily to receive 2,500 Personal Dining Points and rewards for that day":
   Mythic General Hero Shard ×2, Essence Stone ×3, 3h General Speedup ×1 (matches WoSTools).
 - Rules Overview, How to Play (12:23:38): a dish gives +40 personal and +40 alliance points; a Favored dish +50 and
