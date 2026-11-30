@@ -77,3 +77,6 @@ name was not shown.
 | Fantasy Aquarium (decoration, marked Lv.1) | Fishing Tournament, Season Missions | items/fantasy-aquarium.png (then set its imageFile) |
 | Fuel (yellow lantern, read from the picture) | Snowbusters, Daily Missions | items/snowbuster-fuel.png |
 | Grey chest with a snowflake (name not seen) | Artisan's Trove, Charms, Classic | items/<name>.png |
+| Dream Mark | Kasia's Wish House (rates, shop price, commissions) | items/dream-mark.png |
+| Wish Voucher | Kasia's Wish House (packs, commissions) | items/wish-voucher.png |
+| Purple resource chest; grey, green, blue, purple and gold snowflake crates; red pouch (names not seen) | Kasia's Wishful Packs | items/<name>.png |

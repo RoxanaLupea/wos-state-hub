@@ -127,3 +127,35 @@ Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is n
   Wish milestones 10/30/70/200/400… (1K gems ×3, Essence Stone 25, 100 Enhancement XP 150, chests). Rates (12:26):
   Fire Crystal 20%, Lucky Hero Gear Chest 13%, 1,000 Gems 16%, 100 Enhancement XP Component 20%, 3h General 1.2%;
   Sincere Wish: Dream Mark 1,250 10%, 750 15% … (list continues in later screenshots).
+
+## Her screenshots 27 Nov 2026 10:46–10:49 UTC (1458: Harvest Festival Menu alliance rank 6; screenshots branch
+## harvests-and-feasts/2026-11-27-*)
+- Gourmet Rally Lv. 5 70/400, levels 4–21: as on the site.
+- King of the Meadows Stage 4: Train Troops, target points 26,000 / 55,000 / 98,000 / 169,000 / 274,000 with the
+  WoSTools rewards (now marked seen in game). Stage tips: Stage 1 Power Boost (building, tech, troop power 1 point each;
+  Epic Recruitment 11,000; Advanced Recruitment 3,300; Rare Hero Shard 500), Stage 3 Hero Development (the recruitments,
+  Rare 500, Epic 2,200, Mythic 6,000 shards; 1m construction speedup 60), Stage 5 Hero Gear (Essence Stone 25,000;
+  widget 50,000; 1 gem 10), Stage 7 Chief Gear (score +1 50; 1m of construction, research, training or expert-skill
+  speedups 60). Same as the 29 Nov screenshots.
+- Kasia's Wish House (2d 13:13 left at 10:46, so the Wish House ends 30 Nov 00:00 UTC; its shop 1 Dec 00:00):
+  - Board of 12 and rules as filed on 29 Nov. Wish milestones 10 / 30 / 70 / 200 / 400 wishes: 1,000 Gems ×3,
+    Essence Stones 25, 100 Enhancement XP Component 150, a chest ×1, a chest (cut off).
+  - Reward Rates, Wish Rewards: Dream Mark ×1,250 0.2%, ×750 0.3%, ×500 0.5%, ×250 1%; Mythic General Hero Shard
+    1.8%; Essence Stones 12%; 100 Enhancement XP Component ×5 14%; Fire Crystal 20%; Lucky Hero Gear Chest 13%;
+    1,000 Gems 16%; 100 Enhancement XP Component ×1 20%; 3h General Speedup 1.2%. Sincere Wish Rewards: Dream Mark
+    ×1,250 10%, ×750 15%, ×500 25%, ×250 50%.
+  - Kasia's Shop (price in Dream Marks, limit): 100 Enhancement XP ×5 5 (daily 1); Fire Crystal ×60 100 (50); Mythic
+    General Hero Shard ×10 50 (10); Lucky Hero Gear Chest ×12 50 (300); 100 Enhancement XP ×24 50 (300); Essence
+    Stones ×12 50 (100); Mithril ×1 50 (60); Design Plans ×60 100 (50); Chief Gear Materials Chest ×24 100 (50);
+    Charm Design ×20 50 (100); Charm Guide ×24 50 (100); 1h General Speedup ×24 40 (100). Items named by matching the
+    site's pictures.
+  - Wishful Pack (daily): Free Pack Wish Voucher 1, 10K Meat 10, 10K Wood 10, 1K Coal 20, 1K Iron 5. Wishful Pack 1
+    24,99 RON 2,500 points 3110%: Gems 2,500, Wish Voucher 10, 100 VIP ×25, purple resource chest 20, grey crate 1.
+    Pack 2 49,99 RON 5,000 2820%: 5,000, 18, ×40, 40, green crate. Pack 3 99,99 RON 10,000 2920%: 10K, 35, ×60, red pouch
+    1, 80, blue crate. Pack 4 249,99 RON 25,000 2680%: 25K, 80, 1K VIP ×12, pouch 2, 200, purple crate. Pack 5 499,99 RON
+    50,000 2520% (daily limit 3): 50K, 152, 1K VIP ×20, pouch 3, 400, gold crate. Crates, pouch and chest names not seen.
+  - Commissions: Log in for 1 / 2 / 3 days: Wish Voucher 1 / 2 / 3; Fight in 5 / 10 / 15 Arena Challenges: Dream Mark
+    5 / 10 / 15; Call rally and hunt down 3 / 10 / 30 Polar Terrors: voucher 1 / 2 / 3; Finish 5 / 15 / 30 / 50 Intel
+    Missions: voucher 1 / 2 / 2 / 3.
+  On the site: Rewards (Reward Rates), Packs, Missions (Commissions) and Shop tabs.
+

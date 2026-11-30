@@ -58,10 +58,10 @@ Each burst: UTC time, count, first Drive file id, and what it shows once read. '
 - B053 11-27 03:44–03:46 UTC, 12 shots, first 1E-WpkjJNcD_s7RUD5_Q-z65rWATKrJOl: Alliance Championship mails, 1252 [DUB]; matches other-states.md (first shot checked)
 - B054 11-27 04:01–04:02 UTC, 6 shots, first 1kDTQ1GT8DQ9askg2a9Fwp41mfwMZ-cRN: Value Hero Pack and Hero Ascension Training levels 6–10 and About Points (game-calendar.md)
 - B055 11-27 06:01–06:05 UTC, 31 shots, first 1HN0UCjtw4pRopCuh7_ydavYGhwCB0KTu: Alliance Championship rules, Fishing Tournament ranking rewards and rules; the same screens she sent 27 Nov, on the site (3 of 31 checked: rules p1, ranking rewards, rules end)
-- B056 11-27 06:37–06:37 UTC, 2 shots, first 17ptxw5Nu6MzuDgtglozXHpnqkVdSjMJj: not read
-- B057 11-27 10:44–10:44 UTC, 6 shots, first 1M_52JuhXMbY5BR3HCZ39ZUTL_vBgdrBT: not read
-- B058 11-27 10:46–10:49 UTC, 41 shots, first 1tE_DywGELelEYRrhoRP_qw61yk1Kjmbr: not read
-- B059 11-27 10:51–10:53 UTC, 12 shots, first 1AJ-DZ4XwjpzMDBZJYseH2FKtBPW5FQfv: not read
+- B056 11-27 06:37–06:37 UTC, 2 shots, first 17ptxw5Nu6MzuDgtglozXHpnqkVdSjMJj: Chief Profile, 1252; nothing to file
+- B057 11-27 10:44–10:44 UTC, 6 shots, first 1M_52JuhXMbY5BR3HCZ39ZUTL_vBgdrBT: Alliance Championship Tier Rewards every tier; matches alliance-championship.md
+- B058 11-27 10:46–10:49 UTC, 41 shots, first 1tE_DywGELelEYRrhoRP_qw61yk1Kjmbr: Harvests and Feasts 27 Nov: Gourmet Rally, Kasia's Wish House (rates, shop, Wishful Packs, commissions; built on the site), King of the Meadows Stage 4 targets and stage tips (harvests-and-feasts.md); 18 of 41 opened, the rest are the same tabs scrolled
+- B059 11-27 10:51–10:53 UTC, 12 shots, first 1AJ-DZ4XwjpzMDBZJYseH2FKtBPW5FQfv: Fertile Blessing Pack 1 (free: Gems 500, Gourmet Bag 10, Gold Key 2, 10K Meat 40, 10K Wood 40); matches Torxim on the site (first shot read)
 - B060 11-27 11:25–11:25 UTC, 1 shots, first 1XUps5GxpkgEI3f1Tg6q74GQKbiVBvcqE: not read
 - B061 11-27 11:29–11:29 UTC, 2 shots, first 1h6HZlkjHjQyqxIdL4Lf7HL4K_Fz4Yl0H: not read
 - B062 11-27 12:34–12:35 UTC, 8 shots, first 1iBxA_1fEF-joQo78toWgi8CC9kIahB9M: not read

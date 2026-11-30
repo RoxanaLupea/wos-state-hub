@@ -214,16 +214,16 @@ Level 1 of 20 points (0/20 seen). Free track and Battle Stars track (locked, bou
 | Level | Free | Battle Stars |
 |---|---|---|
 | 1 | Gems 400 | Gems 5,000; orange puzzle piece 20; 1K VIP Points 4 |
-| 2 | Gems 400 | Gems 1,000; grey chest with "?" 24; orange book with a hexagon 30 |
-| 3 | Gems 600 | Gems 1,500; 100 Enhancement XP Component 24; orange scroll with a hexagon 30 |
-| 4 | Gems 1,000 | Gems 2,500; Essence Stones 36; orange book 60 |
-| 5 | Gems 2,000 | Gems 5,000; grey chest 36; orange scroll 60 |
+| 2 | Gems 400 | Gems 1,000; grey chest with "?" 24; Charm Guide 30 |
+| 3 | Gems 600 | Gems 1,500; 100 Enhancement XP Component 24; Charm Design 30 |
+| 4 | Gems 1,000 | Gems 2,500; Essence Stones 36; Charm Guide 60 |
+| 5 | Gems 2,000 | Gems 5,000; grey chest 36; Charm Design 60 |
 Levels 6–10 (her screenshots 27 Nov 04:01 UTC, 23d 19:58 left; same tracks):
-| 6 | Gems 4,000 | Gems 10K; 100 Enhancement XP Component 48; orange book 90 |
-| 7 | Gems 4,000 | Gems 10K; Essence Stones 48; orange scroll 90 |
-| 8 | Gems 4,000 | Gems 10K; grey chest 60; orange book 120 |
-| 9 | Gems 4,000 | Gems 10K; 100 Enhancement XP Component 60; orange scroll 120 |
-| 10 | Gems 5,000 | Gems 12.5K; Essence Stones 72; orange book 150 |
+| 6 | Gems 4,000 | Gems 10K; 100 Enhancement XP Component 48; Charm Guide 90 |
+| 7 | Gems 4,000 | Gems 10K; Essence Stones 48; Charm Design 90 |
+| 8 | Gems 4,000 | Gems 10K; grey chest 60; Charm Guide 120 |
+| 9 | Gems 4,000 | Gems 10K; 100 Enhancement XP Component 60; Charm Design 120 |
+| 10 | Gems 5,000 | Gems 12.5K; Essence Stones 72; Charm Guide 150 |
 About Points: "Earn points through the following": Increases Hero Star Rating: Hervor; Karol; Ligeia (the three heroes
 of this run). A Hero Pack button opens the Value Hero Pack.
 Value Hero Pack (ends in 23d 19:58, so 21 Dec 00:00 UTC): Free Pack Gems 500; Hervor's Fortitude, Karol's Keenness,

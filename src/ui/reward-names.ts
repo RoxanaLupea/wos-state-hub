@@ -50,7 +50,8 @@ export const EVENT_REWARD_TABS: Record<string, [string, string][]> = {
   dreamscape: [['targets', 'Chapter Rewards'], ['recall', 'Recall Road']],
   snowbusters: [['targets', 'Area Rewards']],
   'harvest-gourmet-rally': [['targets', 'Reward Tracks']],
-  'trading-station': [['shop', 'Trading Station Shop'], ['rates', 'Obtain [Trade Vouchers]']]
+  'trading-station': [['shop', 'Trading Station Shop'], ['rates', 'Obtain [Trade Vouchers]']],
+  'kasias-wish-house': [['rates', 'Reward Rates']]
 };
 
 const GLORY_SECTIONS: Record<string, string> = {
@@ -101,7 +102,8 @@ const SECTIONS: Record<string, string> = {
   'svs-winner': 'Winner Rewards', 'svs-runner': 'Runner-up Rewards', 'svs-bye': 'Matchmaking Bye Reward',
   'svs-prep-individual': 'Individual Total Ranking', 'svs-prep-alliance': 'Alliance Total Ranking',
   'svs-battle-personal': 'Personal Ranking', 'svs-battle-alliance': 'Alliance Ranking',
-  'mobilization-personal': 'Personal Ranking', 'mobilization-alliance': 'Alliance Ranking'
+  'mobilization-personal': 'Personal Ranking', 'mobilization-alliance': 'Alliance Ranking',
+  'kasia-wish': 'Wish Rewards', 'kasia-sincere': 'Sincere Wish Rewards'
 };
 
 // Lists whose left words are ranks, drawn with the game's medals for 1 to 3.
