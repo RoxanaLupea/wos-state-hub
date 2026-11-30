@@ -3181,5 +3181,29 @@
     "eventTypeId": "officer-charm",
     "points": 216000,
     "sortOrder": 1776
+  },
+  {
+    "id": "prk-armament-fc",
+    "eventTypeId": "armament-fc",
+    "list": "rewards",
+    "sortOrder": 1777
+  },
+  {
+    "id": "prk-armament-plan",
+    "eventTypeId": "armament-plan",
+    "list": "rewards",
+    "sortOrder": 1778
+  },
+  {
+    "id": "prk-officer-stone",
+    "eventTypeId": "officer-stone",
+    "list": "rewards",
+    "sortOrder": 1779
+  },
+  {
+    "id": "prk-officer-charm",
+    "eventTypeId": "officer-charm",
+    "list": "rewards",
+    "sortOrder": 1780
   }
 ]

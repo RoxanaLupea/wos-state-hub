@@ -54035,5 +54035,1605 @@
     "quantity": 5,
     "sortOrder": 8622,
     "source": "wostools"
+  },
+  {
+    "id": "rw-armament-fc-ranking-1-mythic-general-decoration-component",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 8623,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-1-gems",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 50000,
+    "sortOrder": 8624,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-1-speedup-research-1h",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 8625,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-1-speedup-construction-1h",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 8626,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-1-speedup-training-1h",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 8627,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-1-gold-key",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 3,
+    "sortOrder": 8628,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-2-mythic-general-decoration-component",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 6,
+    "sortOrder": 8629,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-2-gems",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 30000,
+    "sortOrder": 8630,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-2-speedup-research-1h",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 8631,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-2-speedup-construction-1h",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 8632,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-2-speedup-training-1h",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 8633,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-2-gold-key",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 2,
+    "sortOrder": 8634,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-3-mythic-general-decoration-component",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 4,
+    "sortOrder": 8635,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-3-gems",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 18000,
+    "sortOrder": 8636,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-3-speedup-research-1h",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 13,
+    "sortOrder": 8637,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-3-speedup-construction-1h",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 13,
+    "sortOrder": 8638,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-3-speedup-training-1h",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 13,
+    "sortOrder": 8639,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-3-gold-key",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 8640,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-4-5-mythic-general-decoration-component",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 8641,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-4-5-gems",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 10800,
+    "sortOrder": 8642,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-4-5-speedup-research-1h",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 9,
+    "sortOrder": 8643,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-4-5-speedup-construction-1h",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 9,
+    "sortOrder": 8644,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-4-5-speedup-training-1h",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 9,
+    "sortOrder": 8645,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-6-10-mythic-general-decoration-component",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 8646,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-6-10-gems",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 6500,
+    "sortOrder": 8647,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-6-10-speedup-research-1h",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 7,
+    "sortOrder": 8648,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-6-10-speedup-construction-1h",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 7,
+    "sortOrder": 8649,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-6-10-speedup-training-1h",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 7,
+    "sortOrder": 8650,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-11-20-gems",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 3800,
+    "sortOrder": 8651,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-11-20-speedup-construction-5m",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-construction-5m",
+    "tile": "green",
+    "quantity": 60,
+    "sortOrder": 8652,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-11-20-speedup-research-5m",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-research-5m",
+    "tile": "green",
+    "quantity": 60,
+    "sortOrder": 8653,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-11-20-speedup-training-5m",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 60,
+    "sortOrder": 8654,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-21-50-gems",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1900,
+    "sortOrder": 8655,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-21-50-speedup-construction-5m",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-construction-5m",
+    "tile": "green",
+    "quantity": 35,
+    "sortOrder": 8656,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-21-50-speedup-research-5m",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-research-5m",
+    "tile": "green",
+    "quantity": 35,
+    "sortOrder": 8657,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-21-50-speedup-training-5m",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 35,
+    "sortOrder": 8658,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-51-100-gems",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 8659,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-51-100-speedup-construction-5m",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-construction-5m",
+    "tile": "green",
+    "quantity": 25,
+    "sortOrder": 8660,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-51-100-speedup-research-5m",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-research-5m",
+    "tile": "green",
+    "quantity": 25,
+    "sortOrder": 8661,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-fc-ranking-51-100-speedup-training-5m",
+    "eventTypeId": "armament-fc",
+    "list": "ranking",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 25,
+    "sortOrder": 8662,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-1-mythic-general-decoration-component",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 8663,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-1-gems",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 50000,
+    "sortOrder": 8664,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-1-speedup-research-1h",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 8665,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-1-speedup-construction-1h",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 8666,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-1-speedup-training-1h",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 8667,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-1-gold-key",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 3,
+    "sortOrder": 8668,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-2-mythic-general-decoration-component",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 6,
+    "sortOrder": 8669,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-2-gems",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 30000,
+    "sortOrder": 8670,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-2-speedup-research-1h",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 8671,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-2-speedup-construction-1h",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 8672,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-2-speedup-training-1h",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 8673,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-2-gold-key",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 2,
+    "sortOrder": 8674,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-3-mythic-general-decoration-component",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 4,
+    "sortOrder": 8675,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-3-gems",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 18000,
+    "sortOrder": 8676,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-3-speedup-research-1h",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 13,
+    "sortOrder": 8677,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-3-speedup-construction-1h",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 13,
+    "sortOrder": 8678,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-3-speedup-training-1h",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 13,
+    "sortOrder": 8679,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-3-gold-key",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 8680,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-4-5-mythic-general-decoration-component",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 8681,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-4-5-gems",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 10800,
+    "sortOrder": 8682,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-4-5-speedup-research-1h",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 9,
+    "sortOrder": 8683,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-4-5-speedup-construction-1h",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 9,
+    "sortOrder": 8684,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-4-5-speedup-training-1h",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 9,
+    "sortOrder": 8685,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-6-10-mythic-general-decoration-component",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 8686,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-6-10-gems",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 6500,
+    "sortOrder": 8687,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-6-10-speedup-research-1h",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 7,
+    "sortOrder": 8688,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-6-10-speedup-construction-1h",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 7,
+    "sortOrder": 8689,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-6-10-speedup-training-1h",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 7,
+    "sortOrder": 8690,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-11-20-gems",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 3800,
+    "sortOrder": 8691,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-11-20-speedup-construction-5m",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-construction-5m",
+    "tile": "green",
+    "quantity": 60,
+    "sortOrder": 8692,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-11-20-speedup-research-5m",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-research-5m",
+    "tile": "green",
+    "quantity": 60,
+    "sortOrder": 8693,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-11-20-speedup-training-5m",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 60,
+    "sortOrder": 8694,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-21-50-gems",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1900,
+    "sortOrder": 8695,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-21-50-speedup-construction-5m",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-construction-5m",
+    "tile": "green",
+    "quantity": 35,
+    "sortOrder": 8696,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-21-50-speedup-research-5m",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-research-5m",
+    "tile": "green",
+    "quantity": 35,
+    "sortOrder": 8697,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-21-50-speedup-training-5m",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 35,
+    "sortOrder": 8698,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-51-100-gems",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 8699,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-51-100-speedup-construction-5m",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-construction-5m",
+    "tile": "green",
+    "quantity": 25,
+    "sortOrder": 8700,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-51-100-speedup-research-5m",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-research-5m",
+    "tile": "green",
+    "quantity": 25,
+    "sortOrder": 8701,
+    "source": "guides"
+  },
+  {
+    "id": "rw-armament-plan-ranking-51-100-speedup-training-5m",
+    "eventTypeId": "armament-plan",
+    "list": "ranking",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 25,
+    "sortOrder": 8702,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-1-mythic-general-decoration-component",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 8703,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-1-gems",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 50000,
+    "sortOrder": 8704,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-1-speedup-research-1h",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 8705,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-1-speedup-construction-1h",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 8706,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-1-speedup-training-1h",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 8707,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-1-gold-key",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 3,
+    "sortOrder": 8708,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-2-mythic-general-decoration-component",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 6,
+    "sortOrder": 8709,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-2-gems",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 30000,
+    "sortOrder": 8710,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-2-speedup-research-1h",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 8711,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-2-speedup-construction-1h",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 8712,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-2-speedup-training-1h",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 8713,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-2-gold-key",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 2,
+    "sortOrder": 8714,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-3-mythic-general-decoration-component",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 4,
+    "sortOrder": 8715,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-3-gems",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 18000,
+    "sortOrder": 8716,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-3-speedup-research-1h",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 13,
+    "sortOrder": 8717,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-3-speedup-construction-1h",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 13,
+    "sortOrder": 8718,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-3-speedup-training-1h",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 13,
+    "sortOrder": 8719,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-3-gold-key",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 8720,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-4-5-mythic-general-decoration-component",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 8721,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-4-5-gems",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 10800,
+    "sortOrder": 8722,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-4-5-speedup-research-1h",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 9,
+    "sortOrder": 8723,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-4-5-speedup-construction-1h",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 9,
+    "sortOrder": 8724,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-4-5-speedup-training-1h",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 9,
+    "sortOrder": 8725,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-6-10-mythic-general-decoration-component",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 8726,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-6-10-gems",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 6500,
+    "sortOrder": 8727,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-6-10-speedup-research-1h",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 7,
+    "sortOrder": 8728,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-6-10-speedup-construction-1h",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 7,
+    "sortOrder": 8729,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-6-10-speedup-training-1h",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 7,
+    "sortOrder": 8730,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-11-20-gems",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 3800,
+    "sortOrder": 8731,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-11-20-speedup-construction-5m",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-construction-5m",
+    "tile": "green",
+    "quantity": 60,
+    "sortOrder": 8732,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-11-20-speedup-research-5m",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-research-5m",
+    "tile": "green",
+    "quantity": 60,
+    "sortOrder": 8733,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-11-20-speedup-training-5m",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 60,
+    "sortOrder": 8734,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-21-50-gems",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1900,
+    "sortOrder": 8735,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-21-50-speedup-construction-5m",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-construction-5m",
+    "tile": "green",
+    "quantity": 35,
+    "sortOrder": 8736,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-21-50-speedup-research-5m",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-research-5m",
+    "tile": "green",
+    "quantity": 35,
+    "sortOrder": 8737,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-21-50-speedup-training-5m",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 35,
+    "sortOrder": 8738,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-51-100-gems",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 8739,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-51-100-speedup-construction-5m",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-construction-5m",
+    "tile": "green",
+    "quantity": 25,
+    "sortOrder": 8740,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-51-100-speedup-research-5m",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-research-5m",
+    "tile": "green",
+    "quantity": 25,
+    "sortOrder": 8741,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-stone-ranking-51-100-speedup-training-5m",
+    "eventTypeId": "officer-stone",
+    "list": "ranking",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 25,
+    "sortOrder": 8742,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-1-mythic-general-decoration-component",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 8743,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-1-gems",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 50000,
+    "sortOrder": 8744,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-1-speedup-research-1h",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 8745,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-1-speedup-construction-1h",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 8746,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-1-speedup-training-1h",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 8747,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-1-gold-key",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 3,
+    "sortOrder": 8748,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-2-mythic-general-decoration-component",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 6,
+    "sortOrder": 8749,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-2-gems",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 30000,
+    "sortOrder": 8750,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-2-speedup-research-1h",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 8751,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-2-speedup-construction-1h",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 8752,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-2-speedup-training-1h",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 8753,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-2-gold-key",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 2,
+    "sortOrder": 8754,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-3-mythic-general-decoration-component",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 4,
+    "sortOrder": 8755,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-3-gems",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 18000,
+    "sortOrder": 8756,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-3-speedup-research-1h",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 13,
+    "sortOrder": 8757,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-3-speedup-construction-1h",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 13,
+    "sortOrder": 8758,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-3-speedup-training-1h",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 13,
+    "sortOrder": 8759,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-3-gold-key",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 8760,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-4-5-mythic-general-decoration-component",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 8761,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-4-5-gems",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 10800,
+    "sortOrder": 8762,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-4-5-speedup-research-1h",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 9,
+    "sortOrder": 8763,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-4-5-speedup-construction-1h",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 9,
+    "sortOrder": 8764,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-4-5-speedup-training-1h",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 9,
+    "sortOrder": 8765,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-6-10-mythic-general-decoration-component",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "mythic-general-decoration-component",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 8766,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-6-10-gems",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 6500,
+    "sortOrder": 8767,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-6-10-speedup-research-1h",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 7,
+    "sortOrder": 8768,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-6-10-speedup-construction-1h",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 7,
+    "sortOrder": 8769,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-6-10-speedup-training-1h",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 7,
+    "sortOrder": 8770,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-11-20-gems",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 3800,
+    "sortOrder": 8771,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-11-20-speedup-construction-5m",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-construction-5m",
+    "tile": "green",
+    "quantity": 60,
+    "sortOrder": 8772,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-11-20-speedup-research-5m",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-research-5m",
+    "tile": "green",
+    "quantity": 60,
+    "sortOrder": 8773,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-11-20-speedup-training-5m",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 60,
+    "sortOrder": 8774,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-21-50-gems",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1900,
+    "sortOrder": 8775,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-21-50-speedup-construction-5m",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-construction-5m",
+    "tile": "green",
+    "quantity": 35,
+    "sortOrder": 8776,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-21-50-speedup-research-5m",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-research-5m",
+    "tile": "green",
+    "quantity": 35,
+    "sortOrder": 8777,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-21-50-speedup-training-5m",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 35,
+    "sortOrder": 8778,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-51-100-gems",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 8779,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-51-100-speedup-construction-5m",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-construction-5m",
+    "tile": "green",
+    "quantity": 25,
+    "sortOrder": 8780,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-51-100-speedup-research-5m",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-research-5m",
+    "tile": "green",
+    "quantity": 25,
+    "sortOrder": 8781,
+    "source": "guides"
+  },
+  {
+    "id": "rw-officer-charm-ranking-51-100-speedup-training-5m",
+    "eventTypeId": "officer-charm",
+    "list": "ranking",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 25,
+    "sortOrder": 8782,
+    "source": "guides"
   }
 ]
