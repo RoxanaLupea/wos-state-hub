@@ -89720,5 +89720,895 @@
     "tile": "orange",
     "quantity": 1,
     "sortOrder": 11988
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-1-icefire-way",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "icefire-way",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 11989
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-1-frostflame-knight-30",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "frostflame-knight-30",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11990
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-1-gems-100",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 500,
+    "sortOrder": 11991
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-1-warhymn-testament",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "warhymn-testament",
+    "tile": "orange",
+    "quantity": 12000,
+    "sortOrder": 11992
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-1-mythic-general-hero-shard",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 40,
+    "sortOrder": 11993
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-2-icefire-way",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "icefire-way",
+    "tile": "orange",
+    "quantity": 4,
+    "sortOrder": 11994
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-2-frostflame-knight-14",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "frostflame-knight-14",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 11995
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-2-gems-100",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 400,
+    "sortOrder": 11996
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-2-warhymn-testament",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "warhymn-testament",
+    "tile": "orange",
+    "quantity": 10000,
+    "sortOrder": 11997
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-2-mythic-general-hero-shard",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 30,
+    "sortOrder": 11998
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-3-4-icefire-way",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "icefire-way",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 11999
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-3-4-frostflame-knight-7",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "frostflame-knight-7",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 12000
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-3-4-gems-100",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 300,
+    "sortOrder": 12001
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-3-4-warhymn-testament",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "warhymn-testament",
+    "tile": "orange",
+    "quantity": 8000,
+    "sortOrder": 12002
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-3-4-mythic-general-hero-shard",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 25,
+    "sortOrder": 12003
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-5-8-icefire-way",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "icefire-way",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 12004
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-5-8-gems-100",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 200,
+    "sortOrder": 12005
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-5-8-warhymn-testament",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "warhymn-testament",
+    "tile": "orange",
+    "quantity": 6000,
+    "sortOrder": 12006
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-5-8-mythic-general-hero-shard",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 20,
+    "sortOrder": 12007
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-9-16-icefire-way",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "icefire-way",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12008
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-9-16-gems-100",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 150,
+    "sortOrder": 12009
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-9-16-warhymn-testament",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "warhymn-testament",
+    "tile": "orange",
+    "quantity": 4000,
+    "sortOrder": 12010
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-9-16-mythic-general-hero-shard",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 15,
+    "sortOrder": 12011
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-17-32-icefire-way",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "icefire-way",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12012
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-17-32-gems-100",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 100,
+    "sortOrder": 12013
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-17-32-warhymn-testament",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "warhymn-testament",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 12014
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-17-32-mythic-general-hero-shard",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 12015
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-33-64-icefire-way",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "icefire-way",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12016
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-33-64-gems-100",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 50,
+    "sortOrder": 12017
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-33-64-warhymn-testament",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "warhymn-testament",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 12018
+  },
+  {
+    "id": "rw-icefire-ranking-season-ranking-rewards-33-64-mythic-general-hero-shard",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "Season Ranking Rewards",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 12019
+  },
+  {
+    "id": "rw-icefire-ranking-state-rewards-1-fire-crystal",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "State Rewards",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 25,
+    "sortOrder": 12020
+  },
+  {
+    "id": "rw-icefire-ranking-state-rewards-1-mythic-general-hero-shard",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "State Rewards",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 12021
+  },
+  {
+    "id": "rw-icefire-ranking-state-rewards-1-enhancement-xp-component",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "State Rewards",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 5,
+    "sortOrder": 12022
+  },
+  {
+    "id": "rw-icefire-ranking-state-rewards-1-treasure-box",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "State Rewards",
+    "itemId": "treasure-box",
+    "tile": "purple",
+    "quantity": 5,
+    "sortOrder": 12023
+  },
+  {
+    "id": "rw-icefire-ranking-state-rewards-2-fire-crystal",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "State Rewards",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 20,
+    "sortOrder": 12024
+  },
+  {
+    "id": "rw-icefire-ranking-state-rewards-2-mythic-general-hero-shard",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "State Rewards",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 12025
+  },
+  {
+    "id": "rw-icefire-ranking-state-rewards-2-enhancement-xp-component",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "State Rewards",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 4,
+    "sortOrder": 12026
+  },
+  {
+    "id": "rw-icefire-ranking-state-rewards-2-treasure-box",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "State Rewards",
+    "itemId": "treasure-box",
+    "tile": "purple",
+    "quantity": 4,
+    "sortOrder": 12027
+  },
+  {
+    "id": "rw-icefire-ranking-state-rewards-3-4-fire-crystal",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "State Rewards",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 15,
+    "sortOrder": 12028
+  },
+  {
+    "id": "rw-icefire-ranking-state-rewards-3-4-mythic-general-hero-shard",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "State Rewards",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12029
+  },
+  {
+    "id": "rw-icefire-ranking-state-rewards-3-4-enhancement-xp-component",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "State Rewards",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 3,
+    "sortOrder": 12030
+  },
+  {
+    "id": "rw-icefire-ranking-state-rewards-3-4-treasure-box",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "State Rewards",
+    "itemId": "treasure-box",
+    "tile": "purple",
+    "quantity": 3,
+    "sortOrder": 12031
+  },
+  {
+    "id": "rw-icefire-ranking-state-rewards-5-8-fire-crystal",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "State Rewards",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 12032
+  },
+  {
+    "id": "rw-icefire-ranking-state-rewards-5-8-enhancement-xp-component",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "State Rewards",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 2,
+    "sortOrder": 12033
+  },
+  {
+    "id": "rw-icefire-ranking-state-rewards-5-8-treasure-box",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "State Rewards",
+    "itemId": "treasure-box",
+    "tile": "purple",
+    "quantity": 2,
+    "sortOrder": 12034
+  },
+  {
+    "id": "rw-icefire-ranking-state-rewards-9-16-fire-crystal",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "State Rewards",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 12035
+  },
+  {
+    "id": "rw-icefire-ranking-state-rewards-9-16-enhancement-xp-component",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "State Rewards",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 12036
+  },
+  {
+    "id": "rw-icefire-ranking-state-rewards-9-16-treasure-box",
+    "eventTypeId": "icefire-league",
+    "list": "ranking",
+    "band": "State Rewards",
+    "itemId": "treasure-box",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 12037
+  },
+  {
+    "id": "rw-icefire-targets-victory-rewards-each-victory-warhymn-testament",
+    "eventTypeId": "icefire-league",
+    "list": "targets",
+    "band": "",
+    "itemId": "warhymn-testament",
+    "tile": "orange",
+    "quantity": 100,
+    "sortOrder": 12038
+  },
+  {
+    "id": "rw-icefire-targets-victory-rewards-each-victory-lucky-hero-gear-chest",
+    "eventTypeId": "icefire-league",
+    "list": "targets",
+    "band": "",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12039
+  },
+  {
+    "id": "rw-icefire-targets-victory-rewards-each-victory-treasure-box",
+    "eventTypeId": "icefire-league",
+    "list": "targets",
+    "band": "",
+    "itemId": "treasure-box",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 12040
+  },
+  {
+    "id": "rw-icefire-targets-victory-rewards-each-victory-enhancement-xp-component",
+    "eventTypeId": "icefire-league",
+    "list": "targets",
+    "band": "",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 12041
+  },
+  {
+    "id": "rw-icefire-missions-league-missions-log-in-for-1-day-s-warhymn-testament",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "band": "League Missions",
+    "itemId": "warhymn-testament",
+    "tile": "orange",
+    "quantity": 20,
+    "sortOrder": 12042
+  },
+  {
+    "id": "rw-icefire-missions-league-missions-log-in-for-1-day-s-gems-1000",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "band": "League Missions",
+    "itemId": "gems-1000",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12043
+  },
+  {
+    "id": "rw-icefire-missions-league-missions-log-in-for-1-day-s-meat-100k",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "band": "League Missions",
+    "itemId": "meat-100k",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 12044
+  },
+  {
+    "id": "rw-icefire-missions-league-missions-log-in-for-1-day-s-wood-100k",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "band": "League Missions",
+    "itemId": "wood-100k",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 12045
+  },
+  {
+    "id": "rw-icefire-missions-league-missions-make-20-alliance-contribution-s-warhymn-testament",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "band": "League Missions",
+    "itemId": "warhymn-testament",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 12046
+  },
+  {
+    "id": "rw-icefire-missions-league-missions-make-20-alliance-contribution-s-essence-stones",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "band": "League Missions",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12047
+  },
+  {
+    "id": "rw-icefire-missions-league-missions-make-20-alliance-contribution-s-coal-10k",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "band": "League Missions",
+    "itemId": "coal-10k",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 12048
+  },
+  {
+    "id": "rw-icefire-missions-league-missions-make-20-alliance-contribution-s-iron-10k",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "band": "League Missions",
+    "itemId": "iron-10k",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 12049
+  },
+  {
+    "id": "rw-icefire-missions-league-missions-gather-10-000-000-resources-warhymn-testament",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "band": "League Missions",
+    "itemId": "warhymn-testament",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 12050
+  },
+  {
+    "id": "rw-icefire-missions-league-missions-gather-10-000-000-resources-fire-crystal",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "band": "League Missions",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 12051
+  },
+  {
+    "id": "rw-icefire-missions-league-missions-gather-10-000-000-resources-meat-100k",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "band": "League Missions",
+    "itemId": "meat-100k",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 12052
+  },
+  {
+    "id": "rw-icefire-missions-league-missions-gather-10-000-000-resources-wood-100k",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "band": "League Missions",
+    "itemId": "wood-100k",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 12053
+  },
+  {
+    "id": "rw-icefire-missions-league-missions-call-rally-and-hunt-down-5-polar-terror-s-warhymn-testament",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "band": "League Missions",
+    "itemId": "warhymn-testament",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 12054
+  },
+  {
+    "id": "rw-icefire-missions-league-missions-call-rally-and-hunt-down-5-polar-terror-s-lucky-hero-gear-chest",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "band": "League Missions",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12055
+  },
+  {
+    "id": "rw-icefire-missions-league-missions-call-rally-and-hunt-down-5-polar-terror-s-coal-10k",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "band": "League Missions",
+    "itemId": "coal-10k",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 12056
+  },
+  {
+    "id": "rw-icefire-missions-league-missions-call-rally-and-hunt-down-5-polar-terror-s-iron-10k",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "band": "League Missions",
+    "itemId": "iron-10k",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 12057
+  },
+  {
+    "id": "rw-icefire-missions-league-missions-use-1-000m-of-any-speedup-warhymn-testament",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "band": "League Missions",
+    "itemId": "warhymn-testament",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 12058
+  },
+  {
+    "id": "rw-icefire-missions-league-missions-use-1-000m-of-any-speedup-fire-crystal",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "band": "League Missions",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 12059
+  },
+  {
+    "id": "rw-icefire-missions-league-missions-use-1-000m-of-any-speedup-enhancement-xp-component",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "band": "League Missions",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 12060
+  },
+  {
+    "id": "rw-icefire-missions-league-missions-use-1-000m-of-any-speedup-resource-chest-question-unnamed",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "band": "League Missions",
+    "itemId": "resource-chest-question-unnamed",
+    "tile": "purple",
+    "quantity": 10,
+    "sortOrder": 12061
+  },
+  {
+    "id": "rw-icefire-shop-league-shop-8-000-frostflame-gloria",
+    "eventTypeId": "icefire-league",
+    "list": "shop",
+    "band": "League Shop",
+    "itemId": "frostflame-gloria",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12062
+  },
+  {
+    "id": "rw-icefire-shop-league-shop-2-500-custom-mythic-hero-gear-chest",
+    "eventTypeId": "icefire-league",
+    "list": "shop",
+    "band": "League Shop",
+    "itemId": "custom-mythic-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12063
+  },
+  {
+    "id": "rw-icefire-shop-league-shop-500-mithril",
+    "eventTypeId": "icefire-league",
+    "list": "shop",
+    "band": "League Shop",
+    "itemId": "mithril",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12064
+  },
+  {
+    "id": "rw-icefire-shop-league-shop-100-mythic-general-hero-shard",
+    "eventTypeId": "icefire-league",
+    "list": "shop",
+    "band": "League Shop",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12065
+  },
+  {
+    "id": "rw-icefire-shop-league-shop-160-lucky-hero-gear-chest",
+    "eventTypeId": "icefire-league",
+    "list": "shop",
+    "band": "League Shop",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 7,
+    "sortOrder": 12066
+  },
+  {
+    "id": "rw-icefire-shop-league-shop-160-essence-stones",
+    "eventTypeId": "icefire-league",
+    "list": "shop",
+    "band": "League Shop",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 7,
+    "sortOrder": 12067
+  },
+  {
+    "id": "rw-icefire-shop-league-shop-100-charm-design",
+    "eventTypeId": "icefire-league",
+    "list": "shop",
+    "band": "League Shop",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 8,
+    "sortOrder": 12068
+  },
+  {
+    "id": "rw-icefire-shop-league-shop-100-charm-guide",
+    "eventTypeId": "icefire-league",
+    "list": "shop",
+    "band": "League Shop",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 8,
+    "sortOrder": 12069
+  },
+  {
+    "id": "rw-icefire-shop-league-shop-100-design-plans",
+    "eventTypeId": "icefire-league",
+    "list": "shop",
+    "band": "League Shop",
+    "itemId": "design-plans",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 12070
+  },
+  {
+    "id": "rw-icefire-shop-league-shop-100-polishing-solution",
+    "eventTypeId": "icefire-league",
+    "list": "shop",
+    "band": "League Shop",
+    "itemId": "polishing-solution",
+    "tile": "purple",
+    "quantity": 50,
+    "sortOrder": 12071
+  },
+  {
+    "id": "rw-icefire-shop-league-shop-100-hardened-alloy",
+    "eventTypeId": "icefire-league",
+    "list": "shop",
+    "band": "League Shop",
+    "itemId": "hardened-alloy",
+    "tile": "blue",
+    "quantity": 5000,
+    "sortOrder": 12072
+  },
+  {
+    "id": "rw-icefire-shop-league-shop-160-pet-advancement-materials-custom-chest",
+    "eventTypeId": "icefire-league",
+    "list": "shop",
+    "band": "League Shop",
+    "itemId": "pet-advancement-materials-custom-chest",
+    "tile": "orange",
+    "quantity": 4,
+    "sortOrder": 12073
+  },
+  {
+    "id": "rw-icefire-shop-league-shop-120-advanced-wild-mark",
+    "eventTypeId": "icefire-league",
+    "list": "shop",
+    "band": "League Shop",
+    "itemId": "advanced-wild-mark",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12074
+  },
+  {
+    "id": "rw-icefire-shop-league-shop-50-fire-crystal",
+    "eventTypeId": "icefire-league",
+    "list": "shop",
+    "band": "League Shop",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 12075
+  },
+  {
+    "id": "rw-icefire-shop-league-shop-80-speedup-general-1h",
+    "eventTypeId": "icefire-league",
+    "list": "shop",
+    "band": "League Shop",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 12076
+  },
+  {
+    "id": "rw-icefire-shop-league-shop-10-custom-resource-chest-3",
+    "eventTypeId": "icefire-league",
+    "list": "shop",
+    "band": "League Shop",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 12077
   }
 ]

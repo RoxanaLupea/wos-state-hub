@@ -10440,5 +10440,53 @@
     "eventTypeId": "snowbusters",
     "list": "missions",
     "sortOrder": 2825
+  },
+  {
+    "id": "ptice-r1",
+    "eventTypeId": "icefire-league",
+    "list": "rules",
+    "sortOrder": 2826
+  },
+  {
+    "id": "ptice-r2",
+    "eventTypeId": "icefire-league",
+    "list": "rules",
+    "sortOrder": 2827
+  },
+  {
+    "id": "ptice-r3",
+    "eventTypeId": "icefire-league",
+    "list": "rules",
+    "sortOrder": 2828
+  },
+  {
+    "id": "ptice-r4",
+    "eventTypeId": "icefire-league",
+    "list": "rules",
+    "sortOrder": 2829
+  },
+  {
+    "id": "ptice-p1",
+    "eventTypeId": "icefire-league",
+    "list": "predictions",
+    "sortOrder": 2830
+  },
+  {
+    "id": "ptice-p2",
+    "eventTypeId": "icefire-league",
+    "list": "predictions",
+    "sortOrder": 2831
+  },
+  {
+    "id": "ptice-w1",
+    "eventTypeId": "icefire-league",
+    "list": "rewards",
+    "sortOrder": 2832
+  },
+  {
+    "id": "ptice-m1",
+    "eventTypeId": "icefire-league",
+    "list": "missions",
+    "sortOrder": 2833
   }
 ]

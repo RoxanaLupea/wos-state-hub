@@ -740,7 +740,8 @@
     "colorEnd": "#5BBCE6",
     "icon": "trophy",
     "imageFile": "warhymn",
-    "sortOrder": 23
+    "sortOrder": 23,
+    "rewardListTabs": true
   },
   {
     "id": "hall-of-heroes",

@@ -50,7 +50,8 @@ export const EVENT_REWARD_TABS: Record<string, [string, string][]> = {
   dreamscape: [['targets', 'Chapter Rewards'], ['recall', 'Recall Road']],
   snowbusters: [['targets', 'Area Rewards']],
   'harvest-gourmet-rally': [['targets', 'Reward Tracks']],
-  'trading-station': [['shop', 'Trading Station Shop'], ['rates', 'Obtain [Trade Vouchers]']]
+  'trading-station': [['shop', 'Trading Station Shop'], ['rates', 'Obtain [Trade Vouchers]']],
+  'icefire-league': [['ranking', 'Ranking'], ['targets', 'Victory Rewards']]
 };
 
 const GLORY_SECTIONS: Record<string, string> = {

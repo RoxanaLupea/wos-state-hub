@@ -152,3 +152,15 @@ two scrolls and the book, the bottle, the pet chest, the dark stone, the purple 
   day(s)", "Make 20 Alliance Contribution(s)" becomes "Make 40 Alliance Contribution(s)", same rewards. How many steps
   each has is not in her screenshots yet.
 - Tabs, left to right: Icefire Warhymn League, League Matches (VS), League Missions, League Shop.
+
+## From guides (not in her screenshots; marked as such)
+- Torxim's Icefire Warhymn League Shop list, same order and prices as her screenshot, names the items she has no name
+  for: Custom Mythic Gear Chest (red chest), Mithril (purple crystal), Essence Stones (grey stone, red hammer), Charm
+  Design (hexagon scroll), Charm Guide (book), Design Plans (rolled scroll), Polishing Solution (bottle), Hardened Alloy
+  (steel bar), Pet Adv. Mats Chest (paw chest), Advanced Wild Mark (dark stone with claw marks), Lv.3 Custom Resource
+  Chest (purple secured chest).
+- WOS Wiki: the Season Ranking decoration is "Icefire Way" (Mythic 3x3, Lv. 1 +1% Troops' Defense, 1,000 Prosperity);
+  the skin is the "Frostflame Knight" City Skin; the purple "100" tiles are Gems in packs of 100 (rank 1: 50,000 Gems).
+- WOS Wiki: a Qualifier defeat mails 50 Warhymn Testaments, 1 Treasure Box and 5 x 10 Enhancement XP Components (not on
+  the site). Mission steps go up to Log in for 7 days, 150 Alliance Contributions, 70,000,000 resources gathered, 35
+  Polar Terrors and 7,000 minutes of Speedups (examples, not a full list).

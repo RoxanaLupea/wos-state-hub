@@ -1419,5 +1419,33 @@
   },
   {
     "id": "kasia-milestone-chest-400"
+  },
+  {
+    "id": "warhymn-testament",
+    "imageFile": "items/warhymn-testament.png"
+  },
+  {
+    "id": "icefire-way",
+    "imageFile": "items/icefire-way.png"
+  },
+  {
+    "id": "frostflame-gloria",
+    "imageFile": "items/frostflame-gloria.png"
+  },
+  {
+    "id": "frostflame-knight-30",
+    "imageFile": "items/frostflame-knight.png"
+  },
+  {
+    "id": "frostflame-knight-14",
+    "imageFile": "items/frostflame-knight.png"
+  },
+  {
+    "id": "frostflame-knight-7",
+    "imageFile": "items/frostflame-knight.png"
+  },
+  {
+    "id": "resource-chest-question-unnamed",
+    "imageFile": "items/resource-chest-lvl-1-2.png"
   }
 ]

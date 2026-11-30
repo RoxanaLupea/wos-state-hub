@@ -121,6 +121,9 @@ Replaced by Roxanne's own pictures (30 Nov 17:42, sent in the chat on white, the
 /home/claude/scripts/white_to_alpha.py, 160 x 160): wish-voucher, the five wishful-crate files, dream-mark, snowbuster-fuel,
 rare-general-hero-shard, rare-exploration-manual, rare-expedition-skill-manual, kasia-wish-gift. Her pictures also gave
 the first picture to hero-exclusive-gear-widget, rally-chef, gourmet-bag, pet-can and custom-hero-widget-chest.
+Icefire Warhymn League (30 Nov, crop_item.py, labels painted out): items/icefire-way.png (Season Ranking tile, her
+screenshot 29 Nov 14:35:16, rank 5-8 row), items/frostflame-knight.png (same screenshot, rank 1 "30 day(s)" tile),
+items/frostflame-gloria.png (League Shop, her screenshot 30 Nov 02:04:39, first HOT tile).
 Replaced by pictures the repo already had (same picture, compared 30 Nov): red pouch = items/lucky-pouch.png, purple
 resource chest = items/custom-resource-chest-lvl-3.png, Kasia's 200-wish chest = items/custom-mythic-hero-gear-chest.png,
 Steel = items/steel.png, Gourmet Rally's orange troops = items/deployment-capacity-boost-2.png, its marksman with a

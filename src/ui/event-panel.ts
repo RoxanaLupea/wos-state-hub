@@ -406,7 +406,8 @@ const TITLED_LISTS = ['reapers', 'coins'];
 const SHOP_CURRENCIES: Record<string, string> = {
   'winter-siege': 'winter-badge', 'flame-and-fang': 'crystallite-core',
   'emporium-of-enigma': 'thorn-of-enigma', 'wander-theater': 'wonderstar-coin', 'wild-brawl': 'pioneer-badge',
-  svs: 'sunfire-token', 'trading-station': 'trade-voucher', 'kasias-wish-house': 'dream-mark'
+  svs: 'sunfire-token', 'trading-station': 'trade-voucher', 'kasias-wish-house': 'dream-mark',
+  'icefire-league': 'warhymn-testament'
 };
 // Chances are not rewards: every event's chances open from an "i" in the event's head, in a pop-up drawn like the game's
 // Reward Rates (Roxanne, 30 Nov: "The rewards from [Kasia's] are not rewards, it's the chance of getting each one, that
