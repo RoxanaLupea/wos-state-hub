@@ -10488,5 +10488,17 @@
     "eventTypeId": "icefire-league",
     "list": "missions",
     "sortOrder": 2833
+  },
+  {
+    "id": "ptice-w2",
+    "eventTypeId": "icefire-league",
+    "list": "rewards",
+    "sortOrder": 2834
+  },
+  {
+    "id": "ptice-w3",
+    "eventTypeId": "icefire-league",
+    "list": "rewards",
+    "sortOrder": 2835
   }
 ]
