@@ -194,8 +194,11 @@ just keep track so you can tell me which ones they are"). When showing a page th
 
 ## What needs her yes
 
-- Pushing and writing to the database: say in a few lines what changed and what is still
-  open, then wait for a clear yes to that exact action.
+- Pushing: push whenever you want what she agreed on, without asking each time (Roxanne, 30 Nov: "You can push
+  whenever you want, as long as we agreed on it", "at the end of the day, we want everything that we have pushed").
+  After each push, tell her in a few lines what went live and what is still open. Something she has not agreed on is
+  never pushed.
+- Writing to the database: say in a few lines what changes, then wait for a clear yes to that exact action.
 - A "yes, but…" that adds something new is a yes only to what was shown: build the new
   part, show it, and ask again before pushing (25 Nov).
 - Game information she gives (screenshots, numbers) goes into the database right away,
@@ -213,7 +216,7 @@ just keep track so you can tell me which ones they are"). When showing a page th
 - Her "ok" on a design accepts it; it goes live with the next push. When she says push,
   everything she accepted goes live together.
 - Whatever she accepts is committed right away, so the work is always on a branch (27 Nov:
-  "when i accept something then you make the commit"). Pushing still waits for her yes.
+  "when i accept something then you make the commit"). What she agreed on is pushed as above.
 - A design tried in versions goes on a fresh branch from main, merged and deleted once
   she accepts. Everything else is done on main.
 

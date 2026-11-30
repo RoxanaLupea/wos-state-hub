@@ -20,7 +20,7 @@ will tell you when I add ss of events from 1458 on the drive or packs".
   and others) are in the same folder: check the state shown on each screenshot, and never write another state's
   alliance results or ranks as 1458's. 1458's dates so far: data/captures/game-calendar.md.
 
-### Where WSH-57 stands (30 Nov, 05:30 her time; not pushed, main is ahead of origin)
+### Where WSH-57 stands (30 Nov, 10:40 her time; pushed)
 Done and committed: pack cards (design-decisions.md, "Pack cards"), contents for Hall of Heroes, Artisan's Trove (now two
 events, Charms and Chief Gear, schedules moved in the database), Exclusive Gear, Conqueror, Combat Medic, Dawn Market (4
 categories x 5 packs, category picker), Custom Pet and Artistry Chest (5 tiers, picks shown as the game's "+" then the
@@ -32,8 +32,12 @@ Still to build, in this order:
   points and targets; Brothers in Arms targets. Source data: data/captures/wostools-daily-brief.json (4 Furnace tiers of 4
   targets each; her tier is the second, it matched her Officer Project screenshot).
 - Done since: Ranking | Target Points tabs on every event with both (her words, 30 Nov); Brothers in Arms ranking (guides);
-  King of the Meadows (special event, KoI timeline, rules from her screenshot, targets from WoSTools; ranking missing;
-  its 23–29 Nov run waits for her yes to go into the database).
+  King of the Meadows (special event, KoI timeline, rules and Total Ranking from her 2026 screenshots, targets from
+  WoSTools; its 24–30 Nov 2026 run is in the database, sp-meadows-2026, her yes 30 Nov).
+- Now (30 Nov): going through all her Drive screenshots burst by burst (data/captures/screenshot-index.md), then guides
+  for what they don't show, then data/captures/game-vs-guides.md. Done so far: B009 Snowbusters, B010 Alliance
+  Mobilization (Legendary monuments, Baldur's Acclaim, Ranking tab), B013 Mix & Match, B097 Gourmet Rally, B098 King of
+  the Meadows.
 - Left out until seen in 1458 (told her 30 Nov): Hall of Chiefs, the other King of ... events, Champions' Eve, Plan your
   City, Working Overtime, Power Up, Develop new tech, War Preparation, City Development, Grow your heroes, Stand of Arms.
   Their data is in data/captures/wostools-daily-brief.json; King of the Meadows was built from it the same way as King of Icefield.
