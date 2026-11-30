@@ -123,3 +123,16 @@ of her accounts; the same pack ends at the same moment on every account seen.
 - Value Hero Pack (with Hero Ascension Training): ends 21 Dec 00:00.
 - A Hero's Witness (Mark of Valor packs): ends 2 Dec 00:00.
 - Crystal Reactivation (Deals): 1d 23:57 left on 20 Nov 00:02 UTC, so it ends 22 Nov 00:00 (20–21 Nov).
+
+## A Hero's Witness, Mark of Valor packs (her screenshots sent 30 Nov 01:23 UTC)
+Source: deals/2026-11-30-a-heros-witness-1.png and -2.png on the screenshots branch. "Event ends in: 1d 22:37"; the time
+they were taken is not on them (sent 01:23 UTC on 30 Nov), so the end is about 2 Dec 00:00 UTC, as her 29 Nov screenshot
+gave. The page: a free chest, "Use Gems" (1 Mark of Valor, attempt limit 100/100, sold out), then five packs. Prices are
+the bubble amounts. Items in each pack: Gems, Mark of Valor (the gold ticket), a book with crossed swords, a book with a
+flag, 5K hero XP bottles, 100 VIP points (or 1K for the last two).
+- Common Mark of Valor Pack, 3060%, Daily Limit: 1, 2,500: 2,500 Gems, 120 Marks, 4, 4, 5 × 5K XP, 25 × 100 VIP.
+- Uncommon, 2570%, Event Remaining: 1, 5,000: 5,000 Gems, 200 Marks, 7, 7, 10 × 5K XP, 40 × 100 VIP.
+- Rare, 2490%, Event Remaining: 1, 10,000: 10K Gems, 400 Marks, 12, 12, 20 × 5K XP, 60 × 100 VIP.
+- Epic, 2470%, Event Remaining: 1, 25,000: 25K Gems, 1,000 Marks, 30, 30, 50 × 5K XP, 12 × 1K VIP.
+- Mythic, 2410%, Event Remaining: 1, 50,000: 50K Gems, 2,000 Marks, 50, 50, 100 × 5K XP, 20 × 1K VIP.
+Her verdict on the look (30 Nov): "I like how this looks more" than the first pack mock.
