@@ -319,7 +319,7 @@ Overview tab:
    3.2 Meals are served at set intervals on the map around the feast building. 3.3 Members send teams to dine at
    their own alliance's tables, once per table; rewards come by mail. 3.4 Tables are packed up after a while.
 4. Extra Courses: eligible members may buy them; the extra tables appear near the feast building, show the buyer's
-   avatar and last up to 24 hours. (Below: Dined / Uneaten table pictures; the screenshot stops there.)
+   avatar and last up to 24 hours. Last on the page: two table pictures, Dined and Uneaten (her word, 1 Dec 01:58 local).
 
 Table Reward tab ("Dine at a table for a reward. Better table offers greater food and reward."), reward rates:
 - Lavish: Charm Design ×20 2%, Chief Gear Materials Chest ×5 2%, Mythic General Hero Shard ×2 10%, Essence Stones ×2
