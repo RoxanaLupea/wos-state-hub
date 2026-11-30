@@ -249,3 +249,11 @@ Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is n
 - Top-up Benefits 30,000 row scrolled (her screenshot 1 Dec 01:27 local, 00:32:52 left): beaver mount ×1, Mythic
   General Hero Shard ×2, 1h Research Speedup ×10, 1h Training Speedup ×10, 1h Construction Speedup ×10. Five rewards in
   all; the cut-off amount was 10. The beaver's name is not shown.
+- Cook Dish, all six dishes (her screenshots 1 Dec 01:28-01:29 local). Each needs 3 ingredient kinds: the first ×2,
+  the others ×1 each (shown as owned/needed). Ingredient names are not written in the game; the pictures match
+  WoSTools' names, so the recipes match WoSTools (WoSTools counts the ×2 as two of the four ingredients):
+  Roast Turkey: Turkey ×2, Butter ×1, Seasonings ×1. Cornbread: Corn ×2, Egg ×1, Flour ×1. Pumpkin Pie: Pumpkin ×2,
+  Milk ×1, Flour ×1. Green Bean Casserole: Green Beans ×2, Butter ×1, Water ×1. Mashed Potato: Potato ×2, Milk ×1,
+  Egg ×1. Cranberry Sauce: Cranberries ×2, Seasonings ×1, Water ×1.
+  A dish shows "Proficiency: Rookie" with a Cook button, or "Proficiency: Chef" with a count slider and a Quick Cook
+  button (her Roast Turkey and Cornbread); the "!" beside it is not opened.
