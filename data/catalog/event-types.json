@@ -989,7 +989,8 @@
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
     "icon": "crown",
-    "sortOrder": 61
+    "sortOrder": 61,
+    "rewardListTabs": true
   },
   {
     "id": "hall-of-chiefs",

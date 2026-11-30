@@ -304,7 +304,9 @@ Exalted only on FC10 (confirmed 22 Nov). Not confirmed: skill levels 0 to 3.
 
 - King of the Meadows (Harvests and Feasts, 23–29 Nov 2026): rules from her screenshot of 29 Nov
   (screenshots branch, events/2026-11-29-king-of-the-meadows-rules.png); points and targets from WoSTools.
-  Its Stage Ranking and Total Ranking rewards are still missing. Gourmet Bag's tile colour (orange) is a guess.
+  Ranking rewards from Out of Games' in-game screenshots of the 2024 run (guide 423): stages 1–3 and 5–7 top 50 over
+  20,000 points, stage 4 top 100 over 20,000 (the same table as King of Icefield's Stage I), Total top 50. WoSTools says
+  the 2026 Total Ranking also gives name cards to ranks 1–100, so the 2026 Total table may differ. Gourmet Bag's tile colour (orange) is a guess.
 
 - Daily Brief events built from WoSTools on 30 Nov 2026 (her words: "We need this"). Targets are for Furnace 22-25 and a
   state 868 days old. The themed items' tile colour (orange) is a guess.

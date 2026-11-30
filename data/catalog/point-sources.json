@@ -10002,5 +10002,23 @@
     "eventTypeId": "stand-of-arms",
     "points": 800,
     "sortOrder": 2765
+  },
+  {
+    "id": "pkmw1",
+    "eventTypeId": "king-of-the-meadows",
+    "list": "rewards",
+    "sortOrder": 2766
+  },
+  {
+    "id": "pkmw2",
+    "eventTypeId": "king-of-the-meadows",
+    "list": "rewards",
+    "sortOrder": 2767
+  },
+  {
+    "id": "pkmw3",
+    "eventTypeId": "king-of-the-meadows",
+    "list": "rewards",
+    "sortOrder": 2768
   }
 ]
