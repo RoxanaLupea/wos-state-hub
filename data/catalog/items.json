@@ -1167,7 +1167,8 @@
     "id": "pick-slot"
   },
   {
-    "id": "gourmet-bag"
+    "id": "gourmet-bag",
+    "imageFile": "items/gourmet-bag.png"
   },
   {
     "id": "epic-exploration-manual"
@@ -1280,7 +1281,8 @@
     "imageFile": "items/deployment-capacity-boost-2.png"
   },
   {
-    "id": "rally-chef"
+    "id": "rally-chef",
+    "imageFile": "items/rally-chef.png"
   },
   {
     "id": "rally-3-day"
@@ -1332,7 +1334,8 @@
     "imageFile": "items/rare-expedition-skill-manual.png"
   },
   {
-    "id": "hero-exclusive-gear-widget"
+    "id": "hero-exclusive-gear-widget",
+    "imageFile": "items/hero-exclusive-gear-widget.png"
   },
   {
     "id": "custom-hero-widget-chest-prev1",
@@ -1351,7 +1354,8 @@
     "imageFile": "items/taming-manual.png"
   },
   {
-    "id": "pet-can-unnamed"
+    "id": "pet-can-unnamed",
+    "imageFile": "items/pet-can.png"
   },
   {
     "id": "trade-voucher",

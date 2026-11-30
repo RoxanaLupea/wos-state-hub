@@ -116,15 +116,11 @@ the same day with /home/claude/scripts/crop_item.py: the count painted over (fro
 where it overlaps), GrabCut against the tile's fitted background, a soft edge with the tile's colour taken out of it.
 | File | What | From |
 |---|---|---|
-| wish-voucher.png | Wish Voucher | harvests-and-feasts/2026-11-27 Wishful Pack (Pack 2) |
-| wishful-crate-grey.png, -green, -blue, -purple, -gold | the crates with a snowflake in Wishful Packs 1–5, names not seen | same screenshot |
-| dream-mark.png | Dream Mark | Kasia's Wish House Reward Rates, 27 Nov |
-| snowbuster-fuel.png | Fuel (yellow lantern, named from the picture) | snowbusters/2026-11-24-daily-missions-1.png |
 | fantasy-aquarium.png | Fantasy Aquarium (the game's "Lv.1" label taken off) | fishing/2026-11-24-missions-season-1.png |
-| rare-general-hero-shard.png | Rare General Hero Shard (blue puzzle) | trading-station/2026-11-23-obtain-vouchers-1.png |
-| rare-exploration-manual.png | Rare Exploration Manual | same screenshot |
-| rare-expedition-skill-manual.png | Rare Expedition Skill Manual | same screenshot |
-| kasia-wish-gift.png | the Sincere Wish gift in the middle of Kasia's board (the game's 'Wishes Made' text under it cut off, its bottom faded) | harvests-and-feasts, 29 Nov 14:25:58 |
+Replaced by Roxanne's own pictures (30 Nov 17:42, sent in the chat on white, the white taken off with
+/home/claude/scripts/white_to_alpha.py, 160 x 160): wish-voucher, the five wishful-crate files, dream-mark, snowbuster-fuel,
+rare-general-hero-shard, rare-exploration-manual, rare-expedition-skill-manual, kasia-wish-gift. Her pictures also gave
+the first picture to hero-exclusive-gear-widget, rally-chef, gourmet-bag, pet-can and custom-hero-widget-chest.
 Replaced by pictures the repo already had (same picture, compared 30 Nov): red pouch = items/lucky-pouch.png, purple
 resource chest = items/custom-resource-chest-lvl-3.png, Kasia's 200-wish chest = items/custom-mythic-hero-gear-chest.png,
 Steel = items/steel.png, Gourmet Rally's orange troops = items/deployment-capacity-boost-2.png, its marksman with a
