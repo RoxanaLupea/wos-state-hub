@@ -2381,3 +2381,5 @@ alliance-time forms it opened go to the admin menu (to be designed).
 - Packs of five (30 Nov): "Let's see how 5 on a line looks for 5", then "Yes" to the renders (all five on one line; on
   the phone the limit and the price under them). A free pack shows its limit and a "Free" button, as the game does
   (her question, 30 Nov: "Why doesn't the first one have any limit or price").
+- Items in their tiles (30 Nov): "it has to look like they do in game and it has to be the same for everyone". Every
+  item's longest side is 75% of its tile, centred (measured on her Wishful Pack screenshot: 71-75%).

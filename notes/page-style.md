@@ -30,6 +30,7 @@ parts, never from glass sections, browser dropdowns, filled buttons or filled pi
   in the page's colour (#2).
 - The game's own pictures wherever the thing has one: troops, heroes, rewards, events,
   alliances. Rewards in the game's own tile, untouched.
+  Every item's longest side is 75% of its tile, centred, the same for every item, as in the game (Roxanne, 30 Nov).
 - A player's picture is always the profile's square with rounded corners, never a circle
   (Roxanne, 28 Nov): the corner is a quarter of the picture's size (border-radius 25%), so
   it holds at every size. Only dots, ticks and badges are round.
