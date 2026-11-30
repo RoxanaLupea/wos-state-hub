@@ -3205,5 +3205,11 @@
     "eventTypeId": "officer-charm",
     "list": "rewards",
     "sortOrder": 1780
+  },
+  {
+    "id": "prk-bia",
+    "eventTypeId": "bia",
+    "list": "rewards",
+    "sortOrder": 1781
   }
 ]

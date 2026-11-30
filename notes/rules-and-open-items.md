@@ -297,6 +297,11 @@ Exalted only on FC10 (confirmed 22 Nov). Not confirmed: skill levels 0 to 3.
   whichever weekly event is running (seen in King of Icefield, Alliance Showdown and
   SvS preparation; Alliance Mobilization possibly next).
 
+- Brothers in Arms ranking rewards: from guides, not seen in game yet. Ranks 1 to 10 and
+  21 to 50 from the heaven-guardian.com in-game picture; 11 to 20 and 51 to 100 from
+  wosguru.com's ranges (400 to 1,500 gems, 1 to 3 speedups each), filled in like Defeat
+  nearby beasts. To check against her screenshot at the next run.
+
 - How long before bear and foundry someone must be in the alliance, and when they can
   leave, as catalog values.
 - The tyrant qualification bar, recorded after the next run.

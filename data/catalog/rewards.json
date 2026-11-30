@@ -55635,5 +55635,245 @@
     "quantity": 25,
     "sortOrder": 8782,
     "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-1-gems",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 20000,
+    "sortOrder": 8783,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-1-speedup-research-1h",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 8784,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-1-speedup-construction-1h",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 8785,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-2-gems",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 12000,
+    "sortOrder": 8786,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-2-speedup-research-1h",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 7,
+    "sortOrder": 8787,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-2-speedup-construction-1h",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 7,
+    "sortOrder": 8788,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-3-gems",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 7200,
+    "sortOrder": 8789,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-3-speedup-research-1h",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 6,
+    "sortOrder": 8790,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-3-speedup-construction-1h",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 6,
+    "sortOrder": 8791,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-4-5-gems",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 4500,
+    "sortOrder": 8792,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-4-5-speedup-research-1h",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 8793,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-4-5-speedup-construction-1h",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 8794,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-6-10-gems",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2500,
+    "sortOrder": 8795,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-6-10-speedup-research-1h",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 4,
+    "sortOrder": 8796,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-6-10-speedup-construction-1h",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 4,
+    "sortOrder": 8797,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-11-20-gems",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1500,
+    "sortOrder": 8798,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-11-20-speedup-research-1h",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 3,
+    "sortOrder": 8799,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-11-20-speedup-construction-1h",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 3,
+    "sortOrder": 8800,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-21-50-gems",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 800,
+    "sortOrder": 8801,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-21-50-speedup-research-1h",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 8802,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-21-50-speedup-construction-1h",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 8803,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-51-100-gems",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 400,
+    "sortOrder": 8804,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-51-100-speedup-research-1h",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 8805,
+    "source": "guides"
+  },
+  {
+    "id": "rw-bia-ranking-51-100-speedup-construction-1h",
+    "eventTypeId": "bia",
+    "list": "ranking",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 8806,
+    "source": "guides"
   }
 ]
