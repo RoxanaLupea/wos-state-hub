@@ -242,3 +242,7 @@ Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is n
   Avatar Frame (Permanent) ×1; Gourmet Bag ×100; Lucky Hero Gear Chest ×20; 1h General Speedup ×20 (the list may
   scroll on); Event Remaining: 1; 24,99 RON, bubble 2,500. Torxim's pack 2 (36 Lucky Hero Gear Chests, 60 Fire Crystal,
   10 speedups) differs from the game: the game is right.
+- Custom City Skin: Harvest, the other choices (her screenshots 1 Dec 01:26 local): Bountiful Dream (Permanent), the
+  bread airship; Bountiful Farm (Permanent), the pumpkin and turkey house; Bountiful Banqueter (Permanent), the dark
+  tower with the turkey; each "Stat Bonus (Activated upon Acquisition) Troops' Attack +2.0%", Wilderness Display. The
+  fifth choice is Mythic General Hero Shard ×100 (no name shown).
