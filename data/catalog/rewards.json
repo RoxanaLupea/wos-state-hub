@@ -53717,8 +53717,7 @@
     "itemId": "meat-10k",
     "tile": "blue",
     "quantity": 25,
-    "sortOrder": 8593,
-    "source": "wostools"
+    "sortOrder": 8593
   },
   {
     "id": "rw-officer-stone-targets-5-900-wood-10k",
@@ -53727,8 +53726,7 @@
     "itemId": "wood-10k",
     "tile": "blue",
     "quantity": 25,
-    "sortOrder": 8594,
-    "source": "wostools"
+    "sortOrder": 8594
   },
   {
     "id": "rw-officer-stone-targets-5-900-coal-10k",
@@ -53737,8 +53735,7 @@
     "itemId": "coal-10k",
     "tile": "blue",
     "quantity": 5,
-    "sortOrder": 8595,
-    "source": "wostools"
+    "sortOrder": 8595
   },
   {
     "id": "rw-officer-stone-targets-5-900-iron-10k",
@@ -53747,8 +53744,7 @@
     "itemId": "iron-10k",
     "tile": "blue",
     "quantity": 1,
-    "sortOrder": 8596,
-    "source": "wostools"
+    "sortOrder": 8596
   },
   {
     "id": "rw-officer-stone-targets-38-000-hero-xp-1k",
@@ -53757,8 +53753,7 @@
     "itemId": "hero-xp-1k",
     "tile": "green",
     "quantity": 12,
-    "sortOrder": 8597,
-    "source": "wostools"
+    "sortOrder": 8597
   },
   {
     "id": "rw-officer-stone-targets-38-000-speedup-construction-5m",
@@ -53767,8 +53762,7 @@
     "itemId": "speedup-construction-5m",
     "tile": "green",
     "quantity": 35,
-    "sortOrder": 8598,
-    "source": "wostools"
+    "sortOrder": 8598
   },
   {
     "id": "rw-officer-stone-targets-38-000-speedup-research-5m",
@@ -53777,8 +53771,7 @@
     "itemId": "speedup-research-5m",
     "tile": "green",
     "quantity": 35,
-    "sortOrder": 8599,
-    "source": "wostools"
+    "sortOrder": 8599
   },
   {
     "id": "rw-officer-stone-targets-38-000-speedup-training-5m",
@@ -53787,8 +53780,7 @@
     "itemId": "speedup-training-5m",
     "tile": "green",
     "quantity": 35,
-    "sortOrder": 8600,
-    "source": "wostools"
+    "sortOrder": 8600
   },
   {
     "id": "rw-officer-stone-targets-76-000-gems",
@@ -53797,8 +53789,7 @@
     "itemId": "gems",
     "tile": "orange",
     "quantity": 3500,
-    "sortOrder": 8601,
-    "source": "wostools"
+    "sortOrder": 8601
   },
   {
     "id": "rw-officer-stone-targets-76-000-custom-secured-resource-chest-1",
@@ -53807,8 +53798,7 @@
     "itemId": "custom-secured-resource-chest-1",
     "tile": "green",
     "quantity": 440,
-    "sortOrder": 8602,
-    "source": "wostools"
+    "sortOrder": 8602
   },
   {
     "id": "rw-officer-stone-targets-76-000-meat-10k",
@@ -53817,8 +53807,7 @@
     "itemId": "meat-10k",
     "tile": "blue",
     "quantity": 220,
-    "sortOrder": 8603,
-    "source": "wostools"
+    "sortOrder": 8603
   },
   {
     "id": "rw-officer-stone-targets-76-000-wood-10k",
@@ -53827,8 +53816,7 @@
     "itemId": "wood-10k",
     "tile": "blue",
     "quantity": 55,
-    "sortOrder": 8604,
-    "source": "wostools"
+    "sortOrder": 8604
   },
   {
     "id": "rw-officer-stone-targets-150-000-essence-stones",
@@ -53837,8 +53825,7 @@
     "itemId": "essence-stones",
     "tile": "orange",
     "quantity": 6,
-    "sortOrder": 8605,
-    "source": "wostools"
+    "sortOrder": 8605
   },
   {
     "id": "rw-officer-stone-targets-150-000-shot-token",
@@ -53847,8 +53834,7 @@
     "itemId": "shot-token",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 8606,
-    "source": "wostools"
+    "sortOrder": 8606
   },
   {
     "id": "rw-officer-stone-targets-150-000-mythic-exploration-manual",
@@ -53857,8 +53843,7 @@
     "itemId": "mythic-exploration-manual",
     "tile": "orange",
     "quantity": 5,
-    "sortOrder": 8607,
-    "source": "wostools"
+    "sortOrder": 8607
   },
   {
     "id": "rw-officer-stone-targets-150-000-mythic-expedition-skill-manual",
@@ -53867,8 +53852,7 @@
     "itemId": "mythic-expedition-skill-manual",
     "tile": "orange",
     "quantity": 5,
-    "sortOrder": 8608,
-    "source": "wostools"
+    "sortOrder": 8608
   },
   {
     "id": "rw-bia-targets-1-000-meat-1k",

@@ -178,3 +178,23 @@ Main screen: Stormrage, Flameguard and Iceguard; buttons Tutorial, Rewards, Shop
 10:00:10", "Select time slots and vote", so voting ends Wed 25 Nov 00:00 UTC. Fits the calendar's run (s-canyon,
 Mon 23 – Sat 28 Nov). Rules, rewards and shop not opened in this screenshot.
 
+## 25 Nov 2026 19:56–20:01 UTC, a tour of the Events tabs (her screenshots; first a state 1252 account, then 1458)
+State 1252 account (19:56–19:58; Castle Battle shows #1252 [CAT]Omi, term 21 Nov – 5 Dec):
+- Canyon Clash registration ends in 1d 04:03 (27 Nov 00:00 UTC); combatants 13/40, at least 15; Legions 1 and 2.
+- Alliance Mobilization Legendary, level 27 MAX, 3d 04:03 left (ends 29 Nov 00:00 UTC); attempts 8/12; expert bonus
+  +20% Personal Points.
+- Foundry Battle Tier S, Legion 1 expected battle time 2026/11/29 14:00 UTC; registration ends in 1d 04:02.
+- Vision of Dawn 1d 04:02 left (ends 27 Nov 00:00 UTC); missions as on the site.
+- Alliance Championship Ultimate, preparing for round 2; Fortress Battles Season 8 Phase 1/8, sign-up 1d 04:02 left;
+  Hero's Mission (Gregory, Reapers) 2d 04:02 left (ends 28 Nov 00:00 UTC); Bear Hunt trap 1 pre-registered for
+  26 Nov 02:00 UTC; Hall of Heroism S6 Zone 19.
+- Calendar (UTC 19:58): Snowbusters 2026-11-24 00:00 – 11-26 24:00 (rewards Snowbuster Arena Lv.1, Fire Crystal,
+  Essence Stone, Lucky Hero Gear Chest); Mia's Fortune Hut 11-27 00:00 – 11-28 24:00 (Fire Crystal, Essence Stone,
+  1h speedup, 1K gems bag); Hall of Heroes 11-29 00:00 – 12-01 24:00 (Marks of Valor; hero shards, S11 chest).
+  These dates are 1252's; 1458's own dates for these are not in this burst.
+State 1458 account (19:59–20:01; Castle Battle shows #1458 [RUU]Choco, same term):
+- Alliance Mobilization Senior, level 22 (1,097/7,000), alliance points 64,097 rank 6, attempts 8/10.
+- Canyon Clash registration ends in 1d 04:00 (27 Nov 00:00 UTC); combatants 4/40.
+- Officer Project (Essence Stone) target points: officer-project.md.
+- Alliance Championship Ultimate, preparing for round 2, opponent [RUM]RUMI.
+

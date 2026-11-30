@@ -1,5 +1,10 @@
 # Officer Project
 
+## 25 Nov 2026, Essence Stone version (her screenshot, 20:00 UTC, 1458 account; screenshots branch
+officer-project/2026-11-25-targets.png)
+1d 03:59:57 left, so it ends 27 Nov 00:00 UTC (Wed 25 – Thu 26 Nov, as on the site). Target Points 5,900 / 38,000 /
+76,000 / 150,000 with the same rewards WoSTools lists (the site's rows are now marked as seen in game).
+
 ## 29 Nov 2026 (her screenshots, about 12:20 UTC; screenshots branch officer-project/2026-11-29-*)
 
 "Good tools are the key to good work". 1d 11:39:49 left, so it ends at 00:00 UTC on 1 Dec

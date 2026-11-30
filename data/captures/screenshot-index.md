@@ -33,12 +33,12 @@ Each burst: UTC time, count, first Drive file id, and what it shows once read. '
 - B028 11-24 13:48–13:49 UTC, 2 shots, first 1DMcW3gyoSeB2bxmI7ZAQ2OGUkUIvbVYq: Snowbusters Daily Missions, all claimable (24 Nov 13:48 UTC, refresh in 10:11); matches the site
 - B029 11-24 13:59–13:59 UTC, 1 shots, first 102LaXq0K8NDBPF_JSOabBLeKfAFLdGf3: Canyon Clash main screen, voting ends 25 Nov 00:00 UTC (game-calendar.md); fits the calendar
 - B030 11-24 18:04–18:04 UTC, 1 shots, first 1xYa4t4hMbIriep0z4ESk_XsDJPDdtvsG: Rally on a Lv. 1 Raging Bear, state 1252 account ([dub]); nothing to file
-- B031 11-24 22:13–22:13 UTC, 3 shots, first 1DTO3Fckx-ImC2I4d_iBnnlNWSjHiLoRc: not read
-- B032 11-25 11:52–11:52 UTC, 2 shots, first 1Bz4K7woE4WfVTkBcI73a1_j37_c1VeEF: not read
-- B033 11-25 19:33–19:33 UTC, 1 shots, first 1thdo2oCXo6u4tBCt0CnxNo5joaZTtPs_: not read
-- B034 11-25 19:34–19:34 UTC, 1 shots, first 1rLyCRclp-oOCCRR4NWMSyqI6CKkZ7pHh: not read
-- B035 11-25 19:38–19:38 UTC, 1 shots, first 1IeB5LPIdwGuhg5NRXQvwnZQ9IkG7R-Bv: not read
-- B036 11-25 19:56–20:01 UTC, 31 shots, first 1oHi2ltBsEgwtgEzqsWgD_eH8R1qBW_AO: not read
+- B031 11-24 22:13–22:13 UTC, 3 shots, first 1DTO3Fckx-ImC2I4d_iBnnlNWSjHiLoRc: Top-up Center weekly packs (Fire Crystal Shard, Fire Crystal, Molly's Blessing, Charm Design); timers already in game-calendar.md, Pack timers
+- B032 11-25 11:52–11:52 UTC, 2 shots, first 1Bz4K7woE4WfVTkBcI73a1_j37_c1VeEF: Sunfire Castle Occupation Ranking, defend phase 10d left; matches sunfire-hall-of-fame.md
+- B033 11-25 19:33–19:33 UTC, 1 shots, first 1thdo2oCXo6u4tBCt0CnxNo5joaZTtPs_: Chief Profile of [DUB]Stew, state 1252; nothing to file
+- B034 11-25 19:34–19:34 UTC, 1 shots, first 1rLyCRclp-oOCCRR4NWMSyqI6CKkZ7pHh: Chief Profile, 1252; nothing to file
+- B035 11-25 19:38–19:38 UTC, 1 shots, first 1IeB5LPIdwGuhg5NRXQvwnZQ9IkG7R-Bv: Chief Profile, 1252; nothing to file
+- B036 11-25 19:56–20:01 UTC, 31 shots, first 1oHi2ltBsEgwtgEzqsWgD_eH8R1qBW_AO: Events tabs tour, 1252 then 1458 (game-calendar.md, 25 Nov tour); 1252 calendar dates for Snowbusters, Mia's Fortune Hut, Hall of Heroes; 1458 Officer Project targets match WoSTools (now marked seen in game)
 - B037 11-25 20:06–20:07 UTC, 13 shots, first 1sIzP44jeTZGKpGZwjagIfoM_4E4a9dvr: not read
 - B038 11-25 20:17–20:17 UTC, 3 shots, first 1alWyZ7PDBphqG2uAp4c0sS2l_-5Q7wyd: not read
 - B039 11-25 20:29–20:29 UTC, 4 shots, first 15kaHThzsKoeRRd5jWVV2KSSDoz28Y6Wi: not read
