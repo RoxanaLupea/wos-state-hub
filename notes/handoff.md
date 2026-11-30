@@ -41,6 +41,32 @@ Still to build, in this order:
   Later 30 Nov: every item at 75% of its tile; rates always in the "i"; Lucky Wheel drawn as the game's wheel on her
   picture (boards/, kept at 1000 px by make-webp.py), its hero the state's own generation's (Karol from Gen 12).
   Icefire Warhymn League is 7 days in the database (her yes, 30 Nov).
+- Handover 1 Dec 00:05 (her words: "I want to do a handover").
+  Icefire Warhymn League is built but NOT approved, so it is on branch wip-icefire (pushed; main does not have it).
+  - Built there from her screenshots (data/captures/icefire-warhymn-league.md, every fact with its screenshot):
+    - Requirements and rules, laid out like Tundra Arms League's.
+    - Rewards: Ranking (Season Ranking Rewards and State Rewards), and Victory Rewards, each tab with its own note.
+    - League Missions and the League Shop (16 items, Warhymn Testaments).
+  - Names from Torxim and the WOS Wiki are marked "From guides" in the capture file; she has not confirmed them.
+  - Pictures Claude cut, on notes/crops.md for her to check: Icefire Way, Frostflame Knight, Frostflame Gloria.
+  - Waiting on her, ask again:
+    - The timeline. Its old content has no recorded source and does not match her 30 Nov schedule screenshot. The
+      proposed change is rendered and was shown to her: the Qualifier from Wed 00:00 with no 12:00 row; Elimination
+      Round 1/2/3; Pinnacle Fri-Sat with Round 1 - Top 8, Round 2 - Top 4, Round 3 - Final; the separate Final phase
+      and the two plain "Predictions for elimination match" rows removed. She has not said yes.
+    - Then predictions as TAL's side line: a new part event and a database schedule row, so it needs her yes. Her
+      screenshots do not show when predictions open. The WOS Wiki says from Elimination Round 2 through the Pinnacle,
+      closing when each match starts.
+    - Then whether to merge wip-icefire into main and push.
+  - Lessons from her (1 Dec):
+    - Compare every tab, the timeline included.
+    - Never name a source without pointing to the file or screenshot ("I don't know" otherwise).
+    - Never claim to have held back when a change was blocked.
+    - Nothing is approved without screenshots.
+  - Not on the screenshots branch yet: Kasia and Gourmet Rally (27 and 29 Nov) and Icefire (29 Nov B098, 30 Nov
+    B121-B122).
+  - Screenshot sweep: read to B098 plus B121-B122. Still to read: B060-B097 except B097, B099-B120, B123-B126 (partly
+    read), and the 5 King of the Meadows screenshots from 30 Nov 07:48 UTC.
 - Now (30 Nov): going through all her Drive screenshots burst by burst (data/captures/screenshot-index.md), then guides
   for what they don't show, then data/captures/game-vs-guides.md. Done so far: B009 Snowbusters, B010 Alliance
   Mobilization (Legendary monuments, Baldur's Acclaim, Ranking tab), B013 Mix & Match, B097 Gourmet Rally, B098 King of

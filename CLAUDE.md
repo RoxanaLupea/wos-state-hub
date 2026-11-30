@@ -109,6 +109,10 @@ notes/rules-and-open-items.md (game rules).
 - Anything waiting on her (a verdict, screenshots, a yes) is asked in the chat when it comes up and shown again, never
   only written in the notes or a ticket (Roxanne, 28 Nov: "I am not aware about what I am not doing, because you're just burying it
   in notes, and then I'm gonna get frustrated because I'm explaining the same thing 4 times").
+- Compare every part she asks to compare, the timeline included, and never leave one out silently (1 Dec). Never name
+  where something came from without pointing to the file or screenshot; say "I don't know" otherwise (1 Dec: "that's a
+  lie"). When a change is blocked, say it was blocked. Nothing is approved without screenshots (1 Dec: "Do I approve
+  anything without ss?"): render a proposed change in a copy (/tmp) and show it before touching the repo.
 - What she asked for is decided. Never list it as open or waiting for her ok, and never ask
   her a question her own words already answer (26 Nov).
 - Never change saved data from your own reading of a screenshot or a theory: say what you
