@@ -1,4 +1,4 @@
--- The Invites and Records pages (Roxanne, 26 Nov; notes/design-decisions.md, Transfers).
+-- The Invites and Records pages (Roxanne, 26 Nov; notes/pages/transfers.md, Transfers).
 -- Replaces transfer_candidates and candidate_flags, which never held a row. Safe to run
 -- again. Run after fresh-reads.sql, look-up-account.sql and exalted-skill-levels.sql.
 --

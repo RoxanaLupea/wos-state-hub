@@ -1,0 +1,92 @@
+# Fortress section
+
+Follows the standards; this file holds what is particular to Fortress.
+
+## Game rules (confirmed in game unless marked)
+
+- Season 16 was running on 19 Nov 2026, phase 4 of 8.
+- 12 fortresses and 4 strongholds, 8 phases.
+- An alliance may take one new fortress and one new stronghold per phase. Keeping a
+  fort it already holds costs nothing; only a takeover counts as new. Phase 1 is all
+  new, which is why it needs 12 alliances.
+- Strongholds never give a buff. Buffs per phase are 3, 3, 3, 2, 0, 3, 3, 3, so phase 5
+  needs no lead planning at all.
+- Buff items are Troops Health UP II, Troops Damage UP II and Deployment Capacity
+  Boost II. A player can hold 2 of each.
+- Your own alliance's buffs are granted automatically. To get one from a fort another
+  alliance holds you join that alliance inside a window and come back.
+- A castle lead takes 2 of a fort's buff, a turret lead 1, from every buff fort.
+- Reward types: Participation (Warrior's Chest, to the 15 in the winning rally, and
+  only people in the alliance at registration can join those rallies), Alliance (Ally's
+  Chest, to every member), Allocatable (Ruler's Chest x40, handed out by the alliance),
+  Control (Controller's Chest, to members of the holding alliance), and the fort's own
+  reward, which is also allocated.
+- Rewards expire 24 hours after the fort enters its protected stage.
+- The chain is: battle time, a 1 or 5 minute rally, a march of 2 to 20 minutes, then
+  hold for 30 minutes to enter protected. Only then does the 24 hours start.
+- NOT CONFIRMED: whether the Ally's and Controller's Chests go out at the protected
+  stage.
+
+## Colours
+
+- From the event's page in the game: violet for the section's colour (the second
+  word of the title, the open page, the current phase). The site's own background
+  stays as it is; orange in it was tried and dropped (23 Nov).
+
+## Tabs
+
+- Phase · Season · Rewards (23 Nov). Phase is one phase's cards, Season every phase at
+  once (forts down, phases across), Rewards the season's reward tables. Planning is
+  not a page of its own: planning a season means state managers setting which
+  alliance takes which fort or stronghold, which they do in place: the pencil by the
+  title on Season turns each cell's alliance into a pick, with a
+  smaller pick under it for who the reward counts for (holder, state, or an
+  alliance). Each pick is saved as soon as it is made; no forms (23 Nov, as the
+  owner asked on 11 Nov). All three tabs stay on the same season and phase.
+
+## Phase
+
+- The Phase tab opens on the phase being played, to look at only: no arrows, no
+  picking, no "for the state". Swiping moves to the phase before or after (into the
+  season before or after too), the arrow keys do the same on a computer, and tapping
+  a phase heading in the Season table opens that phase (23 Nov). Under the tabs one white line reads "SEASON N • PHASE N"; the
+  title stays "Fortress BATTLES" alone. White, because the section already has
+  enough purple (23 Nov).
+- No panels. Each building, four to a line, close together in the middle rather than
+  spread over the width, with a thin purple line above the forts and another above
+  the strongholds: "Fort 1" or
+  "SH 1" above, the reward in the game's own tile with its amount, and the alliance's
+  label under it. An academy shows as its main alliance (23 Nov).
+- A tile drawn bigger than the game's 44px one scales its frame and its numbers in
+  the same proportion (23 Nov).
+- Hero shard rewards follow the state's generation on the phase's battle day, from the
+  transfer groups (23 Nov, as the old app did).
+- A building that changed hands since the phase before shows both alliances, the one
+  before dimmed, then an arrow, then the one now. Two neighbours that both changed
+  must still fit side by side on a phone (23 Nov).
+- Phase 1 is not compared with the season before: it shows no changes of hands
+  (23 Nov).
+- Every alliance pill has the same size, alone or in a pair. The buildings stretch
+  as wide as the purple lines, with a little room between a line's pills and the
+  next line of names (23 Nov).
+- On a computer the reward's name sits under its tile. Every name has room for two
+  lines, so all the pills sit at the same height (23 Nov).
+
+## Season
+
+- Drawn like the Phase page, with no panels and no change-of-hands pairs: buildings
+  down the side ("Fort 1", "SH 1"), phases across, each cell the reward tile and the
+  alliance pill under it, the purple lines above the forts and above the strongholds.
+  Reward names on a computer only, with room for two lines. A reward counted for
+  someone other than the holder says so under the pill (23 Nov).
+- On a phone the whole season fits the screen: smaller tiles, quieter pills, and the
+  columns headed by the phase only, the dates being under the season's title (23 Nov).
+
+## Rewards
+
+- The season tables have alliances down the side and one column per reward. On a
+  phone the columns are headed by the reward only, without its name, so every reward
+  fits across the screen and nothing scrolls sideways. Each reward is drawn in its
+  game tile (orange, purple, blue) with the amount one fort pays. Every reward column
+  has the same width, with the tiles on one line and the names under them. There is
+  no total column (23 Nov).

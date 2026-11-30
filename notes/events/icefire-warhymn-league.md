@@ -1,0 +1,28 @@
+# Icefire Warhymn League
+
+Follows notes/standards/. This file holds only what is particular to this event.
+Built like: Tundra Arms League (its timeline with rounds and ticket lines; its Requirements and rules layout).
+
+## Her decisions
+
+- (Nov 2026, from Claude's memory) Tyrant and Tundra Arms League are state events; Icefire Warhymn League is a
+  personal event: players who qualify enter their own rank, no opponent state. No separate "Leagues & Tyrant"
+  category. Warhymn must show in the calendar with its phases and prediction windows.
+- (30 Nov) Icefire Warhymn League is 7 days, as her calendar shows (in the database, her yes).
+
+## Game facts
+
+All of them, each with its screenshot: data/captures/icefire-warhymn-league.md (on branch wip-icefire until it is
+merged). Her schedule screenshots are from the 1252 account. Names marked "From guides" there are not confirmed.
+
+Not known: when predictions open. Her screenshots do not show it. The WOS Wiki (a guide, not confirmed) says from
+Elimination Round 2 through the Pinnacle, each closing when its match starts.
+
+## Built so far (branch wip-icefire, not approved)
+
+Requirements and rules laid out like TAL's; Rewards (Ranking: Season Ranking Rewards and State Rewards; Victory
+Rewards); League Missions; League Shop (16 items, Warhymn Testaments). Crops for her to check (notes/crops.md):
+Icefire Way, Frostflame Knight, Frostflame Gloria.
+
+The timeline on the branch has no ticket lines: its predictions are two plain rows. It is to be redone on TAL's
+model (standards/timeline.md, rule 5).

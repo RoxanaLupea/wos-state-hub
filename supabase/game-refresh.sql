@@ -6,7 +6,7 @@
 -- in this file (the repo is public). Add it once from the SQL editor:
 --   select vault.create_secret('<key>', 'whiteout_stats_api_key', 'Whiteout Stats API key');
 --
--- What runs, from decisions in notes/design-decisions.md ("Player data from the game"):
+-- What runs, from decisions in notes/standards/players.md ("Player data from the game"):
 --   every minute   players: first those someone asked to refresh, then any not read in
 --                  12 hours (so every known account twice a day)
 --   every hour     the state, and the rosters of the main alliances still in the state

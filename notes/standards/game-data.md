@@ -1,0 +1,71 @@
+# Game data: where dates and facts come from
+
+Applies to every event and page. A page or event never draws this element another way; an event's own file says only where it differs.
+
+## Decisions
+
+- Special events (25 Nov): "they would be on a special events category, all of them confirmed once they happen and estimated for next events", "add the events with their past dates and the new category". Packs (25 Nov): "I also need a new category for packs, since people might want to plan their budget".
+
+## Dates and packs from the game
+
+- Deals that are always on are left out (Roxanne, 30 Nov, about Endless Wayfarer, Journey Treasures, Hero Rally, Intel
+  Monthly Card and Sign-in & Earn: "ignore these cause they're on all the time"). Weekly Benefits Card: "irrelevant".
+- Her in-game screenshots decide the dates; other sources only fill in what they don't show (Roxanne, 30 Nov, on Artisan's
+  Trove: "these are ss from in game, so they're correct so try to figure out how long it lasts to determine when it starts").
+- The game is always right (Roxanne, 30 Nov: "Game is always right"); the Hub must match what the game showed ("The hub
+  should have already be in sync with the game"). Torxim "doesn't seem to have good dates for many things"; the minigames
+  were added when they were on in 1458, and 1252 has a different schedule.
+- Her Top-up Center screenshots show every relevant tab; the tabs to the right are always there (Roxanne, 30 Nov: "i take
+  ss of all the relevant tabs, everything that's to the right is there all the time"). So a pack missing from a set of her
+  screenshots was not on then. The Regular Pack tab (weekly limits) is always on and is not added ("No").
+- A pack whose start is not seen gets the shortest length the screenshots prove, corrected later (Roxanne, 30 Nov: Combat
+  Medic Pack "It's at least 2 days, maybe 3, so add it as 3 and we'll see in the next weeks"; Custom Artistry Chest "So it
+  is 2 days for sure, add it as that and we correct it later if it proves to be on for 3 or more").
+
+## Events of young states
+
+- "Hall of Chiefs is probably replaced by King of Icefield, so yeah, we don't need it. If they're described as events in
+  young states, then we don't need them. So yeah, if 1458 are past days, keep the data in the database in case we need
+  them, but that's it, we don't show them."
+- "If it's not specifically mentioned that it's for a young state or only happening in special occasions, then we will
+  probably have it."
+- "Don't look up ranking for the events that we are not gonna show anyway ... Of course we need ranking for everything
+  else."
+- "The special events, those are what we need. Everything. One of these special events includes many more others ...
+  each has something. So those details, if we see them anywhere, we want all of them."
+
+## Where the special event and pack dates came from (26 Nov)
+
+Where to look for next year's dates. Each date in the database names its source in its note
+(supabase/special-events-and-packs.sql).
+- Lunar New Year: Out of Games (2025), Altema (2026).
+- Valentine's: Out of Games (2025), the Whiteout Survival Wiki (2026).
+- Lantern of Blessings: Altema (2026).
+- Anniversary: BlueStacks (2025), Altema (2026).
+- Easter: BitTopup (2026).
+- Moonlight Festival: Mone and Heaven Guardian (2026).
+- Halloween: BlueStacks (2025), Out of Games (2026).
+- Harvest Festival: seen in game (2026).
+- Christmas: BlueStacks (2025).
+- Hero Ascension Training and the four packs: seen in game (Nov 2026).
+- The 2027 dates are estimates: from the real holiday (Lunar New Year, Ramadan, Easter,
+  Mid-Autumn Festival, Thanksgiving) or from the year before. They are replaced by the real
+  dates once the events happen.
+
+## Facts still needed from the game
+
+- Strength in Unity: a new item, added around the start of Nov 2026, given by
+  whichever weekly event is running (seen in King of Icefield, Alliance Showdown and
+  SvS preparation; Alliance Mobilization possibly next).
+- Daily Brief events built from WoSTools on 30 Nov 2026 (her words: "We need this"). Targets are for Furnace 22-25 and a
+  state 868 days old. The themed items' tile colour (orange) is a guess.
+- Kept in the data but never scheduled or shown, because the guides say they only run in young states (Roxanne, 30 Nov:
+  "If they're described as events in young states, then we don't need them ... keep the data ... but we don't show
+  them"; no ranking looked up for them): Hall of Chiefs (replaced by King of Icefield after generation 2), Plan your
+  City, Power Up, City Development, Grow your heroes (first-generation servers), Stand of Arms (once, two weeks after
+  the first Castle Battle), War Preparation (leaves the rotation around generation 3), Working Overtime (a rookie event,
+  heaven-guardian.com's event list), Develop new tech (first generation, whiteoutdata.com).
+- Shown: the 18 themed King events (special occasions, parts of special events) and Champions' Eve, which is part of
+  Frostdragon Tyrant. None has dates yet. Grow your heroes has 2 versions in the
+  game data; the site has the one without the Shot Token.
+- 1458 opened on 14 Jul 2024 and is 868 days old on 30 Nov 2026 (Whiteout Stats, game_states).

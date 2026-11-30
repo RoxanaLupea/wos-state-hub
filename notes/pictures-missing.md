@@ -72,3 +72,27 @@ name was not shown.
 | Hero Exclusive Gear Widget (any older hero's widget) | Tundra Trading Station | items/hero-exclusive-gear-widget.png |
 | Pet item, a can marked 10 (name not seen) | Tundra Trading Station | items/pet-can-unnamed.png |
 | Grey chest with a snowflake (name not seen) | Artisan's Trove, Charms, Classic | items/<name>.png |
+
+## Also missing (from the old game-rules notes)
+
+- Commendation chests (gold, blue, brown): SvS calls them General's, Officer's and Soldier's; Tyrant calls them Marshal's, General's and Warrior's. Same pictures. Files: items/commendation-gold.png, items/commendation-blue.png, items/commendation-brown.png.
+- president.png and supreme-president.png (SvS results, public/images/events/): the ones in the repo are cut from her 25 Nov screenshot until she finds the real files.
+
+## Pictures Roxanne will add: Fishing Tournament
+- Bait (How to fish, Ice Fishing row): empty square now.
+- Treasure Chart (How to fish, Frosty Prospector row): a cut from the Fishing Pro Set
+  screenshot now, background included.
+- Horn of Poseidon, Reel Stabilizer, Ocean Scanner, Lantern (How to fish, Special items):
+  empty squares now.
+- Sunken Treasure Hunt logo, from the game's tab bar (calendar: the end of the golden line
+  under Fishing's bar): a drawn chest now.
+- The second tab-bar logo she named on 27 Nov ("these 2 logos from the top bars").
+- Rewards tab (mockup): every Ice Fishing Club reward (21 levels, 4 each) and the Ranking
+  Rewards' 30-day decoration, avatar frame and whale are cut from her 27 Nov screenshots
+  (public/images/items/fishing-mockup/), frame and count included. Gems and 1h/5-min
+  speedups use the site's own pictures. Each cut needs her picture and the item's name.
+
+## Pictures Roxanne will add: Elsewhere
+- Submissions: GIFs for approved, rejected, and each column when empty.
+- A player picture that fails to load: her own pictures (sketched animals peeking from an
+  edge) to replace the current one.

@@ -1,5 +1,5 @@
 // Transfers · Invites and Records (Roxanne, 26 Nov), as drawn in the accepted mockup
-// tools/mockups/invites/invites_status.py and decided in notes/design-decisions.md.
+// tools/mockups/invites/invites_status.py and decided in notes/pages/transfers.md.
 //
 // Invites is a planning page: the current transfer (the next in the queue, until the
 // Monday after it ends) and the ones after it, never past ones. Three lists, Special

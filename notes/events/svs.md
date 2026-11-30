@@ -1,0 +1,162 @@
+# State of Power (SvS)
+
+Follows notes/standards/. This file holds only what is particular to this event.
+
+## Game rules (confirmed in game unless marked)
+
+- SvS Battle is won through Castle Battle.
+- Invaders, alliances from another state marked "(Invader)", only take part in the SvS
+  Castle Battle. Sunfire is fought inside the state.
+- In Sunfire the president is agreed in advance; the state plays it for the points.
+- A state starts with a Sunfire battle every 2 weeks. After 2 to 3 months SvS starts,
+  and from then every other castle record is an SvS Castle Battle. A drawn SvS shows
+  a numbered President, so the first SvS can come before the first Supreme President.
+  In 1458 the first SvS was 12 Oct 2024 (DVL's Glory Path), four weeks before the
+  first Supreme President.
+- Each alliance's Glory Path (Alliance Info) lists every Cross-State Castle Battle in
+  which it took final control of the castle, with the enemy state and the date.
+  Holding our own castle counts, so a drawn SvS missing from every alliance's Glory
+  Path means we won Preparation and lost the Castle Battle at the opponent's castle.
+- An SvS record in the Hall of Fame tells the result. A Supreme President from our
+  state: we won both Preparation and Battle. A Supreme President marked Invader: we
+  lost both. A numbered President: we lost one of them. If we lost Preparation, we
+  won the fight for our own castle; if we won Preparation, we lost the battle for the
+  opponent's castle.
+- The castle keeps an Occupation Ranking (rank, alliance, leader, total occupation)
+  and a Hall of Fame (President No. N or Supreme President, name, alliance, state
+  for an invader, date in office). After a state merger, Previous Presidents keeps
+  each old state's list.
+
+## Decisions
+
+- SvS records the opponent state once, for all its phases. Preparation records a win
+  or loss. Castle Battle records a win or loss, the president and the president's
+  alliance. SvS Battle has no result of its own, because it is won through Castle
+  Battle.
+- Castle Battle (SvS) records the win or loss, the Supreme President (name, alliance,
+  date in office) and, for each alliance in the Occupation Ranking, the alliance,
+  whether it is marked "(Invader)" and how long it held the castle. The rank follows
+  from the times. The invaders' state is the SvS opponent, recorded once per SvS.
+- SvS results panel (25 Nov, from the game screens; accepted as the last mockup showed it,
+  states and VS at the top): the results are
+  for the entire SvS event; opened from Preparation or from SvS Battle, only that part
+  shows. WIN and LOSS are written in caps.
+- The split bar's meeting point is a line, not a fuzzy dot; on the total it is a line
+  that pulses a little light (25 Nov).
+- The president is always known from our castle records, never "not recorded": if the
+  opponents win both, the invader is the president; if we win both, we get the Supreme
+  President; if we win Preparation and lose the battle, we are the president. "Supreme
+  President" never shows on a win and a loss: the title is the game's, Supreme
+  President or President No. N (25 Nov).
+- Check history has an arrow that shows it jumps to another page (25 Nov).
+- Alliances in the SvS results take the state colour, not their own: ours blue, the
+  opponent always red. DVL shows blue because it acted as the state alliance. "Do this
+  for now" (25 Nov).
+- The president shows with the alliance they are part of, not the one that won the
+  castle. If it is our state (DVL, TOP or whoever), it shows with the alliance's logo and
+  all of that; if it is them, just a normal red pill (25 Nov).
+- State of Power's stages are Matchmaking, Preparation, Battle and Field Triage: the
+  results say Preparation and Battle, not Castle Battle, and the timeline writes the
+  stages in uppercase (25 Nov).
+- The two states in the results drop the word "State": just the number, a little bigger.
+  The castle logo sits next to the state where the battle was fought, on the inside
+  (25 Nov).
+- The state numbers are bigger than the small label (tried much bigger; she asked for them
+  and the castle logo smaller again), and the castle logo is the same height as them, with
+  no black shadow. Everything from our side is blue, everything from their side red
+  (25 Nov).
+- The SvS result and the president show only on the whole State of Power, never on the
+  Battle. Its line is "STATE OF POWER" with WIN, LOSS or DRAW (not "SvS result": we are
+  already in the results). Under it the president: the game's icon for a President or a
+  Supreme President (Roxanne is finding the two icons), then the alliance and the
+  president's name written as in game ([DVL]name), blue for ours, red for theirs. No
+  title text, no "(Invader)", no alliance logo (25 Nov).
+- Points or an Occupation Ranking that are not recorded are simply not shown; no line
+  saying they are not recorded (25 Nov).
+- Part titles and their results (PREPARATION, BATTLE, WIN, LOSS) are the same height and
+  aligned (25 Nov).
+- SvS results are entered from Roxanne's screenshots of the game; editing from the page is
+  for when someone wants to change them. No form: editing is in place, in the same layout
+  as the results, tapping the numbers or selecting them to change them (25 Nov).
+- Admins change SvS results ("when I say me I mean admin, I will say owner when I want
+  something locked that tight"), so nobody else can ruin these entries; admins will be
+  selected carefully (25 Nov).
+- Editing the SvS results: the # stays outside the opponent's field (it is always added in
+  front of the number); the Battle starts with one field and a + button (25 Nov).
+- While editing, every number is the same colour: we only know the winner of a day after,
+  same for the Battle. We add the numbers and they get sorted when we save (25 Nov).
+- She can't check the full SvS on a phone: tapping its parts shouldn't open the phase but
+  the entire event, in the panel on the right (25 Nov). Castle Battle opened with the SvS
+  timeline under a Castle Battle header: "it's not correct, if it opens only castle battle
+  then it will show only the results from castle battle during svs, otherwise it's svs".
+  Built: every stage opens State of Power, its whole dates, timeline and results.
+- "In matchmaking we will record the opponent, so the line with vs, that will give us the
+  state we need to see the data, as soon as that is set we will request the other's state
+  data" (25 Nov). Prepared in supabase/svs-opponent-state.sql: the opponent's state is
+  read within the minute, then daily until Field Triage ends.
+- "During preparation, I will insert the full numbers for each day, even if they're
+  displayed in short form, we'll keep the full numbers in the database, and the total is
+  calculated from that, so for the first day the total will be the first day score, the
+  win or loss will also be added based on the total after we put in the result of the
+  last day of prep, so where we have the daily detail the phase totals and win/loss is not
+  an input but a result, same for battle, we put in the times for all alliances and if
+  the alliance with the biggest hold is from our state then it's a win, if not, it's a
+  loss" (25 Nov). Built: worked out live while editing and again on saving; a full number
+  typed in shows in a slightly smaller font in its box, and its short form once left.
+- "Make the font small enough or normal weight to fit the billions we're gonna insert,
+  the box can be slightly wider as long as it has a small padding from the widest stage,
+  it doesn't change the way we display it, but it will be less confusing when we insert
+  it" (25 Nov). Built: while editing, the days show the full numbers in boxes up to a
+  small gap from the widest day name, in a normal-weight font that fits ten digits.
+- The SvS results: "the #1458 vs # should be moved lower and MATCHMAKING added above, to
+  be consistent, there's plenty unused space there that makes that part a little
+  awkward" (25 Nov).
+- The 7 Nov and 10 Oct SvS days came rounded from WoS Oracle: "add the missing amount to
+  the days without changing the rounded numbers, so split that between the 5 days to make
+  sure we have the correct total and the short numbers are unchanged, this will only
+  happen for those results, we're gonna record them properly moving forward and won't
+  take them from wosoracle.com" (25 Nov). Done in the database; their source says so.
+- Preparation's totals are shown in full (11,028,870,560): "if the font is a little
+  smaller and the text closer to the totals bar it would probably look better" (25 Nov).
+  "Then the other numbers for the daily totals and the time from battle have to match
+  that font size, it's ok if they're smaller, but not bigger" (25 Nov): the totals' size
+  is --total-size; the days and the times never go above it.
+- "Keep the same style for SvS Records/Sunfire Records instead of check history" (25 Nov,
+  with a picture of the open-in-new icon): the edit button's style with an open icon.
+- The Battle's times are in a smaller font; the winner's stays bigger than the rest, but
+  only a little (25 Nov).
+- Each SvS also has one overall result: win (Preparation and Battle), loss (both lost)
+  or draw (one of each). 1458's results so far, read from the Hall of Fame and the
+  alliances' Glory Path, are in seed/svs-results.json: 28 SvS from 12 Oct 2024 to
+  7 Nov 2026, with the opponent state, Preparation and Castle Battle results and the
+  alliance that took the castle wherever they are known.
+- SvS bars (25 Nov): "state of power bar, wouldn't it look better with the colours we use in resouts?", "svs is an exception since it has 2 colours, can we also do the oblic split they do in game?", "now just make the blue and red slightly darker near the left right edges". SvS bars are our blue against their red from the Results, split on a slant in the middle, each side darkest at its own end.
+- SvS's BATTLE on a phone (Roxanne, 27 Nov): asked whether BATTLE may stay smaller or be cut
+  like other names that don't fit: "Yes, it was for battle being an exception". BATTLE stays
+  7.5px; every other smaller word on a phone bar is 9px.
+- SvS results are worked out, never chosen (Roxanne, 27 Nov night): "please tell me the win or loss
+  is determined, not chosen, because it's gonna be based on the total of preparation, whoever has
+  the bigger total. And then battle ... whomever the state that has the winning alliance, that's the
+  winner. So you don't add the times for every single alliance ... you only keep track of the
+  biggest time. If the alliance that held it the most is from our state, then we won. If not, we
+  lost."
+- SvS results only from their numbers (Roxanne, 27 Nov night): "I do not want it to be chosen by win
+  and loss ... I want the details. Without the details, we have no records. Not from this point on.
+  We have that for old records, but that's because that's all we had ... From now on, we do things
+  right." Built: no WIN / LOSS to tap in the editor; Preparation from the days (or the two totals),
+  Battle from the longest hold; the old records keep their results.
+
+## Packs and special events schedule
+
+- SvS shop (Roxanne, 29 Nov): "Merge winner and everyone shop, keep the special format for the winner items". One grid;
+  the items only the winner may buy come first, each in a gold card with a crown on top as in the game, with the game's
+  line "Only the State of Power winner can purchase the exclusive items" on hover. A shop row marked section
+  "exclusive" is drawn this way on any shop. Drawn after her screenshot of the winner's shop: bright orange cards, the
+  crown standing on the top edge, "Exclusive Item" under it.
+- SvS shop colours (Roxanne, 29 Nov): "The normal ones are blue. We have to much red tint, we'll keep that for
+  valeria's". The State of Power Shop's cards are blue (SHOP_COLORS); the extra item Valeria's Radiant Honor adds keeps
+  the event's own blue-to-red colours. The shop is paid in Sunfire Tokens.
+- Valeria's shop items (Roxanne, 29 Nov, asked whether to add the Lv. 6 and Lv. 10 items without a price until a
+  screenshot: "Yes. And I'll send a ss later"). All three show in the red-tinted card; an unknown price shows "?".
+- SvS Rules (Roxanne, 29 Nov: "Yes" to the Rules tab written from her Rules screenshots): Overview, Matchmaking,
+  Preparation, Battle, Winning, Presidents, Field Triage, Other rules; every SvS phase panel shows the whole event's rules.

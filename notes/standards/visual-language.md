@@ -1,5 +1,18 @@
 # Visual language
 
+Applies to every event and page. A page or event never draws this element another way; an event's own file says only where it differs.
+
+## Decisions
+
+- Alliance colours: approved and written 24 Nov for the four main alliances. Each has a
+  full colour (its tags, dots) and, as its accent, that colour's light version at the
+  sections' strength (players' pages): DVL purple #9A6CCF / #C2A4E8, TOP blue #5582E0 /
+  #93B4F5, SKY red #D15B60 / #ED9A9A, RUU orange #CA6719 / #E7A278. Each academy takes
+  its main alliance's lighter colour (dvl #C2A4E8, top #93B4F5, abc #ED9A9A); FUN left the
+  state and is grey #8A8F99 (written 24 Nov).
+
+## Visual language
+
 How things are drawn, settled over the design sessions. Where two decisions here
 would disagree, the later one won and the earlier is gone.
 
@@ -33,38 +46,6 @@ would disagree, the later one won and the earlier is gone.
   accent to tell it apart. DVL is gold with purple; the other gold one is gold with
   blue. The three red ones are not decided.
 - Never bring a colour in from outside the app's own tokens.
-
-## Bars
-
-- Bars on the same row never differ in height.
-- The event's name sits on one line and is never cut. Small text. Short names are
-  fine where the game uses them.
-- Where a second line names days, never "Day N". Full names at 9px on a computer;
-  on a phone the full name cut with an ellipsis.
-- A logo gets a shadow in its own shape, lit from the top left, kept close and scaled
-  to the logo's size. No ring around it and no tile behind it.
-- Logo padding follows one rule across the whole site, with its size chosen case by
-  case: a two-line bar logo, a one-line bar logo, bottom-line logos, part-line end
-  logos, the year view.
-- Icons have no background and no rounded corners, and stand about as tall as two
-  lines of text.
-
-## Timelines
-
-- No connector or branch lines anywhere.
-- A step is a smaller circle on its line, with its words on the same row.
-- Each date appears once per day.
-- A line fades the way the event's bar does, and ends with a cap carrying the time.
-  Never the word "ends".
-- A part running beside an event, like Trade Route inside Showdown, gets its own line
-  under the same rules: circles at its times, words in its lighter colour, smaller
-  font.
-- An event's whole view is one continuous timeline across all its days.
-- A pin marks the row that is on now, while the event runs. Only a row tapped in the
-  timeline is tinted, its dot bigger with a soft halo in the phase colour, its text bold;
-  opening an event from its bar picks no row (Roxanne, 27 Nov).
-- Each phase has its own colour. SvS preparation blue, SvS battle red, Field Triage
-  mostly teal with a hint of red.
 
 ## Pages
 

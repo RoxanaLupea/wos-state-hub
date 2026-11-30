@@ -1,4 +1,4 @@
-// The rules the Invites and Records pages go by (Roxanne, 26 Nov; notes/design-decisions.md,
+// The rules the Invites and Records pages go by (Roxanne, 26 Nov; notes/pages/transfers.md,
 // Transfers), kept apart from the database so they can be checked on their own.
 import { dayFromText, textFromDay, weekdayOf, yearAndMonthOf, startOfMonth } from '../calendar/days.ts';
 import type { TroopKind } from '../ui/player-profile.ts';

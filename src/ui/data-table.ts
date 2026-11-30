@@ -1,4 +1,4 @@
-// The working pages' parts, drawn as notes/page-style.md says: a part with its title in
+// The working pages' parts, drawn as notes/standards/page-style.md says: a part with its title in
 // small spaced capitals and its actions on the same line, a table of rows, and a form
 // that opens in place. They carry the information until each page is designed.
 import './data-table.css';
