@@ -269,3 +269,9 @@ Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is n
   (mailed)."
 - The beaver (Top-up Benefits 30,000; her screenshot 1 Dec 01:31 local): March Skin, Autumn Beaver Trails (Permanent),
   Stat Bonus (Activated upon Acquisition) Hunting March Speed +5.0%.
+- Gourmet Rally, free track (Ordinary Meal) items named (her screenshots 1 Dec 01:32-01:33 local, Lv. 5, 100/400):
+  Lv 1 and Lv 2: 10K Secured Resource Supply Chest ×2 and ×5 ("Grants 10K Secured Meat, Wood, Coal, or Iron resources
+  at random"); Lv 3: 5,000 Hero XP ×1 ("Gives 5K Hero XP"; Source: Gem Shop, Exploration Battle); Lv 4: 5m General
+  Speedup ×10; Lv 5: City Skin Golden Kingdom Ruins (3-Day) ×1, Troops' Attack +2.0% (this pop-up shows the tree-house
+  picture; the 3-day pop-up sent at 01:30 shows the throne picture under the same name). Lv 6: a gold key ×1.
+  Paid tracks as filed; still not named: the Lv 3 chef decoration (Fine Dining) and the Lv 15 14-day city skin.
