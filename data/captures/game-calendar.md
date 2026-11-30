@@ -198,3 +198,14 @@ State 1458 account (19:59–20:01; Castle Battle shows #1458 [RUU]Choco, same te
 - Officer Project (Essence Stone) target points: officer-project.md.
 - Alliance Championship Ultimate, preparing for round 2, opponent [RUM]RUMI.
 
+## 25 Nov 2026 20:06–20:07 UTC, the 1458 calendar (her screenshots; the account is 1458: no Snowbusters row, unlike
+## the 1252 calendar minutes before)
+Event pop-ups, UTC: Hall of Heroism 21 Nov 00:00 – 29 Nov 24:00; Fishing Tournament 24 – 26 Nov 24:00 (rewards a
+decoration, a 30-day frame, a 30-day avatar frame and a 30-day whale skin); Hero Ascension Training 23 Nov – 20 Dec
+24:00 (gems, hero shard, a manual, a scroll); Hall of Heroes 29 Nov – 1 Dec 24:00; Canyon Clash 23 – 28 Nov 24:00
+(Canyon coin, a 30-day frame, hero shard); Foundry Battle 23 – 29 Nov 24:00; Alliance Mobilization 23 – 28 Nov 24:00;
+Alliance Championship 23 – 29 Nov 24:00 (four 14-day cosmetics); Fortress Battles 24 – 27 Nov 24:00; Hero's Mission
+25 – 27 Nov 24:00 (Gregory); Armament Competition 27 – 28 Nov 24:00 (gems, an orange puzzle piece, two manuals).
+All match the site's schedules (Fishing is shown to the 27th by her decision of 27 Nov; Alliance Championship is
+shown 23–27 Nov as its rounds).
+

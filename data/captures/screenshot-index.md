@@ -39,7 +39,7 @@ Each burst: UTC time, count, first Drive file id, and what it shows once read. '
 - B034 11-25 19:34–19:34 UTC, 1 shots, first 1rLyCRclp-oOCCRR4NWMSyqI6CKkZ7pHh: Chief Profile, 1252; nothing to file
 - B035 11-25 19:38–19:38 UTC, 1 shots, first 1IeB5LPIdwGuhg5NRXQvwnZQ9IkG7R-Bv: Chief Profile, 1252; nothing to file
 - B036 11-25 19:56–20:01 UTC, 31 shots, first 1oHi2ltBsEgwtgEzqsWgD_eH8R1qBW_AO: Events tabs tour, 1252 then 1458 (game-calendar.md, 25 Nov tour); 1252 calendar dates for Snowbusters, Mia's Fortune Hut, Hall of Heroes; 1458 Officer Project targets match WoSTools (now marked seen in game)
-- B037 11-25 20:06–20:07 UTC, 13 shots, first 1sIzP44jeTZGKpGZwjagIfoM_4E4a9dvr: not read
+- B037 11-25 20:06–20:07 UTC, 13 shots, first 1sIzP44jeTZGKpGZwjagIfoM_4E4a9dvr: 1458 calendar pop-ups for 11 events (game-calendar.md, 25 Nov 20:06); all match the site; 9 of 13 opened, the rest are the same calendar scrolled
 - B038 11-25 20:17–20:17 UTC, 3 shots, first 1alWyZ7PDBphqG2uAp4c0sS2l_-5Q7wyd: not read
 - B039 11-25 20:29–20:29 UTC, 4 shots, first 15kaHThzsKoeRRd5jWVV2KSSDoz28Y6Wi: not read
 - B040 11-25 20:32–20:32 UTC, 1 shots, first 1e-tXG3viqNFsusoQT4Mnikb2UzL3jAWu: not read
