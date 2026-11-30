@@ -1277,7 +1277,7 @@
   },
   {
     "id": "rally-troops-orange",
-    "imageFile": "items/svs-troops-blue.png"
+    "imageFile": "items/deployment-capacity-boost-2.png"
   },
   {
     "id": "rally-chef"
@@ -1289,10 +1289,12 @@
     "id": "rally-city-skin-14d"
   },
   {
-    "id": "troop-up-lancer"
+    "id": "troop-up-lancer",
+    "imageFile": "items/troops-health-up-2.png"
   },
   {
-    "id": "troop-up-marksman"
+    "id": "troop-up-marksman",
+    "imageFile": "items/troops-damage-up-2.png"
   },
   {
     "id": "troop-up-infantry"

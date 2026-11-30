@@ -127,5 +127,6 @@ where it overlaps), GrabCut against the tile's fitted background, a soft edge wi
 | kasia-wish-gift.png | the Sincere Wish gift in the middle of Kasia's board (the game's 'Wishes Made' text under it cut off, its bottom faded) | harvests-and-feasts, 29 Nov 14:25:58 |
 Replaced by pictures the repo already had (same picture, compared 30 Nov): red pouch = items/lucky-pouch.png, purple
 resource chest = items/custom-resource-chest-lvl-3.png, Kasia's 200-wish chest = items/custom-mythic-hero-gear-chest.png,
-Steel = items/steel.png, Gourmet Rally's orange troops = items/svs-troops-blue.png.
+Steel = items/steel.png, Gourmet Rally's orange troops = items/deployment-capacity-boost-2.png, its marksman with a
+green arrow = items/troops-damage-up-2.png, its lancer with a green arrow = items/troops-health-up-2.png.
 
