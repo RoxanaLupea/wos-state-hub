@@ -121,8 +121,6 @@ Replaced by Roxanne's own pictures (30 Nov 17:42, sent in the chat on white, the
 /home/claude/scripts/white_to_alpha.py, 160 x 160): wish-voucher, the five wishful-crate files, dream-mark, snowbuster-fuel,
 rare-general-hero-shard, rare-exploration-manual, rare-expedition-skill-manual, kasia-wish-gift. Her pictures also gave
 the first picture to hero-exclusive-gear-widget, rally-chef, gourmet-bag, pet-can and custom-hero-widget-chest.
-Roxanne's own pictures, cut from her white or purple background by Claude (30 Nov evening): boards/lucky-wheel.png (her
-Lucky Wheel, white taken off, the thin ice crack at its top point kept) and items/mystery-pack.png (her "?", purple taken off).
 Replaced by pictures the repo already had (same picture, compared 30 Nov): red pouch = items/lucky-pouch.png, purple
 resource chest = items/custom-resource-chest-lvl-3.png, Kasia's 200-wish chest = items/custom-mythic-hero-gear-chest.png,
 Steel = items/steel.png, Gourmet Rally's orange troops = items/deployment-capacity-boost-2.png, its marksman with a
