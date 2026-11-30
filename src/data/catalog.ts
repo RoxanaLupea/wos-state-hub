@@ -29,6 +29,11 @@ export interface EventType {
   // (Wild Brawl: the four times a day it can be played), not as separate moments.
   timesInLine?: string;
   sortOrder?: number;
+  // Its packs are grades the player picks between, one pack per grade (Artisan's Trove: Classic, Exquisite, Sublime);
+  // each pack's band is its grade (Roxanne, 30 Nov).
+  packsByGrade?: boolean;
+  // Where the grades' pictures are: this folder and name followed by the grade, as in packs/artisans-trove-gear-classic.
+  packGradePictures?: string;
   // A second colour the bar fades from, when the game gives the event one.
   timelineColor?: string;
   // The event's own colours, taken from the background of its logo: a light tone, then

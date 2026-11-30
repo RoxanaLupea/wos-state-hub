@@ -2327,3 +2327,30 @@ alliance-time forms it opened go to the admin menu (to be designed).
 - Combat Medic Pack (Roxanne, 30 Nov, replaces "add it as 3"): "The only one confirmed in game is Sunday and if it's every
   week we will be able to confirm it, so take what they say and keep it on Sunday and we'll see if we have to adjust".
   Saved as Sunday only, every week, from 29 Nov.
+
+## Pack cards (30 Nov, accepted: "Ok, I think it's finally ok")
+- Packs look like the game's, on a card like the shop cards (Roxanne, 30 Nov: "try to mimic the visuals in game like you
+  did for the shops"; "I like your card, it's cleaner"; not the game's curled bottom edge). No value badge ("we don't need
+  the %"). No title on the cards ("no titles for the cards"); a pack's grade shows in its colour ("they will follow the
+  colours, green, blue, and so on"): Common/Classic green, Uncommon/Exquisite blue, Rare/Sublime purple, Epic and Mythic
+  orange.
+- Layout by number of rewards, gems counted ("can we have 6 items use the 3 and 3, then the 7&8 do 4 and 4, then 9-10 use
+  5&5"), the limit and the price on the right ("I think all of them can fit the remaining and cost on the right"):
+  - up to 6: 3 to a line, twice the space between the tiles ("The 3x2, the space in between the items can be double and
+    the text has no reason to be so much on the right");
+  - 7 and 8: 4 to a line ("the 4x2 is the perfect ratio between icons and text split");
+  - 9: the gems written on the right, centred with the button, the other 8 as 4 and 4 ("can we redo the packs with 9 items
+    as 4x2 and the gems written on the right"; "The gems will be centered with the button");
+  - 10: 5 to a line; on the phone the limit and the price go underneath ("For 5x2 we will have the remaining and price
+    underneath ... On the mobile");
+  - more than 10: 4 to a line with the gems on the right ("for the one with 13 will be 4x3 and the gems will be on the
+    right"), the limit and the price a little lower and the gems centred in the space above them ("move events remaining
+    and the price lower and then center the gems in the space above"). No scrolling line.
+- On the computer the right side stays narrow ("stop making that so wide"; "4x2 on the wide screen is bad, the right side
+  is too wide once again"), with a little more space before it ("add a little more space between the items and right side
+  on the pc"); the card is as wide on the monitor as on the laptop (the laptop renders "This is perfect").
+- Packs in grades get the grades' pictures on top, picking one swaps the packs ("Classic exquisite and sublime are 3
+  different types of the pack so we should have their logos at the top and be able to select one or another and all the
+  packs swap").
+- Artisan's Trove is two events, Charms and Chief Gear ("we are gonna keep 2 events, artisan charms and artisan gear, so
+  then the packs are separate").

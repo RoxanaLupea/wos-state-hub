@@ -398,6 +398,98 @@
   backdrop-filter: blur(4px);
   font-size: 14px; font-weight: 900; line-height: 1; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 1px rgba(0, 0, 0, 0.4); white-space: nowrap; }
 .shop-price img { width: 16px; height: 16px; object-fit: contain; }
+/* A pack on the shop card's glass (Roxanne, 30 Nov: "I like your card, it's cleaner"): its rewards 3, 4 or 5 to a line
+   (pack-per-3, -4, -5), by how many it has (packsFold), and the limit and the price on the right. */
+.pack-grid { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+/* As wide as on the laptop on every computer screen, so the monitor shows the cards as the laptop does (Roxanne, 30 Nov:
+   the laptop 5x2 and 9 "This is perfect", the monitor ones "not ok"). */
+.pack-card { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 376px; align-self: center;
+  box-sizing: border-box; padding: 10px 10px 10px; overflow: hidden; border-radius: 12px 12px 10px 10px;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.08) 34%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--shop-a) 80%, #fff) 0%, var(--shop-a) 40%,
+      color-mix(in srgb, var(--shop-b) 70%, #0b1222) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    inset 0 -6px 10px -4px rgba(0, 0, 0, 0.28), 0 3px 8px rgba(0, 0, 0, 0.38); }
+.pack-card .shop-cap { height: 10px; }
+.pack-card.pack-colored { --shop-a: var(--tile-middle); --shop-b: var(--tile-top); }
+.pack-body { align-self: stretch; display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+/* The rewards take the width of 4 tiles on the 4 by 2 cards (Roxanne, 30 Nov: "the 4x2 is the perfect ratio"); 5 to a line keep their size ("for the pc 5x2 there is no reason to have the items that small and the right side that big"). */
+.pack-card { --pack-tile: 48px; --pack-gap: 5px; }
+.pack-items { flex: none; width: calc(4 * var(--pack-tile) + 3 * var(--pack-gap));
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--pack-gap); }
+.pack-line { display: flex; gap: var(--pack-gap); }
+/* 3 to a line: twice the space between the tiles, and the limit and the price as wide as on the 4 by 2 cards, the two
+   together in the middle of the card instead of the text pushed to the right (Roxanne, 30 Nov: "The 3x2, the space in
+   between the items can be double and the text has no reason to be so much on the right"). */
+.pack-per-3 .pack-body { justify-content: center; gap: 14px; } /* a little more room before the text on a computer (Roxanne, 30 Nov) */
+.pack-per-3 .pack-items { width: auto; gap: calc(2 * var(--pack-gap)); }
+.pack-per-3 .pack-line { gap: calc(2 * var(--pack-gap)); }
+.pack-per-3 .pack-buy { flex: none; width: calc(2 * var(--pack-tile) + var(--pack-gap)); }
+/* On a computer the right side keeps that narrow width (Roxanne, 30 Nov: "3x2 is still bad on pc because of the size of
+   the right side, stop making that so wide, on phone is cool"). */
+.pack-per-5 .pack-items { width: calc(5 * var(--pack-tile) + 4 * var(--pack-gap)); }
+.pack-items .reward-tile { flex: none; width: var(--pack-tile); height: var(--pack-tile); border-radius: 10px; border-width: 2px; }
+.pack-items .reward-tile .tile-top { font-size: 9px; }
+.pack-items .reward-tile .tile-qty { font-size: 11px; }
+.pack-buy { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+.pack-limit { margin: 0; white-space: normal; text-align: center; }
+.pack-limit-words { white-space: nowrap; } /* "Remaining: 1" stays on one line */
+.pack-price { height: 25px; margin: 0 8px; font-size: 14px; }
+.pack-price img { width: 18px; height: 18px; }
+/* The gems written on the right over the limit, on the 9 and on more than 10. */
+.pack-gems { display: flex; align-items: center; gap: 6px; font-family: Montserrat, Roboto, sans-serif; font-weight: 900;
+  color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45), 0 0 4px rgba(0, 0, 0, 0.35); }
+.pack-gems img { object-fit: contain; }
+/* 9 with gems: the gems written on the right over the limit, centred with the price button (Roxanne, 30 Nov: "The gems
+   will be centered with the button"). */
+.pack-gems.pack-gems-beside { justify-content: center; margin: 0 8px; font-size: 20px; gap: 5px; }
+.pack-gems.pack-gems-beside img { width: 20px; height: 20px; }
+/* 4 to a line on a computer: the right side as narrow as on the 3 to a line, the two together in the middle of the card
+   (Roxanne, 30 Nov: "4x2 on the wide screen is bad, the right side is too wide once again"). */
+.pack-per-4 .pack-body { justify-content: center; gap: 14px; }
+.pack-per-4 .pack-buy { flex: none; width: calc(2 * var(--pack-tile) + var(--pack-gap)); }
+/* More than 10 (4 by 3): the limit and the price a little lower than the middle, and the gems in the middle of the space
+   above them (Roxanne, 30 Nov: "move events remaining and the price lower and then center the gems in the space above -
+   meaning the space above event and the top of the items"). */
+.pack-tall .pack-body { align-items: stretch; }
+.pack-tall .pack-buy { justify-content: flex-end; padding-bottom: 18px; }
+.pack-tall .pack-gems { flex: 1; }
+/* The grades of a pack, each its picture and name; the picked one full size with a glow under it as in the game, the
+   others smaller and dimmed. Picking one shows only that grade's packs. */
+.pack-grades { display: flex; justify-content: center; align-items: flex-end; gap: 18px; margin: 2px 0 12px; }
+.pack-grade { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+  opacity: 0.55; transform: scale(0.86); transform-origin: bottom center; transition: opacity 0.15s, transform 0.15s; }
+.pack-grade input { position: absolute; opacity: 0; pointer-events: none; }
+.pack-grade img { width: 64px; height: auto; position: relative; z-index: 1; }
+.pack-grade span { font-size: 13px; font-weight: 800; color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45); }
+.pack-grade:has(input:checked) { opacity: 1; transform: none; }
+.pack-grade:has(input:checked)::before { content: ''; position: absolute; left: -6px; right: -6px; top: 28px; height: 30px;
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(220, 255, 190, 0.75), rgba(220, 255, 190, 0)); }
+.pack-graded:has(.grade-0:checked) .pack-card:not(.grade-0),
+.pack-graded:has(.grade-1:checked) .pack-card:not(.grade-1),
+.pack-graded:has(.grade-2:checked) .pack-card:not(.grade-2),
+.pack-graded:has(.grade-3:checked) .pack-card:not(.grade-3) { display: none; }
+/* On a phone the tiles are a step smaller, with smaller limit and price text, so the limit and the price keep room on
+   the right (Roxanne, 30 Nov: "Try that and also shrinking the text"). */
+@media (max-width: 699px) {
+  .pack-card { --pack-tile: 44px; --pack-gap: 4px; }
+  /* 5 to a line on a phone: the limit and the price under the tiles (Roxanne, 30 Nov: "For 5x2 we will have the
+     remaining and price underneath ... On the mobile"). */
+  .pack-per-5 .pack-body { flex-direction: column; align-items: center; }
+  .pack-per-5 .pack-buy { flex: none; width: 140px; }
+  .pack-body, .pack-per-3 .pack-body, .pack-per-4 .pack-body { gap: 6px; }
+  .pack-per-4 .pack-buy { flex: 1; width: auto; }
+  .pack-per-3 .pack-buy { width: calc(100% - 4 * var(--pack-tile) - 3 * var(--pack-gap) - 6px); }
+  .pack-gems.pack-gems-beside { margin: 0 4px; font-size: 16px; gap: 4px; }
+  .pack-gems.pack-gems-beside img { width: 16px; height: 16px; }
+  .pack-limit { font-size: 10px; }
+  .pack-price { height: 22px; margin: 0 4px; font-size: 12px; }
+  .pack-price img { width: 15px; height: 15px; }
+}
+
+
+
 .day-chests { margin-top: 4px; }
 /* In a timeline the space is narrower: smaller tiles, so a chest's items stay on one line. */
 .day-chests .reward-row { grid-template-columns: 50px 1fr; gap: 4px; }

@@ -880,12 +880,23 @@
     "sortOrder": 65
   },
   {
-    "id": "artisans-trove",
+    "id": "artisans-trove-gear",
     "category": "packs",
     "color": "#7CC8F0",
     "colorEnd": "#3E8CC9",
     "icon": "gift",
-    "sortOrder": 66
+    "sortOrder": 66,
+    "packsByGrade": true,
+    "packGradePictures": "packs/artisans-trove-gear-"
+  },
+  {
+    "id": "artisans-trove-charms",
+    "category": "packs",
+    "color": "#7CC8F0",
+    "colorEnd": "#3E8CC9",
+    "icon": "gift",
+    "sortOrder": 66,
+    "packsByGrade": true
   },
   {
     "id": "exclusive-gear-enhancement",

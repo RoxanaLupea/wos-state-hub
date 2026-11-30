@@ -1134,5 +1134,30 @@
   {
     "id": "mercenary-contract",
     "imageFile": "items/mercenary-contract.png"
+  },
+  {
+    "id": "vip-points",
+    "imageFile": "items/vip-points.png"
+  },
+  {
+    "id": "top-up-points",
+    "imageFile": "items/top-up-points.png"
+  },
+  {
+    "id": "mark-of-valor",
+    "imageFile": "items/mark-of-valor.png"
+  },
+  {
+    "id": "vip-points-1k",
+    "imageFile": "items/vip-points.png"
+  },
+  {
+    "id": "random-teleporter"
+  },
+  {
+    "id": "deployment-recall"
+  },
+  {
+    "id": "counter-recon-2h"
   }
 ]

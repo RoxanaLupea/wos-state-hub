@@ -95,3 +95,12 @@ its own label.
 The emblems are the same in every tier (Champion's, Epic, Legend's); only the tile behind them changes colour.
 | items/epic-general-hero-shard.png | Epic (purple) hero shard, the mythic shard picture recoloured purple by Claude to match the purple shard on Champion's Insane Lv. 5–7 | mercenary-prestige/2026-11-29-champions-insane-1733*.png |
 | items/mercenary-contract.png | Mercenary Contract (the horn on the Request Help button); cut from a 40-pixel icon, so it is soft | mercenary-prestige/2026-11-29-1252-request-help-horn.png |
+
+# Packs (30 Nov 2026), in public/images/items/, not checked yet
+
+| File | What | From |
+|---|---|---|
+| top-up-points.png | The coin in the orange price bubble of every pack (name not seen; saved as "Top-up points") | her Drive screenshot Screenshot_20261130_004738 (Combat Medic Pack), screenshots branch packs/2026-11-29-2247-combat-medic-pack.png |
+| ../packs/artisans-trove-gear-classic.png | Artisan's Trove Classic chest, background removed | packs/2026-11-29-2308-artisans-trove-exquisite.png (left chest) |
+| ../packs/artisans-trove-gear-exquisite.png | Artisan's Trove Exquisite chest, background removed | packs/2026-11-29-2308-artisans-trove-sublime.png (left chest) |
+| ../packs/artisans-trove-gear-sublime.png | Artisan's Trove Sublime chest, background removed; a few pixels of the character's hand and fur may be left above the lid | packs/2026-11-29-2308-artisans-trove-exquisite.png (right chest) |

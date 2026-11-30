@@ -137,3 +137,15 @@ has the same quantities.
 - Epic, 2470%, Event Remaining: 1, 25,000: 25K Gems, 1,000 Marks, 30, 30, 50 × 5K XP, 12 × 1K VIP.
 - Mythic, 2410%, Event Remaining: 1, 50,000: 50K Gems, 2,000 Marks, 50, 50, 100 × 5K XP, 20 × 1K VIP.
 Her verdict on the look (30 Nov): "I like how this looks more" than the first pack mock.
+
+## 29 Nov 23:08–23:47 UTC, Top-up Center (her screenshots, 30 Nov)
+
+- Artisan's Trove, Chief Gear version, 00:51 left at 23:08 and 00:20 at 23:39. The three grades are three chests at the
+  top (Classic, Exquisite, Sublime, in that order); the picked one sits in the middle with a glow under it.
+  - "An Apprentice's Work • Exquisite": 29 design plans, 29 chief gear materials chests, 130 × 10K meat, 130 × 10K wood,
+    240 × 1K coal, 60 × 1K iron, 25 × 100 VIP, 1 grey crate. 2,500 in the bubble, Event Remaining: 1.
+  - "An Apprentice's Work • Sublime": 262 polishing solution (purple tile), 26K hardened alloy (blue tile), the same
+    resources, 25 × 100 VIP and 1 grey crate. 2,500, Event Remaining: 1.
+  - Classic as at 22:47.
+- Dawn Market, Gleam of Hope Pack, second category (the hammer stone): 2,500 gems, 33 essence stones, 500 × 10K meat,
+  500 × 10K wood, 100 × 10K coal, 25 × 10K iron, 25 × 100 VIP, 1 grey crate. 2,500, Event Remaining: 1. 00:12 left at 23:47.

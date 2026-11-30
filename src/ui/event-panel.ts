@@ -558,6 +558,81 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
   }).join('');
 }
 
+// A pack on a card like the shop cards (Roxanne, 30 Nov: "try to mimic the visuals in game like you did for the
+// shops", then "I like your card, it's cleaner"): its name when the event has several packs, the rewards, how many can
+// be bought and the price. Prices are the bubble amounts (Roxanne, 29 Nov); no value badge (Roxanne, 30 Nov: "we don't
+// need the %").
+// The colour of a pack's card by its grade's word, from the game's Mark of Valor packs (Common green, Uncommon blue,
+// Rare purple, Epic and Mythic gold) and Artisan's Trove's grades in the same order.
+const PACK_RARITY_COLORS: [string, string][] = [['Common', 'green'], ['Classic', 'green'], ['Uncommon', 'blue'],
+  ['Exquisite', 'blue'], ['Rare', 'purple'], ['Sublime', 'purple'], ['Epic', 'orange'], ['Mythic', 'orange']];
+
+function packsFold(eventTypeId: string): string {
+  const rows = rewardsOf(eventTypeId, 'pack');
+  if (!rows.length) return '';
+  const style = `--shop-a:${eventTypeColor(eventTypeId)};--shop-b:${eventTypeColorEnd(eventTypeId)}`;
+  const bands: string[] = [];
+  for (const row of rows) if (!bands.includes(row.band)) bands.push(row.band);
+  const pointsFile = itemImageFile('top-up-points');
+  const pointsUrl = pointsFile ? imageUrl(pointsFile.replace(/\.png$/, '')) : '';
+  const gemsFile = itemImageFile('gems');
+  const gemsUrl = gemsFile ? imageUrl(gemsFile.replace(/\.png$/, '')) : '';
+  // Resources (meat, wood, coal, iron, steel) come after the other items (Roxanne, 30 Nov: "keep resources together cause
+  // it makes sense").
+  const isResource = (itemId: string) => /^(meat|wood|coal|iron|steel)-/.test(itemId);
+  // Packs that come in grades (Classic, Exquisite, Sublime): the grades' pictures on top, and picking one shows that grade's
+  // packs (Roxanne, 30 Nov: "Classic exquisite and sublime are 3 different types of the pack so we should have their
+  // logos at the top and be able to select one or another and all the packs swap").
+  const eventType = eventTypeById(eventTypeId);
+  const grades = eventType?.packsByGrade ? bands : [];
+  const picturesFrom = eventType?.packGradePictures ?? '';
+  const gradePicker = grades.length > 1 ? '<div class="pack-grades">' + grades.map((grade, index) => {
+    const pictureUrl = picturesFrom ? imageUrl(picturesFrom + grade.toLowerCase()) : '';
+    return `<label class="pack-grade"><input type="radio" name="pack-grade-${escapeForPage(eventTypeId)}" ` +
+      `class="grade-${index}"${index === 0 ? ' checked' : ''}>` +
+      (pictureUrl ? `<img src="${escapeForPage(pictureUrl)}" alt="">` : '') +
+      `<span>${escapeForPage(grade)}</span></label>`;
+  }).join('') + '</div>' : '';
+  const cards = bands.map(band => {
+    const inPack = rows.filter(row => row.band === band);
+    const price = inPack.find(row => row.section === 'price');
+    const gems = inPack.find(row => row.itemId === 'gems' && row.section !== 'price');
+    const items = inPack.filter(row => row !== price && row !== gems);
+    const ordered = items.filter(row => !isResource(row.itemId)).concat(items.filter(row => isResource(row.itemId)));
+    // The rewards laid out by how many the pack has, gems included (Roxanne, 30 Nov: "can we have 6 items use the 3 and
+    // 3, then the 7&8 do 4 and 4, then 9-10 use 5&5"), with the limit and the price on the right ("I think all of them
+    // can fit the remaining and cost on the right"). A pack of 9 with gems writes the gems on the right and lays out the
+    // other 8 as 4 and 4 ("can we redo the packs with 9 items as 4x2 and the gems written on the right"); more than 10
+    // do the same in lines of 4 ("Just show them on 3 lines, and for the one with 13 will be 4x3 and the gems will be on
+    // the right"). Otherwise the gems are a tile like the other rewards, as in the game's Mark of Valor packs.
+    const count = ordered.length + (gems ? 1 : 0);
+    const layout = count <= 6 ? 'side' : count <= 10 ? 'rows' : 'tall';
+    const gemsBeside = (count === 9 || layout === 'tall') && Boolean(gems);
+    const tiles = gemsBeside || !gems ? ordered : [gems].concat(ordered);
+    const perLine = layout === 'side' ? 3 : count <= 9 || layout === 'tall' ? 4 : 5;
+    const lines: RewardRow[][] = [];
+    for (let start = 0; start < tiles.length; start += perLine) lines.push(tiles.slice(start, start + perLine));
+    const gemsText = gems ? `${gemsUrl ? `<img src="${escapeForPage(gemsUrl)}" alt="">` : ''}` +
+      `${escapeForPage(gems.quantity.toLocaleString('en-US'))}` : '';
+    const buy = (gemsBeside ? `<span class="pack-gems pack-gems-beside">${gemsText}</span>` : '') +
+      (price?.note ? `<span class="shop-limit pack-limit">${escapeForPage(price.note).replace(/ (\S+ \S+)$/, ' <span class="pack-limit-words">$1</span>')}</span>` : '') +
+      (price ? '<span class="shop-price pack-price">' +
+        (pointsUrl ? `<img src="${escapeForPage(pointsUrl)}" alt="${escapeForPage(itemName('top-up-points'))}">` : '') +
+        `${escapeForPage(price.quantity.toLocaleString('en-US'))}</span>` : '');
+    const itemLines = lines.map(line => `<span class="pack-line">${line.map(rewardTile).join('')}</span>`).join('');
+    const gradeClass = grades.length ? ` grade-${grades.indexOf(band)}` : '';
+    // No title on the cards; a pack's grade shows in its colour, green, blue, purple, then orange, as the game colours
+    // its Common to Mythic packs (Roxanne, 30 Nov: "no titles for the cards, but also they will follow the colours,
+    // green, blue, and so on").
+    const rarity = PACK_RARITY_COLORS.find(([word]) => new RegExp(`\\b${word}\\b`).test(band));
+    const colorClass = rarity ? ` pack-colored tile-${rarity[1]}` : '';
+    return `<div class="pack-card pack-${layout} pack-per-${perLine}${gradeClass}${colorClass}">` + SHOP_CAP +
+      `<span class="pack-body"><span class="pack-items">${itemLines}</span><span class="pack-buy">${buy}</span></span></div>`;
+  });
+  return `<details open><summary>${bands.length > 1 ? 'Packs' : 'Pack'}</summary>` +
+    `<div class="pack-graded">${gradePicker}<div class="pack-grid" style="${escapeForPage(style)}">${cards.join('')}</div></div></details>`;
+}
+
 // The snow on top of a shop card, as the game draws it: thicker at the corners, with a drip
 // near each, thin in the middle.
 const SHOP_CAP = '<svg class="shop-cap" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">' +
@@ -594,7 +669,7 @@ function rewardsFold(eventTypeId: string, state: RewardViewState, merchant = fal
   // Missions have a fold of their own; an expert's extra chests show with the daily chests.
   // Showdown's Victory Points per day are what its results are counted with, not a reward (Roxanne, 28 Nov
   // night: "those are the results, aren't they?"): the Total score reads them; Rewards does not show them.
-  const lists = rewardListsOf(eventTypeId, present.filter(one => one !== 'missions' && one !== 'expert' && one !== 'horns' &&
+  const lists = rewardListsOf(eventTypeId, present.filter(one => one !== 'missions' && one !== 'expert' && one !== 'horns' && one !== 'pack' &&
     MERCHANT_LISTS.includes(one) === merchant));
   if (!lists.length) return '';
   const chosenList = state.openList.get(eventTypeId);
@@ -1317,6 +1392,7 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
     // Fishing's chances are saved (list 'chances') but not shown for now (Roxanne, 27 Nov:
     // "save them but don't display them for now").
     tabFromFold('points', ownPoints),
+    tabFromFold('pack', packsFold(eventTypeId)),
     ...rewardTabsOf(eventTypeId, options.rewardView),
     rewardTabsOf(eventTypeId, options.rewardView).length ? { id: 'rewards', label: 'Rewards', html: '' } : splitRules
       ? { id: 'rewards', label: 'Rewards', html: joinFolds(
