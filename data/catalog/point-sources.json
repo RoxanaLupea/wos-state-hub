@@ -10434,5 +10434,11 @@
     "eventTypeId": "fishing",
     "list": "missions",
     "sortOrder": 2824
+  },
+  {
+    "id": "psnowm1",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "sortOrder": 2825
   }
 ]

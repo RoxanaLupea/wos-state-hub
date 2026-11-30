@@ -27,7 +27,7 @@ Each burst: UTC time, count, first Drive file id, and what it shows once read. '
 - B022 11-24 00:11–00:11 UTC, 1 shots, first 1Cwr_v_N7LVrLRkxxJLL3oHRdhXFAzdCN: Heroes list, state 1252 account; nothing to file (hero list filed from 1458 in heroes.md)
 - B023 11-24 00:22–00:23 UTC, 4 shots, first 1_iZ9irsEMbW9wFd6DqCkzyqZggNHK23v: Heroes list, 1458 owner account; matches heroes.md
 - B024 11-24 00:26–00:26 UTC, 5 shots, first 1PdCFSTH46qEKtAuHMpI7XMRQwMtdylEm: Heroes list with S12–S5 marks, 1458; matches heroes.md
-- B025 11-24 08:15–08:15 UTC, 2 shots, first 1lyIub7ikq0-fyAVNLLj1CHnyx1Xr0yaH: not read
+- B025 11-24 08:15–08:15 UTC, 2 shots, first 1lyIub7ikq0-fyAVNLLj1CHnyx1Xr0yaH: Snowbusters Daily Missions (Fuel Usage), snowbusters.md; on the site as the Missions tab
 - B026 11-24 08:30–08:30 UTC, 5 shots, first 1yzZhckyCANbswENOlSqCxirsX5uB25tJ: Fishing Tournament Missions (Season and Daily) and main screen with the Bait tooltip (fishing.md, Missions); built on the site as the Missions tab; WoS Guru had 20,000 where the game has 25,000 (game-vs-guides.md)
 - B027 11-24 08:51–08:51 UTC, 6 shots, first 1pGZyjoK5iLyeG9KjAW2vR8X0hP-EYnmu: not read
 - B028 11-24 13:48–13:49 UTC, 2 shots, first 1DMcW3gyoSeB2bxmI7ZAQ2OGUkUIvbVYq: not read

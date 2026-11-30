@@ -1351,7 +1351,9 @@
     "imageFile": "items/trade-voucher.png"
   },
   {
-    "id": "fantasy-aquarium",
-    "imageFile": "items/fantasy-aquarium.png"
+    "id": "fantasy-aquarium"
+  },
+  {
+    "id": "snowbuster-fuel"
   }
 ]

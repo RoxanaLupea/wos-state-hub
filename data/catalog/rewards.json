@@ -88571,5 +88571,215 @@
     "tile": "blue",
     "quantity": 100,
     "sortOrder": 11871
+  },
+  {
+    "id": "rw-snowbusters-missions-log-in-1-time-today-snowbuster-fuel",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "snowbuster-fuel",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 11872
+  },
+  {
+    "id": "rw-snowbusters-missions-fuel-usage--100-enhancement-xp-component",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 11873
+  },
+  {
+    "id": "rw-snowbusters-missions-fuel-usage--100-hero-xp-5k",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 11874
+  },
+  {
+    "id": "rw-snowbusters-missions-fuel-usage--100-speedup-general-5m",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "speedup-general-5m",
+    "tile": "green",
+    "quantity": 2,
+    "sortOrder": 11875
+  },
+  {
+    "id": "rw-snowbusters-missions-fuel-usage--100-secured-resource-chest-unnamed",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "secured-resource-chest-unnamed",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 11876
+  },
+  {
+    "id": "rw-snowbusters-missions-fuel-usage--200-enhancement-xp-component",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 11877
+  },
+  {
+    "id": "rw-snowbusters-missions-fuel-usage--200-hero-xp-5k",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 11878
+  },
+  {
+    "id": "rw-snowbusters-missions-fuel-usage--200-speedup-general-5m",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "speedup-general-5m",
+    "tile": "green",
+    "quantity": 2,
+    "sortOrder": 11879
+  },
+  {
+    "id": "rw-snowbusters-missions-fuel-usage--200-secured-resource-chest-unnamed",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "secured-resource-chest-unnamed",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 11880
+  },
+  {
+    "id": "rw-snowbusters-missions-fuel-usage--400-enhancement-xp-component",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 11881
+  },
+  {
+    "id": "rw-snowbusters-missions-fuel-usage--400-hero-xp-5k",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 3,
+    "sortOrder": 11882
+  },
+  {
+    "id": "rw-snowbusters-missions-fuel-usage--400-speedup-general-5m",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "speedup-general-5m",
+    "tile": "green",
+    "quantity": 4,
+    "sortOrder": 11883
+  },
+  {
+    "id": "rw-snowbusters-missions-fuel-usage--400-secured-resource-chest-unnamed",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "secured-resource-chest-unnamed",
+    "tile": "blue",
+    "quantity": 40,
+    "sortOrder": 11884
+  },
+  {
+    "id": "rw-snowbusters-missions-fuel-usage--600-enhancement-xp-component",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 11885
+  },
+  {
+    "id": "rw-snowbusters-missions-fuel-usage--600-hero-xp-10k",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "hero-xp-10k",
+    "tile": "purple",
+    "quantity": 5,
+    "sortOrder": 11886
+  },
+  {
+    "id": "rw-snowbusters-missions-fuel-usage--600-speedup-general-5m",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "speedup-general-5m",
+    "tile": "green",
+    "quantity": 4,
+    "sortOrder": 11887
+  },
+  {
+    "id": "rw-snowbusters-missions-fuel-usage--600-secured-resource-chest-unnamed",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "secured-resource-chest-unnamed",
+    "tile": "blue",
+    "quantity": 50,
+    "sortOrder": 11888
+  },
+  {
+    "id": "rw-snowbusters-missions-fuel-usage--1-000-lucky-hero-gear-chest",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11889
+  },
+  {
+    "id": "rw-snowbusters-missions-fuel-usage--1-000-enhancement-xp-component",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 2,
+    "sortOrder": 11890
+  },
+  {
+    "id": "rw-snowbusters-missions-fuel-usage--1-000-speedup-general-1h",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 11891
+  },
+  {
+    "id": "rw-snowbusters-missions-fuel-usage--1-000-secured-resource-chest-unnamed",
+    "eventTypeId": "snowbusters",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "secured-resource-chest-unnamed",
+    "tile": "blue",
+    "quantity": 100,
+    "sortOrder": 11892
   }
 ]
