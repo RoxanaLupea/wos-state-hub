@@ -6,7 +6,7 @@ idea, bug and question is a Jira ticket (project WSH). Update this file whenever
 ## In progress
 
 0. Harvests and Feasts 2026: every part captured from her screenshots on 1 Dec (data/captures/harvests-and-feasts.md),
-   The feast too (Feast Overview and table rewards); she confirmed nothing more is there.
+   the feast included (Feast Overview and table rewards; she confirmed nothing more is there).
    Packs 2+ of each series only from Torxim (the game shows one pack at a time). Next: build its parts on the site
    from their models (Menu: ranking + targets; Rally: reward tracks; Fertile Symphony: board; Top-up: targets).
 
