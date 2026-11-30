@@ -333,3 +333,5 @@ Table Reward tab ("Dine at a table for a reward. Better table offers greater foo
 Each table's rates add up to 100%.
 - Harvest Festival Leaderboard (trophy button): she confirmed (1 Dec 01:55 local) that it is the Harvest Festival
   Menu's alliance ranking already captured above; nothing new in it.
+- The feast is complete as captured: she confirmed (1 Dec 01:57 local) there is nothing more than the Feast Overview
+  screenshots she sent (the "!" and the rest of the Harvest Festival page add nothing).
