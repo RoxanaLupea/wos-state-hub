@@ -26,3 +26,6 @@ Same as WoSTools: all five chests, prices, fixed contents and picks.
 ## Hope's Villa Decoration Pack 1 (her screenshot 26 Nov 2026)
 The game also gives 100 VIP XP ×40, which Torxim's list leaves out.
 
+## Artisan's Trove, Charms, Classic (her screenshot 26 Nov 2026)
+The game adds a grey chest with a snowflake ×1 that WoSTools does not list.
+

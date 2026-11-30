@@ -231,3 +231,14 @@ The purple one is the "100K Secured Resource Supply Chest" ("Grants 100K Secured
 random"). The blue chest with a "?" in the Fishing, Snowbusters and Trading Station rewards (filed as "secured resource
 chest, name not seen") looks like the 10K one; not renamed until she confirms.
 
+## 26 Nov 2026 20:20–20:21 UTC, Top-up Center (her screenshots, 1458: 38,100 gems)
+- Conqueror Pack (2d 03:39 left, ends 29 Nov 00:00 UTC): 24,99 RON, 2,500 points, 2090%, Gems 2,500 and the first
+  five items as on the site (seen in game now).
+- Exclusive Gear Enhancement Special (3d 03:39, ends 30 Nov 00:00); Custom Armament Chest (1d 03:38, ends 28 Nov 00:00),
+  Shining / Brilliant / Dazzling as Mix & Match.
+- Artisan's Trove, Charms version, "An Apprentice's Work · Classic" (03:38 left, ends 27 Nov 00:00): 24,99 RON, 2,500
+  points, 4148%: orange book 48, orange scroll 48, 10K Meat 130, 10K Wood 130, 1K Coal 240, 1K Iron 60, 100 VIP XP 25 and
+  a grey chest with a snowflake ×1 (name not seen). The site had the first two from WoSTools and no chest; the chest is
+  added and the rows are marked seen in game.
+- Fishing Tournament main screen (03:38 left, ends 27 Nov 00:00 UTC).
+

@@ -50023,8 +50023,7 @@
     "itemId": "charm-guide",
     "tile": "orange",
     "quantity": 48,
-    "sortOrder": 8247,
-    "source": "wostools"
+    "sortOrder": 8247
   },
   {
     "id": "rw-artisans-trove-charms-pack-classic-charm-design",
@@ -50034,8 +50033,7 @@
     "itemId": "charm-design",
     "tile": "orange",
     "quantity": 48,
-    "sortOrder": 8248,
-    "source": "wostools"
+    "sortOrder": 8248
   },
   {
     "id": "rw-artisans-trove-charms-pack-classic-vip-points",
@@ -50045,6 +50043,16 @@
     "itemId": "vip-points",
     "tile": "blue",
     "quantity": 25,
+    "sortOrder": 8249
+  },
+  {
+    "id": "rw-artisans-trove-charms-classic-grey-chest",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic",
+    "itemId": "grey-snowflake-chest-unnamed",
+    "tile": "none",
+    "quantity": 1,
     "sortOrder": 8249
   },
   {
