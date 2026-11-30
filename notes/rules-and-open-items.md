@@ -237,6 +237,8 @@ Armament (Fire Crystal) Fri–Sat, Officer Project (Charm Design) Sun–Mon. Hea
 Stone version scores Chief Charm and troop training, the Charm Design version scores Chief Gear (no Charms) and hero
 shards. Her runs fit this, except that the Monday Armament did not run on 23 Nov.
 
+- Mia's Fortune: Roxanne thinks it may be monthly (30 Nov: "I think mia might be monthly"); not confirmed. 1458 run seen 13–14 Nov 2026.
+
 ## Troop score
 
 Used to sort registration lists. One point per tier starting at FC5, so FC5 is 1 and
