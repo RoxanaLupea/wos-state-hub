@@ -275,3 +275,6 @@ Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is n
   Speedup ×10; Lv 5: City Skin Golden Kingdom Ruins (3-Day) ×1, Troops' Attack +2.0% (this pop-up shows the tree-house
   picture; the 3-day pop-up sent at 01:30 shows the throne picture under the same name). Lv 6: a gold key ×1.
   Paid tracks as filed; still not named: the Lv 3 chef decoration (Fine Dining) and the Lv 15 14-day city skin.
+- Gourmet Rally Lv 3, Fine Dining (her screenshot 1 Dec 01:34 local): Action Emote: Yawn ×1, "Use to permanently
+  activate [Chat Emote: Yawn] and [Map Emote: Yawn]. After activation, further use of this item will convert to Gems."
+  (the chef decoration). She confirmed the two Golden Kingdom Ruins (3-Day) pictures are the same skin.
