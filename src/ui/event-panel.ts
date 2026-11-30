@@ -411,7 +411,7 @@ const TITLED_LISTS = ['reapers', 'coins'];
 const SHOP_CURRENCIES: Record<string, string> = {
   'winter-siege': 'winter-badge', 'flame-and-fang': 'crystallite-core',
   'emporium-of-enigma': 'thorn-of-enigma', 'wander-theater': 'wonderstar-coin', 'wild-brawl': 'pioneer-badge',
-  svs: 'sunfire-token'
+  svs: 'sunfire-token', 'trading-station': 'trade-voucher'
 };
 // Shops of one event paid with different currencies (Tundra Arms League: Match Stakes in the
 // Ordinary Shop, Champion Stakes in the Champion Shop).
@@ -491,11 +491,19 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
       }).join('') + '</div>';
   }
   if (list === 'rates') {
-    // Lucky Wheel: a row per reward, its chance, then the item with its name.
+    // Lucky Wheel: a row per reward, its chance, then the item with its name. Tundra Trading Station: what each item
+    // trades for in the event's currency, then the item and its limit.
+    const currency = SHOP_CURRENCIES[eventTypeId] ?? '';
+    const currencyFile = currency ? itemImageFile(currency) : '';
+    const currencyUrl = currencyFile ? imageUrl(currencyFile.replace(/\.png$/, '')) : '';
     return '<div class="rate-lines">' + shown.map(row =>
-      `<div class="reward-row"><span class="reward-label">${escapeForPage(row.rowLabel)}</span>` +
+      `<div class="reward-row"><span class="reward-label${currencyUrl ? ' with-currency' : ''}">` +
+      (currencyUrl ? `<img src="${escapeForPage(currencyUrl)}" alt="${escapeForPage(itemName(currency))}">` : '') +
+      `${escapeForPage(row.rowLabel)}</span>` +
       `<span class="reward-items">${rewardTile(row)}<span class="rate-name">` +
-      `${escapeForPage(itemName(row.itemId) + (row.quantity ? ' ×' + row.quantity : ''))}</span></span></div>`)
+      `${escapeForPage(itemName(row.itemId) + (row.quantity ? ' ×' + row.quantity : ''))}` +
+      (row.note ? `<span class="rate-limit">${escapeForPage(row.note.replace(/^Limit\s*/, 'Limit: '))}</span>` : '') +
+      '</span></span></div>')
       .join('') + '</div>';
   }
   if (RANKED_REWARD_LISTS.includes(list)) {

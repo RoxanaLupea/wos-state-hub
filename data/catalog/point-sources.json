@@ -10398,5 +10398,29 @@
     "eventTypeId": "mobilization",
     "sortOrder": 2818,
     "list": "rewards"
+  },
+  {
+    "id": "pts-w1",
+    "eventTypeId": "trading-station",
+    "list": "rewards",
+    "sortOrder": 2819
+  },
+  {
+    "id": "pts-r1",
+    "eventTypeId": "trading-station",
+    "list": "rules",
+    "sortOrder": 2820
+  },
+  {
+    "id": "pts-r2",
+    "eventTypeId": "trading-station",
+    "list": "rules",
+    "sortOrder": 2821
+  },
+  {
+    "id": "pts-r3",
+    "eventTypeId": "trading-station",
+    "list": "rules",
+    "sortOrder": 2822
   }
 ]

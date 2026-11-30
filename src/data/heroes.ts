@@ -60,11 +60,12 @@ export function eventsHeroOnDay(day: number): string | null {
 // Puts the generation into an item's name ("Gen {generation} Custom Hero Widget
 // Chest"). Without a known generation, the generation is left out of the name.
 export function fillGeneration(text: string, day: number): string {
-  if (!text || !text.includes('{generation}')) return text;
+  if (!text || !text.includes('{generation')) return text;
   const generation = generationOnDay(day);
+  // {generation-1} and {generation-2} are the generations before it (Tundra Trading Station sells S12, S11 and S10).
   return generation === null
-    ? text.replace(/Gen \{generation\} /g, '').replace(/\{generation\}/g, '')
-    : text.replace(/\{generation\}/g, String(generation));
+    ? text.replace(/Gen \{generation(-\d)?\} /g, '').replace(/\{generation(-\d)?\}/g, '')
+    : text.replace(/\{generation(-(\d))?\}/g, (_match, _back, back) => String(generation - Number(back ?? 0)));
 }
 
 // Fortress rewards that are hero shards move on with the state's generation. The

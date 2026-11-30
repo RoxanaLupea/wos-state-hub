@@ -1314,5 +1314,40 @@
   {
     "id": "secured-resource-chest-unnamed",
     "imageFile": "items/resource-chest-lvl-1-2.png"
+  },
+  {
+    "id": "rare-general-hero-shard"
+  },
+  {
+    "id": "rare-exploration-manual"
+  },
+  {
+    "id": "rare-expedition-skill-manual"
+  },
+  {
+    "id": "hero-exclusive-gear-widget"
+  },
+  {
+    "id": "custom-hero-widget-chest-prev1",
+    "imageFile": "items/custom-hero-widget-chest.png"
+  },
+  {
+    "id": "custom-hero-widget-chest-prev2",
+    "imageFile": "items/custom-hero-widget-chest.png"
+  },
+  {
+    "id": "strengthening-serum",
+    "imageFile": "items/strengthening-serum.png"
+  },
+  {
+    "id": "taming-manual",
+    "imageFile": "items/taming-manual.png"
+  },
+  {
+    "id": "pet-can-unnamed"
+  },
+  {
+    "id": "trade-voucher",
+    "imageFile": "items/trade-voucher.png"
   }
 ]

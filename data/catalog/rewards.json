@@ -88060,5 +88060,266 @@
     "tile": "orange",
     "quantity": 20,
     "sortOrder": 11817
+  },
+  {
+    "id": "rw-trading-station-shop-custom-hero-widget-chest",
+    "eventTypeId": "trading-station",
+    "list": "shop",
+    "itemId": "custom-hero-widget-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11818
+  },
+  {
+    "id": "rw-trading-station-shop-custom-hero-widget-chest-prev1",
+    "eventTypeId": "trading-station",
+    "list": "shop",
+    "itemId": "custom-hero-widget-chest-prev1",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11819
+  },
+  {
+    "id": "rw-trading-station-shop-custom-hero-widget-chest-prev2",
+    "eventTypeId": "trading-station",
+    "list": "shop",
+    "itemId": "custom-hero-widget-chest-prev2",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11820
+  },
+  {
+    "id": "rw-trading-station-shop-essence-stones",
+    "eventTypeId": "trading-station",
+    "list": "shop",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11821
+  },
+  {
+    "id": "rw-trading-station-shop-strengthening-serum",
+    "eventTypeId": "trading-station",
+    "list": "shop",
+    "itemId": "strengthening-serum",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11822
+  },
+  {
+    "id": "rw-trading-station-shop-advanced-wild-mark",
+    "eventTypeId": "trading-station",
+    "list": "shop",
+    "itemId": "advanced-wild-mark",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11823
+  },
+  {
+    "id": "rw-trading-station-shop-mythic-general-hero-shard",
+    "eventTypeId": "trading-station",
+    "list": "shop",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11824
+  },
+  {
+    "id": "rw-trading-station-shop-design-plans",
+    "eventTypeId": "trading-station",
+    "list": "shop",
+    "itemId": "design-plans",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11825
+  },
+  {
+    "id": "rw-trading-station-shop-charm-design",
+    "eventTypeId": "trading-station",
+    "list": "shop",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11826
+  },
+  {
+    "id": "rw-trading-station-shop-charm-guide",
+    "eventTypeId": "trading-station",
+    "list": "shop",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11827
+  },
+  {
+    "id": "rw-trading-station-shop-mythic-exploration-manual",
+    "eventTypeId": "trading-station",
+    "list": "shop",
+    "itemId": "mythic-exploration-manual",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11828
+  },
+  {
+    "id": "rw-trading-station-shop-mythic-expedition-skill-manual",
+    "eventTypeId": "trading-station",
+    "list": "shop",
+    "itemId": "mythic-expedition-skill-manual",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11829
+  },
+  {
+    "id": "rw-trading-station-shop-energizing-potion",
+    "eventTypeId": "trading-station",
+    "list": "shop",
+    "itemId": "energizing-potion",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 11830
+  },
+  {
+    "id": "rw-trading-station-shop-taming-manual",
+    "eventTypeId": "trading-station",
+    "list": "shop",
+    "itemId": "taming-manual",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 11831
+  },
+  {
+    "id": "rw-trading-station-shop-pet-can-unnamed",
+    "eventTypeId": "trading-station",
+    "list": "shop",
+    "itemId": "pet-can-unnamed",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 11832
+  },
+  {
+    "id": "rw-trading-station-shop-enhancement-xp-component",
+    "eventTypeId": "trading-station",
+    "list": "shop",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 11833
+  },
+  {
+    "id": "rw-trading-station-shop-steel",
+    "eventTypeId": "trading-station",
+    "list": "shop",
+    "itemId": "steel",
+    "tile": "green",
+    "quantity": 1000,
+    "sortOrder": 11834
+  },
+  {
+    "id": "rw-trading-station-shop-secured-resource-chest-unnamed",
+    "eventTypeId": "trading-station",
+    "list": "shop",
+    "itemId": "secured-resource-chest-unnamed",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 11835
+  },
+  {
+    "id": "rw-trading-station-rates-rare-general-hero-shard",
+    "eventTypeId": "trading-station",
+    "list": "rates",
+    "itemId": "rare-general-hero-shard",
+    "tile": "blue",
+    "quantity": 0,
+    "sortOrder": 11836
+  },
+  {
+    "id": "rw-trading-station-rates-rare-exploration-manual",
+    "eventTypeId": "trading-station",
+    "list": "rates",
+    "itemId": "rare-exploration-manual",
+    "tile": "blue",
+    "quantity": 0,
+    "sortOrder": 11837
+  },
+  {
+    "id": "rw-trading-station-rates-rare-expedition-skill-manual",
+    "eventTypeId": "trading-station",
+    "list": "rates",
+    "itemId": "rare-expedition-skill-manual",
+    "tile": "blue",
+    "quantity": 0,
+    "sortOrder": 11838
+  },
+  {
+    "id": "rw-trading-station-rates-epic-general-hero-shard",
+    "eventTypeId": "trading-station",
+    "list": "rates",
+    "itemId": "epic-general-hero-shard",
+    "tile": "purple",
+    "quantity": 0,
+    "sortOrder": 11839
+  },
+  {
+    "id": "rw-trading-station-rates-mythic-exploration-manual",
+    "eventTypeId": "trading-station",
+    "list": "rates",
+    "itemId": "mythic-exploration-manual",
+    "tile": "orange",
+    "quantity": 0,
+    "sortOrder": 11840
+  },
+  {
+    "id": "rw-trading-station-rates-mythic-expedition-skill-manual",
+    "eventTypeId": "trading-station",
+    "list": "rates",
+    "itemId": "mythic-expedition-skill-manual",
+    "tile": "orange",
+    "quantity": 0,
+    "sortOrder": 11841
+  },
+  {
+    "id": "rw-trading-station-rates-epic-exploration-manual",
+    "eventTypeId": "trading-station",
+    "list": "rates",
+    "itemId": "epic-exploration-manual",
+    "tile": "purple",
+    "quantity": 0,
+    "sortOrder": 11842
+  },
+  {
+    "id": "rw-trading-station-rates-epic-expedition-skill-manual",
+    "eventTypeId": "trading-station",
+    "list": "rates",
+    "itemId": "epic-expedition-skill-manual",
+    "tile": "purple",
+    "quantity": 0,
+    "sortOrder": 11843
+  },
+  {
+    "id": "rw-trading-station-rates-widget-200",
+    "eventTypeId": "trading-station",
+    "list": "rates",
+    "itemId": "hero-exclusive-gear-widget",
+    "tile": "orange",
+    "quantity": 0,
+    "sortOrder": 11844
+  },
+  {
+    "id": "rw-trading-station-rates-widget-300",
+    "eventTypeId": "trading-station",
+    "list": "rates",
+    "itemId": "hero-exclusive-gear-widget",
+    "tile": "orange",
+    "quantity": 0,
+    "sortOrder": 11845
+  },
+  {
+    "id": "rw-trading-station-rates-widget-400",
+    "eventTypeId": "trading-station",
+    "list": "rates",
+    "itemId": "hero-exclusive-gear-widget",
+    "tile": "orange",
+    "quantity": 0,
+    "sortOrder": 11846
   }
 ]

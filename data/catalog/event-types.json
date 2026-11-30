@@ -462,7 +462,8 @@
     "color": "#D9925A",
     "icon": "arrows",
     "imageFile": "tundra_station",
-    "sortOrder": 46
+    "sortOrder": 46,
+    "rewardListTabs": true
   },
   {
     "id": "treasure-hunter",
