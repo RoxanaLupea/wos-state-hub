@@ -40,10 +40,10 @@ Each burst: UTC time, count, first Drive file id, and what it shows once read. '
 - B035 11-25 19:38–19:38 UTC, 1 shots, first 1IeB5LPIdwGuhg5NRXQvwnZQ9IkG7R-Bv: Chief Profile, 1252; nothing to file
 - B036 11-25 19:56–20:01 UTC, 31 shots, first 1oHi2ltBsEgwtgEzqsWgD_eH8R1qBW_AO: Events tabs tour, 1252 then 1458 (game-calendar.md, 25 Nov tour); 1252 calendar dates for Snowbusters, Mia's Fortune Hut, Hall of Heroes; 1458 Officer Project targets match WoSTools (now marked seen in game)
 - B037 11-25 20:06–20:07 UTC, 13 shots, first 1sIzP44jeTZGKpGZwjagIfoM_4E4a9dvr: 1458 calendar pop-ups for 11 events (game-calendar.md, 25 Nov 20:06); all match the site; 9 of 13 opened, the rest are the same calendar scrolled
-- B038 11-25 20:17–20:17 UTC, 3 shots, first 1alWyZ7PDBphqG2uAp4c0sS2l_-5Q7wyd: not read
-- B039 11-25 20:29–20:29 UTC, 4 shots, first 15kaHThzsKoeRRd5jWVV2KSSDoz28Y6Wi: not read
-- B040 11-25 20:32–20:32 UTC, 1 shots, first 1e-tXG3viqNFsusoQT4Mnikb2UzL3jAWu: not read
-- B041 11-25 21:33–21:34 UTC, 3 shots, first 1WaZOJxvJL6j7CowDgkTuPsu70zR_x7Mb: not read
+- B038 11-25 20:17–20:17 UTC, 3 shots, first 1alWyZ7PDBphqG2uAp4c0sS2l_-5Q7wyd: 1458 calendar, Harvests and Feasts rows (Menu, Gourmet Rally, Kasia's Wish House from 25 Nov, King of the Meadows, Top-up Benefits, Gourmet Quest); matches the site
+- B039 11-25 20:29–20:29 UTC, 4 shots, first 15kaHThzsKoeRRd5jWVV2KSSDoz28Y6Wi: Top-up Center: Artisan's Trove Charms Exquisite, Mix & Match, Custom Pet Chest, Exclusive Gear Enhancement Special; all match the site
+- B040 11-25 20:32–20:32 UTC, 1 shots, first 1e-tXG3viqNFsusoQT4Mnikb2UzL3jAWu: Hero Ascension Training, Free and Battle Stars levels 1–5 (game-calendar.md); not on the site, a new element
+- B041 11-25 21:33–21:34 UTC, 3 shots, first 1WaZOJxvJL6j7CowDgkTuPsu70zR_x7Mb: Canyon Clash Legion 1 combatants, 1252 account; nothing to file
 - B042 11-26 00:00–00:00 UTC, 1 shots, first 1P1UZ6KlKSjd5Hrj-iGSpMaXAotw4bgTq: not read
 - B043 11-26 01:26–01:26 UTC, 1 shots, first 1vnJjNLJaQPgjKXyrdGUvE97dBPqTLiKg: not read
 - B044 11-26 01:35–01:35 UTC, 2 shots, first 13-2hXly-jvfFA7oJ69_vTOxh1hp8oNAm: not read

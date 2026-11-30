@@ -209,3 +209,14 @@ Alliance Championship 23 – 29 Nov 24:00 (four 14-day cosmetics); Fortress Batt
 All match the site's schedules (Fishing is shown to the 27th by her decision of 27 Nov; Alliance Championship is
 shown 23–27 Nov as its rounds).
 
+## Hero Ascension Training tracks (her screenshot, 25 Nov 2026 20:32 UTC; 25d 03:28 left, so it ends 21 Dec 00:00 UTC)
+Level 1 of 20 points (0/20 seen). Free track and Battle Stars track (locked, bought). Levels 1–5 seen:
+| Level | Free | Battle Stars |
+|---|---|---|
+| 1 | Gems 400 | Gems 5,000; orange puzzle piece 20; 1K VIP Points 4 |
+| 2 | Gems 400 | Gems 1,000; grey chest with "?" 24; orange book with a hexagon 30 |
+| 3 | Gems 600 | Gems 1,500; 100 Enhancement XP Component 24; orange scroll with a hexagon 30 |
+| 4 | Gems 1,000 | Gems 2,500; Essence Stones 36; orange book 60 |
+| 5 | Gems 2,000 | Gems 5,000; grey chest 36; orange scroll 60 |
+Not on the site (the event has no rewards there yet); a two-track pass would be a new element.
+
