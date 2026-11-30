@@ -82587,6 +82587,17 @@
     "source": "torxim"
   },
   {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-1--price",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 1",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 0,
+    "sortOrder": 11280
+  },
+  {
     "id": "rw-harvest-festival-pack-fertile-blessing-pack-2--gems",
     "eventTypeId": "harvest-festival",
     "list": "pack",
@@ -89080,6 +89091,17 @@
     "quantity": 5,
     "sortOrder": 11925,
     "band": "Free Pack"
+  },
+  {
+    "id": "rw-kasia-pack-free-pack-price",
+    "eventTypeId": "kasias-wish-house",
+    "list": "pack",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 0,
+    "sortOrder": 11925,
+    "band": "Free Pack",
+    "section": "price"
   },
   {
     "id": "rw-kasia-pack-wishful-pack-1-gems",

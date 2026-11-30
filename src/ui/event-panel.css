@@ -429,6 +429,9 @@
 /* On a computer the right side keeps that narrow width (Roxanne, 30 Nov: "3x2 is still bad on pc because of the size of
    the right side, stop making that so wide, on phone is cool"). */
 .pack-per-5 .pack-items { width: calc(5 * var(--pack-tile) + 4 * var(--pack-gap)); }
+/* A pack with no price (a free pack): its rewards in the middle of the card. */
+.pack-buy:empty { display: none; }
+.pack-body:has(.pack-buy:empty) { justify-content: center; }
 .pack-items .reward-tile { flex: none; width: var(--pack-tile); height: var(--pack-tile); border-radius: 10px; border-width: 2px; }
 .pack-items .reward-tile .tile-top { font-size: 9px; }
 /* The pick slot of a custom chest: a dark box with the glowing "+", as in the game. */

@@ -705,7 +705,8 @@ function packsFold(eventTypeId: string): string {
     const layout = count <= 6 ? 'side' : count <= 10 ? 'rows' : 'tall';
     const gemsBeside = (count === 9 || layout === 'tall') && Boolean(gems);
     const tiles = gemsBeside || !gems ? ordered : [gems].concat(ordered);
-    let perLine = layout === 'side' ? 3 : count <= 9 || layout === 'tall' ? 4 : 5;
+    // A pack of 5 has them on one line (Roxanne, 30 Nov: "Let's see how 5 on a line looks for 5", then "Yes").
+    let perLine = count === 5 ? 5 : layout === 'side' ? 3 : count <= 9 || layout === 'tall' ? 4 : 5;
     const lines: RewardRow[][] = [];
     if (choices.length) {
       const picks: RewardRow = { ...choices[0], itemId: 'pick-slot', tile: 'none', quantity: 3 };
@@ -716,7 +717,9 @@ function packsFold(eventTypeId: string): string {
       `${escapeForPage(gems.quantity.toLocaleString('en-US'))}` : '';
     const buy = (gemsBeside ? `<span class="pack-gems pack-gems-beside">${gemsText}</span>` : '') +
       (price?.note ? `<span class="shop-limit pack-limit">${escapeForPage(price.note).replace(/ (\S+ \S+)$/, ' <span class="pack-limit-words">$1</span>')}</span>` : '') +
-      (price ? '<span class="shop-price pack-price">' +
+      // A free pack (price 0) says "Free" on its button, as the game does (Kasia's Free Pack, her screenshot of 27 Nov).
+      (price && price.quantity === 0 ? '<span class="shop-price pack-price">Free</span>' : '') +
+      (price && price.quantity > 0 ? '<span class="shop-price pack-price">' +
         (pointsUrl ? `<img src="${escapeForPage(pointsUrl)}" alt="${escapeForPage(itemName('top-up-points'))}">` : '') +
         `${escapeForPage(price.quantity.toLocaleString('en-US'))}</span>` : '');
     const itemLines = lines.map(line => `<span class="pack-line">${line.map(rewardTile).join('')}</span>`).join('');

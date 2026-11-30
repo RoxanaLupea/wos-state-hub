@@ -2378,3 +2378,6 @@ alliance-time forms it opened go to the admin menu (to be designed).
   up from the bottom like the rest of them, and something similar for the PC. It should pop up above the card, I think, or
   just replace it and have an X instead."
 
+- Packs of five (30 Nov): "Let's see how 5 on a line looks for 5", then "Yes" to the renders (all five on one line; on
+  the phone the limit and the price under them). A free pack shows its limit and a "Free" button, as the game does
+  (her question, 30 Nov: "Why doesn't the first one have any limit or price").

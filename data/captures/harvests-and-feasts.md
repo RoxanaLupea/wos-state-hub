@@ -50,7 +50,7 @@ the Meadows, Harvest Festival Menu, Gourmet Rally. From WoSTools: Bountiful Bles
 
 ## Torxim (packs, Nov 24 to Nov 30, 2026 UTC)
 - Fertile Blessing Pack: Pack 1 is free; Packs 2 to 6 unlock in order; Pack 7 can be bought up to 3 times.
-  1 FREE: 500 Gems, 10 Gourmet Bag, 2 Gold Key, 40/40/10/5 10K Meat/Wood/Coal/Iron.
+  1 FREE (her screenshot 27 Nov 12:51: "Event Remaining: 1", a green "Free" button, 0 points): 500 Gems, 10 Gourmet Bag, 2 Gold Key, 40/40/10/5 10K Meat/Wood/Coal/Iron.
   2 $5: 2,500 Gems, 100 Gourmet Bag, 36 Lucky Hero Gear Chest, 60 Fire Crystal, 10 1h General Speedup, 1 Avatar Frame,
   500/500/100/25 10K resources.
   3 $10: 5,000 Gems, 160 Gourmet Bag, 72 Lucky Hero Gear Chest, 114 Fire Crystal, 15 1h General Speedup, 1 Nameplate,
@@ -149,7 +149,7 @@ Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is n
     Stones ×12 50 (100); Mithril ×1 50 (60); Design Plans ×60 100 (50); Chief Gear Materials Chest ×24 100 (50);
     Charm Design ×20 50 (100); Charm Guide ×24 50 (100); 1h General Speedup ×24 40 (100). Items named by matching the
     site's pictures.
-  - Wishful Pack (daily): Free Pack Wish Voucher 1, 10K Meat 10, 10K Wood 10, 1K Coal 20, 1K Iron 5. Wishful Pack 1
+  - Wishful Pack (daily): Free Pack (Daily Limit: 1, a green "Free" button) Wish Voucher 1, 10K Meat 10, 10K Wood 10, 1K Coal 20, 1K Iron 5. Wishful Pack 1
     24,99 RON 2,500 points 3110%: Gems 2,500, Wish Voucher 10, 100 VIP ×25, purple resource chest 20, grey crate 1.
     Pack 2 49,99 RON 5,000 2820%: 5,000, 18, ×40, 40, green crate. Pack 3 99,99 RON 10,000 2920%: 10K, 35, ×60, red pouch
     1, 80, blue crate. Pack 4 249,99 RON 25,000 2680%: 25K, 80, 1K VIP ×12, pouch 2, 200, purple crate. Pack 5 499,99 RON
