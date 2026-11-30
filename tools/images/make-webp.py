@@ -23,6 +23,7 @@ LONGEST_SIDE = {
     'experts': 200,
     'frames': 440,         # reward frames (Champion's Glory), about 150 px wide on a computer
     'ranks': 96,           # the 1, 2, 3 badges in ranking lists, 30 px
+    'boards': 1000,        # event boards drawn whole (the Lucky Wheel), the card's width on a phone at 2.8x
 }
 DEFAULT_SIDE = 256
 

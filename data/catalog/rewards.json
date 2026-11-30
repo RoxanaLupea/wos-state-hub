@@ -16009,7 +16009,7 @@
     "id": "rw-lucky-wheel-rates-4-370-eleonora-shards-row1",
     "eventTypeId": "lucky-wheel",
     "list": "rates",
-    "itemId": "eleonora-shards",
+    "itemId": "lucky-wheel-hero-shard",
     "tile": "orange",
     "quantity": 5,
     "sortOrder": 1430
@@ -16018,7 +16018,7 @@
     "id": "rw-lucky-wheel-rates-32-810-eleonora-shards-row2",
     "eventTypeId": "lucky-wheel",
     "list": "rates",
-    "itemId": "eleonora-shards",
+    "itemId": "lucky-wheel-hero-shard",
     "tile": "orange",
     "quantity": 1,
     "sortOrder": 1431
@@ -16424,7 +16424,7 @@
     "id": "rw-lucky-wheel-targets-5-eleonora-shards",
     "eventTypeId": "lucky-wheel",
     "list": "targets",
-    "itemId": "eleonora-shards",
+    "itemId": "lucky-wheel-hero-shard",
     "tile": "orange",
     "quantity": 5,
     "sortOrder": 1474
@@ -16451,7 +16451,7 @@
     "id": "rw-lucky-wheel-targets-15-eleonora-shards",
     "eventTypeId": "lucky-wheel",
     "list": "targets",
-    "itemId": "eleonora-shards",
+    "itemId": "lucky-wheel-hero-shard",
     "tile": "orange",
     "quantity": 10,
     "sortOrder": 1477
@@ -16478,7 +16478,7 @@
     "id": "rw-lucky-wheel-targets-35-eleonora-shards",
     "eventTypeId": "lucky-wheel",
     "list": "targets",
-    "itemId": "eleonora-shards",
+    "itemId": "lucky-wheel-hero-shard",
     "tile": "orange",
     "quantity": 20,
     "sortOrder": 1480
@@ -16505,7 +16505,7 @@
     "id": "rw-lucky-wheel-targets-70-eleonora-shards",
     "eventTypeId": "lucky-wheel",
     "list": "targets",
-    "itemId": "eleonora-shards",
+    "itemId": "lucky-wheel-hero-shard",
     "tile": "orange",
     "quantity": 30,
     "sortOrder": 1483
@@ -16532,7 +16532,7 @@
     "id": "rw-lucky-wheel-targets-120-eleonora-shards",
     "eventTypeId": "lucky-wheel",
     "list": "targets",
-    "itemId": "eleonora-shards",
+    "itemId": "lucky-wheel-hero-shard",
     "tile": "orange",
     "quantity": 50,
     "sortOrder": 1486

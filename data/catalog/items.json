@@ -499,7 +499,8 @@
     "imageFile": "items/crystallite-core.png"
   },
   {
-    "id": "mystery-pack"
+    "id": "mystery-pack",
+    "imageFile": "items/mystery-pack.png"
   },
   {
     "id": "pioneer-badge",
@@ -946,6 +947,9 @@
   },
   {
     "id": "events-hero-shard"
+  },
+  {
+    "id": "lucky-wheel-hero-shard"
   },
   {
     "id": "charm-secrets",

@@ -20,7 +20,7 @@ import { escapeForPage } from './escape.ts';
 import { rewardAmount } from './reward-amount.ts';
 import { eventBadge, eventIcon, imageUrl } from './event-icon.ts';
 import { MINUTES_PER_DAY } from '../calendar/days.ts';
-import { eventsHeroOnDay } from '../data/heroes.ts';
+import { eventsHeroOnDay, luckyWheelHeroOnDay } from '../data/heroes.ts';
 import { barFadeColors } from './bar.ts';
 import {
   EXPERT_CHEST_HOSTS, NUMBERED_REWARD_LISTS, RANKED_REWARD_LISTS, rewardBandName, rewardListName,
@@ -149,15 +149,7 @@ const TILE_COLORS = ['grey', 'green', 'blue', 'purple', 'orange'];
 const DRAWN_ITEM_PICTURES: Record<string, string> = {
   // The game's empty pick slot in a custom chest: a glowing "+".
   'pick-slot': '<svg class="drawn-picture" viewBox="0 0 64 64" aria-hidden="true">' +
-    '<path d="M26 12h12v14h14v12H38v14H26V38H12V26h14z" fill="#FFE98A" stroke="#C9971E" stroke-width="2"/></svg>',
-  'mystery-pack': '<svg class="drawn-picture" viewBox="0 0 64 64" aria-hidden="true">' +
-    '<defs><linearGradient id="questionGold" x1="0" y1="0" x2="0" y2="1">' +
-    '<stop offset="0" stop-color="#FFE45C"/><stop offset="1" stop-color="#F2A92A"/></linearGradient></defs>' +
-    '<text x="33.5" y="57" text-anchor="middle" font-family="Arial Black, Arial, sans-serif"' +
-    ' font-weight="900" font-size="60" fill="#3A2200" opacity="0.55">?</text>' +
-    '<text x="32" y="55" text-anchor="middle" font-family="Arial Black, Arial, sans-serif"' +
-    ' font-weight="900" font-size="60" fill="url(#questionGold)" stroke="#7A460E"' +
-    ' stroke-width="4" paint-order="stroke">?</text></svg>'
+    '<path d="M26 12h12v14h14v12H38v14H26V38H12V26h14z" fill="#FFE98A" stroke="#C9971E" stroke-width="2"/></svg>'
 };
 
 // The number a row is sorted by in a ladder list, taken from the first number in its
@@ -167,13 +159,16 @@ function firstNumberIn(written: string): number {
   return match ? Number(match[0]) : 0;
 }
 
+// Shards of a hero that changes with the state's generation, as that day's hero: the events hero (Hero's Mission) and
+// the Lucky Wheel's hero. Without a known generation the row keeps its general name.
+function withGenerationHero(row: RewardRow): RewardRow {
+  const hero = row.itemId === 'events-hero-shard' ? eventsHeroOnDay(heroDay)
+    : row.itemId === 'lucky-wheel-hero-shard' ? luckyWheelHeroOnDay(heroDay) : null;
+  const shards = hero ? hero.toLowerCase() + '-shards' : '';
+  return shards && itemImageFile(shards) ? { ...row, itemId: shards } : row;
+}
 function rewardTile(row: RewardRow): string {
-  // The events hero's shards are that generation's hero (Hero's Mission).
-  if (row.itemId === 'events-hero-shard') {
-    const hero = eventsHeroOnDay(heroDay);
-    const shards = hero ? hero.toLowerCase() + '-shards' : '';
-    if (shards && itemImageFile(shards)) row = { ...row, itemId: shards };
-  }
+  row = withGenerationHero(row);
   const file = itemImageFile(row.itemId);
   const url = file ? imageUrl(file.replace(/\.png$/, '')) : '';
   const drawn = !url ? DRAWN_ITEM_PICTURES[row.itemId] ?? '' : '';
@@ -434,7 +429,7 @@ function ratesSections(rows: RewardRow[]): string {
   return sectionsOf(rows).map(section =>
     '<div class="rates-section"><div class="rates-bar">' +
     `<span>${escapeForPage(rewardSectionName('rates', section) || 'Rewards')}</span><small>Chances of Rewards</small></div>` +
-    rows.filter(row => row.section === section).map(row =>
+    rows.filter(row => row.section === section).map(withGenerationHero).map(row =>
       `<div class="rates-row">${rewardTile(row)}` +
       `<span class="rates-name">${escapeForPage(itemName(row.itemId) + ' ×' + row.quantity.toLocaleString('en-US'))}</span>` +
       `<span class="rates-chance">${escapeForPage(row.rowLabel)}</span></div>`).join('') + '</div>').join('');
@@ -480,6 +475,34 @@ function wishHousePage(eventTypeId: string): string {
   return `<div class="wish-house" style="${escapeForPage(style)}">` +
     (line ? '<div class="reward-sub">Wish Milestones</div>' + line : '') + grid +
     `<div class="wish-cost">Make a Wish <span>${voucher}×1</span></div></div>`;
+}
+
+// The game's Lucky Wheel (Roxanne, 30 Nov: "Game wheel", then "Try to match it better"), on Roxanne's own picture of
+// the wheel (boards/lucky-wheel, sent 30 Nov): 10 coloured circles round the snowflake, each with its pill towards
+// the middle. Each reward sits on its circle, its count in its pill, turned along the ring as in the game. The rewards go
+// round clockwise from the top in the game's order: the hero's 5 shards on the top gold circle, its 1 shard on the bottom
+// one. The chances stay in the "i". Sized from the card's width, so it is the same picture on every screen.
+const LUCKY_WHEEL_ORDER = [0, 5, 8, 9, 3, 1, 4, 6, 7, 2];
+// The middle of each circle on her picture, in % of its width and height, clockwise from the top (measured, 30 Nov).
+const LUCKY_WHEEL_SPOTS = [[49.8, 16.4], [69.9, 22.8], [81.6, 39.2], [81.6, 60.0], [69.6, 76.7],
+  [49.9, 83.1], [30.0, 76.9], [17.7, 60.4], [17.5, 39.2], [30.2, 22.9]];
+function luckyWheelPage(eventTypeId: string): string {
+  if (eventTypeId !== 'lucky-wheel') return '';
+  const rows = rewardsOf(eventTypeId, 'rates');
+  if (rows.length !== LUCKY_WHEEL_ORDER.length) return '';
+  const slots = LUCKY_WHEEL_ORDER.map((index, place) => {
+    const row = withGenerationHero(rows[index]);
+    const turn = place * 36;
+    // Each item and its count turn all the way with the slot, as in the game: upside down in the bottom half (Roxanne,
+    // 30 Nov: "Place the quantities like in game", "the items ... should be at the same angle as the text").
+    const textTurn = turn;
+    const [left, top] = LUCKY_WHEEL_SPOTS[place];
+    return `<div class="wheel-slot" style="left:${left}%;top:${top}%;--turn:${turn}deg" title="${escapeForPage(itemName(row.itemId) + ' ×' + row.quantity.toLocaleString('en-US'))}">` +
+      `${rewardTile({ ...row, quantity: 0, tile: 'none' })}</div>` +
+      `<span class="wheel-qty" style="--turn:${turn}deg;--text-turn:${textTurn}deg">${escapeForPage(rewardAmount(row.quantity))}</span>`;
+  }).join('');
+  return `<div class="lucky-wheel"><div class="wheel-ring">` +
+    `<img class="wheel-art" src="${escapeForPage(imageUrl('boards/lucky-wheel'))}" alt="">` + slots + '</div></div>';
 }
 
 // What an event's trades are paid in, written beside each trade (Tundra Trading Station).
@@ -1519,6 +1542,10 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
     { id: 'results', label: 'Results', html: options.resultsHtml },
     { id: 'mine', label: 'Mine', html: options.personalHtml }
   ].filter(tab => tab.html);
+  // The Lucky Wheel's wheel, as the game draws it, on top of its Rewards tab, the spin chests under it.
+  const wheel = luckyWheelPage(eventTypeId);
+  const rewardsTab = tabs.find(tab => tab.id === 'rewards');
+  if (wheel && rewardsTab) rewardsTab.html = wheel + rewardsTab.html;
   // A timeline that says no more than the head (the event's own start and end, nothing
   // inside) is left out when the event has other tabs: the date and time are at the top.
   const saysMoreThanHead = options.tree.rows.filter(row => !row.isEndRow).length > 1 ||

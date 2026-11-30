@@ -1113,4 +1113,28 @@
 .wish-cost { display: flex; align-items: center; justify-content: center; gap: 2.4cqw; font-size: 4.3cqw; font-weight: 800; }
 .wish-cost span { display: inline-flex; align-items: center; gap: 0.6cqw; }
 .wish-cost img { width: 6.6cqw; height: 6.6cqw; object-fit: contain; }
+/* The Lucky Wheel on Roxanne's picture of it: each reward on its circle, its count in its pill. Measured on her picture
+   (cut square round the wheel's middle): circles 33.5% of the width from the middle and 15% across, pills 24.9% from the
+   middle, 8.9% by 4%. Every size in the card's width (cqw), so phone, laptop and monitor show the same picture. */
+.lucky-wheel { container-type: inline-size; margin-bottom: 4cqw; }
+.wheel-ring { position: relative; width: 92cqw; aspect-ratio: 1; margin: 0 auto; }
+.wheel-art { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 1cqw 2cqw rgba(0, 0, 0, 0.4)); }
+.wheel-slot { position: absolute; width: 13.8cqw; height: 13.8cqw; margin: -6.9cqw 0 0 -6.9cqw; transform: rotate(var(--turn)); }
+.wheel-slot .reward-tile { width: 100%; height: 100%; border-radius: 50%; }
+/* The game's shine: a soft golden light round each item that follows its shape (Roxanne, 30 Nov: "Add the shine too", then
+   "it should follow the shape of the object", "A little stronger", "And golden"). */
+.wheel-slot .reward-tile img { filter: drop-shadow(0 0 0.9cqw rgba(255, 214, 102, 0.75)) drop-shadow(0 0 2cqw rgba(255, 196, 64, 0.45)); }
+/* Tilted with its slot, the item keeps the site's size, 75% of its circle (Roxanne, 30 Nov: "With them tilted i think
+   the bigger size works"). */
+/* The Mystery Pack's "?" at the game's size: its height half of the purple circle, as measured on the game's picture
+   (WOS Wiki in-game screenshot, 49%). */
+.wheel-slot .reward-tile img[src*="mystery-pack"] { inset: 20.5%; width: 59%; height: 59%; }
+/* The label on a see-through band across the circle, as in the game, not the dark shadow a square tile has (Roxanne,
+   30 Nov: "The black shadow on them is a problem", then "the transparent line ... Behind the 10k"). */
+.wheel-slot .tile-top { font-size: 2.6cqw; top: 2.4cqw; left: 50%; right: auto; transform: translateX(-50%);
+  padding: 0.4cqw 1cqw; background: rgba(10, 22, 44, 0.32); }
+.wheel-qty { position: absolute; left: 50%; top: 50%; width: 8.2cqw; height: 3.7cqw; margin: -1.85cqw 0 0 -4.1cqw;
+  display: flex; align-items: center; justify-content: center; font-size: 2.8cqw; font-weight: 800; line-height: 1;
+  color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  transform: rotate(var(--turn)) translateY(-22.9cqw) rotate(calc(var(--text-turn) - var(--turn))); }
 .rates-intro { margin: 0 4px; font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--text); }

@@ -57,6 +57,14 @@ export function eventsHeroOnDay(day: number): string | null {
   return generation === null ? null : HEROES_BY_GENERATION[generation - REWARD_GENERATIONS_BACK]?.events ?? null;
 }
 
+// The hero on the Lucky Wheel on a day: the hero of the state's own generation (WOS Wiki, Lucky Wheel, "Hero of a Gen":
+// Gen 11 Eleonora, Gen 12 Karol), or null when the generation is not known (Roxanne, 30 Nov: "The hero changes with each
+// generation").
+export function luckyWheelHeroOnDay(day: number): string | null {
+  const generation = generationOnDay(day);
+  return generation === null ? null : HEROES_BY_GENERATION[generation]?.luckyWheel ?? null;
+}
+
 // Puts the generation into an item's name ("Gen {generation} Custom Hero Widget
 // Chest"). Without a known generation, the generation is left out of the name.
 export function fillGeneration(text: string, day: number): string {
