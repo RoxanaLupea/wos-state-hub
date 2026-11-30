@@ -218,6 +218,17 @@ Level 1 of 20 points (0/20 seen). Free track and Battle Stars track (locked, bou
 | 3 | Gems 600 | Gems 1,500; 100 Enhancement XP Component 24; orange scroll with a hexagon 30 |
 | 4 | Gems 1,000 | Gems 2,500; Essence Stones 36; orange book 60 |
 | 5 | Gems 2,000 | Gems 5,000; grey chest 36; orange scroll 60 |
+Levels 6–10 (her screenshots 27 Nov 04:01 UTC, 23d 19:58 left; same tracks):
+| 6 | Gems 4,000 | Gems 10K; 100 Enhancement XP Component 48; orange book 90 |
+| 7 | Gems 4,000 | Gems 10K; Essence Stones 48; orange scroll 90 |
+| 8 | Gems 4,000 | Gems 10K; grey chest 60; orange book 120 |
+| 9 | Gems 4,000 | Gems 10K; 100 Enhancement XP Component 60; orange scroll 120 |
+| 10 | Gems 5,000 | Gems 12.5K; Essence Stones 72; orange book 150 |
+About Points: "Earn points through the following": Increases Hero Star Rating: Hervor; Karol; Ligeia (the three heroes
+of this run). A Hero Pack button opens the Value Hero Pack.
+Value Hero Pack (ends in 23d 19:58, so 21 Dec 00:00 UTC): Free Pack Gems 500; Hervor's Fortitude, Karol's Keenness,
+Ligeia's Precision, each 24,99 RON, 2,500 points, 1700%, once: that hero's shards 10, Gems 2,500, 100 VIP XP 25, secured
+resource chest 200 and the grey snowflake chest 1.
 Not on the site (the event has no rewards there yet); a two-track pass would be a new element.
 
 ## 26 Nov 2026 01:26 UTC, a calendar with a Snowbusters row (so most likely her 1252 account)
