@@ -63,6 +63,9 @@ notes/rules-and-open-items.md (game rules).
   each shows, and only then fill what is still missing from guides, WoSTools and Torxim, marked as such. Never build
   an event from guides while her screenshots of it sit unread. data/captures/screenshot-index.md lists every
   screenshot already read and what it shows.
+  At the end, compare what her screenshots show with the guides and list every change (Roxanne, 30 Nov: "we're going
+  to compare it with the guides and notice everything that's changed, so we understand how other events that we don't
+  have in game yet might change"), in data/captures/game-vs-guides.md, so events not seen in game yet can be estimated.
 - Use her Chrome (Claude in Chrome) to look things up and to see pictures on the web yourself:
   guides, in-game screenshots on guide sites. Never ask her to fetch what the browser can reach
   (27 Nov night: "Use the chrome from my pc ffs, why do you have it if not to use it so I don't
