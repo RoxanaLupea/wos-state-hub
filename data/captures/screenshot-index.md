@@ -53,7 +53,7 @@ Each burst: UTC time, count, first Drive file id, and what it shows once read. '
 - B048 11-26 18:21–18:21 UTC, 2 shots, first 1kpjSDvqtIJjrK30AMZcC1QPfXDSuTSWQ: Rally on a Lv.1 Raging Bear, 1252; nothing to file
 - B049 11-26 18:30–18:30 UTC, 1 shots, first 1GufleVztimpg4HRd4wUH1fFx-Jj9zEBB: Alliance entry approval, 1252; nothing to file
 - B050 11-26 20:20–20:21 UTC, 7 shots, first 1lMN8C_PBfEKJCg6yRt2vYW1_1KpXwc0K: Top-up Center, 1458: Conqueror Pack, Exclusive Gear, Custom Armament Chest, Artisan's Trove Charms Classic (adds a grey chest), Fishing timer (game-calendar.md, 26 Nov 20:20); 5 of 7 opened, the other 2 are the same tabs
-- B051 11-26 21:09–21:10 UTC, 12 shots, first 1wYIJ24ZBHqnQ8RdPWbb__NzT-SlN2Bzq: not read
+- B051 11-26 21:09–21:10 UTC, 12 shots, first 1wYIJ24ZBHqnQ8RdPWbb__NzT-SlN2Bzq: 1458 calendar: Icefire Warhymn League 30 Nov – 6 Dec (7 days; site has 6), Gourmet Quest, SvS Matchmaking 28–29 Nov (game-calendar.md, 26 Nov 21:09); 3 of 12 opened, the rest the same calendar scrolled
 - B052 11-27 03:11–03:11 UTC, 1 shots, first 16qdkBYRxFUO2sX7UXs5lR-iv6g_ywTcW: not read
 - B053 11-27 03:44–03:46 UTC, 12 shots, first 1E-WpkjJNcD_s7RUD5_Q-z65rWATKrJOl: not read
 - B054 11-27 04:01–04:02 UTC, 6 shots, first 1kDTQ1GT8DQ9askg2a9Fwp41mfwMZ-cRN: not read

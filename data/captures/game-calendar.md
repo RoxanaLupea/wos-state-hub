@@ -221,8 +221,7 @@ Level 1 of 20 points (0/20 seen). Free track and Battle Stars track (locked, bou
 Not on the site (the event has no rewards there yet); a two-track pass would be a new element.
 
 ## 26 Nov 2026 01:26 UTC, a calendar with a Snowbusters row (so most likely her 1252 account)
-Icefire Warhymn League 2026-11-30 00:00 – 12-06 24:00 (7 days; rewards a 30-day skin, two Lv.1 decorations); the site has
-1458's run as 30 Nov – 5 Dec (6 days, every 28 days). Not changed: this calendar is not 1458's.
+Icefire Warhymn League 2026-11-30 00:00 – 12-06 24:00 (7 days; rewards a 30-day skin, two Lv.1 decorations); 1458's own calendar shows the same 7 days (26 Nov 21:09 below).
 
 ## Backpack (her screenshot, 26 Nov 03:35 UTC)
 The blue chest with a "?" and a shield is the "10K Secured Resource Supply Chest": "Grants 10K Secured Meat, Wood, Coal,
@@ -241,4 +240,14 @@ chest, name not seen") looks like the 10K one; not renamed until she confirms.
   a grey chest with a snowflake ×1 (name not seen). The site had the first two from WoSTools and no chest; the chest is
   added and the rows are marked seen in game.
 - Fishing Tournament main screen (03:38 left, ends 27 Nov 00:00 UTC).
+
+## 26 Nov 2026 21:09–21:10 UTC, the 1458 calendar (her screenshots; Tundra Arms League row, no Snowbusters)
+- Icefire Warhymn League 2026-11-30 00:00 – 12-06 24:00 (7 days), "Starts in: 3d 02:50". The site has 6 days
+  (30 Nov – 5 Dec); waiting for her yes to make it 7.
+- Gourmet Quest 2026-11-24 00:00 – 11-30 24:00, "Find Gourmet Bags scattered all over the Tundra"; reward the Gourmet
+  Bag. Matches the site.
+- [State of Power] Matchmaking Phase 2026-11-28 00:00 – 11-29 24:00, "A battle between States!" (gems, a chest, a Lv.1
+  decoration). Matches the site (s-svsmm).
+- Hall of Heroism to 29 Nov, Harvest Festival Menu, Fishing to 26 Nov, Foundry Battle, Officer Project 25–26 and 29–30
+  Nov, Fortress, Hero's Mission: as on the site.
 
