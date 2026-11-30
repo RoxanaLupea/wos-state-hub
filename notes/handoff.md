@@ -28,10 +28,11 @@ options); Kasia's Wish House (catalog, schedule in the database, Rules tab). Her
 need to add the data, correctly, that means all the tabs for each of them and the packs, all of it ... using our templates
 ... don't show me, build them".
 Still to build, in this order:
-- Points and Targets from the WoSTools Daily Brief (/tmp/wostools/events.json; save it to data/captures/ first; 4 Furnace
-  tiers of 4 targets each, her tier is the second): Armament (two versions: Fire Crystal, Fri–Sat runs; Design Plan,
-  Mon–Tue runs; notes/rules-and-open-items.md "Armament Competition and Officer Project"), Officer Project's other version,
-  Brothers in Arms, Hall of Chiefs (not on the site), the King of ... events.
+- Done since: Armament and Officer Project split by version (her yes, 30 Nov 05:30; schedules moved in the database), with
+  points and targets; Brothers in Arms targets. Source data: data/captures/wostools-daily-brief.json (4 Furnace tiers of 4
+  targets each; her tier is the second, it matched her Officer Project screenshot).
+- Still from the Daily Brief: Hall of Chiefs (not on the site), the King of ... events, Champions' Eve, Plan your City,
+  Working Overtime, Power Up, Develop new tech, War Preparation, City Development, Grow your heroes, Stand of Arms.
 - Packs whose contents are not known: Custom Armament Chest (picks unknown), Mix & Match (picks unknown), Kasia's Wishful
   Packs, the Harvest packs, Value Hero Pack. The grey crate in Dawn Market and Artisan's Trove has no item or picture yet;
   Pet Food has no picture.

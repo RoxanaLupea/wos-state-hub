@@ -53895,5 +53895,145 @@
     "quantity": 5,
     "sortOrder": 8608,
     "source": "wostools"
+  },
+  {
+    "id": "rw-bia-targets-1-000-meat-1k",
+    "eventTypeId": "bia",
+    "list": "targets",
+    "itemId": "meat-1k",
+    "tile": "green",
+    "quantity": 80,
+    "sortOrder": 8609,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-bia-targets-1-000-wood-1k",
+    "eventTypeId": "bia",
+    "list": "targets",
+    "itemId": "wood-1k",
+    "tile": "green",
+    "quantity": 80,
+    "sortOrder": 8610,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-bia-targets-26-000-meat-10k",
+    "eventTypeId": "bia",
+    "list": "targets",
+    "itemId": "meat-10k",
+    "tile": "blue",
+    "quantity": 200,
+    "sortOrder": 8611,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-bia-targets-26-000-wood-10k",
+    "eventTypeId": "bia",
+    "list": "targets",
+    "itemId": "wood-10k",
+    "tile": "blue",
+    "quantity": 200,
+    "sortOrder": 8612,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-bia-targets-26-000-coal-10k",
+    "eventTypeId": "bia",
+    "list": "targets",
+    "itemId": "coal-10k",
+    "tile": "blue",
+    "quantity": 40,
+    "sortOrder": 8613,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-bia-targets-26-000-iron-10k",
+    "eventTypeId": "bia",
+    "list": "targets",
+    "itemId": "iron-10k",
+    "tile": "blue",
+    "quantity": 9,
+    "sortOrder": 8614,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-bia-targets-65-000-hero-xp-1k",
+    "eventTypeId": "bia",
+    "list": "targets",
+    "itemId": "hero-xp-1k",
+    "tile": "green",
+    "quantity": 12,
+    "sortOrder": 8615,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-bia-targets-65-000-speedup-construction-5m",
+    "eventTypeId": "bia",
+    "list": "targets",
+    "itemId": "speedup-construction-5m",
+    "tile": "green",
+    "quantity": 25,
+    "sortOrder": 8616,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-bia-targets-65-000-speedup-research-5m",
+    "eventTypeId": "bia",
+    "list": "targets",
+    "itemId": "speedup-research-5m",
+    "tile": "green",
+    "quantity": 25,
+    "sortOrder": 8617,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-bia-targets-65-000-speedup-training-5m",
+    "eventTypeId": "bia",
+    "list": "targets",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 25,
+    "sortOrder": 8618,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-bia-targets-130-000-shot-token",
+    "eventTypeId": "bia",
+    "list": "targets",
+    "itemId": "shot-token",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 8619,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-bia-targets-130-000-gems",
+    "eventTypeId": "bia",
+    "list": "targets",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 3500,
+    "sortOrder": 8620,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-bia-targets-130-000-mythic-exploration-manual",
+    "eventTypeId": "bia",
+    "list": "targets",
+    "itemId": "mythic-exploration-manual",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 8621,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-bia-targets-130-000-mythic-expedition-skill-manual",
+    "eventTypeId": "bia",
+    "list": "targets",
+    "itemId": "mythic-expedition-skill-manual",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 8622,
+    "source": "wostools"
   }
 ]
