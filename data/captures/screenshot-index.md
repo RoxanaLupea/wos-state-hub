@@ -29,10 +29,10 @@ Each burst: UTC time, count, first Drive file id, and what it shows once read. '
 - B024 11-24 00:26–00:26 UTC, 5 shots, first 1PdCFSTH46qEKtAuHMpI7XMRQwMtdylEm: Heroes list with S12–S5 marks, 1458; matches heroes.md
 - B025 11-24 08:15–08:15 UTC, 2 shots, first 1lyIub7ikq0-fyAVNLLj1CHnyx1Xr0yaH: Snowbusters Daily Missions (Fuel Usage), snowbusters.md; on the site as the Missions tab
 - B026 11-24 08:30–08:30 UTC, 5 shots, first 1yzZhckyCANbswENOlSqCxirsX5uB25tJ: Fishing Tournament Missions (Season and Daily) and main screen with the Bait tooltip (fishing.md, Missions); built on the site as the Missions tab; WoS Guru had 20,000 where the game has 25,000 (game-vs-guides.md)
-- B027 11-24 08:51–08:51 UTC, 6 shots, first 1pGZyjoK5iLyeG9KjAW2vR8X0hP-EYnmu: not read
-- B028 11-24 13:48–13:49 UTC, 2 shots, first 1DMcW3gyoSeB2bxmI7ZAQ2OGUkUIvbVYq: not read
-- B029 11-24 13:59–13:59 UTC, 1 shots, first 102LaXq0K8NDBPF_JSOabBLeKfAFLdGf3: not read
-- B030 11-24 18:04–18:04 UTC, 1 shots, first 1xYa4t4hMbIriep0z4ESk_XsDJPDdtvsG: not read
+- B027 11-24 08:51–08:51 UTC, 6 shots, first 1pGZyjoK5iLyeG9KjAW2vR8X0hP-EYnmu: Infantry, Lancer and Marksman camps, Exalted troops (1581 in training); matches troops.md
+- B028 11-24 13:48–13:49 UTC, 2 shots, first 1DMcW3gyoSeB2bxmI7ZAQ2OGUkUIvbVYq: Snowbusters Daily Missions, all claimable (24 Nov 13:48 UTC, refresh in 10:11); matches the site
+- B029 11-24 13:59–13:59 UTC, 1 shots, first 102LaXq0K8NDBPF_JSOabBLeKfAFLdGf3: Canyon Clash main screen, voting ends 25 Nov 00:00 UTC (game-calendar.md); fits the calendar
+- B030 11-24 18:04–18:04 UTC, 1 shots, first 1xYa4t4hMbIriep0z4ESk_XsDJPDdtvsG: Rally on a Lv. 1 Raging Bear, state 1252 account ([dub]); nothing to file
 - B031 11-24 22:13–22:13 UTC, 3 shots, first 1DTO3Fckx-ImC2I4d_iBnnlNWSjHiLoRc: not read
 - B032 11-25 11:52–11:52 UTC, 2 shots, first 1Bz4K7woE4WfVTkBcI73a1_j37_c1VeEF: not read
 - B033 11-25 19:33–19:33 UTC, 1 shots, first 1thdo2oCXo6u4tBCt0CnxNo5joaZTtPs_: not read

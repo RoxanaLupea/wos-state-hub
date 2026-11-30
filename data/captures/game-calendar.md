@@ -173,3 +173,8 @@ Not on the site; facts only.
   00:00 UTC (a week). Challenge List: 5 opponents, "Daily challenges: 4" with a + button, Free Refresh, and a Daily
   Challenges chest at 1/5.
 
+## Canyon Clash (her screenshot, 24 Nov 2026 13:59 UTC; state not shown)
+Main screen: Stormrage, Flameguard and Iceguard; buttons Tutorial, Rewards, Shop, Battle Results. "Voting Ends In
+10:00:10", "Select time slots and vote", so voting ends Wed 25 Nov 00:00 UTC. Fits the calendar's run (s-canyon,
+Mon 23 – Sat 28 Nov). Rules, rewards and shop not opened in this screenshot.
+
