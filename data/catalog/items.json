@@ -1276,7 +1276,8 @@
     "id": "rally-chest"
   },
   {
-    "id": "rally-troops-orange"
+    "id": "rally-troops-orange",
+    "imageFile": "items/svs-troops-blue.png"
   },
   {
     "id": "rally-chef"
@@ -1303,7 +1304,8 @@
     "id": "troop-down-infantry"
   },
   {
-    "id": "steel"
+    "id": "steel",
+    "imageFile": "items/steel.png"
   },
   {
     "id": "snowbuster-toolkit"
@@ -1375,7 +1377,7 @@
   },
   {
     "id": "resource-chest-purple-unnamed",
-    "imageFile": "items/resource-chest-purple-unnamed.png"
+    "imageFile": "items/custom-resource-chest-lvl-3.png"
   },
   {
     "id": "wishful-crate-grey",
@@ -1399,11 +1401,11 @@
   },
   {
     "id": "red-pouch-unnamed",
-    "imageFile": "items/red-pouch-unnamed.png"
+    "imageFile": "items/lucky-pouch.png"
   },
   {
     "id": "kasia-milestone-chest",
-    "imageFile": "items/kasia-milestone-chest.png"
+    "imageFile": "items/custom-mythic-hero-gear-chest.png"
   },
   {
     "id": "kasia-milestone-chest-400"

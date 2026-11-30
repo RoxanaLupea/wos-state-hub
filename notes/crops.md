@@ -118,13 +118,14 @@ where it overlaps), GrabCut against the tile's fitted background, a soft edge wi
 |---|---|---|
 | wish-voucher.png | Wish Voucher | harvests-and-feasts/2026-11-27 Wishful Pack (Pack 2) |
 | wishful-crate-grey.png, -green, -blue, -purple, -gold | the crates with a snowflake in Wishful Packs 1–5, names not seen | same screenshot |
-| red-pouch-unnamed.png | red pouch, Wishful Packs 3–5, name not seen | same screenshot (Pack 3) |
-| resource-chest-purple-unnamed.png | purple resource chest, Wishful Packs, name not seen | same screenshot (Pack 2) |
 | dream-mark.png | Dream Mark | Kasia's Wish House Reward Rates, 27 Nov |
 | snowbuster-fuel.png | Fuel (yellow lantern, named from the picture) | snowbusters/2026-11-24-daily-missions-1.png |
 | fantasy-aquarium.png | Fantasy Aquarium (the game's "Lv.1" label taken off) | fishing/2026-11-24-missions-season-1.png |
 | rare-general-hero-shard.png | Rare General Hero Shard (blue puzzle) | trading-station/2026-11-23-obtain-vouchers-1.png |
 | rare-exploration-manual.png | Rare Exploration Manual | same screenshot |
 | rare-expedition-skill-manual.png | Rare Expedition Skill Manual | same screenshot |
-| kasia-milestone-chest.png | the chest at 200 wishes, Kasia's Wish Milestones, name not seen | harvests-and-feasts, 29 Nov 14:25:58 (Wish House) |
 | kasia-wish-gift.png | the Sincere Wish gift in the middle of Kasia's board (the game's 'Wishes Made' text under it cut off, its bottom faded) | harvests-and-feasts, 29 Nov 14:25:58 |
+Replaced by pictures the repo already had (same picture, compared 30 Nov): red pouch = items/lucky-pouch.png, purple
+resource chest = items/custom-resource-chest-lvl-3.png, Kasia's 200-wish chest = items/custom-mythic-hero-gear-chest.png,
+Steel = items/steel.png, Gourmet Rally's orange troops = items/svs-troops-blue.png.
+
