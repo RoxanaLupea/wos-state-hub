@@ -105,3 +105,5 @@ Total ranking (143941/946): banner "Reach target points requirements for guarant
  51-100: 3-day card 1 (purple), 5, 2,000, 6, 3
  => CHANGED from 2024 (top 50, shards 100/50/25/15/10, gems 40,000/24,000/14,400/9,000/4,000, construction/research/training 15/10/9/7/5).
 Also in this batch: Icefire Warhymn League rules (143526, 143531) — not KoM.
+Fiesta Sale (her screenshots 12:40 UTC 29 Nov, packs/2026-11-29-1240-fiesta-sale*.png): a caravan pack, not a Harvests and
+Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is not identified.

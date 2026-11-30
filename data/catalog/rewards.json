@@ -84009,5 +84009,104 @@
     "tile": "blue",
     "quantity": 3,
     "sortOrder": 11408
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-targets-fertile-treasure-gourmet-bag",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "targets",
+    "itemId": "gourmet-bag",
+    "tile": "orange",
+    "quantity": 100,
+    "sortOrder": 11409
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-targets-fertile-treasure-fire-crystal",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "targets",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 50,
+    "sortOrder": 11410
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-targets-fertile-treasure-mythic-general-hero-shard",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "targets",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 11411
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-targets-fertile-treasure-skin-token",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "targets",
+    "itemId": "skin-token",
+    "tile": "orange",
+    "quantity": 100,
+    "sortOrder": 11412
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-targets-row-1-chest-gourmet-bag",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "targets",
+    "itemId": "gourmet-bag",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 11413
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-targets-row-1-chest-skin-token",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "targets",
+    "itemId": "skin-token",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 11414
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-targets-row-1-chest-fire-crystal",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "targets",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 8,
+    "sortOrder": 11415
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-targets-column-2-chest-gourmet-bag",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "targets",
+    "itemId": "gourmet-bag",
+    "tile": "orange",
+    "quantity": 30,
+    "sortOrder": 11416
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-targets-column-2-chest-skin-token",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "targets",
+    "itemId": "skin-token",
+    "tile": "orange",
+    "quantity": 20,
+    "sortOrder": 11417
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-targets-column-2-chest-fire-crystal",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "targets",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 15,
+    "sortOrder": 11418
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-targets-column-2-chest-mythic-exploration-manual",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "targets",
+    "itemId": "mythic-exploration-manual",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 11419
   }
 ]

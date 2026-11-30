@@ -11119,5 +11119,16 @@
   "reward.rw-king-of-the-meadows-ranking-total-51-100-mythic-general-hero-shard.rowLabel": "51–100",
   "reward.rw-king-of-the-meadows-ranking-total-51-100-gems.rowLabel": "51–100",
   "reward.rw-king-of-the-meadows-ranking-total-51-100-speedup-general-1h.rowLabel": "51–100",
-  "reward.rw-king-of-the-meadows-ranking-total-51-100-speedup-training-1h.rowLabel": "51–100"
+  "reward.rw-king-of-the-meadows-ranking-total-51-100-speedup-training-1h.rowLabel": "51–100",
+  "reward.rw-harvest-fertile-symphony-targets-fertile-treasure-gourmet-bag.rowLabel": "Fertile Treasure",
+  "reward.rw-harvest-fertile-symphony-targets-fertile-treasure-fire-crystal.rowLabel": "Fertile Treasure",
+  "reward.rw-harvest-fertile-symphony-targets-fertile-treasure-mythic-general-hero-shard.rowLabel": "Fertile Treasure",
+  "reward.rw-harvest-fertile-symphony-targets-fertile-treasure-skin-token.rowLabel": "Fertile Treasure",
+  "reward.rw-harvest-fertile-symphony-targets-row-1-chest-gourmet-bag.rowLabel": "Row 1 chest",
+  "reward.rw-harvest-fertile-symphony-targets-row-1-chest-skin-token.rowLabel": "Row 1 chest",
+  "reward.rw-harvest-fertile-symphony-targets-row-1-chest-fire-crystal.rowLabel": "Row 1 chest",
+  "reward.rw-harvest-fertile-symphony-targets-column-2-chest-gourmet-bag.rowLabel": "Column 2 chest",
+  "reward.rw-harvest-fertile-symphony-targets-column-2-chest-skin-token.rowLabel": "Column 2 chest",
+  "reward.rw-harvest-fertile-symphony-targets-column-2-chest-fire-crystal.rowLabel": "Column 2 chest",
+  "reward.rw-harvest-fertile-symphony-targets-column-2-chest-mythic-exploration-manual.rowLabel": "Column 2 chest"
 }
