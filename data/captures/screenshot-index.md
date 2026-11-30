@@ -11,11 +11,11 @@ Each burst: UTC time, count, first Drive file id, and what it shows once read. '
 - B006 11-23 00:02–00:02 UTC, 1 shots, first 1aoNiSY5BXR6ktWiKfWYMz86oanb9btZD: not read
 - B007 11-23 00:04–00:04 UTC, 1 shots, first 1Xl0iVVEVjlNWESu901v1CuXOe2_51DZj: not read
 - B008 11-23 00:06–00:06 UTC, 1 shots, first 1TDyimFm-dnQlAGgPfpvuBFw07dZwzDtP: not read
-- B009 11-23 00:27–00:28 UTC, 12 shots, first 1s_UISqQbjp7wkTfJdnqxey8IAkwIKFbG: not read
-- B010 11-23 00:34–00:35 UTC, 20 shots, first 1J8910g_98kSJ2rOM3cgaRpBE89XIyMek: not read
+- B009 11-23 00:27–00:28 UTC, 12 shots, first 1s_UISqQbjp7wkTfJdnqxey8IAkwIKFbG: Snowbusters Area Rewards 1–24, rules (snowbusters.md, on the site)
+- B010 11-23 00:34–00:35 UTC, 20 shots, first 1J8910g_98kSJ2rOM3cgaRpBE89XIyMek: Alliance Mobilization: League Tier (Legendary), rules, Alliance Monuments Legendary up to 49,000 (alliance-mobilization.md); rest of the burst not read
 - B011 11-23 01:28–01:28 UTC, 1 shots, first 1oPiNiFCfSm5VlwjDRUtoR0YNdqdC90mS: not read
 - B012 11-23 02:13–02:15 UTC, 11 shots, first 1DWfdPtEH4olp1NgxN-qYZiGNxpYfhtPP: not read
-- B013 11-23 02:17–02:20 UTC, 21 shots, first 1qLdG55ilDeoDOaaE-d98zhS-PwBJncPk: not read
+- B013 11-23 02:17–02:20 UTC, 21 shots, first 1qLdG55ilDeoDOaaE-d98zhS-PwBJncPk: Mix & Match, all 5 chests and picks (game-calendar.md, on the site); last shots of the burst not read
 - B014 11-23 03:14–03:14 UTC, 1 shots, first 1Htq1ZyDmYwFmMF5Z5afuRuy52lTb0bba: not read
 - B015 11-23 03:19–03:19 UTC, 2 shots, first 1ouzqwYHAt6c5nk9TZ8UTA1hBSDklicUI: not read
 - B016 11-23 04:21–04:21 UTC, 1 shots, first 1O4nx7iLzT2neYz7kcakDUOVRzGz5TGOJ: not read
@@ -97,10 +97,10 @@ Each burst: UTC time, count, first Drive file id, and what it shows once read. '
 - B092 11-29 11:46–11:46 UTC, 3 shots, first 1qIpWg5PYY5eUaZyMWVTZcJkgGhPhfAVY: not read
 - B093 11-29 11:52–11:53 UTC, 6 shots, first 1vtz9G9_joVKz2WHcofJ8HZ3UHHDxyVPA: not read
 - B094 11-29 12:11–12:11 UTC, 1 shots, first 1a4POk9k4QrML0qa9SgaM3Afb-Xr-20ei: not read
-- B095 11-29 12:12–12:15 UTC, 27 shots, first 1muhnV_riNHw_O3HnSOULPq0bE5cJdVKz: not read
-- B096 11-29 12:18–12:20 UTC, 20 shots, first 12hzSr5q22bSTpaqy2bwrFNaHCq0LDRvA: not read
-- B097 11-29 12:23–12:27 UTC, 36 shots, first 1JdrQvlQhifiCj2yaQ1UphCQIN6mTyns-: not read
-- B098 11-29 12:35–12:40 UTC, 56 shots, first 1DThttO_VGALqdywiK-jZiUe8v6AZbhkP: not read
+- B095 11-29 12:12–12:15 UTC, 27 shots, first 1muhnV_riNHw_O3HnSOULPq0bE5cJdVKz: first shot only: SvS State Points ratio by Furnace level
+- B096 11-29 12:18–12:20 UTC, 20 shots, first 12hzSr5q22bSTpaqy2bwrFNaHCq0LDRvA: first shot only: Alliance Mobilization main screen (29 Nov)
+- B097 11-29 12:23–12:27 UTC, 36 shots, first 1JdrQvlQhifiCj2yaQ1UphCQIN6mTyns-: Harvest Festival Menu, Gourmet Rally all 21 levels and rules, Kasia's Wish House board and rates (harvests-and-feasts.md); rest not read
+- B098 11-29 12:35–12:40 UTC, 56 shots, first 1DThttO_VGALqdywiK-jZiUe8v6AZbhkP: King of the Meadows 2026 every tab, Fertile Symphony, Fiesta Sale, Icefire rules (harvests-and-feasts.md)
 - B099 11-29 13:14–13:14 UTC, 1 shots, first 1jyRAOTexjVWEreYyGDeytuKGRoyjyyNJ: not read
 - B100 11-29 13:16–13:18 UTC, 10 shots, first 1y4-iWzPIBfEvKk3H52tohfrNJyevz-Tr: not read
 - B101 11-29 15:23–15:24 UTC, 11 shots, first 15sD62CpxfI_9dixxEbU3bcLiPwPqNIa4: not read

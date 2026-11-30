@@ -67,3 +67,35 @@ Other tiers not sent yet.
 The book with crossed swords is read as Mythic Exploration Manual and the book with a flag
 as Mythic Expedition Skill Manual, by matching the item pictures. The purple puzzle piece
 is not named yet.
+
+## Alliance Monuments, League Tier Legendary (her screenshots 23 Nov 2026 02:34 UTC; account in a Legendary alliance)
+Source: screenshots branch alliance-mobilization/2026-11-23-*. "Baldur's Acclaim": Personal Points 1,500 / 3,000 / 5,000
+give three chests (blue, silver, gold). Alliance Points 10,338 at the time. Each level: alliance reward, then the Personal
+Points it needs, then the personal rewards. Item names as in the Senior table above (book with a flag = Mythic Expedition
+Skill Manual, grey book = Mythic Exploration Manual, key = Gold Key, pink ticket = Custom Mission Voucher).
+| Points | Alliance reward | Needs | Personal rewards |
+|---|---|---|---|
+| 600 | 1h Construction ×1 | 20 | Strength in Unity ×1, 10K Wood ×10 |
+| 1,200 | 1h Training ×1 | 20 | Gems 100, 10K Iron ×10 |
+| 2,000 | 1h Research ×1 | 60 | Strength in Unity ×1, 5K Hero XP ×25 |
+| 3,000 | Mythic Exploration Manual ×1 | 60 | Mythic Expedition Skill Manual ×1, 10K Meat ×30 |
+| 4,000 | Gold Key ×1 | 120 | Gold Key ×2, Custom Mission Voucher ×1 |
+| 5,000 | Mythic Exploration Manual ×1 | 120 | Gems 300, Gold Key ×2 |
+| 6,000 | 5K Hero XP ×20 | 240 | 10K Iron ×20, Fire Crystal ×2 |
+| 7,000 | Gold Key ×1 | 240 | Strength in Unity ×1, Mythic Expedition Skill Manual ×2 |
+| 8,000 | Mythic Exploration Manual ×1 | 240 | 5K Hero XP ×15, 10K Iron ×20 |
+| 9,000 | Mythic Exploration Manual ×2 | 240 | 1h Training ×4, 10K Meat ×40 |
+| 10,000 | 5K Hero XP ×25 | 300 | Gold Key ×2, 10K Wood ×40 |
+| 12,000 | Fire Crystal ×3 | 300 | Strength in Unity ×2, 10K (resource cut off) ×50 |
+| 14,000 | Gems 800 | 300 | 10K Meat ×40, 1h Research ×5 |
+| 16,000 | Mythic Exploration Manual ×2 (orange book, crossed swords) | 300 | 1h Training ×8, 1h Construction ×5 |
+| 20,000 | purple puzzle piece ×20 | 300 | 5K Hero XP ×25, 1h Training ×5 |
+| 25,000 | 1h Training ×7 | 400 | 1h Training ×5, Fire Crystal ×6 |
+| 30,000 | Mythic Expedition Skill Manual ×2 | 400 | Gems 1,000, Custom Mission Voucher ×1 |
+| 35,000 | 1h Research ×4 | 600 | 1h Research ×8, Mythic Exploration Manual ×3 |
+| 42,000 | Gems 1,000 | 600 | Mythic Expedition Skill Manual ×2, 5K Hero XP ×50 |
+| 49,000 | 1h Construction ×4 | 1,100 | 1h Construction ×10, purple puzzle piece ×20 |
+Levels above 49,000: in the next screenshots of this burst, still to read.
+Compared with the Senior table: Legendary starts at 600 points (Senior 100), its 2,000 level gives 25 Hero XP (Senior 10).
+Rules (02:34): match the 22 Nov text; also "Rewards are tallied on Sundays at UTC 00:00", R4+ refresh public missions,
+1 exclusive mission a day gives 200%, Custom Mission Voucher missions give double the first time each day then 120%.
