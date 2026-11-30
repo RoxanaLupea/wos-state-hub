@@ -331,3 +331,5 @@ Table Reward tab ("Dine at a table for a reward. Better table offers greater foo
 - Rustic: Essence Stones ×1 2%, 100 Enhancement XP Component ×2 5%, 1h General Speedup ×2 18%, 1h General Speedup ×1
   35%, 100 Gems ×2 40%.
 Each table's rates add up to 100%.
+- Harvest Festival Leaderboard (trophy button): she confirmed (1 Dec 01:55 local) that it is the Harvest Festival
+  Menu's alliance ranking already captured above; nothing new in it.

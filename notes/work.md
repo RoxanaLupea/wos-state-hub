@@ -7,7 +7,7 @@ idea, bug and question is a Jira ticket (project WSH). Update this file whenever
 
 0. Harvests and Feasts 2026: every part captured from her screenshots on 1 Dec (data/captures/harvests-and-feasts.md),
    Feast Overview and table rewards captured; still unseen on the Harvest Festival page (1 Dec 00:01 - 2 Dec 00:01
-   UTC): the "!" rules, the Leaderboard, the end of Feast Overview (Dined / Uneaten), and what Go opens (the feast
+   UTC): the "!" rules, the end of Feast Overview (Dined / Uneaten), and what Go opens (the feast
    building, Extra Course price).
    Packs 2+ of each series only from Torxim (the game shows one pack at a time). Next: build its parts on the site
    from their models (Menu: ranking + targets; Rally: reward tracks; Fertile Symphony: board; Top-up: targets).
