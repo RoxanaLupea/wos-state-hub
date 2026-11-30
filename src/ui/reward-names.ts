@@ -28,11 +28,12 @@ export const REWARD_TABS: [string, string][] = [
 export const EVENT_REWARD_TABS: Record<string, [string, string][]> = {
   'alliance-championship': [['group', 'Tier Rewards'], ['ko', 'KO Rewards']],
   fishing: [['club', 'Ice Fishing Club'], ['ranking', 'Ranking Rewards']],
-  koi: [['targets', 'Target Points'], ['medals', 'Medal of Honor'], ['ranking', 'Ranking']],
-  'crazy-joe': [['targets', 'Defense Point'], ['ranking', 'Ranking']],
-  frostfire: [['targets', 'Gathering Rewards'], ['ranking', 'Ranking Rewards']],
-  'defeat-beasts': [['targets', 'Target Points'], ['ranking', 'Honor Ranking']],
-  // Ranking, then Target Points, each a tab inside Rewards (Roxanne, 30 Nov: "Rewards / Ranking | target points").
+  koi: [['ranking', 'Ranking'], ['targets', 'Target Points'], ['medals', 'Medal of Honor']],
+  'crazy-joe': [['ranking', 'Ranking'], ['targets', 'Defense Point']],
+  frostfire: [['ranking', 'Ranking Rewards'], ['targets', 'Gathering Rewards']],
+  'defeat-beasts': [['ranking', 'Ranking'], ['targets', 'Target Points']],
+  // Every event with ranking and point targets: Ranking first, then the targets, each a tab inside Rewards (Roxanne,
+  // 30 Nov: "Rewards / Ranking | target points", then "Yes, all of them").
   'armament-fc': [['ranking', 'Ranking'], ['targets', 'Target Points']],
   'armament-plan': [['ranking', 'Ranking'], ['targets', 'Target Points']],
   'officer-stone': [['ranking', 'Ranking'], ['targets', 'Target Points']],

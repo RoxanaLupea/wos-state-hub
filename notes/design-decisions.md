@@ -2357,4 +2357,5 @@ alliance-time forms it opened go to the admin menu (to be designed).
 - Events with ranking and point targets (Armament, Officer Project, Brothers in Arms): Rewards holds two tabs, Ranking then
   Target Points (Roxanne, 30 Nov: "Rewards / Ranking | target points"). The point targets are the minimum rewards, not
   the event's rewards ("You are confusing the daily chests, that have a threshold as the rewards when these events have
-  ranking rewards, we want both").
+  ranking rewards, we want both"). The same for every event with ranking and point targets: Defeat nearby beasts, King of
+  Icefield, Crazy Joe, Frostfire Mine ("Yes, all of them").

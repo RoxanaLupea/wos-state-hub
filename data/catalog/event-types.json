@@ -111,7 +111,8 @@
     "color": "#EDC650",
     "colorEnd": "#D69A34",
     "icon": "crown",
-    "sortOrder": 7
+    "sortOrder": 7,
+    "rewardListTabs": true
   },
   {
     "id": "sunfire",
@@ -230,7 +231,8 @@
     "timesRow": "Crazy Joe Attack",
     "groupWord": "Time",
     "timesName": "alliance",
-    "timesRepeatDays": 14
+    "timesRepeatDays": 14,
+    "rewardListTabs": true
   },
   {
     "id": "foundry",
@@ -294,7 +296,8 @@
     "colorEnd": "#7A6AD8",
     "icon": "flame",
     "slotTimes": "02:00,05:00,11:00,14:00,16:00,18:00,21:00",
-    "sortOrder": 16
+    "sortOrder": 16,
+    "rewardListTabs": true
   },
   {
     "id": "wild-brawl",
@@ -390,7 +393,8 @@
     "color": "#D8C49A",
     "colorEnd": "#A8805A",
     "icon": "paw",
-    "sortOrder": 25
+    "sortOrder": 25,
+    "rewardListTabs": true
   },
   {
     "id": "heros-mission",
