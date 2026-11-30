@@ -294,3 +294,8 @@ Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is n
   General Hero Shard ×2, Skin Token ×100. Which board cell holds which mission is not recorded.
 - Gourmet Rally Lv 15: the 14-day city skin is Golden Kingdom Ruins (14-Day), the same skin as the Lv 5 3-day one
   (Roxanne, 1 Dec 01:46 local: "It's the same city skin, 3 and 14 days").
+- Fertile Symphony chests, every one tapped (her screenshots 1 Dec 01:46-01:47 local): the 5 row chests (right side)
+  each Gourmet Bag ×10, Skin Token ×10, Fire Crystal ×8. Column chests (under the board): left Gourmet Bag ×30, Skin
+  Token ×20, Fire Crystal ×15, Mythic Exploration Manual ×2; middle the same as the left; right Gourmet Bag ×30, Skin
+  Token ×20, Fire Crystal ×15, Mythic Expedition Skill Manual ×4. Corner: Fertile Treasure (Gourmet Bag ×100, Fire
+  Crystal ×50, Mythic General Hero Shard ×2, Skin Token ×100).
