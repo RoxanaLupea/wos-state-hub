@@ -111,8 +111,9 @@ The emblems are the same in every tier (Champion's, Epic, Legend's); only the ti
 
 # Event items (30 Nov 2026), in public/images/items/, not checked yet
 
-Roxanne, 30 Nov: "Crop them yourself for now and add them to the list". Cut with /home/claude/scripts/crop_tile.py
-(tile background and count taken off); a few have small specks left where the count touched the picture.
+Roxanne, 30 Nov: "Crop them yourself for now and add them to the list", then "Just do a better job at cropping". Recut
+the same day with /home/claude/scripts/crop_item.py: the count painted over (from the tile around it, or from the picture
+where it overlaps), GrabCut against the tile's fitted background, a soft edge with the tile's colour taken out of it.
 | File | What | From |
 |---|---|---|
 | wish-voucher.png | Wish Voucher | harvests-and-feasts/2026-11-27 Wishful Pack (Pack 2) |
@@ -125,4 +126,4 @@ Roxanne, 30 Nov: "Crop them yourself for now and add them to the list". Cut with
 | rare-general-hero-shard.png | Rare General Hero Shard (blue puzzle) | trading-station/2026-11-23-obtain-vouchers-1.png |
 | rare-exploration-manual.png | Rare Exploration Manual | same screenshot |
 | rare-expedition-skill-manual.png | Rare Expedition Skill Manual | same screenshot |
-
+| kasia-milestone-chest.png | the chest at 200 wishes, Kasia's Wish Milestones, name not seen | harvests-and-feasts, 29 Nov 14:25:58 (Wish House) |

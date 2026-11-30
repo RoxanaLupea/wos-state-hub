@@ -1399,5 +1399,12 @@
   {
     "id": "red-pouch-unnamed",
     "imageFile": "items/red-pouch-unnamed.png"
+  },
+  {
+    "id": "kasia-milestone-chest",
+    "imageFile": "items/kasia-milestone-chest.png"
+  },
+  {
+    "id": "kasia-milestone-chest-400"
   }
 ]

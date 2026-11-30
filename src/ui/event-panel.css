@@ -1030,16 +1030,28 @@
   box-sizing: border-box; border: 2px solid color-mix(in srgb, var(--event-color) 70%, white); cursor: pointer;
   font: italic 800 15px/1 Georgia, 'Times New Roman', serif; color: var(--text); background: rgba(255, 255, 255, 0.08); }
 .rates-i:hover { background: rgba(255, 255, 255, 0.16); }
-.rates-box { --section: var(--event-color); width: min(420px, calc(100% - 40px)); max-height: min(80dvh, 720px); margin: auto;
-  flex-direction: column; gap: 10px; padding: 16px 14px 14px; box-sizing: border-box; color: var(--text);
-  background: var(--popup-glass); box-shadow: var(--popup-edge), var(--glass-shadow);
-  border-top-color: color-mix(in srgb, var(--event-color) 45%, transparent); overflow: hidden; }
-.rates-box[open] { display: flex; }
+.rates-box { --section: var(--event-color); position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; max-height: 82vh;
+  margin: 0; flex-direction: column; padding: 0 14px 14px; box-sizing: border-box; color: var(--text); overflow: hidden;
+  border-radius: 22px 22px 0 0; border: 1px solid var(--glass-border); border-bottom: none;
+  border-top-color: color-mix(in srgb, var(--event-color) 45%, transparent);
+  background: var(--popup-glass); box-shadow: var(--popup-edge), 0 -16px 40px rgba(0, 0, 0, 0.5); }
+.rates-box[open] { display: flex; animation: rates-up 0.22s ease-out; }
+@keyframes rates-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 .rates-box::backdrop { background: rgba(5, 8, 16, 0.55); }
-.rates-head { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+.rates-grab { flex: none; width: 40px; height: 4px; margin: 8px auto 8px; border-radius: 2px; background: var(--glass-border); }
+/* On a computer it takes the event card's place, an X to go back (Roxanne, 30 Nov: "It should pop up above the card, I
+   think, or just replace it and have an X instead"): main.ts sets its box to the card's. */
+@media (min-width: 1000px) {
+  .rates-box { inset: auto; max-height: none; border-radius: var(--radius); border-bottom: 1px solid var(--glass-border);
+    padding: 16px 14px 14px; box-shadow: var(--popup-edge), var(--glass-shadow); }
+  .rates-box[open] { animation: none; }
+  .rates-box::backdrop { background: transparent; }
+  .rates-grab { display: none; }
+}
+.rates-head { flex: none; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
 .rates-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
 .rates-close { font-size: 26px; line-height: 1; padding: 0 4px; cursor: pointer; color: var(--text-muted); background: none; border: none; }
-.rates-scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; display: flex; flex-direction: column; gap: 20px; }
+.rates-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; display: flex; flex-direction: column; gap: 20px; }
 .rates-scroll::-webkit-scrollbar { display: none; }
 .rates-section { display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; flex: none; }
 .rates-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px;
@@ -1050,3 +1062,29 @@
 .rates-name { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; }
 .rates-chance { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .rates-close:focus, .rates-box:focus { outline: none; }
+
+/* Kasia's Wish House: the game's board (Roxanne, 30 Nov). The wish milestones on a line with their counts under them, a
+   4 by 4 board with the Sincere Wish in its middle 2 by 2, the corners' rare rewards lit, then what a wish costs. */
+.wish-house { display: flex; flex-direction: column; gap: 12px; }
+.wish-milestones { display: flex; justify-content: space-between; gap: 6px; padding: 0 4px 10px; position: relative; }
+.wish-milestones::after { content: ''; position: absolute; left: 26px; right: 26px; bottom: 30px; height: 4px; border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14); z-index: 0; }
+.wish-milestone { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.wish-milestone > span:last-child { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.wish-board { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); aspect-ratio: 1; gap: 8px; padding: 10px; border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06); }
+.wish-middle { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; padding: 10px; border-radius: 12px; text-align: center;
+  background: color-mix(in srgb, var(--event-color) 30%, rgba(255, 255, 255, 0.06)); }
+.wish-middle b { font-size: 16px; font-weight: 800; }
+.wish-middle span { font-size: 12px; font-weight: 600; color: var(--text-muted); line-height: 1.35; }
+.wish-cell { position: relative; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08); }
+.wish-cell.rare { background: color-mix(in srgb, var(--event-color) 28%, rgba(255, 255, 255, 0.08));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--event-color) 55%, white); }
+.wish-cell .reward-tile { width: 64%; height: 64%; }
+.wish-qty { position: absolute; right: 7px; bottom: 4px; font-size: 13px; font-weight: 800; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
+.wish-cost { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 800; }
+.wish-cost span { display: inline-flex; align-items: center; gap: 2px; }
+.wish-cost img { width: 22px; height: 22px; object-fit: contain; }
+@media (min-width: 1000px) { .wish-house { width: 100%; max-width: 400px; margin: 0 auto; } }

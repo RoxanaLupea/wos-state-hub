@@ -2157,6 +2157,12 @@ document.addEventListener('click', event => {
   if (opener) {
     const dialog = opener.nextElementSibling;
     if (dialog instanceof HTMLDialogElement) {
+      // On a computer it covers the event card; on a phone it comes up from the bottom (event-panel.css).
+      const card = opener.closest<HTMLElement>('.event-page');
+      if (card && window.matchMedia('(min-width: 1000px)').matches) {
+        const place = card.getBoundingClientRect();
+        Object.assign(dialog.style, { left: place.left + 'px', top: place.top + 'px', width: place.width + 'px', height: place.height + 'px' });
+      } else dialog.removeAttribute('style');
       dialog.showModal();
       dialog.dispatchEvent(new Event('rates-open'));
     }
@@ -2164,6 +2170,10 @@ document.addEventListener('click', event => {
   }
   if (target.closest('[data-rates-close]')) target.closest('dialog')?.close();
   else if (target instanceof HTMLDialogElement && target.classList.contains('rates-box')) target.close();
+});
+// A resized window moves the card: close Reward Rates rather than leave it over the wrong place.
+window.addEventListener('resize', () => {
+  for (const dialog of Array.from(document.querySelectorAll<HTMLDialogElement>('dialog.rates-box[open]'))) dialog.close();
 });
 
 function watchScrollEdges(app: HTMLElement): void {

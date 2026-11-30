@@ -158,4 +158,9 @@ Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is n
     5 / 10 / 15; Call rally and hunt down 3 / 10 / 30 Polar Terrors: voucher 1 / 2 / 3; Finish 5 / 15 / 30 / 50 Intel
     Missions: voucher 1 / 2 / 2 / 3.
   On the site: Rewards (Reward Rates), Packs, Missions (Commissions) and Shop tabs.
+- Kasia's Wish House board (her screenshot 29 Nov 14:25:58 UTC): rows Dream Mark ×1,250 / Mythic General Hero Shard ×1 /
+  Essence Stones ×1 / Dream Mark ×750; 3h General Speedup ×1, [gift: Wishes Made 17/100], 100 Enhancement XP ×5; 100
+  Enhancement XP ×1, [gift], Fire Crystal ×1; Dream Mark ×250 / 1,000 Gems ×1 / Lucky Hero Gear Chest ×1 / Dream Mark ×500.
+  Tip: "For every 100 wishes made, you can make a Sincere Wish once." Make a Wish costs Wish Voucher ×1. The 400-wish
+  milestone is cut off at the screen's edge. On the site as the Wish House tab; the rates moved into its "i".
 

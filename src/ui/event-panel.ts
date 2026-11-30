@@ -433,9 +433,35 @@ function ratesInfo(eventTypeId: string): string {
       `<span class="rates-chance">${escapeForPage(row.rowLabel)}</span></div>`).join('') + '</div>').join('');
   // A dialog, so it opens over the whole page even when the event is in the calendar's side panel.
   return '<button type="button" class="rates-i" data-rates-open title="Reward Rates" aria-label="Reward Rates">i</button>' +
-    '<dialog class="rates-box glass" aria-label="Reward Rates">' +
+    '<dialog class="rates-box" aria-label="Reward Rates"><div class="rates-grab" aria-hidden="true"></div>' +
     '<div class="rates-head"><h3>Reward Rates</h3><button type="button" class="rates-close" data-rates-close aria-label="Close">&times;</button></div>' +
     `<div class="rates-scroll">${body}</div></dialog>`;
+}
+
+// Kasia's Wish House as the game lays it out (Roxanne, 30 Nov: "The Cassia page is still missing"): the wish milestones on
+// a line, the 12 rewards around the Sincere Wish in the middle, the four rare ones in the corners, and what a wish costs.
+function wishHousePage(eventTypeId: string): string {
+  const board = rewardsOf(eventTypeId, 'wish-board');
+  if (board.length !== 12) return '';
+  const milestones = rewardsOf(eventTypeId, 'wish-milestones');
+  const voucherFile = itemImageFile('wish-voucher');
+  const voucher = voucherFile ? `<img src="${escapeForPage(imageUrl(voucherFile.replace(/\.png$/, '')))}" alt="">` : '';
+  const cell = (row: RewardRow, corner: boolean) =>
+    `<div class="wish-cell${corner ? ' rare' : ''}" title="${escapeForPage(itemName(row.itemId) + ' ×' + row.quantity.toLocaleString('en-US'))}">` +
+    `${rewardTile({ ...row, quantity: 0 })}<span class="wish-qty">×${escapeForPage(row.quantity.toLocaleString('en-US'))}</span></div>`;
+  // The game's board, row by row: 4 on top, 2 on each side of the middle, 4 at the bottom.
+  const corners = [0, 3, 8, 11];
+  const cells = board.map((row, index) => cell(row, corners.includes(index)));
+  const middle = '<div class="wish-middle"><b>Sincere Wish</b>' +
+    '<span>Every 100 wishes gives one of the four rewards in the corners.</span></div>';
+  const grid = '<div class="wish-board">' + cells.slice(0, 4).join('') + cells[4] + middle + cells[5] +
+    cells[6] + cells[7] + cells.slice(8).join('') + '</div>';
+  const line = milestones.length ? '<div class="wish-milestones">' + milestones.map(row =>
+    `<div class="wish-milestone">${rewardTile(row)}<span>${escapeForPage(row.rowLabel)}</span></div>`).join('') +
+    '</div>' : '';
+  return '<div class="wish-house">' +
+    (line ? '<div class="reward-sub">Wish Milestones</div>' + line : '') + grid +
+    `<div class="wish-cost">Make a Wish <span>${voucher}×1</span></div></div>`;
 }
 
 // What an event's trades are paid in, written beside each trade (Tundra Trading Station).
@@ -728,6 +754,7 @@ function rewardsFold(eventTypeId: string, state: RewardViewState, merchant = fal
   // Showdown's Victory Points per day are what its results are counted with, not a reward (Roxanne, 28 Nov
   // night: "those are the results, aren't they?"): the Total score reads them; Rewards does not show them.
   const lists = rewardListsOf(eventTypeId, present.filter(one => one !== 'missions' && one !== 'expert' && one !== 'horns' && one !== 'pack' &&
+    one !== 'wish-board' && one !== 'wish-milestones' &&
     !(one === 'rates' && RATES_IN_INFO.includes(eventTypeId)) && MERCHANT_LISTS.includes(one) === merchant));
   if (!lists.length) return '';
   const chosenList = state.openList.get(eventTypeId);
@@ -1445,6 +1472,7 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
     { id: 'rules', label: 'Rules', html: rulesPage(eventTypeId, requirements) ||
       (options.wholeEvent ? rulesPage(options.wholeEvent.eventTypeId, '') : '') },
     { id: 'buildings', label: 'Buildings', html: buildingsPage(eventTypeId) },
+    { id: 'wish', label: 'Wish House', html: wishHousePage(eventTypeId) },
     { id: 'how-to', label: listTitle(eventTypeId, 'how-to', 'How to play'),
       html: notesFold(eventTypeId, 'how-to', listTitle(eventTypeId, 'how-to', 'How to play'), true) },
     // Fishing's chances are saved (list 'chances') but not shown for now (Roxanne, 27 Nov:
