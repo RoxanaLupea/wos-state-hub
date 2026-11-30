@@ -20,6 +20,24 @@ will tell you when I add ss of events from 1458 on the drive or packs".
   and others) are in the same folder: check the state shown on each screenshot, and never write another state's
   alliance results or ranks as 1458's. 1458's dates so far: data/captures/game-calendar.md.
 
+### Where WSH-57 stands (30 Nov, 05:30 her time; not pushed, main is ahead of origin)
+Done and committed: pack cards (design-decisions.md, "Pack cards"), contents for Hall of Heroes, Artisan's Trove (now two
+events, Charms and Chief Gear, schedules moved in the database), Exclusive Gear, Conqueror, Combat Medic, Dawn Market (4
+categories x 5 packs, category picker), Custom Pet and Artistry Chest (5 tiers, picks shown as the game's "+" then the
+options); Kasia's Wish House (catalog, schedule in the database, Rules tab). Her order (05:23): "for all these events, we
+need to add the data, correctly, that means all the tabs for each of them and the packs, all of it ... using our templates
+... don't show me, build them".
+Still to build, in this order:
+- Points and Targets from the WoSTools Daily Brief (/tmp/wostools/events.json; save it to data/captures/ first; 4 Furnace
+  tiers of 4 targets each, her tier is the second): Armament (two versions: Fire Crystal, Fri–Sat runs; Design Plan,
+  Mon–Tue runs; notes/rules-and-open-items.md "Armament Competition and Officer Project"), Officer Project's other version,
+  Brothers in Arms, Hall of Chiefs (not on the site), the King of ... events.
+- Packs whose contents are not known: Custom Armament Chest (picks unknown), Mix & Match (picks unknown), Kasia's Wishful
+  Packs, the Harvest packs, Value Hero Pack. The grey crate in Dawn Market and Artisan's Trove has no item or picture yet;
+  Pet Food has no picture.
+- Events and packs only WoSTools has seen (data/captures/wostools.md): add as estimated, source WoSTools.
+- Before any push: list the open items, check Jira "accepted" tickets, update this file and Jira.
+
 ## Why we are redesigning
 
 The site was first built squeezed into narrow widths, and poor decisions were made for lack
