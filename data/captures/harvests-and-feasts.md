@@ -257,3 +257,13 @@ Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is n
   Egg ×1. Cranberry Sauce: Cranberries ×2, Seasonings ×1, Water ×1.
   A dish shows "Proficiency: Rookie" with a Cook button, or "Proficiency: Chef" with a count slider and a Quick Cook
   button (her Roast Turkey and Cornbread); the "!" beside it is not opened.
+- City Skin pop-up (her screenshot 1 Dec 01:30 local, opened from the Harvests and Feasts screen; which reward she
+  tapped is not shown): Golden Kingdom Ruins (3-Day), Wilderness Display, Stat Bonus (Activated upon Acquisition)
+  Troops' Attack +2.0%.
+- Name Card Skin: Bees VS Beavers Name Card (Permanent), Stat Bonus (Activated upon Acquisition) Troops' Lethality
+  +1.5% (matches WoSTools).
+- King of the Meadows Preview Rewards, Total Ranking Rewards (01:31 local): matches the 29 Nov filing (target
+  40,000,000 points for the permanent Name Card; 1: card, Mythic General Hero Shard ×100, Gems 40K, 1h General ×30, 1h
+  Training ×15; 2: ×50, 24K, ×20, ×10; 3: ×25, 14.4K, ×18, ×9; 4-10: ×15, 9,000, ×14, ×7); "Unranked: Ranking lower
+  than 100, no rewards"; "The top 100 Chiefs in the Total Rankings will receive a Total Ranking Reward after the event
+  (mailed)."
