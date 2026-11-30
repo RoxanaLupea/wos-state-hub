@@ -15,3 +15,6 @@ Each line: the event, what the guides (or WoSTools/Torxim) had, what her screens
 
 ## Gourmet Rally
 - Bag counts: WoSTools (Fine Dining 100 at levels 7, 12, 17; Gastronomic Delights 160 at 3, 7, 12, 17) = game.
+
+## Custom Pet Chest (her screenshots 23 Nov 2026)
+Same as WoSTools: all five chests, prices, fixed contents and picks.

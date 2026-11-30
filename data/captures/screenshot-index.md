@@ -15,7 +15,7 @@ Each burst: UTC time, count, first Drive file id, and what it shows once read. '
 - B010 11-23 00:34–00:35 UTC, 20 shots, first 1J8910g_98kSJ2rOM3cgaRpBE89XIyMek: Alliance Mobilization: League Tier (Legendary), rules, Alliance Monuments Legendary 600–120,000 with the Personal Points each needs, Baldur's Acclaim chests 1,500/3,000/5,000 and the Blazing Sunrise badge, Personal ranking 1–10 and Alliance ranking 1–20 (alliance-mobilization.md). Built on the site as the Legendary band, Baldur's Acclaim and the Ranking tab. On the screenshots branch: 15 of the 20 (the rules shots and the 600–3,000 rows not copied yet).
 - B011 11-23 01:28–01:28 UTC, 1 shots, first 1oPiNiFCfSm5VlwjDRUtoR0YNdqdC90mS: not read
 - B012 11-23 02:13–02:15 UTC, 11 shots, first 1DWfdPtEH4olp1NgxN-qYZiGNxpYfhtPP: not read
-- B013 11-23 02:17–02:20 UTC, 21 shots, first 1qLdG55ilDeoDOaaE-d98zhS-PwBJncPk: Mix & Match, all 5 chests and picks (game-calendar.md, on the site); last shots of the burst not read
+- B013 11-23 02:17–02:20 UTC, 21 shots, first 1qLdG55ilDeoDOaaE-d98zhS-PwBJncPk: Mix & Match, all 5 chests and picks (game-calendar.md, on the site); Custom Pet Chest, all 5 chests and picks (as WoSTools had them, now marked as seen in game); Exclusive Gear Enhancement Special (as on the site). 1cCfk (Custom Pet Chest top) not opened
 - B014 11-23 03:14–03:14 UTC, 1 shots, first 1Htq1ZyDmYwFmMF5Z5afuRuy52lTb0bba: not read
 - B015 11-23 03:19–03:19 UTC, 2 shots, first 1ouzqwYHAt6c5nk9TZ8UTA1hBSDklicUI: not read
 - B016 11-23 04:21–04:21 UTC, 1 shots, first 1O4nx7iLzT2neYz7kcakDUOVRzGz5TGOJ: not read

@@ -52643,8 +52643,7 @@
     "tile": "blue",
     "quantity": 5000,
     "sortOrder": 8491,
-    "section": "choice",
-    "source": "wostools"
+    "section": "choice"
   },
   {
     "id": "rw-custom-pet-chest-pack-shining-pet-advancement-materials-custom-chest",
@@ -52655,8 +52654,7 @@
     "tile": "orange",
     "quantity": 6,
     "sortOrder": 8492,
-    "section": "choice",
-    "source": "wostools"
+    "section": "choice"
   },
   {
     "id": "rw-custom-pet-chest-pack-shining-common-wild-mark",
@@ -52667,8 +52665,7 @@
     "tile": "blue",
     "quantity": 16,
     "sortOrder": 8493,
-    "section": "choice",
-    "source": "wostools"
+    "section": "choice"
   },
   {
     "id": "rw-custom-pet-chest-pack-shining-advanced-wild-mark",
@@ -52679,8 +52676,7 @@
     "tile": "purple",
     "quantity": 2,
     "sortOrder": 8494,
-    "section": "choice",
-    "source": "wostools"
+    "section": "choice"
   },
   {
     "id": "rw-custom-pet-chest-pack-shining-custom-resource-chest-1",
@@ -52732,8 +52728,7 @@
     "tile": "blue",
     "quantity": 10000,
     "sortOrder": 8499,
-    "section": "choice",
-    "source": "wostools"
+    "section": "choice"
   },
   {
     "id": "rw-custom-pet-chest-pack-brilliant-pet-advancement-materials-custom-chest",
@@ -52744,8 +52739,7 @@
     "tile": "orange",
     "quantity": 12,
     "sortOrder": 8500,
-    "section": "choice",
-    "source": "wostools"
+    "section": "choice"
   },
   {
     "id": "rw-custom-pet-chest-pack-brilliant-common-wild-mark",
@@ -52756,8 +52750,7 @@
     "tile": "blue",
     "quantity": 32,
     "sortOrder": 8501,
-    "section": "choice",
-    "source": "wostools"
+    "section": "choice"
   },
   {
     "id": "rw-custom-pet-chest-pack-brilliant-advanced-wild-mark",
@@ -52768,8 +52761,7 @@
     "tile": "purple",
     "quantity": 4,
     "sortOrder": 8502,
-    "section": "choice",
-    "source": "wostools"
+    "section": "choice"
   },
   {
     "id": "rw-custom-pet-chest-pack-brilliant-custom-resource-chest-1",
@@ -52821,8 +52813,7 @@
     "tile": "blue",
     "quantity": 20000,
     "sortOrder": 8507,
-    "section": "choice",
-    "source": "wostools"
+    "section": "choice"
   },
   {
     "id": "rw-custom-pet-chest-pack-dazzling-pet-advancement-materials-custom-chest",
@@ -52833,8 +52824,7 @@
     "tile": "orange",
     "quantity": 24,
     "sortOrder": 8508,
-    "section": "choice",
-    "source": "wostools"
+    "section": "choice"
   },
   {
     "id": "rw-custom-pet-chest-pack-dazzling-common-wild-mark",
@@ -52845,8 +52835,7 @@
     "tile": "blue",
     "quantity": 64,
     "sortOrder": 8509,
-    "section": "choice",
-    "source": "wostools"
+    "section": "choice"
   },
   {
     "id": "rw-custom-pet-chest-pack-dazzling-advanced-wild-mark",
@@ -52857,8 +52846,7 @@
     "tile": "purple",
     "quantity": 8,
     "sortOrder": 8510,
-    "section": "choice",
-    "source": "wostools"
+    "section": "choice"
   },
   {
     "id": "rw-custom-pet-chest-pack-dazzling-custom-resource-chest-1",
@@ -52910,8 +52898,7 @@
     "tile": "blue",
     "quantity": 50000,
     "sortOrder": 8515,
-    "section": "choice",
-    "source": "wostools"
+    "section": "choice"
   },
   {
     "id": "rw-custom-pet-chest-pack-exquisite-pet-advancement-materials-custom-chest",
@@ -52922,8 +52909,7 @@
     "tile": "orange",
     "quantity": 60,
     "sortOrder": 8516,
-    "section": "choice",
-    "source": "wostools"
+    "section": "choice"
   },
   {
     "id": "rw-custom-pet-chest-pack-exquisite-common-wild-mark",
@@ -52934,8 +52920,7 @@
     "tile": "blue",
     "quantity": 160,
     "sortOrder": 8517,
-    "section": "choice",
-    "source": "wostools"
+    "section": "choice"
   },
   {
     "id": "rw-custom-pet-chest-pack-exquisite-advanced-wild-mark",
@@ -52946,8 +52931,7 @@
     "tile": "purple",
     "quantity": 20,
     "sortOrder": 8518,
-    "section": "choice",
-    "source": "wostools"
+    "section": "choice"
   },
   {
     "id": "rw-custom-pet-chest-pack-exquisite-custom-resource-chest-2",
@@ -52957,8 +52941,7 @@
     "itemId": "custom-resource-chest-2",
     "tile": "blue",
     "quantity": 2000,
-    "sortOrder": 8519,
-    "source": "wostools"
+    "sortOrder": 8519
   },
   {
     "id": "rw-custom-pet-chest-pack-exquisite-gold-key",
@@ -52968,8 +52951,7 @@
     "itemId": "gold-key",
     "tile": "purple",
     "quantity": 10,
-    "sortOrder": 8520,
-    "source": "wostools"
+    "sortOrder": 8520
   },
   {
     "id": "rw-custom-pet-chest-pack-exquisite-vip-points-1k",
@@ -52979,8 +52961,7 @@
     "itemId": "vip-points-1k",
     "tile": "purple",
     "quantity": 12,
-    "sortOrder": 8521,
-    "source": "wostools"
+    "sortOrder": 8521
   },
   {
     "id": "rw-custom-pet-chest-pack-exquisite-price",
@@ -53002,8 +52983,7 @@
     "tile": "blue",
     "quantity": 100000,
     "sortOrder": 8523,
-    "section": "choice",
-    "source": "wostools"
+    "section": "choice"
   },
   {
     "id": "rw-custom-pet-chest-pack-majestic-pet-advancement-materials-custom-chest",
@@ -53014,8 +52994,7 @@
     "tile": "orange",
     "quantity": 120,
     "sortOrder": 8524,
-    "section": "choice",
-    "source": "wostools"
+    "section": "choice"
   },
   {
     "id": "rw-custom-pet-chest-pack-majestic-common-wild-mark",
@@ -53026,8 +53005,7 @@
     "tile": "blue",
     "quantity": 320,
     "sortOrder": 8525,
-    "section": "choice",
-    "source": "wostools"
+    "section": "choice"
   },
   {
     "id": "rw-custom-pet-chest-pack-majestic-advanced-wild-mark",
@@ -53038,8 +53016,7 @@
     "tile": "purple",
     "quantity": 40,
     "sortOrder": 8526,
-    "section": "choice",
-    "source": "wostools"
+    "section": "choice"
   },
   {
     "id": "rw-custom-pet-chest-pack-majestic-custom-resource-chest-2",
@@ -53049,8 +53026,7 @@
     "itemId": "custom-resource-chest-2",
     "tile": "blue",
     "quantity": 4000,
-    "sortOrder": 8527,
-    "source": "wostools"
+    "sortOrder": 8527
   },
   {
     "id": "rw-custom-pet-chest-pack-majestic-gold-key",
@@ -53060,8 +53036,7 @@
     "itemId": "gold-key",
     "tile": "purple",
     "quantity": 20,
-    "sortOrder": 8528,
-    "source": "wostools"
+    "sortOrder": 8528
   },
   {
     "id": "rw-custom-pet-chest-pack-majestic-vip-points-1k",
@@ -53071,8 +53046,7 @@
     "itemId": "vip-points-1k",
     "tile": "purple",
     "quantity": 20,
-    "sortOrder": 8529,
-    "source": "wostools"
+    "sortOrder": 8529
   },
   {
     "id": "rw-custom-pet-chest-pack-majestic-price",

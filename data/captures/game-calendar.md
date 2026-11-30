@@ -107,6 +107,11 @@ end is that time plus the timer shown. No state shows on these screens. The gem 
 of her accounts; the same pack ends at the same moment on every account seen.
 - Mix & Match: 2d 21:42 left on 23 Nov 02:17 UTC, so it ends 26 Nov 00:00 (23–25 Nov).
 - Custom Pet Chest: 6d 21:40 left on 23 Nov 02:19 UTC, so it ends 30 Nov 00:00 (23–29 Nov).
+  All five chests and their picks seen in game (02:19–02:20 UTC; screenshots branch packs/2026-11-23-custom-pet-chest-*):
+  picks Pet Food / Pet Advancement Materials Custom Chest / Common Wild Mark / Advanced Wild Mark are Shining 5,000 / 6 /
+  16 / 2, Brilliant 10,000 / 12 / 32 / 4, Dazzling 20,000 / 24 / 64 / 8, Exquisite 50,000 / 60 / 160 / 20, Majestic
+  100,000 / 120 / 320 / 40. Exquisite (249,99 RON, 25,000 points): resource chest 2,000, Gold Key ×10, 1K VIP ×12.
+  Majestic (499,99 RON, 50,000 points): resource chest 4,000, Gold Key ×20, 1K VIP ×20. All as WoSTools had them.
 - Exclusive Gear Enhancement Special: 6d 21:39 left on 23 Nov 02:20 UTC, so it ends 30 Nov 00:00; it was already on on
   23 Nov.
 - Artisan's Trove, Charms version (Charm Designs and Charm Secrets; Exquisite and Sublime grades): 1d 03:30 left on 25 Nov
