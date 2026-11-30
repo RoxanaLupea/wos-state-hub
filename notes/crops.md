@@ -127,3 +127,4 @@ where it overlaps), GrabCut against the tile's fitted background, a soft edge wi
 | rare-exploration-manual.png | Rare Exploration Manual | same screenshot |
 | rare-expedition-skill-manual.png | Rare Expedition Skill Manual | same screenshot |
 | kasia-milestone-chest.png | the chest at 200 wishes, Kasia's Wish Milestones, name not seen | harvests-and-feasts, 29 Nov 14:25:58 (Wish House) |
+| kasia-wish-gift.png | the Sincere Wish gift in the middle of Kasia's board (the game's 'Wishes Made' text under it cut off, its bottom faded) | harvests-and-feasts, 29 Nov 14:25:58 |

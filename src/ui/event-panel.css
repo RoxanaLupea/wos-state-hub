@@ -1026,9 +1026,9 @@
 /* Reward Rates, opened from the "i" at the head's top right (Kasia's Wish House), drawn like the game's: a bar per section
    with "Chances of Rewards" on its right, then a line per reward with its picture, name and chance (Roxanne, 30 Nov:
    "it's the chance of getting each one, that can be in a "i" for information, try to mimic the ui there"). */
-.rates-i { display: inline-flex; padding: 0; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%;
+.rates-i { display: inline-flex; padding: 0; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%;
   box-sizing: border-box; border: 2px solid color-mix(in srgb, var(--event-color) 70%, white); cursor: pointer;
-  font: italic 800 15px/1 Georgia, 'Times New Roman', serif; color: var(--text); background: rgba(255, 255, 255, 0.08); }
+  font: italic 800 17px/1 Georgia, 'Times New Roman', serif; color: var(--text); background: rgba(255, 255, 255, 0.08); }
 .rates-i:hover { background: rgba(255, 255, 255, 0.16); }
 .rates-box { --section: var(--event-color); position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; max-height: 82vh;
   margin: 0; flex-direction: column; padding: 0 14px 14px; box-sizing: border-box; color: var(--text); overflow: hidden;
@@ -1063,28 +1063,48 @@
 .rates-chance { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .rates-close:focus, .rates-box:focus { outline: none; }
 
-/* Kasia's Wish House: the game's board (Roxanne, 30 Nov). The wish milestones on a line with their counts under them, a
-   4 by 4 board with the Sincere Wish in its middle 2 by 2, the corners' rare rewards lit, then what a wish costs. */
+/* Kasia's Wish House: the game's board (Roxanne, 30 Nov). The wish milestones on a line with their counts under them, then
+   the board drawn like the shop cards, thick glass in the event's colours with snow on top (Roxanne, 30 Nov: "get a little
+   of the texture"): the rewards are the game's own tiles, the corners' rare ones glow, the Sincere Wish's gift in the
+   middle; then what a wish costs. */
 .wish-house { display: flex; flex-direction: column; gap: 12px; }
 .wish-milestones { display: flex; justify-content: space-between; gap: 6px; padding: 0 4px 10px; position: relative; }
 .wish-milestones::after { content: ''; position: absolute; left: 26px; right: 26px; bottom: 30px; height: 4px; border-radius: 2px;
   background: rgba(255, 255, 255, 0.14); z-index: 0; }
 .wish-milestone { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .wish-milestone > span:last-child { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.wish-board { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); aspect-ratio: 1; gap: 8px; padding: 10px; border-radius: 16px;
-  background: rgba(255, 255, 255, 0.06); }
+.wish-board, .wish-middle { position: relative; overflow: hidden;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.07) 34%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--shop-a) 70%, #fff) 0%, var(--shop-a) 35%,
+      color-mix(in srgb, var(--shop-b) 70%, #0b1222) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    inset 0 -6px 10px -4px rgba(0, 0, 0, 0.28), 0 3px 8px rgba(0, 0, 0, 0.38); }
+.wish-board { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); aspect-ratio: 1;
+  gap: 8px; padding: 18px 12px 12px; border-radius: 16px; }
+.wish-board > .shop-cap, .wish-middle > .shop-cap { height: 10px; }
 .wish-middle { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 6px; padding: 10px; border-radius: 12px; text-align: center;
-  background: color-mix(in srgb, var(--event-color) 30%, rgba(255, 255, 255, 0.06)); }
-.wish-middle b { font-size: 16px; font-weight: 800; }
-.wish-middle span { font-size: 12px; font-weight: 600; color: var(--text-muted); line-height: 1.35; }
-.wish-cell { position: relative; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08); }
-.wish-cell.rare { background: color-mix(in srgb, var(--event-color) 28%, rgba(255, 255, 255, 0.08));
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--event-color) 55%, white); }
-.wish-cell .reward-tile { width: 64%; height: 64%; }
-.wish-qty { position: absolute; right: 7px; bottom: 4px; font-size: 13px; font-weight: 800; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
+  gap: 2px; padding: 12px 8px 8px; border-radius: 12px; text-align: center;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--shop-b) 55%, #0b1222), color-mix(in srgb, var(--shop-b) 30%, #0b1222)); }
+.wish-middle img { width: 58%; max-width: 120px; object-fit: contain; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4)); }
+.wish-middle b { font-size: 15px; font-weight: 800; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
+.wish-middle > div { display: flex; flex-direction: column; gap: 2px; }
+.wish-middle span { font-size: 11px; font-weight: 600; color: var(--text-muted); line-height: 1.3; }
+.wish-cell { position: relative; min-width: 0; min-height: 0; display: flex; }
+.wish-cell .reward-tile { width: 100%; height: 100%; border-radius: 10px; }
+.wish-cell.rare .reward-tile { box-shadow: 0 0 0 2px color-mix(in srgb, var(--shop-a) 40%, white),
+  0 0 12px color-mix(in srgb, var(--shop-a) 60%, white); }
+.wish-qty { position: absolute; right: 6px; bottom: 3px; font-size: 13px; font-weight: 800; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8),
+  0 0 2px rgba(0, 0, 0, 0.8); }
 .wish-cost { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 800; }
 .wish-cost span { display: inline-flex; align-items: center; gap: 2px; }
 .wish-cost img { width: 22px; height: 22px; object-fit: contain; }
-@media (min-width: 1000px) { .wish-house { width: 100%; max-width: 400px; margin: 0 auto; } }
+/* On a computer the board runs side to side, its tiles keep their size and the middle is as short as two tiles (Roxanne,
+   30 Nov: "on the website it's way too big ... it should be from side to side and centered"). */
+@media (min-width: 1000px) {
+  .wish-board { aspect-ratio: auto; grid-template-columns: repeat(4, 64px); grid-template-rows: repeat(4, 64px);
+    justify-content: space-between; }
+  .wish-middle { padding: 10px 10px 6px; }
+  .wish-middle img { width: 58px; flex: none; }
+}

@@ -452,14 +452,16 @@ function wishHousePage(eventTypeId: string): string {
   // The game's board, row by row: 4 on top, 2 on each side of the middle, 4 at the bottom.
   const corners = [0, 3, 8, 11];
   const cells = board.map((row, index) => cell(row, corners.includes(index)));
-  const middle = '<div class="wish-middle"><b>Sincere Wish</b>' +
-    '<span>Every 100 wishes gives one of the four rewards in the corners.</span></div>';
-  const grid = '<div class="wish-board">' + cells.slice(0, 4).join('') + cells[4] + middle + cells[5] +
+  const middle = '<div class="wish-middle">' + SHOP_CAP +
+    `<img src="${escapeForPage(imageUrl('items/kasia-wish-gift'))}" alt="">` +
+    '<div><b>Sincere Wish</b><span>Every 100 wishes gives one of the four rewards in the corners.</span></div></div>';
+  const grid = '<div class="wish-board">' + SHOP_CAP + cells.slice(0, 4).join('') + cells[4] + middle + cells[5] +
     cells[6] + cells[7] + cells.slice(8).join('') + '</div>';
   const line = milestones.length ? '<div class="wish-milestones">' + milestones.map(row =>
     `<div class="wish-milestone">${rewardTile(row)}<span>${escapeForPage(row.rowLabel)}</span></div>`).join('') +
     '</div>' : '';
-  return '<div class="wish-house">' +
+  const style = `--shop-a:${eventTypeColor(eventTypeId)};--shop-b:${eventTypeColorEnd(eventTypeId)}`;
+  return `<div class="wish-house" style="${escapeForPage(style)}">` +
     (line ? '<div class="reward-sub">Wish Milestones</div>' + line : '') + grid +
     `<div class="wish-cost">Make a Wish <span>${voucher}×1</span></div></div>`;
 }
