@@ -1233,6 +1233,43 @@
     "id": "alliance-preparation-points"
   },
   {
-    "id": "harvest-puzzle-piece"
+    "id": "harvest-avatar-frame"
+  },
+  {
+    "id": "harvest-nameplate"
+  },
+  {
+    "id": "hopes-villa"
+  },
+  {
+    "id": "harvest-mount"
+  },
+  {
+    "id": "meat-100k-unsecured",
+    "imageFile": "items/meat.png"
+  },
+  {
+    "id": "wood-100k-unsecured",
+    "imageFile": "items/wood.png"
+  },
+  {
+    "id": "coal-100k-unsecured",
+    "imageFile": "items/coal.png"
+  },
+  {
+    "id": "iron-100k-unsecured",
+    "imageFile": "items/iron.png"
+  },
+  {
+    "id": "permanent-city-skin-harvest"
+  },
+  {
+    "id": "meadows-name-card"
+  },
+  {
+    "id": "meadows-name-card-7d"
+  },
+  {
+    "id": "meadows-name-card-3d"
   }
 ]

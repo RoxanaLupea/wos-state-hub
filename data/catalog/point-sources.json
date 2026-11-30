@@ -10020,5 +10020,185 @@
     "eventTypeId": "king-of-the-meadows",
     "list": "rewards",
     "sortOrder": 2768
+  },
+  {
+    "id": "phgq1",
+    "eventTypeId": "harvest-gourmet-quest",
+    "list": "rules",
+    "sortOrder": 2769
+  },
+  {
+    "id": "phgq2",
+    "eventTypeId": "harvest-gourmet-quest",
+    "list": "rules",
+    "sortOrder": 2770
+  },
+  {
+    "id": "phgq3",
+    "eventTypeId": "harvest-gourmet-quest",
+    "list": "rules",
+    "sortOrder": 2771
+  },
+  {
+    "id": "phgq4",
+    "eventTypeId": "harvest-gourmet-quest",
+    "list": "rules",
+    "sortOrder": 2772
+  },
+  {
+    "id": "phgq5",
+    "eventTypeId": "harvest-gourmet-quest",
+    "list": "rules",
+    "sortOrder": 2773
+  },
+  {
+    "id": "phfs1",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "rules",
+    "sortOrder": 2774
+  },
+  {
+    "id": "phfs2",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "rules",
+    "sortOrder": 2775
+  },
+  {
+    "id": "phfs3",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "rules",
+    "sortOrder": 2776
+  },
+  {
+    "id": "phfs4",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "rules",
+    "sortOrder": 2777
+  },
+  {
+    "id": "phtu1",
+    "eventTypeId": "harvest-top-up",
+    "list": "rules",
+    "sortOrder": 2778
+  },
+  {
+    "id": "phhf1",
+    "eventTypeId": "harvest-feast",
+    "list": "rules",
+    "sortOrder": 2779
+  },
+  {
+    "id": "phhf2",
+    "eventTypeId": "harvest-feast",
+    "list": "rules",
+    "sortOrder": 2780
+  },
+  {
+    "id": "phhm1",
+    "eventTypeId": "harvest-menu",
+    "list": "rules",
+    "sortOrder": 2781
+  },
+  {
+    "id": "phhm2",
+    "eventTypeId": "harvest-menu",
+    "list": "rules",
+    "sortOrder": 2782
+  },
+  {
+    "id": "phhm3",
+    "eventTypeId": "harvest-menu",
+    "list": "rules",
+    "sortOrder": 2783
+  },
+  {
+    "id": "phhm4",
+    "eventTypeId": "harvest-menu",
+    "list": "rules",
+    "sortOrder": 2784
+  },
+  {
+    "id": "phhm5",
+    "eventTypeId": "harvest-menu",
+    "list": "rules",
+    "sortOrder": 2785
+  },
+  {
+    "id": "phhm6",
+    "eventTypeId": "harvest-menu",
+    "list": "rules",
+    "sortOrder": 2786
+  },
+  {
+    "id": "phhm7",
+    "eventTypeId": "harvest-menu",
+    "list": "rules",
+    "sortOrder": 2787
+  },
+  {
+    "id": "phhm8",
+    "eventTypeId": "harvest-menu",
+    "list": "rules",
+    "sortOrder": 2788
+  },
+  {
+    "id": "phhm9",
+    "eventTypeId": "harvest-menu",
+    "list": "rules",
+    "sortOrder": 2789
+  },
+  {
+    "id": "phgr1",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "rules",
+    "sortOrder": 2790
+  },
+  {
+    "id": "phgr2",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "rules",
+    "sortOrder": 2791
+  },
+  {
+    "id": "phgr3",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "rules",
+    "sortOrder": 2792
+  },
+  {
+    "id": "phgr4",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "rules",
+    "sortOrder": 2793
+  },
+  {
+    "id": "phgr5",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "rules",
+    "sortOrder": 2794
+  },
+  {
+    "id": "phbb1",
+    "eventTypeId": "harvest-bountiful-blessings",
+    "list": "rules",
+    "sortOrder": 2795
+  },
+  {
+    "id": "phbb2",
+    "eventTypeId": "harvest-bountiful-blessings",
+    "list": "rules",
+    "sortOrder": 2796
+  },
+  {
+    "id": "phgm1",
+    "eventTypeId": "harvest-gratitude-messages",
+    "list": "rules",
+    "sortOrder": 2797
+  },
+  {
+    "id": "phgm2",
+    "eventTypeId": "harvest-gratitude-messages",
+    "list": "rules",
+    "sortOrder": 2798
   }
 ]

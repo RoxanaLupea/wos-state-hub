@@ -302,12 +302,13 @@ Exalted only on FC10 (confirmed 22 Nov). Not confirmed: skill levels 0 to 3.
   wosguru.com's ranges (400 to 1,500 gems, 1 to 3 speedups each), filled in like Defeat
   nearby beasts. To check against her screenshot at the next run.
 
-- King of the Meadows (Harvests and Feasts, 23–29 Nov 2026): rules from her screenshot of 29 Nov
-  (screenshots branch, events/2026-11-29-king-of-the-meadows-rules.png); points and targets from WoSTools.
-  Ranking rewards from Out of Games' in-game screenshots of the 2024 run (guide 423): stages 1–3 and 5–7 top 50 over
-  20,000 points, stage 4 top 100 over 20,000 (the same table as King of Icefield's Stage I), Total top 50. WoSTools says
-  the 2026 Total Ranking also gives name cards to ranks 1–100, so the 2026 Total table may differ. Gourmet Bag's tile colour (orange) is a guess.
-
+- King of the Meadows (Harvests and Feasts, 24–30 Nov 2026, stage n on 23+n Nov): her screenshots of 29 Nov 12:35–12:41
+  UTC (screenshots branch, events/2026-11-29-12*-king-of-the-meadows-*.png; account and state not shown). Every stage's
+  points match WoSTools. Stage ranking (seen on stage 6) matches Out of Games' 2024 table: top 50 over 20,000 points.
+  Total Ranking changed since 2024: top 100 now, with a Bees VS Beavers Name Card (permanent for ranks 1–25, 7-day for
+  26–50, 3-day for 51–100), Mythic General Hero Shards, gems, 1h General and 1h Training speedups; 40,000,000 points
+  guarantee the permanent card. Stage 4's ranking (top 100) is still the 2024 guide table, not seen this year. Stage 7's
+  Chief Gear tip lists the score of each gear level up (Uncommon 1,125 to LegendaryT6 about 3,100).
 - Daily Brief events built from WoSTools on 30 Nov 2026 (her words: "We need this"). Targets are for Furnace 22-25 and a
   state 868 days old. The themed items' tile colour (orange) is a guess.
 - Kept in the data but never scheduled or shown, because the guides say they only run in young states (Roxanne, 30 Nov:

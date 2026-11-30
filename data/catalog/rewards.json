@@ -81778,8 +81778,7 @@
     "itemId": "gems",
     "tile": "orange",
     "quantity": 14000,
-    "sortOrder": 11171,
-    "source": "guides"
+    "sortOrder": 11171
   },
   {
     "id": "rw-king-of-the-meadows-ranking-stages-i-iii-v-vii-1-speedup-construction-1h",
@@ -81789,8 +81788,7 @@
     "itemId": "speedup-construction-1h",
     "tile": "blue",
     "quantity": 7,
-    "sortOrder": 11172,
-    "source": "guides"
+    "sortOrder": 11172
   },
   {
     "id": "rw-king-of-the-meadows-ranking-stages-i-iii-v-vii-1-speedup-research-1h",
@@ -81800,8 +81798,7 @@
     "itemId": "speedup-research-1h",
     "tile": "blue",
     "quantity": 7,
-    "sortOrder": 11173,
-    "source": "guides"
+    "sortOrder": 11173
   },
   {
     "id": "rw-king-of-the-meadows-ranking-stages-i-iii-v-vii-1-speedup-training-1h",
@@ -81811,8 +81808,7 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 7,
-    "sortOrder": 11174,
-    "source": "guides"
+    "sortOrder": 11174
   },
   {
     "id": "rw-king-of-the-meadows-ranking-stages-i-iii-v-vii-2-gems",
@@ -81822,8 +81818,7 @@
     "itemId": "gems",
     "tile": "orange",
     "quantity": 8500,
-    "sortOrder": 11175,
-    "source": "guides"
+    "sortOrder": 11175
   },
   {
     "id": "rw-king-of-the-meadows-ranking-stages-i-iii-v-vii-2-speedup-construction-1h",
@@ -81833,8 +81828,7 @@
     "itemId": "speedup-construction-1h",
     "tile": "blue",
     "quantity": 5,
-    "sortOrder": 11176,
-    "source": "guides"
+    "sortOrder": 11176
   },
   {
     "id": "rw-king-of-the-meadows-ranking-stages-i-iii-v-vii-2-speedup-research-1h",
@@ -81844,8 +81838,7 @@
     "itemId": "speedup-research-1h",
     "tile": "blue",
     "quantity": 5,
-    "sortOrder": 11177,
-    "source": "guides"
+    "sortOrder": 11177
   },
   {
     "id": "rw-king-of-the-meadows-ranking-stages-i-iii-v-vii-2-speedup-training-1h",
@@ -81855,8 +81848,7 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 5,
-    "sortOrder": 11178,
-    "source": "guides"
+    "sortOrder": 11178
   },
   {
     "id": "rw-king-of-the-meadows-ranking-stages-i-iii-v-vii-3-gems",
@@ -81866,8 +81858,7 @@
     "itemId": "gems",
     "tile": "orange",
     "quantity": 5000,
-    "sortOrder": 11179,
-    "source": "guides"
+    "sortOrder": 11179
   },
   {
     "id": "rw-king-of-the-meadows-ranking-stages-i-iii-v-vii-3-speedup-construction-1h",
@@ -81877,8 +81868,7 @@
     "itemId": "speedup-construction-1h",
     "tile": "blue",
     "quantity": 4,
-    "sortOrder": 11180,
-    "source": "guides"
+    "sortOrder": 11180
   },
   {
     "id": "rw-king-of-the-meadows-ranking-stages-i-iii-v-vii-3-speedup-research-1h",
@@ -81888,8 +81878,7 @@
     "itemId": "speedup-research-1h",
     "tile": "blue",
     "quantity": 4,
-    "sortOrder": 11181,
-    "source": "guides"
+    "sortOrder": 11181
   },
   {
     "id": "rw-king-of-the-meadows-ranking-stages-i-iii-v-vii-3-speedup-training-1h",
@@ -81899,8 +81888,7 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 4,
-    "sortOrder": 11182,
-    "source": "guides"
+    "sortOrder": 11182
   },
   {
     "id": "rw-king-of-the-meadows-ranking-stages-i-iii-v-vii-4-10-gems",
@@ -81910,8 +81898,7 @@
     "itemId": "gems",
     "tile": "orange",
     "quantity": 2500,
-    "sortOrder": 11183,
-    "source": "guides"
+    "sortOrder": 11183
   },
   {
     "id": "rw-king-of-the-meadows-ranking-stages-i-iii-v-vii-4-10-speedup-construction-1h",
@@ -81921,8 +81908,7 @@
     "itemId": "speedup-construction-1h",
     "tile": "blue",
     "quantity": 3,
-    "sortOrder": 11184,
-    "source": "guides"
+    "sortOrder": 11184
   },
   {
     "id": "rw-king-of-the-meadows-ranking-stages-i-iii-v-vii-4-10-speedup-research-1h",
@@ -81932,8 +81918,7 @@
     "itemId": "speedup-research-1h",
     "tile": "blue",
     "quantity": 3,
-    "sortOrder": 11185,
-    "source": "guides"
+    "sortOrder": 11185
   },
   {
     "id": "rw-king-of-the-meadows-ranking-stages-i-iii-v-vii-4-10-speedup-training-1h",
@@ -81943,8 +81928,7 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 3,
-    "sortOrder": 11186,
-    "source": "guides"
+    "sortOrder": 11186
   },
   {
     "id": "rw-king-of-the-meadows-ranking-stages-i-iii-v-vii-11-50-gems",
@@ -81954,8 +81938,7 @@
     "itemId": "gems",
     "tile": "orange",
     "quantity": 1000,
-    "sortOrder": 11187,
-    "source": "guides"
+    "sortOrder": 11187
   },
   {
     "id": "rw-king-of-the-meadows-ranking-stages-i-iii-v-vii-11-50-speedup-construction-1h",
@@ -81965,8 +81948,7 @@
     "itemId": "speedup-construction-1h",
     "tile": "blue",
     "quantity": 2,
-    "sortOrder": 11188,
-    "source": "guides"
+    "sortOrder": 11188
   },
   {
     "id": "rw-king-of-the-meadows-ranking-stages-i-iii-v-vii-11-50-speedup-research-1h",
@@ -81976,8 +81958,7 @@
     "itemId": "speedup-research-1h",
     "tile": "blue",
     "quantity": 2,
-    "sortOrder": 11189,
-    "source": "guides"
+    "sortOrder": 11189
   },
   {
     "id": "rw-king-of-the-meadows-ranking-stages-i-iii-v-vii-11-50-speedup-training-1h",
@@ -81987,8 +81968,7 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 2,
-    "sortOrder": 11190,
-    "source": "guides"
+    "sortOrder": 11190
   },
   {
     "id": "rw-king-of-the-meadows-ranking-stage-iv-1-gems",
@@ -82343,15 +82323,1362 @@
     "source": "guides"
   },
   {
-    "id": "rw-king-of-the-meadows-ranking-total-1-harvest-puzzle-piece",
+    "id": "rw-harvest-top-up-targets-2500-gems-1000",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "gems-1000",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11248
+  },
+  {
+    "id": "rw-harvest-top-up-targets-2500-svs-hero-chest",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "svs-hero-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11249
+  },
+  {
+    "id": "rw-harvest-top-up-targets-2500-speedup-training-1h",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 4,
+    "sortOrder": 11250
+  },
+  {
+    "id": "rw-harvest-top-up-targets-2500-speedup-construction-1h",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 4,
+    "sortOrder": 11251
+  },
+  {
+    "id": "rw-harvest-top-up-targets-7500-gems-1000",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "gems-1000",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 11252
+  },
+  {
+    "id": "rw-harvest-top-up-targets-7500-svs-hero-chest",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "svs-hero-chest",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 11253
+  },
+  {
+    "id": "rw-harvest-top-up-targets-7500-speedup-training-1h",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 11254
+  },
+  {
+    "id": "rw-harvest-top-up-targets-7500-speedup-construction-1h",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 11255
+  },
+  {
+    "id": "rw-harvest-top-up-targets-12500-gems-1000",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "gems-1000",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 11256
+  },
+  {
+    "id": "rw-harvest-top-up-targets-12500-mythic-exploration-manual",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "mythic-exploration-manual",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 11257
+  },
+  {
+    "id": "rw-harvest-top-up-targets-12500-speedup-research-1h",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 6,
+    "sortOrder": 11258
+  },
+  {
+    "id": "rw-harvest-top-up-targets-12500-speedup-training-1h",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 6,
+    "sortOrder": 11259
+  },
+  {
+    "id": "rw-harvest-top-up-targets-12500-speedup-construction-1h",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 6,
+    "sortOrder": 11260
+  },
+  {
+    "id": "rw-harvest-top-up-targets-20000-mythic-expedition-skill-manual",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "mythic-expedition-skill-manual",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 11261
+  },
+  {
+    "id": "rw-harvest-top-up-targets-20000-speedup-general-1h",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 8,
+    "sortOrder": 11262
+  },
+  {
+    "id": "rw-harvest-top-up-targets-20000-speedup-research-1h",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 8,
+    "sortOrder": 11263
+  },
+  {
+    "id": "rw-harvest-top-up-targets-20000-speedup-training-1h",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 8,
+    "sortOrder": 11264
+  },
+  {
+    "id": "rw-harvest-top-up-targets-20000-speedup-construction-1h",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 8,
+    "sortOrder": 11265
+  },
+  {
+    "id": "rw-harvest-top-up-targets-30000-harvest-mount",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "harvest-mount",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11266
+  },
+  {
+    "id": "rw-harvest-top-up-targets-30000-mythic-general-hero-shard",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 11267
+  },
+  {
+    "id": "rw-harvest-top-up-targets-30000-speedup-research-1h",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 11268
+  },
+  {
+    "id": "rw-harvest-top-up-targets-30000-speedup-training-1h",
+    "eventTypeId": "harvest-top-up",
+    "list": "targets",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 11269
+  },
+  {
+    "id": "rw-harvest-menu-targets-2500-a-day-mythic-general-hero-shard",
+    "eventTypeId": "harvest-menu",
+    "list": "targets",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 11270,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-harvest-menu-targets-2500-a-day-essence-stones",
+    "eventTypeId": "harvest-menu",
+    "list": "targets",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 3,
+    "sortOrder": 11271,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-harvest-menu-targets-2500-a-day-speedup-general-3h",
+    "eventTypeId": "harvest-menu",
+    "list": "targets",
+    "itemId": "speedup-general-3h",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 11272,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-harvest-menu-targets-125000-permanent-city-skin-harvest",
+    "eventTypeId": "harvest-menu",
+    "list": "targets",
+    "itemId": "permanent-city-skin-harvest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11273,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-1--gems",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 1",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 500,
+    "sortOrder": 11274,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-1--gourmet-bag",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 1",
+    "itemId": "gourmet-bag",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 11275,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-1--gold-key",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 1",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 2,
+    "sortOrder": 11276,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-1--meat-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 1",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 40,
+    "sortOrder": 11277,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-1--wood-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 1",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 40,
+    "sortOrder": 11278,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-1--coal-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 1",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 11279,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-1--iron-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 1",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 11280,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-2--gems",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 2",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2500,
+    "sortOrder": 11281,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-2--gourmet-bag",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 2",
+    "itemId": "gourmet-bag",
+    "tile": "orange",
+    "quantity": 100,
+    "sortOrder": 11282,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-2--lucky-hero-gear-chest",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 2",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 36,
+    "sortOrder": 11283,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-2--fire-crystal",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 2",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 60,
+    "sortOrder": 11284,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-2--speedup-general-1h",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 2",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 11285,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-2--harvest-avatar-frame",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 2",
+    "itemId": "harvest-avatar-frame",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11286,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-2--meat-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 2",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 500,
+    "sortOrder": 11287,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-2--wood-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 2",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 500,
+    "sortOrder": 11288,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-2--coal-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 2",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 100,
+    "sortOrder": 11289,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-2--iron-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 2",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 25,
+    "sortOrder": 11290,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-2--top-up-points",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 2",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 2500,
+    "sortOrder": 11291
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-3--gems",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 3",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 5000,
+    "sortOrder": 11292,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-3--gourmet-bag",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 3",
+    "itemId": "gourmet-bag",
+    "tile": "orange",
+    "quantity": 160,
+    "sortOrder": 11293,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-3--lucky-hero-gear-chest",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 3",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 72,
+    "sortOrder": 11294,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-3--fire-crystal",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 3",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 114,
+    "sortOrder": 11295,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-3--speedup-general-1h",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 3",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 11296,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-3--harvest-nameplate",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 3",
+    "itemId": "harvest-nameplate",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11297,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-3--meat-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 3",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 1000,
+    "sortOrder": 11298,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-3--wood-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 3",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 1000,
+    "sortOrder": 11299,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-3--coal-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 3",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 200,
+    "sortOrder": 11300,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-3--iron-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 3",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 50,
+    "sortOrder": 11301,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-3--top-up-points",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 3",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 5000,
+    "sortOrder": 11302
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-4--gems",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 4",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 10000,
+    "sortOrder": 11303,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-4--gourmet-bag",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 4",
+    "itemId": "gourmet-bag",
+    "tile": "orange",
+    "quantity": 220,
+    "sortOrder": 11304,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-4--lucky-hero-gear-chest",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 4",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 160,
+    "sortOrder": 11305,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-4--fire-crystal",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 4",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 216,
+    "sortOrder": 11306,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-4--speedup-general-1h",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 4",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 25,
+    "sortOrder": 11307,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-4--meat-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 4",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 2000,
+    "sortOrder": 11308,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-4--wood-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 4",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 2000,
+    "sortOrder": 11309,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-4--coal-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 4",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 400,
+    "sortOrder": 11310,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-4--iron-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 4",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 100,
+    "sortOrder": 11311,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-4--top-up-points",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 4",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 10000,
+    "sortOrder": 11312
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-5--gems",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 5",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 25000,
+    "sortOrder": 11313,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-5--gourmet-bag",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 5",
+    "itemId": "gourmet-bag",
+    "tile": "orange",
+    "quantity": 500,
+    "sortOrder": 11314,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-5--lucky-hero-gear-chest",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 5",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 400,
+    "sortOrder": 11315,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-5--fire-crystal",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 5",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 510,
+    "sortOrder": 11316,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-5--speedup-general-1h",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 5",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 50,
+    "sortOrder": 11317,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-5--meat-100k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 5",
+    "itemId": "meat-100k-unsecured",
+    "tile": "blue",
+    "quantity": 500,
+    "sortOrder": 11318,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-5--wood-100k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 5",
+    "itemId": "wood-100k-unsecured",
+    "tile": "blue",
+    "quantity": 500,
+    "sortOrder": 11319,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-5--coal-100k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 5",
+    "itemId": "coal-100k-unsecured",
+    "tile": "blue",
+    "quantity": 100,
+    "sortOrder": 11320,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-5--iron-100k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 5",
+    "itemId": "iron-100k-unsecured",
+    "tile": "blue",
+    "quantity": 25,
+    "sortOrder": 11321,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-5--top-up-points",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 5",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 25000,
+    "sortOrder": 11322
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-6--gems",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 6",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 50000,
+    "sortOrder": 11323,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-6--gourmet-bag",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 6",
+    "itemId": "gourmet-bag",
+    "tile": "orange",
+    "quantity": 820,
+    "sortOrder": 11324,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-6--lucky-hero-gear-chest",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 6",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 800,
+    "sortOrder": 11325,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-6--fire-crystal",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 6",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 960,
+    "sortOrder": 11326,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-6--speedup-general-1h",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 6",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 100,
+    "sortOrder": 11327,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-6--meat-100k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 6",
+    "itemId": "meat-100k-unsecured",
+    "tile": "blue",
+    "quantity": 1000,
+    "sortOrder": 11328,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-6--wood-100k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 6",
+    "itemId": "wood-100k-unsecured",
+    "tile": "blue",
+    "quantity": 1000,
+    "sortOrder": 11329,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-6--coal-100k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 6",
+    "itemId": "coal-100k-unsecured",
+    "tile": "blue",
+    "quantity": 200,
+    "sortOrder": 11330,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-6--iron-100k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 6",
+    "itemId": "iron-100k-unsecured",
+    "tile": "blue",
+    "quantity": 50,
+    "sortOrder": 11331,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-6--top-up-points",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 6",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 50000,
+    "sortOrder": 11332
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-7--gems",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 7",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 50000,
+    "sortOrder": 11333,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-7--gourmet-bag",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 7",
+    "itemId": "gourmet-bag",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 11334,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-7--lucky-hero-gear-chest",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 7",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 540,
+    "sortOrder": 11335,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-7--speedup-general-1h",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 7",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 500,
+    "sortOrder": 11336,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-7--meat-100k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 7",
+    "itemId": "meat-100k-unsecured",
+    "tile": "blue",
+    "quantity": 1000,
+    "sortOrder": 11337,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-7--wood-100k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 7",
+    "itemId": "wood-100k-unsecured",
+    "tile": "blue",
+    "quantity": 1000,
+    "sortOrder": 11338,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-7--coal-100k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 7",
+    "itemId": "coal-100k-unsecured",
+    "tile": "blue",
+    "quantity": 200,
+    "sortOrder": 11339,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-7--iron-100k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 7",
+    "itemId": "iron-100k-unsecured",
+    "tile": "blue",
+    "quantity": 50,
+    "sortOrder": 11340,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-fertile-blessing-pack-7--top-up-points",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Fertile Blessing Pack 7",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 50000,
+    "sortOrder": 11341
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-1--hopes-villa",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 1",
+    "itemId": "hopes-villa",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11342,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-1--gems",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 1",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 5000,
+    "sortOrder": 11343,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-1--speedup-general-1h",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 1",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 11344,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-1--meat-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 1",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 1000,
+    "sortOrder": 11345,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-1--wood-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 1",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 1000,
+    "sortOrder": 11346,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-1--coal-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 1",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 200,
+    "sortOrder": 11347,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-1--iron-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 1",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 50,
+    "sortOrder": 11348,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-1--top-up-points",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 1",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 5000,
+    "sortOrder": 11349
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-2--hopes-villa",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 2",
+    "itemId": "hopes-villa",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 11350,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-2--gems",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 2",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 10000,
+    "sortOrder": 11351,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-2--speedup-general-1h",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 2",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 20,
+    "sortOrder": 11352,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-2--meat-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 2",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 2000,
+    "sortOrder": 11353,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-2--wood-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 2",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 2000,
+    "sortOrder": 11354,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-2--coal-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 2",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 400,
+    "sortOrder": 11355,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-2--iron-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 2",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 100,
+    "sortOrder": 11356,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-2--top-up-points",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 2",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 10000,
+    "sortOrder": 11357
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-3--hopes-villa",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 3",
+    "itemId": "hopes-villa",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 11358,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-3--gems",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 3",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 25000,
+    "sortOrder": 11359,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-3--speedup-general-1h",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 3",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 50,
+    "sortOrder": 11360,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-3--meat-100k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 3",
+    "itemId": "meat-100k-unsecured",
+    "tile": "blue",
+    "quantity": 500,
+    "sortOrder": 11361,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-3--wood-100k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 3",
+    "itemId": "wood-100k-unsecured",
+    "tile": "blue",
+    "quantity": 500,
+    "sortOrder": 11362,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-3--coal-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 3",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 1000,
+    "sortOrder": 11363,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-3--iron-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 3",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 250,
+    "sortOrder": 11364,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-3--top-up-points",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 3",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 25000,
+    "sortOrder": 11365
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-4--hopes-villa",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 4",
+    "itemId": "hopes-villa",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 11366,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-4--gems",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 4",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 50000,
+    "sortOrder": 11367,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-4--speedup-general-1h",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 4",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 100,
+    "sortOrder": 11368,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-4--meat-100k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 4",
+    "itemId": "meat-100k-unsecured",
+    "tile": "blue",
+    "quantity": 1000,
+    "sortOrder": 11369,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-4--wood-100k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 4",
+    "itemId": "wood-100k-unsecured",
+    "tile": "blue",
+    "quantity": 1000,
+    "sortOrder": 11370,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-4--coal-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 4",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 2000,
+    "sortOrder": 11371,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-4--iron-10k-unsecured",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 4",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 500,
+    "sortOrder": 11372,
+    "source": "torxim"
+  },
+  {
+    "id": "rw-harvest-festival-pack-hopes-villa-pack-4--top-up-points",
+    "eventTypeId": "harvest-festival",
+    "list": "pack",
+    "band": "Hope's Villa Pack 4",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 50000,
+    "sortOrder": 11373
+  },
+  {
+    "id": "rw-king-of-the-meadows-ranking-total-1-meadows-name-card",
     "eventTypeId": "king-of-the-meadows",
     "list": "ranking",
     "band": "Total",
-    "itemId": "harvest-puzzle-piece",
+    "itemId": "meadows-name-card",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11374
+  },
+  {
+    "id": "rw-king-of-the-meadows-ranking-total-1-mythic-general-hero-shard",
+    "eventTypeId": "king-of-the-meadows",
+    "list": "ranking",
+    "band": "Total",
+    "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 100,
-    "sortOrder": 11223,
-    "source": "guides"
+    "sortOrder": 11375
   },
   {
     "id": "rw-king-of-the-meadows-ranking-total-1-gems",
@@ -82361,30 +83688,17 @@
     "itemId": "gems",
     "tile": "orange",
     "quantity": 40000,
-    "sortOrder": 11224,
-    "source": "guides"
+    "sortOrder": 11376
   },
   {
-    "id": "rw-king-of-the-meadows-ranking-total-1-speedup-construction-1h",
+    "id": "rw-king-of-the-meadows-ranking-total-1-speedup-general-1h",
     "eventTypeId": "king-of-the-meadows",
     "list": "ranking",
     "band": "Total",
-    "itemId": "speedup-construction-1h",
+    "itemId": "speedup-general-1h",
     "tile": "blue",
-    "quantity": 15,
-    "sortOrder": 11225,
-    "source": "guides"
-  },
-  {
-    "id": "rw-king-of-the-meadows-ranking-total-1-speedup-research-1h",
-    "eventTypeId": "king-of-the-meadows",
-    "list": "ranking",
-    "band": "Total",
-    "itemId": "speedup-research-1h",
-    "tile": "blue",
-    "quantity": 15,
-    "sortOrder": 11226,
-    "source": "guides"
+    "quantity": 30,
+    "sortOrder": 11377
   },
   {
     "id": "rw-king-of-the-meadows-ranking-total-1-speedup-training-1h",
@@ -82394,19 +83708,27 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 15,
-    "sortOrder": 11227,
-    "source": "guides"
+    "sortOrder": 11378
   },
   {
-    "id": "rw-king-of-the-meadows-ranking-total-2-harvest-puzzle-piece",
+    "id": "rw-king-of-the-meadows-ranking-total-2-meadows-name-card",
     "eventTypeId": "king-of-the-meadows",
     "list": "ranking",
     "band": "Total",
-    "itemId": "harvest-puzzle-piece",
+    "itemId": "meadows-name-card",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11379
+  },
+  {
+    "id": "rw-king-of-the-meadows-ranking-total-2-mythic-general-hero-shard",
+    "eventTypeId": "king-of-the-meadows",
+    "list": "ranking",
+    "band": "Total",
+    "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 50,
-    "sortOrder": 11228,
-    "source": "guides"
+    "sortOrder": 11380
   },
   {
     "id": "rw-king-of-the-meadows-ranking-total-2-gems",
@@ -82416,30 +83738,17 @@
     "itemId": "gems",
     "tile": "orange",
     "quantity": 24000,
-    "sortOrder": 11229,
-    "source": "guides"
+    "sortOrder": 11381
   },
   {
-    "id": "rw-king-of-the-meadows-ranking-total-2-speedup-construction-1h",
+    "id": "rw-king-of-the-meadows-ranking-total-2-speedup-general-1h",
     "eventTypeId": "king-of-the-meadows",
     "list": "ranking",
     "band": "Total",
-    "itemId": "speedup-construction-1h",
+    "itemId": "speedup-general-1h",
     "tile": "blue",
-    "quantity": 10,
-    "sortOrder": 11230,
-    "source": "guides"
-  },
-  {
-    "id": "rw-king-of-the-meadows-ranking-total-2-speedup-research-1h",
-    "eventTypeId": "king-of-the-meadows",
-    "list": "ranking",
-    "band": "Total",
-    "itemId": "speedup-research-1h",
-    "tile": "blue",
-    "quantity": 10,
-    "sortOrder": 11231,
-    "source": "guides"
+    "quantity": 20,
+    "sortOrder": 11382
   },
   {
     "id": "rw-king-of-the-meadows-ranking-total-2-speedup-training-1h",
@@ -82449,19 +83758,27 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 10,
-    "sortOrder": 11232,
-    "source": "guides"
+    "sortOrder": 11383
   },
   {
-    "id": "rw-king-of-the-meadows-ranking-total-3-harvest-puzzle-piece",
+    "id": "rw-king-of-the-meadows-ranking-total-3-meadows-name-card",
     "eventTypeId": "king-of-the-meadows",
     "list": "ranking",
     "band": "Total",
-    "itemId": "harvest-puzzle-piece",
+    "itemId": "meadows-name-card",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11384
+  },
+  {
+    "id": "rw-king-of-the-meadows-ranking-total-3-mythic-general-hero-shard",
+    "eventTypeId": "king-of-the-meadows",
+    "list": "ranking",
+    "band": "Total",
+    "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 25,
-    "sortOrder": 11233,
-    "source": "guides"
+    "sortOrder": 11385
   },
   {
     "id": "rw-king-of-the-meadows-ranking-total-3-gems",
@@ -82471,30 +83788,17 @@
     "itemId": "gems",
     "tile": "orange",
     "quantity": 14400,
-    "sortOrder": 11234,
-    "source": "guides"
+    "sortOrder": 11386
   },
   {
-    "id": "rw-king-of-the-meadows-ranking-total-3-speedup-construction-1h",
+    "id": "rw-king-of-the-meadows-ranking-total-3-speedup-general-1h",
     "eventTypeId": "king-of-the-meadows",
     "list": "ranking",
     "band": "Total",
-    "itemId": "speedup-construction-1h",
+    "itemId": "speedup-general-1h",
     "tile": "blue",
-    "quantity": 9,
-    "sortOrder": 11235,
-    "source": "guides"
-  },
-  {
-    "id": "rw-king-of-the-meadows-ranking-total-3-speedup-research-1h",
-    "eventTypeId": "king-of-the-meadows",
-    "list": "ranking",
-    "band": "Total",
-    "itemId": "speedup-research-1h",
-    "tile": "blue",
-    "quantity": 9,
-    "sortOrder": 11236,
-    "source": "guides"
+    "quantity": 18,
+    "sortOrder": 11387
   },
   {
     "id": "rw-king-of-the-meadows-ranking-total-3-speedup-training-1h",
@@ -82504,19 +83808,27 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 9,
-    "sortOrder": 11237,
-    "source": "guides"
+    "sortOrder": 11388
   },
   {
-    "id": "rw-king-of-the-meadows-ranking-total-4-10-harvest-puzzle-piece",
+    "id": "rw-king-of-the-meadows-ranking-total-4-10-meadows-name-card",
     "eventTypeId": "king-of-the-meadows",
     "list": "ranking",
     "band": "Total",
-    "itemId": "harvest-puzzle-piece",
+    "itemId": "meadows-name-card",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11389
+  },
+  {
+    "id": "rw-king-of-the-meadows-ranking-total-4-10-mythic-general-hero-shard",
+    "eventTypeId": "king-of-the-meadows",
+    "list": "ranking",
+    "band": "Total",
+    "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 15,
-    "sortOrder": 11238,
-    "source": "guides"
+    "sortOrder": 11390
   },
   {
     "id": "rw-king-of-the-meadows-ranking-total-4-10-gems",
@@ -82526,30 +83838,17 @@
     "itemId": "gems",
     "tile": "orange",
     "quantity": 9000,
-    "sortOrder": 11239,
-    "source": "guides"
+    "sortOrder": 11391
   },
   {
-    "id": "rw-king-of-the-meadows-ranking-total-4-10-speedup-construction-1h",
+    "id": "rw-king-of-the-meadows-ranking-total-4-10-speedup-general-1h",
     "eventTypeId": "king-of-the-meadows",
     "list": "ranking",
     "band": "Total",
-    "itemId": "speedup-construction-1h",
+    "itemId": "speedup-general-1h",
     "tile": "blue",
-    "quantity": 7,
-    "sortOrder": 11240,
-    "source": "guides"
-  },
-  {
-    "id": "rw-king-of-the-meadows-ranking-total-4-10-speedup-research-1h",
-    "eventTypeId": "king-of-the-meadows",
-    "list": "ranking",
-    "band": "Total",
-    "itemId": "speedup-research-1h",
-    "tile": "blue",
-    "quantity": 7,
-    "sortOrder": 11241,
-    "source": "guides"
+    "quantity": 14,
+    "sortOrder": 11392
   },
   {
     "id": "rw-king-of-the-meadows-ranking-total-4-10-speedup-training-1h",
@@ -82559,62 +83858,156 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 7,
-    "sortOrder": 11242,
-    "source": "guides"
+    "sortOrder": 11393
   },
   {
-    "id": "rw-king-of-the-meadows-ranking-total-11-50-harvest-puzzle-piece",
+    "id": "rw-king-of-the-meadows-ranking-total-11-25-meadows-name-card",
     "eventTypeId": "king-of-the-meadows",
     "list": "ranking",
     "band": "Total",
-    "itemId": "harvest-puzzle-piece",
+    "itemId": "meadows-name-card",
     "tile": "orange",
-    "quantity": 10,
-    "sortOrder": 11243,
-    "source": "guides"
+    "quantity": 1,
+    "sortOrder": 11394
   },
   {
-    "id": "rw-king-of-the-meadows-ranking-total-11-50-gems",
+    "id": "rw-king-of-the-meadows-ranking-total-11-25-mythic-general-hero-shard",
+    "eventTypeId": "king-of-the-meadows",
+    "list": "ranking",
+    "band": "Total",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 11395
+  },
+  {
+    "id": "rw-king-of-the-meadows-ranking-total-11-25-gems",
     "eventTypeId": "king-of-the-meadows",
     "list": "ranking",
     "band": "Total",
     "itemId": "gems",
     "tile": "orange",
     "quantity": 4000,
-    "sortOrder": 11244,
-    "source": "guides"
+    "sortOrder": 11396
   },
   {
-    "id": "rw-king-of-the-meadows-ranking-total-11-50-speedup-construction-1h",
+    "id": "rw-king-of-the-meadows-ranking-total-11-25-speedup-general-1h",
     "eventTypeId": "king-of-the-meadows",
     "list": "ranking",
     "band": "Total",
-    "itemId": "speedup-construction-1h",
+    "itemId": "speedup-general-1h",
     "tile": "blue",
-    "quantity": 5,
-    "sortOrder": 11245,
-    "source": "guides"
+    "quantity": 10,
+    "sortOrder": 11397
   },
   {
-    "id": "rw-king-of-the-meadows-ranking-total-11-50-speedup-research-1h",
-    "eventTypeId": "king-of-the-meadows",
-    "list": "ranking",
-    "band": "Total",
-    "itemId": "speedup-research-1h",
-    "tile": "blue",
-    "quantity": 5,
-    "sortOrder": 11246,
-    "source": "guides"
-  },
-  {
-    "id": "rw-king-of-the-meadows-ranking-total-11-50-speedup-training-1h",
+    "id": "rw-king-of-the-meadows-ranking-total-11-25-speedup-training-1h",
     "eventTypeId": "king-of-the-meadows",
     "list": "ranking",
     "band": "Total",
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 5,
-    "sortOrder": 11247,
-    "source": "guides"
+    "sortOrder": 11398
+  },
+  {
+    "id": "rw-king-of-the-meadows-ranking-total-26-50-meadows-name-card-7d",
+    "eventTypeId": "king-of-the-meadows",
+    "list": "ranking",
+    "band": "Total",
+    "itemId": "meadows-name-card-7d",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 11399
+  },
+  {
+    "id": "rw-king-of-the-meadows-ranking-total-26-50-mythic-general-hero-shard",
+    "eventTypeId": "king-of-the-meadows",
+    "list": "ranking",
+    "band": "Total",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 8,
+    "sortOrder": 11400
+  },
+  {
+    "id": "rw-king-of-the-meadows-ranking-total-26-50-gems",
+    "eventTypeId": "king-of-the-meadows",
+    "list": "ranking",
+    "band": "Total",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 3000,
+    "sortOrder": 11401
+  },
+  {
+    "id": "rw-king-of-the-meadows-ranking-total-26-50-speedup-general-1h",
+    "eventTypeId": "king-of-the-meadows",
+    "list": "ranking",
+    "band": "Total",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 8,
+    "sortOrder": 11402
+  },
+  {
+    "id": "rw-king-of-the-meadows-ranking-total-26-50-speedup-training-1h",
+    "eventTypeId": "king-of-the-meadows",
+    "list": "ranking",
+    "band": "Total",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 4,
+    "sortOrder": 11403
+  },
+  {
+    "id": "rw-king-of-the-meadows-ranking-total-51-100-meadows-name-card-3d",
+    "eventTypeId": "king-of-the-meadows",
+    "list": "ranking",
+    "band": "Total",
+    "itemId": "meadows-name-card-3d",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 11404
+  },
+  {
+    "id": "rw-king-of-the-meadows-ranking-total-51-100-mythic-general-hero-shard",
+    "eventTypeId": "king-of-the-meadows",
+    "list": "ranking",
+    "band": "Total",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 11405
+  },
+  {
+    "id": "rw-king-of-the-meadows-ranking-total-51-100-gems",
+    "eventTypeId": "king-of-the-meadows",
+    "list": "ranking",
+    "band": "Total",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 11406
+  },
+  {
+    "id": "rw-king-of-the-meadows-ranking-total-51-100-speedup-general-1h",
+    "eventTypeId": "king-of-the-meadows",
+    "list": "ranking",
+    "band": "Total",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 6,
+    "sortOrder": 11407
+  },
+  {
+    "id": "rw-king-of-the-meadows-ranking-total-51-100-speedup-training-1h",
+    "eventTypeId": "king-of-the-meadows",
+    "list": "ranking",
+    "band": "Total",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 3,
+    "sortOrder": 11408
   }
 ]

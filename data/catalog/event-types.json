@@ -990,7 +990,8 @@
     "colorEnd": "#A8662A",
     "icon": "crown",
     "sortOrder": 61,
-    "rewardListTabs": true
+    "rewardListTabs": true,
+    "partOf": "harvest-festival"
   },
   {
     "id": "hall-of-chiefs",
@@ -1207,5 +1208,77 @@
     "colorEnd": "#77828F",
     "icon": "swords",
     "sortOrder": 99
+  },
+  {
+    "id": "harvest-gourmet-quest",
+    "category": "special",
+    "color": "#E0754A",
+    "colorEnd": "#A8432A",
+    "icon": "paw",
+    "partOf": "harvest-festival",
+    "sortOrder": 1
+  },
+  {
+    "id": "harvest-fertile-symphony",
+    "category": "special",
+    "color": "#E0754A",
+    "colorEnd": "#A8432A",
+    "icon": "star",
+    "partOf": "harvest-festival",
+    "sortOrder": 2
+  },
+  {
+    "id": "harvest-top-up",
+    "category": "special",
+    "color": "#E0754A",
+    "colorEnd": "#A8432A",
+    "icon": "gift",
+    "partOf": "harvest-festival",
+    "sortOrder": 3
+  },
+  {
+    "id": "harvest-feast",
+    "category": "special",
+    "color": "#E0754A",
+    "colorEnd": "#A8432A",
+    "icon": "flame",
+    "partOf": "harvest-festival",
+    "sortOrder": 4
+  },
+  {
+    "id": "harvest-menu",
+    "category": "special",
+    "color": "#E0754A",
+    "colorEnd": "#A8432A",
+    "icon": "star",
+    "partOf": "harvest-festival",
+    "sortOrder": 5
+  },
+  {
+    "id": "harvest-gourmet-rally",
+    "category": "special",
+    "color": "#E0754A",
+    "colorEnd": "#A8432A",
+    "icon": "flag",
+    "partOf": "harvest-festival",
+    "sortOrder": 6
+  },
+  {
+    "id": "harvest-bountiful-blessings",
+    "category": "special",
+    "color": "#E0754A",
+    "colorEnd": "#A8432A",
+    "icon": "star",
+    "partOf": "harvest-festival",
+    "sortOrder": 7
+  },
+  {
+    "id": "harvest-gratitude-messages",
+    "category": "special",
+    "color": "#E0754A",
+    "colorEnd": "#A8432A",
+    "icon": "bell",
+    "partOf": "harvest-festival",
+    "sortOrder": 8
   }
 ]

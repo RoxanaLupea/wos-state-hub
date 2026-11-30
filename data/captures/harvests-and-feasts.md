@@ -19,7 +19,7 @@ the Meadows, Harvest Festival Menu, Gourmet Rally. From WoSTools: Bountiful Bles
   7,500: 1,000 Gems ×2, Random Chief Charm Material Chest ×2, 1h Training Speedup ×5, 1h Construction Speedup ×5.
   12,500: 1,000 Gems ×3, Mythic Exploration Manual ×5, 1h Research ×6, 1h Training ×6, 1h Construction ×6.
   20,000: Mythic Expedition Skill Manual ×5, 1h General ×8, 1h Research ×8, 1h Training ×8, 1h Construction ×8.
-  30,000: a beaver mount ×1, puzzle piece ×2, 1h Research ×10, 1h Training ×10, and a 1h Construction Speedup whose
+  30,000: a beaver mount ×1, Mythic General Hero Shard ×2 (the puzzle-piece picture is the shard), 1h Research ×10, 1h Training ×10, and a 1h Construction Speedup whose
   quantity is cut off. The tiles were read from their pictures (the 1K gem bag and the chest match the site's pictures).
 - Harvest Festival: Event Time (UTC) 12/01 00:01 – 12/02 00:01. The top 10 alliances on the Feast Preparations
   Leaderboard can host Feasts: No. 1 Feastmaster's Hall, No. 2–3 Celebration Square, No. 4–10 Banquet Pavilion.
@@ -69,3 +69,39 @@ the Meadows, Harvest Festival Menu, Gourmet Rally. From WoSTools: Bountiful Bles
   3 $50: 5 Hope's Villa, 25,000 Gems, 50 1h General Speedup, 500/500 100K Meat/Wood, 1,000/250 10K Coal/Iron.
   4 $100 (×5): 10 Hope's Villa, 50,000 Gems, 100 1h General Speedup, 1,000/1,000 100K Meat/Wood, 2,000/500 10K Coal/Iron.
 - Prices on the site are the bubble amounts: 500 for every dollar ($5 = 2,500, as every pack already on the site).
+King of the Meadows 2026, her screenshots 29 Nov 12:35-12:41 UTC (Drive DriveSyncFiles)
+S1 Power Boost (143557,143601): Build up 1 Building Power 1; Research up 1 Tech Power 1; Train/Promote up 1 Troop Power 1; Epic Recruitment 1 time 11,000; Advanced Recruitment 1 time 3,300; 1 Rare Hero Shard 500; 1 Epic Hero Shard 2,200; 1 Mythic Hero Shard 6,000
+S2 Beast Slay (143606): Call rally and hunt down 1 Polar Terror 30,000; Kill a Lv.1-30 Beast 9,900 (only 2 rows)
+S3 Hero Development (143609): Epic Recruitment 11,000; Advanced Recruitment 3,300; Rare shard 500; Epic shard 2,200; Mythic shard 6,000; 1m Speedups Construction 60 ...(continues)
+S4 Train Troops (143629): ...; Lv7 50; Lv8 68; Lv9 90; Lv10 118; Lv11 140; Lv12 170
+S3 (143612) cont: 1m construction 60; research 60; troop training/promotion 60; learn Expert skills 60 (text "Gems Speedups excluded")
+S4 (143631): Lv8 68 ... Lv12 170; note "Points earned from promotion are the difference in points between training troops of the corresponding levels."
+S5 Hero Gear (143635): Essence Stone 25,000; Widget 50,000; Gem 10 (only 3 rows)
+Main tab (143639): "King of the Meadows 2026/11/24-2026/11/30"; 1d 11:23:22 left at 12:36 UTC 29 Nov (ends 1 Dec 00:00?? -> check) ; Stage 6: Gather Resources (11:23:22 left) ; My Ranking 372, My Points 275,072 (her account, state not shown)
+ Tabs row: ...Rally (Gourmet Rally), Kasia's Wish House, King of the Meadows, Fertile Symphony
+ Honor Ranking button shows: name card, puzzle piece, gems
+ Stage 6 targets: 60,000 Gourmet Bag 25, 1K Meat 100 (green), 1K Wood 100 (green), 5min healing 10 (green); 154,000 Bag 30, 1K Coal 20, 1K Iron 5, 1K Hero XP 2; 244,000 Bag 35, Epic expl manual 5 (purple), Epic exped manual 5 (purple); 292,000 Bag 40, Mythic expl 3, Mythic exped 3 (orange); 356,000 Bag 40, Gems 2,000 (orange), Gold Key 1 (purple)
+S6 Tips (143652): Gather 1,000 Meat 10; 1,000 Wood 10; 200 Coal 10; 50 Iron 10; Building Power 1; Tech Power 1; Troop Power 1
+S7 Chief Gear (143658): "Event Starts In: 11:23:03" at 12:36:58 UTC 29 Nov -> stage 7 starts 30 Nov 00:00 UTC; Raise max Chief Gear score by 1 (excluding Charm) 50; 1m construction/research/troop/expert 60 each
+S7 note (143702) "Notes on Chief Gear score" Each Gear Level Up Score: Uncommon 1,125; Uncommon (1-Star) 1,875; Rare 3,000; Rare (1-Star) 4,500; Rare (2-Star) 5,100; Rare (3-Star) 5,440; Epic 3,230; (cut off)
+=> all stage points match WoSTools. Event 24-30 Nov 2026 (stage n = 23+n Nov).
+S7 note cont (143707,143713,143717): Epic (1-Star) 3,230; Epic (2-Star) 3,225; Epic (3-Star) 3,225; EpicT1 3,440; EpicT1 (1-Star) 3,440; EpicT1 (2-Star) 4,085; EpicT1 (3-Star) 4,085; Mythic 6,250; Mythic 1/2/3-Star 6,250; MythicT1 6,250; MythicT1 1/2/3-Star 6,250; MythicT2 6,250; MythicT2 1/2/3-Star 6,250; MythicT2 (3-Star Status: 1) 2,320; (Status: 2) 2,320; (Status 3) 2,32? (cut)
+S7 note cont (143721,143727,143736,143746): MythicT2 (3-Star Status: 3) 2,320; Legendary 2,600; Legendary (Status 1/2/3) 2,320; Legendary (1-Star) 2,600; Legendary (1-Star Status 1/2/3) 2,310; Legendary (2-Star) 2,630; (2-Star Status 1/2/3) 2,330; Legendary (3-Star) 2,570; (3-Star Status 1/2/3) 2,300; LegendaryT1 2,660; LegendaryT1 (Status 1/2/3) 2,300; LegendaryT1 (1-Star) 2,660; (1-Star Status 1/2/3) 2,320; LegendaryT1 (2-Star) 2,600; (2-Star Status 1) 2,320; (2-Star Status 2) 2,320; ...
+S7 note: Chief Gear score table continues through LegendaryT5/T6 (143842-143856 ...: LegendaryT5 (Status 3) 3,100; (Status 4) 3,090; T5 (1-Star) 3,090; (1-Star Status 1) 3,020; 2) 3,100; 3) 3,090; 4) 3,100; T5 (2-Star) 3,090; (2-Star St 1) 3,020; 2) 3,090; 3) 3,100; 4) 3,090; T5 (3-Star) 3,100; (3-Star St 1) 3,020; 2) 3,090; 3) 3,090; 4) 3,100; T6 3,090; T6 (St 1) 3,020; 2) 3,100; 3) 3,090 ...). Screenshots 12:37:47-12:39:xx are this table, not fully transcribed.
+Fertile Symphony rules (143958): 1. Complete specified missions during the event to earn corresponding rewards. 2. Complete all missions in a row (horizontal) or column (vertical) to unlock a Stage Chest. 3. Complete all missions to obtain [Fertile Treasure]. 4. After the event ends, any earned but unclaimed rewards will be reissued via Mail.
+Fertile Symphony board (144008,144011): 1d 11:19:54 left at 12:40:08 UTC 29 Nov -> ends 1 Dec 00:00 UTC. 4x4 board, chests at row ends (4) and column ends (3 shown)+corner. Fertile Treasure: Gourmet Bag 100, Fire Crystal 50, puzzle piece 2, Skin Token 100. Row-1 chest: Gourmet Bag 10, Skin Token 10, Fire Crystal 8. Column-2 chest: Gourmet Bag 30, Skin Token 20, Fire Crystal 15, Mythic Exploration Manual 2.
+Fertile Treasure tooltip (144015): Gourmet Bag 100, Fire Crystal 50, Mythic General Hero Shard 2 (the orange puzzle piece IS the Mythic General Hero Shard), Skin Token 100.
+Fiesta Sale pack (144031): 11:19:30 left at 12:40:31 UTC 29 Nov -> ends 30 Nov 00:00 UTC. 2,500 gems; 3 pick slots; fixed: Mystery badge?(purple, ? star) 500, resource chest (blue) 400, VIP points 100 x25; Event Remaining: 1; price bubble 2,500 (24,99 RON).
+Fiesta Sale picks (144035): Fire Crystal x50, 1h General Speedup x35, Lucky Hero Gear Chest x18, Essence Stones x18, Design Plans x48, ... (list continues)
+KoM rules 2026 (143923): same text as 2024 + "A festival for all Chiefs to celebrate good times and golden harvests." Stage names list "Troop Training".
+Stage ranking (143935/938, tab VI): "The top 50 Chiefs in a Stage with over 20,000 points will earn a Stage Ranking Reward afterward by mail." 1: 14K gems, 1h research 7, 1h construction 7, 1h training 7; 2: 8,500/5; 3: 5,000/4; 4-10: 2,500/3; 11-50: 1,000/2. Unranked: lower than 50 no rewards. => SAME as 2024 guide.
+Total ranking (143941/946): banner "Reach target points requirements for guaranteed Permanent Name Card. Target Points: 40,000,000". "The top 100 Chiefs in the Total Rankings will receive a Total Ranking Reward after the event (mailed)."
+ 1: name card 1, Mythic General Hero Shard 100, gems 40K, 1h general speedup 30, 1h training 15
+ 2: card 1, shard 50, 24K, general 20, training 10
+ 3: card 1, shard 25, 14.4K, 18, 9
+ 4-10: card 1, 15, 9,000, 14, 7
+ 11-25: card 1, 10, 4,000, 10, 5
+ 26-50: 7-day card 1 (purple), 8, 3,000, 8, 4
+ 51-100: 3-day card 1 (purple), 5, 2,000, 6, 3
+ => CHANGED from 2024 (top 50, shards 100/50/25/15/10, gems 40,000/24,000/14,400/9,000/4,000, construction/research/training 15/10/9/7/5).
+Also in this batch: Icefire Warhymn League rules (143526, 143531) — not KoM.
