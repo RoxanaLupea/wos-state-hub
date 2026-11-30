@@ -47,7 +47,9 @@ export const EVENT_REWARD_TABS: Record<string, [string, string][]> = {
   tyrant: [['exclusive', 'Tyrant'], ['commendation', 'Commendations'], ['ranking', 'Rankings'], ['tiers', 'Point Tiers']],
   mobilization: [['milestones', 'Alliance Milestones']],
   mercenaries: [['stages', 'Mercenary Challenge'], ['captains', 'Phaethon Captains']],
-  dreamscape: [['targets', 'Chapter Rewards'], ['recall', 'Recall Road']]
+  dreamscape: [['targets', 'Chapter Rewards'], ['recall', 'Recall Road']],
+  snowbusters: [['targets', 'Area Rewards']],
+  'harvest-gourmet-rally': [['targets', 'Reward Tracks']]
 };
 
 const GLORY_SECTIONS: Record<string, string> = {

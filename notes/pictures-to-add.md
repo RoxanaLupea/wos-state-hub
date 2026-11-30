@@ -66,3 +66,6 @@ name was not shown.
 | Lantern of Blessings | themed King event, targets | items/lantern-of-blessings.png |
 | Bees VS Beavers Name Card | King of the Meadows, Total Ranking (her screenshot 29 Nov 12:39) | items/meadows-name-card.png |
 | Skin Token | Fertile Symphony (her screenshot 29 Nov 12:40) | items/skin-token.png |
+| Snowbuster Toolkit | Snowbusters, Area Rewards (her screenshot 23 Nov) | items/snowbuster-toolkit.png |
+| Snowbuster Arena | Snowbusters, Area 16, 19, 23 (her screenshot 23 Nov) | items/snowbuster-arena.png |
+| Steel | Mix & Match picks (her screenshot 23 Nov) | items/steel.png |

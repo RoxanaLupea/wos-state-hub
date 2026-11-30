@@ -1304,5 +1304,15 @@
   },
   {
     "id": "steel"
+  },
+  {
+    "id": "snowbuster-toolkit"
+  },
+  {
+    "id": "snowbuster-arena"
+  },
+  {
+    "id": "secured-resource-chest-unnamed",
+    "imageFile": "items/resource-chest-lvl-1-2.png"
   }
 ]

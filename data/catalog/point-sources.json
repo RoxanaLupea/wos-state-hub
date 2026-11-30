@@ -10308,5 +10308,89 @@
     "eventTypeId": "harvest-gourmet-rally",
     "list": "rules",
     "sortOrder": 2803
+  },
+  {
+    "id": "psnb1",
+    "eventTypeId": "snowbusters",
+    "list": "rules",
+    "sortOrder": 2804
+  },
+  {
+    "id": "psnb2",
+    "eventTypeId": "snowbusters",
+    "list": "rules",
+    "sortOrder": 2805
+  },
+  {
+    "id": "psnb3",
+    "eventTypeId": "snowbusters",
+    "list": "rules",
+    "sortOrder": 2806
+  },
+  {
+    "id": "psnb4",
+    "eventTypeId": "snowbusters",
+    "list": "rules",
+    "sortOrder": 2807
+  },
+  {
+    "id": "psnb5",
+    "eventTypeId": "snowbusters",
+    "list": "rules",
+    "sortOrder": 2808
+  },
+  {
+    "id": "psnb6",
+    "eventTypeId": "snowbusters",
+    "list": "rules",
+    "sortOrder": 2809
+  },
+  {
+    "id": "psnb7",
+    "eventTypeId": "snowbusters",
+    "list": "rules",
+    "sortOrder": 2810
+  },
+  {
+    "id": "psnb8",
+    "eventTypeId": "snowbusters",
+    "list": "rules",
+    "sortOrder": 2811
+  },
+  {
+    "id": "psnb9",
+    "eventTypeId": "snowbusters",
+    "list": "rules",
+    "sortOrder": 2812
+  },
+  {
+    "id": "psnb10",
+    "eventTypeId": "snowbusters",
+    "list": "rules",
+    "sortOrder": 2813
+  },
+  {
+    "id": "psnb11",
+    "eventTypeId": "snowbusters",
+    "list": "rules",
+    "sortOrder": 2814
+  },
+  {
+    "id": "psnb12",
+    "eventTypeId": "snowbusters",
+    "list": "rules",
+    "sortOrder": 2815
+  },
+  {
+    "id": "psnb13",
+    "eventTypeId": "snowbusters",
+    "list": "rules",
+    "sortOrder": 2816
+  },
+  {
+    "id": "psnb14",
+    "eventTypeId": "snowbusters",
+    "list": "rules",
+    "sortOrder": 2817
   }
 ]
