@@ -95,7 +95,16 @@ Skill Manual, grey book = Mythic Exploration Manual, key = Gold Key, pink ticket
 | 35,000 | 1h Research ×4 | 600 | 1h Research ×8, Mythic Exploration Manual ×3 |
 | 42,000 | Gems 1,000 | 600 | Mythic Expedition Skill Manual ×2, 5K Hero XP ×50 |
 | 49,000 | 1h Construction ×4 | 1,100 | 1h Construction ×10, purple puzzle piece ×20 |
-Levels above 49,000: in the next screenshots of this burst, still to read.
+| 56,000 | Essence Stones ×5 | 1,100 | Gold Key ×2, Fire Crystal ×6 |
+| 63,000 | orange puzzle piece ×5 | 1,100 | Gems 1,000, 1h Training ×12 |
+| 70,000 | 1h Training ×8 | 1,200 | Mythic Expedition Skill Manual ×3, Essence Stones ×2 |
+| 80,000 | Gems 3,000 | 1,400 | orange puzzle piece ×8, Gems 2,000 |
+| 90,000 | Fire Crystal ×6 | 1,800 | Strength in Unity ×2, 10K Wood ×40 |
+| 100,000 | 1h Training ×10 | 2,000 | Essence Stones ×3, Fire Crystal ×10 |
+| 120,000 | Gold Key ×2 | 2,500 | 1h Research ×9, 1h Construction ×16 |
+After the highest Personal Points threshold, every 200 more Personal Points give an extra supply (grey chest).
+Baldur's Acclaim chests ("Bonus Rewards from Baldur Skills"): 1,500 = Fire Crystal 20, Charm Guide 20; 3,000 = Essence
+Stones 10, 100 Enhancement XP Component 10; 5,000 = not opened in the screenshots read so far.
 Compared with the Senior table: Legendary starts at 600 points (Senior 100), its 2,000 level gives 25 Hero XP (Senior 10).
 Rules (02:34): match the 22 Nov text; also "Rewards are tallied on Sundays at UTC 00:00", R4+ refresh public missions,
 1 exclusive mission a day gives 200%, Custom Mission Voucher missions give double the first time each day then 120%.
