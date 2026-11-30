@@ -267,3 +267,5 @@ Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is n
   Training ×15; 2: ×50, 24K, ×20, ×10; 3: ×25, 14.4K, ×18, ×9; 4-10: ×15, 9,000, ×14, ×7); "Unranked: Ranking lower
   than 100, no rewards"; "The top 100 Chiefs in the Total Rankings will receive a Total Ranking Reward after the event
   (mailed)."
+- The beaver (Top-up Benefits 30,000; her screenshot 1 Dec 01:31 local): March Skin, Autumn Beaver Trails (Permanent),
+  Stat Bonus (Activated upon Acquisition) Hunting March Speed +5.0%.
