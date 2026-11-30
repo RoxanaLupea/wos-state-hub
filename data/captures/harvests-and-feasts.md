@@ -164,3 +164,35 @@ Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is n
   Tip: "For every 100 wishes made, you can make a Sincere Wish once." Make a Wish costs Wish Voucher ×1. The 400-wish
   milestone is cut off at the screen's edge. On the site as the Wish House tab; the rates moved into its "i".
 
+
+## Read 1 Dec 2026 from her Drive screenshots (B097, 29 Nov 12:23-12:24 UTC; and 30 Nov 22:47-22:49 UTC)
+- Harvest Festival Menu, Honor Ranking (29 Nov 12:24:02-12:24:06), Personal Ranking. Banner: reach 125,000 target
+  points for a guaranteed Permanent City Skin. Rewards (1h speedups in the order construction, research, training,
+  as their small icons show):
+  1: gold chest ×1, Gems 80K, 1h ×30 / ×30 / ×30
+  2: gold chest ×1, 48K, ×21 each
+  3: gold chest ×1, 28.8K, ×18 each
+  4-5: gold chest ×1, 18K, ×14 each
+  6-10: gold chest ×1, 10K, ×11 each
+  11-25: a 30-day city skin ×1 (purple tile), 5,000, ×8 each
+  26-50: 3,000, ×5 each
+  51-200: 1,000, ×2 each
+  "Rewards will be sent through mail." The gold chest's name is not seen (WoSTools: the top 10 get Custom City Skin:
+  Harvest).
+- Alliance Ranking (12:23:55-12:23:58): 1: a feast-building item ×1, Gems 5,000, 1h ×10 each; 2: item ×1, 3,000, ×7;
+  3: item ×1, 2,000, ×6; 4-5: item ×1, 1,500, ×5; 6-10: item ×1, 1,000, ×3; 11-25: 500 (purple tile), ×2; 26-50:
+  300 (purple), ×1. Her alliance was 6th then. The building item's name is not seen.
+- Daily Rewards (12:24:17): "Submit Dishes daily to receive 2,500 Personal Dining Points and rewards for that day":
+  Mythic General Hero Shard ×2, Essence Stone ×3, 3h General Speedup ×1 (matches WoSTools).
+- Rules Overview, How to Play (12:23:38): a dish gives +40 personal and +40 alliance points; a Favored dish +50 and
+  +50; "Submit recommended dishes for more points". The Event Rules tab is not in the screenshots.
+- 30 Nov 20:57 UTC mail: the Harvest Festival Menu ends 2026-12-01 00:00:00 UTC; leftover ingredients and dishes are
+  turned into 10K Secured Resource Supply Chests.
+- Harvest Festival (the feast) main page, 30 Nov 22:49 UTC: Event Time (UTC) 12/01 00:01 - 12/02 00:01; No. 1
+  Feastmaster's Hall, No. 2-3 Celebration Square, No. 4-10 Banquet Pavilion; Feast Overview; "The top 10 Alliances on
+  the Feast Preparations Leaderboard can host Feasts. Your Alliance's Rank: 1" (account and state not shown).
+- Top-up Benefits (29 Nov and 30 Nov): the five tiers as filed above; the 30,000 row scrolls sideways and its last
+  reward is cut off in every screenshot. Its first reward is the beaver mount ×1, then Mythic General Hero Shard ×2.
+- Fertile Symphony board (29 Nov 12:39): a 4x4 board, 5 row chests on the right and 3 column chests plus the corner
+  chest under it; the open cells show icons only (sword and shield, helmet with an up arrow, a coin, a building with
+  an up arrow, a gauntlet, a gem). Mission texts not seen.
