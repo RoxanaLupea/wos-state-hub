@@ -77,7 +77,7 @@ S4 Train Troops (143629): ...; Lv7 50; Lv8 68; Lv9 90; Lv10 118; Lv11 140; Lv12 
 S3 (143612) cont: 1m construction 60; research 60; troop training/promotion 60; learn Expert skills 60 (text "Gems Speedups excluded")
 S4 (143631): Lv8 68 ... Lv12 170; note "Points earned from promotion are the difference in points between training troops of the corresponding levels."
 S5 Hero Gear (143635): Essence Stone 25,000; Widget 50,000; Gem 10 (only 3 rows)
-Main tab (143639): "King of the Meadows 2026/11/24-2026/11/30"; 1d 11:23:22 left at 12:36 UTC 29 Nov (ends 1 Dec 00:00?? -> check) ; Stage 6: Gather Resources (11:23:22 left) ; My Ranking 372, My Points 275,072 (her account, state not shown)
+Main tab (143639): "King of the Meadows 2026/11/24-2026/11/30"; 1d 11:23:22 left at 12:36 UTC 29 Nov (so it ends 1 Dec 00:00 UTC; on the calendar as sp-meadows-2026, Tue 24 – Mon 30 Nov, added 30 Nov with her yes) ; Stage 6: Gather Resources (11:23:22 left) ; My Ranking 372, My Points 275,072 (her account, state not shown)
  Tabs row: ...Rally (Gourmet Rally), Kasia's Wish House, King of the Meadows, Fertile Symphony
  Honor Ranking button shows: name card, puzzle piece, gems
  Stage 6 targets: 60,000 Gourmet Bag 25, 1K Meat 100 (green), 1K Wood 100 (green), 5min healing 10 (green); 154,000 Bag 30, 1K Coal 20, 1K Iron 5, 1K Hero XP 2; 244,000 Bag 35, Epic expl manual 5 (purple), Epic exped manual 5 (purple); 292,000 Bag 40, Mythic expl 3, Mythic exped 3 (orange); 356,000 Bag 40, Gems 2,000 (orange), Gold Key 1 (purple)
