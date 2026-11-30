@@ -2324,3 +2324,6 @@ alliance-time forms it opened go to the admin menu (to be designed).
 - To add (Roxanne, 30 Nov): Custom Armament Chest ("Add it"), Dawn Market ("Add it"), Conqueror Pack ("Add it like that",
   26–28 Nov). Exclusive Gear Enhancement Special runs 23–29 Nov as the game showed. Custom Pet Chest: "We'll see in less
   than 1h if this repeats next week too".
+- Combat Medic Pack (Roxanne, 30 Nov, replaces "add it as 3"): "The only one confirmed in game is Sunday and if it's every
+  week we will be able to confirm it, so take what they say and keep it on Sunday and we'll see if we have to adjust".
+  Saved as Sunday only, every week, from 29 Nov.
