@@ -11265,5 +11265,11 @@
   "pointSource.phgr5.task": "After all the rewards have been claimed, every 200 points gained gives an extra supply.",
   "rewardBand.harvest-gourmet-rally.Ordinary Meal": "Ordinary Meal",
   "rewardBand.harvest-gourmet-rally.Fine Dining": "Fine Dining",
-  "rewardBand.harvest-gourmet-rally.Gastronomic Delights": "Gastronomic Delights"
+  "rewardBand.harvest-gourmet-rally.Gastronomic Delights": "Gastronomic Delights",
+  "item.steel.name": "Steel",
+  "reward.rw-mix-and-match-pack-shining-top-up-points-price.note": "Event Remaining: 1",
+  "reward.rw-mix-and-match-pack-brilliant-top-up-points-price.note": "Event Remaining: 1",
+  "reward.rw-mix-and-match-pack-dazzling-top-up-points-price.note": "Event Remaining: 1",
+  "reward.rw-mix-and-match-pack-exquisite-top-up-points-price.note": "Event Remaining: 1",
+  "reward.rw-mix-and-match-pack-majestic-top-up-points-price.note": "Event Remaining: 1"
 }

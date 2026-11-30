@@ -149,3 +149,13 @@ Her verdict on the look (30 Nov): "I like how this looks more" than the first pa
   - Classic as at 22:47.
 - Dawn Market, Gleam of Hope Pack, second category (the hammer stone): 2,500 gems, 33 essence stones, 500 × 10K meat,
   500 × 10K wood, 100 × 10K coal, 25 × 10K iron, 25 × 100 VIP, 1 grey crate. 2,500, Event Remaining: 1. 00:12 left at 23:47.
+
+## Mix & Match (her screenshots 23 Nov 2026 02:17–02:19 UTC, Top-up Center; screenshots branch packs/2026-11-23-mix-and-match-*)
+"The traveling merchants have brought you the best deals from all over. Pick what you like and customize your own
+Chest." 2d 21:42 left at 02:17 UTC 23 Nov, so it ends 26 Nov 00:00 UTC. Five chests, each Event Remaining 1, 3 picks:
+- Shining 2,500: Lv.1 Custom Resource Chest 2,000, Gold Key 1, 100 VIP Points ×25. Picks: Fire Crystal 30, 1h
+  Construction/Research/Training Speedup 22 each, Design Plans 24, Chief Gear Materials Chest 12, Steel 25,000.
+- Brilliant 5,000: chest 4,000, key 2, VIP ×40. Picks 58 / 39 / 48 / 24 / 50,000.
+- Dazzling 10,000: chest 8,000, key 4, VIP ×60. Picks 105 / 68 / 96 / 48 / 100,000.
+- Exquisite 25,000: blue chest 2,000, key 10, 1K VIP ×12. Picks 260 / 161 / 240 / 120 / 250,000.
+- Majestic 50,000: blue chest 4,000, key 20, 1K VIP ×20. Picks 515 / 322 / 480 / 240 / 500,000.
