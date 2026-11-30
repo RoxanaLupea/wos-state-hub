@@ -147,6 +147,9 @@ const TILE_COLORS = ['grey', 'green', 'blue', 'purple', 'orange'];
 
 // Items the game shows without a picture of their own, drawn here instead.
 const DRAWN_ITEM_PICTURES: Record<string, string> = {
+  // The game's empty pick slot in a custom chest: a glowing "+".
+  'pick-slot': '<svg class="drawn-picture" viewBox="0 0 64 64" aria-hidden="true">' +
+    '<path d="M26 12h12v14h14v12H38v14H26V38H12V26h14z" fill="#FFE98A" stroke="#C9971E" stroke-width="2"/></svg>',
   'mystery-pack': '<svg class="drawn-picture" viewBox="0 0 64 64" aria-hidden="true">' +
     '<defs><linearGradient id="questionGold" x1="0" y1="0" x2="0" y2="1">' +
     '<stop offset="0" stop-color="#FFE45C"/><stop offset="1" stop-color="#F2A92A"/></linearGradient></defs>' +
@@ -597,11 +600,15 @@ function packsFold(eventTypeId: string): string {
       (pictureUrl ? `<img src="${escapeForPage(pictureUrl)}" alt="">` : '') +
       `<span>${escapeForPage(grade)}</span></label>`;
   }).join('') + '</div>' : '';
+  const allRated = bands.every(band => PACK_RARITY_COLORS.some(([word]) => new RegExp(`\\b${word}\\b`).test(band)));
   const cards = bands.map(band => {
     const inPack = rows.filter(row => row.band === band);
     const price = inPack.find(row => row.section === 'price');
     const gems = inPack.find(row => row.itemId === 'gems' && row.section !== 'price');
-    const items = inPack.filter(row => row !== price && row !== gems);
+    // The rewards the player picks in a custom chest (section 'choice'), as the game's "+" slots: a "+" tile with how
+    // many picks, then the options, on a line of their own above the fixed rewards.
+    const choices = inPack.filter(row => row.section === 'choice');
+    const items = inPack.filter(row => row !== price && row !== gems && row.section !== 'choice');
     const ordered = items.filter(row => !isResource(row.itemId)).concat(items.filter(row => isResource(row.itemId)));
     // The rewards laid out by how many the pack has, gems included (Roxanne, 30 Nov: "can we have 6 items use the 3 and
     // 3, then the 7&8 do 4 and 4, then 9-10 use 5&5"), with the limit and the price on the right ("I think all of them
@@ -613,9 +620,13 @@ function packsFold(eventTypeId: string): string {
     const layout = count <= 6 ? 'side' : count <= 10 ? 'rows' : 'tall';
     const gemsBeside = (count === 9 || layout === 'tall') && Boolean(gems);
     const tiles = gemsBeside || !gems ? ordered : [gems].concat(ordered);
-    const perLine = layout === 'side' ? 3 : count <= 9 || layout === 'tall' ? 4 : 5;
+    let perLine = layout === 'side' ? 3 : count <= 9 || layout === 'tall' ? 4 : 5;
     const lines: RewardRow[][] = [];
-    for (let start = 0; start < tiles.length; start += perLine) lines.push(tiles.slice(start, start + perLine));
+    if (choices.length) {
+      const picks: RewardRow = { ...choices[0], itemId: 'pick-slot', tile: 'none', quantity: 3 };
+      lines.push([picks].concat(choices), tiles);
+      perLine = Math.min(5, Math.max(...lines.map(line => line.length)));
+    } else for (let start = 0; start < tiles.length; start += perLine) lines.push(tiles.slice(start, start + perLine));
     const gemsText = gems ? `${gemsUrl ? `<img src="${escapeForPage(gemsUrl)}" alt="">` : ''}` +
       `${escapeForPage(gems.quantity.toLocaleString('en-US'))}` : '';
     const buy = (gemsBeside ? `<span class="pack-gems pack-gems-beside">${gemsText}</span>` : '') +
@@ -628,7 +639,8 @@ function packsFold(eventTypeId: string): string {
     // No title on the cards; a pack's grade shows in its colour, green, blue, purple, then orange, as the game colours
     // its Common to Mythic packs (Roxanne, 30 Nov: "no titles for the cards, but also they will follow the colours,
     // green, blue, and so on").
-    const rarity = PACK_RARITY_COLORS.find(([word]) => new RegExp(`\\b${word}\\b`).test(band));
+    // Only when every pack of the event has a grade word, so one stray word (a custom chest's "Exquisite") colours nothing.
+    const rarity = allRated ? PACK_RARITY_COLORS.find(([word]) => new RegExp(`\\b${word}\\b`).test(band)) : undefined;
     const colorClass = rarity ? ` pack-colored tile-${rarity[1]}` : '';
     return `<div class="pack-card pack-${layout} pack-per-${perLine}${gradeClass}${colorClass}">` + SHOP_CAP +
       `<span class="pack-body"><span class="pack-items">${itemLines}</span><span class="pack-buy">${buy}</span></span></div>`;
