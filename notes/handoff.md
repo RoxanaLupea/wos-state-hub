@@ -31,8 +31,12 @@ Still to build, in this order:
 - Done since: Armament and Officer Project split by version (her yes, 30 Nov 05:30; schedules moved in the database), with
   points and targets; Brothers in Arms targets. Source data: data/captures/wostools-daily-brief.json (4 Furnace tiers of 4
   targets each; her tier is the second, it matched her Officer Project screenshot).
-- Still from the Daily Brief: Hall of Chiefs (not on the site), the King of ... events, Champions' Eve, Plan your City,
-  Working Overtime, Power Up, Develop new tech, War Preparation, City Development, Grow your heroes, Stand of Arms.
+- Done since: Ranking | Target Points tabs on every event with both (her words, 30 Nov); Brothers in Arms ranking (guides);
+  King of the Meadows (special event, KoI timeline, rules from her screenshot, targets from WoSTools; ranking missing;
+  its 23–29 Nov run waits for her yes to go into the database).
+- Left out until seen in 1458 (told her 30 Nov): Hall of Chiefs, the other King of ... events, Champions' Eve, Plan your
+  City, Working Overtime, Power Up, Develop new tech, War Preparation, City Development, Grow your heroes, Stand of Arms.
+  Their data is in data/captures/wostools-daily-brief.json; King of the Meadows was built from it the same way as King of Icefield.
 - Packs whose contents are not known: Custom Armament Chest (picks unknown), Mix & Match (picks unknown), Kasia's Wishful
   Packs, the Harvest packs, Value Hero Pack. The grey crate in Dawn Market and Artisan's Trove has no item or picture yet;
   Pet Food has no picture.
