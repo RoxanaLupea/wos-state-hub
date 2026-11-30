@@ -312,9 +312,10 @@ Exalted only on FC10 (confirmed 22 Nov). Not confirmed: skill levels 0 to 3.
   "If they're described as events in young states, then we don't need them ... keep the data ... but we don't show
   them"; no ranking looked up for them): Hall of Chiefs (replaced by King of Icefield after generation 2), Plan your
   City, Power Up, City Development, Grow your heroes (first-generation servers), Stand of Arms (once, two weeks after
-  the first Castle Battle), War Preparation (leaves the rotation around generation 3).
-- Shown: the 18 themed King events (special occasions, parts of special events), Working Overtime, Develop new tech,
-  and Champions' Eve, which is part of Frostdragon Tyrant. None has dates yet. Grow your heroes has 2 versions in the
+  the first Castle Battle), War Preparation (leaves the rotation around generation 3), Working Overtime (a rookie event,
+  heaven-guardian.com's event list), Develop new tech (first generation, whiteoutdata.com).
+- Shown: the 18 themed King events (special occasions, parts of special events) and Champions' Eve, which is part of
+  Frostdragon Tyrant. None has dates yet. Grow your heroes has 2 versions in the
   game data; the site has the one without the Shot Token.
 - 1458 opened on 14 Jul 2024 and is 868 days old on 30 Nov 2026 (Whiteout Stats, game_states).
 
