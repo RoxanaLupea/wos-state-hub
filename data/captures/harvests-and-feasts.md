@@ -201,3 +201,44 @@ Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is n
 - Fertile Symphony board (29 Nov 12:39): a 4x4 board, 5 row chests on the right and 3 column chests plus the corner
   chest under it; the open cells show icons only (sword and shield, helmet with an up arrow, a coin, a building with
   an up arrow, a gauntlet, a gem). Mission texts not seen.
+
+## Her screenshots 1 Dec 2026, 01:24-01:26 local (30 Nov 23:24-23:26 UTC), sent in the chat
+- Harvest Festival Menu main page: 00:34:47 left (ends 1 Dec 00:00 UTC); her Personal Dining Points 900, rank 435;
+  Alliance Dining Points 361,430, rank 7; daily chest 10/2,500; Seasonal Prize button (Golden Kingdom Ruins picture);
+  Ingredient Requests. A dish's pop-up: Rewards 40 (personal) and 40 (alliance), Cook and Submit.
+- Request: My Requests, "Today's Requested Ingredients: 0/50", I need; Ally Requests, rewards for sending ingredients
+  +10 personal and +10 alliance.
+- Rules Overview, How to Play: page 1 "Select Dish and tap [Cook] to proceed"; page 2 "Submit recommended dishes for
+  more points" (+40/+40, Favored +50/+50).
+- Rules Overview, Event Rules (her words from the game):
+  Event Overview: Get Ingredients and Cook Dishes with allies to get the party started (with ranking rewards and
+  limited prizes on offer)! Tip: Use Alliance Fealty and Daily Specials for more points.
+  Acquiring Points: 1. Submit Dishes on the Menu for Personal Dining Points and Alliance Dining Points. 2. Complete
+  Daily Specials (updated midnight UTC time until 1 day before the end) for more points!
+  Alliance Fealty: 1. You are linked to your current alliance at the start of the event through the Alliance Fealty
+  system. 2. Your alliance receives Alliance Dining Points when you submit a dish as long as you are still in your
+  linked alliance. 3. No Alliance Dining Points will be given to your new alliance if you switch alliances during the
+  event (nor if you have not joined any alliance).
+  Rankings & Rewards: 1. Personal Dining Points will determine your ranking on the Personal Point Leaderboard and
+  Alliance Dining Points on the Alliance Point Leaderboard. 2. Rewards will be distributed based on leaderboard rank
+  with a higher rank earning greater rewards! 3. Note: Chiefs will only be eligible to participate in their Alliance
+  Party if within their alliance by the end of the event.
+  Getting Ingredients: 1. Open [Bags] for a variety of premium ingredients used to prepare parties.
+  Cook Dish: 1. Cooking is all about timing. Tap [Finish] at the right time to turn your cooked ingredients into a
+  successful Dish. 2. Tapping Finish at the perfect moment also unlocks Quick Cook, enabling you to skip the cooking
+  process to directly obtain that Dish going forward. 3. Tapping Finish too early or late will leave your Dish
+  undercooked or overcooked. You know what that means? Failure! Fortunately, all your ingredients will be returned.
+  Ingredient Requests: 1. During the event, you can request ingredients from your allies (subject to a daily limit).
+  2. You can send ingredients to your allies for personal Feast Points. If you are in your bound Alliance, you will
+  also gain Feast Points for your Alliance.
+  Ingredient Recycle: All Ingredients, their Bags, and Dishes will be auto-converted to avoid wasting food at the end
+  of the event! 1. Each Ingredient and its bag will be converted into a 10K Secured Resource Supply Chest. 2. Each Dish
+  will be converted into 4 10K Secured Resource Supply Chests.
+- Daily Rewards: as filed (Mythic General Hero Shard ×2, Essence Stone ×3, 3h General Speedup ×1).
+- Hope's Villa Decoration Pack (00:35:21 left): "The fragrance of the harvest season is the scent of hopes and
+  dreams." 3220%; Gems 5,000; Hope's Villa (Lv.1) ×1; 1h General Speedup ×10; 100 VIP XP ×40; 10K Meat ×1,000 (the list
+  scrolls on); Event Remaining: 1; 49,99 RON, bubble 5,000. "Max Level Effect" on the picture.
+- Fertile Blessing Pack 2 (00:35:16 left): "A hopeful harvest is worth celebrating." 3310%; Gems 2,500; Bees VS Beavers
+  Avatar Frame (Permanent) ×1; Gourmet Bag ×100; Lucky Hero Gear Chest ×20; 1h General Speedup ×20 (the list may
+  scroll on); Event Remaining: 1; 24,99 RON, bubble 2,500. Torxim's pack 2 (36 Lucky Hero Gear Chests, 60 Fire Crystal,
+  10 speedups) differs from the game: the game is right.
