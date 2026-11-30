@@ -306,12 +306,16 @@ Exalted only on FC10 (confirmed 22 Nov). Not confirmed: skill levels 0 to 3.
   (screenshots branch, events/2026-11-29-king-of-the-meadows-rules.png); points and targets from WoSTools.
   Its Stage Ranking and Total Ranking rewards are still missing. Gourmet Bag's tile colour (orange) is a guess.
 
-- Daily Brief events built from WoSTools on 30 Nov 2026 (her words: "We need this"): Hall of Chiefs (the recurring one),
-  17 themed King events (special, one each), Champions' Eve, Plan your City, Working Overtime, Power Up, Develop new tech,
-  War Preparation, City Development, Grow your heroes, Stand of Arms. Targets are for Furnace 22-25 and a state 868 days
-  old. Grow your heroes has 2 versions in the game data that differ by 100 points on 2 targets and a Shot Token; the
-  site has the one without it. The themed items' tile colour (orange) is a guess. None has dates yet, and their
-  ranking rewards are still to find.
+- Daily Brief events built from WoSTools on 30 Nov 2026 (her words: "We need this"). Targets are for Furnace 22-25 and a
+  state 868 days old. The themed items' tile colour (orange) is a guess.
+- Kept in the data but never scheduled or shown, because the guides say they only run in young states (Roxanne, 30 Nov:
+  "If they're described as events in young states, then we don't need them ... keep the data ... but we don't show
+  them"; no ranking looked up for them): Hall of Chiefs (replaced by King of Icefield after generation 2), Plan your
+  City, Power Up, City Development, Grow your heroes (first-generation servers), Stand of Arms (once, two weeks after
+  the first Castle Battle), War Preparation (leaves the rotation around generation 3).
+- Shown: the 18 themed King events (special occasions, parts of special events), Working Overtime, Develop new tech,
+  and Champions' Eve, which is part of Frostdragon Tyrant. None has dates yet. Grow your heroes has 2 versions in the
+  game data; the site has the one without the Shot Token.
 - 1458 opened on 14 Jul 2024 and is 868 days old on 30 Nov 2026 (Whiteout Stats, game_states).
 
 - How long before bear and foundry someone must be in the alliance, and when they can

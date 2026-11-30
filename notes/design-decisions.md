@@ -2359,3 +2359,16 @@ alliance-time forms it opened go to the admin menu (to be designed).
   the event's rewards ("You are confusing the daily chests, that have a threshold as the rewards when these events have
   ranking rewards, we want both"). The same for every event with ranking and point targets: Defeat nearby beasts, King of
   Icefield, Crazy Joe, Frostfire Mine ("Yes, all of them").
+
+## Events of young states (30 Nov)
+
+- "Hall of Chiefs is probably replaced by King of Icefield, so yeah, we don't need it. If they're described as events in
+  young states, then we don't need them. So yeah, if 1458 are past days, keep the data in the database in case we need
+  them, but that's it, we don't show them."
+- "If it's not specifically mentioned that it's for a young state or only happening in special occasions, then we will
+  probably have it."
+- "Don't look up ranking for the events that we are not gonna show anyway ... Of course we need ranking for everything
+  else."
+- "The special events, those are what we need. Everything. One of these special events includes many more others ...
+  each has something. So those details, if we see them anywhere, we want all of them."
+

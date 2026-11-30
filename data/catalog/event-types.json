@@ -1137,11 +1137,11 @@
   },
   {
     "id": "champions-eve",
-    "category": "alliance",
-    "color": "#C9A0DC",
-    "colorEnd": "#8E62A8",
+    "category": "state",
+    "color": "#E36F6F",
     "icon": "trophy",
-    "sortOrder": 91
+    "sortOrder": 3,
+    "partOf": "tyrant"
   },
   {
     "id": "plan-your-city",
