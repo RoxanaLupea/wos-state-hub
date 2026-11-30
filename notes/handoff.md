@@ -38,8 +38,9 @@ Still to build, in this order:
   item pictures replace Claude's crops (notes/crops.md); packs of five on one line; free packs show limit and "Free".
   Still without a picture: Gourmet Rally's infantry troop-up, chest and 3-day item; Fantasy Aquarium is still Claude's
   cut; not seen yet: troop-down items, the 14-day city skin, Kasia's 400-wish chest.
-  Waiting on her: Lucky Wheel "i" sheet for its Reward Rates; Icefire Warhymn League as 7 days (30 Nov - 6 Dec, a
-  database write).
+  Later 30 Nov: every item at 75% of its tile; rates always in the "i"; Lucky Wheel drawn as the game's wheel on her
+  picture (boards/, kept at 1000 px by make-webp.py), its hero the state's own generation's (Karol from Gen 12).
+  Waiting on her: Icefire Warhymn League as 7 days (30 Nov - 6 Dec, a database write).
 - Now (30 Nov): going through all her Drive screenshots burst by burst (data/captures/screenshot-index.md), then guides
   for what they don't show, then data/captures/game-vs-guides.md. Done so far: B009 Snowbusters, B010 Alliance
   Mobilization (Legendary monuments, Baldur's Acclaim, Ranking tab), B013 Mix & Match, B097 Gourmet Rally, B098 King of
