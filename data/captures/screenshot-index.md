@@ -57,7 +57,7 @@ Each burst: UTC time, count, first Drive file id, and what it shows once read. '
 - B052 11-27 03:11–03:11 UTC, 1 shots, first 16qdkBYRxFUO2sX7UXs5lR-iv6g_ywTcW: Alliance Championship Group Ranking, 1252 [DUB]; matches other-states.md
 - B053 11-27 03:44–03:46 UTC, 12 shots, first 1E-WpkjJNcD_s7RUD5_Q-z65rWATKrJOl: Alliance Championship mails, 1252 [DUB]; matches other-states.md (first shot checked)
 - B054 11-27 04:01–04:02 UTC, 6 shots, first 1kDTQ1GT8DQ9askg2a9Fwp41mfwMZ-cRN: Value Hero Pack and Hero Ascension Training levels 6–10 and About Points (game-calendar.md)
-- B055 11-27 06:01–06:05 UTC, 31 shots, first 1HN0UCjtw4pRopCuh7_ydavYGhwCB0KTu: not read
+- B055 11-27 06:01–06:05 UTC, 31 shots, first 1HN0UCjtw4pRopCuh7_ydavYGhwCB0KTu: Alliance Championship rules, Fishing Tournament ranking rewards and rules; the same screens she sent 27 Nov, on the site (3 of 31 checked: rules p1, ranking rewards, rules end)
 - B056 11-27 06:37–06:37 UTC, 2 shots, first 17ptxw5Nu6MzuDgtglozXHpnqkVdSjMJj: not read
 - B057 11-27 10:44–10:44 UTC, 6 shots, first 1M_52JuhXMbY5BR3HCZ39ZUTL_vBgdrBT: not read
 - B058 11-27 10:46–10:49 UTC, 41 shots, first 1tE_DywGELelEYRrhoRP_qw61yk1Kjmbr: not read
