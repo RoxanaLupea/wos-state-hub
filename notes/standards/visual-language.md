@@ -83,3 +83,12 @@ would disagree, the later one won and the earlier is gone.
   own address (24 Nov): 34 MB of pictures became 2.7 MB. The imageBaseUrl setting is no
   longer used.
 - An item with no picture of its own is drawn by the app rather than stored as one.
+
+## Text written for the site (moved from Claude's memory, 1 Dec)
+
+- Correct above all, then precise, concise, informative and clear: full sentences, no colons mid-sentence, no
+  filler, no explanation of the obvious.
+- Every fact from the game: never add, never assume, no wrong partial meanings. Read all related game notes
+  together before writing; keep all real information (a wording complaint is not a reason to drop a fact); leave
+  out mechanics players don't need. Each sentence says who does what, where and in what. The same neutral tone
+  across a list; the game's exact names. Check each text against these rules before showing it.

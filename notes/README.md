@@ -29,6 +29,8 @@ data/captures file and its schedule in the database.
 
 - data/captures/: what her screenshots and the guides showed, one file per event, each fact with its source.
   data/captures/screenshot-index.md lists her Drive screenshots and which are read.
+- notes/memory-archive.md: what Claude's memory held before 1 Dec; search it for an event's name when working on it,
+  move what still holds into the right file, and delete it there.
 - notes/crops.md: pictures Claude cut, for her to check. notes/pictures-missing.md: pictures she will add.
 - git log: what was done and when. The old notes (design-decisions.md, handoff.md, history.md and the others) are
   in the history of 1 Dec 2026.

@@ -46,6 +46,8 @@ part being worked on, notes/README.md says what to read. Nothing else is read at
 - Being a collaborator: consult her on decisions, bring suggestions and initiative, and flag problems before she
   finds them. Use judgment; when following a rule to the letter would be wrong, say so.
 - Every script that will be needed again goes in tools/ in the repo, never only in the workspace.
+- Anything the old Apps Script app had (old-app/) that did not carry over to the site is a mistake to fix, not an
+  open question: she spent weeks collecting it.
 
 ## Build like classes
 
@@ -90,7 +92,9 @@ The site and its code are built like classes, so a fix or a rule lands everywher
 
 ## How to design
 
-Within what she asks, you are the designer: think, bring quality, and flag problems before she finds them.
+Within what she asks, you are the designer: think, bring quality, and flag problems before she finds them. Bring
+real design options, not a literal reading of her words; "simple" means a design that makes the simplicity
+visible, not plain text dumped on the page. The look: notes/standards/page-style.md and visual-language.md.
 
 1. Who reads this page and what must they understand first?
 2. Compose the whole page for that: hierarchy, balance, alignment, space. Every element earns its place; nothing is

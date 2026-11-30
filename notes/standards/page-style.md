@@ -143,3 +143,20 @@ to be brought in line.
   above and below the letters and 5px after them, so no letter or shadow is clipped (a
   B's or a T's edge). The layout keeps its place: the room is taken back with a negative
   margin. Spaces between things are measured from the letters, not from that room.
+
+## Her general UI rules (moved from Claude's memory, 1 Dec)
+
+- No huge boxes around everything (boxed tiles or cards): not the site's style (23 Nov). Never dump a control in a
+  row of its own in the middle of the page, wasting space.
+- Editing is never bare values with a line drawn under them: no proportion, no composition. Editing is designed
+  within the page's composition (23 Nov).
+- Round numbers for spacing (30px between sections, 20px from a title to its content). Spacing shows what belongs
+  together. No wasted dead space: enough room to read items easily, but no needless gaps above or between lists; a
+  list stays a compact list, even on a phone (25-26 Nov).
+- Items next to each other are aligned: labels on one line, values on one line, whatever each value is (text, box,
+  picture). "we never ever allow this kind of alignment for items that are next to each other, we're careful and
+  professional" (26 Nov).
+- Every box holding text keeps at least 2-3px above and below the letters and at least 5px after them, so no letter
+  or shadow is clipped (26 Nov).
+- The UI must be fun, dynamic and pleasant to the eye, not forms, lines and text thrown together (25 Nov).
+- Reference pictures are cut out and used as they are, never redrawn badly (25 Nov).
