@@ -191,6 +191,9 @@ Every picture you crop yourself (a game icon, a building, a reward cut from her 
 notes/crops.md in the same chat, with where it is and the screenshot it came from; she checks each one
 herself (Roxanne, 28 Nov night: "From now on, everything you crop yourself, I need to double check myself...
 just keep track so you can tell me which ones they are"). When showing a page that uses one, say which.
+When a picture is missing, also give her the game's tile uncut (a square crop of the screenshot, background and count
+left), one file per item, named by the item, so she can work on it herself (Roxanne, 30 Nov: "give me all the crops one by
+one, separate files"). Cut pictures with /home/claude/scripts/crop_item.py (she found the 30 Nov recut good).
 
 ## What needs her yes
 
