@@ -5,6 +5,11 @@ idea, bug and question is a Jira ticket (project WSH). Update this file whenever
 
 ## In progress
 
+0. Harvests and Feasts 2026: every part captured from her screenshots on 1 Dec (data/captures/harvests-and-feasts.md),
+   except the feast itself (Harvest Festival, 1 Dec 00:01 - 2 Dec 00:01 UTC: Leaderboard, Feast Overview, rules).
+   Packs 2+ of each series only from Torxim (the game shows one pack at a time). Next: build its parts on the site
+   from their models (Menu: ranking + targets; Rally: reward tracks; Fertile Symphony: board; Top-up: targets).
+
 1. Icefire Warhymn League, branch wip-icefire (events/icefire-warhymn-league.md).
    - Redo its timeline on TAL's model, with ticket lines for its predictions (standards/timeline.md, rules 5 and 6).
    - Show it on phone, laptop and monitor. On her yes, merge into main and push.
