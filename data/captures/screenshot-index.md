@@ -22,13 +22,13 @@ Each burst: UTC time, count, first Drive file id, and what it shows once read. '
 - B017 11-23 10:38–10:39 UTC, 4 shots, first 18CXcZ0VRcDp3m8MKLt601lnwMqE65QpM: Marksman Camp, Exalted Marksman XII training (1581 troops, 13:19:22 left); matches troops.md (same screens she sent 23 Nov)
 - B018 11-23 11:28–11:28 UTC, 3 shots, first 1kg215N4ci8Eymzhel8HUqQUMQ6F4Knol: Infantry Camp, Exalted Infantry XII training; matches troops.md
 - B019 11-23 11:32–11:32 UTC, 1 shots, first 1ynuu3zltRz715mLb1ipdIG-DCMwsVNwx: Research Center Building Details, FC1–FC10 research speed, power, development index; matches troops.md, Fire Crystal levels
-- B020 11-23 11:58–12:00 UTC, 31 shots, first 1TvRLB2Vb_UXYGdBXasXj-JopkohCkzrc: not read
-- B021 11-23 12:07–12:07 UTC, 1 shots, first 1UccCm1t6_6vw4DoMe25e-YkIR4gik6iN: not read
-- B022 11-24 00:11–00:11 UTC, 1 shots, first 1Cwr_v_N7LVrLRkxxJLL3oHRdhXFAzdCN: not read
-- B023 11-24 00:22–00:23 UTC, 4 shots, first 1_iZ9irsEMbW9wFd6DqCkzyqZggNHK23v: not read
-- B024 11-24 00:26–00:26 UTC, 5 shots, first 1PdCFSTH46qEKtAuHMpI7XMRQwMtdylEm: not read
+- B020 11-23 11:58–12:00 UTC, 31 shots, first 1TvRLB2Vb_UXYGdBXasXj-JopkohCkzrc: Foundry Battle Guide (8 pages) and Rules Overview (Rules, Building Details, Rewards, Other); the same screens she sent 27 Nov, all in foundry-battle.md (4 checked against it: guide p1 and p5, Building Details, Other, Personal Rewards)
+- B021 11-23 12:07–12:07 UTC, 1 shots, first 1UccCm1t6_6vw4DoMe25e-YkIR4gik6iN: her profile card, state 1252 account ([DUB]Roxanne); nothing to file
+- B022 11-24 00:11–00:11 UTC, 1 shots, first 1Cwr_v_N7LVrLRkxxJLL3oHRdhXFAzdCN: Heroes list, state 1252 account; nothing to file (hero list filed from 1458 in heroes.md)
+- B023 11-24 00:22–00:23 UTC, 4 shots, first 1_iZ9irsEMbW9wFd6DqCkzyqZggNHK23v: Heroes list, 1458 owner account; matches heroes.md
+- B024 11-24 00:26–00:26 UTC, 5 shots, first 1PdCFSTH46qEKtAuHMpI7XMRQwMtdylEm: Heroes list with S12–S5 marks, 1458; matches heroes.md
 - B025 11-24 08:15–08:15 UTC, 2 shots, first 1lyIub7ikq0-fyAVNLLj1CHnyx1Xr0yaH: not read
-- B026 11-24 08:30–08:30 UTC, 5 shots, first 1yzZhckyCANbswENOlSqCxirsX5uB25tJ: not read
+- B026 11-24 08:30–08:30 UTC, 5 shots, first 1yzZhckyCANbswENOlSqCxirsX5uB25tJ: Fishing Tournament Missions (Season and Daily) and main screen with the Bait tooltip (fishing.md, Missions); built on the site as the Missions tab; WoS Guru had 20,000 where the game has 25,000 (game-vs-guides.md)
 - B027 11-24 08:51–08:51 UTC, 6 shots, first 1pGZyjoK5iLyeG9KjAW2vR8X0hP-EYnmu: not read
 - B028 11-24 13:48–13:49 UTC, 2 shots, first 1DMcW3gyoSeB2bxmI7ZAQ2OGUkUIvbVYq: not read
 - B029 11-24 13:59–13:59 UTC, 1 shots, first 102LaXq0K8NDBPF_JSOabBLeKfAFLdGf3: not read

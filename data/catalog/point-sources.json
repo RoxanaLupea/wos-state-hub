@@ -10422,5 +10422,17 @@
     "eventTypeId": "trading-station",
     "list": "rules",
     "sortOrder": 2822
+  },
+  {
+    "id": "pfishm1",
+    "eventTypeId": "fishing",
+    "list": "missions",
+    "sortOrder": 2823
+  },
+  {
+    "id": "pfishm2",
+    "eventTypeId": "fishing",
+    "list": "missions",
+    "sortOrder": 2824
   }
 ]

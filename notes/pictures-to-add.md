@@ -74,3 +74,4 @@ name was not shown.
 | Rare Expedition Skill Manual | Tundra Trading Station | items/rare-expedition-skill-manual.png |
 | Hero Exclusive Gear Widget (any older hero's widget) | Tundra Trading Station | items/hero-exclusive-gear-widget.png |
 | Pet item, a can marked 10 (name not seen) | Tundra Trading Station | items/pet-can-unnamed.png |
+| Fantasy Aquarium (decoration, marked Lv.1) | Fishing Tournament, Season Missions | items/fantasy-aquarium.png |

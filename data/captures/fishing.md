@@ -190,6 +190,21 @@ collection's reward is two decorations (claim).
 (grey stone, red hammer) x3, (treasure chart) x1, (conch) x1, (ticket) x1, Fishing Tokens (200,
 cut off); 5580%; 4,99 RON; "Event Remaining: 1"; 500 (gift points).
 
+## Missions (her screenshots, 24 Nov 2026 08:30 UTC; screenshots branch fishing/2026-11-24-missions-*)
+Fishing Tournament, Current season: Summer, 2d 15:29 left (ends 27 Nov 00:00 UTC). Missions window, two tabs.
+- Season Missions (refresh in 2d 15:29, so at the event's end): Get 10,000 / 16,000 / 25,000 / 35,000 / 50,000
+  Fishing Points, each Fantasy Aquarium Lv. 1 ×1 (the decoration picture marked Lv.1).
+- Daily Missions (refresh in 15:29, so at 00:00 UTC):
+  - Get 100: 100 Enhancement XP Component ×1, 5K Hero XP ×1, 5m speedup (green) ×2, secured resource chest ×10.
+  - Get 500: same ×1, ×2, ×2, ×20.
+  - Get 1,000: same ×1, ×3, ×4, ×40.
+  - Get 1,500: 100 Enhancement XP Component ×1, 10K Hero XP ×5, 5m speedup ×4, secured resource chest ×50.
+  - Get 2,000: Lucky Hero Gear Chest ×1 (orange chest with "?"), 100 Enhancement XP Component ×2, 1h speedup ×2,
+    secured resource chest ×100.
+- Bait (tooltip): "You start with 5 Baits, and as the event progresses, you will receive 1 additional Bait every 3
+  hours, up to a maximum of 10." Her gear: Line Lv.10 (550m), Hook Lv.10, Sinker Lv.10.
+Item names are read from their pictures; the speedups have no type mark, so they are filed as General.
+
 ## Daily and Season Missions (from WoS Guru, not the game)
 
 Source outside the game: wosguru.com/fishing, "Updated 22 Nov 2026", read 27 Nov 2026 at the

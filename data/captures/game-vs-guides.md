@@ -18,3 +18,8 @@ Each line: the event, what the guides (or WoSTools/Torxim) had, what her screens
 
 ## Custom Pet Chest (her screenshots 23 Nov 2026)
 Same as WoSTools: all five chests, prices, fixed contents and picks.
+
+## Fishing Tournament missions (her screenshots 24 Nov 2026)
+- Season Missions: the game has 10,000 / 16,000 / 25,000 / 35,000 / 50,000; WoS Guru says 20,000 where the game has
+  25,000. The rest (one Fantasy Aquarium token each, daily steps 100 / 500 / 1,000 / 1,500 / 2,000) matches.
+
