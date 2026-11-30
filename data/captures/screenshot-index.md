@@ -100,7 +100,7 @@ Each burst: UTC time, count, first Drive file id, and what it shows once read. '
 - B095 11-29 12:12–12:15 UTC, 27 shots, first 1muhnV_riNHw_O3HnSOULPq0bE5cJdVKz: first shot only: SvS State Points ratio by Furnace level
 - B096 11-29 12:18–12:20 UTC, 20 shots, first 12hzSr5q22bSTpaqy2bwrFNaHCq0LDRvA: first shot only: Alliance Mobilization main screen (29 Nov)
 - B097 11-29 12:23–12:27 UTC, 36 shots, first 1JdrQvlQhifiCj2yaQ1UphCQIN6mTyns-: Harvest Festival Menu, Gourmet Rally all 21 levels and rules, Kasia's Wish House board and rates (harvests-and-feasts.md); rest not read
-- B098 11-29 12:35–12:40 UTC, 56 shots, first 1DThttO_VGALqdywiK-jZiUe8v6AZbhkP: King of the Meadows 2026 every tab, Fertile Symphony, Fiesta Sale, Icefire rules (harvests-and-feasts.md)
+- B098 11-29 12:35–12:40 UTC, 56 shots, first 1DThttO_VGALqdywiK-jZiUe8v6AZbhkP: King of the Meadows 2026 every tab, Fertile Symphony, Fiesta Sale (harvests-and-feasts.md); Icefire main page, rules, Season 9 ranking rewards (icefire-warhymn-league.md)
 - B099 11-29 13:14–13:14 UTC, 1 shots, first 1jyRAOTexjVWEreYyGDeytuKGRoyjyyNJ: not read
 - B100 11-29 13:16–13:18 UTC, 10 shots, first 1y4-iWzPIBfEvKk3H52tohfrNJyevz-Tr: not read
 - B101 11-29 15:23–15:24 UTC, 11 shots, first 15sD62CpxfI_9dixxEbU3bcLiPwPqNIa4: not read
@@ -123,9 +123,9 @@ Each burst: UTC time, count, first Drive file id, and what it shows once read. '
 - B118 11-29 23:39–23:40 UTC, 3 shots, first 1nSCxDtvBHca69s5L1EPKMnvj6O75TWgD: not read
 - B119 11-29 23:47–23:48 UTC, 8 shots, first 1MIeBexN9IL1mfJ_RJg76b2LjMEZ4o3YU: not read
 - B120 11-29 23:52–23:53 UTC, 11 shots, first 1R0nEVznsDKmN6qeNpAsrUF4-bU9eSHfk: not read
-- B121 11-30 00:00–00:05 UTC, 29 shots, first 1Jj9yqWu_mIatNjxydDDrWOz7sGjb1yPr: not read
-- B122 11-30 00:07–00:08 UTC, 3 shots, first 1b0d_oVG8s5aYtdw11x0NEGmIFp1WGe1M: not read
-- B123 11-30 00:11–00:13 UTC, 3 shots, first 1TgUaDSSX8Ghjifxal7VoSYmluR7I1L8k: not read
-- B124 11-30 00:14–00:14 UTC, 1 shots, first 1x5g2vhKxvhpMPJHD97To7kDgySNBjZlv: not read
-- B125 11-30 00:36–00:37 UTC, 3 shots, first 1QjXWKe76efXIJ67bco1cj8BgP3JL2FuF: not read
+- B121 11-30 00:00–00:05 UTC, 29 shots, first 1Jj9yqWu_mIatNjxydDDrWOz7sGjb1yPr: 1252 account, Icefire Warhymn League every tab: schedule, Season 9 and State rewards, Qualifier, Elimination, Pinnacle, League Missions, League Shop (icefire-warhymn-league.md)
+- B122 11-30 00:07–00:08 UTC, 3 shots, first 1b0d_oVG8s5aYtdw11x0NEGmIFp1WGe1M: 1252, Icefire League Shop again, League Missions next steps (icefire-warhymn-league.md)
+- B123 11-30 00:11–00:13 UTC, 3 shots, first 1TgUaDSSX8Ghjifxal7VoSYmluR7I1L8k: partly read: Arena of Exploration season mail (1252, ranked 15), Advanced Crystal Sale; not written down yet
+- B124 11-30 00:14–00:14 UTC, 1 shots, first 1x5g2vhKxvhpMPJHD97To7kDgySNBjZlv: Flame and Fangs exchange (Crystallite Core); not written down yet
+- B125 11-30 00:36–00:37 UTC, 3 shots, first 1QjXWKe76efXIJ67bco1cj8BgP3JL2FuF: partly read: Custom Artistry Chest (Top-up Center); not written down yet
 - B126 11-30 01:22–01:23 UTC, 3 shots, first 1De-npdOG6Hb45zpAHKxM5T2yX9Apt-md: not read
