@@ -2920,5 +2920,53 @@
     "eventTypeId": "svs",
     "list": "rules",
     "sortOrder": 1731
+  },
+  {
+    "id": "pkw1",
+    "eventTypeId": "kasias-wish-house",
+    "list": "rules",
+    "sortOrder": 1733
+  },
+  {
+    "id": "pkw2",
+    "eventTypeId": "kasias-wish-house",
+    "list": "rules",
+    "sortOrder": 1734
+  },
+  {
+    "id": "pkw3",
+    "eventTypeId": "kasias-wish-house",
+    "list": "rules",
+    "sortOrder": 1735
+  },
+  {
+    "id": "pkw4",
+    "eventTypeId": "kasias-wish-house",
+    "list": "rules",
+    "sortOrder": 1736
+  },
+  {
+    "id": "pkw5",
+    "eventTypeId": "kasias-wish-house",
+    "list": "rules",
+    "sortOrder": 1737
+  },
+  {
+    "id": "pkw6",
+    "eventTypeId": "kasias-wish-house",
+    "list": "rules",
+    "sortOrder": 1738
+  },
+  {
+    "id": "pkw7",
+    "eventTypeId": "kasias-wish-house",
+    "list": "rules",
+    "sortOrder": 1739
+  },
+  {
+    "id": "pkw8",
+    "eventTypeId": "kasias-wish-house",
+    "list": "rules",
+    "sortOrder": 1740
   }
 ]
