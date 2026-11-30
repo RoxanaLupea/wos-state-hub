@@ -45,7 +45,7 @@ export const EVENT_REWARD_TABS: Record<string, [string, string][]> = {
   'vision-of-dawn': [['coins', 'Coins Collected']],
   svs: [['prep', 'Preparation'], ['battle', 'Battle'], ['ranking', 'Castle Battle Ranking'], ['commendation', 'Grants']],
   tyrant: [['exclusive', 'Tyrant'], ['commendation', 'Commendations'], ['ranking', 'Rankings'], ['tiers', 'Point Tiers']],
-  mobilization: [['milestones', 'Alliance Milestones']],
+  mobilization: [['milestones', 'Alliance Milestones'], ['ranking', 'Ranking']],
   mercenaries: [['stages', 'Mercenary Challenge'], ['captains', 'Phaethon Captains']],
   dreamscape: [['targets', 'Chapter Rewards'], ['recall', 'Recall Road']],
   snowbusters: [['targets', 'Area Rewards']],
@@ -99,7 +99,8 @@ const SECTIONS: Record<string, string> = {
   // SvS's Preparation and Battle rewards, named as the game names them.
   'svs-winner': 'Winner Rewards', 'svs-runner': 'Runner-up Rewards', 'svs-bye': 'Matchmaking Bye Reward',
   'svs-prep-individual': 'Individual Total Ranking', 'svs-prep-alliance': 'Alliance Total Ranking',
-  'svs-battle-personal': 'Personal Ranking', 'svs-battle-alliance': 'Alliance Ranking'
+  'svs-battle-personal': 'Personal Ranking', 'svs-battle-alliance': 'Alliance Ranking',
+  'mobilization-personal': 'Personal Ranking', 'mobilization-alliance': 'Alliance Ranking'
 };
 
 // Lists whose left words are ranks, drawn with the game's medals for 1 to 3.
@@ -110,7 +111,8 @@ export const NUMBERED_REWARD_LISTS = ['targets', 'medals'];
 
 // The expert who gives the extra chests of an event.
 export const EXPERT_CHEST_HOSTS: Record<string, { name: string; imageFile: string }> = {
-  showdown: { name: 'Baldur', imageFile: 'experts/baldur' }
+  showdown: { name: 'Baldur', imageFile: 'experts/baldur' },
+  mobilization: { name: "Baldur's Acclaim", imageFile: 'experts/baldur' }
 };
 
 export function rewardListName(eventTypeId: string, list: string): string {

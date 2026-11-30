@@ -68,7 +68,7 @@ The book with crossed swords is read as Mythic Exploration Manual and the book w
 as Mythic Expedition Skill Manual, by matching the item pictures. The purple puzzle piece
 is not named yet.
 
-## Alliance Monuments, League Tier Legendary (her screenshots 23 Nov 2026 02:34 UTC; account in a Legendary alliance)
+## Alliance Monuments, League Tier Legendary (her screenshots 23 Nov 2026 00:34 UTC; account in a Legendary alliance)
 Source: screenshots branch alliance-mobilization/2026-11-23-*. "Baldur's Acclaim": Personal Points 1,500 / 3,000 / 5,000
 give three chests (blue, silver, gold). Alliance Points 10,338 at the time. Each level: alliance reward, then the Personal
 Points it needs, then the personal rewards. Item names as in the Senior table above (book with a flag = Mythic Expedition
@@ -97,14 +97,42 @@ Skill Manual, grey book = Mythic Exploration Manual, key = Gold Key, pink ticket
 | 49,000 | 1h Construction ×4 | 1,100 | 1h Construction ×10, purple puzzle piece ×20 |
 | 56,000 | Essence Stones ×5 | 1,100 | Gold Key ×2, Fire Crystal ×6 |
 | 63,000 | orange puzzle piece ×5 | 1,100 | Gems 1,000, 1h Training ×12 |
-| 70,000 | 1h Training ×8 | 1,200 | Mythic Expedition Skill Manual ×3, Essence Stones ×2 |
+| 70,000 | 1h General ×8 | 1,200 | Mythic Expedition Skill Manual ×3, Essence Stones ×2 |
 | 80,000 | Gems 3,000 | 1,400 | orange puzzle piece ×8, Gems 2,000 |
 | 90,000 | Fire Crystal ×6 | 1,800 | Strength in Unity ×2, 10K Wood ×40 |
-| 100,000 | 1h Training ×10 | 2,000 | Essence Stones ×3, Fire Crystal ×10 |
-| 120,000 | Gold Key ×2 | 2,500 | 1h Research ×9, 1h Construction ×16 |
+| 100,000 | 1h General ×10 | 2,000 | Essence Stones ×3, Fire Crystal ×10 |
+| 120,000 | Gold Key ×2 | 2,500 | 1h Research ×9, 1h General ×16 |
 After the highest Personal Points threshold, every 200 more Personal Points give an extra supply (grey chest).
 Baldur's Acclaim chests ("Bonus Rewards from Baldur Skills"): 1,500 = Fire Crystal 20, Charm Guide 20; 3,000 = Essence
-Stones 10, 100 Enhancement XP Component 10; 5,000 = not opened in the screenshots read so far.
+Stones 10, 100 Enhancement XP Component 10; 5,000 = Fire Crystal 30, Charm Design 20.
+Baldur's badge (the hero icon on the panel): "Blazing Sunrise", Lv. 10, +20% Alliance Mobilization Points and
++3 milestone bonus tiers.
+
+### Personal ranking (her screenshot, 23 Nov 2026 00:35 UTC, event ends in 5d 23:24:38, so Sun 29 Nov 00:00 UTC)
+Rewards tab, Personal: "Alliance Points Above Lv.20 Rewards" (unranked until the alliance's points reach Lv.20).
+| Rank | Mythic General Hero Shard | Gems | 1h Construction | 1h Training | 1h Research |
+|---|---|---|---|---|---|
+| 1 | 25 | 10,000 | 12 | 12 | 12 |
+| 2 | 20 | 7,000 | 8 | 8 | 8 |
+| 3 | 18 | 5,000 | 6 | 6 | 6 |
+| 4 | 15 | 3,000 | 4 | 4 | 4 |
+| 5 | 12 | 3,000 | 3 | 3 | 3 |
+| 6–10 | 10 | 1,500 | 3 | 3 | 3 |
+The list was not scrolled past 6–10 in these screenshots.
+
+### Alliance ranking (her screenshots, 23 Nov 2026 00:35 UTC)
+Rewards tab, Alliance: "After reaching Alliance Points Lv. 16, participating members can obtain Ranking Rewards".
+Her alliance was 8th and had not reached Lv.16 yet.
+| Rank | Mythic General Hero Shard | Gems | 1h Construction | 1h Training | 1h Research |
+|---|---|---|---|---|---|
+| 1 | 10 | 2,000 | 8 | 8 | 8 |
+| 2 | 8 | 1,500 | 6 | 6 | 6 |
+| 3 | 8 | 1,000 | 6 | 6 | 6 |
+| 4 | 6 | 800 | 5 | 5 | 5 |
+| 5 | 6 | 600 | 5 | 5 | 5 |
+| 6–10 | 4 | 500 | 5 | 5 | 5 |
+| 11–20 | 3 | 500 | 4 | 4 | 4 |
+The list was not scrolled past 11–20 in these screenshots.
 Compared with the Senior table: Legendary starts at 600 points (Senior 100), its 2,000 level gives 25 Hero XP (Senior 10).
-Rules (02:34): match the 22 Nov text; also "Rewards are tallied on Sundays at UTC 00:00", R4+ refresh public missions,
+Rules (00:34 UTC): match the 22 Nov text; also "Rewards are tallied on Sundays at UTC 00:00", R4+ refresh public missions,
 1 exclusive mission a day gives 200%, Custom Mission Voucher missions give double the first time each day then 120%.

@@ -10392,5 +10392,11 @@
     "eventTypeId": "snowbusters",
     "list": "rules",
     "sortOrder": 2817
+  },
+  {
+    "id": "pmobw1",
+    "eventTypeId": "mobilization",
+    "sortOrder": 2818,
+    "list": "rewards"
   }
 ]

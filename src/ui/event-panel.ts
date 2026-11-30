@@ -200,18 +200,23 @@ function dailyChests(eventTypeId: string, band: string, rows: RewardRow[]): stri
   const name = dayNameOf(eventTypeId, Number(band));
   let html = (name ? `<div class="reward-sub">${escapeForPage(name)}</div>` : '') +
     rewardLines(rows.slice().sort((first, second) => points(first) - points(second)));
-  const extra = rewardsOf(eventTypeId, 'expert');
-  const host = EXPERT_CHEST_HOSTS[eventTypeId];
-  if (extra.length) {
-    const url = host ? imageUrl(host.imageFile) : '';
-    html += '<div class="reward-sub with-picture">' +
-      (url ? `<img src="${escapeForPage(url)}" alt="">` : '') +
-      `${escapeForPage(host ? host.name : 'Expert')}</div>` + rewardLines(extra);
-  }
+  html += expertChests(eventTypeId, '');
   if (rows.some(row => row.source === 'guides')) {
     html += '<p class="reward-source">From guides, not checked in game yet.</p>';
   }
   return html;
+}
+
+// The extra chests an event's expert adds (Showdown's Baldur, Alliance Mobilization's Baldur's Acclaim), under the
+// expert's picture and name. Chests kept for one band (a League Tier) show only under that band.
+function expertChests(eventTypeId: string, band: string): string {
+  const extra = rewardsOf(eventTypeId, 'expert').filter(row => !row.band || row.band === band);
+  if (!extra.length) return '';
+  const host = EXPERT_CHEST_HOSTS[eventTypeId];
+  const url = host ? imageUrl(host.imageFile) : '';
+  return '<div class="reward-sub with-picture">' +
+    (url ? `<img src="${escapeForPage(url)}" alt="">` : '') +
+    `${escapeForPage(host ? host.name : 'Expert')}</div>` + rewardLines(extra);
 }
 
 // The missions of an event and what each pays, with a tab per kind when it has more
@@ -558,7 +563,7 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
     const inSection = shown.filter(row => row.section === section);
     return sectionHeading(list, section) + (inSection.some(row => row.rowLabel)
       ? rewardLines(inSection) : `<div class="reward-flat">${inSection.map(rewardTile).join('')}</div>`);
-  }).join('');
+  }).join('') + (list === 'milestones' && band ? expertChests(eventTypeId, band) : '');
 }
 
 // A pack on a card like the shop cards (Roxanne, 30 Nov: "try to mimic the visuals in game like you did for the

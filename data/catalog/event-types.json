@@ -142,7 +142,8 @@
     "color": "#8B78D3",
     "colorEnd": "#C3A0E0",
     "icon": "flag",
-    "sortOrder": 1
+    "sortOrder": 1,
+    "rewardListTabs": true
   },
   {
     "id": "showdown",
