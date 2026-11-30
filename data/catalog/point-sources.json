@@ -10256,36 +10256,6 @@
     "sortOrder": 2789
   },
   {
-    "id": "phgr1",
-    "eventTypeId": "harvest-gourmet-rally",
-    "list": "rules",
-    "sortOrder": 2790
-  },
-  {
-    "id": "phgr2",
-    "eventTypeId": "harvest-gourmet-rally",
-    "list": "rules",
-    "sortOrder": 2791
-  },
-  {
-    "id": "phgr3",
-    "eventTypeId": "harvest-gourmet-rally",
-    "list": "rules",
-    "sortOrder": 2792
-  },
-  {
-    "id": "phgr4",
-    "eventTypeId": "harvest-gourmet-rally",
-    "list": "rules",
-    "sortOrder": 2793
-  },
-  {
-    "id": "phgr5",
-    "eventTypeId": "harvest-gourmet-rally",
-    "list": "rules",
-    "sortOrder": 2794
-  },
-  {
     "id": "phbb1",
     "eventTypeId": "harvest-bountiful-blessings",
     "list": "rules",
@@ -10308,5 +10278,35 @@
     "eventTypeId": "harvest-gratitude-messages",
     "list": "rules",
     "sortOrder": 2798
+  },
+  {
+    "id": "phgr1",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "rules",
+    "sortOrder": 2799
+  },
+  {
+    "id": "phgr2",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "rules",
+    "sortOrder": 2800
+  },
+  {
+    "id": "phgr3",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "rules",
+    "sortOrder": 2801
+  },
+  {
+    "id": "phgr4",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "rules",
+    "sortOrder": 2802
+  },
+  {
+    "id": "phgr5",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "rules",
+    "sortOrder": 2803
   }
 ]

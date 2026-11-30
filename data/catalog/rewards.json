@@ -84108,5 +84108,845 @@
     "tile": "orange",
     "quantity": 2,
     "sortOrder": 11419
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv1-0-rally-chest",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "rally-chest",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 11420
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv1-0-gems-1000",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "gems-1000",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11421
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv1-0-gems-1000",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "gems-1000",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 11422
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv1-1-rally-troops-orange",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "rally-troops-orange",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11423
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv2-0-rally-chest",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "rally-chest",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 11424
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv2-0-speedup-general-1h",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 11425
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv2-0-speedup-general-8h",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "speedup-general-8h",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 11426
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv2-1-speedup-general-3h",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "speedup-general-3h",
+    "tile": "purple",
+    "quantity": 2,
+    "sortOrder": 11427
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv3-0-hero-xp-5k",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "hero-xp-5k",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 11428
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv3-0-rally-chef",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "rally-chef",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11429
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv3-0-gourmet-bag",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "gourmet-bag",
+    "tile": "orange",
+    "quantity": 40,
+    "sortOrder": 11430
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv3-1-svs-troops-purple",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "svs-troops-purple",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 11431
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv4-0-speedup-general-5m",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "speedup-general-5m",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 11432
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv4-0-fire-crystal",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 60,
+    "sortOrder": 11433
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv4-0-fire-crystal",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 100,
+    "sortOrder": 11434
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv4-1-fire-crystal",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 25,
+    "sortOrder": 11435
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv5-0-rally-3-day",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "rally-3-day",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 11436
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv5-0-mystery-badge",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "mystery-badge",
+    "tile": "purple",
+    "quantity": 1000,
+    "sortOrder": 11437
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv5-0-mystery-badge",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "mystery-badge",
+    "tile": "purple",
+    "quantity": 2000,
+    "sortOrder": 11438
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv5-1-essence-stones",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 8,
+    "sortOrder": 11439
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv6-0-gold-key",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 11440
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv6-0-gems-1000",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "gems-1000",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11441
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv6-0-gems-1000",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "gems-1000",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11442
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv6-1-troop-up-lancer",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "troop-up-lancer",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11443
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv7-0-mythic-expedition-skill-manual",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "mythic-expedition-skill-manual",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11444
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv7-0-gourmet-bag",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "gourmet-bag",
+    "tile": "orange",
+    "quantity": 40,
+    "sortOrder": 11445
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv7-0-gourmet-bag",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "gourmet-bag",
+    "tile": "orange",
+    "quantity": 40,
+    "sortOrder": 11446
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv7-1-fire-crystal",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 20,
+    "sortOrder": 11447
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv8-0-speedup-general-1h",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 11448
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv8-0-essence-stones",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 6,
+    "sortOrder": 11449
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv8-0-essence-stones",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 7,
+    "sortOrder": 11450
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv8-1-troop-up-marksman",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "troop-up-marksman",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11451
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv9-0-epic-general-hero-shard",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "epic-general-hero-shard",
+    "tile": "purple",
+    "quantity": 5,
+    "sortOrder": 11452
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv9-0-fire-crystal",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 30,
+    "sortOrder": 11453
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv9-0-fire-crystal",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 50,
+    "sortOrder": 11454
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv9-1-fire-crystal",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 25,
+    "sortOrder": 11455
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv10-0-speedup-general-1h",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 11456
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv10-0-mystery-badge",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "mystery-badge",
+    "tile": "purple",
+    "quantity": 500,
+    "sortOrder": 11457
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv10-0-mystery-badge",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "mystery-badge",
+    "tile": "purple",
+    "quantity": 1000,
+    "sortOrder": 11458
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv10-1-essence-stones",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 8,
+    "sortOrder": 11459
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv11-0-mythic-exploration-manual",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "mythic-exploration-manual",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11460
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv11-0-gems-100",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "gems-100",
+    "tile": "purple",
+    "quantity": 5,
+    "sortOrder": 11461
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv11-0-gems-1000",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "gems-1000",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11462
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv11-1-troop-up-infantry",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "troop-up-infantry",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11463
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv12-0-lucky-hero-gear-chest",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11464
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv12-0-gourmet-bag",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "gourmet-bag",
+    "tile": "orange",
+    "quantity": 30,
+    "sortOrder": 11465
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv12-0-gourmet-bag",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "gourmet-bag",
+    "tile": "orange",
+    "quantity": 40,
+    "sortOrder": 11466
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv12-1-fire-crystal",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 20,
+    "sortOrder": 11467
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv13-0-epic-general-hero-shard",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "epic-general-hero-shard",
+    "tile": "purple",
+    "quantity": 5,
+    "sortOrder": 11468
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv13-0-essence-stones",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 6,
+    "sortOrder": 11469
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv13-0-essence-stones",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 7,
+    "sortOrder": 11470
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv13-1-troop-up-infantry",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "troop-up-infantry",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11471
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv14-0-speedup-general-1h",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 7,
+    "sortOrder": 11472
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv14-0-fire-crystal",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 30,
+    "sortOrder": 11473
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv14-0-fire-crystal",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 50,
+    "sortOrder": 11474
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv14-1-fire-crystal",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 25,
+    "sortOrder": 11475
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv15-0-mythic-general-hero-shard",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11476
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv15-0-mystery-badge",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "mystery-badge",
+    "tile": "purple",
+    "quantity": 500,
+    "sortOrder": 11477
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv15-0-mystery-badge",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "mystery-badge",
+    "tile": "purple",
+    "quantity": 1000,
+    "sortOrder": 11478
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv15-1-rally-city-skin-14d",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "rally-city-skin-14d",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 11479
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv16-0-mythic-expedition-skill-manual",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "mythic-expedition-skill-manual",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11480
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv16-0-fire-crystal",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 30,
+    "sortOrder": 11481
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv16-0-gems-1000",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "gems-1000",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11482
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv16-1-troop-down-lancer",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "troop-down-lancer",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11483
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv17-0-hero-xp-10k",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "hero-xp-10k",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 11484
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv17-0-gourmet-bag",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "gourmet-bag",
+    "tile": "orange",
+    "quantity": 30,
+    "sortOrder": 11485
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv17-0-gourmet-bag",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "gourmet-bag",
+    "tile": "orange",
+    "quantity": 40,
+    "sortOrder": 11486
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv17-1-fire-crystal",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 20,
+    "sortOrder": 11487
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv18-0-lucky-hero-gear-chest",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11488
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv18-0-essence-stones",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 11489
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv18-0-essence-stones",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 7,
+    "sortOrder": 11490
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv18-1-troop-down-infantry",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "troop-down-infantry",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11491
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv19-0-mythic-exploration-manual",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "mythic-exploration-manual",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11492
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv19-0-speedup-general-3h",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "speedup-general-3h",
+    "tile": "purple",
+    "quantity": 6,
+    "sortOrder": 11493
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv19-0-speedup-general-8h",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "speedup-general-8h",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 11494
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv19-1-speedup-general-3h",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "speedup-general-3h",
+    "tile": "purple",
+    "quantity": 5,
+    "sortOrder": 11495
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv20-0-gems-1000",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "gems-1000",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 11496
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv20-0-mystery-badge",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "mystery-badge",
+    "tile": "purple",
+    "quantity": 500,
+    "sortOrder": 11497
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv20-0-mystery-badge",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "mystery-badge",
+    "tile": "purple",
+    "quantity": 1000,
+    "sortOrder": 11498
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv20-1-essence-stones",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 8,
+    "sortOrder": 11499
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv21-0-speedup-general-3h",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Ordinary Meal",
+    "itemId": "speedup-general-3h",
+    "tile": "purple",
+    "quantity": 3,
+    "sortOrder": 11500
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-fine-dining-lv21-0-mythic-general-hero-shard",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Fine Dining",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 11501
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv21-0-mythic-general-hero-shard",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 8,
+    "sortOrder": 11502
+  },
+  {
+    "id": "rw-harvest-gourmet-rally-targets-gastronomic-delights-lv21-1-svs-troops-purple",
+    "eventTypeId": "harvest-gourmet-rally",
+    "list": "targets",
+    "band": "Gastronomic Delights",
+    "itemId": "svs-troops-purple",
+    "tile": "purple",
+    "quantity": 2,
+    "sortOrder": 11503
   }
 ]

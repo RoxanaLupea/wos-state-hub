@@ -107,3 +107,20 @@ Total ranking (143941/946): banner "Reach target points requirements for guarant
 Also in this batch: Icefire Warhymn League rules (143526, 143531) — not KoM.
 Fiesta Sale (her screenshots 12:40 UTC 29 Nov, packs/2026-11-29-1240-fiesta-sale*.png): a caravan pack, not a Harvests and
 Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is not identified.
+
+## Her screenshots 29 Nov 12:23–12:26 UTC (screenshots branch events/2026-11-29-122*)
+- Harvest Festival Menu: dish reward 40 Personal (blue chef hat) and 40 Alliance (gold hat) Feast Points; Daily chest
+  shown 10/2,500 then 20/2,500. Two dishes marked with a thumbs-up (Urgent). Her account: 880 personal (rank 423),
+  alliance 245,630 (rank 6). Seasonal Prize button. Ends 1 Dec 00:00 UTC (1d 11:36 left at 12:23).
+- Gourmet Rally: Lv. 5, 90/400 (400 points a level at least here). Three tracks: Ordinary Meal (free), Fine Dining,
+  Gastronomic Delights; levels 1–21 transcribed in /home/claude/scripts/build_rally.py and on the site. After all
+  rewards: every 200 points gives an extra supply. Overview: dishes in Feast Preparations give the points; Fine Dining
+  and Gastronomic Delights can't be bought after the event; unclaimed rewards by mail; each pack once.
+  Matches WoSTools: Fine Dining bags 40/30/30 at 7/12/17, Gastronomic 40 at 3/7/12/17.
+  Items not named on screen kept as "name not seen": the shield chest (Lv 1–2 free), orange troops (Lv 1), chef
+  decoration (Lv 3), 3-day item (Lv 5), troops with green/red arrows, the 14-day city skin (Lv 15).
+- Kasia's Wish House (12:25): board of 12: Dream Mark 1,250 / 750 / 500 / 250, Mythic General Hero Shard, Essence
+  Stone, 3h General Speedup, 100 Enhancement XP Component ×5 and ×1, Fire Crystal, 1,000 Gems, Lucky Hero Gear Chest.
+  Wish milestones 10/30/70/200/400… (1K gems ×3, Essence Stone 25, 100 Enhancement XP 150, chests). Rates (12:26):
+  Fire Crystal 20%, Lucky Hero Gear Chest 13%, 1,000 Gems 16%, 100 Enhancement XP Component 20%, 3h General 1.2%;
+  Sincere Wish: Dream Mark 1,250 10%, 750 15% … (list continues in later screenshots).
