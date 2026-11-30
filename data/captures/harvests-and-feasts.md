@@ -246,3 +246,6 @@ Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is n
   bread airship; Bountiful Farm (Permanent), the pumpkin and turkey house; Bountiful Banqueter (Permanent), the dark
   tower with the turkey; each "Stat Bonus (Activated upon Acquisition) Troops' Attack +2.0%", Wilderness Display. The
   fifth choice is Mythic General Hero Shard ×100 (no name shown).
+- Top-up Benefits 30,000 row scrolled (her screenshot 1 Dec 01:27 local, 00:32:52 left): beaver mount ×1, Mythic
+  General Hero Shard ×2, 1h Research Speedup ×10, 1h Training Speedup ×10, 1h Construction Speedup ×10. Five rewards in
+  all; the cut-off amount was 10. The beaver's name is not shown.
