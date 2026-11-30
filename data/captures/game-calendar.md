@@ -164,3 +164,12 @@ Chest." 2d 21:42 left at 02:17 UTC 23 Nov, so it ends 26 Nov 00:00 UTC. Five che
 - Dazzling 10,000: chest 8,000, key 4, VIP ×60. Picks 105 / 68 / 96 / 48 / 100,000.
 - Exquisite 25,000: blue chest 2,000, key 10, 1K VIP ×12. Picks 260 / 161 / 240 / 120 / 250,000.
 - Majestic 50,000: blue chest 4,000, key 20, 1K VIP ×20. Picks 515 / 322 / 480 / 240 / 500,000.
+
+## Arenas (her screenshots, state 1252 accounts, 22–23 Nov 2026)
+Not on the site; facts only.
+- Arena of Expedition: "Season ends in 00:00:10" at 22 Nov 23:59:52 UTC, so a season ends Mon 23 Nov 00:00 UTC.
+  Ranking list by Arena Points with chief, power and state; her [DUB]Roxanne was 33rd with 1,380.
+- Arena of Exploration: "Season ends in 6d 23:57:11" at 23 Nov 00:02:51 UTC, so its season runs to Mon 30 Nov
+  00:00 UTC (a week). Challenge List: 5 opponents, "Daily challenges: 4" with a + button, Free Refresh, and a Daily
+  Challenges chest at 1/5.
+

@@ -2,26 +2,26 @@
 
 Each burst: UTC time, count, first Drive file id, and what it shows once read. 'not read' = still to go through.
 
-- B000 11-22 02:39–02:39 UTC, 2 shots, first 1QiYCXg0oL1mqJPxXmxP90xGSbgcaDQQq: not read
-- B001 11-22 14:41–14:41 UTC, 6 shots, first 1uJRfeqiKvGvG8dlOXIAfE-v9MR2mKcjY: not read
-- B002 11-22 17:25–17:25 UTC, 1 shots, first 1DYG5PqNUVlY0OUeUrmCPTukS4K1LDgjg: not read
-- B003 11-22 18:03–18:03 UTC, 2 shots, first 1kFtNlVM_3HPOvI2ETm3FxI01UsV_lwY3: not read
-- B004 11-22 21:39–21:39 UTC, 4 shots, first 1qizjlMMHFnsVmySFQuPYxzS5iWoUSVzR: not read
-- B005 11-22 23:59–23:59 UTC, 1 shots, first 1wT-AmFt14ZVPx67gm2CkrFqLRqMalhNS: not read
-- B006 11-23 00:02–00:02 UTC, 1 shots, first 1aoNiSY5BXR6ktWiKfWYMz86oanb9btZD: not read
-- B007 11-23 00:04–00:04 UTC, 1 shots, first 1Xl0iVVEVjlNWESu901v1CuXOe2_51DZj: not read
-- B008 11-23 00:06–00:06 UTC, 1 shots, first 1TDyimFm-dnQlAGgPfpvuBFw07dZwzDtP: not read
+- B000 11-22 02:39–02:39 UTC, 2 shots, first 1QiYCXg0oL1mqJPxXmxP90xGSbgcaDQQq: Fishing Tournament rules, Fishing Probability Guide (Frosty Prospector part) and Fishing Pro Set; matches fishing.md
+- B001 11-22 14:41–14:41 UTC, 6 shots, first 1uJRfeqiKvGvG8dlOXIAfE-v9MR2mKcjY: Frostdragon Tyrant Reward Details, Point Rewards > Personal Point Ranking (first shot read, ranks 1–5); matches frostdragon-tyrant.md, which was filed from the same screens she sent on 22 Nov
+- B002 11-22 17:25–17:25 UTC, 1 shots, first 1DYG5PqNUVlY0OUeUrmCPTukS4K1LDgjg: Wild Brawl main screen, matchmaking slots; matches wild-brawl.md
+- B003 11-22 18:03–18:03 UTC, 2 shots, first 1kFtNlVM_3HPOvI2ETm3FxI01UsV_lwY3: Rally Bonus pop-ups (hero and exclusive gear skills of a rally, two leaders); nothing to file
+- B004 11-22 21:39–21:39 UTC, 4 shots, first 1qizjlMMHFnsVmySFQuPYxzS5iWoUSVzR: Tundra Arms League rewards: Legion, Alliance and State Rewards ranking and Championship combatant rewards; match the site (Arsenal Token amounts in green are doubled by the Expert Bonus +100%, the site keeps the base)
+- B005 11-22 23:59–23:59 UTC, 1 shots, first 1wT-AmFt14ZVPx67gm2CkrFqLRqMalhNS: Arena of Expedition ranking, state 1252 account, season end (game-calendar.md, Arenas)
+- B006 11-23 00:02–00:02 UTC, 1 shots, first 1aoNiSY5BXR6ktWiKfWYMz86oanb9btZD: Arena of Exploration ranking, state 1252 account (game-calendar.md, Arenas)
+- B007 11-23 00:04–00:04 UTC, 1 shots, first 1Xl0iVVEVjlNWESu901v1CuXOe2_51DZj: Arena of Exploration Challenge List, state 1252 account (game-calendar.md, Arenas)
+- B008 11-23 00:06–00:06 UTC, 1 shots, first 1TDyimFm-dnQlAGgPfpvuBFw07dZwzDtP: Arena of Exploration ranking, another 1252 account (game-calendar.md, Arenas)
 - B009 11-23 00:27–00:28 UTC, 12 shots, first 1s_UISqQbjp7wkTfJdnqxey8IAkwIKFbG: Snowbusters Area Rewards 1–24, rules (snowbusters.md, on the site)
 - B010 11-23 00:34–00:35 UTC, 20 shots, first 1J8910g_98kSJ2rOM3cgaRpBE89XIyMek: Alliance Mobilization: League Tier (Legendary), rules, Alliance Monuments Legendary 600–120,000 with the Personal Points each needs, Baldur's Acclaim chests 1,500/3,000/5,000 and the Blazing Sunrise badge, Personal ranking 1–10 and Alliance ranking 1–20 (alliance-mobilization.md). Built on the site as the Legendary band, Baldur's Acclaim and the Ranking tab. On the screenshots branch: 15 of the 20 (the rules shots and the 600–3,000 rows not copied yet).
-- B011 11-23 01:28–01:28 UTC, 1 shots, first 1oPiNiFCfSm5VlwjDRUtoR0YNdqdC90mS: not read
+- B011 11-23 01:28–01:28 UTC, 1 shots, first 1oPiNiFCfSm5VlwjDRUtoR0YNdqdC90mS: Sunfire Castle Occupation Ranking (RUU, DVL, TOP, SKY); matches sunfire-hall-of-fame.md
 - B012 11-23 02:13–02:15 UTC, 11 shots, first 1DWfdPtEH4olp1NgxN-qYZiGNxpYfhtPP: Tundra Trading Station: Obtain [Trade Vouchers] list in full and Trading Station Shop in full (trading-station.md, on the site); last shot (02:15) is a city view, nothing to file
 - B013 11-23 02:17–02:20 UTC, 21 shots, first 1qLdG55ilDeoDOaaE-d98zhS-PwBJncPk: Mix & Match, all 5 chests and picks (game-calendar.md, on the site); Custom Pet Chest, all 5 chests and picks (as WoSTools had them, now marked as seen in game); Exclusive Gear Enhancement Special (as on the site). 1cCfk (Custom Pet Chest top) not opened
-- B014 11-23 03:14–03:14 UTC, 1 shots, first 1Htq1ZyDmYwFmMF5Z5afuRuy52lTb0bba: not read
-- B015 11-23 03:19–03:19 UTC, 2 shots, first 1ouzqwYHAt6c5nk9TZ8UTA1hBSDklicUI: not read
-- B016 11-23 04:21–04:21 UTC, 1 shots, first 1O4nx7iLzT2neYz7kcakDUOVRzGz5TGOJ: not read
-- B017 11-23 10:38–10:39 UTC, 4 shots, first 18CXcZ0VRcDp3m8MKLt601lnwMqE65QpM: not read
-- B018 11-23 11:28–11:28 UTC, 3 shots, first 1kg215N4ci8Eymzhel8HUqQUMQ6F4Knol: not read
-- B019 11-23 11:32–11:32 UTC, 1 shots, first 1ynuu3zltRz715mLb1ipdIG-DCMwsVNwx: not read
+- B014 11-23 03:14–03:14 UTC, 1 shots, first 1Htq1ZyDmYwFmMF5Z5afuRuy52lTb0bba: Fortress Battles, Season 16 Phase 4/8 main screen; matches fortress-battles.md
+- B015 11-23 03:19–03:19 UTC, 2 shots, first 1ouzqwYHAt6c5nk9TZ8UTA1hBSDklicUI: Fortress Battles Battle Rewards (Victory, Control, Fortress No. 1–12); matches fortress-battles.md
+- B016 11-23 04:21–04:21 UTC, 1 shots, first 1O4nx7iLzT2neYz7kcakDUOVRzGz5TGOJ: Fortress Battles Battle Rewards with Strongholds No. 1–4; matches fortress-battles.md
+- B017 11-23 10:38–10:39 UTC, 4 shots, first 18CXcZ0VRcDp3m8MKLt601lnwMqE65QpM: Marksman Camp, Exalted Marksman XII training (1581 troops, 13:19:22 left); matches troops.md (same screens she sent 23 Nov)
+- B018 11-23 11:28–11:28 UTC, 3 shots, first 1kg215N4ci8Eymzhel8HUqQUMQ6F4Knol: Infantry Camp, Exalted Infantry XII training; matches troops.md
+- B019 11-23 11:32–11:32 UTC, 1 shots, first 1ynuu3zltRz715mLb1ipdIG-DCMwsVNwx: Research Center Building Details, FC1–FC10 research speed, power, development index; matches troops.md, Fire Crystal levels
 - B020 11-23 11:58–12:00 UTC, 31 shots, first 1TvRLB2Vb_UXYGdBXasXj-JopkohCkzrc: not read
 - B021 11-23 12:07–12:07 UTC, 1 shots, first 1UccCm1t6_6vw4DoMe25e-YkIR4gik6iN: not read
 - B022 11-24 00:11–00:11 UTC, 1 shots, first 1Cwr_v_N7LVrLRkxxJLL3oHRdhXFAzdCN: not read
