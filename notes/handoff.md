@@ -34,6 +34,12 @@ Still to build, in this order:
 - Done since: Ranking | Target Points tabs on every event with both (her words, 30 Nov); Brothers in Arms ranking (guides);
   King of the Meadows (special event, KoI timeline, rules and Total Ranking from her 2026 screenshots, targets from
   WoSTools; its 24–30 Nov 2026 run is in the database, sp-meadows-2026, her yes 30 Nov).
+- Done 30 Nov evening: Kasia's Wish House board (cqw, same on every screen; the middle opens the Sincere Wish); her own
+  item pictures replace Claude's crops (notes/crops.md); packs of five on one line; free packs show limit and "Free".
+  Still without a picture: Gourmet Rally's infantry troop-up, chest and 3-day item; Fantasy Aquarium is still Claude's
+  cut; not seen yet: troop-down items, the 14-day city skin, Kasia's 400-wish chest.
+  Waiting on her: Lucky Wheel "i" sheet for its Reward Rates; Icefire Warhymn League as 7 days (30 Nov - 6 Dec, a
+  database write).
 - Now (30 Nov): going through all her Drive screenshots burst by burst (data/captures/screenshot-index.md), then guides
   for what they don't show, then data/captures/game-vs-guides.md. Done so far: B009 Snowbusters, B010 Alliance
   Mobilization (Legendary monuments, Baldur's Acclaim, Ranking tab), B013 Mix & Match, B097 Gourmet Rally, B098 King of
