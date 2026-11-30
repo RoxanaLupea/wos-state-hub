@@ -3568,5 +3568,6439 @@
     "points": 60,
     "eventTypeId": "king-of-the-meadows",
     "sortOrder": 1833
+  },
+  {
+    "id": "phoc0",
+    "eventTypeId": "hall-of-chiefs",
+    "sortOrder": 1834
+  },
+  {
+    "id": "phoc1",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 1,
+    "points": 100000,
+    "sortOrder": 1835
+  },
+  {
+    "id": "phoc2",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 1,
+    "points": 1500,
+    "sortOrder": 1836
+  },
+  {
+    "id": "phoc3",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 1,
+    "points": 1500,
+    "sortOrder": 1837
+  },
+  {
+    "id": "phoc4",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 1,
+    "points": 1500,
+    "sortOrder": 1838
+  },
+  {
+    "id": "phoc5",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 1,
+    "points": 1500,
+    "sortOrder": 1839
+  },
+  {
+    "id": "phoc6",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 1,
+    "points": 50000,
+    "sortOrder": 1840
+  },
+  {
+    "id": "phoc7",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 1,
+    "points": 1500000,
+    "sortOrder": 1841
+  },
+  {
+    "id": "phoc8",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 1,
+    "points": 1500000,
+    "sortOrder": 1842
+  },
+  {
+    "id": "phoc9",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 2,
+    "points": 400000,
+    "sortOrder": 1843
+  },
+  {
+    "id": "phoc10",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 2,
+    "points": 17500,
+    "sortOrder": 1844
+  },
+  {
+    "id": "phoc11",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 2,
+    "points": 61000,
+    "sortOrder": 1845
+  },
+  {
+    "id": "phoc12",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 2,
+    "points": 152000,
+    "sortOrder": 1846
+  },
+  {
+    "id": "phoc13",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 2,
+    "points": 100000,
+    "sortOrder": 1847
+  },
+  {
+    "id": "phoc14",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 2,
+    "points": 1500,
+    "sortOrder": 1848
+  },
+  {
+    "id": "phoc15",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 2,
+    "points": 1500,
+    "sortOrder": 1849
+  },
+  {
+    "id": "phoc16",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 2,
+    "points": 1500,
+    "sortOrder": 1850
+  },
+  {
+    "id": "phoc17",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 2,
+    "points": 150000,
+    "sortOrder": 1851
+  },
+  {
+    "id": "phoc18",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 2,
+    "points": 300000,
+    "sortOrder": 1852
+  },
+  {
+    "id": "phoc19",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 2,
+    "points": 5400000,
+    "sortOrder": 1853
+  },
+  {
+    "id": "phoc20",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 2,
+    "points": 300000,
+    "sortOrder": 1854
+  },
+  {
+    "id": "phoc21",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 2,
+    "points": 3000,
+    "sortOrder": 1855
+  },
+  {
+    "id": "phoc22",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 2,
+    "points": 1500,
+    "sortOrder": 1856
+  },
+  {
+    "id": "phoc23",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 2,
+    "points": 50000,
+    "sortOrder": 1857
+  },
+  {
+    "id": "phoc24",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 2,
+    "points": 1500000,
+    "sortOrder": 1858
+  },
+  {
+    "id": "phoc25",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 2,
+    "points": 1500000,
+    "sortOrder": 1859
+  },
+  {
+    "id": "phoc26",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 3,
+    "points": 2500,
+    "sortOrder": 1860
+  },
+  {
+    "id": "phoc27",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 3,
+    "points": 750000,
+    "sortOrder": 1861
+  },
+  {
+    "id": "phoc28",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 3,
+    "points": 55000,
+    "sortOrder": 1862
+  },
+  {
+    "id": "phoc29",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 3,
+    "points": 3500,
+    "sortOrder": 1863
+  },
+  {
+    "id": "phoc30",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 3,
+    "points": 400000,
+    "sortOrder": 1864
+  },
+  {
+    "id": "phoc31",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 3,
+    "points": 17500,
+    "sortOrder": 1865
+  },
+  {
+    "id": "phoc32",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 3,
+    "points": 61000,
+    "sortOrder": 1866
+  },
+  {
+    "id": "phoc33",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 3,
+    "points": 152000,
+    "sortOrder": 1867
+  },
+  {
+    "id": "phoc34",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 3,
+    "points": 300000,
+    "sortOrder": 1868
+  },
+  {
+    "id": "phoc35",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 3,
+    "points": 3000,
+    "sortOrder": 1869
+  },
+  {
+    "id": "phoc36",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 3,
+    "points": 1500,
+    "sortOrder": 1870
+  },
+  {
+    "id": "phoc37",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 4,
+    "points": 3500,
+    "sortOrder": 1871
+  },
+  {
+    "id": "phoc38",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 4,
+    "points": 150000,
+    "sortOrder": 1872
+  },
+  {
+    "id": "phoc39",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 4,
+    "points": 300000,
+    "sortOrder": 1873
+  },
+  {
+    "id": "phoc40",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 4,
+    "points": 5400000,
+    "sortOrder": 1874
+  },
+  {
+    "id": "phoc41",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 4,
+    "points": 90,
+    "sortOrder": 1875
+  },
+  {
+    "id": "phoc42",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 4,
+    "points": 120,
+    "sortOrder": 1876
+  },
+  {
+    "id": "phoc43",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 4,
+    "points": 180,
+    "sortOrder": 1877
+  },
+  {
+    "id": "phoc44",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 4,
+    "points": 265,
+    "sortOrder": 1878
+  },
+  {
+    "id": "phoc45",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 4,
+    "points": 385,
+    "sortOrder": 1879
+  },
+  {
+    "id": "phoc46",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 4,
+    "points": 595,
+    "sortOrder": 1880
+  },
+  {
+    "id": "phoc47",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 4,
+    "points": 830,
+    "sortOrder": 1881
+  },
+  {
+    "id": "phoc48",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 4,
+    "points": 1130,
+    "sortOrder": 1882
+  },
+  {
+    "id": "phoc49",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 4,
+    "points": 1485,
+    "sortOrder": 1883
+  },
+  {
+    "id": "phoc50",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 4,
+    "points": 1960,
+    "sortOrder": 1884
+  },
+  {
+    "id": "phoc51",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 4,
+    "points": 2440,
+    "sortOrder": 1885
+  },
+  {
+    "id": "phoc52",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 4,
+    "points": 3050,
+    "sortOrder": 1886
+  },
+  {
+    "id": "phoc53",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 5,
+    "points": 150000,
+    "sortOrder": 1887
+  },
+  {
+    "id": "phoc54",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 5,
+    "points": 300000,
+    "sortOrder": 1888
+  },
+  {
+    "id": "phoc55",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 5,
+    "points": 5400000,
+    "sortOrder": 1889
+  },
+  {
+    "id": "phoc56",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 5,
+    "points": 100000,
+    "sortOrder": 1890
+  },
+  {
+    "id": "phoc57",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 5,
+    "points": 1500,
+    "sortOrder": 1891
+  },
+  {
+    "id": "phoc58",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 5,
+    "points": 1500,
+    "sortOrder": 1892
+  },
+  {
+    "id": "phoc59",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 5,
+    "points": 1500,
+    "sortOrder": 1893
+  },
+  {
+    "id": "phoc60",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 5,
+    "points": 1500,
+    "sortOrder": 1894
+  },
+  {
+    "id": "phoc61",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 5,
+    "points": 50000,
+    "sortOrder": 1895
+  },
+  {
+    "id": "phoc62",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 5,
+    "points": 1500000,
+    "sortOrder": 1896
+  },
+  {
+    "id": "phoc63",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 5,
+    "points": 1500000,
+    "sortOrder": 1897
+  },
+  {
+    "id": "phoc64",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 6,
+    "points": 1800,
+    "sortOrder": 1898
+  },
+  {
+    "id": "phoc65",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 6,
+    "points": 90,
+    "sortOrder": 1899
+  },
+  {
+    "id": "phoc66",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 6,
+    "points": 120,
+    "sortOrder": 1900
+  },
+  {
+    "id": "phoc67",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 6,
+    "points": 180,
+    "sortOrder": 1901
+  },
+  {
+    "id": "phoc68",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 6,
+    "points": 265,
+    "sortOrder": 1902
+  },
+  {
+    "id": "phoc69",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 6,
+    "points": 385,
+    "sortOrder": 1903
+  },
+  {
+    "id": "phoc70",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 6,
+    "points": 595,
+    "sortOrder": 1904
+  },
+  {
+    "id": "phoc71",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 6,
+    "points": 830,
+    "sortOrder": 1905
+  },
+  {
+    "id": "phoc72",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 6,
+    "points": 1130,
+    "sortOrder": 1906
+  },
+  {
+    "id": "phoc73",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 6,
+    "points": 1485,
+    "sortOrder": 1907
+  },
+  {
+    "id": "phoc74",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 6,
+    "points": 1960,
+    "sortOrder": 1908
+  },
+  {
+    "id": "phoc75",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 6,
+    "points": 2440,
+    "sortOrder": 1909
+  },
+  {
+    "id": "phoc76",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 6,
+    "points": 3050,
+    "sortOrder": 1910
+  },
+  {
+    "id": "phoc77",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 7,
+    "points": 2500,
+    "sortOrder": 1911
+  },
+  {
+    "id": "phoc78",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 7,
+    "points": 750000,
+    "sortOrder": 1912
+  },
+  {
+    "id": "phoc79",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 7,
+    "points": 55000,
+    "sortOrder": 1913
+  },
+  {
+    "id": "phoc80",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 7,
+    "points": 100000,
+    "sortOrder": 1914
+  },
+  {
+    "id": "phoc81",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 7,
+    "points": 1500,
+    "sortOrder": 1915
+  },
+  {
+    "id": "phoc82",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 7,
+    "points": 1500,
+    "sortOrder": 1916
+  },
+  {
+    "id": "phoc83",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 7,
+    "points": 1500,
+    "sortOrder": 1917
+  },
+  {
+    "id": "phoc84",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 7,
+    "points": 17500,
+    "sortOrder": 1918
+  },
+  {
+    "id": "phoc85",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 7,
+    "points": 61000,
+    "sortOrder": 1919
+  },
+  {
+    "id": "phoc86",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 7,
+    "points": 152000,
+    "sortOrder": 1920
+  },
+  {
+    "id": "phoc87",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 7,
+    "points": 1800,
+    "sortOrder": 1921
+  },
+  {
+    "id": "phoc88",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 7,
+    "points": 15,
+    "sortOrder": 1922
+  },
+  {
+    "id": "phoc89",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 7,
+    "points": 15,
+    "sortOrder": 1923
+  },
+  {
+    "id": "phoc90",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 7,
+    "points": 15,
+    "sortOrder": 1924
+  },
+  {
+    "id": "phoc91",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 7,
+    "points": 15,
+    "sortOrder": 1925
+  },
+  {
+    "id": "phoc92",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 7,
+    "points": 1500,
+    "sortOrder": 1926
+  },
+  {
+    "id": "phoc93",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 7,
+    "points": 50000,
+    "sortOrder": 1927
+  },
+  {
+    "id": "phoc94",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 7,
+    "points": 1500000,
+    "sortOrder": 1928
+  },
+  {
+    "id": "phoc95",
+    "eventTypeId": "hall-of-chiefs",
+    "dayNumber": 7,
+    "points": 1500000,
+    "sortOrder": 1929
+  },
+  {
+    "id": "pkg1-0",
+    "eventTypeId": "king-of-easter",
+    "sortOrder": 1930
+  },
+  {
+    "id": "pkg1-1",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 1931
+  },
+  {
+    "id": "pkg1-2",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 1932
+  },
+  {
+    "id": "pkg1-3",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 1933
+  },
+  {
+    "id": "pkg1-4",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 1,
+    "points": 11000,
+    "sortOrder": 1934
+  },
+  {
+    "id": "pkg1-5",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 1,
+    "points": 3300,
+    "sortOrder": 1935
+  },
+  {
+    "id": "pkg1-6",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 1,
+    "points": 500,
+    "sortOrder": 1936
+  },
+  {
+    "id": "pkg1-7",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 1,
+    "points": 2200,
+    "sortOrder": 1937
+  },
+  {
+    "id": "pkg1-8",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 1,
+    "points": 6000,
+    "sortOrder": 1938
+  },
+  {
+    "id": "pkg1-9",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 2,
+    "points": 30000,
+    "sortOrder": 1939
+  },
+  {
+    "id": "pkg1-10",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 2,
+    "points": 9900,
+    "sortOrder": 1940
+  },
+  {
+    "id": "pkg1-11",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 3,
+    "points": 11000,
+    "sortOrder": 1941
+  },
+  {
+    "id": "pkg1-12",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 3,
+    "points": 3300,
+    "sortOrder": 1942
+  },
+  {
+    "id": "pkg1-13",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 3,
+    "points": 500,
+    "sortOrder": 1943
+  },
+  {
+    "id": "pkg1-14",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 3,
+    "points": 2200,
+    "sortOrder": 1944
+  },
+  {
+    "id": "pkg1-15",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 3,
+    "points": 6000,
+    "sortOrder": 1945
+  },
+  {
+    "id": "pkg1-16",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 1946
+  },
+  {
+    "id": "pkg1-17",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 1947
+  },
+  {
+    "id": "pkg1-18",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 1948
+  },
+  {
+    "id": "pkg1-19",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 4,
+    "points": 5,
+    "sortOrder": 1949
+  },
+  {
+    "id": "pkg1-20",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 4,
+    "points": 7,
+    "sortOrder": 1950
+  },
+  {
+    "id": "pkg1-21",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 4,
+    "points": 10,
+    "sortOrder": 1951
+  },
+  {
+    "id": "pkg1-22",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 4,
+    "points": 16,
+    "sortOrder": 1952
+  },
+  {
+    "id": "pkg1-23",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 4,
+    "points": 23,
+    "sortOrder": 1953
+  },
+  {
+    "id": "pkg1-24",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 4,
+    "points": 36,
+    "sortOrder": 1954
+  },
+  {
+    "id": "pkg1-25",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 4,
+    "points": 50,
+    "sortOrder": 1955
+  },
+  {
+    "id": "pkg1-26",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 4,
+    "points": 68,
+    "sortOrder": 1956
+  },
+  {
+    "id": "pkg1-27",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 4,
+    "points": 90,
+    "sortOrder": 1957
+  },
+  {
+    "id": "pkg1-28",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 4,
+    "points": 118,
+    "sortOrder": 1958
+  },
+  {
+    "id": "pkg1-29",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 5,
+    "points": 25000,
+    "sortOrder": 1959
+  },
+  {
+    "id": "pkg1-30",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 5,
+    "points": 50000,
+    "sortOrder": 1960
+  },
+  {
+    "id": "pkg1-31",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 5,
+    "points": 10,
+    "sortOrder": 1961
+  },
+  {
+    "id": "pkg1-32",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 1962
+  },
+  {
+    "id": "pkg1-33",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 1963
+  },
+  {
+    "id": "pkg1-34",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 1964
+  },
+  {
+    "id": "pkg1-35",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 1965
+  },
+  {
+    "id": "pkg1-36",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 1966
+  },
+  {
+    "id": "pkg1-37",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 1967
+  },
+  {
+    "id": "pkg1-38",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 1968
+  },
+  {
+    "id": "pkg1-39",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 7,
+    "points": 50,
+    "sortOrder": 1969
+  },
+  {
+    "id": "pkg1-40",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 1970
+  },
+  {
+    "id": "pkg1-41",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 1971
+  },
+  {
+    "id": "pkg1-42",
+    "eventTypeId": "king-of-easter",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 1972
+  },
+  {
+    "id": "pkg2-0",
+    "eventTypeId": "king-of-the-playground",
+    "sortOrder": 1973
+  },
+  {
+    "id": "pkg2-1",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 1974
+  },
+  {
+    "id": "pkg2-2",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 1975
+  },
+  {
+    "id": "pkg2-3",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 1976
+  },
+  {
+    "id": "pkg2-4",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 1,
+    "points": 11000,
+    "sortOrder": 1977
+  },
+  {
+    "id": "pkg2-5",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 1,
+    "points": 3300,
+    "sortOrder": 1978
+  },
+  {
+    "id": "pkg2-6",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 1,
+    "points": 500,
+    "sortOrder": 1979
+  },
+  {
+    "id": "pkg2-7",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 1,
+    "points": 2200,
+    "sortOrder": 1980
+  },
+  {
+    "id": "pkg2-8",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 1,
+    "points": 6000,
+    "sortOrder": 1981
+  },
+  {
+    "id": "pkg2-9",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 2,
+    "points": 30000,
+    "sortOrder": 1982
+  },
+  {
+    "id": "pkg2-10",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 2,
+    "points": 9900,
+    "sortOrder": 1983
+  },
+  {
+    "id": "pkg2-11",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 3,
+    "points": 11000,
+    "sortOrder": 1984
+  },
+  {
+    "id": "pkg2-12",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 3,
+    "points": 3300,
+    "sortOrder": 1985
+  },
+  {
+    "id": "pkg2-13",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 3,
+    "points": 500,
+    "sortOrder": 1986
+  },
+  {
+    "id": "pkg2-14",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 3,
+    "points": 2200,
+    "sortOrder": 1987
+  },
+  {
+    "id": "pkg2-15",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 3,
+    "points": 6000,
+    "sortOrder": 1988
+  },
+  {
+    "id": "pkg2-16",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 1989
+  },
+  {
+    "id": "pkg2-17",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 1990
+  },
+  {
+    "id": "pkg2-18",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 1991
+  },
+  {
+    "id": "pkg2-19",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 4,
+    "points": 5,
+    "sortOrder": 1992
+  },
+  {
+    "id": "pkg2-20",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 4,
+    "points": 7,
+    "sortOrder": 1993
+  },
+  {
+    "id": "pkg2-21",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 4,
+    "points": 10,
+    "sortOrder": 1994
+  },
+  {
+    "id": "pkg2-22",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 4,
+    "points": 16,
+    "sortOrder": 1995
+  },
+  {
+    "id": "pkg2-23",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 4,
+    "points": 23,
+    "sortOrder": 1996
+  },
+  {
+    "id": "pkg2-24",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 4,
+    "points": 36,
+    "sortOrder": 1997
+  },
+  {
+    "id": "pkg2-25",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 4,
+    "points": 50,
+    "sortOrder": 1998
+  },
+  {
+    "id": "pkg2-26",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 4,
+    "points": 68,
+    "sortOrder": 1999
+  },
+  {
+    "id": "pkg2-27",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 4,
+    "points": 90,
+    "sortOrder": 2000
+  },
+  {
+    "id": "pkg2-28",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 4,
+    "points": 118,
+    "sortOrder": 2001
+  },
+  {
+    "id": "pkg2-29",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 5,
+    "points": 25000,
+    "sortOrder": 2002
+  },
+  {
+    "id": "pkg2-30",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 5,
+    "points": 50000,
+    "sortOrder": 2003
+  },
+  {
+    "id": "pkg2-31",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 5,
+    "points": 10,
+    "sortOrder": 2004
+  },
+  {
+    "id": "pkg2-32",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2005
+  },
+  {
+    "id": "pkg2-33",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2006
+  },
+  {
+    "id": "pkg2-34",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2007
+  },
+  {
+    "id": "pkg2-35",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2008
+  },
+  {
+    "id": "pkg2-36",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2009
+  },
+  {
+    "id": "pkg2-37",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2010
+  },
+  {
+    "id": "pkg2-38",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2011
+  },
+  {
+    "id": "pkg2-39",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 7,
+    "points": 50,
+    "sortOrder": 2012
+  },
+  {
+    "id": "pkg2-40",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2013
+  },
+  {
+    "id": "pkg2-41",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2014
+  },
+  {
+    "id": "pkg2-42",
+    "eventTypeId": "king-of-the-playground",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2015
+  },
+  {
+    "id": "pkg3-0",
+    "eventTypeId": "king-of-the-moon",
+    "sortOrder": 2016
+  },
+  {
+    "id": "pkg3-1",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2017
+  },
+  {
+    "id": "pkg3-2",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2018
+  },
+  {
+    "id": "pkg3-3",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2019
+  },
+  {
+    "id": "pkg3-4",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 1,
+    "points": 11000,
+    "sortOrder": 2020
+  },
+  {
+    "id": "pkg3-5",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 1,
+    "points": 3300,
+    "sortOrder": 2021
+  },
+  {
+    "id": "pkg3-6",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 1,
+    "points": 500,
+    "sortOrder": 2022
+  },
+  {
+    "id": "pkg3-7",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 1,
+    "points": 2200,
+    "sortOrder": 2023
+  },
+  {
+    "id": "pkg3-8",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 1,
+    "points": 6000,
+    "sortOrder": 2024
+  },
+  {
+    "id": "pkg3-9",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 2,
+    "points": 30000,
+    "sortOrder": 2025
+  },
+  {
+    "id": "pkg3-10",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 2,
+    "points": 9900,
+    "sortOrder": 2026
+  },
+  {
+    "id": "pkg3-11",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 3,
+    "points": 11000,
+    "sortOrder": 2027
+  },
+  {
+    "id": "pkg3-12",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 3,
+    "points": 3300,
+    "sortOrder": 2028
+  },
+  {
+    "id": "pkg3-13",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 3,
+    "points": 500,
+    "sortOrder": 2029
+  },
+  {
+    "id": "pkg3-14",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 3,
+    "points": 2200,
+    "sortOrder": 2030
+  },
+  {
+    "id": "pkg3-15",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 3,
+    "points": 6000,
+    "sortOrder": 2031
+  },
+  {
+    "id": "pkg3-16",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2032
+  },
+  {
+    "id": "pkg3-17",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2033
+  },
+  {
+    "id": "pkg3-18",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2034
+  },
+  {
+    "id": "pkg3-19",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2035
+  },
+  {
+    "id": "pkg3-20",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 4,
+    "points": 5,
+    "sortOrder": 2036
+  },
+  {
+    "id": "pkg3-21",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 4,
+    "points": 7,
+    "sortOrder": 2037
+  },
+  {
+    "id": "pkg3-22",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 4,
+    "points": 10,
+    "sortOrder": 2038
+  },
+  {
+    "id": "pkg3-23",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 4,
+    "points": 16,
+    "sortOrder": 2039
+  },
+  {
+    "id": "pkg3-24",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 4,
+    "points": 23,
+    "sortOrder": 2040
+  },
+  {
+    "id": "pkg3-25",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 4,
+    "points": 36,
+    "sortOrder": 2041
+  },
+  {
+    "id": "pkg3-26",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 4,
+    "points": 50,
+    "sortOrder": 2042
+  },
+  {
+    "id": "pkg3-27",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 4,
+    "points": 68,
+    "sortOrder": 2043
+  },
+  {
+    "id": "pkg3-28",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 4,
+    "points": 90,
+    "sortOrder": 2044
+  },
+  {
+    "id": "pkg3-29",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 4,
+    "points": 118,
+    "sortOrder": 2045
+  },
+  {
+    "id": "pkg3-30",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 4,
+    "points": 140,
+    "sortOrder": 2046
+  },
+  {
+    "id": "pkg3-31",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 4,
+    "points": 170,
+    "sortOrder": 2047
+  },
+  {
+    "id": "pkg3-32",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 5,
+    "points": 25000,
+    "sortOrder": 2048
+  },
+  {
+    "id": "pkg3-33",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 5,
+    "points": 50000,
+    "sortOrder": 2049
+  },
+  {
+    "id": "pkg3-34",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 5,
+    "points": 10,
+    "sortOrder": 2050
+  },
+  {
+    "id": "pkg3-35",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2051
+  },
+  {
+    "id": "pkg3-36",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2052
+  },
+  {
+    "id": "pkg3-37",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2053
+  },
+  {
+    "id": "pkg3-38",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2054
+  },
+  {
+    "id": "pkg3-39",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2055
+  },
+  {
+    "id": "pkg3-40",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2056
+  },
+  {
+    "id": "pkg3-41",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2057
+  },
+  {
+    "id": "pkg3-42",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 7,
+    "points": 50,
+    "sortOrder": 2058
+  },
+  {
+    "id": "pkg3-43",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2059
+  },
+  {
+    "id": "pkg3-44",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2060
+  },
+  {
+    "id": "pkg3-45",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2061
+  },
+  {
+    "id": "pkg3-46",
+    "eventTypeId": "king-of-the-moon",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2062
+  },
+  {
+    "id": "pkg4-0",
+    "eventTypeId": "king-of-phantoms",
+    "sortOrder": 2063
+  },
+  {
+    "id": "pkg4-1",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2064
+  },
+  {
+    "id": "pkg4-2",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2065
+  },
+  {
+    "id": "pkg4-3",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2066
+  },
+  {
+    "id": "pkg4-4",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 1,
+    "points": 11000,
+    "sortOrder": 2067
+  },
+  {
+    "id": "pkg4-5",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 1,
+    "points": 3300,
+    "sortOrder": 2068
+  },
+  {
+    "id": "pkg4-6",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 1,
+    "points": 500,
+    "sortOrder": 2069
+  },
+  {
+    "id": "pkg4-7",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 1,
+    "points": 2200,
+    "sortOrder": 2070
+  },
+  {
+    "id": "pkg4-8",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 1,
+    "points": 6000,
+    "sortOrder": 2071
+  },
+  {
+    "id": "pkg4-9",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 2,
+    "points": 30000,
+    "sortOrder": 2072
+  },
+  {
+    "id": "pkg4-10",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 2,
+    "points": 9900,
+    "sortOrder": 2073
+  },
+  {
+    "id": "pkg4-11",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 3,
+    "points": 11000,
+    "sortOrder": 2074
+  },
+  {
+    "id": "pkg4-12",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 3,
+    "points": 3300,
+    "sortOrder": 2075
+  },
+  {
+    "id": "pkg4-13",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 3,
+    "points": 500,
+    "sortOrder": 2076
+  },
+  {
+    "id": "pkg4-14",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 3,
+    "points": 2200,
+    "sortOrder": 2077
+  },
+  {
+    "id": "pkg4-15",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 3,
+    "points": 6000,
+    "sortOrder": 2078
+  },
+  {
+    "id": "pkg4-16",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2079
+  },
+  {
+    "id": "pkg4-17",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2080
+  },
+  {
+    "id": "pkg4-18",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2081
+  },
+  {
+    "id": "pkg4-19",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2082
+  },
+  {
+    "id": "pkg4-20",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 4,
+    "points": 5,
+    "sortOrder": 2083
+  },
+  {
+    "id": "pkg4-21",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 4,
+    "points": 7,
+    "sortOrder": 2084
+  },
+  {
+    "id": "pkg4-22",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 4,
+    "points": 10,
+    "sortOrder": 2085
+  },
+  {
+    "id": "pkg4-23",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 4,
+    "points": 16,
+    "sortOrder": 2086
+  },
+  {
+    "id": "pkg4-24",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 4,
+    "points": 23,
+    "sortOrder": 2087
+  },
+  {
+    "id": "pkg4-25",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 4,
+    "points": 36,
+    "sortOrder": 2088
+  },
+  {
+    "id": "pkg4-26",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 4,
+    "points": 50,
+    "sortOrder": 2089
+  },
+  {
+    "id": "pkg4-27",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 4,
+    "points": 68,
+    "sortOrder": 2090
+  },
+  {
+    "id": "pkg4-28",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 4,
+    "points": 90,
+    "sortOrder": 2091
+  },
+  {
+    "id": "pkg4-29",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 4,
+    "points": 118,
+    "sortOrder": 2092
+  },
+  {
+    "id": "pkg4-30",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 4,
+    "points": 140,
+    "sortOrder": 2093
+  },
+  {
+    "id": "pkg4-31",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 4,
+    "points": 170,
+    "sortOrder": 2094
+  },
+  {
+    "id": "pkg4-32",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 5,
+    "points": 25000,
+    "sortOrder": 2095
+  },
+  {
+    "id": "pkg4-33",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 5,
+    "points": 50000,
+    "sortOrder": 2096
+  },
+  {
+    "id": "pkg4-34",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 5,
+    "points": 10,
+    "sortOrder": 2097
+  },
+  {
+    "id": "pkg4-35",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2098
+  },
+  {
+    "id": "pkg4-36",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2099
+  },
+  {
+    "id": "pkg4-37",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2100
+  },
+  {
+    "id": "pkg4-38",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2101
+  },
+  {
+    "id": "pkg4-39",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2102
+  },
+  {
+    "id": "pkg4-40",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2103
+  },
+  {
+    "id": "pkg4-41",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2104
+  },
+  {
+    "id": "pkg4-42",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 7,
+    "points": 50,
+    "sortOrder": 2105
+  },
+  {
+    "id": "pkg4-43",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2106
+  },
+  {
+    "id": "pkg4-44",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2107
+  },
+  {
+    "id": "pkg4-45",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2108
+  },
+  {
+    "id": "pkg4-46",
+    "eventTypeId": "king-of-phantoms",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2109
+  },
+  {
+    "id": "pkg5-0",
+    "eventTypeId": "king-of-the-frost",
+    "sortOrder": 2110
+  },
+  {
+    "id": "pkg5-1",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2111
+  },
+  {
+    "id": "pkg5-2",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2112
+  },
+  {
+    "id": "pkg5-3",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2113
+  },
+  {
+    "id": "pkg5-4",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 1,
+    "points": 11000,
+    "sortOrder": 2114
+  },
+  {
+    "id": "pkg5-5",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 1,
+    "points": 3300,
+    "sortOrder": 2115
+  },
+  {
+    "id": "pkg5-6",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 1,
+    "points": 500,
+    "sortOrder": 2116
+  },
+  {
+    "id": "pkg5-7",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 1,
+    "points": 2200,
+    "sortOrder": 2117
+  },
+  {
+    "id": "pkg5-8",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 1,
+    "points": 6000,
+    "sortOrder": 2118
+  },
+  {
+    "id": "pkg5-9",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 2,
+    "points": 30000,
+    "sortOrder": 2119
+  },
+  {
+    "id": "pkg5-10",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 2,
+    "points": 9900,
+    "sortOrder": 2120
+  },
+  {
+    "id": "pkg5-11",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 3,
+    "points": 11000,
+    "sortOrder": 2121
+  },
+  {
+    "id": "pkg5-12",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 3,
+    "points": 3300,
+    "sortOrder": 2122
+  },
+  {
+    "id": "pkg5-13",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 3,
+    "points": 500,
+    "sortOrder": 2123
+  },
+  {
+    "id": "pkg5-14",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 3,
+    "points": 2200,
+    "sortOrder": 2124
+  },
+  {
+    "id": "pkg5-15",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 3,
+    "points": 6000,
+    "sortOrder": 2125
+  },
+  {
+    "id": "pkg5-16",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2126
+  },
+  {
+    "id": "pkg5-17",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2127
+  },
+  {
+    "id": "pkg5-18",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2128
+  },
+  {
+    "id": "pkg5-19",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2129
+  },
+  {
+    "id": "pkg5-20",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 4,
+    "points": 5,
+    "sortOrder": 2130
+  },
+  {
+    "id": "pkg5-21",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 4,
+    "points": 7,
+    "sortOrder": 2131
+  },
+  {
+    "id": "pkg5-22",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 4,
+    "points": 10,
+    "sortOrder": 2132
+  },
+  {
+    "id": "pkg5-23",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 4,
+    "points": 16,
+    "sortOrder": 2133
+  },
+  {
+    "id": "pkg5-24",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 4,
+    "points": 23,
+    "sortOrder": 2134
+  },
+  {
+    "id": "pkg5-25",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 4,
+    "points": 36,
+    "sortOrder": 2135
+  },
+  {
+    "id": "pkg5-26",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 4,
+    "points": 50,
+    "sortOrder": 2136
+  },
+  {
+    "id": "pkg5-27",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 4,
+    "points": 68,
+    "sortOrder": 2137
+  },
+  {
+    "id": "pkg5-28",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 4,
+    "points": 90,
+    "sortOrder": 2138
+  },
+  {
+    "id": "pkg5-29",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 4,
+    "points": 118,
+    "sortOrder": 2139
+  },
+  {
+    "id": "pkg5-30",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 4,
+    "points": 140,
+    "sortOrder": 2140
+  },
+  {
+    "id": "pkg5-31",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 4,
+    "points": 170,
+    "sortOrder": 2141
+  },
+  {
+    "id": "pkg5-32",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 5,
+    "points": 25000,
+    "sortOrder": 2142
+  },
+  {
+    "id": "pkg5-33",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 5,
+    "points": 50000,
+    "sortOrder": 2143
+  },
+  {
+    "id": "pkg5-34",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 5,
+    "points": 10,
+    "sortOrder": 2144
+  },
+  {
+    "id": "pkg5-35",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2145
+  },
+  {
+    "id": "pkg5-36",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2146
+  },
+  {
+    "id": "pkg5-37",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2147
+  },
+  {
+    "id": "pkg5-38",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2148
+  },
+  {
+    "id": "pkg5-39",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2149
+  },
+  {
+    "id": "pkg5-40",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2150
+  },
+  {
+    "id": "pkg5-41",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2151
+  },
+  {
+    "id": "pkg5-42",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 7,
+    "points": 50,
+    "sortOrder": 2152
+  },
+  {
+    "id": "pkg5-43",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2153
+  },
+  {
+    "id": "pkg5-44",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2154
+  },
+  {
+    "id": "pkg5-45",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2155
+  },
+  {
+    "id": "pkg5-46",
+    "eventTypeId": "king-of-the-frost",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2156
+  },
+  {
+    "id": "pkg6-0",
+    "eventTypeId": "king-of-the-roses",
+    "sortOrder": 2157
+  },
+  {
+    "id": "pkg6-1",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2158
+  },
+  {
+    "id": "pkg6-2",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2159
+  },
+  {
+    "id": "pkg6-3",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2160
+  },
+  {
+    "id": "pkg6-4",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 1,
+    "points": 11000,
+    "sortOrder": 2161
+  },
+  {
+    "id": "pkg6-5",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 1,
+    "points": 3300,
+    "sortOrder": 2162
+  },
+  {
+    "id": "pkg6-6",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 1,
+    "points": 500,
+    "sortOrder": 2163
+  },
+  {
+    "id": "pkg6-7",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 1,
+    "points": 2200,
+    "sortOrder": 2164
+  },
+  {
+    "id": "pkg6-8",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 1,
+    "points": 6000,
+    "sortOrder": 2165
+  },
+  {
+    "id": "pkg6-9",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 2,
+    "points": 30000,
+    "sortOrder": 2166
+  },
+  {
+    "id": "pkg6-10",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 2,
+    "points": 9900,
+    "sortOrder": 2167
+  },
+  {
+    "id": "pkg6-11",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 3,
+    "points": 11000,
+    "sortOrder": 2168
+  },
+  {
+    "id": "pkg6-12",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 3,
+    "points": 3300,
+    "sortOrder": 2169
+  },
+  {
+    "id": "pkg6-13",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 3,
+    "points": 500,
+    "sortOrder": 2170
+  },
+  {
+    "id": "pkg6-14",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 3,
+    "points": 2200,
+    "sortOrder": 2171
+  },
+  {
+    "id": "pkg6-15",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 3,
+    "points": 6000,
+    "sortOrder": 2172
+  },
+  {
+    "id": "pkg6-16",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2173
+  },
+  {
+    "id": "pkg6-17",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2174
+  },
+  {
+    "id": "pkg6-18",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2175
+  },
+  {
+    "id": "pkg6-19",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2176
+  },
+  {
+    "id": "pkg6-20",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 4,
+    "points": 5,
+    "sortOrder": 2177
+  },
+  {
+    "id": "pkg6-21",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 4,
+    "points": 7,
+    "sortOrder": 2178
+  },
+  {
+    "id": "pkg6-22",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 4,
+    "points": 10,
+    "sortOrder": 2179
+  },
+  {
+    "id": "pkg6-23",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 4,
+    "points": 16,
+    "sortOrder": 2180
+  },
+  {
+    "id": "pkg6-24",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 4,
+    "points": 23,
+    "sortOrder": 2181
+  },
+  {
+    "id": "pkg6-25",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 4,
+    "points": 36,
+    "sortOrder": 2182
+  },
+  {
+    "id": "pkg6-26",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 4,
+    "points": 50,
+    "sortOrder": 2183
+  },
+  {
+    "id": "pkg6-27",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 4,
+    "points": 68,
+    "sortOrder": 2184
+  },
+  {
+    "id": "pkg6-28",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 4,
+    "points": 90,
+    "sortOrder": 2185
+  },
+  {
+    "id": "pkg6-29",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 4,
+    "points": 118,
+    "sortOrder": 2186
+  },
+  {
+    "id": "pkg6-30",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 4,
+    "points": 140,
+    "sortOrder": 2187
+  },
+  {
+    "id": "pkg6-31",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 4,
+    "points": 170,
+    "sortOrder": 2188
+  },
+  {
+    "id": "pkg6-32",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 5,
+    "points": 25000,
+    "sortOrder": 2189
+  },
+  {
+    "id": "pkg6-33",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 5,
+    "points": 50000,
+    "sortOrder": 2190
+  },
+  {
+    "id": "pkg6-34",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 5,
+    "points": 10,
+    "sortOrder": 2191
+  },
+  {
+    "id": "pkg6-35",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2192
+  },
+  {
+    "id": "pkg6-36",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2193
+  },
+  {
+    "id": "pkg6-37",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2194
+  },
+  {
+    "id": "pkg6-38",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2195
+  },
+  {
+    "id": "pkg6-39",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2196
+  },
+  {
+    "id": "pkg6-40",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2197
+  },
+  {
+    "id": "pkg6-41",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2198
+  },
+  {
+    "id": "pkg6-42",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 7,
+    "points": 50,
+    "sortOrder": 2199
+  },
+  {
+    "id": "pkg6-43",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2200
+  },
+  {
+    "id": "pkg6-44",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2201
+  },
+  {
+    "id": "pkg6-45",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2202
+  },
+  {
+    "id": "pkg6-46",
+    "eventTypeId": "king-of-the-roses",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2203
+  },
+  {
+    "id": "pkg7-0",
+    "eventTypeId": "ecstatic-fiesta",
+    "sortOrder": 2204
+  },
+  {
+    "id": "pkg7-1",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2205
+  },
+  {
+    "id": "pkg7-2",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2206
+  },
+  {
+    "id": "pkg7-3",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2207
+  },
+  {
+    "id": "pkg7-4",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 1,
+    "points": 11000,
+    "sortOrder": 2208
+  },
+  {
+    "id": "pkg7-5",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 1,
+    "points": 3300,
+    "sortOrder": 2209
+  },
+  {
+    "id": "pkg7-6",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 1,
+    "points": 500,
+    "sortOrder": 2210
+  },
+  {
+    "id": "pkg7-7",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 1,
+    "points": 2200,
+    "sortOrder": 2211
+  },
+  {
+    "id": "pkg7-8",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 1,
+    "points": 6000,
+    "sortOrder": 2212
+  },
+  {
+    "id": "pkg7-9",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 2,
+    "points": 30000,
+    "sortOrder": 2213
+  },
+  {
+    "id": "pkg7-10",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 2,
+    "points": 9900,
+    "sortOrder": 2214
+  },
+  {
+    "id": "pkg7-11",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 3,
+    "points": 11000,
+    "sortOrder": 2215
+  },
+  {
+    "id": "pkg7-12",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 3,
+    "points": 3300,
+    "sortOrder": 2216
+  },
+  {
+    "id": "pkg7-13",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 3,
+    "points": 500,
+    "sortOrder": 2217
+  },
+  {
+    "id": "pkg7-14",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 3,
+    "points": 2200,
+    "sortOrder": 2218
+  },
+  {
+    "id": "pkg7-15",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 3,
+    "points": 6000,
+    "sortOrder": 2219
+  },
+  {
+    "id": "pkg7-16",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2220
+  },
+  {
+    "id": "pkg7-17",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2221
+  },
+  {
+    "id": "pkg7-18",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2222
+  },
+  {
+    "id": "pkg7-19",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2223
+  },
+  {
+    "id": "pkg7-20",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 4,
+    "points": 5,
+    "sortOrder": 2224
+  },
+  {
+    "id": "pkg7-21",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 4,
+    "points": 7,
+    "sortOrder": 2225
+  },
+  {
+    "id": "pkg7-22",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 4,
+    "points": 10,
+    "sortOrder": 2226
+  },
+  {
+    "id": "pkg7-23",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 4,
+    "points": 16,
+    "sortOrder": 2227
+  },
+  {
+    "id": "pkg7-24",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 4,
+    "points": 23,
+    "sortOrder": 2228
+  },
+  {
+    "id": "pkg7-25",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 4,
+    "points": 36,
+    "sortOrder": 2229
+  },
+  {
+    "id": "pkg7-26",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 4,
+    "points": 50,
+    "sortOrder": 2230
+  },
+  {
+    "id": "pkg7-27",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 4,
+    "points": 68,
+    "sortOrder": 2231
+  },
+  {
+    "id": "pkg7-28",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 4,
+    "points": 90,
+    "sortOrder": 2232
+  },
+  {
+    "id": "pkg7-29",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 4,
+    "points": 118,
+    "sortOrder": 2233
+  },
+  {
+    "id": "pkg7-30",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 4,
+    "points": 140,
+    "sortOrder": 2234
+  },
+  {
+    "id": "pkg7-31",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 4,
+    "points": 170,
+    "sortOrder": 2235
+  },
+  {
+    "id": "pkg7-32",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 5,
+    "points": 25000,
+    "sortOrder": 2236
+  },
+  {
+    "id": "pkg7-33",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 5,
+    "points": 50000,
+    "sortOrder": 2237
+  },
+  {
+    "id": "pkg7-34",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 5,
+    "points": 10,
+    "sortOrder": 2238
+  },
+  {
+    "id": "pkg7-35",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2239
+  },
+  {
+    "id": "pkg7-36",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2240
+  },
+  {
+    "id": "pkg7-37",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2241
+  },
+  {
+    "id": "pkg7-38",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2242
+  },
+  {
+    "id": "pkg7-39",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2243
+  },
+  {
+    "id": "pkg7-40",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2244
+  },
+  {
+    "id": "pkg7-41",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2245
+  },
+  {
+    "id": "pkg7-42",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 7,
+    "points": 50,
+    "sortOrder": 2246
+  },
+  {
+    "id": "pkg7-43",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2247
+  },
+  {
+    "id": "pkg7-44",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2248
+  },
+  {
+    "id": "pkg7-45",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2249
+  },
+  {
+    "id": "pkg7-46",
+    "eventTypeId": "ecstatic-fiesta",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2250
+  },
+  {
+    "id": "pkg8-0",
+    "eventTypeId": "eggciting-fiesta",
+    "sortOrder": 2251
+  },
+  {
+    "id": "pkg8-1",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2252
+  },
+  {
+    "id": "pkg8-2",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2253
+  },
+  {
+    "id": "pkg8-3",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2254
+  },
+  {
+    "id": "pkg8-4",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 1,
+    "points": 11000,
+    "sortOrder": 2255
+  },
+  {
+    "id": "pkg8-5",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 1,
+    "points": 3300,
+    "sortOrder": 2256
+  },
+  {
+    "id": "pkg8-6",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 1,
+    "points": 500,
+    "sortOrder": 2257
+  },
+  {
+    "id": "pkg8-7",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 1,
+    "points": 2200,
+    "sortOrder": 2258
+  },
+  {
+    "id": "pkg8-8",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 1,
+    "points": 6000,
+    "sortOrder": 2259
+  },
+  {
+    "id": "pkg8-9",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 2,
+    "points": 30000,
+    "sortOrder": 2260
+  },
+  {
+    "id": "pkg8-10",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 2,
+    "points": 9900,
+    "sortOrder": 2261
+  },
+  {
+    "id": "pkg8-11",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 3,
+    "points": 11000,
+    "sortOrder": 2262
+  },
+  {
+    "id": "pkg8-12",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 3,
+    "points": 3300,
+    "sortOrder": 2263
+  },
+  {
+    "id": "pkg8-13",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 3,
+    "points": 500,
+    "sortOrder": 2264
+  },
+  {
+    "id": "pkg8-14",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 3,
+    "points": 2200,
+    "sortOrder": 2265
+  },
+  {
+    "id": "pkg8-15",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 3,
+    "points": 6000,
+    "sortOrder": 2266
+  },
+  {
+    "id": "pkg8-16",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2267
+  },
+  {
+    "id": "pkg8-17",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2268
+  },
+  {
+    "id": "pkg8-18",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2269
+  },
+  {
+    "id": "pkg8-19",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2270
+  },
+  {
+    "id": "pkg8-20",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 4,
+    "points": 5,
+    "sortOrder": 2271
+  },
+  {
+    "id": "pkg8-21",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 4,
+    "points": 7,
+    "sortOrder": 2272
+  },
+  {
+    "id": "pkg8-22",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 4,
+    "points": 10,
+    "sortOrder": 2273
+  },
+  {
+    "id": "pkg8-23",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 4,
+    "points": 16,
+    "sortOrder": 2274
+  },
+  {
+    "id": "pkg8-24",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 4,
+    "points": 23,
+    "sortOrder": 2275
+  },
+  {
+    "id": "pkg8-25",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 4,
+    "points": 36,
+    "sortOrder": 2276
+  },
+  {
+    "id": "pkg8-26",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 4,
+    "points": 50,
+    "sortOrder": 2277
+  },
+  {
+    "id": "pkg8-27",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 4,
+    "points": 68,
+    "sortOrder": 2278
+  },
+  {
+    "id": "pkg8-28",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 4,
+    "points": 90,
+    "sortOrder": 2279
+  },
+  {
+    "id": "pkg8-29",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 4,
+    "points": 118,
+    "sortOrder": 2280
+  },
+  {
+    "id": "pkg8-30",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 4,
+    "points": 140,
+    "sortOrder": 2281
+  },
+  {
+    "id": "pkg8-31",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 4,
+    "points": 170,
+    "sortOrder": 2282
+  },
+  {
+    "id": "pkg8-32",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 5,
+    "points": 25000,
+    "sortOrder": 2283
+  },
+  {
+    "id": "pkg8-33",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 5,
+    "points": 50000,
+    "sortOrder": 2284
+  },
+  {
+    "id": "pkg8-34",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 5,
+    "points": 10,
+    "sortOrder": 2285
+  },
+  {
+    "id": "pkg8-35",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2286
+  },
+  {
+    "id": "pkg8-36",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2287
+  },
+  {
+    "id": "pkg8-37",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2288
+  },
+  {
+    "id": "pkg8-38",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2289
+  },
+  {
+    "id": "pkg8-39",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2290
+  },
+  {
+    "id": "pkg8-40",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2291
+  },
+  {
+    "id": "pkg8-41",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2292
+  },
+  {
+    "id": "pkg8-42",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 7,
+    "points": 50,
+    "sortOrder": 2293
+  },
+  {
+    "id": "pkg8-43",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2294
+  },
+  {
+    "id": "pkg8-44",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2295
+  },
+  {
+    "id": "pkg8-45",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2296
+  },
+  {
+    "id": "pkg8-46",
+    "eventTypeId": "eggciting-fiesta",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2297
+  },
+  {
+    "id": "pkg9-0",
+    "eventTypeId": "party-expert",
+    "sortOrder": 2298
+  },
+  {
+    "id": "pkg9-1",
+    "eventTypeId": "party-expert",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2299
+  },
+  {
+    "id": "pkg9-2",
+    "eventTypeId": "party-expert",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2300
+  },
+  {
+    "id": "pkg9-3",
+    "eventTypeId": "party-expert",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2301
+  },
+  {
+    "id": "pkg9-4",
+    "eventTypeId": "party-expert",
+    "dayNumber": 1,
+    "points": 11000,
+    "sortOrder": 2302
+  },
+  {
+    "id": "pkg9-5",
+    "eventTypeId": "party-expert",
+    "dayNumber": 1,
+    "points": 3300,
+    "sortOrder": 2303
+  },
+  {
+    "id": "pkg9-6",
+    "eventTypeId": "party-expert",
+    "dayNumber": 1,
+    "points": 500,
+    "sortOrder": 2304
+  },
+  {
+    "id": "pkg9-7",
+    "eventTypeId": "party-expert",
+    "dayNumber": 1,
+    "points": 2200,
+    "sortOrder": 2305
+  },
+  {
+    "id": "pkg9-8",
+    "eventTypeId": "party-expert",
+    "dayNumber": 1,
+    "points": 6000,
+    "sortOrder": 2306
+  },
+  {
+    "id": "pkg9-9",
+    "eventTypeId": "party-expert",
+    "dayNumber": 2,
+    "points": 30000,
+    "sortOrder": 2307
+  },
+  {
+    "id": "pkg9-10",
+    "eventTypeId": "party-expert",
+    "dayNumber": 2,
+    "points": 9900,
+    "sortOrder": 2308
+  },
+  {
+    "id": "pkg9-11",
+    "eventTypeId": "party-expert",
+    "dayNumber": 3,
+    "points": 11000,
+    "sortOrder": 2309
+  },
+  {
+    "id": "pkg9-12",
+    "eventTypeId": "party-expert",
+    "dayNumber": 3,
+    "points": 3300,
+    "sortOrder": 2310
+  },
+  {
+    "id": "pkg9-13",
+    "eventTypeId": "party-expert",
+    "dayNumber": 3,
+    "points": 500,
+    "sortOrder": 2311
+  },
+  {
+    "id": "pkg9-14",
+    "eventTypeId": "party-expert",
+    "dayNumber": 3,
+    "points": 2200,
+    "sortOrder": 2312
+  },
+  {
+    "id": "pkg9-15",
+    "eventTypeId": "party-expert",
+    "dayNumber": 3,
+    "points": 6000,
+    "sortOrder": 2313
+  },
+  {
+    "id": "pkg9-16",
+    "eventTypeId": "party-expert",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2314
+  },
+  {
+    "id": "pkg9-17",
+    "eventTypeId": "party-expert",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2315
+  },
+  {
+    "id": "pkg9-18",
+    "eventTypeId": "party-expert",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2316
+  },
+  {
+    "id": "pkg9-19",
+    "eventTypeId": "party-expert",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2317
+  },
+  {
+    "id": "pkg9-20",
+    "eventTypeId": "party-expert",
+    "dayNumber": 4,
+    "points": 5,
+    "sortOrder": 2318
+  },
+  {
+    "id": "pkg9-21",
+    "eventTypeId": "party-expert",
+    "dayNumber": 4,
+    "points": 7,
+    "sortOrder": 2319
+  },
+  {
+    "id": "pkg9-22",
+    "eventTypeId": "party-expert",
+    "dayNumber": 4,
+    "points": 10,
+    "sortOrder": 2320
+  },
+  {
+    "id": "pkg9-23",
+    "eventTypeId": "party-expert",
+    "dayNumber": 4,
+    "points": 16,
+    "sortOrder": 2321
+  },
+  {
+    "id": "pkg9-24",
+    "eventTypeId": "party-expert",
+    "dayNumber": 4,
+    "points": 23,
+    "sortOrder": 2322
+  },
+  {
+    "id": "pkg9-25",
+    "eventTypeId": "party-expert",
+    "dayNumber": 4,
+    "points": 36,
+    "sortOrder": 2323
+  },
+  {
+    "id": "pkg9-26",
+    "eventTypeId": "party-expert",
+    "dayNumber": 4,
+    "points": 50,
+    "sortOrder": 2324
+  },
+  {
+    "id": "pkg9-27",
+    "eventTypeId": "party-expert",
+    "dayNumber": 4,
+    "points": 68,
+    "sortOrder": 2325
+  },
+  {
+    "id": "pkg9-28",
+    "eventTypeId": "party-expert",
+    "dayNumber": 4,
+    "points": 90,
+    "sortOrder": 2326
+  },
+  {
+    "id": "pkg9-29",
+    "eventTypeId": "party-expert",
+    "dayNumber": 4,
+    "points": 118,
+    "sortOrder": 2327
+  },
+  {
+    "id": "pkg9-30",
+    "eventTypeId": "party-expert",
+    "dayNumber": 4,
+    "points": 140,
+    "sortOrder": 2328
+  },
+  {
+    "id": "pkg9-31",
+    "eventTypeId": "party-expert",
+    "dayNumber": 4,
+    "points": 170,
+    "sortOrder": 2329
+  },
+  {
+    "id": "pkg9-32",
+    "eventTypeId": "party-expert",
+    "dayNumber": 5,
+    "points": 25000,
+    "sortOrder": 2330
+  },
+  {
+    "id": "pkg9-33",
+    "eventTypeId": "party-expert",
+    "dayNumber": 5,
+    "points": 50000,
+    "sortOrder": 2331
+  },
+  {
+    "id": "pkg9-34",
+    "eventTypeId": "party-expert",
+    "dayNumber": 5,
+    "points": 10,
+    "sortOrder": 2332
+  },
+  {
+    "id": "pkg9-35",
+    "eventTypeId": "party-expert",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2333
+  },
+  {
+    "id": "pkg9-36",
+    "eventTypeId": "party-expert",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2334
+  },
+  {
+    "id": "pkg9-37",
+    "eventTypeId": "party-expert",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2335
+  },
+  {
+    "id": "pkg9-38",
+    "eventTypeId": "party-expert",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2336
+  },
+  {
+    "id": "pkg9-39",
+    "eventTypeId": "party-expert",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2337
+  },
+  {
+    "id": "pkg9-40",
+    "eventTypeId": "party-expert",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2338
+  },
+  {
+    "id": "pkg9-41",
+    "eventTypeId": "party-expert",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2339
+  },
+  {
+    "id": "pkg9-42",
+    "eventTypeId": "party-expert",
+    "dayNumber": 7,
+    "points": 50,
+    "sortOrder": 2340
+  },
+  {
+    "id": "pkg9-43",
+    "eventTypeId": "party-expert",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2341
+  },
+  {
+    "id": "pkg9-44",
+    "eventTypeId": "party-expert",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2342
+  },
+  {
+    "id": "pkg9-45",
+    "eventTypeId": "party-expert",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2343
+  },
+  {
+    "id": "pkg9-46",
+    "eventTypeId": "party-expert",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2344
+  },
+  {
+    "id": "pkg10-0",
+    "eventTypeId": "king-of-treasure",
+    "sortOrder": 2345
+  },
+  {
+    "id": "pkg10-1",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2346
+  },
+  {
+    "id": "pkg10-2",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2347
+  },
+  {
+    "id": "pkg10-3",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2348
+  },
+  {
+    "id": "pkg10-4",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 1,
+    "points": 11000,
+    "sortOrder": 2349
+  },
+  {
+    "id": "pkg10-5",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 1,
+    "points": 3300,
+    "sortOrder": 2350
+  },
+  {
+    "id": "pkg10-6",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 1,
+    "points": 500,
+    "sortOrder": 2351
+  },
+  {
+    "id": "pkg10-7",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 1,
+    "points": 2200,
+    "sortOrder": 2352
+  },
+  {
+    "id": "pkg10-8",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 1,
+    "points": 6000,
+    "sortOrder": 2353
+  },
+  {
+    "id": "pkg10-9",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 2,
+    "points": 30000,
+    "sortOrder": 2354
+  },
+  {
+    "id": "pkg10-10",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 2,
+    "points": 9900,
+    "sortOrder": 2355
+  },
+  {
+    "id": "pkg10-11",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 3,
+    "points": 11000,
+    "sortOrder": 2356
+  },
+  {
+    "id": "pkg10-12",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 3,
+    "points": 3300,
+    "sortOrder": 2357
+  },
+  {
+    "id": "pkg10-13",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 3,
+    "points": 500,
+    "sortOrder": 2358
+  },
+  {
+    "id": "pkg10-14",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 3,
+    "points": 2200,
+    "sortOrder": 2359
+  },
+  {
+    "id": "pkg10-15",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 3,
+    "points": 6000,
+    "sortOrder": 2360
+  },
+  {
+    "id": "pkg10-16",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2361
+  },
+  {
+    "id": "pkg10-17",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2362
+  },
+  {
+    "id": "pkg10-18",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2363
+  },
+  {
+    "id": "pkg10-19",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2364
+  },
+  {
+    "id": "pkg10-20",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 4,
+    "points": 5,
+    "sortOrder": 2365
+  },
+  {
+    "id": "pkg10-21",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 4,
+    "points": 7,
+    "sortOrder": 2366
+  },
+  {
+    "id": "pkg10-22",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 4,
+    "points": 10,
+    "sortOrder": 2367
+  },
+  {
+    "id": "pkg10-23",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 4,
+    "points": 16,
+    "sortOrder": 2368
+  },
+  {
+    "id": "pkg10-24",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 4,
+    "points": 23,
+    "sortOrder": 2369
+  },
+  {
+    "id": "pkg10-25",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 4,
+    "points": 36,
+    "sortOrder": 2370
+  },
+  {
+    "id": "pkg10-26",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 4,
+    "points": 50,
+    "sortOrder": 2371
+  },
+  {
+    "id": "pkg10-27",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 4,
+    "points": 68,
+    "sortOrder": 2372
+  },
+  {
+    "id": "pkg10-28",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 4,
+    "points": 90,
+    "sortOrder": 2373
+  },
+  {
+    "id": "pkg10-29",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 4,
+    "points": 118,
+    "sortOrder": 2374
+  },
+  {
+    "id": "pkg10-30",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 4,
+    "points": 140,
+    "sortOrder": 2375
+  },
+  {
+    "id": "pkg10-31",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 4,
+    "points": 170,
+    "sortOrder": 2376
+  },
+  {
+    "id": "pkg10-32",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 5,
+    "points": 25000,
+    "sortOrder": 2377
+  },
+  {
+    "id": "pkg10-33",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 5,
+    "points": 50000,
+    "sortOrder": 2378
+  },
+  {
+    "id": "pkg10-34",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 5,
+    "points": 10,
+    "sortOrder": 2379
+  },
+  {
+    "id": "pkg10-35",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2380
+  },
+  {
+    "id": "pkg10-36",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2381
+  },
+  {
+    "id": "pkg10-37",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2382
+  },
+  {
+    "id": "pkg10-38",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2383
+  },
+  {
+    "id": "pkg10-39",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2384
+  },
+  {
+    "id": "pkg10-40",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2385
+  },
+  {
+    "id": "pkg10-41",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2386
+  },
+  {
+    "id": "pkg10-42",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 7,
+    "points": 50,
+    "sortOrder": 2387
+  },
+  {
+    "id": "pkg10-43",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2388
+  },
+  {
+    "id": "pkg10-44",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2389
+  },
+  {
+    "id": "pkg10-45",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2390
+  },
+  {
+    "id": "pkg10-46",
+    "eventTypeId": "king-of-treasure",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2391
+  },
+  {
+    "id": "pkg11-0",
+    "eventTypeId": "king-of-the-harvest",
+    "sortOrder": 2392
+  },
+  {
+    "id": "pkg11-1",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2393
+  },
+  {
+    "id": "pkg11-2",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2394
+  },
+  {
+    "id": "pkg11-3",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2395
+  },
+  {
+    "id": "pkg11-4",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 1,
+    "points": 11000,
+    "sortOrder": 2396
+  },
+  {
+    "id": "pkg11-5",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 1,
+    "points": 3300,
+    "sortOrder": 2397
+  },
+  {
+    "id": "pkg11-6",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 1,
+    "points": 500,
+    "sortOrder": 2398
+  },
+  {
+    "id": "pkg11-7",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 1,
+    "points": 2200,
+    "sortOrder": 2399
+  },
+  {
+    "id": "pkg11-8",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 1,
+    "points": 6000,
+    "sortOrder": 2400
+  },
+  {
+    "id": "pkg11-9",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 2,
+    "points": 30000,
+    "sortOrder": 2401
+  },
+  {
+    "id": "pkg11-10",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 2,
+    "points": 9900,
+    "sortOrder": 2402
+  },
+  {
+    "id": "pkg11-11",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 3,
+    "points": 11000,
+    "sortOrder": 2403
+  },
+  {
+    "id": "pkg11-12",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 3,
+    "points": 3300,
+    "sortOrder": 2404
+  },
+  {
+    "id": "pkg11-13",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 3,
+    "points": 500,
+    "sortOrder": 2405
+  },
+  {
+    "id": "pkg11-14",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 3,
+    "points": 2200,
+    "sortOrder": 2406
+  },
+  {
+    "id": "pkg11-15",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 3,
+    "points": 6000,
+    "sortOrder": 2407
+  },
+  {
+    "id": "pkg11-16",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2408
+  },
+  {
+    "id": "pkg11-17",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2409
+  },
+  {
+    "id": "pkg11-18",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2410
+  },
+  {
+    "id": "pkg11-19",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2411
+  },
+  {
+    "id": "pkg11-20",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 4,
+    "points": 5,
+    "sortOrder": 2412
+  },
+  {
+    "id": "pkg11-21",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 4,
+    "points": 7,
+    "sortOrder": 2413
+  },
+  {
+    "id": "pkg11-22",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 4,
+    "points": 10,
+    "sortOrder": 2414
+  },
+  {
+    "id": "pkg11-23",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 4,
+    "points": 16,
+    "sortOrder": 2415
+  },
+  {
+    "id": "pkg11-24",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 4,
+    "points": 23,
+    "sortOrder": 2416
+  },
+  {
+    "id": "pkg11-25",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 4,
+    "points": 36,
+    "sortOrder": 2417
+  },
+  {
+    "id": "pkg11-26",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 4,
+    "points": 50,
+    "sortOrder": 2418
+  },
+  {
+    "id": "pkg11-27",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 4,
+    "points": 68,
+    "sortOrder": 2419
+  },
+  {
+    "id": "pkg11-28",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 4,
+    "points": 90,
+    "sortOrder": 2420
+  },
+  {
+    "id": "pkg11-29",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 4,
+    "points": 118,
+    "sortOrder": 2421
+  },
+  {
+    "id": "pkg11-30",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 4,
+    "points": 140,
+    "sortOrder": 2422
+  },
+  {
+    "id": "pkg11-31",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 4,
+    "points": 170,
+    "sortOrder": 2423
+  },
+  {
+    "id": "pkg11-32",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 5,
+    "points": 25000,
+    "sortOrder": 2424
+  },
+  {
+    "id": "pkg11-33",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 5,
+    "points": 50000,
+    "sortOrder": 2425
+  },
+  {
+    "id": "pkg11-34",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 5,
+    "points": 10,
+    "sortOrder": 2426
+  },
+  {
+    "id": "pkg11-35",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2427
+  },
+  {
+    "id": "pkg11-36",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2428
+  },
+  {
+    "id": "pkg11-37",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2429
+  },
+  {
+    "id": "pkg11-38",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2430
+  },
+  {
+    "id": "pkg11-39",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2431
+  },
+  {
+    "id": "pkg11-40",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2432
+  },
+  {
+    "id": "pkg11-41",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2433
+  },
+  {
+    "id": "pkg11-42",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 7,
+    "points": 50,
+    "sortOrder": 2434
+  },
+  {
+    "id": "pkg11-43",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2435
+  },
+  {
+    "id": "pkg11-44",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2436
+  },
+  {
+    "id": "pkg11-45",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2437
+  },
+  {
+    "id": "pkg11-46",
+    "eventTypeId": "king-of-the-harvest",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2438
+  },
+  {
+    "id": "pkg12-0",
+    "eventTypeId": "king-of-spring",
+    "sortOrder": 2439
+  },
+  {
+    "id": "pkg12-1",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2440
+  },
+  {
+    "id": "pkg12-2",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2441
+  },
+  {
+    "id": "pkg12-3",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2442
+  },
+  {
+    "id": "pkg12-4",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 1,
+    "points": 11000,
+    "sortOrder": 2443
+  },
+  {
+    "id": "pkg12-5",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 1,
+    "points": 3300,
+    "sortOrder": 2444
+  },
+  {
+    "id": "pkg12-6",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 1,
+    "points": 500,
+    "sortOrder": 2445
+  },
+  {
+    "id": "pkg12-7",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 1,
+    "points": 2200,
+    "sortOrder": 2446
+  },
+  {
+    "id": "pkg12-8",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 1,
+    "points": 6000,
+    "sortOrder": 2447
+  },
+  {
+    "id": "pkg12-9",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 2,
+    "points": 30000,
+    "sortOrder": 2448
+  },
+  {
+    "id": "pkg12-10",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 2,
+    "points": 9900,
+    "sortOrder": 2449
+  },
+  {
+    "id": "pkg12-11",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 3,
+    "points": 11000,
+    "sortOrder": 2450
+  },
+  {
+    "id": "pkg12-12",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 3,
+    "points": 3300,
+    "sortOrder": 2451
+  },
+  {
+    "id": "pkg12-13",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 3,
+    "points": 500,
+    "sortOrder": 2452
+  },
+  {
+    "id": "pkg12-14",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 3,
+    "points": 2200,
+    "sortOrder": 2453
+  },
+  {
+    "id": "pkg12-15",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 3,
+    "points": 6000,
+    "sortOrder": 2454
+  },
+  {
+    "id": "pkg12-16",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2455
+  },
+  {
+    "id": "pkg12-17",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2456
+  },
+  {
+    "id": "pkg12-18",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2457
+  },
+  {
+    "id": "pkg12-19",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2458
+  },
+  {
+    "id": "pkg12-20",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 4,
+    "points": 5,
+    "sortOrder": 2459
+  },
+  {
+    "id": "pkg12-21",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 4,
+    "points": 7,
+    "sortOrder": 2460
+  },
+  {
+    "id": "pkg12-22",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 4,
+    "points": 10,
+    "sortOrder": 2461
+  },
+  {
+    "id": "pkg12-23",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 4,
+    "points": 16,
+    "sortOrder": 2462
+  },
+  {
+    "id": "pkg12-24",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 4,
+    "points": 23,
+    "sortOrder": 2463
+  },
+  {
+    "id": "pkg12-25",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 4,
+    "points": 36,
+    "sortOrder": 2464
+  },
+  {
+    "id": "pkg12-26",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 4,
+    "points": 50,
+    "sortOrder": 2465
+  },
+  {
+    "id": "pkg12-27",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 4,
+    "points": 68,
+    "sortOrder": 2466
+  },
+  {
+    "id": "pkg12-28",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 4,
+    "points": 90,
+    "sortOrder": 2467
+  },
+  {
+    "id": "pkg12-29",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 4,
+    "points": 118,
+    "sortOrder": 2468
+  },
+  {
+    "id": "pkg12-30",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 4,
+    "points": 140,
+    "sortOrder": 2469
+  },
+  {
+    "id": "pkg12-31",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 4,
+    "points": 170,
+    "sortOrder": 2470
+  },
+  {
+    "id": "pkg12-32",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 5,
+    "points": 25000,
+    "sortOrder": 2471
+  },
+  {
+    "id": "pkg12-33",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 5,
+    "points": 50000,
+    "sortOrder": 2472
+  },
+  {
+    "id": "pkg12-34",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 5,
+    "points": 10,
+    "sortOrder": 2473
+  },
+  {
+    "id": "pkg12-35",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2474
+  },
+  {
+    "id": "pkg12-36",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2475
+  },
+  {
+    "id": "pkg12-37",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2476
+  },
+  {
+    "id": "pkg12-38",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2477
+  },
+  {
+    "id": "pkg12-39",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2478
+  },
+  {
+    "id": "pkg12-40",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2479
+  },
+  {
+    "id": "pkg12-41",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2480
+  },
+  {
+    "id": "pkg12-42",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 7,
+    "points": 50,
+    "sortOrder": 2481
+  },
+  {
+    "id": "pkg12-43",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2482
+  },
+  {
+    "id": "pkg12-44",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2483
+  },
+  {
+    "id": "pkg12-45",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2484
+  },
+  {
+    "id": "pkg12-46",
+    "eventTypeId": "king-of-spring",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2485
+  },
+  {
+    "id": "pkg13-0",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "sortOrder": 2486
+  },
+  {
+    "id": "pkg13-1",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2487
+  },
+  {
+    "id": "pkg13-2",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2488
+  },
+  {
+    "id": "pkg13-3",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2489
+  },
+  {
+    "id": "pkg13-4",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 1,
+    "points": 11000,
+    "sortOrder": 2490
+  },
+  {
+    "id": "pkg13-5",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 1,
+    "points": 3300,
+    "sortOrder": 2491
+  },
+  {
+    "id": "pkg13-6",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 1,
+    "points": 500,
+    "sortOrder": 2492
+  },
+  {
+    "id": "pkg13-7",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 1,
+    "points": 2200,
+    "sortOrder": 2493
+  },
+  {
+    "id": "pkg13-8",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 1,
+    "points": 6000,
+    "sortOrder": 2494
+  },
+  {
+    "id": "pkg13-9",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 2,
+    "points": 30000,
+    "sortOrder": 2495
+  },
+  {
+    "id": "pkg13-10",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 2,
+    "points": 9900,
+    "sortOrder": 2496
+  },
+  {
+    "id": "pkg13-11",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 3,
+    "points": 11000,
+    "sortOrder": 2497
+  },
+  {
+    "id": "pkg13-12",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 3,
+    "points": 3300,
+    "sortOrder": 2498
+  },
+  {
+    "id": "pkg13-13",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 3,
+    "points": 500,
+    "sortOrder": 2499
+  },
+  {
+    "id": "pkg13-14",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 3,
+    "points": 2200,
+    "sortOrder": 2500
+  },
+  {
+    "id": "pkg13-15",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 3,
+    "points": 6000,
+    "sortOrder": 2501
+  },
+  {
+    "id": "pkg13-16",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2502
+  },
+  {
+    "id": "pkg13-17",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2503
+  },
+  {
+    "id": "pkg13-18",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2504
+  },
+  {
+    "id": "pkg13-19",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2505
+  },
+  {
+    "id": "pkg13-20",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 4,
+    "points": 5,
+    "sortOrder": 2506
+  },
+  {
+    "id": "pkg13-21",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 4,
+    "points": 7,
+    "sortOrder": 2507
+  },
+  {
+    "id": "pkg13-22",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 4,
+    "points": 10,
+    "sortOrder": 2508
+  },
+  {
+    "id": "pkg13-23",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 4,
+    "points": 16,
+    "sortOrder": 2509
+  },
+  {
+    "id": "pkg13-24",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 4,
+    "points": 23,
+    "sortOrder": 2510
+  },
+  {
+    "id": "pkg13-25",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 4,
+    "points": 36,
+    "sortOrder": 2511
+  },
+  {
+    "id": "pkg13-26",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 4,
+    "points": 50,
+    "sortOrder": 2512
+  },
+  {
+    "id": "pkg13-27",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 4,
+    "points": 68,
+    "sortOrder": 2513
+  },
+  {
+    "id": "pkg13-28",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 4,
+    "points": 90,
+    "sortOrder": 2514
+  },
+  {
+    "id": "pkg13-29",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 4,
+    "points": 118,
+    "sortOrder": 2515
+  },
+  {
+    "id": "pkg13-30",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 4,
+    "points": 140,
+    "sortOrder": 2516
+  },
+  {
+    "id": "pkg13-31",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 4,
+    "points": 170,
+    "sortOrder": 2517
+  },
+  {
+    "id": "pkg13-32",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 5,
+    "points": 25000,
+    "sortOrder": 2518
+  },
+  {
+    "id": "pkg13-33",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 5,
+    "points": 50000,
+    "sortOrder": 2519
+  },
+  {
+    "id": "pkg13-34",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 5,
+    "points": 10,
+    "sortOrder": 2520
+  },
+  {
+    "id": "pkg13-35",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2521
+  },
+  {
+    "id": "pkg13-36",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2522
+  },
+  {
+    "id": "pkg13-37",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2523
+  },
+  {
+    "id": "pkg13-38",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2524
+  },
+  {
+    "id": "pkg13-39",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2525
+  },
+  {
+    "id": "pkg13-40",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2526
+  },
+  {
+    "id": "pkg13-41",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2527
+  },
+  {
+    "id": "pkg13-42",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 7,
+    "points": 50,
+    "sortOrder": 2528
+  },
+  {
+    "id": "pkg13-43",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2529
+  },
+  {
+    "id": "pkg13-44",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2530
+  },
+  {
+    "id": "pkg13-45",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2531
+  },
+  {
+    "id": "pkg13-46",
+    "eventTypeId": "chiefs-of-the-dawn",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2532
+  },
+  {
+    "id": "pkg14-0",
+    "eventTypeId": "chief-of-melody",
+    "sortOrder": 2533
+  },
+  {
+    "id": "pkg14-1",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2534
+  },
+  {
+    "id": "pkg14-2",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2535
+  },
+  {
+    "id": "pkg14-3",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2536
+  },
+  {
+    "id": "pkg14-4",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 1,
+    "points": 11000,
+    "sortOrder": 2537
+  },
+  {
+    "id": "pkg14-5",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 1,
+    "points": 3300,
+    "sortOrder": 2538
+  },
+  {
+    "id": "pkg14-6",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 1,
+    "points": 500,
+    "sortOrder": 2539
+  },
+  {
+    "id": "pkg14-7",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 1,
+    "points": 2200,
+    "sortOrder": 2540
+  },
+  {
+    "id": "pkg14-8",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 1,
+    "points": 6000,
+    "sortOrder": 2541
+  },
+  {
+    "id": "pkg14-9",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 2,
+    "points": 30000,
+    "sortOrder": 2542
+  },
+  {
+    "id": "pkg14-10",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 2,
+    "points": 9900,
+    "sortOrder": 2543
+  },
+  {
+    "id": "pkg14-11",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 3,
+    "points": 11000,
+    "sortOrder": 2544
+  },
+  {
+    "id": "pkg14-12",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 3,
+    "points": 3300,
+    "sortOrder": 2545
+  },
+  {
+    "id": "pkg14-13",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 3,
+    "points": 500,
+    "sortOrder": 2546
+  },
+  {
+    "id": "pkg14-14",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 3,
+    "points": 2200,
+    "sortOrder": 2547
+  },
+  {
+    "id": "pkg14-15",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 3,
+    "points": 6000,
+    "sortOrder": 2548
+  },
+  {
+    "id": "pkg14-16",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2549
+  },
+  {
+    "id": "pkg14-17",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2550
+  },
+  {
+    "id": "pkg14-18",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2551
+  },
+  {
+    "id": "pkg14-19",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2552
+  },
+  {
+    "id": "pkg14-20",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 4,
+    "points": 5,
+    "sortOrder": 2553
+  },
+  {
+    "id": "pkg14-21",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 4,
+    "points": 7,
+    "sortOrder": 2554
+  },
+  {
+    "id": "pkg14-22",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 4,
+    "points": 10,
+    "sortOrder": 2555
+  },
+  {
+    "id": "pkg14-23",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 4,
+    "points": 16,
+    "sortOrder": 2556
+  },
+  {
+    "id": "pkg14-24",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 4,
+    "points": 23,
+    "sortOrder": 2557
+  },
+  {
+    "id": "pkg14-25",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 4,
+    "points": 36,
+    "sortOrder": 2558
+  },
+  {
+    "id": "pkg14-26",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 4,
+    "points": 50,
+    "sortOrder": 2559
+  },
+  {
+    "id": "pkg14-27",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 4,
+    "points": 68,
+    "sortOrder": 2560
+  },
+  {
+    "id": "pkg14-28",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 4,
+    "points": 90,
+    "sortOrder": 2561
+  },
+  {
+    "id": "pkg14-29",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 4,
+    "points": 118,
+    "sortOrder": 2562
+  },
+  {
+    "id": "pkg14-30",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 4,
+    "points": 140,
+    "sortOrder": 2563
+  },
+  {
+    "id": "pkg14-31",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 4,
+    "points": 170,
+    "sortOrder": 2564
+  },
+  {
+    "id": "pkg14-32",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 5,
+    "points": 25000,
+    "sortOrder": 2565
+  },
+  {
+    "id": "pkg14-33",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 5,
+    "points": 50000,
+    "sortOrder": 2566
+  },
+  {
+    "id": "pkg14-34",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 5,
+    "points": 10,
+    "sortOrder": 2567
+  },
+  {
+    "id": "pkg14-35",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2568
+  },
+  {
+    "id": "pkg14-36",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2569
+  },
+  {
+    "id": "pkg14-37",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2570
+  },
+  {
+    "id": "pkg14-38",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2571
+  },
+  {
+    "id": "pkg14-39",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2572
+  },
+  {
+    "id": "pkg14-40",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2573
+  },
+  {
+    "id": "pkg14-41",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2574
+  },
+  {
+    "id": "pkg14-42",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 7,
+    "points": 50,
+    "sortOrder": 2575
+  },
+  {
+    "id": "pkg14-43",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2576
+  },
+  {
+    "id": "pkg14-44",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2577
+  },
+  {
+    "id": "pkg14-45",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2578
+  },
+  {
+    "id": "pkg14-46",
+    "eventTypeId": "chief-of-melody",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2579
+  },
+  {
+    "id": "pkg15-0",
+    "eventTypeId": "football-king",
+    "sortOrder": 2580
+  },
+  {
+    "id": "pkg15-1",
+    "eventTypeId": "football-king",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2581
+  },
+  {
+    "id": "pkg15-2",
+    "eventTypeId": "football-king",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2582
+  },
+  {
+    "id": "pkg15-3",
+    "eventTypeId": "football-king",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2583
+  },
+  {
+    "id": "pkg15-4",
+    "eventTypeId": "football-king",
+    "dayNumber": 1,
+    "points": 11000,
+    "sortOrder": 2584
+  },
+  {
+    "id": "pkg15-5",
+    "eventTypeId": "football-king",
+    "dayNumber": 1,
+    "points": 3300,
+    "sortOrder": 2585
+  },
+  {
+    "id": "pkg15-6",
+    "eventTypeId": "football-king",
+    "dayNumber": 1,
+    "points": 500,
+    "sortOrder": 2586
+  },
+  {
+    "id": "pkg15-7",
+    "eventTypeId": "football-king",
+    "dayNumber": 1,
+    "points": 2200,
+    "sortOrder": 2587
+  },
+  {
+    "id": "pkg15-8",
+    "eventTypeId": "football-king",
+    "dayNumber": 1,
+    "points": 6000,
+    "sortOrder": 2588
+  },
+  {
+    "id": "pkg15-9",
+    "eventTypeId": "football-king",
+    "dayNumber": 2,
+    "points": 30000,
+    "sortOrder": 2589
+  },
+  {
+    "id": "pkg15-10",
+    "eventTypeId": "football-king",
+    "dayNumber": 2,
+    "points": 9900,
+    "sortOrder": 2590
+  },
+  {
+    "id": "pkg15-11",
+    "eventTypeId": "football-king",
+    "dayNumber": 3,
+    "points": 11000,
+    "sortOrder": 2591
+  },
+  {
+    "id": "pkg15-12",
+    "eventTypeId": "football-king",
+    "dayNumber": 3,
+    "points": 3300,
+    "sortOrder": 2592
+  },
+  {
+    "id": "pkg15-13",
+    "eventTypeId": "football-king",
+    "dayNumber": 3,
+    "points": 500,
+    "sortOrder": 2593
+  },
+  {
+    "id": "pkg15-14",
+    "eventTypeId": "football-king",
+    "dayNumber": 3,
+    "points": 2200,
+    "sortOrder": 2594
+  },
+  {
+    "id": "pkg15-15",
+    "eventTypeId": "football-king",
+    "dayNumber": 3,
+    "points": 6000,
+    "sortOrder": 2595
+  },
+  {
+    "id": "pkg15-16",
+    "eventTypeId": "football-king",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2596
+  },
+  {
+    "id": "pkg15-17",
+    "eventTypeId": "football-king",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2597
+  },
+  {
+    "id": "pkg15-18",
+    "eventTypeId": "football-king",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2598
+  },
+  {
+    "id": "pkg15-19",
+    "eventTypeId": "football-king",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2599
+  },
+  {
+    "id": "pkg15-20",
+    "eventTypeId": "football-king",
+    "dayNumber": 4,
+    "points": 5,
+    "sortOrder": 2600
+  },
+  {
+    "id": "pkg15-21",
+    "eventTypeId": "football-king",
+    "dayNumber": 4,
+    "points": 7,
+    "sortOrder": 2601
+  },
+  {
+    "id": "pkg15-22",
+    "eventTypeId": "football-king",
+    "dayNumber": 4,
+    "points": 10,
+    "sortOrder": 2602
+  },
+  {
+    "id": "pkg15-23",
+    "eventTypeId": "football-king",
+    "dayNumber": 4,
+    "points": 16,
+    "sortOrder": 2603
+  },
+  {
+    "id": "pkg15-24",
+    "eventTypeId": "football-king",
+    "dayNumber": 4,
+    "points": 23,
+    "sortOrder": 2604
+  },
+  {
+    "id": "pkg15-25",
+    "eventTypeId": "football-king",
+    "dayNumber": 4,
+    "points": 36,
+    "sortOrder": 2605
+  },
+  {
+    "id": "pkg15-26",
+    "eventTypeId": "football-king",
+    "dayNumber": 4,
+    "points": 50,
+    "sortOrder": 2606
+  },
+  {
+    "id": "pkg15-27",
+    "eventTypeId": "football-king",
+    "dayNumber": 4,
+    "points": 68,
+    "sortOrder": 2607
+  },
+  {
+    "id": "pkg15-28",
+    "eventTypeId": "football-king",
+    "dayNumber": 4,
+    "points": 90,
+    "sortOrder": 2608
+  },
+  {
+    "id": "pkg15-29",
+    "eventTypeId": "football-king",
+    "dayNumber": 4,
+    "points": 118,
+    "sortOrder": 2609
+  },
+  {
+    "id": "pkg15-30",
+    "eventTypeId": "football-king",
+    "dayNumber": 4,
+    "points": 140,
+    "sortOrder": 2610
+  },
+  {
+    "id": "pkg15-31",
+    "eventTypeId": "football-king",
+    "dayNumber": 4,
+    "points": 170,
+    "sortOrder": 2611
+  },
+  {
+    "id": "pkg15-32",
+    "eventTypeId": "football-king",
+    "dayNumber": 5,
+    "points": 25000,
+    "sortOrder": 2612
+  },
+  {
+    "id": "pkg15-33",
+    "eventTypeId": "football-king",
+    "dayNumber": 5,
+    "points": 50000,
+    "sortOrder": 2613
+  },
+  {
+    "id": "pkg15-34",
+    "eventTypeId": "football-king",
+    "dayNumber": 5,
+    "points": 10,
+    "sortOrder": 2614
+  },
+  {
+    "id": "pkg15-35",
+    "eventTypeId": "football-king",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2615
+  },
+  {
+    "id": "pkg15-36",
+    "eventTypeId": "football-king",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2616
+  },
+  {
+    "id": "pkg15-37",
+    "eventTypeId": "football-king",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2617
+  },
+  {
+    "id": "pkg15-38",
+    "eventTypeId": "football-king",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2618
+  },
+  {
+    "id": "pkg15-39",
+    "eventTypeId": "football-king",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2619
+  },
+  {
+    "id": "pkg15-40",
+    "eventTypeId": "football-king",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2620
+  },
+  {
+    "id": "pkg15-41",
+    "eventTypeId": "football-king",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2621
+  },
+  {
+    "id": "pkg15-42",
+    "eventTypeId": "football-king",
+    "dayNumber": 7,
+    "points": 50,
+    "sortOrder": 2622
+  },
+  {
+    "id": "pkg15-43",
+    "eventTypeId": "football-king",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2623
+  },
+  {
+    "id": "pkg15-44",
+    "eventTypeId": "football-king",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2624
+  },
+  {
+    "id": "pkg15-45",
+    "eventTypeId": "football-king",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2625
+  },
+  {
+    "id": "pkg15-46",
+    "eventTypeId": "football-king",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2626
+  },
+  {
+    "id": "pkg16-0",
+    "eventTypeId": "twin-kings-of-winter",
+    "sortOrder": 2627
+  },
+  {
+    "id": "pkg16-1",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2628
+  },
+  {
+    "id": "pkg16-2",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2629
+  },
+  {
+    "id": "pkg16-3",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2630
+  },
+  {
+    "id": "pkg16-4",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 1,
+    "points": 11000,
+    "sortOrder": 2631
+  },
+  {
+    "id": "pkg16-5",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 1,
+    "points": 3300,
+    "sortOrder": 2632
+  },
+  {
+    "id": "pkg16-6",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 1,
+    "points": 500,
+    "sortOrder": 2633
+  },
+  {
+    "id": "pkg16-7",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 1,
+    "points": 2200,
+    "sortOrder": 2634
+  },
+  {
+    "id": "pkg16-8",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 1,
+    "points": 6000,
+    "sortOrder": 2635
+  },
+  {
+    "id": "pkg16-9",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 2,
+    "points": 30000,
+    "sortOrder": 2636
+  },
+  {
+    "id": "pkg16-10",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 2,
+    "points": 9900,
+    "sortOrder": 2637
+  },
+  {
+    "id": "pkg16-11",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 3,
+    "points": 11000,
+    "sortOrder": 2638
+  },
+  {
+    "id": "pkg16-12",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 3,
+    "points": 3300,
+    "sortOrder": 2639
+  },
+  {
+    "id": "pkg16-13",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 3,
+    "points": 500,
+    "sortOrder": 2640
+  },
+  {
+    "id": "pkg16-14",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 3,
+    "points": 2200,
+    "sortOrder": 2641
+  },
+  {
+    "id": "pkg16-15",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 3,
+    "points": 6000,
+    "sortOrder": 2642
+  },
+  {
+    "id": "pkg16-16",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2643
+  },
+  {
+    "id": "pkg16-17",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2644
+  },
+  {
+    "id": "pkg16-18",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2645
+  },
+  {
+    "id": "pkg16-19",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2646
+  },
+  {
+    "id": "pkg16-20",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 4,
+    "points": 5,
+    "sortOrder": 2647
+  },
+  {
+    "id": "pkg16-21",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 4,
+    "points": 7,
+    "sortOrder": 2648
+  },
+  {
+    "id": "pkg16-22",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 4,
+    "points": 10,
+    "sortOrder": 2649
+  },
+  {
+    "id": "pkg16-23",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 4,
+    "points": 16,
+    "sortOrder": 2650
+  },
+  {
+    "id": "pkg16-24",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 4,
+    "points": 23,
+    "sortOrder": 2651
+  },
+  {
+    "id": "pkg16-25",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 4,
+    "points": 36,
+    "sortOrder": 2652
+  },
+  {
+    "id": "pkg16-26",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 4,
+    "points": 50,
+    "sortOrder": 2653
+  },
+  {
+    "id": "pkg16-27",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 4,
+    "points": 68,
+    "sortOrder": 2654
+  },
+  {
+    "id": "pkg16-28",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 4,
+    "points": 90,
+    "sortOrder": 2655
+  },
+  {
+    "id": "pkg16-29",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 4,
+    "points": 118,
+    "sortOrder": 2656
+  },
+  {
+    "id": "pkg16-30",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 4,
+    "points": 140,
+    "sortOrder": 2657
+  },
+  {
+    "id": "pkg16-31",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 4,
+    "points": 170,
+    "sortOrder": 2658
+  },
+  {
+    "id": "pkg16-32",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 5,
+    "points": 25000,
+    "sortOrder": 2659
+  },
+  {
+    "id": "pkg16-33",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 5,
+    "points": 50000,
+    "sortOrder": 2660
+  },
+  {
+    "id": "pkg16-34",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 5,
+    "points": 10,
+    "sortOrder": 2661
+  },
+  {
+    "id": "pkg16-35",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2662
+  },
+  {
+    "id": "pkg16-36",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2663
+  },
+  {
+    "id": "pkg16-37",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2664
+  },
+  {
+    "id": "pkg16-38",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2665
+  },
+  {
+    "id": "pkg16-39",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2666
+  },
+  {
+    "id": "pkg16-40",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2667
+  },
+  {
+    "id": "pkg16-41",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2668
+  },
+  {
+    "id": "pkg16-42",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 7,
+    "points": 50,
+    "sortOrder": 2669
+  },
+  {
+    "id": "pkg16-43",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2670
+  },
+  {
+    "id": "pkg16-44",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2671
+  },
+  {
+    "id": "pkg16-45",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2672
+  },
+  {
+    "id": "pkg16-46",
+    "eventTypeId": "twin-kings-of-winter",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2673
+  },
+  {
+    "id": "pkg17-0",
+    "eventTypeId": "moon-chief",
+    "sortOrder": 2674
+  },
+  {
+    "id": "pkg17-1",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2675
+  },
+  {
+    "id": "pkg17-2",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2676
+  },
+  {
+    "id": "pkg17-3",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 1,
+    "points": 1,
+    "sortOrder": 2677
+  },
+  {
+    "id": "pkg17-4",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 1,
+    "points": 11000,
+    "sortOrder": 2678
+  },
+  {
+    "id": "pkg17-5",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 1,
+    "points": 3300,
+    "sortOrder": 2679
+  },
+  {
+    "id": "pkg17-6",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 1,
+    "points": 500,
+    "sortOrder": 2680
+  },
+  {
+    "id": "pkg17-7",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 1,
+    "points": 2200,
+    "sortOrder": 2681
+  },
+  {
+    "id": "pkg17-8",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 1,
+    "points": 6000,
+    "sortOrder": 2682
+  },
+  {
+    "id": "pkg17-9",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 2,
+    "points": 30000,
+    "sortOrder": 2683
+  },
+  {
+    "id": "pkg17-10",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 2,
+    "points": 9900,
+    "sortOrder": 2684
+  },
+  {
+    "id": "pkg17-11",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 3,
+    "points": 11000,
+    "sortOrder": 2685
+  },
+  {
+    "id": "pkg17-12",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 3,
+    "points": 3300,
+    "sortOrder": 2686
+  },
+  {
+    "id": "pkg17-13",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 3,
+    "points": 500,
+    "sortOrder": 2687
+  },
+  {
+    "id": "pkg17-14",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 3,
+    "points": 2200,
+    "sortOrder": 2688
+  },
+  {
+    "id": "pkg17-15",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 3,
+    "points": 6000,
+    "sortOrder": 2689
+  },
+  {
+    "id": "pkg17-16",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2690
+  },
+  {
+    "id": "pkg17-17",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2691
+  },
+  {
+    "id": "pkg17-18",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2692
+  },
+  {
+    "id": "pkg17-19",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 3,
+    "points": 60,
+    "sortOrder": 2693
+  },
+  {
+    "id": "pkg17-20",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 4,
+    "points": 5,
+    "sortOrder": 2694
+  },
+  {
+    "id": "pkg17-21",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 4,
+    "points": 7,
+    "sortOrder": 2695
+  },
+  {
+    "id": "pkg17-22",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 4,
+    "points": 10,
+    "sortOrder": 2696
+  },
+  {
+    "id": "pkg17-23",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 4,
+    "points": 16,
+    "sortOrder": 2697
+  },
+  {
+    "id": "pkg17-24",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 4,
+    "points": 23,
+    "sortOrder": 2698
+  },
+  {
+    "id": "pkg17-25",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 4,
+    "points": 36,
+    "sortOrder": 2699
+  },
+  {
+    "id": "pkg17-26",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 4,
+    "points": 50,
+    "sortOrder": 2700
+  },
+  {
+    "id": "pkg17-27",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 4,
+    "points": 68,
+    "sortOrder": 2701
+  },
+  {
+    "id": "pkg17-28",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 4,
+    "points": 90,
+    "sortOrder": 2702
+  },
+  {
+    "id": "pkg17-29",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 4,
+    "points": 118,
+    "sortOrder": 2703
+  },
+  {
+    "id": "pkg17-30",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 4,
+    "points": 140,
+    "sortOrder": 2704
+  },
+  {
+    "id": "pkg17-31",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 4,
+    "points": 170,
+    "sortOrder": 2705
+  },
+  {
+    "id": "pkg17-32",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 5,
+    "points": 25000,
+    "sortOrder": 2706
+  },
+  {
+    "id": "pkg17-33",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 5,
+    "points": 50000,
+    "sortOrder": 2707
+  },
+  {
+    "id": "pkg17-34",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 5,
+    "points": 10,
+    "sortOrder": 2708
+  },
+  {
+    "id": "pkg17-35",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2709
+  },
+  {
+    "id": "pkg17-36",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2710
+  },
+  {
+    "id": "pkg17-37",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2711
+  },
+  {
+    "id": "pkg17-38",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 6,
+    "points": 10,
+    "sortOrder": 2712
+  },
+  {
+    "id": "pkg17-39",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2713
+  },
+  {
+    "id": "pkg17-40",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2714
+  },
+  {
+    "id": "pkg17-41",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 6,
+    "points": 1,
+    "sortOrder": 2715
+  },
+  {
+    "id": "pkg17-42",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 7,
+    "points": 50,
+    "sortOrder": 2716
+  },
+  {
+    "id": "pkg17-43",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2717
+  },
+  {
+    "id": "pkg17-44",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2718
+  },
+  {
+    "id": "pkg17-45",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2719
+  },
+  {
+    "id": "pkg17-46",
+    "eventTypeId": "moon-chief",
+    "dayNumber": 7,
+    "points": 60,
+    "sortOrder": 2720
+  },
+  {
+    "id": "pce0",
+    "eventTypeId": "champions-eve",
+    "sortOrder": 2721
+  },
+  {
+    "id": "pce1",
+    "eventTypeId": "champions-eve",
+    "points": 1,
+    "sortOrder": 2722
+  },
+  {
+    "id": "pce2",
+    "eventTypeId": "champions-eve",
+    "points": 1,
+    "sortOrder": 2723
+  },
+  {
+    "id": "pce3",
+    "eventTypeId": "champions-eve",
+    "points": 1,
+    "sortOrder": 2724
+  },
+  {
+    "id": "pce4",
+    "eventTypeId": "champions-eve",
+    "points": 1,
+    "sortOrder": 2725
+  },
+  {
+    "id": "pce5",
+    "eventTypeId": "champions-eve",
+    "points": 1,
+    "sortOrder": 2726
+  },
+  {
+    "id": "pce6",
+    "eventTypeId": "champions-eve",
+    "points": 1,
+    "sortOrder": 2727
+  },
+  {
+    "id": "pce7",
+    "eventTypeId": "champions-eve",
+    "points": 2,
+    "sortOrder": 2728
+  },
+  {
+    "id": "pce8",
+    "eventTypeId": "champions-eve",
+    "points": 3,
+    "sortOrder": 2729
+  },
+  {
+    "id": "pce9",
+    "eventTypeId": "champions-eve",
+    "points": 4,
+    "sortOrder": 2730
+  },
+  {
+    "id": "pce10",
+    "eventTypeId": "champions-eve",
+    "points": 7,
+    "sortOrder": 2731
+  },
+  {
+    "id": "pce11",
+    "eventTypeId": "champions-eve",
+    "points": 10,
+    "sortOrder": 2732
+  },
+  {
+    "id": "pce12",
+    "eventTypeId": "champions-eve",
+    "points": 14,
+    "sortOrder": 2733
+  },
+  {
+    "id": "pce13",
+    "eventTypeId": "champions-eve",
+    "points": 18,
+    "sortOrder": 2734
+  },
+  {
+    "id": "pce14",
+    "eventTypeId": "champions-eve",
+    "points": 24,
+    "sortOrder": 2735
+  },
+  {
+    "id": "pce15",
+    "eventTypeId": "champions-eve",
+    "points": 30,
+    "sortOrder": 2736
+  },
+  {
+    "id": "pce16",
+    "eventTypeId": "champions-eve",
+    "points": 38,
+    "sortOrder": 2737
+  },
+  {
+    "id": "pce-chest",
+    "eventTypeId": "champions-eve",
+    "list": "rewards",
+    "sortOrder": 2738
+  },
+  {
+    "id": "ppyc0",
+    "eventTypeId": "plan-your-city",
+    "sortOrder": 2739
+  },
+  {
+    "id": "ppyc1",
+    "eventTypeId": "plan-your-city",
+    "points": 1,
+    "sortOrder": 2740
+  },
+  {
+    "id": "ppyc2",
+    "eventTypeId": "plan-your-city",
+    "points": 1,
+    "sortOrder": 2741
+  },
+  {
+    "id": "pwot0",
+    "eventTypeId": "working-overtime",
+    "sortOrder": 2742
+  },
+  {
+    "id": "pwot1",
+    "eventTypeId": "working-overtime",
+    "points": 1,
+    "sortOrder": 2743
+  },
+  {
+    "id": "pwot2",
+    "eventTypeId": "working-overtime",
+    "points": 1,
+    "sortOrder": 2744
+  },
+  {
+    "id": "ppwu0",
+    "eventTypeId": "power-up",
+    "sortOrder": 2745
+  },
+  {
+    "id": "ppwu1",
+    "eventTypeId": "power-up",
+    "points": 1,
+    "sortOrder": 2746
+  },
+  {
+    "id": "ppwu2",
+    "eventTypeId": "power-up",
+    "points": 1,
+    "sortOrder": 2747
+  },
+  {
+    "id": "ppwu3",
+    "eventTypeId": "power-up",
+    "points": 1,
+    "sortOrder": 2748
+  },
+  {
+    "id": "pdnt0",
+    "eventTypeId": "develop-new-tech",
+    "sortOrder": 2749
+  },
+  {
+    "id": "pdnt1",
+    "eventTypeId": "develop-new-tech",
+    "points": 1,
+    "sortOrder": 2750
+  },
+  {
+    "id": "pwpr0",
+    "eventTypeId": "war-preparation",
+    "sortOrder": 2751
+  },
+  {
+    "id": "pwpr1",
+    "eventTypeId": "war-preparation",
+    "points": 800,
+    "sortOrder": 2752
+  },
+  {
+    "id": "pwpr2",
+    "eventTypeId": "war-preparation",
+    "points": 1,
+    "sortOrder": 2753
+  },
+  {
+    "id": "pcdv0",
+    "eventTypeId": "city-development",
+    "sortOrder": 2754
+  },
+  {
+    "id": "pcdv1",
+    "eventTypeId": "city-development",
+    "points": 3,
+    "sortOrder": 2755
+  },
+  {
+    "id": "pcdv2",
+    "eventTypeId": "city-development",
+    "points": 1,
+    "sortOrder": 2756
+  },
+  {
+    "id": "pcdv3",
+    "eventTypeId": "city-development",
+    "points": 1,
+    "sortOrder": 2757
+  },
+  {
+    "id": "pcdv4",
+    "eventTypeId": "city-development",
+    "points": 1,
+    "sortOrder": 2758
+  },
+  {
+    "id": "pgyh0",
+    "eventTypeId": "grow-your-heroes",
+    "sortOrder": 2759
+  },
+  {
+    "id": "pgyh1",
+    "eventTypeId": "grow-your-heroes",
+    "points": 15,
+    "sortOrder": 2760
+  },
+  {
+    "id": "pgyh2",
+    "eventTypeId": "grow-your-heroes",
+    "points": 50,
+    "sortOrder": 2761
+  },
+  {
+    "id": "pgyh3",
+    "eventTypeId": "grow-your-heroes",
+    "points": 125,
+    "sortOrder": 2762
+  },
+  {
+    "id": "psoa0",
+    "eventTypeId": "stand-of-arms",
+    "sortOrder": 2763
+  },
+  {
+    "id": "psoa1",
+    "eventTypeId": "stand-of-arms",
+    "points": 5,
+    "sortOrder": 2764
+  },
+  {
+    "id": "psoa2",
+    "eventTypeId": "stand-of-arms",
+    "points": 800,
+    "sortOrder": 2765
   }
 ]

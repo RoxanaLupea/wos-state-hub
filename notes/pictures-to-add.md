@@ -45,3 +45,22 @@ name was not shown.
 | Gourmet Bag | King of the Meadows, targets | items/gourmet-bag.png |
 | Epic Exploration Manual | King of the Meadows, targets | items/epic-exploration-manual.png |
 | Epic Expedition Skill Manual | King of the Meadows, targets | items/epic-expedition-skill-manual.png |
+| Chief Chest | Champions' Eve, targets | items/chief-chest.png |
+| Alliance Preparation Points | Champions' Eve, targets | items/alliance-preparation-points.png |
+| Ice Orb | King of the Frost, Twin Kings of Winter, targets | items/ice-orb.png |
+| Fantasy Pigment | themed King event, targets | items/fantasy-pigment.png |
+| Childhood Brick | themed King event, targets | items/childhood-brick.png |
+| Lantern Part | themed King event, targets | items/lantern-part.png |
+| Peculiar Flavored Candy | themed King event, targets | items/peculiar-flavored-candy.png |
+| Romantic Finery | themed King event, targets | items/romantic-finery.png |
+| Energy Booster | themed King event, targets | items/energy-booster.png |
+| Easter Egg Gift Box | themed King event, targets | items/easter-egg-gift-box.png |
+| Energized Bread | themed King event, targets | items/energized-bread.png |
+| Dreamer's Lantern | themed King event, targets | items/dreamers-lantern.png |
+| Frostjade | themed King event, targets | items/frostjade.png |
+| Feast Bag | themed King event, targets | items/feast-bag.png |
+| Aurora Gourmet Pack | themed King event, targets | items/aurora-gourmet-pack.png |
+| Football | Football King, targets | items/football.png |
+| Skin Token | themed King event, targets | items/skin-token.png |
+| Twin Star Dice | themed King event, targets | items/twin-star-dice.png |
+| Lantern of Blessings | themed King event, targets | items/lantern-of-blessings.png |

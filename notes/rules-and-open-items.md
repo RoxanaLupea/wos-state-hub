@@ -306,6 +306,14 @@ Exalted only on FC10 (confirmed 22 Nov). Not confirmed: skill levels 0 to 3.
   (screenshots branch, events/2026-11-29-king-of-the-meadows-rules.png); points and targets from WoSTools.
   Its Stage Ranking and Total Ranking rewards are still missing. Gourmet Bag's tile colour (orange) is a guess.
 
+- Daily Brief events built from WoSTools on 30 Nov 2026 (her words: "We need this"): Hall of Chiefs (the recurring one),
+  17 themed King events (special, one each), Champions' Eve, Plan your City, Working Overtime, Power Up, Develop new tech,
+  War Preparation, City Development, Grow your heroes, Stand of Arms. Targets are for Furnace 22-25 and a state 868 days
+  old. Grow your heroes has 2 versions in the game data that differ by 100 points on 2 targets and a Shot Token; the
+  site has the one without it. The themed items' tile colour (orange) is a guess. None has dates yet, and their
+  ranking rewards are still to find.
+- 1458 opened on 14 Jul 2024 and is 868 days old on 30 Nov 2026 (Whiteout Stats, game_states).
+
 - How long before bear and foundry someone must be in the alliance, and when they can
   leave, as catalog values.
 - The tyrant qualification bar, recorded after the next run.

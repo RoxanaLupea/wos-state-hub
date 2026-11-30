@@ -46,7 +46,7 @@ check every rule in rewards-requests.md, fix, then send her the screens. Found a
 - Pictures to come from her: Custom Mythic Hero Gear Chest, Storm of Destruction.
 Questions still open, one at a time:
 - Fishing's ranks with 7 rewards: how should the 7 sit? (built as 3 + 4, not confirmed)
-- How many days old is 1458? (the Champion Shop's amounts depend on it; saved: over 448 days)
+- How many days old is 1458? Answered 30 Nov from Whiteout Stats: opened 14 Jul 2024, 868 days old.
 - Alliance Championship Ultimate rank 2: is the 25.6K orange tile the Championship Badge, and
   should ranks 2-3 be 25,600 (the site has 19,000)? (her mail screenshot is on the screenshots
   branch)

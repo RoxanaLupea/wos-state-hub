@@ -990,5 +990,221 @@
     "colorEnd": "#A8662A",
     "icon": "crown",
     "sortOrder": 61
+  },
+  {
+    "id": "hall-of-chiefs",
+    "category": "state",
+    "color": "#E3B866",
+    "colorEnd": "#B98436",
+    "icon": "crown",
+    "sortOrder": 73
+  },
+  {
+    "id": "king-of-easter",
+    "category": "special",
+    "color": "#E0A24A",
+    "colorEnd": "#A8662A",
+    "icon": "crown",
+    "sortOrder": 74
+  },
+  {
+    "id": "king-of-the-playground",
+    "category": "special",
+    "color": "#E0A24A",
+    "colorEnd": "#A8662A",
+    "icon": "crown",
+    "sortOrder": 75
+  },
+  {
+    "id": "king-of-the-moon",
+    "category": "special",
+    "color": "#E0A24A",
+    "colorEnd": "#A8662A",
+    "icon": "crown",
+    "sortOrder": 76
+  },
+  {
+    "id": "king-of-phantoms",
+    "category": "special",
+    "color": "#E0A24A",
+    "colorEnd": "#A8662A",
+    "icon": "crown",
+    "sortOrder": 77
+  },
+  {
+    "id": "king-of-the-frost",
+    "category": "special",
+    "color": "#E0A24A",
+    "colorEnd": "#A8662A",
+    "icon": "crown",
+    "sortOrder": 78
+  },
+  {
+    "id": "king-of-the-roses",
+    "category": "special",
+    "color": "#E0A24A",
+    "colorEnd": "#A8662A",
+    "icon": "crown",
+    "sortOrder": 79
+  },
+  {
+    "id": "ecstatic-fiesta",
+    "category": "special",
+    "color": "#E0A24A",
+    "colorEnd": "#A8662A",
+    "icon": "crown",
+    "sortOrder": 80
+  },
+  {
+    "id": "eggciting-fiesta",
+    "category": "special",
+    "color": "#E0A24A",
+    "colorEnd": "#A8662A",
+    "icon": "crown",
+    "sortOrder": 81
+  },
+  {
+    "id": "party-expert",
+    "category": "special",
+    "color": "#E0A24A",
+    "colorEnd": "#A8662A",
+    "icon": "crown",
+    "sortOrder": 82
+  },
+  {
+    "id": "king-of-treasure",
+    "category": "special",
+    "color": "#E0A24A",
+    "colorEnd": "#A8662A",
+    "icon": "crown",
+    "sortOrder": 83
+  },
+  {
+    "id": "king-of-the-harvest",
+    "category": "special",
+    "color": "#E0A24A",
+    "colorEnd": "#A8662A",
+    "icon": "crown",
+    "sortOrder": 84
+  },
+  {
+    "id": "king-of-spring",
+    "category": "special",
+    "color": "#E0A24A",
+    "colorEnd": "#A8662A",
+    "icon": "crown",
+    "sortOrder": 85
+  },
+  {
+    "id": "chiefs-of-the-dawn",
+    "category": "special",
+    "color": "#E0A24A",
+    "colorEnd": "#A8662A",
+    "icon": "crown",
+    "sortOrder": 86
+  },
+  {
+    "id": "chief-of-melody",
+    "category": "special",
+    "color": "#E0A24A",
+    "colorEnd": "#A8662A",
+    "icon": "crown",
+    "sortOrder": 87
+  },
+  {
+    "id": "football-king",
+    "category": "special",
+    "color": "#E0A24A",
+    "colorEnd": "#A8662A",
+    "icon": "crown",
+    "sortOrder": 88
+  },
+  {
+    "id": "twin-kings-of-winter",
+    "category": "special",
+    "color": "#E0A24A",
+    "colorEnd": "#A8662A",
+    "icon": "crown",
+    "sortOrder": 89
+  },
+  {
+    "id": "moon-chief",
+    "category": "special",
+    "color": "#E0A24A",
+    "colorEnd": "#A8662A",
+    "icon": "crown",
+    "sortOrder": 90
+  },
+  {
+    "id": "champions-eve",
+    "category": "alliance",
+    "color": "#C9A0DC",
+    "colorEnd": "#8E62A8",
+    "icon": "trophy",
+    "sortOrder": 91
+  },
+  {
+    "id": "plan-your-city",
+    "category": "personal",
+    "color": "#9DB7D8",
+    "colorEnd": "#6A86AE",
+    "icon": "castle",
+    "sortOrder": 92
+  },
+  {
+    "id": "working-overtime",
+    "category": "personal",
+    "color": "#A8B8A0",
+    "colorEnd": "#748A6C",
+    "icon": "factory",
+    "sortOrder": 93
+  },
+  {
+    "id": "power-up",
+    "category": "personal",
+    "color": "#E39A6A",
+    "colorEnd": "#B3683E",
+    "icon": "flame",
+    "sortOrder": 94
+  },
+  {
+    "id": "develop-new-tech",
+    "category": "personal",
+    "color": "#8FC7C2",
+    "colorEnd": "#5A9690",
+    "icon": "target",
+    "sortOrder": 95
+  },
+  {
+    "id": "war-preparation",
+    "category": "personal",
+    "color": "#C08A7A",
+    "colorEnd": "#8E5A4C",
+    "icon": "shield",
+    "sortOrder": 96
+  },
+  {
+    "id": "city-development",
+    "category": "personal",
+    "color": "#B6A6D6",
+    "colorEnd": "#8274AA",
+    "icon": "castle",
+    "sortOrder": 97
+  },
+  {
+    "id": "grow-your-heroes",
+    "category": "personal",
+    "color": "#E2B6C8",
+    "colorEnd": "#AE7C94",
+    "icon": "star",
+    "sortOrder": 98
+  },
+  {
+    "id": "stand-of-arms",
+    "category": "personal",
+    "color": "#A9B4C2",
+    "colorEnd": "#77828F",
+    "icon": "swords",
+    "sortOrder": 99
   }
 ]
