@@ -24646,7 +24646,7 @@
   },
   {
     "id": "rw-officer-project-targets-14-800-meat-10k",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-charm",
     "list": "targets",
     "itemId": "meat-10k",
     "tile": "blue",
@@ -24655,7 +24655,7 @@
   },
   {
     "id": "rw-officer-project-targets-14-800-wood-10k",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-charm",
     "list": "targets",
     "itemId": "wood-10k",
     "tile": "blue",
@@ -24664,7 +24664,7 @@
   },
   {
     "id": "rw-officer-project-targets-14-800-coal-10k",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-charm",
     "list": "targets",
     "itemId": "coal-10k",
     "tile": "blue",
@@ -24673,7 +24673,7 @@
   },
   {
     "id": "rw-officer-project-targets-14-800-iron-10k",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-charm",
     "list": "targets",
     "itemId": "iron-10k",
     "tile": "blue",
@@ -24682,7 +24682,7 @@
   },
   {
     "id": "rw-officer-project-targets-82-000-hero-xp-1k",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-charm",
     "list": "targets",
     "itemId": "hero-xp-1k",
     "tile": "green",
@@ -24691,7 +24691,7 @@
   },
   {
     "id": "rw-officer-project-targets-82-000-speedup-construction-5m",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-charm",
     "list": "targets",
     "itemId": "speedup-construction-5m",
     "tile": "green",
@@ -24700,7 +24700,7 @@
   },
   {
     "id": "rw-officer-project-targets-82-000-speedup-research-5m",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-charm",
     "list": "targets",
     "itemId": "speedup-research-5m",
     "tile": "green",
@@ -24709,7 +24709,7 @@
   },
   {
     "id": "rw-officer-project-targets-82-000-speedup-training-5m",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-charm",
     "list": "targets",
     "itemId": "speedup-training-5m",
     "tile": "green",
@@ -24718,7 +24718,7 @@
   },
   {
     "id": "rw-officer-project-targets-170-000-gems",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-charm",
     "list": "targets",
     "itemId": "gems",
     "tile": "orange",
@@ -24727,7 +24727,7 @@
   },
   {
     "id": "rw-officer-project-targets-170-000-secured-resource-supply-chest-10k",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-charm",
     "list": "targets",
     "itemId": "secured-resource-supply-chest-10k",
     "tile": "green",
@@ -24736,7 +24736,7 @@
   },
   {
     "id": "rw-officer-project-targets-170-000-meat-10k",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-charm",
     "list": "targets",
     "itemId": "meat-10k",
     "tile": "blue",
@@ -24745,7 +24745,7 @@
   },
   {
     "id": "rw-officer-project-targets-170-000-wood-10k",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-charm",
     "list": "targets",
     "itemId": "wood-10k",
     "tile": "blue",
@@ -24754,7 +24754,7 @@
   },
   {
     "id": "rw-officer-project-targets-339-000-charm-design",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-charm",
     "list": "targets",
     "itemId": "charm-design",
     "tile": "orange",
@@ -24763,7 +24763,7 @@
   },
   {
     "id": "rw-officer-project-targets-339-000-officer-project-ticket",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-charm",
     "list": "targets",
     "itemId": "officer-project-ticket",
     "tile": "orange",
@@ -24772,7 +24772,7 @@
   },
   {
     "id": "rw-officer-project-targets-339-000-mythic-exploration-manual",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-charm",
     "list": "targets",
     "itemId": "mythic-exploration-manual",
     "tile": "orange",
@@ -24781,7 +24781,7 @@
   },
   {
     "id": "rw-officer-project-targets-339-000-mythic-expedition-skill-manual",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-charm",
     "list": "targets",
     "itemId": "mythic-expedition-skill-manual",
     "tile": "orange",
@@ -53415,5 +53415,485 @@
     "tile": "none",
     "quantity": 50000,
     "sortOrder": 8560
+  },
+  {
+    "id": "rw-armament-fc-targets-650-meat-10k",
+    "eventTypeId": "armament-fc",
+    "list": "targets",
+    "itemId": "meat-10k",
+    "tile": "blue",
+    "quantity": 25,
+    "sortOrder": 8561,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-fc-targets-650-wood-10k",
+    "eventTypeId": "armament-fc",
+    "list": "targets",
+    "itemId": "wood-10k",
+    "tile": "blue",
+    "quantity": 25,
+    "sortOrder": 8562,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-fc-targets-650-coal-10k",
+    "eventTypeId": "armament-fc",
+    "list": "targets",
+    "itemId": "coal-10k",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 8563,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-fc-targets-650-iron-10k",
+    "eventTypeId": "armament-fc",
+    "list": "targets",
+    "itemId": "iron-10k",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 8564,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-fc-targets-4-800-hero-xp-1k",
+    "eventTypeId": "armament-fc",
+    "list": "targets",
+    "itemId": "hero-xp-1k",
+    "tile": "green",
+    "quantity": 12,
+    "sortOrder": 8565,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-fc-targets-4-800-speedup-construction-5m",
+    "eventTypeId": "armament-fc",
+    "list": "targets",
+    "itemId": "speedup-construction-5m",
+    "tile": "green",
+    "quantity": 36,
+    "sortOrder": 8566,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-fc-targets-4-800-speedup-research-5m",
+    "eventTypeId": "armament-fc",
+    "list": "targets",
+    "itemId": "speedup-research-5m",
+    "tile": "green",
+    "quantity": 35,
+    "sortOrder": 8567,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-fc-targets-4-800-speedup-training-5m",
+    "eventTypeId": "armament-fc",
+    "list": "targets",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 35,
+    "sortOrder": 8568,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-fc-targets-12-000-gems",
+    "eventTypeId": "armament-fc",
+    "list": "targets",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 3800,
+    "sortOrder": 8569,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-fc-targets-12-000-custom-secured-resource-chest-1",
+    "eventTypeId": "armament-fc",
+    "list": "targets",
+    "itemId": "custom-secured-resource-chest-1",
+    "tile": "green",
+    "quantity": 440,
+    "sortOrder": 8570,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-fc-targets-12-000-meat-10k",
+    "eventTypeId": "armament-fc",
+    "list": "targets",
+    "itemId": "meat-10k",
+    "tile": "blue",
+    "quantity": 220,
+    "sortOrder": 8571,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-fc-targets-12-000-wood-10k",
+    "eventTypeId": "armament-fc",
+    "list": "targets",
+    "itemId": "wood-10k",
+    "tile": "blue",
+    "quantity": 55,
+    "sortOrder": 8572,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-fc-targets-19-000-fire-crystal",
+    "eventTypeId": "armament-fc",
+    "list": "targets",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 16,
+    "sortOrder": 8573,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-fc-targets-19-000-shot-token",
+    "eventTypeId": "armament-fc",
+    "list": "targets",
+    "itemId": "shot-token",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 8574,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-fc-targets-19-000-mythic-exploration-manual",
+    "eventTypeId": "armament-fc",
+    "list": "targets",
+    "itemId": "mythic-exploration-manual",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 8575,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-fc-targets-19-000-mythic-expedition-skill-manual",
+    "eventTypeId": "armament-fc",
+    "list": "targets",
+    "itemId": "mythic-expedition-skill-manual",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 8576,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-plan-targets-470-meat-10k",
+    "eventTypeId": "armament-plan",
+    "list": "targets",
+    "itemId": "meat-10k",
+    "tile": "blue",
+    "quantity": 25,
+    "sortOrder": 8577,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-plan-targets-470-wood-10k",
+    "eventTypeId": "armament-plan",
+    "list": "targets",
+    "itemId": "wood-10k",
+    "tile": "blue",
+    "quantity": 25,
+    "sortOrder": 8578,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-plan-targets-470-coal-10k",
+    "eventTypeId": "armament-plan",
+    "list": "targets",
+    "itemId": "coal-10k",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 8579,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-plan-targets-470-iron-10k",
+    "eventTypeId": "armament-plan",
+    "list": "targets",
+    "itemId": "iron-10k",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 8580,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-plan-targets-3-500-hero-xp-1k",
+    "eventTypeId": "armament-plan",
+    "list": "targets",
+    "itemId": "hero-xp-1k",
+    "tile": "green",
+    "quantity": 12,
+    "sortOrder": 8581,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-plan-targets-3-500-speedup-construction-5m",
+    "eventTypeId": "armament-plan",
+    "list": "targets",
+    "itemId": "speedup-construction-5m",
+    "tile": "green",
+    "quantity": 35,
+    "sortOrder": 8582,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-plan-targets-3-500-speedup-research-5m",
+    "eventTypeId": "armament-plan",
+    "list": "targets",
+    "itemId": "speedup-research-5m",
+    "tile": "green",
+    "quantity": 35,
+    "sortOrder": 8583,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-plan-targets-3-500-speedup-training-5m",
+    "eventTypeId": "armament-plan",
+    "list": "targets",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 35,
+    "sortOrder": 8584,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-plan-targets-9-000-gems",
+    "eventTypeId": "armament-plan",
+    "list": "targets",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 3800,
+    "sortOrder": 8585,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-plan-targets-9-000-custom-secured-resource-chest-1",
+    "eventTypeId": "armament-plan",
+    "list": "targets",
+    "itemId": "custom-secured-resource-chest-1",
+    "tile": "green",
+    "quantity": 440,
+    "sortOrder": 8586,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-plan-targets-9-000-meat-10k",
+    "eventTypeId": "armament-plan",
+    "list": "targets",
+    "itemId": "meat-10k",
+    "tile": "blue",
+    "quantity": 220,
+    "sortOrder": 8587,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-plan-targets-9-000-wood-10k",
+    "eventTypeId": "armament-plan",
+    "list": "targets",
+    "itemId": "wood-10k",
+    "tile": "blue",
+    "quantity": 55,
+    "sortOrder": 8588,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-plan-targets-14-000-design-plans",
+    "eventTypeId": "armament-plan",
+    "list": "targets",
+    "itemId": "design-plans",
+    "tile": "orange",
+    "quantity": 18,
+    "sortOrder": 8589,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-plan-targets-14-000-shot-token",
+    "eventTypeId": "armament-plan",
+    "list": "targets",
+    "itemId": "shot-token",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 8590,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-plan-targets-14-000-mythic-exploration-manual",
+    "eventTypeId": "armament-plan",
+    "list": "targets",
+    "itemId": "mythic-exploration-manual",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 8591,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-armament-plan-targets-14-000-mythic-expedition-skill-manual",
+    "eventTypeId": "armament-plan",
+    "list": "targets",
+    "itemId": "mythic-expedition-skill-manual",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 8592,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-officer-stone-targets-5-900-meat-10k",
+    "eventTypeId": "officer-stone",
+    "list": "targets",
+    "itemId": "meat-10k",
+    "tile": "blue",
+    "quantity": 25,
+    "sortOrder": 8593,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-officer-stone-targets-5-900-wood-10k",
+    "eventTypeId": "officer-stone",
+    "list": "targets",
+    "itemId": "wood-10k",
+    "tile": "blue",
+    "quantity": 25,
+    "sortOrder": 8594,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-officer-stone-targets-5-900-coal-10k",
+    "eventTypeId": "officer-stone",
+    "list": "targets",
+    "itemId": "coal-10k",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 8595,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-officer-stone-targets-5-900-iron-10k",
+    "eventTypeId": "officer-stone",
+    "list": "targets",
+    "itemId": "iron-10k",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 8596,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-officer-stone-targets-38-000-hero-xp-1k",
+    "eventTypeId": "officer-stone",
+    "list": "targets",
+    "itemId": "hero-xp-1k",
+    "tile": "green",
+    "quantity": 12,
+    "sortOrder": 8597,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-officer-stone-targets-38-000-speedup-construction-5m",
+    "eventTypeId": "officer-stone",
+    "list": "targets",
+    "itemId": "speedup-construction-5m",
+    "tile": "green",
+    "quantity": 35,
+    "sortOrder": 8598,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-officer-stone-targets-38-000-speedup-research-5m",
+    "eventTypeId": "officer-stone",
+    "list": "targets",
+    "itemId": "speedup-research-5m",
+    "tile": "green",
+    "quantity": 35,
+    "sortOrder": 8599,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-officer-stone-targets-38-000-speedup-training-5m",
+    "eventTypeId": "officer-stone",
+    "list": "targets",
+    "itemId": "speedup-training-5m",
+    "tile": "green",
+    "quantity": 35,
+    "sortOrder": 8600,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-officer-stone-targets-76-000-gems",
+    "eventTypeId": "officer-stone",
+    "list": "targets",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 3500,
+    "sortOrder": 8601,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-officer-stone-targets-76-000-custom-secured-resource-chest-1",
+    "eventTypeId": "officer-stone",
+    "list": "targets",
+    "itemId": "custom-secured-resource-chest-1",
+    "tile": "green",
+    "quantity": 440,
+    "sortOrder": 8602,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-officer-stone-targets-76-000-meat-10k",
+    "eventTypeId": "officer-stone",
+    "list": "targets",
+    "itemId": "meat-10k",
+    "tile": "blue",
+    "quantity": 220,
+    "sortOrder": 8603,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-officer-stone-targets-76-000-wood-10k",
+    "eventTypeId": "officer-stone",
+    "list": "targets",
+    "itemId": "wood-10k",
+    "tile": "blue",
+    "quantity": 55,
+    "sortOrder": 8604,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-officer-stone-targets-150-000-essence-stones",
+    "eventTypeId": "officer-stone",
+    "list": "targets",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 6,
+    "sortOrder": 8605,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-officer-stone-targets-150-000-shot-token",
+    "eventTypeId": "officer-stone",
+    "list": "targets",
+    "itemId": "shot-token",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 8606,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-officer-stone-targets-150-000-mythic-exploration-manual",
+    "eventTypeId": "officer-stone",
+    "list": "targets",
+    "itemId": "mythic-exploration-manual",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 8607,
+    "source": "wostools"
+  },
+  {
+    "id": "rw-officer-stone-targets-150-000-mythic-expedition-skill-manual",
+    "eventTypeId": "officer-stone",
+    "list": "targets",
+    "itemId": "mythic-expedition-skill-manual",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 8608,
+    "source": "wostools"
   }
 ]

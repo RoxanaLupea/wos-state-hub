@@ -344,7 +344,7 @@
     }
   },
   {
-    "id": "armament",
+    "id": "armament-fc",
     "category": "personal",
     "color": "#B5835E",
     "colorEnd": "#8C5E44",
@@ -353,7 +353,25 @@
     "sortOrder": 36
   },
   {
-    "id": "officer-project",
+    "id": "armament-plan",
+    "category": "personal",
+    "color": "#B5835E",
+    "colorEnd": "#8C5E44",
+    "icon": "trophy",
+    "imageFile": "armament",
+    "sortOrder": 36
+  },
+  {
+    "id": "officer-stone",
+    "category": "personal",
+    "color": "#A0704E",
+    "colorEnd": "#D0A84A",
+    "icon": "trophy",
+    "imageFile": "officer",
+    "sortOrder": 37
+  },
+  {
+    "id": "officer-charm",
     "category": "personal",
     "color": "#A0704E",
     "colorEnd": "#D0A84A",

@@ -678,108 +678,108 @@
   },
   {
     "id": "poff1",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-stone",
     "sortOrder": 601
   },
   {
     "id": "poff2",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-stone",
     "points": 70,
     "sortOrder": 602
   },
   {
     "id": "poff3",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-stone",
     "points": 6000,
     "sortOrder": 603
   },
   {
     "id": "poff4",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-stone",
     "points": 12000,
     "sortOrder": 604
   },
   {
     "id": "poff5",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-stone",
     "points": 216000,
     "sortOrder": 605
   },
   {
     "id": "poff6",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-stone",
     "points": 1,
     "sortOrder": 606
   },
   {
     "id": "poff7",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-stone",
     "points": 2,
     "sortOrder": 607
   },
   {
     "id": "poff8",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-stone",
     "points": 3,
     "sortOrder": 608
   },
   {
     "id": "poff9",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-stone",
     "points": 4,
     "sortOrder": 609
   },
   {
     "id": "poff10",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-stone",
     "points": 6,
     "sortOrder": 610
   },
   {
     "id": "poff11",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-stone",
     "points": 9,
     "sortOrder": 611
   },
   {
     "id": "poff12",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-stone",
     "points": 12,
     "sortOrder": 612
   },
   {
     "id": "poff13",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-stone",
     "points": 17,
     "sortOrder": 613
   },
   {
     "id": "poff14",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-stone",
     "points": 22,
     "sortOrder": 614
   },
   {
     "id": "poff15",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-stone",
     "points": 30,
     "sortOrder": 615
   },
   {
     "id": "poff16",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-stone",
     "points": 37,
     "sortOrder": 616
   },
   {
     "id": "poff17",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-stone",
     "points": 47,
     "sortOrder": 617
   },
   {
     "id": "poff18",
-    "eventTypeId": "officer-project",
+    "eventTypeId": "officer-stone",
     "sortOrder": 618
   },
   {
@@ -2968,5 +2968,218 @@
     "eventTypeId": "kasias-wish-house",
     "list": "rules",
     "sortOrder": 1740
+  },
+  {
+    "id": "pafc0",
+    "eventTypeId": "armament-fc",
+    "sortOrder": 1741
+  },
+  {
+    "id": "pafc1",
+    "eventTypeId": "armament-fc",
+    "points": 100,
+    "sortOrder": 1742
+  },
+  {
+    "id": "pafc2",
+    "eventTypeId": "armament-fc",
+    "points": 3,
+    "sortOrder": 1743
+  },
+  {
+    "id": "pafc3",
+    "eventTypeId": "armament-fc",
+    "points": 28800,
+    "sortOrder": 1744
+  },
+  {
+    "id": "pafc4",
+    "eventTypeId": "armament-fc",
+    "points": 800,
+    "sortOrder": 1745
+  },
+  {
+    "id": "pafc5",
+    "eventTypeId": "armament-fc",
+    "points": 1600,
+    "sortOrder": 1746
+  },
+  {
+    "id": "pafc6",
+    "eventTypeId": "armament-fc",
+    "points": 1,
+    "sortOrder": 1747
+  },
+  {
+    "id": "pafc7",
+    "eventTypeId": "armament-fc",
+    "points": 1,
+    "sortOrder": 1748
+  },
+  {
+    "id": "pafc8",
+    "eventTypeId": "armament-fc",
+    "points": 1,
+    "sortOrder": 1749
+  },
+  {
+    "id": "pafc9",
+    "eventTypeId": "armament-fc",
+    "points": 1,
+    "sortOrder": 1750
+  },
+  {
+    "id": "pafc10",
+    "eventTypeId": "armament-fc",
+    "points": 50,
+    "sortOrder": 1751
+  },
+  {
+    "id": "pafc11",
+    "eventTypeId": "armament-fc",
+    "points": 1500,
+    "sortOrder": 1752
+  },
+  {
+    "id": "pafc12",
+    "eventTypeId": "armament-fc",
+    "points": 1500,
+    "sortOrder": 1753
+  },
+  {
+    "id": "papl0",
+    "eventTypeId": "armament-plan",
+    "sortOrder": 1754
+  },
+  {
+    "id": "papl1",
+    "eventTypeId": "armament-plan",
+    "points": 3,
+    "sortOrder": 1755
+  },
+  {
+    "id": "papl2",
+    "eventTypeId": "armament-plan",
+    "points": 100,
+    "sortOrder": 1756
+  },
+  {
+    "id": "papl3",
+    "eventTypeId": "armament-plan",
+    "points": 15,
+    "sortOrder": 1757
+  },
+  {
+    "id": "papl4",
+    "eventTypeId": "armament-plan",
+    "points": 50,
+    "sortOrder": 1758
+  },
+  {
+    "id": "papl5",
+    "eventTypeId": "armament-plan",
+    "points": 125,
+    "sortOrder": 1759
+  },
+  {
+    "id": "papl6",
+    "eventTypeId": "armament-plan",
+    "points": 1,
+    "sortOrder": 1760
+  },
+  {
+    "id": "papl7",
+    "eventTypeId": "armament-plan",
+    "points": 1,
+    "sortOrder": 1761
+  },
+  {
+    "id": "papl8",
+    "eventTypeId": "armament-plan",
+    "points": 1,
+    "sortOrder": 1762
+  },
+  {
+    "id": "papl9",
+    "eventTypeId": "armament-plan",
+    "points": 200,
+    "sortOrder": 1763
+  },
+  {
+    "id": "papl10",
+    "eventTypeId": "armament-plan",
+    "points": 2,
+    "sortOrder": 1764
+  },
+  {
+    "id": "papl11",
+    "eventTypeId": "armament-plan",
+    "points": 1,
+    "sortOrder": 1765
+  },
+  {
+    "id": "papl12",
+    "eventTypeId": "armament-plan",
+    "points": 50,
+    "sortOrder": 1766
+  },
+  {
+    "id": "papl13",
+    "eventTypeId": "armament-plan",
+    "points": 1500,
+    "sortOrder": 1767
+  },
+  {
+    "id": "papl14",
+    "eventTypeId": "armament-plan",
+    "points": 1500,
+    "sortOrder": 1768
+  },
+  {
+    "id": "pofc0",
+    "eventTypeId": "officer-charm",
+    "sortOrder": 1769
+  },
+  {
+    "id": "pofc1",
+    "eventTypeId": "officer-charm",
+    "points": 70,
+    "sortOrder": 1770
+  },
+  {
+    "id": "pofc2",
+    "eventTypeId": "officer-charm",
+    "points": 350,
+    "sortOrder": 1771
+  },
+  {
+    "id": "pofc3",
+    "eventTypeId": "officer-charm",
+    "points": 1220,
+    "sortOrder": 1772
+  },
+  {
+    "id": "pofc4",
+    "eventTypeId": "officer-charm",
+    "points": 3040,
+    "sortOrder": 1773
+  },
+  {
+    "id": "pofc5",
+    "eventTypeId": "officer-charm",
+    "points": 6000,
+    "sortOrder": 1774
+  },
+  {
+    "id": "pofc6",
+    "eventTypeId": "officer-charm",
+    "points": 12000,
+    "sortOrder": 1775
+  },
+  {
+    "id": "pofc7",
+    "eventTypeId": "officer-charm",
+    "points": 216000,
+    "sortOrder": 1776
   }
 ]
