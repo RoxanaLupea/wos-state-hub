@@ -299,3 +299,35 @@ Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is n
   Token ×20, Fire Crystal ×15, Mythic Exploration Manual ×2; middle the same as the left; right Gourmet Bag ×30, Skin
   Token ×20, Fire Crystal ×15, Mythic Expedition Skill Manual ×4. Corner: Fertile Treasure (Gourmet Bag ×100, Fire
   Crystal ×50, Mythic General Hero Shard ×2, Skin Token ×100).
+
+## Feast Overview (her screenshots 1 Dec 01:52 local; screenshots branch harvests-and-feasts/2026-12-01-feast-*)
+
+Overview tab:
+1. Hosting Feasts: alliances in the top 10 of the [Harvest Festival Menu] leaderboard may host an Alliance Feast
+   after the event. Venues by rank: 1st Feastmaster's Hall, 2nd-3rd Celebration Square, 4th-10th Banquet Pavilion.
+   Each eligible alliance hosts only 1 feast; a feast lasts 1 hour and cannot be ended early.
+2. Individual eligibility: chiefs must be in an eligible alliance when the Menu is settled, and may only join that
+   alliance's feast. A chief who leaves during a feast can come back by rejoining that alliance before it ends.
+3. Dining tables: food quality Lavish, Elegant, Classic, Rustic. Tables per venue:
+
+   | Venue | Lavish | Elegant | Classic | Rustic |
+   |---|---|---|---|---|
+   | Feastmaster's Hall | 6 | 10 | 24 | 30 |
+   | Celebration Square | 3 | 5 | 12 | 30 |
+   | Banquet Pavilion | 1 | 2 | 12 | 30 |
+
+   3.2 Meals are served at set intervals on the map around the feast building. 3.3 Members send teams to dine at
+   their own alliance's tables, once per table; rewards come by mail. 3.4 Tables are packed up after a while.
+4. Extra Courses: eligible members may buy them; the extra tables appear near the feast building, show the buyer's
+   avatar and last up to 24 hours. (Below: Dined / Uneaten table pictures; the screenshot stops there.)
+
+Table Reward tab ("Dine at a table for a reward. Better table offers greater food and reward."), reward rates:
+- Lavish: Charm Design ×20 2%, Chief Gear Materials Chest ×5 2%, Mythic General Hero Shard ×2 10%, Essence Stones ×2
+  26%, Design Plans ×3 30%, 1,000 Gems ×2 30%.
+- Elegant: Random Chief Charm Material Chest ×2 2%, Mythic General Hero Shard ×1 5%, Essence Stones ×1 12%, Chief
+  Gear Materials Chest ×1 25%, 1h General Speedup ×1 31%, 1,000 Gems ×1 25%.
+- Classic: Mythic General Hero Shard ×1 2%, Essence Stones ×1 5%, 100 Enhancement XP Component ×3 18%, 1h General
+  Speedup ×1 35%, 100 Gems ×5 40%.
+- Rustic: Essence Stones ×1 2%, 100 Enhancement XP Component ×2 5%, 1h General Speedup ×2 18%, 1h General Speedup ×1
+  35%, 100 Gems ×2 40%.
+Each table's rates add up to 100%.
