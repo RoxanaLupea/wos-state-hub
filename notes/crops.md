@@ -153,9 +153,9 @@ tools/images/cut-her-picture.py (stickers to their dark outline, dishes and the 
 | items/extra-course-gourmet.png | Her picture (1 Dec, 2026-12-01-extra-course-gourmet.jpg), cut off white (dish mode) | The Gourmet Extra Course table, the feast's packs |
 | items/extra-course-exquisite.png | Her picture (1 Dec, 2026-12-01-extra-course-exquisite.jpg), cut off white (dish mode) | The Exquisite Extra Course table, the feast's packs |
 | items/extra-course-lavish.png | Her picture (1 Dec, 2026-12-01-extra-course-lavish.jpg), cut off white (dish mode) | The Lavish Extra Course table, the feast's packs |
-| packs/fertile-blessing.png | Her logo (1 Dec, 2026-12-01-pack-logo-fertile-blessing.jpg), cut off white | Fertile Blessing Pack's logo (the cart) |
+| packs/fertile-blessing.png | Her logo (1 Dec, 2026-12-01-pack-logo-fertile-blessing.jpg), cut off white and its glow taken off (tools/images/remove-glow.py, then the spokes and the streak under the wheels by hand) | Fertile Blessing Pack's logo (the cart) |
 | packs/hopes-villa.png | Her logo (1 Dec, 2026-12-01-pack-logo-hopes-villa.jpg), cut off white | Hope's Villa Decoration Pack's logo, the pumpkin house ("The pumpkin house is the decoration, which is the Hope Villa") |
-| packs/extra-course.png | Her cloche (1 Dec, 2026-12-01-cloche-with-fork.jpg), cut off white (dish mode, glow kept) | The Extra Course Packs' logo |
+| packs/extra-course.png | Her cloche (1 Dec, 2026-12-01-cloche-with-fork.jpg), cut off white and its glow taken off (tools/images/remove-glow.py) | The Extra Course Packs' logo |
 | items/meadows-name-card.png | Her picture (1 Dec 20:04, 2026-12-01-meadows-name-card.jpg), cut off white (dish mode) | King of the Meadows' Bees VS Beavers Name Card (permanent, 7-day and 3-day) |
 | items/rally-chef.png | The cheering chef (replaces the earlier picture) | Gourmet Rally decoration |
 | items/gear-boost-custom-chest.png | Her clean picture (her-pictures/harvests-and-feasts/2026-12-01-gear-boost-custom-chest.jpg) its tiny Mithril, Essence Stone and XP component taken out and the colours filled, then the site's own three pictures placed bigger in their spots, as the game's tile has them, and cut as a sticker | Kasia's 400, 600 and 1,000 wish milestones |
