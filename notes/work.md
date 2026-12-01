@@ -14,6 +14,8 @@ banner, 40,000,000).
 Live (1 Dec 20:45, her ok): King of the Meadows as Points (leaves 1–7, centred; the targets on Kasia's line, rewards
 on tap) and Ranking (leaves 1–7 and Total; Total opens with the Name Card banner, no note).
 Accepted (1 Dec 20:50): Gourmet Rally, the club grid with levels as numbers and one note at the bottom.
+Live (1 Dec 21:19): Kasia's Wish House: the milestone line to 1,000 wishes (no title, solid bar, light dots, the voucher before
+each count; the Gear Boost Custom Chest picture), two notes instead of rules, missions each in a full-width glass card.
 
 The first special event; it "sets the tone for the rest". Facts: data/captures/harvests-and-feasts.md. Standard:
 notes/standards/event-panel.md, "One event, many tabs".
