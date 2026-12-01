@@ -13,7 +13,10 @@ idea, bug and question is a Jira ticket (project WSH). Update this file whenever
    them as a whole and only add them once in the calendar and filters" (like Frosty Fortune and TAL). Found: King of the
    Meadows and Kasia's Wish House are separate events in the catalog (the game lists them under Harvests and Feasts);
    the other eight parts are parts already, but the panel holds only Packs. Next: the whole event's panel on Frosty
-   Fortune's and TAL's model, shown before building. Armament and Officer Project become one event each with a tab per
+   Fortune's and TAL's model. Done and live 1 Dec 04:17: a whole event's tabs gather its parts' content (Harvests and
+   Feasts, Frosty Fortune, Frostdragon Tyrant); Kasia and King of the Meadows are parts. Next, per CLAUDE.md "Getting
+   everything live first": tonight's captures into the catalog (Menu rankings, feast table rewards, Fertile Symphony
+   board, Rally item names, daily rewards), then Crazy Joe, King of Icefield's points, Mercenary Prestige. Armament and Officer Project become one event each with a tab per
    version (her choice, 1 Dec; standards/event-panel.md, "One event, many tabs"). Packs that come in versions
    (Artisan's Trove; Dawn Market and Dawn of Wisdom) become one event each, every run marked with its version, the
    calendar showing that version's logo (her yes, 1 Dec). To mock up and show before building.
