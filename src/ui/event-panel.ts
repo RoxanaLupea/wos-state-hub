@@ -1615,7 +1615,9 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     const rankingDay = [...dayNumbers, 'Total'].includes(chosenDay) ? chosenDay : '1';
     // The Name Card is the total's target: the game's banner at the top, then the total ranking (capture, 143941/946).
     const rankingHtml = dayRow([...dayNumbers, 'Total'], rankingDay, false) + (rankingDay === 'Total'
-      ? targetBanner('meadows-name-card', 'Name Card', 40000000) + bandPage(partId, view, 'ranking', 'Total')
+      ? targetBanner('meadows-name-card', 'Name Card', 40000000) +
+        // No note saying what the list shows (Roxanne, 1 Dec 20:44).
+        bandPage(partId, view, 'ranking', 'Total').replace(/<p class="points-note reward-note">[^<]*<\/p>/, '')
       : bandPage(partId, view, 'ranking', rankingDay === '4' ? 'Stage IV' : 'Days 1–3, 5–7'));
     return [
       { id: 'points', label: 'Points', html: page('meadows', pointsHtml) },
