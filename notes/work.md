@@ -71,6 +71,10 @@ be mocked up for the phone before anything is built:
   purple circle; no date on the packs (Fertile Blessing's two 50,000 packs are fine "if that is how it is"); dishes 2 a
   row and bigger, ingredients as pictures (placeholders until we have them); target points drawn as "that bar that you
   made on another" (which one: asked).
+  Packs (19:16-19:17): the feast's Extra Course Packs drawn like the game's cards ("because this is a special event, try
+  to mimic the way their packs are done"; mockup 11). "there's 3 packs at 3 different times ... the packs will have a
+  timeline, and it will show when each of them is available, and then the 3 packs": Fertile Blessing, Hope's Villa,
+  Extra Course. She is finding the logos of the first two; the Extra Course one we have.
   The ranking (18:19): "2 tabs, personal and alliance, with all of them displayed, not a million tabs for each rank".
 - 05-06 Gourmet Rally: no Rules/Rewards split; all the things we can get, its 3 kinds, first; the rules at the end in
   smaller text ("this is how the event works ... the things that you get for free and buy, and the other information is
