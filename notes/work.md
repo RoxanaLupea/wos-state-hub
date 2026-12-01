@@ -40,8 +40,9 @@ Symphony, Top-up Benefits and Gourmet Quest take the festival's dates.
 "Do not ruin the UI more than it already is": no timeline change until she asks.
 Her review of the live site (1 Dec 13:13), "a very, very bad job", each to fix with her, shown in mockups (she can't
 check the site and the images at once, so every point comes with its screenshots):
-1. The timeline shows only one day: broken by Claude's 12:55 change of the festival to 8 days (the Menu and King of
-   the Meadows became side parts). Setting it back to 7 days was blocked; waiting on her.
+1. Fixed 1 Dec 13:26: the timeline showed only one day after the festival became 8 days (the Menu and King of the
+   Meadows became side parts). event-tree.ts now keeps a part that starts with the whole on its line when another part
+   (the feast) fills the rest, and puts the feast last; the other 60 panels are unchanged (panels.py, before and after).
 2. Packs: two kinds of packs in one scroll with nothing telling them apart. Hope's Villa Decoration Pack (the island
    building, as far as Claude can tell) starts later, 26 Nov (captures line 66-68), and the Fertile Blessing Pack with
    the festival: "One starts at the start of the festival, one later. We should know that."
