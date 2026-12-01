@@ -16,7 +16,9 @@ Applies to every event and page. A page or event never draws this element anothe
   them in separate tabs for fire crystal and design plans, I would prefer that."
 - Packs (the Top-up Center at the top) are packs: no ranking, no rewards, only packs to buy. A pack that comes back in
   versions (Artisan's Trove: Charms, then Chief Gear) shows the running version's logo on the calendar, "so they know
-  which one it is", and each version has its own packs.
+  which one it is", and each version has its own packs. Such a pack is one event with versions (Artisan's Trove:
+  Charms, Chief Gear; Dawn Market and Dawn of Wisdom), each run marked with its version: the calendar shows that
+  version's logo and name, the panel that version's packs (her yes, 1 Dec: "If that's the best way to handle it, yes").
 
 ## Decisions
 
