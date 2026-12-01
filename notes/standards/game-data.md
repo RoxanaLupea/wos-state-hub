@@ -73,3 +73,4 @@ Where to look for next year's dates. Each date in the database names its source 
   Frostdragon Tyrant. None has dates yet. Grow your heroes has 2 versions in the
   game data; the site has the one without the Shot Token.
 - 1458 opened on 14 Jul 2024 and is 868 days old on 30 Nov 2026 (Whiteout Stats, game_states).
+- An event always has the same phases and starts on the same day of the week, so its notes name the day of the week, never a date (Roxanne, 1 Dec: "they always have the same phases and start on the same day of the week").
