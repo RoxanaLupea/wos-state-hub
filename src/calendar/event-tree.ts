@@ -198,15 +198,27 @@ export function buildEventTree(
     .filter(member => !member.wasCancelled || member.key === occurrence.key);
 
   // A part short enough to sit inside a longer member hangs under it; a long one gets
-  // its own line beside the main one.
+  // its own line beside the main one. A part that starts with the whole event and runs until another
+  // part fills the rest stays on the event's own line (Harvests and Feasts: the Menu and King of the
+  // Meadows start with the festival, which runs one day longer for its feast; Roxanne, 1 Dec).
   const mainMembers: Occurrence[] = [];
   const sideParts: Occurrence[] = [];
   const nestedParts: { part: Occurrence; host: Occurrence }[] = [];
 
   for (const member of members) {
     const isPart = Boolean(options.partOfByEventTypeId.get(member.eventTypeId));
+    const isLong = member.endMinute - member.startMinute > MINUTES_PER_DAY;
+    // The whole runs past this part only for another part that fills the rest (the feast).
+    const restIsAPart = (whole: Occurrence) => members.some(next => next !== member && next !== whole &&
+      next.startMinute === member.endMinute && next.endMinute === whole.endMinute);
+    // And that part (the feast) is the whole's last stretch, on the main line after them.
+    const isTheRest = (whole: Occurrence) => member.endMinute === whole.endMinute && members.some(earlier =>
+      earlier !== member && earlier !== whole && earlier.startMinute === whole.startMinute &&
+      earlier.endMinute === member.startMinute);
     const host = isPart ? members.find(other =>
       other !== member && other.startMinute <= member.startMinute &&
+      !(isLong && other.startMinute === member.startMinute && restIsAPart(other)) &&
+      !isTheRest(other) &&
       other.endMinute >= member.endMinute &&
       other.endMinute - other.startMinute > member.endMinute - member.startMinute) : undefined;
     if (!host) mainMembers.push(member);
