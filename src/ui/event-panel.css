@@ -1154,3 +1154,111 @@
   color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
   transform: rotate(var(--turn)) translateY(-22.9cqw) rotate(calc(var(--text-turn) - var(--turn))); }
 .rates-intro { margin: 0 4px; font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--text); }
+
+/* Harvests and Feasts' part pages (Roxanne, 1 Dec; notes/work.md). The rules last, in smaller words. */
+.part-rules { margin-top: 18px; color: var(--text-muted); }
+.part-rules * { font-size: 12px; }
+/* Menu: the dishes two to a line, their ingredients (pictures to come) and points; the requests. */
+.dish-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 4px 0 10px; }
+.dish { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; padding: 8px 4px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); }
+.dish-picture { width: 72px; height: 72px; object-fit: contain; }
+.dish b { font-size: 13.5px; line-height: 1.15; }
+.dish small { font-size: 10.5px; line-height: 1.25; color: var(--text-muted); }
+.dish-ingredients { display: flex; gap: 6px; justify-content: center; margin: 2px 0; }
+.dish-ingredient { position: relative; width: 30px; height: 30px; border: 1.5px dashed rgba(255, 255, 255, 0.55); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: rgba(255, 255, 255, 0.7); }
+.dish-ingredient i { position: absolute; right: -4px; bottom: -6px; font-style: normal; font-size: 10.5px; color: #fff; text-shadow: 0 1px 2px #000; }
+.dish-line { display: flex; gap: 8px; justify-content: center; }
+.dish-points { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; font-weight: 800; }
+.dish-points img { width: 18px; height: 18px; object-fit: contain; }
+.dish-favored { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12.5px; font-weight: 700; margin: 0 0 14px; }
+/* King of the Meadows: the days as the game's leaves with their number. */
+.leaf-day { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 27px; }
+.info-tab:has(.leaf-day) { padding: 4px 0 !important; min-width: 0; flex: none; }
+.info-tabs:has(.leaf-day) { flex-wrap: nowrap; gap: 2px; justify-content: space-between; }
+.leaf-day img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0.55; }
+.info-tab[aria-selected="true"] .leaf-day img { opacity: 1; }
+.leaf-day b { position: relative; font-size: 13px; font-weight: 800; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
+/* Gourmet Rally: the level labels smaller, on one line. */
+.festival-rally .reward-label { font-size: 12.5px; white-space: nowrap; }
+/* Kasia's missions as small cards, two to a line. */
+.festival-missions .mission-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.festival-missions .mission-row { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 6px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); text-align: center; }
+.festival-missions .mission-row::before, .festival-missions .mission-row::after { display: none; }
+.festival-missions .mission-name { font-size: 11.5px; line-height: 1.25; font-weight: 600; }
+.festival-missions .reward-tile { width: 36px; height: 36px; }
+/* Fertile Symphony: the game's board; tapping a cell shows what it is. */
+.fs-board { display: grid; grid-template-columns: repeat(3, 1fr) 0.8fr; gap: 6px; margin: 4px 0 14px; }
+.fs-cell { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border: 0; border-radius: 8px; background: linear-gradient(#f6e3c3, #e9cc9c); box-shadow: inset 0 -3px 0 rgba(120, 70, 30, 0.25); padding: 0; cursor: pointer; }
+.fs-cell > .reward-tile { transform: scale(0.85); }
+.fs-chest { background: transparent; box-shadow: none; }
+.fs-treasure { background: linear-gradient(#f2b84b, #c97b2a); }
+.fs-pouch { width: 78%; height: 78%; object-fit: contain; }
+.fs-treasure .fs-pouch { width: 92%; height: 92%; }
+.fs-pop { display: none; position: absolute; z-index: 5; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); width: 180px; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: #1d1a26; color: #fff; font-size: 12px; text-align: left; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5); }
+.fs-cell:hover .fs-pop, .fs-cell:focus .fs-pop { display: flex; }
+.fs-pop b { font-weight: 700; flex: 1; }
+.fs-pop-tiles { display: flex; gap: 4px; flex-wrap: wrap; }
+.fs-pop .reward-tile { width: 36px; height: 36px; flex: none; }
+.fs-line { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.fs-line .reward-tile { flex: none; width: 52px; height: 52px; }
+/* Top-up Benefits: the game's track. */
+.tu-track { position: relative; display: flex; flex-direction: column; gap: 10px; margin: 4px 0 8px; }
+.tu-track::before { content: ''; position: absolute; left: 27px; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: var(--event-color); opacity: 0.6; }
+.tu-step { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 8px; align-items: center; }
+.tu-node { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 0; border-radius: 10px; background: #2b2230; }
+.tu-node b { font-size: 12px; font-weight: 800; }
+.tu-points { width: 22px; height: 22px; object-fit: contain; }
+.tu-card { border-radius: 10px; overflow: hidden; background: rgba(255, 255, 255, 0.06); }
+.tu-head { padding: 5px 10px; font-size: 12px; font-weight: 700; background: color-mix(in srgb, var(--event-color) 55%, transparent); }
+.tu-tiles { display: flex; flex-wrap: nowrap; gap: 5px; padding: 8px 10px; }
+.tu-tiles .reward-tile { flex: 0 1 46px; min-width: 0; width: auto; height: auto; aspect-ratio: 1; }
+.tu-top .tu-card { background: color-mix(in srgb, var(--event-color) 22%, transparent); outline: 2px solid var(--event-color); }
+/* Gourmet Quest: the four ways to get Gourmet Bags. */
+.gq-list { display: flex; flex-direction: column; gap: 8px; margin: 4px 0; }
+.gq-card { display: grid; grid-template-columns: 58px 1fr; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); }
+.gq-icon { width: 58px; height: 54px; object-fit: contain; }
+.gq-text { display: flex; flex-direction: column; gap: 3px; }
+.gq-text b { font-size: 14px; }
+.gq-rate { display: flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; }
+.gq-bag { width: 22px; height: 22px; object-fit: contain; }
+.gq-text small { font-size: 11.5px; color: var(--text-muted); }
+/* The feast: the venues and their tables, then what each kind of table gives. */
+.fe-venues { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.fe-venue { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: center; padding: 6px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); }
+.fe-venue > img { width: 96px; height: 72px; object-fit: cover; border-radius: 8px; }
+.fe-venue b { display: block; font-size: 14px; }
+.fe-rank { display: inline-block; padding: 1px 7px; margin-bottom: 2px; border-radius: 6px; font-size: 11px; font-weight: 800; background: color-mix(in srgb, var(--event-color) 70%, transparent); }
+.fe-tables { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 3px; font-size: 11.5px; color: var(--text-muted); }
+.fe-tables b { display: inline; font-size: 11.5px; color: var(--text); }
+.fe-table { display: grid; grid-template-columns: 58px 1fr; gap: 6px; align-items: start; margin-bottom: 10px; }
+.fe-table > b { font-size: 12.5px; padding-top: 14px; }
+.fe-rewards { display: flex; flex-wrap: nowrap; gap: 4px; }
+.fe-reward { flex: 0 1 40px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.fe-reward .reward-tile { width: 100%; height: auto; aspect-ratio: 1; }
+.fe-reward small { font-size: 10.5px; font-weight: 700; color: var(--text-muted); }
+/* Harvests and Feasts' Packs: their timeline, a line each, the logo where it starts. */
+.pk-tree { margin: 2px 0 10px; }
+.pk-row { display: grid; grid-template-columns: 78px 20px 20px 20px 8px minmax(0, 1fr); align-items: center; min-height: 46px; }
+.pk-label { font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+.pk-line { position: relative; align-self: stretch; }
+.pk-line::before, .pk-line::after { content: ''; position: absolute; left: 9px; width: 3px; background: var(--c); display: none; }
+.pk-line::before { top: 0; bottom: 50%; }
+.pk-line::after { top: 50%; bottom: 0; }
+.pk-line.middle::before, .pk-line.middle::after, .pk-line.start::after, .pk-line.end::before { display: block; }
+.pk-dot { position: absolute; left: 10.5px; top: 50%; width: 8px; height: 8px; border-radius: 50%; background: var(--c); transform: translate(-50%, -50%); z-index: 1; }
+.pk-cap { position: absolute; left: 10.5px; top: 50%; width: 13px; height: 3px; background: var(--c); transform: translate(-50%, -50%); }
+.pk-logo { position: absolute; left: 10.5px; bottom: calc(50% + 4px); transform: translateX(-50%); width: 22px; height: 22px; z-index: 2; }
+.pk-logo img { width: 22px; height: 22px; object-fit: contain; }
+/* The picker's logos at the top row's logo size, all fully shown. */
+.pk-picker .pack-grade, .pk-picker .pack-grade img { opacity: 1; filter: none; }
+.pk-picker .pack-grade img { width: 28px; height: 28px; }
+.pk-picker .pack-grade:has(input:checked)::before { top: 12px; height: 26px; }
+/* The one new thing on a pack card: the Extra Course table and "+" before the rewards. */
+.pack-with-table .pack-items { display: flex; flex-direction: row; align-items: center; gap: 4px; }
+.pack-table { position: relative; flex: none; }
+.pack-table img { width: 56px; height: 50px; object-fit: contain; }
+.pack-table b { position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%); padding: 0 6px; border-radius: 7px; background: rgba(0, 0, 0, 0.45); font-size: 11.5px; font-weight: 900; color: #fff; }
+.pack-plus { flex: none; font-size: 15px; font-weight: 900; color: #fff; }
+.pack-table-items { display: flex; flex-direction: column; gap: 4px; }
+.pack-with-table .pack-items .reward-tile { width: 40px; height: 40px; }
+.pack-with-table .pack-line { gap: 4px; }

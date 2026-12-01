@@ -5,6 +5,7 @@
 // The button in the head swaps between the two.
 
 import './event-panel.css';
+import festivalData from '../../data/catalog/festival.json';
 import {
   allianceRequirement, eventNotes, eventOtherName, eventTypeById, partsOf, eventTypeColor, eventTypeColorEnd, eventTypeName, hasLogoColors, logoColors,
   eventTypeLabel, itemImageFile, itemLabel, itemName, phaseName, playerRequirement,
@@ -678,8 +679,12 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
 const PACK_RARITY_COLORS: [string, string][] = [['Common', 'green'], ['Classic', 'green'], ['Uncommon', 'blue'],
   ['Exquisite', 'blue'], ['Rare', 'purple'], ['Sublime', 'purple'], ['Epic', 'orange'], ['Mythic', 'orange']];
 
-function packsFold(eventTypeId: string): string {
-  const rows = rewardsOf(eventTypeId, 'pack');
+// Only some of an event's packs, as one kind among others (Harvests and Feasts' Packs): their bands, the kind's place in
+// the picker, a colour per grade word, the Extra Course table before the rewards, and the cards alone.
+interface PackChoice { bands?: (band: string) => boolean; grade?: number; colours?: Record<string, string>; table?: boolean; cardsOnly?: boolean }
+
+function packsFold(eventTypeId: string, only: PackChoice = {}): string {
+  const rows = rewardsOf(eventTypeId, 'pack').filter(row => !only.bands || only.bands(row.band));
   if (!rows.length) return '';
   const style = `--shop-a:${eventTypeColor(eventTypeId)};--shop-b:${eventTypeColorEnd(eventTypeId)}`;
   const bands: string[] = [];
@@ -716,7 +721,10 @@ function packsFold(eventTypeId: string): string {
     // The rewards the player picks in a custom chest (section 'choice'), as the game's "+" slots: a "+" tile with how
     // many picks, then the options, on a line of their own above the fixed rewards.
     const choices = inPack.filter(row => row.section === 'choice');
-    const items = inPack.filter(row => row !== price && row !== gems && row.section !== 'choice');
+    // The Extra Course table goes before the rewards, with its count, then "+" (Roxanne, 1 Dec 19:16-19:33: the game's
+    // layout on the pack card we have, "we're adding a new type on the last one").
+    const table = only.table ? inPack.find(row => row.itemId.startsWith('extra-course')) : undefined;
+    const items = inPack.filter(row => row !== price && row !== gems && row !== table && row.section !== 'choice');
     const ordered = items.filter(row => !isResource(row.itemId)).concat(items.filter(row => isResource(row.itemId)));
     // The rewards laid out by how many the pack has, gems included (Roxanne, 30 Nov: "can we have 6 items use the 3 and
     // 3, then the 7&8 do 4 and 4, then 9-10 use 5&5"), with the limit and the price on the right ("I think all of them
@@ -746,16 +754,22 @@ function packsFold(eventTypeId: string): string {
         (pointsUrl ? `<img src="${escapeForPage(pointsUrl)}" alt="${escapeForPage(itemName('top-up-points'))}">` : '') +
         `${escapeForPage(price.quantity.toLocaleString('en-US'))}</span>` : '');
     const itemLines = lines.map(line => `<span class="pack-line">${line.map(rewardTile).join('')}</span>`).join('');
-    const gradeClass = grades.length ? ` grade-${grades.indexOf(gradeOf(band))}` : '';
+    const gradeClass = only.grade !== undefined ? ` grade-${only.grade}` : grades.length ? ` grade-${grades.indexOf(gradeOf(band))}` : '';
     // No title on the cards; a pack's grade shows in its colour, green, blue, purple, then orange, as the game colours
     // its Common to Mythic packs (Roxanne, 30 Nov: "no titles for the cards, but also they will follow the colours,
     // green, blue, and so on").
     // Only when every pack of the event has a grade word, so one stray word (a custom chest's "Exquisite") colours nothing.
     const rarity = allRated ? PACK_RARITY_COLORS.find(([word]) => new RegExp(`\\b${word}\\b`).test(band)) : undefined;
-    const colorClass = rarity ? ` pack-colored tile-${rarity[1]}` : '';
-    return `<div class="pack-card pack-${layout} pack-per-${perLine}${gradeClass}${colorClass}">` + SHOP_CAP +
-      `<span class="pack-body"><span class="pack-items">${itemLines}</span><span class="pack-buy">${buy}</span></span></div>`;
+    const ownColour = only.colours ? Object.keys(only.colours).find(word => new RegExp(`\\b${word}\\b`).test(band)) : undefined;
+    const colorClass = ownColour && only.colours ? ` pack-colored tile-${only.colours[ownColour]}` : rarity ? ` pack-colored tile-${rarity[1]}` : '';
+    const tableFile = table ? itemImageFile(table.itemId) : '';
+    const tableHtml = table ? `<span class="pack-table">${tableFile ? `<img src="${escapeForPage(imageUrl(tableFile.replace(/\.png$/, '')))}" alt="">` : ''}` +
+      `<b>×${table.quantity}</b></span><span class="pack-plus">+</span>` : '';
+    return `<div class="pack-card pack-${layout} pack-per-${perLine}${gradeClass}${colorClass}${table ? ' pack-with-table' : ''}">` + SHOP_CAP +
+      `<span class="pack-body"><span class="pack-items">${table ? tableHtml + `<span class="pack-table-items">${itemLines}</span>` : itemLines}</span>` +
+      `<span class="pack-buy">${buy}</span></span></div>`;
   });
+  if (only.cardsOnly) return cards.join('');
   return `<details open><summary>${bands.length > 1 ? 'Packs' : 'Pack'}</summary>` +
     `<div class="pack-graded">${gradePicker}<div class="pack-grid" style="${escapeForPage(style)}">${cards.join('')}</div></div></details>`;
 }
@@ -1371,6 +1385,8 @@ interface InfoTab {
   id: string;
   label: string;
   html: string;
+  // Drawn in the tab instead of the label's words (King of the Meadows' days: the game's leaf with the day's number).
+  labelHtml?: string;
 }
 
 // A piece written as an open fold ("<details ...><summary>Rules</summary>...</details>")
@@ -1413,6 +1429,221 @@ function partTabs(partId: string, options: { dayOfEvent: number; rewardView: Rew
     tabFromFold('missions', missionsFold(partId, options.rewardView)),
     tabFromFold('merchant', rewardsFold(partId, options.rewardView, true))
   ].filter(tab => tab.html);
+}
+
+// Harvests and Feasts' parts, as Roxanne decided them (1 Dec; notes/work.md, the mockups on the branch harvest-design):
+// one page each where she said so ("None of these have to be rules, rewards, missions ... Everything should be in one
+// screen"), drawn like the game, the rules last in smaller words ("this is how the event works"). The facts are in
+// data/catalog/festival.json.
+interface FestivalData {
+  dishes: { item: string; name: string; ingredients: [string, number][] }[];
+  dishPoints: number;
+  favoredPoints: number;
+  requests: { perDay: number; atATime: number; sendPoints: number };
+  questSources: { picture: string; title: string; rate: string; limit: string }[];
+  venues: { picture: string; rank: string; name: string; tables: number[] }[];
+  tableKinds: string[];
+  tableRewards: [string, number, number, string][][];
+  packs: { name: string; logo: string; colour: string; eventTypeId: string; bandStarts: string; start: string; end: string; table?: boolean }[];
+  packGradeColours: Record<string, string>;
+}
+const FESTIVAL = festivalData as unknown as FestivalData;
+
+function itemPicture(itemId: string, className = ''): string {
+  const file = itemImageFile(itemId);
+  return file ? `<img${className ? ` class="${className}"` : ''} src="${escapeForPage(imageUrl(file.replace(/\.png$/, '')))}" alt="">` : '';
+}
+
+function tileFor(itemId: string, quantity: number, tile: string): string {
+  return rewardTile({ id: 'festival-' + itemId, eventTypeId: '', list: '', band: '', section: '', itemId, tile, quantity,
+    source: '', sortOrder: 0, rowLabel: '', note: '' });
+}
+
+// What one reward list holds, without its fold; a band picked when asked.
+function listPage(partId: string, view: RewardViewState, list: string, band = ''): string {
+  const state: RewardViewState = { ...view, openBand: new Map(view.openBand) };
+  if (band) state.openBand.set(partId + '|' + list, band);
+  const fold = rewardsFold(partId, state, false, list);
+  return fold ? tabFromFold(list, fold).html : '';
+}
+
+// The same, without the band tabs (one band shown on its own).
+function bandPage(partId: string, view: RewardViewState, list: string, band: string): string {
+  return listPage(partId, view, list, band).replace(/<div class="info-tabs[^"]*"[^>]*>(?:(?!<\/div>)[\s\S])*<\/div>/g, '');
+}
+
+function partRules(partId: string): string {
+  const rules = rulesPage(partId, '');
+  return rules ? `<div class="part-rules">${rules}</div>` : '';
+}
+
+function chefHats(points: number): string {
+  return ['personal-dining-points', 'alliance-dining-points'].map(item =>
+    `<span class="dish-points">${itemPicture(item)}${points}</span>`).join('');
+}
+
+// A reward list's rows grouped by their words on the left, in order.
+function rowsByLabel(rows: RewardRow[]): [string, RewardRow[]][] {
+  const groups: [string, RewardRow[]][] = [];
+  for (const row of rows) {
+    const group = groups.find(([label]) => label === row.rowLabel);
+    if (group) group[1].push(row); else groups.push([row.rowLabel, [row]]);
+  }
+  return groups;
+}
+
+function totalTiles(parts: [RewardRow[], number][]): string {
+  const totals: { row: RewardRow; quantity: number }[] = [];
+  for (const [rows, times] of parts) for (const row of rows) {
+    const known = totals.find(one => one.row.itemId === row.itemId);
+    if (known) known.quantity += row.quantity * times; else totals.push({ row, quantity: row.quantity * times });
+  }
+  return totals.map(one => rewardTile({ ...one.row, quantity: one.quantity })).join('');
+}
+
+// Harvests and Feasts' Packs (Roxanne, 1 Dec 19:17-19:39): a timeline of when each pack is on (a line each, its logo where
+// it starts), then the pack picker packs with types use, its logos on top, and the pack cards we have.
+function festivalPacksPage(): string {
+  const packs = FESTIVAL.packs;
+  const dates = Array.from(new Set(packs.flatMap(pack => [pack.start, pack.end]))).sort();
+  const dayWords = (date: string) => {
+    const day = new Date(date + 'T00:00:00Z');
+    return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][day.getUTCDay()] + ' ' + day.getUTCDate() + ' ' +
+      ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][day.getUTCMonth()];
+  };
+  const logo = (path: string) => `<img src="${escapeForPage(imageUrl(path))}" alt="">`;
+  const timeline = '<div class="pk-tree">' + dates.map(date => {
+    const cells = packs.map(pack => {
+      const state = pack.start === date ? 'start' : pack.end === date ? 'end' : pack.start < date && date < pack.end ? 'middle' : '';
+      return `<span class="pk-line${state ? ' ' + state : ''}" style="--c:${escapeForPage(pack.colour)}">` +
+        (state === 'start' ? `<span class="pk-logo">${logo(pack.logo)}</span><span class="pk-dot"></span>` : '') +
+        (state === 'end' ? '<span class="pk-cap"></span>' : '') + '</span>';
+    }).join('');
+    const label = packs.filter(pack => pack.start === date).map(pack => pack.name).join(', ');
+    return `<div class="pk-row"><span class="tree-when"><b>${escapeForPage(dayWords(date))}</b><span>00:00</span></span>${cells}` +
+      `<span class="pk-label">${escapeForPage(label)}</span></div>`;
+  }).join('') + '</div>';
+  const picker = '<div class="pack-grades pk-picker">' + packs.map((pack, index) =>
+    `<label class="pack-grade"><input type="radio" name="pack-grade-harvest-festival" class="grade-${index}"${index === 0 ? ' checked' : ''}>` +
+    `${logo(pack.logo)}<span>${escapeForPage(pack.name)}</span></label>`).join('') + '</div>';
+  const cards = packs.map((pack, index) => packsFold(pack.eventTypeId, { bands: band => !pack.bandStarts || band.startsWith(pack.bandStarts),
+    grade: index, colours: pack.table ? FESTIVAL.packGradeColours : undefined, table: Boolean(pack.table), cardsOnly: true })).join('');
+  const style = `--shop-a:${eventTypeColor('harvest-festival')};--shop-b:${eventTypeColorEnd('harvest-festival')}`;
+  return timeline + `<div class="pack-graded">${picker}<div class="pack-grid" style="${escapeForPage(style)}">${cards}</div></div>`;
+}
+
+function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardView: RewardViewState }): InfoTab[] | null {
+  const view = options.rewardView;
+  const page = (kind: string, html: string) => `<div class="festival-page festival-${kind}">${html}</div>`;
+  if (partId === 'harvest-menu') {
+    // Two tabs (Roxanne, 1 Dec 18:13): Dishes, with the rules in it, and Rankings.
+    const dishes = '<div class="reward-sub">Dishes</div><div class="dish-grid">' + FESTIVAL.dishes.map(dish =>
+      `<div class="dish">${itemPicture(dish.item, 'dish-picture')}<b>${escapeForPage(dish.name)}</b>` +
+      '<span class="dish-ingredients">' + dish.ingredients.map(([name, count]) =>
+        `<span class="dish-ingredient" title="${escapeForPage(name)}">?${count > 1 ? `<i>×${count}</i>` : ''}</span>`).join('') +
+      `</span><span class="dish-line">${chefHats(FESTIVAL.dishPoints)}</span></div>`).join('') + '</div>' +
+      `<div class="dish-favored">Favored dish of the day ${chefHats(FESTIVAL.favoredPoints)}</div>`;
+    const requests = '<div class="reward-sub">Ingredient Requests</div><div class="dish-grid">' +
+      `<div class="dish"><b>Ask your alliance</b><small>Up to ${FESTIVAL.requests.perDay} ingredients a day, ` +
+      `${FESTIVAL.requests.atATime} at a time</small></div>` +
+      `<div class="dish"><b>Send to an ally</b><small>Each ingredient you send</small><span class="dish-line">` +
+      `${chefHats(FESTIVAL.requests.sendPoints)}</span></div></div>`;
+    const targets = listPage(partId, view, 'targets');
+    return [
+      { id: 'dishes', label: 'Dishes', html: page('menu', dishes + requests +
+        (targets ? `<div class="reward-sub">Target Points</div>${targets}` : '') + partRules(partId)) },
+      { id: 'rankings', label: 'Rankings', html: listPage(partId, view, 'ranking') }
+    ].filter(tab => tab.html);
+  }
+  if (partId === 'king-of-the-meadows') {
+    // Day 1 to 7, each its points, the day's target points with them and the day's ranking, then the total, which
+    // gives the event's Name Card (Roxanne, 1 Dec 17:53). The days are drawn as the game's leaves.
+    const leaf = `<img src="${escapeForPage(imageUrl('items/harvest-day-leaf'))}" alt="">`;
+    const days: InfoTab[] = [1, 2, 3, 4, 5, 6, 7].map(day => {
+      const sources = pointSourcesForDay(partId, day);
+      const name = dayNameOf(partId, day);
+      const points = sources.length ? tabFromFold('points', pointsList(partId, sources, true)).html : '';
+      const targets = bandPage(partId, view, 'targets', 'Stage ' + day);
+      const ranking = bandPage(partId, view, 'ranking', day === 4 ? 'Stage IV' : 'Days 1–3, 5–7');
+      return { id: 'day-' + day, label: 'Day ' + day, labelHtml: `<span class="leaf-day">${leaf}<b>${day}</b></span>`,
+        html: page('meadows', (name ? `<div class="reward-sub">${escapeForPage(name)}</div>` : '') + points +
+          (targets ? `<div class="reward-sub">Target Points</div>${targets}` : '') +
+          (ranking ? `<div class="reward-sub">Ranking</div>${ranking}` : '')) };
+    });
+    const total = bandPage(partId, view, 'ranking', 'Total');
+    return days.concat(total ? [{ id: 'total', label: 'Total', html: page('meadows', `<div class="reward-sub">Total Ranking</div>${total}`) }] : []);
+  }
+  const defaults = partTabs(partId, options);
+  const tab = (id: string) => defaults.find(one => one.id === id);
+  if (partId === 'harvest-gourmet-rally') {
+    // One page: everything the Rally gives, its three tracks, then the rules.
+    const rewards = tab('rewards');
+    return rewards ? [{ id: 'rally', label: 'Gourmet Rally', html: page('rally', rewards.html + partRules(partId)) }] : null;
+  }
+  if (partId === 'kasias-wish-house') {
+    // Wish House first: the milestones, the Make a Wish board, then the rules (no Rules tab); missions as small cards.
+    return defaults.filter(one => one.id !== 'rules').map(one =>
+      one.id === 'wish' ? { ...one, html: page('kasia', one.html + partRules(partId)) }
+        : one.id === 'missions' ? { ...one, html: page('missions', one.html) } : one);
+  }
+  if (partId === 'harvest-fertile-symphony') {
+    // The game's board: 5 rows of 3 missions (in the order of her recording; which cell holds which is not recorded),
+    // a chest at each row's end and under each column, the Fertile Treasure in the corner. Tapping a cell shows its
+    // mission; under the board, the Treasure and everything the board gives.
+    const missions = rowsByLabel(rewardsOf(partId, 'missions'));
+    const chests = new Map(rowsByLabel(rewardsOf(partId, 'targets')));
+    const treasure = chests.get('Fertile Treasure') ?? [];
+    const rowChest = chests.get("Each row's chest (5 rows)") ?? [];
+    const leftChest = chests.get('Left and middle column chests') ?? [];
+    const rightChest = chests.get('Right column chest') ?? [];
+    if (missions.length !== 15) return null;
+    const pouch = `<img class="fs-pouch" src="${escapeForPage(imageUrl('items/fertile-symphony-chest'))}" alt="">`;
+    const pop = (words: string, rows: RewardRow[]) =>
+      `<span class="fs-pop">${words ? `<b>${escapeForPage(words)}</b>` : ''}<span class="fs-pop-tiles">${rows.map(rewardTile).join('')}</span></span>`;
+    const cell = ([words, rows]: [string, RewardRow[]]) =>
+      `<button type="button" class="fs-cell">${rows.map(rewardTile).join('')}${pop(words, rows)}</button>`;
+    const chest = (rows: RewardRow[], kind: string) => `<button type="button" class="fs-cell fs-chest ${kind}">${pouch}${pop('', rows)}</button>`;
+    let board = '';
+    for (let row = 0; row < 5; row++) board += missions.slice(row * 3, row * 3 + 3).map(cell).join('') + chest(rowChest, 'fs-row-chest');
+    board += chest(leftChest, '') + chest(leftChest, '') + chest(rightChest, '') + chest(treasure, 'fs-treasure');
+    const all = totalTiles([...missions.map(([, rows]) => [rows, 1] as [RewardRow[], number]), [rowChest, 5], [leftChest, 2], [rightChest, 1], [treasure, 1]]);
+    return [{ id: 'board', label: 'Fertile Symphony', html: page('symphony', `<div class="fs-board">${board}</div>` +
+      `<div class="reward-sub">Complete all missions: Fertile Treasure</div><div class="fs-line">${treasure.map(rewardTile).join('')}</div>` +
+      `<div class="reward-sub">The whole board gives</div><div class="fs-line">${all}</div>` + partRules(partId)) }];
+  }
+  if (partId === 'harvest-top-up') {
+    // The game's track: each step says how much to top up in all and what it gives; the last one stands out.
+    const steps = rowsByLabel(rewardsOf(partId, 'targets'));
+    const pointsPicture = itemPicture('top-up-points', 'tu-points');
+    const track = steps.map(([words, rows], index) =>
+      `<div class="tu-step${index === steps.length - 1 ? ' tu-top' : ''}"><div class="tu-node">${pointsPicture}<b>${escapeForPage(words)}</b></div>` +
+      `<div class="tu-card"><div class="tu-head">Top up ${escapeForPage(words)} points in total to get</div>` +
+      `<div class="tu-tiles">${rows.map(rewardTile).join('')}</div></div></div>`).join('');
+    return steps.length ? [{ id: 'track', label: 'Top-up Benefits', html: page('top-up', `<div class="tu-track">${track}</div>` + partRules(partId)) }] : null;
+  }
+  if (partId === 'harvest-gourmet-quest') {
+    // The four ways to get Gourmet Bags, drawn like the game, each with how many bags it gives.
+    const bag = itemPicture('gourmet-bag', 'gq-bag');
+    const cards = FESTIVAL.questSources.map(source =>
+      `<div class="gq-card"><img class="gq-icon" src="${escapeForPage(imageUrl(source.picture))}" alt=""><div class="gq-text">` +
+      `<b>${escapeForPage(source.title)}</b><span class="gq-rate">${bag}${escapeForPage(source.rate)}</span>` +
+      (source.limit ? `<small>${escapeForPage(source.limit)}</small>` : '') + '</div></div>').join('');
+    return [{ id: 'quest', label: 'Gourmet Quest', html: page('quest', `<div class="gq-list">${cards}</div>` + partRules(partId)) }];
+  }
+  if (partId === 'harvest-feast') {
+    // The feast drawn from the game: the venues by the Menu's alliance rank and the tables each sets, then what each
+    // kind of table can give. Its packs are in the festival's Packs.
+    const venues = FESTIVAL.venues.map(venue =>
+      `<div class="fe-venue"><img src="${escapeForPage(imageUrl(venue.picture))}" alt=""><div><span class="fe-rank">${escapeForPage(venue.rank)}</span>` +
+      `<b>${escapeForPage(venue.name)}</b><span class="fe-tables">` + venue.tables.map((count, index) =>
+        `<span>${escapeForPage(FESTIVAL.tableKinds[index])} <b>${count}</b></span>`).join('') + '</span></div></div>').join('');
+    const tables = FESTIVAL.tableKinds.map((kind, index) =>
+      `<div class="fe-table"><b>${escapeForPage(kind)}</b><div class="fe-rewards">` + FESTIVAL.tableRewards[index].map(([item, count, rate, tile]) =>
+        `<span class="fe-reward">${tileFor(item, count, tile)}<small>${rate}%</small></span>`).join('') + '</div></div>').join('');
+    return [{ id: 'feast', label: 'Harvest Festival', html: page('feast', `<div class="reward-sub">Feasts, by the Menu's alliance rank</div>` +
+      `<div class="fe-venues">${venues}</div><div class="reward-sub">What a table gives</div>${tables}` + partRules(partId)) }];
+  }
+  return null;
 }
 
 // A part's fold, titled with the part's name, for the whole event's tab.
@@ -1606,7 +1837,8 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
   // its logo and name ("logo without the text at the top, and only the selected one has the text"). Under the open
   // part, only what we hold for it. The open tab is kept as "part:<part>|<tab>".
   const parts = isSpecialWhole
-    ? partsOf(eventTypeId).map(partId => ({ id: partId, tabs: partTabs(partId, options) })).filter(part => part.tabs.length)
+    ? partsOf(eventTypeId).map(partId => ({ id: partId, tabs: festivalPartTabs(partId, options) ?? partTabs(partId, options) }))
+      .filter(part => part.tabs.length)
     : [];
   // The festival's own Timeline and Packs come first in the parts' row, as icons, the open one with its name
   // (Roxanne, 1 Dec: "The panel's top row is all icons: Timeline, Packs ..., then the parts' logos, with the open one
@@ -1614,7 +1846,7 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
   const festivalTabs = isSpecialWhole ? [
     { id: 'timeline', label: 'Timeline', icon: TIMELINE_ICON, html: timelineHtml },
     { id: 'pack', label: 'Packs', icon: `<img class="event-icon" src="${escapeForPage(imageUrl('packs/gift'))}" alt="">`,
-      html: tabFromFold('pack', packsFold(eventTypeId)).html }
+      html: eventTypeId === 'harvest-festival' ? festivalPacksPage() : tabFromFold('pack', packsFold(eventTypeId)).html }
   ].filter(tab => tab.html) : [];
   const pickedMatch = /^part:([^|]+)(?:\|(.*))?$/.exec(options.openTab);
   const pickedFestivalTab = pickedMatch ? undefined
@@ -1630,8 +1862,9 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
     (picked ? `<span>${escapeForPage(label)}</span>` : '') + '</button>';
   const partTabsHtml = parts.length || festivalTabs.length
     ? `<div class="info-tabs part-tabs" role="tablist" style="--tab-color:${escapeForPage(color)}">` +
-      festivalTabs.map(tab => iconTab(tab.id, tab.label, tab.icon, tab === pickedFestivalTab)).join('') +
+      festivalTabs.filter(tab => tab.id !== 'pack').map(tab => iconTab(tab.id, tab.label, tab.icon, tab === pickedFestivalTab)).join('') +
       parts.map(part => iconTab(`part:${part.id}`, eventTypeName(part.id), eventIcon(part.id), part === pickedPart)).join('') +
+      festivalTabs.filter(tab => tab.id === 'pack').map(tab => iconTab(tab.id, tab.label, tab.icon, tab === pickedFestivalTab)).join('') +
       '</div>'
     : '';
 
@@ -1639,12 +1872,12 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
   const tabActions = openTab ? options.tabActions?.[openTab.id] ?? '' : '';
   // A timeline alone draws no tab line; any other tab names itself on the tab line, as
   // it does beside other tabs (and its edit button sits there).
-  const showsTabLine = shownTabs.length > 1 || Boolean(tabActions) ||
+  const showsTabLine = pickedPart ? shownTabs.length > 1 : shownTabs.length > 1 || Boolean(tabActions) ||
     (shownTabs.length === 1 && shownTabs[0].id !== 'timeline');
   const tabRow = showsTabLine
     ? `<div class="info-tabs${pickedPart ? ' part-sections' : ''}" role="tablist" style="--tab-color:${escapeForPage(color)}">` + shownTabs.map(tab =>
         `<button type="button" class="info-tab" role="tab" data-info-tab="${escapeForPage(tabKey(tab.id))}"` +
-        ` aria-selected="${tab === openTab}">${escapeForPage(tab.label)}</button>`).join('') + '</div>'
+        ` aria-selected="${tab === openTab}"${tab.labelHtml ? ` aria-label="${escapeForPage(tab.label)}"` : ''}>${tab.labelHtml ?? escapeForPage(tab.label)}</button>`).join('') + '</div>'
     : '';
   const tabsHtml = tabActions
     ? `<div class="info-tab-line">${tabRow}<span class="tab-actions">${tabActions}</span></div>`
@@ -1653,7 +1886,7 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
     : openTab.id === 'timeline' ? timelineHtml
       : `<div class="event-folds" style="--fold-color:${escapeForPage(color)}">` +
         `<div class="points-list tab-page ${openTab.id}-tab">` +
-        (showsTabLine || pickedFestivalTab ? '' : `<h3 class="tab-page-title">${escapeForPage(openTab.label)}</h3>`) +
+        (showsTabLine || pickedFestivalTab || pickedPart ? '' : `<h3 class="tab-page-title">${escapeForPage(openTab.label)}</h3>`) +
         `${openTab.html}</div></div>`;
 
   const factsHtml = facts.length

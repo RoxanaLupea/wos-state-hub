@@ -1,0 +1,38 @@
+{
+  "_source": "Harvests and Feasts, from her screenshots (data/captures/harvests-and-feasts.md) and her words, 1 Dec 2026",
+  "dishes": [
+    { "item": "roast-turkey", "name": "Roast Turkey", "ingredients": [["Turkey", 2], ["Butter", 1], ["Seasonings", 1]] },
+    { "item": "cornbread", "name": "Cornbread", "ingredients": [["Corn", 2], ["Egg", 1], ["Flour", 1]] },
+    { "item": "pumpkin-pie", "name": "Pumpkin Pie", "ingredients": [["Pumpkin", 2], ["Flour", 1], ["Milk", 1]] },
+    { "item": "green-bean-casserole", "name": "Green Bean Casserole", "ingredients": [["Green Beans", 2], ["Water", 1], ["Butter", 1]] },
+    { "item": "mashed-potato", "name": "Mashed Potato", "ingredients": [["Potato", 2], ["Milk", 1], ["Egg", 1]] },
+    { "item": "cranberry-sauce", "name": "Cranberry Sauce", "ingredients": [["Cranberries", 2], ["Water", 1], ["Seasonings", 1]] }
+  ],
+  "dishPoints": 40,
+  "favoredPoints": 50,
+  "requests": { "perDay": 50, "atATime": 20, "sendPoints": 10 },
+  "questSources": [
+    { "picture": "festival/quest-gems", "title": "Spend Gems", "rate": "1 per 1,000 Gems spent", "limit": "" },
+    { "picture": "festival/quest-speedups", "title": "Use Speedups", "rate": "1 per 2 hours of speedup items used", "limit": "Gems to finish at once do not count" },
+    { "picture": "festival/quest-gather", "title": "Gather Resources", "rate": "1 or 2 per hour of gathering", "limit": "Up to 300" },
+    { "picture": "festival/quest-beasts", "title": "Defeat Beasts", "rate": "1, 2 or 3 per beast in Beast Slay", "limit": "Up to 700" }
+  ],
+  "venues": [
+    { "picture": "festival/venue-feastmasters-hall", "rank": "No. 1", "name": "Feastmaster's Hall", "tables": [6, 10, 24, 30] },
+    { "picture": "festival/venue-celebration-square", "rank": "No. 2–3", "name": "Celebration Square", "tables": [3, 5, 12, 30] },
+    { "picture": "festival/venue-banquet-pavilion", "rank": "No. 4–10", "name": "Banquet Pavilion", "tables": [1, 2, 12, 30] }
+  ],
+  "tableKinds": ["Lavish", "Elegant", "Classic", "Rustic"],
+  "tableRewards": [
+    [["charm-design", 20, 2, "orange"], ["chief-gear-material-chest", 5, 2, "orange"], ["mythic-general-hero-shard", 2, 10, "orange"], ["essence-stones", 2, 26, "orange"], ["design-plans", 3, 30, "purple"], ["gems-1000", 2, 30, "orange"]],
+    [["chief-charm-material-chest", 2, 2, "orange"], ["mythic-general-hero-shard", 1, 5, "orange"], ["essence-stones", 1, 12, "orange"], ["chief-gear-material-chest", 1, 25, "purple"], ["speedup-general-1h", 1, 31, "blue"], ["gems-1000", 1, 25, "orange"]],
+    [["mythic-general-hero-shard", 1, 2, "orange"], ["essence-stones", 1, 5, "orange"], ["enhancement-xp-component", 3, 18, "purple"], ["speedup-general-1h", 1, 35, "blue"], ["gems-100", 5, 40, "purple"]],
+    [["essence-stones", 1, 2, "orange"], ["enhancement-xp-component", 2, 5, "purple"], ["speedup-general-1h", 2, 18, "blue"], ["speedup-general-1h", 1, 35, "blue"], ["gems-100", 2, 40, "purple"]]
+  ],
+  "packs": [
+    { "name": "Fertile Blessing", "logo": "packs/fertile-blessing", "colour": "#e0703e", "eventTypeId": "harvest-festival", "bandStarts": "Fertile Blessing", "start": "2026-11-24", "end": "2026-12-01" },
+    { "name": "Hope's Villa", "logo": "packs/hopes-villa", "colour": "#d9a04a", "eventTypeId": "harvest-festival", "bandStarts": "Hope's Villa", "start": "2026-11-26", "end": "2026-12-01" },
+    { "name": "Extra Course", "logo": "packs/extra-course", "colour": "#c9cfd8", "eventTypeId": "harvest-feast", "bandStarts": "", "start": "2026-12-01", "end": "2026-12-03", "table": true }
+  ],
+  "packGradeColours": { "Deluxe": "green", "Gourmet": "blue", "Exquisite": "purple", "Lavish": "orange" }
+}
