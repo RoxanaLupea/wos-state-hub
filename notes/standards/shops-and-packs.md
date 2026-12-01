@@ -73,6 +73,8 @@ Applies to every event and page. A page or event never draws this element anothe
   - more than 10: 4 to a line with the gems on the right ("for the one with 13 will be 4x3 and the gems will be on the
     right"), the limit and the price a little lower and the gems centred in the space above them ("move events remaining
     and the price lower and then center the gems in the space above"). No scrolling line.
+- The limit always sits on top of the price button (Roxanne, 1 Dec: "we never agreed to put event remaining like that.
+  Ever, never. It always sits on top of the button").
 - On the computer the right side stays narrow ("stop making that so wide"; "4x2 on the wide screen is bad, the right side
   is too wide once again"), with a little more space before it ("add a little more space between the items and right side
   on the pc"); the card is as wide on the monitor as on the laptop (the laptop renders "This is perfect").
