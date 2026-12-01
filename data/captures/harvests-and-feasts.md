@@ -335,3 +335,16 @@ Each table's rates add up to 100%.
   Menu's alliance ranking already captured above; nothing new in it.
 - The feast is complete as captured: she confirmed (1 Dec 01:57 local) there is nothing more than the Feast Overview
   screenshots she sent (the "!" and the rest of the Harvest Festival page add nothing).
+
+## After the reset, 1 Dec 00:00 UTC (her screenshots 1 Dec 02:00 local; screenshots branch harvests-and-feasts/2026-12-01-0200-after-reset-*)
+Only three tabs are left: Harvest Festival Menu, King of the Meadows, Harvest Festival. Fertile Symphony, Top-up
+Benefits, Gourmet Quest and the rest are gone.
+- Harvest Festival Menu: "The event has ended! View in: 1d 23:59:41", so its results stay viewable until 3 Dec 00:00
+  UTC. Final: personal 37,730 points, rank 27; alliance 2,420,490 points, rank 1; "Well done! Your Alliance is one of
+  the few eligible to host a feast. Enjoy!"; button Attend.
+- King of the Meadows: 2026/11/24-2026/11/30, "Event ended", viewable for 11:59:54 more (until 1 Dec 12:00 UTC).
+  My Total Ranking 21, Points 32,558,670. By stage (ranking, points): I 29, 3,397,354; II 104, 619,200; III 221,
+  181,640; IV 138, 609,790; V 3, 24,749,050; VI 87, 1,793,396; VII 64, 1,208,240.
+- Harvest Festival: unchanged (12/01 00:01 - 12/02 00:01 UTC, Your Alliance's Rank: 1).
+- Which account and state these are from is not shown (the 1 Dec 01:25 Menu screenshots showed ranks 435 and 7, so
+  not the same account as these).
