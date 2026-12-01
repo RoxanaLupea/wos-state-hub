@@ -1192,18 +1192,31 @@
 /* Fertile Symphony, as the game draws it (Roxanne, 1 Dec 21:23): beige mission cells a little wider than tall, each the
    game's icon and the mission's words; small pouches at the ends; the turkey in the hat in the corner. What each gives
    opens in the site's glass, as the game's list. */
-.fs-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 13%; gap: 4px; margin: 0; }
+.event-folds .points-list > .festival-symphony { margin-left: 0; margin-right: 0; }
+/* As the game: the 15 missions in one wooden frame, the cells touching with a fine line between them; a pouch of the
+   same size at the end of each row and under each column, each with the frame's notch pointing at it; the Fertile
+   Treasure, larger, in the corner. The board takes the page's whole width. */
+.fs-board { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 58px;
+  grid-template-rows: repeat(5, auto) 58px; margin: 6px 0 0 6px; }
+.fs-frame { grid-area: 1 / 1 / 6 / 4; margin: -6px; border: 6px solid #7A3B26; border-radius: 10px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25), 0 3px 0 #5A2A1B; pointer-events: none; z-index: 2; }
 .fs-cell { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  aspect-ratio: 1.18; padding: 3px 4px; border: 0; border-radius: 6px; cursor: pointer; color: #6B3A1E;
-  background: linear-gradient(#F7E4C4, #EDD0A2); box-shadow: inset 0 -2px 0 rgba(120, 70, 30, 0.22); }
+  aspect-ratio: 1.18; padding: 3px 4px; border: 0; border-radius: 0; cursor: pointer; color: #6B3A1E;
+  background: linear-gradient(#F7E4C4, #EDD0A2); box-shadow: inset -1px -1px 0 rgba(150, 90, 45, 0.35); }
 .fs-icon { width: auto; height: 21px; max-width: 40%; object-fit: contain; flex: none; }
 .fs-words { font-size: 9px; line-height: 1.1; font-weight: 700; text-align: center; text-wrap: balance; }
 .fs-chest { position: relative; display: flex; align-items: center; justify-content: center; padding: 0; border: 0;
   background: none; cursor: pointer; }
-.fs-pouch { width: 86%; height: auto; object-fit: contain; }
-.fs-column-chest .fs-pouch { width: 30%; }
-.fs-column-chest, .fs-treasure { padding-top: 4px; }
-.fs-treasure .fs-pouch { width: 100%; }
+.fs-pouch { width: 44px; height: 44px; object-fit: contain; }
+.fs-row-chest { padding-left: 14px; }
+.fs-row-chest::before, .fs-column-chest::before { z-index: 3; }
+.fs-column-chest { padding-top: 14px; }
+.fs-treasure { padding: 6px 0 0 6px; }
+.fs-treasure .fs-pouch { width: 56px; height: 56px; }
+/* The frame's notch at each pouch. */
+.fs-row-chest::before, .fs-column-chest::before { content: ''; position: absolute; width: 0; height: 0; border: 6px solid transparent; }
+.fs-row-chest::before { left: 6px; top: 50%; margin-top: -6px; border-left-color: #7A3B26; }
+.fs-column-chest::before { top: 6px; left: 50%; margin-left: -6px; border-top-color: #7A3B26; }
 .fs-pop { display: none; position: absolute; z-index: 5; top: calc(100% + 6px); left: 50%; transform: translateX(-50%);
   width: 210px; flex-direction: column; padding: 4px 10px; border-radius: 12px; color: var(--text); text-align: left;
   background: linear-gradient(135deg, rgba(240, 166, 58, 0.28), rgba(240, 166, 58, 0.06) 65%), rgba(46, 34, 44, 0.72);
@@ -1211,9 +1224,11 @@
   backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
 .fs-cell:hover .fs-pop, .fs-cell:focus .fs-pop, .fs-chest:hover .fs-pop, .fs-chest:focus .fs-pop { display: flex; }
 .fs-cell:focus, .fs-chest:focus { outline: none; }
-.fs-board > :nth-child(4n + 1) .fs-pop { left: 0; transform: none; }
-.fs-board > :nth-child(4n) .fs-pop, .fs-board > :nth-child(4n + 3) .fs-pop { left: auto; right: 0; transform: none; }
-.fs-board > :nth-last-child(-n + 8) .fs-pop { top: auto; bottom: calc(100% + 6px); }
+/* The pop-up stays inside the page: from the left edge in the first column, from the right edge in the last two, above
+   the board's lower rows. */
+.fs-board > [style*="/ 1"] .fs-pop { left: 0; transform: none; }
+.fs-board > [style*="/ 3"] .fs-pop, .fs-board > [style*="/ 4"] .fs-pop { left: auto; right: 0; transform: none; }
+.fs-board > [style^="grid-area:4 "] .fs-pop, .fs-board > [style^="grid-area:5 "] .fs-pop, .fs-board > [style^="grid-area:6 "] .fs-pop { top: auto; bottom: calc(100% + 6px); }
 .fs-pop-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 12px; font-weight: 700; }
 .fs-pop-row + .fs-pop-row { border-top: 1px solid var(--glass-border); }
 .fs-pop-row > span { flex: 1; }

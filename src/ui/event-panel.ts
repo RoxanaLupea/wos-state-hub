@@ -1665,19 +1665,21 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     const pop = (rows: RewardRow[]) => '<span class="fs-pop">' + rows.map(row =>
       `<span class="fs-pop-row">${itemPicture(row.itemId, 'fs-pop-picture')}<span>${escapeForPage(itemName(row.itemId))}</span>` +
       `<b>${escapeForPage(rewardAmount(row.quantity))}</b></span>`).join('') + '</span>';
+    // Each in its own place on the grid: the frame spans the 15 missions behind them.
+    const place = (row: number, column: number) => ` style="grid-area:${row} / ${column}"`;
     const cell = ([words, rows]: [string, RewardRow[]], index: number) =>
-      `<button type="button" class="fs-cell">${picture('festival/fertile-mission-' + icons[index], 'fs-icon')}` +
+      `<button type="button" class="fs-cell"${place(Math.floor(index / 3) + 1, index % 3 + 1)}>${picture('festival/fertile-mission-' + icons[index], 'fs-icon')}` +
       `<span class="fs-words">${escapeForPage(words)}</span>${pop(rows)}</button>`;
-    const chest = (rows: RewardRow[], kind: string, file = 'items/fertile-symphony-chest') =>
-      `<button type="button" class="fs-chest ${kind}">${picture(file, 'fs-pouch')}${pop(rows)}</button>`;
+    const chest = (rows: RewardRow[], kind: string, row: number, column: number, file = 'items/fertile-symphony-chest') =>
+      `<button type="button" class="fs-chest ${kind}"${place(row, column)}>${picture(file, 'fs-pouch')}${pop(rows)}</button>`;
     let board = '';
     for (let row = 0; row < 5; row++) {
       board += missions.slice(row * 3, row * 3 + 3).map((one, column) => cell(one, row * 3 + column)).join('') +
-        chest(rowChest, 'fs-row-chest');
+        chest(rowChest, 'fs-row-chest', row + 1, 4);
     }
-    board += chest(leftChest, 'fs-column-chest') + chest(leftChest, 'fs-column-chest') + chest(rightChest, 'fs-column-chest') +
-      chest(treasure, 'fs-treasure', 'events/fertile-symphony');
-    return [{ id: 'board', label: 'Fertile Symphony', html: page('symphony', `<div class="fs-board">${board}</div>`) }];
+    board += chest(leftChest, 'fs-column-chest', 6, 1) + chest(leftChest, 'fs-column-chest', 6, 2) +
+      chest(rightChest, 'fs-column-chest', 6, 3) + chest(treasure, 'fs-treasure', 6, 4, 'events/fertile-symphony');
+    return [{ id: 'board', label: 'Fertile Symphony', html: page('symphony', `<div class="fs-board"><span class="fs-frame"></span>${board}</div>`) }];
   }
   if (partId === 'harvest-top-up') {
     // The game's track: each step says how much to top up in all and what it gives; the last one stands out.
