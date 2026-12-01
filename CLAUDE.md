@@ -114,11 +114,11 @@ visible, not plain text dumped on the page. The look: notes/standards/page-style
 - When a change moves an element to another standard size or type (a one-line bar becoming a two-line bar), say so
   when showing it.
 - Every picture you crop goes on notes/crops.md in the same chat (where it is, which screenshot); she checks each
-  one.
+  one. When a picture is missing, also give her the game's tile uncut, one file per item, named by the item.
 - Clean pictures she sends (made for the site, usually on white) go into the repo in the same chat: the originals at
   once on the screenshots branch (her-pictures/<event>/), then cut and added to public/images where they belong and
   listed on notes/crops.md. "When I give you clean images like these I thought you were adding the images in the
-  repo" (1 Dec). When a picture is missing, also give her the game's tile uncut, one file per item, named by the item.
+  repo" (1 Dec).
 
 ## What needs her yes
 
