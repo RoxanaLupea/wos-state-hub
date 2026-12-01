@@ -1697,7 +1697,9 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
       `<div class="tu-step${index === steps.length - 1 ? ' tu-top' : ''}"><div class="tu-node">${pointsPicture}<b>${escapeForPage(words)}</b></div>` +
       `<div class="tu-card"><div class="tu-head">Top up ${escapeForPage(words)} points in total to get</div>` +
       `<div class="tu-tiles">${rows.map(rewardTile).join('')}</div></div></div>`).join('');
-    return steps.length ? [{ id: 'track', label: 'Top-up Benefits', html: page('top-up', `<div class="tu-track">${track}</div>` + partRules(partId)) }] : null;
+    return steps.length ? [{ id: 'track', label: 'Top-up Benefits', html: page('top-up', `<div class="tu-track">${track}</div>` +
+      // No rules: its one line is a small note (Roxanne, 1 Dec 21:46).
+      partNote(partId, 'Top-up Points')) }] : null;
   }
   if (partId === 'harvest-gourmet-quest') {
     // The four ways to get Gourmet Bags, drawn like the game, each with how many bags it gives.

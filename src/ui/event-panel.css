@@ -1242,9 +1242,17 @@
 .fs-pop-picture { width: 28px; height: 28px; object-fit: contain; flex: none; }
 /* Top-up Benefits: the game's track. */
 .tu-track { position: relative; display: flex; flex-direction: column; gap: 10px; margin: 4px 0 8px; }
-.tu-track::before { content: ''; position: absolute; left: 27px; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: var(--event-color); opacity: 0.6; }
+/* The line runs only between the nodes, from the first to the last, never past them (Roxanne, 1 Dec 21:46). Each step
+   draws the half above its node and the half below it, the first no half above, the last none below; the line stops
+   at the node's edge, since the node is glass. */
+.tu-step::before, .tu-step::after { content: ''; position: absolute; left: 27px; width: 3px; background: var(--event-color); opacity: 0.6; }
+.tu-step::before { top: -5px; bottom: calc(50% + 24px); }
+.tu-step::after { top: calc(50% + 24px); bottom: -5px; }
+.tu-step:first-child::before, .tu-step:last-child::after { display: none; }
 .tu-step { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 8px; align-items: center; }
-.tu-node { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 0; border-radius: 10px; background: #2b2230; }
+.tu-node { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 0; border-radius: 10px;
+  background: var(--glass); border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
 .tu-node b { font-size: 12px; font-weight: 800; }
 .tu-points { width: 22px; height: 22px; object-fit: contain; }
 .tu-card { border-radius: 10px; overflow: hidden; background: rgba(255, 255, 255, 0.06); }
