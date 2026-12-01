@@ -1267,13 +1267,9 @@
 .dish-prize b { font-size: 13.5px; color: var(--text); }
 .dish-prize em { font-style: normal; font-weight: 800; color: #8fdc6a; }
 /* The game's guaranteed-prize banner (King of the Meadows, the Menu), at the top of the ranking. */
-/* Glass in the banner's own orange (Roxanne, 1 Dec 20:09: "Keep the color, but be glass. Glass is a texture"). */
-.target-banner { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; margin: 2px 0 12px; padding: 10px 12px; border-radius: 12px;
-  background: linear-gradient(90deg, rgba(245, 196, 60, 0.70), rgba(228, 146, 48, 0.62) 55%, rgba(214, 118, 44, 0.55));
-  border: 1px solid rgba(255, 214, 140, 0.45); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px rgba(0, 0, 0, 0.25); }
-.target-banner-picture { width: 64px; height: 56px; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3)); }
+.target-banner { display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-items: center; margin: 2px 0 12px; padding: 9px 12px; }
+.target-banner-picture { width: 56px; height: 50px; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3)); }
 .target-banner-words { display: flex; flex-direction: column; gap: 3px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45); }
-.target-banner-words span { font-size: 12.5px; font-weight: 700; line-height: 1.25; }
+.target-banner-words span { font-size: 11px; font-weight: 700; line-height: 1.3; }
 .target-banner-words em { font-style: normal; color: #ffb25e; }
-.target-banner-words b { font-size: 16px; font-weight: 900; }
+.target-banner-words b { font-size: 14.5px; font-weight: 900; }

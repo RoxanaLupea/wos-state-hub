@@ -1535,7 +1535,9 @@ function festivalPacksPage(): string {
 // The game's guaranteed-prize banner, at the top of the ranking (Roxanne, 1 Dec 20:03: "That's how we tell people that
 // they get a skin or a card guaranteed at a target point", "and it ... sits at the top").
 function targetBanner(itemId: string, prize: string, target: number): string {
-  return `<div class="target-banner">${itemPicture(itemId, 'target-banner-picture')}<div class="target-banner-words">` +
+  // The site's coloured glass, as the panels and Next up tiles have it, in the banner's orange.
+  return `<div class="target-banner glass" style="${tintedPanelStyle('#F0B23A', '#D9702A')}">${itemPicture(itemId, 'target-banner-picture')}` +
+    '<div class="target-banner-words">' +
     `<span>Reach target points requirements for guaranteed <em>Permanent</em> ${escapeForPage(prize)}</span>` +
     `<b>Target Points: ${target.toLocaleString('en-US')}</b></div></div>`;
 }
@@ -1568,9 +1570,10 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     return [
       { id: 'dishes', label: 'Dishes', html: page('menu', dishes + requests +
         (targets ? `<div class="reward-sub">Target Points</div>${targets}` : '') + rules) },
-      // The skin is a personal target: its banner shows with the Personal ranking only.
-      { id: 'rankings', label: 'Rankings', html: (view.openBand.get(partId + '|ranking') === 'Alliance' ? ''
-        : targetBanner('permanent-city-skin-harvest', 'City Skin', 125000)) + listPage(partId, view, 'ranking') }
+      // The skin is a personal target: its banner sits under the Personal tab, with the Personal ranking only.
+      { id: 'rankings', label: 'Rankings', html: view.openBand.get(partId + '|ranking') === 'Alliance' ? listPage(partId, view, 'ranking')
+        : listPage(partId, view, 'ranking').replace(/(<div class="info-tabs[^"]*"[^>]*>(?:(?!<\/div>)[\s\S])*<\/div>)/,
+          `$1${targetBanner('permanent-city-skin-harvest', 'City Skin', 125000)}`) }
     ].filter(tab => tab.html);
   }
   if (partId === 'king-of-the-meadows') {
