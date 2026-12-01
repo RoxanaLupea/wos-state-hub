@@ -9,6 +9,12 @@ idea, bug and question is a Jira ticket (project WSH). Update this file whenever
    the feast included (Feast Overview and table rewards; she confirmed nothing more is there).
    Packs 2+ of each series only from Torxim (the game shows one pack at a time). Next: build its parts on the site
    from their models (Menu: ranking + targets; Rally: reward tracks; Fertile Symphony: board; Top-up: targets).
+   1 Dec, her words: "this is just one event, it's the harvest festival and it includes all the rest ... we need to build
+   them as a whole and only add them once in the calendar and filters" (like Frosty Fortune and TAL). Found: King of the
+   Meadows and Kasia's Wish House are separate events in the catalog (the game lists them under Harvests and Feasts);
+   the other eight parts are parts already, but the panel holds only Packs. Next: the whole event's panel on Frosty
+   Fortune's and TAL's model, shown before building. Also split in the catalog, though the old app had each as one:
+   Armament (Fire Crystal, Design Plan) and Officer Project (Essence Stone, Charm Design).
 
 1. Icefire Warhymn League, branch wip-icefire (events/icefire-warhymn-league.md).
    - Redo its timeline on TAL's model, with ticket lines for its predictions (standards/timeline.md, rules 5 and 6).
