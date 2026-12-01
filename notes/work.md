@@ -67,6 +67,7 @@ be mocked up for the phone before anything is built:
 - Menu, her decision (1 Dec 18:13): "Harvest festival menu will have 2 tabs, dishes and rankings, rules in the dishes
   tab, it should cover the daily request of 50 items and how much it gives to donate" (each ingredient sent: +10
   personal, +10 alliance, her screenshot). Mockup 03 redone to that.
+  The ranking (18:19): "2 tabs, personal and alliance, with all of them displayed, not a million tabs for each rank".
 - 05-06 Gourmet Rally: no Rules/Rewards split; all the things we can get, its 3 kinds, first; the rules at the end in
   smaller text ("this is how the event works ... the things that you get for free and buy, and the other information is
   just sitting in there"). The rewards label is wrong, "very big".
