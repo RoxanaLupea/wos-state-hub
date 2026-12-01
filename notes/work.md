@@ -38,6 +38,16 @@ has its own. In the database (corrected 1 Dec 12:55, her words in standards/game
 s-kasias-wish-house 25 - 30 Nov; the feast 1 Dec 00:00 - 2 Dec 00:00 (the game's 00:01 is reset); the Rally, Fertile
 Symphony, Top-up Benefits and Gourmet Quest take the festival's dates.
 "Do not ruin the UI more than it already is": no timeline change until she asks.
+Her review of the live site (1 Dec 13:13), "a very, very bad job", each to fix with her, shown in mockups (she can't
+check the site and the images at once, so every point comes with its screenshots):
+1. The timeline shows only one day: broken by Claude's 12:55 change of the festival to 8 days (the Menu and King of
+   the Meadows became side parts). Setting it back to 7 days was blocked; waiting on her.
+2. Packs: two kinds of packs in one scroll with nothing telling them apart. Hope's Villa Decoration Pack (the island
+   building, as far as Claude can tell) starts later, 26 Nov (captures line 66-68), and the Fertile Blessing Pack with
+   the festival: "One starts at the start of the festival, one later. We should know that."
+3. Mockups: give her options to compare, rendered, not one version.
+4. King of the Meadows is "different from everything we have built on the site": one day's points shown for the whole
+   event, and its rewards laid out as Day 1 through 4, then 5: "That's horrible. That's no."
 The icon row mockup (Timeline, Packs, the parts' logos; tools/render/mockups/harvest-icon-tabs.py) was shown 12:50: on the phone and laptop
 the row is wider than the panel and scrolls sideways, as every tab row does. She has not said yes yet.
 
