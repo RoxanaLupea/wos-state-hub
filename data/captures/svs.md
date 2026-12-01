@@ -313,3 +313,9 @@ portrait on each card (the chest Limit 3 for 18; the 10 Books of Knowledge and t
 other shows the chest and the 10 Books of Knowledge, Limit 25 for 2 Sunfire Tokens. The Common Expert Sigil's price is
 not seen yet (she sends one after the reset). Valeria's cards are deep blue to indigo with her portrait in the top
 right corner.
+
+## 1458 vs 1453, Preparation (her 1458 screenshot, 1 Dec 2026 01:33 UTC; screenshots branch
+## svs/2026-12-01-0133-1458-vs-1453-preparation-comparison.png)
+- Day I (ended): 1458 1,748,845,965, 1453 1,624,045,057. Saved in the database (result 4).
+- Day II (in progress at 01:33 UTC): 1458 207,948,314, 1453 345,247,039. Not saved until it ends.
+- Days III, IV and V start 2, 3 and 4 Dec 00:00 UTC.
