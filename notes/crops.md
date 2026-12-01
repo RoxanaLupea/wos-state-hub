@@ -133,6 +133,7 @@ Sent in the chat on white; originals on the screenshots branch, her-pictures/har
 tools/images/cut-her-picture.py (stickers to their dark outline, dishes and the turkey bag with GrabCut).
 | File | What | Used for |
 |---|---|---|
+| events/harvest-festival.png | Roast turkey in a basket with nuts (sent 1 Dec 03:44) | Harvests and Feasts logo |
 | events/king-of-the-meadows.png | Crowned turkey head | King of the Meadows logo |
 | events/fertile-symphony.png | Pumpkin turkey in a hat | Fertile Symphony logo |
 | events/harvest-top-up.png | Beaver on a pumpkin cart with a glowing trail (the trail is patchy on dark pages) | Top-up Benefits logo |
