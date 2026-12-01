@@ -91,6 +91,14 @@ The site and its code are built like classes, so a fix or a rule lands everywher
 - She often works from her phone. Do what the session can and say clearly what only she can do.
 - Never suggest starting a new chat or stopping: she decides when.
 
+## Getting everything live first (1 Dec)
+
+Every fact we hold (catalog, captures, notes, old app, her screenshots) goes onto the site and into the database now,
+event by event, each event's panel built on Tundra Arms League's model (one panel, a tab per kind of content); the
+design is fixed afterwards. "Put all the information out there, and then we'll just fix it ... We need a base. We need
+to stop looking through a million things and have everything in the database in live." For this pass, panels go live
+without mockups first; she sees them live. `python3 tools/inventory/inventory.py` lists what is collected but not shown.
+
 ## How to design
 
 Within what she asks, you are the designer: think, bring quality, and flag problems before she finds them. Bring
