@@ -1262,7 +1262,9 @@
 .tu-top .tu-card { background: color-mix(in srgb, var(--event-color) 22%, transparent); outline: 2px solid var(--event-color); }
 /* Gourmet Quest: the four ways to get Gourmet Bags. */
 .gq-list { display: flex; flex-direction: column; gap: 8px; margin: 4px 0; }
-.gq-card { display: grid; grid-template-columns: 58px 1fr; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); }
+/* Each way to get Gourmet Bags is one card in the site's glass, tinted the peach of the game's square, its picture
+   standing on the glass itself, not on a square of its own (Roxanne, 1 Dec 22:00). */
+.gq-card { display: grid; grid-template-columns: 58px 1fr; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; }
 .gq-icon { width: 58px; height: 54px; object-fit: contain; }
 .gq-text { display: flex; flex-direction: column; gap: 3px; }
 .gq-text b { font-size: 14px; }

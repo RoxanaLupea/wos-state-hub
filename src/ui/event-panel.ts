@@ -1705,7 +1705,7 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     // The four ways to get Gourmet Bags, drawn like the game, each with how many bags it gives.
     const bag = itemPicture('gourmet-bag', 'gq-bag');
     const cards = FESTIVAL.questSources.map(source =>
-      `<div class="gq-card"><img class="gq-icon" src="${escapeForPage(imageUrl(source.picture))}" alt=""><div class="gq-text">` +
+      `<div class="gq-card glass" style="${tintedPanelStyle('#F2C894', '#E8A96A')}"><img class="gq-icon" src="${escapeForPage(imageUrl(source.picture))}" alt=""><div class="gq-text">` +
       `<b>${escapeForPage(source.title)}</b><span class="gq-rate">${bag}${escapeForPage(source.rate)}</span>` +
       (source.limit ? `<small>${escapeForPage(source.limit)}</small>` : '') + '</div></div>').join('');
     return [{ id: 'quest', label: 'Gourmet Quest', html: page('quest', `<div class="gq-list">${cards}</div>` + partRules(partId)) }];

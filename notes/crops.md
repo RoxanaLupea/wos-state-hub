@@ -155,11 +155,11 @@ tools/images/cut-her-picture.py (stickers to their dark outline, dishes and the 
 | items/extra-course-lavish.png | Her picture (1 Dec, 2026-12-01-extra-course-lavish.jpg), cut off white (dish mode) | The Lavish Extra Course table, the feast's packs |
 | packs/fertile-blessing.png | Her logo (1 Dec, 2026-12-01-pack-logo-fertile-blessing.jpg), cut off white | Fertile Blessing Pack's logo (the cart) |
 | packs/hopes-villa.png | Her logo (1 Dec, 2026-12-01-pack-logo-hopes-villa.jpg), cut off white | Hope's Villa Decoration Pack's logo, the pumpkin house ("The pumpkin house is the decoration, which is the Hope Villa") |
-| festival/quest-*.png (4) | Cut from her Gourmet Quest screenshot (events/2026-11-29-harvests-gourmet-quest.png), the cards' icons with their background | Gourmet Quest's four sources |
 | festival/venue-*.png (3) | Cut from her Harvest Festival screenshot (harvests-and-feasts/2026-12-01-0200-after-reset-harvest-festival.png) | The feast's three venues |
 | packs/extra-course.png | Her cloche (1 Dec, 2026-12-01-cloche-with-fork.jpg), cut off white (dish mode, glow kept) | The Extra Course Packs' logo |
 | items/meadows-name-card.png | Her picture (1 Dec 20:04, 2026-12-01-meadows-name-card.jpg), cut off white (dish mode) | King of the Meadows' Bees VS Beavers Name Card (permanent, 7-day and 3-day) |
 | items/rally-chef.png | The cheering chef (replaces the earlier picture) | Gourmet Rally decoration |
 | items/gear-boost-custom-chest.png | Her clean picture (her-pictures/harvests-and-feasts/2026-12-01-gear-boost-custom-chest.jpg) its tiny Mithril, Essence Stone and XP component taken out and the colours filled, then the site's own three pictures placed bigger in their spots, as the game's tile has them, and cut as a sticker | Kasia's 400, 600 and 1,000 wish milestones |
 | festival/fertile-mission-*.png (15) | Cut from her recording (harvests-and-feasts/2026-12-01-0136-fertile-symphony-missions.mp4, the frame at 22.5 s with the whole board in sight), each cell's beige made see-through | Fertile Symphony's 15 mission icons, in the order of her recording row by row |
+| festival/quest-{gems,speedups,gather,beasts}.png | Her clean pictures (her-pictures/harvests-and-feasts/2026-12-01-quest-*.png), cut off white (dish mode); replace the crops from the game's squares | Gourmet Quest's four ways to get bags |
 Not placed yet (where they go not known): scroll with a tower.
