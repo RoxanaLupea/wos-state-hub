@@ -16,7 +16,7 @@ Follows notes/standards/. This file holds only what is particular to this event.
   new site dropped it. It works like the Winter Siege tier: the alliance's R4 or R5
   sets it, the last one stays saved for the following events, and they can change it
   at any time. Once we know how the game changes it, the site works it out (see
-  rules-and-open-items.md).
+  this file's rules).
 - Showdown (27 Nov): "you did not apply the tabs for showdown", then "WIN and LOSS can be on the left for
   those cases". Daily and Star (no ranks) write Win and Loss or draw on the left; Ranking (ranks on the
   left) has Win / Loss or draw tabs under its star tabs.

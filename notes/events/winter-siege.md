@@ -13,7 +13,7 @@ Follows notes/standards/. This file holds only what is particular to this event.
 
 - Winter Siege records, per alliance and run, the opponent's state and alliance and
   win, loss or no opponent. The alliance's tier is entered once; after that the site
-  works it out from the results (see rules-and-open-items.md for the missing rule).
+  works it out from the results (the rule still missing is in this file).
   The last tier stays saved, and the alliance's R4 or R5 can change it at any time,
   so it stays right even while the rule is unknown.
 - Winter Siege's Stronghold Conquest rows (27 Nov): labelled 1 to 6, not "Stronghold 1" to "Stronghold 6",

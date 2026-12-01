@@ -390,7 +390,7 @@ So a special won on the last day of the transfer counts and can be added (Roxann
 - Power cap: "filling in an estimate of power which acts like the actual cap until
   confirmed or changed", "not about one transfer, I need it for all of them, past
   transfers and future transfers" (Roxanne, 26 Nov). The estimate follows 1458's
-  generation and FC on that date (rules-and-open-items.md, State transfers).
+  generation and FC on that date (notes/standards/players.md).
   Today's figures are used for past transfers too: "It's fine, we just want an estimate".
 - Adding a player to the invites: "when we add a new person we add the id and we get the
   rest" (Roxanne, 26 Nov). The table shows the picture and name with the ID under it.

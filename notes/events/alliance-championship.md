@@ -26,7 +26,7 @@ Follows notes/standards/. This file holds only what is particular to this event.
   group rank is entered at the end.
 - Each alliance keeps its Alliance Championship Tier and Stars too. Its R4 or R5 sets
   the starting values; after that the site adds the Stars from each recorded group
-  rank, by the alliance's tier (rules-and-open-items.md), and they can correct both
+  rank, by the alliance's tier (in this file), and they can correct both
   at any time. Until the promotion rule is known, they also move the tier by hand.
 - Alliance Championship (Roxanne, 27 Nov): she sends screenshots of the rounds and the final
   ranking; the site records every round, the flags and the final ranking from them ("I'm gonna

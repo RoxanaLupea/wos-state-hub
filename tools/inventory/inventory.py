@@ -9,7 +9,9 @@ without it the dates columns are left empty.
 
 For each event (its parts folded in) it lists:
   - dates: schedules in the database, how many are estimated, how many say they were seen in game
-  - catalog: phases, steps, reward lists, point sources, buildings
+  - catalog: phases, steps, reward lists, point sources, rules lines (point sources in the "rules",
+    "how-to" and "predictions" lists), buildings
+  - results: results saved in the database
   - notes: its notes/events file
   - captures: the data/captures files that name it (facts collected but maybe not on the site)
   - screenshots: how many of her screenshots are filed under it
@@ -80,20 +82,24 @@ def count_by_event(path):
 
 phases = count_by_event('data/catalog/event-phases.json')
 steps = count_by_event('data/catalog/event-steps.json')
-points = count_by_event('data/catalog/point-sources.json')
+RULES_LISTS = {'rules', 'how-to', 'predictions'}
+points, rules = Counter(), Counter()
+for source in load_json('data/catalog/point-sources.json'):
+    (rules if source.get('list') in RULES_LISTS else points)[source['eventTypeId']] += 1
 buildings = count_by_event('data/catalog/event-buildings.json')
 reward_lists = defaultdict(set)
 for reward in load_json('data/catalog/rewards.json'):
     reward_lists[reward['eventTypeId']].add(reward.get('list') or 'rewards')
 
 # Dates from the database copy.
-dates = {}
+dates, results = {}, {}
 dates_path = os.path.join(REPO, 'tools/render/data/dates-summary.json')
 if os.path.exists(dates_path):
     summary = json.load(open(dates_path))
-    if isinstance(summary, list) and summary and 'json_agg' in summary[0]:
-        summary = summary[0]['json_agg']
-    dates = {row['event_type_id']: row for row in summary}
+    if isinstance(summary, list):  # the tool's answer as returned: [{"summary": {...}}]
+        summary = summary[0]['summary']
+    dates = {row['event_type_id']: row for row in summary.get('schedules') or []}
+    results = {row['event_type_id']: row['results'] for row in summary.get('results') or []}
 
 # Notes files.
 notes_dir = os.path.join(REPO, 'notes/events')
@@ -123,6 +129,8 @@ for match in re.finditer(r"\{ id: '([^']+)'(.*?)(?=\n  \{ id: '|\Z)", block, re.
     fields = set(re.findall(r"(\w+): '[^']", match.group(2)))  # only fields with text
     old_events[match.group(1)] = fields
 # Fields that are settings, not text: the catalog holds them as keys.
+# Old-app text she does not want on the site (her words in the notes/events file).
+NOT_WANTED = {('foundry', 'notes'), ('canyon', 'notes')}  # canyon-clash.md, 1 Dec: "the note from canyon is trash"
 SETTINGS = {'imageFile', 'category', 'color', 'colorEnd', 'icon', 'sortOrder', 'partOf', 'timelineColor',
             'lineColor', 'opponentCount', 'resultType', 'resultsBy', 'resultsFrom', 'groupCount', 'groupWord',
             'datesLocked', 'logoColors'}
@@ -134,7 +142,7 @@ def old_missing(event_id):
         return None
     have = set(by_id.get(event_id, {})) | {key.split('.')[2] for key in texts
                                           if key.startswith(f'eventType.{event_id}.')}
-    return sorted(field for field in fields - SETTINGS - have)
+    return sorted(field for field in fields - SETTINGS - have if (event_id, field) not in NOT_WANTED)
 
 
 used_notes, used_captures, used_pictures, used_dates = set(), set(), set(), set()
@@ -175,6 +183,8 @@ for event in top_events:
         'phases': sum(phases[one] for one in ids), 'steps': sum(steps[one] for one in ids),
         'rewards': ', '.join(lists) or '-', 'points': sum(points[one] for one in ids),
         'buildings': sum(buildings[one] for one in ids),
+        'rules': sum(rules[one] for one in ids),
+        'results': (str(sum(results.get(one, 0) for one in ids)) or '-') if dates else '?',
         'notes': ', '.join(notes) or '-', 'captures': ', '.join(found_captures) or '-',
         'pictures': len(found_pictures), 'old': ('not in old app' if not in_old else (old_text or 'all carried')),
     })
@@ -186,12 +196,12 @@ out.append(f'{len(top_events)} events ({len(event_types)} with their parts). '
 for category in sorted({row['category'] for row in rows}):
     group = [row for row in rows if row['category'] == category]
     out.append(f'\n## {category} ({len(group)})\n')
-    out.append('| Event | Schedules | In game | Phases / steps | Reward lists | Points | Notes | Captures | Shots | Old app text not on the site |')
-    out.append('|---|---|---|---|---|---|---|---|---|---|')
+    out.append('| Event | Schedules | In game | Phases / steps | Reward lists | Points | Rules lines | Results | Notes | Captures | Shots | Old app text not on the site |')
+    out.append('|---|---|---|---|---|---|---|---|---|---|---|---|')
     for row in group:
         parts = f" (+{row['parts']} parts)" if row['parts'] else ''
         out.append(f"| {row['name']}{parts} | {row['dates']} | {row['in_game']} | {row['phases']} / {row['steps']} | "
-                   f"{row['rewards']} | {row['points'] or '-'} | {row['notes']} | {row['captures']} | "
+                   f"{row['rewards']} | {row['points'] or '-'} | {row['rules'] or '-'} | {row['results'].replace('0', '-') if row['results'] == '0' else row['results']} | {row['notes']} | {row['captures']} | "
                    f"{row['pictures'] or '-'} | {row['old']} |")
 
 out.append('\n## Matching no event\n')

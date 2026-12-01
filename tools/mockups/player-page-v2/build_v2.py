@@ -1,5 +1,5 @@
 # The player page, version 2: built from the owner's references (the game's Chief Profile
-# and wosoracle's player page) and from the decisions in notes/design-decisions.md.
+# and wosoracle's player page) and from the decisions in notes/pages/player-page.md.
 #
 # Order: the header (owner's rules, unchanged), the key figures right under it the way
 # wosoracle shows them (label, the value large, the rank small under it), then how the

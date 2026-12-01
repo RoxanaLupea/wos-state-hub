@@ -107,7 +107,7 @@ export function placesOf(stateType: string): { ordinary: number; open: number } 
 // month at 00:00 UTC; a leading state has none. 1458 has 3 for the 6 Dec 2026 transfer
 // (Roxanne, 26 Nov); every later one follows from the specials used before it. One
 // restored during a transfer's own days counts for that transfer, with the day it
-// becomes available (rules-and-open-items.md, "Special invites earned").
+// becomes available (notes/pages/transfers.md, special invites earned).
 const SPECIALS_KNOWN = { date: '2026-12-06', count: 3 };
 const SPECIALS_BANK = 3;
 
@@ -155,7 +155,7 @@ export function specialsOf(date: string, dates: string[], transfers: Transfer[],
 
 // ---------------------------------------------------------------------------
 // The power cap: the one recorded, or an estimate from 1458's hero generation on the
-// transfer's date (rules-and-open-items.md, State transfers), which acts as the cap until
+// transfer's date (notes/standards/players.md), which acts as the cap until
 // confirmed or changed (Roxanne, 26 Nov).
 
 const CAP_BY_GENERATION: Record<number, number> = {

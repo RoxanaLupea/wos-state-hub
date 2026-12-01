@@ -160,7 +160,7 @@ This branch holds everything done after commit c146c03 on main. None of it is ap
 ## Start here
 
 1. Work on this branch: `git checkout profile-draft`. Main is the last approved state.
-2. Read this file, then notes/design-decisions.md and notes/rules-and-open-items.md. design-decisions.md does not describe this draft yet.
+2. Read this file, then notes/standards/ (the old design-decisions.md and rules-and-open-items.md were split into it on 1 Dec); they do not describe this draft yet.
 3. To see the profile: follow tools/render/README.md, including `add-test-player.py`. The database query does not fetch accounts, so the profile needs the made-up test player. Then use `shoot-player.py` for screenshots.
 4. Before showing anything, check it against the faults listed below.
 
@@ -224,7 +224,7 @@ This branch holds everything done after commit c146c03 on main. None of it is ap
 - Troop tier colours: the current ones are too bright and hard to read. Two sets were tried and rejected: tier names in plain grey text, and the same colours made lighter. Neither is in the code; start the colours fresh.
 - The Tyrant roster picking from accounts, to be settled with Tyrant.
 - A new account opens all three troops at once and looks cramped.
-- notes/design-decisions.md does not describe this draft yet.
+- notes/standards/ does not describe this draft yet.
 
 ## How Roxanne wants design work done
 

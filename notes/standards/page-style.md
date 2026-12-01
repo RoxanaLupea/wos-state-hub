@@ -124,7 +124,7 @@ parts, never from glass sections, browser dropdowns, filled buttons or filled pi
 
 ## Colour
 
-- One first and one second colour per page (design-decisions.md, Navigation). The player
+- One first and one second colour per page (her decision on navigation). The player
   page takes its alliance's colour, evened.
 - Red only for a notice and Cancel, green only for Save.
 
