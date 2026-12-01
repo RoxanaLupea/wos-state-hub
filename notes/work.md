@@ -33,10 +33,13 @@ we have so many gifts, icons in game that it's not hard to get a gift for packs 
 already has: the gift the calendar draws on pack bars for Packs; for Timeline, an icon the site already uses, or one
 from the game. Mock it up first (phone, laptop, monitor) and show it; nothing built before her yes.
 Her answer (1 Dec 12:42): every part has its own dates; those that start with the festival share its dates, Kasia
-has its own. The database already holds that (festival, Menu and King of the Meadows 24 Nov - 1 Dec 00:00; Kasia
-s-kasias-wish-house 25 - 30 Nov; the feast 1 Dec 00:01 - 2 Dec 00:01, after the festival, as the game shows; the Rally,
-Fertile Symphony, Top-up Benefits and Gourmet Quest have no dates of their own and take the festival's). The festival's
-dates stay as they are. "Do not ruin the UI more than it already is": no timeline change until she asks.
+has its own. In the database (corrected 1 Dec 12:55, her words in standards/game-data.md): the festival 24 Nov -
+2 Dec 00:00, the feast being its last day; the Menu and King of the Meadows 24 Nov - 1 Dec 00:00; Kasia
+s-kasias-wish-house 25 - 30 Nov; the feast 1 Dec 00:00 - 2 Dec 00:00 (the game's 00:01 is reset); the Rally, Fertile
+Symphony, Top-up Benefits and Gourmet Quest take the festival's dates.
+"Do not ruin the UI more than it already is": no timeline change until she asks.
+The icon row mockup (Timeline, Packs, the parts' logos; tools/render/mockups/harvest-icon-tabs.py) was shown 12:50: on the phone and laptop
+the row is wider than the panel and scrolls sideways, as every tab row does. She has not said yes yet.
 
 Pushed with this handover (her facts and her rules, nothing of layout):
 - Gourmet Rally: Lv 1-2 are the 10K Secured Resource Supply Chest; Lv 3 Fine Dining is Action Emote: Yawn; Lv 5 and

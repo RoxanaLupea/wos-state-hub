@@ -15,6 +15,10 @@ Applies to every event and page. A page or event never draws this element anothe
 - The game is always right (Roxanne, 30 Nov: "Game is always right"); the Hub must match what the game showed ("The hub
   should have already be in sync with the game"). Torxim "doesn't seem to have good dates for many things"; the minigames
   were added when they were on in 1458, and 1252 has a different schedule.
+- Events start and end at reset, 00:00 UTC, never 00:01 (Roxanne, 1 Dec: "It's always 00 UTC, not 0001, under no
+  circumstance", "at 00 everything ends and at 01 everything starts"). A game time of 00:01 is saved as 00:00. A part
+  of an event runs inside the event's dates: the event ends when its last part ends ("everything else finishes at reset
+  and then we have one more day of the same main festival").
 - Her Top-up Center screenshots show every relevant tab; the tabs to the right are always there (Roxanne, 30 Nov: "i take
   ss of all the relevant tabs, everything that's to the right is there all the time"). So a pack missing from a set of her
   screenshots was not on then. The Regular Pack tab (weekly limits) is always on and is not added ("No").
