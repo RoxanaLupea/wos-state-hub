@@ -21,6 +21,12 @@ idea, bug and question is a Jira ticket (project WSH). Update this file whenever
 3. Move confirmed dates and game data into the database (Jira WSH-60), so the site holds what is known and the capture files are
    only the record of where each fact came from. Needs her yes before any write.
 
+- Branch mercenary-panel (30 Nov, never merged and missing from this list until 1 Dec): the Mercenary Prestige panel
+  mockup, with the five level emblems Claude cut from her 29 Nov pictures (public/images/mercenary-levels/) and the
+  five Phaethon Captains (public/images/captains/). Not on the site.
+- Her Harvests and Feasts pictures (16, sent 1 Dec): kept as sent on the screenshots branch, her-pictures/
+  harvests-and-feasts/. Not cut or added to the site yet.
+
 ## Waiting on her
 
 - Icefire: her verdict on the redone timeline, then merging (Jira WSH-59).
