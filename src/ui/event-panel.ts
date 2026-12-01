@@ -1713,17 +1713,18 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     return [{ id: 'quest', label: 'Gourmet Quest', html: page('quest', `<div class="gq-list">${cards}</div>`) }];
   }
   if (partId === 'harvest-feast') {
-    // The feast drawn from the game: the venues by the Menu's alliance rank and the tables each sets, then what each
-    // kind of table can give. Its packs are in the festival's Packs.
-    const venues = FESTIVAL.venues.map(venue =>
-      `<div class="fe-venue"><img src="${escapeForPage(imageUrl(venue.picture))}" alt=""><div><span class="fe-rank">${escapeForPage(venue.rank)}</span>` +
-      `<b>${escapeForPage(venue.name)}</b><span class="fe-tables">` + venue.tables.map((count, index) =>
-        `<span>${escapeForPage(FESTIVAL.tableKinds[index])} <b>${count}</b></span>`).join('') + '</span></div></div>').join('');
+    // The venues placed as the game's map (Roxanne, 1 Dec 22:16): No. 1 at the top across the page, No. 2-3 on the left
+    // and No. 4-10 on the right under it. Each is her picture with the game's ribbon over its foot (No. 1 orange, the
+    // others purple), and the tables it sets under it. Then what each kind of table can give. Its packs are in Packs.
+    const venues = FESTIVAL.venues.map((venue, index) =>
+      `<div class="fe-venue${index === 0 ? ' fe-first' : ''}"><img src="${escapeForPage(imageUrl(venue.picture))}" alt="">` +
+      `<div class="fe-ribbon"><span>${escapeForPage(venue.rank)}</span><b>${escapeForPage(venue.name)}</b></div>` +
+      '<span class="fe-tables">' + venue.tables.map((count, kind) =>
+        `<span>${escapeForPage(FESTIVAL.tableKinds[kind])} <b>${count}</b></span>`).join('') + '</span></div>').join('');
     const tables = FESTIVAL.tableKinds.map((kind, index) =>
       `<div class="fe-table"><b>${escapeForPage(kind)}</b><div class="fe-rewards">` + FESTIVAL.tableRewards[index].map(([item, count, rate, tile]) =>
         `<span class="fe-reward">${tileFor(item, count, tile)}<small>${rate}%</small></span>`).join('') + '</div></div>').join('');
-    return [{ id: 'feast', label: 'Harvest Festival', html: page('feast', `<div class="reward-sub">Feasts, by the Menu's alliance rank</div>` +
-      `<div class="fe-venues">${venues}</div><div class="reward-sub">What a table gives</div>${tables}` + partRules(partId)) }];
+    return [{ id: 'feast', label: 'Harvest Festival', html: page('feast', `<div class="fe-venues">${venues}</div><div class="reward-sub">What a table gives</div>${tables}` + partRules(partId)) }];
   }
   return null;
 }
