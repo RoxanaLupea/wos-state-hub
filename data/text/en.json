@@ -10960,7 +10960,7 @@
   "pointSource.pkmw2.dayName": "ranking|Stage IV",
   "pointSource.pkmw2.task": "The top 100 chiefs of this stage with over 20,000 points get these by mail after the stage.",
   "pointSource.pkmw3.dayName": "ranking|Total",
-  "pointSource.pkmw3.task": "The top 100 chiefs of the Total Ranking get these by mail after the event. Chiefs who reach 40,000,000 points get the permanent Name Card too.",
+  "pointSource.pkmw3.task": "The top 100 chiefs of the Total Ranking get these by mail after the event.",
   "item.harvest-avatar-frame.name": "Avatar frame, name not seen",
   "item.harvest-nameplate.name": "Nameplate, name not seen",
   "item.hopes-villa.name": "Hope's Villa",

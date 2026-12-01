@@ -1592,7 +1592,14 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
       const sources = pointSourcesForDay(partId, day);
       const name = dayNameOf(partId, day);
       const points = sources.length ? tabFromFold('points', pointsList(partId, sources, true)).html : '';
-      const targets = bandPage(partId, view, 'targets', 'Stage ' + day);
+      // The day's targets on one line, as Kasia's wish milestones: a gift at each target, its rewards shown when
+      // tapped or hovered, as the Fertile Symphony board shows its chests (Roxanne, 1 Dec 20:28).
+      const stageRows = rowsByLabel(rewardsOf(partId, 'targets').filter(row => row.band === 'Stage ' + day));
+      const targets = stageRows.length ? '<div class="wish-house"><div class="wish-milestones target-line">' +
+        stageRows.map(([words, rows]) => `<button type="button" class="wish-milestone target-point">` +
+          `<img class="target-gift" src="${escapeForPage(imageUrl('packs/gift'))}" alt="">` +
+          `<span class="fs-pop"><span class="fs-pop-tiles">${rows.map(rewardTile).join('')}</span></span>` +
+          `<span>${escapeForPage(Number(words.replace(/,/g, '')) ? rewardAmount(Number(words.replace(/,/g, ''))) : words)}</span></button>`).join('') + '</div></div>' : '';
       const ranking = bandPage(partId, view, 'ranking', day === 4 ? 'Stage IV' : 'Days 1–3, 5–7');
       return { id: 'day-' + day, label: 'Day ' + day, labelHtml: `<span class="leaf-day">${leaf}<b>${day}</b></span>`,
         html: page('meadows', (name ? `<div class="reward-sub">${escapeForPage(name)}</div>` : '') + points +
@@ -1600,7 +1607,9 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
           (ranking ? `<div class="reward-sub">Ranking</div>${ranking}` : '')) };
     });
     const total = bandPage(partId, view, 'ranking', 'Total');
-    return days.concat(total ? [{ id: 'total', label: 'Total', html: page('meadows', `<div class="reward-sub">Total Ranking</div>${total}`) }] : []);
+    // The Name Card is the total's target: the game's banner at the top, then the total ranking (capture, 143941/946).
+    return days.concat(total ? [{ id: 'total', label: 'Total',
+      html: page('meadows', targetBanner('meadows-name-card', 'Name Card', 40000000) + total) }] : []);
   }
   const defaults = partTabs(partId, options);
   const tab = (id: string) => defaults.find(one => one.id === id);

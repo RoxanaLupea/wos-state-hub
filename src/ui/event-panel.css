@@ -1281,6 +1281,19 @@
 .event-folds .festival-page { margin-top: 0; }
 .part-sections + .event-folds .tab-page > .rank-tabs:first-child { margin-top: -10px; }
 .festival-menu > .dish-grid:first-child { margin-top: -2px; }
-.festival-menu .reward-sub { margin: calc(var(--panel-section-gap) - 6px) 0 calc(var(--panel-title-gap) - 4px);
+.festival-page > .reward-sub:first-child, .festival-page > .target-banner:first-child { margin-top: 0; }
+.festival-page .reward-sub { margin: calc(var(--panel-section-gap) - 6px) 0 calc(var(--panel-title-gap) - 4px);
   font-size: 14px; line-height: 18px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text); }
 .festival-menu .dish-note { margin: var(--panel-title-gap) 0 0; font-size: 10.5px; font-weight: 400; line-height: 1.45; color: var(--text-muted); text-wrap: pretty; }
+
+/* King of the Meadows' targets: Kasia's milestone line, a gift at each target; tapping or hovering one shows its rewards
+   in the Fertile Symphony board's pop-up, kept inside the panel at both ends. */
+.target-point { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.target-gift { width: 14cqw; height: 14cqw; object-fit: contain; }
+.target-point:hover .fs-pop, .target-point:focus .fs-pop { display: flex; }
+.target-point { outline: none; }
+.target-point .fs-pop { top: calc(100% + 4px); width: auto; white-space: nowrap; }
+.target-point:focus .target-gift { filter: drop-shadow(0 0 6px var(--event-color)); }
+.target-point .fs-pop-tiles { flex-wrap: nowrap; }
+.target-point:first-child .fs-pop { left: 0; transform: none; }
+.target-point:last-child .fs-pop { left: auto; right: 0; transform: none; }
