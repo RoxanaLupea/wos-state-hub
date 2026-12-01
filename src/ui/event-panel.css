@@ -676,14 +676,13 @@
 .info-tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--tab-color); }
 /* A special event's parts (Harvests and Feasts, Roxanne 1 Dec): the event's tabs, each one its logo alone and the open
    one its logo and name, underlined in the event's colour as any open tab. */
-.info-tabs.part-tabs { gap: 5px; margin-top: 10px; justify-content: space-between; }
-.part-tab { display: inline-flex; align-items: center; gap: 5px; padding: 5px 0 6px; }
-.part-tab .event-icon, .part-tab svg { width: 26px; height: 26px; object-fit: contain; flex: none; opacity: 0.75; }
+/* Icons only, each sharing the row evenly so the whole width is easy to tap. */
+.info-tabs.part-tabs { gap: 0; margin-top: 10px; }
+.part-tab { flex: 1 1 0; min-width: 0; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; padding: 6px 0 8px; }
+.part-tab .event-icon, .part-tab svg { width: 30px; height: 30px; object-fit: contain; flex: none; opacity: 0.75; }
 .part-tab[aria-selected="true"] .event-icon, .part-tab[aria-selected="true"] svg { opacity: 1; }
 @media (hover: hover) { .part-tab:hover .event-icon, .part-tab:hover svg { opacity: 1; } }
 /* All the parts stay in sight, on every screen: the open one's name on as many short lines as it needs. */
-.part-tab span { white-space: normal; max-width: 104px; line-height: 1.15; font-size: 10.5px; letter-spacing: 0.03em; text-align: left; }
-@media (max-width: 999.98px) { .part-tab span { max-width: 78px; } }
 /* What the open part holds: the second level of tabs, written as the reward pages' second row (words, not capitals, no
    line under the row), all in sight, wrapping instead of scrolling out of the panel. */
 .info-tabs.part-sections { flex-wrap: wrap; justify-content: center; column-gap: 0; border-bottom: none; margin: 4px 0 6px; }
@@ -1161,7 +1160,7 @@
 .part-rules summary { font-size: 11.5px !important; }
 /* Menu: the dishes two to a line, their ingredients (pictures to come) and points; the requests. */
 .dish-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 4px 0 10px; }
-.dish { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; padding: 8px 4px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); }
+.dish { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; padding: 0 4px; }
 .dish-picture { width: 72px; height: 72px; object-fit: contain; }
 .dish b { font-size: 13.5px; line-height: 1.15; }
 .dish small { font-size: 10.5px; line-height: 1.25; color: var(--text-muted); }
@@ -1267,9 +1266,21 @@
 .dish-prize b { font-size: 13.5px; color: var(--text); }
 .dish-prize em { font-style: normal; font-weight: 800; color: #8fdc6a; }
 /* The game's guaranteed-prize banner (King of the Meadows, the Menu), at the top of the ranking. */
-.target-banner { display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-items: center; margin: 2px 0 12px; padding: 9px 12px; }
+.target-banner { display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-items: center; margin: var(--panel-top) 0 var(--panel-title-gap); padding: 9px 12px; }
 .target-banner-picture { width: 56px; height: 50px; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3)); }
 .target-banner-words { display: flex; flex-direction: column; gap: 3px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45); }
 .target-banner-words span { font-size: 11px; font-weight: 700; line-height: 1.3; }
 .target-banner-words em { font-style: normal; color: #fff3c4; }
 .target-banner-words b { font-size: 14.5px; font-weight: 900; }
+
+/* The open part's name under the icons, then the panel's own spaces, measured on the letters:
+   15px from the icons' line to the name, 15px from the name to the words under it. */
+.event-page .part-name { margin: calc(var(--panel-top) - 11px) 0 calc(var(--panel-title-gap) - 22px); justify-content: center; }
+/* The festival's pages: 15px from the words above to the first thing, 25px between sections, 15px from a
+   section's title to its content; a title is the reward pages' title inside a section. */
+.event-folds .festival-page { margin-top: 0; }
+.part-sections + .event-folds .tab-page > .rank-tabs:first-child { margin-top: -10px; }
+.festival-menu > .dish-grid:first-child { margin-top: -2px; }
+.festival-menu .reward-sub { margin: calc(var(--panel-section-gap) - 6px) 0 calc(var(--panel-title-gap) - 4px);
+  font-size: 14px; line-height: 18px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text); }
+.festival-menu .dish-note { margin: var(--panel-title-gap) 0 0; font-size: 10.5px; font-weight: 400; line-height: 1.45; color: var(--text-muted); text-wrap: pretty; }

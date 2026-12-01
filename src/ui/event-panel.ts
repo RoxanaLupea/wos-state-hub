@@ -1569,10 +1569,9 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     const targets = daily.length ? '<div class="range-lines">' + rowsByLabel(daily).map(([words, rows]) =>
       `<div class="reward-row"><span class="reward-label">${escapeForPage(words.replace('2,500', '2.5K'))}</span>` +
       `<span class="reward-items">${rows.map(rewardTile).join('')}</span></div>`).join('') + '</div>' : '';
-    // The rules without what the page already draws: the recipes, the dishes' points, the urgent dishes and the requests
-    // ("Why are you repeating them in the rules?").
-    const rules = partRules(partId).replace(/<span class="note-line">[^<]*(takes 2|Each dish handed in|two dishes are Urgent|ask their alliance)[^<]*<\/span>/g, '')
-      .replace(/<p class="points-note">\s*<\/p>/g, '');
+    // No rules here, only the note on what is left when the cooking ends (Roxanne, 1 Dec 20:16).
+    const leftover = /<span class="note-line">([^<]*When the cooking ends[^<]*)<\/span>/.exec(partRules(partId))?.[1] ?? '';
+    const rules = leftover ? `<p class="points-note dish-note">${leftover}</p>` : '';
     return [
       { id: 'dishes', label: 'Dishes', html: page('menu', dishes + requests +
         (targets ? `<div class="reward-sub">Target Points</div>${targets}` : '') + rules) },
@@ -1885,14 +1884,16 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
   const tabKey = (id: string) => pickedPart ? `part:${pickedPart.id}|${id}` : id;
   const iconTab = (key: string, label: string, icon: string, picked: boolean) =>
     `<button type="button" class="info-tab part-tab" role="tab" data-info-tab="${escapeForPage(key)}"` +
-    ` aria-selected="${picked}" aria-label="${escapeForPage(label)}">${icon}` +
-    (picked ? `<span>${escapeForPage(label)}</span>` : '') + '</button>';
+    ` aria-selected="${picked}" aria-label="${escapeForPage(label)}">${icon}</button>`;
   const partTabsHtml = parts.length || festivalTabs.length
     ? `<div class="info-tabs part-tabs" role="tablist" style="--tab-color:${escapeForPage(color)}">` +
       festivalTabs.filter(tab => tab.id !== 'pack').map(tab => iconTab(tab.id, tab.label, tab.icon, tab === pickedFestivalTab)).join('') +
       parts.map(part => iconTab(`part:${part.id}`, eventTypeName(part.id), eventIcon(part.id), part === pickedPart)).join('') +
       festivalTabs.filter(tab => tab.id === 'pack').map(tab => iconTab(tab.id, tab.label, tab.icon, tab === pickedFestivalTab)).join('') +
-      '</div>'
+      '</div>' +
+      // Icons only on top; the open one's name under them (Roxanne, 1 Dec 20:17).
+      (pickedPart || pickedFestivalTab
+        ? `<h3 class="panel-title part-name">${escapeForPage(pickedPart ? eventTypeName(pickedPart.id) : pickedFestivalTab!.label)}</h3>` : '')
     : '';
 
   const openTab = pickedFestivalTab ?? shownTabs.find(tab => tab.id === openTabId) ?? shownTabs[0];
