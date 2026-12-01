@@ -443,6 +443,10 @@
     "imageFile": "items/chief-gear-material-chest.png"
   },
   {
+    "id": "random-chief-charm-material-chest",
+    "imageFile": "items/random-chief-charm-material-chest.png"
+  },
+  {
     "id": "polishing-solution",
     "imageFile": "items/polishing-solution.png"
   },

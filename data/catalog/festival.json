@@ -193,7 +193,7 @@
         "orange"
       ],
       [
-        "chief-gear-material-chest",
+        "chief-gear-materials-chest",
         5,
         2,
         "orange"
@@ -225,7 +225,7 @@
     ],
     [
       [
-        "chief-charm-material-chest",
+        "random-chief-charm-material-chest",
         2,
         2,
         "orange"
@@ -243,7 +243,7 @@
         "orange"
       ],
       [
-        "chief-gear-material-chest",
+        "chief-gear-materials-chest",
         1,
         25,
         "purple"
@@ -423,5 +423,15 @@
       "icon": "purchase-pack",
       "words": "Buy a 2.5K pack or higher"
     }
+  ],
+  "tablePictures": [
+    "items/extra-course-lavish",
+    "items/extra-course-exquisite",
+    "items/extra-course-gourmet",
+    "items/extra-course-deluxe"
+  ],
+  "feastNotes": [
+    "Be in the alliance when the Menu is settled to join its feast. Leave during the feast and you can rejoin before it ends.",
+    "You are linked to your alliance when the event starts: only that alliance gets your Alliance Dining Points."
   ]
 }

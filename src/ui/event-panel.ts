@@ -1438,6 +1438,8 @@ function partTabs(partId: string, options: { dayOfEvent: number; rewardView: Rew
 interface FestivalData {
   dishes: { item: string; name: string; ingredients: [string, number][] }[];
   symphonyMissions: { icon: string; words: string }[];
+  tablePictures: string[];
+  feastNotes: string[];
   dishPoints: number;
   favoredPoints: number;
   requests: { perDay: number; atATime: number; sendPoints: number };
@@ -1714,17 +1716,22 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
   }
   if (partId === 'harvest-feast') {
     // The venues placed as the game's map (Roxanne, 1 Dec 22:16): No. 1 at the top across the page, No. 2-3 on the left
-    // and No. 4-10 on the right under it. Each is her picture with the game's ribbon over its foot (No. 1 orange, the
-    // others purple), and the tables it sets under it. Then what each kind of table can give. Its packs are in Packs.
+    // and No. 4-10 on the right under it. Each is her picture with its name written in the picture's awning and its
+    // rank under it (22:19), then the tables it sets, each drawn as its table with the count.
+    const table = (kind: number, className: string) =>
+      `<img class="${className}" src="${escapeForPage(imageUrl(FESTIVAL.tablePictures[kind]))}" alt="${escapeForPage(FESTIVAL.tableKinds[kind])}" title="${escapeForPage(FESTIVAL.tableKinds[kind])}">`;
     const venues = FESTIVAL.venues.map((venue, index) =>
-      `<div class="fe-venue${index === 0 ? ' fe-first' : ''}"><img src="${escapeForPage(imageUrl(venue.picture))}" alt="">` +
-      `<div class="fe-ribbon"><span>${escapeForPage(venue.rank)}</span><b>${escapeForPage(venue.name)}</b></div>` +
+      `<div class="fe-venue${index === 0 ? ' fe-first' : ''}"><div class="fe-card"><img src="${escapeForPage(imageUrl(venue.picture))}" alt="">` +
+      `<span class="fe-name">${escapeForPage(venue.name)}</span></div><span class="fe-rank">${escapeForPage(venue.rank)}</span>` +
       '<span class="fe-tables">' + venue.tables.map((count, kind) =>
-        `<span>${escapeForPage(FESTIVAL.tableKinds[kind])} <b>${count}</b></span>`).join('') + '</span></div>').join('');
-    const tables = FESTIVAL.tableKinds.map((kind, index) =>
-      `<div class="fe-table"><b>${escapeForPage(kind)}</b><div class="fe-rewards">` + FESTIVAL.tableRewards[index].map(([item, count, rate, tile]) =>
+        `<span>${table(kind, 'fe-table-picture')}<b>${count}</b></span>`).join('') + '</span></div>').join('');
+    const tables = FESTIVAL.tableRewards.map((rewards, index) =>
+      `<div class="fe-table">${table(index, 'fe-table-label')}<div class="fe-rewards">` + rewards.map(([item, count, rate, tile]) =>
         `<span class="fe-reward">${tileFor(item, count, tile)}<small>${rate}%</small></span>`).join('') + '</div></div>').join('');
-    return [{ id: 'feast', label: 'Harvest Festival', html: page('feast', `<div class="fe-venues">${venues}</div><div class="reward-sub">What a table gives</div>${tables}` + partRules(partId)) }];
+    // No rules: only what the page can't show, as notes (22:19): who may join a feast, and the event's alliance link.
+    const notes = FESTIVAL.feastNotes.map(note => `<p class="points-note part-note">${escapeForPage(note)}</p>`).join('');
+    return [{ id: 'feast', label: 'Harvest Festival', html: page('feast', `<div class="fe-venues">${venues}</div>` +
+      `<div class="reward-sub">What a table gives</div>${tables}${notes}`) }];
   }
   return null;
 }
