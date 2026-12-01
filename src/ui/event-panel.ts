@@ -1535,8 +1535,14 @@ function festivalPacksPage(): string {
 // The game's guaranteed-prize banner, at the top of the ranking (Roxanne, 1 Dec 20:03: "That's how we tell people that
 // they get a skin or a card guaranteed at a target point", "and it ... sits at the top").
 function targetBanner(itemId: string, prize: string, target: number): string {
-  // The site's coloured glass, as the panels and Next up tiles have it, in the banner's orange.
-  return `<div class="target-banner glass" style="${tintedPanelStyle('#F0B23A', '#D9702A')}">${itemPicture(itemId, 'target-banner-picture')}` +
+  // Glass as a texture, not as see-through: the site's glass edge, light line and blur,
+  // with the game's orange filling the whole banner and a light sheen across it.
+  const orange = '#F0A63A';
+  const deepOrange = '#D9702A';
+  const bannerStyle = 'background:linear-gradient(160deg,rgba(255,255,255,0.22),rgba(255,255,255,0) 45%),' +
+    `linear-gradient(90deg,${colorWithAlpha(orange, 0.78)},${colorWithAlpha(deepOrange, 0.62)}),var(--glass);` +
+    `box-shadow:inset 0 1px 0 rgba(255,255,255,0.4),inset 0 -3px 0 ${colorWithAlpha(deepOrange, 0.85)},0 10px 26px ${colorWithAlpha(orange, 0.18)};`;
+  return `<div class="target-banner glass" style="${bannerStyle}">${itemPicture(itemId, 'target-banner-picture')}` +
     '<div class="target-banner-words">' +
     `<span>Reach target points requirements for guaranteed <em>Permanent</em> ${escapeForPage(prize)}</span>` +
     `<b>Target Points: ${target.toLocaleString('en-US')}</b></div></div>`;
