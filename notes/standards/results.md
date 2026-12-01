@@ -120,3 +120,9 @@ Applies to every event and page. A page or event never draws this element anothe
 
 - An opponent is recorded as its state and its alliance, written as text; opponent
   alliances are not added to the site's alliances (23 Nov).
+
+## Writing results straight to the database
+- Write them exactly as the site's own form saves them, so the card shows them: for SvS, the days given
+  (points_ours_N, points_theirs_N) and the totals as their sums (points_ours, points_theirs); preparation is left empty
+  until all five days are in (main.ts, the SvS save). 1 Dec: Day I of 1458 vs 1453 was first saved without the totals
+  and the card showed nothing.
