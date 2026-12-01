@@ -1216,9 +1216,12 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
         `${isDashedBelow(index - 1) ? ' dash-top' : ''}${isDashedBelow(index) ? ' dash-bottom' : ''}"` +
         ` style="--side-top:${fadePiece(partTypeId, sideAt(index - 0.5), sideAt(index))};` +
         `--side-bottom:${fadePiece(partTypeId, sideAt(index), sideAt(index + 0.5))}">` +
+        // Its line starts with a circle under its logo, as the ticket lines do (Roxanne, 1 Dec 19:02: "Kasia's line
+        // starts with a purple circle").
         (state === 'start'
           ? `<span class="tree-side-logo" title="${escapeForPage(eventTypeName(partTypeId))}">` +
-            `${eventIcon(partTypeId)}</span>` : '') +
+            `${eventIcon(partTypeId)}</span>` +
+            `<span class="tree-side-start" style="background:${fadeColorAt(partTypeId, sideAt(index))}"></span>` : '') +
         (row.isSideStep
           ? `<span class="tree-side-dot" style="background:${fadeColorAt(partTypeId, sideAt(index))}"></span>` : '') +
         (state === 'end'
