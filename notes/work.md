@@ -28,7 +28,11 @@ Shown to her as mockups, not built (her rule now: a layout change is shown as a 
 - A: Timeline, Packs and the parts' logos in one row. Too wide: 358 px of 330 on the phone, 467 with Kasia's name
   open; 493 of 410 on the laptop. The row scrolls.
 - B: Timeline and Packs on the first line, the logos on a line under them. Fits everywhere.
-Waiting on her: A or B (or her own way), and whether each part with its own dates (Menu, King of the Meadows with its
+Her answer (1 Dec 12:37): Timeline and Packs are icons too, one row of icons: "timeline impacts really can be icons ...
+we have so many gifts, icons in game that it's not hard to get a gift for packs and a timeline." Inherit what the site
+already has: the gift the calendar draws on pack bars for Packs; for Timeline, an icon the site already uses, or one
+from the game. Mock it up first (phone, laptop, monitor) and show it; nothing built before her yes.
+Waiting on her: whether each part with its own dates (Menu, King of the Meadows with its
 stages under it, Kasia, the feast) gets its own line with a dot at its start and end, Rally/Fertile/Top-up/Quest off
 the timeline. Also asked: should the festival's dates become 24 Nov - 2 Dec 00:01 so it ends with the feast (a
 database change: needs her clear yes).
