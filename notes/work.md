@@ -77,7 +77,9 @@ be mocked up for the phone before anything is built:
   Extra Course. Logos (her, 19:26): the cart is Fertile Blessing, the pumpkin house is Hope's Villa ("the decoration"),
   the cloche is Extra Course. Extra Course runs 1 Dec to 3 Dec 00:00 (her timer). The Extra Course cards: the game's
   layout on the site's glass ("the layout is good, but it has to be the same glassy thing"), in Packs with the others.
-  Mockup 02 redone to all of that (19:30).
+  Her rule (19:33): "we already defined how packs look, we're adding a new type on the last one": Extra Course uses the
+  defined pack card (snow, no title, no %, grade colour), only the table and "+" are new; the three packs are switched
+  with the defined pack picker (logos on top). Mockup 02 rebuilt that way (19:40).
   The ranking (18:19): "2 tabs, personal and alliance, with all of them displayed, not a million tabs for each rank".
 - 05-06 Gourmet Rally: no Rules/Rewards split; all the things we can get, its 3 kinds, first; the rules at the end in
   smaller text ("this is how the event works ... the things that you get for free and buy, and the other information is
