@@ -1003,6 +1003,11 @@ export interface TimesAtRow {
 
 export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesAt?: TimesAtRow): string {
   let rows = tree.rows;
+  // A festival's packs on its timeline, where its parts' lines go, between the dates and the main line (Roxanne, 2 Dec:
+  // "I want to see the packs in the main timeline", "on the page where the lines go"): each pack the Packs tab's line
+  // as it is, its logo and a dot where it starts, a cap where it ends.
+  const packLines = rows[0]?.eventTypeId === 'harvest-festival' ? FESTIVAL.packs.map(pack => ({ ...pack,
+    startMinute: Date.parse(pack.start + 'T00:00:00Z') / 60000, endMinute: Date.parse(pack.end + 'T00:00:00Z') / 60000 })) : [];
   const side = tree.side;
   // A shop that stays open after the event (Flame and Fangs, Roxanne 27 Nov night: "the shop being
   // available for an extra day, we show that with a dotted line"): the event's end is a step with
@@ -1241,10 +1246,22 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
     const rowDay = shownDayOf(row.minute);
     const isNewDay = index === 0 || shownDayOf(rows[index - 1].minute) !== rowDay;
 
+    // A pack starts on the first row at or after its start and ends on the first at or after its end (the last row when
+    // it runs past the timeline: Extra Course).
+    const packCells = !packLines.length ? '' : '<span class="tree-packs">' + packLines.map(pack => {
+      const from = rows.findIndex(one => one.minute >= pack.startMinute);
+      let to = rows.findIndex(one => one.minute >= pack.endMinute && !one.isSideRow);
+      if (to === -1) to = rows.length - 1;
+      const state = from === -1 || index < from || index > to ? '' : index === from ? 'start' : index === to ? 'end' : 'middle';
+      return `<span class="pk-line${state ? ' ' + state : ''}" style="--c:${escapeForPage(pack.colour)}">` +
+        (state === 'start' ? `<span class="pk-logo" title="${escapeForPage(pack.name)}"><img src="${escapeForPage(imageUrl(pack.logo))}" alt=""></span><span class="pk-dot"></span>` : '') +
+        (state === 'end' ? '<span class="pk-cap"></span>' : '') + '</span>';
+    }).join('') + '</span>';
+
     const inside = `<span class="tree-when">` +
       (isNewDay && !repeatsTime ? `<b>${escapeForPage(shortDayText(rowDay))}</b>` : '') +
       (repeatsTime ? '' : `<span>${escapeForPage(clockText(row.minute))}</span>`) + '</span>' +
-      sideCell + (openingColumns.length ? openingCells(index) : '') + mainLine +
+      packCells + sideCell + (openingColumns.length ? openingCells(index) : '') + mainLine +
       `<span class="tree-label${row.level === 0 && !row.isEndRow ? ' main' : ''}${row.isStage ? ' stage' : ''}` +
       `${eventTypeById(row.eventTypeId)?.instructionSteps && row.level > 0 ? ' instructions' : row.detail ? ' heading' : ''}` +
       `${row.isSideRow || row.isEndRow ? ' side-row' : ''}"` +
@@ -1306,7 +1323,7 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
 
   const dotColors = isPlan || dottedFrom >= 0
     ? ` style="--dots-from:${eventTypeColor(mainEventTypeId)};--dots-to:${eventTypeColorEnd(mainEventTypeId)}"` : '';
-  return `<div class="event-tree${side ? ' has-side' : ''}` +
+  return `<div class="event-tree${side ? ' has-side' : ''}${packLines.length ? ' has-packs' : ''}` +
     `${openingColumns.length ? ' has-two-sides' : ''}${dotColors ? ' has-gap-dots' : ''}"${dotColors}>${body}</div>`;
 }
 
