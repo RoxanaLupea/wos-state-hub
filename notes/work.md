@@ -75,6 +75,15 @@ be mocked up for the phone before anything is built:
   hell you did here"; "You didn't even generate all the things"). Day 1 to Day 7, each day: the points (moved here from
   the timeline), the day's target points with them, and that day's ranking rewards; then the total, which gives the
   event's card ("one of the big things from the event").
+- 14-16 Fertile Symphony ("I think, is the Matrix"): drawn like in game; tapping, hovering or clicking each item tells
+  its mission; and the rewards for each, with what the total gives at the end. One screen, no Rules/Rewards/Missions.
+- 17-18 Top-up Benefits: the same, one screen, drawn like in game, and explicit: "This is how much we want to top up
+  to get this."
+- 19 Gourmet Quest: "I have no idea what a gourmet quest is" (the Gourmet Bags from what we do?). If so, drawn like in
+  game: the 4 things that give the pouches, each drawn with how many pouches it gives.
+- 20 Harvest Festival (the feast): "I don't understand why it's written like that when we have the visual graphics":
+  displayed like in game.
+- "None of these have to be rules, rewards, missions ... Everything should be in one screen."
 The icon row (Timeline, Packs, the parts' logos) is built and live (1 Dec 17:00); see standards/event-panel.md.
 
 Pushed with this handover (her facts and her rules, nothing of layout):
