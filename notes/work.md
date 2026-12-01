@@ -13,8 +13,10 @@ idea, bug and question is a Jira ticket (project WSH). Update this file whenever
    them as a whole and only add them once in the calendar and filters" (like Frosty Fortune and TAL). Found: King of the
    Meadows and Kasia's Wish House are separate events in the catalog (the game lists them under Harvests and Feasts);
    the other eight parts are parts already, but the panel holds only Packs. Next: the whole event's panel on Frosty
-   Fortune's and TAL's model, shown before building. Also split in the catalog, though the old app had each as one:
-   Armament (Fire Crystal, Design Plan) and Officer Project (Essence Stone, Charm Design).
+   Fortune's and TAL's model, shown before building. Armament and Officer Project become one event each with a tab per
+   version (her choice, 1 Dec; standards/event-panel.md, "One event, many tabs").
+   Her 1 Dec 02:00-02:08 screenshots (not filed yet): Frostfire Mine (guide, rewards, overview, registration times) and
+   Dawn of Wisdom (Top-up Center, Expert Treasure Packs 1-5, ends 3 Dec 00:00 UTC).
 
 1. Icefire Warhymn League, branch wip-icefire (events/icefire-warhymn-league.md).
    - Redo its timeline on TAL's model, with ticket lines for its predictions (standards/timeline.md, rules 5 and 6).
