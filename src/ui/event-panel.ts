@@ -1500,15 +1500,6 @@ function rowsByLabel(rows: RewardRow[]): [string, RewardRow[]][] {
   return groups;
 }
 
-function totalTiles(parts: [RewardRow[], number][]): string {
-  const totals: { row: RewardRow; quantity: number }[] = [];
-  for (const [rows, times] of parts) for (const row of rows) {
-    const known = totals.find(one => one.row.itemId === row.itemId);
-    if (known) known.quantity += row.quantity * times; else totals.push({ row, quantity: row.quantity * times });
-  }
-  return totals.map(one => rewardTile({ ...one.row, quantity: one.quantity })).join('');
-}
-
 // Harvests and Feasts' Packs (Roxanne, 1 Dec 19:17-19:39): a timeline of when each pack is on (a line each, its logo where
 // it starts), then the pack picker packs with types use, its logos on top, and the pack cards we have.
 function festivalPacksPage(): string {
@@ -1654,9 +1645,11 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
         : one.id === 'missions' ? { ...one, html: page('missions', missionLines) } : one);
   }
   if (partId === 'harvest-fertile-symphony') {
-    // The game's board: 5 rows of 3 missions (in the order of her recording; which cell holds which is not recorded),
-    // a chest at each row's end and under each column, the Fertile Treasure in the corner. Tapping a cell shows its
-    // mission; under the board, the Treasure and everything the board gives.
+    // The game's board (Roxanne, 1 Dec 21:23): 5 rows of 3 missions, each drawn with the game's own icon and its words,
+    // a little wider than tall; a pouch at each row's end and under each column; the Fertile Treasure (the turkey in
+    // the hat) in the corner. Tapping or hovering any of them shows what it gives, as the game's list: picture, name,
+    // count. Nothing under the board: no totals, no rules. The missions stand in the order of her recording, row by
+    // row, as their icons show (1 Dec 01:36).
     const missions = rowsByLabel(rewardsOf(partId, 'missions'));
     const chests = new Map(rowsByLabel(rewardsOf(partId, 'targets')));
     const treasure = chests.get('Fertile Treasure') ?? [];
@@ -1664,19 +1657,27 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     const leftChest = chests.get('Left and middle column chests') ?? [];
     const rightChest = chests.get('Right column chest') ?? [];
     if (missions.length !== 15) return null;
-    const pouch = `<img class="fs-pouch" src="${escapeForPage(imageUrl('items/fertile-symphony-chest'))}" alt="">`;
-    const pop = (words: string, rows: RewardRow[]) =>
-      `<span class="fs-pop">${words ? `<b>${escapeForPage(words)}</b>` : ''}<span class="fs-pop-tiles">${rows.map(rewardTile).join('')}</span></span>`;
-    const cell = ([words, rows]: [string, RewardRow[]]) =>
-      `<button type="button" class="fs-cell">${rows.map(rewardTile).join('')}${pop(words, rows)}</button>`;
-    const chest = (rows: RewardRow[], kind: string) => `<button type="button" class="fs-cell fs-chest ${kind}">${pouch}${pop('', rows)}</button>`;
+    const icons = ['arena', 'troop-power', 'alliance-contribution', 'recruit-heroes', 'log-in', 'alliance-chests',
+      'chief-stamina', 'building-power', 'online-rewards', 'intel-missions', 'gather', 'speedup', 'alliance-help',
+      'polar-terror', 'purchase-pack'];
+    const picture = (file: string, className: string) =>
+      `<img class="${className}" src="${escapeForPage(imageUrl(file))}" alt="">`;
+    const pop = (rows: RewardRow[]) => '<span class="fs-pop">' + rows.map(row =>
+      `<span class="fs-pop-row">${itemPicture(row.itemId, 'fs-pop-picture')}<span>${escapeForPage(itemName(row.itemId))}</span>` +
+      `<b>${escapeForPage(rewardAmount(row.quantity))}</b></span>`).join('') + '</span>';
+    const cell = ([words, rows]: [string, RewardRow[]], index: number) =>
+      `<button type="button" class="fs-cell">${picture('festival/fertile-mission-' + icons[index], 'fs-icon')}` +
+      `<span class="fs-words">${escapeForPage(words)}</span>${pop(rows)}</button>`;
+    const chest = (rows: RewardRow[], kind: string, file = 'items/fertile-symphony-chest') =>
+      `<button type="button" class="fs-chest ${kind}">${picture(file, 'fs-pouch')}${pop(rows)}</button>`;
     let board = '';
-    for (let row = 0; row < 5; row++) board += missions.slice(row * 3, row * 3 + 3).map(cell).join('') + chest(rowChest, 'fs-row-chest');
-    board += chest(leftChest, '') + chest(leftChest, '') + chest(rightChest, '') + chest(treasure, 'fs-treasure');
-    const all = totalTiles([...missions.map(([, rows]) => [rows, 1] as [RewardRow[], number]), [rowChest, 5], [leftChest, 2], [rightChest, 1], [treasure, 1]]);
-    return [{ id: 'board', label: 'Fertile Symphony', html: page('symphony', `<div class="fs-board">${board}</div>` +
-      `<div class="reward-sub">Complete all missions: Fertile Treasure</div><div class="fs-line">${treasure.map(rewardTile).join('')}</div>` +
-      `<div class="reward-sub">The whole board gives</div><div class="fs-line">${all}</div>` + partRules(partId)) }];
+    for (let row = 0; row < 5; row++) {
+      board += missions.slice(row * 3, row * 3 + 3).map((one, column) => cell(one, row * 3 + column)).join('') +
+        chest(rowChest, 'fs-row-chest');
+    }
+    board += chest(leftChest, 'fs-column-chest') + chest(leftChest, 'fs-column-chest') + chest(rightChest, 'fs-column-chest') +
+      chest(treasure, 'fs-treasure', 'events/fertile-symphony');
+    return [{ id: 'board', label: 'Fertile Symphony', html: page('symphony', `<div class="fs-board">${board}</div>`) }];
   }
   if (partId === 'harvest-top-up') {
     // The game's track: each step says how much to top up in all and what it gives; the last one stands out.

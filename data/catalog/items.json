@@ -1227,7 +1227,8 @@
     "id": "football"
   },
   {
-    "id": "skin-token"
+    "id": "skin-token",
+    "imageFile": "items/skin-token.png"
   },
   {
     "id": "twin-star-dice"

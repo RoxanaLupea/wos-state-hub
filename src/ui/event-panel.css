@@ -1189,20 +1189,36 @@
 .mission-pay { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
 .mission-icon { width: 20px; height: 20px; object-fit: contain; }
 /* Fertile Symphony: the game's board; tapping a cell shows what it is. */
-.fs-board { display: grid; grid-template-columns: repeat(3, 1fr) 0.8fr; gap: 6px; margin: 4px 0 14px; }
-.fs-cell { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border: 0; border-radius: 8px; background: linear-gradient(#f6e3c3, #e9cc9c); box-shadow: inset 0 -3px 0 rgba(120, 70, 30, 0.25); padding: 0; cursor: pointer; }
-.fs-cell > .reward-tile { transform: scale(0.85); }
-.fs-chest { background: transparent; box-shadow: none; }
-.fs-treasure { background: linear-gradient(#f2b84b, #c97b2a); }
-.fs-pouch { width: 78%; height: 78%; object-fit: contain; }
-.fs-treasure .fs-pouch { width: 92%; height: 92%; }
-.fs-pop { display: none; position: absolute; z-index: 5; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); width: 180px; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: #1d1a26; color: #fff; font-size: 12px; text-align: left; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5); }
-.fs-cell:hover .fs-pop, .fs-cell:focus .fs-pop { display: flex; }
-.fs-pop b { font-weight: 700; flex: 1; }
-.fs-pop-tiles { display: flex; gap: 4px; flex-wrap: wrap; }
-.fs-pop .reward-tile { width: 36px; height: 36px; flex: none; }
-.fs-line { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-.fs-line .reward-tile { flex: none; width: 52px; height: 52px; }
+/* Fertile Symphony, as the game draws it (Roxanne, 1 Dec 21:23): beige mission cells a little wider than tall, each the
+   game's icon and the mission's words; small pouches at the ends; the turkey in the hat in the corner. What each gives
+   opens in the site's glass, as the game's list. */
+.fs-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 13%; gap: 4px; margin: 0; }
+.fs-cell { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  aspect-ratio: 1.18; padding: 3px 4px; border: 0; border-radius: 6px; cursor: pointer; color: #6B3A1E;
+  background: linear-gradient(#F7E4C4, #EDD0A2); box-shadow: inset 0 -2px 0 rgba(120, 70, 30, 0.22); }
+.fs-icon { width: auto; height: 21px; max-width: 40%; object-fit: contain; flex: none; }
+.fs-words { font-size: 9px; line-height: 1.1; font-weight: 700; text-align: center; text-wrap: balance; }
+.fs-chest { position: relative; display: flex; align-items: center; justify-content: center; padding: 0; border: 0;
+  background: none; cursor: pointer; }
+.fs-pouch { width: 86%; height: auto; object-fit: contain; }
+.fs-column-chest .fs-pouch { width: 30%; }
+.fs-column-chest, .fs-treasure { padding-top: 4px; }
+.fs-treasure .fs-pouch { width: 100%; }
+.fs-pop { display: none; position: absolute; z-index: 5; top: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  width: 210px; flex-direction: column; padding: 4px 10px; border-radius: 12px; color: var(--text); text-align: left;
+  background: linear-gradient(135deg, rgba(240, 166, 58, 0.28), rgba(240, 166, 58, 0.06) 65%), rgba(46, 34, 44, 0.72);
+  border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+.fs-cell:hover .fs-pop, .fs-cell:focus .fs-pop, .fs-chest:hover .fs-pop, .fs-chest:focus .fs-pop { display: flex; }
+.fs-cell:focus, .fs-chest:focus { outline: none; }
+.fs-board > :nth-child(4n + 1) .fs-pop { left: 0; transform: none; }
+.fs-board > :nth-child(4n) .fs-pop, .fs-board > :nth-child(4n + 3) .fs-pop { left: auto; right: 0; transform: none; }
+.fs-board > :nth-last-child(-n + 8) .fs-pop { top: auto; bottom: calc(100% + 6px); }
+.fs-pop-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 12px; font-weight: 700; }
+.fs-pop-row + .fs-pop-row { border-top: 1px solid var(--glass-border); }
+.fs-pop-row > span { flex: 1; }
+.fs-pop-row > b { font-weight: 800; color: #B8E6A8; font-variant-numeric: tabular-nums; }
+.fs-pop-picture { width: 28px; height: 28px; object-fit: contain; flex: none; }
 /* Top-up Benefits: the game's track. */
 .tu-track { position: relative; display: flex; flex-direction: column; gap: 10px; margin: 4px 0 8px; }
 .tu-track::before { content: ''; position: absolute; left: 27px; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: var(--event-color); opacity: 0.6; }

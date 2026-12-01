@@ -161,4 +161,5 @@ tools/images/cut-her-picture.py (stickers to their dark outline, dishes and the 
 | items/meadows-name-card.png | Her picture (1 Dec 20:04, 2026-12-01-meadows-name-card.jpg), cut off white (dish mode) | King of the Meadows' Bees VS Beavers Name Card (permanent, 7-day and 3-day) |
 | items/rally-chef.png | The cheering chef (replaces the earlier picture) | Gourmet Rally decoration |
 | items/gear-boost-custom-chest.png | Her clean picture (her-pictures/harvests-and-feasts/2026-12-01-gear-boost-custom-chest.jpg) its tiny Mithril, Essence Stone and XP component taken out and the colours filled, then the site's own three pictures placed bigger in their spots, as the game's tile has them, and cut as a sticker | Kasia's 400, 600 and 1,000 wish milestones |
+| festival/fertile-mission-*.png (15) | Cut from her recording (harvests-and-feasts/2026-12-01-0136-fertile-symphony-missions.mp4, the frame at 22.5 s with the whole board in sight), each cell's beige made see-through | Fertile Symphony's 15 mission icons, in the order of her recording row by row |
 Not placed yet (where they go not known): scroll with a tower.
