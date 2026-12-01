@@ -8,7 +8,15 @@ icons = open('/home/claude/wos-state-hub/src/ui/icon-paths.ts').read()
 path = lambda name: re.search(r"'%s': '([^']*)'" % name, icons).group(1)
 SVG = ('<svg class="event-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"'
        ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>')
-TIMELINE, GIFT = SVG % path('calendar'), SVG % path('gift')
+import base64
+# The site's clock (the add-time button's) with three short lines, in the event's colour going to white, like the edit button.
+TIMELINE = ('<svg class="event-icon" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="timeline-tab-colour"'
+  ' x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--event-color)"/><stop offset="1" style="stop-color:'
+  ' var(--text)"/></linearGradient></defs><g fill="none" stroke="url(#timeline-tab-colour)" stroke-width="2.2"'
+  ' stroke-linecap="round" stroke-linejoin="round"><circle cx="11.5" cy="16" r="9.5"/><path d="M11.5 10.5V16l3.5 2.5"/>'
+  '<path d="M24 12h4M24 16h6M24 20h4"/></g></svg>')
+GIFT = ('<img class="event-icon" alt="" src="data:image/png;base64,' +
+        base64.b64encode(open('/tmp/hf-mock/gift.png', 'rb').read()).decode() + '">')
 
 MOCK = """([timelineSvg, giftSvg, open]) => {
   const body = document.querySelector('.event-page .event-page-body');
@@ -33,7 +41,13 @@ MOCK = """([timelineSvg, giftSvg, open]) => {
   Array.from(row.parentElement.children).slice(Array.from(row.parentElement.children).indexOf(row) + 1)
     .forEach(el => el.remove());
   if (open === 'timeline') timeline.forEach(el => row.after(el));
-  else { packs.querySelector('details')?.setAttribute('open', ''); row.after(packs); }
+  else {
+    // Shown as every Packs tab is: the tab's page, without the fold's own "Packs" heading.
+    const details = packs.querySelector('details'); details.setAttribute('open', '');
+    const page = document.createElement('div'); page.className = 'points-list tab-page pack-tab';
+    details.querySelector('summary')?.remove();
+    page.append(...Array.from(details.childNodes)); packs.replaceChildren(page); row.after(packs);
+  }
 }"""
 MEASURE = """() => { const row = document.querySelector('.event-page .part-tabs');
   return { row: Math.round(row.clientWidth), content: Math.round(row.scrollWidth),

@@ -49,6 +49,32 @@ check the site and the images at once, so every point comes with its screenshots
 3. Mockups: give her options to compare, rendered, not one version.
 4. King of the Meadows is "different from everything we have built on the site": one day's points shown for the whole
    event, and its rewards laid out as Day 1 through 4, then 5: "That's horrible. That's no."
+Her review of every tab on the phone (1 Dec 17:53; the 20 screenshots 01-20 from /tmp/hf-mock/every-tab.py), all to
+be mocked up for the phone before anything is built:
+- Order of the top row: Timeline, Harvest Festival Menu second, ..., Packs last.
+- 01 Timeline: "if we have lines on the calendar, then we have lines in the timeline". The orange line is Harvests and
+  Feasts; Harvest Festival Menu gets its own line between it and King of the Meadows; King of the Meadows a line of its
+  own to the right, starting under the Menu and running to the last day, with everything of it shifted right. "That's
+  very important." Its daily points leave the timeline (they go to the King of the Meadows tab, below).
+- 02 Packs: "very hard to read. I don't understand which packs come together or not ... each pack comes with its own
+  tab". A series from free to 50,000 is one pack; a single 50,000 is another. She thinks a 2,500 pack is missing from
+  the last one (she bought the first Hope's Villa pack) and that the island building is the missing item ("?").
+- 03-04 Harvest Festival Menu: rules and rewards "have no business being separate". Redraw it: the 6 dishes, each drawn
+  with its cost underneath and the points it gives (the chef hats: personal and alliance; "you have all the icons"), how
+  many points one liked item of the day gives, the daily target (2,500, with its reward). "100,000 K, I don't know what
+  that is" (the 125K row). The ranking is missing ("this is an important one"); the Menu's skin is one of the event's
+  two big prizes.
+- 05-06 Gourmet Rally: no Rules/Rewards split; all the things we can get, its 3 kinds, first; the rules at the end in
+  smaller text ("this is how the event works ... the things that you get for free and buy, and the other information is
+  just sitting in there"). The rewards label is wrong, "very big".
+- 07-11 Kasia's Wish House: starts with the Wish House (the rewards), then Wish Milestones ("perfect"; "I don't know
+  what the 400 images"), then the Make a Wish square, then the rules. Missions as small cards as in game ("login for a
+  day, you get this"), rewards a little smaller: "Just text, picture, it's bad." Packs 1-5 "are good"; the shop "also
+  looks good".
+- 12-13 King of the Meadows: one tab, King of the Meadows, no Rules/Rewards/Ranking/Target split ("I don't know what the
+  hell you did here"; "You didn't even generate all the things"). Day 1 to Day 7, each day: the points (moved here from
+  the timeline), the day's target points with them, and that day's ranking rewards; then the total, which gives the
+  event's card ("one of the big things from the event").
 The icon row (Timeline, Packs, the parts' logos) is built and live (1 Dec 17:00); see standards/event-panel.md.
 
 Pushed with this handover (her facts and her rules, nothing of layout):
