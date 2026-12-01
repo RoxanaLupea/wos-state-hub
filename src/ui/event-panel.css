@@ -1398,7 +1398,9 @@
 .fs-band-tiles .reward-tile { width: 48px; height: 48px; flex: none; }
 
 /* A festival's packs on its timeline: their three lines between the dates and the parts' line, as on the Packs tab. */
-/* Lines 20px apart, the timelines' standard distance. */
-.event-tree.has-side.has-packs .tree-row { grid-template-columns: 72px 60px 17px 24px 26px minmax(0, 1fr) 16px; }
-.event-tree.has-side.has-packs .tree-row .tree-label { grid-column: 5 / 7; }
-.tree-packs { display: grid; grid-template-columns: repeat(3, 20px); align-self: stretch; }
+/* Lines 20px apart, the timelines' standard distance: Hope's Villa, Kasia then Extra Course, Fertile Blessing, the main line. */
+.event-tree.has-side.has-packs .tree-row { grid-template-columns: 72px 20px 20px 20px 24px 26px minmax(0, 1fr) 16px; }
+.event-tree.has-side.has-packs .tree-row .tree-label { grid-column: 6 / 8; }
+.event-tree.has-packs .tree-side::before, .event-tree.has-packs .tree-side::after { left: 9px; }
+.event-tree.has-packs .tree-side-start, .event-tree.has-packs .tree-side-logo, .event-tree.has-packs .tree-side .tree-cap { left: 10px; }
+.event-tree.has-packs { margin-top: 12px; }

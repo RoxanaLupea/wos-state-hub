@@ -1248,7 +1248,7 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
 
     // A pack starts on the first row at or after its start and ends on the first at or after its end (the last row when
     // it runs past the timeline: Extra Course).
-    const packCells = !packLines.length ? '' : '<span class="tree-packs">' + packLines.map(pack => {
+    const packCell = (pack: typeof packLines[number]) => {
       const from = rows.findIndex(one => one.minute >= pack.startMinute);
       let to = rows.findIndex(one => one.minute >= pack.endMinute && !one.isSideRow);
       if (to === -1) to = rows.length - 1;
@@ -1256,12 +1256,22 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
       return `<span class="pk-line${state ? ' ' + state : ''}" style="--c:${escapeForPage(pack.colour)}">` +
         (state === 'start' ? `<span class="pk-logo" title="${escapeForPage(pack.name)}"><img src="${escapeForPage(imageUrl(pack.logo))}" alt=""></span><span class="pk-dot"></span>` : '') +
         (state === 'end' ? '<span class="pk-cap"></span>' : '') + '</span>';
-    }).join('') + '</span>';
+    };
+    // Left to right (Roxanne, 2 Dec 01:43): Hope's Villa; Kasia, then Extra Course on the same line after her; Fertile
+    // Blessing; then the main line.
+    const packNamed = (name: string) => packLines.find(pack => pack.name === name);
+    const hopesVilla = packNamed("Hope's Villa");
+    const extraCourse = packNamed('Extra Course');
+    const fertileBlessing = packNamed('Fertile Blessing');
+    const packsBefore = hopesVilla ? packCell(hopesVilla) : '';
+    const packsAfter = fertileBlessing ? packCell(fertileBlessing) : '';
+    const extraCourseCell = extraCourse ? packCell(extraCourse) : '';
+    const sharedCell = extraCourseCell && !sideStateAt(index) && !/pk-line"/.test(extraCourseCell) ? extraCourseCell : sideCell;
 
     const inside = `<span class="tree-when">` +
       (isNewDay && !repeatsTime ? `<b>${escapeForPage(shortDayText(rowDay))}</b>` : '') +
       (repeatsTime ? '' : `<span>${escapeForPage(clockText(row.minute))}</span>`) + '</span>' +
-      packCells + sideCell + (openingColumns.length ? openingCells(index) : '') + mainLine +
+      packsBefore + (packLines.length ? sharedCell : sideCell) + packsAfter + (openingColumns.length ? openingCells(index) : '') + mainLine +
       `<span class="tree-label${row.level === 0 && !row.isEndRow ? ' main' : ''}${row.isStage ? ' stage' : ''}` +
       `${eventTypeById(row.eventTypeId)?.instructionSteps && row.level > 0 ? ' instructions' : row.detail ? ' heading' : ''}` +
       `${row.isSideRow || row.isEndRow ? ' side-row' : ''}"` +
