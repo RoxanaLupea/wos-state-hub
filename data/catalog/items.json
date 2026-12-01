@@ -1265,9 +1265,7 @@
     "id": "iron-100k-unsecured",
     "imageFile": "items/iron.png"
   },
-  {
-    "id": "permanent-city-skin-harvest"
-  },
+  {"id": "permanent-city-skin-harvest", "imageFile": "items/permanent-city-skin-harvest.png"},
   {
     "id": "meadows-name-card"
   },

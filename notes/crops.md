@@ -144,7 +144,8 @@ tools/images/cut-her-picture.py (stickers to their dark outline, dishes and the 
 | items/personal-dining-points.png | Blue chef hat | Personal Dining Points |
 | items/alliance-dining-points.png | Gold chef hat with a banner | Alliance Dining Points |
 | packs/gift.png | Her gift picture (1 Dec, 1000129116.png), game background taken off (tools/images/cut-gift.py) | The Packs tab's icon on special events |
-| items/hopes-villa.png | Her picture (1 Dec, 1000129152.jpg), cut off white (tools/images/cut-her-picture.py, sticker) | Hope's Villa, the island building in Hope's Villa packs |
+| items/hopes-villa.png | Her pumpkin house (1 Dec, 2026-12-01-pack-logo-hopes-villa.jpg), cut off white | Hope's Villa, in Hope's Villa packs ("The pumpkin house is the decoration, which is the Hope Villa") |
+| items/permanent-city-skin-harvest.png | Her tree house with the crowned beaver (1 Dec 19:04, 2026-12-01-golden-kingdom-ruins-skin.jpg), cut off white | City Skin: Golden Kingdom Ruins (Permanent), the Menu's 125K reward |
 | items/fertile-symphony-chest.png | Her turkey bag (2026-12-01-turkey-bag.jpg), cut off white | Fertile Symphony's chests, at the end of each row and under each column |
 | items/harvest-day-leaf.png | Her maple leaf (2026-12-01-maple-leaf.jpg), cut off white | The day markers ("the leaf with 1, 2, 3"), King of the Meadows' days |
 | items/harvest-mount.png | The Top-up Benefits beaver (events/harvest-top-up.png, same picture) | The mount, Top-up Benefits' last reward |
