@@ -1245,10 +1245,10 @@
   },
   {"id": "hopes-villa", "imageFile": "items/hopes-villa.png"},
   {"id": "harvest-mount", "imageFile": "items/harvest-mount.png"},
-  {"id": "extra-course-lavish"},
-  {"id": "extra-course-exquisite"},
-  {"id": "extra-course-gourmet"},
-  {"id": "extra-course-deluxe"},
+  {"id": "extra-course-lavish", "imageFile": "items/extra-course-lavish.png"},
+  {"id": "extra-course-exquisite", "imageFile": "items/extra-course-exquisite.png"},
+  {"id": "extra-course-gourmet", "imageFile": "items/extra-course-gourmet.png"},
+  {"id": "extra-course-deluxe", "imageFile": "items/extra-course-deluxe.png"},
   {
     "id": "meat-100k-unsecured",
     "imageFile": "items/meat.png"

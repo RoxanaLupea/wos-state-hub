@@ -148,5 +148,9 @@ tools/images/cut-her-picture.py (stickers to their dark outline, dishes and the 
 | items/fertile-symphony-chest.png | Her turkey bag (2026-12-01-turkey-bag.jpg), cut off white | Fertile Symphony's chests, at the end of each row and under each column |
 | items/harvest-day-leaf.png | Her maple leaf (2026-12-01-maple-leaf.jpg), cut off white | The day markers ("the leaf with 1, 2, 3"), King of the Meadows' days |
 | items/harvest-mount.png | The Top-up Benefits beaver (events/harvest-top-up.png, same picture) | The mount, Top-up Benefits' last reward |
+| items/extra-course-deluxe.png | Her picture (1 Dec, 2026-12-01-extra-course-deluxe.jpg), cut off white (sticker mode) | The Deluxe Extra Course table, the feast's packs |
+| items/extra-course-gourmet.png | Her picture (1 Dec, 2026-12-01-extra-course-gourmet.jpg), cut off white (dish mode) | The Gourmet Extra Course table, the feast's packs |
+| items/extra-course-exquisite.png | Her picture (1 Dec, 2026-12-01-extra-course-exquisite.jpg), cut off white (dish mode) | The Exquisite Extra Course table, the feast's packs |
+| items/extra-course-lavish.png | Her picture (1 Dec, 2026-12-01-extra-course-lavish.jpg), cut off white (dish mode) | The Lavish Extra Course table, the feast's packs |
 | items/rally-chef.png | The cheering chef (replaces the earlier picture) | Gourmet Rally decoration |
-Not placed yet (where they go not known): scroll with a tower.
+Not placed yet (where they go not known): scroll with a tower; the cloche with a fork and laurels (2026-12-01-cloche-with-fork.jpg).
