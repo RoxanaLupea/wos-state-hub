@@ -1310,9 +1310,14 @@
 .pk-logo { position: absolute; left: 10.5px; bottom: calc(50% + 4px); transform: translateX(-50%); width: 22px; height: 22px; z-index: 2; }
 .pk-logo img { width: 22px; height: 22px; object-fit: contain; }
 /* The picker's logos at the top row's logo size, all fully shown. */
-.pk-picker .pack-grade, .pk-picker .pack-grade img { opacity: 1; filter: none; }
-.pk-picker .pack-grade img { width: 28px; height: 28px; }
-.pk-picker .pack-grade:has(input:checked)::before { top: 12px; height: 26px; }
+/* No glow behind the picked logo (Roxanne, 1 Dec 22:39): the picker reads like the site's tabs, the others' logos
+   dimmed as the top row's icons and the picked one's name underlined in the event's colour. */
+.pk-picker .pack-grade { opacity: 1; transform: none; filter: none; }
+.pk-picker .pack-grade img { width: 28px; height: 28px; opacity: 0.75; }
+.pk-picker .pack-grade:has(input:checked) img { opacity: 1; }
+.pk-picker .pack-grade:has(input:checked)::before { display: none; }
+.pk-picker .pack-grade span { color: var(--text-muted); padding-bottom: 4px; border-bottom: 2px solid transparent; }
+.pk-picker .pack-grade:has(input:checked) span { color: var(--text); border-bottom-color: var(--event-color, #F0A63A); }
 /* The one new thing on a pack card: the Extra Course table and "+" before the rewards. */
 .pack-with-table .pack-items { display: flex; flex-direction: row; align-items: center; gap: 4px; }
 .pack-table { position: relative; flex: none; }
