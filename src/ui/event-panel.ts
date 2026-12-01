@@ -1437,6 +1437,7 @@ function partTabs(partId: string, options: { dayOfEvent: number; rewardView: Rew
 // data/catalog/festival.json.
 interface FestivalData {
   dishes: { item: string; name: string; ingredients: [string, number][] }[];
+  symphonyMissions: { icon: string; words: string }[];
   dishPoints: number;
   favoredPoints: number;
   requests: { perDay: number; atATime: number; sendPoints: number };
@@ -1660,9 +1661,8 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     const leftChest = chests.get('Left and middle column chests') ?? [];
     const rightChest = chests.get('Right column chest') ?? [];
     if (missions.length !== 15) return null;
-    const icons = ['arena', 'troop-power', 'alliance-contribution', 'recruit-heroes', 'log-in', 'alliance-chests',
-      'chief-stamina', 'building-power', 'online-rewards', 'intel-missions', 'gather', 'speedup', 'alliance-help',
-      'polar-terror', 'purchase-pack'];
+    // Each mission's icon and its words written short, in the board's order (Roxanne, 1 Dec 21:40: two lines at most).
+    const shortMissions = FESTIVAL.symphonyMissions;
     const picture = (file: string, className: string) =>
       `<img class="${className}" src="${escapeForPage(imageUrl(file))}" alt="">`;
     const pop = (rows: RewardRow[]) => '<span class="fs-pop">' + rows.map(row =>
@@ -1671,8 +1671,9 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     // Each in its own place on the grid: the frame spans the 15 missions behind them.
     const place = (row: number, column: number) => ` style="grid-area:${row} / ${column}"`;
     const cell = ([words, rows]: [string, RewardRow[]], index: number) =>
-      `<button type="button" class="fs-cell"${place(Math.floor(index / 3) + 1, index % 3 + 1)}>${picture('festival/fertile-mission-' + icons[index], 'fs-icon')}` +
-      `<span class="fs-words">${escapeForPage(words)}</span>${pop(rows)}</button>`;
+      `<button type="button" class="fs-cell"${place(Math.floor(index / 3) + 1, index % 3 + 1)} aria-label="${escapeForPage(words)}">` +
+      `${picture('festival/fertile-mission-' + shortMissions[index].icon, 'fs-icon')}` +
+      `<span class="fs-words">${escapeForPage(shortMissions[index].words)}</span>${pop(rows)}</button>`;
     const chest = (rows: RewardRow[], kind: string, row: number, column: number, file = 'items/fertile-symphony-chest') =>
       `<button type="button" class="fs-chest ${kind}"${place(row, column)}>${picture(file, 'fs-pouch')}${pop(rows)}</button>`;
     let board = '';
