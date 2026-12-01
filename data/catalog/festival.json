@@ -127,20 +127,20 @@
     {
       "picture": "festival/quest-speedups",
       "title": "Use Speedups",
-      "rate": "1 per 2 hours of speedup items used",
+      "rate": "1 per 2 hours of speedups",
       "limit": "Gems to finish at once do not count"
     },
     {
       "picture": "festival/quest-gather",
       "title": "Gather Resources",
       "rate": "1 or 2 per hour of gathering",
-      "limit": "Up to 300"
+      "limit": "Equal chance of each · Limit 300"
     },
     {
       "picture": "festival/quest-beasts",
       "title": "Defeat Beasts",
       "rate": "1, 2 or 3 per beast in Beast Slay",
-      "limit": "Up to 700"
+      "limit": "Equal chance of each · Limit 700"
     }
   ],
   "venues": [

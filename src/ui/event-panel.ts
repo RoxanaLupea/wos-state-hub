@@ -1708,7 +1708,9 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
       `<div class="gq-card glass" style="${tintedPanelStyle('#F2C894', '#E8A96A')}"><img class="gq-icon" src="${escapeForPage(imageUrl(source.picture))}" alt=""><div class="gq-text">` +
       `<b>${escapeForPage(source.title)}</b><span class="gq-rate">${bag}${escapeForPage(source.rate)}</span>` +
       (source.limit ? `<small>${escapeForPage(source.limit)}</small>` : '') + '</div></div>').join('');
-    return [{ id: 'quest', label: 'Gourmet Quest', html: page('quest', `<div class="gq-list">${cards}</div>` + partRules(partId)) }];
+    // The rules are what the cards say: each card holds its rate, and its chance and limit as a small note; no rules
+    // under them (Roxanne, 1 Dec 22:04). The limit, never what one chief obtained.
+    return [{ id: 'quest', label: 'Gourmet Quest', html: page('quest', `<div class="gq-list">${cards}</div>`) }];
   }
   if (partId === 'harvest-feast') {
     // The feast drawn from the game: the venues by the Menu's alliance rank and the tables each sets, then what each
