@@ -1280,8 +1280,9 @@
    section's title to its content; a title is the reward pages' title inside a section. */
 .event-folds .festival-page { margin-top: 0; }
 .part-sections + .event-folds .tab-page > .rank-tabs:first-child { margin-top: -10px; }
-.part-sections + .event-folds .festival-page > .rank-tabs:first-child { margin-top: -10px; }
-.festival-page > .rank-tabs + * { margin-top: calc(var(--panel-top) - 3px); }
+.part-sections + .event-folds .festival-page > .leaf-days:first-child { margin-top: -6px; }
+.festival-page > .leaf-days + *, .festival-page > .leaf-days + .reward-sub { margin-top: calc(var(--panel-top) - 3px); }
+.info-tabs.leaf-days.centred { justify-content: center; gap: 14px; }
 .festival-menu > .dish-grid:first-child { margin-top: -2px; }
 .festival-page > .reward-sub:first-child, .festival-page > .target-banner:first-child { margin-top: 0; }
 .festival-page .reward-sub { margin: calc(var(--panel-section-gap) - 6px) 0 calc(var(--panel-title-gap) - 4px);

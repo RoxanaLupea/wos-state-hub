@@ -1585,38 +1585,44 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     ].filter(tab => tab.html);
   }
   if (partId === 'king-of-the-meadows') {
-    // Day 1 to 7, each its points, the day's target points with them and the day's ranking, then the total, which
-    // gives the event's Name Card (Roxanne, 1 Dec 17:53). The days are drawn as the game's leaves.
+    // Two tabs, Points and Ranking (Roxanne, 1 Dec 20:38). Points: the days 1 to 7, centred, each its points and its
+    // target line. Ranking: the days 1 to 7 and the Total, which gives the Name Card. The days are the game's leaves.
     const leaf = `<img src="${escapeForPage(imageUrl('items/harvest-day-leaf'))}" alt="">`;
-    const days: InfoTab[] = [1, 2, 3, 4, 5, 6, 7].map(day => {
-      const sources = pointSourcesForDay(partId, day);
-      const name = dayNameOf(partId, day);
-      const points = sources.length ? tabFromFold('points', pointsList(partId, sources, true)).html : '';
-      // The day's targets on one line, as Kasia's wish milestones: a gift at each target, its rewards shown when
-      // tapped or hovered, as the Fertile Symphony board shows its chests (Roxanne, 1 Dec 20:28).
-      const stageRows = rowsByLabel(rewardsOf(partId, 'targets').filter(row => row.band === 'Stage ' + day));
-      const targets = stageRows.length ? '<div class="wish-house"><div class="wish-milestones target-line">' +
-        stageRows.map(([words, rows]) => `<button type="button" class="wish-milestone target-point">` +
-          `<img class="target-gift" src="${escapeForPage(imageUrl('packs/gift'))}" alt="">` +
-          `<span class="fs-pop"><span class="fs-pop-tiles">${rows.map(rewardTile).join('')}</span></span>` +
-          `<span>${escapeForPage(Number(words.replace(/,/g, '')) ? rewardAmount(Number(words.replace(/,/g, ''))) : words)}</span></button>`).join('') + '</div></div>' : '';
-      const ranking = bandPage(partId, view, 'ranking', day === 4 ? 'Stage IV' : 'Days 1–3, 5–7');
-      // Each day as two tabs, as the Menu's Personal · Alliance: Points (how to earn them and the targets) and
-      // Ranking (Roxanne, 1 Dec 20:36: "we are not gonna show the same thing in 2 different ways").
-      const showsRanking = Boolean(ranking) && view.openBand.get(partId + '|day-view') === 'Ranking';
-      const dayTabs = ranking ? `<div class="info-tabs rank-tabs" role="tablist" style="--tab-color:${escapeForPage(eventTypeColor(partId))}">` +
-        ['Points', 'Ranking'].map(item => `<button type="button" class="info-tab" role="tab" aria-selected="${(item === 'Ranking') === showsRanking}"` +
-          ` data-reward-band="${escapeForPage(partId + '|day-view|' + item)}">${item}</button>`).join('') + '</div>' : '';
-      return { id: 'day-' + day, label: 'Day ' + day, labelHtml: `<span class="leaf-day">${leaf}<b>${day}</b></span>`,
-        html: page('meadows', dayTabs + (showsRanking ? ranking
-          : (name ? `<div class="reward-sub">${escapeForPage(name)}</div>` : '') + points +
-            (targets ? `<div class="reward-sub">Target Points</div>${targets}` : ''))) };
-    });
-    const total = bandPage(partId, view, 'ranking', 'Total');
+    const chosenDay = view.openBand.get(partId + '|day') ?? '1';
+    const dayRow = (items: string[], picked: string, centred: boolean) =>
+      `<div class="info-tabs part-sections leaf-days${centred ? ' centred' : ''}" role="tablist" style="--tab-color:${escapeForPage(eventTypeColor('harvest-festival'))}">` +
+      items.map(item => `<button type="button" class="info-tab" role="tab" aria-selected="${item === picked}"` +
+        ` aria-label="${item === 'Total' ? 'Total' : 'Day ' + item}" data-reward-band="${escapeForPage(partId + '|day|' + item)}">` +
+        (item === 'Total' ? 'Total' : `<span class="leaf-day">${leaf}<b>${item}</b></span>`) + '</button>').join('') + '</div>';
+    const dayNumbers = ['1', '2', '3', '4', '5', '6', '7'];
+
+    const pointsDay = dayNumbers.includes(chosenDay) ? Number(chosenDay) : 1;
+    const sources = pointSourcesForDay(partId, pointsDay);
+    const name = dayNameOf(partId, pointsDay);
+    const points = sources.length ? tabFromFold('points', pointsList(partId, sources, true)).html : '';
+    // The day's targets on one line, as Kasia's wish milestones: a gift at each target, its rewards shown when
+    // tapped or hovered, as the Fertile Symphony board shows its chests (Roxanne, 1 Dec 20:28).
+    const stageRows = rowsByLabel(rewardsOf(partId, 'targets').filter(row => row.band === 'Stage ' + pointsDay));
+    const targets = stageRows.length ? '<div class="wish-house"><div class="wish-milestones target-line">' +
+      stageRows.map(([words, rows]) => `<button type="button" class="wish-milestone target-point">` +
+        `<img class="target-gift" src="${escapeForPage(imageUrl('packs/gift'))}" alt="">` +
+        `<span class="fs-pop"><span class="fs-pop-tiles">${rows.map(rewardTile).join('')}</span></span>` +
+        `<span>${escapeForPage(Number(words.replace(/,/g, '')) ? rewardAmount(Number(words.replace(/,/g, ''))) : words)}</span></button>`).join('') + '</div></div>' : '';
+    const pointsHtml = dayRow(dayNumbers, String(pointsDay), true) +
+      (name ? `<div class="reward-sub">${escapeForPage(name)}</div>` : '') + points +
+      (targets ? `<div class="reward-sub">Target Points</div>${targets}` : '');
+
+    const rankingDay = [...dayNumbers, 'Total'].includes(chosenDay) ? chosenDay : '1';
     // The Name Card is the total's target: the game's banner at the top, then the total ranking (capture, 143941/946).
-    return days.concat(total ? [{ id: 'total', label: 'Total',
-      html: page('meadows', targetBanner('meadows-name-card', 'Name Card', 40000000) + total) }] : []);
+    const rankingHtml = dayRow([...dayNumbers, 'Total'], rankingDay, false) + (rankingDay === 'Total'
+      ? targetBanner('meadows-name-card', 'Name Card', 40000000) + bandPage(partId, view, 'ranking', 'Total')
+      : bandPage(partId, view, 'ranking', rankingDay === '4' ? 'Stage IV' : 'Days 1–3, 5–7'));
+    return [
+      { id: 'points', label: 'Points', html: page('meadows', pointsHtml) },
+      { id: 'ranking', label: 'Ranking', html: page('meadows', rankingHtml) }
+    ];
   }
+
   const defaults = partTabs(partId, options);
   const tab = (id: string) => defaults.find(one => one.id === id);
   if (partId === 'harvest-gourmet-rally') {
