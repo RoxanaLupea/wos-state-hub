@@ -1243,6 +1243,8 @@
   {
     "id": "harvest-nameplate"
   },
+  {"id": "custom-city-skin-harvest", "imageFile": "items/permanent-city-skin-harvest.png"},
+  {"id": "city-skin-harvest-30-days", "imageFile": "items/permanent-city-skin-harvest.png"},
   {"id": "hopes-villa", "imageFile": "items/hopes-villa.png"},
   {"id": "harvest-mount", "imageFile": "items/harvest-mount.png"},
   {"id": "extra-course-lavish", "imageFile": "items/extra-course-lavish.png"},
