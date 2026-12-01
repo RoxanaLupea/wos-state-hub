@@ -1323,9 +1323,11 @@
 /* The one new thing on a pack card: the Extra Course table and "+" before the rewards. */
 .pack-with-table .pack-items { display: flex; flex-direction: row; align-items: center; gap: 4px; }
 .pack-table { position: relative; flex: none; }
-.pack-table img { width: 56px; height: 50px; object-fit: contain; }
-.pack-table b { position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%); padding: 0 6px; border-radius: 7px; background: rgba(0, 0, 0, 0.45); font-size: 11.5px; font-weight: 900; color: #fff; }
-.pack-plus { flex: none; font-size: 15px; font-weight: 900; color: #fff; }
+/* The table as large as in the game, half the card beside its rewards (her screenshot 2026-12-01-1909-feast-extra-course-packs-1). */
+.pack-table img { width: 116px; height: 100px; object-fit: contain; }
+.pack-with-table .pack-items { gap: 10px; }
+.pack-table b { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); padding: 0 6px; border-radius: 7px; background: rgba(0, 0, 0, 0.45); font-size: 11.5px; font-weight: 900; color: #fff; }
+.pack-plus { flex: none; font-size: 22px; font-weight: 900; color: #fff; }
 .pack-table-items { display: flex; flex-direction: column; gap: 4px; }
 .pack-with-table .pack-items .reward-tile { width: 40px; height: 40px; }
 .pack-with-table .pack-line { gap: 4px; }
