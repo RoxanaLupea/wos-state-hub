@@ -915,6 +915,10 @@
     "imageFile": "items/custom-mythic-hero-gear-chest.png"
   },
   {
+    "id": "gear-boost-custom-chest",
+    "imageFile": "items/gear-boost-custom-chest.png"
+  },
+  {
     "id": "storm-of-destruction"
   },
   {
@@ -1243,14 +1247,38 @@
   {
     "id": "harvest-nameplate"
   },
-  {"id": "custom-city-skin-harvest", "imageFile": "items/permanent-city-skin-harvest.png"},
-  {"id": "city-skin-harvest-30-days", "imageFile": "items/permanent-city-skin-harvest.png"},
-  {"id": "hopes-villa", "imageFile": "items/hopes-villa.png"},
-  {"id": "harvest-mount", "imageFile": "items/harvest-mount.png"},
-  {"id": "extra-course-lavish", "imageFile": "items/extra-course-lavish.png"},
-  {"id": "extra-course-exquisite", "imageFile": "items/extra-course-exquisite.png"},
-  {"id": "extra-course-gourmet", "imageFile": "items/extra-course-gourmet.png"},
-  {"id": "extra-course-deluxe", "imageFile": "items/extra-course-deluxe.png"},
+  {
+    "id": "custom-city-skin-harvest",
+    "imageFile": "items/permanent-city-skin-harvest.png"
+  },
+  {
+    "id": "city-skin-harvest-30-days",
+    "imageFile": "items/permanent-city-skin-harvest.png"
+  },
+  {
+    "id": "hopes-villa",
+    "imageFile": "items/hopes-villa.png"
+  },
+  {
+    "id": "harvest-mount",
+    "imageFile": "items/harvest-mount.png"
+  },
+  {
+    "id": "extra-course-lavish",
+    "imageFile": "items/extra-course-lavish.png"
+  },
+  {
+    "id": "extra-course-exquisite",
+    "imageFile": "items/extra-course-exquisite.png"
+  },
+  {
+    "id": "extra-course-gourmet",
+    "imageFile": "items/extra-course-gourmet.png"
+  },
+  {
+    "id": "extra-course-deluxe",
+    "imageFile": "items/extra-course-deluxe.png"
+  },
   {
     "id": "meat-100k-unsecured",
     "imageFile": "items/meat.png"
@@ -1267,10 +1295,22 @@
     "id": "iron-100k-unsecured",
     "imageFile": "items/iron.png"
   },
-  {"id": "permanent-city-skin-harvest", "imageFile": "items/permanent-city-skin-harvest.png"},
-  {"id": "meadows-name-card", "imageFile": "items/meadows-name-card.png"},
-  {"id": "meadows-name-card-7d", "imageFile": "items/meadows-name-card.png"},
-  {"id": "meadows-name-card-3d", "imageFile": "items/meadows-name-card.png"},
+  {
+    "id": "permanent-city-skin-harvest",
+    "imageFile": "items/permanent-city-skin-harvest.png"
+  },
+  {
+    "id": "meadows-name-card",
+    "imageFile": "items/meadows-name-card.png"
+  },
+  {
+    "id": "meadows-name-card-7d",
+    "imageFile": "items/meadows-name-card.png"
+  },
+  {
+    "id": "meadows-name-card-3d",
+    "imageFile": "items/meadows-name-card.png"
+  },
   {
     "id": "rally-chest"
   },
@@ -1406,13 +1446,6 @@
   {
     "id": "red-pouch-unnamed",
     "imageFile": "items/lucky-pouch.png"
-  },
-  {
-    "id": "kasia-milestone-chest",
-    "imageFile": "items/custom-mythic-hero-gear-chest.png"
-  },
-  {
-    "id": "kasia-milestone-chest-400"
   },
   {
     "id": "roast-turkey",

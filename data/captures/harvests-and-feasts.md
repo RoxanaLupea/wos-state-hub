@@ -363,3 +363,10 @@ Their dates (her words 1 Dec 19:25-19:26 local): "The extra course showed up tod
 on it" at 17:26 UTC 1 Dec, so they run 1 Dec to 3 Dec 00:00 UTC.
 The Menu's Personal (1-200) and Alliance (1-50) rankings above are on the site since 1 Dec 19:45 (catalog harvest-menu,
 list ranking, bands Personal and Alliance).
+
+## Read 1 Dec 2026 from her Drive screenshots (29 Nov 14:26:47-14:26:56 local; screenshots branch events/2026-11-29-1426*)
+- Kasia's Wish House milestones, the bar scrolled to its end: 10 1,000 Gems ×3; 30 Essence Stones ×25; 70 100 Enhancement
+  XP Component ×150; 200 Custom Mythic Hero Gear Chest ×1 ("Grants a Mythic Hero Gear of your choice"); 400 Gear Boost
+  Custom Chest ×10; 600 Gear Boost Custom Chest ×15; 1,000 Gear Boost Custom Chest ×25. Gear Boost Custom Chest: "Gives one
+  of the following rewards of your choice: Lucky Hero Gear Chest *10, Essence Stone *10, 100 Enhancement XP Component *20,
+  Mithril *1".

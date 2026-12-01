@@ -464,11 +464,11 @@ function wishHousePage(eventTypeId: string): string {
   const grid = '<div class="wish-board">' + SHOP_CAP + cells.slice(0, 4).join('') + cells[4] + middle + cells[5] +
     cells[6] + cells[7] + cells.slice(8).join('') + '</div>';
   const line = milestones.length ? '<div class="wish-milestones">' + milestones.map(row =>
-    `<div class="wish-milestone">${rewardTile(row)}<span>${escapeForPage(row.rowLabel)}</span></div>`).join('') +
+    `<div class="wish-milestone">${rewardTile(row)}<span class="wish-count">${itemPicture('wish-voucher', 'wish-count-icon')}${escapeForPage(Number(row.rowLabel.replace(/,/g, '')) ? rewardAmount(Number(row.rowLabel.replace(/,/g, ''))) : row.rowLabel)}</span></div>`).join('') +
     '</div>' : '';
   const style = `--shop-a:${eventTypeColor(eventTypeId)};--shop-b:${eventTypeColorEnd(eventTypeId)}`;
   return `<div class="wish-house" style="${escapeForPage(style)}">` +
-    (line ? '<div class="reward-sub">Wish Milestones</div>' + line : '') + grid +
+    line + grid +
     `<div class="wish-cost">Make a Wish <span>${voucher}×1</span></div></div>`;
 }
 

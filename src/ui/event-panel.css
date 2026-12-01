@@ -1309,7 +1309,13 @@
 .wish-house:not(:has(.target-line)) .wish-milestones::after { bottom: 10.9cqw; background: #6E6A7E; }
 .wish-house:not(:has(.target-line)) .wish-milestone::after { content: ''; position: absolute; left: 50%; bottom: 7.1cqw;
   width: 2.8cqw; height: 2.8cqw; margin-left: -1.4cqw; border-radius: 50%; background: #F3E3C8; }
-.wish-count { display: inline-flex; align-items: center; gap: 0.8cqw; }
-.wish-count-icon { width: 5cqw; height: 5cqw; object-fit: contain; }
+.wish-count { display: inline-flex; align-items: center; gap: 0.6cqw; }
+/* Seven milestones (to 1,000 wishes) fit the width: smaller tiles and words than the line's default. */
+.wish-house:not(:has(.target-line)) .wish-milestones { gap: 1cqw; padding-left: 0; padding-right: 0; }
+.wish-house:not(:has(.target-line)) .wish-milestone .reward-tile { width: 11.5cqw; height: 11.5cqw; border-radius: 2.2cqw; }
+.wish-house:not(:has(.target-line)) .wish-milestone .tile-qty { font-size: 2.8cqw; }
+.wish-house:not(:has(.target-line)) .wish-milestone .tile-top { font-size: 2.4cqw; }
+.wish-house:not(:has(.target-line)) .wish-milestone > span:last-child { font-size: 3.7cqw; }
+.wish-count-icon { width: 4.2cqw; height: 4.2cqw; object-fit: contain; }
 .festival-page .part-note + .part-note { margin-top: 6px; }
 .festival-kasia .wish-house > .wish-milestones:first-child { margin-top: -6px; }

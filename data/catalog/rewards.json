@@ -89743,7 +89743,7 @@
     "id": "rw-kasia-milestone-200",
     "eventTypeId": "kasias-wish-house",
     "list": "wish-milestones",
-    "itemId": "kasia-milestone-chest",
+    "itemId": "custom-mythic-hero-gear-chest",
     "tile": "orange",
     "quantity": 1,
     "sortOrder": 11987
@@ -89752,10 +89752,28 @@
     "id": "rw-kasia-milestone-400",
     "eventTypeId": "kasias-wish-house",
     "list": "wish-milestones",
-    "itemId": "kasia-milestone-chest-400",
+    "itemId": "gear-boost-custom-chest",
     "tile": "orange",
-    "quantity": 1,
+    "quantity": 10,
     "sortOrder": 11988
+  },
+  {
+    "id": "rw-kasia-milestone-600",
+    "eventTypeId": "kasias-wish-house",
+    "list": "wish-milestones",
+    "itemId": "gear-boost-custom-chest",
+    "tile": "orange",
+    "quantity": 15,
+    "sortOrder": 11988.3
+  },
+  {
+    "id": "rw-kasia-milestone-1000",
+    "eventTypeId": "kasias-wish-house",
+    "list": "wish-milestones",
+    "itemId": "gear-boost-custom-chest",
+    "tile": "orange",
+    "quantity": 25,
+    "sortOrder": 11988.6
   },
   {
     "id": "rw-harvest-fertile-symphony-missions-1",
