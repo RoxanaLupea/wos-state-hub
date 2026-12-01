@@ -1551,7 +1551,8 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     const targets = listPage(partId, view, 'targets');
     // What 125,000 in total gives, said on the page (Roxanne, 1 Dec 19:57: "Do we get something for having 125 in total?
     // If yes, what ... is it?"; her screenshot 1 Dec 01:24).
-    const skin = '<p class="dish-prize">125K in total: City Skin: Golden Kingdom Ruins (Permanent), Troops\' Attack +2%</p>';
+    const skin = '<p class="dish-prize"><b>Golden Kingdom Ruins (Permanent)</b><span>Stat Bonus (Activated upon Acquisition)</span>' +
+      '<span>Troops\' Attack <em>+2.0%</em></span></p>';
     // The rules without what the page already draws: the recipes, the dishes' points, the urgent dishes and the requests
     // ("Why are you repeating them in the rules?").
     const rules = partRules(partId).replace(/<span class="note-line">[^<]*(takes 2|Each dish handed in|two dishes are Urgent|ask their alliance)[^<]*<\/span>/g, '')
