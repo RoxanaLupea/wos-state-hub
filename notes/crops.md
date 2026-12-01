@@ -152,5 +152,8 @@ tools/images/cut-her-picture.py (stickers to their dark outline, dishes and the 
 | items/extra-course-gourmet.png | Her picture (1 Dec, 2026-12-01-extra-course-gourmet.jpg), cut off white (dish mode) | The Gourmet Extra Course table, the feast's packs |
 | items/extra-course-exquisite.png | Her picture (1 Dec, 2026-12-01-extra-course-exquisite.jpg), cut off white (dish mode) | The Exquisite Extra Course table, the feast's packs |
 | items/extra-course-lavish.png | Her picture (1 Dec, 2026-12-01-extra-course-lavish.jpg), cut off white (dish mode) | The Lavish Extra Course table, the feast's packs |
+| packs/fertile-blessing.png | Her logo (1 Dec, 2026-12-01-pack-logo-fertile-blessing.jpg), cut off white | Fertile Blessing Pack's logo (the pumpkin house; which logo is which pack is Claude's reading of her order) |
+| packs/hopes-villa.png | Her logo (1 Dec, 2026-12-01-pack-logo-hopes-villa.jpg), cut off white | Hope's Villa Decoration Pack's logo (the cart) |
+| packs/extra-course.png | Her cloche (1 Dec, 2026-12-01-cloche-with-fork.jpg), cut off white (dish mode, glow kept) | The Extra Course Packs' logo |
 | items/rally-chef.png | The cheering chef (replaces the earlier picture) | Gourmet Rally decoration |
-Not placed yet (where they go not known): scroll with a tower; the cloche with a fork and laurels (2026-12-01-cloche-with-fork.jpg).
+Not placed yet (where they go not known): scroll with a tower.
