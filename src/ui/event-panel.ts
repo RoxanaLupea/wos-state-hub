@@ -1557,7 +1557,7 @@ function targetBanner(itemId: string, prize: string, target: number): string {
 }
 
 // The festival's pages go live one by one, as Roxanne accepts each (Menu: 1 Dec 20:22).
-const APPROVED_FESTIVAL_PARTS = new Set(['harvest-menu', 'king-of-the-meadows', 'harvest-gourmet-rally']);
+const APPROVED_FESTIVAL_PARTS = new Set(['harvest-menu', 'king-of-the-meadows', 'harvest-gourmet-rally', 'kasias-wish-house', 'harvest-fertile-symphony', 'harvest-top-up', 'harvest-gourmet-quest', 'harvest-feast', 'pack']); // review branch: every part shown
 
 function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardView: RewardViewState }): InfoTab[] | null {
   const view = options.rewardView;
