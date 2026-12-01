@@ -571,7 +571,6 @@
     "category": "state",
     "color": "#E36F6F",
     "icon": "dragon",
-    "detailsOnly": "yes",
     "resultType": "rank",
     "sortOrder": 18,
     "resultsBy": "state",
