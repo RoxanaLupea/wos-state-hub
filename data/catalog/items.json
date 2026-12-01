@@ -1266,15 +1266,9 @@
     "imageFile": "items/iron.png"
   },
   {"id": "permanent-city-skin-harvest", "imageFile": "items/permanent-city-skin-harvest.png"},
-  {
-    "id": "meadows-name-card"
-  },
-  {
-    "id": "meadows-name-card-7d"
-  },
-  {
-    "id": "meadows-name-card-3d"
-  },
+  {"id": "meadows-name-card", "imageFile": "items/meadows-name-card.png"},
+  {"id": "meadows-name-card-7d", "imageFile": "items/meadows-name-card.png"},
+  {"id": "meadows-name-card-3d", "imageFile": "items/meadows-name-card.png"},
   {
     "id": "rally-chest"
   },

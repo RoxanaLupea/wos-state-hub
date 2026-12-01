@@ -156,5 +156,6 @@ tools/images/cut-her-picture.py (stickers to their dark outline, dishes and the 
 | packs/fertile-blessing.png | Her logo (1 Dec, 2026-12-01-pack-logo-fertile-blessing.jpg), cut off white | Fertile Blessing Pack's logo (the cart) |
 | packs/hopes-villa.png | Her logo (1 Dec, 2026-12-01-pack-logo-hopes-villa.jpg), cut off white | Hope's Villa Decoration Pack's logo, the pumpkin house ("The pumpkin house is the decoration, which is the Hope Villa") |
 | packs/extra-course.png | Her cloche (1 Dec, 2026-12-01-cloche-with-fork.jpg), cut off white (dish mode, glow kept) | The Extra Course Packs' logo |
+| items/meadows-name-card.png | Her picture (1 Dec 20:04, 2026-12-01-meadows-name-card.jpg), cut off white (dish mode) | King of the Meadows' Bees VS Beavers Name Card (permanent, 7-day and 3-day) |
 | items/rally-chef.png | The cheering chef (replaces the earlier picture) | Gourmet Rally decoration |
 Not placed yet (where they go not known): scroll with a tower.
