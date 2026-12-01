@@ -1532,6 +1532,14 @@ function festivalPacksPage(): string {
   return timeline + `<div class="pack-graded">${picker}<div class="pack-grid" style="${escapeForPage(style)}">${cards}</div></div>`;
 }
 
+// The game's guaranteed-prize banner, at the top of the ranking (Roxanne, 1 Dec 20:03: "That's how we tell people that
+// they get a skin or a card guaranteed at a target point", "and it ... sits at the top").
+function targetBanner(itemId: string, prize: string, target: number): string {
+  return `<div class="target-banner">${itemPicture(itemId, 'target-banner-picture')}<div class="target-banner-words">` +
+    `<span>Reach target points requirements for guaranteed <em>Permanent</em> ${escapeForPage(prize)}</span>` +
+    `<b>Target Points: ${target.toLocaleString('en-US')}</b></div></div>`;
+}
+
 function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardView: RewardViewState }): InfoTab[] | null {
   const view = options.rewardView;
   const page = (kind: string, html: string) => `<div class="festival-page festival-${kind}">${html}</div>`;
@@ -1548,19 +1556,21 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
       `${FESTIVAL.requests.atATime} at a time</small></div>` +
       `<div class="dish"><b>Send to an ally</b><small>Each ingredient you send</small><span class="dish-line">` +
       `${chefHats(FESTIVAL.requests.sendPoints)}</span></div></div>`;
-    const targets = listPage(partId, view, 'targets');
-    // What 125,000 in total gives, said on the page (Roxanne, 1 Dec 19:57: "Do we get something for having 125 in total?
-    // If yes, what ... is it?"; her screenshot 1 Dec 01:24).
-    const skin = '<p class="dish-prize"><b>Golden Kingdom Ruins (Permanent)</b><span>Stat Bonus (Activated upon Acquisition)</span>' +
-      '<span>Troops\' Attack <em>+2.0%</em></span></p>';
+    // The daily target only: the 125,000 skin is the banner at the top of Rankings.
+    const daily = rewardsOf(partId, 'targets').filter(row => row.itemId !== 'permanent-city-skin-harvest');
+    const targets = daily.length ? '<div class="range-lines">' + rowsByLabel(daily).map(([words, rows]) =>
+      `<div class="reward-row"><span class="reward-label">${escapeForPage(words.replace('2,500', '2.5K'))}</span>` +
+      `<span class="reward-items">${rows.map(rewardTile).join('')}</span></div>`).join('') + '</div>' : '';
     // The rules without what the page already draws: the recipes, the dishes' points, the urgent dishes and the requests
     // ("Why are you repeating them in the rules?").
     const rules = partRules(partId).replace(/<span class="note-line">[^<]*(takes 2|Each dish handed in|two dishes are Urgent|ask their alliance)[^<]*<\/span>/g, '')
       .replace(/<p class="points-note">\s*<\/p>/g, '');
     return [
       { id: 'dishes', label: 'Dishes', html: page('menu', dishes + requests +
-        (targets ? `<div class="reward-sub">Target Points</div>${targets}${skin}` : '') + rules) },
-      { id: 'rankings', label: 'Rankings', html: listPage(partId, view, 'ranking') }
+        (targets ? `<div class="reward-sub">Target Points</div>${targets}` : '') + rules) },
+      // The skin is a personal target: its banner shows with the Personal ranking only.
+      { id: 'rankings', label: 'Rankings', html: (view.openBand.get(partId + '|ranking') === 'Alliance' ? ''
+        : targetBanner('permanent-city-skin-harvest', 'City Skin', 125000)) + listPage(partId, view, 'ranking') }
     ].filter(tab => tab.html);
   }
   if (partId === 'king-of-the-meadows') {
