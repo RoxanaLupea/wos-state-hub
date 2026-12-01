@@ -37,7 +37,8 @@ part being worked on, notes/README.md says what to read. Nothing else is read at
   source). data/captures/ keeps the record of where each fact came from; it is not where the site's facts live.
   What she confirmed is never searched for again or presented as new.
 - Her screenshots arrive in Drive (DriveSyncFiles), from several accounts: read the state on each one and never
-  file one state's facts as another's. Go through every screenshot of an event (data/captures/screenshot-index.md
+  file one state's facts as another's. Results and rankings are saved only when she says whose they are: "if I'm
+  not telling you this is 1458 save the results, then you don't save the results" (she has many accounts). Go through every screenshot of an event (data/captures/screenshot-index.md
   says which are read) before filling gaps from guides (WoSTools, Torxim, WOS Wiki), marked as guides. Then list
   what changed between game and guides in data/captures/game-vs-guides.md. Each screenshot is kept on the branch
   "screenshots", a folder per event, named by date and content (`git fetch --depth=1 origin

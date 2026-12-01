@@ -80,7 +80,7 @@ S4 Train Troops (143629): ...; Lv7 50; Lv8 68; Lv9 90; Lv10 118; Lv11 140; Lv12 
 S3 (143612) cont: 1m construction 60; research 60; troop training/promotion 60; learn Expert skills 60 (text "Gems Speedups excluded")
 S4 (143631): Lv8 68 ... Lv12 170; note "Points earned from promotion are the difference in points between training troops of the corresponding levels."
 S5 Hero Gear (143635): Essence Stone 25,000; Widget 50,000; Gem 10 (only 3 rows)
-Main tab (143639): "King of the Meadows 2026/11/24-2026/11/30"; 1d 11:23:22 left at 12:36 UTC 29 Nov (so it ends 1 Dec 00:00 UTC; on the calendar as sp-meadows-2026, Tue 24 – Mon 30 Nov, added 30 Nov with her yes) ; Stage 6: Gather Resources (11:23:22 left) ; My Ranking 372, My Points 275,072 (her account, state not shown)
+Main tab (143639): "King of the Meadows 2026/11/24-2026/11/30"; 1d 11:23:22 left at 12:36 UTC 29 Nov (so it ends 1 Dec 00:00 UTC; on the calendar as sp-meadows-2026, Tue 24 – Mon 30 Nov, added 30 Nov with her yes) ; Stage 6: Gather Resources (11:23:22 left)
  Tabs row: ...Rally (Gourmet Rally), Kasia's Wish House, King of the Meadows, Fertile Symphony
  Honor Ranking button shows: name card, puzzle piece, gems
  Stage 6 targets: 60,000 Gourmet Bag 25, 1K Meat 100 (green), 1K Wood 100 (green), 5min healing 10 (green); 154,000 Bag 30, 1K Coal 20, 1K Iron 5, 1K Hero XP 2; 244,000 Bag 35, Epic expl manual 5 (purple), Epic exped manual 5 (purple); 292,000 Bag 40, Mythic expl 3, Mythic exped 3 (orange); 356,000 Bag 40, Gems 2,000 (orange), Gold Key 1 (purple)
@@ -113,8 +113,7 @@ Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is n
 
 ## Her screenshots 29 Nov 12:23–12:26 UTC (screenshots branch events/2026-11-29-122*)
 - Harvest Festival Menu: dish reward 40 Personal (blue chef hat) and 40 Alliance (gold hat) Feast Points; Daily chest
-  shown 10/2,500 then 20/2,500. Two dishes marked with a thumbs-up (Urgent). Her account: 880 personal (rank 423),
-  alliance 245,630 (rank 6). Seasonal Prize button. Ends 1 Dec 00:00 UTC (1d 11:36 left at 12:23).
+  shown 10/2,500 then 20/2,500. Two dishes marked with a thumbs-up (Urgent). Seasonal Prize button. Ends 1 Dec 00:00 UTC (1d 11:36 left at 12:23).
 - Gourmet Rally: Lv. 5, 90/400 (400 points a level at least here). Three tracks: Ordinary Meal (free), Fine Dining,
   Gastronomic Delights; levels 1–21 transcribed in /home/claude/scripts/build_rally.py and on the site. After all
   rewards: every 200 points gives an extra supply. Overview: dishes in Feast Preparations give the points; Fine Dining
@@ -195,7 +194,7 @@ Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is n
   turned into 10K Secured Resource Supply Chests.
 - Harvest Festival (the feast) main page, 30 Nov 22:49 UTC: Event Time (UTC) 12/01 00:01 - 12/02 00:01; No. 1
   Feastmaster's Hall, No. 2-3 Celebration Square, No. 4-10 Banquet Pavilion; Feast Overview; "The top 10 Alliances on
-  the Feast Preparations Leaderboard can host Feasts. Your Alliance's Rank: 1" (account and state not shown).
+  the Feast Preparations Leaderboard can host Feasts. Your Alliance's Rank: …" (the rank is her account's, not saved).
 - Top-up Benefits (29 Nov and 30 Nov): the five tiers as filed above; the 30,000 row scrolls sideways and its last
   reward is cut off in every screenshot. Its first reward is the beaver mount ×1, then Mythic General Hero Shard ×2.
 - Fertile Symphony board (29 Nov 12:39): a 4x4 board, 5 row chests on the right and 3 column chests plus the corner
@@ -203,8 +202,7 @@ Feasts tab; ends 30 Nov 00:00 UTC. Not built yet: the purple "?" item (500) is n
   an up arrow, a gauntlet, a gem). Mission texts not seen.
 
 ## Her screenshots 1 Dec 2026, 01:24-01:26 local (30 Nov 23:24-23:26 UTC), sent in the chat
-- Harvest Festival Menu main page: 00:34:47 left (ends 1 Dec 00:00 UTC); her Personal Dining Points 900, rank 435;
-  Alliance Dining Points 361,430, rank 7; daily chest 10/2,500; Seasonal Prize button (Golden Kingdom Ruins picture);
+- Harvest Festival Menu main page: 00:34:47 left (ends 1 Dec 00:00 UTC); her points and ranks (not saved); daily chest 10/2,500; Seasonal Prize button (Golden Kingdom Ruins picture);
   Ingredient Requests. A dish's pop-up: Rewards 40 (personal) and 40 (alliance), Cook and Submit.
 - Request: My Requests, "Today's Requested Ingredients: 0/50", I need; Ally Requests, rewards for sending ingredients
   +10 personal and +10 alliance.
@@ -340,11 +338,10 @@ Each table's rates add up to 100%.
 Only three tabs are left: Harvest Festival Menu, King of the Meadows, Harvest Festival. Fertile Symphony, Top-up
 Benefits, Gourmet Quest and the rest are gone.
 - Harvest Festival Menu: "The event has ended! View in: 1d 23:59:41", so its results stay viewable until 3 Dec 00:00
-  UTC. Final: personal 37,730 points, rank 27; alliance 2,420,490 points, rank 1; "Well done! Your Alliance is one of
+  UTC. It shows the personal and alliance points and ranks (not saved) and "Well done! Your Alliance is one of
   the few eligible to host a feast. Enjoy!"; button Attend.
 - King of the Meadows: 2026/11/24-2026/11/30, "Event ended", viewable for 11:59:54 more (until 1 Dec 12:00 UTC).
-  My Total Ranking 21, Points 32,558,670. By stage (ranking, points): I 29, 3,397,354; II 104, 619,200; III 221,
-  181,640; IV 138, 609,790; V 3, 24,749,050; VI 87, 1,793,396; VII 64, 1,208,240.
-- Harvest Festival: unchanged (12/01 00:01 - 12/02 00:01 UTC, Your Alliance's Rank: 1).
-- Which account and state these are from is not shown (the 1 Dec 01:25 Menu screenshots showed ranks 435 and 7, so
-  not the same account as these).
+  It shows My Total Ranking and Points, then Stage I-VII with Ranking and Points (her account's, not saved).
+- Harvest Festival: unchanged (12/01 00:01 - 12/02 00:01 UTC).
+- Results are saved only when she says which state they are (1 Dec: "if I'm not telling you this is 1458 save the
+  results, then you don't save the results").
