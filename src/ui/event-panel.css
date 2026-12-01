@@ -1183,9 +1183,9 @@
 /* Kasia's missions as small cards, two to a line. */
 /* Each mission its own card in the site's glass, one per line (Roxanne, 1 Dec 20:57-20:58: a discrete card, never a
    flat transparent fill). */
-.festival-missions { display: flex; flex-direction: column; gap: 6px; }
+.event-folds .points-list > .festival-missions { display: flex; flex-direction: column; gap: 6px; margin-left: 0; margin-right: 0; }
 .festival-missions > .points-row { align-items: center; border-top: none; padding: 9px 12px; border-radius: 10px;
-  background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+  background: var(--glass); border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
 .mission-pay { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
 .mission-icon { width: 20px; height: 20px; object-fit: contain; }
 /* Fertile Symphony: the game's board; tapping a cell shows what it is. */
@@ -1303,9 +1303,13 @@
 .target-point:first-child .fs-pop { left: 0; transform: none; }
 .target-point:last-child .fs-pop { left: auto; right: 0; transform: none; }
 
-/* Kasia's milestones: a dot on the bar under each one (Roxanne, 1 Dec 20:54). */
-.wish-house:not(:has(.target-line)) .wish-milestone::after { content: ''; position: absolute; left: 50%; bottom: 5.4cqw;
-  width: 2.8cqw; height: 2.8cqw; margin-left: -1.4cqw; border-radius: 50%; background: var(--event-color, #f0a63a);
-  box-shadow: 0 0 0 0.6cqw rgba(0, 0, 0, 0.25); }
+/* Kasia's milestones (mockup, 1 Dec 20:59): a solid bar with room above and below it, a dot on it under each reward,
+   and under the dot the wishes it takes, with the Wish Voucher a wish costs. */
+.wish-house:not(:has(.target-line)) .wish-milestone { gap: 7cqw; }
+.wish-house:not(:has(.target-line)) .wish-milestones::after { bottom: 10.9cqw; background: #6E6A7E; }
+.wish-house:not(:has(.target-line)) .wish-milestone::after { content: ''; position: absolute; left: 50%; bottom: 7.1cqw;
+  width: 2.8cqw; height: 2.8cqw; margin-left: -1.4cqw; border-radius: 50%; background: #F3E3C8; }
+.wish-count { display: inline-flex; align-items: center; gap: 0.8cqw; }
+.wish-count-icon { width: 5cqw; height: 5cqw; object-fit: contain; }
 .festival-page .part-note + .part-note { margin-top: 6px; }
-.festival-kasia .wish-house > .reward-sub:first-child { margin-top: -6px; }
+.festival-kasia .wish-house > .wish-milestones:first-child { margin-top: -6px; }
