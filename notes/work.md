@@ -6,6 +6,12 @@ She tells you what to do next; do only that.
 
 ## In progress: Harvests and Feasts 2026 (handover, 1 Dec 12:40 local)
 
+Live (1 Dec 20:22, her ok): the top row as icons only with the open part's name under it, and the Menu's Dishes and
+Rankings (skin banner in orange glass under Personal; no rules, only the leftover note; no boxes behind the dishes; panel
+spaces). Every other part waits on branch harvest-build for her review, one screen at a time; main shows only the parts
+listed in APPROVED_FESTIVAL_PARTS (event-panel.ts). Next to review: King of the Meadows (its Total gets the Name Card
+banner, 40,000,000).
+
 The first special event; it "sets the tone for the rest". Facts: data/captures/harvests-and-feasts.md. Standard:
 notes/standards/event-panel.md, "One event, many tabs".
 
