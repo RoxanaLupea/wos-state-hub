@@ -125,6 +125,8 @@ export interface EventType {
   // Roxanne 28 Nov night: "I need them at the top after guide. They're all rewards, but they're the tabs
   // of the minigame"). note: the point source holding the text; list: the reward list shown under it.
   rewardTabs?: { id: string; label: string; note: string; list: string }[];
+  // The three medals over a club's tracks (free, then the two bought ones): Fishing, Gourmet Rally.
+  clubMedals?: string[];
 }
 
 interface PhaseRow {

@@ -12,6 +12,9 @@ Applies to every event and page. A page or event never draws this element anothe
 - Special events (Harvests and Feasts is the first and "sets the tone for the rest"): the event's own tabs at the top,
   as in the game (Menu, Gourmet Rally, Kasia's Wish House, King of the Meadows ...), and under the one picked, its Rules
   and all the rest: "for special events we want the event tabs at the top with rules and all the rest underneath".
+  Built 1 Dec: a tile per tab, logo over name, all in sight (they wrap); the first tile is the event itself (its
+  Timeline and its own Packs); the picked tile's tabs under them, also all in sight. Gourmet Rally's three tracks are
+  drawn as Fishing's club, under its own medals (clubMedals).
 - In the code: a whole event's tabs gather each part's content after its own, under the part's name (event-panel.ts,
   tabWithParts); a part's own panel still opens from its line in the timeline. State of Power keeps its own way.
 - The typical event that pays: its packs (deals), and its competitions with rankings (Harvests and Feasts has one for

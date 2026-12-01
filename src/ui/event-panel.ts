@@ -563,8 +563,13 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
     // Fishing's Ice Fishing Club (mockup, Roxanne 27 Nov): drawn like the game, three
     // tracks side by side, each in its own band under its medal: free, then silver (one
     // pack), then gold (the second pack, two rewards a level). No lines between levels.
-    const medal = (name: string) =>
-      `<img src="${escapeForPage(imageUrl('items/fishing-mockup/medal-' + name))}" alt="">`;
+    // Gourmet Rally is drawn the same, under its own medals (Roxanne, 1 Dec: "the 3 levels with the 2 we can buy, we
+    // already have that defined for fishing").
+    const medals = eventTypeById(eventTypeId)?.clubMedals ?? [];
+    const medal = (name: string) => {
+      const file = medals[['bronze', 'silver', 'gold'].indexOf(name)] ?? 'items/fishing-mockup/medal-' + name;
+      return `<img src="${escapeForPage(imageUrl(file))}" alt="">`;
+    };
     const levels: string[] = [];
     const byLevel = new Map<string, RewardRow[]>();
     for (const row of shown) {
@@ -1396,6 +1401,21 @@ function joinFolds(first: string, second: string): string {
   return first.slice(0, -'</details>'.length) + inner + '</details>';
 }
 
+// The tabs of one part of a special event, for its tile: its rules, then everything it holds, as its own panel would
+// show them.
+function partTabs(partId: string, options: { dayOfEvent: number; rewardView: RewardViewState }): InfoTab[] {
+  return [
+    { id: 'rules', label: 'Rules', html: rulesPage(partId, '') },
+    { id: 'wish', label: 'Wish House', html: wishHousePage(partId) },
+    tabFromFold('points', pointsList(partId, pointSourcesForDay(partId, options.dayOfEvent), true)),
+    tabFromFold('pack', packsFold(partId)),
+    ...rewardTabsOf(partId, options.rewardView),
+    tabFromFold('rewards', joinFolds(notesFold(partId, 'rewards', 'Rewards'), rewardsFold(partId, options.rewardView))),
+    tabFromFold('missions', missionsFold(partId, options.rewardView)),
+    tabFromFold('merchant', rewardsFold(partId, options.rewardView, true))
+  ].filter(tab => tab.html);
+}
+
 // A part's fold, titled with the part's name, for the whole event's tab.
 function titledFold(fold: string, title: string): string {
   return fold.replace(/^(<details[^>]*><summary>)[\s\S]*?(<\/summary>)/, `$1${escapeForPage(title)}$2`);
@@ -1526,7 +1546,10 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
   const splitRules = pointSourcesInList(eventTypeId, 'how-to').length > 0 && !requirements;
   // A whole event built from parts shows the parts' lists in its own tabs. State of Power, opened whole from any part,
   // keeps its own way (options.wholeEvent).
-  const partIds = options.wholeEvent ? [] : partsOf(eventTypeId);
+  // A special event (Harvests and Feasts) shows each part under its own tile instead (specialTiles, below).
+  const isSpecialWhole = !options.wholeEvent && eventTypeById(eventTypeId)?.category === 'special' &&
+    partsOf(eventTypeId).length > 0;
+  const partIds = options.wholeEvent || isSpecialWhole ? [] : partsOf(eventTypeId);
   const tabs: InfoTab[] = [
     { id: 'timeline', label: 'Timeline', html: timelineHtml },
     // An event whose rules are split into tabs (Fishing: Guide and Rewards,
@@ -1577,14 +1600,35 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
     options.tree.openingSides.length > 0;
   if (!saysMoreThanHead && tabs.length > 1 && tabs[0].id === 'timeline') tabs.shift();
 
-  const openTab = tabs.find(tab => tab.id === options.openTab) ?? tabs[0];
+  // A special event (Roxanne, 1 Dec: "for special events we want the event tabs at the top with rules and all the rest
+  // underneath", Harvests and Feasts first, which "sets the tone for the rest"): the event itself and each of its parts
+  // as a tile on top, with its logo and name, in the game's order; under the picked tile, its own tabs. The open tab is
+  // kept as "part:<tile>|<tab>".
+  const tiles = isSpecialWhole
+    ? [{ id: eventTypeId, tabs }, ...partsOf(eventTypeId).map(partId => ({ id: partId, tabs: partTabs(partId, options) }))]
+      .filter(tile => tile.tabs.length)
+    : [];
+  const pickedMatch = /^part:([^|]+)(?:\|(.*))?$/.exec(options.openTab);
+  const pickedTile = tiles.find(tile => tile.id === pickedMatch?.[1]) ?? tiles[0];
+  const shownTabs = pickedTile ? pickedTile.tabs : tabs;
+  const openTabId = pickedTile ? (pickedMatch?.[2] ?? (pickedMatch ? '' : options.openTab)) : options.openTab;
+  const tabKey = (id: string) => pickedTile ? `part:${pickedTile.id}|${id}` : id;
+  const tilesHtml = tiles.length > 1
+    ? `<div class="part-tiles" role="tablist" style="--tab-color:${escapeForPage(color)}">` + tiles.map(tile =>
+        `<button type="button" class="part-tile" role="tab" data-info-tab="part:${escapeForPage(tile.id)}"` +
+        ` aria-selected="${tile === pickedTile}">${eventIcon(tile.id)}` +
+        `<span>${escapeForPage(eventTypeName(tile.id))}</span></button>`).join('') + '</div>'
+    : '';
+
+  const openTab = shownTabs.find(tab => tab.id === openTabId) ?? shownTabs[0];
   const tabActions = openTab ? options.tabActions?.[openTab.id] ?? '' : '';
   // A timeline alone draws no tab line; any other tab names itself on the tab line, as
   // it does beside other tabs (and its edit button sits there).
-  const showsTabLine = tabs.length > 1 || Boolean(tabActions) || (tabs.length === 1 && tabs[0].id !== 'timeline');
+  const showsTabLine = shownTabs.length > 1 || Boolean(tabActions) ||
+    (shownTabs.length === 1 && shownTabs[0].id !== 'timeline');
   const tabRow = showsTabLine
-    ? `<div class="info-tabs" role="tablist" style="--tab-color:${escapeForPage(color)}">` + tabs.map(tab =>
-        `<button type="button" class="info-tab" role="tab" data-info-tab="${tab.id}"` +
+    ? `<div class="info-tabs" role="tablist" style="--tab-color:${escapeForPage(color)}">` + shownTabs.map(tab =>
+        `<button type="button" class="info-tab" role="tab" data-info-tab="${escapeForPage(tabKey(tab.id))}"` +
         ` aria-selected="${tab === openTab}">${escapeForPage(tab.label)}</button>`).join('') + '</div>'
     : '';
   const tabsHtml = tabActions
@@ -1619,13 +1663,14 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
     // 27 Nov: "we are not gonna write tier").
     (options.tierLineHtml ?? '') +
     (factsInHead ? factsHtml : '') +
-    `</div><div class="row-buttons">${ratesInfo(headEventTypeId) || partIds.map(ratesInfo).find(Boolean) || ''}` +
+    `</div><div class="row-buttons">${ratesInfo(headEventTypeId) ||
+      [pickedTile?.id ?? '', ...partIds].filter(Boolean).map(ratesInfo).find(Boolean) || ''}` +
     `${options.headPencils}</div></div>` +
     // The other name, the event's note and this date's note go with the name, not in a tab.
     (notes.length ? `<div class="event-notes">${notes.join('')}</div>` : '') +
     // The tabs scroll with what is under them, on every panel (Roxanne, 29 Nov: "I want the tab, meaning the tab on
     // the top is gonna scroll along with the content", "every panel, not just this one").
-    '<div class="event-page-body">' + tabsHtml;
+    '<div class="event-page-body">' + tilesHtml + tabsHtml;
 
   if (!factsInHead) html += factsHtml;
 

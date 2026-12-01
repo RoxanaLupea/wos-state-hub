@@ -675,6 +675,24 @@
 }
 @media (hover: hover) { .info-tab:hover { color: var(--text); } }
 .info-tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--tab-color); }
+/* A special event's tiles (Harvests and Feasts, Roxanne 1 Dec): the event and each of its parts, as the game's tabs,
+   with its logo over its name; all of them in sight, wrapping onto a second row. The picked one is lit and underlined
+   in the event's colour; its own tabs come under them. */
+.part-tiles {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 6px; margin: 4px 0 6px;
+}
+.part-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px 5px; border: none;
+  border-radius: 10px; background: rgba(255, 255, 255, 0.05); cursor: pointer; font: inherit; color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+}
+.part-tile .event-icon, .part-tile svg { width: 32px; height: 32px; object-fit: contain; }
+.part-tile span { font-size: 10.5px; font-weight: 700; line-height: 1.2; text-align: center; }
+@media (hover: hover) { .part-tile:hover { color: var(--text); background: rgba(255, 255, 255, 0.09); } }
+.part-tile[aria-selected="true"] { color: var(--text); background: rgba(255, 255, 255, 0.12); border-bottom-color: var(--tab-color); }
+/* The picked tile's tabs all stay in sight: they wrap instead of scrolling out of the panel. */
+.part-tiles + .info-tabs, .part-tiles + .info-tab-line .info-tabs { flex-wrap: wrap; column-gap: 16px; }
+
 /* A tab's page: what the fold held, without the fold around it. */
 .event-folds .tab-page > * { margin-left: 0; margin-right: 0; }
 .tab-page { padding-top: 4px; }

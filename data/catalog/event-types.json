@@ -559,6 +559,11 @@
         "note": "pfi5",
         "list": "collection"
       }
+    ],
+    "clubMedals": [
+      "items/fishing-mockup/medal-bronze",
+      "items/fishing-mockup/medal-silver",
+      "items/fishing-mockup/medal-gold"
     ]
   },
   {
@@ -882,8 +887,9 @@
     "color": "#B98AE0",
     "colorEnd": "#7A52B0",
     "icon": "star",
-    "sortOrder": 8,
-    "partOf": "harvest-festival"
+    "sortOrder": 3,
+    "partOf": "harvest-festival",
+    "imageFile": "kasias-wish-house"
   },
   {
     "id": "christmas",
@@ -992,7 +998,7 @@
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
     "icon": "crown",
-    "sortOrder": 7,
+    "sortOrder": 4,
     "rewardListTabs": true,
     "imageFile": "king-of-the-meadows",
     "partOf": "harvest-festival"
@@ -1220,7 +1226,7 @@
     "colorEnd": "#A8432A",
     "icon": "paw",
     "partOf": "harvest-festival",
-    "sortOrder": 1,
+    "sortOrder": 7,
     "imageFile": "items/gourmet-bag"
   },
   {
@@ -1230,7 +1236,7 @@
     "colorEnd": "#A8432A",
     "icon": "star",
     "partOf": "harvest-festival",
-    "sortOrder": 2,
+    "sortOrder": 5,
     "imageFile": "fertile-symphony"
   },
   {
@@ -1240,7 +1246,7 @@
     "colorEnd": "#A8432A",
     "icon": "gift",
     "partOf": "harvest-festival",
-    "sortOrder": 3,
+    "sortOrder": 6,
     "imageFile": "harvest-top-up"
   },
   {
@@ -1250,7 +1256,7 @@
     "colorEnd": "#A8432A",
     "icon": "flame",
     "partOf": "harvest-festival",
-    "sortOrder": 4,
+    "sortOrder": 8,
     "imageFile": "harvest-festival-feast"
   },
   {
@@ -1260,7 +1266,7 @@
     "colorEnd": "#A8432A",
     "icon": "star",
     "partOf": "harvest-festival",
-    "sortOrder": 5,
+    "sortOrder": 1,
     "imageFile": "items/roast-turkey"
   },
   {
@@ -1270,8 +1276,13 @@
     "colorEnd": "#A8432A",
     "icon": "flag",
     "partOf": "harvest-festival",
-    "sortOrder": 6,
-    "imageFile": "items/pumpkin-pie"
+    "sortOrder": 2,
+    "imageFile": "items/pumpkin-pie",
+    "clubMedals": [
+      "items/rally-medal-ordinary-meal",
+      "items/rally-medal-fine-dining",
+      "items/rally-medal-gastronomic-delights"
+    ]
   },
   {
     "id": "harvest-bountiful-blessings",
@@ -1280,7 +1291,7 @@
     "colorEnd": "#A8432A",
     "icon": "star",
     "partOf": "harvest-festival",
-    "sortOrder": 7
+    "sortOrder": 9
   },
   {
     "id": "harvest-gratitude-messages",
@@ -1289,6 +1300,6 @@
     "colorEnd": "#A8432A",
     "icon": "bell",
     "partOf": "harvest-festival",
-    "sortOrder": 8
+    "sortOrder": 10
   }
 ]

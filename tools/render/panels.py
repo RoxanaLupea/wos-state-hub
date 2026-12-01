@@ -51,14 +51,22 @@ with sync_playwright() as p:
         seen = pg.evaluate(READ)
         lines.append(f"== {name} ({key}) :: {seen['head']} :: {seen['tabs']}")
         lines += ['    ' + row for row in seen['rows']]
-        for tab in seen['tabs'] or ['']:
-            if tab: page.click(pg, f'.event-page .info-tab[data-info-tab="{tab}"]')
-            pg.set_viewport_size({'width': W, 'height': max(H, int(pg.evaluate(HEIGHT)))}); pg.clock.run_for(500)
-            file = f"{name}--{tab or 'only'}.png".replace('/', '_').replace('|', '_')
-            pg.screenshot(path=os.path.join(out, file))
-            pg.set_viewport_size({'width': W, 'height': H}); pg.clock.run_for(300)
-            picture = Image.open(os.path.join(out, file))
-            picture.resize((540, int(picture.height * 540 / picture.width))).save(os.path.join(out, 'small', file))
+        # A special event (Harvests and Feasts) has tiles on top, one for itself and one per part, each with its own
+        # tabs: every tile is opened and every tab under it.
+        tiles = pg.evaluate("() => Array.from(document.querySelectorAll('.event-page .part-tile')).map(t => t.getAttribute('data-info-tab'))")
+        for tile in tiles or ['']:
+            if tile:
+                page.click(pg, f'.event-page .part-tile[data-info-tab="{tile}"]'); pg.clock.run_for(800)
+                seen = pg.evaluate(READ)
+                lines.append(f"   -- {tile} :: {seen['tabs']}")
+            for tab in seen['tabs'] or ['']:
+                if tab: page.click(pg, f'.event-page .info-tab[data-info-tab="{tab}"]')
+                pg.set_viewport_size({'width': W, 'height': max(H, int(pg.evaluate(HEIGHT)))}); pg.clock.run_for(500)
+                file = f"{name}--{tab or 'only'}.png".replace('/', '_').replace('|', '_').replace(':', '_')
+                pg.screenshot(path=os.path.join(out, file))
+                pg.set_viewport_size({'width': W, 'height': H}); pg.clock.run_for(300)
+                picture = Image.open(os.path.join(out, file))
+                picture.resize((540, int(picture.height * 540 / picture.width))).save(os.path.join(out, 'small', file))
     browser.close()
 open(os.path.join(out, 'panels.txt'), 'w').write('\n'.join(lines) + '\n')
 print(len(found), 'panels; text in', os.path.join(out, 'panels.txt'))
