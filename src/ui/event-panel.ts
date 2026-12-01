@@ -1548,6 +1548,9 @@ function targetBanner(itemId: string, prize: string, target: number): string {
     `<b>Target Points: ${target.toLocaleString('en-US')}</b></div></div>`;
 }
 
+// The festival's pages go live one by one, as Roxanne accepts each (Menu: 1 Dec 20:22).
+const APPROVED_FESTIVAL_PARTS = new Set(['harvest-menu']);
+
 function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardView: RewardViewState }): InfoTab[] | null {
   const view = options.rewardView;
   const page = (kind: string, html: string) => `<div class="festival-page festival-${kind}">${html}</div>`;
@@ -1863,7 +1866,7 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
   // its logo and name ("logo without the text at the top, and only the selected one has the text"). Under the open
   // part, only what we hold for it. The open tab is kept as "part:<part>|<tab>".
   const parts = isSpecialWhole
-    ? partsOf(eventTypeId).map(partId => ({ id: partId, tabs: festivalPartTabs(partId, options) ?? partTabs(partId, options) }))
+    ? partsOf(eventTypeId).map(partId => ({ id: partId, tabs: (APPROVED_FESTIVAL_PARTS.has(partId) ? festivalPartTabs(partId, options) : null) ?? partTabs(partId, options) }))
       .filter(part => part.tabs.length)
     : [];
   // The festival's own Timeline and Packs come first in the parts' row, as icons, the open one with its name
@@ -1872,7 +1875,7 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
   const festivalTabs = isSpecialWhole ? [
     { id: 'timeline', label: 'Timeline', icon: TIMELINE_ICON, html: timelineHtml },
     { id: 'pack', label: 'Packs', icon: `<img class="event-icon" src="${escapeForPage(imageUrl('packs/gift'))}" alt="">`,
-      html: eventTypeId === 'harvest-festival' ? festivalPacksPage() : tabFromFold('pack', packsFold(eventTypeId)).html }
+      html: eventTypeId === 'harvest-festival' && APPROVED_FESTIVAL_PARTS.has('pack') ? festivalPacksPage() : tabFromFold('pack', packsFold(eventTypeId)).html }
   ].filter(tab => tab.html) : [];
   const pickedMatch = /^part:([^|]+)(?:\|(.*))?$/.exec(options.openTab);
   const pickedFestivalTab = pickedMatch ? undefined
