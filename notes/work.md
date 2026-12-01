@@ -84,6 +84,9 @@ be mocked up for the phone before anything is built:
 - 20 Harvest Festival (the feast): "I don't understand why it's written like that when we have the visual graphics":
   displayed like in game.
 - "None of these have to be rules, rewards, missions ... Everything should be in one screen."
+Phone mockups of all of it shown 1 Dec 18:00-19:00 (01 Timeline, 02 Packs, 03 Menu, 04 King of the Meadows, 05 Rally,
+06 Kasia, 07 Fertile Symphony, 08 Top-up, 09 Gourmet Quest, 10 the feast); waiting on her. Scripts and the Menu's
+rankings (added from her screenshots) are on the branch harvest-design (tools/render/mockups/harvest/); nothing on main.
 The icon row (Timeline, Packs, the parts' logos) is built and live (1 Dec 17:00); see standards/event-panel.md.
 
 Pushed with this handover (her facts and her rules, nothing of layout):
