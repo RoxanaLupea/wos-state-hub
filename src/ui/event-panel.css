@@ -1181,7 +1181,9 @@
 /* Gourmet Rally: the level labels smaller, on one line. */
 .festival-rally .reward-label { font-size: 12.5px; white-space: nowrap; }
 /* Kasia's missions as small cards, two to a line. */
-.festival-missions > .points-row:first-child { border-top: none; }
+/* Each mission its own quiet card, one per line (Roxanne, 1 Dec 20:57: "it has to be a discrete card"). */
+.festival-missions { display: flex; flex-direction: column; gap: 6px; }
+.festival-missions > .points-row { align-items: center; border-top: none; padding: 9px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); }
 .mission-pay { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
 .mission-icon { width: 20px; height: 20px; object-fit: contain; }
 /* Fertile Symphony: the game's board; tapping a cell shows what it is. */
