@@ -1537,7 +1537,7 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
   const page = (kind: string, html: string) => `<div class="festival-page festival-${kind}">${html}</div>`;
   if (partId === 'harvest-menu') {
     // Two tabs (Roxanne, 1 Dec 18:13): Dishes, with the rules in it, and Rankings.
-    const dishes = '<div class="reward-sub">Dishes</div><div class="dish-grid">' + FESTIVAL.dishes.map(dish =>
+    const dishes = '<div class="dish-grid">' + FESTIVAL.dishes.map(dish =>
       `<div class="dish">${itemPicture(dish.item, 'dish-picture')}<b>${escapeForPage(dish.name)}</b>` +
       '<span class="dish-ingredients">' + dish.ingredients.map(([name, count]) =>
         `<span class="dish-ingredient" title="${escapeForPage(name)}">?${count > 1 ? `<i>×${count}</i>` : ''}</span>`).join('') +
@@ -1549,9 +1549,16 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
       `<div class="dish"><b>Send to an ally</b><small>Each ingredient you send</small><span class="dish-line">` +
       `${chefHats(FESTIVAL.requests.sendPoints)}</span></div></div>`;
     const targets = listPage(partId, view, 'targets');
+    // What 125,000 in total gives, said on the page (Roxanne, 1 Dec 19:57: "Do we get something for having 125 in total?
+    // If yes, what ... is it?"; her screenshot 1 Dec 01:24).
+    const skin = '<p class="dish-prize">125K in total: City Skin: Golden Kingdom Ruins (Permanent), Troops\' Attack +2%</p>';
+    // The rules without what the page already draws: the recipes, the dishes' points, the urgent dishes and the requests
+    // ("Why are you repeating them in the rules?").
+    const rules = partRules(partId).replace(/<span class="note-line">[^<]*(takes 2|Each dish handed in|two dishes are Urgent|ask their alliance)[^<]*<\/span>/g, '')
+      .replace(/<p class="points-note">\s*<\/p>/g, '');
     return [
       { id: 'dishes', label: 'Dishes', html: page('menu', dishes + requests +
-        (targets ? `<div class="reward-sub">Target Points</div>${targets}` : '') + partRules(partId)) },
+        (targets ? `<div class="reward-sub">Target Points</div>${targets}${skin}` : '') + rules) },
       { id: 'rankings', label: 'Rankings', html: listPage(partId, view, 'ranking') }
     ].filter(tab => tab.html);
   }

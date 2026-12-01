@@ -1157,7 +1157,8 @@
 
 /* Harvests and Feasts' part pages (Roxanne, 1 Dec; notes/work.md). The rules last, in smaller words. */
 .part-rules { margin-top: 18px; color: var(--text-muted); }
-.part-rules * { font-size: 12px; }
+.part-rules, .part-rules * { font-size: 11.5px !important; line-height: 1.4; }
+.part-rules summary { font-size: 11.5px !important; }
 /* Menu: the dishes two to a line, their ingredients (pictures to come) and points; the requests. */
 .dish-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 4px 0 10px; }
 .dish { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; padding: 8px 4px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); }
@@ -1262,3 +1263,4 @@
 .pack-table-items { display: flex; flex-direction: column; gap: 4px; }
 .pack-with-table .pack-items .reward-tile { width: 40px; height: 40px; }
 .pack-with-table .pack-line { gap: 4px; }
+.dish-prize { margin: 4px 0 0; font-size: 12px; font-weight: 600; color: var(--text-muted); }
