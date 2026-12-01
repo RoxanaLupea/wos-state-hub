@@ -569,37 +569,45 @@
   {
     "id": "tyrant",
     "category": "state",
-    "color": "#E36F6F",
+    "color": "#305090",
     "icon": "dragon",
     "resultType": "rank",
     "sortOrder": 18,
     "resultsBy": "state",
     "resultsFrom": "ph27",
-    "rewardListTabs": true
+    "rewardListTabs": true,
+    "colorEnd": "#70B0D8",
+    "borderColor": "#4FC3CF"
   },
   {
     "id": "frostwind-journey",
     "category": "state",
-    "color": "#E36F6F",
+    "color": "#305090",
     "icon": "flag",
     "partOf": "tyrant",
-    "sortOrder": 1
+    "sortOrder": 1,
+    "colorEnd": "#70B0D8",
+    "borderColor": "#4FC3CF"
   },
   {
     "id": "dragonborn-truck",
     "category": "state",
-    "color": "#E36F6F",
+    "color": "#305090",
     "icon": "arrows",
     "partOf": "tyrant",
-    "sortOrder": 2
+    "sortOrder": 2,
+    "colorEnd": "#70B0D8",
+    "borderColor": "#4FC3CF"
   },
   {
     "id": "tyrant-prediction",
     "category": "state",
-    "color": "#E36F6F",
+    "color": "#305090",
     "icon": "star",
     "partOf": "tyrant",
-    "sortOrder": 3
+    "sortOrder": 3,
+    "colorEnd": "#70B0D8",
+    "borderColor": "#4FC3CF"
   },
   {
     "id": "hellfire",
@@ -1149,10 +1157,12 @@
   {
     "id": "champions-eve",
     "category": "state",
-    "color": "#E36F6F",
+    "color": "#305090",
     "icon": "trophy",
     "sortOrder": 3,
-    "partOf": "tyrant"
+    "partOf": "tyrant",
+    "colorEnd": "#70B0D8",
+    "borderColor": "#4FC3CF"
   },
   {
     "id": "plan-your-city",

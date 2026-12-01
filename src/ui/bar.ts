@@ -163,7 +163,8 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
   const style =
     `grid-column:${piece.firstColumn + 1} / ${piece.lastColumn + 2};grid-row:${piece.lane + 1};` +
     `background:${background};` +
-    `box-shadow:inset 0 0 0 1px ${colorWithAlpha(fade.middle, 0.55)};` +
+    // An event can name its own edge (Tyrant: the turquoise of its logo, Roxanne, 2 Dec).
+    `box-shadow:inset 0 0 0 1px ${eventTypeById(bar.eventTypeId)?.borderColor ? colorWithAlpha(eventTypeById(bar.eventTypeId)!.borderColor!, 0.95) : colorWithAlpha(fade.middle, 0.55)};` +
     `--logo-shade:${fade.dark};--bar-glow:${fade.light};`;
 
   const partOf = options.partOfByEventTypeId.get(bar.eventTypeId) ?? null;
