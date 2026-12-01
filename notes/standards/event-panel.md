@@ -12,12 +12,14 @@ Applies to every event and page. A page or event never draws this element anothe
 - Special events (Harvests and Feasts is the first and "sets the tone for the rest"): the event's own tabs at the top,
   as in the game (Menu, Gourmet Rally, Kasia's Wish House, King of the Meadows ...), and under the one picked, its Rules
   and all the rest: "for special events we want the event tabs at the top with rules and all the rest underneath".
-  The festival itself is the panel, not a tab: its timeline sits under its name, with every part that runs on its own
-  dates (Menu, King of the Meadows, Kasia's start and end, the Harvest Festival feast). "Harvest and Feast is the actual
-  festival. It shouldn't be in the tabs, and that's where the timeline goes." Its own packs sit under the timeline,
-  closed. Then the parts as tabs, in the game's order, "logo without the text at the top, and only the selected one has
-  the text"; all of them in sight on every screen (the name takes short lines, at most 2: Roxanne, 1 Dec, "I hope they still
-  stay on 2 rows. 3 rows is too much"). Under the open part, its own tabs, only
+  The festival itself is the panel, not a tab ("Harvest and Feast is the actual festival. It shouldn't be in the tabs").
+  The top row is all icons (Roxanne, 1 Dec): Timeline (the site's clock with three short lines, in the event's colour
+  going into white, like the edit button), Packs (her gift picture, packs/gift.png), then the parts' logos in the game's
+  order, "logo without the text at the top, and only the selected one has the text". The panel opens on Timeline: the
+  festival's timeline, with every part that runs on its own dates (Menu, King of the Meadows, Kasia's start and end, the
+  Harvest Festival feast). Packs holds the festival's own packs. The row scrolls sideways when it is wider than the panel,
+  as every tab row does ("The top row is not a problem because it's crawlable"). An open name takes short lines, at
+  most 2 (Roxanne, 1 Dec, "I hope they still stay on 2 rows. 3 rows is too much"). Under the open part, its own tabs, only
   the ones we hold ("if we have the rules or packs or missions, but only if we have them"), written as the second row
   of tabs on reward pages (words, no line under them). Gourmet Rally's three tracks are
   drawn as Fishing's club, under its own medals (clubMedals).

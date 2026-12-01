@@ -1375,6 +1375,14 @@ interface InfoTab {
 
 // A piece written as an open fold ("<details ...><summary>Rules</summary>...</details>")
 // becomes a tab: the fold's title names the tab and what is inside is the tab's page.
+// The Timeline tab's icon (Roxanne's example, 1 Dec, "those lines don't have to be that long"): the site's clock, as on
+// the add-time button, with three short lines, in the event's colour going into white, like the edit button.
+const TIMELINE_ICON = '<svg class="event-icon" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient' +
+  ' id="timeline-tab-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--event-color)"/>' +
+  '<stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs><g fill="none"' +
+  ' stroke="url(#timeline-tab-colour)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+  '<circle cx="11.5" cy="16" r="9.5"/><path d="M11.5 10.5V16l3.5 2.5"/><path d="M24 12h4M24 16h6M24 20h4"/></g></svg>';
+
 function tabFromFold(id: string, foldHtml: string): InfoTab {
   const head = /^<details[^>]*><summary>([\s\S]*?)<\/summary>/.exec(foldHtml);
   if (!head || !foldHtml.endsWith('</details>')) return { id, label: '', html: foldHtml };
@@ -1592,35 +1600,42 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
   if (!saysMoreThanHead && tabs.length > 1 && tabs[0].id === 'timeline') tabs.shift();
 
   // A special event (Roxanne, 1 Dec: "for special events we want the event tabs at the top with rules and all the rest
-  // underneath", Harvests and Feasts first, which "sets the tone for the rest"). The festival itself is the panel and
-  // its timeline sits under its name ("Harvest and Feast is the actual festival. It shouldn't be in the tabs, and that's
-  // where the timeline goes"). Its parts are the tabs, in the game's order, each one its logo alone and the open one
+  // underneath", Harvests and Feasts first, which "sets the tone for the rest"). The festival itself is the panel
+  // ("Harvest and Feast is the actual festival. It shouldn't be in the tabs"); its timeline and packs are the first
+  // icons of the top row. Its parts are the tabs, in the game's order, each one its logo alone and the open one
   // its logo and name ("logo without the text at the top, and only the selected one has the text"). Under the open
   // part, only what we hold for it. The open tab is kept as "part:<part>|<tab>".
   const parts = isSpecialWhole
     ? partsOf(eventTypeId).map(partId => ({ id: partId, tabs: partTabs(partId, options) })).filter(part => part.tabs.length)
     : [];
+  // The festival's own Timeline and Packs come first in the parts' row, as icons, the open one with its name
+  // (Roxanne, 1 Dec: "The panel's top row is all icons: Timeline, Packs ..., then the parts' logos, with the open one
+  // showing its name"). The panel opens on Timeline.
+  const festivalTabs = isSpecialWhole ? [
+    { id: 'timeline', label: 'Timeline', icon: TIMELINE_ICON, html: timelineHtml },
+    { id: 'pack', label: 'Packs', icon: `<img class="event-icon" src="${escapeForPage(imageUrl('packs/gift'))}" alt="">`,
+      html: tabFromFold('pack', packsFold(eventTypeId)).html }
+  ].filter(tab => tab.html) : [];
   const pickedMatch = /^part:([^|]+)(?:\|(.*))?$/.exec(options.openTab);
-  const pickedPart = parts.find(part => part.id === pickedMatch?.[1]) ?? parts[0];
-  const shownTabs = pickedPart ? pickedPart.tabs : tabs;
+  const pickedFestivalTab = pickedMatch ? undefined
+    : festivalTabs.find(tab => tab.id === options.openTab) ?? festivalTabs[0];
+  const pickedPart = pickedFestivalTab ? undefined
+    : parts.find(part => part.id === pickedMatch?.[1]) ?? parts[0];
+  const shownTabs = pickedFestivalTab ? [] : pickedPart ? pickedPart.tabs : tabs;
   const openTabId = pickedPart ? pickedMatch?.[2] ?? '' : options.openTab;
   const tabKey = (id: string) => pickedPart ? `part:${pickedPart.id}|${id}` : id;
-  // The festival's own packs (Hope's Villa, Fertile Blessing) stay with the festival, under its timeline.
-  const festivalHtml = isSpecialWhole
-    ? timelineHtml + (packsFold(eventTypeId)
-      ? `<div class="event-folds" style="--fold-color:${escapeForPage(color)}">` +
-        // Closed, so the parts' tabs come right under the timeline.
-        `${packsFold(eventTypeId).replace(/^<details([^>]*) open>/, '<details$1>')}</div>` : '')
-    : '';
-  const partTabsHtml = parts.length
-    ? `<div class="info-tabs part-tabs" role="tablist" style="--tab-color:${escapeForPage(color)}">` + parts.map(part =>
-        `<button type="button" class="info-tab part-tab" role="tab" data-info-tab="part:${escapeForPage(part.id)}"` +
-        ` aria-selected="${part === pickedPart}" aria-label="${escapeForPage(eventTypeName(part.id))}">${eventIcon(part.id)}` +
-        (part === pickedPart ? `<span>${escapeForPage(eventTypeName(part.id))}</span>` : '') + '</button>').join('') +
+  const iconTab = (key: string, label: string, icon: string, picked: boolean) =>
+    `<button type="button" class="info-tab part-tab" role="tab" data-info-tab="${escapeForPage(key)}"` +
+    ` aria-selected="${picked}" aria-label="${escapeForPage(label)}">${icon}` +
+    (picked ? `<span>${escapeForPage(label)}</span>` : '') + '</button>';
+  const partTabsHtml = parts.length || festivalTabs.length
+    ? `<div class="info-tabs part-tabs" role="tablist" style="--tab-color:${escapeForPage(color)}">` +
+      festivalTabs.map(tab => iconTab(tab.id, tab.label, tab.icon, tab === pickedFestivalTab)).join('') +
+      parts.map(part => iconTab(`part:${part.id}`, eventTypeName(part.id), eventIcon(part.id), part === pickedPart)).join('') +
       '</div>'
     : '';
 
-  const openTab = shownTabs.find(tab => tab.id === openTabId) ?? shownTabs[0];
+  const openTab = pickedFestivalTab ?? shownTabs.find(tab => tab.id === openTabId) ?? shownTabs[0];
   const tabActions = openTab ? options.tabActions?.[openTab.id] ?? '' : '';
   // A timeline alone draws no tab line; any other tab names itself on the tab line, as
   // it does beside other tabs (and its edit button sits there).
@@ -1638,7 +1653,7 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
     : openTab.id === 'timeline' ? timelineHtml
       : `<div class="event-folds" style="--fold-color:${escapeForPage(color)}">` +
         `<div class="points-list tab-page ${openTab.id}-tab">` +
-        (showsTabLine ? '' : `<h3 class="tab-page-title">${escapeForPage(openTab.label)}</h3>`) +
+        (showsTabLine || pickedFestivalTab ? '' : `<h3 class="tab-page-title">${escapeForPage(openTab.label)}</h3>`) +
         `${openTab.html}</div></div>`;
 
   const factsHtml = facts.length
@@ -1670,7 +1685,7 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
     (notes.length ? `<div class="event-notes">${notes.join('')}</div>` : '') +
     // The tabs scroll with what is under them, on every panel (Roxanne, 29 Nov: "I want the tab, meaning the tab on
     // the top is gonna scroll along with the content", "every panel, not just this one").
-    '<div class="event-page-body">' + festivalHtml + partTabsHtml + tabsHtml;
+    '<div class="event-page-body">' + partTabsHtml + tabsHtml;
 
   if (!factsInHead) html += factsHtml;
 

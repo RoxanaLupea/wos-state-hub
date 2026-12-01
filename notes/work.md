@@ -49,8 +49,7 @@ check the site and the images at once, so every point comes with its screenshots
 3. Mockups: give her options to compare, rendered, not one version.
 4. King of the Meadows is "different from everything we have built on the site": one day's points shown for the whole
    event, and its rewards laid out as Day 1 through 4, then 5: "That's horrible. That's no."
-The icon row mockup (Timeline, Packs, the parts' logos; tools/render/mockups/harvest-icon-tabs.py) was shown 12:50: on the phone and laptop
-the row is wider than the panel and scrolls sideways, as every tab row does. She has not said yes yet.
+The icon row (Timeline, Packs, the parts' logos) is built and live (1 Dec 17:00); see standards/event-panel.md.
 
 Pushed with this handover (her facts and her rules, nothing of layout):
 - Gourmet Rally: Lv 1-2 are the 10K Secured Resource Supply Chest; Lv 3 Fine Dining is Action Emote: Yawn; Lv 5 and

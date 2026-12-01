@@ -143,5 +143,6 @@ tools/images/cut-her-picture.py (stickers to their dark outline, dishes and the 
 | items/roast-turkey.png … cranberry-sauce.png | The six dishes | Dishes; the roast turkey is also the Harvest Festival Menu logo, the pumpkin pie the Gourmet Rally logo |
 | items/personal-dining-points.png | Blue chef hat | Personal Dining Points |
 | items/alliance-dining-points.png | Gold chef hat with a banner | Alliance Dining Points |
+| packs/gift.png | Her gift picture (1 Dec, 1000129116.png), game background taken off (tools/images/cut-gift.py) | The Packs tab's icon on special events |
 | items/rally-chef.png | The cheering chef (replaces the earlier picture) | Gourmet Rally decoration |
 Not placed yet (where they go not known): maple leaf, scroll with a tower, turkey-shaped bag.
