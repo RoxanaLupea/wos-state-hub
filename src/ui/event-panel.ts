@@ -196,9 +196,6 @@ function dailyChests(eventTypeId: string, band: string, rows: RewardRow[]): stri
   let html = (name ? `<div class="reward-sub">${escapeForPage(name)}</div>` : '') +
     rewardLines(rows.slice().sort((first, second) => points(first) - points(second)));
   html += expertChests(eventTypeId, '');
-  if (rows.some(row => row.source === 'guides')) {
-    html += '<p class="reward-source">From guides, not checked in game yet.</p>';
-  }
   return html;
 }
 
@@ -251,9 +248,6 @@ function missionsFold(eventTypeId: string, state: RewardViewState): string {
       '</div>';
   } else {
     html += `<div class="reward-flat">${shown.map(rewardTile).join('')}</div>`;
-  }
-  if (shown.some(row => row.source === 'guides')) {
-    html += '<p class="reward-source">From guides, not checked in game yet.</p>';
   }
   return html + '</details>';
 }
@@ -923,9 +917,6 @@ function rewardsFold(eventTypeId: string, state: RewardViewState, merchant = fal
 
   html += rewardListHtml(list, band, bands.length, shown, eventTypeId, list === 'group' ? listNoteHtml : '');
 
-  if (shown.some(row => row.source === 'guides')) {
-    html += '<p class="reward-source">From guides, not checked in game yet.</p>';
-  }
   return html + '</details>';
 }
 

@@ -53,6 +53,9 @@ part being worked on, notes/README.md says what to read. Nothing else is read at
 ## Build like classes
 
 The site and its code are built like classes, so a fix or a rule lands everywhere at once.
+Her words (1 Dec): "we have OOP and inheritance, and ... you are gonna inherit what we have instead of creating new
+things and discrepancy all the time, unless I ask for it." Before building anything, find the element or event that
+already does it and reuse it as it is.
 - notes/standards/ are the base: one file per element (timeline, event panel, rewards, shops and packs, results,
   alliance times, calendar, editing, players). Every page and event follows them.
 - A new event starts from the event already built that works the same way (Icefire Warhymn League from Tundra
@@ -90,6 +93,9 @@ The site and its code are built like classes, so a fix or a rule lands everywher
   can reach. Pictures from a site are guide material, not her confirmation.
 - She often works from her phone. Do what the session can and say clearly what only she can do.
 - Never suggest starting a new chat or stopping: she decides when.
+- Her usage is limited (1 Dec: "you're going through my usage like it's nothing"): do only the step she asked for,
+  read only the files it needs, and show a screenshot before building, so nothing is built twice. She tells you what
+  to do next.
 
 ## Getting everything live first (1 Dec)
 
@@ -97,7 +103,11 @@ Every fact we hold (catalog, captures, notes, old app, her screenshots) goes ont
 event by event, each event's panel built on Tundra Arms League's model (one panel, a tab per kind of content); the
 design is fixed afterwards. "Put all the information out there, and then we'll just fix it ... We need a base. We need
 to stop looking through a million things and have everything in the database in live." For this pass, panels go live
-without mockups first; she sees them live. `python3 tools/inventory/inventory.py` lists what is collected but not shown.
+without mockups first; she sees them live.
+Except a layout change (how a panel, its tabs or its timeline are arranged): its screenshot comes first, rendered in a
+copy, and nothing is built in the repo or pushed until she says yes. "Do something to make this more efficient, because
+you're building stuff that is wrong and then you have to rebuild and rebuild ... Show me a screenshot of what you're
+doing first" (1 Dec). `python3 tools/inventory/inventory.py` lists what is collected but not shown.
 
 ## How to design
 

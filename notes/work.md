@@ -2,49 +2,77 @@
 
 Only what is in progress now and what waits on her, in order. Done work is in git log; every other open item,
 idea, bug and question is a Jira ticket (project WSH). Update this file whenever something here changes.
+She tells you what to do next; do only that.
 
-## In progress
+## In progress: Harvests and Feasts 2026 (handover, 1 Dec 12:40 local)
 
-0. Harvests and Feasts 2026: every part captured from her screenshots on 1 Dec (data/captures/harvests-and-feasts.md),
-   the feast included (Feast Overview and table rewards; she confirmed nothing more is there).
-   Packs 2+ of each series only from Torxim (the game shows one pack at a time). Next: build its parts on the site
-   from their models (Menu: ranking + targets; Rally: reward tracks; Fertile Symphony: board; Top-up: targets).
-   1 Dec, her words: "this is just one event, it's the harvest festival and it includes all the rest ... we need to build
-   them as a whole and only add them once in the calendar and filters" (like Frosty Fortune and TAL). Found: King of the
-   Meadows and Kasia's Wish House are separate events in the catalog (the game lists them under Harvests and Feasts);
-   the other eight parts are parts already, but the panel holds only Packs. Next: the whole event's panel on Frosty
-   Fortune's and TAL's model. Live 1 Dec 12:00: special events show the event and each part as tiles, each with its
-   own tabs (standards/event-panel.md); Gourmet Rally drawn as Fishing's club; source notes removed from the site.
-   Done and live 1 Dec 04:17: a whole event's tabs gather its parts' content (Harvests and
-   Feasts, Frosty Fortune, Frostdragon Tyrant); Kasia and King of the Meadows are parts. Next, per CLAUDE.md "Getting
-   everything live first": tonight's captures into the catalog (Menu rankings, feast table rewards, Fertile Symphony
-   board, Rally item names, daily rewards), then Crazy Joe, King of Icefield's points, Mercenary Prestige. Armament and Officer Project become one event each with a tab per
-   version (her choice, 1 Dec; standards/event-panel.md, "One event, many tabs"). Packs that come in versions
-   (Artisan's Trove; Dawn Market and Dawn of Wisdom) become one event each, every run marked with its version, the
-   calendar showing that version's logo (her yes, 1 Dec). To mock up and show before building.
-   Her 1 Dec 02:00-02:08 screenshots (not filed yet): Frostfire Mine (guide, rewards, overview, registration times) and
-   Dawn of Wisdom (Top-up Center, Expert Treasure Packs 1-5, ends 3 Dec 00:00 UTC).
+The first special event; it "sets the tone for the rest". Facts: data/captures/harvests-and-feasts.md. Standard:
+notes/standards/event-panel.md, "One event, many tabs".
 
-1. Icefire Warhymn League, branch wip-icefire (events/icefire-warhymn-league.md).
-   - Redo its timeline on TAL's model, with ticket lines for its predictions (standards/timeline.md, rules 5 and 6).
-   - Show it on phone, laptop and monitor. On her yes, merge into main and push.
-2. Every date, event and pack on the site (Jira WSH-57).
-   - Her screenshots: data/captures/screenshot-index.md marks every burst still "not read". Read them, file each
-     fact, then compare game and guides in data/captures/game-vs-guides.md.
-   - Not on the screenshots branch yet: Kasia's Wish House and Gourmet Rally (27 and 29 Nov), Icefire (29 Nov B098,
-     30 Nov B121-B122).
-3. Move confirmed dates and game data into the database (Jira WSH-60), so the site holds what is known and the capture files are
-   only the record of where each fact came from. Needs her yes before any write.
+What is live now (commit "Special events show the festival's timeline on top…", 1 Dec 12:25) and she called wrong:
+1. The timeline sits under the festival's name and its Packs under it, closed. She wants both as tabs: "Timeline has
+   never been underneath an event like that. It was always a tab ... The packs that are for the entire event, again,
+   they are a tab."
+2. King of the Meadows' 7 stages (Power Boost ... Chief Gear) are drawn on the festival's own line, because King of the
+   Meadows runs exactly as long as the festival; beside Kasia's line they read as Kasia's. They belong under King of the
+   Meadows.
+3. Harvest Festival Menu and King of the Meadows are bare names under "Harvests and Feasts", no dot or line of their own.
+4. Kasia's line starts with no dot ("All other lines start with a dot"). It is the same side line as Trade Route's in
+   Alliance Showdown (approved), which also starts without one: changing it changes Showdown too; say so.
+Also live in that commit and not questioned: the parts as logo tabs (the open one with its name) in the game's order;
+under a part, only the tabs we hold for it; Bountiful Blessings and Gratitude Messages removed (WoSTools only);
+Kasia's start named on the timeline (src/calendar/event-tree.ts); the Menu (sp-harvest-menu-2026, 24 Nov, 7 days) and
+the feast (sp-harvest-feast-2026, 1-2 Dec 00:01) written as schedules.
 
-- Branch mercenary-panel (30 Nov, never merged and missing from this list until 1 Dec): the Mercenary Prestige panel
-  mockup, with the five level emblems Claude cut from her 29 Nov pictures (public/images/mercenary-levels/) and the
-  five Phaethon Captains (public/images/captains/). Not on the site.
-- Her Harvests and Feasts pictures (16, sent 1 Dec): 13 on the site (notes/crops.md); the maple leaf, the scroll with
-  a tower and the turkey-shaped bag wait for her to say where they go (originals on the screenshots branch).
+Shown to her as mockups, not built (her rule now: a layout change is shown as a screenshot first):
+- A: Timeline, Packs and the parts' logos in one row. Too wide: 358 px of 330 on the phone, 467 with Kasia's name
+  open; 493 of 410 on the laptop. The row scrolls.
+- B: Timeline and Packs on the first line, the logos on a line under them. Fits everywhere.
+Waiting on her: A or B (or her own way), and whether each part with its own dates (Menu, King of the Meadows with its
+stages under it, Kasia, the feast) gets its own line with a dot at its start and end, Rally/Fertile/Top-up/Quest off
+the timeline. Also asked: should the festival's dates become 24 Nov - 2 Dec 00:01 so it ends with the feast (a
+database change: needs her clear yes).
+
+Pushed with this handover (her facts and her rules, nothing of layout):
+- Gourmet Rally: Lv 1-2 are the 10K Secured Resource Supply Chest; Lv 3 Fine Dining is Action Emote: Yawn; Lv 5 and
+  Lv 15 are City Skin: Golden Kingdom Ruins (3-Day / 14-Day). The two skins have no picture: the Lv 5 tile in her
+  screenshot is claimed (green tick), so no clean tile yet; the 14-day tile is not in any screenshot.
+- Fertile Symphony: the 15 missions (each a 10K secured resource), the right column chest (Mythic Expedition Skill
+  Manual ×4); labels "Each row's chest (5 rows)", "Left and middle column chests".
+- "From guides, not checked in game yet." taken off the site everywhere (her rule, standards/visual-language.md).
+- tools/images/cut-game-tile.py: cuts an item out of a game reward tile (count painted over, tile background off).
+  Tried on the Menu's gold chest and the three feast halls (2026-12-01-menu-personal-ranking-1.png,
+  -menu-alliance-ranking-1.png); the halls came out soft. Not placed, not on crops.md.
+
+Still to put on the site from the captures (all facts are filed in harvests-and-feasts.md):
+- The Menu's Personal Ranking (1 to 51-200) and Alliance Ranking (1 to 26-50). Items missing in items.json: the gold
+  chest (Custom City Skin: Harvest), Golden Kingdom Ruins (30-Day), Feastmaster's Hall, Celebration Square, Banquet
+  Pavilion. Rankings are stored as King of the Meadows' are: list "ranking", band, rowLabel = the rank.
+- The feast's Table Reward rates (Lavish, Elegant, Classic, Rustic) and the tables per venue. Stored as Kasia's rates
+  are: list "rates", rowLabel = the percentage. Missing items: Random Chief Charm Material Chest, 100 Enhancement XP
+  Component (enhancement-xp-component exists, check its amount).
+- The Menu's 125,000 target item: name it City Skin: Golden Kingdom Ruins (Permanent).
+- Kasia's 400-wish milestone: cut off in every screenshot; unknown, ask her.
+- The Rally's troop items with arrows: no names in any screenshot.
+- Kasia's own schedule (s-kasias-wish-house) repeats every 28 days from Torxim; now that Kasia is a part of the
+  festival, its standalone runs may be wrong. Not raised with her yet.
+
+## Next, when she says (her decisions already taken)
+
+- Frosty Fortune, Crazy Joe, King of Icefield's points, Mercenary Prestige (branch mercenary-panel: emblems and
+  captains mockup, never merged).
+- Armament and Officer Project: one event each, a tab per version. Packs with versions (Artisan's Trove; Dawn Market /
+  Dawn of Wisdom): one event each, each run with its version's logo on the calendar and its own packs. Mock up first.
+- Her 1 Dec 02:00-02:08 screenshots, not filed: Frostfire Mine (guide, rewards, overview, registration times) and Dawn of
+  Wisdom (Top-up Center, Expert Treasure Packs 1-5, ends 3 Dec 00:00 UTC).
+- Icefire Warhymn League, branch wip-icefire: redo its timeline on TAL's model; on her yes merge (Jira WSH-59). Its dates
+  come from her 1252 account; whether 1458 runs it the same days is not known.
+- Every date, event and pack on the site (WSH-57): data/captures/screenshot-index.md marks the bursts not read.
+- Confirmed dates and game data into the database (WSH-60).
 
 ## Waiting on her
 
-- Icefire: her verdict on the redone timeline, then merging (Jira WSH-59).
-- Icefire's dates come from her 1252 account's screenshots. Whether 1458 runs it on the same days is not known.
-- Pictures Claude cropped, for her to check: notes/crops.md (Jira WSH-46).
-- Pictures she will add: notes/pictures-missing.md.
+- The Harvests and Feasts questions above.
+- Her pictures not placed yet: the maple leaf, the scroll with a tower, the turkey-shaped bag (screenshots branch).
+- Pictures Claude cropped, for her to check: notes/crops.md (Jira WSH-46). Pictures she will add:
+  notes/pictures-missing.md.

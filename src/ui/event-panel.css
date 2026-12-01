@@ -353,7 +353,6 @@
 .reward-label small { display: block; font-size: 10px; font-weight: 700; color: var(--text-faint); }
 .reward-items, .reward-flat { display: flex; flex-wrap: wrap; gap: 4px; }
 /* Ends a line of rewards early: the top ranks' extra rewards, then the ones every rank gets. */
-.reward-source { margin: 8px 0 2px; font-size: 11px; font-style: italic; color: var(--text-faint); }
 /* Shops (Roxanne, 27 Nov night): each offer a card drawn like the game's shop cards, in the
    event's colours: snow on top, the item, its limit, the price on a light bar. Three a line,
    as in the game. */

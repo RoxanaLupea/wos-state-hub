@@ -84076,11 +84076,47 @@
     "sortOrder": 11419
   },
   {
+    "id": "rw-harvest-fertile-symphony-targets-column-3-chest-gourmet-bag",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "targets",
+    "itemId": "gourmet-bag",
+    "tile": "orange",
+    "quantity": 30,
+    "sortOrder": 11989
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-targets-column-3-chest-skin-token",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "targets",
+    "itemId": "skin-token",
+    "tile": "orange",
+    "quantity": 20,
+    "sortOrder": 11990
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-targets-column-3-chest-fire-crystal",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "targets",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 15,
+    "sortOrder": 11991
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-targets-column-3-chest-mythic-expedition-skill-manual",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "targets",
+    "itemId": "mythic-expedition-skill-manual",
+    "tile": "orange",
+    "quantity": 4,
+    "sortOrder": 11992
+  },
+  {
     "id": "rw-harvest-gourmet-rally-targets-ordinary-meal-lv1-0-rally-chest",
     "eventTypeId": "harvest-gourmet-rally",
     "list": "club",
     "band": "",
-    "itemId": "rally-chest",
+    "itemId": "secured-resource-supply-chest-10k",
     "tile": "blue",
     "quantity": 2,
     "sortOrder": 11420
@@ -84120,7 +84156,7 @@
     "eventTypeId": "harvest-gourmet-rally",
     "list": "club",
     "band": "",
-    "itemId": "rally-chest",
+    "itemId": "secured-resource-supply-chest-10k",
     "tile": "blue",
     "quantity": 5,
     "sortOrder": 11424
@@ -89720,5 +89756,140 @@
     "tile": "orange",
     "quantity": 1,
     "sortOrder": 11988
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-missions-1",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "missions",
+    "itemId": "iron-10k",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 11993
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-missions-2",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "missions",
+    "itemId": "coal-10k",
+    "tile": "blue",
+    "quantity": 55,
+    "sortOrder": 11994
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-missions-3",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "missions",
+    "itemId": "meat-10k",
+    "tile": "blue",
+    "quantity": 270,
+    "sortOrder": 11995
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-missions-4",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "missions",
+    "itemId": "coal-10k",
+    "tile": "blue",
+    "quantity": 55,
+    "sortOrder": 11996
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-missions-5",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "missions",
+    "itemId": "meat-10k",
+    "tile": "blue",
+    "quantity": 270,
+    "sortOrder": 11997
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-missions-6",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "missions",
+    "itemId": "wood-10k",
+    "tile": "blue",
+    "quantity": 270,
+    "sortOrder": 11998
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-missions-7",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "missions",
+    "itemId": "meat-10k",
+    "tile": "blue",
+    "quantity": 270,
+    "sortOrder": 11999
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-missions-8",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "missions",
+    "itemId": "wood-10k",
+    "tile": "blue",
+    "quantity": 270,
+    "sortOrder": 12000
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-missions-9",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "missions",
+    "itemId": "iron-10k",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 12001
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-missions-10",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "missions",
+    "itemId": "wood-10k",
+    "tile": "blue",
+    "quantity": 270,
+    "sortOrder": 12002
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-missions-11",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "missions",
+    "itemId": "iron-10k",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 12003
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-missions-12",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "missions",
+    "itemId": "coal-10k",
+    "tile": "blue",
+    "quantity": 55,
+    "sortOrder": 12004
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-missions-13",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "missions",
+    "itemId": "iron-10k",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 12005
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-missions-14",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "missions",
+    "itemId": "coal-10k",
+    "tile": "blue",
+    "quantity": 55,
+    "sortOrder": 12006
+  },
+  {
+    "id": "rw-harvest-fertile-symphony-missions-15",
+    "eventTypeId": "harvest-fertile-symphony",
+    "list": "missions",
+    "itemId": "meat-10k",
+    "tile": "blue",
+    "quantity": 270,
+    "sortOrder": 12007
   }
 ]
