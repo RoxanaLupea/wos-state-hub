@@ -1641,10 +1641,17 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     return rewards ? [{ id: 'rally', label: 'Gourmet Rally', html: page('rally', rewards.html + partNote(partId, 'After all the rewards have been claimed')) }] : null;
   }
   if (partId === 'kasias-wish-house') {
-    // Wish House first: the milestones, the Make a Wish board, then the rules (no Rules tab); missions as small cards.
+    // Wish House first: the milestones and the Make a Wish board, then only the two notes the page can't draw, no rules
+    // (Roxanne, 1 Dec 20:54). Missions one on a line, as the points lists, each paying a small icon and its count: they
+    // only pay Wish Vouchers and Dream Marks.
+    const missionLines = rowsByLabel(rewardsOf(partId, 'missions')).map(([name, rows]) =>
+      `<div class="points-row"><span>${escapeForPage(name)}</span><span class="points-value mission-pay">` +
+      rows.map(row => `${itemPicture(row.itemId, 'mission-icon')}×${escapeForPage(rewardAmount(row.quantity))}`).join(' ') +
+      '</span></div>').join('');
     return defaults.filter(one => one.id !== 'rules').map(one =>
-      one.id === 'wish' ? { ...one, html: page('kasia', one.html + partRules(partId)) }
-        : one.id === 'missions' ? { ...one, html: page('missions', one.html) } : one);
+      one.id === 'wish' ? { ...one, html: page('kasia', one.html + partNote(partId, 'every 100 Wish Points left') +
+        partNote(partId, 'do not expire')) }
+        : one.id === 'missions' ? { ...one, html: page('missions', missionLines) } : one);
   }
   if (partId === 'harvest-fertile-symphony') {
     // The game's board: 5 rows of 3 missions (in the order of her recording; which cell holds which is not recorded),
