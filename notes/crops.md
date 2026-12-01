@@ -160,5 +160,5 @@ tools/images/cut-her-picture.py (stickers to their dark outline, dishes and the 
 | packs/extra-course.png | Her cloche (1 Dec, 2026-12-01-cloche-with-fork.jpg), cut off white (dish mode, glow kept) | The Extra Course Packs' logo |
 | items/meadows-name-card.png | Her picture (1 Dec 20:04, 2026-12-01-meadows-name-card.jpg), cut off white (dish mode) | King of the Meadows' Bees VS Beavers Name Card (permanent, 7-day and 3-day) |
 | items/rally-chef.png | The cheering chef (replaces the earlier picture) | Gourmet Rally decoration |
-| items/gear-boost-custom-chest.png | Her clean picture (her-pictures/harvests-and-feasts/2026-12-01-gear-boost-custom-chest.jpg) cut as a sticker, the site's Mithril, Essence Stones and 100 Enhancement XP Component placed over its tiny ones as the game's tile has them | Kasia's 400, 600 and 1,000 wish milestones |
+| items/gear-boost-custom-chest.png | Her clean picture (her-pictures/harvests-and-feasts/2026-12-01-gear-boost-custom-chest.jpg) its tiny Mithril, Essence Stone and XP component taken out and the colours filled, then the site's own three pictures placed bigger in their spots, as the game's tile has them, and cut as a sticker | Kasia's 400, 600 and 1,000 wish milestones |
 Not placed yet (where they go not known): scroll with a tower.
