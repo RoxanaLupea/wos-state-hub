@@ -483,8 +483,10 @@
   .pack-card { --pack-tile: 44px; --pack-gap: 4px; }
   /* 5 to a line on a phone: the limit and the price under the tiles (Roxanne, 30 Nov: "For 5x2 we will have the
      remaining and price underneath ... On the mobile"). */
-  .pack-per-5 .pack-body { flex-direction: column; align-items: center; }
-  .pack-per-5 .pack-buy { flex: none; width: 140px; }
+  .pack-per-5 .pack-body, .pack-with-table .pack-body { flex-direction: column; align-items: center; }
+  .pack-per-5 .pack-buy, .pack-card.pack-with-table .pack-buy { flex: none; width: 140px; }
+  /* The Extra Course cards too, the table and its rewards then at the pack's own tile size (Roxanne, 1 Dec 22:53). */
+  .pack-with-table .pack-items .reward-tile { width: var(--pack-tile); height: var(--pack-tile); }
   .pack-body, .pack-per-3 .pack-body, .pack-per-4 .pack-body { gap: 6px; }
   .pack-per-4 .pack-buy { flex: 1; width: auto; }
   .pack-per-3 .pack-buy { width: calc(100% - 4 * var(--pack-tile) - 3 * var(--pack-gap) - 6px); }
