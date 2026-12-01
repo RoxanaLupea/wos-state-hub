@@ -19,6 +19,7 @@ each count; the Gear Boost Custom Chest picture), two notes instead of rules, mi
 Live (1 Dec 21:44): Fertile Symphony as the game's board in glass: 15 missions with the game's icons and short words in a
 golden frame, pouches on the right and below, the turkey in the corner with the golden band hanging from it; rewards on tap.
 Live (1 Dec 21:47): Top-up Benefits, the line only between the nodes, glass nodes, one note.
+Live (1 Dec 22:05): Gourmet Quest, her four pictures, each card in peach glass with its rate and a small note, no rules.
 
 The first special event; it "sets the tone for the rest". Facts: data/captures/harvests-and-feasts.md. Standard:
 notes/standards/event-panel.md, "One event, many tabs".
