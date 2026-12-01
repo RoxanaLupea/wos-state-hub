@@ -1533,15 +1533,18 @@ function festivalPacksPage(): string {
 
 // The game's guaranteed-prize banner, at the top of the ranking (Roxanne, 1 Dec 20:03: "That's how we tell people that
 // they get a skin or a card guaranteed at a target point", "and it ... sits at the top").
-function targetBanner(itemId: string, prize: string, target: number): string {
-  // Glass as a texture, not as see-through: the site's glass edge, light line and blur,
-  // with the game's orange filling the whole banner and a light sheen across it.
+// The game's golden band (a target that gives something guaranteed), in the site's glass: the game's orange filling it,
+// the glass edge, light line, blur and a sheen across.
+function bandStyle(): string {
   const orange = '#F0A63A';
   const deepOrange = '#D9702A';
-  const bannerStyle = 'background:linear-gradient(160deg,rgba(255,255,255,0.22),rgba(255,255,255,0) 45%),' +
+  return 'background:linear-gradient(160deg,rgba(255,255,255,0.22),rgba(255,255,255,0) 45%),' +
     `linear-gradient(90deg,${colorWithAlpha(orange, 0.78)},${colorWithAlpha(deepOrange, 0.62)}),var(--glass);` +
     `box-shadow:inset 0 1px 0 rgba(255,255,255,0.4),inset 0 -3px 0 ${colorWithAlpha(deepOrange, 0.85)},0 10px 26px ${colorWithAlpha(orange, 0.18)};`;
-  return `<div class="target-banner glass" style="${bannerStyle}">${itemPicture(itemId, 'target-banner-picture')}` +
+}
+
+function targetBanner(itemId: string, prize: string, target: number): string {
+  return `<div class="target-banner glass" style="${bandStyle()}">${itemPicture(itemId, 'target-banner-picture')}` +
     '<div class="target-banner-words">' +
     `<span>Reach target points requirements for guaranteed <em>Permanent</em> ${escapeForPage(prize)}</span>` +
     `<b>Target Points: ${target.toLocaleString('en-US')}</b></div></div>`;
@@ -1679,7 +1682,11 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     }
     board += chest(leftChest, 'fs-column-chest', 6, 1) + chest(leftChest, 'fs-column-chest', 6, 2) +
       chest(rightChest, 'fs-column-chest', 6, 3) + chest(treasure, 'fs-treasure', 6, 4, 'events/fertile-symphony');
-    return [{ id: 'board', label: 'Fertile Symphony', html: page('symphony', `<div class="fs-board"><span class="fs-frame"></span>${board}</div>`) }];
+    // Under the board, the game's golden band: what completing every mission gives (Roxanne, 1 Dec 21:38).
+    const band = treasure.length ? `<div class="target-banner glass fs-band" style="${bandStyle()}">` +
+      `<span class="fs-band-words">Complete all missions to obtain <em>Fertile Treasure</em></span>` +
+      `<span class="fs-band-tiles">${treasure.map(rewardTile).join('')}</span></div>` : '';
+    return [{ id: 'board', label: 'Fertile Symphony', html: page('symphony', `<div class="fs-board"><span class="fs-frame"></span>${board}</div>` + band) }];
   }
   if (partId === 'harvest-top-up') {
     // The game's track: each step says how much to top up in all and what it gives; the last one stands out.
