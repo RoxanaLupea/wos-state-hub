@@ -10096,30 +10096,6 @@
     "sortOrder": 2789
   },
   {
-    "id": "phbb1",
-    "eventTypeId": "harvest-bountiful-blessings",
-    "list": "rules",
-    "sortOrder": 2795
-  },
-  {
-    "id": "phbb2",
-    "eventTypeId": "harvest-bountiful-blessings",
-    "list": "rules",
-    "sortOrder": 2796
-  },
-  {
-    "id": "phgm1",
-    "eventTypeId": "harvest-gratitude-messages",
-    "list": "rules",
-    "sortOrder": 2797
-  },
-  {
-    "id": "phgm2",
-    "eventTypeId": "harvest-gratitude-messages",
-    "list": "rules",
-    "sortOrder": 2798
-  },
-  {
     "id": "phgr1",
     "eventTypeId": "harvest-gourmet-rally",
     "list": "rules",

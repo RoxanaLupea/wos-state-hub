@@ -1283,23 +1283,5 @@
       "items/rally-medal-fine-dining",
       "items/rally-medal-gastronomic-delights"
     ]
-  },
-  {
-    "id": "harvest-bountiful-blessings",
-    "category": "special",
-    "color": "#E0754A",
-    "colorEnd": "#A8432A",
-    "icon": "star",
-    "partOf": "harvest-festival",
-    "sortOrder": 9
-  },
-  {
-    "id": "harvest-gratitude-messages",
-    "category": "special",
-    "color": "#E0754A",
-    "colorEnd": "#A8432A",
-    "icon": "bell",
-    "partOf": "harvest-festival",
-    "sortOrder": 10
   }
 ]

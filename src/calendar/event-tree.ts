@@ -313,7 +313,10 @@ export function buildEventTree(
 
   if (side) {
     const part = side.occurrence;
-    if (!rows.some(row => row.minute === part.startMinute)) {
+    // Its start is named, even when a day of the event starts at the same minute (Kasia's Wish House opens with Harvests
+    // and Feasts' second day; Roxanne, 1 Dec: "Cassia starts later and finishes early, so we need to know when that is
+    // going on"). Only a part that starts with the event itself needs no row of its own: the event's first row is there.
+    if (!mainMembers.some(member => member.startMinute === part.startMinute)) {
       rows.push({
         minute: part.startMinute, label: options.shortNameOf(part.eventTypeId) + ' starts',
         eventTypeId: part.eventTypeId, occurrence: part, level: 1, isSideRow: true,

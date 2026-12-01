@@ -12,8 +12,13 @@ Applies to every event and page. A page or event never draws this element anothe
 - Special events (Harvests and Feasts is the first and "sets the tone for the rest"): the event's own tabs at the top,
   as in the game (Menu, Gourmet Rally, Kasia's Wish House, King of the Meadows ...), and under the one picked, its Rules
   and all the rest: "for special events we want the event tabs at the top with rules and all the rest underneath".
-  Built 1 Dec: a tile per tab, logo over name, all in sight (they wrap); the first tile is the event itself (its
-  Timeline and its own Packs); the picked tile's tabs under them, also all in sight. Gourmet Rally's three tracks are
+  The festival itself is the panel, not a tab: its timeline sits under its name, with every part that runs on its own
+  dates (Menu, King of the Meadows, Kasia's start and end, the Harvest Festival feast). "Harvest and Feast is the actual
+  festival. It shouldn't be in the tabs, and that's where the timeline goes." Its own packs sit under the timeline,
+  closed. Then the parts as tabs, in the game's order, "logo without the text at the top, and only the selected one has
+  the text"; all of them in sight on every screen (the name takes short lines). Under the open part, its own tabs, only
+  the ones we hold ("if we have the rules or packs or missions, but only if we have them"), written as the second row
+  of tabs on reward pages (words, no line under them). Gourmet Rally's three tracks are
   drawn as Fishing's club, under its own medals (clubMedals).
 - In the code: a whole event's tabs gather each part's content after its own, under the part's name (event-panel.ts,
   tabWithParts); a part's own panel still opens from its line in the timeline. State of Power keeps its own way.

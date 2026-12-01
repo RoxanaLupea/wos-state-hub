@@ -11,6 +11,9 @@ raw = open(sys.argv[1], encoding='utf-8').read()
 text = json.loads(raw.strip())['result']
 # The rows sit between the second pair of untrusted-data tags (the first is named in the notice above them).
 rows = json.loads(re.search(r'\n<untrusted-data-[^>]*>\n(.*?)\n</untrusted-data', text, re.S).group(1))
-tables = json.loads(rows[0]['tables'])
+# The tool sends the value either as text or already read as JSON.
+tables = rows[0]['tables']
+if isinstance(tables, str):
+    tables = json.loads(tables)
 json.dump(tables, open('tools/render/data/main.json', 'w'))
 print({name: len(rows) for name, rows in tables.items()})

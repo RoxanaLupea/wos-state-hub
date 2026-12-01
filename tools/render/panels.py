@@ -26,7 +26,7 @@ OPEN = """key => { const b = document.createElement('button'); b.setAttribute('d
   document.body.appendChild(b); b.click(); b.remove(); }"""
 READ = """() => ({
   head: document.querySelector('.event-page-head')?.innerText.replace(/\\n/g, ' | '),
-  tabs: Array.from(document.querySelectorAll('.event-page .info-tabs:not(.rank-tabs) .info-tab')).map(t => t.getAttribute('data-info-tab')),
+  tabs: Array.from(document.querySelectorAll('.event-page .info-tabs:not(.rank-tabs):not(.part-tabs) .info-tab')).map(t => t.getAttribute('data-info-tab')),
   rows: Array.from(document.querySelectorAll('.event-page .tree-row')).map(r => r.innerText.replace(/\\n/g, ' / ')) })"""
 HEIGHT = """() => { const body = document.querySelector('.event-page-body'); const panel = document.querySelector('.event-page');
   return body && panel ? panel.getBoundingClientRect().top + window.scrollY + (panel.scrollHeight - body.clientHeight) + body.scrollHeight + 40 : 0 }"""
@@ -51,12 +51,12 @@ with sync_playwright() as p:
         seen = pg.evaluate(READ)
         lines.append(f"== {name} ({key}) :: {seen['head']} :: {seen['tabs']}")
         lines += ['    ' + row for row in seen['rows']]
-        # A special event (Harvests and Feasts) has tiles on top, one for itself and one per part, each with its own
-        # tabs: every tile is opened and every tab under it.
-        tiles = pg.evaluate("() => Array.from(document.querySelectorAll('.event-page .part-tile')).map(t => t.getAttribute('data-info-tab'))")
+        # A special event (Harvests and Feasts) has a tab per part, each with its own tabs: every part is opened and every
+        # tab under it.
+        tiles = pg.evaluate("() => Array.from(document.querySelectorAll('.event-page .part-tab')).map(t => t.getAttribute('data-info-tab'))")
         for tile in tiles or ['']:
             if tile:
-                page.click(pg, f'.event-page .part-tile[data-info-tab="{tile}"]'); pg.clock.run_for(800)
+                page.click(pg, f'.event-page .part-tab[data-info-tab="{tile}"]'); pg.clock.run_for(800)
                 seen = pg.evaluate(READ)
                 lines.append(f"   -- {tile} :: {seen['tabs']}")
             for tab in seen['tabs'] or ['']:
