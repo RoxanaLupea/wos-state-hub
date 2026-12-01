@@ -361,3 +361,5 @@ In the catalog (harvest-feast, list pack) priced in top-up points at the game's 
 Pack 1, her screenshot 26 Nov): 2,500, 10,000, 25,000, 50,000. The tables have no picture yet.
 Their dates (her words 1 Dec 19:25-19:26 local): "The extra course showed up today"; "1 day, 6 hours, and 34 minutes left
 on it" at 17:26 UTC 1 Dec, so they run 1 Dec to 3 Dec 00:00 UTC.
+The Menu's Personal (1-200) and Alliance (1-50) rankings above are on the site since 1 Dec 19:45 (catalog harvest-menu,
+list ranking, bands Personal and Alliance).

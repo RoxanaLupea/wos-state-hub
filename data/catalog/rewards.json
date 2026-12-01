@@ -90215,5 +90215,715 @@
     "tile": "none",
     "quantity": 50000,
     "sortOrder": 12039
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-1-custom-city-skin-harvest",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "custom-city-skin-harvest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12040
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-1-gems",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 80000,
+    "sortOrder": 12041
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-1-speedup-construction-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 30,
+    "sortOrder": 12042
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-1-speedup-research-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 30,
+    "sortOrder": 12043
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-1-speedup-training-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 30,
+    "sortOrder": 12044
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-2-custom-city-skin-harvest",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "custom-city-skin-harvest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12045
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-2-gems",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 48000,
+    "sortOrder": 12046
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-2-speedup-construction-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 21,
+    "sortOrder": 12047
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-2-speedup-research-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 21,
+    "sortOrder": 12048
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-2-speedup-training-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 21,
+    "sortOrder": 12049
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-3-custom-city-skin-harvest",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "custom-city-skin-harvest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12050
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-3-gems",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 28800,
+    "sortOrder": 12051
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-3-speedup-construction-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 18,
+    "sortOrder": 12052
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-3-speedup-research-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 18,
+    "sortOrder": 12053
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-3-speedup-training-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 18,
+    "sortOrder": 12054
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-4-5-custom-city-skin-harvest",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "custom-city-skin-harvest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12055
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-4-5-gems",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 18000,
+    "sortOrder": 12056
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-4-5-speedup-construction-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 14,
+    "sortOrder": 12057
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-4-5-speedup-research-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 14,
+    "sortOrder": 12058
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-4-5-speedup-training-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 14,
+    "sortOrder": 12059
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-6-10-custom-city-skin-harvest",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "custom-city-skin-harvest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12060
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-6-10-gems",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 10000,
+    "sortOrder": 12061
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-6-10-speedup-construction-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 11,
+    "sortOrder": 12062
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-6-10-speedup-research-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 11,
+    "sortOrder": 12063
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-6-10-speedup-training-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 11,
+    "sortOrder": 12064
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-11-25-city-skin-harvest-30-days",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "city-skin-harvest-30-days",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 12065
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-11-25-gems",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 5000,
+    "sortOrder": 12066
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-11-25-speedup-construction-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 8,
+    "sortOrder": 12067
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-11-25-speedup-research-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 8,
+    "sortOrder": 12068
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-11-25-speedup-training-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 8,
+    "sortOrder": 12069
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-26-50-gems",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 3000,
+    "sortOrder": 12070
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-26-50-speedup-construction-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 12071
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-26-50-speedup-research-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 12072
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-26-50-speedup-training-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 12073
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-51-200-gems",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 12074
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-51-200-speedup-construction-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 12075
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-51-200-speedup-research-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 12076
+  },
+  {
+    "id": "rw-harvest-menu-ranking-personal-51-200-speedup-training-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Personal",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 12077
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-1-feastmasters-hall",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "feastmasters-hall",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12078
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-1-gems",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 5000,
+    "sortOrder": 12079
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-1-speedup-construction-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 12080
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-1-speedup-research-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 12081
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-1-speedup-training-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 10,
+    "sortOrder": 12082
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-2-celebration-square",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "celebration-square",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12083
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-2-gems",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 3000,
+    "sortOrder": 12084
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-2-speedup-construction-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 7,
+    "sortOrder": 12085
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-2-speedup-research-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 7,
+    "sortOrder": 12086
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-2-speedup-training-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 7,
+    "sortOrder": 12087
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-3-celebration-square",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "celebration-square",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12088
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-3-gems",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2000,
+    "sortOrder": 12089
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-3-speedup-construction-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 6,
+    "sortOrder": 12090
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-3-speedup-research-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 6,
+    "sortOrder": 12091
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-3-speedup-training-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 6,
+    "sortOrder": 12092
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-4-5-banquet-pavilion",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "banquet-pavilion",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12093
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-4-5-gems",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1500,
+    "sortOrder": 12094
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-4-5-speedup-construction-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 12095
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-4-5-speedup-research-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 12096
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-4-5-speedup-training-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 12097
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-6-10-banquet-pavilion",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "banquet-pavilion",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12098
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-6-10-gems",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 12099
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-6-10-speedup-construction-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 3,
+    "sortOrder": 12100
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-6-10-speedup-research-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 3,
+    "sortOrder": 12101
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-6-10-speedup-training-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 3,
+    "sortOrder": 12102
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-11-25-gems",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 500,
+    "sortOrder": 12103
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-11-25-speedup-construction-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 12104
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-11-25-speedup-research-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 12105
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-11-25-speedup-training-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 12106
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-26-50-gems",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 300,
+    "sortOrder": 12107
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-26-50-speedup-construction-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 12108
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-26-50-speedup-research-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 12109
+  },
+  {
+    "id": "rw-harvest-menu-ranking-alliance-26-50-speedup-training-1h",
+    "eventTypeId": "harvest-menu",
+    "list": "ranking",
+    "band": "Alliance",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 12110
   }
 ]
