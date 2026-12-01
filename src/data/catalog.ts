@@ -20,6 +20,8 @@ export interface EventType {
   category: string;
   color?: string;
   colorEnd?: string;
+  // The bar's edge when it is not the colours' own (Tyrant: its logo's turquoise).
+  borderColor?: string;
   icon?: string;
   imageFile?: string;
   partOf?: string;
