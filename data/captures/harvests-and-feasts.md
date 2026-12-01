@@ -23,7 +23,7 @@ the Meadows, Harvest Festival Menu, Gourmet Rally. From WoSTools: Bountiful Bles
   quantity is cut off. The tiles were read from their pictures (the 1K gem bag and the chest match the site's pictures).
 - Harvest Festival: Event Time (UTC) 12/01 00:01 – 12/02 00:01. The top 10 alliances on the Feast Preparations
   Leaderboard can host Feasts: No. 1 Feastmaster's Hall, No. 2–3 Celebration Square, No. 4–10 Banquet Pavilion.
-- King of the Meadows: see notes/rules-and-open-items.md.
+- King of the Meadows: see notes/events/king-of-the-meadows.md.
 
 ## WoSTools (not seen in game)
 - Gourmet Bags are the currency; each opens into one of 12 Ingredients (Turkey, Potato, Pumpkin, Corn, Green Beans,
