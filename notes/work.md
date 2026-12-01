@@ -13,6 +13,7 @@ listed in APPROVED_FESTIVAL_PARTS (event-panel.ts). Next to review: King of the 
 banner, 40,000,000).
 Live (1 Dec 20:45, her ok): King of the Meadows as Points (leaves 1–7, centred; the targets on Kasia's line, rewards
 on tap) and Ranking (leaves 1–7 and Total; Total opens with the Name Card banner, no note).
+Accepted (1 Dec 20:50): Gourmet Rally, the club grid with levels as numbers and one note at the bottom.
 
 The first special event; it "sets the tone for the rest". Facts: data/captures/harvests-and-feasts.md. Standard:
 notes/standards/event-panel.md, "One event, many tabs".
