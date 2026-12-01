@@ -2,6 +2,22 @@
 
 Applies to every event and page. A page or event never draws this element another way; an event's own file says only where it differs.
 
+## One event, many tabs (Roxanne, 1 Dec)
+
+- An event is the whole thing the game shows under one name; its tabs are its parts and are built into it, never as
+  separate events. It is added once to the calendar and the filters. "This is just one event, it's the harvest
+  festival and it includes all the rest ... we need to build them as a whole and only add them once in the calendar
+  and filters." The models: Frosty Fortune, Tundra Arms League, the mini games ("5-6 tabs with all kinds of stuff.
+  The information is compiled from all of them").
+- The typical event that pays: its packs (deals), and its competitions with rankings (Harvests and Feasts has one for
+  cooking and one for building, like King of Icefield).
+- An event whose versions differ (Armament: Fire Crystal and Design Plan; Officer Project: Essence Stone and Charm
+  Design) keeps each version in its own tab, with that version's tasks and rewards: "If it makes sense and we can keep
+  them in separate tabs for fire crystal and design plans, I would prefer that."
+- Packs (the Top-up Center at the top) are packs: no ranking, no rewards, only packs to buy. A pack that comes back in
+  versions (Artisan's Trove: Charms, then Chief Gear) shows the running version's logo on the calendar, "so they know
+  which one it is", and each version has its own packs.
+
 ## Decisions
 
 - The head's date, repeat and alliance-time forms "don't apply to svs or sunfire, they're
