@@ -576,7 +576,7 @@
     "resultsBy": "state",
     "resultsFrom": "ph27",
     "rewardListTabs": true,
-    "colorEnd": "#70B0D8",
+    "colorEnd": "#4FC3CF",
     "borderColor": "#4FC3CF"
   },
   {
@@ -586,7 +586,7 @@
     "icon": "flag",
     "partOf": "tyrant",
     "sortOrder": 1,
-    "colorEnd": "#70B0D8",
+    "colorEnd": "#4FC3CF",
     "borderColor": "#4FC3CF"
   },
   {
@@ -596,7 +596,7 @@
     "icon": "arrows",
     "partOf": "tyrant",
     "sortOrder": 2,
-    "colorEnd": "#70B0D8",
+    "colorEnd": "#4FC3CF",
     "borderColor": "#4FC3CF"
   },
   {
@@ -606,7 +606,7 @@
     "icon": "star",
     "partOf": "tyrant",
     "sortOrder": 3,
-    "colorEnd": "#70B0D8",
+    "colorEnd": "#4FC3CF",
     "borderColor": "#4FC3CF"
   },
   {
@@ -1161,7 +1161,7 @@
     "icon": "trophy",
     "sortOrder": 3,
     "partOf": "tyrant",
-    "colorEnd": "#70B0D8",
+    "colorEnd": "#4FC3CF",
     "borderColor": "#4FC3CF"
   },
   {
