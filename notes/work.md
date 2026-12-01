@@ -64,6 +64,9 @@ be mocked up for the phone before anything is built:
   many points one liked item of the day gives, the daily target (2,500, with its reward). "100,000 K, I don't know what
   that is" (the 125K row). The ranking is missing ("this is an important one"); the Menu's skin is one of the event's
   two big prizes.
+- Menu, her decision (1 Dec 18:13): "Harvest festival menu will have 2 tabs, dishes and rankings, rules in the dishes
+  tab, it should cover the daily request of 50 items and how much it gives to donate" (each ingredient sent: +10
+  personal, +10 alliance, her screenshot). Mockup 03 redone to that.
 - 05-06 Gourmet Rally: no Rules/Rewards split; all the things we can get, its 3 kinds, first; the rules at the end in
   smaller text ("this is how the event works ... the things that you get for free and buy, and the other information is
   just sitting in there"). The rewards label is wrong, "very big".
