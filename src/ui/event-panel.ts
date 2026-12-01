@@ -1601,10 +1601,16 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
           `<span class="fs-pop"><span class="fs-pop-tiles">${rows.map(rewardTile).join('')}</span></span>` +
           `<span>${escapeForPage(Number(words.replace(/,/g, '')) ? rewardAmount(Number(words.replace(/,/g, ''))) : words)}</span></button>`).join('') + '</div></div>' : '';
       const ranking = bandPage(partId, view, 'ranking', day === 4 ? 'Stage IV' : 'Days 1–3, 5–7');
+      // Each day as two tabs, as the Menu's Personal · Alliance: Points (how to earn them and the targets) and
+      // Ranking (Roxanne, 1 Dec 20:36: "we are not gonna show the same thing in 2 different ways").
+      const showsRanking = Boolean(ranking) && view.openBand.get(partId + '|day-view') === 'Ranking';
+      const dayTabs = ranking ? `<div class="info-tabs rank-tabs" role="tablist" style="--tab-color:${escapeForPage(eventTypeColor(partId))}">` +
+        ['Points', 'Ranking'].map(item => `<button type="button" class="info-tab" role="tab" aria-selected="${(item === 'Ranking') === showsRanking}"` +
+          ` data-reward-band="${escapeForPage(partId + '|day-view|' + item)}">${item}</button>`).join('') + '</div>' : '';
       return { id: 'day-' + day, label: 'Day ' + day, labelHtml: `<span class="leaf-day">${leaf}<b>${day}</b></span>`,
-        html: page('meadows', (name ? `<div class="reward-sub">${escapeForPage(name)}</div>` : '') + points +
-          (targets ? `<div class="reward-sub">Target Points</div>${targets}` : '') +
-          (ranking ? `<div class="reward-sub">Ranking</div>${ranking}` : '')) };
+        html: page('meadows', dayTabs + (showsRanking ? ranking
+          : (name ? `<div class="reward-sub">${escapeForPage(name)}</div>` : '') + points +
+            (targets ? `<div class="reward-sub">Target Points</div>${targets}` : ''))) };
     });
     const total = bandPage(partId, view, 'ranking', 'Total');
     // The Name Card is the total's target: the game's banner at the top, then the total ranking (capture, 143941/946).
