@@ -133,6 +133,7 @@ Sent in the chat on white; originals on the screenshots branch, her-pictures/har
 tools/images/cut-her-picture.py (stickers to their dark outline, dishes and the turkey bag with GrabCut).
 | File | What | Used for |
 |---|---|---|
+| events/kasias-wish-house.png | The polar bear with a gift (sent 1 Dec 11:44) | Kasia's Wish House logo |
 | events/harvest-festival.png | Roast turkey in a basket with nuts (sent 1 Dec 03:44) | Harvests and Feasts logo |
 | events/king-of-the-meadows.png | Crowned turkey head | King of the Meadows logo |
 | events/fertile-symphony.png | Pumpkin turkey in a hat | Fertile Symphony logo |
@@ -142,4 +143,5 @@ tools/images/cut-her-picture.py (stickers to their dark outline, dishes and the 
 | items/personal-dining-points.png | Blue chef hat | Personal Dining Points |
 | items/alliance-dining-points.png | Gold chef hat with a banner | Alliance Dining Points |
 | items/rally-chef.png | The cheering chef (replaces the earlier picture) | Gourmet Rally decoration |
-Not placed yet (where they go not known): maple leaf, scroll with a tower, turkey-shaped bag.
+Not placed yet (where they go not known): maple leaf, scroll with a tower, turkey-shaped bag, and three medals (brown
+with a drumstick, silver and gold with a roast turkey; sent 1 Dec 11:44).

@@ -92,3 +92,8 @@ would disagree, the later one won and the earlier is gone.
   together before writing; keep all real information (a wording complaint is not a reason to drop a fact); leave
   out mechanics players don't need. Each sentence says who does what, where and in what. The same neutral tone
   across a list; the game's exact names. Check each text against these rules before showing it.
+
+## No sources on the site (Roxanne, 1 Dec)
+- The site never says where a fact came from or whether it is confirmed ("from WoSTools", "not yet seen in 1458",
+  "from guides", "seen in game on ..."): "we are the ones keeping track of what is confirmed or not, we don't write it
+  on the cards". Sources live in the database's source details and in data/captures.
