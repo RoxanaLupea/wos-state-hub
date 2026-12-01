@@ -74,7 +74,10 @@ be mocked up for the phone before anything is built:
   Packs (19:16-19:17): the feast's Extra Course Packs drawn like the game's cards ("because this is a special event, try
   to mimic the way their packs are done"; mockup 11). "there's 3 packs at 3 different times ... the packs will have a
   timeline, and it will show when each of them is available, and then the 3 packs": Fertile Blessing, Hope's Villa,
-  Extra Course. She is finding the logos of the first two; the Extra Course one we have.
+  Extra Course. Logos (her, 19:26): the cart is Fertile Blessing, the pumpkin house is Hope's Villa ("the decoration"),
+  the cloche is Extra Course. Extra Course runs 1 Dec to 3 Dec 00:00 (her timer). The Extra Course cards: the game's
+  layout on the site's glass ("the layout is good, but it has to be the same glassy thing"), in Packs with the others.
+  Mockup 02 redone to all of that (19:30).
   The ranking (18:19): "2 tabs, personal and alliance, with all of them displayed, not a million tabs for each rank".
 - 05-06 Gourmet Rally: no Rules/Rewards split; all the things we can get, its 3 kinds, first; the rules at the end in
   smaller text ("this is how the event works ... the things that you get for free and buy, and the other information is
