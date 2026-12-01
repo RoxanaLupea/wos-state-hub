@@ -1287,7 +1287,7 @@
 .festival-page > .reward-sub:first-child, .festival-page > .target-banner:first-child { margin-top: 0; }
 .festival-page .reward-sub { margin: calc(var(--panel-section-gap) - 6px) 0 calc(var(--panel-title-gap) - 4px);
   font-size: 14px; line-height: 18px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text); }
-.festival-menu .dish-note { margin: var(--panel-title-gap) 0 0; font-size: 10.5px; font-weight: 400; line-height: 1.45; color: var(--text-muted); text-wrap: pretty; }
+.festival-page .part-note { margin: var(--panel-title-gap) 0 0; font-size: 10.5px; font-weight: 400; line-height: 1.45; color: var(--text-muted); text-wrap: pretty; }
 
 /* King of the Meadows' targets: Kasia's milestone line, a gift at each target; tapping or hovering one shows its rewards
    in the Fertile Symphony board's pop-up, kept inside the panel at both ends. */

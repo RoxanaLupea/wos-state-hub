@@ -1477,6 +1477,14 @@ function partRules(partId: string): string {
   return rules ? `<div class="part-rules">${rules}</div>` : '';
 }
 
+// One line of a part's rules, shown as the note at the bottom of its page: the parts show what the rules say, so only
+// what the page can't draw stays, as a note (Roxanne, 1 Dec 20:16 and 20:48).
+function partNote(partId: string, startsWith: string): string {
+  const line = Array.from(partRules(partId).matchAll(/<span class="note-line">([^<]*)<\/span>/g))
+    .map(match => match[1]).find(words => words.includes(startsWith));
+  return line ? `<p class="points-note part-note">${line}</p>` : '';
+}
+
 function chefHats(points: number): string {
   return ['personal-dining-points', 'alliance-dining-points'].map(item =>
     `<span class="dish-points">${itemPicture(item)}${points}</span>`).join('');
@@ -1573,8 +1581,7 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
       `<div class="reward-row"><span class="reward-label">${escapeForPage(words.replace('2,500', '2.5K'))}</span>` +
       `<span class="reward-items">${rows.map(rewardTile).join('')}</span></div>`).join('') + '</div>' : '';
     // No rules here, only the note on what is left when the cooking ends (Roxanne, 1 Dec 20:16).
-    const leftover = /<span class="note-line">([^<]*When the cooking ends[^<]*)<\/span>/.exec(partRules(partId))?.[1] ?? '';
-    const rules = leftover ? `<p class="points-note dish-note">${leftover}</p>` : '';
+    const rules = partNote(partId, 'When the cooking ends');
     return [
       { id: 'dishes', label: 'Dishes', html: page('menu', dishes + requests +
         (targets ? `<div class="reward-sub">Target Points</div>${targets}` : '') + rules) },
@@ -1630,7 +1637,8 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
   if (partId === 'harvest-gourmet-rally') {
     // One page: everything the Rally gives, its three tracks, then the rules.
     const rewards = tab('rewards');
-    return rewards ? [{ id: 'rally', label: 'Gourmet Rally', html: page('rally', rewards.html + partRules(partId)) }] : null;
+    // No rules, only the note on the extra supply (Roxanne, 1 Dec 20:48).
+    return rewards ? [{ id: 'rally', label: 'Gourmet Rally', html: page('rally', rewards.html + partNote(partId, 'After all the rewards have been claimed')) }] : null;
   }
   if (partId === 'kasias-wish-house') {
     // Wish House first: the milestones, the Make a Wish board, then the rules (no Rules tab); missions as small cards.
