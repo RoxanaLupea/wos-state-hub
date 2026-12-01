@@ -9,6 +9,8 @@ Applies to every event and page. A page or event never draws this element anothe
   festival and it includes all the rest ... we need to build them as a whole and only add them once in the calendar
   and filters." The models: Frosty Fortune, Tundra Arms League, the mini games ("5-6 tabs with all kinds of stuff.
   The information is compiled from all of them").
+- In the code: a whole event's tabs gather each part's content after its own, under the part's name (event-panel.ts,
+  tabWithParts); a part's own panel still opens from its line in the timeline. State of Power keeps its own way.
 - The typical event that pays: its packs (deals), and its competitions with rankings (Harvests and Feasts has one for
   cooking and one for building, like King of Icefield).
 - An event whose versions differ (Armament: Fire Crystal and Design Plan; Officer Project: Essence Stone and Charm

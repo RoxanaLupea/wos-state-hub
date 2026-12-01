@@ -882,7 +882,8 @@
     "color": "#B98AE0",
     "colorEnd": "#7A52B0",
     "icon": "star",
-    "sortOrder": 61
+    "sortOrder": 8,
+    "partOf": "harvest-festival"
   },
   {
     "id": "christmas",
@@ -991,9 +992,10 @@
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
     "icon": "crown",
-    "sortOrder": 61,
+    "sortOrder": 7,
     "rewardListTabs": true,
-    "imageFile": "king-of-the-meadows"
+    "imageFile": "king-of-the-meadows",
+    "partOf": "harvest-festival"
   },
   {
     "id": "hall-of-chiefs",

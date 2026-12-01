@@ -256,6 +256,13 @@ export function isDetailsOnly(id: string): boolean {
   return eventTypesById.get(id)?.detailsOnly === 'yes';
 }
 
+// The parts of an event, in their order (Frosty Fortune: Treasure Hunt Drill, Emporium of Enigma).
+export function partsOf(id: string): string[] {
+  return eventTypes.filter(eventType => eventType.partOf === id)
+    .sort((left, right) => Number(left.sortOrder ?? 0) - Number(right.sortOrder ?? 0))
+    .map(eventType => eventType.id);
+}
+
 // Which bigger event each one is a part of, so a part follows its parent's moves.
 export const partOfByEventTypeId = new Map<string, string | null>(
   eventTypes.map(eventType => [eventType.id, eventType.partOf ?? null])

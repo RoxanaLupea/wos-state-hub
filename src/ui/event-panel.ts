@@ -6,7 +6,7 @@
 
 import './event-panel.css';
 import {
-  allianceRequirement, eventNotes, eventOtherName, eventTypeById, eventTypeColor, eventTypeColorEnd, eventTypeName, hasLogoColors, logoColors,
+  allianceRequirement, eventNotes, eventOtherName, eventTypeById, partsOf, eventTypeColor, eventTypeColorEnd, eventTypeName, hasLogoColors, logoColors,
   eventTypeLabel, itemImageFile, itemLabel, itemName, phaseName, playerRequirement,
   pointSourceDayName, pointSourceTask, pointSourcesForDay, pointSourcesInList, pointsNote,
   pointsTitle, rewardsOf, type PointSource, type RewardRow
@@ -1396,6 +1396,22 @@ function joinFolds(first: string, second: string): string {
   return first.slice(0, -'</details>'.length) + inner + '</details>';
 }
 
+// A part's fold, titled with the part's name, for the whole event's tab.
+function titledFold(fold: string, title: string): string {
+  return fold.replace(/^(<details[^>]*><summary>)[\s\S]*?(<\/summary>)/, `$1${escapeForPage(title)}$2`);
+}
+
+// A tab of a whole event built from parts (Roxanne, 1 Dec: "this is just one event ... we need to build them as a
+// whole"): the whole event's own fold, then each part's under the part's name. With nothing from the parts, the tab is
+// drawn as before.
+function tabWithParts(id: string, label: string, ownFold: string, partIds: string[], foldOf: (partId: string) => string): InfoTab {
+  const partFolds = partIds.map(partId => {
+    const fold = foldOf(partId);
+    return fold ? titledFold(fold, eventTypeName(partId)) : '';
+  }).join('');
+  return partFolds ? { id, label, html: ownFold + partFolds } : tabFromFold(id, ownFold);
+}
+
 // The Rules tab: the requirements, the rules and the predictions, each under its own
 // heading, as one page.
 // An event's buildings (Foundry Battle, Roxanne 28 Nov night: "crop each of the buildings and recreate all
@@ -1508,37 +1524,45 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
   // has. Timeline first; Rules holds the requirements, the rules and the predictions;
   // the tabs only one kind of event needs come after Rewards.
   const splitRules = pointSourcesInList(eventTypeId, 'how-to').length > 0 && !requirements;
+  // A whole event built from parts shows the parts' lists in its own tabs. State of Power, opened whole from any part,
+  // keeps its own way (options.wholeEvent).
+  const partIds = options.wholeEvent ? [] : partsOf(eventTypeId);
   const tabs: InfoTab[] = [
     { id: 'timeline', label: 'Timeline', html: timelineHtml },
     // An event whose rules are split into tabs (Fishing: Guide and Rewards,
     // Roxanne 27 Nov) writes no heading inside them: the tab already names its page.
     // A part of a bigger event (SvS's Battle) shows the whole event's rules, as it shows its rewards.
-    { id: 'rules', label: 'Rules', html: rulesPage(eventTypeId, requirements) ||
-      (options.wholeEvent ? rulesPage(options.wholeEvent.eventTypeId, '') : '') },
+    { id: 'rules', label: 'Rules', html: (rulesPage(eventTypeId, requirements) ||
+      (options.wholeEvent ? rulesPage(options.wholeEvent.eventTypeId, '') : '')) +
+      partIds.map(partId => titledFold(notesFold(partId, 'rules', 'Rules'), eventTypeName(partId))).join('') },
     { id: 'buildings', label: 'Buildings', html: buildingsPage(eventTypeId) },
-    { id: 'wish', label: 'Wish House', html: wishHousePage(eventTypeId) },
+    { id: 'wish', label: 'Wish House', html: [eventTypeId, ...partIds].map(wishHousePage).join('') },
     { id: 'how-to', label: listTitle(eventTypeId, 'how-to', 'How to play'),
       html: notesFold(eventTypeId, 'how-to', listTitle(eventTypeId, 'how-to', 'How to play'), true) },
     // Fishing's chances are saved (list 'chances') but not shown for now (Roxanne, 27 Nov:
     // "save them but don't display them for now").
-    tabFromFold('points', ownPoints),
-    tabFromFold('pack', packsFold(eventTypeId)),
+    tabWithParts('points', 'Points', ownPoints, partIds,
+      partId => pointsList(partId, pointSourcesForDay(partId, options.dayOfEvent), true)),
+    tabWithParts('pack', 'Packs', packsFold(eventTypeId), partIds, packsFold),
     ...rewardTabsOf(eventTypeId, options.rewardView),
     rewardTabsOf(eventTypeId, options.rewardView).length ? { id: 'rewards', label: 'Rewards', html: '' } : splitRules
       ? { id: 'rewards', label: 'Rewards', html: joinFolds(
         notesFold(eventTypeId, 'rewards', 'Rewards', true), rewardsFold(eventTypeId, options.rewardView)) }
-      : tabFromFold('rewards', joinFolds(
+      : tabWithParts('rewards', 'Rewards', joinFolds(
         notesFold(eventTypeId, 'rewards', 'Rewards'), rewardsFold(eventTypeId, options.rewardView) ||
         // A part of a bigger event (SvS's Battle) shows the whole event's rewards.
-        (options.wholeEvent ? rewardsFold(options.wholeEvent.eventTypeId, options.rewardView) : ''))),
+        (options.wholeEvent ? rewardsFold(options.wholeEvent.eventTypeId, options.rewardView) : '')), partIds,
+        partId => joinFolds(notesFold(partId, 'rewards', 'Rewards'), rewardsFold(partId, options.rewardView))),
     { id: 'battles', label: 'Battles', html: options.fortBattlesHtml },
     { id: 'score', label: 'Total score', html: options.scoreHtml },
     { id: 'alliance-times', label: 'Alliance times', html: eventTypeById(eventTypeId)?.noAllianceTimesTab ? '' : allianceTimesHtml },
-    tabFromFold('missions', missionsFold(eventTypeId, options.rewardView)),
+    tabWithParts('missions', 'Missions', missionsFold(eventTypeId, options.rewardView), partIds,
+      partId => missionsFold(partId, options.rewardView)),
     // The shop always comes after Missions (Roxanne, 27 Nov night: "shop is always after missions").
-    tabFromFold('merchant', rewardsFold(eventTypeId, options.rewardView, true) ||
+    tabWithParts('merchant', 'Shop', rewardsFold(eventTypeId, options.rewardView, true) ||
       // A part of a bigger event (SvS's Battle) shows the whole event's shop, as it shows its rewards.
-      (options.wholeEvent ? rewardsFold(options.wholeEvent.eventTypeId, options.rewardView, true) : '')),
+      (options.wholeEvent ? rewardsFold(options.wholeEvent.eventTypeId, options.rewardView, true) : ''), partIds,
+      partId => rewardsFold(partId, options.rewardView, true)),
     { id: 'results', label: 'Results', html: options.resultsHtml },
     { id: 'mine', label: 'Mine', html: options.personalHtml }
   ].filter(tab => tab.html);
@@ -1595,7 +1619,8 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
     // 27 Nov: "we are not gonna write tier").
     (options.tierLineHtml ?? '') +
     (factsInHead ? factsHtml : '') +
-    `</div><div class="row-buttons">${ratesInfo(headEventTypeId)}${options.headPencils}</div></div>` +
+    `</div><div class="row-buttons">${ratesInfo(headEventTypeId) || partIds.map(ratesInfo).find(Boolean) || ''}` +
+    `${options.headPencils}</div></div>` +
     // The other name, the event's note and this date's note go with the name, not in a tab.
     (notes.length ? `<div class="event-notes">${notes.join('')}</div>` : '') +
     // The tabs scroll with what is under them, on every panel (Roxanne, 29 Nov: "I want the tab, meaning the tab on
