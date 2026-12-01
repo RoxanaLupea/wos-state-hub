@@ -126,3 +126,19 @@ resource chest = items/custom-resource-chest-lvl-3.png, Kasia's 200-wish chest =
 Steel = items/steel.png, Gourmet Rally's orange troops = items/deployment-capacity-boost-2.png, its marksman with a
 green arrow = items/troops-damage-up-2.png, its lancer with a green arrow = items/troops-health-up-2.png.
 
+
+# Harvests and Feasts (1 Dec 2026): Roxanne's own pictures, checked by her ("They look fine")
+
+Sent in the chat on white; originals on the screenshots branch, her-pictures/harvests-and-feasts/. Cut with
+tools/images/cut-her-picture.py (stickers to their dark outline, dishes and the turkey bag with GrabCut).
+| File | What | Used for |
+|---|---|---|
+| events/king-of-the-meadows.png | Crowned turkey head | King of the Meadows logo |
+| events/fertile-symphony.png | Pumpkin turkey in a hat | Fertile Symphony logo |
+| events/harvest-top-up.png | Beaver on a pumpkin cart with a glowing trail (the trail is patchy on dark pages) | Top-up Benefits logo |
+| events/harvest-festival-feast.png | The festival tents with fireworks | Harvest Festival (the feast) logo |
+| items/roast-turkey.png … cranberry-sauce.png | The six dishes | Dishes; the roast turkey is also the Harvest Festival Menu logo, the pumpkin pie the Gourmet Rally logo |
+| items/personal-dining-points.png | Blue chef hat | Personal Dining Points |
+| items/alliance-dining-points.png | Gold chef hat with a banner | Alliance Dining Points |
+| items/rally-chef.png | The cheering chef (replaces the earlier picture) | Gourmet Rally decoration |
+Not placed yet (where they go not known): maple leaf, scroll with a tower, turkey-shaped bag.

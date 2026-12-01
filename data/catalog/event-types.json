@@ -992,7 +992,8 @@
     "colorEnd": "#A8662A",
     "icon": "crown",
     "sortOrder": 61,
-    "rewardListTabs": true
+    "rewardListTabs": true,
+    "imageFile": "king-of-the-meadows"
   },
   {
     "id": "hall-of-chiefs",
@@ -1217,7 +1218,8 @@
     "colorEnd": "#A8432A",
     "icon": "paw",
     "partOf": "harvest-festival",
-    "sortOrder": 1
+    "sortOrder": 1,
+    "imageFile": "items/gourmet-bag"
   },
   {
     "id": "harvest-fertile-symphony",
@@ -1226,7 +1228,8 @@
     "colorEnd": "#A8432A",
     "icon": "star",
     "partOf": "harvest-festival",
-    "sortOrder": 2
+    "sortOrder": 2,
+    "imageFile": "fertile-symphony"
   },
   {
     "id": "harvest-top-up",
@@ -1235,7 +1238,8 @@
     "colorEnd": "#A8432A",
     "icon": "gift",
     "partOf": "harvest-festival",
-    "sortOrder": 3
+    "sortOrder": 3,
+    "imageFile": "harvest-top-up"
   },
   {
     "id": "harvest-feast",
@@ -1244,7 +1248,8 @@
     "colorEnd": "#A8432A",
     "icon": "flame",
     "partOf": "harvest-festival",
-    "sortOrder": 4
+    "sortOrder": 4,
+    "imageFile": "harvest-festival-feast"
   },
   {
     "id": "harvest-menu",
@@ -1253,7 +1258,8 @@
     "colorEnd": "#A8432A",
     "icon": "star",
     "partOf": "harvest-festival",
-    "sortOrder": 5
+    "sortOrder": 5,
+    "imageFile": "items/roast-turkey"
   },
   {
     "id": "harvest-gourmet-rally",
@@ -1262,7 +1268,8 @@
     "colorEnd": "#A8432A",
     "icon": "flag",
     "partOf": "harvest-festival",
-    "sortOrder": 6
+    "sortOrder": 6,
+    "imageFile": "items/pumpkin-pie"
   },
   {
     "id": "harvest-bountiful-blessings",

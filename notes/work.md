@@ -24,8 +24,8 @@ idea, bug and question is a Jira ticket (project WSH). Update this file whenever
 - Branch mercenary-panel (30 Nov, never merged and missing from this list until 1 Dec): the Mercenary Prestige panel
   mockup, with the five level emblems Claude cut from her 29 Nov pictures (public/images/mercenary-levels/) and the
   five Phaethon Captains (public/images/captains/). Not on the site.
-- Her Harvests and Feasts pictures (16, sent 1 Dec): kept as sent on the screenshots branch, her-pictures/
-  harvests-and-feasts/. Not cut or added to the site yet.
+- Her Harvests and Feasts pictures (16, sent 1 Dec): 13 on the site (notes/crops.md); the maple leaf, the scroll with
+  a tower and the turkey-shaped bag wait for her to say where they go (originals on the screenshots branch).
 
 ## Waiting on her
 

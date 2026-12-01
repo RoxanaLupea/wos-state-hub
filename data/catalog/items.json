@@ -1419,5 +1419,37 @@
   },
   {
     "id": "kasia-milestone-chest-400"
+  },
+  {
+    "id": "roast-turkey",
+    "imageFile": "items/roast-turkey.png"
+  },
+  {
+    "id": "cornbread",
+    "imageFile": "items/cornbread.png"
+  },
+  {
+    "id": "pumpkin-pie",
+    "imageFile": "items/pumpkin-pie.png"
+  },
+  {
+    "id": "green-bean-casserole",
+    "imageFile": "items/green-bean-casserole.png"
+  },
+  {
+    "id": "mashed-potato",
+    "imageFile": "items/mashed-potato.png"
+  },
+  {
+    "id": "cranberry-sauce",
+    "imageFile": "items/cranberry-sauce.png"
+  },
+  {
+    "id": "personal-dining-points",
+    "imageFile": "items/personal-dining-points.png"
+  },
+  {
+    "id": "alliance-dining-points",
+    "imageFile": "items/alliance-dining-points.png"
   }
 ]
