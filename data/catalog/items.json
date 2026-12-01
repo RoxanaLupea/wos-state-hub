@@ -1245,6 +1245,10 @@
   },
   {"id": "hopes-villa", "imageFile": "items/hopes-villa.png"},
   {"id": "harvest-mount", "imageFile": "items/harvest-mount.png"},
+  {"id": "extra-course-lavish"},
+  {"id": "extra-course-exquisite"},
+  {"id": "extra-course-gourmet"},
+  {"id": "extra-course-deluxe"},
   {
     "id": "meat-100k-unsecured",
     "imageFile": "items/meat.png"

@@ -89891,5 +89891,329 @@
     "tile": "blue",
     "quantity": 270,
     "sortOrder": 12007
+  },
+  {
+    "id": "rw-harvest-feast-pack-deluxe-extra-course-pack--extra-course-deluxe",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Deluxe Extra Course Pack",
+    "itemId": "extra-course-deluxe",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12008
+  },
+  {
+    "id": "rw-harvest-feast-pack-deluxe-extra-course-pack--essence-stones",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Deluxe Extra Course Pack",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 20,
+    "sortOrder": 12009
+  },
+  {
+    "id": "rw-harvest-feast-pack-deluxe-extra-course-pack--lucky-hero-gear-chest",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Deluxe Extra Course Pack",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 12010
+  },
+  {
+    "id": "rw-harvest-feast-pack-deluxe-extra-course-pack--enhancement-xp-component",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Deluxe Extra Course Pack",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 8,
+    "sortOrder": 12011
+  },
+  {
+    "id": "rw-harvest-feast-pack-deluxe-extra-course-pack--speedup-general-1h",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Deluxe Extra Course Pack",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 15,
+    "sortOrder": 12012
+  },
+  {
+    "id": "rw-harvest-feast-pack-deluxe-extra-course-pack--vip-points",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Deluxe Extra Course Pack",
+    "itemId": "vip-points",
+    "tile": "blue",
+    "quantity": 25,
+    "sortOrder": 12013
+  },
+  {
+    "id": "rw-harvest-feast-pack-deluxe-extra-course-pack--gems",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Deluxe Extra Course Pack",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2500,
+    "sortOrder": 12014
+  },
+  {
+    "id": "rw-harvest-feast-pack-deluxe-extra-course-pack--top-up-points",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Deluxe Extra Course Pack",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 2500,
+    "sortOrder": 12015
+  },
+  {
+    "id": "rw-harvest-feast-pack-gourmet-extra-course-pack--extra-course-gourmet",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Gourmet Extra Course Pack",
+    "itemId": "extra-course-gourmet",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12016
+  },
+  {
+    "id": "rw-harvest-feast-pack-gourmet-extra-course-pack--essence-stones",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Gourmet Extra Course Pack",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 70,
+    "sortOrder": 12017
+  },
+  {
+    "id": "rw-harvest-feast-pack-gourmet-extra-course-pack--lucky-hero-gear-chest",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Gourmet Extra Course Pack",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 40,
+    "sortOrder": 12018
+  },
+  {
+    "id": "rw-harvest-feast-pack-gourmet-extra-course-pack--enhancement-xp-component",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Gourmet Extra Course Pack",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 24,
+    "sortOrder": 12019
+  },
+  {
+    "id": "rw-harvest-feast-pack-gourmet-extra-course-pack--speedup-general-1h",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Gourmet Extra Course Pack",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 60,
+    "sortOrder": 12020
+  },
+  {
+    "id": "rw-harvest-feast-pack-gourmet-extra-course-pack--vip-points",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Gourmet Extra Course Pack",
+    "itemId": "vip-points",
+    "tile": "blue",
+    "quantity": 60,
+    "sortOrder": 12021
+  },
+  {
+    "id": "rw-harvest-feast-pack-gourmet-extra-course-pack--gems",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Gourmet Extra Course Pack",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 10000,
+    "sortOrder": 12022
+  },
+  {
+    "id": "rw-harvest-feast-pack-gourmet-extra-course-pack--top-up-points",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Gourmet Extra Course Pack",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 10000,
+    "sortOrder": 12023
+  },
+  {
+    "id": "rw-harvest-feast-pack-exquisite-extra-course-pack--extra-course-exquisite",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Exquisite Extra Course Pack",
+    "itemId": "extra-course-exquisite",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12024
+  },
+  {
+    "id": "rw-harvest-feast-pack-exquisite-extra-course-pack--lucky-hero-gear-chest",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Exquisite Extra Course Pack",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 240,
+    "sortOrder": 12025
+  },
+  {
+    "id": "rw-harvest-feast-pack-exquisite-extra-course-pack--essence-stones",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Exquisite Extra Course Pack",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 40,
+    "sortOrder": 12026
+  },
+  {
+    "id": "rw-harvest-feast-pack-exquisite-extra-course-pack--enhancement-xp-component",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Exquisite Extra Course Pack",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 60,
+    "sortOrder": 12027
+  },
+  {
+    "id": "rw-harvest-feast-pack-exquisite-extra-course-pack--speedup-general-1h",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Exquisite Extra Course Pack",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 150,
+    "sortOrder": 12028
+  },
+  {
+    "id": "rw-harvest-feast-pack-exquisite-extra-course-pack--vip-points-1k",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Exquisite Extra Course Pack",
+    "itemId": "vip-points-1k",
+    "tile": "purple",
+    "quantity": 12,
+    "sortOrder": 12029
+  },
+  {
+    "id": "rw-harvest-feast-pack-exquisite-extra-course-pack--gems",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Exquisite Extra Course Pack",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 25000,
+    "sortOrder": 12030
+  },
+  {
+    "id": "rw-harvest-feast-pack-exquisite-extra-course-pack--top-up-points",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Exquisite Extra Course Pack",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 25000,
+    "sortOrder": 12031
+  },
+  {
+    "id": "rw-harvest-feast-pack-lavish-extra-course-pack--extra-course-lavish",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Lavish Extra Course Pack",
+    "itemId": "extra-course-lavish",
+    "tile": "orange",
+    "quantity": 2,
+    "sortOrder": 12032
+  },
+  {
+    "id": "rw-harvest-feast-pack-lavish-extra-course-pack--lucky-hero-gear-chest",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Lavish Extra Course Pack",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 480,
+    "sortOrder": 12033
+  },
+  {
+    "id": "rw-harvest-feast-pack-lavish-extra-course-pack--essence-stones",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Lavish Extra Course Pack",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 80,
+    "sortOrder": 12034
+  },
+  {
+    "id": "rw-harvest-feast-pack-lavish-extra-course-pack--enhancement-xp-component",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Lavish Extra Course Pack",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 120,
+    "sortOrder": 12035
+  },
+  {
+    "id": "rw-harvest-feast-pack-lavish-extra-course-pack--speedup-general-1h",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Lavish Extra Course Pack",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 300,
+    "sortOrder": 12036
+  },
+  {
+    "id": "rw-harvest-feast-pack-lavish-extra-course-pack--vip-points-1k",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Lavish Extra Course Pack",
+    "itemId": "vip-points-1k",
+    "tile": "purple",
+    "quantity": 20,
+    "sortOrder": 12037
+  },
+  {
+    "id": "rw-harvest-feast-pack-lavish-extra-course-pack--gems",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Lavish Extra Course Pack",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 50000,
+    "sortOrder": 12038
+  },
+  {
+    "id": "rw-harvest-feast-pack-lavish-extra-course-pack--top-up-points",
+    "eventTypeId": "harvest-feast",
+    "list": "pack",
+    "band": "Lavish Extra Course Pack",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 50000,
+    "sortOrder": 12039
   }
 ]

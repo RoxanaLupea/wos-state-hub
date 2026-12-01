@@ -11750,5 +11750,13 @@
   "reward.rw-kasia-milestone-30.rowLabel": "30",
   "reward.rw-kasia-milestone-70.rowLabel": "70",
   "reward.rw-kasia-milestone-200.rowLabel": "200",
-  "reward.rw-kasia-milestone-400.rowLabel": "400"
+  "reward.rw-kasia-milestone-400.rowLabel": "400",
+  "reward.rw-harvest-feast-pack-deluxe-extra-course-pack--top-up-points.note": "Event Remaining: 5",
+  "item.extra-course-deluxe.name": "Deluxe Extra Course",
+  "reward.rw-harvest-feast-pack-gourmet-extra-course-pack--top-up-points.note": "Event Remaining: 5",
+  "item.extra-course-gourmet.name": "Gourmet Extra Course",
+  "reward.rw-harvest-feast-pack-exquisite-extra-course-pack--top-up-points.note": "Event Remaining: 5",
+  "item.extra-course-exquisite.name": "Exquisite Extra Course",
+  "reward.rw-harvest-feast-pack-lavish-extra-course-pack--top-up-points.note": "Event Remaining: 5",
+  "item.extra-course-lavish.name": "Lavish Extra Course"
 }

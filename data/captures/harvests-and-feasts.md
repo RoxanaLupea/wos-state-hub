@@ -345,3 +345,17 @@ Benefits, Gourmet Quest and the rest are gone.
 - Harvest Festival: unchanged (12/01 00:01 - 12/02 00:01 UTC).
 - Results are saved only when she says which state they are (1 Dec: "if I'm not telling you this is 1458 save the
   results, then you don't save the results").
+
+## Extra Course Packs (her screenshots 1 Dec 19:09 local; screenshots branch harvests-and-feasts/2026-12-01-1909-feast-extra-course-packs-1/2.png)
+Sold during the feast ("Another pack that we get during the feast"). "An Extra Course will be served in the Wilderness in
+your name. Feast with your allies!" Each: Event Remaining 5.
+- Deluxe Extra Course Pack, 2400%, 24,99 RON: Deluxe table ×1; Essence Stone ×20, Lucky Hero Gear Chest ×10, 100
+  Enhancement XP Component ×8, 1h General Speedup ×15, 100 VIP XP ×25, Gems 2,500.
+- Gourmet Extra Course pack, 2300%, 99,99 RON: table ×1; Essence Stone ×70, Lucky Hero Gear Chest ×40, 100 Enhancement
+  XP ×24, 1h ×60, 100 VIP XP ×60, Gems 10K.
+- Exquisite Extra Course Pack, 2300%, 249,99 RON: table ×1; Lucky Hero Gear Chest ×240, Essence Stone ×40, 100
+  Enhancement XP ×60, 1h ×150, 1K VIP XP ×12, Gems 25K.
+- Lavish Extra Course Pack, 2200%, 499,99 RON: table ×2; Lucky Hero Gear Chest ×480, Essence Stone ×80, 100 Enhancement
+  XP ×120, 1h ×300, 1K VIP XP ×20, Gems 50K.
+In the catalog (harvest-feast, list pack) priced in top-up points at the game's 49,99 RON = 5,000 points (Hope's Villa
+Pack 1, her screenshot 26 Nov): 2,500, 10,000, 25,000, 50,000. The tables have no picture yet.
