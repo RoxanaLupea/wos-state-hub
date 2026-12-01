@@ -1483,5 +1483,17 @@
   {
     "id": "alliance-dining-points",
     "imageFile": "items/alliance-dining-points.png"
+  },
+  {
+    "id": "feastmasters-hall",
+    "imageFile": "items/feastmasters-hall.png"
+  },
+  {
+    "id": "celebration-square",
+    "imageFile": "items/celebration-square.png"
+  },
+  {
+    "id": "banquet-pavilion",
+    "imageFile": "items/banquet-pavilion.png"
   }
 ]

@@ -430,8 +430,8 @@
     "items/extra-course-gourmet",
     "items/extra-course-deluxe"
   ],
-  "feastNotes": [
-    "Your Alliance Dining Points go to the alliance you are in on Tuesday at 00:00 UTC, when the event starts.",
-    "You can only join the feast of the alliance you are in on the next Tuesday at 00:00 UTC, when the feast starts."
-  ]
+  "menuNotes": {
+    "dishes": "Your Alliance Dining Points go to the alliance you are in on Tuesday at 00:00 UTC, when the event starts.",
+    "alliance": "You can only join the feast of the alliance you are in on the next Tuesday at 00:00 UTC, when the feast starts."
+  }
 }

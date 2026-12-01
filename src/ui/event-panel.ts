@@ -1439,7 +1439,7 @@ interface FestivalData {
   dishes: { item: string; name: string; ingredients: [string, number][] }[];
   symphonyMissions: { icon: string; words: string }[];
   tablePictures: string[];
-  feastNotes: string[];
+  menuNotes: { dishes: string; alliance: string };
   dishPoints: number;
   favoredPoints: number;
   requests: { perDay: number; atATime: number; sendPoints: number };
@@ -1578,12 +1578,15 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
       `<div class="reward-row"><span class="reward-label">${escapeForPage(words.replace('2,500', '2.5K'))}</span>` +
       `<span class="reward-items">${rows.map(rewardTile).join('')}</span></div>`).join('') + '</div>' : '';
     // No rules here, only the note on what is left when the cooking ends (Roxanne, 1 Dec 20:16).
-    const rules = partNote(partId, 'When the cooking ends');
+    // The notes go where the thing is decided (Roxanne, 1 Dec 22:29): the alliance link with the dishes, who may join
+    // a feast with the alliance ranking.
+    const rules = partNote(partId, 'When the cooking ends') + `<p class="points-note part-note">${escapeForPage(FESTIVAL.menuNotes.dishes)}</p>`;
     return [
       { id: 'dishes', label: 'Dishes', html: page('menu', dishes + requests +
         (targets ? `<div class="reward-sub">Target Points</div>${targets}` : '') + rules) },
       // The skin is a personal target: its banner sits under the Personal tab, with the Personal ranking only.
-      { id: 'rankings', label: 'Rankings', html: view.openBand.get(partId + '|ranking') === 'Alliance' ? listPage(partId, view, 'ranking')
+      { id: 'rankings', label: 'Rankings', html: view.openBand.get(partId + '|ranking') === 'Alliance'
+        ? page('menu', listPage(partId, view, 'ranking') + `<p class="points-note part-note">${escapeForPage(FESTIVAL.menuNotes.alliance)}</p>`)
         : listPage(partId, view, 'ranking').replace(/(<div class="info-tabs[^"]*"[^>]*>(?:(?!<\/div>)[\s\S])*<\/div>)/,
           `$1${targetBanner('permanent-city-skin-harvest', 'City Skin', 125000)}`) }
     ].filter(tab => tab.html);
@@ -1728,10 +1731,8 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     const tables = FESTIVAL.tableRewards.map((rewards, index) =>
       `<div class="fe-table">${table(index, 'fe-table-label')}<div class="fe-rewards">` + rewards.map(([item, count, rate, tile]) =>
         `<span class="fe-reward">${tileFor(item, count, tile)}<small>${rate}%</small></span>`).join('') + '</div></div>').join('');
-    // No rules: only what the page can't show, as notes (22:19): who may join a feast, and the event's alliance link.
-    const notes = FESTIVAL.feastNotes.map(note => `<p class="points-note part-note">${escapeForPage(note)}</p>`).join('');
     return [{ id: 'feast', label: 'Harvest Festival', html: page('feast', `<div class="fe-venues">${venues}</div>` +
-      `<div class="reward-sub">What a table gives</div>${tables}${notes}`) }];
+      `<div class="reward-sub">What a table gives</div>${tables}`) }];
   }
   return null;
 }

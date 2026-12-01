@@ -163,4 +163,5 @@ tools/images/cut-her-picture.py (stickers to their dark outline, dishes and the 
 | festival/quest-{gems,speedups,gather,beasts}.png | Her clean pictures (her-pictures/harvests-and-feasts/2026-12-01-quest-*.png), cut off white (dish mode); replace the crops from the game's squares | Gourmet Quest's four ways to get bags |
 | festival/venue-{feastmasters-hall,celebration-square,banquet-pavilion}.png | Her clean venue cards (her-pictures/harvests-and-feasts/2026-12-01-venue-*.png), the brown around each card taken off; replace the crops from her game screenshot | The feast's three venues |
 | items/random-chief-charm-material-chest.png | Cut from her screenshot harvests-and-feasts/2026-12-01-feast-table-reward-elegant.png (the 2% row), its orange square taken off | Random Chief Charm Material Chest (Elegant table) |
+| items/{feastmasters-hall,celebration-square,banquet-pavilion}.png | The square under the awning of her venue pictures (festival/venue-*.png), centred | The venues as rewards in the Menu's Alliance ranking |
 Not placed yet (where they go not known): scroll with a tower.
