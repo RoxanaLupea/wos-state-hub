@@ -144,5 +144,9 @@ tools/images/cut-her-picture.py (stickers to their dark outline, dishes and the 
 | items/personal-dining-points.png | Blue chef hat | Personal Dining Points |
 | items/alliance-dining-points.png | Gold chef hat with a banner | Alliance Dining Points |
 | packs/gift.png | Her gift picture (1 Dec, 1000129116.png), game background taken off (tools/images/cut-gift.py) | The Packs tab's icon on special events |
+| items/hopes-villa.png | Her picture (1 Dec, 1000129152.jpg), cut off white (tools/images/cut-her-picture.py, sticker) | Hope's Villa, the island building in Hope's Villa packs |
+| items/fertile-symphony-chest.png | Her turkey bag (2026-12-01-turkey-bag.jpg), cut off white | Fertile Symphony's chests, at the end of each row and under each column |
+| items/harvest-day-leaf.png | Her maple leaf (2026-12-01-maple-leaf.jpg), cut off white | The day markers ("the leaf with 1, 2, 3"), King of the Meadows' days |
+| items/harvest-mount.png | The Top-up Benefits beaver (events/harvest-top-up.png, same picture) | The mount, Top-up Benefits' last reward |
 | items/rally-chef.png | The cheering chef (replaces the earlier picture) | Gourmet Rally decoration |
-Not placed yet (where they go not known): maple leaf, scroll with a tower, turkey-shaped bag.
+Not placed yet (where they go not known): scroll with a tower.
