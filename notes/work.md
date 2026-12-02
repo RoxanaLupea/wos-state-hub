@@ -32,6 +32,9 @@ Nothing. Harvests and Feasts is done (2 Dec); what it left open: notes/events/ha
 
 ## Waiting on her
 
+- Cut twice, or already pictured? (asked 2 Dec): the grey "?" chest (Foundry item-chest, Fishing item-chest,
+  svs-hero-chest), the castle on a pad (Foundry item-statue, svs-castle-item), the gold ticket (Foundry item-ticket,
+  officer-project-ticket); Mobilization's purple puzzle piece as the Epic General Hero Shard.
 - What Harvests and Feasts left open: notes/events/harvests-and-feasts.md.
 - Pictures Claude cropped, for her to check: notes/crops.md (Jira WSH-46). Pictures she will add:
   notes/pictures-missing.md.
