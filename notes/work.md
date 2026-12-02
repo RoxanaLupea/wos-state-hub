@@ -26,8 +26,8 @@ Nothing. Harvests and Feasts is done (2 Dec); what it left open: notes/events/ha
 - Her 1 Dec 02:05-02:06 screenshots, not filed: Frostfire Mine (guide, rewards, overview, registration times). Its
   Top-up Center shots (02:06-02:08) are read: Dawn of Wisdom's 20 packs are in the catalog (2 Dec).
 - Packs (2 Dec, her ask: fill in what is missing): left are Custom Armament Chest contents, the later packs of Artisan's
-  Trove and Exclusive Gear Enhancement (unlocked by buying, so from guides), Chief Stamina and Troops Training contents,
-  Custom Artistry Chest repeat. Before any pack work, read the Decisions at the top of notes/standards/shops-and-packs.md
+  Trove and Exclusive Gear Enhancement (unlocked by buying, so from guides), Chief Stamina and Troops Training contents.
+  Before any pack work, read the Decisions at the top of notes/standards/shops-and-packs.md
   (packs she ignores).
 - Icefire Warhymn League, branch wip-icefire: redo its timeline on TAL's model; on her yes merge (Jira WSH-59). Its dates
   come from her 1252 account; whether 1458 runs it the same days is not known.
