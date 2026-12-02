@@ -1407,11 +1407,21 @@
 
 /* A custom chest's pick slots: buttons with the "+" until a pick fills them; a filled slot carries the swap mark in its
    bottom left corner, as in the game. */
-.pick-open { display: inline-flex; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.pick-open, .pick-choice { display: inline-flex; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 .pick-open .reward-tile { position: relative; }
 .pick-swap { position: absolute; left: 3px; bottom: 3px; width: 16px; height: 16px; color: #fff;
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.8)); }
-.pick-row { cursor: pointer; }
-.pick-row .rates-name { flex: 1; }
-.pick-tick { flex: none; width: 22px; height: 22px; accent-color: var(--event-color); cursor: pointer; }
-.pick-confirm-line { display: flex; justify-content: center; padding: 14px 0 4px; }
+/* The choices' pop-up: small, the site's pop-up glass, only the tiles; under the slot on a computer, from the bottom on a
+   phone. */
+.pick-box { position: fixed; inset: auto 0 0 0; margin: 0; width: auto; max-width: none; padding: 14px; border: 0;
+  border-radius: var(--radius) var(--radius) 0 0; background: var(--popup-glass); color: var(--text);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: var(--popup-edge), 0 10px 30px rgba(0, 0, 0, 0.45); }
+.pick-box::backdrop { background: rgba(5, 8, 16, 0.35); }
+.pick-box:focus { outline: none; }
+.pick-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.pick-grid .reward-tile { width: 52px; height: 52px; border-radius: 10px; border-width: 2px; }
+@media (min-width: 1000px) {
+  .pick-box { inset: auto; border-radius: var(--radius); max-width: calc(5 * 52px + 4 * 8px + 28px); }
+  .pick-grid { justify-content: flex-start; }
+}
+.pick-choice:focus, .pick-open:focus { outline: none; }

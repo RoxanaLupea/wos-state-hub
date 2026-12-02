@@ -697,22 +697,22 @@ const PACK_RARITY_COLORS: [string, string][] = [['Common', 'green'], ['Classic',
 // the picker, a colour per grade word, the Extra Course table before the rewards, and the cards alone.
 interface PackChoice { bands?: (band: string) => boolean; grade?: number; colours?: Record<string, string>; table?: boolean; cardsOnly?: boolean }
 
-// The three pick slots of a custom chest and its pop-up: each choice with its amount and a box to tick, up to three, and
-// Confirm, which puts the picks in the slots (main.ts). The pop-up is the Reward Rates sheet, so it looks like the site.
+// The three pick slots of a custom chest and its small pop-up: each choice as its tile alone, picture and amount; one tap
+// puts it in the slot that opened the pop-up, and the same item can fill more than one slot (Roxanne, 2 Dec: "The
+// choice is for each item, we can select 3 of the same type per pack, it would be easier if the popup was smaller, only
+// had the items logo and quantities without the checkboxes and text, one click selects it"). main.ts opens and fills.
 const SWAP_MARK = '<svg class="pick-swap" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12l-3-3M20 15H8l3 3" ' +
   'fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // The slots go in the card; the pop-up right after the card, outside it, so nothing of the card's layout reaches it.
 const PICK_SHEET_SPLIT = '<!--pick-sheet-->';
-function pickSlots(band: string, choices: RewardRow[]): string {
+function pickSlots(choices: RewardRow[]): string {
   const slot = plainRewardTile({ ...choices[0], itemId: 'pick-slot', tile: 'none', quantity: 0 });
-  const rows = choices.map(choice => `<label class="rates-row pick-row">${plainRewardTile(choice)}` +
-    `<span class="rates-name">${escapeForPage(itemName(choice.itemId) + ' ×' + choice.quantity.toLocaleString('en-US'))}</span>` +
-    `<input type="checkbox" class="pick-tick" data-pick-tick></label>`).join('');
+  const tiles = choices.map(choice => `<button type="button" class="pick-choice" data-pick-choice ` +
+    `aria-label="${escapeForPage(itemName(choice.itemId) + ' ×' + choice.quantity.toLocaleString('en-US'))}">${plainRewardTile(choice)}</button>`).join('');
   return `<span class="pack-line pick-slots" data-pick-slots data-empty-slot="${escapeForPage(slot)}" data-swap="${escapeForPage(SWAP_MARK)}">` +
-    [0, 1, 2].map(() => `<button type="button" class="pick-open" data-pick-open aria-label="Select items">${slot}</button>`).join('') + '</span>' +
-    PICK_SHEET_SPLIT + ratesSheet('Select Items', '', `<div class="rates-section">${rows}</div>` +
-      '<div class="pick-confirm-line"><button type="button" class="primary-button" data-pick-confirm>Confirm</button></div>')
-      .replace('<dialog class="rates-box"', `<dialog class="rates-box pick-box" data-pick-band="${escapeForPage(band)}"`);
+    [0, 1, 2].map(index => `<button type="button" class="pick-open" data-pick-open="${index}" aria-label="Select an item">${slot}</button>`).join('') +
+    '</span>' + PICK_SHEET_SPLIT +
+    '<dialog class="pick-box" aria-label="Select an item"><div class="pick-grid">' + tiles + '</div></dialog>';
 }
 
 function packsFold(eventTypeId: string, only: PackChoice = {}): string {
@@ -780,7 +780,7 @@ function packsFold(eventTypeId: string, only: PackChoice = {}): string {
     if (choices.length) {
       perLine = 3;
       lines.push([], tiles);
-      [picker, pickSheet] = pickSlots(band, choices).split(PICK_SHEET_SPLIT);
+      [picker, pickSheet] = pickSlots(choices).split(PICK_SHEET_SPLIT);
     } else for (let start = 0; start < tiles.length; start += perLine) lines.push(tiles.slice(start, start + perLine));
     const gemsText = gems ? `${gemsUrl ? `<img src="${escapeForPage(gemsUrl)}" alt="">` : ''}` +
       `${escapeForPage(gems.quantity.toLocaleString('en-US'))}` : '';
