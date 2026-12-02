@@ -241,7 +241,7 @@
 /* A reward: its picture on a tile coloured like in the game, the small top text with a darker band behind it,
    and the quantity in the corner. tile-none: the picture alone. */
 .reward-tile { position: relative; flex: none; display: inline-block; width: 44px; height: 44px; border-radius: 8px; box-sizing: border-box;
-  /* The tile is the measure of its amount: the amount is a fifth of the tile's width wherever the tile is, so it looks the
+  /* The tile is the measure of its amount: the amount is 23% of the tile's width wherever the tile is, so it looks the
      same on every page (Roxanne, 2 Dec: "It should be proportional with the tile size and look the same everywhere"). */
   container-type: inline-size;
   border: 1.5px solid var(--tile-border); background: linear-gradient(to bottom, var(--tile-top), var(--tile-middle) 55%, var(--tile-low));
@@ -262,7 +262,7 @@
 /* Amounts lighter and smaller than the game's heavy outlined ones, which read too
    thick at these sizes. */
 .reward-tile .tile-top, .reward-tile .tile-qty { text-shadow: 0 0 2px rgba(0, 0, 0, 0.9), 0 1px 1px rgba(0, 0, 0, 0.8); }
-.reward-tile .tile-qty { position: absolute; right: 2px; bottom: 1px; font-size: 20cqw; font-weight: 700; line-height: 1; color: #fff; }
+.reward-tile .tile-qty { position: absolute; right: 2px; bottom: 1px; font-size: 23cqw; font-weight: 700; line-height: 1; color: #fff; }
 .tile-grey   { --tile-top: #52595D; --tile-middle: #9DA3A6; --tile-low: #D5D8D9; --tile-border: #A6AAAB; }
 .tile-green  { --tile-top: #2E5F21; --tile-middle: #5FA846; --tile-low: #ACE688; --tile-border: #55B24B; }
 .tile-blue   { --tile-top: #35538B; --tile-middle: #6C96CC; --tile-low: #AAD5F2; --tile-border: #73AEEF; }
