@@ -36,7 +36,7 @@ import { allianceTimesPage, statePage } from './ui/state-page.ts';
 import { loadDateChanges, loadSchedules, loadSettings } from './data/schedules.ts';
 import {
   categoryOf, dayNameOf, eventStepsByEventType, eventTypeById, eventTypeColor, eventTypeName, eventTypeShortName, eventTypeStageName, wholeEventTypeOf,
-  isDetailsOnly, partOfByEventTypeId, phaseName, phaseNameForDay, phaseShortName, phasesByEventType,
+  isDetailsOnly, partOfByEventTypeId, alsoStandaloneEventTypeIds, phaseName, phaseNameForDay, phaseShortName, phasesByEventType,
   phaseNote, pointSourcesForDay, seasonOf, showsTimesInLine, sortOrderOf, stepDetail, stepLabel, stepNote,
   rewardsOf
 } from './data/catalog.ts';
@@ -281,7 +281,7 @@ function runsBetween(fromDay: number, toDay: number) {
 
 function barOptions() {
   return {
-    phasesByEventType, minutesFromTime, isDetailsOnly, categoryOf, partOfByEventTypeId,
+    phasesByEventType, minutesFromTime, isDetailsOnly, categoryOf, partOfByEventTypeId, alsoStandalone: alsoStandaloneEventTypeIds,
     shownCategories: view.shownCategories, hiddenEvents: view.hiddenEvents,
     myAllianceIds: allianceFamilyOf(view.myAllianceId)
   };

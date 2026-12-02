@@ -61,6 +61,8 @@ export interface Bar {
   markers: Marker[] | null;
   // Parts running for days inside this event, drawn as lines under the bar.
   stripes: Occurrence[];
+  // A run of a part that also runs on its own, with no run of its event around it: drawn as itself.
+  isOnItsOwn?: boolean;
 }
 
 export interface BuildBarsOptions {
@@ -69,6 +71,8 @@ export interface BuildBarsOptions {
   isDetailsOnly: (eventTypeId: string) => boolean;
   categoryOf: (eventTypeId: string) => string;
   partOfByEventTypeId: Map<string, string | null>;
+  // Parts that also run on their own: a run of one is the part only inside a run of its event.
+  alsoStandalone?: Set<string>;
   shownCategories: Set<string>;
   // Events the player has unticked inside a filter, as "category|eventTypeId".
   hiddenEvents?: Set<string>;
@@ -223,10 +227,15 @@ export function buildBarsForRange(
   const followedScheduleIds = options.followedScheduleIds ?? new Set<string>();
   const myTimeByKey = options.myTimeByKey ?? new Map<string, string>();
 
+  // A run of a part that also runs on its own (Kasia's Wish House) is its own event when no run of its event is around it.
+  const isOnItsOwn = (occurrence: Occurrence) => Boolean(options.alsoStandalone?.has(occurrence.eventTypeId)) &&
+    !allInRange.some(other => other.eventTypeId === options.partOfByEventTypeId.get(occurrence.eventTypeId) &&
+      other.startMinute <= occurrence.startMinute && other.endMinute >= occurrence.endMinute);
   const isShown = (occurrence: Occurrence) => {
     const category = categoryOfOccurrence(occurrence, options.categoryOf);
     if (!options.shownCategories.has(category)) return false;
-    return !hiddenEvents.has(filterKey(category, occurrence.eventTypeId, options.partOfByEventTypeId));
+    return !hiddenEvents.has(isOnItsOwn(occurrence) ? category + '|' + occurrence.eventTypeId
+      : filterKey(category, occurrence.eventTypeId, options.partOfByEventTypeId));
   };
 
   const occurrences = allInRange.filter(occurrence =>
@@ -316,6 +325,8 @@ export function buildBarsForRange(
     }
   }
 
+  const onItsOwn = new Set(occurrences.filter(isOnItsOwn).map(occurrence => occurrence.key));
+  for (const bar of bars) if (onItsOwn.has(bar.key.split('|').slice(0, 2).join('|'))) bar.isOnItsOwn = true;
   return bars.concat([...gathered.values()]);
 }
 

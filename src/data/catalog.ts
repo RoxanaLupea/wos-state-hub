@@ -28,6 +28,8 @@ export interface EventType {
   icon?: string;
   imageFile?: string;
   partOf?: string;
+  // A part that also runs on its own (Kasia's Wish House): a run is the part only inside a run of partOf.
+  alsoStandalone?: boolean;
   groupCount?: string;
   detailsOnly?: string;
   // 'yes' when the event's times of each day are shown as one line of times
@@ -274,6 +276,10 @@ export function partsOf(id: string): string[] {
 export const partOfByEventTypeId = new Map<string, string | null>(
   eventTypes.map(eventType => [eventType.id, eventType.partOf ?? null])
 );
+
+// Parts that also run on their own (Roxanne, 2 Dec: Kasia "is a standalone event too, so it would have the kasia bear
+// logo and not a part of the feast in the following events").
+export const alsoStandaloneEventTypeIds = new Set(eventTypes.filter(eventType => eventType.alsoStandalone).map(eventType => eventType.id));
 
 // The event a part belongs to when that event is shown whole: State of Power, whose
 // parts include stages (Matchmaking, Preparation, Battle, Field Triage). Any of its
