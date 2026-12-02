@@ -1174,7 +1174,8 @@
     "imageFile": "items/random-teleporter.png"
   },
   {
-    "id": "deployment-recall"
+    "id": "deployment-recall",
+    "imageFile": "items/deployment-recall.png"
   },
   {
     "id": "counter-recon-2h",
@@ -1390,7 +1391,7 @@
   },
   {
     "id": "troop-up-infantry",
-    "imageFile": "items/troop-up-infantry.png"
+    "imageFile": "items/deployment-recall.png"
   },
   {
     "id": "troop-down-lancer"

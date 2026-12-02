@@ -200,5 +200,5 @@ her-pictures/<folder>/.
 - public/images/packs/dawn-market.png, Dawn Market's logo (her-pictures/packs/, 2 Dec).
 - public/images/items/ (her pictures, 2 Dec, her-pictures/items/): epic-exploration-manual (purple book with a flag),
   epic-expedition-skill-manual (purple book with swords), speedup-healing (both healing speedups), counter-recon-2h (the
-  tower with green waves), pet-food, random-teleporter (the "?" on the pad), troop-up-infantry (infantry with a green
-  arrow). Which book is which, and the tower as Counter-recon, are Claude's reading: to check.
+  tower with green waves), pet-food, random-teleporter (the "?" on the pad), deployment-recall (the soldier with the green
+  arrow, her 2 Dec; the Harvest Rally's "infantry with a green arrow" uses the same picture). Which book is which, and the tower as Counter-recon, are Claude's reading: to check.
