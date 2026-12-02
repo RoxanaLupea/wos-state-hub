@@ -1,7 +1,7 @@
 """Cuts one of Roxanne's clean pictures (drawn on white) out of its background, for public/images.
 
 Usage:
-    python3 tools/images/cut-her-picture.py SOURCE OUTPUT.png [--mode sticker|dish] [--size 512]
+    python3 tools/images/cut-her-picture.py SOURCE OUTPUT.png [--mode sticker|dish] [--size 512] [--shadow-from 0.6]
 
 sticker: a drawing with a dark outline (tab logos, point icons, chef hats). Everything outside the outline that is
     white or grey (the white ring around the sticker and its shadow) is taken away. Coloured glow outside the outline
@@ -82,7 +82,7 @@ def sticker_alpha(rgb):
 
 
 
-def dish_alpha(rgb):
+def dish_alpha(rgb, shadow_from=0.0):
     lightness, saturation = lightness_and_saturation(rgb)
     height, width = lightness.shape
     image = rgb.astype(np.uint8)[:, :, ::-1].copy()
@@ -91,6 +91,9 @@ def dish_alpha(rgb):
     mask[near_white] = cv2.GC_BGD
     # The shadow: grey, no colour, reached from the white around it.
     shadow = connected_to_border((lightness > 150) & (saturation < 0.07)) & ~near_white
+    # --shadow-from: the shadow is only looked for below that part of the height, so a light grey frame at the top
+    # (Artisan's Trove's red chest, its silver lid) is not taken for shadow.
+    shadow[:int(height * shadow_from)] = False
     mask[shadow] = cv2.GC_PR_BGD
     background_model = np.zeros((1, 65), np.float64)
     foreground_model = np.zeros((1, 65), np.float64)
@@ -124,10 +127,12 @@ def main():
     parser.add_argument('output')
     parser.add_argument('--mode', choices=['sticker', 'dish'], default='sticker')
     parser.add_argument('--size', type=int, default=512)
+    parser.add_argument('--shadow-from', type=float, default=0.0,
+                        help='dish: look for the shadow only below this fraction of the height (0.6 = the lower 40%%)')
     arguments = parser.parse_args()
 
     rgb = load(arguments.source)
-    alpha, glow = sticker_alpha(rgb) if arguments.mode == 'sticker' else dish_alpha(rgb)
+    alpha, glow = sticker_alpha(rgb) if arguments.mode == 'sticker' else dish_alpha(rgb, arguments.shadow_from)
     rgb, alpha = soften_and_clean(rgb, alpha, glow)
     picture = Image.fromarray(np.dstack([rgb, alpha * 255]).astype(np.uint8), 'RGBA')
     picture = picture.crop(picture.getchannel('A').point(lambda value: 255 if value > 8 else 0).getbbox())

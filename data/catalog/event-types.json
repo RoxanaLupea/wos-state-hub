@@ -958,7 +958,7 @@
     "imageFile": "packs/artisans-trove",
     "sortOrder": 66,
     "packsByVersion": true,
-    "packVersionPictures": "packs/artisans-trove-charms-"
+    "packVersionPictures": "packs/artisans-trove-charms-{pack}-"
   },
   {
     "id": "exclusive-gear-enhancement",

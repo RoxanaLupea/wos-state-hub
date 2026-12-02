@@ -202,7 +202,12 @@ her-pictures/<folder>/.
   epic-expedition-skill-manual (purple book with swords), speedup-healing (both healing speedups), counter-recon-2h (the
   tower with green waves), pet-food, random-teleporter (the "?" on the pad), deployment-recall (the soldier with the green
   arrow, her 2 Dec; the Harvest Rally's "infantry with a green arrow" uses the same picture). Which book is which, and the tower as Counter-recon, are Claude's reading: to check.
-- public/images/packs/artisans-trove-charms-{classic,exquisite,sublime}.png: pack 5's blue chest in its 3 versions, cut
+- public/images/packs/artisans-trove-charms-{1-4}-{classic,exquisite,sublime}.png (3 Dec): packs 1-4's chests, iron, silver,
+  gold, red, from her 12 clean pictures (her-pictures/artisans-trove/2026-12-03-charms-<pack>-<colour>-<version>.jpg),
+  cut in dish mode; the red Exquisite with --shadow-from 0.6 (its silver lid was taken for shadow). Which picture is which
+  version was matched by Claude to her screenshots by what lies in front of the chest: Classic a scroll and a book,
+  Exquisite two books, Sublime two scrolls (the same as pack 5's blue). She checks.
+- public/images/packs/artisans-trove-charms-5-{classic,exquisite,sublime}.png (renamed 3 Dec from artisans-trove-charms-<version>): pack 5's blue chest in its 3 versions, cut
   from her clean pictures (her-pictures/artisans-trove/2026-12-02-charms-*.jpg, 2 Dec), shown alone as Charms' version
   choice on every pack. Which chest is which version was matched by Claude to her screenshots IMG_2613-2615; she checks.
   Classic was first cut in sticker mode, which took out its silver frame ("the image is ruined"); re-cut whole. Her

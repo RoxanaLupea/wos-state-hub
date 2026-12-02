@@ -764,7 +764,10 @@ function packsFold(eventTypeId: string, only: PackChoice = {}): string {
   const versionPicture = (version: string, packIndex: number): string => {
     const crate = eventType?.packTierPictures?.[packIndex];
     if (crate) return imageUrl(crate);
-    return eventType?.packVersionPictures ? imageUrl(eventType.packVersionPictures + version.toLowerCase().replace(/ /g, '-')) : '';
+    // "{pack}" in the name is the pack's number, for packs whose chests differ (Artisan's Trove Charms: iron, silver,
+    // gold, red, blue; Roxanne, 2 Dec: "The game is the truth").
+    const prefix = eventType?.packVersionPictures?.replace('{pack}', String(packIndex + 1));
+    return prefix ? imageUrl(prefix + version.toLowerCase().replace(/ /g, '-')) : '';
   };
   const versionItem = (version: string): string => {
     const itemId = eventType?.packVersionItems?.[version];
