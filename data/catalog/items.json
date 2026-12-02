@@ -1257,6 +1257,18 @@
     "imageFile": "items/custom-city-skin.png"
   },
   {
+    "id": "bountiful-dream",
+    "imageFile": "items/bountiful-dream.png"
+  },
+  {
+    "id": "bountiful-farm",
+    "imageFile": "items/bountiful-farm.png"
+  },
+  {
+    "id": "bountiful-banqueter",
+    "imageFile": "items/bountiful-banqueter.png"
+  },
+  {
     "id": "city-skin-harvest-30-days",
     "imageFile": "items/permanent-city-skin-harvest.png"
   },

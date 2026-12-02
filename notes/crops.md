@@ -180,3 +180,7 @@ her-pictures/<folder>/.
   item added on it to show the pack's level and version (her example: example-crates-with-items.png, a grey crate
   with a backpack, a ship, a gem, a blue book). Which colour is which level: not known yet.
 - public/images/icefire/vs.png and shop.png, two of Icefire Warhymn League's tabs (her-pictures/icefire-warhymn-league/).
+- public/images/items/bountiful-dream.png (the bread airship), bountiful-farm.png (the pumpkin and turkey house),
+  bountiful-banqueter.png (the dark tower with the turkey): three of the five choices in Custom City Skin: Harvest
+  (her-pictures/harvests-and-feasts/, 2 Dec). The fourth skin, Golden Kingdom Ruins, is
+  items/permanent-city-skin-harvest.png; the fifth choice is Mythic General Hero Shard ×100.
