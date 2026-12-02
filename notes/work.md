@@ -6,11 +6,9 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 ## In progress
 
-- Packs with versions (WSH-69, her ask 2 Dec), a layout change: Dawn Market and Dawn of Wisdom get the 5 crates
-  (grey, silver, gold, red, blue = packs 1-5) with the version's item in the right corner; the big versions on top go,
-  each pack gets its own small version choice (selected full colour, others dimmed, first by default, no background).
-  Artisan's Trove's Classic / Exquisite / Sublime become versions of its first pack the same way, not colour grades.
-  Phone screenshots in a copy first; nothing built before her yes.
+- Packs with versions (WSH-69, her yes 2 Dec): each pack has its own small version choice (crate + version's item,
+  glow on the selected one); built and pushed 2 Dec. Artisan's Trove Charms shows the Chief Gear chests until she says
+  whether its chests look the same.
 - Harvests and Feasts is done (2 Dec); what it left open: notes/events/harvests-and-feasts.md.
 - NOW / NEXT UP cards: full names, what doesn't fit its line shrinks to 9 px (WSH-67, live 2 Dec). Redesign later: WSH-68.
 
@@ -41,6 +39,10 @@ file whenever something here changes. She tells you what to do next; do only tha
 - Confirmed dates and game data into the database (WSH-60).
 
 ## Waiting on her
+
+- Artisan's Trove (2 Dec): do Charms' chests look like Chief Gear's? Her 1458 screenshot of 2 Dec ("An Apprentice's
+  Work · Sublime", book, scroll, Enhancement XP Component) differs from the site's Chief Gear Sublime and is not in the
+  catalog; the game says "One purchase available per grade!", so all 3 versions may be buyable, not one.
 
 - Cut twice, or already pictured? (asked 2 Dec; her, 2 Dec: she needs to see them, so it waits for a review of all
   items together when she has more credits; don't ask again before that): the grey "?" chest (Foundry item-chest, Fishing item-chest,

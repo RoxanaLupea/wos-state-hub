@@ -946,8 +946,8 @@
     "icon": "gift",
     "imageFile": "packs/artisans-trove",
     "sortOrder": 66,
-    "packsByGrade": true,
-    "packGradePictures": "packs/artisans-trove-gear-"
+    "packsByVersion": true,
+    "packVersionPictures": "packs/artisans-trove-gear-"
   },
   {
     "id": "artisans-trove-charms",
@@ -957,7 +957,8 @@
     "icon": "gift",
     "imageFile": "packs/artisans-trove",
     "sortOrder": 66,
-    "packsByGrade": true
+    "packsByVersion": true,
+    "packVersionPictures": "packs/artisans-trove-gear-"
   },
   {
     "id": "exclusive-gear-enhancement",
@@ -985,8 +986,9 @@
     "icon": "gift",
     "imageFile": "packs/dawn-market",
     "sortOrder": 69,
-    "packsByGrade": true,
-    "packGradePictures": "packs/dawn-market-"
+    "packsByVersion": true,
+    "packTierPictures": ["packs/dawn-of-wisdom-crate-grey", "packs/dawn-of-wisdom-crate-silver", "packs/dawn-of-wisdom-crate-gold", "packs/dawn-of-wisdom-crate-red", "packs/dawn-of-wisdom-crate-blue"],
+    "packVersionItems": {"Fire Crystal": "fire-crystal", "Essence": "essence-stones", "Chief Gear": "design-plans", "Hero Gear": "enhancement-xp-component"}
   },
   {
     "id": "conqueror-pack",
@@ -1041,7 +1043,9 @@
     "icon": "gift",
     "imageFile": "packs/dawn-of-wisdom",
     "sortOrder": 75,
-    "packsByGrade": true
+    "packsByVersion": true,
+    "packTierPictures": ["packs/dawn-of-wisdom-crate-grey", "packs/dawn-of-wisdom-crate-silver", "packs/dawn-of-wisdom-crate-gold", "packs/dawn-of-wisdom-crate-red", "packs/dawn-of-wisdom-crate-blue"],
+    "packVersionItems": {"Frontier Treks": "frontier-supply", "Affinity": "sail-of-conquest", "Sigils + Books": "common-expert-sigil", "Books + Speeds": "book-of-knowledge"}
   },
   {
     "id": "king-of-the-meadows",

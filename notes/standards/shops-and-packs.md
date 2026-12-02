@@ -64,8 +64,8 @@ Applies to every event and page. A page or event never draws this element anothe
 - Packs look like the game's, on a card like the shop cards (Roxanne, 30 Nov: "try to mimic the visuals in game like you
   did for the shops"; "I like your card, it's cleaner"; not the game's curled bottom edge). No value badge ("we don't need
   the %"). No title on the cards ("no titles for the cards"); a pack's grade shows in its colour ("they will follow the
-  colours, green, blue, and so on"): Common/Classic green, Uncommon/Exquisite blue, Rare/Sublime purple, Epic and Mythic
-  orange.
+  colours, green, blue, and so on"): Common green, Uncommon blue, Rare purple, Epic and Mythic orange. Artisan's Trove's
+  Classic / Exquisite / Sublime are versions, not grades, and colour nothing (2 Dec).
 - Layout by number of rewards, gems counted ("can we have 6 items use the 3 and 3, then the 7&8 do 4 and 4, then 9-10 use
   5&5"), the limit and the price on the right ("I think all of them can fit the remaining and cost on the right"):
   - up to 6: 3 to a line, twice the space between the tiles ("The 3x2, the space in between the items can be double and
@@ -83,9 +83,13 @@ Applies to every event and page. A page or event never draws this element anothe
 - On the computer the right side stays narrow ("stop making that so wide"; "4x2 on the wide screen is bad, the right side
   is too wide once again"), with a little more space before it ("add a little more space between the items and right side
   on the pc"); the card is as wide on the monitor as on the laptop (the laptop renders "This is perfect").
-- Packs in grades get the grades' pictures on top, picking one swaps the packs ("Classic exquisite and sublime are 3
-  different types of the pack so we should have their logos at the top and be able to select one or another and all the
-  packs swap").
+- Packs with versions (Dawn Market, Dawn of Wisdom, Artisan's Trove; 2 Dec, replacing the versions on top): "put the
+  versions small in front of every pack, so each pack has its own choice, because in game you can buy one pack from
+  either version at each tier". Each version is the pack's crate ("grey up to red, then the blue icy one", her pictures)
+  with the version's item in its right corner; Artisan's Trove, with no crates, uses its versions' chests. Small, centred
+  above the card, 20 px apart and 8 px above it. "The selected one gets the glow, do not dim the rest": a glow that
+  follows the shape ("not the oval bs, it has to follow the shape"), no shading or background under it; the first is
+  selected at first. Data: packsByVersion, packTierPictures, packVersionItems, packVersionPictures (event-types.json).
 - Artisan's Trove is two events, Charms and Chief Gear ("we are gonna keep 2 events, artisan charms and artisan gear, so
   then the packs are separate").
 

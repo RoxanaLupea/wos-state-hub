@@ -36,11 +36,17 @@ export interface EventType {
   // (Wild Brawl: the four times a day it can be played), not as separate moments.
   timesInLine?: string;
   sortOrder?: number;
-  // Its packs come in grades the player picks between (Artisan's Trove: Classic, Exquisite, Sublime; Dawn Market's 4
-  // categories); each pack's band starts with its grade (Roxanne, 30 Nov).
-  packsByGrade?: boolean;
-  // Where the grades' pictures are: this folder and name followed by the grade, as in packs/artisans-trove-gear-classic.
-  packGradePictures?: string;
+  // Each of its packs comes in versions, and the player buys one version of each pack (Dawn Market, Dawn of Wisdom,
+  // Artisan's Trove). A pack's band is its version, then " · " and the pack when the event has several packs
+  // ("Essence · Gleam of Hope"); Artisan's Trove's bands are the versions of its one pack ("Classic").
+  packsByVersion?: boolean;
+  // The crate of each pack, in the packs' order: grey, silver, gold, red, then the blue icy one (Roxanne, 2 Dec).
+  packTierPictures?: string[];
+  // The item each version adds in the crate's corner, by version name (the game's crates: a fire crystal, a stone...).
+  packVersionItems?: Record<string, string>;
+  // Where each version's own picture is when there is no crate: this folder and name followed by the version, as in
+  // packs/artisans-trove-gear-classic.
+  packVersionPictures?: string;
   // A second colour the bar fades from, when the game gives the event one.
   timelineColor?: string;
   // The event's own colours, taken from the background of its logo: a light tone, then

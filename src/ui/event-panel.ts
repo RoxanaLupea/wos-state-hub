@@ -692,9 +692,10 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
 // be bought and the price. Prices are the bubble amounts (Roxanne, 29 Nov); no value badge (Roxanne, 30 Nov: "we don't
 // need the %").
 // The colour of a pack's card by its grade's word, from the game's Mark of Valor packs (Common green, Uncommon blue,
-// Rare purple, Epic and Mythic gold) and Artisan's Trove's grades in the same order.
-const PACK_RARITY_COLORS: [string, string][] = [['Common', 'green'], ['Classic', 'green'], ['Uncommon', 'blue'],
-  ['Exquisite', 'blue'], ['Rare', 'purple'], ['Sublime', 'purple'], ['Epic', 'orange'], ['Mythic', 'orange']];
+// Rare purple, Epic and Mythic gold). Artisan's Trove's Classic, Exquisite and Sublime are versions of a pack, not
+// grades, so they colour nothing (Roxanne, 2 Dec).
+const PACK_RARITY_COLORS: [string, string][] = [['Common', 'green'], ['Uncommon', 'blue'], ['Rare', 'purple'],
+  ['Epic', 'orange'], ['Mythic', 'orange']];
 
 // Only some of an event's packs, as one kind among others (Harvests and Feasts' Packs): their bands, the kind's place in
 // the picker, a colour per grade word, the Extra Course table before the rewards, and the cards alone.
@@ -743,23 +744,42 @@ function packsFold(eventTypeId: string, only: PackChoice = {}): string {
   // Resources (meat, wood, coal, iron, steel) come after the other items (Roxanne, 30 Nov: "keep resources together cause
   // it makes sense").
   const isResource = (itemId: string) => /^(meat|wood|coal|iron|steel)-/.test(itemId);
-  // Packs that come in grades (Classic, Exquisite, Sublime): the grades' pictures on top, and picking one shows that grade's
-  // packs (Roxanne, 30 Nov: "Classic exquisite and sublime are 3 different types of the pack so we should have their
-  // logos at the top and be able to select one or another and all the packs swap").
-  // A band names its grade alone ("Classic"), or its grade and its pack ("Fire Crystal · Gleam of Hope") when a grade
-  // holds several packs (Dawn Market: 4 categories of 5 packs).
+  // Packs that come in versions (Dawn Market, Dawn of Wisdom, Artisan's Trove): each pack has its own small choice of
+  // versions above its card, because in the game one version of each pack can be bought (Roxanne, 2 Dec: "put the
+  // versions small in front of every pack, so each pack has its own choice"). Each version is the pack's crate (grey,
+  // silver, gold, red, then the blue icy one) with the version's item in its corner; all in full colour, the picked one
+  // with a glow that follows its shape, the first picked at first (Roxanne, 2 Dec: "the selected one gets the glow, do
+  // not dim the rest").
+  // A band is its version alone ("Classic"), or its version and its pack ("Fire Crystal · Gleam of Hope").
   const eventType = eventTypeById(eventTypeId);
-  const gradeOf = (band: string) => band.split(' · ')[0];
-  const grades: string[] = [];
-  if (eventType?.packsByGrade) for (const band of bands) if (!grades.includes(gradeOf(band))) grades.push(gradeOf(band));
-  const picturesFrom = eventType?.packGradePictures ?? '';
-  const gradePicker = grades.length > 1 ? '<div class="pack-grades">' + grades.map((grade, index) => {
-    const pictureUrl = picturesFrom ? imageUrl(picturesFrom + grade.toLowerCase().replace(/ /g, '-')) : '';
-    return `<label class="pack-grade"><input type="radio" name="pack-grade-${escapeForPage(eventTypeId)}" ` +
-      `class="grade-${index}"${index === 0 ? ' checked' : ''}>` +
-      (pictureUrl ? `<img src="${escapeForPage(pictureUrl)}" alt="">` : '') +
-      `<span>${escapeForPage(grade)}</span></label>`;
-  }).join('') + '</div>' : '';
+  const isByVersion = Boolean(eventType?.packsByVersion) && only.grade === undefined;
+  const versionOf = (band: string) => band.split(' · ')[0];
+  const packOf = (band: string) => band.split(' · ')[1] ?? '';
+  const versions: string[] = [];
+  const packNames: string[] = [];
+  if (isByVersion) for (const band of bands) {
+    if (!versions.includes(versionOf(band))) versions.push(versionOf(band));
+    if (!packNames.includes(packOf(band))) packNames.push(packOf(band));
+  }
+  const versionPicture = (version: string, packIndex: number): string => {
+    const crate = eventType?.packTierPictures?.[packIndex];
+    if (crate) return imageUrl(crate);
+    return eventType?.packVersionPictures ? imageUrl(eventType.packVersionPictures + version.toLowerCase().replace(/ /g, '-')) : '';
+  };
+  const versionItem = (version: string): string => {
+    const itemId = eventType?.packVersionItems?.[version];
+    const file = itemId ? itemImageFile(itemId) : '';
+    return file ? imageUrl(file.replace(/\.png$/, '')) : '';
+  };
+  const versionChoice = (packIndex: number): string => '<div class="pack-versions">' + versions.map((version, index) => {
+    const picture = versionPicture(version, packIndex);
+    const item = versionItem(version);
+    return `<label class="pack-version" title="${escapeForPage(version)}"><input type="radio" ` +
+      `name="pack-version-${escapeForPage(eventTypeId)}-${packIndex}" class="version-${index}"${index === 0 ? ' checked' : ''} ` +
+      `aria-label="${escapeForPage(version)}">` +
+      (picture ? `<img class="pack-version-crate" src="${escapeForPage(picture)}" alt="">` : `<span>${escapeForPage(version)}</span>`) +
+      (item ? `<img class="pack-version-item" src="${escapeForPage(item)}" alt="">` : '') + '</label>';
+  }).join('') + '</div>';
   const allRated = bands.every(band => PACK_RARITY_COLORS.some(([word]) => new RegExp(`\\b${word}\\b`).test(band)));
   const cards = bands.map(band => {
     const inPack = rows.filter(row => row.band === band);
@@ -807,7 +827,7 @@ function packsFold(eventTypeId: string, only: PackChoice = {}): string {
         (pointsUrl ? `<img src="${escapeForPage(pointsUrl)}" alt="${escapeForPage(itemName('top-up-points'))}">` : '') +
         `${escapeForPage(price.quantity.toLocaleString('en-US'))}</span>` : '');
     const itemLines = lines.map(line => line.length ? `<span class="pack-line">${line.map(rewardTile).join('')}</span>` : picker).join('');
-    const gradeClass = only.grade !== undefined ? ` grade-${only.grade}` : grades.length ? ` grade-${grades.indexOf(gradeOf(band))}` : '';
+    const gradeClass = only.grade !== undefined ? ` grade-${only.grade}` : isByVersion ? ` version-${versions.indexOf(versionOf(band))}` : '';
     // No title on the cards; a pack's grade shows in its colour, green, blue, purple, then orange, as the game colours
     // its Common to Mythic packs (Roxanne, 30 Nov: "no titles for the cards, but also they will follow the colours,
     // green, blue, and so on").
@@ -823,8 +843,11 @@ function packsFold(eventTypeId: string, only: PackChoice = {}): string {
       `<span class="pack-buy">${buy}</span></span></div>` + pickSheet;
   });
   if (only.cardsOnly) return cards.join('');
-  return `<details open><summary>${bands.length > 1 ? 'Packs' : 'Pack'}</summary>` +
-    `<div class="pack-graded">${gradePicker}<div class="pack-grid" style="${escapeForPage(style)}">${cards.join('')}</div></div></details>`;
+  const body = isByVersion ? packNames.map((packName, packIndex) => '<div class="pack-tier">' + versionChoice(packIndex) +
+    cards.filter((_, index) => packOf(bands[index]) === packName).join('') + '</div>').join('') : cards.join('');
+  const packCount = isByVersion ? packNames.length : bands.length;
+  return `<details open><summary>${packCount > 1 ? 'Packs' : 'Pack'}</summary>` +
+    `<div class="pack-grid" style="${escapeForPage(style)}">${body}</div></details>`;
 }
 
 // The snow on top of a shop card, as the game draws it: thicker at the corners, with a drip

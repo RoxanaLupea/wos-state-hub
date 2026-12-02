@@ -478,6 +478,23 @@
 .pack-graded:has(.grade-1:checked) .pack-card:not(.grade-1),
 .pack-graded:has(.grade-2:checked) .pack-card:not(.grade-2),
 .pack-graded:has(.grade-3:checked) .pack-card:not(.grade-3) { display: none; }
+/* A pack with versions (Dawn Market, Dawn of Wisdom, Artisan's Trove): its versions small and centred above its card,
+   20 px apart and 8 px above it, all in full colour; the picked one glows along its own outline, not in an oval
+   (Roxanne, 2 Dec). Picking one shows that version's card. */
+.pack-tier { display: flex; flex-direction: column; align-items: stretch; width: 100%; max-width: 376px; align-self: center; }
+.pack-versions { display: flex; justify-content: center; gap: 20px; margin: 0 0 8px; }
+.pack-version { position: relative; width: 29px; height: 27px; cursor: pointer; }
+.pack-version input { position: absolute; opacity: 0; pointer-events: none; }
+.pack-version-crate { display: block; width: 29px; height: 27px; object-fit: contain; }
+.pack-version span { font-size: 11px; font-weight: 800; color: #fff; white-space: nowrap; }
+.pack-version-item { position: absolute; right: -3px; bottom: -2px; width: 14px; height: 14px; object-fit: contain; }
+.pack-version:has(input:checked) { filter: drop-shadow(0 0 0.6px rgba(255, 255, 255, 1)) drop-shadow(0 0 1.5px rgba(255, 222, 130, 0.95))
+  drop-shadow(0 0 3.5px rgba(255, 186, 60, 0.75)); }
+.pack-version:has(input:focus-visible) { outline: 2px solid var(--event-color, #F0A63A); outline-offset: 3px; border-radius: 4px; }
+.pack-tier:has(.version-0:checked) .pack-card:not(.version-0),
+.pack-tier:has(.version-1:checked) .pack-card:not(.version-1),
+.pack-tier:has(.version-2:checked) .pack-card:not(.version-2),
+.pack-tier:has(.version-3:checked) .pack-card:not(.version-3) { display: none; }
 /* On a phone the tiles are a step smaller, with smaller limit and price text, so the limit and the price keep room on
    the right (Roxanne, 30 Nov: "Try that and also shrinking the text"). */
 @media (max-width: 699px) {
