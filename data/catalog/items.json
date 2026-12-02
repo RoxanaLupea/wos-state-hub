@@ -1254,7 +1254,7 @@
   },
   {
     "id": "custom-city-skin-harvest",
-    "imageFile": "items/permanent-city-skin-harvest.png"
+    "imageFile": "items/custom-city-skin.png"
   },
   {
     "id": "city-skin-harvest-30-days",

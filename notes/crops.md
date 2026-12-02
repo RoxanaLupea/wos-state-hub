@@ -165,3 +165,18 @@ tools/images/cut-her-picture.py (stickers to their dark outline, dishes and the 
 | items/random-chief-charm-material-chest.png | Cut from her screenshot harvests-and-feasts/2026-12-01-feast-table-reward-elegant.png (the 2% row), its orange square taken off | Random Chief Charm Material Chest (Elegant table) |
 | items/{feastmasters-hall,celebration-square,banquet-pavilion}.png | The square under the awning of her venue pictures (festival/venue-*.png), centred | The venues as rewards in the Menu's Alliance ranking |
 Not placed yet (where they go not known): scroll with a tower.
+
+# Her clean pictures (2 Dec 2026), not checked yet
+
+Cut from her clean pictures with tools/images/cut-her-picture.py (sticker); originals on the screenshots branch,
+her-pictures/<folder>/.
+- public/images/items/custom-teleport-skin.png, custom-march-skin.png, custom-city-skin.png (her-pictures/items/).
+  custom-city-skin is now the picture of Custom City Skin: Harvest, the Menu's personal ranking 1-10 (her 2 Dec:
+  the reward is the custom city skin, not the Harvest skin that was shown).
+- public/images/packs/artisans-trove.png (her-pictures/artisans-trove/).
+- public/images/packs/fire-crystal.png, pet.png, widget-gen-12.png (the widget pack for Gen 12) (her-pictures/packs/).
+- public/images/packs/dawn-of-wisdom.png and dawn-of-wisdom-crate-grey, -silver, -gold, -red, -blue.png
+  (her-pictures/dawn-of-wisdom/). Her words: the crates are the base for the levels of Dawn of Wisdom; each gets an
+  item added on it to show the pack's level and version (her example: example-crates-with-items.png, a grey crate
+  with a backpack, a ship, a gem, a blue book). Which colour is which level: not known yet.
+- public/images/icefire/vs.png and shop.png, two of Icefire Warhymn League's tabs (her-pictures/icefire-warhymn-league/).
