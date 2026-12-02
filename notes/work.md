@@ -35,6 +35,9 @@ file whenever something here changes. She tells you what to do next; do only tha
 - Every date, event and pack on the site (WSH-57): data/captures/screenshot-index.md marks the bursts not read.
 - Confirmed dates and game data into the database (WSH-60).
 
+- Special events follow a yearly rule (WSH-70, built 2 Dec): see notes/standards/game-data.md. The moon holidays are
+  listed up to 2030-2031; add more before then.
+
 ## Waiting on her
 
 - Artisan's Trove Charms (2 Dec): all 5 packs × 3 versions live from her 15 screenshots, with her crates and blue

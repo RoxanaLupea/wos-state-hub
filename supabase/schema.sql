@@ -116,6 +116,8 @@ create table schedules (
   -- On for Tundra Arms League, whose date is roughly every 112 days but can land a
   -- week either side. Its occurrences show as provisional until an admin confirms them.
   dates_are_estimated     boolean not null default false,
+  -- A special event's yearly rule in place of repeat_every_days (yearly-rule.sql).
+  yearly_rule             text,
   updated_by              uuid,
   updated_at              timestamptz not null default now()
 );

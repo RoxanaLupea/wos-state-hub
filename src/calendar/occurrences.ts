@@ -11,6 +11,7 @@
 import {
   MINUTES_PER_DAY, dayFromText, textFromDay, minutesFromTime
 } from './days.ts';
+import { yearlyStarts } from './holidays.ts';
 import { nowMinute } from './time-mode.ts';
 
 export interface Schedule {
@@ -29,6 +30,9 @@ export interface Schedule {
   // On for an event whose date is only roughly known, such as Tundra Arms League.
   // Its runs show as provisional until an admin confirms the day.
   datesAreEstimated: boolean;
+  // A special event's yearly rule, in place of a repeat in days: "on:<holiday>" or "tuesday-before:<holiday>"
+  // (holidays.ts). Its runs start from first_date on, one a year.
+  yearlyRule?: string | null;
 }
 
 // A run that was changed by hand: moved to another day, given different times, or
@@ -207,7 +211,16 @@ export function expandSchedule(
   const searchMargin = 60 + rhythm.largestShift;
 
   const plannedStarts: number[] = [];
-  if (repeatEveryDays <= 0) {
+  if (schedule.yearlyRule) {
+    // One run a year from the rule, from the schedule's first date on (Roxanne, 2 Dec: "I want the rule exactly like we
+    // have foundry every 2 weeks").
+    const yearOf = (day: number) => Number(textFromDay(day).slice(0, 4));
+    const fromYear = Math.max(yearOf(firstDay), yearOf(fromDay - searchMargin));
+    for (const start of yearlyStarts(schedule.yearlyRule, fromYear, yearOf(toDay + searchMargin))) {
+      const day = dayFromText(start);
+      if (day >= firstDay) plannedStarts.push(day);
+    }
+  } else if (repeatEveryDays <= 0) {
     plannedStarts.push(firstDay);
   } else {
     // A repeating schedule also runs backwards from its first date, but never before

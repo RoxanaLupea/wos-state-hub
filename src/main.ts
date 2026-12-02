@@ -4519,7 +4519,8 @@ function saveEdit(
       lengthDays: wholeNumber('lengthDays'),
       startTimeUtc: cleanTime(text('startTimeUtc')),
       endTimeUtc: cleanTime(text('endTimeUtc')),
-      datesAreEstimated: values.get('datesAreEstimated') === 'on'
+      datesAreEstimated: values.get('datesAreEstimated') === 'on',
+      yearlyRule: text('yearlyRule') || null
     }, userId);
   }
   if (formName === 'edit-alliance-time') {

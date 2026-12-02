@@ -1,6 +1,7 @@
 // The forms that open in place when a pencil is tapped: an event's dates and repeat,
 // one date's change, an alliance's own time, and a fort's holder and battle time. Each
 // is filled with what is there now; Save writes it, Cancel closes it.
+import { YEARLY_RULES } from '../calendar/holidays.ts';
 import './forms.css';
 import { escapeForPage } from './escape.ts';
 import { timeField } from './time-field.ts';
@@ -76,6 +77,9 @@ export function scheduleForm(schedule: Schedule): string {
     '</div><div class="form-row">' +
     timeOfDayField('Ends at (UTC)', 'endTimeUtc', schedule.endTimeUtc ?? '') +
     '<span></span></div>' +
+    // A special event's yearly rule (holidays.ts), on schedules that do not repeat by days.
+    (schedule.yearlyRule || !schedule.repeatEveryDays ? formField({ name: 'yearlyRule', label: 'Every year', kind: 'select',
+      value: schedule.yearlyRule ?? '', choices: [['', 'No yearly rule'], ...YEARLY_RULES] }) : '') +
     formField({ name: 'datesAreEstimated', label: 'The dates are an estimate until confirmed', kind: 'checkbox',
       value: schedule.datesAreEstimated }) +
     formEnd();

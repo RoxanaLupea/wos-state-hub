@@ -6,7 +6,7 @@ export async function loadSchedules(): Promise<Schedule[]> {
     .from('schedules')
     .select(`id, event_type_id, first_date, repeat_every_days, length_days,
              start_time_utc, end_time_utc, alliance_ids, group_number, note,
-             since_date, shift_with_moves, dates_are_estimated`);
+             since_date, shift_with_moves, dates_are_estimated, yearly_rule`);
 
   if (error) throw new Error('Could not read the schedules: ' + error.message);
 
@@ -25,7 +25,8 @@ export async function loadSchedules(): Promise<Schedule[]> {
     note: row.note,
     sinceDate: row.since_date,
     shiftWithMoves: Boolean(row.shift_with_moves),
-    datesAreEstimated: Boolean(row.dates_are_estimated)
+    datesAreEstimated: Boolean(row.dates_are_estimated),
+    yearlyRule: row.yearly_rule ?? null
   }));
 }
 

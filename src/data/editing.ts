@@ -25,6 +25,7 @@ export interface ScheduleRepeat {
   startTimeUtc: string | null;
   endTimeUtc: string | null;
   datesAreEstimated: boolean;
+  yearlyRule: string | null;
 }
 
 // The owner sets an event's dates and how often it repeats.
@@ -36,6 +37,7 @@ export async function saveScheduleRepeat(scheduleId: string, repeat: ScheduleRep
     start_time_utc: repeat.startTimeUtc,
     end_time_utc: repeat.endTimeUtc,
     dates_are_estimated: repeat.datesAreEstimated,
+    yearly_rule: repeat.yearlyRule,
     updated_by: userId,
     updated_at: new Date().toISOString()
   }).eq('id', scheduleId);
