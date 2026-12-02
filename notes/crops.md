@@ -174,7 +174,7 @@ her-pictures/<folder>/.
   custom-city-skin is now the picture of Custom City Skin: Harvest, the Menu's personal ranking 1-10 (her 2 Dec:
   the reward is the custom city skin, not the Harvest skin that was shown).
 - public/images/packs/artisans-trove.png (her-pictures/artisans-trove/).
-- public/images/packs/fire-crystal.png, pet.png, widget-gen-12.png (the widget pack for Gen 12) (her-pictures/packs/).
+- public/images/packs/fire-crystal.png, pet.png, widget-gen-12.png (the widget pack for Gen 12, which is Exclusive Gear Enhancement's logo, her 2 Dec) (her-pictures/packs/).
 - public/images/packs/dawn-of-wisdom.png and dawn-of-wisdom-crate-grey, -silver, -gold, -red, -blue.png
   (her-pictures/dawn-of-wisdom/). Her words: the crates are the base for the levels of Dawn of Wisdom; each gets an
   item added on it to show the pack's level and version (her example: example-crates-with-items.png, a grey crate
