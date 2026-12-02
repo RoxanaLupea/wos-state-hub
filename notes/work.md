@@ -49,8 +49,8 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 ## Waiting on her
 
-- The site as an app on the phone (WSH-71, 3 Dec): icon, full screen, no browser. She makes the icon. Whether the
-  domain comes first is asked.
+- The site as an app on the phone (WSH-71, 3 Dec): icon, full screen, no browser. She makes the icon. The domain comes
+  first (her, 3 Dec): she buys it; then Claude moves the site onto it, then builds the app.
 - Artisan's Trove Charms (2 Dec): all 5 packs × 3 versions live from her 15 screenshots, with her crates and blue
   chests. The 5 crates are also Dawn of Wisdom's last item (her, 2 Dec); their name is not seen.
 - Cut twice, or already pictured? (asked 2 Dec; her, 2 Dec: she needs to see them, so it waits for a review of all
