@@ -11846,5 +11846,8 @@
   "eventType.troops-training-pack.name": "Troops Training Pack",
   "eventType.troops-training-pack.shortName": "Troops Training",
   "eventType.dawn-of-wisdom.name": "Dawn of Wisdom",
-  "eventType.dawn-of-wisdom.shortName": "Dawn of Wisdom"
+  "eventType.dawn-of-wisdom.shortName": "Dawn of Wisdom",
+  "item.frontier-supply.name": "Frontier Supply",
+  "item.fiery-heart.name": "Fiery Heart",
+  "item.expert-treasure-chest-unnamed.name": "Expert Treasure chest (name not seen)"
 }

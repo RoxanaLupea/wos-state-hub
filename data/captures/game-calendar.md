@@ -262,3 +262,22 @@ chest, name not seen") looks like the 10K one; not renamed until she confirms.
 - Hall of Heroism to 29 Nov, Harvest Festival Menu, Fishing to 26 Nov, Foundry Battle, Officer Project 25–26 and 29–30
   Nov, Fortress, Hero's Mission: as on the site.
 
+
+## Top-up Center, 1 Dec 2026 00:05–00:08 UTC and 2 Dec 18:49 UTC (her screenshots; Dawn of Wisdom burst is from 1458)
+Source: DriveSyncFiles, Screenshot_20261201_0206xx–020843 (first 1ZljzljUEsVRXbVFoDidPgYrDSwHBKNfS), and her chat screenshot 2 Dec.
+- Dawn of Wisdom: 1d 23:53:12 left on 1 Dec 00:06 UTC (ends 3 Dec 00:00). Expert Treasure Packs 1–5, each in 4 versions
+  (the item on the crate: backpack, ship, blue gem, book); the game names no version, the names are WoSTools'
+  (Frontier Treks, Affinity, Sigils + Books, Books + Speeds). All 20 read, written to data/catalog/rewards.json.
+  Every version: gems 2,500 / 5,000 / 10K / 25K / 50K; Meat and Wood 10K ×500 / ×1,000, then 100K ×200 / ×500 / ×1,000;
+  Coal 10K ×100 / 200 / 400, then 100K ×100 / 200; Iron 10K ×25 / 50 / 100, then 100K ×25 / 50; VIP 100 ×25 / 40 / 60,
+  then 1K ×12 / 20; one chest (tile grey, green, blue, purple, orange; not named); price 24,99 / 49,99 / 99,99 / 249,99 /
+  499,99 RON = 2,500 / 5,000 / 10,000 / 25,000 / 50,000. Version items: Frontier Supply 25/50/100/250/500; Sail of
+  Conquest and Fiery Heart 12/24/48/120/240 each; Common Expert Sigil 10/20/40/100/200 with Book of Knowledge
+  100/200/400/1,000/2,000; Book of Knowledge 800/1,600/3,200/8,000/16,000 with 1h Experts speedup 10/20/40/100/200.
+- Custom Pet Chest: tab there on 1 Dec; 4d 05:10:47 left on 2 Dec 18:49 UTC, so 30 Nov–6 Dec; Shining, Brilliant,
+  Dazzling as in the catalog. Second weekly run seen.
+- Exclusive Gear Enhancement Special: 5d 23:51:18 left on 1 Dec 00:08 UTC, so 30 Nov–6 Dec. Second weekly run seen.
+- "Rise of the City" tab: City Boost Pack, 4d 23:51:35 left on 1 Dec 00:08 UTC (ends 6 Dec 00:00). 2,500 gems, 1h speedup
+  ×34, 5 min speedup ×144, VIP 100 ×25, Meat 10K ×500, Wood 10K ×500, more cut off at the right edge. 24,99 RON = 2,500.
+- Chief Stamina Pack: 1d 23:51:21 left on 1 Dec 00:08 UTC (ends 3 Dec 00:00). 500 gems, 10 Stamina ×15, VIP 100 ×5,
+  Meat 10K ×100, Wood 10K ×100, Coal 10K ×2?, more cut off. 4,99 RON = 500.

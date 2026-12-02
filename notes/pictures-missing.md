@@ -96,3 +96,12 @@ name was not shown.
 - Submissions: GIFs for approved, rejected, and each column when empty.
 - A player picture that fails to load: her own pictures (sketched animals peeking from an
   edge) to replace the current one.
+
+## Pictures Roxanne will add: Dawn of Wisdom (2 Dec)
+
+| Item | Where it shows | File the catalog expects |
+|---|---|---|
+| Frontier Supply | Dawn of Wisdom, Frontier Treks packs | items/frontier-supply.png |
+| Fiery Heart | Dawn of Wisdom, Affinity packs | items/fiery-heart.png |
+| The chest at the end of each Expert Treasure Pack (name not seen) | Dawn of Wisdom, every pack | items/expert-treasure-chest-unnamed.png |
+| The 4 versions' pictures (backpack, ship, blue gem, book on the crate) | Dawn of Wisdom, version picker | packs/dawn-of-wisdom-<version>.png |

@@ -23,8 +23,11 @@ Nothing. Harvests and Feasts is done (2 Dec); what it left open: notes/events/ha
   boxes with a gear; "you can purchase 1 Pack from each category"; 5 packs (Gleam of Hope first), each in 4 versions shown
   as the grey crate with an item on it (fire crystal, a stone, a scroll, a gear part). Her words: "This also has the 5
   different boxes with versions like the other one for experts".
-- Her 1 Dec 02:00-02:08 screenshots, not filed: Frostfire Mine (guide, rewards, overview, registration times) and Dawn of
-  Wisdom (Top-up Center, Expert Treasure Packs 1-5, ends 3 Dec 00:00 UTC).
+- Her 1 Dec 02:05-02:06 screenshots, not filed: Frostfire Mine (guide, rewards, overview, registration times). Its
+  Top-up Center shots (02:06-02:08) are read: Dawn of Wisdom's 20 packs are in the catalog (2 Dec).
+- Packs (2 Dec, her ask: fill in what is missing): left are Custom Armament Chest contents, the later packs of Artisan's
+  Trove and Exclusive Gear Enhancement (unlocked by buying, so from guides), City Boost Pack (new), Chief Stamina and
+  Troops Training contents, Custom Artistry Chest repeat.
 - Icefire Warhymn League, branch wip-icefire: redo its timeline on TAL's model; on her yes merge (Jira WSH-59). Its dates
   come from her 1252 account; whether 1458 runs it the same days is not known.
 - Every date, event and pack on the site (WSH-57): data/captures/screenshot-index.md marks the bursts not read.
@@ -32,7 +35,8 @@ Nothing. Harvests and Feasts is done (2 Dec); what it left open: notes/events/ha
 
 ## Waiting on her
 
-- Cut twice, or already pictured? (asked 2 Dec): the grey "?" chest (Foundry item-chest, Fishing item-chest,
+- Cut twice, or already pictured? (asked 2 Dec; her, 2 Dec: she needs to see them, so it waits for a review of all
+  items together when she has more credits; don't ask again before that): the grey "?" chest (Foundry item-chest, Fishing item-chest,
   svs-hero-chest), the castle on a pad (Foundry item-statue, svs-castle-item), the gold ticket (Foundry item-ticket,
   officer-project-ticket); Mobilization's purple puzzle piece as the Epic General Hero Shard.
 - What Harvests and Feasts left open: notes/events/harvests-and-feasts.md.

@@ -1544,5 +1544,17 @@
   {
     "id": "banquet-pavilion",
     "imageFile": "items/banquet-pavilion.png"
+  },
+  {
+    "id": "frontier-supply",
+    "imageFile": "items/frontier-supply.png"
+  },
+  {
+    "id": "fiery-heart",
+    "imageFile": "items/fiery-heart.png"
+  },
+  {
+    "id": "expert-treasure-chest-unnamed",
+    "imageFile": "items/expert-treasure-chest-unnamed.png"
   }
 ]

@@ -129,3 +129,4 @@ Each burst: UTC time, count, first Drive file id, and what it shows once read. '
 - B124 11-30 00:14–00:14 UTC, 1 shots, first 1x5g2vhKxvhpMPJHD97To7kDgySNBjZlv: Flame and Fangs exchange (Crystallite Core); not written down yet
 - B125 11-30 00:36–00:37 UTC, 3 shots, first 1QjXWKe76efXIJ67bco1cj8BgP3JL2FuF: partly read: Custom Artistry Chest (Top-up Center); not written down yet
 - B126 11-30 01:22–01:23 UTC, 3 shots, first 1De-npdOG6Hb45zpAHKxM5T2yX9Apt-md: not read
+- B127 12-01 00:05–00:08 UTC, ~40 shots, first 1SIA96ePkpncpXLMZlpnadZp3C3vIAyQV: Frostfire Mine guide 00:05–00:06 (not read); Top-up Center 00:06:50–00:08:43 read (game-calendar.md, 1 Dec)
