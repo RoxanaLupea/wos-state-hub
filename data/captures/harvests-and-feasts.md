@@ -376,8 +376,10 @@ list ranking, bands Personal and Alliance).
   the other venues, so to Thu 3 Dec 00:00 UTC instead of Wed 2 Dec.
 
 ## Her 1458 screenshots, 2 Dec 2026 (screenshots branch harvests-and-feasts/2026-12-02-1458-*)
-- Banquet Pavilion, the day after the feast: "Feast Ended", timer 23:09:59; "Tables with Extra Course you have not yet
-  dined at may still be available." The venue stays open to Thu 3 Dec 00:00 UTC (her words: it lasts another day).
+- Banquet Pavilion, the day after the feast: "Feast Ended" is her alliance's own feast, the 1 hour each eligible
+  alliance hosts once (Feast Overview rule 1; her words 2 Dec 02:54: "each alliance is gonna set a 1h feast event").
+  "Tables with Extra Course you have not yet dined at may still be available." Timer 23:09:59: the Banquet Pavilion
+  stays open to Thu 3 Dec 00:00 UTC (her words: it lasts another day).
 - Harvest Festival Menu after the feast: "The event has ended! View in: 23:08:52" (results shown to 3 Dec 00:00 UTC).
   Her account in 1458: personal 900 points, ranking 437; its alliance 361,430 points, ranking 7, "eligible to host a
   feast". Not saved as results yet: she has not said which alliance.
