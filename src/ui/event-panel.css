@@ -1404,7 +1404,7 @@
    bottom left corner, as in the game. */
 .pick-open, .pick-choice { display: inline-flex; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 .pick-open .reward-tile { position: relative; }
-.pick-swap { display: none; position: absolute; left: 3px; bottom: 3px; width: 16px; height: 16px; color: #fff;
+.pick-swap { display: none; position: absolute; left: 2px; bottom: calc(1px + 3cqw); height: 18cqw; width: auto; color: #fff;
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.8)); }
 /* The choices' pop-up: small, only the tiles, 4 to a line, under the slot on every screen, in the pack card's colours
    (main.ts copies them). */

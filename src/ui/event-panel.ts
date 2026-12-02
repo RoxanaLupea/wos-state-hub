@@ -704,7 +704,7 @@ interface PackChoice { bands?: (band: string) => boolean; grade?: number; colour
 // puts it in the slot that opened the pop-up, and the same item can fill more than one slot (Roxanne, 2 Dec: "The
 // choice is for each item, we can select 3 of the same type per pack, it would be easier if the popup was smaller, only
 // had the items logo and quantities without the checkboxes and text, one click selects it"). main.ts opens and fills.
-const SWAP_MARK = '<svg class="pick-swap" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12l-3-3M20 15H8l3 3" ' +
+const SWAP_MARK = '<svg class="pick-swap" viewBox="2.5 4.5 19 15" aria-hidden="true"><path d="M4 9h12l-3-3M20 15H8l3 3" ' +
   'fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // The slots go in the card; the pop-up right after the card, outside it, so nothing of the card's layout reaches it.
 const PICK_SHEET_SPLIT = '<!--pick-sheet-->';
