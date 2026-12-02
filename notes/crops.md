@@ -194,3 +194,4 @@ her-pictures/<folder>/.
 - public/images/events/endless-wayfarer.png, Endless Wayfarer's logo (her-pictures/deals/, 2 Dec); the event is not on the site yet.
 - public/images/packs/mix-and-match.png, Mix and Match's logo (her-pictures/packs/custom-armament-chest.jpg, named
   before she said which it is, 2 Dec).
+- public/images/packs/custom-armament-chest.png, Custom Armament Chest's logo (her-pictures/packs/custom-armament-chest-2.jpg, 2 Dec).
