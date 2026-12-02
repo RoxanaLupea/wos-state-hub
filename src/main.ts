@@ -2176,7 +2176,7 @@ document.addEventListener('click', event => {
     const slot = slots?.querySelectorAll<HTMLElement>('[data-pick-open]')[Number(box?.dataset.slot ?? 0)];
     const tile = choice.querySelector('.reward-tile')?.outerHTML ?? '';
     if (slot && tile) {
-      slot.innerHTML = tile.replace(/<\/span>$/, (slots?.dataset.swap ?? '') + '</span>');
+      slot.innerHTML = tile;
       slot.classList.add('picked');
     }
     box?.close();

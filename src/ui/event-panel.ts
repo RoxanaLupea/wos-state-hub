@@ -168,7 +168,9 @@ function withGenerationHero(row: RewardRow): RewardRow {
   const shards = hero ? hero.toLowerCase() + '-shards' : '';
   return shards && itemImageFile(shards) ? { ...row, itemId: shards } : row;
 }
-function plainRewardTile(row: RewardRow): string {
+// One tile for every reward on the site; what it may carry: its picture, the label on top ("1 hr(s)"), the shield of a
+// Secured item, its amount, and the swap mark of a pick in a custom chest (parts.swap).
+function plainRewardTile(row: RewardRow, parts: { swap?: boolean } = {}): string {
   row = withGenerationHero(row);
   const file = itemImageFile(row.itemId);
   const url = file ? imageUrl(file.replace(/\.png$/, '')) : '';
@@ -185,6 +187,7 @@ function plainRewardTile(row: RewardRow): string {
     (/Secured/.test(name)
       ? `<img class="tile-secured" src="${escapeForPage(imageUrl('items/secured'))}" alt="">` : '') +
     (row.quantity ? `<span class="tile-qty">${escapeForPage(rewardAmount(row.quantity))}</span>` : '') +
+    (parts.swap ? SWAP_MARK : '') +
     '</span>';
 }
 
@@ -708,8 +711,8 @@ const PICK_SHEET_SPLIT = '<!--pick-sheet-->';
 function pickSlots(choices: RewardRow[]): string {
   const slot = plainRewardTile({ ...choices[0], itemId: 'pick-slot', tile: 'none', quantity: 0 });
   const tiles = choices.map(choice => `<button type="button" class="pick-choice" data-pick-choice ` +
-    `aria-label="${escapeForPage(itemName(choice.itemId) + ' ×' + choice.quantity.toLocaleString('en-US'))}">${plainRewardTile(choice)}</button>`).join('');
-  return `<span class="pack-line pick-slots" data-pick-slots data-empty-slot="${escapeForPage(slot)}" data-swap="${escapeForPage(SWAP_MARK)}">` +
+    `aria-label="${escapeForPage(itemName(choice.itemId) + ' ×' + choice.quantity.toLocaleString('en-US'))}">${plainRewardTile(choice, { swap: true })}</button>`).join('');
+  return `<span class="pack-line pick-slots" data-pick-slots data-empty-slot="${escapeForPage(slot)}">` +
     [0, 1, 2].map(index => `<button type="button" class="pick-open" data-pick-open="${index}" aria-label="Select an item">${slot}</button>`).join('') +
     '</span>' + PICK_SHEET_SPLIT +
     '<dialog class="pick-box" aria-label="Select an item"><div class="pick-grid">' + tiles + '</div></dialog>';

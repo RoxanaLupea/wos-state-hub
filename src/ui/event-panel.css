@@ -1404,7 +1404,7 @@
    bottom left corner, as in the game. */
 .pick-open, .pick-choice { display: inline-flex; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 .pick-open .reward-tile { position: relative; }
-.pick-swap { position: absolute; left: 3px; bottom: 3px; width: 16px; height: 16px; color: #fff;
+.pick-swap { display: none; position: absolute; left: 3px; bottom: 3px; width: 16px; height: 16px; color: #fff;
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.8)); }
 /* The choices' pop-up: small, only the tiles, 4 to a line, under the slot on every screen, in the pack card's colours
    (main.ts copies them). */
@@ -1416,3 +1416,6 @@
 .pick-grid { display: grid; grid-template-columns: repeat(4, 52px); gap: 8px; }
 .pick-grid .reward-tile { width: 52px; height: 52px; border-radius: 10px; border-width: 2px; }
 .pick-choice:focus, .pick-open:focus { outline: none; }
+
+/* The swap mark shows once the tile is a pick in a slot, not in the pop-up. */
+.pick-open .pick-swap { display: block; }
