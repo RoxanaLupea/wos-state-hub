@@ -1411,17 +1411,13 @@
 .pick-open .reward-tile { position: relative; }
 .pick-swap { position: absolute; left: 3px; bottom: 3px; width: 16px; height: 16px; color: #fff;
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.8)); }
-/* The choices' pop-up: small, the site's pop-up glass, only the tiles; under the slot on a computer, from the bottom on a
-   phone. */
-.pick-box { position: fixed; inset: auto 0 0 0; margin: 0; width: auto; max-width: none; padding: 14px; border: 0;
-  border-radius: var(--radius) var(--radius) 0 0; background: var(--popup-glass); color: var(--text);
-  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: var(--popup-edge), 0 10px 30px rgba(0, 0, 0, 0.45); }
+/* The choices' pop-up: small, only the tiles, 4 to a line, under the slot on every screen, in the pack card's colours
+   (main.ts copies them). */
+.pick-box { position: fixed; inset: auto; margin: 0; padding: 12px; border: 0; border-radius: 12px; color: var(--text);
+  width: calc(4 * 52px + 3 * 8px + 24px); max-width: calc(100vw - 16px); box-sizing: border-box;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 10px 30px rgba(0, 0, 0, 0.5); }
 .pick-box::backdrop { background: rgba(5, 8, 16, 0.35); }
 .pick-box:focus { outline: none; }
-.pick-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.pick-grid { display: grid; grid-template-columns: repeat(4, 52px); gap: 8px; }
 .pick-grid .reward-tile { width: 52px; height: 52px; border-radius: 10px; border-width: 2px; }
-@media (min-width: 1000px) {
-  .pick-box { inset: auto; border-radius: var(--radius); max-width: calc(5 * 52px + 4 * 8px + 28px); }
-  .pick-grid { justify-content: flex-start; }
-}
 .pick-choice:focus, .pick-open:focus { outline: none; }

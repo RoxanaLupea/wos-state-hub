@@ -2159,11 +2159,14 @@ document.addEventListener('click', event => {
   const pickBox = pickSlot?.closest('.pack-card')?.nextElementSibling;
   if (pickSlot && pickBox instanceof HTMLDialogElement) {
     pickBox.dataset.slot = pickSlot.dataset.pickOpen ?? '0';
+    // Under the slot on every screen, in the pack card's own colours (Roxanne, 2 Dec: "show it on the phone as we do on
+    // the laptop too in this case, the popup has to match the colours of the pack").
+    const card = pickSlot.closest<HTMLElement>('.pack-card');
     const place = pickSlot.getBoundingClientRect();
-    if (window.matchMedia('(min-width: 1000px)').matches) {
-      Object.assign(pickBox.style, { left: place.left + 'px', top: place.bottom + 6 + 'px' });
-    } else pickBox.removeAttribute('style');
+    pickBox.style.background = card ? getComputedStyle(card).backgroundImage : '';
     pickBox.showModal();
+    const left = Math.max(8, Math.min(place.left, window.innerWidth - pickBox.offsetWidth - 8));
+    Object.assign(pickBox.style, { left: left + 'px', top: place.bottom + 6 + 'px' });
     return;
   }
   const choice = target.closest<HTMLElement>('[data-pick-choice]');
