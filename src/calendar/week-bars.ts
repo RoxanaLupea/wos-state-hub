@@ -53,6 +53,8 @@ export interface WeekPieceOptions {
   daySegmentsOf: (bar: Bar) => NamedSpan[];
   // Which bigger event a part belongs to.
   partOfByEventTypeId: Map<string, string | null>;
+  // The event whose row a version shares (Dawn of Wisdom on Dawn Market's).
+  sameRowAsByEventTypeId?: Map<string, string>;
   categoryOf: (eventTypeId: string) => string;
   // The order the filter chips are in, so families stack in the same order.
   categoryOrder: string[];
@@ -66,6 +68,8 @@ interface Family {
   mainEventTypeId: string;
   category: string;
   pieces: WeekPiece[];
+  // Holds versions of one event, which keep one row.
+  sharesRow?: boolean;
 }
 
 function lengthOf(piece: WeekPiece): number {
@@ -116,13 +120,14 @@ export function weekPieces(
     // same family as its phases, so it sits on their row, and the family stacks with the
     // alliance events (Roxanne, 26 Nov: "they should all be tied together in the same row").
     const partOf = options.partOfByEventTypeId.get(bar.eventTypeId);
-    const mainEventTypeId = partOf ?? bar.eventTypeId;
+    const mainEventTypeId = partOf ?? options.sameRowAsByEventTypeId?.get(bar.eventTypeId) ?? bar.eventTypeId;
     const category = bar.count || bar.allianceIds.length ? 'alliance' : options.categoryOf(bar.eventTypeId);
     let family = families.get(mainEventTypeId);
     if (!family) {
       family = { mainEventTypeId, category, pieces: [] };
       families.set(mainEventTypeId, family);
     }
+    if (options.sameRowAsByEventTypeId?.has(bar.eventTypeId)) family.sharesRow = true;
     if (options.categoryOrder.indexOf(category) < options.categoryOrder.indexOf(family.category)) {
       family.category = category;
     }
@@ -246,6 +251,8 @@ function runOf(piece: WeekPiece): string {
 // share a row (Roxanne, 26 Nov, Hall of Heroes).
 function blocksOf(family: Family): WeekPiece[][] {
   if (family.pieces.some(piece => piece.bar.count)) return [family.pieces];
+  // Versions of one event (the two Dawns) stay on one row; they only stack when their times overlap.
+  if (family.sharesRow) return [family.pieces];
   const byRun = new Map<string, WeekPiece[]>();
   for (const piece of family.pieces) {
     const run = runOf(piece);
