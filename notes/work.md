@@ -29,7 +29,12 @@ file whenever something here changes. She tells you what to do next; do only tha
 - Packs (2 Dec, her ask: fill in what is missing): left are Custom Armament Chest contents and Artisan's Trove Chief Gear
   after its first pack (Charms is complete, 2 Dec; neither is on WoSTools; for Artisan's Trove try Torxim and the WOS Wiki, her 2 Dec). Exclusive Gear Enhancement, Troops Training and Chief Stamina tiers are in (WoSTools).
   Before any pack work, read the Decisions at the top of notes/standards/shops-and-packs.md
-  (packs she ignores).
+  (packs she ignores). Her (2 Dec): Chief Gear after pack 1 and the Custom Armament Chest wait for her screenshots
+  (she doesn't have them; not online, so not known). Exclusive Gear Enhancement 2–5, Troops Training and Chief Stamina
+  limits: not known, she doesn't know either.
+- Artisan's Trove Charms chests (2 Dec): in game pack 1 is iron, 2 silver, 3 gold, 4 red, 5 blue, each in 3 versions;
+  the site shows the blue on all 5. Waits on her 12 pictures (packs 1–4 × Classic, Exquisite, Sublime); then the
+  version picture is picked per pack (event-panel.ts versionPicture).
 - Icefire Warhymn League, branch wip-icefire: redo its timeline on TAL's model; on her yes merge (Jira WSH-59). Its dates
   come from her 1252 account; whether 1458 runs it the same days is not known.
 - Every date, event and pack on the site (WSH-57): data/captures/screenshot-index.md marks the bursts not read.

@@ -17,7 +17,7 @@ Applies to every event and page. A page or event never draws this element anothe
     patterns now even if they were random in the first 2 years". The rule is meant to live in the schedule "exactly like
     we have foundry every 2 weeks".
   - Built (2 Dec, WSH-70): a schedule's yearly_rule, "on:<holiday>" or "tuesday-before:<holiday>" (the last Tuesday
-    before it; the week before when the holiday is itself a Tuesday), in place of a repeat in days; the site works out
+    before it; on the holiday itself when it is a Tuesday: her, 2 Dec, "should start the same day as the holiday"), in place of a repeat in days; the site works out
     each year, marked estimated, and an admin confirms each run as it comes (her: "we'll confirm it as we move along").
     One rule schedule per special event (sp-*-yearly, supabase/yearly-rule.sql) from the first year not seen yet; the
     confirmed past years stay as their own schedules. The moon holidays (Lunar New Year, Mid-Autumn, Ramadan) are listed

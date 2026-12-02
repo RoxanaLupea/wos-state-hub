@@ -1,7 +1,7 @@
 // The yearly rule of a special event (Roxanne, 2 Dec: "I want the rule exactly like we have foundry every 2 weeks").
 // A schedule's yearly_rule is "on:<holiday>" (the event starts that day: Anniversary on 6 March, Lantern of Blessings
 // on the first day of Ramadan) or "tuesday-before:<holiday>" (the event starts on the last Tuesday before the holiday;
-// the week before when the holiday is itself a Tuesday). The rule and where it comes from: notes/standards/game-data.md.
+// on the holiday itself when it is a Tuesday). The rule and where it comes from: notes/standards/game-data.md.
 
 // Holidays on the same day every year: month and day.
 const FIXED_HOLIDAYS: Record<string, [number, number]> = {
@@ -74,7 +74,7 @@ export function yearlyStarts(rule: string, fromYear: number, toYear: number): st
   return holidayDates(holiday, fromYear, toYear).map(date => {
     if (kind === 'on') return date;
     const day = new Date(date + 'T00:00:00Z');
-    const back = ((day.getUTCDay() - 2 + 7) % 7) || 7;
+    const back = (day.getUTCDay() - 2 + 7) % 7;
     day.setUTCDate(day.getUTCDate() - back);
     return day.toISOString().slice(0, 10);
   });
