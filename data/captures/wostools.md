@@ -158,3 +158,15 @@ Always-on packs (seen on every checked day) are left out.
 | Unyielding Dawn (Lv 8+10) | $5 | all | $4.99 | 100% | 2,500 Gem, 10 Gold Key, 15 1h Construction Speedup, 200 5m Construction Speedup, 100 Food 100k, 100 Wood 100k, 200 Coal 10k, 50 Iron 10k |
 | Victorious Mobilization Pack | $2 | all | $2.06 | 103% | 4 Custom Mission Voucher, 1,000 Gem, 1,000 VIP Points x 1, 22 Design Plan, 15 Fire Crystal, 10 Lv3 Custom Resource Chest |
 | Wild Mark Pack | $5 | 1- | $2.03 | 41% | 2,500 Gem, 2 Advanced Wild Mark, 500 Food 10k, 500 Wood 10k, 100 Coal 10k, 25 Iron 10k |
+
+## Pack tiers read 2 Dec 2026 (/api/shop-packs?status=approved), written to data/catalog/rewards.json as source wostools
+- Exclusive Gear Enhancement Special, Tiers 2–5 ($9.99 / 19.99 / 49.99 / 99.99): gems 5,000 / 10,000 / 25,000 / 50,000;
+  Custom Hero Widget 10 / 20 / 50 / 100; VIP 4,000 / 6,000 / 12,000 / 20,000; Food and Wood 10k ×260 / ×520, 100k ×130 /
+  ×260; Coal 10k ×48 / ×96, 100k ×24 / ×48; Iron 10k ×12 / ×24, 100k ×6 / ×12. Tier 1 is the game's (her screenshot).
+- Troops Training Pack, Tiers 1–5 ($4.99 → 99.99): gems 2,500 → 50,000; Training speedup 1h 44 / 88 / 176 / 440 / 880,
+  5m 120 / 240 / 480 / 1,200 / 2,400; VIP 2,500 / 4,000 / 6,000 / 12,000 / 20,000; resources as in the table. Tier 1 has
+  two entries (Food 500 without VIP, Food 1,000 with VIP 2,500); taken as Food 500 with VIP 2,500, the steps of Tiers 2–5.
+- Chief Stamina Pack, $0.99 / 4.99 / 9.99: Tier 1 matches her 1 Dec screenshot (500 gems, 150 stamina, VIP 500, Food and
+  Wood 10k ×100) and adds the cut-off Coal 10k ×20, Iron 10k ×5. Tiers 2–3: gems 2,500 / 5,000, stamina 500 / 1,000, VIP
+  2,500 / 4,000, Food and Wood 10k ×500 / ×1,000, Coal ×100 / 200, Iron ×25 / 50.
+- Not on WoSTools: Artisan's Trove after its first pack; Custom Armament Chest (one player entry, $99.99 chest only).
