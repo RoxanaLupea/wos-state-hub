@@ -1034,10 +1034,12 @@
     "id": "tyrant-bronze-trophy"
   },
   {
-    "id": "speedup-healing-1h"
+    "id": "speedup-healing-1h",
+    "imageFile": "items/speedup-healing.png"
   },
   {
-    "id": "speedup-healing-5m"
+    "id": "speedup-healing-5m",
+    "imageFile": "items/speedup-healing.png"
   },
   {
     "id": "resource-chest-1-2",
@@ -1168,16 +1170,19 @@
     "imageFile": "items/vip-points.png"
   },
   {
-    "id": "random-teleporter"
+    "id": "random-teleporter",
+    "imageFile": "items/random-teleporter.png"
   },
   {
     "id": "deployment-recall"
   },
   {
-    "id": "counter-recon-2h"
+    "id": "counter-recon-2h",
+    "imageFile": "items/counter-recon-2h.png"
   },
   {
-    "id": "pet-food"
+    "id": "pet-food",
+    "imageFile": "items/pet-food.png"
   },
   {
     "id": "pick-slot"
@@ -1187,10 +1192,12 @@
     "imageFile": "items/gourmet-bag.png"
   },
   {
-    "id": "epic-exploration-manual"
+    "id": "epic-exploration-manual",
+    "imageFile": "items/epic-exploration-manual.png"
   },
   {
-    "id": "epic-expedition-skill-manual"
+    "id": "epic-expedition-skill-manual",
+    "imageFile": "items/epic-expedition-skill-manual.png"
   },
   {
     "id": "fantasy-pigment"
@@ -1260,11 +1267,26 @@
     "id": "custom-city-skin-harvest",
     "imageFile": "items/custom-city-skin.png",
     "choices": [
-      { "itemId": "permanent-city-skin-harvest", "quantity": 1 },
-      { "itemId": "bountiful-dream", "quantity": 1 },
-      { "itemId": "bountiful-farm", "quantity": 1 },
-      { "itemId": "bountiful-banqueter", "quantity": 1 },
-      { "itemId": "mythic-general-hero-shard", "quantity": 100 }
+      {
+        "itemId": "permanent-city-skin-harvest",
+        "quantity": 1
+      },
+      {
+        "itemId": "bountiful-dream",
+        "quantity": 1
+      },
+      {
+        "itemId": "bountiful-farm",
+        "quantity": 1
+      },
+      {
+        "itemId": "bountiful-banqueter",
+        "quantity": 1
+      },
+      {
+        "itemId": "mythic-general-hero-shard",
+        "quantity": 100
+      }
     ]
   },
   {
@@ -1367,7 +1389,8 @@
     "imageFile": "items/troops-damage-up-2.png"
   },
   {
-    "id": "troop-up-infantry"
+    "id": "troop-up-infantry",
+    "imageFile": "items/troop-up-infantry.png"
   },
   {
     "id": "troop-down-lancer"

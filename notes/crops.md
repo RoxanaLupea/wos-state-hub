@@ -198,3 +198,7 @@ her-pictures/<folder>/.
 - public/images/packs/conqueror-pack.png, Conqueror Pack's logo (her-pictures/packs/, 2 Dec).
 - public/images/packs/chief-stamina-pack.png (the tins of fish) and troops-training-pack.png, their logos (her-pictures/packs/, 2 Dec); neither pack is on the site yet.
 - public/images/packs/dawn-market.png, Dawn Market's logo (her-pictures/packs/, 2 Dec).
+- public/images/items/ (her pictures, 2 Dec, her-pictures/items/): epic-exploration-manual (purple book with a flag),
+  epic-expedition-skill-manual (purple book with swords), speedup-healing (both healing speedups), counter-recon-2h (the
+  tower with green waves), pet-food, random-teleporter (the "?" on the pad), troop-up-infantry (infantry with a green
+  arrow). Which book is which, and the tower as Counter-recon, are Claude's reading: to check.
