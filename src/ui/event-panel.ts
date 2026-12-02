@@ -708,9 +708,13 @@ const SWAP_MARK = '<svg class="pick-swap" viewBox="2.5 4.5 19 15" aria-hidden="t
   'fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // One button on the title line clears the picks of every card of the pack, shown once there is a pick (Roxanne, 2 Dec:
 // "one per the entire pack, on the title line, aligned right with the cards").
-const PICK_RESET = '<button type="button" class="pick-reset" data-pick-reset aria-label="Clear the picks"><svg viewBox="0 0 24 24" ' +
-  'aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.1-5M5 4v4h4" fill="none" stroke="currentColor" stroke-width="2.4" ' +
-  'stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+// Drawn as the head's other buttons are (Add results): a line icon in the event's colour fading to the text's, its word
+// under it (Roxanne, 2 Dec: "It doesn't really fit the style of icons we used in the project, like edit or add results").
+const PICK_RESET = '<button type="button" class="add-results-top pick-reset" data-pick-reset aria-label="Clear the picks">' +
+  '<svg class="add-results-icon" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="pick-reset-colour" x1="0" y1="0" ' +
+  'x2="1" y2="1"><stop offset="0" style="stop-color: var(--event-color)"/><stop offset="1" style="stop-color: var(--text)"/>' +
+  '</linearGradient></defs><g fill="none" stroke="url(#pick-reset-colour)" stroke-width="2" stroke-linecap="round" ' +
+  'stroke-linejoin="round"><path d="M7.5 16a8.5 8.5 0 1 0 2.5-6"/><path d="M8.5 4.5v5.5h5.5"/></g></svg><span>Reset</span></button>';
 function hasPickPacks(eventTypeId: string): boolean {
   return rewardsOf(eventTypeId, 'pack').some(row => row.section === 'choice');
 }
