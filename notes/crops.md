@@ -206,4 +206,6 @@ her-pictures/<folder>/.
   5 packs, cut from her clean pictures (her-pictures/artisans-trove/2026-12-02-crate-*.jpg, 2 Dec); the same art as the
   Wishful Crates. packs/artisans-trove-charms-{classic,exquisite,sublime}.png: pack 5's blue chest in its 3 versions
   (her-pictures/artisans-trove/2026-12-02-charms-*.jpg), shown in the crates' corner. Which chest is which version was
-  matched by Claude to her screenshots IMG_2613-2615; she checks.
+  matched by Claude to her screenshots IMG_2613-2615; she checks. Classic was first cut in sticker mode, which took out its silver
+  frame ("the image is ruined", 2 Dec); re-cut in dish mode, whole. Her rule: "You have a good quality image, you only
+  need to crop it".
