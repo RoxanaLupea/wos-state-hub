@@ -215,5 +215,6 @@ her-pictures/<folder>/.
   crate-*.jpg). Her words (2 Dec): "those 5 crates are the missing items". Name not seen in game.
 
 # Christmas (3 Dec 2026): her picture
-- events/christmas.png: the Christmas tree with a gold star (sent 3 Dec 00:07, her-pictures/christmas/2026-12-03-christmas-logo.jpg),
-  cut in sticker mode; Christmas event logo.
+- events/christmas.png: the Christmas tree with a gold star, from her picture without glow (sent 3 Dec 00:10,
+  her-pictures/christmas/2026-12-03-christmas-logo-no-glow.jpg; the first one, with glow, cut badly). Cut in sticker mode,
+  then the shadow under the pot taken off by hand (its tan edge too). Her: "Ok, push". Christmas event logo.
