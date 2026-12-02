@@ -5,6 +5,14 @@ Applies to every event and page. A page or event never draws this element anothe
 ## Decisions
 
 - Special events (25 Nov): "they would be on a special events category, all of them confirmed once they happen and estimated for next events", "add the events with their past dates and the new category". Packs (25 Nov): "I also need a new category for packs, since people might want to plan their budget".
+- Estimating a special event's next date (2 Dec, her words: "I don't think i want the dates, I want the rule"):
+  - Tied to an exact date or a holiday's first day: that day ("when it's after the holiday or the specific date then we
+    have a rule, it's the correct date"). Anniversary: 6 March. Lantern of Blessings: the first day of Ramadan.
+  - The rest start a few days before their holiday, on the Tuesday before it (Wednesday at most). Read from the past
+    starts: 8 of 10 on a Tuesday or Wednesday (Valentine's 2025 and 2026, Halloween 2026, Christmas 2025, Harvests and
+    Feasts 2026 on Tuesday; Lunar New Year 2025, Halloween 2025, Easter 2026 on Wednesday); the two others (Lunar New
+    Year 2026 on a Sunday, Moonlight Festival 2026 on a Monday) come from guide sites. Lunar New Year fits least: in 2025
+    it started a week before the holiday.
 
 ## Dates and packs from the game
 
