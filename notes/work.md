@@ -32,6 +32,10 @@ turquoise edge (borderColor, 01:37).
 The feast runs 1-3 Dec 00:00 UTC (the Banquet Pavilion one more day, her 2 Dec), saved in the database. On the calendar
 Harvests and Feasts' bar carries the feast, and under it only one line: Kasia (purple) then Extra Course (white)
 (calendarLines, 2 Dec 15:23).
+Waiting on her: which alliance is the 1458 account's Menu rank 7 (her screenshot 2 Dec, data/captures/harvests-and-feasts.md),
+before saving the Menu results; whether notes/standards/game-data.md should say notes give dates at 00:00 UTC (she asked
+for dates on the Menu's notes, 22:29-22:35). To build next: the Menu's and King of the Meadows' own lines on the event's
+timeline (her 17:53 review above), shown as a screenshot first.
 
 The first special event; it "sets the tone for the rest". Facts: data/captures/harvests-and-feasts.md. Standard:
 notes/standards/event-panel.md, "One event, many tabs".
