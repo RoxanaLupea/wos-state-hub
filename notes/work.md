@@ -14,6 +14,8 @@ Nothing. Harvests and Feasts is done (2 Dec); what it left open: notes/events/ha
   captains mockup, never merged).
 - Armament and Officer Project: one event each, a tab per version. Packs with versions (Artisan's Trove; Dawn Market /
   Dawn of Wisdom): one event each, each run with its version's logo on the calendar and its own packs. Mock up first.
+  Whether Dawn of Wisdom is a version of Dawn Market is not known (her, 2 Dec: "I don't know, it might be the expert
+  version"; its packs are Expert Treasure Packs 1-5, five crates). Its logo and crates are in public/images/packs/.
 - Her 1 Dec 02:00-02:08 screenshots, not filed: Frostfire Mine (guide, rewards, overview, registration times) and Dawn of
   Wisdom (Top-up Center, Expert Treasure Packs 1-5, ends 3 Dec 00:00 UTC).
 - Icefire Warhymn League, branch wip-icefire: redo its timeline on TAL's model; on her yes merge (Jira WSH-59). Its dates
