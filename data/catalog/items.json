@@ -1148,6 +1148,10 @@
     "imageFile": "items/mercenary-contract.png"
   },
   {
+    "id": "mercenary-help-chest",
+    "imageFile": "items/mercenary-help-chest.png"
+  },
+  {
     "id": "vip-points",
     "imageFile": "items/vip-points.png"
   },

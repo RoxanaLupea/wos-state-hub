@@ -187,3 +187,6 @@ her-pictures/<folder>/.
 - public/images/events/hero-ascension-training.png and public/images/packs/custom-artistry-chest.png, their logos
   (her-pictures/packs/, 2 Dec).
 - public/images/packs/combat-medic-pack.png, Combat Medic Pack's logo (her-pictures/packs/, 2 Dec).
+- public/images/items/mercenary-help-chest.png (the chest for helping in Mercenary Prestige; item named in her words,
+  the game's name not seen yet) and items/mercenary-contract.png, the horn that pays for help requests, now her clean
+  picture (her-pictures/mercenary-prestige/, 2 Dec).
