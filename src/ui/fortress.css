@@ -12,7 +12,6 @@
 .fort-board:not(.glass) .fort-cards { gap: 22px 10px; flex: none; }
 .fort-board:not(.glass) .fort-card { background: none; box-shadow: none; padding: 0; gap: 6px; justify-content: flex-start; }
 .fort-board:not(.glass) .fort-card .reward-tile { width: 64px; height: 64px; border-radius: 10px; }
-.fort-board:not(.glass) .fort-card .reward-tile .tile-qty { font-size: 10.5px; }
 .fort-board:not(.glass) .fort-card .reward-tile .tile-top { font-size: 8px; }
 .fort-board:not(.glass) .fort-card-name { font-size: 14px; }
 /* Room between it and the tabs above; close to the line under it, which it heads. */
@@ -94,7 +93,7 @@
   border-width: calc(var(--tile-size) * 1.5 / 44); border-radius: calc(var(--tile-size) * 8 / 44);
 }
 .fort-spot .reward-tile .tile-qty {
-  font-size: calc(var(--tile-size) * 9 / 44); right: calc(var(--tile-size) * 2 / 44); bottom: calc(var(--tile-size) * 1 / 44);
+  right: calc(var(--tile-size) * 2 / 44); bottom: calc(var(--tile-size) * 1 / 44);
 }
 .fort-spot .reward-tile .tile-top { font-size: calc(var(--tile-size) * 7 / 44); }
 /* Every alliance pill has the same size, alone or next to the one from the phase before. */
@@ -140,7 +139,6 @@
   .fort-card-reward { font-size: 9px; }
   .fort-card .reward-tile { width: 38px; height: 38px; border-radius: 7px; }
   .fort-board:not(.glass) .fort-card .reward-tile { width: 54px; height: 54px; border-radius: 9px; }
-  .fort-board:not(.glass) .fort-card .reward-tile .tile-qty { font-size: 9px; }
   .fort-board:not(.glass) .fort-card .reward-tile .tile-top { font-size: 7px; }
   .fort-board:not(.glass) .fort-card-name { font-size: 11px; }
   .fort-card-holder { min-width: 0; padding: 2px 8px; font-size: 12.5px; }
