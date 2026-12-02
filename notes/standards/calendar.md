@@ -68,7 +68,10 @@ Applies to every event and page. A page or event never draws this element anothe
 - Rows (26 Nov): an event's battle day goes on the same row as its Voting and
   Registration ("tied together in the same row, even though we have like 2 days of gap");
   a run that is ending and the next one starting do not have to share a row (Hall of
-  Heroes). The top band "takes up a lot of the screen, and it shouldn't"; the sections in
+  Heroes).
+- Versions of one event share a row (3 Dec): "all pairs should be displayed together" — the two
+  Dawns, the two Artisan's Trove events, Armament's and Officer Project's two versions. They stack
+  only when their times overlap. Catalog: sameRowAs (event-types.json). The top band "takes up a lot of the screen, and it shouldn't"; the sections in
   the site's font; no scrollbar on the calendar ("I never asked for a scroll bar"); equal
   edges on both sides; day names never cut; dates a little smaller.
 - Phases on one-line bars, after trying them 12px after the name (26 Nov): "I don't like

@@ -11,8 +11,9 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 ## Next, when she says (her decisions already taken)
 
-- Frosty Fortune, Crazy Joe, King of Icefield's points, Mercenary Prestige (branch mercenary-panel: emblems and
-  captains mockup, never merged).
+- Armament and Officer Project, ask her (3 Dec: "next time I'll see them on or you estimate them, tell me to check if
+  they're on and what version of each we have"): estimated Officer Project 9 Dec (Wed), Armament 11 Dec (Fri),
+  Officer Project 13 Dec (Sun). From 9 Dec, ask her at the start of the chat.
 - Armament and Officer Project: one event each, a tab per version. Packs with versions (Artisan's Trove; Dawn Market /
   Dawn of Wisdom): one event each, each run with its version's logo on the calendar and its own packs. Mock up first.
   Whether Dawn of Wisdom is a version of Dawn Market is not known (her, 2 Dec: "I don't know, it might be the expert
@@ -24,16 +25,21 @@ file whenever something here changes. She tells you what to do next; do only tha
   boxes with a gear; "you can purchase 1 Pack from each category"; 5 packs (Gleam of Hope first), each in 4 versions shown
   as the grey crate with an item on it (fire crystal, a stone, a scroll, a gear part). Her words: "This also has the 5
   different boxes with versions like the other one for experts".
-- Her 1 Dec 02:05-02:06 screenshots, not filed: Frostfire Mine (guide, rewards, overview, registration times). Its
+- Parked (3 Dec): her 1 Dec 02:05-02:06 screenshots, not filed: Frostfire Mine (guide, rewards, overview, registration times). Its
   Top-up Center shots (02:06-02:08) are read: Dawn of Wisdom's 20 packs are in the catalog (2 Dec).
 - Packs: Exclusive Gear Enhancement, Troops Training and Chief Stamina tiers are in (WoSTools). Before any pack work,
   read the Decisions at the top of notes/standards/shops-and-packs.md (packs she ignores).
 - Parked, never raised (her, 3 Dec: "you could be waiting for weeks, no point in mentioning them every time"): Artisan's
   Trove Chief Gear after pack 1 and the Custom Armament Chest (her screenshots, she doesn't have them); limits of
   Exclusive Gear Enhancement 2–5, Troops Training and Chief Stamina (not known). She brings them up when she has them.
-- Her Christmas event screenshots: parked, too costly to go through now (3 Dec).
+- Parked, too costly to go through now (her, 3 Dec): her Christmas, Frostfire Mine and Icefire Warhymn League
+  screenshots; Frosty Fortune, Crazy Joe, King of Icefield's points, Mercenary Prestige (branch mercenary-panel:
+  emblems and captains mockup, never merged).
+- Pairs on one row (her, 3 Dec: "all pairs should be displayed together"): the two Dawns, the two Artisan's Trove
+  events, Armament's and Officer Project's versions. Built on branch dawn-row, shown to her, waiting for her yes.
+  The Dawns take turns week by week (Market Fri-Sun, Wisdom Tue-Wed the week after), so they never share a week.
 - Artisan's Trove Charms chests: each pack its own (iron, silver, gold, red, blue), from her 12 pictures (3 Dec).
-- Icefire Warhymn League, branch wip-icefire: redo its timeline on TAL's model; on her yes merge (Jira WSH-59). Its dates
+- Parked (3 Dec): Icefire Warhymn League, branch wip-icefire: redo its timeline on TAL's model; on her yes merge (Jira WSH-59). Its dates
   come from her 1252 account; whether 1458 runs it the same days is not known.
 - Every date, event and pack on the site (WSH-57): data/captures/screenshot-index.md marks the bursts not read.
 - Confirmed dates and game data into the database (WSH-60).
