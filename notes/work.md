@@ -32,8 +32,6 @@ Nothing. Harvests and Feasts is done (2 Dec); what it left open: notes/events/ha
 
 ## Waiting on her
 
-- Her yes on the custom chests' cards (branch pack-choices; screenshots shown 2 Dec): three "+" slots, the choices
-  in a darker box under them, the fixed rewards below; a pack's own page without the Packs tab and heading.
 - What Harvests and Feasts left open: notes/events/harvests-and-feasts.md.
 - Pictures Claude cropped, for her to check: notes/crops.md (Jira WSH-46). Pictures she will add:
   notes/pictures-missing.md.
