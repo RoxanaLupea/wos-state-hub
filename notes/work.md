@@ -26,8 +26,8 @@ file whenever something here changes. She tells you what to do next; do only tha
   different boxes with versions like the other one for experts".
 - Her 1 Dec 02:05-02:06 screenshots, not filed: Frostfire Mine (guide, rewards, overview, registration times). Its
   Top-up Center shots (02:06-02:08) are read: Dawn of Wisdom's 20 packs are in the catalog (2 Dec).
-- Packs (2 Dec, her ask: fill in what is missing): left are Custom Armament Chest contents and Artisan's Trove after its
-  first pack (neither is on WoSTools; for Artisan's Trove try Torxim and the WOS Wiki, her 2 Dec). Exclusive Gear Enhancement, Troops Training and Chief Stamina tiers are in (WoSTools).
+- Packs (2 Dec, her ask: fill in what is missing): left are Custom Armament Chest contents and Artisan's Trove Chief Gear
+  after its first pack (Charms is complete, 2 Dec; neither is on WoSTools; for Artisan's Trove try Torxim and the WOS Wiki, her 2 Dec). Exclusive Gear Enhancement, Troops Training and Chief Stamina tiers are in (WoSTools).
   Before any pack work, read the Decisions at the top of notes/standards/shops-and-packs.md
   (packs she ignores).
 - Icefire Warhymn League, branch wip-icefire: redo its timeline on TAL's model; on her yes merge (Jira WSH-59). Its dates
