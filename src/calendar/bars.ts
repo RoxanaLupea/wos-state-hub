@@ -153,6 +153,15 @@ export function findStripeParts(
       other.allianceIds.join(',') === part.allianceIds.join(',') &&
       other.startMinute <= part.startMinute && other.endMinute >= part.endMinute);
     if (!main) continue;
+    // The part that is the rest of the event, after its other parts end (Harvests and Feasts' feast, 1-3 Dec, after the
+    // Menu and King of the Meadows), is the event's own bar there, not a line under it, as on the event's timeline.
+    const isTheRest = part.endMinute === main.endMinute && occurrences.some(other => other !== part &&
+      partOfByEventTypeId.get(other.eventTypeId) === partOf && other.startMinute === main.startMinute &&
+      other.endMinute === part.startMinute);
+    if (isTheRest) {
+      partKeys.add(part.key);
+      continue;
+    }
     partKeys.add(part.key);
     const forMain = byMainKey.get(main.key) ?? [];
     forMain.push(part);
