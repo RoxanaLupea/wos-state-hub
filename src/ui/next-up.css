@@ -42,6 +42,10 @@
 .next-tile-head > .event-badge { grid-row: 1 / span 2; align-self: center; }
 .next-tile-names { grid-column: 2; }
 .next-tile > .event-note { grid-column: 2; margin-top: 3px; }
+/* The name and the date each stay on one line; what does not fit gets a smaller font
+   (next-up.ts, fitNextTiles), and only past the smallest size is it cut. */
+.next-tile-title.fitted, .next-tile-title.fitted-wide { text-overflow: ellipsis; }
+.next-tile > .event-note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 @media (min-width: 1000px) {
   .next-tile { column-gap: 12px; }
   .next-tile-head > .event-badge { width: 48px; height: 48px; }

@@ -95,11 +95,26 @@ export function nextUpTiles(occurrences: Occurrence[]): string {
   }).join('');
 }
 
-// As on the calendar's bars, on a computer: the full name and its short form only where
-// they fit on one line; then the name alone; then only the short name. On a phone the
-// event's short form where it has one, as SvS and AC (Roxanne, 26 Nov: "it's gonna be SVS
-// and matchmaking ... it's gonna be AC and registration"); otherwise the full name, or its
-// short name where that does not fit on one line.
+// The smallest a shrunk line gets, the size of the phase under the name; a longer name is
+// cut at its end.
+const SMALLEST_FONT_PX = 9;
+
+// Lowers an element's font size, half a pixel at a time, until its one line fits.
+function shrinkToOneLine(element: HTMLElement): void {
+  element.style.fontSize = '';
+  let size = parseFloat(getComputedStyle(element).fontSize);
+  while (element.scrollWidth > element.clientWidth + 0.5 && size > SMALLEST_FONT_PX) {
+    size -= 0.5;
+    element.style.fontSize = size + 'px';
+  }
+}
+
+// Every tile shows the event's full name, never its short form, and keeps its size: what
+// does not fit on its line gets a smaller font (Roxanne, 2 Dec: "I want the name of the
+// events to fit and the last row to be written in a way that fits in one row"; "the
+// elements on the cards don't move"; "for now, let's just shrink the size of the things
+// that fall out"). On a computer the whole event's short form still follows the name where
+// both fit.
 export function fitNextTiles(root: ParentNode): void {
   const titles = Array.from(root.querySelectorAll<HTMLElement>('.next-tile-title.fitted, .next-tile-title.fitted-wide'));
   const onPhone = window.innerWidth < 1000;
@@ -110,17 +125,11 @@ export function fitNextTiles(root: ParentNode): void {
     const fullName = name.dataset.fullName ?? name.textContent ?? '';
     name.dataset.fullName = fullName;
     name.textContent = fullName;
-    if (tag) tag.style.display = '';
-    const fits = () => title.scrollWidth <= title.clientWidth + 0.5;
-    if (onPhone) {
-      if (tag) tag.style.display = 'none';
-      if (title.dataset.tag) name.textContent = title.dataset.tag;
-      else if (!fits()) name.textContent = title.dataset.shortName || fullName;
-      continue;
-    }
-    if (fits()) continue;
+    title.style.fontSize = '';
+    if (tag) tag.style.display = onPhone ? 'none' : '';
+    if (title.scrollWidth <= title.clientWidth + 0.5) continue;
     if (tag) tag.style.display = 'none';
-    if (fits()) continue;
-    name.textContent = title.dataset.shortName || fullName;
+    shrinkToOneLine(title);
   }
+  for (const date of Array.from(root.querySelectorAll<HTMLElement>('.next-tile > .event-note'))) shrinkToOneLine(date);
 }
