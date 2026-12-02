@@ -29,6 +29,9 @@ left to right Hope's Villa, Kasia then Extra Course on one line, Fertile Blessin
 Every festival part is now live. Still open: the Menu's and King of the Meadows' own lines on the timeline (17:53 review).
 Tyrant shows on the calendar (2 Dec 01:22, the detailsOnly flag removed), in its logo's navy into turquoise with a
 turquoise edge (borderColor, 01:37).
+The feast runs 1-3 Dec 00:00 UTC (the Banquet Pavilion one more day, her 2 Dec), saved in the database. On the calendar
+Harvests and Feasts' bar carries the feast, and under it only one line: Kasia (purple) then Extra Course (white)
+(calendarLines, 2 Dec 15:23).
 
 The first special event; it "sets the tone for the rest". Facts: data/captures/harvests-and-feasts.md. Standard:
 notes/standards/event-panel.md, "One event, many tabs".
