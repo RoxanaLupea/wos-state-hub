@@ -210,3 +210,6 @@ her-pictures/<folder>/.
   Wishful Crates' pictures; not used on the site (Claude had put them behind the chests, which she did not ask for). Classic was first cut in sticker mode, which took out its silver
   frame ("the image is ruined", 2 Dec); re-cut in dish mode, whole. Her rule: "You have a good quality image, you only
   need to crop it".
+- public/images/items/snowflake-crate-{grey,green,blue,purple,gold}.png: the crate at the end of every Artisan's Trove
+  Charms and Dawn of Wisdom pack, pack 1 to 5, cut from her clean pictures (her-pictures/artisans-trove/2026-12-02-
+  crate-*.jpg). Her words (2 Dec): "those 5 crates are the missing items". Name not seen in game.

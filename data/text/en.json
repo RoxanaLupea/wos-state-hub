@@ -11846,7 +11846,6 @@
   "eventType.dawn-of-wisdom.shortName": "Dawn of Wisdom",
   "item.frontier-supply.name": "Frontier Supply",
   "item.fiery-heart.name": "Fiery Heart",
-  "item.expert-treasure-chest-unnamed.name": "Expert Treasure chest (name not seen)",
   "reward.rw-artisans-trove-charms-pack-classic-an-apprentice-s-work-price.note": "Event Remaining: 1",
   "reward.rw-artisans-trove-charms-pack-exquisite-an-apprentice-s-work-price.note": "Event Remaining: 1",
   "reward.rw-artisans-trove-charms-pack-sublime-an-apprentice-s-work-price.note": "Event Remaining: 1",
@@ -11881,5 +11880,9 @@
   "reward.rw-dawn-of-wisdom-pack-books-speeds-expert-treasure-pack-2-price.note": "Event Remaining: 1",
   "reward.rw-dawn-of-wisdom-pack-books-speeds-expert-treasure-pack-3-price.note": "Event Remaining: 1",
   "reward.rw-dawn-of-wisdom-pack-books-speeds-expert-treasure-pack-4-price.note": "Event Remaining: 1",
-  "reward.rw-dawn-of-wisdom-pack-books-speeds-expert-treasure-pack-5-price.note": "Event Remaining: 1"
+  "reward.rw-dawn-of-wisdom-pack-books-speeds-expert-treasure-pack-5-price.note": "Event Remaining: 1",
+  "item.green-snowflake-chest-unnamed.name": "Green chest with a snowflake, name not seen",
+  "item.blue-snowflake-chest-unnamed.name": "Blue chest with a snowflake, name not seen",
+  "item.purple-snowflake-chest-unnamed.name": "Purple chest with a snowflake, name not seen",
+  "item.gold-snowflake-chest-unnamed.name": "Gold chest with a snowflake, name not seen"
 }

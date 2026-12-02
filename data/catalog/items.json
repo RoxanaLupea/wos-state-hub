@@ -1463,23 +1463,23 @@
   },
   {
     "id": "grey-snowflake-chest-unnamed",
-    "imageFile": "items/wishful-crate-grey.png"
+    "imageFile": "items/snowflake-crate-grey.png"
   },
   {
     "id": "green-snowflake-chest-unnamed",
-    "imageFile": "items/wishful-crate-green.png"
+    "imageFile": "items/snowflake-crate-green.png"
   },
   {
     "id": "blue-snowflake-chest-unnamed",
-    "imageFile": "items/wishful-crate-blue.png"
+    "imageFile": "items/snowflake-crate-blue.png"
   },
   {
     "id": "purple-snowflake-chest-unnamed",
-    "imageFile": "items/wishful-crate-purple.png"
+    "imageFile": "items/snowflake-crate-purple.png"
   },
   {
     "id": "gold-snowflake-chest-unnamed",
-    "imageFile": "items/wishful-crate-gold.png"
+    "imageFile": "items/snowflake-crate-gold.png"
   },
   {
     "id": "dream-mark",
@@ -1568,9 +1568,5 @@
   {
     "id": "fiery-heart",
     "imageFile": "items/fiery-heart.png"
-  },
-  {
-    "id": "expert-treasure-chest-unnamed",
-    "imageFile": "items/expert-treasure-chest-unnamed.png"
   }
 ]

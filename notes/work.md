@@ -38,8 +38,7 @@ file whenever something here changes. She tells you what to do next; do only tha
 ## Waiting on her
 
 - Artisan's Trove Charms (2 Dec): all 5 packs × 3 versions live from her 15 screenshots, with her crates and blue
-  chests. Open: whether the crates are the Wishful Crates (same pictures; items are "*-snowflake-chest-unnamed" until she
-  says). Chief Gear still has its first pack only.
+  chests. The 5 crates are also Dawn of Wisdom's last item (her, 2 Dec); their name is not seen. Chief Gear still has its first pack only.
 - Cut twice, or already pictured? (asked 2 Dec; her, 2 Dec: she needs to see them, so it waits for a review of all
   items together when she has more credits; don't ask again before that): the grey "?" chest (Foundry item-chest, Fishing item-chest,
   svs-hero-chest), the castle on a pad (Foundry item-statue, svs-castle-item), the gold ticket (Foundry item-ticket,

@@ -101,4 +101,3 @@ name was not shown.
 
 | Item | Where it shows | File the catalog expects |
 |---|---|---|
-| The chest at the end of each Expert Treasure Pack (name not seen) | Dawn of Wisdom, every pack | items/expert-treasure-chest-unnamed.png |

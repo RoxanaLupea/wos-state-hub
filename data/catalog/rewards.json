@@ -92131,7 +92131,7 @@
     "eventTypeId": "dawn-of-wisdom",
     "list": "pack",
     "band": "Frontier Treks · Expert Treasure Pack 1",
-    "itemId": "expert-treasure-chest-unnamed",
+    "itemId": "grey-snowflake-chest-unnamed",
     "tile": "grey",
     "quantity": 1,
     "sortOrder": 12118
@@ -92222,7 +92222,7 @@
     "eventTypeId": "dawn-of-wisdom",
     "list": "pack",
     "band": "Frontier Treks · Expert Treasure Pack 2",
-    "itemId": "expert-treasure-chest-unnamed",
+    "itemId": "green-snowflake-chest-unnamed",
     "tile": "green",
     "quantity": 1,
     "sortOrder": 12127
@@ -92313,7 +92313,7 @@
     "eventTypeId": "dawn-of-wisdom",
     "list": "pack",
     "band": "Frontier Treks · Expert Treasure Pack 3",
-    "itemId": "expert-treasure-chest-unnamed",
+    "itemId": "blue-snowflake-chest-unnamed",
     "tile": "blue",
     "quantity": 1,
     "sortOrder": 12136
@@ -92404,7 +92404,7 @@
     "eventTypeId": "dawn-of-wisdom",
     "list": "pack",
     "band": "Frontier Treks · Expert Treasure Pack 4",
-    "itemId": "expert-treasure-chest-unnamed",
+    "itemId": "purple-snowflake-chest-unnamed",
     "tile": "purple",
     "quantity": 1,
     "sortOrder": 12145
@@ -92495,7 +92495,7 @@
     "eventTypeId": "dawn-of-wisdom",
     "list": "pack",
     "band": "Frontier Treks · Expert Treasure Pack 5",
-    "itemId": "expert-treasure-chest-unnamed",
+    "itemId": "gold-snowflake-chest-unnamed",
     "tile": "orange",
     "quantity": 1,
     "sortOrder": 12154
@@ -92596,7 +92596,7 @@
     "eventTypeId": "dawn-of-wisdom",
     "list": "pack",
     "band": "Affinity · Expert Treasure Pack 1",
-    "itemId": "expert-treasure-chest-unnamed",
+    "itemId": "grey-snowflake-chest-unnamed",
     "tile": "grey",
     "quantity": 1,
     "sortOrder": 12164
@@ -92697,7 +92697,7 @@
     "eventTypeId": "dawn-of-wisdom",
     "list": "pack",
     "band": "Affinity · Expert Treasure Pack 2",
-    "itemId": "expert-treasure-chest-unnamed",
+    "itemId": "green-snowflake-chest-unnamed",
     "tile": "green",
     "quantity": 1,
     "sortOrder": 12174
@@ -92798,7 +92798,7 @@
     "eventTypeId": "dawn-of-wisdom",
     "list": "pack",
     "band": "Affinity · Expert Treasure Pack 3",
-    "itemId": "expert-treasure-chest-unnamed",
+    "itemId": "blue-snowflake-chest-unnamed",
     "tile": "blue",
     "quantity": 1,
     "sortOrder": 12184
@@ -92899,7 +92899,7 @@
     "eventTypeId": "dawn-of-wisdom",
     "list": "pack",
     "band": "Affinity · Expert Treasure Pack 4",
-    "itemId": "expert-treasure-chest-unnamed",
+    "itemId": "purple-snowflake-chest-unnamed",
     "tile": "purple",
     "quantity": 1,
     "sortOrder": 12194
@@ -93000,7 +93000,7 @@
     "eventTypeId": "dawn-of-wisdom",
     "list": "pack",
     "band": "Affinity · Expert Treasure Pack 5",
-    "itemId": "expert-treasure-chest-unnamed",
+    "itemId": "gold-snowflake-chest-unnamed",
     "tile": "orange",
     "quantity": 1,
     "sortOrder": 12204
@@ -93101,7 +93101,7 @@
     "eventTypeId": "dawn-of-wisdom",
     "list": "pack",
     "band": "Sigils + Books · Expert Treasure Pack 1",
-    "itemId": "expert-treasure-chest-unnamed",
+    "itemId": "grey-snowflake-chest-unnamed",
     "tile": "grey",
     "quantity": 1,
     "sortOrder": 12214
@@ -93202,7 +93202,7 @@
     "eventTypeId": "dawn-of-wisdom",
     "list": "pack",
     "band": "Sigils + Books · Expert Treasure Pack 2",
-    "itemId": "expert-treasure-chest-unnamed",
+    "itemId": "green-snowflake-chest-unnamed",
     "tile": "green",
     "quantity": 1,
     "sortOrder": 12224
@@ -93303,7 +93303,7 @@
     "eventTypeId": "dawn-of-wisdom",
     "list": "pack",
     "band": "Sigils + Books · Expert Treasure Pack 3",
-    "itemId": "expert-treasure-chest-unnamed",
+    "itemId": "blue-snowflake-chest-unnamed",
     "tile": "blue",
     "quantity": 1,
     "sortOrder": 12234
@@ -93404,7 +93404,7 @@
     "eventTypeId": "dawn-of-wisdom",
     "list": "pack",
     "band": "Sigils + Books · Expert Treasure Pack 4",
-    "itemId": "expert-treasure-chest-unnamed",
+    "itemId": "purple-snowflake-chest-unnamed",
     "tile": "purple",
     "quantity": 1,
     "sortOrder": 12244
@@ -93505,7 +93505,7 @@
     "eventTypeId": "dawn-of-wisdom",
     "list": "pack",
     "band": "Sigils + Books · Expert Treasure Pack 5",
-    "itemId": "expert-treasure-chest-unnamed",
+    "itemId": "gold-snowflake-chest-unnamed",
     "tile": "orange",
     "quantity": 1,
     "sortOrder": 12254
@@ -93606,7 +93606,7 @@
     "eventTypeId": "dawn-of-wisdom",
     "list": "pack",
     "band": "Books + Speeds · Expert Treasure Pack 1",
-    "itemId": "expert-treasure-chest-unnamed",
+    "itemId": "grey-snowflake-chest-unnamed",
     "tile": "grey",
     "quantity": 1,
     "sortOrder": 12264
@@ -93707,7 +93707,7 @@
     "eventTypeId": "dawn-of-wisdom",
     "list": "pack",
     "band": "Books + Speeds · Expert Treasure Pack 2",
-    "itemId": "expert-treasure-chest-unnamed",
+    "itemId": "green-snowflake-chest-unnamed",
     "tile": "green",
     "quantity": 1,
     "sortOrder": 12274
@@ -93808,7 +93808,7 @@
     "eventTypeId": "dawn-of-wisdom",
     "list": "pack",
     "band": "Books + Speeds · Expert Treasure Pack 3",
-    "itemId": "expert-treasure-chest-unnamed",
+    "itemId": "blue-snowflake-chest-unnamed",
     "tile": "blue",
     "quantity": 1,
     "sortOrder": 12284
@@ -93909,7 +93909,7 @@
     "eventTypeId": "dawn-of-wisdom",
     "list": "pack",
     "band": "Books + Speeds · Expert Treasure Pack 4",
-    "itemId": "expert-treasure-chest-unnamed",
+    "itemId": "purple-snowflake-chest-unnamed",
     "tile": "purple",
     "quantity": 1,
     "sortOrder": 12294
@@ -94010,7 +94010,7 @@
     "eventTypeId": "dawn-of-wisdom",
     "list": "pack",
     "band": "Books + Speeds · Expert Treasure Pack 5",
-    "itemId": "expert-treasure-chest-unnamed",
+    "itemId": "gold-snowflake-chest-unnamed",
     "tile": "orange",
     "quantity": 1,
     "sortOrder": 12304
