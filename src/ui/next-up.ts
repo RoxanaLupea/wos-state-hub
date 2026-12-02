@@ -99,11 +99,20 @@ export function nextUpTiles(occurrences: Occurrence[]): string {
 // cut at its end.
 const SMALLEST_FONT_PX = 9;
 
+// Whether an element's one line of text is wider than the element. Measured exactly: the
+// browser rounds scrollWidth, so a line 0.2px too wide would pass and be cut. Both widths
+// are taken on screen, so the phone's shrinking tiles (main.ts) scale both alike.
+function overflows(element: HTMLElement): boolean {
+  const text = document.createRange();
+  text.selectNodeContents(element);
+  return text.getBoundingClientRect().width > element.getBoundingClientRect().width;
+}
+
 // Lowers an element's font size, half a pixel at a time, until its one line fits.
 function shrinkToOneLine(element: HTMLElement): void {
   element.style.fontSize = '';
   let size = parseFloat(getComputedStyle(element).fontSize);
-  while (element.scrollWidth > element.clientWidth + 0.5 && size > SMALLEST_FONT_PX) {
+  while (overflows(element) && size > SMALLEST_FONT_PX) {
     size -= 0.5;
     element.style.fontSize = size + 'px';
   }
@@ -127,7 +136,7 @@ export function fitNextTiles(root: ParentNode): void {
     name.textContent = fullName;
     title.style.fontSize = '';
     if (tag) tag.style.display = onPhone ? 'none' : '';
-    if (title.scrollWidth <= title.clientWidth + 0.5) continue;
+    if (!overflows(title)) continue;
     if (tag) tag.style.display = 'none';
     shrinkToOneLine(title);
   }
