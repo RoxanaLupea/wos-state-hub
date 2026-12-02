@@ -195,3 +195,4 @@ her-pictures/<folder>/.
 - public/images/packs/mix-and-match.png, Mix and Match's logo (her-pictures/packs/custom-armament-chest.jpg, named
   before she said which it is, 2 Dec).
 - public/images/packs/custom-armament-chest.png, Custom Armament Chest's logo (her-pictures/packs/custom-armament-chest-2.jpg, 2 Dec).
+- public/images/packs/conqueror-pack.png, Conqueror Pack's logo (her-pictures/packs/, 2 Dec).
