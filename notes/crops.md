@@ -190,3 +190,4 @@ her-pictures/<folder>/.
 - public/images/items/mercenary-help-chest.png (the chest for helping in Mercenary Prestige; item named in her words,
   the game's name not seen yet) and items/mercenary-contract.png, the horn that pays for help requests, now her clean
   picture (her-pictures/mercenary-prestige/, 2 Dec).
+- public/images/events/journey-treasures.png, Journey Treasures' logo (her-pictures/deals/, 2 Dec); the event is not on the site yet.
