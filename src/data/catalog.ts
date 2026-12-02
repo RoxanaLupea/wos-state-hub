@@ -22,6 +22,9 @@ export interface EventType {
   colorEnd?: string;
   // The bar's edge when it is not the colours' own (Tyrant: its logo's turquoise).
   borderColor?: string;
+  // The only lines drawn under the event's bar on the calendar: its parts by id, a festival's packs as 'pack:<name>'
+  // (Harvests and Feasts: Kasia and Extra Course, purple then white on one line).
+  calendarLines?: string[];
   icon?: string;
   imageFile?: string;
   partOf?: string;

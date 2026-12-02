@@ -16,7 +16,8 @@ import { clockText, windowText } from '../calendar/time-mode.ts';
 import { spanText } from '../calendar/spans.ts';
 import { colorWithAlpha, hexToHsl, hslToHex, mixColors, darkerFirst } from './colors.ts';
 import { escapeForPage } from './escape.ts';
-import { eventIcon } from './event-icon.ts';
+import { eventIcon, imageUrl } from './event-icon.ts';
+import festivalData from '../../data/catalog/festival.json';
 import type { Bar } from '../calendar/bars.ts';
 import type { WeekPiece } from '../calendar/week-bars.ts';
 import type { Occurrence } from '../calendar/occurrences.ts';
@@ -362,7 +363,12 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
 
   // The parts running alongside this event: a line under the bar in the part's own
   // colour, and its logo where it ends.
-  const stripes = bar.stripes.map((part, index) => {
+  // An event can keep only some of its lines (Roxanne, 2 Dec: Harvests and Feasts shows Kasia and Extra Course, "purple
+  // and white, right under the bar"). Lines that do not meet in time share a row, as on the event's timeline.
+  const onlyLines = eventTypeById(bar.eventTypeId)?.calendarLines;
+  const shownStripes = onlyLines ? bar.stripes.filter(part => onlyLines.includes(part.eventTypeId)) : bar.stripes;
+  const shownPacks = onlyLines ? (festivalData.packs as FestivalPack[]).filter(pack => onlyLines.includes('pack:' + pack.name)) : [];
+  const partStripe = (part: Occurrence, index: number): string => {
     const partName = eventTypeName(part.eventTypeId);
     const openings = partOpenings(part);
     const color = escapeForPage(eventTypeColor(part.eventTypeId));
@@ -386,6 +392,33 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
           `${eventIcon(part.eventTypeId)}</span>`
         : '') +
       (part.endMinute < piece.end ? barMark(part.endMinute, 'end-mark', partName + ' ends') : '');
+  };
+  const packStripe = (pack: FestivalPack, index: number): string => {
+    const start = Date.parse(pack.start + 'T00:00:00Z') / 60000;
+    const end = Date.parse(pack.end + 'T00:00:00Z') / 60000;
+    const bottom = -6 - 5 * index;
+    return `<span class="bar-stripe" style="background:${escapeForPage(pack.colour)};bottom:${bottom}px"` +
+      ` data-start-minute="${start}" data-end-minute="${end}"></span>` +
+      (end <= piece.end
+        ? `<span class="bar-stripe-end" data-end-minute="${end}"` + (end === piece.end ? ' data-at-bar-end="yes"' : '') +
+          ` title="${escapeForPage(pack.name + ' · ' + spanText(start, end))}">` +
+          `<img class="event-icon" src="${escapeForPage(imageUrl(pack.logo))}" alt=""></span>`
+        : '') +
+      (end < piece.end ? barMark(end, 'end-mark', pack.name + ' ends') : '');
+  };
+  const lineItems = [
+    ...shownStripes.map(part => ({ start: part.startMinute, end: part.endMinute, draw: (row: number) => partStripe(part, row) })),
+    ...shownPacks.map(pack => {
+      const start = Date.parse(pack.start + 'T00:00:00Z') / 60000;
+      return { start, end: Date.parse(pack.end + 'T00:00:00Z') / 60000, draw: (row: number) => packStripe(pack, row) };
+    })
+  ];
+  const rows: { start: number; end: number }[][] = [];
+  const stripes = lineItems.map(item => {
+    let row = rows.findIndex(taken => taken.every(other => item.end <= other.start || item.start >= other.end));
+    if (!shownPacks.length || row === -1) { row = rows.length; rows.push([]); }
+    rows[row].push(item);
+    return item.draw(row);
   }).join('');
 
   const hasTwoLines = piece.segments.length > 0 || piece.insideParts.length > 0 ||
@@ -406,7 +439,7 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
   // second line of text, not centred in the bar.
   const lineTwoNames = (lineTwo.match(/class="bar-segment-name/g) ?? []).length;
   if (lineTwoNames === 1) classes.push('one-segment');
-  const trailCount = bar.stripes.length + (fishingLines ? 1 : 0);
+  const trailCount = rows.length + (fishingLines ? 1 : 0);
   if (trailCount) classes.push('has-trail');
   if (bar.wasCancelled) classes.push('cancelled');
   if (bar.isProvisional) classes.push('provisional');
@@ -492,3 +525,5 @@ export function renderMarkerBar(piece: WeekPiece, options: BarRenderOptions): st
     ` role="button" tabindex="0" aria-label="${escapeForPage(eventTypeName(bar.eventTypeId))}">` +
     `${marks}</div>`;
 }
+
+type FestivalPack = { name: string; logo: string; colour: string; start: string; end: string };
