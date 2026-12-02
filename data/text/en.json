@@ -11840,5 +11840,9 @@
   "item.bountiful-dream.name": "City Skin: Bountiful Dream (Permanent)",
   "item.bountiful-farm.name": "City Skin: Bountiful Farm (Permanent)",
   "item.bountiful-banqueter.name": "City Skin: Bountiful Banqueter (Permanent)",
-  "item.mercenary-help-chest.name": "Mercenary Help Chest"
+  "item.mercenary-help-chest.name": "Mercenary Help Chest",
+  "eventType.chief-stamina-pack.name": "Chief Stamina Pack",
+  "eventType.chief-stamina-pack.shortName": "Chief Stamina",
+  "eventType.troops-training-pack.name": "Troops Training Pack",
+  "eventType.troops-training-pack.shortName": "Troops Training"
 }

@@ -983,6 +983,7 @@
     "color": "#F0987A",
     "colorEnd": "#C45A44",
     "icon": "gift",
+    "imageFile": "packs/dawn-market",
     "sortOrder": 69,
     "packsByGrade": true,
     "packGradePictures": "packs/dawn-market-"
@@ -1013,7 +1014,25 @@
     "icon": "gift",
     "imageFile": "packs/custom-artistry-chest",
     "sortOrder": 72
+  },  {
+    "id": "chief-stamina-pack",
+    "category": "packs",
+    "color": "#F0B070",
+    "colorEnd": "#C47A3A",
+    "icon": "gift",
+    "imageFile": "packs/chief-stamina-pack",
+    "sortOrder": 73
   },
+  {
+    "id": "troops-training-pack",
+    "category": "packs",
+    "color": "#B08AE0",
+    "colorEnd": "#7A52B0",
+    "icon": "gift",
+    "imageFile": "packs/troops-training-pack",
+    "sortOrder": 74
+  },
+
   {
     "id": "king-of-the-meadows",
     "category": "special",
