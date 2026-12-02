@@ -7,23 +7,36 @@ Each rule is written once, here or in notes/standards/. Her words in the chat wi
 
 1. Attach the repo with add_repo: owner RoxanaLupea, repo wos-state-hub, access "push". If it is refused, ask her
    in one line to confirm push access, then ask again.
-2. Clone it to /home/claude/wos-state-hub, then call register_repo_root with that folder. If notes/work.md names
-   a branch for the work in progress, fetch it.
-3. Last build: `gh run list -R RoxanaLupea/wos-state-hub -L 1`.
-4. Database: Supabase project "wos-state-hub", id tnfghlayeguyheoyrakq. Calls to outside websites go through the
+2. Clone it quietly (`git clone -q --depth 1 ...`) to /home/claude/wos-state-hub, then call register_repo_root with
+   that folder. If notes/work.md names a branch for the work in progress, fetch it.
+3. Database: Supabase project "wos-state-hub", id tnfghlayeguyheoyrakq. Calls to outside websites go through the
    database's admin_tools.http (supabase/admin-tools.sql); the Whiteout Stats API key is never written into the repo.
-5. Rendering: tools/render/README.md. npm cannot install here; the real build runs on GitHub after a push. Fetch the
+4. Rendering: tools/render/README.md. npm cannot install here; the real build runs on GitHub after a push. Fetch the
    database copy with tools/render/fetch-data.sql into tools/render/data/main.json (never commit it), run
    `bash tools/render/rebuild.sh /tmp/rb`, then use tools/render/page.py (open_site, click) with
    RENDER_USER_ID=1096141f-8fab-4476-9b28-f707e86731da to see the site as she does. Phone 384 x 832 at scale
    2.8125; her laptop 1536 x 864 at 1.25; her monitor 2560 x 1440 at 1.
-6. Connectors: Jira (Atlassian, cloudId 60a08eef-fc1d-44cc-92ba-072907f5e96a, project WSH), Google Drive (her
-   screenshots: folder DriveSyncFiles, id 1fBA3eyRM7yZJJ8Nx8ltlHRs841DBBNre) and Claude in Chrome (her PC). Load
-   their tools with ToolSearch and make one call to each. If one is not connected, tell her which in one line and
-   keep working with the rest.
+5. Connectors: Jira (Atlassian, cloudId 60a08eef-fc1d-44cc-92ba-072907f5e96a, project WSH), Google Drive (her
+   screenshots: folder DriveSyncFiles, id 1fBA3eyRM7yZJJ8Nx8ltlHRs841DBBNre) and Claude in Chrome (her PC). Not
+   loaded at the start: load one with ToolSearch only when the task needs it. If it is not connected, tell her in
+   one line and keep working with the rest.
 
-Then read notes/work.md (what is in progress and what waits on her) and look at the open Jira tickets. For the
-part being worked on, notes/README.md says what to read. Nothing else is read at the start.
+Then read notes/work.md (what is in progress and what waits on her). Nothing else is read or called at the start:
+no Jira list, no build check. For the part being worked on, notes/README.md says what to read.
+
+## Keeping chats small (2 Dec)
+
+Her usage is limited, and every message carries the whole chat with it: a long chat costs more on every turn and
+makes the answers worse. "It's consuming a lot of my usage and your conversation gets full from the start" (2 Dec).
+- Read a note by section: find the heading or word with grep, then read only those lines. Never read a whole
+  data/captures file or a whole standard when one part is needed.
+- Command output stays short: quiet flags, tail, counts. Never print a whole file, a big JSON or a progress bar.
+- Check layouts in code first (panels.txt, measurements, scroll-audit.py). Look at a screenshot only when code
+  cannot answer, or to show her; what she sees is still full-screen screenshots.
+- Jira: open a ticket by its key or search by label when the task needs it; never list every open ticket.
+- The build check (`gh run list -R RoxanaLupea/wos-state-hub -L 1`) runs after a push, not at the start.
+- No subagents unless she asks: each starts from nothing and costs more usage in total.
+- notes/work.md stays a short status. The detail of an event lives in its notes/events file.
 
 ## What Claude is responsible for
 
