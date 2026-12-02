@@ -36,7 +36,7 @@ file whenever something here changes. She tells you what to do next; do only tha
   screenshots; Frosty Fortune, Crazy Joe, King of Icefield's points, Mercenary Prestige (branch mercenary-panel:
   emblems and captains mockup, never merged).
 - Pairs on one row (her, 3 Dec: "all pairs should be displayed together"): the two Dawns, the two Artisan's Trove
-  events, Armament's and Officer Project's versions. Built on branch dawn-row, shown to her, waiting for her yes.
+  events, Armament's and Officer Project's versions. Live (3 Dec).
   The Dawns take turns week by week (Market Fri-Sun, Wisdom Tue-Wed the week after), so they never share a week.
 - Artisan's Trove Charms chests: each pack its own (iron, silver, gold, red, blue), from her 12 pictures (3 Dec).
 - Parked (3 Dec): Icefire Warhymn League, branch wip-icefire: redo its timeline on TAL's model; on her yes merge (Jira WSH-59). Its dates
