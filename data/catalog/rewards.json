@@ -50051,7 +50051,7 @@
     "list": "pack",
     "band": "Classic · An Apprentice's Work",
     "itemId": "grey-snowflake-chest-unnamed",
-    "tile": "none",
+    "tile": "grey",
     "quantity": 1,
     "sortOrder": 12410
   },
@@ -50142,7 +50142,7 @@
     "list": "pack",
     "band": "Exquisite · An Apprentice's Work",
     "itemId": "grey-snowflake-chest-unnamed",
-    "tile": "none",
+    "tile": "grey",
     "quantity": 1,
     "sortOrder": 12419
   },
@@ -50233,7 +50233,7 @@
     "list": "pack",
     "band": "Sublime · An Apprentice's Work",
     "itemId": "grey-snowflake-chest-unnamed",
-    "tile": "none",
+    "tile": "grey",
     "quantity": 1,
     "sortOrder": 12428
   },
