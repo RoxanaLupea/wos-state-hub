@@ -933,6 +933,7 @@
     "color": "#F0B86A",
     "colorEnd": "#C47E34",
     "icon": "gift",
+    "imageFile": "packs/pet",
     "sortOrder": 65
   },
   {
@@ -941,6 +942,7 @@
     "color": "#7CC8F0",
     "colorEnd": "#3E8CC9",
     "icon": "gift",
+    "imageFile": "packs/artisans-trove",
     "sortOrder": 66,
     "packsByGrade": true,
     "packGradePictures": "packs/artisans-trove-gear-"
@@ -951,6 +953,7 @@
     "color": "#7CC8F0",
     "colorEnd": "#3E8CC9",
     "icon": "gift",
+    "imageFile": "packs/artisans-trove",
     "sortOrder": 66,
     "packsByGrade": true
   },
