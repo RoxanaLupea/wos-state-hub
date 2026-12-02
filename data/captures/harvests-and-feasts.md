@@ -370,3 +370,8 @@ list ranking, bands Personal and Alliance).
   Custom Chest ×10; 600 Gear Boost Custom Chest ×15; 1,000 Gear Boost Custom Chest ×25. Gear Boost Custom Chest: "Gives one
   of the following rewards of your choice: Lucky Hero Gear Chest *10, Essence Stone *10, 100 Enhancement XP Component *20,
   Mithril *1".
+
+## Roxanne, 2 Dec 2026 02:37 local (from the game)
+- "The banquet pavilion lasts for another day": the Banquet Pavilion feast (alliances No. 4-10) runs one day longer than
+  the other venues, so to Thu 3 Dec 00:00 UTC instead of Wed 2 Dec.
+
