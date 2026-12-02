@@ -6,9 +6,6 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 ## In progress
 
-- Packs with versions (WSH-69, her yes 2 Dec): each pack has its own small version choice (crate + version's item,
-  glow on the selected one); built and pushed 2 Dec. Artisan's Trove Charms shows the Chief Gear chests until she says
-  whether its chests look the same.
 - Harvests and Feasts is done (2 Dec); what it left open: notes/events/harvests-and-feasts.md.
 - NOW / NEXT UP cards: full names, what doesn't fit its line shrinks to 9 px (WSH-67, live 2 Dec). Redesign later: WSH-68.
 
@@ -40,7 +37,7 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 ## Waiting on her
 
-- Artisan's Trove (2 Dec): do Charms' chests look like Chief Gear's? Her 1458 screenshot of 2 Dec ("An Apprentice's
+- Artisan's Trove (2 Dec; the pack versions are live, WSH-69 done): Charms shows Chief Gear's chests for now. Do Charms' chests look like Chief Gear's? Her 1458 screenshot of 2 Dec ("An Apprentice's
   Work · Sublime", book, scroll, Enhancement XP Component) differs from the site's Chief Gear Sublime and is not in the
   catalog; the game says "One purchase available per grade!", so all 3 versions may be buyable, not one.
 
