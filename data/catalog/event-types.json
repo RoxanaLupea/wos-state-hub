@@ -350,6 +350,7 @@
   },
   {
     "id": "armament-fc",
+    "sameRowAs": "armament-plan",
     "category": "personal",
     "color": "#B5835E",
     "colorEnd": "#8C5E44",
@@ -380,6 +381,7 @@
   },
   {
     "id": "officer-charm",
+    "sameRowAs": "officer-stone",
     "category": "personal",
     "color": "#A0704E",
     "colorEnd": "#D0A84A",
@@ -940,6 +942,7 @@
   },
   {
     "id": "artisans-trove-gear",
+    "sameRowAs": "artisans-trove-charms",
     "category": "packs",
     "color": "#7CC8F0",
     "colorEnd": "#3E8CC9",
@@ -1038,6 +1041,7 @@
   {
     "id": "dawn-of-wisdom",
     "category": "packs",
+    "sameRowAs": "dawn-market",
     "color": "#E07A6A",
     "colorEnd": "#A8433A",
     "icon": "gift",

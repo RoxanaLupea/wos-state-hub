@@ -33,6 +33,8 @@ export interface EventType {
   subEventNotLinked?: boolean;
   // A part that also runs on its own (Kasia's Wish House): a run is the part only inside a run of partOf.
   alsoStandalone?: boolean;
+  // Another version of this event: shares its row on the calendar when both run in the same week.
+  sameRowAs?: string;
   groupCount?: string;
   detailsOnly?: string;
   // 'yes' when the event's times of each day are shown as one line of times
@@ -285,6 +287,13 @@ export function partsOf(id: string): string[] {
 // Which bigger event each one is a part of, so a part follows its parent's moves.
 export const partOfByEventTypeId = new Map<string, string | null>(
   eventTypes.map(eventType => [eventType.id, eventType.partOf ?? null])
+);
+
+// The event whose calendar row each version shares (Roxanne, 3 Dec: the two Dawns "are probably a different version
+// of the same event ... display them on the same row when we have both in the same week"; "The 2 artisans should be
+// on the same row too"; "all pairs should be displayed together").
+export const sameRowAsByEventTypeId = new Map<string, string>(
+  eventTypes.filter(eventType => eventType.sameRowAs).map(eventType => [eventType.id, eventType.sameRowAs as string])
 );
 
 // Parts that also run on their own (Roxanne, 2 Dec: Kasia "is a standalone event too, so it would have the kasia bear

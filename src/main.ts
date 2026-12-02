@@ -36,7 +36,7 @@ import { allianceTimesPage, statePage } from './ui/state-page.ts';
 import { loadDateChanges, loadSchedules, loadSettings } from './data/schedules.ts';
 import {
   categoryOf, dayNameOf, eventStepsByEventType, eventTypeById, eventTypeColor, eventTypeName, eventTypeShortName, eventTypeStageName, wholeEventTypeOf,
-  isDetailsOnly, partOfByEventTypeId, alsoStandaloneEventTypeIds, phaseName, phaseNameForDay, phaseShortName, phasesByEventType,
+  isDetailsOnly, partOfByEventTypeId, sameRowAsByEventTypeId, alsoStandaloneEventTypeIds, phaseName, phaseNameForDay, phaseShortName, phasesByEventType,
   phaseNote, pointSourcesForDay, seasonOf, showsTimesInLine, sortOrderOf, stepDetail, stepLabel, stepNote,
   rewardsOf
 } from './data/catalog.ts';
@@ -291,7 +291,7 @@ function weekRowOptions() {
   return {
     pieceOptions: {
       daySegmentsOf: (bar: Bar) => daySegments(bar, dayNameOf),
-      partOfByEventTypeId, categoryOf, categoryOrder: CATEGORY_ORDER, sortOrderOf,
+      partOfByEventTypeId, sameRowAsByEventTypeId, categoryOf, categoryOrder: CATEGORY_ORDER, sortOrderOf,
       phaseNameOf: phaseName, phaseShortNameOf: phaseShortName
     },
     barOptions: { partOfByEventTypeId, lit: null, litKeys: litEventKeys() },
