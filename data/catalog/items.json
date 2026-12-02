@@ -1351,10 +1351,12 @@
     "imageFile": "items/rally-chef.png"
   },
   {
-    "id": "rally-3-day"
+    "id": "rally-3-day",
+    "imageFile": "items/permanent-city-skin-harvest.png"
   },
   {
-    "id": "rally-city-skin-14d"
+    "id": "rally-city-skin-14d",
+    "imageFile": "items/permanent-city-skin-harvest.png"
   },
   {
     "id": "troop-up-lancer",
