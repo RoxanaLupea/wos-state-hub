@@ -697,6 +697,24 @@ const PACK_RARITY_COLORS: [string, string][] = [['Common', 'green'], ['Classic',
 // the picker, a colour per grade word, the Extra Course table before the rewards, and the cards alone.
 interface PackChoice { bands?: (band: string) => boolean; grade?: number; colours?: Record<string, string>; table?: boolean; cardsOnly?: boolean }
 
+// The three pick slots of a custom chest and its pop-up: each choice with its amount and a box to tick, up to three, and
+// Confirm, which puts the picks in the slots (main.ts). The pop-up is the Reward Rates sheet, so it looks like the site.
+const SWAP_MARK = '<svg class="pick-swap" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12l-3-3M20 15H8l3 3" ' +
+  'fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// The slots go in the card; the pop-up right after the card, outside it, so nothing of the card's layout reaches it.
+const PICK_SHEET_SPLIT = '<!--pick-sheet-->';
+function pickSlots(band: string, choices: RewardRow[]): string {
+  const slot = plainRewardTile({ ...choices[0], itemId: 'pick-slot', tile: 'none', quantity: 0 });
+  const rows = choices.map(choice => `<label class="rates-row pick-row">${plainRewardTile(choice)}` +
+    `<span class="rates-name">${escapeForPage(itemName(choice.itemId) + ' ×' + choice.quantity.toLocaleString('en-US'))}</span>` +
+    `<input type="checkbox" class="pick-tick" data-pick-tick></label>`).join('');
+  return `<span class="pack-line pick-slots" data-pick-slots data-empty-slot="${escapeForPage(slot)}" data-swap="${escapeForPage(SWAP_MARK)}">` +
+    [0, 1, 2].map(() => `<button type="button" class="pick-open" data-pick-open aria-label="Select items">${slot}</button>`).join('') + '</span>' +
+    PICK_SHEET_SPLIT + ratesSheet('Select Items', '', `<div class="rates-section">${rows}</div>` +
+      '<div class="pick-confirm-line"><button type="button" class="primary-button" data-pick-confirm>Confirm</button></div>')
+      .replace('<dialog class="rates-box"', `<dialog class="rates-box pick-box" data-pick-band="${escapeForPage(band)}"`);
+}
+
 function packsFold(eventTypeId: string, only: PackChoice = {}): string {
   const rows = rewardsOf(eventTypeId, 'pack').filter(row => !only.bands || only.bands(row.band));
   if (!rows.length) return '';
@@ -753,10 +771,16 @@ function packsFold(eventTypeId: string, only: PackChoice = {}): string {
     // A pack of 5 has them on one line (Roxanne, 30 Nov: "Let's see how 5 on a line looks for 5", then "Yes").
     let perLine = count === 5 ? 5 : layout === 'side' ? 3 : count <= 9 || layout === 'tall' ? 4 : 5;
     const lines: RewardRow[][] = [];
+    // A custom chest, 3 by 2 as in the game: the three "+" slots on top, the fixed rewards under them. A slot opens the
+    // choices in the site's pop-up; the picks fill the slots, each with the swap mark (Roxanne, 2 Dec: "3x2 and instead
+    // the pop-up should match the site style and also let me pick which one i want and fill those 3 boxes with my picks
+    // like it would in game with a swap icon").
+    let picker = '';
+    let pickSheet = '';
     if (choices.length) {
-      const picks: RewardRow = { ...choices[0], itemId: 'pick-slot', tile: 'none', quantity: 3 };
-      lines.push([picks].concat(choices), tiles);
-      perLine = Math.min(5, Math.max(...lines.map(line => line.length)));
+      perLine = 3;
+      lines.push([], tiles);
+      [picker, pickSheet] = pickSlots(band, choices).split(PICK_SHEET_SPLIT);
     } else for (let start = 0; start < tiles.length; start += perLine) lines.push(tiles.slice(start, start + perLine));
     const gemsText = gems ? `${gemsUrl ? `<img src="${escapeForPage(gemsUrl)}" alt="">` : ''}` +
       `${escapeForPage(gems.quantity.toLocaleString('en-US'))}` : '';
@@ -767,7 +791,7 @@ function packsFold(eventTypeId: string, only: PackChoice = {}): string {
       (price && price.quantity > 0 ? '<span class="shop-price pack-price">' +
         (pointsUrl ? `<img src="${escapeForPage(pointsUrl)}" alt="${escapeForPage(itemName('top-up-points'))}">` : '') +
         `${escapeForPage(price.quantity.toLocaleString('en-US'))}</span>` : '');
-    const itemLines = lines.map(line => `<span class="pack-line">${line.map(rewardTile).join('')}</span>`).join('');
+    const itemLines = lines.map(line => line.length ? `<span class="pack-line">${line.map(rewardTile).join('')}</span>` : picker).join('');
     const gradeClass = only.grade !== undefined ? ` grade-${only.grade}` : grades.length ? ` grade-${grades.indexOf(gradeOf(band))}` : '';
     // No title on the cards; a pack's grade shows in its colour, green, blue, purple, then orange, as the game colours
     // its Common to Mythic packs (Roxanne, 30 Nov: "no titles for the cards, but also they will follow the colours,
@@ -781,7 +805,7 @@ function packsFold(eventTypeId: string, only: PackChoice = {}): string {
       `<b>×${table.quantity}</b></span><span class="pack-plus">+</span>` : '';
     return `<div class="pack-card pack-${layout} pack-per-${perLine}${gradeClass}${colorClass}${table ? ' pack-with-table' : ''}">` + SHOP_CAP +
       `<span class="pack-body"><span class="pack-items">${table ? tableHtml + `<span class="pack-table-items">${itemLines}</span>` : itemLines}</span>` +
-      `<span class="pack-buy">${buy}</span></span></div>`;
+      `<span class="pack-buy">${buy}</span></span></div>` + pickSheet;
   });
   if (only.cardsOnly) return cards.join('');
   return `<details open><summary>${bands.length > 1 ? 'Packs' : 'Pack'}</summary>` +
@@ -1998,8 +2022,11 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
   const tabActions = openTab ? options.tabActions?.[openTab.id] ?? '' : '';
   // A timeline alone draws no tab line; any other tab names itself on the tab line, as
   // it does beside other tabs (and its edit button sits there).
+  // A pack's only page is its packs: no tab line or heading over them (Roxanne, 2 Dec: "they don't need the packs tab,
+  // because they are packs").
+  const packsOnly = shownTabs.length === 1 && shownTabs[0].id === 'pack' && eventTypeById(eventTypeId)?.category === 'packs';
   const showsTabLine = pickedPart ? shownTabs.length > 1 : shownTabs.length > 1 || Boolean(tabActions) ||
-    (shownTabs.length === 1 && shownTabs[0].id !== 'timeline');
+    (shownTabs.length === 1 && shownTabs[0].id !== 'timeline' && !packsOnly);
   const tabRow = showsTabLine
     ? `<div class="info-tabs${pickedPart ? ' part-sections' : ''}" role="tablist" style="--tab-color:${escapeForPage(color)}">` + shownTabs.map(tab =>
         `<button type="button" class="info-tab" role="tab" data-info-tab="${escapeForPage(tabKey(tab.id))}"` +
@@ -2012,7 +2039,7 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
     : openTab.id === 'timeline' ? timelineHtml
       : `<div class="event-folds" style="--fold-color:${escapeForPage(color)}">` +
         `<div class="points-list tab-page ${openTab.id}-tab">` +
-        (showsTabLine || pickedFestivalTab || pickedPart ? '' : `<h3 class="tab-page-title">${escapeForPage(openTab.label)}</h3>`) +
+        (showsTabLine || pickedFestivalTab || pickedPart || packsOnly ? '' : `<h3 class="tab-page-title">${escapeForPage(openTab.label)}</h3>`) +
         `${openTab.html}</div></div>`;
 
   const factsHtml = facts.length

@@ -1404,3 +1404,14 @@
 
 /* A chest the player picks one item from: its tile is a button that opens the Reward Rates sheet with the choices. */
 .chest-open { display: inline-flex; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+
+/* A custom chest's pick slots: buttons with the "+" until a pick fills them; a filled slot carries the swap mark in its
+   bottom left corner, as in the game. */
+.pick-open { display: inline-flex; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.pick-open .reward-tile { position: relative; }
+.pick-swap { position: absolute; left: 3px; bottom: 3px; width: 16px; height: 16px; color: #fff;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.8)); }
+.pick-row { cursor: pointer; }
+.pick-row .rates-name { flex: 1; }
+.pick-tick { flex: none; width: 22px; height: 22px; accent-color: var(--event-color); cursor: pointer; }
+.pick-confirm-line { display: flex; justify-content: center; padding: 14px 0 4px; }

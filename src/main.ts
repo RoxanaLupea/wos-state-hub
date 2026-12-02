@@ -2153,9 +2153,33 @@ const FADING_BOXES = '.event-page-body, .rates-scroll, .day-panel, .calendar-pan
 // Reward Rates (Kasia's Wish House): the "i" opens its dialog; the cross or a tap outside it closes it.
 document.addEventListener('click', event => {
   const target = event.target as HTMLElement;
-  const opener = target.closest<HTMLElement>('[data-rates-open]');
+  // A custom chest: a ticked box beyond the third is taken back; Confirm puts the picks in the three slots, each with
+  // the swap mark, and closes the pop-up; a slot opens the pop-up again to swap (Roxanne, 2 Dec).
+  const tick = target.closest<HTMLInputElement>('[data-pick-tick]');
+  if (tick) {
+    const box = tick.closest('dialog');
+    if (tick.checked && box && box.querySelectorAll('[data-pick-tick]:checked').length > 3) tick.checked = false;
+    return;
+  }
+  const confirm = target.closest<HTMLElement>('[data-pick-confirm]');
+  if (confirm) {
+    const box = confirm.closest('dialog');
+    const slots = box?.previousElementSibling?.querySelector('[data-pick-slots]');
+    if (box instanceof HTMLDialogElement && slots instanceof HTMLElement) {
+      const picked = Array.from(box.querySelectorAll<HTMLInputElement>('[data-pick-tick]:checked'))
+        .map(one => one.closest('.pick-row')?.querySelector('.reward-tile')?.outerHTML ?? '');
+      Array.from(slots.querySelectorAll<HTMLElement>('[data-pick-open]')).forEach((slot, index) => {
+        slot.innerHTML = picked[index] ? picked[index].replace(/<\/span>$/, (slots.dataset.swap ?? '') + '</span>') : slots.dataset.emptySlot ?? '';
+        slot.classList.toggle('picked', Boolean(picked[index]));
+      });
+      box.close();
+    }
+    return;
+  }
+  const pickOpener = target.closest<HTMLElement>('[data-pick-open]');
+  const opener = pickOpener ?? target.closest<HTMLElement>('[data-rates-open]');
   if (opener) {
-    const dialog = opener.nextElementSibling;
+    const dialog = pickOpener ? pickOpener.closest('.pack-card')?.nextElementSibling : opener.nextElementSibling;
     if (dialog instanceof HTMLDialogElement) {
       // On a computer it covers the event card; on a phone it comes up from the bottom (event-panel.css).
       const card = opener.closest<HTMLElement>('.event-page');
