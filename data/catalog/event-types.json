@@ -917,6 +917,7 @@
     "color": "#7FB8F0",
     "colorEnd": "#4F86D6",
     "icon": "star",
+    "imageFile": "hero-ascension-training",
     "sortOrder": 63
   },
   {
@@ -1006,6 +1007,7 @@
     "color": "#D49AE0",
     "colorEnd": "#9A5AB0",
     "icon": "gift",
+    "imageFile": "packs/custom-artistry-chest",
     "sortOrder": 72
   },
   {

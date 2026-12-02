@@ -184,3 +184,5 @@ her-pictures/<folder>/.
   bountiful-banqueter.png (the dark tower with the turkey): three of the five choices in Custom City Skin: Harvest
   (her-pictures/harvests-and-feasts/, 2 Dec). The fourth skin, Golden Kingdom Ruins, is
   items/permanent-city-skin-harvest.png; the fifth choice is Mythic General Hero Shard ×100.
+- public/images/events/hero-ascension-training.png and public/images/packs/custom-artistry-chest.png, their logos
+  (her-pictures/packs/, 2 Dec).
