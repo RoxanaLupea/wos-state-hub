@@ -3,7 +3,9 @@
 Applies to every event and page. A page or event never draws this element another way; an event's own file says only where it differs.
 
 ## Decisions
-
+- When a pack repeats (Roxanne, 2 Dec): a pack gets a repeat on the calendar when WoSTools gives it a period ("They
+  should if that site has a period for them, if not we're gonna make them repeat when we see them next time"), marked
+  estimated. WoSTools' packs carry no period of their own: a period is read from the days it saw them.
 - Deals and Packs (25 Nov): "This is part of deals, idk why or how these work, we'll keep them separate and decide if we want to merge them, deals might be tied to missions in game, packs we just buy them". Packs are what is bought in the Top-up Center.
 - Merchant tab (27 Nov): "merchant has to be separate from rewards because many events have one",
   "including TAL ... there's a shop for both types of tickets". Merchants and shops are a tab of their
