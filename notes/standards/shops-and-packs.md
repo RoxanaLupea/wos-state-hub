@@ -3,6 +3,9 @@
 Applies to every event and page. A page or event never draws this element another way; an event's own file says only where it differs.
 
 ## Decisions
+- Rise of the City (Roxanne, 2 Dec): "This is a pack for new cities so we'll ignore it".
+- Journey Treasures and Endless Wayfarer (Roxanne, 2 Dec): "These are always on, one month long, I am not sure we want to
+  show them". Not on the site; their logos are in public/images/events/.
 - When a pack repeats (Roxanne, 2 Dec): a pack gets a repeat on the calendar when WoSTools gives it a period ("They
   should if that site has a period for them, if not we're gonna make them repeat when we see them next time"), marked
   estimated. WoSTools' packs carry no period of their own: a period is read from the days it saw them.

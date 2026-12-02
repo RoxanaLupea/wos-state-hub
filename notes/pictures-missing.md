@@ -96,3 +96,4 @@ name was not shown.
 - Submissions: GIFs for approved, rejected, and each column when empty.
 - A player picture that fails to load: her own pictures (sketched animals peeking from an
   edge) to replace the current one.
+- Pet Food (Custom Pet Chest's choices, 2 Dec): no picture yet; the site draws the "?" tile.
