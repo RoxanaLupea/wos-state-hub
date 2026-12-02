@@ -26,12 +26,12 @@ file whenever something here changes. She tells you what to do next; do only tha
   different boxes with versions like the other one for experts".
 - Her 1 Dec 02:05-02:06 screenshots, not filed: Frostfire Mine (guide, rewards, overview, registration times). Its
   Top-up Center shots (02:06-02:08) are read: Dawn of Wisdom's 20 packs are in the catalog (2 Dec).
-- Packs (2 Dec, her ask: fill in what is missing): left are Custom Armament Chest contents and Artisan's Trove Chief Gear
-  after its first pack (Charms is complete, 2 Dec; neither is on WoSTools; for Artisan's Trove try Torxim and the WOS Wiki, her 2 Dec). Exclusive Gear Enhancement, Troops Training and Chief Stamina tiers are in (WoSTools).
-  Before any pack work, read the Decisions at the top of notes/standards/shops-and-packs.md
-  (packs she ignores). Her (2 Dec): Chief Gear after pack 1 and the Custom Armament Chest wait for her screenshots
-  (she doesn't have them; not online, so not known). Exclusive Gear Enhancement 2–5, Troops Training and Chief Stamina
-  limits: not known, she doesn't know either.
+- Packs: Exclusive Gear Enhancement, Troops Training and Chief Stamina tiers are in (WoSTools). Before any pack work,
+  read the Decisions at the top of notes/standards/shops-and-packs.md (packs she ignores).
+- Parked, never raised (her, 3 Dec: "you could be waiting for weeks, no point in mentioning them every time"): Artisan's
+  Trove Chief Gear after pack 1 and the Custom Armament Chest (her screenshots, she doesn't have them); limits of
+  Exclusive Gear Enhancement 2–5, Troops Training and Chief Stamina (not known). She brings them up when she has them.
+- Her Christmas event screenshots: parked, too costly to go through now (3 Dec).
 - Artisan's Trove Charms chests: each pack its own (iron, silver, gold, red, blue), from her 12 pictures (3 Dec).
 - Icefire Warhymn League, branch wip-icefire: redo its timeline on TAL's model; on her yes merge (Jira WSH-59). Its dates
   come from her 1252 account; whether 1458 runs it the same days is not known.
@@ -44,7 +44,7 @@ file whenever something here changes. She tells you what to do next; do only tha
 ## Waiting on her
 
 - Artisan's Trove Charms (2 Dec): all 5 packs × 3 versions live from her 15 screenshots, with her crates and blue
-  chests. The 5 crates are also Dawn of Wisdom's last item (her, 2 Dec); their name is not seen. Chief Gear still has its first pack only.
+  chests. The 5 crates are also Dawn of Wisdom's last item (her, 2 Dec); their name is not seen.
 - Cut twice, or already pictured? (asked 2 Dec; her, 2 Dec: she needs to see them, so it waits for a review of all
   items together when she has more credits; don't ask again before that): the grey "?" chest (Foundry item-chest, Fishing item-chest,
   svs-hero-chest), the castle on a pad (Foundry item-statue, svs-castle-item), the gold ticket (Foundry item-ticket,

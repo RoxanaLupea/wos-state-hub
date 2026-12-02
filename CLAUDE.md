@@ -89,6 +89,8 @@ already does it and reuse it as it is.
   wrong, say so in one or two sentences and ask. When she sends an example, follow it closely.
 - What she asked for is decided: never list it as open, never ask what her words already answer.
 - One question per message, and only when it is truly open.
+- What waits on something she doesn't have (screenshots, unknown limits) is parked in notes/work.md and never raised
+  again; she brings it up (3 Dec: "you could be waiting for weeks, no point in mentioning them every time").
 - When she says "me" about who may do something, she means admins; "owner" means locked to the owner.
 - A change to one or two pages is made and shown, never asked about first. A whole feature (a new tab, a new
   element, new data shown) is discussed with her before anything is built.
