@@ -18,6 +18,10 @@ Nothing. Harvests and Feasts is done (2 Dec); what it left open: notes/events/ha
   version"; its packs are Expert Treasure Packs 1-5, five crates). Its logo and crates are in public/images/packs/.
   WoSTools saw the Expert Treasure packs on 3 Nov, 17-18 Nov and 2 Dec (every 2 weeks, Tue-Wed), and her screenshot has
   Dawn of Wisdom ending 3 Dec 00:00 UTC; Dawn Market runs Fri-Sun every 2 weeks, so they look like two events (2 Dec).
+  Dawn Market (her screenshot 2 Dec, screenshots branch packs/2026-12-02-dawn-market-gleam-of-hope.png): its tab logo is red
+  boxes with a gear; "you can purchase 1 Pack from each category"; 5 packs (Gleam of Hope first), each in 4 versions shown
+  as the grey crate with an item on it (fire crystal, a stone, a scroll, a gear part). Her words: "This also has the 5
+  different boxes with versions like the other one for experts".
 - Her 1 Dec 02:00-02:08 screenshots, not filed: Frostfire Mine (guide, rewards, overview, registration times) and Dawn of
   Wisdom (Top-up Center, Expert Treasure Packs 1-5, ends 3 Dec 00:00 UTC).
 - Icefire Warhymn League, branch wip-icefire: redo its timeline on TAL's model; on her yes merge (Jira WSH-59). Its dates
