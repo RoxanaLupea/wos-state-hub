@@ -576,8 +576,15 @@ export function itemLabel(itemId: string): string {
   return fillGeneration(text['item.' + itemId + '.label'] ?? '', todayNumber());
 }
 
-const itemsById = new Map((itemRows as { id: string; imageFile?: string; kind?: string }[])
+export interface ItemChoice { itemId: string; quantity: number }
+
+const itemsById = new Map((itemRows as { id: string; imageFile?: string; kind?: string; choices?: ItemChoice[] }[])
   .map(item => [item.id, item]));
+
+// A chest the player opens to pick one item (Custom City Skin: Harvest): what it offers, in the game's order.
+export function itemChoices(itemId: string): ItemChoice[] {
+  return itemsById.get(itemId)?.choices ?? [];
+}
 
 // A hero's shards without an item of their own use the hero's shard picture.
 export function itemImageFile(itemId: string): string {
