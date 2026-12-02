@@ -202,10 +202,11 @@ her-pictures/<folder>/.
   epic-expedition-skill-manual (purple book with swords), speedup-healing (both healing speedups), counter-recon-2h (the
   tower with green waves), pet-food, random-teleporter (the "?" on the pad), deployment-recall (the soldier with the green
   arrow, her 2 Dec; the Harvest Rally's "infantry with a green arrow" uses the same picture). Which book is which, and the tower as Counter-recon, are Claude's reading: to check.
-- public/images/packs/artisans-trove-crate-{grey,green,blue,purple,gold}.png: the crates of Artisan's Trove Charms'
-  5 packs, cut from her clean pictures (her-pictures/artisans-trove/2026-12-02-crate-*.jpg, 2 Dec); the same art as the
-  Wishful Crates. packs/artisans-trove-charms-{classic,exquisite,sublime}.png: pack 5's blue chest in its 3 versions
-  (her-pictures/artisans-trove/2026-12-02-charms-*.jpg), shown in the crates' corner. Which chest is which version was
-  matched by Claude to her screenshots IMG_2613-2615; she checks. Classic was first cut in sticker mode, which took out its silver
+- public/images/packs/artisans-trove-charms-{classic,exquisite,sublime}.png: pack 5's blue chest in its 3 versions, cut
+  from her clean pictures (her-pictures/artisans-trove/2026-12-02-charms-*.jpg, 2 Dec), shown alone as Charms' version
+  choice on every pack. Which chest is which version was matched by Claude to her screenshots IMG_2613-2615; she checks.
+  Classic was first cut in sticker mode, which took out its silver frame ("the image is ruined"); re-cut whole. Her
+  rule: "You have a good quality image, you only need to crop it". Her 5 crates (2026-12-02-crate-*.jpg) are the
+  Wishful Crates' pictures; not used on the site (Claude had put them behind the chests, which she did not ask for). Classic was first cut in sticker mode, which took out its silver
   frame ("the image is ruined", 2 Dec); re-cut in dish mode, whole. Her rule: "You have a good quality image, you only
   need to crop it".

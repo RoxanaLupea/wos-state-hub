@@ -44,9 +44,9 @@ export interface EventType {
   packTierPictures?: string[];
   // The item each version adds in the crate's corner, by version name (the game's crates: a fire crystal, a stone...).
   packVersionItems?: Record<string, string>;
-  // Where each version's own picture is: this folder and name followed by the version, as in
-  // packs/artisans-trove-gear-classic. With no crates it is the version's whole picture; with crates it goes in the
-  // crate's corner, as an item would.
+  // Where each version's own picture is when there is no crate: this folder and name followed by the version, as in
+  // packs/artisans-trove-gear-classic. Artisan's Trove's versions are their chests alone, no crate (Roxanne, 2 Dec:
+  // "it was just the chest. You added the big crate by yourself").
   packVersionPictures?: string;
   // A second colour the bar fades from, when the game gives the event one.
   timelineColor?: string;
