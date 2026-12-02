@@ -191,3 +191,4 @@ her-pictures/<folder>/.
   the game's name not seen yet) and items/mercenary-contract.png, the horn that pays for help requests, now her clean
   picture (her-pictures/mercenary-prestige/, 2 Dec).
 - public/images/events/journey-treasures.png, Journey Treasures' logo (her-pictures/deals/, 2 Dec); the event is not on the site yet.
+- public/images/events/endless-wayfarer.png, Endless Wayfarer's logo (her-pictures/deals/, 2 Dec); the event is not on the site yet.
