@@ -18403,7 +18403,7 @@
     "list": "combatant",
     "band": "",
     "section": "personal-win",
-    "itemId": "foundry-puzzle-piece",
+    "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 2,
     "sortOrder": 1716
@@ -18480,7 +18480,7 @@
     "list": "combatant",
     "band": "",
     "section": "personal-win",
-    "itemId": "foundry-puzzle-piece",
+    "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 4,
     "sortOrder": 1723
@@ -18557,7 +18557,7 @@
     "list": "combatant",
     "band": "",
     "section": "personal-win",
-    "itemId": "foundry-puzzle-piece",
+    "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 6,
     "sortOrder": 1730
@@ -18634,7 +18634,7 @@
     "list": "combatant",
     "band": "",
     "section": "personal-win",
-    "itemId": "foundry-puzzle-piece",
+    "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 8,
     "sortOrder": 1737
@@ -18711,7 +18711,7 @@
     "list": "combatant",
     "band": "",
     "section": "personal-win",
-    "itemId": "foundry-puzzle-piece",
+    "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 10,
     "sortOrder": 1744
@@ -18788,7 +18788,7 @@
     "list": "combatant",
     "band": "",
     "section": "personal-lose",
-    "itemId": "foundry-puzzle-piece",
+    "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 1,
     "sortOrder": 1751
@@ -18854,7 +18854,7 @@
     "list": "combatant",
     "band": "",
     "section": "personal-lose",
-    "itemId": "foundry-puzzle-piece",
+    "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 2,
     "sortOrder": 1757
@@ -18920,7 +18920,7 @@
     "list": "combatant",
     "band": "",
     "section": "personal-lose",
-    "itemId": "foundry-puzzle-piece",
+    "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 3,
     "sortOrder": 1763
@@ -18997,7 +18997,7 @@
     "list": "combatant",
     "band": "",
     "section": "personal-lose",
-    "itemId": "foundry-puzzle-piece",
+    "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 4,
     "sortOrder": 1770
@@ -19074,7 +19074,7 @@
     "list": "combatant",
     "band": "",
     "section": "personal-lose",
-    "itemId": "foundry-puzzle-piece",
+    "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 5,
     "sortOrder": 1777

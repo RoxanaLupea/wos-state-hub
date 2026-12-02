@@ -40,7 +40,7 @@ background taken off.
 | File | What | From |
 |---|---|---|
 | item-statue.png | the statue on a purple tile (alliance rewards) | 2026-11-27-rewards-1-expert-alliance-left.png |
-| item-puzzle-piece.png | the orange puzzle piece (personal rewards) | 2026-11-27-rewards-3-personal-win-left.png |
+| item-puzzle-piece.png | the orange puzzle piece (personal rewards); it is the Mythic General Hero Shard, which had its picture already (her, 2 Dec): the rewards now use that item | 2026-11-27-rewards-3-personal-win-left.png |
 | item-chest.png | the grey chest with a "?" (personal rewards) | 2026-11-27-rewards-3-personal-win-left.png |
 | item-ticket.png | the gold ticket (personal rewards) | 2026-11-27-rewards-4-personal-win-right.png |
 
