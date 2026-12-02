@@ -1420,4 +1420,7 @@
 .pick-box:focus { outline: none; }
 .pick-grid { display: grid; grid-template-columns: repeat(4, 52px); gap: 8px; }
 .pick-grid .reward-tile { width: 52px; height: 52px; border-radius: 10px; border-width: 2px; }
+/* The amounts big enough to read at a glance (Roxanne, 2 Dec: "aren't the quantities in the popup kinda small?"). */
+.pick-grid .reward-tile .tile-qty { font-size: 15px; font-weight: 800; }
+.pick-grid .reward-tile .tile-top { font-size: 11px; }
 .pick-choice:focus, .pick-open:focus { outline: none; }
