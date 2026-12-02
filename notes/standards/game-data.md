@@ -13,6 +13,9 @@ Applies to every event and page. A page or event never draws this element anothe
     Feasts 2026 on Tuesday; Lunar New Year 2025, Halloween 2025, Easter 2026 on Wednesday); the two others (Lunar New
     Year 2026 on a Sunday, Moonlight Festival 2026 on a Monday) come from guide sites. Lunar New Year fits least: in 2025
     it started a week before the holiday.
+  - Why a rule (2 Dec, her words): "Since the game is in it's first year's i am assuming they will start following
+    patterns now even if they were random in the first 2 years". The rule is meant to live in the schedule "exactly like
+    we have foundry every 2 weeks".
 
 ## Dates and packs from the game
 
