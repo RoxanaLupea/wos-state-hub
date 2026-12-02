@@ -1299,9 +1299,6 @@
 .fe-reward .reward-tile { width: 100%; height: auto; aspect-ratio: 1; }
 .fe-reward small { font-size: 10.5px; font-weight: 700; color: var(--text-muted); }
 /* Harvests and Feasts' Packs: their timeline, a line each, the logo where it starts. */
-.pk-tree { margin: 2px 0 10px; }
-.pk-row { display: grid; grid-template-columns: 78px 20px 20px 20px 8px minmax(0, 1fr); align-items: center; min-height: 46px; }
-.pk-label { font-size: 13.5px; font-weight: 700; white-space: nowrap; }
 .pk-line { position: relative; align-self: stretch; }
 .pk-line::before, .pk-line::after { content: ''; position: absolute; left: 9px; width: 3px; background: var(--c); display: none; }
 .pk-line::before { top: 0; bottom: 50%; }

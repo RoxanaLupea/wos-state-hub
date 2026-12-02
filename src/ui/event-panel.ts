@@ -1537,31 +1537,15 @@ function rowsByLabel(rows: RewardRow[]): [string, RewardRow[]][] {
 // it starts), then the pack picker packs with types use, its logos on top, and the pack cards we have.
 function festivalPacksPage(): string {
   const packs = FESTIVAL.packs;
-  const dates = Array.from(new Set(packs.flatMap(pack => [pack.start, pack.end]))).sort();
-  const dayWords = (date: string) => {
-    const day = new Date(date + 'T00:00:00Z');
-    return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][day.getUTCDay()] + ' ' + day.getUTCDate() + ' ' +
-      ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][day.getUTCMonth()];
-  };
   const logo = (path: string) => `<img src="${escapeForPage(imageUrl(path))}" alt="">`;
-  const timeline = '<div class="pk-tree">' + dates.map(date => {
-    const cells = packs.map(pack => {
-      const state = pack.start === date ? 'start' : pack.end === date ? 'end' : pack.start < date && date < pack.end ? 'middle' : '';
-      return `<span class="pk-line${state ? ' ' + state : ''}" style="--c:${escapeForPage(pack.colour)}">` +
-        (state === 'start' ? `<span class="pk-logo">${logo(pack.logo)}</span><span class="pk-dot"></span>` : '') +
-        (state === 'end' ? '<span class="pk-cap"></span>' : '') + '</span>';
-    }).join('');
-    const label = packs.filter(pack => pack.start === date).map(pack => pack.name).join(', ');
-    return `<div class="pk-row"><span class="tree-when"><b>${escapeForPage(dayWords(date))}</b><span>00:00</span></span>${cells}` +
-      `<span class="pk-label">${escapeForPage(label)}</span></div>`;
-  }).join('') + '</div>';
   const picker = '<div class="pack-grades pk-picker">' + packs.map((pack, index) =>
     `<label class="pack-grade"><input type="radio" name="pack-grade-harvest-festival" class="grade-${index}"${index === 0 ? ' checked' : ''}>` +
     `${logo(pack.logo)}<span>${escapeForPage(pack.name)}</span></label>`).join('') + '</div>';
   const cards = packs.map((pack, index) => packsFold(pack.eventTypeId, { bands: band => !pack.bandStarts || band.startsWith(pack.bandStarts),
     grade: index, colours: pack.table ? FESTIVAL.packGradeColours : undefined, table: Boolean(pack.table), cardsOnly: true })).join('');
   const style = `--shop-a:${eventTypeColor('harvest-festival')};--shop-b:${eventTypeColorEnd('harvest-festival')}`;
-  return timeline + `<div class="pack-graded">${picker}<div class="pack-grid" style="${escapeForPage(style)}">${cards}</div></div>`;
+  // No timeline here: the packs' lines are on the event's own timeline (Roxanne, 2 Dec 02:12).
+  return `<div class="pack-graded">${picker}<div class="pack-grid" style="${escapeForPage(style)}">${cards}</div></div>`;
 }
 
 // The game's guaranteed-prize banner, at the top of the ranking (Roxanne, 1 Dec 20:03: "That's how we tell people that
