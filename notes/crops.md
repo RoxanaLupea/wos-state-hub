@@ -213,3 +213,7 @@ her-pictures/<folder>/.
 - public/images/items/snowflake-crate-{grey,green,blue,purple,gold}.png: the crate at the end of every Artisan's Trove
   Charms and Dawn of Wisdom pack, pack 1 to 5, cut from her clean pictures (her-pictures/artisans-trove/2026-12-02-
   crate-*.jpg). Her words (2 Dec): "those 5 crates are the missing items". Name not seen in game.
+
+# Christmas (3 Dec 2026): her picture
+- events/christmas.png: the Christmas tree with a gold star (sent 3 Dec 00:07, her-pictures/christmas/2026-12-03-christmas-logo.jpg),
+  cut in sticker mode; Christmas event logo.
