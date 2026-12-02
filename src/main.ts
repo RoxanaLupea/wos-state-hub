@@ -2169,6 +2169,16 @@ document.addEventListener('click', event => {
     Object.assign(pickBox.style, { left: left + 'px', top: place.bottom + 6 + 'px' });
     return;
   }
+  const reset = target.closest<HTMLElement>('[data-pick-reset]');
+  if (reset) {
+    for (const slots of Array.from(reset.closest('.event-page')?.querySelectorAll<HTMLElement>('[data-pick-slots]') ?? [])) {
+      for (const slot of Array.from(slots.querySelectorAll<HTMLElement>('[data-pick-open]'))) {
+        slot.innerHTML = slots.dataset.emptySlot ?? '';
+        slot.classList.remove('picked');
+      }
+    }
+    return;
+  }
   const choice = target.closest<HTMLElement>('[data-pick-choice]');
   if (choice) {
     const box = choice.closest('dialog');

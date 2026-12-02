@@ -1419,3 +1419,14 @@
 
 /* The swap mark shows once the tile is a pick in a slot, not in the pop-up. */
 .pick-open .pick-swap { display: block; }
+
+/* Clear the picks: the head's round button, like the "i", its right edge in line with the cards' (the cards are centred
+   in the head's width, at most 376px wide, with 17px on each side on a phone). Only once a card holds a pick. */
+.event-page-head:has(.pick-reset) { container-type: inline-size; }
+.pick-reset { display: none; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border-radius: 50%;
+  box-sizing: border-box; border: 2px solid color-mix(in srgb, var(--event-color) 70%, white); cursor: pointer; color: var(--text);
+  background: rgba(255, 255, 255, 0.08); margin-right: max(18px, calc((100cqw - 376px) / 2 + 1px)); }
+.pick-reset:hover { background: rgba(255, 255, 255, 0.16); }
+.pick-reset svg { width: 18px; height: 18px; }
+.event-page:has(.pick-open.picked) .pick-reset { display: inline-flex; }
+.pick-reset:focus { outline: none; }

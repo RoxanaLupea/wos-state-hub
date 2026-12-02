@@ -706,6 +706,14 @@ interface PackChoice { bands?: (band: string) => boolean; grade?: number; colour
 // had the items logo and quantities without the checkboxes and text, one click selects it"). main.ts opens and fills.
 const SWAP_MARK = '<svg class="pick-swap" viewBox="2.5 4.5 19 15" aria-hidden="true"><path d="M4 9h12l-3-3M20 15H8l3 3" ' +
   'fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// One button on the title line clears the picks of every card of the pack, shown once there is a pick (Roxanne, 2 Dec:
+// "one per the entire pack, on the title line, aligned right with the cards").
+const PICK_RESET = '<button type="button" class="pick-reset" data-pick-reset aria-label="Clear the picks"><svg viewBox="0 0 24 24" ' +
+  'aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.1-5M5 4v4h4" fill="none" stroke="currentColor" stroke-width="2.4" ' +
+  'stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+function hasPickPacks(eventTypeId: string): boolean {
+  return rewardsOf(eventTypeId, 'pack').some(row => row.section === 'choice');
+}
 // The slots go in the card; the pop-up right after the card, outside it, so nothing of the card's layout reaches it.
 const PICK_SHEET_SPLIT = '<!--pick-sheet-->';
 function pickSlots(choices: RewardRow[]): string {
@@ -2067,7 +2075,7 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
     // 27 Nov: "we are not gonna write tier").
     (options.tierLineHtml ?? '') +
     (factsInHead ? factsHtml : '') +
-    `</div><div class="row-buttons">${ratesInfo(headEventTypeId) ||
+    `</div><div class="row-buttons">${hasPickPacks(headEventTypeId) ? PICK_RESET : ''}${ratesInfo(headEventTypeId) ||
       [pickedPart?.id ?? '', ...partIds].filter(Boolean).map(ratesInfo).find(Boolean) || ''}` +
     `${options.headPencils}</div></div>` +
     // The other name, the event's note and this date's note go with the name, not in a tab.
