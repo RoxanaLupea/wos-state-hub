@@ -186,3 +186,4 @@ her-pictures/<folder>/.
   items/permanent-city-skin-harvest.png; the fifth choice is Mythic General Hero Shard ×100.
 - public/images/events/hero-ascension-training.png and public/images/packs/custom-artistry-chest.png, their logos
   (her-pictures/packs/, 2 Dec).
+- public/images/packs/combat-medic-pack.png, Combat Medic Pack's logo (her-pictures/packs/, 2 Dec).
