@@ -23,6 +23,12 @@ Live (1 Dec 22:05): Gourmet Quest, her four pictures, each card in peach glass w
 Live (1 Dec 22:36): the feast (venues as the game's map, names in the awnings, tables drawn, no rules); the Menu's two notes
 with the dates (alliance link on Dishes, feast eligibility on the Alliance ranking); the venues' pictures as ranking rewards.
 Open: notes/standards/game-data.md says notes name the weekday, never a date; she then asked for dates (22:29, 22:35).
+Live (2 Dec 02:13): Packs (picker without glow, logos without glow, Extra Course tables as large as the game's with the
+limit and price under them on the phone, no timeline of its own); the timeline with the packs' lines beside the main one,
+left to right Hope's Villa, Kasia then Extra Course on one line, Fertile Blessing (01:43); Kasia's circle; no "starts" row.
+Every festival part is now live. Still open: the Menu's and King of the Meadows' own lines on the timeline (17:53 review).
+Tyrant shows on the calendar (2 Dec 01:22, the detailsOnly flag removed), in its logo's navy into turquoise with a
+turquoise edge (borderColor, 01:37).
 
 The first special event; it "sets the tone for the rest". Facts: data/captures/harvests-and-feasts.md. Standard:
 notes/standards/event-panel.md, "One event, many tabs".
