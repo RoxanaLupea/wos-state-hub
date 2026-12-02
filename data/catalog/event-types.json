@@ -926,6 +926,7 @@
     "color": "#F08A8A",
     "colorEnd": "#C4505A",
     "icon": "gift",
+    "imageFile": "packs/mix-and-match",
     "sortOrder": 64
   },
   {
@@ -973,7 +974,6 @@
     "color": "#B8A0E8",
     "colorEnd": "#7A62C2",
     "icon": "gift",
-    "imageFile": "packs/custom-armament-chest",
     "sortOrder": 68
   },
   {

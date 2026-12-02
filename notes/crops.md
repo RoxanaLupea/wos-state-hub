@@ -192,4 +192,5 @@ her-pictures/<folder>/.
   picture (her-pictures/mercenary-prestige/, 2 Dec).
 - public/images/events/journey-treasures.png, Journey Treasures' logo (her-pictures/deals/, 2 Dec); the event is not on the site yet.
 - public/images/events/endless-wayfarer.png, Endless Wayfarer's logo (her-pictures/deals/, 2 Dec); the event is not on the site yet.
-- public/images/packs/custom-armament-chest.png, Custom Armament Chest's logo (her-pictures/packs/, 2 Dec).
+- public/images/packs/mix-and-match.png, Mix and Match's logo (her-pictures/packs/custom-armament-chest.jpg, named
+  before she said which it is, 2 Dec).
