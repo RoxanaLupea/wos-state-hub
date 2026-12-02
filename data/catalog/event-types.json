@@ -1031,7 +1031,16 @@
     "icon": "gift",
     "imageFile": "packs/troops-training-pack",
     "sortOrder": 74
+  },  {
+    "id": "dawn-of-wisdom",
+    "category": "packs",
+    "color": "#E07A6A",
+    "colorEnd": "#A8433A",
+    "icon": "gift",
+    "imageFile": "packs/dawn-of-wisdom",
+    "sortOrder": 75
   },
+
 
   {
     "id": "king-of-the-meadows",

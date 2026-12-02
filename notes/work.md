@@ -17,7 +17,8 @@ Nothing. Harvests and Feasts is done (2 Dec); what it left open: notes/events/ha
   Whether Dawn of Wisdom is a version of Dawn Market is not known (her, 2 Dec: "I don't know, it might be the expert
   version"; its packs are Expert Treasure Packs 1-5, five crates). Its logo and crates are in public/images/packs/.
   WoSTools saw the Expert Treasure packs on 3 Nov, 17-18 Nov and 2 Dec (every 2 weeks, Tue-Wed), and her screenshot has
-  Dawn of Wisdom ending 3 Dec 00:00 UTC; Dawn Market runs Fri-Sun every 2 weeks, so they look like two events (2 Dec).
+  Dawn of Wisdom ending 3 Dec 00:00 UTC; Dawn Market runs Fri-Sun every 2 weeks, so they look like two events (2 Dec). Added as its own pack, dawn-of-wisdom (her ask, 2 Dec);
+  its schedule (1-2 Dec, every 14 days, estimated) is not in the database yet: that write was blocked.
   Dawn Market (her screenshot 2 Dec, screenshots branch packs/2026-12-02-dawn-market-gleam-of-hope.png): its tab logo is red
   boxes with a gear; "you can purchase 1 Pack from each category"; 5 packs (Gleam of Hope first), each in 4 versions shown
   as the grey crate with an item on it (fire crystal, a stone, a scroll, a gear part). Her words: "This also has the 5

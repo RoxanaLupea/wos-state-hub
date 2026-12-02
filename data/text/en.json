@@ -11844,5 +11844,7 @@
   "eventType.chief-stamina-pack.name": "Chief Stamina Pack",
   "eventType.chief-stamina-pack.shortName": "Chief Stamina",
   "eventType.troops-training-pack.name": "Troops Training Pack",
-  "eventType.troops-training-pack.shortName": "Troops Training"
+  "eventType.troops-training-pack.shortName": "Troops Training",
+  "eventType.dawn-of-wisdom.name": "Dawn of Wisdom",
+  "eventType.dawn-of-wisdom.shortName": "Dawn of Wisdom"
 }
