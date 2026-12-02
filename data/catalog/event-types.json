@@ -958,7 +958,8 @@
     "imageFile": "packs/artisans-trove",
     "sortOrder": 66,
     "packsByVersion": true,
-    "packVersionPictures": "packs/artisans-trove-gear-"
+    "packTierPictures": ["packs/artisans-trove-crate-grey", "packs/artisans-trove-crate-green", "packs/artisans-trove-crate-blue", "packs/artisans-trove-crate-purple", "packs/artisans-trove-crate-gold"],
+    "packVersionPictures": "packs/artisans-trove-charms-"
   },
   {
     "id": "exclusive-gear-enhancement",

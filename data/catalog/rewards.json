@@ -50016,257 +50016,1369 @@
     "sortOrder": 8246
   },
   {
-    "id": "rw-artisans-trove-charms-pack-classic-charm-guide",
+    "id": "rw-artisans-trove-charms-pack-classic-an-apprentice-s-work-charm-guide",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Classic",
+    "band": "Classic · An Apprentice's Work",
     "itemId": "charm-guide",
     "tile": "orange",
     "quantity": 48,
-    "sortOrder": 8247
+    "sortOrder": 12407
   },
   {
-    "id": "rw-artisans-trove-charms-pack-classic-charm-design",
+    "id": "rw-artisans-trove-charms-pack-classic-an-apprentice-s-work-charm-design",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Classic",
+    "band": "Classic · An Apprentice's Work",
     "itemId": "charm-design",
     "tile": "orange",
     "quantity": 48,
-    "sortOrder": 8248
+    "sortOrder": 12408
   },
   {
-    "id": "rw-artisans-trove-charms-pack-classic-vip-points",
+    "id": "rw-artisans-trove-charms-pack-classic-an-apprentice-s-work-vip-points",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Classic",
+    "band": "Classic · An Apprentice's Work",
     "itemId": "vip-points",
     "tile": "blue",
     "quantity": 25,
-    "sortOrder": 8249
+    "sortOrder": 12409
   },
   {
-    "id": "rw-artisans-trove-charms-classic-grey-chest",
+    "id": "rw-artisans-trove-charms-pack-classic-an-apprentice-s-work-grey-snowflake-chest-unnamed",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Classic",
+    "band": "Classic · An Apprentice's Work",
     "itemId": "grey-snowflake-chest-unnamed",
     "tile": "none",
     "quantity": 1,
-    "sortOrder": 8249
+    "sortOrder": 12410
   },
   {
-    "id": "rw-artisans-trove-charms-pack-classic-meat-10k-unsecured",
+    "id": "rw-artisans-trove-charms-pack-classic-an-apprentice-s-work-meat-10k-unsecured",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Classic",
+    "band": "Classic · An Apprentice's Work",
     "itemId": "meat-10k-unsecured",
     "tile": "blue",
     "quantity": 130,
-    "sortOrder": 8250
+    "sortOrder": 12411
   },
   {
-    "id": "rw-artisans-trove-charms-pack-classic-wood-10k-unsecured",
+    "id": "rw-artisans-trove-charms-pack-classic-an-apprentice-s-work-wood-10k-unsecured",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Classic",
+    "band": "Classic · An Apprentice's Work",
     "itemId": "wood-10k-unsecured",
     "tile": "blue",
     "quantity": 130,
-    "sortOrder": 8251
+    "sortOrder": 12412
   },
   {
-    "id": "rw-artisans-trove-charms-pack-classic-coal-1k-unsecured",
+    "id": "rw-artisans-trove-charms-pack-classic-an-apprentice-s-work-coal-1k-unsecured",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Classic",
+    "band": "Classic · An Apprentice's Work",
     "itemId": "coal-1k-unsecured",
     "tile": "green",
     "quantity": 240,
-    "sortOrder": 8252
+    "sortOrder": 12413
   },
   {
-    "id": "rw-artisans-trove-charms-pack-classic-iron-1k-unsecured",
+    "id": "rw-artisans-trove-charms-pack-classic-an-apprentice-s-work-iron-1k-unsecured",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Classic",
+    "band": "Classic · An Apprentice's Work",
     "itemId": "iron-1k-unsecured",
     "tile": "green",
     "quantity": 60,
-    "sortOrder": 8253
+    "sortOrder": 12414
   },
   {
-    "id": "rw-artisans-trove-charms-pack-classic-price",
+    "id": "rw-artisans-trove-charms-pack-classic-an-apprentice-s-work-price",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Classic",
+    "band": "Classic · An Apprentice's Work",
     "section": "price",
     "itemId": "top-up-points",
     "tile": "none",
     "quantity": 2500,
-    "sortOrder": 8254
+    "sortOrder": 12415
   },
   {
-    "id": "rw-artisans-trove-charms-pack-exquisite-charm-guide",
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-apprentice-s-work-charm-guide",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Exquisite",
+    "band": "Exquisite · An Apprentice's Work",
     "itemId": "charm-guide",
     "tile": "orange",
     "quantity": 65,
-    "sortOrder": 8255
+    "sortOrder": 12416
   },
   {
-    "id": "rw-artisans-trove-charms-pack-exquisite-charm-design",
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-apprentice-s-work-charm-design",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Exquisite",
+    "band": "Exquisite · An Apprentice's Work",
     "itemId": "charm-design",
     "tile": "orange",
     "quantity": 30,
-    "sortOrder": 8256
+    "sortOrder": 12417
   },
   {
-    "id": "rw-artisans-trove-charms-pack-exquisite-vip-points",
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-apprentice-s-work-vip-points",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Exquisite",
+    "band": "Exquisite · An Apprentice's Work",
     "itemId": "vip-points",
     "tile": "blue",
     "quantity": 25,
-    "sortOrder": 8257
+    "sortOrder": 12418
   },
   {
-    "id": "rw-artisans-trove-charms-pack-exquisite-meat-10k-unsecured",
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-apprentice-s-work-grey-snowflake-chest-unnamed",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Exquisite",
+    "band": "Exquisite · An Apprentice's Work",
+    "itemId": "grey-snowflake-chest-unnamed",
+    "tile": "none",
+    "quantity": 1,
+    "sortOrder": 12419
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-apprentice-s-work-meat-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · An Apprentice's Work",
     "itemId": "meat-10k-unsecured",
     "tile": "blue",
     "quantity": 130,
-    "sortOrder": 8258
+    "sortOrder": 12420
   },
   {
-    "id": "rw-artisans-trove-charms-pack-exquisite-wood-10k-unsecured",
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-apprentice-s-work-wood-10k-unsecured",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Exquisite",
+    "band": "Exquisite · An Apprentice's Work",
     "itemId": "wood-10k-unsecured",
     "tile": "blue",
     "quantity": 130,
-    "sortOrder": 8259
+    "sortOrder": 12421
   },
   {
-    "id": "rw-artisans-trove-charms-pack-exquisite-coal-1k-unsecured",
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-apprentice-s-work-coal-1k-unsecured",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Exquisite",
+    "band": "Exquisite · An Apprentice's Work",
     "itemId": "coal-1k-unsecured",
     "tile": "green",
     "quantity": 240,
-    "sortOrder": 8260
+    "sortOrder": 12422
   },
   {
-    "id": "rw-artisans-trove-charms-pack-exquisite-iron-1k-unsecured",
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-apprentice-s-work-iron-1k-unsecured",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Exquisite",
+    "band": "Exquisite · An Apprentice's Work",
     "itemId": "iron-1k-unsecured",
     "tile": "green",
     "quantity": 60,
-    "sortOrder": 8261
+    "sortOrder": 12423
   },
   {
-    "id": "rw-artisans-trove-charms-pack-exquisite-price",
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-apprentice-s-work-price",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Exquisite",
+    "band": "Exquisite · An Apprentice's Work",
     "section": "price",
     "itemId": "top-up-points",
     "tile": "none",
     "quantity": 2500,
-    "sortOrder": 8262
+    "sortOrder": 12424
   },
   {
-    "id": "rw-artisans-trove-charms-pack-sublime-charm-guide",
+    "id": "rw-artisans-trove-charms-pack-sublime-an-apprentice-s-work-charm-guide",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Sublime",
+    "band": "Sublime · An Apprentice's Work",
     "itemId": "charm-guide",
     "tile": "orange",
     "quantity": 30,
-    "sortOrder": 8263
+    "sortOrder": 12425
   },
   {
-    "id": "rw-artisans-trove-charms-pack-sublime-charm-design",
+    "id": "rw-artisans-trove-charms-pack-sublime-an-apprentice-s-work-charm-design",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Sublime",
+    "band": "Sublime · An Apprentice's Work",
     "itemId": "charm-design",
     "tile": "orange",
     "quantity": 65,
-    "sortOrder": 8264
+    "sortOrder": 12426
   },
   {
-    "id": "rw-artisans-trove-charms-pack-sublime-vip-points",
+    "id": "rw-artisans-trove-charms-pack-sublime-an-apprentice-s-work-vip-points",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Sublime",
+    "band": "Sublime · An Apprentice's Work",
     "itemId": "vip-points",
     "tile": "blue",
     "quantity": 25,
-    "sortOrder": 8265
+    "sortOrder": 12427
   },
   {
-    "id": "rw-artisans-trove-charms-pack-sublime-meat-10k-unsecured",
+    "id": "rw-artisans-trove-charms-pack-sublime-an-apprentice-s-work-grey-snowflake-chest-unnamed",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Sublime",
+    "band": "Sublime · An Apprentice's Work",
+    "itemId": "grey-snowflake-chest-unnamed",
+    "tile": "none",
+    "quantity": 1,
+    "sortOrder": 12428
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-an-apprentice-s-work-meat-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · An Apprentice's Work",
     "itemId": "meat-10k-unsecured",
     "tile": "blue",
     "quantity": 130,
-    "sortOrder": 8266
+    "sortOrder": 12429
   },
   {
-    "id": "rw-artisans-trove-charms-pack-sublime-wood-10k-unsecured",
+    "id": "rw-artisans-trove-charms-pack-sublime-an-apprentice-s-work-wood-10k-unsecured",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Sublime",
+    "band": "Sublime · An Apprentice's Work",
     "itemId": "wood-10k-unsecured",
     "tile": "blue",
     "quantity": 130,
-    "sortOrder": 8267
+    "sortOrder": 12430
   },
   {
-    "id": "rw-artisans-trove-charms-pack-sublime-coal-1k-unsecured",
+    "id": "rw-artisans-trove-charms-pack-sublime-an-apprentice-s-work-coal-1k-unsecured",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Sublime",
+    "band": "Sublime · An Apprentice's Work",
     "itemId": "coal-1k-unsecured",
     "tile": "green",
     "quantity": 240,
-    "sortOrder": 8268
+    "sortOrder": 12431
   },
   {
-    "id": "rw-artisans-trove-charms-pack-sublime-iron-1k-unsecured",
+    "id": "rw-artisans-trove-charms-pack-sublime-an-apprentice-s-work-iron-1k-unsecured",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Sublime",
+    "band": "Sublime · An Apprentice's Work",
     "itemId": "iron-1k-unsecured",
     "tile": "green",
     "quantity": 60,
-    "sortOrder": 8269
+    "sortOrder": 12432
   },
   {
-    "id": "rw-artisans-trove-charms-pack-sublime-price",
+    "id": "rw-artisans-trove-charms-pack-sublime-an-apprentice-s-work-price",
     "eventTypeId": "artisans-trove-charms",
     "list": "pack",
-    "band": "Sublime",
+    "band": "Sublime · An Apprentice's Work",
     "section": "price",
     "itemId": "top-up-points",
     "tile": "none",
     "quantity": 2500,
-    "sortOrder": 8270
+    "sortOrder": 12433
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-a-crafter-s-diligence-charm-guide",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · A Crafter's Diligence",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 96,
+    "sortOrder": 12434
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-a-crafter-s-diligence-charm-design",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · A Crafter's Diligence",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 96,
+    "sortOrder": 12435
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-a-crafter-s-diligence-vip-points",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · A Crafter's Diligence",
+    "itemId": "vip-points",
+    "tile": "blue",
+    "quantity": 40,
+    "sortOrder": 12436
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-a-crafter-s-diligence-green-snowflake-chest-unnamed",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · A Crafter's Diligence",
+    "itemId": "green-snowflake-chest-unnamed",
+    "tile": "green",
+    "quantity": 1,
+    "sortOrder": 12437
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-a-crafter-s-diligence-meat-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · A Crafter's Diligence",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 260,
+    "sortOrder": 12438
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-a-crafter-s-diligence-wood-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · A Crafter's Diligence",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 260,
+    "sortOrder": 12439
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-a-crafter-s-diligence-coal-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · A Crafter's Diligence",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 48,
+    "sortOrder": 12440
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-a-crafter-s-diligence-iron-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · A Crafter's Diligence",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 12,
+    "sortOrder": 12441
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-a-crafter-s-diligence-price",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · A Crafter's Diligence",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 5000,
+    "sortOrder": 12442
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-a-crafter-s-diligence-charm-guide",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · A Crafter's Diligence",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 130,
+    "sortOrder": 12443
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-a-crafter-s-diligence-charm-design",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · A Crafter's Diligence",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 60,
+    "sortOrder": 12444
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-a-crafter-s-diligence-vip-points",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · A Crafter's Diligence",
+    "itemId": "vip-points",
+    "tile": "blue",
+    "quantity": 40,
+    "sortOrder": 12445
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-a-crafter-s-diligence-green-snowflake-chest-unnamed",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · A Crafter's Diligence",
+    "itemId": "green-snowflake-chest-unnamed",
+    "tile": "green",
+    "quantity": 1,
+    "sortOrder": 12446
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-a-crafter-s-diligence-meat-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · A Crafter's Diligence",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 260,
+    "sortOrder": 12447
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-a-crafter-s-diligence-wood-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · A Crafter's Diligence",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 260,
+    "sortOrder": 12448
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-a-crafter-s-diligence-coal-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · A Crafter's Diligence",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 48,
+    "sortOrder": 12449
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-a-crafter-s-diligence-iron-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · A Crafter's Diligence",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 12,
+    "sortOrder": 12450
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-a-crafter-s-diligence-price",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · A Crafter's Diligence",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 5000,
+    "sortOrder": 12451
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-a-crafter-s-diligence-charm-guide",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · A Crafter's Diligence",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 60,
+    "sortOrder": 12452
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-a-crafter-s-diligence-charm-design",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · A Crafter's Diligence",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 130,
+    "sortOrder": 12453
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-a-crafter-s-diligence-vip-points",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · A Crafter's Diligence",
+    "itemId": "vip-points",
+    "tile": "blue",
+    "quantity": 40,
+    "sortOrder": 12454
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-a-crafter-s-diligence-green-snowflake-chest-unnamed",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · A Crafter's Diligence",
+    "itemId": "green-snowflake-chest-unnamed",
+    "tile": "green",
+    "quantity": 1,
+    "sortOrder": 12455
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-a-crafter-s-diligence-meat-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · A Crafter's Diligence",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 260,
+    "sortOrder": 12456
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-a-crafter-s-diligence-wood-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · A Crafter's Diligence",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 260,
+    "sortOrder": 12457
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-a-crafter-s-diligence-coal-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · A Crafter's Diligence",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 48,
+    "sortOrder": 12458
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-a-crafter-s-diligence-iron-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · A Crafter's Diligence",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 12,
+    "sortOrder": 12459
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-a-crafter-s-diligence-price",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · A Crafter's Diligence",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 5000,
+    "sortOrder": 12460
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-an-artisan-s-inspiration-charm-guide",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · An Artisan's Inspiration",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 192,
+    "sortOrder": 12461
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-an-artisan-s-inspiration-charm-design",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · An Artisan's Inspiration",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 192,
+    "sortOrder": 12462
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-an-artisan-s-inspiration-vip-points",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · An Artisan's Inspiration",
+    "itemId": "vip-points",
+    "tile": "blue",
+    "quantity": 60,
+    "sortOrder": 12463
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-an-artisan-s-inspiration-blue-snowflake-chest-unnamed",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · An Artisan's Inspiration",
+    "itemId": "blue-snowflake-chest-unnamed",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 12464
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-an-artisan-s-inspiration-meat-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · An Artisan's Inspiration",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 520,
+    "sortOrder": 12465
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-an-artisan-s-inspiration-wood-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · An Artisan's Inspiration",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 520,
+    "sortOrder": 12466
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-an-artisan-s-inspiration-coal-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · An Artisan's Inspiration",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 96,
+    "sortOrder": 12467
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-an-artisan-s-inspiration-iron-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · An Artisan's Inspiration",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 24,
+    "sortOrder": 12468
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-an-artisan-s-inspiration-price",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · An Artisan's Inspiration",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 10000,
+    "sortOrder": 12469
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-artisan-s-inspiration-charm-guide",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · An Artisan's Inspiration",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 260,
+    "sortOrder": 12470
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-artisan-s-inspiration-charm-design",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · An Artisan's Inspiration",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 120,
+    "sortOrder": 12471
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-artisan-s-inspiration-vip-points",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · An Artisan's Inspiration",
+    "itemId": "vip-points",
+    "tile": "blue",
+    "quantity": 60,
+    "sortOrder": 12472
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-artisan-s-inspiration-blue-snowflake-chest-unnamed",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · An Artisan's Inspiration",
+    "itemId": "blue-snowflake-chest-unnamed",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 12473
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-artisan-s-inspiration-meat-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · An Artisan's Inspiration",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 520,
+    "sortOrder": 12474
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-artisan-s-inspiration-wood-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · An Artisan's Inspiration",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 520,
+    "sortOrder": 12475
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-artisan-s-inspiration-coal-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · An Artisan's Inspiration",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 96,
+    "sortOrder": 12476
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-artisan-s-inspiration-iron-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · An Artisan's Inspiration",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 24,
+    "sortOrder": 12477
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-artisan-s-inspiration-price",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · An Artisan's Inspiration",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 10000,
+    "sortOrder": 12478
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-an-artisan-s-inspiration-charm-guide",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · An Artisan's Inspiration",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 120,
+    "sortOrder": 12479
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-an-artisan-s-inspiration-charm-design",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · An Artisan's Inspiration",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 260,
+    "sortOrder": 12480
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-an-artisan-s-inspiration-vip-points",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · An Artisan's Inspiration",
+    "itemId": "vip-points",
+    "tile": "blue",
+    "quantity": 60,
+    "sortOrder": 12481
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-an-artisan-s-inspiration-blue-snowflake-chest-unnamed",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · An Artisan's Inspiration",
+    "itemId": "blue-snowflake-chest-unnamed",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 12482
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-an-artisan-s-inspiration-meat-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · An Artisan's Inspiration",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 520,
+    "sortOrder": 12483
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-an-artisan-s-inspiration-wood-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · An Artisan's Inspiration",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 520,
+    "sortOrder": 12484
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-an-artisan-s-inspiration-coal-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · An Artisan's Inspiration",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 96,
+    "sortOrder": 12485
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-an-artisan-s-inspiration-iron-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · An Artisan's Inspiration",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 24,
+    "sortOrder": 12486
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-an-artisan-s-inspiration-price",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · An Artisan's Inspiration",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 10000,
+    "sortOrder": 12487
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-an-inventor-s-masterpiece-charm-guide",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · An Inventor's Masterpiece",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 480,
+    "sortOrder": 12488
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-an-inventor-s-masterpiece-charm-design",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · An Inventor's Masterpiece",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 480,
+    "sortOrder": 12489
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-an-inventor-s-masterpiece-vip-points-1k",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · An Inventor's Masterpiece",
+    "itemId": "vip-points-1k",
+    "tile": "purple",
+    "quantity": 12,
+    "sortOrder": 12490
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-an-inventor-s-masterpiece-purple-snowflake-chest-unnamed",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · An Inventor's Masterpiece",
+    "itemId": "purple-snowflake-chest-unnamed",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 12491
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-an-inventor-s-masterpiece-meat-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · An Inventor's Masterpiece",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 1300,
+    "sortOrder": 12492
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-an-inventor-s-masterpiece-wood-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · An Inventor's Masterpiece",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 1300,
+    "sortOrder": 12493
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-an-inventor-s-masterpiece-coal-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · An Inventor's Masterpiece",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 240,
+    "sortOrder": 12494
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-an-inventor-s-masterpiece-iron-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · An Inventor's Masterpiece",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 60,
+    "sortOrder": 12495
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-an-inventor-s-masterpiece-price",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · An Inventor's Masterpiece",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 25000,
+    "sortOrder": 12496
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-inventor-s-masterpiece-charm-guide",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · An Inventor's Masterpiece",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 650,
+    "sortOrder": 12497
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-inventor-s-masterpiece-charm-design",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · An Inventor's Masterpiece",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 300,
+    "sortOrder": 12498
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-inventor-s-masterpiece-vip-points-1k",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · An Inventor's Masterpiece",
+    "itemId": "vip-points-1k",
+    "tile": "purple",
+    "quantity": 12,
+    "sortOrder": 12499
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-inventor-s-masterpiece-purple-snowflake-chest-unnamed",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · An Inventor's Masterpiece",
+    "itemId": "purple-snowflake-chest-unnamed",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 12500
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-inventor-s-masterpiece-meat-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · An Inventor's Masterpiece",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 1300,
+    "sortOrder": 12501
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-inventor-s-masterpiece-wood-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · An Inventor's Masterpiece",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 1300,
+    "sortOrder": 12502
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-inventor-s-masterpiece-coal-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · An Inventor's Masterpiece",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 240,
+    "sortOrder": 12503
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-inventor-s-masterpiece-iron-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · An Inventor's Masterpiece",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 60,
+    "sortOrder": 12504
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-an-inventor-s-masterpiece-price",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · An Inventor's Masterpiece",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 25000,
+    "sortOrder": 12505
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-an-inventor-s-masterpiece-charm-guide",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · An Inventor's Masterpiece",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 300,
+    "sortOrder": 12506
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-an-inventor-s-masterpiece-charm-design",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · An Inventor's Masterpiece",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 650,
+    "sortOrder": 12507
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-an-inventor-s-masterpiece-vip-points-1k",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · An Inventor's Masterpiece",
+    "itemId": "vip-points-1k",
+    "tile": "purple",
+    "quantity": 12,
+    "sortOrder": 12508
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-an-inventor-s-masterpiece-purple-snowflake-chest-unnamed",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · An Inventor's Masterpiece",
+    "itemId": "purple-snowflake-chest-unnamed",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 12509
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-an-inventor-s-masterpiece-meat-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · An Inventor's Masterpiece",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 1300,
+    "sortOrder": 12510
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-an-inventor-s-masterpiece-wood-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · An Inventor's Masterpiece",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 1300,
+    "sortOrder": 12511
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-an-inventor-s-masterpiece-coal-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · An Inventor's Masterpiece",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 240,
+    "sortOrder": 12512
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-an-inventor-s-masterpiece-iron-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · An Inventor's Masterpiece",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 60,
+    "sortOrder": 12513
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-an-inventor-s-masterpiece-price",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · An Inventor's Masterpiece",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 25000,
+    "sortOrder": 12514
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-a-genius-masterstroke-charm-guide",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · A Genius' Masterstroke",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 960,
+    "sortOrder": 12515
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-a-genius-masterstroke-charm-design",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · A Genius' Masterstroke",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 960,
+    "sortOrder": 12516
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-a-genius-masterstroke-vip-points-1k",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · A Genius' Masterstroke",
+    "itemId": "vip-points-1k",
+    "tile": "purple",
+    "quantity": 20,
+    "sortOrder": 12517
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-a-genius-masterstroke-gold-snowflake-chest-unnamed",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · A Genius' Masterstroke",
+    "itemId": "gold-snowflake-chest-unnamed",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12518
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-a-genius-masterstroke-meat-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · A Genius' Masterstroke",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 2600,
+    "sortOrder": 12519
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-a-genius-masterstroke-wood-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · A Genius' Masterstroke",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 2600,
+    "sortOrder": 12520
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-a-genius-masterstroke-coal-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · A Genius' Masterstroke",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 480,
+    "sortOrder": 12521
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-a-genius-masterstroke-iron-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · A Genius' Masterstroke",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 120,
+    "sortOrder": 12522
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-classic-a-genius-masterstroke-price",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Classic · A Genius' Masterstroke",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 50000,
+    "sortOrder": 12523
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-a-genius-masterstroke-charm-guide",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · A Genius' Masterstroke",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 1300,
+    "sortOrder": 12524
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-a-genius-masterstroke-charm-design",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · A Genius' Masterstroke",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 600,
+    "sortOrder": 12525
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-a-genius-masterstroke-vip-points-1k",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · A Genius' Masterstroke",
+    "itemId": "vip-points-1k",
+    "tile": "purple",
+    "quantity": 20,
+    "sortOrder": 12526
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-a-genius-masterstroke-gold-snowflake-chest-unnamed",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · A Genius' Masterstroke",
+    "itemId": "gold-snowflake-chest-unnamed",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12527
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-a-genius-masterstroke-meat-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · A Genius' Masterstroke",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 2600,
+    "sortOrder": 12528
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-a-genius-masterstroke-wood-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · A Genius' Masterstroke",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 2600,
+    "sortOrder": 12529
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-a-genius-masterstroke-coal-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · A Genius' Masterstroke",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 480,
+    "sortOrder": 12530
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-a-genius-masterstroke-iron-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · A Genius' Masterstroke",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 120,
+    "sortOrder": 12531
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-exquisite-a-genius-masterstroke-price",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Exquisite · A Genius' Masterstroke",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 50000,
+    "sortOrder": 12532
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-a-genius-masterstroke-charm-guide",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · A Genius' Masterstroke",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 600,
+    "sortOrder": 12533
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-a-genius-masterstroke-charm-design",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · A Genius' Masterstroke",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 1300,
+    "sortOrder": 12534
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-a-genius-masterstroke-vip-points-1k",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · A Genius' Masterstroke",
+    "itemId": "vip-points-1k",
+    "tile": "purple",
+    "quantity": 20,
+    "sortOrder": 12535
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-a-genius-masterstroke-gold-snowflake-chest-unnamed",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · A Genius' Masterstroke",
+    "itemId": "gold-snowflake-chest-unnamed",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 12536
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-a-genius-masterstroke-meat-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · A Genius' Masterstroke",
+    "itemId": "meat-10k-unsecured",
+    "tile": "blue",
+    "quantity": 2600,
+    "sortOrder": 12537
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-a-genius-masterstroke-wood-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · A Genius' Masterstroke",
+    "itemId": "wood-10k-unsecured",
+    "tile": "blue",
+    "quantity": 2600,
+    "sortOrder": 12538
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-a-genius-masterstroke-coal-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · A Genius' Masterstroke",
+    "itemId": "coal-10k-unsecured",
+    "tile": "blue",
+    "quantity": 480,
+    "sortOrder": 12539
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-a-genius-masterstroke-iron-10k-unsecured",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · A Genius' Masterstroke",
+    "itemId": "iron-10k-unsecured",
+    "tile": "blue",
+    "quantity": 120,
+    "sortOrder": 12540
+  },
+  {
+    "id": "rw-artisans-trove-charms-pack-sublime-a-genius-masterstroke-price",
+    "eventTypeId": "artisans-trove-charms",
+    "list": "pack",
+    "band": "Sublime · A Genius' Masterstroke",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 50000,
+    "sortOrder": 12541
   },
   {
     "id": "rw-hall-of-heroes-pack-common-mark-of-valor-pack-gems",

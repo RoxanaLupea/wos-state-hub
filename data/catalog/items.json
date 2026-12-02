@@ -1466,6 +1466,22 @@
     "imageFile": "items/wishful-crate-grey.png"
   },
   {
+    "id": "green-snowflake-chest-unnamed",
+    "imageFile": "items/wishful-crate-green.png"
+  },
+  {
+    "id": "blue-snowflake-chest-unnamed",
+    "imageFile": "items/wishful-crate-blue.png"
+  },
+  {
+    "id": "purple-snowflake-chest-unnamed",
+    "imageFile": "items/wishful-crate-purple.png"
+  },
+  {
+    "id": "gold-snowflake-chest-unnamed",
+    "imageFile": "items/wishful-crate-gold.png"
+  },
+  {
     "id": "dream-mark",
     "imageFile": "items/dream-mark.png"
   },

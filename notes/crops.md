@@ -202,3 +202,8 @@ her-pictures/<folder>/.
   epic-expedition-skill-manual (purple book with swords), speedup-healing (both healing speedups), counter-recon-2h (the
   tower with green waves), pet-food, random-teleporter (the "?" on the pad), deployment-recall (the soldier with the green
   arrow, her 2 Dec; the Harvest Rally's "infantry with a green arrow" uses the same picture). Which book is which, and the tower as Counter-recon, are Claude's reading: to check.
+- public/images/packs/artisans-trove-crate-{grey,green,blue,purple,gold}.png: the crates of Artisan's Trove Charms'
+  5 packs, cut from her clean pictures (her-pictures/artisans-trove/2026-12-02-crate-*.jpg, 2 Dec); the same art as the
+  Wishful Crates. packs/artisans-trove-charms-{classic,exquisite,sublime}.png: pack 5's blue chest in its 3 versions
+  (her-pictures/artisans-trove/2026-12-02-charms-*.jpg), shown in the crates' corner. Which chest is which version was
+  matched by Claude to her screenshots IMG_2613-2615; she checks.

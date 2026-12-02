@@ -766,10 +766,15 @@ function packsFold(eventTypeId: string, only: PackChoice = {}): string {
     if (crate) return imageUrl(crate);
     return eventType?.packVersionPictures ? imageUrl(eventType.packVersionPictures + version.toLowerCase().replace(/ /g, '-')) : '';
   };
+  // The picture in the crate's corner: the version's item (Dawn Market's fire crystal...), or, when the versions have a
+  // picture of their own and the packs have crates, that picture (Artisan's Trove Charms' Classic, Exquisite and Sublime
+  // chests on its 5 crates, Roxanne's pictures of 2 Dec).
   const versionItem = (version: string): string => {
     const itemId = eventType?.packVersionItems?.[version];
     const file = itemId ? itemImageFile(itemId) : '';
-    return file ? imageUrl(file.replace(/\.png$/, '')) : '';
+    if (file) return imageUrl(file.replace(/\.png$/, ''));
+    return eventType?.packTierPictures?.length && eventType.packVersionPictures ?
+      imageUrl(eventType.packVersionPictures + version.toLowerCase().replace(/ /g, '-')) : '';
   };
   const versionChoice = (packIndex: number): string => '<div class="pack-versions">' + versions.map((version, index) => {
     const picture = versionPicture(version, packIndex);

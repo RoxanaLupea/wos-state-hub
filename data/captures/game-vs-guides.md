@@ -28,6 +28,8 @@ The game also gives 100 VIP XP ×40, which Torxim's list leaves out.
 
 ## Artisan's Trove, Charms, Classic (her screenshot 26 Nov 2026)
 The game adds a grey chest with a snowflake ×1 that WoSTools does not list.
+All 5 packs (her screenshots, 2 Dec): every version of every pack ends with a crate ×1 (grey, green, blue, purple,
+gold); the site had Charms' first pack only, and its Exquisite and Sublime without the crate. WoSTools has no later packs.
 
 ## Harvests and Feasts 2026
 - WoSTools lists Bountiful Blessings and Gratitude Messages as parts; the game had neither (her screenshots, 24 Nov - 2 Dec).

@@ -130,3 +130,4 @@ Each burst: UTC time, count, first Drive file id, and what it shows once read. '
 - B125 11-30 00:36–00:37 UTC, 3 shots, first 1QjXWKe76efXIJ67bco1cj8BgP3JL2FuF: partly read: Custom Artistry Chest (Top-up Center); not written down yet
 - B126 11-30 01:22–01:23 UTC, 3 shots, first 1De-npdOG6Hb45zpAHKxM5T2yX9Apt-md: not read
 - B127 12-01 00:05–00:08 UTC, ~40 shots, first 1SIA96ePkpncpXLMZlpnadZp3C3vIAyQV: Frostfire Mine guide 00:05–00:06 (not read); Top-up Center 00:06:50–00:08:43 read (game-calendar.md, 1 Dec)
+- B128 12-02 20:04–20:05 UTC, 15 shots (IMG_2601–2615), first 1NO_LgRze6PuRvKgOvQJR2IB0wF059UJJ: Artisan's Trove Charms, all 5 packs × 3 versions; read (artisans-trove.md, 2 Dec). With them 8 clean pictures (1796242363441–1796242704591.jpg): the 5 crates and 3 blue chests.
