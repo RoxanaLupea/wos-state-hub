@@ -375,3 +375,11 @@ list ranking, bands Personal and Alliance).
 - "The banquet pavilion lasts for another day": the Banquet Pavilion feast (alliances No. 4-10) runs one day longer than
   the other venues, so to Thu 3 Dec 00:00 UTC instead of Wed 2 Dec.
 
+## Her 1458 screenshots, 2 Dec 2026 (screenshots branch harvests-and-feasts/2026-12-02-1458-*)
+- Banquet Pavilion, the day after the feast: "Feast Ended", timer 23:09:59; "Tables with Extra Course you have not yet
+  dined at may still be available." The venue stays open to Thu 3 Dec 00:00 UTC (her words: it lasts another day).
+- Harvest Festival Menu after the feast: "The event has ended! View in: 23:08:52" (results shown to 3 Dec 00:00 UTC).
+  Her account in 1458: personal 900 points, ranking 437; its alliance 361,430 points, ranking 7, "eligible to host a
+  feast". Not saved as results yet: she has not said which alliance.
+- Extra Course packs: each price with its Top-up Points, 2,500 / 10,000 / 25,000 (as saved).
+
