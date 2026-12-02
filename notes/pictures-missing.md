@@ -101,7 +101,4 @@ name was not shown.
 
 | Item | Where it shows | File the catalog expects |
 |---|---|---|
-| Frontier Supply | Dawn of Wisdom, Frontier Treks packs | items/frontier-supply.png |
-| Fiery Heart | Dawn of Wisdom, Affinity packs | items/fiery-heart.png |
 | The chest at the end of each Expert Treasure Pack (name not seen) | Dawn of Wisdom, every pack | items/expert-treasure-chest-unnamed.png |
-| The 4 versions' pictures (backpack, ship, blue gem, book on the crate) | Dawn of Wisdom, version picker | packs/dawn-of-wisdom-<version>.png |
