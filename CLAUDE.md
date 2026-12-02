@@ -106,6 +106,9 @@ already does it and reuse it as it is.
   can reach. Pictures from a site are guide material, not her confirmation.
 - She often works from her phone. Do what the session can and say clearly what only she can do.
 - Never suggest starting a new chat or stopping: she decides when.
+- When she asks for a new chat, give her the prompt to start it (2 Dec: "Give me the prompt when I ask for a new chat"),
+  in her voice, as she wrote hers: the repo and "Follow CLAUDE.md: the setup, then notes/work.md, nothing else at the
+  start"; where the chat left off (what is pushed and live); what is still open. Update notes/work.md and Jira first.
 - Her usage is limited (1 Dec: "you're going through my usage like it's nothing"): do only the step she asked for,
   read only the files it needs, and show a screenshot before building, so nothing is built twice. She tells you what
   to do next.
