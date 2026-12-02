@@ -6,7 +6,13 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 ## In progress
 
-Nothing. Harvests and Feasts is done (2 Dec); what it left open: notes/events/harvests-and-feasts.md.
+- Packs with versions (WSH-69, her ask 2 Dec), a layout change: Dawn Market and Dawn of Wisdom get the 5 crates
+  (grey, silver, gold, red, blue = packs 1-5) with the version's item in the right corner; the big versions on top go,
+  each pack gets its own small version choice (selected full colour, others dimmed, first by default, no background).
+  Artisan's Trove's Classic / Exquisite / Sublime become versions of its first pack the same way, not colour grades.
+  Phone screenshots in a copy first; nothing built before her yes.
+- Harvests and Feasts is done (2 Dec); what it left open: notes/events/harvests-and-feasts.md.
+- NOW / NEXT UP cards: full names, what doesn't fit its line shrinks to 9 px (WSH-67, live 2 Dec). Redesign later: WSH-68.
 
 ## Next, when she says (her decisions already taken)
 
@@ -26,7 +32,7 @@ Nothing. Harvests and Feasts is done (2 Dec); what it left open: notes/events/ha
 - Her 1 Dec 02:05-02:06 screenshots, not filed: Frostfire Mine (guide, rewards, overview, registration times). Its
   Top-up Center shots (02:06-02:08) are read: Dawn of Wisdom's 20 packs are in the catalog (2 Dec).
 - Packs (2 Dec, her ask: fill in what is missing): left are Custom Armament Chest contents and Artisan's Trove after its
-  first pack (neither is on WoSTools). Exclusive Gear Enhancement, Troops Training and Chief Stamina tiers are in (WoSTools).
+  first pack (neither is on WoSTools; for Artisan's Trove try Torxim and the WOS Wiki, her 2 Dec). Exclusive Gear Enhancement, Troops Training and Chief Stamina tiers are in (WoSTools).
   Before any pack work, read the Decisions at the top of notes/standards/shops-and-packs.md
   (packs she ignores).
 - Icefire Warhymn League, branch wip-icefire: redo its timeline on TAL's model; on her yes merge (Jira WSH-59). Its dates
