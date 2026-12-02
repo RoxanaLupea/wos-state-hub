@@ -28,6 +28,9 @@ export interface EventType {
   icon?: string;
   imageFile?: string;
   partOf?: string;
+  // A sub-event of a special event not linked to its main event yet (King of the Roses, Ecstatic Fiesta): kept in the
+  // data, left out of the filters until it is linked (Roxanne, 2 Dec: "we only show the main events").
+  subEventNotLinked?: boolean;
   // A part that also runs on its own (Kasia's Wish House): a run is the part only inside a run of partOf.
   alsoStandalone?: boolean;
   groupCount?: string;

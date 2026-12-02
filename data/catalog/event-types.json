@@ -1068,6 +1068,7 @@
   },
   {
     "id": "king-of-easter",
+    "subEventNotLinked": true,
     "category": "special",
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
@@ -1076,6 +1077,7 @@
   },
   {
     "id": "king-of-the-playground",
+    "subEventNotLinked": true,
     "category": "special",
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
@@ -1084,6 +1086,7 @@
   },
   {
     "id": "king-of-the-moon",
+    "subEventNotLinked": true,
     "category": "special",
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
@@ -1092,6 +1095,7 @@
   },
   {
     "id": "king-of-phantoms",
+    "subEventNotLinked": true,
     "category": "special",
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
@@ -1100,6 +1104,7 @@
   },
   {
     "id": "king-of-the-frost",
+    "subEventNotLinked": true,
     "category": "special",
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
@@ -1108,6 +1113,7 @@
   },
   {
     "id": "king-of-the-roses",
+    "subEventNotLinked": true,
     "category": "special",
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
@@ -1116,6 +1122,7 @@
   },
   {
     "id": "ecstatic-fiesta",
+    "subEventNotLinked": true,
     "category": "special",
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
@@ -1124,6 +1131,7 @@
   },
   {
     "id": "eggciting-fiesta",
+    "subEventNotLinked": true,
     "category": "special",
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
@@ -1132,6 +1140,7 @@
   },
   {
     "id": "party-expert",
+    "subEventNotLinked": true,
     "category": "special",
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
@@ -1140,6 +1149,7 @@
   },
   {
     "id": "king-of-treasure",
+    "subEventNotLinked": true,
     "category": "special",
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
@@ -1148,6 +1158,7 @@
   },
   {
     "id": "king-of-the-harvest",
+    "subEventNotLinked": true,
     "category": "special",
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
@@ -1156,6 +1167,7 @@
   },
   {
     "id": "king-of-spring",
+    "subEventNotLinked": true,
     "category": "special",
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
@@ -1164,6 +1176,7 @@
   },
   {
     "id": "chiefs-of-the-dawn",
+    "subEventNotLinked": true,
     "category": "special",
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
@@ -1172,6 +1185,7 @@
   },
   {
     "id": "chief-of-melody",
+    "subEventNotLinked": true,
     "category": "special",
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
@@ -1180,6 +1194,7 @@
   },
   {
     "id": "football-king",
+    "subEventNotLinked": true,
     "category": "special",
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
@@ -1188,6 +1203,7 @@
   },
   {
     "id": "twin-kings-of-winter",
+    "subEventNotLinked": true,
     "category": "special",
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
@@ -1196,6 +1212,7 @@
   },
   {
     "id": "moon-chief",
+    "subEventNotLinked": true,
     "category": "special",
     "color": "#E0A24A",
     "colorEnd": "#A8662A",

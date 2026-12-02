@@ -29,7 +29,7 @@ export const DEFAULT_CATEGORIES = ['state'];
 // for is offered under Alliance as well, whatever its own category says.
 export function filterListEvents(category: string, eventTypeIdsWithAllianceTimes: Set<string>): string[] {
   return sortedEventTypes()
-    .filter(eventType => !eventType.partOf &&
+    .filter(eventType => !eventType.partOf && !eventType.subEventNotLinked &&
       (eventType.category === category ||
         (category === 'alliance' && eventTypeIdsWithAllianceTimes.has(eventType.id))))
     .map(eventType => eventType.id)
