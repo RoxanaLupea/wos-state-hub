@@ -8,7 +8,7 @@ import './event-panel.css';
 import festivalData from '../../data/catalog/festival.json';
 import {
   allianceRequirement, eventNotes, eventOtherName, eventTypeById, partsOf, eventTypeColor, eventTypeColorEnd, eventTypeName, hasLogoColors, logoColors,
-  eventTypeLabel, itemChoices, itemImageFile, itemLabel, itemName, phaseName, playerRequirement,
+  alsoStandaloneEventTypeIds, eventTypeLabel, itemChoices, itemImageFile, itemLabel, itemName, phaseName, playerRequirement,
   pointSourceDayName, pointSourceTask, pointSourcesForDay, pointSourcesInList, pointsNote,
   pointsTitle, rewardsOf, type PointSource, type RewardRow
 , listTitle, seasonOf, buildingsOf, buildingName, buildingDescription, buildingBonusName, membersRewardsTitle,
@@ -1938,6 +1938,11 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
     { id: 'results', label: 'Results', html: options.resultsHtml },
     { id: 'mine', label: 'Mine', html: options.personalHtml }
   ].filter(tab => tab.html);
+  // A festival part that also runs on its own looks the same on its own as inside the festival (Roxanne, 2 Dec: "We
+  // already fixed the panels inside kasia in the harvest event, that's how kasia should look like on her own too").
+  const asInFestival = alsoStandaloneEventTypeIds.has(eventTypeId) && APPROVED_FESTIVAL_PARTS.has(eventTypeId)
+    ? festivalPartTabs(eventTypeId, options) : null;
+  if (asInFestival) tabs.splice(0, tabs.length, ...tabs.filter(tab => tab.id === 'timeline'), ...asInFestival);
   // The Lucky Wheel's wheel, as the game draws it, on top of its Rewards tab, the spin chests under it.
   const wheel = luckyWheelPage(eventTypeId);
   const rewardsTab = tabs.find(tab => tab.id === 'rewards');
