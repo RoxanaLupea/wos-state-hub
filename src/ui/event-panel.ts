@@ -8,7 +8,7 @@ import './event-panel.css';
 import festivalData from '../../data/catalog/festival.json';
 import {
   allianceRequirement, eventNotes, eventOtherName, eventTypeById, partsOf, eventTypeColor, eventTypeColorEnd, eventTypeName, hasLogoColors, logoColors,
-  eventTypeLabel, itemImageFile, itemLabel, itemName, phaseName, playerRequirement,
+  eventTypeLabel, itemChoices, itemImageFile, itemLabel, itemName, phaseName, playerRequirement,
   pointSourceDayName, pointSourceTask, pointSourcesForDay, pointSourcesInList, pointsNote,
   pointsTitle, rewardsOf, type PointSource, type RewardRow
 , listTitle, seasonOf, buildingsOf, buildingName, buildingDescription, buildingBonusName, membersRewardsTitle,
@@ -168,7 +168,7 @@ function withGenerationHero(row: RewardRow): RewardRow {
   const shards = hero ? hero.toLowerCase() + '-shards' : '';
   return shards && itemImageFile(shards) ? { ...row, itemId: shards } : row;
 }
-function rewardTile(row: RewardRow): string {
+function plainRewardTile(row: RewardRow): string {
   row = withGenerationHero(row);
   const file = itemImageFile(row.itemId);
   const url = file ? imageUrl(file.replace(/\.png$/, '')) : '';
@@ -186,6 +186,20 @@ function rewardTile(row: RewardRow): string {
       ? `<img class="tile-secured" src="${escapeForPage(imageUrl('items/secured'))}" alt="">` : '') +
     (row.quantity ? `<span class="tile-qty">${escapeForPage(rewardAmount(row.quantity))}</span>` : '') +
     '</span>';
+}
+
+// A reward tile anywhere on the site: a chest the player picks one item from opens the Reward Rates sheet with its
+// choices (Roxanne, 2 Dec: "Tapping on the custom skin chest in this event should show the 4 skins and the general shards").
+function rewardTile(row: RewardRow): string {
+  const choices = itemChoices(row.itemId);
+  if (!choices.length) return plainRewardTile(row);
+  const rows = choices.map(choice => ({ ...row, itemId: choice.itemId, quantity: choice.quantity }));
+  return `<button type="button" class="chest-open" data-rates-open aria-label="${escapeForPage(itemName(row.itemId))}">` +
+    plainRewardTile(row) + '</button>' +
+    ratesSheet(itemName(row.itemId), '<p class="rates-intro">Select any item</p>', '<div class="rates-section">' +
+      rows.map(choice => `<div class="rates-row">${plainRewardTile(choice)}` +
+        `<span class="rates-name">${escapeForPage(itemName(choice.itemId) + ' ×' + choice.quantity.toLocaleString('en-US'))}</span></div>`)
+        .join('') + '</div>');
 }
 
 // An event's daily chests in its Rewards tab, a tab per day (Roxanne, 29 Nov: "they shouldn't be in the timeline, we

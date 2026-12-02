@@ -1254,7 +1254,14 @@
   },
   {
     "id": "custom-city-skin-harvest",
-    "imageFile": "items/custom-city-skin.png"
+    "imageFile": "items/custom-city-skin.png",
+    "choices": [
+      { "itemId": "permanent-city-skin-harvest", "quantity": 1 },
+      { "itemId": "bountiful-dream", "quantity": 1 },
+      { "itemId": "bountiful-farm", "quantity": 1 },
+      { "itemId": "bountiful-banqueter", "quantity": 1 },
+      { "itemId": "mythic-general-hero-shard", "quantity": 100 }
+    ]
   },
   {
     "id": "bountiful-dream",

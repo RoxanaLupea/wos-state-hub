@@ -1401,3 +1401,6 @@
 .event-tree.has-packs .tree-side::before, .event-tree.has-packs .tree-side::after { left: 9px; }
 .event-tree.has-packs .tree-side-start, .event-tree.has-packs .tree-side-logo, .event-tree.has-packs .tree-side .tree-cap { left: 10px; }
 .event-tree.has-packs { margin-top: 12px; }
+
+/* A chest the player picks one item from: its tile is a button that opens the Reward Rates sheet with the choices. */
+.chest-open { display: inline-flex; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
