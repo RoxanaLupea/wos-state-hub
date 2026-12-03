@@ -15,7 +15,7 @@
 .bt-sec.past { opacity: 0.5; }
 .bt-sec.now { background: rgba(40, 60, 100, 0.5); box-shadow: inset 3px 0 0 var(--section); }
 .bt-time { display: flex; flex-direction: column; gap: 2px; padding-top: 1px; }
-.bt-time b { position: relative; font-size: 22px; font-weight: 500; line-height: 1.05; color: var(--text); font-variant-numeric: tabular-nums; }
+.bt-time b { position: relative; font-size: 20px; font-weight: 500; line-height: 1.05; color: var(--text); font-variant-numeric: tabular-nums; }
 .bt-time span { font-size: 14px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
 .bt-sec.now .bt-time b::before { content: ''; position: absolute; left: -11px; top: 50%; width: 7px; height: 7px; margin-top: -3px;
   border-radius: 50%; background: var(--notice-red); }
@@ -29,7 +29,7 @@
 .bt-rally { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: baseline; min-height: 28px; }
 .bt-kind { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-faint); white-space: nowrap; }
 .bt-kind svg { width: 14px; height: 14px; flex: none; position: relative; top: 2px; }
-.bt-leads { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 15px; font-size: 15.5px; min-width: 0; }
+.bt-leads { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-size: 15px; min-width: 0; }
 .bt-lead { color: var(--plan-main); white-space: nowrap; }
 .bt-rally.counter .bt-lead { color: var(--plan-counter); }
 .bt-lead.first { font-weight: 700; }
@@ -96,27 +96,34 @@
   .bt-card-note { font-size: 16px; }
 }
 
-/* Editing a draft: the same layout, each part a field. */
-.bt-plan.editing .bt-sec { background: rgba(255, 255, 255, 0.03); margin-bottom: 8px; }
-.bt-sec.editing .bt-time { gap: 6px; }
-.bt-sec.editing .bt-time select { width: 100%; padding: 4px 6px; }
-.bt-swap .bt-wide, .bt-reserves .bt-wide { width: calc(100% - 80px); }
-.bt-reserves .bt-wide { width: 100%; }
-.bt-rally.editing { grid-template-columns: 112px minmax(0, 1fr) auto; align-items: center; padding: 3px 0; }
-.bt-kind-pick { padding: 3px 4px; font-size: 13px; }
-.bt-lead-edit { display: inline-flex; align-items: center; gap: 0; }
+/* Editing in place: the same layout and sizes, each value in the site's small glass box. */
+.bt-plan.editing .bt-sec { outline: 1px dashed rgba(255, 255, 255, 0.08); outline-offset: -1px; margin-bottom: 6px; }
+.bt-sec.editing .bt-time b, .bt-sec.editing .bt-time span { display: block; }
+.bt-grow { width: calc(100% - 5.5em); }
+.bt-reserves .bt-grow { width: 100%; }
+.bt-kind-btn { display: inline-flex; align-items: center; gap: inherit; padding: 0; border: none; background: none; font: inherit;
+  color: inherit; cursor: pointer; white-space: nowrap; }
+.bt-chev { width: 11px; height: 11px; margin-left: -2px; opacity: 0.7; }
+.bt-lead-edit { display: inline-flex; align-items: baseline; }
 .bt-lead-edit .bt-lead { padding: 0; border: none; background: none; font: inherit; cursor: pointer; }
 .bt-rally.counter .bt-lead-edit .bt-lead { color: var(--plan-counter); }
-.bt-pet-pick { display: inline-flex; align-items: center; gap: 1px; padding: 0 2px; border: none; background: none; cursor: pointer;
-  color: var(--pet); opacity: 0.28; }
+.bt-pet-pick { display: inline-flex; align-items: baseline; gap: 2px; margin-left: 4px; padding: 0; border: none; background: none;
+  font: inherit; cursor: pointer; color: var(--pet); opacity: 0.3; }
 .bt-pet-pick.p1, .bt-pet-pick.p2 { opacity: 1; }
-.bt-pet-pick em { display: none; font-style: normal; font-size: 12px; font-weight: 700; }
+.bt-pet-pick em { display: none; font-style: normal; font-size: 0.8em; font-weight: 700; }
 .bt-pet-pick.p2 em { display: inline; }
-.bt-search { width: 150px; }
-.bt-search .info-field { padding: 3px 8px; font-size: 14px; }
-.bt-row-acts { display: inline-flex; }
-.bt-card.editing .bt-title-field { flex: 1; font-size: 15px; }
-.bt-percent { width: 54px; padding: 3px 4px; }
-.bt-hero.editing { gap: 4px; }
-.bt-hero.editing select { width: 104px; padding: 2px 4px; font-size: 13px; }
-.bt-hero-add { width: 96px; align-self: center; }
+.bt-lead-edit .bt-icon-btn { align-self: center; width: 18px; height: 18px; }
+.bt-search { display: inline-block; width: 7.5em; font-size: 0.9em; }
+.bt-search .svs-field { width: 100%; }
+.bt-sec-acts { display: flex; align-items: center; gap: 18px; margin-top: 2px; }
+.bt-percent { width: 2.4em; text-align: right; }
+.bt-card-head h3 .bt-title-field { width: 9em; }
+.bt-hero { position: relative; }
+.bt-hero > .bt-icon-btn { position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; }
+.bt-hero-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 0; border: none; background: none;
+  font: inherit; color: inherit; cursor: pointer; }
+.bt-hero-pic.empty { border: 1px dashed var(--glass-border); color: var(--text-faint); font-size: 18px; }
+.bt-name-btn { padding: 0; border: none; background: none; font: inherit; color: var(--text); cursor: pointer; }
+.bt-name-btn.alt { color: var(--text-muted); }
+.bt-card-note .bt-area { font-size: inherit; }
+.bt-hero-menu { width: 200px; }

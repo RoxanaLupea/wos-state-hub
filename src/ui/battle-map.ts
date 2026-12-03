@@ -14,8 +14,8 @@ import { choiceRow } from './data-table.ts';
 import { playerSearchField } from './player-search.ts';
 import type { DraftContent } from '../data/battle-drafts.ts';
 import {
-  type PartView, contentOf, openDraftOf, draftsBar, richText, clock, timeOptions, newId, iconButton, addButton, textField,
-  textArea, REMOVE_ICON
+  type PartView, contentOf, openDraftOf, draftsBar, richText, clock, newId, iconButton, addButton, textField,
+  textArea, pickMenu, REMOVE_ICON
 } from './battle-common.ts';
 
 // The map as her example draws it: 14 x 14 spots; spot (row, column), row growing down-left,
@@ -178,16 +178,18 @@ function mapTools(data: MapData, options: BattleMapOptions, time: number): strin
         ` data-bt="brush|map|${area.id}"><i class="bt-dot" style="background: ${area.colour}"></i>${escapeForPage(area.tag)}</button>` +
         iconButton('unarea|map|' + area.id, REMOVE_ICON, 'Delete the area') + '</span>')].join('');
     const taken = new Set(data.areas.map(area => area.tag));
-    const add = `<select class="info-field bt-field" data-bt-add="map|areas|tag" aria-label="Add an area">` +
-      '<option value="">+ Area</option>' + options.allianceTags.filter(tag => !taken.has(tag))
-        .map(tag => `<option value="${escapeForPage(tag)}">${escapeForPage(tag)}</option>`).join('') + '</select>';
+    const free = options.allianceTags.filter(tag => !taken.has(tag));
+    const add = `<span class="bt-pick-at"><button type="button" class="bt-add" data-bt="pick|map|area">+ Area</button>` +
+      (options.openPick === 'area' ? pickMenu('map', 'area', free.map(tag => ({ value: tag, label: tag }))) : '') + '</span>';
     const sides = SIDES.map(([side, word]) => `<button type="button" class="row-word" data-bt="side|map|${side}">${word}</button>`).join('');
     return `<div class="bt-map-tools">${mode}<div class="bt-tool-line">${brushes}${add}</div>` +
       `<div class="bt-tool-line"><span class="bt-tool-word">Give a side to the area picked:</span>${sides}</div>` +
       '<p class="bt-tool-word">Tap spots to give them to the area picked.</p></div>';
   }
-  const addTime = `<select class="info-field bt-field" data-bt-add="map|times|" aria-label="Add a time">` +
-    `<option value="">+ Time</option>${timeOptions(-1, BATTLE_START + 15, BATTLE_END - 15)}</select>`;
+  const minutes: number[] = [];
+  for (let minute = BATTLE_START + 15; minute < BATTLE_END; minute += 15) if (!data.times.includes(minute)) minutes.push(minute);
+  const addTime = `<span class="bt-pick-at"><button type="button" class="bt-add" data-bt="pick|map|time">+ Time</button>` +
+    (options.openPick === 'time' ? pickMenu('map', 'time', minutes.map(minute => ({ value: String(minute), label: clock(minute) })), 'bt-time-menu') : '') + '</span>';
   let spot = '<p class="bt-tool-word">Tap a spot to put a player on it.</p>';
   if (options.selectedSpot) {
     const [row, column] = options.selectedSpot.split('-').map(Number);
@@ -198,7 +200,8 @@ function mapTools(data: MapData, options: BattleMapOptions, time: number): strin
       (player ? `<b class="bt-spot-who${player.lead ? ' lead' : ''}">${escapeForPage(player.name)}</b>` +
         `<button type="button" class="row-word" data-bt="spotlead|map|${where}">${player.lead ? 'Not a lead' : 'Lead'}</button>` +
         `<button type="button" class="row-word" data-bt="spotempty|map|${where}">Empty</button>` : '') +
-      playerSearchField({ key: 'btspot|' + where, shown: null, placeholder: player ? 'Swap in' : 'Put a player', label: 'Player', className: 'bt-search' }) +
+      playerSearchField({ key: 'btspot|' + where, shown: null, placeholder: player ? 'Swap in' : 'Put a player', label: 'Player',
+        className: 'bt-search', fieldClass: 'svs-field' }) +
       (changed ? `<button type="button" class="row-word" data-bt="spotundo|map|${where}">Undo this change</button>` : '') + '</div>';
   }
   return `<div class="bt-map-tools">${mode}<div class="bt-tool-line">${addTime}</div>${spot}</div>`;
@@ -244,24 +247,26 @@ export function areaEntry(content: DraftContent, tag: string): [string, unknown]
   return ['area:' + newId(), { order: orders.length ? Math.max(...orders) + 1 : 0, tag }];
 }
 
-function rulesMarkup(view: PartView, ourState: number, theirState: number | null): string {
+function rulesMarkup(view: PartView, ourState: number, theirState: number | null, openPick: string | null): string {
   const bar = draftsBar(view, 'No rules yet.');
   const content = contentOf(view);
   if (!content) return `<section class="bt-rules">${bar}</section>`;
-  const editing = Boolean(openDraftOf(view));
+  const editing = view.editing && Boolean(openDraftOf(view));
   const rules = rulesOf(content);
   const theirs = rules.theirs ?? theirState;
   const heading = `<h2 class="bt-rules-heading">SvS RULES <span><i class="ours">${ourState}</i> vs ` +
-    (editing ? `<input type="number" class="info-field bt-field bt-state" data-bt-field="rules|heading|theirs" value="${theirs ?? ''}" aria-label="Their state">`
+    (editing ? `<input type="number" inputmode="numeric" class="svs-field bt-field bt-state" data-bt-field="rules|heading|theirs" value="${theirs ?? ''}" aria-label="Their state">`
       : `<i class="theirs">${theirs ?? '?'}</i>`) + '</span></h2>';
   const sections = rules.sections.map(section => {
     if (editing) {
-      return `<section class="bt-rule-section editing"><div class="bt-rule-head">` +
-        `<select class="info-field bt-field" data-bt-field="rules|${section.key}|icon" aria-label="Icon">` +
-        RULE_ICON_WORDS.map(([value, word]) => `<option value="${value}"${value === section.icon ? ' selected' : ''}>${value ? RULE_ICONS[value] + ' ' : ''}${word}</option>`).join('') +
-        `</select>${textField('rules', section.key, 'title', section.title, 'Title')}` +
-        iconButton('unsection|rules|' + section.key, REMOVE_ICON, 'Delete the section') + '</div>' +
-        textArea('rules', section.key, 'text', section.text, 'One rule per line; **bold** for bold', Math.max(3, section.text.split('\n').length + 1)) + '</section>';
+      const pick = 'icon:' + section.key;
+      const menu = openPick === pick ? pickMenu('rules', pick, RULE_ICON_WORDS.map(([value, word]) =>
+        ({ value, label: word, icon: value ? RULE_ICONS[value] : '', on: value === section.icon }))) : '';
+      return `<section class="bt-rule-section editing"><h3><span class="bt-pick-at"><button type="button" class="bt-rule-icon bt-icon-pick"` +
+        ` data-bt="pick|rules|${pick}">${section.icon ? RULE_ICONS[section.icon] ?? '' : '+'}</button>${menu}</span>` +
+        `${textField('rules', section.key, 'title', section.title, 'Title', 'bt-grow')}</h3>` +
+        textArea('rules', section.key, 'text', section.text, 'One rule per line, **bold**', Math.max(2, section.text.split('\n').length)) +
+        `<button type="button" class="quiet-word remove" data-bt="unsection|rules|${section.key}"><span class="words">Delete section</span></button></section>`;
     }
     const lines = section.text.split('\n').map(line => line.trim()).filter(Boolean);
     return `<section class="bt-rule-section"><h3>${section.icon ? `<span class="bt-rule-icon">${RULE_ICONS[section.icon] ?? ''}</span>` : ''}` +
@@ -286,6 +291,8 @@ export interface BattleMapOptions {
   selectedSpot: string | null;
   // Times added to the snapshots but with no change yet.
   extraTimes: number[];
+  // The pop-up pick open, if any.
+  openPick: string | null;
 }
 
 // The snapshot in force at a minute: the last change at or before it.
@@ -296,11 +303,11 @@ function snapshotAt(times: number[], minute: number): number {
 }
 
 export function battleMapPage(options: BattleMapOptions): string {
-  const rules = rulesMarkup(options.rules, options.ourState, options.theirState);
+  const rules = rulesMarkup(options.rules, options.ourState, options.theirState, options.openPick);
   const bar = draftsBar(options.map, 'No battle map yet.');
-  const content = contentOf(options.map);
-  if (!content) return `<div class="work-page bt-page bt-map-page">${rules}<section class="bt-map">${bar}</section></div>`;
-  const editing = Boolean(openDraftOf(options.map));
+  // The map is always there (her, 3 Dec), empty until one is published.
+  const content = contentOf(options.map) ?? {};
+  const editing = options.map.editing && Boolean(openDraftOf(options.map));
   const data = mapOf(content, options.allianceColour);
   const times = Array.from(new Set([...data.times, ...(editing ? options.extraTimes : [])])).sort((left, right) => left - right);
   const now = options.nowOfDay !== null && options.nowOfDay >= BATTLE_START ? snapshotAt(times, options.nowOfDay) : null;

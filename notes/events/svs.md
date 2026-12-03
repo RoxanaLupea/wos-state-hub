@@ -318,6 +318,12 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   cycles none, pets, 1h; heroes from src/data/hero-list.ts. Map: Players mode (tap a spot, put or swap a player, Lead,
   Empty, at the snapshot picked; "+ Time" adds a snapshot) and Areas mode (an area per alliance, a side given at
   once, spots tapped one by one). Rule icons are emoji until her pictures arrive.
+- Her fixes (3 Dec, from the live page on her phone: "Things are unnecessarily big and not easy to fill in, all fonts
+  seem too big, why are you not checking the sizes used in other pages, +Rally is actually a rally wave, the selection
+  between main counter and handover are not even a popup, the map should be there at all times even if not set"):
+  editing now follows notes/standards/editing.md: Edit swaps the same layout to the site's small glass boxes (svs-field)
+  in the page's own sizes, Save goes back; "+ Wave"; a wave's kind, Earlier, Later and Delete in the site's pop-up pick,
+  heroes, snapshot times, areas and rule icons too; times in the site's time box; the map is drawn even when empty.
 - The battle map is not on the Plan page: "The rules and the map go separately" (her, 3 Dec). The Battle map page
   holds the map and the SvS rules.
 - Designed for the computer too, and from the player's side (her, 3 Dec): a player needs the leads, the rally with

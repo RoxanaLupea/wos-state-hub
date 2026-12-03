@@ -2,6 +2,9 @@
 // roles work from, the small icons, and text where the planners bold what they want.
 import './battle-common.css';
 import { escapeForPage } from './escape.ts';
+import { EDIT_ICON } from './edit-icon.ts';
+import { lineIcon, TICK } from './invite-row.ts';
+import { timeField } from './time-field.ts';
 import type { BattleDraft, BattlePart, DraftContent, PublishedPart } from '../data/battle-drafts.ts';
 
 // One part of a battle as a page shows it: what is published, the drafts the person sees,
@@ -18,6 +21,8 @@ export interface PartView {
   loading: boolean;
   // Delete was tapped once on the open draft: the next tap deletes it.
   deleteAsked?: boolean;
+  // The open draft is being edited in place (the site's Edit, then Save).
+  editing: boolean;
 }
 
 export function openDraftOf(view: PartView): BattleDraft | null {
@@ -78,14 +83,32 @@ export function addButton(action: string, label: string): string {
 
 // A text field saved when it is left; prop names the value in the entry ("swap", "ratio.0").
 export function textField(part: BattlePart, key: string, prop: string, value: string, placeholder: string, className = ''): string {
-  return `<input class="info-field bt-field ${className}" data-bt-field="${escapeForPage(part + '|' + key + '|' + prop)}"` +
+  return `<input class="svs-field bt-field ${className}" data-bt-field="${escapeForPage(part + '|' + key + '|' + prop)}"` +
     ` value="${escapeForPage(value)}" placeholder="${escapeForPage(placeholder)}" autocomplete="off" spellcheck="false">`;
 }
 
-export function textArea(part: BattlePart, key: string, prop: string, value: string, placeholder: string, rows = 2): string {
-  return `<textarea class="info-field bt-field bt-area" rows="${rows}" data-bt-field="${escapeForPage(part + '|' + key + '|' + prop)}"` +
+export function textArea(part: BattlePart, key: string, prop: string, value: string, placeholder: string, rows = 1): string {
+  return `<textarea class="svs-field bt-field bt-area" rows="${rows}" data-bt-field="${escapeForPage(part + '|' + key + '|' + prop)}"` +
     ` placeholder="${escapeForPage(placeholder)}" spellcheck="false">${escapeForPage(value)}</textarea>`;
 }
+
+// A time of the castle, typed in place with the site's time box (digits only, colons kept).
+export function timeBox(part: BattlePart, key: string, prop: string, minute: number, label: string): string {
+  return timeField({ value: clock(minute), className: 'svs-field bt-time-box', label,
+    extra: ` data-bt-field="${escapeForPage(part + '|' + key + '|' + prop)}"` });
+}
+
+// The site's pop-up pick (as the Invites status): what is picked has the tick; a choice can be
+// drawn as a removal. Each choice carries data-bt="choose|part|pick|value".
+export interface PickChoice { value: string; label: string; icon?: string; on?: boolean; remove?: boolean }
+export function pickMenu(part: BattlePart, pick: string, choices: PickChoice[], className = ''): string {
+  return `<div class="bt-pick ${className}" role="menu">` + choices.map(choice =>
+    `<button type="button" class="bt-opt${choice.on ? ' on' : ''}${choice.remove ? ' remove' : ''}" role="menuitem"` +
+    ` data-bt="${escapeForPage(`choose|${part}|${pick}|${choice.value}`)}"><span class="bt-ow">${choice.icon ?? ''}` +
+    `<span>${escapeForPage(choice.label)}</span></span>${choice.on ? TICK : ''}</button>`).join('') + '</div>';
+}
+
+const SAVE_ICON = lineIcon('bt-save-colour', 'M4.5 12.5l5 5L19.5 6.5');
 
 // The drafts bar: for the battle roles, what is published and the drafts to pick from, a new
 // draft, and on an open draft sharing (its maker only), publishing and deleting. For everyone
@@ -107,7 +130,10 @@ export function draftsBar(view: PartView, nothingWord: string): string {
   }
   const open = openDraftOf(view);
   const actions: string[] = [];
-  if (open) {
+  if (open && view.editing) {
+    actions.push(`<button type="button" class="quiet-word confirm" data-bt="save|${part}|">${SAVE_ICON}<span class="words">Save</span></button>`);
+  } else if (open) {
+    actions.push(`<button type="button" class="edit-button" data-bt="edit|${part}|">${EDIT_ICON}<span><span class="words">Edit</span></span></button>`);
     if (open.createdBy === view.userId) {
       actions.push(`<button type="button" class="row-word" data-bt="share|${part}|${open.id}">${open.isShared ? 'Make private' : 'Share'}</button>`);
     }

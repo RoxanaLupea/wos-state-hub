@@ -16,8 +16,8 @@ import { playerSearchField } from './player-search.ts';
 import { HEROES, heroById } from '../data/hero-list.ts';
 import type { DraftContent } from '../data/battle-drafts.ts';
 import {
-  type PartView, contentOf, openDraftOf, draftsBar, richText, clock, timeOptions, newId, iconButton, addButton, textField,
-  textArea, PAW, MAIN_ICON, COUNTER_ICON, HANDOVER_ICON, REMOVE_ICON, UP_ICON, DOWN_ICON
+  type PartView, type PickChoice, contentOf, openDraftOf, draftsBar, richText, clock, newId, iconButton, addButton, textField,
+  textArea, timeBox, pickMenu, PAW, MAIN_ICON, COUNTER_ICON, HANDOVER_ICON, REMOVE_ICON, UP_ICON, DOWN_ICON
 } from './battle-common.ts';
 
 export type RallyKind = 'main' | 'counter' | 'handover';
@@ -100,10 +100,13 @@ export function ralliesOfSection(content: DraftContent, sectionKey: string): str
 }
 
 const KIND_ICONS: Record<RallyKind, string> = { main: MAIN_ICON, counter: COUNTER_ICON, handover: HANDOVER_ICON };
+const KIND_WORDS: Record<RallyKind, string> = { main: 'Main', counter: 'Counter', handover: 'Handover' };
+const CHEVRON = '<svg class="bt-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" ' +
+  'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function kindLabels(rallies: Rally[]): string[] {
   let counters = 0;
-  return rallies.map(rally => rally.kind === 'main' ? 'Main' : rally.kind === 'handover' ? 'Handover' : 'Counter ' + (++counters));
+  return rallies.map(rally => rally.kind === 'counter' ? 'Counter ' + (++counters) : KIND_WORDS[rally.kind]);
 }
 
 function petsMark(pets: number | undefined): string {
@@ -116,31 +119,35 @@ function leadsShown(rally: Rally): string {
     `<span class="bt-lead${index === 0 ? ' first' : ''}">${escapeForPage(lead.name)}${petsMark(lead.pets)}</span>`).join('');
 }
 
+// Editing a wave's leads in place: a tap on a name makes it the main lead, the paw goes none, pets, 1h.
 function leadsEdited(rally: Rally): string {
   const chips = rally.leads.map((lead, index) => {
     const where = `plan|${rally.key}|${index}`;
-    return `<span class="bt-lead-edit">` +
+    return '<span class="bt-lead-edit">' +
       `<button type="button" class="bt-lead${index === 0 ? ' first' : ''}" data-bt="firstlead|${where}" title="Make the main lead">${escapeForPage(lead.name)}</button>` +
       `<button type="button" class="bt-pet-pick p${lead.pets ?? 0}" data-bt="pets|${where}" title="Pets: none, pets, 1h left">${PAW}<em>1h</em></button>` +
       iconButton('unlead|' + where, REMOVE_ICON, 'Take off') + '</span>';
   }).join('');
   return chips + playerSearchField({ key: 'btlead|' + rally.key, shown: null, placeholder: 'Add a lead', label: 'Add a lead',
-    className: 'bt-search' });
+    className: 'bt-search', fieldClass: 'svs-field' });
 }
 
-function sectionMarkup(section: Section, editing: boolean, timing: string): string {
+function sectionMarkup(section: Section, editing: boolean, timing: string, openPick: string | null): string {
   const labels = kindLabels(section.rallies);
   const rows = section.rallies.map((rally, index) => {
     const tone = rally.kind === 'counter' ? 'counter' : 'main';
-    const label = `<span class="bt-kind">${KIND_ICONS[rally.kind]}<span>${labels[index]}</span></span>`;
-    if (!editing) return `<div class="bt-rally ${tone}">${label}<span class="bt-leads">${leadsShown(rally)}</span></div>`;
-    const kind = `<select class="info-field bt-field bt-kind-pick" data-bt-field="plan|${rally.key}|kind" aria-label="Rally">` +
-      (['main', 'counter', 'handover'] as RallyKind[]).map(one =>
-        `<option value="${one}"${one === rally.kind ? ' selected' : ''}>${one === 'main' ? 'Main' : one === 'counter' ? 'Counter' : 'Handover'}</option>`).join('') + '</select>';
-    return `<div class="bt-rally ${tone} editing"><span class="bt-kind">${KIND_ICONS[rally.kind]}${kind}</span>` +
-      `<span class="bt-leads">${leadsEdited(rally)}</span><span class="bt-row-acts">` +
-      iconButton('rallyup|plan|' + rally.key, UP_ICON, 'Earlier') + iconButton('rallydown|plan|' + rally.key, DOWN_ICON, 'Later') +
-      iconButton('unrally|plan|' + rally.key, REMOVE_ICON, 'Delete the rally') + '</span></div>';
+    if (!editing) {
+      return `<div class="bt-rally ${tone}"><span class="bt-kind">${KIND_ICONS[rally.kind]}<span>${labels[index]}</span></span>` +
+        `<span class="bt-leads">${leadsShown(rally)}</span></div>`;
+    }
+    const pick = 'kind:' + rally.key;
+    const menu = openPick === pick ? pickMenu('plan', pick, [
+      ...(['main', 'counter', 'handover'] as RallyKind[]).map(kind => ({ value: kind, label: KIND_WORDS[kind], icon: KIND_ICONS[kind], on: kind === rally.kind })),
+      { value: 'up', label: 'Earlier', icon: UP_ICON }, { value: 'down', label: 'Later', icon: DOWN_ICON },
+      { value: 'delete', label: 'Delete wave', icon: REMOVE_ICON, remove: true }]) : '';
+    return `<div class="bt-rally ${tone} editing"><span class="bt-kind bt-pick-at">` +
+      `<button type="button" class="bt-kind-btn" data-bt="pick|plan|${pick}">${KIND_ICONS[rally.kind]}<span>${labels[index]}</span>${CHEVRON}</button>${menu}</span>` +
+      `<span class="bt-leads">${leadsEdited(rally)}</span></div>`;
   }).join('');
   if (!editing) {
     return `<section class="bt-sec${timing ? ' ' + timing : ''}"><div class="bt-time"><b>${clock(section.start)}</b><span>${clock(section.end)}</span></div>` +
@@ -148,25 +155,26 @@ function sectionMarkup(section: Section, editing: boolean, timing: string): stri
       (section.swap ? `<p class="bt-swap"><i>At ${clock(section.start)}</i> ${richText(section.swap)}</p>` : '') + rows +
       (section.notes ? `<p class="bt-note">${richText(section.notes).replace(/\n/g, '<br>')}</p>` : '') + '</div></section>';
   }
-  return `<section class="bt-sec editing"><div class="bt-time">` +
-    `<select class="info-field bt-field" data-bt-field="plan|${section.key}|start" aria-label="Starts">${timeOptions(section.start, 720, 1005)}</select>` +
-    `<select class="info-field bt-field" data-bt-field="plan|${section.key}|end" aria-label="Ends">${timeOptions(section.end, 735, 1020)}</select>` +
-    iconButton('unsection|plan|' + section.key, REMOVE_ICON, 'Delete the section') + '</div>' +
-    '<div class="bt-body">' +
-    `<p class="bt-swap"><i>At ${clock(section.start)}</i> ${textField('plan', section.key, 'swap', section.swap, 'Swaps, e.g. Woody to counter, Lordy to main', 'bt-wide')}</p>` +
-    rows + addButton('rally|plan|' + section.key, 'Rally') +
-    textArea('plan', section.key, 'notes', section.notes, 'Notes for this section') + '</div></section>';
+  return `<section class="bt-sec editing"><div class="bt-time"><b>${timeBox('plan', section.key, 'start', section.start, 'Starts')}</b>` +
+    `<span>${timeBox('plan', section.key, 'end', section.end, 'Ends')}</span></div><div class="bt-body">` +
+    `<p class="bt-swap"><i>At ${clock(section.start)}</i> ${textField('plan', section.key, 'swap', section.swap, 'Swaps', 'bt-grow')}</p>` +
+    rows + `<div class="bt-sec-acts">${addButton('rally|plan|' + section.key, 'Wave')}` +
+    `<button type="button" class="quiet-word remove" data-bt="unsection|plan|${section.key}"><span class="words">Delete section</span></button></div>` +
+    `<div class="bt-note">${textArea('plan', section.key, 'notes', section.notes, 'Notes')}</div></div></section>`;
 }
 
 function heroPicture(id: string): string {
   const hero = heroById(id);
-  if (!hero) return '<span class="bt-hero-pic"></span>';
+  if (!hero) return '<span class="bt-hero-pic empty">+</span>';
   return `<span class="bt-hero-pic">${hero.hasPicture ? `<img src="${imageUrl('heroes/' + hero.id)}" alt="">` : `<span>${escapeForPage(hero.name[0])}</span>`}</span>`;
 }
 
-function heroOptions(chosen: string, empty: string): string {
-  return `<option value="">${escapeForPage(empty)}</option>` +
-    HEROES.map(hero => `<option value="${hero.id}"${hero.id === chosen ? ' selected' : ''}>${escapeForPage(hero.name)}</option>`).join('');
+// The heroes as a pop-up pick, each with its picture.
+function heroMenu(pick: string, chosen: string, withNone: string): string {
+  const choices: PickChoice[] = HEROES.map(hero => ({ value: hero.id, label: hero.name, on: hero.id === chosen,
+    icon: hero.hasPicture ? `<img src="${imageUrl('heroes/' + hero.id)}" alt="">` : `<span class="bt-letter">${escapeForPage(hero.name[0])}</span>` }));
+  if (withNone) choices.unshift({ value: '', label: withNone, remove: true });
+  return pickMenu('plan', pick, choices, 'bt-hero-menu');
 }
 
 const TROOPS: [string, string][] = [['infantry', 'Infantry'], ['lancer', 'Lancer'], ['marksmen', 'Marksmen']];
@@ -174,39 +182,46 @@ const TROOPS: [string, string][] = [['infantry', 'Infantry'], ['lancer', 'Lancer
 function ratioMarkup(setup: Setup, editing: boolean): string {
   return '<span class="bt-ratio">' + TROOPS.map(([kind, word], index) => {
     const mark = `<i class="bt-troop ${kind}" style="--mask: url('${imageUrl('troops/' + kind + '-class')}')" title="${word}"></i>`;
-    if (editing) {
-      return `<span class="bt-ratio-one ${kind}">${mark}<input type="number" min="0" max="100" class="info-field bt-field bt-percent"` +
-        ` data-bt-field="plan|${setup.key}|ratio.${index}" value="${setup.ratio[index] ?? ''}" aria-label="${word} %">%</span>`;
-    }
-    return `<span class="bt-ratio-one ${kind}">${mark}<b>${setup.ratio[index] ?? '–'}%</b></span>`;
+    const value = editing
+      ? `<input type="number" inputmode="numeric" min="0" max="100" class="svs-field bt-field bt-percent" data-bt-field="plan|${setup.key}|ratio.${index}"` +
+        ` value="${setup.ratio[index] ?? ''}" aria-label="${word} %">`
+      : `${setup.ratio[index] ?? '–'}`;
+    return `<span class="bt-ratio-one ${kind}">${mark}<b>${value}%</b></span>`;
   }).join('') + '</span>';
 }
 
-function setupCard(setup: Setup, editing: boolean): string {
+function setupCard(setup: Setup, editing: boolean, openPick: string | null): string {
   const leads = setup.leads.map((id, index) => `<span class="bt-hero">${heroPicture(id)}<span class="bt-hero-name">` +
     `${escapeForPage(heroById(id)?.name ?? id)}</span>${editing ? iconButton(`unhero|plan|${setup.key}|${index}`, REMOVE_ICON, 'Take off') : ''}</span>`).join('');
+  const addPick = `hero:${setup.key}:leads+`;
+  const addLead = editing
+    ? `<span class="bt-hero bt-pick-at"><button type="button" class="bt-hero-btn" data-bt="pick|plan|${addPick}">${heroPicture('')}` +
+      `<span class="bt-hero-name">Hero</span></button>${openPick === addPick ? heroMenu(addPick, '', '') : ''}</span>` : '';
   const joiners = setup.joiners.map((joiner, index) => {
-    if (editing) {
-      return `<span class="bt-hero editing">${heroPicture(joiner.hero)}` +
-        `<select class="info-field bt-field" data-bt-field="plan|${setup.key}|joiners.${index}.hero" aria-label="Joiner">${heroOptions(joiner.hero, 'Hero')}</select>` +
-        `<select class="info-field bt-field" data-bt-field="plan|${setup.key}|joiners.${index}.alt" aria-label="Or">${heroOptions(joiner.alt, 'Or…')}</select>` +
-        iconButton(`unjoiner|plan|${setup.key}|${index}`, REMOVE_ICON, 'Take off') + '</span>';
+    if (!editing) {
+      if (!joiner.hero) return '';
+      const names = [joiner.hero, joiner.alt].filter(Boolean).map(id => escapeForPage(heroById(id)?.name ?? id)).join(' / ');
+      return `<span class="bt-hero">${heroPicture(joiner.hero)}<span class="bt-hero-name">${names}</span></span>`;
     }
-    if (!joiner.hero) return '';
-    const names = [joiner.hero, joiner.alt].filter(Boolean).map(id => escapeForPage(heroById(id)?.name ?? id)).join(' / ');
-    return `<span class="bt-hero">${heroPicture(joiner.hero)}<span class="bt-hero-name">${names}</span></span>`;
+    const heroPick = `hero:${setup.key}:joiners.${index}.hero`;
+    const altPick = `hero:${setup.key}:joiners.${index}.alt`;
+    return `<span class="bt-hero bt-pick-at"><button type="button" class="bt-hero-btn" data-bt="pick|plan|${heroPick}">${heroPicture(joiner.hero)}</button>` +
+      '<span class="bt-hero-name">' +
+      `<button type="button" class="bt-name-btn" data-bt="pick|plan|${heroPick}">${escapeForPage(heroById(joiner.hero)?.name ?? 'Hero')}</button> / ` +
+      `<button type="button" class="bt-name-btn alt" data-bt="pick|plan|${altPick}">${escapeForPage(heroById(joiner.alt)?.name ?? 'or…')}</button></span>` +
+      iconButton(`unjoiner|plan|${setup.key}|${index}`, REMOVE_ICON, 'Take off') +
+      (openPick === heroPick ? heroMenu(heroPick, joiner.hero, '') : openPick === altPick ? heroMenu(altPick, joiner.alt, joiner.alt ? 'No alternative' : '') : '') +
+      '</span>';
   }).join('');
   const head = editing
-    ? `<div class="bt-card-head">${textField('plan', setup.key, 'title', setup.title, 'Attack, Defence…', 'bt-title-field')}` +
-      iconButton('unsetup|plan|' + setup.key, REMOVE_ICON, 'Delete the setup') + `</div>${ratioMarkup(setup, true)}`
+    ? `<div class="bt-card-head"><h3>${textField('plan', setup.key, 'title', setup.title, 'Title', 'bt-title-field')}</h3>${ratioMarkup(setup, true)}</div>`
     : `<div class="bt-card-head"><h3>${escapeForPage(setup.title)}</h3>${ratioMarkup(setup, false)}</div>`;
-  const addLead = editing
-    ? `<select class="info-field bt-field bt-hero-add" data-bt-add="plan|${setup.key}|leads" aria-label="Add a lead hero">${heroOptions('', '+ Hero')}</select>` : '';
   return `<div class="bt-card${editing ? ' editing' : ''}">${head}` +
     `<div class="bt-heroes"><span class="bt-label">Leads</span><div class="bt-hero-row">${leads}${addLead}</div></div>` +
     `<div class="bt-heroes"><span class="bt-label">Joiners</span><div class="bt-hero-row">${joiners}` +
     (editing ? addButton('joiner|plan|' + setup.key, 'Joiner') : '') + '</div></div>' +
-    (editing ? textArea('plan', setup.key, 'note', setup.note, 'Note, e.g. weaker leads can use Mia instead of Karol')
+    (editing ? `<div class="bt-card-note">${textArea('plan', setup.key, 'note', setup.note, 'Note')}</div>` +
+      `<button type="button" class="quiet-word remove" data-bt="unsetup|plan|${setup.key}"><span class="words">Delete ${escapeForPage(setup.title || 'setup')}</span></button>`
       : setup.note ? `<p class="bt-card-note">${richText(setup.note).replace(/\n/g, '<br>')}</p>` : '') + '</div>';
 }
 
@@ -217,26 +232,28 @@ export interface PlanPageOptions {
   // The battle day's 00:00 UTC and now, both in minutes: the current section lights up.
   dayStart: number;
   now: number;
+  // The pop-up pick open, if any.
+  openPick: string | null;
 }
 
 export function battlePlanPage(options: PlanPageOptions): string {
   const { view } = options;
   const bar = draftsBar(view, 'No plan yet.');
   const content = contentOf(view);
-  const editing = Boolean(openDraftOf(view));
+  const editing = view.editing && Boolean(openDraftOf(view));
   if (!content) return `<div class="work-page bt-page bt-plan">${bar}</div>`;
   const plan = planOf(content);
   const sections = plan.sections.map(section => {
     const start = options.dayStart + section.start;
     const end = options.dayStart + section.end;
     const timing = options.now >= end ? 'past' : options.now >= start ? 'now' : '';
-    return sectionMarkup(section, editing, timing);
+    return sectionMarkup(section, editing, timing, options.openPick);
   }).join('');
   const reserves = editing
-    ? `<p class="bt-reserves">${textField('plan', 'reserves', '', plan.reserves, 'Reserves, e.g. Reserves, pets saved for a gap: **Boom**', 'bt-wide')}</p>`
+    ? `<p class="bt-reserves">${textField('plan', 'reserves', '', plan.reserves, 'Reserves, e.g. Reserves, pets saved for a gap: **Boom**', 'bt-grow')}</p>`
     : plan.reserves ? `<p class="bt-reserves">${richText(plan.reserves)}</p>` : '';
   const left = `<div class="bt-plan-left">${sections}${editing ? addButton('section|plan|', 'Section') : ''}${reserves}</div>`;
-  const right = `<div class="bt-plan-right">${plan.setups.map(setup => setupCard(setup, editing)).join('')}` +
+  const right = `<div class="bt-plan-right">${plan.setups.map(setup => setupCard(setup, editing, options.openPick)).join('')}` +
     `${editing ? addButton('setup|plan|', 'Setup') : ''}</div>`;
   return `<div class="work-page bt-page bt-plan tab-${options.tab}${editing ? ' editing' : ''}">${bar}` +
     `<div class="bt-tabs">${choiceRow('bt-plan-tab', [['plan', 'Plan'], ['setup', 'Ratio & joiners']], options.tab)}</div>` +

@@ -36,6 +36,8 @@ interface BattleState {
   started: Partial<Record<BattlePart, boolean>>;
   editsRules: boolean;
   open: Partial<Record<BattlePart, number | null>>;
+  // The open draft is being edited in place (Edit, then Save).
+  editing: Partial<Record<BattlePart, boolean>>;
   deleteAsked: number | null;
 }
 
@@ -50,6 +52,8 @@ let brush = '';
 let selectedSpot: string | null = null;
 let mapTime: number | null = null;
 let extraTimes: number[] = [];
+// The pop-up pick open (a wave's kind, a hero, a time, an area, a rule's icon).
+let openPick: string | null = null;
 
 export function setBattleRedraw(draw: () => void): void {
   redraw = draw;
@@ -70,7 +74,7 @@ function requestRedraw(): void {
 function stateOf(context: BattleContext): BattleState {
   let state = battles.get(context.battleDate);
   if (!state) {
-    state = { drafts: null, published: null, started: {}, editsRules: context.isAdmin, open: {}, deleteAsked: null };
+    state = { drafts: null, published: null, started: {}, editsRules: context.isAdmin, open: {}, editing: {}, deleteAsked: null };
     battles.set(context.battleDate, state);
     void load(context, state);
   }
@@ -120,13 +124,13 @@ function partView(context: BattleContext, state: BattleState, part: BattlePart):
   if (open === undefined || (open !== null && !drafts.some(one => one.id === open))) open = published ? null : drafts[0]?.id ?? null;
   return { part, canEdit, drafts, published, openDraftId: canEdit ? open : null, workStarted: Boolean(state.started[part]),
     userId: context.userId, loading: state.published === null || state.drafts === null,
-    deleteAsked: open !== null && state.deleteAsked === open };
+    deleteAsked: open !== null && state.deleteAsked === open, editing: canEdit && open !== null && Boolean(state.editing[part]) };
 }
 
 export function svsPlanMarkup(context: BattleContext): string {
   current = context;
   const state = stateOf(context);
-  return battlePlanPage({ view: partView(context, state, 'plan'), tab: context.planTab, dayStart: context.dayStart, now: context.now });
+  return battlePlanPage({ view: partView(context, state, 'plan'), tab: context.planTab, dayStart: context.dayStart, now: context.now, openPick });
 }
 
 export function svsBattleMapMarkup(context: BattleContext): string {
@@ -136,7 +140,7 @@ export function svsBattleMapMarkup(context: BattleContext): string {
   return battleMapPage({
     map: partView(context, state, 'map'), rules: partView(context, state, 'rules'), ourState: context.ourState, theirState: context.theirState,
     allianceColour: tag => context.alliances.find(one => one.tag === tag)?.colour ?? null, allianceTags: context.alliances.map(one => one.tag),
-    time: mapTime, nowOfDay, mode: context.mapMode, brush, selectedSpot, extraTimes
+    time: mapTime, nowOfDay, mode: context.mapMode, brush, selectedSpot, extraTimes, openPick
   });
 }
 
@@ -191,6 +195,7 @@ async function newDraft(part: BattlePart): Promise<void> {
   const drafts = await readBattleDrafts(context.battleDate);
   state.drafts = drafts;
   state.open[part] = id;
+  state.editing[part] = true;
   const draft = drafts.find(one => one.id === id);
   // Nothing published before: the plan starts with its usual sections, the rules with her post's.
   if (draft && !Object.keys(draft.content).length) {
@@ -216,7 +221,18 @@ function act(action: string, part: BattlePart, first: string, second: string): b
   if (!current) return false;
   const state = stateOf(current);
   if (action !== 'delete') state.deleteAsked = null;
-  if (action === 'open') { state.open[part] = first ? Number(first) : null; selectedSpot = null; redraw(); return true; }
+  if (action === 'open') { state.open[part] = first ? Number(first) : null; state.editing[part] = false; selectedSpot = null; redraw(); return true; }
+  if (action === 'edit') { state.editing[part] = true; redraw(); return true; }
+  if (action === 'save') {
+    // What is being typed is saved as its box is left; then back to what everyone sees.
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    state.editing[part] = false;
+    openPick = null;
+    selectedSpot = null;
+    redraw();
+    return true;
+  }
+  if (action === 'pick') { openPick = openPick === first ? null : first; redraw(); return true; }
   if (action === 'new') { void newDraft(part).catch(error => { console.error(error); reread(); }); return true; }
   if (action === 'share') {
     const draft = state.drafts?.find(one => one.id === Number(first));
@@ -234,6 +250,7 @@ function act(action: string, part: BattlePart, first: string, second: string): b
     state.deleteAsked = null;
     state.drafts = (state.drafts ?? []).filter(one => one.id !== id);
     state.open[part] = undefined;
+    state.editing[part] = false;
     redraw();
     void deleteDraft(id).catch(reread);
     return true;
@@ -245,6 +262,10 @@ function act(action: string, part: BattlePart, first: string, second: string): b
   if (!draft) return false;
   const content = draft.content;
   const done = () => { redraw(); return true; };
+  if (action === 'choose') {
+    openPick = null;
+    return choose(draft, part, first, second) || done();
+  }
   switch (action) {
     case 'firstlead': case 'pets': case 'unlead': {
       const rally = entry(draft, first);
@@ -317,8 +338,49 @@ function act(action: string, part: BattlePart, first: string, second: string): b
   return false;
 }
 
+// A choice in a pop-up pick.
+function choose(draft: BattleDraft, part: BattlePart, pick: string, value: string): boolean {
+  const steps = pick.split(':');
+  if (steps[0] === 'kind') {
+    const rallyKey = steps.slice(1).join(':');
+    if (value === 'up' || value === 'down') return act(value === 'up' ? 'rallyup' : 'rallydown', part, rallyKey, '');
+    if (value === 'delete') return act('unrally', part, rallyKey, '');
+    const rally = entry(draft, rallyKey);
+    rally.kind = value;
+    void setEntry(draft, rallyKey, rally);
+  } else if (steps[0] === 'hero') {
+    const setupKey = steps[1] + ':' + steps[2];
+    const path = steps[3];
+    const setup = entry(draft, setupKey);
+    if (path === 'leads+') setup.leads = [...(Array.isArray(setup.leads) ? setup.leads : []), value];
+    else setPath(setup, path, value);
+    void setEntry(draft, setupKey, setup);
+  } else if (steps[0] === 'icon') {
+    const sectionKey = steps.slice(1).join(':');
+    const section = entry(draft, sectionKey);
+    section.icon = value;
+    void setEntry(draft, sectionKey, section);
+  } else if (pick === 'time') {
+    const time = Number(value);
+    if (!extraTimes.includes(time)) extraTimes.push(time);
+    mapTime = time;
+    selectedSpot = null;
+  } else if (pick === 'area') {
+    const [areaKey, entryValue] = areaEntry(draft.content, value);
+    brush = areaKey.slice(5);
+    void setEntry(draft, areaKey, entryValue);
+  }
+  redraw();
+  return true;
+}
+
 // A tap on the Plan or Battle map page. Returns true when it was handled here.
 export function battleClick(target: HTMLElement): boolean {
+  // A tap anywhere else closes an open pop-up pick.
+  if (openPick && !target.closest('.bt-pick, [data-bt^="pick|"]')) {
+    openPick = null;
+    if (!target.closest('[data-bt], [data-bt-tile]')) { redraw(); return Boolean(target.closest('.bt-page')); }
+  }
   if (!target.closest('.bt-page')) return false;
   const tile = target.closest<SVGElement>('[data-bt-tile]');
   if (tile && current) {
@@ -383,6 +445,19 @@ export function battleChange(target: HTMLElement): boolean {
   }
   // Text stays as typed; a choice can move things (a section's time, a rally's kind).
   if (field instanceof HTMLSelectElement) redraw();
+  return true;
+}
+
+// A section's time typed in the site's time box: its hidden field carries HH:MM.
+export function battleInput(target: HTMLElement): boolean {
+  if (!(target instanceof HTMLInputElement) || target.type !== 'hidden' || !target.dataset.btField) return false;
+  const [part, key, prop] = target.dataset.btField.split('|');
+  const draft = openDraft(part as BattlePart);
+  const match = /^(\d\d):(\d\d)$/.exec(target.value);
+  if (!draft || !match) return true;
+  const element = entry(draft, key);
+  element[prop] = Number(match[1]) * 60 + Number(match[2]);
+  void setEntry(draft, key, element);
   return true;
 }
 

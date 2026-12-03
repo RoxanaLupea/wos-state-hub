@@ -104,7 +104,7 @@ import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.t
 import { evenColour } from './ui/even-colour.ts';
 import { FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, pageById, sectionNav, shownSubPages, topBar, type CalendarView } from './ui/shell.ts';
 import { pagePlan } from './ui/page-plan.ts';
-import { battleChange, battleClick, battlePicked, setBattleRedraw, svsBattleMapMarkup, svsPlanMarkup, type BattleContext } from './ui/battle-planning.ts';
+import { battleChange, battleClick, battleInput, battlePicked, setBattleRedraw, svsBattleMapMarkup, svsPlanMarkup, type BattleContext } from './ui/battle-planning.ts';
 import { playerPage } from './ui/player-page.ts';
 import type { AddOptions, ProfileOptions } from './ui/player-profile.ts';
 import { CATEGORY_ORDER, DEFAULT_CATEGORIES, filtersSheet } from './ui/category-chips.ts';
@@ -5238,6 +5238,7 @@ async function start(): Promise<void> {
     setBattleRedraw(draw);
     // SvS Plan and Battle map: a field left or a choice picked in a draft.
     document.addEventListener('change', event => { if (event.target instanceof HTMLElement) battleChange(event.target); });
+    document.addEventListener('input', event => { if (event.target instanceof HTMLElement) battleInput(event.target); });
     document.addEventListener('submit', handleSubmits);
     document.addEventListener('input', filterPlayerTyping);
     document.addEventListener('input', event => { if (event.target instanceof HTMLElement) handleTimesTyping(event.target); });
