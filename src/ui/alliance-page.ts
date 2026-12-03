@@ -1,24 +1,24 @@
 // The alliance's own pages (Roxanne, 3 Dec): "It's like a presentation page for the alliance".
 //
-// Overview: one card per alliance of the family, made like a poster: its logo, tag and name, its leader, its facts,
-// and its event times as tiles in each event's own colours ("a card with the alliance, the leader of the alliance,
-// all these events written nicely"). The State page will show the same card for every alliance.
+// Times: one card per alliance of the family, the academies under the main one, made like a poster: the logo on the
+// left and the alliance on the right (tag, name, leader, members and power), then its event times, one row per event
+// with its slots side by side ("a card with the alliance, the leader of the alliance, all these events written
+// nicely"). The State page will show the same card for every alliance.
 //
-// Members: the members as cards in the alliance's colours with a little snow, in rows by rank (the R5 alone, then
-// the R4s, the R3s and so on), and inside a rank by troops, then the Labyrinth ("from the highest power to the
+// Members: the main alliance's members as cards in its colours with a little snow, in rows by rank (the R5 alone on
+// a card the size of two, then the R4s, the R3s and so on), and inside a rank by troops, then the Labyrinth ("from the highest power to the
 // lowest power based by troops, and then when they have the same troops ... based on a labyrinth rank"). A card holds
 // the picture, the name and the ID (each copies on a tap), the link mark for those using the site, the three troop
 // types on the left and the power, small, on the right. A wider screen draws the cards bigger and fits more to a row;
 // it never stretches them.
 import './alliance-page.css';
-import { logoColors, eventTypeName } from '../data/catalog.ts';
+import { logoColors, eventTypeName, eventTypeShortName } from '../data/catalog.ts';
 import { clockText } from '../calendar/time-mode.ts';
 import { minutesFromTime } from '../calendar/days.ts';
 import { escapeForPage } from './escape.ts';
 import { eventIcon, imageUrl } from './event-icon.ts';
 import { pictureOf } from './player-profile.ts';
 import { LINK_ICON, shortNumber, troopIcons } from './invite-row.ts';
-import { slotName, timesOf } from './state-page.ts';
 import { troopScore, type WorkContext } from './working-pages.ts';
 import type { RosterEntry, TroopKind } from './player-profile.ts';
 import type { Alliance } from '../data/alliances.ts';
@@ -73,13 +73,16 @@ function cardOf(entry: RosterEntry, context: WorkContext, onSiteIds: Set<string>
   };
 }
 
-// An alliance's own colours on its cards: its two banner colours and its accent. An academy without colours of its
-// own takes its main alliance's.
+// An alliance's own colours on its cards: its two banner colours and its accent. An academy wears its main
+// alliance's colours, lighter (notes/standards/visual-language.md: "An academy uses its main alliance's colour,
+// lighter").
 function colourStyle(alliance: Alliance, alliances: Alliance[]): string {
   const main = alliance.mainAllianceId ? alliances.find(one => one.id === alliance.mainAllianceId) : undefined;
-  const base = alliance.baseColor ?? main?.baseColor ?? '';
-  const second = alliance.secondColor ?? main?.secondColor ?? base;
-  const accent = alliance.accentColor ?? base;
+  const own = main ?? alliance;
+  const lighter = (colour: string) => main && colour ? `color-mix(in srgb, ${colour} 55%, #FFFFFF)` : colour;
+  const base = lighter(own.baseColor ?? '');
+  const second = lighter(own.secondColor ?? own.baseColor ?? '');
+  const accent = lighter(own.accentColor ?? own.baseColor ?? '');
   const parts = [base && `--c1: ${base}`, second && `--c2: ${second}`, accent && `--ca: ${accent}`].filter(Boolean);
   return parts.length ? ` style="${escapeForPage(parts.join('; '))}"` : '';
 }
@@ -97,8 +100,8 @@ function onSiteIdsOf(context: WorkContext): Set<string> {
 // ---------------------------------------------------------------------------
 // Members
 
-function memberCard(card: MemberCard): string {
-  return '<div class="am-card">' + SNOWFLAKE +
+function memberCard(card: MemberCard, lead = false): string {
+  return `<div class="am-card${lead ? ' lead' : ''}">` + SNOWFLAKE +
     `<span class="am-pic">${pictureOf(card.avatar, card.name)}</span>` +
     '<span class="am-who">' +
       `<span class="am-name"><button type="button" class="am-copy" data-copy-text="${escapeForPage(card.name)}">` +
@@ -110,14 +113,13 @@ function memberCard(card: MemberCard): string {
     `<span class="am-power">${escapeForPage(shortNumber(card.power))}</span></div>`;
 }
 
-function membersOfAlliance(context: WorkContext, alliance: Alliance): string {
+export function allianceMembersPage(context: WorkContext, familyIds: string[]): string {
+  const alliance = context.alliances.find(one => one.id === familyIds[0]);
+  const wrap = (body: string) => '<div class="work-page alliance-page">' + body + '</div>';
+  if (!alliance) return wrap('<p class="work-empty">The character you are on is not in one of our alliances.</p>');
   const members = context.membersOf(alliance.id);
-  const head = `<div class="am-head"><span class="am-logo">${logoOf(alliance)}</span>` +
-    `<span class="am-title"><b>${escapeForPage(alliance.name)}</b><i>${escapeForPage(alliance.tag)}</i></span></div>`;
-  if (!members || !context.rowsOf('game_accounts')) return `<section class="am-alliance">${head}<p class="work-empty">Loading…</p></section>`;
-  if (!members.length) {
-    return `<section class="am-alliance">${head}<p class="work-empty">This alliance's roster has not been read yet.</p></section>`;
-  }
+  if (!members || !context.rowsOf('game_accounts')) return wrap('<p class="work-empty">Loading…</p>');
+  if (!members.length) return wrap('<p class="work-empty">This alliance\'s roster has not been read yet.</p>');
   const onSiteIds = onSiteIdsOf(context);
   const cards = members.map(entry => cardOf(entry, context, onSiteIds));
   const byStrength = (left: MemberCard, right: MemberCard) =>
@@ -125,23 +127,53 @@ function membersOfAlliance(context: WorkContext, alliance: Alliance): string {
   const known = new Set(RANKS.map(([game]) => game));
   const groups = [...RANKS, ['', 'Members'] as [string, string]].map(([game, shown]) => {
     const inRank = cards.filter(card => game ? card.rankLabel === game : !known.has(card.rankLabel)).sort(byStrength);
-    return inRank.length
-      ? `<div class="am-rank"><h3>${escapeForPage(shown)}</h3><div class="am-grid">${inRank.map(memberCard).join('')}</div></div>` : '';
+    return inRank.length ? `<div class="am-rank"><h3>${escapeForPage(shown)}</h3><div class="am-grid">` +
+      inRank.map(card => memberCard(card, game === 'Leader')).join('') + '</div></div>' : '';
   }).join('');
-  return `<section class="am-alliance">${head}<div class="inv am-ranks">${groups}</div></section>`;
-}
-
-export function allianceMembersPage(context: WorkContext, familyIds: string[]): string {
-  const family = familyIds.map(id => context.alliances.find(one => one.id === id)).filter((one): one is Alliance => !!one);
-  if (!family.length) {
-    return '<div class="work-page"><p class="work-empty">The character you are on is not in one of our alliances.</p></div>';
-  }
-  return '<div class="work-page alliance-page">' + family.map(alliance =>
-    `<div class="am-colours"${colourStyle(alliance, context.alliances)}>${membersOfAlliance(context, alliance)}</div>`).join('') + '</div>';
+  return wrap(`<div class="am-colours"${colourStyle(alliance, context.alliances)}><div class="inv am-ranks">${groups}</div></div>`);
 }
 
 // ---------------------------------------------------------------------------
 // Overview
+
+// The alliance's events in her order (Roxanne, 3 Dec: "Bear, then Foundry, then Canyon ... then Crazy Joe, then
+// Mercenaries"), any other after them, with her names: "Bear hunt is the event. The traps are called BT1, BT2";
+// Foundry and Canyon by their short names, their legions "Legion 1 and Legion 2"; Crazy Joe's by its day ("Just put
+// Tuesday and Thursday").
+const EVENT_ORDER = ['bear', 'foundry', 'canyon', 'crazy-joe', 'mercenaries'];
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+function eventWords(eventTypeId: string): string {
+  return eventTypeId === 'bear' ? eventTypeName('bear') : eventTypeShortName(eventTypeId) || eventTypeName(eventTypeId);
+}
+
+function slotWords(schedule: Schedule): string {
+  if (schedule.eventTypeId === 'bear') return 'BT' + (schedule.groupNumber ?? 1);
+  if (schedule.eventTypeId === 'crazy-joe') return WEEKDAYS[new Date(schedule.firstDate + 'T00:00:00Z').getUTCDay()];
+  return schedule.groupNumber ? 'Legion ' + schedule.groupNumber : '';
+}
+
+// One row per event: its logo and name, then its slots side by side, each with its hour, in the event's colours.
+function eventRows(allianceId: string, schedules: Schedule[]): string {
+  const own = schedules.filter(one => (one.allianceIds ?? '').split(',').map(id => id.trim()).includes(allianceId));
+  const rank = (id: string) => { const at = EVENT_ORDER.indexOf(id); return at < 0 ? EVENT_ORDER.length : at; };
+  const eventIds = Array.from(new Set(own.map(one => one.eventTypeId))).sort((left, right) => rank(left) - rank(right));
+  if (!eventIds.length) return '';
+  return '<div class="ap-times">' + eventIds.map(eventTypeId => {
+    const colours = logoColors(eventTypeId);
+    const slots = own.filter(one => one.eventTypeId === eventTypeId)
+      .sort((left, right) => (left.groupNumber ?? 0) - (right.groupNumber ?? 0))
+      .map(one => {
+        const words = slotWords(one);
+        const hour = one.startTimeUtc ? clockText(minutesFromTime(one.startTimeUtc)) : '—';
+        return `<span class="ap-slot">${words ? `<i>${escapeForPage(words)}</i>` : ''}<b>${escapeForPage(hour)}</b></span>`;
+      }).join('');
+    return `<div class="ap-event" style="--e1: ${escapeForPage(colours.dark)}; --e2: ${escapeForPage(colours.light)}">` +
+      `<span class="ap-event-head"><span class="ap-event-icon">${eventIcon(eventTypeId)}</span>` +
+      `<span class="ap-event-name">${escapeForPage(eventWords(eventTypeId))}</span></span>` +
+      `<span class="ap-slots">${slots}</span></div>`;
+  }).join('') + '</div>';
+}
 
 // One fact of the card: a small caption over its value.
 function fact(caption: string, value: string): string {
@@ -153,30 +185,13 @@ export function allianceCard(context: WorkContext, alliance: Alliance, schedules
   const members = context.membersOf(alliance.id) ?? [];
   const leader = members.find(entry => String(entry.member.alliance_rank_label ?? '') === 'Leader');
   const leaderName = leader ? String(leader.member.nick_name ?? '') : '';
-  const record = context.rowsOf('alliance_records')?.find(one => one.alliance_id === alliance.id);
-  const set = (value: unknown) => value !== null && value !== undefined && value !== '';
   const power = members.reduce((total, entry) => total + (Number(entry.member.power) || 0), 0);
   const facts = [
     members.length ? fact('Members', String(members.length)) : '',
-    power ? fact('Power', shortNumber(power)) : '',
-    record && set(record.showdown_star_rating) ? fact('Showdown', String(record.showdown_star_rating) + '★') : '',
-    record && set(record.championship_tier)
-      ? fact('Championship', String(record.championship_tier) + (set(record.championship_stars) ? ' ' + String(record.championship_stars) + '★' : '')) : '',
-    record && set(record.winter_siege_tier) ? fact('Winter Siege', String(record.winter_siege_tier)) : ''
+    power ? fact('Power', shortNumber(power)) : ''
   ].join('');
 
-  // Each event a tile in its own logo's colours, dark to light: its logo, its name and slot, and the hour, big.
-  const tiles = timesOf(alliance.id, schedules).map(time => {
-    const colours = logoColors(time.eventTypeId);
-    const hour = time.startTimeUtc ? clockText(minutesFromTime(time.startTimeUtc)) : '—';
-    const slot = slotName(time).trim();
-    return `<div class="ap-event" style="--e1: ${escapeForPage(colours.dark)}; --e2: ${escapeForPage(colours.light)}">` +
-      `<span class="ap-event-icon">${eventIcon(time.eventTypeId)}</span>` +
-      `<span class="ap-event-name">${escapeForPage(eventTypeName(time.eventTypeId))}` +
-        `${slot ? `<i>${escapeForPage(slot)}</i>` : ''}</span>` +
-      `<b class="ap-event-hour">${escapeForPage(hour)}</b></div>`;
-  }).join('');
-
+  const rows = eventRows(alliance.id, schedules);
   const leaderPicture = leader ? pictureOf(leader.member.avatar_url ? String(leader.member.avatar_url) : null, leaderName) : '';
   return `<section class="ap-card"${colourStyle(alliance, context.alliances)}>` +
     `<span class="ap-snow">${SNOWFLAKE}${SNOWFLAKE}${SNOWFLAKE}</span>` +
@@ -187,10 +202,10 @@ export function allianceCard(context: WorkContext, alliance: Alliance, schedules
         `<h2 class="ap-name">${escapeForPage(alliance.name)}</h2>` +
         (leader ? `<span class="ap-leader"><span class="ap-leader-pic">${leaderPicture}</span>` +
           `<span><i>R5</i>${escapeForPage(leaderName)}</span></span>` : '') +
+        (facts ? `<div class="ap-facts">${facts}</div>` : '') +
       '</div>' +
     '</div>' +
-    (facts ? `<div class="ap-facts">${facts}</div>` : '') +
-    (tiles ? `<div class="ap-events">${tiles}</div>` : '<p class="ap-none">No event times of its own yet.</p>') +
+    (rows || '<p class="ap-none">No event times of its own yet.</p>') +
     '</section>';
 }
 

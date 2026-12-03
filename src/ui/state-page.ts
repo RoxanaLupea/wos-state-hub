@@ -11,7 +11,7 @@ import type { Alliance } from '../data/alliances.ts';
 import type { Schedule } from '../calendar/occurrences.ts';
 
 // One alliance's own event times: which event, which of its slots, and at what hour.
-export interface AllianceTime {
+interface AllianceTime {
   eventTypeId: string;
   groupNumber: number | null;
   startTimeUtc: string;
@@ -22,7 +22,7 @@ function allianceIdsOf(schedule: Schedule): string[] {
   return (schedule.allianceIds ?? '').split(',').map(id => id.trim()).filter(Boolean);
 }
 
-export function timesOf(allianceId: string, schedules: Schedule[]): AllianceTime[] {
+function timesOf(allianceId: string, schedules: Schedule[]): AllianceTime[] {
   return schedules
     .filter(schedule => allianceIdsOf(schedule).includes(allianceId))
     .map(schedule => ({
@@ -36,7 +36,7 @@ export function timesOf(allianceId: string, schedules: Schedule[]): AllianceTime
 }
 
 // "Trap 1", "Legion 2" — what the game calls one of an event's repeated slots.
-export function slotName(time: AllianceTime): string {
+function slotName(time: AllianceTime): string {
   if (!time.groupNumber) return '';
   const group = eventGroupName(time.eventTypeId);
   return group ? ' ' + group + ' ' + time.groupNumber : ' ' + time.groupNumber;

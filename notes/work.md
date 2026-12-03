@@ -57,6 +57,9 @@ file whenever something here changes. She tells you what to do next; do only tha
 - Glacial Traveller (her, 3 Dec: "it has 5 packs anyway so we will do a search on the Internet tomorrow"): search
   the web on 4 Dec for its 5 packs and their items. Live now: its logo, 3-5 Dec, pack 1's gems and points.
 
+- Alliance pages (notes/pages/alliance-page.md): ask her later about the hidden Academies and Opponents tabs (her, 3
+  Dec: "Ask me about both later").
+
 ## Waiting on her
 
 - Artisan's Trove Charms (2 Dec): all 5 packs × 3 versions live from her 15 screenshots, with her crates and blue

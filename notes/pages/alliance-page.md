@@ -42,21 +42,37 @@ Her words, as she gave them, then what was built.
   list. "You're not treating this site like a canvas where you can use different font sizes, different font weights,
   different textures, different colors ... It's like a presentation page for the alliance."
 
+## Her corrections (3 Dec, night)
+
+- Tabs: "the first tab is times, second one is members". Academies and Opponents hidden, not deleted: "Ask me about
+  both later." Admins pick any main alliance above Times and Members ("Just for now ... I need to see how they all
+  look").
+- Card: "logo on the left, info on the right, and then times"; the logo a little bigger, members and power with the
+  info. The ratings ("stars and the moons") are "for a future update".
+- Names: "Bear hunt is the event. The traps are called BT1, BT2"; "just Foundry ... just Canyon"; "Legion 1 and Legion
+  2"; Crazy Joe: "Just put Tuesday and Thursday". Order: "Bear, then Foundry, then Canyon ... then Crazy Joe, then
+  Mercenaries". An event's slots stay together on one line, even when a line has one.
+- Academies: their cards under the main one ("have the academies underneath like we do right now"), in the main
+  alliance's colours, lighter. Their members are not shown for now ("I'm not sure where we're gonna put the academy
+  people"); Members shows the main alliance only, with no title over it.
+- The R5: "the card is bigger. Bigger picture, bigger name, everything ... equal to 2 of the other cards."
+- Power: not the biggest, but not tiny: "80 is still good enough" (80% of the name).
+- Records: pick an event and show its result cards (Foundry, Alliance Championship...); "If we don't have any results,
+  then we don't display the tab." To build.
+
 ## What is built (3 Dec)
 
-- Overview: one alliance card per alliance of the family (allianceCard, for the State page too): the alliance's
-  colours dark to light with its accent glowing in the corner, snowflakes and a frost, the logo (the tag on its
-  colours until it has one), the tag spaced out over the name in Montserrat, the leader with an R5 mark, the facts
-  (members, power, the ratings that are set), and each event time as a tile in that event's logo colours, the hour
-  the biggest thing on it.
-- Members: per alliance of the family, its logo and name, then the rank rows (R5, R4, R3, R2, R1). Each card in the
-  alliance's colours with a snowflake and frost: picture ringed in the accent, the name (biggest) and ID, each copied
-  with a tap, the link mark, the troops on the left and the power small on the right. Sized in em: 13px a phone,
-  14px from 600px wide, 17px from 1000px; the grid fits as many as the width allows, two on a phone.
-- The old Members table (main/alt/farm, foundry power, roles) is gone.
+- Times: one card per alliance of the family, academies under the main one (allianceCard, for the State page too):
+  the alliance's colours dark to light with its accent glowing in the corner, snowflakes and a frost; the logo on the
+  left (the tag on its colours until it has one); on the right the tag spaced out over the name in Montserrat, the
+  leader with an R5 mark, members and power. Then one row per event in her order: its logo and name, then its slots
+  side by side, each in the event's colours with the slot's name over the hour.
+- Members: the main alliance's members by rank rows (R5, R4, R3, R2, R1), the R5 on a card the size of two. Each card
+  in the alliance's colours with a snowflake and frost: picture ringed in the accent, the name and ID (each copied
+  with a tap), the link mark, the troops on the left and the power (90% of the name's size) on the right. Sized in em:
+  13px a phone, 14px from 600px wide, 17px from 1000px; the grid fits as many as the width allows, two on a phone.
 
 ## Still to build
 
-- Records: every event, one picked, its past runs.
-- The logo uploaded by the alliance, or one of her two defaults (she has 2; not sent yet).
-- The State page made of every alliance's card.
+- Records (above). The logo uploaded by the alliance, or one of her two defaults (not sent yet). The ratings on the
+  card. The State page made of every alliance's card.
