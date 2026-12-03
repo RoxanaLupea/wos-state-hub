@@ -226,6 +226,9 @@ her-pictures/<folder>/.
 
 # App icon (3 Dec 2026), in public/icons/, not checked yet
 
-Her clean picture (screenshots branch, her-pictures/app-icon/2026-12-03-app-icon.png), resized, not cut:
-icon-512, icon-192, apple-touch-icon (180), favicon-48, favicon-32. maskable-512 is her picture at 82% on its own
-top-edge colour, so Android's tightest circle keeps "1458" whole.
+Her fox logo (screenshots branch, her-pictures/app-icon/2026-12-03-fox-logo.png), traced into vectors by
+tools/icons/trace_logo.py, in her chosen colours (light B, dark A): logo-light.svg, logo-dark.svg (fox and STATE HUB),
+fox-light.svg, fox-dark.svg (fox alone), favicon.svg (fox, dark on a light browser, light on a dark one). PNGs by
+tools/icons/render_icons.py: apple-touch-icon (light logo on the page colour), favicon-32 and favicon-48 (dark fox).
+Her earlier 1458 icon (2026-12-03-app-icon.png) still gives icon-192, icon-512 and maskable-512, Android's, until she
+picks Android's version.
