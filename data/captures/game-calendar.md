@@ -286,7 +286,7 @@ Source: DriveSyncFiles, Screenshot_20261201_0206xx–020843 (first 1ZljzljUEsVRX
 - Tabs: Enhance Gear, Ice Conqueror, Glacial Traveller. Her words: "Conquer pack will be named ice Conquer and there's
   another pack, ice traveler on right now". The game's names are "Ice Conqueror" and "Glacial Traveller".
 - Glacial Traveller, "Wish you a smooth journey in the icy world!" (2d 07:55:53 left, ends 6 Dec 00:00 UTC): 24,99 RON,
-  2,500 points, 2560%, Event Remaining: 1, Gems 2,500. Items in view, read by Claude, not confirmed: a purple tile with a
+  2,500 points, 2560%, Event Remaining: 1, Gems 2,500. It has 5 packs (her, 3 Dec); this is one of them. Items in view, read by Claude, not confirmed: a purple tile with a
   building and yellow arrows ×1, a green "?" tile with arrows ×2, a purple troop with double arrows ×6, a blue troop
   with a green loop ×3, a fifth (a hero with a green up arrow) cut off. The rest of the row is not in view.
 - Its logo: her clean picture (the crossbow and the gift), her-pictures/packs/glacial-traveller.jpg.
