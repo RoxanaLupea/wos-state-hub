@@ -2,7 +2,8 @@
 Usage: python3 tools/icons/render_icons.py
 - iPhone and Android: the light colour logo on the page background as on the page, with its glows (her ask, 3 Dec).
   The background is read from src/ui/tokens.css, so it is the page's own and changes with it.
-- Tab fallback PNGs, for browsers that cannot show favicon.svg: the dark colour fox, transparent.
+No tab PNGs: given one, Chrome shows it instead of favicon.svg, and a PNG cannot switch to the light fox on a dark
+browser (3 Dec).
 """
 import re
 from pathlib import Path
@@ -36,7 +37,5 @@ with sync_playwright() as p:
     shot(browser, 'logo-colour-light.svg', 512, 'icon-512.png', True, 0.8)
     # Android may cut the icon to a circle: the logo stays inside the middle 80% circle it promises to keep
     shot(browser, 'logo-colour-light.svg', 512, 'maskable-512.png', True, 0.62)
-    shot(browser, 'fox-colour-dark.svg', 32, 'favicon-32.png')
-    shot(browser, 'fox-colour-dark.svg', 48, 'favicon-48.png')
     browser.close()
 print('rendered')

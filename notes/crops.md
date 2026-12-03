@@ -231,5 +231,5 @@ the outlines (flat logo-light/dark.svg, fox-light/dark.svg, used only as outline
 them with her picture's own colours spot by spot, no glow: logo-colour-light.svg, logo-colour-dark.svg ("Dark A"),
 fox-colour-light.svg, fox-colour-dark.svg (the fox alone), favicon.svg (Chrome tab: the colour fox, dark on a light
 browser, light on a dark one). tools/icons/render_icons.py makes the PNGs: apple-touch-icon, icon-192, icon-512 and
-maskable-512 (the light colour logo on the page background with its glows), favicon-32 and favicon-48 (the dark
-colour fox). tools/icons/preview_icons.py shows them where they appear.
+maskable-512 (the light colour logo on the page background with its glows), no tab PNGs (Chrome picked them over
+favicon.svg, so a dark browser got the dark fox). tools/icons/preview_icons.py shows them where they appear.
