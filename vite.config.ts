@@ -13,10 +13,9 @@ const versionFile: Plugin = {
   }
 };
 
-// The site is served from https://<user>.github.io/wos-state-hub/, so every link and picture needs that prefix.
-// A custom domain later would change this one line to '/'.
+// The site is served from https://wos-state-hub.com/ (her domain, 3 Dec), so links and pictures start at the root.
 export default defineConfig({
-  base: '/wos-state-hub/',
+  base: '/',
   build: { outDir: 'dist', sourcemap: true },
   server: { open: true },
   define: { 'import.meta.env.VITE_SITE_VERSION': JSON.stringify(siteVersion) },
