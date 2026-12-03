@@ -241,6 +241,8 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   at the top of the section, "At 14:00 Woody to counter, Lordy to main". Notes under the section. Only the current
   section has a background and a line on the left, with a red dot by its time; past sections dimmed; future plain.
   Reserves on one line at the bottom.
+- On the phone (her, 3 Dec): the same plan, with 2 tabs, one for the left side (the plan) and one for the right
+  (the Attack and Defence cards).
 - The battle map is not on the Plan page: "The rules and the map go separately" (her, 3 Dec). The Battle map page
   holds the map and the SvS rules.
 - Designed for the computer too, and from the player's side (her, 3 Dec): a player needs the leads, the rally with

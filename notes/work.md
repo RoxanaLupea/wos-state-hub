@@ -9,7 +9,7 @@ file whenever something here changes. She tells you what to do next; do only tha
 - Harvests and Feasts is done (2 Dec); what it left open: notes/events/harvests-and-feasts.md.
 - NOW / NEXT UP cards: full names, what doesn't fit its line shrinks to 9 px (WSH-67, live 2 Dec). Redesign later: WSH-68.
 
-- SvS Castle Battle planning (3 Dec): availability pop-up decided; Plan page layout accepted (PC); Battle map holds the
+- SvS Castle Battle planning (3 Dec): availability pop-up decided; Plan page layout accepted (PC; on the phone the same, 2 tabs for left and right); Battle map holds the
   map and the SvS rules, not designed. Nothing built. Detail: notes/events/svs.md, "Castle Battle planning".
 
 ## Next, when she says (her decisions already taken)
