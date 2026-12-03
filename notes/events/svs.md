@@ -255,6 +255,10 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   places".
   The planners set when people swap spots, in 15-minute steps; the map shows a snapshot only at the times when a
   change exists (her, 3 Dec: "we only show snapshots when changes do exist").
+- Battle map accepted (her "Yes", 3 Dec; mockup at her laptop size: screenshots branch
+  svs/2026-12-03-battle-map-laptop-mockup-accepted.png; script tools/render/mockups/svs-battle-map.py). "Everything will be
+  refined after it's built": build it, then refine, phone included. Pictures still to come from her: the castle and the
+  section icons (location, battle, other).
 - Nothing is between the turrets (her, 3 Dec): the whole square between the four turrets is empty, spots only outside
   it, so the map shows exactly what is available. Her example is followed as drawn: names on the spots, the areas
   coloured as she coloured them (deeper near the castle), nothing added.
