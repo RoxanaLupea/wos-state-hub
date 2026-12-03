@@ -26,6 +26,9 @@ would disagree, the later one won and the earlier is gone.
 
 ## Colour
 
+- Each troop type has its own colour, everywhere it is shown (her, 3 Dec: "It's green, blue, yellow for infantry,
+  lancer, marksman"): infantry green #4FB36B, lancer blue #4A90E2, marksmen yellow #E3B53B (first used on the SvS
+  plan mockup; the shades are Claude's, the colours hers).
 - Every event carries the colours of its own in-game logo.
 - An event's colours are taken from the background of its logo, not from the drawing
   on it: a light tone and a darker one. The light tone can be made lighter until it
