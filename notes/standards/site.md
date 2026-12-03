@@ -74,6 +74,11 @@ Applies to every event and page. A page or event never draws this element anothe
   at the right of the same row (24 Nov).
 - Switching between them is animated.
 - This is how every section moves between its pages. Only the colours change.
+- Every row of tabs opens on the tab the player looked at last (Roxanne, 3 Dec: transfers should "open on the tab the
+  user last checked", and "I think that's the best practice for all the tabs"): a section's pages, an event panel's
+  tabs, its reward lists and their rank, side or day tabs, the Foundry legion. Kept with the player's other choices (on
+  the device, and with the login). A tab the page does not show now falls back to the first; a link to a named page
+  still opens that page. A new row of tabs is added to the kept choices (src/data/preferences.ts) when it is built.
 
 ## Decisions
 

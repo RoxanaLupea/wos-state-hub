@@ -20,6 +20,13 @@ export interface Preferences {
   myAllianceId: string | null;
   // The event tab looked at last; an event opens on it when it has one (Timeline first).
   openInfoTab?: string;
+  // Every other tab row opens on the tab looked at last too (Roxanne, 3 Dec: transfers should "open on the tab the user
+  // last checked", and "I think that's the best practice for all the tabs"): each section's page, by section; an event's
+  // reward list, by event; its rank, side or day tab, by event and list; the Foundry legion on its results.
+  openSubPages?: Record<string, string>;
+  rewardLists?: Record<string, string>;
+  rewardBands?: Record<string, string>;
+  foundryLegion?: string;
   // Opponent notes: 'on' hides other alliances' notes, or all of them.
   opponentNotes?: { others: string; all: string };
   // The game account picked in the menu under the player's name.
@@ -70,6 +77,19 @@ export function preferencesFrom(value: unknown): Partial<Preferences> {
       read.myAllianceId = stored.myAllianceId;
     }
     if (typeof stored.openInfoTab === 'string') read.openInfoTab = stored.openInfoTab;
+    // A list of names, each with the tab it was on; anything else in it is dropped.
+    const tabsOf = (value: unknown) => {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
+      return Object.fromEntries(Object.entries(value as Record<string, unknown>)
+        .filter((entry): entry is [string, string] => typeof entry[1] === 'string'));
+    };
+    const subPages = tabsOf(stored.openSubPages);
+    if (subPages) read.openSubPages = subPages;
+    const rewardLists = tabsOf(stored.rewardLists);
+    if (rewardLists) read.rewardLists = rewardLists;
+    const rewardBands = tabsOf(stored.rewardBands);
+    if (rewardBands) read.rewardBands = rewardBands;
+    if (typeof stored.foundryLegion === 'string') read.foundryLegion = stored.foundryLegion;
     if (typeof stored.activeGameAccountId === 'number') read.activeGameAccountId = stored.activeGameAccountId;
     const notes = stored.opponentNotes as Record<string, unknown> | undefined;
     if (notes && typeof notes === 'object') {

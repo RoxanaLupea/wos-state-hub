@@ -112,7 +112,7 @@ Applies to every event and page. A page or event never draws this element anothe
   Missions, Results, Mine (23 Nov). Whether Missions joins Rewards is still open.
 - An event's timeline is the first of its tabs; there is no separate button to switch
   between timeline and info (22 Nov). The panel opens on Timeline, or on the tab the
-  player looked at last when the event has it.
+  player looked at last when the event has it; its inner tabs too (notes/standards/site.md, 3 Dec).
 - An event's info is in tabs, one per piece: Requirements, Points, Rules, Predictions,
   Rewards, Missions, and the event-specific ones (Showdown's total score, the
   fortress battles, alliance times, results to come). Only the pieces an event has

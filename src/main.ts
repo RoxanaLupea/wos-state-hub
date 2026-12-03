@@ -172,6 +172,8 @@ const view = {
   // The tab last opened (Timeline is the first). An event without that tab opens on
   // its first one.
   openInfoTab: '',
+  // Each section's page looked at last; the section opens on it when it still shows it.
+  openSubPages: new Map<string, string>(),
   // The day the open event was tapped on, used to find it among the runs nearby.
   openEventDay: todayNumber(),
   // The day it was opened from, when it was opened from a day's timeline.
@@ -1975,7 +1977,19 @@ function draw(): void {
   watchTableEdges(app);
   app.insertAdjacentHTML('beforeend', removeAskMarkup());
   syncHistory();
+  const shownSubPage = pageById(view.openPage) ? openSubPageId() : '';
+  if (shownSubPage) view.openSubPages.set(view.openPage, shownSubPage);
   rememberChoices();
+}
+
+// A section opens on the page looked at last in it, when it still shows that page; else on its first
+// (Roxanne, 3 Dec: "open on the tab the user last checked").
+function openSection(pageId: string): void {
+  view.openPage = pageId;
+  const kept = view.openSubPages.get(pageId) ?? '';
+  const page = pageById(pageId);
+  view.openSubPage = kept && page && shownSubPages(page, currentEventTypeId(), isAdmin(person)).some(sub => sub.id === kept)
+    ? kept : '';
 }
 
 // Remove and Unlink on the working pages ask in the site's pop-up, never "Tap again to remove" (Roxanne, 28 Nov:
@@ -2012,6 +2026,10 @@ function rememberChoices(): void {
     timeMode: currentTimeMode(),
     myAllianceId: view.myAllianceId,
     openInfoTab: view.openInfoTab,
+    openSubPages: Object.fromEntries(view.openSubPages),
+    rewardLists: Object.fromEntries(view.rewardView.openList),
+    rewardBands: Object.fromEntries(view.rewardView.openBand),
+    foundryLegion: workChoices.get('foundry-legion') ?? '',
     opponentNotes: { others: workChoices.get('opponents-others') ?? '', all: workChoices.get('opponents-all') ?? '' },
     activeGameAccountId: typeof openGameAccount === 'number' ? openGameAccount : null,
     transfers: {
@@ -2053,6 +2071,15 @@ function applyKeptChoices(): void {
     view.predictionMergesGroups = kept.transfers.groups;
   }
   if (kept.openInfoTab) view.openInfoTab = kept.openInfoTab;
+  const mapOf = (tabs: Record<string, string> | undefined, into: Map<string, string>) => {
+    if (!tabs) return;
+    into.clear();
+    for (const [name, tab] of Object.entries(tabs)) into.set(name, tab);
+  };
+  mapOf(kept.openSubPages, view.openSubPages);
+  mapOf(kept.rewardLists, view.rewardView.openList);
+  mapOf(kept.rewardBands, view.rewardView.openBand);
+  if (kept.foundryLegion) workChoices.set('foundry-legion', kept.foundryLegion);
   // Side by side starts from the one filter both pages had until 29 Nov, so nothing set there is lost.
   const filterFrom = (kept: { order: string[]; hidden: string[]; count: number }) =>
     ({ order: kept.order, hidden: new Set(kept.hidden), count: kept.count });
@@ -2642,7 +2669,7 @@ function handleClicks(event: MouseEvent): void {
       const page = leaving.dataset.page;
       const sub = leaving.dataset.subPage;
       const mayGo = invitesMayLeave(() => {
-        if (page) { view.openPage = page; view.openSubPage = ''; } else if (sub) view.openSubPage = sub;
+        if (page) openSection(page); else if (sub) view.openSubPage = sub;
         startAtTop.wholePage = true;
         draw();
       });
@@ -2717,8 +2744,7 @@ function handleClicks(event: MouseEvent): void {
       const page = leavingButton.dataset.page;
       leaveParts(withChanges, () => {
         if (page) {
-          view.openPage = page;
-          view.openSubPage = '';
+          openSection(page);
           startAtTop.wholePage = true;
           draw();
         } else {
@@ -2766,8 +2792,7 @@ function handleClicks(event: MouseEvent): void {
   if (pageButton) {
     // "Profile" shows the account the player is on, whatever was open before.
     if (pageButton.dataset.page === 'player') { openListed = null; lookUp = { kind: 'none' }; dropDraft('listed'); playerEditing.delete('listed'); }
-    view.openPage = pageButton.dataset.page as string;
-    view.openSubPage = '';
+    openSection(pageButton.dataset.page as string);
     view.filtersOpen = false;
     // Opening Submissions clears the member's red dot at once.
     if (view.openPage === 'submissions') markSubmissionsSeen();
