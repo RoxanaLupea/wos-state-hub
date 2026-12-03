@@ -26,7 +26,8 @@ decisions made over the design sessions, so none of it has to be said twice.
   player database is where this is heading.
 - The free tier is enough, including its 7-day idle pause, because the site is opened
   daily. Everything stays at no cost.
-- A domain of its own comes later, once it is all built and working.
+- Its own domain: wos-state-hub.com (bought by her at Cloudflare, 3 Dec; DNS only, no proxy, pointing at GitHub
+  Pages). The old github.io address redirects to it. Supabase's Site URL is https://wos-state-hub.com/.
 
 ## Signing in
 
