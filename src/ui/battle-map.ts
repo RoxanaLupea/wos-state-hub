@@ -71,10 +71,12 @@ interface MapData {
   changedAt: (time: number, row: number, column: number) => SpotPlayer | null;
 }
 
-const OPPONENT_COLOUR = '#E07A7F';
-const NO_OWNER_COLOUR = '#8F9AB8';
+// Every area its own colour from the start (her, 3 Dec: "If we have 4 areas, they have to be 4 different colors, even
+// if we don't assign one alliance to them. We might not want to assign alliances like that, only states"); an area
+// held by one of our alliances takes the alliance's colour.
+const AREA_COLOURS = ['#9A6CCF', '#5582E0', '#4FB36B', '#E3B53B', '#E07A7F', '#4FB3B0', '#E08A4F', '#D66FB0'];
 
-function mapOf(content: DraftContent, allianceColour: (tag: string) => string | null, theirState: number | null): MapData {
+function mapOf(content: DraftContent, allianceColour: (tag: string) => string | null, theirState: number | null, ourState = 0): MapData {
   const areas: Area[] = [];
   const spots = new Map<string, { time: number; player: SpotPlayer }[]>();
   for (const [key, raw] of Object.entries(content)) {
@@ -83,8 +85,7 @@ function mapOf(content: DraftContent, allianceColour: (tag: string) => string | 
       const value = object(raw);
       const owner = String(value.owner ?? '');
       areas.push({ id: key.slice(5), order: Number(value.order) || 0, owner, tiles: Array.isArray(value.tiles) ? value.tiles.map(String) : [],
-        colour: owner === 'opponent' ? OPPONENT_COLOUR : owner ? allianceColour(owner) ?? NO_OWNER_COLOUR : NO_OWNER_COLOUR,
-        label: owner === 'opponent' ? String(theirState ?? 'Opponent') : owner });
+        colour: '', label: owner === 'opponent' ? String(theirState ?? 'Opponent') : owner === 'ours' ? String(ourState || 'Us') : owner });
     } else if (key.startsWith('spot:')) {
       const [, time, where] = key.split(':');
       const list = spots.get(where) ?? [];
@@ -93,6 +94,10 @@ function mapOf(content: DraftContent, allianceColour: (tag: string) => string | 
     }
   }
   areas.sort((left, right) => left.order - right.order);
+  areas.forEach((area, index) => {
+    const alliance = area.owner && area.owner !== 'ours' && area.owner !== 'opponent' ? allianceColour(area.owner) : null;
+    area.colour = alliance ?? AREA_COLOURS[index % AREA_COLOURS.length];
+  });
   for (const list of Array.from(spots.values())) list.sort((left, right) => left.time - right.time);
   const times = new Set<number>([BATTLE_START]);
   for (const list of Array.from(spots.values())) for (const one of list) times.add(one.time);
@@ -187,8 +192,8 @@ function mapTools(data: MapData, options: BattleMapOptions, time: number): strin
     const picked = data.areas.find(area => area.id === options.brush);
     let edit = '<p class="bt-tool-word">Pick an area, then tap spots to add or take them off.</p>';
     if (picked) {
-      const owner = picked.owner === 'opponent' ? 'Opponent' : picked.owner;
-      edit = `<div class="bt-tool-line"><span class="bt-tool-word">Held by</span>${typedPick('owner|' + picked.id, owner, 'Type an alliance')}` +
+      const owner = picked.owner === 'opponent' ? `Opponent ${options.theirState ?? ''}`.trim() : picked.owner === 'ours' ? String(options.ourState) : picked.owner;
+      edit = `<div class="bt-tool-line"><span class="bt-tool-word">Held by</span>${typedPick('owner|' + picked.id, owner, 'A state or an alliance')}` +
         SIDES.map(([side, word]) => `<button type="button" class="row-word" data-bt="side|map|${side}">${word}</button>`).join('') +
         `<button type="button" class="quiet-word remove" data-bt="unarea|map|${picked.id}"><span class="words">Delete area</span></button></div>` +
         '<p class="bt-tool-word">Tap spots to add or take them off; a side adds all its spots.</p>';
@@ -337,7 +342,7 @@ export function battleMapPage(options: BattleMapOptions): string {
   const bar = draftsBar(options.map, 'No battle map yet.');
   const content = contentOf(options.map) ?? {};
   const editing = options.map.editing && Boolean(openDraftOf(options.map));
-  const data = mapOf(content, options.allianceColour, options.theirState);
+  const data = mapOf(content, options.allianceColour, options.theirState, options.ourState);
   const times = Array.from(new Set([...data.times, ...(editing ? options.extraTimes : [])])).sort((left, right) => left - right);
   const now = options.nowOfDay !== null && options.nowOfDay >= BATTLE_START ? snapshotAt(times, options.nowOfDay) : null;
   const shown = shownTime(content, options, editing);

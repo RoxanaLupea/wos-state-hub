@@ -361,6 +361,11 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
 - A setup holds one or more formations, "or" between them, each its own 3 leads, ratio and joiners (her, 3 Dec: "the
   leads that will use these 3 heroes will have this ratio and will have these 4 joiners. Others will use these other
   3 leads with this other formation and these other 4 joiners").
+- Map areas each have their own colour from the start, held or not (her, 3 Dec: "If we have 4 areas, they have to be
+  4 different colors, even if we don't assign one alliance to them. We might not want to assign alliances like that,
+  only states"); an area is held by 1458, the opponent, or one of our alliances (then the alliance's colour).
+- The page's own tabs (Plan / Ratio & joiners, Players / Areas) get lost (her, 3 Dec: "those need to be more clear
+  because they get lost. It's not visible enough that we have things to edit there"). Asked how.
 - The battle map is not on the Plan page: "The rules and the map go separately" (her, 3 Dec). The Battle map page
   holds the map and the SvS rules.
 - Designed for the computer too, and from the player's side (her, 3 Dec): a player needs the leads, the rally with

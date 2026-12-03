@@ -541,8 +541,11 @@ function typedChoices(search: string, typed: string): string {
   const text = typed.trim().toLowerCase();
   const tags = current.alliances.filter(one => one.tag.toLowerCase().includes(text)).slice(0, 7)
     .map(one => ({ value: one.tag, label: one.tag, icon: `<i class="bt-dot" style="background: ${one.colour ?? '#8F9AB8'}"></i>` }));
-  const opponent = { value: 'opponent', label: `Opponent${current.theirState ? ' ' + current.theirState : ''}`, icon: sunfireLogo() };
-  return pickChoices('map', `owner:${key}`, [...tags, opponent]);
+  // The two states first, then our alliances.
+  const states = [{ value: 'ours', label: String(current.ourState), icon: sunfireLogo() },
+    { value: 'opponent', label: `Opponent${current.theirState ? ' ' + current.theirState : ''}`, icon: sunfireLogo() }]
+    .filter(one => !text || one.label.toLowerCase().includes(text));
+  return pickChoices('map', `owner:${key}`, [...states, ...tags]);
 }
 
 function showTyped(field: HTMLInputElement): void {
