@@ -298,6 +298,7 @@ function rulesMarkup(view: PartView, ourState: number, theirState: number | null
 
 export interface BattleMapOptions {
   map: PartView;
+  rules: PartView;
   ourState: number;
   theirState: number | null;
   allianceColour: (tag: string) => string | null;
@@ -329,9 +330,10 @@ export function shownTime(content: DraftContent, options: { time: number | null;
   return options.time !== null && times.includes(options.time) ? options.time : now ?? times[0];
 }
 
-// Event > Battle map: only the map (her, 3 Dec: "Battle map should be just map"), always there,
-// empty until one is published.
+// Event > Rules (her, 3 Dec: the page is named Rules, "and the location is there too for now"): the SvS rules
+// on the left, the map on the right, always there, empty until one is published.
 export function battleMapPage(options: BattleMapOptions): string {
+  const rules = rulesMarkup(options.rules, options.ourState, options.theirState, options.openPick);
   const bar = draftsBar(options.map, 'No battle map yet.');
   const content = contentOf(options.map) ?? {};
   const editing = options.map.editing && Boolean(openDraftOf(options.map));
@@ -344,13 +346,8 @@ export function battleMapPage(options: BattleMapOptions): string {
     return `<button type="button" class="bt-snapshot${kind}${time === shown ? ' on' : ''}" data-bt="time|map|${time}">${clock(time)}</button>`;
   }).join('') + '</div>' : '';
   const brushTiles = editing && options.mode === 'areas' ? new Set(data.areas.find(area => area.id === options.brush)?.tiles ?? []) : null;
-  return `<div class="work-page bt-page bt-map-page"><section class="bt-map">${bar}` +
+  return `<div class="work-page bt-page bt-map-page">${rules}<section class="bt-map">${bar}` +
     (editing ? mapTools(data, options, shown) : '') +
     `<div class="bt-map-frame">${mapSvg(data, shown, editing, editing && options.mode === 'players' ? options.selectedSpot : null, brushTiles)}${snapshots}</div>` +
     '</section></div>';
-}
-
-// Event > Rules: the SvS rules, the president's, on their own page.
-export function battleRulesPage(options: { rules: PartView; ourState: number; theirState: number | null; openPick: string | null }): string {
-  return `<div class="work-page bt-page bt-rules-page">${rulesMarkup(options.rules, options.ourState, options.theirState, options.openPick)}</div>`;
 }

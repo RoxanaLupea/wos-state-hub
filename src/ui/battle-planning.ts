@@ -12,8 +12,8 @@ import { forgetPlayerSearch, playerSearchChoice } from './player-search.ts';
 import { type PartView, pickChoices, sunfireLogo } from './battle-common.ts';
 import { joinerHeroes } from '../data/hero-list.ts';
 import { imageUrl } from './event-icon.ts';
-import { battlePlanPage, leadSlots, firstPlanEntries, rallyEntry, sectionEntry, setupEntry, ralliesOfSection, type Lead } from './battle-plan.ts';
-import { battleMapPage, battleRulesPage, firstRulesEntries, ruleSectionEntry, areaEntry, sideTiles, shownTime, type Side, type SpotPlayer } from './battle-map.ts';
+import { battlePlanPage, leadSlots, withFormations, newFormation, type Formation, firstPlanEntries, rallyEntry, sectionEntry, setupEntry, ralliesOfSection, type Lead } from './battle-plan.ts';
+import { battleMapPage, firstRulesEntries, ruleSectionEntry, areaEntry, sideTiles, shownTime, type Side, type SpotPlayer } from './battle-map.ts';
 
 export interface BattleContext {
   battleDate: string;
@@ -152,17 +152,12 @@ export function svsBattleMapMarkup(context: BattleContext): string {
   current = context;
   const state = stateOf(context);
   return battleMapPage({
-    map: partView(context, state, 'map'), ourState: context.ourState, theirState: context.theirState,
+    map: partView(context, state, 'map'), rules: partView(context, state, 'rules'), ourState: context.ourState, theirState: context.theirState,
     allianceColour: tag => context.alliances.find(one => one.tag === tag)?.colour ?? null,
     ...mapOptions(context), mode: context.mapMode, brush, selectedSpot, openPick
   });
 }
 
-export function svsRulesMarkup(context: BattleContext): string {
-  current = context;
-  const state = stateOf(context);
-  return battleRulesPage({ rules: partView(context, state, 'rules'), ourState: context.ourState, theirState: context.theirState, openPick });
-}
 
 // ---------------------------------------------------------------------------
 // Editing
@@ -331,11 +326,17 @@ function act(action: string, part: BattlePart, first: string, second: string): b
     }
     case 'setup': { const [key, value] = setupEntry(content); void setEntry(draft, key, value); return done(); }
     case 'unsetup': void setEntry(draft, first, null); return done();
-    case 'unhero': case 'unjoiner': case 'joiner': {
-      const setup = entry(draft, first);
-      const list = action === 'unhero' ? 'leads' : 'joiners';
-      setup[list] = Array.isArray(setup[list]) ? setup[list] : [];
-      if (action === 'joiner') setup.joiners.push({ hero: '', alt: '' }); else setup[list].splice(Number(second), 1);
+    case 'joiner': case 'unjoiner': case 'formation': case 'unformation': {
+      const setup = withFormations(entry(draft, first));
+      const formations = setup.formations as Formation[];
+      if (action === 'formation') formations.push(newFormation());
+      else if (action === 'unformation') formations.splice(Number(second), 1);
+      else {
+        const [at, index] = second.split('.').map(Number);
+        const formation = formations[at];
+        if (!formation) return true;
+        if (action === 'joiner') formation.joiners.push({ hero: '', alt: '' }); else formation.joiners.splice(index, 1);
+      }
       void setEntry(draft, first, setup);
       return done();
     }
@@ -409,9 +410,13 @@ function choose(draft: BattleDraft, part: BattlePart, pick: string, value: strin
   } else if (steps[0] === 'hero') {
     const setupKey = steps[1] + ':' + steps[2];
     const path = steps[3];
-    const setup = entry(draft, setupKey);
+    const setup = withFormations(entry(draft, setupKey));
     // The leads are one slot per class: put any saved before the slots in place first.
-    if (path.startsWith('leads.')) setup.leads = leadSlots(Array.isArray(setup.leads) ? setup.leads : []);
+    const leadsOf = /^formations\.(\d+)\.leads\./.exec(path);
+    if (leadsOf) {
+      const formation = (setup.formations as Formation[])[Number(leadsOf[1])];
+      if (formation) formation.leads = leadSlots(formation.leads);
+    }
     setPath(setup, path, value);
     void setEntry(draft, setupKey, setup);
   } else if (steps[0] === 'icon') {
@@ -480,7 +485,7 @@ export function battleChange(target: HTMLElement): boolean {
     const [kind, key, path] = (target.dataset.btSearch as string).split('|');
     const draft = openDraft(kind === 'hero' ? 'plan' : 'map');
     if (draft && !target.value.trim()) {
-      if (kind === 'hero') { const setup = entry(draft, key); setPath(setup, path, ''); void setEntry(draft, key, setup); }
+      if (kind === 'hero') { const setup = withFormations(entry(draft, key)); setPath(setup, path, ''); void setEntry(draft, key, setup); }
       else { const area = entry(draft, 'area:' + key); area.owner = ''; void setEntry(draft, 'area:' + key, area); }
     }
     window.setTimeout(() => { if (!document.activeElement?.closest('.bt-typed')) redraw(); }, 200);
@@ -508,11 +513,11 @@ export function battleChange(target: HTMLElement): boolean {
     redraw();
     return true;
   }
-  const isNumber = NUMBERS.has(prop) || prop.startsWith('ratio.') || (field instanceof HTMLInputElement && field.type === 'number');
+  const isNumber = NUMBERS.has(prop) || prop.includes('ratio.') || (field instanceof HTMLInputElement && field.type === 'number');
   const value = isNumber ? (raw === '' ? null : Number(raw)) : raw;
   if (prop === '') void setEntry(draft, key, value === '' ? null : value);
   else {
-    const element = entry(draft, key);
+    const element = key.startsWith('setup:') ? withFormations(entry(draft, key)) : entry(draft, key);
     setPath(element, prop, value);
     // A section never ends before it starts.
     if (prop === 'start' && Number(element.end) <= Number(value)) element.end = Math.min(Number(value) + 60, 1020);

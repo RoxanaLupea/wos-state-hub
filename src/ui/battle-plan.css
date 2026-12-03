@@ -166,3 +166,9 @@
 .bt-stance-pick { margin-left: 0; width: 20px; height: 20px; justify-content: center; align-items: center; }
 /* The last slots' pop-ups open leftwards, so they stay on a phone's screen. */
 .bt-hero-row > .bt-hero:nth-child(n+3) .bt-pick { left: auto; right: 0; }
+.bt-formation { display: flex; flex-direction: column; gap: 10px; }
+.bt-formation > .bt-ratio { align-self: flex-end; }
+/* "or" between a setup's formations. */
+.bt-or { display: flex; align-items: center; gap: 10px; margin: 2px 0; font-size: 12px; font-weight: 800; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-faint); }
+.bt-or::before, .bt-or::after { content: ''; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.12); }

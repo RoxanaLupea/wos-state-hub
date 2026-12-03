@@ -33,9 +33,39 @@ export interface Swap { name: string; id?: string; avatar?: string; to: string }
 interface Rally { key: string; section: string; order: number; kind: RallyKind; leads: Lead[] }
 interface Section { key: string; start: number; end: number; swaps: Swap[]; notes: string; rallies: Rally[] }
 export interface Joiner { hero: string; alt: string }
-interface Setup { key: string; order: number; title: string; ratio: (number | null)[]; leads: string[]; joiners: Joiner[]; note: string }
+// A formation: 3 lead heroes, a ratio and the joiners. A setup (Attack, Defence) holds one or more, "or" between
+// them (her, 3 Dec: "the leads that will use these 3 heroes will have this ratio and will have these 4 joiners.
+// Others will use these other 3 leads with this other formation and these other 4 joiners").
+export interface Formation { ratio: (number | null)[]; leads: string[]; joiners: Joiner[] }
+interface Setup { key: string; order: number; title: string; formations: Formation[]; note: string }
 
 const object = (value: unknown) => (value && typeof value === 'object' ? value : {}) as Record<string, any>;
+
+function formationOf(value: Record<string, any>): Formation {
+  return {
+    ratio: [0, 1, 2].map(index => Array.isArray(value.ratio) && value.ratio[index] !== null && value.ratio[index] !== '' &&
+      value.ratio[index] !== undefined ? Number(value.ratio[index]) : null),
+    leads: Array.isArray(value.leads) ? value.leads.map(String) : [],
+    joiners: Array.isArray(value.joiners) ? value.joiners.map(object).map(one => ({ hero: String(one.hero ?? ''), alt: String(one.alt ?? '') })) : []
+  };
+}
+
+// A setup's formations; one saved before formations is its first.
+function formationsOf(value: Record<string, any>): Formation[] {
+  if (Array.isArray(value.formations) && value.formations.length) return value.formations.map(object).map(formationOf);
+  return [formationOf(value)];
+}
+
+export function newFormation(): Formation {
+  return { ratio: [null, null, null], leads: ['', '', ''], joiners: Array.from({ length: 4 }, () => ({ hero: '', alt: '' })) };
+}
+
+// A setup saved before formations, moved into them before one is changed.
+export function withFormations(setup: Record<string, any>): Record<string, any> {
+  if (!Array.isArray(setup.formations) || !setup.formations.length) setup.formations = formationsOf(setup);
+  delete setup.ratio; delete setup.leads; delete setup.joiners;
+  return setup;
+}
 
 function planOf(content: DraftContent): { sections: Section[]; setups: Setup[]; reserves: string } {
   const sections: Section[] = [];
@@ -53,11 +83,7 @@ function planOf(content: DraftContent): { sections: Section[]; setups: Setup[]; 
       rallies.push({ key, section: String(value.section ?? ''), order: Number(value.order) || 0, kind,
         leads: Array.isArray(value.leads) ? value.leads.map(object).map(one => ({ ...one, name: String(one.name ?? '') }) as Lead) : [] });
     } else if (key.startsWith('setup:')) {
-      setups.push({ key, order: Number(value.order) || 0, title: String(value.title ?? ''),
-        ratio: [0, 1, 2].map(index => Array.isArray(value.ratio) && value.ratio[index] !== null && value.ratio[index] !== '' &&
-          value.ratio[index] !== undefined ? Number(value.ratio[index]) : null),
-        leads: Array.isArray(value.leads) ? value.leads.map(String) : [],
-        joiners: Array.isArray(value.joiners) ? value.joiners.map(object).map(one => ({ hero: String(one.hero ?? ''), alt: String(one.alt ?? '') })) : [],
+      setups.push({ key, order: Number(value.order) || 0, title: String(value.title ?? ''), formations: formationsOf(value),
         note: String(value.note ?? '') });
     }
   }
@@ -79,7 +105,7 @@ export function firstPlanEntries(): [string, unknown][] {
     entries.push(['rally:' + newId(), { section, order: 0, kind: 'main', leads: [] }]);
   }
   ['Attack', 'Defence'].forEach((title, order) => entries.push(['setup:' + newId(),
-    { order, title, ratio: [null, null, null], leads: [], joiners: Array.from({ length: 4 }, () => ({ hero: '', alt: '' })), note: '' }]));
+    { order, title, formations: [newFormation()], note: '' }]));
   return entries;
 }
 
@@ -97,8 +123,7 @@ export function sectionEntry(content: DraftContent): [string, unknown] {
 
 export function setupEntry(content: DraftContent): [string, unknown] {
   const orders = Object.entries(content).filter(([key, value]) => key.startsWith('setup:') && value).map(([, value]) => Number(object(value).order) || 0);
-  return ['setup:' + newId(), { order: orders.length ? Math.max(...orders) + 1 : 0, title: 'Setup', ratio: [null, null, null], leads: [],
-    joiners: Array.from({ length: 4 }, () => ({ hero: '', alt: '' })), note: '' }];
+  return ['setup:' + newId(), { order: orders.length ? Math.max(...orders) + 1 : 0, title: 'Setup', formations: [newFormation()], note: '' }];
 }
 
 // The rallies of a section in landing order, by key: to move one up or down.
@@ -230,13 +255,13 @@ function leadHeroMenu(pick: string, generation: number, troop: HeroTroop, chosen
 
 const TROOPS: [string, string][] = [['infantry', 'Infantry'], ['lancer', 'Lancer'], ['marksmen', 'Marksmen']];
 
-function ratioMarkup(setup: Setup, editing: boolean): string {
+function ratioMarkup(setup: Setup, formation: Formation, at: number, editing: boolean): string {
   return '<span class="bt-ratio">' + TROOPS.map(([kind, word], index) => {
     const mark = `<i class="bt-troop ${kind}" style="--mask: url('${imageUrl('troops/' + kind + '-class')}')" title="${word}"></i>`;
     const value = editing
-      ? `<input type="number" inputmode="numeric" min="0" max="100" class="svs-field bt-field bt-percent" data-bt-field="plan|${setup.key}|ratio.${index}"` +
-        ` value="${setup.ratio[index] ?? ''}" aria-label="${word} %">`
-      : `${setup.ratio[index] ?? '–'}`;
+      ? `<input type="number" inputmode="numeric" min="0" max="100" class="svs-field bt-field bt-percent" data-bt-field="plan|${setup.key}|formations.${at}.ratio.${index}"` +
+        ` value="${formation.ratio[index] ?? ''}" aria-label="${word} %">`
+      : `${formation.ratio[index] ?? '–'}`;
     return `<span class="bt-ratio-one ${kind}">${mark}<b>${value}%</b></span>`;
   }).join('') + '</span>';
 }
@@ -253,36 +278,46 @@ export function leadSlots(leads: string[]): string[] {
   });
 }
 
-function setupCard(setup: Setup, editing: boolean, openPick: string | null, generation: number): string {
-  const slots = leadSlots(setup.leads);
+function formationMarkup(setup: Setup, formation: Formation, at: number, editing: boolean, openPick: string | null, generation: number): string {
+  const slots = leadSlots(formation.leads);
   const leads = slots.map((id, index) => {
     const hero = heroById(id);
     const name = `<span class="bt-hero-name">${escapeForPage(hero?.name ?? '')}</span>`;
     if (!editing) return `<span class="bt-hero">${hero ? heroPicture(id) : ''}${name}</span>`;
-    const pick = `hero:${setup.key}:leads.${index}`;
+    const pick = `hero:${setup.key}:formations.${at}.leads.${index}`;
     return `<span class="bt-hero bt-pick-at"><button type="button" class="bt-hero-btn" data-bt="pick|plan|${pick}" title="${LEAD_TROOPS[index]}">` +
       `${heroPicture(id)}${name}</button>${openPick === pick ? leadHeroMenu(pick, generation, LEAD_TROOPS[index], id) : ''}</span>`;
   }).join('');
-  const joiners = setup.joiners.map((joiner, index) => {
+  const joiners = formation.joiners.map((joiner, index) => {
     if (!editing) {
       if (!joiner.hero) return '';
       const names = [joiner.hero, joiner.alt].filter(Boolean).map(id => escapeForPage(heroById(id)?.name ?? id)).join(' / ');
       return `<span class="bt-hero">${heroPicture(joiner.hero)}<span class="bt-hero-name">${names}</span></span>`;
     }
     // Typed, there are too many to pick by picture (her, 3 Dec); the second box is the hero that can stand in.
+    const path = `formations.${at}.joiners.${index}`;
     return `<span class="bt-hero editing">${heroPicture(joiner.hero)}` +
-      typedPick(`hero|${setup.key}|joiners.${index}.hero`, heroById(joiner.hero)?.name ?? '', 'Hero') +
-      typedPick(`hero|${setup.key}|joiners.${index}.alt`, heroById(joiner.alt)?.name ?? '', 'or…', 'bt-alt') +
-      iconButton(`unjoiner|plan|${setup.key}|${index}`, REMOVE_ICON, 'Take off') + '</span>';
+      typedPick(`hero|${setup.key}|${path}.hero`, heroById(joiner.hero)?.name ?? '', 'Hero') +
+      typedPick(`hero|${setup.key}|${path}.alt`, heroById(joiner.alt)?.name ?? '', 'or…', 'bt-alt') +
+      iconButton(`unjoiner|plan|${setup.key}|${at}.${index}`, REMOVE_ICON, 'Take off') + '</span>';
   }).join('');
-  const count = Math.max(setup.joiners.length, 1);
-  const head = editing
-    ? `<div class="bt-card-head"><h3>${textField('plan', setup.key, 'title', setup.title, 'Title', 'bt-title-field')}</h3>${ratioMarkup(setup, true)}</div>`
-    : `<div class="bt-card-head"><h3>${escapeForPage(setup.title)}</h3>${ratioMarkup(setup, false)}</div>`;
-  return `<div class="bt-card${editing ? ' editing' : ''}">${head}` +
+  const acts = editing ? `<div class="bt-card-acts">${addButton(`joiner|plan|${setup.key}|${at}`, 'Joiner')}` +
+    (setup.formations.length > 1 ? `<button type="button" class="quiet-word remove" data-bt="unformation|plan|${setup.key}|${at}"><span class="words">Delete formation</span></button>` : '') +
+    '</div>' : '';
+  return `<div class="bt-formation">${ratioMarkup(setup, formation, at, editing)}` +
     `<div class="bt-heroes"><span class="bt-label">Leads</span><div class="bt-hero-row" style="--n: 3">${leads}</div></div>` +
-    `<div class="bt-heroes"><span class="bt-label">Joiners</span><div class="bt-hero-row" style="--n: ${count}">${joiners}</div></div>` +
-    (editing ? `<div class="bt-card-acts">${addButton('joiner|plan|' + setup.key, 'Joiner')}` +
+    `<div class="bt-heroes"><span class="bt-label">Joiners</span><div class="bt-hero-row" style="--n: ${Math.max(formation.joiners.length, 1)}">${joiners}</div></div>` +
+    acts + '</div>';
+}
+
+function setupCard(setup: Setup, editing: boolean, openPick: string | null, generation: number): string {
+  const formations = setup.formations.map((formation, at) => formationMarkup(setup, formation, at, editing, openPick, generation))
+    .join('<div class="bt-or"><span>or</span></div>');
+  const head = editing
+    ? `<div class="bt-card-head"><h3>${textField('plan', setup.key, 'title', setup.title, 'Title', 'bt-title-field')}</h3></div>`
+    : `<div class="bt-card-head"><h3>${escapeForPage(setup.title)}</h3></div>`;
+  return `<div class="bt-card${editing ? ' editing' : ''}">${head}${formations}` +
+    (editing ? `<div class="bt-card-acts">${addButton('formation|plan|' + setup.key, 'Formation')}` +
       `<button type="button" class="quiet-word remove" data-bt="unsetup|plan|${setup.key}"><span class="words">Delete ${escapeForPage(setup.title || 'setup')}</span></button></div>` +
       `<div class="bt-card-note">${textArea('plan', setup.key, 'note', setup.note, 'Note')}</div>`
       : setup.note ? `<p class="bt-card-note">${richText(setup.note).replace(/\n/g, '<br>')}</p>` : '') + '</div>';

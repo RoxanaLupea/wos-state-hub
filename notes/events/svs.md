@@ -332,8 +332,9 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   - Each lead shows two marks: pets (paw, 1h) and whether they start with attack or defence (drawn sword or shield).
   - The section's time is on top of the section, not in a column on the left. Main waves use the Sunfire Castle logo,
     counters the attack icon, drawn as the site's buttons are.
-  - Battle map is only the map; the rules are their own page, Event > Rules (Claude's reading of "Battle map should be
-    just map", to confirm with her).
+  - The page "Battle map" is named Rules and holds the rules and the map (her, 3 Dec: "you moved rules away from the
+    battle map when I only said that should be named differently ... Let's make it at rules, and the location is
+    there too for now"). The split into two pages was undone the same day.
   - Map areas are defined by the planners: "+ Area", tap spots to add or take them off, or add a whole side
     (North-West, North-East, South-East, South-West: the turrets as the game names them, North at the top); each held
     by an alliance typed in, or the opponent. Each side has 40 spots, the border spots shared out going round.
@@ -357,6 +358,9 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
 - A setup is two rows (her, 3 Dec: "I said I want 3 heroes for the lead, one per each type and then the joiners, that's
   2 rows"): Leads, three slots infantry, lancer, marksman, each picked from its class only; Joiners, one row, each
   typed in its slot with the hero that can stand in under it.
+- A setup holds one or more formations, "or" between them, each its own 3 leads, ratio and joiners (her, 3 Dec: "the
+  leads that will use these 3 heroes will have this ratio and will have these 4 joiners. Others will use these other
+  3 leads with this other formation and these other 4 joiners").
 - The battle map is not on the Plan page: "The rules and the map go separately" (her, 3 Dec). The Battle map page
   holds the map and the SvS rules.
 - Designed for the computer too, and from the player's side (her, 3 Dec): a player needs the leads, the rally with
