@@ -12,7 +12,6 @@
 import './battle-plan.css';
 import { escapeForPage } from './escape.ts';
 import { imageUrl } from './event-icon.ts';
-import { choiceRow } from './data-table.ts';
 import { playerSearchField } from './player-search.ts';
 import { GRIP_ICON } from './invite-row.ts';
 import { pictureOf } from './player-profile.ts';
@@ -20,7 +19,7 @@ import { heroById, leadHeroes, type HeroTroop } from '../data/hero-list.ts';
 import type { DraftContent } from '../data/battle-drafts.ts';
 import {
   type PartView, type PickChoice, contentOf, openDraftOf, draftsBar, richText, clock, newId, iconButton, addButton, textField,
-  textArea, timeBox, pickMenu, typedPick, sunfireLogo, PAW, ATTACK_ICON, DEFENCE_ICON, HANDOVER_DRAWN, REMOVE_ICON, UP_ICON, DOWN_ICON
+  textArea, timeBox, pickMenu, pageTabs, typedPick, sunfireLogo, PAW, ATTACK_ICON, DEFENCE_ICON, HANDOVER_DRAWN, REMOVE_ICON, UP_ICON, DOWN_ICON
 } from './battle-common.ts';
 
 export type RallyKind = 'main' | 'counter' | 'handover';
@@ -359,6 +358,6 @@ export function battlePlanPage(options: PlanPageOptions): string {
   const right = `<div class="bt-plan-right">${plan.setups.map(setup => setupCard(setup, editing, options.openPick, options.generation)).join('')}` +
     `${editing ? addButton('setup|plan|', 'Setup') : ''}</div>`;
   return `<div class="work-page bt-page bt-plan tab-${options.tab}${editing ? ' editing' : ''}">${bar}` +
-    `<div class="bt-tabs">${choiceRow('bt-plan-tab', [['plan', 'Plan'], ['setup', 'Ratio & joiners']], options.tab)}</div>` +
+    `<div class="bt-tabs">${pageTabs('bt-plan-tab', [['plan', 'Plan'], ['setup', 'Ratio & joiners']], options.tab)}</div>` +
     `<div class="bt-plan-grid">${left}${right}</div></div>`;
 }

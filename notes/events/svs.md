@@ -372,8 +372,9 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   careful with those delete buttons?"): Edit shows Cancel and Save, as everywhere on the site; Cancel puts back every
   part changed since Edit. Deleting a section, wave, setup, formation, area or draft asks in the site's pop-up
   (as main.ts removeAskMarkup); × on one lead, joiner or swap does not, Cancel undoes it.
-- The page's own tabs (Plan / Ratio & joiners, Players / Areas) get lost (her, 3 Dec: "those need to be more clear
-  because they get lost. It's not visible enough that we have things to edit there"). Asked how.
+- The page's own tabs (Plan / Ratio & joiners, Players / Areas) are drawn as the event panels' tabs in SvS's colour
+  (her, 3 Dec: "those need to be more clear because they get lost"; "Tabs are fine, do that"): pageTabs in
+  battle-common.ts.
 - The battle map is not on the Plan page: "The rules and the map go separately" (her, 3 Dec). The Battle map page
   holds the map and the SvS rules.
 - Designed for the computer too, and from the player's side (her, 3 Dec): a player needs the leads, the rally with

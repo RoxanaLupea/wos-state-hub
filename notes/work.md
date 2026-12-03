@@ -10,9 +10,9 @@ file whenever something here changes. She tells you what to do next; do only tha
 - NOW / NEXT UP cards: full names, what doesn't fit its line shrinks to 9 px (WSH-67, live 2 Dec). Redesign later: WSH-68.
 
 - SvS Castle Battle planning (3 Dec): everything is live: roles, player search, drafts and publishing, the availability
-  pop-up, Attendance (now a one-line list), the Plan page and the Battle map page (built straight to live, her 3 Dec).
-  Next: her fixes from what she sees live. Pictures still to come from her: the castle and the rule section icons
-  (location, battle, other). Detail: notes/events/svs.md, "Castle Battle planning".
+  pop-up, Attendance (a one-line list), the Plan page and the Rules page (the rules and the castle map), with her
+  rounds of changes the same day (notes/events/svs.md, "Castle Battle planning", her words for each). Next: her
+  fixes from what she sees live. Lead and junior lead roles wait for the State page (WSH-76, WSH-75).
 
 ## Next, when she says (her decisions already taken)
 

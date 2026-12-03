@@ -3,6 +3,7 @@
 import './battle-common.css';
 import { escapeForPage } from './escape.ts';
 import { imageUrl } from './event-icon.ts';
+import { eventTypeColor } from '../data/catalog.ts';
 import { EDIT_ICON } from './edit-icon.ts';
 import { lineIcon, TICK } from './invite-row.ts';
 import { timeField } from './time-field.ts';
@@ -192,4 +193,13 @@ export function draftsBar(view: PartView, nothingWord: string): string {
     (actions.length ? `<div class="bt-draft-acts">${actions.join('')}</div>` : '') +
     (!view.published && !view.drafts.some(one => one.part === part) ? `<p class="work-empty">${escapeForPage(nothingWord)}</p>` : '') +
     '</div>';
+}
+
+// A page's own tabs (Plan / Ratio & joiners, Players / Areas), drawn as the event panels' tabs in SvS's colour so they
+// read as tabs (her, 3 Dec: "those need to be more clear because they get lost"). The pick is kept as the site's
+// choices are (data-work-choice, main.ts).
+export function pageTabs(name: string, choices: [string, string][], chosen: string): string {
+  return `<div class="info-tabs bt-page-tabs" role="tablist" style="--tab-color:${escapeForPage(eventTypeColor('svs'))}">` +
+    choices.map(([value, label]) => `<button type="button" class="info-tab" role="tab" aria-selected="${value === chosen}"` +
+      ` data-work-choice="${escapeForPage(name + '|' + value)}">${escapeForPage(label)}</button>`).join('') + '</div>';
 }

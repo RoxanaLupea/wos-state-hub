@@ -10,12 +10,11 @@
 import './battle-map.css';
 import { escapeForPage } from './escape.ts';
 import { imageUrl } from './event-icon.ts';
-import { choiceRow } from './data-table.ts';
 import { playerSearchField } from './player-search.ts';
 import type { DraftContent } from '../data/battle-drafts.ts';
 import {
   type PartView, contentOf, openDraftOf, draftsBar, richText, clock, newId, addButton, textField,
-  textArea, pickMenu, typedPick, sunfireLogo, PIN_DRAWN, BATTLE_ICON, GLOBE_DRAWN
+  textArea, pickMenu, typedPick, pageTabs, sunfireLogo, PIN_DRAWN, BATTLE_ICON, GLOBE_DRAWN
 } from './battle-common.ts';
 
 // The map as her example draws it: 14 x 14 spots; spot (row, column), row growing down-left,
@@ -201,7 +200,7 @@ function mapSvg(data: MapData, time: number, editing: boolean, selected: string 
 
 // The map's tools while a draft is open: who sits where at the time picked, or the areas.
 function mapTools(data: MapData, options: BattleMapOptions, time: number): string {
-  const mode = choiceRow('bt-map-mode', [['players', 'Players'], ['areas', 'Areas']], options.mode);
+  const mode = pageTabs('bt-map-mode', [['players', 'Players'], ['areas', 'Areas']], options.mode);
   if (options.mode === 'areas') {
     const chips = data.areas.map((area, index) => `<button type="button" class="work-choice${options.brush === area.id ? ' on' : ''}"` +
       ` data-bt="brush|map|${area.id}"><i class="bt-dot" style="background: ${area.colour}"></i>${escapeForPage(area.label || 'Area ' + (index + 1))}</button>`).join('');

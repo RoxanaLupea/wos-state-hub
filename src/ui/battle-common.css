@@ -44,3 +44,4 @@
 .bt-drawn { width: 16px; height: 16px; flex: none; overflow: visible; }
 .bt-logo { width: 18px; height: 18px; object-fit: contain; flex: none; }
 .bt-typed-field { width: 6.5em; }
+.bt-page-tabs { margin: 0 0 4px; }
