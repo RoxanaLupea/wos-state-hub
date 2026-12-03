@@ -49773,6 +49773,27 @@
     "sortOrder": 8222
   },
   {
+    "id": "rw-glacial-traveller-pack-gems",
+    "eventTypeId": "glacial-traveller",
+    "list": "pack",
+    "band": "",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2500,
+    "sortOrder": 12542
+  },
+  {
+    "id": "rw-glacial-traveller-pack-price",
+    "eventTypeId": "glacial-traveller",
+    "list": "pack",
+    "band": "",
+    "section": "price",
+    "itemId": "top-up-points",
+    "tile": "none",
+    "quantity": 2500,
+    "sortOrder": 12560
+  },
+  {
     "id": "rw-artisans-trove-gear-pack-classic-design-plans",
     "eventTypeId": "artisans-trove-gear",
     "list": "pack",

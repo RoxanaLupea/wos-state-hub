@@ -281,3 +281,12 @@ Source: DriveSyncFiles, Screenshot_20261201_0206xx–020843 (first 1ZljzljUEsVRX
   ×34, 5 min speedup ×144, VIP 100 ×25, Meat 10K ×500, Wood 10K ×500, more cut off at the right edge. 24,99 RON = 2,500.
 - Chief Stamina Pack: 1d 23:51:21 left on 1 Dec 00:08 UTC (ends 3 Dec 00:00). 500 gems, 10 Stamina ×15, VIP 100 ×5,
   Meat 10K ×100, Wood 10K ×100, Coal 10K ×2?, more cut off. 4,99 RON = 500.
+
+## 3 Dec 2026, about 16:00 UTC, Top-up Center (her screenshot in the chat, 37,017 gems; account not shown)
+- Tabs: Enhance Gear, Ice Conqueror, Glacial Traveller. Her words: "Conquer pack will be named ice Conquer and there's
+  another pack, ice traveler on right now". The game's names are "Ice Conqueror" and "Glacial Traveller".
+- Glacial Traveller, "Wish you a smooth journey in the icy world!" (2d 07:55:53 left, ends 6 Dec 00:00 UTC): 24,99 RON,
+  2,500 points, 2560%, Event Remaining: 1, Gems 2,500. Items in view, read by Claude, not confirmed: a purple tile with a
+  building and yellow arrows ×1, a green "?" tile with arrows ×2, a purple troop with double arrows ×6, a blue troop
+  with a green loop ×3, a fifth (a hero with a green up arrow) cut off. The rest of the row is not in view.
+- Its logo: her clean picture (the crossbow and the gift), her-pictures/packs/glacial-traveller.jpg.

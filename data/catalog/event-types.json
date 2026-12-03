@@ -1003,6 +1003,15 @@
     "sortOrder": 70
   },
   {
+    "id": "glacial-traveller",
+    "category": "packs",
+    "color": "#6FD3F5",
+    "colorEnd": "#3A7FD0",
+    "icon": "gift",
+    "imageFile": "packs/glacial-traveller",
+    "sortOrder": 76
+  },
+  {
     "id": "combat-medic-pack",
     "category": "packs",
     "color": "#8CD0A8",
