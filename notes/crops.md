@@ -228,7 +228,8 @@ her-pictures/<folder>/.
 
 Her fox logo (screenshots branch, her-pictures/app-icon/2026-12-03-fox-logo.png), traced into vectors by
 tools/icons/trace_logo.py, in her chosen colours (light B, dark A): logo-light.svg, logo-dark.svg (fox and STATE HUB),
-fox-light.svg, fox-dark.svg (fox alone), favicon.svg (fox, dark on a light browser, light on a dark one). PNGs by
+fox-light.svg, fox-dark.svg (fox alone), favicon.svg (fox, dark on a light browser, light on a dark one). logo-colour-light.svg and logo-colour-dark.svg ("Dark A", her pick 3 Dec) by tools/icons/mesh_logo.py: her
+picture's own colours spot by spot inside the clean outline, no glow. PNGs by
 tools/icons/render_icons.py: apple-touch-icon (light logo on the page colour), favicon-32 and favicon-48 (dark fox).
 Her earlier 1458 icon (2026-12-03-app-icon.png) still gives icon-192, icon-512 and maskable-512, Android's, until she
 picks Android's version.
