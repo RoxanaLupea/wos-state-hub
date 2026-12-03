@@ -202,11 +202,12 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   Then "Pet activation": the time and who activates (12 UTC: two leads; 14 UTC: one; 15 UTC: one "& everyone
   else"). Then "Alliance swap": who goes from main to counter and back, and reserves ("pet saved for whichever gap
   opens").
-- The plan also holds the battle setup (her "setup draft" post, 3 Dec, "I want to include these too"): the troop
-  ratio (infantry/lancer/marksmen, e.g. 50/10/40); the rally leads' heroes for attack (e.g. Hervor, Karol, Rufus,
-  with a note: weaker leads can use Mia instead of Karol) and for defence (Hervor, Lloyd, Ligeia); the joiners'
-  heroes, the same for attack and defence (Seo Yoon, Norah, Patrick, Hendrik, with Ligeia as an option). Heroes'
-  pictures are in public/images/heroes (Seo Yoon and Patrick are missing).
+- Everything in a plan is set by whoever makes it, each time; nothing is fixed (her, 3 Dec: "all of these are
+  variables that we need to set, because that's what the plan means ... The times, the heroes, the leads,
+  everything, including notes. Including the joiner heroes."). Besides the sections, waves, leads, pets and swaps,
+  it holds the battle setup (her "setup draft" post): the troop ratio (infantry/lancer/marksmen); the rally leads'
+  heroes for attack and for defence; the joiners' heroes; and notes wherever the planner adds one (her example:
+  weaker leads can use another hero). Heroes' pictures are in public/images/heroes (Seo Yoon and Patrick missing).
 
 ## Packs and special events schedule
 
