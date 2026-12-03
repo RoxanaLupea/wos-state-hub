@@ -36,6 +36,8 @@ makes the answers worse. "It's consuming a lot of my usage and your conversation
 - Jira: open a ticket by its key or search by label when the task needs it; never list every open ticket.
 - The build check (`gh run list -R RoxanaLupea/wos-state-hub -L 1`) runs after a push, not at the start.
 - No subagents unless she asks: each starts from nothing and costs more usage in total.
+- Ask her instead of searching when she would know the answer (3 Dec: "Instead of checking, you can also ask me"):
+  what the site already has or shows, how something works in game. Still never state what neither checked.
 - notes/work.md stays a short status. The detail of an event lives in its notes/events file.
 
 ## What Claude is responsible for

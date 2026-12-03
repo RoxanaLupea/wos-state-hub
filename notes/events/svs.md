@@ -184,6 +184,7 @@ Availability (her decisions, 3 Dec):
 - Attendance shows per account (her, 3 Dec: "a name and then each troop type and a labyrinth score ... that and the
   times"): the in-game name, infantry, lancer and marksmen (tier and Exalted skill level, from the game), the
   Labyrinth score (the player page's board), and the times or can't attend. Sorts as notes/what-this-is.md says.
+  Each row in the format of the Invites page's players ("We are gonna use the format from invite", 3 Dec).
 
 ## Packs and special events schedule
 
