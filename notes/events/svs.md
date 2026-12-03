@@ -192,7 +192,7 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
 - Pets: once activated they last 2 hours, then a cooldown; each lead carries the pet icon, and no one is planned to
   activate twice ("it's only going to be active once"). That is why the sections split by 2 hours.
 - In each section: the main lead with pets holding the castle (rallies of the alliance that holds it), always there;
-  counter rallies from the counter alliance, added wave by wave (1, 2 or more rounds); handover rallies; exchanges
+  counter rallies from the counter alliance, added wave by wave (1, 2 or more rounds); handover rallies (a separate rally from the main alliance's 3 or 4, landing after the counters; her, 3 Dec); exchanges
   between alliances at a section's change (some leave the main alliance to help with counters, some come the other
   way); the exact time each lead uses pets; notes on the side.
 - Whoever plans adds and deletes waves, and puts 2, 3, 4, 5 leads on a wave: "don't restrict it too much".
