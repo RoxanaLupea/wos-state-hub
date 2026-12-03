@@ -275,6 +275,11 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   can edit. The site has no live updates yet and no battle roles yet (only named on page-plan.ts placeholders).
   Who edits (her, 3 Dec): "Only battle planners, the president can edit the rules": battle planners edit the plans and
   the map; the rules are edited by the president.
+  The president is whoever the last Sunfire Castle result names as president (her, 3 Dec: "It's the president after
+  the last sunfire castle"), matched by in-game ID to a signed-in account: never given by hand. The battle planner
+  is the role kept as battle_manager, given on the Roles page.
+  The player search for the plans and the map is the site's shared one (src/ui/player-search.ts): it already goes
+  through every alliance's members list (all alliances' rosters of the state), and an in-game ID finds anyone else.
 - Picking players (her, 3 Dec): few people will be on the site at first, so the planners pick from everyone in the
   state, not only those who answered the availability.
   Each alliance has its own members list on the site; the search goes through all of them and finds anyone (her, 3 Dec).

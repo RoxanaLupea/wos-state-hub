@@ -80,6 +80,8 @@
 .work-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px 16px; align-items: start; }
 .work-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .work-field.wide, .work-fields > .work-field:has(.pick-words) { grid-column: 1 / -1; }
+/* A player's name needs room: two columns where the screen has them. */
+@media (min-width: 600px) { .work-fields > .work-field.player-field { grid-column: span 2; } }
 .work-field-name { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
 .work-switches { display: flex; flex-wrap: wrap; gap: 12px 28px; }
 .switch-field { flex-direction: row; align-items: center; gap: 10px; }

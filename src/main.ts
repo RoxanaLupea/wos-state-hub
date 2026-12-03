@@ -20,7 +20,7 @@ import {
   moveInviteDrag, endInviteDrag, afterInvitesDrawn, inviteDragActive, invitesOverlayCount, closeInvitesOverlays, type InvitesContext
 } from './ui/invites-page.ts';
 import { setCurrentPlayers, currentName, currentAvatar } from './data/current-players.ts';
-import { handlePlayerSearchInput, handlePlayerSearchClick, type FoundPlayer, type PlayerSources } from './ui/player-search.ts';
+import { handlePlayerSearchInput, handlePlayerSearchClick, forgetPlayerSearch, type FoundPlayer, type PlayerSources } from './ui/player-search.ts';
 import { allianceTagPill } from './ui/invite-row.ts';
 import svsSeed from '../seed/svs-results.json';
 import sunfireSeed from '../seed/sunfire-results.json';
@@ -94,7 +94,8 @@ import { markOwnSubmissionsSeen } from './data/submissions.ts';
 import { personalEntryForm, personalEntryOf } from './ui/personal-entry.ts';
 import {
   academiesPage, availabilityPage, facilitiesPage, membersPage, planPage, requestsPage, rolesPage,
-  rosterPage, settingsPage, territoryPage, type WorkContext
+  rosterPage, settingsPage, territoryPage, type WorkContext,
+  ROLE_NAMES
 } from './ui/working-pages.ts';
 import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.ts';
 import { evenColour } from './ui/even-colour.ts';
@@ -2002,7 +2003,7 @@ function removeAskMarkup(): string {
   const named = (text: unknown) => text ? `<span class="times-nowrap">${escapeForPage(String(text))}</span>` : '';
   const question = parts[0] === 'unlink'
     ? `Unlink ${named(allianceTag(parts[1])) || 'this academy'} from its main alliance?`
-    : parts[1] === 'account_roles' ? `Remove this role${row?.role ? ' (' + escapeForPage(String(row.role).replace(/_/g, ' ')) + ')' : ''}?`
+    : parts[1] === 'account_roles' ? `Remove this role${row?.role ? ' (' + escapeForPage((ROLE_NAMES[String(row.role)] ?? String(row.role).replace(/_/g, ' ')).toLowerCase()) + ')' : ''}?`
     : `Are you sure you want to remove ${named(row?.in_game_name) || 'this row'}?`;
   return '<div class="leave-prompt" data-cancel-edit><div class="leave-prompt-box glass" role="dialog" aria-modal="true">' +
     `<p class="leave-prompt-text">${question}</p>` +
@@ -4525,11 +4526,17 @@ async function saveWorkingForm(
   }
   if (formName === 'role') {
     const role = text('role');
+    // The person picked in the player search: the role goes to the owner of that account.
+    const inGameId = text('account_id');
+    if (!inGameId) throw new Error('Pick the person from the players found.');
+    const owner = (tableRows.get('game_accounts') ?? []).find(one => String(one.in_game_id) === inGameId)?.owner_id;
+    if (!owner) throw new Error('This player has not signed in on the site yet.');
     if (role === 'alliance_manager' && !text('alliance_id')) throw new Error('Pick the alliance this person manages.');
     await saveRow('account_roles', {
-      account_id: text('account_id'), role, alliance_id: role === 'alliance_manager' ? text('alliance_id') : null,
+      account_id: String(owner), role, alliance_id: role === 'alliance_manager' ? text('alliance_id') : null,
       granted_by: userId, granted_at: now
     });
+    forgetPlayerSearch('form-account_id');
     return ['account_roles'];
   }
   return [];

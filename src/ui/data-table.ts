@@ -5,6 +5,7 @@ import './data-table.css';
 import { timeField } from './time-field.ts';
 import { EDIT_ICON } from './edit-icon.ts';
 import { escapeForPage } from './escape.ts';
+import { playerSearchField } from './player-search.ts';
 import type { Row } from '../data/records.ts';
 
 export interface Column<T = Row> {
@@ -107,7 +108,8 @@ export function rowButton(edit: string, label: string, isAsking = false): string
 export interface Field {
   name: string;
   label: string;
-  kind: 'text' | 'number' | 'date' | 'time' | 'select' | 'textarea' | 'checkbox' | 'hidden';
+  // A player: the site's player search; the picked in-game ID is sent under the field's name.
+  kind: 'text' | 'number' | 'date' | 'time' | 'select' | 'textarea' | 'checkbox' | 'hidden' | 'player';
   value?: unknown;
   // For a select: [value, label] pairs.
   choices?: [string, string][];
@@ -145,6 +147,12 @@ export function formField(field: Field): string {
       `<span class="switch-words">${escapeForPage(field.label)}</span></div>`;
   }
   const label = `<span class="work-field-name">${escapeForPage(field.label)}</span>`;
+  if (field.kind === 'player') {
+    return `<div class="work-field player-field">${label}` + playerSearchField({
+      key: 'form-' + field.name, label: field.label, placeholder: field.placeholder ?? 'Name or ID', picture: true, shown: null,
+      fieldClass: 'text-input', formNames: { text: field.name + '_name', id: field.name, avatar: field.name + '_avatar' }
+    }) + '</div>';
+  }
   if (field.kind === 'select') {
     const choices = field.choices ?? [];
     const words = choices.filter(one => !isPlaceholder(one));

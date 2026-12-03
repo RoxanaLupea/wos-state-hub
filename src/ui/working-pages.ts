@@ -299,9 +299,9 @@ function planForm(plan: Row | null, canCancel: boolean): string {
 // My alliance · Members and Academies
 // ---------------------------------------------------------------------------
 
-const ROLE_NAMES: Record<string, string> = {
+export const ROLE_NAMES: Record<string, string> = {
   owner: 'Owner', admin: 'Admin', alliance_manager: 'Alliance manager',
-  state_manager: 'State manager', battle_manager: 'Battle manager', state_comparer: 'Compares states', member: 'Member'
+  state_manager: 'State manager', battle_manager: 'Battle planner', state_comparer: 'Compares states', member: 'Member'
 };
 
 function powerText(value: unknown): string {
@@ -492,13 +492,10 @@ export function rolesPage(context: WorkContext): string {
     { label: '', cell: row => '<div class="cell-actions">' +
       rowButton('remove|account_roles|' + row.id, 'Remove', context.editing === 'remove|account_roles|' + row.id) + '</div>' }
   ];
-  // Each person by their main account, as the game names it.
-  const people: [string, string][] = [['', 'Pick a person'], ...gameAccounts
-    .filter(one => one.kind === 'main' && one.in_game_id)
-    .map(one => [String(one.owner_id), `${nameOfPerson(context, gameAccounts, one.owner_id)} · ${one.in_game_id}`] as [string, string])
-    .sort((left, right) => left[1].localeCompare(right[1]))];
+  // The person is found with the site's player search (any of their accounts); the role
+  // goes to whoever has that account on the site.
   const fields: Field[] = [
-    { name: 'account_id', label: 'Person', kind: 'select', choices: people, isRequired: true },
+    { name: 'account_id', label: 'Person', kind: 'player' },
     { name: 'role', label: 'Role', kind: 'select', isRequired: true, choices: [['', 'Pick a role'],
       ...Object.entries(ROLE_NAMES).filter(([role]) => role !== 'member' && role !== 'owner') as [string, string][]] },
     { name: 'alliance_id', label: 'For alliance (alliance managers)', kind: 'select',
