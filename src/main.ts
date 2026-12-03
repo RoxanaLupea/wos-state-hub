@@ -33,7 +33,7 @@ import {
   predictionsPage, predictionsControls, type PredictionsOptions
 } from './ui/predictions.ts';
 import { statePage } from './ui/state-page.ts';
-import { allianceOverviewPage } from './ui/alliance-page.ts';
+import { allianceMembersPage, allianceOverviewPage } from './ui/alliance-page.ts';
 import { loadDateChanges, loadSchedules, loadSettings } from './data/schedules.ts';
 import {
   categoryOf, dayNameOf, eventStepsByEventType, eventTypeById, eventTypeColor, eventTypeName, eventTypeShortName, eventTypeStageName, wholeEventTypeOf,
@@ -97,7 +97,7 @@ import { SUBMITTED_EVENTS, fieldsOfForm, hasSubmissionsDot, submissionsPage } fr
 import { markOwnSubmissionsSeen } from './data/submissions.ts';
 import { personalEntryForm, personalEntryOf } from './ui/personal-entry.ts';
 import {
-  academiesPage, availabilityPage, facilitiesPage, membersPage, planPage, requestsPage, rolesPage,
+  academiesPage, availabilityPage, facilitiesPage, planPage, requestsPage, rolesPage,
   rosterPage, settingsPage, territoryPage, type WorkContext,
   ROLE_NAMES
 } from './ui/working-pages.ts';
@@ -1715,7 +1715,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
   if (key === 'event|availability') return availabilityPage(workContext());
   if (key === 'event|roster') return rosterPage(workContext());
   if (key === 'event|plan') return planPage(workContext());
-  if (key === 'alliance|members') return membersPage(workContext(), allianceFamilyOf(view.myAllianceId));
+  if (key === 'alliance|members') return allianceMembersPage(workContext(), allianceFamilyOf(view.myAllianceId));
   if (key === 'alliance|academies') return academiesPage(workContext());
   if (key === 'alliance|results') return allianceResultsPage(workContext());
   if (key === 'alliance|opponents') {
@@ -2465,7 +2465,8 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'state'
         ? '<div class="work-page">' + statePage({ stateNumber: STATE_NUMBER, alliances: alliancesStillHere(alliances), schedules }) +
           svsHistorySection(workContext()) + sunfireHistorySection(workContext()) + '</div>' :
-      view.openPage === 'alliance' && subPage === 'overview' ? allianceOverviewPage(workContext(), schedules) :
+      view.openPage === 'alliance' && subPage === 'overview'
+        ? allianceOverviewPage(workContext(), allianceFamilyOf(view.myAllianceId), schedules) :
       view.openPage === 'transfers' && subPage === 'timeline' ? predictionsMarkup() :
       view.openPage === 'transfers' && subPage === 'invites' ? invitesPage(invitesContext()) :
       view.openPage === 'transfers' && subPage === 'records' ? recordsPage(invitesContext()) :

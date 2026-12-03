@@ -24,19 +24,39 @@ Her words, as she gave them, then what was built.
   types, kind of a mix of those." (The troop score in notes/standards/players.md is the troop part.)
 - Players using the site get the link mark after their name (the rule in notes/standards/players.md).
 
+## Her corrections (3 Dec, evening)
+
+- Members in one place only, the Members tab, as cards ("we are not gonna have members in two places").
+- Troop tiers, not the FC as well ("they're kind of equivalent. If we have enough space to show the troop tiers, then
+  we show the troop tiers without the FC level").
+- Rows by rank: "The R5 will get a row all for themselves, and then R4s, and then R3s, and so on." Inside a rank:
+  "from the highest power to the lowest power based by troops, and then when they have the same troops ... based on
+  a labyrinth rank."
+- "the troops can be on the left and the power on the right, but they should definitely fit in the box". The name is
+  bigger than the power ("the power doesn't have to be that big").
+- A turned phone or a computer: "we are not gonna stretch these things. We are gonna display them like
+  proportionally bigger and display more of them on a row."
+- "make them nice. Add a little snow detail. Add the colors of the alliance on the cards." Not "transparent,
+  monotone, boring panels": the alliance has its logo and colours.
+- Event times: "a card with the alliance, the leader of the alliance, all these events written nicely", never a
+  list. "You're not treating this site like a canvas where you can use different font sizes, different font weights,
+  different textures, different colors ... It's like a presentation page for the alliance."
+
 ## What is built (3 Dec)
 
-- Banner: the logo (images/alliances; the first letter of the tag until it has one), the tag over the name, the
-  leader's picture and name, then Members, Power and the ratings that are set (Showdown stars, Championship tier and
-  stars, Winter Siege tier). Washed with the alliance's own colour, no border.
-- Event times: the State page's lines, one shared helper (allianceTimeLines in state-page.ts).
-- Members: cards, two to a row on a phone and three on a computer; picture, name and ID (each copies on a tap), the
-  link mark, power, and the FC on a phone or the three troop types on a computer (the Invites drawing).
-- Order: rank first (Leader, R4, R3, R2, R1), then strength: troop points out of 33 plus the Labyrinth's share of the
-  alliance's best, equal weight. Claude's reading of "kind of a mix"; she can change the weight.
+- Overview: one alliance card per alliance of the family (allianceCard, for the State page too): the alliance's
+  colours dark to light with its accent glowing in the corner, snowflakes and a frost, the logo (the tag on its
+  colours until it has one), the tag spaced out over the name in Montserrat, the leader with an R5 mark, the facts
+  (members, power, the ratings that are set), and each event time as a tile in that event's logo colours, the hour
+  the biggest thing on it.
+- Members: per alliance of the family, its logo and name, then the rank rows (R5, R4, R3, R2, R1). Each card in the
+  alliance's colours with a snowflake and frost: picture ringed in the accent, the name (biggest) and ID, each copied
+  with a tap, the link mark, the troops on the left and the power small on the right. Sized in em: 13px a phone,
+  14px from 600px wide, 17px from 1000px; the grid fits as many as the width allows, two on a phone.
+- The old Members table (main/alt/farm, foundry power, roles) is gone.
 
 ## Still to build
 
 - Records: every event, one picked, its past runs.
 - The logo uploaded by the alliance, or one of her two defaults (she has 2; not sent yet).
-- The State page made of every alliance's presentation page with its event times.
+- The State page made of every alliance's card.

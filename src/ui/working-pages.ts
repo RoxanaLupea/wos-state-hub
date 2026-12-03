@@ -59,13 +59,6 @@ function allianceChoices(alliances: Alliance[], emptyLabel = ''): [string, strin
   return emptyLabel ? [['', emptyLabel], ...choices] : choices;
 }
 
-// An alliance as a part's title: its tag and name, so an academy whose tag differs only
-// in capitals (DVL, dvl) is told apart in the capitals of the title.
-function allianceTitle(context: WorkContext, allianceId: string): string {
-  const alliance = context.alliances.find(one => one.id === allianceId);
-  return alliance ? `${alliance.tag} · ${alliance.name}` : allianceTag(allianceId);
-}
-
 function dayText(date: unknown): string {
   return date ? escapeForPage(longDayText(dayFromText(String(date)))) : '—';
 }
@@ -303,58 +296,6 @@ export const ROLE_NAMES: Record<string, string> = {
   owner: 'Owner', admin: 'Admin', alliance_manager: 'Alliance manager',
   state_manager: 'State manager', battle_manager: 'Battle planner', state_comparer: 'Compares states', member: 'Member'
 };
-
-function powerText(value: unknown): string {
-  const number = Number(value);
-  if (!value || Number.isNaN(number)) return '—';
-  return number >= 1e6 ? (number / 1e6).toFixed(1) + 'M' : number.toLocaleString('en-US');
-}
-
-export function membersPage(context: WorkContext, familyIds: string[]): string {
-  if (!context.myAllianceId) {
-    return page([workSection('Members', '<p class="work-empty">The character you are on is not in one of our alliances.</p>')]);
-  }
-  // The members are the alliance's roster as the game last showed it. A member who has
-  // linked the account on the site shows whether it is a main, an alt or a farm (with
-  // whose it is), its foundry power and the person's roles.
-  const gameAccounts = context.rowsOf('game_accounts');
-  const roles = context.rowsOf('account_roles');
-  if (!gameAccounts || !roles) return page([workSection('Members', LOADING)]);
-  const linkOf = (entry: RosterEntry) => gameAccounts.find(one => String(one.in_game_id ?? '') === String(entry.member.chief_id));
-  const mainNameOf = (ownerId: unknown) => {
-    const main = gameAccounts.find(one => one.owner_id === ownerId && one.kind === 'main');
-    return main ? context.gameOf(String(main.in_game_id ?? ''))?.name ?? '' : '';
-  };
-
-  const sections = familyIds.map(allianceId => {
-    const members = context.membersOf(allianceId);
-    if (!members) return workSection(allianceTitle(context, allianceId), LOADING);
-    const people = members.slice().sort((left, right) => (Number(right.member.power) || 0) - (Number(left.member.power) || 0));
-    const columns: Column<RosterEntry>[] = [
-      { label: 'Name', cell: entry => text(entry.member.nick_name) + `<small>${text(entry.member.chief_id)}</small>` },
-      { label: 'Character', cell: entry => {
-        const link = linkOf(entry);
-        if (!link) return '—';
-        return link.kind === 'main' ? 'Main' : `${link.kind === 'farm' ? 'Farm' : 'Alt'}<small>${text(mainNameOf(link.owner_id))}</small>`;
-      } },
-      { label: 'Power', cell: entry => escapeForPage(powerText(entry.member.power)) +
-        `<small>${dayText(entry.readAt.slice(0, 10))}</small>`, isNumber: true },
-      { label: 'Foundry power', cell: entry => {
-        const link = linkOf(entry);
-        return !link || link.kind === 'farm' ? '—' : escapeForPage(powerText(link.foundry_power)) +
-          `<small>${dayText(String(link.foundry_power_updated_at ?? '').slice(0, 10))}</small>`;
-      }, isNumber: true },
-      { label: 'Roles', cell: entry => {
-        const link = linkOf(entry);
-        if (!link || link.kind !== 'main') return '—';
-        const own = roles.filter(one => one.account_id === link.owner_id);
-        return own.length ? own.map(one => escapeForPage(ROLE_NAMES[String(one.role)] ?? String(one.role))).join(', ') : '—';
-      } }
-    ];
-    return workSection(allianceTitle(context, allianceId), dataTable(columns, people, "This alliance's roster has not been read yet."));
-  });
-  return page(sections);
-}
 
 export function academiesPage(context: WorkContext): string {
   const mainId = context.myAllianceId

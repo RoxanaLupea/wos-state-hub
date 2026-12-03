@@ -1,66 +1,146 @@
-/* My alliance > Overview: the banner, then the members as cards (src/ui/alliance-page.ts). Hierarchy by type
-   weight, size and space; the cards are soft surfaces with no borders. */
+/* The alliance's own pages (src/ui/alliance-page.ts): the alliance card on Overview and the member cards on Members.
+   Made as a composition: the alliance's own colours, dark to light, a little snow, type that carries the hierarchy
+   (Montserrat for the alliance's words, big hours, small quiet captions), and no borders. Everything is sized in em
+   from one font size per screen, so a wider screen draws the cards proportionally bigger, never stretched. */
 
-/* The banner: the logo, the tag over the name, the leader, and the alliance's facts. Washed with its own colour. */
-.alliance-page .ab { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 14px 18px;
-  padding: 20px; border-radius: 22px;
-  background: linear-gradient(115deg, color-mix(in srgb, var(--ab, var(--accent)) 38%, transparent), transparent 78%), var(--glass); }
-.alliance-page .ab-logo { width: 76px; height: 76px; display: flex; align-items: center; justify-content: center; }
-.alliance-page .ab-logo img { width: 100%; height: 100%; object-fit: contain; }
-.alliance-page .ab-logo span { font-size: 40px; font-weight: 800; color: var(--text); }
-.alliance-page .ab-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.alliance-page .ab-tag { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: var(--ab, var(--text-muted)); }
-.alliance-page .ab-name { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.15; color: var(--text);
+.alliance-page { --deep: #0A1124; gap: 26px; }
+
+/* ---------------------------------------------------------------- the alliance card */
+
+.alliance-page .ap-card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 1.3em;
+  font-size: 14px; padding: 1.5em 1.4em 1.4em; border-radius: 1.6em; isolation: isolate;
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--ca, var(--accent)) 38%, transparent), transparent 60%),
+    linear-gradient(160deg, color-mix(in srgb, var(--c1, var(--accent)) 26%, var(--deep)) 0%,
+      color-mix(in srgb, var(--c1, var(--accent)) 52%, var(--deep)) 100%);
+  box-shadow: var(--glass-shadow); }
+/* Frost along the bottom edge. */
+.alliance-page .ap-card::after { content: ''; position: absolute; inset: auto 0 0 0; height: 38%; z-index: -1; pointer-events: none;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.09), transparent); }
+
+/* Snowflakes drifting in the corner, in the second banner colour. */
+.alliance-page .ap-snow { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  color: color-mix(in srgb, var(--c2, #FFFFFF) 55%, #FFFFFF); }
+.alliance-page .ap-snow .flake { position: absolute; }
+.alliance-page .ap-snow .flake:nth-child(1) { width: 9em; height: 9em; top: -2.2em; right: -1.8em; opacity: 0.13; transform: rotate(12deg); }
+.alliance-page .ap-snow .flake:nth-child(2) { width: 3.2em; height: 3.2em; top: 5.6em; right: 6.4em; opacity: 0.16; }
+.alliance-page .ap-snow .flake:nth-child(3) { width: 1.8em; height: 1.8em; top: 1.2em; right: 9.8em; opacity: 0.22; transform: rotate(-18deg); }
+
+.alliance-page .ap-head { display: flex; align-items: center; gap: 1.1em; min-width: 0; }
+.alliance-page .ap-logo { width: 5.4em; height: 5.4em; flex: none; display: flex; align-items: center; justify-content: center;
+  filter: drop-shadow(0 0.4em 0.9em rgba(0, 0, 0, 0.45)); }
+.alliance-page .ap-logo img { width: 100%; height: 100%; object-fit: contain; }
+.alliance-page .ap-logo span { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; border-radius: 28%;
+  font-family: var(--tag-font); font-size: 1.5em; font-weight: 800; letter-spacing: 0.04em; color: #FFFFFF;
+  background: linear-gradient(150deg, var(--ca, var(--accent)), color-mix(in srgb, var(--c1, var(--accent)) 70%, var(--deep))); }
+.alliance-page .ap-title { display: flex; flex-direction: column; min-width: 0; }
+.alliance-page .ap-tag { font-family: var(--tag-font); font-size: 0.8em; font-weight: 700; letter-spacing: 0.3em;
+  color: var(--ca, var(--accent)); }
+.alliance-page .ap-name { margin: 0.05em 0 0; font-family: var(--tag-font); font-size: 1.9em; font-weight: 800; line-height: 1.1;
+  color: #FFFFFF; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
+.alliance-page .ap-leader { display: flex; align-items: center; gap: 0.55em; margin-top: 0.55em; min-width: 0; }
+.alliance-page .ap-leader-pic { width: 1.9em; height: 1.9em; flex: none; border-radius: 28%; overflow: hidden; display: flex;
+  align-items: center; justify-content: center; font-weight: 800; color: #FFFFFF; background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 2px var(--ca, var(--accent)); }
+.alliance-page .ap-leader-pic img { width: 100%; height: 100%; object-fit: cover; }
+.alliance-page .ap-leader > span:last-child { display: flex; align-items: baseline; gap: 0.5em; min-width: 0; font-size: 1em;
+  font-weight: 600; color: #FFFFFF; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.alliance-page .ap-leader i { font-style: normal; font-family: var(--tag-font); font-size: 0.72em; font-weight: 800;
+  letter-spacing: 0.14em; color: var(--ca, var(--accent)); }
+
+.alliance-page .ap-facts { display: flex; flex-wrap: wrap; gap: 0.9em 2em; }
+.alliance-page .ap-fact { display: flex; flex-direction: column; gap: 0.1em; }
+.alliance-page .ap-fact i { font-style: normal; font-size: 0.68em; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6); }
+.alliance-page .ap-fact b { font-family: var(--tag-font); font-size: 1.2em; font-weight: 800; color: #FFFFFF;
+  font-variant-numeric: tabular-nums; }
+
+/* The event times: a tile per event in its own colours, dark to light, the hour the biggest thing on it. */
+.alliance-page .ap-events { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5em, 1fr)); gap: 0.6em; }
+.alliance-page .ap-event { position: relative; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); grid-template-areas:
+  "icon name" "icon hour"; align-items: center; column-gap: 0.7em; padding: 0.7em 0.8em; border-radius: 1em;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--e1) 62%, rgba(8, 12, 26, 0.55)),
+    color-mix(in srgb, var(--e2) 34%, rgba(8, 12, 26, 0.35))); }
+.alliance-page .ap-event-icon { grid-area: icon; width: 2.4em; height: 2.4em; display: flex; align-items: center; justify-content: center; }
+.alliance-page .ap-event-icon img, .alliance-page .ap-event-icon svg { width: 100%; height: 100%; object-fit: contain; }
+.alliance-page .ap-event-name { grid-area: name; display: flex; align-items: baseline; gap: 0.45em; min-width: 0; font-size: 0.74em;
+  font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: color-mix(in srgb, var(--e2) 45%, #FFFFFF);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.alliance-page .ab-leader { display: flex; align-items: center; gap: 7px; margin-top: 6px; font-size: 14px; font-weight: 600;
-  color: var(--text-muted); min-width: 0; }
-.alliance-page .ab-leader-pic { width: 22px; height: 22px; flex: none; border-radius: 25%; overflow: hidden; display: flex;
-  align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: var(--text); background: var(--glass-strong); }
-.alliance-page .ab-leader-pic img { width: 100%; height: 100%; object-fit: cover; }
-.alliance-page .ab-facts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px 28px; }
-.alliance-page .ab-fact { display: flex; flex-direction: column; gap: 1px; }
-.alliance-page .ab-fact i { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--text-faint); }
-.alliance-page .ab-fact b { font-size: 17px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+.alliance-page .ap-event-name i { font-style: normal; font-weight: 600; color: rgba(255, 255, 255, 0.7); }
+.alliance-page .ap-event-hour { grid-area: hour; font-family: var(--tag-font); font-size: 1.45em; font-weight: 800; line-height: 1.1;
+  color: #FFFFFF; font-variant-numeric: tabular-nums; }
+.alliance-page .ap-none { margin: 0; font-size: 0.9em; color: rgba(255, 255, 255, 0.65); }
 
-/* The members: two cards to a row on a phone, three on a computer. */
-.alliance-page .am-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.alliance-page .am-card { display: grid; grid-template-columns: 36px minmax(0, 1fr); grid-template-areas: "pic who" "stats stats";
-  align-items: center; gap: 8px 9px; padding: 10px 11px; border-radius: 14px; background: var(--glass); min-width: 0; }
-.alliance-page .am-pic { grid-area: pic; width: 36px; height: 36px; border-radius: 25%; overflow: hidden; display: flex;
-  align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: var(--text); background: var(--glass-strong); }
+/* ---------------------------------------------------------------- the members */
+
+.alliance-page .am-colours { font-size: 13px; }
+.alliance-page .am-alliance { display: flex; flex-direction: column; gap: 1.1em; }
+.alliance-page .am-head { display: flex; align-items: center; gap: 0.8em; }
+.alliance-page .am-logo { width: 2.8em; height: 2.8em; flex: none; display: flex; align-items: center; justify-content: center; }
+.alliance-page .am-logo img { width: 100%; height: 100%; object-fit: contain; }
+.alliance-page .am-logo span { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; border-radius: 28%;
+  font-family: var(--tag-font); font-size: 0.85em; font-weight: 800; color: #FFFFFF;
+  background: linear-gradient(150deg, var(--ca, var(--accent)), color-mix(in srgb, var(--c1, var(--accent)) 70%, var(--deep))); }
+.alliance-page .am-title { display: flex; flex-direction: column; min-width: 0; }
+.alliance-page .am-title b { font-family: var(--tag-font); font-size: 1.35em; font-weight: 800; color: var(--text);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.alliance-page .am-title i { font-style: normal; font-family: var(--tag-font); font-size: 0.75em; font-weight: 700; letter-spacing: 0.26em;
+  color: var(--ca, var(--accent)); }
+
+.alliance-page .am-ranks { display: flex; flex-direction: column; gap: 1.2em; }
+.alliance-page .am-rank { display: flex; flex-direction: column; gap: 0.55em; }
+.alliance-page .am-rank h3 { margin: 0; font-family: var(--tag-font); font-size: 0.8em; font-weight: 800; letter-spacing: 0.22em;
+  color: var(--ca, var(--accent)); }
+/* Two cards to a row on a phone; a wider screen fits more of the same card. */
+.alliance-page .am-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.4em, 1fr)); gap: 0.6em; }
+
+.alliance-page .am-card { position: relative; overflow: hidden; isolation: isolate; display: grid; min-width: 0;
+  grid-template-columns: 2.9em minmax(0, 1fr) auto; grid-template-areas: "pic who who" "troops troops power";
+  align-items: center; gap: 0.65em 0.6em; padding: 0.75em 0.8em 0.7em; border-radius: 1.1em;
+  background:
+    radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--ca, var(--accent)) 30%, transparent), transparent 70%),
+    linear-gradient(165deg, color-mix(in srgb, var(--c1, var(--accent)) 22%, var(--deep)),
+      color-mix(in srgb, var(--c1, var(--accent)) 44%, var(--deep)));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0.5em 1.2em rgba(0, 0, 0, 0.25); }
+/* A little snow: one flake in the corner and a frost along the bottom. */
+.alliance-page .am-card .flake { position: absolute; z-index: -1; top: -0.9em; right: -0.9em; width: 3.6em; height: 3.6em;
+  color: color-mix(in srgb, var(--c2, #FFFFFF) 50%, #FFFFFF); opacity: 0.14; transform: rotate(14deg); pointer-events: none; }
+.alliance-page .am-card::after { content: ''; position: absolute; inset: auto 0 0 0; height: 45%; z-index: -1; pointer-events: none;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.07), transparent); }
+
+.alliance-page .am-pic { grid-area: pic; width: 2.9em; height: 2.9em; border-radius: 28%; overflow: hidden; display: flex;
+  align-items: center; justify-content: center; font-weight: 800; color: #FFFFFF; background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ca, var(--accent)) 80%, transparent); }
 .alliance-page .am-pic > img { width: 100%; height: 100%; object-fit: cover; }
-.alliance-page .am-who { grid-area: who; display: flex; flex-direction: column; min-width: 0; }
-.alliance-page .am-name { display: flex; align-items: center; gap: 4px; min-width: 0; }
-.alliance-page .am-copy { padding: 0; border: none; background: none; font: inherit; text-align: left; cursor: pointer;
-  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color 0.2s; }
-.alliance-page .am-name .am-copy { font-size: 14px; font-weight: 700; color: var(--text); }
-.alliance-page .am-copy.am-id { font-size: 11px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
-.alliance-page .am-copy.copied { color: var(--accent); }
-.alliance-page .am-name .on-site-name { display: flex; flex: none; opacity: 0.6; }
-.alliance-page .am-name .on-site-name .lk { width: 11px; height: 11px; }
-.alliance-page .am-name .on-site-name .lk g { stroke: var(--text-muted); }
-.alliance-page .am-stats { grid-area: stats; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
-.alliance-page .am-power { font-size: 15px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
-.alliance-page .am-fc { display: flex; }
-.alliance-page .am-fc img { height: 18px; }
-.alliance-page .am-troops { display: none; gap: 4px; }
-.alliance-page .am-troops .tp { width: 30px; height: 32px; }
-.alliance-page .am-troops .tp .p { height: 30px; }
-.alliance-page .am-troops .tp .f { height: 12px; top: -1px; left: -3px; }
-.alliance-page .am-troops .tp .sk { transform: scale(0.85); transform-origin: left bottom; }
+.alliance-page .am-who { grid-area: who; display: flex; flex-direction: column; gap: 0.1em; min-width: 0; }
+.alliance-page .am-name { display: flex; align-items: center; gap: 0.3em; min-width: 0; }
+.alliance-page .am-copy { padding: 0; border: none; background: none; font: inherit; text-align: left; cursor: pointer; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color 0.2s; }
+.alliance-page .am-name .am-copy { font-size: 1.1em; font-weight: 700; color: #FFFFFF; }
+.alliance-page .am-copy.am-id { align-self: flex-start; font-size: 0.8em; color: rgba(255, 255, 255, 0.55); font-variant-numeric: tabular-nums; }
+.alliance-page .am-copy.copied { color: var(--ca, var(--accent)); }
+.alliance-page .am-name .on-site-name { display: flex; flex: none; opacity: 0.7; }
+.alliance-page .am-name .on-site-name .lk { width: 0.85em; height: 0.85em; }
+.alliance-page .am-name .on-site-name .lk g { stroke: rgba(255, 255, 255, 0.8); }
 
-/* A computer: the banner's facts beside the name, three cards to a row, and the three troop types instead of the FC. */
+/* The three troop types on the left, the power small on the right; both fit the card at every size. */
+.alliance-page .am-card .troops.am-troops { grid-area: troops; display: flex; gap: 0.25em; min-width: 0; }
+.alliance-page .am-card .am-troops .tp { width: 2.15em; height: 2.3em; flex: none; }
+.alliance-page .am-card .am-troops .tp .p { height: 2.15em; }
+.alliance-page .am-card .am-troops .tp .f { height: 0.9em; top: -0.05em; left: -0.2em; }
+.alliance-page .am-card .am-troops .tp .sk { transform: scale(0.75); transform-origin: left bottom; }
+.alliance-page .am-power { grid-area: power; align-self: end; font-size: 0.85em; font-weight: 600; color: rgba(255, 255, 255, 0.75);
+  font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* A turned phone or a tablet: the same cards, bigger. A computer: bigger again. */
+@media (min-width: 600px) {
+  .alliance-page .ap-card { font-size: 15px; }
+  .alliance-page .am-colours { font-size: 14px; }
+  .alliance-page .am-card .am-troops .tp .sk { transform: scale(0.8); }
+}
 @media (min-width: 1000px) {
-  .alliance-page .ab { grid-template-columns: 96px minmax(0, 1fr) auto; padding: 26px 30px; }
-  .alliance-page .ab-logo { width: 96px; height: 96px; }
-  .alliance-page .ab-name { font-size: 32px; }
-  .alliance-page .ab-facts { grid-column: auto; justify-content: flex-end; gap: 14px 34px; }
-  .alliance-page .ab-fact { align-items: flex-end; }
-  .alliance-page .ab-fact b { font-size: 20px; }
-  .alliance-page .am-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .alliance-page .am-card { grid-template-columns: 40px minmax(0, 1fr); padding: 12px 14px; }
-  .alliance-page .am-pic { width: 40px; height: 40px; }
-  .alliance-page .am-fc { display: none; }
-  .alliance-page .am-troops { display: flex; }
+  .alliance-page .ap-card { font-size: 17px; padding: 1.6em 1.8em 1.6em; }
+  .alliance-page .ap-name { font-size: 2.2em; }
+  .alliance-page .am-colours { font-size: 17px; }
+  .alliance-page .am-card .am-troops .tp .sk { transform: scale(0.95); }
 }

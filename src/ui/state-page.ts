@@ -11,7 +11,7 @@ import type { Alliance } from '../data/alliances.ts';
 import type { Schedule } from '../calendar/occurrences.ts';
 
 // One alliance's own event times: which event, which of its slots, and at what hour.
-interface AllianceTime {
+export interface AllianceTime {
   eventTypeId: string;
   groupNumber: number | null;
   startTimeUtc: string;
@@ -22,7 +22,7 @@ function allianceIdsOf(schedule: Schedule): string[] {
   return (schedule.allianceIds ?? '').split(',').map(id => id.trim()).filter(Boolean);
 }
 
-function timesOf(allianceId: string, schedules: Schedule[]): AllianceTime[] {
+export function timesOf(allianceId: string, schedules: Schedule[]): AllianceTime[] {
   return schedules
     .filter(schedule => allianceIdsOf(schedule).includes(allianceId))
     .map(schedule => ({
@@ -36,7 +36,7 @@ function timesOf(allianceId: string, schedules: Schedule[]): AllianceTime[] {
 }
 
 // "Trap 1", "Legion 2" — what the game calls one of an event's repeated slots.
-function slotName(time: AllianceTime): string {
+export function slotName(time: AllianceTime): string {
   if (!time.groupNumber) return '';
   const group = eventGroupName(time.eventTypeId);
   return group ? ' ' + group + ' ' + time.groupNumber : ' ' + time.groupNumber;
@@ -57,12 +57,6 @@ function timeLines(times: AllianceTime[]): string {
       `<span class="time-line-name">${escapeForPage(eventTypeName(time.eventTypeId) + slotName(time))}</span>` +
       `<span class="time-line-hour">${escapeForPage(time.startTimeUtc ? clockText(minute) : '—')}</span></div>`;
   }).join('') + '</div>';
-}
-
-// One alliance's times as lines, or nothing when it has none; the alliance's own page shows them too.
-export function allianceTimeLines(allianceId: string, schedules: Schedule[]): string {
-  const times = timesOf(allianceId, schedules);
-  return times.length ? timeLines(times) : '';
 }
 
 function part(title: string, body: string): string {
