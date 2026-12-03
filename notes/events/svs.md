@@ -170,6 +170,12 @@ Availability (her decisions, 3 Dec):
   (a lead, a pet slot, a spot on the map), the SvS planner gets a red dot and the change shows on the plan with the
   old and new times; when it is not, nothing ("we shouldn't get spam"). A red dot is enough for now, no phone
   notifications.
+- The times (her, 3 Dec: "half an hour can be important", then "What about the slider being those 5 hours? ...
+  Especially if it goes from 30 minutes to 30 minutes", "And then we have both times, UTC and their time"): one
+  slider over the castle's 5 hours in 30-minute steps, with an Arrive and a Leave handle, starting at the two ends
+  (the whole battle). Each time shows in UTC and in the player's own time. The handles never cross (Leave at least
+  30 minutes after Arrive); a tap on the track moves the nearest handle. Arrive reads "there by", Leave "still there
+  until", so a 12:40 arrival picks 13:00. Then Can't attend, Later, Save. A player with alts answers per account.
 - Today's Event > Availability page (whole hours 0-23, a form on that page only) is replaced by this.
 
 ## Packs and special events schedule
