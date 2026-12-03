@@ -341,8 +341,11 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   - Waves and sections are dragged by their grip (a section keeps its length, the times follow the new order); on
     the map a player dragged onto another spot swaps places with whoever is there, at the time shown.
   - Choice tabs keep their place when another is picked (every page that uses them).
-- Open (her, 3 Dec): a lead or junior lead role for people, "the people who will mostly be in these plans and first rows
-  at castle, and they'll be the ones moving each time for buffs too". Asked how it should work.
+- Lead and junior lead (her, 3 Dec): "the people who will mostly be in these plans and first rows at castle, and they'll
+  be the ones moving each time for buffs too". A state role, kind of: given by the battle people, on players, who need
+  not be on the site ("it doesn't need them to be on the site for us to use them, or like mark who has to go where").
+  Players who are on the site will later see what is for them by their role ("on your timeline, you have to go to
+  this alliance to get this buff, or you are in this plan"): "that will be defined later" (Jira).
 - The battle map is not on the Plan page: "The rules and the map go separately" (her, 3 Dec). The Battle map page
   holds the map and the SvS rules.
 - Designed for the computer too, and from the player's side (her, 3 Dec): a player needs the leads, the rally with
