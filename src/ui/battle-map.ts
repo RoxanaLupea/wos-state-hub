@@ -60,7 +60,7 @@ const object = (value: unknown) => (value && typeof value === 'object' ? value :
 
 // An area the planners define (her, 3 Dec: "we should be able to define these areas ourselves then use
 // them"): its spots and who holds it, one of our alliances or the opponent.
-interface Area { id: string; order: number; owner: string; tiles: string[]; colour: string; label: string }
+interface Area { id: string; order: number; owner: string; tiles: string[]; colour: string; picked: string; label: string }
 export interface SpotPlayer { name: string; id?: string; avatar?: string; lead?: boolean; empty?: boolean }
 
 interface MapData {
@@ -74,7 +74,13 @@ interface MapData {
 // Every area its own colour from the start (her, 3 Dec: "If we have 4 areas, they have to be 4 different colors, even
 // if we don't assign one alliance to them. We might not want to assign alliances like that, only states"); an area
 // held by one of our alliances takes the alliance's colour.
-const AREA_COLOURS = ['#9A6CCF', '#5582E0', '#4FB36B', '#E3B53B', '#E07A7F', '#4FB3B0', '#E08A4F', '#D66FB0'];
+// The opponent is red and 1458 blue (her, 3 Dec: "The opponent is red ofc, we're blue"), the site's own state colours;
+// any area's colour can be picked by hand, as some alliances are red too.
+const AREA_COLOURS = ['#9A6CCF', '#4FB36B', '#E3B53B', '#4FB3B0', '#E08A4F', '#D66FB0', '#8F9AB8', '#5582E0'];
+const OURS_COLOUR = '#4F78C8';
+const THEIRS_COLOUR = '#C24A52';
+export const PICKABLE_COLOURS: [string, string][] = [[OURS_COLOUR, 'Blue'], [THEIRS_COLOUR, 'Red'], ['#9A6CCF', 'Purple'], ['#4FB36B', 'Green'],
+  ['#E3B53B', 'Gold'], ['#4FB3B0', 'Teal'], ['#E08A4F', 'Orange'], ['#D66FB0', 'Pink'], ['#8F9AB8', 'Grey']];
 
 function mapOf(content: DraftContent, allianceColour: (tag: string) => string | null, theirState: number | null, ourState = 0): MapData {
   const areas: Area[] = [];
@@ -85,7 +91,7 @@ function mapOf(content: DraftContent, allianceColour: (tag: string) => string | 
       const value = object(raw);
       const owner = String(value.owner ?? '');
       areas.push({ id: key.slice(5), order: Number(value.order) || 0, owner, tiles: Array.isArray(value.tiles) ? value.tiles.map(String) : [],
-        colour: '', label: owner === 'opponent' ? String(theirState ?? 'Opponent') : owner === 'ours' ? String(ourState || 'Us') : owner });
+        colour: '', picked: typeof value.colour === 'string' ? value.colour : '', label: owner === 'opponent' ? String(theirState ?? 'Opponent') : owner === 'ours' ? String(ourState || 'Us') : owner });
     } else if (key.startsWith('spot:')) {
       const [, time, where] = key.split(':');
       const list = spots.get(where) ?? [];
@@ -94,9 +100,11 @@ function mapOf(content: DraftContent, allianceColour: (tag: string) => string | 
     }
   }
   areas.sort((left, right) => left.order - right.order);
-  areas.forEach((area, index) => {
+  let unheld = 0;
+  areas.forEach(area => {
     const alliance = area.owner && area.owner !== 'ours' && area.owner !== 'opponent' ? allianceColour(area.owner) : null;
-    area.colour = alliance ?? AREA_COLOURS[index % AREA_COLOURS.length];
+    area.colour = area.picked || (area.owner === 'opponent' ? THEIRS_COLOUR : area.owner === 'ours' ? OURS_COLOUR : alliance) ||
+      AREA_COLOURS[unheld++ % AREA_COLOURS.length];
   });
   for (const list of Array.from(spots.values())) list.sort((left, right) => left.time - right.time);
   const times = new Set<number>([BATTLE_START]);
@@ -133,7 +141,6 @@ function centre(row: number, column: number, size = 1): [number, number] {
 function mapSvg(data: MapData, time: number, editing: boolean, selected: string | null, brushTiles: Set<string> | null): string {
   const shapes: string[] = [];
   const names: string[] = [];
-  const empties = new Map<string, [number, number][]>();
   for (let row = 0; row < SPOTS_PER_SIDE; row++) {
     for (let column = 0; column < SPOTS_PER_SIDE; column++) {
       if (inCastle(row, column)) continue;
@@ -149,10 +156,6 @@ function mapSvg(data: MapData, time: number, editing: boolean, selected: string 
       if (player) {
         names.push(`<text x="${x.toFixed(1)}" y="${(y + 6).toFixed(1)}" text-anchor="middle" class="bt-spot-name${player.lead ? ' lead' : ''}">` +
           `${escapeForPage(player.name)}</text>`);
-      } else if (area) {
-        const list = empties.get(area.id) ?? [];
-        list.push([row, column]);
-        empties.set(area.id, list);
       }
     }
   }
@@ -166,16 +169,29 @@ function mapSvg(data: MapData, time: number, editing: boolean, selected: string 
   }
   const [castleX, castleY] = centre(CASTLE_FIRST, CASTLE_FIRST, CASTLE_LAST - CASTLE_FIRST + 1);
   shapes.push(`<image href="${imageUrl('castle-battle')}" x="${castleX - 110}" y="${castleY - 130}" width="220" height="220"/>`);
-  // Each area's tag on an empty spot of it, near its middle.
+  // An area's name on each side it holds (her, 3 Dec: one name in the middle of two sides is not a good place), on
+  // the empty spot nearest the middle of its part of that side; the opponent's bigger.
   for (const area of data.areas) {
-    const list = empties.get(area.id);
-    if (!list?.length) continue;
-    const middleRow = list.reduce((sum, one) => sum + one[0], 0) / list.length;
-    const middleColumn = list.reduce((sum, one) => sum + one[1], 0) / list.length;
-    const [row, column] = list.slice().sort((left, right) =>
-      Math.hypot(left[0] - middleRow, left[1] - middleColumn) - Math.hypot(right[0] - middleRow, right[1] - middleColumn))[0];
-    const [x, y] = centre(row, column);
-    if (area.label) names.push(`<text x="${x.toFixed(1)}" y="${(y + 10).toFixed(1)}" text-anchor="middle" class="bt-area-tag">${escapeForPage(area.label)}</text>`);
+    if (!area.label) continue;
+    const bySide = new Map<Side, [number, number][]>();
+    for (const tile of area.tiles) {
+      const [row, column] = tile.split('-').map(Number);
+      const list = bySide.get(sideOf(row, column)) ?? [];
+      list.push([row, column]);
+      bySide.set(sideOf(row, column), list);
+    }
+    for (const part of Array.from(bySide.values())) {
+      if (part.length < 3) continue;
+      const middleRow = part.reduce((sum, one) => sum + one[0], 0) / part.length;
+      const middleColumn = part.reduce((sum, one) => sum + one[1], 0) / part.length;
+      const free = part.filter(([row, column]) => !data.playerAt(time, row, column));
+      const [row, column] = (free.length ? free : part).slice().sort((left, right) =>
+        Math.hypot(left[0] - middleRow, left[1] - middleColumn) - Math.hypot(right[0] - middleRow, right[1] - middleColumn))[0];
+      const [x, y] = centre(row, column);
+      const big = area.owner === 'opponent';
+      names.push(`<text x="${x.toFixed(1)}" y="${(y + (big ? 15 : 10)).toFixed(1)}" text-anchor="middle" class="bt-area-tag${big ? ' theirs' : ''}">` +
+        `${escapeForPage(area.label)}</text>`);
+    }
   }
   const width = CELL_WIDTH * SPOTS_PER_SIDE;
   const height = CELL_HEIGHT * SPOTS_PER_SIDE;
@@ -193,9 +209,15 @@ function mapTools(data: MapData, options: BattleMapOptions, time: number): strin
     let edit = '<p class="bt-tool-word">Pick an area, then tap spots to add or take them off.</p>';
     if (picked) {
       const owner = picked.owner === 'opponent' ? `Opponent ${options.theirState ?? ''}`.trim() : picked.owner === 'ours' ? String(options.ourState) : picked.owner;
+      const colourPick = 'colour:' + picked.id;
+      const swatch = (colour: string) => `<i class="bt-dot" style="background: ${colour}"></i>`;
       edit = `<div class="bt-tool-line"><span class="bt-tool-word">Held by</span>${typedPick('owner|' + picked.id, owner, 'A state or an alliance')}` +
-        SIDES.map(([side, word]) => `<button type="button" class="row-word" data-bt="side|map|${side}">${word}</button>`).join('') +
+        `<span class="bt-pick-at"><button type="button" class="row-word" data-bt="pick|map|${colourPick}">${swatch(picked.colour)}Colour</button>` +
+        (options.openPick === colourPick ? pickMenu('map', colourPick, [
+          ...PICKABLE_COLOURS.map(([colour, word]) => ({ value: colour, label: word, icon: swatch(colour), on: colour === picked.picked })),
+          ...(picked.picked ? [{ value: '', label: 'As it was', remove: true }] : [])]) : '') + '</span>' +
         `<button type="button" class="quiet-word remove" data-bt="unarea|map|${picked.id}"><span class="words">Delete area</span></button></div>` +
+        `<div class="bt-tool-line">${SIDES.map(([side, word]) => `<button type="button" class="row-word" data-bt="side|map|${side}">${word}</button>`).join('')}</div>` +
         '<p class="bt-tool-word">Tap spots to add or take them off; a side adds all its spots.</p>';
     }
     return `<div class="bt-map-tools">${mode}<div class="bt-tool-line">${chips}${addButton('area|map|', 'Area')}</div>${edit}</div>`;

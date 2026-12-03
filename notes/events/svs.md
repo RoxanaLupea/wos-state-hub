@@ -364,6 +364,9 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
 - Map areas each have their own colour from the start, held or not (her, 3 Dec: "If we have 4 areas, they have to be
   4 different colors, even if we don't assign one alliance to them. We might not want to assign alliances like that,
   only states"); an area is held by 1458, the opponent, or one of our alliances (then the alliance's colour).
+  The opponent is red, 1458 blue (her, 3 Dec: "The opponent is red ofc, we're blue"); any area's colour can be picked
+  by hand ("some of our alliances have the red colour"). The four sides are on their own row. An area's name stands on
+  each side it holds, not once in the middle; the opponent's name is bigger.
 - The page's own tabs (Plan / Ratio & joiners, Players / Areas) get lost (her, 3 Dec: "those need to be more clear
   because they get lost. It's not visible enough that we have things to edit there"). Asked how.
 - The battle map is not on the Plan page: "The rules and the map go separately" (her, 3 Dec). The Battle map page

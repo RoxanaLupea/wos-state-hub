@@ -32,6 +32,7 @@
 .bt-spot-name { font: 400 18px Roboto, sans-serif; fill: #FFFFFF; paint-order: stroke; stroke: rgba(12, 18, 32, 0.55); stroke-width: 2px; }
 .bt-spot-name.lead { font-weight: 700; }
 .bt-area-tag { font: 700 28px Montserrat, sans-serif; letter-spacing: 0.12em; fill: rgba(255, 255, 255, 0.85); }
+.bt-area-tag.theirs { font-size: 44px; fill: #FFFFFF; }
 .bt-snapshots { position: absolute; top: 0; right: 0; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
 .bt-snapshot { position: relative; padding: 2px 0; border: none; background: none; font: inherit; font-size: 15px; font-weight: 500;
   color: var(--text-muted); cursor: pointer; font-variant-numeric: tabular-nums; }

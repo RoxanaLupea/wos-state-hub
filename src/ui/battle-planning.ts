@@ -429,6 +429,11 @@ function choose(draft: BattleDraft, part: BattlePart, pick: string, value: strin
     const section = entry(draft, sectionKey);
     if (Array.isArray(section.swaps) && section.swaps[Number(steps[3])]) section.swaps[Number(steps[3])].to = value;
     void setEntry(draft, sectionKey, section);
+  } else if (steps[0] === 'colour') {
+    const areaKey = 'area:' + steps[1];
+    const area = entry(draft, areaKey);
+    if (value) area.colour = value; else delete area.colour;
+    void setEntry(draft, areaKey, area);
   } else if (steps[0] === 'owner') {
     const areaKey = 'area:' + steps[1];
     const area = entry(draft, areaKey);
