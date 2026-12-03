@@ -1,7 +1,7 @@
 """Traces the State Hub fox logo (her picture: light lines on a dark background) into vector files.
 Usage: python3 tools/icons/trace_logo.py SOURCE.png OUT_FOLDER
-Writes logo-light.svg and logo-dark.svg (fox and STATE HUB), fox-light.svg and fox-dark.svg (the fox alone, for
-small places) and favicon.svg (the fox, dark on a light browser, light on a dark one).
+Writes logo-light.svg and logo-dark.svg (fox and STATE HUB) and fox-light.svg and fox-dark.svg (the fox alone): flat
+versions whose outlines mesh_logo.py cuts the colour logo with.
 Colours (Roxanne, 3 Dec, "light B" and "dark A"): light runs from the site's blue #8BB7F4 to the page-glow violet
 #9678EB; dark from the site's deep blue #3E63AE to a deep violet at the same depth.
 """
@@ -82,13 +82,6 @@ def main(source, out):
         for tone, stops in (('light', LIGHT), ('dark', DARK)):
             body = f'<defs>{gradient("g", stops, box)}</defs><path fill="url(#g)" fill-rule="evenodd" d="{d}"/>'
             open(f'{out}/{name}-{tone}.svg', 'w').write(svg_file(d, box, body))
-        if name == 'fox':
-            d = ''.join(path_of(s, step=9) for s in group)    # a tab icon is 16-32 px: fewer points, same shape
-            d = re.sub(r'(\d+)\.\d', r'\1', d)                 # whole pixels are plenty at this size
-            body = (f'<style>path{{fill:url(#k)}}@media (prefers-color-scheme: dark){{path{{fill:url(#l)}}}}</style>'
-                    f'<defs>{gradient("l", LIGHT, box)}{gradient("k", DARK, box)}</defs>'
-                    f'<path fill-rule="evenodd" d="{d}"/>')
-            open(f'{out}/favicon.svg', 'w').write(svg_file(d, box, body))
     print(len(shapes), 'shapes,', len(fox), 'in the fox')
 
 if __name__ == '__main__':

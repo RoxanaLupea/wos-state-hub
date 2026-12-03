@@ -59,6 +59,8 @@ The State Hub fox, from her picture (screenshots branch, her-pictures/app-icon/2
 - The dark one stands out as much as the light one: deep darks and bright lights in every stroke, with real colour.
 - Behind the app icons: the page background as on the page, with its glows, never a plain fill.
 - Built by tools/icons/trace_logo.py (the outline), then tools/icons/mesh_logo.py (the colours).
+- Where each goes (her, 3 Dec): iPhone and Android, logo-colour-light.svg on the page background as on the page.
+  Chrome tab, favicon.svg: the fox alone in colour, dark on a light browser, light on a dark one.
 
 ## Pages
 

@@ -226,10 +226,10 @@ her-pictures/<folder>/.
 
 # App icon (3 Dec 2026), in public/icons/, not checked yet
 
-Her fox logo (screenshots branch, her-pictures/app-icon/2026-12-03-fox-logo.png), traced into vectors by
-tools/icons/trace_logo.py, in her chosen colours (light B, dark A): logo-light.svg, logo-dark.svg (fox and STATE HUB),
-fox-light.svg, fox-dark.svg (fox alone), favicon.svg (fox, dark on a light browser, light on a dark one). logo-colour-light.svg and logo-colour-dark.svg ("Dark A", her pick 3 Dec) by tools/icons/mesh_logo.py: her
-picture's own colours spot by spot inside the clean outline, no glow. PNGs by
-tools/icons/render_icons.py: apple-touch-icon (light logo on the page colour), favicon-32 and favicon-48 (dark fox).
-Her earlier 1458 icon (2026-12-03-app-icon.png) still gives icon-192, icon-512 and maskable-512, Android's, until she
-picks Android's version.
+Her fox logo (screenshots branch, her-pictures/app-icon/2026-12-03-fox-logo.png). tools/icons/trace_logo.py traces
+the outlines (flat logo-light/dark.svg, fox-light/dark.svg, used only as outlines). tools/icons/mesh_logo.py fills
+them with her picture's own colours spot by spot, no glow: logo-colour-light.svg, logo-colour-dark.svg ("Dark A"),
+fox-colour-light.svg, fox-colour-dark.svg (the fox alone), favicon.svg (Chrome tab: the colour fox, dark on a light
+browser, light on a dark one). tools/icons/render_icons.py makes the PNGs: apple-touch-icon, icon-192, icon-512 and
+maskable-512 (the light colour logo on the page background with its glows), favicon-32 and favicon-48 (the dark
+colour fox). tools/icons/preview_icons.py shows them where they appear.
