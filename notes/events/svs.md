@@ -196,6 +196,12 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   between alliances at a section's change (some leave the main alliance to help with counters, some come the other
   way); the exact time each lead uses pets; notes on the side.
 - Whoever plans adds and deletes waves, and puts 2, 3, 4, 5 leads on a wave: "don't restrict it too much".
+- Her better pet schedule post (3 Dec), the format to start from: a heading per section with its UTC times
+  (12:00-14:00, 14:00-15:00, 15:00-17:00); under each, "Main alliance - <alliance>" and "Counter alliance", each with
+  its leads, the pet icon after the lead using pets in that section, "(1h)" when the pets cover only one more hour.
+  Then "Pet activation": the time and who activates (12 UTC: two leads; 14 UTC: one; 15 UTC: one "& everyone
+  else"). Then "Alliance swap": who goes from main to counter and back, and reserves ("pet saved for whichever gap
+  opens").
 
 ## Packs and special events schedule
 
