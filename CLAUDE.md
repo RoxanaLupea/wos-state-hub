@@ -39,7 +39,9 @@ makes the answers worse. "It's consuming a lot of my usage and your conversation
 - Ask her instead of searching when she would know the answer (3 Dec: "Instead of checking, you can also ask me"):
   what the site already has or shows, how something works in game. Still never state what neither checked.
 - notes/work.md stays a short status. The detail of an event lives in its notes/events file.
-
+- No renders or screenshots unless she asks; check only what the build needs (type check), then push. She sees it
+  live (3 Dec: "No more renders ... Only check what you need to check so it builds ... I need the entire SVS thing
+  live"). A render costs her about 5 euros of credit.
 ## What Claude is responsible for
 
 - The work. notes/work.md holds what is in progress and what waits on her; every other open item, idea, bug and
