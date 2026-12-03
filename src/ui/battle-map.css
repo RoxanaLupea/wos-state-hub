@@ -1,0 +1,59 @@
+/* SvS > Battle map, as the accepted laptop mockup (3 Dec): the rules on the left, the map on the
+   right taking more than half the space, its snapshots in the map's empty top right corner. */
+.bt-map-page { display: grid; gap: 30px; align-items: start; }
+.bt-rules, .bt-map { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.bt-rules-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 4px; font-size: 24px; font-weight: 900;
+  color: var(--text); letter-spacing: 0.01em; }
+.bt-rules-heading span { font-weight: 400; color: var(--text-muted); font-size: 18px; display: inline-flex; align-items: center; gap: 6px; }
+.bt-rules-heading i { font-style: normal; font-weight: 700; }
+.bt-rules-heading .ours { color: var(--ours); }
+.bt-rules-heading .theirs { color: var(--theirs); }
+.bt-rules-heading .bt-state { width: 80px; font-size: 16px; color: var(--theirs); }
+.bt-rule-section h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-family: var(--tag-font); font-weight: 700;
+  font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); }
+.bt-rule-icon { font-size: 20px; letter-spacing: 0; }
+.bt-rule-section ul { list-style: none; margin: 0; padding: 0 0 0 36px; }
+.bt-rule-section li { position: relative; font-size: 15px; line-height: 1.5; color: var(--text-muted); margin-bottom: 6px; }
+.bt-rule-section li::before { content: ''; position: absolute; left: -15px; top: 0.62em; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); }
+.bt-rule-section b { color: var(--text); }
+.bt-rule-section.editing { display: flex; flex-direction: column; gap: 6px; }
+.bt-rule-head { display: flex; align-items: center; gap: 8px; }
+.bt-rule-head select { width: auto; }
+.bt-rule-head input { flex: 1; }
+
+.bt-map-frame { position: relative; }
+.bt-castle-map { width: 100%; height: auto; display: block; }
+.bt-castle-map.editing .bt-tile { cursor: pointer; }
+.bt-spot-name { font: 400 18px Roboto, sans-serif; fill: #FFFFFF; paint-order: stroke; stroke: rgba(12, 18, 32, 0.55); stroke-width: 2px; }
+.bt-spot-name.lead { font-weight: 700; }
+.bt-area-tag { font: 700 28px Montserrat, sans-serif; letter-spacing: 0.12em; fill: rgba(255, 255, 255, 0.85); }
+.bt-snapshots { position: absolute; top: 0; right: 0; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.bt-snapshot { position: relative; padding: 2px 0; border: none; background: none; font: inherit; font-size: 15px; font-weight: 500;
+  color: var(--text-muted); cursor: pointer; font-variant-numeric: tabular-nums; }
+.bt-snapshot.past { color: var(--text-faint); }
+.bt-snapshot.on { color: var(--text); font-weight: 700; }
+.bt-snapshot.now::before { content: ''; position: absolute; left: -12px; top: 50%; width: 7px; height: 7px; margin-top: -3px;
+  border-radius: 50%; background: var(--notice-red); }
+
+.bt-map-tools { display: flex; flex-direction: column; gap: 8px; }
+.bt-tool-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.bt-tool-word { margin: 0; font-size: 13px; color: var(--text-faint); }
+.bt-area-chip { display: inline-flex; align-items: center; }
+.bt-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.bt-spot-who { font-size: 15px; color: var(--text); font-weight: 500; }
+.bt-spot-who.lead { font-weight: 800; }
+
+@media (min-width: 1000px) {
+  .bt-map-page { grid-template-columns: minmax(0, 30fr) minmax(0, 70fr); gap: 48px; padding-left: 40px; padding-right: 40px; }
+  .bt-rules-heading { font-size: 30px; margin-bottom: 10px; }
+  .bt-rules-heading span { font-size: 22px; }
+  .bt-rule-section { margin-bottom: 10px; }
+  .bt-rule-section h3 { font-size: 19px; }
+  .bt-rule-icon { font-size: 24px; }
+  .bt-rule-section ul { padding-left: 44px; }
+  .bt-rule-section li { font-size: 16px; margin-bottom: 7px; }
+  .bt-snapshots { gap: 14px; }
+  .bt-snapshot { font-size: 20px; }
+}

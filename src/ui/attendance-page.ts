@@ -1,13 +1,14 @@
-// SvS > Attendance (Roxanne, 3 Dec): everyone who answered the availability question, each
-// account as the Invites page's players are drawn ("We are gonna use the format from invite"):
-// picture and in-game name, the three troop types with their tier, FC and Exalted skill level,
-// the Labyrinth score, and the times or "Can't attend". Sorted by availability (grouped by
-// time, strongest troops first in each), by troops, or by when they answered.
+// SvS > Attendance (Roxanne, 3 Dec): everyone who answered the availability question, read as a
+// list (3 Dec: "players are one row, name and id under, lab score, troop types and availability,
+// no copy button, smaller profile pic"): one line per account with its picture, in-game name and
+// ID, the three troop types (tier, FC and Exalted skill level), the Labyrinth score, and the
+// times or "Can't attend". Sorted by availability (grouped by time, strongest troops first in
+// each), by troops, or by when they answered.
 import './attendance-page.css';
 import { escapeForPage } from './escape.ts';
 import { choiceRow } from './data-table.ts';
-import { inviteRow } from './invite-row.ts';
-import type { Alliance } from '../data/alliances.ts';
+import { troopIcons } from './invite-row.ts';
+import { pictureOf } from './player-profile.ts';
 import { castleClock, type AttendanceLine } from '../data/battle-availability.ts';
 
 export type AttendanceSort = 'times' | 'troops' | 'answered';
@@ -37,17 +38,26 @@ function sorted(lines: AttendanceLine[], sort: AttendanceSort): AttendanceLine[]
 function timesOf(line: AttendanceLine): string {
   const { answer } = line;
   if (answer.cannotAttend || answer.arrive === null || answer.leave === null) return '<span class="att-times cant">Can\'t attend</span>';
-  return `<span class="att-times"><b>${castleClock(answer.arrive)}–${castleClock(answer.leave)}</b><i>UTC</i></span>`;
+  return `<span class="att-times">${castleClock(answer.arrive)}–${castleClock(answer.leave)}</span>`;
 }
 
-export function attendancePage(options: { lines: AttendanceLine[] | null; sort: AttendanceSort; alliances: Alliance[] }): string {
+function rowOf(line: AttendanceLine): string {
+  const { player } = line;
+  const name = player.name || player.playerId;
+  return '<div class="att-row">' +
+    `<span class="att-pic">${pictureOf(player.avatar, name)}</span>` +
+    `<span class="att-who"><b>${escapeForPage(name)}</b><i>${escapeForPage(player.playerId)}</i></span>` +
+    `<span class="troops att-troops">${troopIcons(player)}</span>` +
+    `<span class="att-lab">${player.labyrinth !== null ? player.labyrinth.toLocaleString('en-US') : ''}</span>` +
+    timesOf(line) + '</div>';
+}
+
+export function attendancePage(options: { lines: AttendanceLine[] | null; sort: AttendanceSort }): string {
   if (!options.lines) return '<div class="work-page inv inset att"><p class="empty">Loading…</p></div>';
   if (!options.lines.length) return '<div class="work-page inv inset att"><p class="empty">No one has answered yet.</p></div>';
-  const rows = sorted(options.lines, options.sort).map(line => inviteRow({
-    invite: line.player, status: null, cap: null, alliances: options.alliances, groupColour: null, groupFirst: false, groupLast: false,
-    copied: false, viewing: false, extra: false, compact: false, canMove: false, canSetStatus: false, editing: null,
-    statusPickOpen: false, tipOpen: false, aside: timesOf(line), onlyLabyrinth: true
-  })).join('');
+  const rows = sorted(options.lines, options.sort).map(rowOf).join('');
   return `<div class="work-page inv inset att">${choiceRow('attendance-sort', ATTENDANCE_SORTS, options.sort)}` +
-    `<div class="att-list" aria-label="${escapeForPage('Attendance')}">${rows}</div></div>`;
+    `<div class="att-list" aria-label="${escapeForPage('Attendance')}">` +
+    '<div class="att-row att-head"><span></span><span></span><span>Troops</span><span>Labyrinth</span><span>UTC</span></div>' +
+    `${rows}</div></div>`;
 }

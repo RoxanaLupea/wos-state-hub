@@ -1,0 +1,122 @@
+// What the SvS Plan and Battle map pages share (Roxanne, 3 Dec): the drafts bar the battle
+// roles work from, the small icons, and text where the planners bold what they want.
+import './battle-common.css';
+import { escapeForPage } from './escape.ts';
+import type { BattleDraft, BattlePart, DraftContent, PublishedPart } from '../data/battle-drafts.ts';
+
+// One part of a battle as a page shows it: what is published, the drafts the person sees,
+// and which one is open (null: what is published).
+export interface PartView {
+  part: BattlePart;
+  canEdit: boolean;
+  drafts: BattleDraft[];
+  published: PublishedPart | null;
+  openDraftId: number | null;
+  workStarted: boolean;
+  userId: string;
+  // Still being read from the database.
+  loading: boolean;
+  // Delete was tapped once on the open draft: the next tap deletes it.
+  deleteAsked?: boolean;
+}
+
+export function openDraftOf(view: PartView): BattleDraft | null {
+  return view.canEdit && view.openDraftId !== null ? view.drafts.find(one => one.id === view.openDraftId) ?? null : null;
+}
+
+// What the page draws: the open draft, or what is published.
+export function contentOf(view: PartView): DraftContent | null {
+  const draft = openDraftOf(view);
+  return draft ? draft.content : view.published?.content ?? null;
+}
+
+// Text as the planners write it: one line per line, **words** in bold.
+export function richText(text: string): string {
+  return escapeForPage(text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+}
+
+// A minute of the day as 14:00.
+export function clock(minuteOfDay: number): string {
+  const minute = ((minuteOfDay % 1440) + 1440) % 1440;
+  return `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`;
+}
+
+// The castle's times in 15-minute steps, for the selects.
+export function timeOptions(chosen: number, from: number, to: number): string {
+  let options = '';
+  for (let minute = from; minute <= to; minute += 15) {
+    options += `<option value="${minute}"${minute === chosen ? ' selected' : ''}>${clock(minute)}</option>`;
+  }
+  return options;
+}
+
+export function newId(): string {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+const icon = (path: string, extra = '') =>
+  `<svg viewBox="0 0 24 24" aria-hidden="true"${extra}><path d="${path}" fill="none" stroke="currentColor" stroke-width="2"` +
+  ' stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+export const PAW = '<svg class="bt-paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16.2" rx="5.2" ry="4.3"/>' +
+  '<circle cx="5.6" cy="10.4" r="2.3"/><circle cx="9.6" cy="6.2" r="2.3"/><circle cx="14.4" cy="6.2" r="2.3"/><circle cx="18.4" cy="10.4" r="2.3"/></svg>';
+export const MAIN_ICON = icon('M4.5 20V9.5h3v2.5h3V9.5h3v2.5h3V9.5h3V20zM10 20v-4.5h4V20');
+export const COUNTER_ICON = icon('M5 4l15 15M19 4L4 19M4.5 15.5l4 4M19.5 15.5l-4 4');
+export const HANDOVER_ICON = icon('M6 21V4M6 4.5h11l-2.5 4 2.5 4H6');
+export const REMOVE_ICON = icon('M7 7l10 10M17 7L7 17');
+export const UP_ICON = icon('M12 18V6M7 11l5-5 5 5');
+export const DOWN_ICON = icon('M12 6v12M7 13l5 5 5-5');
+export const LOCK_ICON = icon('M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9h-13z');
+
+export function iconButton(action: string, svg: string, label: string): string {
+  return `<button type="button" class="bt-icon-btn" data-bt="${escapeForPage(action)}" aria-label="${escapeForPage(label)}" title="${escapeForPage(label)}">${svg}</button>`;
+}
+
+export function addButton(action: string, label: string): string {
+  return `<button type="button" class="bt-add" data-bt="${escapeForPage(action)}">+ ${escapeForPage(label)}</button>`;
+}
+
+// A text field saved when it is left; prop names the value in the entry ("swap", "ratio.0").
+export function textField(part: BattlePart, key: string, prop: string, value: string, placeholder: string, className = ''): string {
+  return `<input class="info-field bt-field ${className}" data-bt-field="${escapeForPage(part + '|' + key + '|' + prop)}"` +
+    ` value="${escapeForPage(value)}" placeholder="${escapeForPage(placeholder)}" autocomplete="off" spellcheck="false">`;
+}
+
+export function textArea(part: BattlePart, key: string, prop: string, value: string, placeholder: string, rows = 2): string {
+  return `<textarea class="info-field bt-field bt-area" rows="${rows}" data-bt-field="${escapeForPage(part + '|' + key + '|' + prop)}"` +
+    ` placeholder="${escapeForPage(placeholder)}" spellcheck="false">${escapeForPage(value)}</textarea>`;
+}
+
+// The drafts bar: for the battle roles, what is published and the drafts to pick from, a new
+// draft, and on an open draft sharing (its maker only), publishing and deleting. For everyone
+// else, nothing until something is published, then nothing at all: they only see the result.
+export function draftsBar(view: PartView, nothingWord: string): string {
+  if (view.loading) return '<p class="work-empty">Loading…</p>';
+  if (!view.canEdit) {
+    if (view.published) return '';
+    return `<p class="work-empty bt-wip">${view.workStarted ? 'Work in progress.' : escapeForPage(nothingWord)}</p>`;
+  }
+  const part = view.part;
+  const chips: string[] = [];
+  if (view.published) {
+    chips.push(`<button type="button" class="work-choice${view.openDraftId === null ? ' on' : ''}" data-bt="open|${part}|">Published</button>`);
+  }
+  for (const draft of view.drafts.filter(one => one.part === part)) {
+    chips.push(`<button type="button" class="work-choice${view.openDraftId === draft.id ? ' on' : ''}" data-bt="open|${part}|${draft.id}">` +
+      `${escapeForPage(draft.title || 'Draft')}${draft.isShared ? '' : `<i class="bt-lock" title="Private">${LOCK_ICON}</i>`}</button>`);
+  }
+  const open = openDraftOf(view);
+  const actions: string[] = [];
+  if (open) {
+    if (open.createdBy === view.userId) {
+      actions.push(`<button type="button" class="row-word" data-bt="share|${part}|${open.id}">${open.isShared ? 'Make private' : 'Share'}</button>`);
+    }
+    actions.push(`<button type="button" class="row-word" data-bt="publish|${part}|${open.id}">Publish</button>`);
+    if (open.createdBy === view.userId) actions.push(`<button type="button" class="row-word" data-bt="delete|${part}|${open.id}">${view.deleteAsked ? 'Delete for good' : 'Delete'}</button>`);
+  }
+  return `<div class="bt-drafts"><div class="work-choices">${chips.join('')}` +
+    `<button type="button" class="work-choice bt-new" data-bt="new|${part}|">+ New draft</button></div>` +
+    (actions.length ? `<div class="bt-draft-acts">${actions.join('')}</div>` : '') +
+    (!view.published && !view.drafts.some(one => one.part === part) ? `<p class="work-empty">${escapeForPage(nothingWord)}</p>` : '') +
+    '</div>';
+}

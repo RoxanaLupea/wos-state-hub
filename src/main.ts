@@ -104,6 +104,7 @@ import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.t
 import { evenColour } from './ui/even-colour.ts';
 import { FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, pageById, sectionNav, shownSubPages, topBar, type CalendarView } from './ui/shell.ts';
 import { pagePlan } from './ui/page-plan.ts';
+import { battleChange, battleClick, battlePicked, setBattleRedraw, svsBattleMapMarkup, svsPlanMarkup, type BattleContext } from './ui/battle-planning.ts';
 import { playerPage } from './ui/player-page.ts';
 import type { AddOptions, ProfileOptions } from './ui/player-profile.ts';
 import { CATEGORY_ORDER, DEFAULT_CATEGORIES, filtersSheet } from './ui/category-chips.ts';
@@ -2469,6 +2470,8 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'transfers' && subPage === 'invites' ? invitesPage(invitesContext()) :
       view.openPage === 'transfers' && subPage === 'records' ? recordsPage(invitesContext()) :
       view.openPage === 'event' && subPage === 'attendance' && currentEventTypeId() === 'svs' ? attendanceMarkup() :
+      view.openPage === 'event' && subPage === 'plan' && currentEventTypeId() === 'svs' ? battlePageMarkup('plan') :
+      view.openPage === 'event' && subPage === 'battle-map' && currentEventTypeId() === 'svs' ? battlePageMarkup('map') :
       workingPageMarkup(view.openPage, subPage);
     // A state being typed on Admin > Compare keeps its box, text and caret through a drawing.
     const typing = document.activeElement instanceof HTMLInputElement && document.activeElement.matches('[data-compare-state]')
@@ -2630,7 +2633,9 @@ function handleClicks(event: MouseEvent): void {
   if (!target) return;
   if (answerWhichAccount(target)) return;
   if (handleAvailabilityClick(target)) return;
-  if (handlePlayerSearchClick(target)) return;
+  if (battleClick(target)) return;
+  const picked = handlePlayerSearchClick(target);
+  if (picked) { battlePicked(picked); return; }
   if (handleTimesTap(target)) return;
   // Another member row on a Foundry result being edited, without redrawing what is typed.
   const addMember = target.closest<HTMLElement>('[data-result-add-member]');
@@ -3460,6 +3465,34 @@ function handleAvailabilityClick(target: HTMLElement): boolean {
   return true;
 }
 
+// The next Sunfire Castle of an SvS, for its Plan and Battle map: planning can start before the
+// preparation days, so this is the next castle not over yet.
+function svsBattleDay(): { battleDate: string; day: number } | null {
+  const now = nowMinute();
+  const today = Math.floor(now / MINUTES_PER_DAY);
+  const castle = runsBetween(today - 2, today + 40).filter(one => one.eventTypeId === 'castle-battle' && one.endMinute > now)
+    .sort((left, right) => left.startMinute - right.startMinute)[0];
+  return castle ? { battleDate: textFromDay(castle.startDay), day: castle.startDay } : null;
+}
+
+// SvS > Plan and Battle map (Roxanne, 3 Dec), drawn by src/ui/battle-planning.ts.
+function battlePageMarkup(which: 'plan' | 'map'): string {
+  const battle = svsBattleDay();
+  if (!battle) return '<div class="work-page"><p class="work-empty">No Sunfire Castle is coming up.</p></div>';
+  const main = person ? myGameAccounts().find(one => one.kind === 'main') : undefined;
+  const runDate = svsRunNow();
+  const context: BattleContext = {
+    battleDate: battle.battleDate, dayStart: battle.day * MINUTES_PER_DAY, now: nowMinute(),
+    userId: person?.userId ?? '', userName: main ? barAccountOf(main).name : person?.loginName ?? '',
+    signedIn: Boolean(person), isAdmin: isAdmin(person), isPlanner: managesBattles(person),
+    ourState: Number(STATE_NUMBER), theirState: runDate ? svsOpponentOf(runDate).state : null,
+    alliances: alliancesStillHere(alliances).map(one => ({ tag: one.tag, colour: one.baseColor })),
+    planTab: workChoices.get('bt-plan-tab') === 'setup' ? 'setup' : 'plan',
+    mapMode: workChoices.get('bt-map-mode') === 'areas' ? 'areas' : 'players'
+  };
+  return which === 'plan' ? svsPlanMarkup(context) : svsBattleMapMarkup(context);
+}
+
 // SvS > Attendance: everyone's answers for the castle under way, read once and again after an answer.
 const attendanceLines = new Map<string, AttendanceLine[] | 'reading'>();
 function attendanceMarkup(): string {
@@ -3472,7 +3505,7 @@ function attendanceMarkup(): string {
       .catch(() => attendanceLines.delete(castle.battleDate));
   }
   const sort = (workChoices.get('attendance-sort') || 'times') as AttendanceSort;
-  return attendancePage({ lines: Array.isArray(lines) ? lines : null, sort, alliances: alliancesStillHere(alliances) });
+  return attendancePage({ lines: Array.isArray(lines) ? lines : null, sort });
 }
 
 // "Save for which accounts?": put over the page (outside the part that is drawn again, so
@@ -5202,6 +5235,9 @@ async function start(): Promise<void> {
     }
     if (loadedGroups) transferGroups = loadedGroups;
     document.addEventListener('click', handleClicks);
+    setBattleRedraw(draw);
+    // SvS Plan and Battle map: a field left or a choice picked in a draft.
+    document.addEventListener('change', event => { if (event.target instanceof HTMLElement) battleChange(event.target); });
     document.addEventListener('submit', handleSubmits);
     document.addEventListener('input', filterPlayerTyping);
     document.addEventListener('input', event => { if (event.target instanceof HTMLElement) handleTimesTyping(event.target); });

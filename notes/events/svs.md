@@ -146,7 +146,7 @@ Follows notes/standards/. This file holds only what is particular to this event.
   right." Built: no WIN / LOSS to tap in the editor; Preparation from the days (or the two totals),
   Battle from the longest hold; the old records keep their results.
 
-## Castle Battle planning (discussed 3 Dec, nothing built yet)
+## Castle Battle planning (discussed and built 3 Dec)
 
 What the state posts for it (her examples, 3 Dec): the SvS rules (no attacks in the red/grey zones after a set
 UTC time, the zones free for all 10 minutes after the castle closes, outside them free to attack, violations
@@ -192,7 +192,9 @@ Availability (her decisions, 3 Dec):
 - Attendance shows per account (her, 3 Dec: "a name and then each troop type and a labyrinth score ... that and the
   times"): the in-game name, infantry, lancer and marksmen (tier and Exalted skill level, from the game), the
   Labyrinth score (the player page's board), and the times or can't attend. Sorts as notes/what-this-is.md says.
-  Each row in the format of the Invites page's players ("We are gonna use the format from invite", 3 Dec).
+  Read as a list, not cards (her, 3 Dec: "players are one row, name and id under, lab score, troop types and
+  availability, no copy button, smaller profile pic, this has to be read as a list instead of big individual
+  elements"): one line per account, the troop icons shared with the Invites row (troopIcons in invite-row.ts).
 
 Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" yet):
 - The battle has 3 time sections, set per battle: 2h, 2h, 1h, or 2h, 1h, 2h. During the battle the current section
@@ -306,6 +308,16 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
 - The map's snapshots sit at the top right, in the map's empty corner: "we are not making the map smaller to add labels"
   (her, 3 Dec).
 - Battle map page layout (her, 3 Dec): the SvS rules on the left, the map on the right, taking more than half the space.
+- Built (3 Dec, straight to live, her: "I need the entire SvS thing live"; fixes after): src/ui/battle-planning.ts (state,
+  live changes, every edit), battle-plan.ts (Plan), battle-map.ts (Battle map and rules), battle-common.ts (drafts bar).
+  Plan and map are for the next Sunfire Castle not over yet, so planning can start before the preparation days.
+  Players see what is published, "Work in progress." once a draft exists, otherwise "No plan yet." The battle roles
+  pick Published or a draft, start a new one (private; the first plan starts as 2h, 1h, 2h with a Main rally each and
+  Attack and Defence with 4 joiners; the first rules from her 23 May post), share it, publish it, delete it (two taps).
+  Editing is in place: leads added with the player search, a tap on a lead's name makes it the main lead, the paw
+  cycles none, pets, 1h; heroes from src/data/hero-list.ts. Map: Players mode (tap a spot, put or swap a player, Lead,
+  Empty, at the snapshot picked; "+ Time" adds a snapshot) and Areas mode (an area per alliance, a side given at
+  once, spots tapped one by one). Rule icons are emoji until her pictures arrive.
 - The battle map is not on the Plan page: "The rules and the map go separately" (her, 3 Dec). The Battle map page
   holds the map and the SvS rules.
 - Designed for the computer too, and from the player's side (her, 3 Dec): a player needs the leads, the rally with

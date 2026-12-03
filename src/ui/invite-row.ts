@@ -188,6 +188,19 @@ function receivedStar(options: RowOptions): string {
     `<span class="tip${options.received.open ? ' shown' : ''}">${escapeForPage(note)}</span></span>`;
 }
 
+// The three troop types as the game draws them: tier picture, FC badge and Exalted skill level.
+// One drawing for every list of players (Invites, Records, Attendance).
+export function troopIcons(invite: Invite): string {
+  return TROOP_ORDER.map(([kind, word]) => {
+    const troop = invite.troops[kind];
+    if (!troop) return `<span class="tp empty" title="${word}"></span>`;
+    const level = troop.tier >= 12 ? invite.skills[kind] : null;
+    const badge = level !== null && level !== undefined ? `<span class="sk l${level}"><b>${level}</b></span>` : '';
+    return `<span class="tp" title="${word}"><img class="p" src="${imageUrl(troopFile(kind, troop.tier))}" alt="">` +
+      (troop.fc ? `<img class="f" src="${imageUrl('troops/fc' + troop.fc)}" alt="FC${troop.fc}">` : '') + badge + '</span>';
+  }).join('');
+}
+
 export function inviteRow(options: RowOptions): string {
   const { invite } = options;
   const fc = fcOf(invite.furnace);
@@ -199,14 +212,7 @@ export function inviteRow(options: RowOptions): string {
   if (options.viewing) classes.push('viewing');
   if (options.extra) classes.push('extra-row');
   const style = options.groupColour ? ` style="--gc: ${escapeForPage(options.groupColour)}"` : '';
-  const troops = TROOP_ORDER.map(([kind, word]) => {
-    const troop = invite.troops[kind];
-    if (!troop) return `<span class="tp empty" title="${word}"></span>`;
-    const level = troop.tier >= 12 ? invite.skills[kind] : null;
-    const badge = level !== null && level !== undefined ? `<span class="sk l${level}"><b>${level}</b></span>` : '';
-    return `<span class="tp" title="${word}"><img class="p" src="${imageUrl(troopFile(kind, troop.tier))}" alt="">` +
-      (troop.fc ? `<img class="f" src="${imageUrl('troops/fc' + troop.fc)}" alt="FC${troop.fc}">` : '') + badge + '</span>';
-  }).join('');
+  const troops = troopIcons(invite);
   const copy = `<button type="button" class="copy-p${options.copied ? ' copied' : ''}" data-copy-id="${escapeForPage(invite.playerId)}"` +
     ` aria-label="${options.copied ? 'Copied' : "Copy the player's ID"}" title="Copy the ID">${options.copied ? COPIED_ICON : COPY_ICON}</button>`;
   const power = shortNumber(invite.power, options.cap);

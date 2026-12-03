@@ -9,13 +9,10 @@ file whenever something here changes. She tells you what to do next; do only tha
 - Harvests and Feasts is done (2 Dec); what it left open: notes/events/harvests-and-feasts.md.
 - NOW / NEXT UP cards: full names, what doesn't fit its line shrinks to 9 px (WSH-67, live 2 Dec). Redesign later: WSH-68.
 
-- SvS Castle Battle planning (3 Dec): availability pop-up decided; Plan page accepted (PC; phone: 2 tabs, Plan and
-  Ratio & joiners); Battle map accepted (laptop mockup), refined after it's built. Built in parts. Done, committed,
-  not pushed: roles (battle planner; president = last Sunfire Castle's, her 3 Dec) and player search (already covered
-  every alliance); drafts, publishing, live editing (data only: supabase/battle-roles.sql and battle-drafts.sql,
-  in the database since 3 Dec, her yes; drafts private until the maker shares them). The Roles page change is local only (her,
-  3 Dec: "the admin page is not designed yet"). Availability question and Attendance: live 3 Dec. Next: Plan page, then Battle map page, built straight to live
-  (her, 3 Dec: "I need the entire SVS thing live"); fixes after. Detail: notes/events/svs.md, "Castle Battle planning".
+- SvS Castle Battle planning (3 Dec): everything is live: roles, player search, drafts and publishing, the availability
+  pop-up, Attendance (now a one-line list), the Plan page and the Battle map page (built straight to live, her 3 Dec).
+  Next: her fixes from what she sees live. Pictures still to come from her: the castle and the rule section icons
+  (location, battle, other). Detail: notes/events/svs.md, "Castle Battle planning".
 
 ## Next, when she says (her decisions already taken)
 

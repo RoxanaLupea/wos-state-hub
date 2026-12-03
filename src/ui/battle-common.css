@@ -1,0 +1,17 @@
+/* What the SvS Plan and Battle map pages share: the drafts bar and the editing controls. */
+.bt-drafts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
+.bt-drafts .work-choice { display: inline-flex; align-items: center; gap: 5px; }
+.bt-lock svg { width: 13px; height: 13px; vertical-align: -1px; color: var(--text-faint); }
+.bt-draft-acts { display: flex; gap: 18px; }
+.bt-wip { margin: 0; }
+
+.bt-icon-btn { width: 26px; height: 26px; padding: 0; border: none; background: none; color: var(--text-faint);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; }
+.bt-icon-btn svg { width: 16px; height: 16px; }
+@media (hover: hover) { .bt-icon-btn:hover { color: var(--text); } }
+.bt-add { align-self: flex-start; padding: 4px 0; border: none; background: none; color: var(--section); font: inherit;
+  font-size: 13px; font-weight: 700; cursor: pointer; }
+@media (hover: hover) { .bt-add:hover { color: var(--text); } }
+.bt-field { min-width: 0; }
+.bt-area { width: 100%; resize: vertical; font: inherit; }
+select.bt-field { width: auto; }

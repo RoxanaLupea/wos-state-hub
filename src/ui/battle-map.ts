@@ -1,0 +1,316 @@
+// SvS > Battle map (Roxanne, 3 Dec; the accepted laptop mockup: tools/render/mockups/svs-battle-map.py,
+// screenshots branch svs/2026-12-03-battle-map-laptop-mockup-accepted.png). The SvS rules on the
+// left as her Discord post has them; the castle map on the right, taking more than half the space,
+// drawn isometric like the game: each cell one player's 2x2 spot, the square between the four
+// turrets empty, the alliances' areas in their colour (deeper near the castle), names on the
+// spots, the leads in bold. The map changes over the battle: the planners set when people swap
+// spots in 15-minute steps, and its snapshots sit in the map's empty top right corner.
+// The rules are the president's, the map the battle planners'; each is drafted and published
+// on its own.
+import './battle-map.css';
+import { escapeForPage } from './escape.ts';
+import { imageUrl } from './event-icon.ts';
+import { choiceRow } from './data-table.ts';
+import { playerSearchField } from './player-search.ts';
+import type { DraftContent } from '../data/battle-drafts.ts';
+import {
+  type PartView, contentOf, openDraftOf, draftsBar, richText, clock, timeOptions, newId, iconButton, addButton, textField,
+  textArea, REMOVE_ICON
+} from './battle-common.ts';
+
+// The map as her example draws it: 14 x 14 spots; spot (row, column), row growing down-left,
+// column down-right, the top corner (0, 0). The castle's square, between the turrets, is empty.
+export const SPOTS_PER_SIDE = 14;
+const CASTLE_FIRST = 4;
+const CASTLE_LAST = 9;
+const TURRETS = [[4, 4], [4, 9], [9, 4], [9, 9]];
+const CELL_WIDTH = 104;
+const CELL_HEIGHT = 60;
+const BATTLE_START = 720;
+const BATTLE_END = 1020;
+
+export type Side = 'tl' | 'tr' | 'br' | 'bl';
+const SIDES: [Side, string][] = [['tl', 'Top left'], ['tr', 'Top right'], ['br', 'Bottom right'], ['bl', 'Bottom left']];
+const FALLBACK_COLOURS = ['#9A6CCF', '#5582E0', '#4FB36B', '#E3B53B', '#E07A7F', '#4FB3B0'];
+
+export function inCastle(row: number, column: number): boolean {
+  return row >= CASTLE_FIRST && row <= CASTLE_LAST && column >= CASTLE_FIRST && column <= CASTLE_LAST;
+}
+
+// The map split at the corners (her, 3 Dec): the borders run from the turrets to the map's corners.
+function sideOf(row: number, column: number): Side {
+  const last = SPOTS_PER_SIDE - 1;
+  if (column >= row) return row + column < last ? 'tr' : 'br';
+  return row + column < last ? 'tl' : 'bl';
+}
+
+// 0 next to the castle's square, growing outwards: the areas are deeper near the castle.
+function nearness(row: number, column: number): number {
+  const low = Math.min(row, column);
+  const high = Math.max(row, column);
+  return Math.max(low < CASTLE_FIRST ? CASTLE_FIRST - low - 1 : 0, high > CASTLE_LAST + 1 ? high - CASTLE_LAST - 1 : 0);
+}
+
+const object = (value: unknown) => (value && typeof value === 'object' ? value : {}) as Record<string, any>;
+
+interface Area { id: string; order: number; tag: string; colour: string }
+export interface SpotPlayer { name: string; id?: string; avatar?: string; lead?: boolean; empty?: boolean }
+
+interface MapData {
+  areas: Area[];
+  areaOfTile: (row: number, column: number) => Area | null;
+  times: number[];
+  playerAt: (time: number, row: number, column: number) => SpotPlayer | null;
+  changedAt: (time: number, row: number, column: number) => SpotPlayer | null;
+}
+
+function mapOf(content: DraftContent, allianceColour: (tag: string) => string | null): MapData {
+  const areas: Area[] = [];
+  const sides = new Map<string, string>();
+  const tiles = new Map<string, string>();
+  const spots = new Map<string, { time: number; player: SpotPlayer }[]>();
+  for (const [key, raw] of Object.entries(content)) {
+    if (raw === null || raw === undefined) continue;
+    if (key.startsWith('area:')) {
+      const value = object(raw);
+      areas.push({ id: key.slice(5), order: Number(value.order) || 0, tag: String(value.tag ?? ''), colour: '' });
+    } else if (key.startsWith('side:')) sides.set(key.slice(5), String(raw));
+    else if (key.startsWith('tile:')) tiles.set(key.slice(5), String(raw));
+    else if (key.startsWith('spot:')) {
+      const [, time, where] = key.split(':');
+      const list = spots.get(where) ?? [];
+      list.push({ time: Number(time), player: object(raw) as SpotPlayer });
+      spots.set(where, list);
+    }
+  }
+  areas.sort((left, right) => left.order - right.order);
+  areas.forEach((area, index) => { area.colour = allianceColour(area.tag) ?? FALLBACK_COLOURS[index % FALLBACK_COLOURS.length]; });
+  for (const list of Array.from(spots.values())) list.sort((left, right) => left.time - right.time);
+  const times = new Set<number>([BATTLE_START]);
+  for (const list of Array.from(spots.values())) for (const one of list) times.add(one.time);
+  const byId = new Map(areas.map(area => [area.id, area]));
+  return {
+    areas,
+    areaOfTile: (row, column) => {
+      const id = tiles.has(row + '-' + column) ? tiles.get(row + '-' + column) : sides.get(sideOf(row, column));
+      return id ? byId.get(id) ?? null : null;
+    },
+    times: Array.from(times).sort((left, right) => left - right),
+    playerAt: (time, row, column) => {
+      const list = spots.get(row + '-' + column) ?? [];
+      let found: SpotPlayer | null = null;
+      for (const one of list) if (one.time <= time) found = one.player;
+      return found && !found.empty && found.name ? found : null;
+    },
+    changedAt: (time, row, column) => (spots.get(row + '-' + column) ?? []).find(one => one.time === time)?.player ?? null
+  };
+}
+
+function corner(row: number, column: number): [number, number] {
+  return [SPOTS_PER_SIDE * CELL_WIDTH / 2 + (column - row) * CELL_WIDTH / 2, (column + row) * CELL_HEIGHT / 2];
+}
+
+function diamond(row: number, column: number, size = 1): string {
+  return [corner(row, column), corner(row, column + size), corner(row + size, column + size), corner(row + size, column)]
+    .map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+}
+
+function centre(row: number, column: number, size = 1): [number, number] {
+  return corner(row + size / 2, column + size / 2);
+}
+
+function mapSvg(data: MapData, time: number, editing: boolean, selected: string | null): string {
+  const shapes: string[] = [];
+  const names: string[] = [];
+  const empties = new Map<string, [number, number][]>();
+  for (let row = 0; row < SPOTS_PER_SIDE; row++) {
+    for (let column = 0; column < SPOTS_PER_SIDE; column++) {
+      if (inCastle(row, column)) continue;
+      const area = data.areaOfTile(row, column);
+      const fill = area ? `color-mix(in srgb, ${area.colour}, #FFFFFF ${14 * nearness(row, column)}%)` : 'rgba(255,255,255,0.07)';
+      shapes.push(`<polygon points="${diamond(row, column)}" fill="${fill}" stroke="rgba(255,255,255,${area ? 0.7 : 0.22})"` +
+        ` stroke-width="1.2"${editing ? ` data-bt-tile="${row}-${column}" class="bt-tile"` : ''}/>`);
+      const player = data.playerAt(time, row, column);
+      const [x, y] = centre(row, column);
+      if (player) {
+        names.push(`<text x="${x.toFixed(1)}" y="${(y + 6).toFixed(1)}" text-anchor="middle" class="bt-spot-name${player.lead ? ' lead' : ''}">` +
+          `${escapeForPage(player.name)}</text>`);
+      } else if (area) {
+        const list = empties.get(area.id) ?? [];
+        list.push([row, column]);
+        empties.set(area.id, list);
+      }
+    }
+  }
+  if (selected) {
+    const [row, column] = selected.split('-').map(Number);
+    shapes.push(`<polygon points="${diamond(row, column)}" fill="none" stroke="#FFFFFF" stroke-width="5" pointer-events="none"/>`);
+  }
+  shapes.push(`<polygon points="${diamond(CASTLE_FIRST, CASTLE_FIRST, CASTLE_LAST - CASTLE_FIRST + 1)}" fill="rgba(255,255,255,0.16)"/>`);
+  for (const [row, column] of TURRETS) {
+    shapes.push(`<polygon points="${diamond(row, column)}" fill="#5A6378" stroke="rgba(255,255,255,0.16)"/>`);
+  }
+  const [castleX, castleY] = centre(CASTLE_FIRST, CASTLE_FIRST, CASTLE_LAST - CASTLE_FIRST + 1);
+  shapes.push(`<image href="${imageUrl('castle-battle')}" x="${castleX - 110}" y="${castleY - 130}" width="220" height="220"/>`);
+  // Each area's tag on an empty spot of it, near its middle.
+  for (const area of data.areas) {
+    const list = empties.get(area.id);
+    if (!list?.length) continue;
+    const middleRow = list.reduce((sum, one) => sum + one[0], 0) / list.length;
+    const middleColumn = list.reduce((sum, one) => sum + one[1], 0) / list.length;
+    const [row, column] = list.slice().sort((left, right) =>
+      Math.hypot(left[0] - middleRow, left[1] - middleColumn) - Math.hypot(right[0] - middleRow, right[1] - middleColumn))[0];
+    const [x, y] = centre(row, column);
+    names.push(`<text x="${x.toFixed(1)}" y="${(y + 10).toFixed(1)}" text-anchor="middle" class="bt-area-tag">${escapeForPage(area.tag)}</text>`);
+  }
+  const width = CELL_WIDTH * SPOTS_PER_SIDE;
+  const height = CELL_HEIGHT * SPOTS_PER_SIDE;
+  return `<svg class="bt-castle-map${editing ? ' editing' : ''}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">` +
+    shapes.join('') + `<g pointer-events="none">${names.join('')}</g></svg>`;
+}
+
+// The map's tools while a draft is open: who sits where at the time picked, or the areas.
+function mapTools(data: MapData, options: BattleMapOptions, time: number): string {
+  const mode = choiceRow('bt-map-mode', [['players', 'Players'], ['areas', 'Areas']], options.mode);
+  if (options.mode === 'areas') {
+    const brushes = [`<button type="button" class="work-choice${options.brush === '' ? ' on' : ''}" data-bt="brush|map|">No area</button>`,
+      ...data.areas.map(area => `<span class="bt-area-chip"><button type="button" class="work-choice${options.brush === area.id ? ' on' : ''}"` +
+        ` data-bt="brush|map|${area.id}"><i class="bt-dot" style="background: ${area.colour}"></i>${escapeForPage(area.tag)}</button>` +
+        iconButton('unarea|map|' + area.id, REMOVE_ICON, 'Delete the area') + '</span>')].join('');
+    const taken = new Set(data.areas.map(area => area.tag));
+    const add = `<select class="info-field bt-field" data-bt-add="map|areas|tag" aria-label="Add an area">` +
+      '<option value="">+ Area</option>' + options.allianceTags.filter(tag => !taken.has(tag))
+        .map(tag => `<option value="${escapeForPage(tag)}">${escapeForPage(tag)}</option>`).join('') + '</select>';
+    const sides = SIDES.map(([side, word]) => `<button type="button" class="row-word" data-bt="side|map|${side}">${word}</button>`).join('');
+    return `<div class="bt-map-tools">${mode}<div class="bt-tool-line">${brushes}${add}</div>` +
+      `<div class="bt-tool-line"><span class="bt-tool-word">Give a side to the area picked:</span>${sides}</div>` +
+      '<p class="bt-tool-word">Tap spots to give them to the area picked.</p></div>';
+  }
+  const addTime = `<select class="info-field bt-field" data-bt-add="map|times|" aria-label="Add a time">` +
+    `<option value="">+ Time</option>${timeOptions(-1, BATTLE_START + 15, BATTLE_END - 15)}</select>`;
+  let spot = '<p class="bt-tool-word">Tap a spot to put a player on it.</p>';
+  if (options.selectedSpot) {
+    const [row, column] = options.selectedSpot.split('-').map(Number);
+    const where = `${time}:${options.selectedSpot}`;
+    const player = data.playerAt(time, row, column);
+    const changed = data.changedAt(time, row, column);
+    spot = `<div class="bt-tool-line"><span class="bt-tool-word">At ${clock(time)}:</span>` +
+      (player ? `<b class="bt-spot-who${player.lead ? ' lead' : ''}">${escapeForPage(player.name)}</b>` +
+        `<button type="button" class="row-word" data-bt="spotlead|map|${where}">${player.lead ? 'Not a lead' : 'Lead'}</button>` +
+        `<button type="button" class="row-word" data-bt="spotempty|map|${where}">Empty</button>` : '') +
+      playerSearchField({ key: 'btspot|' + where, shown: null, placeholder: player ? 'Swap in' : 'Put a player', label: 'Player', className: 'bt-search' }) +
+      (changed ? `<button type="button" class="row-word" data-bt="spotundo|map|${where}">Undo this change</button>` : '') + '</div>';
+  }
+  return `<div class="bt-map-tools">${mode}<div class="bt-tool-line">${addTime}</div>${spot}</div>`;
+}
+
+const RULE_ICONS: Record<string, string> = { location: '📍', battle: '⚔️', other: '🙏' };
+const RULE_ICON_WORDS: [string, string][] = [['', 'No icon'], ['location', 'Location'], ['battle', 'Battle'], ['other', 'Other']];
+
+interface RuleSection { key: string; order: number; icon: string; title: string; text: string }
+
+function rulesOf(content: DraftContent): { theirs: number | null; sections: RuleSection[] } {
+  const sections: RuleSection[] = [];
+  for (const [key, raw] of Object.entries(content)) {
+    if (!raw || !key.startsWith('section:')) continue;
+    const value = object(raw);
+    sections.push({ key, order: Number(value.order) || 0, icon: String(value.icon ?? ''), title: String(value.title ?? ''), text: String(value.text ?? '') });
+  }
+  const heading = object(content.heading);
+  return { theirs: heading.theirs ? Number(heading.theirs) : null, sections: sections.sort((left, right) => left.order - right.order) };
+}
+
+// A new rules draft with nothing published before it: her Discord post's rules (23 May,
+// her-pictures/svs/2026-05-23-rules-post-1060-vs-1175.png), for the president to change.
+export function firstRulesEntries(): [string, unknown][] {
+  return [
+    ['section:' + newId(), { order: 0, icon: 'location', title: 'Location', text: '**1458 NORTH - <state> SOUTH**\n' +
+      'Teleport issues must be handled by R4/R5.\nIf not resolved within **5 mins**, cities placed incorrectly **may be attacked**.' }],
+    ['section:' + newId(), { order: 1, icon: 'battle', title: 'Battle', text: '**City and tile attacks allowed at all times.**\n' +
+      '**RED** & **GREY** zone attacks are **forbidden** from 11 UTC until 15 mins after the castle is shielded.' }],
+    ['section:' + newId(), { order: 2, icon: 'other', title: 'Other', text: 'Presidents may not use **CEASEFIRE** or **RANDOM TP**.\n' +
+      '**Respect all players. No offensive or inappropriate language.**\n' +
+      'Both states have access to all ministries except **Minister of Interior** and **Battle Titles** during events.' }]
+  ];
+}
+
+export function ruleSectionEntry(content: DraftContent): [string, unknown] {
+  const orders = Object.entries(content).filter(([key, value]) => key.startsWith('section:') && value).map(([, value]) => Number(object(value).order) || 0);
+  return ['section:' + newId(), { order: orders.length ? Math.max(...orders) + 1 : 0, icon: '', title: '', text: '' }];
+}
+
+export function areaEntry(content: DraftContent, tag: string): [string, unknown] {
+  const orders = Object.entries(content).filter(([key, value]) => key.startsWith('area:') && value).map(([, value]) => Number(object(value).order) || 0);
+  return ['area:' + newId(), { order: orders.length ? Math.max(...orders) + 1 : 0, tag }];
+}
+
+function rulesMarkup(view: PartView, ourState: number, theirState: number | null): string {
+  const bar = draftsBar(view, 'No rules yet.');
+  const content = contentOf(view);
+  if (!content) return `<section class="bt-rules">${bar}</section>`;
+  const editing = Boolean(openDraftOf(view));
+  const rules = rulesOf(content);
+  const theirs = rules.theirs ?? theirState;
+  const heading = `<h2 class="bt-rules-heading">SvS RULES <span><i class="ours">${ourState}</i> vs ` +
+    (editing ? `<input type="number" class="info-field bt-field bt-state" data-bt-field="rules|heading|theirs" value="${theirs ?? ''}" aria-label="Their state">`
+      : `<i class="theirs">${theirs ?? '?'}</i>`) + '</span></h2>';
+  const sections = rules.sections.map(section => {
+    if (editing) {
+      return `<section class="bt-rule-section editing"><div class="bt-rule-head">` +
+        `<select class="info-field bt-field" data-bt-field="rules|${section.key}|icon" aria-label="Icon">` +
+        RULE_ICON_WORDS.map(([value, word]) => `<option value="${value}"${value === section.icon ? ' selected' : ''}>${value ? RULE_ICONS[value] + ' ' : ''}${word}</option>`).join('') +
+        `</select>${textField('rules', section.key, 'title', section.title, 'Title')}` +
+        iconButton('unsection|rules|' + section.key, REMOVE_ICON, 'Delete the section') + '</div>' +
+        textArea('rules', section.key, 'text', section.text, 'One rule per line; **bold** for bold', Math.max(3, section.text.split('\n').length + 1)) + '</section>';
+    }
+    const lines = section.text.split('\n').map(line => line.trim()).filter(Boolean);
+    return `<section class="bt-rule-section"><h3>${section.icon ? `<span class="bt-rule-icon">${RULE_ICONS[section.icon] ?? ''}</span>` : ''}` +
+      `${escapeForPage(section.title)}</h3><ul>${lines.map(line => `<li>${richText(line)}</li>`).join('')}</ul></section>`;
+  }).join('');
+  return `<section class="bt-rules">${bar}${heading}${sections}${editing ? addButton('section|rules|', 'Section') : ''}</section>`;
+}
+
+export interface BattleMapOptions {
+  map: PartView;
+  rules: PartView;
+  ourState: number;
+  theirState: number | null;
+  allianceColour: (tag: string) => string | null;
+  allianceTags: string[];
+  // The snapshot shown (a minute of the day), null for the one in force now, or the first.
+  time: number | null;
+  // Minute of the day now on the battle day, null on any other day.
+  nowOfDay: number | null;
+  mode: 'players' | 'areas';
+  brush: string;
+  selectedSpot: string | null;
+  // Times added to the snapshots but with no change yet.
+  extraTimes: number[];
+}
+
+// The snapshot in force at a minute: the last change at or before it.
+function snapshotAt(times: number[], minute: number): number {
+  let found = times[0];
+  for (const time of times) if (time <= minute) found = time;
+  return found;
+}
+
+export function battleMapPage(options: BattleMapOptions): string {
+  const rules = rulesMarkup(options.rules, options.ourState, options.theirState);
+  const bar = draftsBar(options.map, 'No battle map yet.');
+  const content = contentOf(options.map);
+  if (!content) return `<div class="work-page bt-page bt-map-page">${rules}<section class="bt-map">${bar}</section></div>`;
+  const editing = Boolean(openDraftOf(options.map));
+  const data = mapOf(content, options.allianceColour);
+  const times = Array.from(new Set([...data.times, ...(editing ? options.extraTimes : [])])).sort((left, right) => left - right);
+  const now = options.nowOfDay !== null && options.nowOfDay >= BATTLE_START ? snapshotAt(times, options.nowOfDay) : null;
+  const shown = options.time !== null && times.includes(options.time) ? options.time : now ?? times[0];
+  const snapshots = times.length > 1 || editing ? '<div class="bt-snapshots">' + times.map(time => {
+    const kind = now === null ? '' : time < now ? ' past' : time === now ? ' now' : ' next';
+    return `<button type="button" class="bt-snapshot${kind}${time === shown ? ' on' : ''}" data-bt="time|map|${time}">${clock(time)}</button>`;
+  }).join('') + '</div>' : '';
+  return `<div class="work-page bt-page bt-map-page">${rules}<section class="bt-map">${bar}` +
+    (editing ? mapTools(data, options, shown) : '') +
+    `<div class="bt-map-frame">${mapSvg(data, shown, editing, editing && options.mode === 'players' ? options.selectedSpot : null)}${snapshots}</div>` +
+    '</section></div>';
+}
