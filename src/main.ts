@@ -54,7 +54,10 @@ import { fortFullName } from './calendar/fort-season.ts';
 import { buildEventTree, familyOccurrences, type EventTree } from './calendar/event-tree.ts';
 import { clockText, currentTimeMode, gameClockText, nowMinute, setTimeMode, shownDayOf, type TimeMode } from './calendar/time-mode.ts';
 import { spanText } from './calendar/spans.ts';
-import { shortDayText } from './ui/day-names.ts';
+import { longDayText, shortDayText } from './ui/day-names.ts';
+import { availabilityAsk, startTimes, watchAvailabilitySlider, type AskAccount, type AskState } from './ui/availability-ask.ts';
+import { attendancePage, type AttendanceSort } from './ui/attendance-page.ts';
+import { answerOf, castleClock, readAttendance, saveBattleAnswer, type AttendanceLine } from './data/battle-availability.ts';
 import { preferencesFrom, readPreferences, savePreferencesWithLogin, writePreferences, type Preferences } from './data/preferences.ts';
 import {
   comparesStates, isAdmin, isOwner, leadsAlliance, managesBattles, managesState, signInWith, signOut,
@@ -1932,6 +1935,7 @@ let editingPlace = '';
 const afterEachDraw: (() => void)[] = [];
 
 function draw(): void {
+  maybeAskAvailability();
   const app = document.getElementById('app');
   if (!app) return;
   // Linked players show their current names (data/current-players.ts): the rosters are read once someone signs in.
@@ -2414,8 +2418,8 @@ function drawPage(app: HTMLElement): void {
     // Signed in: the name and picture of the game account they are on, otherwise "Me".
     playerName: person ? (onAccount ? barAccountOf(onAccount).name : '') || 'Me' : null,
     playerPicture: onAccount ? barAccountOf(onAccount).avatar : null,
-    accountMenu: person ? accountMenu(isAdmin(person), submissionsDot(), installOffered()) : null,
-    menuDot: submissionsDot(),
+    accountMenu: person ? accountMenu(isAdmin(person), submissionsDot(), installOffered(), availabilityMenuItem()) : null,
+    menuDot: submissionsDot() || availabilityDot(),
     eventTypeId: currentEventTypeId(),
     adminTab: comparesStates(person)
   });
@@ -2464,6 +2468,7 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'transfers' && subPage === 'timeline' ? predictionsMarkup() :
       view.openPage === 'transfers' && subPage === 'invites' ? invitesPage(invitesContext()) :
       view.openPage === 'transfers' && subPage === 'records' ? recordsPage(invitesContext()) :
+      view.openPage === 'event' && subPage === 'attendance' && currentEventTypeId() === 'svs' ? attendanceMarkup() :
       workingPageMarkup(view.openPage, subPage);
     // A state being typed on Admin > Compare keeps its box, text and caret through a drawing.
     const typing = document.activeElement instanceof HTMLInputElement && document.activeElement.matches('[data-compare-state]')
@@ -2624,6 +2629,7 @@ function handleClicks(event: MouseEvent): void {
   const target = event.target as HTMLElement | null;
   if (!target) return;
   if (answerWhichAccount(target)) return;
+  if (handleAvailabilityClick(target)) return;
   if (handlePlayerSearchClick(target)) return;
   if (handleTimesTap(target)) return;
   // Another member row on a Foundry result being edited, without redrawing what is typed.
@@ -2723,6 +2729,11 @@ function handleClicks(event: MouseEvent): void {
   if (target.closest('[data-install-app]')) {
     setAccountMenu(false);
     installApp();
+    return;
+  }
+  if (target.closest('[data-svs-availability]')) {
+    setAccountMenu(false);
+    openAvailabilityAsk();
     return;
   }
 
@@ -3313,6 +3324,155 @@ function submitWorkingForm(formName: string, key: string, values: FormData, user
       const message = form?.querySelector<HTMLElement>('[data-form-message]');
       if (message) message.textContent = problem instanceof Error ? problem.message : String(problem);
     });
+}
+
+// ---------------------------------------------------------------------------
+// SvS availability (Roxanne, 3 Dec): a question over every page from the first day of
+// preparation until the castle ends, asked of every account (main and alts) until it is
+// answered; "we bug them with the same question every day". Later puts it off until the next
+// day. A red dot on the photo while an account has not answered; the menu holds
+// "SvS availability" with the answer, which opens the same question to change it.
+
+// The castle of the SvS under way: its day, and the period the question is asked in.
+function svsCastle(): { battleDate: string; day: number; start: number; end: number } | null {
+  const now = nowMinute();
+  const today = Math.floor(now / MINUTES_PER_DAY);
+  const runs = runsBetween(today - 10, today + 40);
+  const castle = runs.filter(one => one.eventTypeId === 'castle-battle' && one.endMinute > now)
+    .sort((left, right) => left.startMinute - right.startMinute)[0];
+  if (!castle) return null;
+  const prep = runs.filter(one => one.eventTypeId === 'svs-prep' && one.startMinute <= castle.startMinute &&
+    one.startMinute > castle.startMinute - 10 * MINUTES_PER_DAY).sort((left, right) => left.startMinute - right.startMinute)[0];
+  if (!prep || now < prep.startMinute) return null;
+  return { battleDate: textFromDay(castle.startDay), day: castle.startDay, start: prep.startMinute, end: castle.endMinute };
+}
+
+// The person's accounts that answer (main and alts), each with its answer for this castle.
+function availabilityAccounts(battleDate: string): AskAccount[] | null {
+  const answers = rowsOf('battle_availability');
+  if (!person || !answers) return null;
+  return myGameAccounts().filter(one => one.in_game_id).map(row => {
+    const shown = barAccountOf(row);
+    const saved = answers.find(one => one.battle_date === battleDate && String(one.player_id) === String(row.in_game_id));
+    return { playerId: String(row.in_game_id), name: shown.name || String(row.in_game_id), avatar: shown.avatar,
+      kindWord: row.kind === 'main' ? 'Main' : 'Alt', answer: saved ? answerOf(saved) : null };
+  });
+}
+
+function availabilityDot(): boolean {
+  const castle = svsCastle();
+  return Boolean(castle && availabilityAccounts(castle.battleDate)?.some(one => !one.answer));
+}
+
+// The menu's line: the answer of the account the player is on.
+function availabilityMenuItem(): { answer: string; dot: boolean } | null {
+  const castle = svsCastle();
+  if (!castle) return null;
+  const accounts = availabilityAccounts(castle.battleDate) ?? [];
+  const on = accounts.find(one => one.playerId === String(myAccountRow()?.in_game_id ?? '')) ?? accounts[0];
+  const answer = on?.answer;
+  return {
+    answer: !answer ? 'Not answered' : answer.cannotAttend ? "Can't attend"
+      : `${castleClock(answer.arrive ?? 0)}–${castleClock(answer.leave ?? 0)} UTC`,
+    dot: accounts.some(one => !one.answer)
+  };
+}
+
+let availabilityAsked = false;
+let askState: AskState | null = null;
+const LATER_KEY = 'svsAvailabilityLater';
+
+// Asked by itself once a day while an account has not answered, unless put off today.
+function maybeAskAvailability(): void {
+  // An open question takes the accounts' names and pictures once the game's copies arrive.
+  if (askState) {
+    const fresh = availabilityAccounts(askState.battleDate);
+    const holder = document.querySelector<HTMLElement>('.availability-question');
+    if (fresh && holder && fresh.some((one, index) => one.name !== askState?.accounts[index]?.name || one.avatar !== askState?.accounts[index]?.avatar)) {
+      askState.accounts = fresh;
+      holder.innerHTML = availabilityAsk(askState);
+      watchAvailabilitySlider(holder, askState);
+    }
+    return;
+  }
+  if (availabilityAsked || !person) return;
+  const castle = svsCastle();
+  if (!castle) return;
+  const accounts = availabilityAccounts(castle.battleDate);
+  if (!accounts) return;
+  availabilityAsked = true;
+  let later = '';
+  try { later = localStorage.getItem(LATER_KEY) ?? ''; } catch { /* storage can be closed */ }
+  if (later === castle.battleDate + '|' + todayNumber()) return;
+  if (accounts.some(one => !one.answer)) openAvailabilityAsk();
+}
+
+function openAvailabilityAsk(index?: number): void {
+  const castle = svsCastle();
+  const accounts = castle ? availabilityAccounts(castle.battleDate) : null;
+  if (!castle || !accounts?.length) return;
+  const on = accounts.findIndex(one => one.playerId === String(myAccountRow()?.in_game_id ?? ''));
+  const unanswered = accounts.findIndex(one => !one.answer);
+  const picked = index ?? (unanswered >= 0 ? unanswered : Math.max(0, on));
+  askState = { battleDate: castle.battleDate, dayText: longDayText(castle.day), accounts, index: picked,
+    ...startTimes(accounts[picked]), offset: -new Date().getTimezoneOffset() };
+  document.querySelector('.availability-question')?.remove();
+  const holder = document.createElement('div');
+  holder.className = 'availability-question';
+  holder.innerHTML = availabilityAsk(askState);
+  document.body.appendChild(holder);
+  watchAvailabilitySlider(holder, askState);
+}
+
+function closeAvailabilityAsk(): void {
+  askState = null;
+  document.querySelector('.availability-question')?.remove();
+}
+
+function handleAvailabilityClick(target: HTMLElement): boolean {
+  if (!askState || !target.closest('.availability-question')) return false;
+  const state = askState;
+  const account = target.closest<HTMLElement>('[data-av-account]');
+  if (account) { openAvailabilityAsk(Number(account.dataset.avAccount)); return true; }
+  const action = target.closest<HTMLElement>('[data-av]')?.dataset.av;
+  // A tap inside the box but not on a button does nothing; a tap beside it is Later.
+  if (!action || (action === 'later' && target.closest('.leave-prompt-box') && !target.closest('button'))) return true;
+  if (action === 'later') {
+    try { localStorage.setItem(LATER_KEY, state.battleDate + '|' + todayNumber()); } catch { /* storage can be closed */ }
+    closeAvailabilityAsk();
+    return true;
+  }
+  const playerId = state.accounts[state.index]?.playerId;
+  if (!playerId) return true;
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.availability-question button'));
+  buttons.forEach(one => { one.disabled = true; });
+  void saveBattleAnswer(state.battleDate, playerId, { cannotAttend: action === 'cant', arrive: state.arrive, leave: state.leave })
+    .then(() => rereadTables('battle_availability'))
+    .then(() => {
+      attendanceLines.delete(state.battleDate);
+      // The next account still to answer, or done.
+      const accounts = availabilityAccounts(state.battleDate) ?? [];
+      const next = accounts.findIndex(one => !one.answer);
+      if (next >= 0) openAvailabilityAsk(next); else closeAvailabilityAsk();
+      draw();
+    })
+    .catch(() => buttons.forEach(one => { one.disabled = false; }));
+  return true;
+}
+
+// SvS > Attendance: everyone's answers for the castle under way, read once and again after an answer.
+const attendanceLines = new Map<string, AttendanceLine[] | 'reading'>();
+function attendanceMarkup(): string {
+  const castle = svsCastle();
+  if (!castle) return '<div class="work-page inv inset att"><p class="empty">Attendance opens on the first day of preparation.</p></div>';
+  const lines = attendanceLines.get(castle.battleDate);
+  if (!lines && person) {
+    attendanceLines.set(castle.battleDate, 'reading');
+    void readAttendance(castle.battleDate).then(read => { attendanceLines.set(castle.battleDate, read); draw(); })
+      .catch(() => attendanceLines.delete(castle.battleDate));
+  }
+  const sort = (workChoices.get('attendance-sort') || 'times') as AttendanceSort;
+  return attendancePage({ lines: Array.isArray(lines) ? lines : null, sort, alliances: alliancesStillHere(alliances) });
 }
 
 // "Save for which accounts?": put over the page (outside the part that is drawn again, so

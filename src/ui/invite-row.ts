@@ -133,6 +133,10 @@ export interface RowOptions {
   // (Roxanne, 26 Nov: "a tiny star which tells us that the records were received at the x
   // date, not the date of transfer"), and whether its note is open.
   received?: { date: string; open: boolean } | null;
+  // Attendance (Roxanne, 3 Dec: "a name and then each troop type and a labyrinth score ... that and the times"):
+  // what stands where the status does, and only the Labyrinth among the numbers.
+  aside?: string;
+  onlyLabyrinth?: boolean;
 }
 
 // The site's small star; its note shows on a tap or under the pointer.
@@ -206,7 +210,7 @@ export function inviteRow(options: RowOptions): string {
   const copy = `<button type="button" class="copy-p${options.copied ? ' copied' : ''}" data-copy-id="${escapeForPage(invite.playerId)}"` +
     ` aria-label="${options.copied ? 'Copied' : "Copy the player's ID"}" title="Copy the ID">${options.copied ? COPIED_ICON : COPY_ICON}</button>`;
   const power = shortNumber(invite.power, options.cap);
-  const status = statusMarkup(options);
+  const status = options.aside ?? statusMarkup(options);
   const name = invite.name || invite.playerId;
   return `<div class="${classes.join(' ')}" data-invite-row="${invite.id}"${style}>` +
     (options.canMove ? `<i class="grp" data-invite-grip="${invite.id}" title="Drag to move">${GRIP_ICON}</i>` : '') +
@@ -223,10 +227,10 @@ export function inviteRow(options: RowOptions): string {
     `<div class="cstc">${invite.state ?? ''}</div>` +
     `<div class="cpw">${options.editing ? '' : `<span class="pwn">${power}</span>`}${options.compact ? status : ''}</div>` +
     `<div class="side">${options.compact ? '' : status}<div class="con${options.editing ? ' editable' : ''}">${options.editing ? options.editing.contact + (invite.contactName ? allianceTagPill(invite.contactTag, options.alliances) : '') : contactOf(invite, options.alliances)}</div></div>` +
-    `<div class="line2"><div class="troops">${troops}</div><div class="vals">` +
-      `<div><i>Kills</i><b>${shortNumber(invite.kills)}</b></div>` +
+    `<div class="line2"><div class="troops">${troops}</div><div class="vals${options.onlyLabyrinth ? ' one' : ''}">` +
+      (options.onlyLabyrinth ? '' : `<div><i>Kills</i><b>${shortNumber(invite.kills)}</b></div>`) +
       `<div><i>Labyrinth</i><b>${invite.labyrinth !== null ? invite.labyrinth.toLocaleString('en-US') : ''}</b></div>` +
-      `<div><i>Score</i><b>${shortNumber(invite.migrantScore)}</b></div>` +
+      (options.onlyLabyrinth ? '' : `<div><i>Score</i><b>${shortNumber(invite.migrantScore)}</b></div>`) +
     '</div></div></div>';
 }
 

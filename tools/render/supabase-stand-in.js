@@ -157,6 +157,19 @@ async function rpc(name, args) {
     if (row?.moving_since) row.dismissed_until = new Date(Date.now() + 3 * 86400000).toISOString();
     return { data: null, error: null };
   }
+  // SvS Attendance (supabase/battle-availability.sql): each answer with the game's copy of the player.
+  if (name === 'battle_attendance') {
+    const levels = tables.exalted_skill_levels ?? [];
+    const data = (tables.battle_availability ?? []).filter(one => one.battle_date === args.battle).map(one => {
+      const game = players.find(player => String(player.player_id) === String(one.player_id))?.data ?? {};
+      const skill = levels.find(level => String(level.player_id) === String(one.player_id));
+      return { ...one, name: game.player?.nick_name ?? null, avatar: game.player?.avatar_url ?? null,
+        power: game.player?.power ?? null, furnace: game.player?.furnace_level ?? null, labyrinth: game.ranks?.labyrinth ?? null,
+        troops: (game.troops ?? []).map(troop => ({ type: troop.type, tier: troop.tier, fc: troop.fire_crystal_level })),
+        skills: skill ? { infantry: skill.infantry, lancer: skill.lancer, marksmen: skill.marksmen } : null };
+    });
+    return { data, error: null };
+  }
   if (name === 'game_rosters') {
     return { data: (tables.game_alliances ?? []).map(one => ({ state_number: one.state_number, tag: one.tag, read_at: one.read_at,
       game_read_at: one.game_read_at ?? null, data: { members: one.data?.members ?? [] } })), error: null };

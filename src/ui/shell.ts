@@ -13,6 +13,8 @@ export interface SubPage {
   label: string;
   // A page that belongs to one event only: shown in the event section while it is about that event.
   onlyFor?: string;
+  // Hidden for this event (SvS has Attendance in place of Availability and Roster).
+  notFor?: string;
   // A page only admins see (the Admin section's own pages, apart from Compare).
   adminOnly?: boolean;
 }
@@ -49,8 +51,11 @@ export const PAGES: Page[] = [
       // The two states' leaderboards side by side, first while it is SvS (Roxanne, 29 Nov: "I want a page under svs tab
       // called side by side", then "Put the side by side first").
       { id: 'side-by-side', label: 'Side by side', onlyFor: 'svs' },
-      { id: 'availability', label: 'Availability' },
-      { id: 'roster', label: 'Roster' },
+      // SvS's pages (Roxanne, 3 Dec): Side by side, Attendance, Plan, Battle map; its availability is the question
+      // over every page, so Availability is not a page for it.
+      { id: 'attendance', label: 'Attendance', onlyFor: 'svs' },
+      { id: 'availability', label: 'Availability', notFor: 'svs' },
+      { id: 'roster', label: 'Roster', notFor: 'svs' },
       { id: 'plan', label: 'Plan' },
       { id: 'battle-map', label: 'Battle map' }
     ]
@@ -89,7 +94,8 @@ export const ADMIN_PAGE: Page = {
 // The pages a section shows now: a page that belongs to one event only shows while the section is about it, an admin's
 // page only to admins.
 export function shownSubPages(page: Page, eventTypeId: string | null, isAdmin = true): SubPage[] {
-  return page.pages.filter(sub => (!sub.onlyFor || sub.onlyFor === eventTypeId) && (!sub.adminOnly || isAdmin));
+  return page.pages.filter(sub => (!sub.onlyFor || sub.onlyFor === eventTypeId) && (!sub.notFor || sub.notFor !== eventTypeId) &&
+    (!sub.adminOnly || isAdmin));
 }
 
 export function pageById(id: string): Page | undefined {

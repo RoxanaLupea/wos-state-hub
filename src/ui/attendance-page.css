@@ -1,0 +1,6 @@
+/* SvS > Attendance: the Invites page's player rows, the times where the status stands. */
+/* One width for the times and "Can't attend", so every row's troops and Labyrinth line up. */
+.att .att-times { min-width: 118px; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.att .att-times b { font-size: 16px; font-weight: 900; color: var(--text); font-variant-numeric: tabular-nums; }
+.att .att-times i { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--text-faint); }
+.att .att-times.cant { font-size: 14px; font-weight: 800; color: var(--danger); }

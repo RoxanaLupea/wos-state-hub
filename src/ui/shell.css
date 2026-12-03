@@ -327,6 +327,9 @@
 .account-choice-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .account-menu-plus { flex: none; width: 30px; text-align: center; font-size: 20px; font-weight: 600; color: var(--text-muted); }
 .account-menu-item.danger { color: var(--danger); }
+/* SvS availability: its answer under it, smaller (3 Dec). */
+.menu-two-lines { display: flex; flex-direction: column; gap: 1px; text-align: left; }
+.menu-two-lines small { font-size: 12px; font-weight: 600; color: var(--text-muted); }
 
 /* ---------- Computers: a slimmer band (Roxanne, 26 Nov: "it's a navigation", "they need
    to be tighter") ---------- The sections are written in the site's font (the buttons
