@@ -144,6 +144,15 @@ export function typedPick(search: string, value: string, placeholder: string, cl
 }
 
 const SAVE_ICON = lineIcon('bt-save-colour', 'M4.5 12.5l5 5L19.5 6.5');
+const CANCEL_ICON = lineIcon('bt-cancel-colour', 'M6 6l12 12M18 6L6 18');
+
+// The site's question before a delete (as main.ts removeAskMarkup): Cancel, or Delete.
+export function askMarkup(question: string, yes: string): string {
+  return `<div class="leave-prompt bt-ask" data-bt="askno|plan|"><div class="leave-prompt-box glass" role="dialog" aria-modal="true">` +
+    `<p class="leave-prompt-text">${escapeForPage(question)}</p>` +
+    '<div class="leave-prompt-actions"><button type="button" class="ghost-button" data-bt="askno|plan|">Cancel</button>' +
+    `<button type="button" class="danger-button" data-bt="askyes|plan|">${escapeForPage(yes)}</button></div></div></div>`;
+}
 
 // The drafts bar: for the battle roles, what is published and the drafts to pick from, a new
 // draft, and on an open draft sharing (its maker only), publishing and deleting. For everyone
@@ -167,6 +176,8 @@ export function draftsBar(view: PartView, nothingWord: string): string {
   const open = openDraftOf(view);
   const actions: string[] = [];
   if (open && view.editing) {
+    // Cancel puts the draft back as it was when Edit was pressed (her, 3 Dec: "I should be able to cancel all my changes").
+    actions.push(`<button type="button" class="quiet-word cancel" data-bt="cancel|${part}|">${CANCEL_ICON}<span class="words">Cancel</span></button>`);
     actions.push(`<button type="button" class="quiet-word confirm" data-bt="save|${part}|">${SAVE_ICON}<span class="words">Save</span></button>`);
   } else if (open) {
     actions.push(`<button type="button" class="edit-button" data-bt="edit|${part}|">${EDIT_ICON}<span><span class="words">Edit</span></span></button>`);
@@ -174,7 +185,7 @@ export function draftsBar(view: PartView, nothingWord: string): string {
       actions.push(`<button type="button" class="row-word" data-bt="share|${part}|${open.id}">${open.isShared ? 'Make private' : 'Share'}</button>`);
     }
     actions.push(`<button type="button" class="row-word" data-bt="publish|${part}|${open.id}">Publish</button>`);
-    if (open.createdBy === view.userId) actions.push(`<button type="button" class="row-word" data-bt="delete|${part}|${open.id}">${view.deleteAsked ? 'Delete for good' : 'Delete'}</button>`);
+    if (open.createdBy === view.userId) actions.push(`<button type="button" class="row-word" data-bt="delete|${part}|${open.id}">Delete</button>`);
   }
   return `<div class="bt-drafts"><div class="work-choices">${chips.join('')}` +
     `<button type="button" class="work-choice bt-new" data-bt="new|${part}|">+ New draft</button></div>` +

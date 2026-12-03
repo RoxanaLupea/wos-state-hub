@@ -9,7 +9,7 @@ import {
   publishDraft, watchBattle, type BattleDraft, type BattlePart, type PublishedPart, type DraftContent
 } from '../data/battle-drafts.ts';
 import { forgetPlayerSearch, playerSearchChoice } from './player-search.ts';
-import { type PartView, pickChoices, sunfireLogo } from './battle-common.ts';
+import { type PartView, pickChoices, sunfireLogo, askMarkup } from './battle-common.ts';
 import { joinerHeroes } from '../data/hero-list.ts';
 import { imageUrl } from './event-icon.ts';
 import { battlePlanPage, leadSlots, withFormations, newFormation, type Formation, firstPlanEntries, rallyEntry, sectionEntry, setupEntry, ralliesOfSection, type Lead } from './battle-plan.ts';
@@ -58,6 +58,10 @@ let mapTime: number | null = null;
 let extraTimes: number[] = [];
 // The pop-up pick open (a wave's kind, a hero, a time, an area, a rule's icon).
 let openPick: string | null = null;
+// A delete waiting for its yes (her, 3 Dec: "Can we be more careful with those delete buttons?").
+let asking: { action: string; part: BattlePart; first: string; second: string; question: string; yes: string } | null = null;
+// Each draft being edited: what it was when Edit was pressed and the elements changed since, for Cancel.
+const snapshots = new Map<number, { content: DraftContent; touched: Set<string> }>();
 // A lead not added because they are already in a wave of that time block, with the words shown under it.
 let refused: { rally: string; words: string } | null = null;
 
@@ -139,7 +143,8 @@ function partView(context: BattleContext, state: BattleState, part: BattlePart):
 export function svsPlanMarkup(context: BattleContext): string {
   current = context;
   const state = stateOf(context);
-  return battlePlanPage({ view: partView(context, state, 'plan'), tab: context.planTab, dayStart: context.dayStart, now: context.now, openPick,
+  const ask = asking ? askMarkup(asking.question, asking.yes) : '';
+  return ask + battlePlanPage({ view: partView(context, state, 'plan'), tab: context.planTab, dayStart: context.dayStart, now: context.now, openPick,
     generation: context.generation, alliances: context.alliances, refused });
 }
 
@@ -151,7 +156,8 @@ function mapOptions(context: BattleContext) {
 export function svsBattleMapMarkup(context: BattleContext): string {
   current = context;
   const state = stateOf(context);
-  return battleMapPage({
+  const ask = asking ? askMarkup(asking.question, asking.yes) : '';
+  return ask + battleMapPage({
     map: partView(context, state, 'map'), rules: partView(context, state, 'rules'), ourState: context.ourState, theirState: context.theirState,
     allianceColour: tag => context.alliances.find(one => one.tag === tag)?.colour ?? null,
     ...mapOptions(context), mode: context.mapMode, brush, selectedSpot, openPick
@@ -181,6 +187,7 @@ function setEntry(draft: BattleDraft, key: string, value: unknown): Promise<void
   const content: DraftContent = { ...draft.content };
   if (value === null || value === undefined) delete content[key]; else content[key] = value;
   draft.content = content;
+  snapshots.get(draft.id)?.touched.add(key);
   return setDraftEntry(draft.id, key, value ?? null).catch(error => { console.error(error); reread(); });
 }
 
@@ -232,16 +239,69 @@ function spotAt(draft: BattleDraft, time: number, where: string): SpotPlayer | n
   return found && !found.player.empty ? found.player : null;
 }
 
-function act(action: string, part: BattlePart, first: string, second: string): boolean {
+// The deletes that ask first; × on a single lead, joiner or swap does not (Cancel undoes it).
+const DELETES: Record<string, true> = { delete: true, unsection: true, unrally: true, unsetup: true, unformation: true, unarea: true };
+
+function askedQuestion(action: string, part: BattlePart, first: string): string {
+  if (action === 'delete') {
+    const draft = current ? stateOf(current).drafts?.find(one => one.id === Number(first)) : undefined;
+    return `Delete ${draft?.title || 'this draft'}? It cannot be brought back.`;
+  }
+  const draft = openDraft(part);
+  const value = draft ? entry(draft, first) : {};
+  if (action === 'unsection' && part === 'plan') {
+    const minute = Number(value.start) || 0;
+    return `Delete the ${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')} section and its waves?`;
+  }
+  if (action === 'unsection') return `Delete the section ${value.title ? '"' + value.title + '"' : ''}?`.replace(' ?', '?');
+  if (action === 'unrally') return 'Delete this wave?';
+  if (action === 'unsetup') return `Delete ${value.title || 'this setup'}?`;
+  if (action === 'unformation') return 'Delete this formation?';
+  if (action === 'unarea') return 'Delete this area?';
+  return '';
+}
+
+function act(action: string, part: BattlePart, first: string, second: string, confirmed = false): boolean {
   if (!current) return false;
   const state = stateOf(current);
   if (action !== 'delete') state.deleteAsked = null;
   refused = null;
   if (action === 'open') { state.open[part] = first ? Number(first) : null; state.editing[part] = false; selectedSpot = null; redraw(); return true; }
-  if (action === 'edit') { state.editing[part] = true; redraw(); return true; }
+  if (action === 'edit') {
+    const draft = openDraft(part);
+    if (draft) snapshots.set(draft.id, { content: JSON.parse(JSON.stringify(draft.content)), touched: new Set() });
+    state.editing[part] = true;
+    redraw();
+    return true;
+  }
+  if (action === 'cancel') {
+    const draft = openDraft(part);
+    const snapshot = draft ? snapshots.get(draft.id) : undefined;
+    if (draft && snapshot) {
+      snapshots.delete(draft.id);
+      for (const key of Array.from(snapshot.touched)) void setEntry(draft, key, snapshot.content[key] ?? null);
+    }
+    state.editing[part] = false;
+    openPick = null;
+    selectedSpot = null;
+    redraw();
+    return true;
+  }
+  if (action === 'askno') { asking = null; redraw(); return true; }
+  if (action === 'askyes') {
+    const asked = asking;
+    asking = null;
+    return asked ? act(asked.action, asked.part, asked.first, asked.second, true) : true;
+  }
+  if (!confirmed && DELETES[action]) {
+    const question = askedQuestion(action, part, first);
+    if (question) { asking = { action, part, first, second, question, yes: 'Delete' }; redraw(); return true; }
+  }
   if (action === 'save') {
     // What is being typed is saved as its box is left; then back to what everyone sees.
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    const open = openDraft(part);
+    if (open) snapshots.delete(open.id);
     state.editing[part] = false;
     openPick = null;
     selectedSpot = null;
@@ -262,8 +322,7 @@ function act(action: string, part: BattlePart, first: string, second: string): b
   }
   if (action === 'delete') {
     const id = Number(first);
-    if (state.deleteAsked !== id) { state.deleteAsked = id; redraw(); return true; }
-    state.deleteAsked = null;
+    snapshots.delete(id);
     state.drafts = (state.drafts ?? []).filter(one => one.id !== id);
     state.open[part] = undefined;
     state.editing[part] = false;
@@ -459,7 +518,7 @@ export function battleClick(target: HTMLElement): boolean {
   for (const list of Array.from(document.querySelectorAll<HTMLElement>('.bt-typed .bt-pick:not([hidden])'))) {
     if (!list.parentElement?.contains(target)) list.hidden = true;
   }
-  if (!target.closest('.bt-page')) return false;
+  if (!target.closest('.bt-page, .bt-ask')) return false;
   if (Date.now() - dragEndedAt < 300) return true;
   const tile = target.closest<SVGElement>('[data-bt-tile]');
   if (tile && current) {
