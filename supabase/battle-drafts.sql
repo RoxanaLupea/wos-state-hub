@@ -1,8 +1,10 @@
 -- Drafts and publishing for SvS Castle Battle planning (Roxanne, 3 Dec 2026).
 -- Run after battle-roles.sql.
 -- "Players never see the changes live, only what is published." The battle roles work on
--- drafts: a draft is shared (two or more people on it at once) or individual (only its
--- maker edits it), so there can be two maps or two plans to pick from. The one picked is
+-- drafts. A draft starts private: only its maker sees it, until they choose to share it; a
+-- shared draft is seen and edited by every battle role at once ("so we decide if we work by
+-- ourselves or collaborate", her, 3 Dec). Only the maker shares it or makes it private again.
+-- So there can be two maps or two plans to pick from. The one picked is
 -- published: a copy is made, and everyone sees that copy. Editing the draft afterwards
 -- changes nothing for players until it is published again.
 -- Each battle has three parts, drafted and published on their own: the plan, the battle
@@ -16,7 +18,7 @@ create table if not exists battle_drafts (
   battle_date   date not null,                 -- the day of the castle battle (UTC)
   part          text not null check (part in ('plan', 'map', 'rules')),
   title         text not null default '',
-  is_shared     boolean not null default true,
+  is_shared     boolean not null default false,
   -- The draft's content, one entry per element (a section, a rally row, a note, a spot on
   -- the map), each under its own key. Two people editing different elements at once never
   -- overwrite each other: each change writes only its own entry.
@@ -43,24 +45,32 @@ create or replace function public.edits_battle_part(which text) returns boolean 
   select case when which = 'rules' then public.edits_battle_rules() else public.manages_battles() end;
 $$;
 
--- Who sees the drafts: everyone with a battle role.
-create or replace function public.has_battle_role() returns boolean language sql stable as $$
-  select public.manages_battles() or public.edits_battle_rules();
-$$;
 
 alter table battle_drafts enable row level security;
 alter table battle_published enable row level security;
 
 drop policy if exists "battle roles see drafts" on battle_drafts;
 create policy "battle roles see drafts" on battle_drafts for select to authenticated
-  using (public.has_battle_role());
+  using (created_by = auth.uid() or (is_shared and (public.manages_battles() or public.edits_battle_rules())));
 drop policy if exists "battle roles start drafts" on battle_drafts;
 create policy "battle roles start drafts" on battle_drafts for insert to authenticated
   with check (public.edits_battle_part(part) and created_by = auth.uid());
 drop policy if exists "battle roles edit drafts" on battle_drafts;
 create policy "battle roles edit drafts" on battle_drafts for update to authenticated
-  using (public.edits_battle_part(part) and (is_shared or created_by = auth.uid() or public.is_admin()))
-  with check (public.edits_battle_part(part) and (is_shared or created_by = auth.uid() or public.is_admin()));
+  using (public.edits_battle_part(part) and (is_shared or created_by = auth.uid()))
+  with check (public.edits_battle_part(part) and (is_shared or created_by = auth.uid()));
+
+-- Only the maker shares a draft or makes it private again.
+create or replace function public.battle_draft_sharing_by_maker() returns trigger language plpgsql as $$
+begin
+  if new.is_shared is distinct from old.is_shared and old.created_by <> auth.uid() then
+    raise exception 'Only the person who started this draft can share it or make it private.';
+  end if;
+  return new;
+end $$;
+drop trigger if exists battle_draft_sharing_by_maker on battle_drafts;
+create trigger battle_draft_sharing_by_maker before update on battle_drafts
+  for each row execute function public.battle_draft_sharing_by_maker();
 drop policy if exists "makers delete drafts" on battle_drafts;
 create policy "makers delete drafts" on battle_drafts for delete to authenticated
   using (created_by = auth.uid() or public.is_admin());
@@ -77,7 +87,7 @@ create policy "battle roles publish" on battle_published for all to authenticate
 create or replace function public.start_battle_draft(battle date, which text, draft_title text, shared boolean)
 returns bigint language sql security invoker as $$
   insert into battle_drafts (battle_date, part, title, is_shared, content, created_by, updated_by)
-  values (battle, which, coalesce(draft_title, ''), coalesce(shared, true),
+  values (battle, which, coalesce(draft_title, ''), coalesce(shared, false),
     coalesce((select p.content from battle_published p
               where p.part = which and p.battle_date < battle order by p.battle_date desc limit 1), '{}'::jsonb),
     auth.uid(), auth.uid())

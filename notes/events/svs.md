@@ -288,8 +288,10 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   and 2 drafts to pick from; the final one is published and everyone else sees it. From when work starts until it is
   published, players are told it is a work in progress.
   Built (3 Dec; supabase/battle-drafts.sql, src/data/battle-drafts.ts): each battle has three parts drafted and
-  published on their own: the plan, the map and the rules. Every battle role sees every draft; a shared draft is
-  edited by all of them, an individual one only by its maker. Publishing copies the draft: editing it afterwards
+  published on their own: the plan, the map and the rules. A draft starts private, seen only by its maker, until they
+  share it; then every battle role sees and edits it (her, 3 Dec: "maybe we can make the draft private until it's
+  ready or we can chose to share, so we decide if we work by ourselves or collaborate"). Only the maker shares it or
+  makes it private again. Publishing copies the draft: editing it afterwards
   changes nothing for players until it is published again. Each element of a draft is its own entry, so two people
   editing different elements never overwrite each other; changes arrive live. A new draft starts from the last
   published one of the same part. Each battle's published parts are kept.

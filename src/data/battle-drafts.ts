@@ -1,7 +1,7 @@
 // Drafts and publishing for SvS Castle Battle planning (supabase/battle-drafts.sql).
 // Each battle has three parts, drafted and published on their own: the plan, the battle map
-// and the SvS rules. The battle roles work on drafts, shared or individual, and see each
-// other's changes as they happen; players see only what is published, and "work in
+// and the SvS rules. The battle roles work on drafts: private to the maker until they share
+// it, then seen and edited by every battle role, each seeing the others' changes as they happen; players see only what is published, and "work in
 // progress" until then. The Plan and Battle map pages read and write through this file only.
 
 import { database } from './database.ts';
@@ -77,7 +77,8 @@ export async function battleWorkStarted(battleDate: string, part: BattlePart): P
   return Boolean(data);
 }
 
-// A new draft, starting from the last one published of the same part. Returns its id.
+// A new draft, private unless shared, starting from the last one published of the same part.
+// Returns its id.
 export async function startBattleDraft(battleDate: string, part: BattlePart, title: string, isShared: boolean): Promise<number> {
   const { data, error } = await database().rpc('start_battle_draft', { battle: battleDate, which: part, draft_title: title, shared: isShared });
   if (error) throw new Error(error.message);
@@ -90,8 +91,14 @@ export async function setDraftEntry(draftId: number, key: string, value: unknown
   if (error) throw new Error(error.message);
 }
 
-export async function renameDraft(draftId: number, title: string, isShared: boolean): Promise<void> {
-  const { error } = await database().from('battle_drafts').update({ title, is_shared: isShared }).eq('id', draftId);
+export async function renameDraft(draftId: number, title: string): Promise<void> {
+  const { error } = await database().from('battle_drafts').update({ title }).eq('id', draftId);
+  if (error) throw new Error(error.message);
+}
+
+// The maker shares the draft with every battle role, or makes it private again.
+export async function shareDraft(draftId: number, isShared: boolean): Promise<void> {
+  const { error } = await database().from('battle_drafts').update({ is_shared: isShared }).eq('id', draftId);
   if (error) throw new Error(error.message);
 }
 
