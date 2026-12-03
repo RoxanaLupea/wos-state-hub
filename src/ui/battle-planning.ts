@@ -12,7 +12,7 @@ import { forgetPlayerSearch, playerSearchChoice } from './player-search.ts';
 import { type PartView, pickChoices, sunfireLogo } from './battle-common.ts';
 import { joinerHeroes } from '../data/hero-list.ts';
 import { imageUrl } from './event-icon.ts';
-import { battlePlanPage, firstPlanEntries, rallyEntry, sectionEntry, setupEntry, ralliesOfSection, type Lead } from './battle-plan.ts';
+import { battlePlanPage, leadSlots, firstPlanEntries, rallyEntry, sectionEntry, setupEntry, ralliesOfSection, type Lead } from './battle-plan.ts';
 import { battleMapPage, battleRulesPage, firstRulesEntries, ruleSectionEntry, areaEntry, sideTiles, shownTime, type Side, type SpotPlayer } from './battle-map.ts';
 
 export interface BattleContext {
@@ -410,8 +410,9 @@ function choose(draft: BattleDraft, part: BattlePart, pick: string, value: strin
     const setupKey = steps[1] + ':' + steps[2];
     const path = steps[3];
     const setup = entry(draft, setupKey);
-    if (path === 'leads+') setup.leads = [...(Array.isArray(setup.leads) ? setup.leads : []), value];
-    else setPath(setup, path, value);
+    // The leads are one slot per class: put any saved before the slots in place first.
+    if (path.startsWith('leads.')) setup.leads = leadSlots(Array.isArray(setup.leads) ? setup.leads : []);
+    setPath(setup, path, value);
     void setEntry(draft, setupKey, setup);
   } else if (steps[0] === 'icon') {
     const sectionKey = steps.slice(1).join(':');

@@ -16,7 +16,7 @@ import { choiceRow } from './data-table.ts';
 import { playerSearchField } from './player-search.ts';
 import { GRIP_ICON } from './invite-row.ts';
 import { pictureOf } from './player-profile.ts';
-import { heroById, leadHeroes } from '../data/hero-list.ts';
+import { heroById, leadHeroes, type HeroTroop } from '../data/hero-list.ts';
 import type { DraftContent } from '../data/battle-drafts.ts';
 import {
   type PartView, type PickChoice, contentOf, openDraftOf, draftsBar, richText, clock, newId, iconButton, addButton, textField,
@@ -219,10 +219,12 @@ function heroPicture(id: string): string {
   return `<span class="bt-hero-pic">${hero.hasPicture ? `<img src="${imageUrl('heroes/' + hero.id)}" alt="">` : `<span>${escapeForPage(hero.name[0])}</span>`}</span>`;
 }
 
-// The leads' heroes as a pop-up pick: the state's generations, newest first, each infantry, lancer, marksman.
-function leadHeroMenu(pick: string, generation: number): string {
-  const choices: PickChoice[] = leadHeroes(generation).map(hero => ({ value: hero.id, label: hero.name, group: 'Gen ' + hero.generation,
+// A lead slot's heroes as a pop-up pick: that class only, the state's generations, newest first.
+function leadHeroMenu(pick: string, generation: number, troop: HeroTroop, chosen: string): string {
+  const choices: PickChoice[] = leadHeroes(generation).filter(hero => hero.troop === troop).map(hero => ({ value: hero.id, label: hero.name,
+    group: 'Gen ' + hero.generation, on: hero.id === chosen,
     icon: hero.hasPicture ? `<img src="${imageUrl('heroes/' + hero.id)}" alt="">` : `<span class="bt-letter">${escapeForPage(hero.name[0])}</span>` }));
+  if (chosen) choices.unshift({ value: '', label: 'None', remove: true });
   return pickMenu('plan', pick, choices, 'bt-hero-menu');
 }
 
@@ -239,34 +241,50 @@ function ratioMarkup(setup: Setup, editing: boolean): string {
   }).join('') + '</span>';
 }
 
+const LEAD_TROOPS: HeroTroop[] = ['infantry', 'lancer', 'marksmen'];
+
+// The lead heroes, one per class in the order infantry, lancer, marksman (her, 3 Dec: "3 heroes for the lead, one
+// per each type and then the joiners, that's 2 rows"). Leads saved before the slots are put in their class's slot.
+export function leadSlots(leads: string[]): string[] {
+  return LEAD_TROOPS.map((troop, index) => {
+    const placed = heroById(leads[index] ?? '');
+    if (placed?.troop === troop) return placed.id;
+    return leads.find(id => heroById(id)?.troop === troop) ?? '';
+  });
+}
+
 function setupCard(setup: Setup, editing: boolean, openPick: string | null, generation: number): string {
-  const leads = setup.leads.map((id, index) => `<span class="bt-hero">${heroPicture(id)}<span class="bt-hero-name">` +
-    `${escapeForPage(heroById(id)?.name ?? id)}</span>${editing ? iconButton(`unhero|plan|${setup.key}|${index}`, REMOVE_ICON, 'Take off') : ''}</span>`).join('');
-  const addPick = `hero:${setup.key}:leads+`;
-  const addLead = editing
-    ? `<span class="bt-hero bt-pick-at"><button type="button" class="bt-hero-btn" data-bt="pick|plan|${addPick}">${heroPicture('')}` +
-      `<span class="bt-hero-name">Hero</span></button>${openPick === addPick ? leadHeroMenu(addPick, generation) : ''}</span>` : '';
+  const slots = leadSlots(setup.leads);
+  const leads = slots.map((id, index) => {
+    const hero = heroById(id);
+    const name = `<span class="bt-hero-name">${escapeForPage(hero?.name ?? '')}</span>`;
+    if (!editing) return `<span class="bt-hero">${hero ? heroPicture(id) : ''}${name}</span>`;
+    const pick = `hero:${setup.key}:leads.${index}`;
+    return `<span class="bt-hero bt-pick-at"><button type="button" class="bt-hero-btn" data-bt="pick|plan|${pick}" title="${LEAD_TROOPS[index]}">` +
+      `${heroPicture(id)}${name}</button>${openPick === pick ? leadHeroMenu(pick, generation, LEAD_TROOPS[index], id) : ''}</span>`;
+  }).join('');
   const joiners = setup.joiners.map((joiner, index) => {
     if (!editing) {
       if (!joiner.hero) return '';
       const names = [joiner.hero, joiner.alt].filter(Boolean).map(id => escapeForPage(heroById(id)?.name ?? id)).join(' / ');
       return `<span class="bt-hero">${heroPicture(joiner.hero)}<span class="bt-hero-name">${names}</span></span>`;
     }
-    // Typed, there are too many to pick by picture (her, 3 Dec).
-    return `<span class="bt-hero">${heroPicture(joiner.hero)}<span class="bt-hero-name">` +
-      typedPick(`hero|${setup.key}|joiners.${index}.hero`, heroById(joiner.hero)?.name ?? '', 'Hero') + ' / ' +
-      typedPick(`hero|${setup.key}|joiners.${index}.alt`, heroById(joiner.alt)?.name ?? '', 'or') + '</span>' +
+    // Typed, there are too many to pick by picture (her, 3 Dec); the second box is the hero that can stand in.
+    return `<span class="bt-hero editing">${heroPicture(joiner.hero)}` +
+      typedPick(`hero|${setup.key}|joiners.${index}.hero`, heroById(joiner.hero)?.name ?? '', 'Hero') +
+      typedPick(`hero|${setup.key}|joiners.${index}.alt`, heroById(joiner.alt)?.name ?? '', 'or…', 'bt-alt') +
       iconButton(`unjoiner|plan|${setup.key}|${index}`, REMOVE_ICON, 'Take off') + '</span>';
   }).join('');
+  const count = Math.max(setup.joiners.length, 1);
   const head = editing
     ? `<div class="bt-card-head"><h3>${textField('plan', setup.key, 'title', setup.title, 'Title', 'bt-title-field')}</h3>${ratioMarkup(setup, true)}</div>`
     : `<div class="bt-card-head"><h3>${escapeForPage(setup.title)}</h3>${ratioMarkup(setup, false)}</div>`;
   return `<div class="bt-card${editing ? ' editing' : ''}">${head}` +
-    `<div class="bt-heroes"><span class="bt-label">Leads</span><div class="bt-hero-row">${leads}${addLead}</div></div>` +
-    `<div class="bt-heroes"><span class="bt-label">Joiners</span><div class="bt-hero-row">${joiners}` +
-    (editing ? addButton('joiner|plan|' + setup.key, 'Joiner') : '') + '</div></div>' +
-    (editing ? `<div class="bt-card-note">${textArea('plan', setup.key, 'note', setup.note, 'Note')}</div>` +
-      `<button type="button" class="quiet-word remove" data-bt="unsetup|plan|${setup.key}"><span class="words">Delete ${escapeForPage(setup.title || 'setup')}</span></button>`
+    `<div class="bt-heroes"><span class="bt-label">Leads</span><div class="bt-hero-row" style="--n: 3">${leads}</div></div>` +
+    `<div class="bt-heroes"><span class="bt-label">Joiners</span><div class="bt-hero-row" style="--n: ${count}">${joiners}</div></div>` +
+    (editing ? `<div class="bt-card-acts">${addButton('joiner|plan|' + setup.key, 'Joiner')}` +
+      `<button type="button" class="quiet-word remove" data-bt="unsetup|plan|${setup.key}"><span class="words">Delete ${escapeForPage(setup.title || 'setup')}</span></button></div>` +
+      `<div class="bt-card-note">${textArea('plan', setup.key, 'note', setup.note, 'Note')}</div>`
       : setup.note ? `<p class="bt-card-note">${richText(setup.note).replace(/\n/g, '<br>')}</p>` : '') + '</div>';
 }
 

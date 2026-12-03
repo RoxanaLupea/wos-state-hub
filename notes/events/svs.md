@@ -354,6 +354,9 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
 - A wave's leads fit on one line, with their pictures (her, 3 Dec: "They should be fitting in one row. And have the
   pictures too. We're wasting space on the left"): only the wave's icon on the left (a counter with its number); each
   lead a picture and name, the paw and attack/defence marks on the picture; on a phone the picture over the name.
+- A setup is two rows (her, 3 Dec: "I said I want 3 heroes for the lead, one per each type and then the joiners, that's
+  2 rows"): Leads, three slots infantry, lancer, marksman, each picked from its class only; Joiners, one row, each
+  typed in its slot with the hero that can stand in under it.
 - The battle map is not on the Plan page: "The rules and the map go separately" (her, 3 Dec). The Battle map page
   holds the map and the SvS rules.
 - Designed for the computer too, and from the player's side (her, 3 Dec): a player needs the leads, the rally with
