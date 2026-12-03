@@ -244,6 +244,11 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   Reserves on one line at the bottom.
 - On the phone (her, 3 Dec): the same plan, with 2 tabs, one for the left side (the plan) and one for the right
   (the Attack and Defence cards), named "Plan" and "Ratio & joiners" (her, 3 Dec).
+- Battle map, her pictures (3 Dec, screenshots branch): svs/2026-12-03-1005-sunfire-castle-1458.png (Sunfire Castle at
+  X:599 Y:599 in 1458), svs/2026-12-03-1005-castle-zone-border-1458.png (the zone's red border), and her example
+  her-pictures/svs/2026-12-03-castle-map-spots-example.jpg: an isometric grid, the castle in the middle, a turret on
+  each side, alliance areas in colour, a player's name per 2x2 spot. She asked whether it can be built in the app
+  so players can be added to the tiles.
 - The battle map is not on the Plan page: "The rules and the map go separately" (her, 3 Dec). The Battle map page
   holds the map and the SvS rules.
 - Designed for the computer too, and from the player's side (her, 3 Dec): a player needs the leads, the rally with
