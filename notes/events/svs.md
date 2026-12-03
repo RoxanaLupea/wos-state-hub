@@ -267,6 +267,8 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   (ours, theirs); she provides the pictures for the sections (location, battle, other). Not a fixed list: the planners
   add as many sections as they want, each a title with as many rules under it, and bold what they want ("these are
   going to be written"). Everything on the page is edited in place, the map included.
+- Edited in place and live (her, 3 Dec): more than one person works on it at once; only those with the battle roles
+  can edit. The site has no live updates yet and no battle roles yet (only named on page-plan.ts placeholders).
 - The map's snapshots sit at the top right, in the map's empty corner: "we are not making the map smaller to add labels"
   (her, 3 Dec).
 - Battle map page layout (her, 3 Dec): the SvS rules on the left, the map on the right, taking more than half the space.
