@@ -269,6 +269,8 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   going to be written"). Everything on the page is edited in place, the map included.
 - Edited in place and live (her, 3 Dec): more than one person works on it at once; only those with the battle roles
   can edit. The site has no live updates yet and no battle roles yet (only named on page-plan.ts placeholders).
+  Who edits (her, 3 Dec): "Only battle planners, the president can edit the rules": battle planners edit the plans and
+  the map; the rules are edited by the president.
 - Drafts and publishing (her, 3 Dec): players never see the changes live, only what is published. The battle roles
   work on drafts: a draft can be collaborative (2 or more people on it at once) or individual, so there can be 2 maps
   and 2 drafts to pick from; the final one is published and everyone else sees it. From when work starts until it is
