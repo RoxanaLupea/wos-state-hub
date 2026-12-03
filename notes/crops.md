@@ -235,3 +235,5 @@ browser, light on a dark one), favicon-dark.svg and favicon-light.svg (one tone 
 browser's mode, src/tab-icon.ts, since Chrome on Android ignores the mode inside favicon.svg). tools/icons/render_icons.py makes the PNGs: apple-touch-icon, icon-192, icon-512 and
 maskable-512 (the light colour logo on the page background with its glows), no tab PNGs (Chrome picked them over
 favicon.svg, so a dark browser got the dark fox). tools/icons/preview_icons.py shows them where they appear.
+- public/images/battle/attack-rally.png, defence-rally.png, handover-rally.png: her rally pictures (her-pictures/svs/,
+  4 Dec), the sword, the shield and the bow; cut with cut-her-picture.py, no holes cleared.

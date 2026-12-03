@@ -8,6 +8,9 @@ Usage:
 A hole is a patch of near-white grey (every channel 238 or more, the channels within 10 of each other) of at least
 MIN_AREA pixels. Warm whites (bandages, cloth) differ by more than 10 between red and blue, so they stay. The hole's
 light edge pixels are made half see-through, so no white line shows on a dark page. The picture is saved in place.
+
+Not for silver or steel pictures (a shield, a blade): their highlights are near-white grey too and get cleared (4 Dec).
+Look at the result on a red background before keeping it.
 """
 
 import argparse

@@ -72,12 +72,18 @@ function drawn(id: string, path: string, tint: string): string {
     `<stop offset="0" style="stop-color: ${tint}"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs>` +
     `<path d="${path}" fill="none" stroke="url(#${id})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
-export const ATTACK_ICON = drawn('bt-attack-colour', 'M19.5 4.5L8.5 15.5M19.5 4.5h-4.2M19.5 4.5v4.2M6 13.5l4.5 4.5M4.5 19.5l3-3', '#E07A7F');
-export const DEFENCE_ICON = drawn('bt-defence-colour', 'M12 3.2l7 2.8v5.6c0 4.4-3 7.7-7 9.2-4-1.5-7-4.8-7-9.2V6z', '#7C9DD6');
 export const BATTLE_ICON = drawn('bt-battle-colour', 'M4 4l11 11M4 4h3.6M4 4v3.6M20 4L9 15M20 4h-3.6M20 4v3.6M6.5 16l3.5 3.5M17.5 16L14 19.5M4.5 19.5l2-2M19.5 19.5l-2-2', '#E07A7F');
-export const HANDOVER_DRAWN = drawn('bt-handover-colour', 'M6 21V4M6 4.5h11l-2.5 4 2.5 4H6', '#B6A0F2');
 export const PIN_DRAWN = drawn('bt-pin-colour', 'M12 21.3c-.6-.5-7-6.2-7-11.4a7 7 0 0 1 14 0c0 5.2-6.4 10.9-7 11.4zM12 7.4a2.6 2.6 0 1 0 0 5.2a2.6 2.6 0 0 0 0-5.2z', '#E07A7F');
 export const GLOBE_DRAWN = drawn('bt-globe-colour', 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3.4 9h17.2M3.4 15h17.2M12 3c2.6 2.6 3.4 5.6 3.4 9s-.8 6.4-3.4 9M12 3c-2.6 2.6-3.4 5.6-3.4 9s.8 6.4 3.4 9', '#8FB5F4');
+// Her pictures for the rallies (4 Dec: "For defence rally, attack rally, and the bow for the handoff rally"): the
+// sword for attack (the Counter waves and the attack mark), the shield for defence, the bow for the Handover. They
+// take the drawn icons' sizes wherever those sat (bt-drawn) and the logo's fit (bt-logo).
+function rallyPicture(file: string, name: string): string {
+  return `<img class="bt-drawn bt-logo bt-pic" src="${imageUrl('battle/' + file)}" alt="" title="${name}">`;
+}
+export const ATTACK_ICON = rallyPicture('attack-rally', 'Attack');
+export const DEFENCE_ICON = rallyPicture('defence-rally', 'Defence');
+export const HANDOVER_DRAWN = rallyPicture('handover-rally', 'Handover');
 // The Sunfire Castle's logo, the event's own picture.
 export function sunfireLogo(): string {
   return `<img class="bt-logo" src="${imageUrl('castle-battle')}" alt="">`;

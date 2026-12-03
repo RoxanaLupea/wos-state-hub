@@ -252,6 +252,9 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   at the top of the section, "At 14:00 Woody to counter, Lordy to main". Notes under the section. Only the current
   section has a background and a line on the left, with a red dot by its time; past sections dimmed; future plain.
   Reserves on one line at the bottom.
+- Rally pictures (her, 4 Dec: "For defence rally, attack rally, and the bow for the handoff rally"): the sword for
+  attack (Counter waves, the attack mark), the shield for defence, the bow for the Handover, in place of the drawn
+  icons everywhere (battle-common.ts).
 - On the phone (her, 3 Dec): the same plan, with 2 tabs, one for the left side (the plan) and one for the right
   (the Attack and Defence cards), named "Plan" and "Ratio & joiners" (her, 3 Dec).
 - Battle map, her pictures (3 Dec, screenshots branch): svs/2026-12-03-1005-sunfire-castle-1458.png (Sunfire Castle at
