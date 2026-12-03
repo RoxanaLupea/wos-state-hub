@@ -101,3 +101,12 @@ name was not shown.
 
 | Item | Where it shows | File the catalog expects |
 |---|---|---|
+
+## Pictures Roxanne will add: SvS Battle map (3 Dec)
+
+| Item | Where it shows | File the catalog expects |
+|---|---|---|
+| Sunfire Castle | Battle map, the castle in the middle of the map | not set yet |
+| Location icon | Battle map rules, LOCATION section | not set yet |
+| Battle icon | Battle map rules, BATTLE section | not set yet |
+| Other icon | Battle map rules, OTHER section | not set yet |
