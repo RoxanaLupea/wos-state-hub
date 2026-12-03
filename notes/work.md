@@ -13,7 +13,7 @@ file whenever something here changes. She tells you what to do next; do only tha
   Ratio & joiners); Battle map accepted (laptop mockup), refined after it's built. Built in parts. Done, committed,
   not pushed: roles (battle planner; president = last Sunfire Castle's, her 3 Dec) and player search (already covered
   every alliance); drafts, publishing, live editing (data only: supabase/battle-roles.sql and battle-drafts.sql,
-  tested in a rolled-back transaction, not in the database until her yes). The Roles page change is local only (her,
+  in the database since 3 Dec, her yes; drafts private until the maker shares them). The Roles page change is local only (her,
   3 Dec: "the admin page is not designed yet"). Next: availability pop-up and Attendance; Plan page; Battle map page. Detail: notes/events/svs.md, "Castle Battle planning".
 
 ## Next, when she says (her decisions already taken)
