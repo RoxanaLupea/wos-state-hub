@@ -347,7 +347,8 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   Players who are on the site will later see what is for them by their role ("on your timeline, you have to go to
   this alliance to get this buff, or you are in this plan"): "that will be defined later" (Jira).
   Not set in Attendance (her, 3 Dec: "it's a role that carries for all events, so this is not an SvS thing. All events
-  and forts and all of that"). Where it is set: asked.
+  and forts and all of that"). Set on the State page, when it is designed (her, 3 Dec: "Somewhere on the state thing
+  when we design it"); nothing built for it until then (Jira).
 - A lead holds one row, in one wave at one time (her, 3 Dec): a player already in a wave of the same time block is
   not added; the words "<name> is already in <wave> at this time." show under that wave.
 - A wave's leads fit on one line, with their pictures (her, 3 Dec: "They should be fitting in one row. And have the
