@@ -181,6 +181,9 @@ Availability (her decisions, 3 Dec):
   everyone who answered, with their times or "can't attend"; Availability goes as a page. Each battle event has its
   own pages on top of the shared ask and answers: "Tyrant and Castle have a similar format"; Hellfire is different
   (parked, notes/work.md).
+- Attendance shows per account (her, 3 Dec: "a name and then each troop type and a labyrinth score ... that and the
+  times"): the in-game name, infantry, lancer and marksmen (tier and Exalted skill level, from the game), the
+  Labyrinth score (the player page's board), and the times or can't attend. Sorts as notes/what-this-is.md says.
 
 ## Packs and special events schedule
 
