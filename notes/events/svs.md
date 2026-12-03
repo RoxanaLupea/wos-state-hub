@@ -255,6 +255,7 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   places".
   The planners set when people swap spots, in 15-minute steps; the map shows a snapshot only at the times when a
   change exists (her, 3 Dec: "we only show snapshots when changes do exist").
+- Battle map page layout (her, 3 Dec): the SvS rules on the left, the map on the right, taking more than half the space.
 - The battle map is not on the Plan page: "The rules and the map go separately" (her, 3 Dec). The Battle map page
   holds the map and the SvS rules.
 - Designed for the computer too, and from the player's side (her, 3 Dec): a player needs the leads, the rally with
