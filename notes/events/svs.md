@@ -177,6 +177,14 @@ Availability (her decisions, 3 Dec):
   own time. The handles never cross (Leave at least 15 minutes after Arrive); a tap on the track moves the nearest
   handle. Arrive reads "there by", Leave "still there until", so a 12:40 arrival picks 12:45. Then Can't attend, Later, Save. A player with alts answers per account.
 - Today's Event > Availability page (whole hours 0-23, a form on that page only) is replaced by this.
+- Built (3 Dec; supabase/battle-availability.sql, src/ui/availability-ask.ts, src/ui/attendance-page.ts): the question
+  opens by itself once a day while an account (main or alt) has not answered, from the first preparation day until
+  the castle ends; Later puts it off until the next day; a tap beside it is Later. The accounts sit at its top, a tick
+  on those answered; Save moves to the next one still to answer. The menu shows "SvS availability" with the answer
+  of the account the player is on. A changed answer keeps the one before it (for the plan's old and new times).
+  Attendance reuses the Invites row (Details look), with only the Labyrinth among its numbers and the times where
+  the status stands; sorted by Times (default), Troops or Answered. For SvS the Event tabs are Side by side,
+  Attendance, Plan, Battle map; Availability and Roster stay for the other events.
 - SvS's pages in the Event section (her yes, 3 Dec): Side by side, Attendance, Plan, Battle map. Attendance is
   everyone who answered, with their times or "can't attend"; Availability goes as a page. Each battle event has its
   own pages on top of the shared ask and answers: "Tyrant and Castle have a similar format"; Hellfire is different
