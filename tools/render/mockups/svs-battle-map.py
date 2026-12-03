@@ -132,8 +132,8 @@ PAGE = f'''
   .rule-section b {{ color: var(--text); }}
   .rule-section b.zone-red {{ color: var(--theirs); }}
   .rule-section b.zone-grey {{ color: #C3C8D4; }}
-  .map-with-snapshots {{ display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 20px; align-items: center; }}
-  .snapshots {{ display: flex; flex-direction: column; gap: 22px; padding-left: 14px; }}
+  .map-with-snapshots {{ position: relative; }}
+  .snapshots {{ position: absolute; top: 0; right: 0; display: flex; flex-direction: column; gap: 14px; align-items: flex-end; }}
   .snapshot {{ font-size: 20px; font-weight: 700; color: var(--text); position: relative; }}
   .snapshot.past {{ color: var(--text-faint); font-weight: 500; }}
   .snapshot.next {{ font-weight: 500; color: var(--text-muted); }}
