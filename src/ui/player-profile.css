@@ -305,6 +305,10 @@
   border-top-color: color-mix(in srgb, var(--section) 45%, transparent); }
 .leave-prompt-text { margin: 0; text-align: center; font-size: 17px; font-weight: 700; color: var(--section-second); }
 .leave-prompt-actions { display: flex; gap: 10px; }
+/* Install app's steps (3 Dec): a numbered list in the pop-up, the button icons in line with the words. */
+.install-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 12px; font-size: 15px;
+  line-height: 1.45; color: var(--text); }
+.install-steps-icon { vertical-align: -3px; }
 .leave-prompt-actions button { flex: 1; min-height: 44px; }
 /* "Save for which account?": the main and the alts, one under the other, as the menu
    under the name drew them. */

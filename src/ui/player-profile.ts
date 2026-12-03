@@ -730,7 +730,12 @@ const SUBMISSIONS_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="
   ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l2.5-7h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>' +
   '<path d="M4 13h4.5l1.5 2.5h4l1.5-2.5H20"/></svg>';
 
-export function accountMenu(isAdmin: boolean, submissionsDot = false): string {
+// Install app (Roxanne, 3 Dec): between Profile and Sign out, only where the site can be installed and is not yet.
+const INSTALL_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"' +
+  ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/>' +
+  '<path d="M12 7v7"/><path d="M9 11.5l3 3 3-3"/><path d="M10.5 18.5h3"/></svg>';
+
+export function accountMenu(isAdmin: boolean, submissionsDot = false, installOffered = false): string {
   const item = (attributes: string, icon: string, label: string, extra = '') =>
     `<button type="button" class="account-menu-item${extra}" role="menuitem" ${attributes}>` +
     `<span class="account-menu-plus">${icon}</span>${label}</button>`;
@@ -738,6 +743,7 @@ export function accountMenu(isAdmin: boolean, submissionsDot = false): string {
     (isAdmin ? item('data-page="admin"', GEAR, 'Admin') : '') +
     item('data-page="submissions"', SUBMISSIONS_ICON, 'Submissions' + (submissionsDot ? '<i class="menu-dot" aria-label="Waiting"></i>' : '')) +
     item('data-page="player"', PROFILE_ICON, 'Profile') +
+    (installOffered ? item('data-install-app', INSTALL_ICON, 'Install app') : '') +
     item('data-sign-out', SIGN_OUT_ICON, 'Sign out', ' danger') + '</div>';
 }
 

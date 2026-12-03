@@ -116,6 +116,7 @@ import { problemPanel } from './ui/problem-panel.ts';
 import { imageUrl, installIconFallback } from './ui/event-icon.ts';
 import { fitBarLabels, layoutBars, sizeLanes } from './ui/layout-bars.ts';
 import { startAppWorker } from './app-worker.ts';
+import { watchInstall, installOffered, installApp } from './app-install.ts';
 
 // The browser's own scroll memory is off from the very start, before it can put a
 // reloaded page back where it was (the site places every scroll itself).
@@ -2384,7 +2385,7 @@ function drawPage(app: HTMLElement): void {
     // Signed in: the name and picture of the game account they are on, otherwise "Me".
     playerName: person ? (onAccount ? barAccountOf(onAccount).name : '') || 'Me' : null,
     playerPicture: onAccount ? barAccountOf(onAccount).avatar : null,
-    accountMenu: person ? accountMenu(isAdmin(person), submissionsDot()) : null,
+    accountMenu: person ? accountMenu(isAdmin(person), submissionsDot(), installOffered()) : null,
     menuDot: submissionsDot(),
     eventTypeId: currentEventTypeId(),
     adminTab: comparesStates(person)
@@ -2688,6 +2689,11 @@ function handleClicks(event: MouseEvent): void {
   }
   if (openMenu && !target.closest('.account-menu')) {
     setAccountMenu(false);
+    return;
+  }
+  if (target.closest('[data-install-app]')) {
+    setAccountMenu(false);
+    installApp();
     return;
   }
 
@@ -5212,3 +5218,5 @@ async function start(): Promise<void> {
 
 void start();
 startAppWorker();
+// Redraws only once the page with its menu is drawn; before that, the first drawing picks the offer up.
+watchInstall(() => { if (document.querySelector('.account-menu-wrap')) draw(); });
