@@ -228,6 +228,10 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   of names ... we are just gonna read a bunch of names", "it's still a fucking list of names". Also from her: leads
   show as picture and in-game name (as Invites); two counter waves must not look the same; who has pets in each
   round must follow one clear pattern; names not big. Still open: a plan that is not a list of names.
+  Later drawings (3 Dec: a matrix of avatar bubbles, a castle with rings of rallies) were rejected: "We are only
+  discussing a page layout that is easy to read for the user. That means that we can have 4 names one after another
+  if they're not all big text in the same bubble that says nothing and only makes me look for a name in ... 4 by how
+  many things that look the same." A plain page layout, no diagrams.
 - Designed for the computer too, and from the player's side (her, 3 Dec): a player needs the leads, the rally with
   priority (the lead with pets; maybe a note that the highest troops go to it) and the joiners' heroes to send. Her
   idea for the layout: 3 big sections, or by time, or left and right: the rallies, leads, schedule and pets on the
