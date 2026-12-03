@@ -112,7 +112,9 @@ already does it and reuse it as it is.
 - Never suggest starting a new chat or stopping: she decides when.
 - When she asks for a new chat, give her the prompt to start it (2 Dec: "Give me the prompt when I ask for a new chat"),
   in her voice, as she wrote hers: the repo and "Follow CLAUDE.md: the setup, then notes/work.md, nothing else at the
-  start"; where the chat left off (what is pushed and live); what is still open. Update notes/work.md and Jira first.
+  start"; the work in progress and where it stands, nothing else: other open items stay in notes/work.md and Jira
+  (3 Dec: "I don't understand why we are bringing a million things in discussion when what we're actually doing is
+  establishing how the SVS looks like"). Update notes/work.md and Jira first.
   Give it in a code block, so it has a copy button (3 Dec: "Why would you give me something with a copy button and
   make me select and lose formatting?").
 - Her usage is limited (1 Dec: "you're going through my usage like it's nothing"): do only the step she asked for,
