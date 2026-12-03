@@ -2,7 +2,9 @@
 // working with a tab"). The page itself is always fetched fresh first, so every push shows at once; the built
 // code files never change once published (their names change instead), so they are kept; pictures are shown
 // from the copy and refreshed in the background. Data from the database is never kept here.
-const CACHE = 'state-hub-v1';
+// When an icon changes, raise this number and the ?v= on the icon addresses (index.html, manifest.webmanifest):
+// phones and browsers then drop their old copies instead of showing the old icon (3 Dec).
+const CACHE = 'state-hub-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 
