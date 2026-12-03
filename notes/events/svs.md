@@ -186,6 +186,17 @@ Availability (her decisions, 3 Dec):
   Labyrinth score (the player page's board), and the times or can't attend. Sorts as notes/what-this-is.md says.
   Each row in the format of the Invites page's players ("We are gonna use the format from invite", 3 Dec).
 
+Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" yet):
+- The battle has 3 time sections, set per battle: 2h, 2h, 1h, or 2h, 1h, 2h. During the battle the current section
+  is highlighted, and the next lights up when it starts.
+- Pets: once activated they last 2 hours, then a cooldown; each lead carries the pet icon, and no one is planned to
+  activate twice ("it's only going to be active once"). That is why the sections split by 2 hours.
+- In each section: the main lead with pets holding the castle (rallies of the alliance that holds it), always there;
+  counter rallies from the counter alliance, added wave by wave (1, 2 or more rounds); handover rallies; exchanges
+  between alliances at a section's change (some leave the main alliance to help with counters, some come the other
+  way); the exact time each lead uses pets; notes on the side.
+- Whoever plans adds and deletes waves, and puts 2, 3, 4, 5 leads on a wave: "don't restrict it too much".
+
 ## Packs and special events schedule
 
 - SvS shop (Roxanne, 29 Nov): "Merge winner and everyone shop, keep the special format for the winner items". One grid;
