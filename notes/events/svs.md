@@ -241,6 +241,8 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   at the top of the section, "At 14:00 Woody to counter, Lordy to main". Notes under the section. Only the current
   section has a background and a line on the left, with a red dot by its time; past sections dimmed; future plain.
   Reserves on one line at the bottom.
+- The battle map is not on the Plan page: "The rules and the map go separately" (her, 3 Dec). The Battle map page
+  holds the map and the SvS rules.
 - Designed for the computer too, and from the player's side (her, 3 Dec): a player needs the leads, the rally with
   priority (the lead with pets; maybe a note that the highest troops go to it) and the joiners' heroes to send. Her
   idea for the layout: 3 big sections, or by time, or left and right: the rallies, leads, schedule and pets on the
