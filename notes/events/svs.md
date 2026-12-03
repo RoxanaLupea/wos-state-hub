@@ -218,6 +218,11 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   the ratio must use the troop types' own colours; the joiners are 4 (in "Hendrik (Ligeia)" Ligeia is Hendrik's
   alternative, not a fifth); rally leads come before joiners; attack and defence each have their own ratio, leads'
   heroes and joiners, never assumed the same.
+- Attack and defence setups (her, 3 Dec): the planner decides whether they share the joiners or the ratio, edits
+  them and displays what they want: "we can have more variables or less variables". They do not belong to an
+  alliance: both alliances rally on the castle, and when we hold it we swap, "if we swap, because sometimes we might
+  attack with what we defend. Sometimes only the lead with the pets will use the defense ratio, and all the rest
+  will use the attack."
 - Designed for the computer too, and from the player's side (her, 3 Dec): a player needs the leads, the rally with
   priority (the lead with pets; maybe a note that the highest troops go to it) and the joiners' heroes to send. Her
   idea for the layout: 3 big sections, or by time, or left and right: the rallies, leads, schedule and pets on the
