@@ -49,8 +49,12 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 ## Waiting on her
 
-- The site as an app on the phone (WSH-71, 3 Dec): live on wos-state-hub.com with her icon, HTTPS enforced. Left:
-  her trying the install on her phone.
+- The site as an app on the phone (WSH-71): live on wos-state-hub.com, HTTPS enforced, still with her first (1458)
+  icon. Next: the fox logo icons (notes/standards/visual-language.md, The logo), on branch app-icons, not pushed to
+  main. It holds the logo files and tools, plus a flat-gradient favicon.svg, its link in index.html and a flat
+  apple-touch-icon made before she chose the colour logo: replace those first. iPhone and Android: logo-colour-light.svg
+  on the page background as on the page. Chrome tab: the fox alone in colour, dark on a light browser, light on a dark
+  one (fox-only colour versions still to make). Then show her, merge on her yes.
 - Artisan's Trove Charms (2 Dec): all 5 packs × 3 versions live from her 15 screenshots, with her crates and blue
   chests. The 5 crates are also Dawn of Wisdom's last item (her, 2 Dec); their name is not seen.
 - Cut twice, or already pictured? (asked 2 Dec; her, 2 Dec: she needs to see them, so it waits for a review of all

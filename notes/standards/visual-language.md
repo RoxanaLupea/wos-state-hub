@@ -47,6 +47,19 @@ would disagree, the later one won and the earlier is gone.
   blue. The three red ones are not decided.
 - Never bring a colour in from outside the app's own tokens.
 
+## The logo (3 Dec)
+
+The State Hub fox, from her picture (screenshots branch, her-pictures/app-icon/2026-12-03-fox-logo.png). Her (3 Dec):
+"this is what we're gonna use for colors for now, and for logos". Its files and tools are on branch app-icons.
+- Light, for dark backgrounds: public/icons/logo-colour-light.svg, her picture's own colours spot by spot.
+- Dark, for light backgrounds: public/icons/logo-colour-dark.svg ("Dark A"): the same hues, deep and strong, the sky
+  blue pulled toward royal blue. Not the light one's exact hues ("B is horrible").
+- Crisp, never a glow ("You added some glow that just blurs everything ... it ruins it").
+- One colour per logo is wrong: every stroke shifts on its own, "it goes from purple to blue and it has lights too".
+- The dark one stands out as much as the light one: deep darks and bright lights in every stroke, with real colour.
+- Behind the app icons: the page background as on the page, with its glows, never a plain fill.
+- Built by tools/icons/trace_logo.py (the outline), then tools/icons/mesh_logo.py (the colours).
+
 ## Pages
 
 - An event's information is split into tabs. Which tabs depends on the event: Info,
