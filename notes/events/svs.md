@@ -146,6 +146,32 @@ Follows notes/standards/. This file holds only what is particular to this event.
   right." Built: no WIN / LOSS to tap in the editor; Preparation from the days (or the two totals),
   Battle from the longest hold; the old records keep their results.
 
+## Castle Battle planning (discussed 3 Dec, nothing built yet)
+
+What the state posts for it (her examples, 3 Dec): the SvS rules (no attacks in the red/grey zones after a set
+UTC time, the zones free for all 10 minutes after the castle closes, outside them free to attack, violations
+settled by leaders, no porting into the red area: spots are assigned); the pet schedule (in hour slots from the
+castle opening, 0-2, 2-4, 3-5, per alliance and team, who uses pets in each, the swaps at the 3-hour mark, the
+substitutes, sometimes two versions); a map of the castle with the spots named per player and the alliances' areas.
+Her flow: availability from the first prep day, everyone who answered is the roster, and from it the plan: pets,
+leads, spots on the map, and which sides of the castle are ours and the enemy's (split in 2 or in 4), drawn like
+the game.
+
+Availability (her decisions, 3 Dec):
+- Not a page: "just a question that can sit on top of every other page in that period", from the first day of
+  prep until the fight. The castle starts at 12:00 UTC and lasts 5 hours; each player says when they arrive and
+  when they leave, or that they cannot attend.
+- A pop-up asks it: the times, cannot attend, or answer later; "we bug them with the same question every day"
+  until they answer. A red dot on their photo while they have not answered.
+- It must not take space on the page for the week ("we don't want them to have to deal with this for a whole
+  week"): once answered, nothing shows on the page. The photo menu holds "SvS availability" with their answer for
+  the period; it opens the same pop-up to change it. Not in the SvS event panel (it has no part per person).
+- They can change it at any time ("things can come up at any time"). When the account is in the plan in any way
+  (a lead, a pet slot, a spot on the map), the SvS planner gets a red dot and the change shows on the plan with the
+  old and new times; when it is not, nothing ("we shouldn't get spam"). A red dot is enough for now, no phone
+  notifications.
+- Today's Event > Availability page (whole hours 0-23, a form on that page only) is replaced by this.
+
 ## Packs and special events schedule
 
 - SvS shop (Roxanne, 29 Nov): "Merge winner and everyone shop, keep the special format for the winner items". One grid;
