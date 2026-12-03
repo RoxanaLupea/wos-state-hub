@@ -104,7 +104,7 @@ import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.t
 import { evenColour } from './ui/even-colour.ts';
 import { FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, pageById, sectionNav, shownSubPages, topBar, type CalendarView } from './ui/shell.ts';
 import { pagePlan } from './ui/page-plan.ts';
-import { battleChange, battleClick, battleInput, battlePicked, setBattleRedraw, svsBattleMapMarkup, svsPlanMarkup, type BattleContext } from './ui/battle-planning.ts';
+import { battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, svsPlanMarkup, svsRulesMarkup, type BattleContext } from './ui/battle-planning.ts';
 import { playerPage } from './ui/player-page.ts';
 import type { AddOptions, ProfileOptions } from './ui/player-profile.ts';
 import { CATEGORY_ORDER, DEFAULT_CATEGORIES, filtersSheet } from './ui/category-chips.ts';
@@ -2472,6 +2472,7 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'event' && subPage === 'attendance' && currentEventTypeId() === 'svs' ? attendanceMarkup() :
       view.openPage === 'event' && subPage === 'plan' && currentEventTypeId() === 'svs' ? battlePageMarkup('plan') :
       view.openPage === 'event' && subPage === 'battle-map' && currentEventTypeId() === 'svs' ? battlePageMarkup('map') :
+      view.openPage === 'event' && subPage === 'rules' && currentEventTypeId() === 'svs' ? battlePageMarkup('rules') :
       workingPageMarkup(view.openPage, subPage);
     // A state being typed on Admin > Compare keeps its box, text and caret through a drawing.
     const typing = document.activeElement instanceof HTMLInputElement && document.activeElement.matches('[data-compare-state]')
@@ -3476,7 +3477,7 @@ function svsBattleDay(): { battleDate: string; day: number } | null {
 }
 
 // SvS > Plan and Battle map (Roxanne, 3 Dec), drawn by src/ui/battle-planning.ts.
-function battlePageMarkup(which: 'plan' | 'map'): string {
+function battlePageMarkup(which: 'plan' | 'map' | 'rules'): string {
   const battle = svsBattleDay();
   if (!battle) return '<div class="work-page"><p class="work-empty">No Sunfire Castle is coming up.</p></div>';
   const main = person ? myGameAccounts().find(one => one.kind === 'main') : undefined;
@@ -3488,9 +3489,11 @@ function battlePageMarkup(which: 'plan' | 'map'): string {
     ourState: Number(STATE_NUMBER), theirState: runDate ? svsOpponentOf(runDate).state : null,
     alliances: alliancesStillHere(alliances).map(one => ({ tag: one.tag, colour: one.baseColor })),
     planTab: workChoices.get('bt-plan-tab') === 'setup' ? 'setup' : 'plan',
-    mapMode: workChoices.get('bt-map-mode') === 'areas' ? 'areas' : 'players'
+    mapMode: workChoices.get('bt-map-mode') === 'areas' ? 'areas' : 'players',
+    // The heroes the state has; Gen 14 is the last whose classes are known when its generation is not.
+    generation: generationOnDay(battle.day) ?? 14
   };
-  return which === 'plan' ? svsPlanMarkup(context) : svsBattleMapMarkup(context);
+  return which === 'plan' ? svsPlanMarkup(context) : which === 'map' ? svsBattleMapMarkup(context) : svsRulesMarkup(context);
 }
 
 // SvS > Attendance: everyone's answers for the castle under way, read once and again after an answer.
@@ -5239,6 +5242,8 @@ async function start(): Promise<void> {
     // SvS Plan and Battle map: a field left or a choice picked in a draft.
     document.addEventListener('change', event => { if (event.target instanceof HTMLElement) battleChange(event.target); });
     document.addEventListener('input', event => { if (event.target instanceof HTMLElement) battleInput(event.target); });
+    document.addEventListener('focusin', event => { if (event.target instanceof HTMLElement) battleFocus(event.target); });
+    document.addEventListener('pointerdown', battlePointerDown);
     document.addEventListener('submit', handleSubmits);
     document.addEventListener('input', filterPlayerTyping);
     document.addEventListener('input', event => { if (event.target instanceof HTMLElement) handleTimesTyping(event.target); });

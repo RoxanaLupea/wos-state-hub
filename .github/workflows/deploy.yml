@@ -4,6 +4,15 @@ name: Build and publish
 on:
   push:
     branches: [main]
+    # Notes, records and tools are not the site: a commit of only these publishes nothing, so nobody is asked to
+    # reload (her, 3 Dec: "It shouldn't tell us to reload the site every time we make a commit with notes").
+    paths-ignore:
+      - 'notes/**'
+      - 'data/captures/**'
+      - 'tools/**'
+      - 'supabase/**'
+      - 'old-app/**'
+      - '**/*.md'
   workflow_dispatch:
 
 permissions:

@@ -103,6 +103,11 @@
 .work-choice { padding: 3px 0; border: none; background: none; font: inherit; font-size: 12.5px; font-weight: 700;
   color: var(--text-faint); white-space: nowrap; cursor: pointer; }
 @media (hover: hover) { .work-choice:hover { color: var(--text); } }
+/* The picked one is bolder; each keeps the width of its bold word, so nothing moves when another is picked (her, 3 Dec:
+   "the tab position shouldn't change on pc when we select a different tab"). */
+.work-choice[data-label] { display: inline-grid; }
+.work-choice[data-label] > span, .work-choice[data-label]::after { grid-area: 1 / 1; }
+.work-choice[data-label]::after { content: attr(data-label); font-weight: 800; visibility: hidden; height: 0; overflow: hidden; }
 .work-choice.on { font-weight: 800; background: linear-gradient(90deg, color-mix(in srgb, var(--section) 60%, var(--text)), var(--text));
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 

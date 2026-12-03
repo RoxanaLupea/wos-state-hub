@@ -239,5 +239,5 @@ export function formSection(options: RowFormOptions): string {
 export function choiceRow(name: string, choices: [string, string][], chosen: string): string {
   return '<div class="work-choices">' + choices.map(([value, label]) =>
     `<button type="button" class="work-choice${value === chosen ? ' on' : ''}" data-work-choice="${escapeForPage(name + '|' + value)}"` +
-    ` aria-pressed="${value === chosen}">${escapeForPage(label)}</button>`).join('') + '</div>';
+    ` aria-pressed="${value === chosen}" data-label="${escapeForPage(label)}"><span>${escapeForPage(label)}</span></button>`).join('') + '</div>';
 }

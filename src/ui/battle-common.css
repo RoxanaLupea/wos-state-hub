@@ -1,6 +1,6 @@
 /* What the SvS Plan and Battle map pages share: the drafts bar and the editing controls. */
 .bt-drafts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
-.bt-drafts .work-choice { display: inline-flex; align-items: center; gap: 5px; }
+.bt-drafts .work-choice > span { display: inline-flex; align-items: center; gap: 5px; }
 .bt-lock svg { width: 13px; height: 13px; vertical-align: -1px; color: var(--text-faint); }
 .bt-draft-acts { display: flex; gap: 18px; }
 .bt-wip { margin: 0; }
@@ -38,3 +38,9 @@
 .bt-ow .bt-letter { width: 26px; height: 26px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;
   background: #2B3A5C; font-size: 12px; }
 .bt-search .ps-list { right: auto; min-width: 230px; }
+.bt-pick-group { padding: 6px 10px 2px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-faint); }
+.bt-pick[hidden] { display: none; }
+.bt-drawn { width: 16px; height: 16px; flex: none; overflow: visible; }
+.bt-logo { width: 18px; height: 18px; object-fit: contain; flex: none; }
+.bt-typed-field { width: 6.5em; }

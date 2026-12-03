@@ -57,7 +57,9 @@ export const PAGES: Page[] = [
       { id: 'availability', label: 'Availability', notFor: 'svs' },
       { id: 'roster', label: 'Roster', notFor: 'svs' },
       { id: 'plan', label: 'Plan' },
-      { id: 'battle-map', label: 'Battle map' }
+      { id: 'battle-map', label: 'Battle map' },
+      // The SvS rules on their own page (her, 3 Dec: "Battle map should be just map").
+      { id: 'rules', label: 'Rules', onlyFor: 'svs' }
     ]
   },
   // The state at a glance, and its leaderboards (Roxanne, 29 Nov).

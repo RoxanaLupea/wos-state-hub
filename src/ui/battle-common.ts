@@ -2,6 +2,7 @@
 // roles work from, the small icons, and text where the planners bold what they want.
 import './battle-common.css';
 import { escapeForPage } from './escape.ts';
+import { imageUrl } from './event-icon.ts';
 import { EDIT_ICON } from './edit-icon.ts';
 import { lineIcon, TICK } from './invite-row.ts';
 import { timeField } from './time-field.ts';
@@ -63,6 +64,24 @@ const icon = (path: string, extra = '') =>
   `<svg viewBox="0 0 24 24" aria-hidden="true"${extra}><path d="${path}" fill="none" stroke="currentColor" stroke-width="2"` +
   ' stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+// Icons drawn as the site's buttons are: one stroke from a colour into white (lineIcon). Each has its own
+// gradient name, so each keeps its own colour.
+function drawn(id: string, path: string, tint: string): string {
+  return `<svg class="line-icon bt-drawn" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">` +
+    `<stop offset="0" style="stop-color: ${tint}"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs>` +
+    `<path d="${path}" fill="none" stroke="url(#${id})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+export const ATTACK_ICON = drawn('bt-attack-colour', 'M19.5 4.5L8.5 15.5M19.5 4.5h-4.2M19.5 4.5v4.2M6 13.5l4.5 4.5M4.5 19.5l3-3', '#E07A7F');
+export const DEFENCE_ICON = drawn('bt-defence-colour', 'M12 3.2l7 2.8v5.6c0 4.4-3 7.7-7 9.2-4-1.5-7-4.8-7-9.2V6z', '#7C9DD6');
+export const BATTLE_ICON = drawn('bt-battle-colour', 'M4 4l11 11M4 4h3.6M4 4v3.6M20 4L9 15M20 4h-3.6M20 4v3.6M6.5 16l3.5 3.5M17.5 16L14 19.5M4.5 19.5l2-2M19.5 19.5l-2-2', '#E07A7F');
+export const HANDOVER_DRAWN = drawn('bt-handover-colour', 'M6 21V4M6 4.5h11l-2.5 4 2.5 4H6', '#B6A0F2');
+export const PIN_DRAWN = drawn('bt-pin-colour', 'M12 21.3c-.6-.5-7-6.2-7-11.4a7 7 0 0 1 14 0c0 5.2-6.4 10.9-7 11.4zM12 7.4a2.6 2.6 0 1 0 0 5.2a2.6 2.6 0 0 0 0-5.2z', '#E07A7F');
+export const GLOBE_DRAWN = drawn('bt-globe-colour', 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3.4 9h17.2M3.4 15h17.2M12 3c2.6 2.6 3.4 5.6 3.4 9s-.8 6.4-3.4 9M12 3c-2.6 2.6-3.4 5.6-3.4 9s.8 6.4 3.4 9', '#8FB5F4');
+// The Sunfire Castle's logo, the event's own picture.
+export function sunfireLogo(): string {
+  return `<img class="bt-logo" src="${imageUrl('castle-battle')}" alt="">`;
+}
+
 export const PAW = '<svg class="bt-paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16.2" rx="5.2" ry="4.3"/>' +
   '<circle cx="5.6" cy="10.4" r="2.3"/><circle cx="9.6" cy="6.2" r="2.3"/><circle cx="14.4" cy="6.2" r="2.3"/><circle cx="18.4" cy="10.4" r="2.3"/></svg>';
 export const MAIN_ICON = icon('M4.5 20V9.5h3v2.5h3V9.5h3v2.5h3V9.5h3V20zM10 20v-4.5h4V20');
@@ -100,12 +119,28 @@ export function timeBox(part: BattlePart, key: string, prop: string, minute: num
 
 // The site's pop-up pick (as the Invites status): what is picked has the tick; a choice can be
 // drawn as a removal. Each choice carries data-bt="choose|part|pick|value".
-export interface PickChoice { value: string; label: string; icon?: string; on?: boolean; remove?: boolean }
+// group: a small heading over the choices that start it (a hero generation).
+export interface PickChoice { value: string; label: string; icon?: string; on?: boolean; remove?: boolean; group?: string }
+export function pickChoices(part: BattlePart, pick: string, choices: PickChoice[]): string {
+  let group = '';
+  return choices.map(choice => {
+    const heading = choice.group && choice.group !== group ? `<span class="bt-pick-group">${escapeForPage(choice.group)}</span>` : '';
+    group = choice.group ?? group;
+    return heading + `<button type="button" class="bt-opt${choice.on ? ' on' : ''}${choice.remove ? ' remove' : ''}" role="menuitem"` +
+      ` data-bt="${escapeForPage(`choose|${part}|${pick}|${choice.value}`)}"><span class="bt-ow">${choice.icon ?? ''}` +
+      `<span>${escapeForPage(choice.label)}</span></span>${choice.on ? TICK : ''}</button>`;
+  }).join('');
+}
 export function pickMenu(part: BattlePart, pick: string, choices: PickChoice[], className = ''): string {
-  return `<div class="bt-pick ${className}" role="menu">` + choices.map(choice =>
-    `<button type="button" class="bt-opt${choice.on ? ' on' : ''}${choice.remove ? ' remove' : ''}" role="menuitem"` +
-    ` data-bt="${escapeForPage(`choose|${part}|${pick}|${choice.value}`)}"><span class="bt-ow">${choice.icon ?? ''}` +
-    `<span>${escapeForPage(choice.label)}</span></span>${choice.on ? TICK : ''}</button>`).join('') + '</div>';
+  return `<div class="bt-pick ${className}" role="menu">${pickChoices(part, pick, choices)}</div>`;
+}
+
+// A name typed, its matches in the pop-up under it (a joiner's hero, an area's alliance). The list
+// is filled as it is typed (battle-planning.ts), so typing never redraws the page.
+export function typedPick(search: string, value: string, placeholder: string, className = ''): string {
+  return `<span class="bt-pick-at bt-typed ${className}"><input class="svs-field bt-typed-field" data-bt-search="${escapeForPage(search)}"` +
+    ` value="${escapeForPage(value)}" placeholder="${escapeForPage(placeholder)}" autocomplete="off" spellcheck="false">` +
+    '<div class="bt-pick" role="menu" hidden></div></span>';
 }
 
 const SAVE_ICON = lineIcon('bt-save-colour', 'M4.5 12.5l5 5L19.5 6.5');
@@ -122,11 +157,12 @@ export function draftsBar(view: PartView, nothingWord: string): string {
   const part = view.part;
   const chips: string[] = [];
   if (view.published) {
-    chips.push(`<button type="button" class="work-choice${view.openDraftId === null ? ' on' : ''}" data-bt="open|${part}|">Published</button>`);
+    chips.push(`<button type="button" class="work-choice${view.openDraftId === null ? ' on' : ''}" data-bt="open|${part}|" data-label="Published"><span>Published</span></button>`);
   }
   for (const draft of view.drafts.filter(one => one.part === part)) {
-    chips.push(`<button type="button" class="work-choice${view.openDraftId === draft.id ? ' on' : ''}" data-bt="open|${part}|${draft.id}">` +
-      `${escapeForPage(draft.title || 'Draft')}${draft.isShared ? '' : `<i class="bt-lock" title="Private">${LOCK_ICON}</i>`}</button>`);
+    chips.push(`<button type="button" class="work-choice${view.openDraftId === draft.id ? ' on' : ''}" data-bt="open|${part}|${draft.id}"` +
+      ` data-label="${escapeForPage(draft.title || 'Draft')}"><span>${escapeForPage(draft.title || 'Draft')}` +
+      `${draft.isShared ? '' : `<i class="bt-lock" title="Private">${LOCK_ICON}</i>`}</span></button>`);
   }
   const open = openDraftOf(view);
   const actions: string[] = [];

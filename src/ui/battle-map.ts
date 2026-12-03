@@ -14,8 +14,8 @@ import { choiceRow } from './data-table.ts';
 import { playerSearchField } from './player-search.ts';
 import type { DraftContent } from '../data/battle-drafts.ts';
 import {
-  type PartView, contentOf, openDraftOf, draftsBar, richText, clock, newId, iconButton, addButton, textField,
-  textArea, pickMenu, REMOVE_ICON
+  type PartView, contentOf, openDraftOf, draftsBar, richText, clock, newId, addButton, textField,
+  textArea, pickMenu, typedPick, sunfireLogo, PIN_DRAWN, BATTLE_ICON, GLOBE_DRAWN
 } from './battle-common.ts';
 
 // The map as her example draws it: 14 x 14 spots; spot (row, column), row growing down-left,
@@ -29,19 +29,24 @@ const CELL_HEIGHT = 60;
 const BATTLE_START = 720;
 const BATTLE_END = 1020;
 
-export type Side = 'tl' | 'tr' | 'br' | 'bl';
-const SIDES: [Side, string][] = [['tl', 'Top left'], ['tr', 'Top right'], ['br', 'Bottom right'], ['bl', 'Bottom left']];
-const FALLBACK_COLOURS = ['#9A6CCF', '#5582E0', '#4FB36B', '#E3B53B', '#E07A7F', '#4FB3B0'];
+export type Side = 'nw' | 'ne' | 'se' | 'sw';
+// The turrets as the game names them: North at the top, East right, South bottom, West left.
+const SIDES: [Side, string][] = [['nw', 'North–West'], ['ne', 'North–East'], ['se', 'South–East'], ['sw', 'South–West']];
 
 export function inCastle(row: number, column: number): boolean {
   return row >= CASTLE_FIRST && row <= CASTLE_LAST && column >= CASTLE_FIRST && column <= CASTLE_LAST;
 }
 
 // The map split at the corners (her, 3 Dec): the borders run from the turrets to the map's corners.
-function sideOf(row: number, column: number): Side {
-  const last = SPOTS_PER_SIDE - 1;
-  if (column >= row) return row + column < last ? 'tr' : 'br';
-  return row + column < last ? 'tl' : 'bl';
+// The spots on a border line belong to one side each, going round, so every side has the same
+// number of spots and none is left out (3 Dec: the North–West side left out its border spots).
+export function sideOf(row: number, column: number): Side {
+  const across = column - row;
+  const down = row + column - (SPOTS_PER_SIDE - 1);
+  if (across >= 0 && down < 0) return 'ne';
+  if (across > 0 && down >= 0) return 'se';
+  if (across <= 0 && down > 0) return 'sw';
+  return 'nw';
 }
 
 // 0 next to the castle's square, growing outwards: the areas are deeper near the castle.
@@ -53,7 +58,9 @@ function nearness(row: number, column: number): number {
 
 const object = (value: unknown) => (value && typeof value === 'object' ? value : {}) as Record<string, any>;
 
-interface Area { id: string; order: number; tag: string; colour: string }
+// An area the planners define (her, 3 Dec: "we should be able to define these areas ourselves then use
+// them"): its spots and who holds it, one of our alliances or the opponent.
+interface Area { id: string; order: number; owner: string; tiles: string[]; colour: string; label: string }
 export interface SpotPlayer { name: string; id?: string; avatar?: string; lead?: boolean; empty?: boolean }
 
 interface MapData {
@@ -64,19 +71,21 @@ interface MapData {
   changedAt: (time: number, row: number, column: number) => SpotPlayer | null;
 }
 
-function mapOf(content: DraftContent, allianceColour: (tag: string) => string | null): MapData {
+const OPPONENT_COLOUR = '#E07A7F';
+const NO_OWNER_COLOUR = '#8F9AB8';
+
+function mapOf(content: DraftContent, allianceColour: (tag: string) => string | null, theirState: number | null): MapData {
   const areas: Area[] = [];
-  const sides = new Map<string, string>();
-  const tiles = new Map<string, string>();
   const spots = new Map<string, { time: number; player: SpotPlayer }[]>();
   for (const [key, raw] of Object.entries(content)) {
     if (raw === null || raw === undefined) continue;
     if (key.startsWith('area:')) {
       const value = object(raw);
-      areas.push({ id: key.slice(5), order: Number(value.order) || 0, tag: String(value.tag ?? ''), colour: '' });
-    } else if (key.startsWith('side:')) sides.set(key.slice(5), String(raw));
-    else if (key.startsWith('tile:')) tiles.set(key.slice(5), String(raw));
-    else if (key.startsWith('spot:')) {
+      const owner = String(value.owner ?? '');
+      areas.push({ id: key.slice(5), order: Number(value.order) || 0, owner, tiles: Array.isArray(value.tiles) ? value.tiles.map(String) : [],
+        colour: owner === 'opponent' ? OPPONENT_COLOUR : owner ? allianceColour(owner) ?? NO_OWNER_COLOUR : NO_OWNER_COLOUR,
+        label: owner === 'opponent' ? String(theirState ?? 'Opponent') : owner });
+    } else if (key.startsWith('spot:')) {
       const [, time, where] = key.split(':');
       const list = spots.get(where) ?? [];
       list.push({ time: Number(time), player: object(raw) as SpotPlayer });
@@ -84,17 +93,14 @@ function mapOf(content: DraftContent, allianceColour: (tag: string) => string | 
     }
   }
   areas.sort((left, right) => left.order - right.order);
-  areas.forEach((area, index) => { area.colour = allianceColour(area.tag) ?? FALLBACK_COLOURS[index % FALLBACK_COLOURS.length]; });
   for (const list of Array.from(spots.values())) list.sort((left, right) => left.time - right.time);
   const times = new Set<number>([BATTLE_START]);
   for (const list of Array.from(spots.values())) for (const one of list) times.add(one.time);
-  const byId = new Map(areas.map(area => [area.id, area]));
+  const byTile = new Map<string, Area>();
+  for (const area of areas) for (const tile of area.tiles) byTile.set(tile, area);
   return {
     areas,
-    areaOfTile: (row, column) => {
-      const id = tiles.has(row + '-' + column) ? tiles.get(row + '-' + column) : sides.get(sideOf(row, column));
-      return id ? byId.get(id) ?? null : null;
-    },
+    areaOfTile: (row, column) => byTile.get(row + '-' + column) ?? null,
     times: Array.from(times).sort((left, right) => left - right),
     playerAt: (time, row, column) => {
       const list = spots.get(row + '-' + column) ?? [];
@@ -119,7 +125,7 @@ function centre(row: number, column: number, size = 1): [number, number] {
   return corner(row + size / 2, column + size / 2);
 }
 
-function mapSvg(data: MapData, time: number, editing: boolean, selected: string | null): string {
+function mapSvg(data: MapData, time: number, editing: boolean, selected: string | null, brushTiles: Set<string> | null): string {
   const shapes: string[] = [];
   const names: string[] = [];
   const empties = new Map<string, [number, number][]>();
@@ -130,6 +136,9 @@ function mapSvg(data: MapData, time: number, editing: boolean, selected: string 
       const fill = area ? `color-mix(in srgb, ${area.colour}, #FFFFFF ${14 * nearness(row, column)}%)` : 'rgba(255,255,255,0.07)';
       shapes.push(`<polygon points="${diamond(row, column)}" fill="${fill}" stroke="rgba(255,255,255,${area ? 0.7 : 0.22})"` +
         ` stroke-width="1.2"${editing ? ` data-bt-tile="${row}-${column}" class="bt-tile"` : ''}/>`);
+      if (brushTiles?.has(row + '-' + column)) {
+        shapes.push(`<polygon points="${diamond(row, column)}" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="6 5" pointer-events="none"/>`);
+      }
       const player = data.playerAt(time, row, column);
       const [x, y] = centre(row, column);
       if (player) {
@@ -161,11 +170,11 @@ function mapSvg(data: MapData, time: number, editing: boolean, selected: string 
     const [row, column] = list.slice().sort((left, right) =>
       Math.hypot(left[0] - middleRow, left[1] - middleColumn) - Math.hypot(right[0] - middleRow, right[1] - middleColumn))[0];
     const [x, y] = centre(row, column);
-    names.push(`<text x="${x.toFixed(1)}" y="${(y + 10).toFixed(1)}" text-anchor="middle" class="bt-area-tag">${escapeForPage(area.tag)}</text>`);
+    if (area.label) names.push(`<text x="${x.toFixed(1)}" y="${(y + 10).toFixed(1)}" text-anchor="middle" class="bt-area-tag">${escapeForPage(area.label)}</text>`);
   }
   const width = CELL_WIDTH * SPOTS_PER_SIDE;
   const height = CELL_HEIGHT * SPOTS_PER_SIDE;
-  return `<svg class="bt-castle-map${editing ? ' editing' : ''}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">` +
+  return `<svg class="bt-castle-map${editing ? ' editing' : ''}${editing && !brushTiles ? ' players' : ''}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">` +
     shapes.join('') + `<g pointer-events="none">${names.join('')}</g></svg>`;
 }
 
@@ -173,18 +182,18 @@ function mapSvg(data: MapData, time: number, editing: boolean, selected: string 
 function mapTools(data: MapData, options: BattleMapOptions, time: number): string {
   const mode = choiceRow('bt-map-mode', [['players', 'Players'], ['areas', 'Areas']], options.mode);
   if (options.mode === 'areas') {
-    const brushes = [`<button type="button" class="work-choice${options.brush === '' ? ' on' : ''}" data-bt="brush|map|">No area</button>`,
-      ...data.areas.map(area => `<span class="bt-area-chip"><button type="button" class="work-choice${options.brush === area.id ? ' on' : ''}"` +
-        ` data-bt="brush|map|${area.id}"><i class="bt-dot" style="background: ${area.colour}"></i>${escapeForPage(area.tag)}</button>` +
-        iconButton('unarea|map|' + area.id, REMOVE_ICON, 'Delete the area') + '</span>')].join('');
-    const taken = new Set(data.areas.map(area => area.tag));
-    const free = options.allianceTags.filter(tag => !taken.has(tag));
-    const add = `<span class="bt-pick-at"><button type="button" class="bt-add" data-bt="pick|map|area">+ Area</button>` +
-      (options.openPick === 'area' ? pickMenu('map', 'area', free.map(tag => ({ value: tag, label: tag }))) : '') + '</span>';
-    const sides = SIDES.map(([side, word]) => `<button type="button" class="row-word" data-bt="side|map|${side}">${word}</button>`).join('');
-    return `<div class="bt-map-tools">${mode}<div class="bt-tool-line">${brushes}${add}</div>` +
-      `<div class="bt-tool-line"><span class="bt-tool-word">Give a side to the area picked:</span>${sides}</div>` +
-      '<p class="bt-tool-word">Tap spots to give them to the area picked.</p></div>';
+    const chips = data.areas.map((area, index) => `<button type="button" class="work-choice${options.brush === area.id ? ' on' : ''}"` +
+      ` data-bt="brush|map|${area.id}"><i class="bt-dot" style="background: ${area.colour}"></i>${escapeForPage(area.label || 'Area ' + (index + 1))}</button>`).join('');
+    const picked = data.areas.find(area => area.id === options.brush);
+    let edit = '<p class="bt-tool-word">Pick an area, then tap spots to add or take them off.</p>';
+    if (picked) {
+      const owner = picked.owner === 'opponent' ? 'Opponent' : picked.owner;
+      edit = `<div class="bt-tool-line"><span class="bt-tool-word">Held by</span>${typedPick('owner|' + picked.id, owner, 'Type an alliance')}` +
+        SIDES.map(([side, word]) => `<button type="button" class="row-word" data-bt="side|map|${side}">${word}</button>`).join('') +
+        `<button type="button" class="quiet-word remove" data-bt="unarea|map|${picked.id}"><span class="words">Delete area</span></button></div>` +
+        '<p class="bt-tool-word">Tap spots to add or take them off; a side adds all its spots.</p>';
+    }
+    return `<div class="bt-map-tools">${mode}<div class="bt-tool-line">${chips}${addButton('area|map|', 'Area')}</div>${edit}</div>`;
   }
   const minutes: number[] = [];
   for (let minute = BATTLE_START + 15; minute < BATTLE_END; minute += 15) if (!data.times.includes(minute)) minutes.push(minute);
@@ -207,8 +216,11 @@ function mapTools(data: MapData, options: BattleMapOptions, time: number): strin
   return `<div class="bt-map-tools">${mode}<div class="bt-tool-line">${addTime}</div>${spot}</div>`;
 }
 
-const RULE_ICONS: Record<string, string> = { location: '📍', battle: '⚔️', other: '🙏' };
-const RULE_ICON_WORDS: [string, string][] = [['', 'No icon'], ['location', 'Location'], ['battle', 'Battle'], ['other', 'Other']];
+// The rules' icons, drawn (her, 3 Dec: "a pin for location, the sunfire logo for battle rules or a battle
+// logo, and something else for others, like global rules"); whoever makes them picks one.
+const RULE_ICONS: Record<string, () => string> = { location: () => PIN_DRAWN, sunfire: sunfireLogo, battle: () => BATTLE_ICON,
+  global: () => GLOBE_DRAWN, other: () => GLOBE_DRAWN };
+const RULE_ICON_WORDS: [string, string][] = [['location', 'Location'], ['sunfire', 'Sunfire Castle'], ['battle', 'Battle'], ['global', 'Global'], ['', 'No icon']];
 
 interface RuleSection { key: string; order: number; icon: string; title: string; text: string }
 
@@ -231,7 +243,7 @@ export function firstRulesEntries(): [string, unknown][] {
       'Teleport issues must be handled by R4/R5.\nIf not resolved within **5 mins**, cities placed incorrectly **may be attacked**.' }],
     ['section:' + newId(), { order: 1, icon: 'battle', title: 'Battle', text: '**City and tile attacks allowed at all times.**\n' +
       '**RED** & **GREY** zone attacks are **forbidden** from 11 UTC until 15 mins after the castle is shielded.' }],
-    ['section:' + newId(), { order: 2, icon: 'other', title: 'Other', text: 'Presidents may not use **CEASEFIRE** or **RANDOM TP**.\n' +
+    ['section:' + newId(), { order: 2, icon: 'global', title: 'Other', text: 'Presidents may not use **CEASEFIRE** or **RANDOM TP**.\n' +
       '**Respect all players. No offensive or inappropriate language.**\n' +
       'Both states have access to all ministries except **Minister of Interior** and **Battle Titles** during events.' }]
   ];
@@ -242,9 +254,18 @@ export function ruleSectionEntry(content: DraftContent): [string, unknown] {
   return ['section:' + newId(), { order: orders.length ? Math.max(...orders) + 1 : 0, icon: '', title: '', text: '' }];
 }
 
-export function areaEntry(content: DraftContent, tag: string): [string, unknown] {
+export function areaEntry(content: DraftContent): [string, unknown] {
   const orders = Object.entries(content).filter(([key, value]) => key.startsWith('area:') && value).map(([, value]) => Number(object(value).order) || 0);
-  return ['area:' + newId(), { order: orders.length ? Math.max(...orders) + 1 : 0, tag }];
+  return ['area:' + newId(), { order: orders.length ? Math.max(...orders) + 1 : 0, owner: '', tiles: [] }];
+}
+
+// Every spot of a side, outside the castle's square.
+export function sideTiles(side: Side): string[] {
+  const tiles: string[] = [];
+  for (let row = 0; row < SPOTS_PER_SIDE; row++) {
+    for (let column = 0; column < SPOTS_PER_SIDE; column++) if (!inCastle(row, column) && sideOf(row, column) === side) tiles.push(row + '-' + column);
+  }
+  return tiles;
 }
 
 function rulesMarkup(view: PartView, ourState: number, theirState: number | null, openPick: string | null): string {
@@ -261,15 +282,15 @@ function rulesMarkup(view: PartView, ourState: number, theirState: number | null
     if (editing) {
       const pick = 'icon:' + section.key;
       const menu = openPick === pick ? pickMenu('rules', pick, RULE_ICON_WORDS.map(([value, word]) =>
-        ({ value, label: word, icon: value ? RULE_ICONS[value] : '', on: value === section.icon }))) : '';
+        ({ value, label: word, icon: value ? RULE_ICONS[value]() : '', on: value === section.icon }))) : '';
       return `<section class="bt-rule-section editing"><h3><span class="bt-pick-at"><button type="button" class="bt-rule-icon bt-icon-pick"` +
-        ` data-bt="pick|rules|${pick}">${section.icon ? RULE_ICONS[section.icon] ?? '' : '+'}</button>${menu}</span>` +
+        ` data-bt="pick|rules|${pick}">${section.icon ? RULE_ICONS[section.icon]?.() ?? '' : '+'}</button>${menu}</span>` +
         `${textField('rules', section.key, 'title', section.title, 'Title', 'bt-grow')}</h3>` +
         textArea('rules', section.key, 'text', section.text, 'One rule per line, **bold**', Math.max(2, section.text.split('\n').length)) +
         `<button type="button" class="quiet-word remove" data-bt="unsection|rules|${section.key}"><span class="words">Delete section</span></button></section>`;
     }
     const lines = section.text.split('\n').map(line => line.trim()).filter(Boolean);
-    return `<section class="bt-rule-section"><h3>${section.icon ? `<span class="bt-rule-icon">${RULE_ICONS[section.icon] ?? ''}</span>` : ''}` +
+    return `<section class="bt-rule-section"><h3>${section.icon ? `<span class="bt-rule-icon">${RULE_ICONS[section.icon]?.() ?? ''}</span>` : ''}` +
       `${escapeForPage(section.title)}</h3><ul>${lines.map(line => `<li>${richText(line)}</li>`).join('')}</ul></section>`;
   }).join('');
   return `<section class="bt-rules">${bar}${heading}${sections}${editing ? addButton('section|rules|', 'Section') : ''}</section>`;
@@ -277,11 +298,9 @@ function rulesMarkup(view: PartView, ourState: number, theirState: number | null
 
 export interface BattleMapOptions {
   map: PartView;
-  rules: PartView;
   ourState: number;
   theirState: number | null;
   allianceColour: (tag: string) => string | null;
-  allianceTags: string[];
   // The snapshot shown (a minute of the day), null for the one in force now, or the first.
   time: number | null;
   // Minute of the day now on the battle day, null on any other day.
@@ -302,22 +321,36 @@ function snapshotAt(times: number[], minute: number): number {
   return found;
 }
 
-export function battleMapPage(options: BattleMapOptions): string {
-  const rules = rulesMarkup(options.rules, options.ourState, options.theirState, options.openPick);
-  const bar = draftsBar(options.map, 'No battle map yet.');
-  // The map is always there (her, 3 Dec), empty until one is published.
-  const content = contentOf(options.map) ?? {};
-  const editing = options.map.editing && Boolean(openDraftOf(options.map));
-  const data = mapOf(content, options.allianceColour);
+// The snapshot shown, for the page and for dragging on it.
+export function shownTime(content: DraftContent, options: { time: number | null; nowOfDay: number | null; extraTimes: number[] }, editing: boolean): number {
+  const data = mapOf(content, () => null, null);
   const times = Array.from(new Set([...data.times, ...(editing ? options.extraTimes : [])])).sort((left, right) => left - right);
   const now = options.nowOfDay !== null && options.nowOfDay >= BATTLE_START ? snapshotAt(times, options.nowOfDay) : null;
-  const shown = options.time !== null && times.includes(options.time) ? options.time : now ?? times[0];
+  return options.time !== null && times.includes(options.time) ? options.time : now ?? times[0];
+}
+
+// Event > Battle map: only the map (her, 3 Dec: "Battle map should be just map"), always there,
+// empty until one is published.
+export function battleMapPage(options: BattleMapOptions): string {
+  const bar = draftsBar(options.map, 'No battle map yet.');
+  const content = contentOf(options.map) ?? {};
+  const editing = options.map.editing && Boolean(openDraftOf(options.map));
+  const data = mapOf(content, options.allianceColour, options.theirState);
+  const times = Array.from(new Set([...data.times, ...(editing ? options.extraTimes : [])])).sort((left, right) => left - right);
+  const now = options.nowOfDay !== null && options.nowOfDay >= BATTLE_START ? snapshotAt(times, options.nowOfDay) : null;
+  const shown = shownTime(content, options, editing);
   const snapshots = times.length > 1 || editing ? '<div class="bt-snapshots">' + times.map(time => {
     const kind = now === null ? '' : time < now ? ' past' : time === now ? ' now' : ' next';
     return `<button type="button" class="bt-snapshot${kind}${time === shown ? ' on' : ''}" data-bt="time|map|${time}">${clock(time)}</button>`;
   }).join('') + '</div>' : '';
-  return `<div class="work-page bt-page bt-map-page">${rules}<section class="bt-map">${bar}` +
+  const brushTiles = editing && options.mode === 'areas' ? new Set(data.areas.find(area => area.id === options.brush)?.tiles ?? []) : null;
+  return `<div class="work-page bt-page bt-map-page"><section class="bt-map">${bar}` +
     (editing ? mapTools(data, options, shown) : '') +
-    `<div class="bt-map-frame">${mapSvg(data, shown, editing, editing && options.mode === 'players' ? options.selectedSpot : null)}${snapshots}</div>` +
+    `<div class="bt-map-frame">${mapSvg(data, shown, editing, editing && options.mode === 'players' ? options.selectedSpot : null, brushTiles)}${snapshots}</div>` +
     '</section></div>';
+}
+
+// Event > Rules: the SvS rules, the president's, on their own page.
+export function battleRulesPage(options: { rules: PartView; ourState: number; theirState: number | null; openPick: string | null }): string {
+  return `<div class="work-page bt-page bt-rules-page">${rulesMarkup(options.rules, options.ourState, options.theirState, options.openPick)}</div>`;
 }

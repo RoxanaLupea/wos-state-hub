@@ -9,9 +9,11 @@ import {
   publishDraft, watchBattle, type BattleDraft, type BattlePart, type PublishedPart, type DraftContent
 } from '../data/battle-drafts.ts';
 import { forgetPlayerSearch, playerSearchChoice } from './player-search.ts';
-import { type PartView } from './battle-common.ts';
+import { type PartView, pickChoices, sunfireLogo } from './battle-common.ts';
+import { joinerHeroes } from '../data/hero-list.ts';
+import { imageUrl } from './event-icon.ts';
 import { battlePlanPage, firstPlanEntries, rallyEntry, sectionEntry, setupEntry, ralliesOfSection, type Lead } from './battle-plan.ts';
-import { battleMapPage, firstRulesEntries, ruleSectionEntry, areaEntry, type SpotPlayer } from './battle-map.ts';
+import { battleMapPage, battleRulesPage, firstRulesEntries, ruleSectionEntry, areaEntry, sideTiles, shownTime, type Side, type SpotPlayer } from './battle-map.ts';
 
 export interface BattleContext {
   battleDate: string;
@@ -28,6 +30,8 @@ export interface BattleContext {
   alliances: { tag: string; colour: string | null }[];
   planTab: 'plan' | 'setup';
   mapMode: 'players' | 'areas';
+  // The state's hero generation: the heroes it has.
+  generation: number;
 }
 
 interface BattleState {
@@ -59,6 +63,9 @@ export function setBattleRedraw(draw: () => void): void {
   redraw = draw;
   // A change from someone else waits while a field is being typed in, then draws.
   document.addEventListener('focusout', () => window.setTimeout(() => { if (redrawWaiting && !typing()) { redrawWaiting = false; redraw(); } }, 0));
+  window.addEventListener('pointermove', moveDrag, { passive: false });
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', () => endDrag(null));
 }
 
 function typing(): boolean {
@@ -130,18 +137,29 @@ function partView(context: BattleContext, state: BattleState, part: BattlePart):
 export function svsPlanMarkup(context: BattleContext): string {
   current = context;
   const state = stateOf(context);
-  return battlePlanPage({ view: partView(context, state, 'plan'), tab: context.planTab, dayStart: context.dayStart, now: context.now, openPick });
+  return battlePlanPage({ view: partView(context, state, 'plan'), tab: context.planTab, dayStart: context.dayStart, now: context.now, openPick,
+    generation: context.generation, alliances: context.alliances });
+}
+
+function mapOptions(context: BattleContext) {
+  return { time: mapTime, nowOfDay: context.now >= context.dayStart && context.now < context.dayStart + 1440 ? context.now - context.dayStart : null,
+    extraTimes };
 }
 
 export function svsBattleMapMarkup(context: BattleContext): string {
   current = context;
   const state = stateOf(context);
-  const nowOfDay = context.now >= context.dayStart && context.now < context.dayStart + 1440 ? context.now - context.dayStart : null;
   return battleMapPage({
-    map: partView(context, state, 'map'), rules: partView(context, state, 'rules'), ourState: context.ourState, theirState: context.theirState,
-    allianceColour: tag => context.alliances.find(one => one.tag === tag)?.colour ?? null, allianceTags: context.alliances.map(one => one.tag),
-    time: mapTime, nowOfDay, mode: context.mapMode, brush, selectedSpot, extraTimes, openPick
+    map: partView(context, state, 'map'), ourState: context.ourState, theirState: context.theirState,
+    allianceColour: tag => context.alliances.find(one => one.tag === tag)?.colour ?? null,
+    ...mapOptions(context), mode: context.mapMode, brush, selectedSpot, openPick
   });
+}
+
+export function svsRulesMarkup(context: BattleContext): string {
+  current = context;
+  const state = stateOf(context);
+  return battleRulesPage({ rules: partView(context, state, 'rules'), ourState: context.ourState, theirState: context.theirState, openPick });
 }
 
 // ---------------------------------------------------------------------------
@@ -267,13 +285,17 @@ function act(action: string, part: BattlePart, first: string, second: string): b
     return choose(draft, part, first, second) || done();
   }
   switch (action) {
-    case 'firstlead': case 'pets': case 'unlead': {
+    case 'firstlead': case 'pets': case 'stance': case 'unlead': {
       const rally = entry(draft, first);
       const leads: Lead[] = Array.isArray(rally.leads) ? rally.leads : [];
       const index = Number(second);
       if (!leads[index]) return true;
       if (action === 'firstlead') leads.unshift(...leads.splice(index, 1));
       else if (action === 'pets') leads[index].pets = ((leads[index].pets ?? 0) + 1) % 3;
+      else if (action === 'stance') {
+        const stance = leads[index].stance;
+        leads[index].stance = stance === 'attack' ? 'defence' : stance === 'defence' ? undefined : 'attack';
+      }
       else leads.splice(index, 1);
       rally.leads = leads;
       void setEntry(draft, first, rally);
@@ -314,15 +336,21 @@ function act(action: string, part: BattlePart, first: string, second: string): b
       void setEntry(draft, first, setup);
       return done();
     }
-    case 'unarea': {
-      void setEntry(draft, 'area:' + first, null);
-      for (const [key, value] of Object.entries(content)) {
-        if ((key.startsWith('side:') || key.startsWith('tile:')) && value === first) void setEntry(draft, key, null);
-      }
-      if (brush === first) brush = '';
+    case 'unswap': {
+      const section = entry(draft, first);
+      section.swaps = Array.isArray(section.swaps) ? section.swaps : [];
+      section.swaps.splice(Number(second), 1);
+      void setEntry(draft, first, section);
       return done();
     }
-    case 'side': void setEntry(draft, 'side:' + first, brush || null); return done();
+    case 'area': {
+      const [key, value] = areaEntry(content);
+      brush = key.slice(5);
+      void setEntry(draft, key, value);
+      return done();
+    }
+    case 'unarea': void setEntry(draft, 'area:' + first, null); if (brush === first) brush = ''; return done();
+    case 'side': if (brush) giveTiles(draft, brush, sideTiles(first as Side), true); return done();
     case 'spotlead': case 'spotempty': case 'spotundo': {
       const [time, where] = first.split(':');
       const key = `spot:${time}:${where}`;
@@ -336,6 +364,19 @@ function act(action: string, part: BattlePart, first: string, second: string): b
     }
   }
   return false;
+}
+
+// Spots given to an area (taken from any other) or taken off it.
+function giveTiles(draft: BattleDraft, areaId: string, tiles: string[], give: boolean): void {
+  const wanted = new Set(tiles);
+  for (const key of Object.keys(draft.content)) {
+    if (!key.startsWith('area:') || !draft.content[key]) continue;
+    const area = entry(draft, key);
+    const before: string[] = Array.isArray(area.tiles) ? area.tiles : [];
+    let after = before.filter(tile => !wanted.has(tile));
+    if (key === 'area:' + areaId && give) after = [...after, ...tiles];
+    if (after.length !== before.length || key === 'area:' + areaId) { area.tiles = after; void setEntry(draft, key, area); }
+  }
 }
 
 // A choice in a pop-up pick.
@@ -360,15 +401,21 @@ function choose(draft: BattleDraft, part: BattlePart, pick: string, value: strin
     const section = entry(draft, sectionKey);
     section.icon = value;
     void setEntry(draft, sectionKey, section);
+  } else if (steps[0] === 'swapto') {
+    const sectionKey = steps[1] + ':' + steps[2];
+    const section = entry(draft, sectionKey);
+    if (Array.isArray(section.swaps) && section.swaps[Number(steps[3])]) section.swaps[Number(steps[3])].to = value;
+    void setEntry(draft, sectionKey, section);
+  } else if (steps[0] === 'owner') {
+    const areaKey = 'area:' + steps[1];
+    const area = entry(draft, areaKey);
+    area.owner = value;
+    void setEntry(draft, areaKey, area);
   } else if (pick === 'time') {
     const time = Number(value);
     if (!extraTimes.includes(time)) extraTimes.push(time);
     mapTime = time;
     selectedSpot = null;
-  } else if (pick === 'area') {
-    const [areaKey, entryValue] = areaEntry(draft.content, value);
-    brush = areaKey.slice(5);
-    void setEntry(draft, areaKey, entryValue);
   }
   redraw();
   return true;
@@ -381,15 +428,20 @@ export function battleClick(target: HTMLElement): boolean {
     openPick = null;
     if (!target.closest('[data-bt], [data-bt-tile]')) { redraw(); return Boolean(target.closest('.bt-page')); }
   }
+  for (const list of Array.from(document.querySelectorAll<HTMLElement>('.bt-typed .bt-pick:not([hidden])'))) {
+    if (!list.parentElement?.contains(target)) list.hidden = true;
+  }
   if (!target.closest('.bt-page')) return false;
+  if (Date.now() - dragEndedAt < 300) return true;
   const tile = target.closest<SVGElement>('[data-bt-tile]');
   if (tile && current) {
     const where = tile.dataset.btTile as string;
+    if (Date.now() - dragEndedAt < 300) return true;
     if (current.mapMode === 'areas') {
       const draft = openDraft('map');
-      if (draft) {
-        const key = 'tile:' + where;
-        void setEntry(draft, key, draft.content[key] === brush ? null : brush);
+      if (draft && brush) {
+        const has = Array.isArray(entry(draft, 'area:' + brush).tiles) && (entry(draft, 'area:' + brush).tiles as string[]).includes(where);
+        giveTiles(draft, brush, [where], !has);
       }
     } else selectedSpot = selectedSpot === where ? null : where;
     redraw();
@@ -405,6 +457,17 @@ const NUMBERS = new Set(['start', 'end', 'theirs']);
 
 // A field left or a choice picked on the Plan or Battle map page.
 export function battleChange(target: HTMLElement): boolean {
+  // A typed name emptied clears it; one not picked from the list goes back to what it was.
+  if (target instanceof HTMLInputElement && target.dataset.btSearch && target.closest('.bt-page')) {
+    const [kind, key, path] = (target.dataset.btSearch as string).split('|');
+    const draft = openDraft(kind === 'hero' ? 'plan' : 'map');
+    if (draft && !target.value.trim()) {
+      if (kind === 'hero') { const setup = entry(draft, key); setPath(setup, path, ''); void setEntry(draft, key, setup); }
+      else { const area = entry(draft, 'area:' + key); area.owner = ''; void setEntry(draft, 'area:' + key, area); }
+    }
+    window.setTimeout(() => { if (!document.activeElement?.closest('.bt-typed')) redraw(); }, 200);
+    return true;
+  }
   const field = target.closest<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('[data-bt-field], [data-bt-add]');
   if (!field || !field.closest('.bt-page')) return false;
   const adding = field.hasAttribute('data-bt-add');
@@ -421,15 +484,9 @@ export function battleChange(target: HTMLElement): boolean {
   if (!draft) return true;
   if (adding) {
     if (!raw) return true;
-    if (part === 'map' && key === 'areas') {
-      const [areaKey, value] = areaEntry(draft.content, raw);
-      brush = areaKey.slice(5);
-      void setEntry(draft, areaKey, value);
-    } else {
-      const setup = entry(draft, key);
-      setup[prop] = [...(Array.isArray(setup[prop]) ? setup[prop] : []), raw];
-      void setEntry(draft, key, setup);
-    }
+    const setup = entry(draft, key);
+    setup[prop] = [...(Array.isArray(setup[prop]) ? setup[prop] : []), raw];
+    void setEntry(draft, key, setup);
     redraw();
     return true;
   }
@@ -448,8 +505,37 @@ export function battleChange(target: HTMLElement): boolean {
   return true;
 }
 
+// The matches for a typed name: a joiner's hero (the state's generations and the epics), or an
+// area's holder (our alliances, or the opponent).
+function typedChoices(search: string, typed: string): string {
+  if (!current) return '';
+  const [kind, key, path] = search.split('|');
+  if (kind === 'hero') {
+    const found = joinerHeroes(current.generation, typed).slice(0, 8);
+    return pickChoices('plan', `hero:${key}:${path}`, found.map(hero => ({ value: hero.id, label: hero.name,
+      icon: hero.hasPicture ? `<img src="${imageUrl('heroes/' + hero.id)}" alt="">` : `<span class="bt-letter">${hero.name[0]}</span>` })));
+  }
+  const text = typed.trim().toLowerCase();
+  const tags = current.alliances.filter(one => one.tag.toLowerCase().includes(text)).slice(0, 7)
+    .map(one => ({ value: one.tag, label: one.tag, icon: `<i class="bt-dot" style="background: ${one.colour ?? '#8F9AB8'}"></i>` }));
+  const opponent = { value: 'opponent', label: `Opponent${current.theirState ? ' ' + current.theirState : ''}`, icon: sunfireLogo() };
+  return pickChoices('map', `owner:${key}`, [...tags, opponent]);
+}
+
+function showTyped(field: HTMLInputElement): void {
+  const list = field.parentElement?.querySelector<HTMLElement>('.bt-pick');
+  if (!list) return;
+  list.innerHTML = typedChoices(field.dataset.btSearch as string, field.value);
+  list.hidden = !list.innerHTML;
+}
+
+export function battleFocus(target: HTMLElement): void {
+  if (target instanceof HTMLInputElement && target.dataset.btSearch && target.closest('.bt-page')) showTyped(target);
+}
+
 // A section's time typed in the site's time box: its hidden field carries HH:MM.
 export function battleInput(target: HTMLElement): boolean {
+  if (target instanceof HTMLInputElement && target.dataset.btSearch) { showTyped(target); return true; }
   if (!(target instanceof HTMLInputElement) || target.type !== 'hidden' || !target.dataset.btField) return false;
   const [part, key, prop] = target.dataset.btField.split('|');
   const draft = openDraft(part as BattlePart);
@@ -463,12 +549,22 @@ export function battleInput(target: HTMLElement): boolean {
 
 // A player picked in a lead's or a spot's search box. Returns true when the box was one of these.
 export function battlePicked(key: string): boolean {
-  if (!key.startsWith('btlead|') && !key.startsWith('btspot|')) return false;
+  if (!key.startsWith('btlead|') && !key.startsWith('btspot|') && !key.startsWith('btswap|')) return false;
   const player = playerSearchChoice(key);
   forgetPlayerSearch(key);
   if (!player) return true;
   const picked = { name: player.name, id: player.id, ...(player.avatar ? { avatar: player.avatar } : {}) };
-  if (key.startsWith('btlead|')) {
+  if (key.startsWith('btswap|')) {
+    const sectionKey = key.slice(7);
+    const draft = openDraft('plan');
+    if (draft) {
+      const section = entry(draft, sectionKey);
+      section.swaps = [...(Array.isArray(section.swaps) ? section.swaps : []), { ...picked, to: '' }];
+      void setEntry(draft, sectionKey, section);
+      // Then the alliance they go to.
+      openPick = `swapto:${sectionKey}:${section.swaps.length - 1}`;
+    }
+  } else if (key.startsWith('btlead|')) {
     const rallyKey = key.slice(7);
     const draft = openDraft('plan');
     if (draft) {
@@ -483,4 +579,172 @@ export function battlePicked(key: string): boolean {
   }
   redraw();
   return true;
+}
+
+// ---------------------------------------------------------------------------
+// Dragging (her, 3 Dec: "rearrange sections or waves by dragging them, or move/swap leads on the map by
+// dragging them, so if I move one from a position to another position it should swap their places").
+// Waves and sections by their grip, as the Invites rows: the row lifts and follows, a line shows where
+// it lands. A section moved keeps its length and the times follow the new order from the first start.
+// On the map, a player dragged onto another spot swaps places with whoever is there, at the time shown.
+
+let dragEndedAt = 0;
+let carried: {
+  kind: string; key: string; element: HTMLElement | null; ghost: HTMLElement | null; startX: number; startY: number;
+  offsetY: number; moving: boolean; before: string | null; into: string | null; label: string
+} | null = null;
+
+export function battlePointerDown(event: PointerEvent): void {
+  if (!current || event.button > 0 || carried) return;
+  const target = event.target as Element;
+  if (!target.closest?.('.bt-page')) return;
+  const grip = target.closest('[data-bt-grip]');
+  if (grip) {
+    const element = grip.closest<HTMLElement>('[data-bt-drag]');
+    if (!element) return;
+    event.preventDefault();
+    const [kind, key] = (element.dataset.btDrag as string).split('|');
+    carried = { kind, key, element, ghost: null, startX: event.clientX, startY: event.clientY,
+      offsetY: event.clientY - element.getBoundingClientRect().top, moving: false, before: null, into: null, label: '' };
+    lift();
+    return;
+  }
+  const tile = target.closest<SVGElement>('[data-bt-tile]');
+  if (tile && current.mapMode === 'players') {
+    const draft = openDraft('map');
+    if (!draft) return;
+    const where = tile.dataset.btTile as string;
+    const player = spotAt(draft, shownTime(draft.content, mapOptions(current), true), where);
+    if (!player) return;
+    carried = { kind: 'spot', key: where, element: null, ghost: null, startX: event.clientX, startY: event.clientY, offsetY: 0,
+      moving: false, before: null, into: null, label: player.name };
+  }
+}
+
+function lift(): void {
+  if (!carried) return;
+  carried.moving = true;
+  if (carried.element) {
+    const box = carried.element.getBoundingClientRect();
+    const ghost = carried.element.cloneNode(true) as HTMLElement;
+    ghost.classList.add('bt-lifted');
+    ghost.removeAttribute('data-bt-drag');
+    ghost.removeAttribute('data-bt-section');
+    ghost.style.cssText = `left: ${box.left}px; top: ${box.top}px; width: ${box.width}px;`;
+    carried.element.closest('.bt-page')?.appendChild(ghost);
+    carried.element.classList.add('bt-carried');
+    carried.ghost = ghost;
+  } else {
+    const ghost = document.createElement('div');
+    ghost.className = 'bt-map-ghost';
+    ghost.textContent = carried.label;
+    document.querySelector('.bt-page')?.appendChild(ghost);
+    carried.ghost = ghost;
+  }
+}
+
+function moveDrag(event: PointerEvent): void {
+  if (!carried) return;
+  if (!carried.moving) {
+    if (Math.hypot(event.clientX - carried.startX, event.clientY - carried.startY) < 8) return;
+    lift();
+  }
+  event.preventDefault();
+  const ghost = carried.ghost;
+  if (!ghost) return;
+  if (carried.kind === 'spot') { ghost.style.left = event.clientX + 'px'; ghost.style.top = event.clientY + 'px'; }
+  else ghost.style.top = (event.clientY - carried.offsetY) + 'px';
+  for (const line of Array.from(document.querySelectorAll('.bt-land'))) line.remove();
+  const under = document.elementsFromPoint(event.clientX, event.clientY);
+  if (carried.kind === 'spot') {
+    const tile = under.find(one => one.matches?.('[data-bt-tile]')) as SVGElement | undefined;
+    carried.into = tile?.dataset.btTile ?? null;
+    return;
+  }
+  const section = under.map(one => one.closest?.('[data-bt-section]')).find(Boolean) as HTMLElement | undefined;
+  carried.into = section?.dataset.btSection ?? null;
+  carried.before = null;
+  if (!section) return;
+  const line = document.createElement('div');
+  line.className = 'bt-land';
+  if (carried.kind === 'rally') {
+    const rows = Array.from(section.querySelectorAll<HTMLElement>('[data-bt-drag^="rally|"]')).filter(row => row !== carried?.element);
+    const before = rows.find(row => { const box = row.getBoundingClientRect(); return event.clientY < box.top + box.height / 2; });
+    carried.before = before ? (before.dataset.btDrag as string).split('|')[1] : null;
+    if (before) before.before(line); else (rows[rows.length - 1] ?? section.querySelector('.bt-time'))?.after(line);
+  } else {
+    const box = section.getBoundingClientRect();
+    const above = event.clientY < box.top + box.height / 2;
+    if (above) { carried.before = carried.into; section.before(line); }
+    else {
+      const next = section.nextElementSibling as HTMLElement | null;
+      carried.before = next?.dataset.btSection ?? null;
+      section.after(line);
+    }
+  }
+}
+
+function endDrag(event: PointerEvent | null): void {
+  if (!carried) return;
+  const done = carried;
+  carried = null;
+  done.ghost?.remove();
+  done.element?.classList.remove('bt-carried');
+  for (const line of Array.from(document.querySelectorAll('.bt-land'))) line.remove();
+  if (!done.moving) return;
+  dragEndedAt = Date.now();
+  if (!event || !done.into) { redraw(); return; }
+  if (done.kind === 'rally') dropWave(done.key, done.into, done.before);
+  else if (done.kind === 'section') dropSection(done.key, done.before);
+  else if (done.kind === 'spot') dropSpot(done.key, done.into);
+  redraw();
+}
+
+function dropWave(rallyKey: string, sectionKey: string, beforeKey: string | null): void {
+  const draft = openDraft('plan');
+  if (!draft) return;
+  const order = ralliesOfSection(draft.content, sectionKey).filter(key => key !== rallyKey);
+  const at = beforeKey ? order.indexOf(beforeKey) : -1;
+  order.splice(at < 0 ? order.length : at, 0, rallyKey);
+  order.forEach((key, position) => {
+    const rally = entry(draft, key);
+    if (rally.order !== position || rally.section !== sectionKey) { rally.order = position; rally.section = sectionKey; void setEntry(draft, key, rally); }
+  });
+}
+
+function dropSection(sectionKey: string, beforeKey: string | null): void {
+  const draft = openDraft('plan');
+  if (!draft || sectionKey === beforeKey) return;
+  const sections = Object.keys(draft.content).filter(key => key.startsWith('section:') && draft.content[key])
+    .map(key => ({ key, value: entry(draft, key) })).sort((left, right) => Number(left.value.start) - Number(right.value.start));
+  if (!sections.length) return;
+  const first = Number(sections[0].value.start) || 720;
+  const moved = sections.find(one => one.key === sectionKey);
+  if (!moved) return;
+  const order = sections.filter(one => one.key !== sectionKey);
+  const at = beforeKey ? order.findIndex(one => one.key === beforeKey) : -1;
+  order.splice(at < 0 ? order.length : at, 0, moved);
+  let start = first;
+  for (const one of order) {
+    const length = Math.max(15, Number(one.value.end) - Number(one.value.start));
+    if (one.value.start !== start || one.value.end !== start + length) {
+      one.value.start = start;
+      one.value.end = start + length;
+      void setEntry(draft, one.key, one.value);
+    }
+    start += length;
+  }
+}
+
+function dropSpot(from: string, to: string): void {
+  if (!current || from === to) return;
+  const draft = openDraft('map');
+  if (!draft) return;
+  const time = shownTime(draft.content, mapOptions(current), true);
+  const moving = spotAt(draft, time, from);
+  const there = spotAt(draft, time, to);
+  if (!moving) return;
+  void setEntry(draft, `spot:${time}:${to}`, moving);
+  void setEntry(draft, `spot:${time}:${from}`, there ?? (time === 720 ? null : { empty: true }));
+  selectedSpot = to;
 }

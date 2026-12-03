@@ -324,6 +324,25 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   editing now follows notes/standards/editing.md: Edit swaps the same layout to the site's small glass boxes (svs-field)
   in the page's own sizes, Save goes back; "+ Wave"; a wave's kind, Earlier, Later and Delete in the site's pop-up pick,
   heroes, snapshot times, areas and rule icons too; times in the site's time box; the map is drawn even when empty.
+- Her changes (3 Dec, 14:49 and 14:53), built:
+  - Swaps are a lead going to another alliance, picked (lead from the player search, then the alliance), not text.
+  - Lead heroes keep the state's generation: newest generation first, each infantry, lancer, marksman
+    (src/data/hero-list.ts; Gen 15-17 classes not known yet, Gen 0 = epics). Joiners are typed and searched, limited
+    to the state's generations and the epics.
+  - Each lead shows two marks: pets (paw, 1h) and whether they start with attack or defence (drawn sword or shield).
+  - The section's time is on top of the section, not in a column on the left. Main waves use the Sunfire Castle logo,
+    counters the attack icon, drawn as the site's buttons are.
+  - Battle map is only the map; the rules are their own page, Event > Rules (Claude's reading of "Battle map should be
+    just map", to confirm with her).
+  - Map areas are defined by the planners: "+ Area", tap spots to add or take them off, or add a whole side
+    (North-West, North-East, South-East, South-West: the turrets as the game names them, North at the top); each held
+    by an alliance typed in, or the opponent. Each side has 40 spots, the border spots shared out going round.
+  - Rule icons drawn: pin (location), Sunfire Castle logo, battle (crossed swords), global (globe); the maker picks.
+  - Waves and sections are dragged by their grip (a section keeps its length, the times follow the new order); on
+    the map a player dragged onto another spot swaps places with whoever is there, at the time shown.
+  - Choice tabs keep their place when another is picked (every page that uses them).
+- Open (her, 3 Dec): a lead or junior lead role for people, "the people who will mostly be in these plans and first rows
+  at castle, and they'll be the ones moving each time for buffs too". Asked how it should work.
 - The battle map is not on the Plan page: "The rules and the map go separately" (her, 3 Dec). The Battle map page
   holds the map and the SvS rules.
 - Designed for the computer too, and from the player's side (her, 3 Dec): a player needs the leads, the rally with

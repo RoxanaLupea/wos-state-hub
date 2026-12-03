@@ -181,6 +181,8 @@ visible, not plain text dumped on the page. The look: notes/standards/page-style
 ## Rules of the repo
 
 - A commit message is one short sentence.
+- A commit of only notes, records, tools or SQL publishes nothing (deploy.yml paths-ignore), so nobody is asked to
+  reload (her, 3 Dec: "It shouldn't tell us to reload the site every time we make a commit with notes").
 - TypeScript 5: loop over Array.from(...), never over a NodeList.
 - tools/render/data/ holds a copy of the database and is never committed; the repo is public.
 - Keep notes/work.md and the Jira tickets up to date after every push and whenever the work changes.
