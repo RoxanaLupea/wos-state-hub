@@ -208,6 +208,13 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   it holds the battle setup (her "setup draft" post): the troop ratio (infantry/lancer/marksmen); the rally leads'
   heroes for attack and for defence; the joiners' heroes; and notes wherever the planner adds one (her example:
   weaker leads can use another hero). Heroes' pictures are in public/images/heroes (Seo Yoon and Patrick missing).
+- Plans are kept: every battle's plan stays recorded to look back at what was used ("It's not an information we want
+  to lose"). A new battle's plan starts from the last one; the planners reset it or change what needs adjusting.
+  Notes can be added to any part.
+- Designed for the computer too, and from the player's side (her, 3 Dec): a player needs the leads, the rally with
+  priority (the lead with pets; maybe a note that the highest troops go to it) and the joiners' heroes to send. Her
+  idea for the layout: 3 big sections, or by time, or left and right: the rallies, leads, schedule and pets on the
+  left, the joiners on the right.
 
 ## Packs and special events schedule
 
