@@ -115,6 +115,7 @@ import { watchForNewVersion } from './ui/new-version.ts';
 import { problemPanel } from './ui/problem-panel.ts';
 import { imageUrl, installIconFallback } from './ui/event-icon.ts';
 import { fitBarLabels, layoutBars, sizeLanes } from './ui/layout-bars.ts';
+import { startAppWorker } from './app-worker.ts';
 
 // The browser's own scroll memory is off from the very start, before it can put a
 // reloaded page back where it was (the site places every scroll itself).
@@ -5210,3 +5211,4 @@ async function start(): Promise<void> {
 }
 
 void start();
+startAppWorker();

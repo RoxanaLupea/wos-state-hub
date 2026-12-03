@@ -1,0 +1,63 @@
+// Keeps the site on the phone so the app opens fast (Roxanne, 3 Dec: "something fast to open it instead of
+// working with a tab"). The page itself is always fetched fresh first, so every push shows at once; the built
+// code files never change once published (their names change instead), so they are kept; pictures are shown
+// from the copy and refreshed in the background. Data from the database is never kept here.
+const CACHE = 'state-hub-v1';
+
+self.addEventListener('install', () => self.skipWaiting());
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(names => Promise.all(names.filter(name => name !== CACHE).map(name => caches.delete(name))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (request.mode === 'navigate') {
+    // The page: fresh from the network, the kept copy only when offline.
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          const copy = response.clone();
+          caches.open(CACHE).then(cache => cache.put('/', copy));
+          return response;
+        })
+        .catch(() => caches.match('/'))
+    );
+    return;
+  }
+
+  if (url.pathname.startsWith('/assets/')) {
+    // Built code and styles: kept once loaded.
+    event.respondWith(
+      caches.match(request).then(kept => kept || fetch(request).then(response => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then(cache => cache.put(request, copy));
+        }
+        return response;
+      }))
+    );
+    return;
+  }
+
+  if (url.pathname.startsWith('/images/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/fonts/')) {
+    // Pictures: the kept copy at once, refreshed in the background.
+    event.respondWith(
+      caches.open(CACHE).then(cache => cache.match(request).then(kept => {
+        const fresh = fetch(request).then(response => {
+          if (response.ok) cache.put(request, response.clone());
+          return response;
+        }).catch(() => kept);
+        return kept || fresh;
+      }))
+    );
+  }
+});

@@ -223,3 +223,9 @@ her-pictures/<folder>/.
 - events/christmas.png: the Christmas tree with a gold star, from her picture without glow (sent 3 Dec 00:10,
   her-pictures/christmas/2026-12-03-christmas-logo-no-glow.jpg; the first one, with glow, cut badly). Cut in sticker mode,
   then the shadow under the pot taken off by hand (its tan edge too). Her: "Ok, push". Christmas event logo.
+
+# App icon (3 Dec 2026), in public/icons/, not checked yet
+
+Her clean picture (screenshots branch, her-pictures/app-icon/2026-12-03-app-icon.png), resized, not cut:
+icon-512, icon-192, apple-touch-icon (180), favicon-48, favicon-32. maskable-512 is her picture at 82% on its own
+top-edge colour, so Android's tightest circle keeps "1458" whole.
