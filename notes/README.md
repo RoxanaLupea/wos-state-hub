@@ -18,7 +18,7 @@ holds only what is particular to it, and names the event it is built like.
   calendar, event-panel (head, tabs, notes), timeline, rewards, shops-and-packs, results, alliance-times,
   game-data (where dates and facts come from), page-style, visual-language, review-checklist (run before
   showing her anything).
-- notes/pages/: transfers, fortress, player-page, state-page, map.
+- notes/pages/: alliance-page, transfers, fortress, player-page, state-page, map.
 - notes/events/: one file per event that has decisions or game rules of its own.
 - notes/what-this-is.md: purpose, scale, who may do what, how the code is organised.
 

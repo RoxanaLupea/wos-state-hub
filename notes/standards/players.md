@@ -148,3 +148,7 @@ Exalted only on FC10 (confirmed 22 Nov). Not confirmed: skill levels 0 to 3.
   player, even if they move. The record will just say their old alliance ... try to match all the names we have in
   places to actual IDs"). Matches are shown to her before any ID is written.
 - Every spot showing a user shows them as the game does: picture and in-game name, never plain text (27 Nov).
+- A player who uses the site (has an account linked to them) gets a tiny link mark right after their name, everywhere a
+  player is shown (Roxanne, 3 Dec: "those who are using the app will have the link thing. So I think this should be a
+  generic rule wherever we are displaying a player. If they are connected, they will have the link thingy tiny after
+  their name").
