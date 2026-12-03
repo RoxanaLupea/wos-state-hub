@@ -251,6 +251,8 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   so players can be added to the tiles.
 - Map areas (her, 3 Dec): "The split can be made on every diagonal, my split was unusual because it was one alliance
   and then the rest of the state, but we should be able to add 2 or more alliances and select which tiles are for them".
+- Map over time (her, 3 Dec): "on a timeline, someone might leave and someone else might come so they would swap
+  places".
 - The battle map is not on the Plan page: "The rules and the map go separately" (her, 3 Dec). The Battle map page
   holds the map and the SvS rules.
 - Designed for the computer too, and from the player's side (her, 3 Dec): a player needs the leads, the rally with
