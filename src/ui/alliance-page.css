@@ -73,6 +73,8 @@
   color: color-mix(in srgb, var(--e2) 35%, #FFFFFF); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .alliance-page .ap-slot b { font-family: var(--tag-font); font-size: 1.3em; font-weight: 800; line-height: 1.1; color: #FFFFFF;
   font-variant-numeric: tabular-nums; }
+.alliance-page .ap-slot b small { margin-left: 0.3em; font-family: var(--font); font-size: 0.48em; font-weight: 700; letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.65); }
 
 /* ---------------------------------------------------------------- the members */
 

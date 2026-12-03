@@ -104,7 +104,7 @@ import {
 } from './ui/working-pages.ts';
 import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.ts';
 import { evenColour } from './ui/even-colour.ts';
-import { FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, pageById, sectionNav, shownSubPages, topBar, type CalendarView } from './ui/shell.ts';
+import { FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, pageById, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
 import { pagePlan } from './ui/page-plan.ts';
 import { battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, svsPlanMarkup, type BattleContext } from './ui/battle-planning.ts';
 import { playerPage } from './ui/player-page.ts';
@@ -1749,11 +1749,14 @@ function viewedAllianceId(): string | null {
 
 // The controls that belong to the open page, shown in the page head.
 function pageControls(openPage: string, subPage: string): string {
-  if (openPage === 'alliance' && (subPage === 'times' || subPage === 'members') && isAdmin(person)) {
+  // The alliance's Times: the time swap (her, 3 Dec: "make it clear that is UTC and swap to my time"), and for an
+  // admin the alliance picker on Times and Members.
+  if (openPage === 'alliance' && (subPage === 'times' || subPage === 'members')) {
     const mains = alliancesStillHere(alliances).filter(one => !one.mainAllianceId);
     const viewed = viewedAllianceId();
     const viewedMain = alliances.find(one => one.id === viewed)?.mainAllianceId ?? viewed ?? '';
-    return choiceRow('alliance-view', mains.map(one => [one.id, one.tag] as [string, string]), viewedMain);
+    const picker = isAdmin(person) ? choiceRow('alliance-view', mains.map(one => [one.id, one.tag] as [string, string]), viewedMain) : '';
+    return picker + (subPage === 'times' ? timeSwapButton() : '');
   }
   if (openPage === 'transfers' && subPage === 'timeline') return predictionsControlsMarkup();
   if ((openPage === 'state' && subPage === 'leaderboards') || (openPage === 'event' && subPage === 'side-by-side')) {

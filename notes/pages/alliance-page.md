@@ -57,6 +57,8 @@ Her words, as she gave them, then what was built.
   people"); Members shows the main alliance only, with no title over it.
 - The R5: "the card is bigger. Bigger picture, bigger name, everything ... equal to 2 of the other cards."
 - Power: not the biggest, but not tiny: "80 is still good enough" (80% of the name).
+- "Kuju is not Kuju. Kuju is Crazy Joe": no CJ on the card. "I need a way to make it clear that is UTC and swap to my
+  time": the calendar's time swap (UTC / Mine) above Times, and a small UTC after each hour in game time.
 - Records: pick an event and show its result cards (Foundry, Alliance Championship...); "If we don't have any results,
   then we don't display the tab." To build.
 

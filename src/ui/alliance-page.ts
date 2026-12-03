@@ -13,7 +13,7 @@
 // it never stretches them.
 import './alliance-page.css';
 import { logoColors, eventTypeName, eventTypeShortName } from '../data/catalog.ts';
-import { clockText } from '../calendar/time-mode.ts';
+import { clockText, showsLocalTime } from '../calendar/time-mode.ts';
 import { minutesFromTime } from '../calendar/days.ts';
 import { escapeForPage } from './escape.ts';
 import { eventIcon, imageUrl } from './event-icon.ts';
@@ -143,8 +143,11 @@ export function allianceMembersPage(context: WorkContext, familyIds: string[]): 
 const EVENT_ORDER = ['bear', 'foundry', 'canyon', 'crazy-joe', 'mercenaries'];
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
+// Bear Hunt and Crazy Joe by their names (her, 3 Dec: "Kuju is not Kuju. Kuju is Crazy Joe" — no CJ), the others
+// by their short names.
 function eventWords(eventTypeId: string): string {
-  return eventTypeId === 'bear' ? eventTypeName('bear') : eventTypeShortName(eventTypeId) || eventTypeName(eventTypeId);
+  return eventTypeId === 'bear' || eventTypeId === 'crazy-joe' ? eventTypeName(eventTypeId)
+    : eventTypeShortName(eventTypeId) || eventTypeName(eventTypeId);
 }
 
 function slotWords(schedule: Schedule): string {
@@ -166,7 +169,9 @@ function eventRows(allianceId: string, schedules: Schedule[]): string {
       .map(one => {
         const words = slotWords(one);
         const hour = one.startTimeUtc ? clockText(minutesFromTime(one.startTimeUtc)) : '—';
-        return `<span class="ap-slot">${words ? `<i>${escapeForPage(words)}</i>` : ''}<b>${escapeForPage(hour)}</b></span>`;
+        // In game time the hour says so, small and in capitals after it (notes/standards/alliance-times.md).
+        const utc = one.startTimeUtc && !showsLocalTime() ? '<small>UTC</small>' : '';
+        return `<span class="ap-slot">${words ? `<i>${escapeForPage(words)}</i>` : ''}<b>${escapeForPage(hour)}${utc}</b></span>`;
       }).join('');
     return `<div class="ap-event" style="--e1: ${escapeForPage(colours.dark)}; --e2: ${escapeForPage(colours.light)}">` +
       `<span class="ap-event-head"><span class="ap-event-icon">${eventIcon(eventTypeId)}</span>` +

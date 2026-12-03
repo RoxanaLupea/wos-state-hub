@@ -277,17 +277,23 @@ export interface ToolbarOptions {
 // views, Filters and UTC, with Today's pin after the date only when today is out of
 // sight; Today and Filters are their icons alone, and a week's title has no year. On a
 // computer: the month, the pin and the arrows after it on the left, the views, UTC and
+// The time swap: the word says which time is shown (UTC or Mine); tapping it swaps to the other. The other word sits
+// unseen in the same place, so the button is as wide as the wider of the two and nothing moves when the time is
+// swapped (owner, 25 Nov). One button for every page that shows times: the calendar and the alliance's Times.
+export function timeSwapButton(): string {
+  const mode = currentTimeMode();
+  const timeWord = mode === 'game' ? 'UTC' : 'Mine';
+  const otherWord = mode === 'game' ? 'Mine' : 'UTC';
+  return `<button type="button" class="quiet-button time-word" data-time-mode="${mode === 'game' ? 'local' : 'game'}"` +
+    ` title="${mode === 'game' ? 'Game time (UTC). Tap for your own time.' : 'Your own time. Tap for game time (UTC).'}">${SWAP_ICON}` +
+    `<span class="time-word-box"><span class="shown">${timeWord}</span><span aria-hidden="true">${otherWord}</span></span></button>`;
+}
+
 // Filters on the right. Nothing is boxed: the open view is bright with a line under it.
 export function calendarToolbar(options: ToolbarOptions): string {
-  const mode = currentTimeMode();
   const viewButton = (id: CalendarView) =>
     `<button type="button" class="view-icon" data-view="${id}" aria-pressed="${options.view === id}"` +
     ` aria-label="${VIEW_NAMES[id]}" title="${VIEW_NAMES[id]}">${VIEW_ICONS[id]}</button>`;
-  // The word says which time is shown; tapping it swaps to the other.
-  const timeWord = mode === 'game' ? 'UTC' : 'Mine';
-  // The other word sits unseen in the same place, so the button is as wide as the wider
-  // of the two and nothing moves when the time is swapped (owner, 25 Nov).
-  const otherWord = mode === 'game' ? 'Mine' : 'UTC';
   // The pin back to today, directly after the date and only while today is out of sight,
   // as on the Invites page, on the phone and the computer alike (Roxanne, 26 Nov).
   const today = options.todayInView ? ''
@@ -304,8 +310,7 @@ export function calendarToolbar(options: ToolbarOptions): string {
         <span class="step-controls">${today}<button type="button" class="step-arrow" data-step="-1" aria-label="Previous">${ARROW_LEFT}</button>` +
     `<button type="button" class="step-arrow" data-step="1" aria-label="Next">${ARROW_RIGHT}</button></span>
       </div>
-      <button type="button" class="quiet-button time-word" data-time-mode="${mode === 'game' ? 'local' : 'game'}"` +
-    ` title="${mode === 'game' ? 'Game time (UTC). Tap for your own time.' : 'Your own time. Tap for game time (UTC).'}">${SWAP_ICON}<span class="time-word-box"><span class="shown">${timeWord}</span><span aria-hidden="true">${otherWord}</span></span></button>
+      ${timeSwapButton()}
     </div>
     <div class="toolbar-views">
       <div class="view-icons" role="group" aria-label="Calendar view">${viewButton('week')}${viewButton('month')}${YEAR_VIEW_SHOWN ? viewButton('year') : ''}</div>
