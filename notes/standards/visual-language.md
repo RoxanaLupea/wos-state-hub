@@ -61,6 +61,9 @@ The State Hub fox, from her picture (screenshots branch, her-pictures/app-icon/2
 - Built by tools/icons/trace_logo.py (the outline), then tools/icons/mesh_logo.py (the colours).
 - Where each goes (her, 3 Dec): iPhone and Android, logo-colour-light.svg on the page background as on the page.
   Chrome tab, favicon.svg: the fox alone in colour, dark on a light browser, light on a dark one.
+  The page picks it by the browser's mode (src/tab-icon.ts). Chrome on Android's pink active tab card also gets the
+  light fox; the site cannot tell its card is active. Left as it is (her, 3 Dec: "I think this is a very particular
+  thing").
 
 ## Pages
 
