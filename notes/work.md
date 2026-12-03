@@ -10,9 +10,11 @@ file whenever something here changes. She tells you what to do next; do only tha
 - NOW / NEXT UP cards: full names, what doesn't fit its line shrinks to 9 px (WSH-67, live 2 Dec). Redesign later: WSH-68.
 
 - SvS Castle Battle planning (3 Dec): availability pop-up decided; Plan page accepted (PC; phone: 2 tabs, Plan and
-  Ratio & joiners); Battle map accepted (laptop mockup), refined after it's built. Ready to build, in parts: roles
-  (battle planner, president) and player search; drafts, publishing, live editing; availability pop-up and Attendance;
-  Plan page; Battle map page. Nothing built yet. Detail: notes/events/svs.md, "Castle Battle planning".
+  Ratio & joiners); Battle map accepted (laptop mockup), refined after it's built. Built in parts. Done, committed,
+  not pushed: roles (battle planner; president = last Sunfire Castle's, her 3 Dec) and player search (already covered
+  every alliance); drafts, publishing, live editing (data only: supabase/battle-roles.sql and battle-drafts.sql,
+  tested in a rolled-back transaction, not in the database until her yes). The Roles page change is local only (her,
+  3 Dec: "the admin page is not designed yet"). Next: availability pop-up and Attendance; Plan page; Battle map page. Detail: notes/events/svs.md, "Castle Battle planning".
 
 ## Next, when she says (her decisions already taken)
 
