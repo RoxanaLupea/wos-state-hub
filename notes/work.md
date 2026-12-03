@@ -9,6 +9,9 @@ file whenever something here changes. She tells you what to do next; do only tha
 - Harvests and Feasts is done (2 Dec); what it left open: notes/events/harvests-and-feasts.md.
 - NOW / NEXT UP cards: full names, what doesn't fit its line shrinks to 9 px (WSH-67, live 2 Dec). Redesign later: WSH-68.
 
+- SvS Castle Battle planning (3 Dec): availability pop-up decided; Attendance, Plan and Battle map discussed, nothing
+  built. Plan page design not settled: notes/events/svs.md, "Castle Battle planning".
+
 ## Next, when she says (her decisions already taken)
 
 - Armament and Officer Project, ask her (3 Dec: "next time I'll see them on or you estimate them, tell me to check if

@@ -223,6 +223,11 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   alliance: both alliances rally on the castle, and when we hold it we swap, "if we swap, because sometimes we might
   attack with what we defend. Sometimes only the lead with the pets will use the defense ratio, and all the rest
   will use the attack."
+- Later mockups (3 Dec, in a copy, never in the repo): plan on the left, attack and defence compact on the right;
+  one row per wave with its leads side by side. Her verdict: "the best you've did so far", but "the plan is a bunch
+  of names ... we are just gonna read a bunch of names", "it's still a fucking list of names". Also from her: leads
+  show as picture and in-game name (as Invites); two counter waves must not look the same; who has pets in each
+  round must follow one clear pattern; names not big. Still open: a plan that is not a list of names.
 - Designed for the computer too, and from the player's side (her, 3 Dec): a player needs the leads, the rally with
   priority (the lead with pets; maybe a note that the highest troops go to it) and the joiners' heroes to send. Her
   idea for the layout: 3 big sections, or by time, or left and right: the rallies, leads, schedule and pets on the
