@@ -271,6 +271,8 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   can edit. The site has no live updates yet and no battle roles yet (only named on page-plan.ts placeholders).
   Who edits (her, 3 Dec): "Only battle planners, the president can edit the rules": battle planners edit the plans and
   the map; the rules are edited by the president.
+- Picking players (her, 3 Dec): few people will be on the site at first, so the planners pick from everyone in the
+  state, not only those who answered the availability.
 - Drafts and publishing (her, 3 Dec): players never see the changes live, only what is published. The battle roles
   work on drafts: a draft can be collaborative (2 or more people on it at once) or individual, so there can be 2 maps
   and 2 drafts to pick from; the final one is published and everyone else sees it. From when work starts until it is
