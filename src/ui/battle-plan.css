@@ -27,19 +27,30 @@
 .bt-note b, .bt-swap b, .bt-reserves b, .bt-card-note b { color: var(--text); }
 .bt-swap .bt-ally { color: var(--text); }
 
-/* A rally: its icon and label, then the leads; the first, the main lead, in bold. */
-.bt-rally { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: baseline; min-height: 28px; }
-.bt-kind { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-faint); white-space: nowrap; }
-.bt-kind svg, .bt-kind .bt-logo { width: 15px; height: 15px; flex: none; position: relative; top: 2px; }
-.bt-leads { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-size: 15px; min-width: 0; }
-.bt-lead { color: var(--plan-main); white-space: nowrap; }
-.bt-rally.counter .bt-lead { color: var(--plan-counter); }
-.bt-lead.first { font-weight: 700; }
-.bt-pets { display: inline-flex; align-items: baseline; gap: 2px; margin-left: 4px; font-style: normal; color: var(--pet); }
-.bt-paw { width: 12px; height: 12px; fill: currentColor; position: relative; top: 1px; }
-.bt-pets em { font-style: normal; font-size: 12px; font-weight: 700; }
-.bt-stance { display: inline-flex; margin-left: 3px; font-style: normal; }
-.bt-stance .bt-drawn { width: 13px; height: 13px; position: relative; top: 1px; }
+/* A wave: its icon on the left (a counter carries its number), then its leads on one line, each a picture
+   and an in-game name (her, 3 Dec: "They should be fitting in one row. And have the pictures too"). On a phone
+   the picture stands over the name and the names shorten when they must; on a computer they sit side by side. */
+.bt-rally { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; column-gap: 8px; padding: 4px 0; }
+.bt-kind { display: inline-flex; align-items: flex-end; gap: 1px; color: var(--text-faint); }
+.bt-kind > svg, .bt-kind > .bt-logo, .bt-kind-btn > svg:not(.bt-chev), .bt-kind-btn > .bt-logo { width: 18px; height: 18px; flex: none; }
+.bt-kind em, .bt-kind-btn em { font-style: normal; font-size: 10px; font-weight: 800; color: var(--text-muted); line-height: 1; }
+.bt-leads { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 76px)); gap: 6px; min-width: 0; }
+.bt-lead { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+.bt-pic { position: relative; width: 36px; height: 36px; flex: none; border-radius: 25%; background: rgba(255, 255, 255, 0.10);
+  display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: var(--text-muted); }
+.bt-pic > img { width: 100%; height: 100%; border-radius: 25%; object-fit: cover; }
+.bt-name { max-width: 100%; padding: 0; border: none; background: none; font: inherit; font-size: 12.5px; color: var(--plan-main);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bt-rally.counter .bt-name { color: var(--plan-counter); }
+.bt-lead.first .bt-name { font-weight: 800; }
+.bt-badge { position: absolute; right: -6px; display: inline-flex; align-items: center; gap: 1px; padding: 1px 2px; border-radius: 6px;
+  background: #18213A; font-style: normal; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); }
+.bt-badge.bt-pets { bottom: -5px; color: var(--pet); }
+.bt-badge.bt-stance { top: -5px; }
+.bt-badge .bt-paw { width: 10px; height: 10px; }
+.bt-badge em { font-style: normal; font-size: 9px; font-weight: 800; }
+.bt-badge .bt-drawn { width: 11px; height: 11px; }
+.bt-paw { fill: currentColor; }
 .bt-reserves { margin: 14px 0 0 14px; font-size: 14px; color: var(--text-muted); }
 
 /* The setups: Attack, Defence and any other the planners add. */
@@ -77,16 +88,16 @@
   .bt-sec { padding: 14px 20px 14px 24px; }
   .bt-time b { font-size: 22px; }
   .bt-time span { font-size: 17px; }
-  .bt-stance .bt-drawn { width: 15px; height: 15px; }
-  .bt-kind svg, .bt-kind .bt-logo { width: 18px; height: 18px; }
   .bt-swap { font-size: 16px; margin-bottom: 6px; }
   .bt-note { font-size: 16px; }
-  .bt-rally { grid-template-columns: 140px minmax(0, 1fr); min-height: 35px; }
-  .bt-kind { font-size: 15px; gap: 9px; }
-  .bt-leads { font-size: 19px; gap: 4px 26px; }
-  .bt-paw { width: 14px; height: 14px; }
-  .bt-pets em { font-size: 14px; }
   .bt-reserves { font-size: 16px; margin-left: 24px; }
+  .bt-rally { grid-template-columns: 30px minmax(0, 1fr); column-gap: 12px; }
+  .bt-kind > svg, .bt-kind > .bt-logo, .bt-kind-btn > svg:not(.bt-chev), .bt-kind-btn > .bt-logo { width: 22px; height: 22px; }
+  .bt-leads { display: flex; flex-wrap: nowrap; gap: 26px; }
+  .bt-lead { flex-direction: row; gap: 9px; }
+  .bt-lead.editing { flex-wrap: wrap; }
+  .bt-pic { width: 34px; height: 34px; }
+  .bt-name { font-size: 17px; }
   .bt-card { padding: 24px 22px 20px; gap: 12px; }
   .bt-card-head h3 { font-size: 18px; }
   .bt-ratio { gap: 16px; }
@@ -108,20 +119,13 @@
 .bt-kind-btn { display: inline-flex; align-items: center; gap: inherit; padding: 0; border: none; background: none; font: inherit;
   color: inherit; cursor: pointer; white-space: nowrap; }
 .bt-chev { width: 11px; height: 11px; margin-left: -2px; opacity: 0.7; }
-.bt-lead-edit { display: inline-flex; align-items: baseline; }
-.bt-lead-edit .bt-lead { padding: 0; border: none; background: none; font: inherit; cursor: pointer; }
-.bt-rally.counter .bt-lead-edit .bt-lead { color: var(--plan-counter); }
 .bt-pet-pick { display: inline-flex; align-items: baseline; gap: 2px; margin-left: 4px; padding: 0; border: none; background: none;
   font: inherit; cursor: pointer; color: var(--pet); opacity: 0.3; }
 .bt-pet-pick.p1, .bt-pet-pick.p2 { opacity: 1; }
-.bt-pet-pick em { display: none; font-style: normal; font-size: 0.8em; font-weight: 700; }
-.bt-pet-pick.p2 em { display: inline; }
-.bt-lead-edit .bt-icon-btn { align-self: center; width: 18px; height: 18px; }
 .bt-stance-pick { display: inline-flex; margin-left: 3px; padding: 0; border: none; background: none; cursor: pointer; opacity: 0.3; align-self: center; }
 .bt-stance-pick.on { opacity: 1; }
 .bt-stance-pick .bt-drawn { width: 14px; height: 14px; }
 .bt-swap-one .bt-icon-btn { width: 18px; height: 18px; }
-.bt-search { display: inline-block; width: 7.5em; font-size: 0.9em; }
 .bt-search .svs-field { width: 100%; }
 .bt-sec-acts { display: flex; align-items: center; gap: 18px; margin-top: 2px; }
 .bt-percent { width: 2.4em; text-align: right; }
@@ -137,11 +141,21 @@
 .bt-grip { display: inline-flex; width: 16px; height: 16px; margin-right: 2px; color: var(--text-faint); cursor: grab; touch-action: none;
   align-self: center; flex: none; }
 .bt-grip svg { width: 16px; height: 16px; }
-.bt-rally.editing .bt-kind { margin-left: -2px; }
 .bt-carried { opacity: 0.35; }
 .bt-lifted { position: fixed; z-index: 60; pointer-events: none; margin: 0; background: rgba(24, 33, 58, 0.92); border-radius: 6px;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55); }
 .bt-land { height: 2px; margin: 1px 0; border-radius: 1px; background: var(--section); }
-/* A wave being edited: room for its grip and the pop-up's chevron, the leads still on one line. */
-.bt-rally.editing { grid-template-columns: 116px minmax(0, 1fr); }
-@media (min-width: 1000px) { .bt-rally.editing { grid-template-columns: 164px minmax(0, 1fr); } }
+
+/* A wave being edited: the same line of leads, each with its paw, its mark and take off under its name; a lead is
+   added on the line under. */
+.bt-rally.editing { grid-template-columns: 58px minmax(0, 1fr); align-items: start; }
+.bt-wave { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.bt-lead.editing .bt-name { cursor: pointer; }
+.bt-lead-acts { display: inline-flex; align-items: center; }
+.bt-lead-acts .bt-icon-btn { width: 20px; height: 20px; }
+.bt-add-lead { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.bt-search { display: inline-block; width: 8.5em; font-size: 13.5px; }
+.bt-refused { font-size: 12.5px; color: var(--notice-red); }
+.bt-pet-pick { margin-left: 0; align-items: center; width: 20px; height: 20px; justify-content: center; }
+.bt-pet-pick .bt-paw { width: 14px; height: 14px; }
+.bt-stance-pick { margin-left: 0; width: 20px; height: 20px; justify-content: center; align-items: center; }

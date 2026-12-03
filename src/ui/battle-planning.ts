@@ -58,6 +58,8 @@ let mapTime: number | null = null;
 let extraTimes: number[] = [];
 // The pop-up pick open (a wave's kind, a hero, a time, an area, a rule's icon).
 let openPick: string | null = null;
+// A lead not added because they are already in a wave of that time block, with the words shown under it.
+let refused: { rally: string; words: string } | null = null;
 
 export function setBattleRedraw(draw: () => void): void {
   redraw = draw;
@@ -138,7 +140,7 @@ export function svsPlanMarkup(context: BattleContext): string {
   current = context;
   const state = stateOf(context);
   return battlePlanPage({ view: partView(context, state, 'plan'), tab: context.planTab, dayStart: context.dayStart, now: context.now, openPick,
-    generation: context.generation, alliances: context.alliances });
+    generation: context.generation, alliances: context.alliances, refused });
 }
 
 function mapOptions(context: BattleContext) {
@@ -239,6 +241,7 @@ function act(action: string, part: BattlePart, first: string, second: string): b
   if (!current) return false;
   const state = stateOf(current);
   if (action !== 'delete') state.deleteAsked = null;
+  refused = null;
   if (action === 'open') { state.open[part] = first ? Number(first) : null; state.editing[part] = false; selectedSpot = null; redraw(); return true; }
   if (action === 'edit') { state.editing[part] = true; redraw(); return true; }
   if (action === 'save') {
@@ -377,6 +380,20 @@ function giveTiles(draft: BattleDraft, areaId: string, tiles: string[], give: bo
     if (key === 'area:' + areaId && give) after = [...after, ...tiles];
     if (after.length !== before.length || key === 'area:' + areaId) { area.tiles = after; void setEntry(draft, key, area); }
   }
+}
+
+// A lead holds one row, in one wave at one time (her, 3 Dec): the wave of the same time block that
+// already has this player, by its label, or null.
+function waveHolding(draft: BattleDraft, rallyKey: string, player: { id?: string; name: string }): string | null {
+  const section = String(entry(draft, rallyKey).section ?? '');
+  let counters = 0;
+  for (const key of ralliesOfSection(draft.content, section)) {
+    const rally = entry(draft, key);
+    const label = rally.kind === 'counter' ? 'Counter ' + (++counters) : rally.kind === 'handover' ? 'Handover' : 'Main';
+    const leads: Lead[] = Array.isArray(rally.leads) ? rally.leads : [];
+    if (leads.some(lead => (player.id && lead.id ? lead.id === player.id : lead.name === player.name))) return label;
+  }
+  return null;
 }
 
 // A choice in a pop-up pick.
@@ -567,7 +584,10 @@ export function battlePicked(key: string): boolean {
   } else if (key.startsWith('btlead|')) {
     const rallyKey = key.slice(7);
     const draft = openDraft('plan');
-    if (draft) {
+    refused = null;
+    const already = draft ? waveHolding(draft, rallyKey, picked) : null;
+    if (already) refused = { rally: rallyKey, words: `${picked.name} is already in ${already} at this time.` };
+    else if (draft) {
       const rally = entry(draft, rallyKey);
       rally.leads = [...(Array.isArray(rally.leads) ? rally.leads : []), picked];
       void setEntry(draft, rallyKey, rally);

@@ -15,6 +15,7 @@ import { imageUrl } from './event-icon.ts';
 import { choiceRow } from './data-table.ts';
 import { playerSearchField } from './player-search.ts';
 import { GRIP_ICON } from './invite-row.ts';
+import { pictureOf } from './player-profile.ts';
 import { heroById, leadHeroes } from '../data/hero-list.ts';
 import type { DraftContent } from '../data/battle-drafts.ts';
 import {
@@ -119,32 +120,39 @@ function kindLabels(rallies: Rally[]): string[] {
   return rallies.map(rally => rally.kind === 'counter' ? 'Counter ' + (++counters) : KIND_WORDS[rally.kind]);
 }
 
-// After a lead: the paw when they pop pets ("1h" when one hour is left), then attack or defence.
-function leadMarks(lead: Lead): string {
-  const pets = lead.pets ? `<i class="bt-pets">${PAW}${lead.pets === 2 ? '<em>1h</em>' : ''}</i>` : '';
-  const stance = lead.stance && STANCE_ICONS[lead.stance] ? `<i class="bt-stance" title="${lead.stance === 'attack' ? 'Attack' : 'Defence'}">${STANCE_ICONS[lead.stance]}</i>` : '';
-  return pets + stance;
+// A lead: picture and in-game name (as Invites), the first of a wave its main lead in bold. On the
+// picture, the paw when they pop pets ("1h" when one hour is left) and attack or defence (her, 3 Dec).
+// A wave's leads all stand on one line: on a phone each is a picture over its name.
+function leadPicture(lead: Lead): string {
+  const pets = lead.pets ? `<i class="bt-badge bt-pets">${PAW}${lead.pets === 2 ? '<em>1h</em>' : ''}</i>` : '';
+  const stance = lead.stance && STANCE_ICONS[lead.stance]
+    ? `<i class="bt-badge bt-stance" title="${lead.stance === 'attack' ? 'Attack' : 'Defence'}">${STANCE_ICONS[lead.stance]}</i>` : '';
+  return `<span class="bt-pic">${pictureOf(lead.avatar ?? null, lead.name)}${pets}${stance}</span>`;
 }
 
 function leadsShown(rally: Rally): string {
-  return rally.leads.map((lead, index) =>
-    `<span class="bt-lead${index === 0 ? ' first' : ''}">${escapeForPage(lead.name)}${leadMarks(lead)}</span>`).join('');
+  return `<span class="bt-leads" style="--n: ${Math.max(rally.leads.length, 1)}">` + rally.leads.map((lead, index) =>
+    `<span class="bt-lead${index === 0 ? ' first' : ''}">${leadPicture(lead)}<span class="bt-name">${escapeForPage(lead.name)}</span></span>`).join('') +
+    '</span>';
 }
 
-// Editing a wave's leads in place: a tap on a name makes it the main lead; the paw goes none,
-// pets, 1h; the mark goes none, attack, defence.
-function leadsEdited(rally: Rally): string {
-  const chips = rally.leads.map((lead, index) => {
+// Editing a wave's leads in place, the same line: a tap on a name makes it the main lead; under it the
+// paw (none, pets, 1h), the mark (none, attack, defence) and take off. A lead is added on the line under.
+function leadsEdited(rally: Rally, refused: string): string {
+  const cells = rally.leads.map((lead, index) => {
     const where = `plan|${rally.key}|${index}`;
-    return '<span class="bt-lead-edit">' +
-      `<button type="button" class="bt-lead${index === 0 ? ' first' : ''}" data-bt="firstlead|${where}" title="Make the main lead">${escapeForPage(lead.name)}</button>` +
-      `<button type="button" class="bt-pet-pick p${lead.pets ?? 0}" data-bt="pets|${where}" title="Pets: none, pets, 1h left">${PAW}<em>1h</em></button>` +
+    return `<span class="bt-lead editing${index === 0 ? ' first' : ''}">${leadPicture(lead)}` +
+      `<button type="button" class="bt-name" data-bt="firstlead|${where}" title="Make the main lead">${escapeForPage(lead.name)}</button>` +
+      '<span class="bt-lead-acts">' +
+      `<button type="button" class="bt-pet-pick p${lead.pets ?? 0}" data-bt="pets|${where}" title="Pets: none, pets, 1h left">${PAW}</button>` +
       `<button type="button" class="bt-stance-pick${lead.stance ? ' on' : ''}" data-bt="stance|${where}" title="Starts with: none, attack, defence">` +
       `${lead.stance ? STANCE_ICONS[lead.stance] : ATTACK_ICON}</button>` +
-      iconButton('unlead|' + where, REMOVE_ICON, 'Take off') + '</span>';
+      iconButton('unlead|' + where, REMOVE_ICON, 'Take off') + '</span></span>';
   }).join('');
-  return chips + playerSearchField({ key: 'btlead|' + rally.key, shown: null, placeholder: 'Add a lead', label: 'Add a lead',
-    className: 'bt-search', fieldClass: 'svs-field' });
+  return `<span class="bt-leads" style="--n: ${Math.max(rally.leads.length, 1)}">${cells}</span>` +
+    '<span class="bt-add-lead">' + playerSearchField({ key: 'btlead|' + rally.key, shown: null, placeholder: 'Add a lead', label: 'Add a lead',
+      className: 'bt-search', fieldClass: 'svs-field' }) +
+    (refused ? `<span class="bt-refused">${escapeForPage(refused)}</span>` : '') + '</span>';
 }
 
 export interface AllianceLook { tag: string; colour: string | null }
@@ -172,13 +180,17 @@ function swapsMarkup(section: Section, editing: boolean, alliances: AllianceLook
       fieldClass: 'svs-field' }) + '</p>';
 }
 
-function sectionMarkup(section: Section, editing: boolean, timing: string, openPick: string | null, alliances: AllianceLook[]): string {
+function sectionMarkup(section: Section, editing: boolean, timing: string, openPick: string | null, alliances: AllianceLook[],
+  refused: { rally: string; words: string } | null): string {
   const labels = kindLabels(section.rallies);
+  let counters = 0;
   const rows = section.rallies.map((rally, index) => {
     const tone = rally.kind === 'counter' ? 'counter' : 'main';
+    // Only the wave's icon on the left (her, 3 Dec: "We're wasting space on the left"); a counter carries its number.
+    const number = rally.kind === 'counter' ? `<em>${++counters}</em>` : '';
+    const icon = `${KIND_ICONS[rally.kind]()}${number}`;
     if (!editing) {
-      return `<div class="bt-rally ${tone}"><span class="bt-kind">${KIND_ICONS[rally.kind]()}<span>${labels[index]}</span></span>` +
-        `<span class="bt-leads">${leadsShown(rally)}</span></div>`;
+      return `<div class="bt-rally ${tone}"><span class="bt-kind" title="${labels[index]}">${icon}</span>${leadsShown(rally)}</div>`;
     }
     const pick = 'kind:' + rally.key;
     const menu = openPick === pick ? pickMenu('plan', pick, [
@@ -186,8 +198,8 @@ function sectionMarkup(section: Section, editing: boolean, timing: string, openP
       { value: 'up', label: 'Earlier', icon: UP_ICON }, { value: 'down', label: 'Later', icon: DOWN_ICON },
       { value: 'delete', label: 'Delete wave', icon: REMOVE_ICON, remove: true }]) : '';
     return `<div class="bt-rally ${tone} editing" data-bt-drag="rally|${rally.key}"><span class="bt-kind bt-pick-at">${GRIP}` +
-      `<button type="button" class="bt-kind-btn" data-bt="pick|plan|${pick}">${KIND_ICONS[rally.kind]()}<span>${labels[index]}</span>${CHEVRON}</button>${menu}</span>` +
-      `<span class="bt-leads">${leadsEdited(rally)}</span></div>`;
+      `<button type="button" class="bt-kind-btn" data-bt="pick|plan|${pick}" title="${labels[index]}">${icon}${CHEVRON}</button>${menu}</span>` +
+      `<span class="bt-wave">${leadsEdited(rally, refused?.rally === rally.key ? refused.words : '')}</span></div>`;
   }).join('');
   if (!editing) {
     return `<section class="bt-sec${timing ? ' ' + timing : ''}"><h3 class="bt-time"><b>${clock(section.start)}</b><span>– ${clock(section.end)}</span></h3>` +
@@ -270,6 +282,8 @@ export interface PlanPageOptions {
   // The state's hero generation: the heroes it has.
   generation: number;
   alliances: AllianceLook[];
+  // A lead not added: already in a wave at that time (her, 3 Dec: "be in only one wave at one time").
+  refused: { rally: string; words: string } | null;
 }
 
 export function battlePlanPage(options: PlanPageOptions): string {
@@ -283,7 +297,7 @@ export function battlePlanPage(options: PlanPageOptions): string {
     const start = options.dayStart + section.start;
     const end = options.dayStart + section.end;
     const timing = options.now >= end ? 'past' : options.now >= start ? 'now' : '';
-    return sectionMarkup(section, editing, timing, options.openPick, options.alliances);
+    return sectionMarkup(section, editing, timing, options.openPick, options.alliances, options.refused);
   }).join('');
   const reserves = editing
     ? `<p class="bt-reserves">${textField('plan', 'reserves', '', plan.reserves, 'Reserves, e.g. Reserves, pets saved for a gap: **Boom**', 'bt-grow')}</p>`

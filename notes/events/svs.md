@@ -346,6 +346,13 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   not be on the site ("it doesn't need them to be on the site for us to use them, or like mark who has to go where").
   Players who are on the site will later see what is for them by their role ("on your timeline, you have to go to
   this alliance to get this buff, or you are in this plan"): "that will be defined later" (Jira).
+  Not set in Attendance (her, 3 Dec: "it's a role that carries for all events, so this is not an SvS thing. All events
+  and forts and all of that"). Where it is set: asked.
+- A lead holds one row, in one wave at one time (her, 3 Dec): a player already in a wave of the same time block is
+  not added; the words "<name> is already in <wave> at this time." show under that wave.
+- A wave's leads fit on one line, with their pictures (her, 3 Dec: "They should be fitting in one row. And have the
+  pictures too. We're wasting space on the left"): only the wave's icon on the left (a counter with its number); each
+  lead a picture and name, the paw and attack/defence marks on the picture; on a phone the picture over the name.
 - The battle map is not on the Plan page: "The rules and the map go separately" (her, 3 Dec). The Battle map page
   holds the map and the SvS rules.
 - Designed for the computer too, and from the player's side (her, 3 Dec): a player needs the leads, the rally with
