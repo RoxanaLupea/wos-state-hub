@@ -255,6 +255,19 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   places".
   The planners set when people swap spots, in 15-minute steps; the map shows a snapshot only at the times when a
   change exists (her, 3 Dec: "we only show snapshots when changes do exist").
+- Nothing is between the turrets (her, 3 Dec): the whole square between the four turrets is empty, spots only outside
+  it, so the map shows exactly what is available. Her example is followed as drawn: names on the spots, the areas
+  coloured as she coloured them (deeper near the castle), nothing added.
+- The areas will most likely be split at the corners (her, 3 Dec): the borders run from the turrets to the map's
+  corners. The grid lines show on every spot, coloured ones too. "We want it to look game-like".
+- The rules as she posts them (her Discord post, 23 May, screenshots branch her-pictures/svs/2026-05-23-rules-post-1060-vs-1175.png):
+  a title with the SvS icon, "SvS RULES - <state> vs <state>"; sections LOCATION, BATTLE, OTHER, each with an icon; bullets
+  with the key words in bold. Her words on my plain list (3 Dec): "yours look like shit"; follow her post.
+- Rules, her decisions (3 Dec): no SvS logo in the title; "1458 vs <state>" in blue and red as on other pages
+  (ours, theirs); she provides the pictures for the sections (location, battle, other). Not a fixed list: the planners
+  add as many sections as they want, each a title with as many rules under it, and bold what they want ("these are
+  going to be written"). Everything on the page is edited in place, the map included.
+- The map's snapshots sit on the right side of the map (her, 3 Dec).
 - Battle map page layout (her, 3 Dec): the SvS rules on the left, the map on the right, taking more than half the space.
 - The battle map is not on the Plan page: "The rules and the map go separately" (her, 3 Dec). The Battle map page
   holds the map and the SvS rules.
