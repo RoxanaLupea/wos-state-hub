@@ -7,7 +7,8 @@ Writes:
   made deep and strong, the sky blue pulled toward royal blue, for light backgrounds): fox and STATE HUB.
 - fox-colour-light.svg and fox-colour-dark.svg: the fox alone, the same colours.
 - favicon.svg, the Chrome tab: the fox alone, dark on a light browser, light on a dark one (her ask, 3 Dec). A tab
-  shows it at 16-32 px, so its mesh is coarser and the file stays small.
+  shows it at 16-32 px, so its mesh is coarser and the file stays small. favicon-dark.svg and favicon-light.svg: the
+  same in one tone each, for the page to pick (src/tab-icon.ts).
 """
 import re, sys, colorsys
 import numpy as np, cv2
@@ -130,3 +131,11 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="{fox_box}">
 <g id="l" stroke-width="1.5" clip-path="url(#o)">{grouped(corners, light)}</g>
 </svg>'''
 open(f'{OUT}/favicon.svg', 'w').write(svg); print('favicon.svg', len(corners), 'pieces,', len(svg)//1024, 'KB')
+# The same tab icon in one tone each: the page picks one by the browser's mode (src/tab-icon.ts), because Chrome on
+# Android does not apply the mode inside favicon.svg (her screenshot, 3 Dec: the dark fox on a dark browser).
+for tone, colours in (('dark', dark_of(light)), ('light', light)):
+    one = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="{fox_box}">
+<defs><clipPath id="o"><path fill-rule="evenodd" clip-rule="evenodd" d="{tab_path}"/></clipPath></defs>
+<g stroke-width="1.5" clip-path="url(#o)">{grouped(corners, colours)}</g>
+</svg>'''
+    open(f'{OUT}/favicon-{tone}.svg', 'w').write(one); print(f'favicon-{tone}.svg', len(one)//1024, 'KB')

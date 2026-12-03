@@ -116,6 +116,7 @@ import { problemPanel } from './ui/problem-panel.ts';
 import { imageUrl, installIconFallback } from './ui/event-icon.ts';
 import { fitBarLabels, layoutBars, sizeLanes } from './ui/layout-bars.ts';
 import { startAppWorker } from './app-worker.ts';
+import { startTabIcon } from './tab-icon.ts';
 import { watchInstall, installOffered, installApp } from './app-install.ts';
 
 // The browser's own scroll memory is off from the very start, before it can put a
@@ -5218,5 +5219,6 @@ async function start(): Promise<void> {
 
 void start();
 startAppWorker();
+startTabIcon();
 // Redraws only once the page with its menu is drawn; before that, the first drawing picks the offer up.
 watchInstall(() => { if (document.querySelector('.account-menu-wrap')) draw(); });
