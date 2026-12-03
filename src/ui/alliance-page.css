@@ -1,0 +1,66 @@
+/* My alliance > Overview: the banner, then the members as cards (src/ui/alliance-page.ts). Hierarchy by type
+   weight, size and space; the cards are soft surfaces with no borders. */
+
+/* The banner: the logo, the tag over the name, the leader, and the alliance's facts. Washed with its own colour. */
+.alliance-page .ab { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 14px 18px;
+  padding: 20px; border-radius: 22px;
+  background: linear-gradient(115deg, color-mix(in srgb, var(--ab, var(--accent)) 38%, transparent), transparent 78%), var(--glass); }
+.alliance-page .ab-logo { width: 76px; height: 76px; display: flex; align-items: center; justify-content: center; }
+.alliance-page .ab-logo img { width: 100%; height: 100%; object-fit: contain; }
+.alliance-page .ab-logo span { font-size: 40px; font-weight: 800; color: var(--text); }
+.alliance-page .ab-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.alliance-page .ab-tag { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: var(--ab, var(--text-muted)); }
+.alliance-page .ab-name { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.15; color: var(--text);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.alliance-page .ab-leader { display: flex; align-items: center; gap: 7px; margin-top: 6px; font-size: 14px; font-weight: 600;
+  color: var(--text-muted); min-width: 0; }
+.alliance-page .ab-leader-pic { width: 22px; height: 22px; flex: none; border-radius: 25%; overflow: hidden; display: flex;
+  align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: var(--text); background: var(--glass-strong); }
+.alliance-page .ab-leader-pic img { width: 100%; height: 100%; object-fit: cover; }
+.alliance-page .ab-facts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.alliance-page .ab-fact { display: flex; flex-direction: column; gap: 1px; }
+.alliance-page .ab-fact i { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-faint); }
+.alliance-page .ab-fact b { font-size: 17px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* The members: two cards to a row on a phone, three on a computer. */
+.alliance-page .am-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.alliance-page .am-card { display: grid; grid-template-columns: 36px minmax(0, 1fr); grid-template-areas: "pic who" "stats stats";
+  align-items: center; gap: 8px 9px; padding: 10px 11px; border-radius: 14px; background: var(--glass); min-width: 0; }
+.alliance-page .am-pic { grid-area: pic; width: 36px; height: 36px; border-radius: 25%; overflow: hidden; display: flex;
+  align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: var(--text); background: var(--glass-strong); }
+.alliance-page .am-pic > img { width: 100%; height: 100%; object-fit: cover; }
+.alliance-page .am-who { grid-area: who; display: flex; flex-direction: column; min-width: 0; }
+.alliance-page .am-name { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.alliance-page .am-copy { padding: 0; border: none; background: none; font: inherit; text-align: left; cursor: pointer;
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color 0.2s; }
+.alliance-page .am-name .am-copy { font-size: 14px; font-weight: 700; color: var(--text); }
+.alliance-page .am-copy.am-id { font-size: 11px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.alliance-page .am-copy.copied { color: var(--accent); }
+.alliance-page .am-name .on-site-name { display: flex; flex: none; opacity: 0.6; }
+.alliance-page .am-name .on-site-name .lk { width: 11px; height: 11px; }
+.alliance-page .am-name .on-site-name .lk g { stroke: var(--text-muted); }
+.alliance-page .am-stats { grid-area: stats; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.alliance-page .am-power { font-size: 15px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+.alliance-page .am-fc { display: flex; }
+.alliance-page .am-fc img { height: 18px; }
+.alliance-page .am-troops { display: none; gap: 4px; }
+.alliance-page .am-troops .tp { width: 30px; height: 32px; }
+.alliance-page .am-troops .tp .p { height: 30px; }
+.alliance-page .am-troops .tp .f { height: 12px; top: -1px; left: -3px; }
+.alliance-page .am-troops .tp .sk { transform: scale(0.85); transform-origin: left bottom; }
+
+/* A computer: the banner's facts beside the name, three cards to a row, and the three troop types instead of the FC. */
+@media (min-width: 1000px) {
+  .alliance-page .ab { grid-template-columns: 96px minmax(0, 1fr) auto; padding: 26px 30px; }
+  .alliance-page .ab-logo { width: 96px; height: 96px; }
+  .alliance-page .ab-name { font-size: 32px; }
+  .alliance-page .ab-facts { grid-column: auto; justify-content: flex-end; gap: 14px 34px; }
+  .alliance-page .ab-fact { align-items: flex-end; }
+  .alliance-page .ab-fact b { font-size: 20px; }
+  .alliance-page .am-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .alliance-page .am-card { grid-template-columns: 40px minmax(0, 1fr); padding: 12px 14px; }
+  .alliance-page .am-pic { width: 40px; height: 40px; }
+  .alliance-page .am-fc { display: none; }
+  .alliance-page .am-troops { display: flex; }
+}

@@ -1,7 +1,7 @@
 import './ui/tokens.css';
 import './ui/layout.css';
 import { watchSheetDrags } from './ui/sheet-drag.ts';
-import { allianceById, allianceFamilyOf, allianceTag, alliancesStillHere, loadAlliances, rememberAlliances, type Alliance } from './data/alliances.ts';
+import { allianceFamilyOf, allianceTag, alliancesStillHere, loadAlliances, rememberAlliances, type Alliance } from './data/alliances.ts';
 import {
   loadFortAssignments, loadRallyLeads, loadBuffAllocations,
   type FortAssignment, type RallyLead, type BuffAllocation
@@ -32,7 +32,8 @@ import {
 import {
   predictionsPage, predictionsControls, type PredictionsOptions
 } from './ui/predictions.ts';
-import { allianceTimesPage, statePage } from './ui/state-page.ts';
+import { statePage } from './ui/state-page.ts';
+import { allianceOverviewPage } from './ui/alliance-page.ts';
 import { loadDateChanges, loadSchedules, loadSettings } from './data/schedules.ts';
 import {
   categoryOf, dayNameOf, eventStepsByEventType, eventTypeById, eventTypeColor, eventTypeName, eventTypeShortName, eventTypeStageName, wholeEventTypeOf,
@@ -2464,8 +2465,7 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'state'
         ? '<div class="work-page">' + statePage({ stateNumber: STATE_NUMBER, alliances: alliancesStillHere(alliances), schedules }) +
           svsHistorySection(workContext()) + sunfireHistorySection(workContext()) + '</div>' :
-      view.openPage === 'alliance' && subPage === 'times'
-        ? allianceTimesPage(view.myAllianceId ? allianceById(view.myAllianceId) : undefined, schedules) :
+      view.openPage === 'alliance' && subPage === 'overview' ? allianceOverviewPage(workContext(), schedules) :
       view.openPage === 'transfers' && subPage === 'timeline' ? predictionsMarkup() :
       view.openPage === 'transfers' && subPage === 'invites' ? invitesPage(invitesContext()) :
       view.openPage === 'transfers' && subPage === 'records' ? recordsPage(invitesContext()) :
@@ -2776,6 +2776,15 @@ function handleClicks(event: MouseEvent): void {
     return;
   }
   if (handlePlayerPicks(target)) return;
+
+  // A name or an ID copied with a tap; it shows in the accent colour for a moment.
+  const copyButton = target.closest<HTMLElement>('[data-copy-text]');
+  if (copyButton) {
+    void navigator.clipboard?.writeText(copyButton.dataset.copyText ?? '').catch(() => undefined);
+    copyButton.classList.add('copied');
+    window.setTimeout(() => copyButton.classList.remove('copied'), 1200);
+    return;
+  }
 
   const myAllianceButton = target.closest<HTMLElement>('[data-my-alliance]');
   if (myAllianceButton) {

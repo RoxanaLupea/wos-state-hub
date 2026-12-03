@@ -30,7 +30,7 @@ export const DETAILS_ICON = '<svg class="edit-icon" viewBox="0 0 24 24" aria-hid
 const OPEN_ICON = '<svg class="edit-icon" viewBox="0 0 24 24" aria-hidden="true">' + gradient('row-open-colour', 'var(--section)') +
   '<g fill="none" stroke="url(#row-open-colour)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
   '<path d="M10 3.5H7A3.5 3.5 0 0 0 3.5 7v10A3.5 3.5 0 0 0 7 20.5h10a3.5 3.5 0 0 0 3.5-3.5v-3"/><path d="M14.5 3.5h6v6"/><path d="M20.5 3.5L11.5 12.5"/></g></svg>';
-const LINK_ICON = '<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"' +
+export const LINK_ICON = '<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"' +
   ' stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4.5 4.5 0 0 0 6.4.4l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/>' +
   '<path d="M14 10.5a4.5 4.5 0 0 0-6.4-.4l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></g></svg>';
 const COPY_ICON = '<svg class="cp" viewBox="0 0 24 24" aria-hidden="true">' + gradient('copy-colour', 'var(--section)') +

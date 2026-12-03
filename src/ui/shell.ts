@@ -65,8 +65,9 @@ export const PAGES: Page[] = [
   // The state at a glance, and its leaderboards (Roxanne, 29 Nov).
   { id: 'state', label: 'State', pages: [{ id: 'overview', label: 'Overview' }, { id: 'leaderboards', label: 'Leaderboards' }] },
   {
+    // Overview is the alliance's own page: banner, event times and members (Roxanne, 3 Dec); it took over Times.
     id: 'alliance', label: 'My alliance', pages: [
-      { id: 'times', label: 'Times' },
+      { id: 'overview', label: 'Overview' },
       { id: 'members', label: 'Members' },
       { id: 'academies', label: 'Academies' },
       { id: 'results', label: 'Results' },

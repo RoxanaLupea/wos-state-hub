@@ -59,6 +59,12 @@ function timeLines(times: AllianceTime[]): string {
   }).join('') + '</div>';
 }
 
+// One alliance's times as lines, or nothing when it has none; the alliance's own page shows them too.
+export function allianceTimeLines(allianceId: string, schedules: Schedule[]): string {
+  const times = timesOf(allianceId, schedules);
+  return times.length ? timeLines(times) : '';
+}
+
 function part(title: string, body: string): string {
   return `<section class="work-section"><div class="work-head"><h2>${escapeForPage(title)}</h2></div>${body}</section>`;
 }
@@ -95,14 +101,4 @@ export function statePage(options: StatePageOptions): string {
     `${options.alliances.length - mains.length} academ${options.alliances.length - mains.length === 1 ? 'y' : 'ies'}. ` +
     'Times are the ones each alliance runs its own events at.</p>') +
     `<div class="alliance-parts">${blocks}</div>`;
-}
-
-// One alliance's times on their own, for the My alliance page.
-export function allianceTimesPage(alliance: Alliance | undefined, schedules: Schedule[]): string {
-  if (!alliance) {
-    return '<div class="work-page">' + part('My alliance', '<p class="work-empty">Pick your alliance to see its times.</p>') + '</div>';
-  }
-  const times = timesOf(alliance.id, schedules);
-  return '<div class="work-page">' + part(alliance.tag + ' · ' + alliance.name,
-    times.length ? timeLines(times) : '<p class="work-empty">This alliance has no times of its own yet.</p>') + '</div>';
 }
