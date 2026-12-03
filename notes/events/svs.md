@@ -232,7 +232,8 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   discussing a page layout that is easy to read for the user. That means that we can have 4 names one after another
   if they're not all big text in the same bubble that says nothing and only makes me look for a name in ... 4 by how
   many things that look the same." A plain page layout, no diagrams.
-- Plan layout accepted (her "Ok", 3 Dec; mockup at her laptop size, rendered in /tmp, not in the repo): plan on the
+- Plan layout accepted (her "Ok", 3 Dec; the mockup she accepted, 1920 x 1080: screenshots branch
+  svs/2026-12-03-plan-page-pc-mockup-accepted.png): plan on the
   left, Attack and Defence cards on the right as her mock. A section per time block: start time big, end time under
   it. Under it one row per rally, in landing order: a small icon and label (Main, Counter 1..n, Handover), then the
   leads as plain text, no bubbles or borders; the first name is the rally's main lead, in bold; colour shows only the
