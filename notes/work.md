@@ -41,6 +41,8 @@ file whenever something here changes. She tells you what to do next; do only tha
 - Artisan's Trove Charms chests: each pack its own (iron, silver, gold, red, blue), from her 12 pictures (3 Dec).
 - Parked (3 Dec): Icefire Warhymn League, branch wip-icefire: redo its timeline on TAL's model; on her yes merge (Jira WSH-59). Its dates
   come from her 1252 account; whether 1458 runs it the same days is not known.
+- Parked, she explains it when we get there (3 Dec, "Next one is in like 4 months"): Hellfire's availability, where
+  players rank the best times from those on offer and set priorities. Side by side for Hellfire: WSH-74.
 - Every date, event and pack on the site (WSH-57): data/captures/screenshot-index.md marks the bursts not read.
 - Confirmed dates and game data into the database (WSH-60).
 

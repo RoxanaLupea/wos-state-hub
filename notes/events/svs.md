@@ -177,6 +177,10 @@ Availability (her decisions, 3 Dec):
   own time. The handles never cross (Leave at least 15 minutes after Arrive); a tap on the track moves the nearest
   handle. Arrive reads "there by", Leave "still there until", so a 12:40 arrival picks 12:45. Then Can't attend, Later, Save. A player with alts answers per account.
 - Today's Event > Availability page (whole hours 0-23, a form on that page only) is replaced by this.
+- SvS's pages in the Event section (her yes, 3 Dec): Side by side, Attendance, Plan, Battle map. Attendance is
+  everyone who answered, with their times or "can't attend"; Availability goes as a page. Each battle event has its
+  own pages on top of the shared ask and answers: "Tyrant and Castle have a similar format"; Hellfire is different
+  (parked, notes/work.md).
 
 ## Packs and special events schedule
 
