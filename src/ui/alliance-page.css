@@ -118,6 +118,8 @@
 .alliance-page .am-card .troops.am-troops { grid-area: troops; display: flex; gap: 0.25em; min-width: 0; }
 .alliance-page .am-card .am-troops .tp { width: 2.15em; height: 2.3em; flex: none; }
 .alliance-page .am-card .am-troops .tp .p { height: 2.15em; }
+/* An empty troop slot keeps its place without the Invites page's margin for its empty lists (.inv .empty). */
+.alliance-page .am-card .am-troops .tp.empty { margin: 0; }
 .alliance-page .am-card .am-troops .tp .f { height: 0.9em; top: -0.05em; left: -0.2em; }
 .alliance-page .am-card .am-troops .tp .sk { transform: scale(0.75); transform-origin: left bottom; }
 .alliance-page .am-power { grid-area: power; align-self: end; font-size: 0.9em; font-weight: 700; color: rgba(255, 255, 255, 0.88);
