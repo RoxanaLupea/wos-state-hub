@@ -5,12 +5,6 @@ event, many tabs"). Facts: data/captures/christmas.md (emi-wos's video, guide ma
 Each part is placed by its day in the event (partDays), so it moves with the event's start; parts are known from 2026 on
 (partsFrom), so Christmas 2025 has none.
 
-## Timeline
-
-Like Harvests and Feasts' (her, 4 Dec: "Like the feast event. That's how I want it to look"): every part placed by its
-day (partDays) is on the main line, the parts that start together listed together, King of the Frost last with its
-seven stages under it. Live 4 Dec. No pack lines: the packs' dates are not known.
-
 ## Parts, and the part each one inherits
 
 - Penguin Park (days 1-7): new page, the game's park top to bottom: the seven exits with their prize and chance, the two
@@ -44,3 +38,8 @@ Hero XP, the tin can "10" = the catalog's pet can, the grey "?" chest with gear 
 210149), the purple gold chest = Daybreak Island Decoration Choice: Sea Shanty (210149).
 To confirm with her: the gold puzzle piece is likely the Mythic General Hero Shard (King of the Frost's Total pays it in
 the same counts as King of the Meadows' Total, 100/50/25/15/10/8/5).
+
+## Open
+
+- The festival's Timeline: the shared timeline rules put Penguin Shop on the main line and draw one side line (Christmas
+  Symphony's logo); Lost Loot's days 1-3 do not show. Asked her how she wants it (4 Dec).

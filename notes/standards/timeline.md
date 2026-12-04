@@ -32,8 +32,7 @@ win.
 
 Find the event already built that works the same way and copy its structure, then write in the new event's file
 only what differs. Rounds with predictions: Tundra Arms League. Rounds without: Alliance Championship. Phases
-with days: State of Power. Festivals with parts (Christmas): Harvests and Feasts, every part placed by its day on
-the main line. Alliance times: standards/alliance-times.md.
+with days: State of Power. Alliance times: standards/alliance-times.md.
 
 How a ticket line is built in the code: a part event in data/catalog/event-types.json with partOf (the main
 event), openWindows (when it is open, by day and time), logoColors and imageFile, plus its schedule row in the

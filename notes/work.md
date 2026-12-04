@@ -8,7 +8,7 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 - Christmas event (her, 4 Dec): live 4 Dec, every part built on its Harvests model with the names we have; items known
   only by look are one item each named by look (her yes, 4 Dec). Detail and what is open: notes/events/christmas.md.
-  Timeline like Harvests' (live 4 Dec). Next: her fixes from what she sees live.
+  Next: her answer on the festival's Timeline (asked 4 Dec), then her fixes from what she sees live.
   Her 21 clean pictures (4 Dec): originals on the screenshots branch (her-pictures/christmas/, picture-01 to 21);
   live 4 Dec: which picture is what is in notes/crops.md (several are my guesses; picture-19, penguin with a
   sack, not placed). She wants the pictures and some pages changed (4 Dec). She sends the
