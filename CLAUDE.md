@@ -175,6 +175,9 @@ visible, not plain text dumped on the page. The look: notes/standards/page-style
   once on the screenshots branch (her-pictures/<event>/), then cut and added to public/images where they belong and
   listed on notes/crops.md. "When I give you clean images like these I thought you were adding the images in the
   repo" (1 Dec).
+  Pictures for the work in progress go straight into that work on main and live, never on a branch of their own
+  (4 Dec: "this is the work I am already asking you about. So you're doing the work here and then you're gonna do it
+  in another chat too").
 
 ## What needs her yes
 

@@ -10,8 +10,8 @@ file whenever something here changes. She tells you what to do next; do only tha
   only by look are one item each named by look (her yes, 4 Dec). Detail and what is open: notes/events/christmas.md.
   Next: her answer on the festival's Timeline (asked 4 Dec), then her fixes from what she sees live.
   Her 21 clean pictures (4 Dec): originals on the screenshots branch (her-pictures/christmas/, picture-01 to 21);
-  placed on branch christmas-pictures, not pushed: which picture is what is in notes/crops.md (several are my
-  guesses; picture-19, penguin with a sack, not placed). She wants the pictures and some pages changed (4 Dec). She sends the
+  live 4 Dec: which picture is what is in notes/crops.md (several are my guesses; picture-19, penguin with a
+  sack, not placed). She wants the pictures and some pages changed (4 Dec). She sends the
   pictures (notes/pictures-missing.md, Christmas).
   Item matcher (tools/items/match-items.py, built 4 Dec): parked until she uploads the 92 frames to the screenshots
   branch (christmas/) from her PC; she brings it up.
