@@ -2,7 +2,7 @@
 
 Sources: emi-wos's video (6:49) from the wosminers Discord (discord.gg/wosminers watermark), posted in her Discord by
 Mr. Boombastic on 2 Dec 2026 20:58 her time; her 92 screenshots of it (Drive, Screenshot_20261202_205852 to
-_2117xx_Discord.png). Another player's account, state not shown: guide material, not her game.
+_211716_Discord.png, all read 4 Dec). Another player's account, state not shown: guide material, not her game.
 Her (4 Dec): that player got the event about 2 months earlier (beta testing or similar), on the same weekday we
 estimated. So the timers in the video are for their run, not 1458's dates.
 Her rule (4 Dec): "The dates we have estimated are okay, so whatever dates you found, you convert them to the
@@ -13,9 +13,22 @@ Named by the game's text (210149): Mythic General Hero Shard (puzzle piece), Ess
 hammer), Lucky Hero Gear Chest (grey "?" chest with items).
 
 ## Parts (tabs of "Christmas Festival")
-Penguin Park (penguin with an ice orb), Lost Loot, Ice Bomb Frenzy, King of the Frost (a reindeer in a Santa hat),
-then a fifth tab cut off ("P…"). Top right: Penguin
-Coins (70 on the video's account).
+Nine tabs, in the game's order (210840, 211403, 211552): Penguin Park (penguin with an ice orb), Lost Loot, Ice Bomb
+Frenzy, King of the Frost (a reindeer in a Santa hat), Penguin Shop (a shop stall; the fifth tab "P..."), Christmas
+Symphony (a stocking), Top-up Benefits (a mouse in a toy train), Holiday Greetings (a wreath with a 7), Find the Santa
+(a Santa hat, the last). Top right: Penguin Coins (70 on the video's account). Winter Festivities (211716) is a screen
+of its own, not one of the tabs.
+
+## Dates
+The video's run (King of the Frost "2026/10/20-2026/10/27", 210427) and its timers put every part on 00:00 UTC
+(the clips were recorded about 20 minutes apart: Penguin Park, Ice Bomb Frenzy and the shop read ~22 min less).
+- Video's run: Penguin Park, Ice Bomb Frenzy, King of the Frost, Christmas Symphony, Top-up Benefits, Holiday
+  Greetings, Find the Santa: Tue 20 Oct to Tue 27 Oct 00:00 UTC (7 days). Lost Loot: 20 Oct to Fri 23 Oct 00:00
+  (3 days). Penguin Shop: to Wed 28 Oct 00:00 (8 days, the event's longest). Winter Festivities: starts Wed 21 Oct
+  00:00 (its end not seen).
+- Converted onto our estimate (her rule, 4 Dec; the yearly rule "Tuesday before Christmas", 8 days; 2026: Tue 22 Dec,
+  the same weekday, 9 weeks later): the seven parts Tue 22 Dec to Tue 29 Dec 00:00 UTC; Lost Loot 22 to Fri 25 Dec
+  00:00; Penguin Shop 22 to Wed 30 Dec 00:00 (matches our 8 days); Winter Festivities from Wed 23 Dec 00:00.
 
 ## Penguin Park
 Main screen (frame 205852): timer 6d 21:51:32 left; Ice Orbs 69,000 (with "+"); "!" info, Missions, Rewards buttons.
@@ -144,3 +157,76 @@ Stage 7: Chief Gear (6d 22:12:26), My Ranking: Unranked, My Points: 0. Target po
 - 170,000: Ice Orb 1, [purple book crossed swords] 5, [purple book flag] 5.
 - 339,000: Ice Orb 1, [brown book crossed swords] 3, [brown book flag] 3.
 - 595,000: Ice Orb 1, gems 2,000, gold key 1. (Last of stage 7, 210508: 6 targets.)
+Stage 7's ways to score, and the targets of stages 1-6, are not in the frames.
+Stages and their ways to score (points per action); stage I shows "Stage ended" while VII is the current one on
+the event's first hours (210427, 210515): which day each stage runs is not shown.
+- Stage 1: Power Boost (210515, "Stage ended"): Build up 1 Building Power 1; Research up 1 Tech Power 1; Train/Promote up 1 Troop Power 1; Use Epic Recruitment 1 time(s) 11,000; Use Advanced Recruitment 1 time(s) 3,300; Use 1 Rare Hero Shard(s) to ascend Heroes 500; Use 1 Epic Hero Shard(s) 2,200; Use 1 Mythic Hero Shard(s) 6,000.
+- Stage 2: Beast Slay (210523): Call rally and hunt down 1 Polar Terror(s) 30,000; Kill a Lv.1-30 Beast 9,900.
+- Stage 3: Hero Development (210542, 210548): Epic Recruitment 11,000; Advanced Recruitment 3,300; Rare shard 500; Epic shard 2,200; Mythic shard 6,000; Use 1m of Speedups for Construction (Gem Speedups excluded) 60; for Research 60; for Troop Training/Promotion 60; to Learn Expert Skills (Gems Speedups excluded) 60.
+
+- Stage 4: Train Troops (210554, 210600): Train 1 Lv. 1 Troop(s) 5; Lv.2 7; Lv.3 10; Lv.4 16; Lv.5 23; Lv.6 36; Lv.7 50; Lv.8 68; Lv.9 90; Lv.10 118; Lv.11 140; Lv.12 170. "Points earned from promotion are the difference in points between training troops of the corresponding levels."
+- Stage 5: Hero Gear (210605): Use 1 Hero Gear Essence Stone(s) 25,000; Use 1 Widget(s) of any Hero Exclusive Gear 50,000; Use 1 Gem(s) 10.
+- Stage 6: Gather Resources (210610): Gather 1,000 Meat in the Wilderness 10; 1,000 Wood 10; 200 Coal 10; 50 Iron 10; Build up 1 Building Power 1; Research up 1 Tech Power 1; Train/Promote up 1 Troop Power 1.
+- Preview Rewards, Stage Ranking Rewards (210625; stockings I-VII, VII selected): "The top 50 Chiefs in a Stage with over 20,000 points will earn a Stage Ranking Reward afterward by mail." Rank: gems, [1 hr research speedup (microscope)], [1 hr construction speedup (hammer)], [1 hr training speedup (helmeted face)]: 1: 14K, 7, 7, 7. 2: 8,500, 5, 5, 5. 3: 5,000, 4, 4, 4. 4-10: 2,500, 3, 3, 3. (Rows 11-50 cut off.) "Unranked: Ranking lower than 50, no rewards". "Rewards will be sent through mail."
+- Total Ranking Rewards (210632, 210640): "Reach target points requirements for guaranteed Permanent Name Card. Target Points: 40,000,000". Rank: [name card, red], [gold puzzle piece], gems, [1 hr speedup, general], [1 hr training speedup (helmeted face)]: 1: card 1, 100, 40K, 30, 15. 2: card 1, 50, 24K, 20, 10. 3: card 1, 25, 14.4K, 18, 9. 4-10: card 1, 15, 9,000, 14, 7. 11-25: card 1, 10, 4,000, 10, 5. 26-50: card "7 day(s)" 1, 8, 3,000, 8, 4. 51-100: card "3 day(s)" 1, 5, 2,000, 6, 3. "Unranked: Ranking lower than 100, no rewards". Text under it, half hidden by the Discord caption: "...Total Rankings will receive a Total Ranking ...rd after the event (mailed)."
+- The name card is "Dream Express Name Card (Permanent)", Name Card Skin, Stat Bonus (Activated upon Acquisition): Troops' Lethality +1.5% (210652).
+- The gold puzzle piece x100 (Total rank 1) opens "Custom City Skin: Wish Upon", "Select any item": the 100 puzzle pieces, or one of 8 city skins (all "Owned" on the video's account) (210724).
+
+## Penguin Shop
+Main (210709): "Penguin Shop", timer 7d 21:48:45 (a day longer than Penguin Park); "Penguin Park" shortcut; Penguin Coins 1,780 (with "+"); "Tip" checkbox. Items, price in Penguin Coins:
+- HOT [grey "?" chest with gear, = Lucky Hero Gear Chest?] x1, Daily Limit: 10, 50.
+- Limited [snow-globe item, sparkly] x1, Remaining 1, 45,000.
+- Limited [gold chest with a pink item] x1, Remaining 1, 45,000.
+- Limited [purple nameplate] x1, Remaining 1, 1,500: "Dream Express Nameplate (Permanent)", Gives the [Dream Express Nameplate] (Permanent) (210757).
+- Limited [reindeer and girl emote] x1, Remaining 1, 500: "Action Emote: Good Buddy", "Use to permanently activate [Chat Emote: Good Buddy] and [Map Emote: Good Buddy]. After activation, further use of this item will convert to Gems." (210804).
+- [red crystal (Fire Crystal?)] x1, Remaining 600, 15.
+- Third row (cut off, 210709): [purple crystal], [blue crystal with an emblem], [gold ship on a book].
+- Rest of the shop (210815, 210822, 210828), item x qty, Remaining, price:
+  [purple crystal] 1, 30, 800. [blue crystal with an emblem] 1, 150, 135. [gold ship on a book] 1, 150, 135.
+  [blue book "100"] 100, 130, 155. [gold puzzle piece] 1, 20, 200. [grey "?" chest with gear] 1, 300, 60.
+  [grey stone with a red hammer = Essence Stones] 1, 300, 60. [gold chest with a scroll and a lock] 1, 240, 60. [scroll with a gold seal] 1, 240, 20.
+  [red book with a green gem] 1, 100, 400. [scroll with a hexagon design] 1, 240, 20. [gold book with a hexagon] 1, 240, 20.
+  [1 hr speedup, general] 1, 200, 20. [1 hr training speedup (helmeted face)] 1, 9999, 50. (The list ends: 20 items.)
+  So the first HOT chest (Daily Limit 10, 50) and the one at 60 (Remaining 300) look alike: both grey "?" chests with gear.
+  (210828 has a Discord notification over the top, not game data.)
+
+## Christmas Symphony
+Main (210840): timer 6d 22:11:06; "!" info; a 3 x 5 grid of 15 mission cards on a gift box, each with an icon (gem, helmet, beast/wolf head, helmet with +, calendar "7", wolf, can/meat tin, sword/axe crossed, wood/chest?, barrel, beast, speedup arrows, microscope/research, lion/beast, gem); a gift at the end of each row (5) and of each column (3); a stocking at the corner. "Complete all missions to obtain [Christmas Treasure]": [blue gem/ice orb?] 8, [Fire Crystal] 40, [gold puzzle piece] 2, [bag of blue crystals 1K] 2; "Claim" button.
+- Symphony missions, each a pop-up "Missions" with one task, its reward and "Claim" (in the order the video opened them; which card each belongs to is not shown):
+  Use 2,500 Gem(s): [iron 10K, shield 15] (210906). Train 3,000 Lv. 1 or above Troop(s): [coal 10K, shield 55] (210911).
+  Gather 20,000,000 resources: [meat 10K, shield 270] (210915). Defeat 30 Beasts: [meat 10K, 270] and [wood 10K, 270] (211008, rewards mid-animation).
+  (Each resource tile has a small number on a shield, 15, 55 or 270: not known what it is.)
+  Log in for 1 day(s): [wood 10K, 270] over [meat 270] (211016, mid-animation). Heal 30 injured soldiers: [coal 10K, 55] (211021). Spend 1,000 Chief Stamina: [meat 10K, 270] (211025). Fight in 20 Arena Challenge(s): [coal 10K, 55] over [a gold-coin pile? 270] (211035, mid-animation).
+  When two tiles show stacked, the pop-up is sliding between missions: only one reward per mission is sure where a single tile shows.
+  Claim 15 Online Reward(s): [iron 10K, 15] (211039). The same missions seen again (211056 Stamina: meat; 211101 Arena: coal over wood; 211104 Online: meat over iron): the reward tile itself rolls through meat, wood, coal, iron, so each mission's reward looks like one 10K resource crate that cycles (or random), not a fixed one.
+  Use 2,000m of Any Speedup: [coal 10K, 55] (211110, 211225). Gather 10,000,000 resources: [wood 10K 270] over [iron 15] (211230). Carry out 15 Intel Mission(s): [wood 10K, 270] (211234).
+  Make 150 Alliance Contribution(s): [iron 10K, 15] (211245). Call rally and hunt down 5 Polar Terror(s): [coal 10K, 55] (211249). Purchase 1 pack(s) with prices not lower than AED 17.99: [meat 10K, 270] (211254).
+  Seen: 15 missions (gems, troops, gather 20M, beasts, log in, heal, stamina, arena, online rewards, speedups, gather 10M, intel, contribution, Polar Terror, pack) = the 15 cards. Each mission's reward: one 10K resource crate.
+- All 15 done (211334, timer 6d 22:10:48): the cards are gone and a picture shows (Santa on a chimney under a moon, a sleigh in the sky, presents); all 8 gifts (5 rows, 3 columns) and the stocking open and glowing.
+- Gifts opened (211351, 6d 22:10:41): one row/column gift gives [Ice Orb] 2, [Fire Crystal] 5, [gold key] 1 (which gift is not shown; the first bottom gift is still glowing). The stocking (211403): the Christmas Treasure, Ice Orb 8, Fire Crystal 40, gold puzzle piece 2, blue crystals 1K 2 (bottom button now "Claimed").
+
+## Top-up Benefits
+(211414): timer 6d 22:10:30 (same as Symphony); a mouse in a green toy train; "Accumulate Top Up Points to earn special rewards!"; Top Up Points 30,000 (video account), "TOP UP NOW". Track by Top Up Points, each row "Completed" and Claim:
+- 2,500 (211433): blue crystals 1K 1, [metal chest with tools] 1, 1 hr training 4, [1 hr speedup with a sword] 4. (211414 shows a claim animation over this row: Ice Orb 3, Fire Crystal 12, brown book 1, EXP 5K 2 flying out; not the row's rewards.)
+- 7,500: blue crystals 1K 2, gold key 5, [1 hr training speedup] 5, [1 hr speedup with a sword?] 5.
+- 12,500: blue crystals 1K 3, brown book crossed swords 5, [1 hr research speedup (microscope)] 6, 1 hr training 6, 1 hr sword 6.
+- 20,000: [brown book with a flag] 5, [1 hr speedup, general] 8, 1 hr research 8, 1 hr training 8, 1 hr sword 8.
+- 30,000 (last, gold row): Aurora Express x1, gold puzzle piece 2, 1 hr research 10, 1 hr training 10, [1 hr sword, cut off] (211439). 5 rows.
+- The train is "Aurora Express (Permanent)", March Skin, Owned, Stat Bonus (Activated upon Acquisition): Hunting March Speed +5.0% (211423).
+
+## Holiday Greetings
+(211458): timer 6d 22:10:08; "!" info; a girl opening a present by a polar bear; a Christmas tree with "9374%"; buy button AED 3.99 with 500 [gift points]. Two columns per day: free (white tree) and paid (gold tree, locked); "Claim".
+- Day 1: Ice Orb 1 / Ice Orb 3. Day 2: Essence Stones 1 / [grey "?" chest with gear = Lucky Hero Gear Chest] 2. Day 3: [purple hex nut "100"] 2 / nut 5. Day 4 (cut off).
+- Day 4: [blue gems "100" on purple] 5 / blue crystals 1K 1. Day 5: [3 hr speedup, general] 1 / [8 hr speedup, general] 1. Day 6: [grey "?" chest with gear] 1 / Essence Stones 2. Day 7: gold puzzle piece 1 / gold puzzle piece 2 (211508, 211514). 7 days.
+- The paid column is "Unlock [Heartfelt Wish]", 9374%, 500 [gift points], "Purchased" on the video's account (211542). Max Level Rewards Preview = Current Level Rewards Preview: blue crystals 1K 1, 8 hr speedup 1, grey "?" chest 2, Ice Orb 3, Essence Stones 2, gold puzzle piece 2, nut 5 (the sum of the 7 paid days).
+
+## Find the Santa
+(211552): the last tab (tab row ends with it, Santa-hat icon). Timer 6d 22:09:53; "!" info; Santa with a present under the aurora. "The Santa has arrived in the city! Find him to get a present!" Button "Go Find"; "(3/3) present(s) left today".
+
+## Packs seen in the video (outside the Christmas Festival tabs)
+- Winter's Marvel Decoration Pack (211619): "Birthplace of dreams, from where hope billows across the tundra."; Winter's Marvel (Lv. 1) x1, 1h General Speedup x10, 100 VIP XP x400, 10K Meat x1,000, 10K Wood x1,000 (list scrolls; more items may follow); Remaining: 1; AED 36.99, 5,000 [gift points].
+- Winter's Marvel Lv. 1 (211626): 3x3, Mythic, Type Limit: 1 (Active: 1), [island points] 1,000, Troops' Defense +1.0%; "To be stored in Island Storehouse when obtained". Daybreak Island Decoration Preview (211633, 211641): Lv. 1 +1,000, Troops' Defense +1.0%; Lv. 10 +10,000, Troops' Defense +10.0% (a bigger boot with a snowman, a cannon and a tree).
+- Dream Workshop Pack 1 (211703): "A box of wintry fantasies to bestow the most splendid dreams."; Ice Orb x3, 100 VIP XP x5, 10K Meat x1, 10K Wood x1, 10K Coal x1 (list scrolls); Remaining: 1; AED 3.99, 500 [gift points]. Only pack 1 is in the frames.
+
+## Winter Festivities (211716)
+"Celebration Starts In: 22:09:06"; snow globe with reindeer and snowman, play button; "View memories to claim rewards": [bag of blue crystals 1K] x1.
