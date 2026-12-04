@@ -6,9 +6,12 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 ## In progress
 
-- Christmas event (her, 4 Dec, next chat): go through all her Christmas screenshots (Drive, DriveSyncFiles; mark them
-  read in data/captures/screenshot-index.md), get all the information, make its cards like the game's first, then on
-  the cards we already defined (notes/standards/). "Wherever you have questions, you ask me before implementing."
+- Christmas event (her, 4 Dec): everything goes on the site from data/captures/christmas.md (emi-wos's video, her
+  92 Discord frames, guide material). Read: frames 1-34 (to _210508). Next: read frames 35-92 (King of the Frost's
+  other stages and Honor Ranking, the fifth tab "P...", the rest), then put it all in, its cards like the game's
+  first, then on our standards (notes/standards/). Dates: the video's converted onto our estimated dates (her rule,
+  game-data.md). She sends the pictures for every item after. "Wherever you have questions, you ask me before
+  implementing."
 
 - Harvests and Feasts is done (2 Dec); what it left open: notes/events/harvests-and-feasts.md.
 - NOW / NEXT UP cards: full names, what doesn't fit its line shrinks to 9 px (WSH-67, live 2 Dec). Redesign later: WSH-68.

@@ -5,6 +5,8 @@ Applies to every event and page. A page or event never draws this element anothe
 ## Decisions
 
 - Special events (25 Nov): "they would be on a special events category, all of them confirmed once they happen and estimated for next events", "add the events with their past dates and the new category". Packs (25 Nov): "I also need a new category for packs, since people might want to plan their budget".
+- Dates from another player's early run (a video, a guide; her, 4 Dec): "whatever dates you found, you convert them
+  to the dates we have": keep each part's place in the event, moved onto our estimated start.
 - Estimating a special event's next date (2 Dec, her words: "I don't think i want the dates, I want the rule"):
   - Tied to an exact date or a holiday's first day: that day ("when it's after the holiday or the specific date then we
     have a rule, it's the correct date"). Anniversary: 6 March. Lantern of Blessings: the first day of Ramadan.

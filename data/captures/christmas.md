@@ -5,6 +5,9 @@ Mr. Boombastic on 2 Dec 2026 20:58 her time; her 92 screenshots of it (Drive, Sc
 _2117xx_Discord.png). Another player's account, state not shown: guide material, not her game.
 Her (4 Dec): that player got the event about 2 months earlier (beta testing or similar), on the same weekday we
 estimated. So the timers in the video are for their run, not 1458's dates.
+Her rule (4 Dec): "The dates we have estimated are okay, so whatever dates you found, you convert them to the
+dates we have." The video's run is about 2 months early, on the same weekday; each part keeps its place in the
+event (King of the Frost ran Tue 20 Oct to Tue 27 Oct there), moved onto our estimated Christmas start.
 Item names in [brackets] are read from the picture, not from the game's text: to check against game-items.md.
 Named by the game's text (210149): Mythic General Hero Shard (puzzle piece), Essence Stones (grey stone with a red
 hammer), Lucky Hero Gear Chest (grey "?" chest with items).
