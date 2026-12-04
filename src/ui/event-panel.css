@@ -1190,6 +1190,12 @@
 /* Menu: the dishes two to a line, their ingredients (pictures to come) and points; the requests. */
 .dish-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 4px 0 10px; }
 .dish { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; padding: 0 4px; }
+/* A dish's parts stand on rows shared by its whole row of dishes (picture, name, ingredients, points): a longer name
+   makes its row taller for every dish, so nothing below it moves out of line (Roxanne, 5 Dec: "That's no excuse for our
+   items to shift their position in the page anywhere, ever"). */
+.dish-grid { grid-auto-rows: auto; }
+.dish-grid > .dish { display: grid; grid-row: span 4; grid-template-rows: subgrid; justify-items: center; align-content: start; row-gap: 3px; }
+.dish-grid > .dish > b { align-self: start; }
 .dish-picture { width: 72px; height: 72px; object-fit: contain; }
 .dish b { font-size: 13.5px; line-height: 1.15; }
 .dish small { font-size: 10.5px; line-height: 1.25; color: var(--text-muted); }
@@ -1377,6 +1383,19 @@
 .festival-page > .leaf-days + *, .festival-page > .leaf-days + .reward-sub { margin-top: calc(var(--panel-top) - 3px); }
 .info-tabs.leaf-days.centred { justify-content: center; gap: 14px; }
 .festival-menu > .dish-grid:first-child { margin-top: -2px; }
+/* The six dishes three across, two down (Roxanne, 5 Dec: "3 by 2 instead of 2 by 3"). */
+.festival-menu > .dish-grid:first-child { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* On the phone (Roxanne, 5 Dec): the dishes across the whole width, the space between them; the name a little closer
+   to its dish than the dish is to the points above it; the favored dish a little apart. */
+@media (max-width: 999.98px) {
+  .festival-menu > .dish-grid:first-child { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  .festival-menu > .dish-grid:first-child .dish-picture { margin-bottom: -4px; }
+  .festival-menu > .dish-favored { margin-top: 8px; }
+}
+/* Three across, a dish's ingredient boxes a little smaller so the dishes keep space between them on the phone. */
+.festival-menu > .dish-grid:first-child .dish-ingredients { gap: 4px; }
+.festival-menu > .dish-grid:first-child .dish-ingredient { width: 26px; height: 26px; }
+.festival-menu > .dish-grid:first-child .dish-line { gap: 6px; }
 .festival-page > .reward-sub:first-child, .festival-page > .target-banner:first-child { margin-top: 0; }
 .festival-page .reward-sub { margin: calc(var(--panel-section-gap) - 6px) 0 calc(var(--panel-title-gap) - 4px);
   font-size: 14px; line-height: 18px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text); }

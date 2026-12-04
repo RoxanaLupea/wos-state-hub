@@ -68,6 +68,9 @@ has had to point out before. When she points out a new kind of fault, it is adde
 - Nothing shown twice. Nothing touching or colliding. Nothing cramped.
 - Lines and edges align. A line under something sits right under it. Measure it in the
   screenshot's pixels: words on one line the same height, edges on the same x.
+- Items side by side keep their parts on shared rows: a longer text (a name on two lines, or five) makes its row
+  taller for every item, never moves one item's parts out of line with the others (Roxanne, 5 Dec: "That's no excuse
+  for our items to shift their position in the page anywhere, ever"). The Harvest Menu's dishes do it with a subgrid.
 - It works on a phone and on a computer, both checked.
 
 ## The content
