@@ -43,7 +43,7 @@ the same counts as King of the Meadows' Total, 100/50/25/15/10/8/5).
 
 - The festival's Timeline: built 5 Dec on Harvests' rule (special-events.md, Timeline): Christmas, Penguin Park and King
   of the Frost on the first row, King's days, Lost Loot's line days 1-3 with its own logo, the Penguin Shop's last day
-  dotted. Waiting for her yes on the phone screenshot; not pushed.
+  dotted. Live 5 Dec (her: "Then make it live").
 
 ## Open (audit 4 Dec, tools/render/audit-parts.py against Harvests and Feasts)
 

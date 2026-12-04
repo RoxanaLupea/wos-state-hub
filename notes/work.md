@@ -9,9 +9,9 @@ file whenever something here changes. She tells you what to do next; do only tha
 - Christmas event (her, 4 Dec): live 4 Dec, every part built on its Harvests model with the names we have; items known
   only by look are one item each named by look (her yes, 4 Dec). Detail and what is open: notes/events/christmas.md.
   Next: her fixes from what she sees live; the audit of 4 Dec is in notes/events/christmas.md, "Open".
-  Special-event base (her plan 4 Dec; built 5 Dec, branch special-event-base): the parts' kinds and
-  Harvests' designs for every festival, notes/standards/special-events.md. Harvests came out identical. Waiting for
-  her yes on Christmas' new timeline (phone screenshot sent 5 Dec), then merge and push. Still open: "holiday events"
+  Special-event base (her plan 4 Dec; live 5 Dec): the parts' kinds and Harvests' designs for every festival,
+  notes/standards/special-events.md. Harvests came out identical; Christmas has Harvests' timeline, Packs page and
+  track. Still open: "holiday events"
   as the festivals' category (maybe); special offers (Myriad Bazaar) not recorded yet.
   Cutting tool: when the border is not pure white, read its own colour (her idea, 4 Dec).
   Her 21 clean pictures (4 Dec): originals on the screenshots branch (her-pictures/christmas/, picture-01 to 21);

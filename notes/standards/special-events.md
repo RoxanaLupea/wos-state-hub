@@ -37,7 +37,7 @@ Course); its line stands where Harvests' pack of that kind stands. A pack whose 
 the other festival's pack of the same kind (her, 5 Dec: "we already agreed that we are estimating and they have the
 same structure").
 
-## Timeline (built 5 Dec, waiting for her yes on Christmas' screenshot)
+## Timeline (live 5 Dec)
 
 Harvests' timeline, as a rule (event-tree.ts, festivalMembers): the main game and King on the main line, King's days
 under it, the finale after them; a part that runs only some of the days on its own line beside it (Kasia, Lost Loot);
