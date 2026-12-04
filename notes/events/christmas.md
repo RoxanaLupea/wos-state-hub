@@ -57,4 +57,6 @@ the same counts as King of the Meadows' Total, 100/50/25/15/10/8/5).
   King of the Meadows' days differ (Days 1-3 and 5-7 share one list, Stage IV has its own). Her idea (4 Dec): when
   every day is the same, show Daily and Total; whatever alternative we pick goes into the special-event standard.
 - Packs: no pack names shown (Harvests shows them); no dates known.
+- Logos (her, raised 3-4 times on 4 Dec): the calendar shows Lost Loot's digging logo, the timeline's line Christmas
+  Symphony's sock. The event's own logo goes everywhere the event is shown; a part's logo only on that part's line.
 
