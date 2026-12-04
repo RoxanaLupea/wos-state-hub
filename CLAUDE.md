@@ -194,6 +194,8 @@ visible, not plain text dumped on the page. The look: notes/standards/page-style
 ## Rules of the repo
 
 - A commit message is one short sentence.
+- Branches are left as they are: never try to delete one (her, 4 Dec: "We are just gonna leave the branches. Don't try
+  to delete them again, because you're only wasting my time and usage").
 - A commit of only notes, records, tools or SQL publishes nothing (deploy.yml paths-ignore), so nobody is asked to
   reload (her, 3 Dec: "It shouldn't tell us to reload the site every time we make a commit with notes").
 - TypeScript 5: loop over Array.from(...), never over a NodeList.
