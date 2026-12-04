@@ -60,6 +60,10 @@ makes the answers worse. "It's consuming a lot of my usage and your conversation
   gaps from guides (WoSTools, Torxim, WOS Wiki), marked as guides. Then list what changed between game and guides
   in data/captures/game-vs-guides.md. Each screenshot is kept on the branch "screenshots", a folder per event,
   named by date and content (`git fetch --depth=1 origin screenshots:screenshots`, then `git worktree add /home/claude/wos-screenshots screenshots`).
+  The branch is temporary (her, 4 Dec): "once we are done combing those screenshots for game information and take
+  everything we need, we are gonna delete them, the entire branch." Screenshots go on it shrunk to WebP with
+  tools/images/shrink-screenshots.py; their text is read with OCR (tesseract, installed here) and their items with
+  tools/items/match-items.py, so only short text lists come into the chat. Look at a picture only where scripts fail.
 - The rules she sets: written into this file or the right standard in the same chat, in her words.
 - Being a collaborator: consult her on decisions, bring suggestions and initiative, and flag problems before she
   finds them. Use judgment; when following a rule to the letter would be wrong, say so.

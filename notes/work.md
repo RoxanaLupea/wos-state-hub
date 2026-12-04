@@ -23,6 +23,10 @@ file whenever something here changes. She tells you what to do next; do only tha
   Parked, she brings it up: it needs the 92 frames on the screenshots branch (christmas/), uploaded by her from her
   PC (the Drive connector hands files over as base64 in the chat, too costly). Until then the ~80 items the capture
   names only by look stay as they are; the build goes on with the names we have.
+- All her screenshots (her, 4 Dec: her ~4,000 phone screenshots, "we're still missing a bunch of them"): she shrinks
+  them with tools/images/shrink-screenshots.py (tested 4 Dec: 1.3 MB -> 133 KB, OCR and matcher read them the same)
+  and pushes them to the screenshots branch, folder phone/. Then scripts comb them: OCR for text, the matcher for
+  items; facts into the database as usual. Then the branch is deleted (CLAUDE.md).
   Her pictures in (4 Dec, notes/crops.md): Penguin Coin and the three Ice Bomb Frenzy penguins.
 
 - Harvests and Feasts is done (2 Dec); what it left open: notes/events/harvests-and-feasts.md.
