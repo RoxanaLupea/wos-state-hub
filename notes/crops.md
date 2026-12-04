@@ -266,7 +266,7 @@ tools/images/cut-on-white.py (smooth outline, edge colour from inside, gaps betw
 | items/starlight-dreamer.png | Snowman in a snow globe on a sleigh (picture-15) | City Skin: Starlight Dreamer, 3 and 14 days (capture 210240) | not yet |
 | items/sea-shanty-choice.png | Gold chest with a pink tree (picture-16) | Daybreak Island Decoration Choice: Sea Shanty | not yet |
 | items/blue-octagon-badge.png | Blue octagon with a star (picture-12) | Lost Loot's blue octagon badge (still unnamed) | not yet |
-| items/winters-marvel.png | Boot house (picture-03); the cut kept its square, the background is not pure white | Winter's Marvel (my guess) | not yet |
+| items/winters-marvel.png | Boot house (picture-03); still its square: its background is blue-grey (211-243), not white. Cut once 5 Dec with the tool reading the border's colour: the snow on the boot and under it is the same blue-grey and went with it, so that cut was not saved. Needs her retouch, or the picture on pure white | Winter's Marvel (my guess) | not yet |
 | items/ice-orb.png | Blue faceted gem (picture-08) | Ice Orb (my guess) | not yet |
 | items/dream-express-name-card.png | Red name card panel (picture-17), not cut: on black | Dream Express Name Card | not yet |
 | items/dream-express-avatar-frame.png | Square frame, mouse on a train (picture-18), not cut: on black | Dream Express Avatar Frame | not yet |
