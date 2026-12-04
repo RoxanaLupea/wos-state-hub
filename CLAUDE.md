@@ -161,6 +161,10 @@ visible, not plain text dumped on the page. The look: notes/standards/page-style
   when showing it.
 - Pictures from the game are not cut by Claude: when a picture is needed, ask her for it, naming each one (2 Dec: "You
   suck at cropping things from in game, you should ask me to get the images you need instead of wasting time").
+- Cutting her clean pictures: one cut with tools/images/cut-on-white.py, checked once with its --report, then saved.
+  If it is not right after that, save it as it is and say what is wrong: she retouches them herself. "Never waste
+  this much time on something that you're gonna do poorly again. Not just time and usage, my usage" (4 Dec, after
+  a dozen recuts of two snowflakes).
 - Every picture you crop goes on notes/crops.md in the same chat (where it is, which screenshot); she checks each
   one. When a picture is missing, also give her the game's tile uncut, one file per item, named by the item.
 - Clean pictures she sends (made for the site, usually on white) go into the repo in the same chat: the originals at

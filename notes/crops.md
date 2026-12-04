@@ -242,7 +242,8 @@ favicon.svg, so a dark browser got the dark fox). tools/icons/preview_icons.py s
 
 # Christmas (4 Dec 2026): Roxanne's own pictures
 
-Sent in the chat on white (13:34); originals on the screenshots branch, her-pictures/christmas/2026-12-04-*.jpg. Cut with
+Sent in the chat on white (13:34); originals on the screenshots branch, her-pictures/christmas/2026-12-04-*.jpg. Saved as cut;
+she retouches them herself (4 Dec). Cut with
 tools/images/cut-on-white.py (smooth outline, edge colour from inside, gaps between parts cleared; --report checks a cut pixel by pixel).
 | File | What | Used for | Checked |
 |---|---|---|---|
