@@ -118,6 +118,8 @@ already does it and reuse it as it is.
 - One chat, one specific thing; then a new chat for the next (her, 4 Dec: "I think we want to work on a specific
   thing in a chat and then move on"). Warn her when it is time for a new chat: when the chat's thing is done or the
   chat has grown long ("give me warnings when I need to start a new chat"). Never suggest stopping; she decides.
+  Weigh it against the setup, which costs too (her, 4 Dec: "don't be an idiot about it, because setting up the
+  environment also costs. So we need to be efficient"): warn only when a new chat costs less than going on.
 - When she asks for a new chat, give her the prompt to start it (2 Dec: "Give me the prompt when I ask for a new chat"),
   in her voice, as she wrote hers: the repo and "Follow CLAUDE.md: the setup, then notes/work.md, nothing else at the
   start"; the work in progress and where it stands, nothing else: other open items stay in notes/work.md and Jira
