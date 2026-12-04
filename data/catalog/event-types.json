@@ -896,6 +896,8 @@
   },
   {
     "id": "kasias-wish-house",
+    "festivalPart": "mini-game",
+    "festivalGame": "wish",
     "category": "special",
     "color": "#B98AE0",
     "colorEnd": "#7A52B0",
@@ -1064,6 +1066,7 @@
   },
   {
     "id": "king-of-the-meadows", "partDays": [1, 7],
+    "festivalPart": "king",
     "category": "special",
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
@@ -1119,6 +1122,7 @@
   },
   {
     "id": "king-of-the-frost", "partDays": [1, 7],
+    "festivalPart": "king",
     "imageFile": "king-of-the-frost",
     "category": "special",
     "color": "#5EBB86",
@@ -1312,6 +1316,7 @@
   },
   {
     "id": "harvest-gourmet-quest",
+    "festivalPart": "currency",
     "category": "special",
     "color": "#E0754A",
     "colorEnd": "#A8432A",
@@ -1322,6 +1327,7 @@
   },
   {
     "id": "harvest-fertile-symphony",
+    "festivalPart": "board",
     "category": "special",
     "color": "#E0754A",
     "colorEnd": "#A8432A",
@@ -1332,6 +1338,7 @@
   },
   {
     "id": "harvest-top-up",
+    "festivalPart": "top-up",
     "category": "special",
     "color": "#E0754A",
     "colorEnd": "#A8432A",
@@ -1342,6 +1349,7 @@
   },
   {
     "id": "harvest-feast", "partDays": [8, 2],
+    "festivalPart": "finale",
     "category": "special",
     "color": "#E0754A",
     "colorEnd": "#A8432A",
@@ -1352,6 +1360,8 @@
   },
   {
     "id": "harvest-menu", "partDays": [1, 7],
+    "festivalPart": "main-game",
+    "festivalGame": "cooking",
     "category": "special",
     "color": "#E0754A",
     "colorEnd": "#A8432A",
@@ -1362,6 +1372,7 @@
   },
   {
     "id": "harvest-gourmet-rally",
+    "festivalPart": "pass",
     "category": "special",
     "color": "#E0754A",
     "colorEnd": "#A8432A",
@@ -1377,6 +1388,8 @@
   },
   {
     "id": "penguin-park", "partDays": [1, 7],
+    "festivalPart": "main-game",
+    "festivalGame": "marble",
     "imageFile": "penguin-park",
     "category": "special",
     "color": "#5EBB86",
@@ -1387,6 +1400,8 @@
   },
   {
     "id": "lost-loot", "partDays": [1, 3],
+    "festivalPart": "mini-game",
+    "festivalGame": "digging",
     "imageFile": "lost-loot",
     "category": "special",
     "color": "#5EBB86",
@@ -1397,6 +1412,7 @@
   },
   {
     "id": "ice-bomb-frenzy", "partDays": [1, 7],
+    "festivalPart": "pass",
     "imageFile": "ice-bomb-frenzy",
     "category": "special",
     "color": "#5EBB86",
@@ -1408,6 +1424,7 @@
   },
   {
     "id": "penguin-shop", "partDays": [1, 8],
+    "festivalPart": "shop",
     "imageFile": "penguin-shop",
     "category": "special",
     "color": "#5EBB86",
@@ -1418,6 +1435,7 @@
   },
   {
     "id": "christmas-symphony", "partDays": [1, 7],
+    "festivalPart": "board",
     "imageFile": "christmas-symphony",
     "category": "special",
     "color": "#5EBB86",
@@ -1428,6 +1446,7 @@
   },
   {
     "id": "christmas-top-up", "partDays": [1, 7],
+    "festivalPart": "top-up",
     "imageFile": "christmas-top-up",
     "category": "special",
     "color": "#5EBB86",
@@ -1438,6 +1457,7 @@
   },
   {
     "id": "holiday-greetings", "partDays": [1, 7],
+    "festivalPart": "login",
     "imageFile": "holiday-greetings",
     "category": "special",
     "color": "#5EBB86",
@@ -1449,6 +1469,7 @@
   },
   {
     "id": "find-the-santa", "partDays": [1, 7],
+    "festivalPart": "mini-game",
     "imageFile": "find-the-santa",
     "category": "special",
     "color": "#5EBB86",

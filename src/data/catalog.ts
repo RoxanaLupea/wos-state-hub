@@ -10,6 +10,8 @@ import itemRows from '../../data/catalog/items.json' with { type: 'json' };
 import fortRewardRows from '../../data/catalog/fort-rewards.json' with { type: 'json' };
 import buildingRows from '../../data/catalog/event-buildings.json' with { type: 'json' };
 import englishText from '../../data/text/en.json' with { type: 'json' };
+import harvestFestivalData from '../../data/catalog/festival.json' with { type: 'json' };
+import christmasFestivalData from '../../data/catalog/christmas.json' with { type: 'json' };
 import type { EventPhase } from '../calendar/bars.ts';
 import type { EventStep } from '../calendar/day-timeline.ts';
 import { todayNumber } from '../calendar/days.ts';
@@ -39,6 +41,11 @@ export interface EventType {
   partDays?: [number, number];
   // A special event whose parts are only known from this date on: earlier runs get none (Christmas 2025).
   partsFrom?: string;
+  // A festival part's kind (the special-event base, notes/standards/special-events.md): every festival is built from the
+  // same kinds of part, each drawn once for all festivals; a festival gives only its own values.
+  festivalPart?: FestivalPartKind;
+  // A main game's or mini game's game: cooking, marble, boxing; wish, digging.
+  festivalGame?: string;
   // A club's tracks written by name where there is no picture for them (Holiday Greetings: Free, Heartfelt Wish); two
   // names draw two tracks.
   clubNames?: string[];
@@ -313,6 +320,43 @@ for (const eventType of eventTypes) {
   const entry = partDaysOfEvent.get(eventType.partOf) ?? { parts: [], from: parent?.partsFrom ?? null };
   entry.parts.push({ id: eventType.id, day: eventType.partDays[0], length: eventType.partDays[1] });
   partDaysOfEvent.set(eventType.partOf, entry);
+}
+
+// The kinds of part every festival is built from (Roxanne, 5 Dec: "make the architecture for these events and establish
+// clear designs for the common things"; notes/standards/special-events.md).
+export type FestivalPartKind = 'main-game' | 'mini-game' | 'pass' | 'login' | 'king' | 'board' | 'top-up' | 'currency' |
+  'shop' | 'finale';
+export function festivalPartKind(id: string): FestivalPartKind | null {
+  return eventTypes.find(eventType => eventType.id === id)?.festivalPart ?? null;
+}
+export function festivalGame(id: string): string {
+  return eventTypes.find(eventType => eventType.id === id)?.festivalGame ?? '';
+}
+
+// A festival's packs, from its data file: the Packs page's picker, and with dates their lines on the timeline and the
+// calendar. A pack with no dates known has no line; one with no logo shows its name alone. Its dates are either the
+// ones seen (start, end) or its days in the festival (days: the day it starts on, how many days it runs), so it moves
+// with the festival as parts do (estimated from the other festival's same pack: her rule, 5 Dec). Its kind places its
+// line on the timeline: the island building's pack, the main game's pack, the finale's pack.
+export interface FestivalPack {
+  name: string; kind?: 'island' | 'game' | 'finale'; logo?: string; colour?: string; eventTypeId: string; bandStarts: string;
+  start?: string; end?: string; days?: [number, number]; table?: boolean;
+}
+// A pack's minutes on a run that starts at runStartMinute, or null when its dates are not known.
+export function festivalPackSpan(pack: FestivalPack, runStartMinute: number): { startMinute: number; endMinute: number } | null {
+  if (pack.start && pack.end) {
+    return { startMinute: Date.parse(pack.start + 'T00:00:00Z') / 60000, endMinute: Date.parse(pack.end + 'T00:00:00Z') / 60000 };
+  }
+  if (!pack.days) return null;
+  const startMinute = (Math.floor(runStartMinute / 1440) + pack.days[0] - 1) * 1440;
+  return { startMinute, endMinute: startMinute + pack.days[1] * 1440 };
+}
+const FESTIVAL_PACKS: Record<string, FestivalPack[]> = {
+  'harvest-festival': (harvestFestivalData as unknown as { packs?: FestivalPack[] }).packs ?? [],
+  christmas: (christmasFestivalData as unknown as { packs?: FestivalPack[] }).packs ?? []
+};
+export function festivalPacks(eventTypeId: string): FestivalPack[] {
+  return FESTIVAL_PACKS[eventTypeId] ?? [];
 }
 
 // Parts that also run on their own (Roxanne, 2 Dec: Kasia "is a standalone event too, so it would have the kasia bear

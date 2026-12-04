@@ -329,6 +329,7 @@
   "packs": [
     {
       "name": "Fertile Blessing",
+      "kind": "game",
       "logo": "packs/fertile-blessing",
       "colour": "#e0703e",
       "eventTypeId": "harvest-festival",
@@ -338,6 +339,7 @@
     },
     {
       "name": "Hope's Villa",
+      "kind": "island",
       "logo": "packs/hopes-villa",
       "colour": "#d9a04a",
       "eventTypeId": "harvest-festival",
@@ -347,6 +349,7 @@
     },
     {
       "name": "Extra Course",
+      "kind": "finale",
       "logo": "packs/extra-course",
       "colour": "#c9cfd8",
       "eventTypeId": "harvest-feast",

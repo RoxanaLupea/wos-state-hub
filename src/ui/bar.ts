@@ -9,15 +9,15 @@
 
 import {
   eventBarSubtitle, eventTypeById, seasonOf, eventTypeColor, eventTypeColorEnd, eventTypeInitials, eventTypeName, eventTypeShortName, eventTypeTag,
-  SVS_FAMILY, eventStepsByEventType, hasLogoColors, logoColors, phaseName, showsTimesInLine, windowLabel
+  SVS_FAMILY, eventStepsByEventType, festivalPacks, hasLogoColors, logoColors, phaseName, showsTimesInLine, windowLabel
 } from '../data/catalog.ts';
+import type { FestivalPack } from '../data/catalog.ts';
 import { MINUTES_PER_DAY, minutesFromTime, textFromDay } from '../calendar/days.ts';
 import { clockText, windowText } from '../calendar/time-mode.ts';
 import { spanText } from '../calendar/spans.ts';
 import { colorWithAlpha, hexToHsl, hslToHex, mixColors, darkerFirst } from './colors.ts';
 import { escapeForPage } from './escape.ts';
 import { eventIcon, imageUrl } from './event-icon.ts';
-import festivalData from '../../data/catalog/festival.json';
 import type { Bar } from '../calendar/bars.ts';
 import type { WeekPiece } from '../calendar/week-bars.ts';
 import type { Occurrence } from '../calendar/occurrences.ts';
@@ -367,7 +367,7 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
   // and white, right under the bar"). Lines that do not meet in time share a row, as on the event's timeline.
   const onlyLines = eventTypeById(bar.eventTypeId)?.calendarLines;
   const shownStripes = onlyLines ? bar.stripes.filter(part => onlyLines.includes(part.eventTypeId)) : bar.stripes;
-  const shownPacks = onlyLines ? (festivalData.packs as FestivalPack[]).filter(pack => onlyLines.includes('pack:' + pack.name)) : [];
+  const shownPacks = onlyLines ? festivalPacks(bar.eventTypeId).filter(pack => pack.start && pack.end && onlyLines.includes('pack:' + pack.name)) : [];
   const partStripe = (part: Occurrence, index: number): string => {
     const partName = eventTypeName(part.eventTypeId);
     const openings = partOpenings(part);
@@ -397,12 +397,12 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
     const start = Date.parse(pack.start + 'T00:00:00Z') / 60000;
     const end = Date.parse(pack.end + 'T00:00:00Z') / 60000;
     const bottom = -6 - 5 * index;
-    return `<span class="bar-stripe" style="background:${escapeForPage(pack.colour)};bottom:${bottom}px"` +
+    return `<span class="bar-stripe" style="background:${escapeForPage(pack.colour ?? '')};bottom:${bottom}px"` +
       ` data-start-minute="${start}" data-end-minute="${end}"></span>` +
       (end <= piece.end
         ? `<span class="bar-stripe-end" data-end-minute="${end}"` + (end === piece.end ? ' data-at-bar-end="yes"' : '') +
           ` title="${escapeForPage(pack.name + ' · ' + spanText(start, end))}">` +
-          `<img class="event-icon" src="${escapeForPage(imageUrl(pack.logo))}" alt=""></span>`
+          `<img class="event-icon" src="${escapeForPage(imageUrl(pack.logo ?? ''))}" alt=""></span>`
         : '') +
       (end < piece.end ? barMark(end, 'end-mark', pack.name + ' ends') : '');
   };
@@ -526,4 +526,3 @@ export function renderMarkerBar(piece: WeekPiece, options: BarRenderOptions): st
     `${marks}</div>`;
 }
 
-type FestivalPack = { name: string; logo: string; colour: string; start: string; end: string };

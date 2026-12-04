@@ -38,7 +38,7 @@ import { choiceRow } from './ui/data-table.ts';
 import { loadDateChanges, loadSchedules, loadSettings } from './data/schedules.ts';
 import {
   categoryOf, dayNameOf, eventStepsByEventType, eventTypeById, eventTypeColor, eventTypeName, eventTypeShortName, eventTypeStageName, wholeEventTypeOf,
-  isDetailsOnly, partOfByEventTypeId, partDaysOfEvent, sameRowAsByEventTypeId, alsoStandaloneEventTypeIds, phaseName, phaseNameForDay, phaseShortName, phasesByEventType,
+  isDetailsOnly, festivalPartKind, partOfByEventTypeId, partDaysOfEvent, sameRowAsByEventTypeId, alsoStandaloneEventTypeIds, phaseName, phaseNameForDay, phaseShortName, phasesByEventType,
   phaseNote, pointSourcesForDay, seasonOf, showsTimesInLine, sortOrderOf, stepDetail, stepLabel, stepNote,
   rewardsOf
 } from './data/catalog.ts';
@@ -866,7 +866,7 @@ function openEventMarkup(key: string, day: number, myAllianceIds: string[]): str
       pointSourcesForDay(eventTypeId, dayNumber).map(source => source.id),
     hasOwnPoints: (eventTypeId, dayNumber) =>
       pointSourcesForDay(eventTypeId, dayNumber).some(source => source.dayNumber === dayNumber),
-    openingsOf: partOpenings,
+    openingsOf: partOpenings, festivalPartKindOf: festivalPartKind,
     marksOpeningsByLabel: eventTypeId => eventTypeById(eventTypeId)?.windowMark === 'label',
     pickedRowKey: view.pickedRowKey,
     tappedKey: view.tappedKey,

@@ -17,5 +17,11 @@
     { "icon": "polar-terror", "words": "Rally 5 Polar Terrors" },
     { "icon": "purchase-pack", "words": "Buy a 2.5K pack or higher" }
   ],
-  "parkExits": [10, 70, 130, 500, 130, 70, 10]
+  "parkExits": [10, 70, 130, 500, 130, 70, 10],
+  "packs": [
+    { "name": "Winter's Marvel", "kind": "island", "colour": "#2E8052", "eventTypeId": "christmas", "bandStarts": "Winter's Marvel",
+      "days": [3, 5], "source": "estimated: Hope's Villa's days in Harvests and Feasts (her rule, 5 Dec)" },
+    { "name": "Dream Workshop", "kind": "game", "colour": "#5EBB86", "eventTypeId": "christmas", "bandStarts": "Dream Workshop",
+      "days": [1, 7], "source": "estimated: starts with the festival, as Fertile Blessing (her, 5 Dec)" }
+  ]
 }
