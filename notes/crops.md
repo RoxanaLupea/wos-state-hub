@@ -252,7 +252,7 @@ tools/images/cut-on-white.py (smooth outline, edge colour from inside, gaps betw
 | items/ice-bomb-frenzy-dance-of-dreams.png | Penguin, blue scarf, snowflake | Ice Bomb Frenzy, Dance of Dreams (--clear 1520 973 8) | not yet |
 | items/ice-bomb-frenzy-infinite-odyssey.png | Penguin, red hat, gold jacket, two snowflakes | Ice Bomb Frenzy, Infinite Odyssey (--clear 1525 969 8) | not yet |
 | events/penguin-park.png | Penguin with an ice orb (her picture-01) | Penguin Park logo (capture: "penguin with an ice orb") | not yet |
-| events/ice-bomb-frenzy.png | Blue flaming crystal (picture-02); the cut kept its square, the background is not pure white | Ice Bomb Frenzy logo (my guess) | not yet |
+| events/ice-bomb-frenzy.png | Blue flaming crystal (picture-02); 5 Dec: its pale leftover square cleared (pale pixels joined to the outside) | Ice Bomb Frenzy logo (my guess) | not yet |
 | events/king-of-the-frost.png | Painted reindeer in a Santa hat (picture-21; picture-20 on blue kept as the original) | King of the Frost logo (capture) | not yet |
 | events/penguin-shop.png | Blue shop stall (picture-11) | Penguin Shop logo (capture) | not yet |
 | events/christmas-symphony.png | Red boot with holly (picture-07) | Christmas Symphony logo and its treasure (capture: "a stocking"; as Fertile Symphony) | not yet |
@@ -268,5 +268,5 @@ tools/images/cut-on-white.py (smooth outline, edge colour from inside, gaps betw
 | items/blue-octagon-badge.png | Blue octagon with a star (picture-12) | Lost Loot's blue octagon badge (still unnamed) | not yet |
 | items/winters-marvel.png | Boot house (picture-03); still its square: its background is blue-grey (211-243), not white. Cut once 5 Dec with the tool reading the border's colour: the snow on the boot and under it is the same blue-grey and went with it, so that cut was not saved. Needs her retouch, or the picture on pure white | Winter's Marvel (my guess) | not yet |
 | items/ice-orb.png | Blue faceted gem (picture-08) | Ice Orb (my guess) | not yet |
-| items/dream-express-name-card.png | Red name card panel (picture-17), not cut: on black | Dream Express Name Card | not yet |
-| items/dream-express-avatar-frame.png | Square frame, mouse on a train (picture-18), not cut: on black | Dream Express Avatar Frame | not yet |
+| items/dream-express-name-card.png | Red name card panel (picture-17); cut from its black 5 Dec (the tool reads the border's colour) | Dream Express Name Card | not yet |
+| items/dream-express-avatar-frame.png | Square frame, mouse on a train (picture-18); cut from its black 5 Dec, the inside see-through | Dream Express Avatar Frame | not yet |
