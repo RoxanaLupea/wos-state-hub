@@ -9,8 +9,8 @@ file whenever something here changes. She tells you what to do next; do only tha
 - Christmas event (her, 4 Dec): live 4 Dec, every part built on its Harvests model with the names we have; items known
   only by look are one item each named by look (her yes, 4 Dec). Detail and what is open: notes/events/christmas.md.
   Next: her fixes from what she sees live; the audit of 4 Dec is in notes/events/christmas.md, "Open".
-  Pictures to fix (her, 5 Dec): all 23 Christmas pictures she retouches are in public/images/to-fix/, each beside its
-  original in to-fix/originals/; she replaces a file and commits, and it is live (notes/crops.md).
+  Pictures to fix (her, 5 Dec): all 213 unchecked pictures are in public/images/to-fix/, her originals in
+  to-fix/originals/; she replaces a file and commits, and it is live (notes/crops.md).
   Special-event base (her plan 4 Dec; built 5 Dec, branch special-event-base): the parts' kinds and
   Harvests' designs for every festival, notes/standards/special-events.md. Harvests came out identical. Waiting for
   her yes on Christmas' new timeline (phone screenshot sent 5 Dec), then merge and push. Still open: "holiday events"

@@ -242,7 +242,7 @@ favicon.svg, so a dark browser got the dark fox). tools/icons/preview_icons.py s
 
 # Christmas (4 Dec 2026): Roxanne's own pictures
 
-Christmas, 5 Dec: all 19 placed pictures re-cut by the item (tools/images/cut-object.py, GrabCut; the boot house without its ground). All 23 pictures waiting for her are in one folder, public/images/to-fix/ (her, 5 Dec: "a folder with images that I can take and fix when I have time. And then I can commit them and they will be live"), each beside its original in to-fix/originals/ under the same name; the site takes them from there (data/catalog/pictures-to-fix.json). Below, their old paths.
+Christmas, 5 Dec: all 19 placed pictures re-cut by the item (tools/images/cut-object.py, GrabCut; the boot house without its ground). All 213 pictures waiting for her (every unchecked one on this list, Christmas included; not Harvests, which she checked, nor the app icon) are in one folder, public/images/to-fix/ (her, 5 Dec: "a folder with images that I can take and fix when I have time. And then I can commit them and they will be live"), Christmas' originals in to-fix/originals/ under the same name, her other clean pictures in to-fix/originals/<folder>/ as she sent them (the game crops' sources are her screenshots, screenshots branch); the site takes them from there (data/catalog/pictures-to-fix.json). Below, where each was before 5 Dec.
 
 Sent in the chat on white (13:34); originals on the screenshots branch, her-pictures/christmas/2026-12-04-*.jpg. Saved as cut;
 she retouches them herself (4 Dec). Cut with
