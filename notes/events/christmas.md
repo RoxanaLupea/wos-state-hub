@@ -57,7 +57,9 @@ the same counts as King of the Meadows' Total, 100/50/25/15/10/8/5).
 - King of the Frost: rankings for Stage VII and Total only; days 1-6 are not in the data (the video showed stage VII).
   King of the Meadows' days differ (Days 1-3 and 5-7 share one list, Stage IV has its own). Her idea (4 Dec): when
   every day is the same, show Daily and Total; whatever alternative we pick goes into the special-event standard.
-- Packs: Harvests' Packs page since 5 Dec, the two packs by name (no logos yet, no dates known, so no lines).
+- Packs: Harvests' Packs page since 5 Dec, the two packs by name (no logos yet: notes/pictures-missing.md). Their days
+  are estimated from Harvests' same packs (her rule, 5 Dec): Winter's Marvel (island) days 3-7 as Hope's Villa,
+  Dream Workshop (marbles) days 1-7 as Fertile Blessing; their lines in Christmas' own two colours until the logos come.
 - Logos (her, raised 3-4 times on 4 Dec): the calendar shows Lost Loot's digging logo, the timeline's line Christmas
   Symphony's sock. The event's own logo goes everywhere the event is shown; a part's logo only on that part's line.
 

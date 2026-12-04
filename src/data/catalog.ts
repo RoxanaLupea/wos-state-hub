@@ -334,14 +334,26 @@ export function festivalGame(id: string): string {
 }
 
 // A festival's packs, from its data file: the Packs page's picker, and with dates their lines on the timeline and the
-// calendar. A pack with no dates known has no line; one with no logo shows its name alone.
+// calendar. A pack with no dates known has no line; one with no logo shows its name alone. Its dates are either the
+// ones seen (start, end) or its days in the festival (days: the day it starts on, how many days it runs), so it moves
+// with the festival as parts do (estimated from the other festival's same pack: her rule, 5 Dec). Its kind places its
+// line on the timeline: the island building's pack, the main game's pack, the finale's pack.
 export interface FestivalPack {
-  name: string; logo?: string; colour?: string; eventTypeId: string; bandStarts: string; start?: string; end?: string;
-  table?: boolean;
+  name: string; kind?: 'island' | 'game' | 'finale'; logo?: string; colour?: string; eventTypeId: string; bandStarts: string;
+  start?: string; end?: string; days?: [number, number]; table?: boolean;
+}
+// A pack's minutes on a run that starts at runStartMinute, or null when its dates are not known.
+export function festivalPackSpan(pack: FestivalPack, runStartMinute: number): { startMinute: number; endMinute: number } | null {
+  if (pack.start && pack.end) {
+    return { startMinute: Date.parse(pack.start + 'T00:00:00Z') / 60000, endMinute: Date.parse(pack.end + 'T00:00:00Z') / 60000 };
+  }
+  if (!pack.days) return null;
+  const startMinute = (Math.floor(runStartMinute / 1440) + pack.days[0] - 1) * 1440;
+  return { startMinute, endMinute: startMinute + pack.days[1] * 1440 };
 }
 const FESTIVAL_PACKS: Record<string, FestivalPack[]> = {
-  'harvest-festival': (harvestFestivalData as { packs?: FestivalPack[] }).packs ?? [],
-  christmas: (christmasFestivalData as { packs?: FestivalPack[] }).packs ?? []
+  'harvest-festival': (harvestFestivalData as unknown as { packs?: FestivalPack[] }).packs ?? [],
+  christmas: (christmasFestivalData as unknown as { packs?: FestivalPack[] }).packs ?? []
 };
 export function festivalPacks(eventTypeId: string): FestivalPack[] {
   return FESTIVAL_PACKS[eventTypeId] ?? [];

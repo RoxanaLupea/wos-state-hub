@@ -9,7 +9,7 @@ import festivalData from '../../data/catalog/festival.json';
 import christmasData from '../../data/catalog/christmas.json';
 import {
   allianceRequirement, eventNotes, eventOtherName, eventTypeById, partsOf, eventTypeColor, eventTypeColorEnd, eventTypeName, hasLogoColors, logoColors,
-  alsoStandaloneEventTypeIds, eventTypeLabel, festivalGame, festivalPacks, festivalPartKind, itemChoices, itemImageFile, itemLabel, itemName, phaseName, playerRequirement,
+  alsoStandaloneEventTypeIds, eventTypeLabel, festivalGame, festivalPacks, festivalPackSpan, festivalPartKind, itemChoices, itemImageFile, itemLabel, itemName, phaseName, playerRequirement,
   pointSourceDayName, pointSourceTask, pointSourcesForDay, pointSourcesInList, pointsNote,
   pointsTitle, rewardsOf, type PointSource, type RewardRow
 , listTitle, seasonOf, buildingsOf, buildingName, buildingDescription, buildingBonusName, membersRewardsTitle,
@@ -1104,8 +1104,10 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
   // A festival's packs on its timeline, where its parts' lines go, between the dates and the main line (Roxanne, 2 Dec:
   // "I want to see the packs in the main timeline", "on the page where the lines go"): each pack the Packs tab's line
   // as it is, its logo and a dot where it starts, a cap where it ends.
-  const packLines = festivalPacks(rows[0]?.eventTypeId ?? '').filter(pack => pack.start && pack.end).map(pack => ({ ...pack,
-    startMinute: Date.parse(pack.start + 'T00:00:00Z') / 60000, endMinute: Date.parse(pack.end + 'T00:00:00Z') / 60000 }));
+  const packLines = festivalPacks(rows[0]?.eventTypeId ?? '').flatMap(pack => {
+    const span = festivalPackSpan(pack, rows[0]?.occurrence.startMinute ?? 0);
+    return span ? [{ ...pack, ...span }] : [];
+  });
   const side = tree.side;
   // A shop that stays open after the event (Flame and Fangs, Roxanne 27 Nov night: "the shop being
   // available for an extra day, we show that with a dotted line"): the event's end is a step with
@@ -1352,19 +1354,20 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
       if (to === -1) to = rows.length - 1;
       const state = from === -1 || index < from || index > to ? '' : index === from ? 'start' : index === to ? 'end' : 'middle';
       return `<span class="pk-line${state ? ' ' + state : ''}" style="--c:${escapeForPage(pack.colour ?? '')}">` +
-        (state === 'start' ? `<span class="pk-logo" title="${escapeForPage(pack.name)}"><img src="${escapeForPage(imageUrl(pack.logo ?? ''))}" alt=""></span><span class="pk-dot"></span>` : '') +
+        (state === 'start' ? `<span class="pk-logo" title="${escapeForPage(pack.name)}">${pack.logo ? `<img src="${escapeForPage(imageUrl(pack.logo))}" alt="">` : ''}</span><span class="pk-dot"></span>` : '') +
         (state === 'end' ? '<span class="pk-cap"></span>' : '') + '</span>';
     };
-    // Left to right (Roxanne, 2 Dec 01:43): Hope's Villa; Kasia, then Extra Course on the same line after her; Fertile
-    // Blessing; then the main line.
-    const packNamed = (name: string) => packLines.find(pack => pack.name === name);
-    const hopesVilla = packNamed("Hope's Villa");
-    const extraCourse = packNamed('Extra Course');
-    const fertileBlessing = packNamed('Fertile Blessing');
-    const packsBefore = hopesVilla ? packCell(hopesVilla) : '';
-    const packsAfter = fertileBlessing ? packCell(fertileBlessing) : '';
-    const extraCourseCell = extraCourse ? packCell(extraCourse) : '';
-    const sharedCell = extraCourseCell && !sideStateAt(index) && !/pk-line"/.test(extraCourseCell) ? extraCourseCell : sideCell;
+    // Left to right (Roxanne, 2 Dec 01:43, on Harvests): the island building's pack (Hope's Villa); the side part (Kasia),
+    // then the finale's pack (Extra Course) on the same line after it; the main game's pack (Fertile Blessing); then the
+    // main line. Every festival's packs by their kind (special-events.md).
+    const packOfKind = (kind: string) => packLines.find(pack => pack.kind === kind);
+    const islandPack = packOfKind('island');
+    const finalePack = packOfKind('finale');
+    const gamePack = packOfKind('game');
+    const packsBefore = islandPack ? packCell(islandPack) : '';
+    const packsAfter = gamePack ? packCell(gamePack) : '';
+    const finaleCell = finalePack ? packCell(finalePack) : '';
+    const sharedCell = finaleCell && !sideStateAt(index) && !/pk-line"/.test(finaleCell) ? finaleCell : sideCell;
 
     const inside = `<span class="tree-when">` +
       (isNewDay && !repeatsTime ? `<b>${escapeForPage(shortDayText(rowDay))}</b>` : '') +

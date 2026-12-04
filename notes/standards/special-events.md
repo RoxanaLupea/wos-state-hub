@@ -30,7 +30,12 @@ pumpkins and Lunar New Year's Nians are the same game in other pictures (her, 5 
 attack").
 
 A festival gives only its own values: KING_PAGES, SYMPHONY_PAGES and TRACK_NOTES in event-panel.ts, its data file
-(data/catalog/festival.json for Harvests, christmas.json) with its packs (`packs`: name, logo, colour, dates where known).
+(data/catalog/festival.json for Harvests, christmas.json) with its packs (`packs`: name, kind, logo, colour, and its
+dates: the ones seen, or `days` in the festival). A pack's kind is island (the island building's decoration pack:
+Hope's Villa, Winter's Marvel), game (the main game's pack: Fertile Blessing, Dream Workshop) or finale (Extra
+Course); its line stands where Harvests' pack of that kind stands. A pack whose dates were not seen takes the days of
+the other festival's pack of the same kind (her, 5 Dec: "we already agreed that we are estimating and they have the
+same structure").
 
 ## Timeline (built 5 Dec, waiting for her yes on Christmas' screenshot)
 
