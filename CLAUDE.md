@@ -111,7 +111,9 @@ already does it and reuse it as it is.
 - Use her Chrome (Claude in Chrome) to look things up and see pictures on the web; never ask her to fetch what it
   can reach. Pictures from a site are guide material, not her confirmation.
 - She often works from her phone. Do what the session can and say clearly what only she can do.
-- Never suggest starting a new chat or stopping: she decides when.
+- One chat, one specific thing; then a new chat for the next (her, 4 Dec: "I think we want to work on a specific
+  thing in a chat and then move on"). Warn her when it is time for a new chat: when the chat's thing is done or the
+  chat has grown long ("give me warnings when I need to start a new chat"). Never suggest stopping; she decides.
 - When she asks for a new chat, give her the prompt to start it (2 Dec: "Give me the prompt when I ask for a new chat"),
   in her voice, as she wrote hers: the repo and "Follow CLAUDE.md: the setup, then notes/work.md, nothing else at the
   start"; the work in progress and where it stands, nothing else: other open items stay in notes/work.md and Jira
