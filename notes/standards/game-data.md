@@ -7,6 +7,11 @@ Applies to every event and page. A page or event never draws this element anothe
 - Special events (25 Nov): "they would be on a special events category, all of them confirmed once they happen and estimated for next events", "add the events with their past dates and the new category". Packs (25 Nov): "I also need a new category for packs, since people might want to plan their budget".
 - Dates from another player's early run (a video, a guide; her, 4 Dec): "whatever dates you found, you convert them
   to the dates we have": keep each part's place in the event, moved onto our estimated start.
+- A special event's parts are placed by their day in the event, never by dates of their own (her, 4 Dec, every special
+  event: "if we move the date that it starts at, all the event has to shift with it ... the only thing that can shift
+  is the week ... in case the game makes an exception, then we should be able to just move the entire event. So if I
+  change the date for the start of it, everything has to shift"). Each part's start day and length live with the event
+  (King of the Frost and King of the Meadows: stage n on day n); moving the event's start moves every part with it.
 - Estimating a special event's next date (2 Dec, her words: "I don't think i want the dates, I want the rule"):
   - Tied to an exact date or a holiday's first day: that day ("when it's after the holiday or the specific date then we
     have a rule, it's the correct date"). Anniversary: 6 March. Lantern of Blessings: the first day of Ramadan.
