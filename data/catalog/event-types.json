@@ -1119,6 +1119,7 @@
   },
   {
     "id": "king-of-the-frost", "partDays": [1, 7],
+    "imageFile": "king-of-the-frost",
     "category": "special",
     "color": "#5EBB86",
     "colorEnd": "#2E8052",
@@ -1376,6 +1377,7 @@
   },
   {
     "id": "penguin-park", "partDays": [1, 7],
+    "imageFile": "penguin-park",
     "category": "special",
     "color": "#5EBB86",
     "colorEnd": "#2E8052",
@@ -1385,6 +1387,7 @@
   },
   {
     "id": "lost-loot", "partDays": [1, 3],
+    "imageFile": "lost-loot",
     "category": "special",
     "color": "#5EBB86",
     "colorEnd": "#2E8052",
@@ -1394,6 +1397,7 @@
   },
   {
     "id": "ice-bomb-frenzy", "partDays": [1, 7],
+    "imageFile": "ice-bomb-frenzy",
     "category": "special",
     "color": "#5EBB86",
     "colorEnd": "#2E8052",
@@ -1404,6 +1408,7 @@
   },
   {
     "id": "penguin-shop", "partDays": [1, 8],
+    "imageFile": "penguin-shop",
     "category": "special",
     "color": "#5EBB86",
     "colorEnd": "#2E8052",
@@ -1413,6 +1418,7 @@
   },
   {
     "id": "christmas-symphony", "partDays": [1, 7],
+    "imageFile": "christmas-symphony",
     "category": "special",
     "color": "#5EBB86",
     "colorEnd": "#2E8052",
@@ -1422,6 +1428,7 @@
   },
   {
     "id": "christmas-top-up", "partDays": [1, 7],
+    "imageFile": "christmas-top-up",
     "category": "special",
     "color": "#5EBB86",
     "colorEnd": "#2E8052",
@@ -1431,6 +1438,7 @@
   },
   {
     "id": "holiday-greetings", "partDays": [1, 7],
+    "imageFile": "holiday-greetings",
     "category": "special",
     "color": "#5EBB86",
     "colorEnd": "#2E8052",
@@ -1441,6 +1449,7 @@
   },
   {
     "id": "find-the-santa", "partDays": [1, 7],
+    "imageFile": "find-the-santa",
     "category": "special",
     "color": "#5EBB86",
     "colorEnd": "#2E8052",

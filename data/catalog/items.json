@@ -1213,7 +1213,8 @@
     "id": "peculiar-flavored-candy"
   },
   {
-    "id": "ice-orb"
+    "id": "ice-orb",
+    "imageFile": "items/ice-orb.png"
   },
   {
     "id": "romantic-finery"
@@ -1577,28 +1578,35 @@
     "id": "fun-point"
   },
   {
-    "id": "dream-express-avatar-frame"
+    "id": "dream-express-avatar-frame",
+    "imageFile": "items/dream-express-avatar-frame.png"
   },
   {
-    "id": "starlight-dreamer-3d"
+    "id": "starlight-dreamer-3d",
+    "imageFile": "items/starlight-dreamer.png"
   },
   {
-    "id": "starlight-dreamer-14d"
+    "id": "starlight-dreamer-14d",
+    "imageFile": "items/starlight-dreamer.png"
   },
   {
-    "id": "dream-express-name-card"
+    "id": "dream-express-name-card",
+    "imageFile": "items/dream-express-name-card.png"
   },
   {
-    "id": "dream-express-name-card-7d"
+    "id": "dream-express-name-card-7d",
+    "imageFile": "items/dream-express-name-card.png"
   },
   {
-    "id": "dream-express-name-card-3d"
+    "id": "dream-express-name-card-3d",
+    "imageFile": "items/dream-express-name-card.png"
   },
   {
     "id": "dream-express-nameplate"
   },
   {
-    "id": "good-buddy-emote"
+    "id": "good-buddy-emote",
+    "imageFile": "items/good-buddy-emote.png"
   },
   {
     "id": "aurora-express"
@@ -1629,10 +1637,12 @@
         "itemId": "speedup-general-3h",
         "quantity": 3
       }
-    ]
+    ],
+    "imageFile": "items/sea-shanty-choice.png"
   },
   {
-    "id": "winters-marvel"
+    "id": "winters-marvel",
+    "imageFile": "items/winters-marvel.png"
   },
   {
     "id": "purple-hex-nut-unnamed"
@@ -1641,7 +1651,8 @@
     "id": "green-hex-nut-unnamed"
   },
   {
-    "id": "blue-octagon-badge-unnamed"
+    "id": "blue-octagon-badge-unnamed",
+    "imageFile": "items/blue-octagon-badge.png"
   },
   {
     "id": "blue-crystal-bag-unnamed"
