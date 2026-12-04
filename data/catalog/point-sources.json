@@ -10256,5 +10256,77 @@
     "eventTypeId": "snowbusters",
     "list": "missions",
     "sortOrder": 2825
+  },
+  {
+    "id": "pcpp1",
+    "eventTypeId": "penguin-park",
+    "list": "rules",
+    "sortOrder": 2826
+  },
+  {
+    "id": "pcpp2",
+    "eventTypeId": "penguin-park",
+    "list": "rules",
+    "sortOrder": 2827
+  },
+  {
+    "id": "pcpp3",
+    "eventTypeId": "penguin-park",
+    "list": "rules",
+    "sortOrder": 2828
+  },
+  {
+    "id": "pcpp4",
+    "eventTypeId": "penguin-park",
+    "list": "rules",
+    "sortOrder": 2829
+  },
+  {
+    "id": "pcpp5",
+    "eventTypeId": "penguin-park",
+    "list": "rules",
+    "sortOrder": 2830
+  },
+  {
+    "id": "pcll1",
+    "eventTypeId": "lost-loot",
+    "list": "rules",
+    "sortOrder": 2831
+  },
+  {
+    "id": "pcib1",
+    "eventTypeId": "ice-bomb-frenzy",
+    "list": "rules",
+    "sortOrder": 2832
+  },
+  {
+    "id": "pcib2",
+    "eventTypeId": "ice-bomb-frenzy",
+    "list": "rules",
+    "sortOrder": 2833
+  },
+  {
+    "id": "pckf1",
+    "eventTypeId": "king-of-the-frost",
+    "list": "rules",
+    "sortOrder": 2834
+  },
+  {
+    "id": "pctu1",
+    "eventTypeId": "christmas-top-up",
+    "list": "rules",
+    "sortOrder": 2835
+  },
+  {
+    "id": "pchg1",
+    "eventTypeId": "holiday-greetings",
+    "list": "rules",
+    "sortOrder": 2836
+  },
+  {
+    "id": "pcfs1",
+    "eventTypeId": "find-the-santa",
+    "list": "rules",
+    "sortOrder": 2837
   }
 ]

@@ -39,6 +39,9 @@ export interface EventType {
   partDays?: [number, number];
   // A special event whose parts are only known from this date on: earlier runs get none (Christmas 2025).
   partsFrom?: string;
+  // A club's tracks written by name where there is no picture for them (Holiday Greetings: Free, Heartfelt Wish); two
+  // names draw two tracks.
+  clubNames?: string[];
   // Another version of this event: shares its row on the calendar when both run in the same week.
   sameRowAs?: string;
   groupCount?: string;

@@ -6,28 +6,16 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 ## In progress
 
-- Christmas event (her, 4 Dec): everything goes on the site from data/captures/christmas.md (emi-wos's video, her
-  92 Discord frames, all read 4 Dec; guide material). Dates converted onto our estimate (Tue 22 Dec 2026): the
-  capture's "Dates". Next: build it, its cards like the game's first, then on our standards (notes/standards/), as
-  Harvests and Feasts (notes/events/harvests-and-feasts.md): King of the Frost like King of the Meadows, Christmas
-  Symphony like Fertile Symphony, Top-up Benefits like the harvest's. She sends the pictures for every item after.
-  "Wherever you have questions, you ask me before implementing." Settled 4 Dec: King of the Frost works as King of
-  the Meadows (stage n on day n); Lost Loot day 1-3 (estimated; "anything else we'll confirm during the festival").
-  A special event's parts are placed by their day in it (partDays, game-data.md), live 4 Dec; Harvests' three 2026
-  part rows deleted (her yes), their notes in sp-harvest-2026.
-  Items without a game name (her, 4 Dec: "you should find a way to match items because I cannot name all of them";
-  yes if it is the right way and helps): tools/items/match-items.py, built and tested 4 Dec on her 40 named backpack
-  shots: 15/15 items with a picture ranked first, Silver Shell too; 3 strong matches across names to confirm
-  (Battle Commendation Custom Chest = svs-blue-chest?, Icefisher Voucher = fishing-voucher?, Lantern = club-3-0,
-  likely wrong). It suggests names only; she confirms. Not yet tried on event frames.
-  Parked, she brings it up: it needs the 92 frames on the screenshots branch (christmas/), uploaded by her from her
-  PC (the Drive connector hands files over as base64 in the chat, too costly). Until then the ~80 items the capture
-  names only by look stay as they are; the build goes on with the names we have.
+- Christmas event (her, 4 Dec): live 4 Dec, every part built on its Harvests model with the names we have; items known
+  only by look are one item each named by look (her yes, 4 Dec). Detail and what is open: notes/events/christmas.md.
+  Next: her answer on the festival's Timeline (asked 4 Dec), then her fixes from what she sees live. She sends the
+  pictures (notes/pictures-missing.md, Christmas).
+  Item matcher (tools/items/match-items.py, built 4 Dec): parked until she uploads the 92 frames to the screenshots
+  branch (christmas/) from her PC; she brings it up.
 - All her screenshots (her, 4 Dec: her ~4,000 phone screenshots, "we're still missing a bunch of them"): she shrinks
   them with tools/images/shrink-screenshots.py (tested 4 Dec: 1.3 MB -> 133 KB, OCR and matcher read them the same)
   and pushes them to the screenshots branch, folder phone/. Then scripts comb them: OCR for text, the matcher for
   items; facts into the database as usual. Then the branch is deleted (CLAUDE.md).
-  Her pictures in (4 Dec, notes/crops.md): Penguin Coin and the three Ice Bomb Frenzy penguins.
 
 - Harvests and Feasts is done (2 Dec); what it left open: notes/events/harvests-and-feasts.md.
 - NOW / NEXT UP cards: full names, what doesn't fit its line shrinks to 9 px (WSH-67, live 2 Dec). Redesign later: WSH-68.

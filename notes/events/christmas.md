@@ -1,0 +1,45 @@
+# Christmas
+
+A special event built like Harvests and Feasts (notes/events/harvests-and-feasts.md; notes/standards/event-panel.md, "One
+event, many tabs"). Facts: data/captures/christmas.md (emi-wos's video, guide material). Live 4 Dec 2026.
+Each part is placed by its day in the event (partDays), so it moves with the event's start; parts are known from 2026 on
+(partsFrom), so Christmas 2025 has none.
+
+## Parts, and the part each one inherits
+
+- Penguin Park (days 1-7): new page, the game's park top to bottom: the seven exits with their prize and chance, the two
+  Magic Rings' rewards in order, the Fun Point milestones on the target line (King of the Meadows' targets), then its
+  rules in small words. Daily Limited Mission: Kasia's mission lines.
+- Lost Loot (days 1-3, estimated; her, 4 Dec: "anything else we'll confirm during the festival"): its 35 stages as a
+  targets list; Daily Missions as Kasia's mission lines.
+- Ice Bomb Frenzy (days 1-7): Gourmet Rally's tracks (Fishing's club) under its three penguins (her pictures); a reward's
+  column is its section (free, silver, gold), since Dance of Dreams pays two items a level. Daily Missions as Kasia's.
+- King of the Frost (days 1-7): King of the Meadows' page (her, 4 Dec: stage n on day n), from KING_PAGES. Points and
+  targets from WoSTools (they match the video's stage 1 points and stage 7 targets). Ranking: only stage VII is in
+  the video (rows 11-50 cut off), so only day 7 and Total show.
+- Penguin Shop (days 1-8): Kasia's shop, priced in Penguin Coins.
+- Christmas Symphony (days 1-7): Fertile Symphony's board, from SYMPHONY_PAGES. The missions in the order the video
+  opened them (which card is which is not shown), with Fertile Symphony's icons where the mission is the same. One
+  gift's rewards were seen, not which gift: every gift shows them.
+- Top-up Benefits (days 1-7): the harvest's track.
+- Holiday Greetings (days 1-7): the club with two tracks, Free and Heartfelt Wish (clubNames, written until the trees'
+  pictures come).
+- Find the Santa (days 1-7): its one line.
+- Packs: Winter's Marvel Decoration Pack and Dream Workshop Pack 1, as far as the video shows them (their lists scroll
+  further); prices in gift points. Their dates are not known.
+- Winter Festivities (from day 2, end not seen): not on the site; a screen of its own, not a tab.
+
+## Items
+
+Items read only from the picture are one catalog item each, named by their look with ", name not seen"
+(notes/pictures-missing.md, Christmas): renaming one renames it everywhere. Taken as named: the books (WoSTools' King of
+the Frost names them: Epic/Mythic Exploration Manual with crossed swords, Expedition Skill Manual with a flag), EXP =
+Hero XP, the tin can "10" = the catalog's pet can, the grey "?" chest with gear = Lucky Hero Gear Chest (the game's text,
+210149), the purple gold chest = Daybreak Island Decoration Choice: Sea Shanty (210149).
+To confirm with her: the gold puzzle piece is likely the Mythic General Hero Shard (King of the Frost's Total pays it in
+the same counts as King of the Meadows' Total, 100/50/25/15/10/8/5).
+
+## Open
+
+- The festival's Timeline: the shared timeline rules put Penguin Shop on the main line and draw one side line (Christmas
+  Symphony's logo); Lost Loot's days 1-3 do not show. Asked her how she wants it (4 Dec).

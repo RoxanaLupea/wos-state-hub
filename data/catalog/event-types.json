@@ -911,7 +911,9 @@
     "color": "#5EBB86",
     "colorEnd": "#2E8052",
     "icon": "bell",
-    "sortOrder": 62
+    "sortOrder": 62,
+    "partsFrom": "2026-01-01",
+    "calendarLines": ["lost-loot"]
   },
   {
     "id": "hero-ascension-training",
@@ -1116,13 +1118,14 @@
     "sortOrder": 77
   },
   {
-    "id": "king-of-the-frost",
-    "subEventNotLinked": true,
+    "id": "king-of-the-frost", "partDays": [1, 7],
     "category": "special",
-    "color": "#E0A24A",
-    "colorEnd": "#A8662A",
+    "color": "#5EBB86",
+    "colorEnd": "#2E8052",
     "icon": "crown",
-    "sortOrder": 78
+    "sortOrder": 4,
+    "rewardListTabs": true,
+    "partOf": "christmas"
   },
   {
     "id": "king-of-the-roses",
@@ -1370,5 +1373,79 @@
       "items/rally-medal-fine-dining",
       "items/rally-medal-gastronomic-delights"
     ]
+  },
+  {
+    "id": "penguin-park", "partDays": [1, 7],
+    "category": "special",
+    "color": "#5EBB86",
+    "colorEnd": "#2E8052",
+    "icon": "snow",
+    "partOf": "christmas",
+    "sortOrder": 1
+  },
+  {
+    "id": "lost-loot", "partDays": [1, 3],
+    "category": "special",
+    "color": "#5EBB86",
+    "colorEnd": "#2E8052",
+    "icon": "target",
+    "partOf": "christmas",
+    "sortOrder": 2
+  },
+  {
+    "id": "ice-bomb-frenzy", "partDays": [1, 7],
+    "category": "special",
+    "color": "#5EBB86",
+    "colorEnd": "#2E8052",
+    "icon": "snow",
+    "partOf": "christmas",
+    "sortOrder": 3,
+    "clubMedals": ["items/ice-bomb-frenzy-free", "items/ice-bomb-frenzy-dance-of-dreams", "items/ice-bomb-frenzy-infinite-odyssey"]
+  },
+  {
+    "id": "penguin-shop", "partDays": [1, 8],
+    "category": "special",
+    "color": "#5EBB86",
+    "colorEnd": "#2E8052",
+    "icon": "gift",
+    "partOf": "christmas",
+    "sortOrder": 5
+  },
+  {
+    "id": "christmas-symphony", "partDays": [1, 7],
+    "category": "special",
+    "color": "#5EBB86",
+    "colorEnd": "#2E8052",
+    "icon": "star",
+    "partOf": "christmas",
+    "sortOrder": 6
+  },
+  {
+    "id": "christmas-top-up", "partDays": [1, 7],
+    "category": "special",
+    "color": "#5EBB86",
+    "colorEnd": "#2E8052",
+    "icon": "gift",
+    "partOf": "christmas",
+    "sortOrder": 7
+  },
+  {
+    "id": "holiday-greetings", "partDays": [1, 7],
+    "category": "special",
+    "color": "#5EBB86",
+    "colorEnd": "#2E8052",
+    "icon": "calendar",
+    "partOf": "christmas",
+    "sortOrder": 8,
+    "clubNames": ["Free", "Heartfelt Wish"]
+  },
+  {
+    "id": "find-the-santa", "partDays": [1, 7],
+    "category": "special",
+    "color": "#5EBB86",
+    "colorEnd": "#2E8052",
+    "icon": "gift",
+    "partOf": "christmas",
+    "sortOrder": 9
   }
 ]

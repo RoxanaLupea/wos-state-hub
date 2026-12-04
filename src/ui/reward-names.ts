@@ -40,6 +40,8 @@ export const EVENT_REWARD_TABS: Record<string, [string, string][]> = {
   'officer-charm': [['ranking', 'Ranking'], ['targets', 'Target Points']],
   bia: [['ranking', 'Ranking'], ['targets', 'Target Points']],
   'king-of-the-meadows': [['ranking', 'Ranking'], ['targets', 'Target Points']],
+  'king-of-the-frost': [['ranking', 'Ranking'], ['targets', 'Target Points']],
+  'lost-loot': [['targets', 'Stage Rewards']],
   'lucky-wheel': [['rates', 'Reward Rates'], ['targets', 'Progress Chests']],
   'heros-mission': [['reapers', 'Reapers Captured']],
   'vision-of-dawn': [['coins', 'Coins Collected']],

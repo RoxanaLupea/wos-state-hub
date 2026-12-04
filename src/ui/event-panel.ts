@@ -6,6 +6,7 @@
 
 import './event-panel.css';
 import festivalData from '../../data/catalog/festival.json';
+import christmasData from '../../data/catalog/christmas.json';
 import {
   allianceRequirement, eventNotes, eventOtherName, eventTypeById, partsOf, eventTypeColor, eventTypeColorEnd, eventTypeName, hasLogoColors, logoColors,
   alsoStandaloneEventTypeIds, eventTypeLabel, itemChoices, itemImageFile, itemLabel, itemName, phaseName, playerRequirement,
@@ -418,7 +419,7 @@ const TITLED_LISTS = ['reapers', 'coins'];
 const SHOP_CURRENCIES: Record<string, string> = {
   'winter-siege': 'winter-badge', 'flame-and-fang': 'crystallite-core',
   'emporium-of-enigma': 'thorn-of-enigma', 'wander-theater': 'wonderstar-coin', 'wild-brawl': 'pioneer-badge',
-  svs: 'sunfire-token', 'trading-station': 'trade-voucher', 'kasias-wish-house': 'dream-mark'
+  svs: 'sunfire-token', 'trading-station': 'trade-voucher', 'kasias-wish-house': 'dream-mark', 'penguin-shop': 'penguin-coin'
 };
 // Chances are not rewards: every event's chances open from an "i" in the event's head, in a pop-up drawn like the game's
 // Reward Rates (Roxanne, 30 Nov: "The rewards from [Kasia's] are not rewards, it's the chance of getting each one, that
@@ -577,28 +578,36 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
     // pack), then gold (the second pack, two rewards a level). No lines between levels.
     // Gourmet Rally is drawn the same, under its own medals (Roxanne, 1 Dec: "the 3 levels with the 2 we can buy, we
     // already have that defined for fishing").
-    const medals = eventTypeById(eventTypeId)?.clubMedals ?? [];
+    // Ice Bomb Frenzy is drawn the same, under its three penguins; Holiday Greetings has two tracks, free and Heartfelt
+    // Wish, written where there is no picture yet. A row's column is its section (free, silver, gold) when it has one.
+    const clubType = eventTypeById(eventTypeId);
+    const medals = clubType?.clubMedals ?? [];
+    const names = clubType?.clubNames ?? [];
+    const columns = names.length === 2 ? ['free', 'gold'] : ['free', 'silver', 'gold'];
     const medal = (name: string) => {
-      const file = medals[['bronze', 'silver', 'gold'].indexOf(name)] ?? 'items/fishing-mockup/medal-' + name;
+      const index = columns.indexOf(name);
+      if (names[index] && !medals[index]) return `<span class="club-name">${escapeForPage(names[index])}</span>`;
+      const file = medals[['bronze', 'silver', 'gold'].indexOf(name === 'free' ? 'bronze' : name)] ?? 'items/fishing-mockup/medal-' + (name === 'free' ? 'bronze' : name);
       return `<img src="${escapeForPage(imageUrl(file))}" alt="">`;
     };
+    const bySection = shown.some(row => columns.includes(row.section));
     const levels: string[] = [];
     const byLevel = new Map<string, RewardRow[]>();
     for (const row of shown) {
       if (!byLevel.has(row.rowLabel)) { byLevel.set(row.rowLabel, []); levels.push(row.rowLabel); }
       byLevel.get(row.rowLabel)?.push(row);
     }
-    return '<div class="club-grid">' +
+    return `<div class="club-grid${columns.length === 2 ? ' two' : ''}">` +
       '<span class="club-level"></span>' +
-      `<span class="club-cell free head">${medal('bronze')}</span>` +
-      `<span class="club-cell silver head">${medal('silver')}</span>` +
-      `<span class="club-cell gold head">${medal('gold')}</span>` +
+      columns.map(column => `<span class="club-cell ${column} head">${medal(column)}</span>`).join('') +
       levels.map(level => {
-        const tiles = (byLevel.get(level) ?? []).map(rewardTile);
+        const rows = byLevel.get(level) ?? [];
+        const tiles = rows.map(rewardTile);
+        const cell = (column: string, index: number) => bySection
+          ? rows.filter(row => row.section === column).map(rewardTile).join('')
+          : index < 2 ? tiles[index] ?? '' : tiles.slice(2).join('');
         return `<span class="club-level">${escapeForPage(level)}</span>` +
-          `<span class="club-cell free">${tiles[0] ?? ''}</span>` +
-          `<span class="club-cell silver">${tiles[1] ?? ''}</span>` +
-          `<span class="club-cell gold">${tiles.slice(2).join('')}</span>`;
+          columns.map((column, index) => `<span class="club-cell ${column}">${cell(column, index)}</span>`).join('');
       }).join('') + '</div>';
   }
   if (list === 'rates') {
@@ -1646,8 +1655,60 @@ function targetBanner(itemId: string, prize: string, target: number): string {
     `<b>Target Points: ${target.toLocaleString('en-US')}</b></div></div>`;
 }
 
+// The King events of the festivals (King of the Meadows, King of the Frost): one page, built once (Roxanne, 4 Dec: King of
+// the Frost works as King of the Meadows, stage n on day n). What differs: the day picture, the colour of the day tabs,
+// the Name Card and its target, and which stage ranking each day shows.
+interface KingPage { dayPicture: string; colourOf: string; card: string; target: number; rankingBand: (day: string) => string }
+const KING_PAGES: Record<string, KingPage> = {
+  'king-of-the-meadows': { dayPicture: 'items/harvest-day-leaf', colourOf: 'harvest-festival', card: 'meadows-name-card',
+    target: 40000000, rankingBand: day => day === '4' ? 'Stage IV' : 'Days 1–3, 5–7' },
+  // The stocking picture of each stage comes from her (notes/pictures-missing.md).
+  'king-of-the-frost': { dayPicture: '', colourOf: 'christmas', card: 'dream-express-name-card',
+    target: 40000000, rankingBand: day => day === '7' ? 'Stage VII' : '' }
+};
+
+// A part's targets on one line, as Kasia's wish milestones: a gift at each target, its rewards shown when tapped or
+// hovered, as the Fertile Symphony board shows its chests (Roxanne, 1 Dec 20:28). King of the Meadows' and King of the
+// Frost's targets, Penguin Park's Fun Point milestones.
+function targetLine(rows: RewardRow[]): string {
+  const targets = rowsByLabel(rows);
+  return targets.length ? '<div class="wish-house"><div class="wish-milestones target-line">' +
+    targets.map(([words, inTarget]) => `<button type="button" class="wish-milestone target-point">` +
+      `<img class="target-gift" src="${escapeForPage(imageUrl('packs/gift'))}" alt="">` +
+      `<span class="fs-pop"><span class="fs-pop-tiles">${inTarget.map(rewardTile).join('')}</span></span>` +
+      `<span>${escapeForPage(Number(words.replace(/,/g, '')) ? rewardAmount(Number(words.replace(/,/g, ''))) : words)}</span></button>`)
+      .join('') + '</div></div>' : '';
+}
+
+// Missions one on a line, as the points lists, each paying small icons and their counts (Kasia's Wish House, Roxanne
+// 1 Dec 20:54); Penguin Park's, Lost Loot's and Ice Bomb Frenzy's daily missions the same.
+function missionLines(partId: string): string {
+  return rowsByLabel(rewardsOf(partId, 'missions')).map(([name, rows]) =>
+    `<div class="points-row"><span>${escapeForPage(name)}</span><span class="points-value mission-pay">` +
+    rows.map(row => `${itemPicture(row.itemId, 'mission-icon')}×${escapeForPage(rewardAmount(row.quantity))}`).join(' ') +
+    '</span></div>').join('');
+}
+
+// The Symphony board of the festivals (Fertile Symphony, Christmas Symphony), built once. Christmas: the missions stand in
+// the order the video opened them (which card is which is not shown), each with Fertile Symphony's icon where the mission
+// is the same; one gift's rewards were seen, not which gift, so every gift shows them (data/captures/christmas.md).
+interface SymphonyPage { missions: { icon: string; words: string }[]; chest: string; treasurePicture: string; treasure: string;
+  rowChest: string; leftChest: string; rightChest: string }
+const SYMPHONY_PAGES: Record<string, SymphonyPage> = {
+  'harvest-fertile-symphony': { missions: FESTIVAL.symphonyMissions, chest: 'items/fertile-symphony-chest',
+    treasurePicture: 'events/fertile-symphony', treasure: 'Fertile Treasure', rowChest: "Each row's chest (5 rows)",
+    leftChest: 'Left and middle column chests', rightChest: 'Right column chest' },
+  'christmas-symphony': { missions: christmasData.symphonyMissions, chest: 'packs/gift', treasurePicture: 'packs/gift',
+    treasure: 'Christmas Treasure', rowChest: 'A row or column gift', leftChest: 'A row or column gift',
+    rightChest: 'A row or column gift' }
+};
+
+// The festivals' Top-up Benefits, one track.
+const TOP_UP_PARTS = new Set(['harvest-top-up', 'christmas-top-up']);
+
 // The festival's pages go live one by one, as Roxanne accepts each (Menu: 1 Dec 20:22).
-const APPROVED_FESTIVAL_PARTS = new Set(['harvest-menu', 'king-of-the-meadows', 'harvest-gourmet-rally', 'kasias-wish-house', 'harvest-fertile-symphony', 'harvest-top-up', 'harvest-gourmet-quest', 'harvest-feast', 'pack']);
+const APPROVED_FESTIVAL_PARTS = new Set(['penguin-park', 'lost-loot', 'ice-bomb-frenzy', 'king-of-the-frost', 'christmas-symphony',
+  'christmas-top-up', 'holiday-greetings', 'harvest-menu', 'king-of-the-meadows', 'harvest-gourmet-rally', 'kasias-wish-house', 'harvest-fertile-symphony', 'harvest-top-up', 'harvest-gourmet-quest', 'harvest-feast', 'pack']);
 
 function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardView: RewardViewState }): InfoTab[] | null {
   const view = options.rewardView;
@@ -1684,13 +1745,15 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
           `$1${targetBanner('permanent-city-skin-harvest', 'City Skin', 125000)}`) }
     ].filter(tab => tab.html);
   }
-  if (partId === 'king-of-the-meadows') {
+  const king = KING_PAGES[partId];
+  if (king) {
     // Two tabs, Points and Ranking (Roxanne, 1 Dec 20:38). Points: the days 1 to 7, centred, each its points and its
     // target line. Ranking: the days 1 to 7 and the Total, which gives the Name Card. The days are the game's leaves.
-    const leaf = `<img src="${escapeForPage(imageUrl('items/harvest-day-leaf'))}" alt="">`;
+    // King of the Frost is King of the Meadows (Roxanne, 4 Dec): only the pictures, colours and prizes differ.
+    const leaf = king.dayPicture ? `<img src="${escapeForPage(imageUrl(king.dayPicture))}" alt="">` : '';
     const chosenDay = view.openBand.get(partId + '|day') ?? '1';
     const dayRow = (items: string[], picked: string, centred: boolean) =>
-      `<div class="info-tabs part-sections leaf-days${centred ? ' centred' : ''}" role="tablist" style="--tab-color:${escapeForPage(eventTypeColor('harvest-festival'))}">` +
+      `<div class="info-tabs part-sections leaf-days${centred ? ' centred' : ''}" role="tablist" style="--tab-color:${escapeForPage(eventTypeColor(king.colourOf))}">` +
       items.map(item => `<button type="button" class="info-tab" role="tab" aria-selected="${item === picked}"` +
         ` aria-label="${item === 'Total' ? 'Total' : 'Day ' + item}" data-reward-band="${escapeForPage(partId + '|day|' + item)}">` +
         (item === 'Total' ? 'Total' : `<span class="leaf-day">${leaf}<b>${item}</b></span>`) + '</button>').join('') + '</div>';
@@ -1702,26 +1765,68 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     const points = sources.length ? tabFromFold('points', pointsList(partId, sources, true)).html : '';
     // The day's targets on one line, as Kasia's wish milestones: a gift at each target, its rewards shown when
     // tapped or hovered, as the Fertile Symphony board shows its chests (Roxanne, 1 Dec 20:28).
-    const stageRows = rowsByLabel(rewardsOf(partId, 'targets').filter(row => row.band === 'Stage ' + pointsDay));
-    const targets = stageRows.length ? '<div class="wish-house"><div class="wish-milestones target-line">' +
-      stageRows.map(([words, rows]) => `<button type="button" class="wish-milestone target-point">` +
-        `<img class="target-gift" src="${escapeForPage(imageUrl('packs/gift'))}" alt="">` +
-        `<span class="fs-pop"><span class="fs-pop-tiles">${rows.map(rewardTile).join('')}</span></span>` +
-        `<span>${escapeForPage(Number(words.replace(/,/g, '')) ? rewardAmount(Number(words.replace(/,/g, ''))) : words)}</span></button>`).join('') + '</div></div>' : '';
+    const targets = targetLine(rewardsOf(partId, 'targets').filter(row => row.band === 'Stage ' + pointsDay));
     const pointsHtml = dayRow(dayNumbers, String(pointsDay), true) +
       (name ? `<div class="reward-sub">${escapeForPage(name)}</div>` : '') + points +
       (targets ? `<div class="reward-sub">Target Points</div>${targets}` : '');
 
-    const rankingDay = [...dayNumbers, 'Total'].includes(chosenDay) ? chosenDay : '1';
+    // Only the days whose ranking we hold (King of the Frost: stage VII, from the video), then the Total.
+    const rankingDays = [...dayNumbers.filter(day => king.rankingBand(day)), 'Total'];
+    const rankingDay = rankingDays.includes(chosenDay) ? chosenDay : rankingDays[0];
     // The Name Card is the total's target: the game's banner at the top, then the total ranking (capture, 143941/946).
-    const rankingHtml = dayRow([...dayNumbers, 'Total'], rankingDay, false) + (rankingDay === 'Total'
-      ? targetBanner('meadows-name-card', 'Name Card', 40000000) +
+    const rankingHtml = dayRow(rankingDays, rankingDay, false) + (rankingDay === 'Total'
+      ? targetBanner(king.card, 'Name Card', king.target) +
         // No note saying what the list shows (Roxanne, 1 Dec 20:44).
         bandPage(partId, view, 'ranking', 'Total').replace(/<p class="points-note reward-note">[^<]*<\/p>/, '')
-      : bandPage(partId, view, 'ranking', rankingDay === '4' ? 'Stage IV' : 'Days 1–3, 5–7'));
+      : bandPage(partId, view, 'ranking', king.rankingBand(rankingDay)) + partNote(partId, 'Stage Ranking Reward'));
     return [
       { id: 'points', label: 'Points', html: page('meadows', pointsHtml) },
       { id: 'ranking', label: 'Ranking', html: page('meadows', rankingHtml) }
+    ];
+  }
+
+  if (partId === 'penguin-park') {
+    // Drawn like the game's park, top to bottom (new element): the seven exits with what each pays and the chances of
+    // each prize, the two Magic Rings with their rewards in the order they come, the Fun Point milestones on the target
+    // line, then how the park works in small words. Its Daily Limited Missions in their own tab.
+    const exits = rewardsOf(partId, 'exits');
+    const coin = itemPicture('penguin-coin', 'pp-coin');
+    const chanceOf = new Map(exits.map(row => [row.quantity, row.note]));
+    const exitRow = '<div class="pp-exits">' + christmasData.parkExits.map(value =>
+      `<span class="pp-exit${value === 500 ? ' pp-top' : ''}">${coin}<b>${escapeForPage(rewardAmount(value))}</b>` +
+      `<small>${escapeForPage(chanceOf.get(value) ?? '')}</small></span>`).join('') + '</div>';
+    const rings = rewardsOf(partId, 'rings');
+    const ringBands = Array.from(new Set(rings.map(row => row.band)));
+    const ringRows = ringBands.map(band => `<div class="reward-sub">${escapeForPage(band)}</div>` +
+      `<div class="reward-flat pp-ring">${rings.filter(row => row.band === band).map(rewardTile).join('')}</div>`).join('');
+    const milestones = targetLine(rewardsOf(partId, 'targets'));
+    const park = '<div class="reward-sub">Exits</div>' + exitRow +
+      `<p class="points-note part-note">Every 15 bounces on a Magic Ring gives its next reward, in this order, then the first again.</p>` +
+      ringRows + (milestones ? `<div class="reward-sub">Fun Points</div>${milestones}` : '') + partRules(partId);
+    return [
+      { id: 'park', label: 'Penguin Park', html: page('park', park) },
+      { id: 'missions', label: 'Daily Limited Mission', html: page('missions', missionLines(partId)) }
+    ];
+  }
+  if (partId === 'lost-loot') {
+    // The stages, each with its four rewards, as the game's Stage Rewards Preview; then the shovels' daily missions.
+    const stages = listPage(partId, view, 'targets');
+    return [
+      { id: 'stages', label: 'Stage Rewards', html: page('lost-loot', stages + partRules(partId)) },
+      { id: 'missions', label: 'Daily Missions', html: page('missions', missionLines(partId)) }
+    ].filter(one => one.html);
+  }
+  if (partId === 'ice-bomb-frenzy' || partId === 'holiday-greetings') {
+    // The game's pass tracks, drawn as Gourmet Rally's (Fishing's club): Ice Bomb Frenzy's free track, Dance of Dreams and
+    // Infinite Odyssey under their penguins; Holiday Greetings' days, free and Heartfelt Wish.
+    const track = listPage(partId, view, 'club');
+    const notes = partId === 'ice-bomb-frenzy'
+      ? partNote(partId, 'After all the rewards have been claimed') + partNote(partId, 'Dance of Dreams')
+      : partNote(partId, 'Heartfelt Wish');
+    const missions = missionLines(partId);
+    return [
+      { id: 'track', label: partId === 'ice-bomb-frenzy' ? 'Rewards' : eventTypeName(partId), html: page('rally', track + notes) },
+      ...(missions ? [{ id: 'missions', label: 'Daily Missions', html: page('missions', missions) }] : [])
     ];
   }
 
@@ -1737,16 +1842,13 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     // Wish House first: the milestones and the Make a Wish board, then only the two notes the page can't draw, no rules
     // (Roxanne, 1 Dec 20:54). Missions one on a line, as the points lists, each paying a small icon and its count: they
     // only pay Wish Vouchers and Dream Marks.
-    const missionLines = rowsByLabel(rewardsOf(partId, 'missions')).map(([name, rows]) =>
-      `<div class="points-row"><span>${escapeForPage(name)}</span><span class="points-value mission-pay">` +
-      rows.map(row => `${itemPicture(row.itemId, 'mission-icon')}×${escapeForPage(rewardAmount(row.quantity))}`).join(' ') +
-      '</span></div>').join('');
     return defaults.filter(one => one.id !== 'rules').map(one =>
       one.id === 'wish' ? { ...one, html: page('kasia', one.html + partNote(partId, 'every 100 Wish Points left') +
         partNote(partId, 'do not expire')) }
-        : one.id === 'missions' ? { ...one, html: page('missions', missionLines) } : one);
+        : one.id === 'missions' ? { ...one, html: page('missions', missionLines(partId)) } : one);
   }
-  if (partId === 'harvest-fertile-symphony') {
+  const symphony = SYMPHONY_PAGES[partId];
+  if (symphony) {
     // The game's board (Roxanne, 1 Dec 21:23): 5 rows of 3 missions, each drawn with the game's own icon and its words,
     // a little wider than tall; a pouch at each row's end and under each column; the Fertile Treasure (the turkey in
     // the hat) in the corner. Tapping or hovering any of them shows what it gives, as the game's list: picture, name,
@@ -1754,15 +1856,15 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     // row, as their icons show (1 Dec 01:36).
     const missions = rowsByLabel(rewardsOf(partId, 'missions'));
     const chests = new Map(rowsByLabel(rewardsOf(partId, 'targets')));
-    const treasure = chests.get('Fertile Treasure') ?? [];
-    const rowChest = chests.get("Each row's chest (5 rows)") ?? [];
-    const leftChest = chests.get('Left and middle column chests') ?? [];
-    const rightChest = chests.get('Right column chest') ?? [];
+    const treasure = chests.get(symphony.treasure) ?? [];
+    const rowChest = chests.get(symphony.rowChest) ?? [];
+    const leftChest = chests.get(symphony.leftChest) ?? [];
+    const rightChest = chests.get(symphony.rightChest) ?? [];
     if (missions.length !== 15) return null;
     // Each mission's icon and its words written short, in the board's order (Roxanne, 1 Dec 21:40: two lines at most).
-    const shortMissions = FESTIVAL.symphonyMissions;
+    const shortMissions = symphony.missions;
     const picture = (file: string, className: string) =>
-      `<img class="${className}" src="${escapeForPage(imageUrl(file))}" alt="">`;
+      file ? `<img class="${className}" src="${escapeForPage(imageUrl(file))}" alt="">` : '';
     const pop = (rows: RewardRow[]) => '<span class="fs-pop">' + rows.map(row =>
       `<span class="fs-pop-row">${itemPicture(row.itemId, 'fs-pop-picture')}<span>${escapeForPage(itemName(row.itemId))}</span>` +
       `<b>${escapeForPage(rewardAmount(row.quantity))}</b></span>`).join('') + '</span>';
@@ -1770,9 +1872,9 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     const place = (row: number, column: number) => ` style="grid-area:${row} / ${column}"`;
     const cell = ([words, rows]: [string, RewardRow[]], index: number) =>
       `<button type="button" class="fs-cell"${place(Math.floor(index / 3) + 1, index % 3 + 1)} aria-label="${escapeForPage(words)}">` +
-      `${picture('festival/fertile-mission-' + shortMissions[index].icon, 'fs-icon')}` +
+      `${picture(shortMissions[index].icon ? 'festival/fertile-mission-' + shortMissions[index].icon : '', 'fs-icon')}` +
       `<span class="fs-words">${escapeForPage(shortMissions[index].words)}</span>${pop(rows)}</button>`;
-    const chest = (rows: RewardRow[], kind: string, row: number, column: number, file = 'items/fertile-symphony-chest') =>
+    const chest = (rows: RewardRow[], kind: string, row: number, column: number, file = symphony.chest) =>
       `<button type="button" class="fs-chest ${kind}"${place(row, column)}>${picture(file, 'fs-pouch')}${pop(rows)}</button>`;
     let board = '';
     for (let row = 0; row < 5; row++) {
@@ -1780,14 +1882,14 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
         chest(rowChest, 'fs-row-chest', row + 1, 4);
     }
     board += chest(leftChest, 'fs-column-chest', 6, 1) + chest(leftChest, 'fs-column-chest', 6, 2) +
-      chest(rightChest, 'fs-column-chest', 6, 3) + chest(treasure, 'fs-treasure', 6, 4, 'events/fertile-symphony');
+      chest(rightChest, 'fs-column-chest', 6, 3) + chest(treasure, 'fs-treasure', 6, 4, symphony.treasurePicture);
     // Under the board, the game's golden band: what completing every mission gives (Roxanne, 1 Dec 21:38).
     const band = treasure.length ? `<div class="target-banner glass fs-band" style="${bandStyle()}">` +
-      `<span class="fs-band-words">Complete all missions to obtain <em>Fertile Treasure</em></span>` +
+      `<span class="fs-band-words">Complete all missions to obtain <em>${escapeForPage(symphony.treasure)}</em></span>` +
       `<span class="fs-band-tiles">${treasure.map(rewardTile).join('')}</span></div>` : '';
-    return [{ id: 'board', label: 'Fertile Symphony', html: page('symphony', `<div class="fs-board"><span class="fs-frame"></span>${board}</div>` + band) }];
+    return [{ id: 'board', label: eventTypeName(partId), html: page('symphony', `<div class="fs-board"><span class="fs-frame"></span>${board}</div>` + band) }];
   }
-  if (partId === 'harvest-top-up') {
+  if (TOP_UP_PARTS.has(partId)) {
     // The game's track: each step says how much to top up in all and what it gives; the last one stands out.
     const steps = rowsByLabel(rewardsOf(partId, 'targets'));
     const pointsPicture = itemPicture('top-up-points', 'tu-points');
