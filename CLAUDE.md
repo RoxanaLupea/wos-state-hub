@@ -16,13 +16,9 @@ Each rule is written once, here or in notes/standards/. Her words in the chat wi
    `bash tools/render/rebuild.sh /tmp/rb`, then use tools/render/page.py (open_site, click) with
    RENDER_USER_ID=1096141f-8fab-4476-9b28-f707e86731da to see the site as she does. Phone 384 x 832 at scale
    2.8125; her laptop 1536 x 864 at 1.25; her monitor 2560 x 1440 at 1.
-5. Connectors, only when needed (her, 4 Dec: every connector in a chat costs on every message):
-   - Jira (Atlassian, cloudId 60a08eef-fc1d-44cc-92ba-072907f5e96a, project WSH): only in the chat where something
-     is closed ("you only need the Jira for one of those chats").
-   - Claude in Chrome (her PC): only for investigative work.
-   - Google Sheets: only when she asks. Google Drive: not used; her screenshots come through Git.
-   Not loaded at the start: load one with ToolSearch only when the task needs it. If it is not connected, tell her
-   in one line and keep working with the rest.
+5. Connectors stay off (each one switched on costs on every message, her, 4 Dec). Ask her to switch one on when
+   needed: Jira (cloudId 60a08eef-fc1d-44cc-92ba-072907f5e96a, project WSH) only to close and open tickets, Claude in
+   Chrome only for investigating, Google Sheets only when she asks. No Google Drive.
 
 Then read notes/work.md (what is in progress and what waits on her). Nothing else is read or called at the start:
 no Jira list, no build check. For the part being worked on, notes/README.md says what to read.
@@ -50,7 +46,8 @@ makes the answers worse. "It's consuming a lot of my usage and your conversation
 - The work. notes/work.md holds what is in progress and what waits on her; every other open item, idea, bug and
   question is a Jira ticket in her words with the date (WSH; types Bug, Feature, Task labelled "improvement" or
   "question"; area labels; "waiting-on-roxanne", "accepted"). An idea she drops while we work on something else
-  goes into notes/work.md at once and becomes a ticket in the chat where Jira is on; it is done when she says. A ticket is closed when its work is live or she settles it.
+  or a problem we find goes into notes/work.md at once and becomes a ticket in the chat where Jira is on; it is done
+  when she says. A ticket is closed when its work is live or she settles it.
   Anything waiting on her is asked in the chat when it comes up, never only written down.
 - What she sees in game. The game is always right. Confirmed dates of events and packs, and every game fact, go
   into the database with their source (her account as updated_by, a "source" detail; other sites say so in their
