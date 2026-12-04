@@ -286,6 +286,11 @@ let activeAllianceApplied = false;
 // What the player was doing when asked to save before leaving: run once they answer.
 let pendingLeave: { parts: string[]; then: () => void } | null = null;
 
+// How the calendar turns schedules into runs; built in one place for the first load and after a save.
+function calendarOptions(loadedSchedules: Schedule[], changes: Parameters<typeof groupChanges>[0]): ExpandOptions {
+  return { allSchedules: loadedSchedules, changesBySchedule: groupChanges(changes), partOfByEventTypeId, partDaysOfEvent };
+}
+
 function runsBetween(fromDay: number, toDay: number) {
   if (!expandOptions) return [];
   return buildOccurrences(fromDay, toDay, transferFollows, expandOptions);
@@ -4833,7 +4838,7 @@ async function reloadAfterEdit(formName: string): Promise<void> {
   } else {
     const [loadedSchedules, changes] = await Promise.all([loadSchedules(), loadDateChanges()]);
     schedules = loadedSchedules;
-    expandOptions = { allSchedules: loadedSchedules, changesBySchedule: groupChanges(changes), partOfByEventTypeId, partDaysOfEvent };
+    expandOptions = calendarOptions(loadedSchedules, changes);
     // A moved SvS or Sunfire changes which battle a transfer follows.
     rememberBattleDays();
   }
@@ -5231,11 +5236,7 @@ async function start(): Promise<void> {
     // The runs are worked out from these, so they are set before the battle days are
     // read; without them every transfer followed neither battle and the SvS and
     // Sunfire filters emptied the page.
-    expandOptions = {
-      allSchedules: loadedSchedules,
-      changesBySchedule: groupChanges(changes),
-      partOfByEventTypeId
-    };
+    expandOptions = calendarOptions(loadedSchedules, changes);
     rememberBattleDays();
     // The kept choices come before the transfer dates on screen, which follow the
     // Transfers page's SvS and Sunfire switches.
