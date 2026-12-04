@@ -9,16 +9,18 @@ file whenever something here changes. She tells you what to do next; do only tha
 - Christmas event (her, 4 Dec): live 4 Dec, every part built on its Harvests model with the names we have; items known
   only by look are one item each named by look (her yes, 4 Dec). Detail and what is open: notes/events/christmas.md.
   Next: her fixes from what she sees live; the audit of 4 Dec is in notes/events/christmas.md, "Open".
-  Her plan (4 Dec, late): a special-event base that Harvests and Christmas inherit, Harvests unchanged; main game
-  types (cooking, marble, boxing), mini games (Kasia, Lost Loot digging) as a type that also runs alone; maybe
-  "holiday events" as the festivals' category; special offers (Myriad Bazaar) not recorded yet. Research first,
-  Halloween first. Cutting tool: when the border is not pure white, read its own colour (her idea, 4 Dec).
+  Special-event base (her plan 4 Dec; built 5 Dec, branch special-event-base): the parts' kinds and
+  Harvests' designs for every festival, notes/standards/special-events.md. Harvests came out identical. Waiting for
+  her yes on Christmas' new timeline (phone screenshot sent 5 Dec), then merge and push. Still open: "holiday events"
+  as the festivals' category (maybe); special offers (Myriad Bazaar) not recorded yet.
+  Cutting tool: when the border is not pure white, read its own colour (her idea, 4 Dec).
   Her 21 clean pictures (4 Dec): originals on the screenshots branch (her-pictures/christmas/, picture-01 to 21);
   live 4 Dec: which picture is what is in notes/crops.md (several are my guesses; picture-19, penguin with a
   sack, not placed). She wants the pictures and some pages changed (4 Dec). She sends the
   pictures (notes/pictures-missing.md, Christmas).
   Item matcher (tools/items/match-items.py, built 4 Dec): parked until she uploads the 92 frames to the screenshots
-  branch (christmas/) from her PC; she brings it up.
+  branch (christmas/) from her PC; not there on 5 Dec (its last change 4 Dec 18:33); she checks her push.
+  Her Christmas pictures re-cut by the item (5 Dec): what she fixes is listed with paths on notes/crops.md.
 - All her screenshots (her, 4 Dec: her ~4,000 phone screenshots, "we're still missing a bunch of them"): she shrinks
   them with tools/images/shrink-screenshots.py (tested 4 Dec: 1.3 MB -> 133 KB, OCR and matcher read them the same)
   and pushes them to the screenshots branch, folder phone/. Then scripts comb them: OCR for text, the matcher for
