@@ -37,9 +37,9 @@ conversation gets full from the start" (2 Dec).
 - Ask her instead of searching when she would know the answer (3 Dec: "Instead of checking, you can also ask me"):
   what the site already has or shows, how something works in game. Still never state what neither checked.
 - No subagents unless she asks: each starts from nothing and costs more usage in total.
-- No renders or screenshots unless she asks; check only what the build needs (type check), then push. She sees it
-  live (3 Dec: "No more renders ... Only check what you need to check so it builds ... I need the entire SVS thing
-  live"). A render costs her about 5 euros of credit.
+- Renders only where she needs to see something to decide (her, 4 Dec: "no rendering a million things that are
+  unnecessary"); otherwise check only what the build needs (type check), then push, and she sees it live. A render
+  costs her about 5 euros of credit.
 - The build check (`gh run list -R RoxanaLupea/wos-state-hub -L 1`) runs after a push, not at the start.
 - notes/work.md stays a short status; the detail of an event lives in its notes/events file.
 
@@ -99,9 +99,9 @@ already does it and reuse it as it is.
 - What waits on something she doesn't have (screenshots, unknown limits) is parked in notes/work.md and never raised
   again; she brings it up (3 Dec: "you could be waiting for weeks, no point in mentioning them every time").
 - When she says "me" about who may do something, she means admins; "owner" means locked to the owner.
-- A change to one or two pages is made and shown, never asked about first. A whole feature (a new tab, a new
-  element, new data shown) is discussed with her before anything is built.
-- When we brainstorm, render every option on the table and show them; never only describe them.
+- Lengthy work is clarified with her first. When she asks for the work, do it fully and carefully (her, 4 Dec:
+  "when I ask you something like, let's fill in the Christmas data, then I expect you to do the work and be mindful
+  of what that means instead of rushing it and making a mess").
 - The prompt for a new chat, when she asks for one: in her voice, as she wrote hers: the repo and "Follow CLAUDE.md:
   the setup, then notes/work.md, nothing else at the start"; the work in progress and where it stands, nothing else
   (3 Dec: "I don't understand why we are bringing a million things in discussion when what we're actually doing is
@@ -121,8 +121,7 @@ doing first" (1 Dec). `python3 tools/inventory/inventory.py` lists what is colle
 
 ## How to design
 
-Within what she asks, you are the designer: think, bring quality, and flag problems before she finds them. Bring
-real design options, not a literal reading of her words; "simple" means a design that makes the simplicity
+Within what she asks, think as a designer: bring quality and real options, and flag problems before she finds them; "simple" means a design that makes the simplicity
 visible, not plain text dumped on the page. The look: notes/standards/page-style.md and visual-language.md.
 
 1. Who reads this page and what must they understand first?
@@ -134,10 +133,9 @@ visible, not plain text dumped on the page. The look: notes/standards/page-style
 4. Show it phone first, then laptop and monitor, full-screen screenshots, the fewest that show it. A design is not
    settled, and building is not proposed, until she has seen it on the computer too. Judge real screens from her
    own screenshots of her monitors, not renders. The goal is a site that looks the same on every screen.
-5. Quick mockups first, built properly in the code only once she lands on an idea. Render a proposed change in a
-   copy (/tmp) and show it before touching the repo. Nothing is approved without screenshots.
+5. Quick mockups first, built properly in the code only once she lands on an idea.
 
-- Render every page before and after a change: nothing outside the change may move. Never change something she
+- Check every page before and after a change, in code first (panels.txt): nothing outside the change may move. Never change something she
   approved as a side effect; if a fix would touch an approved element elsewhere, say so and ask first.
 - When a change moves an element to another standard size or type (a one-line bar becoming a two-line bar), say so
   when showing it.
