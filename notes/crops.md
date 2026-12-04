@@ -243,10 +243,10 @@ favicon.svg, so a dark browser got the dark fox). tools/icons/preview_icons.py s
 # Christmas (4 Dec 2026): Roxanne's own pictures
 
 Sent in the chat on white (13:34); originals on the screenshots branch, her-pictures/christmas/2026-12-04-*.jpg. Cut with
-tools/images/cut-on-white.py (keeps snowflakes and bellies, clears white shut in between parts).
+tools/images/cut-on-white.py (smooth outline, edge colour from inside, gaps between parts cleared; --report checks a cut pixel by pixel).
 | File | What | Used for | Checked |
 |---|---|---|---|
 | items/penguin-coin.png | Silver coin with a penguin, cut to its inner ring (--circle 949 1062 527): one border, not two (her, 13:38) | Penguin Coin | not yet |
 | items/ice-bomb-frenzy-free.png | Penguin, no clothes | Ice Bomb Frenzy, free track | not yet |
-| items/ice-bomb-frenzy-dance-of-dreams.png | Penguin, blue scarf, snowflake | Ice Bomb Frenzy, Dance of Dreams | not yet: snowflake tips bitten (white highlight on white) |
-| items/ice-bomb-frenzy-infinite-odyssey.png | Penguin, red hat, gold jacket, two snowflakes | Ice Bomb Frenzy, Infinite Odyssey | not yet: snowflake tips bitten |
+| items/ice-bomb-frenzy-dance-of-dreams.png | Penguin, blue scarf, snowflake | Ice Bomb Frenzy, Dance of Dreams (--clear 1520 973 8) | not yet |
+| items/ice-bomb-frenzy-infinite-odyssey.png | Penguin, red hat, gold jacket, two snowflakes | Ice Bomb Frenzy, Infinite Odyssey (--clear 1525 969 8) | not yet |
