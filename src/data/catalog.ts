@@ -33,6 +33,12 @@ export interface EventType {
   subEventNotLinked?: boolean;
   // A part that also runs on its own (Kasia's Wish House): a run is the part only inside a run of partOf.
   alsoStandalone?: boolean;
+  // A special event's part: the day of the event it starts on (1 = the first day) and how many days it runs. The site
+  // places it on every run of partOf, so moving the event moves the part (Roxanne, 4 Dec: "if I change the date for the
+  // start of it, everything has to shift"; game-data.md).
+  partDays?: [number, number];
+  // A special event whose parts are only known from this date on: earlier runs get none (Christmas 2025).
+  partsFrom?: string;
   // Another version of this event: shares its row on the calendar when both run in the same week.
   sameRowAs?: string;
   groupCount?: string;
@@ -295,6 +301,16 @@ export const partOfByEventTypeId = new Map<string, string | null>(
 export const sameRowAsByEventTypeId = new Map<string, string>(
   eventTypes.filter(eventType => eventType.sameRowAs).map(eventType => [eventType.id, eventType.sameRowAs as string])
 );
+
+// Each special event's parts placed by their day in it (partDays), and the date from which they are known (partsFrom).
+export const partDaysOfEvent = new Map<string, { parts: Array<{ id: string; day: number; length: number }>; from: string | null }>();
+for (const eventType of eventTypes) {
+  if (!eventType.partOf || !eventType.partDays) continue;
+  const parent = eventTypes.find(one => one.id === eventType.partOf);
+  const entry = partDaysOfEvent.get(eventType.partOf) ?? { parts: [], from: parent?.partsFrom ?? null };
+  entry.parts.push({ id: eventType.id, day: eventType.partDays[0], length: eventType.partDays[1] });
+  partDaysOfEvent.set(eventType.partOf, entry);
+}
 
 // Parts that also run on their own (Roxanne, 2 Dec: Kasia "is a standalone event too, so it would have the kasia bear
 // logo and not a part of the feast in the following events").

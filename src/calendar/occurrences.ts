@@ -190,6 +190,32 @@ export interface ExpandOptions {
   changesBySchedule: ChangesBySchedule;
   // Which event type each schedule belongs to, when it is a part of a bigger event.
   partOfByEventTypeId: Map<string, string | null>;
+  // A special event's parts by their day in it (catalog partDaysOfEvent), placed on each of its runs.
+  partDaysOfEvent?: Map<string, { parts: Array<{ id: string; day: number; length: number }>; from: string | null }>;
+}
+
+// A special event's parts have no dates of their own: each is placed by its day in the event, on every run of it, so
+// moving the event moves them all (Roxanne, 4 Dec; notes/standards/game-data.md).
+function partsOfRun(run: Occurrence, options: ExpandOptions): Occurrence[] {
+  const entry = options.partDaysOfEvent?.get(run.eventTypeId);
+  if (!entry) return [];
+  if (entry.from && run.originalDay < dayFromText(entry.from)) return [];
+  return entry.parts.map(part => {
+    const startDay = run.startDay + part.day - 1;
+    const occurrence: Occurrence = {
+      ...run,
+      key: run.key + '|' + part.id,
+      eventTypeId: part.id,
+      startDay,
+      endDay: startDay + part.length - 1,
+      lengthDays: part.length,
+      originalDay: run.originalDay + part.day - 1,
+      startMinute: 0,
+      endMinute: 0
+    };
+    setMinutes(occurrence);
+    return occurrence;
+  });
 }
 
 // Every run of one schedule that touches the days between fromDay and toDay.
@@ -345,7 +371,12 @@ export function buildOccurrences(
 ): Occurrence[] {
   const everything: Occurrence[] = [];
   for (const schedule of options.allSchedules) {
-    everything.push(...expandSchedule(schedule, fromDay, toDay, options));
+    for (const run of expandSchedule(schedule, fromDay - 30, toDay, options)) {
+      if (run.endDay >= fromDay) everything.push(run);
+      for (const part of partsOfRun(run, options)) {
+        if (part.endDay >= fromDay && part.startDay <= toDay) everything.push(part);
+      }
+    }
   }
   everything.push(...buildTransfers(fromDay, toDay, follows, options));
   everything.sort((left, right) =>

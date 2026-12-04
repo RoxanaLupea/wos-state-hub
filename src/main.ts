@@ -38,7 +38,7 @@ import { choiceRow } from './ui/data-table.ts';
 import { loadDateChanges, loadSchedules, loadSettings } from './data/schedules.ts';
 import {
   categoryOf, dayNameOf, eventStepsByEventType, eventTypeById, eventTypeColor, eventTypeName, eventTypeShortName, eventTypeStageName, wholeEventTypeOf,
-  isDetailsOnly, partOfByEventTypeId, sameRowAsByEventTypeId, alsoStandaloneEventTypeIds, phaseName, phaseNameForDay, phaseShortName, phasesByEventType,
+  isDetailsOnly, partOfByEventTypeId, partDaysOfEvent, sameRowAsByEventTypeId, alsoStandaloneEventTypeIds, phaseName, phaseNameForDay, phaseShortName, phasesByEventType,
   phaseNote, pointSourcesForDay, seasonOf, showsTimesInLine, sortOrderOf, stepDetail, stepLabel, stepNote,
   rewardsOf
 } from './data/catalog.ts';
@@ -4833,7 +4833,7 @@ async function reloadAfterEdit(formName: string): Promise<void> {
   } else {
     const [loadedSchedules, changes] = await Promise.all([loadSchedules(), loadDateChanges()]);
     schedules = loadedSchedules;
-    expandOptions = { allSchedules: loadedSchedules, changesBySchedule: groupChanges(changes), partOfByEventTypeId };
+    expandOptions = { allSchedules: loadedSchedules, changesBySchedule: groupChanges(changes), partOfByEventTypeId, partDaysOfEvent };
     // A moved SvS or Sunfire changes which battle a transfer follows.
     rememberBattleDays();
   }

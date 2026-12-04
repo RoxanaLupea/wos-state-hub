@@ -1061,7 +1061,7 @@
     "packVersionItems": {"Frontier Treks": "frontier-supply", "Affinity": "sail-of-conquest", "Sigils + Books": "common-expert-sigil", "Books + Speeds": "book-of-knowledge"}
   },
   {
-    "id": "king-of-the-meadows",
+    "id": "king-of-the-meadows", "partDays": [1, 7],
     "category": "special",
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
@@ -1337,7 +1337,7 @@
     "imageFile": "harvest-top-up"
   },
   {
-    "id": "harvest-feast",
+    "id": "harvest-feast", "partDays": [8, 2],
     "category": "special",
     "color": "#E0754A",
     "colorEnd": "#A8432A",
@@ -1347,7 +1347,7 @@
     "imageFile": "harvest-festival-feast"
   },
   {
-    "id": "harvest-menu",
+    "id": "harvest-menu", "partDays": [1, 7],
     "category": "special",
     "color": "#E0754A",
     "colorEnd": "#A8432A",
