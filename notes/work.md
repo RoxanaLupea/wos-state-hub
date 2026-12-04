@@ -15,10 +15,13 @@ file whenever something here changes. She tells you what to do next; do only tha
   the Meadows (stage n on day n); Lost Loot day 1-3 (estimated; "anything else we'll confirm during the festival").
   A special event's parts are placed by their day in it (partDays, game-data.md), live 4 Dec; Harvests' three 2026
   part rows deleted (her yes), their notes in sp-harvest-2026.
-  Items without a game name (her, 4 Dec: "you should find a way to match items because I cannot name all of them"):
-  proposed, waiting on her yes: a named picture library (the 230 item pictures + her backpack shots, names already in
-  data/captures/game-items.md) and tools/items/match-items.py matching screenshot tiles to it, guides for the rest;
-  needs the 92 frames copied from Drive to the screenshots branch first.
+  Items without a game name (her, 4 Dec: "you should find a way to match items because I cannot name all of them";
+  yes if it is the right way and helps): tools/items/match-items.py, built and tested 4 Dec on her 40 named backpack
+  shots: 15/15 items with a picture ranked first, Silver Shell too; 3 strong matches across names to confirm
+  (Battle Commendation Custom Chest = svs-blue-chest?, Icefisher Voucher = fishing-voucher?, Lantern = club-3-0,
+  likely wrong). It suggests names only; she confirms. Not yet tried on event frames.
+  Needs the 92 frames on the screenshots branch (christmas/): the Drive connector hands files over as base64 in
+  the chat (too costly) and Chrome uploads only files already here, so she uploads them from her PC.
   Her pictures in (4 Dec, notes/crops.md): Penguin Coin and the three Ice Bomb Frenzy penguins.
 
 - Harvests and Feasts is done (2 Dec); what it left open: notes/events/harvests-and-feasts.md.
