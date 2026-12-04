@@ -19,3 +19,6 @@ Thumbs.db
 tools/render/data/
 __pycache__/
 .webp-cache/
+
+# Her full-size screenshots before shrinking, kept only on her PC
+drive images/
