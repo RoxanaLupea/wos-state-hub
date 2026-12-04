@@ -20,8 +20,9 @@ file whenever something here changes. She tells you what to do next; do only tha
   shots: 15/15 items with a picture ranked first, Silver Shell too; 3 strong matches across names to confirm
   (Battle Commendation Custom Chest = svs-blue-chest?, Icefisher Voucher = fishing-voucher?, Lantern = club-3-0,
   likely wrong). It suggests names only; she confirms. Not yet tried on event frames.
-  Needs the 92 frames on the screenshots branch (christmas/): the Drive connector hands files over as base64 in
-  the chat (too costly) and Chrome uploads only files already here, so she uploads them from her PC.
+  Parked, she brings it up: it needs the 92 frames on the screenshots branch (christmas/), uploaded by her from her
+  PC (the Drive connector hands files over as base64 in the chat, too costly). Until then the ~80 items the capture
+  names only by look stay as they are; the build goes on with the names we have.
   Her pictures in (4 Dec, notes/crops.md): Penguin Coin and the three Ice Bomb Frenzy penguins.
 
 - Harvests and Feasts is done (2 Dec); what it left open: notes/events/harvests-and-feasts.md.
