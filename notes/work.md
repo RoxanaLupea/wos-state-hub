@@ -9,6 +9,10 @@ file whenever something here changes. She tells you what to do next; do only tha
 - Christmas event (her, 4 Dec): live 4 Dec, every part built on its Harvests model with the names we have; items known
   only by look are one item each named by look (her yes, 4 Dec). Detail and what is open: notes/events/christmas.md.
   Next: her fixes from what she sees live; the audit of 4 Dec is in notes/events/christmas.md, "Open".
+  Her plan (4 Dec, late): a special-event base that Harvests and Christmas inherit, Harvests unchanged; main game
+  types (cooking, marble, boxing), mini games (Kasia, Lost Loot digging) as a type that also runs alone; maybe
+  "holiday events" as the festivals' category; special offers (Myriad Bazaar) not recorded yet. Research first,
+  Halloween first. Cutting tool: when the border is not pure white, read its own colour (her idea, 4 Dec).
   Her 21 clean pictures (4 Dec): originals on the screenshots branch (her-pictures/christmas/, picture-01 to 21);
   live 4 Dec: which picture is what is in notes/crops.md (several are my guesses; picture-19, penguin with a
   sack, not placed). She wants the pictures and some pages changed (4 Dec). She sends the
