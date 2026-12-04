@@ -16,8 +16,7 @@ Each rule is written once, here or in notes/standards/. Her words in the chat wi
    `bash tools/render/rebuild.sh /tmp/rb`, then use tools/render/page.py (open_site, click) with
    RENDER_USER_ID=1096141f-8fab-4476-9b28-f707e86731da to see the site as she does. Phone 384 x 832 at scale
    2.8125; her laptop 1536 x 864 at 1.25; her monitor 2560 x 1440 at 1.
-5. Connectors stay off (each one switched on costs on every message, her, 4 Dec). Ask her to switch one on when
-   needed: Jira (cloudId 60a08eef-fc1d-44cc-92ba-072907f5e96a, project WSH) only to close and open tickets, Claude in
+5. Connectors stay off. Ask her to switch one on when needed: Jira (cloudId 60a08eef-fc1d-44cc-92ba-072907f5e96a, project WSH) only to close and open tickets, Claude in
    Chrome only for investigating, Google Sheets only when she asks. No Google Drive.
 
 Then read notes/work.md (what is in progress and what waits on her). Nothing else is read or called at the start:
@@ -115,11 +114,10 @@ already does it and reuse it as it is.
 - Use her Chrome (Claude in Chrome) to look things up and see pictures on the web; never ask her to fetch what it
   can reach. Pictures from a site are guide material, not her confirmation.
 - She often works from her phone. Do what the session can and say clearly what only she can do.
-- One chat, one specific thing; then a new chat for the next (her, 4 Dec: "I think we want to work on a specific
-  thing in a chat and then move on"). Warn her when it is time for a new chat: when the chat's thing is done or the
-  chat has grown long ("give me warnings when I need to start a new chat"). Never suggest stopping; she decides.
-  Weigh it against the setup, which costs too (her, 4 Dec: "don't be an idiot about it, because setting up the
-  environment also costs. So we need to be efficient"): warn only when a new chat costs less than going on.
+- One chat for a whole piece of work (her, 4 Dec: "I would rather not move to another chat and have one Christmas
+  event discussed over 20 chats. But if at any point it's already too much and I still have half the event to go
+  through, I would rather you say something"). Warn her only for real reasons, checked, never guessed: older
+  messages start being compressed. Never suggest stopping; she decides.
 - When she asks for a new chat, give her the prompt to start it (2 Dec: "Give me the prompt when I ask for a new chat"),
   in her voice, as she wrote hers: the repo and "Follow CLAUDE.md: the setup, then notes/work.md, nothing else at the
   start"; the work in progress and where it stands, nothing else: other open items stay in notes/work.md and Jira
