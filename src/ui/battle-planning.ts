@@ -373,6 +373,21 @@ function act(action: string, part: BattlePart, first: string, second: string, co
       });
       return done();
     }
+    // A rules section moved up or down (her, 4 Dec: "I want to be able to move the sections from rules up and down").
+    case 'ruleup': case 'ruledown': {
+      const order = Object.entries(content).filter(([key, value]) => key.startsWith('section:') && value)
+        .sort(([, left], [, right]) => (Number((left as Record<string, unknown>).order) || 0) - (Number((right as Record<string, unknown>).order) || 0))
+        .map(([key]) => key);
+      const index = order.indexOf(first);
+      const swapWith = index + (action === 'ruleup' ? -1 : 1);
+      if (index < 0 || swapWith < 0 || swapWith >= order.length) return true;
+      [order[index], order[swapWith]] = [order[swapWith], order[index]];
+      order.forEach((key, position) => {
+        const section = entry(draft, key);
+        if (section.order !== position) { section.order = position; void setEntry(draft, key, section); }
+      });
+      return done();
+    }
     case 'section': {
       const [key, value] = part === 'rules' ? ruleSectionEntry(content) : sectionEntry(content);
       void setEntry(draft, key, value);

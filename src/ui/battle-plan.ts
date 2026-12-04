@@ -19,7 +19,7 @@ import { heroById, leadHeroes, type HeroTroop } from '../data/hero-list.ts';
 import type { DraftContent } from '../data/battle-drafts.ts';
 import {
   type PartView, type PickChoice, contentOf, openDraftOf, draftsBar, richText, clock, newId, iconButton, addButton, textField,
-  textArea, timeBox, pickMenu, pageTabs, typedPick, sunfireLogo, PAW, ATTACK_ICON, DEFENCE_ICON, HANDOVER_DRAWN, REMOVE_ICON, UP_ICON, DOWN_ICON
+  textArea, timeBox, pickMenu, pageTabs, typedPick, sunfireLogo, PAW, ATTACK_ICON, ATTACK_PICTURE, DEFENCE_PICTURE, HANDOVER_DRAWN, REMOVE_ICON, UP_ICON, DOWN_ICON
 } from './battle-common.ts';
 
 export type RallyKind = 'main' | 'counter' | 'handover';
@@ -135,7 +135,7 @@ const KIND_ICONS: Record<RallyKind, () => string> = { main: sunfireLogo, counter
 const KIND_WORDS: Record<RallyKind, string> = { main: 'Main', counter: 'Counter', handover: 'Handover' };
 // Dragged to rearrange waves and sections (her, 3 Dec), as the Invites rows are.
 const GRIP = `<i class="bt-grip" data-bt-grip title="Drag to move">${GRIP_ICON}</i>`;
-const STANCE_ICONS: Record<Stance, string> = { attack: ATTACK_ICON, defence: DEFENCE_ICON };
+const STANCE_ICONS: Record<Stance, string> = { attack: ATTACK_PICTURE, defence: DEFENCE_PICTURE };
 const CHEVRON = '<svg class="bt-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" ' +
   'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -170,7 +170,7 @@ function leadsEdited(rally: Rally, refused: string): string {
       '<span class="bt-lead-acts">' +
       `<button type="button" class="bt-pet-pick p${lead.pets ?? 0}" data-bt="pets|${where}" title="Pets: none, pets, 1h left">${PAW}</button>` +
       `<button type="button" class="bt-stance-pick${lead.stance ? ' on' : ''}" data-bt="stance|${where}" title="Starts with: none, attack, defence">` +
-      `${lead.stance ? STANCE_ICONS[lead.stance] : ATTACK_ICON}</button>` +
+      `${lead.stance ? STANCE_ICONS[lead.stance] : ATTACK_PICTURE}</button>` +
       iconButton('unlead|' + where, REMOVE_ICON, 'Take off') + '</span></span>';
   }).join('');
   return `<span class="bt-leads" style="--n: ${Math.max(rally.leads.length, 1)}">${cells}</span>` +
@@ -315,8 +315,8 @@ function formationMarkup(setup: Setup, formation: Formation, at: number, editing
 // for Attack, the sun shield for Defence, picked by the card's title; another title has none.
 function setupPicture(title: string): string {
   const word = title.trim().toLowerCase();
-  const file = word.startsWith('attack') ? 'setup-attack' : word.startsWith('defen') ? 'setup-defence' : '';
-  return file ? `<img class="bt-setup-pic" src="${imageUrl('battle/' + file)}" alt="">` : '';
+  const picture = word.startsWith('attack') ? ATTACK_PICTURE : word.startsWith('defen') ? DEFENCE_PICTURE : '';
+  return picture ? `<span class="bt-setup-pic">${picture}</span>` : '';
 }
 
 function setupCard(setup: Setup, editing: boolean, openPick: string | null, generation: number): string {

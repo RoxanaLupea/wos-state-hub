@@ -118,3 +118,10 @@ The State Hub fox, from her picture (screenshots branch, her-pictures/app-icon/2
 - The site never says where a fact came from or whether it is confirmed ("from WoSTools", "not yet seen in 1458",
   "from guides", "seen in game on ..."): "we are the ones keeping track of what is confirmed or not, we don't write it
   on the cards". Sources live in the database's source details and in data/captures.
+
+## Attack and defence (4 Dec)
+
+Attack and defence have one icon each, used everywhere the concept appears: the crossed swords for attack and the sun
+shield for defence (public/images/battle/setup-attack.png, setup-defence.png; ATTACK_PICTURE and DEFENCE_PICTURE in
+battle-common.ts). Her words: "whenever we are gonna use these concepts, we are gonna use those two icons." So far: the
+Attack and Defence cards, the leads' attack and defence marks, and the Rules' icon choices.

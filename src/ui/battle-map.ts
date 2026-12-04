@@ -14,7 +14,7 @@ import { playerSearchField } from './player-search.ts';
 import type { DraftContent } from '../data/battle-drafts.ts';
 import {
   type PartView, contentOf, openDraftOf, draftsBar, richText, clock, newId, addButton, textField,
-  textArea, pickMenu, typedPick, pageTabs, sunfireLogo, PIN_DRAWN, BATTLE_ICON, GLOBE_DRAWN
+  textArea, pickMenu, typedPick, pageTabs, sunfireLogo, iconButton, PIN_DRAWN, BATTLE_ICON, GLOBE_DRAWN, UP_ICON, DOWN_ICON, ATTACK_PICTURE, DEFENCE_PICTURE
 } from './battle-common.ts';
 
 // The map as her example draws it: 14 x 14 spots; spot (row, column), row growing down-left,
@@ -245,8 +245,10 @@ function mapTools(data: MapData, options: BattleMapOptions, time: number): strin
 // The rules' icons, drawn (her, 3 Dec: "a pin for location, the sunfire logo for battle rules or a battle
 // logo, and something else for others, like global rules"); whoever makes them picks one.
 const RULE_ICONS: Record<string, () => string> = { location: () => PIN_DRAWN, sunfire: sunfireLogo, battle: () => BATTLE_ICON,
+  attack: () => ATTACK_PICTURE, defence: () => DEFENCE_PICTURE,
   global: () => GLOBE_DRAWN, other: () => GLOBE_DRAWN };
-const RULE_ICON_WORDS: [string, string][] = [['location', 'Location'], ['sunfire', 'Sunfire Castle'], ['battle', 'Battle'], ['global', 'Global'], ['', 'No icon']];
+const RULE_ICON_WORDS: [string, string][] = [['location', 'Location'], ['sunfire', 'Sunfire Castle'], ['battle', 'Battle'],
+  ['attack', 'Attack'], ['defence', 'Defence'], ['global', 'Global'], ['', 'No icon']];
 
 interface RuleSection { key: string; order: number; icon: string; title: string; text: string }
 
@@ -304,14 +306,17 @@ function rulesMarkup(view: PartView, ourState: number, theirState: number | null
   const heading = `<h2 class="bt-rules-heading">SvS RULES <span><i class="ours">${ourState}</i> vs ` +
     (editing ? `<input type="number" inputmode="numeric" class="svs-field bt-field bt-state" data-bt-field="rules|heading|theirs" value="${theirs ?? ''}" aria-label="Their state">`
       : `<i class="theirs">${theirs ?? '?'}</i>`) + '</span></h2>';
-  const sections = rules.sections.map(section => {
+  const sections = rules.sections.map((section, at) => {
     if (editing) {
+      // Up and down move the section (her, 4 Dec); the first has no up, the last no down.
+      const moves = (at > 0 ? iconButton(`ruleup|rules|${section.key}`, UP_ICON, 'Move up') : '') +
+        (at < rules.sections.length - 1 ? iconButton(`ruledown|rules|${section.key}`, DOWN_ICON, 'Move down') : '');
       const pick = 'icon:' + section.key;
       const menu = openPick === pick ? pickMenu('rules', pick, RULE_ICON_WORDS.map(([value, word]) =>
         ({ value, label: word, icon: value ? RULE_ICONS[value]() : '', on: value === section.icon }))) : '';
       return `<section class="bt-rule-section editing"><h3><span class="bt-pick-at"><button type="button" class="bt-rule-icon bt-icon-pick"` +
         ` data-bt="pick|rules|${pick}">${section.icon ? RULE_ICONS[section.icon]?.() ?? '' : '+'}</button>${menu}</span>` +
-        `${textField('rules', section.key, 'title', section.title, 'Title', 'bt-grow')}</h3>` +
+        `${textField('rules', section.key, 'title', section.title, 'Title', 'bt-grow')}${moves}</h3>` +
         textArea('rules', section.key, 'text', section.text, 'One rule per line, **bold**', Math.max(2, section.text.split('\n').length)) +
         `<button type="button" class="quiet-word remove" data-bt="unsection|rules|${section.key}"><span class="words">Delete section</span></button></section>`;
     }

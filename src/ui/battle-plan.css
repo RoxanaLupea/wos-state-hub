@@ -59,7 +59,8 @@
 .bt-card-head h3 { display: inline-flex; align-items: center; gap: 7px; margin: 0; font-family: var(--tag-font); font-size: 15px; font-weight: 700; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--text); }
 .bt-ratio { display: inline-flex; align-items: center; gap: 12px; }
-.bt-setup-pic { width: 24px; height: 24px; flex: none; object-fit: contain; }
+.bt-setup-pic { display: inline-flex; flex: none; }
+.bt-setup-pic .bt-logo { width: 24px; height: 24px; }
 .bt-card-head > .bt-ratio { gap: 9px; }
 .bt-ratio-one { display: inline-flex; align-items: center; gap: 3px; font-family: var(--tag-font); font-size: 15px; letter-spacing: 0.04em; }
 .bt-ratio-one b { font-weight: 700; }
@@ -105,7 +106,7 @@
   .bt-card-head h3 { font-size: 18px; }
   .bt-ratio { gap: 16px; }
   .bt-card-head > .bt-ratio { gap: 16px; }
-  .bt-setup-pic { width: 30px; height: 30px; }
+  .bt-setup-pic .bt-logo { width: 30px; height: 30px; }
   .bt-ratio-one { font-size: 18px; }
   .bt-troop { width: 22px; height: 24px; }
   .bt-heroes { grid-template-columns: 112px minmax(0, 1fr); padding-top: 10px; }

@@ -76,7 +76,7 @@ export const BATTLE_ICON = drawn('bt-battle-colour', 'M4 4l11 11M4 4h3.6M4 4v3.6
 export const PIN_DRAWN = drawn('bt-pin-colour', 'M12 21.3c-.6-.5-7-6.2-7-11.4a7 7 0 0 1 14 0c0 5.2-6.4 10.9-7 11.4zM12 7.4a2.6 2.6 0 1 0 0 5.2a2.6 2.6 0 0 0 0-5.2z', '#E07A7F');
 export const GLOBE_DRAWN = drawn('bt-globe-colour', 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3.4 9h17.2M3.4 15h17.2M12 3c2.6 2.6 3.4 5.6 3.4 9s-.8 6.4-3.4 9M12 3c-2.6 2.6-3.4 5.6-3.4 9s.8 6.4 3.4 9', '#8FB5F4');
 // Her pictures for the rallies (4 Dec: "For defence rally, attack rally, and the bow for the handoff rally"): the
-// sword for attack (the Counter waves and the attack mark), the shield for defence, the bow for the Handover. They
+// sword for the attack rally (the Counter waves), the bow for the Handover; the shield waits for a defence rally. They
 // take the drawn icons' sizes wherever those sat (bt-drawn) and the logo's fit (bt-logo).
 function rallyPicture(file: string, name: string): string {
   return `<img class="bt-drawn bt-logo" src="${imageUrl('battle/' + file)}" alt="" title="${name}">`;
@@ -84,6 +84,11 @@ function rallyPicture(file: string, name: string): string {
 export const ATTACK_ICON = rallyPicture('attack-rally', 'Attack');
 export const DEFENCE_ICON = rallyPicture('defence-rally', 'Defence');
 export const HANDOVER_DRAWN = rallyPicture('handover-rally', 'Handover');
+// The site's attack and defence (her, 4 Dec: "whenever we are gonna use these concepts, we are gonna use those two
+// icons"): the crossed swords and the sun shield, on the Attack and Defence cards, the leads' attack and defence
+// marks, and the Rules' icons.
+export const ATTACK_PICTURE = rallyPicture('setup-attack', 'Attack');
+export const DEFENCE_PICTURE = rallyPicture('setup-defence', 'Defence');
 // The Sunfire Castle's logo, the event's own picture.
 export function sunfireLogo(): string {
   return `<img class="bt-logo" src="${imageUrl('castle-battle')}" alt="">`;
