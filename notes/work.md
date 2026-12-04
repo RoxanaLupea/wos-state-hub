@@ -6,13 +6,21 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 ## In progress
 
+- Christmas event (her, 4 Dec, next chat): go through all her Christmas screenshots (Drive, DriveSyncFiles; mark them
+  read in data/captures/screenshot-index.md), get all the information, make its cards like the game's first, then on
+  the cards we already defined (notes/standards/). "Wherever you have questions, you ask me before implementing."
+
 - Harvests and Feasts is done (2 Dec); what it left open: notes/events/harvests-and-feasts.md.
 - NOW / NEXT UP cards: full names, what doesn't fit its line shrinks to 9 px (WSH-67, live 2 Dec). Redesign later: WSH-68.
 
 - SvS Castle Battle planning (3 Dec): everything is live: roles, player search, drafts and publishing, the availability
   pop-up, Attendance (a one-line list), the Plan page and the Rules page (the rules and the castle map), with her
   rounds of changes the same day (notes/events/svs.md, "Castle Battle planning", her words for each). Next: her
-  fixes from what she sees live. Lead and junior lead roles wait for the State page (WSH-76, WSH-75).
+  fixes from what she sees live (4 Dec: her rally and attack/defence pictures, Rules sections moved up and down).
+  Lead and junior lead roles wait for the State page (WSH-76, WSH-75).
+
+- Alliance pages (3 Dec, live): Times (the alliance card) and Members (cards by rank); notes/pages/alliance-page.md.
+  What is left: WSH-77.
 
 ## Next, when she says (her decisions already taken)
 
@@ -37,7 +45,7 @@ file whenever something here changes. She tells you what to do next; do only tha
 - Parked, never raised (her, 3 Dec: "you could be waiting for weeks, no point in mentioning them every time"): Artisan's
   Trove Chief Gear after pack 1 and the Custom Armament Chest (her screenshots, she doesn't have them); limits of
   Exclusive Gear Enhancement 2–5, Troops Training and Chief Stamina (not known). She brings them up when she has them.
-- Parked, too costly to go through now (her, 3 Dec): her Christmas, Frostfire Mine and Icefire Warhymn League
+- Parked, too costly to go through now (her, 3 Dec): her Frostfire Mine and Icefire Warhymn League
   screenshots; Frosty Fortune, Crazy Joe, King of Icefield's points, Mercenary Prestige (branch mercenary-panel:
   emblems and captains mockup, never merged).
 - Pairs on one row (her, 3 Dec: "all pairs should be displayed together"): the two Dawns, the two Artisan's Trove
@@ -57,7 +65,7 @@ file whenever something here changes. She tells you what to do next; do only tha
 - Glacial Traveller (her, 3 Dec: "it has 5 packs anyway so we will do a search on the Internet tomorrow"): search
   the web on 4 Dec for its 5 packs and their items. Live now: its logo, 3-5 Dec, pack 1's gems and points.
 
-- Alliance pages (notes/pages/alliance-page.md): ask her later about the hidden Academies and Opponents tabs (her, 3
+- Alliance pages (WSH-77): ask her later about the hidden Academies and Opponents tabs (her, 3
   Dec: "Ask me about both later").
 
 ## Waiting on her
