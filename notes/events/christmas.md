@@ -43,3 +43,18 @@ the same counts as King of the Meadows' Total, 100/50/25/15/10/8/5).
 
 - The festival's Timeline: the shared timeline rules put Penguin Shop on the main line and draw one side line (Christmas
   Symphony's logo); Lost Loot's days 1-3 do not show. Asked her how she wants it (4 Dec).
+
+## Open (audit 4 Dec, tools/render/audit-parts.py against Harvests and Feasts)
+
+- Timeline: only Christmas, Penguin Shop and the end. Harvests' rules fit its own data (the feast fills the rest; only
+  some parts have days; packs with days get lines), so Christmas falls through. Needs a generic festival timeline.
+- Penguin Park: the Magic Rings' 7 rewards scroll sideways (334 px in 289 px). The top of the board is missing: the
+  three penguins to launch from and the orbs-per-launch sign (capture, frame 205852).
+- Ice Bomb Frenzy: the track sticks out of the panel by 16-20 px. Its big 18 px labels hold points ("200"), where
+  Gourmet Rally's hold a level number. Its tab picture has a pale square background.
+- Holiday Greetings: the same big 18 px labels hold "Day 1".
+- King of the Frost: rankings for Stage VII and Total only; days 1-6 are not in the data (the video showed stage VII).
+  King of the Meadows' days differ (Days 1-3 and 5-7 share one list, Stage IV has its own). Her idea (4 Dec): when
+  every day is the same, show Daily and Total; whatever alternative we pick goes into the special-event standard.
+- Packs: no pack names shown (Harvests shows them); no dates known.
+
