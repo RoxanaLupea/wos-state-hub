@@ -16,10 +16,13 @@ Each rule is written once, here or in notes/standards/. Her words in the chat wi
    `bash tools/render/rebuild.sh /tmp/rb`, then use tools/render/page.py (open_site, click) with
    RENDER_USER_ID=1096141f-8fab-4476-9b28-f707e86731da to see the site as she does. Phone 384 x 832 at scale
    2.8125; her laptop 1536 x 864 at 1.25; her monitor 2560 x 1440 at 1.
-5. Connectors: Jira (Atlassian, cloudId 60a08eef-fc1d-44cc-92ba-072907f5e96a, project WSH), Google Drive (her
-   screenshots: folder DriveSyncFiles, id 1fBA3eyRM7yZJJ8Nx8ltlHRs841DBBNre) and Claude in Chrome (her PC). Not
-   loaded at the start: load one with ToolSearch only when the task needs it. If it is not connected, tell her in
-   one line and keep working with the rest.
+5. Connectors, only when needed (her, 4 Dec: every connector in a chat costs on every message):
+   - Jira (Atlassian, cloudId 60a08eef-fc1d-44cc-92ba-072907f5e96a, project WSH): only in the chat where something
+     is closed ("you only need the Jira for one of those chats").
+   - Claude in Chrome (her PC): only for investigative work.
+   - Google Sheets: only when she asks. Google Drive: not used; her screenshots come through Git.
+   Not loaded at the start: load one with ToolSearch only when the task needs it. If it is not connected, tell her
+   in one line and keep working with the rest.
 
 Then read notes/work.md (what is in progress and what waits on her). Nothing else is read or called at the start:
 no Jira list, no build check. For the part being worked on, notes/README.md says what to read.
@@ -47,13 +50,13 @@ makes the answers worse. "It's consuming a lot of my usage and your conversation
 - The work. notes/work.md holds what is in progress and what waits on her; every other open item, idea, bug and
   question is a Jira ticket in her words with the date (WSH; types Bug, Feature, Task labelled "improvement" or
   "question"; area labels; "waiting-on-roxanne", "accepted"). An idea she drops while we work on something else
-  becomes a ticket at once and is done when she says. A ticket is closed when its work is live or she settles it.
+  goes into notes/work.md at once and becomes a ticket in the chat where Jira is on; it is done when she says. A ticket is closed when its work is live or she settles it.
   Anything waiting on her is asked in the chat when it comes up, never only written down.
 - What she sees in game. The game is always right. Confirmed dates of events and packs, and every game fact, go
   into the database with their source (her account as updated_by, a "source" detail; other sites say so in their
   source). data/captures/ keeps the record of where each fact came from; it is not where the site's facts live.
   What she confirmed is never searched for again or presented as new.
-- Her screenshots arrive in Drive (DriveSyncFiles), from several accounts: read the state on each one and never
+- Her screenshots arrive through Git (the screenshots branch), from several accounts: read the state on each one and never
   file one state's facts as another's. Results and rankings are saved only when she says whose they are: "if I'm
   not telling you this is 1458 save the results, then you don't save the results" (she has many accounts).
   Go through every screenshot of an event (data/captures/screenshot-index.md says which are read) before filling
@@ -183,8 +186,8 @@ visible, not plain text dumped on the page. The look: notes/standards/page-style
 
 ## What needs her yes
 
-- Pushing: push what she agreed on whenever you want. Before a push, list the items still open and check the Jira
-  tickets labelled "accepted" for accepted designs not built yet. After a push, check the GitHub build and tell
+- Pushing: push what she agreed on whenever you want. Before a push, list the items still open (and, in the chat
+  where Jira is on, check the tickets labelled "accepted" for accepted designs not built yet). After a push, check the GitHub build and tell
   her in a few lines what went live and what is still open. Something she has not agreed on is never pushed.
 - Her "ok" on a design accepts it: commit it at once, and it goes live with the next push. A "yes, but…" that adds
   something new is a yes only to what was shown.
@@ -202,4 +205,5 @@ visible, not plain text dumped on the page. The look: notes/standards/page-style
   reload (her, 3 Dec: "It shouldn't tell us to reload the site every time we make a commit with notes").
 - TypeScript 5: loop over Array.from(...), never over a NodeList.
 - tools/render/data/ holds a copy of the database and is never committed; the repo is public.
-- Keep notes/work.md and the Jira tickets up to date after every push and whenever the work changes.
+- Keep notes/work.md up to date after every push and whenever the work changes; the Jira tickets in the chat where
+  Jira is on.
