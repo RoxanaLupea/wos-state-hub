@@ -17,5 +17,9 @@
     { "icon": "polar-terror", "words": "Rally 5 Polar Terrors" },
     { "icon": "purchase-pack", "words": "Buy a 2.5K pack or higher" }
   ],
-  "parkExits": [10, 70, 130, 500, 130, 70, 10]
+  "parkExits": [10, 70, 130, 500, 130, 70, 10],
+  "packs": [
+    { "name": "Winter's Marvel", "eventTypeId": "christmas", "bandStarts": "Winter's Marvel" },
+    { "name": "Dream Workshop", "eventTypeId": "christmas", "bandStarts": "Dream Workshop" }
+  ]
 }

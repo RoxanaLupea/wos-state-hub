@@ -9,7 +9,7 @@ import festivalData from '../../data/catalog/festival.json';
 import christmasData from '../../data/catalog/christmas.json';
 import {
   allianceRequirement, eventNotes, eventOtherName, eventTypeById, partsOf, eventTypeColor, eventTypeColorEnd, eventTypeName, hasLogoColors, logoColors,
-  alsoStandaloneEventTypeIds, eventTypeLabel, itemChoices, itemImageFile, itemLabel, itemName, phaseName, playerRequirement,
+  alsoStandaloneEventTypeIds, eventTypeLabel, festivalGame, festivalPacks, festivalPartKind, itemChoices, itemImageFile, itemLabel, itemName, phaseName, playerRequirement,
   pointSourceDayName, pointSourceTask, pointSourcesForDay, pointSourcesInList, pointsNote,
   pointsTitle, rewardsOf, type PointSource, type RewardRow
 , listTitle, seasonOf, buildingsOf, buildingName, buildingDescription, buildingBonusName, membersRewardsTitle,
@@ -597,7 +597,17 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
       if (!byLevel.has(row.rowLabel)) { byLevel.set(row.rowLabel, []); levels.push(row.rowLabel); }
       byLevel.get(row.rowLabel)?.push(row);
     }
-    return `<div class="club-grid${columns.length === 2 ? ' two' : ''}">` +
+    // The widest row of each column, for the tiles' size (event-panel.css): only a track not of four tiles writes it.
+    const widest = columns.map((column, index) => Math.max(0, ...levels.map(level => {
+      const rows = byLevel.get(level) ?? [];
+      return bySection ? rows.filter(row => row.section === column).length
+        : index < 2 ? Math.min(1, Math.max(0, rows.length - index)) : Math.max(0, rows.length - 2);
+    })));
+    const tileCount = widest.reduce((sum, count) => sum + count, 0);
+    const tileGaps = widest.reduce((sum, count) => sum + Math.max(0, count - 1), 0);
+    const sizes = tileCount === 4 && tileGaps === 1 && columns.length === 3 ? ''
+      : ` style="--club-tiles:${tileCount};--club-tile-gaps:${tileGaps};--club-columns:${columns.length}"`;
+    return `<div class="club-grid${columns.length === 2 ? ' two' : ''}"${sizes}>` +
       '<span class="club-level"></span>' +
       columns.map(column => `<span class="club-cell ${column} head">${medal(column)}</span>`).join('') +
       levels.map(level => {
@@ -1094,13 +1104,13 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
   // A festival's packs on its timeline, where its parts' lines go, between the dates and the main line (Roxanne, 2 Dec:
   // "I want to see the packs in the main timeline", "on the page where the lines go"): each pack the Packs tab's line
   // as it is, its logo and a dot where it starts, a cap where it ends.
-  const packLines = rows[0]?.eventTypeId === 'harvest-festival' ? FESTIVAL.packs.map(pack => ({ ...pack,
-    startMinute: Date.parse(pack.start + 'T00:00:00Z') / 60000, endMinute: Date.parse(pack.end + 'T00:00:00Z') / 60000 })) : [];
+  const packLines = festivalPacks(rows[0]?.eventTypeId ?? '').filter(pack => pack.start && pack.end).map(pack => ({ ...pack,
+    startMinute: Date.parse(pack.start + 'T00:00:00Z') / 60000, endMinute: Date.parse(pack.end + 'T00:00:00Z') / 60000 }));
   const side = tree.side;
   // A shop that stays open after the event (Flame and Fangs, Roxanne 27 Nov night: "the shop being
   // available for an extra day, we show that with a dotted line"): the event's end is a step with
   // no name, and a dotted line runs on to the shop's close.
-  const shopDays = eventTypeById(rows[0]?.eventTypeId ?? '')?.shopDaysAfter ?? 0;
+  const shopDays = tree.shopDaysAfter || (eventTypeById(rows[0]?.eventTypeId ?? '')?.shopDaysAfter ?? 0);
   let dottedFrom = -1;
   const last = rows[rows.length - 1];
   if (shopDays && last?.isEndRow) {
@@ -1341,8 +1351,8 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
       let to = rows.findIndex(one => one.minute >= pack.endMinute && !one.isSideRow);
       if (to === -1) to = rows.length - 1;
       const state = from === -1 || index < from || index > to ? '' : index === from ? 'start' : index === to ? 'end' : 'middle';
-      return `<span class="pk-line${state ? ' ' + state : ''}" style="--c:${escapeForPage(pack.colour)}">` +
-        (state === 'start' ? `<span class="pk-logo" title="${escapeForPage(pack.name)}"><img src="${escapeForPage(imageUrl(pack.logo))}" alt=""></span><span class="pk-dot"></span>` : '') +
+      return `<span class="pk-line${state ? ' ' + state : ''}" style="--c:${escapeForPage(pack.colour ?? '')}">` +
+        (state === 'start' ? `<span class="pk-logo" title="${escapeForPage(pack.name)}"><img src="${escapeForPage(imageUrl(pack.logo ?? ''))}" alt=""></span><span class="pk-dot"></span>` : '') +
         (state === 'end' ? '<span class="pk-cap"></span>' : '') + '</span>';
     };
     // Left to right (Roxanne, 2 Dec 01:43): Hope's Villa; Kasia, then Extra Course on the same line after her; Fertile
@@ -1565,7 +1575,6 @@ interface FestivalData {
   venues: { picture: string; rank: string; name: string; tables: number[] }[];
   tableKinds: string[];
   tableRewards: [string, number, number, string][][];
-  packs: { name: string; logo: string; colour: string; eventTypeId: string; bandStarts: string; start: string; end: string; table?: boolean }[];
   packGradeColours: Record<string, string>;
 }
 const FESTIVAL = festivalData as unknown as FestivalData;
@@ -1621,17 +1630,17 @@ function rowsByLabel(rows: RewardRow[]): [string, RewardRow[]][] {
   return groups;
 }
 
-// Harvests and Feasts' Packs (Roxanne, 1 Dec 19:17-19:39): a timeline of when each pack is on (a line each, its logo where
-// it starts), then the pack picker packs with types use, its logos on top, and the pack cards we have.
-function festivalPacksPage(): string {
-  const packs = FESTIVAL.packs;
-  const logo = (path: string) => `<img src="${escapeForPage(imageUrl(path))}" alt="">`;
+// A festival's Packs (Harvests and Feasts, Roxanne 1 Dec 19:17-19:39): the pack picker packs with types use, its logos
+// on top (a pack with no logo yet shows its name alone), and the pack cards we have.
+function festivalPacksPage(eventTypeId: string): string {
+  const packs = festivalPacks(eventTypeId);
+  const logo = (path: string | undefined) => path ? `<img src="${escapeForPage(imageUrl(path))}" alt="">` : '';
   const picker = '<div class="pack-grades pk-picker">' + packs.map((pack, index) =>
-    `<label class="pack-grade"><input type="radio" name="pack-grade-harvest-festival" class="grade-${index}"${index === 0 ? ' checked' : ''}>` +
+    `<label class="pack-grade"><input type="radio" name="pack-grade-${escapeForPage(eventTypeId)}" class="grade-${index}"${index === 0 ? ' checked' : ''}>` +
     `${logo(pack.logo)}<span>${escapeForPage(pack.name)}</span></label>`).join('') + '</div>';
   const cards = packs.map((pack, index) => packsFold(pack.eventTypeId, { bands: band => !pack.bandStarts || band.startsWith(pack.bandStarts),
     grade: index, colours: pack.table ? FESTIVAL.packGradeColours : undefined, table: Boolean(pack.table), cardsOnly: true })).join('');
-  const style = `--shop-a:${eventTypeColor('harvest-festival')};--shop-b:${eventTypeColorEnd('harvest-festival')}`;
+  const style = `--shop-a:${eventTypeColor(eventTypeId)};--shop-b:${eventTypeColorEnd(eventTypeId)}`;
   // No timeline here: the packs' lines are on the event's own timeline (Roxanne, 2 Dec 02:12).
   return `<div class="pack-graded">${picker}<div class="pack-grid" style="${escapeForPage(style)}">${cards}</div></div>`;
 }
@@ -1702,17 +1711,25 @@ const SYMPHONY_PAGES: Record<string, SymphonyPage> = {
     rightChest: 'A row or column gift' }
 };
 
-// The festivals' Top-up Benefits, one track.
-const TOP_UP_PARTS = new Set(['harvest-top-up', 'christmas-top-up']);
+// The notes under a festival's track (its points track or its login days), from its rules: only what the track can't
+// draw (Roxanne, 1 Dec 20:48).
+const TRACK_NOTES: Record<string, string[]> = {
+  'harvest-gourmet-rally': ['After all the rewards have been claimed'],
+  'ice-bomb-frenzy': ['After all the rewards have been claimed', 'Dance of Dreams'],
+  'holiday-greetings': ['Heartfelt Wish']
+};
 
-// The festival's pages go live one by one, as Roxanne accepts each (Menu: 1 Dec 20:22).
-const APPROVED_FESTIVAL_PARTS = new Set(['penguin-park', 'lost-loot', 'ice-bomb-frenzy', 'king-of-the-frost', 'christmas-symphony',
-  'christmas-top-up', 'holiday-greetings', 'harvest-menu', 'king-of-the-meadows', 'harvest-gourmet-rally', 'kasias-wish-house', 'harvest-fertile-symphony', 'harvest-top-up', 'harvest-gourmet-quest', 'harvest-feast', 'pack']);
-
+// The special-event base (Roxanne, 5 Dec; notes/standards/special-events.md): every festival is built from the same
+// kinds of part (catalog festivalPart), each drawn here once for every festival. A festival gives only its own values:
+// KING_PAGES, SYMPHONY_PAGES, TRACK_NOTES, its data file. A main game and a mini game are drawn by their game (cooking,
+// marble; wish, digging); a part with no drawing of its kind yet (the shop, Find the Santa) shows the shared tabs.
 function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardView: RewardViewState }): InfoTab[] | null {
   const view = options.rewardView;
   const page = (kind: string, html: string) => `<div class="festival-page festival-${kind}">${html}</div>`;
-  if (partId === 'harvest-menu') {
+  const kind = festivalPartKind(partId);
+  const game = festivalGame(partId);
+  if (!kind) return null;
+  if (kind === 'main-game' && game === 'cooking') {
     // Two tabs (Roxanne, 1 Dec 18:13): Dishes, with the rules in it, and Rankings.
     const dishes = '<div class="dish-grid">' + FESTIVAL.dishes.map(dish =>
       `<div class="dish">${itemPicture(dish.item, 'dish-picture')}<b>${escapeForPage(dish.name)}</b>` +
@@ -1745,7 +1762,7 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     ].filter(tab => tab.html);
   }
   const king = KING_PAGES[partId];
-  if (king) {
+  if (kind === 'king' && king) {
     // Two tabs, Points and Ranking (Roxanne, 1 Dec 20:38). Points: the days 1 to 7, centred, each its points and its
     // target line. Ranking: the days 1 to 7 and the Total, which gives the Name Card. The days are the game's leaves.
     // King of the Frost is King of the Meadows (Roxanne, 4 Dec): only the pictures, colours and prizes differ.
@@ -1784,7 +1801,7 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     ];
   }
 
-  if (partId === 'penguin-park') {
+  if (kind === 'main-game' && game === 'marble') {
     // Drawn like the game's park, top to bottom (new element): the seven exits with what each pays and the chances of
     // each prize, the two Magic Rings with their rewards in the order they come, the Fun Point milestones on the target
     // line, then how the park works in small words. Its Daily Limited Missions in their own tab.
@@ -1807,7 +1824,7 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
       { id: 'missions', label: 'Daily Limited Mission', html: page('missions', missionLines(partId)) }
     ];
   }
-  if (partId === 'lost-loot') {
+  if (kind === 'mini-game' && game === 'digging') {
     // The stages, each with its four rewards, as the game's Stage Rewards Preview; then the shovels' daily missions.
     const stages = listPage(partId, view, 'targets');
     return [
@@ -1815,29 +1832,21 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
       { id: 'missions', label: 'Daily Missions', html: page('missions', missionLines(partId)) }
     ].filter(one => one.html);
   }
-  if (partId === 'ice-bomb-frenzy' || partId === 'holiday-greetings') {
-    // The game's pass tracks, drawn as Gourmet Rally's (Fishing's club): Ice Bomb Frenzy's free track, Dance of Dreams and
-    // Infinite Odyssey under their penguins; Holiday Greetings' days, free and Heartfelt Wish.
-    const track = listPage(partId, view, 'club');
-    const notes = partId === 'ice-bomb-frenzy'
-      ? partNote(partId, 'After all the rewards have been claimed') + partNote(partId, 'Dance of Dreams')
-      : partNote(partId, 'Heartfelt Wish');
+  if (kind === 'pass' || kind === 'login') {
+    // The festival's track (Gourmet Rally, Roxanne 1 Dec; drawn as Fishing's club): one page under the part's name, its
+    // tracks under their medals (Ice Bomb Frenzy's penguins; Holiday Greetings' Free and Heartfelt Wish), then only the
+    // notes the track can't draw. Its daily missions, when it has them, one on a line in their own tab.
+    const rewards = tabFromFold('rewards', joinFolds(notesFold(partId, 'rewards', 'Rewards'), rewardsFold(partId, view, false, 'club')));
+    const notes = (TRACK_NOTES[partId] ?? []).map(words => partNote(partId, words)).join('');
     const missions = missionLines(partId);
-    return [
-      { id: 'track', label: partId === 'ice-bomb-frenzy' ? 'Rewards' : eventTypeName(partId), html: page('rally', track + notes) },
+    return rewards.html ? [
+      { id: 'rally', label: eventTypeName(partId), html: page('rally', rewards.html + notes) },
       ...(missions ? [{ id: 'missions', label: 'Daily Missions', html: page('missions', missions) }] : [])
-    ];
+    ] : null;
   }
 
   const defaults = partTabs(partId, options);
-  const tab = (id: string) => defaults.find(one => one.id === id);
-  if (partId === 'harvest-gourmet-rally') {
-    // One page: everything the Rally gives, its three tracks, then the rules.
-    const rewards = tab('rewards');
-    // No rules, only the note on the extra supply (Roxanne, 1 Dec 20:48).
-    return rewards ? [{ id: 'rally', label: 'Gourmet Rally', html: page('rally', rewards.html + partNote(partId, 'After all the rewards have been claimed')) }] : null;
-  }
-  if (partId === 'kasias-wish-house') {
+  if (kind === 'mini-game' && game === 'wish') {
     // Wish House first: the milestones and the Make a Wish board, then only the two notes the page can't draw, no rules
     // (Roxanne, 1 Dec 20:54). Missions one on a line, as the points lists, each paying a small icon and its count: they
     // only pay Wish Vouchers and Dream Marks.
@@ -1847,7 +1856,7 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
         : one.id === 'missions' ? { ...one, html: page('missions', missionLines(partId)) } : one);
   }
   const symphony = SYMPHONY_PAGES[partId];
-  if (symphony) {
+  if (kind === 'board' && symphony) {
     // The game's board (Roxanne, 1 Dec 21:23): 5 rows of 3 missions, each drawn with the game's own icon and its words,
     // a little wider than tall; a pouch at each row's end and under each column; the Fertile Treasure (the turkey in
     // the hat) in the corner. Tapping or hovering any of them shows what it gives, as the game's list: picture, name,
@@ -1888,7 +1897,7 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
       `<span class="fs-band-tiles">${treasure.map(rewardTile).join('')}</span></div>` : '';
     return [{ id: 'board', label: eventTypeName(partId), html: page('symphony', `<div class="fs-board"><span class="fs-frame"></span>${board}</div>` + band) }];
   }
-  if (TOP_UP_PARTS.has(partId)) {
+  if (kind === 'top-up') {
     // The game's track: each step says how much to top up in all and what it gives; the last one stands out.
     const steps = rowsByLabel(rewardsOf(partId, 'targets'));
     const pointsPicture = itemPicture('top-up-points', 'tu-points');
@@ -1900,7 +1909,7 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
       // No rules: its one line is a small note (Roxanne, 1 Dec 21:46).
       partNote(partId, 'Top-up Points')) }] : null;
   }
-  if (partId === 'harvest-gourmet-quest') {
+  if (kind === 'currency') {
     // The four ways to get Gourmet Bags, drawn like the game, each with how many bags it gives.
     const bag = itemPicture('gourmet-bag', 'gq-bag');
     const cards = FESTIVAL.questSources.map(source =>
@@ -1911,7 +1920,7 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     // under them (Roxanne, 1 Dec 22:04). The limit, never what one chief obtained.
     return [{ id: 'quest', label: 'Gourmet Quest', html: page('quest', `<div class="gq-list">${cards}</div>`) }];
   }
-  if (partId === 'harvest-feast') {
+  if (kind === 'finale') {
     // The venues placed as the game's map (Roxanne, 1 Dec 22:16): No. 1 at the top across the page, No. 2-3 on the left
     // and No. 4-10 on the right under it. Each is her picture with its name written in the picture's awning and its
     // rank under it (22:19), then the tables it sets, each drawn as its table with the count.
@@ -2106,8 +2115,7 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
   ].filter(tab => tab.html);
   // A festival part that also runs on its own looks the same on its own as inside the festival (Roxanne, 2 Dec: "We
   // already fixed the panels inside kasia in the harvest event, that's how kasia should look like on her own too").
-  const asInFestival = alsoStandaloneEventTypeIds.has(eventTypeId) && APPROVED_FESTIVAL_PARTS.has(eventTypeId)
-    ? festivalPartTabs(eventTypeId, options) : null;
+  const asInFestival = alsoStandaloneEventTypeIds.has(eventTypeId) ? festivalPartTabs(eventTypeId, options) : null;
   if (asInFestival) tabs.splice(0, tabs.length, ...tabs.filter(tab => tab.id === 'timeline'), ...asInFestival);
   // The Lucky Wheel's wheel, as the game draws it, on top of its Rewards tab, the spin chests under it.
   const wheel = luckyWheelPage(eventTypeId);
@@ -2127,7 +2135,7 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
   // its logo and name ("logo without the text at the top, and only the selected one has the text"). Under the open
   // part, only what we hold for it. The open tab is kept as "part:<part>|<tab>".
   const parts = isSpecialWhole
-    ? partsOf(eventTypeId).map(partId => ({ id: partId, tabs: (APPROVED_FESTIVAL_PARTS.has(partId) ? festivalPartTabs(partId, options) : null) ?? partTabs(partId, options) }))
+    ? partsOf(eventTypeId).map(partId => ({ id: partId, tabs: festivalPartTabs(partId, options) ?? partTabs(partId, options) }))
       .filter(part => part.tabs.length)
     : [];
   // The festival's own Timeline and Packs come first in the parts' row, as icons, the open one with its name
@@ -2136,7 +2144,7 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
   const festivalTabs = isSpecialWhole ? [
     { id: 'timeline', label: 'Timeline', icon: TIMELINE_ICON, html: timelineHtml },
     { id: 'pack', label: 'Packs', icon: `<img class="event-icon" src="${escapeForPage(imageUrl('packs/gift'))}" alt="">`,
-      html: eventTypeId === 'harvest-festival' && APPROVED_FESTIVAL_PARTS.has('pack') ? festivalPacksPage() : tabFromFold('pack', packsFold(eventTypeId)).html }
+      html: festivalPacks(eventTypeId).length ? festivalPacksPage(eventTypeId) : tabFromFold('pack', packsFold(eventTypeId)).html }
   ].filter(tab => tab.html) : [];
   const pickedMatch = /^part:([^|]+)(?:\|(.*))?$/.exec(options.openTab);
   const pickedFestivalTab = pickedMatch ? undefined

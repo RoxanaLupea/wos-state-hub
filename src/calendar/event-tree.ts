@@ -69,6 +69,9 @@ export interface EventTree {
   // repeated underneath.
   hasPoints: boolean;
   currentRowKey: string;
+  // A festival's shop open days after its other parts end (Christmas' Penguin Shop): drawn as Flame and Fangs' dotted
+  // line after the festival's end.
+  shopDaysAfter?: number;
 }
 
 export interface TreeOptions {
@@ -102,6 +105,36 @@ export interface TreeOptions {
   // it starts. When the event is not running, the row it points to is marked.
   tappedKey?: string | null;
   tappedMinute?: number;
+  // A festival part's kind (catalog festivalPart), for the festival's timeline.
+  festivalPartKindOf?: (eventTypeId: string) => string | null;
+}
+
+// A festival's timeline (the special-event base, Roxanne 5 Dec; Harvests and Feasts' timeline, Roxanne 1-2 Dec): its main
+// game and King on the main line, King's days under it, the finale after them; a part that runs only some of the days
+// on its own line beside it (Kasia, Lost Loot); a shop open after every other part has ended as the dotted line after
+// the end; the parts that run the whole festival (its track, board, top-up) are not repeated on it.
+const FESTIVAL_MAIN_LINE = ['main-game', 'king', 'finale'];
+function festivalMembers(members: Occurrence[], options: TreeOptions): { members: Occurrence[]; shopDaysAfter: number } {
+  const kindOf = options.festivalPartKindOf;
+  const whole = members.find(member => !options.partOfByEventTypeId.get(member.eventTypeId));
+  if (!kindOf || !whole || !members.some(member => kindOf(member.eventTypeId))) return { members, shopDaysAfter: 0 };
+  const shop = members.find(member => kindOf(member.eventTypeId) === 'shop');
+  const othersEnd = Math.max(...members.filter(member => member !== whole && member !== shop).map(member => member.endMinute));
+  const daysAfter = shop && shop.endMinute === whole.endMinute && othersEnd < shop.endMinute
+    ? (shop.endMinute - othersEnd) / MINUTES_PER_DAY : 0;
+  const shown = Number.isInteger(daysAfter) && daysAfter > 0 ? { ...whole, endMinute: othersEnd,
+    endDay: whole.endDay - daysAfter, lengthDays: whole.lengthDays - daysAfter } : whole;
+  const kept = members.map(member => member === whole ? shown : member).filter(member => {
+    const kind = kindOf(member.eventTypeId);
+    if (!kind || FESTIVAL_MAIN_LINE.includes(kind)) return true;
+    if (member === shop && shown !== whole) return false;
+    return !(member.startMinute <= shown.startMinute && member.endMinute >= shown.endMinute);
+  });
+  // Parts starting together stand in the festival's order: the festival, its main game, King, then the rest.
+  const rank = (member: Occurrence) => member === shown ? -1 :
+    (FESTIVAL_MAIN_LINE.indexOf(kindOf(member.eventTypeId) ?? '') + FESTIVAL_MAIN_LINE.length + 1) % (FESTIVAL_MAIN_LINE.length + 1);
+  kept.sort((left, right) => left.startMinute - right.startMinute || rank(left) - rank(right));
+  return { members: kept, shopDaysAfter: shown === whole ? 0 : daysAfter };
 }
 
 function byMinute(left: { minute: number }, right: { minute: number }): number {
@@ -194,8 +227,9 @@ export function buildEventTree(
   allNearby: Occurrence[],
   options: TreeOptions
 ): EventTree {
-  const members = familyOccurrences(occurrence, allNearby, options.partOfByEventTypeId)
-    .filter(member => !member.wasCancelled || member.key === occurrence.key);
+  const festival = festivalMembers(familyOccurrences(occurrence, allNearby, options.partOfByEventTypeId)
+    .filter(member => !member.wasCancelled || member.key === occurrence.key), options);
+  const members = festival.members;
 
   // A part short enough to sit inside a longer member hangs under it; a long one gets
   // its own line beside the main one. A part that starts with the whole event and runs until another
@@ -404,7 +438,8 @@ export function buildEventTree(
     side,
     openingSides,
     hasPoints: ordered.some(row => row.pointSourceIds.length > 0),
-    currentRowKey: current?.key ?? ''
+    currentRowKey: current?.key ?? '',
+    ...(festival.shopDaysAfter ? { shopDaysAfter: festival.shopDaysAfter } : {})
   };
 }
 

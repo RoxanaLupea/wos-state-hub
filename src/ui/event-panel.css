@@ -904,8 +904,12 @@
    four across and its level numbers grow with them (Roxanne, 29 Nov: "Also fix ice fishing club sizes", then "The ice
    fishing club type of rewards are always gonna be 4 on 1 row so they can be bigger, the numbers in front too, it's a
    different type of rewards"). */
-.event-folds .club-grid { container-type: inline-size;
-  --club-tile: calc((100cqw - var(--club-level) - 6 * var(--club-pad) - 3 * var(--club-gap) - var(--club-tile-gap)) / 4); }
+/* A track with more tiles on its widest row (Ice Bomb Frenzy: 1 + 2 + 2) writes its counts on the grid and its tiles
+   shrink to fit them; a track never draws them bigger than the four-tile size. */
+.event-folds .club-grid { container-type: inline-size; --club-tiles: 4; --club-tile-gaps: 1; --club-columns: 3;
+  --club-tile: min(calc((100cqw - var(--club-level) - 6 * var(--club-pad) - 3 * var(--club-gap) - var(--club-tile-gap)) / 4),
+    calc((100cqw - var(--club-level) - 2 * var(--club-columns) * var(--club-pad) - var(--club-columns) * var(--club-gap) -
+      var(--club-tile-gaps) * var(--club-tile-gap)) / var(--club-tiles))); }
 .event-folds .club-cell > .reward-tile { width: var(--club-tile); height: auto; aspect-ratio: 1;
   border-radius: 16%; container-type: inline-size; }
 .event-folds .club-cell > .reward-tile .tile-top { font-size: 16cqw; }
