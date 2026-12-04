@@ -11,8 +11,10 @@ file whenever something here changes. She tells you what to do next; do only tha
   capture's "Dates". Next: build it, its cards like the game's first, then on our standards (notes/standards/), as
   Harvests and Feasts (notes/events/harvests-and-feasts.md): King of the Frost like King of the Meadows, Christmas
   Symphony like Fertile Symphony, Top-up Benefits like the harvest's. She sends the pictures for every item after.
-  "Wherever you have questions, you ask me before implementing." Asked 4 Dec: which day each King of the Frost
-  stage runs.
+  "Wherever you have questions, you ask me before implementing." Settled 4 Dec: King of the Frost works as King of
+  the Meadows (stage n on day n); Lost Loot day 1-3 (estimated; "anything else we'll confirm during the festival").
+  A special event's parts are placed by their day in it (partDays, game-data.md), live 4 Dec; Harvests' three 2026
+  part rows deleted (her yes), their notes in sp-harvest-2026.
 
 - Harvests and Feasts is done (2 Dec); what it left open: notes/events/harvests-and-feasts.md.
 - NOW / NEXT UP cards: full names, what doesn't fit its line shrinks to 9 px (WSH-67, live 2 Dec). Redesign later: WSH-68.
