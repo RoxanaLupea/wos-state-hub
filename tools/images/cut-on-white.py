@@ -11,6 +11,10 @@ Usage: python3 -I tools/images/cut-on-white.py SOURCE OUTPUT.png [--circle CX CY
    or white specks show on a dark page. Its see-through edge comes from the smoothed outline.
 4. The result is cropped to the picture and saved with its longest side 512 pixels.
 Roxanne, 4 Dec: "The edge of anything has to be smooth"; the snowflakes must keep their shape.
+A background that is not pure white (her idea, 4 Dec: "read its own colour"; picture-03, a blue-grey gradient): the
+page is read from the picture's own border, every colour the border ring holds (a little either side), joined to the
+edge, and large patches of it shut inside. It fails where the item has parts in the background's own colour
+(picture-03's snow, 5 Dec): check the cut on a dark page before saving it.
 """
 import sys
 
@@ -25,7 +29,16 @@ scale = min(h, w) / 2048
 
 # 1. The page.
 low, spread = im.min(axis=2), im.max(axis=2) - im.min(axis=2)
-page_white = ((low >= 250) & (spread <= 5)).astype(np.uint8)
+ring = np.concatenate([im[:3].reshape(-1, 3), im[-3:].reshape(-1, 3), im[:, :3].reshape(-1, 3), im[:, -3:].reshape(-1, 3)])
+tinted = np.median(ring.min(axis=1)) < 250
+if tinted:
+    # The border's own colours: each channel within the ring's range, and the same tint (blue over red) as the ring.
+    lo, hi = np.percentile(ring, 1, axis=0) - 6, np.percentile(ring, 99, axis=0) + 6
+    tint = np.percentile(ring[:, 2] - ring[:, 0], [1, 99])
+    page_white = (np.all((im >= lo) & (im <= hi), axis=2) &
+                  ((im[..., 2] - im[..., 0]) >= tint[0] - 3) & ((im[..., 2] - im[..., 0]) <= tint[1] + 3)).astype(np.uint8)
+else:
+    page_white = ((low >= 250) & (spread <= 5)).astype(np.uint8)
 count, labels, stats, _ = cv2.connectedComponentsWithStats(page_white, connectivity=4)
 border = set(np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))) - {0}
 page = np.zeros((h, w), np.uint8)
@@ -40,13 +53,16 @@ for label in range(1, count):
         here = labels == label
         whiteness = im[here].mean()
         around = (cv2.dilate(here.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0) & ~here
-        if (area > 1500 * scale * scale and whiteness > 252) or (area >= 15 * scale * scale and whiteness >= 251 and im[around].mean() < 235):
+        if tinted:
+            if area > 1500 * scale * scale:
+                page[here] = 1
+        elif (area > 1500 * scale * scale and whiteness > 252) or (area >= 15 * scale * scale and whiteness >= 251 and im[around].mean() < 235):
             page[here] = 1
             gaps[here] = 1
 # A gap also spreads along its strip, up to 10 px, through white (240+, tinted by the parts beside it), so no bright
 # bits stay where a snowflake touches a scarf. Only shut-in gaps grow: a snowflake's outer edge stays whole.
 greyish = low >= 240
-for _ in range(int(10 * scale)):
+for _ in range(0 if tinted else int(10 * scale)):
     grow = (cv2.dilate(gaps, np.ones((3, 3), np.uint8)) > 0) & greyish & (gaps == 0)
     gaps[grow] = 1
 page[gaps == 1] = 1
@@ -95,7 +111,7 @@ rgb = np.where(((deep == 0) & (known > 0))[..., None], colour, im)
 rgba = np.dstack([np.clip(rgb, 0, 255), alpha * 255]).astype(np.uint8)
 if '--report' in sys.argv:
     # Checks the cut against the source, pixel by pixel: what was cut from the item, and what page white was kept.
-    item = (low < 244) | (spread > 8)
+    item = (page_white == 0) if tinted else (low < 244) | (spread > 8)
     lost = item & (alpha < 0.5)
     kept_white = (page == 1) & (alpha > 0.5)
     count_lost, lost_parts, lost_stats, _ = cv2.connectedComponentsWithStats(lost.astype(np.uint8), connectivity=8)

@@ -3,6 +3,7 @@
 // same everywhere it appears.
 import { eventTypeById, eventTypeColor, itemImageFile, partOfByEventTypeId } from '../data/catalog.ts';
 import { escapeForPage } from './escape.ts';
+import picturesToFix from '../../data/catalog/pictures-to-fix.json';
 import { ICON_PATHS } from './icon-paths.ts';
 
 // The pictures come from the site itself: the build makes a small WebP of every PNG in
@@ -25,9 +26,16 @@ export function eventImageFile(eventTypeId: string): string {
 
 // A name with a folder in front of it is counted from the repository's root, so an
 // event can borrow a picture from outside the events folder.
+// The pictures Roxanne fixes herself sit in one folder, public/images/to-fix, under their own name (her, 5 Dec: "I am
+// gonna have a folder with images that I can take and fix when I have time. And then I can commit them and they will be
+// live"); the site takes them from there, so nothing else names that folder.
+const TO_FIX = new Set((picturesToFix as { pictures: string[] }).pictures);
+
 export function imageUrl(fileName: string): string {
   if (!fileName) return '';
-  const name = fileName.replace(/\.png$/, '');
+  const named = fileName.replace(/\.png$/, '');
+  const fullName = named.includes('/') ? named : 'events/' + named;
+  const name = TO_FIX.has(fullName) ? 'to-fix/' + fullName.split('/').pop() : named;
   if (name.includes('/')) {
     const root = imageBase.replace(/events\/?$/, '');
     return root + name.split('/').map(encodeURIComponent).join('/') + '.webp';
