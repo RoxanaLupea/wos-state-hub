@@ -9,7 +9,7 @@ file whenever something here changes. She tells you what to do next; do only tha
 - Christmas event (her, 4 Dec): live 4 Dec, every part built on its Harvests model with the names we have; items known
   only by look are one item each named by look (her yes, 4 Dec). Detail and what is open: notes/events/christmas.md.
   Next: her fixes from what she sees live; the audit of 4 Dec is in notes/events/christmas.md, "Open".
-  Special-event base (her plan 4 Dec; built 5 Dec, branch special-event-base, not pushed): the parts' kinds and
+  Special-event base (her plan 4 Dec; built 5 Dec, branch special-event-base): the parts' kinds and
   Harvests' designs for every festival, notes/standards/special-events.md. Harvests came out identical. Waiting for
   her yes on Christmas' new timeline (phone screenshot sent 5 Dec), then merge and push. Still open: "holiday events"
   as the festivals' category (maybe); special offers (Myriad Bazaar) not recorded yet.
@@ -19,7 +19,8 @@ file whenever something here changes. She tells you what to do next; do only tha
   sack, not placed). She wants the pictures and some pages changed (4 Dec). She sends the
   pictures (notes/pictures-missing.md, Christmas).
   Item matcher (tools/items/match-items.py, built 4 Dec): parked until she uploads the 92 frames to the screenshots
-  branch (christmas/) from her PC; she brings it up.
+  branch (christmas/) from her PC; not there on 5 Dec (its last change 4 Dec 18:33); she checks her push.
+  Her Christmas pictures re-cut by the item (5 Dec): what she fixes is listed with paths on notes/crops.md.
 - All her screenshots (her, 4 Dec: her ~4,000 phone screenshots, "we're still missing a bunch of them"): she shrinks
   them with tools/images/shrink-screenshots.py (tested 4 Dec: 1.3 MB -> 133 KB, OCR and matcher read them the same)
   and pushes them to the screenshots branch, folder phone/. Then scripts comb them: OCR for text, the matcher for
