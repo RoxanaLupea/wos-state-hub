@@ -251,3 +251,22 @@ tools/images/cut-on-white.py (smooth outline, edge colour from inside, gaps betw
 | items/ice-bomb-frenzy-free.png | Penguin, no clothes | Ice Bomb Frenzy, free track | not yet |
 | items/ice-bomb-frenzy-dance-of-dreams.png | Penguin, blue scarf, snowflake | Ice Bomb Frenzy, Dance of Dreams (--clear 1520 973 8) | not yet |
 | items/ice-bomb-frenzy-infinite-odyssey.png | Penguin, red hat, gold jacket, two snowflakes | Ice Bomb Frenzy, Infinite Odyssey (--clear 1525 969 8) | not yet |
+| events/penguin-park.png | Penguin with an ice orb (her picture-01) | Penguin Park logo (capture: "penguin with an ice orb") | not yet |
+| events/ice-bomb-frenzy.png | Blue flaming crystal (picture-02); the cut kept its square, the background is not pure white | Ice Bomb Frenzy logo (my guess) | not yet |
+| events/king-of-the-frost.png | Painted reindeer in a Santa hat (picture-21; picture-20 on blue kept as the original) | King of the Frost logo (capture) | not yet |
+| events/penguin-shop.png | Blue shop stall (picture-11) | Penguin Shop logo (capture) | not yet |
+| events/christmas-symphony.png | Red boot with holly (picture-07) | Christmas Symphony logo and its treasure (capture: "a stocking"; as Fertile Symphony) | not yet |
+| items/christmas-symphony-gift.png | Red stocking box, yellow bow (picture-06) | Christmas Symphony's gifts (my guess) | not yet |
+| events/christmas-top-up.png | Bear on a toy train (picture-05) | Top-up Benefits logo (capture: "a mouse in a toy train") | not yet |
+| events/holiday-greetings.png | Wreath with a 7 (picture-04) | Holiday Greetings logo (capture) | not yet |
+| events/find-the-santa.png | Santa hat with a gift coin (picture-09) | Find the Santa logo (capture: "a Santa hat") | not yet |
+| events/lost-loot.png | Sign board with posters (picture-14) | Lost Loot logo (my guess: its stage screen has a wanted-poster board) | not yet |
+| items/frost-stocking.png | Plain stocking (picture-13) | King of the Frost's day tabs (the game's stockings I-VII) | not yet |
+| items/good-buddy-emote.png | Reindeer and kid (picture-10) | Action Emote: Good Buddy (capture: "reindeer and girl emote") | not yet |
+| items/starlight-dreamer.png | Snowman in a snow globe on a sleigh (picture-15) | City Skin: Starlight Dreamer, 3 and 14 days (capture 210240) | not yet |
+| items/sea-shanty-choice.png | Gold chest with a pink tree (picture-16) | Daybreak Island Decoration Choice: Sea Shanty | not yet |
+| items/blue-octagon-badge.png | Blue octagon with a star (picture-12) | Lost Loot's blue octagon badge (still unnamed) | not yet |
+| items/winters-marvel.png | Boot house (picture-03); the cut kept its square, the background is not pure white | Winter's Marvel (my guess) | not yet |
+| items/ice-orb.png | Blue faceted gem (picture-08) | Ice Orb (my guess) | not yet |
+| items/dream-express-name-card.png | Red name card panel (picture-17), not cut: on black | Dream Express Name Card | not yet |
+| items/dream-express-avatar-frame.png | Square frame, mouse on a train (picture-18), not cut: on black | Dream Express Avatar Frame | not yet |

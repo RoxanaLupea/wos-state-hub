@@ -1662,8 +1662,7 @@ interface KingPage { dayPicture: string; colourOf: string; card: string; target:
 const KING_PAGES: Record<string, KingPage> = {
   'king-of-the-meadows': { dayPicture: 'items/harvest-day-leaf', colourOf: 'harvest-festival', card: 'meadows-name-card',
     target: 40000000, rankingBand: day => day === '4' ? 'Stage IV' : 'Days 1–3, 5–7' },
-  // The stocking picture of each stage comes from her (notes/pictures-missing.md).
-  'king-of-the-frost': { dayPicture: '', colourOf: 'christmas', card: 'dream-express-name-card',
+  'king-of-the-frost': { dayPicture: 'items/frost-stocking', colourOf: 'christmas', card: 'dream-express-name-card',
     target: 40000000, rankingBand: day => day === '7' ? 'Stage VII' : '' }
 };
 
@@ -1698,7 +1697,7 @@ const SYMPHONY_PAGES: Record<string, SymphonyPage> = {
   'harvest-fertile-symphony': { missions: FESTIVAL.symphonyMissions, chest: 'items/fertile-symphony-chest',
     treasurePicture: 'events/fertile-symphony', treasure: 'Fertile Treasure', rowChest: "Each row's chest (5 rows)",
     leftChest: 'Left and middle column chests', rightChest: 'Right column chest' },
-  'christmas-symphony': { missions: christmasData.symphonyMissions, chest: 'packs/gift', treasurePicture: 'packs/gift',
+  'christmas-symphony': { missions: christmasData.symphonyMissions, chest: 'items/christmas-symphony-gift', treasurePicture: 'events/christmas-symphony',
     treasure: 'Christmas Treasure', rowChest: 'A row or column gift', leftChest: 'A row or column gift',
     rightChest: 'A row or column gift' }
 };

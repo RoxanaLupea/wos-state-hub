@@ -117,7 +117,6 @@ The items she will name too are marked "name not seen"; renaming one is one line
 
 | Item | Where it shows | File the catalog expects |
 |---|---|---|
-| Ice Orb | Christmas: King of the Frost, Penguin Park, Ice Bomb Frenzy, Christmas Symphony, Holiday Greetings, Christmas packs | items/ice-orb.png |
 | Purple hex nut marked 100 (name not seen) | Christmas: Penguin Park, Lost Loot, Ice Bomb Frenzy, Holiday Greetings | items/purple-hex-nut.png |
 | Scroll with a gold seal (name not seen) | Christmas: Penguin Park, Penguin Shop | items/scroll-gold-seal.png |
 | Purple bottle (name not seen) | Christmas: Penguin Park | items/purple-bottle.png |
@@ -128,25 +127,15 @@ The items she will name too are marked "name not seen"; renaming one is one line
 | Shovel (name not seen) | Christmas: Lost Loot | items/shovel.png |
 | 1h speedup, kind not seen | Christmas: Lost Loot | items/speedup-1h.png |
 | Bag of blue crystals marked 1K (name not seen) | Christmas: Lost Loot, Christmas Symphony, Top-up Benefits, Holiday Greetings | items/blue-crystal-bag.png |
-| Blue octagon badge (name not seen) | Christmas: Lost Loot | items/blue-octagon-badge.png |
-| Daybreak Island Decoration Choice: Sea Shanty | Christmas: Lost Loot | items/sea-shanty-choice.png |
 | 5m speedup with a sword (name not seen) | Christmas: Ice Bomb Frenzy | items/speedup-5m-sword.png |
-| City Skin: Starlight Dreamer (3-Day) | Christmas: Ice Bomb Frenzy | items/starlight-dreamer-3d.png |
-| Dream Express Avatar Frame (Permanent) | Christmas: Ice Bomb Frenzy | items/dream-express-avatar-frame.png |
-| City Skin: Starlight Dreamer (14-Day) | Christmas: Ice Bomb Frenzy | items/starlight-dreamer-14d.png |
 | 5m speedup with a building (name not seen) | Christmas: Ice Bomb Frenzy | items/speedup-5m-building.png |
 | 5m speedup with a hero face (name not seen) | Christmas: Ice Bomb Frenzy | items/speedup-5m-hero.png |
 | Blue snowflake points (name not seen) | Christmas: Ice Bomb Frenzy | items/snowflake-points.png |
 | Green hex nut marked 10 (name not seen) | Christmas: Ice Bomb Frenzy | items/green-hex-nut.png |
 | Brown "?" chest with resources (name not seen) | Christmas: Ice Bomb Frenzy | items/brown-resource-chest.png |
-| Dream Express Name Card (Permanent) | Christmas: King of the Frost | items/dream-express-name-card.png |
 | Gold puzzle piece (name not seen) | Christmas: King of the Frost, Penguin Shop, Christmas Symphony, Top-up Benefits, Holiday Greetings | items/gold-puzzle-piece.png |
-| Dream Express Name Card (7-Day) | Christmas: King of the Frost | items/dream-express-name-card-7d.png |
-| Dream Express Name Card (3-Day) | Christmas: King of the Frost | items/dream-express-name-card-3d.png |
 | Snow globe (name not seen) | Christmas: Penguin Shop | items/snow-globe.png |
 | Gold chest with a pink item (name not seen) | Christmas: Penguin Shop | items/gold-pink-chest.png |
-| Dream Express Nameplate (Permanent) | Christmas: Penguin Shop | items/dream-express-nameplate.png |
-| Action Emote: Good Buddy | Christmas: Penguin Shop | items/good-buddy-emote.png |
 | Red crystal (name not seen) | Christmas: Penguin Shop | items/red-crystal.png |
 | Purple crystal (name not seen) | Christmas: Penguin Shop | items/purple-crystal.png |
 | Blue crystal with an emblem (name not seen) | Christmas: Penguin Shop | items/blue-emblem-crystal.png |
@@ -158,8 +147,4 @@ The items she will name too are marked "name not seen"; renaming one is one line
 | 1h speedup with a sword (name not seen) | Christmas: Top-up Benefits | items/speedup-1h-sword.png |
 | Aurora Express (Permanent) | Christmas: Top-up Benefits | items/aurora-express.png |
 | Blue gems marked 100 on purple (name not seen) | Christmas: Holiday Greetings | items/blue-gems-purple.png |
-| Winter's Marvel (Lv. 1) | Christmas: Christmas packs | items/winters-marvel.png |
-| Each part's logo (9) | Christmas, the parts' row of icons | events/<part id>.png, then imageFile in event-types.json |
-| Stocking I-VII | King of the Frost, day tabs | items/frost-stocking.png, then dayPicture in KING_PAGES |
-| Symphony gift and the Christmas Treasure stocking | Christmas Symphony board | now packs/gift; SYMPHONY_PAGES in event-panel.ts |
 | Free and gold trees | Holiday Greetings, track heads (now written) | clubMedals in event-types.json |
