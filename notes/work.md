@@ -15,6 +15,11 @@ file whenever something here changes. She tells you what to do next; do only tha
   the Meadows (stage n on day n); Lost Loot day 1-3 (estimated; "anything else we'll confirm during the festival").
   A special event's parts are placed by their day in it (partDays, game-data.md), live 4 Dec; Harvests' three 2026
   part rows deleted (her yes), their notes in sp-harvest-2026.
+  Items without a game name (her, 4 Dec: "you should find a way to match items because I cannot name all of them"):
+  proposed, waiting on her yes: a named picture library (the 230 item pictures + her backpack shots, names already in
+  data/captures/game-items.md) and tools/items/match-items.py matching screenshot tiles to it, guides for the rest;
+  needs the 92 frames copied from Drive to the screenshots branch first.
+  Her pictures in (4 Dec, notes/crops.md): Penguin Coin and the three Ice Bomb Frenzy penguins.
 
 - Harvests and Feasts is done (2 Dec); what it left open: notes/events/harvests-and-feasts.md.
 - NOW / NEXT UP cards: full names, what doesn't fit its line shrinks to 9 px (WSH-67, live 2 Dec). Redesign later: WSH-68.
