@@ -17,7 +17,6 @@ Usage:
 """
 import argparse
 import glob
-import json
 import os
 import re
 import sys
@@ -52,11 +51,7 @@ def load_library():
     """Every library picture cut to its visible part, resized for each size tried: (name, [(colour, mask)])."""
     library = []
     tile_area = COMPARE_SIZE * COMPARE_SIZE
-    # The item pictures waiting for her fix live in public/images/to-fix (data/catalog/pictures-to-fix.json).
-    to_fix = os.path.join(REPO_FOLDER, "public", "images", "to-fix")
-    with open(os.path.join(REPO_FOLDER, "data", "catalog", "pictures-to-fix.json"), encoding="utf-8") as listing:
-        waiting = [os.path.join(to_fix, one.split("/")[-1] + ".png") for one in json.load(listing)["pictures"] if one.startswith("items/")]
-    for path in sorted(glob.glob(os.path.join(LIBRARY_FOLDER, "**", "*.png"), recursive=True)) + waiting:
+    for path in sorted(glob.glob(os.path.join(LIBRARY_FOLDER, "**", "*.png"), recursive=True)):
         picture = cv2.imread(path, cv2.IMREAD_UNCHANGED)
         if picture is None:
             continue
