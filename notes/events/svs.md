@@ -255,6 +255,9 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
 - Rally pictures (her, 4 Dec: "For defence rally, attack rally, and the bow for the handoff rally"): the sword for
   attack (Counter waves, the attack mark), the shield for defence, the bow for the Handover, in place of the drawn
   icons everywhere (battle-common.ts).
+- Setup cards (her, 4 Dec): "use them for attack and defense, where we set the ratios": the crossed swords before the
+  Attack title, the sun shield before Defence (by title). The first formation's ratio on the title's row, "not only on
+  PC, in all cards"; an "or" formation keeps its own. The rally pictures have nothing behind them.
 - On the phone (her, 3 Dec): the same plan, with 2 tabs, one for the left side (the plan) and one for the right
   (the Attack and Defence cards), named "Plan" and "Ratio & joiners" (her, 3 Dec).
 - Battle map, her pictures (3 Dec, screenshots branch): svs/2026-12-03-1005-sunfire-castle-1458.png (Sunfire Castle at

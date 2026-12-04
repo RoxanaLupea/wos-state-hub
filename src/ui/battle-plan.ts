@@ -277,6 +277,8 @@ export function leadSlots(leads: string[]): string[] {
   });
 }
 
+// The first formation's ratio sits in the card's title row (her, 4 Dec: "attack and defense can be on the same row as
+// the ratios ... in all cards"); an "or" formation after it keeps its own above its leads.
 function formationMarkup(setup: Setup, formation: Formation, at: number, editing: boolean, openPick: string | null, generation: number): string {
   const slots = leadSlots(formation.leads);
   const leads = slots.map((id, index) => {
@@ -303,18 +305,27 @@ function formationMarkup(setup: Setup, formation: Formation, at: number, editing
   const acts = editing ? `<div class="bt-card-acts">${addButton(`joiner|plan|${setup.key}|${at}`, 'Joiner')}` +
     (setup.formations.length > 1 ? `<button type="button" class="quiet-word remove" data-bt="unformation|plan|${setup.key}|${at}"><span class="words">Delete formation</span></button>` : '') +
     '</div>' : '';
-  return `<div class="bt-formation">${ratioMarkup(setup, formation, at, editing)}` +
+  return `<div class="bt-formation">${at > 0 ? ratioMarkup(setup, formation, at, editing) : ''}` +
     `<div class="bt-heroes"><span class="bt-label">Leads</span><div class="bt-hero-row" style="--n: 3">${leads}</div></div>` +
     `<div class="bt-heroes"><span class="bt-label">Joiners</span><div class="bt-hero-row" style="--n: ${Math.max(formation.joiners.length, 1)}">${joiners}</div></div>` +
     acts + '</div>';
 }
 
+// Her pictures for the setups (4 Dec: "use them for attack and defense, where we set the ratios"): the crossed swords
+// for Attack, the sun shield for Defence, picked by the card's title; another title has none.
+function setupPicture(title: string): string {
+  const word = title.trim().toLowerCase();
+  const file = word.startsWith('attack') ? 'setup-attack' : word.startsWith('defen') ? 'setup-defence' : '';
+  return file ? `<img class="bt-setup-pic" src="${imageUrl('battle/' + file)}" alt="">` : '';
+}
+
 function setupCard(setup: Setup, editing: boolean, openPick: string | null, generation: number): string {
   const formations = setup.formations.map((formation, at) => formationMarkup(setup, formation, at, editing, openPick, generation))
     .join('<div class="bt-or"><span>or</span></div>');
-  const head = editing
-    ? `<div class="bt-card-head"><h3>${textField('plan', setup.key, 'title', setup.title, 'Title', 'bt-title-field')}</h3></div>`
-    : `<div class="bt-card-head"><h3>${escapeForPage(setup.title)}</h3></div>`;
+  const picture = setupPicture(setup.title);
+  const title = editing ? textField('plan', setup.key, 'title', setup.title, 'Title', 'bt-title-field') : escapeForPage(setup.title);
+  const firstRatio = setup.formations[0] ? ratioMarkup(setup, setup.formations[0], 0, editing) : '';
+  const head = `<div class="bt-card-head"><h3>${picture}${title}</h3>${firstRatio}</div>`;
   return `<div class="bt-card${editing ? ' editing' : ''}">${head}${formations}` +
     (editing ? `<div class="bt-card-acts">${addButton('formation|plan|' + setup.key, 'Formation')}` +
       `<button type="button" class="quiet-word remove" data-bt="unsetup|plan|${setup.key}"><span class="words">Delete ${escapeForPage(setup.title || 'setup')}</span></button></div>` +

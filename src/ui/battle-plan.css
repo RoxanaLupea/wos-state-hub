@@ -56,9 +56,11 @@
 /* The setups: Attack, Defence and any other the planners add. */
 .bt-card { display: flex; flex-direction: column; gap: 10px; padding: 18px 16px 16px; border-radius: 12px; background: rgba(255, 255, 255, 0.045); }
 .bt-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.bt-card-head h3 { margin: 0; font-family: var(--tag-font); font-size: 15px; font-weight: 700; letter-spacing: 0.16em;
+.bt-card-head h3 { display: inline-flex; align-items: center; gap: 7px; margin: 0; font-family: var(--tag-font); font-size: 15px; font-weight: 700; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--text); }
 .bt-ratio { display: inline-flex; align-items: center; gap: 12px; }
+.bt-setup-pic { width: 24px; height: 24px; flex: none; object-fit: contain; }
+.bt-card-head > .bt-ratio { gap: 9px; }
 .bt-ratio-one { display: inline-flex; align-items: center; gap: 3px; font-family: var(--tag-font); font-size: 15px; letter-spacing: 0.04em; }
 .bt-ratio-one b { font-weight: 700; }
 .bt-ratio-one.infantry { color: var(--infantry); }
@@ -102,6 +104,8 @@
   .bt-card { padding: 24px 22px 20px; gap: 12px; }
   .bt-card-head h3 { font-size: 18px; }
   .bt-ratio { gap: 16px; }
+  .bt-card-head > .bt-ratio { gap: 16px; }
+  .bt-setup-pic { width: 30px; height: 30px; }
   .bt-ratio-one { font-size: 18px; }
   .bt-troop { width: 22px; height: 24px; }
   .bt-heroes { grid-template-columns: 112px minmax(0, 1fr); padding-top: 10px; }

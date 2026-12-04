@@ -237,3 +237,5 @@ maskable-512 (the light colour logo on the page background with its glows), no t
 favicon.svg, so a dark browser got the dark fox). tools/icons/preview_icons.py shows them where they appear.
 - public/images/battle/attack-rally.png, defence-rally.png, handover-rally.png: her rally pictures (her-pictures/svs/,
   4 Dec), the sword, the shield and the bow; cut with cut-her-picture.py, no holes cleared.
+- public/images/battle/setup-attack.png, setup-defence.png: her pictures for the Attack and Defence cards (her-pictures/svs/,
+  4 Dec), the crossed swords and the sun shield.

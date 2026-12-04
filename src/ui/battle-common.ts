@@ -79,7 +79,7 @@ export const GLOBE_DRAWN = drawn('bt-globe-colour', 'M12 3a9 9 0 1 0 0 18a9 9 0 
 // sword for attack (the Counter waves and the attack mark), the shield for defence, the bow for the Handover. They
 // take the drawn icons' sizes wherever those sat (bt-drawn) and the logo's fit (bt-logo).
 function rallyPicture(file: string, name: string): string {
-  return `<img class="bt-drawn bt-logo bt-pic" src="${imageUrl('battle/' + file)}" alt="" title="${name}">`;
+  return `<img class="bt-drawn bt-logo" src="${imageUrl('battle/' + file)}" alt="" title="${name}">`;
 }
 export const ATTACK_ICON = rallyPicture('attack-rally', 'Attack');
 export const DEFENCE_ICON = rallyPicture('defence-rally', 'Defence');
