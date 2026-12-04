@@ -861,6 +861,7 @@ function openEventMarkup(key: string, day: number, myAllianceIds: string[]): str
     phasesByEventType, stepsByEventType: eventStepsByEventType, minutesFromTime,
     partOfByEventTypeId, nameOf: eventTypeName, stageNameOf: eventTypeStageName, shortNameOf: eventTypeShortName,
     phaseNameOf: phaseName, stepLabel, dayNameOf,
+    isPlacedByDay: eventTypeId => Boolean(eventTypeById(eventTypeId)?.partDays),
     phaseNoteOf: phaseNote, stepNoteOf: stepNote, stepDetailOf: stepDetail, timesInLine: showsTimesInLine,
     pointSourceIdsForDay: (eventTypeId, dayNumber) =>
       pointSourcesForDay(eventTypeId, dayNumber).map(source => source.id),

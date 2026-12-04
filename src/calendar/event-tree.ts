@@ -90,6 +90,9 @@ export interface TreeOptions {
   stepNoteOf: (stepId: string) => string;
   stepDetailOf?: (stepId: string) => string;
   dayNameOf: (eventTypeId: string, dayNumber: number) => string;
+  // A festival's part placed by its day in it (partDays): on the festival's main line, like Harvests and Feasts' Menu
+  // and King of the Meadows (Christmas: "like the feast event", Roxanne, 4 Dec).
+  isPlacedByDay?: (eventTypeId: string) => boolean;
   // The scoring rows of one day, by their ids.
   pointSourceIdsForDay: (eventTypeId: string, dayNumber: number) => string[];
   // Whether a day of this event has scoring rows of its own.
@@ -215,7 +218,7 @@ export function buildEventTree(
     const isTheRest = (whole: Occurrence) => member.endMinute === whole.endMinute && members.some(earlier =>
       earlier !== member && earlier !== whole && earlier.startMinute === whole.startMinute &&
       earlier.endMinute === member.startMinute);
-    const host = isPart ? members.find(other =>
+    const host = isPart && !options.isPlacedByDay?.(member.eventTypeId) ? members.find(other =>
       other !== member && other.startMinute <= member.startMinute &&
       !(isLong && other.startMinute === member.startMinute && restIsAPart(other)) &&
       !isTheRest(other) &&
@@ -229,8 +232,15 @@ export function buildEventTree(
   const rows: TreeRow[] = [];
   const isSingle = mainMembers.length === 1;
 
+  // Members that start together are listed together, and the one with days of its own comes last, so its days follow
+  // (Harvests and Feasts: the Menu, then King of the Meadows and its days; Christmas: every part, then King of the Frost).
+  const contentOf = new Map(mainMembers.map(member => [member, memberContent(member, options)]));
+  const hasLaterDays = (member: Occurrence) =>
+    (contentOf.get(member) ?? []).some(row => row.minute > member.startMinute) ? 1 : 0;
+  mainMembers.sort((left, right) => left.startMinute - right.startMinute || hasLaterDays(left) - hasLaterDays(right));
+
   for (const member of mainMembers) {
-    const content = memberContent(member, options);
+    const content = contentOf.get(member) ?? [];
     const partsHere: TreeRow[] = nestedParts
       .filter(nested => nested.host === member)
       .map(nested => ({
