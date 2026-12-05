@@ -21,6 +21,9 @@ file whenever something here changes. She tells you what to do next; do only tha
   Item matcher (tools/items/match-items.py, built 4 Dec): parked until she uploads the 92 frames to the screenshots
   branch (christmas/) from her PC; not there on 5 Dec (its last change 4 Dec 18:33); she checks her push.
   Her Christmas pictures re-cut by the item (5 Dec): what she fixes is listed with paths on notes/crops.md.
+  Waiting for the screenshots branch (busy with her push, 5 Dec): her two pack logos of 5 Dec,
+  2026-12-05-winters-marvel-logo.jpg and -dream-workshop-logo.jpg, to add under her-pictures/christmas/ (kept in
+  Claude's workspace, /home/claude/pending-her-pictures; she has them too).
 - All her screenshots (her, 4 Dec: her ~4,000 phone screenshots, "we're still missing a bunch of them"): she shrinks
   them with tools/images/shrink-screenshots.py (tested 4 Dec: 1.3 MB -> 133 KB, OCR and matcher read them the same)
   and pushes them to the screenshots branch, folder phone/. Then scripts comb them: OCR for text, the matcher for

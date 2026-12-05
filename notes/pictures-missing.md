@@ -141,8 +141,6 @@ The items she will name too are marked "name not seen"; renaming one is one line
 | Blue crystal with an emblem (name not seen) | Christmas: Penguin Shop | items/blue-emblem-crystal.png |
 | Gold ship on a book (name not seen) | Christmas: Penguin Shop | items/gold-ship-book.png |
 | Blue book marked 100 (name not seen) | Christmas: Penguin Shop | items/blue-book.png |
-| Winter's Marvel pack logo, from the game's pack tab | Christmas: Packs picker, its line on the timeline | packs/winters-marvel.png (then "logo" in christmas.json) |
-| Dream Workshop pack logo, from the game's pack tab | Christmas: Packs picker, its line on the timeline | packs/dream-workshop.png (then "logo" in christmas.json) |
 | Gold chest with a scroll and a lock (name not seen) | Christmas: Penguin Shop | items/gold-lock-chest.png |
 | Red book with a green gem (name not seen) | Christmas: Penguin Shop | items/red-book-green-gem.png |
 | Metal chest with tools (name not seen) | Christmas: Top-up Benefits | items/metal-tool-chest.png |

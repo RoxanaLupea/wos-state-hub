@@ -46,6 +46,9 @@ export interface EventType {
   festivalPart?: FestivalPartKind;
   // A main game's or mini game's game: cooking, marble, boxing; wish, digging.
   festivalGame?: string;
+  // A festive pattern over the bar's usual fade (Christmas: snowflakes; Roxanne, 5 Dec: "Make it red and put like
+  // snowflakes or whatever, make it festive, but make it pretty and consistent with the site").
+  barPattern?: 'snowflakes';
   // A club's tracks written by name where there is no picture for them (Holiday Greetings: Free, Heartfelt Wish); two
   // names draw two tracks.
   clubNames?: string[];

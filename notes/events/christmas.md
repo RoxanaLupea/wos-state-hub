@@ -62,4 +62,4 @@ the same counts as King of the Meadows' Total, 100/50/25/15/10/8/5).
   Dream Workshop (marbles) days 1-7 as Fertile Blessing; their lines in Christmas' own two colours until the logos come.
 - Logos (her, raised 3-4 times on 4 Dec): the calendar shows Lost Loot's digging logo, the timeline's line Christmas
   Symphony's sock. The event's own logo goes everywhere the event is shown; a part's logo only on that part's line.
-
+- Colours (her, 5 Dec): the festival is the game's red (#DD4E3D to #E93F32, from her pictures' Santa hat and bow) with snowflakes on its bar (barPattern), no green ("Drop the green"); its parts keep their own colours. The pack lines and Lost Loot's line take their logos' colours: Winter's Marvel the boot's crimson, Dream Workshop the tree's green, Lost Loot its sign's orange ("those 3 ... are not gonna be all green").

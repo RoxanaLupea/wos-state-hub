@@ -271,3 +271,5 @@ Picture-19 (penguin with a sack) and picture-20 (the reindeer on blue) are not u
 | public/images/items/dream-express-name-card.png | 2026-12-04-picture-17.jpg | Dream Express Name Card | not yet |
 | public/images/items/dream-express-avatar-frame.png | 2026-12-04-picture-18.jpg | Dream Express Avatar Frame | not yet |
 | public/images/events/king-of-the-frost.png | 2026-12-04-picture-21-reindeer.jpg | King of the Frost logo (reindeer) | not yet |
+| public/images/packs/winters-marvel.png | 2026-12-05-winters-marvel-logo.jpg (not on the screenshots branch yet) | Winter's Marvel pack logo, the candy boot house (her, 5 Dec) | not yet |
+| public/images/packs/dream-workshop.png | 2026-12-05-dream-workshop-logo.jpg (not on the screenshots branch yet) | Dream Workshop pack logo, the tree with gifts (her, 5 Dec) | not yet |

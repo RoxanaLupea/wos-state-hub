@@ -57,6 +57,10 @@ const FISH_BONE = '<svg class="fish-bone" viewBox="0 0 22 12" aria-hidden="true"
   '<rect x="9.4" y="2.2" width="2" height="7.6" rx="1"/>' +
   '<path d="M13.4 0.8 C17.4 0.8 20.4 3.6 22 6 C20.4 8.4 17.4 11.2 13.4 11.2 C12.5 8 12.5 4 13.4 0.8 Z"/></svg>';
 
+// Christmas' bar (barPattern 'snowflakes'): small white snowflakes of a few sizes scattered along the bar, over its usual
+// fade, soft enough that the name and logo read as on every bar (Roxanne, 5 Dec).
+const SNOWFLAKES = 'url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2796%27%20height%3D%2724%27%20viewBox%3D%270%200%2096%2024%27%3E%3Cg%20transform%3D%27translate%2810%207%29%27%20stroke%3D%27white%27%20stroke-opacity%3D%270.38%27%20stroke-width%3D%270.64%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-3.2V3.2M-2.77%20-1.6L2.77%201.6M-2.77%201.6L2.77%20-1.6%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2831%2017%29%27%20stroke%3D%27white%27%20stroke-opacity%3D%270.3%27%20stroke-width%3D%270.44%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-2.2V2.2M-1.91%20-1.1L1.91%201.1M-1.91%201.1L1.91%20-1.1%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2852%208%29%27%20stroke%3D%27white%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%270.52%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-2.6V2.6M-2.25%20-1.3L2.25%201.3M-2.25%201.3L2.25%20-1.3%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2874%2015%29%27%20stroke%3D%27white%27%20stroke-opacity%3D%270.4%27%20stroke-width%3D%270.68%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-3.4V3.4M-2.94%20-1.7L2.94%201.7M-2.94%201.7L2.94%20-1.7%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2890%205%29%27%20stroke%3D%27white%27%20stroke-opacity%3D%270.28%27%20stroke-width%3D%270.36%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-1.8V1.8M-1.56%20-0.9L1.56%200.9M-1.56%200.9L1.56%20-0.9%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E) repeat-x left center / auto 100%';
+
 // Stand-ins for the Sunken Treasure Hunt's line and logo in the mockup.
 const HUNT_STAND_IN_COLOR = '#E8B64A';
 const HUNT_STAND_IN_LOGO = '<svg class="hunt-stand-in" viewBox="0 0 20 20" aria-hidden="true">' +
@@ -161,9 +165,10 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
         ? `${colorWithAlpha(fade.hint, 0.8)} 0%,${colorWithAlpha(firstColor, 0.8)} ${HINT_SHARE}%,`
         : `${colorWithAlpha(firstColor, 0.8)} 0%,`) +
       `${colorWithAlpha(middleColor, 0.68)} 40%,${colorWithAlpha(lastColor, 0.58)} 100%)`;
+  const pattern = eventTypeById(bar.eventTypeId)?.barPattern === 'snowflakes' ? SNOWFLAKES + ',' : '';
   const style =
     `grid-column:${piece.firstColumn + 1} / ${piece.lastColumn + 2};grid-row:${piece.lane + 1};` +
-    `background:${background};` +
+    `background:${pattern}${background};` +
     // An event can name its own edge (Tyrant: the turquoise of its logo, Roxanne, 2 Dec).
     `box-shadow:inset 0 0 0 1px ${eventTypeById(bar.eventTypeId)?.borderColor ? colorWithAlpha(eventTypeById(bar.eventTypeId)!.borderColor!, 0.95) : colorWithAlpha(fade.middle, 0.55)};` +
     `--logo-shade:${fade.dark};--bar-glow:${fade.light};`;

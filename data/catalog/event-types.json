@@ -909,9 +909,10 @@
   },
   {
     "id": "christmas",
+    "barPattern": "snowflakes",
     "category": "special",
-    "color": "#5EBB86",
-    "colorEnd": "#2E8052",
+    "color": "#DD4E3D",
+    "colorEnd": "#E93F32",
     "icon": "bell",
     "sortOrder": 62,
     "partsFrom": "2026-01-01",
@@ -1404,8 +1405,8 @@
     "festivalGame": "digging",
     "imageFile": "lost-loot",
     "category": "special",
-    "color": "#5EBB86",
-    "colorEnd": "#2E8052",
+    "color": "#D37135",
+    "colorEnd": "#A8521F",
     "icon": "target",
     "partOf": "christmas",
     "sortOrder": 2
