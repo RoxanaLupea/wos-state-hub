@@ -39,6 +39,27 @@ Hero XP, the tin can "10" = the catalog's pet can, the grey "?" chest with gear 
 To confirm with her: the gold puzzle piece is likely the Mythic General Hero Shard (King of the Frost's Total pays it in
 the same counts as King of the Meadows' Total, 100/50/25/15/10/8/5).
 
+## Look (5 Dec)
+
+- Live 5 Dec: the event's red #E3242B (colorEnd #F0373A) for the calendar bar, the timeline line (lineColor, not
+  softened) and its snowflakes; the card's own background (cardBackground in event-types.json: red at the top, a soft
+  pink in the middle of the right side, a golden feel low on the left, red at the bottom; her design); the timeline's
+  arrows in the names' colour (arrowColor: var(--text-muted)) because red arrows did not show on the pink.
+  Her words: the game's red turned "brown"/"black cherry" in the generic tint; "if I didn't say anything about the
+  color at the top, it means it has to be red at the top".
+- The tab bar (her, 5 Dec), for every special event, designed on Christmas first: her example is "version 2"
+  (Claude's workspace /home/claude/pending-her-pictures/2026-12-05-tab-bar-example-version-2.jpg; ask her to send it
+  again if it is gone). Accepted on the phone ("Okay"), built in a mockup only:
+  `python3 tools/render/mockup-snow-tabs.py BUILD OUT.png`. A solid snow band (white to #DCE6F2, not see-through: "it
+  doesn't have to be transparent") edge to edge of the card, 34 px tall; tabs 70 px wide, icons 24 px, no text; the
+  open tab cut out of the band in the card's colour, top 4 px down, rounded 9 px at the top, curving out 7 px into
+  the band at the bottom; the row scrolls, no fade at its edges. She rejected: boxes round each tab, a see-through
+  band, snow strips along the top, white over the icons, text, square or tall tabs ("too tall. I don't want squares").
+  Next: show it on the laptop and the monitor (WIDTH/HEIGHT/SCALE), then build it generic for the special events.
+- Asked, not answered (5 Dec): should the arrows take the text colour on every event, or only on Christmas? Should
+  every timeline's dotted end take its line's (softened) colour? Harvests' dotted end is the raw colour, stronger
+  than its line.
+
 ## Open
 
 - The festival's Timeline: built 5 Dec on Harvests' rule (special-events.md, Timeline): Christmas, Penguin Park and King

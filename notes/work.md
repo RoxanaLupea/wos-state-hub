@@ -9,6 +9,9 @@ file whenever something here changes. She tells you what to do next; do only tha
 - Christmas event (her, 4 Dec): live 4 Dec, every part built on its Harvests model with the names we have; items known
   only by look are one item each named by look (her yes, 4 Dec). Detail and what is open: notes/events/christmas.md.
   Next: her fixes from what she sees live; the audit of 4 Dec is in notes/events/christmas.md, "Open".
+  5 Dec live: Christmas colours and card background, festival timelines without pack lines, the picked pack's dates
+  under the picker, festival parts written as phases. In progress: the snow tab bar for every special event,
+  accepted on the phone in a mockup; next, show it on the laptop and monitor, then build it (christmas.md, "Look").
   Special-event base (her plan 4 Dec; live 5 Dec): the parts' kinds and Harvests' designs for every festival,
   notes/standards/special-events.md. Harvests came out identical; Christmas has Harvests' timeline, Packs page and
   track. Still open: "holiday events"
@@ -21,6 +24,9 @@ file whenever something here changes. She tells you what to do next; do only tha
   Item matcher (tools/items/match-items.py, built 4 Dec): parked until she uploads the 92 frames to the screenshots
   branch (christmas/) from her PC; not there on 5 Dec (its last change 4 Dec 18:33); she checks her push.
   Her Christmas pictures re-cut by the item (5 Dec): what she fixes is listed with paths on notes/crops.md.
+  Her screenshots push (5 Dec): 2.36 GiB failed (GitHub takes 2 GB a push); she pushes in batches. Asked her to run
+  `git diff --name-only origin/screenshots HEAD | ForEach-Object { ($_ -split '/')[0] + '  ' +
+  [IO.Path]::GetExtension($_) } | Group-Object | Select-Object Count,Name` for the batch plan; no answer yet.
   Waiting for the screenshots branch (busy with her push, 5 Dec): her two pack logos of 5 Dec,
   2026-12-05-winters-marvel-logo.jpg and -dream-workshop-logo.jpg, to add under her-pictures/christmas/ (kept in
   Claude's workspace, /home/claude/pending-her-pictures; she has them too).
