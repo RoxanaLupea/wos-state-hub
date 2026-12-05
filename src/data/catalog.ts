@@ -53,6 +53,9 @@ export interface EventType {
   // the dark blue page (Christmas, Roxanne 5 Dec: red at the top, a soft pink in the middle of the right side, a
   // golden feel low in the middle of the left side, red again at the bottom).
   cardBackground?: string;
+  // A special event's tab band, top colour and bottom colour, chosen for that event (Roxanne, 5 Dec: "keep it relevant
+  // to each event"): Christmas snow; Harvests and Feasts the awning of the first rank's banquet card.
+  tabBand?: [string, string];
   // The timeline's arrows in another colour than the line's, where they would not show on the card (Christmas,
   // Roxanne 5 Dec: the colour of the text beside them).
   arrowColor?: string;

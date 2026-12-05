@@ -2000,6 +2000,7 @@ function draw(): void {
   placeRewardLines(app);
   // After the rows have their final size, so a row of more than six knows it scrolls and fades its seventh reward.
   watchSidewaysEdges(app);
+  drawTabBands(app);
   const svsEditor = document.getElementById(SVS_EDIT_FORM_ID);
   if (svsEditor instanceof HTMLFormElement) updateSvsEditor(svsEditor);
   for (const step of afterEachDraw) step();
@@ -2301,6 +2302,57 @@ function watchScrollEdges(app: HTMLElement): void {
 // 29 Nov: "keep each on one row").
 // The same more-left and more-right fades as the tab rows and tables (shell.css), shorter so the sixth tile still shows.
 const REWARD_ROWS = '.event-folds .reward-items, .event-folds .reward-flat';
+// A special event's tab band (Roxanne, 5 Dec, her example "version 2"): one picture of the whole band with the open
+// tab cut out of it, so the card's own background shows in the tab. The tab is rounded at the top and curves out into
+// the band at the bottom. The band runs edge to edge of the card, so the card's body is widened to the card's edges
+// and keeps its content where it was.
+const BAND_TAB_TOP = 4;        // the open tab starts this far below the band's top
+const BAND_TAB_ROUNDING = 9;   // the open tab's top corners
+const BAND_TAB_FOOT = 7;       // how far the open tab curves out into the band at the bottom
+const BAND_TAB_INSET = 3;      // the open tab is this much narrower than its button on each side
+function drawTabBands(app: HTMLElement): void {
+  for (const row of Array.from(app.querySelectorAll<HTMLElement>('.info-tabs.band-tabs'))) {
+    const card = row.closest<HTMLElement>('.event-page');
+    const body = card?.querySelector<HTMLElement>('.event-page-body');
+    const openTab = row.querySelector<HTMLElement>('.part-tab[aria-selected="true"]');
+    const [topColour, bottomColour] = (row.dataset.band ?? '').split(',');
+    if (!card || !body || !topColour || !bottomColour) continue;
+
+    // Measure from the card's own layout, without what an earlier draw set.
+    for (const box of [body, row]) {
+      box.style.marginLeft = box.style.marginRight = box.style.paddingLeft = box.style.paddingRight = '';
+    }
+    const cardBorder = parseFloat(getComputedStyle(card).borderLeftWidth) || 0;
+    const bleed = body.getBoundingClientRect().left - card.getBoundingClientRect().left - cardBorder;
+    for (const box of [body, row]) {
+      box.style.marginLeft = box.style.marginRight = `-${bleed}px`;
+      box.style.paddingLeft = box.style.paddingRight = `${bleed}px`;
+    }
+
+    const width = row.scrollWidth, height = row.offsetHeight;
+    let outline = `M0 0H${width}V${height}H0Z`;
+    if (openTab) {
+      const top = BAND_TAB_TOP, round = BAND_TAB_ROUNDING, foot = BAND_TAB_FOOT;
+      const left = openTab.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft + BAND_TAB_INSET;
+      const right = left + openTab.offsetWidth - 2 * BAND_TAB_INSET;
+      outline = `M0 0H${width}V${height}H${right + foot}` +
+        `C${right + foot * 0.45} ${height} ${right} ${height - foot * 0.45} ${right} ${height - foot}V${top + round}` +
+        `C${right} ${top + round * 0.45} ${right - round * 0.45} ${top} ${right - round} ${top}H${left + round}` +
+        `C${left + round * 0.45} ${top} ${left} ${top + round * 0.45} ${left} ${top + round}V${height - foot}` +
+        `C${left} ${height - foot * 0.45} ${left - foot * 0.45} ${height} ${left - foot} ${height}H0Z`;
+    }
+    const picture = `<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}' viewBox='0 0 ${width} ${height}'>` +
+      `<defs><linearGradient id='band' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${topColour}'/>` +
+      `<stop offset='1' stop-color='${bottomColour}'/></linearGradient></defs><path fill='url(#band)' d='${outline}'/></svg>`;
+    row.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(picture)}")`;
+    row.style.backgroundSize = `${width}px ${height}px`;
+  }
+}
+window.addEventListener('resize', () => {
+  const app = document.getElementById('app');
+  if (app) drawTabBands(app);
+});
+
 function watchSidewaysEdges(app: HTMLElement): void {
   for (const row of Array.from(app.querySelectorAll<HTMLElement>(REWARD_ROWS))) {
     const update = () => {

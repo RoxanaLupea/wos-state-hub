@@ -722,6 +722,20 @@
 .part-tab .event-icon, .part-tab svg { width: 30px; height: 30px; object-fit: contain; flex: none; opacity: 0.75; }
 .part-tab[aria-selected="true"] .event-icon, .part-tab[aria-selected="true"] svg { opacity: 1; }
 @media (hover: hover) { .part-tab:hover .event-icon, .part-tab:hover svg { opacity: 1; } }
+/* A special event's tab band (Roxanne, 5 Dec, her example "version 2"): a solid band edge to edge of the card, 34 px
+   tall, in the event's own colours; tabs 70 px wide with 24 px icons and no text. The open tab is a hole in the band
+   (drawn in main.ts, drawTabBands), so the card's own background shows through it. The row scrolls with no fade. */
+.event-page .info-tabs.part-tabs.band-tabs {
+  border-bottom: none; gap: 0; align-items: stretch; height: 34px; padding: 0;
+  -webkit-mask-image: none; mask-image: none; background-repeat: no-repeat; background-attachment: local;
+}
+.event-page .info-tabs.band-tabs .part-tab {
+  flex: 0 0 70px; box-sizing: border-box; min-height: 0; height: 34px; padding: 4px 0 0; margin: 0; border: 0;
+  background: none;
+}
+.event-page .info-tabs.band-tabs .part-tab .event-icon, .event-page .info-tabs.band-tabs .part-tab svg {
+  width: 24px; height: 24px; opacity: 1;
+}
 /* All the parts stay in sight, on every screen: the open one's name on as many short lines as it needs. */
 /* What the open part holds: the second level of tabs, written as the reward pages' second row (words, not capitals, no
    line under the row), all in sight, wrapping instead of scrolling out of the panel. */

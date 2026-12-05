@@ -10,9 +10,10 @@ file whenever something here changes. She tells you what to do next; do only tha
   only by look are one item each named by look (her yes, 4 Dec). Detail and what is open: notes/events/christmas.md.
   Next: her fixes from what she sees live; the audit of 4 Dec is in notes/events/christmas.md, "Open".
   5 Dec live: Christmas colours and card background, festival timelines without pack lines, the picked pack's dates
-  under the picker, festival parts written as phases. In progress: the snow tab bar for every special event,
-  accepted in a mockup on the phone and, 5 Dec, on the laptop and monitor ("this is fine"); next, build it for every
-  special event (christmas.md, "Look").
+  under the picker, festival parts written as phases. The tab band (her example "version 2", accepted on
+  phone, laptop and monitor) live 5 Dec on Christmas (snow) and Harvests and Feasts (the orange awning of the first
+  rank's banquet card, her choice); each event's colours are tabBand in event-types.json (her, 5 Dec: "keep it
+  relevant to each event"). The other festivals have no parts yet; ask her their colours when they are built.
   Special-event base (her plan 4 Dec; live 5 Dec): the parts' kinds and Harvests' designs for every festival,
   notes/standards/special-events.md. Harvests came out identical; Christmas has Harvests' timeline, Packs page and
   track. Still open: "holiday events"

@@ -2167,8 +2167,11 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
   const iconTab = (key: string, label: string, icon: string, picked: boolean) =>
     `<button type="button" class="info-tab part-tab" role="tab" data-info-tab="${escapeForPage(key)}"` +
     ` aria-selected="${picked}" aria-label="${escapeForPage(label)}">${icon}</button>`;
+  // A special event with its own band colours draws its tabs on that band (main.ts, drawTabBands).
+  const tabBand = eventTypeById(eventTypeId)?.tabBand;
+  const bandMarkup = tabBand ? ` band-tabs" data-band="${escapeForPage(tabBand.join(','))}` : '';
   const partTabsHtml = parts.length || festivalTabs.length
-    ? `<div class="info-tabs part-tabs" role="tablist" style="--tab-color:${escapeForPage(color)}">` +
+    ? `<div class="info-tabs part-tabs${bandMarkup}" role="tablist" style="--tab-color:${escapeForPage(color)}">` +
       festivalTabs.filter(tab => tab.id !== 'pack').map(tab => iconTab(tab.id, tab.label, tab.icon, tab === pickedFestivalTab)).join('') +
       parts.map(part => iconTab(`part:${part.id}`, eventTypeName(part.id), eventIcon(part.id), part === pickedPart)).join('') +
       festivalTabs.filter(tab => tab.id === 'pack').map(tab => iconTab(tab.id, tab.label, tab.icon, tab === pickedFestivalTab)).join('') +
