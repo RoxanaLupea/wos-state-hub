@@ -1302,6 +1302,8 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
     // once should be the standard practice"): a row at the same moment as the row above it has
     // no time and no dot of its own, and sits close under it.
     const repeatsTime = index > 0 && rows[index - 1].minute === row.minute && !row.isEndRow;
+    // Christmas' timeline has snowflakes for dots, as its bar has (Roxanne, 5 Dec: "snowflakes instead of round dots").
+    const snowDots = eventTypeById(mainEventTypeId)?.barPattern === 'snowflakes' ? ' snow' : '';
     const isGrowStop = isPlan && !repeatsTime && (row.minute < planEventStart || index === planStartIndex);
     const isEvenStop = dottedFrom >= 0 && index >= dottedFrom;
     const stop = isGrowStop ? ' data-dots="grow"' : isEvenStop ? ' data-dots="even"' : '';
@@ -1309,9 +1311,9 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
       ` style="--line-above:${lineAbove};--line-below:${lineBelow}">` +
       (repeatsTime ? ''
         : row.isEndRow ? `<span class="tree-cap" style="background:${dotColor}"${stop}></span>`
-        : row.level === 0 ? `<span class="tree-dot" style="background:${dotColor}"${stop}></span>`
+        : row.level === 0 ? `<span class="tree-dot${snowDots}" style="background:${dotColor}"${stop}></span>`
         : row.isSideRow ? ''
-        : `<span class="tree-step-dot" style="background:${dotColor}"${stop}></span>`) + '</span>';
+        : `<span class="tree-step-dot${snowDots}" style="background:${dotColor}"${stop}></span>`) + '</span>';
 
     let sideCell = '';
     if (side) {

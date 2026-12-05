@@ -91,6 +91,12 @@
 /* A step inside the event: a smaller circle on the line, smaller words on the same row (no connector lines). */
 .tree-row.nested .tree-label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
 .tree-step-dot { position: relative; z-index: 1; width: 9px; height: 9px; border-radius: 50%; }
+/* Snowflakes for dots (Christmas): the dot's own colour cut to a snowflake, a little bigger so it reads as one; its
+   centre stays where the round dot's was. */
+.tree-dot.snow, .tree-step-dot.snow { border-radius: 0; -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%27-12%20-12%2024%2024%27%3E%3Cg%20stroke%3D%27black%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-10.5V10.5M-9.1%20-5.25L9.1%205.25M-9.1%205.25L9.1%20-5.25%27%2F%3E%3Cpath%20d%3D%27M-3%20-8L0%20-5L3%20-8M-3%208L0%205L3%208M-8.4%20-1.4L-4.3%20-2.5L-5.4%20-6.6M8.4%201.4L4.3%202.5L5.4%206.6M-8.4%201.4L-4.3%202.5L-5.4%206.6M8.4%20-1.4L4.3%20-2.5L5.4%20-6.6%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%27-12%20-12%2024%2024%27%3E%3Cg%20stroke%3D%27black%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-10.5V10.5M-9.1%20-5.25L9.1%205.25M-9.1%205.25L9.1%20-5.25%27%2F%3E%3Cpath%20d%3D%27M-3%20-8L0%20-5L3%20-8M-3%208L0%205L3%208M-8.4%20-1.4L-4.3%20-2.5L-5.4%20-6.6M8.4%201.4L4.3%202.5L5.4%206.6M-8.4%201.4L-4.3%202.5L-5.4%206.6M8.4%20-1.4L4.3%20-2.5L5.4%20-6.6%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center / contain no-repeat; }
+.tree-dot.snow { width: 17px; height: 17px; margin: -2px; }
+.tree-step-dot.snow { width: 13px; height: 13px; margin: -2px; }
 .tree-when { text-align: right; padding-right: 8px; line-height: 1.2; }
 .tree-when b { display: block; font-size: 14px; font-weight: 700; white-space: nowrap; }
 .tree-when span { display: block; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
