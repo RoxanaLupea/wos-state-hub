@@ -203,7 +203,9 @@ help answered, the stamina for solo and rally attacks, the 30 minutes for a Capt
 Sources: wiki.wosforge.org/wiki/Mercenary_Prestige, heaven-guardian.com, outof.games, whiteoutsurvival-community.com.
 
 ### The event
-- Every 4 weeks, 3 days (our schedule: seen in game 14–16 Nov 2026).
+- Every 4 weeks (guides), 3 days. In 1458 it started 5 Dec 2026 (Roxanne, 5 Dec). The schedule said 14–16 Nov
+  ("seen in game", set before 18 Nov, source unknown; first it said 7 Nov), so it showed 12 Dec; she thinks 14 Nov
+  was another state's run.
 - Two parts: personal (each player's own 25 Phaethon Mercenaries) and alliance (the Phaethon Captains, the bosses an
   R4 or R5 calls).
 
