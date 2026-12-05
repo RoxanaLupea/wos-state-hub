@@ -3210,6 +3210,8 @@ function handleClicks(event: MouseEvent): void {
       fold.open = !fold.open;
       if (fold.open) view.openPointRows.add(key);
       else view.openPointRows.delete(key);
+      // The rows below moved: the dots between marked points (the shop's extra day) are placed again.
+      layOutTimelineDots(fold.closest('.event-page') ?? document);
     }
     return;
   }

@@ -262,6 +262,9 @@ export function buildEventTree(
 
   const rows: TreeRow[] = [];
   const isSingle = mainMembers.length === 1;
+  // A festival's own name and each of its parts starting are written as phases are (Foundry's Registration, Battles):
+  // they are what matters on its timeline, the days under them are steps (Roxanne, 5 Dec).
+  const isFestival = members.some(member => options.festivalPartKindOf?.(member.eventTypeId));
 
   for (const member of mainMembers) {
     const content = memberContent(member, options);
@@ -312,7 +315,7 @@ export function buildEventTree(
       const stageName = options.stageNameOf(member.eventTypeId);
       rows.push({
         minute: member.startMinute, label: stageName || options.nameOf(member.eventTypeId),
-        isStage: Boolean(stageName),
+        isStage: Boolean(stageName) || isFestival,
         eventTypeId: member.eventTypeId, occurrence: member, level: 0,
         isCancelled: member.wasCancelled,
         pointSourceIds: hasDays ? [] : options.pointSourceIdsForDay(member.eventTypeId, 1)

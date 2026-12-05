@@ -494,6 +494,12 @@
 .pack-graded:has(.grade-1:checked) .pack-card:not(.grade-1),
 .pack-graded:has(.grade-2:checked) .pack-card:not(.grade-2),
 .pack-graded:has(.grade-3:checked) .pack-card:not(.grade-3) { display: none; }
+/* The picked pack's dates under the picker, one pack at a time. */
+.pk-dates { margin: 2px 0 8px; text-align: center; font-size: 12px; font-weight: 600; color: var(--text-muted); }
+.pack-graded:has(.grade-0:checked) .pk-dates:not(.grade-0),
+.pack-graded:has(.grade-1:checked) .pk-dates:not(.grade-1),
+.pack-graded:has(.grade-2:checked) .pk-dates:not(.grade-2),
+.pack-graded:has(.grade-3:checked) .pk-dates:not(.grade-3) { display: none; }
 /* A pack with versions (Dawn Market, Dawn of Wisdom, Artisan's Trove): its versions small and centred above its card,
    20 px apart and 8 px above it, all in full colour; the picked one glows along its own outline, not in an oval
    (Roxanne, 2 Dec). Picking one shows that version's card. */

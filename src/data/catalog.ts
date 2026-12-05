@@ -49,6 +49,13 @@ export interface EventType {
   // A festive pattern over the bar's usual fade (Christmas: snowflakes; Roxanne, 5 Dec: "Make it red and put like
   // snowflakes or whatever, make it festive, but make it pretty and consistent with the site").
   barPattern?: 'snowflakes';
+  // A card background of the event's own, laid over the glass, where its colour alone turns brown or purple over
+  // the dark blue page (Christmas, Roxanne 5 Dec: red at the top, a soft pink in the middle of the right side, a
+  // golden feel low in the middle of the left side, red again at the bottom).
+  cardBackground?: string;
+  // The timeline's arrows in another colour than the line's, where they would not show on the card (Christmas,
+  // Roxanne 5 Dec: the colour of the text beside them).
+  arrowColor?: string;
   // A club's tracks written by name where there is no picture for them (Holiday Greetings: Free, Heartfelt Wish); two
   // names draw two tracks.
   clubNames?: string[];
@@ -271,6 +278,7 @@ export function eventTypeColorEnd(id: string): string {
   const eventType = eventTypesById.get(id);
   return eventType?.colorEnd ?? eventType?.color ?? '#7E8AA8';
 }
+
 
 // The season of an event's run starting on this day, counted a season a month from the
 // run whose season is known. '' for an event without seasons.

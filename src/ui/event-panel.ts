@@ -29,7 +29,8 @@ import {
   rewardListsOf, rewardSectionName, rewardSideName
 } from './reward-names.ts';
 import { colorWithAlpha, hexToHsl, hslToHex, mixColors, darkerFirst } from './colors.ts';
-import { tintedPanelStyle } from './next-up.ts';
+import { eventCardStyle, tintedPanelStyle } from './next-up.ts';
+import type { FestivalPack } from '../data/catalog.ts';
 import { PIN_ICON } from './edit-forms.ts';
 import type { EventTree } from '../calendar/event-tree.ts';
 import type { Occurrence } from '../calendar/occurrences.ts';
@@ -1104,10 +1105,9 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
   // A festival's packs on its timeline, where its parts' lines go, between the dates and the main line (Roxanne, 2 Dec:
   // "I want to see the packs in the main timeline", "on the page where the lines go"): each pack the Packs tab's line
   // as it is, its logo and a dot where it starts, a cap where it ends.
-  const packLines = festivalPacks(rows[0]?.eventTypeId ?? '').flatMap(pack => {
-    const span = festivalPackSpan(pack, rows[0]?.occurrence.startMinute ?? 0);
-    return span ? [{ ...pack, ...span }] : [];
-  });
+  // A festival's packs are not drawn on its timeline: their dates are on the Packs page, under the picker (Roxanne,
+  // 5 Dec: "we are gonna remove the packs from the timeline representation, not the packs page").
+  const packLines: Array<FestivalPack & { startMinute: number; endMinute: number }> = [];
   const side = tree.side;
   // A shop that stays open after the event (Flame and Fangs, Roxanne 27 Nov night: "the shop being
   // available for an extra day, we show that with a dotted line"): the event's end is a step with
@@ -1393,7 +1393,7 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
       (isTimesRow ? timesAt?.head ?? '' : '') +
       '</span>' +
       (hasPoints || row.note
-        ? `<span class="tree-arrow" style="--arrow-color:${dotColor}"></span>` : '<span></span>');
+        ? `<span class="tree-arrow" style="--arrow-color:${eventTypeById(mainEventTypeId)?.arrowColor ?? dotColor}"></span>` : '<span></span>');
 
     const plan = index === 0 && firstRow && !hasPoints && !noteHtml ? firstRow : null;
     // The plan sits under the row's name, at least as wide as it, and the button where
@@ -1638,8 +1638,13 @@ function rowsByLabel(rows: RewardRow[]): [string, RewardRow[]][] {
 
 // A festival's Packs (Harvests and Feasts, Roxanne 1 Dec 19:17-19:39): the pack picker packs with types use, its logos
 // on top (a pack with no logo yet shows its name alone), and the pack cards we have.
-function festivalPacksPage(eventTypeId: string): string {
+function festivalPacksPage(eventTypeId: string, runStartMinute: number): string {
   const packs = festivalPacks(eventTypeId);
+  // The picked pack's dates, under the picker; picking another pack shows its own (Roxanne, 5 Dec).
+  const dates = packs.map((pack, index) => {
+    const span = festivalPackSpan(pack, runStartMinute);
+    return span ? `<p class="pk-dates grade-${index}">${escapeForPage(spanText(span.startMinute, span.endMinute))}</p>` : '';
+  }).join('');
   const logo = (path: string | undefined) => path ? `<img src="${escapeForPage(imageUrl(path))}" alt="">` : '';
   const picker = '<div class="pack-grades pk-picker">' + packs.map((pack, index) =>
     `<label class="pack-grade"><input type="radio" name="pack-grade-${escapeForPage(eventTypeId)}" class="grade-${index}"${index === 0 ? ' checked' : ''}>` +
@@ -1648,7 +1653,7 @@ function festivalPacksPage(eventTypeId: string): string {
     grade: index, colours: pack.table ? FESTIVAL.packGradeColours : undefined, table: Boolean(pack.table), cardsOnly: true })).join('');
   const style = `--shop-a:${eventTypeColor(eventTypeId)};--shop-b:${eventTypeColorEnd(eventTypeId)}`;
   // No timeline here: the packs' lines are on the event's own timeline (Roxanne, 2 Dec 02:12).
-  return `<div class="pack-graded">${picker}<div class="pack-grid" style="${escapeForPage(style)}">${cards}</div></div>`;
+  return `<div class="pack-graded">${picker}${dates}<div class="pack-grid" style="${escapeForPage(style)}">${cards}</div></div>`;
 }
 
 // The game's guaranteed-prize banner, at the top of the ranking (Roxanne, 1 Dec 20:03: "That's how we tell people that
@@ -2025,7 +2030,6 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
   heroDay = occurrence.startDay;
   // A part shown as its whole event wears the whole event's colour.
   const color = eventTypeColor(options.wholeEvent?.eventTypeId ?? eventTypeId);
-  const colorEnd = eventTypeColorEnd(options.wholeEvent?.eventTypeId ?? eventTypeId);
 
   // What players need to know about this particular run.
   const facts: string[] = [];
@@ -2150,7 +2154,7 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
   const festivalTabs = isSpecialWhole ? [
     { id: 'timeline', label: 'Timeline', icon: TIMELINE_ICON, html: timelineHtml },
     { id: 'pack', label: 'Packs', icon: `<img class="event-icon" src="${escapeForPage(imageUrl('packs/gift'))}" alt="">`,
-      html: festivalPacks(eventTypeId).length ? festivalPacksPage(eventTypeId) : tabFromFold('pack', packsFold(eventTypeId)).html }
+      html: festivalPacks(eventTypeId).length ? festivalPacksPage(eventTypeId, options.tree.rows[0]?.occurrence.startMinute ?? 0) : tabFromFold('pack', packsFold(eventTypeId)).html }
   ].filter(tab => tab.html) : [];
   const pickedMatch = /^part:([^|]+)(?:\|(.*))?$/.exec(options.openTab);
   const pickedFestivalTab = pickedMatch ? undefined
@@ -2210,7 +2214,7 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
   const headStart = options.wholeEvent?.startMinute ?? occurrence.startMinute;
   const headEnd = options.wholeEvent?.endMinute ?? occurrence.endMinute;
   let html = backLinks(options.backToDay) +
-    `<section class="day-section glass event-page${plainPanel ? ' plain-panel' : ''}" data-event-type="${escapeForPage(headEventTypeId)}" style="${plainPanel ? '' : tintedPanelStyle(color, colorEnd)}--event-color:${escapeForPage(color)};">` +
+    `<section class="day-section glass event-page${plainPanel ? ' plain-panel' : ''}" data-event-type="${escapeForPage(headEventTypeId)}" style="${plainPanel ? '' : eventCardStyle(options.wholeEvent?.eventTypeId ?? eventTypeId)}--event-color:${escapeForPage(color)};">` +
     `<div class="event-page-head">${eventBadge(headEventTypeId, 'large')}` +
     '<div class="event-page-title"><h2>' +
     (occurrence.wasCancelled ? '<span class="cancelled-mark" aria-label="Cancelled">&times;</span> ' : '') +
@@ -2254,7 +2258,7 @@ export interface GroupPanelOptions {
 export function groupPanel(options: GroupPanelOptions): string {
   const color = eventTypeColor(options.eventTypeId);
   return backLinks(options.backToDay) +
-    `<section class="day-section glass event-page" style="${tintedPanelStyle(color, eventTypeColorEnd(options.eventTypeId))}--event-color:${escapeForPage(color)};">` +
+    `<section class="day-section glass event-page" style="${eventCardStyle(options.eventTypeId)}--event-color:${escapeForPage(color)};">` +
     `<div class="event-page-head">${eventBadge(options.eventTypeId, 'large')}` +
     `<div class="event-page-title"><h2>${escapeForPage(eventTypeName(options.eventTypeId))}</h2>` +
     `<span class="event-note">${escapeForPage(shortDayText(options.day))}</span></div></div>` +
@@ -2285,7 +2289,7 @@ export interface TimesPanelOptions {
 export function timesPanel(options: TimesPanelOptions): string {
   const color = eventTypeColor(options.eventTypeId);
   return backLinks(options.backToDay) +
-    `<section class="day-section glass event-page" data-event-type="${escapeForPage(options.eventTypeId)}" style="${tintedPanelStyle(color, eventTypeColorEnd(options.eventTypeId))}--event-color:${escapeForPage(color)};">` +
+    `<section class="day-section glass event-page" data-event-type="${escapeForPage(options.eventTypeId)}" style="${eventCardStyle(options.eventTypeId)}--event-color:${escapeForPage(color)};">` +
     `<div class="event-page-head">${eventBadge(options.eventTypeId, 'large')}` +
     `<div class="event-page-title"><h2>${escapeForPage(eventTypeName(options.eventTypeId))}</h2>` +
     `<span class="event-note">${escapeForPage(options.note)}</span></div>` +
