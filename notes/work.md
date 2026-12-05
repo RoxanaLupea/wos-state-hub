@@ -11,7 +11,8 @@ file whenever something here changes. She tells you what to do next; do only tha
   Next: her fixes from what she sees live; the audit of 4 Dec is in notes/events/christmas.md, "Open".
   5 Dec live: Christmas colours and card background, festival timelines without pack lines, the picked pack's dates
   under the picker, festival parts written as phases. In progress: the snow tab bar for every special event,
-  accepted on the phone in a mockup; next, show it on the laptop and monitor, then build it (christmas.md, "Look").
+  accepted in a mockup on the phone and, 5 Dec, on the laptop and monitor ("this is fine"); next, build it for every
+  special event (christmas.md, "Look").
   Special-event base (her plan 4 Dec; live 5 Dec): the parts' kinds and Harvests' designs for every festival,
   notes/standards/special-events.md. Harvests came out identical; Christmas has Harvests' timeline, Packs page and
   track. Still open: "holiday events"
