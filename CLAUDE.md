@@ -55,6 +55,12 @@ conversation gets full from the start" (2 Dec).
   source). data/captures/ keeps the record of where each fact came from; it is not where the site's facts live.
   What she confirmed is never searched for again or presented as new. Never change saved data from your own
   reading of a screenshot or a theory: say what you think it shows and wait for her to confirm.
+- A true record of every change to a date or game fact (her, 5 Dec: "I need to know what happened that got us to a
+  point"), so when two things disagree she can see which one is the truth. Each change is written in the event's
+  data/captures file in the same chat: the old value, the new value, the date, and exactly where it came from (her
+  words, or which screenshot, from which account and state; or which guide), and whether Claude or she made it. A
+  date from a screenshot whose state is not certain is never saved as "seen in game". Nothing in the trail is
+  rewritten later; a correction is added as a new line.
 - Her screenshots arrive through Git (the screenshots branch), from several accounts: read the state on each one and
   never file one state's facts as another's. Results and rankings are saved only when she says whose they are: "if
   I'm not telling you this is 1458 save the results, then you don't save the results" (she has many accounts).
