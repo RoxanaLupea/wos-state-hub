@@ -23,6 +23,10 @@ file whenever something here changes. She tells you what to do next; do only tha
     black square on the live site though its PNG is clear (cause not found yet).
   - Ice Bomb Frenzy Daily Missions: rewards drawn as words and small icons, some with no picture; she says they
     should be items like the other events.
+  - The rewards pop-up (Target Points, Symphony board) is Harvests' gold on every event: give it each event's own
+    colour, Harvests keeping its gold.
+  - Missions lists (shared): an item with no picture shows only its number (Lost Loot's 10 shovels, Ice Bomb's
+    snowflake points); draw rewards as items, a "?" tile with the name where the picture is missing.
   Waiting on her yes: the tab row jumps back to the start when a tab is tapped (every tap redraws it); fix is to keep
   the row where it was and move it only when the tapped tab is partly hidden. Shared by every event's tab rows.
   Special-event base (her plan 4 Dec; live 5 Dec): the parts' kinds and Harvests' designs for every festival,
