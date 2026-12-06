@@ -341,3 +341,5 @@ tab (Season 47 vs S#1453, prep complete), 6 Dec, saved the same day with prepara
 
 Oracle rounds the days: the difference to the exact totals is split between Days II-V (as on 25 Nov), so the
 totals add up and every day still rounds to Oracle's figure.
+Supreme President: player 214966717 (her word, 6 Dec), Jazz of [TOP] by the state's player data; saved with the
+picture from that data.
