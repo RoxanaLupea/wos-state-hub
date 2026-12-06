@@ -326,6 +326,18 @@ Her 1458 screenshot of Sunfire Castle's Occupation Details, sent 6 Dec 2026 (Def
 2. [THE]SunfireKingd..., leader EenieMini, 01:00:06
 3. (Invader) [ICE]Yeesh, leader mak, 00:06:07
 DVL and ICE are marked Invader, so the castle was in State 1453 and both are from 1458. Saved 6 Dec as holds
-ours DVL, theirs THE, ours ICE, and the castle battle a win (DVL held longest). Preparation: only Day I is saved
-(her screenshot, 1 Dec); she asked for the rest from WoS Oracle (6 Dec), not fetched yet: Oracle shows its numbers
-only in a browser and Chrome was not reachable.
+ours DVL, theirs THE, ours ICE, and the castle battle a win (DVL held longest).
+Preparation: Day I exact from the game (her screenshot, 1 Dec). The rest from WoS Oracle, her screenshot of its Prep
+tab (Season 47 vs S#1453, prep complete), 6 Dec, saved the same day with preparation and result a win:
+
+| Prep | 1458 | 1453 | Led |
+|---|---|---|---|
+| Total | 8,675,717,398 | 8,445,103,342 | 1458 |
+| Day I | 1.75B | 1.62B | 1458 |
+| Day II | 1.13B | 1.62B | 1453 |
+| Day III | 1.67B | 1.41B | 1458 |
+| Day IV | 2.07B | 2.18B | 1453 |
+| Day V | 2.07B | 1.6B | 1458 |
+
+Oracle rounds the days: the difference to the exact totals is split between Days II-V (as on 25 Nov), so the
+totals add up and every day still rounds to Oracle's figure.
