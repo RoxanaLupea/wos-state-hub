@@ -319,3 +319,13 @@ right corner.
 - Day I (ended): 1458 1,748,845,965, 1453 1,624,045,057. Saved in the database (result 4).
 - Day II (in progress at 01:33 UTC): 1458 207,948,314, 1453 345,247,039. Not saved until it ends.
 - Days III, IV and V start 2, 3 and 4 Dec 00:00 UTC.
+
+### Battle 5 Dec 2026, against State 1453: castle won
+Her 1458 screenshot of Sunfire Castle's Occupation Details, sent 6 Dec 2026 (Defend Phase ends in 13d 14:02:08):
+1. (Invader) [DVL]DEVILEMPIRE, leader "Thē G'øå..." (cut in the game), 03:53:35
+2. [THE]SunfireKingd..., leader EenieMini, 01:00:06
+3. (Invader) [ICE]Yeesh, leader mak, 00:06:07
+DVL and ICE are marked Invader, so the castle was in State 1453 and both are from 1458. Saved 6 Dec as holds
+ours DVL, theirs THE, ours ICE, and the castle battle a win (DVL held longest). Preparation: only Day I is saved
+(her screenshot, 1 Dec); she asked for the rest from WoS Oracle (6 Dec), not fetched yet: Oracle shows its numbers
+only in a browser and Chrome was not reachable.
