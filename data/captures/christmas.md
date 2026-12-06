@@ -19,7 +19,9 @@ speedup with a hero face] Training 5m, [5 min speedup with a building] Construct
 Mythic General Hero Shard, [purple bottle] Energizing Potion, [gold ship on a book] Sail of Conquest, [blue book 100]
 Book of Knowledge, [brown "?" chest with resources] Resource Chest Lv 1-2, [metal chest with tools] Chief Gear
 Materials Chest, [gold chest with a pink item] Pet Advancement Materials Custom Chest, [green nut 10] Enhancement XP
-Component 10, [purple nut 100] Enhancement XP Component (our picture is the blue one).
+Component 10, [purple nut 100] Enhancement XP Component (our picture is the blue one). Then, from her backpack's
+speedups (general, construction, training, research, healing, experts; none has a sword): [speedup with a sword]
+Healing 5m and 1h, the syringe read as a sword.
 Named by the game's text (210149): Mythic General Hero Shard (puzzle piece), Essence Stones (grey stone with a red
 hammer), Lucky Hero Gear Chest (grey "?" chest with items).
 
