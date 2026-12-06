@@ -343,3 +343,6 @@ Oracle rounds the days: the difference to the exact totals is split between Days
 totals add up and every day still rounds to Oracle's figure.
 Supreme President: player 214966717 (her word, 6 Dec), Jazz of [TOP] by the state's player data; saved with the
 picture from that data.
+Transfer managers set 6 Dec by her rule (the president of that SvS; when prep is won and the castle lost, the former
+president): 11 Oct and 8 Nov Ace⓪⓪⑦ [DVL] (8 Nov as former president, the 7 Nov castle being lost), 6 Dec Jazz [TOP].
+They had been empty because the results were written straight into the database, not through the site's editor.
