@@ -25,10 +25,23 @@ OPEN = """key => { const b = document.createElement('button'); b.setAttribute('d
 # when the title sits on the band's colour.
 EVENTS = {
     'christmas': {'key': 'sp-christmas-yearly|2026-12-22', 'band': ['#FFFFFF', '#DCE6F2'], 'body': '#5E1A22',
-                  'title': '#8E1B26', 'subtitle': 'rgba(142,27,38,0.72)'},
+                  'title': '#8E1B26', 'subtitle': 'rgba(142,27,38,0.72)',
+                  'edge': 'rgba(64,86,120,0.75)', 'openIcon': '#FFFFFF'},
     'harvests': {'key': 'sp-harvest-2026|2026-11-24', 'band': ['#9F312F', '#812524'], 'body': '#3B2620',
-                 'title': '#FFFFFF', 'subtitle': 'rgba(255,255,255,0.78)'},
+                 'title': '#FFFFFF', 'subtitle': 'rgba(255,255,255,0.78)',
+                 'edge': 'rgba(255,228,200,0.8)', 'openIcon': ''},
 }
+
+# The band's icons (Roxanne, 6 Dec: they are "not that visible if one of their colours is the colour of the header,
+# like the white in Christmas"): a thin soft edge in a shade that stands out on the band, and the open tab's timeline
+# clock in a colour that stands out on the body.
+ICONS = """ev => {
+  const style = document.createElement('style');
+  style.textContent = `.event-page .info-tabs.band-tabs .part-tab:not([aria-selected="true"]) .event-icon {
+      filter: drop-shadow(0 0 0.6px ${ev.edge}) drop-shadow(0 0 0.6px ${ev.edge}) drop-shadow(0 0 0.6px ${ev.edge}); }` +
+    (ev.openIcon ? `.event-page .info-tabs.band-tabs .part-tab[aria-selected="true"] { --tab-color: ${ev.openIcon}; color: ${ev.openIcon}; }` : '');
+  document.head.appendChild(style); return style;
+}"""
 
 # Paints the card. "header": the band's colours run from the card's top to the band's bottom, so the header and the
 # band read as one; the band's own picture is redrawn with the lower part of that run. Under the band the card is the
@@ -60,9 +73,11 @@ with sync_playwright() as playwright:
     pg.evaluate(f"window.localStorage.setItem('stateHub.preferences', {json.dumps(json.dumps(PREFS))})")
     pg.reload(); pg.clock.run_for(3000); pg.wait_for_selector('.calendar-panel'); pg.clock.run_for(1500)
     for name, ev in EVENTS.items():
-        for idea in ('header', 'body'):
+        for idea in os.environ.get('IDEAS', 'header,body').split(','):
             pg.evaluate(OPEN, ev['key']); pg.clock.run_for(1500)
+            icons = pg.evaluate_handle(ICONS, ev) if idea == 'header' else None
             pg.evaluate(RECOLOUR, [idea, ev]); pg.clock.run_for(400)
             pg.screenshot(path=os.path.join(out_folder, f'{name}-{idea}.png'))
+            if icons: icons.evaluate('s => s.remove()')
             print('wrote', f'{name}-{idea}.png')
     browser.close()

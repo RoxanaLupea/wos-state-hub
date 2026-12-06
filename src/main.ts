@@ -1963,6 +1963,7 @@ function draw(): void {
   maybeAskAvailability();
   const app = document.getElementById('app');
   if (!app) return;
+  keepRowScrolls(app);
   // Linked players show their current names (data/current-players.ts): the rosters are read once someone signs in.
   if (person && !rostersRead && !rostersAsked) statePlayers();
   const place = view.openPage + '|' + (view.openEventKey ?? '') + '|' + view.chosenDay;
@@ -2152,6 +2153,21 @@ const SIDEWAYS_ROWS: [string, string][] = [
 // As wide as the fade at a row's edge (shell.css), so the open name is never under it.
 const ROW_FADE_WIDTH = 36;
 
+// Where each tab row was scrolled before a redraw, by the tabs it holds: a redraw keeps the row where it was, and the
+// row moves only when the tab just opened is partly hidden, by just enough to show it (her, 6 Dec: "it jumps when I
+// select one tab or another. The icons should stay in place").
+const keptRowScroll = new Map<string, number>();
+function rowKey(selector: string, row: HTMLElement): string {
+  return selector + '|' + Array.from(row.children).map(tab => (tab as HTMLElement).dataset.infoTab ?? tab.textContent ?? '').join(',');
+}
+function keepRowScrolls(app: HTMLElement): void {
+  for (const [rowSelector] of SIDEWAYS_ROWS) {
+    if (rowSelector === '.main-nav') continue;
+    const row = app.querySelector<HTMLElement>(rowSelector);
+    if (row) keptRowScroll.set(rowKey(rowSelector, row), row.scrollLeft);
+  }
+}
+
 // The sections in the top band keep the open one in the middle (Roxanne, 26 Nov: "the name
 // of the event has to be centered in the navigation bar, unless we scroll it"). Once the
 // bar is scrolled by hand it stays where it was put, until another section is opened.
@@ -2175,12 +2191,16 @@ function showOpenTab(app: HTMLElement): void {
     const open = row.querySelector<HTMLElement>(openSelector);
     if (open && rowSelector === '.main-nav') centreOpenSection(row, open);
     else if (open) {
+      const kept = keptRowScroll.get(rowKey(rowSelector, row));
+      if (kept !== undefined) row.scrollLeft = kept;
+      // A band of tabs has no fade at its edges, so it needs no room for one.
+      const fadeRoom = row.classList.contains('band-tabs') ? 0 : ROW_FADE_WIDTH;
       const left = open.offsetLeft - row.offsetLeft;
       // The room kept at the right for Edit, or Cancel and Save, is not room the open tab can be seen in.
       const seen = row.clientWidth - (row.parentElement?.classList.contains('info-tab-line') ? parseFloat(getComputedStyle(row).paddingRight) || 0 : 0);
-      if (left - ROW_FADE_WIDTH < row.scrollLeft) row.scrollLeft = Math.max(0, left - ROW_FADE_WIDTH);
-      else if (left + open.offsetWidth + ROW_FADE_WIDTH > row.scrollLeft + seen) {
-        row.scrollLeft = left + open.offsetWidth + ROW_FADE_WIDTH - seen;
+      if (left - fadeRoom < row.scrollLeft) row.scrollLeft = Math.max(0, left - fadeRoom);
+      else if (left + open.offsetWidth + fadeRoom > row.scrollLeft + seen) {
+        row.scrollLeft = left + open.offsetWidth + fadeRoom - seen;
       }
     }
     const update = () => {

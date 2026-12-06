@@ -1678,11 +1678,14 @@ function targetBanner(itemId: string, prize: string, target: number): string {
 // The King events of the festivals (King of the Meadows, King of the Frost): one page, built once (Roxanne, 4 Dec: King of
 // the Frost works as King of the Meadows, stage n on day n). What differs: the day picture, the colour of the day tabs,
 // the Name Card and its target, and which stage ranking each day shows.
-interface KingPage { dayPicture: string; colourOf: string; card: string; target: number; rankingBand: (day: string) => string }
+// dayNumberShift: where the day's number sits on the day picture, moved from the middle (her, 6 Dec: on the socks, "a
+// little to the left and lower to be on the red area").
+interface KingPage { dayPicture: string; dayNumberShift?: [number, number]; colourOf: string; card: string; target: number;
+  rankingBand: (day: string) => string }
 const KING_PAGES: Record<string, KingPage> = {
   'king-of-the-meadows': { dayPicture: 'items/harvest-day-leaf', colourOf: 'harvest-festival', card: 'meadows-name-card',
     target: 40000000, rankingBand: day => day === '4' ? 'Stage IV' : 'Days 1–3, 5–7' },
-  'king-of-the-frost': { dayPicture: 'items/frost-stocking', colourOf: 'christmas', card: 'dream-express-name-card',
+  'king-of-the-frost': { dayPicture: 'items/frost-stocking', dayNumberShift: [-3, 3], colourOf: 'christmas', card: 'dream-express-name-card',
     target: 40000000, rankingBand: day => day === '7' ? 'Stage VII' : '' }
 };
 
@@ -1699,13 +1702,13 @@ function targetLine(rows: RewardRow[]): string {
       .join('') + '</div></div>' : '';
 }
 
-// Missions one on a line, as the points lists, each paying small icons and their counts (Kasia's Wish House, Roxanne
-// 1 Dec 20:54); Penguin Park's, Lost Loot's and Ice Bomb Frenzy's daily missions the same.
+// The festivals' daily missions (Kasia's Wish House, Penguin Park, Lost Loot, Ice Bomb Frenzy) drawn as every event's
+// Missions: the mission's name, its rewards as item tiles under it (her, 6 Dec: "they should be items"), so an item
+// with no picture yet still shows as a "?" tile with its name instead of a bare number.
 function missionLines(partId: string): string {
-  return rowsByLabel(rewardsOf(partId, 'missions')).map(([name, rows]) =>
-    `<div class="points-row"><span>${escapeForPage(name)}</span><span class="points-value mission-pay">` +
-    rows.map(row => `${itemPicture(row.itemId, 'mission-icon')}×${escapeForPage(rewardAmount(row.quantity))}`).join(' ') +
-    '</span></div>').join('');
+  return '<div class="mission-list">' + rowsByLabel(rewardsOf(partId, 'missions')).map(([name, rows]) =>
+    `<div class="mission-row"><span class="mission-name">${escapeForPage(name)}</span>` +
+    `<span class="reward-items">${rows.map(rewardTile).join('')}</span></div>`).join('') + '</div>';
 }
 
 // The Symphony board of the festivals (Fertile Symphony, Christmas Symphony), built once. Christmas: the missions stand in
@@ -1778,12 +1781,14 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     // target line. Ranking: the days 1 to 7 and the Total, which gives the Name Card. The days are the game's leaves.
     // King of the Frost is King of the Meadows (Roxanne, 4 Dec): only the pictures, colours and prizes differ.
     const leaf = king.dayPicture ? `<img src="${escapeForPage(imageUrl(king.dayPicture))}" alt="">` : '';
+    const numberShift = king.dayNumberShift
+      ? ` style="transform:translate(${king.dayNumberShift[0]}px,${king.dayNumberShift[1]}px)"` : '';
     const chosenDay = view.openBand.get(partId + '|day') ?? '1';
     const dayRow = (items: string[], picked: string, centred: boolean) =>
       `<div class="info-tabs part-sections leaf-days${centred ? ' centred' : ''}" role="tablist" style="--tab-color:${escapeForPage(eventTypeColor(king.colourOf))}">` +
       items.map(item => `<button type="button" class="info-tab" role="tab" aria-selected="${item === picked}"` +
         ` aria-label="${item === 'Total' ? 'Total' : 'Day ' + item}" data-reward-band="${escapeForPage(partId + '|day|' + item)}">` +
-        (item === 'Total' ? 'Total' : `<span class="leaf-day">${leaf}<b>${item}</b></span>`) + '</button>').join('') + '</div>';
+        (item === 'Total' ? 'Total' : `<span class="leaf-day">${leaf}<b${numberShift}>${item}</b></span>`) + '</button>').join('') + '</div>';
     const dayNumbers = ['1', '2', '3', '4', '5', '6', '7'];
 
     const pointsDay = dayNumbers.includes(chosenDay) ? Number(chosenDay) : 1;

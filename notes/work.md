@@ -15,20 +15,13 @@ file whenever something here changes. She tells you what to do next; do only tha
   calm body under it) live on Christmas (snow) and Harvests and Feasts (the King of the Meadows leaf red); tab pictures
   get a thin edge so they don't vanish into the band. Each event's colours are tabBand in event-types.json. The other
   festivals have no parts yet; ask her their colours when they are built.
-  Her review of the Christmas pages (6 Dec), to fix together once her list is complete:
-  - Holiday Greetings: day labels white (size: too small or too big? asked); columns move right (two tracks sit left
-    in a grid sized for three). The grid is shared (Fishing, Gourmet Rally, Ice Bomb Frenzy).
-  - King of the Frost: day numbers on the socks a little left and lower, on the red part; days 1-6 of the Ranking are
-    not shown (only Stage VII is known); the "?" items are the gold puzzle piece (no picture); the Name Card shows a
-    black square on the live site though its PNG is clear (cause not found yet).
-  - Ice Bomb Frenzy Daily Missions: rewards drawn as words and small icons, some with no picture; she says they
-    should be items like the other events.
-  - The rewards pop-up (Target Points, Symphony board) is Harvests' gold on every event: give it each event's own
-    colour, Harvests keeping its gold.
-  - Missions lists (shared): an item with no picture shows only its number (Lost Loot's 10 shovels, Ice Bomb's
-    snowflake points); draw rewards as items, a "?" tile with the name where the picture is missing.
-  Waiting on her yes: the tab row jumps back to the start when a tab is tapped (every tap redraws it); fix is to keep
-  the row where it was and move it only when the tapped tab is partly hidden. Shared by every event's tab rows.
+  Her review of the Christmas pages (6 Dec), fixed and live for her to check: the tab row keeps its place; the
+  pop-up in each event's colour (Harvests keeps gold); sock numbers on the red; Magic Rings from the left line, seven
+  on one line; Holiday Greetings centred with white labels (size kept, she said "too small", not confirmed); festival
+  daily missions as item tiles (Kasia's Wish House included); picture cache raised to v3 for the name card's old
+  black copy on her phone; 23 Christmas items matched to ours (data/captures/christmas.md, to check against her
+  screenshots). Still without a match: 1h speedup of unseen kind, gold chest (Penguin Park), gold chest with a scroll
+  and a lock; no picture yet: shovel, snowflake points, snow globe, Aurora Express.
   Special-event base (her plan 4 Dec; live 5 Dec): the parts' kinds and Harvests' designs for every festival,
   notes/standards/special-events.md. Harvests came out identical; Christmas has Harvests' timeline, Packs page and
   track. Still open: "holiday events"
