@@ -15,6 +15,14 @@ file whenever something here changes. She tells you what to do next; do only tha
   calm body under it) live on Christmas (snow) and Harvests and Feasts (the King of the Meadows leaf red); tab pictures
   get a thin edge so they don't vanish into the band. Each event's colours are tabBand in event-types.json. The other
   festivals have no parts yet; ask her their colours when they are built.
+  Her review of the Christmas pages (6 Dec), to fix together once her list is complete:
+  - Holiday Greetings: day labels white (size: too small or too big? asked); columns move right (two tracks sit left
+    in a grid sized for three). The grid is shared (Fishing, Gourmet Rally, Ice Bomb Frenzy).
+  - King of the Frost: day numbers on the socks a little left and lower, on the red part; days 1-6 of the Ranking are
+    not shown (only Stage VII is known); the "?" items are the gold puzzle piece (no picture); the Name Card shows a
+    black square on the live site though its PNG is clear (cause not found yet).
+  - Ice Bomb Frenzy Daily Missions: rewards drawn as words and small icons, some with no picture; she says they
+    should be items like the other events.
   Waiting on her yes: the tab row jumps back to the start when a tab is tapped (every tap redraws it); fix is to keep
   the row where it was and move it only when the tapped tab is partly hidden. Shared by every event's tab rows.
   Special-event base (her plan 4 Dec; live 5 Dec): the parts' kinds and Harvests' designs for every festival,
