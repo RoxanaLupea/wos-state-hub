@@ -2169,7 +2169,7 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
     ` aria-selected="${picked}" aria-label="${escapeForPage(label)}">${icon}</button>`;
   // A special event with its own band colours draws its tabs on that band (main.ts, drawTabBands).
   const tabBand = eventTypeById(eventTypeId)?.tabBand;
-  const bandMarkup = tabBand ? ` band-tabs" data-band="${escapeForPage(tabBand.join(','))}` : '';
+  const bandMarkup = tabBand ? ` band-tabs" data-band="${escapeForPage(JSON.stringify(tabBand))}` : '';
   const partTabsHtml = parts.length || festivalTabs.length
     ? `<div class="info-tabs part-tabs${bandMarkup}" role="tablist" style="--tab-color:${escapeForPage(color)}">` +
       festivalTabs.filter(tab => tab.id !== 'pack').map(tab => iconTab(tab.id, tab.label, tab.icon, tab === pickedFestivalTab)).join('') +

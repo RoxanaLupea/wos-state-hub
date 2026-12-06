@@ -42,6 +42,7 @@ import {
   phaseNote, pointSourcesForDay, seasonOf, showsTimesInLine, sortOrderOf, stepDetail, stepLabel, stepNote,
   rewardsOf
 } from './data/catalog.ts';
+import type { TabBand } from './data/catalog.ts';
 import {
   minutesFromTime, startOfMonth, startOfWeek, textFromDay, todayNumber, yearAndMonthOf, dayFromText, MINUTES_PER_DAY
 } from './calendar/days.ts';
@@ -2305,7 +2306,8 @@ const REWARD_ROWS = '.event-folds .reward-items, .event-folds .reward-flat';
 // A special event's tab band (Roxanne, 5 Dec, her example "version 2"): one picture of the whole band with the open
 // tab cut out of it, so the card's own background shows in the tab. The tab is rounded at the top and curves out into
 // the band at the bottom. The band runs edge to edge of the card, so the card's body is widened to the card's edges
-// and keeps its content where it was.
+// and keeps its content where it was. Its card (her, 6 Dec, the "header" idea): the band's colour runs from the card's
+// top down to the band's bottom, header and band as one; under it the card is the event's calm body colour.
 const BAND_TAB_TOP = 4;        // the open tab starts this far below the band's top
 const BAND_TAB_ROUNDING = 9;   // the open tab's top corners
 const BAND_TAB_FOOT = 7;       // how far the open tab curves out into the band at the bottom
@@ -2315,8 +2317,9 @@ function drawTabBands(app: HTMLElement): void {
     const card = row.closest<HTMLElement>('.event-page');
     const body = card?.querySelector<HTMLElement>('.event-page-body');
     const openTab = row.querySelector<HTMLElement>('.part-tab[aria-selected="true"]');
-    const [topColour, bottomColour] = (row.dataset.band ?? '').split(',');
-    if (!card || !body || !topColour || !bottomColour) continue;
+    let band: TabBand;
+    try { band = JSON.parse(row.dataset.band ?? ''); } catch { continue; }
+    if (!card || !body) continue;
 
     // Measure from the card's own layout, without what an earlier draw set.
     for (const box of [body, row]) {
@@ -2330,6 +2333,17 @@ function drawTabBands(app: HTMLElement): void {
     }
 
     const width = row.scrollWidth, height = row.offsetHeight;
+
+    // The card: the header's colour ends where the body starts, which is where the band starts when the body has not
+    // been scrolled (on the computer only the body scrolls, so the header keeps its colour while the band scrolls away).
+    const bandTop = body.getBoundingClientRect().top - card.getBoundingClientRect().top;
+    const atBandTop = mixColours(band.top, band.bottom, bandTop / (bandTop + height));
+    card.classList.add('band-card');
+    card.style.background = `linear-gradient(180deg,${band.top} 0,${atBandTop} ${bandTop}px,${band.body} ${bandTop}px)`;
+    card.style.setProperty('--band-title', band.title);
+    card.style.setProperty('--band-subtitle', band.subtitle);
+    card.style.setProperty('--band-icon-edge', band.iconEdge);
+    if (openTab && band.openIcon) openTab.style.setProperty('--event-color', band.openIcon);
     let outline = `M0 0H${width}V${height}H0Z`;
     if (openTab) {
       const top = BAND_TAB_TOP, round = BAND_TAB_ROUNDING, foot = BAND_TAB_FOOT;
@@ -2342,8 +2356,8 @@ function drawTabBands(app: HTMLElement): void {
         `C${left} ${height - foot * 0.45} ${left - foot * 0.45} ${height} ${left - foot} ${height}H0Z`;
     }
     const picture = `<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}' viewBox='0 0 ${width} ${height}'>` +
-      `<defs><linearGradient id='band' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${topColour}'/>` +
-      `<stop offset='1' stop-color='${bottomColour}'/></linearGradient></defs><path fill='url(#band)' d='${outline}'/></svg>`;
+      `<defs><linearGradient id='band' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${atBandTop}'/>` +
+      `<stop offset='1' stop-color='${band.bottom}'/></linearGradient></defs><path fill='url(#band)' d='${outline}'/></svg>`;
     row.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(picture)}")`;
     row.style.backgroundSize = `${width}px ${height}px`;
   }
@@ -2352,6 +2366,12 @@ window.addEventListener('resize', () => {
   const app = document.getElementById('app');
   if (app) drawTabBands(app);
 });
+// A colour part of the way from one colour (#RRGGBB) to another.
+function mixColours(from: string, to: string, part: number): string {
+  const channel = (colour: string, at: number) => parseInt(colour.slice(at, at + 2), 16);
+  return '#' + [1, 3, 5].map(at => Math.round(channel(from, at) * (1 - part) + channel(to, at) * part)
+    .toString(16).padStart(2, '0')).join('');
+}
 
 function watchSidewaysEdges(app: HTMLElement): void {
   for (const row of Array.from(app.querySelectorAll<HTMLElement>(REWARD_ROWS))) {

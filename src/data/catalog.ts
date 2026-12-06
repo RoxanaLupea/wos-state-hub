@@ -17,6 +17,16 @@ import type { EventStep } from '../calendar/day-timeline.ts';
 import { todayNumber } from '../calendar/days.ts';
 import { fillGeneration, fillHeroNames, heroShardsOnDay } from './heroes.ts';
 
+export interface TabBand {
+  top: string;          // the band's colour at the card's top
+  bottom: string;       // the band's colour at its bottom edge
+  body: string;         // the card under the band, also what shows in the open tab
+  title: string;        // the event's name on the band's colour
+  subtitle: string;     // the dates under it
+  iconEdge: string;     // a thin edge around the tab pictures, so their own colours never vanish into the band
+  openIcon?: string;    // the open tab's drawn icon, where the event's colour would not show on the body
+}
+
 export interface EventType {
   id: string;
   category: string;
@@ -53,9 +63,9 @@ export interface EventType {
   // the dark blue page (Christmas, Roxanne 5 Dec: red at the top, a soft pink in the middle of the right side, a
   // golden feel low in the middle of the left side, red again at the bottom).
   cardBackground?: string;
-  // A special event's tab band, top colour and bottom colour, chosen for that event (Roxanne, 5 Dec: "keep it relevant
-  // to each event"): Christmas snow; Harvests and Feasts the awning of the first rank's banquet card.
-  tabBand?: [string, string];
+  // A special event's tab band and its card (Roxanne, 5-6 Dec: "keep it relevant to each event"; the band's colour runs
+  // up through the card's header): Christmas snow, Harvests and Feasts the King of the Meadows leaf.
+  tabBand?: TabBand;
   // The timeline's arrows in another colour than the line's, where they would not show on the card (Christmas,
   // Roxanne 5 Dec: the colour of the text beside them).
   arrowColor?: string;

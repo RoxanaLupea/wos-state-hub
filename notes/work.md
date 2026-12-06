@@ -11,9 +11,12 @@ file whenever something here changes. She tells you what to do next; do only tha
   Next: her fixes from what she sees live; the audit of 4 Dec is in notes/events/christmas.md, "Open".
   5 Dec live: Christmas colours and card background, festival timelines without pack lines, the picked pack's dates
   under the picker, festival parts written as phases. The tab band (her example "version 2", accepted on
-  phone, laptop and monitor) live 5 Dec on Christmas (snow) and Harvests and Feasts (the orange awning of the first
-  rank's banquet card, her choice); each event's colours are tabBand in event-types.json (her, 5 Dec: "keep it
-  relevant to each event"). The other festivals have no parts yet; ask her their colours when they are built.
+  phone, laptop and monitor) and its card (her "header" idea, 6 Dec: the band's colour runs up through the header, a
+  calm body under it) live on Christmas (snow) and Harvests and Feasts (the King of the Meadows leaf red); tab pictures
+  get a thin edge so they don't vanish into the band. Each event's colours are tabBand in event-types.json. The other
+  festivals have no parts yet; ask her their colours when they are built.
+  Waiting on her yes: the tab row jumps back to the start when a tab is tapped (every tap redraws it); fix is to keep
+  the row where it was and move it only when the tapped tab is partly hidden. Shared by every event's tab rows.
   Special-event base (her plan 4 Dec; live 5 Dec): the parts' kinds and Harvests' designs for every festival,
   notes/standards/special-events.md. Harvests came out identical; Christmas has Harvests' timeline, Packs page and
   track. Still open: "holiday events"
