@@ -2312,6 +2312,14 @@ const BAND_TAB_TOP = 4;        // the open tab starts this far below the band's 
 const BAND_TAB_ROUNDING = 9;   // the open tab's top corners
 const BAND_TAB_FOOT = 7;       // how far the open tab curves out into the band at the bottom
 const BAND_TAB_INSET = 3;      // the open tab is this much narrower than its button on each side
+// The header can grow after the panel is drawn (her phone, 6 Dec: a gap between the header's colour and the band, the
+// font arriving after the first measure), so the band and card are drawn again whenever a header changes size.
+const bandHeads = new Set<HTMLElement>();
+const bandHeadWatch = new ResizeObserver(() => {
+  for (const head of Array.from(bandHeads)) if (!head.isConnected) { bandHeadWatch.unobserve(head); bandHeads.delete(head); }
+  const app = document.getElementById('app');
+  if (app) drawTabBands(app);
+});
 function drawTabBands(app: HTMLElement): void {
   for (const row of Array.from(app.querySelectorAll<HTMLElement>('.info-tabs.band-tabs'))) {
     const card = row.closest<HTMLElement>('.event-page');
@@ -2339,6 +2347,8 @@ function drawTabBands(app: HTMLElement): void {
     const bandTop = body.getBoundingClientRect().top - card.getBoundingClientRect().top;
     const atBandTop = mixColours(band.top, band.bottom, bandTop / (bandTop + height));
     card.classList.add('band-card');
+    const head = card.querySelector<HTMLElement>('.event-page-head');
+    if (head && !bandHeads.has(head)) { bandHeads.add(head); bandHeadWatch.observe(head); }
     card.style.background = `linear-gradient(180deg,${band.top} 0,${atBandTop} ${bandTop}px,${band.body} ${bandTop}px)`;
     card.style.setProperty('--band-title', band.title);
     card.style.setProperty('--band-subtitle', band.subtitle);
