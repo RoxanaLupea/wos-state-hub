@@ -9,6 +9,17 @@ Her rule (4 Dec): "The dates we have estimated are okay, so whatever dates you f
 dates we have." The video's run is about 2 months early, on the same weekday; each part keeps its place in the
 event (King of the Frost ran Tue 20 Oct to Tue 27 Oct there), moved onto our estimated Christmas start.
 Item names in [brackets] are read from the picture, not from the game's text: to check against game-items.md.
+6 Dec: Claude matched 21 of the bracketed items to items the site already has, by comparing their descriptions with
+our pictures (not with her screenshots, which are on her Drive); she said "Add all of them, you'll check them once I
+push the ss". To check against her screenshots: [scroll with a gold seal] Design Plans, [scroll with a hexagon
+design] Charm Design, [gold book with a hexagon] Charm Guide, [red book with a green gem] Charm Secrets, [blue crystal
+with an emblem] Common Expert Sigil, [bag of blue crystals 1K] Gems 1,000, [blue gems 100 on purple] Gems 100, [red
+crystal] Fire Crystal, [purple crystal] Mithril, [grey "?" chest with a gold piece] Lucky Hero Gear Chest, [5 min
+speedup with a hero face] Training 5m, [5 min speedup with a building] Construction 5m; less sure: [gold puzzle piece]
+Mythic General Hero Shard, [purple bottle] Energizing Potion, [gold ship on a book] Sail of Conquest, [blue book 100]
+Book of Knowledge, [brown "?" chest with resources] Resource Chest Lv 1-2, [metal chest with tools] Chief Gear
+Materials Chest, [gold chest with a pink item] Pet Advancement Materials Custom Chest, [green nut 10] Enhancement XP
+Component 10, [purple nut 100] Enhancement XP Component (our picture is the blue one).
 Named by the game's text (210149): Mythic General Hero Shard (puzzle piece), Essence Stones (grey stone with a red
 hammer), Lucky Hero Gear Chest (grey "?" chest with items).
 

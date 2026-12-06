@@ -117,34 +117,13 @@ The items she will name too are marked "name not seen"; renaming one is one line
 
 | Item | Where it shows | File the catalog expects |
 |---|---|---|
-| Purple hex nut marked 100 (name not seen) | Christmas: Penguin Park, Lost Loot, Ice Bomb Frenzy, Holiday Greetings | items/purple-hex-nut.png |
-| Scroll with a gold seal (name not seen) | Christmas: Penguin Park, Penguin Shop | items/scroll-gold-seal.png |
-| Purple bottle (name not seen) | Christmas: Penguin Park | items/purple-bottle.png |
-| Gold book with a hexagon (name not seen) | Christmas: Penguin Park, Penguin Shop | items/gold-book-hexagon.png |
-| Scroll with a hexagon design (name not seen) | Christmas: Penguin Park, Penguin Shop | items/scroll-hexagon.png |
 | Gold chest (name not seen) | Christmas: Penguin Park | items/gold-chest.png |
-| Grey "?" chest with a gold piece (name not seen) | Christmas: Penguin Park | items/grey-chest-gold-piece.png |
 | Shovel (name not seen) | Christmas: Lost Loot | items/shovel.png |
 | 1h speedup, kind not seen | Christmas: Lost Loot | items/speedup-1h.png |
-| Bag of blue crystals marked 1K (name not seen) | Christmas: Lost Loot, Christmas Symphony, Top-up Benefits, Holiday Greetings | items/blue-crystal-bag.png |
 | 5m speedup with a sword (name not seen) | Christmas: Ice Bomb Frenzy | items/speedup-5m-sword.png |
-| 5m speedup with a building (name not seen) | Christmas: Ice Bomb Frenzy | items/speedup-5m-building.png |
-| 5m speedup with a hero face (name not seen) | Christmas: Ice Bomb Frenzy | items/speedup-5m-hero.png |
 | Blue snowflake points (name not seen) | Christmas: Ice Bomb Frenzy | items/snowflake-points.png |
-| Green hex nut marked 10 (name not seen) | Christmas: Ice Bomb Frenzy | items/green-hex-nut.png |
-| Brown "?" chest with resources (name not seen) | Christmas: Ice Bomb Frenzy | items/brown-resource-chest.png |
-| Gold puzzle piece (name not seen) | Christmas: King of the Frost, Penguin Shop, Christmas Symphony, Top-up Benefits, Holiday Greetings | items/gold-puzzle-piece.png |
 | Snow globe (name not seen) | Christmas: Penguin Shop | items/snow-globe.png |
-| Gold chest with a pink item (name not seen) | Christmas: Penguin Shop | items/gold-pink-chest.png |
-| Red crystal (name not seen) | Christmas: Penguin Shop | items/red-crystal.png |
-| Purple crystal (name not seen) | Christmas: Penguin Shop | items/purple-crystal.png |
-| Blue crystal with an emblem (name not seen) | Christmas: Penguin Shop | items/blue-emblem-crystal.png |
-| Gold ship on a book (name not seen) | Christmas: Penguin Shop | items/gold-ship-book.png |
-| Blue book marked 100 (name not seen) | Christmas: Penguin Shop | items/blue-book.png |
 | Gold chest with a scroll and a lock (name not seen) | Christmas: Penguin Shop | items/gold-lock-chest.png |
-| Red book with a green gem (name not seen) | Christmas: Penguin Shop | items/red-book-green-gem.png |
-| Metal chest with tools (name not seen) | Christmas: Top-up Benefits | items/metal-tool-chest.png |
 | 1h speedup with a sword (name not seen) | Christmas: Top-up Benefits | items/speedup-1h-sword.png |
 | Aurora Express (Permanent) | Christmas: Top-up Benefits | items/aurora-express.png |
-| Blue gems marked 100 on purple (name not seen) | Christmas: Holiday Greetings | items/blue-gems-purple.png |
 | Free and gold trees | Holiday Greetings, track heads (now written) | clubMedals in event-types.json |
