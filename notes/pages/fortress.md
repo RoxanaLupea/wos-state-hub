@@ -105,3 +105,7 @@ Follows the standards; this file holds what is particular to Fortress.
 - Accepted (her "ok", 7 Dec) as the 7+4 mockup in layout.md, without the arrows: "on edit we will be able to save
   different distributions and chose which one we will use and display" (several saved plans for a season, one of them
   chosen and shown). Today's database keeps one plan a season (fort_plans, draft or published).
+- Saved plans (7 Dec, being designed with her): Claude's suggestion: while editing, the plans' names in the title
+  row between "Reward distribution" and Edit, like tabs, the totals following the plan on screen; the pin marks the
+  plan in use, "Use this plan" moves it; others see only the plan in use. A new plan: "New plan" at the end of the
+  names. What it starts from, her: "or selecting one?" (read as: start from a plan picked from the saved ones).
