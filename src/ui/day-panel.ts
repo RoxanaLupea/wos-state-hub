@@ -89,11 +89,13 @@ export function dayPanel(day: number, contents: DayContents, options: DayPanelOp
   // One card: the head, what the visitor is asked, then the day (Roxanne, 7 Dec: "this should only be one card").
   // A guest is asked to sign in, and a signed-in visitor with no account in this state to link one; the rest of the
   // info is for the state's players.
-  const restrictedNote = `<span class="day-notice-note">The rest of the info is for ${escapeForPage(options.stateNumber)} players only.</span>`;
+  const state = escapeForPage(options.stateNumber);
+  const restrictedNote = `<span class="day-notice-note">This information is available to State ${state} players only.</span>`;
   const notice = options.restricted === 'sign-in'
-    ? `<p class="day-notice">Sign in to see the rest.${restrictedNote}</p>`
+    ? `<p class="day-notice">Sign in to see alliance times, legions and results.${restrictedNote}</p>`
     : options.restricted === 'link-account'
-      ? `<p class="day-notice">Link your ${escapeForPage(options.stateNumber)} account on your profile to see the rest.${restrictedNote}</p>`
+      ? `<p class="day-notice">Link your State ${state} account in your profile to see alliance times, legions and results.` +
+        `${restrictedNote}</p>`
       : options.needsAlliancePick
         ? '<div class="day-notice">Pick your alliance to see its times.' +
           `<div class="chips alliance-pick">${options.allianceChoices.map(one =>
