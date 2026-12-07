@@ -118,7 +118,7 @@ import { yearOverview } from './ui/year-overview.ts';
 import { dayPanel } from './ui/day-panel.ts';
 import { eventPanel, groupPanel, layOutTimelineDots, type RewardViewState, setOpenPointRows, timesPanel } from './ui/event-panel.ts';
 import { partOpenings } from './ui/bar.ts';
-import { eventCardStyle, fitNextTiles, nextUpTiles } from './ui/next-up.ts';
+import { fitNextTiles, nextUpTiles } from './ui/next-up.ts';
 import { watchForNewVersion } from './ui/new-version.ts';
 import { problemPanel } from './ui/problem-panel.ts';
 import { imageUrl, installIconFallback } from './ui/event-icon.ts';
@@ -1041,10 +1041,11 @@ function fortressBoardMarkup(): string {
     const side = sideOf(shown);
     return side ? wayBackTab(`Phase ${playedPhase}`, `data-fortress-phase-day="${playedDay}" data-shown="${place}"`, side) : '';
   };
-  // Each phase is a card in Fortress Battles' colours, as its event panel is (Roxanne, 7 Dec: "make cards for each
-  // phase and have the card centered").
+  // Each phase is a card like the Transfers Timeline's: its head a band in the event's colour (Roxanne, 7 Dec: "make
+  // cards for each phase and have the card centered", then "make the card like the transfer cards, purple top, white
+  // text", "a deeper purple").
   const card = (battleDay: number, isSide: boolean, place: string) =>
-    `<div class="fort-phase-card glass ${place}" style="${eventCardStyle('fortress-battles')}">${board(battleDay, isSide)}</div>`;
+    `<div class="fort-phase-card glass ${place}">${board(battleDay, isSide)}</div>`;
   // On a computer each arrow carries the way back under it, on the side the phase being played went off, as on the
   // Transfers Timeline (Roxanne, 7 Dec: "so then the fortress should go under the arrows too").
   const computerWayBack = wayBack(1, 'computer');
