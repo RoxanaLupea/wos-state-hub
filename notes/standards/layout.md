@@ -6,17 +6,21 @@ their designs; this frame decides where they sit. Every value below is decided w
 to ask me to fix one by one every of them"); a value not yet decided is marked open, and nothing open is invented.
 
 1. One container for every page: the same side margins and the same rule for how wide content may get, defined once.
-   Tabs and content start in the same spot on every page. Values: open.
-2. One layout grid: a fixed number of columns with fixed gutters; every page places its parts on it. Values: open.
+   Tabs and content start in the same spot on every page. Values: a computer's decided (edges and top bar, below);
+   the phone's side margins open.
+2. One layout grid: a fixed number of columns with fixed gutters; every page places its parts on it. Values: a
+   computer's decided (11 columns, 1rem gaps, below); the phone's open.
 3. A few breakpoints, the same everywhere (phone, laptop, wide screen); components keep their design, and a wider
    screen shows more of them (more cards to a row), never wider or spread-out ones. Values: open (today 1000px is the
-   only one shared).
+   only one shared; the step between phone and computer open).
 4. Fluid type and spacing within bounds: text and spacing grow smoothly with the screen between a smallest and a
-   largest size. Scale: open.
+   largest size. On a computer decided (1rem from the window, up to 4K, below); the lower bound and the type
+   scale open.
 5. Design tokens for sizes, as for colours: one spacing scale, one type scale, one radius scale in tokens.css, and
-   every size on the site uses them. Scales: open.
+   every size on the site uses them. Scales: open (values met so far: 1rem gaps, the row under the top bar 2.75rem
+   and its controls 2rem, not yet approved).
 6. A few page templates (for example a full-screen board, a main area with a side panel, a single column for forms);
-   every page uses one of them. List: open.
+   every page uses one of them. List: being sorted (below).
 
 Her decisions on the frame (7 Dec), in her words; the details marked open are still to settle with her:
 - Tabs: "the way the tabs of a page are sitting on it is the same on all". What the calendar's tabs would be is open;
