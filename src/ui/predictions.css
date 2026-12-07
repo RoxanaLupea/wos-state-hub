@@ -321,3 +321,5 @@
 }
 /* The side arrows in the event's colour (Roxanne, 7 Dec). */
 .prediction-side .step-arrow svg * { stroke: var(--event-mark); }
+/* Under its arrow, the way back needs no arrow of its own (Roxanne, 7 Dec). */
+.prediction-side .next-transfer-tab .tab-arrow, .fort-phase-side .next-transfer-tab .tab-arrow { display: none; }
