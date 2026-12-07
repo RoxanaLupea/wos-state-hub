@@ -1015,7 +1015,8 @@ function fortressBoardMarkup(): string {
     assignments: fortAssignments.filter(one => one.season === place.season && one.phase === place.phase),
     previousAssignments: place.phase > 1
       ? fortAssignments.filter(one => one.season === place.season && one.phase === place.phase - 1)
-      : []
+      : [],
+    showsAlliances: person !== null
   });
 }
 
@@ -1050,7 +1051,8 @@ function fortressSeasonMarkup(): string {
     assignments: fortAssignments.filter(one => one.season === place.season),
     playedPhase: played.season === place.season ? played.phase : null,
     pencil: fortressPencil(),
-    editing: fortressInPlace(place.season)
+    editing: fortressInPlace(place.season),
+    showsAlliances: person !== null
   }) + fortProblemLine();
 }
 

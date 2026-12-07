@@ -66,6 +66,8 @@ export interface FortressBoardOptions {
   // The phase before's holders, to show which buildings changed hands; empty when
   // there is no phase before to compare with.
   previousAssignments: FortAssignment[];
+  // False for a guest: the rewards only, with no alliance slot under them (Roxanne, 7 Dec).
+  showsAlliances: boolean;
 }
 
 const STEP_LEFT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"' +
@@ -178,7 +180,8 @@ export function fortressBoard(options: FortressBoardOptions): string {
       (reward ? ` title="${escapeForPage(itemName(reward.itemId))}"` : '') + '>' +
       `<span class="fort-spot-name">${escapeForPage(shortName)}</span>` +
       (reward ? drawnReward(reward) + `<span class="fort-spot-reward">${escapeForPage(itemName(reward.itemId))}</span>` : '') +
-      (changed ? `<span class="fort-spot-holders">${was}<span class="fort-spot-arrow">›</span>${tag}</span>` : tag) +
+      (!options.showsAlliances ? ''
+        : changed ? `<span class="fort-spot-holders">${was}<span class="fort-spot-arrow">›</span>${tag}</span>` : tag) +
       '</article>';
   };
 
@@ -203,6 +206,8 @@ export interface SeasonTableOptions {
   playedPhase: number | null;
   pencil: string;
   editing: InPlaceEditing | null;
+  // False for a guest: the rewards only, with no alliance slot under them (Roxanne, 7 Dec).
+  showsAlliances: boolean;
 }
 
 // The whole season at once, laid out the way the sheet is: every fort down the side,
@@ -246,8 +251,8 @@ export function seasonTable(options: SeasonTableOptions): string {
       `<div class="fort-spot${options.editing ? ' editable' : ''}"` + editingAttributes(options.editing, phase, fort) +
       (reward ? ` title="${escapeForPage(itemName(reward.itemId))}"` : '') + '>' +
       (reward ? drawnReward(reward) + `<span class="fort-spot-reward">${escapeForPage(itemName(reward.itemId))}</span>` : '') +
-      `<span class="fort-spot-tag${main ? ' held' : ''}"` + (main ? ` style="${bannerStyle(main)}"` : '') +
-      `>${escapeForPage(main ? main.tag : '—')}</span>` + creditNote +
+      (options.showsAlliances ? `<span class="fort-spot-tag${main ? ' held' : ''}"` +
+        (main ? ` style="${bannerStyle(main)}"` : '') + `>${escapeForPage(main ? main.tag : '—')}</span>` + creditNote : '') +
       openChoices(options.editing, phase, fort, one) +
       '</div></td>';
   };
