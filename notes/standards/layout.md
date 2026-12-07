@@ -50,7 +50,10 @@ Her decisions on the frame (7 Dec), in her words; the details marked open are st
   chose this over sizes that stay fixed and over a frame that stops at a width ("1st. 2nd and 3rd are horrible"). The
   upper bound of rule 4 sits at 4K, 3840px wide ("Yes, that seems appropriate"): past it nothing grows (1rem at most
   41.5px). The lower bound, between phone and computer, is still open (point 4).
-  Still open under it: where things start when a page has filters, tabs and buttons.
+- Where things go (her yes, 7 Dec): one row under the top bar; the tabs or the title start at column 1; filters and
+  buttons end where the area they act on ends (column 8 over the main area, column 11 when there is no side panel);
+  a side panel's own buttons stay inside its card. Invites: the transfer's date at column 1, Add and Edit at column 8.
+  Open: the Invites lists fill columns 1-8 with no padding left and right (her, 7 Dec).
 
 Checked at every resolution she uses before she sees anything: phone 384 x 832, laptop 1864 x 950 (100%), laptop at
 125% about 1480 x 740, monitor about 2480 x 1300.

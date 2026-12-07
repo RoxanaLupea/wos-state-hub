@@ -91,6 +91,9 @@ TRIAL = BASE + f"""
   html body .step-arrow::after {{ content: ''; position: absolute; inset: -1rem -1.625rem; }}
   html body .prediction-side .next-transfer-tab, html body .fort-phase-side .next-transfer-tab {{ width: 4.5rem !important;
     min-height: 1.875rem; padding: 0 !important; justify-content: center; top: calc(100% + 1.25rem) !important; }}
+  /* Point 2 (7 Dec, being tried): the title starts at column 1, buttons end where the area they act on ends. */
+  html body .inv .lhead .step-head {{ order: 0 !important; margin: 0 !important; }}
+  html body .inv .lhead .tops {{ order: 1 !important; margin-left: auto !important; }}
   html body .date-block {{ flex-basis: calc((100cqw - 2 * var(--date-peek) - {DATES - 1} * var(--date-gap)) / {DATES}) !important; }}
   html body .side-column {{ flex-basis: {SIDE} !important; max-width: {SIDE} !important; }}
   html body .calendar-layout {{ gap: 1rem !important; }}
