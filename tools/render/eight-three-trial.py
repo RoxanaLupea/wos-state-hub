@@ -94,6 +94,30 @@ TRIAL = BASE + f"""
   /* Point 2 (7 Dec, being tried): the title starts at column 1, buttons end where the area they act on ends. */
   html body .inv .lhead .step-head {{ order: 0 !important; margin: 0 !important; }}
   html body .inv .lhead .tops {{ order: 1 !important; margin-left: auto !important; }}
+  /* Invites, her way (7 Dec, a mockup): only the line under a list's name runs the full width, the rest is padded by
+     1rem; one view for a row, in her order: name and ID with copy, contact, troop types, leaderboards, power, status.
+     No FC. The state sits under the ID for now ("i need to see the row to be able to tell"). */
+  html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 {{ padding-left: 1rem !important; padding-right: 1rem !important; }}
+  html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 .view-icons {{ display: none !important; }}
+  html body:not(#none):not(#none) .inv .il:not(.in-card *) > .ic {{ margin-left: 1rem !important; margin-right: 1rem !important; display: grid !important;
+    grid-template-columns: 1.25rem 3rem minmax(8rem, 1fr) 4.5rem 9.75rem 12rem 4rem 7rem !important; padding-left: 0.75rem !important; padding-right: 0.75rem !important;
+    grid-template-areas: "grp av who con troops vals pw st" !important; align-items: center !important; column-gap: 0.75rem !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .grp {{ grid-area: grp !important; position: static !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .av {{ grid-area: av !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) > * {{ margin: 0 !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .who {{ grid-area: who !important; justify-self: stretch !important; text-align: left !important; min-width: 0; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .who .pw {{ font-size: 0 !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .who .pw .pst {{ font-size: 0.8125rem !important; margin: 0 !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .cfc, html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .cn, html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .cstc {{ display: none !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .side, html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .line2 {{ display: contents !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .side > .con {{ grid-area: con !important; justify-self: start !important; position: static !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .side > :not(.con) {{ grid-area: st !important; justify-self: end !important; position: static !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .line2 > .troops {{ grid-area: troops !important; display: flex !important; gap: 0.375rem !important;
+    width: auto !important; margin: 0 !important; position: static !important; justify-self: start !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .line2 > .troops > * {{ margin: 0 !important; position: relative !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .line2 > .vals {{ grid-area: vals !important; display: grid !important; grid-template-columns: repeat(3, 1fr) !important;
+    width: auto !important; margin: 0 !important; position: static !important; text-align: center !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .cpw {{ grid-area: pw !important; display: block !important; text-align: right !important; }}
   html body .date-block {{ flex-basis: calc((100cqw - 2 * var(--date-peek) - {DATES - 1} * var(--date-gap)) / {DATES}) !important; }}
   html body .side-column {{ flex-basis: {SIDE} !important; max-width: {SIDE} !important; }}
   html body .calendar-layout {{ gap: 1rem !important; }}
@@ -144,6 +168,9 @@ with sync_playwright() as playwright:
             if only_pages and name not in only_pages: continue
             if section:
                 click(page, f'[data-page="{section}"]'); click(page, f'[data-sub-page="{sub}"]')
+            if name == 'invites':
+                page.evaluate("document.querySelector('[data-invite-view=\"invites|ordinary|details\"]')?.click()")
+                page.wait_for_timeout(800)
             if name == 'timeline':
                 page.evaluate("document.querySelector('.prediction-dates')?.scrollBy({left: 2000})")
             page.evaluate("window.dispatchEvent(new Event('resize'))")
