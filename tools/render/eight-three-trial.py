@@ -442,7 +442,7 @@ with sync_playwright() as playwright:
                 page.evaluate("(() => { const head = document.querySelector('.fort-season-head'); if (!head) return;"
                               " const controls = document.createElement('div'); controls.className = 'step-controls';"
                               " for (const arrow of Array.from(head.querySelectorAll('.fort-step'))) { arrow.classList.add('step-arrow'); controls.append(arrow); }"
-                              " document.querySelector('main.page').append(controls); })()")
+                              " })()")  # her, 7 Dec: "there's no need to have <>" on Season; the arrows are left out.
                 if EDITING == 'paint':
                     # The built editing: Edit on, then an alliance picked in the palette as the brush.
                     click(page, '[data-fortress-edit]'); page.wait_for_timeout(500)
