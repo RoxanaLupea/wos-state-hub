@@ -285,3 +285,29 @@
 .lead-count b { font-size: 15px; font-weight: 800; color: var(--text); }
 /* More or fewer buffs than this lead's tier collects. */
 .lead-count.off b { color: var(--danger); }
+
+/* The Phase page: each phase a card in Fortress Battles' colours, the picked one in the middle with the shared step
+   head (the arrows, the pin back to the phase being played, the season) above it on its left edge. A computer shows
+   the phases before and after it on each side, quieter, their titles opening them; a phone shows the picked one and
+   swipes (Roxanne, 7 Dec). The phase being played is in the section's colour wherever it shows, as on Season. */
+.fort-phase-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px 24px; align-items: start; }
+.fort-phase-row > .step-head { grid-column: 1; grid-row: 1; justify-self: start; }
+.fort-phase-card { padding: 4px 14px 18px; }
+.fort-phase-card.picked { grid-column: 1; grid-row: 2; }
+.fort-phase-card.before, .fort-phase-card.after { display: none; }
+.fort-phase-title small { margin-left: 8px; font-size: 12px; letter-spacing: 0.05em; color: var(--text-muted); }
+.fort-phase-title.now { color: var(--event-mark); }
+@media (min-width: 1000px) {
+  .fort-phase-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fort-phase-row > .step-head { grid-column: 2; }
+  .fort-phase-card.before, .fort-phase-card.after { display: block; grid-row: 2; opacity: 0.5; transition: opacity .15s; }
+  .fort-phase-card.before { grid-column: 1; }
+  .fort-phase-card.picked { grid-column: 2; }
+  .fort-phase-card.after { grid-column: 3; }
+  @media (hover: hover) { .fort-phase-card.before:hover, .fort-phase-card.after:hover { opacity: 0.8; } }
+  /* Three cards side by side: the phone's pill size, so a building that changed hands keeps both pills in its column. */
+  .fort-phase-row .fort-board:not(.glass) { --column: min(136px, calc((100vw - 220px) / 13)); --pill-width: 34px; --pill-text: 11px; }
+  .fort-phase-row .fort-spot-holders { gap: 3px; }
+  .fort-phase-row .fort-spot-arrow { font-size: 13px; }
+  .fort-phase-row .fort-spots { --tile-size: min(64px, calc((100vw - 220px) / 19)); }
+}

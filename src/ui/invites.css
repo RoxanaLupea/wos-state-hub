@@ -897,3 +897,9 @@
    each other. You have space to put them on the same line"). */
 .inv .il:not(.cmp) .side .eacts:not(.in-card *) { flex-direction: row; align-items: center; gap: 14px; }
 .inv .il:not(.cmp) .side .eacts > .remove:not(.in-card *) { margin-left: 14px; }
+/* The date head on a computer is the shared step head (shell.ts stepHead): the date at this page's size. The
+   phone's pin sits before the date, as in the step head. */
+.inv .lhead .step-head .period-title:not(.in-card *) {font-size: 20px; }
+.inv .lhead .step-arrow svg:not(.in-card *) {width: 20px; height: 20px; }
+.inv .pbar .today-button:not(.in-card *) {margin: 0 10px 0 0; padding: 0; }
+.inv .pbar .today-button svg:not(.in-card *) {width: 21px; height: 21px; }

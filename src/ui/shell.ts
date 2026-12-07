@@ -314,14 +314,46 @@ export function timeSwapButton(): string {
 }
 
 // Filters on the right. Nothing is boxed: the open view is bright with a line under it.
+// The head of a page that steps through dates (the calendar's month or week, a transfer on Invites, a fortress
+// phase): the arrows first, so they never move, then the pin back to now only while now is out of sight, then the
+// date (Roxanne, 7 Dec: "buttons first, the arrows, and then the pin where it's needed after them"). One element for
+// every such page; its sizes follow the page it sits on. A phone swipes instead of the arrows, so it has the pin alone.
+export interface StepHeadOptions {
+  // The date or name being shown, ready for the page.
+  titleHtml: string;
+  // The arrows' attribute: the left arrow carries -1, the right one 1.
+  stepAttribute: string;
+  // The pin's attribute with its value, or null while now is in sight.
+  nowAttribute: string | null;
+  nowLabel: string;
+  previousLabel: string;
+  nextLabel: string;
+  // An arrow that leads nowhere (the first or the last transfer) is dimmed.
+  previousDim?: boolean;
+  nextDim?: boolean;
+}
+
+// The pin back to now, the same everywhere it is offered.
+export function backToNowButton(attribute: string, label: string): string {
+  return `<button type="button" class="quiet-button today-button" ${attribute} aria-label="${escapeForPage(label)}"` +
+    ` title="${escapeForPage(label)}">${TODAY_ICON}</button>`;
+}
+
+export function stepHead(options: StepHeadOptions): string {
+  const arrow = (step: number, label: string, icon: string, dim = false) =>
+    `<button type="button" class="step-arrow${dim ? ' dim' : ''}" ${options.stepAttribute}="${step}"` +
+    ` aria-label="${escapeForPage(label)}">${icon}</button>`;
+  return '<div class="step-head">' +
+    `<span class="step-controls">${arrow(-1, options.previousLabel, ARROW_LEFT, options.previousDim)}` +
+    `${arrow(1, options.nextLabel, ARROW_RIGHT, options.nextDim)}</span>` +
+    (options.nowAttribute ? backToNowButton(options.nowAttribute, options.nowLabel) : '') +
+    `<h1 class="period-title">${options.titleHtml}</h1></div>`;
+}
+
 export function calendarToolbar(options: ToolbarOptions): string {
   const viewButton = (id: CalendarView) =>
     `<button type="button" class="view-icon" data-view="${id}" aria-pressed="${options.view === id}"` +
     ` aria-label="${VIEW_NAMES[id]}" title="${VIEW_NAMES[id]}">${VIEW_ICONS[id]}</button>`;
-  // The pin back to today, directly after the date and only while today is out of sight,
-  // as on the Invites page, on the phone and the computer alike (Roxanne, 26 Nov).
-  const today = options.todayInView ? ''
-    : `<button type="button" class="quiet-button today-button" data-step="0" aria-label="Today" title="Back to today">${TODAY_ICON}</button>`;
   // A week's year is left out on a phone, so the line fits (owner, 25 Nov); a month keeps it.
   const year = options.view === 'week' ? / \d{4}$/.exec(options.title)?.[0] ?? '' : '';
   const title = year ? `<span class="title-long">${escapeForPage(options.title)}</span>` +
@@ -329,11 +361,8 @@ export function calendarToolbar(options: ToolbarOptions): string {
 
   return `<div class="toolbar" data-view="${options.view}">
     <div class="toolbar-month">
-      <div class="month-steps">
-        <h1 class="period-title">${title}</h1>
-        <span class="step-controls">${today}<button type="button" class="step-arrow" data-step="-1" aria-label="Previous">${ARROW_LEFT}</button>` +
-    `<button type="button" class="step-arrow" data-step="1" aria-label="Next">${ARROW_RIGHT}</button></span>
-      </div>
+      ${stepHead({ titleHtml: title, stepAttribute: 'data-step', nowAttribute: options.todayInView ? null : 'data-step="0"',
+        nowLabel: 'Back to today', previousLabel: 'Previous', nextLabel: 'Next' })}
       ${timeSwapButton()}
     </div>
     <div class="toolbar-views">

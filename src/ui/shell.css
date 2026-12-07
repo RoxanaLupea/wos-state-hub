@@ -173,7 +173,7 @@
     position: sticky; top: var(--top-bar-height, 0px); z-index: 6; }
   .page > .toolbar.stuck { background-color: var(--page-color); background-image: var(--page-background); background-attachment: fixed; }
   .toolbar-month, .toolbar-views { display: contents; }
-  .month-steps { order: 1; margin-right: auto; min-width: 0; }
+  .step-head { order: 1; margin-right: auto; min-width: 0; }
   .page > .toolbar .period-title { font-size: 18px; }
   .view-icons { order: 2; gap: 2px; }
   .control-divider { order: 3; margin: 0 -2px; }
@@ -184,7 +184,7 @@
   .page > .toolbar .today-button svg, .page > .toolbar .filters-button svg { width: 20px; height: 20px; }
   .page > .toolbar .time-word svg { width: 18px; height: 18px; }
 }
-.month-steps { display: inline-flex; align-items: center; gap: 4px; }
+.step-head { display: inline-flex; align-items: center; gap: 4px; }
 .period-title { margin: 0; font-size: 20px; font-weight: 800; line-height: 1; white-space: nowrap; }
 .period-title .title-long { display: none; }
 /* A word with its icon, no box: the icon carries the section's colour. */
@@ -197,23 +197,18 @@
 .time-word-box { display: inline-grid; }
 .time-word-box > span { grid-area: 1 / 1; justify-self: start; }
 .time-word-box > span:not(.shown) { visibility: hidden; }
-/* After the date, as on the Invites page (Roxanne, 26 Nov): the pin back to today, only
-   while today is out of sight, then the arrows that step a month (or week). A phone swipes
-   instead, so it has the pin alone. */
-.month-steps { gap: 10px; }
+/* The arrows first, then the pin back to now only while now is out of sight, then the date
+   (Roxanne, 7 Dec): the arrows never move. A phone swipes instead, so it has the pin alone. */
+.step-head { gap: 10px; }
 .step-controls { display: inline-flex; align-items: center; gap: 2px; }
-.month-steps .today-button { padding: 0 3px; }
+.step-head .today-button { padding: 0 3px; }
 .step-arrow { display: none; width: 26px; height: 26px; align-items: center; justify-content: center; padding: 0;
   border: none; border-radius: 8px; background: none; cursor: pointer; }
 .step-arrow svg { width: 19px; height: 19px; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--section) 55%, transparent)); }
 @media (min-width: 1000px) {
-  .month-steps .today-button { margin-right: 8px; }
-  .month-steps .today-button svg { width: 19px; height: 19px; }
-  /* The date keeps the room of its longest title, so the pin and arrows stay put from one
-     month or week to the next, as Invites' date does. */
-  .toolbar[data-view="month"] .period-title { min-width: 152px; }
-  .toolbar[data-view="week"] .period-title { min-width: 190px; }
+  .step-head .today-button svg { width: 19px; height: 19px; }
 }
+.step-arrow.dim { opacity: .28; pointer-events: none; }
 /* A thin upright line between a page's views and its other controls (Roxanne, 26 Nov: "make
    this separator standard for other pages too, like the calendar"). */
 .control-divider { flex: none; align-self: center; width: 1px; height: 26px; background: var(--glass-border); }
@@ -233,7 +228,7 @@
 @media (min-width: 1000px) {
   .toolbar { display: flex; align-items: center; gap: 26px; padding: 0 0 14px; }
   .toolbar-month, .toolbar-views { display: contents; }
-  .month-steps { order: 2; }
+  .step-head { order: 2; }
   .step-arrow { display: inline-flex; }
   .period-title { font-size: 24px; }
   .period-title .title-long { display: inline; }
@@ -392,13 +387,11 @@
   .page > .toolbar { padding: 4px 0 6px; }
   .page > .toolbar .period-title { font-size: 28px; }
   .page > .toolbar .step-arrow { width: 30px; height: 30px; }
-  .page > .toolbar .step-arrow svg, .page > .toolbar .month-steps .today-button svg { width: 22px; height: 22px; }
+  .page > .toolbar .step-arrow svg, .page > .toolbar .step-head .today-button svg { width: 22px; height: 22px; }
   .page > .toolbar .view-icon svg { width: 24px; height: 24px; }
   .page > .toolbar .filters-button svg, .page > .toolbar .time-word svg { width: 24px; height: 24px; }
   .page > .toolbar .filters-button, .page > .toolbar .time-word { gap: 8px; font-size: 15px; }
   .page > .toolbar .control-divider { height: 30px; }
-  .toolbar[data-view="month"] .period-title { min-width: 212px; }
-  .toolbar[data-view="week"] .period-title { min-width: 265px; }
 }
 /* Room between the two views and around them (Roxanne, 26 Nov: "too close together ... put
    a little space in between now and in between them and the rest"). */
