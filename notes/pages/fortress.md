@@ -91,7 +91,7 @@ Follows the standards; this file holds what is particular to Fortress.
   has the same width; the tile only, no names, as on Phase. There is
   no total column (23 Nov).
 
-## Redesign she asked for (7 Dec, not designed yet)
+## Redesign she asked for (7 Dec; mockup at 6.5 shown 7 Dec, notes/standards/layout.md "Page templates")
 
 - Too much width for "Fort 1, Fort 2, Fort 3" and for the alliances; the alliances centred in their space, so the
   rewards get the room "to be displayed correctly and nicely".
