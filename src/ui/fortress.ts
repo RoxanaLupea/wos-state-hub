@@ -41,6 +41,12 @@ export function bannerStyle(alliance: Alliance): string {
 
 const TILE_COLORS = ['grey', 'green', 'blue', 'purple', 'orange'];
 
+// A fort reward's picture with its name, which comes up under the picture on hover or a tap (fortress.css).
+function namedReward(reward: FortReward, nameClass: string): string {
+  return `<span class="fort-reward">${drawnReward(reward)}` +
+    `<span class="${nameClass}">${escapeForPage(itemName(reward.itemId))}</span></span>`;
+}
+
 // A reward in its coloured tile with its picture and amount, as in the game.
 export function drawnReward(reward: FortReward): string {
   const tile = TILE_COLORS.includes(reward.tile) ? reward.tile : 'none';
@@ -178,7 +184,7 @@ export function fortressBoard(options: FortressBoardOptions): string {
       (before ? ` style="${bannerStyle(before)}"` : '') + `>${escapeForPage(before ? before.tag : '—')}</span>`;
     return `<article class="fort-spot${changed ? ' changed' : ''}">` +
       `<span class="fort-spot-name">${escapeForPage(shortName)}</span>` +
-      (reward ? drawnReward(reward) + `<span class="fort-spot-reward">${escapeForPage(itemName(reward.itemId))}</span>` : '') +
+      (reward ? namedReward(reward, 'fort-spot-reward') : '') +
       (!options.showsAlliances ? ''
         : changed ? `<span class="fort-spot-holders">${was}<span class="fort-spot-arrow">›</span>${tag}</span>` : tag) +
       '</article>';
@@ -248,7 +254,7 @@ export function seasonTable(options: SeasonTableOptions): string {
       : '';
     return `<td class="${isNow(phase) ? 'now' : ''}">` +
       `<div class="fort-spot${options.editing ? ' editable' : ''}"` + editingAttributes(options.editing, phase, fort) + '>' +
-      (reward ? drawnReward(reward) + `<span class="fort-spot-reward">${escapeForPage(itemName(reward.itemId))}</span>` : '') +
+      (reward ? namedReward(reward, 'fort-spot-reward') : '') +
       (options.showsAlliances ? `<span class="fort-spot-tag${main ? ' held' : ''}"` +
         (main ? ` style="${bannerStyle(main)}"` : '') + `>${escapeForPage(main ? main.tag : '—')}</span>` + creditNote : '') +
       openChoices(options.editing, phase, fort, one) +
@@ -339,8 +345,7 @@ function matrixTable(title: string, what: string, built: Matrix): string {
   const headings = built.items.map(itemId => {
     const reward = built.rewards.get(itemId);
     return '<th>' +
-      (reward ? drawnReward(reward) : '') +
-      `<span class="reward-name">${escapeForPage(itemName(itemId))}</span></th>`;
+      (reward ? namedReward(reward, 'reward-name') : '') + '</th>';
   }).join('');
 
   const rows = built.rows.map(row => {

@@ -105,7 +105,7 @@
 /* A fort reward shows its picture only; its name comes up under it on hover, or on a tap,
    over what is below, so nothing on the page moves (Roxanne, 7 Dec: "for fort rewards, we're
    already displaying the items, no need for names"). The same for the Rewards page's columns. */
-.fort-spot, .reward-matrix th:not(.alliance-column) { position: relative; }
+.fort-reward { position: relative; display: grid; justify-items: center; }
 .fort-spot-reward, .reward-matrix th .reward-name {
   display: none; position: absolute; z-index: 5; left: 50%; top: 100%; transform: translateX(-50%);
   width: max-content; max-width: 150px; margin-top: 4px; padding: 4px 8px; border-radius: var(--radius-small);
@@ -222,7 +222,7 @@
 .reward-matrix td.zero { color: var(--text-faint); }
 /* The tiles stand in one line. */
 .reward-matrix th:not(.alliance-column) { vertical-align: top; }
-.reward-matrix th .reward-tile { display: block; margin: 0 auto 4px; }
+.reward-matrix th .reward-tile { display: block; margin: 0 auto; }
 /* On a phone the rewards head the columns smaller, so every reward fits across the
    screen and nothing scrolls sideways. */
 @media (max-width: 699px) {
