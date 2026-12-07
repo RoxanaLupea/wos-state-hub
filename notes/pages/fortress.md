@@ -112,3 +112,8 @@ Follows the standards; this file holds what is particular to Fortress.
 - Her rule (7 Dec): "once we set one for the season we have to move forward with it unless something changes, so,
   anything that already happened can't be changed even if we load a new plan". Phases already played are fixed:
   editing, a new plan or switching plans changes only the phases still to come.
+- Her points (7 Dec): "new plan is a button, it should sit closer to edit"; "the plan we're looking at and the
+  selected plan have to be seen differently"; "switching from a plan to another needs a confirmation"; "I have 3 plans
+  at least for 2 or more alliances so I'll load them later as drafts". Mockup: plans as tabs after the title, the
+  plan in use pinned and white, the plan on screen underlined in the section's colour; Use this plan, + New plan and
+  Edit as buttons at the end; the site's pop-up to confirm a switch. Editing as dropdowns (her pick).
