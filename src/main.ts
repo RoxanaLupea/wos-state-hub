@@ -18,6 +18,7 @@ import {
 import {
   invitesPage, recordsPage, handleInvitesClick, handleInvitesInput, stepTransfer, invitesMayLeave, startInviteDrag,
   moveInviteDrag, endInviteDrag, afterInvitesDrawn, inviteDragActive, invitesOverlayCount, closeInvitesOverlays, onComputer,
+  invitesRowActions,
   type InvitesContext
 } from './ui/invites-page.ts';
 import { setCurrentPlayers, currentName, currentAvatar } from './data/current-players.ts';
@@ -1815,6 +1816,8 @@ function pageControls(openPage: string, subPage: string): string {
     return picker + (subPage === 'times' ? timeSwapButton() : '');
   }
   if (openPage === 'transfers' && subPage === 'timeline') return predictionsControlsMarkup();
+  // Invites on a computer: Add and Edit in the tabs row (Roxanne, 7 Dec).
+  if (openPage === 'transfers' && subPage === 'invites') return invitesRowActions(invitesContext());
   if ((openPage === 'state' && subPage === 'leaderboards') || (openPage === 'event' && subPage === 'side-by-side')) {
     const runDate = openPage === 'event' && currentEventTypeId() === 'svs' ? svsRunNow() : null;
     const opponentState = runDate ? svsOpponentOf(runDate).state : null;

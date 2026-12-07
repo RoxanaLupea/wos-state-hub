@@ -886,13 +886,92 @@
     padding-left: 0 !important; padding-right: 0 !important; }
   .page[data-section="transfers"] .inv .two:not(.in-card *), .page[data-section="transfers"] .inv .two:has(.prof):not(.in-card *) {
     grid-template-columns: minmax(0, 1fr) var(--side-panel) !important; column-gap: var(--gutter); margin-top: 0; }
-  .page[data-section="transfers"] .inv .lhead:not(.in-card *) { height: 2.75rem; width: var(--main-area); flex: none; margin: 0;
-    padding-left: 1rem; align-items: center; }
-  .page[data-section="transfers"] .inv .lhead .step-head:not(.in-card *) { order: 0; margin: 0; }
-  /* The date is the page's title: written like the open tab, in the section's colour (layout.md). */
-  .page[data-section="transfers"] .inv .lhead .step-head .period-title:not(.in-card *) { font-size: 0.875rem; font-weight: 800;
-    text-transform: uppercase; letter-spacing: 0.07em; color: var(--section); line-height: 1; }
-  .page[data-section="transfers"] .inv .lhead .tops:not(.in-card *) { order: 1; margin-left: auto; }
+  /* No row above the lists (Roxanne, 7 Dec): the date is in the side card, Add and Edit in the tabs row; only the
+     arrows, in the edges, and the way back to the current transfer under the left one. */
+  .page[data-section="transfers"] .inv .lhead:not(.in-card *) { display: block; height: 0; margin: 0; padding: 0; }
+  .page[data-section="transfers"] .inv .lhead .period-title:not(.in-card *) { display: none; }
+  .page[data-section="transfers"] .inv .lhead .next-transfer-tab:not(.in-card *) { position: fixed; z-index: 30; bottom: auto;
+    left: calc(var(--edge) / 2); top: calc(50% + 1.125rem + 1.25rem); transform: translateX(-50%); }
   .page[data-section="transfers"] .inv .lists:not(.in-card *) { margin-right: -6px !important; }
   .page[data-section="transfers"] .inv .rcols:not(.in-card *) { column-gap: var(--gutter); }
+  /* The page fills the window down to the frame's bottom, as the calendar does, not a height worked out in pixels. */
+  .page[data-section="transfers"] .inv.work-page:not(.in-card *) { display: flex; flex-direction: column; flex: 1 1 auto;
+    min-height: 0; overflow: hidden; padding-bottom: 0 !important; }
+  .page[data-section="transfers"] .inv .two:not(.in-card *), .page[data-section="transfers"] .inv .rscroll:not(.in-card *) {
+    height: auto; flex: 1 1 auto; min-height: 0; }
+}
+
+/* Invites on a computer, her way (Roxanne, 7 Dec; layout.md "Invites on a computer"; this changes the look only:
+   moving players between the lists stays as it is). Each list a table on the calendar's glass, headed by the Timeline's
+   band in the list's colour (Special gold; Ordinary the Fortress purple and Open a dark blue, both with white text),
+   the list's name and count centred, then the column names; only the band runs the full width, the rest 1rem in. One
+   view for a row, every column centred, in her order: the player (picture, name and ID, the copy), power, troops,
+   kills / labyrinth / score, contact, status. No FC, no state, no drag handles. While editing, rows keep their editing
+   layout. The side card in her order, every label in the page's gold, every number the same colour. */
+@media (min-width: 1000px) {
+  .page[data-section="transfers"] .section-side .tops { margin-left: auto; margin-right: calc(var(--side-panel) + var(--gutter));
+    display: inline-flex; gap: 0.75rem; }
+  .page[data-section="transfers"] .section-side .tops + * { margin-left: 0; }
+  .page[data-section="transfers"] .section-side .tops .quiet { height: 2rem; font-size: 0.9375rem; font-weight: 800;
+    display: inline-flex; align-items: center; }
+  .page[data-section="transfers"] .inv[data-invites-page] .lists { padding-top: 0 !important; overflow: hidden auto; scrollbar-gutter: auto !important; }
+  .page[data-section="transfers"] .inv[data-invites-page] .il { overflow: hidden; margin: 0 0 1rem !important; padding: 0 !important; background: var(--glass) !important;
+    border: 1px solid var(--glass-border) !important; border-radius: var(--radius) !important; box-shadow: var(--glass-shadow) !important;
+    backdrop-filter: var(--blur) !important; -webkit-backdrop-filter: var(--blur) !important; }
+  .page[data-section="transfers"] .inv[data-invites-page] .il > h2 { display: block !important; margin: 0 !important; padding: 0.375rem 1rem 0.1875rem !important; border: none !important;
+    color: #1b1a22 !important; text-align: center;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--lc) 86%, white 14%), color-mix(in srgb, var(--lc) 88%, black 12%)) !important; }
+  .page[data-section="transfers"] .inv[data-invites-page] .il > h2 > span:first-child { display: block !important; width: 100% !important; text-align: center !important; color: #1b1a22 !important;
+    font-size: 0.875rem; letter-spacing: 0.08em; line-height: 1; }
+  .page[data-section="transfers"] .inv[data-invites-page] .il > h2 .band-cols { display: grid; grid-template-columns: 13rem 4.5rem 9.75rem 14rem 4.5rem 7.25rem; justify-content: space-between;
+    column-gap: 0.75rem; margin-top: 0.3125rem; line-height: 1; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.06em;
+    color: rgba(27, 26, 34, 0.72); text-transform: uppercase; }
+  .page[data-section="transfers"] .inv[data-invites-page] .il > h2 .band-cols > span { text-align: center; }
+  .page[data-section="transfers"] .inv[data-invites-page] .il > h2 .band-cols .three { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .page[data-section="transfers"] .inv[data-invites-page] .il[data-invite-list="ordinary"] > h2 { background: linear-gradient(180deg, #615999, #504887) !important; }
+  .page[data-section="transfers"] .inv[data-invites-page] .il[data-invite-list="open"] > h2 { background: linear-gradient(180deg, #4a72ad, #3b6198) !important; }
+  .page[data-section="transfers"] .inv[data-invites-page] .il[data-invite-list="ordinary"] > h2 > span:first-child, .page[data-section="transfers"] .inv[data-invites-page] .il[data-invite-list="open"] > h2 > span:first-child { color: #fff !important; }
+  .page[data-section="transfers"] .inv[data-invites-page] .il[data-invite-list="ordinary"] > h2 .band-cols, .page[data-section="transfers"] .inv[data-invites-page] .il[data-invite-list="open"] > h2 .band-cols { color: rgba(255, 255, 255, 0.78); }
+
+  .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic { margin: 0 !important; display: grid !important; justify-content: space-between !important;
+    grid-template-columns: 13rem 4.5rem 9.75rem 14rem 4.5rem 7.25rem !important; grid-template-areas: "player pw troops vals con st" !important;
+    align-items: center !important; column-gap: 0.75rem !important; min-height: 0 !important; padding: 0.375rem 1rem !important; }
+  .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic > * { margin: 0 !important; }
+  .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic > .grp, .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic > .cfc, .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic > .cn,
+  .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic > .cstc, .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic .who .pw { display: none !important; }
+  .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic > .player { grid-area: player; justify-self: stretch; display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 0.625rem; }
+  .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic .player > .who { text-align: left !important; min-width: 0; }
+  .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic .player > .who > * { justify-content: flex-start !important; }
+  .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic .player > .copy-p { align-self: center; margin: 0 !important; }
+  .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic > .side, .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic > .line2 { display: contents !important; }
+  .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic .side > .con { grid-area: con !important; justify-self: center !important; position: static !important; }
+  .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic .side > :not(.con) { grid-area: st !important; justify-self: center !important; position: static !important; }
+  .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic .line2 > .troops { grid-area: troops !important; display: flex !important; gap: 0.375rem !important;
+    width: auto !important; margin: 0 !important; position: static !important; justify-self: center !important; }
+  .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic .line2 > .troops > * { margin: 0 !important; position: relative !important; }
+  .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic .line2 > .vals { grid-area: vals !important; display: grid !important; grid-template-columns: repeat(3, 1fr) !important;
+    width: 100% !important; justify-self: stretch !important; margin: 0 !important; position: static !important; text-align: center !important; }
+  .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic .vals > div { text-align: center !important; justify-self: stretch !important; min-width: 0; }
+  .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic .vals i { display: none !important; }
+  .page[data-section="transfers"] .inv[data-invites-page]:not(.editing) .two .il .ic > .cpw { grid-area: pw !important; display: block !important; justify-self: center !important; text-align: center !important; }
+
+  /* The side card. */
+  .page[data-section="transfers"] .inv[data-invites-page] .tstat { text-align: center; --card-label: var(--section); }
+  .page[data-section="transfers"] .inv[data-invites-page] .tstat h3, .page[data-section="transfers"] .inv[data-invites-page] .tstat .mgr-label, .page[data-section="transfers"] .inv[data-invites-page] .tstat .tgc i, .page[data-section="transfers"] .inv[data-invites-page] .tstat .sc .words, .page[data-section="transfers"] .inv[data-invites-page] .tstat .pc i { color: var(--card-label) !important; }
+  .page[data-section="transfers"] .inv[data-invites-page] .tstat .cd-date { font-size: 1rem; font-weight: 700; margin-top: 0.125rem; color: var(--text, #e8ecf4); }
+  .page[data-section="transfers"] .inv[data-invites-page] .tstat .mgr-row { display: flex; justify-content: center; align-items: center; gap: 0.875rem; margin: 1.25rem auto 0; width: max-content; max-width: 100%; }
+  .page[data-section="transfers"] .inv[data-invites-page] .tstat .mgr-row .mgr-line { align-items: center !important; margin: 0 !important; }
+  .page[data-section="transfers"] .inv[data-invites-page] .tstat .mgr-label { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; text-align: right; line-height: 1.25; }
+  .page[data-section="transfers"] .inv[data-invites-page] .tstat .tgc { display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.25rem 0 0; }
+  .page[data-section="transfers"] .inv[data-invites-page] .tstat .tgc > div { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+  .page[data-section="transfers"] .inv[data-invites-page] .tstat .tgc i { font-style: normal; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+  .page[data-section="transfers"] .inv[data-invites-page] .tstat .tgc b { font-size: 1.125rem; white-space: nowrap; }
+  .page[data-section="transfers"] .inv[data-invites-page] .tstat .tgc + h3 { margin-top: 1.5rem !important; }
+  .page[data-section="transfers"] .inv[data-invites-page] .tstat .pl { justify-content: center !important; }
+  .page[data-section="transfers"] .inv[data-invites-page] .tstat .pc em { color: var(--text, #e8ecf4) !important; opacity: 0.85; font-weight: 700; }
+  .page[data-section="transfers"] .inv[data-invites-page] .tstat .sg { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; justify-items: center; row-gap: 1rem !important; }
+  .page[data-section="transfers"] .inv[data-invites-page] .tstat .sc { display: flex !important; flex-direction: column !important; align-items: center !important; gap: 0.25rem; }
+  .page[data-section="transfers"] .inv[data-invites-page] .tstat .sc > b { order: 2; color: var(--text, #e8ecf4) !important; font-size: 1.5rem; }
+  .page[data-section="transfers"] .inv[data-invites-page] .tstat .sc > .stc { order: 1; }
 }

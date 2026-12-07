@@ -474,7 +474,7 @@
   .step-head .step-controls > .step-arrow:first-child { left: calc(var(--edge) / 2); }
   .step-head .step-controls > .step-arrow:last-child { left: calc(100vw - var(--edge) / 2); }
   /* The way back to now under an arrow: one size, not fitted to its text, 1.25rem under the arrow. */
-  .prediction-side .next-transfer-tab, .fort-phase-side .next-transfer-tab { width: 4.5rem; min-height: 1.875rem;
+  .prediction-side .next-transfer-tab, .fort-phase-side .next-transfer-tab, .inv .lhead .next-transfer-tab { width: 4.5rem; min-height: 1.875rem;
     padding: 0; justify-content: center; top: calc(100% + 1.25rem); font-size: 0.75rem;
     box-shadow: 0 0.375rem 1.125rem rgba(0, 0, 0, 0.35); }
 }

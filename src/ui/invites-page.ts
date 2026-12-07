@@ -27,6 +27,7 @@ import type { Alliance } from '../data/alliances.ts';
 import type { LookedUp } from '../data/game-data.ts';
 import { MONTH_SHORT } from './day-names.ts';
 import { backToNowButton, stepHead } from './shell.ts';
+import { wayBackTab } from './predictions.ts';
 
 // ---------------------------------------------------------------------------
 // What the page is given
@@ -253,7 +254,9 @@ function listSection(list: InviteList, shown: Shown, context: InvitesContext, al
   const rows = withDraft(shown.lists[list]);
   const total = shown.places[list];
   const view = state.views[list];
-  const compact = view === 'compact';
+  // On a computer one view for a row, no switch (Roxanne, 7 Dec); the phone keeps Compact and Details.
+  const computer = onComputer();
+  const compact = !computer && view === 'compact';
   // The third list shows only once someone is on it, and as a place to drop while a row
   // is carried (Roxanne, 26 Nov).
   if (list === 'open' && rows.length === 0 && !dragging) return '';
@@ -272,6 +275,7 @@ function listSection(list: InviteList, shown: Shown, context: InvitesContext, al
       viewing: state.profileFor === invite.id,
       extra: list === 'open' && index >= total,
       compact,
+      playerBlock: computer,
       canMove: context.mayChangeLists && !state.editing,
       canSetStatus: manages && !state.editing,
       editing: state.editing && context.mayChangeLists ? {
@@ -287,11 +291,22 @@ function listSection(list: InviteList, shown: Shown, context: InvitesContext, al
   const empty = rows.length ? '' : dragging ? '<div class="land"></div>' : '<p class="empty">No one yet.</p>';
   const head = compact && rows.length ? COMPACT_HEAD : '';
   return `<section class="il${compact ? ' cmp' : ''}${dragging && list === 'open' && !rows.length ? ' drop' : ''}" style="--lc: ${LIST_COLOURS[list]}" data-invite-list="${list}">` +
-    `<h2><span>${LIST_TITLES[list]} · ${rows.length}/${total}</span><span class="hr">${viewIcons(list, view, 'invites')}</span></h2>` +
+    `<h2><span>${LIST_TITLES[list]} · ${rows.length}/${total}</span>` +
+    (computer ? BAND_COLUMNS : `<span class="hr">${viewIcons(list, view, 'invites')}</span>`) + '</h2>' +
     head + body + empty + '</section>';
 }
 
-// Add and Edit, or Cancel and Save while editing: they belong to the lists (Roxanne, 26 Nov).
+// On a computer each list is a table headed by a band: its name and count, then the column names, in the row's order
+// (Roxanne, 7 Dec): the player, power, troops, kills / labyrinth / score, contact, status.
+const BAND_COLUMNS = '<span class="band-cols"><span>Player</span><span>Power</span><span>Troops</span>' +
+  '<span class="three"><span>Kills</span><span>Labyrinth</span><span>Score</span></span><span>Contact</span><span>Status</span></span>';
+
+// Add and Edit, or Cancel and Save while editing: they belong to the lists (Roxanne, 26 Nov); on a computer they sit in
+// the tabs row, ending where the lists end (Roxanne, 7 Dec).
+export function invitesRowActions(context: InvitesContext): string {
+  return onComputer() ? listActions(context) : '';
+}
+
 function listActions(context: InvitesContext): string {
   if (!context.mayChangeLists) return '';
   if (state.editing) {
@@ -344,6 +359,12 @@ function managerPart(shown: Shown, context: InvitesContext): string {
   return `<h3>Transfer manager</h3>${value}`;
 }
 
+// The transfer manager on one line, on a computer (Roxanne, 7 Dec).
+function managerRow(shown: Shown, context: InvitesContext): string {
+  const line = managerPart(shown, context).replace('<h3>Transfer manager</h3>', '');
+  return `<div class="mgr-row"><span class="mgr-label">Transfer<br>manager</span>${line}</div>`;
+}
+
 const MANAGER_SEARCH = 'transfer-manager';
 
 // An invite's contact (Roxanne, 26 and 28 Nov): "we either add an alliance or a name", the name
@@ -384,22 +405,39 @@ function contactFields(key: string): Record<string, unknown> | undefined {
 
 const transferDraft: { cap?: string; type?: 'ordinary' | 'leading' } = {};
 
-function groupAndCap(shown: Shown, context: InvitesContext): string {
-  const editing = state.cardEditing && context.isAdmin;
-  const cap = editing
+// The power cap: a field while an admin edits the card, the number otherwise.
+function capMarkup(shown: Shown, context: InvitesContext): string {
+  return state.cardEditing && context.isAdmin
     ? `<input class="info-field cap-field" id="transfer-cap" data-transfer-field="cap" inputmode="decimal" autocomplete="off" aria-label="Power cap"` +
       ` value="${escapeForPage(transferDraft.cap ?? (shown.transfer?.powerCap ? capText(shown.transfer.powerCap) : ''))}" placeholder="${capText(shown.cap)}">`
     : `<b>${capText(shown.cap)}</b>`;
-  // Ordinary or Leading is shown to everyone; editing adds the other word beside it
-  // (Roxanne, 26 Nov: "we also need to show the ordinary/leading label").
+}
+
+// Ordinary or Leading is shown to everyone; editing adds the other word beside it
+// (Roxanne, 26 Nov: "we also need to show the ordinary/leading label").
+function stateTypeMarkup(shown: Shown, context: InvitesContext): string {
   const chosen = transferDraft.type ?? shown.transfer?.stateType ?? 'ordinary';
   // "State" with it, so it does not read as the Ordinary invites under it.
   const word = (one: 'ordinary' | 'leading') => one === 'ordinary' ? 'Ordinary state' : 'Leading state';
-  const type = editing
+  return state.cardEditing && context.isAdmin
     ? '<div class="kind-words state-type" role="group" aria-label="1458 is">' + (['ordinary', 'leading'] as const).map(one =>
         `<button type="button" class="kind-word${chosen === one ? ' selected' : ''}" data-transfer-type="${one}">${word(one)}</button>`).join('') + '</div>'
     : `<div class="kind-words state-type shown"><span class="kind-word selected">${word(chosen)}</span></div>`;
-  return `<div class="gcp"><div><i>Group</i><b>${escapeForPage(context.groupOf(shown.date) ?? '')}</b></div><div><i>Power cap</i>${cap}</div></div>${type}`;
+}
+
+function groupAndCap(shown: Shown, context: InvitesContext): string {
+  return `<div class="gcp"><div><i>Group</i><b>${escapeForPage(context.groupOf(shown.date) ?? '')}</b></div>` +
+    `<div><i>Power cap</i>${capMarkup(shown, context)}</div></div>${stateTypeMarkup(shown, context)}`;
+}
+
+// State type, group and power cap in three columns, on a computer (Roxanne, 7 Dec); editing keeps its own fields.
+function transferFacts(shown: Shown, context: InvitesContext): string {
+  const chosen = transferDraft.type ?? shown.transfer?.stateType ?? 'ordinary';
+  const type = state.cardEditing && context.isAdmin ? stateTypeMarkup(shown, context)
+    : `<b>${chosen === 'leading' ? 'Leading' : 'Ordinary'}</b>`;
+  return `<div class="tgc"><div><i>State type</i>${type}</div>` +
+    `<div><i>Group</i><b>${escapeForPage(context.groupOf(shown.date) ?? '')}</b></div>` +
+    `<div><i>Power cap</i>${capMarkup(shown, context)}</div></div>`;
 }
 
 // The card's own Edit, in its top corner for admins; Cancel and Save take its place.
@@ -455,6 +493,15 @@ function statsCard(shown: Shown, context: InvitesContext, title: { phase: string
         return place(list, KIND_WORDS[list], used, Math.max(0, shown.places[list] - shown.lists[list].length), list === 'special' ? specialNote : '');
       }).join('') + '</div>';
   const statusPart = statusShown(shown) ? `<h3>Status</h3><div class="sbar">${bar}</div><div class="sg">${cells}</div>` : '';
+  // On a computer (Roxanne, 7 Dec), top to bottom: the phase, the countdown big with the transfer's date under it; the
+  // transfer manager on one line, "Transfer / manager" on two rows left of the name; state type, group and power cap
+  // in three columns; the available invites; the status.
+  if (onComputer()) {
+    return `<section class="glass tstat gold${state.cardEditing ? ' card-editing' : ''}">${cardActions(context)}<div class="cd">` +
+      `<div class="cd-ph">${escapeForPage(title.phase)}</div><div class="cd-v">${escapeForPage(title.value)}</div>` +
+      `<div class="cd-date">${escapeForPage(dateText(shown.date))}</div></div>` +
+      managerRow(shown, context) + transferFacts(shown, context) + places + statusPart + '</section>';
+  }
   return `<section class="glass tstat gold${state.cardEditing ? ' card-editing' : ''}">${cardActions(context)}<div class="cd">` +
     `<div class="cd-ph">${escapeForPage(title.phase)}</div><div class="cd-v">${escapeForPage(title.value)}</div>` +
     groupAndCap(shown, context) + '</div>' + managerPart(shown, context) + places + statusPart + '</section>';
@@ -578,14 +625,13 @@ export function invitesPage(context: InvitesContext): string {
     `${shown.isCurrent ? escapeForPage(title.value) : escapeForPage(dateText(shown.date))}</b></div>` +
     `<span class="ph-ctl">${listActions(context)}<button type="button" class="edit-button details-btn" aria-label="Details" data-invites-details>` +
     `${DETAILS_ICON}<span><span class="words">Details</span></span></button></span></div>`;
-  // Computer: the date above the lists, with the arrows and the pin (stepHead, as on the calendar); Add and Edit on
-  // its line, ending at column 8.
+  // Computer (Roxanne, 7 Dec): the date is in the side card and Add and Edit in the tabs row, so there is no row above
+  // the lists; the arrows sit in the frame's edges, the way back to the current transfer under the left one.
   const listHead = '<div class="lhead">' + stepHead({
-    titleHtml: escapeForPage(dateText(shown.date)), stepAttribute: 'data-invites-step',
-    nowAttribute: shown.isCurrent ? null : 'data-invites-current', nowLabel: 'Back to the current transfer',
+    titleHtml: '', stepAttribute: 'data-invites-step', nowAttribute: null, nowLabel: '',
     previousLabel: 'Transfer before', nextLabel: 'Transfer after',
     previousGone: index === 0, nextGone: index === planned.length - 1
-  }) + `${listActions(context)}</div>`;
+  }) + (index > 0 ? wayBackTab(dateText(planned[0]).replace(/\s\d{4}$/, ''), 'data-invites-current', 'on-left') : '') + '</div>';
   const profiled = state.profileFor !== null ? all.find(invite => invite.id === state.profileFor) : undefined;
   if (state.profileFor !== null && !profiled) state.profileFor = null;
   const profileColour = profiled ? colours.get(groupOfInvite(profiled) ?? -1) ?? null : null;
@@ -600,8 +646,7 @@ export function invitesPage(context: InvitesContext): string {
     : profiled ? `<div class="leave-prompt sheet-wrap" data-invites-profile-close><div class="sheet profile-sheet">${profileCard(profiled, context, profileColour)}</div></div>` : '';
   const problem = state.problem && !state.popup ? `<p class="inv-problem">${escapeForPage(state.problem)}</p>` : '';
   return `<div class="work-page inv inset${state.editing ? ' editing' : ''}${dragging ? ' dragging' : ''}" data-invites-page>` +
-    // On a computer the date's row sits above the lists, not in them: it stays put while they scroll, and its arrows
-    // can leave for the frame's edges (the lists' fade would hide them).
+    // On a computer the arrows sit outside the lists, which fade at their edges and would hide them.
     `${computer ? listHead : ''}<div class="two"><div class="lists">${computer ? '' : phoneTitle}${problem}${lists}</div>${side}</div>` +
     sheet + popupMarkup(shown) + '</div>';
 }

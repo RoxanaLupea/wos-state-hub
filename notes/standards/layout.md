@@ -159,7 +159,7 @@ How they would sort (Claude's reading, for her to settle):
   Requests, the player page.
 - One narrow column: sign in and Add account (forms).
 
-## Invites on a computer (7 Dec, a mockup being corrected with her; nothing built)
+## Invites on a computer (7 Dec; built 7 Dec as below, her: "I want all the changes we made today")
 
 Mockup: tools/render/eight-three-trial.py (THREE_ROWS=1 for three rows in each table, so the three heads show on one
 screen; ALL_TABLES=1 for the whole page). Her words, in order:
@@ -179,6 +179,8 @@ screen; ALL_TABLES=1 for the whole page). Her words, in order:
 - The copy: "the photo name and id and the copy make up one element together, the copy is bigger than one text row":
   at its own size, right of the name and ID, across both rows.
 - Add and Edit in the tabs row; the transfer's date moves into the side card.
+  Built: no row above the lists; the arrows in the edges, the way back to the current transfer (its date) under the
+  left one, as on the Timeline. While editing, rows keep their editing layout (not part of the mockup).
 - The side card, top to bottom: the phase, the countdown big with the date under it (Edit only for state managers);
   the transfer manager on one line centred both ways, "Transfer / manager" on two rows left of the player's name;
   state type / group / power cap in three columns; available invites centred ("of 3" readable); status centred,

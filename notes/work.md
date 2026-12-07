@@ -58,10 +58,13 @@ file whenever something here changes. She tells you what to do next; do only tha
   even fade, Fortress Phase a carousel, Fortress Season and Rewards one page at 7+4 (seasonPlanPage; the panels zoom by
   --frame-zoom, set in main.ts). Every other page only moved into the frame, its content the same (checked with
   tools/render/page-geometry.py, row-audit.py, scroll-audit.py before and after).
-  Claude's calls in the build, for her to check: Invites' date row sits above the lists (its arrows could not leave
-  the lists' fade), so the side card starts under it as on the calendar; the date written like the tabs; Phase's cards
-  1rem apart (were 18px); on a computer the Rewards tab is hidden (it is the Season page); the row controls' icons grow
-  with their text.
+  Invites her way built 7 Dec too (layout.md "Invites on a computer"; Claude had left it out as "not accepted", her:
+  "I want all the changes we made today ... All of them"): Add and Edit in the tabs row, the date in the side card,
+  the lists as tables with bands, one view for a row, the side card in her order.
+  Claude's calls in the build, for her to check: Invites' way back to the current transfer under the left arrow (no
+  row above the lists for the pin); while editing, Invites' rows keep their editing layout; Invites and Records fill
+  the window to the frame's bottom; Phase's cards 1rem apart (were 18px); on a computer the Rewards tab is hidden (it
+  is the Season page); the row controls' icons grow with their text.
   5. Fortress Season's plans (the SvS drafts bar, Publish asking first, played phases never change, alliances as
      dropdowns): waiting for her yes to the database change.
   Not decided, ask when reached: the top bar keeps its pixel size (56px) while the rows under it grow with the

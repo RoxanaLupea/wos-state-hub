@@ -107,6 +107,8 @@ export function allianceTagPill(tag: string, alliances: Alliance[]): string {
 // The row
 
 export interface RowOptions {
+  // Invites on a computer: the picture, name, ID and copy wrapped as one element.
+  playerBlock?: boolean;
   invite: Invite;
   status: InviteStatus | null;
   cap: number | null;
@@ -220,12 +222,15 @@ export function inviteRow(options: RowOptions): string {
   const name = invite.name || invite.playerId;
   return `<div class="${classes.join(' ')}" data-invite-row="${invite.id}"${style}>` +
     (options.canMove ? `<i class="grp" data-invite-grip="${invite.id}" title="Drag to move">${GRIP_ICON}</i>` : '') +
+    // Invites on a computer (Roxanne, 7 Dec): the picture, the name and ID and the copy make one element, the copy at
+    // its own size right of the name and ID, across both rows.
+    (options.playerBlock ? '<div class="player">' : '') +
     `<button type="button" class="av" data-invite-profile="${invite.id}" aria-label="${escapeForPage(name)}">${pictureOf(invite.avatar, name)}<i class="pf">${OPEN_ICON}</i></button>` +
     '<div class="who">' +
       `<div class="nm"><b>${escapeForPage(name)}</b>${receivedStar(options)}${invite.onSite ? `<i class="on-site-name" title="On the site">${LINK_ICON}</i>` : ''}</div>` +
-      `<div class="id idnew"><span class="idg">${escapeForPage(invite.playerId)}</span>${copy}</div>` +
+      `<div class="id idnew"><span class="idg">${escapeForPage(invite.playerId)}</span>${options.playerBlock ? '' : copy}</div>` +
       `<div class="pw">${power}${invite.state ? `<span class="pst">#${invite.state}</span>` : ''}</div>` +
-    '</div>' +
+    '</div>' + (options.playerBlock ? copy + '</div>' : '') +
     `<div class="cfc">${fcPicture}</div>` +
     `<div class="cn k">${shortNumber(invite.kills)}</div>` +
     `<div class="cn l">${invite.labyrinth !== null ? invite.labyrinth.toLocaleString('en-US') : ''}</div>` +
