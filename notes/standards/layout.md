@@ -106,6 +106,14 @@ Decided by her:
   bands, "Fort N" in an 80px column, alliances centred in 88px, reward tiles in the band. Claude's choices in it, not
   hers: "SEASON 16" in the row after the tabs; tabs and titles 0.875rem (the tabs' 14px at 125%), so the title is in
   the tabs' type as decided; the dropdown's caret on the pill.
+  Her next points (7 Dec): band in one colour; no panel names, "We only need the phases"; Fort and SH in the
+  rewards' row; no "SEASON 16" in the row; "smaller rewards for the season totals and less width"; "F1/F2/SH1 instead
+  of full words". For every page: "the page tabs have to be higher than this on all pages and we'll have a 2nd row
+  for the title, like reward distribution / alliance and season totals". Mockup after them: 7+4 (Claude's step for
+  "less width"), totals' tiles at 0.82 of 44px, F1 and SH1 in a 50px column, "F"/"SH" in the totals' band, the tabs row
+  2.25rem right under the top bar (the 14px gap under the top bar gone), a 2.75rem title row: "Reward distribution"
+  with Edit at its end, "Alliance season totals". Editing as built is paint (a palette, then tap the cells), shown
+  above the panels; dropdowns shown too ("both").
 
 Every page today on a computer (Claude, from the code, 7 Dec; widths and caps today were never confirmed by her):
 - Calendar, Week, Month and Year: the toolbar, the calendar (Year: 4 months a row) and the side column (the day card,

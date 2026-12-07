@@ -21,7 +21,7 @@ PAGES = [('calendar', None, None), ('timeline', 'transfers', 'timeline'), ('invi
 # Fortress Season and Rewards as one page (her, 7 Dec: "merge the season with the season rewards, left and right, 6+5,
 # or 7+4"): SPLIT is how many of the 11 columns Season takes; Rewards takes the rest, 1rem apart. Reward names are not
 # shown (her, 7 Dec), only the tiles.
-SPLIT = float(os.environ.get('SPLIT', '6.5'))  # her try, 7 Dec: 6.5
+SPLIT = float(os.environ.get('SPLIT', '7'))  # her, 7 Dec: 6.5 tried, then the totals narrower
 SPLIT_NAME = ('%g' % SPLIT)
 EDITING = os.environ.get('EDITING', '')  # '' viewing, 'paint' the built editing (23 Nov), 'dropdowns'
 BASE = """
@@ -153,6 +153,11 @@ TRIAL = BASE + f"""
      height on every page (her, 7 Dec). */
   html body .section-side {{ min-height: 2.75rem !important; height: 2.75rem !important; align-items: center !important; margin-bottom: 0 !important; }}
   html body .section-nav {{ margin-bottom: 0 !important; }}
+  /* The page tabs higher on every page (her, 7 Dec): their row right under the top bar, as tall as a tab. */
+  html body .app {{ row-gap: 0 !important; }}
+  html body .app > main.page {{ padding-top: 0 !important; margin-top: 0 !important; }}
+  html body .section-nav {{ margin-top: 0 !important; padding-top: 0 !important; }}
+  html body .section-side {{ min-height: 2.25rem !important; height: 2.25rem !important; }}
   html body .inv .two:not(.in-card *) {{ margin-top: 0 !important; }}
   html body .section-side .tops {{ margin-left: auto; margin-right: calc({SIDE} + 1rem); display: inline-flex; gap: 0.75rem; }}
   /* One size and one spacing for every control in the row under the top bar, on every page: the calendar's (her, 7 Dec). */
@@ -162,7 +167,7 @@ TRIAL = BASE + f"""
   html body .toolbar .period-title {{ font-size: 0.875rem !important; font-weight: 800 !important; text-transform: uppercase !important;
     letter-spacing: 0.07em !important; color: var(--section) !important; line-height: 1 !important; }}
   html body .toolbar .view-icon {{ height: 2rem !important; padding-top: 0 !important; padding-bottom: 0 !important; display: inline-flex !important; align-items: center !important; }}
-  html body .toolbar .quiet-button, html body .toolbar .time-word, html body .section-side .tops .edit-button, html body .section-side .fp-tops .edit-button, html body .section-side .filter-check,
+  html body .toolbar .quiet-button, html body .toolbar .time-word, html body .section-side .tops .edit-button, html body .fp-head .edit-button, html body .section-side .filter-check,
   html body .section-side .segmented {{ height: 2rem !important; min-height: 2rem !important; font-size: 0.9375rem !important; font-weight: 800 !important;
     display: inline-flex !important; align-items: center !important; box-sizing: border-box !important; }}
   html body .section-side .segmented > button {{ height: 100% !important; font-size: 0.9375rem !important; font-weight: 800 !important; padding: 0 0.75rem !important; }}
@@ -213,9 +218,13 @@ TRIAL = BASE + f"""
   /* Fortress Season and Rewards on one page (her, 7 Dec): a planning tool. Two panels a side, Fortresses in the
      Fortress purple and Strongholds in gold, each headed by the Invites band (name, then the column names); no dates and
      no other text; the building and alliance columns only as wide as their words, the alliances centred. */
-  html body .season-merge {{ display: grid; grid-template-columns: {SEASON} minmax(0, 1fr); column-gap: 1rem; align-items: start;
-    flex: 1 1 auto; min-height: 0; margin-top: 0; }}
-  html body .season-merge > .fp-side {{ min-height: 0; max-height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding-bottom: 16px; }}
+  html body .season-merge {{ display: grid; grid-template-columns: {SEASON} minmax(0, 1fr); grid-template-rows: 2.75rem minmax(0, 1fr);
+    column-gap: 1rem; align-items: start; flex: 1 1 auto; min-height: 0; margin-top: 0; }}
+  /* The second row (her, 7 Dec): each area's title, written like the tabs, its buttons ending where the area ends. */
+  html body .fp-head {{ height: 2.75rem; display: flex; align-items: center; gap: 0.75rem; padding-left: 1rem; box-sizing: border-box; }}
+  html body .fp-head .fp-title {{ margin: 0; }}
+  html body .fp-head .edit-button {{ margin-left: auto; }}
+  html body .season-merge > .fp-side {{ min-height: 0; max-height: 100%; align-self: stretch; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding-bottom: 16px; }}
   html body .fp {{ --pill-width: 50px; --pill-text: 14px; overflow: hidden; background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius);
     box-shadow: var(--glass-shadow); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); flex: none; }}
   html body .fp table {{ width: 100%; table-layout: fixed; border-collapse: collapse; margin: 0; }}
@@ -230,6 +239,7 @@ TRIAL = BASE + f"""
   html body .fp .fort-grid td {{ padding: 7px 0 !important; text-align: center; }}
   html body .fp .fort-grid .fort-spot {{ width: auto !important; margin: 0 auto; }}
   html body .fp .reward-matrix {{ min-width: 0 !important; }}
+  html body .fp .reward-matrix .reward-tile {{ zoom: 0.82; }}
   html body .fp .reward-matrix thead tr th {{ padding: 6px 0 !important; }}
   html body .fp .reward-matrix thead tr th.alliance-column, html body .fp .reward-matrix tbody tr td.alliance-name {{ text-align: center !important; padding-left: 8px !important; padding-right: 0 !important; }}
   html body .fp .reward-matrix td {{ padding: 7px 0 !important; }}
@@ -348,7 +358,7 @@ SEASON_PAGE = """({ rewards, editing }) => {
     const phases = Array.from({ length: 8 }, (_, index) => `<th${index === nowPhase ? ' class="now"' : ''}>Phase ${index + 1}</th>`);
     // The band's first row spans every column, so the widths come from the columns themselves: the buildings' names
     // only as wide as "Fort 12", the phases sharing the rest.
-    panel.innerHTML = `<table class="fort-grid"><colgroup><col style="width: 66px">${'<col>'.repeat(8)}</colgroup>`
+    panel.innerHTML = `<table class="fort-grid"><colgroup><col style="width: 50px">${'<col>'.repeat(8)}</colgroup>`
       + `${band(phases)}<tbody></tbody></table>`;
     panel.querySelector('tbody').append(...ofRows); return panel;
   };
@@ -359,21 +369,24 @@ SEASON_PAGE = """({ rewards, editing }) => {
   const right = document.createElement('div'); right.className = 'fp-side';
   Array.from(holder.querySelectorAll('table.reward-matrix')).forEach((matrix, index) => {
     const head = matrix.querySelector('thead tr'); const count = head.children.length;
-    const columns = document.createElement('colgroup'); columns.innerHTML = '<col style="width: 56px">' + '<col>'.repeat(count - 1);
+    const columns = document.createElement('colgroup'); columns.innerHTML = '<col style="width: 52px">' + '<col>'.repeat(count - 1);
     matrix.prepend(columns);
     // The tags say what they are: the corner over them stays empty, as on the left, and the column is only as wide as a tag.
     // Fort or SH in the rewards' own row (her, 7 Dec), no name above the panel.
-    const corner = matrix.querySelector('th.alliance-column'); if (corner) corner.textContent = index ? 'SH' : 'Fort';
+    const corner = matrix.querySelector('th.alliance-column'); if (corner) corner.textContent = index ? 'SH' : 'F';
     const panel = document.createElement('section'); panel.className = `fp ${index ? 'gold' : 'purple'}`; panel.append(matrix); right.append(panel);
   });
-  const merge = document.createElement('div'); merge.className = 'season-merge'; season.replaceWith(merge); merge.append(left, right);
+  for (const name of Array.from(left.querySelectorAll('th.fort-row-name'))) name.textContent = name.textContent.replace(/fort\\s*/i, 'F').replace(/sh\\s*/i, 'SH');
+  const head = (text) => { const box = document.createElement('div'); box.className = 'fp-head';
+    box.innerHTML = `<span class="fp-title">${text}</span>`; return box; };
+  const leftHead = head('Reward distribution'); const rightHead = head('Alliance season totals');
+  const merge = document.createElement('div'); merge.className = 'season-merge'; season.replaceWith(merge); merge.append(leftHead, rightHead, left, right);
   // The tabs: Phase and Season; the season's name in the row, Edit ending where Season's area ends.
   document.querySelector('[data-sub-page="rewards"]')?.remove();
   const row = document.querySelector('.section-side'); const tabs = document.querySelector('.section-tabs');
-  const tops = document.createElement('div'); tops.className = 'fp-tops';
   const edit = liveEdit ?? Object.assign(document.createElement('button'), { className: 'edit-button', type: 'button' });
   if (!edit.innerHTML.trim()) edit.innerHTML = EDIT_ICON + '<span><span class="words">Edit</span></span>';
-  edit.classList.toggle('on', Boolean(editing)); if (palette) left.prepend(palette); tops.append(edit); row.append(tops);
+  edit.classList.toggle('on', Boolean(editing)); if (palette) left.prepend(palette); leftHead.append(edit);
   // Today's sizes are pixels drawn at her laptop at 125% (1rem = 16px): both sides grow by the screen's unit, as the
   // build will by writing them in rem.
   const grow = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
