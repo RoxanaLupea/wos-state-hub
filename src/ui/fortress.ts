@@ -3,6 +3,7 @@
 import './fortress.css';
 import './pages.css';
 import { fortRewardOf, itemLabel, itemName } from '../data/catalog.ts';
+import { PIN_ICON } from './edit-forms.ts';
 import type { FortReward } from '../data/catalog.ts';
 import { allianceById } from '../data/alliances.ts';
 import {
@@ -74,12 +75,13 @@ export interface FortressBoardOptions {
   previousAssignments: FortAssignment[];
   // False for a guest: the rewards only, with no alliance slot under them (Roxanne, 7 Dec).
   showsAlliances: boolean;
-  // The phase being played: its title in the section's colour, as on the Season page.
+  // The phase being played: the pin marks its card, at the left end of the line under the title (Roxanne, 7 Dec: "we
+  // will have the pin only on the current card, not a button").
   isPlayedPhase: boolean;
+  // Its days, from registration to the battle: "Tue 1 – Fri 4 Dec".
+  weekText: string;
   // A phase beside the one picked (a computer shows three): smaller and quieter, and its title opens it.
   isSide: boolean;
-  // The pin back to the phase being played, before the title of the picked phase while another one is picked.
-  pinHtml: string;
 }
 
 const STEP_LEFT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"' +
@@ -199,13 +201,13 @@ export function fortressBoard(options: FortressBoardOptions): string {
   const forts = FORT_NAMES.filter(fort => !isStronghold(fort)).map(spot).join('');
   const strongholds = FORT_NAMES.filter(isStronghold).map(spot).join('');
 
-  // Season and phase inside the card, the week's battle day under them (Roxanne, 7 Dec).
-  const title = `<span class="fort-phase-text"><span>Season ${options.season} · Phase ${options.phase}</span>` +
-    `<small>${escapeForPage(shortDayText(options.battleDay))}</small></span>`;
+  // Season and phase inside the card, the phase in the section's colour, its days under them (Roxanne, 7 Dec).
+  const title = `<span class="fort-phase-text"><span>Season ${options.season} · <span class="fort-phase-word">` +
+    `Phase ${options.phase}</span></span><small>${escapeForPage(options.weekText)}</small></span>`;
   return '<section class="fort-board">' +
-    `<h2 class="fort-phase-title${options.isPlayedPhase ? ' now' : ''}">` +
+    '<h2 class="fort-phase-title">' + (options.isPlayedPhase ? `<span class="fort-phase-pin">${PIN_ICON}</span>` : '') +
     (options.isSide ? `<button type="button" class="fort-phase-open" data-fortress-phase-day="${options.battleDay}">${title}</button>`
-      : `<span class="fort-phase-name">${options.pinHtml}${title}</span>`) + '</h2>' +
+      : title) + '</h2>' +
     '<hr class="fort-spots-line">' +
     `<div class="fort-spots">${forts}</div>` +
     '<hr class="fort-spots-line">' +

@@ -173,6 +173,13 @@ export function predictionsControls(options: PredictionsOptions): string {
     `<div class="prediction-views">${scope}${rows}</div></div>`;
 }
 
+// The way back to what is out of sight (the next transfer, the phase being played): a small glass tab at the bottom
+// edge, on the side it went off, named by it. Shared by the Transfers Timeline and the Fortress Phase page.
+export function wayBackTab(label: string, attributes: string, side: 'on-left' | 'on-right' | null): string {
+  return `<button type="button" class="next-transfer-tab${side ? ' ' + side : ''}" ${attributes}${side ? '' : ' hidden'}>` +
+    `<span class="tab-arrow" aria-hidden="true"></span>${escapeForPage(label)}</button>`;
+}
+
 // "22 Nov", for the way back to the next transfer.
 function shortDateText(date: string): string {
   return dayMonthYearText(dayFromText(date)).replace(/\s\d{4}$/, '');
@@ -197,10 +204,7 @@ export function predictionsPage(options: PredictionsOptions): string {
 
   // The way back to the next transfer shows only once it is out of sight, on the edge
   // it went off, named by its date (layout-predictions.ts shows and places it).
-  const backToNext = options.nextDate
-    ? '<button type="button" class="next-transfer-tab" data-prediction-back hidden>' +
-      `<span class="tab-arrow" aria-hidden="true"></span>${escapeForPage(shortDateText(options.nextDate))}</button>`
-    : '';
+  const backToNext = options.nextDate ? wayBackTab(shortDateText(options.nextDate), 'data-prediction-back', null) : '';
   // The way back to our own range, named by the state, shown once it is scrolled out
   // of sight above or below.
   const backToGroup = options.watchedState !== null

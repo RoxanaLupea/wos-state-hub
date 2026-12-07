@@ -294,12 +294,17 @@
 .fort-phase-row { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0 8px; }
 .fort-phase-row > .step-arrow, .fort-phase-card.before, .fort-phase-card.after { display: none; }
 .fort-phase-card { padding: 4px 14px 18px; }
-.fort-phase-title { display: flex; justify-content: center; }
-.fort-phase-name { display: inline-flex; align-items: center; gap: 8px; }
-.fort-phase-title .today-button { padding: 0; }
+.fort-phase-title { position: relative; display: flex; justify-content: center; }
 .fort-phase-text { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.fort-phase-word { color: var(--event-mark); }
 .fort-phase-title small { font-size: 12px; letter-spacing: 0.05em; color: var(--text-muted); }
-.fort-phase-title.now { color: var(--event-mark); }
+/* The pin marks the phase being played: at the left end of the line under the title, centred on both of its lines. */
+.fort-phase-pin { position: absolute; left: 0; top: 50%; transform: translateY(-50%); display: inline-flex; --event-color: var(--event-mark); }
+.fort-phase-pin .pin-icon { width: 28px; height: 28px; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--event-mark) 55%, transparent)); }
+/* The way back to the phase being played, as on the Transfers Timeline; the computer's and the phone's differ in
+   what is out of sight. */
+.fort-phase-row { position: relative; padding-bottom: 0; }
+.fort-phase-row > .next-transfer-tab[data-shown="computer"] { display: none; }
 .fort-phase-row .fort-board:not(.glass) { --spots-width: 100%; }
 @media (min-width: 1000px) {
   .fort-phase-row {
@@ -307,6 +312,8 @@
     margin: 0;
   }
   .fort-phase-row > .step-arrow { display: inline-flex; }
+  .fort-phase-row > .next-transfer-tab[data-shown="computer"] { display: inline-flex; }
+  .fort-phase-row > .next-transfer-tab[data-shown="phone"] { display: none; }
   .fort-phase-card.before, .fort-phase-card.after { display: block; zoom: 0.8; opacity: 0.75; transition: opacity .15s; }
   @media (hover: hover) { .fort-phase-card.before:hover, .fort-phase-card.after:hover { opacity: 0.95; } }
   /* The picked card fits the screen's height: its tiles shrink with the height, and the space between the lines of
