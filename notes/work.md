@@ -46,6 +46,18 @@ file whenever something here changes. She tells you what to do next; do only tha
   Signed in without a linked 1458 account counts as a guest on the pages (seesAsGuest, auth.ts); the day card asks
   guests to sign in, and them to link their account. Database the same on her yes (7 Dec): only is_state_member()
   reads what guests can't.
+- Step head and Fortress Phase (7 Dec), branch phase-steps, waiting for her yes to merge: one shared head for
+  Calendar, Invites and Fortress (arrows, then the pin only when away from now, then the date; a phone has the pin
+  alone, at the left edge); Invites has no arrow to past transfers. Fortress Phase: a card per phase, the picked one
+  in the middle and biggest, fitting the screen's height; on a computer the phases before and after at 80%, centred,
+  a little quieter, arrows on the outer sides; season and phase inside the card (phase in purple), the days under
+  them ("Tue 1 – Fri 4 Dec"); the pin is a mark on the current phase's card (not a button), at the left end of the
+  line under the title; the Transfers Timeline's way-back tab ("Phase 7 ›") takes you back once it is out of sight;
+  sideways scroll steps phases.
+  Next to design (her, 7 Dec): on battle days (Fri, and Saturday too) the Phase page shows the current phase and,
+  when that week's rewards hold buffs, a second card listing each lead and junior lead who has to pick up a buff:
+  where they go, what they get, when it expires. A button on the right of the current card shows or hides it
+  (shown by default); while it shows, the side phases move further out and fade.
 - SvS 5 Dec against 1453 complete (6 Dec): prep (Day I from the game, the rest from WoS Oracle), castle won, Supreme
   President Jazz [TOP]; transfer managers set for 11 Oct, 8 Nov, 6 Dec. Results she sends are written straight into
   the database with everything the site's editor does when it saves (her, 6 Dec). Asked her where she sees the
