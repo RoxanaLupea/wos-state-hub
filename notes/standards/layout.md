@@ -38,7 +38,8 @@ Her decisions on the frame (7 Dec), in her words; the details marked open are st
   Placed on it (her points, 7 Dec; "For the other two, I like this division" for the calendar and Invites): the
   page arrows sit in the edges, ‹ left and › right; the calendar's filters and the Invites lists end on column 8.
   Transfers Timeline: 5 dates over columns 2-10, the dates either side fading over one full column ("I like it with 5
-  and the other one fading"). The fade must look even, "equal proportion from 100% visibility to 0": being tried as
+  and the other one fading"). The arrows move as many dates as are shown in the middle, 5, not 6 ("the step when we use
+  the arrows left and right are how many columns we display in the middle"). The fade must look even, "equal proportion from 100% visibility to 0": being tried as
   opacity on a curve (x^2.2). Being tried too: the arrows as round buttons in the date tab's style, "bigger UI
   elements" that "match the buttons ... and also the colors".
   Still open under it: sizes growing from her laptop at 125% and no maximum width (only assumed in the trials); where things
