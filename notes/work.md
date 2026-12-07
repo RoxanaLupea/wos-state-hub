@@ -48,8 +48,12 @@ file whenever something here changes. She tells you what to do next; do only tha
   reads what guests can't.
 - Step head and Fortress Phase (7 Dec), live 7 Dec (standards: site.md, "Moving through dates"). Fortress Phase:
   three cards on a computer, a deep purple head band, the pin marks the phase being played, the way-back tab under the
-  arrows. Still to look at: the cards are small on her monitor (tiles stop at 64 px); the Ranges view with dates
-  taller than the screen not seen yet.
+  arrows. Live it does not keep its ratios on other screens; the fix (one unit, --tile in fortress.css) is built
+  in the workspace, waiting for her yes to push. Still to look at: the Ranges view with dates taller than the screen.
+- Ratios on every screen, the whole site (her, 7 Dec: "that is a must for the entire site"): the site is built in fixed
+  pixels for one screen and its content stops widening on a big monitor. Next: agree with her how, then a pass over
+  every page. The Transfers Timeline's 80 px side spaces (added 7 Dec without asking) narrowed the dates and broke
+  their line with the row above: to undo in that pass.
   Next to design (her, 7 Dec): on battle days (Fri, and Saturday too) the Phase page shows the current phase and,
   when that week's rewards hold buffs, a second card listing each lead and junior lead who has to pick up a buff:
   where they go, what they get, when it expires. A button on the right of the current card shows or hides it

@@ -133,6 +133,10 @@ visible, not plain text dumped on the page. The look: notes/standards/page-style
 4. Show it phone first, then laptop and monitor, full-screen screenshots, the fewest that show it. A design is not
    settled, and building is not proposed, until she has seen it on the computer too. Judge real screens from her
    own screenshots of her monitors, not renders. The goal is a site that looks the same on every screen.
+   Every page keeps its ratios at any resolution: sized from one unit taken from the room there is, never fixed pixels
+   tuned for one screen; check it at her laptop and monitor sizes before showing it (her, 7 Dec: "that is a must for
+   the entire site, this is the second time you make me redesign something cause you are developing for one screen
+   but don't keep the ratios").
 5. Quick mockups first, built properly in the code only once she lands on an idea.
 
 - Check every page before and after a change, in code first (panels.txt): nothing outside the change may move. Never change something she
