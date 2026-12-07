@@ -100,9 +100,9 @@ TRIAL = BASE + f"""
   html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 {{ padding-left: 1rem !important; padding-right: 1rem !important; }}
   html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 .view-icons {{ display: none !important; }}
   html body:not(#none):not(#none) .inv .il:not(.in-card *) > .ic {{ margin-left: 1rem !important; margin-right: 1rem !important; display: grid !important;
-    grid-template-columns: 1.25rem 3rem minmax(8rem, 1fr) 4.5rem 9.75rem 12rem 4rem 7rem !important; padding-left: 0.75rem !important; padding-right: 0.75rem !important;
-    grid-template-areas: "grp av who con troops vals pw st" !important; align-items: center !important; column-gap: 0.75rem !important; }}
-  html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .grp {{ grid-area: grp !important; position: static !important; }}
+    grid-template-columns: 3rem minmax(8rem, 1fr) 4.5rem 9.75rem 14rem 4.5rem 7.25rem !important; padding-left: 0.75rem !important; padding-right: 0.75rem !important;
+    grid-template-areas: "av who con troops vals pw st" !important; align-items: center !important; column-gap: 0.75rem !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .grp {{ display: none !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .av {{ grid-area: av !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) > * {{ margin: 0 !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .who {{ grid-area: who !important; justify-self: stretch !important; text-align: left !important; min-width: 0; }}
@@ -111,13 +111,15 @@ TRIAL = BASE + f"""
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .cfc, html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .cn, html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .cstc {{ display: none !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .side, html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .line2 {{ display: contents !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) .side > .con {{ grid-area: con !important; justify-self: start !important; position: static !important; }}
-  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .side > :not(.con) {{ grid-area: st !important; justify-self: end !important; position: static !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .side > :not(.con) {{ grid-area: st !important; justify-self: center !important; position: static !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) .line2 > .troops {{ grid-area: troops !important; display: flex !important; gap: 0.375rem !important;
     width: auto !important; margin: 0 !important; position: static !important; justify-self: start !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) .line2 > .troops > * {{ margin: 0 !important; position: relative !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) .line2 > .vals {{ grid-area: vals !important; display: grid !important; grid-template-columns: repeat(3, 1fr) !important;
     width: auto !important; margin: 0 !important; position: static !important; text-align: center !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .cpw {{ grid-area: pw !important; display: block !important; text-align: right !important; }}
+  html body:not(#none):not(#none) .inv .lists:not(.in-card *) {{ margin: 0 !important; padding: 0.5rem 0 1rem !important; }}
+  html body:not(#none):not(#none) .inv .lhead:not(.in-card *) {{ padding-right: 1rem !important; }}
   html body .date-block {{ flex-basis: calc((100cqw - 2 * var(--date-peek) - {DATES - 1} * var(--date-gap)) / {DATES}) !important; }}
   html body .side-column {{ flex-basis: {SIDE} !important; max-width: {SIDE} !important; }}
   html body .calendar-layout {{ gap: 1rem !important; }}
@@ -155,6 +157,23 @@ for (let number = 1; number <= 11; number++) {{
 layer.append(grid);
 document.body.append(layer);"""
 
+# Her alignment (7 Dec, a mockup): the tabs, the title and the list names start where the text inside a panel starts,
+# 1rem in from column 1. The lists of Invites get a panel like the calendar's.
+ALIGN = """(() => {
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const target = 6.5 * rem;
+  const lists = document.querySelector('.inv .lists'); if (lists) lists.classList.add('glass');
+  const textLeft = (element) => { const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) { if (!node.textContent.trim()) continue;
+      const range = document.createRange(); range.selectNodeContents(node); const box = range.getBoundingClientRect();
+      if (box.width > 0) return box.left; } return null; };
+  const shift = (element) => { if (!element) return; const left = textLeft(element); if (left === null) return;
+    element.style.transform = `translateX(${target - left}px)`; };
+  shift(document.querySelector('.section-tabs'));
+  for (const title of Array.from(document.querySelectorAll('.step-head .period-title'))) shift(title);
+  for (const name of Array.from(document.querySelectorAll('.inv .il > h2'))) shift(name.firstElementChild);
+})()"""
+
 shoot.serve(build, 8826)
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
@@ -175,6 +194,7 @@ with sync_playwright() as playwright:
                 page.evaluate("document.querySelector('.prediction-dates')?.scrollBy({left: 2000})")
             page.evaluate("window.dispatchEvent(new Event('resize'))")
             page.wait_for_timeout(1500); page.clock.run_for(1000)
+            page.evaluate(ALIGN)
             page.evaluate(OVERLAY)
             page.screenshot(path=f'{out}/{name}-{screen}.png')
         page.close()
