@@ -49,8 +49,8 @@ Follows the standards; this file holds what is particular to Fortress.
 
 ## Phase
 
-- On a phone the way back to the phase being played sits under the card, in the middle, and stays (her, 7 Dec: it
-  covered the card's words; "just put them underneath on the phone").
+- On a phone the way back to the phase being played sits under the card, at its left or right edge (the side the
+  phase went off), and stays (her, 7 Dec: "just put them underneath", "align it to the left or the right").
 
 - The Phase tab opens on the phase being played, to look at only: no arrows, no
   picking, no "for the state". Swiping moves to the phase before or after (into the

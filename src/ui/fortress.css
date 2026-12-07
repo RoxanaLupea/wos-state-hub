@@ -334,10 +334,13 @@
   .fort-phase-row .fort-spot-holders { gap: 3px; }
   .fort-phase-row .fort-spot-arrow { font-size: 13px; }
 }
-/* On a phone the way back sits under the card, in the middle (Roxanne, 7 Dec: it covered the card's words; "just put
-   them underneath on the phone"). Covering nothing, it stays. */
+/* On a phone the way back sits under the card, at its left or right edge, the side the phase being played went off
+   (Roxanne, 7 Dec: it covered the card's words; "just put them underneath on the phone", aligned "to the left or the
+   right"). Covering nothing, it stays. */
 @media (max-width: 999px) {
-  .fort-phase-row > .next-transfer-tab[data-shown="phone"] { position: static; justify-self: center; margin-top: 12px; }
+  .fort-phase-row > .next-transfer-tab[data-shown="phone"] { position: static; margin-top: 12px; }
+  .fort-phase-row > .next-transfer-tab[data-shown="phone"].on-left { justify-self: start; }
+  .fort-phase-row > .next-transfer-tab[data-shown="phone"].on-right { justify-self: end; }
 }
 /* The totals under the season on a phone, with the side room and spacing the Rewards page had (a work page's). */
 .fort-totals { display: flex; flex-direction: column; gap: 34px; padding: 18px 16px 28px; }

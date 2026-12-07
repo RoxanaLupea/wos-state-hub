@@ -263,8 +263,12 @@ function placeWayBack(back: HTMLElement, strip: HTMLElement, next: HTMLElement, 
   back.hidden = !isLeft && !isRight;
   back.classList.toggle('on-left', isLeft);
   back.classList.toggle('on-right', isRight);
+  // Only a computer has the side arrows; on a phone the tab stays on the page itself, which shows it (the phone hides the
+  // arrows' box, and the tab with it).
+  const computer = window.matchMedia('(min-width: 1000px)').matches;
   const side = page.querySelector<HTMLElement>(`.prediction-side.${isRight ? 'right' : 'left'}`);
-  if (side && (isLeft || isRight) && back.parentElement !== side) side.append(back);
+  if (computer && side && (isLeft || isRight) && back.parentElement !== side) side.append(back);
+  if (!computer && back.parentElement !== page) page.append(back);
 }
 
 function showStripFades(strip: HTMLElement): void {
