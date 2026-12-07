@@ -16,7 +16,7 @@ reverting what she calls bad) is in Claude's memory and is not repeated here.
    database copy with tools/render/fetch-data.sql into tools/render/data/main.json (never commit it), run
    `bash tools/render/rebuild.sh /tmp/rb`, then use tools/render/page.py (open_site, click) with
    RENDER_USER_ID=1096141f-8fab-4476-9b28-f707e86731da to see the site as she does. Phone 384 x 832 at scale
-   2.8125; her laptop 1536 x 864 at 1.25; her monitor 2560 x 1440 at 1.
+   2.8125; her laptop 1920 x 1080 at 1 (Windows scale 100%, her settings 7 Dec; the browser window is about 1864 x 950); her monitor 2560 x 1440 at 1.
 5. Connectors stay off. Ask her to switch one on when needed: Jira (cloudId 60a08eef-fc1d-44cc-92ba-072907f5e96a,
    project WSH) only to close and open tickets, Claude in Chrome only for investigating, Google Sheets only when she
    asks. Google Drive when she asks (her, 7 Dec: "if i ask you to use it you do it").
