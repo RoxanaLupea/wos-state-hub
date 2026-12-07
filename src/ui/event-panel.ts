@@ -1695,15 +1695,13 @@ function targetLine(rows: RewardRow[]): string {
       .join('') + '</div></div>' : '';
 }
 
-// The festivals' daily missions (Kasia's Wish House, Penguin Park, Lost Loot, Ice Bomb Frenzy) drawn as every event's
-// Missions: the mission's name, its rewards as item tiles under it (her, 6 Dec: "they should be items"), so an item
-// with no picture yet still shows as a "?" tile with its name instead of a bare number.
+// Missions one on a line, as the points lists, each paying small icons and their counts (Kasia's Wish House, Roxanne
+// 1 Dec 20:54); Penguin Park's, Lost Loot's and Ice Bomb Frenzy's daily missions the same.
 function missionLines(partId: string): string {
-  const missions = rowsByLabel(rewardsOf(partId, 'missions'));
-  if (!missions.length) return '';
-  return '<div class="mission-list">' + missions.map(([name, rows]) =>
-    `<div class="mission-row"><span class="mission-name">${escapeForPage(name)}</span>` +
-    `<span class="reward-items">${rows.map(rewardTile).join('')}</span></div>`).join('') + '</div>';
+  return rowsByLabel(rewardsOf(partId, 'missions')).map(([name, rows]) =>
+    `<div class="points-row"><span>${escapeForPage(name)}</span><span class="points-value mission-pay">` +
+    rows.map(row => `${itemPicture(row.itemId, 'mission-icon')}×${escapeForPage(rewardAmount(row.quantity))}`).join(' ') +
+    '</span></div>').join('');
 }
 
 // The Symphony board of the festivals (Fertile Symphony, Christmas Symphony), built once. Christmas: the missions stand in
