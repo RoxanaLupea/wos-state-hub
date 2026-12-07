@@ -66,6 +66,32 @@ Her decisions on the frame (7 Dec), in her words; the details marked open are st
   title in that row is written like the open tab (her: "the December is much bigger than the tabs and very
   different"): the tabs' type, in the section's colour. Text in the row and in panels starts 1rem in from column 1.
 
+## Page templates on a computer (7 Dec, being sorted with her)
+
+27 pages (shell.ts): Calendar (Week, Month, Year); Fortress Phase, Season, Rewards; Transfers Timeline, Invites,
+Records; Event: SvS Side by side, Attendance, Plan, Rules, and for other events Availability, Roster, Plan; State
+Overview, Leaderboards; My alliance Times, Members, Results; Map Territory, Facilities; Admin Compare, Settings,
+Roles, Alliance requests; the player page (sign in, profile); Submissions.
+
+Decided by her:
+- Main area and side panel, 8+3: Calendar and Invites.
+- Transfers Timeline: the dates over the columns, arrows in the edges (above).
+- Equal parts with the 1rem gap (above): Records in halves (two transfers side by side), SvS Side by side in 4.
+- Fortress Phase: a carousel (one phase's cards, the arrows in the edges).
+- Fortress Season and Rewards become one page, Season left and the reward tables right: "6+5, or 7+4" (which, open).
+  What they hold (code, 7 Dec): Season, 16 rows (12 forts, 4 strongholds) by the building names and 8 phases, each
+  cell a reward tile, the alliance pill and the reward's name on two lines. Rewards, two tables (forts, strongholds),
+  alliances down the side and one equal column per reward: 9 for forts, 6 for strongholds in the catalog
+  (fort-rewards.json; hero shards follow the generation, so a season may differ). At her laptop at 125%, one column
+  is 104px; 6+5 gives 704 + 600px, 7+4 gives 808 + 496px.
+
+Not decided; Claude's reading from the code, for her to settle:
+- Full 11 columns: State Leaderboards, Admin Compare (two states), Submissions (three columns), SvS Plan and Rules
+  (the castle map), Map Territory and Facilities; and card pages, more cards to a row on a wider screen (rule 3):
+  State Overview, My alliance Times, Members, Results, SvS Attendance.
+- One narrow column for forms: the player page, Admin Settings, Roles, Alliance requests.
+- Not known from the code: the other events' Availability, Roster and Plan (old style forms, work.md).
+
 ## Invites on a computer (7 Dec, a mockup being corrected with her; nothing built)
 
 Mockup: tools/render/eight-three-trial.py (THREE_ROWS=1 for three rows in each table, so the three heads show on one
