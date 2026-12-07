@@ -167,7 +167,7 @@ TRIAL = BASE + f"""
   html body .toolbar .period-title {{ font-size: 0.875rem !important; font-weight: 800 !important; text-transform: uppercase !important;
     letter-spacing: 0.07em !important; color: var(--section) !important; line-height: 1 !important; }}
   html body .toolbar .view-icon {{ height: 2rem !important; padding-top: 0 !important; padding-bottom: 0 !important; display: inline-flex !important; align-items: center !important; }}
-  html body .toolbar .quiet-button, html body .toolbar .time-word, html body .section-side .tops .edit-button, html body .fp-head .edit-button, html body .section-side .filter-check,
+  html body .toolbar .quiet-button, html body .toolbar .time-word, html body .section-side .tops .edit-button, html body .section-side .filter-check,
   html body .section-side .segmented {{ height: 2rem !important; min-height: 2rem !important; font-size: 0.9375rem !important; font-weight: 800 !important;
     display: inline-flex !important; align-items: center !important; box-sizing: border-box !important; }}
   html body .section-side .segmented > button {{ height: 100% !important; font-size: 0.9375rem !important; font-weight: 800 !important; padding: 0 0.75rem !important; }}
@@ -249,11 +249,13 @@ TRIAL = BASE + f"""
   html body .fp-title {{ font-size: 0.875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--section); line-height: 1; margin-left: 2rem; }}
   html body .section-tab {{ border-bottom-width: 0.125rem !important; }}
   html body .edit-button .edit-icon {{ width: 1.125rem !important; height: 1.125rem !important; }}
-  html body .fp-drafts {{ flex: 1 1 auto; flex-wrap: nowrap !important; justify-content: space-between; margin-left: 1.5rem; gap: 1.25rem !important; }}
-  html body .fp-drafts .work-choices {{ flex-wrap: nowrap; gap: 0 1rem; }}
-  html body .fp-drafts .work-choice, html body .fp-drafts .row-word, html body .fp-drafts .quiet-word {{ font-size: 0.875rem !important; }}
-  html body .fp-drafts .bt-draft-acts {{ align-items: center; gap: 1rem; }}
-  html body .fp-drafts .line-icon {{ width: 1rem; height: 1rem; }}
+  /* The SvS drafts bar exactly as it is drawn there (battle-common.css, data-table.css), its pixels in rem so it grows
+     with the screen: 22px between its parts, 16px between the drafts, 18px between the actions, 12.5px words. */
+  html body .fp-drafts {{ margin-left: 1.375rem; gap: 0.375rem 1.375rem !important; flex-wrap: nowrap !important; }}
+  html body .fp-drafts .work-choices {{ gap: 0.125rem 1rem !important; flex-wrap: nowrap; }}
+  html body .fp-drafts .bt-draft-acts {{ gap: 1.125rem !important; align-items: center; }}
+  html body .fp-drafts .work-choice, html body .fp-drafts .row-word, html body .fp-drafts .quiet-word {{ font-size: 0.78125rem !important; }}
+  html body .fp-drafts .line-icon {{ width: 0.9375rem; height: 0.9375rem; }}
   html body .fp-side > .fort-palette {{ margin: 0 !important; flex: none; }}
   html body .fp-tops {{ margin-left: auto; margin-right: calc({REWARDS} + 1rem); display: inline-flex; gap: 0.75rem; }}
   /* Editing in place: each alliance a dropdown, the pill with its caret. */
