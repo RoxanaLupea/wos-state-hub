@@ -101,13 +101,13 @@ TRIAL = BASE + f"""
   html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 .view-icons {{ display: none !important; }}
   html body:not(#none):not(#none) .inv .il:not(.in-card *) > .ic {{ margin-left: 1rem !important; margin-right: 1rem !important; display: grid !important;
     grid-template-columns: 3rem minmax(8rem, 1fr) 4.5rem 9.75rem 14rem 4.5rem 7.25rem !important; padding-left: 0.75rem !important; padding-right: 0.75rem !important;
-    grid-template-areas: "av who con troops vals pw st" !important; align-items: center !important; column-gap: 0.75rem !important; }}
+    grid-template-areas: "av who con troops vals pw st" !important; align-items: center !important; column-gap: 0.75rem !important;
+    min-height: 0 !important; padding-top: 0.375rem !important; padding-bottom: 0.375rem !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .grp {{ display: none !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .av {{ grid-area: av !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) > * {{ margin: 0 !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .who {{ grid-area: who !important; justify-self: stretch !important; text-align: left !important; min-width: 0; }}
-  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .who .pw {{ font-size: 0 !important; }}
-  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .who .pw .pst {{ font-size: 0.8125rem !important; margin: 0 !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .who .pw {{ display: none !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .cfc, html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .cn, html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .cstc {{ display: none !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .side, html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .line2 {{ display: contents !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) .side > .con {{ grid-area: con !important; justify-self: start !important; position: static !important; }}
@@ -124,17 +124,17 @@ TRIAL = BASE + f"""
      column names in it; Add and Edit in the tabs row; the side card rebuilt in her order (SIDE_CARD below). */
   html body:not(#none):not(#none) .inv .lhead:not(.in-card *) {{ display: none !important; }}
   html body:not(#none):not(#none) .inv .lists:not(.in-card *) {{ padding-top: 0 !important; overflow: hidden auto; }}
-  html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 {{ display: block !important; margin: 0 0 0.5rem !important; padding: 0.625rem 1.75rem 0.5rem !important;
+  html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 {{ display: block !important; margin: 0 0 0.25rem !important; padding: 0.375rem 1.75rem 0.3125rem !important;
     border: none !important; color: #1b1a22 !important; text-align: center;
     background: linear-gradient(180deg, color-mix(in srgb, var(--lc) 86%, white 14%), color-mix(in srgb, var(--lc) 88%, black 12%)) !important; }}
-  html body:not(#none):not(#none) .inv .il:not(.in-card *) + .il > h2 {{ margin-top: 1rem !important; }}
-  html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 > span:first-child {{ color: #1b1a22 !important; font-size: 0.9375rem; letter-spacing: 0.08em; }}
+  html body:not(#none):not(#none) .inv .il:not(.in-card *) {{ border-radius: 1rem; overflow: hidden; margin: 0 0 1rem !important; padding: 0 0 0.5rem !important;
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.10); }}
+  html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 > span:first-child {{ color: #1b1a22 !important; font-size: 0.875rem; letter-spacing: 0.08em; line-height: 1.3; }}
   html body:not(#none):not(#none) .inv .il > h2 .band-cols {{ display: grid; grid-template-columns: 3rem minmax(8rem, 1fr) 4.5rem 9.75rem 14rem 4.5rem 7.25rem;
-    column-gap: 0.75rem; margin-top: 0.25rem; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.06em; color: rgba(27, 26, 34, 0.72); text-transform: uppercase; }}
+    column-gap: 0.75rem; margin-top: 0.0625rem; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.06em; color: rgba(27, 26, 34, 0.72); text-transform: uppercase; }}
   html body:not(#none):not(#none) .inv .il > h2 .band-cols .three {{ display: grid; grid-template-columns: repeat(3, 1fr); }}
-  html body:not(#none):not(#none) .inv .il > h2 .band-cols > span {{ text-align: left; }}
+  html body:not(#none):not(#none) .inv .il > h2 .band-cols > span {{ text-align: center !important; }}
   html body:not(#none):not(#none) .inv .il > h2 .band-cols > .three > span {{ text-align: center; }}
-  html body:not(#none):not(#none) .inv .il > h2 .band-cols > span:nth-child(6) {{ text-align: right; }}
   html body:not(#none):not(#none) .inv .il > h2 .band-cols > span:nth-child(7) {{ text-align: center; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) .vals > div {{ text-align: center !important; justify-self: stretch !important; min-width: 0; }}
   html body:not(#none):not(#none) .inv .lists:not(.in-card *) {{ scrollbar-gutter: auto !important; }}
@@ -146,10 +146,11 @@ TRIAL = BASE + f"""
   html body:not(#none):not(#none) .inv .tstat h3, html body:not(#none):not(#none) .inv .tstat .gcp i,
   html body:not(#none):not(#none) .inv .tstat .mgr-label, html body:not(#none):not(#none) .inv .tstat .sc .words {{ color: var(--card-label) !important; }}
   html body:not(#none):not(#none) .inv .tstat .cd-date {{ font-size: 1rem; font-weight: 700; margin-top: 0.125rem; color: var(--text, #e8ecf4); }}
-  html body:not(#none):not(#none) .inv .tstat .mgr-row {{ display: flex; justify-content: center; align-items: center; gap: 0.875rem; margin: 1.25rem 0 0.25rem; }}
+  html body:not(#none):not(#none) .inv .tstat .mgr-row {{ display: flex; justify-content: center; align-items: center; gap: 0.875rem; margin: 1.25rem auto 0; width: max-content; }}
+  html body:not(#none):not(#none) .inv .tstat .mgr-row .mgr-line {{ align-items: center !important; }}
   html body:not(#none):not(#none) .inv .tstat .mgr-label {{ font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; text-align: right; line-height: 1.25; }}
   html body:not(#none):not(#none) .inv .tstat .mgr-row .mgr-line {{ margin: 0 !important; }}
-  html body:not(#none):not(#none) .inv .tstat .tgc {{ display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.25rem 0 0.5rem; }}
+  html body:not(#none):not(#none) .inv .tstat .tgc {{ display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.25rem 0 0; }}
   html body:not(#none):not(#none) .inv .tstat .tgc > div {{ display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }}
   html body:not(#none):not(#none) .inv .tstat .tgc i {{ font-style: normal; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--card-label); }}
   html body:not(#none):not(#none) .inv .tstat .tgc b {{ font-size: 1.125rem; white-space: nowrap; }}
@@ -158,8 +159,14 @@ TRIAL = BASE + f"""
   html body:not(#none):not(#none) .inv .tstat .sg {{ display: grid !important; grid-template-columns: repeat(3, 1fr) !important; justify-items: center; row-gap: 1rem !important; }}
   html body:not(#none):not(#none) .inv .tstat .sc {{ display: flex !important; flex-direction: column !important; align-items: center !important; gap: 0.25rem; }}
   html body:not(#none):not(#none) .inv .tstat .sc > b {{ order: 2; color: var(--text, #e8ecf4) !important; font-size: 1.5rem; }}
-  html body:not(#none):not(#none) .inv .tstat .sg > .sc:nth-child(2) > b {{ color: #f07a86 !important; }}
   html body:not(#none):not(#none) .inv .tstat .sc > .stc {{ order: 1; }}
+  /* Every column centred, the head's names and the rows' values alike (her, 7 Dec). */
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .who {{ justify-self: center !important; text-align: center !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .who > * {{ justify-content: center !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .side > .con {{ justify-self: center !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .line2 > .troops {{ justify-self: center !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .cpw {{ justify-self: center !important; text-align: center !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .av {{ justify-self: center !important; }}
   html body .date-block {{ flex-basis: calc((100cqw - 2 * var(--date-peek) - {DATES - 1} * var(--date-gap)) / {DATES}) !important; }}
   html body .side-column {{ flex-basis: {SIDE} !important; max-width: {SIDE} !important; }}
   html body .calendar-layout {{ gap: 1rem !important; }}
@@ -205,7 +212,7 @@ SIDE_CARD = """(() => {
   const date = document.querySelector('.inv .lhead .period-title')?.textContent.trim() ?? '';
   const tops = document.querySelector('.inv .lhead .tops'); const tabsRow = document.querySelector('.section-side');
   if (tops && tabsRow) tabsRow.insertBefore(tops, document.querySelector('.section-tabs').nextSibling);
-  const labelColour = getComputedStyle(card.querySelector('.gcp i')).color; card.style.setProperty('--card-label', labelColour);
+  card.style.setProperty('--card-label', getComputedStyle(card.querySelector('.cd-ph')).color);
   const head = card.querySelector('.cd'); const value = head.querySelector('.cd-v');
   const dateLine = document.createElement('div'); dateLine.className = 'cd-date'; dateLine.textContent = date; value.after(dateLine);
   const group = head.querySelector('.gcp > div:first-child b')?.textContent ?? ''; const cap = head.querySelector('.gcp > div:last-child b')?.textContent ?? '';
@@ -221,7 +228,7 @@ SIDE_CARD = """(() => {
   for (const list of Array.from(document.querySelectorAll('.inv .il > h2'))) {
     list.querySelector('.hr')?.remove();
     const columns = document.createElement('div'); columns.className = 'band-cols';
-    columns.innerHTML = '<span></span><span style="text-align:left">Player</span><span>Contact</span><span>Troops</span>'
+    columns.innerHTML = '<span></span><span>Player</span><span>Contact</span><span>Troops</span>'
       + '<span class="three"><span>Kills</span><span>Labyrinth</span><span>Score</span></span><span>Power</span><span>Status</span>';
     list.append(columns);
   }
@@ -232,7 +239,6 @@ SIDE_CARD = """(() => {
 ALIGN = """(() => {
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
   const target = 6.5 * rem;
-  const lists = document.querySelector('.inv .lists'); if (lists) lists.classList.add('glass');
   const textLeft = (element) => { const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) { if (!node.textContent.trim()) continue;
       const range = document.createRange(); range.selectNodeContents(node); const box = range.getBoundingClientRect();
