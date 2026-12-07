@@ -105,7 +105,7 @@ import {
 } from './ui/working-pages.ts';
 import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.ts';
 import { evenColour } from './ui/even-colour.ts';
-import { FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, pageById, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
+import { FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, pageById, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
 import { pagePlan } from './ui/page-plan.ts';
 import { battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, svsPlanMarkup, type BattleContext } from './ui/battle-planning.ts';
 import { playerPage } from './ui/player-page.ts';
@@ -910,37 +910,40 @@ function openEventMarkup(key: string, day: number, myAllianceIds: string[]): str
         one.allianceIds.includes(view.myAllianceId ?? '') && one.startMinute <= nowMinute())
       .map(one => String(one.groupNumber ?? 1)).sort() : []
   };
+  // A guest sees the event's own info and packs only: no alliance times, legions, results, plans or own entries
+  // (Roxanne, 7 Dec).
+  const isGuest = person === null;
   return eventPanel(occurrence, {
     tree, day, dayOfEvent: dayInEvent,
-    allianceTags: occurrence.allianceIds.length
+    allianceTags: !isGuest && occurrence.allianceIds.length
       ? ' · ' + occurrence.allianceIds.filter(id => myAllianceIds.includes(id)).map(allianceTag).join(', ')
       : '',
-    allianceTimes,
+    allianceTimes: isGuest ? [] : allianceTimes,
     allianceTagsOf: other => other.allianceIds.filter(id => myAllianceIds.includes(id))
       .map(allianceTag).join(', '),
     rewardView: view.rewardView,
     changeNote: occurrence.note,
     backToDay: view.openedFromDay,
     openTab: view.openInfoTab,
-    headPencils: headPencilsOf(occurrence) + addResultsHead(resultsOptions),
-    tierLineHtml: tierLineOf(occurrence),
+    headPencils: headPencilsOf(occurrence) + (isGuest ? '' : addResultsHead(resultsOptions)),
+    tierLineHtml: isGuest ? '' : tierLineOf(occurrence),
     editFormHtml: headFormOf(occurrence),
-    fortBattlesHtml: occurrence.eventTypeId === 'fortress-battles'
+    fortBattlesHtml: !isGuest && occurrence.eventTypeId === 'fortress-battles'
       ? fortBattlesHtmlOf(occurrence.startDay, occurrence.endDay, myAllianceIds) : '',
-    resultsHtml: resultsTab(resultsOptions),
-    tabActions: { results: resultsTabActions(resultsOptions) },
-    firstRowPlan: wholeEvent?.eventTypeId === 'svs' ? svsOpponentRow(resultsOptions.runDate) : planFirstRow({
+    resultsHtml: isGuest ? '' : resultsTab(resultsOptions),
+    tabActions: isGuest ? {} : { results: resultsTabActions(resultsOptions) },
+    firstRowPlan: isGuest ? undefined : wholeEvent?.eventTypeId === 'svs' ? svsOpponentRow(resultsOptions.runDate) : planFirstRow({
       eventTypeId: occurrence.eventTypeId, allianceId: view.myAllianceId, note: planNoteOf(occurrence.eventTypeId),
       mayEdit: Boolean(view.myAllianceId) && leadsAlliance(person, view.myAllianceId as string),
       isEditing: view.editing === planNoteEdit(occurrence.eventTypeId)
     }),
     wholeEvent,
-    timesAt: times ? {
+    timesAt: times && !isGuest ? {
       label: times.label, head: allianceTimesHead(times.options, EDIT_ICON),
       rows: (line, dot) => allianceTimesRows(times.options, line, dot)
     } : undefined,
-    timesAskHtml: times ? allianceTimesAsk(times.options) : '',
-    personalHtml: eventTypeById(occurrence.eventTypeId)?.noPersonalEntry ? '' : personalEntryForm({
+    timesAskHtml: times && !isGuest ? allianceTimesAsk(times.options) : '',
+    personalHtml: isGuest || eventTypeById(occurrence.eventTypeId)?.noPersonalEntry ? '' : personalEntryForm({
       occurrence, category: categoryOf(occurrence.eventTypeId), userId: person?.userId ?? null,
       entries: person ? rowsOf('personal_entries') : []
     }),
@@ -1255,7 +1258,7 @@ function leaderboardsMarkup(mode: BoardsMode): string {
 function openSubPageId(): string {
   if (view.openSubPage) return view.openSubPage;
   const page = pageById(view.openPage);
-  return page ? shownSubPages(page, currentEventTypeId(), isAdmin(person))[0]?.id ?? '' : '';
+  return page ? shownSubPages(page, currentEventTypeId(), isAdmin(person), person === null)[0]?.id ?? '' : '';
 }
 
 // The open leaderboards page's own filter.
@@ -2020,7 +2023,7 @@ function openSection(pageId: string): void {
   view.openPage = pageId;
   const kept = view.openSubPages.get(pageId) ?? '';
   const page = pageById(pageId);
-  view.openSubPage = kept && page && shownSubPages(page, currentEventTypeId(), isAdmin(person)).some(sub => sub.id === kept)
+  view.openSubPage = kept && page && shownSubPages(page, currentEventTypeId(), isAdmin(person), person === null).some(sub => sub.id === kept)
     ? kept : '';
 }
 
@@ -2523,6 +2526,12 @@ function scrollToMarkedRow(app: HTMLElement): void {
 }
 
 function drawPage(app: HTMLElement): void {
+  // A guest who lands on a page that is not for guests (a link, or the page looked at last) goes to the section's
+  // first page for guests, or to the calendar (Roxanne, 7 Dec: "hide them on the ui too for guests").
+  if (!person && !guestMayOpen(view.openPage, view.openSubPage)) {
+    if (guestMayOpen(view.openPage, '')) view.openSubPage = '';
+    else { view.openPage = 'calendar'; view.openSubPage = ''; }
+  }
   const range = viewRange();
   if (person) readGameDataOfMyAccounts();
   // The alliance of the account the player is on becomes "my alliance" once the game
@@ -2545,7 +2554,8 @@ function drawPage(app: HTMLElement): void {
     accountMenu: person ? accountMenu(isAdmin(person), submissionsDot(), installOffered(), availabilityMenuItem()) : null,
     menuDot: submissionsDot() || availabilityDot(),
     eventTypeId: currentEventTypeId(),
-    adminTab: comparesStates(person)
+    adminTab: comparesStates(person),
+    isGuest: person === null
   });
   // The open section's colour goes on the page's root, so the band, the page and any
   // pop-up over it all take it.
@@ -2586,7 +2596,7 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'admin' && subPage === 'compare' && comparesStates(person) ? leaderboardsMarkup('compare') :
       view.openPage === 'state'
         ? '<div class="work-page">' + statePage({ stateNumber: STATE_NUMBER, alliances: alliancesStillHere(alliances), schedules }) +
-          svsHistorySection(workContext()) + sunfireHistorySection(workContext()) + '</div>' :
+          (person ? svsHistorySection(workContext()) + sunfireHistorySection(workContext()) : '') + '</div>' :
       view.openPage === 'alliance' && subPage === 'times'
         ? allianceOverviewPage(workContext(), allianceFamilyOf(viewedAllianceId()), schedules) :
       view.openPage === 'transfers' && subPage === 'timeline' ? predictionsMarkup() :
@@ -2602,7 +2612,8 @@ function drawPage(app: HTMLElement): void {
           caret: document.activeElement.selectionStart ?? document.activeElement.value.length } : null;
     app.innerHTML = bar +
       `<main class="page" data-section="${view.openPage}">` +
-      `${sectionNav(view.openPage, subPage, pageControls(view.openPage, subPage), currentEventTypeId(), isAdmin(person))}` +
+      `${sectionNav(view.openPage, subPage, pageControls(view.openPage, subPage), currentEventTypeId(), isAdmin(person),
+        person === null)}` +
       `${built || pagePlan(view.openPage, subPage)}</main>`;
     if (typing) {
       const box = Array.from(app.querySelectorAll<HTMLInputElement>(`[data-compare-state="${typing.index}"]`))

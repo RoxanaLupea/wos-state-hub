@@ -17,6 +17,8 @@ export interface SubPage {
   notFor?: string;
   // A page only admins see (the Admin section's own pages, apart from Compare).
   adminOnly?: boolean;
+  // A page a guest (not signed in) sees too.
+  forGuests?: boolean;
 }
 export interface Page {
   id: string;
@@ -26,22 +28,27 @@ export interface Page {
   eventTypeId?: string;
   // The pages inside this section, shown in the row under the top bar.
   pages: SubPage[];
+  // A section a guest (not signed in) sees too, with only its pages marked forGuests.
+  forGuests?: boolean;
 }
 
 // The big sections, in the order they sit in the top bar. The event section is named
 // after whatever is running, so its label is filled in when the page is drawn.
+// A guest (not signed in) sees only what is marked forGuests (Roxanne, 7 Dec: "the site is public"): the calendar
+// with the events' own info and packs, the Fortress week and season rewards with no alliance attached, the transfers
+// timeline, the State without leaderboards. No current event, My alliance or Map.
 export const PAGES: Page[] = [
-  { id: 'calendar', label: 'Calendar', pages: [] },
+  { id: 'calendar', label: 'Calendar', pages: [], forGuests: true },
   {
-    id: 'fortress', label: 'Fortress', eventTypeId: 'fortress-battles', pages: [
-      { id: 'phase', label: 'Phase' },
-      { id: 'season', label: 'Season' },
+    id: 'fortress', label: 'Fortress', eventTypeId: 'fortress-battles', forGuests: true, pages: [
+      { id: 'phase', label: 'Phase', forGuests: true },
+      { id: 'season', label: 'Season', forGuests: true },
       { id: 'rewards', label: 'Rewards' }
     ]
   },
   {
-    id: 'transfers', label: 'Transfers', eventTypeId: 'transfer', pages: [
-      { id: 'timeline', label: 'Timeline' },
+    id: 'transfers', label: 'Transfers', eventTypeId: 'transfer', forGuests: true, pages: [
+      { id: 'timeline', label: 'Timeline', forGuests: true },
       { id: 'invites', label: 'Invites' },
       { id: 'records', label: 'Records' }
     ]
@@ -63,7 +70,8 @@ export const PAGES: Page[] = [
     ]
   },
   // The state at a glance, and its leaderboards (Roxanne, 29 Nov).
-  { id: 'state', label: 'State', pages: [{ id: 'overview', label: 'Overview' }, { id: 'leaderboards', label: 'Leaderboards' }] },
+  { id: 'state', label: 'State', forGuests: true,
+    pages: [{ id: 'overview', label: 'Overview', forGuests: true }, { id: 'leaderboards', label: 'Leaderboards' }] },
   {
     // The alliance's own pages (Roxanne, 3 Dec): Times is its card (logo, name, leader, event times), Members its
     // members as cards. Academies and Opponents are hidden for now, not deleted ("just hide it for now ... Ask me
@@ -97,10 +105,23 @@ export const ADMIN_PAGE: Page = {
 };
 
 // The pages a section shows now: a page that belongs to one event only shows while the section is about it, an admin's
-// page only to admins.
-export function shownSubPages(page: Page, eventTypeId: string | null, isAdmin = true): SubPage[] {
+// page only to admins, and to a guest only the pages marked forGuests.
+export function shownSubPages(page: Page, eventTypeId: string | null, isAdmin = true, isGuest = false): SubPage[] {
   return page.pages.filter(sub => (!sub.onlyFor || sub.onlyFor === eventTypeId) && (!sub.notFor || sub.notFor !== eventTypeId) &&
-    (!sub.adminOnly || isAdmin));
+    (!sub.adminOnly || isAdmin) && (!isGuest || Boolean(sub.forGuests)));
+}
+
+// The sections in the top bar: a guest gets only those marked forGuests.
+export function shownSections(isGuest: boolean): Page[] {
+  return isGuest ? PAGES.filter(page => page.forGuests) : PAGES;
+}
+
+// Whether a guest may open this section and page (an empty page id is the section's first page).
+export function guestMayOpen(pageId: string, subPageId: string): boolean {
+  if (pageId === 'player') return true;
+  const page = PAGES.find(one => one.id === pageId);
+  if (!page?.forGuests) return false;
+  return !subPageId || page.pages.length === 0 || page.pages.some(sub => sub.id === subPageId && sub.forGuests);
 }
 
 export function pageById(id: string): Page | undefined {
@@ -135,6 +156,8 @@ export interface TopBarOptions {
   eventTypeId: string | null;
   // The Admin tab at the end, for admins and those let compare states.
   adminTab?: boolean;
+  // Not signed in: only the sections a guest sees.
+  isGuest?: boolean;
 }
 
 // The Calendar's own logo; the other sections borrow their event's.
@@ -164,7 +187,8 @@ function openTab(page: Page, options: TopBarOptions): string {
 }
 
 export function topBar(options: TopBarOptions): string {
-  const tabs = (options.adminTab ? PAGES.concat(ADMIN_PAGE) : PAGES).map(page => {
+  const sections = shownSections(Boolean(options.isGuest));
+  const tabs = (options.adminTab ? sections.concat(ADMIN_PAGE) : sections).map(page => {
     const isOpen = page.id === options.openPage;
     const label = page.id === 'event' ? options.eventLabel : page.label;
     return `<button type="button" class="nav-tab" data-page="${page.id}"` +
@@ -198,10 +222,10 @@ export function topBar(options: TopBarOptions): string {
 // controls. A section with only one page has no row. The section's name and logo are in
 // the band above, so the row does not repeat them.
 export function sectionNav(pageId: string, openSubPage: string, controls = '', eventTypeId: string | null = null,
-  isAdmin = true): string {
+  isAdmin = true, isGuest = false): string {
   const page = pageById(pageId);
   if (!page || page.pages.length === 0) return '';
-  const pages = shownSubPages(page, eventTypeId, isAdmin);
+  const pages = shownSubPages(page, eventTypeId, isAdmin, isGuest);
   if (pages.length === 0) return '';
   // With no page named, the first one is the open one.
   const openId = openSubPage || pages[0].id;
