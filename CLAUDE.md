@@ -138,6 +138,11 @@ visible, not plain text dumped on the page. The look: notes/standards/page-style
    the entire site, this is the second time you make me redesign something cause you are developing for one screen
    but don't keep the ratios").
 5. Quick mockups first, built properly in the code only once she lands on an idea.
+6. An element she designed shows exactly as designed, unless she says otherwise. A bigger or smaller screen shows the
+   same page scaled up or down as a whole (the site-wide scale, src/ui/tokens.css): never stretched, re-laid out or
+   changed, and no width or size limit without her yes (her, 7 Dec: "Stop stretching them. Stop changing elements.
+   If I design an element, that's how that element will show, unless I tell you it should be different ... resize
+   them without changing them"; "none of them were confirmed by me").
 
 - Check every page before and after a change, in code first (panels.txt): nothing outside the change may move. Never change something she
   approved as a side effect; if a fix would touch an approved element elsewhere, say so and ask first.
