@@ -30,8 +30,13 @@ html body .inv.work-page.inset:not(.in-card *) { padding-left: 0 !important; pad
 """
 # The edges are a size token, 5.5rem: room for the arrow and the longest way-back tab ("Phase 4") with 1rem around it.
 # The 11 columns and their 10 gaps share what is left: 8 for the main area, 3 for the side panel.
+# How big everything is (7 Dec, to decide): SIZES=grow (from her laptop at 125%) or fixed (stays at the 125% size);
+# MAX=none or a width in px where the frame stops growing (an example, not a decision).
+SIZES = os.environ.get('SIZES', 'grow')
+MAX = os.environ.get('MAX', 'none')
+FRAME = '100vw' if MAX == 'none' else f'min(100vw, {MAX}px)'
 EDGE = '5.5rem'
-COLUMN = '((100vw - 11rem - 10rem) / 11)'
+COLUMN = f'(({FRAME} - 11rem - 10rem) / 11)'
 SIDE = f'calc({COLUMN} * 3 + 2rem)'
 MAIN = f'calc({COLUMN} * 8 + 7rem)'
 # The top bar's content: 'columns' runs from column 1 to column 11; 'full' runs to 1.5rem from the window's edges.
@@ -44,8 +49,17 @@ DATE_PEEK = f'calc({COLUMN} + 1rem)' if DATES == 5 else f'calc(({COLUMN} + 1rem)
 STEPS = [i / 8 for i in range(9)]
 FADE_IN = ', '.join(f'rgba(0, 0, 0, {x ** 2.2:.3f}) calc(var(--date-sliver) * {x:.3f})' for x in STEPS)
 FADE_OUT = ', '.join(f'rgba(0, 0, 0, {x ** 2.2:.3f}) calc(100% - var(--date-sliver) * {x:.3f})' for x in reversed(STEPS))
+# These two are put into TRIAL as they are, so their braces are single.
+SIZE_RULE = ''
+if SIZES == 'fixed':
+    SIZE_RULE = 'html { font-size: 16px !important; }'
+elif MAX != 'none':
+    SIZE_RULE = 'html { font-size: min(calc(100vw / 92.5), calc(100vh / 46.25), %.3fpx) !important; }' % (int(MAX) / 92.5)
+FRAME_RULE = '' if MAX == 'none' else 'html body .app { max-width: %spx !important; margin: 0 auto !important; }' % MAX
 TRIAL = BASE + f"""
 @media (min-width: 1000px) {{
+  {SIZE_RULE}
+  {FRAME_RULE}
   html body .app {{ padding-left: 0 !important; padding-right: 0 !important; }}
   html body .app > .top-bar, html body .app > main.page {{ padding-left: {EDGE} !important; padding-right: {EDGE} !important; box-sizing: border-box; }}
   html body .app > .top-bar {{ margin-left: 0 !important; margin-right: 0 !important; padding-left: {TOP_BAR_PADDING} !important; padding-right: {TOP_BAR_PADDING} !important; }}
@@ -53,8 +67,8 @@ TRIAL = BASE + f"""
      filters and the Invites lists end on column 8; the Timeline shows 5 dates over columns 2-10, and the dates either side
      peek in over one full column each and fade across it. */
   html body .step-controls > :first-child, html body .step-controls > :last-child {{ position: fixed !important; top: 50%; transform: translate(-50%, -50%); z-index: 30; }}
-  html body .step-controls > :first-child {{ left: calc({EDGE} / 2); }}
-  html body .step-controls > :last-child {{ left: calc(100vw - {EDGE} / 2); }}
+  html body .step-controls > :first-child {{ left: calc(50vw - {FRAME} / 2 + {EDGE} / 2); }}
+  html body .step-controls > :last-child {{ left: calc(50vw + {FRAME} / 2 - {EDGE} / 2); }}
   html body .toolbar {{ width: {MAIN} !important; max-width: {MAIN} !important; box-sizing: border-box; }}
   html body .inv .lists:not(.in-card *) {{ margin-right: -6px !important; }}
   html body .predictions-page {{ --date-peek: {DATE_PEEK} !important; }}
@@ -89,7 +103,7 @@ TRIAL = BASE + f"""
 # The columns drawn on top: the two half edges, 8 main columns, 3 side columns, each outlined and numbered.
 # The columns drawn on top of the page as thin lines, labelled in a strip at the bottom: the edges pink, 1-8 (main area) blue, 9-11 (side panel) orange.
 OVERLAY = f"""const layer = document.createElement('div');
-layer.style.cssText = 'position:fixed;inset:0;z-index:99999;pointer-events:none;';
+layer.style.cssText = 'position:fixed;top:0;bottom:0;left:50%;width:{FRAME};transform:translateX(-50%);z-index:99999;pointer-events:none;';
 const paint = (cell, colour, label) => {{
   cell.style.cssText += `border-left:1px solid rgba(${{colour}},0.7);border-right:1px solid rgba(${{colour}},0.7);box-sizing:border-box;`;
   const tag = document.createElement('div');
