@@ -10,6 +10,7 @@ import { dayFromText } from '../calendar/days.ts';
 import { dayMonthYearText } from './day-names.ts';
 import { escapeForPage } from './escape.ts';
 import { eventIcon } from './event-icon.ts';
+import { ARROW_LEFT, ARROW_RIGHT } from './shell.ts';
 
 export interface PredictionsOptions {
   // The dates on screen, in order, each with its own groups.
@@ -212,7 +213,13 @@ export function predictionsPage(options: PredictionsOptions): string {
       `<span class="tab-arrow" aria-hidden="true"></span>${escapeForPage(String(options.watchedState))}</button>`
     : '';
   const span = oursSpanOf(options);
+  // On a computer, the arrows on the sides, six dates a step, each with the way back under it when the next transfer
+  // went off its side (Roxanne, 7 Dec); layout-predictions.ts places them. A phone swipes.
+  const side = (where: string, step: number, label: string, icon: string) =>
+    `<div class="prediction-side ${where}"><button type="button" class="step-arrow" data-prediction-step="${step}"` +
+    ` aria-label="${label}">${icon}</button></div>`;
   return '<div class="predictions-page"><div class="prediction-dates"><div class="prediction-sheet">' +
     options.dates.map(one => dateBlock(one.date, one.groups, one.follows, options, span)).join('') +
-    '</div></div>' + backToNext + backToGroup + '</div>';
+    '</div></div>' + side('left', -1, 'Earlier dates', ARROW_LEFT) + side('right', 1, 'Later dates', ARROW_RIGHT) +
+    backToNext + backToGroup + '</div>';
 }

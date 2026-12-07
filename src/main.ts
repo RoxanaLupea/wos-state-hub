@@ -1045,11 +1045,15 @@ function fortressBoardMarkup(): string {
   // phase and have the card centered").
   const card = (battleDay: number, isSide: boolean, place: string) =>
     `<div class="fort-phase-card glass ${place}" style="${eventCardStyle('fortress-battles')}">${board(battleDay, isSide)}</div>`;
-  const arrow = (step: number, label: string, icon: string) =>
-    `<button type="button" class="step-arrow" data-fortress-step="${step}" aria-label="${label}">${icon}</button>`;
-  return '<div class="fort-phase-row">' + arrow(-1, 'Phase before', ARROW_LEFT) +
+  // On a computer each arrow carries the way back under it, on the side the phase being played went off, as on the
+  // Transfers Timeline (Roxanne, 7 Dec: "so then the fortress should go under the arrows too").
+  const computerWayBack = wayBack(1, 'computer');
+  const side = (step: number, label: string, icon: string, where: string) =>
+    `<div class="fort-phase-side ${where}"><button type="button" class="step-arrow" data-fortress-step="${step}"` +
+    ` aria-label="${label}">${icon}</button>${computerWayBack.includes(where === 'left' ? 'on-left' : 'on-right') ? computerWayBack : ''}</div>`;
+  return '<div class="fort-phase-row">' + side(-1, 'Phase before', ARROW_LEFT, 'left') +
     card(pickedDay - 7, true, 'before') + card(pickedDay, false, 'picked') + card(pickedDay + 7, true, 'after') +
-    arrow(1, 'Phase after', ARROW_RIGHT) + wayBack(1, 'computer') + wayBack(0, 'phone') + '</div>';
+    side(1, 'Phase after', ARROW_RIGHT, 'right') + wayBack(0, 'phone') + '</div>';
 }
 
 function fortProblemLine(): string {

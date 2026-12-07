@@ -295,3 +295,24 @@
 .next-transfer-tab.to-group.on-top { bottom: auto; }
 .next-transfer-tab.to-group .tab-arrow { transform: rotate(-45deg); margin: 0 0 3px 0; }
 .next-transfer-tab.to-group.on-top .tab-arrow { transform: rotate(135deg); margin: 3px 0 0 0; }
+
+/* The arrows on a computer, at the sides of the dates, six dates a step; each carries the way back to the next
+   transfer under it when the transfer went off its side (Roxanne, 7 Dec). Their height is set by
+   layout-predictions.ts: the middle of the dates, or of the screen when the dates are taller. A phone has no arrows;
+   its ways back float over the lists and fade 2 seconds after the dates stop moving. */
+.prediction-side { display: none; }
+@media (min-width: 1000px) {
+  .predictions-page { position: relative; }
+  .predictions-page > .prediction-dates { margin: 0 80px; }
+  .prediction-side {
+    position: absolute; z-index: 5; display: flex; justify-content: center; width: 80px; transform: translateY(-50%);
+  }
+  .prediction-side.left { left: 0; }
+  .prediction-side.right { right: 0; }
+  .prediction-side .next-transfer-tab { position: absolute; top: calc(100% + 10px); left: 50%; right: auto; bottom: auto;
+    width: max-content; transform: translateX(-50%); }
+}
+@media (max-width: 999px) {
+  .predictions-page .next-transfer-tab { transition: opacity .3s; }
+  .predictions-page:not(.tabs-awake) .next-transfer-tab { opacity: 0; pointer-events: none; }
+}

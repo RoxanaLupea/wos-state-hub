@@ -292,7 +292,7 @@
    side at 80% of its size, centred on it and a little quieter, with the arrows on the outer sides; the picked card
    fits the screen's height (Roxanne, 7 Dec). The phase being played is in the section's colour wherever it shows. */
 .fort-phase-row { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0 8px; }
-.fort-phase-row > .step-arrow, .fort-phase-card.before, .fort-phase-card.after { display: none; }
+.fort-phase-side, .fort-phase-card.before, .fort-phase-card.after { display: none; }
 .fort-phase-card { padding: 4px 14px 18px; }
 .fort-phase-title { position: relative; display: flex; justify-content: center; }
 .fort-phase-text { display: flex; flex-direction: column; align-items: center; gap: 3px; }
@@ -304,26 +304,25 @@
 /* The way back to the phase being played, as on the Transfers Timeline; the computer's and the phone's differ in
    what is out of sight. */
 .fort-phase-row { position: relative; padding-bottom: 0; }
-.fort-phase-row > .next-transfer-tab[data-shown="computer"] { display: none; }
+
 .fort-phase-row .fort-board:not(.glass) { --spots-width: 100%; }
 @media (min-width: 1000px) {
   .fort-phase-row {
-    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr) auto; align-items: center; gap: 0 18px;
+    grid-template-columns: 80px minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr) 80px; align-items: center; gap: 0 18px;
     margin: 0;
   }
-  .fort-phase-row > .step-arrow { display: inline-flex; grid-row: 1; }
-  .fort-phase-row > .step-arrow[data-fortress-step="-1"] { grid-column: 1; }
-  .fort-phase-row > .step-arrow[data-fortress-step="1"] { grid-column: 5; }
+  /* Each arrow with the way back under it, as on the Transfers Timeline: the arrow in the middle of the cards' height,
+     the tab hanging under it. */
+  .fort-phase-side { display: flex; justify-content: center; position: relative; grid-row: 1; }
+  .fort-phase-side.left { grid-column: 1; }
+  .fort-phase-side.right { grid-column: 5; }
+  .fort-phase-side .step-arrow { display: inline-flex; }
+  .fort-phase-side .next-transfer-tab { position: absolute; top: calc(100% + 10px); left: 50%; right: auto; bottom: auto;
+    width: max-content; transform: translateX(-50%); }
   .fort-phase-card.before, .fort-phase-card.picked, .fort-phase-card.after { grid-row: 1; }
   .fort-phase-card.before { grid-column: 2; }
   .fort-phase-card.picked { grid-column: 3; }
   .fort-phase-card.after { grid-column: 4; }
-  /* The way back sits under the side card it points past, lined up with that card's outer edge (Roxanne, 7 Dec). */
-  .fort-phase-row > .next-transfer-tab[data-shown="computer"] {
-    display: inline-flex; position: static; grid-row: 1; align-self: end; margin-bottom: 4px;
-  }
-  .fort-phase-row > .next-transfer-tab.on-left[data-shown="computer"] { grid-column: 2; justify-self: start; }
-  .fort-phase-row > .next-transfer-tab.on-right[data-shown="computer"] { grid-column: 4; justify-self: end; }
   .fort-phase-row > .next-transfer-tab[data-shown="phone"] { display: none; }
   .fort-phase-card.before, .fort-phase-card.after { display: block; zoom: 0.8; opacity: 0.75; transition: opacity .15s; }
   @media (hover: hover) { .fort-phase-card.before:hover, .fort-phase-card.after:hover { opacity: 0.95; } }
@@ -335,4 +334,10 @@
   .fort-phase-row .fort-spot-holders { gap: 3px; }
   .fort-phase-row .fort-spot-arrow { font-size: 13px; }
   .fort-phase-row .fort-phase-title { margin-top: 8px; }
+}
+/* On a phone the way back floats over the card and fades 2 seconds after the phase changes, as on the Transfers
+   Timeline. */
+@keyframes way-back-sleep { to { opacity: 0; pointer-events: none; } }
+@media (max-width: 999px) {
+  .fort-phase-row > .next-transfer-tab[data-shown="phone"] { animation: way-back-sleep .3s 2s forwards; }
 }
