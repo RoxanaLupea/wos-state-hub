@@ -18,7 +18,7 @@ file whenever something here changes. She tells you what to do next; do only tha
   Her review of the Christmas pages (6 Dec), fixed and live for her to check: the tab row keeps its place; the
   pop-up in each event's colour (Harvests keeps gold); sock numbers on the red; Magic Rings from the left line, seven
   on one line; Holiday Greetings centred with white labels (size kept, she said "too small", not confirmed); festival
-  daily missions as item tiles (Kasia's Wish House included); picture cache raised to v3 for the name card's old
+  daily missions back on her one-line template (7 Dec; Claude had changed them to tiles without asking); picture cache raised to v3 for the name card's old
   black copy on her phone; 23 Christmas items matched to ours (data/captures/christmas.md, to check against her
   screenshots). Still without a match: 1h speedup of unseen kind, gold chest (Penguin Park), gold chest with a scroll
   and a lock; no picture yet: shovel, snowflake points, snow globe, Aurora Express.
