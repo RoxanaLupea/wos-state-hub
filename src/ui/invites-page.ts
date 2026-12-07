@@ -579,7 +579,7 @@ export function invitesPage(context: InvitesContext): string {
     `<span class="ph-ctl">${listActions(context)}<button type="button" class="edit-button details-btn" aria-label="Details" data-invites-details>` +
     `${DETAILS_ICON}<span><span class="words">Details</span></span></button></span></div>`;
   // Computer: the date above the lists, with the arrows and the pin (stepHead, as on the calendar); Add and Edit on
-  // its line.
+  // its line, ending at column 8.
   const listHead = '<div class="lhead">' + stepHead({
     titleHtml: escapeForPage(dateText(shown.date)), stepAttribute: 'data-invites-step',
     nowAttribute: shown.isCurrent ? null : 'data-invites-current', nowLabel: 'Back to the current transfer',
@@ -600,7 +600,9 @@ export function invitesPage(context: InvitesContext): string {
     : profiled ? `<div class="leave-prompt sheet-wrap" data-invites-profile-close><div class="sheet profile-sheet">${profileCard(profiled, context, profileColour)}</div></div>` : '';
   const problem = state.problem && !state.popup ? `<p class="inv-problem">${escapeForPage(state.problem)}</p>` : '';
   return `<div class="work-page inv inset${state.editing ? ' editing' : ''}${dragging ? ' dragging' : ''}" data-invites-page>` +
-    `<div class="two"><div class="lists">${computer ? listHead : phoneTitle}${problem}${lists}</div>${side}</div>` +
+    // On a computer the date's row sits above the lists, not in them: it stays put while they scroll, and its arrows
+    // can leave for the frame's edges (the lists' fade would hide them).
+    `${computer ? listHead : ''}<div class="two"><div class="lists">${computer ? '' : phoneTitle}${problem}${lists}</div>${side}</div>` +
     sheet + popupMarkup(shown) + '</div>';
 }
 

@@ -306,12 +306,13 @@
 .prediction-side { display: none; }
 @media (min-width: 1000px) {
   .predictions-page { position: relative; }
-  .predictions-page > .prediction-dates { margin: 0 80px; }
+  /* The arrows sit in the frame's edges (Roxanne, 7 Dec): the dates take the whole main area. */
+  .predictions-page > .prediction-dates { margin: 0; }
   .prediction-side {
-    position: absolute; z-index: 5; display: flex; justify-content: center; width: 80px; transform: translateY(-50%);
+    position: absolute; z-index: 5; display: flex; justify-content: center; width: var(--edge); transform: translateY(-50%);
   }
-  .prediction-side.left { left: 0; }
-  .prediction-side.right { right: 0; }
+  .prediction-side.left { left: calc(-1 * var(--edge)); }
+  .prediction-side.right { right: calc(-1 * var(--edge)); }
   .prediction-side .next-transfer-tab { position: absolute; top: calc(100% + 10px); left: 50%; right: auto; bottom: auto;
     width: max-content; transform: translateX(-50%); }
 }
@@ -319,7 +320,26 @@
   .predictions-page .next-transfer-tab { transition: opacity .3s; }
   .predictions-page:not(.tabs-awake) .next-transfer-tab { opacity: 0; pointer-events: none; }
 }
-/* The side arrows in the event's colour (Roxanne, 7 Dec). */
-.prediction-side .step-arrow svg * { stroke: var(--event-mark); }
+/* The side arrows: round in the event's colour, the arrow in the tab's ink (Roxanne, 7 Dec; shell.css, the arrows in
+   the edges). */
 /* Under its arrow, the way back needs no arrow of its own (Roxanne, 7 Dec). */
 .prediction-side .next-transfer-tab .tab-arrow, .fort-phase-side .next-transfer-tab .tab-arrow { display: none; }
+
+/* The Timeline in the frame (Roxanne, 7 Dec; layout.md): six dates over columns 1 to 10, the dates either side peeking
+   in over half a column and fading. The fade looks even, "equal proportion from 100% visibility to 0": opacity on a
+   curve (x^2.2), not a straight line, which reads as fully visible until the last step on the dark background. */
+@media (min-width: 1000px) {
+  .predictions-page { --date-peek: calc((var(--column) + var(--gutter)) / 2); }
+  .prediction-dates.can-left {
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.000) calc(var(--date-sliver) * 0.000), rgba(0, 0, 0, 0.010) calc(var(--date-sliver) * 0.125), rgba(0, 0, 0, 0.047) calc(var(--date-sliver) * 0.250), rgba(0, 0, 0, 0.116) calc(var(--date-sliver) * 0.375), rgba(0, 0, 0, 0.218) calc(var(--date-sliver) * 0.500), rgba(0, 0, 0, 0.356) calc(var(--date-sliver) * 0.625), rgba(0, 0, 0, 0.531) calc(var(--date-sliver) * 0.750), rgba(0, 0, 0, 0.745) calc(var(--date-sliver) * 0.875), rgba(0, 0, 0, 1.000) calc(var(--date-sliver) * 1.000));
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.000) calc(var(--date-sliver) * 0.000), rgba(0, 0, 0, 0.010) calc(var(--date-sliver) * 0.125), rgba(0, 0, 0, 0.047) calc(var(--date-sliver) * 0.250), rgba(0, 0, 0, 0.116) calc(var(--date-sliver) * 0.375), rgba(0, 0, 0, 0.218) calc(var(--date-sliver) * 0.500), rgba(0, 0, 0, 0.356) calc(var(--date-sliver) * 0.625), rgba(0, 0, 0, 0.531) calc(var(--date-sliver) * 0.750), rgba(0, 0, 0, 0.745) calc(var(--date-sliver) * 0.875), rgba(0, 0, 0, 1.000) calc(var(--date-sliver) * 1.000));
+  }
+  .prediction-dates.can-right {
+    -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.000) calc(var(--date-sliver) * 0.000), rgba(0, 0, 0, 0.010) calc(var(--date-sliver) * 0.125), rgba(0, 0, 0, 0.047) calc(var(--date-sliver) * 0.250), rgba(0, 0, 0, 0.116) calc(var(--date-sliver) * 0.375), rgba(0, 0, 0, 0.218) calc(var(--date-sliver) * 0.500), rgba(0, 0, 0, 0.356) calc(var(--date-sliver) * 0.625), rgba(0, 0, 0, 0.531) calc(var(--date-sliver) * 0.750), rgba(0, 0, 0, 0.745) calc(var(--date-sliver) * 0.875), rgba(0, 0, 0, 1.000) calc(var(--date-sliver) * 1.000));
+    mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.000) calc(var(--date-sliver) * 0.000), rgba(0, 0, 0, 0.010) calc(var(--date-sliver) * 0.125), rgba(0, 0, 0, 0.047) calc(var(--date-sliver) * 0.250), rgba(0, 0, 0, 0.116) calc(var(--date-sliver) * 0.375), rgba(0, 0, 0, 0.218) calc(var(--date-sliver) * 0.500), rgba(0, 0, 0, 0.356) calc(var(--date-sliver) * 0.625), rgba(0, 0, 0, 0.531) calc(var(--date-sliver) * 0.750), rgba(0, 0, 0, 0.745) calc(var(--date-sliver) * 0.875), rgba(0, 0, 0, 1.000) calc(var(--date-sliver) * 1.000));
+  }
+  .prediction-dates.can-left.can-right {
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.000) calc(var(--date-sliver) * 0.000), rgba(0, 0, 0, 0.010) calc(var(--date-sliver) * 0.125), rgba(0, 0, 0, 0.047) calc(var(--date-sliver) * 0.250), rgba(0, 0, 0, 0.116) calc(var(--date-sliver) * 0.375), rgba(0, 0, 0, 0.218) calc(var(--date-sliver) * 0.500), rgba(0, 0, 0, 0.356) calc(var(--date-sliver) * 0.625), rgba(0, 0, 0, 0.531) calc(var(--date-sliver) * 0.750), rgba(0, 0, 0, 0.745) calc(var(--date-sliver) * 0.875), rgba(0, 0, 0, 1.000) calc(var(--date-sliver) * 1.000), rgba(0, 0, 0, 1.000) calc(100% - var(--date-sliver) * 1.000), rgba(0, 0, 0, 0.745) calc(100% - var(--date-sliver) * 0.875), rgba(0, 0, 0, 0.531) calc(100% - var(--date-sliver) * 0.750), rgba(0, 0, 0, 0.356) calc(100% - var(--date-sliver) * 0.625), rgba(0, 0, 0, 0.218) calc(100% - var(--date-sliver) * 0.500), rgba(0, 0, 0, 0.116) calc(100% - var(--date-sliver) * 0.375), rgba(0, 0, 0, 0.047) calc(100% - var(--date-sliver) * 0.250), rgba(0, 0, 0, 0.010) calc(100% - var(--date-sliver) * 0.125), rgba(0, 0, 0, 0.000) calc(100% - var(--date-sliver) * 0.000));
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.000) calc(var(--date-sliver) * 0.000), rgba(0, 0, 0, 0.010) calc(var(--date-sliver) * 0.125), rgba(0, 0, 0, 0.047) calc(var(--date-sliver) * 0.250), rgba(0, 0, 0, 0.116) calc(var(--date-sliver) * 0.375), rgba(0, 0, 0, 0.218) calc(var(--date-sliver) * 0.500), rgba(0, 0, 0, 0.356) calc(var(--date-sliver) * 0.625), rgba(0, 0, 0, 0.531) calc(var(--date-sliver) * 0.750), rgba(0, 0, 0, 0.745) calc(var(--date-sliver) * 0.875), rgba(0, 0, 0, 1.000) calc(var(--date-sliver) * 1.000), rgba(0, 0, 0, 1.000) calc(100% - var(--date-sliver) * 1.000), rgba(0, 0, 0, 0.745) calc(100% - var(--date-sliver) * 0.875), rgba(0, 0, 0, 0.531) calc(100% - var(--date-sliver) * 0.750), rgba(0, 0, 0, 0.356) calc(100% - var(--date-sliver) * 0.625), rgba(0, 0, 0, 0.218) calc(100% - var(--date-sliver) * 0.500), rgba(0, 0, 0, 0.116) calc(100% - var(--date-sliver) * 0.375), rgba(0, 0, 0, 0.047) calc(100% - var(--date-sliver) * 0.250), rgba(0, 0, 0, 0.010) calc(100% - var(--date-sliver) * 0.125), rgba(0, 0, 0, 0.000) calc(100% - var(--date-sliver) * 0.000));
+  }
+}

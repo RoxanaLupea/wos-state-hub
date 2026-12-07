@@ -9,7 +9,7 @@ import {
 import { escapeForPage } from './ui/escape.ts';
 import { watchBrokenPictures } from './ui/broken-picture.ts';
 import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES } from './calendar/fort-season.ts';
-import { fortressBoard, seasonTable, seasonTotals, type InPlaceEditing } from './ui/fortress.ts';
+import { fortressBoard, seasonPlanPage, seasonTable, seasonTotals, type InPlaceEditing } from './ui/fortress.ts';
 import { loadGenerationsOfState, loadTransferDates, loadTransferGroups } from './data/transfer-groups.ts';
 import { generationOnDay, setFortRewardsGeneration, setGenerationSteps } from './data/heroes.ts';
 import {
@@ -17,7 +17,8 @@ import {
 } from './data/transfer-invites.ts';
 import {
   invitesPage, recordsPage, handleInvitesClick, handleInvitesInput, stepTransfer, invitesMayLeave, startInviteDrag,
-  moveInviteDrag, endInviteDrag, afterInvitesDrawn, inviteDragActive, invitesOverlayCount, closeInvitesOverlays, type InvitesContext
+  moveInviteDrag, endInviteDrag, afterInvitesDrawn, inviteDragActive, invitesOverlayCount, closeInvitesOverlays, onComputer,
+  type InvitesContext
 } from './ui/invites-page.ts';
 import { setCurrentPlayers, currentName, currentAvatar } from './data/current-players.ts';
 import { handlePlayerSearchInput, handlePlayerSearchClick, forgetPlayerSearch, type FoundPlayer, type PlayerSources } from './ui/player-search.ts';
@@ -1082,7 +1083,8 @@ function fortressSeasonMarkup(): string {
   const playedDay = playedFortBattleDay();
   const place = fortPlaceOf(view.fortressBattleDay ?? playedDay);
   const played = fortPlaceOf(playedDay);
-  return seasonTable({
+  // A computer shows Season and Rewards as one page (Roxanne, 7 Dec); a phone keeps the two.
+  return (onComputer() ? seasonPlanPage : seasonTable)({
     seasonNumber: place.season,
     seasonStart: place.seasonStart,
     assignments: fortAssignments.filter(one => one.season === place.season),
@@ -1093,8 +1095,14 @@ function fortressSeasonMarkup(): string {
   }) + fortProblemLine();
 }
 
+// The tab lit for the page open: on a computer Fortress Rewards is part of the Season page (Roxanne, 7 Dec).
+function shownTab(openPage: string, subPage: string): string {
+  return openPage === 'fortress' && subPage === 'rewards' && onComputer() ? 'season' : subPage;
+}
+
 function fortressRewardsMarkup(): string {
   if (Number.isNaN(firstFortBattleDay)) return '';
+  if (onComputer()) return fortressSeasonMarkup();
   const place = fortPlaceOf(view.fortressBattleDay ?? playedFortBattleDay());
   return '<div class="work-page">' + seasonTotals({
     seasonNumber: place.season,
@@ -1831,7 +1839,7 @@ const startAtTop = { calendar: false, panel: false, wholePage: false };
 // lists, Records, a profile, the New group list, the filters, a pop-up's list, and a
 // working page on a computer. Each is put back where it was after a drawing.
 const KEPT_BOXES = '.inv .lists, .inv .rscroll, .inv .prof-card, .inv .sheet, .inv .ng-list, .inv .ng-who, ' +
-  '.filters-scroll, .leave-prompt-box, .fort-board.fort-season, .work-page, .admin-page';
+  '.filters-scroll, .leave-prompt-box, .fort-board.fort-season, .season-merge .fp-side, .work-page, .admin-page';
 
 // The kept boxes, each named by its classes (the ones that change with what is shown,
 // like the faded edges, left out) and its place among the boxes named the same.
@@ -2271,7 +2279,7 @@ function watchTableEdges(app: HTMLElement): void {
 
 // The boxes that scroll on their own. Each fades at an edge while there is more to
 // scroll past it, instead of cutting the rows off.
-const FADING_BOXES = '.event-page-body, .rates-scroll, .day-panel, .calendar-panel, .calendar-panel .weeks, .admin-page, .filters-scroll, .fort-board.fort-season, .work-page';
+const FADING_BOXES = '.event-page-body, .rates-scroll, .day-panel, .calendar-panel, .calendar-panel .weeks, .admin-page, .filters-scroll, .fort-board.fort-season, .season-merge .fp-side, .work-page';
 
 // Reward Rates (Kasia's Wish House): the "i" opens its dialog; the cross or a tap outside it closes it.
 document.addEventListener('click', event => {
@@ -2436,6 +2444,14 @@ window.addEventListener('resize', () => {
   const app = document.getElementById('app');
   if (app) drawTabBands(app);
 });
+// How much the frame's unit has grown from her laptop at 125%, where 1rem is 16px (tokens.css): parts drawn in pixels
+// there are zoomed by it, so they keep their ratios on every screen (Roxanne, 7 Dec).
+function setFrameZoom(): void {
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  document.documentElement.style.setProperty('--frame-zoom', String(rem / 16));
+}
+setFrameZoom();
+window.addEventListener('resize', setFrameZoom);
 // A colour part of the way from one colour (#RRGGBB) to another.
 function mixColours(from: string, to: string, part: number): string {
   const channel = (colour: string, at: number) => parseInt(colour.slice(at, at + 2), 16);
@@ -2651,8 +2667,8 @@ function drawPage(app: HTMLElement): void {
           caret: document.activeElement.selectionStart ?? document.activeElement.value.length } : null;
     app.innerHTML = bar +
       `<main class="page" data-section="${view.openPage}">` +
-      `${sectionNav(view.openPage, subPage, pageControls(view.openPage, subPage), currentEventTypeId(), isAdmin(person),
-        seesAsGuest(person))}` +
+      `${sectionNav(view.openPage, shownTab(view.openPage, subPage), pageControls(view.openPage, subPage), currentEventTypeId(),
+        isAdmin(person), seesAsGuest(person))}` +
       `${built || pagePlan(view.openPage, subPage)}</main>`;
     if (typing) {
       const box = Array.from(app.querySelectorAll<HTMLInputElement>(`[data-compare-state="${typing.index}"]`))

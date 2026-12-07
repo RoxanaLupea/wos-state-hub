@@ -306,22 +306,25 @@
 
 .fort-phase-row .fort-board:not(.glass) { --spots-width: 100%; }
 @media (min-width: 1000px) {
+  /* A carousel in the frame (Roxanne, 7 Dec; layout.md): the three cards over the 11 columns, 1rem apart; the arrows,
+     with the way back under them, in the edges. */
   .fort-phase-row {
-    grid-template-columns: 80px minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr) 80px; align-items: center; gap: 0 18px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 0 var(--gutter);
     margin: 0;
   }
   /* Each arrow with the way back under it, as on the Transfers Timeline: the arrow in the middle of the cards' height,
      the tab hanging under it. */
-  .fort-phase-side { display: flex; justify-content: center; position: relative; grid-row: 1; }
-  .fort-phase-side.left { grid-column: 1; }
-  .fort-phase-side.right { grid-column: 5; }
+  .fort-phase-side { display: flex; justify-content: center; position: absolute; top: 50%; width: var(--edge);
+    transform: translateY(-50%); z-index: 5; }
+  .fort-phase-side.left { left: calc(-1 * var(--edge)); }
+  .fort-phase-side.right { right: calc(-1 * var(--edge)); }
   .fort-phase-side .step-arrow { display: inline-flex; }
   .fort-phase-side .next-transfer-tab { position: absolute; top: calc(100% + 10px); left: 50%; right: auto; bottom: auto;
     width: max-content; transform: translateX(-50%); }
   .fort-phase-card.before, .fort-phase-card.picked, .fort-phase-card.after { grid-row: 1; }
-  .fort-phase-card.before { grid-column: 2; }
-  .fort-phase-card.picked { grid-column: 3; }
-  .fort-phase-card.after { grid-column: 4; }
+  .fort-phase-card.before { grid-column: 1; }
+  .fort-phase-card.picked { grid-column: 2; }
+  .fort-phase-card.after { grid-column: 3; }
   .fort-phase-row > .next-transfer-tab[data-shown="phone"] { display: none; }
   .fort-phase-card.before, .fort-phase-card.after { display: block; zoom: 0.8; opacity: 0.75; transition: opacity .15s; }
   @media (hover: hover) { .fort-phase-card.before:hover, .fort-phase-card.after:hover { opacity: 0.95; } }
@@ -339,8 +342,8 @@
 @media (max-width: 999px) {
   .fort-phase-row > .next-transfer-tab[data-shown="phone"] { animation: way-back-sleep .3s 2s forwards; }
 }
-/* The side arrows in the event's colour (Roxanne, 7 Dec). */
-.fort-phase-side .step-arrow svg * { stroke: var(--event-mark); }
+/* The side arrows: round in the event's colour, the arrow in the tab's ink (Roxanne, 7 Dec; shell.css, the arrows in
+   the edges). */
 
 /* The card's head is a band in a deeper shade of the event's purple with white words, the card under it plain glass,
    like the Transfers Timeline's cards (Roxanne, 7 Dec: "make the card like the transfer cards, purple top, white
@@ -353,3 +356,50 @@
 .fort-phase-pin { left: 14px; --event-mark: #FFFFFF; }
 .fort-phase-card .fort-board > .fort-spots-line:first-of-type { display: none; }
 .fort-phase-row .next-transfer-tab { background: var(--head-fill); color: #FFFFFF; }
+
+/* ---------- Fortress Season and Rewards as one page on a computer (Roxanne, 7 Dec; layout.md "Page templates") ---------- */
+/* Season over columns 1 to 7, the alliances' season totals over the other 4, 1rem apart; each area headed by its title
+   row (2.75rem), its title written like the tabs, Edit ending where the area ends. Two panels a side, Fortresses in the
+   Fortress purple and Strongholds in gold, each headed by the Invites band with the phases or the rewards in it. The
+   panels' own sizes are those drawn at her laptop at 125% and grow with the frame's unit (--frame-zoom, set in
+   main.ts), so the page keeps its ratios on every screen. The tabs are Phase and Season. */
+@media (min-width: 1000px) {
+  .page[data-section="fortress"] .section-tab[data-sub-page="rewards"] { display: none; }
+  .season-merge { display: grid; grid-template-columns: calc(var(--column) * 7 + var(--gutter) * 6) minmax(0, 1fr);
+    grid-template-rows: 2.75rem minmax(0, 1fr); column-gap: var(--gutter); align-items: start; flex: 1 1 auto; min-height: 0; }
+  .season-merge > .distribution { grid-column: 1; }
+  .season-merge > .totals { grid-column: 2; }
+  .season-merge > .fp-head { grid-row: 1; height: 2.75rem; display: flex; align-items: center; gap: 0.75rem; padding-left: 1rem; }
+  .season-merge > .fp-side { grid-row: 2; min-height: 0; max-height: 100%; align-self: stretch; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 16px; padding-bottom: 16px; zoom: var(--frame-zoom, 1); scrollbar-width: none; }
+  .season-merge > .fp-side::-webkit-scrollbar { display: none; }
+  .fp-head .fp-title { margin: 0 0 0 2rem; white-space: nowrap; flex: none; font-size: 0.875rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.07em; color: var(--section); line-height: 1; }
+  .fp-head .edit-button { margin-left: auto; height: 2rem; font-size: 0.9375rem; font-weight: 800; display: inline-flex;
+    align-items: center; padding-top: 0; padding-bottom: 0; }
+  .fp-head .edit-button .edit-icon { width: 1.125rem; height: 1.125rem; }
+  .fp { --pill-width: 50px; --pill-text: 14px; overflow: hidden; flex: none; background: var(--glass);
+    border: 1px solid var(--glass-border); border-radius: var(--radius); box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+  .fp.purple { --band: linear-gradient(180deg, #615999, #504887); --band-ink: #fff; --band-ink-soft: rgba(255, 255, 255, 0.78); }
+  .fp.gold { --band: linear-gradient(180deg, color-mix(in srgb, #F0D99D 86%, white 14%), color-mix(in srgb, #F0D99D 88%, black 12%));
+    --band-ink: #1b1a22; --band-ink-soft: rgba(27, 26, 34, 0.72); }
+  .fp table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 0; }
+  .fp .fp-name-column { width: 50px; }
+  .fp .fp-tag-column { width: 52px; }
+  .fp thead th { background: var(--band); color: var(--band-ink-soft); border: none; padding: 8px 4px; font-size: 11px;
+    font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; vertical-align: middle; line-height: 1; }
+  .fp thead th.now { color: var(--band-ink); }
+  .fp thead .fort-phase-open { font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; background: none;
+    border: none; padding: 0; cursor: pointer; }
+  .fp th.fort-row-name { padding: 0 0 0 16px; font-size: 14px; white-space: nowrap; }
+  .fp .fort-grid td { padding: 7px 0; text-align: center; }
+  .fp .fort-grid .fort-spot { width: auto; margin: 0 auto; }
+  .fp .reward-matrix { min-width: 0; }
+  .fp .reward-matrix .reward-tile { zoom: 0.82; }
+  .fp .reward-matrix thead th { padding: 6px 0; }
+  .fp .reward-matrix thead th.alliance-column, .fp .reward-matrix tbody td.alliance-name { text-align: center; padding-left: 8px; padding-right: 0; }
+  .fp .reward-matrix td { padding: 7px 0; }
+  .fp .reward-matrix tbody tr:last-child td { border-bottom: none; }
+  .fp-side > .fort-palette { margin: 0; flex: none; }
+}

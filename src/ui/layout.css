@@ -22,19 +22,16 @@
   /* Every week gets the same height; a week grows only when its bars do not fit. */
   .calendar-panel.month-mode .weeks { display: flex; flex-direction: column; flex: 1 1 auto; }
   .calendar-panel.month-mode .week-row { flex: 1 1 0; min-height: min-content; }
-  .side-column { flex: 0 0 440px; max-width: 440px; }
+  /* The frame's 8 + 3 (Roxanne, 7 Dec; layout.md): the calendar over columns 1 to 8, the side column over 9 to 11,
+     1rem apart. */
+  .calendar-layout { gap: var(--gutter); }
+  .side-column { flex: 0 0 var(--side-panel); max-width: var(--side-panel); }
 }
-@media (min-width: 1800px) {
-  .side-column { flex-basis: 500px; max-width: 500px; }
-}
-/* On a computer the calendar's controls end at the calendar's right edge (owner, 25 Nov);
+/* On a computer the calendar's controls end at the calendar's right edge, column 8 (owner, 25 Nov; Roxanne, 7 Dec);
    the space above the right column is kept free for reminders (skill levels, foundry
    power). */
 @media (min-width: 1000px) {
-  .page[data-section="calendar"] > .toolbar { margin-right: calc(440px + 16px); }
-}
-@media (min-width: 1800px) {
-  .page[data-section="calendar"] > .toolbar { margin-right: calc(500px + 16px); }
+  .page[data-section="calendar"] > .toolbar { width: var(--main-area); margin-right: 0; }
 }
 /* Computers: the app fills the screen and the window never scrolls (its scrollbar would narrow the calendar
    and make it jump). The calendar and the right panel each scroll in their own box; other pages scroll on their own. */

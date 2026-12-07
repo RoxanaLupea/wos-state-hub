@@ -48,31 +48,26 @@ file whenever something here changes. She tells you what to do next; do only tha
   reads what guests can't.
 - Step head and Fortress Phase (7 Dec), live 7 Dec (standards: site.md, "Moving through dates"). Fortress Phase:
   three cards on a computer, a deep purple head band, the pin marks the phase being played, the way-back tab under the
-  arrows. Live it does not keep its ratios on other screens; the fix (one unit, --tile in fortress.css) is built
-  in the workspace, waiting for her yes to push. Still to look at: the Ranges view with dates taller than the screen.
+  arrows. Live it does not keep its ratios on other screens; the fix (one unit,
+  --tile in fortress.css) was built in a chat's workspace that is gone, not in the repo: to redo on her yes. Still to look at: the Ranges view with dates taller than the screen.
 - The frame for every page (her, 7 Dec, set in stone): notes/standards/layout.md holds what she decided, in her words.
-  BUILD NOW (her, 7 Dec: "it's time for you to build what we have ... transfers, forts, calendar, use the templates
-  ... carefully ... keep the consistency everywhere ... make sure we are not ruining anything"). Computer only; the
-  phone keeps what it has. The trial tools/render/eight-three-trial.py is the reference for every value; nothing in it
-  is invented again. In order:
-  1. The frame, defined once (tokens.css and shared CSS, never per page): 1rem = min(window width / 92.5, height /
-     46.25) from 1000px up to 4K (41.5px at most); every px of the frame in rem; two 5.5rem edges, 11 columns, 1rem
-     gaps; the top bar full width (content 1.5rem from the window); the 14px gap under the top bar gone.
-  2. The rows under the top bar, every page: the tabs row (2.25rem, tabs 0.875rem, 1.25rem apart); a title row
-     (2.75rem) where a page has titles, titles in the tabs' type in the section's colour; every control the
-     calendar's size (2rem tall, 0.9375rem bold, 0.75rem apart), the generic being the calendar and Invites;
-     actions end where the area they act on ends.
-  3. Arrows in the edges (round, 2.25rem, the page's colour, clickable over the edge's width and twice the circle's
-     height) and the way-back tab (4.5rem wide, 1.25rem under the arrow), on every page with arrows.
-  4. Templates: Calendar and Invites 8+3; Transfers Timeline 6 dates, the even fade (x^2.2), arrows step 6; Records
-     in halves and SvS Side by side in quarters, a 1rem gap; Fortress Phase a carousel; Fortress Season and Rewards
-     one page at 7+4 (her ok, 7 Dec): layout.md "Page templates" and fortress.md hold every point.
-  5. Fortress Season's plans: the SvS drafts bar (Published and drafts, + New draft, Edit / Share / Publish /
-     Delete, Cancel and Save), Publish asking first; played phases never change; alliances edited as dropdowns.
-     Needs the database (drafts for fort plans): say what changes and wait for her yes before writing it.
-  Not decided, ask when reached: Invites' corrections (layout.md "Invites on a computer", mockup not accepted yet);
-  from when a phase is locked (Thursday's registration close or its battle); screens between phone and computer;
-  the size scales. Check every page before and after (panels.txt, scroll-audit.py, renders at 125%, 100%, monitor).
+  Steps 1 to 4 built 7 Dec (her: "it's time for you to build what we have ... transfers, forts, calendar"), computer
+  only, the phone as it was: the frame in tokens.css (1rem from the window, --edge, --gutter, --column, --main-area,
+  --side-panel) and shell.css (top bar full width, the rows under it, every row control the calendar's size, the
+  round arrows in the edges, the way-back tab); Calendar and Invites 8+3, Records in halves, Timeline 6 dates with the
+  even fade, Fortress Phase a carousel, Fortress Season and Rewards one page at 7+4 (seasonPlanPage; the panels zoom by
+  --frame-zoom, set in main.ts). Every other page only moved into the frame, its content the same (checked with
+  tools/render/page-geometry.py, row-audit.py, scroll-audit.py before and after).
+  Claude's calls in the build, for her to check: Invites' date row sits above the lists (its arrows could not leave
+  the lists' fade), so the side card starts under it as on the calendar; the date written like the tabs; Phase's cards
+  1rem apart (were 18px); on a computer the Rewards tab is hidden (it is the Season page); the row controls' icons grow
+  with their text.
+  5. Fortress Season's plans (the SvS drafts bar, Publish asking first, played phases never change, alliances as
+     dropdowns): waiting for her yes to the database change.
+  Not decided, ask when reached: the top bar keeps its pixel size (56px) while the rows under it grow with the
+  screen; Leaderboards and Side by side keep their own tabs width (their own rule) until their turn; Invites'
+  corrections (layout.md "Invites on a computer"); from when a phase is locked (Thursday's registration close or its
+  battle); screens between phone and computer; the size scales.
   Later, page by page with her: the rest of the pages (layout.md "Page templates", Claude's reading listed there).
 - SvS 5 Dec against 1453 complete (6 Dec): prep (Day I from the game, the rest from WoS Oracle), castle won, Supreme
   President Jazz [TOP]; transfer managers set for 11 Oct, 8 Nov, 6 Dec. Results she sends are written straight into

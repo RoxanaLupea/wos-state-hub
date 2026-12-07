@@ -873,6 +873,26 @@
 /* The date head on a computer is the shared step head (shell.ts stepHead): the date at this page's size. The
    phone's pin sits before the date, as in the step head. */
 .inv .lhead .step-head .period-title:not(.in-card *) {font-size: 20px; }
-.inv .lhead .step-arrow svg:not(.in-card *) {width: 20px; height: 20px; }
+.inv .lhead .step-arrow svg:not(.in-card *) {width: 1.25rem; height: 1.25rem; }
 .inv .pbar .today-button:not(.in-card *) {margin: 0 10px 0 0; padding: 0; }
 .inv .pbar .today-button svg:not(.in-card *) {width: 21px; height: 21px; }
+
+/* Invites and Records in the frame (Roxanne, 7 Dec; layout.md), on the Transfers pages only (SvS Attendance shares
+   these lists). Invites is the 8 + 3: the lists over columns 1 to 8, the side card over 9 to 11, 1rem apart; the
+   transfer's date at column 1, Add and Edit ending at column 8. Records: two transfers side by side in halves, 1rem
+   apart. No width limit: the page is as wide as the frame. */
+@media (min-width: 1000px) {
+  .page[data-section="transfers"] .inv.work-page:not(.in-card *) { max-width: none !important; margin: 0 !important;
+    padding-left: 0 !important; padding-right: 0 !important; }
+  .page[data-section="transfers"] .inv .two:not(.in-card *), .page[data-section="transfers"] .inv .two:has(.prof):not(.in-card *) {
+    grid-template-columns: minmax(0, 1fr) var(--side-panel) !important; column-gap: var(--gutter); margin-top: 0; }
+  .page[data-section="transfers"] .inv .lhead:not(.in-card *) { height: 2.75rem; width: var(--main-area); flex: none; margin: 0;
+    padding-left: 1rem; align-items: center; }
+  .page[data-section="transfers"] .inv .lhead .step-head:not(.in-card *) { order: 0; margin: 0; }
+  /* The date is the page's title: written like the open tab, in the section's colour (layout.md). */
+  .page[data-section="transfers"] .inv .lhead .step-head .period-title:not(.in-card *) { font-size: 0.875rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.07em; color: var(--section); line-height: 1; }
+  .page[data-section="transfers"] .inv .lhead .tops:not(.in-card *) { order: 1; margin-left: auto; }
+  .page[data-section="transfers"] .inv .lists:not(.in-card *) { margin-right: -6px !important; }
+  .page[data-section="transfers"] .inv .rcols:not(.in-card *) { column-gap: var(--gutter); }
+}

@@ -89,6 +89,24 @@
 
 * { box-sizing: border-box; }
 
+/* The frame every page sits in on a computer (Roxanne, 7 Dec, set in stone; notes/standards/layout.md).
+   1rem is the frame's one unit: it grows with the window from her laptop at 125% (1480 x 740, where 1rem is 16px),
+   the smaller of the window's width / 92.5 and its height / 46.25, and stops growing at 4K (41.5px). Every size of the
+   frame is in rem. Body text stays at 16px, so text that sets no size of its own does not grow with the frame. */
+@media (min-width: 1000px) {
+  html { font-size: min(calc(100vw / 92.5), calc(100vh / 46.25), 41.5px); }
+  body { font-size: 16px; }
+  :root {
+    /* Two edges hold the page arrows and the way-back tab; 11 columns with 1rem gaps between them: 8 for the main
+       area and 3 for a side panel. A span of n columns is calc(var(--column) * n + var(--gutter) * (n - 1)). */
+    --edge: 5.5rem;
+    --gutter: 1rem;
+    --column: calc((100vw - 2 * var(--edge) - 10 * var(--gutter)) / 11);
+    --main-area: calc(var(--column) * 8 + var(--gutter) * 7);
+    --side-panel: calc(var(--column) * 3 + var(--gutter) * 2);
+  }
+}
+
 body {
   margin: 0;
   min-height: 100vh;

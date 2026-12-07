@@ -238,9 +238,39 @@ function weekdayAndDate(dayText: string): string {
   return `<i>${escapeForPage(dayText.slice(0, space + 1))}</i>${escapeForPage(dayText.slice(space + 1))}`;
 }
 
-export function seasonTable(options: SeasonTableOptions): string {
+// Who holds each building in each phase, by "fort|phase".
+function holdersOf(assignments: FortAssignment[]): Map<string, FortAssignment> {
   const held = new Map<string, FortAssignment>();
-  for (const one of options.assignments) held.set(one.fort + '|' + one.phase, one);
+  for (const one of assignments) held.set(one.fort + '|' + one.phase, one);
+  return held;
+}
+
+// One building in one phase, drawn as on the Phase page: its reward tile, the reward's name on a computer, and the
+// alliance under it. A reward that counts for someone other than the holder says so under the alliance. The same cell
+// on the phone's Season and the computer's Season and Rewards page.
+function seasonCell(options: SeasonTableOptions, held: Map<string, FortAssignment>, fort: string, phase: number): string {
+  const isNow = phase === options.playedPhase;
+  const one = held.get(fort + '|' + phase);
+  const holder = one ? allianceById(one.allianceId) : undefined;
+  // Academies are not shown: a fort an academy holds counts for its main alliance.
+  const main = holder?.mainAllianceId ? allianceById(holder.mainAllianceId) ?? holder : holder;
+  const reward = fortRewardOf(fort, phase, battleDayOf(options.seasonStart, phase));
+  const credited = one ? creditedAllianceId(one, mainAllianceIdOf) : '';
+  const creditNote = one && main && credited !== main.id
+    ? `<span class="fort-spot-credit">for ${escapeForPage(credited === SHARED_WITH_STATE
+        ? 'the state' : allianceById(credited)?.tag ?? credited)}</span>`
+    : '';
+  return `<td class="${isNow ? 'now' : ''}">` +
+    `<div class="fort-spot${options.editing ? ' editable' : ''}"` + editingAttributes(options.editing, phase, fort) + '>' +
+    (reward ? namedReward(reward, 'fort-spot-reward') : '') +
+    (options.showsAlliances ? `<span class="fort-spot-tag${main ? ' held' : ''}"` +
+      (main ? ` style="${bannerStyle(main)}"` : '') + `>${escapeForPage(main ? main.tag : '—')}</span>` + creditNote : '') +
+    openChoices(options.editing, phase, fort, one) +
+    '</div></td>';
+}
+
+export function seasonTable(options: SeasonTableOptions): string {
+  const held = holdersOf(options.assignments);
   const phases = Array.from({ length: FORT_PHASES }, (_, index) => index + 1);
   const isNow = (phase: number) => phase === options.playedPhase;
 
@@ -251,28 +281,7 @@ export function seasonTable(options: SeasonTableOptions): string {
     `<span>Phase</span> ${phase}` +
     `<small>${weekdayAndDate(shortDayText(battleDayOf(options.seasonStart, phase)))}</small></button></th>`).join('');
 
-  // One building in one phase, drawn as on the Phase page: its reward tile, the
-  // reward's name on a computer, and the alliance under it. A reward that counts for
-  // someone other than the holder says so under the alliance.
-  const cell = (fort: string, phase: number) => {
-    const one = held.get(fort + '|' + phase);
-    const holder = one ? allianceById(one.allianceId) : undefined;
-    // Academies are not shown: a fort an academy holds counts for its main alliance.
-    const main = holder?.mainAllianceId ? allianceById(holder.mainAllianceId) ?? holder : holder;
-    const reward = fortRewardOf(fort, phase, battleDayOf(options.seasonStart, phase));
-    const credited = one ? creditedAllianceId(one, mainAllianceIdOf) : '';
-    const creditNote = one && main && credited !== main.id
-      ? `<span class="fort-spot-credit">for ${escapeForPage(credited === SHARED_WITH_STATE
-          ? 'the state' : allianceById(credited)?.tag ?? credited)}</span>`
-      : '';
-    return `<td class="${isNow(phase) ? 'now' : ''}">` +
-      `<div class="fort-spot${options.editing ? ' editable' : ''}"` + editingAttributes(options.editing, phase, fort) + '>' +
-      (reward ? namedReward(reward, 'fort-spot-reward') : '') +
-      (options.showsAlliances ? `<span class="fort-spot-tag${main ? ' held' : ''}"` +
-        (main ? ` style="${bannerStyle(main)}"` : '') + `>${escapeForPage(main ? main.tag : '—')}</span>` + creditNote : '') +
-      openChoices(options.editing, phase, fort, one) +
-      '</div></td>';
-  };
+  const cell = (fort: string, phase: number) => seasonCell(options, held, fort, phase);
   const row = (fort: string) =>
     `<tr><th class="fort-row-name">${escapeForPage((isStronghold(fort) ? 'SH ' : 'Fort ') + fort.replace(/^\D+/, ''))}</th>` +
     phases.map(phase => cell(fort, phase)).join('') + '</tr>';
@@ -348,13 +357,9 @@ function buildMatrix(
   return { items, rewards, rows };
 }
 
-function matrixTable(title: string, what: string, built: Matrix): string {
-  if (!built.rows.length) {
-    return `<section class="admin-section"><h2>${escapeForPage(title)}</h2>` +
-      `<span class="admin-item-meta">No ${what} are assigned for this season yet.</span></section>`;
-  }
-
-  // Each column is headed by the reward in its tile, with the amount one fort pays.
+// The column heads (each reward in its tile, with the amount one fort pays) and the rows (each alliance's count of
+// each reward) of one season matrix.
+function matrixParts(built: Matrix): { headings: string; rows: string } {
   const headings = built.items.map(itemId => {
     const reward = built.rewards.get(itemId);
     return '<th>' +
@@ -369,7 +374,15 @@ function matrixTable(title: string, what: string, built: Matrix): string {
     return `<tr><td class="alliance-name">${escapeForPage(row.alliance.tag)}</td>` +
       `${cells}</tr>`;
   }).join('');
+  return { headings, rows };
+}
 
+function matrixTable(title: string, what: string, built: Matrix): string {
+  if (!built.rows.length) {
+    return `<section class="admin-section"><h2>${escapeForPage(title)}</h2>` +
+      `<span class="admin-item-meta">No ${what} are assigned for this season yet.</span></section>`;
+  }
+  const { headings, rows } = matrixParts(built);
   return `<section class="admin-section"><h2>${escapeForPage(title)}</h2>` +
     '<div class="reward-matrix-wrap"><table class="reward-matrix">' +
     `<thead><tr><th class="alliance-column">Alliance</th>${headings}</tr></thead>` +
@@ -392,4 +405,49 @@ export function seasonTotals(options: SeasonTotalsOptions): string {
     'counts for whoever it is credited to.</p></section>' +
     matrixTable('Fortress rewards', 'fortresses', buildMatrix(options.assignments, options.seasonStart, false)) +
     matrixTable('Stronghold rewards', 'strongholds', buildMatrix(options.assignments, options.seasonStart, true));
+}
+
+// Fortress Season and Rewards as one page on a computer (Roxanne, 7 Dec; notes/standards/layout.md "Page templates",
+// notes/pages/fortress.md): a planning tool. Over columns 1 to 7 the reward distribution, a Fortresses panel in purple
+// and a Strongholds panel in gold, the buildings down the side ("F1", "SH1") and the phases across, each cell as on the
+// Season page; over the other 4 the alliances' totals for the season in the same two panels. No dates, no season
+// title, no arrows, no other text ("absolutely unnecessary"). A guest sees the distribution alone, with no alliances.
+export function seasonPlanPage(options: SeasonTableOptions): string {
+  const held = holdersOf(options.assignments);
+  const phases = Array.from({ length: FORT_PHASES }, (_, index) => index + 1);
+  // Each phase still opens on the Phase page when tapped.
+  const headings = phases.map(phase =>
+    `<th class="${phase === options.playedPhase ? 'now' : ''}">` +
+    `<button type="button" class="fort-phase-open" data-fortress-phase-day="${battleDayOf(options.seasonStart, phase)}">` +
+    `Phase ${phase}</button></th>`).join('');
+  const panel = (kind: string, buildings: string[]) => {
+    const rows = buildings.map(fort =>
+      `<tr><th class="fort-row-name">${(isStronghold(fort) ? 'SH' : 'F') + fort.replace(/^\D+/, '')}</th>` +
+      phases.map(phase => seasonCell(options, held, fort, phase)).join('') + '</tr>').join('');
+    return `<section class="fp ${kind}"><table class="fort-grid"><colgroup><col class="fp-name-column">` +
+      '<col>'.repeat(FORT_PHASES) + `</colgroup><thead><tr><th class="fp-corner"></th>${headings}</tr></thead>` +
+      `<tbody>${rows}</tbody></table></section>`;
+  };
+  const distribution = '<div class="fp-side distribution">' + paintPalette(options.editing) +
+    panel('purple', FORT_NAMES.filter(fort => !isStronghold(fort))) + panel('gold', FORT_NAMES.filter(isStronghold)) +
+    '</div>';
+
+  // The totals: the alliance tags down the side, under "F" or "SH", one column per reward, the tile only.
+  const totalsPanel = (kind: string, corner: string, built: Matrix) => {
+    if (!built.rows.length) return '';
+    const { headings: rewardHeads, rows } = matrixParts(built);
+    return `<section class="fp ${kind}"><table class="reward-matrix"><colgroup><col class="fp-tag-column">` +
+      '<col>'.repeat(built.items.length) + '</colgroup>' +
+      `<thead><tr><th class="alliance-column">${corner}</th>${rewardHeads}</tr></thead><tbody>${rows}</tbody></table></section>`;
+  };
+  const totals = options.showsAlliances
+    ? '<div class="fp-side totals">' +
+      totalsPanel('purple', 'F', buildMatrix(options.assignments, options.seasonStart, false)) +
+      totalsPanel('gold', 'SH', buildMatrix(options.assignments, options.seasonStart, true)) + '</div>'
+    : '';
+
+  return '<div class="season-merge">' +
+    `<div class="fp-head distribution"><span class="fp-title">Reward distribution</span>${options.pencil}</div>` +
+    (totals ? '<div class="fp-head totals"><span class="fp-title">Alliance season totals</span></div>' : '') +
+    distribution + totals + '</div>';
 }
