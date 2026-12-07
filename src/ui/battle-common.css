@@ -1,47 +1,47 @@
 /* What the SvS Plan and Battle map pages share: the drafts bar and the editing controls. */
-.bt-drafts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
-.bt-drafts .work-choice > span { display: inline-flex; align-items: center; gap: 5px; }
-.bt-lock svg { width: 13px; height: 13px; vertical-align: -1px; color: var(--text-faint); }
-.bt-draft-acts { display: flex; gap: 18px; }
+.bt-drafts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 1.375rem; }
+.bt-drafts .work-choice > span { display: inline-flex; align-items: center; gap: 0.3125rem; }
+.bt-lock svg { width: 0.8125rem; height: 0.8125rem; vertical-align: -1px; color: var(--text-faint); }
+.bt-draft-acts { display: flex; gap: 1.125rem; }
 .bt-wip { margin: 0; }
 
-.bt-icon-btn { width: 22px; height: 22px; padding: 0; border: none; background: none; color: var(--text-faint);
+.bt-icon-btn { width: 1.375rem; height: 1.375rem; padding: 0; border: none; background: none; color: var(--text-faint);
   display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; }
-.bt-icon-btn svg { width: 13px; height: 13px; }
+.bt-icon-btn svg { width: 0.8125rem; height: 0.8125rem; }
 @media (hover: hover) { .bt-icon-btn:hover { color: var(--text); } }
-.bt-add { align-self: flex-start; padding: 3px 0; border: none; background: none; color: var(--section); font: inherit;
-  font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.bt-add { align-self: flex-start; padding: 0.1875rem 0; border: none; background: none; color: var(--section); font: inherit;
+  font-size: 0.7812rem; font-weight: 700; cursor: pointer; }
 @media (hover: hover) { .bt-add:hover { color: var(--text); } }
 /* Editing in place (notes/standards/editing.md): the site's glass box (svs-field) in the page's own font and
    size, fitting the space the value already takes. */
-.bt-page .svs-field { height: 1.5em; padding: 0 5px; line-height: 1.5em; vertical-align: baseline; }
-.bt-page .bt-area { display: block; width: 100%; height: auto; min-height: 1.6em; padding: 1px 5px; line-height: 1.45; resize: vertical; }
-.bt-page .time-field.svs-field { display: inline-flex; align-items: center; width: auto; height: 1.3em; padding: 0 3px; }
+.bt-page .svs-field { height: 1.5em; padding: 0 0.3125rem; line-height: 1.5em; vertical-align: baseline; }
+.bt-page .bt-area { display: block; width: 100%; height: auto; min-height: 1.6em; padding: 1px 0.3125rem; line-height: 1.45; resize: vertical; }
+.bt-page .time-field.svs-field { display: inline-flex; align-items: center; width: auto; height: 1.3em; padding: 0 0.1875rem; }
 .bt-page .time-field .tf-part { width: 1.25em; padding: 0; border: none; background: none; outline: none; color: inherit; font: inherit;
   text-align: center; }
 .bt-page .time-field i { font-style: normal; }
 
 /* The pop-up pick, the site's pop-up glass (as the player search's list and the Invites status). */
 .bt-pick-at { position: relative; }
-.bt-pick { position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; min-width: 168px; max-height: 300px; overflow-y: auto;
-  padding: 5px; border-radius: 12px; background: var(--popup-glass); border: 1px solid var(--glass-border);
-  box-shadow: var(--popup-edge), 0 12px 28px rgba(0, 0, 0, 0.55); display: flex; flex-direction: column; }
-.bt-opt { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; padding: 0 10px; border: none;
-  border-radius: 8px; background: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--text); cursor: pointer;
+.bt-pick { position: absolute; z-index: 20; top: calc(100% + 0.25rem); left: 0; min-width: 10.5rem; max-height: 18.75rem; overflow-y: auto;
+  padding: 0.3125rem; border-radius: 0.75rem; background: var(--popup-glass); border: 1px solid var(--glass-border);
+  box-shadow: var(--popup-edge), 0 0.75rem 1.75rem rgba(0, 0, 0, 0.55); display: flex; flex-direction: column; }
+.bt-opt { display: flex; align-items: center; justify-content: space-between; gap: 0.625rem; min-height: 2.25rem; padding: 0 0.625rem; border: none;
+  border-radius: 0.5rem; background: none; font: inherit; font-size: 0.875rem; font-weight: 700; color: var(--text); cursor: pointer;
   text-align: left; white-space: nowrap; }
 .bt-opt.on { background: var(--glass); }
 .bt-opt.remove { color: var(--notice-red); }
-.bt-opt > svg { width: 15px; height: 15px; flex: none; }
-.bt-ow { display: inline-flex; align-items: center; gap: 8px; }
-.bt-ow svg { width: 15px; height: 15px; flex: none; }
-.bt-ow img { width: 26px; height: 26px; object-fit: contain; }
-.bt-ow .bt-letter { width: 26px; height: 26px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;
-  background: #2B3A5C; font-size: 12px; }
-.bt-search .ps-list { right: auto; min-width: 230px; }
-.bt-pick-group { padding: 6px 10px 2px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+.bt-opt > svg { width: 0.9375rem; height: 0.9375rem; flex: none; }
+.bt-ow { display: inline-flex; align-items: center; gap: 0.5rem; }
+.bt-ow svg { width: 0.9375rem; height: 0.9375rem; flex: none; }
+.bt-ow img { width: 1.625rem; height: 1.625rem; object-fit: contain; }
+.bt-ow .bt-letter { width: 1.625rem; height: 1.625rem; border-radius: 0.375rem; display: inline-flex; align-items: center; justify-content: center;
+  background: #2B3A5C; font-size: 0.75rem; }
+.bt-search .ps-list { right: auto; min-width: 14.375rem; }
+.bt-pick-group { padding: 0.375rem 0.625rem 0.125rem; font-size: 0.6562rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--text-faint); }
 .bt-pick[hidden] { display: none; }
-.bt-drawn { width: 16px; height: 16px; flex: none; overflow: visible; }
-.bt-logo { width: 18px; height: 18px; object-fit: contain; flex: none; }
+.bt-drawn { width: 1rem; height: 1rem; flex: none; overflow: visible; }
+.bt-logo { width: 1.125rem; height: 1.125rem; object-fit: contain; flex: none; }
 .bt-typed-field { width: 6.5em; }
-.bt-page-tabs { margin: 0 0 4px; }
+.bt-page-tabs { margin: 0 0 0.25rem; }

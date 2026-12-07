@@ -3,29 +3,29 @@
    (Roxanne, 29 Nov: "I like the blue and red tho"). */
 
 /* How many ranks, and the Filters button that opens the boards' list. */
-.lb-controls { display: flex; align-items: center; gap: 16px; margin-left: auto; }
-.lb-top { display: inline-flex; align-items: baseline; gap: 12px; }
-.lb-top-word { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--text-faint); }
-.lb-top .pick-word { padding: 2px 0; }
+.lb-controls { display: flex; align-items: center; gap: 1rem; margin-left: auto; }
+.lb-top { display: inline-flex; align-items: baseline; gap: 0.75rem; }
+.lb-top-word { font-size: 0.75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--text-faint); }
+.lb-top .pick-word { padding: 0.125rem 0; }
 
 .lb-page { display: block; max-width: none; padding-top: 0; }
-main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 4px; }
+main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 0.25rem; }
 
 /* Side by side: one title, "1458 vs 1453", our state in blue and theirs in red (Roxanne, 29 Nov: "I want 1458 vs 1454 as
    a title for the page and removed from each individual card. Keep the blue and red"). On the phone it is at the left of
    the filter line ("On the phone the states can be on the left and filter on the right"); on a computer bigger and
    centred over the boards ("the states on the left was for mobile, on pc they were fine bigger and centered"). */
-.lb-versus { display: flex; align-items: baseline; gap: 10px; margin: 0; font-weight: 900; letter-spacing: .02em; line-height: 1.2; }
+.lb-versus { display: flex; align-items: baseline; gap: 0.625rem; margin: 0; font-weight: 900; letter-spacing: .02em; line-height: 1.2; }
 .lb-versus .us { color: #8EC5FF; }
 .lb-versus .them { color: #F2A0A0; }
 .lb-versus > span { font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
-.lb-versus-line { font-size: 20px; margin-right: auto; }
-.lb-versus-line > span { font-size: 12px; }
+.lb-versus-line { font-size: 1.25rem; margin-right: auto; }
+.lb-versus-line > span { font-size: 0.75rem; }
 .lb-versus-page { display: none; }
 /* Admin > Compare: each state in a small box that fits its number, in its blue or red, a slightly smaller font so the
    line keeps its height (the site's editing boxes, Roxanne, 25 Nov). */
-.lb-state-box { width: 4.6ch; box-sizing: content-box; padding: 2px 5px; margin: 0; border: 1px solid var(--glass-border);
-  border-radius: 6px; background: rgba(255, 255, 255, .06); font: inherit; font-size: .9em; font-weight: 900;
+.lb-state-box { width: 4.6ch; box-sizing: content-box; padding: 0.125rem 0.3125rem; margin: 0; border: 1px solid var(--glass-border);
+  border-radius: 0.375rem; background: rgba(255, 255, 255, .06); font: inherit; font-size: .9em; font-weight: 900;
   letter-spacing: .02em; text-align: center; font-variant-numeric: tabular-nums; }
 .lb-state-box.us { color: #8EC5FF; }
 .lb-state-box.them { color: #F2A0A0; }
@@ -33,10 +33,10 @@ main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 4px
 .lb-state-box:focus { outline: none; border-color: color-mix(in srgb, var(--section) 70%, transparent); }
 .lb-versus:has(.lb-state-box) { align-items: center; }
 /* When Compare's boards were read, and Refresh, as on the player's profile (player-profile.css .fresh). */
-.lb-fresh { display: flex; justify-content: flex-end; align-items: center; margin: 0 0 10px; font-size: 13px; font-weight: 600;
+.lb-fresh { display: flex; justify-content: flex-end; align-items: center; margin: 0 0 0.625rem; font-size: 0.8125rem; font-weight: 600;
   color: var(--text-faint); line-height: 1; }
-.lb-fresh .refresh { margin-left: 12px; padding: 0; border: none; background: none; font: inherit; font-weight: 800; color: var(--text-faint); }
-.lb-fresh .refresh svg { width: 13px; height: 13px; margin-right: 5px; vertical-align: -1px; }
+.lb-fresh .refresh { margin-left: 0.75rem; padding: 0; border: none; background: none; font: inherit; font-weight: 800; color: var(--text-faint); }
+.lb-fresh .refresh svg { width: 0.8125rem; height: 0.8125rem; margin-right: 0.3125rem; vertical-align: -1px; }
 .lb-fresh .refresh.on { color: var(--accent); cursor: pointer; }
 .lb-fresh .refresh.waiting svg { animation: player-reading 1.4s linear infinite; }
 
@@ -46,19 +46,19 @@ main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 4px
 @media (max-width: 999px) {
   .app:has(> main.page > .lb-page) { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
   .app > main.page:has(> .lb-page) { flex: 1 1 auto; min-height: 0; overflow: hidden; padding-bottom: 0; }
-  main.page:has(> .lb-page) > .section-nav { padding: 0 16px 10px; }
+  main.page:has(> .lb-page) > .section-nav { padding: 0 1rem 0.625rem; }
   .lb-controls { align-self: stretch; margin-left: 0; justify-content: flex-end; }
   /* Compare's boxes on the phone's filter line: small enough that the line keeps its filter in view. */
-  .lb-versus-line:has(.lb-state-box) { gap: 6px; }
-  .lb-versus-line .lb-state-box { width: 4ch; padding: 2px 3px; font-size: 16px; }
-  .lb-page { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-top: 2px; }
+  .lb-versus-line:has(.lb-state-box) { gap: 0.375rem; }
+  .lb-versus-line .lb-state-box { width: 4ch; padding: 0.125rem 0.1875rem; font-size: 1rem; }
+  .lb-page { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-top: 0.125rem; }
 }
-.lb-boards { display: flex; flex-direction: column; gap: 20px; }
+.lb-boards { display: flex; flex-direction: column; gap: 1.25rem; }
 
 /* A subtle tint of the page's own colour sets each board apart from the background (Roxanne, 29 Nov: "give them a
    tint different than the background, subtle so we can still read the numbers"). */
-.lb-board.glass { background: color-mix(in srgb, var(--section) 9%, var(--glass)); padding: 10px 10px 4px; }
-.lb-title { margin: 0 0 4px; padding: 2px 0; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-align: center;
+.lb-board.glass { background: color-mix(in srgb, var(--section) 9%, var(--glass)); padding: 0.625rem 0.625rem 0.25rem; }
+.lb-title { margin: 0 0 0.25rem; padding: 0.125rem 0; font-size: 0.75rem; font-weight: 800; letter-spacing: .06em; text-align: center;
   text-transform: uppercase; color: var(--text-muted); }
 
 /* One line per rank for every board (Roxanne, 29 Nov: "the rank number is the utmost left, the player numbers have to
@@ -66,22 +66,22 @@ main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 4px
    in the same way"). The rank small, right-aligned, a tiny space before the picture ("The rank number can be smaller,
    aligned to the right and centered vertically, with just a tiny space in between that and the pic, the names don't
    have to be bold, we need to be able to read the numbers well"). */
-.lb-row { display: grid; grid-template-columns: 18px minmax(0, 1fr) minmax(0, 1fr); align-items: center;
-  border-bottom: 1px solid rgba(255, 255, 255, .07); padding: 5px 0; }
+.lb-row { display: grid; grid-template-columns: 1.125rem minmax(0, 1fr) minmax(0, 1fr); align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, .07); padding: 0.3125rem 0; }
 .lb-row:last-child { border-bottom: none; }
-.lb-row .rank { font-size: 10px; line-height: 1; font-weight: 800; color: var(--text-faint); font-variant-numeric: tabular-nums;
-  text-align: right; padding-right: 4px; }
+.lb-row .rank { font-size: 0.625rem; line-height: 1; font-weight: 800; color: var(--text-faint); font-variant-numeric: tabular-nums;
+  text-align: right; padding-right: 0.25rem; }
 .lb-row.top3 .rank { color: #F4CF63; }
-.lb-side { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 6px; align-items: center; min-width: 0; }
-.lb-side.us { padding-right: 4px; }
-.lb-side.them { grid-template-columns: auto minmax(0, 1fr) 24px; padding-left: 4px; text-align: right; }
-.lb-side .av { width: 24px; height: 24px; border-radius: 25%; overflow: hidden; background: rgba(255, 255, 255, .10);
-  display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 800; color: var(--text-muted); }
+.lb-side { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; column-gap: 0.375rem; align-items: center; min-width: 0; }
+.lb-side.us { padding-right: 0.25rem; }
+.lb-side.them { grid-template-columns: auto minmax(0, 1fr) 1.5rem; padding-left: 0.25rem; text-align: right; }
+.lb-side .av { width: 1.5rem; height: 1.5rem; border-radius: 25%; overflow: hidden; background: rgba(255, 255, 255, .10);
+  display: flex; align-items: center; justify-content: center; font-size: 0.6562rem; font-weight: 800; color: var(--text-muted); }
 .lb-side .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .lb-side .av .pic-broken { width: 100%; height: 100%; }
-.lb-side .nm { font-size: 12.5px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden;
-  text-overflow: ellipsis; min-width: 0; padding: 2px 0; }
-.lb-side .pw { font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lb-side .nm { font-size: 0.7812rem; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; min-width: 0; padding: 0.125rem 0; }
+.lb-side .pw { font-size: 0.7812rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lb-side.us .pw { color: #8EC5FF; }
 .lb-side.them .pw { color: #F2A0A0; order: 0; }
 .lb-side.them .nm { order: 1; }
@@ -89,77 +89,77 @@ main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 4px
 
 /* Our state alone: one side per row, and bigger on the phone (Roxanne, 29 Nov: "on mobile everything is too small, I
    think we can probably show full numbers when it's just 1 state"). */
-.lb-page.alone .lb-row { grid-template-columns: 22px minmax(0, 1fr); padding: 7px 0; }
+.lb-page.alone .lb-row { grid-template-columns: 1.375rem minmax(0, 1fr); padding: 0.4375rem 0; }
 .lb-page.alone .lb-side.us { padding-right: 0; }
-.lb-page.alone .lb-row .rank { font-size: 12px; }
-.lb-page.alone .lb-side { grid-template-columns: 30px minmax(0, 1fr) auto; column-gap: 10px; }
-.lb-page.alone .lb-side .av { width: 30px; height: 30px; font-size: 13px; }
-.lb-page.alone .lb-side .nm, .lb-page.alone .lb-side .pw { font-size: 15px; }
-.lb-page.alone .lb-title { font-size: 13px; }
+.lb-page.alone .lb-row .rank { font-size: 0.75rem; }
+.lb-page.alone .lb-side { grid-template-columns: 1.875rem minmax(0, 1fr) auto; column-gap: 0.625rem; }
+.lb-page.alone .lb-side .av { width: 1.875rem; height: 1.875rem; font-size: 0.8125rem; }
+.lb-page.alone .lb-side .nm, .lb-page.alone .lb-side .pw { font-size: 0.9375rem; }
+.lb-page.alone .lb-title { font-size: 0.8125rem; }
 
 /* The priority list (Roxanne, 29 Nov: "move items up and down a priority list"): the calendar's filters, with arrows. */
-.lb-order-list { display: flex; flex-direction: column; margin-top: 6px; }
-.lb-order-row { display: grid; grid-template-columns: minmax(0, 1fr) 32px 32px; align-items: center;
+.lb-order-list { display: flex; flex-direction: column; margin-top: 0.375rem; }
+.lb-order-row { display: grid; grid-template-columns: minmax(0, 1fr) 2rem 2rem; align-items: center;
   -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .lb-order-row + .lb-order-row { border-top: 1px solid rgba(255, 255, 255, .06); }
-.lb-order-name { border: none; background: none; padding: 8px 0; font: inherit; font-size: 14px; font-weight: 700; text-align: left;
+.lb-order-name { border: none; background: none; padding: 0.5rem 0; font: inherit; font-size: 0.875rem; font-weight: 700; text-align: left;
   color: var(--section-second); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 /* A hidden board is grey, as an event that is off in the calendar's filters. */
 .lb-order-row.off .lb-order-name { color: var(--text-faint); }
-.lb-order-move { border: none; background: none; padding: 0; height: 32px; display: flex; align-items: center; justify-content: center;
+.lb-order-move { border: none; background: none; padding: 0; height: 2rem; display: flex; align-items: center; justify-content: center;
   color: var(--text-muted); cursor: pointer; }
 .lb-order-move:disabled { opacity: .25; cursor: default; }
 
 /* Dragging, as on the Invites lists: the three lines before the name on a computer (a long press on a phone), the row
    lifted under the pointer, its place faded, and a line where it lands. */
 .lb-grip { display: none; color: var(--text-faint); cursor: grab; }
-.lb-grip .grip { width: 16px; height: 16px; display: block; }
+.lb-grip .grip { width: 1rem; height: 1rem; display: block; }
 .lb-order-row.carried { opacity: .25; }
-.lb-order-ghost { position: fixed; z-index: 90; pointer-events: none; padding: 0 10px; margin-left: -10px; box-sizing: content-box;
-  border-radius: 10px; background: #1B2440; box-shadow: 0 14px 34px rgba(0, 0, 0, .6), 0 0 0 1px var(--glass-border); }
+.lb-order-ghost { position: fixed; z-index: 90; pointer-events: none; padding: 0 0.625rem; margin-left: -0.625rem; box-sizing: content-box;
+  border-radius: 0.625rem; background: #1B2440; box-shadow: 0 0.875rem 2.125rem rgba(0, 0, 0, .6), 0 0 0 1px var(--glass-border); }
 .lb-order-ghost .lb-order-row { border-top: none; }
-.lb-land { height: 3px; border-radius: 2px; background: var(--section);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--section) 60%, transparent); }
+.lb-land { height: 0.1875rem; border-radius: 0.125rem; background: var(--section);
+  box-shadow: 0 0 0.625rem color-mix(in srgb, var(--section) 60%, transparent); }
 
 /* A computer: each board its own card (Roxanne, 29 Nov: "i need them each to have a card on pc"), every card the same
    width, as many to a row as fit: three on a laptop, four on a wide screen ("4 is good"); our state alone takes less
    width ("of course it's gonna take less width"), four and five. The tabs and the filters line up with the boards ("I
    don't like that the filters row is further than the tables in the right"). */
 @media (min-width: 1000px) {
-  main.page:has(> .lb-page) { --lb-cols: 2; --lb-card: 460px; }
-  main.page:has(> .lb-page.alone) { --lb-cols: 2; --lb-card: 340px; }
-  main.page:has(> .lb-page) > .section-nav { width: calc(var(--lb-cols) * var(--lb-card) + (var(--lb-cols) - 1) * 24px);
+  main.page:has(> .lb-page) { --lb-cols: 2; --lb-card: 28.75rem; }
+  main.page:has(> .lb-page.alone) { --lb-cols: 2; --lb-card: 21.25rem; }
+  main.page:has(> .lb-page) > .section-nav { width: calc(var(--lb-cols) * var(--lb-card) + (var(--lb-cols) - 1) * 1.5rem);
     max-width: 100%; margin-left: auto; margin-right: auto; }
   .lb-page { margin: 0; width: 100%; padding-top: 0; }
   .lb-versus-line { display: none; }
-  .lb-versus-page { display: flex; justify-content: center; padding: 2px 0 14px; font-size: 24px; }
-  .lb-versus-page > span { font-size: 14px; }
-  .lb-versus-page:has(+ .lb-fresh) { padding-bottom: 8px; }
-  .lb-fresh { justify-content: center; margin-bottom: 14px; }
-  .lb-boards { display: grid; grid-template-columns: repeat(var(--lb-cols), var(--lb-card)); justify-content: center; gap: 24px;
+  .lb-versus-page { display: flex; justify-content: center; padding: 0.125rem 0 0.875rem; font-size: 1.5rem; }
+  .lb-versus-page > span { font-size: 0.875rem; }
+  .lb-versus-page:has(+ .lb-fresh) { padding-bottom: 0.5rem; }
+  .lb-fresh { justify-content: center; margin-bottom: 0.875rem; }
+  .lb-boards { display: grid; grid-template-columns: repeat(var(--lb-cols), var(--lb-card)); justify-content: center; gap: 1.5rem;
     align-items: start; }
-  .lb-board.glass { padding: 14px 16px 6px; }
-  .lb-row { grid-template-columns: 22px minmax(0, 1fr) minmax(0, 1fr); padding: 6px 0; }
-  .lb-side.us { padding-right: 5px; }
-  .lb-side.them { padding-left: 5px; }
-  .lb-side { grid-template-columns: 28px minmax(0, 1fr) auto; column-gap: 8px; }
-  .lb-side.them { grid-template-columns: auto minmax(0, 1fr) 28px; }
-  .lb-side .av { width: 28px; height: 28px; font-size: 12px; }
-  .lb-side .nm, .lb-side .pw { font-size: 13.5px; }
-  .lb-row .rank { font-size: 11px; }
-  .lb-page.alone .lb-row { grid-template-columns: 22px minmax(0, 1fr); padding: 6px 0; }
-  .lb-page.alone .lb-side { grid-template-columns: 28px minmax(0, 1fr) auto; column-gap: 8px; }
-  .lb-page.alone .lb-side .av { width: 28px; height: 28px; font-size: 12px; }
-  .lb-page.alone .lb-side .nm, .lb-page.alone .lb-side .pw { font-size: 13.5px; }
-  .lb-page.alone .lb-row .rank { font-size: 11px; }
-  .lb-page.alone .lb-title { font-size: 12px; }
-  .filters-sheet.lb-sheet { width: 380px; }
-  .lb-order-row { grid-template-columns: 26px minmax(0, 1fr) 28px 28px; }
+  .lb-board.glass { padding: 0.875rem 1rem 0.375rem; }
+  .lb-row { grid-template-columns: 1.375rem minmax(0, 1fr) minmax(0, 1fr); padding: 0.375rem 0; }
+  .lb-side.us { padding-right: 0.3125rem; }
+  .lb-side.them { padding-left: 0.3125rem; }
+  .lb-side { grid-template-columns: 1.75rem minmax(0, 1fr) auto; column-gap: 0.5rem; }
+  .lb-side.them { grid-template-columns: auto minmax(0, 1fr) 1.75rem; }
+  .lb-side .av { width: 1.75rem; height: 1.75rem; font-size: 0.75rem; }
+  .lb-side .nm, .lb-side .pw { font-size: 0.8438rem; }
+  .lb-row .rank { font-size: 0.6875rem; }
+  .lb-page.alone .lb-row { grid-template-columns: 1.375rem minmax(0, 1fr); padding: 0.375rem 0; }
+  .lb-page.alone .lb-side { grid-template-columns: 1.75rem minmax(0, 1fr) auto; column-gap: 0.5rem; }
+  .lb-page.alone .lb-side .av { width: 1.75rem; height: 1.75rem; font-size: 0.75rem; }
+  .lb-page.alone .lb-side .nm, .lb-page.alone .lb-side .pw { font-size: 0.8438rem; }
+  .lb-page.alone .lb-row .rank { font-size: 0.6875rem; }
+  .lb-page.alone .lb-title { font-size: 0.75rem; }
+  .filters-sheet.lb-sheet { width: 23.75rem; }
+  .lb-order-row { grid-template-columns: 1.625rem minmax(0, 1fr) 1.75rem 1.75rem; }
   .lb-grip { display: flex; }
-  .lb-order-ghost { padding: 0 12px; margin-left: -12px; }
-  .lb-order-name { font-size: 13px; padding: 6px 0; }
-  .lb-order-move { height: 28px; }
+  .lb-order-ghost { padding: 0 0.75rem; margin-left: -0.75rem; }
+  .lb-order-name { font-size: 0.8125rem; padding: 0.375rem 0; }
+  .lb-order-move { height: 1.75rem; }
 }
 @media (min-width: 1116px) { main.page:has(> .lb-page.alone) { --lb-cols: 3; } }
 @media (min-width: 1480px) { main.page:has(> .lb-page) { --lb-cols: 3; } main.page:has(> .lb-page.alone) { --lb-cols: 4; } }
-@media (min-width: 1950px) { main.page:has(> .lb-page) { --lb-cols: 4; --lb-card: 456px; } main.page:has(> .lb-page.alone) { --lb-cols: 5; --lb-card: 340px; } }
+@media (min-width: 1950px) { main.page:has(> .lb-page) { --lb-cols: 4; --lb-card: 28.5rem; } main.page:has(> .lb-page.alone) { --lb-cols: 5; --lb-card: 21.25rem; } }

@@ -1,31 +1,31 @@
 /* The two tiles above the day's details: what is on next, and what is after it. */
 
 /* Next up tiles */
-.next-up { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 12px; flex: none; }
-.next-tile { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: var(--radius); }
+.next-up { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; margin: 0 0.75rem; flex: none; }
+.next-tile { display: flex; flex-direction: column; gap: 0.1875rem; padding: 0.75rem 0.875rem; border-radius: var(--radius); }
 /* Next up: the icon, with "Next up" and the name on 2 lines to its right; the date under them. */
-.next-tile-head { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; }
+.next-tile-head { display: flex; align-items: center; gap: 0.625rem; margin-bottom: 0.125rem; }
 .next-tile-names { display: flex; flex-direction: column; min-width: 0; }
-.next-tile-label { font-size: 12px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
-.next-tile-title { font-size: 16px; font-weight: 800; line-height: 1.2; }
+.next-tile-label { font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.next-tile-title { font-size: 1rem; font-weight: 800; line-height: 1.2; }
 /* The whole event's short form, as on its calendar bar; the part under it, as the
    timeline writes its stages. */
 .next-tile-tag { font-family: var(--tag-font); font-size: 0.72em; font-weight: 700; letter-spacing: 0.08em; opacity: 0.9; }
 .next-tile-title.fitted, .next-tile-title.fitted-wide { white-space: nowrap; overflow: hidden; }
-.next-tile-stage { margin-top: 2px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.next-tile-stage { margin-top: 0.125rem; font-size: 0.5938rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
 /* On a phone the two tiles open the calendar page, above its controls (owner, 25 Nov); as
    the page scrolls they get smaller and fade away (main.ts, holdDayNames), and the
    controls and the calendar take the whole screen. */
 @media (max-width: 999px) {
   .page[data-section="calendar"] > .calendar-layout,
   .page[data-section="calendar"] .side-column { display: contents; }
-  .page[data-section="calendar"] .next-up { order: -1; margin: 0 12px 14px; transform-origin: center top; }
+  .page[data-section="calendar"] .next-up { order: -1; margin: 0 0.75rem 0.875rem; transform-origin: center top; }
 }
 @media (min-width: 1000px) {
   .next-up { margin: 0; }
-  .next-tile { padding: 10px 12px; }
-  .next-tile-title { font-size: 15px; }
-  .next-tile-stage { font-size: 10.5px; }
+  .next-tile { padding: 0.625rem 0.75rem; }
+  .next-tile-title { font-size: 0.9375rem; }
+  .next-tile-stage { font-size: 0.6562rem; }
 }
 /* The two tiles' logos sit at the same height whatever the lines beside them (26 Nov). */
 .next-tile-head { align-items: flex-start; }
@@ -35,24 +35,24 @@
    The phone has the same layout with its own sizes ("the logic changes ... not sizes"), its
    name on one line ("I don't remember us setting like the title on 2 lines"); the bigger
    logo is the computer's. */
-.next-tile { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-content: start; column-gap: 10px; row-gap: 0; align-items: start; }
+.next-tile { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-content: start; column-gap: 0.625rem; row-gap: 0; align-items: start; }
 .next-tile-head { display: contents; }
 /* The logo centred on the four lines; every name is one line, so both tiles' logos and
    lines sit level. */
 .next-tile-head > .event-badge { grid-row: 1 / span 2; align-self: center; }
 .next-tile-names { grid-column: 2; }
-.next-tile > .event-note { grid-column: 2; margin-top: 3px; }
+.next-tile > .event-note { grid-column: 2; margin-top: 0.1875rem; }
 /* The name and the date each stay on one line; what does not fit gets a smaller font
    (next-up.ts, fitNextTiles), and only past the smallest size is it cut. */
 .next-tile-title.fitted, .next-tile-title.fitted-wide { text-overflow: ellipsis; }
 .next-tile > .event-note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 @media (min-width: 1000px) {
-  .next-tile { column-gap: 12px; }
-  .next-tile-head > .event-badge { width: 48px; height: 48px; }
+  .next-tile { column-gap: 0.75rem; }
+  .next-tile-head > .event-badge { width: 3rem; height: 3rem; }
 }
-/* The logo with 5px on each side, to the card's edge and to the text, centred on the four
+/* The logo with 0.3125rem on each side, to the card's edge and to the text, centred on the four
    lines (Roxanne, 26 Nov: "maybe 5 pixel padding to the left and right, and then centered
    vertically would be better for any icon we'll have from now on. That gives the text also
    more space"). */
-.next-tile { padding-left: 5px; column-gap: 5px; }
-@media (min-width: 1000px) { .next-tile { padding-left: 5px; column-gap: 5px; } }
+.next-tile { padding-left: 0.3125rem; column-gap: 0.3125rem; }
+@media (min-width: 1000px) { .next-tile { padding-left: 0.3125rem; column-gap: 0.3125rem; } }

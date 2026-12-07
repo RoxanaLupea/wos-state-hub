@@ -66,8 +66,8 @@ export function installApp(): void {
   if (kind) showSteps(kind);
 }
 
-const SHARE_ICON = '<svg class="install-steps-icon" width="17" height="17" viewBox="0 0 24 24" fill="none"' +
-  ' stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+const SHARE_ICON = '<svg class="install-steps-icon" width="1.0625rem" height="1.0625rem" viewBox="0 0 24 24" fill="none"' +
+  ' stroke="currentColor" stroke-width="0.125rem" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
   '<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/>' +
   '<path d="M7 10H5.5A1.5 1.5 0 0 0 4 11.5v8A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 18.5 10H17"/></svg>';
 

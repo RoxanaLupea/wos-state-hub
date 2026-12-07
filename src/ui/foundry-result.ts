@@ -102,7 +102,7 @@ export function foundryResult(view: FoundryResultView): string {
     const check = isKo && editing
       ? `<button type="button" class="fb-battle-check${isBattleMvp ? ' on' : ''}" data-result-battle-mvp aria-pressed="${isBattleMvp}">` +
         `<input type="hidden" name="detail_ko_battle_mvp" value="${isBattleMvp ? 'yes' : ''}">` +
-        '<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Battle MVP</button>'
+        '<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.1875rem" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Battle MVP</button>'
       : '';
     return `<div class="fb-mvp"><span class="what">${escapeForPage(what)}</span>` +
       `<span class="pic-spot"><span class="pic">${pictureOf(shown?.avatar ?? null, shown?.name || what)}</span>${label}</span>${person}` +

@@ -71,8 +71,8 @@ export interface DayPanelOptions {
 
 export function dayPanel(day: number, contents: DayContents, options: DayPanelOptions): string {
   const heading = `<button type="button" class="day-back" data-close-day>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg width="1.125rem" height="1.125rem" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="0.125rem" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M15 18l-6-6 6-6"/></svg>Back</button>
     <div class="day-heading"><div class="day-heading-text">
       <h2>${escapeForPage(longDayText(day))}</h2>

@@ -1,3 +1,12 @@
+/* The site's one scale (Roxanne, 7 Dec: resize the pages "without changing them"). Every size on the site is in rem,
+   and 1rem follows the screen: on a computer the whole site is drawn as on her laptop's browser window (1864 x 950,
+   where 1rem is 1rem) and grows or shrinks as one picture to fit the screen, by its width or its height, whichever is
+   tighter; on a phone it is drawn as on her phone (384 wide) and follows the phone's width. Nothing is stretched. */
+html { font-size: calc(100vw / 24); }
+@media (min-width: 1000px) {
+  html { font-size: min(calc(100vw / 116.5), calc(100vh / 59.375)); }
+}
+
 /* Every colour, size and spacing value the app uses lives here, and nowhere else.
    Change a value here and it changes everywhere it is used. */
 :root {
@@ -19,18 +28,18 @@
   --glass: rgba(255, 255, 255, 0.07);
   --glass-strong: rgba(255, 255, 255, 0.11);
   --glass-border: rgba(255, 255, 255, 0.16);
-  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 34px rgba(0, 0, 0, 0.30);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0.875rem 2.125rem rgba(0, 0, 0, 0.30);
   /* A small black shadow behind white text on a coloured bar, so it stands out on light colours too. */
-  --text-shadow-on-colour: 0 1px 2px rgba(0, 0, 0, 0.7);
+  --text-shadow-on-colour: 0 1px 0.125rem rgba(0, 0, 0, 0.7);
   /* Text on event bars: one deep indigo for every event, never black. Names get a thin
      border all round; the small second-line text only a soft shadow. */
   --bar-text-edge: #2B2752;
   --bar-text-border: 1px 1px 0 var(--bar-text-edge), -1px 0 0 var(--bar-text-edge), 0 -1px 0 var(--bar-text-edge),
     1px 0 0 var(--bar-text-edge), 0 1px 0 var(--bar-text-edge);
-  --bar-small-text-shadow: 0.5px 1px 0 var(--bar-text-edge), 0 0 2px var(--bar-text-edge);
+  --bar-small-text-shadow: 0.5px 1px 0 var(--bar-text-edge), 0 0 0.125rem var(--bar-text-edge);
   /* The short name after an event's name (SvS, TAL): its own font, in small spaced capitals. */
   --tag-font: 'Montserrat', system-ui, sans-serif;
-  --blur: blur(18px) saturate(140%);
+  --blur: blur(1.125rem) saturate(140%);
 
   /* Text */
   --text: #EEF1F8;
@@ -59,7 +68,7 @@
       color-mix(in srgb, var(--section) 4%, transparent) 65%),
     linear-gradient(315deg, color-mix(in srgb, var(--section) 18%, transparent), transparent 55%),
     linear-gradient(var(--glass-strong), var(--glass-strong)), var(--popup-ground);
-  --popup-edge: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -3px 0 color-mix(in srgb, var(--section) 60%, transparent);
+  --popup-edge: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -0.1875rem 0 color-mix(in srgb, var(--section) 60%, transparent);
   --danger: #F2A0A0;
   /* The red dot of a notification, as on "Update skill level". */
   --notice-red: #E0503A;
@@ -72,11 +81,11 @@
   --weekend-tint: rgba(255, 255, 255, 0.035);
 
   /* Shapes and spacing */
-  --radius: 18px;
-  --radius-small: 10px;
-  --gap-small: 6px;
-  --gap: 12px;
-  --gap-large: 20px;
+  --radius: 1.125rem;
+  --radius-small: 0.625rem;
+  --gap-small: 0.375rem;
+  --gap: 0.75rem;
+  --gap-large: 1.25rem;
 
   /* Type */
   --font: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -168,4 +177,4 @@ button { color: inherit; }
 .pic-broken > img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; margin: 0 !important; object-fit: cover; border-radius: inherit !important; }
 .pic-veil { position: absolute; inset: 0; display: flex !important; align-items: center; justify-content: center; border-radius: inherit;
   background: rgba(10, 16, 28, 0.5); color: rgba(255, 255, 255, 0.9); }
-.pic-torn { width: 52% !important; height: 52% !important; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)); }
+.pic-torn { width: 52% !important; height: 52% !important; filter: drop-shadow(0 1px 0.125rem rgba(0, 0, 0, 0.6)); }

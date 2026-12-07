@@ -3,12 +3,12 @@
    (Montserrat for the alliance's words, big hours, small quiet captions), and no borders. Everything is sized in em
    from one font size per screen, so a wider screen draws the cards proportionally bigger, never stretched. */
 
-.alliance-page { --deep: #0A1124; gap: 26px; }
+.alliance-page { --deep: #0A1124; gap: 1.625rem; }
 
 /* ---------------------------------------------------------------- the alliance card */
 
 .alliance-page .ap-card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 1.3em;
-  font-size: 14px; padding: 1.5em 1.4em 1.4em; border-radius: 1.6em; isolation: isolate;
+  font-size: 0.875rem; padding: 1.5em 1.4em 1.4em; border-radius: 1.6em; isolation: isolate;
   background:
     radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--ca, var(--accent)) 38%, transparent), transparent 60%),
     linear-gradient(160deg, color-mix(in srgb, var(--c1, var(--accent)) 26%, var(--deep)) 0%,
@@ -37,11 +37,11 @@
 .alliance-page .ap-tag { font-family: var(--tag-font); font-size: 0.8em; font-weight: 700; letter-spacing: 0.3em;
   color: var(--ca, var(--accent)); }
 .alliance-page .ap-name { margin: 0.05em 0 0; font-family: var(--tag-font); font-size: 1.9em; font-weight: 800; line-height: 1.1;
-  color: #FFFFFF; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
+  color: #FFFFFF; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 0.125rem 0.625rem rgba(0, 0, 0, 0.35); }
 .alliance-page .ap-leader { display: flex; align-items: center; gap: 0.55em; margin-top: 0.55em; min-width: 0; }
 .alliance-page .ap-leader-pic { width: 1.9em; height: 1.9em; flex: none; border-radius: 28%; overflow: hidden; display: flex;
   align-items: center; justify-content: center; font-weight: 800; color: #FFFFFF; background: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 0 0 2px var(--ca, var(--accent)); }
+  box-shadow: 0 0 0 0.125rem var(--ca, var(--accent)); }
 .alliance-page .ap-leader-pic img { width: 100%; height: 100%; object-fit: cover; }
 .alliance-page .ap-leader > span:last-child { display: flex; align-items: baseline; gap: 0.5em; min-width: 0; font-size: 1em;
   font-weight: 600; color: #FFFFFF; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -78,7 +78,7 @@
 
 /* ---------------------------------------------------------------- the members */
 
-.alliance-page .am-colours { font-size: 13px; }
+.alliance-page .am-colours { font-size: 0.8125rem; }
 .alliance-page .am-ranks { display: flex; flex-direction: column; gap: 1.2em; }
 .alliance-page .am-rank { display: flex; flex-direction: column; gap: 0.55em; }
 .alliance-page .am-rank h3 { margin: 0; font-family: var(--tag-font); font-size: 0.8em; font-weight: 800; letter-spacing: 0.22em;
@@ -103,7 +103,7 @@
 
 .alliance-page .am-pic { grid-area: pic; width: 2.9em; height: 2.9em; border-radius: 28%; overflow: hidden; display: flex;
   align-items: center; justify-content: center; font-weight: 800; color: #FFFFFF; background: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ca, var(--accent)) 80%, transparent); }
+  box-shadow: 0 0 0 0.125rem color-mix(in srgb, var(--ca, var(--accent)) 80%, transparent); }
 .alliance-page .am-pic > img { width: 100%; height: 100%; object-fit: cover; }
 .alliance-page .am-who { grid-area: who; display: flex; flex-direction: column; gap: 0.1em; min-width: 0; }
 .alliance-page .am-name { display: flex; align-items: center; gap: 0.3em; min-width: 0; }
@@ -129,13 +129,13 @@
 
 /* A turned phone or a tablet: the same cards, bigger. A computer: bigger again. */
 @media (min-width: 600px) {
-  .alliance-page .ap-card { font-size: 15px; }
-  .alliance-page .am-colours { font-size: 14px; }
+  .alliance-page .ap-card { font-size: 0.9375rem; }
+  .alliance-page .am-colours { font-size: 0.875rem; }
   .alliance-page .am-card .am-troops .tp .sk { transform: scale(0.8); }
 }
 @media (min-width: 1000px) {
-  .alliance-page .ap-card { font-size: 17px; padding: 1.6em 1.8em 1.6em; }
+  .alliance-page .ap-card { font-size: 1.0625rem; padding: 1.6em 1.8em 1.6em; }
   .alliance-page .ap-name { font-size: 2.2em; }
-  .alliance-page .am-colours { font-size: 17px; }
+  .alliance-page .am-colours { font-size: 1.0625rem; }
   .alliance-page .am-card .am-troops .tp .sk { transform: scale(0.95); }
 }

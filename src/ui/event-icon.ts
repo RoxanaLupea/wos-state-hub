@@ -48,7 +48,7 @@ export function itemImageUrl(itemId: string): string {
 // The drawn shape an event falls back on, in whatever colour it is given.
 export function drawnIcon(iconName: string | undefined): string {
   return '<svg class="event-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"' +
-    ' stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    ' stroke-width="0.1375rem" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     (ICON_PATHS[iconName ?? ''] ?? ICON_PATHS.star) + '</svg>';
 }
 

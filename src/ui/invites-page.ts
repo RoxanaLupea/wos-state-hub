@@ -134,7 +134,7 @@ function viewIcon(mode: 'compact' | 'details', id: string): string {
   const shape = mode === 'compact'
     ? `${dot('6.5')}<path d="M9 6.5 h11"/>${dot('12')}<path d="M9 12 h11"/>${dot('17.5')}<path d="M9 17.5 h11"/>`
     : `<rect x="3.5" y="3.5" width="17" height="7.5" rx="2"/><rect x="3.5" y="13" width="17" height="7.5" rx="2"/>${dot('7.25')}${dot('16.75')}<path d="M10.5 7.25h6.5M10.5 16.75h6.5"/>`;
-  return `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">${colour}` +
+  return `<svg width="1.25rem" height="1.25rem" viewBox="0 0 24 24" aria-hidden="true">${colour}` +
     `<g fill="none" stroke="url(#${id})" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${shape}</g></svg>`;
 }
 

@@ -1,0 +1,127 @@
+# Size limits in the site's styles on 7 Dec 2026. None was ever confirmed by Roxanne; they stay only so her pages keep
+# their designed look. A new limit is added here only with her yes, her words and the date (tools/css/check-scale.py).
+src/ui/attendance-page.css | .inv.att .att-list | max-width: 47.5rem
+src/ui/availability-ask.css |  | max-width: 5.25rem
+src/ui/battle-common.css | .bt-opt | min-height: 2.25rem
+src/ui/battle-common.css | .bt-page .bt-area | min-height: 1.6em
+src/ui/battle-common.css | .bt-pick | max-height: 18.75rem
+src/ui/battle-common.css | .bt-pick | min-width: 10.5rem
+src/ui/battle-common.css | .bt-search .ps-list | min-width: 14.375rem
+src/ui/battle-map.css | .bt-icon-pick | min-width: 1.2em
+src/ui/battle-plan.css | .bt-hero-name | min-height: 1.3em
+src/ui/battle-plan.css | .work-page.bt-page | max-width: 97.5rem
+src/ui/calendar.css | .day-box .day-number | min-width: 1.125rem
+src/ui/calendar.css | .day-box .day-number | min-width: 1.625rem
+src/ui/calendar.css | .day-box .day-number, .held-date .day-number | min-width: 1.375rem
+src/ui/calendar.css | .held-date .day-number | min-width: 1.125rem
+src/ui/calendar.css | .held-date .day-number | min-width: 1.625rem
+src/ui/calendar.css | .week-row | min-height: 3.375rem
+src/ui/calendar.css | .week-row | min-height: 6rem
+src/ui/category-chips.css |  | max-height: 82vh
+src/ui/category-chips.css | .filters-sheet | max-height: calc(100vh - 9.375rem)
+src/ui/championship-results.css | .ac-move button | min-height: 2.5rem
+src/ui/championship-results.css | .ac-round .svs-day-values > span:first-child, .ac-round .svs-day-values > span:last-child | min-width: 1.75rem
+src/ui/data-table.css |  | min-height: 2.5rem
+src/ui/data-table.css | .data-table td.long | min-width: 11.25rem
+src/ui/data-table.css | .data-table | min-width: min(100%, 40rem)
+src/ui/data-table.css | .edit-row-form | max-width: 40rem
+src/ui/data-table.css | .map-plot | max-width: 40rem
+src/ui/data-table.css | .work-fields | max-width: 47.5rem
+src/ui/data-table.css | .work-head | min-height: 1.375rem
+src/ui/data-table.css | .work-page | max-width: 73.75rem
+src/ui/day-panel.css |  | min-height: 2.75rem
+src/ui/event-panel.css |  | max-width: 13.75rem
+src/ui/event-panel.css |  | max-width: calc(100vw - 1rem)
+src/ui/event-panel.css |  | min-height: 1.125rem
+src/ui/event-panel.css |  | min-height: 2.5rem
+src/ui/event-panel.css |  | min-height: 2rem
+src/ui/event-panel.css |  | min-width: 3.625rem
+src/ui/event-panel.css | .club-name | min-height: 2.125rem
+src/ui/event-panel.css | .day-back | min-height: 2.75rem
+src/ui/event-panel.css | .glory-card-name | min-height: 2.4em
+src/ui/event-panel.css | .pack-card | max-width: 23.5rem
+src/ui/event-panel.css | .pack-tier | max-width: 23.5rem
+src/ui/event-panel.css | .part-tab | min-height: 2.875rem
+src/ui/event-panel.css | .points-note.with-picture | min-height: 2.75rem
+src/ui/event-panel.css | .rates-box | max-height: 82vh
+src/ui/event-panel.css | .reward-band | min-width: 3.5rem
+src/ui/forms.css |  | min-height: 2.625rem
+src/ui/forms.css | .form-message | min-height: 1em
+src/ui/forms.css | .sign-in | max-width: 23.75rem
+src/ui/forms.css | .sign-in-button | min-height: 3.125rem
+src/ui/forms.css | textarea.text-input | min-height: 5.25rem
+src/ui/fortress.css |  | max-width: 9.375rem
+src/ui/fortress.css |  | min-height: calc(100dvh - 18.75rem)
+src/ui/fortress.css |  | min-height: calc(var(--tile) * 0.47)
+src/ui/fortress.css |  | min-width: 2.875rem
+src/ui/fortress.css |  | min-width: 3.375rem
+src/ui/fortress.css | .fort-board | min-height: calc(100dvh - 16.25rem)
+src/ui/fortress.css | .reward-matrix | min-width: 43.75rem
+src/ui/foundry-result.css | .foundry-result .fb-mvp .player-search .ps-list | min-width: 12.5rem
+src/ui/foundry-result.css | .foundry-result .fb-row | min-height: 1.9375rem
+src/ui/foundry-result.css | .foundry-result .player-search .ps-list | min-width: 13.75rem
+src/ui/invites.css |  | max-height: 90dvh
+src/ui/invites.css | .inv .add-invite .saverow .danger-button:not(.in-card *) | min-width: 6.875rem
+src/ui/invites.css | .inv .add-invite:not(.in-card *) | max-width: 25rem
+src/ui/invites.css | .inv .con.editable .ps-list | min-width: 15rem
+src/ui/invites.css | .inv .contact-in .info-field:not(.in-card *) | max-width: 17.5rem
+src/ui/invites.css | .inv .leave-prompt-box.from-bottom | max-width: none !important
+src/ui/invites.css | .inv .leave-prompt-box.ng | max-height: calc(100dvh - 2rem)
+src/ui/invites.css | .inv .leave-prompt-box.ng.from-bottom .ng-list | max-height: 46dvh
+src/ui/invites.css | .inv .ng-list:not(.in-card *) | max-height: 18.75rem
+src/ui/invites.css | .inv .ng-who:not(.in-card *) | max-height: 18.75rem
+src/ui/invites.css | .inv .ng:not(.in-card *) | max-width: 26.25rem !important
+src/ui/invites.css | .inv .pickbar:not(.in-card *) | max-width: 13.75rem
+src/ui/invites.css | .inv .pickbar:not(.in-card *) | max-width: 26.25rem
+src/ui/invites.css | .inv .profile-sheet .prof-card | max-height: 88vh
+src/ui/invites.css | .inv .record-profile .prof-card | max-height: 86vh
+src/ui/invites.css | .inv .rmg.editing | max-width: 16.25rem
+src/ui/invites.css | .inv .sheet:not(.in-card *) | max-height: 90vh
+src/ui/invites.css | .inv .tip:not(.in-card *) | max-width: 15rem
+src/ui/invites.css | .inv.work-page:not(.in-card *) | max-width: 73.75rem
+src/ui/invites.css | .inv.work-page:not(.in-card *) | max-width: 75.25rem !important
+src/ui/layout.css | .calendar-panel.month-mode | min-height: calc(100vh - 14.375rem)
+src/ui/layout.css | .filter-list | max-height: min(32.5rem, calc(100vh - 13.75rem))
+src/ui/layout.css | .side-column | max-width: 27.5rem
+src/ui/layout.css | .side-column | max-width: 31.25rem
+src/ui/pages.css |  | min-height: 2.625rem
+src/ui/pages.css | .back-link | min-height: 2.75rem
+src/ui/pages.css | .danger-button | min-height: 2.625rem
+src/ui/pages.css | .small-button | min-height: 2.25rem
+src/ui/plan-note.css |  | min-width: 7em
+src/ui/player-profile.css | .info-field | max-width: 15rem
+src/ui/player-profile.css | .leave-prompt-actions button | min-height: 2.75rem
+src/ui/player-profile.css | .pp .saverow button | min-width: 6.875rem
+src/ui/player-profile.css | .pp.adding | max-width: 35rem
+src/ui/player-profile.css | .pp:where(:not(.in-card)) | max-width: 73.75rem
+src/ui/predictions.css |  | min-height: 1.375rem
+src/ui/predictions.css |  | min-height: 1.875rem
+src/ui/predictions.css |  | min-width: 11.875rem
+src/ui/problem-panel.css | .problem | max-width: 38.75rem
+src/ui/shell.css |  | min-height: 2.375rem
+src/ui/shell.css |  | min-height: 2.625rem
+src/ui/shell.css | .account-choice, .account-menu-item | min-height: 2.5rem
+src/ui/shell.css | .account-menu | max-width: calc(100vw - 1.5rem)
+src/ui/shell.css | .app | max-width: 121.875rem
+src/ui/shell.css | .app | min-height: 100vh
+src/ui/shell.css | .brand .logo | clamp(
+src/ui/shell.css | .main-nav .nav-tab | min-height: 1.75rem
+src/ui/shell.css | .me-button | max-width: min(7.5rem, 100%)
+src/ui/shell.css | .section-tabs | max-width: calc(100% + 1.5rem)
+src/ui/shell.css | .time-switch button | min-height: 1.75rem
+src/ui/shell.css | .toolbar-month | min-height: 1.875rem
+src/ui/shell.css | .top-bar #meButton | min-height: 2.25rem
+src/ui/shell.css | .top-bar #meButton | min-height: 2.375rem
+src/ui/shell.css | .top-bar #meButton | min-height: 2.625rem
+src/ui/shell.css | .top-bar .clock-time | clamp(
+src/ui/shell.css | .top-bar .clock-zone | clamp(
+src/ui/shell.css | .top-bar > .account-menu-wrap | max-width: 7.5rem
+src/ui/shell.css | .top-bar > .clock | clamp(
+src/ui/shell.css | .top-bar [data-page="player"], .top-bar .me-button | min-height: 2.125rem
+src/ui/shell.css | .top-bar | min-height: 3.5rem
+src/ui/shell.css | .top-bar | min-height: 4.4375rem
+src/ui/svs-results.css |  | clamp(
+src/ui/svs-results.css | .svs-day-values .svs-field | clamp(
+src/ui/svs-results.css | .svs-day-values span | min-width: 5rem
+src/ui/tokens.css |  | min-height: 100vh
+src/ui/year-view.css |  | min-height: 1.375rem

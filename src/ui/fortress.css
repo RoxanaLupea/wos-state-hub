@@ -2,91 +2,91 @@
    middle with the arrows at the edges of the cards; the cards fill the screen's height,
    four to a line on a phone and on a computer, the strongholds on a line of their own. */
 .fort-board {
-  padding: 14px; display: flex; flex-direction: column; gap: 12px;
-  min-height: calc(100dvh - 300px);
+  padding: 0.875rem; display: flex; flex-direction: column; gap: 0.75rem;
+  min-height: calc(100dvh - 18.75rem);
 }
 /* The phase is a page, not a calendar, and is drawn the way the game draws its
    Fortress Rewards: no panels, each building is its reward tile with its name under
    it, and here the alliance under that. */
-.fort-board:not(.glass) { --column: 136px; --spots-width: calc(4 * var(--column) + 3 * 8px); --pill-width: 50px; --pill-text: 14px; padding: 0; min-height: 0; gap: 10px; }
-.fort-board:not(.glass) .fort-cards { gap: 22px 10px; flex: none; }
-.fort-board:not(.glass) .fort-card { background: none; box-shadow: none; padding: 0; gap: 6px; justify-content: flex-start; }
-.fort-board:not(.glass) .fort-card .reward-tile { width: 64px; height: 64px; border-radius: 10px; }
-.fort-board:not(.glass) .fort-card .reward-tile .tile-top { font-size: 8px; }
-.fort-board:not(.glass) .fort-card-name { font-size: 14px; }
+.fort-board:not(.glass) { --column: 8.5rem; --spots-width: calc(4 * var(--column) + 3 * 0.5rem); --pill-width: 3.125rem; --pill-text: 0.875rem; padding: 0; min-height: 0; gap: 0.625rem; }
+.fort-board:not(.glass) .fort-cards { gap: 1.375rem 0.625rem; flex: none; }
+.fort-board:not(.glass) .fort-card { background: none; box-shadow: none; padding: 0; gap: 0.375rem; justify-content: flex-start; }
+.fort-board:not(.glass) .fort-card .reward-tile { width: 4rem; height: 4rem; border-radius: 0.625rem; }
+.fort-board:not(.glass) .fort-card .reward-tile .tile-top { font-size: 0.5rem; }
+.fort-board:not(.glass) .fort-card-name { font-size: 0.875rem; }
 /* Room between it and the tabs above; close to the line under it, which it heads. */
 .fort-phase-title {
-  margin: 12px 0 -2px; text-align: center; font-size: 15px; font-weight: 800;
+  margin: 0.75rem 0 -0.125rem; text-align: center; font-size: 0.9375rem; font-weight: 800;
   letter-spacing: 0.07em; text-transform: uppercase; color: var(--text);
 }
-.fort-board-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.fort-board-title { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
-.fort-board-title strong { font-size: 20px; font-weight: 800; }
-.fort-board-title span { font-size: 13px; font-weight: 700; color: var(--text-muted); }
+.fort-board-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.fort-board-title { display: flex; flex-direction: column; align-items: center; gap: 0.125rem; text-align: center; }
+.fort-board-title strong { font-size: 1.25rem; font-weight: 800; }
+.fort-board-title span { font-size: 0.8125rem; font-weight: 700; color: var(--text-muted); }
 /* The phase being played is written in the section's colour, so stepping back to it
    is easy to see. */
 .fort-board-title.now strong { color: var(--event-mark); }
-.fort-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-content: stretch; gap: 10px; flex: 3 1 auto; }
+.fort-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-content: stretch; gap: 0.625rem; flex: 3 1 auto; }
 .fort-cards.strongholds { flex: 1 1 auto; }
 .fort-card {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 5px; padding: 10px 6px; border-radius: var(--radius-small); text-align: center;
+  gap: 0.3125rem; padding: 0.625rem 0.375rem; border-radius: var(--radius-small); text-align: center;
   background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px var(--glass-border);
 }
-.fort-card-name { font-size: 13px; font-weight: 800; color: var(--text); line-height: 1.2; }
+.fort-card-name { font-size: 0.8125rem; font-weight: 800; color: var(--text); line-height: 1.2; }
 .fort-card.stronghold .fort-card-name { color: var(--text-muted); }
-.fort-card-reward { font-size: 11px; font-weight: 700; line-height: 1.2; color: var(--text-muted); }
+.fort-card-reward { font-size: 0.6875rem; font-weight: 700; line-height: 1.2; color: var(--text-muted); }
 /* The alliance on a glass label in its own colours, as on the calendar's bars, so the
    names read first. */
 .fort-card-holder {
-  min-width: 54px; padding: 3px 10px; border-radius: 999px;
-  font-size: 15px; font-weight: 800; letter-spacing: 0.04em; color: var(--text-faint);
+  min-width: 3.375rem; padding: 0.1875rem 0.625rem; border-radius: 62.4375rem;
+  font-size: 0.9375rem; font-weight: 800; letter-spacing: 0.04em; color: var(--text-faint);
   background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--glass-border);
 }
 .fort-card.held .fort-card-holder {
-  color: #FFFFFF; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  color: #FFFFFF; text-shadow: 0 1px 0.125rem rgba(0, 0, 0, 0.35);
   background: var(--banner-fill); box-shadow: inset 0 0 0 1px var(--banner-edge);
 }
 .fort-card-credit {
-  font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted);
+  font-size: 0.625rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted);
 }
-.fort-board-title .edit-button { margin-left: 12px; vertical-align: middle; }
+.fort-board-title .edit-button { margin-left: 0.75rem; vertical-align: middle; }
 .fort-board-title .edit-button.on .words { color: var(--event-mark); }
 /* Planning in place. The choices are drawn as the alliances' own labels, so what is
    picked looks like what it makes; the picked one is ringed. */
 .fort-card.editable, .fort-cell.editable { cursor: pointer; }
 @media (hover: hover) { .fort-card.editable:hover, .fort-cell.editable:hover { background-color: rgba(255, 255, 255, 0.08); } }
-.fort-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.fort-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.375rem; }
 .fort-choices.credits { align-items: center; }
-.fort-choices.credits span { font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-faint); }
+.fort-choices.credits span { font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-faint); }
 .fort-choice {
-  min-width: 46px; padding: 3px 10px; border-radius: 999px; border: none; cursor: pointer;
-  font: inherit; font-size: 13px; font-weight: 800; letter-spacing: 0.04em; color: var(--text-muted);
+  min-width: 2.875rem; padding: 0.1875rem 0.625rem; border-radius: 62.4375rem; border: none; cursor: pointer;
+  font: inherit; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.04em; color: var(--text-muted);
   background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px var(--glass-border);
 }
-.fort-choice.held { color: #FFFFFF; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); background: var(--banner-fill); box-shadow: inset 0 0 0 1px var(--banner-edge); }
-.fort-choices.credits .fort-choice { min-width: 0; padding: 2px 8px; font-size: 11px; }
-.fort-choice.on { box-shadow: 0 0 0 2px var(--event-mark), inset 0 0 0 1px var(--banner-edge, var(--glass-border)); color: var(--text); }
+.fort-choice.held { color: #FFFFFF; text-shadow: 0 1px 0.125rem rgba(0, 0, 0, 0.35); background: var(--banner-fill); box-shadow: inset 0 0 0 1px var(--banner-edge); }
+.fort-choices.credits .fort-choice { min-width: 0; padding: 0.125rem 0.5rem; font-size: 0.6875rem; }
+.fort-choice.on { box-shadow: 0 0 0 0.125rem var(--event-mark), inset 0 0 0 1px var(--banner-edge, var(--glass-border)); color: var(--text); }
 /* Paint: the palette sits under the title, the choice picked in it then goes on every
    card tapped. */
-.fort-palette { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: var(--radius-small); background: rgba(255, 255, 255, 0.04); }
+.fort-palette { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.625rem; border-radius: var(--radius-small); background: rgba(255, 255, 255, 0.04); }
 /* The phase: each building's short name, its reward in the game's own tile, and the
    alliance under it. The buildings sit close together in the middle rather than
    spread over the whole width. A thin line in the section's colour sits above the
    forts and another above the strongholds. */
 .fort-spots {
-  --tile-size: 64px;
+  --tile-size: 4rem;
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, var(--spots-width)); margin: 0 auto;
-  gap: 24px 8px;
+  gap: 1.5rem 0.5rem;
 }
 /* The lines are exactly as wide as the buildings under them. */
 .fort-spots-line { width: min(100%, var(--spots-width)); margin: 0 auto; height: 1px; background: var(--event-mark); border: none; }
-.fort-spot { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+.fort-spot { display: flex; flex-direction: column; align-items: center; gap: 0.1875rem; min-width: 0; }
 /* On the Phase page the name, tile, reward name and alliance of the buildings on one
    line sit at the same height, whatever the length of the reward's name. */
-.fort-spots .fort-spot { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 3px; justify-items: center; align-items: start; }
-.fort-spot-name { font-size: 14px; font-weight: 800; color: var(--text); white-space: nowrap; }
-/* A bigger tile than the game's 44px one: its frame and its numbers grow with it, in
+.fort-spots .fort-spot { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0.1875rem; justify-items: center; align-items: start; }
+.fort-spot-name { font-size: 0.875rem; font-weight: 800; color: var(--text); white-space: nowrap; }
+/* A bigger tile than the game's 2.75rem one: its frame and its numbers grow with it, in
    the same proportion as the game's. */
 .fort-spot .reward-tile {
   width: var(--tile-size); height: var(--tile-size);
@@ -98,7 +98,7 @@
 .fort-spot .reward-tile .tile-top { font-size: calc(var(--tile-size) * 7 / 44); }
 /* Every alliance pill has the same size, alone or next to the one from the phase before. */
 .fort-spot-tag {
-  box-sizing: border-box; width: var(--pill-width); padding: 2px 0; border-radius: 999px; text-align: center; white-space: nowrap;
+  box-sizing: border-box; width: var(--pill-width); padding: 0.125rem 0; border-radius: 62.4375rem; text-align: center; white-space: nowrap;
   font-size: var(--pill-text); font-weight: 800; letter-spacing: 0.04em; color: var(--text-faint);
   background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--glass-border);
 }
@@ -108,8 +108,8 @@
 .fort-reward { position: relative; display: grid; justify-items: center; }
 .fort-spot-reward, .reward-matrix th .reward-name {
   display: none; position: absolute; z-index: 5; left: 50%; top: 100%; transform: translateX(-50%);
-  width: max-content; max-width: 150px; margin-top: 4px; padding: 4px 8px; border-radius: var(--radius-small);
-  font-size: 11.5px; font-weight: 700; line-height: 1.2; text-align: center; color: var(--text);
+  width: max-content; max-width: 9.375rem; margin-top: 0.25rem; padding: 0.25rem 0.5rem; border-radius: var(--radius-small);
+  font-size: 0.7188rem; font-weight: 700; line-height: 1.2; text-align: center; color: var(--text);
   background: var(--popup-ground); box-shadow: var(--glass-shadow); pointer-events: none;
 }
 .fort-spot.show-name .fort-spot-reward, .reward-matrix th.show-name .reward-name { display: block; }
@@ -117,58 +117,58 @@
   .fort-spot:hover .fort-spot-reward, .reward-matrix th:not(.alliance-column):hover .reward-name { display: block; }
 }
 .fort-spot-tag.held {
-  color: #FFFFFF; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  color: #FFFFFF; text-shadow: 0 1px 0.125rem rgba(0, 0, 0, 0.35);
   background: var(--banner-fill); box-shadow: inset 0 0 0 1px var(--banner-edge);
 }
 /* A building that changed hands: the alliance that held it the phase before, dimmed,
    then the one holding it now. */
-.fort-spot-holders { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.fort-spot-holders { display: flex; align-items: center; justify-content: center; gap: 0.25rem; }
 .fort-spot-tag.was { opacity: 0.5; }
-.fort-spot-arrow { font-size: 15px; font-weight: 800; line-height: 1; color: var(--event-mark); }
+.fort-spot-arrow { font-size: 0.9375rem; font-weight: 800; line-height: 1; color: var(--event-mark); }
 @media (max-width: 699px) {
-  .fort-board:not(.glass) { --spots-width: 348px; --pill-width: 34px; --pill-text: 11px; }
-  .fort-spots { --tile-size: 58px; gap: 16px 0; }
-  .fort-spot-name { font-size: 12.5px; }
-  .fort-spot-holders { gap: 3px; }
-  .fort-spot-arrow { font-size: 13px; }
+  .fort-board:not(.glass) { --spots-width: 21.75rem; --pill-width: 2.125rem; --pill-text: 0.6875rem; }
+  .fort-spots { --tile-size: 3.625rem; gap: 1rem 0; }
+  .fort-spot-name { font-size: 0.7812rem; }
+  .fort-spot-holders { gap: 0.1875rem; }
+  .fort-spot-arrow { font-size: 0.8125rem; }
 }
 
 /* Choices on the card: the card grows to hold them. */
-.fort-card-choices { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; width: 100%; }
+.fort-card-choices { display: flex; flex-direction: column; gap: 0.375rem; margin-top: 0.25rem; width: 100%; }
 .fort-card.choosing { grid-column: span 2; box-shadow: inset 0 0 0 1px var(--event-mark); }
-.fort-cell .fort-card-choices .fort-choice { font-size: 11px; padding: 2px 7px; min-width: 0; }
+.fort-cell .fort-card-choices .fort-choice { font-size: 0.6875rem; padding: 0.125rem 0.4375rem; min-width: 0; }
 @media (max-width: 999px) {
-  .fort-board { padding: 10px; gap: 10px; min-height: calc(100dvh - 260px); }
-  .fort-cards { gap: 6px; }
-  .fort-card { padding: 8px 3px; gap: 4px; }
-  .fort-card-name { font-size: 10.5px; }
-  .fort-card-reward { font-size: 9px; }
-  .fort-card .reward-tile { width: 38px; height: 38px; border-radius: 7px; }
-  .fort-board:not(.glass) .fort-card .reward-tile { width: 54px; height: 54px; border-radius: 9px; }
-  .fort-board:not(.glass) .fort-card .reward-tile .tile-top { font-size: 7px; }
-  .fort-board:not(.glass) .fort-card-name { font-size: 11px; }
-  .fort-card-holder { min-width: 0; padding: 2px 8px; font-size: 12.5px; }
-  .fort-card-credit { font-size: 8.5px; }
-  .fort-choice { font-size: 12px; padding: 2px 8px; min-width: 0; }
+  .fort-board { padding: 0.625rem; gap: 0.625rem; min-height: calc(100dvh - 16.25rem); }
+  .fort-cards { gap: 0.375rem; }
+  .fort-card { padding: 0.5rem 0.1875rem; gap: 0.25rem; }
+  .fort-card-name { font-size: 0.6562rem; }
+  .fort-card-reward { font-size: 0.5625rem; }
+  .fort-card .reward-tile { width: 2.375rem; height: 2.375rem; border-radius: 0.4375rem; }
+  .fort-board:not(.glass) .fort-card .reward-tile { width: 3.375rem; height: 3.375rem; border-radius: 0.5625rem; }
+  .fort-board:not(.glass) .fort-card .reward-tile .tile-top { font-size: 0.4375rem; }
+  .fort-board:not(.glass) .fort-card-name { font-size: 0.6875rem; }
+  .fort-card-holder { min-width: 0; padding: 0.125rem 0.5rem; font-size: 0.7812rem; }
+  .fort-card-credit { font-size: 0.5312rem; }
+  .fort-choice { font-size: 0.75rem; padding: 0.125rem 0.5rem; min-width: 0; }
 }
 
 /* The season: every building down the side, every phase across the top, each drawn
    as on the Phase page, with no panels. */
-.fort-season { --pill-width: 50px; --pill-text: 14px; padding: 0; min-height: 0; gap: 10px; }
-.fort-season-head { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 12px; }
-.fort-season-title { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.fort-season-title .fort-phase-title { margin: 0; display: flex; align-items: center; gap: 6px; }
-.fort-season-title span { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+.fort-season { --pill-width: 3.125rem; --pill-text: 0.875rem; padding: 0; min-height: 0; gap: 0.625rem; }
+.fort-season-head { display: flex; align-items: center; justify-content: center; gap: 1.125rem; margin-top: 0.75rem; }
+.fort-season-title { display: flex; flex-direction: column; align-items: center; gap: 0.125rem; }
+.fort-season-title .fort-phase-title { margin: 0; display: flex; align-items: center; gap: 0.375rem; }
+.fort-season-title span { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
 /* The season being played is written in the section's colour. */
 .fort-season-title.now .fort-phase-title { color: var(--event-mark); }
-.fort-season-title .edit-button { margin-left: 12px; vertical-align: middle; }
+.fort-season-title .edit-button { margin-left: 0.75rem; vertical-align: middle; }
 .fort-season-title .edit-button.on .words { color: var(--event-mark); }
-.fort-grid { --tile-size: 52px; border-collapse: collapse; margin: 0 auto; }
+.fort-grid { --tile-size: 3.25rem; border-collapse: collapse; margin: 0 auto; }
 .fort-grid th {
-  padding: 0 4px 8px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em;
+  padding: 0 0.25rem 0.5rem; font-size: 0.7188rem; font-weight: 800; letter-spacing: 0.06em;
   text-transform: uppercase; color: var(--text-faint); text-align: center; white-space: nowrap; line-height: 1.3;
 }
-.fort-grid thead small { display: block; font-size: 10.5px; letter-spacing: 0.02em; text-transform: none; }
+.fort-grid thead small { display: block; font-size: 0.6562rem; letter-spacing: 0.02em; text-transform: none; }
 .fort-grid thead small i { font-style: normal; }
 /* The phase headings open their phase; they keep the heading's own look. */
 .fort-phase-open {
@@ -179,44 +179,44 @@
 /* The phase being played is marked, so the eye lands on it first. */
 .fort-grid th.now { color: var(--event-mark); }
 .fort-grid th.fort-row-name {
-  padding: 0 10px 0 0; text-align: left; text-transform: none; letter-spacing: 0;
-  font-size: 14px; color: var(--text);
+  padding: 0 0.625rem 0 0; text-align: left; text-transform: none; letter-spacing: 0;
+  font-size: 0.875rem; color: var(--text);
 }
-.fort-grid td { padding: 7px 6px; vertical-align: top; }
-.fort-grid .fort-grid-line td { padding: 2px 0; }
+.fort-grid td { padding: 0.4375rem 0.375rem; vertical-align: top; }
+.fort-grid .fort-grid-line td { padding: 0.125rem 0; }
 .fort-grid .fort-spots-line { width: 100%; margin: 0; }
-.fort-grid .fort-spot { width: 110px; }
-.fort-spot.editable { cursor: pointer; border-radius: 8px; }
+.fort-grid .fort-spot { width: 6.875rem; }
+.fort-spot.editable { cursor: pointer; border-radius: 0.5rem; }
 @media (hover: hover) { .fort-spot.editable:hover { background-color: rgba(255, 255, 255, 0.06); } }
-.fort-spot-credit { font-size: 10px; font-weight: 700; line-height: 1.15; text-align: center; color: var(--text-muted); }
+.fort-spot-credit { font-size: 0.625rem; font-weight: 700; line-height: 1.15; text-align: center; color: var(--text-muted); }
 @media (max-width: 699px) {
   /* The whole season fits the screen: smaller tiles, narrow columns. */
-  .fort-season { --pill-width: 34px; --pill-text: 11px; }
-  .fort-season-head { gap: 10px; }
-  .fort-grid { --tile-size: 36px; }
-  .fort-grid th { padding: 0 0 6px; font-size: 10px; letter-spacing: 0.02em; }
-  .fort-grid thead th span { display: block; font-size: 9px; }
+  .fort-season { --pill-width: 2.125rem; --pill-text: 0.6875rem; }
+  .fort-season-head { gap: 0.625rem; }
+  .fort-grid { --tile-size: 2.25rem; }
+  .fort-grid th { padding: 0 0 0.375rem; font-size: 0.625rem; letter-spacing: 0.02em; }
+  .fort-grid thead th span { display: block; font-size: 0.5625rem; }
   /* The season's dates are under its title; the columns only need the phase. */
   .fort-grid thead small { display: none; }
   /* Smaller, quieter pills, so the tiles lead. */
-  .fort-grid .fort-spot-tag { padding: 0; font-size: 9.5px; letter-spacing: 0.02em; }
+  .fort-grid .fort-spot-tag { padding: 0; font-size: 0.5938rem; letter-spacing: 0.02em; }
   .fort-grid .fort-spot-tag.held { text-shadow: none; box-shadow: none; opacity: 0.85; }
-  .fort-grid th.fort-row-name { padding-right: 4px; font-size: 11.5px; }
-  .fort-grid td { padding: 5px 1px; }
-  .fort-grid .fort-spot { width: 37px; }
-  .fort-spot-credit { font-size: 8.5px; }
+  .fort-grid th.fort-row-name { padding-right: 0.25rem; font-size: 0.7188rem; }
+  .fort-grid td { padding: 0.3125rem 1px; }
+  .fort-grid .fort-spot { width: 2.3125rem; }
+  .fort-spot-credit { font-size: 0.5312rem; }
 }
 
 /* The reward matrices: alliances down the side, items across the top, counts inside. */
-.reward-matrix-wrap { overflow-x: auto; padding-bottom: 8px; }
+.reward-matrix-wrap { overflow-x: auto; padding-bottom: 0.5rem; }
 /* Every reward column is the same width, whatever the length of its name. */
-.reward-matrix { border-collapse: collapse; width: 100%; min-width: 700px; font-size: 13.5px; table-layout: fixed; }
+.reward-matrix { border-collapse: collapse; width: 100%; min-width: 43.75rem; font-size: 0.8438rem; table-layout: fixed; }
 .reward-matrix th {
-  padding: 6px 8px; font-size: 11px; font-weight: 800; color: var(--text-faint);
+  padding: 0.375rem 0.5rem; font-size: 0.6875rem; font-weight: 800; color: var(--text-faint);
   border-bottom: 1px solid var(--glass-border); vertical-align: bottom; text-align: center;
 }
-.reward-matrix th.alliance-column { text-align: left; width: 140px; }
-.reward-matrix td { padding: 7px 8px; text-align: center; font-variant-numeric: tabular-nums;
+.reward-matrix th.alliance-column { text-align: left; width: 8.75rem; }
+.reward-matrix td { padding: 0.4375rem 0.5rem; text-align: center; font-variant-numeric: tabular-nums;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
 .reward-matrix td.alliance-name { text-align: left; font-weight: 800; }
 .reward-matrix td.zero { color: var(--text-faint); }
@@ -226,22 +226,22 @@
 /* On a phone the rewards head the columns smaller, so every reward fits across the
    screen and nothing scrolls sideways. */
 @media (max-width: 699px) {
-  .reward-matrix { min-width: 0; font-size: 13px; }
-  .reward-matrix th, .reward-matrix td { padding-left: 2px; padding-right: 2px; }
-  .reward-matrix th.alliance-column { width: 48px; }
-  .reward-matrix th .reward-tile { width: 34px; height: 34px; border-radius: 7px; margin: 0 auto; }
+  .reward-matrix { min-width: 0; font-size: 0.8125rem; }
+  .reward-matrix th, .reward-matrix td { padding-left: 0.125rem; padding-right: 0.125rem; }
+  .reward-matrix th.alliance-column { width: 3rem; }
+  .reward-matrix th .reward-tile { width: 2.125rem; height: 2.125rem; border-radius: 0.4375rem; margin: 0 auto; }
 }
 
 /* Planning a phase: the buff forts on the left, the state's rally leads on the right. */
-.plan-page { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
-.plan-forts { flex: 1 1 560px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
-.plan-leads { flex: 0 1 320px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-.plan-forts h2, .plan-leads h2 { margin: 0; font-size: 16px; font-weight: 800; }
+.plan-page { display: flex; gap: 0.75rem; align-items: flex-start; flex-wrap: wrap; }
+.plan-forts { flex: 1 1 35rem; padding: 0.875rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.plan-leads { flex: 0 1 20rem; padding: 0.875rem; display: flex; flex-direction: column; gap: 0.625rem; }
+.plan-forts h2, .plan-leads h2 { margin: 0; font-size: 1rem; font-weight: 800; }
 
-.plan-fort-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.plan-fort-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.875rem, 1fr)); gap: 0.625rem; }
 .plan-fort {
-  display: flex; flex-direction: column; gap: 8px; padding: 10px;
-  border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.05);
+  display: flex; flex-direction: column; gap: 0.5rem; padding: 0.625rem;
+  border-radius: 0.75rem; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.05);
 }
 /* A fort being planned takes the whole line, so its two forms sit side by side. */
 .plan-fort.editing { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
@@ -250,39 +250,39 @@
 @media (max-width: 699px) {
   .plan-fort.editing { grid-template-columns: minmax(0, 1fr); }
 }
-.plan-fort-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.plan-fort-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .plan-fort-head strong { flex: 1; }
-.plan-fort-head strong { font-size: 13.5px; font-weight: 800; }
-.plan-fort-holder { font-size: 12px; font-weight: 800; color: var(--accent); }
+.plan-fort-head strong { font-size: 0.8438rem; font-weight: 800; }
+.plan-fort-holder { font-size: 0.75rem; font-weight: 800; color: var(--accent); }
 .plan-fort-reward { display: flex; }
 
 /* How many of the fort's buffs are already spoken for. */
-.plan-fort-share { display: flex; align-items: center; gap: 8px; }
-.share-count { font-size: 12.5px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.share-count b { font-size: 15px; font-weight: 800; color: var(--text); }
-.share-bar { display: flex; gap: 3px; flex: 1; }
-.share-bar i { flex: 1 1 0; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.10); }
+.plan-fort-share { display: flex; align-items: center; gap: 0.5rem; }
+.share-count { font-size: 0.7812rem; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.share-count b { font-size: 0.9375rem; font-weight: 800; color: var(--text); }
+.share-bar { display: flex; gap: 0.1875rem; flex: 1; }
+.share-bar i { flex: 1 1 0; height: 0.3125rem; border-radius: 62.4375rem; background: rgba(255, 255, 255, 0.10); }
 .share-bar i.spent { background: var(--accent); }
 
-.plan-fort-leads { display: flex; flex-wrap: wrap; gap: 4px; }
+.plan-fort-leads { display: flex; flex-wrap: wrap; gap: 0.25rem; }
 .lead-chip {
-  display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px;
-  border-radius: 999px; background: rgba(255, 255, 255, 0.08); font-size: 12px;
+  display: inline-flex; align-items: center; gap: 0.3125rem; padding: 0.125rem 0.4375rem;
+  border-radius: 62.4375rem; background: rgba(255, 255, 255, 0.08); font-size: 0.75rem;
 }
 .lead-chip b { font-weight: 700; }
 .lead-chip i { font-style: normal; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
 
 .lead-list { display: flex; flex-direction: column; }
 .lead-row {
-  display: grid; grid-template-columns: minmax(0, 1fr) 58px 58px auto; align-items: center;
-  gap: 8px; padding: 8px 0; border-top: 1px solid var(--glass-border); font-size: 13.5px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 3.625rem 3.625rem auto; align-items: center;
+  gap: 0.5rem; padding: 0.5rem 0; border-top: 1px solid var(--glass-border); font-size: 0.8438rem;
 }
 .lead-row:first-child { border-top: none; }
-.lead-name { display: flex; align-items: baseline; gap: 6px; font-weight: 700; min-width: 0; }
-.lead-name small { font-size: 11.5px; font-weight: 800; color: var(--accent); }
-.lead-tier { font-size: 12px; font-weight: 700; color: var(--text-muted); text-align: right; }
-.lead-count { text-align: right; font-size: 12.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.lead-count b { font-size: 15px; font-weight: 800; color: var(--text); }
+.lead-name { display: flex; align-items: baseline; gap: 0.375rem; font-weight: 700; min-width: 0; }
+.lead-name small { font-size: 0.7188rem; font-weight: 800; color: var(--accent); }
+.lead-tier { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-align: right; }
+.lead-count { text-align: right; font-size: 0.7812rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.lead-count b { font-size: 0.9375rem; font-weight: 800; color: var(--text); }
 /* More or fewer buffs than this lead's tier collects. */
 .lead-count.off b { color: var(--danger); }
 
@@ -291,15 +291,15 @@
    picked one, as wide as the calendar's card, and swipes. A computer shows the phases before and after it on each
    side at 80% of its size, centred on it and a little quieter, with the arrows on the outer sides; the picked card
    fits the screen's height (Roxanne, 7 Dec). The phase being played is in the section's colour wherever it shows. */
-.fort-phase-row { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0 8px; }
+.fort-phase-row { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0 0.5rem; }
 .fort-phase-side, .fort-phase-card.before, .fort-phase-card.after { display: none; }
-.fort-phase-card { padding: 4px 14px 18px; }
+.fort-phase-card { padding: 0.25rem 0.875rem 1.125rem; }
 .fort-phase-title { position: relative; display: flex; justify-content: center; }
-.fort-phase-text { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-.fort-phase-title small { font-size: 12px; letter-spacing: 0.05em; opacity: 0.85; }
+.fort-phase-text { display: flex; flex-direction: column; align-items: center; gap: 0.1875rem; }
+.fort-phase-title small { font-size: 0.75rem; letter-spacing: 0.05em; opacity: 0.85; }
 /* The pin marks the phase being played: at the left end of the line under the title, centred on both of its lines. */
 .fort-phase-pin { position: absolute; left: 0; top: 50%; transform: translateY(-50%); display: inline-flex; --event-color: var(--event-mark); }
-.fort-phase-pin .pin-icon { width: 28px; height: 28px; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--event-mark) 55%, transparent)); }
+.fort-phase-pin .pin-icon { width: 1.75rem; height: 1.75rem; filter: drop-shadow(0 0 0.1875rem color-mix(in srgb, var(--event-mark) 55%, transparent)); }
 /* The way back to the phase being played, as on the Transfers Timeline; the computer's and the phone's differ in
    what is out of sight. */
 .fort-phase-row { position: relative; padding-bottom: 0; }
@@ -315,7 +315,7 @@
      less what sits above the row (--fort-above, set by fortress-fit in main.ts) and a margin under it. */
   .fort-phase-row {
     --fort-height: 8.9; --fort-width: 20.6;
-    --tile: min(calc((100vh - var(--fort-above, 120px) - 24px) / var(--fort-height)), calc(100cqw / var(--fort-width)));
+    --tile: min(calc((100vh - var(--fort-above, 7.5rem) - 1.5rem) / var(--fort-height)), calc(100cqw / var(--fort-width)));
     --fort-column: calc(var(--tile) * 1.45);
     grid-template-columns: calc(var(--tile) * 1.25) auto auto auto calc(var(--tile) * 1.25);
     justify-content: center; align-items: center; gap: 0 calc(var(--tile) * 0.28);
@@ -377,7 +377,7 @@
    288): mixing it with black had made it grey (Roxanne, 7 Dec: "is it the same tone of purple but darker?"). */
 .fort-phase-row { --head-fill: linear-gradient(180deg, #615999, #504887); }
 .fort-phase-card { padding-top: 0; overflow: hidden; }
-.fort-phase-title { margin: 0 -14px 6px; padding: 10px 14px 9px; color: #FFFFFF; background: var(--head-fill); }
-.fort-phase-pin { left: 14px; --event-mark: #FFFFFF; }
+.fort-phase-title { margin: 0 -0.875rem 0.375rem; padding: 0.625rem 0.875rem 0.5625rem; color: #FFFFFF; background: var(--head-fill); }
+.fort-phase-pin { left: 0.875rem; --event-mark: #FFFFFF; }
 .fort-phase-card .fort-board > .fort-spots-line:first-of-type { display: none; }
 .fort-phase-row .next-transfer-tab { background: var(--head-fill); color: #FFFFFF; }

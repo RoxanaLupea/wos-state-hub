@@ -2,66 +2,66 @@
    no panels, parts kept apart by space, each part named by a title in small spaced
    capitals with its actions on the same line. They carry the information until each
    page is designed. */
-.work-page { display: flex; flex-direction: column; gap: 34px; min-height: 0; width: 100%; max-width: 1180px;
-  margin: 0 auto; padding: 18px 16px 28px; box-sizing: border-box; }
-.work-section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.work-head .form-actions { display: inline-flex; align-items: center; gap: 16px; }
-.work-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; min-height: 22px; }
-.work-head h2 { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+.work-page { display: flex; flex-direction: column; gap: 2.125rem; min-height: 0; width: 100%; max-width: 73.75rem;
+  margin: 0 auto; padding: 1.125rem 1rem 1.75rem; box-sizing: border-box; }
+.work-section { display: flex; flex-direction: column; gap: 0.875rem; min-width: 0; }
+.work-head .form-actions { display: inline-flex; align-items: center; gap: 1rem; }
+.work-head { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.125rem; min-height: 1.375rem; }
+.work-head h2 { margin: 0; font-size: 0.875rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
   color: color-mix(in srgb, var(--section) 55%, var(--text-muted)); }
-.work-empty { margin: 0; font-size: 14px; font-weight: 600; color: var(--text-faint); }
-.work-line { margin: 0; font-size: 13px; font-weight: 600; color: var(--text-faint); }
+.work-empty { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--text-faint); }
+.work-line { margin: 0; font-size: 0.8125rem; font-weight: 600; color: var(--text-faint); }
 
 /* A table: names of the columns small and faint, a quiet line between rows, no box. It
    scrolls sideways inside its part rather than widening the page. */
-.table-scroll { overflow-x: auto; margin: 0 -16px; padding: 0 16px; scrollbar-width: none; }
+.table-scroll { overflow-x: auto; margin: 0 -1rem; padding: 0 1rem; scrollbar-width: none; }
 .table-scroll::-webkit-scrollbar { display: none; }
-.table-scroll.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
-.table-scroll.more-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px); mask-image: linear-gradient(to right, transparent, #000 40px); }
-.table-scroll.more-left.more-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
-  mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
-.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table-scroll.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
+.table-scroll.more-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem); mask-image: linear-gradient(to right, transparent, #000 2.5rem); }
+.table-scroll.more-left.more-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); }
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
 .data-table th {
-  text-align: left; padding: 0 14px 8px 0; font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+  text-align: left; padding: 0 0.875rem 0.5rem 0; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--text-faint); white-space: nowrap;
 }
-.data-table td { padding: 10px 14px 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); vertical-align: middle; font-weight: 700;
+.data-table td { padding: 0.625rem 0.875rem 0.625rem 0; border-top: 1px solid rgba(255, 255, 255, 0.07); vertical-align: middle; font-weight: 700;
   white-space: nowrap; }
 /* A row being changed is marked by a line in the page's colour at its start, and its
    form sits under it across the whole width. */
 .data-table tr.editing td { border-top-color: color-mix(in srgb, var(--section) 55%, transparent); }
-.data-table tr.edit-row td { border-top: none; padding: 0 0 18px; white-space: normal; }
-.edit-row-form { position: sticky; left: 0; width: min(100%, calc(100vw - 32px)); max-width: 640px; }
+.data-table tr.edit-row td { border-top: none; padding: 0 0 1.125rem; white-space: normal; }
+.edit-row-form { position: sticky; left: 0; width: min(100%, calc(100vw - 2rem)); max-width: 40rem; }
 .edit-row-form .work-form { margin: 0; }
 .data-table th:last-child, .data-table td:last-child { padding-right: 0; }
 .data-table .number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.data-table small { display: block; margin-top: 2px; font-size: 12px; color: var(--text-faint); font-weight: 600; }
+.data-table small { display: block; margin-top: 0.125rem; font-size: 0.75rem; color: var(--text-faint); font-weight: 600; }
 .data-table .muted { color: var(--text-muted); }
-.data-table .cell-actions { display: flex; gap: 16px; justify-content: flex-end; }
-.data-table td.long { white-space: normal; min-width: 180px; font-weight: 600; color: var(--text-muted); }
+.data-table .cell-actions { display: flex; gap: 1rem; justify-content: flex-end; }
+.data-table td.long { white-space: normal; min-width: 11.25rem; font-weight: 600; color: var(--text-muted); }
 
 /* Actions: an icon and a word, no box. A row's action has its icon in the page's colour
    with a soft glow, as Filters does; Cancel, Save and Remove run from their tint into
    white, as on the player page: red for Cancel and Remove, green for Save. */
-.row-word { display: inline-flex; align-items: center; gap: 5px; padding: 4px 0; border: none; background: none;
-  font: inherit; font-size: 12.5px; font-weight: 800; color: var(--text-muted); white-space: nowrap; cursor: pointer; }
-.row-word .row-icon { width: 14px; height: 14px; flex: none; color: var(--section);
-  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--section) 55%, transparent)); }
+.row-word { display: inline-flex; align-items: center; gap: 0.3125rem; padding: 0.25rem 0; border: none; background: none;
+  font: inherit; font-size: 0.7812rem; font-weight: 800; color: var(--text-muted); white-space: nowrap; cursor: pointer; }
+.row-word .row-icon { width: 0.875rem; height: 0.875rem; flex: none; color: var(--section);
+  filter: drop-shadow(0 0 0.1875rem color-mix(in srgb, var(--section) 55%, transparent)); }
 @media (hover: hover) { .row-word:hover { color: var(--text); } }
 /* On a phone, Change is the pencil alone, the site's cue to edit, so a table's columns
    keep their room. */
 @media (max-width: 699px) {
-  .row-word.change { padding: 4px 2px; }
+  .row-word.change { padding: 0.25rem 0.125rem; }
   .row-word.change span { display: none; }
-  .row-word.change .row-icon { width: 17px; height: 17px; }
+  .row-word.change .row-icon { width: 1.0625rem; height: 1.0625rem; }
 }
-.quiet-word { --word-tint: var(--section); display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; border: none;
-  background: none; font: inherit; font-size: 12.5px; font-weight: 700; line-height: 1; letter-spacing: 0; text-transform: none;
+.quiet-word { --word-tint: var(--section); display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.25rem 0; border: none;
+  background: none; font: inherit; font-size: 0.7812rem; font-weight: 700; line-height: 1; letter-spacing: 0; text-transform: none;
   color: var(--text-muted); white-space: nowrap; cursor: pointer; }
 .quiet-word .words { background: linear-gradient(90deg, color-mix(in srgb, var(--word-tint) 45%, var(--text)), var(--text));
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding: 2px 0; }
-.quiet-word .line-icon { width: 15px; height: 15px; flex: none; overflow: visible;
-  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--word-tint) 50%, transparent)); }
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding: 0.125rem 0; }
+.quiet-word .line-icon { width: 0.9375rem; height: 0.9375rem; flex: none; overflow: visible;
+  filter: drop-shadow(0 0 0.1875rem color-mix(in srgb, var(--word-tint) 50%, transparent)); }
 .quiet-word.cancel, .quiet-word.remove { --word-tint: var(--notice-red); }
 .quiet-word.confirm { --word-tint: var(--save-green); }
 .quiet-word.remove .words { background: linear-gradient(90deg, color-mix(in srgb, var(--word-tint) 30%, var(--text-muted)), var(--text-muted));
@@ -72,35 +72,35 @@
 
 /* A form opens in place: its title line with Cancel and Save, then its fields, each
    with its name small and muted above it, as a value's name is. No box. */
-.work-form { display: flex; flex-direction: column; gap: 14px; margin: 4px 0 0; }
+.work-form { display: flex; flex-direction: column; gap: 0.875rem; margin: 0.25rem 0 0; }
 /* Cancel and Save stay on the title's line; a title too long for a phone wraps instead. */
-.form-head { display: flex; align-items: center; gap: 12px; }
-.form-head h3 { margin: 0; min-width: 0; font-size: 14.5px; font-weight: 800; color: var(--text); }
-.form-head .form-actions { flex: none; display: inline-flex; align-items: center; gap: 12px; }
-.work-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px 16px; align-items: start; }
-.work-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.form-head { display: flex; align-items: center; gap: 0.75rem; }
+.form-head h3 { margin: 0; min-width: 0; font-size: 0.9062rem; font-weight: 800; color: var(--text); }
+.form-head .form-actions { flex: none; display: inline-flex; align-items: center; gap: 0.75rem; }
+.work-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.625rem, 1fr)); gap: 0.875rem 1rem; align-items: start; }
+.work-field { display: flex; flex-direction: column; gap: 0.375rem; min-width: 0; }
 .work-field.wide, .work-fields > .work-field:has(.pick-words) { grid-column: 1 / -1; }
 /* A player's name needs room: two columns where the screen has them. */
 @media (min-width: 600px) { .work-fields > .work-field.player-field { grid-column: span 2; } }
-.work-field-name { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
-.work-switches { display: flex; flex-wrap: wrap; gap: 12px 28px; }
-.switch-field { flex-direction: row; align-items: center; gap: 10px; }
-.switch-words { font-size: 13.5px; font-weight: 700; color: var(--text); }
+.work-field-name { font-size: 0.7188rem; font-weight: 700; color: var(--text-muted); }
+.work-switches { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; }
+.switch-field { flex-direction: row; align-items: center; gap: 0.625rem; }
+.switch-words { font-size: 0.8438rem; font-weight: 700; color: var(--text); }
 .work-form .form-message { margin: 0; }
 .work-form .form-message:empty { display: none; }
 
 /* A pick among a few: words, the picked one bold and lit in the page's colour into
    white, the others quiet. */
-.pick-words { display: flex; flex-wrap: wrap; gap: 2px 18px; }
-.pick-word { padding: 4px 0; border: none; background: none; font: inherit; font-size: 13.5px; font-weight: 700;
+.pick-words { display: flex; flex-wrap: wrap; gap: 0.125rem 1.125rem; }
+.pick-word { padding: 0.25rem 0; border: none; background: none; font: inherit; font-size: 0.8438rem; font-weight: 700;
   color: var(--text-faint); white-space: nowrap; cursor: pointer; }
 @media (hover: hover) { .pick-word:hover { color: var(--text); } }
 .pick-word.on { font-weight: 800; background: linear-gradient(90deg, color-mix(in srgb, var(--section) 60%, var(--text)), var(--text));
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 
 /* Choices above a table, such as how it is sorted, drawn the same way. */
-.work-choices { display: flex; flex-wrap: wrap; gap: 2px 16px; }
-.work-choice { padding: 3px 0; border: none; background: none; font: inherit; font-size: 12.5px; font-weight: 700;
+.work-choices { display: flex; flex-wrap: wrap; gap: 0.125rem 1rem; }
+.work-choice { padding: 0.1875rem 0; border: none; background: none; font: inherit; font-size: 0.7812rem; font-weight: 700;
   color: var(--text-faint); white-space: nowrap; cursor: pointer; }
 @media (hover: hover) { .work-choice:hover { color: var(--text); } }
 /* The picked one is bolder; each keeps the width of its bold word, so nothing moves when another is picked (her, 3 Dec:
@@ -112,30 +112,30 @@
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 
 /* A plotted map: dots on a square of the state. */
-.map-plot { width: 100%; max-width: 640px; aspect-ratio: 1; border-radius: var(--radius-small);
+.map-plot { width: 100%; max-width: 40rem; aspect-ratio: 1; border-radius: var(--radius-small);
   background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
-.map-keys { display: flex; gap: 14px; flex-wrap: wrap; }
-.map-key { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--text-muted); }
-.map-key i { width: 12px; height: 12px; border-radius: 3px; }
+.map-keys { display: flex; gap: 0.875rem; flex-wrap: wrap; }
+.map-key { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.8125rem; font-weight: 700; color: var(--text-muted); }
+.map-key i { width: 0.75rem; height: 0.75rem; border-radius: 0.1875rem; }
 .plan-text { line-height: 1.55; font-weight: 600; }
 
 /* "Check history": the way from one run's result to the whole history. Its arrow says
    it jumps to another page. */
 .history-link {
-  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
-  margin-top: 10px; min-height: 40px; padding: 0 4px; border: none; background: none;
-  color: var(--accent); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 0.375rem;
+  margin-top: 0.625rem; min-height: 2.5rem; padding: 0 0.25rem; border: none; background: none;
+  color: var(--accent); font: inherit; font-size: 0.875rem; font-weight: 800; cursor: pointer;
 }
-.history-link svg { width: 18px; height: 18px; }
+.history-link svg { width: 1.125rem; height: 1.125rem; }
 
 /* On a computer the page starts on the same left edge as the page names above it, as
    the approved pages do. Tables are only as wide as their columns, and forms keep a
    width a field can be read at. */
 @media (min-width: 1000px) {
-  .work-page { gap: 44px; max-width: 1180px; margin: 0; padding: 24px 0 40px; overflow-y: auto; flex: 1 1 auto; }
+  .work-page { gap: 2.75rem; max-width: 73.75rem; margin: 0; padding: 1.5rem 0 2.5rem; overflow-y: auto; flex: 1 1 auto; }
   .table-scroll { margin: 0; padding: 0; }
-  .data-table { width: auto; min-width: min(100%, 640px); }
-  .data-table th, .data-table td { padding-right: 36px; }
+  .data-table { width: auto; min-width: min(100%, 40rem); }
+  .data-table th, .data-table td { padding-right: 2.25rem; }
   .data-table th:last-child, .data-table td:last-child { padding-right: 0; }
-  .work-fields { max-width: 760px; }
+  .work-fields { max-width: 47.5rem; }
 }

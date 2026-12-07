@@ -1,6 +1,7 @@
 // The two tiles above the day's details: what the state has on now (State of Power,
 // while it runs) or next, and what comes after it. Only state and alliance events
 // count, because those are the ones everyone has to be somewhere for.
+import { onThisScreen } from './scale.ts';
 import './next-up.css';
 import { clockText, nowMinute, shownDayOf } from '../calendar/time-mode.ts';
 import { categoryOf, eventTypeById, eventTypeColor, eventTypeColorEnd, eventTypeName, eventTypeShortName, eventTypeStageName, eventTypeTag, partOfByEventTypeId, phaseName, phasesByEventType, sortOrderOf, wholeEventTypeOf } from '../data/catalog.ts';
@@ -119,7 +120,7 @@ function overflows(element: HTMLElement): boolean {
 function shrinkToOneLine(element: HTMLElement): void {
   element.style.fontSize = '';
   let size = parseFloat(getComputedStyle(element).fontSize);
-  while (overflows(element) && size > SMALLEST_FONT_PX) {
+  while (overflows(element) && size > onThisScreen(SMALLEST_FONT_PX)) {
     size -= 0.5;
     element.style.fontSize = size + 'px';
   }

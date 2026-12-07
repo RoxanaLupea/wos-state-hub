@@ -63,7 +63,7 @@ const SAVE_ICON = lineIcon('work-save-colour', TICK);
 const REMOVE_ICON = lineIcon('work-remove-colour', CROSS);
 
 function smallIcon(paths: string): string {
-  return '<svg class="row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"' +
+  return '<svg class="row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.1313rem" stroke-linecap="round"' +
     ` stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 }
 const ROW_ICONS: Record<string, string> = {

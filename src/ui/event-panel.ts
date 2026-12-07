@@ -35,8 +35,8 @@ import { PIN_ICON } from './edit-forms.ts';
 import type { EventTree } from '../calendar/event-tree.ts';
 import type { Occurrence } from '../calendar/occurrences.ts';
 
-const BACK_ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"' +
-  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+const BACK_ARROW = '<svg width="1.125rem" height="1.125rem" viewBox="0 0 24 24" fill="none" stroke="currentColor"' +
+  ' stroke-width="0.125rem" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
   '<path d="M15 18l-6-6 6-6"/></svg>';
 
 // The way out of an event's page. On a phone, Back closes the panel (a computer has no

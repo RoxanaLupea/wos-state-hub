@@ -34,6 +34,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # Every size on the one scale, and no size limit without her yes (tools/css/check-scale.py).
+      - run: python3 tools/css/check-scale.py
       - run: npm ci
       - run: npm run build
         env:

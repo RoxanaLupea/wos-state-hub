@@ -119,6 +119,7 @@ import { dayPanel } from './ui/day-panel.ts';
 import { eventPanel, groupPanel, layOutTimelineDots, type RewardViewState, setOpenPointRows, timesPanel } from './ui/event-panel.ts';
 import { partOpenings } from './ui/bar.ts';
 import { fitNextTiles, nextUpTiles } from './ui/next-up.ts';
+import { onThisScreen } from './ui/scale.ts';
 import { watchForNewVersion } from './ui/new-version.ts';
 import { problemPanel } from './ui/problem-panel.ts';
 import { imageUrl, installIconFallback } from './ui/event-icon.ts';
@@ -384,8 +385,8 @@ function sideColumn(): string {
     ` aria-label="Day details">` + contents + '</aside>';
 }
 
-const BACK_ARROW_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"' +
-  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+const BACK_ARROW_SVG = '<svg width="1.125rem" height="1.125rem" viewBox="0 0 24 24" fill="none" stroke="currentColor"' +
+  ' stroke-width="0.125rem" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
 
 function panelContents(): string {
   if (view.calendarView === 'year') {
@@ -2487,7 +2488,7 @@ function fitRewardLabels(app: HTMLElement): void {
       const room = () => label.clientWidth - parseFloat(getComputedStyle(label).paddingLeft) - parseFloat(getComputedStyle(label).paddingRight);
       const textWidth = () => { const range = document.createRange(); range.selectNodeContents(label); return range.getBoundingClientRect().width; };
       let size = parseFloat(getComputedStyle(label).fontSize);
-      while (size > 8 && (label.scrollWidth > label.clientWidth + 0.5 || textWidth() > room() + 0.5)) {
+      while (size > onThisScreen(8) && (label.scrollWidth > label.clientWidth + 0.5 || textWidth() > room() + 0.5)) {
         size -= 0.5;
         label.style.fontSize = size + 'px';
       }
@@ -2499,7 +2500,7 @@ function fitRewardLabels(app: HTMLElement): void {
     const tabs = Array.from(row.querySelectorAll<HTMLElement>('.info-tab'));
     tabs.forEach(tab => { tab.style.fontSize = ''; tab.style.letterSpacing = ''; });
     let size = tabs.length ? parseFloat(getComputedStyle(tabs[0]).fontSize) : 0;
-    while (size > 8 && row.scrollWidth > row.clientWidth + 0.5) {
+    while (size > onThisScreen(8) && row.scrollWidth > row.clientWidth + 0.5) {
       size -= 0.5;
       tabs.forEach(tab => { tab.style.fontSize = size + 'px'; tab.style.letterSpacing = '0.02em'; });
     }
@@ -5652,7 +5653,7 @@ async function start(): Promise<void> {
       // The date's own box gives way first, so it is the one that shows the overflow.
       const box = title.parentElement as HTMLElement;
       const overflows = () => box.scrollWidth > box.clientWidth + 0.5 || toolbar.scrollWidth > toolbar.clientWidth + 0.5;
-      while (overflows() && size > 14) { size -= 0.5; title.style.fontSize = size + 'px'; }
+      while (overflows() && size > onThisScreen(14)) { size -= 0.5; title.style.fontSize = size + 'px'; }
     };
     afterEachDraw.unshift(fitToolbar);
     window.addEventListener('resize', fitToolbar);

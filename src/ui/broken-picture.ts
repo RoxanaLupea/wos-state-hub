@@ -4,7 +4,7 @@
 import { escapeForPage } from './escape.ts';
 
 const LOGO = (import.meta.env?.BASE_URL ?? './') + 'images/wos-logo.webp';
-const TORN_PICTURE = '<svg viewBox="0 0 24 24" class="pic-torn" fill="none" stroke="currentColor" stroke-width="1.7"' +
+const TORN_PICTURE = '<svg viewBox="0 0 24 24" class="pic-torn" fill="none" stroke="currentColor" stroke-width="0.1062rem"' +
   ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
   '<path d="M3 5a2 2 0 0 1 2-2h9l-2 5 3 3-2 4 2 6H5a2 2 0 0 1-2-2z"/>' +
   '<path d="M17 3h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-1l-2-6 2-4-3-3 1.5-3"/>' +

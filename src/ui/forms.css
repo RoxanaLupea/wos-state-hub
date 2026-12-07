@@ -2,40 +2,40 @@
    notes/page-style.md says: no box, its title line with Cancel and Save, each field's
    name small and muted above it (see data-table.css). Two fields that belong together
    sit side by side. */
-.edit-form { display: flex; flex-direction: column; gap: 14px; margin: 10px 0; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+.edit-form { display: flex; flex-direction: column; gap: 0.875rem; margin: 0.625rem 0; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.875rem 1rem; }
 /* A typed value in the site's glass field, as on Add account. */
 .text-input {
-  min-height: 42px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--glass-border);
+  min-height: 2.625rem; padding: 0 0.75rem; border-radius: 0.6875rem; border: 1px solid var(--glass-border);
   background: rgba(255, 255, 255, 0.06); color: var(--text); width: 100%; box-sizing: border-box;
-  font: inherit; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; outline: none; color-scheme: dark;
+  font: inherit; font-size: 0.9375rem; font-weight: 700; font-variant-numeric: tabular-nums; outline: none; color-scheme: dark;
 }
 @media (hover: hover) { .text-input:hover { border-color: color-mix(in srgb, var(--text) 35%, transparent); } }
 .text-input:focus { border-color: var(--section); background: rgba(255, 255, 255, 0.09); }
 .text-input::placeholder { color: var(--text-faint); font-weight: 600; }
-textarea.text-input { min-height: 84px; padding: 10px 12px; resize: vertical; line-height: 1.45; }
+textarea.text-input { min-height: 5.25rem; padding: 0.625rem 0.75rem; resize: vertical; line-height: 1.45; }
 /* A long list (people) opens the device's list; the field itself is the glass one, with
    a small arrow. */
-select.text-input { appearance: none; -webkit-appearance: none; padding-right: 34px; cursor: pointer;
+select.text-input { appearance: none; -webkit-appearance: none; padding-right: 2.125rem; cursor: pointer;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23B9C2D9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 12px center; }
+  background-repeat: no-repeat; background-position: right 0.75rem center; }
 select.text-input option { color: #1C2333; }
-.form-message { font-size: 13px; color: var(--danger); min-height: 1em; margin: 0; }
+.form-message { font-size: 0.8125rem; color: var(--danger); min-height: 1em; margin: 0; }
 .edit-form .form-message:empty { display: none; }
 
 /* The pencil: the cue to edit or add, next to what it changes. */
 
 /* The sign-in page: a fixed title, Discord first and filled, Google outlined, and
    "Continue as a guest" under a line. */
-.sign-in { width: calc(100% - 32px); max-width: 380px; margin: 32px auto; padding: 28px 24px 16px;
-  display: flex; flex-direction: column; gap: 12px; text-align: center; }
-.sign-in h2 { margin: 0 0 8px; font-size: 24px; font-weight: 800; }
-.sign-in-button { width: 100%; min-height: 50px; border-radius: 12px; border: 1px solid var(--glass-border);
-  background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; font-size: 16px; font-weight: 800;
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; }
+.sign-in { width: calc(100% - 2rem); max-width: 23.75rem; margin: 2rem auto; padding: 1.75rem 1.5rem 1rem;
+  display: flex; flex-direction: column; gap: 0.75rem; text-align: center; }
+.sign-in h2 { margin: 0 0 0.5rem; font-size: 1.5rem; font-weight: 800; }
+.sign-in-button { width: 100%; min-height: 3.125rem; border-radius: 0.75rem; border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; font-size: 1rem; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; cursor: pointer; }
 .sign-in-button.primary-button { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
 @media (hover: hover) { .sign-in-button:hover { filter: brightness(1.08); } }
-.guest-link { margin-top: 8px; padding: 16px 8px 4px; border: none; border-top: 1px solid var(--glass-border);
+.guest-link { margin-top: 0.5rem; padding: 1rem 0.5rem 0.25rem; border: none; border-top: 1px solid var(--glass-border);
   background: none; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
 .sign-in .form-message:empty { display: none; }
 
@@ -43,16 +43,16 @@ select.text-input option { color: #1C2333; }
    edit icon in one stroke from the page's colour into white, with a soft glow, then the
    word. It swaps what everyone sees to editing in place; Cancel and Save take its place. */
 .edit-button { --edit-colour: var(--accent); --words-tint: 55%;
-  display: inline-flex; align-items: center; gap: 7px; padding: 4px 0; border: none; background: none;
-  font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: 0; text-transform: none; line-height: 1;
+  display: inline-flex; align-items: center; gap: 0.4375rem; padding: 0.25rem 0; border: none; background: none;
+  font: inherit; font-size: 0.7812rem; font-weight: 700; letter-spacing: 0; text-transform: none; line-height: 1;
   color: var(--text); cursor: pointer; }
 .edit-button > span { position: relative; text-box: trim-both cap alphabetic; }
 .edit-button .words { background: linear-gradient(90deg, color-mix(in srgb, var(--edit-colour) var(--words-tint), var(--text)), var(--text) 100%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.edit-button .edit-icon { width: 17px; height: 17px; flex: none; overflow: visible;
-  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--edit-colour) 50%, transparent)); }
+.edit-button .edit-icon { width: 1.0625rem; height: 1.0625rem; flex: none; overflow: visible;
+  filter: drop-shadow(0 0 0.1875rem color-mix(in srgb, var(--edit-colour) 50%, transparent)); }
 @media (hover: hover) { .edit-button:hover { opacity: .85; } }
 @media (min-width: 900px) {
-  .edit-button { font-size: 13.5px; }
-  .edit-button .edit-icon { width: 18px; height: 18px; }
+  .edit-button { font-size: 0.8438rem; }
+  .edit-button .edit-icon { width: 1.125rem; height: 1.125rem; }
 }

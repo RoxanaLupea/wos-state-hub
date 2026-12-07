@@ -9,51 +9,51 @@
    the chosen one in the event's colour. */
 .predictions-head {
   display: flex; align-items: baseline; flex-wrap: wrap; justify-content: flex-end;
-  gap: 22px;
+  gap: 1.375rem;
 }
 /* A line before the action, so it does not read as another filter. */
 .predictions-head .prediction-back::before {
-  content: ''; position: absolute; left: -14px; top: 2px; bottom: 2px;
+  content: ''; position: absolute; left: -0.875rem; top: 0.125rem; bottom: 0.125rem;
   width: 1px; background: var(--glass-border);
 }
 .predictions-head .prediction-back { position: relative; }
-.prediction-views { display: flex; align-items: center; gap: 12px; }
+.prediction-views { display: flex; align-items: center; gap: 0.75rem; }
 /* The two-word choices, as small as the boxes beside them. */
-.predictions-head .prediction-pair { padding: 2px; border-radius: 9px; }
+.predictions-head .prediction-pair { padding: 0.125rem; border-radius: 0.5625rem; }
 .predictions-head .prediction-pair button {
-  min-height: 22px; padding: 0 9px; font-size: 12px; font-weight: 700; border-radius: 7px; box-shadow: none;
+  min-height: 1.375rem; padding: 0 0.5625rem; font-size: 0.75rem; font-weight: 700; border-radius: 0.4375rem; box-shadow: none;
 }
 /* The chosen word in the page's own parchment, like the ticked boxes beside it. */
 .predictions-head .prediction-pair button[aria-pressed="true"] {
   background: var(--event-mark); color: var(--event-ink); font-weight: 800; box-shadow: none;
 }
-.prediction-control { display: flex; align-items: baseline; gap: 7px; }
+.prediction-control { display: flex; align-items: baseline; gap: 0.4375rem; }
 /* The label separates one control from the next, so nothing else has to. */
 .prediction-control-label {
-  font-size: 9px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+  font-size: 0.5625rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--text-faint);
 }
 .prediction-control .segmented {
-  display: flex; align-items: baseline; gap: 7px;
+  display: flex; align-items: baseline; gap: 0.4375rem;
   background: none; border: none; padding: 0; border-radius: 0;
 }
 /* A box you tick: both battles can be on at once, and one of them always is. */
 .filter-check {
-  display: inline-flex; align-items: center; gap: 6px;
+  display: inline-flex; align-items: center; gap: 0.375rem;
   min-height: 0; padding: 0; border: none; background: none;
-  font: inherit; font-size: 12px; font-weight: 700; color: var(--text-muted);
+  font: inherit; font-size: 0.75rem; font-weight: 700; color: var(--text-muted);
   white-space: nowrap; cursor: pointer;
 }
-.filter-check + .filter-check { margin-left: 12px; }
+.filter-check + .filter-check { margin-left: 0.75rem; }
 .check-box {
-  display: grid; place-items: center; width: 14px; height: 14px; flex: none;
-  border-radius: 4px; border: 1.5px solid var(--glass-border);
+  display: grid; place-items: center; width: 0.875rem; height: 0.875rem; flex: none;
+  border-radius: 0.25rem; border: 1.5px solid var(--glass-border);
   background: rgba(0, 0, 0, 0.18); color: transparent;
   transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
 }
-.check-box svg { width: 10px; height: 10px; }
+.check-box svg { width: 0.625rem; height: 0.625rem; }
 .check-icon { display: flex; flex: none; }
-.check-icon .event-icon { width: 16px; height: 16px; border-radius: 4px; }
+.check-icon .event-icon { width: 1rem; height: 1rem; border-radius: 0.25rem; }
 .filter-check[aria-checked="true"] { color: var(--text); }
 .filter-check[aria-checked="true"] .check-box {
   background: var(--event-mark); border-color: var(--event-mark); color: var(--event-ink);
@@ -61,18 +61,18 @@
 
 /* A switch between two ways of looking at the same list. */
 .filter-switch {
-  display: inline-flex; align-items: center; gap: 7px;
+  display: inline-flex; align-items: center; gap: 0.4375rem;
   min-height: 0; padding: 0; border: none; background: none;
-  font: inherit; font-size: 12px; font-weight: 700; color: var(--text-muted);
+  font: inherit; font-size: 0.75rem; font-weight: 700; color: var(--text-muted);
   white-space: nowrap; cursor: pointer;
 }
 .switch-track {
-  position: relative; width: 26px; height: 15px; flex: none; border-radius: 999px;
+  position: relative; width: 1.625rem; height: 0.9375rem; flex: none; border-radius: 62.4375rem;
   background: rgba(0, 0, 0, 0.26); border: 1px solid var(--glass-border);
   transition: background 150ms ease, border-color 150ms ease;
 }
 .switch-knob {
-  position: absolute; top: 1.5px; left: 2px; width: 10px; height: 10px;
+  position: absolute; top: 1.5px; left: 0.125rem; width: 0.625rem; height: 0.625rem;
   border-radius: 50%; background: var(--text-faint);
   transition: transform 150ms ease, background 150ms ease;
 }
@@ -81,7 +81,7 @@
   background: var(--event-mark); border-color: var(--event-mark);
 }
 .filter-switch[aria-checked="true"] .switch-knob {
-  transform: translateX(11px); background: var(--event-ink);
+  transform: translateX(0.6875rem); background: var(--event-ink);
 }
 @media (prefers-reduced-motion: reduce) {
   .check-box, .switch-track, .switch-knob { transition: none; }
@@ -89,11 +89,11 @@
 
 /* Back to the transfer that is next, named by its date. */
 .prediction-back {
-  display: inline-flex; align-items: center; gap: 5px;
-  margin-left: 6px;
-  padding: 3px 9px; border-radius: 7px;
+  display: inline-flex; align-items: center; gap: 0.3125rem;
+  margin-left: 0.375rem;
+  padding: 0.1875rem 0.5625rem; border-radius: 0.4375rem;
   border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.06);
-  color: var(--event-mark); font: inherit; font-size: 11px; font-weight: 800;
+  color: var(--event-mark); font: inherit; font-size: 0.6875rem; font-weight: 800;
   letter-spacing: 0.04em; cursor: pointer;
 }
 @media (hover: hover) { .prediction-back:hover { background: rgba(255, 255, 255, 0.11); } }
@@ -104,7 +104,7 @@
    ways, so the controls stay put and a long list does not push them off screen. */
 .predictions-page {
   display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0;
-  --date-peek: 38px; --date-gap: 9px;
+  --date-peek: 2.375rem; --date-gap: 0.5625rem;
   --date-sliver: calc(var(--date-peek) - var(--date-gap));
 }
 
@@ -123,14 +123,14 @@
    together. */
 .prediction-sheet {
   display: flex; align-items: flex-start; gap: var(--date-gap);
-  width: max-content; height: 100%; box-sizing: border-box; padding-bottom: 10px;
+  width: max-content; height: 100%; box-sizing: border-box; padding-bottom: 0.625rem;
   overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: none;
 }
 .prediction-sheet::-webkit-scrollbar { display: none; }
 /* The places the strip settles on, one at the left edge of every date. The dates sit
    inside the sheet, so the strip cannot use them for this itself. */
 .snap-mark { position: absolute; top: 0; width: 1px; height: 1px; scroll-snap-align: start; pointer-events: none; }
-.prediction-dates::-webkit-scrollbar { width: 8px; height: 8px; }
+.prediction-dates::-webkit-scrollbar { width: 0.5rem; height: 0.5rem; }
 .prediction-dates::-webkit-scrollbar-corner { background: transparent; }
 .prediction-dates.can-left {
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--date-sliver));
@@ -147,7 +147,7 @@
     #000 calc(100% - var(--date-sliver)), transparent 100%);
 }
 .prediction-dates.dragging { scroll-snap-type: none; cursor: grabbing; }
-.prediction-dates::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 999px; }
+.prediction-dates::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 62.4375rem; }
 
 .date-block {
   /* The columns share the row evenly, so the strip fills the page instead of
@@ -155,9 +155,9 @@
   /* A column is as tall as its groups, up to the height there is. A short list ends
      where it ends instead of leaving dead space under it; a long one scrolls. */
   flex: 0 0 calc((100cqw - 2 * var(--date-peek) - 5 * var(--date-gap)) / 6);
-  min-width: 190px;
+  min-width: 11.875rem;
   display: flex; flex-direction: column;
-  border-radius: 8px;
+  border-radius: 0.5rem;
   background: var(--glass); border: 1px solid var(--glass-border);
 }
 .date-block.is-next { border-color: color-mix(in srgb, var(--event-mark) 75%, transparent); }
@@ -168,7 +168,7 @@
 /* The date heads stay at the top while the rows scroll under them. */
 .date-block-top {
   position: sticky; top: 0; z-index: 2;
-  flex: none; border-radius: 7px 7px 0 0; overflow: hidden;
+  flex: none; border-radius: 0.4375rem 0.4375rem 0 0; overflow: hidden;
   background: linear-gradient(180deg,
     color-mix(in srgb, var(--event-mark) 86%, white 14%),
     color-mix(in srgb, var(--event-mark) 88%, black 12%));
@@ -180,20 +180,20 @@
 /* A column's rows scroll with the whole sheet. Every column starts at its top. */
 .date-block-scroll { flex: none; }
 .date-block-rows { flex: 1 1 auto; }
-.date-block-rows .group-row:last-child { border-bottom: none; border-radius: 0 0 7px 7px; }
+.date-block-rows .group-row:last-child { border-bottom: none; border-radius: 0 0 0.4375rem 0.4375rem; }
 .date-block-head {
-  display: flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 8px 10px 3px; color: var(--event-ink);
-  font-size: 13.5px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; gap: 0.375rem;
+  padding: 0.5rem 0.625rem 0.1875rem; color: var(--event-ink);
+  font-size: 0.8438rem; font-weight: 800;
 }
 /* The logo of the event this transfer follows, in front of the date. */
 .date-block-follows { display: flex; flex: none; }
-.date-block-follows .event-icon { width: 17px; height: 17px; border-radius: 4px; }
+.date-block-follows .event-icon { width: 1.0625rem; height: 1.0625rem; border-radius: 0.25rem; }
 .date-block-labels {
   color: color-mix(in srgb, var(--event-ink) 88%, transparent);
-  display: grid; grid-template-columns: 1fr 14px 1fr 42px 56px; gap: 0;
-  padding: 0 10px 7px;
-  font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  display: grid; grid-template-columns: 1fr 0.875rem 1fr 2.625rem 3.5rem; gap: 0;
+  padding: 0 0.625rem 0.4375rem;
+  font-size: 0.6562rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
 }
 .date-block-labels .range-head { grid-column: 1 / 4; text-align: center; }
 /* The column names sit over the middle of the columns they name. */
@@ -205,8 +205,8 @@
    first state reaching the dash from the right, the dash, the last state running
    left from it, then the furnace and the generation. */
 .group-row {
-  display: grid; grid-template-columns: 1fr 14px 1fr 42px 56px; gap: 0;
-  padding: 4px 10px; font-size: 13px; font-variant-numeric: tabular-nums;
+  display: grid; grid-template-columns: 1fr 0.875rem 1fr 2.625rem 3.5rem; gap: 0;
+  padding: 0.25rem 0.625rem; font-size: 0.8125rem; font-variant-numeric: tabular-nums;
   white-space: nowrap;
   border-bottom: 1px solid var(--glass-border);
 }
@@ -230,7 +230,7 @@
 
 .group-row.is-us {
   background: color-mix(in srgb, var(--section-third) 28%, transparent);
-  font-size: 14.5px; font-weight: 800; padding-top: 5px; padding-bottom: 5px;
+  font-size: 0.9062rem; font-weight: 800; padding-top: 0.3125rem; padding-bottom: 0.3125rem;
   /* Inside it, the range we are in is written in the page's gold. */
   color: var(--section);
 }
@@ -242,7 +242,7 @@
    it adds no height and every line stays level with the same line in the next date. */
 .group-row.starts { box-shadow: inset 0 1px 0 var(--glass-border); }
 
-.predictions-empty { padding: 16px; font-size: 14px; color: var(--text-muted); }
+.predictions-empty { padding: 1rem; font-size: 0.875rem; color: var(--text-muted); }
 
 /* Which state's group is being followed, typed in rather than picked from a list,
    because it can be any state in the game. */
@@ -253,19 +253,19 @@
    for the next and the last to show as a fading sliver; smaller text, so our group's
    range fits its column. */
 @media (max-width: 999px) {
-  .predictions-head { justify-content: space-between; align-items: center; gap: 8px 12px; width: 100%; }
-  .prediction-views { gap: 6px; }
-  .predictions-head .prediction-pair button { padding: 0 6px; font-size: 11.5px; }
-  .filter-check { font-size: 11.5px; gap: 4px; }
-  .filter-check + .filter-check { margin-left: 8px; }
+  .predictions-head { justify-content: space-between; align-items: center; gap: 0.5rem 0.75rem; width: 100%; }
+  .prediction-views { gap: 0.375rem; }
+  .predictions-head .prediction-pair button { padding: 0 0.375rem; font-size: 0.7188rem; }
+  .filter-check { font-size: 0.7188rem; gap: 0.25rem; }
+  .filter-check + .filter-check { margin-left: 0.5rem; }
   .predictions-head .prediction-back { margin: 0 auto; }
   .predictions-head .prediction-back::before { display: none; }
-  .predictions-page { --date-peek: 20px; --date-gap: 6px; }
+  .predictions-page { --date-peek: 1.25rem; --date-gap: 0.375rem; }
   .date-block { flex-basis: calc((100cqw - 2 * var(--date-peek) - var(--date-gap)) / 2); min-width: 0; }
-  .date-block-head { font-size: 12px; padding: 6px 6px 2px; }
-  .date-block-labels { grid-template-columns: 1fr 9px 1fr 24px 42px; padding: 0 5px 5px; font-size: 8.5px; }
-  .group-row { grid-template-columns: 1fr 9px 1fr 24px 42px; padding: 3px 5px; font-size: 11px; }
-  .group-row.is-us { font-size: 12px; padding-top: 4px; padding-bottom: 4px; }
+  .date-block-head { font-size: 0.75rem; padding: 0.375rem 0.375rem 0.125rem; }
+  .date-block-labels { grid-template-columns: 1fr 0.5625rem 1fr 1.5rem 2.625rem; padding: 0 0.3125rem 0.3125rem; font-size: 0.5312rem; }
+  .group-row { grid-template-columns: 1fr 0.5625rem 1fr 1.5rem 2.625rem; padding: 0.1875rem 0.3125rem; font-size: 0.6875rem; }
+  .group-row.is-us { font-size: 0.75rem; padding-top: 0.25rem; padding-bottom: 0.25rem; }
 }
 
 /* The way back to the next transfer: a small glass tab at the bottom of the dates, on
@@ -275,29 +275,29 @@
    have the color of the event as background ... for transfers the header colors"). A page whose heads are written in
    white sets --tab-ink. */
 .next-transfer-tab {
-  position: absolute; z-index: 5; display: inline-flex; align-items: center; gap: 5px;
-  min-height: 30px; padding: 0 10px; border-radius: 999px; border: none;
+  position: absolute; z-index: 5; display: inline-flex; align-items: center; gap: 0.3125rem;
+  min-height: 1.875rem; padding: 0 0.625rem; border-radius: 62.4375rem; border: none;
   background: linear-gradient(180deg,
     color-mix(in srgb, var(--event-mark) 86%, white 14%),
     color-mix(in srgb, var(--event-mark) 88%, black 12%));
-  color: var(--tab-ink, var(--event-ink)); font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  color: var(--tab-ink, var(--event-ink)); font: inherit; font-size: 0.75rem; font-weight: 800; cursor: pointer;
+  box-shadow: 0 0.375rem 1.125rem rgba(0, 0, 0, 0.35);
 }
 .next-transfer-tab[hidden] { display: none; }
-.next-transfer-tab { bottom: 18px; }
-.next-transfer-tab.on-left { left: 12px; }
-.next-transfer-tab.on-right { right: 12px; flex-direction: row-reverse; }
+.next-transfer-tab { bottom: 1.125rem; }
+.next-transfer-tab.on-left { left: 0.75rem; }
+.next-transfer-tab.on-right { right: 0.75rem; flex-direction: row-reverse; }
 .next-transfer-tab .tab-arrow {
-  width: 7px; height: 7px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor;
-  transform: rotate(45deg); margin-left: 2px;
+  width: 0.4375rem; height: 0.4375rem; border-left: 0.125rem solid currentColor; border-bottom: 0.125rem solid currentColor;
+  transform: rotate(45deg); margin-left: 0.125rem;
 }
-.next-transfer-tab.on-right .tab-arrow { transform: rotate(-135deg); margin: 0 2px 0 0; }
+.next-transfer-tab.on-right .tab-arrow { transform: rotate(-135deg); margin: 0 0.125rem 0 0; }
 /* The way back to our range: in the middle, at the top of the sheet when the range
    went off the top and at the bottom when it went off the bottom. */
 .next-transfer-tab.to-group { left: 50%; transform: translateX(-50%); }
 .next-transfer-tab.to-group.on-top { bottom: auto; }
-.next-transfer-tab.to-group .tab-arrow { transform: rotate(-45deg); margin: 0 0 3px 0; }
-.next-transfer-tab.to-group.on-top .tab-arrow { transform: rotate(135deg); margin: 3px 0 0 0; }
+.next-transfer-tab.to-group .tab-arrow { transform: rotate(-45deg); margin: 0 0 0.1875rem 0; }
+.next-transfer-tab.to-group.on-top .tab-arrow { transform: rotate(135deg); margin: 0.1875rem 0 0 0; }
 
 /* The arrows on a computer, at the sides of the dates, six dates a step; each carries the way back to the next
    transfer under it when the transfer went off its side (Roxanne, 7 Dec). Their height is set by
@@ -306,13 +306,13 @@
 .prediction-side { display: none; }
 @media (min-width: 1000px) {
   .predictions-page { position: relative; }
-  .predictions-page > .prediction-dates { margin: 0 80px; }
+  .predictions-page > .prediction-dates { margin: 0 5rem; }
   .prediction-side {
-    position: absolute; z-index: 5; display: flex; justify-content: center; width: 80px; transform: translateY(-50%);
+    position: absolute; z-index: 5; display: flex; justify-content: center; width: 5rem; transform: translateY(-50%);
   }
   .prediction-side.left { left: 0; }
   .prediction-side.right { right: 0; }
-  .prediction-side .next-transfer-tab { position: absolute; top: calc(100% + 10px); left: 50%; right: auto; bottom: auto;
+  .prediction-side .next-transfer-tab { position: absolute; top: calc(100% + 0.625rem); left: 50%; right: auto; bottom: auto;
     width: max-content; transform: translateX(-50%); }
 }
 @media (max-width: 999px) {

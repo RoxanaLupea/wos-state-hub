@@ -1,7 +1,7 @@
-.problem { max-width: 620px; margin: 0 auto; padding: 18px 20px; }
-.problem h2 { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
+.problem { max-width: 38.75rem; margin: 0 auto; padding: 1.125rem 1.25rem; }
+.problem h2 { margin: 0 0 0.5rem; font-size: 1.125rem; font-weight: 800; }
 .problem p {
-  margin: 0; padding: 14px 16px; border-radius: var(--radius-small);
+  margin: 0; padding: 0.875rem 1rem; border-radius: var(--radius-small);
   background: rgba(242, 160, 160, 0.12); color: var(--danger);
-  font-size: 14px; line-height: 1.5;
+  font-size: 0.875rem; line-height: 1.5;
 }
