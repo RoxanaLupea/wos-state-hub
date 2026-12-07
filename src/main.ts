@@ -9,7 +9,7 @@ import {
 import { escapeForPage } from './ui/escape.ts';
 import { watchBrokenPictures } from './ui/broken-picture.ts';
 import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES } from './calendar/fort-season.ts';
-import { fortressBoard, seasonPlanPage, seasonTable, seasonTotals, type InPlaceEditing } from './ui/fortress.ts';
+import { fortressBoard, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
 import { loadGenerationsOfState, loadTransferDates, loadTransferGroups } from './data/transfer-groups.ts';
 import { generationOnDay, setFortRewardsGeneration, setGenerationSteps } from './data/heroes.ts';
 import {
@@ -1084,32 +1084,27 @@ function fortressSeasonMarkup(): string {
   const playedDay = playedFortBattleDay();
   const place = fortPlaceOf(view.fortressBattleDay ?? playedDay);
   const played = fortPlaceOf(playedDay);
-  // A computer shows Season and Rewards as one page (Roxanne, 7 Dec); a phone keeps the two.
-  return (onComputer() ? seasonPlanPage : seasonTable)({
-    seasonNumber: place.season,
-    seasonStart: place.seasonStart,
-    assignments: fortAssignments.filter(one => one.season === place.season),
+  const assignments = fortAssignments.filter(one => one.season === place.season);
+  const showsAlliances = !seesAsGuest(person);
+  // Season and Rewards are one tab (Roxanne, 7 Dec): side by side on a computer, one under the other on a phone. The
+  // totals are not shown to guests.
+  const options = {
+    seasonNumber: place.season, seasonStart: place.seasonStart, assignments,
     playedPhase: played.season === place.season ? played.phase : null,
-    pencil: fortressPencil(),
-    editing: fortressInPlace(place.season),
-    showsAlliances: !seesAsGuest(person)
-  }) + fortProblemLine();
+    pencil: fortressPencil(), editing: fortressInPlace(place.season), showsAlliances
+  };
+  if (onComputer()) return seasonPlanPage(options) + fortProblemLine();
+  return seasonTable(options) + fortProblemLine() + (showsAlliances ? seasonTotalsTables(assignments, place.seasonStart) : '');
 }
 
-// The tab lit for the page open: on a computer Fortress Rewards is part of the Season page (Roxanne, 7 Dec).
+// The tab lit for the page open: Fortress Rewards is part of the Season tab (Roxanne, 7 Dec), for a link or a saved
+// page that still names it.
 function shownTab(openPage: string, subPage: string): string {
-  return openPage === 'fortress' && subPage === 'rewards' && onComputer() ? 'season' : subPage;
+  return openPage === 'fortress' && subPage === 'rewards' ? 'season' : subPage;
 }
 
 function fortressRewardsMarkup(): string {
-  if (Number.isNaN(firstFortBattleDay)) return '';
-  if (onComputer()) return fortressSeasonMarkup();
-  const place = fortPlaceOf(view.fortressBattleDay ?? playedFortBattleDay());
-  return '<div class="work-page">' + seasonTotals({
-    seasonNumber: place.season,
-    seasonStart: place.seasonStart,
-    assignments: fortAssignments.filter(one => one.season === place.season)
-  }) + '</div>';
+  return fortressSeasonMarkup();
 }
 
 // How many transfer dates sit side by side at once.

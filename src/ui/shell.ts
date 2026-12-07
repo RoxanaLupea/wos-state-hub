@@ -42,8 +42,7 @@ export const PAGES: Page[] = [
   {
     id: 'fortress', label: 'Fortress', eventTypeId: 'fortress-battles', forGuests: true, pages: [
       { id: 'phase', label: 'Phase', forGuests: true },
-      { id: 'season', label: 'Season', forGuests: true },
-      { id: 'rewards', label: 'Rewards' }
+      { id: 'season', label: 'Season', forGuests: true }
     ]
   },
   {

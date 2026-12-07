@@ -188,7 +188,6 @@
 .fort-grid .fort-spot { width: 110px; }
 .fort-spot.editable { cursor: pointer; border-radius: 8px; }
 @media (hover: hover) { .fort-spot.editable:hover { background-color: rgba(255, 255, 255, 0.06); } }
-.fort-spot-credit { font-size: 10px; font-weight: 700; line-height: 1.15; text-align: center; color: var(--text-muted); }
 @media (max-width: 699px) {
   /* The whole season fits the screen: smaller tiles, narrow columns. */
   .fort-season { --pill-width: 34px; --pill-text: 11px; }
@@ -204,7 +203,6 @@
   .fort-grid th.fort-row-name { padding-right: 4px; font-size: 11.5px; }
   .fort-grid td { padding: 5px 1px; }
   .fort-grid .fort-spot { width: 37px; }
-  .fort-spot-credit { font-size: 8.5px; }
 }
 
 /* The reward matrices: alliances down the side, items across the top, counts inside. */
@@ -336,12 +334,13 @@
   .fort-phase-row .fort-spot-holders { gap: 3px; }
   .fort-phase-row .fort-spot-arrow { font-size: 13px; }
 }
-/* On a phone the way back floats over the card and fades 2 seconds after the phase changes, as on the Transfers
-   Timeline. */
-@keyframes way-back-sleep { to { opacity: 0; pointer-events: none; } }
+/* On a phone the way back sits under the card, in the middle (Roxanne, 7 Dec: it covered the card's words; "just put
+   them underneath on the phone"). Covering nothing, it stays. */
 @media (max-width: 999px) {
-  .fort-phase-row > .next-transfer-tab[data-shown="phone"] { animation: way-back-sleep .3s 2s forwards; }
+  .fort-phase-row > .next-transfer-tab[data-shown="phone"] { position: static; justify-self: center; margin-top: 12px; }
 }
+/* The totals under the season on a phone, with the side room and spacing the Rewards page had (a work page's). */
+.fort-totals { display: flex; flex-direction: column; gap: 34px; padding: 18px 16px 28px; }
 /* The side arrows: round in the event's colour, the arrow in the tab's ink (Roxanne, 7 Dec; shell.css, the arrows in
    the edges). */
 
@@ -364,7 +363,6 @@
    panels' own sizes are those drawn at her laptop at 125% and grow with the frame's unit (--frame-zoom, set in
    main.ts), so the page keeps its ratios on every screen. The tabs are Phase and Season. */
 @media (min-width: 1000px) {
-  .page[data-section="fortress"] .section-tab[data-sub-page="rewards"] { display: none; }
   .season-merge { display: grid; grid-template-columns: calc(var(--column) * 7 + var(--gutter) * 6) minmax(0, 1fr);
     grid-template-rows: 2.75rem minmax(0, 1fr); column-gap: var(--gutter); align-items: start; flex: 1 1 auto; min-height: 0; }
   .season-merge > .distribution { grid-column: 1; }

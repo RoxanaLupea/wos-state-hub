@@ -35,6 +35,9 @@ Follows the standards; this file holds what is particular to Fortress.
 
 ## Tabs
 
+- Phase · Season (her, 7 Dec): Rewards is part of Season, side by side on a computer (7+4), the totals under the season
+  on a phone ("displayed one and then the other on the bottom"). Older notes below that name a Rewards tab mean this.
+
 - Phase · Season · Rewards (23 Nov). Phase is one phase's cards, Season every phase at
   once (forts down, phases across), Rewards the season's reward tables. Planning is
   not a page of its own: planning a season means state managers setting which
@@ -45,6 +48,9 @@ Follows the standards; this file holds what is particular to Fortress.
   owner asked on 11 Nov). All three tabs stay on the same season and phase.
 
 ## Phase
+
+- On a phone the way back to the phase being played sits under the card, in the middle, and stays (her, 7 Dec: it
+  covered the card's words; "just put them underneath on the phone").
 
 - The Phase tab opens on the phase being played, to look at only: no arrows, no
   picking, no "for the state". Swiping moves to the phase before or after (into the
@@ -77,8 +83,8 @@ Follows the standards; this file holds what is particular to Fortress.
 - Drawn like the Phase page, with no panels and no change-of-hands pairs: buildings
   down the side ("Fort 1", "SH 1"), phases across, each cell the reward tile and the
   alliance pill under it, the purple lines above the forts and above the strongholds.
-  No reward names, as on Phase. A reward counted for
-  someone other than the holder says so under the pill (23 Nov).
+  No reward names, as on Phase. No "for the state" or other label under the pill (her, 7 Dec: "made up by you, it
+  should be removed").
 - On a phone the whole season fits the screen: smaller tiles, quieter pills, and the
   columns headed by the phase only, the dates being under the season's title (23 Nov).
 
