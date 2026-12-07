@@ -99,7 +99,7 @@ TRIAL = BASE + f"""
      No FC. The state sits under the ID for now ("i need to see the row to be able to tell"). */
   html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 {{ padding-left: 1rem !important; padding-right: 1rem !important; }}
   html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 .view-icons {{ display: none !important; }}
-  html body:not(#none):not(#none) .inv .il:not(.in-card *) > .ic {{ margin-left: 0 !important; margin-right: 0 !important; border-radius: 0 !important; display: grid !important; justify-content: space-between !important;
+  html body:not(#none):not(#none) .inv .il:not(.in-card *) > .ic {{ margin: 0 !important; display: grid !important; justify-content: space-between !important;
     grid-template-columns: 13rem 4.5rem 9.75rem 14rem 4.5rem 7.25rem !important; padding-left: 1rem !important; padding-right: 1rem !important;
     grid-template-areas: "player pw troops vals con st" !important; align-items: center !important; column-gap: 0.75rem !important;
     min-height: 0 !important; padding-top: 0.375rem !important; padding-bottom: 0.375rem !important; }}
@@ -124,10 +124,10 @@ TRIAL = BASE + f"""
      column names in it; Add and Edit in the tabs row; the side card rebuilt in her order (SIDE_CARD below). */
   html body:not(#none):not(#none) .inv .lhead:not(.in-card *) {{ display: none !important; }}
   html body:not(#none):not(#none) .inv .lists:not(.in-card *) {{ padding-top: 0 !important; overflow: hidden auto; }}
-  html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 {{ display: block !important; margin: 0 0 0.25rem !important; padding: 0.375rem 1rem 0.3125rem !important;
+  html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 {{ display: block !important; margin: 0 !important; padding: 0.375rem 1rem 0.3125rem !important;
     border: none !important; color: #1b1a22 !important; text-align: center;
     background: linear-gradient(180deg, color-mix(in srgb, var(--lc) 86%, white 14%), color-mix(in srgb, var(--lc) 88%, black 12%)) !important; }}
-  html body:not(#none):not(#none) .inv .il:not(.in-card *) {{ overflow: hidden; margin: 0 0 1rem !important; padding: 0 0 0.5rem !important;
+  html body:not(#none):not(#none) .inv .il:not(.in-card *) {{ overflow: hidden; margin: 0 0 1rem !important; padding: 0 !important;
     background: var(--glass) !important; border: 1px solid var(--glass-border) !important; border-radius: var(--radius) !important;
     box-shadow: var(--glass-shadow) !important; backdrop-filter: var(--blur) !important; -webkit-backdrop-filter: var(--blur) !important; }}
   html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 > span:first-child {{ color: #1b1a22 !important; font-size: 0.875rem; letter-spacing: 0.08em; line-height: 1.3; }}
@@ -296,6 +296,12 @@ with sync_playwright() as playwright:
                 page.evaluate(SIDE_CARD)
             page.evaluate(ALIGN)
             whole = name == 'invites' and bool(os.environ.get('ALL_TABLES'))
+            if name == 'invites' and os.environ.get('THREE_ROWS'):
+                # Three rows in each table, so all three show on one screen (her, 7 Dec). The rest are folded to
+                # nothing rather than display: none, which would drop the icon colours they define for the whole page.
+                page.evaluate("for (const table of Array.from(document.querySelectorAll('.inv .il')))"
+                              " Array.from(table.querySelectorAll(':scope > .ic')).slice(3).forEach(row => { for (const [key, value] of [['height', '0'], ['min-height', '0'], ['padding', '0'], ['border', '0'], ['overflow', 'hidden'], ['opacity', '0']]) row.style.setProperty(key, value, 'important'); })")
+                page.wait_for_timeout(300)
             if whole:
                 page.add_style_tag(content='html, body, .app, .app > main.page, .inv, .inv .two, .inv .lists, .inv .stats { height: auto !important;'
                                    ' max-height: none !important; overflow: visible !important; min-height: 0 !important; }')
