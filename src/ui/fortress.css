@@ -102,12 +102,19 @@
   font-size: var(--pill-text); font-weight: 800; letter-spacing: 0.04em; color: var(--text-faint);
   background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--glass-border);
 }
-/* The reward's name, on a computer only. It always takes two lines, so every alliance
-   pill on the page sits at the same distance under its tile. */
-.fort-spot-reward {
-  min-height: 2.4em;
-  font-size: 11.5px; font-weight: 700; line-height: 1.2; text-align: center; color: var(--text-muted);
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+/* A fort reward shows its picture only; its name comes up under it on hover, or on a tap,
+   over what is below, so nothing on the page moves (Roxanne, 7 Dec: "for fort rewards, we're
+   already displaying the items, no need for names"). The same for the Rewards page's columns. */
+.fort-spot, .reward-matrix th:not(.alliance-column) { position: relative; }
+.fort-spot-reward, .reward-matrix th .reward-name {
+  display: none; position: absolute; z-index: 5; left: 50%; top: 100%; transform: translateX(-50%);
+  width: max-content; max-width: 150px; margin-top: 4px; padding: 4px 8px; border-radius: var(--radius-small);
+  font-size: 11.5px; font-weight: 700; line-height: 1.2; text-align: center; color: var(--text);
+  background: var(--popup-ground); box-shadow: var(--glass-shadow); pointer-events: none;
+}
+.fort-spot.show-name .fort-spot-reward, .reward-matrix th.show-name .reward-name { display: block; }
+@media (hover: hover) {
+  .fort-spot:hover .fort-spot-reward, .reward-matrix th:not(.alliance-column):hover .reward-name { display: block; }
 }
 .fort-spot-tag.held {
   color: #FFFFFF; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
@@ -124,7 +131,6 @@
   .fort-spot-name { font-size: 12.5px; }
   .fort-spot-holders { gap: 3px; }
   .fort-spot-arrow { font-size: 13px; }
-  .fort-spot-reward { display: none; }
 }
 
 /* Choices on the card: the card grows to hold them. */
@@ -210,25 +216,19 @@
   border-bottom: 1px solid var(--glass-border); vertical-align: bottom; text-align: center;
 }
 .reward-matrix th.alliance-column { text-align: left; width: 140px; }
-.reward-matrix th .reward-name {
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
-  overflow: hidden; line-height: 1.2;
-}
 .reward-matrix td { padding: 7px 8px; text-align: center; font-variant-numeric: tabular-nums;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
 .reward-matrix td.alliance-name { text-align: left; font-weight: 800; }
 .reward-matrix td.zero { color: var(--text-faint); }
-/* The tiles stand in one line, with the names under them, however many lines a
-   name takes. */
+/* The tiles stand in one line. */
 .reward-matrix th:not(.alliance-column) { vertical-align: top; }
 .reward-matrix th .reward-tile { display: block; margin: 0 auto 4px; }
-/* On a phone only the rewards head the columns, without their names, so every
-   reward fits across the screen and nothing scrolls sideways. */
+/* On a phone the rewards head the columns smaller, so every reward fits across the
+   screen and nothing scrolls sideways. */
 @media (max-width: 699px) {
   .reward-matrix { min-width: 0; font-size: 13px; }
   .reward-matrix th, .reward-matrix td { padding-left: 2px; padding-right: 2px; }
   .reward-matrix th.alliance-column { width: 48px; }
-  .reward-matrix th .reward-name { display: none; }
   .reward-matrix th .reward-tile { width: 34px; height: 34px; border-radius: 7px; margin: 0 auto; }
 }
 

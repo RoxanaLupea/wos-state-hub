@@ -2922,6 +2922,16 @@ function handleClicks(event: MouseEvent): void {
     return;
   }
 
+  // A fort reward's name comes up under its picture on a tap, and goes on the next tap anywhere (fortress.css).
+  const namedReward = target.closest<HTMLElement>('.fort-spot:not(.editable), .reward-matrix th:not(.alliance-column)');
+  for (const shown of Array.from(document.querySelectorAll<HTMLElement>('.show-name'))) {
+    if (shown !== namedReward) shown.classList.remove('show-name');
+  }
+  if (namedReward) {
+    namedReward.classList.toggle('show-name');
+    return;
+  }
+
   const myAllianceButton = target.closest<HTMLElement>('[data-my-alliance]');
   if (myAllianceButton) {
     const id = myAllianceButton.dataset.myAlliance as string;
