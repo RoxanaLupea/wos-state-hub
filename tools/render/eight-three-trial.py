@@ -100,8 +100,8 @@ TRIAL = BASE + f"""
   html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 {{ padding-left: 1rem !important; padding-right: 1rem !important; }}
   html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 .view-icons {{ display: none !important; }}
   html body:not(#none):not(#none) .inv .il:not(.in-card *) > .ic {{ margin-left: 1rem !important; margin-right: 1rem !important; display: grid !important;
-    grid-template-columns: 3rem minmax(8rem, 1fr) 4.5rem 9.75rem 14rem 4.5rem 7.25rem !important; padding-left: 0.75rem !important; padding-right: 0.75rem !important;
-    grid-template-areas: "av who con troops vals pw st" !important; align-items: center !important; column-gap: 0.75rem !important;
+    grid-template-columns: minmax(12rem, 1.4fr) 4.5rem 9.75rem 14rem 4.5rem 7.25rem !important; padding-left: 0.75rem !important; padding-right: 0.75rem !important;
+    grid-template-areas: "player con troops vals pw st" !important; align-items: center !important; column-gap: 0.75rem !important;
     min-height: 0 !important; padding-top: 0.375rem !important; padding-bottom: 0.375rem !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .grp {{ display: none !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .av {{ grid-area: av !important; }}
@@ -127,10 +127,9 @@ TRIAL = BASE + f"""
   html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 {{ display: block !important; margin: 0 0 0.25rem !important; padding: 0.375rem 1.75rem 0.3125rem !important;
     border: none !important; color: #1b1a22 !important; text-align: center;
     background: linear-gradient(180deg, color-mix(in srgb, var(--lc) 86%, white 14%), color-mix(in srgb, var(--lc) 88%, black 12%)) !important; }}
-  html body:not(#none):not(#none) .inv .il:not(.in-card *) {{ border-radius: 1rem; overflow: hidden; margin: 0 0 1rem !important; padding: 0 0 0.5rem !important;
-    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.10); }}
+  html body:not(#none):not(#none) .inv .il:not(.in-card *) {{ overflow: hidden; margin: 0 0 1rem !important; padding: 0 0 0.5rem !important; }}
   html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 > span:first-child {{ color: #1b1a22 !important; font-size: 0.875rem; letter-spacing: 0.08em; line-height: 1.3; }}
-  html body:not(#none):not(#none) .inv .il > h2 .band-cols {{ display: grid; grid-template-columns: 3rem minmax(8rem, 1fr) 4.5rem 9.75rem 14rem 4.5rem 7.25rem;
+  html body:not(#none):not(#none) .inv .il > h2 .band-cols {{ display: grid; grid-template-columns: minmax(12rem, 1.4fr) 4.5rem 9.75rem 14rem 4.5rem 7.25rem;
     column-gap: 0.75rem; margin-top: 0.0625rem; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.06em; color: rgba(27, 26, 34, 0.72); text-transform: uppercase; }}
   html body:not(#none):not(#none) .inv .il > h2 .band-cols .three {{ display: grid; grid-template-columns: repeat(3, 1fr); }}
   html body:not(#none):not(#none) .inv .il > h2 .band-cols > span {{ text-align: center !important; }}
@@ -167,6 +166,16 @@ TRIAL = BASE + f"""
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) .line2 > .troops {{ justify-self: center !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .cpw {{ justify-self: center !important; text-align: center !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .av {{ justify-self: center !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .player {{ grid-area: player; justify-self: center; display: flex; align-items: center; gap: 0.625rem; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .player > .who {{ text-align: left !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .player > .who > * {{ justify-content: flex-start !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .copy-p {{ width: 1.125rem !important; height: 1.125rem !important; min-height: 0 !important; padding: 0 !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .copy-p svg {{ width: 0.875rem !important; height: 0.875rem !important; }}
+  /* Ordinary's band in the Fortress purple, with white text (her, 7 Dec). */
+  html body:not(#none):not(#none) .inv .il[data-invite-list="ordinary"] > h2 {{ background: linear-gradient(180deg, #615999, #504887) !important; }}
+  html body:not(#none):not(#none) .inv .il[data-invite-list="ordinary"] > h2 > span:first-child {{ color: #fff !important; }}
+  html body:not(#none):not(#none) .inv .il[data-invite-list="ordinary"] > h2 .band-cols {{ color: rgba(255, 255, 255, 0.78) !important; }}
+  html body:not(#none):not(#none) .inv .tstat .pc em {{ color: var(--text, #e8ecf4) !important; opacity: 0.85; font-weight: 700; }}
   html body .date-block {{ flex-basis: calc((100cqw - 2 * var(--date-peek) - {DATES - 1} * var(--date-gap)) / {DATES}) !important; }}
   html body .side-column {{ flex-basis: {SIDE} !important; max-width: {SIDE} !important; }}
   html body .calendar-layout {{ gap: 1rem !important; }}
@@ -225,10 +234,16 @@ SIDE_CARD = """(() => {
   const facts = document.createElement('div'); facts.className = 'tgc';
   facts.innerHTML = `<div><i>State type</i><b>${type}</b></div><div><i>Group</i><b>${group}</b></div><div><i>Power cap</i><b>${cap}</b></div>`;
   row.after(facts);
+  for (const table of Array.from(document.querySelectorAll('.inv .il'))) table.classList.add('glass');
+  for (const row of Array.from(document.querySelectorAll('.inv .il .ic'))) {
+    const player = document.createElement('div'); player.className = 'player';
+    const picture = row.querySelector(':scope > .av'); const who = row.querySelector(':scope > .who');
+    if (picture && who) { picture.before(player); player.append(picture, who); }
+  }
   for (const list of Array.from(document.querySelectorAll('.inv .il > h2'))) {
     list.querySelector('.hr')?.remove();
     const columns = document.createElement('div'); columns.className = 'band-cols';
-    columns.innerHTML = '<span></span><span>Player</span><span>Contact</span><span>Troops</span>'
+    columns.innerHTML = '<span>Player</span><span>Contact</span><span>Troops</span>'
       + '<span class="three"><span>Kills</span><span>Labyrinth</span><span>Score</span></span><span>Power</span><span>Status</span>';
     list.append(columns);
   }
@@ -266,6 +281,8 @@ with sync_playwright() as playwright:
             if name == 'invites':
                 page.evaluate("document.querySelector('[data-invite-view=\"invites|ordinary|details\"]')?.click()")
                 page.wait_for_timeout(800)
+                page.evaluate("document.querySelector('[data-invite-view=\"invites|open|details\"]')?.click()")
+                page.wait_for_timeout(800)
             if name == 'timeline':
                 page.evaluate("document.querySelector('.prediction-dates')?.scrollBy({left: 2000})")
             page.evaluate("window.dispatchEvent(new Event('resize'))")
@@ -275,5 +292,9 @@ with sync_playwright() as playwright:
             page.evaluate(ALIGN)
             page.evaluate(OVERLAY)
             page.screenshot(path=f'{out}/{name}-{screen}.png')
+            if name == 'invites' and os.environ.get('OPEN_TOO'):
+                page.evaluate("document.querySelector('.inv .il[data-invite-list=open]')?.scrollIntoView({block: 'start'})")
+                page.wait_for_timeout(500)
+                page.screenshot(path=f'{out}/{name}-open-{screen}.png')
         page.close()
     browser.close()
