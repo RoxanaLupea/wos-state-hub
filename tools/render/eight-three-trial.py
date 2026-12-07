@@ -140,6 +140,11 @@ TRIAL = BASE + f"""
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) .vals > div {{ text-align: center !important; justify-self: stretch !important; min-width: 0; }}
   html body:not(#none):not(#none) .inv .lists:not(.in-card *) {{ scrollbar-gutter: auto !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) .vals i {{ display: none !important; }}
+  /* The tabs row is the calendar toolbar's height, its items centred in it, so buttons and panels sit at the same
+     height on every page (her, 7 Dec). */
+  html body .section-side {{ min-height: 2.75rem !important; height: 2.75rem !important; align-items: center !important; margin-bottom: 0 !important; }}
+  html body .section-nav {{ margin-bottom: 0 !important; }}
+  html body .inv .two:not(.in-card *) {{ margin-top: 0 !important; }}
   html body .section-side .tops {{ margin-left: auto; margin-right: calc({SIDE} + 2rem); display: inline-flex; gap: 0.75rem; }}
   html body .section-side .tops + * {{ margin-left: 0 !important; }}
   /* The side card. */
