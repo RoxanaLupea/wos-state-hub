@@ -21,7 +21,9 @@ PAGES = [('calendar', None, None), ('timeline', 'transfers', 'timeline'), ('invi
 # Fortress Season and Rewards as one page (her, 7 Dec: "merge the season with the season rewards, left and right, 6+5,
 # or 7+4"): SPLIT is how many of the 11 columns Season takes; Rewards takes the rest, 1rem apart. Reward names are not
 # shown (her, 7 Dec), only the tiles.
-SPLIT = int(os.environ.get('SPLIT', '6'))
+SPLIT = float(os.environ.get('SPLIT', '6.5'))  # her try, 7 Dec: 6.5
+SPLIT_NAME = ('%g' % SPLIT)
+EDITING = bool(os.environ.get('EDITING'))
 BASE = """
 @media (min-width: 1000px) { html { font-size: min(calc(100vw / 92.5), calc(100vh / 46.25)); } }
 html body .app, html body .work-page, html body .inv.work-page:not(.in-card *), html body .pp:where(:not(.in-card)) { max-width: none !important; }
@@ -44,6 +46,7 @@ EDGE = '5.5rem'
 COLUMN = f'(({FRAME} - 11rem - 10rem) / 11)'
 SIDE = f'calc({COLUMN} * 3 + 2rem)'
 SEASON = f'calc({COLUMN} * {SPLIT} + {SPLIT - 1}rem)'
+REWARDS = f'calc({COLUMN} * {11 - SPLIT} + {10 - SPLIT}rem)'
 MAIN = f'calc({COLUMN} * 8 + 7rem)'
 # The top bar's content: 'columns' runs from column 1 to column 11; 'full' runs to 1.5rem from the window's edges.
 TOP_BAR = os.environ.get('TOP_BAR', 'full')  # her choice, 7 Dec: full width
@@ -156,10 +159,10 @@ TRIAL = BASE + f"""
   html body .toolbar {{ align-items: center !important; height: 2.75rem !important; min-height: 2.75rem !important; box-sizing: border-box; padding-top: 0 !important; padding-bottom: 0 !important; }}
   /* The page's title in the row is written like the open tab (her, 7 Dec: "the December is much bigger than the tabs and
      very different"): the tabs' type, in the section's colour. */
-  html body .toolbar .period-title {{ font-size: 1rem !important; font-weight: 800 !important; text-transform: uppercase !important;
+  html body .toolbar .period-title {{ font-size: 0.875rem !important; font-weight: 800 !important; text-transform: uppercase !important;
     letter-spacing: 0.07em !important; color: var(--section) !important; line-height: 1 !important; }}
   html body .toolbar .view-icon {{ height: 2rem !important; padding-top: 0 !important; padding-bottom: 0 !important; display: inline-flex !important; align-items: center !important; }}
-  html body .toolbar .quiet-button, html body .toolbar .time-word, html body .section-side .tops .edit-button, html body .section-side .filter-check,
+  html body .toolbar .quiet-button, html body .toolbar .time-word, html body .section-side .tops .edit-button, html body .section-side .fp-tops .edit-button, html body .section-side .filter-check,
   html body .section-side .segmented {{ height: 2rem !important; min-height: 2rem !important; font-size: 0.9375rem !important; font-weight: 800 !important;
     display: inline-flex !important; align-items: center !important; box-sizing: border-box !important; }}
   html body .section-side .segmented > button {{ height: 100% !important; font-size: 0.9375rem !important; font-weight: 800 !important; padding: 0 0.75rem !important; }}
@@ -207,14 +210,42 @@ TRIAL = BASE + f"""
   html body .side-column {{ flex-basis: {SIDE} !important; max-width: {SIDE} !important; }}
   html body .calendar-layout {{ gap: 1rem !important; }}
   html body .inv .two:not(.in-card *) {{ grid-template-columns: minmax(0, 1fr) {SIDE} !important; column-gap: 1rem !important; }}
+  /* Fortress Season and Rewards on one page (her, 7 Dec): a planning tool. Two panels a side, Fortresses in the
+     Fortress purple and Strongholds in gold, each headed by the Invites band (name, then the column names); no dates and
+     no other text; the building and alliance columns only as wide as their words, the alliances centred. */
   html body .season-merge {{ display: grid; grid-template-columns: {SEASON} minmax(0, 1fr); column-gap: 1rem; align-items: start;
-    flex: 1 1 auto; min-height: 0; margin-top: 0.75rem; }}
-  html body .season-merge > * {{ min-height: 0; max-height: 100%; overflow-y: auto; margin: 0 !important; max-width: none !important; width: auto !important; padding: 0 !important; }}
-  html body .season-merge .fort-grid {{ width: 100%; table-layout: fixed; }}
-  html body .season-merge .fort-grid .fort-spot {{ width: auto !important; }}
-  html body .season-merge .reward-matrix {{ min-width: 0 !important; }}
-  html body .season-merge > .work-page {{ padding: 0 16px !important; }}
-  html body .season-merge .fort-grid th.fort-row-name {{ padding-left: 16px !important; }}
+    flex: 1 1 auto; min-height: 0; margin-top: 0; }}
+  html body .season-merge > .fp-side {{ min-height: 0; max-height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding-bottom: 16px; }}
+  html body .fp {{ --pill-width: 50px; --pill-text: 14px; overflow: hidden; background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius);
+    box-shadow: var(--glass-shadow); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); flex: none; }}
+  html body .fp table {{ width: 100%; table-layout: fixed; border-collapse: collapse; margin: 0; }}
+  html body .fp thead th {{ background: var(--band); color: var(--band-ink-soft) !important; border: none !important; }}
+  html body .fp.purple {{ --band: linear-gradient(180deg, #615999, #504887); --band-ink: #fff; --band-ink-soft: rgba(255, 255, 255, 0.78); }}
+  html body .fp.gold {{ --band: linear-gradient(180deg, color-mix(in srgb, #F0D99D 86%, white 14%), color-mix(in srgb, #F0D99D 88%, black 12%));
+    --band-ink: #1b1a22; --band-ink-soft: rgba(27, 26, 34, 0.72); }}
+  html body .fp thead tr:first-child th {{ padding: 6px 16px 3px !important; text-align: center; color: var(--band-ink) !important;
+    font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; }}
+  html body .fp thead tr:nth-child(2) th {{ padding: 5px 4px 6px !important; font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+    text-transform: uppercase; text-align: center; vertical-align: middle; line-height: 1; }}
+  html body .fp thead tr:nth-child(2) th.now {{ color: var(--band-ink) !important; }}
+  html body .fp .fp-corner, html body .fp th.fort-row-name {{ width: 64px; }}
+  html body .fp th.fort-row-name {{ padding: 0 0 0 16px !important; font-size: 14px; white-space: nowrap; }}
+  html body .fp .fort-grid td {{ padding: 7px 0 !important; text-align: center; }}
+  html body .fp .fort-grid .fort-spot {{ width: auto !important; margin: 0 auto; }}
+  html body .fp .reward-matrix {{ min-width: 0 !important; }}
+  html body .fp .reward-matrix thead tr:nth-child(2) th {{ padding: 6px 0 !important; }}
+  html body .fp .reward-matrix thead tr th.alliance-column, html body .fp .reward-matrix tbody tr td.alliance-name {{ width: 88px; text-align: center !important; padding-left: 8px !important; padding-right: 8px !important; }}
+  html body .fp .reward-matrix td {{ padding: 7px 0 !important; }}
+  html body .fp .reward-matrix tbody tr:last-child td {{ border-bottom: none !important; }}
+  /* The tabs in rem, at their designed 14px and 20px apart at her laptop at 125%. */
+  html body .section-tab {{ font-size: 0.875rem !important; }}
+  html body .section-tabs {{ gap: 1.25rem !important; }}
+  html body .fp-title {{ font-size: 0.875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--section); line-height: 1; margin-left: 2rem; }}
+  html body .fp-tops {{ margin-left: auto; margin-right: calc({REWARDS} + 1rem); display: inline-flex; gap: 0.75rem; }}
+  /* Editing in place: each alliance a dropdown, the pill with its caret. */
+  html body .fp-editing .fort-spot-tag {{ position: relative; padding-left: 4px !important; padding-right: 16px !important; width: calc(var(--pill-width) + 16px) !important; cursor: pointer; }}
+  html body .fp-editing .fort-spot-tag::after {{ content: ''; position: absolute; right: 7px; top: 50%; width: 4px; height: 4px; margin-top: -3.5px;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }}
   html body .prediction-side {{ width: {EDGE} !important; }}
   html body .prediction-side.left {{ left: calc(-1 * {EDGE}) !important; }}
   html body .prediction-side.right {{ right: calc(-1 * {EDGE}) !important; }}
@@ -301,6 +332,56 @@ ALIGN = """(() => {
   for (const title of Array.from(document.querySelectorAll('.step-head .period-title'))) shift(title);
 })()"""
 
+# Fortress Season and Rewards rebuilt from the live page's own parts (her, 7 Dec): the Season table split into a
+# Fortresses and a Strongholds panel, the two reward tables into the same two panels; no dates, no other text.
+SEASON_PAGE = """({ rewards, editing }) => {
+  const EDIT_ICON = '<svg class="edit-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="edit-icon-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--edit-colour)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs><g fill="none" stroke="url(#edit-icon-colour)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5H7A3.5 3.5 0 0 0 3.5 7v10A3.5 3.5 0 0 0 7 20.5h10a3.5 3.5 0 0 0 3.5-3.5v-4.5"/><path d="M17.6 3.2a2.3 2.3 0 0 1 3.2 3.2L12 15.2l-4.2 1 1-4.2z"/></g></svg>';
+  const season = document.querySelector('main.page .fort-season'); if (!season) return;
+  const table = season.querySelector('.fort-grid');
+  const seasonName = season.querySelector('.fort-season-title .fort-phase-title')?.textContent.trim() ?? '';
+  const liveEdit = season.querySelector('[data-fortress-edit]');
+  const nowPhase = Array.from(table.querySelectorAll('thead th')).slice(1).findIndex(th => th.classList.contains('now'));
+  const rows = Array.from(table.querySelectorAll('tbody tr')).filter(row => row.querySelector('th.fort-row-name'));
+  const forts = rows.filter(row => /^fort/i.test(row.querySelector('th.fort-row-name').textContent.trim()));
+  const strongholds = rows.filter(row => !forts.includes(row));
+  const band = (title, columns) => `<thead><tr><th colspan="${columns.length + 1}">${title}</th></tr>`
+    + `<tr><th class="fp-corner"></th>${columns.join('')}</tr></thead>`;
+  const phasePanel = (kind, title, ofRows) => {
+    const panel = document.createElement('section'); panel.className = `fp ${kind}`;
+    const phases = Array.from({ length: 8 }, (_, index) => `<th${index === nowPhase ? ' class="now"' : ''}>Phase ${index + 1}</th>`);
+    // The band's first row spans every column, so the widths come from the columns themselves: the buildings' names
+    // only as wide as "Fort 12", the phases sharing the rest.
+    panel.innerHTML = `<table class="fort-grid"><colgroup><col style="width: 80px">${'<col>'.repeat(8)}</colgroup>`
+      + `${band(title, phases)}<tbody></tbody></table>`;
+    panel.querySelector('tbody').append(...ofRows); return panel;
+  };
+  const left = document.createElement('div'); left.className = 'fp-side' + (editing ? ' fp-editing' : '');
+  left.append(phasePanel('purple', 'Fortresses', forts), phasePanel('gold', 'Strongholds', strongholds));
+  const holder = document.createElement('div'); holder.innerHTML = rewards;
+  const right = document.createElement('div'); right.className = 'fp-side';
+  const titles = ['Fortresses', 'Strongholds'];
+  Array.from(holder.querySelectorAll('table.reward-matrix')).forEach((matrix, index) => {
+    const head = matrix.querySelector('thead tr'); const count = head.children.length;
+    const name = document.createElement('tr'); name.innerHTML = `<th colspan="${count}">${titles[index]}</th>`; head.before(name);
+    const columns = document.createElement('colgroup'); columns.innerHTML = '<col style="width: 88px">' + '<col>'.repeat(count - 1);
+    matrix.prepend(columns);
+    const panel = document.createElement('section'); panel.className = `fp ${index ? 'gold' : 'purple'}`; panel.append(matrix); right.append(panel);
+  });
+  const merge = document.createElement('div'); merge.className = 'season-merge'; season.replaceWith(merge); merge.append(left, right);
+  // The tabs: Phase and Season; the season's name in the row, Edit ending where Season's area ends.
+  document.querySelector('[data-sub-page="rewards"]')?.remove();
+  const row = document.querySelector('.section-side'); const tabs = document.querySelector('.section-tabs');
+  const title = document.createElement('span'); title.className = 'fp-title'; title.textContent = seasonName; tabs.after(title);
+  const tops = document.createElement('div'); tops.className = 'fp-tops';
+  const edit = liveEdit ?? Object.assign(document.createElement('button'), { className: 'edit-button', type: 'button' });
+  if (!edit.innerHTML.trim()) edit.innerHTML = EDIT_ICON + '<span><span class="words">Edit</span></span>';
+  edit.classList.toggle('on', editing); tops.append(edit); row.append(tops);
+  // Today's sizes are pixels drawn at her laptop at 125% (1rem = 16px): both sides grow by the screen's unit, as the
+  // build will by writing them in rem.
+  const grow = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+  for (const side of [left, right]) side.style.zoom = grow;
+}"""
+
 shoot.serve(build, 8826)
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
@@ -331,19 +412,13 @@ with sync_playwright() as playwright:
             if name == 'invites':
                 page.evaluate(SIDE_CARD)
             if name == 'season':
-                page.evaluate("""(rewards) => { const season = document.querySelector('main.page .fort-season'); if (!season) return;
-                  const merge = document.createElement('div'); merge.className = 'season-merge'; season.before(merge);
-                  const right = document.createElement('div'); right.innerHTML = rewards; merge.append(season, right.firstElementChild ?? right);
-                  // Today's sizes are pixels drawn at her laptop at 125% (1rem = 16px): both sides grow by the screen's unit,
-                  // as the build will by writing them in rem. Their own 16px insets are 1rem once grown.
-                  const grow = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
-                  for (const side of Array.from(merge.children)) side.style.zoom = grow; }""", rewards)
                 # The frame (7 Dec): the arrows in the edges, round, in the page's colour.
                 # They leave the glass card, whose backdrop filter would hold fixed children inside it.
                 page.evaluate("(() => { const head = document.querySelector('.fort-season-head'); if (!head) return;"
                               " const controls = document.createElement('div'); controls.className = 'step-controls';"
                               " for (const arrow of Array.from(head.querySelectorAll('.fort-step'))) { arrow.classList.add('step-arrow'); controls.append(arrow); }"
                               " document.querySelector('main.page').append(controls); })()")
+                page.evaluate(SEASON_PAGE, {'rewards': rewards, 'editing': EDITING})
                 page.evaluate(f"window.__leftColumns = {SPLIT}; window.__leftName = 'season'; window.__rightName = 'rewards'")
                 page.wait_for_timeout(500)
             page.evaluate(ALIGN)
@@ -365,7 +440,7 @@ with sync_playwright() as playwright:
                 page.set_viewport_size({'width': width, 'height': max(height, tall)})
                 page.wait_for_timeout(800)
             page.evaluate(OVERLAY)
-            page.screenshot(path=f'{out}/{name}{"-" + str(SPLIT) if name == "season" else ""}-{screen}.png')
+            page.screenshot(path=f'{out}/{name}{("-" + SPLIT_NAME + ("-editing" if EDITING else "")) if name == "season" else ""}-{screen}.png')
             if whole:
                 page.set_viewport_size({'width': width, 'height': height})
         page.close()

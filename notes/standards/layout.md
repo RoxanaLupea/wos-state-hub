@@ -92,6 +92,16 @@ Decided by her:
   Mockup (7 Dec, eight-three-trial.py, page "season", SPLIT=6 or 7): Season keeps its 52px tiles; Rewards as designed
   (44px tiles, the 140px Alliance column) with the frame's 1rem inset does not fit its 9 fort rewards even at 6+5
   (they touch and the last is cut); at 7+4 they overlap. Shown to her; what to change is hers to decide.
+  Her points on it (7 Dec): "you are using too much space for Fort 1, Fort 2, Fort 3"; "The alliances also do not need
+  that much width, and they should be centered in the space they have"; "I do not care about dates in this thing";
+  it is "a tool for planning": the alliances are changed in each phase and "we need to see the totals for the season
+  update on the right side"; no other text ("absolutely unnecessary. It doesn't respect any of our layouts"); the
+  tabs are Phase and Season; "2 panels, one for Fortress, one for Stronghold. So purple and golden", the same on the
+  left side; the Edit button, the alliances edited in place as dropdowns; the allocation rules apply (fortress.md,
+  Game rules); "Let's try 6.5 for the first one". Mockup of 7 Dec (SPLIT=6.5, EDITING=1 for editing): the Invites
+  bands, "Fort N" in an 80px column, alliances centred in 88px, reward tiles in the band. Claude's choices in it, not
+  hers: "SEASON 16" in the row after the tabs; tabs and titles 0.875rem (the tabs' 14px at 125%), so the title is in
+  the tabs' type as decided; the dropdown's caret on the pill.
 
 Every page today on a computer (Claude, from the code, 7 Dec; widths and caps today were never confirmed by her):
 - Calendar, Week, Month and Year: the toolbar, the calendar (Year: 4 months a row) and the side column (the day card,
