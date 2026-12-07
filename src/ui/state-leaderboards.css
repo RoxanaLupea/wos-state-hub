@@ -128,8 +128,11 @@ main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 0.2
 @media (min-width: 1000px) {
   main.page:has(> .lb-page) { --lb-cols: 2; --lb-card: 28.75rem; }
   main.page:has(> .lb-page.alone) { --lb-cols: 2; --lb-card: 21.25rem; }
-  main.page:has(> .lb-page) > .section-nav { width: calc(var(--lb-cols) * var(--lb-card) + (var(--lb-cols) - 1) * 1.5rem);
-    max-width: 100%; margin-left: auto; margin-right: auto; }
+  /* The tabs start where every page's tabs start (Roxanne, 7 Dec: "all the tabs will show in the same spot"); the
+     filters still end where the boards end ("I don't like that the filters row is further than the tables in the
+     right"). */
+  main.page:has(> .lb-page) > .section-nav .section-side {
+    padding-right: max(0px, calc((100% - (var(--lb-cols) * var(--lb-card) + (var(--lb-cols) - 1) * 1.5rem)) / 2)); }
   .lb-page { margin: 0; width: 100%; padding-top: 0; }
   .lb-versus-line { display: none; }
   .lb-versus-page { display: flex; justify-content: center; padding: 0.125rem 0 0.875rem; font-size: 1.5rem; }

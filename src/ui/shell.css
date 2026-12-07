@@ -289,6 +289,9 @@
   color: var(--section); border-bottom-color: var(--section);
   transform: scale(1.12);
 }
+/* The first tab grows from its left edge, so the row starts in the same spot on every page whichever tab is open
+   (Roxanne, 7 Dec: "We said all the tabs will show in the same spot"). */
+.section-tab:first-child { transform-origin: left center; }
 
 /* The gear that opens the admin pages. */
 .icon-button {
