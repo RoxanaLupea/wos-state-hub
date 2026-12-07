@@ -345,11 +345,9 @@
 /* The card's head is a band in a deeper shade of the event's purple with white words, the card under it plain glass,
    like the Transfers Timeline's cards (Roxanne, 7 Dec: "make the card like the transfer cards, purple top, white
    text", then "a deeper purple"). The way back is in the same colours. */
-.fort-phase-row {
-  --head-fill: linear-gradient(180deg,
-    color-mix(in srgb, var(--event-mark) 62%, black 38%),
-    color-mix(in srgb, var(--event-mark) 50%, black 50%));
-}
+/* Fortress's purple (#B0AAF1) at a lower lightness, its hue and strength kept (OKLCH 0.50 and 0.44, chroma 0.101, hue
+   288): mixing it with black had made it grey (Roxanne, 7 Dec: "is it the same tone of purple but darker?"). */
+.fort-phase-row { --head-fill: linear-gradient(180deg, #615999, #504887); }
 .fort-phase-card { padding-top: 0; overflow: hidden; }
 .fort-phase-title { margin: 0 -14px 6px; padding: 10px 14px 9px; color: #FFFFFF; background: var(--head-fill); }
 .fort-phase-pin { left: 14px; --event-mark: #FFFFFF; }
