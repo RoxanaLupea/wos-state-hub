@@ -122,3 +122,8 @@ Follows the standards; this file holds what is particular to Fortress.
   plan in order to save it as using it". Mockup: the plans in the site's segmented control (the pressed one is
   selected; Save puts it in use, after the confirmation; the pin marks the plan in use now); + New plan, Cancel and
   Save in place of Edit.
+- Her correction (7 Dec): no made-up controls ("radio buttons like that? Never"; Save, Cancel and New plan "are
+  buttons we already have"). Plans are the SvS drafts bar as it is (battle-common.ts draftsBar): Published (the plan
+  in use) and the drafts as words, the open one lit; + New draft; on the open draft Edit, Share, Publish, Delete;
+  while editing Cancel and Save (the red cross and green tick). Publishing asks first (her: "switching from a plan to
+  another needs a confirmation"). Open: from when a phase is locked (registration closing Thursday, or its battle).
