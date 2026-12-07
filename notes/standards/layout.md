@@ -69,6 +69,9 @@ Her decisions on the frame (7 Dec), in her words; the details marked open are st
   go to each element and ask you to make them the same?": same means every element of a kind, everywhere). A page's
   title in that row is written like the open tab (her: "the December is much bigger than the tabs and very
   different"): the tabs' type, in the section's colour. Text in the row and in panels starts 1rem in from column 1.
+  The generic for controls is the calendar's and Invites', not an older page's (her question, 7 Dec: "Is svs the
+  approved generic one or calendar and invites?"): an element reused from an older page (the SvS drafts bar) keeps its
+  parts but takes the calendar's size and spacing, and its actions end where its area ends.
 
 ## Page templates on a computer (7 Dec, being sorted with her)
 
