@@ -33,14 +33,25 @@ html body .inv.work-page.inset:not(.in-card *) { padding-left: 0 !important; pad
 EDGE = '5.5rem'
 COLUMN = '((100vw - 11rem - 10rem) / 11)'
 SIDE = f'calc({COLUMN} * 3 + 2rem)'
+MAIN = f'calc({COLUMN} * 8 + 7rem)'
 # The top bar's content: 'columns' runs from column 1 to column 11; 'full' runs to 1.5rem from the window's edges.
-TOP_BAR = os.environ.get('TOP_BAR', 'columns')
+TOP_BAR = os.environ.get('TOP_BAR', 'full')  # her choice, 7 Dec: full width
 TOP_BAR_PADDING = EDGE if TOP_BAR == 'columns' else '1.5rem'
 TRIAL = BASE + f"""
 @media (min-width: 1000px) {{
   html body .app {{ padding-left: 0 !important; padding-right: 0 !important; }}
   html body .app > .top-bar, html body .app > main.page {{ padding-left: {EDGE} !important; padding-right: {EDGE} !important; box-sizing: border-box; }}
   html body .app > .top-bar {{ margin-left: 0 !important; margin-right: 0 !important; padding-left: {TOP_BAR_PADDING} !important; padding-right: {TOP_BAR_PADDING} !important; }}
+  /* Her points of 7 Dec: the page arrows sit in the edges, centred in them and on the window's height; the calendar's
+     filters and the Invites lists end on column 8; the Timeline shows 5 dates over columns 2-10, and the dates either side
+     peek in over one full column each and fade across it. */
+  html body .step-controls > :first-child, html body .step-controls > :last-child {{ position: fixed !important; top: 50%; transform: translate(-50%, -50%); z-index: 30; }}
+  html body .step-controls > :first-child {{ left: calc({EDGE} / 2); }}
+  html body .step-controls > :last-child {{ left: calc(100vw - {EDGE} / 2); }}
+  html body .toolbar {{ width: {MAIN} !important; max-width: {MAIN} !important; box-sizing: border-box; }}
+  html body .inv .lists:not(.in-card *) {{ margin-right: -6px !important; }}
+  html body .predictions-page {{ --date-peek: calc({COLUMN} + 1rem) !important; }}
+  html body .date-block {{ flex-basis: calc((100cqw - 2 * var(--date-peek) - 4 * var(--date-gap)) / 5) !important; }}
   html body .side-column {{ flex-basis: {SIDE} !important; max-width: {SIDE} !important; }}
   html body .calendar-layout {{ gap: 1rem !important; }}
   html body .inv .two:not(.in-card *) {{ grid-template-columns: minmax(0, 1fr) {SIDE} !important; column-gap: 1rem !important; }}

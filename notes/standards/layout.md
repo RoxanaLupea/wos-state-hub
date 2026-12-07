@@ -35,8 +35,12 @@ Her decisions on the frame (7 Dec), in her words; the details marked open are st
   side panel, gaps of 1rem; each edge is 5.5rem, the room the arrows and the way-back tab ("Phase 4", the longest)
   need, and holds them. Her own idea: "8 + 3 and the rest becomes padding on the right and left and also creates the
   space we need for <>". Trial: tools/render/eight-three-trial.py. The phone has no edges.
-  Still open under it: sizes growing from her laptop at 125% and no maximum width (only assumed in the trials); the
-  Timeline fades too abruptly at the edges.
+  Placed on it (her points, 7 Dec; "For the other two, I like this division" for the calendar and Invites): the
+  page arrows sit in the edges, ‹ left and › right; the calendar's filters and the Invites lists end on column 8.
+  Transfers Timeline, being tried: 5 dates over columns 2-10, the dates either side fading over one full column
+  ("maybe we even want to exceed the limit. I have no idea. Let's try with one column").
+  Still open under it: sizes growing from her laptop at 125% and no maximum width (only assumed in the trials); where things
+  start when a page has filters, tabs and buttons.
 
 Checked at every resolution she uses before she sees anything: phone 384 x 832, laptop 1864 x 950 (100%), laptop at
 125% about 1480 x 740, monitor about 2480 x 1300.
