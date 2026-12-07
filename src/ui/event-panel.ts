@@ -1699,7 +1699,9 @@ function targetLine(rows: RewardRow[]): string {
 // Missions: the mission's name, its rewards as item tiles under it (her, 6 Dec: "they should be items"), so an item
 // with no picture yet still shows as a "?" tile with its name instead of a bare number.
 function missionLines(partId: string): string {
-  return '<div class="mission-list">' + rowsByLabel(rewardsOf(partId, 'missions')).map(([name, rows]) =>
+  const missions = rowsByLabel(rewardsOf(partId, 'missions'));
+  if (!missions.length) return '';
+  return '<div class="mission-list">' + missions.map(([name, rows]) =>
     `<div class="mission-row"><span class="mission-name">${escapeForPage(name)}</span>` +
     `<span class="reward-items">${rows.map(rewardTile).join('')}</span></div>`).join('') + '</div>';
 }
