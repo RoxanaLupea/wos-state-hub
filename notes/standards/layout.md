@@ -43,8 +43,8 @@ Her decisions on the frame (7 Dec), in her words; the details marked open are st
   middle ("the step when we use the arrows left and right are how many columns we display in the middle"): 6.
   Edge arrows: round buttons in the way-back tab's style, the page's colour as fill and the tab's ink for the arrow,
   2.25rem ("the arrows look good"); clickable "bigger ... than just that circle": the edge's full width and about twice
-  the circle's height. The way-back tab: "standard size ... so it doesn't change size when the text is longer", being
-  tried at 4.5rem wide, 1.25rem below the arrow.
+  the circle's height. The way-back tab: "standard size ... so it doesn't change size when the text is longer",
+  4.5rem wide, 1.25rem below the arrow ("What we have so far is good").
   Still open under it: sizes growing from her laptop at 125% and no maximum width (only assumed in the trials); where things
   start when a page has filters, tabs and buttons.
 
