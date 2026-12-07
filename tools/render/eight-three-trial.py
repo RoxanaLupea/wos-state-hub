@@ -37,6 +37,10 @@ MAIN = f'calc({COLUMN} * 8 + 7rem)'
 # The top bar's content: 'columns' runs from column 1 to column 11; 'full' runs to 1.5rem from the window's edges.
 TOP_BAR = os.environ.get('TOP_BAR', 'full')  # her choice, 7 Dec: full width
 TOP_BAR_PADDING = EDGE if TOP_BAR == 'columns' else '1.5rem'
+# The Timeline: 5 dates over columns 2-10 with a full column fading each side (her choice), or 6 over columns 1-10
+# with half a column each side (DATES=6, to compare the fade).
+DATES = int(os.environ.get('DATES', '6'))  # her choice, 7 Dec: 6 with the even fade
+DATE_PEEK = f'calc({COLUMN} + 1rem)' if DATES == 5 else f'calc(({COLUMN} + 1rem) / 2)'
 STEPS = [i / 8 for i in range(9)]
 FADE_IN = ', '.join(f'rgba(0, 0, 0, {x ** 2.2:.3f}) calc(var(--date-sliver) * {x:.3f})' for x in STEPS)
 FADE_OUT = ', '.join(f'rgba(0, 0, 0, {x ** 2.2:.3f}) calc(100% - var(--date-sliver) * {x:.3f})' for x in reversed(STEPS))
@@ -53,7 +57,7 @@ TRIAL = BASE + f"""
   html body .step-controls > :last-child {{ left: calc(100vw - {EDGE} / 2); }}
   html body .toolbar {{ width: {MAIN} !important; max-width: {MAIN} !important; box-sizing: border-box; }}
   html body .inv .lists:not(.in-card *) {{ margin-right: -6px !important; }}
-  html body .predictions-page {{ --date-peek: calc({COLUMN} + 1rem) !important; }}
+  html body .predictions-page {{ --date-peek: {DATE_PEEK} !important; }}
   /* An even-looking fade: opacity on a curve (x^2.2), so each step looks as much fainter as the last; a straight
      line reads as fully visible until the last step on the dark background. */
   html body .prediction-dates.can-left {{ -webkit-mask-image: linear-gradient(to right, {FADE_IN}) !important; mask-image: linear-gradient(to right, {FADE_IN}) !important; }}
@@ -67,7 +71,13 @@ TRIAL = BASE + f"""
     box-shadow: 0 0.375rem 1.125rem rgba(0, 0, 0, 0.35) !important; }}
   html body .step-arrow svg {{ width: 1.25rem !important; height: 1.25rem !important; filter: none !important; }}
   html body .step-arrow svg * {{ stroke: var(--tab-ink, var(--event-ink, #10131c)) !important; stroke-width: 2.6 !important; }}
-  html body .date-block {{ flex-basis: calc((100cqw - 2 * var(--date-peek) - 4 * var(--date-gap)) / 5) !important; }}
+  /* Her points (7 Dec): the arrow is clickable well beyond its circle, the edge's full width and about twice the
+     circle's height; the way-back tab has one size, not fitted to its text, and keeps clear of the arrow's area. */
+  html body .step-arrow {{ position: relative; overflow: visible !important; }}
+  html body .step-arrow::after {{ content: ''; position: absolute; inset: -1rem -1.625rem; }}
+  html body .prediction-side .next-transfer-tab, html body .fort-phase-side .next-transfer-tab {{ width: 4.5rem !important;
+    min-height: 1.875rem; padding: 0 !important; justify-content: center; top: calc(100% + 1.25rem) !important; }}
+  html body .date-block {{ flex-basis: calc((100cqw - 2 * var(--date-peek) - {DATES - 1} * var(--date-gap)) / {DATES}) !important; }}
   html body .side-column {{ flex-basis: {SIDE} !important; max-width: {SIDE} !important; }}
   html body .calendar-layout {{ gap: 1rem !important; }}
   html body .inv .two:not(.in-card *) {{ grid-template-columns: minmax(0, 1fr) {SIDE} !important; column-gap: 1rem !important; }}

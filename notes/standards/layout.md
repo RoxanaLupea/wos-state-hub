@@ -37,11 +37,14 @@ Her decisions on the frame (7 Dec), in her words; the details marked open are st
   space we need for <>". Trial: tools/render/eight-three-trial.py. The phone has no edges.
   Placed on it (her points, 7 Dec; "For the other two, I like this division" for the calendar and Invites): the
   page arrows sit in the edges, ‹ left and › right; the calendar's filters and the Invites lists end on column 8.
-  Transfers Timeline: 5 dates over columns 2-10, the dates either side fading over one full column ("I like it with 5
-  and the other one fading"). The arrows move as many dates as are shown in the middle, 5, not 6 ("the step when we use
-  the arrows left and right are how many columns we display in the middle"). The fade must look even, "equal proportion from 100% visibility to 0": being tried as
-  opacity on a curve (x^2.2). Being tried too: the arrows as round buttons in the date tab's style, "bigger UI
-  elements" that "match the buttons ... and also the colors".
+  Transfers Timeline: 6 dates over columns 1-10, the dates either side peeking in over half a column and fading
+  ("6 with the event fade. That's what we're gonna go with"). The fade looks even, "equal proportion from 100%
+  visibility to 0": opacity on a curve (x^2.2), not a straight line. The arrows move as many dates as are shown in the
+  middle ("the step when we use the arrows left and right are how many columns we display in the middle"): 6.
+  Edge arrows: round buttons in the way-back tab's style, the page's colour as fill and the tab's ink for the arrow,
+  2.25rem ("the arrows look good"); clickable "bigger ... than just that circle": the edge's full width and about twice
+  the circle's height. The way-back tab: "standard size ... so it doesn't change size when the text is longer", being
+  tried at 4.5rem wide, 1.25rem below the arrow.
   Still open under it: sizes growing from her laptop at 125% and no maximum width (only assumed in the trials); where things
   start when a page has filters, tabs and buttons.
 
