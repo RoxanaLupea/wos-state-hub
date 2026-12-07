@@ -29,6 +29,12 @@ Her decisions on the frame (7 Dec), in her words; the details marked open are st
 - The main area: the same container size on every page ("calendar and invites - they should have the same container
   size"); today Invites overflows, with huge spacing between its parts and other margins and padding.
 - "filters, buttons, they should be assigned to the same areas" on every page. Which areas: open.
+- Top bar: "full width": its content (logo to the player's button) runs to 1.5rem from the window's edges, not on the
+  page's columns; its band runs across the whole window, as before.
+- Her proposal, not settled: "8 + 3 and the rest becomes padding on the right and left and also creates the space we
+  need for <>" (11 columns, 8 main and 3 side, between two edges). Trial: edges of 5.5rem, the room the arrow and the
+  "Phase 4" tab need (tools/render/eight-three-trial.py). Her answer: "it seems like it's an ok padding/margin", not
+  yet decided. Open with it: the Timeline fades too abruptly at the edges.
 
 Checked at every resolution she uses before she sees anything: phone 384 x 832, laptop 1864 x 950 (100%), laptop at
 125% about 1480 x 740, monitor about 2480 x 1300.

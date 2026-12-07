@@ -1,0 +1,100 @@
+"""Renders the calendar, the Transfers Timeline and Invites on Roxanne's 8 + 3 split (7 Dec): 11 grid columns, 8 for the
+main area and 3 for the side panel, between two edges of 5.5rem that hold the arrows and the way-back tab. The columns are drawn on top, numbered: 1-8 the main area, 9-11 the side panel, ½ the edges. One picture per page and screen.
+Underneath, still assumptions to decide: sizes grow from her laptop at 125%, no maximum width (frame-trial.py).
+
+Usage: python3 tools/render/eight-three-trial.py BUILD_FOLDER OUT [PAGES] [SCREENS]  (names, comma separated)
+"""
+import os
+import sys
+sys.path.insert(0, os.path.dirname(__file__))
+import shoot
+from page import open_site, click
+from playwright.sync_api import sync_playwright
+
+build, out = sys.argv[1], sys.argv[2]
+only_pages = sys.argv[3].split(',') if len(sys.argv) > 3 else None
+only_screens = sys.argv[4].split(',') if len(sys.argv) > 4 else None
+os.makedirs(out, exist_ok=True)
+SCREENS = [('phone', 384, 832, 2.8125), ('laptop-125', 1480, 740, 1.25), ('laptop-100', 1864, 950, 1), ('monitor', 2480, 1300, 1)]
+PAGES = [('calendar', None, None), ('timeline', 'transfers', 'timeline'), ('invites', 'transfers', 'invites')]
+BASE = """
+@media (min-width: 1000px) { html { font-size: min(calc(100vw / 92.5), calc(100vh / 46.25)); } }
+html body .app, html body .work-page, html body .inv.work-page:not(.in-card *), html body .pp:where(:not(.in-card)) { max-width: none !important; }
+html body .work-page, html body .inv.work-page:not(.in-card *) { margin-left: 0 !important; margin-right: 0 !important; }
+html body .inv.work-page.inset:not(.in-card *) { padding-left: 0 !important; padding-right: 0 !important; }
+@media (min-width: 1000px) {
+  html body .side-column { flex-basis: 27.5rem !important; max-width: 27.5rem !important; }
+  html body .inv .two:not(.in-card *) { grid-template-columns: minmax(0, 1fr) 27.5rem !important; column-gap: 1rem !important; }
+  html body .predictions-page > .prediction-dates { margin: 0 !important; }
+}
+"""
+# The edges are a size token, 5.5rem: room for the arrow and the longest way-back tab ("Phase 4") with 1rem around it.
+# The 11 columns and their 10 gaps share what is left: 8 for the main area, 3 for the side panel.
+EDGE = '5.5rem'
+COLUMN = '((100vw - 11rem - 10rem) / 11)'
+SIDE = f'calc({COLUMN} * 3 + 2rem)'
+# The top bar's content: 'columns' runs from column 1 to column 11; 'full' runs to 1.5rem from the window's edges.
+TOP_BAR = os.environ.get('TOP_BAR', 'columns')
+TOP_BAR_PADDING = EDGE if TOP_BAR == 'columns' else '1.5rem'
+TRIAL = BASE + f"""
+@media (min-width: 1000px) {{
+  html body .app {{ padding-left: 0 !important; padding-right: 0 !important; }}
+  html body .app > .top-bar, html body .app > main.page {{ padding-left: {EDGE} !important; padding-right: {EDGE} !important; box-sizing: border-box; }}
+  html body .app > .top-bar {{ margin-left: 0 !important; margin-right: 0 !important; padding-left: {TOP_BAR_PADDING} !important; padding-right: {TOP_BAR_PADDING} !important; }}
+  html body .side-column {{ flex-basis: {SIDE} !important; max-width: {SIDE} !important; }}
+  html body .calendar-layout {{ gap: 1rem !important; }}
+  html body .inv .two:not(.in-card *) {{ grid-template-columns: minmax(0, 1fr) {SIDE} !important; column-gap: 1rem !important; }}
+  html body .prediction-side {{ width: {EDGE} !important; }}
+  html body .prediction-side.left {{ left: calc(-1 * {EDGE}) !important; }}
+  html body .prediction-side.right {{ right: calc(-1 * {EDGE}) !important; }}
+}}"""
+
+# The columns drawn on top: the two half edges, 8 main columns, 3 side columns, each outlined and numbered.
+# The columns drawn on top of the page as thin lines, labelled in a strip at the bottom: the edges pink, 1-8 (main area) blue, 9-11 (side panel) orange.
+OVERLAY = f"""const layer = document.createElement('div');
+layer.style.cssText = 'position:fixed;inset:0;z-index:99999;pointer-events:none;';
+const paint = (cell, colour, label) => {{
+  cell.style.cssText += `border-left:1px solid rgba(${{colour}},0.7);border-right:1px solid rgba(${{colour}},0.7);box-sizing:border-box;`;
+  const tag = document.createElement('div');
+  tag.style.cssText = `position:absolute;left:0;right:0;bottom:0;height:26px;background:rgba(${{colour}},0.85);color:#0b1020;`
+    + `font:700 13px sans-serif;display:flex;align-items:center;justify-content:center;`;
+  tag.textContent = label;
+  cell.style.position = cell.style.position || 'relative';
+  cell.append(tag);
+}};
+for (const place of ['left', 'right']) {{
+  const edge = document.createElement('div');
+  edge.style.cssText = `position:absolute;top:0;bottom:0;${{place}}:0;width:{EDGE};`;
+  paint(edge, '255, 80, 140', 'edge'); layer.append(edge);
+}}
+const grid = document.createElement('div');
+grid.style.cssText = 'position:absolute;inset:0 {EDGE};display:grid;grid-template-columns:repeat(11, minmax(0, 1fr));column-gap:1rem;';
+for (let number = 1; number <= 11; number++) {{
+  const cell = document.createElement('div');
+  paint(cell, number <= 8 ? '70, 190, 255' : '255, 165, 40', number <= 8 ? `main ${{number}}` : `side ${{number}}`);
+  grid.append(cell);
+}}
+layer.append(grid);
+document.body.append(layer);"""
+
+shoot.serve(build, 8826)
+with sync_playwright() as playwright:
+    browser = playwright.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    for screen, width, height, scale in SCREENS:
+        if only_screens and screen not in only_screens: continue
+        page = open_site(browser, 8826, width, height, scale)
+        page.add_init_script("document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style');"
+                             f" s.textContent = {TRIAL!r}; document.head.append(s); }})")
+        page.reload(); page.clock.run_for(3000); page.wait_for_selector('.calendar-panel', timeout=15000); page.clock.run_for(1500)
+        for name, section, sub in PAGES:
+            if only_pages and name not in only_pages: continue
+            if section:
+                click(page, f'[data-page="{section}"]'); click(page, f'[data-sub-page="{sub}"]')
+            if name == 'timeline':
+                page.evaluate("document.querySelector('.prediction-dates')?.scrollBy({left: 2000})")
+            page.evaluate("window.dispatchEvent(new Event('resize'))")
+            page.wait_for_timeout(1500); page.clock.run_for(1000)
+            page.evaluate(OVERLAY)
+            page.screenshot(path=f'{out}/{name}-{screen}.png')
+        page.close()
+    browser.close()
