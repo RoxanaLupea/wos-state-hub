@@ -90,3 +90,15 @@ Follows the standards; this file holds what is particular to Fortress.
   game tile (orange, purple, blue) with the amount one fort pays. Every reward column
   has the same width; the tile only, no names, as on Phase. There is
   no total column (23 Nov).
+
+## Redesign she asked for (7 Dec, not designed yet)
+
+- Too much width for "Fort 1, Fort 2, Fort 3" and for the alliances; the alliances centred in their space, so the
+  rewards get the room "to be displayed correctly and nicely".
+- No dates: "this is something that the state can see, so it's informing them. But also it's a planning tool, so
+  whenever we edit it, we change the alliances in each phase, and we need to see the totals for the season update on
+  the right side". No added text: "absolutely unnecessary. It doesn't respect any of our layouts".
+- Phase and Season are tabs. Two panels, one for Fortresses (purple) and one for Strongholds (golden), treated the
+  same on the left side.
+- An Edit button; the alliances edited in place, as drop-downs, following the allocation rules (Game rules above).
+- The split: "I think 1, 2, 3, 4, 5, 6, 5 would work, but also we need panels because this looks like random things".
