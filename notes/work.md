@@ -43,6 +43,8 @@ file whenever something here changes. She tells you what to do next; do only tha
   timeline; no current event (SvS, Tyrant, TAL); State without leaderboards; no My alliance; no Map. Database
   done 7 Dec on her yes (supabase/access-guests.sql); the pages 7 Dec (shell.ts forGuests: Calendar, Fortress
   Phase and Season with no alliance, Transfers Timeline, State Overview without the SvS/Sunfire history).
+  Signed in without a linked 1458 account counts as a guest on the pages (seesAsGuest, auth.ts); the day card asks
+  guests to sign in, and them to link their account. Asked her (7 Dec) to close the database to them too.
 - SvS 5 Dec against 1453 complete (6 Dec): prep (Day I from the game, the rest from WoS Oracle), castle won, Supreme
   President Jazz [TOP]; transfer managers set for 11 Oct, 8 Nov, 6 Dec. Results she sends are written straight into
   the database with everything the site's editor does when it saves (her, 6 Dec). Asked her where she sees the

@@ -17,6 +17,8 @@ export interface SignedInPerson {
   // The choices kept with the login (preferences.ts, login_preferences), null when none
   // are kept yet.
   preferences: unknown;
+  // A player of this state: a linked game account in the state, or an admin (is_state_member in the database).
+  isStateMember: boolean;
 }
 
 // Who is signed in on this browser, or null for a guest. The login's own row (time zone,
@@ -28,20 +30,35 @@ export async function signedInPerson(): Promise<SignedInPerson | null> {
   const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
   const loginName = String(meta.full_name ?? meta.name ?? meta.user_name ?? user.email ?? '');
 
-  const [, rolesResult, keptResult] = await Promise.all([
+  const [, rolesResult, keptResult, memberResult] = await Promise.all([
     database().from('accounts').upsert({ id: user.id }, { onConflict: 'id', ignoreDuplicates: true }),
     database().from('account_roles').select('role, alliance_id').eq('account_id', user.id),
-    database().from('login_preferences').select('preferences').eq('account_id', user.id).maybeSingle()
+    database().from('login_preferences').select('preferences').eq('account_id', user.id).maybeSingle(),
+    database().rpc('is_state_member')
   ]);
   return {
     userId: user.id,
     loginName,
     preferences: (keptResult.data as { preferences?: unknown } | null)?.preferences ?? null,
+    isStateMember: memberResult.data === true,
     roles: ((rolesResult.data ?? []) as Record<string, unknown>[]).map(one => ({
       role: String(one.role),
       allianceId: one.alliance_id ? String(one.alliance_id) : null
     }))
   };
+}
+
+// Whether the signed-in person is a player of this state now: asked again once their linked account has been read.
+export async function isStateMemberNow(): Promise<boolean> {
+  const { data } = await database().rpc('is_state_member');
+  return data === true;
+}
+
+// Seen as a guest: not signed in, or signed in without a linked account in this state (Roxanne, 7 Dec: "if they
+// do login but don't have an account linked it should say they need to link their 1458 account, until then they're
+// treated as guests").
+export function seesAsGuest(person: SignedInPerson | null): boolean {
+  return !person || !person.isStateMember;
 }
 
 // Sends the browser to Discord or Google; it comes back to this same page signed in.

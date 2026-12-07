@@ -99,6 +99,9 @@
 .play-mark.now { box-shadow: 0 0 6px var(--play-light); }
 .play-mark.now .play-mark-time { color: var(--text); }
 .alliance-pick { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+/* What the visitor is asked, under the day's head, in the same card. */
+.day-notice { margin: 0 0 12px; font-size: 14px; color: var(--text-muted); }
+.day-notice-note { display: block; margin-top: 2px; font-size: 12.5px; color: var(--text-faint); }
 
 /* The day's events (Roxanne, 26 Nov): their logos sized to the two lines beside them,
    and the phase under the name in capitals, as on the bars. */

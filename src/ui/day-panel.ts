@@ -59,6 +59,9 @@ function momentMarkup(moment: Moment): string {
 }
 
 export interface DayPanelOptions {
+  stateNumber: string;
+  // What a guest is asked: to sign in, or, signed in, to link their account in this state (Roxanne, 7 Dec).
+  restricted: 'sign-in' | 'link-account' | null;
   // True when the Alliance filter is ticked but the player has not said which
   // alliance is theirs, so no alliance time can be shown.
   needsAlliancePick: boolean;
@@ -83,17 +86,24 @@ export function dayPanel(day: number, contents: DayContents, options: DayPanelOp
   // and then the day ... on the same line"); no "Game time (UTC)" note, the UTC button says it.
   const cardHead = `<div class="day-card-head"><span class="day-card-label">Timeline</span>` +
     `<h2>${escapeForPage(longDayText(day))}</h2></div>`;
-  const alliancePrompt = options.needsAlliancePick
-    ? `<div class="day-empty glass day-card">${cardHead}Pick your alliance to see its times.` +
-      `<div class="chips alliance-pick">${options.allianceChoices.map(one =>
-        `<button type="button" class="chip" data-my-alliance="${escapeForPage(one.id)}">${escapeForPage(one.tag)}</button>`).join('')}</div></div>`
-    : '';
+  // One card: the head, what the visitor is asked, then the day (Roxanne, 7 Dec: "this should only be one card").
+  // A guest is asked to sign in, and a signed-in visitor with no account in this state to link one; the rest of the
+  // info is for the state's players.
+  const restrictedNote = `<span class="day-notice-note">The rest of the info is for ${escapeForPage(options.stateNumber)} players only.</span>`;
+  const notice = options.restricted === 'sign-in'
+    ? `<p class="day-notice">Sign in to see the rest.${restrictedNote}</p>`
+    : options.restricted === 'link-account'
+      ? `<p class="day-notice">Link your ${escapeForPage(options.stateNumber)} account on your profile to see the rest.${restrictedNote}</p>`
+      : options.needsAlliancePick
+        ? '<div class="day-notice">Pick your alliance to see its times.' +
+          `<div class="chips alliance-pick">${options.allianceChoices.map(one =>
+            `<button type="button" class="chip" data-my-alliance="${escapeForPage(one.id)}">${escapeForPage(one.tag)}</button>`).join('')}</div></div>`
+        : '';
 
   const nothingToShow = !contents.allDayItems.length && !contents.moments.length;
-  const headHere = options.needsAlliancePick ? '' : cardHead;
   const body = nothingToShow
-    ? `<div class="day-empty glass day-card">${headHere}Nothing in the ticked filters on this day.</div>`
-    : `<section class="day-section glass day-card">${headHere}<h3>Timeline</h3>
+    ? `<div class="day-empty glass day-card">${cardHead}${notice}Nothing in the ticked filters on this day.</div>`
+    : `<section class="day-section glass day-card">${cardHead}${notice}<h3>Timeline</h3>
         ${contents.allDayItems.length ? `<div class="all-day-list">
           <span class="all-day-label">All day</span>
           ${contents.allDayItems.map(allDayItemMarkup).join('')}
@@ -104,7 +114,7 @@ export function dayPanel(day: number, contents: DayContents, options: DayPanelOp
 
   // The box around it (the day panel) is drawn by the page, because an open event
   // or a gathered bar uses the same box.
-  return heading + alliancePrompt + body;
+  return heading + body;
 }
 
 // The name of an event as the panel says it. Kept here so the panel and the month

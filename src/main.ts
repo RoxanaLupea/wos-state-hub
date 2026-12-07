@@ -64,7 +64,7 @@ import { answerOf, castleClock, readAttendance, saveBattleAnswer, type Attendanc
 import { preferencesFrom, readPreferences, savePreferencesWithLogin, writePreferences, type Preferences } from './data/preferences.ts';
 import {
   comparesStates, isAdmin, isOwner, leadsAlliance, managesBattles, managesState, signInWith, signOut,
-  signedInPerson, type SignedInPerson, type SignInProvider
+  isStateMemberNow, seesAsGuest, signedInPerson, type SignedInPerson, type SignInProvider
 } from './data/auth.ts';
 import {
   addAllianceTime, cleanTime, removeAllianceTime, saveAllianceTime, saveDateChange, saveFortAssignment, saveScheduleRepeat
@@ -424,7 +424,9 @@ function panelContents(): string {
   contents.moments = timelineOrder(contents.moments.concat(fortMomentsOfDay(day, myAllianceIds), pickedTimesOfDay(day)));
 
   return dayPanel(day, contents, {
-    needsAlliancePick: view.shownCategories.has('alliance') && !myAllianceIds.length,
+    stateNumber: STATE_NUMBER,
+    restricted: !person ? 'sign-in' : seesAsGuest(person) ? 'link-account' : null,
+    needsAlliancePick: !seesAsGuest(person) && view.shownCategories.has('alliance') && !myAllianceIds.length,
     allianceChoices: alliancesStillHere(alliances)
       .slice().sort((left, right) => left.sortOrder - right.sortOrder)
       .map(one => ({ id: one.id, tag: one.tag }))
@@ -912,7 +914,7 @@ function openEventMarkup(key: string, day: number, myAllianceIds: string[]): str
   };
   // A guest sees the event's own info and packs only: no alliance times, legions, results, plans or own entries
   // (Roxanne, 7 Dec).
-  const isGuest = person === null;
+  const isGuest = seesAsGuest(person);
   return eventPanel(occurrence, {
     tree, day, dayOfEvent: dayInEvent,
     allianceTags: !isGuest && occurrence.allianceIds.length
@@ -1016,7 +1018,7 @@ function fortressBoardMarkup(): string {
     previousAssignments: place.phase > 1
       ? fortAssignments.filter(one => one.season === place.season && one.phase === place.phase - 1)
       : [],
-    showsAlliances: person !== null
+    showsAlliances: !seesAsGuest(person)
   });
 }
 
@@ -1052,7 +1054,7 @@ function fortressSeasonMarkup(): string {
     playedPhase: played.season === place.season ? played.phase : null,
     pencil: fortressPencil(),
     editing: fortressInPlace(place.season),
-    showsAlliances: person !== null
+    showsAlliances: !seesAsGuest(person)
   }) + fortProblemLine();
 }
 
@@ -1260,7 +1262,7 @@ function leaderboardsMarkup(mode: BoardsMode): string {
 function openSubPageId(): string {
   if (view.openSubPage) return view.openSubPage;
   const page = pageById(view.openPage);
-  return page ? shownSubPages(page, currentEventTypeId(), isAdmin(person), person === null)[0]?.id ?? '' : '';
+  return page ? shownSubPages(page, currentEventTypeId(), isAdmin(person), seesAsGuest(person))[0]?.id ?? '' : '';
 }
 
 // The open leaderboards page's own filter.
@@ -2025,7 +2027,7 @@ function openSection(pageId: string): void {
   view.openPage = pageId;
   const kept = view.openSubPages.get(pageId) ?? '';
   const page = pageById(pageId);
-  view.openSubPage = kept && page && shownSubPages(page, currentEventTypeId(), isAdmin(person), person === null).some(sub => sub.id === kept)
+  view.openSubPage = kept && page && shownSubPages(page, currentEventTypeId(), isAdmin(person), seesAsGuest(person)).some(sub => sub.id === kept)
     ? kept : '';
 }
 
@@ -2530,7 +2532,7 @@ function scrollToMarkedRow(app: HTMLElement): void {
 function drawPage(app: HTMLElement): void {
   // A guest who lands on a page that is not for guests (a link, or the page looked at last) goes to the section's
   // first page for guests, or to the calendar (Roxanne, 7 Dec: "hide them on the ui too for guests").
-  if (!person && !guestMayOpen(view.openPage, view.openSubPage)) {
+  if (seesAsGuest(person) && !guestMayOpen(view.openPage, view.openSubPage)) {
     if (guestMayOpen(view.openPage, '')) view.openSubPage = '';
     else { view.openPage = 'calendar'; view.openSubPage = ''; }
   }
@@ -2557,7 +2559,7 @@ function drawPage(app: HTMLElement): void {
     menuDot: submissionsDot() || availabilityDot(),
     eventTypeId: currentEventTypeId(),
     adminTab: comparesStates(person),
-    isGuest: person === null
+    isGuest: seesAsGuest(person)
   });
   // The open section's colour goes on the page's root, so the band, the page and any
   // pop-up over it all take it.
@@ -2598,7 +2600,7 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'admin' && subPage === 'compare' && comparesStates(person) ? leaderboardsMarkup('compare') :
       view.openPage === 'state'
         ? '<div class="work-page">' + statePage({ stateNumber: STATE_NUMBER, alliances: alliancesStillHere(alliances), schedules }) +
-          (person ? svsHistorySection(workContext()) + sunfireHistorySection(workContext()) : '') + '</div>' :
+          (seesAsGuest(person) ? '' : svsHistorySection(workContext()) + sunfireHistorySection(workContext())) + '</div>' :
       view.openPage === 'alliance' && subPage === 'times'
         ? allianceOverviewPage(workContext(), allianceFamilyOf(viewedAllianceId()), schedules) :
       view.openPage === 'transfers' && subPage === 'timeline' ? predictionsMarkup() :
@@ -2615,7 +2617,7 @@ function drawPage(app: HTMLElement): void {
     app.innerHTML = bar +
       `<main class="page" data-section="${view.openPage}">` +
       `${sectionNav(view.openPage, subPage, pageControls(view.openPage, subPage), currentEventTypeId(), isAdmin(person),
-        person === null)}` +
+        seesAsGuest(person))}` +
       `${built || pagePlan(view.openPage, subPage)}</main>`;
     if (typing) {
       const box = Array.from(app.querySelectorAll<HTMLInputElement>(`[data-compare-state="${typing.index}"]`))
@@ -3843,6 +3845,11 @@ async function rereadGameData(ids: string[], withState = false, withRosters = tr
     withState ? readStateRanks(ids).catch(() => null) : Promise.resolve(null)
   ]);
   for (const row of players) ownReads.set(String(row.player_id), gameReadOf(row));
+  // A newly linked account in this state makes them a player of it: the site loads again with what players see.
+  if (person && !person.isStateMember && players.length && await isStateMemberNow().catch(() => false)) {
+    window.location.reload();
+    return;
+  }
   layRostersOver(ids);
   for (const row of skills) skillLevels.set(String(row.player_id), row);
   for (const row of kept) playerAlliances.set(String(row.player_id), row);
