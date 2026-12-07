@@ -249,13 +249,16 @@ TRIAL = BASE + f"""
   html body .fp-title {{ font-size: 0.875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--section); line-height: 1; margin-left: 2rem; }}
   html body .section-tab {{ border-bottom-width: 0.125rem !important; }}
   html body .edit-button .edit-icon {{ width: 1.125rem !important; height: 1.125rem !important; }}
-  /* The SvS drafts bar exactly as it is drawn there (battle-common.css, data-table.css), its pixels in rem so it grows
-     with the screen: 22px between its parts, 16px between the drafts, 18px between the actions, 12.5px words. */
-  html body .fp-drafts {{ margin-left: 1.375rem; gap: 0.375rem 1.375rem !important; flex-wrap: nowrap !important; }}
-  html body .fp-drafts .work-choices {{ gap: 0.125rem 1rem !important; flex-wrap: nowrap; }}
-  html body .fp-drafts .bt-draft-acts {{ gap: 1.125rem !important; align-items: center; }}
-  html body .fp-drafts .work-choice, html body .fp-drafts .row-word, html body .fp-drafts .quiet-word {{ font-size: 0.78125rem !important; }}
-  html body .fp-drafts .line-icon {{ width: 0.9375rem; height: 0.9375rem; }}
+  /* The SvS drafts bar's elements at the controls' one size and spacing, the calendar's (her, 7 Dec: "make the filters
+     and buttons the same size ... and place them in the same spot"): 2rem tall, 15px bold, 0.75rem apart. */
+  html body .fp-drafts {{ margin-left: 0.75rem; gap: 0.75rem !important; flex-wrap: nowrap !important; flex: 1 1 auto; }}
+  /* The actions end where the area they act on ends, as Add and Edit on Invites (layout.md). */
+  html body .fp-drafts .bt-draft-acts {{ margin-left: auto; }}
+  html body .fp-drafts .work-choices, html body .fp-drafts .bt-draft-acts {{ gap: 0.75rem !important; flex-wrap: nowrap; align-items: center; }}
+  html body .fp-drafts .work-choice, html body .fp-drafts .row-word, html body .fp-drafts .quiet-word, html body .fp-drafts .edit-button {{
+    height: 2rem !important; font-size: 0.9375rem !important; font-weight: 800 !important; align-items: center !important; padding-top: 0 !important; padding-bottom: 0 !important; }}
+  html body .fp-drafts .row-word, html body .fp-drafts .quiet-word, html body .fp-drafts .edit-button {{ display: inline-flex !important; }}
+  html body .fp-drafts .line-icon {{ width: 1rem; height: 1rem; }}
   html body .fp-side > .fort-palette {{ margin: 0 !important; flex: none; }}
   html body .fp-tops {{ margin-left: auto; margin-right: calc({REWARDS} + 1rem); display: inline-flex; gap: 0.75rem; }}
   /* Editing in place: each alliance a dropdown, the pill with its caret. */
