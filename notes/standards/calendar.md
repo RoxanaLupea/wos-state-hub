@@ -93,6 +93,7 @@ Applies to every event and page. A page or event never draws this element anothe
   the pin back to today (only while today is out of sight, the icon alone), then the two arrows
   in the icons' style; on a phone the pin after the date and no arrows. The date keeps the room
   of its longest title so the pin and arrows don't move.
+  Replaced 7 Dec by the step head (site.md, "Moving through dates"): the arrows, then the pin, then the date.
 - Screen 1 review, computer (Roxanne, 26 Nov):
   - Today's line under the day name: "almost stuck to 26th. It can go up a pixel or two."
   - "Bear Hunt is not BH ... Bear Hunt is BT, because it's Bear Trap 1, Bear Trap 2."
@@ -196,7 +197,8 @@ Applies to every event and page. A page or event never draws this element anothe
   replaces the category chips of 17 Nov. No filled blue buttons and no count badges, ever.
 - Today shows only when today is out of sight (another month or week); the month name
   keeps its place. UTC is one word with a swap icon that flips to MINE.
-- On a computer the two rows are one: the month on the left, then the pin and the arrows
+- On a computer the two rows are one: the month on the left with the arrows and the pin (order: site.md, "Moving
+  through dates")
   (a computer cannot swipe; see 26 Nov below); the views, UTC and Filters on the
   right. Filters opens as a panel under it, three events to a row, the page not dimmed.
   Shown 24 Nov (cal-desk); the arrows were added in the build.

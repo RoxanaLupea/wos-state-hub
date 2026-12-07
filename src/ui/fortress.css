@@ -285,3 +285,71 @@
 .lead-count b { font-size: 15px; font-weight: 800; color: var(--text); }
 /* More or fewer buffs than this lead's tier collects. */
 .lead-count.off b { color: var(--danger); }
+
+/* The Phase page: each phase a card in Fortress Battles' colours, its season and phase inside with the battle day
+   under them, and the pin back to the phase being played before them while another is picked. A phone shows the
+   picked one, as wide as the calendar's card, and swipes. A computer shows the phases before and after it on each
+   side at 80% of its size, centred on it and a little quieter, with the arrows on the outer sides; the picked card
+   fits the screen's height (Roxanne, 7 Dec). The phase being played is in the section's colour wherever it shows. */
+.fort-phase-row { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0 8px; }
+.fort-phase-side, .fort-phase-card.before, .fort-phase-card.after { display: none; }
+.fort-phase-card { padding: 4px 14px 18px; }
+.fort-phase-title { position: relative; display: flex; justify-content: center; }
+.fort-phase-text { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.fort-phase-title small { font-size: 12px; letter-spacing: 0.05em; opacity: 0.85; }
+/* The pin marks the phase being played: at the left end of the line under the title, centred on both of its lines. */
+.fort-phase-pin { position: absolute; left: 0; top: 50%; transform: translateY(-50%); display: inline-flex; --event-color: var(--event-mark); }
+.fort-phase-pin .pin-icon { width: 28px; height: 28px; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--event-mark) 55%, transparent)); }
+/* The way back to the phase being played, as on the Transfers Timeline; the computer's and the phone's differ in
+   what is out of sight. */
+.fort-phase-row { position: relative; padding-bottom: 0; }
+
+.fort-phase-row .fort-board:not(.glass) { --spots-width: 100%; }
+@media (min-width: 1000px) {
+  .fort-phase-row {
+    grid-template-columns: 80px minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr) 80px; align-items: center; gap: 0 18px;
+    margin: 0;
+  }
+  /* Each arrow with the way back under it, as on the Transfers Timeline: the arrow in the middle of the cards' height,
+     the tab hanging under it. */
+  .fort-phase-side { display: flex; justify-content: center; position: relative; grid-row: 1; }
+  .fort-phase-side.left { grid-column: 1; }
+  .fort-phase-side.right { grid-column: 5; }
+  .fort-phase-side .step-arrow { display: inline-flex; }
+  .fort-phase-side .next-transfer-tab { position: absolute; top: calc(100% + 10px); left: 50%; right: auto; bottom: auto;
+    width: max-content; transform: translateX(-50%); }
+  .fort-phase-card.before, .fort-phase-card.picked, .fort-phase-card.after { grid-row: 1; }
+  .fort-phase-card.before { grid-column: 2; }
+  .fort-phase-card.picked { grid-column: 3; }
+  .fort-phase-card.after { grid-column: 4; }
+  .fort-phase-row > .next-transfer-tab[data-shown="phone"] { display: none; }
+  .fort-phase-card.before, .fort-phase-card.after { display: block; zoom: 0.8; opacity: 0.75; transition: opacity .15s; }
+  @media (hover: hover) { .fort-phase-card.before:hover, .fort-phase-card.after:hover { opacity: 0.95; } }
+  /* The picked card fits the screen's height: its tiles shrink with the height, and the space between the lines of
+     buildings is tighter. Three cards side by side take the phone's pill size, so a building that changed hands keeps
+     both pills in its column. */
+  .fort-phase-row .fort-board:not(.glass) { --pill-width: 34px; --pill-text: 11px; gap: 8px; }
+  .fort-phase-row .fort-spots { --tile-size: clamp(40px, calc((100vh - 460px) / 4), 64px); gap: 10px 6px; }
+  .fort-phase-row .fort-spot-holders { gap: 3px; }
+  .fort-phase-row .fort-spot-arrow { font-size: 13px; }
+}
+/* On a phone the way back floats over the card and fades 2 seconds after the phase changes, as on the Transfers
+   Timeline. */
+@keyframes way-back-sleep { to { opacity: 0; pointer-events: none; } }
+@media (max-width: 999px) {
+  .fort-phase-row > .next-transfer-tab[data-shown="phone"] { animation: way-back-sleep .3s 2s forwards; }
+}
+/* The side arrows in the event's colour (Roxanne, 7 Dec). */
+.fort-phase-side .step-arrow svg * { stroke: var(--event-mark); }
+
+/* The card's head is a band in a deeper shade of the event's purple with white words, the card under it plain glass,
+   like the Transfers Timeline's cards (Roxanne, 7 Dec: "make the card like the transfer cards, purple top, white
+   text", then "a deeper purple"). The way back is in the same colours. */
+/* Fortress's purple (#B0AAF1) at a lower lightness, its hue and strength kept (OKLCH 0.50 and 0.44, chroma 0.101, hue
+   288): mixing it with black had made it grey (Roxanne, 7 Dec: "is it the same tone of purple but darker?"). */
+.fort-phase-row { --head-fill: linear-gradient(180deg, #615999, #504887); }
+.fort-phase-card { padding-top: 0; overflow: hidden; }
+.fort-phase-title { margin: 0 -14px 6px; padding: 10px 14px 9px; color: #FFFFFF; background: var(--head-fill); }
+.fort-phase-pin { left: 14px; --event-mark: #FFFFFF; }
+.fort-phase-card .fort-board > .fort-spots-line:first-of-type { display: none; }
+.fort-phase-row .next-transfer-tab { background: var(--head-fill); color: #FFFFFF; }

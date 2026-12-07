@@ -26,6 +26,7 @@ import {
 import type { Alliance } from '../data/alliances.ts';
 import type { LookedUp } from '../data/game-data.ts';
 import { MONTH_SHORT } from './day-names.ts';
+import { backToNowButton, stepHead } from './shell.ts';
 
 // ---------------------------------------------------------------------------
 // What the page is given
@@ -121,15 +122,6 @@ function dateText(date: string): string {
   return `${day} ${MONTH_SHORT[month - 1]} ${year}`;
 }
 
-const gradient = (id: string) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--section)"/>` +
-  '<stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs>';
-const PIN_ICON = `<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">${gradient('pin-cur-colour')}<g fill="none" stroke="url(#pin-cur-colour)"` +
-  ' stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.6c-.6-.5-7-6.3-7-11.6a7 7 0 0 1 14 0c0 5.3-6.4 11.1-7 11.6z"/>' +
-  '<circle cx="12" cy="10" r="2.8"/></g></svg>';
-const ARROW_LEFT = `<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">${gradient('arr-l-colour')}<path d="M14.5 6l-6 6 6 6" fill="none"` +
-  ' stroke="url(#arr-l-colour)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const ARROW_RIGHT = `<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">${gradient('arr-r-colour')}<path d="M9.5 6l6 6-6 6" fill="none"` +
-  ' stroke="url(#arr-r-colour)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CANCEL_ICON = lineIcon('cancel-icon-colour', 'M6 6l12 12M18 6L6 18');
 const SAVE_ICON = lineIcon('save-icon-colour', 'M4.5 12.5l5 5L19.5 6.5');
 // The views' icons in the colour of their list's line, with the chosen view's mark lying on
@@ -560,7 +552,7 @@ function popupMarkup(shown: Shown): string {
 // ---------------------------------------------------------------------------
 // The Invites page
 
-const PIN_BUTTON = (attributes: string) => `<button type="button" class="quiet-button pin-cur" aria-label="Current transfer" title="Back to the current transfer" ${attributes}>${PIN_ICON}</button>`;
+const PIN_BUTTON = backToNowButton('data-invites-current', 'Back to the current transfer');
 
 function profileCard(invite: Invite, context: InvitesContext, colour: string | null): string {
   const tint = colour ?? 'var(--section)';
@@ -580,18 +572,20 @@ export function invitesPage(context: InvitesContext): string {
 
   const lists = INVITE_LISTS.map(list => listSection(list, shown, context, withDraft(all), colours, dragging)).join('');
   // Phone title: the phase in small capitals, then the countdown for the current
-  // transfer or the date for a later one; the pin back to the current one after the date.
+  // transfer or the date for a later one, with the pin back to the current one before the date (stepHead's order).
   const phoneTitle = '<div class="pbar"><div class="ptitle">' +
-    `<span class="cd-k">${escapeForPage(title.phase)}</span><b>${shown.isCurrent ? escapeForPage(title.value) : escapeForPage(dateText(shown.date))}` +
-    `${shown.isCurrent ? '' : PIN_BUTTON('data-invites-current')}</b></div>` +
+    `<span class="cd-k">${escapeForPage(title.phase)}</span><b>${shown.isCurrent ? '' : PIN_BUTTON}` +
+    `${shown.isCurrent ? escapeForPage(title.value) : escapeForPage(dateText(shown.date))}</b></div>` +
     `<span class="ph-ctl">${listActions(context)}<button type="button" class="edit-button details-btn" aria-label="Details" data-invites-details>` +
     `${DETAILS_ICON}<span><span class="words">Details</span></span></button></span></div>`;
-  // Computer: the date above the lists with the pin and the arrows; Add and Edit on its line.
-  const listHead = '<div class="lhead"><div class="tdate">' +
-    `<span>${escapeForPage(dateText(shown.date))}</span><span class="tarrs">${shown.isCurrent ? '' : PIN_BUTTON('data-invites-current')}` +
-    `<button type="button" class="tarr${index === 0 ? ' dim' : ''}" data-invites-step="-1" aria-label="Transfer before">${ARROW_LEFT}</button>` +
-    `<button type="button" class="tarr${index === planned.length - 1 ? ' dim' : ''}" data-invites-step="1" aria-label="Transfer after">${ARROW_RIGHT}</button>` +
-    `</span></div>${listActions(context)}</div>`;
+  // Computer: the date above the lists, with the arrows and the pin (stepHead, as on the calendar); Add and Edit on
+  // its line.
+  const listHead = '<div class="lhead">' + stepHead({
+    titleHtml: escapeForPage(dateText(shown.date)), stepAttribute: 'data-invites-step',
+    nowAttribute: shown.isCurrent ? null : 'data-invites-current', nowLabel: 'Back to the current transfer',
+    previousLabel: 'Transfer before', nextLabel: 'Transfer after',
+    previousGone: index === 0, nextGone: index === planned.length - 1
+  }) + `${listActions(context)}</div>`;
   const profiled = state.profileFor !== null ? all.find(invite => invite.id === state.profileFor) : undefined;
   if (state.profileFor !== null && !profiled) state.profileFor = null;
   const profileColour = profiled ? colours.get(groupOfInvite(profiled) ?? -1) ?? null : null;

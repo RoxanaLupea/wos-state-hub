@@ -129,6 +129,9 @@ async function rpc(name, args) {
     return { data: player ? { name: player.nick_name, avatar: player.avatar_url ?? null, power: player.power ?? null, state: player.kid ?? null,
       alliance: player.alliance?.abbr ?? null, furnace: player.furnace_level ?? null } : null, error: null };
   }
+  // A render is signed in as one of the state's players, unless RENDER_GUEST_LINKLESS marks it as one without a linked
+  // account in the state (the copy holds no game players to check).
+  if (name === 'is_state_member') return { data: !window.localStorage.getItem('standInNotMember'), error: null };
   if (name === 'mark_submissions_seen') {
     for (const row of tables.result_submissions ?? []) if (row.status !== 'open') row.seen_by_submitter = true;
     return { data: null, error: null };

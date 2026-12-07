@@ -30,7 +30,7 @@ import {
   type TransferFollows, type TransferGroup
 } from './data/transfer-rules.ts';
 import {
-  predictionsPage, predictionsControls, type PredictionsOptions
+  predictionsPage, predictionsControls, wayBackTab, type PredictionsOptions
 } from './ui/predictions.ts';
 import { statePage } from './ui/state-page.ts';
 import { allianceMembersPage, allianceOverviewPage } from './ui/alliance-page.ts';
@@ -56,7 +56,7 @@ import { SHOWDOWN_RESULT_FORM_ID, updateShowdownForm } from './ui/showdown-resul
 import { fortFullName } from './calendar/fort-season.ts';
 import { buildEventTree, familyOccurrences, type EventTree } from './calendar/event-tree.ts';
 import { clockText, currentTimeMode, gameClockText, nowMinute, setTimeMode, shownDayOf, type TimeMode } from './calendar/time-mode.ts';
-import { spanText } from './calendar/spans.ts';
+import { dayRangeText, spanText } from './calendar/spans.ts';
 import { longDayText, shortDayText } from './ui/day-names.ts';
 import { availabilityAsk, startTimes, watchAvailabilitySlider, type AskAccount, type AskState } from './ui/availability-ask.ts';
 import { attendancePage, type AttendanceSort } from './ui/attendance-page.ts';
@@ -105,7 +105,7 @@ import {
 } from './ui/working-pages.ts';
 import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.ts';
 import { evenColour } from './ui/even-colour.ts';
-import { FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, pageById, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
+import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, pageById, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
 import { pagePlan } from './ui/page-plan.ts';
 import { battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, svsPlanMarkup, type BattleContext } from './ui/battle-planning.ts';
 import { playerPage } from './ui/player-page.ts';
@@ -1008,18 +1008,53 @@ function fortPlaceOf(battleDay: number): { seasonStart: number; season: number; 
 // The fortress board for the phase on screen: the one moved to (by swiping, the arrow
 // keys or a phase in the Season table), else the one being played. Without the
 // season's first battle day there is nothing to count from.
+// The phase picked, a card with its season, phase and days inside; the pin marks the phase being played. A computer
+// shows the phases before and after it on each side, smaller, with the arrows on the outer sides (Roxanne, 7 Dec: "on
+// the PC it would make sense to see 3 phases at a time, with the current/selected one in the middle", then "<> on the
+// sides of the smaller cards and the season and phase written inside the card, with the week below"); a phone shows
+// the picked one and swipes. Once the phase being played is out of sight, the Transfers Timeline's way-back tab takes
+// you back to it, on the side it is on.
 function fortressBoardMarkup(): string {
   if (Number.isNaN(firstFortBattleDay)) return '';
-  const battleDay = view.fortressBattleDay ?? playedFortBattleDay();
-  const place = fortPlaceOf(battleDay);
-  return fortressBoard({
-    season: place.season, phase: place.phase, battleDay,
-    assignments: fortAssignments.filter(one => one.season === place.season && one.phase === place.phase),
-    previousAssignments: place.phase > 1
-      ? fortAssignments.filter(one => one.season === place.season && one.phase === place.phase - 1)
-      : [],
-    showsAlliances: !seesAsGuest(person)
-  });
+  const playedDay = playedFortBattleDay();
+  const pickedDay = view.fortressBattleDay ?? playedDay;
+  // From registration to the battle, as Fortress Battles' schedule runs (four days).
+  const fortRunDays = schedules.find(one => one.eventTypeId === 'fortress-battles')?.lengthDays ?? 4;
+  const board = (battleDay: number, isSide: boolean) => {
+    const place = fortPlaceOf(battleDay);
+    return fortressBoard({
+      season: place.season, phase: place.phase, battleDay,
+      assignments: fortAssignments.filter(one => one.season === place.season && one.phase === place.phase),
+      previousAssignments: place.phase > 1
+        ? fortAssignments.filter(one => one.season === place.season && one.phase === place.phase - 1)
+        : [],
+      showsAlliances: !seesAsGuest(person),
+      isPlayedPhase: battleDay === playedDay, isSide, weekText: dayRangeText(battleDay - fortRunDays + 1, battleDay)
+    });
+  };
+  // Out of sight: on a computer beyond the three cards, on a phone anything but the picked one (fortress.css hides the
+  // computer's tab on a phone and the phone's on a computer).
+  const playedPhase = fortPlaceOf(playedDay).phase;
+  const sideOf = (shown: number) => Math.abs(playedDay - pickedDay) <= shown * 7 ? null
+    : playedDay < pickedDay ? 'on-left' as const : 'on-right' as const;
+  const wayBack = (shown: number, place: string) => {
+    const side = sideOf(shown);
+    return side ? wayBackTab(`Phase ${playedPhase}`, `data-fortress-phase-day="${playedDay}" data-shown="${place}"`, side) : '';
+  };
+  // Each phase is a card like the Transfers Timeline's: its head a band in the event's colour (Roxanne, 7 Dec: "make
+  // cards for each phase and have the card centered", then "make the card like the transfer cards, purple top, white
+  // text", "a deeper purple").
+  const card = (battleDay: number, isSide: boolean, place: string) =>
+    `<div class="fort-phase-card glass ${place}">${board(battleDay, isSide)}</div>`;
+  // On a computer each arrow carries the way back under it, on the side the phase being played went off, as on the
+  // Transfers Timeline (Roxanne, 7 Dec: "so then the fortress should go under the arrows too").
+  const computerWayBack = wayBack(1, 'computer');
+  const side = (step: number, label: string, icon: string, where: string) =>
+    `<div class="fort-phase-side ${where}"><button type="button" class="step-arrow" data-fortress-step="${step}"` +
+    ` aria-label="${label}">${icon}</button>${computerWayBack.includes(where === 'left' ? 'on-left' : 'on-right') ? computerWayBack : ''}</div>`;
+  return '<div class="fort-phase-row">' + side(-1, 'Phase before', ARROW_LEFT, 'left') +
+    card(pickedDay - 7, true, 'before') + card(pickedDay, false, 'picked') + card(pickedDay + 7, true, 'after') +
+    side(1, 'Phase after', ARROW_RIGHT, 'right') + wayBack(0, 'phone') + '</div>';
 }
 
 function fortProblemLine(): string {
@@ -2975,17 +3010,6 @@ function handleClicks(event: MouseEvent): void {
     // "Check history" goes to its part of the page.
     const part = pageButton.dataset.scrollTo ? document.getElementById(pageButton.dataset.scrollTo) : null;
     part?.scrollIntoView({ block: 'start' });
-    return;
-  }
-
-  const predictionStepButton = target.closest<HTMLElement>('[data-prediction-step]');
-  if (predictionStepButton) {
-    const dates = datesInFilter();
-    const step = Number(predictionStepButton.dataset.predictionStep) * PREDICTION_DATES_SHOWN;
-    const where = dates.indexOf(view.predictionFirstDate) + step;
-    const stop = Math.max(0, dates.length - PREDICTION_DATES_SHOWN);
-    view.predictionFirstDate = dates[Math.min(stop, Math.max(0, where))];
-    void openPredictionDates();
     return;
   }
 
@@ -5094,6 +5118,25 @@ function stepWithKeys(event: KeyboardEvent): void {
   draw();
 }
 
+// On a computer a sideways scroll over the phases (a trackpad, or Shift with a mouse wheel) moves them, one phase per
+// scroll, as the arrows do (Roxanne, 7 Dec: "the scroll should also work, not just the arrows").
+let wheelAcross = 0;
+let wheelRestsUntil = 0;
+function stepWithWheel(event: WheelEvent): void {
+  if (!isOnFortressPhase() || !(event.target as HTMLElement | null)?.closest('.fort-phase-row')) return;
+  const across = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.shiftKey ? event.deltaY : 0;
+  if (!across) return;
+  event.preventDefault();
+  if (event.timeStamp < wheelRestsUntil) return;
+  wheelAcross += across;
+  if (Math.abs(wheelAcross) < 60) return;
+  stepFortressPhases(wheelAcross > 0 ? 1 : -1);
+  wheelAcross = 0;
+  // One scroll moves one phase: what is left of the same scroll is let go.
+  wheelRestsUntil = event.timeStamp + 450;
+  draw();
+}
+
 // ---------- The phone's own back ----------
 // Every place the site's own Back would take you from is written into the browser's
 // history, so the phone's back (or the browser's) does what the site's Back does
@@ -5501,6 +5544,7 @@ async function start(): Promise<void> {
     document.addEventListener('touchstart', startSwipe, { passive: true });
     document.addEventListener('touchend', endSwipe, { passive: true });
     document.addEventListener('keydown', stepWithKeys);
+    document.addEventListener('wheel', stepWithWheel, { passive: false });
     window.addEventListener('popstate', returnToPlace);
     // The site puts every scroll back itself; the browser's own would jump to the top
     // whenever the history steps back.

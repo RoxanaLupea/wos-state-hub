@@ -271,13 +271,16 @@
 /* The way back to the next transfer: a small glass tab at the bottom of the dates, on
    the side the next transfer is on, there only while it is out of sight. */
 .predictions-page { position: relative; }
+/* In the colours of the page's card heads: the event's colour behind, its ink on it (Roxanne, 7 Dec: "the button to
+   have the color of the event as background ... for transfers the header colors"). A page whose heads are written in
+   white sets --tab-ink. */
 .next-transfer-tab {
   position: absolute; z-index: 5; display: inline-flex; align-items: center; gap: 5px;
-  min-height: 30px; padding: 0 10px; border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--event-mark) 60%, transparent);
-  background: color-mix(in srgb, var(--page-color) 70%, transparent);
-  backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
-  color: var(--event-mark); font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+  min-height: 30px; padding: 0 10px; border-radius: 999px; border: none;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--event-mark) 86%, white 14%),
+    color-mix(in srgb, var(--event-mark) 88%, black 12%));
+  color: var(--tab-ink, var(--event-ink)); font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 .next-transfer-tab[hidden] { display: none; }
@@ -295,3 +298,28 @@
 .next-transfer-tab.to-group.on-top { bottom: auto; }
 .next-transfer-tab.to-group .tab-arrow { transform: rotate(-45deg); margin: 0 0 3px 0; }
 .next-transfer-tab.to-group.on-top .tab-arrow { transform: rotate(135deg); margin: 3px 0 0 0; }
+
+/* The arrows on a computer, at the sides of the dates, six dates a step; each carries the way back to the next
+   transfer under it when the transfer went off its side (Roxanne, 7 Dec). Their height is set by
+   layout-predictions.ts: the middle of the dates, or of the screen when the dates are taller. A phone has no arrows;
+   its ways back float over the lists and fade 2 seconds after the dates stop moving. */
+.prediction-side { display: none; }
+@media (min-width: 1000px) {
+  .predictions-page { position: relative; }
+  .predictions-page > .prediction-dates { margin: 0 80px; }
+  .prediction-side {
+    position: absolute; z-index: 5; display: flex; justify-content: center; width: 80px; transform: translateY(-50%);
+  }
+  .prediction-side.left { left: 0; }
+  .prediction-side.right { right: 0; }
+  .prediction-side .next-transfer-tab { position: absolute; top: calc(100% + 10px); left: 50%; right: auto; bottom: auto;
+    width: max-content; transform: translateX(-50%); }
+}
+@media (max-width: 999px) {
+  .predictions-page .next-transfer-tab { transition: opacity .3s; }
+  .predictions-page:not(.tabs-awake) .next-transfer-tab { opacity: 0; pointer-events: none; }
+}
+/* The side arrows in the event's colour (Roxanne, 7 Dec). */
+.prediction-side .step-arrow svg * { stroke: var(--event-mark); }
+/* Under its arrow, the way back needs no arrow of its own (Roxanne, 7 Dec). */
+.prediction-side .next-transfer-tab .tab-arrow, .fort-phase-side .next-transfer-tab .tab-arrow { display: none; }

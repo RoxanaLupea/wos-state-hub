@@ -191,20 +191,71 @@ function layoutStrip(strip: HTMLElement, root: ParentNode): number {
   strip.addEventListener('scroll', () => showStripFades(strip), { passive: true });
   showStripFades(strip);
 
+  const page = strip.closest<HTMLElement>('.predictions-page');
+  const sheet = strip.querySelector<HTMLElement>('.prediction-sheet');
   const back = root.querySelector<HTMLElement>('[data-prediction-back]');
-  if (back && next) {
+  if (back && next && page) {
     back.addEventListener('click', () => strip.scrollTo({ left: openAt, behavior: 'smooth' }));
-    const place = () => placeWayBack(back, strip, next);
+    const place = () => placeWayBack(back, strip, next, page);
     strip.addEventListener('scroll', place, { passive: true });
     // Once the strip has opened on the next transfer.
     requestAnimationFrame(place);
   }
+  if (page && sheet) setUpSides(page, strip, sheet);
+  if (page) wakeTabsOnScroll(page, strip, sheet);
   return openAt;
 }
 
+// How many dates one arrow moves: the six the page shows (Roxanne, 7 Dec: "arrows move 6 cards at a time").
+const DATES_PER_STEP = 6;
+
+// The arrows on a computer: in the middle of the dates' height, or of the screen's when the dates are taller (Roxanne,
+// 7 Dec: "the arrows centered vertically with the height of the cards when they're not screen height or bigger"). An
+// arrow with no dates left on its side is gone, keeping its place.
+function setUpSides(page: HTMLElement, strip: HTMLElement, sheet: HTMLElement): void {
+  for (const arrow of Array.from(page.querySelectorAll<HTMLElement>('[data-prediction-step]'))) {
+    // The page is not drawn again for a step: drawing again would open it back on the next transfer.
+    arrow.addEventListener('click', event => {
+      event.stopPropagation();
+      const column = sheet.querySelector<HTMLElement>('.date-block');
+      const gap = parseFloat(getComputedStyle(sheet).columnGap) || 0;
+      const step = column ? column.offsetWidth + gap : strip.clientWidth;
+      strip.scrollBy({ left: Number(arrow.dataset.predictionStep) * DATES_PER_STEP * step, behavior: 'smooth' });
+    });
+  }
+  const place = () => {
+    // The cards' height: the tallest date, or the sheet's when the dates are taller than the screen.
+    const tallest = Math.max(0, ...Array.from(sheet.querySelectorAll<HTMLElement>('.date-block')).map(one => one.offsetHeight));
+    const shownHeight = Math.min(tallest || sheet.clientHeight, sheet.clientHeight);
+    const middle = strip.offsetTop + shownHeight / 2;
+    for (const side of Array.from(page.querySelectorAll<HTMLElement>('.prediction-side'))) side.style.top = middle + 'px';
+    const canGoLeft = strip.scrollLeft > 1;
+    const canGoRight = strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 1;
+    page.querySelector('[data-prediction-step="-1"]')?.classList.toggle('gone', !canGoLeft);
+    page.querySelector('[data-prediction-step="1"]')?.classList.toggle('gone', !canGoRight);
+  };
+  strip.addEventListener('scroll', place, { passive: true });
+  requestAnimationFrame(place);
+}
+
+// On a phone the ways back float over the lists: shown while the dates move and for 2 seconds after, then they fade,
+// up and down as well as across (Roxanne, 7 Dec).
+function wakeTabsOnScroll(page: HTMLElement, strip: HTMLElement, sheet: HTMLElement | null): void {
+  let sleepTimer = 0;
+  const wake = () => {
+    page.classList.add('tabs-awake');
+    window.clearTimeout(sleepTimer);
+    sleepTimer = window.setTimeout(() => page.classList.remove('tabs-awake'), 2000);
+  };
+  strip.addEventListener('scroll', wake, { passive: true });
+  sheet?.addEventListener('scroll', wake, { passive: true });
+  wake();
+}
+
 // The way back to the next transfer: hidden while that date is on screen; otherwise
-// shown, its arrow pointing to the side the date went off.
-function placeWayBack(back: HTMLElement, strip: HTMLElement, next: HTMLElement): void {
+// shown, its arrow pointing to the side the date went off. On a computer it sits under
+// the arrow of that side.
+function placeWayBack(back: HTMLElement, strip: HTMLElement, next: HTMLElement, page: HTMLElement): void {
   const stripBox = strip.getBoundingClientRect();
   const nextBox = next.getBoundingClientRect();
   const isLeft = nextBox.right < stripBox.left + 24;
@@ -212,6 +263,8 @@ function placeWayBack(back: HTMLElement, strip: HTMLElement, next: HTMLElement):
   back.hidden = !isLeft && !isRight;
   back.classList.toggle('on-left', isLeft);
   back.classList.toggle('on-right', isRight);
+  const side = page.querySelector<HTMLElement>(`.prediction-side.${isRight ? 'right' : 'left'}`);
+  if (side && (isLeft || isRight) && back.parentElement !== side) side.append(back);
 }
 
 function showStripFades(strip: HTMLElement): void {

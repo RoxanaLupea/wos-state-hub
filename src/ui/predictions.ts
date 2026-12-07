@@ -10,6 +10,7 @@ import { dayFromText } from '../calendar/days.ts';
 import { dayMonthYearText } from './day-names.ts';
 import { escapeForPage } from './escape.ts';
 import { eventIcon } from './event-icon.ts';
+import { ARROW_LEFT, ARROW_RIGHT } from './shell.ts';
 
 export interface PredictionsOptions {
   // The dates on screen, in order, each with its own groups.
@@ -173,6 +174,13 @@ export function predictionsControls(options: PredictionsOptions): string {
     `<div class="prediction-views">${scope}${rows}</div></div>`;
 }
 
+// The way back to what is out of sight (the next transfer, the phase being played): a small glass tab at the bottom
+// edge, on the side it went off, named by it. Shared by the Transfers Timeline and the Fortress Phase page.
+export function wayBackTab(label: string, attributes: string, side: 'on-left' | 'on-right' | null): string {
+  return `<button type="button" class="next-transfer-tab${side ? ' ' + side : ''}" ${attributes}${side ? '' : ' hidden'}>` +
+    `<span class="tab-arrow" aria-hidden="true"></span>${escapeForPage(label)}</button>`;
+}
+
 // "22 Nov", for the way back to the next transfer.
 function shortDateText(date: string): string {
   return dayMonthYearText(dayFromText(date)).replace(/\s\d{4}$/, '');
@@ -197,10 +205,7 @@ export function predictionsPage(options: PredictionsOptions): string {
 
   // The way back to the next transfer shows only once it is out of sight, on the edge
   // it went off, named by its date (layout-predictions.ts shows and places it).
-  const backToNext = options.nextDate
-    ? '<button type="button" class="next-transfer-tab" data-prediction-back hidden>' +
-      `<span class="tab-arrow" aria-hidden="true"></span>${escapeForPage(shortDateText(options.nextDate))}</button>`
-    : '';
+  const backToNext = options.nextDate ? wayBackTab(shortDateText(options.nextDate), 'data-prediction-back', null) : '';
   // The way back to our own range, named by the state, shown once it is scrolled out
   // of sight above or below.
   const backToGroup = options.watchedState !== null
@@ -208,7 +213,13 @@ export function predictionsPage(options: PredictionsOptions): string {
       `<span class="tab-arrow" aria-hidden="true"></span>${escapeForPage(String(options.watchedState))}</button>`
     : '';
   const span = oursSpanOf(options);
+  // On a computer, the arrows on the sides, six dates a step, each with the way back under it when the next transfer
+  // went off its side (Roxanne, 7 Dec); layout-predictions.ts places them. A phone swipes.
+  const side = (where: string, step: number, label: string, icon: string) =>
+    `<div class="prediction-side ${where}"><button type="button" class="step-arrow" data-prediction-step="${step}"` +
+    ` aria-label="${label}">${icon}</button></div>`;
   return '<div class="predictions-page"><div class="prediction-dates"><div class="prediction-sheet">' +
     options.dates.map(one => dateBlock(one.date, one.groups, one.follows, options, span)).join('') +
-    '</div></div>' + backToNext + backToGroup + '</div>';
+    '</div></div>' + side('left', -1, 'Earlier dates', ARROW_LEFT) + side('right', 1, 'Later dates', ARROW_RIGHT) +
+    backToNext + backToGroup + '</div>';
 }
