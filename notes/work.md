@@ -50,16 +50,14 @@ file whenever something here changes. She tells you what to do next; do only tha
   three cards on a computer, a deep purple head band, the pin marks the phase being played, the way-back tab under the
   arrows. Live it does not keep its ratios on other screens; the fix (one unit, --tile in fortress.css) is built
   in the workspace, waiting for her yes to push. Still to look at: the Ranges view with dates taller than the screen.
-- Site-wide scale (her, 7 Dec), branch site-scale: every page scales as one picture from her laptop's window (1864 x 950),
-  nothing stretched or changed; not full width (her: "I don't think I want full width"). tools/css/to-scale.py moves the
-  styles to rem; tools/css guard for the build. Then, one by one with her: the page tabs start in different spots;
-  Fortress Rewards unlike Phase and Season; My alliance on the computer (cards stretched, not all events shown); old
-  style forms and empty screens (Tyrant pages, Admin, Alliance results); the Transfers Timeline's 80 px side spaces
-  (added 7 Dec without asking). Renders of the Timeline need every state's groups, not only 1458's.
-  Next to design (her, 7 Dec): on battle days (Fri, and Saturday too) the Phase page shows the current phase and,
-  when that week's rewards hold buffs, a second card listing each lead and junior lead who has to pick up a buff:
-  where they go, what they get, when it expires. A button on the right of the current card shows or hides it
-  (shown by default); while it shows, the side phases move further out and fade.
+- The frame for every page (her, 7 Dec, set in stone): notes/standards/layout.md. Now: deciding its values with her,
+  one at a time (container first), then page by page. Branch site-scale (the whole site scaled as one picture) is
+  not the practice and is not merged; its tab fix (the first tab grows from its left edge; Leaderboards' tabs in the
+  standard spot) and its build guard can be reused. To fix after the frame, one by one with her: Fortress Rewards
+  unlike Phase and Season; My alliance on the computer (cards stretched, not all events shown); old style forms and
+  empty screens (Tyrant pages, Admin, Alliance results); the Transfers Timeline's 80 px side spaces (added 7 Dec
+  without asking). Renders fill every list to its maximum (her: "if you know we can have 20 of them, then you put
+  20 of them"); the Timeline needs every state's groups.
 - SvS 5 Dec against 1453 complete (6 Dec): prep (Day I from the game, the rest from WoS Oracle), castle won, Supreme
   President Jazz [TOP]; transfer managers set for 11 Oct, 8 Nov, 6 Dec. Results she sends are written straight into
   the database with everything the site's editor does when it saves (her, 6 Dec). Asked her where she sees the

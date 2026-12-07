@@ -138,9 +138,12 @@ visible, not plain text dumped on the page. The look: notes/standards/page-style
    the entire site, this is the second time you make me redesign something cause you are developing for one screen
    but don't keep the ratios").
 5. Quick mockups first, built properly in the code only once she lands on an idea.
-6. An element she designed shows exactly as designed, unless she says otherwise. A bigger or smaller screen shows the
-   same page scaled up or down as a whole (the site-wide scale, src/ui/tokens.css): never stretched, re-laid out or
-   changed, and no width or size limit without her yes (her, 7 Dec: "Stop stretching them. Stop changing elements.
+6. Every page sits in the frame of notes/standards/layout.md (one container, one grid, a few breakpoints, fluid type
+   and spacing within bounds, size tokens, page templates): set in stone by her, 7 Dec. Its values are decided with
+   her one by one; never invent one.
+7. An element she designed shows exactly as designed, unless she says otherwise. A bigger or smaller screen shows the
+   same design in the frame (layout.md): never stretched, re-laid out or changed, and no width or size limit without
+   her yes (her, 7 Dec: "Stop stretching them. Stop changing elements.
    If I design an element, that's how that element will show, unless I tell you it should be different ... resize
    them without changing them"; "none of them were confirmed by me").
 
