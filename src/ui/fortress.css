@@ -341,3 +341,20 @@
 @media (max-width: 999px) {
   .fort-phase-row > .next-transfer-tab[data-shown="phone"] { animation: way-back-sleep .3s 2s forwards; }
 }
+/* The side arrows in the event's colour, and the way back in its colour with white words (Roxanne, 7 Dec). */
+.fort-phase-row { --tab-ink: #FFFFFF; }
+.fort-phase-side .step-arrow svg * { stroke: var(--event-mark); }
+
+/* Trial, second version (Roxanne, 7 Dec: "make the card like the transfer cards, purple top, white text"): the
+   card's head is a band in the event's colour with white words, the card under it plain glass. */
+.fort-phase-row.headed .fort-phase-card { background: var(--glass) !important; padding-top: 0; overflow: hidden; }
+.fort-phase-row.headed .fort-phase-title {
+  margin: 0 -14px 6px; padding: 10px 14px 9px; color: #FFFFFF;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--event-mark) 86%, white 14%),
+    color-mix(in srgb, var(--event-mark) 88%, black 12%));
+}
+.fort-phase-row.headed .fort-phase-word, .fort-phase-row.headed .fort-phase-title small { color: #FFFFFF; }
+.fort-phase-row.headed .fort-phase-title small { opacity: 0.85; }
+.fort-phase-row.headed .fort-phase-pin { left: 14px; --event-mark: #FFFFFF; }
+.fort-phase-row.headed .fort-board > .fort-spots-line:first-of-type { display: none; }
