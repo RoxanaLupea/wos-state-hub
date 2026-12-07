@@ -6,22 +6,18 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 ## In progress
 
-- Christmas event (her, 4 Dec): live 4 Dec, every part built on its Harvests model with the names we have; items known
-  only by look are one item each named by look (her yes, 4 Dec). Detail and what is open: notes/events/christmas.md.
-  Next: her fixes from what she sees live; the audit of 4 Dec is in notes/events/christmas.md, "Open".
-  5 Dec live: Christmas colours and card background, festival timelines without pack lines, the picked pack's dates
-  under the picker, festival parts written as phases. The tab band (her example "version 2", accepted on
-  phone, laptop and monitor) and its card (her "header" idea, 6 Dec: the band's colour runs up through the header, a
-  calm body under it) live on Christmas (snow) and Harvests and Feasts (the King of the Meadows leaf red); tab pictures
-  get a thin edge so they don't vanish into the band. Each event's colours are tabBand in event-types.json. The other
-  festivals have no parts yet; ask her their colours when they are built.
-  Her review of the Christmas pages (6 Dec), fixed and live for her to check: the tab row keeps its place; the
-  pop-up in each event's colour (Harvests keeps gold); sock numbers on the red; Magic Rings from the left line, seven
-  on one line; Holiday Greetings centred with white labels (size kept, she said "too small", not confirmed); festival
-  daily missions on her one-line template, each reward a 30 px item tile with its quantity (accepted "for now", 7 Dec); picture cache raised to v3 for the name card's old
-  black copy on her phone; 23 Christmas items matched to ours (data/captures/christmas.md, to check against her
-  screenshots). Still without a match: 1h speedup of unseen kind, gold chest (Penguin Park), gold chest with a scroll
-  and a lock; no picture yet: shovel, snowflake points, snow globe, Aurora Express.
+- Christmas event (her, 4 Dec): live; detail in notes/events/christmas.md. Live 5-7 Dec: the tab band and its
+  "header" card on Christmas and Harvests (tabBand in event-types.json; no shine on the tab pictures; the Timeline tab
+  shows the calendar picture); her review fixes (the tab row keeps its place; timeline rows with an arrow open from
+  their words, one at a time; the pop-up in each event's colour; sock numbers on the red; Magic Rings on one line;
+  Holiday Greetings centred, labels white and a size up; mission rewards as 30 px item tiles on her one-line rows,
+  accepted "for now"); King of the Frost's daily rankings the same as Meadows' (her, 7 Dec); Christmas Symphony in the
+  game's order, its four missing icons cut from her screenshot; all 19 Symphony mission icons are vectors
+  (public/images/festival/missions/*.svg; tools/images/cut-mission-icons.py then trace-mission-icons.py).
+  Waiting on her: her Christmas screenshots on the screenshots branch (she pushes in batches with the loop of 6 Dec).
+  With them: check the 23 items matched by look (data/captures/christmas.md, 6 Dec), match the 1h speedup of unseen
+  kind and the two gold chests, find the shovel, snowflake points, snow globe and Aurora Express (then ask her for
+  their pictures). The emi-wos video (a guide) was never processed; she decides how to send it.
   Special-event base (her plan 4 Dec; live 5 Dec): the parts' kinds and Harvests' designs for every festival,
   notes/standards/special-events.md. Harvests came out identical; Christmas has Harvests' timeline, Packs page and
   track. Still open: "holiday events"
@@ -34,9 +30,6 @@ file whenever something here changes. She tells you what to do next; do only tha
   Item matcher (tools/items/match-items.py, built 4 Dec): parked until she uploads the 92 frames to the screenshots
   branch (christmas/) from her PC; not there on 5 Dec (its last change 4 Dec 18:33); she checks her push.
   Her Christmas pictures re-cut by the item (5 Dec): what she fixes is listed with paths on notes/crops.md.
-  Her screenshots push (5 Dec): 2.36 GiB failed (GitHub takes 2 GB a push); she pushes in batches. Asked her to run
-  `git diff --name-only origin/screenshots HEAD | ForEach-Object { ($_ -split '/')[0] + '  ' +
-  [IO.Path]::GetExtension($_) } | Group-Object | Select-Object Count,Name` for the batch plan; no answer yet.
   Waiting for the screenshots branch (busy with her push, 5 Dec): her two pack logos of 5 Dec,
   2026-12-05-winters-marvel-logo.jpg and -dream-workshop-logo.jpg, to add under her-pictures/christmas/ (kept in
   Claude's workspace, /home/claude/pending-her-pictures; she has them too).
@@ -45,6 +38,13 @@ file whenever something here changes. She tells you what to do next; do only tha
   and pushes them to the screenshots branch, folder phone/. Then scripts comb them: OCR for text, the matcher for
   items; facts into the database as usual. Then the branch is deleted (CLAUDE.md).
 
+- SvS 5 Dec against 1453 complete (6 Dec): prep (Day I from the game, the rest from WoS Oracle), castle won, Supreme
+  President Jazz [TOP]; transfer managers set for 11 Oct, 8 Nov, 6 Dec. Results she sends are written straight into
+  the database with everything the site's editor does when it saves (her, 6 Dec). Asked her where she sees the
+  "changes count" she wants such writes flagged in; no answer yet.
+- Transfers (7 Dec): the live sheet is "2026#12 Transfer" (notes/pages/transfers.md); 2 new players added to 6 Dec.
+- Top of the site (7 Dec): SvS leaves when the battle ends (Field Triage never shows there); Tyrant wins a same-day
+  tie. Tyrant starts 14 Dec (her countdown screenshot).
 - Harvests and Feasts is done (2 Dec); what it left open: notes/events/harvests-and-feasts.md.
 - NOW / NEXT UP cards: full names, what doesn't fit its line shrinks to 9 px (WSH-67, live 2 Dec). Redesign later: WSH-68.
 

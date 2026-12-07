@@ -19,7 +19,7 @@ reverting what she calls bad) is in Claude's memory and is not repeated here.
    2.8125; her laptop 1536 x 864 at 1.25; her monitor 2560 x 1440 at 1.
 5. Connectors stay off. Ask her to switch one on when needed: Jira (cloudId 60a08eef-fc1d-44cc-92ba-072907f5e96a,
    project WSH) only to close and open tickets, Claude in Chrome only for investigating, Google Sheets only when she
-   asks. No Google Drive.
+   asks. Google Drive when she asks (her, 7 Dec: "if i ask you to use it you do it").
 
 Then read notes/work.md (what is in progress and what waits on her). Nothing else is read or called at the start:
 no Jira, no build check. For the part being worked on, notes/README.md says what to read.

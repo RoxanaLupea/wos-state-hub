@@ -129,6 +129,10 @@ So a special won on the last day of the transfer counts and can be added (Roxann
   transfers (specials used, one back each month, up to 3), not typed: "Why can't we just
   have the number up instead of waiting for an input like a lazy site?" (Roxanne, 26 Nov).
   Starting point: 1458 has 3 special invites for the 6 Dec 2026 transfer (Roxanne, 26 Nov).
+- The live transfer sheet is "2026#12 Transfer" (owner alexiseckman21, shared with her; a tab per month), id
+  10gnexjVp3YU-1MXCMnIa8Fgi41tthDB-7qQqd7gWSv4. "1458 transfer December" (id 1Rx3hPpOL2Y9LgDzh0_wHnTT2Cda_Lx0tBoNd2ixx-jw)
+  is her copy of 25 Nov. Read it with the Google Sheets connector when she asks; find it with Drive when needed (her,
+  7 Dec: "if i ask you to use it you do it"). 7 Dec: Ordinary23 旅好きｷｯｻ (PHOCA) and Ordinary24 Taro (TOP) added.
 - 1458's previous transfer records (the month tabs of "1458 transfer December") will be
   imported (Roxanne, 26 Nov). Wasted invites are never shown: "We do not wanna say, look,
   this is what previous leadership wasted"; the page can be seen by everyone.
