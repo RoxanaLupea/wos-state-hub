@@ -286,28 +286,35 @@
 /* More or fewer buffs than this lead's tier collects. */
 .lead-count.off b { color: var(--danger); }
 
-/* The Phase page: each phase a card in Fortress Battles' colours, the picked one in the middle with the shared step
-   head (the arrows, the pin back to the phase being played, the season) above it on its left edge. A computer shows
-   the phases before and after it on each side, quieter, their titles opening them; a phone shows the picked one and
-   swipes (Roxanne, 7 Dec). The phase being played is in the section's colour wherever it shows, as on Season. */
-.fort-phase-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px 24px; align-items: start; }
-.fort-phase-row > .step-head { grid-column: 1; grid-row: 1; justify-self: start; }
+/* The Phase page: each phase a card in Fortress Battles' colours, its season and phase inside with the battle day
+   under them, and the pin back to the phase being played before them while another is picked. A phone shows the
+   picked one, as wide as the calendar's card, and swipes. A computer shows the phases before and after it on each
+   side at 80% of its size, centred on it and a little quieter, with the arrows on the outer sides; the picked card
+   fits the screen's height (Roxanne, 7 Dec). The phase being played is in the section's colour wherever it shows. */
+.fort-phase-row { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0 8px; }
+.fort-phase-row > .step-arrow, .fort-phase-card.before, .fort-phase-card.after { display: none; }
 .fort-phase-card { padding: 4px 14px 18px; }
-.fort-phase-card.picked { grid-column: 1; grid-row: 2; }
-.fort-phase-card.before, .fort-phase-card.after { display: none; }
-.fort-phase-title small { margin-left: 8px; font-size: 12px; letter-spacing: 0.05em; color: var(--text-muted); }
+.fort-phase-title { display: flex; justify-content: center; }
+.fort-phase-name { display: inline-flex; align-items: center; gap: 8px; }
+.fort-phase-title .today-button { padding: 0; }
+.fort-phase-text { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.fort-phase-title small { font-size: 12px; letter-spacing: 0.05em; color: var(--text-muted); }
 .fort-phase-title.now { color: var(--event-mark); }
+.fort-phase-row .fort-board:not(.glass) { --spots-width: 100%; }
 @media (min-width: 1000px) {
-  .fort-phase-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .fort-phase-row > .step-head { grid-column: 2; }
-  .fort-phase-card.before, .fort-phase-card.after { display: block; grid-row: 2; opacity: 0.5; transition: opacity .15s; }
-  .fort-phase-card.before { grid-column: 1; }
-  .fort-phase-card.picked { grid-column: 2; }
-  .fort-phase-card.after { grid-column: 3; }
-  @media (hover: hover) { .fort-phase-card.before:hover, .fort-phase-card.after:hover { opacity: 0.8; } }
-  /* Three cards side by side: the phone's pill size, so a building that changed hands keeps both pills in its column. */
-  .fort-phase-row .fort-board:not(.glass) { --column: min(136px, calc((100vw - 220px) / 13)); --pill-width: 34px; --pill-text: 11px; }
+  .fort-phase-row {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr) auto; align-items: center; gap: 0 18px;
+    margin: 0;
+  }
+  .fort-phase-row > .step-arrow { display: inline-flex; }
+  .fort-phase-card.before, .fort-phase-card.after { display: block; zoom: 0.8; opacity: 0.75; transition: opacity .15s; }
+  @media (hover: hover) { .fort-phase-card.before:hover, .fort-phase-card.after:hover { opacity: 0.95; } }
+  /* The picked card fits the screen's height: its tiles shrink with the height, and the space between the lines of
+     buildings is tighter. Three cards side by side take the phone's pill size, so a building that changed hands keeps
+     both pills in its column. */
+  .fort-phase-row .fort-board:not(.glass) { --pill-width: 34px; --pill-text: 11px; gap: 8px; }
+  .fort-phase-row .fort-spots { --tile-size: clamp(40px, calc((100vh - 400px) / 4), 64px); gap: 10px 6px; }
   .fort-phase-row .fort-spot-holders { gap: 3px; }
   .fort-phase-row .fort-spot-arrow { font-size: 13px; }
-  .fort-phase-row .fort-spots { --tile-size: min(64px, calc((100vw - 220px) / 19)); }
+  .fort-phase-row .fort-phase-title { margin-top: 8px; }
 }

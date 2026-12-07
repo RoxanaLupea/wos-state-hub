@@ -584,7 +584,7 @@ export function invitesPage(context: InvitesContext): string {
     titleHtml: escapeForPage(dateText(shown.date)), stepAttribute: 'data-invites-step',
     nowAttribute: shown.isCurrent ? null : 'data-invites-current', nowLabel: 'Back to the current transfer',
     previousLabel: 'Transfer before', nextLabel: 'Transfer after',
-    previousDim: index === 0, nextDim: index === planned.length - 1
+    previousGone: index === 0, nextGone: index === planned.length - 1
   }) + `${listActions(context)}</div>`;
   const profiled = state.profileFor !== null ? all.find(invite => invite.id === state.profileFor) : undefined;
   if (state.profileFor !== null && !profiled) state.profileFor = null;

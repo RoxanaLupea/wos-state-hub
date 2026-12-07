@@ -105,7 +105,7 @@ import {
 } from './ui/working-pages.ts';
 import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.ts';
 import { evenColour } from './ui/even-colour.ts';
-import { FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, pageById, stepHead, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
+import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, backToNowButton, calendarToolbar, guestMayOpen, pageById, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
 import { pagePlan } from './ui/page-plan.ts';
 import { battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, svsPlanMarkup, type BattleContext } from './ui/battle-planning.ts';
 import { playerPage } from './ui/player-page.ts';
@@ -1008,14 +1008,15 @@ function fortPlaceOf(battleDay: number): { seasonStart: number; season: number; 
 // The fortress board for the phase on screen: the one moved to (by swiping, the arrow
 // keys or a phase in the Season table), else the one being played. Without the
 // season's first battle day there is nothing to count from.
-// The phase picked, under the shared step head (the arrows, the pin back to the phase being played, the season). A
-// computer shows the phases before and after it on each side (Roxanne, 7 Dec: "on the PC it would make sense to see 3
-// phases at a time, with the current/selected one in the middle"); a phone shows the picked one and swipes.
+// The phase picked, a card with its season, phase and day inside, and the pin back to the phase being played before
+// them while another one is picked. A computer shows the phases before and after it on each side, smaller, with the
+// arrows on the outer sides (Roxanne, 7 Dec: "on the PC it would make sense to see 3 phases at a time, with the
+// current/selected one in the middle", then "<> on the sides of the smaller cards and the season and phase written
+// inside the card, with the week below"); a phone shows the picked one and swipes.
 function fortressBoardMarkup(): string {
   if (Number.isNaN(firstFortBattleDay)) return '';
   const playedDay = playedFortBattleDay();
   const pickedDay = view.fortressBattleDay ?? playedDay;
-  const picked = fortPlaceOf(pickedDay);
   const board = (battleDay: number, isSide: boolean) => {
     const place = fortPlaceOf(battleDay);
     return fortressBoard({
@@ -1025,19 +1026,20 @@ function fortressBoardMarkup(): string {
         ? fortAssignments.filter(one => one.season === place.season && one.phase === place.phase - 1)
         : [],
       showsAlliances: !seesAsGuest(person),
-      isPlayedPhase: battleDay === playedDay, isSide, showsSeason: place.season !== picked.season
+      isPlayedPhase: battleDay === playedDay, isSide,
+      pinHtml: !isSide && battleDay !== playedDay
+        ? backToNowButton(`data-fortress-phase-day="${playedDay}"`, 'Back to the phase being played') : ''
     });
   };
-  // Each phase is a card in Fortress Battles' colours, as its event panel is; the picked one in the middle, the head
-  // above it on its left edge (Roxanne, 7 Dec: "make cards for each phase and have the card centered and the
-  // navigation aligned to the left with the card").
+  // Each phase is a card in Fortress Battles' colours, as its event panel is (Roxanne, 7 Dec: "make cards for each
+  // phase and have the card centered").
   const card = (battleDay: number, isSide: boolean, place: string) =>
     `<div class="fort-phase-card glass ${place}" style="${eventCardStyle('fortress-battles')}">${board(battleDay, isSide)}</div>`;
-  return '<div class="fort-phase-row">' + stepHead({
-    titleHtml: `Season ${picked.season}`, stepAttribute: 'data-fortress-step',
-    nowAttribute: pickedDay === playedDay ? null : `data-fortress-phase-day="${playedDay}"`,
-    nowLabel: 'Back to the phase being played', previousLabel: 'Phase before', nextLabel: 'Phase after'
-  }) + card(pickedDay - 7, true, 'before') + card(pickedDay, false, 'picked') + card(pickedDay + 7, true, 'after') + '</div>';
+  const arrow = (step: number, label: string, icon: string) =>
+    `<button type="button" class="step-arrow" data-fortress-step="${step}" aria-label="${label}">${icon}</button>`;
+  return '<div class="fort-phase-row">' + arrow(-1, 'Phase before', ARROW_LEFT) +
+    card(pickedDay - 7, true, 'before') + card(pickedDay, false, 'picked') + card(pickedDay + 7, true, 'after') +
+    arrow(1, 'Phase after', ARROW_RIGHT) + '</div>';
 }
 
 function fortProblemLine(): string {

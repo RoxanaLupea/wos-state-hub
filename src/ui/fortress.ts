@@ -76,10 +76,10 @@ export interface FortressBoardOptions {
   showsAlliances: boolean;
   // The phase being played: its title in the section's colour, as on the Season page.
   isPlayedPhase: boolean;
-  // A phase beside the one picked (a computer shows three): quieter, and its title opens it.
+  // A phase beside the one picked (a computer shows three): smaller and quieter, and its title opens it.
   isSide: boolean;
-  // Its season is named only when it is not the season in the page's head.
-  showsSeason: boolean;
+  // The pin back to the phase being played, before the title of the picked phase while another one is picked.
+  pinHtml: string;
 }
 
 const STEP_LEFT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"' +
@@ -199,12 +199,13 @@ export function fortressBoard(options: FortressBoardOptions): string {
   const forts = FORT_NAMES.filter(fort => !isStronghold(fort)).map(spot).join('');
   const strongholds = FORT_NAMES.filter(isStronghold).map(spot).join('');
 
-  const title = (options.showsSeason ? `Season ${options.season} · ` : '') + `Phase ${options.phase}` +
-    `<small>${escapeForPage(shortDayText(options.battleDay))}</small>`;
+  // Season and phase inside the card, the week's battle day under them (Roxanne, 7 Dec).
+  const title = `<span class="fort-phase-text"><span>Season ${options.season} · Phase ${options.phase}</span>` +
+    `<small>${escapeForPage(shortDayText(options.battleDay))}</small></span>`;
   return '<section class="fort-board">' +
     `<h2 class="fort-phase-title${options.isPlayedPhase ? ' now' : ''}">` +
     (options.isSide ? `<button type="button" class="fort-phase-open" data-fortress-phase-day="${options.battleDay}">${title}</button>`
-      : title) + '</h2>' +
+      : `<span class="fort-phase-name">${options.pinHtml}${title}</span>`) + '</h2>' +
     '<hr class="fort-spots-line">' +
     `<div class="fort-spots">${forts}</div>` +
     '<hr class="fort-spots-line">' +

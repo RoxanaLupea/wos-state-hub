@@ -208,7 +208,12 @@
 @media (min-width: 1000px) {
   .step-head .today-button svg { width: 19px; height: 19px; }
 }
-.step-arrow.dim { opacity: .28; pointer-events: none; }
+.step-arrow.gone { visibility: hidden; }
+/* A phone has no arrows: the pin at the left edge, the date right after it (Roxanne, 7 Dec). */
+@media (max-width: 999px) {
+  .step-head .step-controls { display: none; }
+  .step-head { gap: 6px; }
+}
 /* A thin upright line between a page's views and its other controls (Roxanne, 26 Nov: "make
    this separator standard for other pages too, like the calendar"). */
 .control-divider { flex: none; align-self: center; width: 1px; height: 26px; background: var(--glass-border); }

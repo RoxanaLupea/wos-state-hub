@@ -250,8 +250,8 @@ function lineIcon(id: string, body: string, strokeWidth = 2.2): string {
 }
 // The arrows that step a month or a week, in the same icon style and shape as the
 // Invites page's arrows (Roxanne, 26 Nov: "the same format here too").
-const ARROW_LEFT = lineIcon('step-left-colour', '<path d="M14.5 6l-6 6 6 6"/>');
-const ARROW_RIGHT = lineIcon('step-right-colour', '<path d="M9.5 6l6 6-6 6"/>');
+export const ARROW_LEFT = lineIcon('step-left-colour', '<path d="M14.5 6l-6 6 6 6"/>');
+export const ARROW_RIGHT = lineIcon('step-right-colour', '<path d="M9.5 6l6 6-6 6"/>');
 // Today: the pin that marks where we are in an event's timeline.
 const TODAY_ICON = lineIcon('today-icon-colour',
   '<path d="M12 21.6c-.6-.5-7-6.3-7-11.6a7 7 0 0 1 14 0c0 5.3-6.4 11.1-7 11.6z"/><circle cx="12" cy="10" r="2.8"/>');
@@ -328,9 +328,10 @@ export interface StepHeadOptions {
   nowLabel: string;
   previousLabel: string;
   nextLabel: string;
-  // An arrow that leads nowhere (the first or the last transfer) is dimmed.
-  previousDim?: boolean;
-  nextDim?: boolean;
+  // An arrow that leads nowhere (no past transfers before the current one) is gone, keeping its place so the other
+  // arrow does not move (Roxanne, 7 Dec: "we can't go to past transfers so one of the arrows would disappear").
+  previousGone?: boolean;
+  nextGone?: boolean;
 }
 
 // The pin back to now, the same everywhere it is offered.
@@ -340,12 +341,12 @@ export function backToNowButton(attribute: string, label: string): string {
 }
 
 export function stepHead(options: StepHeadOptions): string {
-  const arrow = (step: number, label: string, icon: string, dim = false) =>
-    `<button type="button" class="step-arrow${dim ? ' dim' : ''}" ${options.stepAttribute}="${step}"` +
+  const arrow = (step: number, label: string, icon: string, gone = false) =>
+    `<button type="button" class="step-arrow${gone ? ' gone' : ''}" ${options.stepAttribute}="${step}"` +
     ` aria-label="${escapeForPage(label)}">${icon}</button>`;
   return '<div class="step-head">' +
-    `<span class="step-controls">${arrow(-1, options.previousLabel, ARROW_LEFT, options.previousDim)}` +
-    `${arrow(1, options.nextLabel, ARROW_RIGHT, options.nextDim)}</span>` +
+    `<span class="step-controls">${arrow(-1, options.previousLabel, ARROW_LEFT, options.previousGone)}` +
+    `${arrow(1, options.nextLabel, ARROW_RIGHT, options.nextGone)}</span>` +
     (options.nowAttribute ? backToNowButton(options.nowAttribute, options.nowLabel) : '') +
     `<h1 class="period-title">${options.titleHtml}</h1></div>`;
 }
