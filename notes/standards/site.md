@@ -146,6 +146,22 @@ Applies to every event and page. A page or event never draws this element anothe
 - Page controls do three jobs: which things show, the same content shown another
   way, and moving through.
 
+### Moving through dates (7 Dec)
+
+- The step head (shell.ts stepHead), one element for the calendar, Invites and every page that steps through dates:
+  the two arrows first, so they never move, then the pin back to now only while now is out of sight, then the date
+  (her: "buttons first, the arrows, and then the pin where it's needed after them, because then it won't bother us
+  that the month is shifted to the right when we need that button"). A phone has no arrows: the pin at the left edge,
+  the date right after it. An arrow that leads nowhere (no past transfers) is gone and keeps its place.
+- Pages of cards side by side (the Transfers Timeline, Fortress Phase) have the arrows on the outer sides instead, in
+  the event's colour, in the middle of the cards' height or of the screen when the cards are taller. Transfers moves
+  six dates a step; Fortress one phase. A sideways scroll steps Fortress too.
+- The way back (predictions.ts wayBackTab): a tab named by what it leads to ("3 Jan", "Phase 7"), shown only while that
+  is out of sight, in the colours of the cards' heads (Transfers gold with dark words, Fortress its purple with white).
+  On a computer it hangs under the arrow of the side it went off, without an arrow of its own; on a phone it floats at
+  the bottom edge and fades 2 seconds after the page stops moving.
+- The current thing on cards (Fortress's phase being played) is marked with the pin, not a button.
+
 ## Selection and bars
 
 - On a phone the top bar is kept low: a smaller logo, clock and buttons, and the

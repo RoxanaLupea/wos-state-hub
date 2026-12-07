@@ -3013,17 +3013,6 @@ function handleClicks(event: MouseEvent): void {
     return;
   }
 
-  const predictionStepButton = target.closest<HTMLElement>('[data-prediction-step]');
-  if (predictionStepButton) {
-    const dates = datesInFilter();
-    const step = Number(predictionStepButton.dataset.predictionStep) * PREDICTION_DATES_SHOWN;
-    const where = dates.indexOf(view.predictionFirstDate) + step;
-    const stop = Math.max(0, dates.length - PREDICTION_DATES_SHOWN);
-    view.predictionFirstDate = dates[Math.min(stop, Math.max(0, where))];
-    void openPredictionDates();
-    return;
-  }
-
   const predictionFilterButton = target.closest<HTMLElement>('[data-prediction-filter]');
   if (predictionFilterButton) {
     const [name, value] = (predictionFilterButton.dataset.predictionFilter as string).split('|');
