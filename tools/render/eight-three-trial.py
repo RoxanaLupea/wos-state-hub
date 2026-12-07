@@ -37,6 +37,9 @@ MAIN = f'calc({COLUMN} * 8 + 7rem)'
 # The top bar's content: 'columns' runs from column 1 to column 11; 'full' runs to 1.5rem from the window's edges.
 TOP_BAR = os.environ.get('TOP_BAR', 'full')  # her choice, 7 Dec: full width
 TOP_BAR_PADDING = EDGE if TOP_BAR == 'columns' else '1.5rem'
+STEPS = [i / 8 for i in range(9)]
+FADE_IN = ', '.join(f'rgba(0, 0, 0, {x ** 2.2:.3f}) calc(var(--date-sliver) * {x:.3f})' for x in STEPS)
+FADE_OUT = ', '.join(f'rgba(0, 0, 0, {x ** 2.2:.3f}) calc(100% - var(--date-sliver) * {x:.3f})' for x in reversed(STEPS))
 TRIAL = BASE + f"""
 @media (min-width: 1000px) {{
   html body .app {{ padding-left: 0 !important; padding-right: 0 !important; }}
@@ -51,6 +54,19 @@ TRIAL = BASE + f"""
   html body .toolbar {{ width: {MAIN} !important; max-width: {MAIN} !important; box-sizing: border-box; }}
   html body .inv .lists:not(.in-card *) {{ margin-right: -6px !important; }}
   html body .predictions-page {{ --date-peek: calc({COLUMN} + 1rem) !important; }}
+  /* An even-looking fade: opacity on a curve (x^2.2), so each step looks as much fainter as the last; a straight
+     line reads as fully visible until the last step on the dark background. */
+  html body .prediction-dates.can-left {{ -webkit-mask-image: linear-gradient(to right, {FADE_IN}) !important; mask-image: linear-gradient(to right, {FADE_IN}) !important; }}
+  html body .prediction-dates.can-right {{ -webkit-mask-image: linear-gradient(to left, {FADE_IN}) !important; mask-image: linear-gradient(to left, {FADE_IN}) !important; }}
+  html body .prediction-dates.can-left.can-right {{ -webkit-mask-image: linear-gradient(to right, {FADE_IN}, {FADE_OUT}) !important; mask-image: linear-gradient(to right, {FADE_IN}, {FADE_OUT}) !important; }}
+  /* The arrow suggestion (7 Dec): a round button in the date tab's style, its fill in the page's colour and the arrow
+     in the tab's ink, as tall as the date tab reads plus a little. */
+  html body .step-arrow {{ width: 2.25rem !important; height: 2.25rem !important; border-radius: 50% !important; border: none !important;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--event-mark, var(--section)) 86%, white 14%),
+      color-mix(in srgb, var(--event-mark, var(--section)) 88%, black 12%)) !important;
+    box-shadow: 0 0.375rem 1.125rem rgba(0, 0, 0, 0.35) !important; }}
+  html body .step-arrow svg {{ width: 1.25rem !important; height: 1.25rem !important; filter: none !important; }}
+  html body .step-arrow svg * {{ stroke: var(--tab-ink, var(--event-ink, #10131c)) !important; stroke-width: 2.6 !important; }}
   html body .date-block {{ flex-basis: calc((100cqw - 2 * var(--date-peek) - 4 * var(--date-gap)) / 5) !important; }}
   html body .side-column {{ flex-basis: {SIDE} !important; max-width: {SIDE} !important; }}
   html body .calendar-layout {{ gap: 1rem !important; }}
