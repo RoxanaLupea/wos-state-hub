@@ -69,15 +69,15 @@ Follows the standards; this file holds what is particular to Fortress.
 - Every alliance pill has the same size, alone or in a pair. The buildings stretch
   as wide as the purple lines, with a little room between a line's pills and the
   next line of names (23 Nov).
-- On a computer the reward's name sits under its tile. Every name has room for two
-  lines, so all the pills sit at the same height (23 Nov).
+- No reward names (her, 7 Dec: "for fort rewards, we're already displaying the items, no need for names"): the
+  tile only; its name comes up under it on hover or a tap, over what is below, so nothing moves.
 
 ## Season
 
 - Drawn like the Phase page, with no panels and no change-of-hands pairs: buildings
   down the side ("Fort 1", "SH 1"), phases across, each cell the reward tile and the
   alliance pill under it, the purple lines above the forts and above the strongholds.
-  Reward names on a computer only, with room for two lines. A reward counted for
+  No reward names, as on Phase. A reward counted for
   someone other than the holder says so under the pill (23 Nov).
 - On a phone the whole season fits the screen: smaller tiles, quieter pills, and the
   columns headed by the phase only, the dates being under the season's title (23 Nov).
@@ -88,5 +88,5 @@ Follows the standards; this file holds what is particular to Fortress.
   phone the columns are headed by the reward only, without its name, so every reward
   fits across the screen and nothing scrolls sideways. Each reward is drawn in its
   game tile (orange, purple, blue) with the amount one fort pays. Every reward column
-  has the same width, with the tiles on one line and the names under them. There is
+  has the same width; the tile only, no names, as on Phase. There is
   no total column (23 Nov).

@@ -80,17 +80,49 @@ Decided by her:
 - Fortress Phase: a carousel (one phase's cards, the arrows in the edges).
 - Fortress Season and Rewards become one page, Season left and the reward tables right: "6+5, or 7+4" (which, open).
   What they hold (code, 7 Dec): Season, 16 rows (12 forts, 4 strongholds) by the building names and 8 phases, each
-  cell a reward tile, the alliance pill and the reward's name on two lines. Rewards, two tables (forts, strongholds),
-  alliances down the side and one equal column per reward: 9 for forts, 6 for strongholds in the catalog
-  (fort-rewards.json; hero shards follow the generation, so a season may differ). At her laptop at 125%, one column
-  is 104px; 6+5 gives 704 + 600px, 7+4 gives 808 + 496px.
+  cell a reward tile and the alliance pill; no reward names (her, 7 Dec). Rewards, two tables (forts, strongholds),
+  the alliance tags down the side (a 140px column today) and one equal column per reward, tile and amount, no names:
+  9 for forts, 6 for strongholds in the catalog (fort-rewards.json; hero shards follow the generation, so a season
+  may differ). At her laptop at 125%, one grid column is 104px: 6+5 gives 704 + 600px (about 78px a Season column,
+  51px a reward column), 7+4 gives 808 + 496px (about 90px and 40px; the game's tile is 44px).
 
-Not decided; Claude's reading from the code, for her to settle:
-- Full 11 columns: State Leaderboards, Admin Compare (two states), Submissions (three columns), SvS Plan and Rules
-  (the castle map), Map Territory and Facilities; and card pages, more cards to a row on a wider screen (rule 3):
-  State Overview, My alliance Times, Members, Results, SvS Attendance.
-- One narrow column for forms: the player page, Admin Settings, Roles, Alliance requests.
-- Not known from the code: the other events' Availability, Roster and Plan (old style forms, work.md).
+Every page today on a computer (Claude, from the code, 7 Dec; widths and caps today were never confirmed by her):
+- Calendar, Week, Month and Year: the toolbar, the calendar (Year: 4 months a row) and the side column (the day card,
+  NOW / NEXT UP) at 440px, 500px on wider screens. Main area and side.
+- Fortress Phase: one phase's buildings in rows of 4 (tile, alliance pill), arrows and the way-back tab. A carousel.
+- Fortress Season and Rewards: above.
+- Transfers Timeline: the strip of dates with their groups. Invites: the three lists and the side card (8+3).
+  Records: two past transfers side by side, each its head and lists, older pairs below (gap 44px).
+- SvS Side by side and Admin Compare: one card per leaderboard, two states in each card's rows; 2 to 4 cards a row by
+  screen width, cards 460px. State Leaderboards: the same cards with one state, 2 to 5 a row, 340px.
+- SvS Attendance: one list, a row per account (picture, name and ID, troops, Labyrinth, times), capped at 760px.
+- SvS Plan: the plan (sections, waves, leads) left, the setups (Attack, Defence, more) right at 380-512px.
+- SvS Rules: the rules left (30%), the castle map right (70%).
+- Other events' Availability (a form for one's accounts, the answers in a table), Roster (a table), Plan (the
+  published or draft plan per run): stacked sections, the old style, capped at 1180px.
+- State Overview: each alliance with its academies and their event times, then the SvS history and the Sunfire
+  presidents (tables): stacked sections, capped at 1180px.
+- My alliance Times: one poster card per alliance of the family, as many to a row as fit (at least 320px).
+  Members: cards by rank, the R5 a double card, as many to a row as fit (at least about 200px).
+  Results: one table per event: stacked sections, capped at 1180px.
+- Map Territory: the 1200 x 1200 state map (square) with its key. Facilities: a table.
+- Admin Settings, Roles (player search and a table), Alliance requests (a table): stacked sections, capped at 1180px.
+- The player page: one account as the game shows it (header with picture, name, ID, power, the alliance badge on the
+  right; the other accounts' photos; troops and Arena team side by side; leaderboards), one column capped at 1180px.
+  Signed out it is the sign-in page; "Add account" is a form.
+- Submissions: three equal columns (New or Pending, Approved, Rejected), full width, gap 20px.
+
+How they would sort (Claude's reading, for her to settle):
+- Main area and side, 8+3: Calendar, Invites, SvS Plan. SvS Rules is the same split with the side on the left
+  (30/70, about 3+8).
+- Full board with arrows in the edges: Transfers Timeline, Fortress Phase, Map Territory.
+- Equal parts with the 1rem gap: Records (2), Side by side and Admin Compare (4), State Leaderboards, Submissions
+  (3), the card pages (Alliance Times, Members): cards keep their size and a wider screen fits more (rule 3).
+- Two unequal parts: Fortress Season and Rewards (6+5 or 7+4).
+- Stacked sections or one list over the full 11, or over 8 with the side empty (open): State Overview, Alliance
+  Results, Attendance, the other events' Availability, Roster and Plan, Facilities, Admin Settings, Roles and
+  Requests, the player page.
+- One narrow column: sign in and Add account (forms).
 
 ## Invites on a computer (7 Dec, a mockup being corrected with her; nothing built)
 
