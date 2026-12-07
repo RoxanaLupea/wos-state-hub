@@ -273,3 +273,4 @@ Picture-19 (penguin with a sack) and picture-20 (the reindeer on blue) are not u
 | public/images/events/king-of-the-frost.png | 2026-12-04-picture-21-reindeer.jpg | King of the Frost logo (reindeer) | not yet |
 | public/images/packs/winters-marvel.png | 2026-12-05-winters-marvel-logo.jpg (not on the screenshots branch yet) | Winter's Marvel pack logo, the candy boot house (her, 5 Dec) | not yet |
 | public/images/packs/dream-workshop.png | 2026-12-05-dream-workshop-logo.jpg (not on the screenshots branch yet) | Dream Workshop pack logo, the tree with gifts (her, 5 Dec) | not yet |
+| festival/fertile-mission-gems, -train-troops, -beasts, -heal.png | Drawn by Claude (tools/images/draw-mission-icons.py), 7 Dec, in the cut icons' colour and size: her "draw these too" for Christmas Symphony's Use Gems, Train Troops, Defeat Beasts, Heal Soldiers cards. Simpler than the game's; the beast reads more like a fox. | not yet |

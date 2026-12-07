@@ -1,12 +1,12 @@
 {
   "_source": "Christmas, from emi-wos's video (guide material, data/captures/christmas.md), 4 Dec 2026",
   "symphonyMissions": [
-    { "icon": "", "words": "Use 2,500 Gems" },
-    { "icon": "", "words": "Train 3,000 Troops" },
+    { "icon": "gems", "words": "Use 2,500 Gems" },
+    { "icon": "train-troops", "words": "Train 3,000 Troops" },
     { "icon": "gather", "words": "Gather 20M resources" },
-    { "icon": "", "words": "Defeat 30 Beasts" },
+    { "icon": "beasts", "words": "Defeat 30 Beasts" },
     { "icon": "log-in", "words": "Log in 1 day" },
-    { "icon": "", "words": "Heal 30 soldiers" },
+    { "icon": "heal", "words": "Heal 30 soldiers" },
     { "icon": "chief-stamina", "words": "Spend 1,000 Stamina" },
     { "icon": "arena", "words": "20 Arena fights" },
     { "icon": "online-rewards", "words": "15 Online Rewards" },
