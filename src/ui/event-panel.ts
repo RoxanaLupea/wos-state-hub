@@ -1700,7 +1700,9 @@ function targetLine(rows: RewardRow[]): string {
 function missionLines(partId: string): string {
   return rowsByLabel(rewardsOf(partId, 'missions')).map(([name, rows]) =>
     `<div class="points-row"><span>${escapeForPage(name)}</span><span class="points-value mission-pay">` +
-    rows.map(row => `${itemPicture(row.itemId, 'mission-icon')}×${escapeForPage(rewardAmount(row.quantity))}`).join(' ') +
+    // Each reward drawn as its item, the quantity in the square, at the icons' size for now (her, 7 Dec: "just put the
+    // item there and the quantity in the square. Do it at this size for now"); an item with no picture yet is a "?" tile.
+    rows.map(rewardTile).join('') +
     '</span></div>').join('');
 }
 

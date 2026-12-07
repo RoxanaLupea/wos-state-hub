@@ -1268,8 +1268,8 @@
 .event-folds .points-list > .festival-missions { display: flex; flex-direction: column; gap: 6px; margin-left: 0; margin-right: 0; }
 .festival-missions > .points-row { align-items: center; border-top: none; padding: 9px 12px; border-radius: 10px;
   background: var(--glass); border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
-.mission-pay { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
-.mission-icon { width: 20px; height: 20px; object-fit: contain; }
+.mission-pay { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.mission-pay .reward-tile { width: 20px; height: 20px; border-radius: 4px; }
 /* Fertile Symphony: the game's board; tapping a cell shows what it is. */
 /* Fertile Symphony, as the game draws it (Roxanne, 1 Dec 21:23): beige mission cells a little wider than tall, each the
    game's icon and the mission's words; small pouches at the ends; the turkey in the hat in the corner. What each gives
