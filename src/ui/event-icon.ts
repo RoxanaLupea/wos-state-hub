@@ -27,6 +27,8 @@ export function eventImageFile(eventTypeId: string): string {
 // event can borrow a picture from outside the events folder.
 export function imageUrl(fileName: string): string {
   if (!fileName) return '';
+  // A vector is served as it is (the Symphony mission icons, 7 Dec).
+  if (fileName.endsWith('.svg')) return imageBase.replace(/events\/?$/, '') + fileName.split('/').map(encodeURIComponent).join('/');
   const name = fileName.replace(/\.png$/, '');
   if (name.includes('/')) {
     const root = imageBase.replace(/events\/?$/, '');

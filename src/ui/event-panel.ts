@@ -1891,7 +1891,7 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     const place = (row: number, column: number) => ` style="grid-area:${row} / ${column}"`;
     const cell = ([words, rows]: [string, RewardRow[]], index: number) =>
       `<button type="button" class="fs-cell"${place(Math.floor(index / 3) + 1, index % 3 + 1)} aria-label="${escapeForPage(words)}">` +
-      `${picture(shortMissions[index].icon ? 'festival/fertile-mission-' + shortMissions[index].icon : '', 'fs-icon')}` +
+      `${picture(shortMissions[index].icon ? 'festival/missions/' + shortMissions[index].icon + '.svg' : '', 'fs-icon')}` +
       `<span class="fs-words">${escapeForPage(shortMissions[index].words)}</span>${pop(rows)}</button>`;
     const chest = (rows: RewardRow[], kind: string, row: number, column: number, file = symphony.chest) =>
       `<button type="button" class="fs-chest ${kind}"${place(row, column)}>${picture(file, 'fs-pouch')}${pop(rows)}</button>`;
