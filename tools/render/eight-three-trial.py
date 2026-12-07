@@ -224,6 +224,9 @@ TRIAL = BASE + f"""
   html body .fp-head {{ height: 2.75rem; display: flex; align-items: center; gap: 0.75rem; padding-left: 1rem; box-sizing: border-box; }}
   html body .fp-head .fp-title {{ margin: 0; }}
   html body .fp-head .edit-button {{ margin-left: auto; }}
+  html body .fp-plans {{ margin: 0 0 0 1.5rem !important; padding: 0 !important; gap: 1.25rem !important; }}
+  html body .fp-plans .section-tab {{ display: inline-flex; align-items: center; gap: 0.25rem; }}
+  html body .fp-plans .pin-icon {{ width: 0.875rem; height: 0.875rem; }}
   html body .season-merge > .fp-side {{ min-height: 0; max-height: 100%; align-self: stretch; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding-bottom: 16px; }}
   html body .fp {{ --pill-width: 50px; --pill-text: 14px; overflow: hidden; background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius);
     box-shadow: var(--glass-shadow); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); flex: none; }}
@@ -386,7 +389,18 @@ SEASON_PAGE = """({ rewards, editing }) => {
   const row = document.querySelector('.section-side'); const tabs = document.querySelector('.section-tabs');
   const edit = liveEdit ?? Object.assign(document.createElement('button'), { className: 'edit-button', type: 'button' });
   if (!edit.innerHTML.trim()) edit.innerHTML = EDIT_ICON + '<span><span class="words">Edit</span></span>';
-  edit.classList.toggle('on', Boolean(editing)); if (palette) left.prepend(palette); leftHead.append(edit);
+  edit.classList.toggle('on', Boolean(editing)); if (palette) left.prepend(palette);
+  // Saved plans while editing (being designed with her, 7 Dec): their names in the title row, like tabs, the pin on
+  // the plan in use, the plan on screen underlined; New plan at the end. Made-up names.
+  if (editing) {
+    const PIN_ICON = '<svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="pin-icon-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--event-color)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs><g fill="none" stroke="url(#pin-icon-colour)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.6c-.6-.5-7-6.3-7-11.6a7 7 0 0 1 14 0c0 5.3-6.4 11.1-7 11.6z"/><circle cx="12" cy="10" r="2.8"/></g></svg>';
+    const plans = document.createElement('div'); plans.className = 'fp-plans section-tabs';
+    plans.innerHTML = [['Plan A', true, false], ['Plan B', false, true], ['NAP split', false, false], ['Backup', false, false]]
+      .map(([name, inUse, onScreen]) => `<button type="button" class="section-tab"${onScreen ? ' aria-current="page"' : ''}>${inUse ? PIN_ICON : ''}${name}</button>`).join('')
+      + '<button type="button" class="section-tab fp-new">+ New plan</button>';
+    leftHead.append(plans);
+  }
+  leftHead.append(edit);
   // Today's sizes are pixels drawn at her laptop at 125% (1rem = 16px): both sides grow by the screen's unit, as the
   // build will by writing them in rem.
   const grow = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
