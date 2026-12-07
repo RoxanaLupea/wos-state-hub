@@ -72,6 +72,10 @@ Her decisions on the frame (7 Dec), in her words; the details marked open are st
 
 ## Page templates on a computer (7 Dec, being sorted with her)
 
+Before a page's mockup: read its notes/pages file and its code for everything it already does (editing, picks,
+navigation, guests), and the mockup carries all of it. Her, 7 Dec: "i already asked you not to be clueless as we've
+built plenty so far" (Fortress Season's editing, built 23 Nov, was drawn as new dropdowns).
+
 27 pages (shell.ts): Calendar (Week, Month, Year); Fortress Phase, Season, Rewards; Transfers Timeline, Invites,
 Records; Event: SvS Side by side, Attendance, Plan, Rules, and for other events Availability, Roster, Plan; State
 Overview, Leaderboards; My alliance Times, Members, Results; Map Territory, Facilities; Admin Compare, Settings,
