@@ -53,7 +53,10 @@ Her decisions on the frame (7 Dec), in her words; the details marked open are st
 - Where things go (her yes, 7 Dec): one row under the top bar; the tabs or the title start at column 1; filters and
   buttons end where the area they act on ends (column 8 over the main area, column 11 when there is no side panel);
   a side panel's own buttons stay inside its card. Invites: the transfer's date at column 1, Add and Edit at column 8.
-  Open: the Invites lists fill columns 1-8 with no padding left and right (her, 7 Dec).
+  Open: the Invites lists fill columns 1-8 with no padding left and right. Her way (7 Dec): "only the line should have
+  full width, everything else including the table names should have some padding"; and one view for a row on a
+  computer, no switch: "the name and ID with the copy button, then the contact, then the troop types, then the
+  leaderboards, then the power, then the over cap/ready/sent/transferred status".
 
 Checked at every resolution she uses before she sees anything: phone 384 x 832, laptop 1864 x 950 (100%), laptop at
 125% about 1480 x 740, monitor about 2480 x 1300.
