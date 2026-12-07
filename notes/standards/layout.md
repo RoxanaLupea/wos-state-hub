@@ -31,10 +31,12 @@ Her decisions on the frame (7 Dec), in her words; the details marked open are st
 - "filters, buttons, they should be assigned to the same areas" on every page. Which areas: open.
 - Top bar: "full width": its content (logo to the player's button) runs to 1.5rem from the window's edges, not on the
   page's columns; its band runs across the whole window, as before.
-- Her proposal, not settled: "8 + 3 and the rest becomes padding on the right and left and also creates the space we
-  need for <>" (11 columns, 8 main and 3 side, between two edges). Trial: edges of 5.5rem, the room the arrow and the
-  "Phase 4" tab need (tools/render/eight-three-trial.py). Her answer: "it seems like it's an ok padding/margin", not
-  yet decided. Open with it: the Timeline fades too abruptly at the edges.
+- Grid on a computer: "i like 8+3 with the edge": 11 columns between two edges, 8 for the main area and 3 for the
+  side panel, gaps of 1rem; each edge is 5.5rem, the room the arrows and the way-back tab ("Phase 4", the longest)
+  need, and holds them. Her own idea: "8 + 3 and the rest becomes padding on the right and left and also creates the
+  space we need for <>". Trial: tools/render/eight-three-trial.py. The phone has no edges.
+  Still open under it: sizes growing from her laptop at 125% and no maximum width (only assumed in the trials); the
+  Timeline fades too abruptly at the edges.
 
 Checked at every resolution she uses before she sees anything: phone 384 x 832, laptop 1864 x 950 (100%), laptop at
 125% about 1480 x 740, monitor about 2480 x 1300.
