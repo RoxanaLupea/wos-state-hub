@@ -243,3 +243,6 @@ Main (210840): timer 6d 22:11:06; "!" info; a 3 x 5 grid of 15 mission cards on 
 
 ## Winter Festivities (211716)
 "Celebration Starts In: 22:09:06"; snow globe with reindeer and snowman, play button; "View memories to claim rewards": [bag of blue crystals 1K] x1.
+7 Dec: King of the Frost's daily rankings set the same as King of the Meadows' (her, "it's the same", after Stage VII
+matched Meadows' Days 1-3, 5-7 list rank for rank): Days 1-3, 5-7 share Meadows' list (5 rank bands), Stage IV is
+Meadows' Stage IV. The Stage VII ranking and the Total come from emi-wos's video (a guide), not her screenshots.

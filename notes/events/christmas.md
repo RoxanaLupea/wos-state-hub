@@ -75,7 +75,8 @@ the same counts as King of the Meadows' Total, 100/50/25/15/10/8/5).
   the track sized for 4). Still open: its labels hold points ("200") where Gourmet Rally's hold a level number; its tab
   picture has a pale square background.
 - Holiday Greetings: its labels hold "Day 1".
-- King of the Frost: rankings for Stage VII and Total only; days 1-6 are not in the data (the video showed stage VII).
+- King of the Frost: daily rankings the same as King of the Meadows' (her, 7 Dec: "it's the same"): Days 1-3, 5-7 one
+  list (ranks 1-10 seen for Stage VII in emi-wos's video, a guide), Stage IV its own; Total from the same video.
   King of the Meadows' days differ (Days 1-3 and 5-7 share one list, Stage IV has its own). Her idea (4 Dec): when
   every day is the same, show Daily and Total; whatever alternative we pick goes into the special-event standard.
 - Packs: Harvests' Packs page since 5 Dec, the two packs by name (no logos yet: notes/pictures-missing.md). Their days

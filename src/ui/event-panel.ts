@@ -1679,7 +1679,7 @@ const KING_PAGES: Record<string, KingPage> = {
   'king-of-the-meadows': { dayPicture: 'items/harvest-day-leaf', colourOf: 'harvest-festival', card: 'meadows-name-card',
     target: 40000000, rankingBand: day => day === '4' ? 'Stage IV' : 'Days 1–3, 5–7' },
   'king-of-the-frost': { dayPicture: 'items/frost-stocking', dayNumberShift: [-3, 3], colourOf: 'christmas', card: 'dream-express-name-card',
-    target: 40000000, rankingBand: day => day === '7' ? 'Stage VII' : '' }
+    target: 40000000, rankingBand: day => day === '4' ? 'Stage IV' : 'Days 1–3, 5–7' }
 };
 
 // A part's targets on one line, as Kasia's wish milestones: a gift at each target, its rewards shown when tapped or

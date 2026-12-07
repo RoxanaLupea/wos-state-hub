@@ -98229,180 +98229,576 @@
     "source": "emi-wos video (guide)"
   },
   {
-    "id": "rw-king-of-the-frost-ranking-stage-vii-1-gems",
+    "id": "rw-king-of-the-frost-ranking-days-1-3-5-7-1-gems",
     "eventTypeId": "king-of-the-frost",
     "list": "ranking",
-    "band": "Stage VII",
+    "band": "Days 1–3, 5–7",
     "itemId": "gems",
     "tile": "orange",
     "quantity": 14000,
     "sortOrder": 12853,
-    "source": "emi-wos video (guide)"
+    "source": "Same as King of the Meadows' Days 1-3, 5-7 (her, 7 Dec: \"it's the same\"); ranks 1-4 seen for Stage VII in the emi-wos video (guide)"
   },
   {
-    "id": "rw-king-of-the-frost-ranking-stage-vii-1-speedup-research-1h",
+    "id": "rw-king-of-the-frost-ranking-days-1-3-5-7-1-speedup-research-1h",
     "eventTypeId": "king-of-the-frost",
     "list": "ranking",
-    "band": "Stage VII",
+    "band": "Days 1–3, 5–7",
     "itemId": "speedup-research-1h",
     "tile": "blue",
     "quantity": 7,
     "sortOrder": 12854,
-    "source": "emi-wos video (guide)"
+    "source": "Same as King of the Meadows' Days 1-3, 5-7 (her, 7 Dec: \"it's the same\"); ranks 1-4 seen for Stage VII in the emi-wos video (guide)"
   },
   {
-    "id": "rw-king-of-the-frost-ranking-stage-vii-1-speedup-construction-1h",
+    "id": "rw-king-of-the-frost-ranking-days-1-3-5-7-1-speedup-construction-1h",
     "eventTypeId": "king-of-the-frost",
     "list": "ranking",
-    "band": "Stage VII",
+    "band": "Days 1–3, 5–7",
     "itemId": "speedup-construction-1h",
     "tile": "blue",
     "quantity": 7,
     "sortOrder": 12855,
-    "source": "emi-wos video (guide)"
+    "source": "Same as King of the Meadows' Days 1-3, 5-7 (her, 7 Dec: \"it's the same\"); ranks 1-4 seen for Stage VII in the emi-wos video (guide)"
   },
   {
-    "id": "rw-king-of-the-frost-ranking-stage-vii-1-speedup-training-1h",
+    "id": "rw-king-of-the-frost-ranking-days-1-3-5-7-1-speedup-training-1h",
     "eventTypeId": "king-of-the-frost",
     "list": "ranking",
-    "band": "Stage VII",
+    "band": "Days 1–3, 5–7",
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 7,
     "sortOrder": 12856,
-    "source": "emi-wos video (guide)"
+    "source": "Same as King of the Meadows' Days 1-3, 5-7 (her, 7 Dec: \"it's the same\"); ranks 1-4 seen for Stage VII in the emi-wos video (guide)"
   },
   {
-    "id": "rw-king-of-the-frost-ranking-stage-vii-2-gems",
+    "id": "rw-king-of-the-frost-ranking-days-1-3-5-7-2-gems",
     "eventTypeId": "king-of-the-frost",
     "list": "ranking",
-    "band": "Stage VII",
+    "band": "Days 1–3, 5–7",
     "itemId": "gems",
     "tile": "orange",
     "quantity": 8500,
     "sortOrder": 12857,
-    "source": "emi-wos video (guide)"
+    "source": "Same as King of the Meadows' Days 1-3, 5-7 (her, 7 Dec: \"it's the same\"); ranks 1-4 seen for Stage VII in the emi-wos video (guide)"
   },
   {
-    "id": "rw-king-of-the-frost-ranking-stage-vii-2-speedup-research-1h",
+    "id": "rw-king-of-the-frost-ranking-days-1-3-5-7-2-speedup-research-1h",
     "eventTypeId": "king-of-the-frost",
     "list": "ranking",
-    "band": "Stage VII",
+    "band": "Days 1–3, 5–7",
     "itemId": "speedup-research-1h",
     "tile": "blue",
     "quantity": 5,
     "sortOrder": 12858,
-    "source": "emi-wos video (guide)"
+    "source": "Same as King of the Meadows' Days 1-3, 5-7 (her, 7 Dec: \"it's the same\"); ranks 1-4 seen for Stage VII in the emi-wos video (guide)"
   },
   {
-    "id": "rw-king-of-the-frost-ranking-stage-vii-2-speedup-construction-1h",
+    "id": "rw-king-of-the-frost-ranking-days-1-3-5-7-2-speedup-construction-1h",
     "eventTypeId": "king-of-the-frost",
     "list": "ranking",
-    "band": "Stage VII",
+    "band": "Days 1–3, 5–7",
     "itemId": "speedup-construction-1h",
     "tile": "blue",
     "quantity": 5,
     "sortOrder": 12859,
-    "source": "emi-wos video (guide)"
+    "source": "Same as King of the Meadows' Days 1-3, 5-7 (her, 7 Dec: \"it's the same\"); ranks 1-4 seen for Stage VII in the emi-wos video (guide)"
   },
   {
-    "id": "rw-king-of-the-frost-ranking-stage-vii-2-speedup-training-1h",
+    "id": "rw-king-of-the-frost-ranking-days-1-3-5-7-2-speedup-training-1h",
     "eventTypeId": "king-of-the-frost",
     "list": "ranking",
-    "band": "Stage VII",
+    "band": "Days 1–3, 5–7",
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 5,
     "sortOrder": 12860,
-    "source": "emi-wos video (guide)"
+    "source": "Same as King of the Meadows' Days 1-3, 5-7 (her, 7 Dec: \"it's the same\"); ranks 1-4 seen for Stage VII in the emi-wos video (guide)"
   },
   {
-    "id": "rw-king-of-the-frost-ranking-stage-vii-3-gems",
+    "id": "rw-king-of-the-frost-ranking-days-1-3-5-7-3-gems",
     "eventTypeId": "king-of-the-frost",
     "list": "ranking",
-    "band": "Stage VII",
+    "band": "Days 1–3, 5–7",
     "itemId": "gems",
     "tile": "orange",
     "quantity": 5000,
     "sortOrder": 12861,
-    "source": "emi-wos video (guide)"
+    "source": "Same as King of the Meadows' Days 1-3, 5-7 (her, 7 Dec: \"it's the same\"); ranks 1-4 seen for Stage VII in the emi-wos video (guide)"
   },
   {
-    "id": "rw-king-of-the-frost-ranking-stage-vii-3-speedup-research-1h",
+    "id": "rw-king-of-the-frost-ranking-days-1-3-5-7-3-speedup-research-1h",
     "eventTypeId": "king-of-the-frost",
     "list": "ranking",
-    "band": "Stage VII",
+    "band": "Days 1–3, 5–7",
     "itemId": "speedup-research-1h",
     "tile": "blue",
     "quantity": 4,
     "sortOrder": 12862,
-    "source": "emi-wos video (guide)"
+    "source": "Same as King of the Meadows' Days 1-3, 5-7 (her, 7 Dec: \"it's the same\"); ranks 1-4 seen for Stage VII in the emi-wos video (guide)"
   },
   {
-    "id": "rw-king-of-the-frost-ranking-stage-vii-3-speedup-construction-1h",
+    "id": "rw-king-of-the-frost-ranking-days-1-3-5-7-3-speedup-construction-1h",
     "eventTypeId": "king-of-the-frost",
     "list": "ranking",
-    "band": "Stage VII",
+    "band": "Days 1–3, 5–7",
     "itemId": "speedup-construction-1h",
     "tile": "blue",
     "quantity": 4,
     "sortOrder": 12863,
-    "source": "emi-wos video (guide)"
+    "source": "Same as King of the Meadows' Days 1-3, 5-7 (her, 7 Dec: \"it's the same\"); ranks 1-4 seen for Stage VII in the emi-wos video (guide)"
   },
   {
-    "id": "rw-king-of-the-frost-ranking-stage-vii-3-speedup-training-1h",
+    "id": "rw-king-of-the-frost-ranking-days-1-3-5-7-3-speedup-training-1h",
     "eventTypeId": "king-of-the-frost",
     "list": "ranking",
-    "band": "Stage VII",
+    "band": "Days 1–3, 5–7",
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 4,
     "sortOrder": 12864,
-    "source": "emi-wos video (guide)"
+    "source": "Same as King of the Meadows' Days 1-3, 5-7 (her, 7 Dec: \"it's the same\"); ranks 1-4 seen for Stage VII in the emi-wos video (guide)"
   },
   {
-    "id": "rw-king-of-the-frost-ranking-stage-vii-4-10-gems",
+    "id": "rw-king-of-the-frost-ranking-days-1-3-5-7-4-gems",
     "eventTypeId": "king-of-the-frost",
     "list": "ranking",
-    "band": "Stage VII",
+    "band": "Days 1–3, 5–7",
     "itemId": "gems",
     "tile": "orange",
     "quantity": 2500,
     "sortOrder": 12865,
-    "source": "emi-wos video (guide)"
+    "source": "Same as King of the Meadows' Days 1-3, 5-7 (her, 7 Dec: \"it's the same\"); ranks 1-4 seen for Stage VII in the emi-wos video (guide)"
   },
   {
-    "id": "rw-king-of-the-frost-ranking-stage-vii-4-10-speedup-research-1h",
+    "id": "rw-king-of-the-frost-ranking-days-1-3-5-7-4-speedup-research-1h",
     "eventTypeId": "king-of-the-frost",
     "list": "ranking",
-    "band": "Stage VII",
+    "band": "Days 1–3, 5–7",
     "itemId": "speedup-research-1h",
     "tile": "blue",
     "quantity": 3,
     "sortOrder": 12866,
-    "source": "emi-wos video (guide)"
+    "source": "Same as King of the Meadows' Days 1-3, 5-7 (her, 7 Dec: \"it's the same\"); ranks 1-4 seen for Stage VII in the emi-wos video (guide)"
   },
   {
-    "id": "rw-king-of-the-frost-ranking-stage-vii-4-10-speedup-construction-1h",
+    "id": "rw-king-of-the-frost-ranking-days-1-3-5-7-4-speedup-construction-1h",
     "eventTypeId": "king-of-the-frost",
     "list": "ranking",
-    "band": "Stage VII",
+    "band": "Days 1–3, 5–7",
     "itemId": "speedup-construction-1h",
     "tile": "blue",
     "quantity": 3,
     "sortOrder": 12867,
-    "source": "emi-wos video (guide)"
+    "source": "Same as King of the Meadows' Days 1-3, 5-7 (her, 7 Dec: \"it's the same\"); ranks 1-4 seen for Stage VII in the emi-wos video (guide)"
   },
   {
-    "id": "rw-king-of-the-frost-ranking-stage-vii-4-10-speedup-training-1h",
+    "id": "rw-king-of-the-frost-ranking-days-1-3-5-7-4-speedup-training-1h",
     "eventTypeId": "king-of-the-frost",
     "list": "ranking",
-    "band": "Stage VII",
+    "band": "Days 1–3, 5–7",
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 3,
     "sortOrder": 12868,
-    "source": "emi-wos video (guide)"
+    "source": "Same as King of the Meadows' Days 1-3, 5-7 (her, 7 Dec: \"it's the same\"); ranks 1-4 seen for Stage VII in the emi-wos video (guide)"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-days-1-3-5-7-5-gems",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Days 1–3, 5–7",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 12869,
+    "source": "Same as King of the Meadows' Days 1-3, 5-7 (her, 7 Dec: \"it's the same\"); ranks 1-4 seen for Stage VII in the emi-wos video (guide)"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-days-1-3-5-7-5-speedup-research-1h",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Days 1–3, 5–7",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 12870,
+    "source": "Same as King of the Meadows' Days 1-3, 5-7 (her, 7 Dec: \"it's the same\"); ranks 1-4 seen for Stage VII in the emi-wos video (guide)"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-days-1-3-5-7-5-speedup-construction-1h",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Days 1–3, 5–7",
+    "itemId": "speedup-construction-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 12871,
+    "source": "Same as King of the Meadows' Days 1-3, 5-7 (her, 7 Dec: \"it's the same\"); ranks 1-4 seen for Stage VII in the emi-wos video (guide)"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-days-1-3-5-7-5-speedup-training-1h",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Days 1–3, 5–7",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 2,
+    "sortOrder": 12872,
+    "source": "Same as King of the Meadows' Days 1-3, 5-7 (her, 7 Dec: \"it's the same\"); ranks 1-4 seen for Stage VII in the emi-wos video (guide)"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-1-gems",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 20000,
+    "sortOrder": 12873,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-1-speedup-research-1h",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 12,
+    "sortOrder": 12874,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-1-gold-key",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 3,
+    "sortOrder": 12875,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-1-custom-resource-chest-2",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "custom-resource-chest-2",
+    "tile": "blue",
+    "quantity": 100,
+    "sortOrder": 12876,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-2-gems",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 12000,
+    "sortOrder": 12877,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-2-speedup-research-1h",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 9,
+    "sortOrder": 12878,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-2-gold-key",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 2,
+    "sortOrder": 12879,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-2-custom-resource-chest-2",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "custom-resource-chest-2",
+    "tile": "blue",
+    "quantity": 90,
+    "sortOrder": 12880,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-3-gems",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 7500,
+    "sortOrder": 12881,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-3-speedup-research-1h",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 8,
+    "sortOrder": 12882,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-3-gold-key",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 2,
+    "sortOrder": 12883,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-3-custom-resource-chest-2",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "custom-resource-chest-2",
+    "tile": "blue",
+    "quantity": 85,
+    "sortOrder": 12884,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-4-gems",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 4500,
+    "sortOrder": 12885,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-4-speedup-research-1h",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 7,
+    "sortOrder": 12886,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-4-gold-key",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 12887,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-4-custom-resource-chest-2",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "custom-resource-chest-2",
+    "tile": "blue",
+    "quantity": 80,
+    "sortOrder": 12888,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-5-gems",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 2500,
+    "sortOrder": 12889,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-5-speedup-research-1h",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 6,
+    "sortOrder": 12890,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-5-gold-key",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 12891,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-5-custom-resource-chest-2",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "custom-resource-chest-2",
+    "tile": "blue",
+    "quantity": 75,
+    "sortOrder": 12892,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-6-gems",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "gems",
+    "tile": "orange",
+    "quantity": 1500,
+    "sortOrder": 12893,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-6-speedup-research-1h",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 5,
+    "sortOrder": 12894,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-6-gold-key",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 12895,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-6-custom-resource-chest-2",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "custom-resource-chest-2",
+    "tile": "blue",
+    "quantity": 70,
+    "sortOrder": 12896,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-7-gems",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 800,
+    "sortOrder": 12897,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-7-speedup-research-1h",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 4,
+    "sortOrder": 12898,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-7-gold-key",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 12899,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-7-custom-resource-chest-2",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "custom-resource-chest-2",
+    "tile": "blue",
+    "quantity": 60,
+    "sortOrder": 12900,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-8-gems",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 400,
+    "sortOrder": 12901,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-8-speedup-research-1h",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 3,
+    "sortOrder": 12902,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-8-gold-key",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "gold-key",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 12903,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
+  },
+  {
+    "id": "rw-king-of-the-frost-ranking-stage-iv-8-custom-resource-chest-2",
+    "eventTypeId": "king-of-the-frost",
+    "list": "ranking",
+    "band": "Stage IV",
+    "itemId": "custom-resource-chest-2",
+    "tile": "blue",
+    "quantity": 50,
+    "sortOrder": 12904,
+    "source": "Same as King of the Meadows' Stage IV (her, 7 Dec: \"it's the same\")"
   },
   {
     "id": "rw-king-of-the-frost-ranking-total-1-dream-express-name-card",
@@ -98412,7 +98808,7 @@
     "itemId": "dream-express-name-card",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12869,
+    "sortOrder": 12905,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98423,7 +98819,7 @@
     "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 100,
-    "sortOrder": 12870,
+    "sortOrder": 12906,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98434,7 +98830,7 @@
     "itemId": "gems",
     "tile": "orange",
     "quantity": 40000,
-    "sortOrder": 12871,
+    "sortOrder": 12907,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98445,7 +98841,7 @@
     "itemId": "speedup-general-1h",
     "tile": "blue",
     "quantity": 30,
-    "sortOrder": 12872,
+    "sortOrder": 12908,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98456,7 +98852,7 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 15,
-    "sortOrder": 12873,
+    "sortOrder": 12909,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98467,7 +98863,7 @@
     "itemId": "dream-express-name-card",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12874,
+    "sortOrder": 12910,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98478,7 +98874,7 @@
     "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 50,
-    "sortOrder": 12875,
+    "sortOrder": 12911,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98489,7 +98885,7 @@
     "itemId": "gems",
     "tile": "orange",
     "quantity": 24000,
-    "sortOrder": 12876,
+    "sortOrder": 12912,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98500,7 +98896,7 @@
     "itemId": "speedup-general-1h",
     "tile": "blue",
     "quantity": 20,
-    "sortOrder": 12877,
+    "sortOrder": 12913,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98511,7 +98907,7 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 10,
-    "sortOrder": 12878,
+    "sortOrder": 12914,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98522,7 +98918,7 @@
     "itemId": "dream-express-name-card",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12879,
+    "sortOrder": 12915,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98533,7 +98929,7 @@
     "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 25,
-    "sortOrder": 12880,
+    "sortOrder": 12916,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98544,7 +98940,7 @@
     "itemId": "gems",
     "tile": "orange",
     "quantity": 14400,
-    "sortOrder": 12881,
+    "sortOrder": 12917,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98555,7 +98951,7 @@
     "itemId": "speedup-general-1h",
     "tile": "blue",
     "quantity": 18,
-    "sortOrder": 12882,
+    "sortOrder": 12918,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98566,7 +98962,7 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 9,
-    "sortOrder": 12883,
+    "sortOrder": 12919,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98577,7 +98973,7 @@
     "itemId": "dream-express-name-card",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12884,
+    "sortOrder": 12920,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98588,7 +98984,7 @@
     "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 15,
-    "sortOrder": 12885,
+    "sortOrder": 12921,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98599,7 +98995,7 @@
     "itemId": "gems",
     "tile": "orange",
     "quantity": 9000,
-    "sortOrder": 12886,
+    "sortOrder": 12922,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98610,7 +99006,7 @@
     "itemId": "speedup-general-1h",
     "tile": "blue",
     "quantity": 14,
-    "sortOrder": 12887,
+    "sortOrder": 12923,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98621,7 +99017,7 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 7,
-    "sortOrder": 12888,
+    "sortOrder": 12924,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98632,7 +99028,7 @@
     "itemId": "dream-express-name-card",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12889,
+    "sortOrder": 12925,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98643,7 +99039,7 @@
     "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 10,
-    "sortOrder": 12890,
+    "sortOrder": 12926,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98654,7 +99050,7 @@
     "itemId": "gems",
     "tile": "orange",
     "quantity": 4000,
-    "sortOrder": 12891,
+    "sortOrder": 12927,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98665,7 +99061,7 @@
     "itemId": "speedup-general-1h",
     "tile": "blue",
     "quantity": 10,
-    "sortOrder": 12892,
+    "sortOrder": 12928,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98676,7 +99072,7 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 5,
-    "sortOrder": 12893,
+    "sortOrder": 12929,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98687,7 +99083,7 @@
     "itemId": "dream-express-name-card-7d",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12894,
+    "sortOrder": 12930,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98698,7 +99094,7 @@
     "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 8,
-    "sortOrder": 12895,
+    "sortOrder": 12931,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98709,7 +99105,7 @@
     "itemId": "gems",
     "tile": "orange",
     "quantity": 3000,
-    "sortOrder": 12896,
+    "sortOrder": 12932,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98720,7 +99116,7 @@
     "itemId": "speedup-general-1h",
     "tile": "blue",
     "quantity": 8,
-    "sortOrder": 12897,
+    "sortOrder": 12933,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98731,7 +99127,7 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 4,
-    "sortOrder": 12898,
+    "sortOrder": 12934,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98742,7 +99138,7 @@
     "itemId": "dream-express-name-card-3d",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12899,
+    "sortOrder": 12935,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98753,7 +99149,7 @@
     "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 5,
-    "sortOrder": 12900,
+    "sortOrder": 12936,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98764,7 +99160,7 @@
     "itemId": "gems",
     "tile": "orange",
     "quantity": 2000,
-    "sortOrder": 12901,
+    "sortOrder": 12937,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98775,7 +99171,7 @@
     "itemId": "speedup-general-1h",
     "tile": "blue",
     "quantity": 6,
-    "sortOrder": 12902,
+    "sortOrder": 12938,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98786,7 +99182,7 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 3,
-    "sortOrder": 12903,
+    "sortOrder": 12939,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98796,7 +99192,7 @@
     "itemId": "lucky-hero-gear-chest",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12904,
+    "sortOrder": 12940,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98806,7 +99202,7 @@
     "itemId": "snow-globe-unnamed",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12905,
+    "sortOrder": 12941,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98816,7 +99212,7 @@
     "itemId": "pet-advancement-materials-custom-chest",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12906,
+    "sortOrder": 12942,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98826,7 +99222,7 @@
     "itemId": "dream-express-nameplate",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12907,
+    "sortOrder": 12943,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98836,7 +99232,7 @@
     "itemId": "good-buddy-emote",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12908,
+    "sortOrder": 12944,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98846,7 +99242,7 @@
     "itemId": "fire-crystal",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12909,
+    "sortOrder": 12945,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98856,7 +99252,7 @@
     "itemId": "mithril",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12910,
+    "sortOrder": 12946,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98866,7 +99262,7 @@
     "itemId": "common-expert-sigil",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12911,
+    "sortOrder": 12947,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98876,7 +99272,7 @@
     "itemId": "sail-of-conquest",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12912,
+    "sortOrder": 12948,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98886,7 +99282,7 @@
     "itemId": "book-of-knowledge",
     "tile": "orange",
     "quantity": 100,
-    "sortOrder": 12913,
+    "sortOrder": 12949,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98896,7 +99292,7 @@
     "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12914,
+    "sortOrder": 12950,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98906,7 +99302,7 @@
     "itemId": "lucky-hero-gear-chest",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12915,
+    "sortOrder": 12951,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98916,7 +99312,7 @@
     "itemId": "essence-stones",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12916,
+    "sortOrder": 12952,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98926,7 +99322,7 @@
     "itemId": "gold-lock-chest-unnamed",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12917,
+    "sortOrder": 12953,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98936,7 +99332,7 @@
     "itemId": "design-plans",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12918,
+    "sortOrder": 12954,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98946,7 +99342,7 @@
     "itemId": "charm-secrets",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12919,
+    "sortOrder": 12955,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98956,7 +99352,7 @@
     "itemId": "charm-design",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12920,
+    "sortOrder": 12956,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98966,7 +99362,7 @@
     "itemId": "charm-guide",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12921,
+    "sortOrder": 12957,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98976,7 +99372,7 @@
     "itemId": "speedup-general-1h",
     "tile": "blue",
     "quantity": 1,
-    "sortOrder": 12922,
+    "sortOrder": 12958,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98986,7 +99382,7 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 1,
-    "sortOrder": 12923,
+    "sortOrder": 12959,
     "source": "emi-wos video (guide)"
   },
   {
@@ -98996,7 +99392,7 @@
     "itemId": "iron-10k",
     "tile": "blue",
     "quantity": 15,
-    "sortOrder": 12924,
+    "sortOrder": 12960,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99006,7 +99402,7 @@
     "itemId": "coal-10k",
     "tile": "blue",
     "quantity": 55,
-    "sortOrder": 12925,
+    "sortOrder": 12961,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99016,7 +99412,7 @@
     "itemId": "meat-10k",
     "tile": "blue",
     "quantity": 270,
-    "sortOrder": 12926,
+    "sortOrder": 12962,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99026,7 +99422,7 @@
     "itemId": "meat-10k",
     "tile": "blue",
     "quantity": 270,
-    "sortOrder": 12927,
+    "sortOrder": 12963,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99036,7 +99432,7 @@
     "itemId": "wood-10k",
     "tile": "blue",
     "quantity": 270,
-    "sortOrder": 12928,
+    "sortOrder": 12964,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99046,7 +99442,7 @@
     "itemId": "coal-10k",
     "tile": "blue",
     "quantity": 55,
-    "sortOrder": 12929,
+    "sortOrder": 12965,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99056,7 +99452,7 @@
     "itemId": "meat-10k",
     "tile": "blue",
     "quantity": 270,
-    "sortOrder": 12930,
+    "sortOrder": 12966,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99066,7 +99462,7 @@
     "itemId": "coal-10k",
     "tile": "blue",
     "quantity": 55,
-    "sortOrder": 12931,
+    "sortOrder": 12967,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99076,7 +99472,7 @@
     "itemId": "iron-10k",
     "tile": "blue",
     "quantity": 15,
-    "sortOrder": 12932,
+    "sortOrder": 12968,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99086,7 +99482,7 @@
     "itemId": "coal-10k",
     "tile": "blue",
     "quantity": 55,
-    "sortOrder": 12933,
+    "sortOrder": 12969,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99096,7 +99492,7 @@
     "itemId": "wood-10k",
     "tile": "blue",
     "quantity": 270,
-    "sortOrder": 12934,
+    "sortOrder": 12970,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99106,7 +99502,7 @@
     "itemId": "wood-10k",
     "tile": "blue",
     "quantity": 270,
-    "sortOrder": 12935,
+    "sortOrder": 12971,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99116,7 +99512,7 @@
     "itemId": "iron-10k",
     "tile": "blue",
     "quantity": 15,
-    "sortOrder": 12936,
+    "sortOrder": 12972,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99126,7 +99522,7 @@
     "itemId": "coal-10k",
     "tile": "blue",
     "quantity": 55,
-    "sortOrder": 12937,
+    "sortOrder": 12973,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99136,7 +99532,7 @@
     "itemId": "meat-10k",
     "tile": "blue",
     "quantity": 270,
-    "sortOrder": 12938,
+    "sortOrder": 12974,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99146,7 +99542,7 @@
     "itemId": "ice-orb",
     "tile": "orange",
     "quantity": 8,
-    "sortOrder": 12939,
+    "sortOrder": 12975,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99156,7 +99552,7 @@
     "itemId": "fire-crystal",
     "tile": "orange",
     "quantity": 40,
-    "sortOrder": 12940,
+    "sortOrder": 12976,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99166,7 +99562,7 @@
     "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 2,
-    "sortOrder": 12941,
+    "sortOrder": 12977,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99176,7 +99572,7 @@
     "itemId": "gems-1000",
     "tile": "orange",
     "quantity": 2,
-    "sortOrder": 12942,
+    "sortOrder": 12978,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99186,7 +99582,7 @@
     "itemId": "ice-orb",
     "tile": "orange",
     "quantity": 2,
-    "sortOrder": 12943,
+    "sortOrder": 12979,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99196,7 +99592,7 @@
     "itemId": "fire-crystal",
     "tile": "orange",
     "quantity": 5,
-    "sortOrder": 12944,
+    "sortOrder": 12980,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99206,7 +99602,7 @@
     "itemId": "gold-key",
     "tile": "purple",
     "quantity": 1,
-    "sortOrder": 12945,
+    "sortOrder": 12981,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99216,7 +99612,7 @@
     "itemId": "gems-1000",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12946,
+    "sortOrder": 12982,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99226,7 +99622,7 @@
     "itemId": "chief-gear-materials-chest",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12947,
+    "sortOrder": 12983,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99236,7 +99632,7 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 4,
-    "sortOrder": 12948,
+    "sortOrder": 12984,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99246,7 +99642,7 @@
     "itemId": "speedup-healing-1h",
     "tile": "blue",
     "quantity": 4,
-    "sortOrder": 12949,
+    "sortOrder": 12985,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99256,7 +99652,7 @@
     "itemId": "gems-1000",
     "tile": "orange",
     "quantity": 2,
-    "sortOrder": 12950,
+    "sortOrder": 12986,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99266,7 +99662,7 @@
     "itemId": "gold-key",
     "tile": "purple",
     "quantity": 5,
-    "sortOrder": 12951,
+    "sortOrder": 12987,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99276,7 +99672,7 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 5,
-    "sortOrder": 12952,
+    "sortOrder": 12988,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99286,7 +99682,7 @@
     "itemId": "speedup-healing-1h",
     "tile": "blue",
     "quantity": 5,
-    "sortOrder": 12953,
+    "sortOrder": 12989,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99296,7 +99692,7 @@
     "itemId": "gems-1000",
     "tile": "orange",
     "quantity": 3,
-    "sortOrder": 12954,
+    "sortOrder": 12990,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99306,7 +99702,7 @@
     "itemId": "mythic-exploration-manual",
     "tile": "orange",
     "quantity": 5,
-    "sortOrder": 12955,
+    "sortOrder": 12991,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99316,7 +99712,7 @@
     "itemId": "speedup-research-1h",
     "tile": "blue",
     "quantity": 6,
-    "sortOrder": 12956,
+    "sortOrder": 12992,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99326,7 +99722,7 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 6,
-    "sortOrder": 12957,
+    "sortOrder": 12993,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99336,7 +99732,7 @@
     "itemId": "speedup-healing-1h",
     "tile": "blue",
     "quantity": 6,
-    "sortOrder": 12958,
+    "sortOrder": 12994,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99346,7 +99742,7 @@
     "itemId": "mythic-expedition-skill-manual",
     "tile": "orange",
     "quantity": 5,
-    "sortOrder": 12959,
+    "sortOrder": 12995,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99356,7 +99752,7 @@
     "itemId": "speedup-general-1h",
     "tile": "blue",
     "quantity": 8,
-    "sortOrder": 12960,
+    "sortOrder": 12996,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99366,7 +99762,7 @@
     "itemId": "speedup-research-1h",
     "tile": "blue",
     "quantity": 8,
-    "sortOrder": 12961,
+    "sortOrder": 12997,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99376,7 +99772,7 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 8,
-    "sortOrder": 12962,
+    "sortOrder": 12998,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99386,7 +99782,7 @@
     "itemId": "speedup-healing-1h",
     "tile": "blue",
     "quantity": 8,
-    "sortOrder": 12963,
+    "sortOrder": 12999,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99396,7 +99792,7 @@
     "itemId": "aurora-express",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12964,
+    "sortOrder": 13000,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99406,7 +99802,7 @@
     "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 2,
-    "sortOrder": 12965,
+    "sortOrder": 13001,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99416,7 +99812,7 @@
     "itemId": "speedup-research-1h",
     "tile": "blue",
     "quantity": 10,
-    "sortOrder": 12966,
+    "sortOrder": 13002,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99426,7 +99822,7 @@
     "itemId": "speedup-training-1h",
     "tile": "blue",
     "quantity": 10,
-    "sortOrder": 12967,
+    "sortOrder": 13003,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99437,7 +99833,7 @@
     "itemId": "ice-orb",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12968,
+    "sortOrder": 13004,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99448,7 +99844,7 @@
     "itemId": "ice-orb",
     "tile": "orange",
     "quantity": 3,
-    "sortOrder": 12969,
+    "sortOrder": 13005,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99459,7 +99855,7 @@
     "itemId": "essence-stones",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12970,
+    "sortOrder": 13006,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99470,7 +99866,7 @@
     "itemId": "lucky-hero-gear-chest",
     "tile": "orange",
     "quantity": 2,
-    "sortOrder": 12971,
+    "sortOrder": 13007,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99481,7 +99877,7 @@
     "itemId": "enhancement-xp-component",
     "tile": "orange",
     "quantity": 2,
-    "sortOrder": 12972,
+    "sortOrder": 13008,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99492,7 +99888,7 @@
     "itemId": "enhancement-xp-component",
     "tile": "orange",
     "quantity": 5,
-    "sortOrder": 12973,
+    "sortOrder": 13009,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99503,7 +99899,7 @@
     "itemId": "gems-100",
     "tile": "orange",
     "quantity": 5,
-    "sortOrder": 12974,
+    "sortOrder": 13010,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99514,7 +99910,7 @@
     "itemId": "gems-1000",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12975,
+    "sortOrder": 13011,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99525,7 +99921,7 @@
     "itemId": "speedup-general-3h",
     "tile": "purple",
     "quantity": 1,
-    "sortOrder": 12976,
+    "sortOrder": 13012,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99536,7 +99932,7 @@
     "itemId": "speedup-general-8h",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12977,
+    "sortOrder": 13013,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99547,7 +99943,7 @@
     "itemId": "lucky-hero-gear-chest",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12978,
+    "sortOrder": 13014,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99558,7 +99954,7 @@
     "itemId": "essence-stones",
     "tile": "orange",
     "quantity": 2,
-    "sortOrder": 12979,
+    "sortOrder": 13015,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99569,7 +99965,7 @@
     "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12980,
+    "sortOrder": 13016,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99580,7 +99976,7 @@
     "itemId": "mythic-general-hero-shard",
     "tile": "orange",
     "quantity": 2,
-    "sortOrder": 12981,
+    "sortOrder": 13017,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99591,7 +99987,7 @@
     "itemId": "winters-marvel",
     "tile": "orange",
     "quantity": 1,
-    "sortOrder": 12982,
+    "sortOrder": 13018,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99602,7 +99998,7 @@
     "itemId": "speedup-general-1h",
     "tile": "blue",
     "quantity": 10,
-    "sortOrder": 12983,
+    "sortOrder": 13019,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99613,7 +100009,7 @@
     "itemId": "vip-points",
     "tile": "blue",
     "quantity": 400,
-    "sortOrder": 12984,
+    "sortOrder": 13020,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99624,7 +100020,7 @@
     "itemId": "meat-10k",
     "tile": "blue",
     "quantity": 1000,
-    "sortOrder": 12985,
+    "sortOrder": 13021,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99635,7 +100031,7 @@
     "itemId": "wood-10k",
     "tile": "blue",
     "quantity": 1000,
-    "sortOrder": 12986,
+    "sortOrder": 13022,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99647,7 +100043,7 @@
     "itemId": "top-up-points",
     "tile": "none",
     "quantity": 5000,
-    "sortOrder": 12987,
+    "sortOrder": 13023,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99658,7 +100054,7 @@
     "itemId": "ice-orb",
     "tile": "orange",
     "quantity": 3,
-    "sortOrder": 12988,
+    "sortOrder": 13024,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99669,7 +100065,7 @@
     "itemId": "vip-points",
     "tile": "blue",
     "quantity": 5,
-    "sortOrder": 12989,
+    "sortOrder": 13025,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99680,7 +100076,7 @@
     "itemId": "meat-10k",
     "tile": "blue",
     "quantity": 1,
-    "sortOrder": 12990,
+    "sortOrder": 13026,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99691,7 +100087,7 @@
     "itemId": "wood-10k",
     "tile": "blue",
     "quantity": 1,
-    "sortOrder": 12991,
+    "sortOrder": 13027,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99702,7 +100098,7 @@
     "itemId": "coal-10k",
     "tile": "blue",
     "quantity": 1,
-    "sortOrder": 12992,
+    "sortOrder": 13028,
     "source": "emi-wos video (guide)"
   },
   {
@@ -99714,7 +100110,7 @@
     "itemId": "top-up-points",
     "tile": "none",
     "quantity": 500,
-    "sortOrder": 12993,
+    "sortOrder": 13029,
     "source": "emi-wos video (guide)"
   }
 ]
