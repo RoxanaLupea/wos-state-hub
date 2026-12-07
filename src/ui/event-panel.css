@@ -952,6 +952,8 @@
   border-radius: 16%; container-type: inline-size; }
 .event-folds .club-cell > .reward-tile .tile-top { font-size: 16cqw; }
 .event-folds .club-level { justify-content: center; padding-right: 0; font-size: calc(var(--club-tile) * 0.36); }
+/* Holiday Greetings' day labels a size up (her, 6 Dec: "Text on the days is too small"). */
+.event-folds .club-grid.two .club-level { font-size: calc(var(--club-tile) * 0.42); }
 /* One label size on a screen, the one the widest label anywhere fits (KoI's "301–500"), so every list in every event
    reads the same (Roxanne, 29 Nov: "the text from the gifts has to be the same everywhere too", then "A of course"):
    12.5 px on a phone, 11 px on a computer. */
