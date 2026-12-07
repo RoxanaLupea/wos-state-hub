@@ -1052,9 +1052,9 @@ function fortressBoardMarkup(): string {
   const side = (step: number, label: string, icon: string, where: string) =>
     `<div class="fort-phase-side ${where}"><button type="button" class="step-arrow" data-fortress-step="${step}"` +
     ` aria-label="${label}">${icon}</button>${computerWayBack.includes(where === 'left' ? 'on-left' : 'on-right') ? computerWayBack : ''}</div>`;
-  return '<div class="fort-phase-row">' + side(-1, 'Phase before', ARROW_LEFT, 'left') +
+  return '<div class="fort-phases"><div class="fort-phase-row">' + side(-1, 'Phase before', ARROW_LEFT, 'left') +
     card(pickedDay - 7, true, 'before') + card(pickedDay, false, 'picked') + card(pickedDay + 7, true, 'after') +
-    side(1, 'Phase after', ARROW_RIGHT, 'right') + wayBack(0, 'phone') + '</div>';
+    side(1, 'Phase after', ARROW_RIGHT, 'right') + wayBack(0, 'phone') + '</div></div>';
 }
 
 function fortProblemLine(): string {
@@ -2654,6 +2654,9 @@ function drawPage(app: HTMLElement): void {
       `${sectionNav(view.openPage, subPage, pageControls(view.openPage, subPage), currentEventTypeId(), isAdmin(person),
         seesAsGuest(person))}` +
       `${built || pagePlan(view.openPage, subPage)}</main>`;
+    // Fortress Phase is sized from the room under the tabs: how far down its row starts (fortress.css, --tile).
+    const fortRow = app.querySelector<HTMLElement>('.fort-phase-row');
+    if (fortRow) fortRow.style.setProperty('--fort-above', Math.round(fortRow.getBoundingClientRect().top + window.scrollY) + 'px');
     if (typing) {
       const box = Array.from(app.querySelectorAll<HTMLInputElement>(`[data-compare-state="${typing.index}"]`))
         .find(one => one.offsetParent !== null);

@@ -305,9 +305,20 @@
 .fort-phase-row { position: relative; padding-bottom: 0; }
 
 .fort-phase-row .fort-board:not(.glass) { --spots-width: 100%; }
+/* The page's own width (it is narrower than a big screen), which the Phase page is sized from. */
+.fort-phases { container-type: inline-size; }
 @media (min-width: 1000px) {
+  /* One unit, --tile (a fort's picture), sizes everything on the page: cards, gaps, paddings, words, pills, arrows and
+     the way back. It comes from the room under the tabs, its height and its width, with no limits, so every screen
+     shows the same picture, only bigger or smaller (Roxanne, 7 Dec: "they should look the same at any resolution").
+     --fort-height and --fort-width are how many tiles the whole row takes each way; the room's height is the screen's
+     less what sits above the row (--fort-above, set by fortress-fit in main.ts) and a margin under it. */
   .fort-phase-row {
-    grid-template-columns: 80px minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr) 80px; align-items: center; gap: 0 18px;
+    --fort-height: 8.9; --fort-width: 20.6;
+    --tile: min(calc((100vh - var(--fort-above, 120px) - 24px) / var(--fort-height)), calc(100cqw / var(--fort-width)));
+    --fort-column: calc(var(--tile) * 1.45);
+    grid-template-columns: calc(var(--tile) * 1.25) auto auto auto calc(var(--tile) * 1.25);
+    justify-content: center; align-items: center; gap: 0 calc(var(--tile) * 0.28);
     margin: 0;
   }
   /* Each arrow with the way back under it, as on the Transfers Timeline: the arrow in the middle of the cards' height,
@@ -315,9 +326,11 @@
   .fort-phase-side { display: flex; justify-content: center; position: relative; grid-row: 1; }
   .fort-phase-side.left { grid-column: 1; }
   .fort-phase-side.right { grid-column: 5; }
-  .fort-phase-side .step-arrow { display: inline-flex; }
-  .fort-phase-side .next-transfer-tab { position: absolute; top: calc(100% + 10px); left: 50%; right: auto; bottom: auto;
-    width: max-content; transform: translateX(-50%); }
+  .fort-phase-side .step-arrow { display: inline-flex; width: calc(var(--tile) * 0.47); height: calc(var(--tile) * 0.47); }
+  .fort-phase-side .step-arrow svg { width: calc(var(--tile) * 0.34); height: calc(var(--tile) * 0.34); }
+  .fort-phase-side .next-transfer-tab { position: absolute; top: calc(100% + var(--tile) * 0.16); left: 50%; right: auto; bottom: auto;
+    width: max-content; transform: translateX(-50%);
+    min-height: calc(var(--tile) * 0.47); padding: 0 calc(var(--tile) * 0.16); font-size: calc(var(--tile) * 0.19); }
   .fort-phase-card.before, .fort-phase-card.picked, .fort-phase-card.after { grid-row: 1; }
   .fort-phase-card.before { grid-column: 2; }
   .fort-phase-card.picked { grid-column: 3; }
@@ -325,13 +338,28 @@
   .fort-phase-row > .next-transfer-tab[data-shown="phone"] { display: none; }
   .fort-phase-card.before, .fort-phase-card.after { display: block; zoom: 0.8; opacity: 0.75; transition: opacity .15s; }
   @media (hover: hover) { .fort-phase-card.before:hover, .fort-phase-card.after:hover { opacity: 0.95; } }
-  /* The picked card fits the screen's height: its tiles shrink with the height, and the space between the lines of
-     buildings is tighter. Three cards side by side take the phone's pill size, so a building that changed hands keeps
-     both pills in its column. */
-  .fort-phase-row .fort-board:not(.glass) { --pill-width: 34px; --pill-text: 11px; gap: 8px; }
-  .fort-phase-row .fort-spots { --tile-size: clamp(40px, calc((100vh - 460px) / 4), 64px); gap: 10px 6px; }
-  .fort-phase-row .fort-spot-holders { gap: 3px; }
-  .fort-phase-row .fort-spot-arrow { font-size: 13px; }
+  .fort-phase-row .fort-phase-card {
+    width: calc(4 * var(--fort-column) + var(--tile) * 0.3 + var(--tile) * 0.44);
+    padding: 0 calc(var(--tile) * 0.22) calc(var(--tile) * 0.28); border-radius: calc(var(--tile) * 0.28);
+  }
+  .fort-phase-row .fort-board:not(.glass) {
+    --pill-width: calc(var(--tile) * 0.53); --pill-text: calc(var(--tile) * 0.17); gap: calc(var(--tile) * 0.12);
+    --column: var(--fort-column); --spots-width: calc(4 * var(--fort-column) + var(--tile) * 0.3);
+  }
+  .fort-phase-row .fort-spots { --tile-size: var(--tile); gap: calc(var(--tile) * 0.16) calc(var(--tile) * 0.1); }
+  .fort-phase-row .fort-spots .fort-spot { row-gap: calc(var(--tile) * 0.05); }
+  .fort-phase-row .fort-spot-name { font-size: calc(var(--tile) * 0.22); }
+  .fort-phase-row .fort-spot-tag { padding: calc(var(--tile) * 0.03) 0; }
+  .fort-phase-row .fort-spot-holders { gap: calc(var(--tile) * 0.05); }
+  .fort-phase-row .fort-spot-arrow { font-size: calc(var(--tile) * 0.2); }
+  .fort-phase-row .fort-phase-title {
+    margin: 0 calc(var(--tile) * -0.22) calc(var(--tile) * 0.1); padding: calc(var(--tile) * 0.16) calc(var(--tile) * 0.22) calc(var(--tile) * 0.14);
+    font-size: calc(var(--tile) * 0.235);
+  }
+  .fort-phase-row .fort-phase-text { gap: calc(var(--tile) * 0.05); }
+  .fort-phase-row .fort-phase-title small { font-size: calc(var(--tile) * 0.19); }
+  .fort-phase-row .fort-phase-pin { left: calc(var(--tile) * 0.22); }
+  .fort-phase-row .fort-phase-pin .pin-icon { width: calc(var(--tile) * 0.44); height: calc(var(--tile) * 0.44); }
 }
 /* On a phone the way back floats over the card and fades 2 seconds after the phase changes, as on the Transfers
    Timeline. */
