@@ -1,6 +1,6 @@
 -- Who may change what, by role. Replaces access-while-solo.sql once sign-in is open to
 -- everyone. Run it only after the owner's own role is in account_roles, or nobody can
--- change anything. Safe to run again.
+-- change anything. Safe to run again. Then run access-guests.sql, which closes most of these to guests.
 --
 -- owner             sets event dates and repeats
 -- admin             can edit anything (the owner counts as an admin)

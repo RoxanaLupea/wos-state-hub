@@ -40,8 +40,8 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 - What a guest sees (her, 7 Dec: "the site is public"): calendar with only the event info and packs (no state
   times, legions or results); Fortress only the week/season rewards, no alliance attached; Transfers only the
-  timeline; no current event (SvS, Tyrant, TAL); State without leaderboards; no My alliance; no Map. Asked her
-  whether the database hides the same from signed-out visitors (today they can read results, times and forts).
+  timeline; no current event (SvS, Tyrant, TAL); State without leaderboards; no My alliance; no Map. Database
+  done 7 Dec on her yes (supabase/access-guests.sql). Next: the pages for guests.
 - SvS 5 Dec against 1453 complete (6 Dec): prep (Day I from the game, the rest from WoS Oracle), castle won, Supreme
   President Jazz [TOP]; transfer managers set for 11 Oct, 8 Nov, 6 Dec. Results she sends are written straight into
   the database with everything the site's editor does when it saves (her, 6 Dec). Asked her where she sees the
