@@ -3300,21 +3300,29 @@ function handleClicks(event: MouseEvent): void {
     return;
   }
 
-  // A row's arrow opens or closes its points, any number of them at once. Only that
-  // fold changes: nothing is redrawn, so the panel does not move. What is open is
-  // kept, so a later redraw leaves it open.
-  const pointsArrow = target.closest('.tree-arrow');
-  if (pointsArrow) {
+  // A timeline row with an arrow opens or closes from anywhere between its words and its arrow, and works as an
+  // accordion: opening one closes the one open before (her, 7 Dec: "Close the last one, open the new one ... they
+  // should open from the entire row ... If we tap on the left side, nothing happens"). Only the folds change:
+  // nothing is redrawn, so the panel does not move. What is open is kept, so a later redraw leaves it open.
+  const foldRow = target.closest('.plan-tip, form.svs-opponent, .svs-opponent-actions')
+    ? null : target.closest<HTMLElement>('details[data-points-key] > summary');
+  if (foldRow) {
     event.preventDefault();
-    const fold = pointsArrow.closest<HTMLDetailsElement>('details[data-points-key]');
-    if (fold) {
-      const key = fold.dataset.pointsKey as string;
-      fold.open = !fold.open;
-      if (fold.open) view.openPointRows.add(key);
-      else view.openPointRows.delete(key);
-      // The rows below moved: the dots between marked points (the shop's extra day) are placed again.
-      layOutTimelineDots(fold.closest('.event-page') ?? document);
+    const fold = foldRow.parentElement as HTMLDetailsElement;
+    const words = foldRow.querySelector('.tree-label');
+    if (!words || event.clientX < words.getBoundingClientRect().left) return;
+    const opening = !fold.open;
+    if (opening) {
+      for (const other of Array.from((fold.closest('.event-tree') ?? document).querySelectorAll<HTMLDetailsElement>('details[data-points-key][open]'))) {
+        other.open = false;
+        view.openPointRows.delete(other.dataset.pointsKey as string);
+      }
     }
+    fold.open = opening;
+    if (opening) view.openPointRows.add(fold.dataset.pointsKey as string);
+    else view.openPointRows.delete(fold.dataset.pointsKey as string);
+    // The rows below moved: the dots between marked points (the shop's extra day) are placed again.
+    layOutTimelineDots(fold.closest('.event-page') ?? document);
     return;
   }
 
