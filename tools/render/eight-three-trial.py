@@ -222,12 +222,20 @@ TRIAL = BASE + f"""
     column-gap: 1rem; align-items: start; flex: 1 1 auto; min-height: 0; margin-top: 0; }}
   /* The second row (her, 7 Dec): each area's title, written like the tabs, its buttons ending where the area ends. */
   html body .fp-head {{ height: 2.75rem; display: flex; align-items: center; gap: 0.75rem; padding-left: 1rem; box-sizing: border-box; }}
-  html body .fp-head .fp-title {{ margin: 0; }}
+  html body .fp-head .fp-title {{ margin: 0; white-space: nowrap; flex: none; }}
   html body .fp-head .fp-button:first-of-type {{ margin-left: auto; }}
   html body .fp-head > .edit-button:only-of-type {{ margin-left: auto; }}
   /* The plan in use: the pin, clearly, and white; the plan on screen: the open tab's colour and line. */
   html body .fp-plans .fp-in-use {{ color: var(--text) !important; }}
-  html body .fp-plans {{ --event-color: var(--section); }}
+  html body .fp-plans {{ --event-color: var(--section); margin-left: 1.5rem; height: 2rem; padding: 0.1875rem !important; box-sizing: border-box; }}
+  html body .fp-plans button {{ min-height: 0 !important; height: 100%; padding: 0 0.5rem !important; font-size: 0.9375rem !important; font-weight: 800 !important;
+    display: inline-flex; align-items: center; gap: 0.25rem; border-radius: 0.625rem !important; }}
+  html body .fp-plans button[aria-pressed="true"] {{ background: var(--section) !important; color: var(--accent-ink, #10131c) !important; box-shadow: none !important; }}
+  html body .fp-plans .pin-icon {{ width: 1rem; height: 1rem; }}
+  html body .fp-head .fp-button {{ flex: none; }}
+  html body .fp-head .fp-plans {{ flex: none; margin-left: 0.75rem; }}
+  html body .fp-head .fp-save {{ background: var(--section) !important; border-radius: 999px !important; padding: 0 1rem !important; }}
+  html body .fp-head .fp-save .words {{ color: #10131c !important; -webkit-text-fill-color: #10131c !important; background: none !important; }}
   html body .fp-plans .section-tab[aria-current="page"] {{ border-bottom: 0.125rem solid var(--section) !important; }}
   html body .section-tab {{ border-bottom-width: 0.125rem !important; }}
   html body .edit-button .edit-icon {{ width: 1.125rem !important; height: 1.125rem !important; }}
@@ -402,16 +410,19 @@ SEASON_PAGE = """({ rewards, editing, confirmSwitch }) => {
   // the plan in use, the plan on screen underlined; New plan at the end. Made-up names.
   if (editing) {
     const PIN_ICON = '<svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="pin-icon-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--event-color)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs><g fill="none" stroke="url(#pin-icon-colour)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.6c-.6-.5-7-6.3-7-11.6a7 7 0 0 1 14 0c0 5.3-6.4 11.1-7 11.6z"/><circle cx="12" cy="10" r="2.8"/></g></svg>';
-    const plans = document.createElement('div'); plans.className = 'fp-plans section-tabs';
-    plans.innerHTML = [['Plan A', true, false], ['Plan B', false, true], ['NAP split', false, false], ['Backup', false, false]]
-      .map(([name, inUse, onScreen]) => `<button type="button" class="section-tab${inUse ? ' fp-in-use' : ''}"${onScreen ? ' aria-current="page"' : ''}>${inUse ? PIN_ICON : ''}${name}</button>`).join('');
+    // The plans in the site's segmented control (her, 7 Dec: "I need a better way to select a plan in order to save it
+    // as using it"): the pressed one is the plan selected, which Save puts in use; the pin marks the plan in use now.
+    const plans = document.createElement('div'); plans.className = 'segmented fp-plans';
+    const names = [['Plan A', true, false], ['Plan B', false, true], ['NAP split', false, false], ['Backup', false, false]];
+    plans.style.gridTemplateColumns = `repeat(${names.length}, auto)`;
+    plans.innerHTML = names.map(([name, inUse, picked]) => `<button type="button" aria-pressed="${picked}"${inUse ? ' class="fp-in-use"' : ''}>${inUse ? PIN_ICON : ''}${name}</button>`).join('');
     leftHead.append(plans);
-    // Buttons next to Edit (her, 7 Dec: "new plan is a button, it should sit closer to edit"); Use this plan while the
-    // plan on screen is not the one in use.
-    const button = (text) => Object.assign(document.createElement('button'), { type: 'button', className: 'edit-button fp-button', innerHTML: `<span><span class="words">${text}</span></span>` });
-    leftHead.append(button('Use this plan'), button('+ New plan'));
+    // Editing turns Edit into Cancel and Save (her, 7 Dec); New plan is a button beside them.
+    const button = (text, kind) => Object.assign(document.createElement('button'), { type: 'button', className: `edit-button fp-button ${kind}`, innerHTML: `<span><span class="words">${text}</span></span>` });
+    leftHead.append(button('+ New plan', 'fp-new'), button('Cancel', 'fp-cancel'), button('Save', 'fp-save'));
+    edit.remove();
   }
-  leftHead.append(edit);
+  if (!editing) leftHead.append(edit);
   // Switching the plan in use asks first (her, 7 Dec), in the site's own pop-up.
   if (confirmSwitch) document.body.insertAdjacentHTML('beforeend', '<div class="leave-prompt"><div class="leave-prompt-box glass" role="dialog" aria-modal="true">'
     + '<p class="leave-prompt-text">Use Plan B instead of Plan A? Played phases stay as they are.</p>'

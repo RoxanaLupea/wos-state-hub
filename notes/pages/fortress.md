@@ -117,3 +117,8 @@ Follows the standards; this file holds what is particular to Fortress.
   at least for 2 or more alliances so I'll load them later as drafts". Mockup: plans as tabs after the title, the
   plan in use pinned and white, the plan on screen underlined in the section's colour; Use this plan, + New plan and
   Edit as buttons at the end; the site's pop-up to confirm a switch. Editing as dropdowns (her pick).
+- Her correction (7 Dec): no "Use this plan" button; "these plan names only show up when we edit, then it turns
+  into save and cancel, if we're changing the plan then the save applies to the plan, I need a better way to select a
+  plan in order to save it as using it". Mockup: the plans in the site's segmented control (the pressed one is
+  selected; Save puts it in use, after the confirmation; the pin marks the plan in use now); + New plan, Cancel and
+  Save in place of Edit.
