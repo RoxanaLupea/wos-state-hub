@@ -4,7 +4,7 @@
 // from the copy and refreshed in the background. Data from the database is never kept here.
 // When an icon changes, raise this number and the ?v= on the icon addresses (index.html, manifest.webmanifest):
 // phones and browsers then drop their old copies instead of showing the old icon (3 Dec).
-const CACHE = 'state-hub-v3';
+const CACHE = 'state-hub-v4';
 
 self.addEventListener('install', () => self.skipWaiting());
 
