@@ -53,10 +53,40 @@ Her decisions on the frame (7 Dec), in her words; the details marked open are st
 - Where things go (her yes, 7 Dec): one row under the top bar; the tabs or the title start at column 1; filters and
   buttons end where the area they act on ends (column 8 over the main area, column 11 when there is no side panel);
   a side panel's own buttons stay inside its card. Invites: the transfer's date at column 1, Add and Edit at column 8.
-  Open: the Invites lists fill columns 1-8 with no padding left and right. Her way (7 Dec): "only the line should have
-  full width, everything else including the table names should have some padding"; and one view for a row on a
-  computer, no switch: "the name and ID with the copy button, then the contact, then the troop types, then the
-  leaderboards, then the power, then the over cap/ready/sent/transferred status".
+- The row under the top bar (7 Dec, shown in the mockup, not yet approved): one height on every page, the calendar
+  toolbar's (2.75rem), its items centred, the panels starting right under it. Every filter, toggle, checkbox and
+  button in it one size, the calendar's (2rem tall, 15px bold), 0.75rem apart, the last ending where its area ends
+  (her: "make the filters and buttons the same size ffs and place them in the same spot"; "how many times do i have to
+  go to each element and ask you to make them the same?": same means every element of a kind, everywhere). A page's
+  title in that row is written like the open tab (her: "the December is much bigger than the tabs and very
+  different"): the tabs' type, in the section's colour. Text in the row and in panels starts 1rem in from column 1.
+
+## Invites on a computer (7 Dec, a mockup being corrected with her; nothing built)
+
+Mockup: tools/render/eight-three-trial.py (THREE_ROWS=1 for three rows in each table, so the three heads show on one
+screen; ALL_TABLES=1 for the whole page). Her words, in order:
+- "only the line should have full width, everything else including the table names should have some padding".
+- One view for a row, no switch: player, then contact, troops, leaderboards, power, status; then "lets swap contact
+  and power": player (picture, name, ID and copy as one element), power, troops, kills / labyrinth / score, contact,
+  status. No FC ("not needed when we have the troops"). The state number nowhere "until i ask for it". The contact
+  is "an alliance or a person or both or just text".
+- The drag handles only while editing ("so much space wasted before the pic just for those lines").
+- Each list its own table on the calendar's panel, the Timeline's head band on top: gold for Special, purple for
+  Ordinary and blue for Open, both "darker ... and white text" (the Fortress purple; a dark blue). The band holds the
+  list's name and count, centred, and the column names; the title "should have the same distance to the top of the
+  table as to the 2nd row", "a smaller padding" under the column names. Moving players between tables stays as it
+  is: "this is changing the ui only".
+- "center all table columns"; rows all the same height (not the first or the last taller); a group's colour starts at
+  the table's left border and keeps its rounded corners ("i only asked about where the colour starts").
+- The copy: "the photo name and id and the copy make up one element together, the copy is bigger than one text row":
+  at its own size, right of the name and ID, across both rows.
+- Add and Edit in the tabs row; the transfer's date moves into the side card.
+- The side card, top to bottom: the phase, the countdown big with the date under it (Edit only for state managers);
+  the transfer manager on one line centred both ways, "Transfer / manager" on two rows left of the player's name;
+  state type / group / power cap in three columns; available invites centred ("of 3" readable); status centred,
+  every label above its number in the same pattern, every number the same colour ("the 12" was her pointing out a
+  mistake, not a request for red). Every label gold (the page's colour) except the colour-coded ones.
+
 
 Checked at every resolution she uses before she sees anything: phone 384 x 832, laptop 1864 x 950 (100%), laptop at
 125% about 1480 x 740, monitor about 2480 x 1300.

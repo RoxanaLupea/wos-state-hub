@@ -50,10 +50,14 @@ file whenever something here changes. She tells you what to do next; do only tha
   three cards on a computer, a deep purple head band, the pin marks the phase being played, the way-back tab under the
   arrows. Live it does not keep its ratios on other screens; the fix (one unit, --tile in fortress.css) is built
   in the workspace, waiting for her yes to push. Still to look at: the Ranges view with dates taller than the screen.
-- The frame for every page (her, 7 Dec, set in stone): notes/standards/layout.md. Now: deciding its values with her,
-  one at a time (container first), then page by page. Branch site-scale (the whole site scaled as one picture) is
-  not the practice and is not merged; its tab fix (the first tab grows from its left edge; Leaderboards' tabs in the
-  standard spot) and its build guard can be reused. To fix after the frame, one by one with her: Fortress Rewards
+- The frame for every page (her, 7 Dec, set in stone): notes/standards/layout.md holds what she decided, in her words:
+  sizes grow with the screen from her laptop at 125% up to 4K; on a computer 11 columns (8 main, 3 side) between two
+  5.5rem edges that hold the arrows (round buttons) and the way-back tab (4.5rem); the top bar full width; the
+  Timeline with 6 dates and an even fade; where tabs, titles, filters and buttons go. Being corrected with her now:
+  the row under the top bar (one height, one control size) and the Invites page (layout.md, "Invites on a computer"),
+  shown as mockups from tools/render/eight-three-trial.py; nothing of the frame is built yet. Still to decide: page
+  templates, screens between phone and computer, the size scales. Branch site-scale (the whole site scaled as one
+  picture) is not the practice and is not merged. To fix after the frame, one by one with her: Fortress Rewards
   unlike Phase and Season; My alliance on the computer (cards stretched, not all events shown); old style forms and
   empty screens (Tyrant pages, Admin, Alliance results); the Transfers Timeline's 80 px side spaces (added 7 Dec
   without asking). Renders fill every list to its maximum (her: "if you know we can have 20 of them, then you put
