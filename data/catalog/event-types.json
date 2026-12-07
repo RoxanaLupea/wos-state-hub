@@ -886,7 +886,7 @@
   },
   {
     "id": "harvest-festival",
-    "tabBand": {"top": "#9F312F", "bottom": "#812524", "body": "#3B2620", "title": "#FFFFFF", "subtitle": "rgba(255,255,255,0.78)", "iconEdge": "rgba(255,228,200,0.8)"},
+    "tabBand": {"top": "#9F312F", "bottom": "#812524", "body": "#3B2620", "title": "#FFFFFF", "subtitle": "rgba(255,255,255,0.78)"},
     "category": "special",
     "color": "#E0754A",
     "colorEnd": "#A8432A",
@@ -912,7 +912,7 @@
   },
   {
     "id": "christmas",
-    "tabBand": {"top": "#FFFFFF", "bottom": "#DCE6F2", "body": "#5E1A22", "title": "#8E1B26", "subtitle": "rgba(142,27,38,0.72)", "iconEdge": "rgba(64,86,120,0.75)", "openIcon": "#FFFFFF"},
+    "tabBand": {"top": "#FFFFFF", "bottom": "#DCE6F2", "body": "#5E1A22", "title": "#8E1B26", "subtitle": "rgba(142,27,38,0.72)"},
     "barPattern": "snowflakes",
     "category": "special",
     "color": "#E3242B",

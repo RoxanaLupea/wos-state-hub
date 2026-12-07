@@ -2372,8 +2372,6 @@ function drawTabBands(app: HTMLElement): void {
     card.style.background = `linear-gradient(180deg,${band.top} 0,${atBandTop} ${bandTop}px,${band.body} ${bandTop}px)`;
     card.style.setProperty('--band-title', band.title);
     card.style.setProperty('--band-subtitle', band.subtitle);
-    card.style.setProperty('--band-icon-edge', band.iconEdge);
-    if (openTab && band.openIcon) openTab.style.setProperty('--event-color', band.openIcon);
     let outline = `M0 0H${width}V${height}H0Z`;
     if (openTab) {
       const top = BAND_TAB_TOP, round = BAND_TAB_ROUNDING, foot = BAND_TAB_FOOT;

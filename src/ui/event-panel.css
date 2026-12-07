@@ -748,11 +748,6 @@
 .event-page.band-card .info-tabs.band-tabs { margin-top: 0; }
 .event-page.band-card .event-page-title h2 { color: var(--band-title); }
 .event-page.band-card .event-page-title > :not(h2) { color: var(--band-subtitle); }
-/* A thin edge around the tab pictures, so a colour they share with the band (white on snow) never vanishes. */
-.event-page.band-card .info-tabs.band-tabs .part-tab:not([aria-selected="true"]) .event-icon {
-  filter: drop-shadow(0 0 0.6px var(--band-icon-edge)) drop-shadow(0 0 0.6px var(--band-icon-edge))
-    drop-shadow(0 0 0.6px var(--band-icon-edge));
-}
 /* All the parts stay in sight, on every screen: the open one's name on as many short lines as it needs. */
 /* What the open part holds: the second level of tabs, written as the reward pages' second row (words, not capitals, no
    line under the row), all in sight, wrapping instead of scrolling out of the panel. */

@@ -1525,13 +1525,6 @@ interface InfoTab {
 
 // A piece written as an open fold ("<details ...><summary>Rules</summary>...</details>")
 // becomes a tab: the fold's title names the tab and what is inside is the tab's page.
-// The Timeline tab's icon (Roxanne's example, 1 Dec, "those lines don't have to be that long"): the site's clock, as on
-// the add-time button, with three short lines, in the event's colour going into white, like the edit button.
-const TIMELINE_ICON = '<svg class="event-icon" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient' +
-  ' id="timeline-tab-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--event-color)"/>' +
-  '<stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs><g fill="none"' +
-  ' stroke="url(#timeline-tab-colour)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-  '<circle cx="11.5" cy="16" r="9.5"/><path d="M11.5 10.5V16l3.5 2.5"/><path d="M24 12h4M24 16h6M24 20h4"/></g></svg>';
 
 function tabFromFold(id: string, foldHtml: string): InfoTab {
   const head = /^<details[^>]*><summary>([\s\S]*?)<\/summary>/.exec(foldHtml);
@@ -2157,7 +2150,9 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
   // (Roxanne, 1 Dec: "The panel's top row is all icons: Timeline, Packs ..., then the parts' logos, with the open one
   // showing its name"). The panel opens on Timeline.
   const festivalTabs = isSpecialWhole ? [
-    { id: 'timeline', label: 'Timeline', icon: TIMELINE_ICON, html: timelineHtml },
+    // The Timeline tab shows the Calendar's own picture, as it is a timeline (her, 7 Dec: "better than having
+    // different styles").
+    { id: 'timeline', label: 'Timeline', icon: `<img class="event-icon" src="${escapeForPage(imageUrl('calendar'))}" alt="">`, html: timelineHtml },
     { id: 'pack', label: 'Packs', icon: `<img class="event-icon" src="${escapeForPage(imageUrl('packs/gift'))}" alt="">`,
       html: festivalPacks(eventTypeId).length ? festivalPacksPage(eventTypeId, options.tree.rows[0]?.occurrence.startMinute ?? 0) : tabFromFold('pack', packsFold(eventTypeId)).html }
   ].filter(tab => tab.html) : [];

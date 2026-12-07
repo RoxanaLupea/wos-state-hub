@@ -23,8 +23,6 @@ export interface TabBand {
   body: string;         // the card under the band, also what shows in the open tab
   title: string;        // the event's name on the band's colour
   subtitle: string;     // the dates under it
-  iconEdge: string;     // a thin edge around the tab pictures, so their own colours never vanish into the band
-  openIcon?: string;    // the open tab's drawn icon, where the event's colour would not show on the body
 }
 
 export interface EventType {
