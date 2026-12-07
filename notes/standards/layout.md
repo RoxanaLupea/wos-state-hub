@@ -45,8 +45,12 @@ Her decisions on the frame (7 Dec), in her words; the details marked open are st
   2.25rem ("the arrows look good"); clickable "bigger ... than just that circle": the edge's full width and about twice
   the circle's height. The way-back tab: "standard size ... so it doesn't change size when the text is longer",
   4.5rem wide, 1.25rem below the arrow ("What we have so far is good").
-  Still open under it: sizes growing from her laptop at 125% and no maximum width (only assumed in the trials); where things
-  start when a page has filters, tabs and buttons.
+- How big everything is: on a computer, every size grows with the screen from her laptop at 125% (1480 x 740, where
+  1rem is 16px): 1rem = the smaller of the window's width / 92.5 and its height / 46.25. No maximum width below 4K: she
+  chose this over sizes that stay fixed and over a frame that stops at a width ("1st. 2nd and 3rd are horrible"). The
+  upper bound of rule 4 sits at 4K, 3840px wide ("Yes, that seems appropriate"): past it nothing grows (1rem at most
+  41.5px). The lower bound, between phone and computer, is still open (point 4).
+  Still open under it: where things start when a page has filters, tabs and buttons.
 
 Checked at every resolution she uses before she sees anything: phone 384 x 832, laptop 1864 x 950 (100%), laptop at
 125% about 1480 x 740, monitor about 2480 x 1300.
