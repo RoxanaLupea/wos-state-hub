@@ -55,8 +55,9 @@ file whenever something here changes. She tells you what to do next; do only tha
   5.5rem edges that hold the arrows (round buttons) and the way-back tab (4.5rem); the top bar full width; the
   Timeline with 6 dates and an even fade; where tabs, titles, filters and buttons go. Being corrected with her now:
   the row under the top bar (one height, one control size) and the Invites page (layout.md, "Invites on a computer"),
-  shown as mockups from tools/render/eight-three-trial.py; nothing of the frame is built yet. Still to decide: page
-  templates, screens between phone and computer, the size scales. Branch site-scale (the whole site scaled as one
+  shown as mockups from tools/render/eight-three-trial.py; nothing of the frame is built yet. Being sorted with her now
+  (7 Dec): which template each page takes; decided so far: elements side by side share the 11 columns in equal parts
+  with a 1rem gap (Records halves, Side by side quarters). Still to decide: the rest of the page templates, screens between phone and computer, the size scales. Branch site-scale (the whole site scaled as one
   picture) is not the practice and is not merged. To fix after the frame, one by one with her: Fortress Rewards
   unlike Phase and Season; My alliance on the computer (cards stretched, not all events shown); old style forms and
   empty screens (Tyrant pages, Admin, Alliance results); the Transfers Timeline's 80 px side spaces (added 7 Dec

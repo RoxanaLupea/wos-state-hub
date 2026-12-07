@@ -45,6 +45,11 @@ Her decisions on the frame (7 Dec), in her words; the details marked open are st
   2.25rem ("the arrows look good"); clickable "bigger ... than just that circle": the edge's full width and about twice
   the circle's height. The way-back tab: "standard size ... so it doesn't change size when the text is longer",
   4.5rem wide, 1.25rem below the arrow ("What we have so far is good").
+- Elements side by side (7 Dec): they share the 11 columns in equal parts with one gap between them, not a column
+  ("1 column might be too much in between records and half a column too much in between leaderboards, so let's
+  establish a spacing in between elements instead?"). The gap is 1rem, the same as the grid's gap and the gap between
+  the main area and the side panel (her yes). Records: two transfers side by side, in halves. SvS Side by side:
+  "11 split in 4".
 - How big everything is: on a computer, every size grows with the screen from her laptop at 125% (1480 x 740, where
   1rem is 16px): 1rem = the smaller of the window's width / 92.5 and its height / 46.25. No maximum width below 4K: she
   chose this over sizes that stay fixed and over a frame that stops at a width ("1st. 2nd and 3rd are horrible"). The
