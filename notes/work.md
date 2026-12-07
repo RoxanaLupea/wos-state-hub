@@ -50,10 +50,12 @@ file whenever something here changes. She tells you what to do next; do only tha
   three cards on a computer, a deep purple head band, the pin marks the phase being played, the way-back tab under the
   arrows. Live it does not keep its ratios on other screens; the fix (one unit, --tile in fortress.css) is built
   in the workspace, waiting for her yes to push. Still to look at: the Ranges view with dates taller than the screen.
-- Ratios on every screen, the whole site (her, 7 Dec: "that is a must for the entire site"): the site is built in fixed
-  pixels for one screen and its content stops widening on a big monitor. Next: agree with her how, then a pass over
-  every page. The Transfers Timeline's 80 px side spaces (added 7 Dec without asking) narrowed the dates and broke
-  their line with the row above: to undo in that pass.
+- Site-wide scale (her, 7 Dec), branch site-scale: every page scales as one picture from her laptop's window (1864 x 950),
+  nothing stretched or changed; not full width (her: "I don't think I want full width"). tools/css/to-scale.py moves the
+  styles to rem; tools/css guard for the build. Then, one by one with her: the page tabs start in different spots;
+  Fortress Rewards unlike Phase and Season; My alliance on the computer (cards stretched, not all events shown); old
+  style forms and empty screens (Tyrant pages, Admin, Alliance results); the Transfers Timeline's 80 px side spaces
+  (added 7 Dec without asking). Renders of the Timeline need every state's groups, not only 1458's.
   Next to design (her, 7 Dec): on battle days (Fri, and Saturday too) the Phase page shows the current phase and,
   when that week's rewards hold buffs, a second card listing each lead and junior lead who has to pick up a buff:
   where they go, what they get, when it expires. A button on the right of the current card shows or hides it
