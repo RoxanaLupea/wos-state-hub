@@ -109,3 +109,6 @@ Follows the standards; this file holds what is particular to Fortress.
   row between "Reward distribution" and Edit, like tabs, the totals following the plan on screen; the pin marks the
   plan in use, "Use this plan" moves it; others see only the plan in use. A new plan: "New plan" at the end of the
   names. What it starts from, her: "or selecting one?" (read as: start from a plan picked from the saved ones).
+- Her rule (7 Dec): "once we set one for the season we have to move forward with it unless something changes, so,
+  anything that already happened can't be changed even if we load a new plan". Phases already played are fixed:
+  editing, a new plan or switching plans changes only the phases still to come.
