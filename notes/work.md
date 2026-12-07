@@ -50,19 +50,30 @@ file whenever something here changes. She tells you what to do next; do only tha
   three cards on a computer, a deep purple head band, the pin marks the phase being played, the way-back tab under the
   arrows. Live it does not keep its ratios on other screens; the fix (one unit, --tile in fortress.css) is built
   in the workspace, waiting for her yes to push. Still to look at: the Ranges view with dates taller than the screen.
-- The frame for every page (her, 7 Dec, set in stone): notes/standards/layout.md holds what she decided, in her words:
-  sizes grow with the screen from her laptop at 125% up to 4K; on a computer 11 columns (8 main, 3 side) between two
-  5.5rem edges that hold the arrows (round buttons) and the way-back tab (4.5rem); the top bar full width; the
-  Timeline with 6 dates and an even fade; where tabs, titles, filters and buttons go. Being corrected with her now:
-  the row under the top bar (one height, one control size) and the Invites page (layout.md, "Invites on a computer"),
-  shown as mockups from tools/render/eight-three-trial.py; nothing of the frame is built yet. Being sorted with her now
-  (7 Dec): which template each page takes; decided so far: elements side by side share the 11 columns in equal parts
-  with a 1rem gap (Records halves, Side by side quarters). Still to decide: the rest of the page templates, screens between phone and computer, the size scales. Branch site-scale (the whole site scaled as one
-  picture) is not the practice and is not merged. To fix after the frame, one by one with her: Fortress Rewards
-  unlike Phase and Season; My alliance on the computer (cards stretched, not all events shown); old style forms and
-  empty screens (Tyrant pages, Admin, Alliance results); the Transfers Timeline's 80 px side spaces (added 7 Dec
-  without asking). Renders fill every list to its maximum (her: "if you know we can have 20 of them, then you put
-  20 of them"); the Timeline needs every state's groups.
+- The frame for every page (her, 7 Dec, set in stone): notes/standards/layout.md holds what she decided, in her words.
+  BUILD NOW (her, 7 Dec: "it's time for you to build what we have ... transfers, forts, calendar, use the templates
+  ... carefully ... keep the consistency everywhere ... make sure we are not ruining anything"). Computer only; the
+  phone keeps what it has. The trial tools/render/eight-three-trial.py is the reference for every value; nothing in it
+  is invented again. In order:
+  1. The frame, defined once (tokens.css and shared CSS, never per page): 1rem = min(window width / 92.5, height /
+     46.25) from 1000px up to 4K (41.5px at most); every px of the frame in rem; two 5.5rem edges, 11 columns, 1rem
+     gaps; the top bar full width (content 1.5rem from the window); the 14px gap under the top bar gone.
+  2. The rows under the top bar, every page: the tabs row (2.25rem, tabs 0.875rem, 1.25rem apart); a title row
+     (2.75rem) where a page has titles, titles in the tabs' type in the section's colour; every control the
+     calendar's size (2rem tall, 0.9375rem bold, 0.75rem apart), the generic being the calendar and Invites;
+     actions end where the area they act on ends.
+  3. Arrows in the edges (round, 2.25rem, the page's colour, clickable over the edge's width and twice the circle's
+     height) and the way-back tab (4.5rem wide, 1.25rem under the arrow), on every page with arrows.
+  4. Templates: Calendar and Invites 8+3; Transfers Timeline 6 dates, the even fade (x^2.2), arrows step 6; Records
+     in halves and SvS Side by side in quarters, a 1rem gap; Fortress Phase a carousel; Fortress Season and Rewards
+     one page at 7+4 (her ok, 7 Dec): layout.md "Page templates" and fortress.md hold every point.
+  5. Fortress Season's plans: the SvS drafts bar (Published and drafts, + New draft, Edit / Share / Publish /
+     Delete, Cancel and Save), Publish asking first; played phases never change; alliances edited as dropdowns.
+     Needs the database (drafts for fort plans): say what changes and wait for her yes before writing it.
+  Not decided, ask when reached: Invites' corrections (layout.md "Invites on a computer", mockup not accepted yet);
+  from when a phase is locked (Thursday's registration close or its battle); screens between phone and computer;
+  the size scales. Check every page before and after (panels.txt, scroll-audit.py, renders at 125%, 100%, monitor).
+  Later, page by page with her: the rest of the pages (layout.md "Page templates", Claude's reading listed there).
 - SvS 5 Dec against 1453 complete (6 Dec): prep (Day I from the game, the rest from WoS Oracle), castle won, Supreme
   President Jazz [TOP]; transfer managers set for 11 Oct, 8 Nov, 6 Dec. Results she sends are written straight into
   the database with everything the site's editor does when it saves (her, 6 Dec). Asked her where she sees the
