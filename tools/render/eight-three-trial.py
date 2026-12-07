@@ -223,7 +223,15 @@ TRIAL = BASE + f"""
   /* The second row (her, 7 Dec): each area's title, written like the tabs, its buttons ending where the area ends. */
   html body .fp-head {{ height: 2.75rem; display: flex; align-items: center; gap: 0.75rem; padding-left: 1rem; box-sizing: border-box; }}
   html body .fp-head .fp-title {{ margin: 0; }}
-  html body .fp-head .edit-button {{ margin-left: auto; }}
+  html body .fp-head .fp-button:first-of-type {{ margin-left: auto; }}
+  html body .fp-head > .edit-button:only-of-type {{ margin-left: auto; }}
+  /* The plan in use: the pin, clearly, and white; the plan on screen: the open tab's colour and line. */
+  html body .fp-plans .fp-in-use {{ color: var(--text) !important; }}
+  html body .fp-plans {{ --event-color: var(--section); }}
+  html body .fp-plans .section-tab[aria-current="page"] {{ border-bottom: 0.125rem solid var(--section) !important; }}
+  html body .section-tab {{ border-bottom-width: 0.125rem !important; }}
+  html body .edit-button .edit-icon {{ width: 1.125rem !important; height: 1.125rem !important; }}
+  html body .fp-plans .fp-in-use .pin-icon {{ width: 1rem !important; height: 1rem !important; opacity: 1 !important; }}
   html body .fp-plans {{ margin: 0 0 0 1.5rem !important; padding: 0 !important; gap: 1.25rem !important; }}
   html body .fp-plans .section-tab {{ display: inline-flex; align-items: center; gap: 0.25rem; }}
   html body .fp-plans .pin-icon {{ width: 0.875rem; height: 0.875rem; }}
@@ -345,7 +353,7 @@ ALIGN = """(() => {
 
 # Fortress Season and Rewards rebuilt from the live page's own parts (her, 7 Dec): the Season table split into a
 # Fortresses and a Strongholds panel, the two reward tables into the same two panels; no dates, no other text.
-SEASON_PAGE = """({ rewards, editing }) => {
+SEASON_PAGE = """({ rewards, editing, confirmSwitch }) => {
   const EDIT_ICON = '<svg class="edit-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="edit-icon-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--edit-colour)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs><g fill="none" stroke="url(#edit-icon-colour)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5H7A3.5 3.5 0 0 0 3.5 7v10A3.5 3.5 0 0 0 7 20.5h10a3.5 3.5 0 0 0 3.5-3.5v-4.5"/><path d="M17.6 3.2a2.3 2.3 0 0 1 3.2 3.2L12 15.2l-4.2 1 1-4.2z"/></g></svg>';
   const season = document.querySelector('main.page .fort-season'); if (!season) return;
   const table = season.querySelector('.fort-grid');
@@ -396,15 +404,23 @@ SEASON_PAGE = """({ rewards, editing }) => {
     const PIN_ICON = '<svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="pin-icon-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--event-color)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs><g fill="none" stroke="url(#pin-icon-colour)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.6c-.6-.5-7-6.3-7-11.6a7 7 0 0 1 14 0c0 5.3-6.4 11.1-7 11.6z"/><circle cx="12" cy="10" r="2.8"/></g></svg>';
     const plans = document.createElement('div'); plans.className = 'fp-plans section-tabs';
     plans.innerHTML = [['Plan A', true, false], ['Plan B', false, true], ['NAP split', false, false], ['Backup', false, false]]
-      .map(([name, inUse, onScreen]) => `<button type="button" class="section-tab"${onScreen ? ' aria-current="page"' : ''}>${inUse ? PIN_ICON : ''}${name}</button>`).join('')
-      + '<button type="button" class="section-tab fp-new">+ New plan</button>';
+      .map(([name, inUse, onScreen]) => `<button type="button" class="section-tab${inUse ? ' fp-in-use' : ''}"${onScreen ? ' aria-current="page"' : ''}>${inUse ? PIN_ICON : ''}${name}</button>`).join('');
     leftHead.append(plans);
+    // Buttons next to Edit (her, 7 Dec: "new plan is a button, it should sit closer to edit"); Use this plan while the
+    // plan on screen is not the one in use.
+    const button = (text) => Object.assign(document.createElement('button'), { type: 'button', className: 'edit-button fp-button', innerHTML: `<span><span class="words">${text}</span></span>` });
+    leftHead.append(button('Use this plan'), button('+ New plan'));
   }
   leftHead.append(edit);
+  // Switching the plan in use asks first (her, 7 Dec), in the site's own pop-up.
+  if (confirmSwitch) document.body.insertAdjacentHTML('beforeend', '<div class="leave-prompt"><div class="leave-prompt-box glass" role="dialog" aria-modal="true">'
+    + '<p class="leave-prompt-text">Use Plan B instead of Plan A? Played phases stay as they are.</p>'
+    + '<div class="leave-prompt-actions"><button type="button" class="ghost-button">Cancel</button><button type="button" class="primary-button">Use Plan B</button></div></div></div>');
   // Today's sizes are pixels drawn at her laptop at 125% (1rem = 16px): both sides grow by the screen's unit, as the
   // build will by writing them in rem.
   const grow = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
   for (const side of [left, right]) side.style.zoom = grow;
+  const prompt = document.querySelector('.leave-prompt-box'); if (prompt) prompt.style.zoom = grow;
 }"""
 
 shoot.serve(build, 8826)
@@ -447,7 +463,7 @@ with sync_playwright() as playwright:
                     # The built editing: Edit on, then an alliance picked in the palette as the brush.
                     click(page, '[data-fortress-edit]'); page.wait_for_timeout(500)
                     page.evaluate("document.querySelectorAll('[data-fort-brush]')[1]?.click()"); page.wait_for_timeout(500)
-                page.evaluate(SEASON_PAGE, {'rewards': rewards, 'editing': EDITING})
+                page.evaluate(SEASON_PAGE, {'rewards': rewards, 'editing': EDITING, 'confirmSwitch': bool(os.environ.get('CONFIRM'))})
                 page.evaluate(f"window.__leftColumns = {SPLIT}; window.__leftName = 'season'; window.__rightName = 'rewards'")
                 page.wait_for_timeout(500)
             page.evaluate(ALIGN)
@@ -469,7 +485,7 @@ with sync_playwright() as playwright:
                 page.set_viewport_size({'width': width, 'height': max(height, tall)})
                 page.wait_for_timeout(800)
             page.evaluate(OVERLAY)
-            page.screenshot(path=f'{out}/{name}{("-" + SPLIT_NAME + ("-" + EDITING if EDITING else "")) if name == "season" else ""}-{screen}.png')
+            page.screenshot(path=f'{out}/{name}{("-" + SPLIT_NAME + ("-" + EDITING if EDITING else "") + ("-confirm" if os.environ.get("CONFIRM") else "")) if name == "season" else ""}-{screen}.png')
             if whole:
                 page.set_viewport_size({'width': width, 'height': height})
         page.close()
