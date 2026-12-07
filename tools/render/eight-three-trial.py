@@ -223,16 +223,14 @@ TRIAL = BASE + f"""
   html body .fp.purple {{ --band: linear-gradient(180deg, #615999, #504887); --band-ink: #fff; --band-ink-soft: rgba(255, 255, 255, 0.78); }}
   html body .fp.gold {{ --band: linear-gradient(180deg, color-mix(in srgb, #F0D99D 86%, white 14%), color-mix(in srgb, #F0D99D 88%, black 12%));
     --band-ink: #1b1a22; --band-ink-soft: rgba(27, 26, 34, 0.72); }}
-  html body .fp thead tr:first-child th {{ padding: 6px 16px 3px !important; text-align: center; color: var(--band-ink) !important;
-    font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; }}
-  html body .fp thead tr:nth-child(2) th {{ padding: 5px 4px 6px !important; font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+  html body .fp thead tr th {{ padding: 8px 4px !important; font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
     text-transform: uppercase; text-align: center; vertical-align: middle; line-height: 1; }}
-  html body .fp thead tr:nth-child(2) th.now {{ color: var(--band-ink) !important; }}
+  html body .fp thead tr th.now {{ color: var(--band-ink) !important; }}
   html body .fp th.fort-row-name {{ padding: 0 0 0 16px !important; font-size: 14px; white-space: nowrap; }}
   html body .fp .fort-grid td {{ padding: 7px 0 !important; text-align: center; }}
   html body .fp .fort-grid .fort-spot {{ width: auto !important; margin: 0 auto; }}
   html body .fp .reward-matrix {{ min-width: 0 !important; }}
-  html body .fp .reward-matrix thead tr:nth-child(2) th {{ padding: 6px 0 !important; }}
+  html body .fp .reward-matrix thead tr th {{ padding: 6px 0 !important; }}
   html body .fp .reward-matrix thead tr th.alliance-column, html body .fp .reward-matrix tbody tr td.alliance-name {{ text-align: center !important; padding-left: 8px !important; padding-right: 0 !important; }}
   html body .fp .reward-matrix td {{ padding: 7px 0 !important; }}
   html body .fp .reward-matrix tbody tr:last-child td {{ border-bottom: none !important; }}
@@ -343,36 +341,33 @@ SEASON_PAGE = """({ rewards, editing }) => {
   const rows = Array.from(table.querySelectorAll('tbody tr')).filter(row => row.querySelector('th.fort-row-name'));
   const forts = rows.filter(row => /^fort/i.test(row.querySelector('th.fort-row-name').textContent.trim()));
   const strongholds = rows.filter(row => !forts.includes(row));
-  const band = (title, columns) => `<thead><tr><th colspan="${columns.length + 1}">${title}</th></tr>`
-    + `<tr><th class="fp-corner"></th>${columns.join('')}</tr></thead>`;
+  const band = (columns) => `<thead><tr><th class="fp-corner"></th>${columns.join('')}</tr></thead>`;
   const phasePanel = (kind, title, ofRows) => {
     const panel = document.createElement('section'); panel.className = `fp ${kind}`;
     const phases = Array.from({ length: 8 }, (_, index) => `<th${index === nowPhase ? ' class="now"' : ''}>Phase ${index + 1}</th>`);
     // The band's first row spans every column, so the widths come from the columns themselves: the buildings' names
     // only as wide as "Fort 12", the phases sharing the rest.
     panel.innerHTML = `<table class="fort-grid"><colgroup><col style="width: 66px">${'<col>'.repeat(8)}</colgroup>`
-      + `${band(title, phases)}<tbody></tbody></table>`;
+      + `${band(phases)}<tbody></tbody></table>`;
     panel.querySelector('tbody').append(...ofRows); return panel;
   };
   const left = document.createElement('div'); left.className = 'fp-side' + (editing ? ' fp-editing' : '');
   left.append(phasePanel('purple', 'Fortresses', forts), phasePanel('gold', 'Strongholds', strongholds));
   const holder = document.createElement('div'); holder.innerHTML = rewards;
   const right = document.createElement('div'); right.className = 'fp-side';
-  const titles = ['Fortresses', 'Strongholds'];
   Array.from(holder.querySelectorAll('table.reward-matrix')).forEach((matrix, index) => {
     const head = matrix.querySelector('thead tr'); const count = head.children.length;
-    const name = document.createElement('tr'); name.innerHTML = `<th colspan="${count}">${titles[index]}</th>`; head.before(name);
     const columns = document.createElement('colgroup'); columns.innerHTML = '<col style="width: 56px">' + '<col>'.repeat(count - 1);
     matrix.prepend(columns);
     // The tags say what they are: the corner over them stays empty, as on the left, and the column is only as wide as a tag.
-    const corner = matrix.querySelector('th.alliance-column'); if (corner) corner.textContent = '';
+    // Fort or SH in the rewards' own row (her, 7 Dec), no name above the panel.
+    const corner = matrix.querySelector('th.alliance-column'); if (corner) corner.textContent = index ? 'SH' : 'Fort';
     const panel = document.createElement('section'); panel.className = `fp ${index ? 'gold' : 'purple'}`; panel.append(matrix); right.append(panel);
   });
   const merge = document.createElement('div'); merge.className = 'season-merge'; season.replaceWith(merge); merge.append(left, right);
   // The tabs: Phase and Season; the season's name in the row, Edit ending where Season's area ends.
   document.querySelector('[data-sub-page="rewards"]')?.remove();
   const row = document.querySelector('.section-side'); const tabs = document.querySelector('.section-tabs');
-  const title = document.createElement('span'); title.className = 'fp-title'; title.textContent = seasonName; tabs.after(title);
   const tops = document.createElement('div'); tops.className = 'fp-tops';
   const edit = liveEdit ?? Object.assign(document.createElement('button'), { className: 'edit-button', type: 'button' });
   if (!edit.innerHTML.trim()) edit.innerHTML = EDIT_ICON + '<span><span class="words">Edit</span></span>';
