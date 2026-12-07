@@ -124,15 +124,15 @@ TRIAL = BASE + f"""
      column names in it; Add and Edit in the tabs row; the side card rebuilt in her order (SIDE_CARD below). */
   html body:not(#none):not(#none) .inv .lhead:not(.in-card *) {{ display: none !important; }}
   html body:not(#none):not(#none) .inv .lists:not(.in-card *) {{ padding-top: 0 !important; overflow: hidden auto; }}
-  html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 {{ display: block !important; margin: 0 !important; padding: 0.375rem 1rem 0.3125rem !important;
+  html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 {{ display: block !important; margin: 0 !important; padding: 0.375rem 1rem 0.1875rem !important;
     border: none !important; color: #1b1a22 !important; text-align: center;
     background: linear-gradient(180deg, color-mix(in srgb, var(--lc) 86%, white 14%), color-mix(in srgb, var(--lc) 88%, black 12%)) !important; }}
   html body:not(#none):not(#none) .inv .il:not(.in-card *) {{ overflow: hidden; margin: 0 0 1rem !important; padding: 0 !important;
     background: var(--glass) !important; border: 1px solid var(--glass-border) !important; border-radius: var(--radius) !important;
     box-shadow: var(--glass-shadow) !important; backdrop-filter: var(--blur) !important; -webkit-backdrop-filter: var(--blur) !important; }}
-  html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 > span:first-child {{ color: #1b1a22 !important; font-size: 0.875rem; letter-spacing: 0.08em; line-height: 1.3; }}
+  html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 > span:first-child {{ display: block !important; width: 100% !important; text-align: center !important; color: #1b1a22 !important; font-size: 0.875rem; letter-spacing: 0.08em; line-height: 1; }}
   html body:not(#none):not(#none) .inv .il > h2 .band-cols {{ display: grid; grid-template-columns: 13rem 4.5rem 9.75rem 14rem 4.5rem 7.25rem; justify-content: space-between;
-    column-gap: 0.75rem; margin-top: 0.0625rem; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.06em; color: rgba(27, 26, 34, 0.72); text-transform: uppercase; }}
+    column-gap: 0.75rem; margin-top: 0.3125rem; line-height: 1; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.06em; color: rgba(27, 26, 34, 0.72); text-transform: uppercase; }}
   html body:not(#none):not(#none) .inv .il > h2 .band-cols .three {{ display: grid; grid-template-columns: repeat(3, 1fr); }}
   html body:not(#none):not(#none) .inv .il > h2 .band-cols > span {{ text-align: center !important; }}
   html body:not(#none):not(#none) .inv .il > h2 .band-cols > .three > span {{ text-align: center; }}
@@ -145,7 +145,19 @@ TRIAL = BASE + f"""
   html body .section-side {{ min-height: 2.75rem !important; height: 2.75rem !important; align-items: center !important; margin-bottom: 0 !important; }}
   html body .section-nav {{ margin-bottom: 0 !important; }}
   html body .inv .two:not(.in-card *) {{ margin-top: 0 !important; }}
-  html body .section-side .tops {{ margin-left: auto; margin-right: calc({SIDE} + 2rem); display: inline-flex; gap: 0.75rem; }}
+  html body .section-side .tops {{ margin-left: auto; margin-right: calc({SIDE} + 1rem); display: inline-flex; gap: 0.75rem; }}
+  /* One size and one spacing for every control in the row under the top bar, on every page: the calendar's (her, 7 Dec). */
+  html body .toolbar {{ align-items: center !important; height: 2.75rem !important; min-height: 2.75rem !important; box-sizing: border-box; padding-top: 0 !important; padding-bottom: 0 !important; }}
+  /* The page's title in the row is written like the open tab (her, 7 Dec: "the December is much bigger than the tabs and
+     very different"): the tabs' type, in the section's colour. */
+  html body .toolbar .period-title {{ font-size: 1rem !important; font-weight: 800 !important; text-transform: uppercase !important;
+    letter-spacing: 0.07em !important; color: var(--section) !important; line-height: 1 !important; }}
+  html body .toolbar .view-icon {{ height: 2rem !important; padding-top: 0 !important; padding-bottom: 0 !important; display: inline-flex !important; align-items: center !important; }}
+  html body .toolbar .quiet-button, html body .toolbar .time-word, html body .section-side .tops .edit-button, html body .section-side .filter-check,
+  html body .section-side .segmented {{ height: 2rem !important; min-height: 2rem !important; font-size: 0.9375rem !important; font-weight: 800 !important;
+    display: inline-flex !important; align-items: center !important; box-sizing: border-box !important; }}
+  html body .section-side .segmented > button {{ height: 100% !important; font-size: 0.9375rem !important; font-weight: 800 !important; padding: 0 0.75rem !important; }}
+  html body .section-side, html body .section-side > :not(.section-tabs), html body .toolbar, html body .toolbar > * {{ column-gap: 0.75rem !important; }}
   html body .section-side .tops + * {{ margin-left: 0 !important; }}
   /* The side card. */
   html body:not(#none):not(#none) .inv .tstat {{ text-align: center; }}
@@ -272,7 +284,6 @@ ALIGN = """(() => {
     element.style.transform = `translateX(${target - left}px)`; };
   shift(document.querySelector('.section-tabs'));
   for (const title of Array.from(document.querySelectorAll('.step-head .period-title'))) shift(title);
-  for (const name of Array.from(document.querySelectorAll('.inv .il > h2'))) shift(name.firstElementChild);
 })()"""
 
 shoot.serve(build, 8826)
