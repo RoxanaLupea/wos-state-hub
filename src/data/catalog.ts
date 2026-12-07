@@ -69,6 +69,9 @@ export interface EventType {
   // A part left off the top of the site (Roxanne, 7 Dec, SvS's Field Triage: "we are gonna ignore the field triage
   // because it goes into Tyrant, and planning for Tyrant is more important").
   notOnTop?: boolean;
+  // Wins a same-day tie at the top of the site, without moving the event anywhere else (Roxanne, 7 Dec: Tyrant before
+  // King of Icefield, planning for Tyrant being more important).
+  firstOnTop?: boolean;
   // The timeline's arrows in another colour than the line's, where they would not show on the card (Christmas,
   // Roxanne 5 Dec: the colour of the text beside them).
   arrowColor?: string;

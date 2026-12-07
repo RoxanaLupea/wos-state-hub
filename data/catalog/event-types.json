@@ -571,6 +571,7 @@
   },
   {
     "id": "tyrant",
+    "firstOnTop": true,
     "category": "state",
     "color": "#305090",
     "icon": "dragon",

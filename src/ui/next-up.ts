@@ -64,7 +64,9 @@ export function nextUpTiles(occurrences: Occurrence[]): string {
 
   const shown = tiles
     .sort((left, right) => Number(right.isNow) - Number(left.isNow) ||
-      left.startMinute - right.startMinute || sortOrderOf(left.eventTypeId) - sortOrderOf(right.eventTypeId))
+      left.startMinute - right.startMinute ||
+      Number(Boolean(eventTypeById(right.eventTypeId)?.firstOnTop)) - Number(Boolean(eventTypeById(left.eventTypeId)?.firstOnTop)) ||
+      sortOrderOf(left.eventTypeId) - sortOrderOf(right.eventTypeId))
     .slice(0, 2);
 
   let comingCount = 0;
