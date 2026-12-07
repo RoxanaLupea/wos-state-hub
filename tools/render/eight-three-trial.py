@@ -99,9 +99,9 @@ TRIAL = BASE + f"""
      No FC. The state sits under the ID for now ("i need to see the row to be able to tell"). */
   html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 {{ padding-left: 1rem !important; padding-right: 1rem !important; }}
   html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 .view-icons {{ display: none !important; }}
-  html body:not(#none):not(#none) .inv .il:not(.in-card *) > .ic {{ margin-left: 1rem !important; margin-right: 1rem !important; display: grid !important;
-    grid-template-columns: minmax(12rem, 1.4fr) 4.5rem 9.75rem 14rem 4.5rem 7.25rem !important; padding-left: 0.75rem !important; padding-right: 0.75rem !important;
-    grid-template-areas: "player con troops vals pw st" !important; align-items: center !important; column-gap: 0.75rem !important;
+  html body:not(#none):not(#none) .inv .il:not(.in-card *) > .ic {{ margin-left: 0 !important; margin-right: 0 !important; border-radius: 0 !important; display: grid !important; justify-content: space-between !important;
+    grid-template-columns: 13rem 4.5rem 9.75rem 14rem 4.5rem 7.25rem !important; padding-left: 1rem !important; padding-right: 1rem !important;
+    grid-template-areas: "player pw troops vals con st" !important; align-items: center !important; column-gap: 0.75rem !important;
     min-height: 0 !important; padding-top: 0.375rem !important; padding-bottom: 0.375rem !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .grp {{ display: none !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .av {{ grid-area: av !important; }}
@@ -124,12 +124,14 @@ TRIAL = BASE + f"""
      column names in it; Add and Edit in the tabs row; the side card rebuilt in her order (SIDE_CARD below). */
   html body:not(#none):not(#none) .inv .lhead:not(.in-card *) {{ display: none !important; }}
   html body:not(#none):not(#none) .inv .lists:not(.in-card *) {{ padding-top: 0 !important; overflow: hidden auto; }}
-  html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 {{ display: block !important; margin: 0 0 0.25rem !important; padding: 0.375rem 1.75rem 0.3125rem !important;
+  html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 {{ display: block !important; margin: 0 0 0.25rem !important; padding: 0.375rem 1rem 0.3125rem !important;
     border: none !important; color: #1b1a22 !important; text-align: center;
     background: linear-gradient(180deg, color-mix(in srgb, var(--lc) 86%, white 14%), color-mix(in srgb, var(--lc) 88%, black 12%)) !important; }}
-  html body:not(#none):not(#none) .inv .il:not(.in-card *) {{ overflow: hidden; margin: 0 0 1rem !important; padding: 0 0 0.5rem !important; }}
+  html body:not(#none):not(#none) .inv .il:not(.in-card *) {{ overflow: hidden; margin: 0 0 1rem !important; padding: 0 0 0.5rem !important;
+    background: var(--glass) !important; border: 1px solid var(--glass-border) !important; border-radius: var(--radius) !important;
+    box-shadow: var(--glass-shadow) !important; backdrop-filter: var(--blur) !important; -webkit-backdrop-filter: var(--blur) !important; }}
   html body:not(#none):not(#none) .inv .il:not(.in-card *) > h2 > span:first-child {{ color: #1b1a22 !important; font-size: 0.875rem; letter-spacing: 0.08em; line-height: 1.3; }}
-  html body:not(#none):not(#none) .inv .il > h2 .band-cols {{ display: grid; grid-template-columns: minmax(12rem, 1.4fr) 4.5rem 9.75rem 14rem 4.5rem 7.25rem;
+  html body:not(#none):not(#none) .inv .il > h2 .band-cols {{ display: grid; grid-template-columns: 13rem 4.5rem 9.75rem 14rem 4.5rem 7.25rem; justify-content: space-between;
     column-gap: 0.75rem; margin-top: 0.0625rem; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.06em; color: rgba(27, 26, 34, 0.72); text-transform: uppercase; }}
   html body:not(#none):not(#none) .inv .il > h2 .band-cols .three {{ display: grid; grid-template-columns: repeat(3, 1fr); }}
   html body:not(#none):not(#none) .inv .il > h2 .band-cols > span {{ text-align: center !important; }}
@@ -166,15 +168,17 @@ TRIAL = BASE + f"""
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) .line2 > .troops {{ justify-self: center !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .cpw {{ justify-self: center !important; text-align: center !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .av {{ justify-self: center !important; }}
-  html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .player {{ grid-area: player; justify-self: center; display: flex; align-items: center; gap: 0.625rem; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) > .player {{ grid-area: player; justify-self: stretch; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 0.625rem; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) .player > .who {{ text-align: left !important; }}
   html body:not(#none):not(#none) .inv .ic:not(.in-card *) .player > .who > * {{ justify-content: flex-start !important; }}
-  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .copy-p {{ width: 1.125rem !important; height: 1.125rem !important; min-height: 0 !important; padding: 0 !important; }}
-  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .copy-p svg {{ width: 0.875rem !important; height: 0.875rem !important; }}
+  html body:not(#none):not(#none) .inv .ic:not(.in-card *) .player > .copy-p {{ align-self: center; margin: 0 !important; }}
   /* Ordinary's band in the Fortress purple, with white text (her, 7 Dec). */
   html body:not(#none):not(#none) .inv .il[data-invite-list="ordinary"] > h2 {{ background: linear-gradient(180deg, #615999, #504887) !important; }}
   html body:not(#none):not(#none) .inv .il[data-invite-list="ordinary"] > h2 > span:first-child {{ color: #fff !important; }}
   html body:not(#none):not(#none) .inv .il[data-invite-list="ordinary"] > h2 .band-cols {{ color: rgba(255, 255, 255, 0.78) !important; }}
+  html body:not(#none):not(#none) .inv .il[data-invite-list="open"] > h2 {{ background: linear-gradient(180deg, #4a72ad, #3b6198) !important; }}
+  html body:not(#none):not(#none) .inv .il[data-invite-list="open"] > h2 > span:first-child {{ color: #fff !important; }}
+  html body:not(#none):not(#none) .inv .il[data-invite-list="open"] > h2 .band-cols {{ color: rgba(255, 255, 255, 0.78) !important; }}
   html body:not(#none):not(#none) .inv .tstat .pc em {{ color: var(--text, #e8ecf4) !important; opacity: 0.85; font-weight: 700; }}
   html body .date-block {{ flex-basis: calc((100cqw - 2 * var(--date-peek) - {DATES - 1} * var(--date-gap)) / {DATES}) !important; }}
   html body .side-column {{ flex-basis: {SIDE} !important; max-width: {SIDE} !important; }}
@@ -238,13 +242,14 @@ SIDE_CARD = """(() => {
   for (const row of Array.from(document.querySelectorAll('.inv .il .ic'))) {
     const player = document.createElement('div'); player.className = 'player';
     const picture = row.querySelector(':scope > .av'); const who = row.querySelector(':scope > .who');
-    if (picture && who) { picture.before(player); player.append(picture, who); }
+    const copy = row.querySelector('.copy-p');
+    if (picture && who) { picture.before(player); player.append(picture, who); if (copy) player.append(copy); }
   }
   for (const list of Array.from(document.querySelectorAll('.inv .il > h2'))) {
     list.querySelector('.hr')?.remove();
     const columns = document.createElement('div'); columns.className = 'band-cols';
-    columns.innerHTML = '<span>Player</span><span>Contact</span><span>Troops</span>'
-      + '<span class="three"><span>Kills</span><span>Labyrinth</span><span>Score</span></span><span>Power</span><span>Status</span>';
+    columns.innerHTML = '<span>Player</span><span>Power</span><span>Troops</span>'
+      + '<span class="three"><span>Kills</span><span>Labyrinth</span><span>Score</span></span><span>Contact</span><span>Status</span>';
     list.append(columns);
   }
 })()"""
@@ -290,11 +295,20 @@ with sync_playwright() as playwright:
             if name == 'invites':
                 page.evaluate(SIDE_CARD)
             page.evaluate(ALIGN)
+            whole = name == 'invites' and bool(os.environ.get('ALL_TABLES'))
+            if whole:
+                page.add_style_tag(content='html, body, .app, .app > main.page, .inv, .inv .two, .inv .lists, .inv .stats { height: auto !important;'
+                                   ' max-height: none !important; overflow: visible !important; min-height: 0 !important; }')
+                page.wait_for_timeout(500)
+            if whole:
+                # A window as tall as the page: 1rem is set by the width on these screens, so nothing changes size.
+                page.add_style_tag(content='.inv .stats { align-self: start !important; }')
+                tall = page.evaluate('document.documentElement.scrollHeight')
+                page.set_viewport_size({'width': width, 'height': max(height, tall)})
+                page.wait_for_timeout(800)
             page.evaluate(OVERLAY)
             page.screenshot(path=f'{out}/{name}-{screen}.png')
-            if name == 'invites' and os.environ.get('OPEN_TOO'):
-                page.evaluate("document.querySelector('.inv .il[data-invite-list=open]')?.scrollIntoView({block: 'start'})")
-                page.wait_for_timeout(500)
-                page.screenshot(path=f'{out}/{name}-open-{screen}.png')
+            if whole:
+                page.set_viewport_size({'width': width, 'height': height})
         page.close()
     browser.close()
