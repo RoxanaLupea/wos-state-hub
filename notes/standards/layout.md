@@ -18,6 +18,18 @@ to ask me to fix one by one every of them"); a value not yet decided is marked o
 6. A few page templates (for example a full-screen board, a main area with a side panel, a single column for forms);
    every page uses one of them. List: open.
 
+Her decisions on the frame (7 Dec), in her words; the details marked open are still to settle with her:
+- Tabs: "the way the tabs of a page are sitting on it is the same on all". What the calendar's tabs would be is open;
+  her idea: views the players set themselves, presets of the filters they can swap between ("maybe we think about
+  this").
+- Edges: "a certain spacing on the edges, like, something that allows us to add arrows where we need them and remove
+  them from the top": arrows live in the side spaces, not next to the title. The size of that space is open.
+- Navigation, one rule everywhere: "use the pin to show the current month/event/phase and a date button under the
+  arrows to jump to the current one, so the same rule everywhere for navigation".
+- The main area: the same container size on every page ("calendar and invites - they should have the same container
+  size"); today Invites overflows, with huge spacing between its parts and other margins and padding.
+- "filters, buttons, they should be assigned to the same areas" on every page. Which areas: open.
+
 Checked at every resolution she uses before she sees anything: phone 384 x 832, laptop 1864 x 950 (100%), laptop at
 125% about 1480 x 740, monitor about 2480 x 1300.
 
