@@ -114,6 +114,9 @@ Decided by her:
   2.25rem right under the top bar (the 14px gap under the top bar gone), a 2.75rem title row: "Reward distribution"
   with Edit at its end, "Alliance season totals". Editing as built is paint (a palette, then tap the cells), shown
   above the panels; dropdowns shown too ("both").
+  Her "ok" to that mockup (7 Dec), with: "there's no need to have <>, on edit we will be able to save different
+  distributions and chose which one we will use and display". Not built; how saving and choosing look is to design
+  with her.
 
 Every page today on a computer (Claude, from the code, 7 Dec; widths and caps today were never confirmed by her):
 - Calendar, Week, Month and Year: the toolbar, the calendar (Year: 4 months a row) and the side column (the day card,

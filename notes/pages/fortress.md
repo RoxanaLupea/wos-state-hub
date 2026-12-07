@@ -102,3 +102,6 @@ Follows the standards; this file holds what is particular to Fortress.
   same on the left side.
 - An Edit button; the alliances edited in place, as drop-downs, following the allocation rules (Game rules above).
 - The split: "I think 1, 2, 3, 4, 5, 6, 5 would work, but also we need panels because this looks like random things".
+- Accepted (her "ok", 7 Dec) as the 7+4 mockup in layout.md, without the arrows: "on edit we will be able to save
+  different distributions and chose which one we will use and display" (several saved plans for a season, one of them
+  chosen and shown). Today's database keeps one plan a season (fort_plans, draft or published).
