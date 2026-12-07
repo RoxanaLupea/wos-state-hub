@@ -16,7 +16,12 @@ only_pages = sys.argv[3].split(',') if len(sys.argv) > 3 else None
 only_screens = sys.argv[4].split(',') if len(sys.argv) > 4 else None
 os.makedirs(out, exist_ok=True)
 SCREENS = [('phone', 384, 832, 2.8125), ('laptop-125', 1480, 740, 1.25), ('laptop-100', 1864, 950, 1), ('monitor', 2480, 1300, 1)]
-PAGES = [('calendar', None, None), ('timeline', 'transfers', 'timeline'), ('invites', 'transfers', 'invites')]
+PAGES = [('calendar', None, None), ('timeline', 'transfers', 'timeline'), ('invites', 'transfers', 'invites'),
+         ('season', 'fortress', 'season')]
+# Fortress Season and Rewards as one page (her, 7 Dec: "merge the season with the season rewards, left and right, 6+5,
+# or 7+4"): SPLIT is how many of the 11 columns Season takes; Rewards takes the rest, 1rem apart. Reward names are not
+# shown (her, 7 Dec), only the tiles.
+SPLIT = int(os.environ.get('SPLIT', '6'))
 BASE = """
 @media (min-width: 1000px) { html { font-size: min(calc(100vw / 92.5), calc(100vh / 46.25)); } }
 html body .app, html body .work-page, html body .inv.work-page:not(.in-card *), html body .pp:where(:not(.in-card)) { max-width: none !important; }
@@ -38,6 +43,7 @@ FRAME = '100vw' if MAX == 'none' else f'min(100vw, {MAX}px)'
 EDGE = '5.5rem'
 COLUMN = f'(({FRAME} - 11rem - 10rem) / 11)'
 SIDE = f'calc({COLUMN} * 3 + 2rem)'
+SEASON = f'calc({COLUMN} * {SPLIT} + {SPLIT - 1}rem)'
 MAIN = f'calc({COLUMN} * 8 + 7rem)'
 # The top bar's content: 'columns' runs from column 1 to column 11; 'full' runs to 1.5rem from the window's edges.
 TOP_BAR = os.environ.get('TOP_BAR', 'full')  # her choice, 7 Dec: full width
@@ -201,6 +207,14 @@ TRIAL = BASE + f"""
   html body .side-column {{ flex-basis: {SIDE} !important; max-width: {SIDE} !important; }}
   html body .calendar-layout {{ gap: 1rem !important; }}
   html body .inv .two:not(.in-card *) {{ grid-template-columns: minmax(0, 1fr) {SIDE} !important; column-gap: 1rem !important; }}
+  html body .season-merge {{ display: grid; grid-template-columns: {SEASON} minmax(0, 1fr); column-gap: 1rem; align-items: start;
+    flex: 1 1 auto; min-height: 0; margin-top: 0.75rem; }}
+  html body .season-merge > * {{ min-height: 0; max-height: 100%; overflow-y: auto; margin: 0 !important; max-width: none !important; width: auto !important; padding: 0 !important; }}
+  html body .season-merge .fort-grid {{ width: 100%; table-layout: fixed; }}
+  html body .season-merge .fort-grid .fort-spot {{ width: auto !important; }}
+  html body .season-merge .reward-matrix {{ min-width: 0 !important; }}
+  html body .season-merge > .work-page {{ padding: 0 16px !important; }}
+  html body .season-merge .fort-grid th.fort-row-name {{ padding-left: 16px !important; }}
   html body .prediction-side {{ width: {EDGE} !important; }}
   html body .prediction-side.left {{ left: calc(-1 * {EDGE}) !important; }}
   html body .prediction-side.right {{ right: calc(-1 * {EDGE}) !important; }}
@@ -228,7 +242,8 @@ const grid = document.createElement('div');
 grid.style.cssText = 'position:absolute;inset:0 {EDGE};display:grid;grid-template-columns:repeat(11, minmax(0, 1fr));column-gap:1rem;';
 for (let number = 1; number <= 11; number++) {{
   const cell = document.createElement('div');
-  paint(cell, number <= 8 ? '70, 190, 255' : '255, 165, 40', number <= 8 ? `main ${{number}}` : `side ${{number}}`);
+  const left = number <= (window.__leftColumns || 8);
+  paint(cell, left ? '70, 190, 255' : '255, 165, 40', `${{left ? (window.__leftName || 'main') : (window.__rightName || 'side')}} ${{number}}`);
   grid.append(cell);
 }}
 layer.append(grid);
@@ -297,6 +312,11 @@ with sync_playwright() as playwright:
         page.reload(); page.clock.run_for(3000); page.wait_for_selector('.calendar-panel', timeout=15000); page.clock.run_for(1500)
         for name, section, sub in PAGES:
             if only_pages and name not in only_pages: continue
+            rewards = None
+            if name == 'season':
+                click(page, '[data-page="fortress"]'); click(page, '[data-sub-page="rewards"]')
+                page.wait_for_timeout(800)
+                rewards = page.evaluate("document.querySelector('main.page .work-page')?.outerHTML ?? ''")
             if section:
                 click(page, f'[data-page="{section}"]'); click(page, f'[data-sub-page="{sub}"]')
             if name == 'invites':
@@ -310,6 +330,22 @@ with sync_playwright() as playwright:
             page.wait_for_timeout(1500); page.clock.run_for(1000)
             if name == 'invites':
                 page.evaluate(SIDE_CARD)
+            if name == 'season':
+                page.evaluate("""(rewards) => { const season = document.querySelector('main.page .fort-season'); if (!season) return;
+                  const merge = document.createElement('div'); merge.className = 'season-merge'; season.before(merge);
+                  const right = document.createElement('div'); right.innerHTML = rewards; merge.append(season, right.firstElementChild ?? right);
+                  // Today's sizes are pixels drawn at her laptop at 125% (1rem = 16px): both sides grow by the screen's unit,
+                  // as the build will by writing them in rem. Their own 16px insets are 1rem once grown.
+                  const grow = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+                  for (const side of Array.from(merge.children)) side.style.zoom = grow; }""", rewards)
+                # The frame (7 Dec): the arrows in the edges, round, in the page's colour.
+                # They leave the glass card, whose backdrop filter would hold fixed children inside it.
+                page.evaluate("(() => { const head = document.querySelector('.fort-season-head'); if (!head) return;"
+                              " const controls = document.createElement('div'); controls.className = 'step-controls';"
+                              " for (const arrow of Array.from(head.querySelectorAll('.fort-step'))) { arrow.classList.add('step-arrow'); controls.append(arrow); }"
+                              " document.querySelector('main.page').append(controls); })()")
+                page.evaluate(f"window.__leftColumns = {SPLIT}; window.__leftName = 'season'; window.__rightName = 'rewards'")
+                page.wait_for_timeout(500)
             page.evaluate(ALIGN)
             whole = name == 'invites' and bool(os.environ.get('ALL_TABLES'))
             if name == 'invites' and os.environ.get('THREE_ROWS'):
@@ -329,7 +365,7 @@ with sync_playwright() as playwright:
                 page.set_viewport_size({'width': width, 'height': max(height, tall)})
                 page.wait_for_timeout(800)
             page.evaluate(OVERLAY)
-            page.screenshot(path=f'{out}/{name}-{screen}.png')
+            page.screenshot(path=f'{out}/{name}{"-" + str(SPLIT) if name == "season" else ""}-{screen}.png')
             if whole:
                 page.set_viewport_size({'width': width, 'height': height})
         page.close()

@@ -89,6 +89,9 @@ Decided by her:
   9 for forts, 6 for strongholds in the catalog (fort-rewards.json; hero shards follow the generation, so a season
   may differ). At her laptop at 125%, one grid column is 104px: 6+5 gives 704 + 600px (about 78px a Season column,
   51px a reward column), 7+4 gives 808 + 496px (about 90px and 40px; the game's tile is 44px).
+  Mockup (7 Dec, eight-three-trial.py, page "season", SPLIT=6 or 7): Season keeps its 52px tiles; Rewards as designed
+  (44px tiles, the 140px Alliance column) with the frame's 1rem inset does not fit its 9 fort rewards even at 6+5
+  (they touch and the last is cut); at 7+4 they overlap. Shown to her; what to change is hers to decide.
 
 Every page today on a computer (Claude, from the code, 7 Dec; widths and caps today were never confirmed by her):
 - Calendar, Week, Month and Year: the toolbar, the calendar (Year: 4 months a row) and the side column (the day card,
