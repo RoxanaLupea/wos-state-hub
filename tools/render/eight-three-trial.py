@@ -23,7 +23,7 @@ PAGES = [('calendar', None, None), ('timeline', 'transfers', 'timeline'), ('invi
 # shown (her, 7 Dec), only the tiles.
 SPLIT = float(os.environ.get('SPLIT', '6.5'))  # her try, 7 Dec: 6.5
 SPLIT_NAME = ('%g' % SPLIT)
-EDITING = bool(os.environ.get('EDITING'))
+EDITING = os.environ.get('EDITING', '')  # '' viewing, 'paint' the built editing (23 Nov), 'dropdowns'
 BASE = """
 @media (min-width: 1000px) { html { font-size: min(calc(100vw / 92.5), calc(100vh / 46.25)); } }
 html body .app, html body .work-page, html body .inv.work-page:not(.in-card *), html body .pp:where(:not(.in-card)) { max-width: none !important; }
@@ -238,6 +238,7 @@ TRIAL = BASE + f"""
   html body .section-tab {{ font-size: 0.875rem !important; }}
   html body .section-tabs {{ gap: 1.25rem !important; }}
   html body .fp-title {{ font-size: 0.875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--section); line-height: 1; margin-left: 2rem; }}
+  html body .fp-side > .fort-palette {{ margin: 0 !important; flex: none; }}
   html body .fp-tops {{ margin-left: auto; margin-right: calc({REWARDS} + 1rem); display: inline-flex; gap: 0.75rem; }}
   /* Editing in place: each alliance a dropdown, the pill with its caret. */
   html body .fp-editing .fort-spot-tag {{ position: relative; padding-left: 4px !important; padding-right: 16px !important; width: calc(var(--pill-width) + 16px) !important; cursor: pointer; }}
@@ -351,7 +352,8 @@ SEASON_PAGE = """({ rewards, editing }) => {
       + `${band(phases)}<tbody></tbody></table>`;
     panel.querySelector('tbody').append(...ofRows); return panel;
   };
-  const left = document.createElement('div'); left.className = 'fp-side' + (editing ? ' fp-editing' : '');
+  const left = document.createElement('div'); left.className = 'fp-side' + (editing === 'dropdowns' ? ' fp-editing' : '');
+  const palette = season.querySelector('.fort-palette');
   left.append(phasePanel('purple', 'Fortresses', forts), phasePanel('gold', 'Strongholds', strongholds));
   const holder = document.createElement('div'); holder.innerHTML = rewards;
   const right = document.createElement('div'); right.className = 'fp-side';
@@ -371,7 +373,7 @@ SEASON_PAGE = """({ rewards, editing }) => {
   const tops = document.createElement('div'); tops.className = 'fp-tops';
   const edit = liveEdit ?? Object.assign(document.createElement('button'), { className: 'edit-button', type: 'button' });
   if (!edit.innerHTML.trim()) edit.innerHTML = EDIT_ICON + '<span><span class="words">Edit</span></span>';
-  edit.classList.toggle('on', editing); tops.append(edit); row.append(tops);
+  edit.classList.toggle('on', Boolean(editing)); if (palette) left.prepend(palette); tops.append(edit); row.append(tops);
   // Today's sizes are pixels drawn at her laptop at 125% (1rem = 16px): both sides grow by the screen's unit, as the
   // build will by writing them in rem.
   const grow = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
@@ -414,6 +416,10 @@ with sync_playwright() as playwright:
                               " const controls = document.createElement('div'); controls.className = 'step-controls';"
                               " for (const arrow of Array.from(head.querySelectorAll('.fort-step'))) { arrow.classList.add('step-arrow'); controls.append(arrow); }"
                               " document.querySelector('main.page').append(controls); })()")
+                if EDITING == 'paint':
+                    # The built editing: Edit on, then an alliance picked in the palette as the brush.
+                    click(page, '[data-fortress-edit]'); page.wait_for_timeout(500)
+                    page.evaluate("document.querySelectorAll('[data-fort-brush]')[1]?.click()"); page.wait_for_timeout(500)
                 page.evaluate(SEASON_PAGE, {'rewards': rewards, 'editing': EDITING})
                 page.evaluate(f"window.__leftColumns = {SPLIT}; window.__leftName = 'season'; window.__rightName = 'rewards'")
                 page.wait_for_timeout(500)
@@ -436,7 +442,7 @@ with sync_playwright() as playwright:
                 page.set_viewport_size({'width': width, 'height': max(height, tall)})
                 page.wait_for_timeout(800)
             page.evaluate(OVERLAY)
-            page.screenshot(path=f'{out}/{name}{("-" + SPLIT_NAME + ("-editing" if EDITING else "")) if name == "season" else ""}-{screen}.png')
+            page.screenshot(path=f'{out}/{name}{("-" + SPLIT_NAME + ("-" + EDITING if EDITING else "")) if name == "season" else ""}-{screen}.png')
             if whole:
                 page.set_viewport_size({'width': width, 'height': height})
         page.close()

@@ -1,6 +1,7 @@
 -- Run this with the Supabase tool (execute_sql, project wos-state-hub) and save the one
 -- value it returns as tools/render/data/main.json (about 55 KB). These are the tables
--- the site reads; when the site starts reading another table, add it here.
+-- the site reads; when the site starts reading another table, add it here. account_roles makes the render
+-- show what each role sees (her owner role shows Edit and the planning tools).
 -- Of transfer_groups (over 1 MB) only 1458's own rows are fetched: the calendar needs
 -- them for the hero generation on each date. To render the Transfers page with every
 -- state, fetch the whole table in parts (order by, limit, offset) and put it in
@@ -17,6 +18,7 @@ select json_build_object(
   'buff_allocations',    coalesce((select json_agg(t) from buff_allocations t), '[]'),
   'facilities',          coalesce((select json_agg(t) from facilities t), '[]'),
   'facility_buffs',      coalesce((select json_agg(t) from facility_buffs t), '[]'),
+  'account_roles',       coalesce((select json_agg(t) from account_roles t), '[]'),
   'transfer_groups',     coalesce((select json_agg(t) from transfer_groups t
                                    where from_state <= 1458 and to_state >= 1458), '[]')
 ) as tables;
