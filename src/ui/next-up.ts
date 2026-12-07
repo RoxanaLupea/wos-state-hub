@@ -32,15 +32,12 @@ export function eventCardStyle(eventTypeId: string): string {
 // "Next up" to its end: "Now" while it runs, with the stage it is in under its name.
 type Tile = { eventTypeId: string; stageId: string; startMinute: number; endMinute: number; isNow: boolean };
 
-// The game's day ends at the reset, 00:00 UTC.
-const MINUTES_PER_DAY = 24 * 60;
-
 export function nextUpTiles(occurrences: Occurrence[]): string {
   const now = nowMinute();
   const counted = occurrences.filter(occurrence =>
     occurrence.allianceIds.length === 0 &&
     ['state', 'alliance'].includes(categoryOf(occurrence.eventTypeId)) &&
-    !occurrence.wasCancelled);
+    !occurrence.wasCancelled && !eventTypeById(occurrence.eventTypeId)?.notOnTop);
 
   const tiles: Tile[] = [];
   const wholeShown = new Set<string>();
@@ -53,11 +50,7 @@ export function nextUpTiles(occurrences: Occurrence[]): string {
       }
       continue;
     }
-    const members = familyOccurrences(occurrence, counted, partOfByEventTypeId)
-      .map(member => eventTypeById(member.eventTypeId)?.topUntilReset
-        ? { ...member, endMinute: Math.min(member.endMinute, (Math.floor(member.startMinute / MINUTES_PER_DAY) + 1) * MINUTES_PER_DAY) }
-        : member)
-      .filter(member => member.endMinute > member.startMinute);
+    const members = familyOccurrences(occurrence, counted, partOfByEventTypeId);
     if (wholeShown.has(members[0].key)) continue;
     wholeShown.add(members[0].key);
     const stages = members.filter(member => eventTypeStageName(member.eventTypeId));

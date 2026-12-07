@@ -66,9 +66,9 @@ export interface EventType {
   // A special event's tab band and its card (Roxanne, 5-6 Dec: "keep it relevant to each event"; the band's colour runs
   // up through the card's header): Christmas snow, Harvests and Feasts the King of the Meadows leaf.
   tabBand?: TabBand;
-  // A part that follows the event (SvS's Field Triage) stays at the top of the site only until the first reset after
-  // it starts (Roxanne, 7 Dec: "SVS should be up until the battle is done. At that reset it goes away").
-  topUntilReset?: boolean;
+  // A part left off the top of the site (Roxanne, 7 Dec, SvS's Field Triage: "we are gonna ignore the field triage
+  // because it goes into Tyrant, and planning for Tyrant is more important").
+  notOnTop?: boolean;
   // The timeline's arrows in another colour than the line's, where they would not show on the card (Christmas,
   // Roxanne 5 Dec: the colour of the text beside them).
   arrowColor?: string;

@@ -90,7 +90,7 @@
   },
   {
     "id": "svs-triage",
-    "topUntilReset": true,
+    "notOnTop": true,
     "datesLocked": true,
     "lineColor": "#5FB8A8",
     "category": "state",

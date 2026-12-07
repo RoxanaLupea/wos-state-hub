@@ -137,3 +137,8 @@ combatants and mailed after the Frostdragon Capital battle.
 | 11–20 | 800 | 8 | 15 | 120 |
 | 21–50 | 600 | 6 | 10 | 100 |
 | 51+ | 400 | 4 | 5 | 50 |
+
+## Start date (7 Dec 2026)
+Her 1458 screenshot of the event page, 7 Dec 00:07 UTC: "Countdown to Event Start 6d 23:52:38", so it starts
+Mon 14 Dec 2026 00:00 UTC. Saved as the schedule's first date (it already gave 14 Dec from 19 Oct, every 8 weeks).
+For a few minutes the schedule said 7 Dec, from her message "It starts now", which she took back.
