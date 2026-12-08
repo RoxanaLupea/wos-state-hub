@@ -203,9 +203,11 @@ file whenever something here changes. She tells you what to do next; do only tha
   fit its hours), on the preview (bar.ts with-tickets, ticket-row). The League's tickets on line 2 lifted 3px ("are the
   tickets literally stuck to the bottom of the row?"). Her, 19:28, on that row: "what are these lines that I did not ask for ... Why is the ticket at the
   beginning, not at the end? And what is that F coming from? Remove R1, R2, F ... just place tickets on all of them
-  and write times how many": now a ticket where each prediction ends with its number of matches, x32 x16 x8, x4 x2, x1
-  (Claude's arithmetic from her rules capture: 64 chiefs to the top 8 over three rounds, then top 8, top 4, final:
-  to confirm). On the laptop x32 and x16 sit tight together on Thursday. OPEN, her 19:25: "we are using different colors for the calendar
+  and write times how many": now a ticket where each prediction ends with its number of matches, x2 on each (her, 19:30: "those numbers are not right. We get x2 for each of them, like we do with the purple
+  tickets"; Claude's x32 x16 x8 x4 x2 x1 were its own arithmetic and wrong). Its rows measured against SvS's and the
+  League's bars and moved to match (her: "Is this consistent with the first and second row that we use literally
+  everywhere?": it was not; now name 12px, row-1 word 13px, row-2 ticket 29px, the League's values). To ask: the
+  League's purple tickets show no number on its bar; she says they are x2. OPEN, her 19:25: "we are using different colors for the calendar
   than what we have on the timeline, at least for Tundra Arms elimination tickets": not looked at yet. Her question
   "didn't we have the number for the purple tickets? Aren't they ×2?": the texts only hold numbers for the gold
   Champion Prediction (×16 ×8 ×4 ×3 ×2); the purple ones have round names. LESSON: before building an element, open the event that already has it (the League)
