@@ -90,8 +90,13 @@ file whenever something here changes. She tells you what to do next; do only tha
   don't want everything to just grow and look huge". Her "Yes" (8 Dec) to: her look, Bootstrap's grid for the
   arrangement, sizes that stay the same, and one size rule of ours for the steps (the monitor one step bigger); told
   her the size rule is not Bootstrap's and needs the fixed pixel sizes written in one unit first (a script, not
-  done). Open: the steps and their factors, each to decide with her; tablets and smaller laptops (asked: the PC
-  design one step smaller?). Nothing built in the site yet. The review's 9 points and its open question on the
+  done). Tablets and smaller laptops: the PC design one step smaller (her "Yes on both", 8 Dec). Open: where each
+  step starts and its factor, the page's width (the trial used 1440, Bootstrap's own 1320 cut the Invites and
+  Season tables), the top bar (full window or with the page), Fortress Phase's side cards cut in the trial: each
+  to decide with her from pictures; she has never seen a tablet or a smaller laptop. To build, on a branch, shown
+  before anything is pushed: the size rule with every size in one unit, the frame on Bootstrap's grid, the steps;
+  then notes/standards/layout.md rewritten to what she decided on 8 Dec (it still holds the 7 Dec frame). Nothing
+  built in the site yet. The review's 9 points and its open question on the
   calendar's way back come after.
   Live 8 Dec on her "push those too": Phase card no longer stretched (fixed 1.35rem between the lines, as tall as
   its content; she had said "i see no reason for all forts and sh to fit in the screen height"); Season rows 9px
