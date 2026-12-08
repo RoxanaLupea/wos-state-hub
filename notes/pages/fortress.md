@@ -182,3 +182,13 @@ Follows the standards; this file holds what is particular to Fortress.
   + 1 min rally + 2 min march + 30 min hold + 24 h); not yet her decision.
 - Leads seeded 8 Dec in rally_leads from Labyrinth (her rule for now: above 2100 main lead, above 2000 junior lead):
   4 main, 5 junior, DVL/TOP/SKY. "we'll update it when we start using it"; state managers set them later.
+
+## Phase taller, with the leads' buffs (her, 8 Dec: "ok, it looks good")
+- Built from the mockup tools/render/mockups/fortress-phase-leads.py. Sizes in rem: tiles 4.5rem, a building's column
+  6rem, names 0.75rem, pills 2.5rem; the picked card reaches the frame's bottom and the room left goes between the
+  lines of forts ("the tiles are huge, the tags are stuck to the tiles, the fort names are small").
+- With leads to move: the phases in the 8 columns (the cards before and after peek and fade), the leads' card in the 3.
+  None to move: the phases centred alone. On a phone the card follows the phase card.
+- The card: one block per buff fort, "Join <alliance>", the fort and buff, the time left to the earliest expiry (once
+  the fort's battle time is set), the leads who go, main leads first, ×2 or ×1. Claude dropped the mockup's made-up
+  line "join, take, come back"; the head reads "Lead buffs / Phase N".

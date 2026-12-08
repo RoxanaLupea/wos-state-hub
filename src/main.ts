@@ -12,7 +12,7 @@ import {
 import { escapeForPage } from './ui/escape.ts';
 import { watchBrokenPictures } from './ui/broken-picture.ts';
 import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES } from './calendar/fort-season.ts';
-import { fortressBoard, planPlaces, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
+import { fortressBoard, leadBuffsCard, planPlaces, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
 import { CANCEL_ICON, LOCK_ICON, SAVE_ICON } from './ui/battle-common.ts';
 import {
   readFortDrafts, startFortDraft, setFortDraftEntry, setFortDraftPlaces, shareFortDraft, deleteFortDraft, publishFortDraft, type FortDraft,
@@ -1063,9 +1063,18 @@ function fortressBoardMarkup(): string {
   const side = (step: number, label: string, icon: string, where: string) =>
     `<div class="fort-phase-side ${where}"><button type="button" class="step-arrow" data-fortress-step="${step}"` +
     ` aria-label="${label}">${icon}</button>${computerWayBack.includes(where === 'left' ? 'on-left' : 'on-right') ? computerWayBack : ''}</div>`;
-  return '<div class="fort-phase-row">' + side(-1, 'Phase before', ARROW_LEFT, 'left') +
+  // The leads' buffs for the picked phase sit in the side panel; with none to move the phases sit in the middle alone
+  // (Roxanne, 8 Dec: "there will be phases where no leads have to move and the we display the phase centered").
+  const pickedPlace = fortPlaceOf(pickedDay);
+  const leads = seesAsGuest(person) ? '' : leadBuffsCard({
+    phase: pickedPlace.phase, battleDay: pickedDay, leads: rallyLeads, now: Date.now(),
+    assignments: fortAssignments.filter(one => one.season === pickedPlace.season && one.phase === pickedPlace.phase)
+  });
+  // The arrows sit in the page's edges, so they belong to the whole layout, not to the cards' row.
+  return `<div class="fort-phase-layout${leads ? ' with-leads' : ''}">` + side(-1, 'Phase before', ARROW_LEFT, 'left') +
+    '<div class="fort-phase-row">' +
     card(pickedDay - 7, true, 'before') + card(pickedDay, false, 'picked') + card(pickedDay + 7, true, 'after') +
-    side(1, 'Phase after', ARROW_RIGHT, 'right') + wayBack(0, 'phone') + '</div>';
+    wayBack(0, 'phone') + '</div>' + leads + side(1, 'Phase after', ARROW_RIGHT, 'right') + '</div>';
 }
 
 function fortProblemLine(): string {

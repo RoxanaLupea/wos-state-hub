@@ -71,8 +71,10 @@ file whenever something here changes. She tells you what to do next; do only tha
      Publish and Delete asking first; Publish and editing change only the phases not played yet (the phase being
      played still changes until the lock moment is decided). Still the old way: the phone's Season editing and the
      Phase page's editing write straight to what everyone sees.
-  Next, with her (8 Dec): "all the items are too big and i want to change our design" (Fortress Season), now that
-  everything is live.
+  6. Fortress Phase taller with the leads' buffs card, live 8 Dec on her "ok, it looks good" (notes/pages/fortress.md,
+     "Phase taller"). Leads seeded in rally_leads from Labyrinth (4 main, 5 junior) on her yes.
+  Waiting on her: Season row spacing and compact table (tools/render/mockups/fortress-season-spacing.py, A and B):
+  her "yes, i think"; build once she is sure. Where the Season totals go if the right side changes.
   Not decided, ask when reached: the top bar keeps its pixel size (56px) while the rows under it grow with the
   screen; Leaderboards and Side by side keep their own tabs width (their own rule) until their turn; Invites'
   corrections (layout.md "Invites on a computer"); from when a phase is locked (Thursday's registration close or its

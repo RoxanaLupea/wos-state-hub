@@ -2,7 +2,7 @@
 // alliances down and reward items across.
 import './fortress.css';
 import './pages.css';
-import { fortRewardOf, itemLabel, itemName } from '../data/catalog.ts';
+import { fortRewardOf, isBuffItem, itemLabel, itemName } from '../data/catalog.ts';
 import { PIN_ICON } from './edit-forms.ts';
 import type { FortReward } from '../data/catalog.ts';
 import { allianceById } from '../data/alliances.ts';
@@ -15,7 +15,7 @@ import { escapeForPage } from './escape.ts';
 import { rewardAmount } from './reward-amount.ts';
 import { itemImageUrl } from './event-icon.ts';
 import { colorWithAlpha, hexToRgb } from './colors.ts';
-import type { FortAssignment } from '../data/forts.ts';
+import type { FortAssignment, RallyLead } from '../data/forts.ts';
 import type { Alliance } from '../data/alliances.ts';
 
 // An academy flies a paler version of its main alliance's colours, so the two read as
@@ -464,4 +464,61 @@ export function planPlaces(places: Record<string, string>, names: string[], alli
     alliances.map(alliance => `<option value="${escapeForPage(alliance.id)}"${places[name] === alliance.id ? ' selected' : ''}>` +
       `${escapeForPage(alliance.tag)}</option>`).join('') + '</select></label>';
   return `<div class="fp-places">${names.map(pick).join('')}</div>`;
+}
+
+// The leads' buffs for one phase (Roxanne, 8 Dec): every lead collects the buff of each buff fort another alliance
+// holds, by joining that alliance and coming back; their own alliance's comes on its own. A main (castle) lead takes 2,
+// a junior (turret) lead 1. One block per buff fort: its buff, the alliance to join, the time left, and the leads who
+// go there. Empty when no lead has to move, and the phase then sits in the middle on its own.
+export interface LeadBuffsOptions {
+  phase: number;
+  battleDay: number;
+  assignments: FortAssignment[];
+  leads: RallyLead[];
+  now: number;
+}
+
+// The earliest a fort's rewards can run out: the battle, a 1 minute rally, a 2 minute march, 30 minutes held until it
+// is protected, then 24 hours (notes/pages/fortress.md).
+const EARLIEST_EXPIRY_MINUTES = 1 + 2 + 30 + 24 * 60;
+
+function timeLeftText(battleDay: number, battleTimeUtc: string | null, now: number): string {
+  if (!battleTimeUtc) return '';
+  const [hours, minutes] = battleTimeUtc.split(':').map(Number);
+  if (Number.isNaN(hours)) return '';
+  const expires = battleDay * 86400000 + ((hours * 60 + (minutes || 0)) + EARLIEST_EXPIRY_MINUTES) * 60000;
+  const left = Math.floor((expires - now) / 60000);
+  if (left <= 0) return '<span class="lb-time">Expired</span>';
+  const days = Math.floor(left / 1440);
+  const text = days ? `${days}d ${Math.floor(left % 1440 / 60)}h` : `${Math.floor(left / 60)}h ${String(left % 60).padStart(2, '0')}m`;
+  return `<span class="lb-time">${text}<small>left</small></span>`;
+}
+
+export function leadBuffsCard(options: LeadBuffsOptions): string {
+  const blocks = FORT_NAMES.filter(fort => !isStronghold(fort)).map(fort => {
+    const reward = fortRewardOf(fort, options.phase, options.battleDay);
+    const held = options.assignments.find(one => one.fort === fort);
+    const holder = held ? allianceById(held.allianceId) : undefined;
+    if (!reward || !isBuffItem(reward.itemId) || !held || !holder) return '';
+    // Main leads first, each kind in the order the state managers keep.
+    const going = options.leads.filter(lead => lead.allianceId !== holder.id)
+      .sort((one, other) => Number(other.tier === 'castle') - Number(one.tier === 'castle') || one.sortOrder - other.sortOrder);
+    if (!going.length) return '';
+    const leadRows = going.map(lead => {
+      const home = allianceById(lead.allianceId);
+      return `<span class="lb-lead">${escapeForPage(lead.inGameName)}` +
+        (home ? `<span class="lb-from">${escapeForPage(home.tag)}</span>` : '') + '</span>' +
+        `<b>×${lead.tier === 'castle' ? 2 : 1}</b>`;
+    }).join('');
+    const pill = `<span class="fort-spot-tag held" style="${bannerStyle(holder)}">${escapeForPage(holder.tag)}</span>`;
+    return '<div class="lb-group"><div class="lb-head">' + drawnReward(reward) +
+      `<div class="lb-what"><span class="lb-join">Join ${pill}</span>` +
+      `<span class="lb-item">Fort ${fort.replace(/^\D+/, '')} · ${escapeForPage(itemName(reward.itemId))}</span></div>` +
+      timeLeftText(options.battleDay, held.battleTimeUtc, options.now) + '</div>' +
+      `<div class="lb-leads">${leadRows}</div></div>`;
+  }).join('');
+  if (!blocks) return '';
+  return '<div class="fort-phase-card glass lead-buffs"><h2 class="fort-phase-title"><span class="fort-phase-text">' +
+    `<span>Lead buffs</span><small>Phase ${options.phase}</small></span></h2>` +
+    `<div class="lb-body">${blocks}</div></div>`;
 }
