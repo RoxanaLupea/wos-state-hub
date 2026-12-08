@@ -15,6 +15,10 @@ Built like: Tundra Arms League (its timeline with rounds and ticket lines; its R
 All of them, each with its screenshot: data/captures/icefire-warhymn-league.md (on branch wip-icefire until it is
 merged). Her schedule screenshots are from the 1252 account. Names marked "From guides" there are not confirmed.
 
+Her, 8 Dec: predictions are open for Elimination match 1 too ("this is correct", against the guide below), and for the
+Final ("we can vote on the final too"); "it's the same ticket for all of them". The exact hours of the later windows
+are still not from a screenshot.
+
 Not known: when predictions open. Her screenshots do not show it. The WOS Wiki (a guide, not confirmed) says from
 Elimination Round 2 through the Pinnacle, each closing when its match starts.
 
