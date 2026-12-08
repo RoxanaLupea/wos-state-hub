@@ -1,0 +1,8 @@
+/* The frame Roxanne chose on 8 Dec, as a trial over the site's tokens (TRIAL.css of frame-shots.py): 18 columns across
+   the window, "1+12+4+1" (edge, main area, side panel, edge), and the computer design drawn at her laptop's width
+   (116.5rem), so a smaller window shows it all smaller (her "9"). The phone is not touched. */
+@media (min-width: 1000px) { :root { --columns-count: 16; --main-columns: 12; --edge-columns: 1;
+  --column: calc((100vw - 17 * var(--gutter)) / 18);
+  --container: calc(100vw - 2 * var(--column) - var(--gutter));
+  --main-area: calc(var(--column) * 12 + var(--gutter) * 11); --side-panel: calc(var(--column) * 4 + var(--gutter) * 3); } }
+@media (min-width: 1000px) and (max-width: 2199px) { html { font-size: min(1rem, calc(100vw / 116.5), calc(100vh / 46.25)) !important; } }

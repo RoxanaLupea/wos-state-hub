@@ -132,7 +132,16 @@ file whenever something here changes. She tells you what to do next; do only tha
   (images/wos-logo; her: "state will also use the whiteout logo for now"), "My ALLIANCE" with the logo and accent
   colour of the alliance the page shows ("the dvl/logo and so on for each alliance"; only DVL and TOP have a logo
   file, SKY and RUU show the name). Admin keeps its name. Her, 17:31: "why isn't the width on the preview?": the 18
-  columns are to be built on the preview next. Was open before: pictures for State, My
+  columns are to be built on the preview next. PAGES ON THE 18 COLUMNS, one by one (her: "one by one"), trials only, nothing built
+  (tools/render/eighteen-columns-trial.css with frame-shots.py): Fortress Phase: "i like how it looks" (laptop;
+  monitor, smaller laptop and phone shown after). The side cards: "a little dimmed and lighting up when hovering on
+  it like we have it now i wanna keep", "just the fade removed". Without alliances, her element: "i would think of
+  Fort x the reward and alliances as an element, so for that view we would display a 2nd version of the element
+  where the reward gets slightly bigger and moves at the bottom and the font also gets bigger and stays where it is,
+  making a new element in the same rectangle so when the alliance is not displayed the layout still holds"; shown
+  (tools/render/fort-without-alliance-trial.css; sizes Claude's; the card came out about 20px shorter than with
+  alliances, to make exact when built). Next pages: Fortress Season, Transfers, the event, State, My alliance, Map.
+  Was open before: pictures for State, My
   alliance, Map and Admin (no logo, they show names), the 44px, the bar's size on the monitor.
   ON THE PREVIEW, not released (8 Dec): the open sections' names "Event CALENDAR" (her: "a better name for calendar
   made out of 2 words so it can use white and blue, lowercase and uppercase"; "Event CALENDAR it is") and "Fortress
