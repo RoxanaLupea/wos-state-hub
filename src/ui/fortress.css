@@ -363,8 +363,9 @@
 /* Season over columns 1 to 7, the alliances' season totals over the other 4, 1rem apart; each area headed by its title
    row (2.75rem), its title written like the tabs, Edit ending where the area ends. Two panels a side, Fortresses in the
    Fortress purple and Strongholds in gold, each headed by the Invites band with the phases or the rewards in it. The
-   panels' own sizes are those drawn at her laptop at 125% and grow with the frame's unit (--frame-zoom, set in
-   main.ts), so the page keeps its ratios on every screen. The tabs are Phase and Season. */
+   panels keep their designed sizes on every screen, as the calendar's content does: only the frame grows (Roxanne,
+   8 Dec: "the fonts are too big on the big monitor, tiles too"). Each building is one line, "Fort1 | TAG | Reward |
+   TAG | Reward" (her, 8 Dec), the alliance before its reward in every phase. The tabs are Phase and Season. */
 @media (min-width: 1000px) {
   .season-merge { display: grid; grid-template-columns: calc(var(--column) * 7 + var(--gutter) * 6) minmax(0, 1fr);
     grid-template-rows: 2.75rem minmax(0, 1fr); column-gap: var(--gutter); align-items: start; flex: 1 1 auto; min-height: 0; }
@@ -372,7 +373,7 @@
   .season-merge > .totals { grid-column: 2; }
   .season-merge > .fp-head { grid-row: 1; height: 2.75rem; display: flex; align-items: center; gap: 0.75rem; padding-left: 1rem; }
   .season-merge > .fp-side { grid-row: 2; min-height: 0; max-height: 100%; align-self: stretch; overflow-y: auto;
-    display: flex; flex-direction: column; gap: 16px; padding-bottom: 16px; zoom: var(--frame-zoom, 1); scrollbar-width: none; }
+    display: flex; flex-direction: column; gap: 16px; padding-bottom: 16px; scrollbar-width: none; }
   .season-merge > .fp-side::-webkit-scrollbar { display: none; }
   .fp-head .fp-title { margin: 0; white-space: nowrap; flex: none; font-size: 0.875rem; font-weight: 800;
     text-transform: uppercase; letter-spacing: 0.07em; color: var(--section); line-height: 1; }
@@ -394,8 +395,10 @@
   .fp thead .fort-phase-open { font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; background: none;
     border: none; padding: 0; cursor: pointer; }
   .fp th.fort-row-name { padding: 0 0 0 16px; font-size: 14px; white-space: nowrap; }
-  .fp .fort-grid td { padding: 7px 0; text-align: center; }
-  .fp .fort-grid .fort-spot { width: auto; margin: 0 auto; }
+  .fp .fort-grid td { padding: 4px 0; text-align: center; }
+  .fp .fort-grid .fort-spot { width: auto; margin: 0 auto; flex-direction: row; justify-content: center; align-items: center; gap: 6px; }
+  .fp .fort-grid .fort-spot .fort-spot-tag { order: 0; flex: none; }
+  .fp .fort-grid .fort-spot .fort-reward { order: 1; flex: none; }
   .fp .reward-matrix { min-width: 0; }
   .fp .reward-matrix .reward-tile { zoom: 0.82; }
   .fp .reward-matrix thead th { padding: 6px 0; }

@@ -148,4 +148,5 @@ Follows the standards; this file holds what is particular to Fortress.
 - The random fill data is gone (her, 8 Dec: "any old data and published data should be gone, only one template for 4
   ALLY"): no fort assignments and no season plan in the database; the one draft left is "4 alliances".
 - Her "I like that" (8 Dec) to the mockup tools/render/mockups/fortress-season-rows.py: each building on one line,
-  the alliance before its reward, the sizes as at her laptop at 125% without growing. Not built yet.
+  the alliance before its reward, the sizes as at her laptop at 125% without growing. Built 8 Dec (her "yes").
+  Open: at 1480px wide (a laptop at 125%) a phase cell is 12px too narrow for tag and tile, 28px while editing.

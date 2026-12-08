@@ -2703,14 +2703,6 @@ window.addEventListener('resize', () => {
   const app = document.getElementById('app');
   if (app) drawTabBands(app);
 });
-// How much the frame's unit has grown from her laptop at 125%, where 1rem is 16px (tokens.css): parts drawn in pixels
-// there are zoomed by it, so they keep their ratios on every screen (Roxanne, 7 Dec).
-function setFrameZoom(): void {
-  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-  document.documentElement.style.setProperty('--frame-zoom', String(rem / 16));
-}
-setFrameZoom();
-window.addEventListener('resize', setFrameZoom);
 // A colour part of the way from one colour (#RRGGBB) to another.
 function mixColours(from: string, to: string, part: number): string {
   const channel = (colour: string, at: number) => parseInt(colour.slice(at, at + 2), 16);
