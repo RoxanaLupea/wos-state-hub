@@ -159,7 +159,10 @@ file whenever something here changes. She tells you what to do next; do only tha
   be 2 rows like svs and have the days written like the days in svs, the truck can be displayed on the first line with
   the name too in uppercase"; catalog flag daysOnLineTwo, bar.ts). On the phone its days read "Day 1" to "Day 6"
   when the names do not fit ("we can use day 1 convention for mobile"; layout-bars.ts shortenDayNames); the line
-  between Day 1 and Day 2 is hidden by "Day 1", which has 2px too little room beside the logo: to fix. STILL TO DO from the same message: "icefire is
+  between Day 1 and Day 2 is hidden by "Day 1", which has 2px too little room beside the logo: to fix.
+  Then: the truck before "TRADE ROUTE", such logos 17 / 14px (were 20 / 16; "just like 2-4 px"), and the name wherever
+  it fits, the logo alone where not, on every screen ("for any of these we will display the names if they fit, only
+  the logo if not"). On the phone the truck's lower edge touches line 2: to look at. STILL TO DO from the same message: "icefire is
   missing the ticket line from the calendar and timeline and the next up and then should also open their cards on the
   right pannel".
   Her words on the made-up alliances: on the preview "allow me to see the other views too, so i
