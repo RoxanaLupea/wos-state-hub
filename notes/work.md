@@ -127,7 +127,8 @@ file whenever something here changes. She tells you what to do next; do only tha
   value). Her on those: "nah, the name and the logo have to be centered to look good"; shown again with each
   name centred on its logo, the logos still on the site logo's lower edge: her "ok", which was her agreement
   (her: "did you forget we agreed on the cutout?"; Claude had pushed only the names). BUILT ON THE PREVIEW 8 Dec,
-  computer only: shell.ts closedTab, shell.css, main.ts drawTopBarCutout. Still open: pictures for State, My
+  computer only: shell.ts closedTab, shell.css, main.ts drawTopBarCutout. The names' first word pure white on the preview (her: "is frostragon white?", "i need it
+  white"; it was the section's second colour). Still open: pictures for State, My
   alliance, Map and Admin (no logo, they show names), the 44px, the bar's size on the monitor.
   ON THE PREVIEW, not released (8 Dec): the open sections' names "Event CALENDAR" (her: "a better name for calendar
   made out of 2 words so it can use white and blue, lowercase and uppercase"; "Event CALENDAR it is") and "Fortress
