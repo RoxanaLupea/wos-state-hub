@@ -20,16 +20,13 @@
     tab.innerHTML = `<img class="event-icon" src="${logo}" alt="" style="width:1.625rem;height:1.625rem;object-fit:contain;flex:none;`
       + 'filter:drop-shadow(1px 0.125rem 0.125rem rgba(0,0,0,0.55));">';
   }
-  // Every section stands on the site logo's lower edge: its name's baseline and its logo's lower edge.
+  // A section's logo stands on the site logo's lower edge, and its name is centred on its logo (her, on the pictures
+  // with names and logos on one baseline: "nah, the name and the logo have to be centered to look good"); a section
+  // with only a name sits on the same middle line.
   const siteLogo = document.querySelector('.brand .logo');
   for (const tab of Array.from(document.querySelectorAll('.main-nav .nav-tab'))) {
-    tab.style.alignItems = 'baseline';
-    const probe = document.createElement('span');
-    probe.style.cssText = `display:inline-block;width:0;height:0;margin-left:-${getComputedStyle(tab).columnGap};`;
-    tab.append(probe);
-    const baseline = probe.getBoundingClientRect().bottom;
-    probe.remove();
-    if (siteLogo) tab.style.transform = `translateY(${siteLogo.getBoundingClientRect().bottom - baseline}px)`;
+    const box = tab.getBoundingClientRect();
+    if (siteLogo) tab.style.transform = `translateY(${siteLogo.getBoundingClientRect().bottom - 13 * unit - (box.top + box.bottom) / 2}px)`;
   }
   const width = innerWidth, height = bar.getBoundingClientRect().bottom;
   const top = 12 * unit, round = 9 * unit, foot = 7 * unit, inset = 3 * unit;
