@@ -696,6 +696,11 @@ export function itemName(itemId: string): string {
 }
 
 // A short word printed across the top of a reward tile, such as a hero generation.
+// An item's short name where there is little room (the leads' buffs: "Health Up"), or its full name.
+export function itemShortName(itemId: string): string {
+  return text['item.' + itemId + '.shortName'] ?? itemName(itemId);
+}
+
 export function itemLabel(itemId: string): string {
   return fillGeneration(text['item.' + itemId + '.label'] ?? '', todayNumber());
 }

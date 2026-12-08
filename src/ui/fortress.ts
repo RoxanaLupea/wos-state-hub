@@ -2,7 +2,7 @@
 // alliances down and reward items across.
 import './fortress.css';
 import './pages.css';
-import { fortRewardOf, isBuffItem, itemLabel, itemName } from '../data/catalog.ts';
+import { fortRewardOf, isBuffItem, itemLabel, itemName, itemShortName } from '../data/catalog.ts';
 import { PIN_ICON } from './edit-forms.ts';
 import type { FortReward } from '../data/catalog.ts';
 import { allianceById } from '../data/alliances.ts';
@@ -472,9 +472,10 @@ export function planPlaces(places: Record<string, string>, names: string[], alli
 // holds, by joining that alliance and coming back; their own alliance's comes on its own. A main (castle) lead takes 2,
 // a junior (turret) lead 1. One block per buff fort: its buff, the alliance to join, the time left, and the leads who
 // go there. Empty when no lead has to move, and the phase then sits in the middle on its own.
-// Each block (Roxanne, 8 Dec): the holding alliance's logo and name with "Fort 3 · the buff" under it, the time left
-// and the buff's tile on the right; under it the leads as the game shows a player (picture, [TAG]Name: the Foundry
-// members' row), two beside each other, each with how many buffs they take.
+// Each block (Roxanne, 8 Dec): the holding alliance's logo, three lines beside it (its name, the fort, the buff's
+// short name), the time left and the buff's small tile on the right; under it the leads as the Foundry's members'
+// row (picture, [TAG]Name, and how many buffs they take where the members have their points), two beside each other
+// on a computer.
 export interface LeadBuffsOptions {
   phase: number;
   battleDay: number;
@@ -514,20 +515,20 @@ export function leadBuffsCard(options: LeadBuffsOptions): string {
     if (!going.length) return '';
     const leadRows = going.map(lead => {
       const home = allianceById(lead.allianceId);
-      return '<span class="lb-lead"><span class="lb-pic">' +
+      return '<span class="lb-lead">' +
         `<span class="pic">${pictureOf(pictureById.get(lead.inGameId) ?? null, lead.inGameName)}</span>` +
-        `<b>×${lead.tier === 'castle' ? 2 : 1}</b></span>` +
-        `<span class="name">${gameName({ name: lead.inGameName, alliance: home?.tag ?? null })}</span></span>`;
+        `<span class="name">${gameName({ name: lead.inGameName, alliance: home?.tag ?? null })}</span>` +
+        `<b>×${lead.tier === 'castle' ? 2 : 1}</b></span>`;
     }).join('');
     // The alliance's logo, or its tag in the logo's place until it has one (as on My alliance).
     const logo = holder.logoFile
       ? `<img src="${imageUrl('alliances/' + holder.logoFile.replace(/\.png$/, ''))}" alt="">`
       : `<span style="${bannerStyle(holder)}">${escapeForPage(holder.tag)}</span>`;
     return `<div class="lb-group"><div class="lb-head"><span class="lb-logo">${logo}</span>` +
-      `<div class="lb-what"><span class="lb-first"><span class="lb-alliance">${escapeForPage(holder.name)}</span>` +
-      timeLeftText(options.battleDay, held.battleTimeUtc, options.now) + '</span>' +
-      `<span class="lb-item">Fort ${fort.replace(/^\D+/, '')} · ${escapeForPage(itemName(reward.itemId))}</span></div>` +
-      drawnReward(reward) + '</div>' +
+      `<div class="lb-what"><span class="lb-alliance">${escapeForPage(holder.name)}</span>` +
+      `<span class="lb-item">Fort ${fort.replace(/^\D+/, '')}</span>` +
+      `<span class="lb-item">${escapeForPage(itemShortName(reward.itemId))}</span></div>` +
+      timeLeftText(options.battleDay, held.battleTimeUtc, options.now) + drawnReward(reward) + '</div>' +
       `<div class="lb-leads">${leadRows}</div></div>`;
   }).join('');
   if (!blocks) return '';

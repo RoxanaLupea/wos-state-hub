@@ -10,6 +10,9 @@ with sync_playwright() as p:
     for name, w, h, s in [('laptop', 1864, 950, 1), ('phone', 384, 832, 2.8125), ('monitor', 2560, 1300, 1)]:
         pg = page.open_site(browser, 8811, w, h, s)
         page.click(pg, '.main-nav .nav-tab[data-page="fortress"]')
+        # RENDER_BACK=1 steps to the phase before: the one just fought, whose buffs are running out.
+        if os.environ.get('RENDER_BACK'):
+            page.click(pg, '[aria-label="Phase before"]')
         info = pg.evaluate("""() => {
           const card = document.querySelector('.lead-buffs');
           if (!card) return {card: null, tabs: Array.from(document.querySelectorAll('.section-tab')).map(t => t.textContent.trim())};
