@@ -135,3 +135,15 @@ Follows the standards; this file holds what is particular to Fortress.
   another needs a confirmation"). Open: from when a phase is locked (registration closing Thursday, or its battle).
 - Built 8 Dec (her yes to the table): the drafts bar in Season's title row on a computer, for state managers; a new
   draft starts from Published; Publish copies the draft into the season from the first phase not played yet.
+- Plans belong to no season (her, 8 Dec: "they can be the same season after season ... we can pick any of them and
+  publish them for the rest of the season or the next season"): Publish applies the open draft to the season on screen.
+- Generic plans (her, 8 Dec): places 1ST to 4TH (the main alliances), 1st to 4th (their academies; case tells them
+  apart, as dvl is DVL's academy), EX1 to EX4 (the others phase 1 needs to take all 12). While editing: the DVL / 1ST
+  switch ("so I can see") and the places row, each place a dropdown of our alliances, starting in the site's order
+  ("let us decide the order if we want to change it"), kept with the plan. Places take their alliance's colours ("i
+  need different colours ... to see them better"). An extra alliance (ICE, the state alliance) is added by an admin
+  as an alliance, then picked for its place.
+- Her plan "4 alliances" (from her sheet "Forts/SH - 4 alliances", 8 Dec) is loaded as a draft: xSK DOC WLP MED as
+  1ST to 4TH, xSQ [doc] [wlp] NOK as 1st to 4th, TIT BOM RES T60 as EX1 to EX4.
+- What shows as Published now is random fill data (her, 8 Dec: "none of them are published right now ... we don't
+  have anything set yet").

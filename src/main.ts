@@ -1,7 +1,10 @@
 import './ui/tokens.css';
 import './ui/layout.css';
 import { watchSheetDrags } from './ui/sheet-drag.ts';
-import { allianceFamilyOf, allianceTag, alliancesStillHere, loadAlliances, rememberAlliances, type Alliance } from './data/alliances.ts';
+import {
+  allianceById, allianceFamilyOf, allianceTag, alliancesStillHere, loadAlliances, rememberAlliances, rememberPlaceAlliances,
+  type Alliance
+} from './data/alliances.ts';
 import {
   loadFortAssignments, loadRallyLeads, loadBuffAllocations,
   type FortAssignment, type RallyLead, type BuffAllocation
@@ -9,11 +12,11 @@ import {
 import { escapeForPage } from './ui/escape.ts';
 import { watchBrokenPictures } from './ui/broken-picture.ts';
 import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES } from './calendar/fort-season.ts';
-import { fortressBoard, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
+import { fortressBoard, planPlaces, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
 import { draftsBar } from './ui/battle-common.ts';
 import type { BattlePart } from './data/battle-drafts.ts';
 import {
-  readFortDrafts, startFortDraft, setFortDraftEntry, shareFortDraft, deleteFortDraft, publishFortDraft, type FortDraft,
+  readFortDrafts, startFortDraft, setFortDraftEntry, setFortDraftPlaces, shareFortDraft, deleteFortDraft, publishFortDraft, type FortDraft,
   type FortDraftEntry
 } from './data/fort-drafts.ts';
 import { loadGenerationsOfState, loadTransferDates, loadTransferGroups } from './data/transfer-groups.ts';
@@ -1083,8 +1086,12 @@ function fortressPencil(): string {
 // changes only the open draft, each alliance a dropdown (her pick); publishing asks first and changes only the phases
 // still to come ("anything that already happened can't be changed even if we load a new plan").
 const fortPlans = {
+  // The season on screen: publishing and a new draft go to it. Drafts themselves belong to no season.
   season: null as number | null,
+  loading: false,
   drafts: null as FortDraft[] | null,
+  // A generic plan seen as its places (1ST) or as our tags (DVL) (Roxanne, 8 Dec).
+  showsPlaces: false,
   open: null as number | null,
   editing: false,
   // The open draft as it was when Edit was pressed, for Cancel.
@@ -1092,13 +1099,17 @@ const fortPlans = {
   asking: null as null | { action: 'publish' | 'delete'; id: number }
 };
 
-// The drafts of the season on screen, read once per season.
+// The drafts, read once: they belong to no season ("they can be the same season after season").
 function fortPlansFor(season: number): void {
-  if (fortPlans.season === season) return;
-  Object.assign(fortPlans, { season, drafts: null, open: null, editing: false, snapshot: null, asking: null });
-  readFortDrafts(season).then(drafts => {
-    if (fortPlans.season === season) { fortPlans.drafts = drafts; draw(); }
+  fortPlans.season = season;
+  if (fortPlans.drafts !== null || fortPlans.loading) return;
+  fortPlans.loading = true;
+  readFortDrafts().then(drafts => {
+    fortPlans.drafts = drafts;
+    fortPlans.loading = false;
+    draw();
   }).catch(problem => {
+    fortPlans.loading = false;
     fortPlans.drafts = [];
     fortSaveProblem = problem instanceof Error ? problem.message : String(problem);
     draw();
@@ -1109,13 +1120,58 @@ function openFortDraft(): FortDraft | null {
   return fortPlans.drafts?.find(one => one.id === fortPlans.open) ?? null;
 }
 
-// A draft's buildings as the season's assignments, to draw them the same way.
-function draftAssignments(draft: FortDraft): FortAssignment[] {
-  return Object.entries(draft.content).filter(([, entry]) => entry.allianceId).map(([key, entry]) => {
+// The places of a generic plan (Roxanne, 8 Dec): the main alliances, their academies (lowercase, as dvl is DVL's
+// academy) and the others phase 1 needs to take all 12 forts.
+const MAIN_PLACES = ['1ST', '2ND', '3RD', '4TH'];
+const EXTRA_PLACES = ['EXTRA 1', 'EXTRA 2', 'EXTRA 3', 'EXTRA 4'];
+const PLACE_NAMES = [...MAIN_PLACES, ...MAIN_PLACES.map(name => name.toLowerCase()), ...EXTRA_PLACES];
+
+// Each place drawn as an alliance with no colours, its tag the place's name; an academy's main is its main place.
+const PLACE_ALLIANCES: Alliance[] = PLACE_NAMES.map((name, index) => ({
+  // An extra's pill and totals row read EX1 to EX4: "EXTRA 1" does not fit a pill.
+  id: '@' + name, name, tag: name.replace('EXTRA ', 'EX'), sortOrder: index, baseColor: null, secondColor: null, accentColor: null, logoFile: null,
+  leftOn: null, mainAllianceId: MAIN_PLACES.includes(name.toUpperCase()) && name !== name.toUpperCase() ? '@' + name.toUpperCase() : null
+}));
+rememberPlaceAlliances(PLACE_ALLIANCES);
+
+// The places in the colours of the alliances they stand for, so they are told apart at a glance (Roxanne, 8 Dec: "i
+// need different colours tho for 1st and all of that to see them better"); a place standing for nobody stays plain.
+function colourPlaces(places: Record<string, string>): void {
+  for (const place of PLACE_ALLIANCES) {
+    const ours = allianceById(places[place.name] ?? '');
+    const main = ours?.mainAllianceId ? allianceById(ours.mainAllianceId) ?? ours : ours;
+    place.baseColor = main?.baseColor ?? null;
+    place.secondColor = main?.secondColor ?? null;
+    place.accentColor = main?.accentColor ?? null;
+  }
+}
+
+// Which of our alliances each place is: the plan's own choice, else the site's order for the main places; an academy
+// place is its main place's academy; an extra is whatever was picked for it, or nobody.
+function resolvedPlaces(draft: FortDraft): Record<string, string> {
+  const mains = alliancesStillHere(alliances).filter(one => !one.mainAllianceId).sort((left, right) => left.sortOrder - right.sortOrder);
+  const resolved: Record<string, string> = {};
+  MAIN_PLACES.forEach((name, index) => { resolved[name] = draft.places[name] ?? mains[index]?.id ?? ''; });
+  for (const name of MAIN_PLACES) {
+    const academy = alliancesStillHere(alliances).filter(one => one.mainAllianceId === resolved[name])
+      .sort((left, right) => left.sortOrder - right.sortOrder)[0];
+    resolved[name.toLowerCase()] = academy?.id ?? '';
+  }
+  for (const name of EXTRA_PLACES) resolved[name] = draft.places[name] ?? '';
+  return resolved;
+}
+
+// A draft's buildings as the season's assignments, to draw them the same way: as its places, or as the alliances its
+// places stand for (a place standing for nobody shows empty).
+function draftAssignments(draft: FortDraft, season: number): FortAssignment[] {
+  const places = resolvedPlaces(draft);
+  return Object.entries(draft.content).map(([key, entry]) => {
     const [fort, phase] = key.split('|');
-    return { id: 0, season: draft.season, phase: Number(phase), fort, allianceId: entry.allianceId,
-      creditedTo: entry.creditedTo, reservedForLeads: 0, battleTimeUtc: null };
-  });
+    const isPlace = entry.allianceId.startsWith('@');
+    const allianceId = isPlace && !fortPlans.showsPlaces ? places[entry.allianceId.slice(1)] ?? '' : entry.allianceId;
+    return { id: 0, season, phase: Number(phase), fort, allianceId, creditedTo: entry.creditedTo, reservedForLeads: 0,
+      battleTimeUtc: null };
+  }).filter(one => one.allianceId);
 }
 
 // The first phase of a season that publishing may still change: the phases already played stay.
@@ -1163,7 +1219,9 @@ function fortPlansClick(target: HTMLElement): boolean {
     const asked = fortPlans.asking;
     fortPlans.asking = null;
     if (answer.dataset.fortAsk === 'yes' && asked.action === 'publish' && season !== null) {
-      publishFortDraft(asked.id, firstOpenPhase(season)).then(async () => {
+      const draft = fortPlans.drafts?.find(one => one.id === asked.id);
+      const places = draft ? resolvedPlaces(draft) : {};
+      setFortDraftPlaces(asked.id, places).then(() => publishFortDraft(asked.id, season, firstOpenPhase(season))).then(async () => {
         fortAssignments = await loadFortAssignments().catch(() => fortAssignments);
         fortPlans.open = null;
         fortSaveProblem = '';
@@ -1178,6 +1236,8 @@ function fortPlansClick(target: HTMLElement): boolean {
     draw();
     return true;
   }
+  const show = target.closest<HTMLElement>('[data-fort-places-show]');
+  if (show) { fortPlans.showsPlaces = show.dataset.fortPlacesShow === 'places'; view.fortressOpenPlace = ''; draw(); return true; }
   const button = target.closest<HTMLElement>('[data-bt]');
   if (!button || season === null) return false;
   const [action, part, first = ''] = (button.dataset.bt as string).split('|');
@@ -1202,7 +1262,7 @@ function fortPlansClick(target: HTMLElement): boolean {
     const name = (() => { const main = myGameAccounts().find(one => one.kind === 'main'); return main ? barAccountOf(main).name : person?.loginName ?? ''; })();
     const mine = (fortPlans.drafts ?? []).filter(one => one.createdBy === person?.userId).length;
     startFortDraft(season, `${name || 'My'}'s draft${mine ? ' ' + (mine + 1) : ''}`).then(async id => {
-      fortPlans.drafts = await readFortDrafts(season);
+      fortPlans.drafts = await readFortDrafts();
       const made = fortPlans.drafts.find(one => one.id === id);
       Object.assign(fortPlans, { open: id, editing: true, snapshot: made ? JSON.parse(JSON.stringify(made.content)) : null });
       draw();
@@ -1217,13 +1277,23 @@ function fortPlansClick(target: HTMLElement): boolean {
   return true;
 }
 
+// A place's alliance picked in the places row: kept with the plan, the academies following their main place.
+function fortPlaceChange(target: HTMLElement): void {
+  if (!(target instanceof HTMLSelectElement) || !target.dataset.fortPlace) return;
+  const open = openFortDraft();
+  if (!open) return;
+  open.places = { ...resolvedPlaces(open), [target.dataset.fortPlace]: target.value };
+  open.places = resolvedPlaces(open);
+  setFortDraftPlaces(open.id, open.places).catch(fortPlansProblem);
+  draw();
+}
+
 // While a draft is being edited, a building's alliance or who its reward is for goes into the draft, not to what
 // everyone sees. Returns true when it was taken here.
 function fortDraftTakes(placeText: string, choice: string): boolean {
   const open = openFortDraft();
   if (!open || !fortPlans.editing) return false;
-  const [season, phase, fort] = placeText.split('|');
-  if (Number(season) !== open.season) return false;
+  const [, phase, fort] = placeText.split('|');
   const key = fort + '|' + phase;
   const held = open.content[key];
   const [field, value] = choice.split('|');
@@ -1268,13 +1338,21 @@ function fortressSeasonMarkup(): string {
     if (!managesState(person)) return seasonPlanPage({ ...options, pencil: '' }) + fortProblemLine();
     fortPlansFor(place.season);
     const open = openFortDraft();
+    const editing = Boolean(open && fortPlans.editing);
+    const places = open ? resolvedPlaces(open) : {};
+    colourPlaces(places);
+    const ours = alliancesStillHere(alliances).slice().sort((left, right) => left.sortOrder - right.sortOrder);
     return seasonPlanPage({
       ...options, pencil: fortPlansBar(),
-      assignments: open ? draftAssignments(open) : assignments,
-      editing: open && fortPlans.editing
-        ? { season: place.season, alliances: alliancesStillHere(alliances), style: 'chips', brush: '', openPlace: view.fortressOpenPlace,
-            firstOpenPhase: firstOpenPhase(place.season) }
-        : null
+      assignments: open ? draftAssignments(open, place.season) : assignments,
+      // The dropdowns offer the places while the plan shows its places, our alliances otherwise.
+      editing: editing
+        ? { season: place.season, alliances: fortPlans.showsPlaces ? PLACE_ALLIANCES : alliancesStillHere(alliances), style: 'chips',
+            brush: '', openPlace: view.fortressOpenPlace, firstOpenPhase: firstOpenPhase(place.season) }
+        : null,
+      placesRow: editing
+        ? planPlaces(fortPlans.showsPlaces, allianceById(places['1ST'])?.tag ?? '', places, [...MAIN_PLACES, ...EXTRA_PLACES], ours)
+        : ''
     }) + fortProblemLine() + fortPlansAsk();
   }
   return seasonTable(options) + fortProblemLine() + (showsAlliances ? seasonTotalsTables(assignments, place.seasonStart) : '');
@@ -5652,6 +5730,7 @@ async function start(): Promise<void> {
     setBattleRedraw(draw);
     // SvS Plan and Battle map: a field left or a choice picked in a draft.
     document.addEventListener('change', event => { if (event.target instanceof HTMLElement) battleChange(event.target); });
+    document.addEventListener('change', event => { if (event.target instanceof HTMLElement) fortPlaceChange(event.target); });
     document.addEventListener('input', event => { if (event.target instanceof HTMLElement) battleInput(event.target); });
     document.addEventListener('focusin', event => { if (event.target instanceof HTMLElement) battleFocus(event.target); });
     document.addEventListener('pointerdown', battlePointerDown);

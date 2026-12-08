@@ -140,7 +140,7 @@ async function rpc(name, args) {
     }
     const userId = JSON.parse(window.localStorage.getItem('standInSession') ?? 'null')?.user?.id ?? '';
     const id = 1 + drafts.reduce((most, one) => Math.max(most, one.id), 0);
-    drafts.push({ id, season: args.for_season, title: args.draft_title ?? '', is_shared: false, content, created_by: userId,
+    drafts.push({ id, season: null, title: args.draft_title ?? '', is_shared: false, content, created_by: userId,
       created_at: new Date().toISOString() });
     return { data: id, error: null };
   }
@@ -152,17 +152,21 @@ async function rpc(name, args) {
   if (name === 'publish_fort_draft') {
     const draft = (tables.fort_drafts ?? []).find(one => one.id === args.draft);
     if (!draft) return { data: null, error: { message: 'That draft is not there any more.' } };
+    const season = args.for_season;
+    const planned = Object.entries(draft.content).filter(([key]) => /^[^|]+[|][0-9]+$/.test(key)).map(([key, value]) => {
+      const [fort, phase] = key.split('|');
+      const id = String(value.alliance_id ?? '').startsWith('@') ? draft.content.places?.[value.alliance_id.slice(1)] ?? '' : value.alliance_id;
+      return { fort, phase: Number(phase), alliance_id: id, credited_to: value.credited_to || null };
+    }).filter(one => one.phase >= args.from_phase && one.alliance_id);
     const rows = (tables.fort_assignments ??= []);
     for (const row of rows.slice()) {
-      if (row.season === draft.season && row.phase >= args.from_phase && !draft.content[row.fort + '|' + row.phase]) rows.splice(rows.indexOf(row), 1);
+      if (row.season === season && row.phase >= args.from_phase && !planned.some(one => one.fort === row.fort && one.phase === row.phase)) rows.splice(rows.indexOf(row), 1);
     }
-    for (const [key, value] of Object.entries(draft.content)) {
-      const [fort, phase] = key.split('|');
-      if (Number(phase) < args.from_phase || !value.alliance_id) continue;
-      const row = rows.find(one => one.season === draft.season && one.phase === Number(phase) && one.fort === fort);
-      if (row) Object.assign(row, { alliance_id: value.alliance_id, credited_to: value.credited_to || null });
-      else rows.push({ id: 1e6 + rows.length, season: draft.season, phase: Number(phase), fort, alliance_id: value.alliance_id,
-        credited_to: value.credited_to || null, reserved_for_leads: 0, battle_time_utc: null });
+    for (const one of planned) {
+      const row = rows.find(each => each.season === season && each.phase === one.phase && each.fort === one.fort);
+      if (row) Object.assign(row, { alliance_id: one.alliance_id, credited_to: one.credited_to });
+      else rows.push({ id: 1e6 + rows.length, season, phase: one.phase, fort: one.fort, alliance_id: one.alliance_id,
+        credited_to: one.credited_to, reserved_for_leads: 0, battle_time_utc: null });
     }
     return { data: null, error: null };
   }

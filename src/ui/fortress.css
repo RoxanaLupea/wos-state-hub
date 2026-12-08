@@ -419,6 +419,14 @@
   .fp-head .bt-drafts .row-word, .fp-head .bt-drafts .quiet-word, .fp-head .bt-drafts .edit-button { display: inline-flex; }
   .fp-head .bt-drafts .line-icon { width: 1rem; height: 1rem; }
   .fp-head .bt-drafts .work-empty { margin: 0; font-size: 0.9375rem; }
+  /* A plan's places while it is edited: the switch, then each place with its dropdown, in one line over the panels. */
+  .fp-places { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 9px; flex: none; }
+  .fp-place { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em;
+    color: var(--section); white-space: nowrap; }
+  .fp-places .fp-place select.text-input { width: auto; min-width: 0; height: 28px; min-height: 0; padding: 0 18px 0 6px;
+    font-size: 13px; line-height: 1; background-position: right 4px center; }
+  .fp-places .segmented { flex: none; height: 28px; padding: 2px; }
+  .fp-places .segmented > button { height: 100%; min-height: 0; padding: 0 10px; font-size: 13px; }
   /* Editing in place: each alliance a dropdown, the pill with its caret (her pick). */
   .fp .fort-spot.editable { cursor: pointer; position: relative; }
   /* The choices open as a pop-up under the pill, over the rows below, not inside the row. */

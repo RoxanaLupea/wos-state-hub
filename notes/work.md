@@ -65,7 +65,8 @@ file whenever something here changes. She tells you what to do next; do only tha
   row above the lists for the pin); while editing, Invites' rows keep their editing layout; Invites and Records fill
   the window to the frame's bottom; Phase's cards 1rem apart (were 18px); on a computer the Rewards tab is hidden (it
   is the Season page); the row controls' icons grow with their text.
-  5. Fortress Season's plans built 8 Dec (her yes to the table): supabase/fort-drafts.sql (fort_drafts, applied),
+  5. Fortress Season's plans built 8 Dec (her yes to the table; plans for no season and generic places the same day,
+     notes/pages/fortress.md): supabase/fort-drafts.sql (fort_drafts, applied),
      src/data/fort-drafts.ts; on a computer the SvS drafts bar in Season's title row, editing a draft with dropdowns,
      Publish and Delete asking first; Publish and editing change only the phases not played yet (the phase being
      played still changes until the lock moment is decided). Still the old way: the phone's Season editing and the

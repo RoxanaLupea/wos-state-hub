@@ -54,7 +54,14 @@ export function rememberAlliances(alliances: Alliance[]): void {
 }
 
 export function allianceById(id: string): Alliance | undefined {
-  return allianceList.find(alliance => alliance.id === id);
+  return allianceList.find(alliance => alliance.id === id) ?? placeList.find(alliance => alliance.id === id);
+}
+
+// The places of a generic Fortress plan ("1ST", "1st", "EXTRA 1"), drawn as alliances while a plan shows its places
+// (Roxanne, 8 Dec), so the cells, the choices and the season totals draw them as they draw alliances.
+let placeList: Alliance[] = [];
+export function rememberPlaceAlliances(places: Alliance[]): void {
+  placeList = places;
 }
 
 // One of our alliances by its tag, written exactly as the game does (DVL and dvl differ).
