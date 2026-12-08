@@ -82,9 +82,10 @@ file whenever something here changes. She tells you what to do next; do only tha
   (tools/render/bootstrap-frame-trial.css with frame-shots.py; made-up fort holders: add-test-forts.py): sizes as
   designed, the page in Bootstrap's frame (12 columns, 8 + 4, centred container), Invites, Fortress and Calendar on
   the laptop, Invites on the monitor as it comes and one size step bigger. Nothing built in the site, nothing
-  decided. Asked: which monitor picture is closer. Next she wants to see Bootstrap's own buttons, tabs and tables on
-  the site ("I want to see if we can find one that already has this figured out"). The review's 9 points wait on
-  this.
+  decided, except: on the monitor she chose one size step bigger ("3.") over the frame as it comes. Also shown:
+  Invites with Bootstrap's own tabs, buttons and tables (bootstrap-look-trial.js); she asked for it ("I want to see
+  if we can find one that already has this figured out"). Kits built on Bootstrap that could be shown next: Tabler,
+  AdminLTE, CoreUI. The review's 9 points wait on this; so does its open question on the calendar's way back.
   Live 8 Dec on her "push those too": Phase card no longer stretched (fixed 1.35rem between the lines, as tall as
   its content; she had said "i see no reason for all forts and sh to fit in the screen height"); Season rows 9px
   apart with a line; nothing published: forts left, strongholds right in equal halves (Fort 12 scrolls; she has not

@@ -1,10 +1,11 @@
 """Full-screen pictures of pages in the frame, one per page and screen.
 
-    RENDER_USER_ID=... python3 tools/render/frame-shots.py BUILD_FOLDER OUT 'calendar/,transfers/timeline' [laptop-100,monitor] [TRIAL.css]
+    RENDER_USER_ID=... python3 tools/render/frame-shots.py BUILD_FOLDER OUT 'calendar/,transfers/timeline' [laptop-100,monitor] [TRIAL.css] [TRIAL.js]
 
 Screens: phone (384 x 832 at 2.8125), laptop-125 (1480 x 740 at 1.25), laptop-100 (her laptop's window, 1864 x 950),
 monitor (2480 x 1300), monitor-step (the monitor with every size one step bigger, x 1.25).
-TRIAL.css is added to the page after it opens, to try a layout without changing the site (bootstrap-frame-trial.css).
+TRIAL.css is added to the page after it opens, to try a layout without changing the site (bootstrap-frame-trial.css);
+TRIAL.js runs on each page before its picture (bootstrap-look-trial.js).
 RENDER_TIME sets the clock (page.py), for example 2026-12-08T13:00:00Z.
 """
 import os
@@ -20,6 +21,7 @@ SCREENS = {'phone': (384, 832, 2.8125), 'laptop-125': (1480, 740, 1.25), 'laptop
 build, out, pages = sys.argv[1], sys.argv[2], sys.argv[3].split(',')
 screens = sys.argv[4].split(',') if len(sys.argv) > 4 else ['laptop-100']
 trial_css = open(sys.argv[5]).read() if len(sys.argv) > 5 else ''
+trial_js = open(sys.argv[6]).read() if len(sys.argv) > 6 else ''
 os.makedirs(out, exist_ok=True)
 shoot.serve(build, 8879)
 with sync_playwright() as p:
@@ -35,6 +37,9 @@ with sync_playwright() as p:
             if sub:
                 pg.click(f'.section-tab[data-sub-page="{sub}"]')
             pg.wait_for_timeout(1200)
+            if trial_js:
+                pg.evaluate(trial_js)
+                pg.wait_for_timeout(500)
             path = f'{out}/{section}-{sub or "page"}-{name}.png'
             pg.screenshot(path=path)
             print(path)
