@@ -8,6 +8,8 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 - The preview (her, 8 Dec, on her "yes"): the site's address + /preview/, from the preview branch; site changes go
   there first and reach users only when she says to release (CLAUDE.md, "The preview and releasing"). Set up 8 Dec.
+  The preview has a small "PREVIEW" tab above the logo (her yes, 8 Dec; only the preview shows it): on the preview
+  branch, not released. Her phone opens the preview link inside the installed app, which has no address bar.
   For her to check: that the preview opens and that she is signed in there (same address, so the sign-in is shared;
   if signing in on the preview lands on the live site, the preview's address has to be added to Supabase's allowed
   return addresses).
