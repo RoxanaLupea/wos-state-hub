@@ -194,7 +194,10 @@ file whenever something here changes. She tells you what to do next; do only tha
   render. Her, 19:21: "Where ... is the dot on the line for elimination 1? Shouldn't the end of prediction 1
   be there, since they match?": a ticket that closes at a row's moment now ends on that row's dot with no row of its
   own, and the next starts on its round's row with its ticket (event-tree.ts, event-panel.ts openingColumns; the
-  orderRows change taken back). LESSON: before building an element, open the event that already has it (the League)
+  orderRows change taken back). Her, 19:22: "You do not have to place this many tickets since the predictions are continuous. It's
+  enough to put one ticket at the top and then just go with a full line and put the end times": predictions with no
+  break are one line per stage with one ticket at its top and an end mark on each game's dot (event-panel.ts, runsOn).
+  LESSON: before building an element, open the event that already has it (the League)
   and copy it; never design it again. Not as the League yet: no ticket icons on the calendar bar itself. Confirmed by her (8 Dec, 19:07): the prediction window for Elimination match 1 "is correct" (the
   guide's "from Round 2" is wrong). The later windows are confirmed by her too (19:16; notes/events/icefire-warhymn-league.md). Was: THE FOUR LATER TIMES ARE CLAUDE'S, from the pattern of the first two (each window ends when
   its match starts): she has to confirm them. The top bar's cutout and logo tabs are on the phone too on the preview
