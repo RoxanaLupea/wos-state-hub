@@ -99,7 +99,9 @@
    tools/css/px-to-rem.py keeps the styles in rem. */
 html { font-size: 1rem; } /* size rule */
 @media (min-width: 1000px) {
-  html { font-size: min(1rem, calc(100vw / 101), calc(100vh / 46.25)); } /* size rule */
+  /* 116.5rem is her laptop's window (1864px): the computer design is drawn at that width, and a smaller window shows it
+     all smaller (Roxanne, 8 Dec, from pictures of a smaller laptop: "i like 9 more"). It was 101. */
+  html { font-size: min(1rem, calc(100vw / 116.5), calc(100vh / 46.25)); } /* size rule */
 }
 @media (min-width: 2200px) {
   html { font-size: min(1.25rem, calc(100vh / 46.25)); } /* size rule */
@@ -117,6 +119,18 @@ html { font-size: 1rem; } /* size rule */
     --edge: calc((100vw - var(--container)) / 2 + var(--gutter) / 2);
     --column: calc((var(--container) - var(--gutter) - 11 * var(--gutter)) / 12);
     --main-area: calc(var(--column) * 8 + var(--gutter) * 7);
+    --side-panel: calc(var(--column) * 4 + var(--gutter) * 3);
+  }
+}
+
+/* The 18 columns (Roxanne, 8 Dec, from pictures: "1+12+4+1"): the columns run across the whole window, one for each
+   edge, 12 for the main area and 4 for the side panel. On the pages she has approved on them so far, the Calendar and
+   Fortress; the other sections keep the 12 columns above until she has seen each one. */
+@media (min-width: 1000px) {
+  :root[data-section="calendar"], :root[data-section="fortress"] {
+    --column: calc((100vw - 17 * var(--gutter)) / 18);
+    --container: calc(100vw - 2 * var(--column) - var(--gutter));
+    --main-area: calc(var(--column) * 12 + var(--gutter) * 11);
     --side-panel: calc(var(--column) * 4 + var(--gutter) * 3);
   }
 }
