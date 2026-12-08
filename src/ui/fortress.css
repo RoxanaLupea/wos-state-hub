@@ -374,7 +374,7 @@
   .season-merge > .fp-side { grid-row: 2; min-height: 0; max-height: 100%; align-self: stretch; overflow-y: auto;
     display: flex; flex-direction: column; gap: 16px; padding-bottom: 16px; zoom: var(--frame-zoom, 1); scrollbar-width: none; }
   .season-merge > .fp-side::-webkit-scrollbar { display: none; }
-  .fp-head .fp-title { margin: 0 0 0 2rem; white-space: nowrap; flex: none; font-size: 0.875rem; font-weight: 800;
+  .fp-head .fp-title { margin: 0; white-space: nowrap; flex: none; font-size: 0.875rem; font-weight: 800;
     text-transform: uppercase; letter-spacing: 0.07em; color: var(--section); line-height: 1; }
   .fp-head .edit-button { margin-left: auto; height: 2rem; font-size: 0.9375rem; font-weight: 800; display: inline-flex;
     align-items: center; padding-top: 0; padding-bottom: 0; }
