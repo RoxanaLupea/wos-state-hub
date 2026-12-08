@@ -105,6 +105,10 @@ export const ADMIN_PAGE: Page = {
 
 // The pages a section shows now: a page that belongs to one event only shows while the section is about it, an admin's
 // page only to admins, and to a guest only the pages marked forGuests.
+// The preview copy of the site (its address ends in /preview/) says so in its top bar, so it is never mistaken for
+// the live site (Roxanne, 8 Dec). The live site never shows the mark.
+const isPreview = (import.meta.env?.BASE_URL ?? '/') !== '/';
+
 export function shownSubPages(page: Page, eventTypeId: string | null, isAdmin = true, isGuest = false): SubPage[] {
   return page.pages.filter(sub => (!sub.onlyFor || sub.onlyFor === eventTypeId) && (!sub.notFor || sub.notFor !== eventTypeId) &&
     (!sub.adminOnly || isAdmin) && (!isGuest || Boolean(sub.forGuests)));
@@ -194,7 +198,7 @@ export function topBar(options: TopBarOptions): string {
       `${isOpen ? ' aria-current="page"' : ''}>${isOpen ? openTab(page, options) : escapeForPage(label)}</button>`;
   }).join('');
 
-  return `<header class="top-bar">
+  return `<header class="top-bar">${isPreview ? '<span class="preview-mark">Preview</span>' : ''}
     <div class="brand">${logoSvg(options.stateNumber, 34)}</div>
     <nav class="main-nav" aria-label="Main">${tabs}</nav>
     <div class="clock" title="Game time">
