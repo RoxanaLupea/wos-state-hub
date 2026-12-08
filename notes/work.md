@@ -168,7 +168,12 @@ file whenever something here changes. She tells you what to do next; do only tha
   ... let's go through all the changes and then build once": collect changes, one push. Icefire's ticket line on the preview (her: "What is stopping you
   from adding the tickets entry? ... They are already in the timeline"): catalog part icefire-match-prediction with
   the two windows the timeline already had (day 4, 00:00-10:00 and 10:00-16:00; steps st57, st58), riding on the
-  League's dates without a database row (catalog scheduledWith, data/schedules.ts). To check with her: the event's
+  League's dates without a database row (catalog scheduledWith, data/schedules.ts). Then the other rounds
+  (her: "we can do predictions during the other one too. And it's the same ticket for all of them. So for Pinnacle
+  and all of that"): elimination 3 day 4 16:00-22:00, Pinnacle 1 day 5 00:00-11:00, Pinnacle 2 day 5 11:00-23:00,
+  Final day 6 00:00-11:00. THESE FOUR TIMES ARE CLAUDE'S, from the pattern of the first two (each window ends when
+  its match starts): she has to confirm them. The top bar's cutout and logo tabs are on the phone too on the preview
+  ("I hope you know that's for the phone too"; main.ts drawTopBarCutout draws the phone's band on the bar itself). To check with her: the event's
   timeline now opens with a "Match Prediction" row at the event's start and its line is the tickets' purple. STILL TO DO from the same message: "icefire is
   missing the ticket line from the calendar and timeline and the next up and then should also open their cards on the
   right pannel".
