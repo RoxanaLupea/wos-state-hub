@@ -6058,6 +6058,15 @@ async function start(): Promise<void> {
       // every page).
       const tabsRow = document.querySelector<HTMLElement>('.page > .section-nav');
       if (tabsRow) tabsRow.classList.toggle('stuck', onPhone && tabsRow.getBoundingClientRect().top <= height + 0.5);
+      // Under the held tabs a card's glass is gone 1.5rem below them, where its text starts to fade (shell.css), and
+      // comes back over the 4rem under that (tokens.css, --glass-cut).
+      const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const glassGoneAt = tabsRow && tabsRow.classList.contains('stuck') ? tabsRow.getBoundingClientRect().bottom + 1.5 * rootSize : null;
+      for (const card of Array.from(document.querySelectorAll<HTMLElement>('.page .glass'))) {
+        const box = glassGoneAt === null ? null : card.getBoundingClientRect();
+        if (box && box.top < glassGoneAt! + 4 * rootSize && box.bottom > 0) card.style.setProperty('--glass-cut', (glassGoneAt! - box.top) + 'px');
+        else if (card.style.getPropertyValue('--glass-cut')) card.style.removeProperty('--glass-cut');
+      }
       const names = document.querySelector<HTMLElement>('.calendar-panel .weekday-names');
       if (!names) return;
       // On a phone the calendar's controls stay under the top bar too, and the day names under them.

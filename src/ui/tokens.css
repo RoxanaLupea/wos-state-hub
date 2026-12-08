@@ -243,6 +243,14 @@ button { color: inherit; }
   backdrop-filter: var(--blur);
   -webkit-backdrop-filter: var(--blur);
 }
+/* On a phone a card's glass thins out before the card reaches the held row of tabs: earlier than its text and over a
+   longer stretch, so the lighter glass never ends in what looks like a cut line (Roxanne, 9 Dec: "the card should
+   fade a little earlier than the text, with a different pace cause the white makes it look like we still have a line
+   cut"). --glass-cut is how far below the card's top its glass is gone (main.ts holdDayNames sets it while the card
+   passes under the tabs); from there the glass comes back over 4rem. Away from the tabs the glass is whole. */
+@media (max-width: 999px) {
+  :where(.page) .glass { background: linear-gradient(to bottom, transparent var(--glass-cut, -4rem), var(--glass) calc(var(--glass-cut, -4rem) + 4rem)); }
+}
 
 /* A player's picture that did not load: the game's logo under a dark veil with the
    torn-picture sign (Roxanne, 27 Nov), in the shape of whatever holds the picture. */

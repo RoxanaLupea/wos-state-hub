@@ -153,7 +153,11 @@ file whenever something here changes. She tells you what to do next; do only tha
     --page-x, --page-y); what scrolls up fades in the 1.5rem under the held tabs (Claude's value). The bar's cutout
     picture is stretched to the bar (it was drawn 2.5px short at each side). Checked with
     tools/render/background-check.py: every section's top looks the same as before on the phone and the laptop (0
-    pixels), and on Fortress and State the held rows equal the page behind them (0 pixels). NOT done: a computer (its
+    pixels), and on Fortress and State the held rows equal the page behind them (at most 1 step of 255). Her, on the
+    picture: "I still see the darkshade" (it is the page next to the brighter cards; shown with the cards hidden),
+    then: "the card should fade a little earlier than the text, with a different pace cause the white makes it look
+    like we still have a line cut": built, a card's glass is gone 1.5rem under the held tabs and comes back over 4rem
+    (tokens.css --glass-cut, set in holdDayNames; both values Claude's), the text keeps its 1.5rem fade. NOT done: a computer (its
     background stays pinned; under its held tabs a tall page is still cut at a line), the full-screen sheets (day,
     event) keep a still background. She has to judge the movement on the preview.
   - Found: in fortress.css the computer's sizes for the leads' card (0.8rem, 0.6rem, 2.6rem tile) never applied, the
