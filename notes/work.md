@@ -171,7 +171,12 @@ file whenever something here changes. She tells you what to do next; do only tha
   League's dates without a database row (catalog scheduledWith, data/schedules.ts). Then the other rounds
   (her: "we can do predictions during the other one too. And it's the same ticket for all of them. So for Pinnacle
   and all of that"): elimination 3 day 4 16:00-22:00, Pinnacle 1 day 5 00:00-11:00, Pinnacle 2 day 5 11:00-23:00,
-  Final day 6 00:00-11:00. THESE FOUR TIMES ARE CLAUDE'S, from the pattern of the first two (each window ends when
+  Final day 6 00:00-11:00 (the Final has predictions: her, "we can vote on the final too"). The ticket is the
+  Warhymn Testament (captures); the style is the League's own purple line (her: "why are you inventing a new style
+  for them? and why are they missing from the timeline?"): in the event's timeline the tickets are a part line left
+  of the event's line (the riding part is a day shorter than the event so event-tree hangs it beside); the two plain
+  prediction rows (steps st57, st58) removed. Not as the League yet: no ticket icons on the calendar bar itself, only
+  the lines under it. THESE FOUR TIMES ARE CLAUDE'S, from the pattern of the first two (each window ends when
   its match starts): she has to confirm them. The top bar's cutout and logo tabs are on the phone too on the preview
   ("I hope you know that's for the phone too"; main.ts drawTopBarCutout draws the phone's band on the bar itself). To check with her: the event's
   timeline now opens with a "Match Prediction" row at the event's start and its line is the tickets' purple. STILL TO DO from the same message: "icefire is
