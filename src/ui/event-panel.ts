@@ -1135,12 +1135,19 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
       // time ... only the end is different"; "the 0 is at elimination ... it has to start at
       // elimination").
       let from = rows.findIndex(row => !row.isSideRow && row.minute === opening.start);
+      // When the ticket before it closes at that very moment, the first row there is the game that one was for: this
+      // ticket starts on the next row of the moment, its own round (Icefire: Elimination 1, then ROUND 2, at 10:00).
+      if (from !== -1 && (part.openings ?? []).some(other => other.end === opening.start)) {
+        const next = rows.findIndex((row, index) => index > from && !row.isSideRow && row.minute === opening.start);
+        if (next !== -1) from = next;
+      }
       if (from === -1) {
         from = rows.findIndex(row =>
           row.openingPartKey === part.occurrence.key && row.openingStart === opening.start);
       }
       let to = rows.findIndex(row =>
         row.openingPartKey === part.occurrence.key && row.openingEnd === opening.end);
+      if (to === -1) to = rows.findIndex(row => !row.isSideRow && row.minute === opening.end);
       if (to === -1) to = rows.findIndex((row, index) => index > from && row.minute >= opening.end);
       if (to === -1) to = rows.length - 1;
       return { from, to };
