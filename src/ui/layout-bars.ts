@@ -509,17 +509,6 @@ const END_NAME_GAP = 8;
 // On a phone a two-line bar's named days are written "Day 1", "Day 2"… when their names do not all fit (Roxanne, 8 Dec,
 // on Alliance Showdown: "we can use day 1 convention for mobile"): all of them or none, never a mix of names and days. For the events the catalog marks daysOnLineTwo; State of Power's phone bar is as it was.
 export function shortenDayNames(panel: HTMLElement): void {
-  // The rounds on a bar's ticket row are written in full ("Round 1") when every one fits its stretch, otherwise all of
-  // them short ("R1"): never a mix.
-  for (const bar of Array.from(panel.querySelectorAll<HTMLElement>('.bar.with-tickets'))) {
-    const words = Array.from(bar.querySelectorAll<HTMLElement>('.ticket-row-word'));
-    for (const word of words) {
-      word.dataset.full ??= word.textContent ?? '';
-      word.textContent = word.dataset.full;
-    }
-    const cut = words.some(word => { const name = word.parentElement; return Boolean(name && name.scrollWidth > name.clientWidth + 0.5); });
-    if (cut) for (const word of words) word.textContent = word.getAttribute('data-short');
-  }
   const onPhone = window.matchMedia('(max-width: 999.98px)').matches;
   for (const bar of Array.from(panel.querySelectorAll<HTMLElement>('.bar.day-lines.named-days'))) {
     const names = Array.from(bar.querySelectorAll<HTMLElement>('.bar-segment-name[data-short^="Day "]'));
