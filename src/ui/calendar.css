@@ -243,7 +243,9 @@
 }
 
 /* The event open in the panel: every bar of it lit, in every week it crosses. */
-.bar.lit-event { box-shadow: 0 0 0 0.09375rem rgba(255, 255, 255, 0.9), 0 0 0.4375rem 1px var(--bar-glow) !important; z-index: 4; }
+/* The white line is drawn just inside the bar, so the calendar's edge never cuts it (Roxanne, 8 Dec: "when it's selected
+   the border is not full": a bar ending on Sunday lost its right side). */
+.bar.lit-event { box-shadow: inset 0 0 0 0.09375rem rgba(255, 255, 255, 0.9), 0 0 0.4375rem 1px var(--bar-glow) !important; z-index: 4; }
 
 /* The lit part (the selected day, phase, part or event): a lighter fill, nothing else. */
 .bar-light { position: absolute; top: 0; bottom: 0; z-index: 0; background: rgba(255, 255, 255, 0.30); pointer-events: none; }
@@ -389,6 +391,11 @@
   .bar.phase-lines.one-line-wide .bar-segment-name, .bar.phase-lines.one-line-wide .bar-sub-inline,
   .bar-part-text { font-size: var(--bar-small-text); }
   .bar.phase-lines .bar-sub { height: 1.0625rem; line-height: 1.0625rem; }
+  /* The days on line 2 stand in the middle of their own line, level with a logo on that line (the castle on SvS's
+     battle day), and so a little further from line 1 (Roxanne, 8 Dec: "the 2nd line is to high, not centered with the
+     logo of the castle, too close from the 1st line"). They were pulled 3px up by a margin meant to go with a padding
+     that these names do not have. For every two-line bar with named days. */
+  .bar.phase-lines.day-lines .bar-segment-name { margin-top: 0; margin-bottom: 0; }
 }
 
 /* ---------- Standard: a phase on a one-line bar (Roxanne, 26 Nov) ----------
