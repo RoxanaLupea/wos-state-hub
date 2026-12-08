@@ -307,10 +307,9 @@
   /* A carousel in the frame: the three cards at the size she approved, close together in the middle, never stretched
      over the width (Roxanne, 8 Dec: "this is what i approved for forts ... how different is the version we have"); the
      arrows, with the way back under them, in the edges. */
-  .fort-phase-layout { position: relative; flex: 1 1 auto; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); }
+  .fort-phase-layout { position: relative; display: grid; align-items: start; }
   .fort-phase-row {
-    grid-template-columns: repeat(3, auto); grid-template-rows: minmax(0, 1fr); justify-content: center;
-    align-items: center; gap: 0 22px; margin: 0; min-height: 0;
+    grid-template-columns: repeat(3, auto); justify-content: center; align-items: center; gap: 0 22px; margin: 0;
   }
   /* With leads to move, the phases take the 8 columns and the leads' buffs the 3 beside them; the cards before and
      after peek at the sides and fade, as the calendar's days do (Roxanne, 8 Dec: "ok, it looks good"). */
@@ -318,13 +317,11 @@
   .fort-phase-layout.with-leads > .fort-phase-row { overflow: hidden;
     -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
     mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent); }
-  /* Taller, sized from the frame's unit so every screen keeps the proportions; the picked card reaches the frame's
-     bottom and the height left over goes between the lines of forts, never into bigger tiles (Roxanne, 8 Dec: "i
-     obviously want it taller", then "the tiles are huge, the tags are stuck to the tiles, the fort names are small"). */
+  /* Taller, sized from the frame's unit so every screen keeps the proportions (Roxanne, 8 Dec: "i obviously want it
+     taller", then "the tiles are huge, the tags are stuck to the tiles, the fort names are small"). The card is as tall
+     as its content, never stretched to the screen's height ("i see no reason for all forts and sh to fit in the
+     screen height"). */
   .fort-phase-card.before, .fort-phase-card.picked, .fort-phase-card.after { width: calc(4 * 6rem + 3 * 0.5rem + 2.5rem); }
-  .fort-phase-card.picked { align-self: stretch; display: flex; flex-direction: column; min-height: 0; }
-  .fort-phase-card.picked > .fort-board { flex: 1 1 auto; }
-  .fort-phase-card.picked .fort-spots:not(.strongholds) { flex: 1 1 auto; align-content: space-between; }
   /* Each arrow with the way back under it, as on the Transfers Timeline: the arrow in the middle of the cards' height,
      the tab hanging under it. */
   .fort-phase-side { display: flex; justify-content: center; position: absolute; top: 50%; width: var(--edge);
@@ -343,7 +340,7 @@
   @media (hover: hover) { .fort-phase-card.before:hover, .fort-phase-card.after:hover { opacity: 0.95; } }
   /* A building: its name, its tile and its alliance a little apart, in a column wide enough for a change of hands. */
   .fort-phase-row .fort-board:not(.glass) { --spots-width: 100%; --pill-width: 2.5rem; --pill-text: 0.62rem; gap: 8px; }
-  .fort-phase-row .fort-spots { --tile-size: 4.5rem; gap: 0.8rem 0.5rem; }
+  .fort-phase-row .fort-spots { --tile-size: 4.5rem; gap: 1.35rem 0.5rem; }
   .fort-phase-row .fort-spots .fort-spot { row-gap: 0.45rem; width: 6rem; }
   .fort-phase-row .fort-spot-name { font-size: 0.75rem; }
   .fort-phase-row .fort-spot-holders { gap: 0.2rem; }
@@ -399,7 +396,14 @@
   .season-merge { display: grid; grid-template-columns: calc(var(--column) * 7 + var(--gutter) * 6) minmax(0, 1fr);
     grid-template-rows: 2.75rem auto minmax(0, 1fr); column-gap: var(--gutter); align-items: start; flex: 1 1 auto; min-height: 0; }
   .season-merge > .distribution { grid-column: 1; }
-  .season-merge.alone { grid-template-columns: calc(var(--column) * 7 + var(--gutter) * 6); justify-content: center; }
+  /* Nothing published: the rewards alone, forts on the left and strongholds on the right in equal halves (Roxanne,
+     8 Dec: "showin forts on the left and sh on the right equal split", only for this view). */
+  .season-merge.alone { grid-template-columns: minmax(0, 1fr); }
+  .season-merge.alone > .fp-side.distribution { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter);
+    align-items: start; }
+  .season-merge.alone .fp .fort-grid td, .season-merge.alone .fp .fort-grid thead th:not(.fp-corner) { padding-left: 4px;
+    padding-right: 4px; }
+  .season-merge.alone .fp .fort-grid .reward-tile { zoom: 0.92; }
   .season-merge > .totals { grid-column: 2; }
   .season-merge > .fp-head { grid-row: 1; height: 2.75rem; display: flex; align-items: center; gap: 0.75rem; padding-left: 1rem; }
   /* While planning: the drafts and places over Season's area; both sides' panels start under them. */
@@ -427,7 +431,9 @@
   .fp thead .fort-phase-open { font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; background: none;
     border: none; padding: 0; cursor: pointer; }
   .fp th.fort-row-name { padding: 0 0 0 16px; font-size: 14px; white-space: nowrap; }
-  .fp .fort-grid td { padding: 4px 0; text-align: center; }
+  /* Rows apart, a thin line between them (Roxanne, 8 Dec: "there's literally no spacing in between rows"). */
+  .fp .fort-grid td { padding: 9px 0; text-align: center; }
+  .fp .fort-grid tbody tr + tr td, .fp .fort-grid tbody tr + tr th { border-top: 1px solid var(--glass-border); }
   .fp .fort-grid .fort-spot { width: auto; margin: 0 auto; flex-direction: row; justify-content: center; align-items: center; gap: 6px; }
   .fp .fort-grid .fort-spot .fort-spot-tag { order: 0; flex: none; }
   .fp .fort-grid .fort-spot .fort-reward { order: 1; flex: none; }

@@ -74,13 +74,10 @@ file whenever something here changes. She tells you what to do next; do only tha
   6. Fortress Phase taller with the leads' buffs card, live 8 Dec on her "ok, it looks good" (notes/pages/fortress.md,
      "Phase taller"). Leads seeded in rally_leads from Labyrinth (4 main, 5 junior) on her yes.
      The Fortress tabs read "Phase N" / "Season N" (live 8 Dec).
-  Wrong, to fix first (8 Dec): the picked Phase card stretches to the frame's bottom and spreads the lines of forts;
-  with nothing published (no pills) the gaps are huge. She had said before: "i see no reason for all forts and sh to
-  fit in the screen height". Proposed: no stretch, a fixed gap between the lines, the card as tall as its content,
-  sizes kept (4.5rem tiles, 6rem columns). Waiting on her yes. Check every case: nothing published, a plan, leads.
-  Waiting on her: Season-A-rows (spacing with lines, view with alliances): her "yes, i think". The compact view
-  (nothing published) becomes C-split, forts left and strongholds right (her idea); open question: tighten the rows
-  so all 12 forts fit without scrolling. Mockups: tools/render/mockups/fortress-season-spacing.py.
+  Live 8 Dec on her "push those too": Phase card no longer stretched (fixed 1.35rem between the lines, as tall as
+  its content; she had said "i see no reason for all forts and sh to fit in the screen height"); Season rows 9px
+  apart with a line; nothing published: forts left, strongholds right in equal halves (Fort 12 scrolls; she has not
+  said whether to tighten the rows so all 12 fit).
   Not decided, ask when reached: the top bar keeps its pixel size (56px) while the rows under it grow with the
   screen; Leaderboards and Side by side keep their own tabs width (their own rule) until their turn; Invites'
   corrections (layout.md "Invites on a computer"); from when a phase is locked (Thursday's registration close or its
