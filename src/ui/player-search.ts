@@ -8,6 +8,12 @@ import './player-search.css';
 import { escapeForPage } from './escape.ts';
 import { pictureOf } from './player-profile.ts';
 
+// A player's name as the game writes it: the alliance's tag in brackets, then the name (Roxanne, 8 Dec: "we already
+// have a convention for that [TAG] Name"). Used wherever a player is listed with their tag.
+export function gameName(player: { name: string; alliance: string | null }): string {
+  return `${player.alliance ? `<i>[${escapeForPage(player.alliance)}]</i>` : ''}${escapeForPage(player.name)}`;
+}
+
 export interface FoundPlayer { id: string; name: string; avatar: string | null; alliance: string | null;
   // A contact on the Invites can be an alliance instead of a player: its tag is in alliance.
   isAlliance?: boolean }

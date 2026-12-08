@@ -93,11 +93,11 @@
 .foundry-result .fb-member-list { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.75rem 0.75rem 0; }
 .foundry-result .fb-member { display: grid; grid-template-columns: 1.375rem 1.625rem minmax(0,1fr) auto; align-items: center; column-gap: 0.5rem; }
 .foundry-result .fb-member .rank { font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-align: right; }
-.foundry-result .fb-member .pic { width: 1.625rem; height: 1.625rem; border-radius: 25%; overflow: hidden; display: flex; align-items: center;
+.foundry-result .fb-member .pic, .lead-buffs .lb-lead .pic { width: 1.625rem; height: 1.625rem; border-radius: 25%; overflow: hidden; display: flex; align-items: center;
   justify-content: center; background: rgba(255,255,255,0.08); font-size: 0.75rem; font-weight: 800; color: var(--text-muted); }
-.foundry-result .fb-member .pic img { width: 100%; height: 100%; object-fit: cover; }
-.foundry-result .fb-member .name { font-size: 0.8125rem; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.foundry-result .fb-member .name i { font-style: normal; color: var(--text-muted); font-weight: 700; }
+.foundry-result .fb-member .pic img, .lead-buffs .lb-lead .pic img { width: 100%; height: 100%; object-fit: cover; }
+.foundry-result .fb-member .name, .lead-buffs .lb-lead .name { font-size: 0.8125rem; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.foundry-result .fb-member .name i, .lead-buffs .lb-lead .name i { font-style: normal; color: var(--text-muted); font-weight: 700; }
 .foundry-result .fb-member .points { font-size: 0.8125rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
 .foundry-result .fb-member.zero .points { color: var(--text-faint); }
 .foundry-result .fb-member-list.editing .fb-member { grid-template-columns: 1.375rem minmax(0,1fr) auto; }

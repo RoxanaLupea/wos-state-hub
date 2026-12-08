@@ -13,7 +13,9 @@ import {
 import { shortDayText } from './day-names.ts';
 import { escapeForPage } from './escape.ts';
 import { rewardAmount } from './reward-amount.ts';
-import { itemImageUrl } from './event-icon.ts';
+import { imageUrl, itemImageUrl } from './event-icon.ts';
+import { gameName, type FoundPlayer } from './player-search.ts';
+import { pictureOf } from './player-profile.ts';
 import { colorWithAlpha, hexToRgb } from './colors.ts';
 import type { FortAssignment, RallyLead } from '../data/forts.ts';
 import type { Alliance } from '../data/alliances.ts';
@@ -470,11 +472,16 @@ export function planPlaces(places: Record<string, string>, names: string[], alli
 // holds, by joining that alliance and coming back; their own alliance's comes on its own. A main (castle) lead takes 2,
 // a junior (turret) lead 1. One block per buff fort: its buff, the alliance to join, the time left, and the leads who
 // go there. Empty when no lead has to move, and the phase then sits in the middle on its own.
+// Each block (Roxanne, 8 Dec): the holding alliance's logo and name with "Fort 3 · the buff" under it, the time left
+// and the buff's tile on the right; under it the leads as the game shows a player (picture, [TAG]Name: the Foundry
+// members' row), two beside each other, each with how many buffs they take.
 export interface LeadBuffsOptions {
   phase: number;
   battleDay: number;
   assignments: FortAssignment[];
   leads: RallyLead[];
+  // The state's players from the game rosters, for each lead's picture; null until they are read.
+  players: FoundPlayer[] | null;
   now: number;
 }
 
@@ -495,6 +502,7 @@ function timeLeftText(battleDay: number, battleTimeUtc: string | null, now: numb
 }
 
 export function leadBuffsCard(options: LeadBuffsOptions): string {
+  const pictureById = new Map((options.players ?? []).map(player => [player.id, player.avatar]));
   const blocks = FORT_NAMES.filter(fort => !isStronghold(fort)).map(fort => {
     const reward = fortRewardOf(fort, options.phase, options.battleDay);
     const held = options.assignments.find(one => one.fort === fort);
@@ -506,19 +514,24 @@ export function leadBuffsCard(options: LeadBuffsOptions): string {
     if (!going.length) return '';
     const leadRows = going.map(lead => {
       const home = allianceById(lead.allianceId);
-      return `<span class="lb-lead">${escapeForPage(lead.inGameName)}` +
-        (home ? `<span class="lb-from">${escapeForPage(home.tag)}</span>` : '') + '</span>' +
-        `<b>×${lead.tier === 'castle' ? 2 : 1}</b>`;
+      return '<span class="lb-lead"><span class="lb-pic">' +
+        `<span class="pic">${pictureOf(pictureById.get(lead.inGameId) ?? null, lead.inGameName)}</span>` +
+        `<b>×${lead.tier === 'castle' ? 2 : 1}</b></span>` +
+        `<span class="name">${gameName({ name: lead.inGameName, alliance: home?.tag ?? null })}</span></span>`;
     }).join('');
-    const pill = `<span class="fort-spot-tag held" style="${bannerStyle(holder)}">${escapeForPage(holder.tag)}</span>`;
-    return '<div class="lb-group"><div class="lb-head">' + drawnReward(reward) +
-      `<div class="lb-what"><span class="lb-join">Join ${pill}</span>` +
+    // The alliance's logo, or its tag in the logo's place until it has one (as on My alliance).
+    const logo = holder.logoFile
+      ? `<img src="${imageUrl('alliances/' + holder.logoFile.replace(/\.png$/, ''))}" alt="">`
+      : `<span style="${bannerStyle(holder)}">${escapeForPage(holder.tag)}</span>`;
+    return `<div class="lb-group"><div class="lb-head"><span class="lb-logo">${logo}</span>` +
+      `<div class="lb-what"><span class="lb-first"><span class="lb-alliance">${escapeForPage(holder.name)}</span>` +
+      timeLeftText(options.battleDay, held.battleTimeUtc, options.now) + '</span>' +
       `<span class="lb-item">Fort ${fort.replace(/^\D+/, '')} · ${escapeForPage(itemName(reward.itemId))}</span></div>` +
-      timeLeftText(options.battleDay, held.battleTimeUtc, options.now) + '</div>' +
+      drawnReward(reward) + '</div>' +
       `<div class="lb-leads">${leadRows}</div></div>`;
   }).join('');
   if (!blocks) return '';
   return '<div class="fort-phase-card glass lead-buffs"><h2 class="fort-phase-title"><span class="fort-phase-text">' +
-    `<span>Lead buffs</span><small>Phase ${options.phase}</small></span></h2>` +
+    '<span>Buffs to collect from</span></span></h2>' +
     `<div class="lb-body">${blocks}</div></div>`;
 }

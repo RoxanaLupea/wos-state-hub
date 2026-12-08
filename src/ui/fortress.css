@@ -359,11 +359,15 @@
   .lead-buffs { align-self: stretch; min-height: 0; }
   .lead-buffs .lb-body { overflow-y: auto; scrollbar-width: none; }
   .lead-buffs .lb-body { gap: 1rem; padding: 1rem 1.1rem; }
-  .lead-buffs .lb-head { grid-template-columns: 2.6rem 1fr auto; gap: 0 0.7rem; }
-  .lead-buffs .lb-head .reward-tile { --tile-size: 2.6rem; }
-  .lead-buffs .lb-join, .lead-buffs .lb-time { font-size: 0.8rem; }
-  .lead-buffs .lb-item, .lead-buffs .lb-from, .lead-buffs .lb-time small { font-size: 0.6rem; }
-  .lead-buffs .lb-leads { font-size: 0.7rem; padding-left: 3.3rem; gap: 0.3rem 0.6rem; }
+  .lead-buffs .lb-head { grid-template-columns: 2.6rem minmax(0, 1fr) auto; gap: 0 0.7rem; }
+  .lead-buffs .lb-logo, .lead-buffs .lb-head .reward-tile { --tile-size: 2.6rem; }
+  .lead-buffs .lb-alliance { font-size: 0.8rem; }
+  .lead-buffs .lb-time { font-size: 0.7rem; }
+  .lead-buffs .lb-item, .lead-buffs .lb-time small { font-size: 0.6rem; }
+  .lead-buffs .lb-leads { gap: 0.4rem 0.8rem; }
+  .lead-buffs .lb-leads .lb-lead { grid-template-columns: 1.4rem minmax(0, 1fr); column-gap: 0.5rem; }
+  .lead-buffs .lb-leads .lb-lead .pic { width: 1.4rem; height: 1.4rem; font-size: 0.65rem; }
+  .lead-buffs .lb-leads .lb-lead .name { font-size: 0.7rem; }
 }
 /* On a phone the way back sits under the card, at its left or right edge, the side the phase being played went off
    (Roxanne, 7 Dec: it covered the card's words; "just put them underneath on the phone", aligned "to the left or the
@@ -518,14 +522,27 @@
 .lead-buffs .lb-body { display: flex; flex-direction: column; gap: 1.125rem; padding: 1rem 1.125rem 1.25rem; font-size: 0.8125rem; }
 .lead-buffs .lb-group { display: flex; flex-direction: column; gap: 0.625rem; }
 .lead-buffs .lb-group + .lb-group { border-top: 1px solid var(--line, rgba(255, 255, 255, 0.08)); padding-top: 1rem; }
-.lead-buffs .lb-head { display: grid; grid-template-columns: 3rem 1fr auto; gap: 0 0.75rem; align-items: center; }
-.lead-buffs .lb-head .reward-tile { --tile-size: 3rem; width: var(--tile-size); height: var(--tile-size); }
+.lead-buffs .lb-head { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; gap: 0 0.75rem; align-items: center; }
+/* The alliance's name and the time left share the first line, so the buff's name has the whole second line. */
+.lead-buffs .lb-first { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; min-width: 0; }
+.lead-buffs .lb-logo, .lead-buffs .lb-head .reward-tile { --tile-size: 3rem; width: var(--tile-size); height: var(--tile-size); }
+/* The alliance's logo, or its tag in the logo's place until it has one (as on My alliance). */
+.lead-buffs .lb-logo { display: flex; align-items: center; justify-content: center; }
+.lead-buffs .lb-logo img { width: 100%; height: 100%; object-fit: contain; }
+.lead-buffs .lb-logo span { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; border-radius: 28%;
+  background: var(--banner-fill); font-size: 0.34em; font-size: calc(var(--tile-size) * 0.3); font-weight: 800; color: #fff; }
 .lead-buffs .lb-what { display: flex; flex-direction: column; gap: 0.1875rem; min-width: 0; }
-.lead-buffs .lb-join { font-size: 0.9375rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+.lead-buffs .lb-alliance { min-width: 0; font-size: 0.9375rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lead-buffs .lb-item { font-size: 0.75rem; color: var(--text-faint); }
-.lead-buffs .lb-time { text-align: right; font-size: 0.9375rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.lead-buffs .lb-time small { display: block; font-size: 0.6875rem; font-weight: 500; color: var(--text-faint); }
-.lead-buffs .lb-leads { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 0.625rem; padding-left: 3.75rem; font-size: 0.8125rem; }
-.lead-buffs .lb-leads b { font-weight: 700; text-align: right; }
-.lead-buffs .lb-from { color: var(--text-faint); font-size: 0.6875rem; margin-left: 0.375rem; }
+.lead-buffs .lb-time { flex: none; white-space: nowrap; font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lead-buffs .lb-time small { margin-left: 0.3em; font-size: 0.6875rem; font-weight: 500; color: var(--text-faint); }
+/* The leads, two beside each other: each as the game shows a player (the picture and name are the Foundry members'
+   row, foundry-result.css), then how many buffs they take. */
+.lead-buffs .lb-leads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; }
+.lead-buffs .lb-lead { display: grid; grid-template-columns: 1.625rem minmax(0, 1fr); align-items: center; column-gap: 0.625rem;
+  min-width: 0; }
+/* How many buffs the lead takes, on the corner of their picture as an item's amount sits on its tile. */
+.lead-buffs .lb-pic { position: relative; display: flex; }
+.lead-buffs .lb-pic b { position: absolute; right: -0.3em; bottom: -0.3em; padding: 0 0.3em; border-radius: 0.5em;
+  background: rgba(10, 16, 34, 0.92); font-size: 0.5625rem; line-height: 1.45; font-weight: 800; color: #fff; }
 @media (max-width: 999px) { .fort-phase-layout > .lead-buffs { margin: 0.875rem 0.5rem 0; } }

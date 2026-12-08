@@ -1068,7 +1068,7 @@ function fortressBoardMarkup(): string {
   // (Roxanne, 8 Dec: "there will be phases where no leads have to move and the we display the phase centered").
   const pickedPlace = fortPlaceOf(pickedDay);
   const leads = seesAsGuest(person) ? '' : leadBuffsCard({
-    phase: pickedPlace.phase, battleDay: pickedDay, leads: rallyLeads, now: Date.now(),
+    phase: pickedPlace.phase, battleDay: pickedDay, leads: rallyLeads, players: statePlayers(), now: Date.now(),
     assignments: fortAssignments.filter(one => one.season === pickedPlace.season && one.phase === pickedPlace.phase)
   });
   // The arrows sit in the page's edges, so they belong to the whole layout, not to the cards' row.
