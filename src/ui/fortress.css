@@ -532,7 +532,8 @@
 .lead-buffs .lb-item { font-size: 0.75rem; color: var(--text-faint); }
 .lead-buffs .lb-time { text-align: right; font-size: 1.125rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lead-buffs .lb-time small { display: block; font-size: 0.6875rem; font-weight: 500; color: var(--text-faint); }
-.lead-buffs .lb-head .reward-tile { --tile-size: 2.25rem; width: var(--tile-size); height: var(--tile-size); }
+/* The tile keeps the last column when there is no timer before it. */
+.lead-buffs .lb-head .reward-tile { --tile-size: 2.25rem; width: var(--tile-size); height: var(--tile-size); grid-column: 4; }
 /* The leads, two beside each other on every screen (Roxanne, 8 Dec: "I want 2 columns on the phone too"): each is the
    Foundry members' row (foundry-result.css): picture, [TAG]Name, and how many buffs they take where the members have
    their points. */

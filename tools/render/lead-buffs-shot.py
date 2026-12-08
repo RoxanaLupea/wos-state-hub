@@ -4,7 +4,7 @@ sys.path.insert(0, '/home/claude/wos-state-hub/tools/render')
 import shoot, page
 from playwright.sync_api import sync_playwright
 out = sys.argv[1]
-shoot.serve('/tmp/rb', 8811)
+shoot.serve(os.environ.get('RENDER_BUILD', '/tmp/rb'), 8811)
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
     for name, w, h, s in [('laptop', 1864, 950, 1), ('phone', 384, 832, 2.8125), ('monitor', 2560, 1300, 1)]:

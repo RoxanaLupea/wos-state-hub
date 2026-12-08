@@ -133,10 +133,12 @@ file whenever something here changes. She tells you what to do next; do only tha
     phone too", "the timer and buff pic should be aligned with the alliance name at the top". Drawn so (fortress.ts
     leadBuffsCard, fortress.css; the lead's row is the Foundry members' row, gameName in player-search.ts; short names
     in en.json "shortName"); sizes of logo, timer, tile and the leads' 12px rows are Claude's. Measured with the 9 real
-    leads: 2 names end in "…" on the phone, 1 on the laptop. OPEN, asked: a name too long, "…" or a second line.
+    leads: 2 names end in "…" on the phone, 1 on the laptop.
     Render: tools/render/lead-buffs-shot.py (RENDER_BACK=1 RENDER_TIME=2026-12-04T19:10:00Z shows a running timer).
-  - To ask her after that: the timer counts to the battle + 24h 33m, so before the battle it shows days ("8d 18h";
-    her: "they expire in 24h so your numbers make no sense"): what should it show before the fort is taken?
+  - The card's timer (her, 9 Dec: "We will only know the time after the battle times are set", "We won't display a
+    timer before", "we only display it after 30 minutes from the battle with a 24h countdown"): built so
+    (fortress.ts timeLeftText); it counted 24h 33m from the battle before (a 1 minute rally and a 2 minute march
+    are no longer added). A long name ends in "…" (her: "Yes, the ... is ok").
   - Letters cut above and below (her: "stop giving so little space to text ... certain characters are cut, from aces
     name for example or the p, q, on the bottom", "fix it everywhere"): every rule that cuts a long text now cuts it at
     its end only (tools/css/keep-letters-whole.py, 31 rules; --check fails on a new one). Left as it was: the calendar

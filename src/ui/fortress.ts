@@ -486,15 +486,20 @@ export interface LeadBuffsOptions {
   now: number;
 }
 
-// The earliest a fort's rewards can run out: the battle, a 1 minute rally, a 2 minute march, 30 minutes held until it
-// is protected, then 24 hours (notes/pages/fortress.md).
-const EARLIEST_EXPIRY_MINUTES = 1 + 2 + 30 + 24 * 60;
+// A fort's buff runs for 24 hours, counted from 30 minutes after its battle (Roxanne, 9 Dec).
+const BUFF_STARTS_AFTER_MINUTES = 30;
+const BUFF_LASTS_MINUTES = 24 * 60;
 
 function timeLeftText(battleDay: number, battleTimeUtc: string | null, now: number): string {
   if (!battleTimeUtc) return '';
   const [hours, minutes] = battleTimeUtc.split(':').map(Number);
   if (Number.isNaN(hours)) return '';
-  const expires = battleDay * 86400000 + ((hours * 60 + (minutes || 0)) + EARLIEST_EXPIRY_MINUTES) * 60000;
+  const battle = battleDay * 86400000 + (hours * 60 + (minutes || 0)) * 60000;
+  // The timer shows from 30 minutes after the battle and counts down 24 hours (Roxanne, 9 Dec: "We won't display a
+  // timer before", "we only display it after 30 minutes from the battle with a 24h countdown").
+  const starts = battle + BUFF_STARTS_AFTER_MINUTES * 60000;
+  if (now < starts) return '';
+  const expires = starts + BUFF_LASTS_MINUTES * 60000;
   const left = Math.floor((expires - now) / 60000);
   if (left <= 0) return '<span class="lb-time">Expired</span>';
   const days = Math.floor(left / 1440);
