@@ -143,7 +143,12 @@ file whenever something here changes. She tells you what to do next; do only tha
   alliances, to make exact when built); "too much space between fort and reward ... the tile higher a little
   the fort lower a little"; then "ok, it's good enough". BUILT ON THE PREVIEW 8 Dec (fortress.ts no-alliance,
   fortress.css --spot-rest): the card measures the same with and without alliances (667.3px laptop, 565px phone);
-  the fade removed. This settles the review's point 6. Next pages: Fortress Season, Transfers, the event, State, My alliance, Map.
+  the fade removed. This settles the review's point 6. THE 18 COLUMNS ON THE PREVIEW 8 Dec for the Calendar and
+  Fortress only (her: "stop ignoring the calendar and do that one too"; tokens.css, :root[data-section]), and the size
+  rule's design width 116.5rem for every page (smaller windows show everything smaller). Fortress Season rides along
+  on them unseen by her. Her, 18:05, not built, to confirm: on the preview "allow me to see the other views too, so i
+  can select a draft that will not be commited to main, it won't be saved, it's just for my use right on this
+  branch". Next pages: Fortress Season, Transfers, the event, State, My alliance, Map.
   Was open before: pictures for State, My
   alliance, Map and Admin (no logo, they show names), the 44px, the bar's size on the monitor.
   ON THE PREVIEW, not released (8 Dec): the open sections' names "Event CALENDAR" (her: "a better name for calendar
