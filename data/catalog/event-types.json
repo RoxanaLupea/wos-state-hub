@@ -148,6 +148,7 @@
   },
   {
     "id": "showdown",
+    "daysOnLineTwo": true,
     "category": "alliance",
     "color": "#4F86C6",
     "colorEnd": "#3E63A8",

@@ -180,6 +180,9 @@ export interface EventType {
   rewardLinesByTile?: boolean;
   // Rows that run over a line split into two even lines (Showdown's Daily, 4 and 4).
   rewardLinesEven?: boolean;
+  // On a computer the bar keeps two lines, with its named days on line 2 as State of Power has them (Roxanne, 8 Dec, on
+  // Alliance Showdown: "it should be 2 rows like svs and have the days written like the days in svs").
+  daysOnLineTwo?: boolean;
   // Reward rows with skins put the skins on the first line and the rewards every rank gets on the
   // second (Fishing's ranking, Roxanne 28 Nov night: "Keep the common rewards on the second row").
   skinsOnTop?: boolean;

@@ -394,6 +394,8 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
         ? `<span class="bar-stripe-end" data-end-minute="${part.endMinute}"` +
           (part.endMinute === piece.end ? ' data-at-bar-end="yes"' : '') +
           ` title="${escapeForPage(partName + ' · ' + spanText(part.startMinute, part.endMinute))}">` +
+          (eventTypeById(bar.eventTypeId)?.daysOnLineTwo
+            ? `<span class="bar-stripe-name">${escapeForPage(eventTypeShortName(part.eventTypeId))}</span>` : '') +
           `${eventIcon(part.eventTypeId)}</span>`
         : '') +
       (part.endMinute < piece.end ? barMark(part.endMinute, 'end-mark', partName + ' ends') : '');
@@ -433,7 +435,8 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
   // second name, is one line: the phases are written after the name, in their own
   // stretches (Roxanne, 26 Nov: "we have to write it in another way that lets us use one
   // single row"). SvS keeps its two lines, and so does a week with tickets on line 2.
-  const oneLineOnComputer = sideLogo && !partsMode && !phaseOnLineOne && piece.insideParts.length === 0;
+  const oneLineOnComputer = sideLogo && !partsMode && !phaseOnLineOne && piece.insideParts.length === 0 &&
+    !eventTypeById(bar.eventTypeId)?.daysOnLineTwo;
 
   const classes = ['bar', 'clickable'];
   if (oneLineOnComputer) classes.push('one-line-wide');
