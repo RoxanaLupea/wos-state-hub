@@ -19,6 +19,14 @@ Her, 8 Dec: predictions are open for Elimination match 1 too ("this is correct",
 Final ("we can vote on the final too"); "it's the same ticket for all of them". The exact hours of the later windows
 are still not from a screenshot.
 
+Her, 8 Dec 19:15, how Icefire differs from Tundra Arms League: "For Tundra Arms League, it's a battle between two
+alliances. Depending on what times they voted, they can be held at 02, at 14, at 12, at 19, and so on. For Icefire, we
+have set times for every game. They don't change, they're set, they're fixed. And we can vote until the game starts.
+That's it. And when the game starts, it also ends, and we just figure out the result. So we can vote until the time we
+find out the winner." So a prediction closes at its game's fixed hour, which is also when the result is known. When
+the voting for a later round opens is still not from her or a screenshot (the site has it open when the game before
+it is played, or at 00:00 for a stage's first game).
+
 Not known: when predictions open. Her screenshots do not show it. The WOS Wiki (a guide, not confirmed) says from
 Elimination Round 2 through the Pinnacle, each closing when its match starts.
 
