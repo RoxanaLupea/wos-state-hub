@@ -220,7 +220,7 @@ file whenever something here changes. She tells you what to do next; do only tha
   screen's height and of the arrows' column (--arrow-middle in tokens.css: the edge column's middle on the 18 columns,
   the edge's middle elsewhere), the way back under its arrow on the same column. Measured on the laptop: arrows at
   y 475 on Calendar, Fortress and Transfers; way back at y 528 on all three. The Calendar got the same way-back tab
-  under its arrow; it says "Today" (Claude's word: the review's open question on its words was never answered).
+  under its arrow; it says "Today" (her, 22:16: "Today is fine"; this settles the review's point 4).
   LESSON: before building an element, open the event that already has it (the League)
   and copy it; never design it again. Not as the League yet: no ticket icons on the calendar bar itself. Confirmed by her (8 Dec, 19:07): the prediction window for Elimination match 1 "is correct" (the
   guide's "from Round 2" is wrong). The later windows are confirmed by her too (19:16; notes/events/icefire-warhymn-league.md). Was: THE FOUR LATER TIMES ARE CLAUDE'S, from the pattern of the first two (each window ends when
