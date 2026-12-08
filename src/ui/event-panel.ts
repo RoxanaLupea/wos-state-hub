@@ -1658,7 +1658,7 @@ function bandStyle(): string {
   const deepOrange = '#D9702A';
   return 'background:linear-gradient(160deg,rgba(255,255,255,0.22),rgba(255,255,255,0) 45%),' +
     `linear-gradient(90deg,${colorWithAlpha(orange, 0.78)},${colorWithAlpha(deepOrange, 0.62)}),var(--glass);` +
-    `box-shadow:inset 0 1px 0 rgba(255,255,255,0.4),inset 0 -3px 0 ${colorWithAlpha(deepOrange, 0.85)},0 10px 26px ${colorWithAlpha(orange, 0.18)};`;
+    `box-shadow:inset 0 1px 0 rgba(255,255,255,0.4),inset 0 -0.1875rem 0 ${colorWithAlpha(deepOrange, 0.85)},0 0.625rem 1.625rem ${colorWithAlpha(orange, 0.18)};`;
 }
 
 function targetBanner(itemId: string, prize: string, target: number): string {
@@ -1777,7 +1777,7 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     // King of the Frost is King of the Meadows (Roxanne, 4 Dec): only the pictures, colours and prizes differ.
     const leaf = king.dayPicture ? `<img src="${escapeForPage(imageUrl(king.dayPicture))}" alt="">` : '';
     const numberShift = king.dayNumberShift
-      ? ` style="transform:translate(${king.dayNumberShift[0]}px,${king.dayNumberShift[1]}px)"` : '';
+      ? ` style="transform:translate(${king.dayNumberShift[0] / 16}rem,${king.dayNumberShift[1] / 16}rem)"` : '';
     const chosenDay = view.openBand.get(partId + '|day') ?? '1';
     const dayRow = (items: string[], picked: string, centred: boolean) =>
       `<div class="info-tabs part-sections leaf-days${centred ? ' centred' : ''}" role="tablist" style="--tab-color:${escapeForPage(eventTypeColor(king.colourOf))}">` +

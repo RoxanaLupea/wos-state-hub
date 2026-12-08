@@ -1,62 +1,62 @@
 /* The blocks the built pages share: a section with a heading and help text, a row
    per thing, and an alliance's own badge. */
 
-.admin-page { padding: 0 12px 20px; gap: 12px; }
-.admin-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
-.admin-section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.admin-section h2 { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+.admin-page { padding: 0 0.75rem 1.25rem; gap: 0.75rem; }
+.admin-tabs { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.25rem; }
+.admin-section { display: flex; flex-direction: column; gap: 0.875rem; min-width: 0; }
+.admin-section h2 { margin: 0; font-size: 0.875rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
   color: color-mix(in srgb, var(--section) 55%, var(--text-muted)); }
-.admin-help { margin: 0; font-size: 13px; font-weight: 600; color: var(--text-faint); line-height: 1.45; }
+.admin-help { margin: 0; font-size: 0.8125rem; font-weight: 600; color: var(--text-faint); line-height: 1.45; }
 .admin-list { display: flex; flex-direction: column; }
-.admin-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--glass-border); }
+.admin-item { display: flex; align-items: center; gap: 0.625rem; padding: 0.625rem 0; border-top: 1px solid var(--glass-border); }
 .admin-item:first-child { border-top: none; }
-.admin-item-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.admin-item-title { font-weight: 700; font-size: 15px; }
-.admin-item-meta { font-size: 12px; color: var(--text-muted); font-weight: 600; }
-.admin-item.academy { padding-left: 22px; }
+.admin-item-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.125rem; }
+.admin-item-title { font-weight: 700; font-size: 0.9375rem; }
+.admin-item-meta { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+.admin-item.academy { padding-left: 1.375rem; }
 .primary-button {
-  min-height: 42px; padding: 0 16px; border-radius: 12px; border: none;
+  min-height: 2.625rem; padding: 0 1rem; border-radius: 0.75rem; border: none;
   background: var(--accent); color: var(--accent-ink); font-weight: 800;
 }
-.danger-button { min-height: 42px; padding: 0 16px; border-radius: 12px; border: 1px solid rgba(242, 160, 160, 0.5); background: transparent; color: var(--danger); font-weight: 700; }
-.small-button { min-height: 36px; padding: 0 12px; border-radius: 10px; font-size: 13px; }
+.danger-button { min-height: 2.625rem; padding: 0 1rem; border-radius: 0.75rem; border: 1px solid rgba(242, 160, 160, 0.5); background: transparent; color: var(--danger); font-weight: 700; }
+.small-button { min-height: 2.25rem; padding: 0 0.75rem; border-radius: 0.625rem; font-size: 0.8125rem; }
 
 
-.back-link { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; gap: 4px; border: none; background: transparent; color: var(--accent); font: inherit; font-weight: 700; padding: 0 4px; cursor: pointer; }
-.profile-capture { display: flex; flex-direction: column; gap: 12px; }
+.back-link { align-self: flex-start; min-height: 2.75rem; display: inline-flex; align-items: center; gap: 0.25rem; border: none; background: transparent; color: var(--accent); font: inherit; font-weight: 700; padding: 0 0.25rem; cursor: pointer; }
+.profile-capture { display: flex; flex-direction: column; gap: 0.75rem; }
 a.primary-button { text-decoration: none; display: inline-flex; align-items: center; }
-.profile-head { display: flex; align-items: center; gap: 16px; }
-.profile-head h2 { margin: 0; font-size: 26px; font-weight: 800; }
-.profile-logo { width: 96px; height: 96px; border-radius: 22px; border: 2px solid var(--glass-border); display: flex; align-items: center; justify-content: center;
-  font-size: 26px; font-weight: 800; overflow: hidden; flex: none; }
+.profile-head { display: flex; align-items: center; gap: 1rem; }
+.profile-head h2 { margin: 0; font-size: 1.625rem; font-weight: 800; }
+.profile-logo { width: 6rem; height: 6rem; border-radius: 1.375rem; border: 0.125rem solid var(--glass-border); display: flex; align-items: center; justify-content: center;
+  font-size: 1.625rem; font-weight: 800; overflow: hidden; flex: none; }
 .profile-logo img { width: 100%; height: 100%; object-fit: contain; }
-.colour-pair { display: flex; gap: 6px; }
-.colour-pair span { width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--glass-border); }
-.profile-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
-.profile-card { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; border: 1px solid var(--glass-border);
+.colour-pair { display: flex; gap: 0.375rem; }
+.colour-pair span { width: 1.375rem; height: 1.375rem; border-radius: 0.375rem; border: 1px solid var(--glass-border); }
+.profile-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.625rem; }
+.profile-card { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border-radius: 1rem; border: 1px solid var(--glass-border);
   background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
-.profile-card strong { font-size: 16px; }
-.info-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--glass-border); font-size: 14px; font-weight: 600; }
+.profile-card strong { font-size: 1rem; }
+.info-row { display: flex; justify-content: space-between; gap: 0.625rem; padding: 0.5rem 0; border-top: 1px solid var(--glass-border); font-size: 0.875rem; font-weight: 600; }
 .info-row span:last-child { text-align: right; color: var(--text-muted); }
-.image-preview { max-width: 100%; border-radius: 12px; border: 1px solid var(--glass-border); }
+.image-preview { max-width: 100%; border-radius: 0.75rem; border: 1px solid var(--glass-border); }
 
 /* A short list of what a page will still hold. */
-.plan-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
-.plan-list li { font-size: 14px; font-weight: 600; color: var(--text-muted); line-height: 1.45; }
+.plan-list { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.375rem; }
+.plan-list li { font-size: 0.875rem; font-weight: 600; color: var(--text-muted); line-height: 1.45; }
 
 /* An alliance's own event times as lines: the event's logo, its name and slot, and the
    hour at the end. A quiet line between them, no box (notes/page-style.md). */
 .time-lines { display: flex; flex-direction: column; }
-.time-line { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+.time-line { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; }
 .time-line + .time-line { border-top: 1px solid rgba(255, 255, 255, 0.07); }
-.time-line-icon { width: 30px; height: 30px; flex: none; display: flex; align-items: center; justify-content: center; }
-.time-line-icon img, .time-line-icon svg { width: 30px; height: 30px; object-fit: contain; }
-.time-line-name { flex: 1; min-width: 0; font-size: 14.5px; font-weight: 700; }
-.time-line-hour { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.time-lines-name { margin: 14px 0 2px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+.time-line-icon { width: 1.875rem; height: 1.875rem; flex: none; display: flex; align-items: center; justify-content: center; }
+.time-line-icon img, .time-line-icon svg { width: 1.875rem; height: 1.875rem; object-fit: contain; }
+.time-line-name { flex: 1; min-width: 0; font-size: 0.90625rem; font-weight: 700; }
+.time-line-hour { font-size: 0.9375rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.time-lines-name { margin: 0.875rem 0 0.125rem; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--text-muted); }
 /* The State page's alliances: one under the other on a phone, side by side on a computer. */
-.alliance-parts { display: grid; grid-template-columns: 1fr; gap: 34px; }
+.alliance-parts { display: grid; grid-template-columns: 1fr; gap: 2.125rem; }
 @media (min-width: 1000px) {
-  .alliance-parts { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 44px 48px; }
+  .alliance-parts { grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 2.75rem 3rem; }
 }

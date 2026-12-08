@@ -20,7 +20,7 @@ export function tintedPanelStyle(color: string, colorEnd = color, background = '
   const layers = background ? `${background},` : `${end}linear-gradient(135deg,${colorWithAlpha(color, 0.36)},${colorWithAlpha(color, 0.04)} 65%),`;
   return `background:${layers}var(--glass);` +
     'box-shadow:inset 0 1px 0 rgba(255,255,255,0.14),' +
-    `inset 0 -3px 0 ${colorWithAlpha(color, 0.7)},0 10px 26px ${colorWithAlpha(color, 0.12)};`;
+    `inset 0 -0.1875rem 0 ${colorWithAlpha(color, 0.7)},0 0.625rem 1.625rem ${colorWithAlpha(color, 0.12)};`;
 }
 
 // An event's card: its own background where it has one, else tinted with its colours.

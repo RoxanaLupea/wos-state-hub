@@ -1,42 +1,42 @@
 /* SvS > Attendance: a list, one line per account (Roxanne, 3 Dec): picture, name with the ID under
    it, the troop types, the Labyrinth score and the times. Lines kept apart by a thin rule, no cards. */
 .inv.att .att-list { display: flex; flex-direction: column; }
-.inv.att .att-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto 62px 84px; align-items: center;
-  column-gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
-.inv.att .att-head { padding: 0 0 6px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+.inv.att .att-row { display: grid; grid-template-columns: 2.125rem minmax(0, 1fr) auto 3.875rem 5.25rem; align-items: center;
+  column-gap: 0.625rem; padding: 0.4375rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.inv.att .att-head { padding: 0 0 0.375rem; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--text-faint); }
 .inv.att .att-head span:nth-child(3) { text-align: center; }
 .inv.att .att-head span:nth-child(n+4) { text-align: right; }
-.inv.att .att-pic { width: 34px; height: 34px; border-radius: 25%; overflow: hidden; display: flex; align-items: center;
-  justify-content: center; background: rgba(255, 255, 255, 0.10); font-size: 14px; font-weight: 800; color: var(--text-muted); }
+.inv.att .att-pic { width: 2.125rem; height: 2.125rem; border-radius: 25%; overflow: hidden; display: flex; align-items: center;
+  justify-content: center; background: rgba(255, 255, 255, 0.10); font-size: 0.875rem; font-weight: 800; color: var(--text-muted); }
 .inv.att .att-pic > img { width: 100%; height: 100%; object-fit: cover; }
 .inv.att .att-who { display: flex; flex-direction: column; min-width: 0; }
-.inv.att .att-who b { font-size: 15px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.inv.att .att-who i { font-style: normal; font-size: 11px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
-.inv.att .att-row .troops { display: flex; gap: 4px; }
-.inv.att .att-row .tp { width: 30px; height: 32px; }
-.inv.att .att-row .tp .p { height: 30px; }
-.inv.att .att-row .tp .f { height: 12px; top: -1px; left: -3px; }
+.inv.att .att-who b { font-size: 0.9375rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.inv.att .att-who i { font-style: normal; font-size: 0.6875rem; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.inv.att .att-row .troops { display: flex; gap: 0.25rem; }
+.inv.att .att-row .tp { width: 1.875rem; height: 2rem; }
+.inv.att .att-row .tp .p { height: 1.875rem; }
+.inv.att .att-row .tp .f { height: 0.75rem; top: -1px; left: -3px; }
 .inv.att .att-row .tp .sk { transform: scale(0.85); transform-origin: left bottom; }
-.inv.att .att-lab { text-align: right; font-size: 14px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
-.inv.att .att-times { text-align: right; font-size: 14px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums;
+.inv.att .att-lab { text-align: right; font-size: 0.875rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.inv.att .att-times { text-align: right; font-size: 0.875rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums;
   white-space: nowrap; }
-.inv.att .att-times.cant { font-size: 13px; color: var(--danger); }
+.inv.att .att-times.cant { font-size: 0.8125rem; color: var(--danger); }
 
 @media (max-width: 480px) {
-  .inv.att .att-row { grid-template-columns: 30px minmax(0, 1fr) auto 46px 74px; column-gap: 7px; }
-  .inv.att .att-pic { width: 30px; height: 30px; }
-  .inv.att .att-who b { font-size: 14px; }
-  .inv.att .att-row .troops { gap: 2px; }
-  .inv.att .att-row .tp { width: 25px; height: 27px; }
-  .inv.att .att-row .tp .p { height: 25px; }
-  .inv.att .att-row .tp .f { height: 10px; }
-  .inv.att .att-lab, .inv.att .att-times { font-size: 13px; }
-  .inv.att .att-times.cant { font-size: 12px; }
+  .inv.att .att-row { grid-template-columns: 1.875rem minmax(0, 1fr) auto 2.875rem 4.625rem; column-gap: 0.4375rem; }
+  .inv.att .att-pic { width: 1.875rem; height: 1.875rem; }
+  .inv.att .att-who b { font-size: 0.875rem; }
+  .inv.att .att-row .troops { gap: 0.125rem; }
+  .inv.att .att-row .tp { width: 1.5625rem; height: 1.6875rem; }
+  .inv.att .att-row .tp .p { height: 1.5625rem; }
+  .inv.att .att-row .tp .f { height: 0.625rem; }
+  .inv.att .att-lab, .inv.att .att-times { font-size: 0.8125rem; }
+  .inv.att .att-times.cant { font-size: 0.75rem; }
 }
 
 @media (min-width: 1000px) {
-  .inv.att .att-list { max-width: 760px; }
-  .inv.att .att-row { grid-template-columns: 38px minmax(0, 1fr) auto 90px 110px; column-gap: 16px; }
-  .inv.att .att-pic { width: 38px; height: 38px; }
+  .inv.att .att-list { max-width: 47.5rem; }
+  .inv.att .att-row { grid-template-columns: 2.375rem minmax(0, 1fr) auto 5.625rem 6.875rem; column-gap: 1rem; }
+  .inv.att .att-pic { width: 2.375rem; height: 2.375rem; }
 }

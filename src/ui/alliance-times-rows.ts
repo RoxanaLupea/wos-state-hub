@@ -127,7 +127,7 @@ type RowMaker = (when: string, dotStyle: string | null, inner: string, lineless?
 function rowMaker(line: string, dot: string): { row: RowMaker; solid: string; hollow: string } {
   const lineStyle = `--line-above:${line};--line-below:${line}`;
   const solid = `background:${dot}`;
-  const hollow = `background:transparent;box-shadow:inset 0 0 0 1.5px ${dot}`;
+  const hollow = `background:transparent;box-shadow:inset 0 0 0 0.09375rem ${dot}`;
   const row: RowMaker = (when, dotStyle, inner, lineless = false) =>
     `<div class="tree-row nested times-row"><span class="tree-when">${when}</span>` +
     (lineless ? '<span class="tree-line first last"></span>'

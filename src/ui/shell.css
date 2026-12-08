@@ -8,57 +8,57 @@
    the top while the page scrolls under it (owner, 25 Nov), so its tone is the same as
    before but solid enough, and blurred, that nothing under it shows through. */
 .top-bar {
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  padding: 14px 16px 6px; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+  padding: 0.875rem 1rem 0.375rem; margin-bottom: 0.75rem;
   position: sticky; top: 0; z-index: 20;
-  background: rgba(24, 30, 43, 0.94); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  background: rgba(24, 30, 43, 0.94); -webkit-backdrop-filter: blur(1rem); backdrop-filter: blur(1rem);
   border-bottom: 1px solid rgba(255, 255, 255, 0.10);
 }
-.top-bar #meButton { min-height: 36px; padding: 0 12px; }
+.top-bar #meButton { min-height: 2.25rem; padding: 0 0.75rem; }
 /* The picture of the game account the person is on, before its name; the same pictures
    in the menu under the name. */
-.me-button { display: inline-flex; align-items: center; gap: 8px; }
-.top-bar .me-button:has(.me-pic) { padding-left: 4px; }
+.me-button { display: inline-flex; align-items: center; gap: 0.5rem; }
+.top-bar .me-button:has(.me-pic) { padding-left: 0.25rem; }
 .me-button .me-name { min-width: 0; }
 .me-pic, .choice-pic { flex: none; display: flex; align-items: center; justify-content: center; overflow: hidden;
   background: var(--glass-strong); box-shadow: 0 0 0 1px var(--glass-border); font-weight: 800; color: var(--text-muted); }
-.me-pic { width: 26px; height: 26px; border-radius: 7px; font-size: 13px; }
-.choice-pic { width: 36px; height: 36px; border-radius: 10px; font-size: 16px; }
+.me-pic { width: 1.625rem; height: 1.625rem; border-radius: 0.4375rem; font-size: 0.8125rem; }
+.choice-pic { width: 2.25rem; height: 2.25rem; border-radius: 0.625rem; font-size: 1rem; }
 .account-choice { --alliance-colour: var(--accent); }
 .account-choice.open { border-color: var(--alliance-colour); background: color-mix(in srgb, var(--alliance-colour) 20%, transparent); }
-.account-choice.open .choice-pic { color: var(--text); box-shadow: 0 0 0 2px var(--accent); }
+.account-choice.open .choice-pic { color: var(--text); box-shadow: 0 0 0 0.125rem var(--accent); }
 /* A phone's top bar is kept low: a smaller logo, clock and buttons, so the signed-in
    player's name fits on the first row (cut short with an ellipsis when it is long),
    and the sections below it take less room. */
 @media (max-width: 999px) {
-  .top-bar { padding: 8px 12px 4px; margin-bottom: 8px; gap: 6px; }
-  .brand .logo { height: 24px; width: auto; }
+  .top-bar { padding: 0.5rem 0.75rem 0.25rem; margin-bottom: 0.5rem; gap: 0.375rem; }
+  .brand .logo { height: 1.5rem; width: auto; }
   /* Pushed right of the middle so the time is clear of a phone's front camera. */
-  .top-bar > .clock { flex: 1 1 auto; padding-left: clamp(16px, calc(100vw - 342px), 48px); }
+  .top-bar > .clock { flex: 1 1 auto; padding-left: clamp(1rem, calc(100vw - 21.375rem), 3rem); }
   /* The logo, the clock and the player stay on the first row on every phone (owner, 25 Nov):
      on a narrow one the clock moves a little left, and the rules below do the rest. */
   .top-bar > .account-menu-wrap { flex: 0 1 auto; min-width: 0; }
-  .clock-time { font-size: 14px; }
-  .clock-zone { font-size: 10px; }
-  .top-bar .icon-button { width: 34px; height: 34px; }
-  .top-bar [data-page="player"], .top-bar .me-button { min-height: 34px; padding: 0 10px; border-radius: 10px; font-size: 14px; }
-  .me-button { max-width: min(120px, 100%); overflow: hidden; }
+  .clock-time { font-size: 0.875rem; }
+  .clock-zone { font-size: 0.625rem; }
+  .top-bar .icon-button { width: 2.125rem; height: 2.125rem; }
+  .top-bar [data-page="player"], .top-bar .me-button { min-height: 2.125rem; padding: 0 0.625rem; border-radius: 0.625rem; font-size: 0.875rem; }
+  .me-button { max-width: min(7.5rem, 100%); overflow: hidden; }
   .me-button .me-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* The sections reach the band's lower edge, so the open one's line sits on it. */
   .top-bar { padding-bottom: 0; }
-  .main-nav .nav-tab { min-height: 28px; padding: 0 10px 3px; border-radius: 9px; font-size: 15px; }
+  .main-nav .nav-tab { min-height: 1.75rem; padding: 0 0.625rem 0.1875rem; border-radius: 0.5625rem; font-size: 0.9375rem; }
 }
 /* Phones narrower than 390 px: the logo and the clock get smaller with the screen
    (owner, 25 Nov), so the player's name keeps as much of its room as it can. */
 @media (max-width: 389px) {
-  .brand .logo { height: clamp(19px, 6.154vw, 24px); }
-  .top-bar .clock-time { font-size: clamp(12px, 3.85vw, 15px); }
-  .top-bar .clock-zone { font-size: clamp(9px, 2.82vw, 11px); }
+  .brand .logo { height: clamp(1.1875rem, 6.154vw, 1.5rem); }
+  .top-bar .clock-time { font-size: clamp(0.75rem, 3.85vw, 0.9375rem); }
+  .top-bar .clock-zone { font-size: clamp(0.5625rem, 2.82vw, 0.6875rem); }
 }
 /* On the narrowest phones the player's place counts as empty when the row is laid out, so
    it never drops to a second row; it then takes up to 120 px and the name is cut short. */
 @media (max-width: 359px) {
-  .top-bar > .account-menu-wrap { flex: 10 1 0; max-width: 120px; display: flex; justify-content: flex-end; }
+  .top-bar > .account-menu-wrap { flex: 10 1 0; max-width: 7.5rem; display: flex; justify-content: flex-end; }
 }
 /* "STATE" over the state number, both as tall together as "EVENTS" beside them. */
 .brand { display: flex; align-items: center; margin-right: auto; }
@@ -67,61 +67,61 @@
    sideways; the open one is kept in view and the row fades at an edge while there are
    more sections past it. */
 .main-nav {
-  display: flex; gap: 4px; order: 5; flex: 1 0 100%; min-width: 0;
+  display: flex; gap: 0.25rem; order: 5; flex: 1 0 100%; min-width: 0;
   overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; margin: 0 -8px;
 }
 .main-nav::-webkit-scrollbar { display: none; }
 .main-nav .nav-tab { flex: none; }
 /* A section's pages scroll sideways too when they do not fit a phone, centred while they do. */
 /* The room at each end leaves space for the open page, which is drawn a little larger. */
-.section-tabs { max-width: calc(100% + 24px); margin: 0 -12px; padding: 2px 12px; overflow-x: auto; scrollbar-width: none; justify-content: safe center; }
+.section-tabs { max-width: calc(100% + 1.5rem); margin: 0 -12px; padding: 0.125rem 0.75rem; overflow-x: auto; scrollbar-width: none; justify-content: safe center; }
 .section-tabs::-webkit-scrollbar { display: none; }
-.section-tabs.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
-.section-tabs.more-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px); mask-image: linear-gradient(to right, transparent, #000 36px); }
+.section-tabs.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.25rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 2.25rem), transparent); }
+.section-tabs.more-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 2.25rem); mask-image: linear-gradient(to right, transparent, #000 2.25rem); }
 .section-tabs.more-left.more-right {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
-  mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.25rem, #000 calc(100% - 2.25rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 2.25rem, #000 calc(100% - 2.25rem), transparent);
 }
-.main-nav.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
-.main-nav.more-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px); mask-image: linear-gradient(to right, transparent, #000 36px); }
+.main-nav.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.25rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 2.25rem), transparent); }
+.main-nav.more-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 2.25rem); mask-image: linear-gradient(to right, transparent, #000 2.25rem); }
 .main-nav.more-left.more-right {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
-  mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.25rem, #000 calc(100% - 2.25rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 2.25rem, #000 calc(100% - 2.25rem), transparent);
 }
 /* The live clock: always the game's own, so it means the same on every page. "UTC"
    sits over the time, the two centred on each other. On a phone the clock takes the
    room between the logo and Sign in and sits in the middle of it. */
 .clock { display: flex; flex-direction: column; align-items: center; line-height: 1.1; flex: 1 1 auto; }
-.clock-time { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.clock-zone { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--text-muted); }
+.clock-time { font-size: 0.9375rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.clock-zone { font-size: 0.6875rem; font-weight: 700; letter-spacing: .08em; color: var(--text-muted); }
 
 /* A two-way switch, as on the Timeline's All / Ours. */
-.time-switch { grid-template-columns: repeat(2, auto); padding: 2px; border-radius: 10px; }
-.time-switch button { min-height: 28px; padding: 0 8px; border-radius: 8px; font-size: 13px; }
+.time-switch { grid-template-columns: repeat(2, auto); padding: 0.125rem; border-radius: 0.625rem; }
+.time-switch button { min-height: 1.75rem; padding: 0 0.5rem; border-radius: 0.5rem; font-size: 0.8125rem; }
 @media (min-width: 1000px) {
-  .top-bar { gap: 12px 20px; }
-  .top-bar #meButton { min-height: 42px; padding: 0 16px; }
+  .top-bar { gap: 0.75rem 1.25rem; }
+  .top-bar #meButton { min-height: 2.625rem; padding: 0 1rem; }
   .clock { flex: none; }
-  .clock-time { font-size: 16px; }
-  .time-switch button { padding: 0 10px; }
+  .clock-time { font-size: 1rem; }
+  .time-switch button { padding: 0 0.625rem; }
 }
 .ghost-button {
-  min-height: 42px; padding: 0 16px; border-radius: 12px; color: var(--text);
+  min-height: 2.625rem; padding: 0 1rem; border-radius: 0.75rem; color: var(--text);
   border: 1px solid var(--glass-border); background: var(--glass); font-weight: 700;
   backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
 }
 .nav-tab {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 14px;
-  border-radius: 12px; border: none; background: transparent; color: var(--text-muted); font-weight: 700;
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.625rem; padding: 0 0.875rem;
+  border-radius: 0.75rem; border: none; background: transparent; color: var(--text-muted); font-weight: 700;
 }
 /* The open section is marked by its logo and full name in its own colour, with a line
    under it on the band's lower edge. */
-.nav-tab[aria-current="page"] { gap: 7px; color: var(--section); font-weight: 800; border-radius: 0; box-shadow: inset 0 -2px 0 var(--section); }
+.nav-tab[aria-current="page"] { gap: 0.4375rem; color: var(--section); font-weight: 800; border-radius: 0; box-shadow: inset 0 -2px 0 var(--section); }
 /* The word written as it is, in "State TRANSFER", "FORTRESS Battles" and "Frostdragon
    TYRANT", is in the section's second colour. */
 .nav-tab[aria-current="page"] .nav-second-word { color: var(--section-second); }
-.nav-tab[aria-current="page"] .event-icon { width: 26px; height: 26px; object-fit: contain; flex: none;
-  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.55)); }
+.nav-tab[aria-current="page"] .event-icon { width: 1.625rem; height: 1.625rem; object-fit: contain; flex: none;
+  filter: drop-shadow(1px 0.125rem 0.125rem rgba(0, 0, 0, 0.55)); }
 
 @media (min-width: 1000px) {
   .app { padding: 1rem 0 1.5rem; gap: 0; margin: 0 auto; }
@@ -132,15 +132,15 @@
   /* The navigation is the page's frame, not a block of content, so it is a band of
      its own tone across the whole width rather than a card sitting on the page. Its
      content runs to 1.5rem from the window's edges (Roxanne, 7 Dec: "full width"). */
-  .top-bar { margin: -1rem 0 0; padding: 0 1.5rem; min-height: 71px; }
+  .top-bar { margin: -1rem 0 0; padding: 0 1.5rem; min-height: 4.4375rem; }
   /* On a screen wider than the page, the band still runs from edge to edge (owner,
      25 Nov: it was cut where the page ends): the same band is drawn behind the page,
      across the window, at the top bar's height; what is on it stays lined up with the
      page. On a computer the window never scrolls (each part scrolls in its own box), so
      the top bar already stays in place and needs no sticking. */
-  .top-bar { position: relative; height: 71px; background: none; border-bottom: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .top-bar { position: relative; height: 4.4375rem; background: none; border-bottom: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   body::before {
-    content: ''; position: fixed; top: 0; left: 0; right: 0; height: 71px; box-sizing: border-box; pointer-events: none;
+    content: ''; position: fixed; top: 0; left: 0; right: 0; height: 4.4375rem; box-sizing: border-box; pointer-events: none;
     background: rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.10);
   }
   .app { position: relative; z-index: 1; }
@@ -162,8 +162,8 @@
    (only while today is out of sight) and UTC on its right; then the three views on the
    left and Filters on the right. On a computer, one row: Today and the month with its
    arrows on the left, the views, UTC and Filters on the right. */
-.toolbar { display: grid; gap: 10px; padding: 0 14px 12px; }
-.toolbar-month { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 30px; }
+.toolbar { display: grid; gap: 0.625rem; padding: 0 0.875rem 0.75rem; }
+.toolbar-month { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 1.875rem; }
 .toolbar-month > :first-child { justify-self: start; }
 .toolbar-month > .time-word { justify-self: end; }
 .toolbar-views { display: flex; align-items: center; justify-content: space-between; }
@@ -172,28 +172,28 @@
    own background, so nothing about them changes when they are held there (their padding
    covers the gap under the top bar). */
 @media (max-width: 999px) {
-  .page > .toolbar { display: flex; align-items: center; gap: 14px; margin-top: -8px; padding: 8px 14px 10px;
+  .page > .toolbar { display: flex; align-items: center; gap: 0.875rem; margin-top: -8px; padding: 0.5rem 0.875rem 0.625rem;
     position: sticky; top: var(--top-bar-height, 0px); z-index: 6; }
   .page > .toolbar.stuck { background-color: var(--page-color); background-image: var(--page-background); background-attachment: fixed; }
   .toolbar-month, .toolbar-views { display: contents; }
   .step-head { order: 1; margin-right: auto; min-width: 0; }
-  .page > .toolbar .period-title { font-size: 18px; }
-  .view-icons { order: 2; gap: 2px; }
+  .page > .toolbar .period-title { font-size: 1.125rem; }
+  .view-icons { order: 2; gap: 0.125rem; }
   .control-divider { order: 3; margin: 0 -2px; }
   .filters-button { order: 4; }
   .time-word { order: 5; }
   .phone-hidden { display: none; }
   /* Today and Filters are their icons alone on a phone, so a little bigger. */
-  .page > .toolbar .today-button svg, .page > .toolbar .filters-button svg { width: 20px; height: 20px; }
-  .page > .toolbar .time-word svg { width: 18px; height: 18px; }
+  .page > .toolbar .today-button svg, .page > .toolbar .filters-button svg { width: 1.25rem; height: 1.25rem; }
+  .page > .toolbar .time-word svg { width: 1.125rem; height: 1.125rem; }
 }
-.step-head { display: inline-flex; align-items: center; gap: 4px; }
-.period-title { margin: 0; font-size: 20px; font-weight: 800; line-height: 1; white-space: nowrap; }
+.step-head { display: inline-flex; align-items: center; gap: 0.25rem; }
+.period-title { margin: 0; font-size: 1.25rem; font-weight: 800; line-height: 1; white-space: nowrap; }
 .period-title .title-long { display: none; }
 /* A word with its icon, no box: the icon carries the section's colour. */
-.quiet-button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; border: none; background: none;
-  font: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: 0.02em; color: var(--text); cursor: pointer; }
-.quiet-button svg { color: var(--section); filter: drop-shadow(0 0 3px color-mix(in srgb, var(--section) 55%, transparent)); }
+.quiet-button { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.25rem 0; border: none; background: none;
+  font: inherit; font-size: 0.84375rem; font-weight: 800; letter-spacing: 0.02em; color: var(--text); cursor: pointer; }
+.quiet-button svg { color: var(--section); filter: drop-shadow(0 0 0.1875rem color-mix(in srgb, var(--section) 55%, transparent)); }
 @media (hover: hover) { .quiet-button:hover { color: var(--section-second); } }
 .filters-button.open { box-shadow: inset 0 -2px 0 var(--section); }
 .time-word { text-transform: uppercase; }
@@ -202,43 +202,43 @@
 .time-word-box > span:not(.shown) { visibility: hidden; }
 /* The arrows first, then the pin back to now only while now is out of sight, then the date
    (Roxanne, 7 Dec): the arrows never move. A phone swipes instead, so it has the pin alone. */
-.step-head { gap: 10px; }
-.step-controls { display: inline-flex; align-items: center; gap: 2px; }
-.step-head .today-button { padding: 0 3px; }
-.step-arrow { display: none; width: 26px; height: 26px; align-items: center; justify-content: center; padding: 0;
-  border: none; border-radius: 8px; background: none; cursor: pointer; }
-.step-arrow svg { width: 19px; height: 19px; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--section) 55%, transparent)); }
+.step-head { gap: 0.625rem; }
+.step-controls { display: inline-flex; align-items: center; gap: 0.125rem; }
+.step-head .today-button { padding: 0 0.1875rem; }
+.step-arrow { display: none; width: 1.625rem; height: 1.625rem; align-items: center; justify-content: center; padding: 0;
+  border: none; border-radius: 0.5rem; background: none; cursor: pointer; }
+.step-arrow svg { width: 1.1875rem; height: 1.1875rem; filter: drop-shadow(0 0 0.1875rem color-mix(in srgb, var(--section) 55%, transparent)); }
 @media (min-width: 1000px) {
-  .step-head .today-button svg { width: 19px; height: 19px; }
+  .step-head .today-button svg { width: 1.1875rem; height: 1.1875rem; }
 }
 .step-arrow.gone { visibility: hidden; }
 /* A phone has no arrows: the pin at the left edge, the date right after it (Roxanne, 7 Dec). */
 @media (max-width: 999px) {
   .step-head .step-controls { display: none; }
-  .step-head { gap: 6px; }
+  .step-head { gap: 0.375rem; }
 }
 /* A thin upright line between a page's views and its other controls (Roxanne, 26 Nov: "make
    this separator standard for other pages too, like the calendar"). */
-.control-divider { flex: none; align-self: center; width: 1px; height: 26px; background: var(--glass-border); }
+.control-divider { flex: none; align-self: center; width: 1px; height: 1.625rem; background: var(--glass-border); }
 /* The views: calendar pages, the open one bright with a line under it in the section's colour. */
 /* The two views sit close together as one choice, a clear space after them, so they do
    not read as two more settings beside Filters and UTC (owner, 25 Nov). */
-.view-icons { display: inline-flex; gap: 4px; }
-.view-icon { display: inline-flex; padding: 5px 2px 3px; border: none; background: none; color: var(--text-faint);
-  border-bottom: 2px solid transparent; cursor: pointer; }
+.view-icons { display: inline-flex; gap: 0.25rem; }
+.view-icon { display: inline-flex; padding: 0.3125rem 0.125rem 0.1875rem; border: none; background: none; color: var(--text-faint);
+  border-bottom: 0.125rem solid transparent; cursor: pointer; }
 @media (hover: hover) { .view-icon:hover { color: var(--text-muted); } }
 .view-icon[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--section); }
 /* The views' icons in the site's icon style: the open one lit, with the glow, the others
    quieter. */
 .view-icon svg { opacity: .5; transition: opacity .15s; }
 @media (hover: hover) { .view-icon:hover svg { opacity: .75; } }
-.view-icon[aria-pressed="true"] svg { opacity: 1; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--section) 55%, transparent)); }
+.view-icon[aria-pressed="true"] svg { opacity: 1; filter: drop-shadow(0 0 0.1875rem color-mix(in srgb, var(--section) 55%, transparent)); }
 @media (min-width: 1000px) {
-  .toolbar { display: flex; align-items: center; gap: 26px; padding: 0 0 14px; }
+  .toolbar { display: flex; align-items: center; gap: 1.625rem; padding: 0 0 0.875rem; }
   .toolbar-month, .toolbar-views { display: contents; }
   .step-head { order: 2; }
   .step-arrow { display: inline-flex; }
-  .period-title { font-size: 24px; }
+  .period-title { font-size: 1.5rem; }
   .period-title .title-long { display: inline; }
   .period-title .title-short { display: none; }
   .view-icons { order: 3; margin-left: auto; }
@@ -248,14 +248,14 @@
   .time-word { order: 6; }
 }
 .segmented {
-  display: grid; grid-template-columns: repeat(3, auto); gap: 2px; padding: 3px; border-radius: 14px;
+  display: grid; grid-template-columns: repeat(3, auto); gap: 0.125rem; padding: 0.1875rem; border-radius: 0.875rem;
   background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
 }
 .segmented button {
-  min-height: 38px; padding: 0 10px; border: none; border-radius: 10px; background: transparent;
-  color: var(--text-muted); font-size: 13px; font-weight: 600;
+  min-height: 2.375rem; padding: 0 0.625rem; border: none; border-radius: 0.625rem; background: transparent;
+  color: var(--text-muted); font-size: 0.8125rem; font-weight: 600;
 }
-.segmented button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 800; box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 45%, transparent); }
+.segmented button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 800; box-shadow: 0 0 1rem color-mix(in srgb, var(--accent) 45%, transparent); }
 
 /* Filters (and admin tabs): 28 px chips; a tick shows the filters that are on. */
 
@@ -263,22 +263,22 @@
    controls. On a phone they sit centred, the controls under the pages and wrapping only
    when they do not fit; on a computer the pages start at the left edge, in line with the
    content, and the controls sit at the right of the same row. */
-.section-nav { display: flex; padding: 0 12px; margin-bottom: 8px; }
-.section-side { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; min-width: 0; }
-.section-tabs { display: flex; gap: 18px; align-items: center; }
+.section-nav { display: flex; padding: 0 0.75rem; margin-bottom: 0.5rem; }
+.section-side { display: flex; flex-direction: column; align-items: center; gap: 0.375rem; width: 100%; min-width: 0; }
+.section-tabs { display: flex; gap: 1.125rem; align-items: center; }
 .section-tab { flex: none; }
 @media (min-width: 1000px) {
-  .section-nav { margin-bottom: 12px; }
-  .section-side { flex-direction: row; justify-content: space-between; gap: 20px; }
-  .section-tabs { gap: 20px; margin-left: -10px; }
+  .section-nav { margin-bottom: 0.75rem; }
+  .section-side { flex-direction: row; justify-content: space-between; gap: 1.25rem; }
+  .section-tabs { gap: 1.25rem; margin-left: -10px; }
 }
 /* A page is named, not boxed. The one you are on is written in the section's colour,
    the others in its second colour. */
 .section-tab {
-  padding: 4px 2px; border: none; background: none;
-  color: var(--section-second); font: inherit; font-size: 14px; font-weight: 800;
+  padding: 0.25rem 0.125rem; border: none; background: none;
+  color: var(--section-second); font: inherit; font-size: 0.875rem; font-weight: 800;
   text-transform: uppercase; letter-spacing: 0.07em; cursor: pointer;
-  border-bottom: 2px solid transparent;
+  border-bottom: 0.125rem solid transparent;
   /* The open page grows rather than being redrawn at a bigger size, so switching
      slides from one to the next instead of jumping, and nothing around it moves. */
   transform-origin: center;
@@ -296,7 +296,7 @@
 /* The gear that opens the admin pages. */
 .icon-button {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 36px; height: 36px; flex: none; border-radius: 999px;
+  width: 2.25rem; height: 2.25rem; flex: none; border-radius: 62.4375rem;
   border: 1px solid var(--glass-border); background: var(--glass);
   color: var(--text-muted); cursor: pointer;
 }
@@ -311,8 +311,8 @@
 /* The person's game accounts (the one they are on lit in its alliance's colour), adding
    an alt or a farm, their account's settings and signing out. */
 .account-menu-wrap { position: relative; }
-.account-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 40; width: 260px; max-width: calc(100vw - 24px);
-  padding: 8px; display: none; flex-direction: column; gap: 2px;
+.account-menu { position: absolute; top: calc(100% + 0.5rem); right: 0; z-index: 40; width: 16.25rem; max-width: calc(100vw - 1.5rem);
+  padding: 0.5rem; display: none; flex-direction: column; gap: 0.125rem;
   /* Solid, so the page under it does not show through, and in the page's two colours: a
      line of the first along its top, its words in the second. */
   background: var(--popup-glass);
@@ -320,34 +320,34 @@
 .account-menu .account-menu-item { color: var(--section-second); }
 .account-menu .account-menu-plus { color: var(--section); }
 .account-menu-wrap.open .account-menu { display: flex; }
-.account-menu-line { height: 1px; margin: 6px 4px; background: var(--glass-border); }
-.account-choice, .account-menu-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 6px 10px;
-  border: 1px solid transparent; border-radius: 10px; background: none; color: var(--text); font: inherit; font-size: 15px;
+.account-menu-line { height: 1px; margin: 0.375rem 0.25rem; background: var(--glass-border); }
+.account-choice, .account-menu-item { display: flex; align-items: center; gap: 0.625rem; width: 100%; min-height: 2.5rem; padding: 0.375rem 0.625rem;
+  border: 1px solid transparent; border-radius: 0.625rem; background: none; color: var(--text); font: inherit; font-size: 0.9375rem;
   font-weight: 700; text-align: left; cursor: pointer; }
 @media (hover: hover) { .account-choice:hover, .account-menu-item:hover { background: rgba(255, 255, 255, 0.08); } }
 .account-choice-text { display: flex; flex-direction: column; min-width: 0; }
-.account-choice-kind { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
+.account-choice-kind { font-size: 0.625rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
 .account-choice-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.account-menu-plus { flex: none; width: 30px; text-align: center; font-size: 20px; font-weight: 600; color: var(--text-muted); }
+.account-menu-plus { flex: none; width: 1.875rem; text-align: center; font-size: 1.25rem; font-weight: 600; color: var(--text-muted); }
 .account-menu-item.danger { color: var(--danger); }
 /* SvS availability: its answer under it, smaller (3 Dec). */
 .menu-two-lines { display: flex; flex-direction: column; gap: 1px; text-align: left; }
-.menu-two-lines small { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+.menu-two-lines small { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
 
 /* ---------- Computers: a slimmer band (Roxanne, 26 Nov: "it's a navigation", "they need
    to be tighter") ---------- The sections are written in the site's font (the buttons
    were taking the browser's own), the logo is smaller, and the month's title too. */
 @media (min-width: 1000px) {
-  .top-bar { min-height: 56px; height: 56px; }
-  body::before { height: 56px; }
+  .top-bar { min-height: 3.5rem; height: 3.5rem; }
+  body::before { height: 3.5rem; }
   /* The logo as tall as before (36px) with about half the room above and below it; the
      sections written as large as STATE in the logo (Roxanne, 26 Nov). */
-  .brand .logo { height: 36px; }
-  .nav-tab { font: inherit; font-size: 18px; font-weight: 700; }
+  .brand .logo { height: 2.25rem; }
+  .nav-tab { font: inherit; font-size: 1.125rem; font-weight: 700; }
   .nav-tab[aria-current="page"] { font-weight: 800; }
-  .nav-tab[aria-current="page"] .event-icon { width: 26px; height: 26px; }
-  .top-bar #meButton { min-height: 38px; }
-  .period-title { font-size: 20px; }
+  .nav-tab[aria-current="page"] .event-icon { width: 1.625rem; height: 1.625rem; }
+  .top-bar #meButton { min-height: 2.375rem; }
+  .period-title { font-size: 1.25rem; }
 }
 /* The name on the account button in the site's font, not the browser's own for buttons. */
 .me-button { font-family: inherit; }
@@ -358,21 +358,21 @@
    drawn like the site's icons. Phones keep theirs. */
 .top-divider, .me-arrow { display: none; }
 @media (min-width: 1000px) {
-  .clock-time { font-size: 20px; }
-  .clock-zone { font-size: 12px; }
-  .top-divider { display: block; flex: none; width: 1px; height: 30px; background: var(--glass-border); }
+  .clock-time { font-size: 1.25rem; }
+  .clock-zone { font-size: 0.75rem; }
+  .top-divider { display: block; flex: none; width: 1px; height: 1.875rem; background: var(--glass-border); }
   .top-bar #meButton, .top-bar .me-button {
-    min-height: 0; padding: 0; gap: 12px; border: none; background: none; box-shadow: none;
-    -webkit-backdrop-filter: none; backdrop-filter: none; font-size: 17px; font-weight: 800;
+    min-height: 0; padding: 0; gap: 0.75rem; border: none; background: none; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none; font-size: 1.0625rem; font-weight: 800;
   }
   .top-bar .me-button:has(.me-pic) { padding-left: 0; }
   .me-button .me-pic {
-    width: 40px; height: 40px; border-radius: 25%; font-size: 17px; color: var(--text);
-    box-shadow: 0 0 0 2px var(--page-color, #141B2C), 0 0 0 4px var(--section),
-      0 0 12px 2px color-mix(in srgb, var(--section) 45%, transparent);
+    width: 2.5rem; height: 2.5rem; border-radius: 25%; font-size: 1.0625rem; color: var(--text);
+    box-shadow: 0 0 0 0.125rem var(--page-color, #141B2C), 0 0 0 0.25rem var(--section),
+      0 0 0.75rem 0.125rem color-mix(in srgb, var(--section) 45%, transparent);
   }
-  .me-arrow { display: block; flex: none; width: 18px; height: 18px; margin-left: -2px; color: var(--section);
-    filter: drop-shadow(0 0 3px color-mix(in srgb, var(--section) 55%, transparent)); }
+  .me-arrow { display: block; flex: none; width: 1.125rem; height: 1.125rem; margin-left: -2px; color: var(--section);
+    filter: drop-shadow(0 0 0.1875rem color-mix(in srgb, var(--section) 55%, transparent)); }
 }
 @media (min-width: 1000px) { .top-bar > .account-menu-wrap { display: flex; align-items: center; align-self: stretch; } }
 /* The picture a rounded square, not round, with room above and below it in the band; the
@@ -380,8 +380,8 @@
    ring (Roxanne, 26 Nov: "I do not want a round picture ... not stuck on the bottom row",
    "the clock can be bigger ... heavier"). */
 @media (min-width: 1000px) {
-  .me-button .me-pic { width: 34px; height: 34px; border-radius: 9px; font-size: 15px; }
-  .clock-time { font-size: 26px; font-weight: 900; }
+  .me-button .me-pic { width: 2.125rem; height: 2.125rem; border-radius: 0.5625rem; font-size: 0.9375rem; }
+  .clock-time { font-size: 1.625rem; font-weight: 900; }
 }
 /* The calendar's controls bigger and lower, closer to the calendar they belong to, with
    room above them under the band (Roxanne, 26 Nov: "this is way too small ... positioned
@@ -392,19 +392,19 @@
 @media (min-width: 1000px) {
   /* The row keeps its height, so the calendar starts where it did (Roxanne, 26 Nov: "The
      space between the calendar and the top needs to be exactly the same"). */
-  .page > .toolbar { padding: 4px 0 6px; }
-  .page > .toolbar .period-title { font-size: 28px; }
-  .page > .toolbar .step-arrow { width: 30px; height: 30px; }
-  .page > .toolbar .step-arrow svg, .page > .toolbar .step-head .today-button svg { width: 22px; height: 22px; }
-  .page > .toolbar .view-icon svg { width: 24px; height: 24px; }
-  .page > .toolbar .filters-button svg, .page > .toolbar .time-word svg { width: 24px; height: 24px; }
-  .page > .toolbar .filters-button, .page > .toolbar .time-word { gap: 8px; font-size: 15px; }
-  .page > .toolbar .control-divider { height: 30px; }
+  .page > .toolbar { padding: 0.25rem 0 0.375rem; }
+  .page > .toolbar .period-title { font-size: 1.75rem; }
+  .page > .toolbar .step-arrow { width: 1.875rem; height: 1.875rem; }
+  .page > .toolbar .step-arrow svg, .page > .toolbar .step-head .today-button svg { width: 1.375rem; height: 1.375rem; }
+  .page > .toolbar .view-icon svg { width: 1.5rem; height: 1.5rem; }
+  .page > .toolbar .filters-button svg, .page > .toolbar .time-word svg { width: 1.5rem; height: 1.5rem; }
+  .page > .toolbar .filters-button, .page > .toolbar .time-word { gap: 0.5rem; font-size: 0.9375rem; }
+  .page > .toolbar .control-divider { height: 1.875rem; }
 }
 /* Room between the two views and around them (Roxanne, 26 Nov: "too close together ... put
    a little space in between now and in between them and the rest"). */
 @media (min-width: 1000px) {
-  .page > .toolbar .view-icons { gap: 12px; }
+  .page > .toolbar .view-icons { gap: 0.75rem; }
   .page > .toolbar .control-divider { margin: 0 -6px; }
 }
 
@@ -421,12 +421,12 @@
   /* The open tab grows by 12%: 0.125rem above and below keeps it inside the row. */
   .section-tabs { gap: 1.25rem; margin-left: 0; padding: 0.125rem 0.75rem 0.125rem 0; }
   /* The tabs' and titles' words keep one size on every page and every screen (Roxanne, 8 Dec). */
-  .section-tab { padding: 0.25rem 0.125rem; font-size: 14px; border-bottom-width: 0.125rem; }
+  .section-tab { padding: 0.25rem 0.125rem; font-size: 0.875rem; border-bottom-width: 0.125rem; }
 
   /* The title row: the calendar's toolbar. */
   .page > .toolbar { height: 2.75rem; min-height: 2.75rem; padding: 0 0 0 1rem; align-items: center; column-gap: 0.75rem; }
   .page > .toolbar > * { column-gap: 0.75rem; }
-  .page > .toolbar .period-title { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
+  .page > .toolbar .period-title { font-size: 0.875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
     color: var(--section); line-height: 1; }
 
   /* The controls, one size. */
