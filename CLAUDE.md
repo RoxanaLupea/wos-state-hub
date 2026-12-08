@@ -41,6 +41,9 @@ conversation gets full from the start" (2 Dec).
 - Renders only where she needs to see something to decide (her, 4 Dec: "no rendering a million things that are
   unnecessary"); otherwise check only what the build needs (type check), then push, and she sees it live. A render
   costs her about 5 euros of credit.
+- With the preview (8 Dec; Claude's suggestion, her "ok"): for a visual fix, push to the preview and she looks there on
+  her real screens, in place of most renders. Comparing before and after pictures pixel by pixel (a script) is only
+  for a change that must not move anything elsewhere, like a change to every style file.
 - The build check (`gh run list -R RoxanaLupea/wos-state-hub -L 1`) runs after a push, not at the start.
 - notes/work.md stays a short status; the detail of an event lives in its notes/events file.
 
