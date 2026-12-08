@@ -74,6 +74,9 @@ file whenever something here changes. She tells you what to do next; do only tha
   6. Fortress Phase taller with the leads' buffs card, live 8 Dec on her "ok, it looks good" (notes/pages/fortress.md,
      "Phase taller"). Leads seeded in rally_leads from Labyrinth (4 main, 5 junior) on her yes.
      The Fortress tabs read "Phase N" / "Season N" (live 8 Dec).
+  NEXT (her, 8 Dec, for a new chat): her UI review, notes/pages/ui-review-8dec.md: the row under the top bar, the
+  way back to now, Invites, Records, My alliance on a computer, Fortress Phase with nothing published. Laptop,
+  monitor and phone.
   Live 8 Dec on her "push those too": Phase card no longer stretched (fixed 1.35rem between the lines, as tall as
   its content; she had said "i see no reason for all forts and sh to fit in the screen height"); Season rows 9px
   apart with a line; nothing published: forts left, strongholds right in equal halves (Fort 12 scrolls; she has not
