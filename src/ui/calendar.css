@@ -269,8 +269,12 @@
 
 /* A part running for days inside the bar (Trade Route): a line under the bar in its colour, its logo, and a white line where it ends. */
 .bar-stripe { position: absolute; bottom: -6px; height: 0.1875rem; border-radius: 0.125rem; pointer-events: none; }
-.bar-stripe-end { position: absolute; z-index: 1; top: 0.125rem; height: var(--head-height); display: inline-flex; align-items: center; pointer-events: none; }
-.bar-stripe-end .event-icon { --logo-size: 0.875rem; width: 0.875rem; height: 0.875rem; }
+/* It is written as a phase word on line 1 is: the same place, the same height, and a logo that fits that line, so
+   nothing reaches line 2 (Roxanne, 8 Dec: "it should be written as one of the phases, like the same height, the same
+   position, with the logo that fits that line"). */
+.bar-stripe-end { position: absolute; z-index: 1; top: 0.125rem; height: var(--line-one-height, var(--head-height)); line-height: var(--line-one-height, var(--head-height));
+  display: inline-flex; align-items: center; pointer-events: none; }
+.bar-stripe-end .event-icon { --logo-size: 0.75rem; width: 0.75rem; height: 0.75rem; }
 /* On a two-line bar with named days the part's name stands before its logo on line 1, in capitals as a phase word is
    (Roxanne, 8 Dec, on Alliance Showdown: "the truck can be displayed on the first line with the name too in
    uppercase"; then "we want the truck then trade route"). The name shows where it fits, on every screen; the logo alone where it does not (layout-bars.ts). */
@@ -480,6 +484,8 @@
   .bar.phase-lines.too-narrow, .bar.phase-lines.day-lines.too-narrow { height: 1.5rem; }
   /* "Day 1" under the logo's side has little room: no padding beside these names, so it fits whole. */
   .bar.phase-lines.day-lines.named-days .bar-segment-name { padding-left: 1px; padding-right: 1px; overflow: visible; white-space: nowrap; }
+  .bar-stripe-end { top: 1px; height: 1rem; line-height: 1rem; }
+  .bar-stripe-name { font-size: 0.5625rem; }
   .bar .bar-mark.own-time, .bar .bar-inside.own-time { display: none; }
   .bar.phase-lines.day-lines .bar-inside.in-part-middle { bottom: auto; top: 0.9375rem; height: 0.875rem; align-items: center; }
   /* Every smaller word on a phone bar the same size (Roxanne, 26 Nov: "Make sure all the
@@ -524,3 +530,6 @@
   .prep-line-logo { right: 0.1875rem; }
   .prep-line-logo .event-icon { --logo-size: 1rem; width: 1rem; height: 1rem; }
 }
+
+/* The NEXT UP and THEN cards open their event. */
+.next-tile.clickable { cursor: pointer; }

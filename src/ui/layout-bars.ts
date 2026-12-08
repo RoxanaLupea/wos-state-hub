@@ -128,9 +128,9 @@ export function layoutBars(panel: HTMLElement): void {
           const headEnd = Array.from(bar.querySelectorAll<HTMLElement>('.bar-head .bar-label, .bar-head .bar-tag'))
             .reduce((furthest, part) => Math.max(furthest, part.getBoundingClientRect().right), bar.getBoundingClientRect().left);
           const roomFrom = headEnd - bar.getBoundingClientRect().left + 8;
-          if (endX - left - endIcon.offsetWidth - 4 < roomFrom) partName.style.display = 'none';
+          if (endX - left - endIcon.offsetWidth - END_NAME_GAP < roomFrom) partName.style.display = 'none';
         }
-        endIcon.style.left = Math.max(2, endX - left - endIcon.offsetWidth - 4) + 'px';
+        endIcon.style.left = Math.max(2, endX - left - endIcon.offsetWidth - END_NAME_GAP) + 'px';
       });
     });
   });
@@ -500,6 +500,10 @@ export function sizeLanes(panel: HTMLElement): void {
     barsGrid.style.gridTemplateRows = rows.join(' ');
   });
 }
+
+// The room between a part's name on line 1 and the line where it ends: about two spaces (Roxanne, 8 Dec: "leave just
+// like one space or two before the line").
+const END_NAME_GAP = 8;
 
 // On a phone a two-line bar's named days are written "Day 1", "Day 2"… when their names do not all fit (Roxanne, 8 Dec,
 // on Alliance Showdown: "we can use day 1 convention for mobile"): all of them or none, never a mix of names and days. For the events the catalog marks daysOnLineTwo; State of Power's phone bar is as it was.
