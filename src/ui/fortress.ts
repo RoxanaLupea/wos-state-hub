@@ -486,8 +486,8 @@ export interface LeadBuffsOptions {
   now: number;
 }
 
-// A fort's buff runs for 24 hours, counted from 30 minutes after its battle (Roxanne, 9 Dec).
-const BUFF_STARTS_AFTER_MINUTES = 30;
+// A fort's buff runs for 24 hours, counted from 35 minutes after its battle (Roxanne, 9 Dec: "then 35 min").
+const BUFF_STARTS_AFTER_MINUTES = 35;
 const BUFF_LASTS_MINUTES = 24 * 60;
 
 function timeLeftText(battleDay: number, battleTimeUtc: string | null, now: number): string {
@@ -495,8 +495,8 @@ function timeLeftText(battleDay: number, battleTimeUtc: string | null, now: numb
   const [hours, minutes] = battleTimeUtc.split(':').map(Number);
   if (Number.isNaN(hours)) return '';
   const battle = battleDay * 86400000 + (hours * 60 + (minutes || 0)) * 60000;
-  // The timer shows from 30 minutes after the battle and counts down 24 hours (Roxanne, 9 Dec: "We won't display a
-  // timer before", "we only display it after 30 minutes from the battle with a 24h countdown").
+  // The timer shows from 35 minutes after the battle and counts down 24 hours (Roxanne, 9 Dec: "We won't display a
+  // timer before", "we only display it after 30 minutes from the battle with a 24h countdown", then "35 min").
   const starts = battle + BUFF_STARTS_AFTER_MINUTES * 60000;
   if (now < starts) return '';
   const expires = starts + BUFF_LASTS_MINUTES * 60000;

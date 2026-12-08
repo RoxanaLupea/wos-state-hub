@@ -136,7 +136,7 @@ file whenever something here changes. She tells you what to do next; do only tha
     leads: 2 names end in "…" on the phone, 1 on the laptop.
     Render: tools/render/lead-buffs-shot.py (RENDER_BACK=1 RENDER_TIME=2026-12-04T19:10:00Z shows a running timer).
   - The card's timer (her, 9 Dec: "We will only know the time after the battle times are set", "We won't display a
-    timer before", "we only display it after 30 minutes from the battle with a 24h countdown"): built so
+    timer before", "we only display it after 30 minutes from the battle with a 24h countdown", then "35 min"): built so
     (fortress.ts timeLeftText); it counted 24h 33m from the battle before (a 1 minute rally and a 2 minute march
     are no longer added). A long name ends in "…" (her: "Yes, the ... is ok").
   - Letters cut above and below (her: "stop giving so little space to text ... certain characters are cut, from aces
