@@ -55,6 +55,15 @@
   .me-button .me-name { display: block; overflow: hidden; overflow: clip visible; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
   /* The sections reach the band's lower edge, so the open one's line sits on it. */
   .top-bar { padding-bottom: 0; }
+  /* The bar is the page's frame and nothing under it shows through (owner, 25 Nov; Roxanne, 8 Dec: "we can see the
+     calendar when we scroll and the top bar is not from edge to edge on the phone"). Behind its tone, and inside the
+     open section's cutout, lies the page's own background, laid out over the screen as the page has it; over that the
+     bar's tone with its cutout (main.ts drawTopBarCutout), from edge to edge and down to the bar's lower line. */
+  .top-bar { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .top-bar::before, .top-bar::after { content: ''; position: absolute; inset: 0 0 -1px; z-index: -1; pointer-events: none; }
+  .top-bar::before { background-color: var(--page-color); background-image: var(--page-background);
+    background-size: 100vw 100vh; background-repeat: no-repeat; }
+  .top-bar::after { background: var(--top-bar-cutout, rgba(24, 30, 43, 0.94)) left top / 100% 100% no-repeat; }
   .main-nav .nav-tab { min-height: 1.75rem; padding: 0 0.625rem 0.1875rem; border-radius: 0.5625rem; font-size: 0.9375rem; }
 }
 /* Phones narrower than 390 px: the logo and the clock get smaller with the screen

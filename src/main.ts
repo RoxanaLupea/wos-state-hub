@@ -2827,6 +2827,11 @@ function drawTopBarCutout(): void {
     document.body.style.removeProperty('--top-bar-band');
     document.body.style.removeProperty('--top-bar-line');
   }
+  // With no section open the phone's bar is its plain tone with its own lower line.
+  if (bar && (!openTab || onComputer)) {
+    bar.style.removeProperty('--top-bar-cutout');
+    bar.style.removeProperty('border-bottom-color');
+  }
   if (!bar || !openTab) return;
   const unit = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
   const barBox = bar.getBoundingClientRect(), tabBox = openTab.getBoundingClientRect();
@@ -2845,7 +2850,9 @@ function drawTopBarCutout(): void {
     `C${left + round * 0.45} ${top} ${left} ${top + round * 0.45} ${left} ${top + round}V${bottom - foot}` +
     `C${left} ${bottom - foot * 0.45} ${left - foot * 0.45} ${bottom} ${left - foot} ${bottom}H0`;
   const tone = onComputer ? 'rgba(255,255,255,0.05)' : 'rgba(24,30,43,0.94)';
-  const picture = `<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}' viewBox='0 0 ${width} ${height}'>` +
+  // The phone's picture is stretched over the bar exactly, never fitted inside it with room left at the sides.
+  const stretch = onComputer ? '' : " preserveAspectRatio='none'";
+  const picture = `<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}' viewBox='0 0 ${width} ${height}'${stretch}>` +
     `<path fill='${tone}' d='M0 0H${width}V${height}${edge(height)}Z'/>` +
     `<path fill='none' stroke='rgba(255,255,255,0.10)' d='M${width} ${height - 0.5}${edge(height - 0.5)}'/></svg>`;
   const image = `url("data:image/svg+xml,${encodeURIComponent(picture)}")`;
@@ -2853,7 +2860,8 @@ function drawTopBarCutout(): void {
     document.body.style.setProperty('--top-bar-band', image);
     document.body.style.setProperty('--top-bar-line', 'none');
   } else {
-    bar.style.background = image + ' left top / 100% 100% no-repeat';
+    // The picture lies over the page's own background (shell.css, the phone's .top-bar::after).
+    bar.style.setProperty('--top-bar-cutout', image);
     bar.style.borderBottomColor = 'transparent';
     const row = bar.querySelector<HTMLElement>('.main-nav');
     if (row && !row.dataset.cutoutFollows) { row.dataset.cutoutFollows = 'yes'; row.addEventListener('scroll', drawTopBarCutout, { passive: true }); }
