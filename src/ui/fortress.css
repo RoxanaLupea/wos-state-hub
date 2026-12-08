@@ -519,7 +519,8 @@
 .lead-buffs .lb-body { display: flex; flex-direction: column; gap: 1.125rem; padding: 1rem 1.125rem 1.25rem; font-size: 0.8125rem; }
 .lead-buffs .lb-group { display: flex; flex-direction: column; gap: 0.625rem; }
 .lead-buffs .lb-group + .lb-group { border-top: 1px solid var(--line, rgba(255, 255, 255, 0.08)); padding-top: 1rem; }
-.lead-buffs .lb-head { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto auto; gap: 0 0.5rem; align-items: center; }
+/* The timer and the buff's tile start level with the alliance's name (Roxanne, 8 Dec). */
+.lead-buffs .lb-head { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto auto; gap: 0 0.5rem; align-items: start; }
 /* The alliance's logo, as tall as the three lines beside it; its tag in the logo's place until it has one (as on My
    alliance). */
 .lead-buffs .lb-logo { width: 3.5rem; height: 3.5rem; display: flex; align-items: center; justify-content: center; }
