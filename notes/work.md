@@ -112,6 +112,11 @@ file whenever something here changes. She tells you what to do next; do only tha
   monitor. NEXT: the review's 9 points, each fixed once at the one size, and its open question on the calendar's
   way back; then the top bar's width, Fortress Phase's side cards cut on the laptop. The review's 9 points and its open question on the
   calendar's way back come after.
+  THE COLUMNS (8 Dec, before the review's points): she chose 18 columns across the window, "1+12+4+1" (edge, main
+  area, side panel, edge), from Calendar pictures; notes/standards/layout.md, "The number of columns". Decided, not
+  built: ask her whether it goes on every computer page on the preview. Trial styles were only in the chat's workspace
+  (a few lines over the frame's tokens: --column from 100vw, --container, --main-area, --side-panel).
+  Seen in the pictures, not from the trial: on the Alliance Showdown bar an icon covers "FULL-SCALE COMPETITION".
   Live 8 Dec on her "push those too": Phase card no longer stretched (fixed 1.35rem between the lines, as tall as
   its content; she had said "i see no reason for all forts and sh to fit in the screen height"); Season rows 9px
   apart with a line; nothing published: forts left, strongholds right in equal halves (Fort 12 scrolls; she has not
