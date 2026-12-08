@@ -162,7 +162,11 @@ file whenever something here changes. She tells you what to do next; do only tha
   between Day 1 and Day 2 is hidden by "Day 1", which has 2px too little room beside the logo: to fix.
   Then: the truck before "TRADE ROUTE", such logos 17 / 14px (were 20 / 16; "just like 2-4 px"), and the name wherever
   it fits, the logo alone where not, on every screen ("for any of these we will display the names if they fit, only
-  the logo if not"). On the phone the truck's lower edge touches line 2: to look at. STILL TO DO from the same message: "icefire is
+  the logo if not"). Then written as a phase word on line 1, its logo fitting that line (17px computer, 12px
+  phone), 8px before the end line ("it should be written as one of the phases ... leave just like one space or two
+  before the line"). NEXT UP and THEN open their event's card (next-up.ts, data-open-event). Her, 18:44: "build less
+  ... let's go through all the changes and then build once": collect changes, one push. OPEN: Icefire's ticket line
+  (the catalog has no ticket part for icefire-league; its times are needed from her). STILL TO DO from the same message: "icefire is
   missing the ticket line from the calendar and timeline and the next up and then should also open their cards on the
   right pannel".
   Her words on the made-up alliances: on the preview "allow me to see the other views too, so i
