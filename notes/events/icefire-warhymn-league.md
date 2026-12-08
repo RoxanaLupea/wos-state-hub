@@ -29,6 +29,11 @@ do not have breaks. It starts when it starts. It ends when the match is held. Th
 So the six windows on the site are confirmed by her: 00:00-10:00, 10:00-16:00, 16:00-22:00 (Elimination), 00:00-11:00,
 11:00-23:00 (Pinnacle), 00:00-11:00 (Final).
 
+Her, 19:21, on the League against Icefire: "in tal all prediction start at reset 1 day, and they continue through the
+next reset until the game is held. That's why we cannot put a precise time on it, so we are estimating the 19 UTC. Here
+it's completely different, you know the time." So the League's ticket ends on a row of its own at an estimated 19:00;
+Icefire's ends exactly on its game's row and dot.
+
 Not known: when predictions open. Her screenshots do not show it. The WOS Wiki (a guide, not confirmed) says from
 Elimination Round 2 through the Pinnacle, each closing when its match starts.
 
