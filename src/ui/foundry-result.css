@@ -1,76 +1,76 @@
 /* A Foundry legion's result as the game's banner (foundry-result.ts). Sizes follow the banner's
    width (--w), so the proportions hold on every screen, as on the accepted mockup. */
-.foundry-result { margin-top: 2px; }
-.foundry-result .fb { position: relative; isolation: isolate; --w: 300px; }
-.foundry-result .fb .art { position: absolute; left: 0; top: 0; z-index: -1; overflow: visible; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.22)); }
+.foundry-result { margin-top: 0.125rem; }
+.foundry-result .fb { position: relative; isolation: isolate; --w: 18.75rem; }
+.foundry-result .fb .art { position: absolute; left: 0; top: 0; z-index: -1; overflow: visible; filter: drop-shadow(0 0.625rem 1.125rem rgba(0,0,0,0.22)); }
 .foundry-result .fb .verdict { position: absolute; left: 0; right: 0; z-index: 4; display: flex; justify-content: center; }
 .foundry-result .fb .verdict::before { content: ''; position: absolute; left: 4%; right: 4%; top: -10px; bottom: -10px; z-index: -1;
   background: radial-gradient(closest-side, var(--glow, transparent), transparent); }
 .foundry-result .fb.won { --word: #F6D66A; --glow: rgba(240,200,90,0.55); }
 .foundry-result .fb.lost { --word: #FFC2B6; --glow: rgba(230,80,60,0.55); }
 .foundry-result .fb .verdict b { font-size: calc(var(--w) * 0.078); font-weight: 900; font-style: italic; color: var(--word);
-  text-shadow: 0 0 10px var(--glow), 0 2px 3px rgba(0,0,0,.4); }
+  text-shadow: 0 0 0.625rem var(--glow), 0 0.125rem 0.1875rem rgba(0,0,0,.4); }
 .foundry-result .fb .vs { align-self: center; z-index: 3; padding: 0.06em 0.12em; font-size: calc(var(--w) * 0.10); font-weight: 900; font-style: italic;
   letter-spacing: -0.02em; background: linear-gradient(180deg, #FFFFFF 25%, #D6ECFF 60%, #A9D2F2); -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 2px 2px rgba(0,0,0,.45)); }
-.foundry-result .fb .sides { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; padding: 0 26px; }
+  filter: drop-shadow(0 0.125rem 0.125rem rgba(0,0,0,.45)); }
+.foundry-result .fb .sides { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; padding: 0 1.625rem; }
 .foundry-result .fb .side { display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-width: 0; }
 .foundry-result .fb .side.theirs { align-items: flex-end; text-align: right; }
-.foundry-result .fb .side b { margin-top: 5px; font-size: 15px; font-weight: 800; color: #fff; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
-.foundry-result .fb .side small { margin-top: 1px; font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,0.8); white-space: nowrap;
+.foundry-result .fb .side b { margin-top: 0.3125rem; font-size: 0.9375rem; font-weight: 800; color: #fff; white-space: nowrap; text-shadow: 0 1px 0.125rem rgba(0,0,0,.35); }
+.foundry-result .fb .side small { margin-top: 1px; font-size: 0.84375rem; font-weight: 600; color: rgba(255,255,255,0.8); white-space: nowrap;
   overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.foundry-result .fb .totals { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 14px 0; }
-.foundry-result .fb .totals strong { display: flex; align-items: center; justify-content: flex-start; gap: 6px; padding: 5px 12px; border-radius: 8px;
-  font-size: 21px; font-weight: 900; color: #F4CF63; font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
-.foundry-result .fb .totals strong.ours { background: rgba(79,120,200,0.42); padding-left: 9px; }
+.foundry-result .fb .totals { display: grid; grid-template-columns: 1fr 1fr; gap: 0.875rem; margin: 0.625rem 0.875rem 0; }
+.foundry-result .fb .totals strong { display: flex; align-items: center; justify-content: flex-start; gap: 0.375rem; padding: 0.3125rem 0.75rem; border-radius: 0.5rem;
+  font-size: 1.3125rem; font-weight: 900; color: #F4CF63; font-variant-numeric: tabular-nums; text-shadow: 0 1px 0.125rem rgba(0,0,0,.3); }
+.foundry-result .fb .totals strong.ours { background: rgba(79,120,200,0.42); padding-left: 0.5625rem; }
 .foundry-result .fb .totals strong.theirs { background: rgba(215,70,55,0.38); justify-content: flex-end; }
-.foundry-result .fb .totals svg { width: 15px; height: 15px; flex: none; }
-.foundry-result .fb .rows { display: flex; flex-direction: column; gap: 6px; margin: 12px 14px 0; }
-.foundry-result .fb-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 31px; padding: 0 12px;
-  border-radius: 10px; background: rgba(10, 14, 26, 0.40); }
-.foundry-result .fb-row span { font-size: 15px; font-weight: 800; color: #F4CF63; font-variant-numeric: tabular-nums; }
+.foundry-result .fb .totals svg { width: 0.9375rem; height: 0.9375rem; flex: none; }
+.foundry-result .fb .rows { display: flex; flex-direction: column; gap: 0.375rem; margin: 0.75rem 0.875rem 0; }
+.foundry-result .fb-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 1.9375rem; padding: 0 0.75rem;
+  border-radius: 0.625rem; background: rgba(10, 14, 26, 0.40); }
+.foundry-result .fb-row span { font-size: 0.9375rem; font-weight: 800; color: #F4CF63; font-variant-numeric: tabular-nums; }
 .foundry-result .fb-row span:last-child { text-align: right; }
-.foundry-result .fb-row em { font-style: normal; font-size: 11.5px; font-weight: 700; color: #fff; text-align: center; padding: 0 6px; }
+.foundry-result .fb-row em { font-style: normal; font-size: 0.71875rem; font-weight: 700; color: #fff; text-align: center; padding: 0 0.375rem; }
 
 /* "MVPs" as written, MVP in capitals (Roxanne, 28 Nov), close to the rows above and the MVPs under it. */
-.foundry-result .fb-mvps-title { margin-top: 14px; text-align: center; font-size: 16px; font-weight: 800; letter-spacing: .04em;
+.foundry-result .fb-mvps-title { margin-top: 0.875rem; text-align: center; font-size: 1rem; font-weight: 800; letter-spacing: .04em;
   color: var(--text-muted); }
-.foundry-result .fb-mvps { margin-top: 6px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 6px; }
+.foundry-result .fb-mvps { margin-top: 0.375rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 0.375rem; }
 .foundry-result .fb-mvp { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
-.foundry-result .fb-mvp .what { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
-.foundry-result .fb-mvp .pic { margin-top: 7px; width: 46px; height: 46px; border-radius: 25%; overflow: hidden; display: flex; align-items: center;
-  justify-content: center; background: rgba(255,255,255,0.08); box-shadow: 0 0 0 2px rgba(255,255,255,0.35);
-  font-size: 18px; font-weight: 800; color: var(--text-muted); }
+.foundry-result .fb-mvp .what { font-size: 0.65625rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.foundry-result .fb-mvp .pic { margin-top: 0.4375rem; width: 2.875rem; height: 2.875rem; border-radius: 25%; overflow: hidden; display: flex; align-items: center;
+  justify-content: center; background: rgba(255,255,255,0.08); box-shadow: 0 0 0 0.125rem rgba(255,255,255,0.35);
+  font-size: 1.125rem; font-weight: 800; color: var(--text-muted); }
 .foundry-result .fb-mvp .pic img { width: 100%; height: 100%; object-fit: cover; }
 /* The battle's MVP: a gold label across the bottom of the KO MVP's picture. */
 .foundry-result .fb-mvp .pic-spot { position: relative; display: flex; justify-content: center; }
-.foundry-result .fb-battle-mvp { position: absolute; left: 50%; bottom: -5px; transform: translateX(-50%); padding: 1px 6px 1px;
-  border-radius: 5px; background: linear-gradient(180deg, #FFE08A, #E9B44C 55%, #C98E25); color: #3A2504;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.45), inset 0 0 0 1px rgba(255,255,255,0.35);
-  font-size: 9.5px; font-weight: 900; letter-spacing: .06em; line-height: 1.2; }
+.foundry-result .fb-battle-mvp { position: absolute; left: 50%; bottom: -5px; transform: translateX(-50%); padding: 1px 0.375rem 1px;
+  border-radius: 0.3125rem; background: linear-gradient(180deg, #FFE08A, #E9B44C 55%, #C98E25); color: #3A2504;
+  box-shadow: 0 1px 0.1875rem rgba(0,0,0,0.45), inset 0 0 0 1px rgba(255,255,255,0.35);
+  font-size: 0.59375rem; font-weight: 900; letter-spacing: .06em; line-height: 1.2; }
 .foundry-result .fb-battle-mvp[hidden] { display: none; }
-.foundry-result .fb-battle-check { margin: 6px -20px 0; align-self: center; display: inline-flex; align-items: center; gap: 5px; padding: 2px 0; border: none;
-  background: none; font: inherit; font-size: 11.5px; font-weight: 700; color: var(--text-muted); cursor: pointer; white-space: nowrap; }
-.foundry-result .fb-battle-check i { width: 14px; height: 14px; border-radius: 4px; display: flex; align-items: center; justify-content: center;
-  box-shadow: inset 0 0 0 1.5px var(--glass-border); color: transparent; }
-.foundry-result .fb-battle-check i svg { width: 11px; height: 11px; }
+.foundry-result .fb-battle-check { margin: 0.375rem -20px 0; align-self: center; display: inline-flex; align-items: center; gap: 0.3125rem; padding: 0.125rem 0; border: none;
+  background: none; font: inherit; font-size: 0.71875rem; font-weight: 700; color: var(--text-muted); cursor: pointer; white-space: nowrap; }
+.foundry-result .fb-battle-check i { width: 0.875rem; height: 0.875rem; border-radius: 0.25rem; display: flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 0 0 0.09375rem var(--glass-border); color: transparent; }
+.foundry-result .fb-battle-check i svg { width: 0.6875rem; height: 0.6875rem; }
 .foundry-result .fb-battle-check.on { color: #F4CF63; }
 .foundry-result .fb-battle-check.on i { background: #E9B44C; box-shadow: none; color: #3A2504; }
-.foundry-result .fb-mvp .name { margin-top: 7px; font-size: 12.5px; font-weight: 700; line-height: 1.25; color: var(--text); max-width: 100%; overflow-wrap: anywhere; }
+.foundry-result .fb-mvp .name { margin-top: 0.4375rem; font-size: 0.78125rem; font-weight: 700; line-height: 1.25; color: var(--text); max-width: 100%; overflow-wrap: anywhere; }
 .foundry-result .fb-mvp .name i { display: block; font-style: normal; color: var(--text-muted); }
-.foundry-result .fb-mvp .amount { margin-top: 2px; font-size: 13px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+.foundry-result .fb-mvp .amount { margin-top: 0.125rem; font-size: 0.8125rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
 
 /* Editing: a small box on each value, in the space it already has (the site's editing rule). */
-.foundry-result .fb-box { width: 6.2em; max-width: 100%; height: 24px; padding: 0 6px; box-sizing: border-box; border-radius: 6px;
+.foundry-result .fb-box { width: 6.2em; max-width: 100%; height: 1.5rem; padding: 0 0.375rem; box-sizing: border-box; border-radius: 0.375rem;
   border: 1px solid rgba(255,255,255,0.28); background: rgba(10,14,26,0.45); color: #F4CF63;
-  font: inherit; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  font: inherit; font-size: 0.8125rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .foundry-result .fb-box::placeholder { color: rgba(255,255,255,0.35); font-weight: 600; }
 .foundry-result .fb-row span:last-child .fb-box, .foundry-result .side.theirs .fb-box, .foundry-result .totals .theirs .fb-box { text-align: right; }
 .foundry-result .side .fb-box { width: 3.6em; color: #fff; }
 .foundry-result .side .fb-box.wide, .foundry-result .fb-mvp .fb-box.wide { width: 100%; color: var(--text); }
-.foundry-result .totals .fb-box { width: 100%; font-size: 15px; }
+.foundry-result .totals .fb-box { width: 100%; font-size: 0.9375rem; }
 .foundry-result .fb-mvp .fb-box { width: 100%; text-align: center; color: var(--text); }
-.foundry-result .fb-outcome { display: flex; gap: 18px; }
+.foundry-result .fb-outcome { display: flex; gap: 1.125rem; }
 .foundry-result .fb-outcome .pick-word { font-size: calc(var(--w) * 0.05); font-style: italic; font-weight: 900; }
 .foundry-result .fb-outcome .pick-word[data-result-outcome="win"].on { color: #F6D66A; -webkit-text-fill-color: #F6D66A; background: none; }
 .foundry-result .fb-outcome .pick-word[data-result-outcome="loss"].on { color: #FFC2B6; -webkit-text-fill-color: #FFC2B6; background: none; }
@@ -78,34 +78,34 @@
 
 /* The legion tabs with Edit, or Cancel and Save, at their right: the Results tab's own line, since
    the event's tab line has no room left beside five tabs on a phone. */
-.foundry-result .fb-tab-line { display: flex; align-items: center; gap: 18px; margin-bottom: 4px; }
+.foundry-result .fb-tab-line { display: flex; align-items: center; gap: 1.125rem; margin-bottom: 0.25rem; }
 .foundry-result .fb-tab-line .legion-tabs { margin: 0 auto; }
-.foundry-result .fb-actions { display: flex; align-items: center; gap: 18px; flex: none; }
-.foundry-result .fb-pair { display: flex; gap: 6px; justify-content: flex-end; }
+.foundry-result .fb-actions { display: flex; align-items: center; gap: 1.125rem; flex: none; }
+.foundry-result .fb-pair { display: flex; gap: 0.375rem; justify-content: flex-end; }
 
 /* Members: folded under the MVPs (the accepted mockup), the site's fold with its arrow. */
-.foundry-result details.fb-members { margin-top: 22px; }
+.foundry-result details.fb-members { margin-top: 1.375rem; }
 .foundry-result details.fb-members > summary { list-style: none; display: flex; align-items: center; cursor: pointer;
-  font-size: 14px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text); }
+  font-size: 0.875rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text); }
 .foundry-result details.fb-members > summary::-webkit-details-marker { display: none; }
-.foundry-result details.fb-members > summary .count { margin-left: auto; margin-right: 14px; color: var(--text-muted);
-  font-size: 13px; font-weight: 700; letter-spacing: 0; }
-.foundry-result .fb-member-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 12px 0; }
-.foundry-result .fb-member { display: grid; grid-template-columns: 22px 26px minmax(0,1fr) auto; align-items: center; column-gap: 8px; }
-.foundry-result .fb-member .rank { font-size: 12px; font-weight: 800; color: var(--text-muted); text-align: right; }
-.foundry-result .fb-member .pic { width: 26px; height: 26px; border-radius: 25%; overflow: hidden; display: flex; align-items: center;
-  justify-content: center; background: rgba(255,255,255,0.08); font-size: 12px; font-weight: 800; color: var(--text-muted); }
+.foundry-result details.fb-members > summary .count { margin-left: auto; margin-right: 0.875rem; color: var(--text-muted);
+  font-size: 0.8125rem; font-weight: 700; letter-spacing: 0; }
+.foundry-result .fb-member-list { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.75rem 0.75rem 0; }
+.foundry-result .fb-member { display: grid; grid-template-columns: 1.375rem 1.625rem minmax(0,1fr) auto; align-items: center; column-gap: 0.5rem; }
+.foundry-result .fb-member .rank { font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-align: right; }
+.foundry-result .fb-member .pic { width: 1.625rem; height: 1.625rem; border-radius: 25%; overflow: hidden; display: flex; align-items: center;
+  justify-content: center; background: rgba(255,255,255,0.08); font-size: 0.75rem; font-weight: 800; color: var(--text-muted); }
 .foundry-result .fb-member .pic img { width: 100%; height: 100%; object-fit: cover; }
-.foundry-result .fb-member .name { font-size: 13px; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.foundry-result .fb-member .name { font-size: 0.8125rem; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .foundry-result .fb-member .name i { font-style: normal; color: var(--text-muted); font-weight: 700; }
-.foundry-result .fb-member .points { font-size: 13px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+.foundry-result .fb-member .points { font-size: 0.8125rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
 .foundry-result .fb-member.zero .points { color: var(--text-faint); }
-.foundry-result .fb-member-list.editing .fb-member { grid-template-columns: 22px minmax(0,1fr) auto; }
+.foundry-result .fb-member-list.editing .fb-member { grid-template-columns: 1.375rem minmax(0,1fr) auto; }
 .foundry-result .fb-member .player-search { min-width: 0; }
 .foundry-result .fb-member .fb-box { color: var(--text); }
 .foundry-result .fb-member > .fb-box { width: 7em; text-align: right; }
 .foundry-result .fb-mvp .player-search { display: block; width: 100%; }
-.foundry-result .fb-mvp .player-search .ps-list { left: 50%; transform: translateX(-50%); min-width: 200px; text-align: left; }
-.foundry-result .fb-add-member { margin: 12px 0 0 12px; }
+.foundry-result .fb-mvp .player-search .ps-list { left: 50%; transform: translateX(-50%); min-width: 12.5rem; text-align: left; }
+.foundry-result .fb-add-member { margin: 0.75rem 0 0 0.75rem; }
 /* The search's list keeps room for a whole name, however narrow its box is. */
-.foundry-result .player-search .ps-list { min-width: 220px; }
+.foundry-result .player-search .ps-list { min-width: 13.75rem; }

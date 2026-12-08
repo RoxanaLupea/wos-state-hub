@@ -50,7 +50,7 @@ function momentMarkup(moment: Moment): string {
     data-open-event="${escapeForPage(moment.occurrenceKey)}" data-tap-minute="${moment.minute}">
     <span class="moment-time"><span class="time-main">${clockText(moment.minute)}</span></span>
     <span class="moment-rail"><span class="moment-dot"
-      style="background:${color};box-shadow:0 0 0 3px ${colorWithOpacity(color, 0.25)}"></span></span>
+      style="background:${color};box-shadow:0 0 0 0.1875rem ${colorWithOpacity(color, 0.25)}"></span></span>
     <span class="moment-body"><span class="moment-title">
       ${eventBadge(moment.eventTypeId, 'small')}
       <span class="moment-title-text">${escapeForPage(moment.title)}</span>

@@ -3,7 +3,7 @@
 
 /* Every page is a column: the section tabs at the top, then the page itself filling
    what is left. */
-.page { display: flex; flex-direction: column; flex: 1 0 auto; padding-bottom: 14px; }
+.page { display: flex; flex-direction: column; flex: 1 0 auto; padding-bottom: 0.875rem; }
 /* Panels never touch each other: there is always the usual gap between two of them. */
 .page > .glass + .glass { margin-top: var(--gap); }
 
@@ -11,14 +11,14 @@
    stack and the details slide up over the calendar; from 1000px they sit side by
    side, each scrolling in its own box so the window itself never scrolls. */
 
-.calendar-layout { display: flex; flex-direction: column; gap: 16px; }
-.calendar-panel { margin: 0 8px; padding: 10px 4px 4px; flex: none; }
-.side-column { display: flex; flex-direction: column; gap: 12px; }
+.calendar-layout { display: flex; flex-direction: column; gap: 1rem; }
+.calendar-panel { margin: 0 0.5rem; padding: 0.625rem 0.25rem 0.25rem; flex: none; }
+.side-column { display: flex; flex-direction: column; gap: 0.75rem; }
 @media (min-width: 1000px) {
   .calendar-layout { flex-direction: row; align-items: flex-start; }
-  .calendar-panel { flex: 1 1 auto; min-width: 0; margin: 0; padding: 10px 12px 6px; }
+  .calendar-panel { flex: 1 1 auto; min-width: 0; margin: 0; padding: 0.625rem 0.75rem 0.375rem; }
   /* The month fills the screen height, so day boxes are about as tall as they are wide. */
-  .calendar-panel.month-mode { display: flex; flex-direction: column; min-height: calc(100vh - 230px); }
+  .calendar-panel.month-mode { display: flex; flex-direction: column; min-height: calc(100vh - 14.375rem); }
   /* Every week gets the same height; a week grows only when its bars do not fit. */
   .calendar-panel.month-mode .weeks { display: flex; flex-direction: column; flex: 1 1 auto; }
   .calendar-panel.month-mode .week-row { flex: 1 1 0; min-height: min-content; }
@@ -49,40 +49,40 @@
   .calendar-panel .weekday-names { scrollbar-gutter: stable; overflow-y: hidden; }
   /* The weeks' box reaches 10 px past the first column, so a picked bar on a Monday
      keeps its whole ring and glow (the box cuts off what passes its edge). */
-  .calendar-panel .weeks { margin-left: -10px; padding-left: 10px; }
+  .calendar-panel .weeks { margin-left: -10px; padding-left: 0.625rem; }
   /* The held dates on the panel's glass, the width of the weeks. */
-  .calendar-panel .held-dates { margin: 0 0 -34px -10px; padding: 0 0 0 10px; border: none; }
+  .calendar-panel .held-dates { margin: 0 0 -34px -10px; padding: 0 0 0 0.625rem; border: none; }
   /* Scrolled, the weeks fade in just under the held dates (owner, 25 Nov), so the bars
      soften as they near the top instead of being cut off; the held dates stay solid. */
   .calendar-panel .weeks.more-above {
-    -webkit-mask-image: linear-gradient(to bottom, #000 34px, transparent 34px, #000 54px);
-    mask-image: linear-gradient(to bottom, #000 34px, transparent 34px, #000 54px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 2.125rem, transparent 2.125rem, #000 3.375rem);
+    mask-image: linear-gradient(to bottom, #000 2.125rem, transparent 2.125rem, #000 3.375rem);
   }
   .calendar-panel .weeks.more-above.more-below {
-    -webkit-mask-image: linear-gradient(to bottom, #000 34px, transparent 34px, #000 54px, #000 calc(100% - 48px), transparent);
-    mask-image: linear-gradient(to bottom, #000 34px, transparent 34px, #000 54px, #000 calc(100% - 48px), transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 2.125rem, transparent 2.125rem, #000 3.375rem, #000 calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(to bottom, #000 2.125rem, transparent 2.125rem, #000 3.375rem, #000 calc(100% - 3rem), transparent);
   }
   .side-column { min-height: 0; }
   .next-up { flex: none; }
   /* Its scrollbar sits in the page's margin, so the panel lines up with the tiles above it. */
-  .day-panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; margin-right: -14px; padding: 0 6px 4px 0; }
-  .admin-page { overflow-y: auto; padding-bottom: 20px; margin-right: -8px; }
+  .day-panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; margin-right: -14px; padding: 0 0.375rem 0.25rem 0; }
+  .admin-page { overflow-y: auto; padding-bottom: 1.25rem; margin-right: -8px; }
   /* The space for the scrollbar is kept even when nothing scrolls, so nothing shifts when it appears. */
   .calendar-panel, .day-panel, .admin-page { scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--accent) 35%, transparent) transparent; }
-  .calendar-panel::-webkit-scrollbar, .day-panel::-webkit-scrollbar, .admin-page::-webkit-scrollbar { width: 8px; }
-  .calendar-panel::-webkit-scrollbar-thumb, .day-panel::-webkit-scrollbar-thumb, .admin-page::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 999px; }
+  .calendar-panel::-webkit-scrollbar, .day-panel::-webkit-scrollbar, .admin-page::-webkit-scrollbar { width: 0.5rem; }
+  .calendar-panel::-webkit-scrollbar-thumb, .day-panel::-webkit-scrollbar-thumb, .admin-page::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 62.4375rem; }
   .calendar-panel::-webkit-scrollbar-track, .day-panel::-webkit-scrollbar-track, .admin-page::-webkit-scrollbar-track { background: transparent; }
-  .filter-list { max-height: min(520px, calc(100vh - 220px)); }
+  .filter-list { max-height: min(32.5rem, calc(100vh - 13.75rem)); }
 }
 
 /* A newer version of the site is live (new-version.ts): one quiet line at the bottom of
    the screen, the site's dark glass, solid enough that nothing behind it shows through. */
 .new-version {
-  position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 50;
-  display: flex; align-items: center; gap: 16px; padding: 12px 16px 12px 18px; white-space: nowrap;
-  background: rgba(18, 24, 40, 0.92); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  position: fixed; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 50;
+  display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem 0.75rem 1.125rem; white-space: nowrap;
+  background: rgba(18, 24, 40, 0.92); -webkit-backdrop-filter: blur(1rem); backdrop-filter: blur(1rem);
 }
-.new-version-words { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+.new-version-words { font-size: 0.8125rem; font-weight: 600; color: var(--text-muted); }
 .new-version .edit-button { --edit-colour: var(--accent); }
 
 /* Computers (Roxanne, 26 Nov): the weeks scroll with no scrollbar drawn and no room kept
@@ -93,12 +93,12 @@
 }
 @media (min-width: 1000px) {
   .calendar-panel .weeks.more-above {
-    -webkit-mask-image: linear-gradient(to bottom, #000 26px, transparent 26px, #000 46px);
-    mask-image: linear-gradient(to bottom, #000 26px, transparent 26px, #000 46px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 1.625rem, transparent 1.625rem, #000 2.875rem);
+    mask-image: linear-gradient(to bottom, #000 1.625rem, transparent 1.625rem, #000 2.875rem);
   }
   .calendar-panel .weeks.more-above.more-below {
-    -webkit-mask-image: linear-gradient(to bottom, #000 26px, transparent 26px, #000 46px, #000 calc(100% - 48px), transparent);
-    mask-image: linear-gradient(to bottom, #000 26px, transparent 26px, #000 46px, #000 calc(100% - 48px), transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 1.625rem, transparent 1.625rem, #000 2.875rem, #000 calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(to bottom, #000 1.625rem, transparent 1.625rem, #000 2.875rem, #000 calc(100% - 3rem), transparent);
   }
 }
 @media (min-width: 1000px) { .calendar-panel .held-dates { margin-bottom: -26px; } }
@@ -115,12 +115,12 @@
    the month is lost (Roxanne, 26 Nov: "half a row, maximum 1 row"). */
 @media (min-width: 1000px) {
   .calendar-panel .weeks.more-below {
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent);
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1rem), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 1rem), transparent);
   }
   .calendar-panel .weeks.more-above.more-below {
-    -webkit-mask-image: linear-gradient(to bottom, #000 26px, transparent 26px, #000 46px, #000 calc(100% - 16px), transparent);
-    mask-image: linear-gradient(to bottom, #000 26px, transparent 26px, #000 46px, #000 calc(100% - 16px), transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 1.625rem, transparent 1.625rem, #000 2.875rem, #000 calc(100% - 1rem), transparent);
+    mask-image: linear-gradient(to bottom, #000 1.625rem, transparent 1.625rem, #000 2.875rem, #000 calc(100% - 1rem), transparent);
   }
 }
 /* Every box that scrolls does it with no scrollbar drawn (Roxanne, 27 Nov: "We do not want a

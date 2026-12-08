@@ -356,7 +356,7 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
         ? `<span class="bar-stripe-end" data-end-minute="${fishingEnd}" title="Fishing">${FISH_BONE}</span>` +
           (fishingEnd < piece.end ? barMark(fishingEnd, 'end-mark', 'Fishing ends') : '')
         : '') +
-      `<span class="bar-stripe" style="background:${HUNT_STAND_IN_COLOR};bottom:-6px"` +
+      `<span class="bar-stripe" style="background:${HUNT_STAND_IN_COLOR};bottom:-0.375rem"` +
       ` data-start-minute="${bar.startMinute}" data-end-minute="${bar.endMinute}"></span>` +
       (bar.endMinute <= piece.end
         ? `<span class="bar-stripe-end" data-end-minute="${bar.endMinute}" data-at-bar-end="yes"` +
@@ -385,10 +385,10 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
       const [darker, lighter] = darkerFirst(logoColors(part.eventTypeId).light, logoColors(part.eventTypeId).dark);
       const fade = `linear-gradient(to right,${darker},${lighter})`;
       return openings.map(opening =>
-        `<span class="bar-stripe" style="background:${fade};bottom:${bottom}px"` +
+        `<span class="bar-stripe" style="background:${fade};bottom:${bottom / 16}rem"` +
         ` data-start-minute="${opening.start}" data-end-minute="${opening.end}"></span>`).join('');
     }
-    return `<span class="bar-stripe" style="background:${color};bottom:${bottom}px"` +
+    return `<span class="bar-stripe" style="background:${color};bottom:${bottom / 16}rem"` +
       ` data-start-minute="${part.startMinute}" data-end-minute="${part.endMinute}"></span>` +
       (part.endMinute <= piece.end
         ? `<span class="bar-stripe-end" data-end-minute="${part.endMinute}"` +
@@ -402,7 +402,7 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
     const start = Date.parse(pack.start + 'T00:00:00Z') / 60000;
     const end = Date.parse(pack.end + 'T00:00:00Z') / 60000;
     const bottom = -6 - 5 * index;
-    return `<span class="bar-stripe" style="background:${escapeForPage(pack.colour ?? '')};bottom:${bottom}px"` +
+    return `<span class="bar-stripe" style="background:${escapeForPage(pack.colour ?? '')};bottom:${bottom / 16}rem"` +
       ` data-start-minute="${start}" data-end-minute="${end}"></span>` +
       (end <= piece.end
         ? `<span class="bar-stripe-end" data-end-minute="${end}"` + (end === piece.end ? ' data-at-bar-end="yes"' : '') +

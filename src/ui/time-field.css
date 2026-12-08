@@ -2,8 +2,8 @@
    (svs-field, fb-box, text-input, times-box); inside, each pair of digits and the colons. */
 .time-field.time-field { display: inline-flex; align-items: center; justify-content: center; gap: 0;
   font-variant-numeric: tabular-nums; cursor: text; }
-.time-field .tf-part { flex: none; width: calc(2ch + 2px); height: 100%; min-height: 0; margin: 0; padding: 0;
-  border: none; border-radius: 3px; background: none; outline: none; box-shadow: none;
+.time-field .tf-part { flex: none; width: calc(2ch + 0.125rem); height: 100%; min-height: 0; margin: 0; padding: 0;
+  border: none; border-radius: 0.1875rem; background: none; outline: none; box-shadow: none;
   font: inherit; font-variant-numeric: tabular-nums; letter-spacing: 0; color: inherit; text-align: center; color-scheme: dark; }
 .time-field .tf-part::placeholder { color: var(--text-faint); font-weight: 600; opacity: 1; }
 .time-field .tf-part:focus { background: color-mix(in srgb, var(--section, #7FA8FF) 28%, transparent); }

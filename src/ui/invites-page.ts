@@ -151,7 +151,7 @@ function ring(colour: string, used: number, total: number, left: number): string
   const length = 2 * Math.PI * radius;
   const share = total ? Math.min(1, used / total) : 0;
   const arc = used === 0 ? '' : `<circle cx="32" cy="32" r="${radius}" fill="none" stroke="${colour}" stroke-width="6" stroke-linecap="round"` +
-    ` stroke-dasharray="${(length * share).toFixed(1)} ${length.toFixed(1)}" transform="rotate(-90 32 32)" style="filter: drop-shadow(0 0 4px ${colour}88)"/>`;
+    ` stroke-dasharray="${(length * share).toFixed(1)} ${length.toFixed(1)}" transform="rotate(-90 32 32)" style="filter: drop-shadow(0 0 0.25rem ${colour}88)"/>`;
   return `<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${radius}" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="6"/>${arc}</svg>` +
     `<b class="rn">${left}</b>`;
 }

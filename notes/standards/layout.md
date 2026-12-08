@@ -5,6 +5,34 @@ They are the web's established practice (Material Design, Apple's guidelines, Bo
 their designs; this frame decides where they sit. Every value below is decided with her, one at a time ("you're going
 to ask me to fix one by one every of them"); a value not yet decided is marked open, and nothing open is invented.
 
+## 8 Dec: one size rule, and the frame on Bootstrap's grid (replaces the 7 Dec sizes below)
+
+Her words, 8 Dec: "our design lost a lot of quality lately"; "on every new page I have to do 3 designs at least";
+"it's okay if the desktop resizes kind of, but also not in that absurd way that it did before. Like, we don't want
+everything to just grow and look huge". She designs a page once for the phone and once for the computer; every other
+screen shows one of those two, smaller or bigger, everything together.
+
+Decided with her from pictures (8 Dec):
+- Her own look stays; Bootstrap's own buttons, tabs and tables are not used ("I definitely don't like how it looks").
+- Bootstrap's grid for the arrangement: a centred page of 12 columns, 8 for the main area and 4 for a side panel.
+- Sizes no longer grow with the window. The computer design shows at the size it is drawn on her laptop; on her
+  monitor one size step bigger (she chose that picture over the same size with wide margins: "3."); on tablets and
+  smaller laptops smaller ("Yes on both").
+- The size steps are our own rule, not Bootstrap's (told to her; Bootstrap never resizes a design).
+
+Built on the branch one-size-rule (not live until her yes), src/ui/tokens.css:
+- Every size in the styles is in rem (tools/css/px-to-rem.py; 1px lines and @media widths stay in pixels). 1rem is
+  16px on the phone and at the computer design's size; 20px from 2200 wide (the monitor); on a computer window
+  narrower than 101rem or shorter than 46.25rem the design shrinks to fit (Claude's choice of "to fit" over one fixed
+  smaller step; the 2200 and the 101rem are Claude's values, to confirm with her).
+- The frame: --container 90rem (Bootstrap's own 1320px cut the Invites and Season tables), 12 columns, 1.5rem between
+  them, --main-area 8, --side-panel 4; the two edges are what is left of the window, never under 5.5rem.
+- Still open: the top bar (full window, or with the page); the phone's own values; moving each page's markup onto
+  Bootstrap's row and column classes (its file is not in the site yet; the frame has its measurements).
+
+Below: the 7 Dec frame. Its rules 1 to 6 and her placing decisions stand; its sizes (1rem from the window, 11 columns,
+edges of 5.5rem, "Words that keep their size") are replaced by the above.
+
 1. One container for every page: the same side margins and the same rule for how wide content may get, defined once.
    Tabs and content start in the same spot on every page. Values: a computer's decided (edges and top bar, below);
    the phone's side margins open.
