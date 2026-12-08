@@ -165,6 +165,9 @@ export interface TopBarOptions {
 
 // The Calendar's own logo; the other sections borrow their event's.
 const CALENDAR_LOGO_FILE = 'calendar';
+// The Calendar's full name when it is open (Roxanne, 8 Dec: "a better name for calendar made out of 2 words so it can
+// use white and blue, lowercase and uppercase"; "Event CALENDAR it is").
+const CALENDAR_FULL_NAME = 'Event Calendar';
 
 // The open section is marked by its logo and its full name in its own colour, with the
 // line under it on the band's edge. A section with no logo of its own shows its name only.
@@ -172,19 +175,16 @@ function openTab(page: Page, options: TopBarOptions): string {
   const eventTypeId = page.id === 'event' ? options.eventTypeId : page.eventTypeId ?? null;
   const logo = page.id === 'calendar' ? `<img class="event-icon" src="${escapeForPage(imageUrl(CALENDAR_LOGO_FILE))}" alt="">`
     : eventTypeId ? eventIcon(eventTypeId) : '';
-  const name = eventTypeId ? eventTypeName(eventTypeId) : page.label;
-  // Some sections write their name in two parts (Roxanne, 24 Nov): one word in capitals
-  // in the first colour, the other as it is in the second colour. "State TRANSFER",
-  // "FORTRESS Battles" and "Frostdragon TYRANT".
+  const name = eventTypeId ? eventTypeName(eventTypeId) : page.id === 'calendar' ? CALENDAR_FULL_NAME : page.label;
+  // Some sections write their name in two parts (Roxanne, 24 Nov): the first word as it is in the second colour, the
+  // last in capitals in the first colour. "State TRANSFER", "Frostdragon TYRANT", "Event CALENDAR" and, the same way
+  // from 8 Dec ("let's do the same for fortress battles"; it was "FORTRESS Battles"), "Fortress BATTLES".
   const firstSpace = name.indexOf(' ');
-  const capitalsLast = page.id === 'transfers' || eventTypeId === 'tyrant';
-  if (firstSpace > 0 && (capitalsLast || page.id === 'fortress')) {
+  const inTwoParts = page.id === 'transfers' || page.id === 'calendar' || page.id === 'fortress' || eventTypeId === 'tyrant';
+  if (firstSpace > 0 && inTwoParts) {
     const first = name.slice(0, firstSpace);
     const rest = name.slice(firstSpace + 1);
-    const second = (words: string) => `<span class="nav-second-word">${escapeForPage(words)}</span>`;
-    return `${logo}<span>` + (capitalsLast
-      ? `${second(first)} ${escapeForPage(rest.toUpperCase())}`
-      : `${escapeForPage(first.toUpperCase())} ${second(rest)}`) + '</span>';
+    return `${logo}<span><span class="nav-second-word">${escapeForPage(first)}</span> ${escapeForPage(rest.toUpperCase())}</span>`;
   }
   return `${logo}<span>${escapeForPage(name)}</span>`;
 }
