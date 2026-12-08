@@ -760,6 +760,24 @@
     "sortOrder": 23
   },
   {
+    "id": "icefire-match-prediction",
+    "category": "personal",
+    "color": "#A07EFF",
+    "logoColors": [
+      "#D1C2FF",
+      "#A686FF"
+    ],
+    "icon": "star",
+    "imageFile": "items/match-stake",
+    "partOf": "icefire-league",
+    "scheduledWith": "icefire-league",
+    "sortOrder": 24,
+    "openWindows": [
+      { "fromDay": 4, "fromTime": "00:00", "toDay": 4, "toTime": "10:00" },
+      { "fromDay": 4, "fromTime": "10:00", "toDay": 4, "toTime": "16:00" }
+    ]
+  },
+  {
     "id": "hall-of-heroes",
     "category": "deals",
     "color": "#E8CF78",

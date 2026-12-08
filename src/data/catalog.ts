@@ -180,6 +180,9 @@ export interface EventType {
   rewardLinesByTile?: boolean;
   // Rows that run over a line split into two even lines (Showdown's Daily, 4 and 4).
   rewardLinesEven?: boolean;
+  // A part with no schedule of its own in the database: it runs whenever this event runs, on the same dates (the
+  // prediction tickets of Icefire Warhymn League, 8 Dec).
+  scheduledWith?: string;
   // On a computer the bar keeps two lines, with its named days on line 2 as State of Power has them (Roxanne, 8 Dec, on
   // Alliance Showdown: "it should be 2 rows like svs and have the days written like the days in svs").
   daysOnLineTwo?: boolean;
