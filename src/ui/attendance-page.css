@@ -11,7 +11,7 @@
   justify-content: center; background: rgba(255, 255, 255, 0.10); font-size: 0.875rem; font-weight: 800; color: var(--text-muted); }
 .inv.att .att-pic > img { width: 100%; height: 100%; object-fit: cover; }
 .inv.att .att-who { display: flex; flex-direction: column; min-width: 0; }
-.inv.att .att-who b { font-size: 0.9375rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.inv.att .att-who b { font-size: 0.9375rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; overflow: clip visible; min-width: 0; text-overflow: ellipsis; }
 .inv.att .att-who i { font-style: normal; font-size: 0.6875rem; color: var(--text-faint); font-variant-numeric: tabular-nums; }
 .inv.att .att-row .troops { display: flex; gap: 0.25rem; }
 .inv.att .att-row .tp { width: 1.875rem; height: 2rem; }

@@ -11,7 +11,7 @@
 /* The whole event's short form, as on its calendar bar; the part under it, as the
    timeline writes its stages. */
 .next-tile-tag { font-family: var(--tag-font); font-size: 0.72em; font-weight: 700; letter-spacing: 0.08em; opacity: 0.9; }
-.next-tile-title.fitted, .next-tile-title.fitted-wide { white-space: nowrap; overflow: hidden; }
+.next-tile-title.fitted, .next-tile-title.fitted-wide { white-space: nowrap; overflow: hidden; overflow: clip visible; min-width: 0; }
 .next-tile-stage { margin-top: 0.125rem; font-size: 0.59375rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
 /* On a phone the two tiles open the calendar page, above its controls (owner, 25 Nov); as
    the page scrolls they get smaller and fade away (main.ts, holdDayNames), and the
@@ -45,7 +45,7 @@
 /* The name and the date each stay on one line; what does not fit gets a smaller font
    (next-up.ts, fitNextTiles), and only past the smallest size is it cut. */
 .next-tile-title.fitted, .next-tile-title.fitted-wide { text-overflow: ellipsis; }
-.next-tile > .event-note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.next-tile > .event-note { white-space: nowrap; overflow: hidden; overflow: clip visible; text-overflow: ellipsis; min-width: 0; }
 @media (min-width: 1000px) {
   .next-tile { column-gap: 0.75rem; }
   .next-tile-head > .event-badge { width: 3rem; height: 3rem; }

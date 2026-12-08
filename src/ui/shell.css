@@ -52,7 +52,7 @@
   .top-bar .icon-button { width: 2.125rem; height: 2.125rem; }
   .top-bar [data-page="player"], .top-bar .me-button { min-height: 2.125rem; padding: 0 0.625rem; border-radius: 0.625rem; font-size: 0.875rem; }
   .me-button { max-width: min(7.5rem, 100%); overflow: hidden; }
-  .me-button .me-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .me-button .me-name { display: block; overflow: hidden; overflow: clip visible; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
   /* The sections reach the band's lower edge, so the open one's line sits on it. */
   .top-bar { padding-bottom: 0; }
   .main-nav .nav-tab { min-height: 1.75rem; padding: 0 0.625rem 0.1875rem; border-radius: 0.5625rem; font-size: 0.9375rem; }
@@ -344,7 +344,7 @@
 @media (hover: hover) { .account-choice:hover, .account-menu-item:hover { background: rgba(255, 255, 255, 0.08); } }
 .account-choice-text { display: flex; flex-direction: column; min-width: 0; }
 .account-choice-kind { font-size: 0.625rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
-.account-choice-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-choice-name { overflow: hidden; overflow: clip visible; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
 .account-menu-plus { flex: none; width: 1.875rem; text-align: center; font-size: 1.25rem; font-weight: 600; color: var(--text-muted); }
 .account-menu-item.danger { color: var(--danger); }
 /* SvS availability: its answer under it, smaller (3 Dec). */

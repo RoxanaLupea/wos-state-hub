@@ -17,7 +17,7 @@
   align-items: center; justify-content: center; background: var(--section); color: var(--page-color); }
 .av-done svg { width: 0.6875rem; height: 0.6875rem; }
 .av-kind { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
-.av-name { font-size: 0.8125rem; font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.av-name { font-size: 0.8125rem; font-weight: 700; max-width: 100%; overflow: hidden; overflow: clip visible; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Arrive on the left, Leave on the right, over the slider's two ends. */
 .av-times { display: flex; justify-content: space-between; gap: 1rem; }

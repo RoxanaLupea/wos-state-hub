@@ -131,7 +131,7 @@
 .bar svg.event-icon { --logo-size: 0.875rem; width: 0.875rem; height: 0.875rem; margin: 0 0.1875rem; }
 .bar .bar-head img.event-icon { --logo-size: var(--bar-logo); width: var(--bar-logo); height: var(--bar-logo); }
 /* The name is cut with "…" when it does not fit (only the logo when not even 4 letters fit). */
-.bar .bar-label { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.bar .bar-label { flex: 0 1 auto; min-width: 0; overflow: hidden; overflow: clip visible; text-overflow: ellipsis; }
 /* The short form after the name: its own font, smaller, in spaced capitals, so it is
    clearly different from the name and the name still leads. */
 .bar .bar-tag {
@@ -219,7 +219,7 @@
 .bar .bar-chain-logo img.event-icon, .bar .bar-chain-logo svg.event-icon { --logo-size: 0.8125rem; width: 0.8125rem; height: 0.8125rem; margin: 0; }
 /* SvS: its parts on line 1, in capitals, between white lines that go through both lines. */
 .bar-part { position: absolute; top: 0.125rem; height: var(--line-one-height); line-height: var(--line-one-height); z-index: 3; display: block; text-align: center; min-width: 0;
-  padding: 0 0.125rem; box-sizing: border-box; pointer-events: auto; cursor: pointer; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  padding: 0 0.125rem; box-sizing: border-box; pointer-events: auto; cursor: pointer; overflow: hidden; overflow: clip visible; white-space: nowrap; text-overflow: ellipsis;
   font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; color: #FFFFFF; }
 /* The part keeps the bar's own text size, so its line sits exactly like the name's, and
    only its words are smaller. Smaller words on the same line then stand on the same
@@ -364,7 +364,7 @@
   .bar.phase-lines.one-line-wide .head-logo { display: flex; align-items: center; flex: none; }
   .bar.phase-lines.one-line-wide .bar-head { height: 1.5rem; line-height: 1.5rem; }
   .bar.phase-lines.one-line-wide .bar-sub-inline {
-    display: inline; flex: 0 100 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; margin-left: 0.125rem;
+    display: inline; flex: 0 100 auto; min-width: 0; overflow: hidden; overflow: clip visible; text-overflow: ellipsis; margin-left: 0.125rem;
     font-size: 0.75rem; font-weight: 600; color: rgba(255, 255, 255, 0.88); text-shadow: var(--bar-small-text-shadow);
   }
   .bar.phase-lines.one-line-wide .bar-segment { top: 0; bottom: 0; height: auto; align-items: center; }

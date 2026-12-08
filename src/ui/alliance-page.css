@@ -37,14 +37,14 @@
 .alliance-page .ap-tag { font-family: var(--tag-font); font-size: 0.8em; font-weight: 700; letter-spacing: 0.3em;
   color: var(--ca, var(--accent)); }
 .alliance-page .ap-name { margin: 0.05em 0 0; font-family: var(--tag-font); font-size: 1.9em; font-weight: 800; line-height: 1.1;
-  color: #FFFFFF; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 0.125rem 0.625rem rgba(0, 0, 0, 0.35); }
+  color: #FFFFFF; overflow: hidden; overflow: clip visible; min-width: 0; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 0.125rem 0.625rem rgba(0, 0, 0, 0.35); }
 .alliance-page .ap-leader { display: flex; align-items: center; gap: 0.55em; margin-top: 0.55em; min-width: 0; }
 .alliance-page .ap-leader-pic { width: 1.9em; height: 1.9em; flex: none; border-radius: 28%; overflow: hidden; display: flex;
   align-items: center; justify-content: center; font-weight: 800; color: #FFFFFF; background: rgba(255, 255, 255, 0.12);
   box-shadow: 0 0 0 0.125rem var(--ca, var(--accent)); }
 .alliance-page .ap-leader-pic img { width: 100%; height: 100%; object-fit: cover; }
 .alliance-page .ap-leader > span:last-child { display: flex; align-items: baseline; gap: 0.5em; min-width: 0; font-size: 1em;
-  font-weight: 600; color: #FFFFFF; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  font-weight: 600; color: #FFFFFF; overflow: hidden; overflow: clip visible; text-overflow: ellipsis; white-space: nowrap; }
 .alliance-page .ap-leader i { font-style: normal; font-family: var(--tag-font); font-size: 0.72em; font-weight: 800;
   letter-spacing: 0.14em; color: var(--ca, var(--accent)); }
 
@@ -70,7 +70,7 @@
   background: linear-gradient(100deg, color-mix(in srgb, var(--e1) 62%, rgba(8, 12, 26, 0.55)),
     color-mix(in srgb, var(--e2) 36%, rgba(8, 12, 26, 0.35))); }
 .alliance-page .ap-slot i { max-width: 100%; font-style: normal; font-size: 0.74em; font-weight: 700; letter-spacing: 0.04em;
-  color: color-mix(in srgb, var(--e2) 35%, #FFFFFF); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  color: color-mix(in srgb, var(--e2) 35%, #FFFFFF); white-space: nowrap; overflow: hidden; overflow: clip visible; min-width: 0; text-overflow: ellipsis; }
 .alliance-page .ap-slot b { font-family: var(--tag-font); font-size: 1.3em; font-weight: 800; line-height: 1.1; color: #FFFFFF;
   font-variant-numeric: tabular-nums; }
 .alliance-page .ap-slot b small { margin-left: 0.3em; font-family: var(--font); font-size: 0.48em; font-weight: 700; letter-spacing: 0.08em;
@@ -108,7 +108,7 @@
 .alliance-page .am-who { grid-area: who; display: flex; flex-direction: column; gap: 0.1em; min-width: 0; }
 .alliance-page .am-name { display: flex; align-items: center; gap: 0.3em; min-width: 0; }
 .alliance-page .am-copy { padding: 0; border: none; background: none; font: inherit; text-align: left; cursor: pointer; min-width: 0;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color 0.2s; }
+  overflow: hidden; overflow: clip visible; text-overflow: ellipsis; white-space: nowrap; transition: color 0.2s; }
 .alliance-page .am-name .am-copy { font-size: 1.1em; font-weight: 700; color: #FFFFFF; }
 .alliance-page .am-copy.am-id { align-self: flex-start; font-size: 0.8em; color: rgba(255, 255, 255, 0.55); font-variant-numeric: tabular-nums; }
 .alliance-page .am-copy.copied { color: var(--ca, var(--accent)); }

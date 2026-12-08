@@ -39,7 +39,7 @@
 .inv .g-8:not(.in-card *) {--gc: #7C92F5; }
 .inv .who:not(.in-card *) {min-width: 0; }
 .inv .nm:not(.in-card *) {display: flex; align-items: center; gap: 0.375rem; }
-.inv .nm b:not(.in-card *) {font-size: 1.0625rem; font-weight: 900; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.inv .nm b:not(.in-card *) {font-size: 1.0625rem; font-weight: 900; color: var(--text); overflow: hidden; overflow: clip visible; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
 .inv .ffc:not(.in-card *) {height: 1.125rem; }
 .inv .id:not(.in-card *) {font-size: 0.75rem; font-weight: 600; color: var(--text-faint); margin-top: 0.125rem; }
 .inv .pw:not(.in-card *) {font-size: 1.0625rem; font-weight: 800; line-height: 1.1; color: var(--text); margin-top: 0.1875rem; font-variant-numeric: tabular-nums; }
@@ -260,7 +260,7 @@
 .inv .gfaces i:first-child:not(.in-card *) {margin-left: 0; }
 .inv .gnew:not(.in-card *) {width: 1.625rem; height: 1.625rem; display: flex; align-items: center; justify-content: center; --edit-colour: var(--section); }
 .inv .gnew .edit-icon:not(.in-card *) {width: 1.125rem; height: 1.125rem; }
-.inv .gname:not(.in-card *) {font-size: 0.84375rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.inv .gname:not(.in-card *) {font-size: 0.84375rem; font-weight: 700; white-space: nowrap; overflow: hidden; overflow: clip visible; text-overflow: ellipsis; min-width: 0; }
 .inv .gname em:not(.in-card *) {font-style: normal; color: var(--text-faint); }
 @media (min-width: 1000px) {
   .inv .two:not(.in-card *) {grid-template-columns: minmax(0, 1fr) 24.375rem !important; }
@@ -311,7 +311,7 @@
 .inv .ng-who:not(.in-card *) {display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem 0.875rem; padding: 0 0.375rem; }
 .inv .ng-p:not(.in-card *) {display: flex; align-items: center; gap: 0.5625rem; min-width: 0; }
 .inv .ng-p i:not(.in-card *) {flex: none; width: 1.875rem; height: 1.875rem; border-radius: 25%; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); background: var(--glass-strong); }
-.inv .ng-p span:not(.in-card *) {font-size: 0.875rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.inv .ng-p span:not(.in-card *) {font-size: 0.875rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; overflow: clip visible; min-width: 0; text-overflow: ellipsis; }
 .inv .ng .ng-who + .saverow:not(.in-card *) {margin-top: 1.5625rem !important; }
 .inv .ng .ng-opts + .ng-who:not(.in-card *) {margin-top: 1.25rem !important; }
 .inv .ng .ng-how + .ng-opts:not(.in-card *) {margin-top: 0.9375rem !important; }
@@ -688,7 +688,7 @@
 .inv .tstat .mgr-line { display: flex; align-items: center; gap: 0.5rem; height: 1.875rem; min-width: 0; }
 .inv .tstat .mgr-line .mp { width: 1.625rem; height: 1.625rem; border-radius: 25%; display: inline-flex; align-items: center; justify-content: center; flex: none;
   font-size: 0.6875rem; font-weight: 800; background: var(--glass-strong); color: var(--text-muted); }
-.inv .tstat .mgr-line b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.125rem; font-weight: 800; color: var(--text); }
+.inv .tstat .mgr-line b { min-width: 0; overflow: hidden; overflow: clip visible; text-overflow: ellipsis; white-space: nowrap; font-size: 1.125rem; font-weight: 800; color: var(--text); }
 .inv .tstat .mgr-line .tag { flex: none; padding: 0.125rem 0.4375rem; font-size: 0.71875rem; }
 .inv .tstat .mgr-line.tbd { font-size: 1rem; font-weight: 700; color: var(--text-faint); }
 .inv .tstat .mgr-line .player-search { flex: 1; margin-left: -6px; }
@@ -812,7 +812,7 @@
 .inv .star-tip svg { width: 0.6875rem; height: 0.6875rem; fill: var(--section); filter: drop-shadow(0 0 0.1875rem color-mix(in srgb, var(--section) 55%, transparent)); }
 .inv .star-tip .tip { left: 50%; right: auto; transform: translateX(-30%); width: 13.75rem; font-style: normal; }
 .inv .rmg .star-tip { flex: none; align-self: flex-start; margin: 1px 0 0 -5px; }
-.inv .rmg b { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.inv .rmg b { min-width: 0; overflow: hidden; overflow: clip visible; text-overflow: ellipsis; }
 .inv .rmg .tag { flex: none; }
 .inv .rmg .star-tip .tip { top: calc(100% + 0.5rem); bottom: auto; transform: translateX(-50%); }
 /* Records: a past transfer's manager, changed by admins in place (Roxanne, 26 Nov). Edit sits
