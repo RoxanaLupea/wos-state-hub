@@ -128,7 +128,11 @@ file whenever something here changes. She tells you what to do next; do only tha
   name centred on its logo, the logos still on the site logo's lower edge: her "ok", which was her agreement
   (her: "did you forget we agreed on the cutout?"; Claude had pushed only the names). BUILT ON THE PREVIEW 8 Dec,
   computer only: shell.ts closedTab, shell.css, main.ts drawTopBarCutout. The names' first word pure white on the preview (her: "is frostragon white?", "i need it
-  white"; it was the section's second colour). Still open: pictures for State, My
+  white"; it was the section's second colour). On the preview too (8 Dec): "1458 STATE" and "State MAP" with the game's globe
+  (images/wos-logo; her: "state will also use the whiteout logo for now"), "My ALLIANCE" with the logo and accent
+  colour of the alliance the page shows ("the dvl/logo and so on for each alliance"; only DVL and TOP have a logo
+  file, SKY and RUU show the name). Admin keeps its name. Her, 17:31: "why isn't the width on the preview?": the 18
+  columns are to be built on the preview next. Was open before: pictures for State, My
   alliance, Map and Admin (no logo, they show names), the 44px, the bar's size on the monitor.
   ON THE PREVIEW, not released (8 Dec): the open sections' names "Event CALENDAR" (her: "a better name for calendar
   made out of 2 words so it can use white and blue, lowercase and uppercase"; "Event CALENDAR it is") and "Fortress
