@@ -187,7 +187,7 @@ file whenever something here changes. She tells you what to do next; do only tha
   then its "Match" row where the ticket ends (steps st4-st9 renamed "Match"); Claude's two changes to the shared
   timeline code taken back. LESSON: before building an element, open the event that already has it (the League)
   and copy it; never design it again. Not as the League yet: no ticket icons on the calendar bar itself. Confirmed by her (8 Dec, 19:07): the prediction window for Elimination match 1 "is correct" (the
-  guide's "from Round 2" is wrong). THE FOUR LATER TIMES ARE CLAUDE'S, from the pattern of the first two (each window ends when
+  guide's "from Round 2" is wrong). The later windows are confirmed by her too (19:16; notes/events/icefire-warhymn-league.md). Was: THE FOUR LATER TIMES ARE CLAUDE'S, from the pattern of the first two (each window ends when
   its match starts): she has to confirm them. The top bar's cutout and logo tabs are on the phone too on the preview
   ("I hope you know that's for the phone too"; main.ts drawTopBarCutout draws the phone's band on the bar itself). To check with her: the event's
   timeline now opens with a "Match Prediction" row at the event's start and its line is the tickets' purple. STILL TO DO from the same message: "icefire is
