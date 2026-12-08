@@ -322,7 +322,7 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
         ` data-start-minute="${start}" data-end-minute="${end}"` +
         ` title="${escapeForPage(what + ' · ' + spanText(opening.start, opening.end))}">` +
         `<span class="bar-segment-name opening-mark-inside">${eventIcon(mark.part.eventTypeId)}` +
-        `${mark.labelled ? escapeForPage(opening.label) : ''}</span></span>`;
+        `${escapeForPage(mark.labelled ? opening.label : eventTypeById(mark.part.eventTypeId)?.ticketCount ?? '')}</span></span>`;
     }
   } else {
     piece.phaseParts.forEach((part, index) => {
@@ -341,7 +341,8 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
       lineTwo += `<span class="bar-segment opening-mark at-end ticket-row"` +
         ` data-start-minute="${Math.max(piece.start, opening.start, opening.end - 7 * 60)}" data-end-minute="${opening.end}"` +
         ` title="${escapeForPage(eventTypeName(mark.part.eventTypeId) + ' · ' + spanText(opening.start, opening.end))}">` +
-        `<span class="bar-segment-name opening-mark-inside">${eventIcon(mark.part.eventTypeId)}${escapeForPage(opening.label)}</span></span>`;
+        `<span class="bar-segment-name opening-mark-inside">${eventIcon(mark.part.eventTypeId)}` +
+        `${escapeForPage(eventTypeById(mark.part.eventTypeId)?.ticketCount ?? '')}</span></span>`;
     }
   }
   const ticketsUnderPhases = !phaseOnLineOne && piece.phaseParts.length > 0 && openingMarks.some(one => !one.labelled);

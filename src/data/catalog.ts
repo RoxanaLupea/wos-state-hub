@@ -180,6 +180,8 @@ export interface EventType {
   rewardLinesByTile?: boolean;
   // Rows that run over a line split into two even lines (Showdown's Daily, 4 and 4).
   rewardLinesEven?: boolean;
+  // How many tickets each prediction takes, written beside its ticket on the bar ("×2"; Roxanne, 8 Dec).
+  ticketCount?: string;
   // A part with no schedule of its own in the database: it runs whenever this event runs, on the same dates (the
   // prediction tickets of Icefire Warhymn League, 8 Dec).
   scheduledWith?: string;

@@ -649,6 +649,7 @@
   },
   {
     "id": "tal-match-prediction",
+    "ticketCount": "×2",
     "category": "state",
     "color": "#A07EFF",
     "logoColors": [
@@ -761,6 +762,7 @@
   },
   {
     "id": "icefire-match-prediction",
+    "ticketCount": "×2",
     "category": "personal",
     "color": "#FAA818",
     "logoColors": [
