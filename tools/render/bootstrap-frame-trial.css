@@ -1,0 +1,18 @@
+/* A trial, not part of the site (8 Dec): the frame with Bootstrap 5.3 measurements. Sizes stop growing with the window
+   (1rem = 16px); the page sits in a centred container (960 / 1140 wide by screen step as Bootstrap has them, 1440 from
+   1400 up instead of its 1320, which cut the Invites and Season tables), on 12 columns with 24px between them: 8 for
+   the main area, 4 for a side panel. Use: frame-shots.py ... tools/render/bootstrap-frame-trial.css */
+@media (min-width: 1000px) {
+  html { font-size: 16px !important; }
+  :root {
+    --container: 960px;
+    --gutter: 24px;
+    --edge: calc((100vw - var(--container)) / 2 + 12px);
+    --column: calc((var(--container) - 24px - 11 * var(--gutter)) / 12);
+    --main-area: calc(var(--column) * 8 + var(--gutter) * 7);
+    --side-panel: calc(var(--column) * 4 + var(--gutter) * 3);
+  }
+  .season-merge { grid-template-columns: var(--main-area) minmax(0, 1fr) !important; }
+}
+@media (min-width: 1200px) { :root { --container: 1140px; } }
+@media (min-width: 1400px) { :root { --container: 1440px; } }

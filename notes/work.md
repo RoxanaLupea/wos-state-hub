@@ -74,9 +74,17 @@ file whenever something here changes. She tells you what to do next; do only tha
   6. Fortress Phase taller with the leads' buffs card, live 8 Dec on her "ok, it looks good" (notes/pages/fortress.md,
      "Phase taller"). Leads seeded in rally_leads from Labyrinth (4 main, 5 junior) on her yes.
      The Fortress tabs read "Phase N" / "Season N" (live 8 Dec).
-  NEXT (her, 8 Dec, for a new chat): her UI review, notes/pages/ui-review-8dec.md: the row under the top bar, the
-  way back to now, Invites, Records, My alliance on a computer, Fortress Phase with nothing published. Laptop,
-  monitor and phone.
+  IN PROGRESS (8 Dec): her UI review, notes/pages/ui-review-8dec.md. "These 3 things" are the three screens (phone,
+  laptop, monitor), not three pages. Her: "our design lost a lot of quality lately"; "It's not one size fits all ...
+  maybe we have to increase a little but not too much"; she sent Claude to Bootstrap and asked whether the site can
+  use it. Cause found in the code: the frame and the row controls grow with the window (rem) while tabs and almost all
+  card text are fixed pixels; 12 different screen-width switches in the styles. Shown to her, a trial in a copy
+  (tools/render/bootstrap-frame-trial.css with frame-shots.py; made-up fort holders: add-test-forts.py): sizes as
+  designed, the page in Bootstrap's frame (12 columns, 8 + 4, centred container), Invites, Fortress and Calendar on
+  the laptop, Invites on the monitor as it comes and one size step bigger. Nothing built in the site, nothing
+  decided. Asked: which monitor picture is closer. Next she wants to see Bootstrap's own buttons, tabs and tables on
+  the site ("I want to see if we can find one that already has this figured out"). The review's 9 points wait on
+  this.
   Live 8 Dec on her "push those too": Phase card no longer stretched (fixed 1.35rem between the lines, as tall as
   its content; she had said "i see no reason for all forts and sh to fit in the screen height"); Season rows 9px
   apart with a line; nothing published: forts left, strongholds right in equal halves (Fort 12 scrolls; she has not
