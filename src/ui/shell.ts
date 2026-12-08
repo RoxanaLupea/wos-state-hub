@@ -107,7 +107,7 @@ export const ADMIN_PAGE: Page = {
 // page only to admins, and to a guest only the pages marked forGuests.
 // The preview copy of the site (its address ends in /preview/) says so in its top bar, so it is never mistaken for
 // the live site (Roxanne, 8 Dec). The live site never shows the mark.
-const isPreview = (import.meta.env?.BASE_URL ?? '/') !== '/';
+export const isPreview = (import.meta.env?.BASE_URL ?? '/') !== '/';
 
 export function shownSubPages(page: Page, eventTypeId: string | null, isAdmin = true, isGuest = false): SubPage[] {
   return page.pages.filter(sub => (!sub.onlyFor || sub.onlyFor === eventTypeId) && (!sub.notFor || sub.notFor !== eventTypeId) &&

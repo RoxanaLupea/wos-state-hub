@@ -2,6 +2,7 @@
 // and battle time. Who may do which is decided where the pencils are drawn; the
 // database's own access rules are the real check.
 import { database } from './database.ts';
+import { refuseWhileSampleShown } from './preview-sample.ts';
 
 // A time typed as "20:00" or "2000" is kept as "20:00"; an empty one is no time.
 export function cleanTime(typed: string): string | null {
@@ -96,6 +97,7 @@ export async function saveFortAssignment(
   holding: { allianceId: string; creditedTo: string; battleAt: string | null },
   userId: string
 ): Promise<void> {
+  refuseWhileSampleShown();
   const { error } = await database().from('fort_assignments').upsert({
     season: place.season,
     phase: place.phase,

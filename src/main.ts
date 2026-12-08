@@ -115,7 +115,8 @@ import {
 } from './ui/working-pages.ts';
 import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.ts';
 import { evenColour } from './ui/even-colour.ts';
-import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, pageById, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
+import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, pageById, isPreview, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
+import { previewSample } from './data/preview-sample.ts';
 import { pagePlan } from './ui/page-plan.ts';
 import { battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, svsPlanMarkup, type BattleContext } from './ui/battle-planning.ts';
 import { playerPage } from './ui/player-page.ts';
@@ -2134,7 +2135,48 @@ function viewedAllianceId(): string | null {
 }
 
 // The controls that belong to the open page, shown in the page head.
+// On the preview, Fortress can show made-up alliances in place of the real ones, to see a page as it looks in use
+// (Roxanne, 8 Dec). They live only in this browser tab: nothing is saved (data/preview-sample.ts).
+let realFortAssignments: FortAssignment[] | null = null;
+let sampleFortAssignments: FortAssignment[] | null = null;
+function madeUpFortAssignments(): FortAssignment[] {
+  const shownSeason = fortPlaceOf(playedFortBattleDay()).season;
+  const here = alliancesStillHere(alliances);
+  const mains = here.filter(one => !one.mainAllianceId).slice(0, 4);
+  const forts = Array.from({ length: 12 }, (_, index) => 'F' + (index + 1)).concat(Array.from({ length: 4 }, (_, index) => 'SH' + (index + 1)));
+  const rows: FortAssignment[] = [];
+  // The same made-up holders every time, from a fixed start.
+  let seed = 8;
+  const next = (count: number) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 2147483648 * count); };
+  for (const season of [shownSeason - 1, shownSeason, shownSeason + 1]) {
+    for (let phase = 1; phase <= 8; phase++) {
+      for (const fort of forts) {
+        // Strongholds go to the main alliances; forts to any alliance, academies included.
+        const pool = fort.startsWith('SH') ? mains : here;
+        if (pool.length === 0) continue;
+        rows.push({ id: -(rows.length + 1), season, phase, fort, allianceId: pool[next(pool.length)].id, creditedTo: '',
+          reservedForLeads: 0, battleTimeUtc: null });
+      }
+    }
+  }
+  return rows;
+}
+function usePreviewSample(): void {
+  const wanted = isPreview && workChoices.get('preview-forts') === 'sample';
+  previewSample.on = wanted;
+  if (wanted && fortAssignments !== sampleFortAssignments) {
+    realFortAssignments = fortAssignments;
+    sampleFortAssignments = madeUpFortAssignments();
+    fortAssignments = sampleFortAssignments;
+  } else if (!wanted && fortAssignments === sampleFortAssignments && realFortAssignments) {
+    fortAssignments = realFortAssignments;
+  }
+}
+
 function pageControls(openPage: string, subPage: string): string {
+  if (openPage === 'fortress' && isPreview) {
+    return choiceRow('preview-forts', [['real', 'Real'], ['sample', 'Made-up alliances']], workChoices.get('preview-forts') === 'sample' ? 'sample' : 'real');
+  }
   // The alliance's Times: the time swap (her, 3 Dec: "make it clear that is UTC and swap to my time"), and for an
   // admin the alliance picker on Times and Members.
   if (openPage === 'alliance' && (subPage === 'times' || subPage === 'members')) {
@@ -2955,6 +2997,7 @@ function drawPage(app: HTMLElement): void {
     if (allianceId) view.myAllianceId = allianceId;
   }
 
+  usePreviewSample();
   const onAccount = person ? myAccountRow() : null;
   // The alliance My alliance shows: the player's own, or the one an admin picked there.
   const myAlliance = alliances.find(one => one.id === (viewedAllianceId() ?? view.myAllianceId)) ?? null;
