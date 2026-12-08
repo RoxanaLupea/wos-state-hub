@@ -181,7 +181,11 @@ file whenever something here changes. She tells you what to do next; do only tha
   figured it out ... instead of just using that, we are going to create another bullshit"). Rebuilt on the League's
   model, on the preview: the line in the ticket's own gold (sampled from warhymn-testament.png), ending at each
   round, "Match Predictions" under each round in that gold (steps st4-st9 got the League's detail text), no row of
-  its own where a ticket opens. LESSON: before building an element, open the event that already has it (the League)
+  its own where a ticket opens. Her, 19:13, on that: "How are we voting for elimination round 1 after the game has been held?
+  And like, it's still not matching." Rebuilt again, exactly the League's rows: a round's row where its predictions
+  open with "Match Predictions" under it (new steps st114-st119: Round 1-3, Round 1 (top 8), Round 2 (top 4), Final),
+  then its "Match" row where the ticket ends (steps st4-st9 renamed "Match"); Claude's two changes to the shared
+  timeline code taken back. LESSON: before building an element, open the event that already has it (the League)
   and copy it; never design it again. Not as the League yet: no ticket icons on the calendar bar itself. Confirmed by her (8 Dec, 19:07): the prediction window for Elimination match 1 "is correct" (the
   guide's "from Round 2" is wrong). THE FOUR LATER TIMES ARE CLAUDE'S, from the pattern of the first two (each window ends when
   its match starts): she has to confirm them. The top bar's cutout and logo tabs are on the phone too on the preview
