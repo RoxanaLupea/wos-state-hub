@@ -86,6 +86,15 @@
    line sit at the same height, whatever the length of the reward's name. */
 .fort-spots .fort-spot { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0.1875rem; justify-items: center; align-items: start; }
 .fort-spot-name { font-size: 0.875rem; font-weight: 800; color: var(--text); white-space: nowrap; }
+/* A building with no alliance shown is a second version of the same element in the same rectangle (Roxanne, 8 Dec:
+   "the reward gets slightly bigger and moves at the bottom and the font also gets bigger and stays where it is,
+   making a new element in the same rectangle so when the alliance is not displayed the layout still holds"; then "the
+   tile higher a little the fort lower a little"). --spot-rest is what the first version has under the name: its tile,
+   its gaps and its alliance's line. */
+.fort-spots .fort-spot.no-alliance { --tile-size: 4.5rem; --spot-rest: 5.46875rem; }
+.fort-spots .fort-spot.no-alliance .fort-spot-name { font-size: 1rem; line-height: 0.9375rem; position: relative; top: 0.3125rem; }
+.fort-spots .fort-spot.no-alliance > .fort-reward { grid-row: 2 / 5; align-self: end; align-content: end; box-sizing: border-box;
+  min-height: var(--spot-rest); padding-bottom: 0.3125rem; }
 /* A bigger tile than the game's 44px one: its frame and its numbers grow with it, in
    the same proportion as the game's. */
 .fort-spot .reward-tile {
@@ -314,9 +323,8 @@
   /* With leads to move, the phases take the 8 columns and the leads' buffs the 3 beside them; the cards before and
      after peek at the sides and fade, as the calendar's days do (Roxanne, 8 Dec: "ok, it looks good"). */
   .fort-phase-layout.with-leads { grid-template-columns: var(--main-area) var(--side-panel); gap: var(--gutter); }
-  .fort-phase-layout.with-leads > .fort-phase-row { overflow: hidden;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent); }
+  /* No fade at the sides (Roxanne, 8 Dec: "just the fade removed"; the side cards stay a little dimmed). */
+  .fort-phase-layout.with-leads > .fort-phase-row { overflow: hidden; }
   /* Taller, sized from the frame's unit so every screen keeps the proportions (Roxanne, 8 Dec: "i obviously want it
      taller", then "the tiles are huge, the tags are stuck to the tiles, the fort names are small"). The card is as tall
      as its content, never stretched to the screen's height ("i see no reason for all forts and sh to fit in the
@@ -343,6 +351,9 @@
   .fort-phase-row .fort-spots { --tile-size: 4.5rem; gap: 1.35rem 0.5rem; }
   .fort-phase-row .fort-spots .fort-spot { row-gap: 0.45rem; width: 6rem; }
   .fort-phase-row .fort-spot-name { font-size: 0.75rem; }
+  .fort-phase-row .fort-spots .fort-spot.no-alliance { --tile-size: 5.25rem; --spot-rest: 6.7875rem; }
+  .fort-phase-row .fort-spots .fort-spot.no-alliance .fort-spot-name { font-size: 0.9375rem; line-height: 0.875rem; top: 0.375rem; }
+  .fort-phase-row .fort-spots .fort-spot.no-alliance > .fort-reward { padding-bottom: 0.375rem; }
   .fort-phase-row .fort-spot-holders { gap: 0.2rem; }
   .fort-phase-row .fort-spot-arrow { font-size: 0.7rem; }
   .lead-buffs { align-self: stretch; min-height: 0; }

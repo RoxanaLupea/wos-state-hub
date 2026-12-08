@@ -202,7 +202,7 @@ export function fortressBoard(options: FortressBoardOptions): string {
       (main ? ` style="${bannerStyle(main)}"` : '') + `>${escapeForPage(main ? main.tag : '—')}</span>`;
     const was = `<span class="fort-spot-tag was${before ? ' held' : ''}"` +
       (before ? ` style="${bannerStyle(before)}"` : '') + `>${escapeForPage(before ? before.tag : '—')}</span>`;
-    return `<article class="fort-spot${changed ? ' changed' : ''}">` +
+    return `<article class="fort-spot${changed ? ' changed' : ''}${options.showsAlliances ? '' : ' no-alliance'}">` +
       `<span class="fort-spot-name">${escapeForPage(shortName)}</span>` +
       (reward ? namedReward(reward, 'fort-spot-reward') : '') +
       (!options.showsAlliances ? ''
