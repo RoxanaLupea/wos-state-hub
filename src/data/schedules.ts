@@ -33,7 +33,10 @@ export async function loadSchedules(): Promise<Schedule[]> {
   // League, as Tundra Arms League's tickets do through their own rows).
   const riding = sortedEventTypes().filter(part => part.scheduledWith).flatMap(part =>
     fromDatabase.filter(one => one.eventTypeId === part.scheduledWith)
-      .map(one => ({ ...one, id: one.id + '-' + part.id, eventTypeId: part.id, note: null })));
+      // One day shorter than the event, so the timeline hangs it beside the event's line as a part (it does that for a
+      // part shorter than its event, as the League's tickets are).
+      .map(one => ({ ...one, id: one.id + '-' + part.id, eventTypeId: part.id, note: null,
+        lengthDays: Math.max(1, (one.lengthDays ?? 1) - 1) })));
   return fromDatabase.concat(riding);
 }
 

@@ -184,22 +184,6 @@
     "sortOrder": 35
   },
   {
-    "id": "st57",
-    "eventTypeId": "icefire-league",
-    "startTimeUtc": "00:00",
-    "endTimeUtc": "10:00",
-    "dayNumber": 4,
-    "sortOrder": 57
-  },
-  {
-    "id": "st58",
-    "eventTypeId": "icefire-league",
-    "startTimeUtc": "10:00",
-    "endTimeUtc": "16:00",
-    "dayNumber": 4,
-    "sortOrder": 58
-  },
-  {
     "id": "st66",
     "eventTypeId": "alliance-championship",
     "startTimeUtc": "23:00",
