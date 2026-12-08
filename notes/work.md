@@ -85,7 +85,14 @@ file whenever something here changes. She tells you what to do next; do only tha
   decided, except: on the monitor she chose one size step bigger ("3.") over the frame as it comes. Also shown:
   Invites with Bootstrap's own tabs, buttons and tables (bootstrap-look-trial.js); she asked for it ("I want to see
   if we can find one that already has this figured out"). Her answer: "I definitely don't like how it looks. I like the art design better, and I like to change
-  the design": her own look stays; no Bootstrap or kit look (Tabler, AdminLTE, CoreUI were named, not shown). The review's 9 points wait on this; so does its open question on the calendar's way back.
+  the design": her own look stays; no Bootstrap or kit look (Tabler, AdminLTE, CoreUI were named, not shown). Her real goal (8 Dec): not the 9 points but "on every new page I have to do 3 designs at least": one design for the
+  phone and one for the desktop, the desktop resizing "but also not in that absurd way that it did before. Like, we
+  don't want everything to just grow and look huge". Her "Yes" (8 Dec) to: her look, Bootstrap's grid for the
+  arrangement, sizes that stay the same, and one size rule of ours for the steps (the monitor one step bigger); told
+  her the size rule is not Bootstrap's and needs the fixed pixel sizes written in one unit first (a script, not
+  done). Open: the steps and their factors, each to decide with her; tablets and smaller laptops (asked: the PC
+  design one step smaller?). Nothing built in the site yet. The review's 9 points and its open question on the
+  calendar's way back come after.
   Live 8 Dec on her "push those too": Phase card no longer stretched (fixed 1.35rem between the lines, as tall as
   its content; she had said "i see no reason for all forts and sh to fit in the screen height"); Season rows 9px
   apart with a line; nothing published: forts left, strongholds right in equal halves (Fort 12 scrolls; she has not
