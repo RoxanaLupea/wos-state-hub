@@ -20,6 +20,15 @@ Decided with her from pictures (8 Dec):
   smaller laptops smaller ("Yes on both").
 - The size steps are our own rule, not Bootstrap's (told to her; Bootstrap never resizes a design).
 
+The number of columns (8 Dec, later the same day; decided, not built yet): her, on the Calendar: "i want a wide view,
+what we have is narrow"; "I want to decide how many columns we use". From pictures of the Calendar on her laptop with
+the columns drawn (tools/render/columns-overlay.js; alliance events shown: "the state events don't show us enough") she
+chose "1+12+4+1": 18 columns across the whole window with 1.5rem between them, one column for each edge, 12 for the
+main area, 4 for the side panel (on her laptop: a column 81px, the calendar 1235px, the side cards 396px, 60px narrower
+than designed; the day card's 23:00 line wraps). Over 12 columns of 8 + 4, 9 + 3, 14 columns of 10 + 4 and "1+10+4+1".
+Her reason for more columns: "displaying 4 or 5 leaderboards or 6 depending on width". Not asked yet: whether it goes
+on every computer page now; what the other pages do with the 16 columns between the edges.
+
 Built on the branch one-size-rule (not live until her yes), src/ui/tokens.css:
 - Every size in the styles is in rem (tools/css/px-to-rem.py; 1px lines and @media widths stay in pixels). 1rem is
   16px on the phone and at the computer design's size; 20px from 2200 wide (the monitor); on a computer window
