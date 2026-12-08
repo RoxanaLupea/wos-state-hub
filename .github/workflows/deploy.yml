@@ -38,6 +38,8 @@ jobs:
     env:
       VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      # What is not the site: the same list as paths-ignore above.
+      NOT_THE_SITE: '[[:space:]](notes/|data/captures/|tools/|supabase/|old-app/|\.gitignore$)|\.md$'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -64,13 +66,14 @@ jobs:
           python-version: '3.12'
       - run: pip install pillow
 
-      # The site's version is its branch's own last commit, so publishing a change to the preview does not ask the
-      # people on the live site to reload, and the other way round.
+      # The site's version is a fingerprint of the files the site is built from (not of notes, records or tools), so
+      # the people on the live site are asked to reload only when the live site itself changed: not for a change to
+      # the preview, and not for a commit of notes.
       - name: Build the live site
         working-directory: live
         run: |
           npm ci
-          GITHUB_SHA=$(git rev-parse HEAD) npm run build
+          GITHUB_SHA=$(git ls-tree -r HEAD | grep -v -E "$NOT_THE_SITE" | git hash-object --stdin) npm run build
       # The pictures the site shows: a small WebP of every PNG in public/images
       # (tools/images/make-webp.py). Kept between builds, so only new or changed
       # pictures are made again.
@@ -87,7 +90,7 @@ jobs:
         working-directory: preview
         run: |
           npm ci
-          GITHUB_SHA=$(git rev-parse HEAD) npm run build -- --base=/preview/
+          GITHUB_SHA=$(git ls-tree -r HEAD | grep -v -E "$NOT_THE_SITE" | git hash-object --stdin) npm run build -- --base=/preview/
       - uses: actions/cache@v4
         if: steps.preview.outputs.exists == 'true'
         with:
