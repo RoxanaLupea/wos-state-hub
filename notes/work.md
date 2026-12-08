@@ -211,7 +211,17 @@ file whenever something here changes. She tells you what to do next; do only tha
   is written once in Icefire's timeline (her: "do not write final twice"). OPEN, her 19:25: "we are using different colors for the calendar
   than what we have on the timeline, at least for Tundra Arms elimination tickets": not looked at yet. Her question
   "didn't we have the number for the purple tickets? Aren't they ×2?": the texts only hold numbers for the gold
-  Champion Prediction (×16 ×8 ×4 ×3 ×2); the purple ones have round names. LESSON: before building an element, open the event that already has it (the League)
+  Champion Prediction (×16 ×8 ×4 ×3 ×2); the purple ones have round names. Parked by her, 19:33 ("we're getting into too much detail ... Let's seriously move on"): the colour
+  difference on the League's tickets and the phone's "Day 1" line.
+  THE ARROWS (her, 19:36: "It should be centered on that column that is dedicated for the arrows ... in the Fortress,
+  the arrows keep jumping up and down ... Put them in the middle of the screen and leave them there vertically ... Make
+  one single consistent fix for arrows on state transfer, Fortress Battle, and event calendar ... I have 3 screens, 3
+  different mistakes"): on the preview, one rule at the end of shell.css: every page arrow fixed in the middle of the
+  screen's height and of the arrows' column (--arrow-middle in tokens.css: the edge column's middle on the 18 columns,
+  the edge's middle elsewhere), the way back under its arrow on the same column. Measured on the laptop: arrows at
+  y 475 on Calendar, Fortress and Transfers; way back at y 528 on all three. The Calendar got the same way-back tab
+  under its arrow; it says "Today" (Claude's word: the review's open question on its words was never answered).
+  LESSON: before building an element, open the event that already has it (the League)
   and copy it; never design it again. Not as the League yet: no ticket icons on the calendar bar itself. Confirmed by her (8 Dec, 19:07): the prediction window for Elimination match 1 "is correct" (the
   guide's "from Round 2" is wrong). The later windows are confirmed by her too (19:16; notes/events/icefire-warhymn-league.md). Was: THE FOUR LATER TIMES ARE CLAUDE'S, from the pattern of the first two (each window ends when
   its match starts): she has to confirm them. The top bar's cutout and logo tabs are on the phone too on the preview
