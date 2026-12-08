@@ -175,8 +175,14 @@ file whenever something here changes. She tells you what to do next; do only tha
   Warhymn Testament (captures); the style is the League's own purple line (her: "why are you inventing a new style
   for them? and why are they missing from the timeline?"): in the event's timeline the tickets are a part line left
   of the event's line (the riding part is a day shorter than the event so event-tree hangs it beside); the two plain
-  prediction rows (steps st57, st58) removed. Not as the League yet: no ticket icons on the calendar bar itself, only
-  the lines under it. Confirmed by her (8 Dec, 19:07): the prediction window for Elimination match 1 "is correct" (the
+  prediction rows (steps st57, st58) removed. Her, 19:10, angry: the ticket must end at its round ("if the game at elimination round 1 ends at 10, why
+  ... is the ticket not ending there"), be golden as the ticket is ("why the fuck are they purple if the ticket is
+  golden"), and follow the League ("Elimination round 1, round 2, round 3. Match prediction under ... We already
+  figured it out ... instead of just using that, we are going to create another bullshit"). Rebuilt on the League's
+  model, on the preview: the line in the ticket's own gold (sampled from warhymn-testament.png), ending at each
+  round, "Match Predictions" under each round in that gold (steps st4-st9 got the League's detail text), no row of
+  its own where a ticket opens. LESSON: before building an element, open the event that already has it (the League)
+  and copy it; never design it again. Not as the League yet: no ticket icons on the calendar bar itself. Confirmed by her (8 Dec, 19:07): the prediction window for Elimination match 1 "is correct" (the
   guide's "from Round 2" is wrong). THE FOUR LATER TIMES ARE CLAUDE'S, from the pattern of the first two (each window ends when
   its match starts): she has to confirm them. The top bar's cutout and logo tabs are on the phone too on the preview
   ("I hope you know that's for the phone too"; main.ts drawTopBarCutout draws the phone's band on the bar itself). To check with her: the event's
