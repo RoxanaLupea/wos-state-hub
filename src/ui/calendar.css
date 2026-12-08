@@ -273,12 +273,10 @@
 .bar-stripe-end .event-icon { --logo-size: 0.875rem; width: 0.875rem; height: 0.875rem; }
 /* On a two-line bar with named days the part's name stands before its logo on line 1, in capitals as a phase word is
    (Roxanne, 8 Dec, on Alliance Showdown: "the truck can be displayed on the first line with the name too in
-   uppercase"; then "we want the truck then trade route"). On a computer only; the phone keeps the logo alone. */
-.bar-stripe-name { display: none; }
-@media (min-width: 1000px) {
-  .bar-stripe-name { display: inline; margin-left: 0.3125rem; font-size: var(--bar-small-text); font-weight: 800; letter-spacing: 0.04em;
-    text-transform: uppercase; white-space: nowrap; color: rgba(255, 255, 255, 0.92); text-shadow: var(--bar-small-text-shadow); }
-}
+   uppercase"; then "we want the truck then trade route"). The name shows where it fits, on every screen; the logo alone where it does not (layout-bars.ts). */
+.bar-stripe-name { display: inline; margin-left: 0.3125rem; font-size: var(--bar-small-text, 0.59375rem); font-weight: 800; letter-spacing: 0.04em;
+  text-transform: uppercase; white-space: nowrap; color: rgba(255, 255, 255, 0.92); text-shadow: var(--bar-small-text-shadow); }
+
 
 /* Every bar opens its event (or, for "Bear ×4", the list of times). */
 .bar.clickable { pointer-events: auto; cursor: pointer; }

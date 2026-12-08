@@ -120,6 +120,16 @@ export function layoutBars(panel: HTMLElement): void {
           ? right : xOfMinute(Number(endIcon.getAttribute('data-end-minute')));
         const isInside = endX > left && endX <= right + 1;
         endIcon.style.display = isInside ? '' : 'none';
+        // Its name stands beside the logo when it fits after the event's own name on line 1; the logo alone when it
+        // does not (Roxanne, 8 Dec: "for any of these we will display the names if they fit, only the logo if not").
+        const partName = endIcon.querySelector<HTMLElement>('.bar-stripe-name');
+        if (partName && isInside) {
+          partName.style.display = '';
+          const headEnd = Array.from(bar.querySelectorAll<HTMLElement>('.bar-head .bar-label, .bar-head .bar-tag'))
+            .reduce((furthest, part) => Math.max(furthest, part.getBoundingClientRect().right), bar.getBoundingClientRect().left);
+          const roomFrom = headEnd - bar.getBoundingClientRect().left + 8;
+          if (endX - left - endIcon.offsetWidth - 4 < roomFrom) partName.style.display = 'none';
+        }
         endIcon.style.left = Math.max(2, endX - left - endIcon.offsetWidth - 4) + 'px';
       });
     });
