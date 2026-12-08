@@ -221,7 +221,13 @@ file whenever something here changes. She tells you what to do next; do only tha
   the edge's middle elsewhere), the way back under its arrow on the same column. Measured on the laptop: arrows at
   y 475 on Calendar, Fortress and Transfers; way back at y 528 on all three. The Calendar got the same way-back tab
   under its arrow; it says "Today" (her, 22:16: "Today is fine"; this settles the review's point 4).
-  LESSON: before building an element, open the event that already has it (the League)
+  THE BARS THAT STAY (her, 22:19: "Is the top bar fixed everywhere and the tabs/pages and filters?";
+  22:25: "Yes, let's fix them"): on the phone the other pages' row of tabs and controls is now held under the top
+  bar as the Calendar's row was (shell.css, main.ts holdDayNames; tested by scrolling Fortress Season and State). On
+  a computer nothing needed building: the app and the page are boxes of the window's height with overflow hidden, so
+  the window never scrolls and the bar and the row already stay (Claude first told her the opposite from a reading of
+  the styles, then measured). FOUND WHILE TESTING, to raise with her: on a computer a page taller than the window is
+  cut, not scrolled (Fortress Phase in a 1864 x 700 window: 41px of the card hidden). LESSON: before building an element, open the event that already has it (the League)
   and copy it; never design it again. Not as the League yet: no ticket icons on the calendar bar itself. Confirmed by her (8 Dec, 19:07): the prediction window for Elimination match 1 "is correct" (the
   guide's "from Round 2" is wrong). The later windows are confirmed by her too (19:16; notes/events/icefire-warhymn-league.md). Was: THE FOUR LATER TIMES ARE CLAUDE'S, from the pattern of the first two (each window ends when
   its match starts): she has to confirm them. The top bar's cutout and logo tabs are on the phone too on the preview
