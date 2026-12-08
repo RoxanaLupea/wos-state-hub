@@ -762,13 +762,13 @@
   {
     "id": "icefire-match-prediction",
     "category": "personal",
-    "color": "#A07EFF",
+    "color": "#E8A23C",
     "logoColors": [
-      "#D1C2FF",
-      "#A686FF"
+      "#FFD98A",
+      "#E8962C"
     ],
     "icon": "star",
-    "imageFile": "items/match-stake",
+    "imageFile": "items/warhymn-testament",
     "partOf": "icefire-league",
     "scheduledWith": "icefire-league",
     "sortOrder": 24,
@@ -777,8 +777,7 @@
       { "fromDay": 4, "fromTime": "10:00", "toDay": 4, "toTime": "16:00" },
       { "fromDay": 4, "fromTime": "16:00", "toDay": 4, "toTime": "22:00" },
       { "fromDay": 5, "fromTime": "00:00", "toDay": 5, "toTime": "11:00" },
-      { "fromDay": 5, "fromTime": "11:00", "toDay": 5, "toTime": "23:00" },
-      { "fromDay": 6, "fromTime": "00:00", "toDay": 6, "toTime": "11:00" }
+      { "fromDay": 5, "fromTime": "11:00", "toDay": 5, "toTime": "23:00" }
     ]
   },
   {

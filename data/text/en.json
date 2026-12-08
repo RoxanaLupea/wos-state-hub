@@ -511,7 +511,6 @@
   "eventType.icefire-match-prediction.window.3": "Elimination match 3",
   "eventType.icefire-match-prediction.window.4": "Pinnacle round 1",
   "eventType.icefire-match-prediction.window.5": "Pinnacle round 2",
-  "eventType.icefire-match-prediction.window.6": "Final",
   "eventType.tal-match-prediction.name": "Match Prediction",
   "eventType.tal-match-prediction.shortName": "Match Prediction",
   "eventType.tal-match-prediction.window.1": "Round 1",
