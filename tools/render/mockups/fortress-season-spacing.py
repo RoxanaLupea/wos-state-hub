@@ -24,6 +24,16 @@ ROWS = """
   .fp .fort-grid tbody tr + tr td, .fp .fort-grid tbody tr + tr th { border-top: 1px solid var(--glass-border); }
 """
 VERSIONS = {
+    # Forts on the left and strongholds on the right, an equal split (her, 8 Dec).
+    'C-split': ROWS + """
+  .season-merge.alone { grid-template-columns: minmax(0, 1fr) !important; }
+  .season-merge > .fp-side.distribution { display: grid !important; grid-template-columns: 1fr 1fr; gap: var(--gutter);
+    align-items: start; overflow: visible !important; }
+  .fp-side.distribution > .fp { width: auto; }
+  .fp .fort-grid { width: 100% !important; }
+  .fp .fort-grid td, .fp .fort-grid thead th:not(.fp-corner) { padding-left: 4px !important; padding-right: 4px !important; }
+  .fp .fort-grid .reward-tile { zoom: 0.92; }
+""",
     'A-rows': ROWS,
     'B-compact': ROWS + """
   .season-merge.alone { grid-template-columns: max-content !important; justify-content: center !important; }
