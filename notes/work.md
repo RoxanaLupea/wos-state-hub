@@ -125,7 +125,13 @@ file whenever something here changes. She tells you what to do next; do only tha
   logos for Calendar, Fortress, Transfers and the event; State, My alliance, Map and Admin have no logo and kept
   their names; names and logos standing on the site logo's lower edge; the hole 44px tall (12px from the top, Claude's
   value). Her on those: "nah, the name and the logo have to be centered to look good"; shown again with each
-  name centred on its logo, the logos still on the site logo's lower edge. Nothing decided, nothing built. Trial styles were only in the chat's workspace
+  name centred on its logo, the logos still on the site logo's lower edge: her "ok". Not built; still open: logos
+  only or names (State, My alliance, Map and Admin have no logo), the 44px, the bar's size on the monitor.
+  ON THE PREVIEW, not released (8 Dec): the open sections' names "Event CALENDAR" (her: "a better name for calendar
+  made out of 2 words so it can use white and blue, lowercase and uppercase"; "Event CALENDAR it is") and "Fortress
+  BATTLES" (her: "let's do the same for fortress battles, although the fortress is the most important one ther"; it
+  was "FORTRESS Battles"); src/ui/shell.ts, openTab. On the phone the open Calendar is wider (182px), so the row
+  shows one section less before it scrolls. Trial styles were only in the chat's workspace
   (a few lines over the frame's tokens: --column from 100vw, --container, --main-area, --side-panel).
   Seen in the pictures, not from the trial: on the Alliance Showdown bar an icon covers "FULL-SCALE COMPETITION".
   Live 8 Dec on her "push those too": Phase card no longer stretched (fixed 1.35rem between the lines, as tall as
