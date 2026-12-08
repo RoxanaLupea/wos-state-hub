@@ -762,10 +762,10 @@
   {
     "id": "icefire-match-prediction",
     "category": "personal",
-    "color": "#A07EFF",
+    "color": "#FAA818",
     "logoColors": [
-      "#D1C2FF",
-      "#A686FF"
+      "#FFDF5F",
+      "#FAA818"
     ],
     "icon": "star",
     "imageFile": "items/warhymn-testament",

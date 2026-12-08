@@ -408,6 +408,18 @@ export function buildEventTree(
     }
   }
 
+  // A ticket that closes on a round's own row, where its words are written (Icefire Warhymn League: "Match
+  // Predictions" under "Elimination round 1" at 10:00), needs no row of its own where it opens: the line simply
+  // starts there, at the stage's head.
+  for (const row of rows.slice()) {
+    if (row.openingStart === undefined || options.marksOpeningsByLabel(row.eventTypeId)) continue;
+    const closes = rows.filter(other => other.openingPartKey === row.openingPartKey && other.openingEnd !== undefined &&
+      other.openingEnd > row.minute).sort((left, right) => left.minute - right.minute)[0];
+    if (closes && rows.some(other => !other.isSideRow && other.minute === closes.minute && other.detail)) {
+      rows.splice(rows.indexOf(row), 1);
+    }
+  }
+
   // A side line that ends at the same moment as another row ends on that row, so the time
   // is never written twice (Roxanne, 27 Nov: "Something is doubled, it has to not be doubled").
   const sideEnd = rows.find(row => row.isSideEnd);

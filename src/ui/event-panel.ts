@@ -1157,9 +1157,12 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
     if (eventTypeById(column.part.occurrence.eventTypeId)?.windowMark === 'label') continue;
     for (const span of column.spans) {
       // The step written under a row at the moment the ticket opens (ROUND 1's Match Predictions).
+      // And the one under the row where the ticket closes, when the round is written at its match (Icefire Warhymn
+      // League: "Elimination round 1" at 10:00, the moment its predictions end).
       const minute = rows[span.from]?.minute;
+      const closing = rows[span.to]?.minute;
       rows.forEach((row, index) => {
-        if (index >= span.from && row.minute === minute && !row.isSideRow && row.detail) {
+        if (index >= span.from && (row.minute === minute || row.minute === closing) && !row.isSideRow && row.detail) {
           const colors = logoColors(column.part.occurrence.eventTypeId);
           detailColorAt.set(index, `color-mix(in srgb, ${colors.light} 50%, ${colors.dark})`);
         }
