@@ -466,6 +466,13 @@ function orderRows(rows: TreeRow[], isSingle: boolean): TreeRow[] {
     }
     let at = ordered.length;
     while (at > 0 && ordered[at - 1].minute > row.minute) at -= 1;
+    // A ticket closes on the first row at its moment (the game it was for), not after a row that opens the next one at
+    // the same moment (Icefire Warhymn League: Elimination 1 and ROUND 2 are both at 10:00, and the prediction for
+    // Elimination 1 must not run on past it; Roxanne, 8 Dec).
+    if (row.openingEnd !== undefined) {
+      const first = ordered.findIndex(other => !other.isSideRow && other.minute === row.minute);
+      if (first !== -1) at = first + 1;
+    }
     ordered.splice(at, 0, row);
   }
   return ordered;
