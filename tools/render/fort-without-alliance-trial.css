@@ -18,3 +18,11 @@
   .fort-phase-row .fort-spots .fort-spot:not(:has(.fort-spot-tag.held)) > .fort-reward { min-height: 6.4rem; }
   .fort-phase-row .fort-spots .fort-spot:not(:has(.fort-spot-tag.held)) .fort-spot-name { font-size: 0.9375rem; line-height: 0.875rem; }
 }
+/* Her, on the first pictures: "too much space between fort and reward when we have no alliance, let move both, the tile
+   higher a little the fort lower a little": each moves a third of the free space towards the other. */
+.fort-spots .fort-spot:not(:has(.fort-spot-tag.held)) .fort-spot-name { position: relative; top: 0.3125rem; }
+.fort-spots .fort-spot:not(:has(.fort-spot-tag.held)) > .fort-reward { padding-bottom: 0.3125rem; box-sizing: border-box; }
+@media (min-width: 1000px) {
+  .fort-phase-row .fort-spots .fort-spot:not(:has(.fort-spot-tag.held)) .fort-spot-name { top: 0.375rem; }
+  .fort-phase-row .fort-spots .fort-spot:not(:has(.fort-spot-tag.held)) > .fort-reward { padding-bottom: 0.375rem; }
+}
