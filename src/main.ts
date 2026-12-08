@@ -1365,7 +1365,8 @@ function fortressSeasonMarkup(): string {
   const place = fortPlaceOf(view.fortressBattleDay ?? playedDay);
   const played = fortPlaceOf(playedDay);
   const assignments = fortAssignments.filter(one => one.season === place.season);
-  const showsAlliances = !seesAsGuest(person);
+  // With no plan published for the season, only each fort's reward shows: no empty pills, no totals (Roxanne, 8 Dec).
+  const showsAlliances = !seesAsGuest(person) && assignments.length > 0;
   // Season and Rewards are one tab (Roxanne, 7 Dec): side by side on a computer, one under the other on a phone. The
   // totals are not shown to guests.
   const options = {
@@ -1377,6 +1378,7 @@ function fortressSeasonMarkup(): string {
   // drafts, the open draft on screen.
   if (onComputer()) {
     if (!managesState(person)) return seasonPlanPage({ ...options, pencil: '' }) + fortProblemLine();
+    // While planning the alliances always show (the open draft's, or the season's plan to compare with).
     fortPlansLoad();
     const current = played.season;
     if (fortPlans.planning && fortPlans.season !== current && fortPlans.season !== current + 1) fortPlans.season = current;
@@ -1391,6 +1393,7 @@ function fortressSeasonMarkup(): string {
     return seasonPlanPage({
       ...options, seasonNumber: shown, seasonStart, pencil: fortPlansBar(current),
       playedPhase: played.season === shown ? played.phase : null,
+      showsAlliances: !seesAsGuest(person) && (Boolean(open) || fortAssignments.some(one => one.season === shown)),
       assignments: open ? draftAssignments(open, shown) : fortAssignments.filter(one => one.season === shown),
       // The dropdowns offer the places while the plan shows its places, our alliances otherwise.
       editing: open

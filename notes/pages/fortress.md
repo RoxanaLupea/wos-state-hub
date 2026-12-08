@@ -165,3 +165,5 @@ Follows the standards; this file holds what is particular to Fortress.
   ("let us pick how we plan"); the season switch reads Current / Next, not numbers; while planning the drafts and
   places rows sit over both sides so the totals drop with the Season panels; only the forts and strongholds scroll,
   the totals stay in view.
+- With no plan published for a season, Season shows only each fort's reward: no empty pills, no totals (her, 8 Dec),
+  on the computer and the phone. Planning always shows the alliances.
