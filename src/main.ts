@@ -2822,27 +2822,42 @@ const TOP_BAR_CUTOUT_TOP = 12; // the hole starts this far below the bar's top, 
 function drawTopBarCutout(): void {
   const bar = document.querySelector<HTMLElement>('.top-bar');
   const openTab = document.querySelector<HTMLElement>('.main-nav .nav-tab[aria-current="page"]');
-  if (!bar || !openTab || !window.matchMedia('(min-width: 1000px)').matches) {
+  const onComputer = window.matchMedia('(min-width: 1000px)').matches;
+  if (!bar || !openTab || !onComputer) {
     document.body.style.removeProperty('--top-bar-band');
     document.body.style.removeProperty('--top-bar-line');
-    return;
   }
+  if (!bar || !openTab) return;
   const unit = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
-  const width = document.documentElement.clientWidth, height = bar.getBoundingClientRect().bottom;
-  const top = TOP_BAR_CUTOUT_TOP * unit, round = BAND_TAB_ROUNDING * unit, foot = BAND_TAB_FOOT * unit;
-  const left = openTab.getBoundingClientRect().left + BAND_TAB_INSET * unit;
-  const right = openTab.getBoundingClientRect().right - BAND_TAB_INSET * unit;
+  const barBox = bar.getBoundingClientRect(), tabBox = openTab.getBoundingClientRect();
+  // On a computer the band is drawn across the window behind the bar; on the phone it is the bar's own background
+  // (her, 8 Dec: "I hope you know that's for the phone too"), and the hole is as tall as the row of sections.
+  const width = onComputer ? document.documentElement.clientWidth : barBox.width;
+  const height = onComputer ? barBox.bottom : barBox.height;
+  const top = onComputer ? TOP_BAR_CUTOUT_TOP * unit : tabBox.top - barBox.top - 2 * unit;
+  const round = BAND_TAB_ROUNDING * unit, foot = BAND_TAB_FOOT * unit;
+  const origin = onComputer ? 0 : barBox.left;
+  const left = tabBox.left - origin + BAND_TAB_INSET * unit, right = tabBox.right - origin - BAND_TAB_INSET * unit;
   // The hole's edge at a given lower line: from right of the open section, over its top, to the left of it.
   const edge = (bottom: number) =>
     `H${right + foot}C${right + foot * 0.45} ${bottom} ${right} ${bottom - foot * 0.45} ${right} ${bottom - foot}V${top + round}` +
     `C${right} ${top + round * 0.45} ${right - round * 0.45} ${top} ${right - round} ${top}H${left + round}` +
     `C${left + round * 0.45} ${top} ${left} ${top + round * 0.45} ${left} ${top + round}V${bottom - foot}` +
     `C${left} ${bottom - foot * 0.45} ${left - foot * 0.45} ${bottom} ${left - foot} ${bottom}H0`;
+  const tone = onComputer ? 'rgba(255,255,255,0.05)' : 'rgba(24,30,43,0.94)';
   const picture = `<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}' viewBox='0 0 ${width} ${height}'>` +
-    `<path fill='rgba(255,255,255,0.05)' d='M0 0H${width}V${height}${edge(height)}Z'/>` +
+    `<path fill='${tone}' d='M0 0H${width}V${height}${edge(height)}Z'/>` +
     `<path fill='none' stroke='rgba(255,255,255,0.10)' d='M${width} ${height - 0.5}${edge(height - 0.5)}'/></svg>`;
-  document.body.style.setProperty('--top-bar-band', `url("data:image/svg+xml,${encodeURIComponent(picture)}")`);
-  document.body.style.setProperty('--top-bar-line', 'none');
+  const image = `url("data:image/svg+xml,${encodeURIComponent(picture)}")`;
+  if (onComputer) {
+    document.body.style.setProperty('--top-bar-band', image);
+    document.body.style.setProperty('--top-bar-line', 'none');
+  } else {
+    bar.style.background = image + ' left top / 100% 100% no-repeat';
+    bar.style.borderBottomColor = 'transparent';
+    const row = bar.querySelector<HTMLElement>('.main-nav');
+    if (row && !row.dataset.cutoutFollows) { row.dataset.cutoutFollows = 'yes'; row.addEventListener('scroll', drawTopBarCutout, { passive: true }); }
+  }
 }
 document.fonts?.ready.then(drawTopBarCutout);
 
