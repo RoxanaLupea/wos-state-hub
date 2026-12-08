@@ -192,5 +192,6 @@ Follows the standards; this file holds what is particular to Fortress.
 - The card: one block per buff fort, "Join <alliance>", the fort and buff, the time left to the earliest expiry (once
   the fort's battle time is set), the leads who go, main leads first, ×2 or ×1. Claude dropped the mockup's made-up
   line "join, take, come back"; the head reads "Lead buffs / Phase N".
-- Season split (forts left, strongholds right, totals under them), mocked 8 Dec: she dropped it ("let's not do this");
-  with a plan published the halves are too narrow and the totals grow with the alliances.
+- Season split, forts left and strongholds right in equal halves (her idea, 8 Dec): only for the compact view, rewards
+  with no plan published ("we're keeping it for the compact view, we're not doing that change for the view with
+  alliances"). Mockup: tools/render/mockups/fortress-season-spacing.py, C-split. Not built yet.
