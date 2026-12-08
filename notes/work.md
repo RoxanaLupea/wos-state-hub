@@ -120,7 +120,11 @@ file whenever something here changes. She tells you what to do next; do only tha
   tab and the way the active ones are highlighted, what if we used the same thing we do for the special events
   card?", "It doesn't have to be solid, just the cutout". Shown: tools/render/top-bar-cutout-trial.js (Calendar open,
   Transfers open); Claude's calls in it: the bar's lower line follows the hole, the open section's own line goes,
-  words, logo and colours as they are. Nothing decided, nothing built. Trial styles were only in the chat's workspace
+  words, logo and colours as they are. Then her: "try one with just logos and the selected one gets the full
+  names"; "maybe the tabs should be aligned to the bottom of the logo and the cutout less tall". Shown (TAB_LOGOS=1):
+  logos for Calendar, Fortress, Transfers and the event; State, My alliance, Map and Admin have no logo and kept
+  their names; names and logos standing on the site logo's lower edge; the hole 44px tall (12px from the top, Claude's
+  value). Nothing decided, nothing built. Trial styles were only in the chat's workspace
   (a few lines over the frame's tokens: --column from 100vw, --container, --main-area, --side-panel).
   Seen in the pictures, not from the trial: on the Alliance Showdown bar an icon covers "FULL-SCALE COMPETITION".
   Live 8 Dec on her "push those too": Phase card no longer stretched (fixed 1.35rem between the lines, as tall as
