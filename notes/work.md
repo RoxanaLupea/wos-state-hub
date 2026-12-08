@@ -123,6 +123,27 @@ file whenever something here changes. She tells you what to do next; do only tha
     the League's purple tickets.
   - Arrows and way back: one rule for the Calendar ("Today"), Fortress and Transfers.
   - Phone: every page's row of tabs held under the top bar. Computer: a page taller than the window scrolls inside.
+  CHAT OF 8 DEC, 23:00 (branch lead-buffs-list, from preview, NOT pushed, not accepted yet):
+  - Fortress Phase, the leads' buffs card, her words: "the phase is not needed", "the logo of the alliance and name
+    then what buf it has on the right and the names with the profile pic and tag ... [TAG] Name ... 2 columns if we
+    can fit them"; title "Buffs to collect from" (her pick); "Fort 3 and the buff name are ok, the join is not
+    necessary"; time left and x2 / x1 stay; then: "the alliance logo can be bigger, 3 lines, the alliance name, fort
+    on the next line and then the buff short name, damage up, health up or deployment capacity, the buff pic on the
+    right smaller and the timer in a bigger font", "I don't like the x2 on the profile", "I want 2 columns on the
+    phone too", "the timer and buff pic should be aligned with the alliance name at the top". Drawn so (fortress.ts
+    leadBuffsCard, fortress.css; the lead's row is the Foundry members' row, gameName in player-search.ts; short names
+    in en.json "shortName"); sizes of logo, timer, tile and the leads' 12px rows are Claude's. Measured with the 9 real
+    leads: 2 names end in "…" on the phone, 1 on the laptop. OPEN, asked: a name too long, "…" or a second line.
+    Render: tools/render/lead-buffs-shot.py (RENDER_BACK=1 RENDER_TIME=2026-12-04T19:10:00Z shows a running timer).
+  - To ask her after that: the timer counts to the battle + 24h 33m, so before the battle it shows days ("8d 18h";
+    her: "they expire in 24h so your numbers make no sense"): what should it show before the fort is taken?
+  - Letters cut above and below (her: "stop giving so little space to text ... certain characters are cut, from aces
+    name for example or the p, q, on the bottom", "fix it everywhere"): every rule that cuts a long text now cuts it at
+    its end only (tools/css/keep-letters-whole.py, 31 rules; --check fails on a new one). Left as it was: the calendar
+    bar's day names (.bar-segment-name, .bar-sub), which layout-bars.ts measures. Checked with page-geometry.py on the
+    phone and the laptop: 36 pages unchanged.
+  - Found: in fortress.css the computer's sizes for the leads' card (0.8rem, 0.6rem, 2.6rem tile) never applied, the
+    rules after them win; the card shows the phone's sizes on a computer, as she has seen it.
   NEXT, in her order: she names the problems she sees on the Calendar and Fortress Phase, one at a time; then the
   other pages on the 18 columns ONE BY ONE (Fortress Season next, then Transfers, the event, State, My alliance,
   Map), each shown to her before it is built. Collect changes and push once ("build less"); talk while a build runs.
