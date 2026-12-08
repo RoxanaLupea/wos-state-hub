@@ -113,14 +113,26 @@ function choiceChip(choice: string, label: string, alliance: Alliance | undefine
 
 function choiceRows(editing: InPlaceEditing, attribute: string, isOn: (choice: string) => boolean): string {
   const sorted = editing.alliances.slice().sort((left, right) => left.sortOrder - right.sortOrder);
-  const holders = sorted.map(alliance => choiceChip('holder|' + alliance.id, alliance.tag, alliance, isOn('holder|' + alliance.id), attribute)).join('') +
-    choiceChip('holder|', '—', undefined, isOn('holder|'), attribute);
+  // Her order (8 Dec): the 4 main alliances on the first row, then their academies, then the state alliances, then the
+  // extras (a plan's EX places), each on a row of its own; "—" (nobody) closes the last row.
+  const isExtra = (alliance: Alliance) => alliance.id.startsWith('@EXTRA');
+  const mains = sorted.filter(alliance => !alliance.mainAllianceId && !isExtra(alliance)).slice(0, 4);
+  const mainOrder = (alliance: Alliance) => mains.findIndex(main => main.id === alliance.mainAllianceId);
+  const academies = sorted.filter(alliance => alliance.mainAllianceId && mainOrder(alliance) >= 0)
+    .sort((left, right) => mainOrder(left) - mainOrder(right));
+  const others = sorted.filter(alliance => !mains.includes(alliance) && !academies.includes(alliance) && !isExtra(alliance));
+  const extras = sorted.filter(isExtra);
+  const chips = (list: Alliance[]) => list.map(alliance =>
+    choiceChip('holder|' + alliance.id, alliance.tag, alliance, isOn('holder|' + alliance.id), attribute)).join('');
+  const holders = [mains, academies, others, extras].filter(list => list.length)
+    .map((list, index, all) => `<div class="fort-choices-row">${chips(list)}` +
+      (index === all.length - 1 ? choiceChip('holder|', '—', undefined, isOn('holder|'), attribute) : '') + '</div>').join('');
   // A reward counts for the holder unless it is given to someone else, so only the
   // others are offered; giving it to the same one again gives it back to the holder.
   const credits = choiceChip('credit|' + SHARED_WITH_STATE, 'state', undefined, isOn('credit|' + SHARED_WITH_STATE), attribute) +
     sorted.filter(alliance => !alliance.mainAllianceId)
       .map(alliance => choiceChip('credit|' + alliance.id, alliance.tag, undefined, isOn('credit|' + alliance.id), attribute)).join('');
-  return `<div class="fort-choices">${holders}</div>` +
+  return `<div class="fort-choices holders">${holders}</div>` +
     `<div class="fort-choices credits"><span>Reward for</span>${credits}</div>`;
 }
 

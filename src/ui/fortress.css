@@ -444,6 +444,8 @@
   .fp .fort-grid td:nth-child(-n+3) .fort-spot.editable .fort-card-choices { left: 0; transform: none; }
   .fp .fort-grid td:nth-last-child(-n+3) .fort-spot.editable .fort-card-choices { left: auto; right: 0; transform: none; }
   .fp .fort-spot.editable .fort-card-choices .fort-choices { flex-wrap: wrap; justify-content: center; }
+  .fp .fort-spot.editable .fort-card-choices .fort-choices.holders { flex-direction: column; align-items: center; gap: 6px; }
+  .fp .fort-spot.editable .fort-card-choices .fort-choices-row { display: flex; gap: 6px; justify-content: center; }
   .fp .fort-spot.editable .fort-spot-tag { position: relative; padding-left: 4px; padding-right: 16px; width: calc(var(--pill-width) + 16px); }
   .fp .fort-spot.editable .fort-spot-tag::after { content: ''; position: absolute; right: 7px; top: 50%; width: 4px; height: 4px;
     margin-top: -3.5px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
