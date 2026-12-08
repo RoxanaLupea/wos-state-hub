@@ -165,8 +165,11 @@ file whenever something here changes. She tells you what to do next; do only tha
   the logo if not"). Then written as a phase word on line 1, its logo fitting that line (17px computer, 12px
   phone), 8px before the end line ("it should be written as one of the phases ... leave just like one space or two
   before the line"). NEXT UP and THEN open their event's card (next-up.ts, data-open-event). Her, 18:44: "build less
-  ... let's go through all the changes and then build once": collect changes, one push. OPEN: Icefire's ticket line
-  (the catalog has no ticket part for icefire-league; its times are needed from her). STILL TO DO from the same message: "icefire is
+  ... let's go through all the changes and then build once": collect changes, one push. Icefire's ticket line on the preview (her: "What is stopping you
+  from adding the tickets entry? ... They are already in the timeline"): catalog part icefire-match-prediction with
+  the two windows the timeline already had (day 4, 00:00-10:00 and 10:00-16:00; steps st57, st58), riding on the
+  League's dates without a database row (catalog scheduledWith, data/schedules.ts). To check with her: the event's
+  timeline now opens with a "Match Prediction" row at the event's start and its line is the tickets' purple. STILL TO DO from the same message: "icefire is
   missing the ticket line from the calendar and timeline and the next up and then should also open their cards on the
   right pannel".
   Her words on the made-up alliances: on the preview "allow me to see the other views too, so i
