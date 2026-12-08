@@ -84,8 +84,8 @@ file whenever something here changes. She tells you what to do next; do only tha
   the laptop, Invites on the monitor as it comes and one size step bigger. Nothing built in the site, nothing
   decided, except: on the monitor she chose one size step bigger ("3.") over the frame as it comes. Also shown:
   Invites with Bootstrap's own tabs, buttons and tables (bootstrap-look-trial.js); she asked for it ("I want to see
-  if we can find one that already has this figured out"). Kits built on Bootstrap that could be shown next: Tabler,
-  AdminLTE, CoreUI. The review's 9 points wait on this; so does its open question on the calendar's way back.
+  if we can find one that already has this figured out"). Her answer: "I definitely don't like how it looks. I like the art design better, and I like to change
+  the design": her own look stays; no Bootstrap or kit look (Tabler, AdminLTE, CoreUI were named, not shown). The review's 9 points wait on this; so does its open question on the calendar's way back.
   Live 8 Dec on her "push those too": Phase card no longer stretched (fixed 1.35rem between the lines, as tall as
   its content; she had said "i see no reason for all forts and sh to fit in the screen height"); Season rows 9px
   apart with a line; nothing published: forts left, strongholds right in equal halves (Fort 12 scrolls; she has not
