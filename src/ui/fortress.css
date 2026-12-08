@@ -436,9 +436,13 @@
   .fp { overflow: visible; }
   .fp thead th:first-child { border-top-left-radius: var(--radius); }
   .fp thead th:last-child { border-top-right-radius: var(--radius); }
+  /* The site's pop-up (as SvS's picks): its own solid glass, over everything under it. */
   .fp .fort-spot.editable .fort-card-choices { position: absolute; z-index: 20; top: 100%; left: 50%; transform: translateX(-50%);
-    width: max-content; max-width: 260px; margin-top: 4px; padding: 8px; border-radius: var(--radius); background: var(--glass-strong, #1d2233);
-    border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
+    width: max-content; max-width: 260px; margin-top: 4px; padding: 8px; border-radius: 12px; background: var(--popup-glass);
+    border: 1px solid var(--glass-border); box-shadow: var(--popup-edge), 0 12px 28px rgba(0, 0, 0, 0.55); }
+  /* Near the panel's sides it opens inward, so the panel never cuts it off. */
+  .fp .fort-grid td:nth-child(-n+3) .fort-spot.editable .fort-card-choices { left: 0; transform: none; }
+  .fp .fort-grid td:nth-last-child(-n+3) .fort-spot.editable .fort-card-choices { left: auto; right: 0; transform: none; }
   .fp .fort-spot.editable .fort-card-choices .fort-choices { flex-wrap: wrap; justify-content: center; }
   .fp .fort-spot.editable .fort-spot-tag { position: relative; padding-left: 4px; padding-right: 16px; width: calc(var(--pill-width) + 16px); }
   .fp .fort-spot.editable .fort-spot-tag::after { content: ''; position: absolute; right: 7px; top: 50%; width: 4px; height: 4px;
