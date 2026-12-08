@@ -206,8 +206,9 @@ file whenever something here changes. She tells you what to do next; do only tha
   and write times how many": now a ticket where each prediction ends with its number of matches, x2 on each (her, 19:30: "those numbers are not right. We get x2 for each of them, like we do with the purple
   tickets"; Claude's x32 x16 x8 x4 x2 x1 were its own arithmetic and wrong). Its rows measured against SvS's and the
   League's bars and moved to match (her: "Is this consistent with the first and second row that we use literally
-  everywhere?": it was not; now name 12px, row-1 word 13px, row-2 ticket 29px, the League's values). To ask: the
-  League's purple tickets show no number on its bar; she says they are x2. OPEN, her 19:25: "we are using different colors for the calendar
+  everywhere?": it was not; now name 12px, row-1 word 13px, row-2 ticket 29px, the League's values). The League's purple tickets show x2 on its bar too (her: "do i want to be consistent? let me think
+  about it, YES!!!"): one catalog setting, ticketCount, on tal-match-prediction and icefire-match-prediction. "Final"
+  is written once in Icefire's timeline (her: "do not write final twice"). OPEN, her 19:25: "we are using different colors for the calendar
   than what we have on the timeline, at least for Tundra Arms elimination tickets": not looked at yet. Her question
   "didn't we have the number for the purple tickets? Aren't they ×2?": the texts only hold numbers for the gold
   Champion Prediction (×16 ×8 ×4 ×3 ×2); the purple ones have round names. LESSON: before building an element, open the event that already has it (the League)
