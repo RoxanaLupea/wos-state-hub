@@ -125,8 +125,10 @@ file whenever something here changes. She tells you what to do next; do only tha
   logos for Calendar, Fortress, Transfers and the event; State, My alliance, Map and Admin have no logo and kept
   their names; names and logos standing on the site logo's lower edge; the hole 44px tall (12px from the top, Claude's
   value). Her on those: "nah, the name and the logo have to be centered to look good"; shown again with each
-  name centred on its logo, the logos still on the site logo's lower edge: her "ok". Not built; still open: logos
-  only or names (State, My alliance, Map and Admin have no logo), the 44px, the bar's size on the monitor.
+  name centred on its logo, the logos still on the site logo's lower edge: her "ok", which was her agreement
+  (her: "did you forget we agreed on the cutout?"; Claude had pushed only the names). BUILT ON THE PREVIEW 8 Dec,
+  computer only: shell.ts closedTab, shell.css, main.ts drawTopBarCutout. Still open: pictures for State, My
+  alliance, Map and Admin (no logo, they show names), the 44px, the bar's size on the monitor.
   ON THE PREVIEW, not released (8 Dec): the open sections' names "Event CALENDAR" (her: "a better name for calendar
   made out of 2 words so it can use white and blue, lowercase and uppercase"; "Event CALENDAR it is") and "Fortress
   BATTLES" (her: "let's do the same for fortress battles, although the fortress is the most important one ther"; it
