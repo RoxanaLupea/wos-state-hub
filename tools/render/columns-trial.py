@@ -4,6 +4,8 @@
 
 DESIGN_WIDTH, in rem, is the window width the computer design is drawn at, for the size rule (the site's: 101): a
 narrower window shows everything smaller, to fit. Her laptop's window is 116.5rem wide (1864px at 16px).
+TOP_BAR=fixed in the environment keeps the top bar at its laptop size (1rem = 16px) on every screen, while the page
+under it follows the size rule; the pictures' names then end in -bar-fixed.
 
 The trial is written as Roxanne says it (8 Dec): edge + main area + side panel + edge, in columns that run across the
 whole window with the frame's gap between them. Each screen gives two pictures: with the columns drawn and without.
@@ -49,10 +51,12 @@ with sync_playwright() as playwright:
                 click(page, switch)
         click(page, '[data-filters-close]')
         page.add_style_tag(content=TRIAL)
+        if os.environ.get('TOP_BAR') == 'fixed':
+            page.evaluate("document.querySelector('.top-bar').style.zoom = 16 / parseFloat(getComputedStyle(document.documentElement).fontSize)")
         # The calendar places its bars from what it measures: let it measure the trial frame.
         page.evaluate("window.dispatchEvent(new Event('resize'))")
         page.wait_for_timeout(1200); page.clock.run_for(1500)
-        name = f'calendar-{split}-{screen}' + (f'-design-{design_width}' if design_width else '')
+        name = f'calendar-{split}-{screen}' + (f'-design-{design_width}' if design_width else '') + ('-bar-fixed' if os.environ.get('TOP_BAR') == 'fixed' else '')
         page.screenshot(path=f'{out}/{name}-plain.png')
         page.evaluate(overlay)
         size = page.evaluate("parseFloat(getComputedStyle(document.documentElement).fontSize)")

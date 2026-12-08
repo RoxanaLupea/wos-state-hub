@@ -28,6 +28,11 @@ main area, 4 for the side panel (on her laptop: a column 81px, the calendar 1235
 than designed; the day card's 23:00 line wraps). Over 12 columns of 8 + 4, 9 + 3, 14 columns of 10 + 4 and "1+10+4+1".
 Her reason for more columns: "displaying 4 or 5 leaderboards or 6 depending on width". Not asked yet: whether it goes
 on every computer page now; what the other pages do with the 16 columns between the edges.
+Other screens, from pictures (tools/render/columns-trial.py): the monitor shown, no remark from her. A smaller laptop
+(1366 x 650): "i like 9 more": the whole design shrunk to fit, the design drawn at her laptop's width (116.5rem in
+the size rule, was 101), over today's sizes on narrower columns (side cards squeezed). The tablet: not shown yet.
+The top bar: "i don't like the what we change the top bar across sizes"; asked how she wants it: "i don't know, how
+are top bars treated?" Shown: the smaller laptop with the bar kept at its laptop size (TOP_BAR=fixed). Not decided.
 
 Built on the branch one-size-rule (not live until her yes), src/ui/tokens.css:
 - Every size in the styles is in rem (tools/css/px-to-rem.py; 1px lines and @media widths stay in pixels). 1rem is
