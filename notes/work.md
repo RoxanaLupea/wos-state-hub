@@ -140,7 +140,10 @@ file whenever something here changes. She tells you what to do next; do only tha
   where the reward gets slightly bigger and moves at the bottom and the font also gets bigger and stays where it is,
   making a new element in the same rectangle so when the alliance is not displayed the layout still holds"; shown
   (tools/render/fort-without-alliance-trial.css; sizes Claude's; the card came out about 20px shorter than with
-  alliances, to make exact when built). Next pages: Fortress Season, Transfers, the event, State, My alliance, Map.
+  alliances, to make exact when built); "too much space between fort and reward ... the tile higher a little
+  the fort lower a little"; then "ok, it's good enough". BUILT ON THE PREVIEW 8 Dec (fortress.ts no-alliance,
+  fortress.css --spot-rest): the card measures the same with and without alliances (667.3px laptop, 565px phone);
+  the fade removed. This settles the review's point 6. Next pages: Fortress Season, Transfers, the event, State, My alliance, Map.
   Was open before: pictures for State, My
   alliance, Map and Admin (no logo, they show names), the 44px, the bar's size on the monitor.
   ON THE PREVIEW, not released (8 Dec): the open sections' names "Event CALENDAR" (her: "a better name for calendar
