@@ -1348,7 +1348,7 @@ function fortressSeasonMarkup(): string {
       // The dropdowns offer the places while the plan shows its places, our alliances otherwise.
       editing: editing
         ? { season: place.season, alliances: fortPlans.showsPlaces ? PLACE_ALLIANCES : alliancesStillHere(alliances), style: 'chips',
-            brush: '', openPlace: view.fortressOpenPlace, firstOpenPhase: firstOpenPhase(place.season) }
+            brush: '', openPlace: view.fortressOpenPlace }
         : null,
       placesRow: editing
         ? planPlaces(fortPlans.showsPlaces, allianceById(places['1ST'])?.tag ?? '', places, [...MAIN_PLACES, ...EXTRA_PLACES], ours)
