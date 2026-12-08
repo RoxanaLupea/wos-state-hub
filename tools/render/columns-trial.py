@@ -7,6 +7,7 @@ narrower window shows everything smaller, to fit. Her laptop's window is 116.5re
 TOP_BAR=fixed in the environment keeps the top bar at its laptop size (1rem = 16px) on every screen, while the page
 under it follows the size rule; the pictures' names then end in -bar-fixed.
 OPEN_PAGE=transfers opens that section first (the pictures then show it in place of the Calendar).
+TAB_LOGOS=1 opens every section once to collect its logo (window.__sectionLogos), for a trial that shows logos.
 TRIAL_JS=FILE runs a script on the page before its pictures (top-bar-cutout-trial.js); TRIAL_NAME is added to the names.
 
 The trial is written as Roxanne says it (8 Dec): edge + main area + side panel + edge, in columns that run across the
@@ -59,6 +60,15 @@ with sync_playwright() as playwright:
         page.evaluate("window.dispatchEvent(new Event('resize'))")
         page.wait_for_timeout(1200); page.clock.run_for(1500)
         name = f'calendar-{split}-{screen}' + (f'-design-{design_width}' if design_width else '') + ('-bar-fixed' if os.environ.get('TOP_BAR') == 'fixed' else '')
+        if os.environ.get('TAB_LOGOS'):
+            logos = {}
+            for section in page.evaluate("Array.from(document.querySelectorAll('.main-nav .nav-tab')).map(tab => tab.dataset.page)"):
+                click(page, f'.main-nav .nav-tab[data-page="{section}"]')
+                logos[section] = page.evaluate("(document.querySelector('.main-nav .nav-tab[aria-current=\"page\"] .event-icon') || {}).src || ''")
+            click(page, '.main-nav .nav-tab[data-page="calendar"]')
+            page.wait_for_timeout(800); page.clock.run_for(1000)
+            page.evaluate(f"window.__sectionLogos = {logos!r}")
+            print('logos:', ', '.join(f"{section} {'yes' if src else 'none'}" for section, src in logos.items()))
         if os.environ.get('OPEN_PAGE'):
             click(page, f'.main-nav .nav-tab[data-page="{os.environ["OPEN_PAGE"]}"]')
             page.wait_for_timeout(800); page.clock.run_for(1000)
