@@ -6,6 +6,8 @@ DESIGN_WIDTH, in rem, is the window width the computer design is drawn at, for t
 narrower window shows everything smaller, to fit. Her laptop's window is 116.5rem wide (1864px at 16px).
 TOP_BAR=fixed in the environment keeps the top bar at its laptop size (1rem = 16px) on every screen, while the page
 under it follows the size rule; the pictures' names then end in -bar-fixed.
+OPEN_PAGE=transfers opens that section first (the pictures then show it in place of the Calendar).
+TRIAL_JS=FILE runs a script on the page before its pictures (top-bar-cutout-trial.js); TRIAL_NAME is added to the names.
 
 The trial is written as Roxanne says it (8 Dec): edge + main area + side panel + edge, in columns that run across the
 whole window with the frame's gap between them. Each screen gives two pictures: with the columns drawn and without.
@@ -57,6 +59,14 @@ with sync_playwright() as playwright:
         page.evaluate("window.dispatchEvent(new Event('resize'))")
         page.wait_for_timeout(1200); page.clock.run_for(1500)
         name = f'calendar-{split}-{screen}' + (f'-design-{design_width}' if design_width else '') + ('-bar-fixed' if os.environ.get('TOP_BAR') == 'fixed' else '')
+        if os.environ.get('OPEN_PAGE'):
+            click(page, f'.main-nav .nav-tab[data-page="{os.environ["OPEN_PAGE"]}"]')
+            page.wait_for_timeout(800); page.clock.run_for(1000)
+            name += '-' + os.environ['OPEN_PAGE']
+        if os.environ.get('TRIAL_JS'):
+            page.evaluate(open(os.environ['TRIAL_JS']).read())
+            page.wait_for_timeout(300)
+            name += '-' + os.environ.get('TRIAL_NAME', 'trial')
         page.screenshot(path=f'{out}/{name}-plain.png')
         page.evaluate(overlay)
         size = page.evaluate("parseFloat(getComputedStyle(document.documentElement).fontSize)")
