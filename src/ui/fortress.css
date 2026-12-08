@@ -421,7 +421,17 @@
   /* The names keep their own grid (the bold word's width held under them); the actions line up their icon and word. */
   .fp-head .bt-drafts .row-word, .fp-head .bt-drafts .quiet-word, .fp-head .bt-drafts .edit-button { display: inline-flex; }
   .fp-head .bt-drafts .line-icon { width: 1rem; height: 1rem; }
+  /* The season planned: the site's two-way switch at the controls' size. */
+  .fp-head .fp-season-pick { flex: none; height: 2rem; }
+  .fp-head .fp-season-pick > button { height: 100%; min-height: 0; font-size: 0.9375rem; font-weight: 800; padding: 0 0.75rem; }
   .fp-head .bt-drafts .work-empty { margin: 0; font-size: 0.9375rem; }
+  /* While planning, the drafts row over the panels, at the panels' own size: the names, + New draft, and the open
+     draft's actions at its end. */
+  .fp-drafts-row { display: flex; align-items: center; gap: 12px; flex: none; min-width: 0; }
+  .fp-drafts-row .work-choices { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; min-width: 0; }
+  .fp-drafts-row .bt-draft-acts { display: flex; gap: 12px; align-items: center; margin-left: auto; flex: none; }
+  .fp-drafts-row .work-choice, .fp-drafts-row .row-word { height: 28px; font-size: 14px; font-weight: 800; align-items: center; padding: 0; }
+  .fp-drafts-row .row-word { display: inline-flex; }
   /* A plan's places while it is edited: the switch, then each place with its dropdown, in one line over the panels. */
   .fp-places { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 9px; flex: none; }
   .fp-place { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em;

@@ -155,8 +155,8 @@ export function typedPick(search: string, value: string, placeholder: string, cl
     '<div class="bt-pick" role="menu" hidden></div></span>';
 }
 
-const SAVE_ICON = lineIcon('bt-save-colour', 'M4.5 12.5l5 5L19.5 6.5');
-const CANCEL_ICON = lineIcon('bt-cancel-colour', 'M6 6l12 12M18 6L6 18');
+export const SAVE_ICON = lineIcon('bt-save-colour', 'M4.5 12.5l5 5L19.5 6.5');
+export const CANCEL_ICON = lineIcon('bt-cancel-colour', 'M6 6l12 12M18 6L6 18');
 
 // The site's question before a delete (as main.ts removeAskMarkup): Cancel, or Delete.
 export function askMarkup(question: string, yes: string): string {

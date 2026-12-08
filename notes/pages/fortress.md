@@ -150,3 +150,11 @@ Follows the standards; this file holds what is particular to Fortress.
 - Her "I like that" (8 Dec) to the mockup tools/render/mockups/fortress-season-rows.py: each building on one line,
   the alliance before its reward, the sizes as at her laptop at 125% without growing. Built 8 Dec (her "yes").
   Open: at 1480px wide (a laptop at 125%) a phase cell is 12px too narrow for tag and tile, 28px while editing.
+- Planning flow (her yes, 8 Dec): not editing, Season shows the season's plan with only Edit ("we shouldn't see anything
+  like drafts if we're not editing the season"). Edit: title row with the season planned (this or next, "i am not
+  planning for the current one, but for the next one") and Cancel / Save at the end; under it the drafts (own and
+  shared) and + New draft, the open draft's Share / Publish / Delete at the end; then the places row. The open draft
+  is edited straight away, every phase. Cancel puts every draft back as it was at Edit. No "Published" in the bar (her:
+  no purpose). Publish asks "Publish <plan> for Season N?" and changes only the phases not played yet.
+- Choices in a pop-up: main alliances, academies, state alliances, extras, each a row (her, 8 Dec); a place with no
+  alliance set stays shown as its place (EX1 to EX4).
