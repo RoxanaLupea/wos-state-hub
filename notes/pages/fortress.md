@@ -133,3 +133,5 @@ Follows the standards; this file holds what is particular to Fortress.
   in use) and the drafts as words, the open one lit; + New draft; on the open draft Edit, Share, Publish, Delete;
   while editing Cancel and Save (the red cross and green tick). Publishing asks first (her: "switching from a plan to
   another needs a confirmation"). Open: from when a phase is locked (registration closing Thursday, or its battle).
+- Built 8 Dec (her yes to the table): the drafts bar in Season's title row on a computer, for state managers; a new
+  draft starts from Published; Publish copies the draft into the season from the first phase not played yet.

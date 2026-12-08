@@ -10,6 +10,12 @@ import { escapeForPage } from './ui/escape.ts';
 import { watchBrokenPictures } from './ui/broken-picture.ts';
 import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES } from './calendar/fort-season.ts';
 import { fortressBoard, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
+import { draftsBar } from './ui/battle-common.ts';
+import type { BattlePart } from './data/battle-drafts.ts';
+import {
+  readFortDrafts, startFortDraft, setFortDraftEntry, shareFortDraft, deleteFortDraft, publishFortDraft, type FortDraft,
+  type FortDraftEntry
+} from './data/fort-drafts.ts';
 import { loadGenerationsOfState, loadTransferDates, loadTransferGroups } from './data/transfer-groups.ts';
 import { generationOnDay, setFortRewardsGeneration, setGenerationSteps } from './data/heroes.ts';
 import {
@@ -1071,6 +1077,170 @@ function fortressPencil(): string {
     : '';
 }
 
+// ---------- Fortress Season's plans (Roxanne, 7 Dec; supabase/fort-drafts.sql) ----------
+// The SvS drafts bar as it is, in Season's title row on a computer: Published (what everyone sees) and the drafts, the
+// open one lit; + New draft; on the open draft Edit, Share, Publish, Delete; while editing, Cancel and Save. Editing
+// changes only the open draft, each alliance a dropdown (her pick); publishing asks first and changes only the phases
+// still to come ("anything that already happened can't be changed even if we load a new plan").
+const fortPlans = {
+  season: null as number | null,
+  drafts: null as FortDraft[] | null,
+  open: null as number | null,
+  editing: false,
+  // The open draft as it was when Edit was pressed, for Cancel.
+  snapshot: null as Record<string, FortDraftEntry> | null,
+  asking: null as null | { action: 'publish' | 'delete'; id: number }
+};
+
+// The drafts of the season on screen, read once per season.
+function fortPlansFor(season: number): void {
+  if (fortPlans.season === season) return;
+  Object.assign(fortPlans, { season, drafts: null, open: null, editing: false, snapshot: null, asking: null });
+  readFortDrafts(season).then(drafts => {
+    if (fortPlans.season === season) { fortPlans.drafts = drafts; draw(); }
+  }).catch(problem => {
+    fortPlans.drafts = [];
+    fortSaveProblem = problem instanceof Error ? problem.message : String(problem);
+    draw();
+  });
+}
+
+function openFortDraft(): FortDraft | null {
+  return fortPlans.drafts?.find(one => one.id === fortPlans.open) ?? null;
+}
+
+// A draft's buildings as the season's assignments, to draw them the same way.
+function draftAssignments(draft: FortDraft): FortAssignment[] {
+  return Object.entries(draft.content).filter(([, entry]) => entry.allianceId).map(([key, entry]) => {
+    const [fort, phase] = key.split('|');
+    return { id: 0, season: draft.season, phase: Number(phase), fort, allianceId: entry.allianceId,
+      creditedTo: entry.creditedTo, reservedForLeads: 0, battleTimeUtc: null };
+  });
+}
+
+// The first phase of a season that publishing may still change: the phases already played stay.
+function firstOpenPhase(season: number): number {
+  const played = fortPlaceOf(playedFortBattleDay());
+  return season < played.season ? FORT_PHASES + 1 : season > played.season ? 1 : played.phase;
+}
+
+// The bar itself: the SvS one (battle-common.ts draftsBar), its part named "season".
+function fortPlansBar(): string {
+  const part = 'season' as BattlePart;
+  return draftsBar({
+    part, canEdit: true, userId: person?.userId ?? '', loading: fortPlans.drafts === null, editing: fortPlans.editing,
+    openDraftId: fortPlans.open, workStarted: false,
+    published: { battleDate: '', part, draftId: null, content: {}, publishedBy: null, publishedAt: '' },
+    drafts: (fortPlans.drafts ?? []).map(one => ({ id: one.id, battleDate: '', part, title: one.title, isShared: one.isShared,
+      content: {}, createdBy: one.createdBy, updatedBy: null, updatedAt: '' }))
+  }, '');
+}
+
+// The site's own pop-up before publishing or deleting a draft.
+function fortPlansAsk(): string {
+  const asked = fortPlans.asking;
+  if (!asked) return '';
+  const title = fortPlans.drafts?.find(one => one.id === asked.id)?.title || 'this draft';
+  const publishing = asked.action === 'publish';
+  const question = publishing ? `Publish ${title}? Played phases stay as they are.` : `Delete ${title}?`;
+  return '<div class="leave-prompt"><div class="leave-prompt-box glass" role="dialog" aria-modal="true">' +
+    `<p class="leave-prompt-text">${escapeForPage(question)}</p><div class="leave-prompt-actions">` +
+    '<button type="button" class="ghost-button" data-fort-ask="no">Cancel</button>' +
+    `<button type="button" class="${publishing ? 'primary-button' : 'danger-button'}" data-fort-ask="yes">` +
+    `${publishing ? 'Publish' : 'Delete'}</button></div></div></div>`;
+}
+
+function fortPlansProblem(problem: unknown): void {
+  fortSaveProblem = problem instanceof Error ? problem.message : String(problem);
+  draw();
+}
+
+// A tap on the plans bar or its pop-up. Returns true when it was handled here.
+function fortPlansClick(target: HTMLElement): boolean {
+  const season = fortPlans.season;
+  const answer = target.closest<HTMLElement>('[data-fort-ask]');
+  if (answer && fortPlans.asking) {
+    const asked = fortPlans.asking;
+    fortPlans.asking = null;
+    if (answer.dataset.fortAsk === 'yes' && asked.action === 'publish' && season !== null) {
+      publishFortDraft(asked.id, firstOpenPhase(season)).then(async () => {
+        fortAssignments = await loadFortAssignments().catch(() => fortAssignments);
+        fortPlans.open = null;
+        fortSaveProblem = '';
+        draw();
+      }).catch(fortPlansProblem);
+    }
+    if (answer.dataset.fortAsk === 'yes' && asked.action === 'delete') {
+      fortPlans.drafts = (fortPlans.drafts ?? []).filter(one => one.id !== asked.id);
+      if (fortPlans.open === asked.id) Object.assign(fortPlans, { open: null, editing: false, snapshot: null });
+      deleteFortDraft(asked.id).catch(fortPlansProblem);
+    }
+    draw();
+    return true;
+  }
+  const button = target.closest<HTMLElement>('[data-bt]');
+  if (!button || season === null) return false;
+  const [action, part, first = ''] = (button.dataset.bt as string).split('|');
+  if (part !== 'season') return false;
+  const open = openFortDraft();
+  view.fortressOpenPlace = '';
+  if (action === 'open') Object.assign(fortPlans, { open: first ? Number(first) : null, editing: false, snapshot: null });
+  if (action === 'edit' && open) Object.assign(fortPlans, { editing: true, snapshot: JSON.parse(JSON.stringify(open.content)) });
+  if (action === 'save') Object.assign(fortPlans, { editing: false, snapshot: null });
+  // Cancel puts the draft back as it was when Edit was pressed.
+  if (action === 'cancel' && open && fortPlans.snapshot) {
+    const before = fortPlans.snapshot;
+    for (const key of new Set([...Object.keys(before), ...Object.keys(open.content)])) {
+      if (JSON.stringify(before[key] ?? null) !== JSON.stringify(open.content[key] ?? null)) {
+        setFortDraftEntry(open.id, key, before[key] ?? null).catch(fortPlansProblem);
+      }
+    }
+    open.content = before;
+    Object.assign(fortPlans, { editing: false, snapshot: null });
+  }
+  if (action === 'new') {
+    const name = (() => { const main = myGameAccounts().find(one => one.kind === 'main'); return main ? barAccountOf(main).name : person?.loginName ?? ''; })();
+    const mine = (fortPlans.drafts ?? []).filter(one => one.createdBy === person?.userId).length;
+    startFortDraft(season, `${name || 'My'}'s draft${mine ? ' ' + (mine + 1) : ''}`).then(async id => {
+      fortPlans.drafts = await readFortDrafts(season);
+      const made = fortPlans.drafts.find(one => one.id === id);
+      Object.assign(fortPlans, { open: id, editing: true, snapshot: made ? JSON.parse(JSON.stringify(made.content)) : null });
+      draw();
+    }).catch(fortPlansProblem);
+  }
+  if (action === 'share') {
+    const draft = fortPlans.drafts?.find(one => one.id === Number(first));
+    if (draft) { draft.isShared = !draft.isShared; shareFortDraft(draft.id, draft.isShared).catch(fortPlansProblem); }
+  }
+  if (action === 'publish' || action === 'delete') fortPlans.asking = { action, id: Number(first) };
+  draw();
+  return true;
+}
+
+// While a draft is being edited, a building's alliance or who its reward is for goes into the draft, not to what
+// everyone sees. Returns true when it was taken here.
+function fortDraftTakes(placeText: string, choice: string): boolean {
+  const open = openFortDraft();
+  if (!open || !fortPlans.editing) return false;
+  const [season, phase, fort] = placeText.split('|');
+  if (Number(season) !== open.season) return false;
+  const key = fort + '|' + phase;
+  const held = open.content[key];
+  const [field, value] = choice.split('|');
+  let next: FortDraftEntry | null;
+  if (field === 'credit') {
+    if (!held) return true;
+    // Giving a reward to the one it already goes to gives it back to the holder.
+    next = { allianceId: held.allianceId, creditedTo: held.creditedTo === value ? '' : value };
+  } else {
+    next = value ? { allianceId: value, creditedTo: held?.creditedTo ?? '' } : null;
+  }
+  if (next) open.content[key] = next; else delete open.content[key];
+  setFortDraftEntry(open.id, key, next).catch(fortPlansProblem);
+  draw();
+  return true;
+}
+
 function fortressInPlace(season: number): InPlaceEditing | null {
   return managesState(person) && view.fortressEditing
     ? { season, alliances: alliancesStillHere(alliances), style: view.fortressPickStyle,
@@ -1093,7 +1263,20 @@ function fortressSeasonMarkup(): string {
     playedPhase: played.season === place.season ? played.phase : null,
     pencil: fortressPencil(), editing: fortressInPlace(place.season), showsAlliances
   };
-  if (onComputer()) return seasonPlanPage(options) + fortProblemLine();
+  // On a computer, state managers plan in drafts: the plans bar in the title row, the open draft on screen.
+  if (onComputer()) {
+    if (!managesState(person)) return seasonPlanPage({ ...options, pencil: '' }) + fortProblemLine();
+    fortPlansFor(place.season);
+    const open = openFortDraft();
+    return seasonPlanPage({
+      ...options, pencil: fortPlansBar(),
+      assignments: open ? draftAssignments(open) : assignments,
+      editing: open && fortPlans.editing
+        ? { season: place.season, alliances: alliancesStillHere(alliances), style: 'chips', brush: '', openPlace: view.fortressOpenPlace,
+            firstOpenPhase: firstOpenPhase(place.season) }
+        : null
+    }) + fortProblemLine() + fortPlansAsk();
+  }
   return seasonTable(options) + fortProblemLine() + (showsAlliances ? seasonTotalsTables(assignments, place.seasonStart) : '');
 }
 
@@ -2821,6 +3004,7 @@ function handleClicks(event: MouseEvent): void {
   if (answerWhichAccount(target)) return;
   if (handleAvailabilityClick(target)) return;
   if (battleClick(target)) return;
+  if (fortPlansClick(target)) return;
   const picked = handlePlayerSearchClick(target);
   if (picked) { battlePicked(picked); return; }
   if (handleTimesTap(target)) return;
@@ -3072,7 +3256,9 @@ function handleClicks(event: MouseEvent): void {
   const fortTap = target.closest<HTMLElement>('[data-fort-tap]');
   if (fortTap) {
     const placeText = fortTap.dataset.fortTap as string;
-    if (view.fortressPickStyle === 'paint') {
+    // A draft being edited picks with dropdowns (her pick, 7 Dec); the older editing keeps its own style.
+    const dropdowns = fortPlans.editing && openFortDraft() !== null && onComputer();
+    if (view.fortressPickStyle === 'paint' && !dropdowns) {
       if (view.fortressBrush) saveFortChoice(placeText, view.fortressBrush);
     } else {
       view.fortressOpenPlace = view.fortressOpenPlace === placeText ? '' : placeText;
@@ -4606,6 +4792,7 @@ async function removeFromWorkingPage(edit: string): Promise<void> {
 // The choice is "holder|<alliance id or empty>" or "credit|<'', 'shared' or an id>".
 function saveFortChoice(placeText: string, choice: string): void {
   if (!person) return;
+  if (fortDraftTakes(placeText, choice)) return;
   const [season, phase, fort] = placeText.split('|');
   const [field, value] = choice.split('|');
   const place = { season: Number(season), phase: Number(phase), fort };

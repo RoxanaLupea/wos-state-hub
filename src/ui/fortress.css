@@ -403,4 +403,33 @@
   .fp .reward-matrix td { padding: 7px 0; }
   .fp .reward-matrix tbody tr:last-child td { border-bottom: none; }
   .fp-side > .fort-palette { margin: 0; flex: none; }
+  /* The plans: the SvS drafts bar in the title row (Roxanne, 7 Dec), its parts the row controls' size and spacing,
+     the actions ending where Season's area ends, as Add and Edit on Invites. */
+  .fp-head .bt-drafts { margin-left: 0.75rem; gap: 0.75rem; flex-wrap: nowrap; flex: 1 1 auto; display: flex; align-items: center; min-width: 0; }
+  .fp-head .bt-drafts .bt-draft-acts { margin-left: auto; flex: none; }
+  /* Many or long draft names scroll sideways, so the actions always end where Season's area ends. */
+  .fp-head .bt-drafts .work-choices { min-width: 0; overflow-x: auto; scrollbar-width: none; flex: 0 1 auto; justify-content: flex-start; }
+  .fp-head .bt-drafts .work-choice { flex: none; width: auto; min-width: 0; }
+  .fp-head .bt-drafts .work-choices::-webkit-scrollbar { display: none; }
+  .fp-head.distribution { min-width: 0; }
+  .fp-head .bt-drafts .work-choices, .fp-head .bt-drafts .bt-draft-acts { gap: 0.75rem; flex-wrap: nowrap; align-items: center; display: flex; }
+  .fp-head .bt-drafts .work-choice, .fp-head .bt-drafts .row-word, .fp-head .bt-drafts .quiet-word, .fp-head .bt-drafts .edit-button {
+    height: 2rem; font-size: 0.9375rem; font-weight: 800; align-items: center; padding-top: 0; padding-bottom: 0; }
+  /* The names keep their own grid (the bold word's width held under them); the actions line up their icon and word. */
+  .fp-head .bt-drafts .row-word, .fp-head .bt-drafts .quiet-word, .fp-head .bt-drafts .edit-button { display: inline-flex; }
+  .fp-head .bt-drafts .line-icon { width: 1rem; height: 1rem; }
+  .fp-head .bt-drafts .work-empty { margin: 0; font-size: 0.9375rem; }
+  /* Editing in place: each alliance a dropdown, the pill with its caret (her pick). */
+  .fp .fort-spot.editable { cursor: pointer; position: relative; }
+  /* The choices open as a pop-up under the pill, over the rows below, not inside the row. */
+  .fp { overflow: visible; }
+  .fp thead th:first-child { border-top-left-radius: var(--radius); }
+  .fp thead th:last-child { border-top-right-radius: var(--radius); }
+  .fp .fort-spot.editable .fort-card-choices { position: absolute; z-index: 20; top: 100%; left: 50%; transform: translateX(-50%);
+    width: max-content; max-width: 260px; margin-top: 4px; padding: 8px; border-radius: var(--radius); background: var(--glass-strong, #1d2233);
+    border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
+  .fp .fort-spot.editable .fort-card-choices .fort-choices { flex-wrap: wrap; justify-content: center; }
+  .fp .fort-spot.editable .fort-spot-tag { position: relative; padding-left: 4px; padding-right: 16px; width: calc(var(--pill-width) + 16px); }
+  .fp .fort-spot.editable .fort-spot-tag::after { content: ''; position: absolute; right: 7px; top: 50%; width: 4px; height: 4px;
+    margin-top: -3.5px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
 }

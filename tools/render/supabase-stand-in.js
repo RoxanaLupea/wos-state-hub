@@ -131,6 +131,41 @@ async function rpc(name, args) {
   }
   // A render is signed in as one of the state's players, unless RENDER_GUEST_LINKLESS marks it as one without a linked
   // account in the state (the copy holds no game players to check).
+  // Fortress Season's plans (supabase/fort-drafts.sql), on the copy.
+  if (name === 'start_fort_draft') {
+    const drafts = (tables.fort_drafts ??= []);
+    const content = {};
+    for (const row of tables.fort_assignments ?? []) {
+      if (row.season === args.for_season) content[row.fort + '|' + row.phase] = { alliance_id: row.alliance_id, credited_to: row.credited_to ?? '' };
+    }
+    const userId = JSON.parse(window.localStorage.getItem('standInSession') ?? 'null')?.user?.id ?? '';
+    const id = 1 + drafts.reduce((most, one) => Math.max(most, one.id), 0);
+    drafts.push({ id, season: args.for_season, title: args.draft_title ?? '', is_shared: false, content, created_by: userId,
+      created_at: new Date().toISOString() });
+    return { data: id, error: null };
+  }
+  if (name === 'set_fort_draft_entry') {
+    const draft = (tables.fort_drafts ?? []).find(one => one.id === args.draft);
+    if (draft) { if (args.entry_value === null) delete draft.content[args.entry]; else draft.content[args.entry] = args.entry_value; }
+    return { data: null, error: null };
+  }
+  if (name === 'publish_fort_draft') {
+    const draft = (tables.fort_drafts ?? []).find(one => one.id === args.draft);
+    if (!draft) return { data: null, error: { message: 'That draft is not there any more.' } };
+    const rows = (tables.fort_assignments ??= []);
+    for (const row of rows.slice()) {
+      if (row.season === draft.season && row.phase >= args.from_phase && !draft.content[row.fort + '|' + row.phase]) rows.splice(rows.indexOf(row), 1);
+    }
+    for (const [key, value] of Object.entries(draft.content)) {
+      const [fort, phase] = key.split('|');
+      if (Number(phase) < args.from_phase || !value.alliance_id) continue;
+      const row = rows.find(one => one.season === draft.season && one.phase === Number(phase) && one.fort === fort);
+      if (row) Object.assign(row, { alliance_id: value.alliance_id, credited_to: value.credited_to || null });
+      else rows.push({ id: 1e6 + rows.length, season: draft.season, phase: Number(phase), fort, alliance_id: value.alliance_id,
+        credited_to: value.credited_to || null, reserved_for_leads: 0, battle_time_utc: null });
+    }
+    return { data: null, error: null };
+  }
   if (name === 'is_state_member') return { data: !window.localStorage.getItem('standInNotMember'), error: null };
   if (name === 'mark_submissions_seen') {
     for (const row of tables.result_submissions ?? []) if (row.status !== 'open') row.seen_by_submitter = true;

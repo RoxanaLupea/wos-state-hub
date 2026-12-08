@@ -103,6 +103,8 @@ export interface InPlaceEditing {
   brush: string;
   // Chips: the card whose choices are open, as "<season>|<phase>|<fort>".
   openPlace: string;
+  // The first phase that may change; the ones before it are played and stay as they are (Roxanne, 7 Dec).
+  firstOpenPhase?: number;
 }
 
 // One choice, drawn as the alliance's own label so the choices look like the result.
@@ -133,7 +135,7 @@ function paintPalette(editing: InPlaceEditing | null): string {
 // A card or cell while planning: tapping it paints the picked choice on it, or opens
 // its choices on it.
 function editingAttributes(editing: InPlaceEditing | null, phase: number, fort: string): string {
-  if (!editing) return '';
+  if (!editing || phase < (editing.firstOpenPhase ?? 1)) return '';
   return ` data-fort-tap="${escapeForPage(editing.season + '|' + phase + '|' + fort)}" role="button" tabindex="0"`;
 }
 
@@ -256,7 +258,8 @@ function seasonCell(options: SeasonTableOptions, held: Map<string, FortAssignmen
   const main = holder?.mainAllianceId ? allianceById(holder.mainAllianceId) ?? holder : holder;
   const reward = fortRewardOf(fort, phase, battleDayOf(options.seasonStart, phase));
   return `<td class="${isNow ? 'now' : ''}">` +
-    `<div class="fort-spot${options.editing ? ' editable' : ''}"` + editingAttributes(options.editing, phase, fort) + '>' +
+    `<div class="fort-spot${options.editing && phase >= (options.editing.firstOpenPhase ?? 1) ? ' editable' : ''}"` +
+    editingAttributes(options.editing, phase, fort) + '>' +
     (reward ? namedReward(reward, 'fort-spot-reward') : '') +
     (options.showsAlliances ? `<span class="fort-spot-tag${main ? ' held' : ''}"` +
       (main ? ` style="${bannerStyle(main)}"` : '') + `>${escapeForPage(main ? main.tag : '—')}</span>` : '') +
