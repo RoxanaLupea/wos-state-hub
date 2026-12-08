@@ -505,3 +505,30 @@
     padding: 0; justify-content: center; top: calc(100% + 1.25rem); font-size: 0.75rem;
     box-shadow: 0 0.375rem 1.125rem rgba(0, 0, 0, 0.35); }
 }
+
+/* ---------- The page arrows and the way back, one rule for every page (Roxanne, 8 Dec) ----------
+   "Put them in the middle of the screen and leave them there vertically ... Make one single consistent fix for arrows on
+   state transfer, Fortress Battle, and event calendar." On a computer: each arrow stands in the middle of the arrows'
+   column (--arrow-middle, tokens.css) and in the middle of the screen's height, whatever the page under it does; the
+   way back hangs under its arrow, centred on the same column. This rule wins over each page's own placing. */
+@media (min-width: 1000px) {
+  .step-head .step-controls > .step-arrow, .fort-phase-side, .prediction-side {
+    position: fixed !important; top: 50% !important; bottom: auto !important; z-index: 30;
+    transform: translate(-50%, -50%) !important; }
+  .fort-phase-side, .prediction-side { width: auto !important; }
+  .step-head .step-controls > .step-arrow:first-child, .fort-phase-side.left, .prediction-side.left {
+    left: var(--arrow-middle) !important; right: auto !important; }
+  .step-head .step-controls > .step-arrow:last-child, .fort-phase-side.right, .prediction-side.right {
+    left: calc(100vw - var(--arrow-middle)) !important; right: auto !important; }
+  .fort-phase-side .next-transfer-tab, .prediction-side .next-transfer-tab {
+    position: absolute !important; top: calc(100% + 1.25rem) !important; bottom: auto !important; left: 50% !important;
+    right: auto !important; transform: translateX(-50%) !important; }
+  .step-head .next-transfer-tab.step-way-back, .page[data-section="transfers"] .inv .lhead .next-transfer-tab:not(.in-card *) {
+    position: fixed !important; z-index: 30; top: calc(50% + 1.125rem + 1.25rem) !important; bottom: auto !important;
+    transform: translateX(-50%) !important; width: 4.5rem; min-height: 1.875rem; padding: 0; justify-content: center; font-size: 0.75rem;
+    box-shadow: 0 0.375rem 1.125rem rgba(0, 0, 0, 0.35); }
+  .step-head .next-transfer-tab.on-left, .page[data-section="transfers"] .inv .lhead .next-transfer-tab.on-left:not(.in-card *) {
+    left: var(--arrow-middle) !important; right: auto !important; }
+  .step-head .next-transfer-tab.on-right { left: calc(100vw - var(--arrow-middle)) !important; right: auto !important; }
+}
+@media (max-width: 999.98px) { .next-transfer-tab.step-way-back { display: none; } }

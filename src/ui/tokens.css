@@ -120,6 +120,8 @@ html { font-size: 1rem; } /* size rule */
     --column: calc((var(--container) - var(--gutter) - 11 * var(--gutter)) / 12);
     --main-area: calc(var(--column) * 8 + var(--gutter) * 7);
     --side-panel: calc(var(--column) * 4 + var(--gutter) * 3);
+    /* The middle of the edge beside the page, where the page arrows and the way back stand. */
+    --arrow-middle: calc(var(--edge) / 2);
   }
 }
 
@@ -132,6 +134,8 @@ html { font-size: 1rem; } /* size rule */
     --container: calc(100vw - 2 * var(--column) - var(--gutter));
     --main-area: calc(var(--column) * 12 + var(--gutter) * 11);
     --side-panel: calc(var(--column) * 4 + var(--gutter) * 3);
+    /* The arrows' column is the edge column: its middle. */
+    --arrow-middle: calc(var(--column) / 2);
   }
 }
 

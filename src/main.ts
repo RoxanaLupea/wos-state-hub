@@ -3109,6 +3109,7 @@ function drawPage(app: HTMLElement): void {
     `<main class="page" data-section="calendar">` +
       calendarToolbar({
         title: range.title, view: view.calendarView, todayInView: todayInView(range),
+        todaySide: todayInView(range) ? null : todayNumber() < view.focusDay ? 'on-left' : 'on-right',
         showFilters: filtersShown, filtersOpen: view.filtersOpen
       }) +
       (view.filtersOpen ? filtersSheet({

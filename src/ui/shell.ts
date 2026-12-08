@@ -324,6 +324,8 @@ export interface ToolbarOptions {
   view: CalendarView;
   // Today shows only while today is out of sight.
   todayInView: boolean;
+  // The side today lies on when it is out of view: the way back hangs under that arrow.
+  todaySide?: 'on-left' | 'on-right' | null;
   // The year view has its own events, so Filters is not offered there.
   showFilters: boolean;
   filtersOpen: boolean;
@@ -364,6 +366,9 @@ export interface StepHeadOptions {
   // arrow does not move (Roxanne, 7 Dec: "we can't go to past transfers so one of the arrows would disappear").
   previousGone?: boolean;
   nextGone?: boolean;
+  // The way back's side and its word, on a computer.
+  nowSide?: 'on-left' | 'on-right' | null;
+  nowTab?: string;
 }
 
 // The pin back to now, the same everywhere it is offered.
@@ -380,7 +385,13 @@ export function stepHead(options: StepHeadOptions): string {
     `<span class="step-controls">${arrow(-1, options.previousLabel, ARROW_LEFT, options.previousGone)}` +
     `${arrow(1, options.nextLabel, ARROW_RIGHT, options.nextGone)}</span>` +
     (options.nowAttribute ? backToNowButton(options.nowAttribute, options.nowLabel) : '') +
-    `<h1 class="period-title">${options.titleHtml}</h1></div>`;
+    `<h1 class="period-title">${options.titleHtml}</h1>` +
+    // On a computer the way back hangs under the arrow on its side, the same tab the Transfers Timeline and Fortress
+    // have (Roxanne, 8 Dec: "Make one single consistent fix for arrows on state transfer, Fortress Battle, and event
+    // calendar"). The pin by the title stays for the phone.
+    (options.nowAttribute && options.nowSide
+      ? `<button type="button" class="next-transfer-tab step-way-back ${options.nowSide}" ${options.nowAttribute}>` +
+        `${escapeForPage(options.nowTab ?? options.nowLabel)}</button>` : '') + '</div>';
 }
 
 export function calendarToolbar(options: ToolbarOptions): string {
@@ -394,7 +405,7 @@ export function calendarToolbar(options: ToolbarOptions): string {
 
   return `<div class="toolbar" data-view="${options.view}">
     <div class="toolbar-month">
-      ${stepHead({ titleHtml: title, stepAttribute: 'data-step', nowAttribute: options.todayInView ? null : 'data-step="0"',
+      ${stepHead({ titleHtml: title, stepAttribute: 'data-step', nowAttribute: options.todayInView ? null : 'data-step="0"', nowSide: options.todaySide ?? null, nowTab: 'Today',
         nowLabel: 'Back to today', previousLabel: 'Previous', nextLabel: 'Next' })}
       ${timeSwapButton()}
     </div>
