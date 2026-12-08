@@ -149,7 +149,10 @@ Follows the standards; this file holds what is particular to Fortress.
   ALLY"): no fort assignments and no season plan in the database; the one draft left is "4 alliances".
 - Her "I like that" (8 Dec) to the mockup tools/render/mockups/fortress-season-rows.py: each building on one line,
   the alliance before its reward, the sizes as at her laptop at 125% without growing. Built 8 Dec (her "yes").
-  Open: at 1480px wide (a laptop at 125%) a phase cell is 12px too narrow for tag and tile, 28px while editing.
+  Below 1600px wide (a laptop at 125%) the planning tiles shrink to 41px so tag and tile fit with a small gap; above it
+  they stay 52px; the totals' tiles stay smaller (her, 8 Dec: "We need them to fit"; not one size for both: "on the
+  right side we are only displaying the totals. We need to see the planning properly"). While editing the caret sits
+  inside the pill (46px), so editing moves nothing.
 - Planning flow (her yes, 8 Dec): not editing, Season shows the season's plan with only Edit ("we shouldn't see anything
   like drafts if we're not editing the season"). Edit: title row with the season planned (this or next, "i am not
   planning for the current one, but for the next one") and Cancel / Save at the end; under it the drafts (own and

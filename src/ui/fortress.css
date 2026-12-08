@@ -366,6 +366,12 @@
    panels keep their designed sizes on every screen, as the calendar's content does: only the frame grows (Roxanne,
    8 Dec: "the fonts are too big on the big monitor, tiles too"). Each building is one line, "Fort1 | TAG | Reward |
    TAG | Reward" (her, 8 Dec), the alliance before its reward in every phase. The tabs are Phase and Season. */
+/* On a narrower computer screen (below 1600px wide, a laptop at 125%) the planning's tiles shrink just enough for the
+   alliance and its reward to fit side by side; they stay bigger than the totals' (Roxanne, 8 Dec: "We need them to
+   fit"; "We need to see the planning properly"). */
+@media (min-width: 1000px) and (max-width: 1599px) {
+  .fp .fort-grid .reward-tile { zoom: 0.78; }
+}
 @media (min-width: 1000px) {
   .season-merge { display: grid; grid-template-columns: calc(var(--column) * 7 + var(--gutter) * 6) minmax(0, 1fr);
     grid-template-rows: 2.75rem minmax(0, 1fr); column-gap: var(--gutter); align-items: start; flex: 1 1 auto; min-height: 0; }
@@ -380,7 +386,7 @@
   .fp-head .edit-button { margin-left: auto; height: 2rem; font-size: 0.9375rem; font-weight: 800; display: inline-flex;
     align-items: center; padding-top: 0; padding-bottom: 0; }
   .fp-head .edit-button .edit-icon { width: 1.125rem; height: 1.125rem; }
-  .fp { --pill-width: 50px; --pill-text: 14px; overflow: hidden; flex: none; background: var(--glass);
+  .fp { --pill-width: 46px; --pill-text: 14px; overflow: hidden; flex: none; background: var(--glass);
     border: 1px solid var(--glass-border); border-radius: var(--radius); box-shadow: var(--glass-shadow);
     backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
   .fp.purple { --band: linear-gradient(180deg, #615999, #504887); --band-ink: #fff; --band-ink-soft: rgba(255, 255, 255, 0.78); }
@@ -399,6 +405,7 @@
   .fp .fort-grid .fort-spot { width: auto; margin: 0 auto; flex-direction: row; justify-content: center; align-items: center; gap: 6px; }
   .fp .fort-grid .fort-spot .fort-spot-tag { order: 0; flex: none; }
   .fp .fort-grid .fort-spot .fort-reward { order: 1; flex: none; }
+
   .fp .reward-matrix { min-width: 0; }
   .fp .reward-matrix .reward-tile { zoom: 0.82; }
   .fp .reward-matrix thead th { padding: 6px 0; }
@@ -456,7 +463,8 @@
   .fp .fort-spot.editable .fort-card-choices .fort-choices { flex-wrap: wrap; justify-content: center; }
   .fp .fort-spot.editable .fort-card-choices .fort-choices.holders { flex-direction: column; align-items: center; gap: 6px; }
   .fp .fort-spot.editable .fort-card-choices .fort-choices-row { display: flex; gap: 6px; justify-content: center; }
-  .fp .fort-spot.editable .fort-spot-tag { position: relative; padding-left: 4px; padding-right: 16px; width: calc(var(--pill-width) + 16px); }
-  .fp .fort-spot.editable .fort-spot-tag::after { content: ''; position: absolute; right: 7px; top: 50%; width: 4px; height: 4px;
+  /* The caret sits inside the pill, which keeps its width, so editing moves nothing. */
+  .fp .fort-spot.editable .fort-spot-tag { position: relative; padding-left: 2px; padding-right: 12px; }
+  .fp .fort-spot.editable .fort-spot-tag::after { content: ''; position: absolute; right: 6px; top: 50%; width: 4px; height: 4px;
     margin-top: -3.5px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
 }
