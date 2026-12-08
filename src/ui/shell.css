@@ -124,7 +124,8 @@
   border-radius: 0.75rem; border: none; background: transparent; color: var(--text-muted); font-weight: 700;
 }
 /* The open section is marked by its logo and full name in its own colour, with a line
-   under it on the band's lower edge. */
+   under it on the band's lower edge. A section that is not open keeps its logo for the computer's bar. */
+.nav-logo { display: none; }
 .nav-tab[aria-current="page"] { gap: 0.4375rem; color: var(--section); font-weight: 800; border-radius: 0; box-shadow: inset 0 -2px 0 var(--section); }
 /* The word written as it is, in "Event CALENDAR", "Fortress BATTLES", "State TRANSFER" and "Frostdragon
    TYRANT", is in the section's second colour. */
@@ -357,6 +358,19 @@
   .nav-tab[aria-current="page"] .event-icon { width: 1.625rem; height: 1.625rem; }
   .top-bar #meButton { min-height: 2.375rem; }
   .period-title { font-size: 1.25rem; }
+
+  /* The sections on a computer (Roxanne, 8 Dec, from pictures): a section that is not open shows only its logo, the
+     open one its logo and full name; the logos stand on the site logo's lower edge, each name centred on its logo.
+     The open section is a hole in the bar, the special events card's cutout, with the bar's lower line running
+     round it (main.ts, drawTopBarCutout), so it has no line of its own under its name. */
+  .nav-tab:not([aria-current="page"]) .nav-logo { display: inline-flex; }
+  .nav-tab:not([aria-current="page"]) .nav-logo + .nav-name { display: none; }
+  .nav-logo .event-icon, .nav-logo svg { width: 1.625rem; height: 1.625rem; object-fit: contain; flex: none;
+    filter: drop-shadow(1px 0.125rem 0.125rem rgba(0, 0, 0, 0.55)); }
+  .main-nav .nav-tab { padding-top: 0.625rem; }
+  .nav-tab[aria-current="page"] { box-shadow: none; }
+  body::before { background: var(--top-bar-band, rgba(255, 255, 255, 0.05)) left top / 100% 100% no-repeat;
+    border-bottom: var(--top-bar-line, 1px solid rgba(255, 255, 255, 0.10)); }
 }
 /* The name on the account button in the site's font, not the browser's own for buttons. */
 .me-button { font-family: inherit; }

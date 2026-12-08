@@ -2385,6 +2385,7 @@ function draw(): void {
   // After the rows have their final size, so a row of more than six knows it scrolls and fades its seventh reward.
   watchSidewaysEdges(app);
   drawTabBands(app);
+  drawTopBarCutout();
   const svsEditor = document.getElementById(SVS_EDIT_FORM_ID);
   if (svsEditor instanceof HTMLFormElement) updateSvsEditor(svsEditor);
   for (const step of afterEachDraw) step();
@@ -2772,7 +2773,39 @@ function drawTabBands(app: HTMLElement): void {
     row.style.backgroundSize = `${width}px ${height}px`;
   }
 }
+// The top bar's cutout on a computer (Roxanne, 8 Dec: "what if we used the same thing we do for the special events
+// card?", "It doesn't have to be solid, just the cutout", "the cutout less tall"): the bar keeps its own faint tone and
+// the open section is a hole in it, shaped as the card's open tab; the bar's lower line runs round the hole.
+const TOP_BAR_CUTOUT_TOP = 12; // the hole starts this far below the bar's top, at 16px to 1rem
+function drawTopBarCutout(): void {
+  const bar = document.querySelector<HTMLElement>('.top-bar');
+  const openTab = document.querySelector<HTMLElement>('.main-nav .nav-tab[aria-current="page"]');
+  if (!bar || !openTab || !window.matchMedia('(min-width: 1000px)').matches) {
+    document.body.style.removeProperty('--top-bar-band');
+    document.body.style.removeProperty('--top-bar-line');
+    return;
+  }
+  const unit = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+  const width = document.documentElement.clientWidth, height = bar.getBoundingClientRect().bottom;
+  const top = TOP_BAR_CUTOUT_TOP * unit, round = BAND_TAB_ROUNDING * unit, foot = BAND_TAB_FOOT * unit;
+  const left = openTab.getBoundingClientRect().left + BAND_TAB_INSET * unit;
+  const right = openTab.getBoundingClientRect().right - BAND_TAB_INSET * unit;
+  // The hole's edge at a given lower line: from right of the open section, over its top, to the left of it.
+  const edge = (bottom: number) =>
+    `H${right + foot}C${right + foot * 0.45} ${bottom} ${right} ${bottom - foot * 0.45} ${right} ${bottom - foot}V${top + round}` +
+    `C${right} ${top + round * 0.45} ${right - round * 0.45} ${top} ${right - round} ${top}H${left + round}` +
+    `C${left + round * 0.45} ${top} ${left} ${top + round * 0.45} ${left} ${top + round}V${bottom - foot}` +
+    `C${left} ${bottom - foot * 0.45} ${left - foot * 0.45} ${bottom} ${left - foot} ${bottom}H0`;
+  const picture = `<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}' viewBox='0 0 ${width} ${height}'>` +
+    `<path fill='rgba(255,255,255,0.05)' d='M0 0H${width}V${height}${edge(height)}Z'/>` +
+    `<path fill='none' stroke='rgba(255,255,255,0.10)' d='M${width} ${height - 0.5}${edge(height - 0.5)}'/></svg>`;
+  document.body.style.setProperty('--top-bar-band', `url("data:image/svg+xml,${encodeURIComponent(picture)}")`);
+  document.body.style.setProperty('--top-bar-line', 'none');
+}
+document.fonts?.ready.then(drawTopBarCutout);
+
 window.addEventListener('resize', () => {
+  drawTopBarCutout();
   const app = document.getElementById('app');
   if (app) drawTabBands(app);
 });

@@ -171,10 +171,23 @@ const CALENDAR_FULL_NAME = 'Event Calendar';
 
 // The open section is marked by its logo and its full name in its own colour, with the
 // line under it on the band's edge. A section with no logo of its own shows its name only.
+// A section's logo: the Calendar's own, or its event's; none for a section without one.
+function sectionLogo(page: Page, options: TopBarOptions): string {
+  const eventTypeId = page.id === 'event' ? options.eventTypeId : page.eventTypeId ?? null;
+  return page.id === 'calendar' ? `<img class="event-icon" src="${escapeForPage(imageUrl(CALENDAR_LOGO_FILE))}" alt="">`
+    : eventTypeId ? eventIcon(eventTypeId) : '';
+}
+
+// A section that is not open: on a computer only its logo (Roxanne, 8 Dec: "just logos and the selected one gets the
+// full names"), on the phone its name as before. A section without a logo shows its name everywhere.
+function closedTab(page: Page, label: string, options: TopBarOptions): string {
+  const logo = sectionLogo(page, options);
+  return (logo ? `<span class="nav-logo">${logo}</span>` : '') + `<span class="nav-name">${escapeForPage(label)}</span>`;
+}
+
 function openTab(page: Page, options: TopBarOptions): string {
   const eventTypeId = page.id === 'event' ? options.eventTypeId : page.eventTypeId ?? null;
-  const logo = page.id === 'calendar' ? `<img class="event-icon" src="${escapeForPage(imageUrl(CALENDAR_LOGO_FILE))}" alt="">`
-    : eventTypeId ? eventIcon(eventTypeId) : '';
+  const logo = sectionLogo(page, options);
   const name = eventTypeId ? eventTypeName(eventTypeId) : page.id === 'calendar' ? CALENDAR_FULL_NAME : page.label;
   // Some sections write their name in two parts (Roxanne, 24 Nov): the first word as it is in the second colour, the
   // last in capitals in the first colour. "State TRANSFER", "Frostdragon TYRANT", "Event CALENDAR" and, the same way
@@ -194,8 +207,8 @@ export function topBar(options: TopBarOptions): string {
   const tabs = (options.adminTab ? sections.concat(ADMIN_PAGE) : sections).map(page => {
     const isOpen = page.id === options.openPage;
     const label = page.id === 'event' ? options.eventLabel : page.label;
-    return `<button type="button" class="nav-tab" data-page="${page.id}"` +
-      `${isOpen ? ' aria-current="page"' : ''}>${isOpen ? openTab(page, options) : escapeForPage(label)}</button>`;
+    return `<button type="button" class="nav-tab" data-page="${page.id}" aria-label="${escapeForPage(label)}"` +
+      `${isOpen ? ' aria-current="page"' : ''}>${isOpen ? openTab(page, options) : closedTab(page, label, options)}</button>`;
   }).join('');
 
   return `<header class="top-bar">${isPreview ? '<span class="preview-mark">Preview</span>' : ''}
