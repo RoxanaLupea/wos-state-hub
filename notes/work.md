@@ -93,14 +93,17 @@ file whenever something here changes. She tells you what to do next; do only tha
   done). Tablets and smaller laptops: the PC design one step smaller (her "Yes on both", 8 Dec). Open: where each
   step starts and its factor, the page's width (the trial used 1440, Bootstrap's own 1320 cut the Invites and
   Season tables), the top bar (full window or with the page), Fortress Phase's side cards cut in the trial: each
-  to decide with her from pictures; she has never seen a tablet or a smaller laptop. BUILT 8 Dec on the branch
-  one-size-rule (pushed, not live; waits for her yes to go on main): every size in rem (tools/css/px-to-rem.py),
+  to decide with her from pictures; she has never seen a tablet or a smaller laptop. LIVE 8 Dec on her "yes" (built on the
+  branch one-size-rule, merged; the GitHub build passed): every size in rem (tools/css/px-to-rem.py),
   the size rule and the frame in src/ui/tokens.css, the decisions in notes/standards/layout.md ("8 Dec"). Checked:
   the phone is the same pixel for pixel on 11 pages; the laptop is the same as the pictures she saw; nothing new
   sticks out or is cut on any page; the monitor, a smaller laptop (1366 wide) and a tablet (1024 wide) show the
   computer design a step bigger or smaller. Shown to her: a smaller laptop, a tablet, Transfers Timeline. Claude's
   values to confirm: the monitor step from 2200 wide; smaller windows shrink "to fit", not by one fixed step. Bootstrap's
-  grid file is not in the site yet (pages' markup moves onto its classes page by page, later). The review's 9 points and its open question on the
+  grid file is not in the site yet (pages' markup moves onto its classes page by page, later; told her it is a
+  clean-up for consistency, nothing on screen depends on it). She checks the live site on her phone, laptop and
+  monitor. NEXT: the review's 9 points, each fixed once at the one size, and its open question on the calendar's
+  way back; then the top bar's width, Fortress Phase's side cards cut on the laptop. The review's 9 points and its open question on the
   calendar's way back come after.
   Live 8 Dec on her "push those too": Phase card no longer stretched (fixed 1.35rem between the lines, as tall as
   its content; she had said "i see no reason for all forts and sh to fit in the screen height"); Season rows 9px
