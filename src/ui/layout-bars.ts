@@ -490,3 +490,21 @@ export function sizeLanes(panel: HTMLElement): void {
     barsGrid.style.gridTemplateRows = rows.join(' ');
   });
 }
+
+// On a phone a two-line bar's named days are written "Day 1", "Day 2"… when their names do not all fit (Roxanne, 8 Dec,
+// on Alliance Showdown: "we can use day 1 convention for mobile"): all of them or none, never a mix of names and days. For the events the catalog marks daysOnLineTwo; State of Power's phone bar is as it was.
+export function shortenDayNames(panel: HTMLElement): void {
+  const onPhone = window.matchMedia('(max-width: 999.98px)').matches;
+  for (const bar of Array.from(panel.querySelectorAll<HTMLElement>('.bar.day-lines.named-days'))) {
+    const names = Array.from(bar.querySelectorAll<HTMLElement>('.bar-segment-name[data-short^="Day "]'));
+    if (names.length < 2) continue;
+    for (const name of names) {
+      name.dataset.fullDay ??= name.textContent ?? '';
+      name.textContent = name.dataset.fullDay;
+    }
+    if (!onPhone || bar.classList.contains('one-line-wide')) continue;
+    if (names.some(name => name.scrollWidth > name.clientWidth + 0.5)) {
+      for (const name of names) name.textContent = name.getAttribute('data-short');
+    }
+  }
+}

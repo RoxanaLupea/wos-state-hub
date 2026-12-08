@@ -442,6 +442,7 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
   if (oneLineOnComputer) classes.push('one-line-wide');
   if (sideLogo) classes.push('phase-lines');
   if (hasTwoLines) classes.push('two-lines', 'day-lines');
+  if (eventTypeById(bar.eventTypeId)?.daysOnLineTwo) classes.push('named-days');
   if (partsMode) classes.push('parts-bar');
   // One named stretch on line 2 (TAL's Preview) is written under the name, like a
   // second line of text, not centred in the bar.

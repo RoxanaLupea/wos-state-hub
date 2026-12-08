@@ -133,7 +133,7 @@ import { fitNextTiles, nextUpTiles } from './ui/next-up.ts';
 import { watchForNewVersion } from './ui/new-version.ts';
 import { problemPanel } from './ui/problem-panel.ts';
 import { imageUrl, installIconFallback } from './ui/event-icon.ts';
-import { fitBarLabels, layoutBars, sizeLanes } from './ui/layout-bars.ts';
+import { fitBarLabels, layoutBars, shortenDayNames, sizeLanes } from './ui/layout-bars.ts';
 import { startAppWorker } from './app-worker.ts';
 import { startTabIcon } from './tab-icon.ts';
 import { watchInstall, installOffered, installApp } from './app-install.ts';
@@ -3112,6 +3112,7 @@ function drawPage(app: HTMLElement): void {
   const panel = app.querySelector<HTMLElement>('.calendar-panel');
   if (panel && view.calendarView !== 'year') {
     layoutBars(panel);
+    shortenDayNames(panel);
     fitBarLabels(panel);
     sizeLanes(panel);
   }
@@ -5991,6 +5992,7 @@ async function start(): Promise<void> {
       const panel = document.querySelector<HTMLElement>('.calendar-panel');
       if (!panel || view.calendarView === 'year') return;
       layoutBars(panel);
+    shortenDayNames(panel);
       fitBarLabels(panel);
       sizeLanes(panel);
     };

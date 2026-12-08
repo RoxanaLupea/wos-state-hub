@@ -479,6 +479,8 @@
   .bar.day-lines .bar-mark.part-line { top: 0.3125rem; height: 0.5625rem; }
   .bar.phase-lines:not(.day-lines) .bar-sub { margin-top: -1px; }
   .bar.phase-lines.too-narrow, .bar.phase-lines.day-lines.too-narrow { height: 1.5rem; }
+  /* "Day 1" under the logo's side has little room: no padding beside these names, so it fits whole. */
+  .bar.phase-lines.day-lines.named-days .bar-segment-name { padding-left: 1px; padding-right: 1px; overflow: visible; white-space: nowrap; }
   .bar .bar-mark.own-time, .bar .bar-inside.own-time { display: none; }
   .bar.phase-lines.day-lines .bar-inside.in-part-middle { bottom: auto; top: 0.9375rem; height: 0.875rem; align-items: center; }
   /* Every smaller word on a phone bar the same size (Roxanne, 26 Nov: "Make sure all the
