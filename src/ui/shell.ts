@@ -220,8 +220,9 @@ export function topBar(options: TopBarOptions): string {
 // The row under the top bar: the pages inside the open section, and the page's own
 // controls. A section with only one page has no row. The section's name and logo are in
 // the band above, so the row does not repeat them.
+// A tab can carry what it shows in its label (Fortress: "Phase 6", "Season 16"), passed by the page's id.
 export function sectionNav(pageId: string, openSubPage: string, controls = '', eventTypeId: string | null = null,
-  isAdmin = true, isGuest = false): string {
+  isAdmin = true, isGuest = false, labels: Record<string, string> = {}): string {
   const page = pageById(pageId);
   if (!page || page.pages.length === 0) return '';
   const pages = shownSubPages(page, eventTypeId, isAdmin, isGuest);
@@ -230,7 +231,7 @@ export function sectionNav(pageId: string, openSubPage: string, controls = '', e
   const openId = openSubPage || pages[0].id;
   const tabs = pages.map(sub =>
     `<button type="button" class="section-tab" data-sub-page="${sub.id}"` +
-    `${sub.id === openId ? ' aria-current="page"' : ''}>${escapeForPage(sub.label)}</button>`).join('');
+    `${sub.id === openId ? ' aria-current="page"' : ''}>${escapeForPage(labels[sub.id] ?? sub.label)}</button>`).join('');
 
   return `<nav class="section-nav" aria-label="${escapeForPage(page.label)}">` +
     `<div class="section-side"><div class="section-tabs">${tabs}</div>${controls}</div></nav>`;

@@ -195,3 +195,5 @@ Follows the standards; this file holds what is particular to Fortress.
 - Season split, forts left and strongholds right in equal halves (her idea, 8 Dec): only for the compact view, rewards
   with no plan published ("we're keeping it for the compact view, we're not doing that change for the view with
   alliances"). Mockup: tools/render/mockups/fortress-season-spacing.py, C-split. Not built yet.
+- The tabs carry the numbers (her, 8 Dec): "Phase N" and "Season N", following the phase on screen as we navigate
+  ("change as we navigate"); while planning, the Season tab names the season being planned. Built 8 Dec.

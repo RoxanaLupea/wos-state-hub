@@ -1077,6 +1077,16 @@ function fortressBoardMarkup(): string {
     wayBack(0, 'phone') + '</div>' + leads + side(1, 'Phase after', ARROW_RIGHT, 'right') + '</div>';
 }
 
+// The Fortress tabs carry the phase and season on screen, so no row is spent on them: they follow the arrows, and the
+// Season tab names the season being planned while editing (Roxanne, 8 Dec: "the tab would include the phase and
+// season number", "change as we navigate").
+function fortressTabLabels(): Record<string, string> {
+  if (Number.isNaN(firstFortBattleDay)) return {};
+  const place = fortPlaceOf(view.fortressBattleDay ?? playedFortBattleDay());
+  const season = onComputer() && fortPlans.planning && fortPlans.season !== null ? fortPlans.season : place.season;
+  return { phase: `Phase ${place.phase}`, season: `Season ${season}` };
+}
+
 function fortProblemLine(): string {
   return fortSaveProblem ? `<p class="form-message">${escapeForPage(fortSaveProblem)}</p>` : '';
 }
@@ -2982,7 +2992,7 @@ function drawPage(app: HTMLElement): void {
     app.innerHTML = bar +
       `<main class="page" data-section="${view.openPage}">` +
       `${sectionNav(view.openPage, shownTab(view.openPage, subPage), pageControls(view.openPage, subPage), currentEventTypeId(),
-        isAdmin(person), seesAsGuest(person))}` +
+        isAdmin(person), seesAsGuest(person), view.openPage === 'fortress' ? fortressTabLabels() : {})}` +
       `${built || pagePlan(view.openPage, subPage)}</main>`;
     if (typing) {
       const box = Array.from(app.querySelectorAll<HTMLInputElement>(`[data-compare-state="${typing.index}"]`))
