@@ -146,7 +146,10 @@ file whenever something here changes. She tells you what to do next; do only tha
   the fade removed. This settles the review's point 6. THE 18 COLUMNS ON THE PREVIEW 8 Dec for the Calendar and
   Fortress only (her: "stop ignoring the calendar and do that one too"; tokens.css, :root[data-section]), and the size
   rule's design width 116.5rem for every page (smaller windows show everything smaller). Fortress Season rides along
-  on them unseen by her. Her, 18:05, not built, to confirm: on the preview "allow me to see the other views too, so i
+  on them unseen by her. BUILT ON THE PREVIEW 8 Dec (her "yes, i need to see how it looks when we use it"): on Fortress, a row
+  control "Real / Made-up alliances" that exists only on the preview (shell.ts isPreview; main.ts usePreviewSample;
+  data/preview-sample.ts): made-up holders for the season on screen and the ones beside it, kept in the browser
+  tab only; while they show, every fort write refuses (saveFortAssignment and the fort drafts). Her words: on the preview "allow me to see the other views too, so i
   can select a draft that will not be commited to main, it won't be saved, it's just for my use right on this
   branch". Next pages: Fortress Season, Transfers, the event, State, My alliance, Map.
   Was open before: pictures for State, My
