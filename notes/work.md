@@ -154,6 +154,12 @@ file whenever something here changes. She tells you what to do next; do only tha
   the days no longer 3px high ("the 2nd line is to high, not centered with the logo of the castle, too close from the
   1st line anyway, and this should be a template for all 2 lines"; calendar.css, a margin without its padding); the
   selected bar's white line drawn inside the bar ("when it's selected the border is not full"; .bar.lit-event).
+  Alliance Showdown's bar on a computer, on the preview: two lines, its days on line 2 as SvS's, "TRADE ROUTE" before
+  the truck on line 1 (her: "alliance showdown trats it's days as phases and mixes day 1 with the rest when it should
+  be 2 rows like svs and have the days written like the days in svs, the truck can be displayed on the first line with
+  the name too in uppercase"; catalog flag daysOnLineTwo, bar.ts). STILL TO DO from the same message: "icefire is
+  missing the ticket line from the calendar and timeline and the next up and then should also open their cards on the
+  right pannel".
   Her words on the made-up alliances: on the preview "allow me to see the other views too, so i
   can select a draft that will not be commited to main, it won't be saved, it's just for my use right on this
   branch". Next pages: Fortress Season, Transfers, the event, State, My alliance, Map.
