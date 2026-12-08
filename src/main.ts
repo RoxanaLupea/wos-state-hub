@@ -1162,13 +1162,14 @@ function resolvedPlaces(draft: FortDraft): Record<string, string> {
 }
 
 // A draft's buildings as the season's assignments, to draw them the same way: as its places, or as the alliances its
-// places stand for (a place standing for nobody shows empty).
+// places stand for; a place standing for nobody stays as its place (her, 8 Dec: "if we didn't set a name it stays as
+// ex1/2/3/4").
 function draftAssignments(draft: FortDraft, season: number): FortAssignment[] {
   const places = resolvedPlaces(draft);
   return Object.entries(draft.content).map(([key, entry]) => {
     const [fort, phase] = key.split('|');
     const isPlace = entry.allianceId.startsWith('@');
-    const allianceId = isPlace && !fortPlans.showsPlaces ? places[entry.allianceId.slice(1)] ?? '' : entry.allianceId;
+    const allianceId = isPlace && !fortPlans.showsPlaces ? places[entry.allianceId.slice(1)] || entry.allianceId : entry.allianceId;
     return { id: 0, season, phase: Number(phase), fort, allianceId, creditedTo: entry.creditedTo, reservedForLeads: 0,
       battleTimeUtc: null };
   }).filter(one => one.allianceId);
@@ -1347,7 +1348,10 @@ function fortressSeasonMarkup(): string {
       assignments: open ? draftAssignments(open, place.season) : assignments,
       // The dropdowns offer the places while the plan shows its places, our alliances otherwise.
       editing: editing
-        ? { season: place.season, alliances: fortPlans.showsPlaces ? PLACE_ALLIANCES : alliancesStillHere(alliances), style: 'chips',
+        ? { season: place.season, style: 'chips',
+            // Seeing tags, the extras are still offered as EX1 to EX4 (an extra stands for whoever its place is set to).
+            alliances: fortPlans.showsPlaces ? PLACE_ALLIANCES
+              : [...alliancesStillHere(alliances), ...PLACE_ALLIANCES.filter(one => one.id.startsWith('@EXTRA'))],
             brush: '', openPlace: view.fortressOpenPlace }
         : null,
       placesRow: editing
