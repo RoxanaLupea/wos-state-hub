@@ -145,5 +145,7 @@ Follows the standards; this file holds what is particular to Fortress.
   as an alliance, then picked for its place.
 - Her plan "4 alliances" (from her sheet "Forts/SH - 4 alliances", 8 Dec) is loaded as a draft: xSK DOC WLP MED as
   1ST to 4TH, xSQ [doc] [wlp] NOK as 1st to 4th, TIT BOM RES T60 as EX1 to EX4.
-- What shows as Published now is random fill data (her, 8 Dec: "none of them are published right now ... we don't
-  have anything set yet").
+- The random fill data is gone (her, 8 Dec: "any old data and published data should be gone, only one template for 4
+  ALLY"): no fort assignments and no season plan in the database; the one draft left is "4 alliances".
+- Her "I like that" (8 Dec) to the mockup tools/render/mockups/fortress-season-rows.py: each building on one line,
+  the alliance before its reward, the sizes as at her laptop at 125% without growing. Not built yet.
