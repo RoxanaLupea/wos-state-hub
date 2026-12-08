@@ -197,7 +197,14 @@ file whenever something here changes. She tells you what to do next; do only tha
   orderRows change taken back). Her, 19:22: "You do not have to place this many tickets since the predictions are continuous. It's
   enough to put one ticket at the top and then just go with a full line and put the end times": predictions with no
   break are one line per stage with one ticket at its top and an end mark on each game's dot (event-panel.ts, runsOn).
-  LESSON: before building an element, open the event that already has it (the League)
+  Her "On the timeline, yes" (19:24): Icefire's timeline accepted. Then the calendar bar ("make it 2
+  rows, add the ticket in the calendar side"; "You can even say round 1, round 2, round 3 ... because you have space"):
+  on a computer, phases on line 1 and on line 2 one ticket per stage with its rounds (R1 R2 R3 when "Round 1" does not
+  fit its hours), on the preview (bar.ts with-tickets, ticket-row). The League's tickets on line 2 lifted 3px ("are the
+  tickets literally stuck to the bottom of the row?"). OPEN, her 19:25: "we are using different colors for the calendar
+  than what we have on the timeline, at least for Tundra Arms elimination tickets": not looked at yet. Her question
+  "didn't we have the number for the purple tickets? Aren't they ×2?": the texts only hold numbers for the gold
+  Champion Prediction (×16 ×8 ×4 ×3 ×2); the purple ones have round names. LESSON: before building an element, open the event that already has it (the League)
   and copy it; never design it again. Not as the League yet: no ticket icons on the calendar bar itself. Confirmed by her (8 Dec, 19:07): the prediction window for Elimination match 1 "is correct" (the
   guide's "from Round 2" is wrong). The later windows are confirmed by her too (19:16; notes/events/icefire-warhymn-league.md). Was: THE FOUR LATER TIMES ARE CLAUDE'S, from the pattern of the first two (each window ends when
   its match starts): she has to confirm them. The top bar's cutout and logo tabs are on the phone too on the preview
