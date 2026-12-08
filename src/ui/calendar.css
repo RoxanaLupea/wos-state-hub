@@ -407,6 +407,9 @@
      logo of the castle, too close from the 1st line"). They were pulled 3px up by a margin meant to go with a padding
      that these names do not have. For every two-line bar with named days. */
   .bar.phase-lines.day-lines .bar-segment-name { margin-top: 0; margin-bottom: 0; }
+  /* The tickets on line 2 stand clear of the bar's lower edge (Roxanne, 8 Dec: "are the tickets literally stuck to the
+     bottom of the row?"). */
+  .bar.phase-lines.day-lines .bar-segment-name.opening-mark-inside { position: relative; top: -0.1875rem; }
 }
 
 /* ---------- Standard: a phase on a one-line bar (Roxanne, 26 Nov) ----------
@@ -533,3 +536,18 @@
 
 /* The NEXT UP and THEN cards open their event. */
 .next-tile.clickable { cursor: pointer; }
+
+/* A bar with several phases and tickets in one week (Icefire Warhymn League). Computer: two lines, the phases on line 1
+   after the name and the tickets on line 2 where each prediction ends, as the League's bar has them. Phone: the phases
+   keep line 2, and the tickets show as the lines under the bar only. */
+.bar.with-tickets .bar-segment.ticket-row { display: none; }
+@media (min-width: 1000px) {
+  .bar.phase-lines.one-line-wide.with-tickets { height: var(--bar-two-lines); justify-content: flex-start; }
+  .bar.one-line-wide.with-tickets .bar-segment:not(.ticket-row) { bottom: auto; top: 0.125rem; height: var(--head-height); align-items: center; }
+  .bar.phase-lines.one-line-wide.with-tickets .bar-segment.ticket-row { display: flex; top: auto; bottom: 0.25rem; height: var(--line-two-height); align-items: center; }
+  .bar.one-line-wide.with-tickets .bar-mark.divider:not(.ticket-divider) { top: 0.375rem; bottom: auto; height: 0.75rem; }
+  .bar.one-line-wide.with-tickets .ticket-row-name { display: inline-flex; align-items: center; gap: 0.25rem; margin: 0; padding: 0 0.1875rem;
+    font-size: var(--bar-small-text); line-height: var(--line-two-height);
+    text-transform: none; font-weight: 600; letter-spacing: 0; top: 0; white-space: nowrap; overflow: hidden; }
+  .bar.one-line-wide.with-tickets .ticket-row-name .event-icon { --logo-size: 0.875rem; width: 0.875rem; height: 0.875rem; flex: none; }
+}

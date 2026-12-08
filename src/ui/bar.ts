@@ -331,7 +331,25 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
         `<span class="bar-segment-name" data-phase-short="${escapeForPage(part.shortName ?? '')}">` +
         `${escapeForPage(part.name)}</span></span>`;
     });
+    // A week with several phases and tickets (Icefire Warhymn League): on a computer the phases stay on line 1 after
+    // the name and the tickets mark line 2 where each prediction ends, as on the League's bar (Roxanne, 8 Dec: "make it
+    // 2 rows, add the ticket in the calendar side").
+    const plain = openingMarks.filter(one => !one.labelled);
+    plain.forEach((mark, index) => {
+      const opening = mark.opening;
+      // One ticket where predictions start; where one follows another with no break, only a line between them.
+      const followsOn = plain.some(other => other !== mark && other.part === mark.part && other.opening.end === opening.start);
+      if (followsOn) lineTwo += barMark(opening.start, 'divider ticket-divider', (opening.label || 'Predictions') + ' start');
+      lineTwo += `<span class="bar-segment ticket-row" data-start-minute="${Math.max(piece.start, opening.start)}"` +
+        ` data-end-minute="${Math.min(piece.end, opening.end)}"` +
+        ` title="${escapeForPage(eventTypeName(mark.part.eventTypeId) + (opening.label ? ' ' + opening.label : '') + ' · ' + spanText(opening.start, opening.end))}">` +
+        `<span class="bar-segment-name ticket-row-name">${followsOn ? '' : eventIcon(mark.part.eventTypeId)}` +
+        `<span class="ticket-row-word" data-short="${escapeForPage(opening.label.replace(/^(\w)\w*\s*(\d*).*$/, '$1$2'))}">` +
+        `${escapeForPage(opening.label)}</span></span></span>`;
+      void index;
+    });
   }
+  const ticketsUnderPhases = !phaseOnLineOne && piece.phaseParts.length > 0 && openingMarks.some(one => !one.labelled);
 
   // An event open at set times each day (Wild Brawl): each window is a short white line
   // inside the bar along its bottom edge, like the white lines between days. Pointing
@@ -444,6 +462,7 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
   if (hasTwoLines) classes.push('two-lines', 'day-lines');
   if (eventTypeById(bar.eventTypeId)?.daysOnLineTwo) classes.push('named-days');
   if (partsMode) classes.push('parts-bar');
+  if (ticketsUnderPhases) classes.push('with-tickets');
   // One named stretch on line 2 (TAL's Preview) is written under the name, like a
   // second line of text, not centred in the bar.
   const lineTwoNames = (lineTwo.match(/class="bar-segment-name/g) ?? []).length;
