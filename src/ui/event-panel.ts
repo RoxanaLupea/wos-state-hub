@@ -1135,12 +1135,6 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
       // time ... only the end is different"; "the 0 is at elimination ... it has to start at
       // elimination").
       let from = rows.findIndex(row => !row.isSideRow && row.minute === opening.start);
-      // When the ticket before it closes at that very moment, the first row there is the game that one was for: this
-      // ticket starts on the next row of the moment, its own round (Icefire: Elimination 1, then ROUND 2, at 10:00).
-      if (from !== -1 && (part.openings ?? []).some(other => other.end === opening.start)) {
-        const next = rows.findIndex((row, index) => index > from && !row.isSideRow && row.minute === opening.start);
-        if (next !== -1) from = next;
-      }
       if (from === -1) {
         from = rows.findIndex(row =>
           row.openingPartKey === part.occurrence.key && row.openingStart === opening.start);
@@ -1185,6 +1179,10 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
     const span = column0.spans.find(one => index >= one.from && index <= one.to);
     const state = !span ? '' : index === span.from ? 'start' : index === span.to ? 'end' : 'middle';
     if (!span) return '<span class="tree-side"></span>';
+    // Predictions with no break between them are one line with one ticket at its top: where one closes and the next
+    // opens at the same moment, the line runs on through its end mark (Roxanne, 8 Dec, on Icefire Warhymn League:
+    // "It's enough to put one ticket at the top and then just go with a full line and put the end times").
+    const runsOn = state === 'end' && column0.spans.some(other => other !== span && other.from === index);
     // The line fades from the ticket's darker colour where it opens, marked by a small
     // circle, to its lighter colour where it closes.
     const partTypeId = column0.part.occurrence.eventTypeId;
@@ -1194,7 +1192,7 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
       mixColors(darker, lighter, Math.min(1, Math.max(0, (rowPlace - span.from) / length)));
     const topHalf = `linear-gradient(${colorAt(index - 0.5)},${colorAt(index)})`;
     const bottomHalf = `linear-gradient(${colorAt(index)},${colorAt(index + 0.5)})`;
-    return `<span class="tree-side ${state}" style="--side-top:${topHalf};--side-bottom:${bottomHalf}">` +
+    return `<span class="tree-side ${runsOn ? 'middle' : state}" style="--side-top:${topHalf};--side-bottom:${bottomHalf}">` +
       (state === 'start'
         ? `<span class="tree-side-logo" title="${escapeForPage(eventTypeName(partTypeId))}">` +
           `${eventIcon(partTypeId)}</span>` +
