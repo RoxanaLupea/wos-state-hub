@@ -149,7 +149,12 @@ file whenever something here changes. She tells you what to do next; do only tha
   on them unseen by her. BUILT ON THE PREVIEW 8 Dec (her "yes, i need to see how it looks when we use it"): on Fortress, a row
   control "Real / Made-up alliances" that exists only on the preview (shell.ts isPreview; main.ts usePreviewSample;
   data/preview-sample.ts): made-up holders for the season on screen and the ones beside it, kept in the browser
-  tab only; while they show, every fort write refuses (saveFortAssignment and the fort drafts). Her words: on the preview "allow me to see the other views too, so i
+  tab only; while they show, every fort write refuses (saveFortAssignment and the fort drafts). HER FIXES ON THE CALENDAR AND PHASE, from what she sees on the preview (18:16: "let's fix
+  problems i can see in the calendar and phase first"), each on the preview: two-line bars with named days, computer:
+  the days no longer 3px high ("the 2nd line is to high, not centered with the logo of the castle, too close from the
+  1st line anyway, and this should be a template for all 2 lines"; calendar.css, a margin without its padding); the
+  selected bar's white line drawn inside the bar ("when it's selected the border is not full"; .bar.lit-event).
+  Her words on the made-up alliances: on the preview "allow me to see the other views too, so i
   can select a draft that will not be commited to main, it won't be saved, it's just for my use right on this
   branch". Next pages: Fortress Season, Transfers, the event, State, My alliance, Map.
   Was open before: pictures for State, My
