@@ -6031,6 +6031,11 @@ async function start(): Promise<void> {
         tiles.style.transform = gone ? `scale(${1 - 0.15 * gone})` : '';
         tiles.style.opacity = gone ? String(1 - gone) : '';
       }
+      // The tabs' row of the other pages stays under the top bar too; on a phone it takes the page's tone only once it
+      // is held there, as the Calendar's row does (Roxanne, 8 Dec: the top bar and the row under it stay in place on
+      // every page).
+      const tabsRow = document.querySelector<HTMLElement>('.page > .section-nav');
+      if (tabsRow) tabsRow.classList.toggle('stuck', onPhone && tabsRow.getBoundingClientRect().top <= height + 0.5);
       const names = document.querySelector<HTMLElement>('.calendar-panel .weekday-names');
       if (!names) return;
       // On a phone the calendar's controls stay under the top bar too, and the day names under them.

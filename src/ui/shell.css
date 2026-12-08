@@ -532,3 +532,13 @@
   .step-head .next-transfer-tab.on-right { left: calc(100vw - var(--arrow-middle)) !important; right: auto !important; }
 }
 @media (max-width: 999.98px) { .next-transfer-tab.step-way-back { display: none; } }
+
+/* ---------- The top bar and the row under it stay in place, on every page and screen (Roxanne, 8 Dec) ----------
+   Her "Yes, let's fix them". On a computer the window never scrolls (the app and the page are boxes of the window's
+   height; what is taller scrolls inside its own part), so the top bar and the row under it already stay. On the phone
+   the window scrolls: the top bar and the Calendar's row were held already, and the other pages' row of tabs and
+   controls is held under the top bar the same way, taking the page's tone once it is held (main.ts, holdDayNames). */
+@media (max-width: 999px) {
+  .page > .section-nav { position: sticky; top: var(--top-bar-height, 0px); z-index: 6; }
+  .page > .section-nav.stuck { background-color: var(--page-color); background-image: var(--page-background); background-attachment: fixed; }
+}
