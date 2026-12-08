@@ -1,0 +1,28 @@
+# A push to the preview branch publishes the preview (the site's address + /preview/). The publishing itself is
+# deploy.yml, which builds the live site and the preview together; it has to run from main, the only branch GitHub
+# lets publish the site, so this only asks for it.
+name: Publish the preview
+
+on:
+  push:
+    branches: [preview]
+    # The same as deploy.yml: a commit of only notes, records or tools publishes nothing.
+    paths-ignore:
+      - 'notes/**'
+      - 'data/captures/**'
+      - 'tools/**'
+      - 'supabase/**'
+      - 'old-app/**'
+      - '**/*.md'
+      - '.gitignore'
+
+permissions:
+  actions: write
+
+jobs:
+  ask-for-the-build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run deploy.yml --repo "${{ github.repository }}" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

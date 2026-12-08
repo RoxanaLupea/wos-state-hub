@@ -21,6 +21,9 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // The preview (/preview/) is never kept on the device: it is always fetched fresh, and it never replaces the
+  // live site's saved page.
+  if (url.pathname.startsWith('/preview/') || url.pathname === '/preview') return;
 
   if (request.mode === 'navigate') {
     // The page: fresh from the network, the kept copy only when offline.

@@ -9,7 +9,8 @@ reverting what she calls bad) is in Claude's memory and is not repeated here.
 1. Attach the repo with add_repo: owner RoxanaLupea, repo wos-state-hub, access "push". If it is refused, ask her
    in one line to confirm push access, then ask again.
 2. Clone it quietly (`git clone -q --depth 1 ...`) to /home/claude/wos-state-hub, then call register_repo_root with
-   that folder. If notes/work.md names a branch for the work in progress, fetch it.
+   that folder. If notes/work.md names a branch for the work in progress, fetch it. Changes to the site are made on
+   the preview branch (`git fetch --depth=50 origin preview:preview`, then check it out): "The preview and releasing".
 3. Database: Supabase project "wos-state-hub", id tnfghlayeguyheoyrakq. Calls to outside websites go through the
    database's admin_tools.http (supabase/admin-tools.sql); the Whiteout Stats API key is never written into the repo.
 4. Rendering: tools/render/README.md. npm cannot install here; the real build runs on GitHub after a push. Fetch the
@@ -166,7 +167,8 @@ visible, not plain text dumped on the page. The look: notes/standards/page-style
 
 ## What needs her yes
 
-- Pushing: push what she agreed on whenever you want; something she has not agreed on is never pushed. Before a
+- Pushing to the preview: push what she agreed on whenever you want; something she has not agreed on is never pushed.
+  Pushing site changes to main is a release and needs her word ("The preview and releasing"). Before a
   push, list the items still open (and, in the chat where Jira is on, check the tickets labelled "accepted" for
   accepted designs not built yet). After a push, check the GitHub build and tell her in a few lines what went live
   and what is still open.
@@ -174,8 +176,26 @@ visible, not plain text dumped on the page. The look: notes/standards/page-style
   something new is a yes only to what was shown.
 - Writing to the database: game facts she sends are written at once with her as the source. Any other change: say
   in a few lines what changes, then wait for a clear yes to that exact action.
-- Work goes on main. A design tried in versions goes on a fresh branch from main, merged once she accepts; work
+- A design tried in versions goes on a fresh branch from preview, merged into preview once she accepts; work
   waiting for her yes stays on its branch, named in notes/work.md.
+
+## The preview and releasing (8 Dec)
+
+Her words: "we often end up ruining the site when we make changes and i only see them after they're live ... this
+shouldn't be something users have to deal with, it should stay the same for them until I finish a feature and I'm
+ready to release it for them."
+- Every change to the site (src, public, index.html, data the site is built from) goes to the preview branch, never
+  straight to main. It is published at the site's address + /preview/ (.github/workflows: deploy.yml builds the live
+  site and the preview together, preview.yml asks for it after a push to preview). She checks it there on her phone,
+  laptop and monitor.
+- A release is hers to call. When she says to release: say in a few lines what goes to users, merge preview into main,
+  push, check the build.
+- Notes, records, tools and SQL files go on main as before (they publish nothing). Before working on the preview,
+  merge main into it, so it has the notes and never falls behind.
+- Both copies read the same database: a change to the database (tables, access rules, saved data) reaches users at
+  once. It is flagged and waits for her yes as before, and is never part of a preview change she has not released.
+- After a push to preview there are two runs to check (`gh run list -R RoxanaLupea/wos-state-hub -L 2`): "Publish the
+  preview", then "Build and publish".
 
 ## Rules of the repo
 

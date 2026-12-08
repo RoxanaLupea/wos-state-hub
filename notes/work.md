@@ -6,6 +6,11 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 ## In progress
 
+- The preview (her, 8 Dec, on her "yes"): the site's address + /preview/, from the preview branch; site changes go
+  there first and reach users only when she says to release (CLAUDE.md, "The preview and releasing"). Set up 8 Dec.
+  For her to check: that the preview opens and that she is signed in there (same address, so the sign-in is shared;
+  if signing in on the preview lands on the live site, the preview's address has to be added to Supabase's allowed
+  return addresses).
 - Christmas event (her, 4 Dec): live; detail in notes/events/christmas.md. Live 5-7 Dec: the tab band and its
   "header" card on Christmas and Harvests (tabBand in event-types.json; no shine on the tab pictures; the Timeline tab
   shows the calendar picture); her review fixes (the tab row keeps its place; timeline rows with an arrow open from

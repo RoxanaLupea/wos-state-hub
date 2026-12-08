@@ -1,4 +1,11 @@
-# Builds the site and publishes it to GitHub Pages on every push to main.
+# Builds and publishes the site to GitHub Pages: two copies in one go, because GitHub keeps one published site for
+# a repository.
+#   - the live site, from the main branch, at the site's address: what everyone sees;
+#   - the preview, from the preview branch, under /preview/: where Roxanne checks every change on her phone, laptop
+#     and monitor before it is released (her, 8 Dec: "it should stay the same for them until I finish a feature and
+#     I'm ready to release it").
+# It runs on a push to main, and when preview.yml asks for it after a push to the preview branch. It always runs from
+# main, the only branch GitHub lets publish the site.
 name: Build and publish
 
 on:
@@ -28,34 +35,83 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: live
+      # Without a preview branch only the live site is published.
+      - id: preview
+        run: |
+          if git -C live ls-remote --exit-code --heads origin preview > /dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.preview.outputs.exists == 'true'
+        with:
+          ref: preview
+          path: preview
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm run build
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          cache-dependency-path: live/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+
+      # The site's version is its branch's own last commit, so publishing a change to the preview does not ask the
+      # people on the live site to reload, and the other way round.
+      - name: Build the live site
+        working-directory: live
+        run: |
+          npm ci
+          GITHUB_SHA=$(git rev-parse HEAD) npm run build
       # The pictures the site shows: a small WebP of every PNG in public/images
       # (tools/images/make-webp.py). Kept between builds, so only new or changed
       # pictures are made again.
       - uses: actions/cache@v4
         with:
-          path: .webp-cache
-          key: webp-${{ hashFiles('public/images/**/*.png', 'tools/images/make-webp.py') }}
+          path: .webp-cache-live
+          key: webp-${{ hashFiles('live/public/images/**/*.png', 'live/tools/images/make-webp.py') }}
           restore-keys: webp-
-      - uses: actions/setup-python@v5
+      - run: python3 live/tools/images/make-webp.py live/public/images .webp-cache-live
+      - run: cp -r .webp-cache-live/. live/dist/images/ && rm -f live/dist/images/.made-from.json
+
+      - name: Build the preview
+        if: steps.preview.outputs.exists == 'true'
+        working-directory: preview
+        run: |
+          npm ci
+          GITHUB_SHA=$(git rev-parse HEAD) npm run build -- --base=/preview/
+      - uses: actions/cache@v4
+        if: steps.preview.outputs.exists == 'true'
         with:
-          python-version: '3.12'
-      - run: pip install pillow
-      - run: python3 tools/images/make-webp.py public/images .webp-cache
-      - run: cp -r .webp-cache/. dist/images/ && rm -f dist/images/.made-from.json
+          path: .webp-cache-preview
+          key: webp-preview-${{ hashFiles('preview/public/images/**/*.png', 'preview/tools/images/make-webp.py') }}
+          restore-keys: |
+            webp-preview-
+            webp-
+      - if: steps.preview.outputs.exists == 'true'
+        run: python3 preview/tools/images/make-webp.py preview/public/images .webp-cache-preview
+      - if: steps.preview.outputs.exists == 'true'
+        run: cp -r .webp-cache-preview/. preview/dist/images/ && rm -f preview/dist/images/.made-from.json
+
+      - name: Put the two copies together
+        run: |
+          mkdir site
+          cp -r live/dist/. site/
+          if [ -d preview/dist ]; then
+            mkdir site/preview
+            cp -r preview/dist/. site/preview/
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: site
 
   publish:
     needs: build
