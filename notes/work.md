@@ -112,6 +112,23 @@ file whenever something here changes. She tells you what to do next; do only tha
   monitor. NEXT: the review's 9 points, each fixed once at the one size, and its open question on the calendar's
   way back; then the top bar's width, Fortress Phase's side cards cut on the laptop. The review's 9 points and its open question on the
   calendar's way back come after.
+  WHERE IT STANDS, end of the chat of 8 Dec evening (everything below is ON THE PREVIEW, nothing released):
+  - The 18 columns ("1+12+4+1") on the Calendar and Fortress only; the size rule's design width 116.5rem everywhere.
+  - Top bar: logo tabs, the open one named in the cutout, phone too; names Event CALENDAR, Fortress BATTLES, State
+    TRANSFER, 1458 STATE, State MAP, My ALLIANCE (alliance's logo and colour), first word white.
+  - Fortress Phase: the fort's second version without alliances, no fade on the side cards, "Real / Made-up
+    alliances" switch (preview only, never saved).
+  - Calendar bars: two-line day names centred, selected border inside, Alliance Showdown in two lines with TRADE
+    ROUTE, NEXT UP and THEN open their event, Icefire's tickets (timeline accepted by her; bar with x2 tickets), x2 on
+    the League's purple tickets.
+  - Arrows and way back: one rule for the Calendar ("Today"), Fortress and Transfers.
+  - Phone: every page's row of tabs held under the top bar. Computer: a page taller than the window scrolls inside.
+  NEXT, in her order: she names the problems she sees on the Calendar and Fortress Phase, one at a time; then the
+  other pages on the 18 columns ONE BY ONE (Fortress Season next, then Transfers, the event, State, My alliance,
+  Map), each shown to her before it is built. Collect changes and push once ("build less"); talk while a build runs.
+  Still open: the top bar's size on the monitor (56px "better", not decided); pictures for Admin's tab; SKY and RUU
+  have no logo file; the tablet; parked by her: the League's ticket colours calendar against timeline, the phone's
+  "Day 1" line on Alliance Showdown.
   THE COLUMNS (8 Dec, before the review's points): she chose 18 columns across the window, "1+12+4+1" (edge, main
   area, side panel, edge), from Calendar pictures; notes/standards/layout.md, "The number of columns". Decided, not
   built: ask her whether it goes on every computer page on the preview. Smaller laptop: the whole design smaller
