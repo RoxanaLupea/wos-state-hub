@@ -20,20 +20,26 @@
     content: ''; position: absolute; z-index: -1; top: -5px; left: -1px; right: -1px; bottom: -1px;
     border: 1px solid var(--glass-border); border-bottom: none; border-radius: var(--radius) var(--radius) 0 0;
     background-color: var(--page-color); background-image: linear-gradient(var(--glass), var(--glass)), var(--page-background);
-    background-attachment: fixed; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14); filter: saturate(140%);
+    --cover-y: -4px; background-attachment: var(--page-attachment); background-size: var(--page-tile-size); background-repeat: var(--page-repeat);
+    background-position: var(--page-at, 0 0);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14); filter: saturate(140%);
   }
   /* Under the held dates the weeks fade into the calendar's glass as they near the top
      (owner, 25 Nov), instead of being cut off at the dates' edge. */
   .held-dates.showing::after {
     content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 1.125rem; pointer-events: none;
     background-color: var(--page-color); background-image: linear-gradient(var(--glass), var(--glass)), var(--page-background);
-    background-attachment: fixed; filter: saturate(140%);
+    --cover-x: 1px; --cover-y: var(--page-height, 0px); background-attachment: var(--page-attachment); background-size: var(--page-tile-size); background-repeat: var(--page-repeat);
+    background-position: var(--page-at, 0 0);
+    filter: saturate(140%);
     -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent);
   }
   /* Behind the rounded corners, the page itself, so the weeks never show in them. */
   .weekday-names.stuck::after {
     content: ''; position: absolute; z-index: -2; top: -5px; left: -2px; right: -2px; height: calc(var(--radius) + 0.375rem);
-    background-color: var(--page-color); background-image: var(--page-background); background-attachment: fixed;
+    background-color: var(--page-color); background-image: var(--page-background);
+    --cover-x: -2px; --cover-y: -5px; background-attachment: var(--page-attachment); background-size: var(--page-tile-size); background-repeat: var(--page-repeat);
+    background-position: var(--page-at, 0 0);
   }
 }
 /* The held dates (owner, 25 Nov): once a week's dates have scrolled up to the day names,
@@ -51,7 +57,9 @@
 .held-dates.showing::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background-color: var(--page-color); background-image: linear-gradient(var(--glass), var(--glass)), var(--page-background);
-  background-attachment: fixed; filter: saturate(140%);
+  --cover-x: 1px; background-attachment: var(--page-attachment); background-size: var(--page-tile-size); background-repeat: var(--page-repeat);
+  background-position: var(--page-at, 0 0);
+  filter: saturate(140%);
 }
 /* The week whose dates are held: its own dates and today's mark hide under them. */
 .week-row.dates-held .day-box .day-number { visibility: hidden; }

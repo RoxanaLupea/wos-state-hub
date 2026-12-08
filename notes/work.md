@@ -142,6 +142,20 @@ file whenever something here changes. She tells you what to do next; do only tha
     its end only (tools/css/keep-letters-whole.py, 31 rules; --check fails on a new one). Left as it was: the calendar
     bar's day names (.bar-segment-name, .bar-sub), which layout-bars.ts measures. Checked with page-geometry.py on the
     phone and the laptop: 36 pages unchanged.
+  - Phone, the top bar and the held rows (her: "we can see the calendar when we scroll and the top bar is not from
+    edge to edge on the phone"; then, on a cover in the page's colour: "when something should fade, you always add a
+    dark background ... I ask for the background to scroll because I want the shades in it to move and yet I still
+    see a dark band"; "only the tabs should fixed, the text stays fixed, the other text dissapears before that
+    point"; "If the shade is invisible then I don't care how it's done, but make sure it's done everywhere"). Built on
+    the branch: on a phone the page's background travels with the page (tokens.css, --page-background as a tile; the
+    first screen is the same as before) and the top bar, the held row of tabs, the Calendar's row of controls and its
+    held day names and dates paint the piece of it that lies behind them (--page-at; main.ts holdDayNames sets
+    --page-x, --page-y); what scrolls up fades in the 1.5rem under the held tabs (Claude's value). The bar's cutout
+    picture is stretched to the bar (it was drawn 2.5px short at each side). Checked with
+    tools/render/background-check.py: every section's top looks the same as before on the phone and the laptop (0
+    pixels), and on Fortress and State the held rows equal the page behind them (0 pixels). NOT done: a computer (its
+    background stays pinned; under its held tabs a tall page is still cut at a line), the full-screen sheets (day,
+    event) keep a still background. She has to judge the movement on the preview.
   - Found: in fortress.css the computer's sizes for the leads' card (0.8rem, 0.6rem, 2.6rem tile) never applied, the
     rules after them win; the card shows the phone's sizes on a computer, as she has seen it.
   NEXT, in her order: she names the problems she sees on the Calendar and Fortress Phase, one at a time; then the

@@ -57,12 +57,14 @@
   .top-bar { padding-bottom: 0; }
   /* The bar is the page's frame and nothing under it shows through (owner, 25 Nov; Roxanne, 8 Dec: "we can see the
      calendar when we scroll and the top bar is not from edge to edge on the phone"). Behind its tone, and inside the
-     open section's cutout, lies the page's own background, laid out over the screen as the page has it; over that the
+     open section's cutout, lies the page's own background, the piece of it that is behind the bar (tokens.css,
+     --page-at), so its shades move with the page; over that the
      bar's tone with its cutout (main.ts drawTopBarCutout), from edge to edge and down to the bar's lower line. */
   .top-bar { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .top-bar::before, .top-bar::after { content: ''; position: absolute; inset: 0 0 -1px; z-index: -1; pointer-events: none; }
   .top-bar::before { background-color: var(--page-color); background-image: var(--page-background);
-    background-size: 100vw 100vh; background-repeat: no-repeat; }
+    background-attachment: var(--page-attachment); background-size: var(--page-tile-size); background-repeat: var(--page-repeat);
+    background-position: var(--page-at, 0 0); }
   .top-bar::after { background: var(--top-bar-cutout, rgba(24, 30, 43, 0.94)) left top / 100% 100% no-repeat; }
   .main-nav .nav-tab { min-height: 1.75rem; padding: 0 0.625rem 0.1875rem; border-radius: 0.5625rem; font-size: 0.9375rem; }
 }
@@ -200,7 +202,9 @@
 @media (max-width: 999px) {
   .page > .toolbar { display: flex; align-items: center; gap: 0.875rem; margin-top: -8px; padding: 0.5rem 0.875rem 0.625rem;
     position: sticky; top: var(--top-bar-height, 0px); z-index: 6; }
-  .page > .toolbar.stuck { background-color: var(--page-color); background-image: var(--page-background); background-attachment: fixed; }
+  .page > .toolbar.stuck { background-color: var(--page-color); background-image: var(--page-background);
+    background-attachment: var(--page-attachment); background-size: var(--page-tile-size); background-repeat: var(--page-repeat);
+    background-position: var(--page-at, 0 0); }
   .toolbar-month, .toolbar-views { display: contents; }
   .step-head { order: 1; margin-right: auto; min-width: 0; }
   .page > .toolbar .period-title { font-size: 1.125rem; }
@@ -549,11 +553,13 @@
    controls is held under the top bar the same way, taking the page's tone once it is held (main.ts, holdDayNames). */
 @media (max-width: 999px) {
   .page > .section-nav { position: sticky; top: var(--top-bar-height, 0px); z-index: 6; }
-  .page > .section-nav.stuck { background-color: var(--page-color); background-image: var(--page-background); background-attachment: fixed; }
-  /* Held, the row has only the page's own background behind it, and what scrolls up fades out just under it instead of
-     being cut at a line (Roxanne, 9 Dec: "only the tabs should fixed, the text stays fixed, the other text dissapears
-     before that point"; behind the tabs "only the pages own background"). */
-  .page > .section-nav.stuck::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 1.5rem; pointer-events: none;
-    background-color: var(--page-color); background-image: var(--page-background); background-attachment: fixed;
-    -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+  /* Held, the row is its text only: behind it lies the piece of the page's own background that is there (tokens.css,
+     --page-at), and what scrolls up fades out in the 1.5rem under it instead of being cut at a line (Roxanne, 9 Dec:
+     "only the tabs should fixed, the text stays fixed, the other text dissapears before that point but the backgrou
+     should scroll"; behind the tabs "only the pages own background"). */
+  .page > .section-nav.stuck::after { content: ''; position: absolute; inset: 0 0 -1.5rem; z-index: -1; pointer-events: none;
+    background-color: var(--page-color); background-image: var(--page-background);
+    background-attachment: var(--page-attachment); background-size: var(--page-tile-size); background-repeat: var(--page-repeat);
+    background-position: var(--page-at, 0 0);
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 1.5rem), transparent); mask-image: linear-gradient(#000 calc(100% - 1.5rem), transparent); }
 }

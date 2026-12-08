@@ -6031,6 +6031,20 @@ async function start(): Promise<void> {
       const height = bar ? bar.getBoundingClientRect().height : 0;
       document.documentElement.style.setProperty('--top-bar-height', height + 'px');
       const onPhone = window.innerWidth < 1000;
+      // On a phone the page's background travels with the page (tokens.css). Whatever paints it over what scrolls under
+      // (the top bar, a held row) is told where it stands on the page, so it paints the piece that lies behind it.
+      const backgroundTravels = onPhone && typeof CSS !== 'undefined' && CSS.supports('width', 'hypot(1px, 1px)');
+      for (const painted of Array.from(document.querySelectorAll<HTMLElement>(
+        '.top-bar, .page > .toolbar, .page > .section-nav, .calendar-panel .weekday-names, .calendar-panel .held-dates'))) {
+        if (!backgroundTravels) {
+          for (const name of ['--page-x', '--page-y', '--page-height']) painted.style.removeProperty(name);
+          continue;
+        }
+        const box = painted.getBoundingClientRect();
+        painted.style.setProperty('--page-x', (box.left + window.scrollX) + 'px');
+        painted.style.setProperty('--page-y', (box.top + window.scrollY) + 'px');
+        painted.style.setProperty('--page-height', box.height + 'px');
+      }
       // On a phone the Next up tiles above the calendar get smaller and fade as they
       // scroll away (owner, 25 Nov), in every view.
       const tiles = document.querySelector<HTMLElement>('.page > .calendar-layout .next-up');
