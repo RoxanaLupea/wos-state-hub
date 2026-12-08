@@ -123,6 +123,47 @@ file whenever something here changes. She tells you what to do next; do only tha
     the League's purple tickets.
   - Arrows and way back: one rule for the Calendar ("Today"), Fortress and Transfers.
   - Phone: every page's row of tabs held under the top bar. Computer: a page taller than the window scrolls inside.
+  CHAT OF 8 DEC, 23:00 (branch lead-buffs-list, from preview, NOT pushed, not accepted yet):
+  - Fortress Phase, the leads' buffs card, her words: "the phase is not needed", "the logo of the alliance and name
+    then what buf it has on the right and the names with the profile pic and tag ... [TAG] Name ... 2 columns if we
+    can fit them"; title "Buffs to collect from" (her pick); "Fort 3 and the buff name are ok, the join is not
+    necessary"; time left and x2 / x1 stay; then: "the alliance logo can be bigger, 3 lines, the alliance name, fort
+    on the next line and then the buff short name, damage up, health up or deployment capacity, the buff pic on the
+    right smaller and the timer in a bigger font", "I don't like the x2 on the profile", "I want 2 columns on the
+    phone too", "the timer and buff pic should be aligned with the alliance name at the top". Drawn so (fortress.ts
+    leadBuffsCard, fortress.css; the lead's row is the Foundry members' row, gameName in player-search.ts; short names
+    in en.json "shortName"); sizes of logo, timer, tile and the leads' 12px rows are Claude's. Measured with the 9 real
+    leads: 2 names end in "…" on the phone, 1 on the laptop.
+    Render: tools/render/lead-buffs-shot.py (RENDER_BACK=1 RENDER_TIME=2026-12-04T19:10:00Z shows a running timer).
+  - The card's timer (her, 9 Dec: "We will only know the time after the battle times are set", "We won't display a
+    timer before", "we only display it after 30 minutes from the battle with a 24h countdown", then "35 min"): built so
+    (fortress.ts timeLeftText); it counted 24h 33m from the battle before (a 1 minute rally and a 2 minute march
+    are no longer added). A long name ends in "…" (her: "Yes, the ... is ok").
+  - Letters cut above and below (her: "stop giving so little space to text ... certain characters are cut, from aces
+    name for example or the p, q, on the bottom", "fix it everywhere"): every rule that cuts a long text now cuts it at
+    its end only (tools/css/keep-letters-whole.py, 31 rules; --check fails on a new one). Left as it was: the calendar
+    bar's day names (.bar-segment-name, .bar-sub), which layout-bars.ts measures. Checked with page-geometry.py on the
+    phone and the laptop: 36 pages unchanged.
+  - Phone, the top bar and the held rows (her: "we can see the calendar when we scroll and the top bar is not from
+    edge to edge on the phone"; then, on a cover in the page's colour: "when something should fade, you always add a
+    dark background ... I ask for the background to scroll because I want the shades in it to move and yet I still
+    see a dark band"; "only the tabs should fixed, the text stays fixed, the other text dissapears before that
+    point"; "If the shade is invisible then I don't care how it's done, but make sure it's done everywhere"). Built on
+    the branch: on a phone the page's background travels with the page (tokens.css, --page-background as a tile; the
+    first screen is the same as before) and the top bar, the held row of tabs, the Calendar's row of controls and its
+    held day names and dates paint the piece of it that lies behind them (--page-at; main.ts holdDayNames sets
+    --page-x, --page-y); what scrolls up fades in the 1.5rem under the held tabs (Claude's value). The bar's cutout
+    picture is stretched to the bar (it was drawn 2.5px short at each side). Checked with
+    tools/render/background-check.py: every section's top looks the same as before on the phone and the laptop (0
+    pixels), and on Fortress and State the held rows equal the page behind them (at most 1 step of 255). Her, on the
+    picture: "I still see the darkshade" (it is the page next to the brighter cards; shown with the cards hidden),
+    then: "the card should fade a little earlier than the text, with a different pace cause the white makes it look
+    like we still have a line cut": built, a card's glass is gone 1.5rem under the held tabs and comes back over 4rem
+    (tokens.css --glass-cut, set in holdDayNames; both values Claude's), the text keeps its 1.5rem fade. NOT done: a computer (its
+    background stays pinned; under its held tabs a tall page is still cut at a line), the full-screen sheets (day,
+    event) keep a still background. She has to judge the movement on the preview.
+  - Found: in fortress.css the computer's sizes for the leads' card (0.8rem, 0.6rem, 2.6rem tile) never applied, the
+    rules after them win; the card shows the phone's sizes on a computer, as she has seen it.
   NEXT, in her order: she names the problems she sees on the Calendar and Fortress Phase, one at a time; then the
   other pages on the 18 columns ONE BY ONE (Fortress Season next, then Transfers, the event, State, My alliance,
   Map), each shown to her before it is built. Collect changes and push once ("build less"); talk while a build runs.

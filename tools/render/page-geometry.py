@@ -4,7 +4,7 @@
     python3 tools/render/page-geometry.py --compare BEFORE.json AFTER.json
 
 The first form opens every section and every page tab (the calendar's three views too) on the computer screens
-(laptop-125, laptop-100, monitor; or the names given, comma separated) and saves each visible element's box.
+(laptop-125, laptop-100, monitor; or the names given, comma separated; phone is there too) and saves each visible element's box.
 The second prints, page by page, how many elements changed size and how many moved, inside the page and in the frame
 (top bar and tabs row) apart. Nothing is printed for a page where nothing changed.
 """
@@ -15,7 +15,8 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 
 VERBOSE = int(os.environ.get('VERBOSE', '0'))  # how many changed elements to name per page
-SCREENS = {'laptop-125': (1480, 740, 1.25), 'laptop-100': (1864, 950, 1), 'monitor': (2480, 1300, 1)}
+SCREENS = {'laptop-125': (1480, 740, 1.25), 'laptop-100': (1864, 950, 1), 'monitor': (2480, 1300, 1),
+           'phone': (384, 832, 2.8125)}
 
 # Every visible element under the app, with a path that stays the same between builds (tag, classes, place among
 # siblings). The frame (top bar, tabs row) and the page's content are kept apart.
