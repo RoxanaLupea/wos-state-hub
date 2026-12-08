@@ -193,3 +193,8 @@ Checked at every resolution she uses before she sees anything: phone 384 x 832, 
 
 Not this frame: scaling the whole site as one picture (branch site-scale, 7 Dec), which is not the common practice;
 it is not merged.
+
+## Words that keep their size (her, 8 Dec)
+
+- The tabs' and titles' words (PHASE, SEASON, REWARD DISTRIBUTION, the calendar's month) are one size, 14px, on every
+  page and every screen: "I want the same sizes for those fonts ... on all pages, even at a bigger resolution".

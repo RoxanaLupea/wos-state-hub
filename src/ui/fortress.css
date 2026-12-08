@@ -374,14 +374,16 @@
 }
 @media (min-width: 1000px) {
   .season-merge { display: grid; grid-template-columns: calc(var(--column) * 7 + var(--gutter) * 6) minmax(0, 1fr);
-    grid-template-rows: 2.75rem minmax(0, 1fr); column-gap: var(--gutter); align-items: start; flex: 1 1 auto; min-height: 0; }
+    grid-template-rows: 2.75rem auto minmax(0, 1fr); column-gap: var(--gutter); align-items: start; flex: 1 1 auto; min-height: 0; }
   .season-merge > .distribution { grid-column: 1; }
   .season-merge > .totals { grid-column: 2; }
   .season-merge > .fp-head { grid-row: 1; height: 2.75rem; display: flex; align-items: center; gap: 0.75rem; padding-left: 1rem; }
-  .season-merge > .fp-side { grid-row: 2; min-height: 0; max-height: 100%; align-self: stretch; overflow-y: auto;
+  /* While planning: the drafts and places over Season's area; both sides' panels start under them. */
+  .season-merge > .fp-planning { grid-row: 2; grid-column: 1; display: flex; flex-direction: column; gap: 10px; padding-bottom: 16px; }
+  .season-merge > .fp-side { grid-row: 3; min-height: 0; max-height: 100%; align-self: stretch; overflow-y: auto;
     display: flex; flex-direction: column; gap: 16px; padding-bottom: 16px; scrollbar-width: none; }
   .season-merge > .fp-side::-webkit-scrollbar { display: none; }
-  .fp-head .fp-title { margin: 0; white-space: nowrap; flex: none; font-size: 0.875rem; font-weight: 800;
+  .fp-head .fp-title { margin: 0; white-space: nowrap; flex: none; font-size: 14px; font-weight: 800;
     text-transform: uppercase; letter-spacing: 0.07em; color: var(--section); line-height: 1; }
   .fp-head .edit-button { margin-left: auto; height: 2rem; font-size: 0.9375rem; font-weight: 800; display: inline-flex;
     align-items: center; padding-top: 0; padding-bottom: 0; }

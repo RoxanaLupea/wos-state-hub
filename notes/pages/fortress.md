@@ -161,3 +161,7 @@ Follows the standards; this file holds what is particular to Fortress.
   no purpose). Publish asks "Publish <plan> for Season N?" and changes only the phases not played yet.
 - Choices in a pop-up: main alliances, academies, state alliances, extras, each a row (her, 8 Dec); a place with no
   alliance set stays shown as its place (EX1 to EX4).
+- Her points (8 Dec), built: the places / tags switch sits in the title row next to the season, 1ST first by default
+  ("let us pick how we plan"); the season switch reads Current / Next, not numbers; while planning the drafts and
+  places rows sit over both sides so the totals drop with the Season panels; only the forts and strongholds scroll,
+  the totals stay in view.

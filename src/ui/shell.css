@@ -420,12 +420,13 @@
   .section-side > :not(.section-tabs) { column-gap: 0.75rem; }
   /* The open tab grows by 12%: 0.125rem above and below keeps it inside the row. */
   .section-tabs { gap: 1.25rem; margin-left: 0; padding: 0.125rem 0.75rem 0.125rem 0; }
-  .section-tab { padding: 0.25rem 0.125rem; font-size: 0.875rem; border-bottom-width: 0.125rem; }
+  /* The tabs' and titles' words keep one size on every page and every screen (Roxanne, 8 Dec). */
+  .section-tab { padding: 0.25rem 0.125rem; font-size: 14px; border-bottom-width: 0.125rem; }
 
   /* The title row: the calendar's toolbar. */
   .page > .toolbar { height: 2.75rem; min-height: 2.75rem; padding: 0 0 0 1rem; align-items: center; column-gap: 0.75rem; }
   .page > .toolbar > * { column-gap: 0.75rem; }
-  .page > .toolbar .period-title { font-size: 0.875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
+  .page > .toolbar .period-title { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
     color: var(--section); line-height: 1; }
 
   /* The controls, one size. */

@@ -228,7 +228,8 @@ export function fortressBoard(options: FortressBoardOptions): string {
 }
 
 export interface SeasonTableOptions {
-  // Over the panels while a generic plan is edited: its places and the switch between places and tags (planPlaces).
+  // While planning, over both sides: the drafts and a plan's places (planPlaces), so the Season panels and the totals
+  // drop together (Roxanne, 8 Dec: "I need the totals to also be lower, like the whole thing to drop lower").
   placesRow?: string;
   seasonNumber: number;
   seasonStart: number;
@@ -428,7 +429,7 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
       '<col>'.repeat(FORT_PHASES) + `</colgroup><thead><tr><th class="fp-corner"></th>${headings}</tr></thead>` +
       `<tbody>${rows}</tbody></table></section>`;
   };
-  const distribution = '<div class="fp-side distribution">' + (options.placesRow ?? '') + paintPalette(options.editing) +
+  const distribution = '<div class="fp-side distribution">' + paintPalette(options.editing) +
     panel('purple', FORT_NAMES.filter(fort => !isStronghold(fort))) + panel('gold', FORT_NAMES.filter(isStronghold)) +
     '</div>';
 
@@ -449,23 +450,17 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
   return '<div class="season-merge">' +
     `<div class="fp-head distribution"><span class="fp-title">Reward distribution</span>${options.pencil}</div>` +
     (totals ? '<div class="fp-head totals"><span class="fp-title">Alliance season totals</span></div>' : '') +
-    distribution + totals + '</div>';
+    (options.placesRow ? `<div class="fp-planning">${options.placesRow}</div>` : '') + distribution + totals + '</div>';
 }
 
-// A generic plan's places while it is edited (Roxanne, 8 Dec): the switch between seeing the places and seeing our tags
-// ("i want to be able to swap between DVL/1ST when editing so I can see"), the site's two-way switch; then each main
-// place and each extra with the site's dropdown of our alliances, starting in the site's order. The academies follow
-// their main place, so they are not picked.
-export function planPlaces(showsPlaces: boolean, firstTag: string, places: Record<string, string>, names: string[],
-  alliances: Alliance[]): string {
-  const button = (word: string, isOn: boolean, value: string) =>
-    `<button type="button" aria-pressed="${isOn}"${isOn ? '' : ` data-fort-places-show="${value}"`}>${escapeForPage(word)}</button>`;
-  const switcher = '<div class="segmented time-switch prediction-pair" role="group" aria-label="Show the plan as">' +
-    button(firstTag || 'Tags', !showsPlaces, 'tags') + button('1ST', showsPlaces, 'places') + '</div>';
+// A generic plan's places while it is edited (Roxanne, 8 Dec): each main place and each extra with the site's dropdown
+// of our alliances, starting in the site's order. The academies follow their main place, so they are not picked. The
+// switch between seeing places and tags sits in the title row (main.ts fortPlansBar).
+export function planPlaces(places: Record<string, string>, names: string[], alliances: Alliance[]): string {
   // The extras read EX1 to EX4 here too, as on their pills.
   const pick = (name: string) => `<label class="fp-place"><span>${escapeForPage(name.replace('EXTRA ', 'EX'))}</span>` +
     `<select class="text-input" data-fort-place="${escapeForPage(name)}"><option value="">—</option>` +
     alliances.map(alliance => `<option value="${escapeForPage(alliance.id)}"${places[name] === alliance.id ? ' selected' : ''}>` +
       `${escapeForPage(alliance.tag)}</option>`).join('') + '</select></label>';
-  return `<div class="fp-places">${switcher}${names.map(pick).join('')}</div>`;
+  return `<div class="fp-places">${names.map(pick).join('')}</div>`;
 }

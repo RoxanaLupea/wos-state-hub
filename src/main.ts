@@ -1095,8 +1095,8 @@ const fortPlans = {
   // Planning, after Edit.
   planning: false,
   open: null as number | null,
-  // A generic plan seen as its places (1ST) or as our tags (DVL) (Roxanne, 8 Dec).
-  showsPlaces: false,
+  // A plan seen as its places (1ST) or as our tags (DVL), places first (Roxanne, 8 Dec: "I would put first as default").
+  showsPlaces: true,
   // Every draft as it was when Edit was pressed, for Cancel.
   snapshot: null as Map<number, { content: Record<string, FortDraftEntry>; places: Record<string, string> }> | null,
   asking: null as null | { action: 'publish' | 'delete'; id: number }
@@ -1190,9 +1190,16 @@ function fortPlansBar(current: number): string {
     return `<button type="button" class="edit-button" data-fort-plan="edit|">${EDIT_ICON}<span><span class="words">Edit</span></span></button>`;
   }
   const seasonButton = (season: number) => `<button type="button" aria-pressed="${fortPlans.season === season}"` +
-    (fortPlans.season === season ? '' : ` data-fort-plan="season|${season}"`) + `>Season ${season}</button>`;
+    (fortPlans.season === season ? '' : ` data-fort-plan="season|${season}"`) + `>${season === current ? 'Current' : 'Next'}</button>`;
+  // How the plan is seen, next to the season: places or our tags (her, 8 Dec: "it should be an option right next to the
+  // season ... let us pick how we plan").
+  const firstTag = allianceById(resolvedPlaces(openFortDraft() ?? { places: {} } as FortDraft)['1ST'])?.tag || 'Tags';
+  const showButton = (word: string, places: boolean) => `<button type="button" aria-pressed="${fortPlans.showsPlaces === places}"` +
+    (fortPlans.showsPlaces === places ? '' : ` data-fort-places-show="${places ? 'places' : 'tags'}"`) + `>${escapeForPage(word)}</button>`;
   return '<div class="bt-drafts"><div class="segmented time-switch prediction-pair fp-season-pick" role="group" aria-label="Season planned">' +
-    seasonButton(current) + seasonButton(current + 1) + '</div><div class="bt-draft-acts">' +
+    seasonButton(current) + seasonButton(current + 1) + '</div>' +
+    '<div class="segmented time-switch prediction-pair fp-season-pick" role="group" aria-label="Plan with">' +
+    showButton('1ST', true) + showButton(firstTag, false) + '</div><div class="bt-draft-acts">' +
     `<button type="button" class="quiet-word cancel" data-fort-plan="cancel|">${CANCEL_ICON}<span class="words">Cancel</span></button>` +
     `<button type="button" class="quiet-word confirm" data-fort-plan="save|">${SAVE_ICON}<span class="words">Save</span></button></div></div>`;
 }
@@ -1221,7 +1228,9 @@ function fortPlansAsk(): string {
   if (!asked) return '';
   const title = fortPlans.drafts?.find(one => one.id === asked.id)?.title || 'this draft';
   const publishing = asked.action === 'publish';
-  const question = publishing ? `Publish ${title} for Season ${fortPlans.season}? Played phases stay as they are.` : `Delete ${title}?`;
+  const current = fortPlaceOf(playedFortBattleDay()).season;
+  const which = fortPlans.season === current ? 'the current season' : 'the next season';
+  const question = publishing ? `Publish ${title} for ${which}? Played phases stay as they are.` : `Delete ${title}?`;
   return '<div class="leave-prompt"><div class="leave-prompt-box glass" role="dialog" aria-modal="true">' +
     `<p class="leave-prompt-text">${escapeForPage(question)}</p><div class="leave-prompt-actions">` +
     '<button type="button" class="ghost-button" data-fort-ask="no">Cancel</button>' +
@@ -1392,7 +1401,7 @@ function fortressSeasonMarkup(): string {
             brush: '', openPlace: view.fortressOpenPlace }
         : null,
       placesRow: (fortPlans.planning ? fortDraftsRow() : '') + (open
-        ? planPlaces(fortPlans.showsPlaces, allianceById(places['1ST'])?.tag ?? '', places, [...MAIN_PLACES, ...EXTRA_PLACES], ours)
+        ? planPlaces(places, [...MAIN_PLACES, ...EXTRA_PLACES], ours)
         : '')
     }) + fortProblemLine() + fortPlansAsk();
   }
