@@ -447,7 +447,8 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
       totalsPanel('gold', 'SH', buildMatrix(options.assignments, options.seasonStart, true)) + '</div>'
     : '';
 
-  return '<div class="season-merge">' +
+  // Without totals (nothing published, or a guest) the Season panels sit in the middle (Roxanne, 8 Dec).
+  return `<div class="season-merge${totals ? '' : ' alone'}">` +
     `<div class="fp-head distribution"><span class="fp-title">Reward distribution</span>${options.pencil}</div>` +
     (totals ? '<div class="fp-head totals"><span class="fp-title">Alliance season totals</span></div>' : '') +
     (options.placesRow ? `<div class="fp-planning">${options.placesRow}</div>` : '') + distribution + totals + '</div>';

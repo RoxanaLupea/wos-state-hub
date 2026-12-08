@@ -49,6 +49,11 @@ Follows the standards; this file holds what is particular to Fortress.
 
 ## Phase
 
+- On a computer (her, 8 Dec, with the picture she approved): the three cards at their approved size (430px, the side
+  ones at 80%), close together in the middle, never stretched over the width; the arrows in the frame's edges. Tiles a
+  little smaller (56px at most) and more room between buildings (14px by 12px), "to make sure the alliance swaps are
+  clear". With no plan published for the season, no empty pills.
+
 - On a phone the way back to the phase being played sits under the card, at its left or right edge (the side the
   phase went off), and stays (her, 7 Dec: "just put them underneath", "align it to the left or the right").
 
@@ -166,4 +171,5 @@ Follows the standards; this file holds what is particular to Fortress.
   places rows sit over both sides so the totals drop with the Season panels; only the forts and strongholds scroll,
   the totals stay in view.
 - With no plan published for a season, Season shows only each fort's reward: no empty pills, no totals (her, 8 Dec),
-  on the computer and the phone. Planning always shows the alliances.
+  on the computer and the phone, the table centred on a computer ("did you miss the centered part?"). Planning always
+  shows the alliances.

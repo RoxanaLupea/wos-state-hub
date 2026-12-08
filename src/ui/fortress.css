@@ -304,12 +304,14 @@
 
 .fort-phase-row .fort-board:not(.glass) { --spots-width: 100%; }
 @media (min-width: 1000px) {
-  /* A carousel in the frame (Roxanne, 7 Dec; layout.md): the three cards over the 11 columns, 1rem apart; the arrows,
-     with the way back under them, in the edges. */
+  /* A carousel in the frame: the three cards at the size she approved, close together in the middle, never stretched
+     over the width (Roxanne, 8 Dec: "this is what i approved for forts ... how different is the version we have"); the
+     arrows, with the way back under them, in the edges. */
   .fort-phase-row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 0 var(--gutter);
+    grid-template-columns: repeat(3, auto); justify-content: center; align-items: center; gap: 0 22px;
     margin: 0;
   }
+  .fort-phase-card.before, .fort-phase-card.picked, .fort-phase-card.after { width: 430px; }
   /* Each arrow with the way back under it, as on the Transfers Timeline: the arrow in the middle of the cards' height,
      the tab hanging under it. */
   .fort-phase-side { display: flex; justify-content: center; position: absolute; top: 50%; width: var(--edge);
@@ -330,7 +332,8 @@
      buildings is tighter. Three cards side by side take the phone's pill size, so a building that changed hands keeps
      both pills in its column. */
   .fort-phase-row .fort-board:not(.glass) { --pill-width: 34px; --pill-text: 11px; gap: 8px; }
-  .fort-phase-row .fort-spots { --tile-size: clamp(40px, calc((100vh - 460px) / 4), 64px); gap: 10px 6px; }
+  /* Tiles a little smaller and more room between buildings, so a change of alliance reads clearly (her, 8 Dec). */
+  .fort-phase-row .fort-spots { --tile-size: clamp(40px, calc((100vh - 460px) / 4), 56px); gap: 14px 12px; }
   .fort-phase-row .fort-spot-holders { gap: 3px; }
   .fort-phase-row .fort-spot-arrow { font-size: 13px; }
 }
@@ -376,6 +379,7 @@
   .season-merge { display: grid; grid-template-columns: calc(var(--column) * 7 + var(--gutter) * 6) minmax(0, 1fr);
     grid-template-rows: 2.75rem auto minmax(0, 1fr); column-gap: var(--gutter); align-items: start; flex: 1 1 auto; min-height: 0; }
   .season-merge > .distribution { grid-column: 1; }
+  .season-merge.alone { grid-template-columns: calc(var(--column) * 7 + var(--gutter) * 6); justify-content: center; }
   .season-merge > .totals { grid-column: 2; }
   .season-merge > .fp-head { grid-row: 1; height: 2.75rem; display: flex; align-items: center; gap: 0.75rem; padding-left: 1rem; }
   /* While planning: the drafts and places over Season's area; both sides' panels start under them. */

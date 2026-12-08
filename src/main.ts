@@ -1038,7 +1038,8 @@ function fortressBoardMarkup(): string {
       previousAssignments: place.phase > 1
         ? fortAssignments.filter(one => one.season === place.season && one.phase === place.phase - 1)
         : [],
-      showsAlliances: !seesAsGuest(person),
+      // With no plan published for the season, the rewards only, no empty pills (Roxanne, 8 Dec).
+      showsAlliances: !seesAsGuest(person) && fortAssignments.some(one => one.season === place.season),
       isPlayedPhase: battleDay === playedDay, isSide, weekText: dayRangeText(battleDay - fortRunDays + 1, battleDay)
     });
   };
