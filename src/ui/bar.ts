@@ -394,9 +394,9 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
         ? `<span class="bar-stripe-end" data-end-minute="${part.endMinute}"` +
           (part.endMinute === piece.end ? ' data-at-bar-end="yes"' : '') +
           ` title="${escapeForPage(partName + ' · ' + spanText(part.startMinute, part.endMinute))}">` +
+          eventIcon(part.eventTypeId) +
           (eventTypeById(bar.eventTypeId)?.daysOnLineTwo
-            ? `<span class="bar-stripe-name">${escapeForPage(eventTypeShortName(part.eventTypeId))}</span>` : '') +
-          `${eventIcon(part.eventTypeId)}</span>`
+            ? `<span class="bar-stripe-name">${escapeForPage(eventTypeShortName(part.eventTypeId))}</span>` : '') + '</span>'
         : '') +
       (part.endMinute < piece.end ? barMark(part.endMinute, 'end-mark', partName + ' ends') : '');
   };
