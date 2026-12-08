@@ -188,7 +188,10 @@ file whenever something here changes. She tells you what to do next; do only tha
   timeline code taken back. Her, 19:17-19:18: "It has to be like round 1, then ... round 1 predictions, then the game. That's
   the 6th point ... use the same words you already used in the other one"; "or it's going to be round 1 and then
   elimination 1 or pinnacle 1": the game rows now read "Elimination 1/2/3", "Pinnacle 1/2", "Final" (on the preview;
-  "Match 1" was her other wording). LESSON: before building an element, open the event that already has it (the League)
+  "Match 1" was her other wording). Her, 19:19: "why the fuck a prediction is going past the elimination?": the line for a game ran
+  on past its row to under the next ROUND, because a ticket's end was placed after every row of its moment; fixed in
+  event-tree.ts orderRows (the end goes right after the first row of that moment), the League unchanged in the same
+  render. LESSON: before building an element, open the event that already has it (the League)
   and copy it; never design it again. Not as the League yet: no ticket icons on the calendar bar itself. Confirmed by her (8 Dec, 19:07): the prediction window for Elimination match 1 "is correct" (the
   guide's "from Round 2" is wrong). The later windows are confirmed by her too (19:16; notes/events/icefire-warhymn-league.md). Was: THE FOUR LATER TIMES ARE CLAUDE'S, from the pattern of the first two (each window ends when
   its match starts): she has to confirm them. The top bar's cutout and logo tabs are on the phone too on the preview
