@@ -2956,6 +2956,9 @@ function drawPage(app: HTMLElement): void {
   }
 
   const onAccount = person ? myAccountRow() : null;
+  // The alliance My alliance shows: the player's own, or the one an admin picked there.
+  const myAlliance = alliances.find(one => one.id === (viewedAllianceId() ?? view.myAllianceId)) ?? null;
+  const mainOfMine = myAlliance?.mainAllianceId ? alliances.find(one => one.id === myAlliance.mainAllianceId) ?? null : null;
   const bar = topBar({
     stateNumber: STATE_NUMBER,
     openPage: view.openPage,
@@ -2967,14 +2970,17 @@ function drawPage(app: HTMLElement): void {
     menuDot: submissionsDot() || availabilityDot(),
     eventTypeId: currentEventTypeId(),
     adminTab: comparesStates(person),
-    isGuest: seesAsGuest(person)
+    isGuest: seesAsGuest(person),
+    allianceLogo: myAlliance ? allianceLogoOf(myAlliance.tag) || (mainOfMine ? allianceLogoOf(mainOfMine.tag) : '') : null
   });
   // The open section's colour goes on the page's root, so the band, the page and any
   // pop-up over it all take it.
   document.documentElement.dataset.section = view.openPage;
+  // My alliance takes its alliance's own colour (Roxanne, 8 Dec: "my alliance will use the alliance logo and colours").
+  const allianceColour = view.openPage === 'alliance' ? myAlliance?.accentColor ?? mainOfMine?.accentColor ?? '' : '';
   document.documentElement.dataset.event = view.openPage === 'event' ? currentEventTypeId() ?? '' : '';
 
-  setPageColour('');
+  setPageColour(allianceColour);
   if (view.openPage === 'player') {
     app.innerHTML = bar + `<main class="page" data-section="player">${playerPage({
       signedIn: person !== null, stateNumber: STATE_NUMBER, profile: profileOptions(), adding: addOptions(),

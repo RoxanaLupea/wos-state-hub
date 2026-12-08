@@ -5,7 +5,7 @@ import { currentTimeMode, gameClockText, nowMinute } from '../calendar/time-mode
 import { playerPictureMarkup } from './broken-picture.ts';
 import { escapeForPage } from './escape.ts';
 import { logoSvg } from './logo.ts';
-import { eventIcon, imageUrl } from './event-icon.ts';
+import { eventIcon, imageUrl, siteImageUrl } from './event-icon.ts';
 import { eventTypeName } from '../data/catalog.ts';
 
 export interface SubPage {
@@ -161,21 +161,35 @@ export interface TopBarOptions {
   adminTab?: boolean;
   // Not signed in: only the sections a guest sees.
   isGuest?: boolean;
+  // The logo of the alliance My alliance shows, a picture's address, or null when it has none.
+  allianceLogo?: string | null;
 }
 
 // The Calendar's own logo; the other sections borrow their event's.
 const CALENDAR_LOGO_FILE = 'calendar';
-// The Calendar's full name when it is open (Roxanne, 8 Dec: "a better name for calendar made out of 2 words so it can
-// use white and blue, lowercase and uppercase"; "Event CALENDAR it is").
-const CALENDAR_FULL_NAME = 'Event Calendar';
+// The game's logo, the frozen globe: the State's and the Map's logo for now (Roxanne, 8 Dec: "the whiteout survival
+// logo with the globe").
+const GAME_LOGO_FILE = 'wos-logo';
+// A section's full name when it is open, in two words (Roxanne, 8 Dec: "a better name for calendar made out of 2 words
+// so it can use white and blue, lowercase and uppercase"; "Event CALENDAR it is"; "My ALLIANCE"; "State MAP"; "1458
+// state with the globe").
+function fullNameOf(page: Page, options: TopBarOptions): string | null {
+  if (page.id === 'calendar') return 'Event Calendar';
+  if (page.id === 'state') return `${options.stateNumber} State`;
+  if (page.id === 'map') return 'State Map';
+  if (page.id === 'alliance') return 'My Alliance';
+  return null;
+}
 
 // The open section is marked by its logo and its full name in its own colour, with the
 // line under it on the band's edge. A section with no logo of its own shows its name only.
 // A section's logo: the Calendar's own, or its event's; none for a section without one.
 function sectionLogo(page: Page, options: TopBarOptions): string {
   const eventTypeId = page.id === 'event' ? options.eventTypeId : page.eventTypeId ?? null;
-  return page.id === 'calendar' ? `<img class="event-icon" src="${escapeForPage(imageUrl(CALENDAR_LOGO_FILE))}" alt="">`
-    : eventTypeId ? eventIcon(eventTypeId) : '';
+  const picture = page.id === 'calendar' ? imageUrl(CALENDAR_LOGO_FILE)
+    : page.id === 'state' || page.id === 'map' ? siteImageUrl(GAME_LOGO_FILE)
+    : page.id === 'alliance' ? options.allianceLogo ?? '' : '';
+  return picture ? `<img class="event-icon" src="${escapeForPage(picture)}" alt="">` : eventTypeId ? eventIcon(eventTypeId) : '';
 }
 
 // A section that is not open: on a computer only its logo (Roxanne, 8 Dec: "just logos and the selected one gets the
@@ -188,12 +202,13 @@ function closedTab(page: Page, label: string, options: TopBarOptions): string {
 function openTab(page: Page, options: TopBarOptions): string {
   const eventTypeId = page.id === 'event' ? options.eventTypeId : page.eventTypeId ?? null;
   const logo = sectionLogo(page, options);
-  const name = eventTypeId ? eventTypeName(eventTypeId) : page.id === 'calendar' ? CALENDAR_FULL_NAME : page.label;
+  const fullName = fullNameOf(page, options);
+  const name = eventTypeId ? eventTypeName(eventTypeId) : fullName ?? page.label;
   // Some sections write their name in two parts (Roxanne, 24 Nov): the first word as it is in the second colour, the
   // last in capitals in the first colour. "State TRANSFER", "Frostdragon TYRANT", "Event CALENDAR" and, the same way
   // from 8 Dec ("let's do the same for fortress battles"; it was "FORTRESS Battles"), "Fortress BATTLES".
   const firstSpace = name.indexOf(' ');
-  const inTwoParts = page.id === 'transfers' || page.id === 'calendar' || page.id === 'fortress' || eventTypeId === 'tyrant';
+  const inTwoParts = page.id === 'transfers' || page.id === 'fortress' || eventTypeId === 'tyrant' || fullName !== null;
   if (firstSpace > 0 && inTwoParts) {
     const first = name.slice(0, firstSpace);
     const rest = name.slice(firstSpace + 1);
