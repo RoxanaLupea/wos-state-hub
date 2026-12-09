@@ -153,6 +153,14 @@ file whenever something here changes. She tells you what to do next; do only tha
   PROFILE, her 22:09 after the pictures: she likes the skill picked with the Lvl. line; "I need us to be able to
   expand the arena team with the gear for each hero. So actually, let's figure out first how we're gonna split this
   page." NEXT: settle the page's split with her (the heroes' gear first), then build.
+  PROFILE LAYOUT, her 22:25 (after the profile on the 18 columns, 22:21): "the arena team in its own card, probably on
+  the right": each hero a row, top to bottom, "with the 4 gears and the widget"; on the left troops (3), leaderboards
+  "3 per row" (3 rows), Labyrinth stages 3 per row (2 rows), top to bottom. New on the profile: their time zone
+  ("select a time zone or just tell us a country"), their birthday "with or without the date", and she asked what
+  else a profile usually has. Checked (database, 9 Dec): 3,832 heroes of 775 players; every hero has its widget
+  (exclusive_gear: name, level; 2,909 above 0); 3,358 have all 4 gear pieces (slot Helmet / Gloves / Armor / Boots,
+  name, quality common to mythic, enhancement_level, refine_level, gear_level, red); no gear pictures in the data.
+  accounts already has display_timezone and language (text), not used by the site.
   The profile (item 1, first part) is built in the working copy on preview, not committed (shown to her 22:08): the row under
   the troops gone, the skill hexagon on the profile's troop picture (the lists' own, skillBadge in invite-row.ts),
   the widget line gone, the skill picked with the account kind's line.
