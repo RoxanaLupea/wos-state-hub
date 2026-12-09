@@ -196,8 +196,9 @@ file whenever something here changes. She tells you what to do next; do only tha
     column too"), pushed 16:45. The titles inside event panels were not looked at.
     Her, 16:19: "--:--": a time not set reads --:-- in the alliance card, in place of the dash (pushed to the
     preview 16:35; Claude's reading of her message, told to her).
-    Logos: asked whether the six picture files go live now so logo_file can be set (the database is shared); her:
-    "Not necessarily. Let's define." Not understood yet; come back to it after the tabs.
+    Logos, DECIDED by her, 16:23: "we'll add them when we get the preview on main". AT THE RELEASE: once the six
+    picture files are live, set alliances.logo_file (sky.png, ruu.png, dvl-academy.png, top-academy.png,
+    sky-academy.png, jsv.png), with her as updated_by. Until then the preview shows their letter tiles.
     Logos (9 Dec): RUU, SKY, and the academies top, dvl, abc and JSV, from her; cut, on the preview's branch (not
     pushed), listed in notes/crops.md. alliances.logo_file is NOT set for the six: the database is shared with the
     live site, which does not have the files yet. Ask her when the Overview is pushed.
