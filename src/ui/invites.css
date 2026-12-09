@@ -56,16 +56,7 @@
 .inv .vals i:not(.in-card *) {font-style: normal; font-size: 0.625rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); line-height: 0.6875rem; }
 .inv .vals b:not(.in-card *) {font-size: 0.9375rem; font-weight: 800; color: var(--text); line-height: 1.0625rem; }
 .inv .vals b.hot:not(.in-card *) {color: var(--danger); }
-:is(.inv .sk.l3:not(.in-card *), .pp .sk.l3) {--sk1: #FF7A66; --sk2: #E8322A; --sk3: #BE1E1E; --skr1: #FFD9D2; --skr2: #E58A80; }
-:is(.inv .sk.l2:not(.in-card *), .pp .sk.l2) {--sk1: #FF9A45; --sk2: #F05A1E; --sk3: #D8401A; --skr1: #FFE2C7; --skr2: #EC9B5E; }
-:is(.inv .sk.l1:not(.in-card *), .pp .sk.l1) {--sk1: #FFD266; --sk2: #F5AE1F; --sk3: #EB9614; --skr1: #FFF5DC; --skr2: #F2CF86; }
-:is(.inv .sk.l0:not(.in-card *), .pp .sk.l0) {--sk1: #B99CF6; --sk2: #8D66E2; --sk3: #7149CF; --skr1: #F3ECFF; --skr2: #BCA8EE; }
-:is(.inv .sk:not(.in-card *), .pp .sk) {position: absolute; left: -2px; bottom: 1px; width: 0.8125rem; height: 0.90625rem; display: flex; align-items: center; justify-content: center; background: linear-gradient(var(--skr1), var(--skr2)); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); filter: drop-shadow(0 1px 0.09375rem rgba(0,0,0,.5)); }
-:is(.inv .sk:not(.in-card *), .pp .sk)::before {content: ''; position: absolute; inset: 0.075rem; background: radial-gradient(circle at 50% 38%, var(--sk1), var(--sk2) 58%, var(--sk3)); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
-/* The digit sits in the middle of the hexagon at any size: its text box is trimmed to the digit's own height (cap
-   height to baseline), so centring the box centres the digit itself, not the font's room for accents and tails
-   (Roxanne, 9 Dec: "Why are we not creating a hexagon with a centered item in it"). */
-:is(.inv .sk b:not(.in-card *), .pp .sk b) {position: relative; text-box: trim-both cap alphabetic; font-size: 0.53125rem; font-weight: 900; line-height: 1; color: #FFFFFF; text-shadow: 1px 0 0 #4A1A0C, -1px 0 0 #4A1A0C, 0 1px 0 #4A1A0C, 0 -1px 0 #4A1A0C; }
+:is(.inv .sk:not(.in-card *), .pp .sk) {position: absolute; left: -2px; bottom: 1px; width: 0.8125rem; height: 0.90625rem; filter: drop-shadow(0 1px 0.09375rem rgba(0,0,0,.5)); }
 .inv .con:not(.in-card *) {display: flex; align-items: center; gap: 0.5rem; }
 .inv .via:not(.in-card *) {font-size: 0.8125rem; font-weight: 700; color: var(--text-muted); }
 .inv .tag:not(.in-card *) {font-size: 0.75rem; font-weight: 800; letter-spacing: .06em; color: var(--c); padding: 0.1875rem 0.5rem; border-radius: 62.4375rem; background: color-mix(in srgb, var(--c) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent); }

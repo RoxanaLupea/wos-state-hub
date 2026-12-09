@@ -195,6 +195,13 @@ function receivedStar(options: RowOptions): string {
     `<span class="tip${options.received.open ? ' shown' : ''}">${escapeForPage(note)}</span></span>`;
 }
 
+// The hexagon at a troop's corner: an Exalted troop's skill level, 0 included, and nothing when the player set none.
+// One picture per level, its digit drawn in the exact middle (tools/images/make-skill-hexagons.py), for every list of
+// players and for the profile.
+export function skillBadge(level: number | null | undefined): string {
+  return level !== null && level !== undefined ? `<img class="sk" src="${imageUrl('troops/skill-' + level + '.svg')}" alt="Skill ${level}">` : '';
+}
+
 // The three troop types as the game draws them: tier picture, FC badge and Exalted skill level.
 // One drawing for every list of players (Invites, Records, Attendance).
 export function troopIcons(invite: Invite): string {
@@ -205,8 +212,7 @@ export function troopIcons(invite: Invite): string {
     // player set 0, nothing when they set nothing. The tier is already in the game's picture, in Roman numerals
     // (Roxanne, 9 Dec: "the only real change to this is not showing any skill level if not set and for those who
     // have t12 but no skills they can set 0 but we don't display the 0 if it is not set").
-    const level = troop.tier >= 12 ? invite.skills[kind] : null;
-    const badge = level !== null && level !== undefined ? `<span class="sk l${level}"><b>${level}</b></span>` : '';
+    const badge = skillBadge(troop.tier >= 12 ? invite.skills[kind] : null);
     return `<span class="tp" title="${word}"><img class="p" src="${imageUrl(troopFile(kind, troop.tier))}" alt="">` +
       (troop.fc ? `<img class="f" src="${imageUrl('troops/fc' + troop.fc)}" alt="FC${troop.fc}">` : '') + badge + '</span>';
   }).join('');
