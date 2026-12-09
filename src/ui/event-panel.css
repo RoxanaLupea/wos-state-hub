@@ -265,8 +265,6 @@
 .reward-tile.no-picture:has(.tile-top)::after { top: 24%; }
 .reward-tile .tile-top { position: absolute; top: 0; left: 0; right: 0; padding: 1px 0 0.125rem; text-align: center; font-size: 0.4375rem; font-weight: 700; line-height: 1;
   color: #fff; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)); }
-/* Amounts lighter and smaller than the game's heavy outlined ones, which read too
-   thick at these sizes. */
 /* A number drawn over an item's picture: the amount on a tile, the line at its top, the amount on a wish or an
    ingredient. One definition for all of them. Each digit has a dark outline, a fifth of the number's own size, drawn
    behind the digit, and a shadow under it, so it stands off any picture; both are measured from the number, so they
