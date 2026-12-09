@@ -193,14 +193,18 @@ function receivedStar(options: RowOptions): string {
     `<span class="tip${options.received.open ? ' shown' : ''}">${escapeForPage(note)}</span></span>`;
 }
 
-// The three troop types as the game draws them: tier picture, FC badge and Exalted skill level.
+// The three troop types as the game draws them: tier picture, FC badge, and the Exalted skill level or the tier.
 // One drawing for every list of players (Invites, Records, Attendance).
 export function troopIcons(invite: Invite): string {
   return TROOP_ORDER.map(([kind, word]) => {
     const troop = invite.troops[kind];
     if (!troop) return `<span class="tp empty" title="${word}"></span>`;
-    const level = troop.tier >= 12 ? invite.skills[kind] : null;
-    const badge = level !== null && level !== undefined ? `<span class="sk l${level}"><b>${level}</b></span>` : '';
+    // The mark at the troop's corner: an Exalted troop's skill level once it is set; otherwise the troop's tier
+    // (T10, T11, T12), never a 0 (Roxanne, 9 Dec: "If someone did not set their skill, they are not at a 0 ... only
+    // exalted troops have those levels for skills"; "We write T12 for 0").
+    const level = troop.tier >= 12 ? Number(invite.skills[kind]) || 0 : 0;
+    const badge = level > 0 ? `<span class="sk l${level}"><b>${level}</b></span>`
+      : `<span class="sk tier"><b>T${troop.tier}</b></span>`;
     return `<span class="tp" title="${word}"><img class="p" src="${imageUrl(troopFile(kind, troop.tier))}" alt="">` +
       (troop.fc ? `<img class="f" src="${imageUrl('troops/fc' + troop.fc)}" alt="FC${troop.fc}">` : '') + badge + '</span>';
   }).join('');
