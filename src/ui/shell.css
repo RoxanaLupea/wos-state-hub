@@ -468,8 +468,9 @@
   /* The tabs' and titles' words keep one size on every page and every screen (Roxanne, 8 Dec). */
   .section-tab { padding: 0.25rem 0.125rem; font-size: 0.875rem; border-bottom-width: 0.125rem; }
 
-  /* The title row: the calendar's toolbar. */
-  .page > .toolbar { height: 2.75rem; min-height: 2.75rem; padding: 0 0 0 1rem; align-items: center; column-gap: 0.75rem; }
+  /* The title row: the calendar's toolbar. Its title starts on column 1, like the tabs and the cards (Roxanne, 9 Dec:
+     "Titles start at the same column too"). */
+  .page > .toolbar { height: 2.75rem; min-height: 2.75rem; padding: 0; align-items: center; column-gap: 0.75rem; }
   .page > .toolbar > * { column-gap: 0.75rem; }
   .page > .toolbar .period-title { font-size: 0.875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
     color: var(--section); line-height: 1; }
