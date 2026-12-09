@@ -1251,18 +1251,30 @@ function fortPlansBar(current: number): string {
 function fortDraftsPick(): string {
   const wordsOf = (draft: FortDraft) => (draft.title || 'Draft') + (draft.isShared ? '' : ' (private)');
   const open = openFortDraft();
+  // The season's published plan is a choice only when there is one (Roxanne, 9 Dec: "if we have nothing we show
+  // nothing").
+  const hasPlan = fortSeasonHasPlan(fortPlans.season);
   // The site's pop-up pick (battle-common.css, as the Invites status), not the device's list (Roxanne, 9 Dec: "make
   // the dropdown in the site style not windows98").
   const choice = (value: string, words: string, picked: boolean) =>
     `<button type="button" class="bt-opt${picked ? ' on' : ''}" role="menuitemradio" aria-checked="${picked}"` +
     ` data-fort-draft-choose="${value}"><span class="bt-ow"><span>${escapeForPage(words)}</span></span>${picked ? TICK : ''}</button>`;
+  // Nothing published and no draft yet: nothing to pick from, only a draft to start.
+  if (!open && !hasPlan) {
+    return '<button type="button" class="text-input fp-draft-pick" data-fort-draft-choose="new">+ New draft</button>';
+  }
   return '<span class="bt-pick-at fp-draft-pick-at">' +
     `<button type="button" class="text-input opens-list fp-draft-pick" data-fort-draft-open aria-haspopup="menu"` +
     ` aria-expanded="${view.fortDraftsOpen}" aria-label="Draft">${escapeForPage(open ? wordsOf(open) : 'Season plan')}</button>` +
     (view.fortDraftsOpen ? '<div class="bt-pick" role="menu">' +
-      choice('', 'Season plan', fortPlans.open === null) +
+      (hasPlan ? choice('', 'Season plan', fortPlans.open === null) : '') +
       (fortPlans.drafts ?? []).map(draft => choice(String(draft.id), wordsOf(draft), fortPlans.open === draft.id)).join('') +
       choice('new', '+ New draft', false) + '</div>' : '') + '</span>';
+}
+
+// Whether anything is published for a season.
+function fortSeasonHasPlan(season: number | null): boolean {
+  return fortAssignments.some(one => one.season === season);
 }
 
 // What can be done with the open draft, beside the drop-down.
@@ -1459,6 +1471,10 @@ function fortressSeasonMarkup(): string {
     const shown = fortPlans.planning && fortPlans.season !== null ? fortPlans.season : place.season;
     const firstDay = shown === place.season ? null : fortBattleDayOf(shown, 1);
     const seasonStart = firstDay === null ? place.seasonStart : fortPlaceOf(firstDay).seasonStart;
+    // With nothing published there is no plan to show, so planning opens on a draft when there is one.
+    if (fortPlans.planning && fortPlans.open === null && !fortSeasonHasPlan(shown) && fortPlans.drafts?.length) {
+      fortPlans.open = fortPlans.drafts[0].id;
+    }
     const open = fortPlans.planning ? openFortDraft() : null;
     // The season's own plan has no places of its own: the site's order stands for them.
     const places = fortPlans.planning ? resolvedPlaces(open) : {};
