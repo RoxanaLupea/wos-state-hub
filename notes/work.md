@@ -137,6 +137,17 @@ file whenever something here changes. She tells you what to do next; do only tha
   4. Asked, no answer yet: the eight places' pickers as the site's pop-up; the long alliance names cut with "..."
      and JSV's tag colour on the State cards.
   5. The 18 columns: State's Results and Leaderboards, then the other pages, each shown to her first.
+     Her, 20:07 (9 Dec): "only those at 18 columns are ok since that's what we're using now": only the pages on the
+     18 columns (Calendar, Fortress, State's Alliances) are settled; every page still on the 12 columns (Invites,
+     Records and the rest) is not, whatever was settled for it before. Measured on her laptop window (1864): the
+     18-column pages start at 105, Invites and Records at 224 (their 12-column column 1).
+  6. Asked 19:56 to 20:00 (her question: "what's wrong with the packs with 5 on a row? do we need to make 4 the max
+     and show 3 rows?"): only packs of exactly 5 and of 10 have 5 to a line (event-panel.ts perLine), and on the
+     phone they are the only cards with the limit and price under the items. With 4 the max: 10 is 4, 4, 2 and 5 is
+     3 and 2, price on the right on every card. ASKED, no answer yet: is the price under the items her problem.
+  The profile (item 1, first part) is built in the working copy on preview, not committed or shown: the row under
+  the troops gone, the skill hexagon on the profile's troop picture (the lists' own, skillBadge in invite-row.ts),
+  the widget line gone, the skill picked with the account kind's line.
   DATABASE CHANGES OF 9 DEC (all on her yes): alliances.is_main; the alliance times of the 8 Dec message and JSV;
   logo_file for six alliances; transfer_invites.status also accepts not_ready (supabase/invite-status-not-ready.sql).
 
