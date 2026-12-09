@@ -169,6 +169,8 @@ file whenever something here changes. She tells you what to do next; do only tha
     row and each academy stands under its own main (littledvl under DVL, TOPacademy under TOP); on the phone the
     four mains, then the academies, then the others (the phone's order is Claude's reading). JSV has no main: drawn
     after everything, in a row of its own from the left. ASKED 9 Dec 15:30: where JSV goes.
+    Her, 15:06: "abc is SKY academy"; "add it without times": in the trial a main alliance's academy has its card
+    even without times (abc under SKY, with the card's own line "No event times of its own yet."). Shown 15:40.
     Logos (9 Dec): RUU, SKY, and the academies top, dvl, abc and JSV, from her; cut, on the preview's branch (not
     pushed), listed in notes/crops.md. alliances.logo_file is NOT set for the six: the database is shared with the
     live site, which does not have the files yet. Ask her when the Overview is pushed.
