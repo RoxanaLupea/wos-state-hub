@@ -308,6 +308,13 @@ file whenever something here changes. She tells you what to do next; do only tha
     the digit's ink is centred in the hexagon (measured pixel by pixel: 3.9 above, 4.0 below; it was 1.4px low).
     Seen by Claude and told to her: the game's own troop picture already carries the tier in Roman numerals, so it
     now shows twice side by side. ASKED: keep the hexagon with the numeral, or show no hexagon when no skill is set.
+    SETTLED, her, 18:01 to 18:03: Roman numerals in the hexagon were "confusing"; then "wait, I am crazy"; "we are
+    already writing it with the numerals, so the only real change to this is not showing any skill level if not
+    set and for those who have t12 but no skills they can set 0 but we don't display the 0 if it is not set".
+    Pushed to the preview 20:45: the tier hexagon and the plate are gone (the game's picture carries the tier); the
+    skill hexagon shows only when a level is set, 0 included. The 0s on the alliance members came from main.ts
+    troopsOfAccount turning "not set" into 0: it now keeps it as not set (also the "Skill N" word on the
+    availability lists). The digit stays centred in its hexagon. Tested: Invites and alliance members.
     STILL TO BUILD from this note: the profile (the exalted / skill level row goes, the badge carries it; the
     widget level goes; the skill picked with the account kind's pick); a member's picture opens their profile
     everywhere, no arrow; the link mark for people with a linked account.
