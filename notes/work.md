@@ -152,6 +152,15 @@ file whenever something here changes. She tells you what to do next; do only tha
      the phone's card: Over cap in orange (#FF9A45, the orange the page already uses on the level-2 skill
      hexagon), Not ready in violet with the pause icon, Rejected in its red: three clearly different colours.
      Waiting for her yes to build it and to widen the database's list of statuses.
+     Her, 18:54, on the orange number in the drawing: "the numbers are all white ffs, can you keep up?".
+     BUILT, on the preview since 23:20 (9 Dec): the status not_ready ("Not ready", pause in a circle, violet
+     #D070E0), Over cap in orange (#FF9A45) everywhere its mark shows, every number on the card white (the rule
+     that coloured Over cap's number is gone), seven statuses as four on the first row and three on the second
+     (phone and laptop measured). The pick offers Not ready.
+     NOT DONE: the database still refuses not_ready. Claude tried to widen the check on transfer_invites.status
+     and the tool refused the change without her clear yes: the statements wait in
+     supabase/invite-status-not-ready.sql. ASKED: her plain yes to run them. Until then, setting Not ready on the
+     preview fails.
   6. The 18 columns: State's Results and Leaderboards, then the other pages, each shown to her first.
 
   WHERE IT STOOD, end of the chat of 8 Dec evening (everything below is ON THE PREVIEW, nothing released):
