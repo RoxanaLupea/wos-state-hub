@@ -1914,10 +1914,14 @@ function managerChangeable(date: string): boolean {
 }
 
 function invitesContext(): InvitesContext {
+  // The state's players by their ID, with the alliance each is in: a listed player found here has transferred.
+  const here = new Map((statePlayers() ?? []).filter(one => !one.isAlliance).map(one => [one.id, one.alliance ?? '']));
   const roles = person ? person.roles : [];
   const leads = !!person && (isAdmin(person) || roles.some(one => one.role === 'alliance_manager'));
   const myIds = new Set(myGameAccounts().map(one => String(one.in_game_id ?? '')));
   return {
+    arrivedAt: invite => here.get(invite.playerId) ?? (invite.state === Number(STATE_NUMBER) ? '' : null),
+    joinedTagOf: playerId => here.get(playerId) ?? '',
     now: Date.now(),
     dates: allTransferDates(),
     transfers, invites,
