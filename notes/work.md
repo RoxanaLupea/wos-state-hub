@@ -112,7 +112,22 @@ file whenever something here changes. She tells you what to do next; do only tha
   monitor. NEXT: the review's 9 points, each fixed once at the one size, and its open question on the calendar's
   way back; then the top bar's width, Fortress Phase's side cards cut on the laptop. The review's 9 points and its open question on the
   calendar's way back come after.
-  WHERE IT STANDS, end of the chat of 8 Dec evening (everything below is ON THE PREVIEW, nothing released):
+  WHERE IT STANDS, 9 Dec 21:00 (the detail of each line is further down, under 9 Dec). Everything built today is ON
+  THE PREVIEW (last commit b17b7f9), nothing released; only the phone's Season view is not (branch season-phone,
+  not accepted). What she asks to be built goes to the preview at once: she checks it there.
+  NOT BUILT YET, in her order of asking:
+  1. Her note of 17:48: the profile (the exalted / skill level row goes, the widget level goes, the skill picked
+     with the account kind's pick); a member's picture opens their profile everywhere, no arrow; the link mark for
+     people with a linked account.
+  2. Draft names typed in place for the battle plan's drafts too (Fortress has it).
+  3. The published fort plan shown by its draft's name: the database must remember which draft was published
+     (a new column: her yes still needed).
+  4. Asked, no answer yet: the eight places' pickers as the site's pop-up; "Rejected" renamed (Claude suggested
+     "Not transferred"); the long alliance names cut with "..." and JSV's tag colour on the State cards.
+  5. At the release: set alliances.logo_file for the six logos.
+  6. The 18 columns: State's Results and Leaderboards, then the other pages, each shown to her first.
+
+  WHERE IT STOOD, end of the chat of 8 Dec evening (everything below is ON THE PREVIEW, nothing released):
   - The 18 columns ("1+12+4+1") on the Calendar and Fortress only; the size rule's design width 116.5rem everywhere.
   - Top bar: logo tabs, the open one named in the cutout, phone too; names Event CALENDAR, Fortress BATTLES, State
     TRANSFER, 1458 STATE, State MAP, My ALLIANCE (alliance's logo and colour), first word white.
