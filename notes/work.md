@@ -173,6 +173,12 @@ file whenever something here changes. She tells you what to do next; do only tha
   show at state level "the spikes for all the times the state needs". The events with alliance-set times are in
   notes/standards/alliance-times.md (Bear, Crazy Joe, Mercenaries, Foundry, Canyon, TAL legions); SvS keeps its own
   per-battle question (availability-ask.ts).
+  DECIDED, her 22:40 to 22:44: "only a preference for us to be able to see what our members all together would
+  prefer"; two answers per player, weekdays and weekend (her: people working in the week cannot do their weekend
+  times), each an ideal band inside a can-do band (the SvS slider reused over 24 hours, their own time); counted
+  per 15 minutes in UTC, per alliance (roster) and for the state, with how many answered; best time = the event's
+  length covered by the most, ideal first (Claude's proposal, her "I like this"). It goes on "a tab in the state,
+  like for statistics", "only visible to our force. 4." (read as R4s; asked).
   The profile (item 1, first part) is built in the working copy on preview, not committed (shown to her 22:08): the row under
   the troops gone, the skill hexagon on the profile's troop picture (the lists' own, skillBadge in invite-row.ts),
   the widget line gone, the skill picked with the account kind's line.
