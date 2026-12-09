@@ -96,6 +96,8 @@ already does it and reuse it as it is.
 
 - Say what you are about to do while working; never work silently for minutes.
 - When she sends an example, follow it closely.
+- When a change alters how an element looks, send her a picture of the changed element with the message, even when
+  it goes to the preview (her, 9 Dec, on the skill hexagon: "you should share the item ... Why are you not sharing?").
 - When she points out a problem, or asks how something should work or where it goes, ask how she wants it before
   building: she usually has the idea.
 - When she asks for a standard to be applied, apply it to every case it covers.
