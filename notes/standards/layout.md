@@ -114,7 +114,8 @@ Her decisions on the frame (7 Dec), in her words; the details marked open are st
   CHANGED 9 Dec for the tabs (her, on State: "is it aligned with the card or not?"; "Can we start all of them at the
   same column?"): the tabs' words start on column 1 itself, where the cards start, on every computer page; the
   first tab grows from its left edge when open, so its word stays on the column. The 1rem inset was Claude's, never
-  approved. The Calendar's month title still starts 1rem in (asked 9 Dec).
+  approved. Titles too (her, 9 Dec: "Titles start at the same column too"): the title row (the Calendar's month
+  title) starts on column 1. Rule: on a computer the tabs, the titles and the cards all start on column 1.
   The generic for controls is the calendar's and Invites', not an older page's (her question, 7 Dec: "Is svs the
   approved generic one or calendar and invites?"): an element reused from an older page (the SvS drafts bar) keeps its
   parts but takes the calendar's size and spacing, and its actions end where its area ends.
