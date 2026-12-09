@@ -128,6 +128,28 @@ file whenever something here changes. She tells you what to do next; do only tha
   Fortress Phase, the moving background and the fades on every page, the Calendar scrolled (not testable in the
   render, its copy has too few events). NEXT: what she finds there; then Fortress Season onto the 18 columns, shown
   to her before it is built, then the other pages one by one. (The work was done on the branch lead-buffs-list.)
+  - 9 Dec, 07:00 to 14:10, Fortress Season on the 18 columns and the tiles (pushed to the preview 9 Dec 14:10):
+    * The split stays 12 + 4 (her: "12 plus 4 looks good").
+    * The reward table is one simple table for the whole season, the planning spreadsheet's job (her: "forts and
+      strongholds in the same table without the solid header, just a simple table"; "we need to be able to plan for
+      the entire season, and having all the forts in the same table and seeing all of them is important. But it's also
+      important for them to be visible enough so we don't struggle when we plan"): 12 forts, a line, 4 strongholds, a
+      plain row of phases; all 16 rows on screen on the laptop and the monitor, the tile sized from the window's
+      height (fortress.css .fp.season-whole; the 13.5rem and the tags' size are Claude's). No fade at its lower edge.
+    * Planning on one row (her: "can't we do all of that on only one row, and instead of like writing all the names of
+      the drafts, we just put a drop down?"): Current / Next, 1ST / TAG (her: "first or tag instead of DVL", "I meant
+      TAG"), the drafts' drop-down ("Season plan", each draft, "+ New draft"; main.ts fortDraftsPick), Share, Publish,
+      Delete, Cancel, Save. The places' pickers sit above the totals, two rows of four (Claude's suggestion, built
+      after her "Okay"). Check: tools/render/season-check.py (as an owner).
+    * The totals: a tint over the whole card glowing from the top-left corner, no header band, "Fort" written out,
+      the gold with more orange (her words in fortress.css). Whether the phone keeps solid bands: she decides later.
+    * Every tile on the site: the numbers have an outline and a shadow sized from the number (her: "very, very
+      visible", "it has to scale with the number", "we want this outline to be everywhere"), and the tile's own
+      colour is deeper at its top with no black band (her pick: "I like the second"; "that applies to everything
+      with or without a label at the top"). One definition: event-panel.css .reward-tile.
+    * NOT on the preview: the phone's Season in the new view, a trial on the branch season-phone (she saw it and
+      asked for "Phase 1" on one line, done there; no ok yet). It now differs from the computer's single table.
+    NEXT: State onto the 18 columns (her: "we can continue with state").
   - 9 Dec, 04:00 to 06:30, from her phone on the preview (pushed 9 Dec 06:30):
     * "Phase 8" lay over the SH 1 tile: Claude's stray bracket in fortress.css had switched off the phone's rule.
     * "The tabs are somewhere in a wrong position in the leaderboard": that page scrolls inside itself, so the held
