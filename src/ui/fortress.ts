@@ -175,15 +175,14 @@ export function phaseHead(
 // "Season N • Phase N" under the tabs, over every fortress, four to a line, and the
 // strongholds on a line of their own. A building shows
 // the game's name for the fort, its reward in its tile with the amount and the reward's
-// name on two lines, and the alliance its reward counts for. Academies are not shown:
-// a fort an academy holds counts for its main alliance.
+// name on two lines, and the alliance that holds it, an academy as itself (Roxanne, 9 Dec:
+// "main is 1ST and academy is 1st").
 export function fortressBoard(options: FortressBoardOptions): string {
   const mainHolderOf = (assignments: FortAssignment[]) => {
     const holders = new Map<string, Alliance>();
     for (const one of assignments) {
       const holder = allianceById(one.allianceId);
-      const main = holder?.mainAllianceId ? allianceById(holder.mainAllianceId) ?? holder : holder;
-      if (main) holders.set(one.fort, main);
+      if (holder) holders.set(one.fort, holder);
     }
     return holders;
   };
@@ -230,8 +229,6 @@ export function fortressBoard(options: FortressBoardOptions): string {
 }
 
 export interface SeasonTableOptions {
-  // Each building reads as whoever holds it, an academy as itself (1st, dvl), not as its main alliance.
-  showsAcademies?: boolean;
   // While planning, over both sides: the drafts and a plan's places (planPlaces), so the Season panels and the totals
   // drop together (Roxanne, 8 Dec: "I need the totals to also be lower, like the whole thing to drop lower").
   // While planning with a draft open: the places' pickers, shown above the totals.
@@ -272,9 +269,9 @@ function seasonCell(options: SeasonTableOptions, held: Map<string, FortAssignmen
   const isNow = phase === options.playedPhase;
   const one = held.get(fort + '|' + phase);
   const holder = one ? allianceById(one.allianceId) : undefined;
-  // Academies are not shown: a fort an academy holds counts for its main alliance. While planning they are, so a
-  // main and its academy are told apart (Roxanne, 9 Dec: "didn't we say main is 1ST and academy is 1st?").
-  const main = !options.showsAcademies && holder?.mainAllianceId ? allianceById(holder.mainAllianceId) ?? holder : holder;
+  // A building reads as whoever holds it, an academy as itself (1st, dvl), never as its main alliance (Roxanne, 9 Dec:
+  // "didn't we say main is 1ST and academy is 1st?"); only the totals count an academy for its main.
+  const main = holder;
   const reward = fortRewardOf(fort, phase, battleDayOf(options.seasonStart, phase));
   return `<td class="${isNow ? 'now' : ''}">` +
     `<div class="fort-spot${options.editing ? ' editable' : ''}"` + editingAttributes(options.editing, phase, fort) + '>' +

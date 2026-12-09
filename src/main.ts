@@ -1482,7 +1482,6 @@ function fortressSeasonMarkup(): string {
     const ours = alliancesStillHere(alliances).slice().sort((left, right) => left.sortOrder - right.sortOrder);
     return seasonPlanPage({
       ...options, seasonNumber: shown, seasonStart, pencil: fortPlansBar(current),
-      showsAcademies: fortPlans.planning,
       playedPhase: played.season === shown ? played.phase : null,
       showsAlliances: !seesAsGuest(person) && (Boolean(open) || fortAssignments.some(one => one.season === shown)),
       assignments: open ? draftAssignments(open, shown)
