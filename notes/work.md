@@ -249,6 +249,9 @@ file whenever something here changes. She tells you what to do next; do only tha
       39px on the laptop), so the pill looked squeezed beside it. Pushed to the preview 18:20: the Season's pill
       3.25rem wide (was 2.875), 0.625rem from the reward (was 0.375); both values Claude's; viewing and planning,
       laptop and monitor; nothing else moved (measured).
+      Her, 17:18: "did you remove the arrow? I would too, but clicking on one should still open my alliance
+      options, mains, academies, others". Pushed 18:35: the pill has no arrow while planning and is back to its own
+      width (2.875rem), its tag centred; a click still opens the choices; the 0.625rem to the reward stays.
     - Still open, asked twice: the eight places' pickers as the site's pop-up.
     Logos, DECIDED by her, 16:23: "we'll add them when we get the preview on main". AT THE RELEASE: once the six
     picture files are live, set alliances.logo_file (sky.png, ruu.png, dvl-academy.png, top-academy.png,
