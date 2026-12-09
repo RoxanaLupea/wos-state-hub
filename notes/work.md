@@ -112,7 +112,35 @@ file whenever something here changes. She tells you what to do next; do only tha
   monitor. NEXT: the review's 9 points, each fixed once at the one size, and its open question on the calendar's
   way back; then the top bar's width, Fortress Phase's side cards cut on the laptop. The review's 9 points and its open question on the
   calendar's way back come after.
-  WHERE IT STANDS, 9 Dec 21:00 (the detail of each line is further down, under 9 Dec). Everything built today is ON
+  WHERE IT STANDS, end of the chat of 9 Dec (the detail is right under this block and further down, under 9 Dec).
+  Everything built on 9 Dec is ON THE PREVIEW (last commit 0774a29), nothing released except the six logo pictures,
+  which are live with their names saved. Only the phone's Season view is not on the preview (branch season-phone,
+  not accepted).
+  How she works, learned again on 9 Dec: what she asks to be built goes to the preview at once, she checks it
+  there; when she points at a problem, bring a drawn proposal, not a decision and not an open question; read the
+  standard (notes/standards) before proposing anything it covers; show the element asked about, not a whole page.
+  ON THE PREVIEW from 9 Dec: the State page (Alliances with every alliance's card, Results, Leaderboards tabs); tabs,
+  titles and cards starting on column 1; Fortress Season (one table, centred when nothing is published, drafts'
+  pick in the site's style, draft names typed in place and written by Save, 1ST / TAG turning tags into places,
+  academies shown as themselves, pills without arrows, the lowest rows opening their choices upward); Invites (a
+  player already in 1458 reads Transferred with the alliance they joined; the Not ready status, Over cap in
+  orange, four statuses on the card's first row, all numbers white); troops (a skill level only when one is set).
+  NOT CONFIRMED BY HER YET: that changing tags in Season's Edit now works for her; the logos as they show live;
+  setting Not ready on the preview.
+  NOT BUILT YET, in her order of asking:
+  1. Her note of 17:48: the profile (the exalted / skill level row goes, the widget level goes, the skill picked
+     with the account kind's pick); a member's picture opens their profile everywhere, no arrow; the link mark for
+     people with a linked account.
+  2. Draft names typed in place for the battle plan's drafts too (Fortress has it).
+  3. The published fort plan shown by its draft's name: the database must remember which draft was published
+     (a new column: her yes still needed).
+  4. Asked, no answer yet: the eight places' pickers as the site's pop-up; the long alliance names cut with "..."
+     and JSV's tag colour on the State cards.
+  5. The 18 columns: State's Results and Leaderboards, then the other pages, each shown to her first.
+  DATABASE CHANGES OF 9 DEC (all on her yes): alliances.is_main; the alliance times of the 8 Dec message and JSV;
+  logo_file for six alliances; transfer_invites.status also accepts not_ready (supabase/invite-status-not-ready.sql).
+
+  DETAIL OF THE EVENING OF 9 DEC, as it went (the list above replaces its numbering). Everything built today is ON
   THE PREVIEW (last commit b17b7f9), nothing released; only the phone's Season view is not (branch season-phone,
   not accepted). What she asks to be built goes to the preview at once: she checks it there.
   NOT BUILT YET, in her order of asking:
@@ -157,10 +185,8 @@ file whenever something here changes. She tells you what to do next; do only tha
      #D070E0), Over cap in orange (#FF9A45) everywhere its mark shows, every number on the card white (the rule
      that coloured Over cap's number is gone), seven statuses as four on the first row and three on the second
      (phone and laptop measured). The pick offers Not ready.
-     NOT DONE: the database still refuses not_ready. Claude tried to widen the check on transfer_invites.status
-     and the tool refused the change without her clear yes: the statements wait in
-     supabase/invite-status-not-ready.sql. ASKED: her plain yes to run them. Until then, setting Not ready on the
-     preview fails.
+     The database: her, 19:37: "yes and let's start a new chat". DONE: transfer_invites.status also accepts
+     not_ready (supabase/invite-status-not-ready.sql). Not tried by her on the preview yet.
   6. The 18 columns: State's Results and Leaderboards, then the other pages, each shown to her first.
 
   WHERE IT STOOD, end of the chat of 8 Dec evening (everything below is ON THE PREVIEW, nothing released):
