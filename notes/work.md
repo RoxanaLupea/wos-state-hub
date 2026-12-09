@@ -146,9 +146,10 @@ file whenever something here changes. She tells you what to do next; do only tha
      phone they are the only cards with the limit and price under the items. With 4 the max: 10 is 4, 4, 2 and 5 is
      3 and 2, price on the right on every card. ASKED, no answer yet: is the price under the items her problem.
   ON THE PREVIEW 22:08 (9 Dec): packs at most 4 on a line (her "ok, do it" to the drawing; 5 is 3 and 2, 10 is 4, 4, 2).
-  ON THE PREVIEW 22:20: the skill hexagon's digit centred at every size (text-box trim, the old nudge gone; measured
-  with tools/render/hexagon-centre.py: profile and lists within 1 screen pixel). Firefox has no text-box trim yet:
-  there the digit sits a little low, as before 9 Dec.
+  ON THE PREVIEW 22:30: the skill hexagon is four pictures, public/images/troops/skill-0..3.svg, drawn by
+  tools/images/make-skill-hexagons.py with the digit as a shape in the exact middle (her, 22:15: "create those
+  graphics and just add those tiny logos"); measured centred on the profile, phone and laptop. Replaces the drawn
+  hexagon and the text-box trim of 22:20 (Firefox had no trim).
   PROFILE, her 22:09 after the pictures: she likes the skill picked with the Lvl. line; "I need us to be able to
   expand the arena team with the gear for each hero. So actually, let's figure out first how we're gonna split this
   page." NEXT: settle the page's split with her (the heroes' gear first), then build.
