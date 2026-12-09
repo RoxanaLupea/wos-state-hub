@@ -391,7 +391,7 @@ export function stepHead(options: StepHeadOptions): string {
     // calendar"). The pin by the title stays for the phone.
     (options.nowAttribute && options.nowSide
       ? `<button type="button" class="next-transfer-tab step-way-back ${options.nowSide}" ${options.nowAttribute}>` +
-        `${escapeForPage(options.nowTab ?? options.nowLabel)}</button>` : '') + '</div>';
+        `<span class="tab-arrow" aria-hidden="true"></span>${escapeForPage(options.nowTab ?? options.nowLabel)}</button>` : '') + '</div>';
 }
 
 export function calendarToolbar(options: ToolbarOptions): string {

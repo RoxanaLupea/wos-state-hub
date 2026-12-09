@@ -6118,6 +6118,17 @@ async function start(): Promise<void> {
     };
     window.addEventListener('scroll', holdDayNames, { passive: true });
     window.addEventListener('resize', holdDayNames);
+// On a phone the ways back to the left or right float at the middle of the screen's edge (predictions.css): shown
+// while the page is touched or anything in it moves and for 2 seconds after, then they fade (Roxanne, 9 Dec).
+let waysBackSleepTimer = 0;
+function wakeWaysBack(): void {
+  document.documentElement.classList.add('ways-awake');
+  window.clearTimeout(waysBackSleepTimer);
+  waysBackSleepTimer = window.setTimeout(() => document.documentElement.classList.remove('ways-awake'), 2000);
+}
+window.addEventListener('scroll', wakeWaysBack, { passive: true, capture: true });
+window.addEventListener('touchstart', wakeWaysBack, { passive: true });
+window.addEventListener('pointerdown', wakeWaysBack, { passive: true });
     afterEachDraw.push(holdDayNames);
     // On a narrow phone the date steps down in size until the calendar's line fits.
     const fitToolbar = () => {

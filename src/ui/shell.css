@@ -544,7 +544,6 @@
     left: var(--arrow-middle) !important; right: auto !important; }
   .step-head .next-transfer-tab.on-right { left: calc(100vw - var(--arrow-middle)) !important; right: auto !important; }
 }
-@media (max-width: 999.98px) { .next-transfer-tab.step-way-back { display: none; } }
 
 /* ---------- The top bar and the row under it stay in place, on every page and screen (Roxanne, 8 Dec) ----------
    Her "Yes, let's fix them". On a computer the window never scrolls (the app and the page are boxes of the window's

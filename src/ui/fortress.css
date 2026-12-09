@@ -365,14 +365,8 @@
   .lead-buffs .lb-leads .lb-lead .pic { width: 1.4rem; height: 1.4rem; font-size: 0.65rem; }
   .lead-buffs .lb-leads .lb-lead .name { font-size: 0.7rem; }
 }
-/* On a phone the way back sits under the card, at its left or right edge, the side the phase being played went off
-   (Roxanne, 7 Dec: it covered the card's words; "just put them underneath on the phone", aligned "to the left or the
-   right"). Covering nothing, it stays. */
-@media (max-width: 999px) {
-  .fort-phase-row > .next-transfer-tab[data-shown="phone"] { position: static; margin-top: 0.75rem; }
-  .fort-phase-row > .next-transfer-tab[data-shown="phone"].on-left { justify-self: start; }
-  .fort-phase-row > .next-transfer-tab[data-shown="phone"].on-right { justify-self: end; }
-}
+/* On a phone the way back floats at the middle of the screen's edge and fades, as on the Timeline (predictions.css;
+   Roxanne, 9 Dec, replacing "just put them underneath on the phone" of 7 Dec). */
 /* The totals under the season on a phone, with the side room and spacing the Rewards page had (a work page's). */
 .fort-totals { display: flex; flex-direction: column; gap: 2.125rem; padding: 1.125rem 1rem 1.75rem; }
 /* The side arrows: round in the event's colour, the arrow in the tab's ink (Roxanne, 7 Dec; shell.css, the arrows in
