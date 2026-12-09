@@ -180,10 +180,18 @@ file whenever something here changes. She tells you what to do next; do only tha
     don't have them": the cards now follow one another with no place left empty: the mains, then their academies,
     then the others (on her laptop the second row is littledvl, TOPacademy, abc, JSV). Shown 15:55. This replaces
     the column-per-main placement and settles JSV's place. Her "ok" covers the tabs' names.
-    ACCEPTED, her, 15:35: "ok, i like this". Committed on the branch state-cards (0a1dbfe, pushed as a branch; NOT
-    merged into preview): on the preview it needs alliances.is_main first, or no alliance counts as a main. ASKED
-    twice, no clear yes yet: add the column is_main (true for dvl, top, sky, ruu). After her yes: add it, merge
-    state-cards into preview, push, check the two builds. Then ask about the six logos' files and logo_file.
+    ACCEPTED, her, 15:35: "ok, i like this"; the database mark, 15:42: "Yes, for that question too."
+    DONE 9 Dec: alliances.is_main added, true for dvl, top, sky, ruu (supabase/main-alliances.sql). ON THE PREVIEW
+    (pushed 15:45, both builds passed): the Alliances tab with every alliance's card, the tabs Alliances, Results,
+    Leaderboards, the six logo files.
+    Her, 15:47, on the top of the page: "We don't need a total like that. I never asked for it. There's no point in
+    saying what state we are"; "alliances is cut"; "is it aligned with the card or not?". Pushed to the preview
+    16:00: the title "State 1458" and the count line removed; on computers the tab row has 0.75rem of room on its
+    left (shell.css, every page) so the open first tab's first letter is whole; the tabs did not move.
+    Not aligned: on computers the tabs' words start 14px to the right of the card's edge (.section-nav
+    padding-left 0.875rem, every computer page). ASKED: whether the tabs' words should start on the card's edge.
+    Logos: asked whether the six picture files go live now so logo_file can be set (the database is shared); her:
+    "Not necessarily. Let's define." Not understood yet; come back to it after the tabs.
     Logos (9 Dec): RUU, SKY, and the academies top, dvl, abc and JSV, from her; cut, on the preview's branch (not
     pushed), listed in notes/crops.md. alliances.logo_file is NOT set for the six: the database is shared with the
     live site, which does not have the files yet. Ask her when the Overview is pushed.
