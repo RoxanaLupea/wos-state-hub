@@ -111,6 +111,10 @@ Her decisions on the frame (7 Dec), in her words; the details marked open are st
   go to each element and ask you to make them the same?": same means every element of a kind, everywhere). A page's
   title in that row is written like the open tab (her: "the December is much bigger than the tabs and very
   different"): the tabs' type, in the section's colour. Text in the row and in panels starts 1rem in from column 1.
+  CHANGED 9 Dec for the tabs (her, on State: "is it aligned with the card or not?"; "Can we start all of them at the
+  same column?"): the tabs' words start on column 1 itself, where the cards start, on every computer page; the
+  first tab grows from its left edge when open, so its word stays on the column. The 1rem inset was Claude's, never
+  approved. The Calendar's month title still starts 1rem in (asked 9 Dec).
   The generic for controls is the calendar's and Invites', not an older page's (her question, 7 Dec: "Is svs the
   approved generic one or calendar and invites?"): an element reused from an older page (the SvS drafts bar) keeps its
   parts but takes the calendar's size and spacing, and its actions end where its area ends.

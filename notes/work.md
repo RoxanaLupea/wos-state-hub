@@ -188,8 +188,11 @@ file whenever something here changes. She tells you what to do next; do only tha
     saying what state we are"; "alliances is cut"; "is it aligned with the card or not?". Pushed to the preview
     16:00: the title "State 1458" and the count line removed; on computers the tab row has 0.75rem of room on its
     left (shell.css, every page) so the open first tab's first letter is whole; the tabs did not move.
-    Not aligned: on computers the tabs' words start 14px to the right of the card's edge (.section-nav
-    padding-left 0.875rem, every computer page). ASKED: whether the tabs' words should start on the card's edge.
+    Her, 15:50 and 16:17: "Aren't all the cards starting at the same point?"; "Can we start all of them at the same
+    column?". Measured on her laptop: the Calendar, Fortress Season, Fortress Phase's row and State all start at 105
+    (Phase's first card is the smaller neighbour card, drawn at 80%, so its own edge is 13px in); the tabs' words
+    started at 121. Pushed to the preview 16:30: the tabs' words start on column 1 on every computer page
+    (shell.css; notes/standards/layout.md). ASKED: whether the Calendar's month title, still 1rem in, moves too.
     Logos: asked whether the six picture files go live now so logo_file can be set (the database is shared); her:
     "Not necessarily. Let's define." Not understood yet; come back to it after the tabs.
     Logos (9 Dec): RUU, SKY, and the academies top, dvl, abc and JSV, from her; cut, on the preview's branch (not
