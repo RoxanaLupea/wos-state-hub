@@ -226,6 +226,20 @@ file whenever something here changes. She tells you what to do next; do only tha
       academy as itself; only the totals count an academy for its main. Pushed 17:50 (0d87782): the Season table
       and the Phase page, viewing and planning. The old "Academies are not shown" rule was Claude's, never hers.
       Her, 16:55: "stop running commands and express yourself better": explain plainly before building.
+    - DRAFT NAMES (her, 16:59 to 17:06): "if it's published then it shows the draft name that was published"; "we
+      should be able to name the drafts"; "when we create them, give it the x's draft by default but let us change
+      it then or later"; "we're gonna do that here and use it in the other site's drafts too"; no pop-up box: "we
+      should just be able to edit in place the name too when we're editing"; on Claude's pencil idea: "are you sure
+      this is the standard ui practice or are you creating more standalone solutions?"; "that's how we defined
+      editing in our project ... why are you not suggesting the same thing? also, i hope you mean in the approved
+      designs" (notes/standards/editing.md: Edit swaps to editing in place, a box in the space the value already
+      has, no pencil; the SvS results are the model). Read the editing standard before proposing any editing.
+      TRIAL, branch draft-name (pushed as a branch, NOT on the preview), shown 17:40 after her "yes, show me": in
+      the Fortress planning row the open draft's name is typed in place on the drafts' pick (same look and size,
+      the arrow at its end opens the list); saved when the box is left; Cancel puts back the name a draft had when
+      Edit was pressed. Waiting for her yes. NOT BUILT YET: the same for the battle plan's drafts
+      (battle-common.ts draftsBar; data/battle-drafts.ts renameDraft exists, unused); the published plan shown by
+      its draft's name (the database does not remember which draft was published: needs her yes to a new column).
     - Still open, asked twice: the eight places' pickers as the site's pop-up.
     Logos, DECIDED by her, 16:23: "we'll add them when we get the preview on main". AT THE RELEASE: once the six
     picture files are live, set alliances.logo_file (sky.png, ruu.png, dvl-academy.png, top-academy.png,
