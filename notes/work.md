@@ -161,6 +161,10 @@ file whenever something here changes. She tells you what to do next; do only tha
   (exclusive_gear: name, level; 2,909 above 0); 3,358 have all 4 gear pieces (slot Helmet / Gloves / Armor / Boots,
   name, quality common to mythic, enhancement_level, refine_level, gear_level, red); no gear pictures in the data.
   accounts already has display_timezone and language (text), not used by the site.
+  Time zone (Claude's proposal 22:28, her "Yes" 22:29): filled in by itself from their device, shown to others only
+  as the offset (UTC+2, UTC+3 in summer by itself), never a country; they can set it themselves as an offset with
+  "the time changes in summer". Her 22:29: add the languages they speak; "this is not a dating site, but I do want
+  to hold personal information. I'm not sure what's relevant" (no Discord or "about me" decided).
   The profile (item 1, first part) is built in the working copy on preview, not committed (shown to her 22:08): the row under
   the troops gone, the skill hexagon on the profile's troop picture (the lists' own, skillBadge in invite-row.ts),
   the widget line gone, the skill picked with the account kind's line.
