@@ -113,6 +113,9 @@ export interface RowOptions {
   status: InviteStatus | null;
   cap: number | null;
   alliances: Alliance[];
+  // The alliance the player joined in our state, once they are here ('' when none yet): shown after their name, as
+  // a contact's alliance is.
+  arrivedTag?: string | null;
   // The group's colour, and whether this row starts or ends the group's run in its list.
   groupColour: string | null;
   groupFirst: boolean;
@@ -227,7 +230,7 @@ export function inviteRow(options: RowOptions): string {
     (options.playerBlock ? '<div class="player">' : '') +
     `<button type="button" class="av" data-invite-profile="${invite.id}" aria-label="${escapeForPage(name)}">${pictureOf(invite.avatar, name)}<i class="pf">${OPEN_ICON}</i></button>` +
     '<div class="who">' +
-      `<div class="nm"><b>${escapeForPage(name)}</b>${receivedStar(options)}${invite.onSite ? `<i class="on-site-name" title="On the site">${LINK_ICON}</i>` : ''}</div>` +
+      `<div class="nm"><b>${escapeForPage(name)}</b>${options.arrivedTag ? allianceTagPill(options.arrivedTag, options.alliances) : ''}${receivedStar(options)}${invite.onSite ? `<i class="on-site-name" title="On the site">${LINK_ICON}</i>` : ''}</div>` +
       `<div class="id idnew"><span class="idg">${escapeForPage(invite.playerId)}</span>${options.playerBlock ? '' : copy}</div>` +
       `<div class="pw">${power}${invite.state ? `<span class="pst">#${invite.state}</span>` : ''}</div>` +
     '</div>' + (options.playerBlock ? copy + '</div>' : '') +

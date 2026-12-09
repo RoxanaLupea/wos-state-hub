@@ -169,7 +169,11 @@ export function capOf(transfer: Transfer | undefined, generation: number | null)
 }
 
 // A special invite is not held to the cap.
-export function statusOf(invite: Invite, cap: number | null): InviteStatus {
+// arrived: the player is already in our state, so they transferred, whatever was set by hand (Roxanne, 9 Dec: "If
+// people from the transfer list are already in 1458, it means they transferred, so the status should automatically
+// be updated"; "If they're in 1458, it cannot be rejected").
+export function statusOf(invite: Invite, cap: number | null, arrived = false): InviteStatus {
+  if (arrived) return 'transferred';
   if (invite.setStatus) return invite.setStatus;
   if (invite.list !== 'special' && cap !== null && invite.power !== null && invite.power > cap) return 'over';
   return 'ready';
