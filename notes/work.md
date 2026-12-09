@@ -258,11 +258,21 @@ file whenever something here changes. She tells you what to do next; do only tha
       automatically be updated."
     - "Their alliances too, because they joined an alliance for the first time in the new state, so they are part of
       that alliance."
-      What the site has (read in the code, 9 Dec): an invite holds the player's id and the state the game's copy
-      says the player is in (Invite.state, gameReadAt); the game's copy also has the player's alliance tag
-      (data/game-data.ts). The status today is only what someone set by hand, else Ready or Over cap
-      (invite-rules.ts statusOf). To settle with her before building: whether the game's fact wins over a status
-      set by hand (Rejected, Expired); what "Transferred" shows as its time; where the joined alliance shows.
+      Her, 17:44: "build them. If they're in 1458, it cannot be rejected. Like, a rejected invite means they did
+      not make it, or they did not accept it, or they rejected it ... I know 2 people who couldn't transfer from
+      our side ... One because he didn't have enough passes, and the other one because ... she pushed it. So I'm
+      not sure if rejected is the right term for it." (The term: open, hers to decide; Claude suggested "Not
+      transferred".)
+      TRIAL, branch invites-arrived (pushed as a branch, NOT on the preview), shown 19:15, phone and laptop:
+      - A listed player is "here" when their ID is on one of our alliances' rosters, or their row's game copy says
+        our state (main.ts invitesContext arrivedAt). Then the status reads Transferred whatever was set by hand
+        (invite-rules.ts statusOf), it cannot be set, and the counts follow. No time is shown for it (none known).
+      - The alliance they joined shows as the site's tag pill after their name; where they are someone's contact,
+        the contact's pill is the alliance they are in now (invites-page.ts, invite-row.ts).
+      - Nothing is written to the database: it is worked out when the page is drawn. Records (past transfers) are
+        not touched.
+      In the real data (copy of 9 Dec): 20 of the 27 players on the 6 Dec list already read state 1458, with no
+      status set. Tested with made-up roster entries in the render's copy only.
     Logos, DECIDED by her, 16:23: "we'll add them when we get the preview on main". AT THE RELEASE: once the six
     picture files are live, set alliances.logo_file (sky.png, ruu.png, dvl-academy.png, top-academy.png,
     sky-academy.png, jsv.png), with her as updated_by. Until then the preview shows their letter tiles.
