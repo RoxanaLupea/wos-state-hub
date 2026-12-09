@@ -149,6 +149,11 @@ body {
   background-attachment: var(--page-attachment); background-size: var(--page-tile-size); background-repeat: var(--page-repeat);
 }
 
+/* On a phone the browser does not stretch the page when it is pulled past its end: the stretch moved the top bar and
+   opened a line under it (Roxanne, 9 Dec: "Keep scrolling after you reach the bottom and hold"; her yes to switching
+   it off, knowing that pulling down to reload goes with it). */
+@media (max-width: 999px) { html, body { overscroll-behavior-y: none; } }
+
 /* How the page's background is laid out. On a computer it is pinned to the window, as it always was. */
 :root { --page-attachment: fixed; --page-tile-size: auto; --page-repeat: repeat; }
 
