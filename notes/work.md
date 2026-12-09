@@ -196,6 +196,21 @@ file whenever something here changes. She tells you what to do next; do only tha
     column too"), pushed 16:45. The titles inside event panels were not looked at.
     Her, 16:19: "--:--": a time not set reads --:-- in the alliance card, in place of the dash (pushed to the
     preview 16:35; Claude's reading of her message, told to her).
+    FORTRESS, her, 16:25 to 16:27, pushed to the preview 17:05 (1dd52aa):
+    - "when we display fortress without a schedule it should be centered": the Season's one table, with nothing
+      published, sat in the left half (Claude's fault: the two-halves rule was left over from before the single
+      table). Now it is in the middle at the same size as with the totals (measured: laptop and monitor).
+    - "On edit swapping from Tag to 1st should also change the tags from DVL to 1ST and so on": while planning,
+      seeing places, an alliance that stands at a place reads as that place (holders and "Reward for"), in a draft
+      and in the season's own plan (main.ts shownAs); an alliance at no place keeps its tag. Seeing 1ST is the
+      default when Edit is pressed, so the season's plan now opens as places (told to her).
+    - "make the dropdown in the site style not windows98": the drafts' pick is the site's pop-up pick (bt-pick).
+      The eight places' pickers in the side panel are still the device's lists (told to her).
+    - "the academies count towards the main alliance total ... we can set for whom the reward is when we put an
+      alliance there that isn't in nap or academy, it can be for one alliance, including themselves, or shared -
+      for the state": already how the totals count (fortress.ts buildMatrix); "Reward for" is offered for every
+      holder, not only those. Nothing changed for this; told to her.
+    - The Season's two titles start on their panel's column ("Titles start at the same column too").
     Logos, DECIDED by her, 16:23: "we'll add them when we get the preview on main". AT THE RELEASE: once the six
     picture files are live, set alliances.logo_file (sky.png, ruu.png, dvl-academy.png, top-academy.png,
     sky-academy.png, jsv.png), with her as updated_by. Until then the preview shows their letter tiles.

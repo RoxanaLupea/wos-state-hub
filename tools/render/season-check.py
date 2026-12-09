@@ -21,7 +21,7 @@ READ = """() => { const names = Array.from(document.querySelectorAll('.fp-side.d
   return {rowsWhole: names.filter(n => n.closest('tr').getBoundingClientRect().bottom <= box.bottom + 0.5).length + ' of ' + names.length, firstRowTop: Math.round(row('F1').top),
     lastRowBottom: Math.round(row('SH4').bottom), boxBottom: Math.round(box.bottom), tile: Math.round(document.querySelector('.fp-side.distribution .reward-tile').getBoundingClientRect().width),
     titleRowOverflows: head.scrollWidth > head.clientWidth + 1, placesIn: places ? places.parentElement.className : null,
-    draftPick: pick ? Array.from(pick.options).map(o => (o.selected ? '*' : '') + o.textContent) : null,
+    draftPick: pick ? pick.textContent.trim() : null,
     acts: Array.from(document.querySelectorAll('.fp-head .row-word, .fp-head .quiet-word')).map(b => b.textContent.trim())}; }"""
 
 def settle(pg):
@@ -37,9 +37,9 @@ with sync_playwright() as p:
         settle(pg); print(name, 'viewing:', json.dumps(pg.evaluate(READ))); pg.screenshot(path=f'{out}/season-{name}-viewing.png')
         click(pg, '.fp-head .edit-button')
         print(name, 'planning, no draft:', json.dumps(pg.evaluate(READ)))
-        pg.select_option('.fp-draft-pick', 'new'); pg.clock.run_for(800); pg.screenshot(); pg.clock.run_for(300)
+        click(pg, '[data-fort-draft-open]'); click(pg, '[data-fort-draft-choose="new"]'); pg.clock.run_for(800); pg.screenshot(); pg.clock.run_for(300)
         settle(pg); print(name, 'planning, new draft:', json.dumps(pg.evaluate(READ))); pg.screenshot(path=f'{out}/season-{name}-planning.png')
-        pg.select_option('.fp-draft-pick', ''); pg.clock.run_for(500); pg.screenshot()
+        click(pg, '[data-fort-draft-open]'); click(pg, '[data-fort-draft-choose=""]'); pg.clock.run_for(500); pg.screenshot()
         print(name, 'back to the season plan:', json.dumps(pg.evaluate(READ)['draftPick']))
         pg.close()
     browser.close()
