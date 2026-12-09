@@ -153,7 +153,15 @@ file whenever something here changes. She tells you what to do next; do only tha
   - 9 Dec, 14:20, State's Overview (her: "I need this to contain the alliances that have times set, in the way we did
     them for alliance on mobile"; "for each alliance these go on their alliance page too and these will just be
     copies of that to be displayed together for the state"): the Overview is to show My Alliance's card (ap-card) for
-    every alliance with times. Not designed or built yet.
+    every alliance with times.
+    TRIAL, branch state-cards (not committed, nothing pushed), shown to her 9 Dec 15:20, no answer yet: phone, the
+    cards under each other as on My Alliance; computer, the Overview on the 18 columns, four cards a row, a card 4
+    columns, at the phone's sizes (four a row and no side panel are Claude's). Open, asked: the long names are cut
+    with "..." (phone: LoveAndPeace, RUU's, HATTRICKTRINITY; laptop: HATTRICKTRINITY). To tell her next: JSV's tag
+    is hard to read in its blue on its own card.
+    Logos (9 Dec): RUU, SKY, and the academies top, dvl, abc and JSV, from her; cut, on the preview's branch (not
+    pushed), listed in notes/crops.md. alliances.logo_file is NOT set for the six: the database is shared with the
+    live site, which does not have the files yet. Ask her when the Overview is pushed.
     The state's EVENT TIMING message of 8 Dec (data/captures/alliance-times-2026-12-08.md), her reading confirmed:
     SAVED 9 Dec with her as the source: DVL Bear 1 15:00 -> 14:30, littledvl Bear 1 02:00 -> 20:00; Foundry and
     Canyon legions 1 and 2 for TOP (19:00, 02:00), SKY (12:00, 14:00), RUU (12:00, 14:00).
