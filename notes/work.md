@@ -145,7 +145,14 @@ file whenever something here changes. She tells you what to do next; do only tha
      and show 3 rows?"): only packs of exactly 5 and of 10 have 5 to a line (event-panel.ts perLine), and on the
      phone they are the only cards with the limit and price under the items. With 4 the max: 10 is 4, 4, 2 and 5 is
      3 and 2, price on the right on every card. ASKED, no answer yet: is the price under the items her problem.
-  The profile (item 1, first part) is built in the working copy on preview, not committed or shown: the row under
+  ON THE PREVIEW 22:08 (9 Dec): packs at most 4 on a line (her "ok, do it" to the drawing; 5 is 3 and 2, 10 is 4, 4, 2).
+  ON THE PREVIEW 22:20: the skill hexagon's digit centred at every size (text-box trim, the old nudge gone; measured
+  with tools/render/hexagon-centre.py: profile and lists within 1 screen pixel). Firefox has no text-box trim yet:
+  there the digit sits a little low, as before 9 Dec.
+  PROFILE, her 22:09 after the pictures: she likes the skill picked with the Lvl. line; "I need us to be able to
+  expand the arena team with the gear for each hero. So actually, let's figure out first how we're gonna split this
+  page." NEXT: settle the page's split with her (the heroes' gear first), then build.
+  The profile (item 1, first part) is built in the working copy on preview, not committed (shown to her 22:08): the row under
   the troops gone, the skill hexagon on the profile's troop picture (the lists' own, skillBadge in invite-row.ts),
   the widget line gone, the skill picked with the account kind's line.
   DATABASE CHANGES OF 9 DEC (all on her yes): alliances.is_main; the alliance times of the 8 Dec message and JSV;
