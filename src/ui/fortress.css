@@ -417,7 +417,9 @@
   .fp-head .edit-button { margin-left: auto; height: 2rem; font-size: 0.9375rem; font-weight: 800; display: inline-flex;
     align-items: center; padding-top: 0; padding-bottom: 0; }
   .fp-head .edit-button .edit-icon { width: 1.125rem; height: 1.125rem; }
-  .fp { --pill-width: 2.875rem; --pill-text: 0.875rem; overflow: hidden; flex: none; background: var(--glass);
+  /* The pill is wide enough that its tag has room on both sides, also beside the arrow it gets while planning
+     (Roxanne, 9 Dec: "a little room in between the 2nd and the arrow"; 3.25rem is Claude's value). */
+  .fp { --pill-width: 3.25rem; --pill-text: 0.875rem; overflow: hidden; flex: none; background: var(--glass);
     border: 1px solid var(--glass-border); border-radius: var(--radius); box-shadow: var(--glass-shadow);
     backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
   .fp.purple { --band: linear-gradient(180deg, #615999, #504887); --band-ink: #fff; --band-ink-soft: rgba(255, 255, 255, 0.78); }
@@ -474,7 +476,8 @@
      "i want to see how we can fit all 12 forts on the monitor screen"; her "ok" on 0.3125rem, Claude's value). */
   .fp .fort-grid td { padding: 0.3125rem 0; text-align: center; }
   .fp .fort-grid tbody tr + tr td, .fp .fort-grid tbody tr + tr th { border-top: 1px solid var(--glass-border); }
-  .fp .fort-grid .fort-spot { width: auto; margin: 0 auto; flex-direction: row; justify-content: center; align-items: center; gap: 0.375rem; }
+  /* The pill stands clear of the reward (her, 9 Dec: "too close to the reward"; 0.625rem is Claude's value). */
+  .fp .fort-grid .fort-spot { width: auto; margin: 0 auto; flex-direction: row; justify-content: center; align-items: center; gap: 0.625rem; }
   .fp .fort-grid .fort-spot .fort-spot-tag { order: 0; flex: none; }
   .fp .fort-grid .fort-spot .fort-reward { order: 1; flex: none; }
 
