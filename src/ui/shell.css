@@ -448,19 +448,23 @@
 }
 
 /* ---------- The rows under the top bar, every page (Roxanne, 7 Dec; layout.md) ---------- */
-/* On a computer: the tabs row right under the top bar, as tall as a tab (2.25rem), the tabs' text 1rem in from
+/* On a computer: the tabs row right under the top bar, as tall as a tab (2.25rem), the tabs' text starting on
    column 1; a title row (2.75rem) where a page has a title, the title in the tabs' type in the section's colour.
    Every control in these rows is the calendar's size: 2rem tall, 0.9375rem bold, 0.75rem apart (her: "make the
    filters and buttons the same size ... and place them in the same spot"; same means every one, everywhere). */
 @media (min-width: 1000px) {
   .app > .page { padding-top: 0; }
-  .section-nav { margin: 0; padding: 0 0 0 0.875rem; }
+  .section-nav { margin: 0; padding: 0; }
   .section-side { height: 2.25rem; min-height: 2.25rem; align-items: center; column-gap: 0.75rem; }
   .section-side > :not(.section-tabs) { column-gap: 0.75rem; }
   /* The open tab grows by 12%: 0.125rem above and below keeps it inside the row, and 0.75rem of room on its left,
      taken back by the margin so the tabs stay where they were, keeps the first tab's first letter whole (Roxanne,
      9 Dec: "alliances is cut"). */
-  .section-tabs { gap: 1.25rem; margin-left: -0.75rem; padding: 0.125rem 0.75rem; }
+  .section-tabs { gap: 1.25rem; margin-left: -0.875rem; padding: 0.125rem 0.75rem; }
+  /* The tabs' words start on column 1, where the cards start (Roxanne, 9 Dec: "Can we start all of them at the same
+     column?"; the margin above takes back the tab's own 0.125rem). The first tab grows from its left edge, so its word
+     stays on the column when it is the open one. */
+  .section-tabs > .section-tab:first-child { transform-origin: left center; }
   /* The tabs' and titles' words keep one size on every page and every screen (Roxanne, 8 Dec). */
   .section-tab { padding: 0.25rem 0.125rem; font-size: 0.875rem; border-bottom-width: 0.125rem; }
 
