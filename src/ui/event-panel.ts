@@ -826,8 +826,10 @@ function packsFold(eventTypeId: string, only: PackChoice = {}): string {
     const layout = count <= 6 ? 'side' : count <= 10 ? 'rows' : 'tall';
     const gemsBeside = (count === 9 || layout === 'tall') && Boolean(gems);
     const tiles = gemsBeside || !gems ? ordered : [gems].concat(ordered);
-    // A pack of 5 has them on one line (Roxanne, 30 Nov: "Let's see how 5 on a line looks for 5", then "Yes").
-    let perLine = count === 5 ? 5 : layout === 'side' ? 3 : count <= 9 || layout === 'tall' ? 4 : 5;
+    // At most 4 on a line, so the limit and the price keep their room on the right of every card (Roxanne, 9 Dec, on
+    // the 5x2 packs cut on the laptop: "do we need to make 4 the max and show 3 rows?", then "ok, do it"): a pack of 5
+    // is 3 and 2 like the other small packs, a pack of 10 is 4, 4 and 2.
+    let perLine = layout === 'side' ? 3 : 4;
     const lines: RewardRow[][] = [];
     // A custom chest, 3 by 2 as in the game: the three "+" slots on top, the fixed rewards under them. A slot opens the
     // choices in the site's pop-up; the picks fill the slots, each with the swap mark (Roxanne, 2 Dec: "3x2 and instead
