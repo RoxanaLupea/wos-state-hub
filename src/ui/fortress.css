@@ -365,7 +365,6 @@
   .lead-buffs .lb-leads .lb-lead .pic { width: 1.4rem; height: 1.4rem; font-size: 0.65rem; }
   .lead-buffs .lb-leads .lb-lead .name { font-size: 0.7rem; }
 }
-}
 /* On a phone the way back sits under the card, at its left or right edge, the side the phase being played went off
    (Roxanne, 7 Dec: it covered the card's words; "just put them underneath on the phone", aligned "to the left or the
    right"). Covering nothing, it stays. */
