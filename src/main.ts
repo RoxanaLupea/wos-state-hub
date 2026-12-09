@@ -1214,13 +1214,12 @@ function fortPlansBar(current: number): string {
     (fortPlans.season === season ? '' : ` data-fort-plan="season|${season}"`) + `>${season === current ? 'Current' : 'Next'}</button>`;
   // How the plan is seen, next to the season: places or our tags (her, 8 Dec: "it should be an option right next to the
   // season ... let us pick how we plan").
-  const firstTag = allianceById(resolvedPlaces(openFortDraft() ?? { places: {} } as FortDraft)['1ST'])?.tag || 'Tags';
   const showButton = (word: string, places: boolean) => `<button type="button" aria-pressed="${fortPlans.showsPlaces === places}"` +
     (fortPlans.showsPlaces === places ? '' : ` data-fort-places-show="${places ? 'places' : 'tags'}"`) + `>${escapeForPage(word)}</button>`;
   return '<div class="bt-drafts"><div class="segmented time-switch prediction-pair fp-season-pick" role="group" aria-label="Season planned">' +
     seasonButton(current) + seasonButton(current + 1) + '</div>' +
     '<div class="segmented time-switch prediction-pair fp-season-pick" role="group" aria-label="Plan with">' +
-    showButton('1ST', true) + showButton(firstTag, false) + '</div><div class="bt-draft-acts">' +
+    showButton('1ST', true) + showButton('TAG', false) + '</div><div class="bt-draft-acts">' +
     `<button type="button" class="quiet-word cancel" data-fort-plan="cancel|">${CANCEL_ICON}<span class="words">Cancel</span></button>` +
     `<button type="button" class="quiet-word confirm" data-fort-plan="save|">${SAVE_ICON}<span class="words">Save</span></button></div></div>`;
 }
