@@ -166,6 +166,8 @@ file whenever something here changes. She tells you what to do next; do only tha
   is enhancement_level, minus 100 on a red piece (e200 shows +100, e179 +79, e139 +39); "Lv." under it is
   refine_level; the widget's +10 is exclusive_gear_level. Badge colours seen: +100 red, +99 orange, +79 purple,
   +59 blue, +39 green. Tiles: red (red pieces), orange, purple. Each piece has its troop class icon at its corner.
+  Experts (her question 00:09, 10 Dec): not in our game data (no expert field anywhere); asked the service once with
+  include=base,experts for her main: it answered base only (869 characters), so "experts" is not one of its includes.
   Time zone (Claude's proposal 22:28, her "Yes" 22:29): filled in by itself from their device, shown to others only
   as the offset (UTC+2, UTC+3 in summer by itself), never a country; they can set it themselves as an offset with
   "the time changes in summer". Her 22:29: add the languages they speak; "this is not a dating site, but I do want
