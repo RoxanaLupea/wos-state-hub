@@ -273,6 +273,23 @@ file whenever something here changes. She tells you what to do next; do only tha
         not touched.
       In the real data (copy of 9 Dec): 20 of the 27 players on the 6 Dec list already read state 1458, with no
       status set. Tested with made-up roster entries in the render's copy only.
+    TROOPS, PICTURES, LINK: her note of 9 Dec 17:48 (NOT BUILT, nothing looked at in the code yet; clarify with her
+    first, then build as one generic element used everywhere):
+    - The skill: "If someone did not set their skill, they are not at a 0, and I see many people in the alliance all
+      having the 0 thing. So only exalted troops have those levels for skills, and not having it set, it doesn't
+      mean 0."
+    - "instead of the skill level when it's not set ... we're gonna write T11 or T12 ... So we know which troop type
+      they have, and when it's T11 with the skill is gonna take its place. Same goes for ... 10 and all of that."
+    - "that thing becomes the same everywhere ... we are gonna display it on their profile, on their alliances,
+      info, like everywhere in lists. It has to be the same."
+    - The profile: "we are gonna get rid of the number of the row where we say exalted and skill level, and we're
+      gonna include that in the logo. And we're also gonna get rid of the widget level for now, until I actually
+      have time to give you the gear, which I will soon."
+    - Pictures: "having the arrow that sends you to their profile in the invite list, it's not the way to go.
+      Anytime we tap ... someone's profile picture ... it should open their profiles ... that's something we're
+      gonna do without displaying it, and we're gonna do it everywhere. It's something that the main class, the
+      main object has."
+    - "don't forget about adding a link for those who are connected to the app and have an account linked."
     Logos, DECIDED by her, 16:23: "we'll add them when we get the preview on main". AT THE RELEASE: once the six
     picture files are live, set alliances.logo_file (sky.png, ruu.png, dvl-academy.png, top-academy.png,
     sky-academy.png, jsv.png), with her as updated_by. Until then the preview shows their letter tiles.
