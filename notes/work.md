@@ -124,7 +124,17 @@ file whenever something here changes. She tells you what to do next; do only tha
      (a new column: her yes still needed).
   4. Asked, no answer yet: the eight places' pickers as the site's pop-up; "Rejected" renamed (Claude suggested
      "Not transferred"); the long alliance names cut with "..." and JSV's tag colour on the State cards.
-  5. At the release: set alliances.logo_file for the six logos.
+  5. DONE 9 Dec 21:40 (her, 18:07: "I want to see the logos now so add them"): the six logo pictures are on main
+     and live (2107d3a, only those files), and alliances.logo_file is set for sky, ruu, dvl-academy, top-academy,
+     sky-academy, jsv. Claude could not open the live site from here to look at them.
+  7. Her, 18:06: "i can't change the alliance tags in edit mode in season". Found: with all 16 rows filling the
+     screen, the choices of the lowest rows opened under the pill and off the screen (SH4: 4 of 22 choices
+     reachable). Pushed to the preview 21:30: the last two fort rows and the strongholds open their choices upward
+     (every row tested, laptop and monitor). Not confirmed by her that this was all of it.
+  8. Her, 18:08: "i need one more status for those who can't transfer now, like not enough passes or anything ...
+     they don't meet the conditions ... so not ready on their side". NOT BUILT: the database only allows sent,
+     transferred, rejected, expired (transfer-invites.sql, a check on status), so a new one needs that list
+     widened: ASKED for her yes; Claude's name for it: "Not ready".
   6. The 18 columns: State's Results and Leaderboards, then the other pages, each shown to her first.
 
   WHERE IT STOOD, end of the chat of 8 Dec evening (everything below is ON THE PREVIEW, nothing released):
