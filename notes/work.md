@@ -242,6 +242,13 @@ file whenever something here changes. She tells you what to do next; do only tha
       yes to put it on the preview. NOT BUILT YET: the same for the battle plan's drafts
       (battle-common.ts draftsBar; data/battle-drafts.ts renameDraft exists, unused); the published plan shown by
       its draft's name (the database does not remember which draft was published: needs her yes to a new column).
+    - Her, 17:13, from her monitor (a picture of the planning cells): "the result is kinda off, did you do something
+      with the font size? there's plenty space to have a little room in between the 2nd and the arrow and for the
+      dropdown pill to not look as it's overflowing and too close to the reward". Measured: the pill's text was
+      not changed; the reward tile is bigger on the monitor since 9 Dec morning (56px, the rows fill the height;
+      39px on the laptop), so the pill looked squeezed beside it. Pushed to the preview 18:20: the Season's pill
+      3.25rem wide (was 2.875), 0.625rem from the reward (was 0.375); both values Claude's; viewing and planning,
+      laptop and monitor; nothing else moved (measured).
     - Still open, asked twice: the eight places' pickers as the site's pop-up.
     Logos, DECIDED by her, 16:23: "we'll add them when we get the preview on main". AT THE RELEASE: once the six
     picture files are live, set alliances.logo_file (sky.png, ruu.png, dvl-academy.png, top-academy.png,
