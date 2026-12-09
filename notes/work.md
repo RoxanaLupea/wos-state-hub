@@ -161,6 +161,11 @@ file whenever something here changes. She tells you what to do next; do only tha
   (exclusive_gear: name, level; 2,909 above 0); 3,358 have all 4 gear pieces (slot Helmet / Gloves / Armor / Boots,
   name, quality common to mythic, enhancement_level, refine_level, gear_level, red); no gear pictures in the data.
   accounts already has display_timezone and language (text), not used by the site.
+  HERO GEAR as the game shows it, matched 9 Dec on her main "Roxanne °" (her pictures of Ligeia, Hervor, Karol, on the
+  screenshots branch heroes/, against the game data of the same day, every piece matching): the number on the gear
+  is enhancement_level, minus 100 on a red piece (e200 shows +100, e179 +79, e139 +39); "Lv." under it is
+  refine_level; the widget's +10 is exclusive_gear_level. Badge colours seen: +100 red, +99 orange, +79 purple,
+  +59 blue, +39 green. Tiles: red (red pieces), orange, purple. Each piece has its troop class icon at its corner.
   Time zone (Claude's proposal 22:28, her "Yes" 22:29): filled in by itself from their device, shown to others only
   as the offset (UTC+2, UTC+3 in summer by itself), never a country; they can set it themselves as an offset with
   "the time changes in summer". Her 22:29: add the languages they speak; "this is not a dating site, but I do want
