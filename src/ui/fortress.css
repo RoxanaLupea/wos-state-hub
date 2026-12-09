@@ -540,6 +540,11 @@
     width: max-content; max-width: 16.25rem; margin-top: 0.25rem; padding: 0.5rem; border-radius: 0.75rem; background: var(--popup-glass);
     border: 1px solid var(--glass-border); box-shadow: var(--popup-edge), 0 0.75rem 1.75rem rgba(0, 0, 0, 0.55); }
   /* Near the panel's sides it opens inward, so the panel never cuts it off. */
+  /* The lowest rows open their choices upward: all 16 rows fill the screen's height, so under the pill there is no
+     room left (Roxanne, 9 Dec: "i can't change the alliance tags in edit mode in season"). */
+  .fp .fort-grid tbody.fp-strongholds .fort-spot.editable .fort-card-choices,
+  .fp .fort-grid tbody:not(.fp-strongholds) tr:nth-last-child(-n+2) .fort-spot.editable .fort-card-choices { top: auto; bottom: 100%;
+    margin-top: 0; margin-bottom: 0.25rem; }
   .fp .fort-grid td:nth-child(-n+3) .fort-spot.editable .fort-card-choices { left: 0; transform: none; }
   .fp .fort-grid td:nth-last-child(-n+3) .fort-spot.editable .fort-card-choices { left: auto; right: 0; transform: none; }
   .fp .fort-spot.editable .fort-card-choices .fort-choices { flex-wrap: wrap; justify-content: center; }
