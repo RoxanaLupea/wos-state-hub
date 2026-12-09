@@ -168,6 +168,10 @@ file whenever something here changes. She tells you what to do next; do only tha
   +59 blue, +39 green. Tiles: red (red pieces), orange, purple. Each piece has its troop class icon at its corner.
   Experts (her question 00:09, 10 Dec): not in our game data (no expert field anywhere); asked the service once with
   include=base,experts for her main: it answered base only (869 characters), so "experts" is not one of its includes.
+  Arena modes (her 00:12-00:20, 10 Dec): Arena now has expedition and exploration weeks; this week is "exploration with
+  5 heroes". The service names no mode; daily copies hold one day per player, so nothing to compare yet. Her main's
+  team as read 9 Dec (exploration week), positions 1-5: 50044, 50047, 50049, 50048, 50046. In the expedition week,
+  read her main again and compare.
   Time zone (Claude's proposal 22:28, her "Yes" 22:29): filled in by itself from their device, shown to others only
   as the offset (UTC+2, UTC+3 in summer by itself), never a country; they can set it themselves as an offset with
   "the time changes in summer". Her 22:29: add the languages they speak; "this is not a dating site, but I do want
