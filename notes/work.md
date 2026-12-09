@@ -193,6 +193,8 @@ file whenever something here changes. She tells you what to do next; do only tha
     (Phase's first card is the smaller neighbour card, drawn at 80%, so its own edge is 13px in); the tabs' words
     started at 121. Pushed to the preview 16:30: the tabs' words start on column 1 on every computer page
     (shell.css; notes/standards/layout.md). ASKED: whether the Calendar's month title, still 1rem in, moves too.
+    Her, 16:19: "--:--": a time not set reads --:-- in the alliance card, in place of the dash (pushed to the
+    preview 16:35; Claude's reading of her message, told to her).
     Logos: asked whether the six picture files go live now so logo_file can be set (the database is shared); her:
     "Not necessarily. Let's define." Not understood yet; come back to it after the tabs.
     Logos (9 Dec): RUU, SKY, and the academies top, dvl, abc and JSV, from her; cut, on the preview's branch (not
