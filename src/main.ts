@@ -13,7 +13,7 @@ import { escapeForPage } from './ui/escape.ts';
 import { watchBrokenPictures } from './ui/broken-picture.ts';
 import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES } from './calendar/fort-season.ts';
 import { fortressBoard, leadBuffsCard, planPlaces, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
-import { CANCEL_ICON, LOCK_ICON, SAVE_ICON } from './ui/battle-common.ts';
+import { CANCEL_ICON, SAVE_ICON } from './ui/battle-common.ts';
 import {
   readFortDrafts, startFortDraft, setFortDraftEntry, setFortDraftPlaces, shareFortDraft, deleteFortDraft, publishFortDraft, type FortDraft,
   type FortDraftEntry
@@ -1204,8 +1204,10 @@ function firstOpenPhase(season: number): number {
   return season < played.season ? FORT_PHASES + 1 : season > played.season ? 1 : played.phase;
 }
 
-// The title row's controls: Edit alone when not planning; while planning the season planned (the site's two-way
-// switch) and, at the end of Season's area, Cancel and Save.
+// The title row's controls: Edit alone when not planning; while planning everything sits on this one row, so the
+// table stays where it is when only viewed (Roxanne, 9 Dec: "can't we do all of that on only one row"): the season
+// planned (the site's two-way switch), how the plan is seen, the drafts as a drop-down, the open draft's actions and,
+// at the end of Season's area, Cancel and Save.
 function fortPlansBar(current: number): string {
   if (!fortPlans.planning) {
     return `<button type="button" class="edit-button" data-fort-plan="edit|">${EDIT_ICON}<span><span class="words">Edit</span></span></button>`;
@@ -1219,27 +1221,47 @@ function fortPlansBar(current: number): string {
   return '<div class="bt-drafts"><div class="segmented time-switch prediction-pair fp-season-pick" role="group" aria-label="Season planned">' +
     seasonButton(current) + seasonButton(current + 1) + '</div>' +
     '<div class="segmented time-switch prediction-pair fp-season-pick" role="group" aria-label="Plan with">' +
-    showButton('1ST', true) + showButton('TAG', false) + '</div><div class="bt-draft-acts">' +
+    showButton('1ST', true) + showButton('TAG', false) + '</div>' + fortDraftsPick() + fortDraftActs() + '<div class="bt-draft-acts">' +
     `<button type="button" class="quiet-word cancel" data-fort-plan="cancel|">${CANCEL_ICON}<span class="words">Cancel</span></button>` +
     `<button type="button" class="quiet-word confirm" data-fort-plan="save|">${SAVE_ICON}<span class="words">Save</span></button></div></div>`;
 }
 
 // While planning, under the title row: the drafts as the SvS drafts bar draws them (the open one lit, a lock on a
 // private one) and + New draft; at the end the open draft's Share, Publish and Delete.
-function fortDraftsRow(): string {
-  const chips = (fortPlans.drafts ?? []).map(draft => `<button type="button" class="work-choice${fortPlans.open === draft.id ? ' on' : ''}"` +
-    ` data-fort-plan="open|${draft.id}" data-label="${escapeForPage(draft.title || 'Draft')}"><span>${escapeForPage(draft.title || 'Draft')}` +
-    `${draft.isShared ? '' : `<i class="bt-lock" title="Private">${LOCK_ICON}</i>`}</span></button>`).join('');
+// The drafts as a drop-down (Roxanne, 9 Dec: "instead of like writing all the names of the drafts, we just put a
+// drop down"): the season's own plan, each draft by its name, and a new one.
+function fortDraftsPick(): string {
+  const choice = (value: string, words: string, picked: boolean) =>
+    `<option value="${value}"${picked ? ' selected' : ''}>${escapeForPage(words)}</option>`;
+  return '<select class="text-input fp-draft-pick" data-fort-draft-pick aria-label="Draft">' +
+    choice('', 'Season plan', fortPlans.open === null) +
+    (fortPlans.drafts ?? []).map(draft =>
+      choice(String(draft.id), (draft.title || 'Draft') + (draft.isShared ? '' : ' (private)'), fortPlans.open === draft.id)).join('') +
+    choice('new', '+ New draft', false) + '</select>';
+}
+
+// What can be done with the open draft, beside the drop-down.
+function fortDraftActs(): string {
   const open = openFortDraft();
-  const mine = open && open.createdBy === person?.userId;
-  const actions = open
-    ? (mine ? `<button type="button" class="row-word" data-fort-plan="share|${open.id}">${open.isShared ? 'Make private' : 'Share'}</button>` : '') +
-      `<button type="button" class="row-word" data-fort-plan="publish|${open.id}">Publish</button>` +
-      (mine ? `<button type="button" class="row-word" data-fort-plan="delete|${open.id}">Delete</button>` : '')
-    : '';
-  return `<div class="bt-drafts fp-drafts-row"><div class="work-choices">${chips}` +
-    '<button type="button" class="work-choice bt-new" data-fort-plan="new|">+ New draft</button></div>' +
-    (actions ? `<div class="bt-draft-acts">${actions}</div>` : '') + '</div>';
+  if (!open) return '';
+  const mine = open.createdBy === person?.userId;
+  return '<div class="bt-draft-acts fp-draft-acts">' +
+    (mine ? `<button type="button" class="row-word" data-fort-plan="share|${open.id}">${open.isShared ? 'Make private' : 'Share'}</button>` : '') +
+    `<button type="button" class="row-word" data-fort-plan="publish|${open.id}">Publish</button>` +
+    (mine ? `<button type="button" class="row-word" data-fort-plan="delete|${open.id}">Delete</button>` : '') + '</div>';
+}
+
+// A new draft of the season being planned, named after its maker, opened at once.
+function startNewFortDraft(): void {
+  const season = fortPlans.season;
+  if (season === null) return;
+  const name = (() => { const main = myGameAccounts().find(one => one.kind === 'main'); return main ? barAccountOf(main).name : person?.loginName ?? ''; })();
+  const mine = (fortPlans.drafts ?? []).filter(one => one.createdBy === person?.userId).length;
+  startFortDraft(season, `${name || 'My'}'s draft${mine ? ' ' + (mine + 1) : ''}`).then(async id => {
+    fortPlans.drafts = await readFortDrafts();
+    fortPlans.open = id;
+    draw();
+  }).catch(fortPlansProblem);
 }
 
 // The site's own pop-up before publishing or deleting a draft.
@@ -1319,15 +1341,7 @@ function fortPlansClick(target: HTMLElement): boolean {
     }
     Object.assign(fortPlans, { planning: false, open: null, snapshot: null });
   }
-  if (action === 'new' && season !== null) {
-    const name = (() => { const main = myGameAccounts().find(one => one.kind === 'main'); return main ? barAccountOf(main).name : person?.loginName ?? ''; })();
-    const mine = (fortPlans.drafts ?? []).filter(one => one.createdBy === person?.userId).length;
-    startFortDraft(season, `${name || 'My'}'s draft${mine ? ' ' + (mine + 1) : ''}`).then(async id => {
-      fortPlans.drafts = await readFortDrafts();
-      fortPlans.open = id;
-      draw();
-    }).catch(fortPlansProblem);
-  }
+  if (action === 'new') startNewFortDraft();
   if (action === 'share') {
     const draft = fortPlans.drafts?.find(one => one.id === Number(first));
     if (draft) { draft.isShared = !draft.isShared; shareFortDraft(draft.id, draft.isShared).catch(fortPlansProblem); }
@@ -1339,6 +1353,14 @@ function fortPlansClick(target: HTMLElement): boolean {
 
 // A place's alliance picked in the places row: kept with the plan, the academies following their main place.
 function fortPlaceChange(target: HTMLElement): void {
+  // The drafts' drop-down: the season's own plan, a draft, or a new one.
+  if (target instanceof HTMLSelectElement && target.dataset.fortDraftPick !== undefined) {
+    view.fortressOpenPlace = '';
+    if (target.value === 'new') { startNewFortDraft(); return; }
+    fortPlans.open = target.value ? Number(target.value) : null;
+    draw();
+    return;
+  }
   if (!(target instanceof HTMLSelectElement) || !target.dataset.fortPlace) return;
   const open = openFortDraft();
   if (!open) return;
@@ -1423,9 +1445,7 @@ function fortressSeasonMarkup(): string {
               : [...alliancesStillHere(alliances), ...PLACE_ALLIANCES.filter(one => one.id.startsWith('@EXTRA'))],
             brush: '', openPlace: view.fortressOpenPlace }
         : null,
-      placesRow: (fortPlans.planning ? fortDraftsRow() : '') + (open
-        ? planPlaces(places, [...MAIN_PLACES, ...EXTRA_PLACES], ours)
-        : '')
+      places: open ? planPlaces(places, [...MAIN_PLACES, ...EXTRA_PLACES], ours) : ''
     }) + fortProblemLine() + fortPlansAsk();
   }
   return seasonTable(options) + fortProblemLine() + (showsAlliances ? seasonTotalsTables(assignments, place.seasonStart) : '');

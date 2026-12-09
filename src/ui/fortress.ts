@@ -232,7 +232,8 @@ export function fortressBoard(options: FortressBoardOptions): string {
 export interface SeasonTableOptions {
   // While planning, over both sides: the drafts and a plan's places (planPlaces), so the Season panels and the totals
   // drop together (Roxanne, 8 Dec: "I need the totals to also be lower, like the whole thing to drop lower").
-  placesRow?: string;
+  // While planning with a draft open: the places' pickers, shown above the totals.
+  places?: string;
   seasonNumber: number;
   seasonStart: number;
   // This season's holders only.
@@ -423,17 +424,18 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
     `<th class="${phase === options.playedPhase ? 'now' : ''}">` +
     `<button type="button" class="fort-phase-open" data-fortress-phase-day="${battleDayOf(options.seasonStart, phase)}">` +
     `Phase ${phase}</button></th>`).join('');
-  const panel = (kind: string, buildings: string[]) => {
-    const rows = buildings.map(fort =>
-      `<tr><th class="fort-row-name">${(isStronghold(fort) ? 'SH' : 'F') + fort.replace(/^\D+/, '')}</th>` +
-      phases.map(phase => seasonCell(options, held, fort, phase)).join('') + '</tr>').join('');
-    return `<section class="fp ${kind}"><table class="fort-grid"><colgroup><col class="fp-name-column">` +
-      '<col>'.repeat(FORT_PHASES) + `</colgroup><thead><tr><th class="fp-corner"></th>${headings}</tr></thead>` +
-      `<tbody>${rows}</tbody></table></section>`;
-  };
+  // One simple table for the whole season, as the planning spreadsheet was: the 12 forts, then the 4 strongholds
+  // under a line, with a plain row of phases above (Roxanne, 9 Dec: "forts and strongholds in the same table without
+  // the solid header, just a simple table"; "we need to be able to plan for the entire season, and having all the
+  // forts in the same table and seeing all of them is important").
+  const rowsOf = (buildings: string[]) => buildings.map(fort =>
+    `<tr><th class="fort-row-name">${(isStronghold(fort) ? 'SH' : 'F') + fort.replace(/^\D+/, '')}</th>` +
+    phases.map(phase => seasonCell(options, held, fort, phase)).join('') + '</tr>').join('');
   const distribution = '<div class="fp-side distribution">' + paintPalette(options.editing) +
-    panel('purple', FORT_NAMES.filter(fort => !isStronghold(fort))) + panel('gold', FORT_NAMES.filter(isStronghold)) +
-    '</div>';
+    '<section class="fp season-whole"><table class="fort-grid"><colgroup><col class="fp-name-column">' +
+    '<col>'.repeat(FORT_PHASES) + `</colgroup><thead><tr><th class="fp-corner"></th>${headings}</tr></thead>` +
+    `<tbody>${rowsOf(FORT_NAMES.filter(fort => !isStronghold(fort)))}</tbody>` +
+    `<tbody class="fp-strongholds">${rowsOf(FORT_NAMES.filter(isStronghold))}</tbody></table></section></div>`;
 
   // The totals: the alliance tags down the side, under "Fort" or "SH", one column per reward, the tile only.
   const totalsPanel = (kind: string, corner: string, built: Matrix) => {
@@ -443,17 +445,19 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
       '<col>'.repeat(built.items.length) + '</colgroup>' +
       `<thead><tr><th class="alliance-column">${corner}</th>${rewardHeads}</tr></thead><tbody>${rows}</tbody></table></section>`;
   };
-  const totals = options.showsAlliances
-    ? '<div class="fp-side totals">' +
-      totalsPanel('purple', 'Fort', buildMatrix(options.assignments, options.seasonStart, false)) +
-      totalsPanel('gold', 'SH', buildMatrix(options.assignments, options.seasonStart, true)) + '</div>'
+  // The side panel: while planning with a draft open the places' pickers come first, above the totals, so the table
+  // is never pushed down (Roxanne, 9 Dec).
+  const panels = options.showsAlliances
+    ? totalsPanel('purple', 'Fort', buildMatrix(options.assignments, options.seasonStart, false)) +
+      totalsPanel('gold', 'SH', buildMatrix(options.assignments, options.seasonStart, true))
     : '';
+  const totals = options.places || panels ? `<div class="fp-side totals">${options.places ?? ''}${panels}</div>` : '';
 
-  // Without totals (nothing published, or a guest) the Season panels sit in the middle (Roxanne, 8 Dec).
+  // Without totals (nothing published, or a guest) the Season panel sits in the middle (Roxanne, 8 Dec).
   return `<div class="season-merge${totals ? '' : ' alone'}">` +
     `<div class="fp-head distribution"><span class="fp-title">Reward distribution</span>${options.pencil}</div>` +
     (totals ? '<div class="fp-head totals"><span class="fp-title">Alliance season totals</span></div>' : '') +
-    (options.placesRow ? `<div class="fp-planning">${options.placesRow}</div>` : '') + distribution + totals + '</div>';
+    distribution + totals + '</div>';
 }
 
 // A generic plan's places while it is edited (Roxanne, 8 Dec): each main place and each extra with the site's dropdown
