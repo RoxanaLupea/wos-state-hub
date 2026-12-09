@@ -290,6 +290,20 @@ file whenever something here changes. She tells you what to do next; do only tha
       gonna do without displaying it, and we're gonna do it everywhere. It's something that the main class, the
       main object has."
     - "don't forget about adding a link for those who are connected to the app and have an account linked."
+    - 17:50: "no 0. We write T12 for 0."; "let me pick the troop skill like I'm picking the farm alt whatever thing
+      ... Just one type of selection" (the profile's skill pick = the account kind's pick; not built).
+    - Her, 17:50, on Claude keeping finished work on branches and asking: "it has to be on the preview. How the hell
+      am I gonna check it if it's not on the preview? Built as a trial. What the fuck is that?" RULE: what she asks
+      to be built goes to the preview at once; she checks it there. No "trial" talk. And: "I don't need a full
+      transfer list to see how it looks. I need to see how the 3 troop types look": show the element asked about.
+    ON THE PREVIEW since 19:40 (9 Dec): the draft name typed in place (Fortress), the transfer list's automatic
+    Transferred with the joined alliance, and the troop badge (invite-row.ts troopIcons, the one drawing every list
+    uses: Invites, Records, Attendance, alliance members): a set skill level shows as before, otherwise a small
+    dark plate with the tier (T10, T11, T12), never a 0; the plate's look is Claude's and it partly covers the
+    roman tier in the game's own picture (told to her, shown as a close-up).
+    STILL TO BUILD from this note: the profile (the exalted / skill level row goes, the badge carries it; the
+    widget level goes; the skill picked with the account kind's pick); a member's picture opens their profile
+    everywhere, no arrow; the link mark for people with a linked account.
     Logos, DECIDED by her, 16:23: "we'll add them when we get the preview on main". AT THE RELEASE: once the six
     picture files are live, set alliances.logo_file (sky.png, ruu.png, dvl-academy.png, top-academy.png,
     sky-academy.png, jsv.png), with her as updated_by. Until then the preview shows their letter tiles.
