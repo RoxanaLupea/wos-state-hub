@@ -178,7 +178,7 @@ file whenever something here changes. She tells you what to do next; do only tha
   times), each an ideal band inside a can-do band (the SvS slider reused over 24 hours, their own time); counted
   per 15 minutes in UTC, per alliance (roster) and for the state, with how many answered; best time = the event's
   length covered by the most, ideal first (Claude's proposal, her "I like this"). It goes on "a tab in the state,
-  like for statistics", "only visible to our force. 4." (read as R4s; asked).
+  like for statistics", visible to R4s and R5s (her 22:47: "R5s are always included in that").
   The profile (item 1, first part) is built in the working copy on preview, not committed (shown to her 22:08): the row under
   the troops gone, the skill hexagon on the profile's troop picture (the lists' own, skillBadge in invite-row.ts),
   the widget line gone, the skill picked with the account kind's line.
