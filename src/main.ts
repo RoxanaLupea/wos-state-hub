@@ -1121,9 +1121,12 @@ const fortPlans = {
   // A plan seen as its places (1ST) or as our tags (DVL), places first (Roxanne, 8 Dec: "I would put first as default").
   showsPlaces: true,
   // Every draft as it was when Edit was pressed, for Cancel.
-  snapshot: null as Map<number, { title: string; content: Record<string, FortDraftEntry>; places: Record<string, string> }> | null,
+  snapshot: null as Map<number, { content: Record<string, FortDraftEntry>; places: Record<string, string> }> | null,
   // The open draft's name as it is being typed, until its box is left.
   typedName: null as null | { id: number; value: string },
+  // Drafts renamed while planning, each with the name it has in the database: Save writes the new names, Cancel
+  // puts these back (Roxanne, 9 Dec: "the name is saved when we hit save, cancel cancels it").
+  renamed: new Map<number, string>(),
   asking: null as null | { action: 'publish' | 'delete'; id: number }
 };
 
@@ -1308,7 +1311,10 @@ function startNewFortDraft(): void {
   const name = (() => { const main = myGameAccounts().find(one => one.kind === 'main'); return main ? barAccountOf(main).name : person?.loginName ?? ''; })();
   const mine = (fortPlans.drafts ?? []).filter(one => one.createdBy === person?.userId).length;
   startFortDraft(season, `${name || 'My'}'s draft${mine ? ' ' + (mine + 1) : ''}`).then(async id => {
+    // Names typed while planning are not written yet: they stay on their drafts when the drafts are read again.
+    const typedNames = new Map((fortPlans.drafts ?? []).filter(one => fortPlans.renamed.has(one.id)).map(one => [one.id, one.title] as const));
     fortPlans.drafts = await readFortDrafts();
+    for (const draft of fortPlans.drafts) draft.title = typedNames.get(draft.id) ?? draft.title;
     fortPlans.open = id;
     draw();
   }).catch(fortPlansProblem);
@@ -1382,16 +1388,23 @@ function fortPlansClick(target: HTMLElement): boolean {
   view.fortressOpenPlace = '';
   if (action === 'edit') {
     const current = fortPlaceOf(playedFortBattleDay()).season;
-    const copy = new Map<number, { title: string; content: Record<string, FortDraftEntry>; places: Record<string, string> }>();
-    for (const draft of fortPlans.drafts ?? []) {
-      copy.set(draft.id, JSON.parse(JSON.stringify({ title: draft.title, content: draft.content, places: draft.places })));
-    }
+    const copy = new Map<number, { content: Record<string, FortDraftEntry>; places: Record<string, string> }>();
+    for (const draft of fortPlans.drafts ?? []) copy.set(draft.id, JSON.parse(JSON.stringify({ content: draft.content, places: draft.places })));
+    fortPlans.renamed.clear();
     Object.assign(fortPlans, { planning: true, season: fortPlans.season ?? current, snapshot: copy });
   }
   if (action === 'season') fortPlans.season = Number(first);
   if (action === 'open') fortPlans.open = fortPlans.open === Number(first) ? null : Number(first);
   // Save keeps every change (each was saved as it was made); Cancel puts every draft back as it was at Edit.
-  if (action === 'save') Object.assign(fortPlans, { planning: false, open: null, snapshot: null, typedName: null });
+  if (action === 'save') {
+    // The names typed while planning are written now.
+    for (const [id, savedName] of fortPlans.renamed) {
+      const draft = fortPlans.drafts?.find(one => one.id === id);
+      if (draft && draft.title !== savedName) renameFortDraft(id, draft.title).catch(fortPlansProblem);
+    }
+    fortPlans.renamed.clear();
+    Object.assign(fortPlans, { planning: false, open: null, snapshot: null, typedName: null });
+  }
   if (action === 'cancel') {
     for (const draft of fortPlans.drafts ?? []) {
       const before = fortPlans.snapshot?.get(draft.id);
@@ -1402,11 +1415,15 @@ function fortPlansClick(target: HTMLElement): boolean {
         }
       }
       if (JSON.stringify(before.places) !== JSON.stringify(draft.places)) setFortDraftPlaces(draft.id, before.places).catch(fortPlansProblem);
-      if (before.title !== draft.title) renameFortDraft(draft.id, before.title).catch(fortPlansProblem);
-      draft.title = before.title;
       draft.content = before.content;
       draft.places = before.places;
     }
+    // The names typed while planning were never written: each draft takes back the name it has.
+    for (const [id, savedName] of fortPlans.renamed) {
+      const draft = fortPlans.drafts?.find(one => one.id === id);
+      if (draft) draft.title = savedName;
+    }
+    fortPlans.renamed.clear();
     Object.assign(fortPlans, { planning: false, open: null, snapshot: null, typedName: null });
   }
   if (action === 'new') startNewFortDraft();
@@ -1425,9 +1442,10 @@ function fortPlaceChange(target: HTMLElement): void {
     const draft = fortPlans.drafts?.find(one => one.id === Number(target.dataset.fortDraftName));
     const title = target.value.trim();
     fortPlans.typedName = null;
+    // The new name shows at once and is written when Save is pressed.
     if (draft && title && title !== draft.title) {
+      if (!fortPlans.renamed.has(draft.id)) fortPlans.renamed.set(draft.id, draft.title);
       draft.title = title;
-      renameFortDraft(draft.id, title).catch(fortPlansProblem);
     }
     draw();
     return;
