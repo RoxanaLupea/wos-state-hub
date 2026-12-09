@@ -175,7 +175,11 @@ file whenever something here changes. She tells you what to do next; do only tha
     should the tabs be named?"): Claude suggested Alliances, Results, Leaderboards; her: "ok, show me on the grid".
     In the trial: "Overview" is named Alliances (same address), a new tab Results holds the SvS and Sunfire
     histories that stood under the cards (not arranged on the columns yet). Shown on the laptop with the columns,
-    15:50, with JSV scrolled into view. JSV's place: still not confirmed by her.
+    15:50, with JSV scrolled into view.
+    Her, 15:34: "ok, but no empty spaces, academies go under the the main alliances but no empty sports is some
+    don't have them": the cards now follow one another with no place left empty: the mains, then their academies,
+    then the others (on her laptop the second row is littledvl, TOPacademy, abc, JSV). Shown 15:55. This replaces
+    the column-per-main placement and settles JSV's place. Her "ok" covers the tabs' names.
     Logos (9 Dec): RUU, SKY, and the academies top, dvl, abc and JSV, from her; cut, on the preview's branch (not
     pushed), listed in notes/crops.md. alliances.logo_file is NOT set for the six: the database is shared with the
     live site, which does not have the files yet. Ask her when the Overview is pushed.
