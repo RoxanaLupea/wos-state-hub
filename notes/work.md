@@ -159,6 +159,12 @@ file whenever something here changes. She tells you what to do next; do only tha
     columns, at the phone's sizes (four a row and no side panel are Claude's). Open, asked: the long names are cut
     with "..." (phone: LoveAndPeace, RUU's, HATTRICKTRINITY; laptop: HATTRICKTRINITY). To tell her next: JSV's tag
     is hard to read in its blue on its own card.
+    Her, 9 Dec 15:02: "For the times we're missing for the main alliances we're gonna display dashes where we have no
+    times set and r4s will set them"; "Main are first 4" (DVL, TOP, SKY, RUU); "main alliances are always at the
+    top". In the trial: the card (allianceCard, so My Alliance too) shows a main alliance's every event and slot, a
+    dash where none is set; the Overview lists the mains first. The database has no mark for a main alliance: the
+    trial reads alliances.is_main, which exists only in the render's copy. ASKED, waiting for her yes: add the column
+    is_main to alliances, true for dvl, top, sky, ruu.
     Logos (9 Dec): RUU, SKY, and the academies top, dvl, abc and JSV, from her; cut, on the preview's branch (not
     pushed), listed in notes/crops.md. alliances.logo_file is NOT set for the six: the database is shared with the
     live site, which does not have the files yet. Ask her when the Overview is pushed.
