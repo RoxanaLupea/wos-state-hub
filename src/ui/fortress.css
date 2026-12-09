@@ -401,16 +401,12 @@
   .season-merge { display: grid; grid-template-columns: var(--main-area) minmax(0, 1fr);
     grid-template-rows: 2.75rem auto minmax(0, 1fr); column-gap: var(--gutter); align-items: start; flex: 1 1 auto; min-height: 0; }
   .season-merge > .distribution { grid-column: 1; }
-  /* Nothing published: the rewards alone, forts on the left and strongholds on the right in equal halves (Roxanne,
-     8 Dec: "showin forts on the left and sh on the right equal split", only for this view). */
-  .season-merge.alone { grid-template-columns: minmax(0, 1fr); }
-  .season-merge.alone > .fp-side.distribution { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter);
-    align-items: start; }
-  .season-merge.alone .fp .fort-grid td, .season-merge.alone .fp .fort-grid thead th:not(.fp-corner) { padding-left: 0.25rem;
-    padding-right: 0.25rem; }
-  .season-merge.alone .fp .fort-grid .reward-tile { zoom: 0.92; }
+  /* Nothing published: the season's one table alone, as wide as with the totals beside it, in the middle (Roxanne,
+     9 Dec: "when we display fortress without a schedule it should be centered"). */
+  .season-merge.alone { grid-template-columns: var(--main-area); justify-content: center; }
   .season-merge > .totals { grid-column: 2; }
-  .season-merge > .fp-head { grid-row: 1; height: 2.75rem; display: flex; align-items: center; gap: 0.75rem; padding-left: 1rem; }
+  /* The titles start on their panel's first column (Roxanne, 9 Dec: "Titles start at the same column too"). */
+  .season-merge > .fp-head { grid-row: 1; height: 2.75rem; display: flex; align-items: center; gap: 0.75rem; }
   /* While planning: the drafts and places over Season's area; both sides' panels start under them. */
   .season-merge > .fp-planning { grid-row: 2; grid-column: 1; display: flex; flex-direction: column; gap: 0.625rem; padding-bottom: 1rem; }
   .season-merge > .fp-side { grid-row: 3; min-height: 0; max-height: 100%; align-self: stretch; overflow-y: auto;
@@ -459,6 +455,9 @@
   /* The drafts' drop-down and the open draft's actions in the title row. */
   .fp-head .fp-draft-pick { flex: 0 1 auto; width: auto; min-width: 0; max-width: 16rem; height: 2rem; min-height: 0; padding: 0 1.5rem 0 0.625rem;
     font-size: 0.875rem; font-weight: 800; line-height: 1; }
+  /* The pick is a button with the site's pop-up pick under it; a long draft name ends in "...". */
+  .fp-head .fp-draft-pick-at { flex: 0 1 auto; min-width: 0; display: flex; }
+  .fp-head button.fp-draft-pick { text-align: left; white-space: nowrap; overflow: hidden; overflow: clip visible; text-overflow: ellipsis; }
   .fp-head .bt-drafts .fp-draft-acts { margin-left: auto; }
   .fp-head .bt-drafts .fp-draft-acts + .bt-draft-acts { margin-left: 0; }
   /* The reward table does not fade at its lower edge where it scrolls on: she plans all 12 forts there and wants

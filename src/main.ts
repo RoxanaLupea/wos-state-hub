@@ -11,7 +11,7 @@ import {
 } from './data/forts.ts';
 import { escapeForPage } from './ui/escape.ts';
 import { watchBrokenPictures } from './ui/broken-picture.ts';
-import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES } from './calendar/fort-season.ts';
+import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES, SHARED_WITH_STATE } from './calendar/fort-season.ts';
 import { fortressBoard, leadBuffsCard, planPlaces, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
 import { CANCEL_ICON, SAVE_ICON } from './ui/battle-common.ts';
 import {
@@ -31,7 +31,7 @@ import {
 } from './ui/invites-page.ts';
 import { setCurrentPlayers, currentName, currentAvatar } from './data/current-players.ts';
 import { handlePlayerSearchInput, handlePlayerSearchClick, forgetPlayerSearch, type FoundPlayer, type PlayerSources } from './ui/player-search.ts';
-import { allianceTagPill } from './ui/invite-row.ts';
+import { allianceTagPill, TICK } from './ui/invite-row.ts';
 import svsSeed from '../seed/svs-results.json';
 import sunfireSeed from '../seed/sunfire-results.json';
 import { layoutPredictions } from './ui/layout-predictions.ts';
@@ -227,6 +227,8 @@ const view = {
   fortressPickStyle: 'paint' as 'paint' | 'chips',
   fortressBrush: '',
   fortressOpenPlace: '',
+  // The drafts' pick in the planning row is open.
+  fortDraftsOpen: false,
   rewardView: {
     openList: new Map<string, string>(),
     openBand: new Map<string, string>(),
@@ -1171,17 +1173,34 @@ function colourPlaces(places: Record<string, string>): void {
 
 // Which of our alliances each place is: the plan's own choice, else the site's order for the main places; an academy
 // place is its main place's academy; an extra is whatever was picked for it, or nobody.
-function resolvedPlaces(draft: FortDraft): Record<string, string> {
+function resolvedPlaces(draft: FortDraft | null): Record<string, string> {
   const mains = alliancesStillHere(alliances).filter(one => !one.mainAllianceId).sort((left, right) => left.sortOrder - right.sortOrder);
   const resolved: Record<string, string> = {};
-  MAIN_PLACES.forEach((name, index) => { resolved[name] = draft.places[name] ?? mains[index]?.id ?? ''; });
+  MAIN_PLACES.forEach((name, index) => { resolved[name] = draft?.places[name] ?? mains[index]?.id ?? ''; });
   for (const name of MAIN_PLACES) {
     const academy = alliancesStillHere(alliances).filter(one => one.mainAllianceId === resolved[name])
       .sort((left, right) => left.sortOrder - right.sortOrder)[0];
     resolved[name.toLowerCase()] = academy?.id ?? '';
   }
-  for (const name of EXTRA_PLACES) resolved[name] = draft.places[name] ?? '';
+  for (const name of EXTRA_PLACES) resolved[name] = draft?.places[name] ?? '';
   return resolved;
+}
+
+// While the plan shows its places, an alliance that stands at one reads as that place: DVL as 1ST, its academy as
+// 1st, and so on (Roxanne, 9 Dec: "On edit swapping from Tag to 1st should also change the tags from DVL to 1ST and
+// so on"); an alliance at no place keeps its tag. Seeing tags, a place reads as the alliance it stands for.
+function shownAs(allianceId: string, places: Record<string, string>): string {
+  if (!allianceId) return allianceId;
+  if (allianceId.startsWith('@')) return fortPlans.showsPlaces ? allianceId : places[allianceId.slice(1)] || allianceId;
+  if (!fortPlans.showsPlaces) return allianceId;
+  const place = PLACE_NAMES.find(name => places[name] === allianceId);
+  return place ? '@' + place : allianceId;
+}
+
+// Who a reward is for, shown the same way as the holders, so one alliance has one row in the totals; "shared with the
+// state" and "the holder" stay as they are.
+function creditShownAs<Credit extends string | null | undefined>(creditedTo: Credit, places: Record<string, string>): Credit | string {
+  return creditedTo && creditedTo !== SHARED_WITH_STATE ? shownAs(creditedTo, places) : creditedTo;
 }
 
 // A draft's buildings as the season's assignments, to draw them the same way: as its places, or as the alliances its
@@ -1191,9 +1210,8 @@ function draftAssignments(draft: FortDraft, season: number): FortAssignment[] {
   const places = resolvedPlaces(draft);
   return Object.entries(draft.content).map(([key, entry]) => {
     const [fort, phase] = key.split('|');
-    const isPlace = entry.allianceId.startsWith('@');
-    const allianceId = isPlace && !fortPlans.showsPlaces ? places[entry.allianceId.slice(1)] || entry.allianceId : entry.allianceId;
-    return { id: 0, season, phase: Number(phase), fort, allianceId, creditedTo: entry.creditedTo, reservedForLeads: 0,
+    const allianceId = shownAs(entry.allianceId, places);
+    return { id: 0, season, phase: Number(phase), fort, allianceId, creditedTo: creditShownAs(entry.creditedTo, places), reservedForLeads: 0,
       battleTimeUtc: null };
   }).filter(one => one.allianceId);
 }
@@ -1231,13 +1249,20 @@ function fortPlansBar(current: number): string {
 // The drafts as a drop-down (Roxanne, 9 Dec: "instead of like writing all the names of the drafts, we just put a
 // drop down"): the season's own plan, each draft by its name, and a new one.
 function fortDraftsPick(): string {
+  const wordsOf = (draft: FortDraft) => (draft.title || 'Draft') + (draft.isShared ? '' : ' (private)');
+  const open = openFortDraft();
+  // The site's pop-up pick (battle-common.css, as the Invites status), not the device's list (Roxanne, 9 Dec: "make
+  // the dropdown in the site style not windows98").
   const choice = (value: string, words: string, picked: boolean) =>
-    `<option value="${value}"${picked ? ' selected' : ''}>${escapeForPage(words)}</option>`;
-  return '<select class="text-input fp-draft-pick" data-fort-draft-pick aria-label="Draft">' +
-    choice('', 'Season plan', fortPlans.open === null) +
-    (fortPlans.drafts ?? []).map(draft =>
-      choice(String(draft.id), (draft.title || 'Draft') + (draft.isShared ? '' : ' (private)'), fortPlans.open === draft.id)).join('') +
-    choice('new', '+ New draft', false) + '</select>';
+    `<button type="button" class="bt-opt${picked ? ' on' : ''}" role="menuitemradio" aria-checked="${picked}"` +
+    ` data-fort-draft-choose="${value}"><span class="bt-ow"><span>${escapeForPage(words)}</span></span>${picked ? TICK : ''}</button>`;
+  return '<span class="bt-pick-at fp-draft-pick-at">' +
+    `<button type="button" class="text-input opens-list fp-draft-pick" data-fort-draft-open aria-haspopup="menu"` +
+    ` aria-expanded="${view.fortDraftsOpen}" aria-label="Draft">${escapeForPage(open ? wordsOf(open) : 'Season plan')}</button>` +
+    (view.fortDraftsOpen ? '<div class="bt-pick" role="menu">' +
+      choice('', 'Season plan', fortPlans.open === null) +
+      (fortPlans.drafts ?? []).map(draft => choice(String(draft.id), wordsOf(draft), fortPlans.open === draft.id)).join('') +
+      choice('new', '+ New draft', false) + '</div>' : '') + '</span>';
 }
 
 // What can be done with the open draft, beside the drop-down.
@@ -1287,6 +1312,20 @@ function fortPlansProblem(problem: unknown): void {
 
 // A tap on the plans bar or its pop-up. Returns true when it was handled here.
 function fortPlansClick(target: HTMLElement): boolean {
+  // The drafts' pick: its button opens and closes it; a choice is the season's own plan, a draft, or a new one; a
+  // click anywhere else closes it.
+  if (target.closest('[data-fort-draft-open]')) { view.fortDraftsOpen = !view.fortDraftsOpen; draw(); return true; }
+  const draftChoice = target.closest<HTMLElement>('[data-fort-draft-choose]');
+  if (draftChoice) {
+    view.fortDraftsOpen = false;
+    view.fortressOpenPlace = '';
+    const value = draftChoice.dataset.fortDraftChoose ?? '';
+    if (value === 'new') { startNewFortDraft(); return true; }
+    fortPlans.open = value ? Number(value) : null;
+    draw();
+    return true;
+  }
+  if (view.fortDraftsOpen) { view.fortDraftsOpen = false; draw(); }
   const season = fortPlans.season;
   const answer = target.closest<HTMLElement>('[data-fort-ask]');
   if (answer && fortPlans.asking) {
@@ -1353,14 +1392,6 @@ function fortPlansClick(target: HTMLElement): boolean {
 
 // A place's alliance picked in the places row: kept with the plan, the academies following their main place.
 function fortPlaceChange(target: HTMLElement): void {
-  // The drafts' drop-down: the season's own plan, a draft, or a new one.
-  if (target instanceof HTMLSelectElement && target.dataset.fortDraftPick !== undefined) {
-    view.fortressOpenPlace = '';
-    if (target.value === 'new') { startNewFortDraft(); return; }
-    fortPlans.open = target.value ? Number(target.value) : null;
-    draw();
-    return;
-  }
   if (!(target instanceof HTMLSelectElement) || !target.dataset.fortPlace) return;
   const open = openFortDraft();
   if (!open) return;
@@ -1429,14 +1460,18 @@ function fortressSeasonMarkup(): string {
     const firstDay = shown === place.season ? null : fortBattleDayOf(shown, 1);
     const seasonStart = firstDay === null ? place.seasonStart : fortPlaceOf(firstDay).seasonStart;
     const open = fortPlans.planning ? openFortDraft() : null;
-    const places = open ? resolvedPlaces(open) : {};
+    // The season's own plan has no places of its own: the site's order stands for them.
+    const places = fortPlans.planning ? resolvedPlaces(open) : {};
     colourPlaces(places);
     const ours = alliancesStillHere(alliances).slice().sort((left, right) => left.sortOrder - right.sortOrder);
     return seasonPlanPage({
       ...options, seasonNumber: shown, seasonStart, pencil: fortPlansBar(current),
       playedPhase: played.season === shown ? played.phase : null,
       showsAlliances: !seesAsGuest(person) && (Boolean(open) || fortAssignments.some(one => one.season === shown)),
-      assignments: open ? draftAssignments(open, shown) : fortAssignments.filter(one => one.season === shown),
+      assignments: open ? draftAssignments(open, shown)
+        : fortAssignments.filter(one => one.season === shown)
+          .map(one => fortPlans.planning
+            ? { ...one, allianceId: shownAs(one.allianceId, places), creditedTo: creditShownAs(one.creditedTo, places) } : one),
       // The dropdowns offer the places while the plan shows its places, our alliances otherwise.
       editing: open
         ? { season: shown, style: 'chips',
