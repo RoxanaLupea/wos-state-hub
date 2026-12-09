@@ -150,6 +150,18 @@ file whenever something here changes. She tells you what to do next; do only tha
     * NOT on the preview: the phone's Season in the new view, a trial on the branch season-phone (she saw it and
       asked for "Phase 1" on one line, done there; no ok yet). It now differs from the computer's single table.
     NEXT: State onto the 18 columns (her: "we can continue with state").
+  - 9 Dec, 14:20, State's Overview (her: "I need this to contain the alliances that have times set, in the way we did
+    them for alliance on mobile"; "for each alliance these go on their alliance page too and these will just be
+    copies of that to be displayed together for the state"): the Overview is to show My Alliance's card (ap-card) for
+    every alliance with times. Not designed or built yet.
+    The state's EVENT TIMING message of 8 Dec (data/captures/alliance-times-2026-12-08.md), her reading confirmed:
+    SAVED 9 Dec with her as the source: DVL Bear 1 15:00 -> 14:30, littledvl Bear 1 02:00 -> 20:00; Foundry and
+    Canyon legions 1 and 2 for TOP (19:00, 02:00), SKY (12:00, 14:00), RUU (12:00, 14:00).
+    NOT saved yet, waiting on her: the other alliances' Bear times (the message has no days; TOP lists three times
+    and only two traps exist, her: "they must be doing only 2 of those 3"), JSV (to be added as an alliance,
+    "similar to our academies"; its name and colours are not known), littledvl's Foundry 02:00 (the message says by
+    vote). Crazy Joe and Mercenaries stay empty for the others (her: "so they can set them themselves").
+
   - 9 Dec, 04:00 to 06:30, from her phone on the preview (pushed 9 Dec 06:30):
     * "Phase 8" lay over the SH 1 tile: Claude's stray bracket in fortress.css had switched off the phone's rule.
     * "The tabs are somewhere in a wrong position in the leaderboard": that page scrolls inside itself, so the held
