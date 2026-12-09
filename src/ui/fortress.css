@@ -417,9 +417,7 @@
   .fp-head .edit-button { margin-left: auto; height: 2rem; font-size: 0.9375rem; font-weight: 800; display: inline-flex;
     align-items: center; padding-top: 0; padding-bottom: 0; }
   .fp-head .edit-button .edit-icon { width: 1.125rem; height: 1.125rem; }
-  /* The pill is wide enough that its tag has room on both sides, also beside the arrow it gets while planning
-     (Roxanne, 9 Dec: "a little room in between the 2nd and the arrow"; 3.25rem is Claude's value). */
-  .fp { --pill-width: 3.25rem; --pill-text: 0.875rem; overflow: hidden; flex: none; background: var(--glass);
+  .fp { --pill-width: 2.875rem; --pill-text: 0.875rem; overflow: hidden; flex: none; background: var(--glass);
     border: 1px solid var(--glass-border); border-radius: var(--radius); box-shadow: var(--glass-shadow);
     backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
   .fp.purple { --band: linear-gradient(180deg, #615999, #504887); --band-ink: #fff; --band-ink-soft: rgba(255, 255, 255, 0.78); }
@@ -539,9 +537,8 @@
   .fp .fort-spot.editable .fort-card-choices .fort-choices.holders { flex-direction: column; align-items: center; gap: 0.375rem; }
   .fp .fort-spot.editable .fort-card-choices .fort-choices-row { display: flex; gap: 0.375rem; justify-content: center; }
   /* The caret sits inside the pill, which keeps its width, so editing moves nothing. */
-  .fp .fort-spot.editable .fort-spot-tag { position: relative; padding-left: 0.125rem; padding-right: 0.75rem; }
-  .fp .fort-spot.editable .fort-spot-tag::after { content: ''; position: absolute; right: 0.375rem; top: 50%; width: 0.25rem; height: 0.25rem;
-    margin-top: -3.5px; border-right: 0.125rem solid currentColor; border-bottom: 0.125rem solid currentColor; transform: rotate(45deg); }
+  /* While planning the pill has no arrow: clicking it opens the choices (Roxanne, 9 Dec: "did you remove the arrow? I
+     would too, but clicking on one should still open my alliance options, mains, academies, others"). */
 }
 
 /* The leads' buffs (Roxanne, 8 Dec): one block per buff fort, its buff, the alliance to join and the time left, the
