@@ -123,7 +123,24 @@ file whenever something here changes. She tells you what to do next; do only tha
     the League's purple tickets.
   - Arrows and way back: one rule for the Calendar ("Today"), Fortress and Transfers.
   - Phone: every page's row of tabs held under the top bar. Computer: a page taller than the window scrolls inside.
-  CHAT OF 8 DEC, 23:00 (branch lead-buffs-list, from preview, NOT pushed, not accepted yet):
+  CHAT OF 8 DEC, 23:00 TO 9 DEC, 01:00: all of it is ON THE PREVIEW since 9 Dec 01:01 (her: "Change it to 35 and then
+  it's approved"; both GitHub builds passed), nothing released. She checks it on her phone: the buffs card on
+  Fortress Phase, the moving background and the fades on every page, the Calendar scrolled (not testable in the
+  render, its copy has too few events). NEXT: what she finds there; then Fortress Season onto the 18 columns, shown
+  to her before it is built, then the other pages one by one. (The work was done on the branch lead-buffs-list.)
+  - 9 Dec, 04:00 to 06:30, from her phone on the preview (pushed 9 Dec 06:30):
+    * "Phase 8" lay over the SH 1 tile: Claude's stray bracket in fortress.css had switched off the phone's rule.
+    * "The tabs are somewhere in a wrong position in the leaderboard": that page scrolls inside itself, so the held
+      row's offset pushed its tabs down by the bar's height; top: 0 there (state-leaderboards.css).
+    * The way back on a phone (her: "the today button is missing completely from the calendar, and then the timeline
+      does it differently too"; "Let's use the disappearing thing from the timeline and senter it for the left and
+      right", half-way up the edge, "like it does on desktop"): one floating tab at the middle of the screen's left
+      or right edge on Fortress Phase, the Calendar ("Today") and the Timeline, fading 2 seconds after the last touch
+      or movement (predictions.css; main.ts wakeWaysBack). Left as they were: the Calendar's pin by the month, the
+      Timeline's "1458" tab, the way back in the Invites list.
+    * "Keep scrolling after you reach the bottom and hold": Android's stretch moved the top bar and showed a line
+      under it; switched off on a phone (tokens.css, overscroll-behavior), her yes knowing pull-to-reload goes too.
+      Not testable in the render: she checks it on her phone.
   - Fortress Phase, the leads' buffs card, her words: "the phase is not needed", "the logo of the alliance and name
     then what buf it has on the right and the names with the profile pic and tag ... [TAG] Name ... 2 columns if we
     can fit them"; title "Buffs to collect from" (her pick); "Fort 3 and the buff name are ok, the join is not
