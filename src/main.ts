@@ -2074,16 +2074,18 @@ function rosterMembersOf(allianceId: string): RosterEntry[] | null {
 
 // A game account's troops for the working pages: the tier from the game ("FC10 Exalted")
 // and the skill level kept per in-game ID; null while the game is being read.
-function troopsOfAccount(inGameId: string): Record<string, { tier: string; skill: number }> | null {
+// skill: the Exalted skill level the player set, 0 included; null when they set none, which is not a 0 (Roxanne,
+// 9 Dec: "If someone did not set their skill, they are not at a 0").
+function troopsOfAccount(inGameId: string): Record<string, { tier: string; skill: number | null }> | null {
   const game = gameOfAccount(inGameId);
   if (!game) return null;
   const levels = skillsOf(inGameId);
-  const troops: Record<string, { tier: string; skill: number }> = {};
+  const troops: Record<string, { tier: string; skill: number | null }> = {};
   for (const [kind] of TROOP_KINDS) {
     const one = game.troops[kind];
     if (!one) continue;
     const word = one.tier >= 12 ? ' Exalted' : one.tier === 11 ? ' Helios' : '';
-    troops[kind] = { tier: `FC${one.fc}${word}`, skill: Number(levels[kind] ?? 0) };
+    troops[kind] = { tier: `FC${one.fc}${word}`, skill: levels[kind] ?? null };
   }
   return troops;
 }

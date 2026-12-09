@@ -193,21 +193,18 @@ function receivedStar(options: RowOptions): string {
     `<span class="tip${options.received.open ? ' shown' : ''}">${escapeForPage(note)}</span></span>`;
 }
 
-const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
-
-// The three troop types as the game draws them: tier picture, FC badge, and the Exalted skill level or the tier.
+// The three troop types as the game draws them: tier picture, FC badge and Exalted skill level.
 // One drawing for every list of players (Invites, Records, Attendance).
 export function troopIcons(invite: Invite): string {
   return TROOP_ORDER.map(([kind, word]) => {
     const troop = invite.troops[kind];
     if (!troop) return `<span class="tp empty" title="${word}"></span>`;
-    // The hexagon at the troop's corner: an Exalted troop's skill level once it is set (1, 2, 3); otherwise the
-    // troop's tier in Roman numerals (X, XI, XII), never a 0 (Roxanne, 9 Dec: "If someone did not set their skill,
-    // they are not at a 0 ... only exalted troops have those levels for skills"; "write 10, 11 and 12 in Roman
-    // numerals inside the thing instead of 1, 2, 3, which are the skills").
-    const level = troop.tier >= 12 ? Number(invite.skills[kind]) || 0 : 0;
-    const badge = level > 0 ? `<span class="sk l${level}"><b>${level}</b></span>`
-      : `<span class="sk tier"><b>${ROMAN[troop.tier] ?? troop.tier}</b></span>`;
+    // The hexagon at the troop's corner is an Exalted troop's skill level, shown only once it is set: 0 when the
+    // player set 0, nothing when they set nothing. The tier is already in the game's picture, in Roman numerals
+    // (Roxanne, 9 Dec: "the only real change to this is not showing any skill level if not set and for those who
+    // have t12 but no skills they can set 0 but we don't display the 0 if it is not set").
+    const level = troop.tier >= 12 ? invite.skills[kind] : null;
+    const badge = level !== null && level !== undefined ? `<span class="sk l${level}"><b>${level}</b></span>` : '';
     return `<span class="tp" title="${word}"><img class="p" src="${imageUrl(troopFile(kind, troop.tier))}" alt="">` +
       (troop.fc ? `<img class="f" src="${imageUrl('troops/fc' + troop.fc)}" alt="FC${troop.fc}">` : '') + badge + '</span>';
   }).join('');

@@ -39,7 +39,7 @@ export interface WorkContext {
   // A game account's troops as the game shows them, with the skill levels kept per
   // in-game ID: one tier text ("FC10 Exalted") and skill level per troop type, or null
   // while they are being read. Troops and skill levels are kept in one place only.
-  troopsOf: (inGameId: string) => Record<string, { tier: string; skill: number }> | null;
+  troopsOf: (inGameId: string) => Record<string, { tier: string; skill: number | null }> | null;
   // What the game says of an account (name, power, alliance), or null while it is read.
   gameOf: (inGameId: string) => GameRead | null;
   // One of our alliances' members from its roster, or null while the rosters are read.
@@ -138,7 +138,7 @@ export function availabilityPage(context: WorkContext): string {
 
   const troop = (kind: string) => (row: Row) => {
     const one = troopsOfEntry(row)?.[kind];
-    return one ? `${text(one.tier)}${one.tier.endsWith('Exalted') ? `<small>Skill ${one.skill}</small>` : ''}` : '—';
+    return one ? `${text(one.tier)}${one.tier.endsWith('Exalted') && one.skill !== null ? `<small>Skill ${one.skill}</small>` : ''}` : '—';
   };
   const columns: Column[] = [
     { label: 'Player', cell: row => escapeForPage(context.gameOf(String(accountOf(row)?.in_game_id ?? ''))?.name ??

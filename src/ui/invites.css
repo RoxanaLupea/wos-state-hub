@@ -62,10 +62,6 @@
 .inv .sk.l0:not(.in-card *) {--sk1: #B99CF6; --sk2: #8D66E2; --sk3: #7149CF; --skr1: #F3ECFF; --skr2: #BCA8EE; }
 .inv .sk:not(.in-card *) {position: absolute; left: -2px; bottom: 1px; width: 0.8125rem; height: 0.90625rem; display: flex; align-items: center; justify-content: center; background: linear-gradient(var(--skr1), var(--skr2)); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); filter: drop-shadow(0 1px 0.09375rem rgba(0,0,0,.5)); }
 .inv .sk:not(.in-card *)::before {content: ''; position: absolute; inset: 0.075rem; background: radial-gradient(circle at 50% 38%, var(--sk1), var(--sk2) 58%, var(--sk3)); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
-/* A troop with no skill level set shows its tier in the same hexagon, in Roman numerals (X, XI, XII), in steel so it
-   is not taken for a skill level (the colour is Claude's); the letters are smaller so three of them fit. */
-.inv .sk.tier:not(.in-card *) {--sk1: #8FA0C4; --sk2: #5F7099; --sk3: #44537A; --skr1: #F1F4FB; --skr2: #AEB9D3; }
-.inv .sk.tier b:not(.in-card *) {font-size: 0.375rem; letter-spacing: -0.01em; text-shadow: 0.5px 0 0 #1E2740, -0.5px 0 0 #1E2740, 0 0.5px 0 #1E2740, 0 -0.5px 0 #1E2740; }
 /* The digit's ink sits in the middle of the hexagon: the font draws it a little under the middle of its line, so
    it is lifted by under half a pixel, with a transform because "top" only moves by whole pixels (measured pixel by
    pixel; it was pushed 1px down before, which left it low). */
