@@ -148,6 +148,10 @@ file whenever something here changes. She tells you what to do next; do only tha
      PROPOSED 22:40, drawn as mock-ups (tools: none kept; nothing built): 1. the site's violet (--fc-violet) with a
      pause-in-a-circle icon, on the card, the bar and the rows (phone and laptop); 2. Over cap's red with the same
      pause icon (phone). Claude recommends 1. Waiting for her choice; then build + the database's list.
+     Her, 18:48: "then find 2 colors for over cap and rejected"; "orange for over cap?". Drawn and shown 22:55 on
+     the phone's card: Over cap in orange (#FF9A45, the orange the page already uses on the level-2 skill
+     hexagon), Not ready in violet with the pause icon, Rejected in its red: three clearly different colours.
+     Waiting for her yes to build it and to widen the database's list of statuses.
   6. The 18 columns: State's Results and Leaderboards, then the other pages, each shown to her first.
 
   WHERE IT STOOD, end of the chat of 8 Dec evening (everything below is ON THE PREVIEW, nothing released):
