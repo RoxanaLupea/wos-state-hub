@@ -135,6 +135,12 @@ file whenever something here changes. She tells you what to do next; do only tha
      they don't meet the conditions ... so not ready on their side". NOT BUILT: the database only allows sent,
      transferred, rejected, expired (transfer-invites.sql, a check on status), so a new one needs that list
      widened: ASKED for her yes; Claude's name for it: "Not ready".
+     Discussed 18:18 to 18:35: she likes six on the card; Claude's idea to fold it into the Over cap slot; her
+     line: "not ready for the one who doesn't have passes, but rejected for the one who did but chose to postpone"
+     (Not ready = cannot; Rejected = could and chose not to, postponing included). Then her: "can we add 4 on the
+     first row in the card?": drawn as a mock-up in the render (a 7th cell, 4 + 3) and measured: it fits on the
+     phone (closest labels 12px apart), laptop and monitor. Shown on the phone 22:10. Waiting for her yes to build
+     it (7 statuses, 4 + 3, own icon and colour to choose) and to widen the database's list.
   6. The 18 columns: State's Results and Leaderboards, then the other pages, each shown to her first.
 
   WHERE IT STOOD, end of the chat of 8 Dec evening (everything below is ON THE PREVIEW, nothing released):
