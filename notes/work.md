@@ -180,6 +180,10 @@ file whenever something here changes. She tells you what to do next; do only tha
     don't have them": the cards now follow one another with no place left empty: the mains, then their academies,
     then the others (on her laptop the second row is littledvl, TOPacademy, abc, JSV). Shown 15:55. This replaces
     the column-per-main placement and settles JSV's place. Her "ok" covers the tabs' names.
+    ACCEPTED, her, 15:35: "ok, i like this". Committed on the branch state-cards (0a1dbfe, pushed as a branch; NOT
+    merged into preview): on the preview it needs alliances.is_main first, or no alliance counts as a main. ASKED
+    twice, no clear yes yet: add the column is_main (true for dvl, top, sky, ruu). After her yes: add it, merge
+    state-cards into preview, push, check the two builds. Then ask about the six logos' files and logo_file.
     Logos (9 Dec): RUU, SKY, and the academies top, dvl, abc and JSV, from her; cut, on the preview's branch (not
     pushed), listed in notes/crops.md. alliances.logo_file is NOT set for the six: the database is shared with the
     live site, which does not have the files yet. Ask her when the Overview is pushed.
