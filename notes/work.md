@@ -236,8 +236,10 @@ file whenever something here changes. She tells you what to do next; do only tha
       has, no pencil; the SvS results are the model). Read the editing standard before proposing any editing.
       TRIAL, branch draft-name (pushed as a branch, NOT on the preview), shown 17:40 after her "yes, show me": in
       the Fortress planning row the open draft's name is typed in place on the drafts' pick (same look and size,
-      the arrow at its end opens the list); saved when the box is left; Cancel puts back the name a draft had when
-      Edit was pressed. Waiting for her yes. NOT BUILT YET: the same for the battle plan's drafts
+      the arrow at its end opens the list). Her, 17:10: "the name is saved when we hit save, cancel cancels it":
+      the typed name shows at once but is written only by Save; Cancel discards it (branch draft-name, 2nd
+      commit; the write at Save cannot be watched in the render, she checks it on the preview). Waiting for her
+      yes to put it on the preview. NOT BUILT YET: the same for the battle plan's drafts
       (battle-common.ts draftsBar; data/battle-drafts.ts renameDraft exists, unused); the published plan shown by
       its draft's name (the database does not remember which draft was published: needs her yes to a new column).
     - Still open, asked twice: the eight places' pickers as the site's pop-up.
