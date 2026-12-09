@@ -141,6 +141,13 @@ file whenever something here changes. She tells you what to do next; do only tha
      first row in the card?": drawn as a mock-up in the render (a 7th cell, 4 + 3) and measured: it fits on the
      phone (closest labels 12px apart), laptop and monitor. Shown on the phone 22:10. Waiting for her yes to build
      it (7 statuses, 4 + 3, own icon and colour to choose) and to widen the database's list.
+     Her, 18:38 to 18:45, on the mock-up where Not ready had Over cap's icon and colour: "not the same colour and
+     logo?"; Claude first decided it gets its own, then that it stays the same: "why would we do that, did I ask
+     for that?"; "so i brought a problem to your attention"; "so stop standing around and make a proposal?".
+     LESSON: when she points at a problem, bring a drawn proposal at once, not a decision and not a question.
+     PROPOSED 22:40, drawn as mock-ups (tools: none kept; nothing built): 1. the site's violet (--fc-violet) with a
+     pause-in-a-circle icon, on the card, the bar and the rows (phone and laptop); 2. Over cap's red with the same
+     pause icon (phone). Claude recommends 1. Waiting for her choice; then build + the database's list.
   6. The 18 columns: State's Results and Leaderboards, then the other pages, each shown to her first.
 
   WHERE IT STOOD, end of the chat of 8 Dec evening (everything below is ON THE PREVIEW, nothing released):
