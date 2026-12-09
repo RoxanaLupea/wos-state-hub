@@ -267,7 +267,15 @@
   color: #fff; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)); }
 /* Amounts lighter and smaller than the game's heavy outlined ones, which read too
    thick at these sizes. */
-.reward-tile .tile-top, .reward-tile .tile-qty { text-shadow: 0 0 0.125rem rgba(0, 0, 0, 0.9), 0 1px 1px rgba(0, 0, 0, 0.8); }
+/* A number drawn over an item's picture: the amount on a tile, the line at its top, the amount on a wish or an
+   ingredient. One definition for all of them. Each digit has a dark outline, a fifth of the number's own size, drawn
+   behind the digit, and a shadow under it, so it stands off any picture; both are measured from the number, so they
+   grow and shrink with it (Roxanne, 9 Dec: "The numbers are not that visible ... they don't have enough of a shadow
+   ... maybe they also need a border ... we need them to be very, very visible. But also don't put the same size of
+   shade, like it has to scale with the number"; "we want this outline to be everywhere"). */
+.reward-tile .tile-top, .reward-tile .tile-qty, .wish-qty, .dish-ingredient i {
+  -webkit-text-stroke: 0.2em rgba(10, 12, 24, 0.95); paint-order: stroke fill;
+  text-shadow: 0 0.06em 0.14em rgba(0, 0, 0, 0.9), 0 0 0.4em rgba(0, 0, 0, 0.65); }
 .reward-tile .tile-qty { position: absolute; right: 0.125rem; bottom: 1px; font-size: 23cqw; font-weight: 700; line-height: 1; color: #fff; }
 .tile-grey   { --tile-top: #52595D; --tile-middle: #9DA3A6; --tile-low: #D5D8D9; --tile-border: #A6AAAB; }
 .tile-green  { --tile-top: #2E5F21; --tile-middle: #5FA846; --tile-low: #ACE688; --tile-border: #55B24B; }
@@ -1199,8 +1207,7 @@
 .wish-cell .tile-top { font-size: 3.2cqw; }
 .wish-cell.rare .reward-tile { box-shadow: 0 0 0 0.6cqw color-mix(in srgb, var(--shop-a) 40%, white),
   0 0 3.6cqw color-mix(in srgb, var(--shop-a) 60%, white); }
-.wish-qty { position: absolute; right: 1.8cqw; bottom: 0.8cqw; font-size: 4cqw; font-weight: 800; text-shadow: 0 1px 0.125rem rgba(0, 0, 0, 0.8),
-  0 0 0.125rem rgba(0, 0, 0, 0.8); }
+.wish-qty { position: absolute; right: 1.8cqw; bottom: 0.8cqw; font-size: 4cqw; font-weight: 800; }
 .wish-cost { display: flex; align-items: center; justify-content: center; gap: 2.4cqw; font-size: 4.3cqw; font-weight: 800; }
 .wish-cost span { display: inline-flex; align-items: center; gap: 0.6cqw; }
 .wish-cost img { width: 6.6cqw; height: 6.6cqw; object-fit: contain; }
@@ -1248,7 +1255,7 @@
 .dish small { font-size: 0.65625rem; line-height: 1.25; color: var(--text-muted); }
 .dish-ingredients { display: flex; gap: 0.375rem; justify-content: center; margin: 0.125rem 0; }
 .dish-ingredient { position: relative; width: 1.875rem; height: 1.875rem; border: 0.09375rem dashed rgba(255, 255, 255, 0.55); border-radius: 0.375rem; display: flex; align-items: center; justify-content: center; font-size: 0.6875rem; font-weight: 800; color: rgba(255, 255, 255, 0.7); }
-.dish-ingredient i { position: absolute; right: -4px; bottom: -6px; font-style: normal; font-size: 0.65625rem; color: #fff; text-shadow: 0 1px 0.125rem #000; }
+.dish-ingredient i { position: absolute; right: -4px; bottom: -6px; font-style: normal; font-size: 0.65625rem; color: #fff; }
 .dish-line { display: flex; gap: 0.5rem; justify-content: center; }
 .dish-points { display: inline-flex; align-items: center; gap: 0.125rem; font-size: 0.75rem; font-weight: 800; }
 .dish-points img { width: 1.125rem; height: 1.125rem; object-fit: contain; }
