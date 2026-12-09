@@ -230,6 +230,8 @@ export function fortressBoard(options: FortressBoardOptions): string {
 }
 
 export interface SeasonTableOptions {
+  // Each building reads as whoever holds it, an academy as itself (1st, dvl), not as its main alliance.
+  showsAcademies?: boolean;
   // While planning, over both sides: the drafts and a plan's places (planPlaces), so the Season panels and the totals
   // drop together (Roxanne, 8 Dec: "I need the totals to also be lower, like the whole thing to drop lower").
   // While planning with a draft open: the places' pickers, shown above the totals.
@@ -270,8 +272,9 @@ function seasonCell(options: SeasonTableOptions, held: Map<string, FortAssignmen
   const isNow = phase === options.playedPhase;
   const one = held.get(fort + '|' + phase);
   const holder = one ? allianceById(one.allianceId) : undefined;
-  // Academies are not shown: a fort an academy holds counts for its main alliance.
-  const main = holder?.mainAllianceId ? allianceById(holder.mainAllianceId) ?? holder : holder;
+  // Academies are not shown: a fort an academy holds counts for its main alliance. While planning they are, so a
+  // main and its academy are told apart (Roxanne, 9 Dec: "didn't we say main is 1ST and academy is 1st?").
+  const main = !options.showsAcademies && holder?.mainAllianceId ? allianceById(holder.mainAllianceId) ?? holder : holder;
   const reward = fortRewardOf(fort, phase, battleDayOf(options.seasonStart, phase));
   return `<td class="${isNow ? 'now' : ''}">` +
     `<div class="fort-spot${options.editing ? ' editable' : ''}"` + editingAttributes(options.editing, phase, fort) + '>' +
