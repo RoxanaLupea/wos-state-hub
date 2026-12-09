@@ -157,10 +157,13 @@ file whenever something here changes. She tells you what to do next; do only tha
     The state's EVENT TIMING message of 8 Dec (data/captures/alliance-times-2026-12-08.md), her reading confirmed:
     SAVED 9 Dec with her as the source: DVL Bear 1 15:00 -> 14:30, littledvl Bear 1 02:00 -> 20:00; Foundry and
     Canyon legions 1 and 2 for TOP (19:00, 02:00), SKY (12:00, 14:00), RUU (12:00, 14:00).
-    NOT saved yet, waiting on her: the other alliances' Bear times (the message has no days; TOP lists three times
-    and only two traps exist, her: "they must be doing only 2 of those 3"), JSV (to be added as an alliance,
-    "similar to our academies"; its name and colours are not known), littledvl's Foundry 02:00 (the message says by
-    vote). Crazy Joe and Mercenaries stay empty for the others (her: "so they can set them themselves").
+    Then, on her answers of 9 Dec 14:37: the Bear days "are gonna match what we set for dvl" (2 Nov, every 2 days):
+    Bear saved for TOP (03:30, 14:00; the third, 17:30: "ignore the last one for now"), SKY (12:00, 13:20), RUU
+    (12:00, 14:00), top (16:55, 20:30). JSV added as an alliance: HATTRICKTRINITY, id jsv, no main alliance, base
+    colour #2F55D4 (her: "similar to royal blue, but different from top"; the exact colour is Claude's), with Bear 1,
+    Foundry 1 and Canyon 1 at 12:00. littledvl's Foundry 02:00 removed (her: "let us set it ourselves, remove the 02").
+    Crazy Joe and Mercenaries stay empty for the others (her: "so they can set them themselves").
+    Waiting on her: the logos for SKY and RUU ("I will send you the logos for sky and ruu").
 
   - 9 Dec, 04:00 to 06:30, from her phone on the preview (pushed 9 Dec 06:30):
     * "Phase 8" lay over the SH 1 tile: Claude's stray bracket in fortress.css had switched off the phone's rule.
