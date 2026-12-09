@@ -164,9 +164,9 @@ const MAIN_SLOTS: Record<string, string[]> = {
   'crazy-joe': ['Tuesday', 'Thursday'], 'mercenaries': ['']
 };
 
-// One slot of an event: its words small, its hour under them; a dash while no hour is set.
+// One slot of an event: its words small, its hour under them; "--:--" while no hour is set (Roxanne, 9 Dec).
 function slot(words: string, startTimeUtc: string | null | undefined): string {
-  const hour = startTimeUtc ? clockText(minutesFromTime(startTimeUtc)) : '—';
+  const hour = startTimeUtc ? clockText(minutesFromTime(startTimeUtc)) : '--:--';
   // In game time the hour says so, small and in capitals after it (notes/standards/alliance-times.md).
   const utc = startTimeUtc && !showsLocalTime() ? '<small>UTC</small>' : '';
   return `<span class="ap-slot">${words ? `<i>${escapeForPage(words)}</i>` : ''}<b>${escapeForPage(hour)}${utc}</b></span>`;
