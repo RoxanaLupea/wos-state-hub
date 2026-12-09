@@ -112,7 +112,22 @@ file whenever something here changes. She tells you what to do next; do only tha
   monitor. NEXT: the review's 9 points, each fixed once at the one size, and its open question on the calendar's
   way back; then the top bar's width, Fortress Phase's side cards cut on the laptop. The review's 9 points and its open question on the
   calendar's way back come after.
-  WHERE IT STANDS, end of the chat of 8 Dec evening (everything below is ON THE PREVIEW, nothing released):
+  WHERE IT STANDS, 9 Dec 21:00 (the detail of each line is further down, under 9 Dec). Everything built today is ON
+  THE PREVIEW (last commit b17b7f9), nothing released; only the phone's Season view is not (branch season-phone,
+  not accepted). What she asks to be built goes to the preview at once: she checks it there.
+  NOT BUILT YET, in her order of asking:
+  1. Her note of 17:48: the profile (the exalted / skill level row goes, the widget level goes, the skill picked
+     with the account kind's pick); a member's picture opens their profile everywhere, no arrow; the link mark for
+     people with a linked account.
+  2. Draft names typed in place for the battle plan's drafts too (Fortress has it).
+  3. The published fort plan shown by its draft's name: the database must remember which draft was published
+     (a new column: her yes still needed).
+  4. Asked, no answer yet: the eight places' pickers as the site's pop-up; "Rejected" renamed (Claude suggested
+     "Not transferred"); the long alliance names cut with "..." and JSV's tag colour on the State cards.
+  5. At the release: set alliances.logo_file for the six logos.
+  6. The 18 columns: State's Results and Leaderboards, then the other pages, each shown to her first.
+
+  WHERE IT STOOD, end of the chat of 8 Dec evening (everything below is ON THE PREVIEW, nothing released):
   - The 18 columns ("1+12+4+1") on the Calendar and Fortress only; the size rule's design width 116.5rem everywhere.
   - Top bar: logo tabs, the open one named in the cutout, phone too; names Event CALENDAR, Fortress BATTLES, State
     TRANSFER, 1458 STATE, State MAP, My ALLIANCE (alliance's logo and colour), first word white.
@@ -180,10 +195,147 @@ file whenever something here changes. She tells you what to do next; do only tha
     don't have them": the cards now follow one another with no place left empty: the mains, then their academies,
     then the others (on her laptop the second row is littledvl, TOPacademy, abc, JSV). Shown 15:55. This replaces
     the column-per-main placement and settles JSV's place. Her "ok" covers the tabs' names.
-    ACCEPTED, her, 15:35: "ok, i like this". Committed on the branch state-cards (0a1dbfe, pushed as a branch; NOT
-    merged into preview): on the preview it needs alliances.is_main first, or no alliance counts as a main. ASKED
-    twice, no clear yes yet: add the column is_main (true for dvl, top, sky, ruu). After her yes: add it, merge
-    state-cards into preview, push, check the two builds. Then ask about the six logos' files and logo_file.
+    ACCEPTED, her, 15:35: "ok, i like this"; the database mark, 15:42: "Yes, for that question too."
+    DONE 9 Dec: alliances.is_main added, true for dvl, top, sky, ruu (supabase/main-alliances.sql). ON THE PREVIEW
+    (pushed 15:45, both builds passed): the Alliances tab with every alliance's card, the tabs Alliances, Results,
+    Leaderboards, the six logo files.
+    Her, 15:47, on the top of the page: "We don't need a total like that. I never asked for it. There's no point in
+    saying what state we are"; "alliances is cut"; "is it aligned with the card or not?". Pushed to the preview
+    16:00: the title "State 1458" and the count line removed; on computers the tab row has 0.75rem of room on its
+    left (shell.css, every page) so the open first tab's first letter is whole; the tabs did not move.
+    Her, 15:50 and 16:17: "Aren't all the cards starting at the same point?"; "Can we start all of them at the same
+    column?". Measured on her laptop: the Calendar, Fortress Season, Fortress Phase's row and State all start at 105
+    (Phase's first card is the smaller neighbour card, drawn at 80%, so its own edge is 13px in); the tabs' words
+    started at 121. Pushed to the preview 16:30: the tabs' words start on column 1 on every computer page
+    (shell.css; notes/standards/layout.md). The Calendar's month title too (her, 16:21: "Yes, Titles start at the same
+    column too"), pushed 16:45. The titles inside event panels were not looked at.
+    Her, 16:19: "--:--": a time not set reads --:-- in the alliance card, in place of the dash (pushed to the
+    preview 16:35; Claude's reading of her message, told to her).
+    FORTRESS, her, 16:25 to 16:27, pushed to the preview 17:05 (1dd52aa):
+    - "when we display fortress without a schedule it should be centered": the Season's one table, with nothing
+      published, sat in the left half (Claude's fault: the two-halves rule was left over from before the single
+      table). Now it is in the middle at the same size as with the totals (measured: laptop and monitor).
+    - "On edit swapping from Tag to 1st should also change the tags from DVL to 1ST and so on": while planning,
+      seeing places, an alliance that stands at a place reads as that place (holders and "Reward for"), in a draft
+      and in the season's own plan (main.ts shownAs); an alliance at no place keeps its tag. Seeing 1ST is the
+      default when Edit is pressed, so the season's plan now opens as places (told to her).
+    - "make the dropdown in the site style not windows98": the drafts' pick is the site's pop-up pick (bt-pick).
+      The eight places' pickers in the side panel are still the device's lists (told to her).
+    - "the academies count towards the main alliance total ... we can set for whom the reward is when we put an
+      alliance there that isn't in nap or academy, it can be for one alliance, including themselves, or shared -
+      for the state": already how the totals count (fortress.ts buildMatrix); "Reward for" is offered for every
+      holder, not only those. Nothing changed for this; told to her.
+    - The Season's two titles start on their panel's column ("Titles start at the same column too").
+    - "Season plan" in the drafts' pick (Claude's name and addition, 9 Dec morning) stood for the published plan,
+      which is empty for every season (checked in the database). Her, 16:48 to 16:50: "what is season plan and why
+      doesn't it have any alliances?"; "if we have nothing we show nothing"; "why do we have to name something as a
+      published plan?". Pushed 17:30: the line shows only when something is published for the season; with nothing
+      published Edit opens on the first draft, or shows "+ New draft" alone. ASKED, open: whether the line goes
+      completely (the list only drafts, even after publishing).
+    - Her, 16:51: "didn't we say main is !ST and academy is 1st?". The Season table wrote an academy's building
+      under its main's tag (an older rule in seasonCell: "Academies are not shown"). Pushed 17:30: while planning
+      an academy reads as itself (1st, 2nd; dvl, top, abc); the totals still count it for its main.
+      Claude then left the normal view showing the main's tag, on its own; her, 16:54: "I am sorry, what?! who
+      decided this?"; 16:56: "how are we supposed to know which alliance will register for the fort like that?!
+      only the totals count towards the main". RULE (hers): a fort always reads as the alliance that holds it, an
+      academy as itself; only the totals count an academy for its main. Pushed 17:50 (0d87782): the Season table
+      and the Phase page, viewing and planning. The old "Academies are not shown" rule was Claude's, never hers.
+      Her, 16:55: "stop running commands and express yourself better": explain plainly before building.
+    - DRAFT NAMES (her, 16:59 to 17:06): "if it's published then it shows the draft name that was published"; "we
+      should be able to name the drafts"; "when we create them, give it the x's draft by default but let us change
+      it then or later"; "we're gonna do that here and use it in the other site's drafts too"; no pop-up box: "we
+      should just be able to edit in place the name too when we're editing"; on Claude's pencil idea: "are you sure
+      this is the standard ui practice or are you creating more standalone solutions?"; "that's how we defined
+      editing in our project ... why are you not suggesting the same thing? also, i hope you mean in the approved
+      designs" (notes/standards/editing.md: Edit swaps to editing in place, a box in the space the value already
+      has, no pencil; the SvS results are the model). Read the editing standard before proposing any editing.
+      TRIAL, branch draft-name (pushed as a branch, NOT on the preview), shown 17:40 after her "yes, show me": in
+      the Fortress planning row the open draft's name is typed in place on the drafts' pick (same look and size,
+      the arrow at its end opens the list). Her, 17:10: "the name is saved when we hit save, cancel cancels it":
+      the typed name shows at once but is written only by Save; Cancel discards it (branch draft-name, 2nd
+      commit; the write at Save cannot be watched in the render, she checks it on the preview). Waiting for her
+      yes to put it on the preview. NOT BUILT YET: the same for the battle plan's drafts
+      (battle-common.ts draftsBar; data/battle-drafts.ts renameDraft exists, unused); the published plan shown by
+      its draft's name (the database does not remember which draft was published: needs her yes to a new column).
+    - Her, 17:13, from her monitor (a picture of the planning cells): "the result is kinda off, did you do something
+      with the font size? there's plenty space to have a little room in between the 2nd and the arrow and for the
+      dropdown pill to not look as it's overflowing and too close to the reward". Measured: the pill's text was
+      not changed; the reward tile is bigger on the monitor since 9 Dec morning (56px, the rows fill the height;
+      39px on the laptop), so the pill looked squeezed beside it. Pushed to the preview 18:20: the Season's pill
+      3.25rem wide (was 2.875), 0.625rem from the reward (was 0.375); both values Claude's; viewing and planning,
+      laptop and monitor; nothing else moved (measured).
+      Her, 17:18: "did you remove the arrow? I would too, but clicking on one should still open my alliance
+      options, mains, academies, others". Pushed 18:35: the pill has no arrow while planning and is back to its own
+      width (2.875rem), its tag centred; a click still opens the choices; the 0.625rem to the reward stays.
+    - Still open, asked twice: the eight places' pickers as the site's pop-up.
+    INVITES, her notes of 9 Dec 17:42 (not built, no ticket yet: Jira is off in this chat):
+    - "If people from the transfer list are already in 1458, it means they transferred, so the status should
+      automatically be updated."
+    - "Their alliances too, because they joined an alliance for the first time in the new state, so they are part of
+      that alliance."
+      Her, 17:44: "build them. If they're in 1458, it cannot be rejected. Like, a rejected invite means they did
+      not make it, or they did not accept it, or they rejected it ... I know 2 people who couldn't transfer from
+      our side ... One because he didn't have enough passes, and the other one because ... she pushed it. So I'm
+      not sure if rejected is the right term for it." (The term: open, hers to decide; Claude suggested "Not
+      transferred".)
+      TRIAL, branch invites-arrived (pushed as a branch, NOT on the preview), shown 19:15, phone and laptop:
+      - A listed player is "here" when their ID is on one of our alliances' rosters, or their row's game copy says
+        our state (main.ts invitesContext arrivedAt). Then the status reads Transferred whatever was set by hand
+        (invite-rules.ts statusOf), it cannot be set, and the counts follow. No time is shown for it (none known).
+      - The alliance they joined shows as the site's tag pill after their name; where they are someone's contact,
+        the contact's pill is the alliance they are in now (invites-page.ts, invite-row.ts).
+      - Nothing is written to the database: it is worked out when the page is drawn. Records (past transfers) are
+        not touched.
+      In the real data (copy of 9 Dec): 20 of the 27 players on the 6 Dec list already read state 1458, with no
+      status set. Tested with made-up roster entries in the render's copy only.
+    TROOPS, PICTURES, LINK: her note of 9 Dec 17:48 (NOT BUILT, nothing looked at in the code yet; clarify with her
+    first, then build as one generic element used everywhere):
+    - The skill: "If someone did not set their skill, they are not at a 0, and I see many people in the alliance all
+      having the 0 thing. So only exalted troops have those levels for skills, and not having it set, it doesn't
+      mean 0."
+    - "instead of the skill level when it's not set ... we're gonna write T11 or T12 ... So we know which troop type
+      they have, and when it's T11 with the skill is gonna take its place. Same goes for ... 10 and all of that."
+    - "that thing becomes the same everywhere ... we are gonna display it on their profile, on their alliances,
+      info, like everywhere in lists. It has to be the same."
+    - The profile: "we are gonna get rid of the number of the row where we say exalted and skill level, and we're
+      gonna include that in the logo. And we're also gonna get rid of the widget level for now, until I actually
+      have time to give you the gear, which I will soon."
+    - Pictures: "having the arrow that sends you to their profile in the invite list, it's not the way to go.
+      Anytime we tap ... someone's profile picture ... it should open their profiles ... that's something we're
+      gonna do without displaying it, and we're gonna do it everywhere. It's something that the main class, the
+      main object has."
+    - "don't forget about adding a link for those who are connected to the app and have an account linked."
+    - 17:50: "no 0. We write T12 for 0."; "let me pick the troop skill like I'm picking the farm alt whatever thing
+      ... Just one type of selection" (the profile's skill pick = the account kind's pick; not built).
+    - Her, 17:50, on Claude keeping finished work on branches and asking: "it has to be on the preview. How the hell
+      am I gonna check it if it's not on the preview? Built as a trial. What the fuck is that?" RULE: what she asks
+      to be built goes to the preview at once; she checks it there. No "trial" talk. And: "I don't need a full
+      transfer list to see how it looks. I need to see how the 3 troop types look": show the element asked about.
+    ON THE PREVIEW since 19:40 (9 Dec): the draft name typed in place (Fortress), the transfer list's automatic
+    Transferred with the joined alliance, and the troop badge (invite-row.ts troopIcons, the one drawing every list
+    uses: Invites, Records, Attendance, alliance members): a set skill level shows as before, otherwise a small
+    dark plate with the tier (T10, T11, T12), never a 0; the plate's look is Claude's and it partly covers the
+    roman tier in the game's own picture (told to her, shown as a close-up).
+    Her, 17:53, on the dark "T12" plate: "what the fuck is T11 and T12 looking like? Why can't it be in that same
+    thing? And why is the three not centered in the thing?"; "Yes, the Roman numeral is perfect."; "write 10, 11 and
+    12 in Roman numerals inside the thing instead of 1, 2, 3, which are the skills". Pushed to the preview 20:10:
+    with no skill set the SAME hexagon shows the tier in Roman numerals (X, XI, XII), in steel (Claude's colour);
+    the digit's ink is centred in the hexagon (measured pixel by pixel: 3.9 above, 4.0 below; it was 1.4px low).
+    Seen by Claude and told to her: the game's own troop picture already carries the tier in Roman numerals, so it
+    now shows twice side by side. ASKED: keep the hexagon with the numeral, or show no hexagon when no skill is set.
+    SETTLED, her, 18:01 to 18:03: Roman numerals in the hexagon were "confusing"; then "wait, I am crazy"; "we are
+    already writing it with the numerals, so the only real change to this is not showing any skill level if not
+    set and for those who have t12 but no skills they can set 0 but we don't display the 0 if it is not set".
+    Pushed to the preview 20:45: the tier hexagon and the plate are gone (the game's picture carries the tier); the
+    skill hexagon shows only when a level is set, 0 included. The 0s on the alliance members came from main.ts
+    troopsOfAccount turning "not set" into 0: it now keeps it as not set (also the "Skill N" word on the
+    availability lists). The digit stays centred in its hexagon. Tested: Invites and alliance members.
+    STILL TO BUILD from this note: the profile (the exalted / skill level row goes, the badge carries it; the
+    widget level goes; the skill picked with the account kind's pick); a member's picture opens their profile
+    everywhere, no arrow; the link mark for people with a linked account.
+    Logos, DECIDED by her, 16:23: "we'll add them when we get the preview on main". AT THE RELEASE: once the six
+    picture files are live, set alliances.logo_file (sky.png, ruu.png, dvl-academy.png, top-academy.png,
+    sky-academy.png, jsv.png), with her as updated_by. Until then the preview shows their letter tiles.
     Logos (9 Dec): RUU, SKY, and the academies top, dvl, abc and JSV, from her; cut, on the preview's branch (not
     pushed), listed in notes/crops.md. alliances.logo_file is NOT set for the six: the database is shared with the
     live site, which does not have the files yet. Ask her when the Overview is pushed.
