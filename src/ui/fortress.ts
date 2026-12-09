@@ -435,7 +435,7 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
     panel('purple', FORT_NAMES.filter(fort => !isStronghold(fort))) + panel('gold', FORT_NAMES.filter(isStronghold)) +
     '</div>';
 
-  // The totals: the alliance tags down the side, under "F" or "SH", one column per reward, the tile only.
+  // The totals: the alliance tags down the side, under "Fort" or "SH", one column per reward, the tile only.
   const totalsPanel = (kind: string, corner: string, built: Matrix) => {
     if (!built.rows.length) return '';
     const { headings: rewardHeads, rows } = matrixParts(built);
@@ -445,7 +445,7 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
   };
   const totals = options.showsAlliances
     ? '<div class="fp-side totals">' +
-      totalsPanel('purple', 'F', buildMatrix(options.assignments, options.seasonStart, false)) +
+      totalsPanel('purple', 'Fort', buildMatrix(options.assignments, options.seasonStart, false)) +
       totalsPanel('gold', 'SH', buildMatrix(options.assignments, options.seasonStart, true)) + '</div>'
     : '';
 
