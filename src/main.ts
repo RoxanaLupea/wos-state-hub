@@ -43,7 +43,7 @@ import {
   predictionsPage, predictionsControls, wayBackTab, type PredictionsOptions
 } from './ui/predictions.ts';
 import { statePage } from './ui/state-page.ts';
-import { allianceMembersPage, allianceOverviewPage } from './ui/alliance-page.ts';
+import { allianceCard, allianceMembersPage, allianceOverviewPage } from './ui/alliance-page.ts';
 import { choiceRow } from './ui/data-table.ts';
 import { loadDateChanges, loadSchedules, loadSettings } from './data/schedules.ts';
 import {
@@ -1153,7 +1153,7 @@ const PLACE_NAMES = [...MAIN_PLACES, ...MAIN_PLACES.map(name => name.toLowerCase
 const PLACE_ALLIANCES: Alliance[] = PLACE_NAMES.map((name, index) => ({
   // An extra's pill and totals row read EX1 to EX4: "EXTRA 1" does not fit a pill.
   id: '@' + name, name, tag: name.replace('EXTRA ', 'EX'), sortOrder: index, baseColor: null, secondColor: null, accentColor: null, logoFile: null,
-  leftOn: null, mainAllianceId: MAIN_PLACES.includes(name.toUpperCase()) && name !== name.toUpperCase() ? '@' + name.toUpperCase() : null
+  leftOn: null, isMain: false, mainAllianceId: MAIN_PLACES.includes(name.toUpperCase()) && name !== name.toUpperCase() ? '@' + name.toUpperCase() : null
 }));
 rememberPlaceAlliances(PLACE_ALLIANCES);
 
@@ -3097,9 +3097,11 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'state' && subPage === 'leaderboards' ? leaderboardsMarkup('state') :
       view.openPage === 'event' && subPage === 'side-by-side' && currentEventTypeId() === 'svs' ? leaderboardsMarkup('svs') :
       view.openPage === 'admin' && subPage === 'compare' && comparesStates(person) ? leaderboardsMarkup('compare') :
+      view.openPage === 'state' && subPage === 'results'
+        ? '<div class="work-page">' + svsHistorySection(workContext()) + sunfireHistorySection(workContext()) + '</div>' :
       view.openPage === 'state'
-        ? '<div class="work-page">' + statePage({ stateNumber: STATE_NUMBER, alliances: alliancesStillHere(alliances), schedules }) +
-          (seesAsGuest(person) ? '' : svsHistorySection(workContext()) + sunfireHistorySection(workContext())) + '</div>' :
+        ? '<div class="work-page state-overview">' + statePage({ stateNumber: STATE_NUMBER, alliances: alliancesStillHere(alliances), schedules,
+            cardOf: alliance => allianceCard(workContext(), alliance, schedules) }) + '</div>' :
       view.openPage === 'alliance' && subPage === 'times'
         ? allianceOverviewPage(workContext(), allianceFamilyOf(viewedAllianceId()), schedules) :
       view.openPage === 'transfers' && subPage === 'timeline' ? predictionsMarkup() :

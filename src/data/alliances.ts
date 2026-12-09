@@ -5,6 +5,9 @@ export interface Alliance {
   name: string;
   tag: string;
   mainAllianceId: string | null;
+  // One of the state's main alliances (Roxanne, 9 Dec: "Main are first 4"): its card shows every event time, a dash
+  // where none is set yet.
+  isMain: boolean;
   baseColor: string | null;
   secondColor: string | null;
   // The colour only this alliance has, from its logo, or null until it is set.
@@ -30,6 +33,7 @@ export async function loadAlliances(): Promise<Alliance[]> {
     name: row.name,
     tag: row.tag,
     mainAllianceId: row.main_alliance_id,
+    isMain: row.is_main === true,
     baseColor: row.base_color,
     secondColor: row.second_color,
     accentColor: row.accent_color,

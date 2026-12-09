@@ -139,3 +139,14 @@
   .alliance-page .am-colours { font-size: 1.0625rem; }
   .alliance-page .am-card .am-troops .tp .sk { transform: scale(0.95); }
 }
+
+/* On the State page the alliances' cards stand together: under each other on a phone, four beside each other on a
+   computer (a card takes 4 of the 16 columns between the edges), each one the phone's card at the phone's sizes, so
+   a card is the same design in both places. */
+.alliance-cards { display: flex; flex-direction: column; }
+@media (min-width: 1000px) {
+  .alliance-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  .alliance-cards.alliance-page .ap-card { font-size: 0.875rem; padding: 1.5em 1.4em 1.4em; }
+  .alliance-cards.alliance-page .ap-name { font-size: 1.9em; }
+  .work-page.state-overview { max-width: none; }
+}
