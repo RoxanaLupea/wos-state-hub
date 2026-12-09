@@ -251,6 +251,11 @@
      same on every page (Roxanne, 2 Dec: "It should be proportional with the tile size and look the same everywhere"). */
   container-type: inline-size;
   border: 0.09375rem solid var(--tile-border); background: linear-gradient(to bottom, var(--tile-top), var(--tile-middle) 55%, var(--tile-low));
+  /* The tile's own colour is deeper at its top, about a third darker, and back to its usual colour a quarter of the
+     way down, so the line at the top reads on the colour itself and needs no black band (Roxanne, 9 Dec: "just have a
+     deep color at the top and then it goes into the light one. So that way we can put the numbers without the
+     band"; her pick of the examples: "I like the second"). A browser that cannot mix colours keeps the line above. */
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--tile-top) 68%, black) 0%, var(--tile-top) 26%, var(--tile-middle) 60%, var(--tile-low));
   box-shadow: 0 1px 0.125rem rgba(0, 0, 0, 0.35); overflow: hidden; vertical-align: middle; }
 /* The item at the game's size in its tile, the same for every item: its longest side 75% of the tile, centred
    (Roxanne, 30 Nov: "it has to look like they do in game and it has to be the same for everyone"; measured on her
@@ -264,7 +269,7 @@
 /* Below a tile's top mark ("1 hr(s)"), so the dashed line never runs through it. */
 .reward-tile.no-picture:has(.tile-top)::after { top: 24%; }
 .reward-tile .tile-top { position: absolute; top: 0; left: 0; right: 0; padding: 1px 0 0.125rem; text-align: center; font-size: 0.4375rem; font-weight: 700; line-height: 1;
-  color: #fff; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)); }
+  color: #fff; }
 /* A number drawn over an item's picture: the amount on a tile, the line at its top, the amount on a wish or an
    ingredient. One definition for all of them. Each digit has a dark outline, a fifth of the number's own size, drawn
    behind the digit, and a shadow under it, so it stands off any picture; both are measured from the number, so they
