@@ -156,23 +156,37 @@ function slotWords(schedule: Schedule): string {
   return schedule.groupNumber ? 'Legion ' + schedule.groupNumber : '';
 }
 
+// The times a main alliance has, in her order and names: its card shows each one, set or not (Roxanne, 9 Dec: "For
+// the times we're missing for the main alliances we're gonna display dashes where we have no times set and r4s will
+// set them").
+const MAIN_SLOTS: Record<string, string[]> = {
+  'bear': ['BT1', 'BT2'], 'foundry': ['Legion 1', 'Legion 2'], 'canyon': ['Legion 1', 'Legion 2'],
+  'crazy-joe': ['Tuesday', 'Thursday'], 'mercenaries': ['']
+};
+
+// One slot of an event: its words small, its hour under them; a dash while no hour is set.
+function slot(words: string, startTimeUtc: string | null | undefined): string {
+  const hour = startTimeUtc ? clockText(minutesFromTime(startTimeUtc)) : '—';
+  // In game time the hour says so, small and in capitals after it (notes/standards/alliance-times.md).
+  const utc = startTimeUtc && !showsLocalTime() ? '<small>UTC</small>' : '';
+  return `<span class="ap-slot">${words ? `<i>${escapeForPage(words)}</i>` : ''}<b>${escapeForPage(hour)}${utc}</b></span>`;
+}
+
 // One row per event: its logo and name, then its slots side by side, each with its hour, in the event's colours.
-function eventRows(allianceId: string, schedules: Schedule[]): string {
+// everySlot: a main alliance's card, with every event and slot of MAIN_SLOTS, a dash where none is set.
+function eventRows(allianceId: string, schedules: Schedule[], everySlot: boolean): string {
   const own = schedules.filter(one => (one.allianceIds ?? '').split(',').map(id => id.trim()).includes(allianceId));
   const rank = (id: string) => { const at = EVENT_ORDER.indexOf(id); return at < 0 ? EVENT_ORDER.length : at; };
-  const eventIds = Array.from(new Set(own.map(one => one.eventTypeId))).sort((left, right) => rank(left) - rank(right));
+  const eventIds = Array.from(new Set([...(everySlot ? EVENT_ORDER : []), ...own.map(one => one.eventTypeId)]))
+    .sort((left, right) => rank(left) - rank(right));
   if (!eventIds.length) return '';
   return '<div class="ap-times">' + eventIds.map(eventTypeId => {
     const colours = logoColors(eventTypeId);
-    const slots = own.filter(one => one.eventTypeId === eventTypeId)
-      .sort((left, right) => (left.groupNumber ?? 0) - (right.groupNumber ?? 0))
-      .map(one => {
-        const words = slotWords(one);
-        const hour = one.startTimeUtc ? clockText(minutesFromTime(one.startTimeUtc)) : '—';
-        // In game time the hour says so, small and in capitals after it (notes/standards/alliance-times.md).
-        const utc = one.startTimeUtc && !showsLocalTime() ? '<small>UTC</small>' : '';
-        return `<span class="ap-slot">${words ? `<i>${escapeForPage(words)}</i>` : ''}<b>${escapeForPage(hour)}${utc}</b></span>`;
-      }).join('');
+    const set = own.filter(one => one.eventTypeId === eventTypeId)
+      .sort((left, right) => (left.groupNumber ?? 0) - (right.groupNumber ?? 0));
+    const expected = everySlot ? MAIN_SLOTS[eventTypeId] ?? [] : [];
+    const slots = expected.map(words => slot(words, set.find(one => slotWords(one) === words)?.startTimeUtc)).join('') +
+      set.filter(one => !expected.includes(slotWords(one))).map(one => slot(slotWords(one), one.startTimeUtc)).join('');
     return `<div class="ap-event" style="--e1: ${escapeForPage(colours.dark)}; --e2: ${escapeForPage(colours.light)}">` +
       `<span class="ap-event-head"><span class="ap-event-icon">${eventIcon(eventTypeId)}</span>` +
       `<span class="ap-event-name">${escapeForPage(eventWords(eventTypeId))}</span></span>` +
@@ -196,7 +210,7 @@ export function allianceCard(context: WorkContext, alliance: Alliance, schedules
     power ? fact('Power', shortNumber(power)) : ''
   ].join('');
 
-  const rows = eventRows(alliance.id, schedules);
+  const rows = eventRows(alliance.id, schedules, alliance.isMain);
   const leaderPicture = leader ? pictureOf(leader.member.avatar_url ? String(leader.member.avatar_url) : null, leaderName) : '';
   return `<section class="ap-card"${colourStyle(alliance, context.alliances)}>` +
     `<span class="ap-snow">${SNOWFLAKE}${SNOWFLAKE}${SNOWFLAKE}</span>` +

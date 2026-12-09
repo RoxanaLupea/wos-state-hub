@@ -2,11 +2,7 @@
 // one runs. A presentation page rather than a working one.
 import './pages.css';
 import './data-table.css';
-import { eventTypeName, eventGroupName } from '../data/catalog.ts';
-import { clockText } from '../calendar/time-mode.ts';
-import { minutesFromTime } from '../calendar/days.ts';
 import { escapeForPage } from './escape.ts';
-import { eventIcon } from './event-icon.ts';
 import type { Alliance } from '../data/alliances.ts';
 import type { Schedule } from '../calendar/occurrences.ts';
 
@@ -35,28 +31,12 @@ function timesOf(allianceId: string, schedules: Schedule[]): AllianceTime[] {
       (left.groupNumber ?? 0) - (right.groupNumber ?? 0));
 }
 
-// "Trap 1", "Legion 2" — what the game calls one of an event's repeated slots.
-function slotName(time: AllianceTime): string {
-  if (!time.groupNumber) return '';
-  const group = eventGroupName(time.eventTypeId);
-  return group ? ' ' + group + ' ' + time.groupNumber : ' ' + time.groupNumber;
-}
-
 export interface StatePageOptions {
   stateNumber: string;
   alliances: Alliance[];
   schedules: Schedule[];
-}
-
-// One alliance's times as lines: the event's logo, its name and slot, and the hour.
-function timeLines(times: AllianceTime[]): string {
-  return '<div class="time-lines">' + times.map(time => {
-    const minute = minutesFromTime(time.startTimeUtc);
-    return '<div class="time-line">' +
-      `<span class="time-line-icon">${eventIcon(time.eventTypeId)}</span>` +
-      `<span class="time-line-name">${escapeForPage(eventTypeName(time.eventTypeId) + slotName(time))}</span>` +
-      `<span class="time-line-hour">${escapeForPage(time.startTimeUtc ? clockText(minute) : '—')}</span></div>`;
-  }).join('') + '</div>';
+  // An alliance's card, the one its own page shows (alliance-page.ts allianceCard).
+  cardOf: (alliance: Alliance) => string;
 }
 
 function part(title: string, body: string): string {
@@ -73,26 +53,24 @@ export function statePage(options: StatePageOptions): string {
     return part('State ' + options.stateNumber, '<p class="work-empty">No alliances yet.</p>');
   }
 
-  const blocks = mains.map(main => {
-    const academies = options.alliances
-      .filter(alliance => alliance.mainAllianceId === main.id)
-      .sort((left, right) => left.sortOrder - right.sortOrder);
-    // The main alliance's name is already the part's title, so only an academy names
-    // itself again.
-    const ownTimes = timesOf(main.id, options.schedules);
-    const academyTimes = academies.map(academy => {
-      const times = timesOf(academy.id, options.schedules);
-      return times.length
-        ? `<h3 class="time-lines-name">${escapeForPage(academy.tag + ' · ' + academy.name)}</h3>${timeLines(times)}` : '';
-    }).join('');
-    return part(main.tag + ' · ' + main.name,
-      (ownTimes.length ? timeLines(ownTimes) : '') + academyTimes ||
-        '<p class="work-empty">This alliance has no times of its own yet.</p>');
-  }).join('');
+  // Every alliance that has times set, as its own card: the one its alliance page shows, a copy of it here so the
+  // state's alliances are seen together (Roxanne, 9 Dec: "I need this to contain the alliances that have times set, in
+  // the way we did them for alliance on mobile"; "these will just be copies of that to be displayed together for the
+  // state"). The main alliances first (her, 9 Dec: "main alliances are always at the top"), then their academies,
+  // then the others, one after another with no place left empty ("academies go under the main alliances but no
+  // empty spots if some don't have them").
+  const shown = (alliance: Alliance) => timesOf(alliance.id, options.schedules).length > 0;
+  // A main alliance's academy has its card even before it has times (her, 9 Dec, on abc: "add it without times").
+  const academiesOf = (main: Alliance) => options.alliances
+    .filter(alliance => alliance.mainAllianceId === main.id && (main.isMain || shown(alliance)))
+    .sort((left, right) => left.sortOrder - right.sortOrder);
+  const top = mains.filter(alliance => alliance.isMain && shown(alliance));
+  const others = mains.filter(alliance => !alliance.isMain).flatMap(alliance => [alliance, ...academiesOf(alliance)]).filter(shown);
+  const cards = [...top, ...top.flatMap(academiesOf), ...others].map(alliance => options.cardOf(alliance)).join('');
 
   return part('State ' + options.stateNumber,
     `<p class="work-line">${mains.length} alliance${mains.length === 1 ? '' : 's'}, ` +
     `${options.alliances.length - mains.length} academ${options.alliances.length - mains.length === 1 ? 'y' : 'ies'}. ` +
     'Times are the ones each alliance runs its own events at.</p>') +
-    `<div class="alliance-parts">${blocks}</div>`;
+    (cards ? `<div class="alliance-cards alliance-page">${cards}</div>` : '<p class="work-empty">No alliance has set its times yet.</p>');
 }

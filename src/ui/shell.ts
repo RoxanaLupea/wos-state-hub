@@ -70,7 +70,8 @@ export const PAGES: Page[] = [
   },
   // The state at a glance, and its leaderboards (Roxanne, 29 Nov).
   { id: 'state', label: 'State', forGuests: true,
-    pages: [{ id: 'overview', label: 'Overview', forGuests: true }, { id: 'leaderboards', label: 'Leaderboards' }] },
+    pages: [{ id: 'overview', label: 'Alliances', forGuests: true }, { id: 'results', label: 'Results' },
+      { id: 'leaderboards', label: 'Leaderboards' }] },
   {
     // The alliance's own pages (Roxanne, 3 Dec): Times is its card (logo, name, leader, event times), Members its
     // members as cards. Academies and Opponents are hidden for now, not deleted ("just hide it for now ... Ask me
