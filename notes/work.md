@@ -219,8 +219,13 @@ file whenever something here changes. She tells you what to do next; do only tha
       completely (the list only drafts, even after publishing).
     - Her, 16:51: "didn't we say main is !ST and academy is 1st?". The Season table wrote an academy's building
       under its main's tag (an older rule in seasonCell: "Academies are not shown"). Pushed 17:30: while planning
-      an academy reads as itself (1st, 2nd; dvl, top, abc); the totals still count it for its main. Viewing
-      (not planning) is unchanged: to tell her, and ask if viewing should show academies too.
+      an academy reads as itself (1st, 2nd; dvl, top, abc); the totals still count it for its main.
+      Claude then left the normal view showing the main's tag, on its own; her, 16:54: "I am sorry, what?! who
+      decided this?"; 16:56: "how are we supposed to know which alliance will register for the fort like that?!
+      only the totals count towards the main". RULE (hers): a fort always reads as the alliance that holds it, an
+      academy as itself; only the totals count an academy for its main. Pushed 17:50 (0d87782): the Season table
+      and the Phase page, viewing and planning. The old "Academies are not shown" rule was Claude's, never hers.
+      Her, 16:55: "stop running commands and express yourself better": explain plainly before building.
     - Still open, asked twice: the eight places' pickers as the site's pop-up.
     Logos, DECIDED by her, 16:23: "we'll add them when we get the preview on main". AT THE RELEASE: once the six
     picture files are live, set alliances.logo_file (sky.png, ruu.png, dvl-academy.png, top-academy.png,
