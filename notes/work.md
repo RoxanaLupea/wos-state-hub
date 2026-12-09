@@ -165,6 +165,14 @@ file whenever something here changes. She tells you what to do next; do only tha
   as the offset (UTC+2, UTC+3 in summer by itself), never a country; they can set it themselves as an offset with
   "the time changes in summer". Her 22:29: add the languages they speak; "this is not a dating site, but I do want
   to hold personal information. I'm not sure what's relevant" (no Discord or "about me" decided).
+  Results on the profile, her 22:32: "for those who win something in Ice Fire Warhim or Tyrant ... display like the
+  results on their profile", "I also don't want those who don't have them to look empty". Only presidents are saved
+  per player today (results.president_id). Her Warhymn screenshots ("Thief" = 1252, "Jump Master" and "Tokenot" =
+  1458) did not reach GitHub (checked 22:35: no push from her on any branch); asked how she pushed, no answer yet.
+  Preferred times, her 22:36: ask players their "ideal" and what "they can do" for Bear, Canyon, "everything", and
+  show at state level "the spikes for all the times the state needs". The events with alliance-set times are in
+  notes/standards/alliance-times.md (Bear, Crazy Joe, Mercenaries, Foundry, Canyon, TAL legions); SvS keeps its own
+  per-battle question (availability-ask.ts).
   The profile (item 1, first part) is built in the working copy on preview, not committed (shown to her 22:08): the row under
   the troops gone, the skill hexagon on the profile's troop picture (the lists' own, skillBadge in invite-row.ts),
   the widget line gone, the skill picked with the account kind's line.
