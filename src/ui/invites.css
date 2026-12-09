@@ -195,7 +195,8 @@
 .inv .stc.open:not(.in-card *) {background: none; }
 .inv .stc.open svg:not(.in-card *) {transform: none; opacity: 1; }
 .inv .s-none:not(.in-card *), .inv .s-over:not(.in-card *) {--sc: var(--text-muted); }
-.inv .s-over.opt:not(.in-card *) {--sc: var(--danger); }
+.inv .s-over.opt:not(.in-card *) {--sc: #FF9A45; }
+.inv .s-not_ready:not(.in-card *) {--sc: #D070E0; }
 .inv .s-rejected:not(.in-card *) {--sc: var(--notice-red); }
 .inv .s-expired:not(.in-card *) {--sc: var(--text-faint); }
 .inv .cmp .cpw .stc:not(.in-card *) {height: auto; padding: 0; font-size: 0.75rem; }
@@ -210,12 +211,15 @@
 .inv .stc .words:not(.in-card *) {background: linear-gradient(90deg, color-mix(in srgb, var(--sc) 80%, var(--text)), color-mix(in srgb, var(--sc) 35%, var(--text))); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
 .inv .stc.open .sti:not(.in-card *) {transform: none; }
 .inv .s-ready:not(.in-card *) {--sc: #8FD3F0; }
-.inv .s-over:not(.in-card *) {--sc: var(--danger); }
+/* Each status its own colour (Roxanne, 9 Dec): Over cap orange ("orange for over cap?"; the page's own orange, the
+   level 2 skill hexagon's), Not ready violet (the profile's FC violet; Claude's proposal, shown to her), Rejected red. */
+.inv .s-over:not(.in-card *) {--sc: #FF9A45; }
+.inv .s-not_ready:not(.in-card *) {--sc: #D070E0; }
 .inv .s-sent:not(.in-card *) {--sc: var(--section); }
 .inv .s-transferred:not(.in-card *) {--sc: var(--save-green); }
 .inv .s-rejected:not(.in-card *) {--sc: var(--notice-red); }
 .inv .s-expired:not(.in-card *) {--sc: var(--text-faint); }
-.inv .s-over.opt:not(.in-card *) {--sc: var(--danger); }
+.inv .s-over.opt:not(.in-card *) {--sc: #FF9A45; }
 .inv .opt .ow:not(.in-card *) {display: inline-flex; align-items: center; gap: 0.5625rem; }
 .inv .opt .sti:not(.in-card *) {width: 1.0625rem; height: 1.0625rem; }
 .inv .opt > svg:not(.in-card *) {color: var(--text-muted); }
@@ -274,13 +278,17 @@
   .inv .stats h3 ~ h3:not(.in-card *) {margin-top: 1.5625rem !important; }
   .inv .pl:not(.in-card *), .inv .sg:not(.in-card *) {display: grid; grid-template-columns: repeat(3, 1fr); }
   .inv .sg:not(.in-card *) {row-gap: 1.125rem; }
+  /* While the transfer is open there are seven statuses: four on the first row, three on the second (Roxanne, 9 Dec:
+     "can we add 4 on the first row in the card?"). After it, three, as before. */
+  .inv .sg:has(> .sc:nth-child(7)):not(.in-card *) {grid-template-columns: repeat(12, 1fr); }
+  .inv .sg:has(> .sc:nth-child(7)) > .sc:nth-child(-n+4):not(.in-card *) {grid-column: span 3; }
+  .inv .sg:has(> .sc:nth-child(7)) > .sc:nth-child(n+5):not(.in-card *) {grid-column: span 4; }
   .inv .pc:not(.in-card *), .inv .sc:not(.in-card *) {display: flex; flex-direction: column; align-items: center; gap: 0.1875rem; }
   .inv .pc i:not(.in-card *) {font-style: normal; font-size: 0.75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--lc); }
   .inv .pc b:not(.in-card *), .inv .sc b:not(.in-card *) {font-size: 1.875rem; font-weight: 900; line-height: 1.05; color: var(--text); font-variant-numeric: tabular-nums; }
   .inv .pc em:not(.in-card *) {font-style: normal; font-size: 0.75rem; font-weight: 700; color: var(--text-faint); }
   .inv .sc .stc:not(.in-card *) {font-size: 0.78125rem; cursor: default; }
   .inv .sc .stc .sti:not(.in-card *) {width: 0.9375rem; height: 0.9375rem; }
-  .inv .sc.s-over b:not(.in-card *) {color: var(--danger); }
 }
 .inv .cmp .av:not(.in-card *) {width: 2.5rem !important; height: 2.5rem !important; font-size: 0.875rem; }
 .inv .cmp .ic:not(.in-card *) {grid-template-columns: 2.5rem minmax(0, 1fr) 6rem 4rem; align-items: center; }
@@ -432,6 +440,9 @@
 .inv .sheet h3 ~ h3:not(.in-card *) {margin-top: 1.5625rem; }
 .inv .sheet .pl:not(.in-card *), .inv .sheet .sg:not(.in-card *) {display: grid; grid-template-columns: repeat(3, 1fr); }
 .inv .sheet .sg:not(.in-card *) {row-gap: 1.125rem; }
+.inv .sheet .sg:has(> .sc:nth-child(7)):not(.in-card *) {grid-template-columns: repeat(12, 1fr); }
+.inv .sheet .sg:has(> .sc:nth-child(7)) > .sc:nth-child(-n+4):not(.in-card *) {grid-column: span 3; }
+.inv .sheet .sg:has(> .sc:nth-child(7)) > .sc:nth-child(n+5):not(.in-card *) {grid-column: span 4; }
 .inv .sheet .pc:not(.in-card *), .inv .sheet .sc:not(.in-card *) {display: flex; flex-direction: column; align-items: center; gap: 0.1875rem; }
 .inv .sheet .pc i:not(.in-card *) {font-style: normal; font-size: 0.75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--lc); }
 .inv .sheet .pc em:not(.in-card *) {font-style: normal; font-size: 0.75rem; font-weight: 700; color: var(--text-faint); }
@@ -441,7 +452,6 @@
 .inv .sheet .sbar:not(.in-card *) {display: flex; gap: 0.1875rem; height: 0.5rem; margin-bottom: 1.125rem; }
 .inv .sheet .sbar i:not(.in-card *) {border-radius: 0.25rem; background: var(--sc); }
 .inv .sheet .sc b:not(.in-card *) {font-size: 1.5rem; font-weight: 900; color: var(--text); }
-.inv .sheet .sc.s-over b:not(.in-card *) {color: var(--danger); }
 .inv .sheet .sc .stc:not(.in-card *) {font-size: 0.78125rem; }
 .inv .sheet .cd .trk:not(.in-card *), .inv .sheet .cd-v:not(.in-card *) {display: none !important; }
 .inv .sheet .gcl:not(.in-card *) {margin-top: 0 !important; }
@@ -974,6 +984,8 @@
   .page[data-section="transfers"] .inv[data-invites-page] .tstat .pl { justify-content: center !important; }
   .page[data-section="transfers"] .inv[data-invites-page] .tstat .pc em { color: var(--text, #e8ecf4) !important; opacity: 0.85; font-weight: 700; }
   .page[data-section="transfers"] .inv[data-invites-page] .tstat .sg { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; justify-items: center; row-gap: 1rem !important; }
+  /* Seven statuses: four on the first row, three on the second (the spans are set with the grid, further up). */
+  .page[data-section="transfers"] .inv[data-invites-page] .tstat .sg:has(> .sc:nth-child(7)) { grid-template-columns: repeat(12, 1fr) !important; }
   .page[data-section="transfers"] .inv[data-invites-page] .tstat .sc { display: flex !important; flex-direction: column !important; align-items: center !important; gap: 0.25rem; }
   .page[data-section="transfers"] .inv[data-invites-page] .tstat .sc > b { order: 2; color: var(--text, #e8ecf4) !important; font-size: 1.5rem; }
   .page[data-section="transfers"] .inv[data-invites-page] .tstat .sc > .stc { order: 1; }

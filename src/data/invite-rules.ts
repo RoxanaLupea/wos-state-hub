@@ -8,8 +8,11 @@ export const INVITE_LISTS: InviteList[] = ['special', 'ordinary', 'open'];
 
 // What the row shows. Ready and Over cap are worked out from the power and the cap; the
 // others are set by the transfer manager or an admin.
-export type InviteStatus = 'ready' | 'over' | 'sent' | 'transferred' | 'rejected' | 'expired';
-export const INVITE_STATUSES: InviteStatus[] = ['ready', 'over', 'sent', 'transferred', 'rejected', 'expired'];
+// not_ready (Roxanne, 9 Dec): set by hand for someone who cannot transfer now on their side, like not enough passes
+// ("they don't meet the conditions ... so not ready on their side"); someone who could and chose not to, postponing
+// included, is rejected.
+export type InviteStatus = 'ready' | 'over' | 'not_ready' | 'sent' | 'transferred' | 'rejected' | 'expired';
+export const INVITE_STATUSES: InviteStatus[] = ['ready', 'over', 'not_ready', 'sent', 'transferred', 'rejected', 'expired'];
 
 export interface InviteTroop { tier: number; fc: number }
 
@@ -19,7 +22,7 @@ export interface Invite {
   playerId: string;
   list: InviteList;
   position: number;
-  setStatus: 'sent' | 'transferred' | 'rejected' | 'expired' | null;
+  setStatus: 'not_ready' | 'sent' | 'transferred' | 'rejected' | 'expired' | null;
   transferredAt: string | null;
   // When the game's copy on this row was read.
   gameReadAt: string | null;

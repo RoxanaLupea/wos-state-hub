@@ -48,11 +48,13 @@ export const BIN_PATH = 'M4 7h16M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10.2 11v5M1
 // The statuses: an icon and a word in the status's colour, drawn like the Edit and Add
 // buttons (Roxanne, 26 Nov: no box, no arrows).
 export const STATUS_WORDS: Record<InviteStatus, string> = {
-  ready: 'Ready', over: 'Over cap', sent: 'Sent', transferred: 'Transferred', rejected: 'Rejected', expired: 'Expired'
+  ready: 'Ready', over: 'Over cap', not_ready: 'Not ready', sent: 'Sent', transferred: 'Transferred', rejected: 'Rejected', expired: 'Expired'
 };
 const STATUS_PATHS: Record<InviteStatus, string> = {
   ready: 'M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17zM8 12.3l2.8 2.8L16.2 9.6',
   over: 'M12 19.5V7M6.5 12.5L12 7l5.5 5.5M5 4h14',
+  // On hold: a pause sign in a circle.
+  not_ready: 'M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17zM10 9v6M14 9v6',
   sent: 'M20.5 3.5L10 14M20.5 3.5l-6.5 17-4-6.5-6.5-4z',
   transferred: 'M14 4h3.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14M4 12h11M11 8l4 4-4 4',
   rejected: 'M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17zM9 9l6 6M15 9l-6 6',
