@@ -455,6 +455,15 @@
   /* The drafts' drop-down and the open draft's actions in the title row. */
   .fp-head .fp-draft-pick { flex: 0 1 auto; width: auto; min-width: 0; max-width: 16rem; height: 2rem; min-height: 0; padding: 0 1.5rem 0 0.625rem;
     font-size: 0.875rem; font-weight: 800; line-height: 1; }
+  /* The open draft's name is typed in place: the pick keeps its look and size, the name in it is the box (as wide as
+     the name), and the arrow at its end opens the list. */
+  .fp-head .fp-draft-pick.naming { display: inline-flex; align-items: center; padding: 0; background-position: right 0.5rem center; }
+  .fp-head .fp-draft-pick.naming:focus-within { border-color: var(--section); background-color: rgba(255, 255, 255, 0.09); }
+  .fp-head .fp-draft-pick.naming .fp-draft-name { field-sizing: content; min-width: 2.5rem; max-width: 12rem; height: 100%; margin: 0;
+    padding: 0 0.25rem 0 0.625rem; border: none; background: none; outline: none; font: inherit; color: inherit; cursor: text; }
+  .fp-head .fp-draft-pick.naming .fp-draft-private { padding-right: 0.25rem; white-space: nowrap; }
+  .fp-head .fp-draft-pick.naming .fp-draft-arrow { flex: none; width: 1.5rem; height: 100%; padding: 0; border: none; background: none;
+    cursor: pointer; }
   /* The pick is a button with the site's pop-up pick under it; a long draft name ends in "...". */
   .fp-head .fp-draft-pick-at { flex: 0 1 auto; min-width: 0; display: flex; }
   .fp-head button.fp-draft-pick { text-align: left; white-space: nowrap; overflow: hidden; overflow: clip visible; text-overflow: ellipsis; }
