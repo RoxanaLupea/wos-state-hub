@@ -301,6 +301,13 @@ file whenever something here changes. She tells you what to do next; do only tha
     uses: Invites, Records, Attendance, alliance members): a set skill level shows as before, otherwise a small
     dark plate with the tier (T10, T11, T12), never a 0; the plate's look is Claude's and it partly covers the
     roman tier in the game's own picture (told to her, shown as a close-up).
+    Her, 17:53, on the dark "T12" plate: "what the fuck is T11 and T12 looking like? Why can't it be in that same
+    thing? And why is the three not centered in the thing?"; "Yes, the Roman numeral is perfect."; "write 10, 11 and
+    12 in Roman numerals inside the thing instead of 1, 2, 3, which are the skills". Pushed to the preview 20:10:
+    with no skill set the SAME hexagon shows the tier in Roman numerals (X, XI, XII), in steel (Claude's colour);
+    the digit's ink is centred in the hexagon (measured pixel by pixel: 3.9 above, 4.0 below; it was 1.4px low).
+    Seen by Claude and told to her: the game's own troop picture already carries the tier in Roman numerals, so it
+    now shows twice side by side. ASKED: keep the hexagon with the numeral, or show no hexagon when no skill is set.
     STILL TO BUILD from this note: the profile (the exalted / skill level row goes, the badge carries it; the
     widget level goes; the skill picked with the account kind's pick); a member's picture opens their profile
     everywhere, no arrow; the link mark for people with a linked account.
