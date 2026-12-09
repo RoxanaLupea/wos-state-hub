@@ -150,6 +150,54 @@ file whenever something here changes. She tells you what to do next; do only tha
     * NOT on the preview: the phone's Season in the new view, a trial on the branch season-phone (she saw it and
       asked for "Phase 1" on one line, done there; no ok yet). It now differs from the computer's single table.
     NEXT: State onto the 18 columns (her: "we can continue with state").
+  - 9 Dec, 14:20, State's Overview (her: "I need this to contain the alliances that have times set, in the way we did
+    them for alliance on mobile"; "for each alliance these go on their alliance page too and these will just be
+    copies of that to be displayed together for the state"): the Overview is to show My Alliance's card (ap-card) for
+    every alliance with times.
+    TRIAL, branch state-cards (not committed, nothing pushed), shown to her 9 Dec 15:20, no answer yet: phone, the
+    cards under each other as on My Alliance; computer, the Overview on the 18 columns, four cards a row, a card 4
+    columns, at the phone's sizes (four a row and no side panel are Claude's). Open, asked: the long names are cut
+    with "..." (phone: LoveAndPeace, RUU's, HATTRICKTRINITY; laptop: HATTRICKTRINITY). To tell her next: JSV's tag
+    is hard to read in its blue on its own card.
+    Her, 9 Dec 15:02: "For the times we're missing for the main alliances we're gonna display dashes where we have no
+    times set and r4s will set them"; "Main are first 4" (DVL, TOP, SKY, RUU); "main alliances are always at the
+    top". In the trial: the card (allianceCard, so My Alliance too) shows a main alliance's every event and slot, a
+    dash where none is set; the Overview lists the mains first. The database has no mark for a main alliance: the
+    trial reads alliances.is_main, which exists only in the render's copy. TO ASK before anything is pushed (a
+    database change, her yes needed): add the column is_main to alliances, true for dvl, top, sky, ruu.
+    Her, 15:04: "and academies under the main alliances". In the trial: on a computer the four mains are the top
+    row and each academy stands under its own main (littledvl under DVL, TOPacademy under TOP); on the phone the
+    four mains, then the academies, then the others (the phone's order is Claude's reading). JSV has no main: drawn
+    after everything, in a row of its own from the left. ASKED 9 Dec 15:30: where JSV goes.
+    Her, 15:06: "abc is SKY academy"; "add it without times": in the trial a main alliance's academy has its card
+    even without times (abc under SKY, with the card's own line "No event times of its own yet."). Shown 15:40.
+    The tabs (her, 15:09: "these are alliance time, we will also have results for the state and leaderboards, how
+    should the tabs be named?"): Claude suggested Alliances, Results, Leaderboards; her: "ok, show me on the grid".
+    In the trial: "Overview" is named Alliances (same address), a new tab Results holds the SvS and Sunfire
+    histories that stood under the cards (not arranged on the columns yet). Shown on the laptop with the columns,
+    15:50, with JSV scrolled into view.
+    Her, 15:34: "ok, but no empty spaces, academies go under the the main alliances but no empty sports is some
+    don't have them": the cards now follow one another with no place left empty: the mains, then their academies,
+    then the others (on her laptop the second row is littledvl, TOPacademy, abc, JSV). Shown 15:55. This replaces
+    the column-per-main placement and settles JSV's place. Her "ok" covers the tabs' names.
+    ACCEPTED, her, 15:35: "ok, i like this". Committed on the branch state-cards (0a1dbfe, pushed as a branch; NOT
+    merged into preview): on the preview it needs alliances.is_main first, or no alliance counts as a main. ASKED
+    twice, no clear yes yet: add the column is_main (true for dvl, top, sky, ruu). After her yes: add it, merge
+    state-cards into preview, push, check the two builds. Then ask about the six logos' files and logo_file.
+    Logos (9 Dec): RUU, SKY, and the academies top, dvl, abc and JSV, from her; cut, on the preview's branch (not
+    pushed), listed in notes/crops.md. alliances.logo_file is NOT set for the six: the database is shared with the
+    live site, which does not have the files yet. Ask her when the Overview is pushed.
+    The state's EVENT TIMING message of 8 Dec (data/captures/alliance-times-2026-12-08.md), her reading confirmed:
+    SAVED 9 Dec with her as the source: DVL Bear 1 15:00 -> 14:30, littledvl Bear 1 02:00 -> 20:00; Foundry and
+    Canyon legions 1 and 2 for TOP (19:00, 02:00), SKY (12:00, 14:00), RUU (12:00, 14:00).
+    Then, on her answers of 9 Dec 14:37: the Bear days "are gonna match what we set for dvl" (2 Nov, every 2 days):
+    Bear saved for TOP (03:30, 14:00; the third, 17:30: "ignore the last one for now"), SKY (12:00, 13:20), RUU
+    (12:00, 14:00), top (16:55, 20:30). JSV added as an alliance: HATTRICKTRINITY, id jsv, no main alliance, base
+    colour #2F55D4 (her: "similar to royal blue, but different from top"; the exact colour is Claude's), with Bear 1,
+    Foundry 1 and Canyon 1 at 12:00. littledvl's Foundry 02:00 removed (her: "let us set it ourselves, remove the 02").
+    Crazy Joe and Mercenaries stay empty for the others (her: "so they can set them themselves").
+    Waiting on her: the logos for SKY and RUU ("I will send you the logos for sky and ruu").
+
   - 9 Dec, 04:00 to 06:30, from her phone on the preview (pushed 9 Dec 06:30):
     * "Phase 8" lay over the SH 1 tile: Claude's stray bracket in fortress.css had switched off the phone's rule.
     * "The tabs are somewhere in a wrong position in the leaderboard": that page scrolls inside itself, so the held
