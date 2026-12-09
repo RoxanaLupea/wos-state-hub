@@ -253,6 +253,16 @@ file whenever something here changes. She tells you what to do next; do only tha
       options, mains, academies, others". Pushed 18:35: the pill has no arrow while planning and is back to its own
       width (2.875rem), its tag centred; a click still opens the choices; the 0.625rem to the reward stays.
     - Still open, asked twice: the eight places' pickers as the site's pop-up.
+    INVITES, her notes of 9 Dec 17:42 (not built, no ticket yet: Jira is off in this chat):
+    - "If people from the transfer list are already in 1458, it means they transferred, so the status should
+      automatically be updated."
+    - "Their alliances too, because they joined an alliance for the first time in the new state, so they are part of
+      that alliance."
+      What the site has (read in the code, 9 Dec): an invite holds the player's id and the state the game's copy
+      says the player is in (Invite.state, gameReadAt); the game's copy also has the player's alliance tag
+      (data/game-data.ts). The status today is only what someone set by hand, else Ready or Over cap
+      (invite-rules.ts statusOf). To settle with her before building: whether the game's fact wins over a status
+      set by hand (Rejected, Expired); what "Transferred" shows as its time; where the joined alliance shows.
     Logos, DECIDED by her, 16:23: "we'll add them when we get the preview on main". AT THE RELEASE: once the six
     picture files are live, set alliances.logo_file (sky.png, ruu.png, dvl-academy.png, top-academy.png,
     sky-academy.png, jsv.png), with her as updated_by. Until then the preview shows their letter tiles.
