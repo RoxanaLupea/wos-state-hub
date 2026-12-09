@@ -211,6 +211,17 @@ file whenever something here changes. She tells you what to do next; do only tha
       for the state": already how the totals count (fortress.ts buildMatrix); "Reward for" is offered for every
       holder, not only those. Nothing changed for this; told to her.
     - The Season's two titles start on their panel's column ("Titles start at the same column too").
+    - "Season plan" in the drafts' pick (Claude's name and addition, 9 Dec morning) stood for the published plan,
+      which is empty for every season (checked in the database). Her, 16:48 to 16:50: "what is season plan and why
+      doesn't it have any alliances?"; "if we have nothing we show nothing"; "why do we have to name something as a
+      published plan?". Pushed 17:30: the line shows only when something is published for the season; with nothing
+      published Edit opens on the first draft, or shows "+ New draft" alone. ASKED, open: whether the line goes
+      completely (the list only drafts, even after publishing).
+    - Her, 16:51: "didn't we say main is !ST and academy is 1st?". The Season table wrote an academy's building
+      under its main's tag (an older rule in seasonCell: "Academies are not shown"). Pushed 17:30: while planning
+      an academy reads as itself (1st, 2nd; dvl, top, abc); the totals still count it for its main. Viewing
+      (not planning) is unchanged: to tell her, and ask if viewing should show academies too.
+    - Still open, asked twice: the eight places' pickers as the site's pop-up.
     Logos, DECIDED by her, 16:23: "we'll add them when we get the preview on main". AT THE RELEASE: once the six
     picture files are live, set alliances.logo_file (sky.png, ruu.png, dvl-academy.png, top-academy.png,
     sky-academy.png, jsv.png), with her as updated_by. Until then the preview shows their letter tiles.
