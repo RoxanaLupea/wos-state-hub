@@ -163,8 +163,12 @@ file whenever something here changes. She tells you what to do next; do only tha
     times set and r4s will set them"; "Main are first 4" (DVL, TOP, SKY, RUU); "main alliances are always at the
     top". In the trial: the card (allianceCard, so My Alliance too) shows a main alliance's every event and slot, a
     dash where none is set; the Overview lists the mains first. The database has no mark for a main alliance: the
-    trial reads alliances.is_main, which exists only in the render's copy. ASKED, waiting for her yes: add the column
-    is_main to alliances, true for dvl, top, sky, ruu.
+    trial reads alliances.is_main, which exists only in the render's copy. TO ASK before anything is pushed (a
+    database change, her yes needed): add the column is_main to alliances, true for dvl, top, sky, ruu.
+    Her, 15:04: "and academies under the main alliances". In the trial: on a computer the four mains are the top
+    row and each academy stands under its own main (littledvl under DVL, TOPacademy under TOP); on the phone the
+    four mains, then the academies, then the others (the phone's order is Claude's reading). JSV has no main: drawn
+    after everything, in a row of its own from the left. ASKED 9 Dec 15:30: where JSV goes.
     Logos (9 Dec): RUU, SKY, and the academies top, dvl, abc and JSV, from her; cut, on the preview's branch (not
     pushed), listed in notes/crops.md. alliances.logo_file is NOT set for the six: the database is shared with the
     live site, which does not have the files yet. Ask her when the Overview is pushed.
