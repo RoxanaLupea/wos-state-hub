@@ -22,7 +22,7 @@ export interface Alliance {
 export async function loadAlliances(): Promise<Alliance[]> {
   const { data, error } = await database()
     .from('alliances')
-    .select('id, name, tag, main_alliance_id, base_color, second_color, accent_color, logo_file, sort_order, left_on')
+    .select('id, name, tag, main_alliance_id, base_color, second_color, accent_color, logo_file, sort_order, left_on, is_main')
     .eq('status', 'approved')
     .order('sort_order');
 
