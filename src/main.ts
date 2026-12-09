@@ -15,7 +15,7 @@ import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES, SHAR
 import { fortressBoard, leadBuffsCard, planPlaces, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
 import { CANCEL_ICON, SAVE_ICON } from './ui/battle-common.ts';
 import {
-  readFortDrafts, startFortDraft, setFortDraftEntry, setFortDraftPlaces, shareFortDraft, deleteFortDraft, publishFortDraft, type FortDraft,
+  readFortDrafts, startFortDraft, setFortDraftEntry, setFortDraftPlaces, shareFortDraft, deleteFortDraft, publishFortDraft, renameFortDraft, type FortDraft,
   type FortDraftEntry
 } from './data/fort-drafts.ts';
 import { loadGenerationsOfState, loadTransferDates, loadTransferGroups } from './data/transfer-groups.ts';
@@ -1122,6 +1122,11 @@ const fortPlans = {
   showsPlaces: true,
   // Every draft as it was when Edit was pressed, for Cancel.
   snapshot: null as Map<number, { content: Record<string, FortDraftEntry>; places: Record<string, string> }> | null,
+  // The open draft's name as it is being typed, until its box is left.
+  typedName: null as null | { id: number; value: string },
+  // Drafts renamed while planning, each with the name it has in the database: Save writes the new names, Cancel
+  // puts these back (Roxanne, 9 Dec: "the name is saved when we hit save, cancel cancels it").
+  renamed: new Map<number, string>(),
   asking: null as null | { action: 'publish' | 'delete'; id: number }
 };
 
@@ -1263,9 +1268,20 @@ function fortDraftsPick(): string {
   if (!open && !hasPlan) {
     return '<button type="button" class="text-input fp-draft-pick" data-fort-draft-choose="new">+ New draft</button>';
   }
-  return '<span class="bt-pick-at fp-draft-pick-at">' +
-    `<button type="button" class="text-input opens-list fp-draft-pick" data-fort-draft-open aria-haspopup="menu"` +
-    ` aria-expanded="${view.fortDraftsOpen}" aria-label="Draft">${escapeForPage(open ? wordsOf(open) : 'Season plan')}</button>` +
+  // While planning the open draft's name is typed in place (the editing standard: a box in the space the value
+  // already has, nothing shifts; Roxanne, 9 Dec: "we should just be able to edit in place the name too when we're
+  // editing"): the pick keeps its look and its size, the name in it is the box, the arrow beside it opens the list.
+  const name = open ? (fortPlans.typedName?.id === open.id ? fortPlans.typedName.value : open.title || 'Draft') : '';
+  const button = open
+    ? '<span class="text-input opens-list fp-draft-pick naming">' +
+      `<input id="fort-draft-name" class="fp-draft-name" type="text" value="${escapeForPage(name)}" size="${Math.max(3, name.length)}"` +
+      ` maxlength="40" data-fort-draft-name="${open.id}" autocomplete="off" spellcheck="false" aria-label="Draft name">` +
+      (open.isShared ? '' : '<span class="fp-draft-private">(private)</span>') +
+      `<button type="button" class="fp-draft-arrow" data-fort-draft-open aria-haspopup="menu" aria-expanded="${view.fortDraftsOpen}"` +
+      ' aria-label="Drafts"></button></span>'
+    : `<button type="button" class="text-input opens-list fp-draft-pick" data-fort-draft-open aria-haspopup="menu"` +
+      ` aria-expanded="${view.fortDraftsOpen}" aria-label="Draft">Season plan</button>`;
+  return '<span class="bt-pick-at fp-draft-pick-at">' + button +
     (view.fortDraftsOpen ? '<div class="bt-pick" role="menu">' +
       (hasPlan ? choice('', 'Season plan', fortPlans.open === null) : '') +
       (fortPlans.drafts ?? []).map(draft => choice(String(draft.id), wordsOf(draft), fortPlans.open === draft.id)).join('') +
@@ -1295,7 +1311,10 @@ function startNewFortDraft(): void {
   const name = (() => { const main = myGameAccounts().find(one => one.kind === 'main'); return main ? barAccountOf(main).name : person?.loginName ?? ''; })();
   const mine = (fortPlans.drafts ?? []).filter(one => one.createdBy === person?.userId).length;
   startFortDraft(season, `${name || 'My'}'s draft${mine ? ' ' + (mine + 1) : ''}`).then(async id => {
+    // Names typed while planning are not written yet: they stay on their drafts when the drafts are read again.
+    const typedNames = new Map((fortPlans.drafts ?? []).filter(one => fortPlans.renamed.has(one.id)).map(one => [one.id, one.title] as const));
     fortPlans.drafts = await readFortDrafts();
+    for (const draft of fortPlans.drafts) draft.title = typedNames.get(draft.id) ?? draft.title;
     fortPlans.open = id;
     draw();
   }).catch(fortPlansProblem);
@@ -1371,12 +1390,21 @@ function fortPlansClick(target: HTMLElement): boolean {
     const current = fortPlaceOf(playedFortBattleDay()).season;
     const copy = new Map<number, { content: Record<string, FortDraftEntry>; places: Record<string, string> }>();
     for (const draft of fortPlans.drafts ?? []) copy.set(draft.id, JSON.parse(JSON.stringify({ content: draft.content, places: draft.places })));
+    fortPlans.renamed.clear();
     Object.assign(fortPlans, { planning: true, season: fortPlans.season ?? current, snapshot: copy });
   }
   if (action === 'season') fortPlans.season = Number(first);
   if (action === 'open') fortPlans.open = fortPlans.open === Number(first) ? null : Number(first);
   // Save keeps every change (each was saved as it was made); Cancel puts every draft back as it was at Edit.
-  if (action === 'save') Object.assign(fortPlans, { planning: false, open: null, snapshot: null });
+  if (action === 'save') {
+    // The names typed while planning are written now.
+    for (const [id, savedName] of fortPlans.renamed) {
+      const draft = fortPlans.drafts?.find(one => one.id === id);
+      if (draft && draft.title !== savedName) renameFortDraft(id, draft.title).catch(fortPlansProblem);
+    }
+    fortPlans.renamed.clear();
+    Object.assign(fortPlans, { planning: false, open: null, snapshot: null, typedName: null });
+  }
   if (action === 'cancel') {
     for (const draft of fortPlans.drafts ?? []) {
       const before = fortPlans.snapshot?.get(draft.id);
@@ -1390,7 +1418,13 @@ function fortPlansClick(target: HTMLElement): boolean {
       draft.content = before.content;
       draft.places = before.places;
     }
-    Object.assign(fortPlans, { planning: false, open: null, snapshot: null });
+    // The names typed while planning were never written: each draft takes back the name it has.
+    for (const [id, savedName] of fortPlans.renamed) {
+      const draft = fortPlans.drafts?.find(one => one.id === id);
+      if (draft) draft.title = savedName;
+    }
+    fortPlans.renamed.clear();
+    Object.assign(fortPlans, { planning: false, open: null, snapshot: null, typedName: null });
   }
   if (action === 'new') startNewFortDraft();
   if (action === 'share') {
@@ -1404,6 +1438,18 @@ function fortPlansClick(target: HTMLElement): boolean {
 
 // A place's alliance picked in the places row: kept with the plan, the academies following their main place.
 function fortPlaceChange(target: HTMLElement): void {
+  if (target instanceof HTMLInputElement && target.dataset.fortDraftName !== undefined) {
+    const draft = fortPlans.drafts?.find(one => one.id === Number(target.dataset.fortDraftName));
+    const title = target.value.trim();
+    fortPlans.typedName = null;
+    // The new name shows at once and is written when Save is pressed.
+    if (draft && title && title !== draft.title) {
+      if (!fortPlans.renamed.has(draft.id)) fortPlans.renamed.set(draft.id, draft.title);
+      draft.title = title;
+    }
+    draw();
+    return;
+  }
   if (!(target instanceof HTMLSelectElement) || !target.dataset.fortPlace) return;
   const open = openFortDraft();
   if (!open) return;
@@ -5975,6 +6021,14 @@ async function start(): Promise<void> {
     // SvS Plan and Battle map: a field left or a choice picked in a draft.
     document.addEventListener('change', event => { if (event.target instanceof HTMLElement) battleChange(event.target); });
     document.addEventListener('change', event => { if (event.target instanceof HTMLElement) fortPlaceChange(event.target); });
+    // A draft's name as it is typed, kept so a redraw in the middle of typing does not put the old name back.
+    document.addEventListener('input', event => {
+      const box = event.target;
+      if (box instanceof HTMLInputElement && box.dataset.fortDraftName !== undefined) {
+        fortPlans.typedName = { id: Number(box.dataset.fortDraftName), value: box.value };
+        box.size = Math.max(3, box.value.length);
+      }
+    });
     document.addEventListener('input', event => { if (event.target instanceof HTMLElement) battleInput(event.target); });
     document.addEventListener('focusin', event => { if (event.target instanceof HTMLElement) battleFocus(event.target); });
     document.addEventListener('pointerdown', battlePointerDown);

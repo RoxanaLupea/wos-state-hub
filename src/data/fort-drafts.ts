@@ -68,6 +68,13 @@ export async function shareFortDraft(draftId: number, isShared: boolean): Promis
   if (error) throw new Error(error.message);
 }
 
+// A draft's name, typed in place while planning.
+export async function renameFortDraft(draftId: number, title: string): Promise<void> {
+  refuseWhileSampleShown();
+  const { error } = await database().from('fort_drafts').update({ title }).eq('id', draftId);
+  if (error) throw new Error(error.message);
+}
+
 export async function deleteFortDraft(draftId: number): Promise<void> {
   refuseWhileSampleShown();
   const { error } = await database().from('fort_drafts').delete().eq('id', draftId);
