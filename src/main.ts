@@ -3100,7 +3100,7 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'state' && subPage === 'results'
         ? '<div class="work-page">' + svsHistorySection(workContext()) + sunfireHistorySection(workContext()) + '</div>' :
       view.openPage === 'state'
-        ? '<div class="work-page state-overview">' + statePage({ stateNumber: STATE_NUMBER, alliances: alliancesStillHere(alliances), schedules,
+        ? '<div class="work-page state-overview">' + statePage({ alliances: alliancesStillHere(alliances), schedules,
             cardOf: alliance => allianceCard(workContext(), alliance, schedules) }) + '</div>' :
       view.openPage === 'alliance' && subPage === 'times'
         ? allianceOverviewPage(workContext(), allianceFamilyOf(viewedAllianceId()), schedules) :

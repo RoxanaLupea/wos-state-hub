@@ -457,8 +457,10 @@
   .section-nav { margin: 0; padding: 0 0 0 0.875rem; }
   .section-side { height: 2.25rem; min-height: 2.25rem; align-items: center; column-gap: 0.75rem; }
   .section-side > :not(.section-tabs) { column-gap: 0.75rem; }
-  /* The open tab grows by 12%: 0.125rem above and below keeps it inside the row. */
-  .section-tabs { gap: 1.25rem; margin-left: 0; padding: 0.125rem 0.75rem 0.125rem 0; }
+  /* The open tab grows by 12%: 0.125rem above and below keeps it inside the row, and 0.75rem of room on its left,
+     taken back by the margin so the tabs stay where they were, keeps the first tab's first letter whole (Roxanne,
+     9 Dec: "alliances is cut"). */
+  .section-tabs { gap: 1.25rem; margin-left: -0.75rem; padding: 0.125rem 0.75rem; }
   /* The tabs' and titles' words keep one size on every page and every screen (Roxanne, 8 Dec). */
   .section-tab { padding: 0.25rem 0.125rem; font-size: 0.875rem; border-bottom-width: 0.125rem; }
 

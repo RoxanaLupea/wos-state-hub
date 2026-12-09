@@ -2,7 +2,6 @@
 // one runs. A presentation page rather than a working one.
 import './pages.css';
 import './data-table.css';
-import { escapeForPage } from './escape.ts';
 import type { Alliance } from '../data/alliances.ts';
 import type { Schedule } from '../calendar/occurrences.ts';
 
@@ -32,25 +31,20 @@ function timesOf(allianceId: string, schedules: Schedule[]): AllianceTime[] {
 }
 
 export interface StatePageOptions {
-  stateNumber: string;
   alliances: Alliance[];
   schedules: Schedule[];
   // An alliance's card, the one its own page shows (alliance-page.ts allianceCard).
   cardOf: (alliance: Alliance) => string;
 }
 
-function part(title: string, body: string): string {
-  return `<section class="work-section"><div class="work-head"><h2>${escapeForPage(title)}</h2></div>${body}</section>`;
-}
-
-// The state's parts, for the State page; the page puts the SvS history after them.
+// The State page's Alliances tab: every alliance's card.
 export function statePage(options: StatePageOptions): string {
   const mains = options.alliances
     .filter(alliance => !alliance.mainAllianceId)
     .sort((left, right) => left.sortOrder - right.sortOrder);
 
   if (!mains.length) {
-    return part('State ' + options.stateNumber, '<p class="work-empty">No alliances yet.</p>');
+    return '<p class="work-empty">No alliances yet.</p>';
   }
 
   // Every alliance that has times set, as its own card: the one its alliance page shows, a copy of it here so the
@@ -68,9 +62,7 @@ export function statePage(options: StatePageOptions): string {
   const others = mains.filter(alliance => !alliance.isMain).flatMap(alliance => [alliance, ...academiesOf(alliance)]).filter(shown);
   const cards = [...top, ...top.flatMap(academiesOf), ...others].map(alliance => options.cardOf(alliance)).join('');
 
-  return part('State ' + options.stateNumber,
-    `<p class="work-line">${mains.length} alliance${mains.length === 1 ? '' : 's'}, ` +
-    `${options.alliances.length - mains.length} academ${options.alliances.length - mains.length === 1 ? 'y' : 'ies'}. ` +
-    'Times are the ones each alliance runs its own events at.</p>') +
-    (cards ? `<div class="alliance-cards alliance-page">${cards}</div>` : '<p class="work-empty">No alliance has set its times yet.</p>');
+  // The cards alone: no title and no count over them (her, 9 Dec: "We don't need a total like that. I never asked for
+  // it. There's no point in saying what state we are").
+  return cards ? `<div class="alliance-cards alliance-page">${cards}</div>` : '<p class="work-empty">No alliance has set its times yet.</p>';
 }
