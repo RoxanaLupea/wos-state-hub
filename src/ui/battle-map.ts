@@ -24,7 +24,11 @@ const CASTLE_FIRST = 4;
 const CASTLE_LAST = 9;
 const TURRETS = [[4, 4], [4, 9], [9, 4], [9, 9]];
 const CELL_WIDTH = 104;
-const CELL_HEIGHT = 60;
+// The game's angle (measured 10 Dec from her screenshot of the state's corner, tools/map/measure-angle.py): a tile is
+// 1.56 times as wide as it is tall, its edges about 32.5 degrees from the horizontal (it was 60, 30 degrees, flatter
+// than the game). Roxanne, 10 Dec: "Can we fix the angle for the map we already have?"
+export const TILE_WIDTH_TO_HEIGHT = 1.56;
+const CELL_HEIGHT = CELL_WIDTH / TILE_WIDTH_TO_HEIGHT;
 const BATTLE_START = 720;
 const BATTLE_END = 1020;
 
