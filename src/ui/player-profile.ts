@@ -169,8 +169,19 @@ export function gameReadOf(row: Row | null | undefined): GameRead | null {
     boards,
     readAt: gameReadTime(row),
     shownAt: gameReadTime(row),
-    asked: Boolean(row.refresh_asked_at)
+    asked: stillUpdating(row.refresh_asked_at)
   };
+}
+
+// "Updating" shows only while the site is still asking again every minute: the first 10 minutes after a refresh was
+// asked (supabase/fresh-reads.sql). After that the database asks once an hour until fresh data comes, and the button
+// goes back to the last update, so nothing stays on "Updating" (Roxanne, 10 Dec: "Nothing should be stuck on update").
+export const UPDATING_MINUTES = 10;
+
+export function stillUpdating(askedAt: unknown): boolean {
+  if (!askedAt) return false;
+  const asked = Date.parse(String(askedAt));
+  return Number.isFinite(asked) && Date.now() - asked < UPDATING_MINUTES * 60 * 1000;
 }
 
 // A member as an alliance's roster shows them, and when the roster was read.

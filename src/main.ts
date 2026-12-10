@@ -89,7 +89,7 @@ import { deleteRow, loadRows, saveRow, type Row } from './data/records.ts';
 import { keepRead, keepReadsFor, keptRead } from './data/kept-reads.ts';
 import { removeGameAccount, saveGameAccount, setGameAccountKinds } from './data/player-profile.ts';
 import {
-  accountColour, accountMenu, accountQuestion, playerProfile, deviceZone, type PersonDetails, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS, withRoster,
+  accountColour, stillUpdating, accountMenu, accountQuestion, playerProfile, deviceZone, type PersonDetails, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS, withRoster,
   type AllianceMove, type BarAccount, type BoardEntry, type GameRead, type LookUpState, type RosterEntry, type SkillLevels, type TroopKind
 } from './ui/player-profile.ts';
 import { askComparison, askGameRefresh, lookUpGameAccount, readComparison, readGamePlayers, readGameRosters, readPlayerAlliances, readStateBoards, readStateRanks, readSkillLevels, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
@@ -1734,7 +1734,7 @@ function leaderboardsMarkup(mode: BoardsMode): string {
     const pair = comparisonNow();
     const left = pair?.left_state ? Number(pair.left_state) : null;
     const right = pair?.right_state ? Number(pair.right_state) : null;
-    const asked = Boolean(pair?.refresh_asked_at);
+    const asked = stillUpdating(pair?.refresh_asked_at);
     // A state's boards: null while they are being read, empty when the game had none.
     const boardsOf = (value: unknown, state: number) => Array.isArray(value) && value.length
       ? boardsFrom(value, state === home ? allianceLogoOf : () => '') : asked ? null : [];
