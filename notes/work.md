@@ -120,8 +120,7 @@ file whenever something here changes. She tells you what to do next; do only tha
   content, gear 3.5rem; on the phone the same card a size smaller (zoom 0.75), full width; mastery level ("Lv.11") in
   the game's yellow; widget names on two lines (one-word names split: Dragon / Slayer); no alliance badge for now
   (her: she adds it when she knows where); on the phone Player, Troops, Leaderboards fold open/closed (Arena closed at
-  first); Player icons in the site's stroke style. Not saved on the branch yet when the chat ended: the folds, the
-  icons, the stacked-phone removal (uncommitted work is lost with the workspace; redo from these lines if missing).
+  first); Player icons in the site's stroke style. All of it saved on the branch.
   Player section reads time_zone, birthday, languages, preferred_times from game_accounts: the database fields do not
   exist yet (asked her, no answer yet), so it is hidden for real players.
   Widget and skill pictures (WOS Wiki, guide pictures): her Downloads got widgets-wos-wiki.zip (32 widgets,
