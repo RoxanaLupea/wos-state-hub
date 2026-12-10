@@ -544,14 +544,13 @@ function sitePick(field: string, shown: string, open: boolean, choices: [string,
 const PICK_TICK = '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const PICK_ARROW = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-// A range of hours set by sliding its two ends along the day, in half hours (Roxanne, 10 Dec: "slide the bar").
-function hoursSlider(key: string, label: string, range: [number, number]): string {
-  const [from, to] = range;
-  const end = (side: 0 | 1, value: number) => `<input type="range" class="person-slider-end" min="0" max="24" step="0.5" value="${value}"` +
-    ` data-person-slider="${key}.${side}" aria-label="${escapeForPage(label + (side ? ' until' : ' from'))}">`;
-  return `<div class="person-slider" data-slider="${key}"><span class="person-slider-name">${label}</span>` +
-    `<span class="person-slider-track"><i class="person-slider-fill" style="left:${from / 24 * 100}%;width:${(to - from) / 24 * 100}%"></i>${end(0, from)}${end(1, to)}</span>` +
-    `<span class="person-slider-hours" data-slider-hours="${key}">${halfHourText(from)} – ${halfHourText(to)}</span></div>`;
+// A range of hours as two of the site's picks, from and until, in half hours (Roxanne, 10 Dec: "I don't want to drag.
+// The previous thing looked better").
+const HALF_HOURS = Array.from({ length: 49 }, (_, index) => index / 2);
+function hoursPicks(key: string, label: string, range: [number, number], open: string | null): string {
+  const pick = (side: 0 | 1) => sitePick(`${key}.${side}`, halfHourText(range[side]), open === `${key}.${side}`,
+    HALF_HOURS.map(hour => [String(hour), halfHourText(hour), hour === range[side]]), label + (side ? ' until' : ' from'));
+  return `<span class="person-range"><i>${label}</i>${pick(0)}–${pick(1)}</span>`;
 }
 
 function personSection(account: Row, options: ProfileOptions): string {
@@ -567,7 +566,7 @@ function personSection(account: Row, options: ProfileOptions): string {
     const times = details.preferred_times ?? {};
     const zone = details.time_zone ?? deviceZone();
     const block = (kind: 'weekdays' | 'weekend', label: string) => `<div class="person-times"><span class="pt-label">${label}</span>` +
-      hoursSlider(kind + '.can', 'Can play', times[kind]?.can ?? [18, 23]) + hoursSlider(kind + '.ideal', 'Best', times[kind]?.ideal ?? [19, 22]) + '</div>';
+      hoursPicks(kind + '.can', 'Can play', times[kind]?.can ?? [18, 23], open) + hoursPicks(kind + '.ideal', 'Best', times[kind]?.ideal ?? [19, 22], open) + '</div>';
     return `<section class="person editing${closedClass(options, 'person')}">${title}<div class="person-form">` +
       `<div class="person-row"><i>Time zone</i>${sitePick('time_zone', zone, open === 'time_zone', ZONES.map(one => [one, one, one === zone]), 'Time zone')}</div>` +
       `<div class="person-row"><i>Birthday</i>` +
