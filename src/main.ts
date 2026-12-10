@@ -301,8 +301,11 @@ let activeAllianceApplied = false;
 let pendingLeave: { parts: string[]; then: () => void } | null = null;
 
 // How the calendar turns schedules into runs; built in one place for the first load and after a save.
+// A guest's calendar has only the events' own schedules: guests see the alliances' times on State's Alliances page
+// only (Roxanne, 10 Dec: "that's for the calendar, but I need you to let us see the alliance page from the state").
 function calendarOptions(loadedSchedules: Schedule[], changes: Parameters<typeof groupChanges>[0]): ExpandOptions {
-  return { allSchedules: loadedSchedules, changesBySchedule: groupChanges(changes), partOfByEventTypeId, partDaysOfEvent };
+  const shownSchedules = seesAsGuest(person) ? loadedSchedules.filter(one => !one.allianceIds) : loadedSchedules;
+  return { allSchedules: shownSchedules, changesBySchedule: groupChanges(changes), partOfByEventTypeId, partDaysOfEvent };
 }
 
 function runsBetween(fromDay: number, toDay: number) {

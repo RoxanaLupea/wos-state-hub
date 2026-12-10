@@ -120,7 +120,9 @@ file whenever something here changes. She tells you what to do next; do only tha
   Nothing in progress; next is hers to say.
   10 Dec, afternoon (straight to the live site, her: the preview "is something i ask for"): R4s plan forts and
   Season drafts; Ace becomes admin when he links 178408442; the Timeline opens on the current transfer until its swap;
-  Transfers on the 18 columns (layout.md). Still on the 12 columns: State's Results and Leaderboards, the rest.
+  Transfers on the 18 columns (layout.md). Guests see State's Alliances with the alliances' times (her yes;
+  supabase/guests-read-alliance-times.sql); a guest's calendar still has no alliance times. The Timeline has no faded
+  dates at its edges on the phone either. Still on the 12 columns: State's Results and Leaderboards, the rest.
   10 Dec, 13:30:
   PROFILE is on the preview (her: "The profile is the profile on the preview"), merged from profile-design.
   Since 04:30, on the preview: hero cards carry the 52 widget pictures (public/images/heroes/widgets/, trimmed with
