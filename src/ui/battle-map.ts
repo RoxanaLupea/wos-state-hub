@@ -173,24 +173,20 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
   // castle in its middle, drawn from the back to the front so the nearer ones stand in front.
   const castleSize = CASTLE_LAST - CASTLE_FIRST + 1;
   shapes.push(`<polygon points="${diamond(CASTLE_FIRST, CASTLE_FIRST, castleSize)}" fill="rgba(16, 18, 32, 0.42)" pointer-events="none"/>`);
-  const [castleX, castleY] = centre(CASTLE_FIRST, CASTLE_FIRST, castleSize);
-  const buildings: { y: number; markup: string }[] = TURRETS.map(([row, column]) => {
-    // A turret stands on its spot, its foot on the spot's lowest point (the picture is 553 x 640).
-    const [x, bottom] = corner(row + 1, column + 1);
-    const width = CELL_WIDTH * 1.25;
-    const height = width * 640 / 553;
-    return { y: bottom, markup: `<image href="${imageUrl('map/turret')}" x="${(x - width / 2).toFixed(1)}" y="${(bottom - height + CELL_HEIGHT * 0.28).toFixed(1)}"` +
+  // Each building stands inside its own spots and no further (Roxanne, 10 Dec: "they're not fitting in their spaces"):
+  // the picture's base, as wide as the picture, fits inside the footprint's diamond (a round base touches its sides at
+  // 0.71 of its width, an eight-sided one at about 0.8), centred on the footprint's middle.
+  const standing = (row: number, column: number, size: number, picture: string, heightToWidth: number, fit: number) => {
+    const [x, y] = centre(row, column, size);
+    const width = CELL_WIDTH * size * fit;
+    const height = width * heightToWidth;
+    // The base is drawn at the game's angle, so its middle sits half its own height above the picture's bottom.
+    const bottom = y + width / TILE_WIDTH_TO_HEIGHT / 2;
+    return { y, markup: `<image href="${imageUrl(picture)}" x="${(x - width / 2).toFixed(1)}" y="${(bottom - height).toFixed(1)}"` +
       ` width="${width.toFixed(1)}" height="${height.toFixed(1)}" pointer-events="none"/>` };
-  });
-  {
-    // The castle stands in the square between the turrets, its round wall on the square's front point, small enough
-    // that the turret behind it still shows, as in the game (the picture is 991 x 1024).
-    const width = CELL_WIDTH * (castleSize - 2) * 0.85;
-    const height = width * 1024 / 991;
-    const bottom = castleY + CELL_HEIGHT * (castleSize - 2) / 2;
-    buildings.push({ y: castleY, markup: `<image href="${imageUrl('map/sunfire-castle')}" x="${(castleX - width / 2).toFixed(1)}"` +
-      ` y="${(bottom - height).toFixed(1)}" width="${width.toFixed(1)}" height="${height.toFixed(1)}" pointer-events="none"/>` });
-  }
+  };
+  const buildings = TURRETS.map(([row, column]) => standing(row, column, 1, 'map/turret', 640 / 553, 0.8));
+  buildings.push(standing(CASTLE_FIRST + 1, CASTLE_FIRST + 1, castleSize - 2, 'map/sunfire-castle', 1024 / 991, 0.71));
   for (const building of buildings.sort((left, right) => left.y - right.y)) shapes.push(building.markup);
   // An area's name on each side it holds (her, 3 Dec: one name in the middle of two sides is not a good place), on
   // the empty spot nearest the middle of its part of that side; the opponent's bigger.
