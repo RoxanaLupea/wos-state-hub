@@ -190,7 +190,10 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
         const { lines, size } = nameFit(evenName(player.name));
         const lineHeight = size * 1.15;
         const first = y + size * 0.36 - (lines.length - 1) * lineHeight / 2;
-        names.push(`<text x="${x.toFixed(1)}" y="${first.toFixed(1)}" text-anchor="middle" style="font-size: ${size.toFixed(1)}px"` +
+        // A thin halo in a darker shade of the spot's own colour, the way map makers keep labels readable without
+        // blocks (Roxanne, 10 Dec: "look at solutions online").
+        const halo = area ? `color-mix(in srgb, ${area.colour}, #0B0E1A 55%)` : '#2A3046';
+        names.push(`<text x="${x.toFixed(1)}" y="${first.toFixed(1)}" text-anchor="middle" style="font-size: ${size.toFixed(1)}px; stroke: ${halo}"` +
           ` class="bt-spot-name${player.lead ? ' lead' : ''}">` +
           lines.map((line, index) => `<tspan x="${x.toFixed(1)}" dy="${index ? lineHeight.toFixed(1) : 0}">${escapeForPage(line)}</tspan>`).join('') + '</text>');
       }
