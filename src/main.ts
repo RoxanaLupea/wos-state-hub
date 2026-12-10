@@ -4286,7 +4286,7 @@ function openAvailabilityAsk(index?: number): void {
   const on = accounts.findIndex(one => one.playerId === String(myAccountRow()?.in_game_id ?? ''));
   const unanswered = accounts.findIndex(one => !one.answer);
   const picked = index ?? (unanswered >= 0 ? unanswered : Math.max(0, on));
-  askState = { look: castle.look, colour: eventTypeColor(castle.look.eventTypeId), battleDate: castle.battleDate, dayText: longDayText(castle.day), accounts, index: picked,
+  askState = { look: castle.look, battleDate: castle.battleDate, dayText: longDayText(castle.day), accounts, index: picked,
     ...startTimes(accounts[picked], castle.look.length), offset: -new Date().getTimezoneOffset() };
   document.querySelector('.availability-question')?.remove();
   const holder = document.createElement('div');

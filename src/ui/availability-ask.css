@@ -1,8 +1,8 @@
 /* The SvS availability question: the site's pop-up (leave-prompt), from the bottom on the phone. */
 .av-box { width: min(27.5rem, 100%); gap: 1rem; }
-/* A hint of the event's colour (Roxanne, 10 Dec): a line along the top and a soft glow in the top right corner, the
-   colour lightened so a dark one still shows on the glass. */
-.av-ask .av-box { --hint: color-mix(in srgb, var(--ask-colour, #8fb4ff) 65%, #FFFFFF);
+/* A hint of the event's colour (Roxanne, 10 Dec): a line along the top and a soft glow in the top right corner, in
+   the same colour as the event's name on the top bar (tokens.css). */
+.av-ask .av-box { --hint: var(--section);
   position: relative; overflow: hidden; isolation: isolate;
   border-top: 0.1875rem solid var(--hint); }
 .av-ask .av-box::before { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
