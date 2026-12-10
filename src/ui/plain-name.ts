@@ -1,0 +1,58 @@
+// A name as plain letters and digits, for searching (Roxanne, 10 Dec): "I need all special characters to be replaced by
+// letters where we can. At least a part of the name, it should be searchable ... when they're letters, I need to be
+// able to look for those letters." Players write their names with decorated letters (A҉c҉e҉, Ƙ ᗩ Ƭ, ⓪⓪⑦, ᴰⱽᴸ); this
+// turns each letter that looks like a Latin letter into that letter and drops what is only drawing (hearts, cats,
+// stars). The name shown on the page never changes: this is only what a search compares.
+
+// Letters that look like Latin letters but that Unicode's own simplifying (NFKD) leaves as they are.
+const LOOKALIKES: Record<string, string> = {
+  // Small capitals and other phonetic letters.
+  'ᴀ': 'a', 'ʙ': 'b', 'ᴄ': 'c', 'ᴅ': 'd', 'ᴇ': 'e', 'ꜰ': 'f', 'ɢ': 'g', 'ʜ': 'h', 'ɪ': 'i', 'ᴊ': 'j', 'ᴋ': 'k', 'ʟ': 'l',
+  'ᴍ': 'm', 'ɴ': 'n', 'ᴏ': 'o', 'ᴘ': 'p', 'ǫ': 'q', 'ʀ': 'r', 'ꜱ': 's', 'ᴛ': 't', 'ᴜ': 'u', 'ᴠ': 'v', 'ᴡ': 'w', 'ʏ': 'y',
+  'ᴢ': 'z', 'ɑ': 'a', 'ɐ': 'a', 'ɓ': 'b', 'ɔ': 'o', 'ɖ': 'd', 'ə': 'e', 'ɛ': 'e', 'ɠ': 'g', 'ɦ': 'h', 'ɨ': 'i', 'ɩ': 'i',
+  'ɱ': 'm', 'ɲ': 'n', 'ŋ': 'n', 'ɵ': 'o', 'ʂ': 's', 'ʈ': 't', 'ʉ': 'u', 'ʋ': 'v', 'ʐ': 'z', 'ʑ': 'z', 'ɾ': 'r', 'ɹ': 'r',
+  'ᵕ': 'u',
+  // Latin letters with strokes or hooks.
+  'ø': 'o', 'Ø': 'o', 'đ': 'd', 'Đ': 'd', 'ð': 'd', 'Ð': 'd', 'ł': 'l', 'Ł': 'l', 'ħ': 'h', 'Ħ': 'h', 'ı': 'i', 'ƚ': 'l',
+  'ƙ': 'k', 'Ƙ': 'k', 'ƭ': 't', 'Ƭ': 't', 'ƈ': 'c', 'Ƈ': 'c', 'ƒ': 'f', 'Ƒ': 'f', 'ɍ': 'r', 'Ɍ': 'r', 'ɏ': 'y', 'Ɏ': 'y',
+  'ƀ': 'b', 'Ƀ': 'b', 'ŧ': 't', 'Ŧ': 't', 'ƶ': 'z', 'Ƶ': 'z', 'ȥ': 'z', 'Ȥ': 'z', 'ɇ': 'e', 'Ɇ': 'e', 'ɉ': 'j', 'Ɉ': 'j',
+  'ß': 'ss', 'æ': 'ae', 'Æ': 'ae', 'œ': 'oe', 'Œ': 'oe', 'þ': 'p', 'Þ': 'p', 'ƴ': 'y', 'Ƴ': 'y',
+  // Greek letters used as Latin ones.
+  'α': 'a', 'Α': 'a', 'β': 'b', 'Β': 'b', 'ε': 'e', 'Ε': 'e', 'η': 'n', 'Η': 'h', 'ι': 'i', 'Ι': 'i', 'κ': 'k', 'Κ': 'k',
+  'Λ': 'a', 'μ': 'u', 'Μ': 'm', 'ν': 'v', 'Ν': 'n', 'ο': 'o', 'Ο': 'o', 'ρ': 'p', 'Ρ': 'p', 'σ': 'o', 'Σ': 'e', 'τ': 't',
+  'Τ': 't', 'υ': 'u', 'Υ': 'y', 'χ': 'x', 'Χ': 'x', 'ω': 'w', 'Ω': 'o', 'Ζ': 'z', 'Δ': 'a', 'Π': 'n', 'θ': 'o', 'Θ': 'o',
+  // Cyrillic letters used as Latin ones.
+  'а': 'a', 'А': 'a', 'в': 'b', 'В': 'b', 'е': 'e', 'Е': 'e', 'ё': 'e', 'к': 'k', 'К': 'k', 'м': 'm', 'М': 'm', 'н': 'h',
+  'Н': 'h', 'о': 'o', 'О': 'o', 'р': 'p', 'Р': 'p', 'с': 'c', 'С': 'c', 'т': 't', 'Т': 't', 'у': 'y', 'У': 'y', 'х': 'x',
+  'Х': 'x', 'ѕ': 's', 'і': 'i', 'І': 'i', 'ј': 'j', 'Ј': 'j', 'ԁ': 'd', 'ԛ': 'q', 'ԝ': 'w', 'Я': 'r', 'я': 'r', 'И': 'n',
+  'и': 'n', 'Л': 'n', 'п': 'n', 'Ц': 'u', 'ц': 'u', 'Ш': 'w', 'ш': 'w', 'Щ': 'w', 'щ': 'w', 'Ь': 'b', 'ь': 'b', 'З': 'e',
+  'Ч': 'y', 'Ф': 'o', 'Д': 'a', 'Б': 'b', 'Г': 'r', 'Ж': 'x', 'Э': 'e', 'Ю': 'io',
+  // Canadian syllabics and other scripts used as Latin letters in decorated names.
+  'ᗩ': 'a', 'ᗅ': 'a', 'ᗷ': 'b', 'ᗸ': 'b', 'ᑕ': 'c', 'ᑢ': 'c', 'ᗪ': 'd', 'ᗞ': 'd', 'ᗴ': 'e', 'ᕮ': 'e', 'ᖴ': 'f', 'ᖵ': 'f',
+  'ᘜ': 'g', 'ᕼ': 'h', 'ᓰ': 'i', 'ᓮ': 'i', 'ᒍ': 'j', 'ᒎ': 'j', 'ᛕ': 'k', 'ᖽ': 'k', 'ᒪ': 'l', 'ᒷ': 'l', 'ᗰ': 'm', 'ᘻ': 'm',
+  'ᑎ': 'n', 'ᘉ': 'n', 'ᓍ': 'o', 'ᑭ': 'p', 'ᑫ': 'q', 'ᖇ': 'r', 'ᖆ': 'r', 'ᔕ': 's', 'ᓭ': 's', 'ᖶ': 't', 'ᑌ': 'u', 'ᑘ': 'u',
+  'ᐯ': 'v', 'ᐺ': 'v', 'ᗯ': 'w', 'ᘺ': 'w', '᙭': 'x', 'ᖻ': 'y', 'ᘔ': 'z', 'Ꭺ': 'a', 'Ᏼ': 'b', 'Ꮯ': 'c', 'Ꭰ': 'd', 'Ꭼ': 'e',
+  'Ꮐ': 'g', 'Ꮋ': 'h', 'Ꮖ': 'i', 'Ꭻ': 'j', 'Ꮶ': 'k', 'Ꮮ': 'l', 'Ꮇ': 'm', 'Ꮑ': 'n', 'Ꮎ': 'o', 'Ꮲ': 'p', 'Ꮢ': 'r',
+  'Ꮪ': 's', 'Ꭲ': 't', 'Ꮩ': 'v', 'Ꮃ': 'w', 'Ꮍ': 'y', 'Ꮓ': 'z', 'ꓮ': 'a', 'ꓐ': 'b', 'ꓚ': 'c', 'ꓓ': 'd', 'ꓰ': 'e', 'ꓝ': 'f',
+  'ꓖ': 'g', 'ꓧ': 'h', 'ꓲ': 'i', 'ꓙ': 'j', 'ꓗ': 'k', 'ꓡ': 'l', 'ꓟ': 'm', 'ꓠ': 'n', 'ꓑ': 'p', 'ꓣ': 'r', 'ꓢ': 's', 'ꓔ': 't',
+  'ꓴ': 'u', 'ꓦ': 'v', 'ꓪ': 'w', 'ꓫ': 'x', 'ꓬ': 'y', 'ꓜ': 'z', 'ꍏ': 'a', 'ꌃ': 'b', 'ꏳ': 'c', 'ꀷ': 'd', 'ꏂ': 'e',
+  'ꎇ': 'f', 'ꁅ': 'g', 'ꀍ': 'h', 'ꀤ': 'i', 'ꀭ': 'k', 'ꎭ': 'l', 'ꂵ': 'm', 'ꈤ': 'n', 'ꂦ': 'o', 'ꉣ': 'p', 'ꆰ': 'q', 'ꋪ': 'r',
+  'ꌗ': 's', '꓄': 't', 'ꀎ': 'u', 'ꃴ': 'w', 'ꉧ': 'x', 'ꌩ': 'y', 'ꁴ': 'z', 'Ꮧ': 'a', 'ፈ': 'c', 'ጀ': 'x', 'ፚ': 'z',
+  'Ꮴ': 'u', 'Ꮄ': 'l', 'Ꮭ': 'l', 'Ᏸ': 'b', 'Ꭾ': 'p', 'Ꮒ': 'h', 'Ꮥ': 's', 'Ꮦ': 't', 'Ꭹ': 'y',
+};
+
+const TO_LATIN = new Map<string, string>(Object.entries(LOOKALIKES));
+
+// The name, lower case, with every letter turned into its plain Latin letter where one exists, and everything else that
+// is not a letter or digit left out (spaces too, so "K A T" is found by "kat").
+export function plainName(name: string): string {
+  let plain = '';
+  for (const character of Array.from(name.normalize('NFKD'))) {
+    const looksLike = TO_LATIN.get(character);
+    if (looksLike) { plain += looksLike; continue; }
+    // Marks laid over a letter (the ҉ around Ace's letters, accents) are drawing, not letters.
+    if (/\p{M}/u.test(character)) continue;
+    if (/[\p{L}\p{N}]/u.test(character)) plain += character.toLowerCase();
+  }
+  return plain;
+}

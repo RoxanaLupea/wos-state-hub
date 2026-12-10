@@ -6,6 +6,7 @@
 // typing never redraws the page.
 import './player-search.css';
 import { escapeForPage } from './escape.ts';
+import { plainName } from './plain-name.ts';
 import { pictureOf } from './player-profile.ts';
 
 // A player's name as the game writes it: the alliance's tag in brackets, then the name (Roxanne, 8 Dec: "we already
@@ -126,11 +127,14 @@ function noteMarkup(text: string): string {
   return `<p class="ps-note">${escapeForPage(text)}</p>`;
 }
 
-// Names that start with what was typed first, then names that hold it; six at most.
+// Names that start with what was typed first, then names that hold it; six at most. Both are compared as plain letters
+// (plain-name.ts), so "ace" finds A҉c҉e҉ ⓪⓪⑦ and "kat" finds Ƙ ᗩ Ƭ (Roxanne, 10 Dec).
 function matchesOf(typed: string, people: FoundPlayer[]): FoundPlayer[] {
-  const wanted = typed.trim().toLowerCase();
-  const starts = people.filter(one => one.name.toLowerCase().startsWith(wanted));
-  const holds = people.filter(one => !one.name.toLowerCase().startsWith(wanted) && one.name.toLowerCase().includes(wanted));
+  const wanted = plainName(typed);
+  if (!wanted) return [];
+  const plain = people.map(one => ({ one, name: plainName(one.name) }));
+  const starts = plain.filter(entry => entry.name.startsWith(wanted)).map(entry => entry.one);
+  const holds = plain.filter(entry => !entry.name.startsWith(wanted) && entry.name.includes(wanted)).map(entry => entry.one);
   return [...starts, ...holds].slice(0, 6);
 }
 
@@ -199,9 +203,9 @@ export function handlePlayerSearchInput(target: HTMLElement, sources: PlayerSour
     if (!people) search.listMarkup = noteMarkup('Reading the state\'s players.');
     else {
       // A contact: the alliances whose tag or name starts with what is typed come first.
-      const wanted = typed.toLowerCase();
-      const teams: FoundPlayer[] = isContact ? (sources.stateAlliances?.() ?? [])
-        .filter(one => one.tag.toLowerCase().startsWith(wanted) || one.name.toLowerCase().startsWith(wanted)).slice(0, 3)
+      const wanted = plainName(typed);
+      const teams: FoundPlayer[] = isContact && wanted ? (sources.stateAlliances?.() ?? [])
+        .filter(one => plainName(one.tag).startsWith(wanted) || plainName(one.name).startsWith(wanted)).slice(0, 3)
         .map(one => ({ id: 'alliance:' + one.tag, name: one.name || one.tag, avatar: null, alliance: one.tag, isAlliance: true })) : [];
       search.listed = [...teams, ...matchesOf(typed, people)].slice(0, 6);
       search.listMarkup = search.listed.length ? search.listed.map(one => optionMarkup(one, sources)).join('')
