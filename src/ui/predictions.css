@@ -260,7 +260,9 @@
   .filter-check + .filter-check { margin-left: 0.5rem; }
   .predictions-head .prediction-back { margin: 0 auto; }
   .predictions-head .prediction-back::before { display: none; }
-  .predictions-page { --date-peek: 1.25rem; --date-gap: 0.375rem; }
+  .predictions-page { --date-gap: 0.375rem; }
+  /* With no dates peeking in, the dates start and end where the filters above do. */
+  .prediction-dates { margin-inline: 0.75rem; }
   .date-block { flex-basis: calc((100cqw - 2 * var(--date-peek) - var(--date-gap)) / 2); min-width: 0; }
   .date-block-head { font-size: 0.75rem; padding: 0.375rem 0.375rem 0.125rem; }
   .date-block-labels { grid-template-columns: 1fr 0.5625rem 1fr 1.5rem 2.625rem; padding: 0 0.3125rem 0.3125rem; font-size: 0.53125rem; }
@@ -362,11 +364,13 @@
   }
 }
 
-/* On a computer: 6 dates over the 16 columns, the grid's gap between them, and no dates peeking in faded at the edges
-   (Roxanne, 10 Dec: "just display 6 without those 2 fading on the edges, because I don't like them anymore"). */
+/* No dates peeking in faded at the edges, on any screen (Roxanne, 10 Dec: "just display 6 without those 2 fading on
+   the edges, because I don't like them anymore"; "fix that for the phone too"). On a computer: 6 dates over the 16
+   columns with the grid's gap between them. */
+.predictions-page { --date-peek: 0px; }
+.prediction-dates.can-left, .prediction-dates.can-right, .prediction-dates.can-left.can-right {
+  -webkit-mask-image: none; mask-image: none;
+}
 @media (min-width: 1000px) {
-  .predictions-page { --date-peek: 0px; --date-gap: var(--gutter); }
-  .prediction-dates.can-left, .prediction-dates.can-right, .prediction-dates.can-left.can-right {
-    -webkit-mask-image: none; mask-image: none;
-  }
+  .predictions-page { --date-gap: var(--gutter); }
 }
