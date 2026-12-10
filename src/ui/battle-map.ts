@@ -230,7 +230,8 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
       if (brushTiles?.has(row + '-' + column)) {
         shapes.push(`<polygon points="${diamond(row, column)}" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="6 5" pointer-events="none"/>`);
       }
-      const player = data.playerAt(time, row, column);
+      // No player is shown on the opponent's side: we never place anyone there (Roxanne, 10 Dec).
+      const player = area?.owner === 'opponent' ? null : data.playerAt(time, row, column);
       const [x, y] = centre(row, column);
       if (player) {
         // At a fixed size on screen whatever the map's size, shortened to its spot by fitMapNames once drawn (Roxanne,
@@ -270,7 +271,9 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
   // An area's name on each side it holds (her, 3 Dec: one name in the middle of two sides is not a good place), on
   // the empty spot nearest the middle of its part of that side; the opponent's bigger.
   for (const area of data.areas) {
-    if (!area.label) continue;
+    // Nothing is written on the opponent's side, not even its name (Roxanne, 10 Dec: "we will never have anything there,
+    // not even the two stupid opponent names").
+    if (!area.label || area.owner === 'opponent') continue;
     const bySide = new Map<Side, [number, number][]>();
     for (const tile of area.tiles) {
       const [row, column] = tile.split('-').map(Number);
