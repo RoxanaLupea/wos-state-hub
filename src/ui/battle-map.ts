@@ -141,20 +141,47 @@ export function fitMapNames(): void {
     if (!drawnWidth) continue;
     const scale = drawnWidth / map.viewBox.baseVal.width;
     const size = NAME_PIXELS / scale;
-    // A line through a spot's middle, as tall as the name, has this much room inside the diamond.
-    const room = CELL_WIDTH * (1 - size * 1.1 / CELL_HEIGHT) * 0.9;
+    // How wide a line can be inside the diamond when it reaches this far above or below the spot's middle.
+    const roomAt = (reach: number) => CELL_WIDTH * (1 - 2 * reach / CELL_HEIGHT) * 0.9;
+    const lineHeight = size * 1.12;
     for (const text of Array.from(map.querySelectorAll<SVGTextElement>('text.bt-spot-name'))) {
       text.style.fontSize = size.toFixed(2) + 'px';
       text.style.strokeWidth = (3 / scale).toFixed(2) + 'px';
-      const line = text.querySelector('tspan');
       const full = text.dataset.full ?? '';
-      if (!line) continue;
-      line.textContent = full;
-      let letters = Array.from(full);
-      while (letters.length > 2 && line.getComputedTextLength() > room) {
-        letters = letters.slice(0, -1);
-        line.textContent = letters.join('').trimEnd() + '…';
-      }
+      const x = text.getAttribute('x') ?? '0';
+      const title = text.querySelector('title');
+      text.replaceChildren(...(title ? [title] : []));
+      const line = (words: string, dy: number) => {
+        const span = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+        span.setAttribute('x', x);
+        span.setAttribute('dy', dy.toFixed(2));
+        span.textContent = words;
+        text.appendChild(span);
+        return span;
+      };
+      // One line when it fits through the middle.
+      const single = line(full, 0);
+      if (single.getComputedTextLength() <= roomAt(lineHeight / 2)) continue;
+      single.remove();
+      // Else two lines in the middle of the diamond: split at the space nearest the name's middle, or in its middle.
+      const letters = Array.from(full);
+      const middle = letters.length / 2;
+      let split = -1;
+      letters.forEach((letter, index) => {
+        if (/\s/.test(letter) && (split < 0 || Math.abs(index - middle) < Math.abs(split - middle))) split = index;
+      });
+      if (split < 0) split = Math.round(middle);
+      const room = roomAt(lineHeight);
+      const fit = (span: SVGTSpanElement, words: string) => {
+        let kept = Array.from(words.trim());
+        span.textContent = kept.join('');
+        while (kept.length > 2 && span.getComputedTextLength() > room) {
+          kept = kept.slice(0, -1);
+          span.textContent = kept.join('').trimEnd() + '…';
+        }
+      };
+      fit(line('', -lineHeight / 2), letters.slice(0, split).join(''));
+      fit(line('', lineHeight), letters.slice(split).join(''));
     }
   }
 }
