@@ -3183,6 +3183,11 @@ function drawPage(app: HTMLElement): void {
     accountMenu: person ? accountMenu(isAdmin(person), submissionsDot(), installOffered(), availabilityMenuItem()) : null,
     menuDot: submissionsDot() || availabilityDot(),
     eventTypeId: currentEventTypeId(),
+    // Those who switch events get every planned event in the top bar, the ones not running now a little dim (Roxanne,
+    // 10 Dec: "just add the 3 events on the top bar for them, but with a little dim when they're not displayed").
+    eventChoices: switchesEvents(person)
+      ? eventsInOrder().map((eventTypeId, index) => ({ eventTypeId, label: eventTypeShortName(eventTypeId), isCurrent: index === 0 }))
+      : undefined,
     adminTab: comparesStates(person),
     isGuest: seesAsGuest(person),
     allianceLogo: myAlliance ? allianceLogoOf(myAlliance.tag) || (mainOfMine ? allianceLogoOf(mainOfMine.tag) : '') : null
@@ -3248,7 +3253,7 @@ function drawPage(app: HTMLElement): void {
       `<main class="page" data-section="${view.openPage}">` +
       `${sectionNav(view.openPage, shownTab(view.openPage, subPage), pageControls(view.openPage, subPage), currentEventTypeId(),
         isAdmin(person), seesAsGuest(person), view.openPage === 'fortress' ? fortressTabLabels() : {})}` +
-      `${built || pagePlan(view.openPage, subPage)}${eventStepMarkup()}</main>`;
+      `${built || pagePlan(view.openPage, subPage)}</main>`;
     if (typing) {
       const box = Array.from(app.querySelectorAll<HTMLInputElement>(`[data-compare-state="${typing.index}"]`))
         .find(one => one.offsetParent !== null);
@@ -3351,8 +3356,8 @@ function runNowOrNext(runs: Occurrence[]): Occurrence | null {
   return runs.find(one => one.startMinute <= now && one.endMinute > now) ?? runs.find(one => one.startMinute > now) ?? null;
 }
 
-// The planned events in the order they come: each one's run now or next, the current event first. The arrows step
-// through them.
+// The planned events in the order they come: each one's run now or next, the current event first. The top bar shows
+// them in this order to those who switch events.
 function eventsInOrder(): string[] {
   const runs = plannedEventRuns();
   return PLANNED_EVENT_TYPE_IDS
@@ -3382,33 +3387,6 @@ function plannedEventRuns(): Occurrence[] {
   }
   return nearby.filter(one => PLANNED_EVENT_TYPE_IDS.includes(one.eventTypeId)).concat(wholes)
     .sort((left, right) => left.startMinute - right.startMinute);
-}
-
-// The arrows between the events and the way back to the current one, as Fortress has them between phases: on a
-// computer the arrows in the edges with the way back under the left one; on a phone a swipe, and the way back floating
-// at the screen's left edge (Roxanne, 10 Dec: "or let us swap in the page or something", her yes to Fortress's way).
-function eventStepMarkup(): string {
-  if (view.openPage !== 'event' || !switchesEvents(person)) return '';
-  const order = eventsInOrder();
-  const shown = currentEventTypeId();
-  const index = shown ? order.indexOf(shown) : -1;
-  if (order.length < 2 || index < 0) return '';
-  const wayBack = index > 0 ? wayBackTab(eventTypeShortName(order[0]), 'data-event-now', 'on-left') : '';
-  const side = (step: number, label: string, icon: string, where: string, gone: boolean) =>
-    `<div class="event-step-side ${where}"><button type="button" class="step-arrow${gone ? ' gone' : ''}"` +
-    ` data-event-step="${step}" aria-label="${label}">${icon}</button>${where === 'left' ? wayBack : ''}</div>`;
-  return side(-1, 'Event before', ARROW_LEFT, 'left', index === 0) +
-    side(1, 'Next event', ARROW_RIGHT, 'right', index === order.length - 1) +
-    (wayBack ? `<div class="event-way-phone">${wayBack}</div>` : '');
-}
-
-// Steps to the event before or after the one shown; back on the current one, the section follows it again.
-function stepEvent(direction: number): void {
-  const order = eventsInOrder();
-  const index = order.indexOf(currentEventTypeId() ?? '');
-  const next = index + direction;
-  if (index < 0 || next < 0 || next >= order.length) return;
-  showEvent(next === 0 ? null : order[next]);
 }
 
 // Opens an event in the section, keeping the tab open when the event has it.
@@ -3658,6 +3636,8 @@ function handleClicks(event: MouseEvent): void {
     // "Profile" shows the account the player is on, whatever was open before.
     if (pageButton.dataset.page === 'player') { openListed = null; lookUp = { kind: 'none' }; dropDraft('listed'); playerEditing.delete('listed'); }
     openSection(pageButton.dataset.page as string);
+    // One of the events in the top bar: the current one follows the calendar again, another stays picked.
+    if (pageButton.dataset.eventPick !== undefined) showEvent(pageButton.dataset.eventPick || null);
     view.filtersOpen = false;
     // Opening Submissions clears the member's red dot at once.
     if (view.openPage === 'submissions') markSubmissionsSeen();
@@ -3727,17 +3707,6 @@ function handleClicks(event: MouseEvent): void {
   if (target.closest('[data-fortress-edit]')) {
     view.fortressEditing = !view.fortressEditing;
     view.editing = null;
-    draw();
-    return;
-  }
-  const eventStep = target.closest<HTMLElement>('[data-event-step]');
-  if (eventStep) {
-    stepEvent(Number(eventStep.dataset.eventStep));
-    draw();
-    return;
-  }
-  if (target.closest('[data-event-now]')) {
-    showEvent(null);
     draw();
     return;
   }
@@ -5828,7 +5797,7 @@ function openEventFrom(button: HTMLElement, target: HTMLElement): void {
 // scrolling and is left alone.
 const PHONE_WIDTH = 1000;
 const SWIPE_DISTANCE = 60;
-let swipeStart: { x: number; y: number; onFortressPhase: boolean; phases?: number; onEvents?: boolean } | null = null;
+let swipeStart: { x: number; y: number; onFortressPhase: boolean; phases?: number } | null = null;
 
 // The Phase page of the fortress is open.
 function isOnFortressPhase(): boolean {
@@ -5862,12 +5831,6 @@ function startSwipe(event: TouchEvent): void {
     swipeStart = { ...touch, onFortressPhase: true, phases: FORT_PHASES };
     return;
   }
-  // The events change by swiping on a phone, for those who switch events (not on the battle map, which pans).
-  if (view.openPage === 'event' && switchesEvents(person) && window.innerWidth < PHONE_WIDTH && !view.editing
-    && openSubPageId() !== 'battle-map' && target?.closest('.page') && !target.closest('input, select, textarea, .leave-prompt')) {
-    swipeStart = { ...touch, onFortressPhase: false, onEvents: true };
-    return;
-  }
   // The transfers on Invites and Records change by swiping on a phone (Roxanne, 26 Nov).
   if (isOnInvitesOrRecords() && window.innerWidth < PHONE_WIDTH && target?.closest('.inv') && !target.closest('.leave-prompt')) {
     swipeStart = { ...touch, onFortressPhase: false };
@@ -5884,14 +5847,8 @@ function endSwipe(event: TouchEvent): void {
   const down = event.changedTouches[0].clientY - swipeStart.y;
   const onFortressPhase = swipeStart.onFortressPhase;
   const phases = swipeStart.phases ?? 1;
-  const onEvents = Boolean(swipeStart.onEvents);
   swipeStart = null;
   if (Math.abs(across) < SWIPE_DISTANCE || Math.abs(across) < Math.abs(down) * 1.5) return;
-  if (onEvents) {
-    stepEvent(across < 0 ? 1 : -1);
-    draw();
-    return;
-  }
   // Swiping to the left brings in what comes next, as turning a page does.
   if (onFortressPhase) {
     stepFortressPhases(across < 0 ? phases : -phases);

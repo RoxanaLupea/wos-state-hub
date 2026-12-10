@@ -158,6 +158,9 @@ export interface TopBarOptions {
   menuDot?: boolean;
   // The event the event section is about, so the open section can show its logo and name.
   eventTypeId: string | null;
+  // For those who switch events: every planned event as its own tab, in the order they come; isCurrent is the one
+  // running now or next, the others are a little dim.
+  eventChoices?: { eventTypeId: string; label: string; isCurrent: boolean }[];
   // The Admin tab at the end, for admins and those let compare states.
   adminTab?: boolean;
   // Not signed in: only the sections a guest sees.
@@ -221,6 +224,15 @@ function openTab(page: Page, options: TopBarOptions): string {
 export function topBar(options: TopBarOptions): string {
   const sections = shownSections(Boolean(options.isGuest));
   const tabs = (options.adminTab ? sections.concat(ADMIN_PAGE) : sections).map(page => {
+    if (page.id === 'event' && options.eventChoices?.length) {
+      return options.eventChoices.map(choice => {
+        const isOpen = options.openPage === 'event' && choice.eventTypeId === options.eventTypeId;
+        const own = { ...options, eventTypeId: choice.eventTypeId };
+        return `<button type="button" class="nav-tab${choice.isCurrent ? '' : ' not-current'}" data-page="event"` +
+          ` data-event-pick="${choice.isCurrent ? '' : escapeForPage(choice.eventTypeId)}" aria-label="${escapeForPage(choice.label)}"` +
+          `${isOpen ? ' aria-current="page"' : ''}>${isOpen ? openTab(page, own) : closedTab(page, choice.label, own)}</button>`;
+      }).join('');
+    }
     const isOpen = page.id === options.openPage;
     const label = page.id === 'event' ? options.eventLabel : page.label;
     return `<button type="button" class="nav-tab" data-page="${page.id}" aria-label="${escapeForPage(label)}"` +
