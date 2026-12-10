@@ -33,10 +33,12 @@ Follows notes/standards/. This file holds only what is particular to this event.
 - Attendance: players answer their arrive and leave times in the same pop-up as SvS, from the run's first day until the
   battle ends; the window is the battlefield on day 7, 11:00-18:00 UTC (catalog step "Battlefield open"). Answers are in
   battle_availability with event_type_id 'tyrant' (supabase/tyrant-roster.sql, her yes).
-- Roster tab: Attendance (C / F on each row for battle managers) | Combatants n/60 | Fillers n/40, 5 | 6 | 5 on a
-  computer; the alliance shown and "+ Alliance" in the row under the top bar. Each player on one alliance only; tapping
-  the other letter changes Combatant and Filler. The alliance's power is the sum of its picked players' power from the
-  game; "Last qualified" is the run before's, "This time" is typed after the event (event_run_alliances, her yes).
-  Picking is for battle managers, as the rosters were. The Availability tab is gone for FDT.
+- Roster tab (her, 17:50-17:54): Attendance on the columns the alliances leave; each playing alliance a list of 4
+  columns (Combatants n/60 on top, Fillers n/40 under, adding stops at the limit), one line per player ("the rows
+  shouldn't be too tall"): picture, name (ID on hover), power, ×; its tag and power on top. Picking: at the end of each
+  attendance row a group per playing alliance, its tag then C and F ("we have to select the alliance and the role"); the
+  lit letter is where the player is, tapping another moves them, the lit one takes them off. The run's "Last qualified"
+  and "This time" and "+ Alliance" in the row under the top bar. Picking is for battle managers, as the rosters were.
+  The Availability tab is gone for FDT.
 - Open: Plan and Rules as one page (her: formations, guideline information, instructions, the target, maybe a Tyrant
   map); the phone of the Roster page (Claude's: the three cards one under another).

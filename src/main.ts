@@ -70,7 +70,7 @@ import { dayRangeText, spanText } from './calendar/spans.ts';
 import { longDayText, shortDayText } from './ui/day-names.ts';
 import { availabilityAsk, startTimes, watchAvailabilitySlider, type AskAccount, type AskState } from './ui/availability-ask.ts';
 import { attendancePage, type AttendanceSort } from './ui/attendance-page.ts';
-import { pickButtons, tyrantRosterPage, type RosterPerson } from './ui/tyrant-roster.ts';
+import { COMBATANT_PLACES, FILLER_PLACES, pickButtons, qualifyingFacts, tyrantRosterPage, type RosterPerson } from './ui/tyrant-roster.ts';
 import { SVS_WINDOW, TYRANT_WINDOW, answerOf, castleClock, readAttendance, saveBattleAnswer, type AttendanceLine, type BattleWindowLook } from './data/battle-availability.ts';
 import { preferencesFrom, readPreferences, savePreferencesWithLogin, writePreferences, type Preferences } from './data/preferences.ts';
 import {
@@ -3636,9 +3636,7 @@ function handleClicks(event: MouseEvent): void {
     return;
   }
 
-  // Frostdragon Tyrant's Roster: the alliance shown, adding an alliance, and picking people for it.
-  const tyrantAlliance = target.closest<HTMLElement>('[data-tyrant-alliance]');
-  if (tyrantAlliance) { workChoices.set('tyrant-alliance', tyrantAlliance.dataset.tyrantAlliance ?? ''); draw(); return; }
+  // Frostdragon Tyrant's Roster: adding an alliance, and picking people for one.
   const tyrantNew = target.closest<HTMLElement>('[data-tyrant-new-alliance]');
   const tyrantAction = target.closest<HTMLElement>('[data-tyrant]')?.dataset.tyrant;
   if (tyrantNew || tyrantAction) {
@@ -4413,7 +4411,7 @@ function attendanceOf(eventTypeId: string, battleDate: string): AttendanceLine[]
 // ---------------------------------------------------------------------------
 // Frostdragon Tyrant's Roster (tyrant-roster.ts): its rosters are kept per alliance under the run's battle day.
 
-interface TyrantRun { battleDate: string; rosters: Row[]; members: Row[]; picked: Row | null }
+interface TyrantRun { battleDate: string; rosters: Row[]; members: Row[] }
 
 function tyrantRun(): TyrantRun | null {
   const run = tyrantRunNow();
@@ -4422,9 +4420,7 @@ function tyrantRun(): TyrantRun | null {
   if (!run || !rosters || !members) return null;
   const ofRun = rosters.filter(one => one.event_type_id === 'tyrant' && one.event_date === run.battleDate)
     .sort((left, right) => Number(left.id) - Number(right.id));
-  const wanted = workChoices.get('tyrant-alliance');
-  const picked = ofRun.find(one => one.alliance_id === wanted) ?? ofRun[0] ?? null;
-  return { battleDate: run.battleDate, rosters: ofRun, members: members.filter(one => ofRun.some(roster => roster.id === one.roster_id)), picked };
+  return { battleDate: run.battleDate, rosters: ofRun, members: members.filter(one => ofRun.some(roster => roster.id === one.roster_id)) };
 }
 
 function allianceTagOf(allianceId: unknown): string {
@@ -4438,38 +4434,43 @@ function tyrantRosterMarkup(): string {
   const run = tyrantRun();
   const mayEdit = managesBattles(person);
   const sort = (workChoices.get('attendance-sort') || 'times') as AttendanceSort;
-  const heldBy = (playerId: string) => {
-    const member = run?.members.find(one => String(one.in_game_id) === playerId);
-    if (!member) return null;
-    const roster = run?.rosters.find(one => one.id === member.roster_id);
-    return { role: String(member.member_role), allianceTag: allianceTagOf(roster?.alliance_id), here: roster?.id === run?.picked?.id,
-      memberId: String(member.id) };
-  };
-  const attendanceHtml = attendancePage({ lines, sort, startUtc: TYRANT_WINDOW.startUtc,
-    actions: mayEdit && run?.picked ? line => pickButtons(line.player.playerId, heldBy(line.player.playerId)) : undefined });
-  const people = (role: string): RosterPerson[] => (run?.members ?? [])
-    .filter(one => one.roster_id === run?.picked?.id && one.member_role === role)
+  const rosters = run?.rosters ?? [];
+  const members = run?.members ?? [];
+  const people = (rosterId: unknown, role: string): RosterPerson[] => members
+    .filter(one => one.roster_id === rosterId && one.member_role === role)
     .sort((left, right) => Number(left.sort_order) - Number(right.sort_order) || Number(left.id) - Number(right.id))
     .map(one => {
       const line = lines?.find(answer => answer.player.playerId === String(one.in_game_id));
       return { memberId: String(one.id), playerId: String(one.in_game_id), name: line?.player.name || String(one.in_game_name ?? ''),
         avatar: line?.player.avatar ?? null, power: line?.player.power ?? null };
     });
-  // The power of the last alliance that qualified: this run's once known, and the run before's beside it.
-  const qualified = (rowsOf('event_run_alliances') ?? []).filter(one => one.event_type_id === 'tyrant');
-  const thisRun = qualified.find(one => one.event_date === window.battleDate);
-  const before = qualified.filter(one => String(one.event_date) < window.battleDate && one.qualifying_power !== null)
+  const lists = rosters.map(roster => ({ rosterId: String(roster.id), tag: allianceTagOf(roster.alliance_id),
+    combatants: people(roster.id, 'joiner'), fillers: people(roster.id, 'filler') }));
+  const choices = lists.map(list => ({ rosterId: list.rosterId, tag: list.tag,
+    full: { joiner: list.combatants.length >= COMBATANT_PLACES, filler: list.fillers.length >= FILLER_PLACES } }));
+  const heldBy = (playerId: string) => {
+    const member = members.find(one => String(one.in_game_id) === playerId);
+    return member ? { rosterId: String(member.roster_id), role: String(member.member_role), memberId: String(member.id) } : null;
+  };
+  const attendanceHtml = attendancePage({ lines, sort, startUtc: TYRANT_WINDOW.startUtc,
+    actions: mayEdit && choices.length ? line => pickButtons(line.player.playerId, choices, heldBy(line.player.playerId)) : undefined });
+  return tyrantRosterPage({ attendanceHtml, alliances: lists, mayEdit });
+}
+
+// The power of the last alliance that qualified: this run's once known, and the run before's.
+function tyrantQualified(battleDate: string): { last: number | null; now: number | null } {
+  const rows = (rowsOf('event_run_alliances') ?? []).filter(one => one.event_type_id === 'tyrant');
+  const thisRun = rows.find(one => one.event_date === battleDate);
+  const before = rows.filter(one => String(one.event_date) < battleDate && one.qualifying_power !== null)
     .sort((left, right) => String(right.event_date).localeCompare(String(left.event_date)))[0];
-  return tyrantRosterPage({ attendanceHtml, allianceTag: run?.picked ? allianceTagOf(run.picked.alliance_id) : null,
-    combatants: people('joiner'), fillers: people('filler'), mayEdit,
-    lastQualified: before ? Number(before.qualifying_power) : null,
-    thisQualified: thisRun?.qualifying_power !== null && thisRun?.qualifying_power !== undefined ? Number(thisRun.qualifying_power) : null });
+  return { last: before ? Number(before.qualifying_power) : null,
+    now: thisRun && thisRun.qualifying_power !== null ? Number(thisRun.qualifying_power) : null };
 }
 
 // The row under the top bar on Frostdragon Tyrant's Roster: the alliances that play, the one shown lit; those who pick
 // add one with + Alliance, which lists the alliances not playing yet.
 async function changeTyrantRoster(action: string): Promise<void> {
-  const [what, first, second] = action.split('|');
+  const [what, first] = action.split('|');
   if (what === 'adding') {
     workChoices.set('tyrant-adding', workChoices.get('tyrant-adding') === 'yes' ? '' : 'yes');
     draw();
@@ -4481,25 +4482,21 @@ async function changeTyrantRoster(action: string): Promise<void> {
     if (what === 'alliance') {
       await saveRow('rosters', { event_type_id: 'tyrant', event_date: run.battleDate, alliance_id: first, updated_by: person.userId,
         updated_at: new Date().toISOString() }, 'event_type_id,event_date,alliance_id');
-      workChoices.set('tyrant-alliance', first);
       workChoices.set('tyrant-adding', '');
       await rereadTables('rosters');
-    } else if (what === 'pick' && run.picked) {
-      // One alliance each: someone picked for another alliance is not added twice (the row shows that alliance's tag);
-      // someone already on this alliance's roster changes between Combatant and Filler.
-      const role = first === 'filler' ? 'filler' : 'joiner';
-      const held = run.members.find(one => String(one.in_game_id) === second);
-      if (held && held.roster_id !== run.picked.id) return;
-      if (held) {
-        await saveRow('roster_members', { id: held.id, member_role: role,
-          sort_order: run.members.filter(one => one.roster_id === run.picked?.id && one.member_role === role).length });
-        await rereadTables('roster_members');
-        draw();
-        return;
-      }
-      const line = (attendanceLines.get('tyrant|' + run.battleDate) as AttendanceLine[] | undefined)?.find(one => one.player.playerId === second);
-      await saveRow('roster_members', { roster_id: run.picked.id, in_game_id: second, in_game_name: line?.player.name ?? null,
-        member_role: role, sort_order: run.members.filter(one => one.roster_id === run.picked?.id && one.member_role === role).length });
+    } else if (what === 'pick') {
+      const [, role0, playerId, rosterId] = action.split('|');
+      const role = role0 === 'filler' ? 'filler' : 'joiner';
+      const roster = run.rosters.find(one => String(one.id) === rosterId);
+      if (!roster) return;
+      // The 60 combatants and 40 fillers of an alliance are its limit.
+      const taken = run.members.filter(one => one.roster_id === roster.id && one.member_role === role).length;
+      if (taken >= (role === 'joiner' ? COMBATANT_PLACES : FILLER_PLACES)) return;
+      // One alliance each: someone already picked moves to this alliance and role.
+      const held = run.members.find(one => String(one.in_game_id) === playerId);
+      const line = (attendanceLines.get('tyrant|' + run.battleDate) as AttendanceLine[] | undefined)?.find(one => one.player.playerId === playerId);
+      await saveRow('roster_members', { ...(held ? { id: held.id } : {}), roster_id: roster.id, in_game_id: playerId,
+        in_game_name: line?.player.name ?? held?.in_game_name ?? null, member_role: role, sort_order: taken });
       await rereadTables('roster_members');
     } else if (what === 'remove') {
       await deleteRow('roster_members', 'id', Number(first));
@@ -4526,13 +4523,13 @@ async function saveTyrantQualified(value: string): Promise<void> {
 function tyrantRosterControls(): string {
   const run = tyrantRun();
   if (!run) return '';
-  const tags = run.rosters.map(one => [String(one.alliance_id), allianceTagOf(one.alliance_id)] as [string, string]);
-  const choice = tags.length ? wordChoice('data-tyrant-alliance', 'Alliance shown', tags, String(run.picked?.alliance_id ?? '')) : '';
-  if (!managesBattles(person)) return choice;
+  const qualified = tyrantQualified(run.battleDate);
+  const facts = qualifyingFacts(qualified.last, qualified.now, managesBattles(person));
+  if (!managesBattles(person)) return facts;
   const adding = workChoices.get('tyrant-adding') === 'yes';
   const free = alliancesStillHere(alliances).filter(one => !run.rosters.some(roster => roster.alliance_id === one.id));
   const list = adding ? wordChoice('data-tyrant-new-alliance', 'Alliance to add', free.map(one => [one.id, one.tag] as [string, string]), '') : '';
-  return `<div class="tr-controls">${choice}<button type="button" class="quiet-word" data-tyrant="adding">` +
+  return `<div class="tr-controls">${facts}<button type="button" class="quiet-word" data-tyrant="adding">` +
     `<span class="words">${adding ? 'Cancel' : '+ Alliance'}</span></button>${list}</div>`;
 }
 

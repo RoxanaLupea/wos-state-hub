@@ -21,64 +21,76 @@ export interface RosterPerson {
   power: number | null;
 }
 
+export interface AllianceRoster {
+  rosterId: string;
+  tag: string;
+  combatants: RosterPerson[];
+  fillers: RosterPerson[];
+}
+
 export interface TyrantRosterOptions {
   // The Attendance card's list, already drawn (attendance-page.ts).
   attendanceHtml: string;
-  // The alliance shown; null while no alliance is picked for this run.
-  allianceTag: string | null;
-  combatants: RosterPerson[];
-  fillers: RosterPerson[];
-  // The power of the last alliance that qualified in the run before, and in this one once it is known.
-  lastQualified: number | null;
-  thisQualified: number | null;
+  // The alliances that play, each with its list; Attendance takes the columns they leave.
+  alliances: AllianceRoster[];
   mayEdit: boolean;
 }
 
+// One line per player, so as much of the list as can be is seen at once (Roxanne, 10 Dec: "the rows shouldn't be too
+// tall"): a small picture, the name (the ID when hovered), the power.
 function personRow(person: RosterPerson, mayEdit: boolean): string {
   return '<div class="tr-row">' +
     `<span class="tr-pic">${pictureOf(person.avatar, person.name || person.playerId)}</span>` +
-    `<span class="tr-who"><b>${escapeForPage(person.name || person.playerId)}</b><i>${escapeForPage(person.playerId)}</i></span>` +
+    `<span class="tr-who" title="${escapeForPage(person.playerId)}"><b>${escapeForPage(person.name || person.playerId)}</b></span>` +
     `<span class="tr-power">${person.power !== null ? escapeForPage(shortNumber(person.power)) : '–'}</span>` +
     (mayEdit ? `<button type="button" class="tr-remove" data-tyrant="remove|${escapeForPage(person.memberId)}" aria-label="Take off the roster">×</button>` : '') +
     '</div>';
 }
 
-function listCard(title: string, people: RosterPerson[], places: number, mayEdit: boolean, head: string): string {
-  const rows = people.length ? people.map(person => personRow(person, mayEdit)).join('')
-    : `<p class="tr-empty">${mayEdit ? 'Pick them from Attendance.' : 'No one yet.'}</p>`;
-  return `<section class="tr-card glass"><h3 class="tr-title">${escapeForPage(title)}<span>${people.length}/${places}</span></h3>${head}` +
-    `<div class="tr-list">${rows}</div></section>`;
+// One part of an alliance's list: Combatants on top, Fillers under them, each with its count of places.
+function part(title: string, people: RosterPerson[], places: number, mayEdit: boolean): string {
+  const rows = people.length ? people.map(person => personRow(person, mayEdit)).join('') : '<p class="tr-empty">No one yet.</p>';
+  return `<h4 class="tr-part">${escapeForPage(title)}<span>${people.length}/${places}</span></h4><div class="tr-list">${rows}</div>`;
+}
+
+// An alliance's list: its tag and its power (the sum of its picked players' power), Combatants on top, Fillers under.
+function allianceCard(alliance: AllianceRoster, mayEdit: boolean): string {
+  const total = alliance.combatants.concat(alliance.fillers).reduce((sum, one) => sum + (one.power ?? 0), 0);
+  return `<section class="tr-card glass"><h3 class="tr-title">${escapeForPage(alliance.tag)}<b>${escapeForPage(shortNumber(total))}</b></h3>` +
+    part('Combatants', alliance.combatants, COMBATANT_PLACES, mayEdit) + part('Fillers', alliance.fillers, FILLER_PLACES, mayEdit) + '</section>';
+}
+
+// The run's qualifying power, in the row under the top bar: the last alliance that qualified the time before, and
+// this time once it is known (typed by those who pick).
+export function qualifyingFacts(lastQualified: number | null, thisQualified: number | null, mayEdit: boolean): string {
+  const thisTime = mayEdit
+    ? `<label class="tr-fact">This time<input type="text" inputmode="numeric" class="svs-field tr-qualified" data-tyrant-qualified` +
+      ` value="${thisQualified !== null ? escapeForPage(shortNumber(thisQualified)) : ''}" placeholder="–"></label>`
+    : thisQualified !== null ? `<span class="tr-fact">This time<b>${escapeForPage(shortNumber(thisQualified))}</b></span>` : '';
+  return `<div class="tr-facts"><span class="tr-fact">Last qualified<b>${lastQualified !== null ? escapeForPage(shortNumber(lastQualified)) : '–'}</b></span>${thisTime}</div>`;
 }
 
 export function tyrantRosterPage(options: TyrantRosterOptions): string {
   const attendance = `<section class="tr-card tr-attendance glass">${options.attendanceHtml}</section>`;
-  if (!options.allianceTag) {
-    return `<div class="tyrant-roster">${attendance}<section class="tr-card tr-wide glass"><p class="tr-empty">` +
-      `${options.mayEdit ? 'Add the alliances that play with + Alliance.' : 'No alliance is picked yet.'}</p></section></div>`;
-  }
-  const everyone = options.combatants.concat(options.fillers);
-  const total = everyone.reduce((sum, one) => sum + (one.power ?? 0), 0);
-  const qualifiedField = options.mayEdit
-    ? `<label class="tr-fact">This time<input type="text" inputmode="numeric" class="svs-field tr-qualified" data-tyrant-qualified` +
-      ` value="${options.thisQualified ?? ''}" placeholder="Last to qualify"></label>`
-    : options.thisQualified !== null ? `<span class="tr-fact">This time<b>${escapeForPage(shortNumber(options.thisQualified))}</b></span>` : '';
-  const facts = '<div class="tr-facts">' +
-    `<span class="tr-fact">${escapeForPage(options.allianceTag)} power<b>${escapeForPage(shortNumber(total))}</b></span>` +
-    `<span class="tr-fact">Last qualified<b>${options.lastQualified !== null ? escapeForPage(shortNumber(options.lastQualified)) : '–'}</b></span>` +
-    qualifiedField + '</div>';
-  return '<div class="tyrant-roster">' + attendance +
-    listCard('Combatants', options.combatants, COMBATANT_PLACES, options.mayEdit, facts) +
-    listCard('Fillers', options.fillers, FILLER_PLACES, options.mayEdit, '') + '</div>';
+  const lists = options.alliances.length ? options.alliances.map(one => allianceCard(one, options.mayEdit)).join('')
+    : `<section class="tr-card glass"><p class="tr-empty">${options.mayEdit ? 'Add the alliances that play with + Alliance.' : 'No alliance is picked yet.'}</p></section>`;
+  return `<div class="tyrant-roster" style="--alliances: ${Math.max(1, options.alliances.length)}">${attendance}${lists}</div>`;
 }
 
-// A row of Attendance for those who pick: Combatant and Filler for the alliance shown, the one held lit; someone held
-// by another alliance shows its tag instead (one alliance each).
-export function pickButtons(playerId: string, held: { role: string; allianceTag: string; here: boolean; memberId: string } | null): string {
-  if (held && !held.here) return `<span class="tr-held">${escapeForPage(held.allianceTag)}</span>`;
-  const button = (role: 'joiner' | 'filler', word: string) => {
-    const isOn = held?.role === role;
-    return `<button type="button" class="tr-pick${isOn ? ' on' : ''}" aria-pressed="${isOn}" data-tyrant="${escapeForPage(isOn && held ? 'remove|' + held.memberId : 'pick|' + role + '|' + playerId)}"` +
-      ` title="${word}">${word[0]}</button>`;
-  };
-  return `<span class="tr-picks">${button('joiner', 'Combatant')}${button('filler', 'Filler')}</span>`;
+// A row of Attendance for those who pick: for each alliance that plays, its tag with C and F (Roxanne, 10 Dec: "we have
+// to select the alliance and the role"). The place the player holds is lit; tapping it takes them off, tapping another
+// moves them there (one alliance each). A full list's letter can't be tapped.
+export function pickButtons(playerId: string, alliances: { rosterId: string; tag: string; full: { joiner: boolean; filler: boolean } }[],
+  held: { rosterId: string; role: string; memberId: string } | null): string {
+  return '<span class="tr-picks">' + alliances.map(alliance => {
+    const button = (role: 'joiner' | 'filler', letter: string, word: string) => {
+      const isOn = held?.rosterId === alliance.rosterId && held.role === role;
+      const action = isOn && held ? 'remove|' + held.memberId : 'pick|' + role + '|' + playerId + '|' + alliance.rosterId;
+      const isFull = !isOn && alliance.full[role];
+      return `<button type="button" class="tr-pick${isOn ? ' on' : ''}" aria-pressed="${isOn}"${isFull ? ' disabled' : ''}` +
+        ` data-tyrant="${escapeForPage(action)}" title="${escapeForPage(alliance.tag + ' ' + word)}">${letter}</button>`;
+    };
+    const isHere = held?.rosterId === alliance.rosterId;
+    return `<span class="tr-group${isHere ? ' here' : ''}"><b>${escapeForPage(alliance.tag)}</b>${button('joiner', 'C', 'combatant')}${button('filler', 'F', 'filler')}</span>`;
+  }).join('') + '</span>';
 }
