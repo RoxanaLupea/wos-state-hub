@@ -19,6 +19,8 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={'width': width, 'height': 800})
     page.on('pageerror', lambda error: print('page error:', error))
     page.goto('http://127.0.0.1:8881/castle-map-preview.html'); page.wait_for_timeout(1500)
+    # The map's own styles as they are in the repo now, over the build's.
+    page.add_style_tag(path=os.path.join(here, '..', '..', '..', 'src', 'ui', 'battle-map.css')); page.wait_for_timeout(300)
     print('at the line:', page.evaluate("document.elementsFromPoint(10, 35).map(e => e.tagName + '.' + (e.getAttribute('class') || '') + (e.id ? '#' + e.id : '')).slice(0, 4)"))
     print('before/after on html, body:', page.evaluate("['html','body'].map(t => getComputedStyle(document.querySelector(t), '::before').content + ' / ' + getComputedStyle(document.querySelector(t), '::after').content + ' ' + getComputedStyle(document.querySelector(t), '::after').top)"))
     page.locator('#map').screenshot(path=sys.argv[1]); print(sys.argv[1])
