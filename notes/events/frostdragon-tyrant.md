@@ -35,7 +35,7 @@ Follows notes/standards/. This file holds only what is particular to this event.
   battle_availability with event_type_id 'tyrant' (supabase/tyrant-roster.sql, her yes).
 - Roster tab (her, 17:50-17:54): Attendance on the columns the alliances leave; each playing alliance a list of 4
   columns (Combatants n/60 on top, Fillers n/40 under, adding stops at the limit), one line per player ("the rows
-  shouldn't be too tall"): picture, name (ID on hover), power, ×; its tag and power on top. Picking: at the end of each
+  shouldn't be too tall"): picture, name (ID on hover), power (the × taken off, her 10 Dec 19:07: never approved; a player is taken off with the lit role in Attendance); its tag and power on top. Picking: at the end of each
   attendance row a group per playing alliance, its tag then C and F ("we have to select the alliance and the role"); the
   lit letter is where the player is, tapping another moves them, the lit one takes them off. The run's "Last qualified"
   and "This time" and "+ Alliance" in the row under the top bar. Picking is for battle managers, as the rosters were.

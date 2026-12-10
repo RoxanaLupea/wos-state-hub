@@ -123,6 +123,8 @@ const auth = {
 // The database functions the site calls, answered from the same copy of the tables.
 async function rpc(name, args) {
   const players = tables.game_players ?? [];
+  // The attendance answers with each player's troops (add-test-tyrant.py puts made-up ones in the copy).
+  if (name === 'battle_attendance') return { data: tables.battle_attendance_rows ?? [], error: null };
   if (name === 'look_up_game_account') {
     const row = players.find(one => one.player_id === args.player_number);
     const player = row?.data?.player;

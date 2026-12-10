@@ -124,6 +124,11 @@ file whenever something here changes. She tells you what to do next; do only tha
   Tapping a player's picture or name on Members, Attendance and the Tyrant rosters opens their profile, the same one
   Invites opens (profileOpener in player-profile.ts, shownProfile in main.ts); the ID still copies.
   Officer Project 9-10 Dec saved as the Essence Stone version (her word).
+  ON THE PREVIEW, accepted 10 Dec 19:10 ("this works"), not released: the Tyrant Roster on a computer. Attendance's
+  columns Player | Troops | Labyrinth | UTC | Alliance | Role (an alliance pick, ICE by default, and Combatant/Filler
+  in full words); sorted by UTC, the longest there first; with two alliances 9 + 3.5 + 3.5 of the 16 columns, with one
+  centred; Attendance's spare room shared between its columns; no × on the alliance cards (never approved).
+  Still open: the Roster's phone layout.
   NOT PUSHED, waiting for her word: My Alliance on a computer, Times and Members as one page (alliance cards 4 columns
   left, member cards 4 columns each, 3 a row); the working copy holds it in main.ts (alliance-merged), alliance-page.ts,
   alliance-page.css, tokens.css; kept on branch my-alliance-merged (from main, 10 Dec), merged once she says.
