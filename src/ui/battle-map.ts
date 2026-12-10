@@ -249,12 +249,12 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
   const height = CELL_HEIGHT * SPOTS_PER_SIDE;
   // The ground texture over the whole rectangle, outside the planned spots too (Roxanne, 10 Dec: "We are gonna have the
   // texture that I sent you over all of this ... in rectangle"); her picture is 2048 square, laid at half size.
-  // The soft shadow behind a name: its letters thickened and blurred into a rounded, see-through dark shape under them.
+  // The backing behind a name (Roxanne, 10 Dec: "just a shadow and it has rounded corners ... make it easy to read"): the
+  // name's own box with a little room around it, filled see-through dark, its edges softened so the corners round off.
   const ground = `<defs><pattern id="bt-ground" patternUnits="userSpaceOnUse" width="1024" height="1024">` +
     `<image href="${imageUrl('map/ground-texture')}" width="1024" height="1024"/></pattern>` +
-    `<filter id="bt-name-band" x="-0.25" y="-0.6" width="1.5" height="2.2"><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="thick"/>` +
-    `<feGaussianBlur in="thick" stdDeviation="3.5" result="soft"/><feFlood flood-color="rgb(10, 12, 24)" flood-opacity="0.6"/>` +
-    `<feComposite in2="soft" operator="in" result="shade"/><feMerge><feMergeNode in="shade"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
+    `<filter id="bt-name-band" x="-0.14" y="-0.3" width="1.28" height="1.6"><feFlood flood-color="rgb(10, 12, 24)" flood-opacity="0.62" result="box"/>` +
+    `<feGaussianBlur in="box" stdDeviation="2.2" result="soft"/><feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
     `<rect width="${width}" height="${height}" fill="url(#bt-ground)" pointer-events="none"/>`;
   return `<svg class="bt-castle-map${editing ? ' editing' : ''}${editing && !brushTiles ? ' players' : ''}" viewBox="0 0 ${width.toFixed(1)} ${height.toFixed(1)}" xmlns="http://www.w3.org/2000/svg">` +
     ground + shapes.join('') + `<g pointer-events="none">${names.join('')}</g></svg>`;
