@@ -358,10 +358,16 @@ export function battlePlanPage(options: PlanPageOptions): string {
   const editing = view.editing && Boolean(openDraftOf(view));
   if (!content) return `<div class="work-page bt-page bt-plan">${bar}</div>`;
   const plan = planOf(content);
+  // Only on the battle day do the sections light up (Roxanne, 10 Dec: "all of the plan's cards in svs will be normal if
+  // the thing is not even on the same day, after that we start with the first and change it as we go"): before the
+  // first starts the first is lit, then the one being played, those played dimmed.
+  const isBattleDay = options.now >= options.dayStart && options.now < options.dayStart + 1440;
+  const firstStart = Math.min(...plan.sections.map(section => section.start));
   const sections = plan.sections.map(section => {
     const start = options.dayStart + section.start;
     const end = options.dayStart + section.end;
-    const timing = options.now >= end ? 'past' : options.now >= start ? 'now' : '';
+    const timing = !isBattleDay ? '' : options.now >= end ? 'past' : options.now >= start ? 'now'
+      : options.now < options.dayStart + firstStart && section.start === firstStart ? 'now' : '';
     return sectionMarkup(section, editing, timing, options.openPick, options.alliances, options.refused);
   }).join('');
   const reserves = editing
