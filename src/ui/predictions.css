@@ -315,8 +315,9 @@
   }
   .prediction-side.left { left: calc(-1 * var(--edge)); }
   .prediction-side.right { right: calc(-1 * var(--edge)); }
+  /* Its width is the standard way back's (shell.css, "The way back to now under an arrow"), not its text's. */
   .prediction-side .next-transfer-tab { position: absolute; top: calc(100% + 0.625rem); left: 50%; right: auto; bottom: auto;
-    width: max-content; transform: translateX(-50%); }
+    transform: translateX(-50%); }
 }
 @media (max-width: 999px) {
   .predictions-page .next-transfer-tab { transition: opacity .3s; }
@@ -329,7 +330,10 @@
   .predictions-page .next-transfer-tab.on-left:not(.to-group), .predictions-page .next-transfer-tab.on-right:not(.to-group),
   .fort-phase-row > .next-transfer-tab[data-shown="phone"], .fort-season > .next-transfer-tab[data-shown="phone"],
   .step-head .next-transfer-tab.step-way-back {
-    position: fixed; z-index: 15; top: 50%; bottom: auto; margin: 0; transform: translateY(-50%); transition: opacity .3s; }
+    position: fixed; z-index: 15; top: 50%; bottom: auto; margin: 0; transform: translateY(-50%); transition: opacity .3s;
+    /* One size on every page, as on a computer, not fitted to its words (Roxanne, 10 Dec: "i asked to have the same
+       buttons everywhere, a fixed width, not that circle"). */
+    width: 4.5rem; padding: 0; justify-content: center; }
   .predictions-page .next-transfer-tab.on-left:not(.to-group), .fort-phase-row > .next-transfer-tab[data-shown="phone"].on-left,
   .fort-season > .next-transfer-tab[data-shown="phone"].on-left, .step-head .next-transfer-tab.step-way-back.on-left { left: 0.5rem; right: auto; }
   .predictions-page .next-transfer-tab.on-right:not(.to-group), .fort-phase-row > .next-transfer-tab[data-shown="phone"].on-right,
