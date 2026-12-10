@@ -377,15 +377,10 @@
   box-shadow: inset 0 1px 0 color-mix(in srgb, white 8%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent); }
 /* The card's text takes its colours from the card: white, or a pale tint of the troop's colour, with a shadow in the
    troop's colour deepened, so it sits in the card. */
-.pp .hero-card { --deep: color-mix(in srgb, var(--troop-colour, #444) 45%, #0B1020); --pale: color-mix(in srgb, var(--troop-colour, #fff) 22%, white); }
-.pp .hero-card.infantry { --troop-colour: #7FAC63; } .pp .hero-card.lancer { --troop-colour: #59BCD4; } .pp .hero-card.marksmen { --troop-colour: #F6C945; }
-.pp .hero-card:not(.empty) {
-  /* Glass in the troop's colour (Roxanne, 10 Dec): the colour strong on the left, going into white on the right, over the
-     site's glass, never flat; the border drawn in the colour. */
-  background: linear-gradient(110deg, color-mix(in srgb, var(--troop-colour) 92%, transparent) 0%,
-      color-mix(in srgb, color-mix(in srgb, var(--troop-colour) 70%, white) 62%, transparent) 50%, rgba(255, 255, 255, 0.22) 100%), var(--glass);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--troop-colour) 85%, white 15%), inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 0.25rem 0.75rem rgba(0, 0, 0, .3); }
+.pp .hero-card { --deep: rgba(0, 0, 0, .6); --pale: #fff; }
+.pp .hero-card.infantry { --troop-colour: #7FAC63; --troop-deep: #3F7A2C; } .pp .hero-card.lancer { --troop-colour: #59BCD4; --troop-deep: #1F7FA3; }
+.pp .hero-card.marksmen { --troop-colour: #F6C945; --troop-deep: #A8740E; }
+/* Every hero card is the site's plain glass card (Roxanne, 10 Dec: "just make them normal cards"). */
 .pp .hero-facts { grid-column: 1; grid-row: 1 / span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 0.1875rem; min-width: 0; }
 .pp .hero-name { font-size: 1.3125rem; font-weight: 900; line-height: 1.05; letter-spacing: .03em; text-transform: uppercase; color: var(--text);
   text-shadow: 0 1px 0 var(--deep), 0 1px 4px color-mix(in srgb, var(--deep) 80%, transparent); }
