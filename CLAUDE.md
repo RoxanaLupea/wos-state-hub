@@ -184,6 +184,9 @@ visible, not plain text dumped on the page. The look: notes/standards/page-style
 
 ## The preview and releasing (8 Dec)
 
+Her, 10 Dec 19:20: "Right now, all the work we do goes live." Until she says otherwise, site changes go straight to
+main (live); the preview is not used. What follows is how it worked before that.
+
 Her words: "we often end up ruining the site when we make changes and i only see them after they're live ... this
 shouldn't be something users have to deal with, it should stay the same for them until I finish a feature and I'm
 ready to release it for them."

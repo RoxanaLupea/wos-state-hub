@@ -124,7 +124,7 @@ file whenever something here changes. She tells you what to do next; do only tha
   Tapping a player's picture or name on Members, Attendance and the Tyrant rosters opens their profile, the same one
   Invites opens (profileOpener in player-profile.ts, shownProfile in main.ts); the ID still copies.
   Officer Project 9-10 Dec saved as the Essence Stone version (her word).
-  ON THE PREVIEW, accepted 10 Dec 19:10 ("this works"), not released: the Tyrant Roster on a computer. Attendance's
+  LIVE 10 Dec 19:2x (her: "Right now, all the work we do goes live"), accepted 19:10: the Tyrant Roster on a computer. Attendance's
   columns Player | Troops | Labyrinth | UTC | Alliance | Role (an alliance pick, ICE by default, and Combatant/Filler
   in full words); sorted by UTC, the longest there first; with two alliances 9 + 3.5 + 3.5 of the 16 columns, with one
   centred; Attendance's spare room shared between its columns; no × on the alliance cards (never approved).
