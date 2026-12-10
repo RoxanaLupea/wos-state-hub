@@ -3265,6 +3265,11 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'state'
         ? '<div class="work-page state-overview">' + statePage({ alliances: alliancesStillHere(alliances), schedules,
             cardOf: alliance => allianceCard(workContext(), alliance, schedules) }) + '</div>' :
+      // On a computer Times and Members are one page (Roxanne, 10 Dec: "4 columns on the left for the alliance cards and
+      // the members on the right, each member 3 columns").
+      view.openPage === 'alliance' && (subPage === 'times' || subPage === 'members') && onComputer()
+        ? '<div class="alliance-merged">' + allianceOverviewPage(workContext(), allianceFamilyOf(viewedAllianceId()), schedules) +
+          allianceMembersPage(workContext(), allianceFamilyOf(viewedAllianceId())) + '</div>' :
       view.openPage === 'alliance' && subPage === 'times'
         ? allianceOverviewPage(workContext(), allianceFamilyOf(viewedAllianceId()), schedules) :
       view.openPage === 'transfers' && subPage === 'timeline' ? predictionsMarkup() :

@@ -234,5 +234,6 @@ export function allianceOverviewPage(context: WorkContext, familyIds: string[], 
   if (!family.length) {
     return '<div class="work-page"><p class="work-empty">The character you are on is not in one of our alliances.</p></div>';
   }
-  return '<div class="work-page alliance-page">' + family.map(alliance => allianceCard(context, alliance, schedules)).join('') + '</div>';
+  // The same cards as on the State page, at the same size (Roxanne, 10 Dec: the cards were stretched and cut).
+  return '<div class="work-page alliance-page alliance-cards alliance-times">' + family.map(alliance => allianceCard(context, alliance, schedules)).join('') + '</div>';
 }
