@@ -361,3 +361,12 @@
     mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.000) calc(var(--date-sliver) * 0.000), rgba(0, 0, 0, 0.010) calc(var(--date-sliver) * 0.125), rgba(0, 0, 0, 0.047) calc(var(--date-sliver) * 0.250), rgba(0, 0, 0, 0.116) calc(var(--date-sliver) * 0.375), rgba(0, 0, 0, 0.218) calc(var(--date-sliver) * 0.500), rgba(0, 0, 0, 0.356) calc(var(--date-sliver) * 0.625), rgba(0, 0, 0, 0.531) calc(var(--date-sliver) * 0.750), rgba(0, 0, 0, 0.745) calc(var(--date-sliver) * 0.875), rgba(0, 0, 0, 1.000) calc(var(--date-sliver) * 1.000), rgba(0, 0, 0, 1.000) calc(100% - var(--date-sliver) * 1.000), rgba(0, 0, 0, 0.745) calc(100% - var(--date-sliver) * 0.875), rgba(0, 0, 0, 0.531) calc(100% - var(--date-sliver) * 0.750), rgba(0, 0, 0, 0.356) calc(100% - var(--date-sliver) * 0.625), rgba(0, 0, 0, 0.218) calc(100% - var(--date-sliver) * 0.500), rgba(0, 0, 0, 0.116) calc(100% - var(--date-sliver) * 0.375), rgba(0, 0, 0, 0.047) calc(100% - var(--date-sliver) * 0.250), rgba(0, 0, 0, 0.010) calc(100% - var(--date-sliver) * 0.125), rgba(0, 0, 0, 0.000) calc(100% - var(--date-sliver) * 0.000));
   }
 }
+
+/* On a computer: 6 dates over the 16 columns, the grid's gap between them, and no dates peeking in faded at the edges
+   (Roxanne, 10 Dec: "just display 6 without those 2 fading on the edges, because I don't like them anymore"). */
+@media (min-width: 1000px) {
+  .predictions-page { --date-peek: 0px; --date-gap: var(--gutter); }
+  .prediction-dates.can-left, .prediction-dates.can-right, .prediction-dates.can-left.can-right {
+    -webkit-mask-image: none; mask-image: none;
+  }
+}

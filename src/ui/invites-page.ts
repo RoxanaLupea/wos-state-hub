@@ -763,13 +763,10 @@ export function recordsPage(context: InvitesContext): string {
     return `<div class="work-page inv inset records" data-records-page><div class="rcols">${block(past[state.recordIndex])}</div>` +
       `${state.profileFor !== null ? recordProfile(context) : ''}</div>`;
   }
-  // Computer: two side by side, scrolling down to older pairs.
-  let pairs = '';
-  for (let index = 0; index < past.length; index += 2) {
-    pairs += block(past[index]) + (past[index + 1] ? block(past[index + 1]) : '<div class="rcol"></div>');
-  }
+  // Computer: three side by side (invites.css), scrolling down to older ones.
+  const records = past.map(block).join('');
   const sheet = state.profileFor !== null ? recordProfile(context) : '';
-  return `<div class="work-page inv inset records" data-records-page><div class="rscroll"><div class="rcols">${pairs}</div></div>${sheet}</div>`;
+  return `<div class="work-page inv inset records" data-records-page><div class="rscroll"><div class="rcols">${records}</div></div>${sheet}</div>`;
 }
 
 // A former transfer opens the player's current profile (Roxanne, 26 Nov).

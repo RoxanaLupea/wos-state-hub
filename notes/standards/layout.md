@@ -26,7 +26,11 @@ the columns drawn (tools/render/columns-overlay.js; alliance events shown: "the 
 chose "1+12+4+1": 18 columns across the whole window with 1.5rem between them, one column for each edge, 12 for the
 main area, 4 for the side panel (on her laptop: a column 81px, the calendar 1235px, the side cards 396px, 60px narrower
 than designed; the day card's 23:00 line wraps). Over 12 columns of 8 + 4, 9 + 3, 14 columns of 10 + 4 and "1+10+4+1".
-Her reason for more columns: "displaying 4 or 5 leaderboards or 6 depending on width". Not asked yet: whether it goes
+Her reason for more columns: "displaying 4 or 5 leaderboards or 6 depending on width".
+Transfers on the 18 columns (her "ok to push", 10 Dec): Invites as it was (lists on 12, side card on 4: "the invite
+is good as is"); Timeline 6 dates over the 16 columns with the grid's gap, no dates peeking in faded at the edges
+("I don't like them anymore"); Records 3 on a line, each 5 columns wide, the spare column shared out as the two gaps.
+The phone is unchanged. Not asked yet: whether it goes
 on every computer page now; what the other pages do with the 16 columns between the edges.
 Other screens, from pictures (tools/render/columns-trial.py): the monitor shown, no remark from her. A smaller laptop
 (1366 x 650): "i like 9 more": the whole design shrunk to fit, the design drawn at her laptop's width (116.5rem in

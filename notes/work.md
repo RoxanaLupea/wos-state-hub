@@ -118,6 +118,9 @@ file whenever something here changes. She tells you what to do next; do only tha
   marks: 40 full layouts, 2.7 s; now 0.8 s, timed in her Chrome on the real data). main and preview are equal.
   Still slow-ish: Timeline and Invites about 0.8 s (Timeline is about 21,000 elements, every range of 40 dates).
   Nothing in progress; next is hers to say.
+  10 Dec, afternoon (straight to the live site, her: the preview "is something i ask for"): R4s plan forts and
+  Season drafts; Ace becomes admin when he links 178408442; the Timeline opens on the current transfer until its swap;
+  Transfers on the 18 columns (layout.md). Still on the 12 columns: State's Results and Leaderboards, the rest.
   10 Dec, 13:30:
   PROFILE is on the preview (her: "The profile is the profile on the preview"), merged from profile-design.
   Since 04:30, on the preview: hero cards carry the 52 widget pictures (public/images/heroes/widgets/, trimmed with

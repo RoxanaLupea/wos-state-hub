@@ -522,7 +522,9 @@
      so nothing moves, and the fade at the bottom shows there is more. */
   .inv .lists:not(.in-card *)::-webkit-scrollbar, .inv .rscroll:not(.in-card *)::-webkit-scrollbar {width: 0.5rem; background: transparent; }
   .inv .lists:not(.in-card *)::-webkit-scrollbar-thumb, .inv .rscroll:not(.in-card *)::-webkit-scrollbar-thumb {background: transparent; }
-  .inv .rcols:not(.in-card *) {grid-template-columns: 1fr 1fr; column-gap: 2.75rem; row-gap: 2.5rem; align-items: start; }
+  /* Records: 3 on a line, each 5 columns wide, the spare column shared out as the two gaps between them (Roxanne,
+     10 Dec: "as wide as 5 columns and have like more space in between"). */
+  .inv .rcols:not(.in-card *) {grid-template-columns: repeat(3, calc(var(--column) * 5 + var(--gutter) * 4)); justify-content: space-between; column-gap: 0; row-gap: 2.5rem; align-items: start; }
   .inv .rcol:not(.in-card *) {overflow: visible; -webkit-mask-image: none !important; mask-image: none !important; padding: 0 !important; margin: 0 !important; }
   .inv .rnav:not(.in-card *) {margin-top: 0.1875rem !important; }
   .inv .rcol .cmp .ic:not(.in-card *) {grid-template-columns: 2.5rem minmax(0, 1fr) 6rem 4rem !important; }
