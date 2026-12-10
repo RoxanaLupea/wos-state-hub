@@ -112,7 +112,25 @@ file whenever something here changes. She tells you what to do next; do only tha
   monitor. NEXT: the review's 9 points, each fixed once at the one size, and its open question on the calendar's
   way back; then the top bar's width, Fortress Phase's side cards cut on the laptop. The review's 9 points and its open question on the
   calendar's way back come after.
-  WHERE IT STANDS, end of the chat of 10 Dec (read this first; the 9 Dec block under it is older).
+  WHERE IT STANDS, night of 10 Dec, 04:30 (read this first; the blocks under it are older).
+  Tile amounts: outline 0.15em, kept clear of the border: on the preview, her "perfect".
+  PROFILE on branch profile-design (not on the preview, waiting for her word): built from the trial and changed with
+  her the same night: columns 1-4 Player + Troops, 6-11 Leaderboards + Labyrinth stages, Arena team from mid 12 to 16;
+  hero cards plain glass with a 1px border in the troop colour (her colours: green, blue, gold), as wide as their
+  content, gear 3.5rem; on the phone the same card a size smaller (zoom 0.75), full width; mastery level ("Lv.11") in
+  the game's yellow; widget names on two lines (one-word names split: Dragon / Slayer); no alliance badge for now
+  (her: she adds it when she knows where); on the phone Player, Troops, Leaderboards fold open/closed (Arena closed at
+  first); Player icons in the site's stroke style. Not saved on the branch yet when the chat ended: the folds, the
+  icons, the stacked-phone removal (uncommitted work is lost with the workspace; redo from these lines if missing).
+  Player section reads time_zone, birthday, languages, preferred_times from game_accounts: the database fields do not
+  exist yet (asked her, no answer yet), so it is hidden for real players.
+  Widget and skill pictures (WOS Wiki, guide pictures): her Downloads got widgets-wos-wiki.zip (32 widgets,
+  widget-<hero>-<id>.png; none on the wiki for Edith, Gwen, Lynn) and hero-skills-wos-wiki.zip (320: per hero
+  exploration-1..3, expedition-1..3, widget-exploration, widget-expedition; Blanchette, Cloris, Freya, Gwen, Ling Xue
+  missing). She adds them to the screenshots branch under her-pictures/heroes/; then they go into the hero cards.
+  Screenshots: all 5,634 Drive screenshots shrunk on the screenshots branch (drive/), pushed with
+  tools/git/push-in-batches.ps1 (written 10 Dec: batches, UTF-8 names, names through a file). Her "drive images"
+  originals stay off Git (.git/info/exclude on her PC).
   ON THE PREVIEW (last commit aab8215): packs at most 4 per line; the skill level as hexagon pictures with the digit
   centred (public/images/troops/skill-0..3.svg, made by tools/images/make-skill-hexagons.py); the 12 gear pictures
   (public/images/gear/<troop>-<slot>.png), infantry belt and marksmen goggles cleaned with
