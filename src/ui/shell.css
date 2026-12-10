@@ -542,7 +542,10 @@
     left: calc(100vw - var(--arrow-middle)) !important; right: auto !important; }
   .fort-phase-side .next-transfer-tab, .prediction-side .next-transfer-tab {
     position: absolute !important; top: calc(100% + 1.25rem) !important; bottom: auto !important; left: 50% !important;
-    right: auto !important; transform: translateX(-50%) !important; }
+    right: auto !important; transform: translateX(-50%) !important;
+    /* The standard way back, as on the Calendar and Invites: a pill of one size, not a circle round its words
+       (Roxanne, 8 Dec: "i asked to keep a wider button for the current date button, look at what you did for 3 Jan"). */
+    width: 4.5rem; min-height: 1.875rem; padding: 0; justify-content: center; font-size: 0.75rem; }
   .step-head .next-transfer-tab.step-way-back, .page[data-section="transfers"] .inv .lhead .next-transfer-tab:not(.in-card *) {
     position: fixed !important; z-index: 30; top: calc(50% + 1.125rem + 1.25rem) !important; bottom: auto !important;
     transform: translateX(-50%) !important; width: 4.5rem; min-height: 1.875rem; padding: 0; justify-content: center; font-size: 0.75rem;
