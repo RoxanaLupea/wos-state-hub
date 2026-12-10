@@ -18,11 +18,16 @@ Write-Host "Branch: $branch"
 # 1. The unshrunk originals are not pushed.
 git restore --staged -- "drive images" 2>$null
 
-# 2. Undo the local commits that GitHub does not have; their files stay staged.
+# 2. Undo the local commits that GitHub does not have; their files stay staged. Then every file still to push: those,
+#    and new files not in any commit yet (not the "drive images" folder). Names are written plainly (core.quotePath
+#    off): Android screenshot names hold a special space, and a quoted name is not found by "git add", which then
+#    refuses its whole batch (10 Dec: 13 of 27 parts were empty that way).
 git fetch -q origin $branch
 git reset -q --soft "origin/$branch"
-$files = @(git diff --cached --name-only)
+$files = @(git -c core.quotePath=false diff --cached --name-only)
 git reset -q
+$files += @(git -c core.quotePath=false ls-files --others --exclude-standard | Where-Object { $_ -notlike 'drive images/*' })
+$files = @($files | Sort-Object -Unique)
 if ($files.Count -eq 0) { Write-Host "Nothing to push."; exit 0 }
 Write-Host "$($files.Count) files to push, $BatchSize at a time."
 
@@ -32,7 +37,8 @@ for ($start = 0; $start -lt $files.Count; $start += $BatchSize) {
   $part++
   $end = [Math]::Min($start + $BatchSize, $files.Count) - 1
   $batch = $files[$start..$end]
-  git add -- $batch
+  git add -A -- $batch
+  if (-not (git diff --cached --name-only)) { Write-Host "Part $part had nothing new."; continue }
   git commit -q -m "Screenshots, part $part ($($start + 1) to $($end + 1) of $($files.Count))."
   git push -q origin $branch
   if ($LASTEXITCODE -ne 0) { Write-Host "Push of part $part failed. Run the script again to carry on."; exit 1 }
