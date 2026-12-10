@@ -14,7 +14,7 @@ export interface SubPage {
   // A page that belongs to one event only: shown in the event section while it is about that event.
   onlyFor?: string;
   // Hidden for this event (SvS has Attendance in place of Availability and Roster).
-  notFor?: string;
+  notFor?: string | string[];
   // A page only admins see (the Admin section's own pages, apart from Compare).
   adminOnly?: boolean;
   // A page a guest (not signed in) sees too.
@@ -61,7 +61,7 @@ export const PAGES: Page[] = [
       // over every page, so Availability is not a page for it.
       // SvS's Battle: Attendance, the Plan and its formations in one sliding row (Roxanne, 10 Dec: "i don't want 4 pages").
       { id: 'battle', label: 'Battle', onlyFor: 'svs' },
-      { id: 'availability', label: 'Availability', notFor: 'svs' },
+      { id: 'availability', label: 'Availability', notFor: ['svs', 'tyrant'] },
       { id: 'roster', label: 'Roster', notFor: 'svs' },
       { id: 'plan', label: 'Plan', notFor: 'svs' },
       // The SvS rules and the castle map, named Rules (her, 3 Dec: "you moved rules away from the battle map when I
@@ -112,7 +112,7 @@ export const ADMIN_PAGE: Page = {
 export const isPreview = (import.meta.env?.BASE_URL ?? '/') !== '/';
 
 export function shownSubPages(page: Page, eventTypeId: string | null, isAdmin = true, isGuest = false): SubPage[] {
-  return page.pages.filter(sub => (!sub.onlyFor || sub.onlyFor === eventTypeId) && (!sub.notFor || sub.notFor !== eventTypeId) &&
+  return page.pages.filter(sub => (!sub.onlyFor || sub.onlyFor === eventTypeId) && (!sub.notFor || ![sub.notFor].flat().includes(eventTypeId ?? '')) &&
     (!sub.adminOnly || isAdmin) && (!isGuest || Boolean(sub.forGuests)));
 }
 

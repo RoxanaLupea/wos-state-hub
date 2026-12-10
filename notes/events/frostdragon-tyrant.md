@@ -21,3 +21,22 @@ Follows notes/standards/. This file holds only what is particular to this event.
   admins. Otherwise each alliance records its own if it wants, through its R4 or R5.
 - Tyrant records the alliance's rank with its points, and every player from 1458 who
   ranked in the top 100, with how long they held the capital.
+
+## Roster page (her, 10 Dec; live 10 Dec)
+
+- Her words: "attendance for fdt in the same way we do it for svs"; "we have to select 60 people who will play, we
+  also have room for 40 fillers ... the roster, they might be better on the same page"; "we also have to select 1 or 2
+  or more alliances that play, so ICE and another one ... when we select people to play we select them for 1 alliance,
+  we also need a total power for those alliances shown because we qualify based on power and we need to remember what
+  the power was for the last alliance that qualified in the last event"; "on pc we might be able to fit all 3".
+- ICE is the main state alliance (her, 10 Dec), added to alliances on her yes.
+- Attendance: players answer their arrive and leave times in the same pop-up as SvS, from the run's first day until the
+  battle ends; the window is the battlefield on day 7, 11:00-18:00 UTC (catalog step "Battlefield open"). Answers are in
+  battle_availability with event_type_id 'tyrant' (supabase/tyrant-roster.sql, her yes).
+- Roster tab: Attendance (C / F on each row for battle managers) | Combatants n/60 | Fillers n/40, 5 | 6 | 5 on a
+  computer; the alliance shown and "+ Alliance" in the row under the top bar. Each player on one alliance only; tapping
+  the other letter changes Combatant and Filler. The alliance's power is the sum of its picked players' power from the
+  game; "Last qualified" is the run before's, "This time" is typed after the event (event_run_alliances, her yes).
+  Picking is for battle managers, as the rosters were. The Availability tab is gone for FDT.
+- Open: Plan and Rules as one page (her: formations, guideline information, instructions, the target, maybe a Tyrant
+  map); the phone of the Roster page (Claude's: the three cards one under another).

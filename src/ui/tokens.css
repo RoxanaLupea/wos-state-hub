@@ -131,7 +131,7 @@ html { font-size: 1rem; } /* size rule */
    above until she has seen each one. */
 @media (min-width: 1000px) {
   :root[data-section="calendar"], :root[data-section="fortress"], :root[data-section="transfers"],
-  :root[data-section="event"][data-event="svs"],
+  :root[data-section="event"][data-event="svs"], :root[data-section="event"][data-event="tyrant"],
   :root[data-section="state"]:has(.state-overview),
   :root[data-section="player"]:has(.pp:not(.in-card)) {
     --column: calc((100vw - 17 * var(--gutter)) / 18);

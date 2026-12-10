@@ -128,7 +128,9 @@ file whenever something here changes. She tells you what to do next; do only tha
   of 15:29 taken out); everyone else sees only the current event. Side by side, Attendance and Plan keep the last SvS
   until the next matchmaking (her, 10 Dec). SvS on the 18 columns, LIVE 10 Dec (straight to
   the site, her word): tabs Side by side, Battle, Rules (layout.md "SvS on the 18 columns"); Battle: all three in cards, 5 | 6 | 5
-  (her "push it", 17:01); on the phone Claude's call, Attendance | Plan | Formations, one part at a time, for her to check. Still on the 12 columns: State's Results and Leaderboards, the rest.
+  (her "push it", 17:01); on the phone Claude's call, Attendance | Plan | Formations, one part at a time, for her to check.
+  Frostdragon Tyrant: Roster page live 10 Dec (notes/events/frostdragon-tyrant.md, "Roster page"). NEXT: its Plan and
+  Rules as one page. Still on the 12 columns: State's Results and Leaderboards, the rest.
   10 Dec, 13:30:
   PROFILE is on the preview (her: "The profile is the profile on the preview"), merged from profile-design.
   Since 04:30, on the preview: hero cards carry the 52 widget pictures (public/images/heroes/widgets/, trimmed with

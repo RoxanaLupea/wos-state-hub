@@ -35,13 +35,13 @@ function sorted(lines: AttendanceLine[], sort: AttendanceSort): AttendanceLine[]
     byStrength(left, right));
 }
 
-function timesOf(line: AttendanceLine): string {
+function timesOf(line: AttendanceLine, startUtc: number): string {
   const { answer } = line;
   if (answer.cannotAttend || answer.arrive === null || answer.leave === null) return '<span class="att-times cant">Can\'t attend</span>';
-  return `<span class="att-times">${castleClock(answer.arrive)}–${castleClock(answer.leave)}</span>`;
+  return `<span class="att-times">${castleClock(answer.arrive, 0, startUtc)}–${castleClock(answer.leave, 0, startUtc)}</span>`;
 }
 
-function rowOf(line: AttendanceLine): string {
+function rowOf(line: AttendanceLine, startUtc: number, actions: (line: AttendanceLine) => string): string {
   const { player } = line;
   const name = player.name || player.playerId;
   return '<div class="att-row">' +
@@ -49,13 +49,23 @@ function rowOf(line: AttendanceLine): string {
     `<span class="att-who"><b>${escapeForPage(name)}</b><i>${escapeForPage(player.playerId)}</i></span>` +
     `<span class="troops att-troops">${troopIcons(player)}</span>` +
     `<span class="att-lab">${player.labyrinth !== null ? player.labyrinth.toLocaleString('en-US') : ''}</span>` +
-    timesOf(line) + '</div>';
+    timesOf(line, startUtc) + actions(line) + '</div>';
 }
 
-export function attendancePage(options: { lines: AttendanceLine[] | null; sort: AttendanceSort }): string {
+export interface AttendanceOptions {
+  lines: AttendanceLine[] | null;
+  sort: AttendanceSort;
+  // The battle window's start in UTC minutes: the times are written from it (SvS 12:00, Frostdragon Tyrant 11:00).
+  startUtc: number;
+  // Buttons at the end of a row, such as Frostdragon Tyrant's picks for the roster; none by default.
+  actions?: (line: AttendanceLine) => string;
+}
+
+export function attendancePage(options: AttendanceOptions): string {
   if (!options.lines) return '<div class="work-page inv inset att"><p class="empty">Loading…</p></div>';
   if (!options.lines.length) return '<div class="work-page inv inset att"><p class="empty">No one has answered yet.</p></div>';
-  const rows = sorted(options.lines, options.sort).map(rowOf).join('');
+  const actions = options.actions ?? (() => '');
+  const rows = sorted(options.lines, options.sort).map(line => rowOf(line, options.startUtc, actions)).join('');
   // The column heads sort the list (Roxanne, 10 Dec: "why can't we use the table header as filters too"): the lit one is
   // the order in use; the lit one tapped again goes back to the order they answered in.
   const head = (sort: AttendanceSort, word: string) => {
@@ -65,6 +75,6 @@ export function attendancePage(options: { lines: AttendanceLine[] | null; sort: 
   };
   return `<div class="work-page inv inset att">` +
     `<div class="att-list" aria-label="${escapeForPage('Attendance')}">` +
-    `<div class="att-row att-head"><span></span><span></span>${head('troops', 'Troops')}${head('labyrinth', 'Labyrinth')}${head('times', 'UTC')}</div>` +
+    `<div class="att-row att-head"><span></span><span></span>${head('troops', 'Troops')}${head('labyrinth', 'Labyrinth')}${head('times', 'UTC')}${options.actions ? '<span></span>' : ''}</div>` +
     `${rows}</div></div>`;
 }

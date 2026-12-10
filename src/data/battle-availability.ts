@@ -9,6 +9,13 @@ export const CASTLE_START_MINUTE_UTC = 12 * 60;
 export const CASTLE_LENGTH_MINUTES = 5 * 60;
 export const CASTLE_STEP_MINUTES = 15;
 
+// What an event's attendance asks about: its window in UTC and the words the question uses. SvS: the Sunfire Castle,
+// 12:00-17:00. Frostdragon Tyrant: the battlefield on battle day, 11:00-18:00 (the catalog's "Battlefield open"; Roxanne,
+// 10 Dec: "attendance for fdt in the same way we do it for svs").
+export interface BattleWindowLook { eventTypeId: string; eventWord: string; question: string; startUtc: number; length: number }
+export const SVS_WINDOW: BattleWindowLook = { eventTypeId: 'svs', eventWord: 'SvS', question: 'When are you at the castle?', startUtc: CASTLE_START_MINUTE_UTC, length: CASTLE_LENGTH_MINUTES };
+export const TYRANT_WINDOW: BattleWindowLook = { eventTypeId: 'tyrant', eventWord: 'Frostdragon Tyrant', question: 'When are you on the battlefield?', startUtc: 11 * 60, length: 7 * 60 };
+
 export interface BattleAnswer {
   battleDate: string;
   playerId: string;
@@ -27,17 +34,17 @@ export function answerOf(row: Record<string, unknown>): BattleAnswer {
 }
 
 // An answer is saved for one account: its times, or that it cannot attend.
-export async function saveBattleAnswer(battleDate: string, playerId: string, answer: { cannotAttend: boolean; arrive: number; leave: number }): Promise<void> {
+export async function saveBattleAnswer(eventTypeId: string, battleDate: string, playerId: string, answer: { cannotAttend: boolean; arrive: number; leave: number }): Promise<void> {
   const { error } = await database().from('battle_availability').upsert({
-    event_type_id: 'svs', battle_date: battleDate, player_id: playerId, cannot_attend: answer.cannotAttend,
+    event_type_id: eventTypeId, battle_date: battleDate, player_id: playerId, cannot_attend: answer.cannotAttend,
     arrive_minute: answer.cannotAttend ? null : answer.arrive, leave_minute: answer.cannotAttend ? null : answer.leave
   }, { onConflict: 'event_type_id,battle_date,player_id' });
   if (error) throw new Error(error.message);
 }
 
 // A time of the castle as "12:45", in UTC or shifted by the player's own offset (minutes east of UTC).
-export function castleClock(minute: number, offsetMinutes = 0): string {
-  const total = ((CASTLE_START_MINUTE_UTC + minute + offsetMinutes) % 1440 + 1440) % 1440;
+export function castleClock(minute: number, offsetMinutes = 0, startUtc = CASTLE_START_MINUTE_UTC): string {
+  const total = ((startUtc + minute + offsetMinutes) % 1440 + 1440) % 1440;
   return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
 }
 
@@ -49,8 +56,8 @@ const TROOP_TYPES: Record<string, TroopKind> = { infantry: 'infantry', lancer: '
 const numberOrNull = (value: unknown) =>
   value === null || value === undefined || value === '' || Number.isNaN(Number(value)) ? null : Number(value);
 
-export async function readAttendance(battleDate: string): Promise<AttendanceLine[]> {
-  const { data, error } = await database().rpc('battle_attendance', { battle: battleDate });
+export async function readAttendance(battleDate: string, eventTypeId = 'svs'): Promise<AttendanceLine[]> {
+  const { data, error } = await database().rpc('battle_attendance', { battle: battleDate, event_type: eventTypeId });
   if (error) throw new Error(error.message);
   return ((data ?? []) as Record<string, unknown>[]).map((row, index) => {
     const troops: Invite['troops'] = {};

@@ -70,7 +70,8 @@ import { dayRangeText, spanText } from './calendar/spans.ts';
 import { longDayText, shortDayText } from './ui/day-names.ts';
 import { availabilityAsk, startTimes, watchAvailabilitySlider, type AskAccount, type AskState } from './ui/availability-ask.ts';
 import { attendancePage, type AttendanceSort } from './ui/attendance-page.ts';
-import { answerOf, castleClock, readAttendance, saveBattleAnswer, type AttendanceLine } from './data/battle-availability.ts';
+import { pickButtons, tyrantRosterPage, type RosterPerson } from './ui/tyrant-roster.ts';
+import { SVS_WINDOW, TYRANT_WINDOW, answerOf, castleClock, readAttendance, saveBattleAnswer, type AttendanceLine, type BattleWindowLook } from './data/battle-availability.ts';
 import { preferencesFrom, readPreferences, savePreferencesWithLogin, writePreferences, type Preferences } from './data/preferences.ts';
 import {
   comparesStates, isAdmin, isOwner, leadsAlliance, managesBattles, managesState, plansForts, switchesEvents, signInWith, signOut,
@@ -2228,7 +2229,7 @@ function resultsSwitchedOff(allianceId: string, eventTypeId: string): boolean {
 function workingPageMarkup(openPage: string, subPage: string): string {
   const key = openPage + '|' + subPage;
   if (key === 'event|availability') return availabilityPage(workContext());
-  if (key === 'event|roster') return rosterPage(workContext());
+  if (key === 'event|roster') return currentEventTypeId() === 'tyrant' ? tyrantRosterMarkup() : rosterPage(workContext());
   if (key === 'event|plan') return planPage(workContext());
   if (key === 'alliance|members') return allianceMembersPage(workContext(), allianceFamilyOf(viewedAllianceId()));
   if (key === 'alliance|academies') return academiesPage(workContext());
@@ -2302,6 +2303,7 @@ function usePreviewSample(): void {
 
 function pageControls(openPage: string, subPage: string): string {
   if (openPage === 'event' && subPage === 'battle' && currentEventTypeId() === 'svs') return battleSwitch();
+  if (openPage === 'event' && subPage === 'roster' && currentEventTypeId() === 'tyrant') return tyrantRosterControls();
   if (openPage === 'fortress' && isPreview) {
     return choiceRow('preview-forts', [['real', 'Real'], ['sample', 'Made-up alliances']], workChoices.get('preview-forts') === 'sample' ? 'sample' : 'real');
   }
@@ -3634,6 +3636,15 @@ function handleClicks(event: MouseEvent): void {
     return;
   }
 
+  // Frostdragon Tyrant's Roster: the alliance shown, adding an alliance, and picking people for it.
+  const tyrantAlliance = target.closest<HTMLElement>('[data-tyrant-alliance]');
+  if (tyrantAlliance) { workChoices.set('tyrant-alliance', tyrantAlliance.dataset.tyrantAlliance ?? ''); draw(); return; }
+  const tyrantNew = target.closest<HTMLElement>('[data-tyrant-new-alliance]');
+  const tyrantAction = target.closest<HTMLElement>('[data-tyrant]')?.dataset.tyrant;
+  if (tyrantNew || tyrantAction) {
+    void changeTyrantRoster(tyrantNew ? 'alliance|' + tyrantNew.dataset.tyrantNewAlliance : tyrantAction ?? '');
+    return;
+  }
   const battleSideButton = target.closest<HTMLElement>('[data-battle-side]');
   if (battleSideButton) {
     const side = battleSideButton.dataset.battleSide ?? 'attendance';
@@ -4180,33 +4191,58 @@ function svsCastle(): { battleDate: string; day: number; start: number; end: num
   return { battleDate: textFromDay(castle.startDay), day: castle.startDay, start: prep.startMinute, end: castle.endMinute };
 }
 
-// The person's accounts that answer (main and alts), each with its answer for this castle.
-function availabilityAccounts(battleDate: string): AskAccount[] | null {
+// The battle whose attendance is asked now: an SvS from its first day of preparation, or a Frostdragon Tyrant from its
+// first day (sign-up), each until its battle is over.
+interface BattleWindow { look: BattleWindowLook; battleDate: string; day: number; start: number; end: number }
+
+function battleWindow(): BattleWindow | null {
+  const castle = svsCastle();
+  if (castle) return { look: SVS_WINDOW, ...castle };
+  const run = tyrantRunNow();
+  return run && run.end > nowMinute() ? run : null;
+}
+
+// Frostdragon Tyrant's run started last (sign-up on day 1, the battle on day 7, 11:00-18:00 UTC), until the next one
+// starts: its Attendance and Roster stay in sight between two runs, as SvS's do.
+function tyrantRunNow(): BattleWindow | null {
+  const now = nowMinute();
+  const today = Math.floor(now / MINUTES_PER_DAY);
+  const run = runsBetween(today - 70, today + 1).filter(one => one.eventTypeId === 'tyrant' && one.startMinute <= now)
+    .sort((left, right) => right.startMinute - left.startMinute)[0];
+  if (!run) return null;
+  const day = run.startDay + 6;
+  return { look: TYRANT_WINDOW, battleDate: textFromDay(day), day, start: run.startMinute,
+    end: day * MINUTES_PER_DAY + TYRANT_WINDOW.startUtc + TYRANT_WINDOW.length };
+}
+
+// The person's accounts that answer (main and alts), each with its answer for this battle.
+function availabilityAccounts(battleDate: string, eventTypeId = 'svs'): AskAccount[] | null {
   const answers = rowsOf('battle_availability');
   if (!person || !answers) return null;
   return myGameAccounts().filter(one => one.in_game_id).map(row => {
     const shown = barAccountOf(row);
-    const saved = answers.find(one => one.battle_date === battleDate && String(one.player_id) === String(row.in_game_id));
+    const saved = answers.find(one => one.battle_date === battleDate && String(one.event_type_id ?? 'svs') === eventTypeId &&
+      String(one.player_id) === String(row.in_game_id));
     return { playerId: String(row.in_game_id), name: shown.name || String(row.in_game_id), avatar: shown.avatar,
       kindWord: row.kind === 'main' ? 'Main' : 'Alt', answer: saved ? answerOf(saved) : null };
   });
 }
 
 function availabilityDot(): boolean {
-  const castle = svsCastle();
-  return Boolean(castle && availabilityAccounts(castle.battleDate)?.some(one => !one.answer));
+  const castle = battleWindow();
+  return Boolean(castle && availabilityAccounts(castle.battleDate, castle.look.eventTypeId)?.some(one => !one.answer));
 }
 
 // The menu's line: the answer of the account the player is on.
 function availabilityMenuItem(): { answer: string; dot: boolean } | null {
-  const castle = svsCastle();
+  const castle = battleWindow();
   if (!castle) return null;
-  const accounts = availabilityAccounts(castle.battleDate) ?? [];
+  const accounts = availabilityAccounts(castle.battleDate, castle.look.eventTypeId) ?? [];
   const on = accounts.find(one => one.playerId === String(myAccountRow()?.in_game_id ?? '')) ?? accounts[0];
   const answer = on?.answer;
   return {
     answer: !answer ? 'Not answered' : answer.cannotAttend ? "Can't attend"
-      : `${castleClock(answer.arrive ?? 0)}–${castleClock(answer.leave ?? 0)} UTC`,
+      : `${castleClock(answer.arrive ?? 0, 0, castle.look.startUtc)}–${castleClock(answer.leave ?? 0, 0, castle.look.startUtc)} UTC`,
     dot: accounts.some(one => !one.answer)
   };
 }
@@ -4219,7 +4255,7 @@ const LATER_KEY = 'svsAvailabilityLater';
 function maybeAskAvailability(): void {
   // An open question takes the accounts' names and pictures once the game's copies arrive.
   if (askState) {
-    const fresh = availabilityAccounts(askState.battleDate);
+    const fresh = availabilityAccounts(askState.battleDate, askState.look.eventTypeId);
     const holder = document.querySelector<HTMLElement>('.availability-question');
     if (fresh && holder && fresh.some((one, index) => one.name !== askState?.accounts[index]?.name || one.avatar !== askState?.accounts[index]?.avatar)) {
       askState.accounts = fresh;
@@ -4229,26 +4265,26 @@ function maybeAskAvailability(): void {
     return;
   }
   if (availabilityAsked || !person) return;
-  const castle = svsCastle();
+  const castle = battleWindow();
   if (!castle) return;
-  const accounts = availabilityAccounts(castle.battleDate);
+  const accounts = availabilityAccounts(castle.battleDate, castle.look.eventTypeId);
   if (!accounts) return;
   availabilityAsked = true;
   let later = '';
   try { later = localStorage.getItem(LATER_KEY) ?? ''; } catch { /* storage can be closed */ }
-  if (later === castle.battleDate + '|' + todayNumber()) return;
+  if (later === castle.look.eventTypeId + '|' + castle.battleDate + '|' + todayNumber()) return;
   if (accounts.some(one => !one.answer)) openAvailabilityAsk();
 }
 
 function openAvailabilityAsk(index?: number): void {
-  const castle = svsCastle();
-  const accounts = castle ? availabilityAccounts(castle.battleDate) : null;
+  const castle = battleWindow();
+  const accounts = castle ? availabilityAccounts(castle.battleDate, castle.look.eventTypeId) : null;
   if (!castle || !accounts?.length) return;
   const on = accounts.findIndex(one => one.playerId === String(myAccountRow()?.in_game_id ?? ''));
   const unanswered = accounts.findIndex(one => !one.answer);
   const picked = index ?? (unanswered >= 0 ? unanswered : Math.max(0, on));
-  askState = { battleDate: castle.battleDate, dayText: longDayText(castle.day), accounts, index: picked,
-    ...startTimes(accounts[picked]), offset: -new Date().getTimezoneOffset() };
+  askState = { look: castle.look, battleDate: castle.battleDate, dayText: longDayText(castle.day), accounts, index: picked,
+    ...startTimes(accounts[picked], castle.look.length), offset: -new Date().getTimezoneOffset() };
   document.querySelector('.availability-question')?.remove();
   const holder = document.createElement('div');
   holder.className = 'availability-question';
@@ -4271,7 +4307,7 @@ function handleAvailabilityClick(target: HTMLElement): boolean {
   // A tap inside the box but not on a button does nothing; a tap beside it is Later.
   if (!action || (action === 'later' && target.closest('.leave-prompt-box') && !target.closest('button'))) return true;
   if (action === 'later') {
-    try { localStorage.setItem(LATER_KEY, state.battleDate + '|' + todayNumber()); } catch { /* storage can be closed */ }
+    try { localStorage.setItem(LATER_KEY, state.look.eventTypeId + '|' + state.battleDate + '|' + todayNumber()); } catch { /* storage can be closed */ }
     closeAvailabilityAsk();
     return true;
   }
@@ -4279,12 +4315,12 @@ function handleAvailabilityClick(target: HTMLElement): boolean {
   if (!playerId) return true;
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.availability-question button'));
   buttons.forEach(one => { one.disabled = true; });
-  void saveBattleAnswer(state.battleDate, playerId, { cannotAttend: action === 'cant', arrive: state.arrive, leave: state.leave })
+  void saveBattleAnswer(state.look.eventTypeId, state.battleDate, playerId, { cannotAttend: action === 'cant', arrive: state.arrive, leave: state.leave })
     .then(() => rereadTables('battle_availability'))
     .then(() => {
-      attendanceLines.delete(state.battleDate);
+      attendanceLines.delete(state.look.eventTypeId + '|' + state.battleDate);
       // The next account still to answer, or done.
-      const accounts = availabilityAccounts(state.battleDate) ?? [];
+      const accounts = availabilityAccounts(state.battleDate, state.look.eventTypeId) ?? [];
       const next = accounts.findIndex(one => !one.answer);
       if (next >= 0) openAvailabilityAsk(next); else closeAvailabilityAsk();
       draw();
@@ -4362,17 +4398,150 @@ function battleSwitch(): string {
       side, 'battle-switch on-phone');
 }
 
+// The answers of a battle, read once and kept until someone answers again.
+function attendanceOf(eventTypeId: string, battleDate: string): AttendanceLine[] | null {
+  const key = eventTypeId + '|' + battleDate;
+  const lines = attendanceLines.get(key);
+  if (!lines && person) {
+    attendanceLines.set(key, 'reading');
+    void readAttendance(battleDate, eventTypeId).then(read => { attendanceLines.set(key, read); draw(); })
+      .catch(() => attendanceLines.delete(key));
+  }
+  return Array.isArray(lines) ? lines : null;
+}
+
+// ---------------------------------------------------------------------------
+// Frostdragon Tyrant's Roster (tyrant-roster.ts): its rosters are kept per alliance under the run's battle day.
+
+interface TyrantRun { battleDate: string; rosters: Row[]; members: Row[]; picked: Row | null }
+
+function tyrantRun(): TyrantRun | null {
+  const run = tyrantRunNow();
+  const rosters = rowsOf('rosters');
+  const members = rowsOf('roster_members');
+  if (!run || !rosters || !members) return null;
+  const ofRun = rosters.filter(one => one.event_type_id === 'tyrant' && one.event_date === run.battleDate)
+    .sort((left, right) => Number(left.id) - Number(right.id));
+  const wanted = workChoices.get('tyrant-alliance');
+  const picked = ofRun.find(one => one.alliance_id === wanted) ?? ofRun[0] ?? null;
+  return { battleDate: run.battleDate, rosters: ofRun, members: members.filter(one => ofRun.some(roster => roster.id === one.roster_id)), picked };
+}
+
+function allianceTagOf(allianceId: unknown): string {
+  return alliances.find(one => one.id === allianceId)?.tag ?? String(allianceId ?? '');
+}
+
+function tyrantRosterMarkup(): string {
+  const window = tyrantRunNow();
+  if (!window) return '<div class="work-page"><p class="work-empty">Frostdragon Tyrant opens on its first day.</p></div>';
+  const lines = attendanceOf('tyrant', window.battleDate);
+  const run = tyrantRun();
+  const mayEdit = managesBattles(person);
+  const sort = (workChoices.get('attendance-sort') || 'times') as AttendanceSort;
+  const heldBy = (playerId: string) => {
+    const member = run?.members.find(one => String(one.in_game_id) === playerId);
+    if (!member) return null;
+    const roster = run?.rosters.find(one => one.id === member.roster_id);
+    return { role: String(member.member_role), allianceTag: allianceTagOf(roster?.alliance_id), here: roster?.id === run?.picked?.id,
+      memberId: String(member.id) };
+  };
+  const attendanceHtml = attendancePage({ lines, sort, startUtc: TYRANT_WINDOW.startUtc,
+    actions: mayEdit && run?.picked ? line => pickButtons(line.player.playerId, heldBy(line.player.playerId)) : undefined });
+  const people = (role: string): RosterPerson[] => (run?.members ?? [])
+    .filter(one => one.roster_id === run?.picked?.id && one.member_role === role)
+    .sort((left, right) => Number(left.sort_order) - Number(right.sort_order) || Number(left.id) - Number(right.id))
+    .map(one => {
+      const line = lines?.find(answer => answer.player.playerId === String(one.in_game_id));
+      return { memberId: String(one.id), playerId: String(one.in_game_id), name: line?.player.name || String(one.in_game_name ?? ''),
+        avatar: line?.player.avatar ?? null, power: line?.player.power ?? null };
+    });
+  // The power of the last alliance that qualified: this run's once known, and the run before's beside it.
+  const qualified = (rowsOf('event_run_alliances') ?? []).filter(one => one.event_type_id === 'tyrant');
+  const thisRun = qualified.find(one => one.event_date === window.battleDate);
+  const before = qualified.filter(one => String(one.event_date) < window.battleDate && one.qualifying_power !== null)
+    .sort((left, right) => String(right.event_date).localeCompare(String(left.event_date)))[0];
+  return tyrantRosterPage({ attendanceHtml, allianceTag: run?.picked ? allianceTagOf(run.picked.alliance_id) : null,
+    combatants: people('joiner'), fillers: people('filler'), mayEdit,
+    lastQualified: before ? Number(before.qualifying_power) : null,
+    thisQualified: thisRun?.qualifying_power !== null && thisRun?.qualifying_power !== undefined ? Number(thisRun.qualifying_power) : null });
+}
+
+// The row under the top bar on Frostdragon Tyrant's Roster: the alliances that play, the one shown lit; those who pick
+// add one with + Alliance, which lists the alliances not playing yet.
+async function changeTyrantRoster(action: string): Promise<void> {
+  const [what, first, second] = action.split('|');
+  if (what === 'adding') {
+    workChoices.set('tyrant-adding', workChoices.get('tyrant-adding') === 'yes' ? '' : 'yes');
+    draw();
+    return;
+  }
+  const run = tyrantRun();
+  if (!run || !person) return;
+  try {
+    if (what === 'alliance') {
+      await saveRow('rosters', { event_type_id: 'tyrant', event_date: run.battleDate, alliance_id: first, updated_by: person.userId,
+        updated_at: new Date().toISOString() }, 'event_type_id,event_date,alliance_id');
+      workChoices.set('tyrant-alliance', first);
+      workChoices.set('tyrant-adding', '');
+      await rereadTables('rosters');
+    } else if (what === 'pick' && run.picked) {
+      // One alliance each: someone picked for another alliance is not added twice (the row shows that alliance's tag);
+      // someone already on this alliance's roster changes between Combatant and Filler.
+      const role = first === 'filler' ? 'filler' : 'joiner';
+      const held = run.members.find(one => String(one.in_game_id) === second);
+      if (held && held.roster_id !== run.picked.id) return;
+      if (held) {
+        await saveRow('roster_members', { id: held.id, member_role: role,
+          sort_order: run.members.filter(one => one.roster_id === run.picked?.id && one.member_role === role).length });
+        await rereadTables('roster_members');
+        draw();
+        return;
+      }
+      const line = (attendanceLines.get('tyrant|' + run.battleDate) as AttendanceLine[] | undefined)?.find(one => one.player.playerId === second);
+      await saveRow('roster_members', { roster_id: run.picked.id, in_game_id: second, in_game_name: line?.player.name ?? null,
+        member_role: role, sort_order: run.members.filter(one => one.roster_id === run.picked?.id && one.member_role === role).length });
+      await rereadTables('roster_members');
+    } else if (what === 'remove') {
+      await deleteRow('roster_members', 'id', Number(first));
+      await rereadTables('roster_members');
+    }
+  } catch (problem) {
+    window.alert(problem instanceof Error ? problem.message : String(problem));
+  }
+  draw();
+}
+
+// The power of the last alliance that qualified this time, kept for the next run.
+async function saveTyrantQualified(value: string): Promise<void> {
+  const run = tyrantRun();
+  if (!run || !person) return;
+  const number = value.trim() === '' ? null : Number(value.replace(/[^0-9.]/g, '')) * (/b/i.test(value) ? 1e9 : /m/i.test(value) ? 1e6 : 1);
+  if (number !== null && Number.isNaN(number)) return;
+  await saveRow('event_run_alliances', { event_type_id: 'tyrant', event_date: run.battleDate, qualifying_power: number === null ? null : Math.round(number),
+    updated_by: person.userId, updated_at: new Date().toISOString() }, 'event_type_id,event_date').catch(() => undefined);
+  await rereadTables('event_run_alliances');
+  draw();
+}
+
+function tyrantRosterControls(): string {
+  const run = tyrantRun();
+  if (!run) return '';
+  const tags = run.rosters.map(one => [String(one.alliance_id), allianceTagOf(one.alliance_id)] as [string, string]);
+  const choice = tags.length ? wordChoice('data-tyrant-alliance', 'Alliance shown', tags, String(run.picked?.alliance_id ?? '')) : '';
+  if (!managesBattles(person)) return choice;
+  const adding = workChoices.get('tyrant-adding') === 'yes';
+  const free = alliancesStillHere(alliances).filter(one => !run.rosters.some(roster => roster.alliance_id === one.id));
+  const list = adding ? wordChoice('data-tyrant-new-alliance', 'Alliance to add', free.map(one => [one.id, one.tag] as [string, string]), '') : '';
+  return `<div class="tr-controls">${choice}<button type="button" class="quiet-word" data-tyrant="adding">` +
+    `<span class="words">${adding ? 'Cancel' : '+ Alliance'}</span></button>${list}</div>`;
+}
+
+// SvS's Attendance: the castle being asked about, or the last one until the next Matchmaking.
 function attendanceMarkup(): string {
   const castle = svsCastle() ?? previousSvsCastle();
   if (!castle) return '<div class="work-page inv inset att"><p class="empty">Attendance opens on the first day of preparation.</p></div>';
-  const lines = attendanceLines.get(castle.battleDate);
-  if (!lines && person) {
-    attendanceLines.set(castle.battleDate, 'reading');
-    void readAttendance(castle.battleDate).then(read => { attendanceLines.set(castle.battleDate, read); draw(); })
-      .catch(() => attendanceLines.delete(castle.battleDate));
-  }
   const sort = (workChoices.get('attendance-sort') || 'times') as AttendanceSort;
-  return attendancePage({ lines: Array.isArray(lines) ? lines : null, sort });
+  return attendancePage({ lines: attendanceOf('svs', castle.battleDate), sort, startUtc: SVS_WINDOW.startUtc });
 }
 
 // "Save for which accounts?": put over the page (outside the part that is drawn again, so
@@ -6235,6 +6404,10 @@ async function start(): Promise<void> {
     // SvS Plan and Battle map: a field left or a choice picked in a draft.
     document.addEventListener('change', event => { if (event.target instanceof HTMLElement) battleChange(event.target); });
     document.addEventListener('change', event => { if (event.target instanceof HTMLElement) fortPlaceChange(event.target); });
+    // Frostdragon Tyrant's Roster: this run's qualifying power, kept for the next run.
+    document.addEventListener('change', event => {
+      if (event.target instanceof HTMLInputElement && event.target.matches('[data-tyrant-qualified]')) void saveTyrantQualified(event.target.value);
+    });
     // A draft's name as it is typed, kept so a redraw in the middle of typing does not put the old name back.
     document.addEventListener('input', event => {
       const box = event.target;
