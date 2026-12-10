@@ -130,6 +130,7 @@ file whenever something here changes. She tells you what to do next; do only tha
   thingy" (the SEASON 16 row with arrows goes); Edit sits on the phone where it does on the other pages; seasons
   change by swiping left and right, "and have the button that we also added on the other ones to go back to the
   current season"; "The dates, if anything, can sit under season 16 under the thing, and that should scroll up too".
+  Built 10 Dec on branch season-phone-2 (pushed, not on the preview), shown to her, waiting for her word.
   Open: her foundry power empty since 4 Dec (cause unknown); her refresh stuck on "Updating" (API read at 01:11 UTC).
   WHERE IT STANDS, night of 10 Dec, 04:30.
   Tile amounts: outline 0.15em, kept clear of the border: on the preview, her "perfect".
