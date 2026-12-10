@@ -389,7 +389,7 @@ const BIN_ICON = lineIcon('bin-icon-colour', 'M4 7h16M9.5 7V4.5h5V7M6.5 7l1 12.5
 function troopsSection(options: ProfileOptions, game: GameRead | null): string {
   const kinds = TROOP_KINDS.filter(([kind]) => game?.troops[kind]);
   if (!game || kinds.length === 0) {
-    return '<section class="troops"><h2>Troops</h2><p class="nodata">The game data has no troops for this chief.</p></section>';
+    return `<section class="troops${closedClass(options, 'troops')}"><h2>${foldTitle('troops', 'Troops')}</h2><p class="nodata">The game data has no troops for this chief.</p></section>`;
   }
   const exalted = kinds.filter(([kind]) => (game.troops[kind]?.tier ?? 0) >= 12);
   const editing = options.editingTroops;
@@ -435,7 +435,7 @@ function troopsSection(options: ProfileOptions, game: GameRead | null): string {
   // pencil across it, drawn in one stroke that runs from a colour into white (see .remind).
   const update = canUpdate ? `<button type="button" class="remind${options.skillsDue ? ' due' : ''}" data-player-edit="troops">` +
     `${options.skillsDue ? DUE_EDIT_ICON : EDIT_ICON}<span><span class="words">Update skill level</span></span></button>` : '';
-  return `<section class="troops"><h2>Troops${update}</h2><div class="items three">${items}</div></section>`;
+  return `<section class="troops${closedClass(options, 'troops')}"><h2>${foldTitle('troops', 'Troops')}${update}</h2><div class="items three">${items}</div></section>`;
 }
 
 // The one-word widget names in the game data, split into their two parts for the card's two lines.
@@ -487,12 +487,16 @@ function heroCard(hero: GameHero | null): string {
 // section shows only once something is set.
 interface PlayTimes { can: [number, number]; ideal: [number, number] }
 const INFO_ICONS = {
-  zone: 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',
-  birthday: 'M4 20h16v-7H4zM12 13V9M12 6.5c1-1 1-2 0-3-1 1-1 2 0 3zM4 16.5c2.5 1.5 5.5 1.5 8 0s5.5-1.5 8 0',
-  languages: 'M4 5h16v11H9l-5 4z'
+  zone: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7.5v4.75l3.25 2',
+  birthday: 'M4 20.5h16M5.5 20.5v-6.5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v6.5M5.5 16.25c1.6 1 3.2 1 4.8 0s3.2-1 4.8 0 2.4.6 3.4.2M12 12V8.75M12 6.25c.9-.85.9-1.75 0-2.75-.9 1-.9 1.9 0 2.75z',
+  languages: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3.5 9h17M3.5 15h17M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9M12 3c-2.4 2.5-3.6 5.5-3.6 9s1.2 6.5 3.6 9'
 };
+// Each icon in the site's style, as Edit and Add: one round stroke running from the page's colour into white.
 function infoItem(label: string, value: string, icon: string): string {
-  return `<div class="info-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon}"/></svg>` +
+  const id = 'info-' + label.toLowerCase().replace(/\W+/g, '-');
+  return `<div class="info-item"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">` +
+    `<stop offset="0" style="stop-color: var(--ally)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs>` +
+    `<path d="${icon}" fill="none" stroke="url(#${id})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` +
     `<span><i>${label}</i><b>${escapeForPage(value)}</b></span></div>`;
 }
 function timesBand(label: string, times: PlayTimes | undefined): string {
@@ -501,7 +505,7 @@ function timesBand(label: string, times: PlayTimes | undefined): string {
   return `<div class="pt-row"><span class="pt-label">${label}</span><div class="pt-track"><i class="can" style="${span(times.can)}"></i>` +
     `<i class="ideal" style="${span(times.ideal)}"></i></div><span class="pt-hours">${times.ideal[0]}:00 – ${times.ideal[1]}:00</span></div>`;
 }
-function personSection(account: Row): string {
+function personSection(account: Row, options: ProfileOptions): string {
   const zone = account.time_zone ? String(account.time_zone) : '';
   const birthday = account.birthday ? String(account.birthday) : '';
   const languages = Array.isArray(account.languages) ? (account.languages as unknown[]).map(String).join(', ') : '';
@@ -510,9 +514,18 @@ function personSection(account: Row): string {
   const info = (zone ? infoItem('Time zone', zone, INFO_ICONS.zone) : '') + (birthday ? infoItem('Birthday', birthday, INFO_ICONS.birthday) : '') +
     (languages ? infoItem('Languages', languages, INFO_ICONS.languages) : '');
   const bands = timesBand('Weekdays', times.weekdays) + timesBand('Weekend', times.weekend);
-  return `<section class="person"><h2>Player</h2><div class="info">${info}</div>` +
+  return `<section class="person${closedClass(options, 'person')}"><h2>${foldTitle('person', 'Player')}</h2><div class="info">${info}</div>` +
     (bands ? `<h3>Preferred times</h3>${bands}<div class="pt-scale"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>` : '') +
     '</section>';
+}
+
+// On a phone every part of the profile opens and closes from its title (Roxanne, 10 Dec), with the Arena team's arrow;
+// on a computer the titles are plain.
+function foldTitle(part: string, title: string): string {
+  return `<button type="button" class="fold-title" data-profile-fold="${part}">${title}${CHEVRON}</button>`;
+}
+function closedClass(options: ProfileOptions, part: string): string {
+  return options.closedParts.includes(part) ? ' closed' : '';
 }
 
 // The Arena team: a card per hero, one under another, the five places always shown. On a
@@ -561,7 +574,7 @@ function boardValue(name: string, entry: BoardEntry): string {
 // title in capitals, a little smaller than Leaderboards, with an arrow that opens and
 // closes them; closed at first on a phone, open at first on a computer (open is null
 // until the player taps it, and the screen decides).
-function boardsSection(boards: Record<string, BoardEntry>, open: boolean | null): string {
+function boardsSection(boards: Record<string, BoardEntry>, open: boolean | null, options: ProfileOptions): string {
   const ranked = BOARD_ORDER.filter(name => boards[name]?.rank);
   let shown: string[];
   if (ranked.length > 9) {
@@ -575,7 +588,7 @@ function boardsSection(boards: Record<string, BoardEntry>, open: boolean | null)
   const state = open === null ? '' : open ? ' open' : ' closed';
   const stages = areas ? `<section class="stages${state}"><button type="button" class="stages-title" data-labyrinth-stages>` +
     `Labyrinth stages${CHEVRON}</button><div class="areas">${areas}</div></section>` : '';
-  return `<section class="boards"><h2>Leaderboards</h2>${cells ? `<div class="grid">${cells}</div>` : ''}</section>${stages}`;
+  return `<section class="boards${closedClass(options, 'boards')}"><h2>${foldTitle('boards', 'Leaderboards')}</h2>${cells ? `<div class="grid">${cells}</div>` : ''}</section>${stages}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -618,6 +631,8 @@ export interface ProfileOptions {
   labyrinthOpen: boolean | null;
   // The Arena team opened or closed on a phone; null until they tap it.
   arenaOpen: boolean | null;
+  // The profile's parts the player closed on a phone (Player, Troops, Leaderboards); open at first.
+  closedParts: string[];
   skills: SkillLevels;
   skillDraft: SkillLevels;
   editingTroops: boolean;
@@ -675,8 +690,8 @@ export function playerProfile(options: ProfileOptions): string {
   // stages on the right, and the Arena team in the side column; on a phone one under another, the Arena team after
   // the troops (Roxanne, 10 Dec).
   return `<div class="pp"${colour ? ` style="--ally: ${escapeForPage(colour)}"` : ''}>${header}${bar}<div class="body">` +
-    `<div class="half left">${personSection(account)}${troopsSection(options, game)}</div>${arenaSection(game, options.arenaOpen)}` +
-    `<div class="half right">${boardsSection(boards, options.labyrinthOpen)}</div>` +
+    `<div class="half left">${personSection(account, options)}${troopsSection(options, game)}</div>${arenaSection(game, options.arenaOpen)}` +
+    `<div class="half right">${boardsSection(boards, options.labyrinthOpen, options)}</div>` +
     `</div>${freshLine(game, id, options.now, 'end')}</div>`;
 }
 

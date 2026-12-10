@@ -21,6 +21,7 @@ with sync_playwright() as p:
         pg.locator('[data-account-menu]').first.click(); pg.wait_for_timeout(300)
         pg.locator('.account-menu [data-page="player"]').first.click(); pg.wait_for_timeout(1500)
         if name == 'phone':
+            pg.screenshot(path=f'{out}/profile-phone-top.png')
             pg.locator('[data-arena-team]').click(); pg.wait_for_timeout(500)
             # The Arena team's title just under the top bar.
             pg.evaluate("""() => { const top = document.querySelector('.pp .arena').getBoundingClientRect().top;

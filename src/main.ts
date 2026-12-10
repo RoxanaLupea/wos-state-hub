@@ -1835,7 +1835,7 @@ function inviteProfileMarkup(invite: Invite): string {
   return playerProfile({
     account: { in_game_id: id }, game, countedIn: null, move: null, stateBoards: stateBoards.get(id) ?? {},
     alliances: alliancesStillHere(alliances), homeState: Number(STATE_NUMBER), now: Date.now(), others: [],
-    kindsEditing: null, ownAccount: false, foundryEditing: null, foundryDue: false, labyrinthOpen, arenaOpen,
+    kindsEditing: null, ownAccount: false, foundryEditing: null, foundryDue: false, labyrinthOpen, arenaOpen, closedParts: Array.from(closedProfileParts),
     skills: invite.skills, skillDraft: {}, editingTroops: false, pickedTroop: null, troopsChanged: false, skillsDue: false
   }).replace('<div class="pp"', '<div class="pp in-card"');
 }
@@ -2377,6 +2377,8 @@ function scrollPlaces(app: HTMLElement): ScrollPlaces {
 let labyrinthOpen: boolean | null = null;
 // The profile's Arena team opened or closed on a phone; null until the player taps it.
 let arenaOpen: boolean | null = null;
+// The profile's parts closed on a phone (Player, Troops, Leaderboards).
+const closedProfileParts = new Set<string>();
 
 // While the characters are edited (25 Nov): the one picked for editing, and the one
 // waiting for its removal to be confirmed.
@@ -4573,7 +4575,7 @@ function profileOptions(): ProfileOptions | null {
     ownAccount: own, skills: skillsOf(id), skillDraft,
     editingTroops: editingTroops, pickedTroop,
     troopsChanged: partHasChanges('troops') || levelsToConfirm('troops'),
-    skillsDue: own && skillsNeedALook(row), labyrinthOpen, arenaOpen,
+    skillsDue: own && skillsNeedALook(row), labyrinthOpen, arenaOpen, closedParts: Array.from(closedProfileParts),
     foundryEditing: own && playerEditing.has('foundry') ? {
       typed: foundryText(draftValue('foundry_power', 'foundry')), changed: partHasChanges('foundry')
     } : null,
@@ -4957,6 +4959,15 @@ function handlePlayerPicks(target: HTMLElement): boolean {
       startAtTop.wholePage = true;
       draw();
     });
+    return true;
+  }
+  const foldButton = target.closest<HTMLElement>('[data-profile-fold]');
+  if (foldButton) {
+    if (window.innerWidth < 1000) {
+      const part = foldButton.dataset.profileFold ?? '';
+      if (closedProfileParts.has(part)) closedProfileParts.delete(part); else closedProfileParts.add(part);
+      draw();
+    }
     return true;
   }
   if (target.closest('[data-arena-team]')) {

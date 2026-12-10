@@ -441,8 +441,7 @@
 .pp .person h2 { margin: 0 0 1rem; }
 .pp .person .info { display: grid; grid-template-columns: repeat(3, max-content); gap: 1rem 1.75rem; margin: 0; }
 .pp .info-item { display: flex; align-items: center; gap: 0.625rem; }
-.pp .info-item svg { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: color-mix(in srgb, var(--ally) 70%, var(--text)); stroke-width: 1.7;
-  stroke-linecap: round; stroke-linejoin: round; }
+.pp .info-item svg { width: 1.25rem; height: 1.25rem; flex: none; overflow: visible; }
 .pp .info-item span { display: flex; flex-direction: column; gap: 0.125rem; }
 .pp .info-item i { font-style: normal; font-size: 0.625rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
 .pp .info-item b { font-size: 0.9375rem; font-weight: 800; color: var(--text); white-space: nowrap; }
@@ -504,4 +503,17 @@
   .pp:where(:not(.in-card)) .stages .board .place { font-size: 1.375rem; }
   .pp:where(:not(.in-card)) .pt-row { max-width: 26rem; }
   .pp:where(:not(.in-card)) .pt-scale { max-width: 20.75rem; }
+}
+
+/* The parts' titles open and close them on a phone, with the Arena team's arrow; on a computer plain titles. */
+.pp .fold-title { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0; border: none; background: none; font: inherit; color: inherit;
+  letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+.pp .fold-title .chev { width: 0.875rem; height: 0.875rem; transform: rotate(180deg); transition: transform .2s; }
+.pp section.closed .fold-title .chev { transform: none; }
+@media (max-width: 999px) {
+  .pp section.closed > :not(h2) { display: none; }
+}
+@media (min-width: 1000px) {
+  .pp:where(:not(.in-card)) .fold-title { pointer-events: none; }
+  .pp:where(:not(.in-card)) .fold-title .chev { display: none; }
 }
