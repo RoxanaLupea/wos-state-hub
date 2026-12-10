@@ -523,9 +523,9 @@
 .pp .fold-title .chev { width: 0.875rem; height: 0.875rem; transform: rotate(180deg); transition: transform .2s; }
 .pp section.closed .fold-title .chev { transform: none; }
 @media (max-width: 999px) {
-  .pp .body section.closed > :not(h2) { display: none; }
+  .pp .body section:is(.person, .troops, .boards).closed > :not(h2) { display: none; }
   /* A closed part's title-row buttons (Update skill level) go with it. */
-  .pp .body section.closed > h2 > :not(.fold-title) { display: none; }
+  .pp .body section:is(.person, .troops, .boards).closed > h2 > :not(.fold-title) { display: none; }
   /* Every part one under another with the same gap, open or closed (Roxanne, 10 Dec): the halves only group them on a
      computer, and no part keeps a margin of its own here. */
   .pp .half { display: contents; }
@@ -542,3 +542,19 @@
   .pp:where(:not(.in-card)) .fold-title { pointer-events: none; }
   .pp:where(:not(.in-card)) .fold-title .chev { display: none; }
 }
+
+/* The Player section's form on the person's own character (Roxanne, 10 Dec): one row per detail, its name small on the
+   left as in the section, the site's fields, Cancel and Save as icons as for the foundry power. */
+.pp .person-form { display: grid; gap: 0.75rem; }
+.pp .person-row { display: flex; align-items: center; gap: 0.5rem; }
+.pp .person-row > i, .pp .person-range > i { flex: none; width: 5.5rem; font-style: normal; font-size: 0.625rem; font-weight: 800; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--text-faint); }
+.pp .person-range > i { width: 4.25rem; }
+.pp .person-field { min-width: 0; }
+.pp .person-row input.person-field { flex: 1; }
+.pp .person-form h3 { margin: 0.75rem 0 0; }
+.pp .person-times { display: grid; grid-template-columns: 5.5rem 1fr; row-gap: 0.375rem; align-items: center; }
+.pp .person-times .pt-label { grid-row: 1 / span 2; }
+.pp .person-range { grid-column: 2; display: flex; align-items: center; gap: 0.375rem; }
+.pp .person-actions { display: flex; gap: 0.5rem; }
+.pp .person > .remind { margin: 0; }

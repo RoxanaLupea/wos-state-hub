@@ -87,7 +87,7 @@ import { EDIT_ICON, allianceTimeForm, dateChangeForm, editButton, fortForm, penc
 import { deleteRow, loadRows, saveRow, type Row } from './data/records.ts';
 import { removeGameAccount, saveGameAccount, setGameAccountKinds } from './data/player-profile.ts';
 import {
-  accountColour, accountMenu, accountQuestion, playerProfile, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS, withRoster,
+  accountColour, accountMenu, accountQuestion, playerProfile, deviceZone, type PersonDetails, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS, withRoster,
   type AllianceMove, type BarAccount, type BoardEntry, type GameRead, type LookUpState, type RosterEntry, type SkillLevels, type TroopKind
 } from './ui/player-profile.ts';
 import { askComparison, askGameRefresh, lookUpGameAccount, readComparison, readGamePlayers, readGameRosters, readPlayerAlliances, readStateBoards, readStateRanks, readSkillLevels, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
@@ -1835,7 +1835,7 @@ function inviteProfileMarkup(invite: Invite): string {
   return playerProfile({
     account: { in_game_id: id }, game, countedIn: null, move: null, stateBoards: stateBoards.get(id) ?? {},
     alliances: alliancesStillHere(alliances), homeState: Number(STATE_NUMBER), now: Date.now(), others: [],
-    kindsEditing: null, ownAccount: false, foundryEditing: null, foundryDue: false, labyrinthOpen, arenaOpen, closedParts: Array.from(closedProfileParts),
+    kindsEditing: null, ownAccount: false, foundryEditing: null, foundryDue: false, labyrinthOpen, arenaOpen, closedParts: Array.from(closedProfileParts), personEditing: null,
     skills: invite.skills, skillDraft: {}, editingTroops: false, pickedTroop: null, troopsChanged: false, skillsDue: false
   }).replace('<div class="pp"', '<div class="pp in-card"');
 }
@@ -4383,7 +4383,7 @@ function handleSubmits(event: SubmitEvent): void {
 
 // The parts of the player's page that are saved with their own Save button: the skill
 // levels of the Exalted troops, an account being added, and what each account is.
-const PLAYER_PARTS = ['troops', 'listed', 'kinds', 'foundry'];
+const PLAYER_PARTS = ['troops', 'listed', 'kinds', 'foundry', 'person'];
 
 // What each part of the page changes. Name, power, alliance, troops and heroes come
 // from the game; the player sets only the skill levels of Exalted troops, and the ID and
@@ -4392,6 +4392,7 @@ function partColumns(part: string): string[] {
   if (part === 'listed') return ['kind', 'in_game_id'];
   if (part === 'kinds') return allMyAccounts().map(row => 'kind:' + String(row.id));
   if (part === 'foundry') return ['foundry_power'];
+  if (part === 'person') return PERSON_COLUMNS;
   return TROOP_KINDS.map(([kind]) => kind + '_skill_level');
 }
 
@@ -4582,6 +4583,10 @@ function profileOptions(): ProfileOptions | null {
     foundryEditing: own && playerEditing.has('foundry') ? {
       typed: foundryText(draftValue('foundry_power', 'foundry')), changed: partHasChanges('foundry')
     } : null,
+    personEditing: own && playerEditing.has('person') ? {
+      values: Object.fromEntries(PERSON_COLUMNS.map(column => [column, draftValue(column, 'person')])) as unknown as PersonDetails,
+      changed: partHasChanges('person')
+    } : null,
     foundryDue: own && foundryNeedsALook(row)
   };
 }
@@ -4669,7 +4674,8 @@ function savedValue(column: string): unknown {
 }
 
 function sameValue(left: unknown, right: unknown): boolean {
-  const plain = (value: unknown) => value === null || value === undefined || value === '' ? '' : String(value);
+  const plain = (value: unknown) => value === null || value === undefined || value === '' ? ''
+    : typeof value === 'object' ? JSON.stringify(value) : String(value);
   return plain(left) === plain(right);
 }
 
@@ -4730,7 +4736,42 @@ function allianceIdOfAccount(row: Row): string | null {
 
 async function savePlayerPart(part: string): Promise<boolean> {
   if (!person || !(partHasChanges(part) || levelsToConfirm(part))) return true;
-  return part === 'troops' ? saveSkillLevels() : part === 'kinds' ? saveAccountKinds() : part === 'foundry' ? saveFoundryPower() : saveNewAccount();
+  return part === 'troops' ? saveSkillLevels() : part === 'kinds' ? saveAccountKinds() : part === 'foundry' ? saveFoundryPower() : part === 'person' ? savePersonDetails() : saveNewAccount();
+}
+
+// The player's own details (the Player section): saved on the character they are on.
+const PERSON_COLUMNS = ['time_zone', 'birthday', 'languages', 'preferred_times'];
+async function savePersonDetails(): Promise<boolean> {
+  const row = myAccountRow();
+  if (!person || !row) return false;
+  const fields = Object.fromEntries(PERSON_COLUMNS.map(column => [column, draftValue(column, 'person') ?? null]));
+  try {
+    Object.assign(row, await saveGameAccount(Number(row.id), person.userId, String(row.kind) as 'main' | 'alt' | 'farm', fields));
+  } catch (problem) {
+    showPlayerNote('person', problem instanceof Error ? problem.message : String(problem));
+    return false;
+  }
+  dropDraft('person');
+  playerEditing.delete('person');
+  return true;
+}
+
+// The Player section's form: every change reads the whole form into the draft.
+function personFormChange(target: HTMLElement): void {
+  if (!target.dataset.personField) return;
+  const form = target.closest('.person-form');
+  if (!form) return;
+  const value = (field: string) => form.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-person-field="${field}"]`)?.value ?? '';
+  const hours = (kind: string, part: string) => [Number(value(`${kind}.${part}.0`)), Number(value(`${kind}.${part}.1`))] as [number, number];
+  const day = value('birthday.day'), month = value('birthday.month');
+  const languages = value('languages').split(',').map(word => word.trim()).filter(Boolean);
+  playerDraft.time_zone = value('time_zone') || null;
+  playerDraft.birthday = day && month ? `${month}-${day}` : null;
+  playerDraft.languages = languages.length ? languages : null;
+  playerDraft.preferred_times = { weekdays: { can: hours('weekdays', 'can'), ideal: hours('weekdays', 'ideal') },
+    weekend: { can: hours('weekend', 'can'), ideal: hours('weekend', 'ideal') } };
+  showPlayerNote('person', '');
+  refreshSaveButton('person');
 }
 
 // The foundry power of the character the player is on, with when it was set, so the page
@@ -5052,7 +5093,13 @@ function handlePlayerPicks(target: HTMLElement): boolean {
   const editButton = target.closest<HTMLElement>('[data-player-edit]');
   if (editButton) {
     const part = editButton.dataset.playerEdit as string;
-    if (!playerEditing.has(part)) { playerEditing.add(part); draw(); return true; }
+    if (!playerEditing.has(part)) {
+      playerEditing.add(part);
+      // A first time zone comes from the device, ready to save (her decision: filled from the device).
+      if (part === 'person' && !savedValue('time_zone')) playerDraft.time_zone = deviceZone();
+      draw();
+      return true;
+    }
     leaveParts([part], () => { playerEditing.delete(part); draw(); });
     return true;
   }
@@ -6066,6 +6113,8 @@ async function start(): Promise<void> {
     document.addEventListener('pointerdown', battlePointerDown);
     document.addEventListener('submit', handleSubmits);
     document.addEventListener('input', filterPlayerTyping);
+    document.addEventListener('input', event => { if (event.target instanceof HTMLElement) personFormChange(event.target); });
+    document.addEventListener('change', event => { if (event.target instanceof HTMLElement) personFormChange(event.target); });
     document.addEventListener('input', event => { if (event.target instanceof HTMLElement) handleTimesTyping(event.target); });
     // Showdown's bars, horns and total follow its points as they are typed.
     document.addEventListener('input', event => {
