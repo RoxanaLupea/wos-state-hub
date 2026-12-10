@@ -167,3 +167,11 @@ main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 0.2
 @media (min-width: 1116px) { main.page:has(> .lb-page.alone) { --lb-cols: 3; } }
 @media (min-width: 1480px) { main.page:has(> .lb-page) { --lb-cols: 3; } main.page:has(> .lb-page.alone) { --lb-cols: 4; } }
 @media (min-width: 1950px) { main.page:has(> .lb-page) { --lb-cols: 4; --lb-card: 28.5rem; } main.page:has(> .lb-page.alone) { --lb-cols: 5; --lb-card: 21.25rem; } }
+
+/* SvS's Side by side on the 18 columns (Roxanne, 10 Dec: "the side by side can have 5 columns per table and be placed
+   correctly"): three tables a line, each 5 columns wide, the spare column shared out as the two gaps. */
+@media (min-width: 1000px) {
+  :root[data-section="event"][data-event="svs"] main.page:has(> .lb-page) { --lb-cols: 3; --lb-card: calc(var(--column) * 5 + var(--gutter) * 4); }
+  :root[data-section="event"][data-event="svs"] main.page:has(> .lb-page) > .section-nav { width: auto; }
+  :root[data-section="event"][data-event="svs"] .lb-boards { justify-content: space-between; column-gap: 0; }
+}

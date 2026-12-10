@@ -40,8 +40,9 @@ SvS on the 18 columns (her, 10 Dec), three pages instead of four ("i don't want 
   columns, the Plan 10 (Attendance open: 1-6 and 7-16; Formations open: 1-10 and 11-16). Each part keeps the design it
   has; only its width changes ("you're not dropping the design already in place").
 - Rules: the rules on columns 1-5, the map from column 7, 10 columns wide ("rules and map can sit on their own").
-Open: what switches between Attendance and Formations (Claude drew a placeholder tab in the edge; the site's round
-edge arrows are the other way); the phone. Not asked yet: whether it goes
+The switch: the site's word pair (as All / Ours on the Timeline), Attendance | Formations, at the end of the row under
+the top bar (her "ok", 10 Dec; she turned down the round edge arrows: "I don't like those buttons"). The phone, Claude's
+call for her to check: Attendance | Plan | Formations, one part at a time. Not asked yet: whether it goes
 on every computer page now; what the other pages do with the 16 columns between the edges.
 Other screens, from pictures (tools/render/columns-trial.py): the monitor shown, no remark from her. A smaller laptop
 (1366 x 650): "i like 9 more": the whole design shrunk to fit, the design drawn at her laptop's width (116.5rem in

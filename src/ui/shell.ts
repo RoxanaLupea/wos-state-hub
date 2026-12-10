@@ -59,10 +59,11 @@ export const PAGES: Page[] = [
       { id: 'side-by-side', label: 'Side by side', onlyFor: 'svs' },
       // SvS's pages (Roxanne, 3 Dec): Side by side, Attendance, Plan, Battle map; its availability is the question
       // over every page, so Availability is not a page for it.
-      { id: 'attendance', label: 'Attendance', onlyFor: 'svs' },
+      // SvS's Battle: Attendance, the Plan and its formations in one sliding row (Roxanne, 10 Dec: "i don't want 4 pages").
+      { id: 'battle', label: 'Battle', onlyFor: 'svs' },
       { id: 'availability', label: 'Availability', notFor: 'svs' },
       { id: 'roster', label: 'Roster', notFor: 'svs' },
-      { id: 'plan', label: 'Plan' },
+      { id: 'plan', label: 'Plan', notFor: 'svs' },
       // The SvS rules and the castle map, named Rules (her, 3 Dec: "you moved rules away from the battle map when I
       // only said that should be named differently ... Let's make it at rules, and the location is there too for now").
       { id: 'battle-map', label: 'Rules' }

@@ -157,6 +157,15 @@ function choicePair(name: string, label: string, words: [string, string], isFirs
     button(words[0], isFirst) + button(words[1], !isFirst) + '</div>';
 }
 
+// The same choice of words for any page: each button carries its value in the attribute named, the chosen one lit.
+// Its look is the Timeline's (predictions.css, .predictions-head .prediction-pair), so it sits in a predictions-head.
+export function wordChoice(attribute: string, label: string, choices: [string, string][], chosen: string, extraClass = ''): string {
+  const buttons = choices.map(([value, word]) => `<button type="button" aria-pressed="${value === chosen}" ${attribute}="` +
+    `${escapeForPage(value)}">${escapeForPage(word)}</button>`).join('');
+  return `<div class="predictions-head ${extraClass}"><div class="segmented time-switch prediction-pair" role="group"` +
+    ` aria-label="${escapeForPage(label)}" style="grid-template-columns: repeat(${choices.length}, auto)">${buttons}</div></div>`;
+}
+
 
 // The page's own controls, which sit in the page head under the list of pages.
 export function predictionsControls(options: PredictionsOptions): string {

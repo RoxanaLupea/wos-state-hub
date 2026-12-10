@@ -40,7 +40,7 @@ import {
   type TransferFollows, type TransferGroup
 } from './data/transfer-rules.ts';
 import {
-  predictionsPage, predictionsControls, wayBackTab, type PredictionsOptions
+  predictionsPage, predictionsControls, wayBackTab, wordChoice, type PredictionsOptions
 } from './ui/predictions.ts';
 import { statePage } from './ui/state-page.ts';
 import { allianceCard, allianceMembersPage, allianceOverviewPage } from './ui/alliance-page.ts';
@@ -2301,6 +2301,7 @@ function usePreviewSample(): void {
 }
 
 function pageControls(openPage: string, subPage: string): string {
+  if (openPage === 'event' && subPage === 'battle' && currentEventTypeId() === 'svs') return battleSwitch();
   if (openPage === 'fortress' && isPreview) {
     return choiceRow('preview-forts', [['real', 'Real'], ['sample', 'Made-up alliances']], workChoices.get('preview-forts') === 'sample' ? 'sample' : 'real');
   }
@@ -3226,8 +3227,7 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'transfers' && subPage === 'timeline' ? predictionsMarkup() :
       view.openPage === 'transfers' && subPage === 'invites' ? invitesPage(invitesContext()) :
       view.openPage === 'transfers' && subPage === 'records' ? recordsPage(invitesContext()) :
-      view.openPage === 'event' && subPage === 'attendance' && currentEventTypeId() === 'svs' ? attendanceMarkup() :
-      view.openPage === 'event' && subPage === 'plan' && currentEventTypeId() === 'svs' ? battlePageMarkup('plan') :
+      view.openPage === 'event' && subPage === 'battle' && currentEventTypeId() === 'svs' ? svsBattleMarkup() :
       view.openPage === 'event' && subPage === 'battle-map' && currentEventTypeId() === 'svs' ? battlePageMarkup('map') :
       workingPageMarkup(view.openPage, subPage);
     // A state being typed on Admin > Compare keeps its box, text and caret through a drawing.
@@ -3634,6 +3634,23 @@ function handleClicks(event: MouseEvent): void {
     return;
   }
 
+  const battleSideButton = target.closest<HTMLElement>('[data-battle-side]');
+  if (battleSideButton) {
+    const side = battleSideButton.dataset.battleSide ?? 'attendance';
+    workChoices.set('svs-battle-side', side);
+    const row = document.querySelector<HTMLElement>('.svs-battle');
+    if (row && window.innerWidth >= PHONE_WIDTH) {
+      row.classList.remove('shows-attendance', 'shows-plan', 'shows-formations');
+      row.classList.add('shows-' + battleSide());
+      const lit = side === 'formations' ? 'formations' : 'attendance';
+      for (const button of Array.from(document.querySelectorAll<HTMLElement>('.battle-switch.on-computer [data-battle-side]'))) {
+        button.setAttribute('aria-pressed', String(button.dataset.battleSide === lit));
+      }
+      return;
+    }
+    draw();
+    return;
+  }
   const predictionFilterButton = target.closest<HTMLElement>('[data-prediction-filter]');
   if (predictionFilterButton) {
     const [name, value] = (predictionFilterButton.dataset.predictionFilter as string).split('|');
@@ -4323,7 +4340,8 @@ function battlePageMarkup(which: 'plan' | 'map'): string {
     signedIn: Boolean(person), isAdmin: isAdmin(person), isPlanner: managesBattles(person),
     ourState: Number(STATE_NUMBER), theirState: runDate ? svsOpponentOf(runDate).state : null,
     alliances: alliancesStillHere(alliances).map(one => ({ tag: one.tag, colour: one.baseColor })),
-    planTab: workChoices.get('bt-plan-tab') === 'setup' ? 'setup' : 'plan',
+    // On SvS's Battle the switch decides; the phone's Plan / Ratio & joiners tabs stay for a plan opened on its own.
+    planTab: (openSubPageId() === 'battle' ? battleSide() === 'formations' : workChoices.get('bt-plan-tab') === 'setup') ? 'setup' : 'plan',
     mapMode: workChoices.get('bt-map-mode') === 'areas' ? 'areas' : 'players',
     // The heroes the state has; Gen 14 is the last whose classes are known when its generation is not.
     generation: generationOnDay(battle.day) ?? 14
@@ -4333,6 +4351,29 @@ function battlePageMarkup(which: 'plan' | 'map'): string {
 
 // SvS > Attendance: everyone's answers for the castle under way, read once and again after an answer.
 const attendanceLines = new Map<string, AttendanceLine[] | 'reading'>();
+// SvS's Battle (Roxanne, 10 Dec): Attendance, the Plan and the Plan's formations in one row, the Plan in the middle and
+// always in sight, "attendance comes from the left, formations comes from the right". On a computer the row slides
+// (svs-battle.css); on a phone one part shows at a time. The part shown is kept in workChoices.
+function battleSide(): 'attendance' | 'plan' | 'formations' {
+  const side = workChoices.get('svs-battle-side');
+  return side === 'plan' || side === 'formations' ? side : 'attendance';
+}
+
+function svsBattleMarkup(): string {
+  return `<div class="svs-battle shows-${battleSide()}"><div class="svs-battle-track">` +
+    `<div class="svs-battle-attendance">${attendanceMarkup()}</div>${battlePageMarkup('plan')}</div></div>`;
+}
+
+// The switch in the row under the top bar: on a computer Attendance | Formations, the Plan always beside the one lit;
+// on a phone the three, one shown at a time.
+function battleSwitch(): string {
+  const side = battleSide();
+  return wordChoice('data-battle-side', 'Beside the plan', [['attendance', 'Attendance'], ['formations', 'Formations']],
+    side === 'formations' ? 'formations' : 'attendance', 'battle-switch on-computer') +
+    wordChoice('data-battle-side', 'What to show', [['attendance', 'Attendance'], ['plan', 'Plan'], ['formations', 'Formations']],
+      side, 'battle-switch on-phone');
+}
+
 function attendanceMarkup(): string {
   const castle = svsCastle() ?? previousSvsCastle();
   if (!castle) return '<div class="work-page inv inset att"><p class="empty">Attendance opens on the first day of preparation.</p></div>';
