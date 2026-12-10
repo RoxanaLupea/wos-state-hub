@@ -31,19 +31,30 @@
 .tr-empty { margin: 0; font-size: 0.8125rem; color: var(--muted); }
 .tr-pick { all: unset; cursor: pointer; height: 1.625rem; padding: 0 0.5rem; display: inline-flex; align-items: center; justify-content: center;
   border-radius: 0.375rem; font-size: 0.75rem; font-weight: 700; color: var(--muted); background: rgba(255, 255, 255, 0.06); }
-.tr-pick.on-soft { color: var(--text); background: rgba(255, 255, 255, 0.16); }
 .tr-pick.on { background: var(--event-mark, var(--section)); color: var(--event-ink, #10131c); }
 .tr-held { font-size: 0.6875rem; font-weight: 800; color: var(--muted); }
 /* Attendance with the picks (Roxanne, 10 Dec): what the player gives (troops, Labyrinth, UTC) in columns of their own
    width, then a column per playing alliance, set apart from the times. The table keeps its width: room for two
    alliances. The room the card has beyond that is shared between the columns, so the spaces between them stay even. */
-.tr-attendance .inv.att .att-row { grid-template-columns: 2.125rem minmax(10.5rem, 1.5fr) minmax(6.125rem, 1fr) minmax(4.5rem, 1fr)
-  minmax(5.25rem, 1fr) minmax(6.5rem, 1fr) minmax(8.25rem, 1fr) !important; column-gap: 0.75rem !important; }
-.tr-attendance .inv.att .att-row > :nth-child(6) { margin-left: 1rem; }
-.tr-attendance .inv.att .att-head > *, .tr-attendance .inv.att .att-troops, .tr-attendance .inv.att .att-lab, .tr-attendance .inv.att .att-times {
-  text-align: center !important; justify-self: center; }
-.tr-attendance .inv.att .att-head .tr-head, .tr-attendance .inv.att .att-head .att-player-head { justify-self: center; }
-.tr-attendance .inv.att .att-head .att-player-head { justify-self: start; }
+@media (min-width: 1000px) {
+  .tr-attendance .inv.att .att-row { grid-template-columns: 2.125rem minmax(10.5rem, 1.5fr) minmax(6.125rem, 1fr) minmax(4.5rem, 1fr)
+    minmax(5.25rem, 1fr) minmax(6.5rem, 1fr) minmax(8.25rem, 1fr) !important; column-gap: 0.75rem !important; }
+  .tr-attendance .inv.att .att-row > :nth-child(6) { margin-left: 1rem; }
+  .tr-attendance .inv.att .att-head > *, .tr-attendance .inv.att .att-troops, .tr-attendance .inv.att .att-lab, .tr-attendance .inv.att .att-times {
+    text-align: center !important; justify-self: center; }
+  .tr-attendance .inv.att .att-head .tr-head, .tr-attendance .inv.att .att-head .att-player-head { justify-self: center; }
+  .tr-attendance .inv.att .att-head .att-player-head { justify-self: start; }
+}
+/* On a phone (Roxanne, 10 Dec: the roster "continues on the right, and it lets me scroll right. That's not okay"): each
+   row keeps the phone's Attendance columns, and Alliance and Role go on a second line under the name. */
+@media (max-width: 999px) {
+  .tr-attendance .inv.att .att-row:not(.att-head) > .tr-group:nth-child(6) { grid-row: 2; grid-column: 2 / 4; justify-self: start; }
+  .tr-attendance .inv.att .att-row:not(.att-head) > .tr-group:nth-child(7) { grid-row: 2; grid-column: 4 / -1; justify-self: end; }
+  .tr-attendance .inv.att .att-row:not(.att-head) { row-gap: 0.375rem; }
+  /* The Labyrinth column as wide as its head, so "Labyrinth" and "UTC" never run into each other. */
+  .tr-attendance .inv.att .att-row { grid-template-columns: 1.875rem minmax(0, 1fr) auto auto 4.625rem; }
+  .tr-attendance .inv.att .att-head .tr-head { display: none; }
+}
 @media (min-width: 1000px) {
   .tyrant-roster { display: grid; height: calc(100vh - 9.375rem); column-gap: var(--gutter); align-items: start; justify-content: center;
     grid-template-columns: calc(var(--column) * 9 + var(--gutter) * 8) repeat(var(--alliances), calc(var(--column) * 3.5 + var(--gutter) * 2.5)); }
