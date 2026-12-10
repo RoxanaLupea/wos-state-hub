@@ -129,29 +129,34 @@ export function mapOf(content: DraftContent, allianceColour: (tag: string) => st
   };
 }
 
-// A name's lines and letter size so it fits inside its spot: the spot is a diamond, so a line has the most room through
-// its middle. One line at up to 14 units when it fits; else two lines (split at the space nearest the middle, or in the
-// middle), smaller. Widths are estimated at 0.58 of the letter size per letter (Roboto, medium).
-const LETTER_WIDTH = 0.58;
-function roomAt(halfHeight: number): number {
-  return CELL_WIDTH * (1 - 2 * halfHeight / CELL_HEIGHT) * 0.92;
-}
-function nameFit(name: string): { lines: string[]; size: number } {
-  const letters = Array.from(name);
-  const oneLine = Math.min(14, roomAt(7) / (letters.length * LETTER_WIDTH));
-  if (oneLine >= 10 || letters.length <= 4) return { lines: [name], size: Math.max(oneLine, 8) };
-  const middle = letters.length / 2;
-  let split = -1;
-  letters.forEach((letter, index) => {
-    if (/\s/.test(letter) && (split < 0 || Math.abs(index - middle) < Math.abs(split - middle))) split = index;
-  });
-  if (split < 0) split = Math.round(middle);
-  const lines = [letters.slice(0, split).join('').trim(), letters.slice(split).join('').trim()].filter(Boolean);
-  const longest = Math.max(...lines.map(line => Array.from(line).length));
-  // Two lines reach further from the middle, where the diamond is narrower.
-  let size = 11;
-  while (size > 7 && longest * size * LETTER_WIDTH > roomAt(size * 1.15)) size -= 0.5;
-  return { lines, size };
+// Names on the castle map at the site's own name size on screen (0.875rem, as the rosters write names), whatever size
+// the map is drawn at, each shortened with "…" until it fits inside its spot (Roxanne, 10 Dec). Run after every draw and
+// when the window changes size.
+const NAME_REM = 0.875;
+export function fitMapNames(): void {
+  const rootPixels = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const NAME_PIXELS = NAME_REM * rootPixels;
+  for (const map of Array.from(document.querySelectorAll<SVGSVGElement>('svg.bt-castle-map'))) {
+    const drawnWidth = map.getBoundingClientRect().width;
+    if (!drawnWidth) continue;
+    const scale = drawnWidth / map.viewBox.baseVal.width;
+    const size = NAME_PIXELS / scale;
+    // A line through a spot's middle, as tall as the name, has this much room inside the diamond.
+    const room = CELL_WIDTH * (1 - size * 1.1 / CELL_HEIGHT) * 0.9;
+    for (const text of Array.from(map.querySelectorAll<SVGTextElement>('text.bt-spot-name'))) {
+      text.style.fontSize = size.toFixed(2) + 'px';
+      text.style.strokeWidth = (3 / scale).toFixed(2) + 'px';
+      const line = text.querySelector('tspan');
+      const full = text.dataset.full ?? '';
+      if (!line) continue;
+      line.textContent = full;
+      let letters = Array.from(full);
+      while (letters.length > 2 && line.getComputedTextLength() > room) {
+        letters = letters.slice(0, -1);
+        line.textContent = letters.join('').trimEnd() + '…';
+      }
+    }
+  }
 }
 
 function corner(row: number, column: number): [number, number] {
@@ -186,16 +191,13 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
       const player = data.playerAt(time, row, column);
       const [x, y] = centre(row, column);
       if (player) {
-        // Inside its own spot (Roxanne, 10 Dec: "the name needs to fit in the square"), on a soft rounded shadow.
-        const { lines, size } = nameFit(evenName(player.name));
-        const lineHeight = size * 1.15;
-        const first = y + size * 0.36 - (lines.length - 1) * lineHeight / 2;
-        // A thin halo in a darker shade of the spot's own colour, the way map makers keep labels readable without
-        // blocks (Roxanne, 10 Dec: "look at solutions online").
+        // At a fixed size on screen whatever the map's size, shortened to its spot by fitMapNames once drawn (Roxanne,
+        // 10 Dec: "I need to be able to read those things"); the full name on hover.
+        const name = evenName(player.name);
         const halo = area ? `color-mix(in srgb, ${area.colour}, #0B0E1A 55%)` : '#2A3046';
-        names.push(`<text x="${x.toFixed(1)}" y="${first.toFixed(1)}" text-anchor="middle" style="font-size: ${size.toFixed(1)}px; stroke: ${halo}"` +
-          ` class="bt-spot-name${player.lead ? ' lead' : ''}">` +
-          lines.map((line, index) => `<tspan x="${x.toFixed(1)}" dy="${index ? lineHeight.toFixed(1) : 0}">${escapeForPage(line)}</tspan>`).join('') + '</text>');
+        names.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" dy="0.35em" text-anchor="middle" style="stroke: ${halo}"` +
+          ` data-full="${escapeForPage(name)}" class="bt-spot-name${player.lead ? ' lead' : ''}">` +
+          `<title>${escapeForPage(name)}</title><tspan>${escapeForPage(name)}</tspan></text>`);
       }
     }
   }

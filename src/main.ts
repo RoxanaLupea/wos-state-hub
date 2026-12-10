@@ -1,5 +1,6 @@
 import './ui/tokens.css';
 import './ui/layout.css';
+import { fitMapNames } from './ui/battle-map.ts';
 import { watchSheetDrags } from './ui/sheet-drag.ts';
 import {
   allianceById, allianceFamilyOf, allianceTag, alliancesStillHere, loadAlliances, rememberAlliances, rememberPlaceAlliances,
@@ -6813,6 +6814,9 @@ function startListening(): void {
     window.addEventListener('touchstart', wakeWaysBack, { passive: true });
     window.addEventListener('pointerdown', wakeWaysBack, { passive: true });
     afterEachDraw.push(holdDayNames);
+    // Castle map names at one size on screen, shortened to their spots (battle-map.ts).
+    afterEachDraw.push(fitMapNames);
+    window.addEventListener('resize', fitMapNames);
     // On a narrow phone the date steps down in size until the calendar's line fits.
     const fitToolbar = () => {
       const toolbar = document.querySelector<HTMLElement>('.page > .toolbar');

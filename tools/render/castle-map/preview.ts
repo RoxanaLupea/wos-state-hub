@@ -1,5 +1,5 @@
 // Draws the SvS castle map alone, from a map draft's content, for a picture of it (tools/render/castle-map/shoot.py).
-import { mapOf, mapSvg } from '../../../src/ui/battle-map.ts';
+import { fitMapNames, mapOf, mapSvg } from '../../../src/ui/battle-map.ts';
 import content from './draft.json';
 
 const data = mapOf(content as never, () => null, 1175, 1458);
@@ -11,3 +11,6 @@ data.playerAt = (time, row, column) => {
   return index >= 0 ? { name: names[index], lead: index === 0, empty: false } as never : playerAt(time, row, column);
 };
 document.getElementById('map')!.innerHTML = mapSvg(data, 720, false, null, null);
+
+fitMapNames();
+window.addEventListener('resize', fitMapNames);
