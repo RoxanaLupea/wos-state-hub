@@ -465,16 +465,47 @@ function heroCard(hero: GameHero | null): string {
   const widget = hero.widget > 0
     ? `<span class="reward-tile tile-orange widget">${WIDGET_PLACEHOLDER}<b class="plus plain">+${hero.widget}</b></span>`
     : '<span class="reward-tile tile-none empty widget"></span>';
-  // The widget's name on two lines, broken at the space nearest its middle ("Spirit of / Winterwind").
-  const words = hero.widgetName;
-  const spaces = Array.from(words).map((letter, index) => letter === ' ' ? index : -1).filter(index => index >= 0);
-  const middle = spaces.length ? spaces.reduce((best, index) => Math.abs(index - words.length / 2) < Math.abs(best - words.length / 2) ? index : best) : -1;
-  const widgetName = middle < 0 ? escapeForPage(words) : escapeForPage(words.slice(0, middle)) + '<br>' + escapeForPage(words.slice(middle + 1));
+  // The widget's name on two lines, broken at its first space.
+  const widgetName = escapeForPage(hero.widgetName).replace(' ', '<br>');
   const facts = `<div class="hero-facts"><b class="hero-name">${escapeForPage(hero.name)}</b>` +
     `<span class="hero-level"><i>Lv.</i>${hero.level}</span>${starsOf(hero.star)}` +
     `<span class="hero-widget">${widget}<span class="widget-name">${widgetName}</span></span></div>`;
   return `<div class="hero-card ${troop}">${facts}${picture}` +
     hero.gear.map((piece, index) => gearTile(piece, GEAR_SLOTS[index].picture, troop)).join('') + '</div>';
+}
+
+// The player's own details (Roxanne, 10 Dec): time zone, birthday and languages in three columns, then the hours they
+// prefer to play, on weekdays and at the weekend: the hours they can play as the wide band over 24 hours in their own
+// time, their ideal hours inside it. Read from the account (time_zone, birthday, languages, preferred_times); the
+// section shows only once something is set.
+interface PlayTimes { can: [number, number]; ideal: [number, number] }
+const INFO_ICONS = {
+  zone: 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',
+  birthday: 'M4 20h16v-7H4zM12 13V9M12 6.5c1-1 1-2 0-3-1 1-1 2 0 3zM4 16.5c2.5 1.5 5.5 1.5 8 0s5.5-1.5 8 0',
+  languages: 'M4 5h16v11H9l-5 4z'
+};
+function infoItem(label: string, value: string, icon: string): string {
+  return `<div class="info-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon}"/></svg>` +
+    `<span><i>${label}</i><b>${escapeForPage(value)}</b></span></div>`;
+}
+function timesBand(label: string, times: PlayTimes | undefined): string {
+  if (!times) return '';
+  const span = (range: [number, number]) => `left:${range[0] / 24 * 100}%;width:${(range[1] - range[0]) / 24 * 100}%`;
+  return `<div class="pt-row"><span class="pt-label">${label}</span><div class="pt-track"><i class="can" style="${span(times.can)}"></i>` +
+    `<i class="ideal" style="${span(times.ideal)}"></i></div><span class="pt-hours">${times.ideal[0]}:00 – ${times.ideal[1]}:00</span></div>`;
+}
+function personSection(account: Row): string {
+  const zone = account.time_zone ? String(account.time_zone) : '';
+  const birthday = account.birthday ? String(account.birthday) : '';
+  const languages = Array.isArray(account.languages) ? (account.languages as unknown[]).map(String).join(', ') : '';
+  const times = (account.preferred_times ?? {}) as { weekdays?: PlayTimes; weekend?: PlayTimes };
+  if (!zone && !birthday && !languages && !times.weekdays && !times.weekend) return '';
+  const info = (zone ? infoItem('Time zone', zone, INFO_ICONS.zone) : '') + (birthday ? infoItem('Birthday', birthday, INFO_ICONS.birthday) : '') +
+    (languages ? infoItem('Languages', languages, INFO_ICONS.languages) : '');
+  const bands = timesBand('Weekdays', times.weekdays) + timesBand('Weekend', times.weekend);
+  return `<section class="person"><h2>Player</h2><div class="info">${info}</div>` +
+    (bands ? `<h3>Preferred times</h3>${bands}<div class="pt-scale"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>` : '') +
+    '</section>';
 }
 
 // The Arena team: a card per hero, one under another, the five places always shown. On a
@@ -636,7 +667,7 @@ export function playerProfile(options: ProfileOptions): string {
   // stages on the right, and the Arena team in the side column; on a phone one under another, the Arena team after
   // the troops (Roxanne, 10 Dec).
   return `<div class="pp"${colour ? ` style="--ally: ${escapeForPage(colour)}"` : ''}>${header}${bar}<div class="body">` +
-    `<div class="half left">${troopsSection(options, game)}</div>${arenaSection(game, options.arenaOpen)}` +
+    `<div class="half left">${personSection(account)}${troopsSection(options, game)}</div>${arenaSection(game, options.arenaOpen)}` +
     `<div class="half right">${boardsSection(boards, options.labyrinthOpen)}</div>` +
     `</div>${freshLine(game, id, options.now, 'end')}</div>`;
 }
