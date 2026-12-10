@@ -1644,21 +1644,6 @@ function predictionsControlsMarkup(): string {
   return options ? predictionsControls(options) : '';
 }
 
-// The SvS being played, from the start of its Matchmaking to the end of its Field Triage, by the date its results are
-// kept under (its Battle day).
-function svsRunNow(): string | null {
-  const now = nowMinute();
-  const today = todayNumber();
-  const nearby = runsBetween(today - 14, today + 14);
-  const matchmaking = nearby.filter(one => one.eventTypeId === 'svs-matchmaking' && one.startMinute <= now)
-    .sort((left, right) => right.startMinute - left.startMinute)[0];
-  if (!matchmaking) return null;
-  const triage = nearby.filter(one => one.eventTypeId === 'svs-triage' && one.startMinute >= matchmaking.startMinute)
-    .sort((left, right) => left.startMinute - right.startMinute)[0];
-  if (!triage || triage.endMinute <= now) return null;
-  return resultRunDate(matchmaking, nearby);
-}
-
 // The last SvS whose Matchmaking has started, by the date its results are kept under: Side by side keeps its opponent
 // until the next Matchmaking (Roxanne, 10 Dec: "side by side will display the last state until the new matchmaking").
 function lastSvsRun(): string | null {
@@ -4303,6 +4288,21 @@ function handleAvailabilityClick(target: HTMLElement): boolean {
 
 // The next Sunfire Castle of an SvS, for its Plan and Battle map: planning can start before the
 // preparation days, so this is the next castle not over yet.
+// The last SvS's Sunfire Castle, while no Matchmaking has started since: Attendance and Plan keep showing it until the
+// next SvS's Matchmaking, as Side by side keeps its opponent (Roxanne, 10 Dec: "you should show the former plans if
+// there were any", "same for attendance").
+function previousSvsCastle(): { battleDate: string; day: number } | null {
+  const now = nowMinute();
+  const today = Math.floor(now / MINUTES_PER_DAY);
+  const runs = runsBetween(today - 60, today + 1);
+  const latest = (eventTypeId: string) => runs.filter(one => one.eventTypeId === eventTypeId && one.startMinute <= now)
+    .sort((left, right) => right.startMinute - left.startMinute)[0];
+  const castle = latest('castle-battle');
+  const matchmaking = latest('svs-matchmaking');
+  if (!castle || castle.endMinute > now || (matchmaking && matchmaking.startMinute > castle.startMinute)) return null;
+  return { battleDate: textFromDay(castle.startDay), day: castle.startDay };
+}
+
 function svsBattleDay(): { battleDate: string; day: number } | null {
   const now = nowMinute();
   const today = Math.floor(now / MINUTES_PER_DAY);
@@ -4313,10 +4313,10 @@ function svsBattleDay(): { battleDate: string; day: number } | null {
 
 // SvS > Plan and Battle map (Roxanne, 3 Dec), drawn by src/ui/battle-planning.ts.
 function battlePageMarkup(which: 'plan' | 'map'): string {
-  const battle = svsBattleDay();
+  const battle = previousSvsCastle() ?? svsBattleDay();
   if (!battle) return '<div class="work-page"><p class="work-empty">No Sunfire Castle is coming up.</p></div>';
   const main = person ? myGameAccounts().find(one => one.kind === 'main') : undefined;
-  const runDate = svsRunNow();
+  const runDate = lastSvsRun();
   const context: BattleContext = {
     battleDate: battle.battleDate, dayStart: battle.day * MINUTES_PER_DAY, now: nowMinute(),
     userId: person?.userId ?? '', userName: main ? barAccountOf(main).name : person?.loginName ?? '',
@@ -4334,7 +4334,7 @@ function battlePageMarkup(which: 'plan' | 'map'): string {
 // SvS > Attendance: everyone's answers for the castle under way, read once and again after an answer.
 const attendanceLines = new Map<string, AttendanceLine[] | 'reading'>();
 function attendanceMarkup(): string {
-  const castle = svsCastle();
+  const castle = svsCastle() ?? previousSvsCastle();
   if (!castle) return '<div class="work-page inv inset att"><p class="empty">Attendance opens on the first day of preparation.</p></div>';
   const lines = attendanceLines.get(castle.battleDate);
   if (!lines && person) {

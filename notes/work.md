@@ -125,8 +125,8 @@ file whenever something here changes. She tells you what to do next; do only tha
   dates at its edges on the phone either. The way back is one 4.5rem pill everywhere, phone included.
   Event switching: admins, owner and R4s have SvS, Tyrant and TAL as their own tabs in the top bar, in time order, the
   ones not running now a little dim (her, 15:44: "just add the 3 events on the top bar for them"; the arrows and swipe
-  of 15:29 taken out); everyone else sees only the current event. Side by side keeps the last SvS opponent until the
-  next matchmaking. Still on the 12 columns: State's Results and Leaderboards, the rest.
+  of 15:29 taken out); everyone else sees only the current event. Side by side, Attendance and Plan keep the last SvS
+  until the next matchmaking (her, 10 Dec). NEXT: SvS onto the 18 columns, shown with the grid drawn. Still on the 12 columns: State's Results and Leaderboards, the rest.
   10 Dec, 13:30:
   PROFILE is on the preview (her: "The profile is the profile on the preview"), merged from profile-design.
   Since 04:30, on the preview: hero cards carry the 52 widget pictures (public/images/heroes/widgets/, trimmed with
