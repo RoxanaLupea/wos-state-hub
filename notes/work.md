@@ -112,7 +112,13 @@ file whenever something here changes. She tells you what to do next; do only tha
   monitor. NEXT: the review's 9 points, each fixed once at the one size, and its open question on the calendar's
   way back; then the top bar's width, Fortress Phase's side cards cut on the laptop. The review's 9 points and its open question on the
   calendar's way back come after.
-  WHERE IT STANDS, 10 Dec, 13:30 (read this first; the blocks under it are older).
+  WHERE IT STANDS, end of the chat of 10 Dec, 14:10 (read this first; the blocks under it are older).
+  RELEASED 10 Dec: everything that was on the preview (profile, Player info, tile outline, Fortress Season on the
+  phone), and the Timeline speed fix (layout-predictions.ts placeSnapMarks read each date's place between adding
+  marks: 40 full layouts, 2.7 s; now 0.8 s, timed in her Chrome on the real data). main and preview are equal.
+  Still slow-ish: Timeline and Invites about 0.8 s (Timeline is about 21,000 elements, every range of 40 dates).
+  Nothing in progress; next is hers to say.
+  10 Dec, 13:30:
   PROFILE is on the preview (her: "The profile is the profile on the preview"), merged from profile-design.
   Since 04:30, on the preview: hero cards carry the 52 widget pictures (public/images/heroes/widgets/, trimmed with
   tools/images/trim-transparent.py), widget name on 2 rows + "Lv. N" under it; on the phone stars on the name's row
