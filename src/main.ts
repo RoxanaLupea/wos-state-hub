@@ -87,7 +87,7 @@ import { EDIT_ICON, allianceTimeForm, dateChangeForm, editButton, fortForm, penc
 import { deleteRow, loadRows, saveRow, type Row } from './data/records.ts';
 import { removeGameAccount, saveGameAccount, setGameAccountKinds } from './data/player-profile.ts';
 import {
-  accountColour, accountMenu, accountQuestion, playerProfile, deviceZone, halfHourText, type PersonDetails, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS, withRoster,
+  accountColour, accountMenu, accountQuestion, playerProfile, deviceZone, type PersonDetails, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS, withRoster,
   type AllianceMove, type BarAccount, type BoardEntry, type GameRead, type LookUpState, type RosterEntry, type SkillLevels, type TroopKind
 } from './ui/player-profile.ts';
 import { askComparison, askGameRefresh, lookUpGameAccount, readComparison, readGamePlayers, readGameRosters, readPlayerAlliances, readStateBoards, readStateRanks, readSkillLevels, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
@@ -4782,6 +4782,17 @@ function personFormClick(target: HTMLElement): boolean {
       playerDraft.birthday = month && day ? `${month}-${day}` : null;
       playerDraft.birthday_part = month && day ? null : `${month}-${day}`;
     }
+    // An hour picked for a range (weekdays.can.0 = weekdays' can-play from): kept in order, from never after until.
+    const hourField = /^(weekdays|weekend)\.(can|ideal)\.([01])$/.exec(field);
+    if (hourField) {
+      const [, kind, range, side] = hourField;
+      const times = JSON.parse(JSON.stringify(draftValue('preferred_times', 'person') ?? {})) as Record<string, Record<string, [number, number]>>;
+      for (const one of ['weekdays', 'weekend']) times[one] = { can: times[one]?.can ?? [18, 23], ideal: times[one]?.ideal ?? [19, 22] };
+      const pair = times[kind][range];
+      pair[Number(side)] = Number(value);
+      if (pair[0] > pair[1]) pair[side === '0' ? 1 : 0] = Number(value);
+      playerDraft.preferred_times = times;
+    }
     if (field === 'languages') {
       // Many languages can be picked: the list stays open, each one switches on and off.
       const now = (draftValue('languages', 'person') as string[] | null) ?? [];
@@ -4794,31 +4805,6 @@ function personFormClick(target: HTMLElement): boolean {
   // A click anywhere else closes an open list.
   if (personPickOpen && !target.closest('.person-pick')) { personPickOpen = null; draw(); }
   return false;
-}
-
-// A slider moved: its range kept in order, written to the draft and shown at once, without drawing the page again (so the
-// handle stays under the finger).
-function personSliderInput(target: HTMLElement): void {
-  const key = target.dataset.personSlider;
-  if (!key || !(target instanceof HTMLInputElement)) return;
-  const [kind, range, side] = key.split('.') as ['weekdays' | 'weekend', 'can' | 'ideal', '0' | '1'];
-  const times = JSON.parse(JSON.stringify(draftValue('preferred_times', 'person') ?? {})) as Record<string, Record<string, [number, number]>>;
-  const day = times[kind] ?? (times[kind] = { can: [18, 23], ideal: [19, 22] });
-  const pair = (day[range] ?? (range === 'can' ? [18, 23] : [19, 22])) as [number, number];
-  let value = Number(target.value);
-  if (side === '0') value = Math.min(value, pair[1]); else value = Math.max(value, pair[0]);
-  target.value = String(value);
-  pair[Number(side)] = value;
-  day[range] = pair;
-  if (!times.weekdays) times.weekdays = { can: [18, 23], ideal: [19, 22] };
-  if (!times.weekend) times.weekend = { can: [18, 23], ideal: [19, 22] };
-  playerDraft.preferred_times = times;
-  const slider = target.closest('.person-slider');
-  const fill = slider?.querySelector<HTMLElement>('.person-slider-fill');
-  if (fill) { fill.style.left = pair[0] / 24 * 100 + '%'; fill.style.width = (pair[1] - pair[0]) / 24 * 100 + '%'; }
-  const hours = slider?.querySelector<HTMLElement>('.person-slider-hours');
-  if (hours) hours.textContent = `${halfHourText(pair[0])} – ${halfHourText(pair[1])}`;
-  refreshSaveButton('person');
 }
 
 // The foundry power of the character the player is on, with when it was set, so the page
@@ -6161,7 +6147,6 @@ async function start(): Promise<void> {
     document.addEventListener('pointerdown', battlePointerDown);
     document.addEventListener('submit', handleSubmits);
     document.addEventListener('input', filterPlayerTyping);
-    document.addEventListener('input', event => { if (event.target instanceof HTMLElement) personSliderInput(event.target); });
     document.addEventListener('input', event => { if (event.target instanceof HTMLElement) handleTimesTyping(event.target); });
     // Showdown's bars, horns and total follow its points as they are typed.
     document.addEventListener('input', event => {
