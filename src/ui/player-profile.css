@@ -126,13 +126,8 @@
 .pp .art { width: 3.75rem; height: 3.75rem; position: relative; display: flex; align-items: center; justify-content: center; flex: none; }
 .pp .art.troop .p { height: 3.75rem; }
 .pp .art.troop .fc { position: absolute; top: 1px; left: -3px; height: 1.5rem; filter: drop-shadow(0 0.125rem 0.1875rem rgba(0,0,0,.5)); }
-/* Troop names in capitals above the pictures, as the titles of their columns: a little
-   larger than the tier line under the picture. */
+/* Troop names in capitals above the pictures, as the titles of their columns. */
 .pp .tname { font-size: 0.75rem; display: block; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; line-height: 1; white-space: nowrap; color: var(--text); }
-.pp .detail { font-size: 0.6875rem; font-weight: 700; white-space: nowrap; line-height: 1.2; }
-.pp .detail .q { color: var(--text-faint); }
-.pp .detail .s { color: var(--text); }
-.pp .troops .detail .q + .s::before { content: ' · '; color: var(--text-faint); }
 .pp .nodata { margin: 0; font-size: 0.8125rem; font-weight: 600; color: var(--text-faint); }
 
 /* The game's hero card: a tall card, light orange at the top to deeper orange at the
@@ -153,7 +148,6 @@
 .pp .art.hero .stars svg { width: 0.6875rem; height: 0.6875rem; }
 .pp .art.hero .stars .on { fill: #6FD9F6; stroke: #1F4D7A; stroke-width: .8; }
 .pp .art.hero .stars .off { fill: #A8683A; }
-.pp .arena .detail { font-size: 0.625rem; }
 
 /* "Update skill level" after the title, centred on its capitals, taking no height from
    the title line: the edit icon, then the words in normal letters. The icon's stroke
@@ -183,35 +177,16 @@
     color-mix(in srgb, var(--notice-red) 80%, #000000) 100%);
   box-shadow: 0 0 0.3125rem color-mix(in srgb, var(--notice-red) 60%, transparent), inset 0 0 0 .5px rgba(255, 255, 255, .25); }
 
-/* Setting the skill levels, in the same space as the troops: each picture shrinks under
-   its name, still centred (its place keeps its size, so nothing below moves), the tier
-   makes way, and the levels show under the picture, one under the other: None, Lvl. 1,
-   Lvl. 2, Lvl. 3, as words, the picked one bold in the purple-into-white of "Update skill
-   level", the others quiet. A troop that is not Exalted shows its tier there instead.
-   The pictures shrink once when editing opens and grow back once when it closes. */
-.pp .troops { --art-h: 3.75rem; --shrink: .4; --pick-gap: 0.25rem; }
-.pp .troops .slot { position: relative; }
-.pp .troops .art.troop { transform-origin: 50% 0; }
-.pp .troops.open .art.troop { transform: scale(var(--shrink)); }
-.pp .troops.open .item > .detail { visibility: hidden; }
-.pp .troops.opening .art.troop { animation: troop-shrink .3s ease both; }
-.pp .troops.opening .pick { animation: pick-in .25s .12s ease both; }
-.pp .troops.opening .edit-actions { animation: words-in .25s .12s ease both; }
-.pp .troops.closing .art.troop { animation: troop-grow .3s ease both; }
-.pp .troops.closing .item > .detail { animation: words-in .25s .12s ease both; }
-@keyframes troop-shrink { from { transform: scale(1); } to { transform: scale(var(--shrink)); } }
-@keyframes troop-grow { from { transform: scale(var(--shrink)); } to { transform: scale(1); } }
-@keyframes pick-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes words-in { from { opacity: 0; } to { opacity: 1; } }
-.pp .pick { position: absolute; left: 0; right: 0; top: calc(var(--art-h) * var(--shrink) + var(--pick-gap));
-  display: flex; flex-direction: column; align-items: center; gap: 1px; }
-.pp .pick.plain { display: block; text-align: center; font-size: 0.6875rem; font-weight: 700; color: var(--text-faint); white-space: nowrap; }
-.pp .lvl { height: 0.75rem; padding: 0 0.5rem; border: none; background: none; font: inherit; font-size: 0.65625rem; font-weight: 700;
-  line-height: 0.75rem; white-space: nowrap; color: var(--text-faint); cursor: pointer; }
-@media (hover: hover) { .pp .lvl:hover { color: var(--text); } }
-.pp .lvl.on { font-weight: 800; color: var(--text); }
-.pp .lvl.on { background: linear-gradient(90deg, color-mix(in srgb, var(--ally) 55%, var(--text)), var(--text));
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+/* The skill hexagon on the troop's picture: the lists' hexagon picture (invites.css), grown with the picture as the
+   FC badge is (1.5 times on the phone, 2.75 on a computer), on the corner across from it. */
+.pp .art.troop .sk { left: -3px; bottom: 1px; width: 1.21875rem; height: 1.359375rem; }
+/* Setting the skill levels the way an account's kind is set: the Exalted troops are the choices, the picked one
+   in full and the others faint; a troop that is not Exalted cannot be set and stays fainter. The line under the
+   pictures is the account kind's line (.kind-line). */
+.pp .troops .item.choice { padding: 0; border: none; background: none; font: inherit; color: inherit; cursor: pointer; }
+.pp .troops.editing .item.choice:not(.picked) { opacity: .55; }
+.pp .troops.editing .item.fixed { opacity: .3; }
+@media (hover: hover) { .pp .troops.editing .item.choice:not(.picked):hover { opacity: .8; } }
 /* Cancel and Save on the title line, where "Update skill level" was, drawn the same way:
    a line icon (a cross, a tick) with a soft glow, then the word, both running from a tint
    into white, red for Cancel and green for Save. Save is dimmed until there is something
@@ -326,9 +301,6 @@
    under the whole line; Updated and Refresh at the top right under the badge. */
 /* A profile shown in a card beside a list (the Invites page) keeps the phone's layout. */
 @media (min-width: 900px) {
-  .pp:where(:not(.in-card)) .troops { --art-h: var(--troop); --shrink: .6; --pick-gap: 0.5rem; }
-  .pp:where(:not(.in-card)) .pick { gap: 0.1875rem; }
-  .pp:where(:not(.in-card)) .lvl { height: 1rem; font-size: 0.8125rem; line-height: 1rem; }
   .pp:where(:not(.in-card)) .quiet, .pp:where(:not(.in-card)) .kind-pick { font-size: 0.84375rem; }
   .pp:where(:not(.in-card)) { --edge: 2rem; --pic: 10rem; max-width: 73.75rem; padding-top: 2.5rem; padding-bottom: 3rem; }
   .pp:where(:not(.in-card)) .chief { column-gap: 1.625rem; }
@@ -408,6 +380,7 @@
   .pp:where(:not(.in-card)) .art.troop { width: calc(var(--troop) * 120 / 147); height: var(--troop); }
   .pp:where(:not(.in-card)) .art.troop .p { height: var(--troop); }
   .pp:where(:not(.in-card)) .art.troop .fc { height: 2.75rem; top: 0.25rem; left: -4px; }
+  .pp:where(:not(.in-card)) .art.troop .sk { left: -4px; bottom: 0.25rem; width: 2.234375rem; height: 2.4921875rem; }
   .pp:where(:not(.in-card)) .troops .tname { height: 0.9375rem; font-size: 0.9375rem; line-height: 0.9375rem; }
   .pp:where(:not(.in-card)) .art.hero { width: 100%; height: var(--row); }
   .pp:where(:not(.in-card)) .art.hero .hlv { font-size: 0.9375rem; bottom: 1.625rem; -webkit-text-stroke-width: 0.1875rem; }
@@ -415,7 +388,6 @@
   .pp:where(:not(.in-card)) .art.hero .stars svg { width: 1.0625rem; height: 1.0625rem; }
   .pp:where(:not(.in-card)) .art.hero .cm-badge { width: 1.5rem; height: 1.5rem; top: 0.3125rem; left: 0.3125rem; border-radius: 0.4375rem; }
   .pp:where(:not(.in-card)) .art.hero .cm { height: 1rem; }
-  .pp:where(:not(.in-card)) .detail, .pp:where(:not(.in-card)) .arena .detail { font-size: 0.8125rem; }
   /* On a computer the nine boards are one line in their three groups (owner, 25 Nov): the
      boards of a group the same distance apart, edge to edge, and the groups spread evenly
      over the width. */

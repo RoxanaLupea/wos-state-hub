@@ -1836,7 +1836,7 @@ function inviteProfileMarkup(invite: Invite): string {
     account: { in_game_id: id }, game, countedIn: null, move: null, stateBoards: stateBoards.get(id) ?? {},
     alliances: alliancesStillHere(alliances), homeState: Number(STATE_NUMBER), now: Date.now(), others: [],
     kindsEditing: null, ownAccount: false, foundryEditing: null, foundryDue: false, labyrinthOpen,
-    skills: invite.skills, skillDraft: {}, editingTroops: false, troopsMotion: null, troopsChanged: false, skillsDue: false
+    skills: invite.skills, skillDraft: {}, editingTroops: false, pickedTroop: null, troopsChanged: false, skillsDue: false
   }).replace('<div class="pp"', '<div class="pp in-card"');
 }
 
@@ -4542,18 +4542,16 @@ function shownAccountRow(): Row | null {
 }
 
 // Whether the troops were open for editing the last time the page was drawn.
-let troopsWereOpen = false;
+// While setting the skill levels: the Exalted troop tapped last.
+let pickedTroop: TroopKind | null = null;
 
 function profileOptions(): ProfileOptions | null {
   const row = person && openListed !== 'new' ? shownAccountRow() : null;
   if (!row) return null;
   const id = String(row.in_game_id ?? '');
   const own = row.kind !== 'farm';
-  // The troops shrink once when editing opens and grow back once when it closes; any
-  // other drawing keeps them as they are.
   const editingTroops = own && playerEditing.has('troops');
-  const troopsMotion = editingTroops === troopsWereOpen ? null : editingTroops ? 'opening' : 'closing';
-  troopsWereOpen = editingTroops;
+  if (!editingTroops) pickedTroop = null;
   const skillDraft: SkillLevels = {};
   for (const [kind] of TROOP_KINDS) {
     const value = draftValue(kind + '_skill_level', 'troops');
@@ -4571,7 +4569,7 @@ function profileOptions(): ProfileOptions | null {
       changed: partHasChanges('kinds'), picked: pickedCharacter, removing: removingCharacter
     } : null,
     ownAccount: own, skills: skillsOf(id), skillDraft,
-    editingTroops: editingTroops, troopsMotion,
+    editingTroops: editingTroops, pickedTroop,
     troopsChanged: partHasChanges('troops') || levelsToConfirm('troops'),
     skillsDue: own && skillsNeedALook(row), labyrinthOpen,
     foundryEditing: own && playerEditing.has('foundry') ? {
@@ -5037,9 +5035,16 @@ function handlePlayerPicks(target: HTMLElement): boolean {
     leaveParts([part], () => { playerEditing.delete(part); draw(); });
     return true;
   }
+  const troopSelect = target.closest<HTMLElement>('[data-troop-select]');
+  if (troopSelect) {
+    // Which Exalted troop the level line under the pictures sets.
+    pickedTroop = troopSelect.dataset.troopSelect as TroopKind;
+    draw();
+    return true;
+  }
   const troopPick = target.closest<HTMLElement>('[data-troop-pick]');
   if (troopPick) {
-    // The skill level of an Exalted troop: None (0) or Lvl. 1 to 3.
+    // The skill level of an Exalted troop: Lvl. 0 to 3 (not set is not a level).
     const [kind, , value] = (troopPick.dataset.troopPick as string).split('|');
     playerDraft[kind + '_skill_level'] = Number(value);
     draw();

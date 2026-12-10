@@ -6,6 +6,7 @@
 // The game's data is read by the database (supabase/game-refresh.sql, fresh-reads.sql); a
 // refresh can be asked once the game was last read over an hour ago.
 import { EDIT_ICON } from './edit-forms.ts';
+import { skillBadge } from './invite-row.ts';
 
 // The edit icon while something is out of date, red into white. Its colour has a name of
 // its own: an icon's colour is set by the first icon of that name on the page, so the
@@ -350,11 +351,12 @@ const SAVE_ICON = lineIcon('save-icon-colour', 'M4.5 12.5l5 5L19.5 6.5');
 const NEUTRAL_CANCEL_ICON = lineIcon('cancel-neutral-colour', 'M6 6l12 12M18 6L6 18');
 const BIN_ICON = lineIcon('bin-icon-colour', 'M4 7h16M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10.2 11v5M13.8 11v5');
 
-// Troops: the three troop types centred in their columns, each type's name above its tier portrait (FC badge on the corner), its tier
-// under it ("T10", "Helios", "Exalted · Lvl. 3"). "Update skill level" beside the title
-// opens the skill levels in the same space: the pictures shrink under their names and each
-// Exalted troop's levels show under its picture, one under the other, with a quiet Cancel
-// and Save on the title line.
+// Troops: the three troop types centred in their columns, each type's name above the game's tier picture (the tier is
+// in its Roman numerals), the FC badge on one corner and the skill hexagon on the other, the same as in every list
+// (Roxanne, 9 Dec: the row under the pictures goes, "we're gonna include that in the logo"). "Update skill level"
+// beside the title sets the levels the way an account's kind is set: tap an Exalted troop, then pick its level on
+// the line under the pictures (Roxanne, 9 Dec: "let me pick the troop skill like I'm picking the farm alt whatever
+// thing ... Just one type of selection"), with a quiet Cancel and Save on the title line.
 function troopsSection(options: ProfileOptions, game: GameRead | null): string {
   const kinds = TROOP_KINDS.filter(([kind]) => game?.troops[kind]);
   if (!game || kinds.length === 0) {
@@ -362,34 +364,38 @@ function troopsSection(options: ProfileOptions, game: GameRead | null): string {
   }
   const exalted = kinds.filter(([kind]) => (game.troops[kind]?.tier ?? 0) >= 12);
   const editing = options.editingTroops;
+  // While editing, the troop being set: the one tapped, else the first Exalted troop.
+  const picked = editing ? (exalted.find(([kind]) => kind === options.pickedTroop) ?? exalted[0]) : undefined;
   const items = kinds.map(([kind, label]) => {
     const troop = game.troops[kind] as GameTroop;
-    const [file, word] = troop.tier >= 12 ? ['exalted', 'Exalted'] : troop.tier === 11 ? ['helios', 'Helios'] : ['t' + troop.tier, 'T' + troop.tier];
-    const skill = options.skills[kind];
-    const detail = `<span class="q">${word}</span>` + (troop.tier >= 12 && skill ? `<span class="s">Lvl. ${skill}</span>` : '');
-    // While editing: the levels of an Exalted troop, one under the other, or the tier of
-    // any other troop, under the shrunken picture.
-    let pick = '';
-    if (editing && troop.tier >= 12) {
-      const level = options.skillDraft[kind] ?? null;
-      pick = '<div class="pick">' + [0, 1, 2, 3].map(value =>
-        `<button type="button" class="lvl${level === value ? ' on' : ''}" data-troop-pick="${kind}|skill|${value}" aria-pressed="${level === value}">` +
-        `${value ? 'Lvl. ' + value : 'None'}</button>`).join('') + '</div>';
-    } else if (editing) pick = `<span class="pick plain">${word}</span>`;
-    // The name above the picture; the picture and, while editing, the levels in one place.
-    return `<div class="item"><span class="tname">${label}</span><div class="slot"><div class="art troop">` +
-      `<img class="p" src="${imageUrl('troops/' + kind + '-' + file)}" alt="">` +
-      (troop.fc ? `<img class="fc" src="${imageUrl('troops/fc' + troop.fc)}" alt="FC${troop.fc}">` : '') + `</div>${pick}</div>` +
-      `<span class="detail">${detail}</span></div>`;
+    const file = troop.tier >= 12 ? 'exalted' : troop.tier === 11 ? 'helios' : 't' + troop.tier;
+    const level = editing ? options.skillDraft[kind] : options.skills[kind];
+    const art = `<div class="art troop"><img class="p" src="${imageUrl('troops/' + kind + '-' + file)}" alt="">` +
+      (troop.fc ? `<img class="fc" src="${imageUrl('troops/fc' + troop.fc)}" alt="FC${troop.fc}">` : '') +
+      skillBadge(troop.tier >= 12 ? level : null) + '</div>';
+    const name = `<span class="tname">${label}</span>`;
+    if (!editing) return `<div class="item">${name}${art}</div>`;
+    // While editing an Exalted troop is a choice, the picked one in full; the others cannot be set and stay faint.
+    if (troop.tier < 12) return `<div class="item fixed">${name}${art}</div>`;
+    const isPicked = picked?.[0] === kind;
+    return `<button type="button" class="item choice${isPicked ? ' picked' : ''}" data-troop-select="${kind}" aria-pressed="${isPicked}">${name}${art}</button>`;
   }).join('');
-  // The section's state for the animation: opening and closing play once, open stays.
-  const state = editing ? (options.troopsMotion === 'opening' ? ' open opening' : ' open') : options.troopsMotion === 'closing' ? ' closing' : '';
   if (editing) {
     // Cancel and Save drawn like "Update skill level": a line icon running from its tint
     // into white, with a soft glow, then the word.
     const actions = `<span class="edit-actions"><button type="button" class="quiet cancel" data-cancel-part="troops">${CANCEL_ICON}<span class="words">Cancel</span></button>` +
       `<button type="button" class="quiet confirm" data-player-save="troops"${options.troopsChanged ? '' : ' disabled'}>${SAVE_ICON}<span class="words">Save</span></button></span>`;
-    return `<section class="troops${state}"><h2>Troops${actions}</h2><div class="items three">${items}</div>` +
+    // The line under the pictures: the picked troop's name and its levels, drawn as the account kind's line.
+    let line = '';
+    if (picked) {
+      const [kind, label] = picked;
+      const level = options.skillDraft[kind] ?? null;
+      const picks = [0, 1, 2, 3].map(value =>
+        `<button type="button" class="kind-pick${level === value ? ' on' : ''}" role="radio" data-troop-pick="${kind}|skill|${value}"` +
+        ` aria-checked="${level === value}"><span class="mark"></span>Lvl. ${value}</button>`).join('');
+      line = `<div class="kind-line"><span class="kind-name">${label}</span><div class="kind-picks" role="radiogroup" aria-label="${label}">${picks}</div></div>`;
+    }
+    return `<section class="troops editing"><h2>Troops${actions}</h2><div class="items three">${items}</div>${line}` +
       '<small class="player-note" data-note-for="troops"></small></section>';
   }
   // Only the skill levels of Exalted troops are set here, so "Update skill level" shows
@@ -400,11 +406,11 @@ function troopsSection(options: ProfileOptions, game: GameRead | null): string {
   // pencil across it, drawn in one stroke that runs from a colour into white (see .remind).
   const update = canUpdate ? `<button type="button" class="remind${options.skillsDue ? ' due' : ''}" data-player-edit="troops">` +
     `${options.skillsDue ? DUE_EDIT_ICON : EDIT_ICON}<span><span class="words">Update skill level</span></span></button>` : '';
-  return `<section class="troops${state}"><h2>Troops${update}</h2><div class="items three">${items}</div></section>`;
+  return `<section class="troops"><h2>Troops${update}</h2><div class="items three">${items}</div></section>`;
 }
 
 // The Arena team: the game's own hero cards, with the level written on the card over the
-// stars, and "Widget Lvl. 10" under each.
+// stars.
 function arenaSection(game: GameRead | null): string {
   if (!game || game.heroes.length === 0) return '<section class="arena"><h2>Arena team</h2><p class="nodata">The game data has no heroes for this chief.</p></section>';
   const heroes = game.heroes.map(hero => {
@@ -413,9 +419,9 @@ function arenaSection(game: GameRead | null): string {
     // The game's card carries its own class badge; the drawn card gets the game's icon.
     const art = card ? `<img class="hp" src="${imageUrl('heroes/cards/' + card)}" alt="">`
       : HEAD + (classFile ? `<span class="cm-badge"><img class="cm" src="${imageUrl('troops/' + classFile + '-class')}" alt="${escapeForPage(hero.troopClass)}"></span>` : '');
-    const widget = hero.widget ? `<span class="q">Widget</span> <span class="s">Lvl. ${hero.widget}</span>` : '<span class="q">–</span>';
+    // No widget level under the cards for now (Roxanne, 9 Dec: "until I actually have time to give you the gear").
     return `<div class="item"><div class="art hero${card ? ' known' : ''}">${art}` +
-      `<span class="hlv">Lv. ${hero.level}</span>${starsOf(hero.star)}</div><span class="detail">${widget}</span></div>`;
+      `<span class="hlv">Lv. ${hero.level}</span>${starsOf(hero.star)}</div></div>`;
   }).join('');
   return `<section class="arena"><h2>Arena team</h2><div class="items five">${heroes}</div></section>`;
 }
@@ -508,8 +514,8 @@ export interface ProfileOptions {
   skills: SkillLevels;
   skillDraft: SkillLevels;
   editingTroops: boolean;
-  // Whether the troops are just opening or closing for editing (the animation plays once).
-  troopsMotion: 'opening' | 'closing' | null;
+  // While setting the skill levels, the Exalted troop tapped last (the first one until then).
+  pickedTroop: TroopKind | null;
   troopsChanged: boolean;
   // Whether the skill levels are out of date: never set or not changed for over a month,
   // with one under Lvl. 3. "Update skill level" then carries a red dot.
@@ -819,6 +825,4 @@ export function fitPlayerPage(root: ParentNode = document): void {
     const who = page.querySelector<HTMLElement>('.chief .who');
     if (who) page.style.setProperty('--who-height', who.offsetHeight + 'px');
   }
-  const heroLines = Array.from(root.querySelectorAll<HTMLElement>('.pp .arena .detail'));
-  if (heroLines.length) shrinkTogether(heroLines, (heroLines[0].parentElement as HTMLElement).getBoundingClientRect().width, 8);
 }
