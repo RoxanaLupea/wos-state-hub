@@ -813,6 +813,10 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 ## Waiting on her
 
+- Ace admin (her, 10 Dec): make Ace (178408442) admin when she says he has signed in and linked that ID; then he
+  appoints alliance managers on the Roles page (admins already can). R4s to change every fort (her, 10 Dec: "every
+  fort"); open: R4s also make and publish season drafts, or only change forts directly. Straight to the live site,
+  not the preview (her, 10 Dec: the preview "is something i ask for").
 - Artisan's Trove Charms (2 Dec): all 5 packs × 3 versions live from her 15 screenshots, with her crates and blue
   chests. The 5 crates are also Dawn of Wisdom's last item (her, 2 Dec); their name is not seen.
 - Cut twice, or already pictured? (asked 2 Dec; her, 2 Dec: she needs to see them, so it waits for a review of all
