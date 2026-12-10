@@ -561,7 +561,8 @@ function personSection(account: Row, options: ProfileOptions): string {
     ? `<span class="edit-actions"><button type="button" class="quiet cancel" data-cancel-part="person">${CANCEL_ICON}<span class="words">Cancel</span></button>` +
       `<button type="button" class="quiet confirm" data-player-save="person"${options.personEditing.changed ? '' : ' disabled'}>${SAVE_ICON}<span class="words">Save</span></button></span>`
     : `<button type="button" class="remind" data-player-edit="person">${EDIT_ICON}<span><span class="words">Edit</span></span></button>`;
-  const title = `<h2>${foldTitle('person', 'Player')}${own ? actions : ''}</h2>`;
+  // While editing, the title is plain, without the arrow, as Troops' is: a part is not folded away mid-edit.
+  const title = `<h2>${own && options.personEditing ? 'Player' : foldTitle('person', 'Player')}${own ? actions : ''}</h2>`;
   if (own && options.personEditing) {
     const details = options.personEditing.values;
     const open = options.personEditing.openPick;
