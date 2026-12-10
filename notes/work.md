@@ -112,9 +112,28 @@ file whenever something here changes. She tells you what to do next; do only tha
   monitor. NEXT: the review's 9 points, each fixed once at the one size, and its open question on the calendar's
   way back; then the top bar's width, Fortress Phase's side cards cut on the laptop. The review's 9 points and its open question on the
   calendar's way back come after.
-  WHERE IT STANDS, night of 10 Dec, 04:30 (read this first; the blocks under it are older).
+  WHERE IT STANDS, 10 Dec, 13:30 (read this first; the blocks under it are older).
+  PROFILE is on the preview (her: "The profile is the profile on the preview"), merged from profile-design.
+  Since 04:30, on the preview: hero cards carry the 52 widget pictures (public/images/heroes/widgets/, trimmed with
+  tools/images/trim-transparent.py), widget name on 2 rows + "Lv. N" under it; on the phone stars on the name's row
+  (name shrinks to fit), widget 4rem; Leaderboards names wrap to 2 lines, kept aligned (subgrid); folds keep equal
+  gaps; "Add foundry power" no longer cut. Player info shows and is editable on her own character: site pick lists
+  only (never native), time zone (from the device first), birthday day + month, languages from a list, play times in
+  half hours (weekdays / weekend, can / ideal); Edit, Cancel, Save in the title row with their words, as Troops.
+  Database (her yes, live): refresh order mains, alts, others, farms (supabase/refresh-order-and-current-state-ranks.sql);
+  state ranks only from the player's current state; game_accounts time_zone, birthday ('MM-DD'), languages,
+  preferred_times (supabase/player-details.sql; readable by everyone, so a birthday is public, told her).
+  Pictures: her-pictures/heroes/ on the screenshots branch holds heroes-all-wos-wiki (596) and gen18 (Aisha, Jordan,
+  Nikola + 27 hero-source files, still to name).
+  Fortress Season on the phone: her note to fix it (e.g. "Phase 1" on one line) was on branch season-phone, never
+  pushed, lost. Her words again, 10 Dec 13:24: "We're displaying the season at the top, so no need for the season
+  thingy" (the SEASON 16 row with arrows goes); Edit sits on the phone where it does on the other pages; seasons
+  change by swiping left and right, "and have the button that we also added on the other ones to go back to the
+  current season"; "The dates, if anything, can sit under season 16 under the thing, and that should scroll up too".
+  Open: her foundry power empty since 4 Dec (cause unknown); her refresh stuck on "Updating" (API read at 01:11 UTC).
+  WHERE IT STANDS, night of 10 Dec, 04:30.
   Tile amounts: outline 0.15em, kept clear of the border: on the preview, her "perfect".
-  PROFILE on branch profile-design (not on the preview, waiting for her word): built from the trial and changed with
+  PROFILE on branch profile-design (since merged into the preview): built from the trial and changed with
   her the same night: columns 1-4 Player + Troops, 6-11 Leaderboards + Labyrinth stages, Arena team from mid 12 to 16;
   hero cards plain glass with a 1px border in the troop colour (her colours: green, blue, gold), as wide as their
   content, gear 3.5rem; on the phone the same card a size smaller (zoom 0.75), full width; mastery level ("Lv.11") in
