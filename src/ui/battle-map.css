@@ -29,9 +29,9 @@
 .bt-map-frame { position: relative; }
 .bt-castle-map { width: 100%; height: auto; display: block; }
 .bt-castle-map.editing .bt-tile { cursor: pointer; }
-/* Every name on the map sits on a dark band (the bt-name-band filter in battle-map.ts) and wraps on two lines when long
-   (Roxanne, 10 Dec). */
-.bt-spot-name { font: 500 1.125rem Roboto, sans-serif; fill: #FFFFFF; filter: url(#bt-name-band); }
+/* Every name on the map sits on a soft rounded shadow (the bt-name-band filter in battle-map.ts) and fits inside its
+   spot, its size set per name (Roxanne, 10 Dec). */
+.bt-spot-name { font-family: Roboto, sans-serif; font-weight: 500; fill: #FFFFFF; filter: url(#bt-name-band); }
 .bt-spot-name.lead { font-weight: 700; }
 .bt-area-tag { font: 700 1.75rem Montserrat, sans-serif; letter-spacing: 0.12em; fill: rgba(255, 255, 255, 0.85);
   filter: drop-shadow(0 0.0625rem 0.25rem rgba(8, 10, 20, 0.85)); }

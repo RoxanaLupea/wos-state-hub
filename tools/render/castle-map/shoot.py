@@ -23,5 +23,17 @@ with sync_playwright() as p:
     page.add_style_tag(path=os.path.join(here, '..', '..', '..', 'src', 'ui', 'battle-map.css')); page.wait_for_timeout(300)
     print('at the line:', page.evaluate("document.elementsFromPoint(10, 35).map(e => e.tagName + '.' + (e.getAttribute('class') || '') + (e.id ? '#' + e.id : '')).slice(0, 4)"))
     print('before/after on html, body:', page.evaluate("['html','body'].map(t => getComputedStyle(document.querySelector(t), '::before').content + ' / ' + getComputedStyle(document.querySelector(t), '::after').content + ' ' + getComputedStyle(document.querySelector(t), '::after').top)"))
+    # Each name's box against its spot's diamond: names that reach outside their spots.
+    print('names outside their spots:', page.evaluate('''() => {
+      const svg = document.querySelector('svg.bt-castle-map'); const out = [];
+      for (const text of Array.from(svg.querySelectorAll('text.bt-spot-name'))) {
+        const box = text.getBBox(); const x = Number(text.getAttribute('x'));
+        const centreY = box.y + box.height / 2; const w = 104, h = 104 / 1.56;
+        // The diamond's half width at the box's top and bottom edges.
+        const half = dy => (w / 2) * (1 - 2 * Math.abs(dy) / h);
+        const inside = box.width / 2 <= half(box.y - centreY) && box.width / 2 <= half(box.y + box.height - centreY);
+        if (!inside) out.push(text.textContent + ' ' + Math.round(box.width) + 'x' + Math.round(box.height));
+      }
+      return out; }'''))
     page.locator('#map').screenshot(path=sys.argv[1]); print(sys.argv[1])
     browser.close()

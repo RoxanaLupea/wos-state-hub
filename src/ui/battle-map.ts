@@ -129,18 +129,29 @@ export function mapOf(content: DraftContent, allianceColour: (tag: string) => st
   };
 }
 
-// A name on one line when it fits a spot (about 11 letters), else on two, split at the space nearest its middle, or in
-// its middle when it has no space.
-function nameLines(name: string): string[] {
-  const letters = Array.from(name.trim());
-  if (letters.length <= 11) return [name.trim()];
+// A name's lines and letter size so it fits inside its spot: the spot is a diamond, so a line has the most room through
+// its middle. One line at up to 14 units when it fits; else two lines (split at the space nearest the middle, or in the
+// middle), smaller. Widths are estimated at 0.58 of the letter size per letter (Roboto, medium).
+const LETTER_WIDTH = 0.58;
+function roomAt(halfHeight: number): number {
+  return CELL_WIDTH * (1 - 2 * halfHeight / CELL_HEIGHT) * 0.92;
+}
+function nameFit(name: string): { lines: string[]; size: number } {
+  const letters = Array.from(name);
+  const oneLine = Math.min(14, roomAt(7) / (letters.length * LETTER_WIDTH));
+  if (oneLine >= 10 || letters.length <= 4) return { lines: [name], size: Math.max(oneLine, 8) };
   const middle = letters.length / 2;
   let split = -1;
   letters.forEach((letter, index) => {
     if (/\s/.test(letter) && (split < 0 || Math.abs(index - middle) < Math.abs(split - middle))) split = index;
   });
   if (split < 0) split = Math.round(middle);
-  return [letters.slice(0, split).join('').trim(), letters.slice(split).join('').trim()].filter(Boolean);
+  const lines = [letters.slice(0, split).join('').trim(), letters.slice(split).join('').trim()].filter(Boolean);
+  const longest = Math.max(...lines.map(line => Array.from(line).length));
+  // Two lines reach further from the middle, where the diamond is narrower.
+  let size = 11;
+  while (size > 7 && longest * size * LETTER_WIDTH > roomAt(size * 1.15)) size -= 0.5;
+  return { lines, size };
 }
 
 function corner(row: number, column: number): [number, number] {
@@ -175,12 +186,13 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
       const player = data.playerAt(time, row, column);
       const [x, y] = centre(row, column);
       if (player) {
-        // On a dark band, on two lines when long (Roxanne, 10 Dec: "the name can wrap on 2 lines and a dark band is better").
-        const lines = nameLines(evenName(player.name));
-        const first = y + 6 - (lines.length - 1) * 9;
-        names.push(`<text x="${x.toFixed(1)}" y="${first.toFixed(1)}" text-anchor="middle"` +
+        // Inside its own spot (Roxanne, 10 Dec: "the name needs to fit in the square"), on a soft rounded shadow.
+        const { lines, size } = nameFit(evenName(player.name));
+        const lineHeight = size * 1.15;
+        const first = y + size * 0.36 - (lines.length - 1) * lineHeight / 2;
+        names.push(`<text x="${x.toFixed(1)}" y="${first.toFixed(1)}" text-anchor="middle" style="font-size: ${size.toFixed(1)}px"` +
           ` class="bt-spot-name${player.lead ? ' lead' : ''}">` +
-          lines.map((line, index) => `<tspan x="${x.toFixed(1)}" dy="${index ? 18 : 0}">${escapeForPage(line)}</tspan>`).join('') + '</text>');
+          lines.map((line, index) => `<tspan x="${x.toFixed(1)}" dy="${index ? lineHeight.toFixed(1) : 0}">${escapeForPage(line)}</tspan>`).join('') + '</text>');
       }
     }
   }
@@ -237,11 +249,12 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
   const height = CELL_HEIGHT * SPOTS_PER_SIDE;
   // The ground texture over the whole rectangle, outside the planned spots too (Roxanne, 10 Dec: "We are gonna have the
   // texture that I sent you over all of this ... in rectangle"); her picture is 2048 square, laid at half size.
-  // The dark band behind a name: the name's own box, a little wider and taller, filled dark under the letters.
+  // The soft shadow behind a name: its letters thickened and blurred into a rounded, see-through dark shape under them.
   const ground = `<defs><pattern id="bt-ground" patternUnits="userSpaceOnUse" width="1024" height="1024">` +
     `<image href="${imageUrl('map/ground-texture')}" width="1024" height="1024"/></pattern>` +
-    `<filter id="bt-name-band" x="-0.08" y="-0.12" width="1.16" height="1.24"><feFlood flood-color="rgb(12, 14, 26)" flood-opacity="0.72"/>` +
-    `<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
+    `<filter id="bt-name-band" x="-0.25" y="-0.6" width="1.5" height="2.2"><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="thick"/>` +
+    `<feGaussianBlur in="thick" stdDeviation="3.5" result="soft"/><feFlood flood-color="rgb(10, 12, 24)" flood-opacity="0.6"/>` +
+    `<feComposite in2="soft" operator="in" result="shade"/><feMerge><feMergeNode in="shade"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
     `<rect width="${width}" height="${height}" fill="url(#bt-ground)" pointer-events="none"/>`;
   return `<svg class="bt-castle-map${editing ? ' editing' : ''}${editing && !brushTiles ? ' players' : ''}" viewBox="0 0 ${width.toFixed(1)} ${height.toFixed(1)}" xmlns="http://www.w3.org/2000/svg">` +
     ground + shapes.join('') + `<g pointer-events="none">${names.join('')}</g></svg>`;
