@@ -1,6 +1,6 @@
 /* SvS > Rules (named so 3 Dec): the rules on the left as her Discord post has them, the map on the right taking
    more than half the space, its snapshots in the map's empty top right corner. */
-.bt-map-page { display: grid; gap: 1.875rem; align-items: start; }
+.work-page.bt-map-page { display: grid; gap: 1.875rem; align-items: start; }
 .bt-rules, .bt-map { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
 
 .bt-rules-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.75rem; margin: 0 0 0.25rem; font-size: 1.5rem; font-weight: 900;
@@ -29,9 +29,12 @@
 .bt-map-frame { position: relative; }
 .bt-castle-map { width: 100%; height: auto; display: block; }
 .bt-castle-map.editing .bt-tile { cursor: pointer; }
-/* Every name on the map in white, bold letters straight on its spot, nothing around them, as big as the spot allows
-   (Roxanne, 10 Dec: "Stop adding elements over elements and just make those names easier to read"). */
-.bt-spot-name { font-family: Roboto, sans-serif; font-weight: 700; fill: #FFFFFF; filter: none; stroke: none; }
+/* Every name on the map in white, heavy letters straight on its spot, with a thin edge drawn behind the letters in a
+   deep shade of its own area's colour, so it reads on the see-through ground (Roxanne, 10 Dec: "no box, no black, no
+   solid spots ... Then fix the names"). */
+.bt-spot-name { font-family: Roboto, sans-serif; font-weight: 800; fill: #FFFFFF; filter: none;
+  stroke: color-mix(in srgb, var(--area, var(--ours)) 45%, var(--page-color)); stroke-width: 0.25em; stroke-linejoin: round;
+  paint-order: stroke fill; }
 .bt-spot-name.lead { font-weight: 700; }
 .bt-area-tag { font: 700 1.75rem Montserrat, sans-serif; letter-spacing: 0.12em; fill: rgba(255, 255, 255, 0.85);
   filter: drop-shadow(0 0.0625rem 0.25rem rgba(8, 10, 20, 0.85)); }
@@ -71,10 +74,12 @@
   border: 1px solid var(--glass-border); font-size: 0.875rem; font-weight: 700; color: var(--text); transform: translate(-50%, -130%); }
 .bt-tool-line .bt-typed-field { width: 9em; }
 
-/* SvS's Rules on the 18 columns (Roxanne, 10 Dec): the rules on columns 1 to 5, the map from column 7, 10 columns wide. */
+/* SvS's Rules on the 18 columns: the rules on columns 1 to 4, the map on columns 5 to 16, so the map is as tall as the
+   window and its names can be read (Roxanne, 10 Dec: "Make it as big as the height of the screen and take some of the
+   spot from the rules"). */
 @media (min-width: 1000px) {
   /* The battle pages' own cap (battle-plan.css, 97.5rem) cut the map short of column 16. */
   :root[data-event="svs"] .work-page.bt-map-page { max-width: none; }
-  :root[data-event="svs"] .bt-map-page { grid-template-columns: calc(var(--column) * 5 + var(--gutter) * 4) calc(var(--column) * 10 + var(--gutter) * 9);
-    column-gap: calc(var(--column) + var(--gutter) * 2); }
+  :root[data-event="svs"] .bt-map-page { grid-template-columns: calc(var(--column) * 4 + var(--gutter) * 3) calc(var(--column) * 12 + var(--gutter) * 11);
+    column-gap: var(--gutter); }
 }

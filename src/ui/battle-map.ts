@@ -237,7 +237,7 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
         // 10 Dec: "I need to be able to read those things"); the full name on hover.
         const name = evenName(player.name);
         names.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" dy="0.35em" text-anchor="middle"` +
-          ` data-full="${escapeForPage(name)}" class="bt-spot-name${player.lead ? ' lead' : ''}">` +
+          ` data-full="${escapeForPage(name)}" class="bt-spot-name${player.lead ? ' lead' : ''}"${area ? ` style="--area: ${area.colour}"` : ''}>` +
           `<title>${escapeForPage(name)}</title><tspan>${escapeForPage(name)}</tspan></text>`);
       }
     }
