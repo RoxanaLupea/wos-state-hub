@@ -11,7 +11,7 @@ import './battle-map.css';
 import { escapeForPage } from './escape.ts';
 import { imageUrl } from './event-icon.ts';
 import { playerSearchField } from './player-search.ts';
-import { evenName } from './plain-name.ts';
+import { evenName, mapWords } from './plain-name.ts';
 import type { DraftContent } from '../data/battle-drafts.ts';
 import {
   type PartView, contentOf, openDraftOf, draftsBar, richText, clock, newId, addButton, textField,
@@ -175,7 +175,6 @@ export function fitMapNames(): void {
     // How wide a line can be inside the diamond when its letters reach this far above or below the spot's middle.
     const roomAt = (reach: number) => CELL_WIDTH * (1 - 2 * reach / CELL_HEIGHT) * 0.9;
     const texts = Array.from(map.querySelectorAll<SVGTextElement>('text.bt-spot-name'));
-    const everyone = texts.map(text => text.dataset.full ?? '');
     for (const text of texts) {
       const full = text.dataset.full ?? '';
       const x = text.getAttribute('x') ?? '0';
@@ -202,25 +201,34 @@ export function fitMapNames(): void {
         }
         return size;
       };
-      // Letters spaced apart (Ƙ ᗩ Ƭ) are read as one word (KAT).
-      const word = /^(\S\s)+\S(\s.*)?$/u.test(full) ? full.replace(/^((?:\S\s)+\S)/u, match => match.replace(/\s/g, '')) : full;
-      const letters = Array.from(word);
-      const starts = wordStarts(letters);
-      const split = starts.length ? starts.reduce((best, one) => Math.abs(one - letters.length / 2) < Math.abs(best - letters.length / 2) ? one : best) : -1;
-      // The full name on one line; else on two lines where it breaks naturally (a little smaller is allowed there,
-      // down to 0.75rem); else its short form: its first word, or the first 3 letters of a long word (Rox).
-      let lines = [word];
+      // Every word the map keeps (mapWords) is shown: on one line when it fits at the site's name size, else on two
+      // lines. A single long word may break before a capital (Jump|Mstr); else it shows its first 3 letters (Rox),
+      // more while another name on the map would start the same.
+      const words = (text.dataset.words || full).split(' ');
+      let lines = [words.join(' ')];
       let size = sizeFor(lines);
-      if (size < smallest && split > 0) {
-        const twoLines = [letters.slice(0, split).join('').trim(), letters.slice(split).join('').trim()];
-        const twoSize = sizeFor(twoLines);
-        if (twoSize >= smallest * 0.75 / 0.875) { lines = twoLines; size = twoSize; }
-      }
-      if (size < smallest * 0.75 / 0.875) {
-        let short = shortForm(word, starts.length ? starts[0] : letters.length, everyone);
-        size = sizeFor([short]);
-        if (size < smallest) { short = shortForm(word, 3, everyone); size = sizeFor([short]); }
-        lines = [short];
+      if (size < smallest && words.length > 1) {
+        let split = 1;
+        let best = Infinity;
+        for (let index = 1; index < words.length; index++) {
+          const difference = Math.abs(words.slice(0, index).join(' ').length - words.slice(index).join(' ').length);
+          if (difference < best) { best = difference; split = index; }
+        }
+        lines = [words.slice(0, split).join(' '), words.slice(split).join(' ')];
+        size = sizeFor(lines);
+      } else if (size < smallest) {
+        const letters = Array.from(words[0]);
+        const breaks = wordStarts(letters);
+        const split = breaks.length ? breaks.reduce((closest, one) => Math.abs(one - letters.length / 2) < Math.abs(closest - letters.length / 2) ? one : closest) : -1;
+        const twoSize = split > 0 ? sizeFor([letters.slice(0, split).join(''), letters.slice(split).join('')]) : 0;
+        if (twoSize >= smallest * 0.75 / 0.875) {
+          lines = [letters.slice(0, split).join(''), letters.slice(split).join('')];
+          size = twoSize;
+        } else {
+          const firstWords = texts.map(other => (other.dataset.words || other.dataset.full || '').split(' ')[0]);
+          lines = [shortForm(words[0], 3, firstWords)];
+          size = sizeFor(lines);
+        }
       }
       text.replaceChildren(...(title ? [title] : []));
       text.style.fontSize = size.toFixed(2) + 'px';
@@ -273,8 +281,9 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
         // At a fixed size on screen whatever the map's size, shortened to its spot by fitMapNames once drawn (Roxanne,
         // 10 Dec: "I need to be able to read those things"); the full name on hover.
         const name = evenName(player.name);
+        const words = mapWords(player.name).join(' ');
         names.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" dy="0.35em" text-anchor="middle"` +
-          ` data-full="${escapeForPage(name)}" class="bt-spot-name${player.lead ? ' lead' : ''}"${area ? ` style="--area: ${area.colour}"` : ''}>` +
+          ` data-full="${escapeForPage(name)}" data-words="${escapeForPage(words)}" class="bt-spot-name${player.lead ? ' lead' : ''}"${area ? ` style="--area: ${area.colour}"` : ''}>` +
           `<title>${escapeForPage(name)}</title><tspan>${escapeForPage(name)}</tspan></text>`);
       }
     }

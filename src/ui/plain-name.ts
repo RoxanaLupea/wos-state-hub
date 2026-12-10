@@ -63,3 +63,23 @@ export function plainName(name: string): string {
 export function evenName(name: string): string {
   return Array.from(name.normalize('NFKC')).filter(character => !/\p{M}/u.test(character)).join('').replace(/\s+/g, ' ').trim();
 }
+
+// A name as the castle map writes it: its words without decoration. A word made only of symbols, small raised letters
+// or circled numbers (⓪⓪⑦࿐ᴰⱽᴸ, °, ᵛᵛᶜ) is decoration and dropped; letters spaced apart (Ƙ ᗩ Ƭ) are joined into one
+// word; an underscore or a dot between words is a space (Roxanne, 10 Dec: "You can drop the underscore ... it can be
+// just Boss Tiger"). The words that are left are never dropped (DVL Baby keeps both).
+export function mapWords(name: string): string[] {
+  const unmarked = Array.from(name).filter(character => !/\p{M}/u.test(character)).join('');
+  const words = unmarked.split(/[\s_.]+/u).filter(word => /[\p{Lu}\p{Ll}\p{Lt}\p{Lo}\p{Nd}]/u.test(word));
+  // A run of words of one letter each is one word spelled apart.
+  const joined: string[] = [];
+  let spelled = '';
+  for (const word of words) {
+    if (Array.from(word).length === 1) { spelled += word; continue; }
+    if (spelled) { joined.push(spelled); spelled = ''; }
+    joined.push(word);
+  }
+  if (spelled) joined.push(spelled);
+  const even = joined.map(word => evenName(word)).filter(Boolean);
+  return even.length ? even : [evenName(name)];
+}
