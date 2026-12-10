@@ -133,6 +133,22 @@ export function mapOf(content: DraftContent, allianceColour: (tag: string) => st
 // the map is drawn at, each shortened with "…" until it fits inside its spot (Roxanne, 10 Dec). Run after every draw and
 // when the window changes size.
 const NAME_REM = 0.875;
+
+// The pill under a name, as the game writes names on its map (Roxanne, 10 Dec, from her game screenshot): rounded ends,
+// see-through navy, a thin light edge, as wide as the name's longest line.
+function pill(text: SVGTextElement, pad: number, scale: number): void {
+  const box = text.getBBox();
+  const shape = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  const height = box.height + pad * 0.5;
+  shape.setAttribute('class', 'bt-name-pill');
+  shape.setAttribute('x', (box.x - pad).toFixed(2));
+  shape.setAttribute('y', (box.y - pad * 0.25).toFixed(2));
+  shape.setAttribute('width', (box.width + pad * 2).toFixed(2));
+  shape.setAttribute('height', height.toFixed(2));
+  shape.setAttribute('rx', Math.min(height / 2, pad * 1.6).toFixed(2));
+  shape.style.strokeWidth = (1 / scale).toFixed(2) + 'px';
+  text.parentNode?.insertBefore(shape, text);
+}
 export function fitMapNames(): void {
   const rootPixels = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   const NAME_PIXELS = NAME_REM * rootPixels;
@@ -141,12 +157,14 @@ export function fitMapNames(): void {
     if (!drawnWidth) continue;
     const scale = drawnWidth / map.viewBox.baseVal.width;
     const size = NAME_PIXELS / scale;
-    // How wide a line can be inside the diamond when it reaches this far above or below the spot's middle.
-    const roomAt = (reach: number) => CELL_WIDTH * (1 - 2 * reach / CELL_HEIGHT) * 0.9;
+    // How wide a line can be inside the diamond when it reaches this far above or below the spot's middle, leaving room
+    // for the pill's ends.
+    const pad = size * 0.5;
+    const roomAt = (reach: number) => CELL_WIDTH * (1 - 2 * reach / CELL_HEIGHT) * 0.92 - 2 * pad;
+    for (const old of Array.from(map.querySelectorAll('.bt-name-pill'))) old.remove();
     const lineHeight = size * 1.12;
     for (const text of Array.from(map.querySelectorAll<SVGTextElement>('text.bt-spot-name'))) {
       text.style.fontSize = size.toFixed(2) + 'px';
-      text.style.strokeWidth = (3 / scale).toFixed(2) + 'px';
       const full = text.dataset.full ?? '';
       const x = text.getAttribute('x') ?? '0';
       const title = text.querySelector('title');
@@ -161,7 +179,7 @@ export function fitMapNames(): void {
       };
       // One line when it fits through the middle.
       const single = line(full, 0);
-      if (single.getComputedTextLength() <= roomAt(lineHeight / 2)) continue;
+      if (single.getComputedTextLength() <= roomAt(lineHeight / 2)) { pill(text, pad, scale); continue; }
       single.remove();
       // Else two lines in the middle of the diamond: split at the space nearest the name's middle, or in its middle.
       const letters = Array.from(full);
@@ -182,6 +200,7 @@ export function fitMapNames(): void {
       };
       fit(line('', -lineHeight / 2), letters.slice(0, split).join(''));
       fit(line('', lineHeight), letters.slice(split).join(''));
+      pill(text, pad, scale);
     }
   }
 }
@@ -221,8 +240,7 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
         // At a fixed size on screen whatever the map's size, shortened to its spot by fitMapNames once drawn (Roxanne,
         // 10 Dec: "I need to be able to read those things"); the full name on hover.
         const name = evenName(player.name);
-        const halo = area ? `color-mix(in srgb, ${area.colour}, #0B0E1A 55%)` : '#2A3046';
-        names.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" dy="0.35em" text-anchor="middle" style="stroke: ${halo}"` +
+        names.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" dy="0.35em" text-anchor="middle"` +
           ` data-full="${escapeForPage(name)}" class="bt-spot-name${player.lead ? ' lead' : ''}">` +
           `<title>${escapeForPage(name)}</title><tspan>${escapeForPage(name)}</tspan></text>`);
       }

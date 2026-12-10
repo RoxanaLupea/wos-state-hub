@@ -10,7 +10,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 subprocess.run(['npx', '--yes', 'esbuild', os.path.join(here, 'preview.ts'), '--bundle', '--format=iife', '--loader:.css=empty',
                 '--define:import.meta.env.BASE_URL="./"', '--outfile=/tmp/rb/castle-map-preview.js', '--log-level=warning'], check=True)
 page_html = ('<!doctype html><html><head><link rel="stylesheet" href="main.css">'
-  '<style>body{margin:0;background:#1b2033}body::before,body::after{display:none!important}#map{width:MAPWIDTHpx}</style></head><body><div id="map"></div>'
+  '<style>@font-face{font-family:Roboto;font-weight:100 900;font-stretch:75% 100%;src:url(fonts/roboto.ttf)}body{margin:0;background:#1b2033}body::before,body::after{display:none!important}#map{width:MAPWIDTHpx}</style></head><body><div id="map"></div>'
   '<script src="castle-map-preview.js"></script></body></html>')
 width_for_page = int(sys.argv[2]) if len(sys.argv) > 2 else 1200
 open('/tmp/rb/castle-map-preview.html', 'w').write(page_html.replace('MAPWIDTH', str(width_for_page)))
