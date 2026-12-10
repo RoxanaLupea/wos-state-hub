@@ -329,18 +329,20 @@
      is awake while html has ways-awake (main.ts). */
   .predictions-page .next-transfer-tab.on-left:not(.to-group), .predictions-page .next-transfer-tab.on-right:not(.to-group),
   .fort-phase-row > .next-transfer-tab[data-shown="phone"], .fort-season > .next-transfer-tab[data-shown="phone"],
-  .step-head .next-transfer-tab.step-way-back {
+  .step-head .next-transfer-tab.step-way-back, .event-way-phone .next-transfer-tab {
     position: fixed; z-index: 15; top: 50%; bottom: auto; margin: 0; transform: translateY(-50%); transition: opacity .3s;
     /* One size on every page, as on a computer, not fitted to its words (Roxanne, 10 Dec: "i asked to have the same
        buttons everywhere, a fixed width, not that circle"). */
     width: 4.5rem; padding: 0; justify-content: center; }
   .predictions-page .next-transfer-tab.on-left:not(.to-group), .fort-phase-row > .next-transfer-tab[data-shown="phone"].on-left,
-  .fort-season > .next-transfer-tab[data-shown="phone"].on-left, .step-head .next-transfer-tab.step-way-back.on-left { left: 0.5rem; right: auto; }
+  .fort-season > .next-transfer-tab[data-shown="phone"].on-left, .step-head .next-transfer-tab.step-way-back.on-left,
+  .event-way-phone .next-transfer-tab.on-left { left: 0.5rem; right: auto; }
   .predictions-page .next-transfer-tab.on-right:not(.to-group), .fort-phase-row > .next-transfer-tab[data-shown="phone"].on-right,
   .fort-season > .next-transfer-tab[data-shown="phone"].on-right, .step-head .next-transfer-tab.step-way-back.on-right { right: 0.5rem; left: auto; }
   html:not(.ways-awake) .fort-phase-row > .next-transfer-tab[data-shown="phone"],
   html:not(.ways-awake) .fort-season > .next-transfer-tab[data-shown="phone"],
-  html:not(.ways-awake) .step-head .next-transfer-tab.step-way-back { opacity: 0; pointer-events: none; }
+  html:not(.ways-awake) .step-head .next-transfer-tab.step-way-back,
+  html:not(.ways-awake) .event-way-phone .next-transfer-tab { opacity: 0; pointer-events: none; }
 }
 /* The Calendar's way back carries its arrow on a phone only; on a computer it hangs under the arrow it belongs to. */
 @media (min-width: 1000px) { .step-head .next-transfer-tab.step-way-back .tab-arrow { display: none; } }

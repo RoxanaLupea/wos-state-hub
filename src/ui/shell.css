@@ -521,7 +521,7 @@
   .step-head .step-controls > .step-arrow:first-child { left: calc(var(--edge) / 2); }
   .step-head .step-controls > .step-arrow:last-child { left: calc(100vw - var(--edge) / 2); }
   /* The way back to now under an arrow: one size, not fitted to its text, 1.25rem under the arrow. */
-  .prediction-side .next-transfer-tab, .fort-phase-side .next-transfer-tab, .inv .lhead .next-transfer-tab { width: 4.5rem; min-height: 1.875rem;
+  .prediction-side .next-transfer-tab, .fort-phase-side .next-transfer-tab, .event-step-side .next-transfer-tab, .inv .lhead .next-transfer-tab { width: 4.5rem; min-height: 1.875rem;
     padding: 0; justify-content: center; top: calc(100% + 1.25rem); font-size: 0.75rem;
     box-shadow: 0 0.375rem 1.125rem rgba(0, 0, 0, 0.35); }
 }
@@ -532,15 +532,15 @@
    column (--arrow-middle, tokens.css) and in the middle of the screen's height, whatever the page under it does; the
    way back hangs under its arrow, centred on the same column. This rule wins over each page's own placing. */
 @media (min-width: 1000px) {
-  .step-head .step-controls > .step-arrow, .fort-phase-side, .prediction-side {
+  .step-head .step-controls > .step-arrow, .fort-phase-side, .prediction-side, .event-step-side {
     position: fixed !important; top: 50% !important; bottom: auto !important; z-index: 30;
     transform: translate(-50%, -50%) !important; }
-  .fort-phase-side, .prediction-side { width: auto !important; }
-  .step-head .step-controls > .step-arrow:first-child, .fort-phase-side.left, .prediction-side.left {
+  .fort-phase-side, .prediction-side, .event-step-side { width: auto !important; }
+  .step-head .step-controls > .step-arrow:first-child, .fort-phase-side.left, .prediction-side.left, .event-step-side.left {
     left: var(--arrow-middle) !important; right: auto !important; }
-  .step-head .step-controls > .step-arrow:last-child, .fort-phase-side.right, .prediction-side.right {
+  .step-head .step-controls > .step-arrow:last-child, .fort-phase-side.right, .prediction-side.right, .event-step-side.right {
     left: calc(100vw - var(--arrow-middle)) !important; right: auto !important; }
-  .fort-phase-side .next-transfer-tab, .prediction-side .next-transfer-tab {
+  .fort-phase-side .next-transfer-tab, .prediction-side .next-transfer-tab, .event-step-side .next-transfer-tab {
     position: absolute !important; top: calc(100% + 1.25rem) !important; bottom: auto !important; left: 50% !important;
     right: auto !important; transform: translateX(-50%) !important; }
   .step-head .next-transfer-tab.step-way-back, .page[data-section="transfers"] .inv .lhead .next-transfer-tab:not(.in-card *) {
@@ -568,4 +568,13 @@
     background-attachment: var(--page-attachment); background-size: var(--page-tile-size); background-repeat: var(--page-repeat);
     background-position: var(--page-at, 0 0);
     -webkit-mask-image: linear-gradient(#000 calc(100% - 1.5rem), transparent); mask-image: linear-gradient(#000 calc(100% - 1.5rem), transparent); }
+}
+
+/* The arrows between the events (main.ts, eventStepMarkup): on a computer in the edges like every page's arrows (above);
+   a phone swipes and has the way back floating at its left edge instead (predictions.css). */
+.event-step-side { display: none; }
+.event-step-side .tab-arrow { display: none; }
+@media (min-width: 1000px) {
+  .event-step-side { display: flex; justify-content: center; }
+  .event-way-phone { display: none; }
 }

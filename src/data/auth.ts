@@ -95,6 +95,12 @@ export function managesState(person: SignedInPerson | null): boolean {
   return isAdmin(person) || Boolean(person?.roles.some(one => one.role === 'state_manager'));
 }
 
+// Who may open every event, not only the current one: admins (the owner among them) and R4s (Roxanne, 10 Dec: "I want
+// admins, myself and r4s to have access to all events, tal, tyrant, svs").
+export function switchesEvents(person: SignedInPerson | null): boolean {
+  return isAdmin(person) || Boolean(person?.roles.some(one => one.role === 'alliance_manager'));
+}
+
 // Who plans the forts, every fort and the Season drafts: state managers, admins and R4s (Roxanne, 10 Dec: "they get
 // to edit, in the same way everyone else does"). The database checks the same with plans_forts().
 export function plansForts(person: SignedInPerson | null): boolean {
