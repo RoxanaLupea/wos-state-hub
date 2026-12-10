@@ -112,6 +112,12 @@ file whenever something here changes. She tells you what to do next; do only tha
   monitor. NEXT: the review's 9 points, each fixed once at the one size, and its open question on the calendar's
   way back; then the top bar's width, Fortress Phase's side cards cut on the laptop. The review's 9 points and its open question on the
   calendar's way back come after.
+  LIVE 10 Dec 20:45 on her "this is perfect. I want this look live": the SvS castle map at the game's angle (tiles
+  1.56 wide to 1 tall), her ground texture over the whole rectangle, areas light over it, the castle's ground darker,
+  her turret on the 4 corners and her castle half the square's width in the middle, none covering a name spot
+  (battle-map.ts; pictures public/images/map/, originals her-pictures/map/; preview tool tools/render/castle-map/).
+  Still to come from her: the other turrets; the dark scorched ground (Claude proposed drawing it in code).
+  NEXT, her map (notes/pages/map.md): she explains it; nothing built before that.
   WHERE IT STANDS, end of the chat of 10 Dec, 18:50 (read this first; the blocks under it are older).
   LIVE 10 Dec evening (straight to the site): SvS Battle plan sections lit only on battle day; FDT availability asked from a
   week before the run, the pop-up's top line and corner in the event's top-bar colour (tokens.css, .av-box[data-event]);
