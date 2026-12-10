@@ -172,6 +172,6 @@ main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 0.2
    correctly"): three tables a line, each 5 columns wide, the spare column shared out as the two gaps. */
 @media (min-width: 1000px) {
   :root[data-section="event"][data-event="svs"] main.page:has(> .lb-page) { --lb-cols: 3; --lb-card: calc(var(--column) * 5 + var(--gutter) * 4); }
-  :root[data-section="event"][data-event="svs"] main.page:has(> .lb-page) > .section-nav { width: auto; }
+  :root[data-section="event"][data-event="svs"] main.page:has(> .lb-page) > .section-nav { width: auto; margin-left: 0; margin-right: 0; }
   :root[data-section="event"][data-event="svs"] .lb-boards { justify-content: space-between; column-gap: 0; }
 }
