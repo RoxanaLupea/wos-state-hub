@@ -7,7 +7,7 @@
 import './attendance-page.css';
 import { escapeForPage } from './escape.ts';
 import { troopIcons } from './invite-row.ts';
-import { pictureOf } from './player-profile.ts';
+import { pictureOf, profileOpener } from './player-profile.ts';
 import { castleClock, type AttendanceLine } from '../data/battle-availability.ts';
 
 export type AttendanceSort = 'times' | 'troops' | 'labyrinth' | 'answered';
@@ -45,8 +45,8 @@ function rowOf(line: AttendanceLine, startUtc: number, actions: (line: Attendanc
   const { player } = line;
   const name = player.name || player.playerId;
   return '<div class="att-row">' +
-    `<span class="att-pic">${pictureOf(player.avatar, name)}</span>` +
-    `<span class="att-who"><b>${escapeForPage(name)}</b><i>${escapeForPage(player.playerId)}</i></span>` +
+    profileOpener(player, pictureOf(player.avatar, name), 'att-pic') +
+    profileOpener(player, `<b>${escapeForPage(name)}</b><i>${escapeForPage(player.playerId)}</i>`, 'att-who') +
     `<span class="troops att-troops">${troopIcons(player)}</span>` +
     `<span class="att-lab">${player.labyrinth !== null ? player.labyrinth.toLocaleString('en-US') : ''}</span>` +
     timesOf(line, startUtc) + actions(line) + '</div>';

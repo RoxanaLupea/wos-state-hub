@@ -17,7 +17,7 @@ import { clockText, showsLocalTime } from '../calendar/time-mode.ts';
 import { minutesFromTime } from '../calendar/days.ts';
 import { escapeForPage } from './escape.ts';
 import { eventIcon, imageUrl } from './event-icon.ts';
-import { pictureOf } from './player-profile.ts';
+import { pictureOf, profileOpener } from './player-profile.ts';
 import { LINK_ICON, shortNumber, troopIcons } from './invite-row.ts';
 import { troopScore, type WorkContext } from './working-pages.ts';
 import type { RosterEntry, TroopKind } from './player-profile.ts';
@@ -101,11 +101,12 @@ function onSiteIdsOf(context: WorkContext): Set<string> {
 // Members
 
 function memberCard(card: MemberCard, lead = false): string {
+  // The picture and the name open the player's profile; the ID still copies.
+  const player = { playerId: card.id, name: card.name, avatar: card.avatar, power: card.power, state: null, troops: card.troops.troops };
   return `<div class="am-card${lead ? ' lead' : ''}">` + SNOWFLAKE +
-    `<span class="am-pic">${pictureOf(card.avatar, card.name)}</span>` +
+    profileOpener(player, pictureOf(card.avatar, card.name), 'am-pic') +
     '<span class="am-who">' +
-      `<span class="am-name"><button type="button" class="am-copy" data-copy-text="${escapeForPage(card.name)}">` +
-        `${escapeForPage(card.name)}</button>` +
+      `<span class="am-name">${profileOpener(player, escapeForPage(card.name), 'am-copy')}` +
         (card.onSite ? `<i class="on-site-name" title="On the site">${LINK_ICON}</i>` : '') + '</span>' +
       `<button type="button" class="am-copy am-id" data-copy-text="${escapeForPage(card.id)}">${escapeForPage(card.id)}</button>` +
     '</span>' +

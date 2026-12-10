@@ -8,7 +8,7 @@
 import './tyrant-roster.css';
 import { escapeForPage } from './escape.ts';
 import { shortNumber } from './invite-row.ts';
-import { pictureOf } from './player-profile.ts';
+import { pictureOf, profileOpener } from './player-profile.ts';
 
 export const COMBATANT_PLACES = 60;
 export const FILLER_PLACES = 40;
@@ -39,9 +39,10 @@ export interface TyrantRosterOptions {
 // One line per player, so as much of the list as can be is seen at once (Roxanne, 10 Dec: "the rows shouldn't be too
 // tall"): a small picture, the name (the ID when hovered), the power.
 function personRow(person: RosterPerson, mayEdit: boolean): string {
+  const player = { playerId: person.playerId, name: person.name, avatar: person.avatar, power: person.power, state: null, troops: {} };
   return '<div class="tr-row">' +
-    `<span class="tr-pic">${pictureOf(person.avatar, person.name || person.playerId)}</span>` +
-    `<span class="tr-who" title="${escapeForPage(person.playerId)}"><b>${escapeForPage(person.name || person.playerId)}</b></span>` +
+    profileOpener(player, pictureOf(person.avatar, person.name || person.playerId), 'tr-pic') +
+    profileOpener(player, `<b>${escapeForPage(person.name || person.playerId)}</b>`, 'tr-who') +
     `<span class="tr-power">${person.power !== null ? escapeForPage(shortNumber(person.power)) : '–'}</span>` +
     (mayEdit ? `<button type="button" class="tr-remove" data-tyrant="remove|${escapeForPage(person.memberId)}" aria-label="Take off the roster">×</button>` : '') +
     '</div>';

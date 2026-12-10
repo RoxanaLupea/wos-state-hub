@@ -325,6 +325,20 @@ function firstLetter(name: string): string {
 
 // An account's picture from the game; before the game has one, the name's first letter.
 // A picture that fails to load shows the game's logo marked as not loaded (broken-picture.ts).
+// A player's picture or name that opens their profile, as Invites does (Roxanne, 10 Dec: "I want to be able to see
+// their profiles if I tap on them"). The button carries what the page already knows of them, shown until the game is read.
+export interface ProfilePlayer {
+  playerId: string; name: string; avatar: string | null; power: number | null; state: number | null;
+  troops: Partial<Record<TroopKind, { tier: number; fc: number }>>;
+}
+
+export function profileOpener(player: ProfilePlayer, inner: string, className: string): string {
+  const carried = { playerId: player.playerId, name: player.name, avatar: player.avatar, power: player.power,
+    state: player.state, troops: player.troops };
+  return `<button type="button" class="opens-profile ${className}" data-open-profile="${escapeForPage(JSON.stringify(carried))}"` +
+    ` aria-label="${escapeForPage(player.name || player.playerId)}">${inner}</button>`;
+}
+
 export function pictureOf(avatar: string | null, name: string): string {
   return avatar ? playerPictureMarkup(avatar) : `<span>${escapeForPage(firstLetter(name))}</span>`;
 }

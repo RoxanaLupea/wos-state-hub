@@ -122,7 +122,7 @@ import { previewSample } from './data/preview-sample.ts';
 import { pagePlan } from './ui/page-plan.ts';
 import { battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, warmBattle, svsPlanMarkup, svsPlanBarMarkup, type BattleContext } from './ui/battle-planning.ts';
 import { playerPage } from './ui/player-page.ts';
-import type { AddOptions, ProfileOptions } from './ui/player-profile.ts';
+import type { AddOptions, ProfileOptions, ProfilePlayer } from './ui/player-profile.ts';
 import { CATEGORY_ORDER, DEFAULT_CATEGORIES, filtersSheet } from './ui/category-chips.ts';
 import { monthGridRange, monthTitle, monthView } from './ui/month-view.ts';
 import { weekTitle, weekView } from './ui/week-view.ts';
@@ -1826,6 +1826,16 @@ function ourGroupOf(date: string): string | null {
 // The profile of a player on the lists, as the profile page draws it: what the game says
 // of them when the site can read it, otherwise the list's own copy.
 const invitedGameAsked = new Set<string>();
+// A player's profile as Invites shows it, opened from any page by tapping their picture or name (profileOpener).
+let shownProfile: ProfilePlayer | null = null;
+
+function shownProfileMarkup(): string {
+  if (!shownProfile) return '';
+  const player = { ...shownProfile, skills: {} } as unknown as Invite;
+  return '<div class="inv"><div class="leave-prompt sheet-wrap record-profile" data-profile-close><div class="sheet profile-sheet">' +
+    `<section class="glass prof-card" style="--pc: var(--section)">${inviteProfileMarkup(player)}</section></div></div></div>`;
+}
+
 function inviteProfileMarkup(invite: Invite): string {
   const id = invite.playerId;
   if (person && !gameReads.has(id) && !invitedGameAsked.has(id)) {
@@ -2563,6 +2573,7 @@ function draw(): void {
   const typing = document.activeElement instanceof HTMLInputElement && document.activeElement.id ? document.activeElement : null;
   const typingPlace = typing ? { id: typing.id, at: typing.selectionStart } : null;
   drawPage(app);
+  if (shownProfile) app.insertAdjacentHTML('beforeend', shownProfileMarkup());
   const shownEvent = view.openPage === 'event' ? currentEventTypeId() : null;
   if (shownEvent) warmEvent(shownEvent);
   // A battle under way is read once the site has opened, so its pages are ready before anyone taps them.
@@ -3454,6 +3465,18 @@ function step(direction: number): void {
 function handleClicks(event: MouseEvent): void {
   const target = event.target as HTMLElement | null;
   if (!target) return;
+  // A player's picture or name opens their profile; a tap beside it (or dragging it down on a phone) closes it.
+  const opener = target.closest<HTMLElement>('[data-open-profile]');
+  if (opener) {
+    try { shownProfile = JSON.parse(opener.dataset.openProfile ?? '') as ProfilePlayer; } catch { shownProfile = null; }
+    draw();
+    return;
+  }
+  if (shownProfile && target.closest('[data-profile-close]') && !target.closest('.sheet')) {
+    shownProfile = null;
+    draw();
+    return;
+  }
   if (answerWhichAccount(target)) return;
   if (handleAvailabilityClick(target)) return;
   if (battleClick(target)) return;
