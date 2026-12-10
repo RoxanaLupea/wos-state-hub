@@ -112,7 +112,27 @@ file whenever something here changes. She tells you what to do next; do only tha
   monitor. NEXT: the review's 9 points, each fixed once at the one size, and its open question on the calendar's
   way back; then the top bar's width, Fortress Phase's side cards cut on the laptop. The review's 9 points and its open question on the
   calendar's way back come after.
-  WHERE IT STANDS, end of the chat of 10 Dec, 14:10 (read this first; the blocks under it are older).
+  WHERE IT STANDS, end of the chat of 10 Dec, 18:50 (read this first; the blocks under it are older).
+  LIVE 10 Dec evening (straight to the site): SvS Battle plan sections lit only on battle day; FDT availability asked from a
+  week before the run, the pop-up's top line and corner in the event's top-bar colour (tokens.css, .av-box[data-event]);
+  Tyrant Roster (attendance + one 4-column list per alliance, combatants 60 over fillers 40, tag + C/F picks per row);
+  ICE added as an alliance (main state alliance); events' names on the top bar in one pattern. Loading (her, 18:26:
+  "Load them in the background"): src/data/kept-reads.ts keeps each read on the device per person (0.4 MB a read, 2 MB in
+  all) and shows it at once while reading again; an open event reads every tab at once (warmEvent in main.ts); a battle
+  under way is read 1.5 s after the site opens; the Plan reads its parts side by side; background reads draw once a frame.
+  TanStack Query was proposed but cannot be added (npm cannot install here, the build runs npm ci on the lock file).
+  Tapping a player's picture or name on Members, Attendance and the Tyrant rosters opens their profile, the same one
+  Invites opens (profileOpener in player-profile.ts, shownProfile in main.ts); the ID still copies.
+  Officer Project 9-10 Dec saved as the Essence Stone version (her word).
+  NOT PUSHED, waiting for her word: My Alliance on a computer, Times and Members as one page (alliance cards 4 columns
+  left, member cards 4 columns each, 3 a row); the working copy holds it in main.ts (alliance-merged), alliance-page.ts,
+  alliance-page.css, tokens.css; kept on branch my-alliance-merged (from main, 10 Dec), merged once she says.
+  Waiting on her: who picks the Tyrant roster (battle managers only now; R4s not); phone layouts of SvS Battle and the
+  Tyrant Roster (Claude's calls); birthday / local time / play times on member cards (discussed, not decided).
+  NEXT: Frostdragon Tyrant Plan & Rules as one page (formations, guidelines, instructions, target, maybe a tyrant map);
+  then the Tyrant Tuesday/Thursday flow she was describing (in the alliance by Tuesday reset, again Thursday; a snapshot
+  of the state alliance 2 minutes before reset; those who can't attend help raise power); then the live maps.
+  WHERE IT STANDS, end of the chat of 10 Dec, 14:10.
   RELEASED 10 Dec: everything that was on the preview (profile, Player info, tile outline, Fortress Season on the
   phone), and the Timeline speed fix (layout-predictions.ts placeSnapMarks read each date's place between adding
   marks: 40 full layouts, 2.7 s; now 0.8 s, timed in her Chrome on the real data). main and preview are equal.
