@@ -179,32 +179,52 @@
 .bt-or::before, .bt-or::after { content: ''; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.12); }
 
 /* ---------- SvS's Battle: Attendance - Plan - Formations (Roxanne, 10 Dec) ----------
-   "attendance - plan - formations, with plan sitting in the middle, and we can only have attendance or formations
-   visible, attendance comes from the left, formations comes from the right, attendance and formations have the same
-   width and plan moves and keeps the same width, we can animate this slide". Attendance and Formations 6 columns, the
-   Plan 10. Each part keeps its own design; only its width is set here. The switch is in the row under the top bar
-   (main.ts, battleSwitch). */
-.battle-switch.on-computer { display: none; }
+   On a computer all three side by side, each in cards of its own, starting at the same height: Attendance one card on
+   columns 1-5, the Plan's sections a card each on 6-11 (the one being played lit), the formations a card per setup on
+   12-16 ("5, 6, 5"). The Plan's drafts bar sits in the row under the top bar (main.ts, battleSwitch). On a phone one
+   part at a time, Attendance | Plan | Formations. */
+.battle-bar, .battle-switch.on-computer { display: none; }
 .svs-battle .bt-tabs { display: none; }
 @media (max-width: 999px) {
   .svs-battle.shows-plan .svs-battle-attendance, .svs-battle.shows-formations .svs-battle-attendance { display: none; }
   .svs-battle.shows-attendance .bt-plan { display: none; }
 }
 @media (min-width: 1000px) {
-  .battle-switch.on-computer { display: block; }
   .battle-switch.on-phone { display: none; }
-  .svs-battle { --side-width: calc(var(--column) * 6 + var(--gutter) * 5); --plan-width: calc(var(--column) * 10 + var(--gutter) * 9);
-    overflow: hidden; height: calc(100vh - 9.375rem); }
-  .svs-battle-track { display: grid; grid-template-columns: var(--side-width) var(--plan-width) var(--side-width);
-    grid-template-rows: auto minmax(0, 1fr); column-gap: var(--gutter); width: max-content; height: 100%;
-    transition: transform .35s ease; }
-  .svs-battle.shows-formations .svs-battle-track { transform: translateX(calc(-1 * (var(--side-width) + var(--gutter)))); }
-  .svs-battle-attendance { grid-column: 1; grid-row: 1 / 3; min-height: 0; overflow-y: auto; }
-  .svs-battle-attendance > .work-page { margin: 0; padding: 0; width: auto; max-width: none; }
-  /* The plan's own boxes give way, so its parts take their places in the row: its drafts bar and plan in the middle,
-     its formations on the right. */
+  .battle-bar.on-computer { display: flex; align-items: center; margin-left: auto; }
+  .battle-bar .bt-drafts { margin: 0; width: auto; justify-content: flex-end; gap: 0.375rem 1rem; }
+  .battle-bar .bt-drafts > * { margin-left: 0 !important; flex: none !important; }
+  .svs-battle .bt-plan > .bt-drafts, .svs-battle .bt-plan > .bt-wip, .svs-battle .bt-plan > p.work-empty { display: none; }
+  .svs-battle { height: calc(100vh - 9.375rem); }
+  .svs-battle-track { display: grid; height: 100%; column-gap: var(--gutter); grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: calc(var(--column) * 5 + var(--gutter) * 4) calc(var(--column) * 6 + var(--gutter) * 5) calc(var(--column) * 5 + var(--gutter) * 4); }
   .svs-battle .bt-plan, .svs-battle .bt-plan-grid { display: contents; }
   .svs-battle-track > *:not(.svs-battle-attendance), .svs-battle .bt-plan > :not(.bt-plan-grid) { grid-column: 2; grid-row: 1; }
-  .svs-battle .bt-plan-left { grid-column: 2; grid-row: 2; min-height: 0; overflow-y: auto; }
-  .svs-battle .bt-plan-right { grid-column: 3; grid-row: 1 / 3; min-height: 0; overflow-y: auto; }
+  .svs-battle-attendance { grid-column: 1; grid-row: 1 / 3; align-self: start; max-height: 100%; min-height: 0; overflow-y: auto;
+    background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius); box-shadow: var(--glass-shadow);
+    padding: 0.75rem 0.875rem; }
+  .svs-battle-attendance > .work-page { margin: 0; padding: 0; width: auto; max-width: none; }
+  .svs-battle .bt-plan-left { grid-column: 2; grid-row: 2; min-height: 0; overflow-y: auto; gap: var(--gutter); }
+  .svs-battle .bt-plan-right { grid-column: 3; grid-row: 1 / 3; min-height: 0; overflow-y: auto; gap: var(--gutter); }
+  /* Attendance: the troops right after the name, Labyrinth and the time at the right; each head centred over its column
+     and a button that sorts it (attendance-page.ts). */
+  .svs-battle .inv.att .att-row { grid-template-columns: 2.125rem minmax(0, 9rem) auto minmax(3rem, 1fr) 4.625rem !important; column-gap: 0.875rem !important; }
+  .svs-battle .inv.att .att-head > *, .svs-battle .inv.att .att-troops, .svs-battle .inv.att .att-lab, .svs-battle .inv.att .att-times {
+    text-align: center !important; justify-self: center; }
+  /* The Plan: each section a card, the one being played lit. */
+  .svs-battle .bt-sec { background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius); box-shadow: var(--glass-shadow); }
+  .svs-battle .bt-sec.now { border-color: color-mix(in srgb, var(--section) 70%, transparent); box-shadow: var(--glass-shadow), inset 0.1875rem 0 0 var(--section); }
+  /* The formations: a card per setup, its sets one under another, a size smaller than on the Plan alone. */
+  .svs-battle .bt-plan-right .bt-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius);
+    box-shadow: var(--glass-shadow); padding: 1.125rem 1rem 0.875rem; gap: 0.5rem; }
+  .svs-battle .bt-plan-right .bt-card-head h3 { font-size: 1rem; }
+  .svs-battle .bt-plan-right .bt-heroes { grid-template-columns: 5.25rem minmax(0, 1fr); padding-top: 0.5rem; }
+  .svs-battle .bt-plan-right .bt-hero-pic { width: 3rem; height: 3rem; }
+  .svs-battle .bt-alternative { padding-top: 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.12); }
 }
+/* The ratio: each troop's mark in its colour, the number white (Roxanne, 10 Dec). */
+.bt-troop { background: currentColor; }
+.bt-ratio-one b { color: var(--text); }
+/* A column head of Attendance that sorts it: the head's own look, the lit one in the text colour. */
+.inv.att .att-sort { all: unset; cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+.inv.att .att-sort.on { color: var(--text); }

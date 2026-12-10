@@ -9,7 +9,7 @@ import {
   publishDraft, watchBattle, type BattleDraft, type BattlePart, type PublishedPart, type DraftContent
 } from '../data/battle-drafts.ts';
 import { forgetPlayerSearch, playerSearchChoice } from './player-search.ts';
-import { type PartView, pickChoices, sunfireLogo, askMarkup } from './battle-common.ts';
+import { type PartView, pickChoices, sunfireLogo, askMarkup, draftsBar } from './battle-common.ts';
 import { joinerHeroes } from '../data/hero-list.ts';
 import { imageUrl } from './event-icon.ts';
 import { battlePlanPage, leadSlots, withFormations, newFormation, type Formation, firstPlanEntries, rallyEntry, sectionEntry, setupEntry, ralliesOfSection, type Lead } from './battle-plan.ts';
@@ -146,6 +146,13 @@ export function svsPlanMarkup(context: BattleContext): string {
   const ask = asking ? askMarkup(asking.question, asking.yes) : '';
   return ask + battlePlanPage({ view: partView(context, state, 'plan'), tab: context.planTab, dayStart: context.dayStart, now: context.now, openPick,
     generation: context.generation, alliances: context.alliances, refused });
+}
+
+// The Plan's drafts bar alone: on SvS's Battle it sits in the row under the top bar on a computer, so the three cards
+// start at the same height (Roxanne, 10 Dec: "I want to have all panels start at the same y").
+export function svsPlanBarMarkup(context: BattleContext): string {
+  current = context;
+  return draftsBar(partView(context, stateOf(context), 'plan'), 'No plan yet.');
 }
 
 function mapOptions(context: BattleContext) {

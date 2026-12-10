@@ -118,7 +118,7 @@ import { evenColour } from './ui/even-colour.ts';
 import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, pageById, isPreview, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
 import { previewSample } from './data/preview-sample.ts';
 import { pagePlan } from './ui/page-plan.ts';
-import { battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, svsPlanMarkup, type BattleContext } from './ui/battle-planning.ts';
+import { battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, svsPlanMarkup, svsPlanBarMarkup, type BattleContext } from './ui/battle-planning.ts';
 import { playerPage } from './ui/player-page.ts';
 import type { AddOptions, ProfileOptions } from './ui/player-profile.ts';
 import { CATEGORY_ORDER, DEFAULT_CATEGORIES, filtersSheet } from './ui/category-chips.ts';
@@ -3638,16 +3638,6 @@ function handleClicks(event: MouseEvent): void {
   if (battleSideButton) {
     const side = battleSideButton.dataset.battleSide ?? 'attendance';
     workChoices.set('svs-battle-side', side);
-    const row = document.querySelector<HTMLElement>('.svs-battle');
-    if (row && window.innerWidth >= PHONE_WIDTH) {
-      row.classList.remove('shows-attendance', 'shows-plan', 'shows-formations');
-      row.classList.add('shows-' + battleSide());
-      const lit = side === 'formations' ? 'formations' : 'attendance';
-      for (const button of Array.from(document.querySelectorAll<HTMLElement>('.battle-switch.on-computer [data-battle-side]'))) {
-        button.setAttribute('aria-pressed', String(button.dataset.battleSide === lit));
-      }
-      return;
-    }
     draw();
     return;
   }
@@ -4329,7 +4319,7 @@ function svsBattleDay(): { battleDate: string; day: number } | null {
 }
 
 // SvS > Plan and Battle map (Roxanne, 3 Dec), drawn by src/ui/battle-planning.ts.
-function battlePageMarkup(which: 'plan' | 'map'): string {
+function battlePageMarkup(which: 'plan' | 'map' | 'bar'): string {
   const battle = previousSvsCastle() ?? svsBattleDay();
   if (!battle) return '<div class="work-page"><p class="work-empty">No Sunfire Castle is coming up.</p></div>';
   const main = person ? myGameAccounts().find(one => one.kind === 'main') : undefined;
@@ -4346,14 +4336,13 @@ function battlePageMarkup(which: 'plan' | 'map'): string {
     // The heroes the state has; Gen 14 is the last whose classes are known when its generation is not.
     generation: generationOnDay(battle.day) ?? 14
   };
-  return which === 'plan' ? svsPlanMarkup(context) : svsBattleMapMarkup(context);
+  return which === 'bar' ? svsPlanBarMarkup(context) : which === 'plan' ? svsPlanMarkup(context) : svsBattleMapMarkup(context);
 }
 
 // SvS > Attendance: everyone's answers for the castle under way, read once and again after an answer.
 const attendanceLines = new Map<string, AttendanceLine[] | 'reading'>();
-// SvS's Battle (Roxanne, 10 Dec): Attendance, the Plan and the Plan's formations in one row, the Plan in the middle and
-// always in sight, "attendance comes from the left, formations comes from the right". On a computer the row slides
-// (svs-battle.css); on a phone one part shows at a time. The part shown is kept in workChoices.
+// SvS's Battle (Roxanne, 10 Dec): Attendance, the Plan and the Plan's formations in one row, the Plan in the middle. On a
+// computer all three show (battle-plan.css); on a phone one part at a time, kept in workChoices.
 function battleSide(): 'attendance' | 'plan' | 'formations' {
   const side = workChoices.get('svs-battle-side');
   return side === 'plan' || side === 'formations' ? side : 'attendance';
@@ -4364,12 +4353,11 @@ function svsBattleMarkup(): string {
     `<div class="svs-battle-attendance">${attendanceMarkup()}</div>${battlePageMarkup('plan')}</div></div>`;
 }
 
-// The switch in the row under the top bar: on a computer Attendance | Formations, the Plan always beside the one lit;
-// on a phone the three, one shown at a time.
+// The row under the top bar: on a computer the Plan's drafts bar (all three parts show); on a phone the switch between
+// Attendance, the Plan and the Formations, one shown at a time.
 function battleSwitch(): string {
   const side = battleSide();
-  return wordChoice('data-battle-side', 'Beside the plan', [['attendance', 'Attendance'], ['formations', 'Formations']],
-    side === 'formations' ? 'formations' : 'attendance', 'battle-switch on-computer') +
+  return `<div class="battle-bar on-computer">${battlePageMarkup('bar')}</div>` +
     wordChoice('data-battle-side', 'What to show', [['attendance', 'Attendance'], ['plan', 'Plan'], ['formations', 'Formations']],
       side, 'battle-switch on-phone');
 }

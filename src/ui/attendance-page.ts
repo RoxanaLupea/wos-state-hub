@@ -6,12 +6,11 @@
 // each), by troops, or by when they answered.
 import './attendance-page.css';
 import { escapeForPage } from './escape.ts';
-import { choiceRow } from './data-table.ts';
 import { troopIcons } from './invite-row.ts';
 import { pictureOf } from './player-profile.ts';
 import { castleClock, type AttendanceLine } from '../data/battle-availability.ts';
 
-export type AttendanceSort = 'times' | 'troops' | 'answered';
+export type AttendanceSort = 'times' | 'troops' | 'labyrinth' | 'answered';
 
 export const ATTENDANCE_SORTS: [AttendanceSort, string][] = [['times', 'Times'], ['troops', 'Troops'], ['answered', 'Answered']];
 
@@ -27,6 +26,7 @@ function sorted(lines: AttendanceLine[], sort: AttendanceSort): AttendanceLine[]
   const byStrength = (left: AttendanceLine, right: AttendanceLine) => strength(right) - strength(left);
   const copy = lines.slice();
   if (sort === 'troops') return copy.sort(byStrength);
+  if (sort === 'labyrinth') return copy.sort((left, right) => (right.player.labyrinth ?? 0) - (left.player.labyrinth ?? 0));
   if (sort === 'answered') return copy.sort((left, right) => left.answer.answeredAt.localeCompare(right.answer.answeredAt));
   // By time: those who come first, then those who stay longest; can't attend last.
   return copy.sort((left, right) =>
@@ -56,8 +56,15 @@ export function attendancePage(options: { lines: AttendanceLine[] | null; sort: 
   if (!options.lines) return '<div class="work-page inv inset att"><p class="empty">Loading…</p></div>';
   if (!options.lines.length) return '<div class="work-page inv inset att"><p class="empty">No one has answered yet.</p></div>';
   const rows = sorted(options.lines, options.sort).map(rowOf).join('');
-  return `<div class="work-page inv inset att">${choiceRow('attendance-sort', ATTENDANCE_SORTS, options.sort)}` +
+  // The column heads sort the list (Roxanne, 10 Dec: "why can't we use the table header as filters too"): the lit one is
+  // the order in use; the lit one tapped again goes back to the order they answered in.
+  const head = (sort: AttendanceSort, word: string) => {
+    const isOn = options.sort === sort;
+    return `<button type="button" class="att-sort${isOn ? ' on' : ''}" aria-pressed="${isOn}"` +
+      ` data-work-choice="${escapeForPage('attendance-sort|' + (isOn ? 'answered' : sort))}">${escapeForPage(word)}</button>`;
+  };
+  return `<div class="work-page inv inset att">` +
     `<div class="att-list" aria-label="${escapeForPage('Attendance')}">` +
-    '<div class="att-row att-head"><span></span><span></span><span>Troops</span><span>Labyrinth</span><span>UTC</span></div>' +
+    `<div class="att-row att-head"><span></span><span></span>${head('troops', 'Troops')}${head('labyrinth', 'Labyrinth')}${head('times', 'UTC')}</div>` +
     `${rows}</div></div>`;
 }

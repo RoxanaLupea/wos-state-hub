@@ -33,16 +33,15 @@ is good as is"); Timeline 6 dates over the 16 columns with the grid's gap, no da
 The phone is unchanged.
 SvS on the 18 columns (her, 10 Dec), three pages instead of four ("i don't want 4 pages"):
 - Side by side: each of the three tables 5 columns wide, "placed correctly" on the grid.
-- Battle, "what we're gonna see before and during battle": a row of Attendance - Plan - Formations (the Plan's
-  heroes, ratios and joiners), "with plan sitting in the middle" as the focus; only Attendance or Formations shows
-  beside it, "attendance comes from the left, formations comes from the right", the two the same width, the Plan
-  keeping its width and moving, the slide animated. Widths, her yes to Claude's sketch: Attendance and Formations 6
-  columns, the Plan 10 (Attendance open: 1-6 and 7-16; Formations open: 1-10 and 11-16). Each part keeps the design it
-  has; only its width changes ("you're not dropping the design already in place").
+- Battle (her, 10 Dec, after trying the slide): all three side by side, each in cards: Attendance one card on columns
+  1-5, the Plan on 6-11 with each section a card and the one being played lit, the formations on 12-16 with a card per
+  setup and its sets one under another, a set after the first headed "Alternative" with its ratio where the setup's
+  title is ("5, 6, 5"); all start at the same height, the Plan's drafts bar in the row under the top bar. Attendance:
+  its column heads sort it (Troops, Labyrinth, UTC; the lit one again: the order they answered in), centred over their
+  columns; the troops right after the name. Ratios: the troop marks in their colours, the numbers white ("ok for now").
+  Phone, Claude's call for her to check: Attendance | Plan | Formations, one at a time.
 - Rules: the rules on columns 1-5, the map from column 7, 10 columns wide ("rules and map can sit on their own").
-The switch: the site's word pair (as All / Ours on the Timeline), Attendance | Formations, at the end of the row under
-the top bar (her "ok", 10 Dec; she turned down the round edge arrows: "I don't like those buttons"). The phone, Claude's
-call for her to check: Attendance | Plan | Formations, one part at a time. Not asked yet: whether it goes
+(The slide with an Attendance | Formations switch was tried and replaced the same day.) Not asked yet: whether it goes
 on every computer page now; what the other pages do with the 16 columns between the edges.
 Other screens, from pictures (tools/render/columns-trial.py): the monitor shown, no remark from her. A smaller laptop
 (1366 x 650): "i like 9 more": the whole design shrunk to fit, the design drawn at her laptop's width (116.5rem in

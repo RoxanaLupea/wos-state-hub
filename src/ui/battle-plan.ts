@@ -305,7 +305,10 @@ function formationMarkup(setup: Setup, formation: Formation, at: number, editing
   const acts = editing ? `<div class="bt-card-acts">${addButton(`joiner|plan|${setup.key}|${at}`, 'Joiner')}` +
     (setup.formations.length > 1 ? `<button type="button" class="quiet-word remove" data-bt="unformation|plan|${setup.key}|${at}"><span class="words">Delete formation</span></button>` : '') +
     '</div>' : '';
-  return `<div class="bt-formation">${at > 0 ? ratioMarkup(setup, formation, at, editing) : ''}` +
+  // A second set and on: its own head where the card's title is, "Alternative" with its ratio (Roxanne, 10 Dec: "put the
+  // attack then alternative where the attack is written").
+  const alternativeHead = at > 0 ? `<div class="bt-card-head bt-alternative"><h3>Alternative</h3>${ratioMarkup(setup, formation, at, editing)}</div>` : '';
+  return `<div class="bt-formation">${alternativeHead}` +
     `<div class="bt-heroes"><span class="bt-label">Leads</span><div class="bt-hero-row" style="--n: 3">${leads}</div></div>` +
     `<div class="bt-heroes"><span class="bt-label">Joiners</span><div class="bt-hero-row" style="--n: ${Math.max(formation.joiners.length, 1)}">${joiners}</div></div>` +
     acts + '</div>';
@@ -320,8 +323,7 @@ function setupPicture(title: string): string {
 }
 
 function setupCard(setup: Setup, editing: boolean, openPick: string | null, generation: number): string {
-  const formations = setup.formations.map((formation, at) => formationMarkup(setup, formation, at, editing, openPick, generation))
-    .join('<div class="bt-or"><span>or</span></div>');
+  const formations = setup.formations.map((formation, at) => formationMarkup(setup, formation, at, editing, openPick, generation)).join('');
   const picture = setupPicture(setup.title);
   const title = editing ? textField('plan', setup.key, 'title', setup.title, 'Title', 'bt-title-field') : escapeForPage(setup.title);
   const firstRatio = setup.formations[0] ? ratioMarkup(setup, setup.formations[0], 0, editing) : '';
