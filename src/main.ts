@@ -1659,6 +1659,17 @@ function svsRunNow(): string | null {
   return resultRunDate(matchmaking, nearby);
 }
 
+// The last SvS whose Matchmaking has started, by the date its results are kept under: Side by side keeps its opponent
+// until the next Matchmaking (Roxanne, 10 Dec: "side by side will display the last state until the new matchmaking").
+function lastSvsRun(): string | null {
+  const now = nowMinute();
+  const today = todayNumber();
+  const nearby = runsBetween(today - 60, today + 14);
+  const matchmaking = nearby.filter(one => one.eventTypeId === 'svs-matchmaking' && one.startMinute <= now)
+    .sort((left, right) => right.startMinute - left.startMinute)[0];
+  return matchmaking ? resultRunDate(matchmaking, nearby) : null;
+}
+
 // The SvS's results row and the opponent it names (set on the Matchmaking line, or in its Results).
 function svsOpponentOf(runDate: string): { resultId: string; state: number | null } {
   const result = (rowsOf('results') ?? []).find(one => one.event_type_id === 'svs' && one.event_date === runDate);
@@ -1745,7 +1756,7 @@ function leaderboardsMarkup(mode: BoardsMode): string {
       missing: Array.isArray(pair?.missing) ? (pair?.missing as number[]) : []
     });
   }
-  const runDate = mode === 'svs' ? svsRunNow() : null;
+  const runDate = mode === 'svs' ? lastSvsRun() : null;
   const opponentState = runDate ? svsOpponentOf(runDate).state : null;
   const oursValue = boardsValueOf(home);
   const ours: Board[] | null = oursValue === null ? null : boardsFrom(oursValue, allianceLogoOf);
@@ -2321,7 +2332,7 @@ function pageControls(openPage: string, subPage: string): string {
   // Invites on a computer: Add and Edit in the tabs row (Roxanne, 7 Dec).
   if (openPage === 'transfers' && subPage === 'invites') return invitesRowActions(invitesContext());
   if ((openPage === 'state' && subPage === 'leaderboards') || (openPage === 'event' && subPage === 'side-by-side')) {
-    const runDate = openPage === 'event' && currentEventTypeId() === 'svs' ? svsRunNow() : null;
+    const runDate = openPage === 'event' && currentEventTypeId() === 'svs' ? lastSvsRun() : null;
     const opponentState = runDate ? svsOpponentOf(runDate).state : null;
     return leaderboardsControls(boardFilter().count, view.filtersOpen, FUNNEL_ICON,
       opponentState ? versusMarkup(Number(STATE_NUMBER), opponentState) : '');
