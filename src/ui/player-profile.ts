@@ -6,6 +6,7 @@
 // The game's data is read by the database (supabase/game-refresh.sql, fresh-reads.sql); a
 // refresh can be asked once the game was last read over an hour ago.
 import { EDIT_ICON } from './edit-forms.ts';
+import { skillBadge } from './invite-row.ts';
 
 // The edit icon while something is out of date, red into white. Its colour has a name of
 // its own: an icon's colour is set by the first icon of that name on the page, so the
@@ -61,9 +62,17 @@ export function idProblem(id: string): string {
 // FC level (0 before the first one).
 export interface GameTroop { tier: number; fc: number }
 
-// A hero of the Arena team: its number, its class (from its gear), level, stars (0 to
-// 30, six steps to a star) and widget level.
-export interface GameHero { id: number; troopClass: string; level: number; star: number; widget: number }
+// A hero's gear piece as the game has it: the tile colour of its quality (red for an empowered piece), the +N the game
+// writes on it (an empowered piece counts again from 100), and its refine level (0 when not refined).
+export interface GearPiece { colour: string; plus: number; refine: number }
+
+// A hero of the Arena team: its number, name, its class (from its gear), level, stars (0
+// to 30, six steps to a star), widget level and the widget's name, and its gear in the game's
+// places (goggles, gloves, belt, boots), null where nothing is worn.
+export interface GameHero {
+  id: number; name: string; troopClass: string; level: number; star: number; widget: number; widgetName: string;
+  gear: (GearPiece | null)[];
+}
 
 // A leaderboard the account is on: its value, the value as the game writes it (a
 // Labyrinth area's "57-4"), and its rank in the state.
@@ -93,6 +102,25 @@ export interface GameRead {
 // The game's troop types are infantry, lancer and marksman; the site's are the camps.
 const GAME_TROOP_KINDS: Record<string, TroopKind> = { infantry: 'infantry', lancer: 'lancer', marksman: 'marksmen', marksmen: 'marksmen' };
 
+// The game's gear places in the order the card draws them, with the name the game data
+// gives each and the name of its picture (public/images/gear/<troop>-<place>.png).
+const GEAR_SLOTS = [{ game: 'Helmet', picture: 'goggles' }, { game: 'Gloves', picture: 'gloves' },
+  { game: 'Armor', picture: 'belt' }, { game: 'Boots', picture: 'boots' }];
+// The tile colour of each gear quality, the site's reward tile colours; an empowered
+// ("red") piece has a red tile, as the game draws it.
+const GEAR_COLOURS: Record<string, string> = { common: 'grey', uncommon: 'green', rare: 'blue', epic: 'purple', mythic: 'orange', legendary: 'orange' };
+
+function gearPieceOf(piece: any): GearPiece | null {
+  if (!piece) return null;
+  const red = piece.red === true;
+  const enhancement = Number(piece.enhancement_level) || 0;
+  return {
+    colour: red ? 'red' : GEAR_COLOURS[String(piece.quality_key)] ?? 'grey',
+    plus: red ? Math.max(0, enhancement - 100) : enhancement,
+    refine: Number(piece.refine_level) || 0
+  };
+}
+
 const numberOrNull = (value: unknown) => value === null || value === undefined || value === '' || Number.isNaN(Number(value)) ? null : Number(value);
 
 // When the game was read for a row's copy; rows kept before game_read_at existed fall
@@ -116,9 +144,12 @@ export function gameReadOf(row: Row | null | undefined): GameRead | null {
     .map((hero: any) => ({
       id: Number(hero?.id),
       troopClass: String((Array.isArray(hero?.gear) ? hero.gear : []).find((piece: any) => piece?.troop_label)?.troop_label ?? ''),
+      name: String(hero?.name ?? ''),
       level: Number(hero?.level) || 0,
       star: Number(hero?.star) || 0,
-      widget: Number(hero?.exclusive_gear_level) || 0
+      widget: Number(hero?.exclusive_gear_level) || 0,
+      widgetName: String(hero?.exclusive_gear?.name ?? ''),
+      gear: GEAR_SLOTS.map(slot => gearPieceOf((Array.isArray(hero?.gear) ? hero.gear : []).find((piece: any) => piece?.slot === slot.game)))
     }));
   const boards: Record<string, BoardEntry> = {};
   for (const board of Array.isArray(data?.ranks?.leaderboards) ? data.ranks.leaderboards : []) {
@@ -256,10 +287,9 @@ export const REFRESH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d
   'stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CHEVRON = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" ' +
   'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const HEAD = '<svg class="sil" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="7"/>' +
-  '<path d="M6 38c1-9 7-14 14-14s13 5 14 14z"/></svg>';
 
-// The game's hero cards by hero number (public/images/heroes/cards). Wu Ming, Edith,
+// The heroes' picture names by hero number: the cut picture the Arena team shows
+// (public/images/heroes) and the game's hero card (public/images/heroes/cards). Wu Ming, Edith,
 // Gregory, Blanchette, Eleonora and Rufus come from the state's Hero Power board. From
 // Gen 8 on the numbers follow the generations, three to a generation in the order
 // infantry, lancer, marksman (the game data's classes agree, and Gen 12's are held only
@@ -350,46 +380,51 @@ const SAVE_ICON = lineIcon('save-icon-colour', 'M4.5 12.5l5 5L19.5 6.5');
 const NEUTRAL_CANCEL_ICON = lineIcon('cancel-neutral-colour', 'M6 6l12 12M18 6L6 18');
 const BIN_ICON = lineIcon('bin-icon-colour', 'M4 7h16M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10.2 11v5M13.8 11v5');
 
-// Troops: the three troop types centred in their columns, each type's name above its tier portrait (FC badge on the corner), its tier
-// under it ("T10", "Helios", "Exalted · Lvl. 3"). "Update skill level" beside the title
-// opens the skill levels in the same space: the pictures shrink under their names and each
-// Exalted troop's levels show under its picture, one under the other, with a quiet Cancel
-// and Save on the title line.
+// Troops: the three troop types centred in their columns, each type's name above the game's tier picture (the tier is
+// in its Roman numerals), the FC badge on one corner and the skill hexagon on the other, the same as in every list
+// (Roxanne, 9 Dec: the row under the pictures goes, "we're gonna include that in the logo"). "Update skill level"
+// beside the title sets the levels the way an account's kind is set: tap an Exalted troop, then pick its level on
+// the line under the pictures (Roxanne, 9 Dec: "let me pick the troop skill like I'm picking the farm alt whatever
+// thing ... Just one type of selection"), with a quiet Cancel and Save on the title line.
 function troopsSection(options: ProfileOptions, game: GameRead | null): string {
   const kinds = TROOP_KINDS.filter(([kind]) => game?.troops[kind]);
   if (!game || kinds.length === 0) {
-    return '<section class="troops"><h2>Troops</h2><p class="nodata">The game data has no troops for this chief.</p></section>';
+    return `<section class="troops${closedClass(options, 'troops')}"><h2>${foldTitle('troops', 'Troops')}</h2><p class="nodata">The game data has no troops for this chief.</p></section>`;
   }
   const exalted = kinds.filter(([kind]) => (game.troops[kind]?.tier ?? 0) >= 12);
   const editing = options.editingTroops;
+  // While editing, the troop being set: the one tapped, else the first Exalted troop.
+  const picked = editing ? (exalted.find(([kind]) => kind === options.pickedTroop) ?? exalted[0]) : undefined;
   const items = kinds.map(([kind, label]) => {
     const troop = game.troops[kind] as GameTroop;
-    const [file, word] = troop.tier >= 12 ? ['exalted', 'Exalted'] : troop.tier === 11 ? ['helios', 'Helios'] : ['t' + troop.tier, 'T' + troop.tier];
-    const skill = options.skills[kind];
-    const detail = `<span class="q">${word}</span>` + (troop.tier >= 12 && skill ? `<span class="s">Lvl. ${skill}</span>` : '');
-    // While editing: the levels of an Exalted troop, one under the other, or the tier of
-    // any other troop, under the shrunken picture.
-    let pick = '';
-    if (editing && troop.tier >= 12) {
-      const level = options.skillDraft[kind] ?? null;
-      pick = '<div class="pick">' + [0, 1, 2, 3].map(value =>
-        `<button type="button" class="lvl${level === value ? ' on' : ''}" data-troop-pick="${kind}|skill|${value}" aria-pressed="${level === value}">` +
-        `${value ? 'Lvl. ' + value : 'None'}</button>`).join('') + '</div>';
-    } else if (editing) pick = `<span class="pick plain">${word}</span>`;
-    // The name above the picture; the picture and, while editing, the levels in one place.
-    return `<div class="item"><span class="tname">${label}</span><div class="slot"><div class="art troop">` +
-      `<img class="p" src="${imageUrl('troops/' + kind + '-' + file)}" alt="">` +
-      (troop.fc ? `<img class="fc" src="${imageUrl('troops/fc' + troop.fc)}" alt="FC${troop.fc}">` : '') + `</div>${pick}</div>` +
-      `<span class="detail">${detail}</span></div>`;
+    const file = troop.tier >= 12 ? 'exalted' : troop.tier === 11 ? 'helios' : 't' + troop.tier;
+    const level = editing ? options.skillDraft[kind] : options.skills[kind];
+    const art = `<div class="art troop"><img class="p" src="${imageUrl('troops/' + kind + '-' + file)}" alt="">` +
+      (troop.fc ? `<img class="fc" src="${imageUrl('troops/fc' + troop.fc)}" alt="FC${troop.fc}">` : '') +
+      skillBadge(troop.tier >= 12 ? level : null) + '</div>';
+    const name = `<span class="tname">${label}</span>`;
+    if (!editing) return `<div class="item">${name}${art}</div>`;
+    // While editing an Exalted troop is a choice, the picked one in full; the others cannot be set and stay faint.
+    if (troop.tier < 12) return `<div class="item fixed">${name}${art}</div>`;
+    const isPicked = picked?.[0] === kind;
+    return `<button type="button" class="item choice${isPicked ? ' picked' : ''}" data-troop-select="${kind}" aria-pressed="${isPicked}">${name}${art}</button>`;
   }).join('');
-  // The section's state for the animation: opening and closing play once, open stays.
-  const state = editing ? (options.troopsMotion === 'opening' ? ' open opening' : ' open') : options.troopsMotion === 'closing' ? ' closing' : '';
   if (editing) {
     // Cancel and Save drawn like "Update skill level": a line icon running from its tint
     // into white, with a soft glow, then the word.
     const actions = `<span class="edit-actions"><button type="button" class="quiet cancel" data-cancel-part="troops">${CANCEL_ICON}<span class="words">Cancel</span></button>` +
       `<button type="button" class="quiet confirm" data-player-save="troops"${options.troopsChanged ? '' : ' disabled'}>${SAVE_ICON}<span class="words">Save</span></button></span>`;
-    return `<section class="troops${state}"><h2>Troops${actions}</h2><div class="items three">${items}</div>` +
+    // The line under the pictures: the picked troop's name and its levels, drawn as the account kind's line.
+    let line = '';
+    if (picked) {
+      const [kind, label] = picked;
+      const level = options.skillDraft[kind] ?? null;
+      const picks = [0, 1, 2, 3].map(value =>
+        `<button type="button" class="kind-pick${level === value ? ' on' : ''}" role="radio" data-troop-pick="${kind}|skill|${value}"` +
+        ` aria-checked="${level === value}"><span class="mark"></span>Lvl. ${value}</button>`).join('');
+      line = `<div class="kind-line"><span class="kind-name">${label}</span><div class="kind-picks" role="radiogroup" aria-label="${label}">${picks}</div></div>`;
+    }
+    return `<section class="troops editing"><h2>Troops${actions}</h2><div class="items three">${items}</div>${line}` +
       '<small class="player-note" data-note-for="troops"></small></section>';
   }
   // Only the skill levels of Exalted troops are set here, so "Update skill level" shows
@@ -400,24 +435,109 @@ function troopsSection(options: ProfileOptions, game: GameRead | null): string {
   // pencil across it, drawn in one stroke that runs from a colour into white (see .remind).
   const update = canUpdate ? `<button type="button" class="remind${options.skillsDue ? ' due' : ''}" data-player-edit="troops">` +
     `${options.skillsDue ? DUE_EDIT_ICON : EDIT_ICON}<span><span class="words">Update skill level</span></span></button>` : '';
-  return `<section class="troops${state}"><h2>Troops${update}</h2><div class="items three">${items}</div></section>`;
+  return `<section class="troops${closedClass(options, 'troops')}"><h2>${foldTitle('troops', 'Troops')}${update}</h2><div class="items three">${items}</div></section>`;
 }
 
-// The Arena team: the game's own hero cards, with the level written on the card over the
-// stars, and "Widget Lvl. 10" under each.
-function arenaSection(game: GameRead | null): string {
-  if (!game || game.heroes.length === 0) return '<section class="arena"><h2>Arena team</h2><p class="nodata">The game data has no heroes for this chief.</p></section>';
-  const heroes = game.heroes.map(hero => {
-    const card = HERO_CARDS[hero.id];
-    const classFile = CLASS_FILES[hero.troopClass];
-    // The game's card carries its own class badge; the drawn card gets the game's icon.
-    const art = card ? `<img class="hp" src="${imageUrl('heroes/cards/' + card)}" alt="">`
-      : HEAD + (classFile ? `<span class="cm-badge"><img class="cm" src="${imageUrl('troops/' + classFile + '-class')}" alt="${escapeForPage(hero.troopClass)}"></span>` : '');
-    const widget = hero.widget ? `<span class="q">Widget</span> <span class="s">Lvl. ${hero.widget}</span>` : '<span class="q">–</span>';
-    return `<div class="item"><div class="art hero${card ? ' known' : ''}">${art}` +
-      `<span class="hlv">Lv. ${hero.level}</span>${starsOf(hero.star)}</div><span class="detail">${widget}</span></div>`;
-  }).join('');
-  return `<section class="arena"><h2>Arena team</h2><div class="items five">${heroes}</div></section>`;
+// The one-word widget names in the game data, split into their two parts for the card's two lines.
+const WIDGET_SPLITS: Record<string, string> = { Blazebearer: 'Blaze Bearer', Dragonbane: 'Dragon Bane', Dragonslayer: 'Dragon Slayer',
+  Fateweaver: 'Fate Weaver', Solarsword: 'Solar Sword' };
+// The widget's picture until the game's widget pictures are in the site: a plain star.
+const WIDGET_PLACEHOLDER = '<svg class="drawn-picture widget-placeholder" viewBox="0 0 24 24" aria-hidden="true">' +
+  '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>';
+// The colour of a gear piece's +N mark, by how high it is.
+const plusColour = (plus: number) => plus >= 100 ? 'red' : plus >= 80 ? 'orange' : plus >= 60 ? 'purple' : plus >= 40 ? 'blue' : 'green';
+
+// A gear piece in the site's own reward tile (event-panel.ts): the quality's colour, the piece's picture, the +N mark in
+// the top corner and the refine level where the tile writes its amount; an empty place where nothing is worn.
+function gearTile(piece: GearPiece | null, place: string, troop: string): string {
+  if (!piece) return `<span class="reward-tile tile-none empty ${place}"></span>`;
+  return `<span class="reward-tile tile-${piece.colour} ${place}"><img src="${imageUrl('gear/' + troop + '-' + place)}" alt="">` +
+    (piece.plus > 0 ? `<b class="plus ${plusColour(piece.plus)}">+${piece.plus}</b>` : '') +
+    (piece.refine > 0 ? `<span class="tile-qty">Lv.${piece.refine}</span>` : '') + '</span>';
+}
+
+// One hero of the Arena team as one card in its troop's colour (Roxanne, 10 Dec): on the left the name, the level, the
+// stars and the widget with its name; on the right the hero's picture on the game's orange with its gear on both sides,
+// goggles and belt on the left, gloves and boots on the right, as the game places them.
+function heroCard(hero: GameHero | null): string {
+  if (!hero) return '<div class="hero-card empty"><span class="hero-picture"></span>' +
+    GEAR_SLOTS.map(slot => `<span class="reward-tile tile-none empty ${slot.picture}"></span>`).join('') + '</div>';
+  const troop = CLASS_FILES[hero.troopClass] ?? 'infantry';
+  const slug = HERO_CARDS[hero.id];
+  const picture = slug ? `<img class="hero-picture" src="${imageUrl('heroes/' + slug)}" alt="">` : '<span class="hero-picture"></span>';
+  const widget = hero.widget > 0
+    ? `<span class="reward-tile tile-orange widget">${WIDGET_PLACEHOLDER}<b class="plus plain">+${hero.widget}</b></span>`
+    : '<span class="reward-tile tile-none empty widget"></span>';
+  // The widget's name on two lines, broken at the space nearest its middle ("Blood Moon / Scythe"); a one-word name split
+  // into its two parts (Roxanne, 10 Dec: "Dragon / Slayer", "Blaze / Bearer").
+  const words = WIDGET_SPLITS[hero.widgetName] ?? hero.widgetName;
+  const spaces = Array.from(words).map((letter, index) => letter === ' ' ? index : -1).filter(index => index >= 0);
+  const middle = spaces.length ? spaces.reduce((best, index) => Math.abs(index - words.length / 2) < Math.abs(best - words.length / 2) ? index : best) : -1;
+  const widgetName = middle < 0 ? escapeForPage(words) : escapeForPage(words.slice(0, middle)) + '<br>' + escapeForPage(words.slice(middle + 1));
+  const facts = `<div class="hero-facts"><b class="hero-name">${escapeForPage(hero.name)}</b>` +
+    `<span class="hero-level"><i>Lv.</i>${hero.level}</span>${starsOf(hero.star)}` +
+    `<span class="hero-widget">${widget}<span class="widget-name">${widgetName}</span></span></div>`;
+  return `<div class="hero-card ${troop}">${facts}${picture}` +
+    hero.gear.map((piece, index) => gearTile(piece, GEAR_SLOTS[index].picture, troop)).join('') + '</div>';
+}
+
+// The player's own details (Roxanne, 10 Dec): time zone, birthday and languages in three columns, then the hours they
+// prefer to play, on weekdays and at the weekend: the hours they can play as the wide band over 24 hours in their own
+// time, their ideal hours inside it. Read from the account (time_zone, birthday, languages, preferred_times); the
+// section shows only once something is set.
+interface PlayTimes { can: [number, number]; ideal: [number, number] }
+const INFO_ICONS = {
+  zone: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7.5v4.75l3.25 2',
+  birthday: 'M4 20.5h16M5.5 20.5v-6.5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v6.5M5.5 16.25c1.6 1 3.2 1 4.8 0s3.2-1 4.8 0 2.4.6 3.4.2M12 12V8.75M12 6.25c.9-.85.9-1.75 0-2.75-.9 1-.9 1.9 0 2.75z',
+  languages: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3.5 9h17M3.5 15h17M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9M12 3c-2.4 2.5-3.6 5.5-3.6 9s1.2 6.5 3.6 9'
+};
+// Each icon in the site's style, as Edit and Add: one round stroke running from the page's colour into white.
+function infoItem(label: string, value: string, icon: string): string {
+  const id = 'info-' + label.toLowerCase().replace(/\W+/g, '-');
+  return `<div class="info-item"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">` +
+    `<stop offset="0" style="stop-color: var(--ally)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs>` +
+    `<path d="${icon}" fill="none" stroke="url(#${id})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` +
+    `<span><i>${label}</i><b>${escapeForPage(value)}</b></span></div>`;
+}
+function timesBand(label: string, times: PlayTimes | undefined): string {
+  if (!times) return '';
+  const span = (range: [number, number]) => `left:${range[0] / 24 * 100}%;width:${(range[1] - range[0]) / 24 * 100}%`;
+  return `<div class="pt-row"><span class="pt-label">${label}</span><div class="pt-track"><i class="can" style="${span(times.can)}"></i>` +
+    `<i class="ideal" style="${span(times.ideal)}"></i></div><span class="pt-hours">${times.ideal[0]}:00 – ${times.ideal[1]}:00</span></div>`;
+}
+function personSection(account: Row, options: ProfileOptions): string {
+  const zone = account.time_zone ? String(account.time_zone) : '';
+  const birthday = account.birthday ? String(account.birthday) : '';
+  const languages = Array.isArray(account.languages) ? (account.languages as unknown[]).map(String).join(', ') : '';
+  const times = (account.preferred_times ?? {}) as { weekdays?: PlayTimes; weekend?: PlayTimes };
+  if (!zone && !birthday && !languages && !times.weekdays && !times.weekend) return '';
+  const info = (zone ? infoItem('Time zone', zone, INFO_ICONS.zone) : '') + (birthday ? infoItem('Birthday', birthday, INFO_ICONS.birthday) : '') +
+    (languages ? infoItem('Languages', languages, INFO_ICONS.languages) : '');
+  const bands = timesBand('Weekdays', times.weekdays) + timesBand('Weekend', times.weekend);
+  return `<section class="person${closedClass(options, 'person')}"><h2>${foldTitle('person', 'Player')}</h2><div class="info">${info}</div>` +
+    (bands ? `<h3>Preferred times</h3>${bands}<div class="pt-scale"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>` : '') +
+    '</section>';
+}
+
+// On a phone every part of the profile opens and closes from its title (Roxanne, 10 Dec), with the Arena team's arrow;
+// on a computer the titles are plain.
+function foldTitle(part: string, title: string): string {
+  return `<button type="button" class="fold-title" data-profile-fold="${part}">${title}${CHEVRON}</button>`;
+}
+function closedClass(options: ProfileOptions, part: string): string {
+  return options.closedParts.includes(part) ? ' closed' : '';
+}
+
+// The Arena team: a card per hero, one under another, the five places always shown. On a
+// phone it opens and closes like the Labyrinth's stages (closed at first; open is null until
+// the player taps it); on a computer it is always open, in the side column.
+function arenaSection(game: GameRead | null, open: boolean | null): string {
+  const state = open === null ? '' : open ? ' open' : ' closed';
+  const title = `<h2><button type="button" class="arena-title" data-arena-team>Arena team${CHEVRON}</button></h2>`;
+  if (!game || game.heroes.length === 0) return `<section class="arena${state}">${title}<p class="nodata">The game data has no heroes for this chief.</p></section>`;
+  const places: (GameHero | null)[] = [...game.heroes.slice(0, 5)];
+  while (places.length < 5) places.push(null);
+  return `<section class="arena${state}">${title}<div class="hero-cards">${places.map(heroCard).join('')}</div></section>`;
 }
 
 // The boards in the order of their groups (owner, 25 Nov): Research, Chief Gear and
@@ -436,9 +556,13 @@ const SHORT_NAMES: Record<string, string> = {
 };
 const LABYRINTH_AREAS = ['Land of Heroes', 'Cave of Monsters', 'Charm Mine', 'Research Center', 'Gear Forge', 'Gaia Heart'];
 
+// A board: its name, the place big with the value beside it, and a line that fills by how
+// high the place is in the state's top 100 (Roxanne, 10 Dec, the trial's boards).
 function board(name: string, value: string, rank: number | null, className = 'board'): string {
+  const fill = rank ? Math.max(0.03, (101 - Math.min(rank, 100)) / 100) : 0;
   return `<div class="${className}"><span class="cap">${escapeForPage(SHORT_NAMES[name] ?? name)}</span>` +
-    `<span class="v">${escapeForPage(value)}${rank ? `<span class="r">#${rank}</span>` : ''}</span></div>`;
+    `<span class="line">${rank ? `<b class="place">#${rank}</b>` : ''}<span class="value">${escapeForPage(value)}</span></span>` +
+    `<i class="bar" style="--fill: ${fill}"></i></div>`;
 }
 
 function boardValue(name: string, entry: BoardEntry): string {
@@ -450,7 +574,7 @@ function boardValue(name: string, entry: BoardEntry): string {
 // title in capitals, a little smaller than Leaderboards, with an arrow that opens and
 // closes them; closed at first on a phone, open at first on a computer (open is null
 // until the player taps it, and the screen decides).
-function boardsSection(boards: Record<string, BoardEntry>, open: boolean | null): string {
+function boardsSection(boards: Record<string, BoardEntry>, open: boolean | null, options: ProfileOptions): string {
   const ranked = BOARD_ORDER.filter(name => boards[name]?.rank);
   let shown: string[];
   if (ranked.length > 9) {
@@ -462,9 +586,9 @@ function boardsSection(boards: Record<string, BoardEntry>, open: boolean | null)
   if (shown.length === 0 && !areas) return '';
   const cells = shown.map(name => board(name, boardValue(name, boards[name]), boards[name].rank)).join('');
   const state = open === null ? '' : open ? ' open' : ' closed';
-  const stages = areas ? `<div class="stages${state}"><button type="button" class="stages-title" data-labyrinth-stages>` +
-    `Labyrinth stages${CHEVRON}</button><div class="areas">${areas}</div></div>` : '';
-  return `<section class="boards"><h2>Leaderboards</h2>${cells ? `<div class="grid">${cells}</div>` : ''}${stages}</section>`;
+  const stages = areas ? `<section class="stages${state}"><button type="button" class="stages-title" data-labyrinth-stages>` +
+    `Labyrinth stages${CHEVRON}</button><div class="areas">${areas}</div></section>` : '';
+  return `<section class="boards${closedClass(options, 'boards')}"><h2>${foldTitle('boards', 'Leaderboards')}</h2>${cells ? `<div class="grid">${cells}</div>` : ''}</section>${stages}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -505,11 +629,15 @@ export interface ProfileOptions {
   foundryDue: boolean;
   // The Labyrinth's stages opened or closed by the player; null until they tap it.
   labyrinthOpen: boolean | null;
+  // The Arena team opened or closed on a phone; null until they tap it.
+  arenaOpen: boolean | null;
+  // The profile's parts the player closed on a phone (Player, Troops, Leaderboards); open at first.
+  closedParts: string[];
   skills: SkillLevels;
   skillDraft: SkillLevels;
   editingTroops: boolean;
-  // Whether the troops are just opening or closing for editing (the animation plays once).
-  troopsMotion: 'opening' | 'closing' | null;
+  // While setting the skill levels, the Exalted troop tapped last (the first one until then).
+  pickedTroop: TroopKind | null;
   troopsChanged: boolean;
   // Whether the skill levels are out of date: never set or not changed for over a month,
   // with one under Lvl. 3. "Update skill level" then carries a red dot.
@@ -528,8 +656,9 @@ export function playerProfile(options: ProfileOptions): string {
   const colour = allianceColour(alliance, options.alliances);
   // The tag above the logo. While a move is under way: the alliance the account counts
   // in, dimmed, an arrow, the one the game shows now, and Confirm under them.
-  const badge = options.move ? moveBadge(options.move, id, options) :
-    allianceBadge(counted ? counted.tag ?? '' : game?.allianceTag ?? '', alliance, '');
+  // No alliance badge on the profile for now (Roxanne, 10 Dec: "don't display the alliance. I'm gonna add it at some
+  // point if I can figure out where"); a transfer's move between alliances still shows.
+  const badge = options.move ? moveBadge(options.move, id, options) : '';
   const rank = game?.allianceRank ? `<span class="rank">${escapeForPage(game.allianceRank)}</span>` : '';
   const power = game?.power ?? null;
   const powerLine = power ? `<div class="power"><b>${short(power)}</b>${game?.powerRank ? `<span class="pr">#${game.powerRank}</span>` : ''}</div>` : '';
@@ -557,8 +686,12 @@ export function playerProfile(options: ProfileOptions): string {
     options.ownAccount ? `<section class="characters"><div class="char-row">${photos}<div class="char-actions">${editCharacters}${addCharacter}</div></div></section>` :
     photos ? `<section class="characters">${photos}</section>` : '';
   const boards = { ...options.stateBoards, ...(game?.boards ?? {}) };
+  // The body in two halves of the main columns on a computer, troops on the left, leaderboards and the Labyrinth's
+  // stages on the right, and the Arena team in the side column; on a phone one under another, the Arena team after
+  // the troops (Roxanne, 10 Dec).
   return `<div class="pp"${colour ? ` style="--ally: ${escapeForPage(colour)}"` : ''}>${header}${bar}<div class="body">` +
-    troopsSection(options, game) + arenaSection(game) + boardsSection(boards, options.labyrinthOpen) +
+    `<div class="half left">${personSection(account, options)}${troopsSection(options, game)}</div>${arenaSection(game, options.arenaOpen)}` +
+    `<div class="half right">${boardsSection(boards, options.labyrinthOpen, options)}</div>` +
     `</div>${freshLine(game, id, options.now, 'end')}</div>`;
 }
 
@@ -819,6 +952,4 @@ export function fitPlayerPage(root: ParentNode = document): void {
     const who = page.querySelector<HTMLElement>('.chief .who');
     if (who) page.style.setProperty('--who-height', who.offsetHeight + 'px');
   }
-  const heroLines = Array.from(root.querySelectorAll<HTMLElement>('.pp .arena .detail'));
-  if (heroLines.length) shrinkTogether(heroLines, (heroLines[0].parentElement as HTMLElement).getBoundingClientRect().width, 8);
 }

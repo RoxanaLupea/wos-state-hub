@@ -288,6 +288,8 @@
 .tile-blue   { --tile-top: #35538B; --tile-middle: #6C96CC; --tile-low: #AAD5F2; --tile-border: #73AEEF; }
 .tile-purple { --tile-top: #6E39B0; --tile-middle: #9A6FD6; --tile-low: #CFB7EC; --tile-border: #9B64EF; }
 .tile-orange { --tile-top: #8B562E; --tile-middle: #C98A57; --tile-low: #F0D1AD; --tile-border: #E89F6A; }
+/* Red, for an empowered gear piece (the game draws them red); in the other colours' pattern (Roxanne, 10 Dec). */
+.tile-red    { --tile-top: #8E2B26; --tile-middle: #CF5A50; --tile-low: #F2B6AD; --tile-border: #EE7B70; }
 .tile-none { border: none; background: none; box-shadow: none; }
 /* Mockup: Fishing's rewards cut from Roxanne's screenshots carry their own frame, so they
    fill the tile, the same size as the site's tiles beside them (until her pictures come). */
