@@ -41,7 +41,10 @@ for ($start = 0; $start -lt $files.Count; $start += $BatchSize) {
   $part++
   $end = [Math]::Min($start + $BatchSize, $files.Count) - 1
   $batch = $files[$start..$end]
-  git add -A -- $batch
+  # The batch's names go to Git through a file: 300 long names are too long for one Windows command (10 Dec).
+  $list = Join-Path $env:TEMP 'push-in-batches-list.txt'
+  [System.IO.File]::WriteAllLines($list, [string[]]$batch, (New-Object System.Text.UTF8Encoding($false)))
+  git add -A --pathspec-from-file="$list"
   if (-not (git diff --cached --name-only)) { Write-Host "Part $part had nothing new."; continue }
   git commit -q -m "Screenshots, part $part ($($start + 1) to $($end + 1) of $($files.Count))."
   git push -q origin $branch
