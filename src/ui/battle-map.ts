@@ -175,7 +175,8 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
   shapes.push(`<polygon points="${diamond(CASTLE_FIRST, CASTLE_FIRST, castleSize)}" fill="rgba(16, 18, 32, 0.42)" pointer-events="none"/>`);
   // Each building stands inside its own spots and no further (Roxanne, 10 Dec: "they're not fitting in their spaces"):
   // the picture's base, as wide as the picture, fits inside the footprint's diamond (a round base touches its sides at
-  // 0.71 of its width), centred on the footprint's middle. The turrets stay small enough that they never stand over
+  // 0.71 of its width), centred on the footprint's middle. The castle is half the square's width: a symbol in the
+  // middle (Roxanne, 10 Dec: "make the castle smaller too. It's just a symbol in the middle"). The turrets stay small enough that they never stand over
   // the spots behind them, where names go (Roxanne, 10 Dec: "let's not cover our tiles").
   const standing = (row: number, column: number, size: number, picture: string, heightToWidth: number, fit: number) => {
     const [x, y] = centre(row, column, size);
@@ -187,7 +188,7 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
       ` width="${width.toFixed(1)}" height="${height.toFixed(1)}" pointer-events="none"/>` };
   };
   const buildings = TURRETS.map(([row, column]) => standing(row, column, 1, 'map/turret', 640 / 553, 0.55));
-  buildings.push(standing(CASTLE_FIRST + 1, CASTLE_FIRST + 1, castleSize - 2, 'map/sunfire-castle', 1024 / 991, 0.71));
+  buildings.push(standing(CASTLE_FIRST + 1, CASTLE_FIRST + 1, castleSize - 2, 'map/sunfire-castle', 1024 / 991, 0.5));
   for (const building of buildings.sort((left, right) => left.y - right.y)) shapes.push(building.markup);
   // An area's name on each side it holds (her, 3 Dec: one name in the middle of two sides is not a good place), on
   // the empty spot nearest the middle of its part of that side; the opponent's bigger.
