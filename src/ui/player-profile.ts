@@ -441,6 +441,10 @@ function troopsSection(options: ProfileOptions, game: GameRead | null): string {
 // The one-word widget names in the game data, split into their two parts for the card's two lines.
 const WIDGET_SPLITS: Record<string, string> = { Blazebearer: 'Blaze Bearer', Dragonbane: 'Dragon Bane', Dragonslayer: 'Dragon Slayer',
   Fateweaver: 'Fate Weaver', Solarsword: 'Solar Sword' };
+// The widgets' pictures (WOS Wiki, 10 Dec: guide pictures, public/images/heroes/widgets/<hero>.png), by the hero's
+// name as the game data writes it, in small letters with hyphens ("wu-ming"). A hero not here keeps the plain star.
+const WIDGET_PICTURES = new Set(['ahmose', 'aiden', 'aisling', 'alonso', 'bertha', 'blanchette', 'bradley', 'cara', 'dominic', 'edith', 'eleanor', 'eleonora', 'elif', 'estrella', 'flint', 'flora', 'fred', 'freya', 'gatot', 'gisela', 'gordon', 'greg', 'gregory', 'gwen', 'hank', 'hector', 'hendrik', 'hervor', 'jeronimo', 'karol', 'ligeia', 'lloyd', 'logan', 'lynn', 'magnus', 'mia', 'molly', 'natalia', 'norah', 'philly', 'reina', 'renee', 'rufus', 'seigel', 'sonya', 'ursar', 'viveca', 'vulcanus', 'wayne', 'wu-ming', 'xura', 'zinman']);
+const heroSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // The widget's picture until the game's widget pictures are in the site: a plain star.
 const WIDGET_PLACEHOLDER = '<svg class="drawn-picture widget-placeholder" viewBox="0 0 24 24" aria-hidden="true">' +
   '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>';
@@ -466,7 +470,8 @@ function heroCard(hero: GameHero | null): string {
   const slug = HERO_CARDS[hero.id];
   const picture = slug ? `<img class="hero-picture" src="${imageUrl('heroes/' + slug)}" alt="">` : '<span class="hero-picture"></span>';
   const widget = hero.widget > 0
-    ? `<span class="reward-tile tile-orange widget">${WIDGET_PLACEHOLDER}<b class="plus plain">+${hero.widget}</b></span>`
+    ? `<span class="reward-tile tile-orange widget">${WIDGET_PICTURES.has(heroSlug(hero.name))
+      ? `<img src="${imageUrl('heroes/widgets/' + heroSlug(hero.name))}" alt="">` : WIDGET_PLACEHOLDER}</span>`
     : '<span class="reward-tile tile-none empty widget"></span>';
   // The widget's name on two lines, broken at the space nearest its middle ("Blood Moon / Scythe"); a one-word name split
   // into its two parts (Roxanne, 10 Dec: "Dragon / Slayer", "Blaze / Bearer").
@@ -476,7 +481,8 @@ function heroCard(hero: GameHero | null): string {
   const widgetName = middle < 0 ? escapeForPage(words) : escapeForPage(words.slice(0, middle)) + '<br>' + escapeForPage(words.slice(middle + 1));
   const facts = `<div class="hero-facts"><b class="hero-name">${escapeForPage(hero.name)}</b>` +
     `<span class="hero-level"><i>Lv.</i>${hero.level}</span>${starsOf(hero.star)}` +
-    `<span class="hero-widget">${widget}<span class="widget-name">${widgetName}</span></span></div>`;
+    `<span class="hero-widget">${widget}<span class="widget-name">${widgetName}` +
+    (hero.widget > 0 ? `<span class="widget-level">Lv. ${hero.widget}</span>` : '') + '</span></span></div>';
   return `<div class="hero-card ${troop}">${facts}${picture}` +
     hero.gear.map((piece, index) => gearTile(piece, GEAR_SLOTS[index].picture, troop)).join('') + '</div>';
 }

@@ -4444,7 +4444,10 @@ async function rereadGameData(ids: string[], withState = false, withRosters = tr
     readGamePlayers(ids).catch(() => [] as Row[]),
     readSkillLevels(ids).catch(() => [] as Row[]),
     readPlayerAlliances(ids).catch(() => [] as Row[]),
-    withState ? readStateRanks(ids).catch(() => null) : Promise.resolve(null)
+    // The state's ranks with the first read, and again whenever an account's are missing: a first ask that failed
+    // (the sign-in not ready yet) never left a profile without them for good (Roxanne, 10 Dec: only the Labyrinth showed).
+    withState || ids.some(id => !stateBoards.get(id) || Object.keys(stateBoards.get(id) ?? {}).length === 0)
+      ? readStateRanks(ids).catch(() => null) : Promise.resolve(null)
   ]);
   for (const row of players) ownReads.set(String(row.player_id), gameReadOf(row));
   // A newly linked account in this state makes them a player of it: the site loads again with what players see.
