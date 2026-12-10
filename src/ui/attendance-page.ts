@@ -6,11 +6,11 @@
 // each), by troops, or by when they answered.
 import './attendance-page.css';
 import { escapeForPage } from './escape.ts';
-import { troopIcons } from './invite-row.ts';
+import { shortNumber, troopIcons } from './invite-row.ts';
 import { pictureOf, profileOpener } from './player-profile.ts';
 import { castleClock, type AttendanceLine } from '../data/battle-availability.ts';
 
-export type AttendanceSort = 'times' | 'troops' | 'labyrinth' | 'answered';
+export type AttendanceSort = 'times' | 'troops' | 'labyrinth' | 'power' | 'answered';
 
 export const ATTENDANCE_SORTS: [AttendanceSort, string][] = [['times', 'Times'], ['troops', 'Troops'], ['answered', 'Answered']];
 
@@ -27,6 +27,7 @@ function sorted(lines: AttendanceLine[], sort: AttendanceSort, longestFirst = fa
   const copy = lines.slice();
   if (sort === 'troops') return copy.sort(byStrength);
   if (sort === 'labyrinth') return copy.sort((left, right) => (right.player.labyrinth ?? 0) - (left.player.labyrinth ?? 0));
+  if (sort === 'power') return copy.sort((left, right) => (right.player.power ?? 0) - (left.player.power ?? 0));
   if (sort === 'answered') return copy.sort((left, right) => left.answer.answeredAt.localeCompare(right.answer.answeredAt));
   // By time: those who come first, then those who stay longest; can't attend last. With longestFirst, those who can be
   // there the longest come first (Frostdragon Tyrant, Roxanne 10 Dec).
@@ -44,12 +45,13 @@ function timesOf(line: AttendanceLine, startUtc: number): string {
   return `<span class="att-times">${castleClock(answer.arrive, 0, startUtc)}–${castleClock(answer.leave, 0, startUtc)}</span>`;
 }
 
-function rowOf(line: AttendanceLine, startUtc: number, actions: (line: AttendanceLine) => string): string {
+function rowOf(line: AttendanceLine, startUtc: number, actions: (line: AttendanceLine) => string, withPower = false): string {
   const { player } = line;
   const name = player.name || player.playerId;
   return '<div class="att-row">' +
     profileOpener(player, pictureOf(player.avatar, name), 'att-pic') +
     profileOpener(player, `<b>${escapeForPage(name)}</b><i>${escapeForPage(player.playerId)}</i>`, 'att-who') +
+    (withPower ? `<span class="att-power">${player.power !== null ? escapeForPage(shortNumber(player.power)) : '–'}</span>` : '') +
     `<span class="troops att-troops">${troopIcons(player)}</span>` +
     `<span class="att-lab">${player.labyrinth !== null ? player.labyrinth.toLocaleString('en-US') : ''}</span>` +
     timesOf(line, startUtc) + actions(line) + '</div>';
@@ -68,13 +70,15 @@ export interface AttendanceOptions {
   playerHead?: string;
   // Sorted by time, those who can be there the longest first.
   longestFirst?: boolean;
+  // A Power column after the player (Frostdragon Tyrant, where alliances qualify on power; Roxanne, 10 Dec).
+  withPower?: boolean;
 }
 
 export function attendancePage(options: AttendanceOptions): string {
   if (!options.lines) return '<div class="work-page inv inset att"><p class="empty">Loading…</p></div>';
   if (!options.lines.length) return '<div class="work-page inv inset att"><p class="empty">No one has answered yet.</p></div>';
   const actions = options.actions ?? (() => '');
-  const rows = sorted(options.lines, options.sort, options.longestFirst).map(line => rowOf(line, options.startUtc, actions)).join('');
+  const rows = sorted(options.lines, options.sort, options.longestFirst).map(line => rowOf(line, options.startUtc, actions, options.withPower)).join('');
   // The column heads sort the list (Roxanne, 10 Dec: "why can't we use the table header as filters too"): the lit one is
   // the order in use; the lit one tapped again goes back to the order they answered in.
   const head = (sort: AttendanceSort, word: string) => {
@@ -84,6 +88,6 @@ export function attendancePage(options: AttendanceOptions): string {
   };
   return `<div class="work-page inv inset att">` +
     `<div class="att-list" aria-label="${escapeForPage('Attendance')}">` +
-    `<div class="att-row att-head"><span></span><span class="att-player-head">${escapeForPage(options.playerHead ?? '')}</span>${head('troops', 'Troops')}${head('labyrinth', 'Labyrinth')}${head('times', 'UTC')}${options.actions ? options.actionsHead ?? '<span></span>' : ''}</div>` +
+    `<div class="att-row att-head"><span></span><span class="att-player-head">${escapeForPage(options.playerHead ?? '')}</span>${options.withPower ? head('power', 'Power') : ''}${head('troops', 'Troops')}${head('labyrinth', 'Labyrinth')}${head('times', 'UTC')}${options.actions ? options.actionsHead ?? '<span></span>' : ''}</div>` +
     `${rows}</div></div>`;
 }

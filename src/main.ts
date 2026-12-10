@@ -4550,7 +4550,7 @@ function tyrantRosterMarkup(): string {
   const attendanceHtml = attendancePage({ lines, sort, startUtc: TYRANT_WINDOW.startUtc,
     actions: mayEdit && choices.length ? line => pickButtons(line.player.playerId, choices, heldBy(line.player.playerId),
       workChoices.get('tyrant-ally|' + line.player.playerId) || defaultRosterId) : undefined,
-    actionsHead: PICK_HEADS, playerHead: 'Player', longestFirst: true });
+    actionsHead: PICK_HEADS, playerHead: 'Player', longestFirst: true, withPower: true });
   return tyrantRosterPage({ attendanceHtml, alliances: lists, mayEdit });
 }
 

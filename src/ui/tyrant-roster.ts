@@ -88,9 +88,11 @@ export function pickButtons(playerId: string, alliances: { rosterId: string; tag
   const litId = held?.rosterId ?? (alliances.some(one => one.rosterId === chosenRosterId) ? chosenRosterId : alliances[0]?.rosterId);
   const lit = alliances.find(one => one.rosterId === litId) ?? alliances[0];
   const allianceButtons = alliances.map(alliance => {
-    const isOn = alliance.rosterId === lit?.rosterId;
-    // The alliance picked is lit as clearly as the role (Roxanne, 10 Dec: "you can't even tell when you select ICE and DVL").
-    return `<button type="button" class="tr-pick${isOn ? ' on' : ''}" aria-pressed="${isOn}"` +
+    // Lit only once the player is sent there; before that, the alliance a role would send them to is only outlined
+    // (Roxanne, 10 Dec: "we have to know where we're sending them").
+    const isOn = held?.rosterId === alliance.rosterId;
+    const isChosen = !held && alliance.rosterId === lit?.rosterId;
+    return `<button type="button" class="tr-pick${isOn ? ' on' : isChosen ? ' chosen' : ''}" aria-pressed="${isOn}"` +
       ` data-tyrant="${escapeForPage('ally|' + playerId + '|' + alliance.rosterId)}">${escapeForPage(alliance.tag)}</button>`;
   }).join('');
   const roleButton = (role: 'joiner' | 'filler', word: string) => {
