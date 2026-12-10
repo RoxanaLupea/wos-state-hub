@@ -1,5 +1,6 @@
-/* Frostdragon Tyrant > Roster (tyrant-roster.ts). On a computer three cards side by side on the 18 columns, 5 | 6 | 5,
-   starting at the same height; each scrolls inside itself. On a phone one under another. */
+/* Frostdragon Tyrant > Roster (tyrant-roster.ts). On a computer Attendance on 8 columns and each playing alliance on 4,
+   starting at the same height, each scrolling inside itself (Roxanne, 10 Dec): with one alliance the two cards sit in
+   the middle, with two they fill the width (8 + 4 + 4 of the 16). On a phone one under another. */
 .tyrant-roster { display: flex; flex-direction: column; gap: 1rem; }
 .tr-card { display: flex; flex-direction: column; gap: 0.625rem; padding: 0.875rem; min-width: 0; }
 .tr-attendance > .work-page { margin: 0 !important; padding: 0 !important; width: auto; max-width: none !important; }
@@ -11,9 +12,7 @@
 .tr-part { display: flex; justify-content: space-between; margin: 0.375rem 0 0; font-size: 0.6875rem; font-weight: 800;
   letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .tr-part span { font-variant-numeric: tabular-nums; }
-.tr-group { display: inline-flex; align-items: center; gap: 0.1875rem; padding: 0.125rem 0.25rem; border-radius: 0.4375rem; }
-.tr-group b { font-size: 0.6875rem; font-weight: 800; color: var(--muted); margin-right: 0.125rem; }
-.tr-group.here b { color: var(--text); }
+.tr-group { display: inline-flex; align-items: center; gap: 0.25rem; justify-self: center; }
 .tr-pick:disabled { opacity: 0.35; cursor: default; }
 .tr-facts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
 .tr-fact { display: inline-flex; align-items: baseline; gap: 0.4375rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em;
@@ -32,18 +31,22 @@
 .tr-remove { all: unset; cursor: pointer; padding: 0 0.25rem; font-size: 1.125rem; line-height: 1; color: var(--muted); }
 .tr-remove:hover { color: var(--danger); }
 .tr-empty { margin: 0; font-size: 0.8125rem; color: var(--muted); }
-.tr-picks { display: inline-flex; gap: 0.5rem; }
-.tr-pick { all: unset; cursor: pointer; width: 1.5rem; height: 1.5rem; display: inline-flex; align-items: center; justify-content: center;
-  border-radius: 0.375rem; font-size: 0.75rem; font-weight: 800; color: var(--muted); background: rgba(255, 255, 255, 0.06); }
+.tr-pick { all: unset; cursor: pointer; height: 1.625rem; padding: 0 0.5rem; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 0.375rem; font-size: 0.75rem; font-weight: 700; color: var(--muted); background: rgba(255, 255, 255, 0.06); }
 .tr-pick.on { background: var(--event-mark, var(--section)); color: var(--event-ink, #10131c); }
 .tr-held { font-size: 0.6875rem; font-weight: 800; color: var(--muted); }
-/* Attendance with the picks: one more column at the end of each row. */
-.tr-attendance .inv.att .att-row { grid-template-columns: 2.125rem minmax(0, 9rem) auto minmax(3rem, 1fr) 4.625rem auto !important; column-gap: 0.75rem !important; }
+/* Attendance with the picks (Roxanne, 10 Dec): what the player gives (troops, Labyrinth, UTC) in columns of their own
+   width, then a column per playing alliance, set apart from the times. The table keeps its width: room for two
+   alliances, nothing stretches. */
+.tr-attendance .inv.att .att-row { grid-template-columns: 2.125rem 9rem 6.125rem 4.5rem 5.25rem repeat(2, 7.875rem) !important;
+  column-gap: 0.75rem !important; justify-content: start; }
+.tr-attendance .inv.att .att-row > :nth-child(6) { margin-left: 1rem; }
 .tr-attendance .inv.att .att-head > *, .tr-attendance .inv.att .att-troops, .tr-attendance .inv.att .att-lab, .tr-attendance .inv.att .att-times {
   text-align: center !important; justify-self: center; }
+.tr-attendance .inv.att .att-head .tr-head { justify-self: center; color: var(--text); }
 @media (min-width: 1000px) {
-  .tyrant-roster { display: grid; height: calc(100vh - 9.375rem); column-gap: var(--gutter); align-items: start;
-    grid-template-columns: minmax(0, 1fr) repeat(var(--alliances), calc(var(--column) * 4 + var(--gutter) * 3)); }
+  .tyrant-roster { display: grid; height: calc(100vh - 9.375rem); column-gap: var(--gutter); align-items: start; justify-content: center;
+    grid-template-columns: calc(var(--column) * 8 + var(--gutter) * 7) repeat(var(--alliances), calc(var(--column) * 4 + var(--gutter) * 3)); }
   .tr-card { max-height: 100%; overflow-y: auto; }
 }
 .tr-controls { display: flex; align-items: center; gap: 0.5rem 1rem; flex-wrap: wrap; }

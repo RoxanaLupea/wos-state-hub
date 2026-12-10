@@ -59,6 +59,8 @@ export interface AttendanceOptions {
   startUtc: number;
   // Buttons at the end of a row, such as Frostdragon Tyrant's picks for the roster; none by default.
   actions?: (line: AttendanceLine) => string;
+  // The heads of those buttons' columns, such as the alliances' tags; one empty head by default.
+  actionsHead?: string;
 }
 
 export function attendancePage(options: AttendanceOptions): string {
@@ -75,6 +77,6 @@ export function attendancePage(options: AttendanceOptions): string {
   };
   return `<div class="work-page inv inset att">` +
     `<div class="att-list" aria-label="${escapeForPage('Attendance')}">` +
-    `<div class="att-row att-head"><span></span><span></span>${head('troops', 'Troops')}${head('labyrinth', 'Labyrinth')}${head('times', 'UTC')}${options.actions ? '<span></span>' : ''}</div>` +
+    `<div class="att-row att-head"><span></span><span></span>${head('troops', 'Troops')}${head('labyrinth', 'Labyrinth')}${head('times', 'UTC')}${options.actions ? options.actionsHead ?? '<span></span>' : ''}</div>` +
     `${rows}</div></div>`;
 }

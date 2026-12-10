@@ -2,9 +2,8 @@
 // people who will play, we also have room for 40 fillers ... they might be better on the same page"; "we also have to
 // select 1 or 2 or more alliances that play ... when we select people to play we select them for 1 alliance, we also
 // need a total power for those alliances shown because we qualify based on power and we need to remember what the
-// power was for the last alliance that qualified in the last event". On a computer three cards side by side like SvS's
-// Battle (5 | 6 | 5): Attendance, the alliance's Combatants (60), its Fillers (40). The alliance shown is picked in the
-// row under the top bar.
+// power was for the last alliance that qualified in the last event". On a computer Attendance on 8 columns and a card per
+// playing alliance on 4 (its Combatants, 60, over its Fillers, 40): centred with one alliance, the full width with two.
 import './tyrant-roster.css';
 import { escapeForPage } from './escape.ts';
 import { shortNumber } from './invite-row.ts';
@@ -78,20 +77,24 @@ export function tyrantRosterPage(options: TyrantRosterOptions): string {
   return `<div class="tyrant-roster" style="--alliances: ${Math.max(1, options.alliances.length)}">${attendance}${lists}</div>`;
 }
 
-// A row of Attendance for those who pick: for each alliance that plays, its tag with C and F (Roxanne, 10 Dec: "we have
-// to select the alliance and the role"). The place the player holds is lit; tapping it takes them off, tapping another
-// moves them there (one alliance each). A full list's letter can't be tapped.
+// A row of Attendance for those who pick: a column per alliance that plays, its tag at the head, "Combatant" and
+// "Filler" in full words in each row (Roxanne, 10 Dec: "we have to select the alliance and the role"; "those can be full
+// words"). The place the player holds is lit; tapping it takes them off, tapping another moves them there (one alliance
+// each). A full list's word can't be tapped.
+export function pickHeads(alliances: { tag: string }[]): string {
+  return alliances.map(alliance => `<span class="tr-head">${escapeForPage(alliance.tag)}</span>`).join('');
+}
+
 export function pickButtons(playerId: string, alliances: { rosterId: string; tag: string; full: { joiner: boolean; filler: boolean } }[],
   held: { rosterId: string; role: string; memberId: string } | null): string {
-  return '<span class="tr-picks">' + alliances.map(alliance => {
-    const button = (role: 'joiner' | 'filler', letter: string, word: string) => {
+  return alliances.map(alliance => {
+    const button = (role: 'joiner' | 'filler', word: string) => {
       const isOn = held?.rosterId === alliance.rosterId && held.role === role;
       const action = isOn && held ? 'remove|' + held.memberId : 'pick|' + role + '|' + playerId + '|' + alliance.rosterId;
       const isFull = !isOn && alliance.full[role];
       return `<button type="button" class="tr-pick${isOn ? ' on' : ''}" aria-pressed="${isOn}"${isFull ? ' disabled' : ''}` +
-        ` data-tyrant="${escapeForPage(action)}" title="${escapeForPage(alliance.tag + ' ' + word)}">${letter}</button>`;
+        ` data-tyrant="${escapeForPage(action)}" title="${escapeForPage(alliance.tag + ' ' + word.toLowerCase())}">${word}</button>`;
     };
-    const isHere = held?.rosterId === alliance.rosterId;
-    return `<span class="tr-group${isHere ? ' here' : ''}"><b>${escapeForPage(alliance.tag)}</b>${button('joiner', 'C', 'combatant')}${button('filler', 'F', 'filler')}</span>`;
-  }).join('') + '</span>';
+    return `<span class="tr-group">${button('joiner', 'Combatant')}${button('filler', 'Filler')}</span>`;
+  }).join('');
 }

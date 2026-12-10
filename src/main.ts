@@ -70,7 +70,7 @@ import { dayRangeText, spanText } from './calendar/spans.ts';
 import { longDayText, shortDayText } from './ui/day-names.ts';
 import { availabilityAsk, startTimes, watchAvailabilitySlider, type AskAccount, type AskState } from './ui/availability-ask.ts';
 import { attendancePage, type AttendanceSort } from './ui/attendance-page.ts';
-import { COMBATANT_PLACES, FILLER_PLACES, pickButtons, qualifyingFacts, tyrantRosterPage, type RosterPerson } from './ui/tyrant-roster.ts';
+import { COMBATANT_PLACES, FILLER_PLACES, pickButtons, pickHeads, qualifyingFacts, tyrantRosterPage, type RosterPerson } from './ui/tyrant-roster.ts';
 import { SVS_WINDOW, TYRANT_WINDOW, answerOf, castleClock, readAttendance, saveBattleAnswer, type AttendanceLine, type BattleWindowLook } from './data/battle-availability.ts';
 import { preferencesFrom, readPreferences, savePreferencesWithLogin, writePreferences, type Preferences } from './data/preferences.ts';
 import {
@@ -4541,7 +4541,8 @@ function tyrantRosterMarkup(): string {
     return member ? { rosterId: String(member.roster_id), role: String(member.member_role), memberId: String(member.id) } : null;
   };
   const attendanceHtml = attendancePage({ lines, sort, startUtc: TYRANT_WINDOW.startUtc,
-    actions: mayEdit && choices.length ? line => pickButtons(line.player.playerId, choices, heldBy(line.player.playerId)) : undefined });
+    actions: mayEdit && choices.length ? line => pickButtons(line.player.playerId, choices, heldBy(line.player.playerId)) : undefined,
+    actionsHead: pickHeads(choices) });
   return tyrantRosterPage({ attendanceHtml, alliances: lists, mayEdit });
 }
 
