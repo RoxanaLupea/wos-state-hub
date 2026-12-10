@@ -160,21 +160,26 @@
   .alliance-merged > .work-page { max-width: none; margin: 0; padding: 0; max-height: 100%; overflow-y: auto; }
   .alliance-merged .alliance-times { display: flex; flex-direction: column; gap: var(--gutter); }
   .alliance-merged .alliance-times .ap-card { flex: none; }
-  .alliance-merged .am-grid { grid-template-columns: repeat(3, calc(var(--column) * 4 + var(--gutter) * 3)); gap: var(--gutter); }
+  .alliance-merged .am-grid { grid-template-columns: repeat(4, calc(var(--column) * 3 + var(--gutter) * 2)); gap: var(--gutter); }
   .page[data-section="alliance"] .section-tab[data-sub-page="members"] { display: none; }
-  /* A member's card here (Roxanne, 10 Dec): the name with the power on its row, the ID under the name, both beside a
-     bigger picture; the troops on a row of their own under them ("they have to stand on their own"), so a card with
-     troops is taller. The name is never cut short. */
+  /* A member's card here (Roxanne, 10 Dec, pushed on her word though she doesn't like it yet): picture, the name a size
+     smaller and the power on its row, the ID under the name; the troops across the card on a row of their own, larger,
+     only when the member has them. The name is never cut short and never wraps. */
   .alliance-merged .am-card { grid-template-columns: 3.4em minmax(0, 1fr) auto; grid-template-areas: "pic name power" "pic id id" "troops troops troops";
-    grid-template-rows: auto auto auto; align-items: center; align-content: start; column-gap: 0.75em; row-gap: 0.25em; }
+    grid-template-rows: auto auto auto; align-items: center; align-content: start; column-gap: 0.75em; row-gap: 0.2em; }
   .alliance-merged .am-who { display: contents; }
   .alliance-merged .am-name { grid-area: name; }
-  .alliance-merged .am-copy.am-id { grid-area: id; align-self: start; }
+  .alliance-merged .am-name .am-copy { font-size: 0.875em; }
+  .alliance-merged .am-copy.am-id { grid-area: id; align-self: start; color: rgba(255, 255, 255, 0.7); }
   .alliance-merged .am-pic { width: 3.4em; height: 3.4em; }
-  .alliance-merged .am-card .am-power { justify-self: end; align-self: center; }
-  .alliance-merged .am-card .am-troops { grid-area: troops; justify-self: start; margin-top: 0.35em; }
+  .alliance-merged .am-card .am-power { justify-self: end; align-self: center; font-size: 1em; }
+  .alliance-merged .am-card .am-troops { grid-area: troops; display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center;
+    justify-self: stretch; gap: 0.3em; margin-top: 0.6em; }
+  .alliance-merged .am-card .am-troops .tp { width: 3em; height: 3.2em; }
+  .alliance-merged .am-card .am-troops .tp .p { height: 3em; width: auto; }
+  .alliance-merged .am-card .am-troops .tp .f { height: 1em; top: -2px; left: -4px; }
   .alliance-merged .am-card .am-troops:empty, .alliance-merged .am-card .am-troops:not(:has(.tp:not(.empty))) { display: none; }
-  /* The R5: the same card as the others, 4 columns wide, so its name has room (her, 10 Dec: "why it's bigger but the
-     name still doesn't fit"). */
-  .alliance-merged .am-card.lead { font-size: 1em; width: calc(var(--column) * 4 + var(--gutter) * 3); justify-self: start; }
+  /* The R5: the same card as the others, 3 columns wide (her, 10 Dec: "why it's bigger but the name still doesn't fit";
+     "3 columns, 4 members"). */
+  .alliance-merged .am-card.lead { font-size: 1em; width: calc(var(--column) * 3 + var(--gutter) * 2); justify-self: start; }
 }
