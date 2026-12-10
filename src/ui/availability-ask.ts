@@ -15,6 +15,8 @@ export interface AskAccount { playerId: string; name: string; avatar: string | n
 export interface AskState {
   // The event asked about: its window and its words (SvS's castle, Frostdragon Tyrant's battlefield).
   look: BattleWindowLook;
+  // The event's colour, for a hint of it on the box (Roxanne, 10 Dec: "a hint of it, in a corner, the border").
+  colour: string;
   battleDate: string;
   // The castle's day as the page writes it: "Saturday, 5 Dec".
   dayText: string;
@@ -55,7 +57,7 @@ export function availabilityAsk(state: AskState): string {
     `<span class="av-handle ${which}" role="slider" tabindex="0" data-av-handle="${which}" style="left: ${percent(minute)}%"` +
     ` aria-label="${which === 'arrive' ? 'Arrive' : 'Leave'}" aria-valuemin="0" aria-valuemax="${state.look.length}"` +
     ` aria-valuenow="${minute}" aria-valuetext="${castleClock(minute, 0, state.look.startUtc)} UTC"></span>`;
-  return '<div class="leave-prompt av-ask" data-av="later"><div class="leave-prompt-box glass av-box" role="dialog" aria-modal="true">' +
+  return `<div class="leave-prompt av-ask" data-av="later"><div class="leave-prompt-box glass av-box" role="dialog" aria-modal="true" style="--ask-colour: ${escapeForPage(state.colour)}">` +
     `<p class="leave-prompt-text">${escapeForPage(state.look.question)}</p><p class="av-day">${escapeForPage(state.look.eventWord)}, ${escapeForPage(state.dayText)}</p>` +
     accounts +
     `<div class="av-times">${timeBlock('arrive', state.arrive, state.offset, state.look.startUtc)}${timeBlock('leave', state.leave, state.offset, state.look.startUtc)}</div>` +

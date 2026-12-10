@@ -4189,8 +4189,8 @@ function svsCastle(): { battleDate: string; day: number; start: number; end: num
   return { battleDate: textFromDay(castle.startDay), day: castle.startDay, start: prep.startMinute, end: castle.endMinute };
 }
 
-// The battle whose attendance is asked now: an SvS from its first day of preparation, or a Frostdragon Tyrant from its
-// first day (sign-up), each until its battle is over.
+// The battle whose attendance is asked now: an SvS from its first day of preparation, or a Frostdragon Tyrant from a
+// week before its first day, each until its battle is over.
 interface BattleWindow { look: BattleWindowLook; battleDate: string; day: number; start: number; end: number }
 
 function battleWindow(): BattleWindow | null {
@@ -4200,12 +4200,16 @@ function battleWindow(): BattleWindow | null {
   return run && run.end > nowMinute() ? run : null;
 }
 
-// Frostdragon Tyrant's run started last (sign-up on day 1, the battle on day 7, 11:00-18:00 UTC), until the next one
-// starts: its Attendance and Roster stay in sight between two runs, as SvS's do.
+// Frostdragon Tyrant's run (sign-up on day 1, the battle on day 7, 11:00-18:00 UTC), from a week before it starts, when
+// the game's countdown shows it (Roxanne, 10 Dec: "the availability should be sent and be filled as soon as this week
+// started ... because then it's only gonna be a few days to set up everything"), until the next one's week: its
+// Attendance and Roster stay in sight between two runs, as SvS's do.
+const TYRANT_ASKED_BEFORE_DAYS = 7;
 function tyrantRunNow(): BattleWindow | null {
   const now = nowMinute();
   const today = Math.floor(now / MINUTES_PER_DAY);
-  const run = runsBetween(today - 70, today + 1).filter(one => one.eventTypeId === 'tyrant' && one.startMinute <= now)
+  const run = runsBetween(today - 70, today + TYRANT_ASKED_BEFORE_DAYS + 1)
+    .filter(one => one.eventTypeId === 'tyrant' && one.startMinute - TYRANT_ASKED_BEFORE_DAYS * MINUTES_PER_DAY <= now)
     .sort((left, right) => right.startMinute - left.startMinute)[0];
   if (!run) return null;
   const day = run.startDay + 6;
@@ -4282,7 +4286,7 @@ function openAvailabilityAsk(index?: number): void {
   const on = accounts.findIndex(one => one.playerId === String(myAccountRow()?.in_game_id ?? ''));
   const unanswered = accounts.findIndex(one => !one.answer);
   const picked = index ?? (unanswered >= 0 ? unanswered : Math.max(0, on));
-  askState = { look: castle.look, battleDate: castle.battleDate, dayText: longDayText(castle.day), accounts, index: picked,
+  askState = { look: castle.look, colour: eventTypeColor(castle.look.eventTypeId), battleDate: castle.battleDate, dayText: longDayText(castle.day), accounts, index: picked,
     ...startTimes(accounts[picked], castle.look.length), offset: -new Date().getTimezoneOffset() };
   document.querySelector('.availability-question')?.remove();
   const holder = document.createElement('div');
