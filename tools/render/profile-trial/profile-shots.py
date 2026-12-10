@@ -12,7 +12,7 @@ shoot.serve(build, 8813)
 session = json.dumps({'user': {'id': '00000000-0000-0000-0000-00000000aaaa', 'user_metadata': {'full_name': 'TestPlayer'}}})
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
-    for name, (w, h, s) in {'phone': (384, 832, 2.8125), 'laptop': (1864, 950, 1)}.items():
+    for name, (w, h, s) in {'phone': (384, 832, 2.8125), 'laptop': (1864, 950, 1), 'monitor': (2560, 1300, 1)}.items():
         pg = b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=s)
         pg.add_init_script(f"window.localStorage.setItem('standInSession', {json.dumps(session)})")
         pg.route('**/raw.githubusercontent.com/**', shoot.answer_image)

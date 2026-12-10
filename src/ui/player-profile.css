@@ -381,10 +381,8 @@
 .pp .hero-card.infantry { --troop-colour: #7FAC63; --troop-deep: #3F7A2C; } .pp .hero-card.lancer { --troop-colour: #59BCD4; --troop-deep: #1F7FA3; }
 .pp .hero-card.marksmen { --troop-colour: #F6C945; --troop-deep: #A8740E; }
 /* Every hero card is the site's plain glass card (Roxanne, 10 Dec: "just make them normal cards"). */
-/* With a touch of its troop's colour: the border in the colour, and a faint glow of it from the left corner. */
-.pp .hero-card:not(.empty) {
-  background: linear-gradient(110deg, color-mix(in srgb, var(--troop-colour) 16%, transparent), transparent 45%), color-mix(in srgb, var(--text) 6%, transparent);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, white 8%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--troop-colour) 65%, transparent); }
+/* Its troop's colour, discreet (Roxanne, 10 Dec): only a thin border in the full colour. */
+.pp .hero-card:not(.empty) { box-shadow: inset 0 0 0 1px var(--troop-colour), 0 0.25rem 0.75rem rgba(0, 0, 0, .3); }
 .pp .hero-facts { grid-column: 1; grid-row: 1 / span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 0.1875rem; min-width: 0; }
 .pp .hero-name { font-size: 1.3125rem; font-weight: 900; line-height: 1.05; letter-spacing: .03em; text-transform: uppercase; color: var(--text);
   text-shadow: 0 1px 0 var(--deep), 0 1px 4px color-mix(in srgb, var(--deep) 80%, transparent); }
@@ -466,21 +464,24 @@
    Labyrinth's stages on the right), the Arena team in the side 4, always open, one hero card under another. */
 @media (min-width: 1000px) {
   .player-page.admin-page:has(.pp:not(.in-card)) { max-width: none; width: auto; margin: 0; padding: 0; }
+  /* The 16 columns between the edges (Roxanne, 10 Dec): the player and the troops in 1 to 4, the leaderboards and the
+     Labyrinth's stages from 6 to 11, the Arena team from the middle of 12 to 16. */
   .pp:where(:not(.in-card)) { --edge: 0px; max-width: none; margin: 0; padding: 2.5rem 0 3rem; display: grid;
-    grid-template-columns: calc((var(--main-area) - var(--gutter)) / 2) calc((var(--main-area) - var(--gutter)) / 2) var(--side-panel);
-    grid-template-areas: "chief chief arena" "chars chars arena" "left right arena" "end end arena";
-    grid-template-rows: auto auto 1fr auto; column-gap: var(--gutter); align-items: start; }
-  .pp:where(:not(.in-card)) > .chief { grid-area: chief; grid-template-columns: 10rem max-content 1fr auto; }
+    grid-template-columns: repeat(16, var(--column)); grid-template-rows: auto auto 1fr auto; column-gap: var(--gutter); align-items: start; }
+  .pp:where(:not(.in-card)) > .chief { grid-column: 1 / 12; grid-row: 1; grid-template-columns: 10rem max-content 1fr auto; }
   .pp:where(:not(.in-card)) .chief > .side { grid-column: 4; justify-self: end; align-self: center; height: 10rem; margin: 0; justify-content: center; align-items: center; }
   .pp:where(:not(.in-card)) .chief > .side .badge { align-items: center; }
   .pp:where(:not(.in-card)) .chief > .side .badge .logo { height: 7rem; }
   .pp:where(:not(.in-card)) .chief .fresh.top { display: none; }
-  .pp:where(:not(.in-card)) > .characters { grid-area: chars; }
+  .pp:where(:not(.in-card)) > .characters { grid-column: 1 / 12; grid-row: 2; }
   .pp:where(:not(.in-card)) > .body { display: contents; }
   .pp:where(:not(.in-card)) .half { margin-top: 2.75rem; min-width: 0; }
-  .pp:where(:not(.in-card)) .half.left { grid-area: left; } .pp:where(:not(.in-card)) .half.right { grid-area: right; }
-  .pp:where(:not(.in-card)) > .fresh.end { grid-area: end; display: block; margin: 2.5rem 0 0; }
-  .pp:where(:not(.in-card)) .arena { grid-area: arena; }
+  .pp:where(:not(.in-card)) .half.left { grid-column: 1 / 5; grid-row: 3; } .pp:where(:not(.in-card)) .half.right { grid-column: 6 / 12; grid-row: 3; }
+  .pp:where(:not(.in-card)) > .fresh.end { grid-column: 1 / 12; grid-row: 4; display: block; margin: 2.5rem 0 0; }
+  .pp:where(:not(.in-card)) .arena { grid-column: 12 / 17; grid-row: 1 / span 4; margin-left: calc((var(--column) + var(--gutter)) / 2); }
+  /* In the five columns the card's two parts sit together in its middle, an even gap between them. */
+  .pp:where(:not(.in-card)) .hero-card { --tile: 3.5rem; padding-left: 1rem; grid-template-columns: 10rem var(--tile) var(--picture) var(--tile); justify-content: center; }
+  .pp:where(:not(.in-card)) .hero-facts { margin-right: 1rem; }
   .pp:where(:not(.in-card)) .arena .hero-cards, .pp:where(:not(.in-card)) .arena:not(.open) .hero-cards { display: grid; gap: 0.5rem; }
   .pp:where(:not(.in-card)) .arena-title { pointer-events: none; }
   .pp:where(:not(.in-card)) .arena-title .chev { display: none; }
