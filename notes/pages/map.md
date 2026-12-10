@@ -5,6 +5,10 @@ Game rules and her plan for the maps.
 ## Game rules (confirmed in game unless marked)
 
 - The state is 1200 by 1200 tiles, corners 0,0 and 1199,1199.
+- The map is a diamond: tile 0,0 is the bottom point, 1199,1199 the top point (her, 10 Dec). A building's
+  coordinates are its bottom tile: a 2x2 city at x,y covers x..x+1, y..y+1 (her: "the anchor is the bottom point").
+- The game data (Whiteout Stats API) gives each player's city x and y (player.x, player.y; 779 players on 10 Dec).
+  It gives no position for HQs, banners, facilities, traps or blockers: those are entered on the site.
 - Cities are 2x2. Banners are 1x1 with a 7x7 territory centred on them.
 - Territory starts at an alliance's HQs and spreads through its banners.
 - A city may sit outside territory. It may not sit on mountains, water or alliance
