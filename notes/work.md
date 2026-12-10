@@ -112,6 +112,36 @@ file whenever something here changes. She tells you what to do next; do only tha
   monitor. NEXT: the review's 9 points, each fixed once at the one size, and its open question on the calendar's
   way back; then the top bar's width, Fortress Phase's side cards cut on the laptop. The review's 9 points and its open question on the
   calendar's way back come after.
+  WHERE IT STANDS, end of the chat of 10 Dec (read this first; the 9 Dec block under it is older).
+  ON THE PREVIEW (last commit aab8215): packs at most 4 per line; the skill level as hexagon pictures with the digit
+  centred (public/images/troops/skill-0..3.svg, made by tools/images/make-skill-hexagons.py); the 12 gear pictures
+  (public/images/gear/<troop>-<slot>.png), infantry belt and marksmen goggles cleaned with
+  tools/images/clear-light-edge.py. Only pages on the 18 columns count as settled (her, 10 Dec).
+  PROFILE, being designed (NOT accepted, nothing of it on the preview): the code started on branch profile-design
+  (skill picked like the account kind, exalted and widget level rows removed). The trial design is a layer over the
+  built site: tools/render/profile-trial/ (profile-trial.css + .js; shooters: profile-trial-shots.py with the 18-column
+  overlay, profile-trial-clean.py without, profile-trial-shots-phone.py, arena-col.py for the Arena column, one-card.py).
+  Her decisions: order Player, Troops, Arena team, Leaderboards (Labyrinth stages under the leaderboards, 3 per row,
+  not stretched); Arena team in the right 4 columns, hero cards one under another, all 5 fit the laptop screen, no
+  outer card; on the phone Arena team collapsible, title on the left, one hero card at a time. Header: text never taller
+  than the picture, alliance logo placed sensibly (not inline with the ID, not floating), honours (President) not in
+  the header. Player section: time zone, birthday, languages in 3 columns, preferred times under them. Hero card:
+  the hero's cut picture uncropped on the orange square, gear on both sides in the site's own reward tile; left: name
+  big UPPERCASE, level fancy, the site's stars bigger (missing parts grey), the widget with its name UPPERCASE on 2
+  rows; card colour from her gear pictures (infantry #7FAC63 from the boots, lancer #59BCD4 from the glove, marksmen
+  #F6C945 from the belt triangle) running into a lighter white-mixed version of itself, never flat or dark. Her
+  last look (10 Dec): "Everything else seems to be okay" after the belt and goggles fix.
+  NEXT, her request of 10 Dec: the shared tile amount text (.tile-qty, e.g. "8K", "Lv.13"): its black outline is too
+  thick, half of it, and never cut by the tile's border. It is every reward tile on the site (she knows). Then the
+  profile built properly from the trial onto profile-design, shown, merged into preview on her yes.
+  Then the rest of her 17:48 note: picture opens the profile everywhere with no arrow; the link mark.
+  Open questions to her: whether Chrome downloads the four widget pictures (WOS wiki) to her Downloads; how she pushed
+  the Warhymn screenshots (never reached GitHub); where honours go; when the next expedition week is (to compare the
+  Arena team with her main's exploration team 50044, 50047, 50049, 50048, 50046).
+  Decided, not built: preferred times (weekday and weekend answers, ideal inside can-do) on a State Statistics tab for
+  R4s and R5s; time zone filled from the device, shown as an offset only; languages on the profile; results on the
+  profile without an empty look for players with none.
+
   WHERE IT STANDS, end of the chat of 9 Dec (the detail is right under this block and further down, under 9 Dec).
   Everything built on 9 Dec is ON THE PREVIEW (last commit 0774a29), nothing released except the six logo pictures,
   which are live with their names saved. Only the phone's Season view is not on the preview (branch season-phone,
@@ -137,6 +167,62 @@ file whenever something here changes. She tells you what to do next; do only tha
   4. Asked, no answer yet: the eight places' pickers as the site's pop-up; the long alliance names cut with "..."
      and JSV's tag colour on the State cards.
   5. The 18 columns: State's Results and Leaderboards, then the other pages, each shown to her first.
+     Her, 20:07 (9 Dec): "only those at 18 columns are ok since that's what we're using now": only the pages on the
+     18 columns (Calendar, Fortress, State's Alliances) are settled; every page still on the 12 columns (Invites,
+     Records and the rest) is not, whatever was settled for it before. Measured on her laptop window (1864): the
+     18-column pages start at 105, Invites and Records at 224 (their 12-column column 1).
+  6. Asked 19:56 to 20:00 (her question: "what's wrong with the packs with 5 on a row? do we need to make 4 the max
+     and show 3 rows?"): only packs of exactly 5 and of 10 have 5 to a line (event-panel.ts perLine), and on the
+     phone they are the only cards with the limit and price under the items. With 4 the max: 10 is 4, 4, 2 and 5 is
+     3 and 2, price on the right on every card. ASKED, no answer yet: is the price under the items her problem.
+  ON THE PREVIEW 22:08 (9 Dec): packs at most 4 on a line (her "ok, do it" to the drawing; 5 is 3 and 2, 10 is 4, 4, 2).
+  ON THE PREVIEW 22:30: the skill hexagon is four pictures, public/images/troops/skill-0..3.svg, drawn by
+  tools/images/make-skill-hexagons.py with the digit as a shape in the exact middle (her, 22:15: "create those
+  graphics and just add those tiny logos"); measured centred on the profile, phone and laptop. Replaces the drawn
+  hexagon and the text-box trim of 22:20 (Firefox had no trim).
+  PROFILE, her 22:09 after the pictures: she likes the skill picked with the Lvl. line; "I need us to be able to
+  expand the arena team with the gear for each hero. So actually, let's figure out first how we're gonna split this
+  page." NEXT: settle the page's split with her (the heroes' gear first), then build.
+  PROFILE LAYOUT, her 22:25 (after the profile on the 18 columns, 22:21): "the arena team in its own card, probably on
+  the right": each hero a row, top to bottom, "with the 4 gears and the widget"; on the left troops (3), leaderboards
+  "3 per row" (3 rows), Labyrinth stages 3 per row (2 rows), top to bottom. New on the profile: their time zone
+  ("select a time zone or just tell us a country"), their birthday "with or without the date", and she asked what
+  else a profile usually has. Checked (database, 9 Dec): 3,832 heroes of 775 players; every hero has its widget
+  (exclusive_gear: name, level; 2,909 above 0); 3,358 have all 4 gear pieces (slot Helmet / Gloves / Armor / Boots,
+  name, quality common to mythic, enhancement_level, refine_level, gear_level, red); no gear pictures in the data.
+  accounts already has display_timezone and language (text), not used by the site.
+  HERO GEAR as the game shows it, matched 9 Dec on her main "Roxanne °" (her pictures of Ligeia, Hervor, Karol, on the
+  screenshots branch heroes/, against the game data of the same day, every piece matching): the number on the gear
+  is enhancement_level, minus 100 on a red piece (e200 shows +100, e179 +79, e139 +39); "Lv." under it is
+  refine_level; the widget's +10 is exclusive_gear_level. Badge colours seen: +100 red, +99 orange, +79 purple,
+  +59 blue, +39 green. Tiles: red (red pieces), orange, purple. Each piece has its troop class icon at its corner.
+  Experts (her question 00:09, 10 Dec): not in our game data (no expert field anywhere); asked the service once with
+  include=base,experts for her main: it answered base only (869 characters), so "experts" is not one of its includes.
+  Arena modes (her 00:12-00:20, 10 Dec): Arena now has expedition and exploration weeks; this week is "exploration with
+  5 heroes". The service names no mode; daily copies hold one day per player, so nothing to compare yet. Her main's
+  team as read 9 Dec (exploration week), positions 1-5: 50044, 50047, 50049, 50048, 50046. In the expedition week,
+  read her main again and compare.
+  Time zone (Claude's proposal 22:28, her "Yes" 22:29): filled in by itself from their device, shown to others only
+  as the offset (UTC+2, UTC+3 in summer by itself), never a country; they can set it themselves as an offset with
+  "the time changes in summer". Her 22:29: add the languages they speak; "this is not a dating site, but I do want
+  to hold personal information. I'm not sure what's relevant" (no Discord or "about me" decided).
+  Results on the profile, her 22:32: "for those who win something in Ice Fire Warhim or Tyrant ... display like the
+  results on their profile", "I also don't want those who don't have them to look empty". Only presidents are saved
+  per player today (results.president_id). Her Warhymn screenshots ("Thief" = 1252, "Jump Master" and "Tokenot" =
+  1458) did not reach GitHub (checked 22:35: no push from her on any branch); asked how she pushed, no answer yet.
+  Preferred times, her 22:36: ask players their "ideal" and what "they can do" for Bear, Canyon, "everything", and
+  show at state level "the spikes for all the times the state needs". The events with alliance-set times are in
+  notes/standards/alliance-times.md (Bear, Crazy Joe, Mercenaries, Foundry, Canyon, TAL legions); SvS keeps its own
+  per-battle question (availability-ask.ts).
+  DECIDED, her 22:40 to 22:44: "only a preference for us to be able to see what our members all together would
+  prefer"; two answers per player, weekdays and weekend (her: people working in the week cannot do their weekend
+  times), each an ideal band inside a can-do band (the SvS slider reused over 24 hours, their own time); counted
+  per 15 minutes in UTC, per alliance (roster) and for the state, with how many answered; best time = the event's
+  length covered by the most, ideal first (Claude's proposal, her "I like this"). It goes on "a tab in the state,
+  like for statistics", visible to R4s and R5s (her 22:47: "R5s are always included in that").
+  The profile (item 1, first part) is built in the working copy on preview, not committed (shown to her 22:08): the row under
+  the troops gone, the skill hexagon on the profile's troop picture (the lists' own, skillBadge in invite-row.ts),
+  the widget line gone, the skill picked with the account kind's line.
   DATABASE CHANGES OF 9 DEC (all on her yes): alliances.is_main; the alliance times of the 8 Dec message and JSV;
   logo_file for six alliances; transfer_invites.status also accepts not_ready (supabase/invite-status-not-ready.sql).
 

@@ -275,11 +275,14 @@
    behind the digit, and a shadow under it, so it stands off any picture; both are measured from the number, so they
    grow and shrink with it (Roxanne, 9 Dec: "The numbers are not that visible ... they don't have enough of a shadow
    ... maybe they also need a border ... we need them to be very, very visible. But also don't put the same size of
-   shade, like it has to scale with the number"; "we want this outline to be everywhere"). */
+   shade, like it has to scale with the number"; "we want this outline to be everywhere"). The outline is three quarters of what it
+   was (Roxanne, 10 Dec: half was "not dark enough", "something halfway"). */
 .reward-tile .tile-top, .reward-tile .tile-qty, .wish-qty, .dish-ingredient i {
-  -webkit-text-stroke: 0.2em rgba(10, 12, 24, 0.95); paint-order: stroke fill;
+  -webkit-text-stroke: 0.15em rgba(10, 12, 24, 0.95); paint-order: stroke fill;
   text-shadow: 0 0.06em 0.14em rgba(0, 0, 0, 0.9), 0 0 0.4em rgba(0, 0, 0, 0.65); }
-.reward-tile .tile-qty { position: absolute; right: 0.125rem; bottom: 1px; font-size: 23cqw; font-weight: 700; line-height: 1; color: #fff; }
+/* The amount keeps a gap from the tile's edge measured from its own size, so its outline and shadow are never cut by
+   the border, at any tile size (Roxanne, 10 Dec: "never cut by the tile's border"). */
+.reward-tile .tile-qty { position: absolute; right: 0.18em; bottom: 0.1em; font-size: 23cqw; font-weight: 700; line-height: 1; color: #fff; }
 .tile-grey   { --tile-top: #52595D; --tile-middle: #9DA3A6; --tile-low: #D5D8D9; --tile-border: #A6AAAB; }
 .tile-green  { --tile-top: #2E5F21; --tile-middle: #5FA846; --tile-low: #ACE688; --tile-border: #55B24B; }
 .tile-blue   { --tile-top: #35538B; --tile-middle: #6C96CC; --tile-low: #AAD5F2; --tile-border: #73AEEF; }
