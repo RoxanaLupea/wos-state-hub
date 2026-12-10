@@ -282,3 +282,12 @@ Picture-19 (penguin with a sack) and picture-20 (the reindeer on blue) are not u
 - 10 Dec: infantry-belt.png and marksmen-goggles.png: light grey edge cleared with tools/images/clear-light-edge.py.
 | public/images/wos-logo.png | her-pictures/state/2026-12-10-wos-logo-cropped.png (screenshots branch) | Her cropped Whiteout Survival logo of 10 Dec, transparent, in place of the one with a dark background: State and Map in the top bar. Used as she sent it, not cut. |
 | public/icons/ (icon-192, icon-512, maskable-512, apple-touch-icon, favicon*.svg) | her State Hub fox logo, 10 Dec (sent in the chat), cut to a circle by Claude | The app and tab icons, in place of the fox icons of 3 Dec (her: "replace our logos with this one too"). Maskable and iPhone icons on the logo's own dark blue. |
+
+## Map (her pictures, 10 Dec; originals on the screenshots branch, her-pictures/map/)
+- public/images/map/sunfire-castle.webp: her Sunfire castle picture (2026-12-10-sunfire-castle.webp), already on a clear
+  background; only trimmed to the castle and made 1024 tall. Not cut by Claude.
+- public/images/map/ground-texture.webp: her ground texture (2026-12-10-ground-texture.jpg), as she sent it. It repeats
+  cleanly left to right; top to bottom it shows a seam where two copies meet.
+- 2026-12-10-castle-ground-in-game-x596-y602.png: the scorched ground around the castle in game, for reference only
+  (no texture for it yet; she could not get one generated).
+- Still to come from her: the turrets.
