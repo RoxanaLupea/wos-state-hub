@@ -86,6 +86,7 @@ import {
 } from './ui/alliance-times-rows.ts';
 import { EDIT_ICON, allianceTimeForm, dateChangeForm, editButton, fortForm, pencilButton, scheduleForm } from './ui/edit-forms.ts';
 import { deleteRow, loadRows, saveRow, type Row } from './data/records.ts';
+import { keepRead, keepReadsFor, keptRead } from './data/kept-reads.ts';
 import { removeGameAccount, saveGameAccount, setGameAccountKinds } from './data/player-profile.ts';
 import {
   accountColour, accountMenu, accountQuestion, playerProfile, deviceZone, type PersonDetails, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS, withRoster,
@@ -119,7 +120,7 @@ import { evenColour } from './ui/even-colour.ts';
 import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, pageById, isPreview, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
 import { previewSample } from './data/preview-sample.ts';
 import { pagePlan } from './ui/page-plan.ts';
-import { battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, svsPlanMarkup, svsPlanBarMarkup, type BattleContext } from './ui/battle-planning.ts';
+import { battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, warmBattle, svsPlanMarkup, svsPlanBarMarkup, type BattleContext } from './ui/battle-planning.ts';
 import { playerPage } from './ui/player-page.ts';
 import type { AddOptions, ProfileOptions } from './ui/player-profile.ts';
 import { CATEGORY_ORDER, DEFAULT_CATEGORIES, filtersSheet } from './ui/category-chips.ts';
@@ -1669,14 +1670,20 @@ function svsOpponentOf(runDate: string): { resultId: string; state: number | nul
 const boardsByState = new Map<number, { value: unknown; readAt: number }>();
 const boardsBeingRead = new Set<number>();
 function boardsValueOf(state: number): unknown {
-  const kept = boardsByState.get(state);
+  let kept = boardsByState.get(state);
+  if (!kept) {
+    // What this device kept from the last visit shows at once; it counts as old, so it is read again now.
+    const stored = keptRead<unknown>('boards:' + state);
+    if (stored !== undefined) { kept = { value: stored, readAt: 0 }; boardsByState.set(state, kept); }
+  }
   const wait = kept && Array.isArray(kept.value) && kept.value.length ? 10 * 60 * 1000 : 60 * 1000;
   if ((!kept || Date.now() - kept.readAt > wait) && !boardsBeingRead.has(state)) {
     boardsBeingRead.add(state);
+    const before = kept;
     readStateBoards([state])
-      .then(rows => boardsByState.set(state, { value: rows[0]?.boards ?? [], readAt: Date.now() }))
-      .catch(() => boardsByState.set(state, { value: kept?.value ?? [], readAt: Date.now() }))
-      .finally(() => { boardsBeingRead.delete(state); draw(); });
+      .then(rows => { const value = rows[0]?.boards ?? []; boardsByState.set(state, { value, readAt: Date.now() }); keepRead('boards:' + state, value); })
+      .catch(() => boardsByState.set(state, { value: before?.value ?? [], readAt: Date.now() }))
+      .finally(() => { boardsBeingRead.delete(state); drawSoon(); });
   }
   return kept ? kept.value : null;
 }
@@ -2003,22 +2010,29 @@ const tablesBeingRead = new Set<string>();
 const workChoices = new Map<string, string>();
 
 // A table's rows, read the first time a page asks; null until they arrive.
+// A table is read once per visit; until then the page shows what this device kept from the last read (kept-reads.ts).
+const freshTables = new Set<string>();
 function rowsOf(table: string): Row[] | null {
   const rows = tableRows.get(table);
-  if (rows) return rows;
+  if (rows && freshTables.has(table)) return rows;
   if (!tablesBeingRead.has(table)) {
     tablesBeingRead.add(table);
     loadRows(table)
-      .then(loaded => tableRows.set(table, loaded))
-      .catch(() => tableRows.set(table, []))
-      .finally(() => { tablesBeingRead.delete(table); draw(); });
+      .then(loaded => { tableRows.set(table, loaded); keepRead('table:' + table, loaded); })
+      .catch(() => { if (!tableRows.has(table)) tableRows.set(table, []); })
+      .finally(() => { tablesBeingRead.delete(table); freshTables.add(table); drawSoon(); });
   }
-  return null;
+  if (rows) return rows;
+  const kept = keptRead<Row[]>('table:' + table);
+  if (kept) tableRows.set(table, kept);
+  return kept ?? null;
 }
 
 async function rereadTables(...tables: string[]): Promise<void> {
   await Promise.all(tables.map(async table => {
     tableRows.set(table, await loadRows(table).catch(() => tableRows.get(table) ?? []));
+    freshTables.add(table);
+    keepRead('table:' + table, tableRows.get(table));
   }));
   // The fortress pages keep their own copies of the forts, the leads and the plan.
   if (tables.includes('fort_assignments')) fortAssignments = await loadFortAssignments().catch(() => fortAssignments);
@@ -2519,6 +2533,15 @@ let editingPlace = '';
 // What has to follow each drawing of the page (the day names held on a phone).
 const afterEachDraw: (() => void)[] = [];
 
+// Reads that finish in the background draw the page once per frame, not once each.
+let drawWaiting = false;
+let battlesWarmed = false;
+function drawSoon(): void {
+  if (drawWaiting) return;
+  drawWaiting = true;
+  requestAnimationFrame(() => { drawWaiting = false; draw(); });
+}
+
 function draw(): void {
   maybeAskAvailability();
   const app = document.getElementById('app');
@@ -2540,6 +2563,13 @@ function draw(): void {
   const typing = document.activeElement instanceof HTMLInputElement && document.activeElement.id ? document.activeElement : null;
   const typingPlace = typing ? { id: typing.id, at: typing.selectionStart } : null;
   drawPage(app);
+  const shownEvent = view.openPage === 'event' ? currentEventTypeId() : null;
+  if (shownEvent) warmEvent(shownEvent);
+  // A battle under way is read once the site has opened, so its pages are ready before anyone taps them.
+  if (person && !battlesWarmed) {
+    battlesWarmed = true;
+    window.setTimeout(() => { if (svsCastle()) warmEvent('svs'); if (tyrantRunNow()) warmEvent('tyrant'); }, 1500);
+  }
   putBackScrollPlaces(app, places);
   const again = typingPlace ? document.getElementById(typingPlace.id) : null;
   if (again instanceof HTMLInputElement && typingPlace) {
@@ -4359,8 +4389,14 @@ function svsBattleDay(): { battleDate: string; day: number } | null {
 
 // SvS > Plan and Battle map (Roxanne, 3 Dec), drawn by src/ui/battle-planning.ts.
 function battlePageMarkup(which: 'plan' | 'map' | 'bar'): string {
+  const context = battleContext();
+  if (!context) return '<div class="work-page"><p class="work-empty">No Sunfire Castle is coming up.</p></div>';
+  return which === 'bar' ? svsPlanBarMarkup(context) : which === 'plan' ? svsPlanMarkup(context) : svsBattleMapMarkup(context);
+}
+
+function battleContext(): BattleContext | null {
   const battle = previousSvsCastle() ?? svsBattleDay();
-  if (!battle) return '<div class="work-page"><p class="work-empty">No Sunfire Castle is coming up.</p></div>';
+  if (!battle) return null;
   const main = person ? myGameAccounts().find(one => one.kind === 'main') : undefined;
   const runDate = lastSvsRun();
   const context: BattleContext = {
@@ -4375,7 +4411,29 @@ function battlePageMarkup(which: 'plan' | 'map' | 'bar'): string {
     // The heroes the state has; Gen 14 is the last whose classes are known when its generation is not.
     generation: generationOnDay(battle.day) ?? 14
   };
-  return which === 'bar' ? svsPlanBarMarkup(context) : which === 'plan' ? svsPlanMarkup(context) : svsBattleMapMarkup(context);
+  return context;
+}
+
+// Every tab of an event starts reading as soon as the event opens, so switching tabs shows them at once (Roxanne,
+// 10 Dec: "When I swap between those tabs, it takes a long time for things to load ... Load them in the background").
+// Each read happens once per visit; later calls only look at what is already kept.
+function warmEvent(eventTypeId: string): void {
+  if (eventTypeId === 'svs') {
+    const castle = svsCastle() ?? previousSvsCastle();
+    if (castle) attendanceOf('svs', castle.battleDate);
+    boardsValueOf(Number(STATE_NUMBER));
+    const runDate = lastSvsRun();
+    const opponent = runDate ? svsOpponentOf(runDate).state : null;
+    if (opponent) boardsValueOf(opponent);
+    const context = battleContext();
+    if (context) warmBattle(context);
+  } else if (eventTypeId === 'tyrant') {
+    const window = tyrantRunNow();
+    if (window) attendanceOf('tyrant', window.battleDate);
+    rowsOf('rosters');
+    rowsOf('roster_members');
+    rowsOf('event_run_alliances');
+  }
 }
 
 // SvS > Attendance: everyone's answers for the castle under way, read once and again after an answer.
@@ -4407,10 +4465,12 @@ function attendanceOf(eventTypeId: string, battleDate: string): AttendanceLine[]
   const lines = attendanceLines.get(key);
   if (!lines && person) {
     attendanceLines.set(key, 'reading');
-    void readAttendance(battleDate, eventTypeId).then(read => { attendanceLines.set(key, read); draw(); })
+    void readAttendance(battleDate, eventTypeId).then(read => { attendanceLines.set(key, read); keepRead('attendance:' + key, read); drawSoon(); })
       .catch(() => attendanceLines.delete(key));
   }
-  return Array.isArray(lines) ? lines : null;
+  if (Array.isArray(lines)) return lines;
+  // While it is read, what this device kept from the last visit.
+  return person ? keptRead<AttendanceLine[]>('attendance:' + key) ?? null : null;
 }
 
 // ---------------------------------------------------------------------------
@@ -4927,6 +4987,7 @@ function setAccountMenu(open: boolean): void {
 
 function signedOut(): void {
   person = null;
+  keepReadsFor(null);
   openGameAccount = null;
   activeAllianceApplied = false;
   view.openPage = 'calendar';
@@ -6360,6 +6421,7 @@ async function start(): Promise<void> {
     alliances = loadedAlliances;
     rememberAlliances(alliances);
     person = signedIn;
+    keepReadsFor(person?.userId ?? null);
 
     schedules = loadedSchedules;
     transferFollows = settings.get('transferFollows') === 'sunfire' ? 'sunfire' : 'svs';

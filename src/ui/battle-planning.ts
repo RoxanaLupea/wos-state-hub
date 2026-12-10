@@ -96,18 +96,21 @@ function stateOf(context: BattleContext): BattleState {
 
 async function load(context: BattleContext, state: BattleState): Promise<void> {
   const date = context.battleDate;
-  try {
-    state.published = await readPublishedParts(date);
-  } catch { state.published = []; }
-  if (context.signedIn && !context.isAdmin) {
-    const { data } = await database().rpc('edits_battle_rules');
-    state.editsRules = Boolean(data);
-  }
-  try {
-    state.drafts = context.isPlanner || state.editsRules ? await readBattleDrafts(date) : [];
-  } catch { state.drafts = []; }
-  await Promise.all(PARTS.filter(part => !state.published?.some(one => one.part === part)).map(part =>
-    battleWorkStarted(date, part).then(started => { state.started[part] = started; }).catch(() => undefined)));
+  // Read side by side, not one after another, so the Plan shows sooner (Roxanne, 10 Dec: "It has to run much more smoother").
+  const [published, editsRules] = await Promise.all([
+    readPublishedParts(date).catch(() => [] as PublishedPart[]),
+    context.signedIn && !context.isAdmin
+      ? Promise.resolve(database().rpc('edits_battle_rules')).then(({ data }) => Boolean(data)).catch(() => false)
+      : Promise.resolve(context.isAdmin)
+  ]);
+  state.published = published;
+  state.editsRules = editsRules;
+  await Promise.all([
+    (context.isPlanner || state.editsRules ? readBattleDrafts(date) : Promise.resolve([] as BattleDraft[]))
+      .then(drafts => { state.drafts = drafts; }).catch(() => { state.drafts = []; }),
+    ...PARTS.filter(part => !published.some(one => one.part === part)).map(part =>
+      battleWorkStarted(date, part).then(started => { state.started[part] = started; }).catch(() => undefined))
+  ]);
   watchBattle(date, {
     draft: (draft, removedId) => {
       const drafts = state.drafts ?? [];
@@ -138,6 +141,11 @@ function partView(context: BattleContext, state: BattleState, part: BattlePart):
   return { part, canEdit, drafts, published, openDraftId: canEdit ? open : null, workStarted: Boolean(state.started[part]),
     userId: context.userId, loading: state.published === null || state.drafts === null,
     deleteAsked: open !== null && state.deleteAsked === open, editing: canEdit && open !== null && Boolean(state.editing[part]) };
+}
+
+// Starts reading a battle's plan in the background, so its tab shows at once when opened.
+export function warmBattle(context: BattleContext): void {
+  stateOf(context);
 }
 
 export function svsPlanMarkup(context: BattleContext): string {
