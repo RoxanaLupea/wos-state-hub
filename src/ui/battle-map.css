@@ -70,6 +70,8 @@
 
 /* SvS's Rules on the 18 columns (Roxanne, 10 Dec): the rules on columns 1 to 5, the map from column 7, 10 columns wide. */
 @media (min-width: 1000px) {
+  /* The battle pages' own cap (battle-plan.css, 97.5rem) cut the map short of column 16. */
+  :root[data-event="svs"] .work-page.bt-map-page { max-width: none; }
   :root[data-event="svs"] .bt-map-page { grid-template-columns: calc(var(--column) * 5 + var(--gutter) * 4) calc(var(--column) * 10 + var(--gutter) * 9);
     column-gap: calc(var(--column) + var(--gutter) * 2); }
 }
