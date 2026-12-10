@@ -212,11 +212,13 @@ function openTab(page: Page, options: TopBarOptions): string {
   // Some sections write their name in two parts (Roxanne, 24 Nov): the first word as it is in the second colour, the
   // last in capitals in the first colour. "State TRANSFER", "Frostdragon TYRANT", "Event CALENDAR" and, the same way
   // from 8 Dec ("let's do the same for fortress battles"; it was "FORTRESS Battles"), "Fortress BATTLES".
-  const firstSpace = name.indexOf(' ');
-  const inTwoParts = page.id === 'transfers' || page.id === 'fortress' || eventTypeId === 'tyrant' || fullName !== null;
-  if (firstSpace > 0 && inTwoParts) {
-    const first = name.slice(0, firstSpace);
-    const rest = name.slice(firstSpace + 1);
+  // Every event too (Roxanne, 10 Dec: "state of power and TAL don't follow the name pattern"): all but the last word as
+  // written in the second colour, the last word in capitals ("State of POWER").
+  const lastSpace = name.lastIndexOf(' ');
+  const inTwoParts = page.id === 'transfers' || page.id === 'fortress' || eventTypeId !== null || fullName !== null;
+  if (lastSpace > 0 && inTwoParts) {
+    const first = name.slice(0, lastSpace);
+    const rest = name.slice(lastSpace + 1);
     return `${logo}<span><span class="nav-second-word">${escapeForPage(first)}</span> ${escapeForPage(rest.toUpperCase())}</span>`;
   }
   return `${logo}<span>${escapeForPage(name)}</span>`;
