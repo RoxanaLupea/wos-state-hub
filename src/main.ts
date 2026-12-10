@@ -1591,12 +1591,12 @@ function shownPredictionDates(): string[] {
   return datesInFilter();
 }
 
-// The transfer that is next: where the strip opens, and where the control in the
-// page head brings it back to.
+// The current transfer: where the strip opens, and where the control in the page head brings it back to. A transfer
+// stays current until its Monday swap, as on Invites; only then is the next one current (Roxanne, 10 Dec: "Until the
+// transfer ends, this is the current transfer, not January").
 function nextTransferDate(): string {
-  const todayText = textFromDay(todayNumber());
   const dates = datesInFilter();
-  return dates.find(one => one >= todayText) ?? dates[0] ?? '';
+  return currentTransferDate(dates, Date.now()) || dates[0] || '';
 }
 
 // Whose group the columns follow. Always our own state: on the full list it marks
