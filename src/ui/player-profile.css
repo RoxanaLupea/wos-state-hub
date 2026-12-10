@@ -381,6 +381,10 @@
 .pp .hero-card.infantry { --troop-colour: #7FAC63; --troop-deep: #3F7A2C; } .pp .hero-card.lancer { --troop-colour: #59BCD4; --troop-deep: #1F7FA3; }
 .pp .hero-card.marksmen { --troop-colour: #F6C945; --troop-deep: #A8740E; }
 /* Every hero card is the site's plain glass card (Roxanne, 10 Dec: "just make them normal cards"). */
+/* With a touch of its troop's colour: the border in the colour, and a faint glow of it from the left corner. */
+.pp .hero-card:not(.empty) {
+  background: linear-gradient(110deg, color-mix(in srgb, var(--troop-colour) 16%, transparent), transparent 45%), color-mix(in srgb, var(--text) 6%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 8%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--troop-colour) 65%, transparent); }
 .pp .hero-facts { grid-column: 1; grid-row: 1 / span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 0.1875rem; min-width: 0; }
 .pp .hero-name { font-size: 1.3125rem; font-weight: 900; line-height: 1.05; letter-spacing: .03em; text-transform: uppercase; color: var(--text);
   text-shadow: 0 1px 0 var(--deep), 0 1px 4px color-mix(in srgb, var(--deep) 80%, transparent); }

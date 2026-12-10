@@ -641,8 +641,9 @@ export function playerProfile(options: ProfileOptions): string {
   const colour = allianceColour(alliance, options.alliances);
   // The tag above the logo. While a move is under way: the alliance the account counts
   // in, dimmed, an arrow, the one the game shows now, and Confirm under them.
-  const badge = options.move ? moveBadge(options.move, id, options) :
-    allianceBadge(counted ? counted.tag ?? '' : game?.allianceTag ?? '', alliance, '');
+  // No alliance badge on the profile for now (Roxanne, 10 Dec: "don't display the alliance. I'm gonna add it at some
+  // point if I can figure out where"); a transfer's move between alliances still shows.
+  const badge = options.move ? moveBadge(options.move, id, options) : '';
   const rank = game?.allianceRank ? `<span class="rank">${escapeForPage(game.allianceRank)}</span>` : '';
   const power = game?.power ?? null;
   const powerLine = power ? `<div class="power"><b>${short(power)}</b>${game?.powerRank ? `<span class="pr">#${game.powerRank}</span>` : ''}</div>` : '';
