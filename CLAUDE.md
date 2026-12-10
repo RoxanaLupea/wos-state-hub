@@ -205,6 +205,9 @@ ready to release it for them."
 
 ## Rules of the repo
 
+- Nothing lives only in the workspace (her, 10 Dec, on a fix "built in a workspace that is gone": "That is not acceptable
+  ever"): every change is committed and pushed to GitHub, on its branch, as soon as it is made.
+
 - Branches are left as they are: never try to delete one (her, 4 Dec: "We are just gonna leave the branches. Don't try
   to delete them again, because you're only wasting my time and usage").
 - A commit of only notes, records, tools or SQL publishes nothing (deploy.yml paths-ignore), so nobody is asked to

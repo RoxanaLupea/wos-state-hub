@@ -56,7 +56,7 @@ file whenever something here changes. She tells you what to do next; do only tha
 - Step head and Fortress Phase (7 Dec), live 7 Dec (standards: site.md, "Moving through dates"). Fortress Phase:
   three cards on a computer, a deep purple head band, the pin marks the phase being played, the way-back tab under the
   arrows. Live it does not keep its ratios on other screens; the fix (one unit,
-  --tile in fortress.css) was built in a chat's workspace that is gone, not in the repo: to redo on her yes. Still to look at: the Ranges view with dates taller than the screen.
+  --tile in fortress.css) is on branch site-scale (commit dc46328, made before the 8 Dec size rule): to bring over on her yes. Still to look at: the Ranges view with dates taller than the screen.
 - The frame for every page (her, 7 Dec, set in stone): notes/standards/layout.md holds what she decided, in her words.
   Steps 1 to 4 built 7 Dec (her: "it's time for you to build what we have ... transfers, forts, calendar"), computer
   only, the phone as it was: the frame in tokens.css (1rem from the window, --edge, --gutter, --column, --main-area,
@@ -176,7 +176,8 @@ file whenever something here changes. She tells you what to do next; do only tha
   change by swiping left and right, "and have the button that we also added on the other ones to go back to the
   current season"; "The dates, if anything, can sit under season 16 under the thing, and that should scroll up too".
   Built 10 Dec on branch season-phone-2, her yes; RELEASED 10 Dec 13:47 with everything on the preview (profile, Player info, tiles).
-  Open: her foundry power empty since 4 Dec (cause unknown); her refresh stuck on "Updating" (API read at 01:11 UTC).
+  Open: her refresh stuck on "Updating" (API read at 01:11 UTC); her: "It should never be stuck on updating". (Her foundry
+  power is empty because she did not enter it, her 10 Dec: not a problem.)
   WHERE IT STANDS, night of 10 Dec, 04:30.
   Tile amounts: outline 0.15em, kept clear of the border: on the preview, her "perfect".
   PROFILE on branch profile-design (since merged into the preview): built from the trial and changed with
