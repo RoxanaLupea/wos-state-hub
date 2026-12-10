@@ -112,6 +112,36 @@ file whenever something here changes. She tells you what to do next; do only tha
   monitor. NEXT: the review's 9 points, each fixed once at the one size, and its open question on the calendar's
   way back; then the top bar's width, Fortress Phase's side cards cut on the laptop. The review's 9 points and its open question on the
   calendar's way back come after.
+  WHERE IT STANDS, end of the chat of 10 Dec (read this first; the 9 Dec block under it is older).
+  ON THE PREVIEW (last commit aab8215): packs at most 4 per line; the skill level as hexagon pictures with the digit
+  centred (public/images/troops/skill-0..3.svg, made by tools/images/make-skill-hexagons.py); the 12 gear pictures
+  (public/images/gear/<troop>-<slot>.png), infantry belt and marksmen goggles cleaned with
+  tools/images/clear-light-edge.py. Only pages on the 18 columns count as settled (her, 10 Dec).
+  PROFILE, being designed (NOT accepted, nothing of it on the preview): the code started on branch profile-design
+  (skill picked like the account kind, exalted and widget level rows removed). The trial design is a layer over the
+  built site: tools/render/profile-trial/ (profile-trial.css + .js; shooters: profile-trial-shots.py with the 18-column
+  overlay, profile-trial-clean.py without, profile-trial-shots-phone.py, arena-col.py for the Arena column, one-card.py).
+  Her decisions: order Player, Troops, Arena team, Leaderboards (Labyrinth stages under the leaderboards, 3 per row,
+  not stretched); Arena team in the right 4 columns, hero cards one under another, all 5 fit the laptop screen, no
+  outer card; on the phone Arena team collapsible, title on the left, one hero card at a time. Header: text never taller
+  than the picture, alliance logo placed sensibly (not inline with the ID, not floating), honours (President) not in
+  the header. Player section: time zone, birthday, languages in 3 columns, preferred times under them. Hero card:
+  the hero's cut picture uncropped on the orange square, gear on both sides in the site's own reward tile; left: name
+  big UPPERCASE, level fancy, the site's stars bigger (missing parts grey), the widget with its name UPPERCASE on 2
+  rows; card colour from her gear pictures (infantry #7FAC63 from the boots, lancer #59BCD4 from the glove, marksmen
+  #F6C945 from the belt triangle) running into a lighter white-mixed version of itself, never flat or dark. Her
+  last look (10 Dec): "Everything else seems to be okay" after the belt and goggles fix.
+  NEXT, her request of 10 Dec: the shared tile amount text (.tile-qty, e.g. "8K", "Lv.13"): its black outline is too
+  thick, half of it, and never cut by the tile's border. It is every reward tile on the site (she knows). Then the
+  profile built properly from the trial onto profile-design, shown, merged into preview on her yes.
+  Then the rest of her 17:48 note: picture opens the profile everywhere with no arrow; the link mark.
+  Open questions to her: whether Chrome downloads the four widget pictures (WOS wiki) to her Downloads; how she pushed
+  the Warhymn screenshots (never reached GitHub); where honours go; when the next expedition week is (to compare the
+  Arena team with her main's exploration team 50044, 50047, 50049, 50048, 50046).
+  Decided, not built: preferred times (weekday and weekend answers, ideal inside can-do) on a State Statistics tab for
+  R4s and R5s; time zone filled from the device, shown as an offset only; languages on the profile; results on the
+  profile without an empty look for players with none.
+
   WHERE IT STANDS, end of the chat of 9 Dec (the detail is right under this block and further down, under 9 Dec).
   Everything built on 9 Dec is ON THE PREVIEW (last commit 0774a29), nothing released except the six logo pictures,
   which are live with their names saved. Only the phone's Season view is not on the preview (branch season-phone,
