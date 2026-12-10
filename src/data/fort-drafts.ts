@@ -4,6 +4,7 @@
 // screen: it is copied in for the phases still to come. A plan can hold places instead of alliances ("@1ST", "@1st",
 // "@EXTRA 1"); its places say which of our alliances each one is.
 
+import { refuseWhileSampleShown } from './preview-sample.ts';
 import { database } from './database.ts';
 
 // One building in one phase of a draft, under "F1|3": who holds it and who its reward counts for ('' the holder).
@@ -40,6 +41,7 @@ export async function readFortDrafts(): Promise<FortDraft[]> {
 
 // A new draft, private, starting from what is published for the season on screen. Returns its id.
 export async function startFortDraft(season: number, title: string): Promise<number> {
+  refuseWhileSampleShown();
   const { data, error } = await database().rpc('start_fort_draft', { for_season: season, draft_title: title });
   if (error) throw new Error(error.message);
   return Number(data);
@@ -47,6 +49,7 @@ export async function startFortDraft(season: number, title: string): Promise<num
 
 // One building in one phase changed; null takes it off the draft.
 export async function setFortDraftEntry(draftId: number, key: string, entry: FortDraftEntry | null): Promise<void> {
+  refuseWhileSampleShown();
   const value = entry ? { alliance_id: entry.allianceId, credited_to: entry.creditedTo } : null;
   const { error } = await database().rpc('set_fort_draft_entry', { draft: draftId, entry: key, entry_value: value });
   if (error) throw new Error(error.message);
@@ -54,22 +57,33 @@ export async function setFortDraftEntry(draftId: number, key: string, entry: For
 
 // Which of our alliances each place of the plan is.
 export async function setFortDraftPlaces(draftId: number, places: Record<string, string>): Promise<void> {
+  refuseWhileSampleShown();
   const { error } = await database().rpc('set_fort_draft_entry', { draft: draftId, entry: 'places', entry_value: places });
   if (error) throw new Error(error.message);
 }
 
 export async function shareFortDraft(draftId: number, isShared: boolean): Promise<void> {
+  refuseWhileSampleShown();
   const { error } = await database().from('fort_drafts').update({ is_shared: isShared }).eq('id', draftId);
   if (error) throw new Error(error.message);
 }
 
+// A draft's name, typed in place while planning.
+export async function renameFortDraft(draftId: number, title: string): Promise<void> {
+  refuseWhileSampleShown();
+  const { error } = await database().from('fort_drafts').update({ title }).eq('id', draftId);
+  if (error) throw new Error(error.message);
+}
+
 export async function deleteFortDraft(draftId: number): Promise<void> {
+  refuseWhileSampleShown();
   const { error } = await database().from('fort_drafts').delete().eq('id', draftId);
   if (error) throw new Error(error.message);
 }
 
 // The draft becomes what everyone sees for a season, from fromPhase on; the phases before it stay as they are.
 export async function publishFortDraft(draftId: number, season: number, fromPhase: number): Promise<void> {
+  refuseWhileSampleShown();
   const { error } = await database().rpc('publish_fort_draft', { draft: draftId, for_season: season, from_phase: fromPhase });
   if (error) throw new Error(error.message);
 }

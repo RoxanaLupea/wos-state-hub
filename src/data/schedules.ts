@@ -1,5 +1,6 @@
 import { database } from './database.ts';
 import type { DateChange, Schedule } from '../calendar/occurrences.ts';
+import { sortedEventTypes } from './catalog.ts';
 
 export async function loadSchedules(): Promise<Schedule[]> {
   const { data, error } = await database()
@@ -10,7 +11,7 @@ export async function loadSchedules(): Promise<Schedule[]> {
 
   if (error) throw new Error('Could not read the schedules: ' + error.message);
 
-  return (data ?? []).map(row => ({
+  const fromDatabase: Schedule[] = (data ?? []).map(row => ({
     id: row.id,
     eventTypeId: row.event_type_id,
     firstDate: row.first_date,
@@ -28,6 +29,15 @@ export async function loadSchedules(): Promise<Schedule[]> {
     datesAreEstimated: Boolean(row.dates_are_estimated),
     yearlyRule: row.yearly_rule ?? null
   }));
+  // A part the catalog ties to an event runs on that event's own dates (Icefire's prediction tickets ride with the
+  // League, as Tundra Arms League's tickets do through their own rows).
+  const riding = sortedEventTypes().filter(part => part.scheduledWith).flatMap(part =>
+    fromDatabase.filter(one => one.eventTypeId === part.scheduledWith)
+      // One day shorter than the event, so the timeline hangs it beside the event's line as a part (it does that for a
+      // part shorter than its event, as the League's tickets are).
+      .map(one => ({ ...one, id: one.id + '-' + part.id, eventTypeId: part.id, note: null,
+        lengthDays: Math.max(1, (one.lengthDays ?? 1) - 1) })));
+  return fromDatabase.concat(riding);
 }
 
 // Runs that were changed by hand: moved, given different times, or called off.

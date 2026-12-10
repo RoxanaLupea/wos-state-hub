@@ -36,6 +36,8 @@
 .pp .foundry { display: flex; align-items: center; gap: 0.3125rem; font-size: 0.875rem; font-weight: 700; line-height: 1.1; color: var(--text-muted);
   font-variant-numeric: tabular-nums; }
 .pp .foundry span { text-box: trim-both cap alphabetic; }
+/* The words of Add foundry power keep their full height, so the tails of y and p are never cut (Roxanne, 10 Dec). */
+.pp .foundry .remind .words { text-box: none; }
 .pp .foundry img { width: 1.125rem; height: 1.125rem; margin: -4px 0; }
 /* On the person's own character (owner, 25 Nov): Add foundry power, or the edit icon alone
    after the number, red with a dot while out of date; editing in place, a small box where
@@ -101,7 +103,7 @@
 .pp .accgrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1rem 0.5rem; }
 .pp .acc { display: flex; flex-direction: column; align-items: center; gap: 0.375rem; min-width: 0; }
 .pp .acc .ph { display: flex; align-items: center; justify-content: center; }
-.pp .acc-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.59375rem; font-weight: 700;
+.pp .acc-name { max-width: 100%; overflow: hidden; overflow: clip visible; min-width: 0; text-overflow: ellipsis; white-space: nowrap; font-size: 0.59375rem; font-weight: 700;
   line-height: 1.2; color: var(--text-muted); }
 /* Editing: the picked character ringed in the alliance colour, its name brighter; then the line that sets the picked one, its name, Main, Alt and Farm, and
    Remove apart at the end in the danger colour. */
@@ -109,7 +111,7 @@
 .pp .acc.picked .ph { box-shadow: 0 0 0 0.125rem var(--ally), 0 0 0.75rem color-mix(in srgb, var(--ally) 45%, transparent); }
 .pp .acc.picked .acc-name { color: var(--text); }
 .pp .kind-line { display: flex; align-items: center; gap: 0.875rem; margin-top: 0.75rem; }
-.pp .kind-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; font-weight: 800; }
+.pp .kind-name { min-width: 0; overflow: hidden; overflow: clip visible; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; font-weight: 800; }
 .pp .kind-picks { display: flex; gap: 0.75rem; }
 .pp .kind-pick { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.375rem 0; border: none; background: none; font: inherit;
   font-size: 0.78125rem; font-weight: 700; line-height: 1; color: var(--text-muted); cursor: pointer; }
@@ -121,39 +123,14 @@
 .pp .char-actions .remove:disabled { opacity: .35; cursor: default; }
 .pp .items { display: grid; column-gap: 0.5rem; }
 .pp .items.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.pp .items.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .pp .item { display: flex; flex-direction: column; align-items: center; gap: 0.4375rem; min-width: 0; }
 .pp .art { width: 3.75rem; height: 3.75rem; position: relative; display: flex; align-items: center; justify-content: center; flex: none; }
 .pp .art.troop .p { height: 3.75rem; }
 .pp .art.troop .fc { position: absolute; top: 1px; left: -3px; height: 1.5rem; filter: drop-shadow(0 0.125rem 0.1875rem rgba(0,0,0,.5)); }
-/* Troop names in capitals above the pictures, as the titles of their columns: a little
-   larger than the tier line under the picture. */
+/* Troop names in capitals above the pictures, as the titles of their columns. */
 .pp .tname { font-size: 0.75rem; display: block; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; line-height: 1; white-space: nowrap; color: var(--text); }
-.pp .detail { font-size: 0.6875rem; font-weight: 700; white-space: nowrap; line-height: 1.2; }
-.pp .detail .q { color: var(--text-faint); }
-.pp .detail .s { color: var(--text); }
-.pp .troops .detail .q + .s::before { content: ' · '; color: var(--text-faint); }
 .pp .nodata { margin: 0; font-size: 0.8125rem; font-weight: 600; color: var(--text-faint); }
 
-/* The game's hero card: a tall card, light orange at the top to deeper orange at the
-   bottom, the portrait filling it, a thin dark edge. */
-.pp .art.hero { width: 100%; height: auto; aspect-ratio: 232 / 408; border-radius: 0.4375rem; background: linear-gradient(#F4B77C, #EB935A);
-  box-shadow: 0 0 0 1px rgba(60, 25, 10, .55), inset 0 0 0 1px rgba(255, 220, 170, .35), 0 0.25rem 0.625rem rgba(0,0,0,.35); overflow: hidden; }
-.pp .art.hero .hp { position: absolute; inset: 0; width: 100%; height: 100%; }
-.pp .art.hero .sil { position: absolute; left: 50%; bottom: 0.625rem; width: 3.25rem; height: 3.25rem; transform: translateX(-50%); fill: #9A5A2E; opacity: .35; }
-/* The class icon on the game's blue badge, on a drawn card. */
-.pp .art.hero .cm-badge { position: absolute; top: 0.1875rem; left: 0.1875rem; z-index: 1; width: 1rem; height: 1rem; border-radius: 0.3125rem;
-  display: flex; align-items: center; justify-content: center; background: linear-gradient(#78BCD8, #3F84A8);
-  box-shadow: 0 0 0 1px rgba(20, 50, 80, .6), 0 1px 0.125rem rgba(0,0,0,.4); }
-.pp .art.hero .cm { height: 0.6875rem; filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
-/* The level on the card, as in the game: white, bold, with a dark outline, over the stars. */
-.pp .art.hero .hlv { position: absolute; left: 7%; bottom: 1.0625rem; z-index: 1; font-size: 0.625rem; font-weight: 900; line-height: 1; color: #FFF8EC;
-  -webkit-text-stroke: 0.125rem #3A2418; paint-order: stroke fill; letter-spacing: .01em; }
-.pp .art.hero .stars { position: absolute; bottom: 0.3125rem; left: 0; right: 0; z-index: 1; display: flex; justify-content: center; }
-.pp .art.hero .stars svg { width: 0.6875rem; height: 0.6875rem; }
-.pp .art.hero .stars .on { fill: #6FD9F6; stroke: #1F4D7A; stroke-width: .8; }
-.pp .art.hero .stars .off { fill: #A8683A; }
-.pp .arena .detail { font-size: 0.625rem; }
 
 /* "Update skill level" after the title, centred on its capitals, taking no height from
    the title line: the edit icon, then the words in normal letters. The icon's stroke
@@ -162,7 +139,7 @@
    changed for over a month, one under Lvl. 3) in red, with the red dot after the
    words, at the top of the letters and a little above. The icon and the dot follow the
    glass look: a soft glow in their own colour, the dot lit like a glass bead. */
-.pp .troops h2 { align-items: center; }
+.pp .troops h2, .pp .person h2 { align-items: center; }
 .pp .remind { --edit-colour: var(--ally); --words-tint: 55%;
   display: inline-flex; align-items: center; gap: 0.4375rem; margin: -6px 0 -6px 1rem; padding: 0.25rem 0; border: none; background: none;
   font: inherit; font-size: 0.78125rem; font-weight: 700; letter-spacing: 0; text-transform: none; line-height: 1;
@@ -183,35 +160,16 @@
     color-mix(in srgb, var(--notice-red) 80%, #000000) 100%);
   box-shadow: 0 0 0.3125rem color-mix(in srgb, var(--notice-red) 60%, transparent), inset 0 0 0 .5px rgba(255, 255, 255, .25); }
 
-/* Setting the skill levels, in the same space as the troops: each picture shrinks under
-   its name, still centred (its place keeps its size, so nothing below moves), the tier
-   makes way, and the levels show under the picture, one under the other: None, Lvl. 1,
-   Lvl. 2, Lvl. 3, as words, the picked one bold in the purple-into-white of "Update skill
-   level", the others quiet. A troop that is not Exalted shows its tier there instead.
-   The pictures shrink once when editing opens and grow back once when it closes. */
-.pp .troops { --art-h: 3.75rem; --shrink: .4; --pick-gap: 0.25rem; }
-.pp .troops .slot { position: relative; }
-.pp .troops .art.troop { transform-origin: 50% 0; }
-.pp .troops.open .art.troop { transform: scale(var(--shrink)); }
-.pp .troops.open .item > .detail { visibility: hidden; }
-.pp .troops.opening .art.troop { animation: troop-shrink .3s ease both; }
-.pp .troops.opening .pick { animation: pick-in .25s .12s ease both; }
-.pp .troops.opening .edit-actions { animation: words-in .25s .12s ease both; }
-.pp .troops.closing .art.troop { animation: troop-grow .3s ease both; }
-.pp .troops.closing .item > .detail { animation: words-in .25s .12s ease both; }
-@keyframes troop-shrink { from { transform: scale(1); } to { transform: scale(var(--shrink)); } }
-@keyframes troop-grow { from { transform: scale(var(--shrink)); } to { transform: scale(1); } }
-@keyframes pick-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes words-in { from { opacity: 0; } to { opacity: 1; } }
-.pp .pick { position: absolute; left: 0; right: 0; top: calc(var(--art-h) * var(--shrink) + var(--pick-gap));
-  display: flex; flex-direction: column; align-items: center; gap: 1px; }
-.pp .pick.plain { display: block; text-align: center; font-size: 0.6875rem; font-weight: 700; color: var(--text-faint); white-space: nowrap; }
-.pp .lvl { height: 0.75rem; padding: 0 0.5rem; border: none; background: none; font: inherit; font-size: 0.65625rem; font-weight: 700;
-  line-height: 0.75rem; white-space: nowrap; color: var(--text-faint); cursor: pointer; }
-@media (hover: hover) { .pp .lvl:hover { color: var(--text); } }
-.pp .lvl.on { font-weight: 800; color: var(--text); }
-.pp .lvl.on { background: linear-gradient(90deg, color-mix(in srgb, var(--ally) 55%, var(--text)), var(--text));
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+/* The skill hexagon on the troop's picture: the lists' hexagon picture (invites.css), grown with the picture as the
+   FC badge is (1.5 times on the phone, 2.75 on a computer), on the corner across from it. */
+.pp .art.troop .sk { left: -3px; bottom: 1px; width: 1.21875rem; height: 1.359375rem; }
+/* Setting the skill levels the way an account's kind is set: the Exalted troops are the choices, the picked one
+   in full and the others faint; a troop that is not Exalted cannot be set and stays fainter. The line under the
+   pictures is the account kind's line (.kind-line). */
+.pp .troops .item.choice { padding: 0; border: none; background: none; font: inherit; color: inherit; cursor: pointer; }
+.pp .troops.editing .item.choice:not(.picked) { opacity: .55; }
+.pp .troops.editing .item.fixed { opacity: .3; }
+@media (hover: hover) { .pp .troops.editing .item.choice:not(.picked):hover { opacity: .8; } }
 /* Cancel and Save on the title line, where "Update skill level" was, drawn the same way:
    a line icon (a cross, a tick) with a soft glow, then the word, both running from a tint
    into white, red for Cancel and green for Save. Save is dimmed until there is something
@@ -238,11 +196,6 @@
    centred in its column: its short name, then its value with its rank after it. The
    Labyrinth's stages are a part of their own under them, with a small title, drawn the same
    way, smaller. */
-.pp .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 0.75rem; }
-.pp .board { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
-.pp .board .cap { font-size: 0.71875rem; font-weight: 700; line-height: 1.25; color: var(--text-muted); white-space: nowrap; }
-.pp .board .v { margin-top: 0.375rem; font-size: 1.1875rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.pp .board .r { margin-left: 0.25rem; font-size: 0.6875rem; font-weight: 800; color: var(--accent); }
 /* The stages' title: Leaderboards' capitals a little smaller, with the arrow after it. */
 .pp .stages { margin-top: 1.375rem; padding: 0 1rem; }
 .pp .stages-title { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0; border: none; background: none; font: inherit;
@@ -253,8 +206,6 @@
 /* Closed at first on a phone, open at first on a computer, until the player taps it. */
 .pp .stages:not(.open) .areas { display: none; }
 .pp .stages.open .chev { transform: rotate(180deg); }
-.pp .board.area .cap { font-size: 0.65625rem; }
-.pp .board.area .v { font-size: 1rem; }
 
 /* When the game was last read, and Refresh: at the end of the page on a phone. */
 .pp .fresh { margin: 2rem 0 0; font-size: 0.8125rem; font-weight: 600; color: var(--text-faint); line-height: 1; }
@@ -326,9 +277,6 @@
    under the whole line; Updated and Refresh at the top right under the badge. */
 /* A profile shown in a card beside a list (the Invites page) keeps the phone's layout. */
 @media (min-width: 900px) {
-  .pp:where(:not(.in-card)) .troops { --art-h: var(--troop); --shrink: .6; --pick-gap: 0.5rem; }
-  .pp:where(:not(.in-card)) .pick { gap: 0.1875rem; }
-  .pp:where(:not(.in-card)) .lvl { height: 1rem; font-size: 0.8125rem; line-height: 1rem; }
   .pp:where(:not(.in-card)) .quiet, .pp:where(:not(.in-card)) .kind-pick { font-size: 0.84375rem; }
   .pp:where(:not(.in-card)) { --edge: 2rem; --pic: 10rem; max-width: 73.75rem; padding-top: 2.5rem; padding-bottom: 3rem; }
   .pp:where(:not(.in-card)) .chief { column-gap: 1.625rem; }
@@ -397,45 +345,227 @@
   .pp:where(:not(.in-card)) .acc-name { font-size: 0.71875rem; }
   .pp:where(:not(.in-card)) .ph { font-size: 1.25rem; border-radius: 0.8125rem; }
   .pp:where(:not(.in-card)) { --row: 10.625rem; --name-line: 1.375rem; --troop: calc(var(--row) - var(--name-line)); }
-  .pp:where(:not(.in-card)) .body { margin-top: 2.75rem; display: grid; justify-content: space-between;
-    grid-template-columns: calc(3 * var(--troop) * 120 / 147 + 2.25rem) calc(5 * var(--row) * 232 / 408 + 5rem);
-    grid-template-areas: "troops arena" "boards boards"; column-gap: 4rem; row-gap: 2.75rem; }
-  .pp:where(:not(.in-card)) .troops { grid-area: troops; }
-  .pp:where(:not(.in-card)) .arena { grid-area: arena; }
-  .pp:where(:not(.in-card)) .boards { grid-area: boards; }
   .pp:where(:not(.in-card)) .items.three { grid-template-columns: repeat(3, calc(var(--troop) * 120 / 147)); column-gap: 1.125rem; }
-  .pp:where(:not(.in-card)) .items.five { grid-template-columns: repeat(5, calc(var(--row) * 232 / 408)); column-gap: 1.25rem; }
   .pp:where(:not(.in-card)) .art.troop { width: calc(var(--troop) * 120 / 147); height: var(--troop); }
   .pp:where(:not(.in-card)) .art.troop .p { height: var(--troop); }
   .pp:where(:not(.in-card)) .art.troop .fc { height: 2.75rem; top: 0.25rem; left: -4px; }
+  .pp:where(:not(.in-card)) .art.troop .sk { left: -4px; bottom: 0.25rem; width: 2.234375rem; height: 2.4921875rem; }
   .pp:where(:not(.in-card)) .troops .tname { height: 0.9375rem; font-size: 0.9375rem; line-height: 0.9375rem; }
-  .pp:where(:not(.in-card)) .art.hero { width: 100%; height: var(--row); }
-  .pp:where(:not(.in-card)) .art.hero .hlv { font-size: 0.9375rem; bottom: 1.625rem; -webkit-text-stroke-width: 0.1875rem; }
-  .pp:where(:not(.in-card)) .art.hero .stars { bottom: 0.5rem; }
-  .pp:where(:not(.in-card)) .art.hero .stars svg { width: 1.0625rem; height: 1.0625rem; }
-  .pp:where(:not(.in-card)) .art.hero .cm-badge { width: 1.5rem; height: 1.5rem; top: 0.3125rem; left: 0.3125rem; border-radius: 0.4375rem; }
-  .pp:where(:not(.in-card)) .art.hero .cm { height: 1rem; }
-  .pp:where(:not(.in-card)) .detail, .pp:where(:not(.in-card)) .arena .detail { font-size: 0.8125rem; }
   /* On a computer the nine boards are one line in their three groups (owner, 25 Nov): the
      boards of a group the same distance apart, edge to edge, and the groups spread evenly
      over the width. */
-  .pp:where(:not(.in-card)) .grid { grid-template-columns: repeat(3, auto) 1fr repeat(3, auto) 1fr repeat(3, auto); column-gap: 2rem; }
-  .pp:where(:not(.in-card)) .grid > * { grid-row: 1; }
-  .pp:where(:not(.in-card)) .grid > :nth-child(1) { grid-column: 1; } .pp:where(:not(.in-card)) .grid > :nth-child(2) { grid-column: 2; } .pp:where(:not(.in-card)) .grid > :nth-child(3) { grid-column: 3; }
-  .pp:where(:not(.in-card)) .grid > :nth-child(4) { grid-column: 5; } .pp:where(:not(.in-card)) .grid > :nth-child(5) { grid-column: 6; } .pp:where(:not(.in-card)) .grid > :nth-child(6) { grid-column: 7; }
-  .pp:where(:not(.in-card)) .grid > :nth-child(7) { grid-column: 9; } .pp:where(:not(.in-card)) .grid > :nth-child(8) { grid-column: 10; } .pp:where(:not(.in-card)) .grid > :nth-child(9) { grid-column: 11; }
-  .pp:where(:not(.in-card)) .board .cap { font-size: 0.8125rem; }
-  .pp:where(:not(.in-card)) .board .v { font-size: 1.375rem; }
-  .pp:where(:not(.in-card)) .board .r { font-size: 0.75rem; }
-  .pp:where(:not(.in-card)) .areas { grid-template-columns: repeat(6, auto); justify-content: space-between; }
   .pp:where(:not(.in-card)) .stages:not(.closed) .areas { display: grid; }
   .pp:where(:not(.in-card)) .stages:not(.closed) .chev { transform: rotate(180deg); }
   /* The section titles larger on a computer (owner, 25 Nov), the stages' a little smaller. */
   .pp:where(:not(.in-card)) h2 { font-size: 1rem; }
   .pp:where(:not(.in-card)) .stages-title { font-size: 0.875rem; }
   /* The stages set in from both sides, a part of the leaderboards (owner, 25 Nov). */
-  .pp:where(:not(.in-card)) .stages { padding: 0 3rem; }
   .pp:where(:not(.in-card)) .remind { font-size: 0.84375rem; }
   .pp:where(:not(.in-card)) .remind .edit-icon { width: 1.125rem; height: 1.125rem; }
   .pp:where(:not(.in-card)).adding { padding-top: 2.5rem; }
 }
+
+/* The profile as designed 10 Dec (Roxanne; the trial in tools/render/profile-trial/): the Arena team as hero cards, the
+   leaderboards as places with a bar, the Labyrinth's stages their own part under them. */
+
+/* A hero card in its troop's colour, taken from her gear pictures (infantry the green of its boots, lancer the blue of
+   its glove, marksmen the gold of its belt), running into a lighter version of itself, never flat or dark. On the left
+   the hero's facts; on the right the hero's picture with the gear on both sides, as the game places them. */
+.pp .hero-cards { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+.pp .hero-card { --tile: 3.25rem; --gap: 0.375rem; --picture: calc(var(--tile) * 2 + var(--gap));
+  display: grid; grid-template-columns: 1fr var(--tile) var(--picture) var(--tile); grid-template-rows: var(--tile) var(--tile);
+  gap: var(--gap); align-items: stretch; width: 100%; box-sizing: border-box; padding: 0.625rem 0.75rem; border-radius: 1.125rem;
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 8%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent); }
+/* The card's text takes its colours from the card: white, or a pale tint of the troop's colour, with a shadow in the
+   troop's colour deepened, so it sits in the card. */
+.pp .hero-card { --deep: rgba(0, 0, 0, .6); --pale: #fff; }
+.pp .hero-card.infantry { --troop-colour: #7FAC63; --troop-deep: #3F7A2C; } .pp .hero-card.lancer { --troop-colour: #59BCD4; --troop-deep: #1F7FA3; }
+.pp .hero-card.marksmen { --troop-colour: #F6C945; --troop-deep: #A8740E; }
+/* Every hero card is the site's plain glass card (Roxanne, 10 Dec: "just make them normal cards"). */
+/* Its troop's colour, discreet (Roxanne, 10 Dec): only a thin border in the full colour. */
+.pp .hero-card:not(.empty) { box-shadow: inset 0 0 0 1px var(--troop-colour), 0 0.25rem 0.75rem rgba(0, 0, 0, .3); }
+.pp .hero-facts { grid-column: 1; grid-row: 1 / span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 0.1875rem; min-width: 0; }
+.pp .hero-name { font-size: 1.3125rem; font-weight: 900; line-height: 1.05; letter-spacing: .03em; text-transform: uppercase; color: var(--text);
+  text-shadow: 0 1px 0 var(--deep), 0 1px 4px color-mix(in srgb, var(--deep) 80%, transparent); }
+.pp .hero-level { font-size: 0.9375rem; font-weight: 800; line-height: 1; color: var(--pale); text-shadow: 0 1px 0 var(--deep), 0 1px 4px color-mix(in srgb, var(--deep) 80%, transparent); }
+.pp .hero-level i { font-style: normal; margin-right: 0.25rem; }
+/* The site's hero stars, bigger; the steps not reached grey. */
+.pp .hero-facts .stars { display: flex; gap: 0.125rem; }
+.pp .hero-facts .stars svg { width: 1.25rem; height: 1.25rem; }
+.pp .hero-facts .stars .on { fill: #6FD9F6; stroke: #1F4D7A; stroke-width: .8; }
+.pp .hero-facts .stars .off { fill: #7C8594; stroke: #3B4250; stroke-width: .8; }
+.pp .hero-widget { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem; }
+.pp .hero-card .hero-widget .widget { width: 2.5rem; height: 2.5rem; flex: none; }
+/* Beside the widget's picture, three rows: its name on two, its level on the third (Roxanne, 10 Dec). */
+.pp .widget-level { display: block; margin-top: 0.1875rem; }
+.pp .widget-name { font-size: 0.6875rem; font-weight: 800; line-height: 1.15; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+  color: var(--pale); text-shadow: 0 1px 0 var(--deep), 0 1px 4px color-mix(in srgb, var(--deep) 80%, transparent); }
+/* The hero's cut picture whole on the game's orange. */
+.pp .hero-picture { grid-column: 3; grid-row: 1 / span 2; display: block; width: var(--picture); height: var(--picture); object-fit: contain;
+  border-radius: 0.875rem; background: linear-gradient(#F4B77C, #EB935A); }
+.pp .hero-card.empty .hero-picture { background: color-mix(in srgb, var(--text) 6%, transparent); }
+.pp .hero-card .reward-tile { width: var(--tile); height: var(--tile); overflow: visible; }
+.pp .hero-card .goggles { grid-column: 2; grid-row: 1; } .pp .hero-card .belt { grid-column: 2; grid-row: 2; }
+.pp .hero-card .gloves { grid-column: 4; grid-row: 1; } .pp .hero-card .boots { grid-column: 4; grid-row: 2; }
+.pp .hero-card .reward-tile.empty { background: color-mix(in srgb, var(--text) 6%, transparent); border: none; box-shadow: none; border-radius: 0.5rem; }
+/* The +N the game writes on a piece, in a badge on the tile's corner coloured by how high it is; on the widget, plain. */
+.pp .hero-card .plus { position: absolute; z-index: 1; top: -0.25rem; right: -0.1875rem; padding: 0.0625rem 0.3125rem; border-radius: 0.3125rem;
+  font-size: 0.6875rem; font-weight: 900; line-height: 1.15; color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, .45); }
+.pp .hero-card .plus.red { background: #E0443A; } .pp .hero-card .plus.orange { background: #F08A24; } .pp .hero-card .plus.purple { background: #8E5BE0; }
+.pp .hero-card .plus.blue { background: #3D8BE0; } .pp .hero-card .plus.green { background: #3FB24F; }
+.pp .hero-card .plus.plain { background: none; top: 0.0625rem; right: 0.1875rem; text-shadow: 0 1px 0 rgba(0, 0, 0, .6), 0 0 2px rgba(0, 0, 0, .6); }
+/* A gear piece's mastery level in the game's yellow, on the tile's usual dark outline (Roxanne, 10 Dec). */
+.pp .hero-card .tile-qty { color: #FFE36B; }
+.pp .widget-placeholder { position: absolute; inset: 19%; width: 62%; height: 62%; fill: none; stroke: rgba(255, 255, 255, .75); stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round; }
+/* The Arena team's title opens and closes it on a phone, like the Labyrinth's stages. */
+.pp .arena h2 { text-align: left; }
+.pp .arena-title { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0; border: none; background: none; font: inherit; color: inherit;
+  letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+.pp .arena-title .chev { width: 0.875rem; height: 0.875rem; transition: transform .2s; }
+.pp .arena.open .arena-title .chev { transform: rotate(180deg); }
+.pp .arena:not(.open) .hero-cards { display: none; }
+
+/* A board: its name in small capitals, its place big with the value beside it, and a line under them that fills by how
+   high the place is in the top 100. Three to a row, each from its column's left. */
+.pp .grid, .pp .areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.pp .areas { gap: 1.25rem 1.5rem; margin-top: 0.625rem; }
+.pp .board { display: flex; flex-direction: column; gap: 0.1875rem; min-width: 0; text-align: left; }
+.pp .board .cap { font-size: 0.6875rem; font-weight: 800; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; color: var(--text-faint); }
+.pp .board .line { display: flex; align-items: baseline; gap: 0.5rem; }
+.pp .board .place { font-size: 1.625rem; font-weight: 900; line-height: 1; color: color-mix(in srgb, var(--ally) 70%, var(--text)); }
+.pp .board .value { font-size: 0.875rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pp .board .bar { display: block; width: 100%; height: 0.1875rem; margin-top: 0.25rem; border-radius: 1rem;
+  background: linear-gradient(90deg, var(--ally) calc(var(--fill) * 100%), color-mix(in srgb, var(--text) 10%, transparent) 0); }
+.pp .stages .board .place { font-size: 1.25rem; }
+.pp .stages { margin-top: 0.875rem; padding: 0; }
+
+/* The player's details (the trial's Player section): three details side by side, then the preferred times as bands. */
+.pp .person h2 { margin: 0 0 1rem; }
+.pp .person .info { display: grid; grid-template-columns: repeat(3, max-content); gap: 1rem 1.75rem; margin: 0; }
+.pp .info-item { display: flex; align-items: center; gap: 0.625rem; }
+.pp .info-item svg { width: 1.25rem; height: 1.25rem; flex: none; overflow: visible; }
+.pp .info-item span { display: flex; flex-direction: column; gap: 0.125rem; }
+.pp .info-item i { font-style: normal; font-size: 0.625rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
+.pp .info-item b { font-size: 0.9375rem; font-weight: 800; color: var(--text); white-space: nowrap; }
+.pp .person h3 { margin: 1.75rem 0 0.875rem; font-size: 0.6875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
+.pp .pt-row { display: grid; grid-template-columns: 4.5rem 1fr; grid-template-rows: auto auto; column-gap: 0.75rem; align-items: center; margin-bottom: 0.875rem; }
+.pp .pt-label { grid-row: 1 / span 2; font-size: 0.8125rem; font-weight: 800; color: var(--text); }
+.pp .pt-track { position: relative; height: 0.625rem; border-radius: 1rem; background: color-mix(in srgb, var(--text) 8%, transparent); }
+.pp .pt-track i { position: absolute; top: 0; bottom: 0; border-radius: 1rem; }
+.pp .pt-track .can { background: color-mix(in srgb, var(--ally) 40%, transparent); }
+.pp .pt-track .ideal { background: var(--ally); }
+.pp .pt-hours { grid-column: 2; margin-top: 0.25rem; font-size: 0.6875rem; font-weight: 700; color: var(--text-muted); }
+.pp .pt-scale { display: flex; justify-content: space-between; margin-left: 5.25rem; font-size: 0.625rem; font-weight: 700; color: var(--text-faint); }
+.pp .person + .troops { margin-top: 2.25rem; }
+@media (max-width: 999px) {
+  .pp .person .info { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 0.75rem; }
+  .pp .person .info-item { align-items: flex-start; }
+  .pp .person .info-item b { white-space: normal; }
+}
+
+/* On a phone (and in a side card) the card is the computer's card a size smaller, the same layout (Roxanne, 10 Dec). */
+@media (max-width: 999px) {
+  .pp .hero-card { zoom: 0.75; width: 100%; grid-template-columns: minmax(10rem, 1fr) var(--tile) var(--picture) var(--tile); padding: 0.625rem 1rem; }
+  .pp .hero-facts { margin-right: 1rem; }
+  /* The stars on the name's row (Roxanne, 10 Dec: "I said where the name is"); a long name steps down in size to fit
+     beside them (fitPlayerPage), never cut. */
+  .pp .hero-facts { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; column-gap: 0.5rem; row-gap: 0; }
+  .pp .hero-name { grid-column: 1; grid-row: 1; align-self: center; white-space: nowrap; overflow: hidden; }
+  .pp .hero-facts .stars { grid-column: 2; grid-row: 1; align-self: center; }
+  .pp .hero-level { grid-column: 1 / -1; grid-row: 2; }
+  .pp .hero-widget { grid-column: 1 / -1; grid-row: 3; align-self: end; }
+  /* The widget at the size she liked (Roxanne, 10 Dec: "The size was perfect"), now clear of the card's bottom edge. */
+  .pp .hero-card .hero-widget .widget { width: 4rem; height: 4rem; }
+}
+
+/* On a computer: the page on the 18 columns, the main 12 in two halves (troops on the left, leaderboards and the
+   Labyrinth's stages on the right), the Arena team in the side 4, always open, one hero card under another. */
+@media (min-width: 1000px) {
+  .player-page.admin-page:has(.pp:not(.in-card)) { max-width: none; width: auto; margin: 0; padding: 0; }
+  /* The 16 columns between the edges (Roxanne, 10 Dec): the player and the troops in 1 to 4, the leaderboards and the
+     Labyrinth's stages from 6 to 11, the Arena team from the middle of 12 to 16. */
+  .pp:where(:not(.in-card)) { --edge: 0px; max-width: none; margin: 0; padding: 2.5rem 0 3rem; display: grid;
+    grid-template-columns: repeat(16, var(--column)); grid-template-rows: auto auto 1fr auto; column-gap: var(--gutter); align-items: start; }
+  .pp:where(:not(.in-card)) > .chief { grid-column: 1 / 12; grid-row: 1; grid-template-columns: 10rem max-content 1fr auto; }
+  .pp:where(:not(.in-card)) .chief > .side { grid-column: 4; justify-self: end; align-self: center; height: 10rem; margin: 0; justify-content: center; align-items: center; }
+  .pp:where(:not(.in-card)) .chief > .side .badge { align-items: center; }
+  .pp:where(:not(.in-card)) .chief > .side .badge .logo { height: 7rem; }
+  .pp:where(:not(.in-card)) .chief .fresh.top { display: none; }
+  .pp:where(:not(.in-card)) > .characters { grid-column: 1 / 12; grid-row: 2; }
+  .pp:where(:not(.in-card)) > .body { display: contents; }
+  .pp:where(:not(.in-card)) .half { margin-top: 2.75rem; min-width: 0; }
+  .pp:where(:not(.in-card)) .half.left { grid-column: 1 / 5; grid-row: 3; } .pp:where(:not(.in-card)) .half.right { grid-column: 6 / 12; grid-row: 3; }
+  .pp:where(:not(.in-card)) > .fresh.end { grid-column: 1 / 12; grid-row: 4; display: block; margin: 2.5rem 0 0; }
+  .pp:where(:not(.in-card)) .arena { grid-column: 12 / 17; grid-row: 1 / span 4; margin-left: calc((var(--column) + var(--gutter)) / 2); }
+  /* The card as wide as its content, never stretched to the column (Roxanne, 10 Dec), its two parts an even gap apart. */
+  .pp:where(:not(.in-card)) .hero-card { --tile: 3.5rem; padding-left: 1rem; grid-template-columns: 10rem var(--tile) var(--picture) var(--tile); justify-content: center; width: max-content; }
+  .pp:where(:not(.in-card)) .hero-facts { margin-right: 1rem; }
+  .pp:where(:not(.in-card)) .arena .hero-cards, .pp:where(:not(.in-card)) .arena:not(.open) .hero-cards { display: grid; gap: 0.5rem; }
+  .pp:where(:not(.in-card)) .arena-title { pointer-events: none; }
+  .pp:where(:not(.in-card)) .arena-title .chev { display: none; }
+  .pp:where(:not(.in-card)) { --troop: 6.5rem; }
+  .pp:where(:not(.in-card)) .items.three { grid-template-columns: repeat(3, calc(var(--troop) * 120 / 147)); column-gap: 1.125rem; }
+  .pp:where(:not(.in-card)) .art.troop .fc { height: calc(var(--troop) * 0.3); top: calc(var(--troop) * 0.03); }
+  .pp:where(:not(.in-card)) .art.troop .sk { width: calc(var(--troop) * 0.24); height: calc(var(--troop) * 0.27); bottom: calc(var(--troop) * 0.03); }
+  .pp:where(:not(.in-card)) .troops .tname { font-size: 0.8125rem; }
+  .pp:where(:not(.in-card)) .grid, .pp:where(:not(.in-card)) .areas { column-gap: var(--gutter); }
+  .pp:where(:not(.in-card)) .board .place { font-size: 2rem; }
+  .pp:where(:not(.in-card)) .stages { margin-top: 2.5rem; }
+  .pp:where(:not(.in-card)) .stages .board .place { font-size: 1.375rem; }
+  .pp:where(:not(.in-card)) .pt-row { max-width: 26rem; }
+  .pp:where(:not(.in-card)) .pt-scale { max-width: 20.75rem; }
+}
+
+/* The parts' titles open and close them on a phone, with the Arena team's arrow; on a computer plain titles. */
+.pp .fold-title { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0; border: none; background: none; font: inherit; color: inherit;
+  letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+.pp .fold-title .chev { width: 0.875rem; height: 0.875rem; transform: rotate(180deg); transition: transform .2s; }
+.pp section.closed .fold-title .chev { transform: none; }
+@media (max-width: 999px) {
+  .pp .body section:is(.person, .troops, .boards).closed > :not(h2) { display: none; }
+  /* A closed part's title-row buttons (Update skill level) go with it. */
+  .pp .body section:is(.person, .troops, .boards).closed > h2 > :not(.fold-title) { display: none; }
+  /* Every part one under another with the same gap, open or closed (Roxanne, 10 Dec): the halves only group them on a
+     computer, and no part keeps a margin of its own here. */
+  .pp .half { display: contents; }
+  .pp .body > section, .pp .half > section { margin-top: 0; margin-bottom: 0; }
+  .pp .body .person + .troops { margin-top: 0; }
+  .pp .body section.closed > h2, .pp .body .arena:not(.open) > h2 { margin-bottom: 0; }
+}
+/* The boards in a row share their rows: a name on two lines makes the whole row's names take two, set at the bottom, so
+   the places, values and bars always line up (the grid's subgrid; Roxanne, 10 Dec: "We are not having unaligned items"). */
+.pp .grid, .pp .areas { grid-auto-rows: auto auto auto; }
+.pp .grid > .board, .pp .areas > .board { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0.1875rem; }
+.pp .board .cap { align-self: end; }
+@media (min-width: 1000px) {
+  .pp:where(:not(.in-card)) .fold-title { pointer-events: none; }
+  .pp:where(:not(.in-card)) .fold-title .chev { display: none; }
+}
+
+/* The Player section's form on the person's own character (Roxanne, 10 Dec): one row per detail, its name small on the
+   left as in the section, the site's fields, Cancel and Save as icons as for the foundry power. */
+.pp .person-form { display: grid; gap: 0.75rem; }
+.pp .person-row { display: flex; align-items: center; gap: 0.5rem; }
+.pp .person-row > i, .pp .person-range > i { flex: none; width: 5.5rem; font-style: normal; font-size: 0.625rem; font-weight: 800; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--text-faint); }
+.pp .person-range > i { width: 4.25rem; }
+.pp .person-field { min-width: 0; }
+.pp .person-row input.person-field { flex: 1; }
+.pp .person-form h3 { margin: 0.75rem 0 0; }
+.pp .person-times { display: grid; grid-template-columns: 5.5rem 1fr; row-gap: 0.375rem; align-items: center; }
+.pp .person-times .pt-label { grid-row: 1 / span 2; }
+.pp .person-range { grid-column: 2; display: flex; align-items: center; gap: 0.375rem; }
+.pp .person-actions { display: flex; gap: 0.5rem; }
+.pp .person > .remind { margin: 0; }
+/* The form's picks are the site's pop-up pick (battle-common.css .bt-pick): a field-like button showing the choice. */
+.pp .person-pick-button { display: inline-flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-width: 5.5rem; cursor: pointer;
+  text-align: left; }
+.pp .person-pick.many .person-pick-button { min-width: 0; max-width: 100%; }
+.pp .person-pick-button .chev { width: 0.875rem; height: 0.875rem; flex: none; }
+.pp .person-row .person-pick.many { flex: 1; min-width: 0; }
+.pp .person-pick-list { max-height: 15rem; }
+.pp .person-range .person-pick-button { min-width: 4.75rem; }
+.pp .person-range .person-pick:last-child .bt-pick { left: auto; right: 0; }
+.pp .person-range .bt-pick { min-width: 6rem; }

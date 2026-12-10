@@ -251,6 +251,11 @@
      same on every page (Roxanne, 2 Dec: "It should be proportional with the tile size and look the same everywhere"). */
   container-type: inline-size;
   border: 0.09375rem solid var(--tile-border); background: linear-gradient(to bottom, var(--tile-top), var(--tile-middle) 55%, var(--tile-low));
+  /* The tile's own colour is deeper at its top, about a third darker, and back to its usual colour a quarter of the
+     way down, so the line at the top reads on the colour itself and needs no black band (Roxanne, 9 Dec: "just have a
+     deep color at the top and then it goes into the light one. So that way we can put the numbers without the
+     band"; her pick of the examples: "I like the second"). A browser that cannot mix colours keeps the line above. */
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--tile-top) 68%, black) 0%, var(--tile-top) 26%, var(--tile-middle) 60%, var(--tile-low));
   box-shadow: 0 1px 0.125rem rgba(0, 0, 0, 0.35); overflow: hidden; vertical-align: middle; }
 /* The item at the game's size in its tile, the same for every item: its longest side 75% of the tile, centred
    (Roxanne, 30 Nov: "it has to look like they do in game and it has to be the same for everyone"; measured on her
@@ -264,16 +269,27 @@
 /* Below a tile's top mark ("1 hr(s)"), so the dashed line never runs through it. */
 .reward-tile.no-picture:has(.tile-top)::after { top: 24%; }
 .reward-tile .tile-top { position: absolute; top: 0; left: 0; right: 0; padding: 1px 0 0.125rem; text-align: center; font-size: 0.4375rem; font-weight: 700; line-height: 1;
-  color: #fff; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)); }
-/* Amounts lighter and smaller than the game's heavy outlined ones, which read too
-   thick at these sizes. */
-.reward-tile .tile-top, .reward-tile .tile-qty { text-shadow: 0 0 0.125rem rgba(0, 0, 0, 0.9), 0 1px 1px rgba(0, 0, 0, 0.8); }
-.reward-tile .tile-qty { position: absolute; right: 0.125rem; bottom: 1px; font-size: 23cqw; font-weight: 700; line-height: 1; color: #fff; }
+  color: #fff; }
+/* A number drawn over an item's picture: the amount on a tile, the line at its top, the amount on a wish or an
+   ingredient. One definition for all of them. Each digit has a dark outline, a fifth of the number's own size, drawn
+   behind the digit, and a shadow under it, so it stands off any picture; both are measured from the number, so they
+   grow and shrink with it (Roxanne, 9 Dec: "The numbers are not that visible ... they don't have enough of a shadow
+   ... maybe they also need a border ... we need them to be very, very visible. But also don't put the same size of
+   shade, like it has to scale with the number"; "we want this outline to be everywhere"). The outline is three quarters of what it
+   was (Roxanne, 10 Dec: half was "not dark enough", "something halfway"). */
+.reward-tile .tile-top, .reward-tile .tile-qty, .wish-qty, .dish-ingredient i {
+  -webkit-text-stroke: 0.15em rgba(10, 12, 24, 0.95); paint-order: stroke fill;
+  text-shadow: 0 0.06em 0.14em rgba(0, 0, 0, 0.9), 0 0 0.4em rgba(0, 0, 0, 0.65); }
+/* The amount keeps a gap from the tile's edge measured from its own size, so its outline and shadow are never cut by
+   the border, at any tile size (Roxanne, 10 Dec: "never cut by the tile's border"). */
+.reward-tile .tile-qty { position: absolute; right: 0.18em; bottom: 0.1em; font-size: 23cqw; font-weight: 700; line-height: 1; color: #fff; }
 .tile-grey   { --tile-top: #52595D; --tile-middle: #9DA3A6; --tile-low: #D5D8D9; --tile-border: #A6AAAB; }
 .tile-green  { --tile-top: #2E5F21; --tile-middle: #5FA846; --tile-low: #ACE688; --tile-border: #55B24B; }
 .tile-blue   { --tile-top: #35538B; --tile-middle: #6C96CC; --tile-low: #AAD5F2; --tile-border: #73AEEF; }
 .tile-purple { --tile-top: #6E39B0; --tile-middle: #9A6FD6; --tile-low: #CFB7EC; --tile-border: #9B64EF; }
 .tile-orange { --tile-top: #8B562E; --tile-middle: #C98A57; --tile-low: #F0D1AD; --tile-border: #E89F6A; }
+/* Red, for an empowered gear piece (the game draws them red); in the other colours' pattern (Roxanne, 10 Dec). */
+.tile-red    { --tile-top: #8E2B26; --tile-middle: #CF5A50; --tile-low: #F2B6AD; --tile-border: #EE7B70; }
 .tile-none { border: none; background: none; box-shadow: none; }
 /* Mockup: Fishing's rewards cut from Roxanne's screenshots carry their own frame, so they
    fill the tile, the same size as the site's tiles beside them (until her pictures come). */
@@ -421,8 +437,8 @@
   backdrop-filter: blur(0.25rem);
   font-size: 0.875rem; font-weight: 900; line-height: 1; color: #fff; text-shadow: 0 1px 0.125rem rgba(0, 0, 0, 0.55), 0 0 1px rgba(0, 0, 0, 0.4); white-space: nowrap; }
 .shop-price img { width: 1rem; height: 1rem; object-fit: contain; }
-/* A pack on the shop card's glass (Roxanne, 30 Nov: "I like your card, it's cleaner"): its rewards 3, 4 or 5 to a line
-   (pack-per-3, -4, -5), by how many it has (packsFold), and the limit and the price on the right. */
+/* A pack on the shop card's glass (Roxanne, 30 Nov: "I like your card, it's cleaner"): its rewards 3 or 4 to a line
+   (pack-per-3, -4), by how many it has (packsFold), and the limit and the price on the right. */
 .pack-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0.875rem; }
 /* As wide as on the laptop on every computer screen, so the monitor shows the cards as the laptop does (Roxanne, 30 Nov:
    the laptop 5x2 and 9 "This is perfect", the monitor ones "not ok"). */
@@ -451,7 +467,6 @@
 .pack-per-3 .pack-buy { flex: none; width: calc(2 * var(--pack-tile) + var(--pack-gap)); }
 /* On a computer the right side keeps that narrow width (Roxanne, 30 Nov: "3x2 is still bad on pc because of the size of
    the right side, stop making that so wide, on phone is cool"). */
-.pack-per-5 .pack-items { width: calc(5 * var(--pack-tile) + 4 * var(--pack-gap)); }
 /* A pack with no price (a free pack): its rewards in the middle of the card. */
 .pack-buy:empty { display: none; }
 .pack-body:has(.pack-buy:empty) { justify-content: center; }
@@ -524,10 +539,9 @@
    the right (Roxanne, 30 Nov: "Try that and also shrinking the text"). */
 @media (max-width: 699px) {
   .pack-card { --pack-tile: 2.75rem; --pack-gap: 0.25rem; }
-  /* 5 to a line on a phone: the limit and the price under the tiles (Roxanne, 30 Nov: "For 5x2 we will have the
-     remaining and price underneath ... On the mobile"). */
-  .pack-per-5 .pack-body, .pack-with-table .pack-body { flex-direction: column; align-items: center; }
-  .pack-per-5 .pack-buy, .pack-card.pack-with-table .pack-buy { flex: none; width: 8.75rem; }
+  /* A pack with a table: the limit and the price under the tiles. */
+  .pack-with-table .pack-body { flex-direction: column; align-items: center; }
+  .pack-card.pack-with-table .pack-buy { flex: none; width: 8.75rem; }
   /* The Extra Course cards too, the table and its rewards then at the pack's own tile size (Roxanne, 1 Dec 22:53). */
   .pack-with-table .pack-items .reward-tile { width: var(--pack-tile); height: var(--pack-tile); }
   .pack-body, .pack-per-3 .pack-body, .pack-per-4 .pack-body { gap: 0.375rem; }
@@ -1199,8 +1213,7 @@
 .wish-cell .tile-top { font-size: 3.2cqw; }
 .wish-cell.rare .reward-tile { box-shadow: 0 0 0 0.6cqw color-mix(in srgb, var(--shop-a) 40%, white),
   0 0 3.6cqw color-mix(in srgb, var(--shop-a) 60%, white); }
-.wish-qty { position: absolute; right: 1.8cqw; bottom: 0.8cqw; font-size: 4cqw; font-weight: 800; text-shadow: 0 1px 0.125rem rgba(0, 0, 0, 0.8),
-  0 0 0.125rem rgba(0, 0, 0, 0.8); }
+.wish-qty { position: absolute; right: 1.8cqw; bottom: 0.8cqw; font-size: 4cqw; font-weight: 800; }
 .wish-cost { display: flex; align-items: center; justify-content: center; gap: 2.4cqw; font-size: 4.3cqw; font-weight: 800; }
 .wish-cost span { display: inline-flex; align-items: center; gap: 0.6cqw; }
 .wish-cost img { width: 6.6cqw; height: 6.6cqw; object-fit: contain; }
@@ -1248,7 +1261,7 @@
 .dish small { font-size: 0.65625rem; line-height: 1.25; color: var(--text-muted); }
 .dish-ingredients { display: flex; gap: 0.375rem; justify-content: center; margin: 0.125rem 0; }
 .dish-ingredient { position: relative; width: 1.875rem; height: 1.875rem; border: 0.09375rem dashed rgba(255, 255, 255, 0.55); border-radius: 0.375rem; display: flex; align-items: center; justify-content: center; font-size: 0.6875rem; font-weight: 800; color: rgba(255, 255, 255, 0.7); }
-.dish-ingredient i { position: absolute; right: -4px; bottom: -6px; font-style: normal; font-size: 0.65625rem; color: #fff; text-shadow: 0 1px 0.125rem #000; }
+.dish-ingredient i { position: absolute; right: -4px; bottom: -6px; font-style: normal; font-size: 0.65625rem; color: #fff; }
 .dish-line { display: flex; gap: 0.5rem; justify-content: center; }
 .dish-points { display: inline-flex; align-items: center; gap: 0.125rem; font-size: 0.75rem; font-weight: 800; }
 .dish-points img { width: 1.125rem; height: 1.125rem; object-fit: contain; }

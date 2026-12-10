@@ -8,8 +8,11 @@ export const INVITE_LISTS: InviteList[] = ['special', 'ordinary', 'open'];
 
 // What the row shows. Ready and Over cap are worked out from the power and the cap; the
 // others are set by the transfer manager or an admin.
-export type InviteStatus = 'ready' | 'over' | 'sent' | 'transferred' | 'rejected' | 'expired';
-export const INVITE_STATUSES: InviteStatus[] = ['ready', 'over', 'sent', 'transferred', 'rejected', 'expired'];
+// not_ready (Roxanne, 9 Dec): set by hand for someone who cannot transfer now on their side, like not enough passes
+// ("they don't meet the conditions ... so not ready on their side"); someone who could and chose not to, postponing
+// included, is rejected.
+export type InviteStatus = 'ready' | 'over' | 'not_ready' | 'sent' | 'transferred' | 'rejected' | 'expired';
+export const INVITE_STATUSES: InviteStatus[] = ['ready', 'over', 'not_ready', 'sent', 'transferred', 'rejected', 'expired'];
 
 export interface InviteTroop { tier: number; fc: number }
 
@@ -19,7 +22,7 @@ export interface Invite {
   playerId: string;
   list: InviteList;
   position: number;
-  setStatus: 'sent' | 'transferred' | 'rejected' | 'expired' | null;
+  setStatus: 'not_ready' | 'sent' | 'transferred' | 'rejected' | 'expired' | null;
   transferredAt: string | null;
   // When the game's copy on this row was read.
   gameReadAt: string | null;
@@ -169,7 +172,11 @@ export function capOf(transfer: Transfer | undefined, generation: number | null)
 }
 
 // A special invite is not held to the cap.
-export function statusOf(invite: Invite, cap: number | null): InviteStatus {
+// arrived: the player is already in our state, so they transferred, whatever was set by hand (Roxanne, 9 Dec: "If
+// people from the transfer list are already in 1458, it means they transferred, so the status should automatically
+// be updated"; "If they're in 1458, it cannot be rejected").
+export function statusOf(invite: Invite, cap: number | null, arrived = false): InviteStatus {
+  if (arrived) return 'transferred';
   if (invite.setStatus) return invite.setStatus;
   if (invite.list !== 'special' && cap !== null && invite.power !== null && invite.power > cap) return 'over';
   return 'ready';

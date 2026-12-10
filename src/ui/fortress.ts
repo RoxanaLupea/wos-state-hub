@@ -2,7 +2,7 @@
 // alliances down and reward items across.
 import './fortress.css';
 import './pages.css';
-import { fortRewardOf, isBuffItem, itemLabel, itemName } from '../data/catalog.ts';
+import { fortRewardOf, isBuffItem, itemLabel, itemName, itemShortName } from '../data/catalog.ts';
 import { PIN_ICON } from './edit-forms.ts';
 import type { FortReward } from '../data/catalog.ts';
 import { allianceById } from '../data/alliances.ts';
@@ -13,7 +13,9 @@ import {
 import { shortDayText } from './day-names.ts';
 import { escapeForPage } from './escape.ts';
 import { rewardAmount } from './reward-amount.ts';
-import { itemImageUrl } from './event-icon.ts';
+import { imageUrl, itemImageUrl } from './event-icon.ts';
+import { gameName, type FoundPlayer } from './player-search.ts';
+import { pictureOf } from './player-profile.ts';
 import { colorWithAlpha, hexToRgb } from './colors.ts';
 import type { FortAssignment, RallyLead } from '../data/forts.ts';
 import type { Alliance } from '../data/alliances.ts';
@@ -173,15 +175,14 @@ export function phaseHead(
 // "Season N • Phase N" under the tabs, over every fortress, four to a line, and the
 // strongholds on a line of their own. A building shows
 // the game's name for the fort, its reward in its tile with the amount and the reward's
-// name on two lines, and the alliance its reward counts for. Academies are not shown:
-// a fort an academy holds counts for its main alliance.
+// name on two lines, and the alliance that holds it, an academy as itself (Roxanne, 9 Dec:
+// "main is 1ST and academy is 1st").
 export function fortressBoard(options: FortressBoardOptions): string {
   const mainHolderOf = (assignments: FortAssignment[]) => {
     const holders = new Map<string, Alliance>();
     for (const one of assignments) {
       const holder = allianceById(one.allianceId);
-      const main = holder?.mainAllianceId ? allianceById(holder.mainAllianceId) ?? holder : holder;
-      if (main) holders.set(one.fort, main);
+      if (holder) holders.set(one.fort, holder);
     }
     return holders;
   };
@@ -202,7 +203,7 @@ export function fortressBoard(options: FortressBoardOptions): string {
       (main ? ` style="${bannerStyle(main)}"` : '') + `>${escapeForPage(main ? main.tag : '—')}</span>`;
     const was = `<span class="fort-spot-tag was${before ? ' held' : ''}"` +
       (before ? ` style="${bannerStyle(before)}"` : '') + `>${escapeForPage(before ? before.tag : '—')}</span>`;
-    return `<article class="fort-spot${changed ? ' changed' : ''}">` +
+    return `<article class="fort-spot${changed ? ' changed' : ''}${options.showsAlliances ? '' : ' no-alliance'}">` +
       `<span class="fort-spot-name">${escapeForPage(shortName)}</span>` +
       (reward ? namedReward(reward, 'fort-spot-reward') : '') +
       (!options.showsAlliances ? ''
@@ -230,7 +231,8 @@ export function fortressBoard(options: FortressBoardOptions): string {
 export interface SeasonTableOptions {
   // While planning, over both sides: the drafts and a plan's places (planPlaces), so the Season panels and the totals
   // drop together (Roxanne, 8 Dec: "I need the totals to also be lower, like the whole thing to drop lower").
-  placesRow?: string;
+  // While planning with a draft open: the places' pickers, shown above the totals.
+  places?: string;
   seasonNumber: number;
   seasonStart: number;
   // This season's holders only.
@@ -241,6 +243,8 @@ export interface SeasonTableOptions {
   editing: InPlaceEditing | null;
   // False for a guest: the rewards only, with no alliance slot under them (Roxanne, 7 Dec).
   showsAlliances: boolean;
+  // The way back to the season being played, on a phone (wayBackTab), or ''.
+  wayBack?: string;
 }
 
 // The whole season at once, laid out the way the sheet is: every fort down the side,
@@ -267,8 +271,9 @@ function seasonCell(options: SeasonTableOptions, held: Map<string, FortAssignmen
   const isNow = phase === options.playedPhase;
   const one = held.get(fort + '|' + phase);
   const holder = one ? allianceById(one.allianceId) : undefined;
-  // Academies are not shown: a fort an academy holds counts for its main alliance.
-  const main = holder?.mainAllianceId ? allianceById(holder.mainAllianceId) ?? holder : holder;
+  // A building reads as whoever holds it, an academy as itself (1st, dvl), never as its main alliance (Roxanne, 9 Dec:
+  // "didn't we say main is 1ST and academy is 1st?"); only the totals count an academy for its main.
+  const main = holder;
   const reward = fortRewardOf(fort, phase, battleDayOf(options.seasonStart, phase));
   return `<td class="${isNow ? 'now' : ''}">` +
     `<div class="fort-spot${options.editing ? ' editable' : ''}"` + editingAttributes(options.editing, phase, fort) + '>' +
@@ -300,13 +305,12 @@ export function seasonTable(options: SeasonTableOptions): string {
 
   const lastBattleDay = battleDayOf(options.seasonStart, FORT_PHASES);
   return '<section class="fort-board fort-season">' +
+    // The Season tab names the season, so no title row: the dates and Edit, and a swipe changes the season, as on
+    // Phase (Roxanne, 10 Dec: "We're displaying the season at the top, so no need for the season thingy").
     '<div class="fort-season-head">' +
-    `<button type="button" class="icon-button fort-step" data-fortress-step="-${FORT_PHASES}" aria-label="Previous season">${STEP_LEFT}</button>` +
-    `<div class="fort-season-title${options.playedPhase ? ' now' : ''}">` +
-    `<h2 class="fort-phase-title">Season ${options.seasonNumber}${options.pencil}</h2>` +
-    `<span>${escapeForPage(shortDayText(options.seasonStart) + ' – ' + shortDayText(lastBattleDay))}</span></div>` +
-    `<button type="button" class="icon-button fort-step" data-fortress-step="${FORT_PHASES}" aria-label="Next season">${STEP_RIGHT}</button>` +
-    '</div>' + paintPalette(options.editing) +
+    `<span class="fort-season-days">${escapeForPage(shortDayText(options.seasonStart) + ' – ' + shortDayText(lastBattleDay))}</span>` +
+    options.pencil +
+    '</div>' + (options.wayBack ?? '') + paintPalette(options.editing) +
     '<table class="fort-grid">' +
     `<thead><tr><th></th>${headings}</tr></thead>` +
     '<tbody>' + line + FORT_NAMES.filter(fort => !isStronghold(fort)).map(row).join('') +
@@ -421,19 +425,20 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
     `<th class="${phase === options.playedPhase ? 'now' : ''}">` +
     `<button type="button" class="fort-phase-open" data-fortress-phase-day="${battleDayOf(options.seasonStart, phase)}">` +
     `Phase ${phase}</button></th>`).join('');
-  const panel = (kind: string, buildings: string[]) => {
-    const rows = buildings.map(fort =>
-      `<tr><th class="fort-row-name">${(isStronghold(fort) ? 'SH' : 'F') + fort.replace(/^\D+/, '')}</th>` +
-      phases.map(phase => seasonCell(options, held, fort, phase)).join('') + '</tr>').join('');
-    return `<section class="fp ${kind}"><table class="fort-grid"><colgroup><col class="fp-name-column">` +
-      '<col>'.repeat(FORT_PHASES) + `</colgroup><thead><tr><th class="fp-corner"></th>${headings}</tr></thead>` +
-      `<tbody>${rows}</tbody></table></section>`;
-  };
+  // One simple table for the whole season, as the planning spreadsheet was: the 12 forts, then the 4 strongholds
+  // under a line, with a plain row of phases above (Roxanne, 9 Dec: "forts and strongholds in the same table without
+  // the solid header, just a simple table"; "we need to be able to plan for the entire season, and having all the
+  // forts in the same table and seeing all of them is important").
+  const rowsOf = (buildings: string[]) => buildings.map(fort =>
+    `<tr><th class="fort-row-name">${(isStronghold(fort) ? 'SH' : 'F') + fort.replace(/^\D+/, '')}</th>` +
+    phases.map(phase => seasonCell(options, held, fort, phase)).join('') + '</tr>').join('');
   const distribution = '<div class="fp-side distribution">' + paintPalette(options.editing) +
-    panel('purple', FORT_NAMES.filter(fort => !isStronghold(fort))) + panel('gold', FORT_NAMES.filter(isStronghold)) +
-    '</div>';
+    '<section class="fp season-whole"><table class="fort-grid"><colgroup><col class="fp-name-column">' +
+    '<col>'.repeat(FORT_PHASES) + `</colgroup><thead><tr><th class="fp-corner"></th>${headings}</tr></thead>` +
+    `<tbody>${rowsOf(FORT_NAMES.filter(fort => !isStronghold(fort)))}</tbody>` +
+    `<tbody class="fp-strongholds">${rowsOf(FORT_NAMES.filter(isStronghold))}</tbody></table></section></div>`;
 
-  // The totals: the alliance tags down the side, under "F" or "SH", one column per reward, the tile only.
+  // The totals: the alliance tags down the side, under "Fort" or "SH", one column per reward, the tile only.
   const totalsPanel = (kind: string, corner: string, built: Matrix) => {
     if (!built.rows.length) return '';
     const { headings: rewardHeads, rows } = matrixParts(built);
@@ -441,17 +446,19 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
       '<col>'.repeat(built.items.length) + '</colgroup>' +
       `<thead><tr><th class="alliance-column">${corner}</th>${rewardHeads}</tr></thead><tbody>${rows}</tbody></table></section>`;
   };
-  const totals = options.showsAlliances
-    ? '<div class="fp-side totals">' +
-      totalsPanel('purple', 'F', buildMatrix(options.assignments, options.seasonStart, false)) +
-      totalsPanel('gold', 'SH', buildMatrix(options.assignments, options.seasonStart, true)) + '</div>'
+  // The side panel: while planning with a draft open the places' pickers come first, above the totals, so the table
+  // is never pushed down (Roxanne, 9 Dec).
+  const panels = options.showsAlliances
+    ? totalsPanel('purple', 'Fort', buildMatrix(options.assignments, options.seasonStart, false)) +
+      totalsPanel('gold', 'SH', buildMatrix(options.assignments, options.seasonStart, true))
     : '';
+  const totals = options.places || panels ? `<div class="fp-side totals">${options.places ?? ''}${panels}</div>` : '';
 
-  // Without totals (nothing published, or a guest) the Season panels sit in the middle (Roxanne, 8 Dec).
+  // Without totals (nothing published, or a guest) the Season panel sits in the middle (Roxanne, 8 Dec).
   return `<div class="season-merge${totals ? '' : ' alone'}">` +
     `<div class="fp-head distribution"><span class="fp-title">Reward distribution</span>${options.pencil}</div>` +
     (totals ? '<div class="fp-head totals"><span class="fp-title">Alliance season totals</span></div>' : '') +
-    (options.placesRow ? `<div class="fp-planning">${options.placesRow}</div>` : '') + distribution + totals + '</div>';
+    distribution + totals + '</div>';
 }
 
 // A generic plan's places while it is edited (Roxanne, 8 Dec): each main place and each extra with the site's dropdown
@@ -470,23 +477,34 @@ export function planPlaces(places: Record<string, string>, names: string[], alli
 // holds, by joining that alliance and coming back; their own alliance's comes on its own. A main (castle) lead takes 2,
 // a junior (turret) lead 1. One block per buff fort: its buff, the alliance to join, the time left, and the leads who
 // go there. Empty when no lead has to move, and the phase then sits in the middle on its own.
+// Each block (Roxanne, 8 Dec): the holding alliance's logo, three lines beside it (its name, the fort, the buff's
+// short name), the time left and the buff's small tile on the right; under it the leads as the Foundry's members'
+// row (picture, [TAG]Name, and how many buffs they take where the members have their points), two beside each other
+// on a computer.
 export interface LeadBuffsOptions {
   phase: number;
   battleDay: number;
   assignments: FortAssignment[];
   leads: RallyLead[];
+  // The state's players from the game rosters, for each lead's picture; null until they are read.
+  players: FoundPlayer[] | null;
   now: number;
 }
 
-// The earliest a fort's rewards can run out: the battle, a 1 minute rally, a 2 minute march, 30 minutes held until it
-// is protected, then 24 hours (notes/pages/fortress.md).
-const EARLIEST_EXPIRY_MINUTES = 1 + 2 + 30 + 24 * 60;
+// A fort's buff runs for 24 hours, counted from 35 minutes after its battle (Roxanne, 9 Dec: "then 35 min").
+const BUFF_STARTS_AFTER_MINUTES = 35;
+const BUFF_LASTS_MINUTES = 24 * 60;
 
 function timeLeftText(battleDay: number, battleTimeUtc: string | null, now: number): string {
   if (!battleTimeUtc) return '';
   const [hours, minutes] = battleTimeUtc.split(':').map(Number);
   if (Number.isNaN(hours)) return '';
-  const expires = battleDay * 86400000 + ((hours * 60 + (minutes || 0)) + EARLIEST_EXPIRY_MINUTES) * 60000;
+  const battle = battleDay * 86400000 + (hours * 60 + (minutes || 0)) * 60000;
+  // The timer shows from 35 minutes after the battle and counts down 24 hours (Roxanne, 9 Dec: "We won't display a
+  // timer before", "we only display it after 30 minutes from the battle with a 24h countdown", then "35 min").
+  const starts = battle + BUFF_STARTS_AFTER_MINUTES * 60000;
+  if (now < starts) return '';
+  const expires = starts + BUFF_LASTS_MINUTES * 60000;
   const left = Math.floor((expires - now) / 60000);
   if (left <= 0) return '<span class="lb-time">Expired</span>';
   const days = Math.floor(left / 1440);
@@ -495,6 +513,7 @@ function timeLeftText(battleDay: number, battleTimeUtc: string | null, now: numb
 }
 
 export function leadBuffsCard(options: LeadBuffsOptions): string {
+  const pictureById = new Map((options.players ?? []).map(player => [player.id, player.avatar]));
   const blocks = FORT_NAMES.filter(fort => !isStronghold(fort)).map(fort => {
     const reward = fortRewardOf(fort, options.phase, options.battleDay);
     const held = options.assignments.find(one => one.fort === fort);
@@ -506,19 +525,24 @@ export function leadBuffsCard(options: LeadBuffsOptions): string {
     if (!going.length) return '';
     const leadRows = going.map(lead => {
       const home = allianceById(lead.allianceId);
-      return `<span class="lb-lead">${escapeForPage(lead.inGameName)}` +
-        (home ? `<span class="lb-from">${escapeForPage(home.tag)}</span>` : '') + '</span>' +
-        `<b>×${lead.tier === 'castle' ? 2 : 1}</b>`;
+      return '<span class="lb-lead">' +
+        `<span class="pic">${pictureOf(pictureById.get(lead.inGameId) ?? null, lead.inGameName)}</span>` +
+        `<span class="name">${gameName({ name: lead.inGameName, alliance: home?.tag ?? null })}</span>` +
+        `<b>×${lead.tier === 'castle' ? 2 : 1}</b></span>`;
     }).join('');
-    const pill = `<span class="fort-spot-tag held" style="${bannerStyle(holder)}">${escapeForPage(holder.tag)}</span>`;
-    return '<div class="lb-group"><div class="lb-head">' + drawnReward(reward) +
-      `<div class="lb-what"><span class="lb-join">Join ${pill}</span>` +
-      `<span class="lb-item">Fort ${fort.replace(/^\D+/, '')} · ${escapeForPage(itemName(reward.itemId))}</span></div>` +
-      timeLeftText(options.battleDay, held.battleTimeUtc, options.now) + '</div>' +
+    // The alliance's logo, or its tag in the logo's place until it has one (as on My alliance).
+    const logo = holder.logoFile
+      ? `<img src="${imageUrl('alliances/' + holder.logoFile.replace(/\.png$/, ''))}" alt="">`
+      : `<span style="${bannerStyle(holder)}">${escapeForPage(holder.tag)}</span>`;
+    return `<div class="lb-group"><div class="lb-head"><span class="lb-logo">${logo}</span>` +
+      `<div class="lb-what"><span class="lb-alliance">${escapeForPage(holder.name)}</span>` +
+      `<span class="lb-item">Fort ${fort.replace(/^\D+/, '')}</span>` +
+      `<span class="lb-item">${escapeForPage(itemShortName(reward.itemId))}</span></div>` +
+      timeLeftText(options.battleDay, held.battleTimeUtc, options.now) + drawnReward(reward) + '</div>' +
       `<div class="lb-leads">${leadRows}</div></div>`;
   }).join('');
   if (!blocks) return '';
   return '<div class="fort-phase-card glass lead-buffs"><h2 class="fort-phase-title"><span class="fort-phase-text">' +
-    `<span>Lead buffs</span><small>Phase ${options.phase}</small></span></h2>` +
+    '<span>Buffs to collect from</span></span></h2>' +
     `<div class="lb-body">${blocks}</div></div>`;
 }

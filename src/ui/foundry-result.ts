@@ -7,7 +7,7 @@ import './foundry-result.css';
 import { escapeForPage } from './escape.ts';
 import { timeField } from './time-field.ts';
 import { pictureOf } from './player-profile.ts';
-import { playerSearchField, type FoundPlayer } from './player-search.ts';
+import { gameName, playerSearchField, type FoundPlayer } from './player-search.ts';
 
 // The battle mail's rows: our value, the row's name, theirs. Keys are the result's details.
 export const FOUNDRY_RESULT_ROWS: [string, string, string][] = [
@@ -136,10 +136,6 @@ function writtenPlayer(written: string, id: string, avatar: string): FoundPlayer
   if (!written) return null;
   const match = /^\[([^\]]+)\](.*)$/.exec(written);
   return { id: id || written, name: match ? match[2] : written, alliance: match ? match[1] : null, avatar: avatar || null };
-}
-
-function gameName(player: FoundPlayer): string {
-  return `${player.alliance ? `<i>[${escapeForPage(player.alliance)}]</i>` : ''}${escapeForPage(player.name)}`;
 }
 
 // The legion's members and their Personal Arsenal Points (the accepted mockup's Members, folded

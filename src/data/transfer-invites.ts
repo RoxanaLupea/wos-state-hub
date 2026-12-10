@@ -30,7 +30,7 @@ function toInvite(row: Record<string, unknown>, onSite: Set<string>): Invite {
     playerId,
     list: (INVITE_LISTS as string[]).includes(String(row.list)) ? row.list as InviteList : 'ordinary',
     position: Number(row.position) || 0,
-    setStatus: ['sent', 'transferred', 'rejected', 'expired'].includes(status) ? status as Invite['setStatus'] : null,
+    setStatus: ['not_ready', 'sent', 'transferred', 'rejected', 'expired'].includes(status) ? status as Invite['setStatus'] : null,
     transferredAt: row.transferred_at ? String(row.transferred_at) : null,
     gameReadAt: row.game_read_at ? String(row.game_read_at) : null,
     groupNumber: numberOrNull(row.group_number),

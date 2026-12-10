@@ -14,6 +14,15 @@
   background: rgba(24, 30, 43, 0.94); -webkit-backdrop-filter: blur(1rem); backdrop-filter: blur(1rem);
   border-bottom: 1px solid rgba(255, 255, 255, 0.10);
 }
+/* The preview copy's mark (Roxanne, 8 Dec): a small tab hanging from the top of the screen above the logo, in the
+   open section's colour like the way-back tab. Only the preview has it (shell.ts). */
+.preview-mark {
+  position: absolute; top: 0; left: 0.75rem; padding: 0 0.5rem 0.125rem; border-radius: 0 0 0.375rem 0.375rem;
+  background: var(--section); color: var(--section-ink, #1C2333); pointer-events: none;
+  font-size: 0.5625rem; font-weight: 800; letter-spacing: 0.12em; line-height: 1.15; text-transform: uppercase;
+}
+/* On a computer the logo sits closer to the top, so the tab is a little thinner and never touches it. */
+@media (min-width: 1000px) { .preview-mark { left: 1.5rem; padding-top: 1px; padding-bottom: 0; line-height: 1; } }
 .top-bar #meButton { min-height: 2.25rem; padding: 0 0.75rem; }
 /* The picture of the game account the person is on, before its name; the same pictures
    in the menu under the name. */
@@ -43,9 +52,20 @@
   .top-bar .icon-button { width: 2.125rem; height: 2.125rem; }
   .top-bar [data-page="player"], .top-bar .me-button { min-height: 2.125rem; padding: 0 0.625rem; border-radius: 0.625rem; font-size: 0.875rem; }
   .me-button { max-width: min(7.5rem, 100%); overflow: hidden; }
-  .me-button .me-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .me-button .me-name { display: block; overflow: hidden; overflow: clip visible; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
   /* The sections reach the band's lower edge, so the open one's line sits on it. */
   .top-bar { padding-bottom: 0; }
+  /* The bar is the page's frame and nothing under it shows through (owner, 25 Nov; Roxanne, 8 Dec: "we can see the
+     calendar when we scroll and the top bar is not from edge to edge on the phone"). Behind its tone, and inside the
+     open section's cutout, lies the page's own background, the piece of it that is behind the bar (tokens.css,
+     --page-at), so its shades move with the page; over that the
+     bar's tone with its cutout (main.ts drawTopBarCutout), from edge to edge and down to the bar's lower line. */
+  .top-bar { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .top-bar::before, .top-bar::after { content: ''; position: absolute; inset: 0 0 -1px; z-index: -1; pointer-events: none; }
+  .top-bar::before { background-color: var(--page-color); background-image: var(--page-background);
+    background-attachment: var(--page-attachment); background-size: var(--page-tile-size); background-repeat: var(--page-repeat);
+    background-position: var(--page-at, 0 0); }
+  .top-bar::after { background: var(--top-bar-cutout, rgba(24, 30, 43, 0.94)) left top / 100% 100% no-repeat; }
   .main-nav .nav-tab { min-height: 1.75rem; padding: 0 0.625rem 0.1875rem; border-radius: 0.5625rem; font-size: 0.9375rem; }
 }
 /* Phones narrower than 390 px: the logo and the clock get smaller with the screen
@@ -115,11 +135,19 @@
   border-radius: 0.75rem; border: none; background: transparent; color: var(--text-muted); font-weight: 700;
 }
 /* The open section is marked by its logo and full name in its own colour, with a line
-   under it on the band's lower edge. */
+   under it on the band's lower edge. A section that is not open keeps its logo for the computer's bar. */
+/* On every screen (the phone too, her words 8 Dec): a section that is not open shows only its logo, the open one its
+   logo and full name inside the cutout, with no line of its own under it. */
+.nav-logo { display: none; }
+.nav-tab:not([aria-current="page"]) .nav-logo { display: inline-flex; }
+.nav-tab:not([aria-current="page"]) .nav-logo + .nav-name { display: none; }
+.nav-logo .event-icon, .nav-logo svg { width: 1.375rem; height: 1.375rem; object-fit: contain; flex: none;
+  filter: drop-shadow(1px 0.125rem 0.125rem rgba(0, 0, 0, 0.55)); }
+.nav-tab[aria-current="page"] { box-shadow: none !important; }
 .nav-tab[aria-current="page"] { gap: 0.4375rem; color: var(--section); font-weight: 800; border-radius: 0; box-shadow: inset 0 -2px 0 var(--section); }
-/* The word written as it is, in "State TRANSFER", "FORTRESS Battles" and "Frostdragon
-   TYRANT", is in the section's second colour. */
-.nav-tab[aria-current="page"] .nav-second-word { color: var(--section-second); }
+/* The word written as it is, in "Event CALENDAR", "Fortress BATTLES", "State TRANSFER" and "Frostdragon
+   TYRANT", is white. */
+.nav-tab[aria-current="page"] .nav-second-word { color: #FFFFFF; } /* pure white (Roxanne, 8 Dec: "i need it white") */
 .nav-tab[aria-current="page"] .event-icon { width: 1.625rem; height: 1.625rem; object-fit: contain; flex: none;
   filter: drop-shadow(1px 0.125rem 0.125rem rgba(0, 0, 0, 0.55)); }
 
@@ -174,7 +202,9 @@
 @media (max-width: 999px) {
   .page > .toolbar { display: flex; align-items: center; gap: 0.875rem; margin-top: -8px; padding: 0.5rem 0.875rem 0.625rem;
     position: sticky; top: var(--top-bar-height, 0px); z-index: 6; }
-  .page > .toolbar.stuck { background-color: var(--page-color); background-image: var(--page-background); background-attachment: fixed; }
+  .page > .toolbar.stuck { background-color: var(--page-color); background-image: var(--page-background);
+    background-attachment: var(--page-attachment); background-size: var(--page-tile-size); background-repeat: var(--page-repeat);
+    background-position: var(--page-at, 0 0); }
   .toolbar-month, .toolbar-views { display: contents; }
   .step-head { order: 1; margin-right: auto; min-width: 0; }
   .page > .toolbar .period-title { font-size: 1.125rem; }
@@ -327,7 +357,7 @@
 @media (hover: hover) { .account-choice:hover, .account-menu-item:hover { background: rgba(255, 255, 255, 0.08); } }
 .account-choice-text { display: flex; flex-direction: column; min-width: 0; }
 .account-choice-kind { font-size: 0.625rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
-.account-choice-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-choice-name { overflow: hidden; overflow: clip visible; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
 .account-menu-plus { flex: none; width: 1.875rem; text-align: center; font-size: 1.25rem; font-weight: 600; color: var(--text-muted); }
 .account-menu-item.danger { color: var(--danger); }
 /* SvS availability: its answer under it, smaller (3 Dec). */
@@ -348,6 +378,15 @@
   .nav-tab[aria-current="page"] .event-icon { width: 1.625rem; height: 1.625rem; }
   .top-bar #meButton { min-height: 2.375rem; }
   .period-title { font-size: 1.25rem; }
+
+  /* The sections on a computer (Roxanne, 8 Dec, from pictures): a section that is not open shows only its logo, the
+     open one its logo and full name; the logos stand on the site logo's lower edge, each name centred on its logo.
+     The open section is a hole in the bar, the special events card's cutout, with the bar's lower line running
+     round it (main.ts, drawTopBarCutout), so it has no line of its own under its name. */
+  .nav-logo .event-icon, .nav-logo svg { width: 1.625rem; height: 1.625rem; }
+  .main-nav .nav-tab { padding-top: 0.625rem; }
+  body::before { background: var(--top-bar-band, rgba(255, 255, 255, 0.05)) left top / 100% 100% no-repeat;
+    border-bottom: var(--top-bar-line, 1px solid rgba(255, 255, 255, 0.10)); }
 }
 /* The name on the account button in the site's font, not the browser's own for buttons. */
 .me-button { font-family: inherit; }
@@ -409,22 +448,29 @@
 }
 
 /* ---------- The rows under the top bar, every page (Roxanne, 7 Dec; layout.md) ---------- */
-/* On a computer: the tabs row right under the top bar, as tall as a tab (2.25rem), the tabs' text 1rem in from
+/* On a computer: the tabs row right under the top bar, as tall as a tab (2.25rem), the tabs' text starting on
    column 1; a title row (2.75rem) where a page has a title, the title in the tabs' type in the section's colour.
    Every control in these rows is the calendar's size: 2rem tall, 0.9375rem bold, 0.75rem apart (her: "make the
    filters and buttons the same size ... and place them in the same spot"; same means every one, everywhere). */
 @media (min-width: 1000px) {
   .app > .page { padding-top: 0; }
-  .section-nav { margin: 0; padding: 0 0 0 0.875rem; }
+  .section-nav { margin: 0; padding: 0; }
   .section-side { height: 2.25rem; min-height: 2.25rem; align-items: center; column-gap: 0.75rem; }
   .section-side > :not(.section-tabs) { column-gap: 0.75rem; }
-  /* The open tab grows by 12%: 0.125rem above and below keeps it inside the row. */
-  .section-tabs { gap: 1.25rem; margin-left: 0; padding: 0.125rem 0.75rem 0.125rem 0; }
+  /* The open tab grows by 12%: 0.125rem above and below keeps it inside the row, and 0.75rem of room on its left,
+     taken back by the margin so the tabs stay where they were, keeps the first tab's first letter whole (Roxanne,
+     9 Dec: "alliances is cut"). */
+  .section-tabs { gap: 1.25rem; margin-left: -0.875rem; padding: 0.125rem 0.75rem; }
+  /* The tabs' words start on column 1, where the cards start (Roxanne, 9 Dec: "Can we start all of them at the same
+     column?"; the margin above takes back the tab's own 0.125rem). The first tab grows from its left edge, so its word
+     stays on the column when it is the open one. */
+  .section-tabs > .section-tab:first-child { transform-origin: left center; }
   /* The tabs' and titles' words keep one size on every page and every screen (Roxanne, 8 Dec). */
   .section-tab { padding: 0.25rem 0.125rem; font-size: 0.875rem; border-bottom-width: 0.125rem; }
 
-  /* The title row: the calendar's toolbar. */
-  .page > .toolbar { height: 2.75rem; min-height: 2.75rem; padding: 0 0 0 1rem; align-items: center; column-gap: 0.75rem; }
+  /* The title row: the calendar's toolbar. Its title starts on column 1, like the tabs and the cards (Roxanne, 9 Dec:
+     "Titles start at the same column too"). */
+  .page > .toolbar { height: 2.75rem; min-height: 2.75rem; padding: 0; align-items: center; column-gap: 0.75rem; }
   .page > .toolbar > * { column-gap: 0.75rem; }
   .page > .toolbar .period-title { font-size: 0.875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
     color: var(--section); line-height: 1; }
@@ -478,4 +524,48 @@
   .prediction-side .next-transfer-tab, .fort-phase-side .next-transfer-tab, .inv .lhead .next-transfer-tab { width: 4.5rem; min-height: 1.875rem;
     padding: 0; justify-content: center; top: calc(100% + 1.25rem); font-size: 0.75rem;
     box-shadow: 0 0.375rem 1.125rem rgba(0, 0, 0, 0.35); }
+}
+
+/* ---------- The page arrows and the way back, one rule for every page (Roxanne, 8 Dec) ----------
+   "Put them in the middle of the screen and leave them there vertically ... Make one single consistent fix for arrows on
+   state transfer, Fortress Battle, and event calendar." On a computer: each arrow stands in the middle of the arrows'
+   column (--arrow-middle, tokens.css) and in the middle of the screen's height, whatever the page under it does; the
+   way back hangs under its arrow, centred on the same column. This rule wins over each page's own placing. */
+@media (min-width: 1000px) {
+  .step-head .step-controls > .step-arrow, .fort-phase-side, .prediction-side {
+    position: fixed !important; top: 50% !important; bottom: auto !important; z-index: 30;
+    transform: translate(-50%, -50%) !important; }
+  .fort-phase-side, .prediction-side { width: auto !important; }
+  .step-head .step-controls > .step-arrow:first-child, .fort-phase-side.left, .prediction-side.left {
+    left: var(--arrow-middle) !important; right: auto !important; }
+  .step-head .step-controls > .step-arrow:last-child, .fort-phase-side.right, .prediction-side.right {
+    left: calc(100vw - var(--arrow-middle)) !important; right: auto !important; }
+  .fort-phase-side .next-transfer-tab, .prediction-side .next-transfer-tab {
+    position: absolute !important; top: calc(100% + 1.25rem) !important; bottom: auto !important; left: 50% !important;
+    right: auto !important; transform: translateX(-50%) !important; }
+  .step-head .next-transfer-tab.step-way-back, .page[data-section="transfers"] .inv .lhead .next-transfer-tab:not(.in-card *) {
+    position: fixed !important; z-index: 30; top: calc(50% + 1.125rem + 1.25rem) !important; bottom: auto !important;
+    transform: translateX(-50%) !important; width: 4.5rem; min-height: 1.875rem; padding: 0; justify-content: center; font-size: 0.75rem;
+    box-shadow: 0 0.375rem 1.125rem rgba(0, 0, 0, 0.35); }
+  .step-head .next-transfer-tab.on-left, .page[data-section="transfers"] .inv .lhead .next-transfer-tab.on-left:not(.in-card *) {
+    left: var(--arrow-middle) !important; right: auto !important; }
+  .step-head .next-transfer-tab.on-right { left: calc(100vw - var(--arrow-middle)) !important; right: auto !important; }
+}
+
+/* ---------- The top bar and the row under it stay in place, on every page and screen (Roxanne, 8 Dec) ----------
+   Her "Yes, let's fix them". On a computer the window never scrolls (the app and the page are boxes of the window's
+   height; what is taller scrolls inside its own part), so the top bar and the row under it already stay. On the phone
+   the window scrolls: the top bar and the Calendar's row were held already, and the other pages' row of tabs and
+   controls is held under the top bar the same way, taking the page's tone once it is held (main.ts, holdDayNames). */
+@media (max-width: 999px) {
+  .page > .section-nav { position: sticky; top: var(--top-bar-height, 0px); z-index: 6; }
+  /* Held, the row is its text only: behind it lies the piece of the page's own background that is there (tokens.css,
+     --page-at), and what scrolls up fades out in the 1.5rem under it instead of being cut at a line (Roxanne, 9 Dec:
+     "only the tabs should fixed, the text stays fixed, the other text dissapears before that point but the backgrou
+     should scroll"; behind the tabs "only the pages own background"). */
+  .page > .section-nav.stuck::after { content: ''; position: absolute; inset: 0 0 -1.5rem; z-index: -1; pointer-events: none;
+    background-color: var(--page-color); background-image: var(--page-background);
+    background-attachment: var(--page-attachment); background-size: var(--page-tile-size); background-repeat: var(--page-repeat);
+    background-position: var(--page-at, 0 0);
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 1.5rem), transparent); mask-image: linear-gradient(#000 calc(100% - 1.5rem), transparent); }
 }

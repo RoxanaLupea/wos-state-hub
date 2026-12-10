@@ -826,8 +826,10 @@ function packsFold(eventTypeId: string, only: PackChoice = {}): string {
     const layout = count <= 6 ? 'side' : count <= 10 ? 'rows' : 'tall';
     const gemsBeside = (count === 9 || layout === 'tall') && Boolean(gems);
     const tiles = gemsBeside || !gems ? ordered : [gems].concat(ordered);
-    // A pack of 5 has them on one line (Roxanne, 30 Nov: "Let's see how 5 on a line looks for 5", then "Yes").
-    let perLine = count === 5 ? 5 : layout === 'side' ? 3 : count <= 9 || layout === 'tall' ? 4 : 5;
+    // At most 4 on a line, so the limit and the price keep their room on the right of every card (Roxanne, 9 Dec, on
+    // the 5x2 packs cut on the laptop: "do we need to make 4 the max and show 3 rows?", then "ok, do it"): a pack of 5
+    // is 3 and 2 like the other small packs, a pack of 10 is 4, 4 and 2.
+    let perLine = layout === 'side' ? 3 : 4;
     const lines: RewardRow[][] = [];
     // A custom chest, 3 by 2 as in the game: the three "+" slots on top, the fixed rewards under them. A slot opens the
     // choices in the site's pop-up; the picks fill the slots, each with the swap mark (Roxanne, 2 Dec: "3x2 and instead
@@ -1141,6 +1143,7 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
       }
       let to = rows.findIndex(row =>
         row.openingPartKey === part.occurrence.key && row.openingEnd === opening.end);
+      if (to === -1) to = rows.findIndex(row => !row.isSideRow && row.minute === opening.end);
       if (to === -1) to = rows.findIndex((row, index) => index > from && row.minute >= opening.end);
       if (to === -1) to = rows.length - 1;
       return { from, to };
@@ -1178,6 +1181,10 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
     const span = column0.spans.find(one => index >= one.from && index <= one.to);
     const state = !span ? '' : index === span.from ? 'start' : index === span.to ? 'end' : 'middle';
     if (!span) return '<span class="tree-side"></span>';
+    // Predictions with no break between them are one line with one ticket at its top: where one closes and the next
+    // opens at the same moment, the line runs on through its end mark (Roxanne, 8 Dec, on Icefire Warhymn League:
+    // "It's enough to put one ticket at the top and then just go with a full line and put the end times").
+    const runsOn = state === 'end' && column0.spans.some(other => other !== span && other.from === index);
     // The line fades from the ticket's darker colour where it opens, marked by a small
     // circle, to its lighter colour where it closes.
     const partTypeId = column0.part.occurrence.eventTypeId;
@@ -1187,7 +1194,7 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
       mixColors(darker, lighter, Math.min(1, Math.max(0, (rowPlace - span.from) / length)));
     const topHalf = `linear-gradient(${colorAt(index - 0.5)},${colorAt(index)})`;
     const bottomHalf = `linear-gradient(${colorAt(index)},${colorAt(index + 0.5)})`;
-    return `<span class="tree-side ${state}" style="--side-top:${topHalf};--side-bottom:${bottomHalf}">` +
+    return `<span class="tree-side ${runsOn ? 'middle' : state}" style="--side-top:${topHalf};--side-bottom:${bottomHalf}">` +
       (state === 'start'
         ? `<span class="tree-side-logo" title="${escapeForPage(eventTypeName(partTypeId))}">` +
           `${eventIcon(partTypeId)}</span>` +

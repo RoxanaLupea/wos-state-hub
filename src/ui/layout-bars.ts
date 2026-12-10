@@ -120,7 +120,17 @@ export function layoutBars(panel: HTMLElement): void {
           ? right : xOfMinute(Number(endIcon.getAttribute('data-end-minute')));
         const isInside = endX > left && endX <= right + 1;
         endIcon.style.display = isInside ? '' : 'none';
-        endIcon.style.left = Math.max(2, endX - left - endIcon.offsetWidth - 4) + 'px';
+        // Its name stands beside the logo when it fits after the event's own name on line 1; the logo alone when it
+        // does not (Roxanne, 8 Dec: "for any of these we will display the names if they fit, only the logo if not").
+        const partName = endIcon.querySelector<HTMLElement>('.bar-stripe-name');
+        if (partName && isInside) {
+          partName.style.display = '';
+          const headEnd = Array.from(bar.querySelectorAll<HTMLElement>('.bar-head .bar-label, .bar-head .bar-tag'))
+            .reduce((furthest, part) => Math.max(furthest, part.getBoundingClientRect().right), bar.getBoundingClientRect().left);
+          const roomFrom = headEnd - bar.getBoundingClientRect().left + 8;
+          if (endX - left - endIcon.offsetWidth - END_NAME_GAP < roomFrom) partName.style.display = 'none';
+        }
+        endIcon.style.left = Math.max(2, endX - left - endIcon.offsetWidth - END_NAME_GAP) + 'px';
       });
     });
   });
@@ -199,7 +209,8 @@ function placeAfterName(bar: HTMLElement, fits: (element: HTMLElement) => boolea
   const label = bar.querySelector<HTMLElement>('.bar-head .bar-label');
   if (!headLogo || !label || window.getComputedStyle(headLogo).display === 'none') return;
   if (bar.classList.contains('too-narrow') || bar.classList.contains('tiny')) return;
-  const segments = Array.from(bar.querySelectorAll<HTMLElement>('.bar-segment'));
+  // The tickets' own row (line 2 of a bar with phases and tickets) keeps its place by time.
+  const segments = Array.from(bar.querySelectorAll<HTMLElement>('.bar-segment:not(.ticket-row)'));
   if (!segments.length) return;
   // Where layout-bars put each stretch, kept so every try starts from it.
   for (const segment of segments) {
@@ -489,4 +500,26 @@ export function sizeLanes(panel: HTMLElement): void {
     }
     barsGrid.style.gridTemplateRows = rows.join(' ');
   });
+}
+
+// The room between a part's name on line 1 and the line where it ends: about two spaces (Roxanne, 8 Dec: "leave just
+// like one space or two before the line").
+const END_NAME_GAP = 8;
+
+// On a phone a two-line bar's named days are written "Day 1", "Day 2"… when their names do not all fit (Roxanne, 8 Dec,
+// on Alliance Showdown: "we can use day 1 convention for mobile"): all of them or none, never a mix of names and days. For the events the catalog marks daysOnLineTwo; State of Power's phone bar is as it was.
+export function shortenDayNames(panel: HTMLElement): void {
+  const onPhone = window.matchMedia('(max-width: 999.98px)').matches;
+  for (const bar of Array.from(panel.querySelectorAll<HTMLElement>('.bar.day-lines.named-days'))) {
+    const names = Array.from(bar.querySelectorAll<HTMLElement>('.bar-segment-name[data-short^="Day "]'));
+    if (names.length < 2) continue;
+    for (const name of names) {
+      name.dataset.fullDay ??= name.textContent ?? '';
+      name.textContent = name.dataset.fullDay;
+    }
+    if (!onPhone || bar.classList.contains('one-line-wide')) continue;
+    if (names.some(name => name.scrollWidth > name.clientWidth + 0.5)) {
+      for (const name of names) name.textContent = name.getAttribute('data-short');
+    }
+  }
 }

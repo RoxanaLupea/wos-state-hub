@@ -11,11 +11,11 @@ import {
 } from './data/forts.ts';
 import { escapeForPage } from './ui/escape.ts';
 import { watchBrokenPictures } from './ui/broken-picture.ts';
-import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES } from './calendar/fort-season.ts';
+import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES, SHARED_WITH_STATE } from './calendar/fort-season.ts';
 import { fortressBoard, leadBuffsCard, planPlaces, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
-import { CANCEL_ICON, LOCK_ICON, SAVE_ICON } from './ui/battle-common.ts';
+import { CANCEL_ICON, SAVE_ICON } from './ui/battle-common.ts';
 import {
-  readFortDrafts, startFortDraft, setFortDraftEntry, setFortDraftPlaces, shareFortDraft, deleteFortDraft, publishFortDraft, type FortDraft,
+  readFortDrafts, startFortDraft, setFortDraftEntry, setFortDraftPlaces, shareFortDraft, deleteFortDraft, publishFortDraft, renameFortDraft, type FortDraft,
   type FortDraftEntry
 } from './data/fort-drafts.ts';
 import { loadGenerationsOfState, loadTransferDates, loadTransferGroups } from './data/transfer-groups.ts';
@@ -31,7 +31,7 @@ import {
 } from './ui/invites-page.ts';
 import { setCurrentPlayers, currentName, currentAvatar } from './data/current-players.ts';
 import { handlePlayerSearchInput, handlePlayerSearchClick, forgetPlayerSearch, type FoundPlayer, type PlayerSources } from './ui/player-search.ts';
-import { allianceTagPill } from './ui/invite-row.ts';
+import { allianceTagPill, TICK } from './ui/invite-row.ts';
 import svsSeed from '../seed/svs-results.json';
 import sunfireSeed from '../seed/sunfire-results.json';
 import { layoutPredictions } from './ui/layout-predictions.ts';
@@ -43,7 +43,7 @@ import {
   predictionsPage, predictionsControls, wayBackTab, type PredictionsOptions
 } from './ui/predictions.ts';
 import { statePage } from './ui/state-page.ts';
-import { allianceMembersPage, allianceOverviewPage } from './ui/alliance-page.ts';
+import { allianceCard, allianceMembersPage, allianceOverviewPage } from './ui/alliance-page.ts';
 import { choiceRow } from './ui/data-table.ts';
 import { loadDateChanges, loadSchedules, loadSettings } from './data/schedules.ts';
 import {
@@ -87,7 +87,7 @@ import { EDIT_ICON, allianceTimeForm, dateChangeForm, editButton, fortForm, penc
 import { deleteRow, loadRows, saveRow, type Row } from './data/records.ts';
 import { removeGameAccount, saveGameAccount, setGameAccountKinds } from './data/player-profile.ts';
 import {
-  accountColour, accountMenu, accountQuestion, playerProfile, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS, withRoster,
+  accountColour, accountMenu, accountQuestion, playerProfile, deviceZone, type PersonDetails, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS, withRoster,
   type AllianceMove, type BarAccount, type BoardEntry, type GameRead, type LookUpState, type RosterEntry, type SkillLevels, type TroopKind
 } from './ui/player-profile.ts';
 import { askComparison, askGameRefresh, lookUpGameAccount, readComparison, readGamePlayers, readGameRosters, readPlayerAlliances, readStateBoards, readStateRanks, readSkillLevels, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
@@ -115,7 +115,8 @@ import {
 } from './ui/working-pages.ts';
 import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.ts';
 import { evenColour } from './ui/even-colour.ts';
-import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, pageById, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
+import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, pageById, isPreview, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
+import { previewSample } from './data/preview-sample.ts';
 import { pagePlan } from './ui/page-plan.ts';
 import { battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, svsPlanMarkup, type BattleContext } from './ui/battle-planning.ts';
 import { playerPage } from './ui/player-page.ts';
@@ -132,7 +133,7 @@ import { fitNextTiles, nextUpTiles } from './ui/next-up.ts';
 import { watchForNewVersion } from './ui/new-version.ts';
 import { problemPanel } from './ui/problem-panel.ts';
 import { imageUrl, installIconFallback } from './ui/event-icon.ts';
-import { fitBarLabels, layoutBars, sizeLanes } from './ui/layout-bars.ts';
+import { fitBarLabels, layoutBars, shortenDayNames, sizeLanes } from './ui/layout-bars.ts';
 import { startAppWorker } from './app-worker.ts';
 import { startTabIcon } from './tab-icon.ts';
 import { watchInstall, installOffered, installApp } from './app-install.ts';
@@ -226,6 +227,8 @@ const view = {
   fortressPickStyle: 'paint' as 'paint' | 'chips',
   fortressBrush: '',
   fortressOpenPlace: '',
+  // The drafts' pick in the planning row is open.
+  fortDraftsOpen: false,
   rewardView: {
     openList: new Map<string, string>(),
     openBand: new Map<string, string>(),
@@ -1067,7 +1070,7 @@ function fortressBoardMarkup(): string {
   // (Roxanne, 8 Dec: "there will be phases where no leads have to move and the we display the phase centered").
   const pickedPlace = fortPlaceOf(pickedDay);
   const leads = seesAsGuest(person) ? '' : leadBuffsCard({
-    phase: pickedPlace.phase, battleDay: pickedDay, leads: rallyLeads, now: Date.now(),
+    phase: pickedPlace.phase, battleDay: pickedDay, leads: rallyLeads, players: statePlayers(), now: Date.now(),
     assignments: fortAssignments.filter(one => one.season === pickedPlace.season && one.phase === pickedPlace.phase)
   });
   // The arrows sit in the page's edges, so they belong to the whole layout, not to the cards' row.
@@ -1119,6 +1122,11 @@ const fortPlans = {
   showsPlaces: true,
   // Every draft as it was when Edit was pressed, for Cancel.
   snapshot: null as Map<number, { content: Record<string, FortDraftEntry>; places: Record<string, string> }> | null,
+  // The open draft's name as it is being typed, until its box is left.
+  typedName: null as null | { id: number; value: string },
+  // Drafts renamed while planning, each with the name it has in the database: Save writes the new names, Cancel
+  // puts these back (Roxanne, 9 Dec: "the name is saved when we hit save, cancel cancels it").
+  renamed: new Map<number, string>(),
   asking: null as null | { action: 'publish' | 'delete'; id: number }
 };
 
@@ -1152,7 +1160,7 @@ const PLACE_NAMES = [...MAIN_PLACES, ...MAIN_PLACES.map(name => name.toLowerCase
 const PLACE_ALLIANCES: Alliance[] = PLACE_NAMES.map((name, index) => ({
   // An extra's pill and totals row read EX1 to EX4: "EXTRA 1" does not fit a pill.
   id: '@' + name, name, tag: name.replace('EXTRA ', 'EX'), sortOrder: index, baseColor: null, secondColor: null, accentColor: null, logoFile: null,
-  leftOn: null, mainAllianceId: MAIN_PLACES.includes(name.toUpperCase()) && name !== name.toUpperCase() ? '@' + name.toUpperCase() : null
+  leftOn: null, isMain: false, mainAllianceId: MAIN_PLACES.includes(name.toUpperCase()) && name !== name.toUpperCase() ? '@' + name.toUpperCase() : null
 }));
 rememberPlaceAlliances(PLACE_ALLIANCES);
 
@@ -1170,17 +1178,34 @@ function colourPlaces(places: Record<string, string>): void {
 
 // Which of our alliances each place is: the plan's own choice, else the site's order for the main places; an academy
 // place is its main place's academy; an extra is whatever was picked for it, or nobody.
-function resolvedPlaces(draft: FortDraft): Record<string, string> {
+function resolvedPlaces(draft: FortDraft | null): Record<string, string> {
   const mains = alliancesStillHere(alliances).filter(one => !one.mainAllianceId).sort((left, right) => left.sortOrder - right.sortOrder);
   const resolved: Record<string, string> = {};
-  MAIN_PLACES.forEach((name, index) => { resolved[name] = draft.places[name] ?? mains[index]?.id ?? ''; });
+  MAIN_PLACES.forEach((name, index) => { resolved[name] = draft?.places[name] ?? mains[index]?.id ?? ''; });
   for (const name of MAIN_PLACES) {
     const academy = alliancesStillHere(alliances).filter(one => one.mainAllianceId === resolved[name])
       .sort((left, right) => left.sortOrder - right.sortOrder)[0];
     resolved[name.toLowerCase()] = academy?.id ?? '';
   }
-  for (const name of EXTRA_PLACES) resolved[name] = draft.places[name] ?? '';
+  for (const name of EXTRA_PLACES) resolved[name] = draft?.places[name] ?? '';
   return resolved;
+}
+
+// While the plan shows its places, an alliance that stands at one reads as that place: DVL as 1ST, its academy as
+// 1st, and so on (Roxanne, 9 Dec: "On edit swapping from Tag to 1st should also change the tags from DVL to 1ST and
+// so on"); an alliance at no place keeps its tag. Seeing tags, a place reads as the alliance it stands for.
+function shownAs(allianceId: string, places: Record<string, string>): string {
+  if (!allianceId) return allianceId;
+  if (allianceId.startsWith('@')) return fortPlans.showsPlaces ? allianceId : places[allianceId.slice(1)] || allianceId;
+  if (!fortPlans.showsPlaces) return allianceId;
+  const place = PLACE_NAMES.find(name => places[name] === allianceId);
+  return place ? '@' + place : allianceId;
+}
+
+// Who a reward is for, shown the same way as the holders, so one alliance has one row in the totals; "shared with the
+// state" and "the holder" stay as they are.
+function creditShownAs<Credit extends string | null | undefined>(creditedTo: Credit, places: Record<string, string>): Credit | string {
+  return creditedTo && creditedTo !== SHARED_WITH_STATE ? shownAs(creditedTo, places) : creditedTo;
 }
 
 // A draft's buildings as the season's assignments, to draw them the same way: as its places, or as the alliances its
@@ -1190,9 +1215,8 @@ function draftAssignments(draft: FortDraft, season: number): FortAssignment[] {
   const places = resolvedPlaces(draft);
   return Object.entries(draft.content).map(([key, entry]) => {
     const [fort, phase] = key.split('|');
-    const isPlace = entry.allianceId.startsWith('@');
-    const allianceId = isPlace && !fortPlans.showsPlaces ? places[entry.allianceId.slice(1)] || entry.allianceId : entry.allianceId;
-    return { id: 0, season, phase: Number(phase), fort, allianceId, creditedTo: entry.creditedTo, reservedForLeads: 0,
+    const allianceId = shownAs(entry.allianceId, places);
+    return { id: 0, season, phase: Number(phase), fort, allianceId, creditedTo: creditShownAs(entry.creditedTo, places), reservedForLeads: 0,
       battleTimeUtc: null };
   }).filter(one => one.allianceId);
 }
@@ -1203,8 +1227,10 @@ function firstOpenPhase(season: number): number {
   return season < played.season ? FORT_PHASES + 1 : season > played.season ? 1 : played.phase;
 }
 
-// The title row's controls: Edit alone when not planning; while planning the season planned (the site's two-way
-// switch) and, at the end of Season's area, Cancel and Save.
+// The title row's controls: Edit alone when not planning; while planning everything sits on this one row, so the
+// table stays where it is when only viewed (Roxanne, 9 Dec: "can't we do all of that on only one row"): the season
+// planned (the site's two-way switch), how the plan is seen, the drafts as a drop-down, the open draft's actions and,
+// at the end of Season's area, Cancel and Save.
 function fortPlansBar(current: number): string {
   if (!fortPlans.planning) {
     return `<button type="button" class="edit-button" data-fort-plan="edit|">${EDIT_ICON}<span><span class="words">Edit</span></span></button>`;
@@ -1213,33 +1239,85 @@ function fortPlansBar(current: number): string {
     (fortPlans.season === season ? '' : ` data-fort-plan="season|${season}"`) + `>${season === current ? 'Current' : 'Next'}</button>`;
   // How the plan is seen, next to the season: places or our tags (her, 8 Dec: "it should be an option right next to the
   // season ... let us pick how we plan").
-  const firstTag = allianceById(resolvedPlaces(openFortDraft() ?? { places: {} } as FortDraft)['1ST'])?.tag || 'Tags';
   const showButton = (word: string, places: boolean) => `<button type="button" aria-pressed="${fortPlans.showsPlaces === places}"` +
     (fortPlans.showsPlaces === places ? '' : ` data-fort-places-show="${places ? 'places' : 'tags'}"`) + `>${escapeForPage(word)}</button>`;
   return '<div class="bt-drafts"><div class="segmented time-switch prediction-pair fp-season-pick" role="group" aria-label="Season planned">' +
     seasonButton(current) + seasonButton(current + 1) + '</div>' +
     '<div class="segmented time-switch prediction-pair fp-season-pick" role="group" aria-label="Plan with">' +
-    showButton('1ST', true) + showButton(firstTag, false) + '</div><div class="bt-draft-acts">' +
+    showButton('1ST', true) + showButton('TAG', false) + '</div>' + fortDraftsPick() + fortDraftActs() + '<div class="bt-draft-acts">' +
     `<button type="button" class="quiet-word cancel" data-fort-plan="cancel|">${CANCEL_ICON}<span class="words">Cancel</span></button>` +
     `<button type="button" class="quiet-word confirm" data-fort-plan="save|">${SAVE_ICON}<span class="words">Save</span></button></div></div>`;
 }
 
 // While planning, under the title row: the drafts as the SvS drafts bar draws them (the open one lit, a lock on a
 // private one) and + New draft; at the end the open draft's Share, Publish and Delete.
-function fortDraftsRow(): string {
-  const chips = (fortPlans.drafts ?? []).map(draft => `<button type="button" class="work-choice${fortPlans.open === draft.id ? ' on' : ''}"` +
-    ` data-fort-plan="open|${draft.id}" data-label="${escapeForPage(draft.title || 'Draft')}"><span>${escapeForPage(draft.title || 'Draft')}` +
-    `${draft.isShared ? '' : `<i class="bt-lock" title="Private">${LOCK_ICON}</i>`}</span></button>`).join('');
+// The drafts as a drop-down (Roxanne, 9 Dec: "instead of like writing all the names of the drafts, we just put a
+// drop down"): the season's own plan, each draft by its name, and a new one.
+function fortDraftsPick(): string {
+  const wordsOf = (draft: FortDraft) => (draft.title || 'Draft') + (draft.isShared ? '' : ' (private)');
   const open = openFortDraft();
-  const mine = open && open.createdBy === person?.userId;
-  const actions = open
-    ? (mine ? `<button type="button" class="row-word" data-fort-plan="share|${open.id}">${open.isShared ? 'Make private' : 'Share'}</button>` : '') +
-      `<button type="button" class="row-word" data-fort-plan="publish|${open.id}">Publish</button>` +
-      (mine ? `<button type="button" class="row-word" data-fort-plan="delete|${open.id}">Delete</button>` : '')
-    : '';
-  return `<div class="bt-drafts fp-drafts-row"><div class="work-choices">${chips}` +
-    '<button type="button" class="work-choice bt-new" data-fort-plan="new|">+ New draft</button></div>' +
-    (actions ? `<div class="bt-draft-acts">${actions}</div>` : '') + '</div>';
+  // The season's published plan is a choice only when there is one (Roxanne, 9 Dec: "if we have nothing we show
+  // nothing").
+  const hasPlan = fortSeasonHasPlan(fortPlans.season);
+  // The site's pop-up pick (battle-common.css, as the Invites status), not the device's list (Roxanne, 9 Dec: "make
+  // the dropdown in the site style not windows98").
+  const choice = (value: string, words: string, picked: boolean) =>
+    `<button type="button" class="bt-opt${picked ? ' on' : ''}" role="menuitemradio" aria-checked="${picked}"` +
+    ` data-fort-draft-choose="${value}"><span class="bt-ow"><span>${escapeForPage(words)}</span></span>${picked ? TICK : ''}</button>`;
+  // Nothing published and no draft yet: nothing to pick from, only a draft to start.
+  if (!open && !hasPlan) {
+    return '<button type="button" class="text-input fp-draft-pick" data-fort-draft-choose="new">+ New draft</button>';
+  }
+  // While planning the open draft's name is typed in place (the editing standard: a box in the space the value
+  // already has, nothing shifts; Roxanne, 9 Dec: "we should just be able to edit in place the name too when we're
+  // editing"): the pick keeps its look and its size, the name in it is the box, the arrow beside it opens the list.
+  const name = open ? (fortPlans.typedName?.id === open.id ? fortPlans.typedName.value : open.title || 'Draft') : '';
+  const button = open
+    ? '<span class="text-input opens-list fp-draft-pick naming">' +
+      `<input id="fort-draft-name" class="fp-draft-name" type="text" value="${escapeForPage(name)}" size="${Math.max(3, name.length)}"` +
+      ` maxlength="40" data-fort-draft-name="${open.id}" autocomplete="off" spellcheck="false" aria-label="Draft name">` +
+      (open.isShared ? '' : '<span class="fp-draft-private">(private)</span>') +
+      `<button type="button" class="fp-draft-arrow" data-fort-draft-open aria-haspopup="menu" aria-expanded="${view.fortDraftsOpen}"` +
+      ' aria-label="Drafts"></button></span>'
+    : `<button type="button" class="text-input opens-list fp-draft-pick" data-fort-draft-open aria-haspopup="menu"` +
+      ` aria-expanded="${view.fortDraftsOpen}" aria-label="Draft">Season plan</button>`;
+  return '<span class="bt-pick-at fp-draft-pick-at">' + button +
+    (view.fortDraftsOpen ? '<div class="bt-pick" role="menu">' +
+      (hasPlan ? choice('', 'Season plan', fortPlans.open === null) : '') +
+      (fortPlans.drafts ?? []).map(draft => choice(String(draft.id), wordsOf(draft), fortPlans.open === draft.id)).join('') +
+      choice('new', '+ New draft', false) + '</div>' : '') + '</span>';
+}
+
+// Whether anything is published for a season.
+function fortSeasonHasPlan(season: number | null): boolean {
+  return fortAssignments.some(one => one.season === season);
+}
+
+// What can be done with the open draft, beside the drop-down.
+function fortDraftActs(): string {
+  const open = openFortDraft();
+  if (!open) return '';
+  const mine = open.createdBy === person?.userId;
+  return '<div class="bt-draft-acts fp-draft-acts">' +
+    (mine ? `<button type="button" class="row-word" data-fort-plan="share|${open.id}">${open.isShared ? 'Make private' : 'Share'}</button>` : '') +
+    `<button type="button" class="row-word" data-fort-plan="publish|${open.id}">Publish</button>` +
+    (mine ? `<button type="button" class="row-word" data-fort-plan="delete|${open.id}">Delete</button>` : '') + '</div>';
+}
+
+// A new draft of the season being planned, named after its maker, opened at once.
+function startNewFortDraft(): void {
+  const season = fortPlans.season;
+  if (season === null) return;
+  const name = (() => { const main = myGameAccounts().find(one => one.kind === 'main'); return main ? barAccountOf(main).name : person?.loginName ?? ''; })();
+  const mine = (fortPlans.drafts ?? []).filter(one => one.createdBy === person?.userId).length;
+  startFortDraft(season, `${name || 'My'}'s draft${mine ? ' ' + (mine + 1) : ''}`).then(async id => {
+    // Names typed while planning are not written yet: they stay on their drafts when the drafts are read again.
+    const typedNames = new Map((fortPlans.drafts ?? []).filter(one => fortPlans.renamed.has(one.id)).map(one => [one.id, one.title] as const));
+    fortPlans.drafts = await readFortDrafts();
+    for (const draft of fortPlans.drafts) draft.title = typedNames.get(draft.id) ?? draft.title;
+    fortPlans.open = id;
+    draw();
+  }).catch(fortPlansProblem);
 }
 
 // The site's own pop-up before publishing or deleting a draft.
@@ -1265,6 +1343,20 @@ function fortPlansProblem(problem: unknown): void {
 
 // A tap on the plans bar or its pop-up. Returns true when it was handled here.
 function fortPlansClick(target: HTMLElement): boolean {
+  // The drafts' pick: its button opens and closes it; a choice is the season's own plan, a draft, or a new one; a
+  // click anywhere else closes it.
+  if (target.closest('[data-fort-draft-open]')) { view.fortDraftsOpen = !view.fortDraftsOpen; draw(); return true; }
+  const draftChoice = target.closest<HTMLElement>('[data-fort-draft-choose]');
+  if (draftChoice) {
+    view.fortDraftsOpen = false;
+    view.fortressOpenPlace = '';
+    const value = draftChoice.dataset.fortDraftChoose ?? '';
+    if (value === 'new') { startNewFortDraft(); return true; }
+    fortPlans.open = value ? Number(value) : null;
+    draw();
+    return true;
+  }
+  if (view.fortDraftsOpen) { view.fortDraftsOpen = false; draw(); }
   const season = fortPlans.season;
   const answer = target.closest<HTMLElement>('[data-fort-ask]');
   if (answer && fortPlans.asking) {
@@ -1298,12 +1390,21 @@ function fortPlansClick(target: HTMLElement): boolean {
     const current = fortPlaceOf(playedFortBattleDay()).season;
     const copy = new Map<number, { content: Record<string, FortDraftEntry>; places: Record<string, string> }>();
     for (const draft of fortPlans.drafts ?? []) copy.set(draft.id, JSON.parse(JSON.stringify({ content: draft.content, places: draft.places })));
+    fortPlans.renamed.clear();
     Object.assign(fortPlans, { planning: true, season: fortPlans.season ?? current, snapshot: copy });
   }
   if (action === 'season') fortPlans.season = Number(first);
   if (action === 'open') fortPlans.open = fortPlans.open === Number(first) ? null : Number(first);
   // Save keeps every change (each was saved as it was made); Cancel puts every draft back as it was at Edit.
-  if (action === 'save') Object.assign(fortPlans, { planning: false, open: null, snapshot: null });
+  if (action === 'save') {
+    // The names typed while planning are written now.
+    for (const [id, savedName] of fortPlans.renamed) {
+      const draft = fortPlans.drafts?.find(one => one.id === id);
+      if (draft && draft.title !== savedName) renameFortDraft(id, draft.title).catch(fortPlansProblem);
+    }
+    fortPlans.renamed.clear();
+    Object.assign(fortPlans, { planning: false, open: null, snapshot: null, typedName: null });
+  }
   if (action === 'cancel') {
     for (const draft of fortPlans.drafts ?? []) {
       const before = fortPlans.snapshot?.get(draft.id);
@@ -1317,17 +1418,15 @@ function fortPlansClick(target: HTMLElement): boolean {
       draft.content = before.content;
       draft.places = before.places;
     }
-    Object.assign(fortPlans, { planning: false, open: null, snapshot: null });
+    // The names typed while planning were never written: each draft takes back the name it has.
+    for (const [id, savedName] of fortPlans.renamed) {
+      const draft = fortPlans.drafts?.find(one => one.id === id);
+      if (draft) draft.title = savedName;
+    }
+    fortPlans.renamed.clear();
+    Object.assign(fortPlans, { planning: false, open: null, snapshot: null, typedName: null });
   }
-  if (action === 'new' && season !== null) {
-    const name = (() => { const main = myGameAccounts().find(one => one.kind === 'main'); return main ? barAccountOf(main).name : person?.loginName ?? ''; })();
-    const mine = (fortPlans.drafts ?? []).filter(one => one.createdBy === person?.userId).length;
-    startFortDraft(season, `${name || 'My'}'s draft${mine ? ' ' + (mine + 1) : ''}`).then(async id => {
-      fortPlans.drafts = await readFortDrafts();
-      fortPlans.open = id;
-      draw();
-    }).catch(fortPlansProblem);
-  }
+  if (action === 'new') startNewFortDraft();
   if (action === 'share') {
     const draft = fortPlans.drafts?.find(one => one.id === Number(first));
     if (draft) { draft.isShared = !draft.isShared; shareFortDraft(draft.id, draft.isShared).catch(fortPlansProblem); }
@@ -1339,6 +1438,18 @@ function fortPlansClick(target: HTMLElement): boolean {
 
 // A place's alliance picked in the places row: kept with the plan, the academies following their main place.
 function fortPlaceChange(target: HTMLElement): void {
+  if (target instanceof HTMLInputElement && target.dataset.fortDraftName !== undefined) {
+    const draft = fortPlans.drafts?.find(one => one.id === Number(target.dataset.fortDraftName));
+    const title = target.value.trim();
+    fortPlans.typedName = null;
+    // The new name shows at once and is written when Save is pressed.
+    if (draft && title && title !== draft.title) {
+      if (!fortPlans.renamed.has(draft.id)) fortPlans.renamed.set(draft.id, draft.title);
+      draft.title = title;
+    }
+    draw();
+    return;
+  }
   if (!(target instanceof HTMLSelectElement) || !target.dataset.fortPlace) return;
   const open = openFortDraft();
   if (!open) return;
@@ -1406,15 +1517,23 @@ function fortressSeasonMarkup(): string {
     const shown = fortPlans.planning && fortPlans.season !== null ? fortPlans.season : place.season;
     const firstDay = shown === place.season ? null : fortBattleDayOf(shown, 1);
     const seasonStart = firstDay === null ? place.seasonStart : fortPlaceOf(firstDay).seasonStart;
+    // With nothing published there is no plan to show, so planning opens on a draft when there is one.
+    if (fortPlans.planning && fortPlans.open === null && !fortSeasonHasPlan(shown) && fortPlans.drafts?.length) {
+      fortPlans.open = fortPlans.drafts[0].id;
+    }
     const open = fortPlans.planning ? openFortDraft() : null;
-    const places = open ? resolvedPlaces(open) : {};
+    // The season's own plan has no places of its own: the site's order stands for them.
+    const places = fortPlans.planning ? resolvedPlaces(open) : {};
     colourPlaces(places);
     const ours = alliancesStillHere(alliances).slice().sort((left, right) => left.sortOrder - right.sortOrder);
     return seasonPlanPage({
       ...options, seasonNumber: shown, seasonStart, pencil: fortPlansBar(current),
       playedPhase: played.season === shown ? played.phase : null,
       showsAlliances: !seesAsGuest(person) && (Boolean(open) || fortAssignments.some(one => one.season === shown)),
-      assignments: open ? draftAssignments(open, shown) : fortAssignments.filter(one => one.season === shown),
+      assignments: open ? draftAssignments(open, shown)
+        : fortAssignments.filter(one => one.season === shown)
+          .map(one => fortPlans.planning
+            ? { ...one, allianceId: shownAs(one.allianceId, places), creditedTo: creditShownAs(one.creditedTo, places) } : one),
       // The dropdowns offer the places while the plan shows its places, our alliances otherwise.
       editing: open
         ? { season: shown, style: 'chips',
@@ -1423,12 +1542,14 @@ function fortressSeasonMarkup(): string {
               : [...alliancesStillHere(alliances), ...PLACE_ALLIANCES.filter(one => one.id.startsWith('@EXTRA'))],
             brush: '', openPlace: view.fortressOpenPlace }
         : null,
-      placesRow: (fortPlans.planning ? fortDraftsRow() : '') + (open
-        ? planPlaces(places, [...MAIN_PLACES, ...EXTRA_PLACES], ours)
-        : '')
+      places: open ? planPlaces(places, [...MAIN_PLACES, ...EXTRA_PLACES], ours) : ''
     }) + fortProblemLine() + fortPlansAsk();
   }
-  return seasonTable(options) + fortProblemLine() + (showsAlliances ? seasonTotalsTables(assignments, place.seasonStart) : '');
+  // On a phone the way back to the season being played floats at the screen's edge, as on Phase.
+  const wayBack = place.season === played.season ? ''
+    : wayBackTab(`Season ${played.season}`, 'data-fortress-season-now data-shown="phone"',
+      place.season > played.season ? 'on-left' : 'on-right');
+  return seasonTable({ ...options, wayBack }) + fortProblemLine() + (showsAlliances ? seasonTotalsTables(assignments, place.seasonStart) : '');
 }
 
 // The tab lit for the page open: Fortress Rewards is part of the Season tab (Roxanne, 7 Dec), for a link or a saved
@@ -1718,8 +1839,8 @@ function inviteProfileMarkup(invite: Invite): string {
   return playerProfile({
     account: { in_game_id: id }, game, countedIn: null, move: null, stateBoards: stateBoards.get(id) ?? {},
     alliances: alliancesStillHere(alliances), homeState: Number(STATE_NUMBER), now: Date.now(), others: [],
-    kindsEditing: null, ownAccount: false, foundryEditing: null, foundryDue: false, labyrinthOpen,
-    skills: invite.skills, skillDraft: {}, editingTroops: false, troopsMotion: null, troopsChanged: false, skillsDue: false
+    kindsEditing: null, ownAccount: false, foundryEditing: null, foundryDue: false, labyrinthOpen, arenaOpen, closedParts: Array.from(closedProfileParts), personEditing: null,
+    skills: invite.skills, skillDraft: {}, editingTroops: false, pickedTroop: null, troopsChanged: false, skillsDue: false
   }).replace('<div class="pp"', '<div class="pp in-card"');
 }
 
@@ -1843,10 +1964,14 @@ function managerChangeable(date: string): boolean {
 }
 
 function invitesContext(): InvitesContext {
+  // The state's players by their ID, with the alliance each is in: a listed player found here has transferred.
+  const here = new Map((statePlayers() ?? []).filter(one => !one.isAlliance).map(one => [one.id, one.alliance ?? '']));
   const roles = person ? person.roles : [];
   const leads = !!person && (isAdmin(person) || roles.some(one => one.role === 'alliance_manager'));
   const myIds = new Set(myGameAccounts().map(one => String(one.in_game_id ?? '')));
   return {
+    arrivedAt: invite => here.get(invite.playerId) ?? (invite.state === Number(STATE_NUMBER) ? '' : null),
+    joinedTagOf: playerId => here.get(playerId) ?? '',
     now: Date.now(),
     dates: allTransferDates(),
     transfers, invites,
@@ -1953,16 +2078,18 @@ function rosterMembersOf(allianceId: string): RosterEntry[] | null {
 
 // A game account's troops for the working pages: the tier from the game ("FC10 Exalted")
 // and the skill level kept per in-game ID; null while the game is being read.
-function troopsOfAccount(inGameId: string): Record<string, { tier: string; skill: number }> | null {
+// skill: the Exalted skill level the player set, 0 included; null when they set none, which is not a 0 (Roxanne,
+// 9 Dec: "If someone did not set their skill, they are not at a 0").
+function troopsOfAccount(inGameId: string): Record<string, { tier: string; skill: number | null }> | null {
   const game = gameOfAccount(inGameId);
   if (!game) return null;
   const levels = skillsOf(inGameId);
-  const troops: Record<string, { tier: string; skill: number }> = {};
+  const troops: Record<string, { tier: string; skill: number | null }> = {};
   for (const [kind] of TROOP_KINDS) {
     const one = game.troops[kind];
     if (!one) continue;
     const word = one.tier >= 12 ? ' Exalted' : one.tier === 11 ? ' Helios' : '';
-    troops[kind] = { tier: `FC${one.fc}${word}`, skill: Number(levels[kind] ?? 0) };
+    troops[kind] = { tier: `FC${one.fc}${word}`, skill: levels[kind] ?? null };
   }
   return troops;
 }
@@ -2134,7 +2261,48 @@ function viewedAllianceId(): string | null {
 }
 
 // The controls that belong to the open page, shown in the page head.
+// On the preview, Fortress can show made-up alliances in place of the real ones, to see a page as it looks in use
+// (Roxanne, 8 Dec). They live only in this browser tab: nothing is saved (data/preview-sample.ts).
+let realFortAssignments: FortAssignment[] | null = null;
+let sampleFortAssignments: FortAssignment[] | null = null;
+function madeUpFortAssignments(): FortAssignment[] {
+  const shownSeason = fortPlaceOf(playedFortBattleDay()).season;
+  const here = alliancesStillHere(alliances);
+  const mains = here.filter(one => !one.mainAllianceId).slice(0, 4);
+  const forts = Array.from({ length: 12 }, (_, index) => 'F' + (index + 1)).concat(Array.from({ length: 4 }, (_, index) => 'SH' + (index + 1)));
+  const rows: FortAssignment[] = [];
+  // The same made-up holders every time, from a fixed start.
+  let seed = 8;
+  const next = (count: number) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 2147483648 * count); };
+  for (const season of [shownSeason - 1, shownSeason, shownSeason + 1]) {
+    for (let phase = 1; phase <= 8; phase++) {
+      for (const fort of forts) {
+        // Strongholds go to the main alliances; forts to any alliance, academies included.
+        const pool = fort.startsWith('SH') ? mains : here;
+        if (pool.length === 0) continue;
+        rows.push({ id: -(rows.length + 1), season, phase, fort, allianceId: pool[next(pool.length)].id, creditedTo: '',
+          reservedForLeads: 0, battleTimeUtc: null });
+      }
+    }
+  }
+  return rows;
+}
+function usePreviewSample(): void {
+  const wanted = isPreview && workChoices.get('preview-forts') === 'sample';
+  previewSample.on = wanted;
+  if (wanted && fortAssignments !== sampleFortAssignments) {
+    realFortAssignments = fortAssignments;
+    sampleFortAssignments = madeUpFortAssignments();
+    fortAssignments = sampleFortAssignments;
+  } else if (!wanted && fortAssignments === sampleFortAssignments && realFortAssignments) {
+    fortAssignments = realFortAssignments;
+  }
+}
+
 function pageControls(openPage: string, subPage: string): string {
+  if (openPage === 'fortress' && isPreview) {
+    return choiceRow('preview-forts', [['real', 'Real'], ['sample', 'Made-up alliances']], workChoices.get('preview-forts') === 'sample' ? 'sample' : 'real');
+  }
   // The alliance's Times: the time swap (her, 3 Dec: "make it clear that is UTC and swap to my time"), and for an
   // admin the alliance picker on Times and Members.
   if (openPage === 'alliance' && (subPage === 'times' || subPage === 'members')) {
@@ -2211,6 +2379,12 @@ function scrollPlaces(app: HTMLElement): ScrollPlaces {
 // The Labyrinth's stages opened or closed by the player; null until they tap the title,
 // and then a phone starts with them closed and a computer with them open (owner, 25 Nov).
 let labyrinthOpen: boolean | null = null;
+// The profile's Arena team opened or closed on a phone; null until the player taps it.
+let arenaOpen: boolean | null = null;
+// The Player form's open pick list (time zone, birthday day or month, languages), if any.
+let personPickOpen: string | null = null;
+// The profile's parts closed on a phone (Player, Troops, Leaderboards).
+const closedProfileParts = new Set<string>();
 
 // While the characters are edited (25 Nov): the one picked for editing, and the one
 // waiting for its removal to be confirmed.
@@ -2385,6 +2559,7 @@ function draw(): void {
   // After the rows have their final size, so a row of more than six knows it scrolls and fades its seventh reward.
   watchSidewaysEdges(app);
   drawTabBands(app);
+  drawTopBarCutout();
   const svsEditor = document.getElementById(SVS_EDIT_FORM_ID);
   if (svsEditor instanceof HTMLFormElement) updateSvsEditor(svsEditor);
   for (const step of afterEachDraw) step();
@@ -2772,7 +2947,62 @@ function drawTabBands(app: HTMLElement): void {
     row.style.backgroundSize = `${width}px ${height}px`;
   }
 }
+// The top bar's cutout on a computer (Roxanne, 8 Dec: "what if we used the same thing we do for the special events
+// card?", "It doesn't have to be solid, just the cutout", "the cutout less tall"): the bar keeps its own faint tone and
+// the open section is a hole in it, shaped as the card's open tab; the bar's lower line runs round the hole.
+const TOP_BAR_CUTOUT_TOP = 12; // the hole starts this far below the bar's top, at 16px to 1rem
+function drawTopBarCutout(): void {
+  const bar = document.querySelector<HTMLElement>('.top-bar');
+  const openTab = document.querySelector<HTMLElement>('.main-nav .nav-tab[aria-current="page"]');
+  const onComputer = window.matchMedia('(min-width: 1000px)').matches;
+  if (!bar || !openTab || !onComputer) {
+    document.body.style.removeProperty('--top-bar-band');
+    document.body.style.removeProperty('--top-bar-line');
+  }
+  // With no section open the phone's bar is its plain tone with its own lower line.
+  if (bar && (!openTab || onComputer)) {
+    bar.style.removeProperty('--top-bar-cutout');
+    bar.style.removeProperty('border-bottom-color');
+  }
+  if (!bar || !openTab) return;
+  const unit = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+  const barBox = bar.getBoundingClientRect(), tabBox = openTab.getBoundingClientRect();
+  // On a computer the band is drawn across the window behind the bar; on the phone it is the bar's own background
+  // (her, 8 Dec: "I hope you know that's for the phone too"), and the hole is as tall as the row of sections.
+  const width = onComputer ? document.documentElement.clientWidth : barBox.width;
+  const height = onComputer ? barBox.bottom : barBox.height;
+  const top = onComputer ? TOP_BAR_CUTOUT_TOP * unit : tabBox.top - barBox.top - 2 * unit;
+  const round = BAND_TAB_ROUNDING * unit, foot = BAND_TAB_FOOT * unit;
+  const origin = onComputer ? 0 : barBox.left;
+  const left = tabBox.left - origin + BAND_TAB_INSET * unit, right = tabBox.right - origin - BAND_TAB_INSET * unit;
+  // The hole's edge at a given lower line: from right of the open section, over its top, to the left of it.
+  const edge = (bottom: number) =>
+    `H${right + foot}C${right + foot * 0.45} ${bottom} ${right} ${bottom - foot * 0.45} ${right} ${bottom - foot}V${top + round}` +
+    `C${right} ${top + round * 0.45} ${right - round * 0.45} ${top} ${right - round} ${top}H${left + round}` +
+    `C${left + round * 0.45} ${top} ${left} ${top + round * 0.45} ${left} ${top + round}V${bottom - foot}` +
+    `C${left} ${bottom - foot * 0.45} ${left - foot * 0.45} ${bottom} ${left - foot} ${bottom}H0`;
+  const tone = onComputer ? 'rgba(255,255,255,0.05)' : 'rgba(24,30,43,0.94)';
+  // The phone's picture is stretched over the bar exactly, never fitted inside it with room left at the sides.
+  const stretch = onComputer ? '' : " preserveAspectRatio='none'";
+  const picture = `<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}' viewBox='0 0 ${width} ${height}'${stretch}>` +
+    `<path fill='${tone}' d='M0 0H${width}V${height}${edge(height)}Z'/>` +
+    `<path fill='none' stroke='rgba(255,255,255,0.10)' d='M${width} ${height - 0.5}${edge(height - 0.5)}'/></svg>`;
+  const image = `url("data:image/svg+xml,${encodeURIComponent(picture)}")`;
+  if (onComputer) {
+    document.body.style.setProperty('--top-bar-band', image);
+    document.body.style.setProperty('--top-bar-line', 'none');
+  } else {
+    // The picture lies over the page's own background (shell.css, the phone's .top-bar::after).
+    bar.style.setProperty('--top-bar-cutout', image);
+    bar.style.borderBottomColor = 'transparent';
+    const row = bar.querySelector<HTMLElement>('.main-nav');
+    if (row && !row.dataset.cutoutFollows) { row.dataset.cutoutFollows = 'yes'; row.addEventListener('scroll', drawTopBarCutout, { passive: true }); }
+  }
+}
+document.fonts?.ready.then(drawTopBarCutout);
+
 window.addEventListener('resize', () => {
+  drawTopBarCutout();
   const app = document.getElementById('app');
   if (app) drawTabBands(app);
 });
@@ -2922,7 +3152,11 @@ function drawPage(app: HTMLElement): void {
     if (allianceId) view.myAllianceId = allianceId;
   }
 
+  usePreviewSample();
   const onAccount = person ? myAccountRow() : null;
+  // The alliance My alliance shows: the player's own, or the one an admin picked there.
+  const myAlliance = alliances.find(one => one.id === (viewedAllianceId() ?? view.myAllianceId)) ?? null;
+  const mainOfMine = myAlliance?.mainAllianceId ? alliances.find(one => one.id === myAlliance.mainAllianceId) ?? null : null;
   const bar = topBar({
     stateNumber: STATE_NUMBER,
     openPage: view.openPage,
@@ -2934,14 +3168,17 @@ function drawPage(app: HTMLElement): void {
     menuDot: submissionsDot() || availabilityDot(),
     eventTypeId: currentEventTypeId(),
     adminTab: comparesStates(person),
-    isGuest: seesAsGuest(person)
+    isGuest: seesAsGuest(person),
+    allianceLogo: myAlliance ? allianceLogoOf(myAlliance.tag) || (mainOfMine ? allianceLogoOf(mainOfMine.tag) : '') : null
   });
   // The open section's colour goes on the page's root, so the band, the page and any
   // pop-up over it all take it.
   document.documentElement.dataset.section = view.openPage;
+  // My alliance takes its alliance's own colour (Roxanne, 8 Dec: "my alliance will use the alliance logo and colours").
+  const allianceColour = view.openPage === 'alliance' ? myAlliance?.accentColor ?? mainOfMine?.accentColor ?? '' : '';
   document.documentElement.dataset.event = view.openPage === 'event' ? currentEventTypeId() ?? '' : '';
 
-  setPageColour('');
+  setPageColour(allianceColour);
   if (view.openPage === 'player') {
     app.innerHTML = bar + `<main class="page" data-section="player">${playerPage({
       signedIn: person !== null, stateNumber: STATE_NUMBER, profile: profileOptions(), adding: addOptions(),
@@ -2973,9 +3210,11 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'state' && subPage === 'leaderboards' ? leaderboardsMarkup('state') :
       view.openPage === 'event' && subPage === 'side-by-side' && currentEventTypeId() === 'svs' ? leaderboardsMarkup('svs') :
       view.openPage === 'admin' && subPage === 'compare' && comparesStates(person) ? leaderboardsMarkup('compare') :
+      view.openPage === 'state' && subPage === 'results'
+        ? '<div class="work-page">' + svsHistorySection(workContext()) + sunfireHistorySection(workContext()) + '</div>' :
       view.openPage === 'state'
-        ? '<div class="work-page">' + statePage({ stateNumber: STATE_NUMBER, alliances: alliancesStillHere(alliances), schedules }) +
-          (seesAsGuest(person) ? '' : svsHistorySection(workContext()) + sunfireHistorySection(workContext())) + '</div>' :
+        ? '<div class="work-page state-overview">' + statePage({ alliances: alliancesStillHere(alliances), schedules,
+            cardOf: alliance => allianceCard(workContext(), alliance, schedules) }) + '</div>' :
       view.openPage === 'alliance' && subPage === 'times'
         ? allianceOverviewPage(workContext(), allianceFamilyOf(viewedAllianceId()), schedules) :
       view.openPage === 'transfers' && subPage === 'timeline' ? predictionsMarkup() :
@@ -3012,6 +3251,7 @@ function drawPage(app: HTMLElement): void {
     `<main class="page" data-section="calendar">` +
       calendarToolbar({
         title: range.title, view: view.calendarView, todayInView: todayInView(range),
+        todaySide: todayInView(range) ? null : todayNumber() < view.focusDay ? 'on-left' : 'on-right',
         showFilters: filtersShown, filtersOpen: view.filtersOpen
       }) +
       (view.filtersOpen ? filtersSheet({
@@ -3030,6 +3270,7 @@ function drawPage(app: HTMLElement): void {
   const panel = app.querySelector<HTMLElement>('.calendar-panel');
   if (panel && view.calendarView !== 'year') {
     layoutBars(panel);
+    shortenDayNames(panel);
     fitBarLabels(panel);
     sizeLanes(panel);
   }
@@ -3418,6 +3659,13 @@ function handleClicks(event: MouseEvent): void {
   const fortressStep = target.closest<HTMLElement>('[data-fortress-step]');
   if (fortressStep) {
     stepFortressPhases(Number(fortressStep.dataset.fortressStep));
+    view.editing = null;
+    draw();
+    return;
+  }
+  // Back to the season being played.
+  if (target.closest('[data-fortress-season-now]')) {
+    view.fortressBattleDay = null;
     view.editing = null;
     draw();
     return;
@@ -4148,7 +4396,7 @@ function handleSubmits(event: SubmitEvent): void {
 
 // The parts of the player's page that are saved with their own Save button: the skill
 // levels of the Exalted troops, an account being added, and what each account is.
-const PLAYER_PARTS = ['troops', 'listed', 'kinds', 'foundry'];
+const PLAYER_PARTS = ['troops', 'listed', 'kinds', 'foundry', 'person'];
 
 // What each part of the page changes. Name, power, alliance, troops and heroes come
 // from the game; the player sets only the skill levels of Exalted troops, and the ID and
@@ -4157,6 +4405,7 @@ function partColumns(part: string): string[] {
   if (part === 'listed') return ['kind', 'in_game_id'];
   if (part === 'kinds') return allMyAccounts().map(row => 'kind:' + String(row.id));
   if (part === 'foundry') return ['foundry_power'];
+  if (part === 'person') return PERSON_COLUMNS;
   return TROOP_KINDS.map(([kind]) => kind + '_skill_level');
 }
 
@@ -4209,7 +4458,10 @@ async function rereadGameData(ids: string[], withState = false, withRosters = tr
     readGamePlayers(ids).catch(() => [] as Row[]),
     readSkillLevels(ids).catch(() => [] as Row[]),
     readPlayerAlliances(ids).catch(() => [] as Row[]),
-    withState ? readStateRanks(ids).catch(() => null) : Promise.resolve(null)
+    // The state's ranks with the first read, and again whenever an account's are missing: a first ask that failed
+    // (the sign-in not ready yet) never left a profile without them for good (Roxanne, 10 Dec: only the Labyrinth showed).
+    withState || ids.some(id => !stateBoards.get(id) || Object.keys(stateBoards.get(id) ?? {}).length === 0)
+      ? readStateRanks(ids).catch(() => null) : Promise.resolve(null)
   ]);
   for (const row of players) ownReads.set(String(row.player_id), gameReadOf(row));
   // A newly linked account in this state makes them a player of it: the site loads again with what players see.
@@ -4311,18 +4563,16 @@ function shownAccountRow(): Row | null {
 }
 
 // Whether the troops were open for editing the last time the page was drawn.
-let troopsWereOpen = false;
+// While setting the skill levels: the Exalted troop tapped last.
+let pickedTroop: TroopKind | null = null;
 
 function profileOptions(): ProfileOptions | null {
   const row = person && openListed !== 'new' ? shownAccountRow() : null;
   if (!row) return null;
   const id = String(row.in_game_id ?? '');
   const own = row.kind !== 'farm';
-  // The troops shrink once when editing opens and grow back once when it closes; any
-  // other drawing keeps them as they are.
   const editingTroops = own && playerEditing.has('troops');
-  const troopsMotion = editingTroops === troopsWereOpen ? null : editingTroops ? 'opening' : 'closing';
-  troopsWereOpen = editingTroops;
+  if (!editingTroops) pickedTroop = null;
   const skillDraft: SkillLevels = {};
   for (const [kind] of TROOP_KINDS) {
     const value = draftValue(kind + '_skill_level', 'troops');
@@ -4340,11 +4590,16 @@ function profileOptions(): ProfileOptions | null {
       changed: partHasChanges('kinds'), picked: pickedCharacter, removing: removingCharacter
     } : null,
     ownAccount: own, skills: skillsOf(id), skillDraft,
-    editingTroops: editingTroops, troopsMotion,
+    editingTroops: editingTroops, pickedTroop,
     troopsChanged: partHasChanges('troops') || levelsToConfirm('troops'),
-    skillsDue: own && skillsNeedALook(row), labyrinthOpen,
+    skillsDue: own && skillsNeedALook(row), labyrinthOpen, arenaOpen, closedParts: Array.from(closedProfileParts),
     foundryEditing: own && playerEditing.has('foundry') ? {
       typed: foundryText(draftValue('foundry_power', 'foundry')), changed: partHasChanges('foundry')
+    } : null,
+    personEditing: own && playerEditing.has('person') ? {
+      values: Object.fromEntries(PERSON_COLUMNS.map(column => [column, draftValue(column, 'person')])) as unknown as PersonDetails,
+      changed: partHasChanges('person'), openPick: personPickOpen,
+      birthdayPart: playerDraft.birthday_part ? String(playerDraft.birthday_part) : null
     } : null,
     foundryDue: own && foundryNeedsALook(row)
   };
@@ -4433,7 +4688,8 @@ function savedValue(column: string): unknown {
 }
 
 function sameValue(left: unknown, right: unknown): boolean {
-  const plain = (value: unknown) => value === null || value === undefined || value === '' ? '' : String(value);
+  const plain = (value: unknown) => value === null || value === undefined || value === '' ? ''
+    : typeof value === 'object' ? JSON.stringify(value) : String(value);
   return plain(left) === plain(right);
 }
 
@@ -4494,7 +4750,72 @@ function allianceIdOfAccount(row: Row): string | null {
 
 async function savePlayerPart(part: string): Promise<boolean> {
   if (!person || !(partHasChanges(part) || levelsToConfirm(part))) return true;
-  return part === 'troops' ? saveSkillLevels() : part === 'kinds' ? saveAccountKinds() : part === 'foundry' ? saveFoundryPower() : saveNewAccount();
+  return part === 'troops' ? saveSkillLevels() : part === 'kinds' ? saveAccountKinds() : part === 'foundry' ? saveFoundryPower() : part === 'person' ? savePersonDetails() : saveNewAccount();
+}
+
+// The player's own details (the Player section): saved on the character they are on.
+const PERSON_COLUMNS = ['time_zone', 'birthday', 'languages', 'preferred_times'];
+async function savePersonDetails(): Promise<boolean> {
+  const row = myAccountRow();
+  if (!person || !row) return false;
+  const fields = Object.fromEntries(PERSON_COLUMNS.map(column => [column, draftValue(column, 'person') ?? null]));
+  try {
+    Object.assign(row, await saveGameAccount(Number(row.id), person.userId, String(row.kind) as 'main' | 'alt' | 'farm', fields));
+  } catch (problem) {
+    showPlayerNote('person', problem instanceof Error ? problem.message : String(problem));
+    return false;
+  }
+  dropDraft('person');
+  playerEditing.delete('person');
+  personPickOpen = null;
+  return true;
+}
+
+// The Player form's picks and sliders (Roxanne, 10 Dec: the site's own dropdown, sliding bars in half hours).
+// Returns true when the click was the form's.
+function personFormClick(target: HTMLElement): boolean {
+  const pickButton = target.closest<HTMLElement>('[data-person-pick]');
+  if (pickButton) {
+    const field = pickButton.dataset.personPick as string;
+    personPickOpen = personPickOpen === field ? null : field;
+    draw();
+    return true;
+  }
+  const choose = target.closest<HTMLElement>('[data-person-choose]');
+  if (choose) {
+    const [field, value] = (choose.dataset.personChoose as string).split('|');
+    if (field === 'time_zone') playerDraft.time_zone = value;
+    if (field.startsWith('birthday.')) {
+      // A day or month picked alone waits for the other one (kept beside the draft until then).
+      const kept = /^(\d\d)?-(\d\d)?$/.exec(String(draftValue('birthday', 'person') ?? playerDraft.birthday_part ?? ''));
+      const month = field === 'birthday.month' ? value : kept?.[1] ?? '';
+      const day = field === 'birthday.day' ? value : kept?.[2] ?? '';
+      playerDraft.birthday = month && day ? `${month}-${day}` : null;
+      playerDraft.birthday_part = month && day ? null : `${month}-${day}`;
+    }
+    // An hour picked for a range (weekdays.can.0 = weekdays' can-play from): kept in order, from never after until.
+    const hourField = /^(weekdays|weekend)\.(can|ideal)\.([01])$/.exec(field);
+    if (hourField) {
+      const [, kind, range, side] = hourField;
+      const times = JSON.parse(JSON.stringify(draftValue('preferred_times', 'person') ?? {})) as Record<string, Record<string, [number, number]>>;
+      for (const one of ['weekdays', 'weekend']) times[one] = { can: times[one]?.can ?? [18, 23], ideal: times[one]?.ideal ?? [19, 22] };
+      const pair = times[kind][range];
+      pair[Number(side)] = Number(value);
+      if (pair[0] > pair[1]) pair[side === '0' ? 1 : 0] = Number(value);
+      playerDraft.preferred_times = times;
+    }
+    if (field === 'languages') {
+      // Many languages can be picked: the list stays open, each one switches on and off.
+      const now = (draftValue('languages', 'person') as string[] | null) ?? [];
+      const next = now.includes(value) ? now.filter(one => one !== value) : [...now, value];
+      playerDraft.languages = next.length ? next : null;
+    } else personPickOpen = null;
+    draw();
+    return true;
+  }
+  // A click anywhere else closes an open list.
+  if (personPickOpen && !target.closest('.person-pick')) { personPickOpen = null; draw(); }
+  return false;
 }
 
 // The foundry power of the character the player is on, with when it was set, so the page
@@ -4728,6 +5049,20 @@ function handlePlayerPicks(target: HTMLElement): boolean {
     });
     return true;
   }
+  const foldButton = target.closest<HTMLElement>('[data-profile-fold]');
+  if (foldButton) {
+    if (window.innerWidth < 1000) {
+      const part = foldButton.dataset.profileFold ?? '';
+      if (closedProfileParts.has(part)) closedProfileParts.delete(part); else closedProfileParts.add(part);
+      draw();
+    }
+    return true;
+  }
+  if (target.closest('[data-arena-team]')) {
+    // Closed at first on a phone; on a computer the Arena team is always open.
+    if (window.innerWidth < 1000) { arenaOpen = !(arenaOpen ?? false); draw(); }
+    return true;
+  }
   const stagesButton = target.closest<HTMLElement>('[data-labyrinth-stages]');
   if (stagesButton) {
     labyrinthOpen = !(labyrinthOpen ?? window.innerWidth >= 1000);
@@ -4799,16 +5134,30 @@ function handlePlayerPicks(target: HTMLElement): boolean {
     draw();
     return true;
   }
+  if (personFormClick(target)) return true;
   const editButton = target.closest<HTMLElement>('[data-player-edit]');
   if (editButton) {
     const part = editButton.dataset.playerEdit as string;
-    if (!playerEditing.has(part)) { playerEditing.add(part); draw(); return true; }
+    if (!playerEditing.has(part)) {
+      playerEditing.add(part);
+      // A first time zone comes from the device, ready to save (her decision: filled from the device).
+      if (part === 'person' && !savedValue('time_zone')) playerDraft.time_zone = deviceZone();
+      draw();
+      return true;
+    }
     leaveParts([part], () => { playerEditing.delete(part); draw(); });
+    return true;
+  }
+  const troopSelect = target.closest<HTMLElement>('[data-troop-select]');
+  if (troopSelect) {
+    // Which Exalted troop the level line under the pictures sets.
+    pickedTroop = troopSelect.dataset.troopSelect as TroopKind;
+    draw();
     return true;
   }
   const troopPick = target.closest<HTMLElement>('[data-troop-pick]');
   if (troopPick) {
-    // The skill level of an Exalted troop: None (0) or Lvl. 1 to 3.
+    // The skill level of an Exalted troop: Lvl. 0 to 3 (not set is not a level).
     const [kind, , value] = (troopPick.dataset.troopPick as string).split('|');
     playerDraft[kind + '_skill_level'] = Number(value);
     draw();
@@ -5394,7 +5743,7 @@ function openEventFrom(button: HTMLElement, target: HTMLElement): void {
 // scrolling and is left alone.
 const PHONE_WIDTH = 1000;
 const SWIPE_DISTANCE = 60;
-let swipeStart: { x: number; y: number; onFortressPhase: boolean } | null = null;
+let swipeStart: { x: number; y: number; onFortressPhase: boolean; phases?: number } | null = null;
 
 // The Phase page of the fortress is open.
 function isOnFortressPhase(): boolean {
@@ -5422,6 +5771,12 @@ function startSwipe(event: TouchEvent): void {
     swipeStart = { ...touch, onFortressPhase: true };
     return;
   }
+  // Fortress Season on a phone moves a season at a time, as Phase moves a phase (Roxanne, 10 Dec).
+  if (view.openPage === 'fortress' && view.openSubPage === 'season' && window.innerWidth < PHONE_WIDTH
+    && !view.fortressEditing && target?.closest('.fort-season')) {
+    swipeStart = { ...touch, onFortressPhase: true, phases: FORT_PHASES };
+    return;
+  }
   // The transfers on Invites and Records change by swiping on a phone (Roxanne, 26 Nov).
   if (isOnInvitesOrRecords() && window.innerWidth < PHONE_WIDTH && target?.closest('.inv') && !target.closest('.leave-prompt')) {
     swipeStart = { ...touch, onFortressPhase: false };
@@ -5437,11 +5792,12 @@ function endSwipe(event: TouchEvent): void {
   const across = event.changedTouches[0].clientX - swipeStart.x;
   const down = event.changedTouches[0].clientY - swipeStart.y;
   const onFortressPhase = swipeStart.onFortressPhase;
+  const phases = swipeStart.phases ?? 1;
   swipeStart = null;
   if (Math.abs(across) < SWIPE_DISTANCE || Math.abs(across) < Math.abs(down) * 1.5) return;
   // Swiping to the left brings in what comes next, as turning a page does.
   if (onFortressPhase) {
-    stepFortressPhases(across < 0 ? 1 : -1);
+    stepFortressPhases(across < 0 ? phases : -phases);
   } else if (isOnInvitesOrRecords()) {
     if (inviteDragActive()) return;
     if (!stepTransfer(invitesContext(), across < 0 ? 1 : -1, view.openSubPage as 'invites' | 'records')) return;
@@ -5796,6 +6152,14 @@ async function start(): Promise<void> {
     // SvS Plan and Battle map: a field left or a choice picked in a draft.
     document.addEventListener('change', event => { if (event.target instanceof HTMLElement) battleChange(event.target); });
     document.addEventListener('change', event => { if (event.target instanceof HTMLElement) fortPlaceChange(event.target); });
+    // A draft's name as it is typed, kept so a redraw in the middle of typing does not put the old name back.
+    document.addEventListener('input', event => {
+      const box = event.target;
+      if (box instanceof HTMLInputElement && box.dataset.fortDraftName !== undefined) {
+        fortPlans.typedName = { id: Number(box.dataset.fortDraftName), value: box.value };
+        box.size = Math.max(3, box.value.length);
+      }
+    });
     document.addEventListener('input', event => { if (event.target instanceof HTMLElement) battleInput(event.target); });
     document.addEventListener('focusin', event => { if (event.target instanceof HTMLElement) battleFocus(event.target); });
     document.addEventListener('pointerdown', battlePointerDown);
@@ -5909,6 +6273,7 @@ async function start(): Promise<void> {
       const panel = document.querySelector<HTMLElement>('.calendar-panel');
       if (!panel || view.calendarView === 'year') return;
       layoutBars(panel);
+    shortenDayNames(panel);
       fitBarLabels(panel);
       sizeLanes(panel);
     };
@@ -5923,6 +6288,20 @@ async function start(): Promise<void> {
       const height = bar ? bar.getBoundingClientRect().height : 0;
       document.documentElement.style.setProperty('--top-bar-height', height + 'px');
       const onPhone = window.innerWidth < 1000;
+      // On a phone the page's background travels with the page (tokens.css). Whatever paints it over what scrolls under
+      // (the top bar, a held row) is told where it stands on the page, so it paints the piece that lies behind it.
+      const backgroundTravels = onPhone && typeof CSS !== 'undefined' && CSS.supports('width', 'hypot(1px, 1px)');
+      for (const painted of Array.from(document.querySelectorAll<HTMLElement>(
+        '.top-bar, .page > .toolbar, .page > .section-nav, .calendar-panel .weekday-names, .calendar-panel .held-dates'))) {
+        if (!backgroundTravels) {
+          for (const name of ['--page-x', '--page-y', '--page-height']) painted.style.removeProperty(name);
+          continue;
+        }
+        const box = painted.getBoundingClientRect();
+        painted.style.setProperty('--page-x', (box.left + window.scrollX) + 'px');
+        painted.style.setProperty('--page-y', (box.top + window.scrollY) + 'px');
+        painted.style.setProperty('--page-height', box.height + 'px');
+      }
       // On a phone the Next up tiles above the calendar get smaller and fade as they
       // scroll away (owner, 25 Nov), in every view.
       const tiles = document.querySelector<HTMLElement>('.page > .calendar-layout .next-up');
@@ -5930,6 +6309,20 @@ async function start(): Promise<void> {
         const gone = onPhone ? Math.min(1, Math.max(0, window.scrollY / Math.max(1, tiles.offsetHeight + 14))) : 0;
         tiles.style.transform = gone ? `scale(${1 - 0.15 * gone})` : '';
         tiles.style.opacity = gone ? String(1 - gone) : '';
+      }
+      // The tabs' row of the other pages stays under the top bar too; on a phone it takes the page's tone only once it
+      // is held there, as the Calendar's row does (Roxanne, 8 Dec: the top bar and the row under it stay in place on
+      // every page).
+      const tabsRow = document.querySelector<HTMLElement>('.page > .section-nav');
+      if (tabsRow) tabsRow.classList.toggle('stuck', onPhone && tabsRow.getBoundingClientRect().top <= height + 0.5);
+      // Under the held tabs a card's glass is gone 1.5rem below them, where its text starts to fade (shell.css), and
+      // comes back over the 4rem under that (tokens.css, --glass-cut).
+      const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const glassGoneAt = tabsRow && tabsRow.classList.contains('stuck') ? tabsRow.getBoundingClientRect().bottom + 1.5 * rootSize : null;
+      for (const card of Array.from(document.querySelectorAll<HTMLElement>('.page .glass'))) {
+        const box = glassGoneAt === null ? null : card.getBoundingClientRect();
+        if (box && box.top < glassGoneAt! + 4 * rootSize && box.bottom > 0) card.style.setProperty('--glass-cut', (glassGoneAt! - box.top) + 'px');
+        else if (card.style.getPropertyValue('--glass-cut')) card.style.removeProperty('--glass-cut');
       }
       const names = document.querySelector<HTMLElement>('.calendar-panel .weekday-names');
       if (!names) return;
@@ -5982,6 +6375,17 @@ async function start(): Promise<void> {
     };
     window.addEventListener('scroll', holdDayNames, { passive: true });
     window.addEventListener('resize', holdDayNames);
+    // On a phone the ways back to the left or right float at the middle of the screen's edge (predictions.css): shown
+    // while the page is touched or anything in it moves and for 2 seconds after, then they fade (Roxanne, 9 Dec).
+    let waysBackSleepTimer = 0;
+    function wakeWaysBack(): void {
+      document.documentElement.classList.add('ways-awake');
+      window.clearTimeout(waysBackSleepTimer);
+      waysBackSleepTimer = window.setTimeout(() => document.documentElement.classList.remove('ways-awake'), 2000);
+    }
+    window.addEventListener('scroll', wakeWaysBack, { passive: true, capture: true });
+    window.addEventListener('touchstart', wakeWaysBack, { passive: true });
+    window.addEventListener('pointerdown', wakeWaysBack, { passive: true });
     afterEachDraw.push(holdDayNames);
     // On a narrow phone the date steps down in size until the calendar's line fits.
     const fitToolbar = () => {

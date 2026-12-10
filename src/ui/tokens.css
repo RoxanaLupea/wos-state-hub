@@ -99,7 +99,9 @@
    tools/css/px-to-rem.py keeps the styles in rem. */
 html { font-size: 1rem; } /* size rule */
 @media (min-width: 1000px) {
-  html { font-size: min(1rem, calc(100vw / 101), calc(100vh / 46.25)); } /* size rule */
+  /* 116.5rem is her laptop's window (1864px): the computer design is drawn at that width, and a smaller window shows it
+     all smaller (Roxanne, 8 Dec, from pictures of a smaller laptop: "i like 9 more"). It was 101. */
+  html { font-size: min(1rem, calc(100vw / 116.5), calc(100vh / 46.25)); } /* size rule */
 }
 @media (min-width: 2200px) {
   html { font-size: min(1.25rem, calc(100vh / 46.25)); } /* size rule */
@@ -118,6 +120,23 @@ html { font-size: 1rem; } /* size rule */
     --column: calc((var(--container) - var(--gutter) - 11 * var(--gutter)) / 12);
     --main-area: calc(var(--column) * 8 + var(--gutter) * 7);
     --side-panel: calc(var(--column) * 4 + var(--gutter) * 3);
+    /* The middle of the edge beside the page, where the page arrows and the way back stand. */
+    --arrow-middle: calc(var(--edge) / 2);
+  }
+}
+
+/* The 18 columns (Roxanne, 8 Dec, from pictures: "1+12+4+1"): the columns run across the whole window, one for each
+   edge, 12 for the main area and 4 for the side panel. On the pages she has approved on them so far, the Calendar,
+   Fortress and the player's profile; the other sections keep the 12 columns above until she has seen each one. */
+@media (min-width: 1000px) {
+  :root[data-section="calendar"], :root[data-section="fortress"], :root[data-section="state"]:has(.state-overview),
+  :root[data-section="player"]:has(.pp:not(.in-card)) {
+    --column: calc((100vw - 17 * var(--gutter)) / 18);
+    --container: calc(100vw - 2 * var(--column) - var(--gutter));
+    --main-area: calc(var(--column) * 12 + var(--gutter) * 11);
+    --side-panel: calc(var(--column) * 4 + var(--gutter) * 3);
+    /* The arrows' column is the edge column: its middle. */
+    --arrow-middle: calc(var(--column) / 2);
   }
 }
 
@@ -128,7 +147,44 @@ body {
   color: var(--text);
   background-color: var(--page-color);
   background-image: var(--page-background);
-  background-attachment: fixed;
+  background-attachment: var(--page-attachment); background-size: var(--page-tile-size); background-repeat: var(--page-repeat);
+}
+
+/* On a phone the browser does not stretch the page when it is pulled past its end: the stretch moved the top bar and
+   opened a line under it (Roxanne, 9 Dec: "Keep scrolling after you reach the bottom and hold"; her yes to switching
+   it off, knowing that pulling down to reload goes with it). */
+@media (max-width: 999px) { html, body { overscroll-behavior-y: none; } }
+
+/* How the page's background is laid out. On a computer it is pinned to the window, as it always was. */
+:root { --page-attachment: fixed; --page-tile-size: auto; --page-repeat: repeat; }
+
+/* On a phone the background travels with the page, so its shades move as the page scrolls (Roxanne, 9 Dec: "I ask for
+   the background to scroll ... because I want the shades in it to move"). The first screen is the same four shades in
+   the same places and sizes as before (each radius is the old "farthest corner" share, written out); below it they come
+   round again every --page-tile-height, which ends where the lowest shade ends, and the two shades that can reach
+   above the top on a wide screen are drawn once more a tile lower, so the join never shows.
+   Whatever paints this background over what scrolls under it (the top bar, a held row) is told where it stands on the
+   page (--page-x, --page-y, set in main.ts holdDayNames) and paints the piece that lies behind it: --page-at. So it
+   never shows as a band (her: "when something should fade, you always add a dark background ... I still see a dark
+   band"). --cover-x and --cover-y are how far the painted box starts from its element's corner. */
+@media (max-width: 999px) {
+  @supports (width: hypot(1px, 1px)) {
+    :root {
+      --page-tile-height: calc(100vh + 0.32 * hypot(85vw, 100vh));
+      --page-attachment: scroll; --page-tile-size: 100vw var(--page-tile-height); --page-repeat: repeat-y;
+      --page-background:
+        radial-gradient(circle calc(0.36 * hypot(104vw, 66vh)) at 104vw 34vh, rgba(150, 120, 235, 0.26), transparent),
+        radial-gradient(circle calc(0.36 * hypot(104vw, 66vh)) at 104vw calc(34vh + var(--page-tile-height)), rgba(150, 120, 235, 0.26), transparent),
+        radial-gradient(circle calc(0.40 * hypot(105vw, 52vh)) at -5vw 48vh, rgba(90, 140, 230, 0.32), transparent),
+        radial-gradient(circle calc(0.40 * hypot(105vw, 52vh)) at -5vw calc(48vh + var(--page-tile-height)), rgba(90, 140, 230, 0.32), transparent),
+        radial-gradient(circle calc(0.36 * hypot(90vw, 78vh)) at 90vw 78vh, rgba(70, 190, 180, 0.22), transparent),
+        radial-gradient(circle calc(0.32 * hypot(85vw, 100vh)) at 15vw 100vh, rgba(225, 120, 160, 0.18), transparent);
+    }
+    .top-bar::before, .page > .toolbar, .page > .section-nav::after,
+    .weekday-names::before, .weekday-names::after, .held-dates::before, .held-dates::after {
+      --page-at: calc(0px - var(--page-x, 0px) - var(--cover-x, 0px)) calc(0px - var(--page-y, 0px) - var(--cover-y, 0px));
+    }
+  }
 }
 
 /* While a pop-up or a sheet is open it is what is active: only it scrolls, and the page
@@ -192,6 +248,14 @@ button { color: inherit; }
   box-shadow: var(--glass-shadow);
   backdrop-filter: var(--blur);
   -webkit-backdrop-filter: var(--blur);
+}
+/* On a phone a card's glass thins out before the card reaches the held row of tabs: earlier than its text and over a
+   longer stretch, so the lighter glass never ends in what looks like a cut line (Roxanne, 9 Dec: "the card should
+   fade a little earlier than the text, with a different pace cause the white makes it look like we still have a line
+   cut"). --glass-cut is how far below the card's top its glass is gone (main.ts holdDayNames sets it while the card
+   passes under the tabs); from there the glass comes back over 4rem. Away from the tabs the glass is whole. */
+@media (max-width: 999px) {
+  :where(.page) .glass { background: linear-gradient(to bottom, transparent var(--glass-cut, -4rem), var(--glass) calc(var(--glass-cut, -4rem) + 4rem)); }
 }
 
 /* A player's picture that did not load: the game's logo under a dark veil with the

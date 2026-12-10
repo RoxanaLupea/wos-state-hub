@@ -322,7 +322,7 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
         ` data-start-minute="${start}" data-end-minute="${end}"` +
         ` title="${escapeForPage(what + ' · ' + spanText(opening.start, opening.end))}">` +
         `<span class="bar-segment-name opening-mark-inside">${eventIcon(mark.part.eventTypeId)}` +
-        `${mark.labelled ? escapeForPage(opening.label) : ''}</span></span>`;
+        `${escapeForPage(mark.labelled ? opening.label : eventTypeById(mark.part.eventTypeId)?.ticketCount ?? '')}</span></span>`;
     }
   } else {
     piece.phaseParts.forEach((part, index) => {
@@ -331,7 +331,21 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
         `<span class="bar-segment-name" data-phase-short="${escapeForPage(part.shortName ?? '')}">` +
         `${escapeForPage(part.name)}</span></span>`;
     });
+    // A week with several phases and tickets (Icefire Warhymn League): on a computer the phases stay on line 1 after
+    // the name and the tickets mark line 2 where each prediction ends, as on the League's bar (Roxanne, 8 Dec: "make it
+    // 2 rows, add the ticket in the calendar side").
+    // A ticket where each prediction ends, with how many matches it covers, as the League's tickets are marked
+    // (Roxanne, 8 Dec: "just place tickets on all of them and write times how many").
+    for (const mark of openingMarks.filter(one => !one.labelled)) {
+      const opening = mark.opening;
+      lineTwo += `<span class="bar-segment opening-mark at-end ticket-row"` +
+        ` data-start-minute="${Math.max(piece.start, opening.start, opening.end - 7 * 60)}" data-end-minute="${opening.end}"` +
+        ` title="${escapeForPage(eventTypeName(mark.part.eventTypeId) + ' · ' + spanText(opening.start, opening.end))}">` +
+        `<span class="bar-segment-name opening-mark-inside">${eventIcon(mark.part.eventTypeId)}` +
+        `${escapeForPage(eventTypeById(mark.part.eventTypeId)?.ticketCount ?? '')}</span></span>`;
+    }
   }
+  const ticketsUnderPhases = !phaseOnLineOne && piece.phaseParts.length > 0 && openingMarks.some(one => !one.labelled);
 
   // An event open at set times each day (Wild Brawl): each window is a short white line
   // inside the bar along its bottom edge, like the white lines between days. Pointing
@@ -394,7 +408,9 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
         ? `<span class="bar-stripe-end" data-end-minute="${part.endMinute}"` +
           (part.endMinute === piece.end ? ' data-at-bar-end="yes"' : '') +
           ` title="${escapeForPage(partName + ' · ' + spanText(part.startMinute, part.endMinute))}">` +
-          `${eventIcon(part.eventTypeId)}</span>`
+          eventIcon(part.eventTypeId) +
+          (eventTypeById(bar.eventTypeId)?.daysOnLineTwo
+            ? `<span class="bar-stripe-name">${escapeForPage(eventTypeShortName(part.eventTypeId))}</span>` : '') + '</span>'
         : '') +
       (part.endMinute < piece.end ? barMark(part.endMinute, 'end-mark', partName + ' ends') : '');
   };
@@ -433,13 +449,16 @@ export function renderBar(piece: WeekPiece, options: BarRenderOptions): string {
   // second name, is one line: the phases are written after the name, in their own
   // stretches (Roxanne, 26 Nov: "we have to write it in another way that lets us use one
   // single row"). SvS keeps its two lines, and so does a week with tickets on line 2.
-  const oneLineOnComputer = sideLogo && !partsMode && !phaseOnLineOne && piece.insideParts.length === 0;
+  const oneLineOnComputer = sideLogo && !partsMode && !phaseOnLineOne && piece.insideParts.length === 0 &&
+    !eventTypeById(bar.eventTypeId)?.daysOnLineTwo;
 
   const classes = ['bar', 'clickable'];
   if (oneLineOnComputer) classes.push('one-line-wide');
   if (sideLogo) classes.push('phase-lines');
   if (hasTwoLines) classes.push('two-lines', 'day-lines');
+  if (eventTypeById(bar.eventTypeId)?.daysOnLineTwo) classes.push('named-days');
   if (partsMode) classes.push('parts-bar');
+  if (ticketsUnderPhases) classes.push('with-tickets');
   // One named stretch on line 2 (TAL's Preview) is written under the name, like a
   // second line of text, not centred in the bar.
   const lineTwoNames = (lineTwo.match(/class="bar-segment-name/g) ?? []).length;

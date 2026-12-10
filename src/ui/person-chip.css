@@ -3,4 +3,4 @@
 .person-chip > i { flex: none; width: 1.5rem; height: 1.5rem; border-radius: 25%; overflow: hidden; display: flex; align-items: center; justify-content: center;
   font-style: normal; font-size: 0.6875rem; font-weight: 800; color: var(--text-muted); background: var(--glass-strong); }
 .person-chip > i img { width: 100%; height: 100%; object-fit: cover; border-radius: 25%; display: block; }
-.person-chip > span { font-size: 0.8125rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.person-chip > span { font-size: 0.8125rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; overflow: clip visible; min-width: 0; text-overflow: ellipsis; }

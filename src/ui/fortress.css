@@ -86,14 +86,20 @@
    line sit at the same height, whatever the length of the reward's name. */
 .fort-spots .fort-spot { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0.1875rem; justify-items: center; align-items: start; }
 .fort-spot-name { font-size: 0.875rem; font-weight: 800; color: var(--text); white-space: nowrap; }
+/* A building with no alliance shown is a second version of the same element in the same rectangle (Roxanne, 8 Dec:
+   "the reward gets slightly bigger and moves at the bottom and the font also gets bigger and stays where it is,
+   making a new element in the same rectangle so when the alliance is not displayed the layout still holds"; then "the
+   tile higher a little the fort lower a little"). --spot-rest is what the first version has under the name: its tile,
+   its gaps and its alliance's line. */
+.fort-spots .fort-spot.no-alliance { --tile-size: 4.5rem; --spot-rest: 5.46875rem; }
+.fort-spots .fort-spot.no-alliance .fort-spot-name { font-size: 1rem; line-height: 0.9375rem; position: relative; top: 0.3125rem; }
+.fort-spots .fort-spot.no-alliance > .fort-reward { grid-row: 2 / 5; align-self: end; align-content: end; box-sizing: border-box;
+  min-height: var(--spot-rest); padding-bottom: 0.3125rem; }
 /* A bigger tile than the game's 44px one: its frame and its numbers grow with it, in
    the same proportion as the game's. */
 .fort-spot .reward-tile {
   width: var(--tile-size); height: var(--tile-size);
   border-width: calc(var(--tile-size) * 1.5 / 44); border-radius: calc(var(--tile-size) * 8 / 44);
-}
-.fort-spot .reward-tile .tile-qty {
-  right: calc(var(--tile-size) * 2 / 44); bottom: calc(var(--tile-size) * 1 / 44);
 }
 .fort-spot .reward-tile .tile-top { font-size: calc(var(--tile-size) * 7 / 44); }
 /* Every alliance pill has the same size, alone or next to the one from the phase before. */
@@ -163,6 +169,9 @@
 .fort-season-title.now .fort-phase-title { color: var(--event-mark); }
 .fort-season-title .edit-button { margin-left: 0.75rem; vertical-align: middle; }
 .fort-season-title .edit-button.on .words { color: var(--event-mark); }
+/* Phone: the dates under the Season tab, Edit beside them (Roxanne, 10 Dec). */
+.fort-season-days { font-size: 0.875rem; font-weight: 700; color: var(--text-muted); }
+.fort-season-head .edit-button.on .words { color: var(--event-mark); }
 .fort-grid { --tile-size: 3.25rem; border-collapse: collapse; margin: 0 auto; }
 .fort-grid th {
   padding: 0 0.25rem 0.5rem; font-size: 0.71875rem; font-weight: 800; letter-spacing: 0.06em;
@@ -191,10 +200,14 @@
 @media (max-width: 699px) {
   /* The whole season fits the screen: smaller tiles, narrow columns. */
   .fort-season { --pill-width: 2.125rem; --pill-text: 0.6875rem; }
-  .fort-season-head { gap: 0.625rem; }
+  /* The dates right under the tabs (Roxanne, 10 Dec: "the time is immediately under the tabs"). */
+  .fort-season-head { gap: 0.625rem; margin-top: 0; }
   .fort-grid { --tile-size: 2.25rem; }
   .fort-grid th { padding: 0 0 0.375rem; font-size: 0.625rem; letter-spacing: 0.02em; }
-  .fort-grid thead th span { display: block; font-size: 0.5625rem; }
+  /* "Phase 1" on one line (Roxanne, 9 Dec). */
+  .fort-grid thead th .fort-phase-open { white-space: nowrap; }
+  .fort-grid thead th .fort-phase-open { letter-spacing: 0; }
+  .fort-grid thead th span { font-size: 0.5rem; }
   /* The season's dates are under its title; the columns only need the phase. */
   .fort-grid thead small { display: none; }
   /* Smaller, quieter pills, so the tiles lead. */
@@ -314,9 +327,8 @@
   /* With leads to move, the phases take the 8 columns and the leads' buffs the 3 beside them; the cards before and
      after peek at the sides and fade, as the calendar's days do (Roxanne, 8 Dec: "ok, it looks good"). */
   .fort-phase-layout.with-leads { grid-template-columns: var(--main-area) var(--side-panel); gap: var(--gutter); }
-  .fort-phase-layout.with-leads > .fort-phase-row { overflow: hidden;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent); }
+  /* No fade at the sides (Roxanne, 8 Dec: "just the fade removed"; the side cards stay a little dimmed). */
+  .fort-phase-layout.with-leads > .fort-phase-row { overflow: hidden; }
   /* Taller, sized from the frame's unit so every screen keeps the proportions (Roxanne, 8 Dec: "i obviously want it
      taller", then "the tiles are huge, the tags are stuck to the tiles, the fort names are small"). The card is as tall
      as its content, never stretched to the screen's height ("i see no reason for all forts and sh to fit in the
@@ -343,25 +355,22 @@
   .fort-phase-row .fort-spots { --tile-size: 4.5rem; gap: 1.35rem 0.5rem; }
   .fort-phase-row .fort-spots .fort-spot { row-gap: 0.45rem; width: 6rem; }
   .fort-phase-row .fort-spot-name { font-size: 0.75rem; }
+  .fort-phase-row .fort-spots .fort-spot.no-alliance { --tile-size: 5.25rem; --spot-rest: 6.7875rem; }
+  .fort-phase-row .fort-spots .fort-spot.no-alliance .fort-spot-name { font-size: 0.9375rem; line-height: 0.875rem; top: 0.375rem; }
+  .fort-phase-row .fort-spots .fort-spot.no-alliance > .fort-reward { padding-bottom: 0.375rem; }
   .fort-phase-row .fort-spot-holders { gap: 0.2rem; }
   .fort-phase-row .fort-spot-arrow { font-size: 0.7rem; }
   .lead-buffs { align-self: stretch; min-height: 0; }
   .lead-buffs .lb-body { overflow-y: auto; scrollbar-width: none; }
   .lead-buffs .lb-body { gap: 1rem; padding: 1rem 1.1rem; }
-  .lead-buffs .lb-head { grid-template-columns: 2.6rem 1fr auto; gap: 0 0.7rem; }
-  .lead-buffs .lb-head .reward-tile { --tile-size: 2.6rem; }
-  .lead-buffs .lb-join, .lead-buffs .lb-time { font-size: 0.8rem; }
-  .lead-buffs .lb-item, .lead-buffs .lb-from, .lead-buffs .lb-time small { font-size: 0.6rem; }
-  .lead-buffs .lb-leads { font-size: 0.7rem; padding-left: 3.3rem; gap: 0.3rem 0.6rem; }
+  /* The leads a size step smaller than the Foundry's members, so two fit beside each other. */
+  .lead-buffs .lb-leads { gap: 0.4rem 0.8rem; }
+  .lead-buffs .lb-leads .lb-lead { grid-template-columns: 1.4rem minmax(0, 1fr) auto; column-gap: 0.4rem; font-size: 0.7rem; }
+  .lead-buffs .lb-leads .lb-lead .pic { width: 1.4rem; height: 1.4rem; font-size: 0.65rem; }
+  .lead-buffs .lb-leads .lb-lead .name { font-size: 0.7rem; }
 }
-/* On a phone the way back sits under the card, at its left or right edge, the side the phase being played went off
-   (Roxanne, 7 Dec: it covered the card's words; "just put them underneath on the phone", aligned "to the left or the
-   right"). Covering nothing, it stays. */
-@media (max-width: 999px) {
-  .fort-phase-row > .next-transfer-tab[data-shown="phone"] { position: static; margin-top: 0.75rem; }
-  .fort-phase-row > .next-transfer-tab[data-shown="phone"].on-left { justify-self: start; }
-  .fort-phase-row > .next-transfer-tab[data-shown="phone"].on-right { justify-self: end; }
-}
+/* On a phone the way back floats at the middle of the screen's edge and fades, as on the Timeline (predictions.css;
+   Roxanne, 9 Dec, replacing "just put them underneath on the phone" of 7 Dec). */
 /* The totals under the season on a phone, with the side room and spacing the Rewards page had (a work page's). */
 .fort-totals { display: flex; flex-direction: column; gap: 2.125rem; padding: 1.125rem 1rem 1.75rem; }
 /* The side arrows: round in the event's colour, the arrow in the tab's ink (Roxanne, 7 Dec; shell.css, the arrows in
@@ -372,12 +381,12 @@
    text", then "a deeper purple"). The way back is in the same colours. */
 /* Fortress's purple (#B0AAF1) at a lower lightness, its hue and strength kept (OKLCH 0.50 and 0.44, chroma 0.101, hue
    288): mixing it with black had made it grey (Roxanne, 7 Dec: "is it the same tone of purple but darker?"). */
-.fort-phase-row { --head-fill: linear-gradient(180deg, #615999, #504887); }
+.fort-phase-row, .fort-season { --head-fill: linear-gradient(180deg, #615999, #504887); }
 .fort-phase-card { padding-top: 0; overflow: hidden; }
 .fort-phase-title { margin: 0 -14px 0.375rem; padding: 0.625rem 0.875rem 0.5625rem; color: #FFFFFF; background: var(--head-fill); }
 .fort-phase-pin { left: 0.875rem; --event-mark: #FFFFFF; }
 .fort-phase-card .fort-board > .fort-spots-line:first-of-type { display: none; }
-.fort-phase-row .next-transfer-tab { background: var(--head-fill); color: #FFFFFF; }
+.fort-phase-row .next-transfer-tab, .fort-season > .next-transfer-tab { background: var(--head-fill); color: #FFFFFF; }
 
 /* ---------- Fortress Season and Rewards as one page on a computer (Roxanne, 7 Dec; layout.md "Page templates") ---------- */
 /* Season over columns 1 to 7, the alliances' season totals over the other 4, 1rem apart; each area headed by its title
@@ -396,16 +405,12 @@
   .season-merge { display: grid; grid-template-columns: var(--main-area) minmax(0, 1fr);
     grid-template-rows: 2.75rem auto minmax(0, 1fr); column-gap: var(--gutter); align-items: start; flex: 1 1 auto; min-height: 0; }
   .season-merge > .distribution { grid-column: 1; }
-  /* Nothing published: the rewards alone, forts on the left and strongholds on the right in equal halves (Roxanne,
-     8 Dec: "showin forts on the left and sh on the right equal split", only for this view). */
-  .season-merge.alone { grid-template-columns: minmax(0, 1fr); }
-  .season-merge.alone > .fp-side.distribution { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter);
-    align-items: start; }
-  .season-merge.alone .fp .fort-grid td, .season-merge.alone .fp .fort-grid thead th:not(.fp-corner) { padding-left: 0.25rem;
-    padding-right: 0.25rem; }
-  .season-merge.alone .fp .fort-grid .reward-tile { zoom: 0.92; }
+  /* Nothing published: the season's one table alone, as wide as with the totals beside it, in the middle (Roxanne,
+     9 Dec: "when we display fortress without a schedule it should be centered"). */
+  .season-merge.alone { grid-template-columns: var(--main-area); justify-content: center; }
   .season-merge > .totals { grid-column: 2; }
-  .season-merge > .fp-head { grid-row: 1; height: 2.75rem; display: flex; align-items: center; gap: 0.75rem; padding-left: 1rem; }
+  /* The titles start on their panel's first column (Roxanne, 9 Dec: "Titles start at the same column too"). */
+  .season-merge > .fp-head { grid-row: 1; height: 2.75rem; display: flex; align-items: center; gap: 0.75rem; }
   /* While planning: the drafts and places over Season's area; both sides' panels start under them. */
   .season-merge > .fp-planning { grid-row: 2; grid-column: 1; display: flex; flex-direction: column; gap: 0.625rem; padding-bottom: 1rem; }
   .season-merge > .fp-side { grid-row: 3; min-height: 0; max-height: 100%; align-self: stretch; overflow-y: auto;
@@ -428,13 +433,62 @@
   .fp thead th { background: var(--band); color: var(--band-ink-soft); border: none; padding: 0.5rem 0.25rem; font-size: 0.6875rem;
     font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; vertical-align: middle; line-height: 1; }
   .fp thead th.now { color: var(--band-ink); }
+  /* The totals carry their colour as a tint over the whole card, strongest in the top-left corner and thinning out
+     towards the bottom-right, with no header band (Roxanne, 9 Dec: "I don't like the purple and golden from the
+     headers", "a golden and purple tint instead for the totals", "not the same intensity for the entire card, not a
+     flat design", the glow "from the corner", "a little more orange in the yellow"). The strengths are Claude's. */
+  .fp-side.totals .fp { --band-ink: #fff; --band-ink-soft: rgba(255, 255, 255, 0.78); }
+  .fp-side.totals .fp thead th { background: none; }
+  .fp-side.totals .fp.purple { background: radial-gradient(120% 140% at 0% 0%, rgba(97, 89, 153, 0.66) 0%,
+    rgba(97, 89, 153, 0.26) 45%, rgba(97, 89, 153, 0.06) 100%), var(--glass); }
+  .fp-side.totals .fp.gold { background: radial-gradient(120% 140% at 0% 0%, rgba(234, 160, 62, 0.50) 0%,
+    rgba(234, 160, 62, 0.18) 45%, rgba(234, 160, 62, 0.04) 100%), var(--glass); }
+  /* The season's whole table: a plain row of phases, the forts, a line, the strongholds. Every one of its 16 rows is
+     on screen: a tile's size comes from the window's height (the 13.5rem are what stands above and below the rows),
+     never bigger than the tile's own size (Roxanne, 9 Dec: "seeing all of them is important", "visible enough so we
+     don't struggle when we plan"). The tags keep their size. */
+  .fp.season-whole { --band-ink: #fff; --band-ink-soft: rgba(255, 255, 255, 0.78); }
+  .fp.season-whole thead th { background: none; border-bottom: 1px solid var(--glass-border); }
+  .fp.season-whole .fp-strongholds tr:first-child td, .fp.season-whole .fp-strongholds tr:first-child th {
+    border-top: 2px solid rgba(255, 255, 255, 0.24); }
+  .fp.season-whole .fort-grid { --tile-size: min(3.25rem, calc((100vh - 13.5rem) / 16 - 0.4rem)); }
+  .fp.season-whole .fort-grid td { padding: 0.15625rem 0; }
+  .season-merge > .fp-side.distribution { padding-bottom: 0; }
+  /* The places' pickers above the totals, two rows of four. */
+  .fp-side.totals > .fp-places { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; flex: none; }
+  /* The drafts' drop-down and the open draft's actions in the title row. */
+  .fp-head .fp-draft-pick { flex: 0 1 auto; width: auto; min-width: 0; max-width: 16rem; height: 2rem; min-height: 0; padding: 0 1.5rem 0 0.625rem;
+    font-size: 0.875rem; font-weight: 800; line-height: 1; }
+  /* The open draft's name is typed in place: the pick keeps its look and size, the name in it is the box (as wide as
+     the name), and the arrow at its end opens the list. */
+  .fp-head .fp-draft-pick.naming { display: inline-flex; align-items: center; padding: 0; background-position: right 0.5rem center; }
+  .fp-head .fp-draft-pick.naming:focus-within { border-color: var(--section); background-color: rgba(255, 255, 255, 0.09); }
+  .fp-head .fp-draft-pick.naming .fp-draft-name { field-sizing: content; min-width: 2.5rem; max-width: 12rem; height: 100%; margin: 0;
+    padding: 0 0.25rem 0 0.625rem; border: none; background: none; outline: none; font: inherit; color: inherit; cursor: text; }
+  .fp-head .fp-draft-pick.naming .fp-draft-private { padding-right: 0.25rem; white-space: nowrap; }
+  .fp-head .fp-draft-pick.naming .fp-draft-arrow { flex: none; width: 1.5rem; height: 100%; padding: 0; border: none; background: none;
+    cursor: pointer; }
+  /* The pick is a button with the site's pop-up pick under it; a long draft name ends in "...". */
+  .fp-head .fp-draft-pick-at { flex: 0 1 auto; min-width: 0; display: flex; }
+  .fp-head button.fp-draft-pick { text-align: left; white-space: nowrap; overflow: hidden; overflow: clip visible; text-overflow: ellipsis; }
+  .fp-head .bt-drafts .fp-draft-acts { margin-left: auto; }
+  .fp-head .bt-drafts .fp-draft-acts + .bt-draft-acts { margin-left: 0; }
+  /* The reward table does not fade at its lower edge where it scrolls on: she plans all 12 forts there and wants
+     the last rows clear (Roxanne, 9 Dec: "I want to not have the fade since I will plan for all 12 forts"). Scrolled,
+     it still fades in at the top as every scrolling box does. */
+  .season-merge > .fp-side.distribution.more-below { -webkit-mask-image: none; mask-image: none; }
+  .season-merge > .fp-side.distribution.more-above.more-below { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 1.75rem);
+    mask-image: linear-gradient(to bottom, transparent, #000 1.75rem); }
   .fp thead .fort-phase-open { font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; background: none;
     border: none; padding: 0; cursor: pointer; }
   .fp th.fort-row-name { padding: 0 0 0 1rem; font-size: 0.875rem; white-space: nowrap; }
   /* Rows apart, a thin line between them (Roxanne, 8 Dec: "there's literally no spacing in between rows"). */
-  .fp .fort-grid td { padding: 0.5625rem 0; text-align: center; }
+  /* The rows are tight enough that all 12 forts show on the monitor and the laptop without scrolling (Roxanne, 9 Dec:
+     "i want to see how we can fit all 12 forts on the monitor screen"; her "ok" on 0.3125rem, Claude's value). */
+  .fp .fort-grid td { padding: 0.3125rem 0; text-align: center; }
   .fp .fort-grid tbody tr + tr td, .fp .fort-grid tbody tr + tr th { border-top: 1px solid var(--glass-border); }
-  .fp .fort-grid .fort-spot { width: auto; margin: 0 auto; flex-direction: row; justify-content: center; align-items: center; gap: 0.375rem; }
+  /* The pill stands clear of the reward (her, 9 Dec: "too close to the reward"; 0.625rem is Claude's value). */
+  .fp .fort-grid .fort-spot { width: auto; margin: 0 auto; flex-direction: row; justify-content: center; align-items: center; gap: 0.625rem; }
   .fp .fort-grid .fort-spot .fort-spot-tag { order: 0; flex: none; }
   .fp .fort-grid .fort-spot .fort-reward { order: 1; flex: none; }
 
@@ -490,15 +544,19 @@
     width: max-content; max-width: 16.25rem; margin-top: 0.25rem; padding: 0.5rem; border-radius: 0.75rem; background: var(--popup-glass);
     border: 1px solid var(--glass-border); box-shadow: var(--popup-edge), 0 0.75rem 1.75rem rgba(0, 0, 0, 0.55); }
   /* Near the panel's sides it opens inward, so the panel never cuts it off. */
+  /* The lowest rows open their choices upward: all 16 rows fill the screen's height, so under the pill there is no
+     room left (Roxanne, 9 Dec: "i can't change the alliance tags in edit mode in season"). */
+  .fp .fort-grid tbody.fp-strongholds .fort-spot.editable .fort-card-choices,
+  .fp .fort-grid tbody:not(.fp-strongholds) tr:nth-last-child(-n+2) .fort-spot.editable .fort-card-choices { top: auto; bottom: 100%;
+    margin-top: 0; margin-bottom: 0.25rem; }
   .fp .fort-grid td:nth-child(-n+3) .fort-spot.editable .fort-card-choices { left: 0; transform: none; }
   .fp .fort-grid td:nth-last-child(-n+3) .fort-spot.editable .fort-card-choices { left: auto; right: 0; transform: none; }
   .fp .fort-spot.editable .fort-card-choices .fort-choices { flex-wrap: wrap; justify-content: center; }
   .fp .fort-spot.editable .fort-card-choices .fort-choices.holders { flex-direction: column; align-items: center; gap: 0.375rem; }
   .fp .fort-spot.editable .fort-card-choices .fort-choices-row { display: flex; gap: 0.375rem; justify-content: center; }
   /* The caret sits inside the pill, which keeps its width, so editing moves nothing. */
-  .fp .fort-spot.editable .fort-spot-tag { position: relative; padding-left: 0.125rem; padding-right: 0.75rem; }
-  .fp .fort-spot.editable .fort-spot-tag::after { content: ''; position: absolute; right: 0.375rem; top: 50%; width: 0.25rem; height: 0.25rem;
-    margin-top: -3.5px; border-right: 0.125rem solid currentColor; border-bottom: 0.125rem solid currentColor; transform: rotate(45deg); }
+  /* While planning the pill has no arrow: clicking it opens the choices (Roxanne, 9 Dec: "did you remove the arrow? I
+     would too, but clicking on one should still open my alliance options, mains, academies, others"). */
 }
 
 /* The leads' buffs (Roxanne, 8 Dec): one block per buff fort, its buff, the alliance to join and the time left, the
@@ -507,14 +565,32 @@
 .lead-buffs .lb-body { display: flex; flex-direction: column; gap: 1.125rem; padding: 1rem 1.125rem 1.25rem; font-size: 0.8125rem; }
 .lead-buffs .lb-group { display: flex; flex-direction: column; gap: 0.625rem; }
 .lead-buffs .lb-group + .lb-group { border-top: 1px solid var(--line, rgba(255, 255, 255, 0.08)); padding-top: 1rem; }
-.lead-buffs .lb-head { display: grid; grid-template-columns: 3rem 1fr auto; gap: 0 0.75rem; align-items: center; }
-.lead-buffs .lb-head .reward-tile { --tile-size: 3rem; width: var(--tile-size); height: var(--tile-size); }
-.lead-buffs .lb-what { display: flex; flex-direction: column; gap: 0.1875rem; min-width: 0; }
-.lead-buffs .lb-join { font-size: 0.9375rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+/* The timer and the buff's tile start level with the alliance's name (Roxanne, 8 Dec). */
+.lead-buffs .lb-head { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto auto; gap: 0 0.5rem; align-items: start; }
+/* The alliance's logo, as tall as the three lines beside it; its tag in the logo's place until it has one (as on My
+   alliance). */
+.lead-buffs .lb-logo { width: 3.5rem; height: 3.5rem; display: flex; align-items: center; justify-content: center; }
+.lead-buffs .lb-logo img { width: 100%; height: 100%; object-fit: contain; }
+.lead-buffs .lb-logo span { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; border-radius: 28%;
+  background: var(--banner-fill); font-size: 1.0625rem; font-weight: 800; color: #fff; }
+.lead-buffs .lb-what { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0; }
+.lead-buffs .lb-alliance { font-size: 0.9375rem; font-weight: 700; overflow: hidden; overflow: clip visible; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
 .lead-buffs .lb-item { font-size: 0.75rem; color: var(--text-faint); }
-.lead-buffs .lb-time { text-align: right; font-size: 0.9375rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lead-buffs .lb-time { text-align: right; font-size: 1.125rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lead-buffs .lb-time small { display: block; font-size: 0.6875rem; font-weight: 500; color: var(--text-faint); }
-.lead-buffs .lb-leads { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 0.625rem; padding-left: 3.75rem; font-size: 0.8125rem; }
-.lead-buffs .lb-leads b { font-weight: 700; text-align: right; }
-.lead-buffs .lb-from { color: var(--text-faint); font-size: 0.6875rem; margin-left: 0.375rem; }
-@media (max-width: 999px) { .fort-phase-layout > .lead-buffs { margin: 0.875rem 0.5rem 0; } }
+/* The tile keeps the last column when there is no timer before it. */
+.lead-buffs .lb-head .reward-tile { --tile-size: 2.25rem; width: var(--tile-size); height: var(--tile-size); grid-column: 4; }
+/* The leads, two beside each other on every screen (Roxanne, 8 Dec: "I want 2 columns on the phone too"): each is the
+   Foundry members' row (foundry-result.css): picture, [TAG]Name, and how many buffs they take where the members have
+   their points. */
+.lead-buffs .lb-leads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lead-buffs .lb-lead { display: grid; grid-template-columns: 1.625rem minmax(0, 1fr) auto; align-items: center; column-gap: 0.5rem;
+  min-width: 0; font-size: 0.8125rem; }
+.lead-buffs .lb-lead b { font-weight: 800; font-variant-numeric: tabular-nums; }
+@media (max-width: 999px) {
+  .fort-phase-layout > .lead-buffs { margin: 0.875rem 0.5rem 0; }
+  .lead-buffs .lb-leads { gap: 0.5rem 0.75rem; }
+  .lead-buffs .lb-leads .lb-lead { grid-template-columns: 1.5rem minmax(0, 1fr) auto; column-gap: 0.375rem; font-size: 0.75rem; }
+  .lead-buffs .lb-leads .lb-lead .pic { width: 1.5rem; height: 1.5rem; font-size: 0.6875rem; }
+  .lead-buffs .lb-leads .lb-lead .name { font-size: 0.75rem; }
+}

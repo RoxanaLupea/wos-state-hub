@@ -30,7 +30,8 @@ export function eventCardStyle(eventTypeId: string): string {
 
 // One tile per event. An event shown whole (State of Power) keeps its one tile from
 // "Next up" to its end: "Now" while it runs, with the stage it is in under its name.
-type Tile = { eventTypeId: string; stageId: string; startMinute: number; endMinute: number; isNow: boolean };
+// key: the occurrence a tap on the tile opens.
+type Tile = { eventTypeId: string; stageId: string; startMinute: number; endMinute: number; isNow: boolean; key: string };
 
 export function nextUpTiles(occurrences: Occurrence[]): string {
   const now = nowMinute();
@@ -46,7 +47,7 @@ export function nextUpTiles(occurrences: Occurrence[]): string {
     if (!wholeId) {
       if (occurrence.startMinute > now) {
         tiles.push({ eventTypeId: occurrence.eventTypeId, stageId: '', startMinute: occurrence.startMinute,
-          endMinute: occurrence.endMinute, isNow: false });
+          endMinute: occurrence.endMinute, isNow: false, key: occurrence.key });
       }
       continue;
     }
@@ -59,7 +60,7 @@ export function nextUpTiles(occurrences: Occurrence[]): string {
     const isNow = stages[0].startMinute <= now;
     const stage = isNow ? stages.filter(one => one.startMinute <= now).pop() ?? stages[0] : stages[0];
     tiles.push({ eventTypeId: wholeId, stageId: stage.eventTypeId, startMinute: stage.startMinute,
-      endMinute: stage.endMinute, isNow });
+      endMinute: stage.endMinute, isNow, key: stage.key });
   }
 
   const shown = tiles
@@ -86,7 +87,10 @@ export function nextUpTiles(occurrences: Occurrence[]): string {
       ? 'Until ' + shortDayText(shownDayOf(tile.endMinute - (endText === '00:00' ? 1 : 0))) +
         (endText === '00:00' ? '' : ' · ' + endText)
       : shortDayText(shownDayOf(tile.startMinute)) + (startText === '00:00' ? '' : ' · ' + startText);
-    return `<div class="next-tile glass" style="${eventCardStyle(tile.eventTypeId)}">` +
+    // A tap opens the event's card, as a tap on its bar does (Roxanne, 8 Dec: "the next up and then should also open
+    // their cards on the right pannel").
+    return `<div class="next-tile glass clickable" role="button" tabindex="0" data-open-event="${escapeForPage(tile.key)}"` +
+      ` style="${eventCardStyle(tile.eventTypeId)}">` +
       `<div class="next-tile-head">${eventBadge(tile.eventTypeId)}` +
       `<div class="next-tile-names"><span class="next-tile-label">${label}</span>` +
       (tile.stageId

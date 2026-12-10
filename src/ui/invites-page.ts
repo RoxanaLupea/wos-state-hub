@@ -51,6 +51,13 @@ export interface InvitesContext {
   // The player's profile, as the profile page draws it.
   profileOf(invite: Invite): string;
   lookUp(id: string): Promise<LookedUp | null>;
+  // A listed player who is already in our state: the tag of the alliance they joined here ('' when none yet); null
+  // when they are not here (Roxanne, 9 Dec: "they joined an alliance for the first time in the new state, so they
+  // are part of that alliance").
+  arrivedAt(invite: Invite): string | null;
+  // The tag of the alliance a player is in here, by the player's ID: for a contact who is one of our players, the
+  // alliance shown is the one they are in now. '' when the player is not on our rosters.
+  joinedTagOf(playerId: string): string;
   // The transfer manager is set with the president of the SvS before the transfer; it is
   // changed here only when we won its Preparation and lost its Battle (Roxanne, 26 Nov).
   managerChangeable(date: string): boolean;
@@ -268,7 +275,9 @@ function listSection(list: InviteList, shown: Shown, context: InvitesContext, al
     const previous = rows[index - 1]?.groupNumber ?? null;
     const next = rows[index + 1]?.groupNumber ?? null;
     return inviteRow({
-      invite, status: showStatus ? statusOf(invite, shown.cap) : null, cap: shown.cap, alliances: context.alliances,
+      invite: context.joinedTagOf(invite.contactPlayerId) ? { ...invite, contactTag: context.joinedTagOf(invite.contactPlayerId) } : invite,
+      status: showStatus ? statusOf(invite, shown.cap, context.arrivedAt(invite) !== null) : null, cap: shown.cap,
+      alliances: context.alliances, arrivedTag: context.arrivedAt(invite),
       groupColour: group !== null ? colours.get(group) ?? null : null,
       groupFirst: group !== previous, groupLast: group !== next,
       copied: state.copiedId === invite.playerId,
@@ -277,7 +286,8 @@ function listSection(list: InviteList, shown: Shown, context: InvitesContext, al
       compact,
       playerBlock: computer,
       canMove: context.mayChangeLists && !state.editing,
-      canSetStatus: manages && !state.editing,
+      // A player who is already here transferred: there is nothing to set.
+      canSetStatus: manages && !state.editing && context.arrivedAt(invite) === null,
       editing: state.editing && context.mayChangeLists ? {
         inGroup: group !== null,
         groupPickOpen: state.groupPickFor === invite.id,
@@ -321,10 +331,10 @@ function listActions(context: InvitesContext): string {
 // ---------------------------------------------------------------------------
 // The card with the transfer's numbers
 
-function statusCounts(shown: Shown): [InviteStatus, number][] {
+function statusCounts(context: InvitesContext, shown: Shown): [InviteStatus, number][] {
   const counts = new Map<InviteStatus, number>();
   for (const list of INVITE_LISTS) for (const invite of shown.lists[list]) {
-    const status = statusOf(invite, shown.cap);
+    const status = statusOf(invite, shown.cap, context.arrivedAt(invite) !== null);
     counts.set(status, (counts.get(status) ?? 0) + 1);
   }
   if (shown.phase === 'over') return (['transferred', 'rejected', 'expired'] as InviteStatus[]).map(one => [one, counts.get(one) ?? 0]);
@@ -476,7 +486,7 @@ function specialStar(shown: Shown): string {
 
 function statsCard(shown: Shown, context: InvitesContext, title: { phase: string; value: string }): string {
   const over = shown.phase === 'over' && shown.isCurrent;
-  const counts = statusCounts(shown);
+  const counts = statusCounts(context, shown);
   const bar = counts.filter(([, count]) => count).map(([status, count]) => `<i class="s-${status}" style="flex: ${count}"></i>`).join('');
   const cells = counts.map(([status, count]) => `<div class="sc s-${status}"><span class="stc s-${status}">${statusIcon(status)}` +
     `<span class="words">${STATUS_WORDS[status]}</span></span><b>${count}</b></div>`).join('');

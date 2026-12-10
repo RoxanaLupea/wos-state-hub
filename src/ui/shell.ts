@@ -5,7 +5,7 @@ import { currentTimeMode, gameClockText, nowMinute } from '../calendar/time-mode
 import { playerPictureMarkup } from './broken-picture.ts';
 import { escapeForPage } from './escape.ts';
 import { logoSvg } from './logo.ts';
-import { eventIcon, imageUrl } from './event-icon.ts';
+import { eventIcon, imageUrl, siteImageUrl } from './event-icon.ts';
 import { eventTypeName } from '../data/catalog.ts';
 
 export interface SubPage {
@@ -70,7 +70,8 @@ export const PAGES: Page[] = [
   },
   // The state at a glance, and its leaderboards (Roxanne, 29 Nov).
   { id: 'state', label: 'State', forGuests: true,
-    pages: [{ id: 'overview', label: 'Overview', forGuests: true }, { id: 'leaderboards', label: 'Leaderboards' }] },
+    pages: [{ id: 'overview', label: 'Alliances', forGuests: true }, { id: 'results', label: 'Results' },
+      { id: 'leaderboards', label: 'Leaderboards' }] },
   {
     // The alliance's own pages (Roxanne, 3 Dec): Times is its card (logo, name, leader, event times), Members its
     // members as cards. Academies and Opponents are hidden for now, not deleted ("just hide it for now ... Ask me
@@ -105,6 +106,10 @@ export const ADMIN_PAGE: Page = {
 
 // The pages a section shows now: a page that belongs to one event only shows while the section is about it, an admin's
 // page only to admins, and to a guest only the pages marked forGuests.
+// The preview copy of the site (its address ends in /preview/) says so in its top bar, so it is never mistaken for
+// the live site (Roxanne, 8 Dec). The live site never shows the mark.
+export const isPreview = (import.meta.env?.BASE_URL ?? '/') !== '/';
+
 export function shownSubPages(page: Page, eventTypeId: string | null, isAdmin = true, isGuest = false): SubPage[] {
   return page.pages.filter(sub => (!sub.onlyFor || sub.onlyFor === eventTypeId) && (!sub.notFor || sub.notFor !== eventTypeId) &&
     (!sub.adminOnly || isAdmin) && (!isGuest || Boolean(sub.forGuests)));
@@ -157,30 +162,58 @@ export interface TopBarOptions {
   adminTab?: boolean;
   // Not signed in: only the sections a guest sees.
   isGuest?: boolean;
+  // The logo of the alliance My alliance shows, a picture's address, or null when it has none.
+  allianceLogo?: string | null;
 }
 
 // The Calendar's own logo; the other sections borrow their event's.
 const CALENDAR_LOGO_FILE = 'calendar';
+// The game's logo, the frozen globe: the State's and the Map's logo for now (Roxanne, 8 Dec: "the whiteout survival
+// logo with the globe").
+const GAME_LOGO_FILE = 'wos-logo';
+// A section's full name when it is open, in two words (Roxanne, 8 Dec: "a better name for calendar made out of 2 words
+// so it can use white and blue, lowercase and uppercase"; "Event CALENDAR it is"; "My ALLIANCE"; "State MAP"; "1458
+// state with the globe").
+function fullNameOf(page: Page, options: TopBarOptions): string | null {
+  if (page.id === 'calendar') return 'Event Calendar';
+  if (page.id === 'state') return `${options.stateNumber} State`;
+  if (page.id === 'map') return 'State Map';
+  if (page.id === 'alliance') return 'My Alliance';
+  return null;
+}
 
 // The open section is marked by its logo and its full name in its own colour, with the
 // line under it on the band's edge. A section with no logo of its own shows its name only.
+// A section's logo: the Calendar's own, or its event's; none for a section without one.
+function sectionLogo(page: Page, options: TopBarOptions): string {
+  const eventTypeId = page.id === 'event' ? options.eventTypeId : page.eventTypeId ?? null;
+  const picture = page.id === 'calendar' ? imageUrl(CALENDAR_LOGO_FILE)
+    : page.id === 'state' || page.id === 'map' ? siteImageUrl(GAME_LOGO_FILE)
+    : page.id === 'alliance' ? options.allianceLogo ?? '' : '';
+  return picture ? `<img class="event-icon" src="${escapeForPage(picture)}" alt="">` : eventTypeId ? eventIcon(eventTypeId) : '';
+}
+
+// A section that is not open: on a computer only its logo (Roxanne, 8 Dec: "just logos and the selected one gets the
+// full names"), on the phone its name as before. A section without a logo shows its name everywhere.
+function closedTab(page: Page, label: string, options: TopBarOptions): string {
+  const logo = sectionLogo(page, options);
+  return (logo ? `<span class="nav-logo">${logo}</span>` : '') + `<span class="nav-name">${escapeForPage(label)}</span>`;
+}
+
 function openTab(page: Page, options: TopBarOptions): string {
   const eventTypeId = page.id === 'event' ? options.eventTypeId : page.eventTypeId ?? null;
-  const logo = page.id === 'calendar' ? `<img class="event-icon" src="${escapeForPage(imageUrl(CALENDAR_LOGO_FILE))}" alt="">`
-    : eventTypeId ? eventIcon(eventTypeId) : '';
-  const name = eventTypeId ? eventTypeName(eventTypeId) : page.label;
-  // Some sections write their name in two parts (Roxanne, 24 Nov): one word in capitals
-  // in the first colour, the other as it is in the second colour. "State TRANSFER",
-  // "FORTRESS Battles" and "Frostdragon TYRANT".
+  const logo = sectionLogo(page, options);
+  const fullName = fullNameOf(page, options);
+  const name = eventTypeId ? eventTypeName(eventTypeId) : fullName ?? page.label;
+  // Some sections write their name in two parts (Roxanne, 24 Nov): the first word as it is in the second colour, the
+  // last in capitals in the first colour. "State TRANSFER", "Frostdragon TYRANT", "Event CALENDAR" and, the same way
+  // from 8 Dec ("let's do the same for fortress battles"; it was "FORTRESS Battles"), "Fortress BATTLES".
   const firstSpace = name.indexOf(' ');
-  const capitalsLast = page.id === 'transfers' || eventTypeId === 'tyrant';
-  if (firstSpace > 0 && (capitalsLast || page.id === 'fortress')) {
+  const inTwoParts = page.id === 'transfers' || page.id === 'fortress' || eventTypeId === 'tyrant' || fullName !== null;
+  if (firstSpace > 0 && inTwoParts) {
     const first = name.slice(0, firstSpace);
     const rest = name.slice(firstSpace + 1);
-    const second = (words: string) => `<span class="nav-second-word">${escapeForPage(words)}</span>`;
-    return `${logo}<span>` + (capitalsLast
-      ? `${second(first)} ${escapeForPage(rest.toUpperCase())}`
-      : `${escapeForPage(first.toUpperCase())} ${second(rest)}`) + '</span>';
+    return `${logo}<span><span class="nav-second-word">${escapeForPage(first)}</span> ${escapeForPage(rest.toUpperCase())}</span>`;
   }
   return `${logo}<span>${escapeForPage(name)}</span>`;
 }
@@ -190,11 +223,11 @@ export function topBar(options: TopBarOptions): string {
   const tabs = (options.adminTab ? sections.concat(ADMIN_PAGE) : sections).map(page => {
     const isOpen = page.id === options.openPage;
     const label = page.id === 'event' ? options.eventLabel : page.label;
-    return `<button type="button" class="nav-tab" data-page="${page.id}"` +
-      `${isOpen ? ' aria-current="page"' : ''}>${isOpen ? openTab(page, options) : escapeForPage(label)}</button>`;
+    return `<button type="button" class="nav-tab" data-page="${page.id}" aria-label="${escapeForPage(label)}"` +
+      `${isOpen ? ' aria-current="page"' : ''}>${isOpen ? openTab(page, options) : closedTab(page, label, options)}</button>`;
   }).join('');
 
-  return `<header class="top-bar">
+  return `<header class="top-bar">${isPreview ? '<span class="preview-mark">Preview</span>' : ''}
     <div class="brand">${logoSvg(options.stateNumber, 34)}</div>
     <nav class="main-nav" aria-label="Main">${tabs}</nav>
     <div class="clock" title="Game time">
@@ -292,6 +325,8 @@ export interface ToolbarOptions {
   view: CalendarView;
   // Today shows only while today is out of sight.
   todayInView: boolean;
+  // The side today lies on when it is out of view: the way back hangs under that arrow.
+  todaySide?: 'on-left' | 'on-right' | null;
   // The year view has its own events, so Filters is not offered there.
   showFilters: boolean;
   filtersOpen: boolean;
@@ -332,6 +367,9 @@ export interface StepHeadOptions {
   // arrow does not move (Roxanne, 7 Dec: "we can't go to past transfers so one of the arrows would disappear").
   previousGone?: boolean;
   nextGone?: boolean;
+  // The way back's side and its word, on a computer.
+  nowSide?: 'on-left' | 'on-right' | null;
+  nowTab?: string;
 }
 
 // The pin back to now, the same everywhere it is offered.
@@ -348,7 +386,13 @@ export function stepHead(options: StepHeadOptions): string {
     `<span class="step-controls">${arrow(-1, options.previousLabel, ARROW_LEFT, options.previousGone)}` +
     `${arrow(1, options.nextLabel, ARROW_RIGHT, options.nextGone)}</span>` +
     (options.nowAttribute ? backToNowButton(options.nowAttribute, options.nowLabel) : '') +
-    `<h1 class="period-title">${options.titleHtml}</h1></div>`;
+    `<h1 class="period-title">${options.titleHtml}</h1>` +
+    // On a computer the way back hangs under the arrow on its side, the same tab the Transfers Timeline and Fortress
+    // have (Roxanne, 8 Dec: "Make one single consistent fix for arrows on state transfer, Fortress Battle, and event
+    // calendar"). The pin by the title stays for the phone.
+    (options.nowAttribute && options.nowSide
+      ? `<button type="button" class="next-transfer-tab step-way-back ${options.nowSide}" ${options.nowAttribute}>` +
+        `<span class="tab-arrow" aria-hidden="true"></span>${escapeForPage(options.nowTab ?? options.nowLabel)}</button>` : '') + '</div>';
 }
 
 export function calendarToolbar(options: ToolbarOptions): string {
@@ -362,7 +406,7 @@ export function calendarToolbar(options: ToolbarOptions): string {
 
   return `<div class="toolbar" data-view="${options.view}">
     <div class="toolbar-month">
-      ${stepHead({ titleHtml: title, stepAttribute: 'data-step', nowAttribute: options.todayInView ? null : 'data-step="0"',
+      ${stepHead({ titleHtml: title, stepAttribute: 'data-step', nowAttribute: options.todayInView ? null : 'data-step="0"', nowSide: options.todaySide ?? null, nowTab: 'Today',
         nowLabel: 'Back to today', previousLabel: 'Previous', nextLabel: 'Next' })}
       ${timeSwapButton()}
     </div>

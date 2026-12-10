@@ -148,6 +148,7 @@
   },
   {
     "id": "showdown",
+    "daysOnLineTwo": true,
     "category": "alliance",
     "color": "#4F86C6",
     "colorEnd": "#3E63A8",
@@ -648,6 +649,7 @@
   },
   {
     "id": "tal-match-prediction",
+    "ticketCount": "×2",
     "category": "state",
     "color": "#A07EFF",
     "logoColors": [
@@ -757,6 +759,29 @@
     "icon": "trophy",
     "imageFile": "warhymn",
     "sortOrder": 23
+  },
+  {
+    "id": "icefire-match-prediction",
+    "ticketCount": "×2",
+    "category": "personal",
+    "color": "#FAA818",
+    "logoColors": [
+      "#FFDF5F",
+      "#FAA818"
+    ],
+    "icon": "star",
+    "imageFile": "items/warhymn-testament",
+    "partOf": "icefire-league",
+    "scheduledWith": "icefire-league",
+    "sortOrder": 24,
+    "openWindows": [
+      { "fromDay": 4, "fromTime": "00:00", "toDay": 4, "toTime": "10:00" },
+      { "fromDay": 4, "fromTime": "10:00", "toDay": 4, "toTime": "16:00" },
+      { "fromDay": 4, "fromTime": "16:00", "toDay": 4, "toTime": "22:00" },
+      { "fromDay": 5, "fromTime": "00:00", "toDay": 5, "toTime": "11:00" },
+      { "fromDay": 5, "fromTime": "11:00", "toDay": 5, "toTime": "23:00" },
+      { "fromDay": 6, "fromTime": "00:00", "toDay": 6, "toTime": "11:00" }
+    ]
   },
   {
     "id": "hall-of-heroes",

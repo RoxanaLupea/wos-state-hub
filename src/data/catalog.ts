@@ -180,6 +180,14 @@ export interface EventType {
   rewardLinesByTile?: boolean;
   // Rows that run over a line split into two even lines (Showdown's Daily, 4 and 4).
   rewardLinesEven?: boolean;
+  // How many tickets each prediction takes, written beside its ticket on the bar ("×2"; Roxanne, 8 Dec).
+  ticketCount?: string;
+  // A part with no schedule of its own in the database: it runs whenever this event runs, on the same dates (the
+  // prediction tickets of Icefire Warhymn League, 8 Dec).
+  scheduledWith?: string;
+  // On a computer the bar keeps two lines, with its named days on line 2 as State of Power has them (Roxanne, 8 Dec, on
+  // Alliance Showdown: "it should be 2 rows like svs and have the days written like the days in svs").
+  daysOnLineTwo?: boolean;
   // Reward rows with skins put the skins on the first line and the rewards every rank gets on the
   // second (Fishing's ranking, Roxanne 28 Nov night: "Keep the common rewards on the second row").
   skinsOnTop?: boolean;
@@ -688,6 +696,11 @@ export function itemName(itemId: string): string {
 }
 
 // A short word printed across the top of a reward tile, such as a hero generation.
+// An item's short name where there is little room (the leads' buffs: "Health Up"), or its full name.
+export function itemShortName(itemId: string): string {
+  return text['item.' + itemId + '.shortName'] ?? itemName(itemId);
+}
+
 export function itemLabel(itemId: string): string {
   return fillGeneration(text['item.' + itemId + '.label'] ?? '', todayNumber());
 }

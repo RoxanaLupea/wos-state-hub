@@ -18,7 +18,7 @@
 .foundry-result .fb .side.theirs { align-items: flex-end; text-align: right; }
 .foundry-result .fb .side b { margin-top: 0.3125rem; font-size: 0.9375rem; font-weight: 800; color: #fff; white-space: nowrap; text-shadow: 0 1px 0.125rem rgba(0,0,0,.35); }
 .foundry-result .fb .side small { margin-top: 1px; font-size: 0.84375rem; font-weight: 600; color: rgba(255,255,255,0.8); white-space: nowrap;
-  overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  overflow: hidden; overflow: clip visible; min-width: 0; text-overflow: ellipsis; max-width: 100%; }
 .foundry-result .fb .totals { display: grid; grid-template-columns: 1fr 1fr; gap: 0.875rem; margin: 0.625rem 0.875rem 0; }
 .foundry-result .fb .totals strong { display: flex; align-items: center; justify-content: flex-start; gap: 0.375rem; padding: 0.3125rem 0.75rem; border-radius: 0.5rem;
   font-size: 1.3125rem; font-weight: 900; color: #F4CF63; font-variant-numeric: tabular-nums; text-shadow: 0 1px 0.125rem rgba(0,0,0,.3); }
@@ -93,11 +93,13 @@
 .foundry-result .fb-member-list { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.75rem 0.75rem 0; }
 .foundry-result .fb-member { display: grid; grid-template-columns: 1.375rem 1.625rem minmax(0,1fr) auto; align-items: center; column-gap: 0.5rem; }
 .foundry-result .fb-member .rank { font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-align: right; }
-.foundry-result .fb-member .pic { width: 1.625rem; height: 1.625rem; border-radius: 25%; overflow: hidden; display: flex; align-items: center;
+.foundry-result .fb-member .pic, .lead-buffs .lb-lead .pic { width: 1.625rem; height: 1.625rem; border-radius: 25%; overflow: hidden; display: flex; align-items: center;
   justify-content: center; background: rgba(255,255,255,0.08); font-size: 0.75rem; font-weight: 800; color: var(--text-muted); }
-.foundry-result .fb-member .pic img { width: 100%; height: 100%; object-fit: cover; }
-.foundry-result .fb-member .name { font-size: 0.8125rem; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.foundry-result .fb-member .name i { font-style: normal; color: var(--text-muted); font-weight: 700; }
+.foundry-result .fb-member .pic img, .lead-buffs .lb-lead .pic img { width: 100%; height: 100%; object-fit: cover; }
+/* A name too long is cut at its end only: nothing is cut above or below the letters (Roxanne, 8 Dec: "certain characters
+   are cut, from aces name for example or the p, q, on the bottom"). */
+.foundry-result .fb-member .name, .lead-buffs .lb-lead .name { font-size: 0.8125rem; font-weight: 600; color: var(--text); overflow: hidden; overflow: clip visible; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
+.foundry-result .fb-member .name i, .lead-buffs .lb-lead .name i { font-style: normal; color: var(--text-muted); font-weight: 700; }
 .foundry-result .fb-member .points { font-size: 0.8125rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
 .foundry-result .fb-member.zero .points { color: var(--text-faint); }
 .foundry-result .fb-member-list.editing .fb-member { grid-template-columns: 1.375rem minmax(0,1fr) auto; }

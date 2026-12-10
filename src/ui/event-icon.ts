@@ -37,6 +37,11 @@ export function imageUrl(fileName: string): string {
   return imageBase + encodeURIComponent(name) + '.webp';
 }
 
+// A picture that sits in the images folder itself, like the game's logo.
+export function siteImageUrl(name: string): string {
+  return imageBase.replace(/events\/?$/, '') + encodeURIComponent(name) + '.webp';
+}
+
 // The picture of a reward item, from the file the catalog names for it. Hero shards
 // live with the heroes and some items share a picture, so the item's id alone is not
 // the file's name.

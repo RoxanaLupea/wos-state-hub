@@ -48,11 +48,13 @@ export const BIN_PATH = 'M4 7h16M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10.2 11v5M1
 // The statuses: an icon and a word in the status's colour, drawn like the Edit and Add
 // buttons (Roxanne, 26 Nov: no box, no arrows).
 export const STATUS_WORDS: Record<InviteStatus, string> = {
-  ready: 'Ready', over: 'Over cap', sent: 'Sent', transferred: 'Transferred', rejected: 'Rejected', expired: 'Expired'
+  ready: 'Ready', over: 'Over cap', not_ready: 'Not ready', sent: 'Sent', transferred: 'Transferred', rejected: 'Rejected', expired: 'Expired'
 };
 const STATUS_PATHS: Record<InviteStatus, string> = {
   ready: 'M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17zM8 12.3l2.8 2.8L16.2 9.6',
   over: 'M12 19.5V7M6.5 12.5L12 7l5.5 5.5M5 4h14',
+  // On hold: a pause sign in a circle.
+  not_ready: 'M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17zM10 9v6M14 9v6',
   sent: 'M20.5 3.5L10 14M20.5 3.5l-6.5 17-4-6.5-6.5-4z',
   transferred: 'M14 4h3.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14M4 12h11M11 8l4 4-4 4',
   rejected: 'M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17zM9 9l6 6M15 9l-6 6',
@@ -113,6 +115,9 @@ export interface RowOptions {
   status: InviteStatus | null;
   cap: number | null;
   alliances: Alliance[];
+  // The alliance the player joined in our state, once they are here ('' when none yet): shown after their name, as
+  // a contact's alliance is.
+  arrivedTag?: string | null;
   // The group's colour, and whether this row starts or ends the group's run in its list.
   groupColour: string | null;
   groupFirst: boolean;
@@ -190,14 +195,24 @@ function receivedStar(options: RowOptions): string {
     `<span class="tip${options.received.open ? ' shown' : ''}">${escapeForPage(note)}</span></span>`;
 }
 
+// The hexagon at a troop's corner: an Exalted troop's skill level, 0 included, and nothing when the player set none.
+// One picture per level, its digit drawn in the exact middle (tools/images/make-skill-hexagons.py), for every list of
+// players and for the profile.
+export function skillBadge(level: number | null | undefined): string {
+  return level !== null && level !== undefined ? `<img class="sk" src="${imageUrl('troops/skill-' + level + '.svg')}" alt="Skill ${level}">` : '';
+}
+
 // The three troop types as the game draws them: tier picture, FC badge and Exalted skill level.
 // One drawing for every list of players (Invites, Records, Attendance).
 export function troopIcons(invite: Invite): string {
   return TROOP_ORDER.map(([kind, word]) => {
     const troop = invite.troops[kind];
     if (!troop) return `<span class="tp empty" title="${word}"></span>`;
-    const level = troop.tier >= 12 ? invite.skills[kind] : null;
-    const badge = level !== null && level !== undefined ? `<span class="sk l${level}"><b>${level}</b></span>` : '';
+    // The hexagon at the troop's corner is an Exalted troop's skill level, shown only once it is set: 0 when the
+    // player set 0, nothing when they set nothing. The tier is already in the game's picture, in Roman numerals
+    // (Roxanne, 9 Dec: "the only real change to this is not showing any skill level if not set and for those who
+    // have t12 but no skills they can set 0 but we don't display the 0 if it is not set").
+    const badge = skillBadge(troop.tier >= 12 ? invite.skills[kind] : null);
     return `<span class="tp" title="${word}"><img class="p" src="${imageUrl(troopFile(kind, troop.tier))}" alt="">` +
       (troop.fc ? `<img class="f" src="${imageUrl('troops/fc' + troop.fc)}" alt="FC${troop.fc}">` : '') + badge + '</span>';
   }).join('');
@@ -227,7 +242,7 @@ export function inviteRow(options: RowOptions): string {
     (options.playerBlock ? '<div class="player">' : '') +
     `<button type="button" class="av" data-invite-profile="${invite.id}" aria-label="${escapeForPage(name)}">${pictureOf(invite.avatar, name)}<i class="pf">${OPEN_ICON}</i></button>` +
     '<div class="who">' +
-      `<div class="nm"><b>${escapeForPage(name)}</b>${receivedStar(options)}${invite.onSite ? `<i class="on-site-name" title="On the site">${LINK_ICON}</i>` : ''}</div>` +
+      `<div class="nm"><b>${escapeForPage(name)}</b>${options.arrivedTag ? allianceTagPill(options.arrivedTag, options.alliances) : ''}${receivedStar(options)}${invite.onSite ? `<i class="on-site-name" title="On the site">${LINK_ICON}</i>` : ''}</div>` +
       `<div class="id idnew"><span class="idg">${escapeForPage(invite.playerId)}</span>${options.playerBlock ? '' : copy}</div>` +
       `<div class="pw">${power}${invite.state ? `<span class="pst">#${invite.state}</span>` : ''}</div>` +
     '</div>' + (options.playerBlock ? copy + '</div>' : '') +

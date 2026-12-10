@@ -39,6 +39,13 @@
   .app { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
   .app > .page { flex: 1 1 auto; min-height: 0; padding-bottom: 0; }
   .page { overflow: hidden; }
+  /* A page taller than the window scrolls inside itself, under the top bar, with its row of tabs held at its top
+     (Roxanne, 8 Dec: her "Yes" to a too-tall page scrolling inside the page under the fixed bars; it was cut). No
+     scrollbar is drawn, as elsewhere. The Calendar is not one of these: its parts scroll in their own boxes. */
+  .page:not([data-section="calendar"]) { overflow: hidden auto; scrollbar-width: none; }
+  .page:not([data-section="calendar"])::-webkit-scrollbar { display: none; }
+  .page:not([data-section="calendar"]) > .section-nav { position: sticky; top: 0; z-index: 6;
+    background-color: var(--page-color); background-image: var(--page-background); background-attachment: fixed; }
   .calendar-layout { flex: 1 1 auto; min-height: 0; align-items: stretch; }
   .calendar-panel { overflow-y: auto; }
   .calendar-panel.month-mode { min-height: 0; }

@@ -184,22 +184,6 @@
     "sortOrder": 35
   },
   {
-    "id": "st57",
-    "eventTypeId": "icefire-league",
-    "startTimeUtc": "00:00",
-    "endTimeUtc": "10:00",
-    "dayNumber": 4,
-    "sortOrder": 57
-  },
-  {
-    "id": "st58",
-    "eventTypeId": "icefire-league",
-    "startTimeUtc": "10:00",
-    "endTimeUtc": "16:00",
-    "dayNumber": 4,
-    "sortOrder": 58
-  },
-  {
     "id": "st66",
     "eventTypeId": "alliance-championship",
     "startTimeUtc": "23:00",
@@ -448,5 +432,47 @@
     "startTimeUtc": "16:00",
     "dayNumber": 2,
     "sortOrder": 113
+  },
+  {
+    "id": "st114",
+    "eventTypeId": "icefire-league",
+    "startTimeUtc": "00:00",
+    "dayNumber": 4,
+    "sortOrder": 4
+  },
+  {
+    "id": "st115",
+    "eventTypeId": "icefire-league",
+    "startTimeUtc": "10:00",
+    "dayNumber": 4,
+    "sortOrder": 5
+  },
+  {
+    "id": "st116",
+    "eventTypeId": "icefire-league",
+    "startTimeUtc": "16:00",
+    "dayNumber": 4,
+    "sortOrder": 6
+  },
+  {
+    "id": "st117",
+    "eventTypeId": "icefire-league",
+    "startTimeUtc": "00:00",
+    "dayNumber": 5,
+    "sortOrder": 7
+  },
+  {
+    "id": "st118",
+    "eventTypeId": "icefire-league",
+    "startTimeUtc": "11:00",
+    "dayNumber": 5,
+    "sortOrder": 8
+  },
+  {
+    "id": "st119",
+    "eventTypeId": "icefire-league",
+    "startTimeUtc": "00:00",
+    "dayNumber": 6,
+    "sortOrder": 9
   }
 ]

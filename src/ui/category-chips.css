@@ -47,7 +47,7 @@
 .filter-events { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 0.75rem; margin-top: 0.5rem; }
 .filter-event { display: flex; align-items: center; gap: 0.5rem; min-width: 0; padding: 0.3125rem 0; border: none; background: none;
   font: inherit; font-size: 0.8125rem; font-weight: 700; color: var(--section-second); text-align: left; cursor: pointer; }
-.filter-event span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.filter-event span { overflow: hidden; overflow: clip visible; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
 .filter-event img.event-icon, .filter-event svg.event-icon { width: 1.5rem; height: 1.5rem; object-fit: contain; flex: none; }
 .filter-event.off, .filter-category.off .filter-event { color: var(--text-faint); }
 .filter-event.off .event-icon, .filter-category.off .filter-event .event-icon { opacity: 0.35; filter: grayscale(1); }

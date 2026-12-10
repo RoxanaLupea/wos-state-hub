@@ -408,6 +408,14 @@ export function buildEventTree(
     }
   }
 
+  // A ticket that closes at the moment of a row of the event (Icefire Warhymn League: the prediction for Elimination 1
+  // closes at 10:00, when Elimination 1 is played) ends on that row's own dot, with no row of its own (Roxanne, 8 Dec:
+  // "Where ... is the dot on the line for elimination 1? Shouldn't the end of prediction 1 be there, since they match?").
+  for (const row of rows.slice()) {
+    if (row.openingEnd === undefined) continue;
+    if (rows.some(other => !other.isSideRow && other.minute === row.minute)) rows.splice(rows.indexOf(row), 1);
+  }
+
   // A side line that ends at the same moment as another row ends on that row, so the time
   // is never written twice (Roxanne, 27 Nov: "Something is doubled, it has to not be doubled").
   const sideEnd = rows.find(row => row.isSideEnd);
