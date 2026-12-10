@@ -12,9 +12,9 @@ export const CASTLE_STEP_MINUTES = 15;
 // What an event's attendance asks about: its window in UTC and the words the question uses. SvS: the Sunfire Castle,
 // 12:00-17:00. Frostdragon Tyrant: the battlefield on battle day, 11:00-18:00 (the catalog's "Battlefield open"; Roxanne,
 // 10 Dec: "attendance for fdt in the same way we do it for svs").
-export interface BattleWindowLook { eventTypeId: string; eventWord: string; question: string; startUtc: number; length: number }
-export const SVS_WINDOW: BattleWindowLook = { eventTypeId: 'svs', eventWord: 'SvS', question: 'When are you at the castle?', startUtc: CASTLE_START_MINUTE_UTC, length: CASTLE_LENGTH_MINUTES };
-export const TYRANT_WINDOW: BattleWindowLook = { eventTypeId: 'tyrant', eventWord: 'Frostdragon Tyrant', question: 'When are you on the battlefield?', startUtc: 11 * 60, length: 7 * 60 };
+export interface BattleWindowLook { eventTypeId: string; eventWord: string; menuWord: string; question: string; startUtc: number; length: number }
+export const SVS_WINDOW: BattleWindowLook = { eventTypeId: 'svs', eventWord: 'SvS', menuWord: 'SvS', question: 'When are you at the castle?', startUtc: CASTLE_START_MINUTE_UTC, length: CASTLE_LENGTH_MINUTES };
+export const TYRANT_WINDOW: BattleWindowLook = { eventTypeId: 'tyrant', eventWord: 'Frostdragon Tyrant', menuWord: 'Tyrant', question: 'When are you on the battlefield?', startUtc: 11 * 60, length: 7 * 60 };
 
 export interface BattleAnswer {
   battleDate: string;

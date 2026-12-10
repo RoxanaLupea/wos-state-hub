@@ -4232,13 +4232,14 @@ function availabilityDot(): boolean {
 }
 
 // The menu's line: the answer of the account the player is on.
-function availabilityMenuItem(): { answer: string; dot: boolean } | null {
+function availabilityMenuItem(): { word: string; answer: string; dot: boolean } | null {
   const castle = battleWindow();
   if (!castle) return null;
   const accounts = availabilityAccounts(castle.battleDate, castle.look.eventTypeId) ?? [];
   const on = accounts.find(one => one.playerId === String(myAccountRow()?.in_game_id ?? '')) ?? accounts[0];
   const answer = on?.answer;
   return {
+    word: castle.look.menuWord,
     answer: !answer ? 'Not answered' : answer.cannotAttend ? "Can't attend"
       : `${castleClock(answer.arrive ?? 0, 0, castle.look.startUtc)}–${castleClock(answer.leave ?? 0, 0, castle.look.startUtc)} UTC`,
     dot: accounts.some(one => !one.answer)

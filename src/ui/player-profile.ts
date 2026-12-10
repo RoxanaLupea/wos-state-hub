@@ -961,13 +961,13 @@ const CLOCK_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" 
   ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 
 export function accountMenu(isAdmin: boolean, submissionsDot = false, installOffered = false,
-  availability: { answer: string; dot: boolean } | null = null): string {
+  availability: { word: string; answer: string; dot: boolean } | null = null): string {
   const item = (attributes: string, icon: string, label: string, extra = '') =>
     `<button type="button" class="account-menu-item${extra}" role="menuitem" ${attributes}>` +
     `<span class="account-menu-plus">${icon}</span>${label}</button>`;
   return '<div class="account-menu glass" role="menu">' +
     (isAdmin ? item('data-page="admin"', GEAR, 'Admin') : '') +
-    (availability ? item('data-svs-availability', CLOCK_ICON, '<span class="menu-two-lines">SvS availability' +
+    (availability ? item('data-svs-availability', CLOCK_ICON, '<span class="menu-two-lines">' + escapeForPage(availability.word) + ' availability' +
       `<small>${escapeForPage(availability.answer)}</small></span>` + (availability.dot ? '<i class="menu-dot" aria-label="Waiting"></i>' : '')) : '') +
     item('data-page="submissions"', SUBMISSIONS_ICON, 'Submissions' + (submissionsDot ? '<i class="menu-dot" aria-label="Waiting"></i>' : '')) +
     item('data-page="player"', PROFILE_ICON, 'Profile') +
