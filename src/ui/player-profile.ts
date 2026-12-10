@@ -466,7 +466,7 @@ function heroCard(hero: GameHero | null): string {
   const slug = HERO_CARDS[hero.id];
   const picture = slug ? `<img class="hero-picture" src="${imageUrl('heroes/' + slug)}" alt="">` : '<span class="hero-picture"></span>';
   const widget = hero.widget > 0
-    ? `<span class="reward-tile tile-orange widget">${WIDGET_PLACEHOLDER}<b class="plus plain">+${hero.widget}</b></span>`
+    ? `<span class="reward-tile tile-orange widget">${WIDGET_PLACEHOLDER}</span>`
     : '<span class="reward-tile tile-none empty widget"></span>';
   // The widget's name on two lines, broken at the space nearest its middle ("Blood Moon / Scythe"); a one-word name split
   // into its two parts (Roxanne, 10 Dec: "Dragon / Slayer", "Blaze / Bearer").
@@ -476,7 +476,8 @@ function heroCard(hero: GameHero | null): string {
   const widgetName = middle < 0 ? escapeForPage(words) : escapeForPage(words.slice(0, middle)) + '<br>' + escapeForPage(words.slice(middle + 1));
   const facts = `<div class="hero-facts"><b class="hero-name">${escapeForPage(hero.name)}</b>` +
     `<span class="hero-level"><i>Lv.</i>${hero.level}</span>${starsOf(hero.star)}` +
-    `<span class="hero-widget">${widget}<span class="widget-name">${widgetName}</span></span></div>`;
+    `<span class="hero-widget">${widget}<span class="widget-name">${widgetName}` +
+    (hero.widget > 0 ? `<span class="widget-level">Lv. ${hero.widget}</span>` : '') + '</span></span></div>';
   return `<div class="hero-card ${troop}">${facts}${picture}` +
     hero.gear.map((piece, index) => gearTile(piece, GEAR_SLOTS[index].picture, troop)).join('') + '</div>';
 }

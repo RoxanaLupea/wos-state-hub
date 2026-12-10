@@ -36,6 +36,8 @@
 .pp .foundry { display: flex; align-items: center; gap: 0.3125rem; font-size: 0.875rem; font-weight: 700; line-height: 1.1; color: var(--text-muted);
   font-variant-numeric: tabular-nums; }
 .pp .foundry span { text-box: trim-both cap alphabetic; }
+/* The words of Add foundry power keep their full height, so the tails of y and p are never cut (Roxanne, 10 Dec). */
+.pp .foundry .remind .words { text-box: none; }
 .pp .foundry img { width: 1.125rem; height: 1.125rem; margin: -4px 0; }
 /* On the person's own character (owner, 25 Nov): Add foundry power, or the edit icon alone
    after the number, red with a dot while out of date; editing in place, a small box where
@@ -395,6 +397,8 @@
 .pp .hero-facts .stars .off { fill: #7C8594; stroke: #3B4250; stroke-width: .8; }
 .pp .hero-widget { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem; }
 .pp .hero-card .hero-widget .widget { width: 2.5rem; height: 2.5rem; flex: none; }
+/* Beside the widget's picture, three rows: its name on two, its level on the third (Roxanne, 10 Dec). */
+.pp .widget-level { display: block; margin-top: 0.1875rem; }
 .pp .widget-name { font-size: 0.6875rem; font-weight: 800; line-height: 1.15; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
   color: var(--pale); text-shadow: 0 1px 0 var(--deep), 0 1px 4px color-mix(in srgb, var(--deep) 80%, transparent); }
 /* The hero's cut picture whole on the game's orange. */
