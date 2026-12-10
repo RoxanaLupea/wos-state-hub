@@ -465,8 +465,11 @@ function heroCard(hero: GameHero | null): string {
   const widget = hero.widget > 0
     ? `<span class="reward-tile tile-orange widget">${WIDGET_PLACEHOLDER}<b class="plus plain">+${hero.widget}</b></span>`
     : '<span class="reward-tile tile-none empty widget"></span>';
-  // The widget's name on two lines, broken at its first space.
-  const widgetName = escapeForPage(hero.widgetName).replace(' ', '<br>');
+  // The widget's name on two lines, broken at the space nearest its middle ("Blood Moon / Scythe").
+  const words = hero.widgetName;
+  const spaces = Array.from(words).map((letter, index) => letter === ' ' ? index : -1).filter(index => index >= 0);
+  const middle = spaces.length ? spaces.reduce((best, index) => Math.abs(index - words.length / 2) < Math.abs(best - words.length / 2) ? index : best) : -1;
+  const widgetName = middle < 0 ? escapeForPage(words) : escapeForPage(words.slice(0, middle)) + '<br>' + escapeForPage(words.slice(middle + 1));
   const facts = `<div class="hero-facts"><b class="hero-name">${escapeForPage(hero.name)}</b>` +
     `<span class="hero-level"><i>Lv.</i>${hero.level}</span>${starsOf(hero.star)}` +
     `<span class="hero-widget">${widget}<span class="widget-name">${widgetName}</span></span></div>`;
