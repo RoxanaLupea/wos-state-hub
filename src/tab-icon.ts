@@ -8,7 +8,7 @@ function showTabIcon(): void {
   const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
   if (!link) return;
   // Raise ?v= with the icon files' own (index.html), so browsers drop old copies.
-  link.href = `/icons/favicon-${DARK_BROWSER.matches ? 'light' : 'dark'}.svg?v=4`;
+  link.href = `/icons/favicon-${DARK_BROWSER.matches ? 'light' : 'dark'}.svg?v=5`;
 }
 
 export function startTabIcon(): void {
