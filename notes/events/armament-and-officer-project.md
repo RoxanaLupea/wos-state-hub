@@ -8,6 +8,9 @@ Confirmed in game (her screenshots and sightings): Armament 9–10, 13–14 and 
 Project 11–12 Nov (Charm score, Essence Stone, Widget, Mithril, troop training), 15–16 Nov (other rewards), 25–26 Nov,
 29–30 Nov (Chief Gear score without Charms, Rare/Epic/Mythic hero shards, Essence Stone, Widget, Mithril; its top target
 gives Charm Designs). None in the week of 30 Nov (her calendar to Thu 3 Dec). Week of 16 Nov: nothing recorded.
+Officer Project 9–10 Dec, Essence Stone version (her calendar and her word, 10 Dec; saved as s-officer-5, the Wed
+estimate moved on to 23 Dec). Her calendar of 10 Dec also shows Armament Fri 11–Sat 12 and Officer Project from Sun 13
+(bars only, matching the estimates; not confirmed).
 Guides, not confirmed: Out of Games (checked 30 Nov) says both have two versions, each every 2 weeks, one after the other,
 in the weeks before and after SvS Prep: Armament (Design Plan) Mon–Tue, Officer Project (Essence Stone) Wed–Thu,
 Armament (Fire Crystal) Fri–Sat, Officer Project (Charm Design) Sun–Mon. Heaven Guardian (checked 30 Nov): the Essence
