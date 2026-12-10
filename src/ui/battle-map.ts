@@ -224,13 +224,18 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
       // they are gonna be light, like transparent. They're just gonna sit on top of that texture"); a spot of no area
       // shows only its outline.
       const area = data.areaOfTile(row, column);
-      const fill = area ? `color-mix(in srgb, ${area.colour}, #FFFFFF ${14 * nearness(row, column)}%)` : 'transparent';
-      shapes.push(`<polygon points="${diamond(row, column)}" fill="${fill}" fill-opacity="${area ? 0.42 : 0}"` +
+      const player = data.playerAt(time, row, column);
+      const fill = !area ? 'transparent' : player ? area.colour
+        : `color-mix(in srgb, ${area.colour}, #FFFFFF ${14 * nearness(row, column)}%)`;
+      // A spot where a player stands is filled more strongly in its area's own colour, never lightened, so the white name on it can be read
+      // and the taken spots stand out; empty spots stay see-through (Roxanne, 10 Dec: "They have to be see-through ...
+      // I still need to be able to read them").
+      const opacity = area ? (player ? 0.72 : 0.42) : 0;
+      shapes.push(`<polygon points="${diamond(row, column)}" fill="${fill}" fill-opacity="${opacity}"` +
         ` stroke="rgba(255,255,255,${area ? 0.55 : 0.16})" stroke-width="1.2"${editing ? ` data-bt-tile="${row}-${column}" class="bt-tile"` : ''}/>`);
       if (brushTiles?.has(row + '-' + column)) {
         shapes.push(`<polygon points="${diamond(row, column)}" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="6 5" pointer-events="none"/>`);
       }
-      const player = data.playerAt(time, row, column);
       const [x, y] = centre(row, column);
       if (player) {
         // At a fixed size on screen whatever the map's size, shortened to its spot by fitMapNames once drawn (Roxanne,
