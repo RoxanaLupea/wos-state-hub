@@ -243,6 +243,8 @@ export interface SeasonTableOptions {
   editing: InPlaceEditing | null;
   // False for a guest: the rewards only, with no alliance slot under them (Roxanne, 7 Dec).
   showsAlliances: boolean;
+  // The way back to the season being played, on a phone (wayBackTab), or ''.
+  wayBack?: string;
 }
 
 // The whole season at once, laid out the way the sheet is: every fort down the side,
@@ -303,13 +305,12 @@ export function seasonTable(options: SeasonTableOptions): string {
 
   const lastBattleDay = battleDayOf(options.seasonStart, FORT_PHASES);
   return '<section class="fort-board fort-season">' +
+    // The Season tab names the season, so no title row: the dates and Edit, and a swipe changes the season, as on
+    // Phase (Roxanne, 10 Dec: "We're displaying the season at the top, so no need for the season thingy").
     '<div class="fort-season-head">' +
-    `<button type="button" class="icon-button fort-step" data-fortress-step="-${FORT_PHASES}" aria-label="Previous season">${STEP_LEFT}</button>` +
-    `<div class="fort-season-title${options.playedPhase ? ' now' : ''}">` +
-    `<h2 class="fort-phase-title">Season ${options.seasonNumber}${options.pencil}</h2>` +
-    `<span>${escapeForPage(shortDayText(options.seasonStart) + ' – ' + shortDayText(lastBattleDay))}</span></div>` +
-    `<button type="button" class="icon-button fort-step" data-fortress-step="${FORT_PHASES}" aria-label="Next season">${STEP_RIGHT}</button>` +
-    '</div>' + paintPalette(options.editing) +
+    `<span class="fort-season-days">${escapeForPage(shortDayText(options.seasonStart) + ' – ' + shortDayText(lastBattleDay))}</span>` +
+    options.pencil +
+    '</div>' + (options.wayBack ?? '') + paintPalette(options.editing) +
     '<table class="fort-grid">' +
     `<thead><tr><th></th>${headings}</tr></thead>` +
     '<tbody>' + line + FORT_NAMES.filter(fort => !isStronghold(fort)).map(row).join('') +

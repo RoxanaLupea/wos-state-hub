@@ -1545,7 +1545,11 @@ function fortressSeasonMarkup(): string {
       places: open ? planPlaces(places, [...MAIN_PLACES, ...EXTRA_PLACES], ours) : ''
     }) + fortProblemLine() + fortPlansAsk();
   }
-  return seasonTable(options) + fortProblemLine() + (showsAlliances ? seasonTotalsTables(assignments, place.seasonStart) : '');
+  // On a phone the way back to the season being played floats at the screen's edge, as on Phase.
+  const wayBack = place.season === played.season ? ''
+    : wayBackTab(`Season ${played.season}`, 'data-fortress-season-now data-shown="phone"',
+      place.season > played.season ? 'on-left' : 'on-right');
+  return seasonTable({ ...options, wayBack }) + fortProblemLine() + (showsAlliances ? seasonTotalsTables(assignments, place.seasonStart) : '');
 }
 
 // The tab lit for the page open: Fortress Rewards is part of the Season tab (Roxanne, 7 Dec), for a link or a saved
@@ -3659,6 +3663,13 @@ function handleClicks(event: MouseEvent): void {
     draw();
     return;
   }
+  // Back to the season being played.
+  if (target.closest('[data-fortress-season-now]')) {
+    view.fortressBattleDay = null;
+    view.editing = null;
+    draw();
+    return;
+  }
   // A phase in the Season table opens it on the Phase page.
   const phaseHeading = target.closest<HTMLElement>('[data-fortress-phase-day]');
   if (phaseHeading) {
@@ -5732,7 +5743,7 @@ function openEventFrom(button: HTMLElement, target: HTMLElement): void {
 // scrolling and is left alone.
 const PHONE_WIDTH = 1000;
 const SWIPE_DISTANCE = 60;
-let swipeStart: { x: number; y: number; onFortressPhase: boolean } | null = null;
+let swipeStart: { x: number; y: number; onFortressPhase: boolean; phases?: number } | null = null;
 
 // The Phase page of the fortress is open.
 function isOnFortressPhase(): boolean {
@@ -5760,6 +5771,12 @@ function startSwipe(event: TouchEvent): void {
     swipeStart = { ...touch, onFortressPhase: true };
     return;
   }
+  // Fortress Season on a phone moves a season at a time, as Phase moves a phase (Roxanne, 10 Dec).
+  if (view.openPage === 'fortress' && view.openSubPage === 'season' && window.innerWidth < PHONE_WIDTH
+    && !view.fortressEditing && target?.closest('.fort-season')) {
+    swipeStart = { ...touch, onFortressPhase: true, phases: FORT_PHASES };
+    return;
+  }
   // The transfers on Invites and Records change by swiping on a phone (Roxanne, 26 Nov).
   if (isOnInvitesOrRecords() && window.innerWidth < PHONE_WIDTH && target?.closest('.inv') && !target.closest('.leave-prompt')) {
     swipeStart = { ...touch, onFortressPhase: false };
@@ -5775,11 +5792,12 @@ function endSwipe(event: TouchEvent): void {
   const across = event.changedTouches[0].clientX - swipeStart.x;
   const down = event.changedTouches[0].clientY - swipeStart.y;
   const onFortressPhase = swipeStart.onFortressPhase;
+  const phases = swipeStart.phases ?? 1;
   swipeStart = null;
   if (Math.abs(across) < SWIPE_DISTANCE || Math.abs(across) < Math.abs(down) * 1.5) return;
   // Swiping to the left brings in what comes next, as turning a page does.
   if (onFortressPhase) {
-    stepFortressPhases(across < 0 ? 1 : -1);
+    stepFortressPhases(across < 0 ? phases : -phases);
   } else if (isOnInvitesOrRecords()) {
     if (inviteDragActive()) return;
     if (!stepTransfer(invitesContext(), across < 0 ? 1 : -1, view.openSubPage as 'invites' | 'records')) return;

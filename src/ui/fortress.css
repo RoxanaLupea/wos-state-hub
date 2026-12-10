@@ -169,6 +169,9 @@
 .fort-season-title.now .fort-phase-title { color: var(--event-mark); }
 .fort-season-title .edit-button { margin-left: 0.75rem; vertical-align: middle; }
 .fort-season-title .edit-button.on .words { color: var(--event-mark); }
+/* Phone: the dates under the Season tab, Edit beside them (Roxanne, 10 Dec). */
+.fort-season-days { font-size: 0.875rem; font-weight: 700; color: var(--text-muted); }
+.fort-season-head .edit-button.on .words { color: var(--event-mark); }
 .fort-grid { --tile-size: 3.25rem; border-collapse: collapse; margin: 0 auto; }
 .fort-grid th {
   padding: 0 0.25rem 0.5rem; font-size: 0.71875rem; font-weight: 800; letter-spacing: 0.06em;
@@ -374,12 +377,12 @@
    text", then "a deeper purple"). The way back is in the same colours. */
 /* Fortress's purple (#B0AAF1) at a lower lightness, its hue and strength kept (OKLCH 0.50 and 0.44, chroma 0.101, hue
    288): mixing it with black had made it grey (Roxanne, 7 Dec: "is it the same tone of purple but darker?"). */
-.fort-phase-row { --head-fill: linear-gradient(180deg, #615999, #504887); }
+.fort-phase-row, .fort-season { --head-fill: linear-gradient(180deg, #615999, #504887); }
 .fort-phase-card { padding-top: 0; overflow: hidden; }
 .fort-phase-title { margin: 0 -14px 0.375rem; padding: 0.625rem 0.875rem 0.5625rem; color: #FFFFFF; background: var(--head-fill); }
 .fort-phase-pin { left: 0.875rem; --event-mark: #FFFFFF; }
 .fort-phase-card .fort-board > .fort-spots-line:first-of-type { display: none; }
-.fort-phase-row .next-transfer-tab { background: var(--head-fill); color: #FFFFFF; }
+.fort-phase-row .next-transfer-tab, .fort-season > .next-transfer-tab { background: var(--head-fill); color: #FFFFFF; }
 
 /* ---------- Fortress Season and Rewards as one page on a computer (Roxanne, 7 Dec; layout.md "Page templates") ---------- */
 /* Season over columns 1 to 7, the alliances' season totals over the other 4, 1rem apart; each area headed by its title
