@@ -87,7 +87,7 @@ import { EDIT_ICON, allianceTimeForm, dateChangeForm, editButton, fortForm, penc
 import { deleteRow, loadRows, saveRow, type Row } from './data/records.ts';
 import { removeGameAccount, saveGameAccount, setGameAccountKinds } from './data/player-profile.ts';
 import {
-  accountColour, accountMenu, accountQuestion, playerProfile, deviceZone, type PersonDetails, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS, withRoster,
+  accountColour, accountMenu, accountQuestion, playerProfile, deviceZone, halfHourText, type PersonDetails, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS, withRoster,
   type AllianceMove, type BarAccount, type BoardEntry, type GameRead, type LookUpState, type RosterEntry, type SkillLevels, type TroopKind
 } from './ui/player-profile.ts';
 import { askComparison, askGameRefresh, lookUpGameAccount, readComparison, readGamePlayers, readGameRosters, readPlayerAlliances, readStateBoards, readStateRanks, readSkillLevels, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
@@ -2377,6 +2377,8 @@ function scrollPlaces(app: HTMLElement): ScrollPlaces {
 let labyrinthOpen: boolean | null = null;
 // The profile's Arena team opened or closed on a phone; null until the player taps it.
 let arenaOpen: boolean | null = null;
+// The Player form's open pick list (time zone, birthday day or month, languages), if any.
+let personPickOpen: string | null = null;
 // The profile's parts closed on a phone (Player, Troops, Leaderboards).
 const closedProfileParts = new Set<string>();
 
@@ -4585,7 +4587,8 @@ function profileOptions(): ProfileOptions | null {
     } : null,
     personEditing: own && playerEditing.has('person') ? {
       values: Object.fromEntries(PERSON_COLUMNS.map(column => [column, draftValue(column, 'person')])) as unknown as PersonDetails,
-      changed: partHasChanges('person')
+      changed: partHasChanges('person'), openPick: personPickOpen,
+      birthdayPart: playerDraft.birthday_part ? String(playerDraft.birthday_part) : null
     } : null,
     foundryDue: own && foundryNeedsALook(row)
   };
@@ -4753,24 +4756,68 @@ async function savePersonDetails(): Promise<boolean> {
   }
   dropDraft('person');
   playerEditing.delete('person');
+  personPickOpen = null;
   return true;
 }
 
-// The Player section's form: every change reads the whole form into the draft.
-function personFormChange(target: HTMLElement): void {
-  if (!target.dataset.personField) return;
-  const form = target.closest('.person-form');
-  if (!form) return;
-  const value = (field: string) => form.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-person-field="${field}"]`)?.value ?? '';
-  const hours = (kind: string, part: string) => [Number(value(`${kind}.${part}.0`)), Number(value(`${kind}.${part}.1`))] as [number, number];
-  const day = value('birthday.day'), month = value('birthday.month');
-  const languages = value('languages').split(',').map(word => word.trim()).filter(Boolean);
-  playerDraft.time_zone = value('time_zone') || null;
-  playerDraft.birthday = day && month ? `${month}-${day}` : null;
-  playerDraft.languages = languages.length ? languages : null;
-  playerDraft.preferred_times = { weekdays: { can: hours('weekdays', 'can'), ideal: hours('weekdays', 'ideal') },
-    weekend: { can: hours('weekend', 'can'), ideal: hours('weekend', 'ideal') } };
-  showPlayerNote('person', '');
+// The Player form's picks and sliders (Roxanne, 10 Dec: the site's own dropdown, sliding bars in half hours).
+// Returns true when the click was the form's.
+function personFormClick(target: HTMLElement): boolean {
+  const pickButton = target.closest<HTMLElement>('[data-person-pick]');
+  if (pickButton) {
+    const field = pickButton.dataset.personPick as string;
+    personPickOpen = personPickOpen === field ? null : field;
+    draw();
+    return true;
+  }
+  const choose = target.closest<HTMLElement>('[data-person-choose]');
+  if (choose) {
+    const [field, value] = (choose.dataset.personChoose as string).split('|');
+    if (field === 'time_zone') playerDraft.time_zone = value;
+    if (field.startsWith('birthday.')) {
+      // A day or month picked alone waits for the other one (kept beside the draft until then).
+      const kept = /^(\d\d)?-(\d\d)?$/.exec(String(draftValue('birthday', 'person') ?? playerDraft.birthday_part ?? ''));
+      const month = field === 'birthday.month' ? value : kept?.[1] ?? '';
+      const day = field === 'birthday.day' ? value : kept?.[2] ?? '';
+      playerDraft.birthday = month && day ? `${month}-${day}` : null;
+      playerDraft.birthday_part = month && day ? null : `${month}-${day}`;
+    }
+    if (field === 'languages') {
+      // Many languages can be picked: the list stays open, each one switches on and off.
+      const now = (draftValue('languages', 'person') as string[] | null) ?? [];
+      const next = now.includes(value) ? now.filter(one => one !== value) : [...now, value];
+      playerDraft.languages = next.length ? next : null;
+    } else personPickOpen = null;
+    draw();
+    return true;
+  }
+  // A click anywhere else closes an open list.
+  if (personPickOpen && !target.closest('.person-pick')) { personPickOpen = null; draw(); }
+  return false;
+}
+
+// A slider moved: its range kept in order, written to the draft and shown at once, without drawing the page again (so the
+// handle stays under the finger).
+function personSliderInput(target: HTMLElement): void {
+  const key = target.dataset.personSlider;
+  if (!key || !(target instanceof HTMLInputElement)) return;
+  const [kind, range, side] = key.split('.') as ['weekdays' | 'weekend', 'can' | 'ideal', '0' | '1'];
+  const times = JSON.parse(JSON.stringify(draftValue('preferred_times', 'person') ?? {})) as Record<string, Record<string, [number, number]>>;
+  const day = times[kind] ?? (times[kind] = { can: [18, 23], ideal: [19, 22] });
+  const pair = (day[range] ?? (range === 'can' ? [18, 23] : [19, 22])) as [number, number];
+  let value = Number(target.value);
+  if (side === '0') value = Math.min(value, pair[1]); else value = Math.max(value, pair[0]);
+  target.value = String(value);
+  pair[Number(side)] = value;
+  day[range] = pair;
+  if (!times.weekdays) times.weekdays = { can: [18, 23], ideal: [19, 22] };
+  if (!times.weekend) times.weekend = { can: [18, 23], ideal: [19, 22] };
+  playerDraft.preferred_times = times;
+  const slider = target.closest('.person-slider');
+  const fill = slider?.querySelector<HTMLElement>('.person-slider-fill');
+  if (fill) { fill.style.left = pair[0] / 24 * 100 + '%'; fill.style.width = (pair[1] - pair[0]) / 24 * 100 + '%'; }
+  const hours = slider?.querySelector<HTMLElement>('.person-slider-hours');
+  if (hours) hours.textContent = `${halfHourText(pair[0])} – ${halfHourText(pair[1])}`;
   refreshSaveButton('person');
 }
 
@@ -5090,6 +5137,7 @@ function handlePlayerPicks(target: HTMLElement): boolean {
     draw();
     return true;
   }
+  if (personFormClick(target)) return true;
   const editButton = target.closest<HTMLElement>('[data-player-edit]');
   if (editButton) {
     const part = editButton.dataset.playerEdit as string;
@@ -6113,8 +6161,7 @@ async function start(): Promise<void> {
     document.addEventListener('pointerdown', battlePointerDown);
     document.addEventListener('submit', handleSubmits);
     document.addEventListener('input', filterPlayerTyping);
-    document.addEventListener('input', event => { if (event.target instanceof HTMLElement) personFormChange(event.target); });
-    document.addEventListener('change', event => { if (event.target instanceof HTMLElement) personFormChange(event.target); });
+    document.addEventListener('input', event => { if (event.target instanceof HTMLElement) personSliderInput(event.target); });
     document.addEventListener('input', event => { if (event.target instanceof HTMLElement) handleTimesTyping(event.target); });
     // Showdown's bars, horns and total follow its points as they are typed.
     document.addEventListener('input', event => {
