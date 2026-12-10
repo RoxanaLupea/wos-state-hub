@@ -438,6 +438,9 @@ function troopsSection(options: ProfileOptions, game: GameRead | null): string {
   return `<section class="troops"><h2>Troops${update}</h2><div class="items three">${items}</div></section>`;
 }
 
+// The one-word widget names in the game data, split into their two parts for the card's two lines.
+const WIDGET_SPLITS: Record<string, string> = { Blazebearer: 'Blaze Bearer', Dragonbane: 'Dragon Bane', Dragonslayer: 'Dragon Slayer',
+  Fateweaver: 'Fate Weaver', Solarsword: 'Solar Sword' };
 // The widget's picture until the game's widget pictures are in the site: a plain star.
 const WIDGET_PLACEHOLDER = '<svg class="drawn-picture widget-placeholder" viewBox="0 0 24 24" aria-hidden="true">' +
   '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>';
@@ -465,8 +468,9 @@ function heroCard(hero: GameHero | null): string {
   const widget = hero.widget > 0
     ? `<span class="reward-tile tile-orange widget">${WIDGET_PLACEHOLDER}<b class="plus plain">+${hero.widget}</b></span>`
     : '<span class="reward-tile tile-none empty widget"></span>';
-  // The widget's name on two lines, broken at the space nearest its middle ("Blood Moon / Scythe").
-  const words = hero.widgetName;
+  // The widget's name on two lines, broken at the space nearest its middle ("Blood Moon / Scythe"); a one-word name split
+  // into its two parts (Roxanne, 10 Dec: "Dragon / Slayer", "Blaze / Bearer").
+  const words = WIDGET_SPLITS[hero.widgetName] ?? hero.widgetName;
   const spaces = Array.from(words).map((letter, index) => letter === ' ' ? index : -1).filter(index => index >= 0);
   const middle = spaces.length ? spaces.reduce((best, index) => Math.abs(index - words.length / 2) < Math.abs(best - words.length / 2) ? index : best) : -1;
   const widgetName = middle < 0 ? escapeForPage(words) : escapeForPage(words.slice(0, middle)) + '<br>' + escapeForPage(words.slice(middle + 1));
