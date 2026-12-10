@@ -139,7 +139,7 @@
    changed for over a month, one under Lvl. 3) in red, with the red dot after the
    words, at the top of the letters and a little above. The icon and the dot follow the
    glass look: a soft glow in their own colour, the dot lit like a glass bead. */
-.pp .troops h2 { align-items: center; }
+.pp .troops h2, .pp .person h2 { align-items: center; }
 .pp .remind { --edit-colour: var(--ally); --words-tint: 55%;
   display: inline-flex; align-items: center; gap: 0.4375rem; margin: -6px 0 -6px 1rem; padding: 0.25rem 0; border: none; background: none;
   font: inherit; font-size: 0.78125rem; font-weight: 700; letter-spacing: 0; text-transform: none; line-height: 1;

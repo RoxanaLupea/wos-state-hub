@@ -555,8 +555,13 @@ function hoursPicks(key: string, label: string, range: [number, number], open: s
 
 function personSection(account: Row, options: ProfileOptions): string {
   const own = options.ownAccount;
-  const title = `<h2>${foldTitle('person', 'Player')}` + (own && !options.personEditing
-    ? `<button type="button" class="remind icon-only" data-player-edit="person" aria-label="Edit your details">${EDIT_ICON}<span></span></button>` : '') + '</h2>';
+  // Edit in the title's row, with its word; while editing, Cancel and Save there in its place, as Troops does
+  // (Roxanne, 10 Dec: "write cancel and save ... on the same line with edit").
+  const actions = options.personEditing
+    ? `<span class="edit-actions"><button type="button" class="quiet cancel" data-cancel-part="person">${CANCEL_ICON}<span class="words">Cancel</span></button>` +
+      `<button type="button" class="quiet confirm" data-player-save="person"${options.personEditing.changed ? '' : ' disabled'}>${SAVE_ICON}<span class="words">Save</span></button></span>`
+    : `<button type="button" class="remind" data-player-edit="person">${EDIT_ICON}<span><span class="words">Edit</span></span></button>`;
+  const title = `<h2>${foldTitle('person', 'Player')}${own ? actions : ''}</h2>`;
   if (own && options.personEditing) {
     const details = options.personEditing.values;
     const open = options.personEditing.openPick;
@@ -577,8 +582,6 @@ function personSection(account: Row, options: ProfileOptions): string {
       `<div class="person-row"><i>Languages</i>${sitePick('languages', languages.length ? languages.join(', ') : 'Pick', open === 'languages',
         LANGUAGES.map(one => [one, one, languages.includes(one)]), 'Languages', true)}</div>` +
       `<h3>Preferred times</h3>${block('weekdays', 'Weekdays')}${block('weekend', 'Weekend')}` +
-      `<div class="person-actions"><button type="button" class="quiet cancel" data-cancel-part="person" aria-label="Cancel">${CANCEL_ICON}</button>` +
-      `<button type="button" class="quiet confirm" data-player-save="person" aria-label="Save"${options.personEditing.changed ? '' : ' disabled'}>${SAVE_ICON}</button></div>` +
       '<small class="player-note" data-note-for="person"></small></div></section>';
   }
   const zone = account.time_zone ? String(account.time_zone) : '';
@@ -588,7 +591,8 @@ function personSection(account: Row, options: ProfileOptions): string {
   const empty = !zone && !birthday && !languages && !times.weekdays && !times.weekend;
   // Someone else's empty details are not shown; on their own character an empty section asks for them.
   if (empty && !own) return '';
-  if (empty) return `<section class="person${closedClass(options, 'person')}">${title}<button type="button" class="remind" data-player-edit="person">` +
+  // Empty on their own character: the one button that adds the details, not Edit beside it too.
+  if (empty) return `<section class="person${closedClass(options, 'person')}"><h2>${foldTitle('person', 'Player')}</h2><button type="button" class="remind" data-player-edit="person">` +
     `${ADD_ICON}<span><span class="words">Add your time zone, birthday, languages and play times</span></span></button></section>`;
   const info = (zone ? infoItem('Time zone', zone, INFO_ICONS.zone) : '') + (birthday ? infoItem('Birthday', birthday, INFO_ICONS.birthday) : '') +
     (languages ? infoItem('Languages', languages, INFO_ICONS.languages) : '');
