@@ -29,9 +29,10 @@
 .bt-map-frame { position: relative; }
 .bt-castle-map { width: 100%; height: auto; display: block; }
 .bt-castle-map.editing .bt-tile { cursor: pointer; }
-/* A shadow behind every name on the map, so the white reads on the ground and on every area's colour (Roxanne, 10 Dec). */
-.bt-spot-name { font: 400 1.125rem Roboto, sans-serif; fill: #FFFFFF; paint-order: stroke; stroke: rgba(12, 18, 32, 0.7); stroke-width: 0.1875rem;
-  filter: drop-shadow(0 0.0625rem 0.1875rem rgba(8, 10, 20, 0.9)); }
+/* A soft shadow behind every name on the map, so the white reads on the ground and on every area's colour; no outline,
+   which traced every decoration of a decorated name into black blobs (Roxanne, 10 Dec: "not so easy to read"). */
+.bt-spot-name { font: 500 1.125rem Roboto, sans-serif; fill: #FFFFFF;
+  filter: drop-shadow(0 0 0.125rem rgba(8, 10, 20, 0.95)) drop-shadow(0 0.0625rem 0.3125rem rgba(8, 10, 20, 0.8)); }
 .bt-spot-name.lead { font-weight: 700; }
 .bt-area-tag { font: 700 1.75rem Montserrat, sans-serif; letter-spacing: 0.12em; fill: rgba(255, 255, 255, 0.85);
   filter: drop-shadow(0 0.0625rem 0.25rem rgba(8, 10, 20, 0.85)); }

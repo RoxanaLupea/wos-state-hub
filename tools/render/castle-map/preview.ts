@@ -3,8 +3,8 @@ import { mapOf, mapSvg } from '../../../src/ui/battle-map.ts';
 import content from './draft.json';
 
 const data = mapOf(content as never, () => null, 1175, 1458);
-const names = ['Roxanne', 'JumpMstr', 'BosS_Tiger', 'Zike', 'DVL Baby', 'ÖriØŇ', 'Durzo', 'Stitch'];
-const spots = ['2-4', '3-5', '1-7', '6-1', '8-2', '5-11', '7-12', '12-6'];
+const names = ['A҉c҉e҉ ⓪⓪⑦࿐ᴰⱽᴸ', 'Ƙ ᗩ Ƭ ᓚᘏᗢ', 'ᴵᶻᶻʸ', 'Roxanne', 'JumpMstr', 'BosS_Tiger', 'Zike', 'DVL Baby', 'ÖriØŇ', 'Durzo', 'Stitch'];
+const spots = ['3-3', '5-11', '10-2', '2-4', '3-5', '1-7', '6-1', '8-2', '5-11', '7-12', '12-6'];
 const playerAt = data.playerAt;
 data.playerAt = (time, row, column) => {
   const index = spots.indexOf(row + '-' + column);
