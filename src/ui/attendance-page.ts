@@ -22,15 +22,18 @@ function strength(line: AttendanceLine): number {
   }, 0);
 }
 
-function sorted(lines: AttendanceLine[], sort: AttendanceSort): AttendanceLine[] {
+function sorted(lines: AttendanceLine[], sort: AttendanceSort, longestFirst = false): AttendanceLine[] {
   const byStrength = (left: AttendanceLine, right: AttendanceLine) => strength(right) - strength(left);
   const copy = lines.slice();
   if (sort === 'troops') return copy.sort(byStrength);
   if (sort === 'labyrinth') return copy.sort((left, right) => (right.player.labyrinth ?? 0) - (left.player.labyrinth ?? 0));
   if (sort === 'answered') return copy.sort((left, right) => left.answer.answeredAt.localeCompare(right.answer.answeredAt));
-  // By time: those who come first, then those who stay longest; can't attend last.
+  // By time: those who come first, then those who stay longest; can't attend last. With longestFirst, those who can be
+  // there the longest come first (Frostdragon Tyrant, Roxanne 10 Dec).
+  const length = (line: AttendanceLine) => (line.answer.leave ?? 0) - (line.answer.arrive ?? 0);
   return copy.sort((left, right) =>
     Number(left.answer.cannotAttend) - Number(right.answer.cannotAttend) ||
+    (longestFirst ? length(right) - length(left) : 0) ||
     (left.answer.arrive ?? 0) - (right.answer.arrive ?? 0) || (right.answer.leave ?? 0) - (left.answer.leave ?? 0) ||
     byStrength(left, right));
 }
@@ -61,13 +64,17 @@ export interface AttendanceOptions {
   actions?: (line: AttendanceLine) => string;
   // The heads of those buttons' columns, such as the alliances' tags; one empty head by default.
   actionsHead?: string;
+  // A head over the players' names ("Player" on Frostdragon Tyrant's Roster); none by default.
+  playerHead?: string;
+  // Sorted by time, those who can be there the longest first.
+  longestFirst?: boolean;
 }
 
 export function attendancePage(options: AttendanceOptions): string {
   if (!options.lines) return '<div class="work-page inv inset att"><p class="empty">Loading…</p></div>';
   if (!options.lines.length) return '<div class="work-page inv inset att"><p class="empty">No one has answered yet.</p></div>';
   const actions = options.actions ?? (() => '');
-  const rows = sorted(options.lines, options.sort).map(line => rowOf(line, options.startUtc, actions)).join('');
+  const rows = sorted(options.lines, options.sort, options.longestFirst).map(line => rowOf(line, options.startUtc, actions)).join('');
   // The column heads sort the list (Roxanne, 10 Dec: "why can't we use the table header as filters too"): the lit one is
   // the order in use; the lit one tapped again goes back to the order they answered in.
   const head = (sort: AttendanceSort, word: string) => {
@@ -77,6 +84,6 @@ export function attendancePage(options: AttendanceOptions): string {
   };
   return `<div class="work-page inv inset att">` +
     `<div class="att-list" aria-label="${escapeForPage('Attendance')}">` +
-    `<div class="att-row att-head"><span></span><span></span>${head('troops', 'Troops')}${head('labyrinth', 'Labyrinth')}${head('times', 'UTC')}${options.actions ? options.actionsHead ?? '<span></span>' : ''}</div>` +
+    `<div class="att-row att-head"><span></span><span class="att-player-head">${escapeForPage(options.playerHead ?? '')}</span>${head('troops', 'Troops')}${head('labyrinth', 'Labyrinth')}${head('times', 'UTC')}${options.actions ? options.actionsHead ?? '<span></span>' : ''}</div>` +
     `${rows}</div></div>`;
 }

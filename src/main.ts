@@ -70,7 +70,7 @@ import { dayRangeText, spanText } from './calendar/spans.ts';
 import { longDayText, shortDayText } from './ui/day-names.ts';
 import { availabilityAsk, startTimes, watchAvailabilitySlider, type AskAccount, type AskState } from './ui/availability-ask.ts';
 import { attendancePage, type AttendanceSort } from './ui/attendance-page.ts';
-import { COMBATANT_PLACES, FILLER_PLACES, pickButtons, pickHeads, qualifyingFacts, tyrantRosterPage, type RosterPerson } from './ui/tyrant-roster.ts';
+import { COMBATANT_PLACES, FILLER_PLACES, pickButtons, PICK_HEADS, qualifyingFacts, tyrantRosterPage, type RosterPerson } from './ui/tyrant-roster.ts';
 import { SVS_WINDOW, TYRANT_WINDOW, answerOf, castleClock, readAttendance, saveBattleAnswer, type AttendanceLine, type BattleWindowLook } from './data/battle-availability.ts';
 import { preferencesFrom, readPreferences, savePreferencesWithLogin, writePreferences, type Preferences } from './data/preferences.ts';
 import {
@@ -4536,13 +4536,16 @@ function tyrantRosterMarkup(): string {
     combatants: people(roster.id, 'joiner'), fillers: people(roster.id, 'filler') }));
   const choices = lists.map(list => ({ rosterId: list.rosterId, tag: list.tag,
     full: { joiner: list.combatants.length >= COMBATANT_PLACES, filler: list.fillers.length >= FILLER_PLACES } }));
+  // ICE unless the row chose another (Roxanne, 10 Dec: "By default it's ice all the time").
+  const defaultRosterId = String(rosters.find(one => one.alliance_id === 'ice')?.id ?? rosters[0]?.id ?? '');
   const heldBy = (playerId: string) => {
     const member = members.find(one => String(one.in_game_id) === playerId);
     return member ? { rosterId: String(member.roster_id), role: String(member.member_role), memberId: String(member.id) } : null;
   };
   const attendanceHtml = attendancePage({ lines, sort, startUtc: TYRANT_WINDOW.startUtc,
-    actions: mayEdit && choices.length ? line => pickButtons(line.player.playerId, choices, heldBy(line.player.playerId)) : undefined,
-    actionsHead: pickHeads(choices) });
+    actions: mayEdit && choices.length ? line => pickButtons(line.player.playerId, choices, heldBy(line.player.playerId),
+      workChoices.get('tyrant-ally|' + line.player.playerId) || defaultRosterId) : undefined,
+    actionsHead: PICK_HEADS, playerHead: 'Player', longestFirst: true });
   return tyrantRosterPage({ attendanceHtml, alliances: lists, mayEdit });
 }
 
@@ -4573,6 +4576,20 @@ async function changeTyrantRoster(action: string): Promise<void> {
         updated_at: new Date().toISOString() }, 'event_type_id,event_date,alliance_id');
       workChoices.set('tyrant-adding', '');
       await rereadTables('rosters');
+    } else if (what === 'ally') {
+      // The alliance of a row: someone already picked moves there in the same role (if it has room); otherwise it is only
+      // the row's choice until a role is picked.
+      const [, playerId, rosterId] = action.split('|');
+      const held = run.members.find(one => String(one.in_game_id) === playerId);
+      if (!held) { workChoices.set('tyrant-ally|' + playerId, rosterId); draw(); return; }
+      const roster = run.rosters.find(one => String(one.id) === rosterId);
+      if (!roster || roster.id === held.roster_id) return;
+      const role = String(held.member_role);
+      const taken = run.members.filter(one => one.roster_id === roster.id && one.member_role === role).length;
+      if (taken >= (role === 'joiner' ? COMBATANT_PLACES : FILLER_PLACES)) return;
+      await saveRow('roster_members', { id: held.id, roster_id: roster.id, in_game_id: playerId, in_game_name: held.in_game_name ?? null,
+        member_role: role, sort_order: taken });
+      await rereadTables('roster_members');
     } else if (what === 'pick') {
       const [, role0, playerId, rosterId] = action.split('|');
       const role = role0 === 'filler' ? 'filler' : 'joiner';
