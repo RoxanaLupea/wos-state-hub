@@ -101,9 +101,6 @@
   width: var(--tile-size); height: var(--tile-size);
   border-width: calc(var(--tile-size) * 1.5 / 44); border-radius: calc(var(--tile-size) * 8 / 44);
 }
-.fort-spot .reward-tile .tile-qty {
-  right: calc(var(--tile-size) * 2 / 44); bottom: calc(var(--tile-size) * 1 / 44);
-}
 .fort-spot .reward-tile .tile-top { font-size: calc(var(--tile-size) * 7 / 44); }
 /* Every alliance pill has the same size, alone or next to the one from the phase before. */
 .fort-spot-tag {
