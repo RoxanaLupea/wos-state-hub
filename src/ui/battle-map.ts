@@ -136,6 +136,13 @@ const NAME_REM = 0.875;
 
 // The pill under a name, as the game writes names on its map (Roxanne, 10 Dec, from her game screenshot): rounded ends,
 // see-through navy, a thin light edge, as wide as the name's longest line.
+// Moves a name so its lines, one or two, sit with their middle on the spot's middle; its label is drawn around them.
+function centreOn(text: SVGTextElement, spotMiddle: number): void {
+  const box = text.getBBox();
+  const shift = spotMiddle - (box.y + box.height / 2);
+  text.setAttribute('y', (spotMiddle + shift).toFixed(2));
+}
+
 function pill(text: SVGTextElement, pad: number, scale: number): void {
   const box = text.getBBox();
   const shape = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
@@ -169,6 +176,11 @@ export function fitMapNames(): void {
       const x = text.getAttribute('x') ?? '0';
       const title = text.querySelector('title');
       text.replaceChildren(...(title ? [title] : []));
+      // The spot's middle, kept so the name can be centred on it again on every redraw.
+      if (!text.dataset.middle) text.dataset.middle = text.getAttribute('y') ?? '0';
+      const spotMiddle = parseFloat(text.dataset.middle);
+      text.setAttribute('y', spotMiddle.toFixed(2));
+      text.removeAttribute('dy');
       const line = (words: string, dy: number) => {
         const span = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
         span.setAttribute('x', x);
@@ -179,7 +191,7 @@ export function fitMapNames(): void {
       };
       // One line when it fits through the middle.
       const single = line(full, 0);
-      if (single.getComputedTextLength() <= roomAt(lineHeight / 2)) { pill(text, pad, scale); continue; }
+      if (single.getComputedTextLength() <= roomAt(lineHeight / 2)) { centreOn(text, spotMiddle); pill(text, pad, scale); continue; }
       single.remove();
       // Else two lines in the middle of the diamond: split at the space nearest the name's middle, or in its middle.
       const letters = Array.from(full);
@@ -200,6 +212,7 @@ export function fitMapNames(): void {
       };
       fit(line('', -lineHeight / 2), letters.slice(0, split).join(''));
       fit(line('', lineHeight), letters.slice(split).join(''));
+      centreOn(text, spotMiddle);
       pill(text, pad, scale);
     }
   }
