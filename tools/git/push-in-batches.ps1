@@ -12,6 +12,10 @@
 
 param([int]$BatchSize = 300)
 
+# Git's output is UTF-8: read it as UTF-8, or names with a special space come back mangled and are not found (10 Dec).
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$OutputEncoding = [System.Text.Encoding]::UTF8
+
 $branch = git rev-parse --abbrev-ref HEAD
 Write-Host "Branch: $branch"
 
@@ -44,4 +48,5 @@ for ($start = 0; $start -lt $files.Count; $start += $BatchSize) {
   if ($LASTEXITCODE -ne 0) { Write-Host "Push of part $part failed. Run the script again to carry on."; exit 1 }
   Write-Host "Part $part pushed ($($end + 1) of $($files.Count))."
 }
-Write-Host "All pushed."
+$left = @(git -c core.quotePath=false ls-files --others --exclude-standard | Where-Object { $_ -notlike 'drive images/*' }).Count
+Write-Host "All pushed. Files still not on GitHub: $left"
