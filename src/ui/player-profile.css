@@ -411,6 +411,8 @@
 .pp .hero-card .plus.red { background: #E0443A; } .pp .hero-card .plus.orange { background: #F08A24; } .pp .hero-card .plus.purple { background: #8E5BE0; }
 .pp .hero-card .plus.blue { background: #3D8BE0; } .pp .hero-card .plus.green { background: #3FB24F; }
 .pp .hero-card .plus.plain { background: none; top: 0.0625rem; right: 0.1875rem; text-shadow: 0 1px 0 rgba(0, 0, 0, .6), 0 0 2px rgba(0, 0, 0, .6); }
+/* A gear piece's mastery level in the game's yellow, on the tile's usual dark outline (Roxanne, 10 Dec). */
+.pp .hero-card .tile-qty { color: #FFE36B; }
 .pp .widget-placeholder { position: absolute; inset: 19%; width: 62%; height: 62%; fill: none; stroke: rgba(255, 255, 255, .75); stroke-width: 1.6;
   stroke-linecap: round; stroke-linejoin: round; }
 /* The Arena team's title opens and closes it on a phone, like the Labyrinth's stages. */
@@ -460,6 +462,12 @@
   .pp .person .info-item b { white-space: normal; }
 }
 
+/* On a phone (and in a side card) the card is the computer's card a size smaller, the same layout (Roxanne, 10 Dec). */
+@media (max-width: 999px) {
+  .pp .hero-card { zoom: 0.75; width: 100%; grid-template-columns: minmax(10rem, 1fr) var(--tile) var(--picture) var(--tile); padding: 0.625rem 1rem; }
+  .pp .hero-facts { margin-right: 1rem; }
+}
+
 /* On a computer: the page on the 18 columns, the main 12 in two halves (troops on the left, leaderboards and the
    Labyrinth's stages on the right), the Arena team in the side 4, always open, one hero card under another. */
 @media (min-width: 1000px) {
@@ -479,8 +487,8 @@
   .pp:where(:not(.in-card)) .half.left { grid-column: 1 / 5; grid-row: 3; } .pp:where(:not(.in-card)) .half.right { grid-column: 6 / 12; grid-row: 3; }
   .pp:where(:not(.in-card)) > .fresh.end { grid-column: 1 / 12; grid-row: 4; display: block; margin: 2.5rem 0 0; }
   .pp:where(:not(.in-card)) .arena { grid-column: 12 / 17; grid-row: 1 / span 4; margin-left: calc((var(--column) + var(--gutter)) / 2); }
-  /* In the five columns the card's two parts sit together in its middle, an even gap between them. */
-  .pp:where(:not(.in-card)) .hero-card { --tile: 3.5rem; padding-left: 1rem; grid-template-columns: 10rem var(--tile) var(--picture) var(--tile); justify-content: center; }
+  /* The card as wide as its content, never stretched to the column (Roxanne, 10 Dec), its two parts an even gap apart. */
+  .pp:where(:not(.in-card)) .hero-card { --tile: 3.5rem; padding-left: 1rem; grid-template-columns: 10rem var(--tile) var(--picture) var(--tile); justify-content: center; width: max-content; }
   .pp:where(:not(.in-card)) .hero-facts { margin-right: 1rem; }
   .pp:where(:not(.in-card)) .arena .hero-cards, .pp:where(:not(.in-card)) .arena:not(.open) .hero-cards { display: grid; gap: 0.5rem; }
   .pp:where(:not(.in-card)) .arena-title { pointer-events: none; }
