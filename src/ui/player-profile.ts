@@ -509,13 +509,13 @@ function timesBand(label: string, times: PlayTimes | undefined): string {
   if (!times) return '';
   const span = (range: [number, number]) => `left:${range[0] / 24 * 100}%;width:${(range[1] - range[0]) / 24 * 100}%`;
   return `<div class="pt-row"><span class="pt-label">${label}</span><div class="pt-track"><i class="can" style="${span(times.can)}"></i>` +
-    `<i class="ideal" style="${span(times.ideal)}"></i></div><span class="pt-hours">${times.ideal[0]}:00 – ${times.ideal[1]}:00</span></div>`;
+    `<i class="ideal" style="${span(times.ideal)}"></i></div><span class="pt-hours">${halfHourText(times.ideal[0])} – ${halfHourText(times.ideal[1])}</span></div>`;
 }
 // The details as the account holds them, or as the form has them while editing.
 export interface PersonDetails { time_zone: string | null; birthday: string | null; languages: string[] | null; preferred_times: { weekdays?: PlayTimes; weekend?: PlayTimes } | null }
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 // A birthday kept as 'MM-DD', shown as "14 March".
-const birthdayText = (value: string | null) => {
+export const birthdayText = (value: string | null) => {
   const match = /^(\d\d)-(\d\d)$/.exec(value ?? '');
   return match ? `${Number(match[2])} ${MONTHS[Number(match[1]) - 1] ?? ''}`.trim() : '';
 };
@@ -525,16 +525,33 @@ export function deviceZone(): string {
   const hours = -new Date().getTimezoneOffset() / 60;
   return 'UTC' + (hours === 0 ? '' : (hours > 0 ? '+' : '') + hours);
 }
-function choice(field: string, options: string[][], value: string, label: string): string {
-  return `<select class="svs-field person-field" data-person-field="${field}" aria-label="${label}">` +
-    options.map(([key, text]) => `<option value="${escapeForPage(key)}"${key === value ? ' selected' : ''}>${escapeForPage(text)}</option>`).join('') + '</select>';
+// The languages to pick from (Roxanne, 10 Dec: picked, not typed), as each language writes itself.
+export const LANGUAGES = ['English', 'Română', 'Deutsch', 'Français', 'Español', 'Português', 'Italiano', 'Nederlands', 'Polski',
+  'Čeština', 'Magyar', 'Ελληνικά', 'Svenska', 'Suomi', 'Dansk', 'Norsk', 'Türkçe', 'Русский', 'Українська', 'العربية',
+  'हिन्दी', 'Bahasa Indonesia', 'Bahasa Melayu', 'Tiếng Việt', 'ไทย', 'Filipino', '中文', '日本語', '한국어'];
+// A clock time from hours with halves: 19.5 is "19:30".
+export const halfHourText = (hours: number) => `${Math.floor(hours)}:${hours % 1 ? '30' : '00'}`;
+
+// The site's pop-up pick (as the battle planning's and the Invites' status): a button showing what is picked, and, while
+// open, the list under it with a tick on what is picked. Choosing writes data-person-choose="field|value".
+function sitePick(field: string, shown: string, open: boolean, choices: [string, string, boolean][], label: string, many = false): string {
+  const list = open ? `<div class="bt-pick person-pick-list" role="menu">` + choices.map(([value, text, on]) =>
+    `<button type="button" class="bt-opt${on ? ' on' : ''}" role="menuitem" data-person-choose="${escapeForPage(field + '|' + value)}">` +
+    `<span class="bt-ow"><span>${escapeForPage(text)}</span></span>${on ? PICK_TICK : ''}</button>`).join('') + '</div>' : '';
+  return `<span class="bt-pick-at person-pick${many ? ' many' : ''}"><button type="button" class="svs-field person-pick-button" data-person-pick="${field}"` +
+    ` aria-label="${escapeForPage(label)}" aria-expanded="${open}">${escapeForPage(shown)}${PICK_ARROW}</button>${list}</span>`;
 }
-const HOURS = Array.from({ length: 25 }, (_, hour) => [String(hour), hour + ':00']);
-function timesFields(kind: 'weekdays' | 'weekend', label: string, times: PlayTimes | undefined): string {
-  const [can, ideal] = [times?.can ?? [18, 23], times?.ideal ?? [19, 22]];
-  return `<div class="person-times"><span class="pt-label">${label}</span>` +
-    `<span class="person-range"><i>Can play</i>${choice(kind + '.can.0', HOURS, String(can[0]), label + ' can play from')}–${choice(kind + '.can.1', HOURS, String(can[1]), label + ' can play until')}</span>` +
-    `<span class="person-range"><i>Best</i>${choice(kind + '.ideal.0', HOURS, String(ideal[0]), label + ' best from')}–${choice(kind + '.ideal.1', HOURS, String(ideal[1]), label + ' best until')}</span></div>`;
+const PICK_TICK = '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PICK_ARROW = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+// A range of hours set by sliding its two ends along the day, in half hours (Roxanne, 10 Dec: "slide the bar").
+function hoursSlider(key: string, label: string, range: [number, number]): string {
+  const [from, to] = range;
+  const end = (side: 0 | 1, value: number) => `<input type="range" class="person-slider-end" min="0" max="24" step="0.5" value="${value}"` +
+    ` data-person-slider="${key}.${side}" aria-label="${escapeForPage(label + (side ? ' until' : ' from'))}">`;
+  return `<div class="person-slider" data-slider="${key}"><span class="person-slider-name">${label}</span>` +
+    `<span class="person-slider-track"><i class="person-slider-fill" style="left:${from / 24 * 100}%;width:${(to - from) / 24 * 100}%"></i>${end(0, from)}${end(1, to)}</span>` +
+    `<span class="person-slider-hours" data-slider-hours="${key}">${halfHourText(from)} – ${halfHourText(to)}</span></div>`;
 }
 
 function personSection(account: Row, options: ProfileOptions): string {
@@ -543,15 +560,24 @@ function personSection(account: Row, options: ProfileOptions): string {
     ? `<button type="button" class="remind icon-only" data-player-edit="person" aria-label="Edit your details">${EDIT_ICON}<span></span></button>` : '') + '</h2>';
   if (own && options.personEditing) {
     const details = options.personEditing.values;
-    const birthday = /^(\d\d)-(\d\d)$/.exec(details.birthday ?? '');
+    const open = options.personEditing.openPick;
+    const birthday = /^(\d\d)?-(\d\d)?$/.exec(details.birthday ?? options.personEditing.birthdayPart ?? '');
+    const [month, day] = [birthday?.[1] ?? '', birthday?.[2] ?? ''];
+    const languages = details.languages ?? [];
     const times = details.preferred_times ?? {};
+    const zone = details.time_zone ?? deviceZone();
+    const block = (kind: 'weekdays' | 'weekend', label: string) => `<div class="person-times"><span class="pt-label">${label}</span>` +
+      hoursSlider(kind + '.can', 'Can play', times[kind]?.can ?? [18, 23]) + hoursSlider(kind + '.ideal', 'Best', times[kind]?.ideal ?? [19, 22]) + '</div>';
     return `<section class="person editing${closedClass(options, 'person')}">${title}<div class="person-form">` +
-      `<label class="person-row"><i>Time zone</i>${choice('time_zone', ZONES.map(zone => [zone, zone]), details.time_zone ?? deviceZone(), 'Time zone')}</label>` +
-      `<label class="person-row"><i>Birthday</i>${choice('birthday.day', [['', 'Day'], ...Array.from({ length: 31 }, (_, day) => [String(day + 1).padStart(2, '0'), String(day + 1)])], birthday?.[2] ?? '', 'Birthday day')}` +
-      `${choice('birthday.month', [['', 'Month'], ...MONTHS.map((month, index) => [String(index + 1).padStart(2, '0'), month])], birthday?.[1] ?? '', 'Birthday month')}</label>` +
-      `<label class="person-row"><i>Languages</i><input class="svs-field person-field" data-person-field="languages" autocomplete="off" placeholder="English, Română"` +
-      ` value="${escapeForPage((details.languages ?? []).join(', '))}"></label>` +
-      `<h3>Preferred times</h3>${timesFields('weekdays', 'Weekdays', times.weekdays)}${timesFields('weekend', 'Weekend', times.weekend)}` +
+      `<div class="person-row"><i>Time zone</i>${sitePick('time_zone', zone, open === 'time_zone', ZONES.map(one => [one, one, one === zone]), 'Time zone')}</div>` +
+      `<div class="person-row"><i>Birthday</i>` +
+      sitePick('birthday.day', day ? String(Number(day)) : 'Day', open === 'birthday.day',
+        Array.from({ length: 31 }, (_, index) => { const value = String(index + 1).padStart(2, '0'); return [value, String(index + 1), value === day]; }), 'Birthday day') +
+      sitePick('birthday.month', month ? MONTHS[Number(month) - 1] : 'Month', open === 'birthday.month',
+        MONTHS.map((name, index) => { const value = String(index + 1).padStart(2, '0'); return [value, name, value === month]; }), 'Birthday month') + '</div>' +
+      `<div class="person-row"><i>Languages</i>${sitePick('languages', languages.length ? languages.join(', ') : 'Pick', open === 'languages',
+        LANGUAGES.map(one => [one, one, languages.includes(one)]), 'Languages', true)}</div>` +
+      `<h3>Preferred times</h3>${block('weekdays', 'Weekdays')}${block('weekend', 'Weekend')}` +
       `<div class="person-actions"><button type="button" class="quiet cancel" data-cancel-part="person" aria-label="Cancel">${CANCEL_ICON}</button>` +
       `<button type="button" class="quiet confirm" data-player-save="person" aria-label="Save"${options.personEditing.changed ? '' : ' disabled'}>${SAVE_ICON}</button></div>` +
       '<small class="player-note" data-note-for="person"></small></div></section>';
@@ -689,7 +715,7 @@ export interface ProfileOptions {
   closedParts: string[];
   // The Player section being edited on the person's own character: the details as the form has them, and whether
   // they differ from what is saved.
-  personEditing: { values: PersonDetails; changed: boolean } | null;
+  personEditing: { values: PersonDetails; changed: boolean; openPick: string | null; birthdayPart: string | null } | null;
   skills: SkillLevels;
   skillDraft: SkillLevels;
   editingTroops: boolean;
@@ -969,24 +995,21 @@ export function accountQuestion(accounts: BarAccount[]): string {
 // The sizes the page sets once it is drawn: the leaderboard names and the lines under the heroes each at
 // one size small enough to fit their columns; a long name smaller until it fits.
 export function fitPlayerPage(root: ParentNode = document): void {
-  const textWidth = (one: Element) => { const range = document.createRange(); range.selectNodeContents(one); return range.getBoundingClientRect().width; };
   for (const name of Array.from(root.querySelectorAll<HTMLElement>('.pp .who .name'))) {
     name.style.fontSize = '';
     let size = parseFloat(getComputedStyle(name).fontSize);
     while (name.scrollWidth > name.clientWidth + 0.5 && size > 9) { size -= 0.25; name.style.fontSize = size + 'px'; }
   }
-  const shrinkTogether = (items: HTMLElement[], room: number, smallest: number) => {
-    if (items.length === 0) return;
-    for (const one of items) one.style.fontSize = '';
-    let size = parseFloat(getComputedStyle(items[0]).fontSize);
-    while (Math.max(...items.map(textWidth)) > room && size > smallest) { size -= 0.25; for (const one of items) one.style.fontSize = size + 'px'; }
-  };
-  // On a phone the boards share the width in equal columns, so their names shrink together
-  // to fit one; on a computer each board is as wide as its name.
-  const caps = Array.from(root.querySelectorAll<HTMLElement>('.pp .grid .board .cap'));
-  if (window.innerWidth < 1000) {
-    if (caps.length) shrinkTogether(caps, (caps[0].parentElement as HTMLElement).getBoundingClientRect().width - 4, 9);
-  } else for (const one of caps) one.style.fontSize = '';
+  // On a phone a hero's name shares its row with the stars: a long one steps down in size until it fits, never cut.
+  for (const name of Array.from(root.querySelectorAll<HTMLElement>('.pp .hero-card .hero-name'))) {
+    name.style.fontSize = '';
+    if (window.innerWidth >= 1000 && !name.closest('.in-card')) continue;
+    let size = parseFloat(getComputedStyle(name).fontSize);
+    while (name.scrollWidth > name.clientWidth + 0.5 && size > 11) { size -= 0.5; name.style.fontSize = size + 'px'; }
+  }
+  // A board's name takes two lines where it needs them, never shrunk (Roxanne, 10 Dec: "I would just write it on 2
+  // lines"); the names of a row share their lines (player-profile.css, subgrid), so nothing moves.
+  for (const one of Array.from(root.querySelectorAll<HTMLElement>('.pp .grid .board .cap'))) one.style.fontSize = '';
   // On a phone the lines beside the badge keep clear of it by its own width and a gap,
   // and "Add foundry power" steps down in size until it fits its line, never cut.
   if (window.innerWidth < 1000) {
