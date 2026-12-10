@@ -1,6 +1,6 @@
-/* Frostdragon Tyrant > Roster (tyrant-roster.ts). On a computer Attendance on 10 columns and each playing alliance on 3,
+/* Frostdragon Tyrant > Roster (tyrant-roster.ts). On a computer Attendance on 9 columns and each playing alliance on 3.5 (Roxanne, 10 Dec),
    starting at the same height, each scrolling inside itself (Roxanne, 10 Dec): with one alliance the two cards sit in
-   the middle, with two they fill the 16 (10 + 3 + 3). On a phone one under another. */
+   the middle, with two they fill the 16 (9 + 3.5 + 3.5). On a phone one under another. */
 .tyrant-roster { display: flex; flex-direction: column; gap: 1rem; }
 .tr-card { display: flex; flex-direction: column; gap: 0.625rem; padding: 0.875rem; min-width: 0; }
 .tr-attendance > .work-page { margin: 0 !important; padding: 0 !important; width: auto; max-width: none !important; }
@@ -46,7 +46,7 @@
 .tr-attendance .inv.att .att-head .att-player-head { justify-self: start; }
 @media (min-width: 1000px) {
   .tyrant-roster { display: grid; height: calc(100vh - 9.375rem); column-gap: var(--gutter); align-items: start; justify-content: center;
-    grid-template-columns: calc(var(--column) * 10 + var(--gutter) * 9) repeat(var(--alliances), calc(var(--column) * 3 + var(--gutter) * 2)); }
+    grid-template-columns: calc(var(--column) * 9 + var(--gutter) * 8) repeat(var(--alliances), calc(var(--column) * 3.5 + var(--gutter) * 2.5)); }
   .tr-card { max-height: 100%; overflow-y: auto; }
 }
 .tr-controls { display: flex; align-items: center; gap: 0.5rem 1rem; flex-wrap: wrap; }
