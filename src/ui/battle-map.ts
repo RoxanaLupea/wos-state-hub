@@ -132,43 +132,23 @@ export function mapOf(content: DraftContent, allianceColour: (tag: string) => st
 // Names on the castle map at the site's own name size on screen (0.875rem, as the rosters write names), whatever size
 // the map is drawn at, each shortened with "…" until it fits inside its spot (Roxanne, 10 Dec). Run after every draw and
 // when the window changes size.
-const NAME_REM = 0.875;
-
-// The pill under a name, as the game writes names on its map (Roxanne, 10 Dec, from her game screenshot): rounded ends,
-// see-through navy, a thin light edge, as wide as the name's longest line.
-// Moves a name so its lines, one or two, sit with their middle on the spot's middle; its label is drawn around them.
+// Moves a name so its lines, one or two, sit with their middle on the spot's middle.
 function centreOn(text: SVGTextElement, spotMiddle: number): void {
   const box = text.getBBox();
   const shift = spotMiddle - (box.y + box.height / 2);
   text.setAttribute('y', (spotMiddle + shift).toFixed(2));
 }
 
-function pill(text: SVGTextElement, pad: number, scale: number): void {
-  const box = text.getBBox();
-  const shape = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-  const height = box.height + pad * 0.5;
-  shape.setAttribute('class', 'bt-name-pill');
-  shape.setAttribute('x', (box.x - pad).toFixed(2));
-  shape.setAttribute('y', (box.y - pad * 0.25).toFixed(2));
-  shape.setAttribute('width', (box.width + pad * 2).toFixed(2));
-  shape.setAttribute('height', height.toFixed(2));
-  shape.setAttribute('rx', Math.min(height / 2, pad * 1.6).toFixed(2));
-  shape.style.strokeWidth = (1 / scale).toFixed(2) + 'px';
-  text.parentNode?.insertBefore(shape, text);
-}
 export function fitMapNames(): void {
-  const rootPixels = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-  const NAME_PIXELS = NAME_REM * rootPixels;
   for (const map of Array.from(document.querySelectorAll<SVGSVGElement>('svg.bt-castle-map'))) {
     const drawnWidth = map.getBoundingClientRect().width;
     if (!drawnWidth) continue;
-    const scale = drawnWidth / map.viewBox.baseVal.width;
-    const size = NAME_PIXELS / scale;
-    // How wide a line can be inside the diamond when it reaches this far above or below the spot's middle, leaving room
-    // for the pill's ends.
-    const pad = size * 0.5;
-    const roomAt = (reach: number) => CELL_WIDTH * (1 - 2 * reach / CELL_HEIGHT) * 0.92 - 2 * pad;
-    for (const old of Array.from(map.querySelectorAll('.bt-name-pill'))) old.remove();
+    // Names take the tile's own measure, so they grow and shrink with the map and stay as big as the tile allows.
+    const size = CELL_WIDTH * 0.15;
+    // How wide a line can be inside the diamond when it reaches this far above or below the spot's middle, leaving a
+    // little room at the ends.
+    const pad = size * 0.15;
+    const roomAt = (reach: number) => CELL_WIDTH * (1 - 2 * reach / CELL_HEIGHT) - 2 * pad;
     const lineHeight = size * 1.12;
     for (const text of Array.from(map.querySelectorAll<SVGTextElement>('text.bt-spot-name'))) {
       text.style.fontSize = size.toFixed(2) + 'px';
@@ -191,18 +171,20 @@ export function fitMapNames(): void {
       };
       // One line when it fits through the middle.
       const single = line(full, 0);
-      if (single.getComputedTextLength() <= roomAt(lineHeight / 2)) { centreOn(text, spotMiddle); pill(text, pad, scale); continue; }
+      if (single.getComputedTextLength() <= roomAt(lineHeight / 2)) { centreOn(text, spotMiddle); continue; }
       single.remove();
-      // Else two lines in the middle of the diamond: split at the space nearest the name's middle, or in its middle.
+      // Else two lines, only where the name breaks naturally: at a space, after an underscore or a dot, or before a
+      // capital after a small letter (Jump|Mstr), the break nearest the middle. A name with no such break stays on one
+      // line, shortened with "…", never cut in the middle of a word.
       const letters = Array.from(full);
       const middle = letters.length / 2;
       let split = -1;
       letters.forEach((letter, index) => {
-        if (/\s/.test(letter) && (split < 0 || Math.abs(index - middle) < Math.abs(split - middle))) split = index;
+        const breaks = index > 0 && (/\s/.test(letter) || /[_.]/.test(letters[index - 1]) ||
+          (/\p{Lu}/u.test(letter) && /\p{Ll}/u.test(letters[index - 1])));
+        if (breaks && (split < 0 || Math.abs(index - middle) < Math.abs(split - middle))) split = index;
       });
-      if (split < 0) split = Math.round(middle);
-      const room = roomAt(lineHeight);
-      const fit = (span: SVGTSpanElement, words: string) => {
+      const fit = (span: SVGTSpanElement, words: string, room: number) => {
         let kept = Array.from(words.trim());
         span.textContent = kept.join('');
         while (kept.length > 2 && span.getComputedTextLength() > room) {
@@ -210,10 +192,11 @@ export function fitMapNames(): void {
           span.textContent = kept.join('').trimEnd() + '…';
         }
       };
-      fit(line('', -lineHeight / 2), letters.slice(0, split).join(''));
-      fit(line('', lineHeight), letters.slice(split).join(''));
+      if (split < 0) { fit(line('', 0), full, roomAt(lineHeight / 2)); centreOn(text, spotMiddle); continue; }
+      const room = roomAt(lineHeight);
+      fit(line('', -lineHeight / 2), letters.slice(0, split).join(''), room);
+      fit(line('', lineHeight), letters.slice(split).join(''), room);
       centreOn(text, spotMiddle);
-      pill(text, pad, scale);
     }
   }
 }

@@ -29,11 +29,9 @@
 .bt-map-frame { position: relative; }
 .bt-castle-map { width: 100%; height: auto; display: block; }
 .bt-castle-map.editing .bt-tile { cursor: pointer; }
-/* Every name on the map as the game writes names on its map (Roxanne, 10 Dec): white, bold, condensed letters on a
-   rounded, see-through navy pill with a thin light edge (fitMapNames draws the pills), at the site's name size, fitted
-   inside its spot. */
-.bt-spot-name { font-family: Roboto, sans-serif; font-weight: 700; font-stretch: 75%; fill: #FFFFFF; filter: none; stroke: none; }
-.bt-name-pill { fill: var(--ours-edge); stroke: var(--section); pointer-events: none; }
+/* Every name on the map in white, bold letters straight on its spot, nothing around them, as big as the spot allows
+   (Roxanne, 10 Dec: "Stop adding elements over elements and just make those names easier to read"). */
+.bt-spot-name { font-family: Roboto, sans-serif; font-weight: 700; fill: #FFFFFF; filter: none; stroke: none; }
 .bt-spot-name.lead { font-weight: 700; }
 .bt-area-tag { font: 700 1.75rem Montserrat, sans-serif; letter-spacing: 0.12em; fill: rgba(255, 255, 255, 0.85);
   filter: drop-shadow(0 0.0625rem 0.25rem rgba(8, 10, 20, 0.85)); }
