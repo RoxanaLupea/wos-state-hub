@@ -176,7 +176,8 @@ file whenever something here changes. She tells you what to do next; do only tha
   change by swiping left and right, "and have the button that we also added on the other ones to go back to the
   current season"; "The dates, if anything, can sit under season 16 under the thing, and that should scroll up too".
   Built 10 Dec on branch season-phone-2, her yes; RELEASED 10 Dec 13:47 with everything on the preview (profile, Player info, tiles).
-  Open: her refresh stuck on "Updating" (API read at 01:11 UTC); her: "It should never be stuck on updating". (Her foundry
+  Fixed 10 Dec 20:05 (her: "Nothing should be stuck on update"): "Updating" shows only for the 10 minutes the site
+  retries (stillUpdating in player-profile.ts, accounts and Admin > Compare); the database keeps asking hourly after that. (Her foundry
   power is empty because she did not enter it, her 10 Dec: not a problem.)
   WHERE IT STANDS, night of 10 Dec, 04:30.
   Tile amounts: outline 0.15em, kept clear of the border: on the preview, her "perfect".
