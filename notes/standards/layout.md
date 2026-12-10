@@ -30,7 +30,18 @@ Her reason for more columns: "displaying 4 or 5 leaderboards or 6 depending on w
 Transfers on the 18 columns (her "ok to push", 10 Dec): Invites as it was (lists on 12, side card on 4: "the invite
 is good as is"); Timeline 6 dates over the 16 columns with the grid's gap, no dates peeking in faded at the edges
 ("I don't like them anymore"); Records 3 on a line, each 5 columns wide, the spare column shared out as the two gaps.
-The phone is unchanged. Not asked yet: whether it goes
+The phone is unchanged.
+SvS on the 18 columns (her, 10 Dec), three pages instead of four ("i don't want 4 pages"):
+- Side by side: each of the three tables 5 columns wide, "placed correctly" on the grid.
+- Battle, "what we're gonna see before and during battle": a row of Attendance - Plan - Formations (the Plan's
+  heroes, ratios and joiners), "with plan sitting in the middle" as the focus; only Attendance or Formations shows
+  beside it, "attendance comes from the left, formations comes from the right", the two the same width, the Plan
+  keeping its width and moving, the slide animated. Widths, her yes to Claude's sketch: Attendance and Formations 6
+  columns, the Plan 10 (Attendance open: 1-6 and 7-16; Formations open: 1-10 and 11-16). Each part keeps the design it
+  has; only its width changes ("you're not dropping the design already in place").
+- Rules: the rules on columns 1-5, the map from column 7, 10 columns wide ("rules and map can sit on their own").
+Open: what switches between Attendance and Formations (Claude drew a placeholder tab in the edge; the site's round
+edge arrows are the other way); the phone. Not asked yet: whether it goes
 on every computer page now; what the other pages do with the 16 columns between the edges.
 Other screens, from pictures (tools/render/columns-trial.py): the monitor shown, no remark from her. A smaller laptop
 (1366 x 650): "i like 9 more": the whole design shrunk to fit, the design drawn at her laptop's width (116.5rem in
