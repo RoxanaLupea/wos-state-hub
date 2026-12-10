@@ -4806,6 +4806,13 @@ function watchRefresh(id: string): void {
 // The rosters come on their own, in the background: the page is drawn as soon as the
 // players' own reads are in, and again when the rosters arrive, so nothing waits on them.
 async function rereadGameData(ids: string[], withState = false, withRosters = true): Promise<void> {
+  // The profile is shown at once from what this device kept of these accounts' last read, then from the fresh read
+  // (Roxanne, 10 Dec: not "Reading from the game" on every reload).
+  const keptKey = 'game:' + ids.slice().sort().join(',');
+  if (ids.some(id => !ownReads.has(id))) {
+    const keptGame = keptRead<{ players: Row[]; skills: Row[]; kept: Row[]; states: Row[] | null }>(keptKey);
+    if (keptGame) { useGameReads(ids, keptGame.players, keptGame.skills, keptGame.kept, keptGame.states); draw(); }
+  }
   if (withRosters || !rostersRead) {
     void readGameRosters().then(rosters => {
       rosterEntries = rosterEntriesOf(rosters);
@@ -4823,19 +4830,25 @@ async function rereadGameData(ids: string[], withState = false, withRosters = tr
     withState || ids.some(id => !stateBoards.get(id) || Object.keys(stateBoards.get(id) ?? {}).length === 0)
       ? readStateRanks(ids).catch(() => null) : Promise.resolve(null)
   ]);
-  for (const row of players) ownReads.set(String(row.player_id), gameReadOf(row));
   // A newly linked account in this state makes them a player of it: the site loads again with what players see.
   if (person && !person.isStateMember && players.length && await isStateMemberNow().catch(() => false)) {
     window.location.reload();
     return;
   }
+  useGameReads(ids, players, skills, kept, states);
+  if (players.length) keepRead(keptKey, { players, skills, kept, states });
+  draw();
+  for (const id of ids) if (gameReads.get(id)?.asked) watchRefresh(id);
+}
+
+// The accounts' game reads put in place, fresh or as this device kept them.
+function useGameReads(ids: string[], players: Row[], skills: Row[], kept: Row[], states: Row[] | null): void {
+  for (const row of players) ownReads.set(String(row.player_id), gameReadOf(row));
   layRostersOver(ids);
   for (const row of skills) skillLevels.set(String(row.player_id), row);
   for (const row of kept) playerAlliances.set(String(row.player_id), row);
   // Each player's boards are replaced as a whole, so a board they dropped off goes.
   if (states) for (const [id, boards] of stateBoardsOf(states)) stateBoards.set(id, boards);
-  draw();
-  for (const id of ids) if (gameReads.get(id)?.asked) watchRefresh(id);
 }
 
 // Each player as shown: their own read, with what the newer roster says laid over it.
@@ -6444,26 +6457,15 @@ async function start(): Promise<void> {
   app.className = 'app';
   installIconFallback();
 
-  try {
-    // Everything the site needs is read at once rather than one after another: each read
-    // is a trip to the database, and in a row they made every reload slow.
-    const [loadedSchedules, changes, settings, loadedAlliances, loadedForts, loadedLeads, loadedDates,
-      loadedGenerations, loadedWindows, signedIn] = await Promise.all([
-      loadSchedules(), loadDateChanges(), loadSettings(),
-      // Alliance names are wanted on bars and panels, but nothing stops without them.
-      loadAlliances().catch(() => []),
-      // The board is wanted only when that page is opened, but it is small and the
-      // page is drawn from one place, so it is read once here.
-      loadFortAssignments().catch(() => []),
-      loadRallyLeads().catch(() => []),
-      loadTransferDates().catch(() => []),
-      // The state's hero generation on each transfer date, for the heroes named in texts.
-      loadGenerationsOfState(Number(STATE_NUMBER)).catch(() => []),
-      loadTransfers().catch(() => []),
-      // Who is signed in, with the choices kept with their login. Their alliance follows
-      // the account they are on, once the game has been read for it (drawPage).
-      signedInPerson().catch(() => null)
-    ]);
+  // The page is drawn at once from the copy this device kept of the last start, then again from the fresh reads
+  // (Roxanne, 10 Dec: an empty background for 3 seconds on a reload; "Load them in the background", 18:26).
+  type FirstReads = [Schedule[], Awaited<ReturnType<typeof loadDateChanges>>, [string, string][], Alliance[], FortAssignment[], RallyLead[], string[],
+    { date: string; generation: number }[], Transfer[], SignedInPerson | null];
+  type SecondReads = [BuffAllocation[], Invite[], TransferGroup[] | null, TransferGroup[] | null];
+  // The first reads put in place; gives back the transfer date the second reads need.
+  const useFirstReads = ([loadedSchedules, changes, settingPairs, loadedAlliances, loadedForts, loadedLeads, loadedDates,
+    loadedGenerations, loadedWindows, signedIn]: FirstReads): string => {
+    const settings = new Map(settingPairs);
     alliances = loadedAlliances;
     rememberAlliances(alliances);
     person = signedIn;
@@ -6495,13 +6497,9 @@ async function start(): Promise<void> {
       shownDates[shownDates.length - 1] ?? '';
     const comingDate = currentTransferDate(allTransferDates(), Date.now()) ||
       (transferDates.find(one => one >= todayText) ?? '');
-    // What depends on the first reads, again all at once.
-    const [loadedBuffs, loadedCandidates, loadedComingGroups, loadedGroups] = await Promise.all([
-      loadBuffAllocations(fortAssignments.map(one => one.id)).catch(() => []),
-      loadInvites().catch(() => []),
-      comingDate ? loadTransferGroups([comingDate]).catch(() => []) : Promise.resolve(null),
-      view.predictionFirstDate ? loadTransferGroups(shownPredictionDates()).catch(() => []) : Promise.resolve(null)
-    ]);
+    return comingDate;
+  };
+  const useSecondReads = ([loadedBuffs, loadedCandidates, loadedComingGroups, loadedGroups]: SecondReads, comingDate: string): void => {
     buffAllocations = loadedBuffs;
     invites = loadedCandidates;
     if (loadedComingGroups) {
@@ -6509,6 +6507,68 @@ async function start(): Promise<void> {
       if (comingDate) ourGroupByDate.set(comingDate, ours ? `${ours.fromState}–${ours.toState}` : null);
     }
     if (loadedGroups) transferGroups = loadedGroups;
+  };
+  // The last start's reads, kept under the person who was signed in then (none for a guest's first visit).
+  const lastPerson = (() => { try { return localStorage.getItem('state-hub:last-person') ?? ''; } catch { return ''; } })();
+  keepReadsFor(lastPerson || null);
+  const keptFirst = keptRead<FirstReads>('start:first');
+  const keptSecond = keptRead<SecondReads>('start:second');
+  let drawnFromKept = false;
+  try {
+    if (keptFirst && keptSecond) {
+      useSecondReads(keptSecond, useFirstReads(keptFirst));
+      startListening();
+      draw();
+      drawnFromKept = true;
+    }
+  } catch { drawnFromKept = false; }
+
+  try {
+    // Everything the site needs is read at once rather than one after another: each read
+    // is a trip to the database, and in a row they made every reload slow.
+    const first = await Promise.all([
+      loadSchedules(), loadDateChanges(), loadSettings(),
+      // Alliance names are wanted on bars and panels, but nothing stops without them.
+      loadAlliances().catch(() => []),
+      // The board is wanted only when that page is opened, but it is small and the
+      // page is drawn from one place, so it is read once here.
+      loadFortAssignments().catch(() => []),
+      loadRallyLeads().catch(() => []),
+      loadTransferDates().catch(() => []),
+      // The state's hero generation on each transfer date, for the heroes named in texts.
+      loadGenerationsOfState(Number(STATE_NUMBER)).catch(() => []),
+      loadTransfers().catch(() => []),
+      // Who is signed in, with the choices kept with their login. Their alliance follows
+      // the account they are on, once the game has been read for it (drawPage).
+      signedInPerson().catch(() => null)
+    ]);
+    const firstReads: FirstReads = [first[0], first[1], Array.from(first[2].entries()), first[3], first[4], first[5], first[6], first[7],
+      first[8], first[9]];
+    const comingDate = useFirstReads(firstReads);
+    // What depends on the first reads, again all at once.
+    const secondReads: SecondReads = await Promise.all([
+      loadBuffAllocations(fortAssignments.map(one => one.id)).catch(() => []),
+      loadInvites().catch(() => []),
+      comingDate ? loadTransferGroups([comingDate]).catch(() => []) : Promise.resolve(null),
+      view.predictionFirstDate ? loadTransferGroups(shownPredictionDates()).catch(() => []) : Promise.resolve(null)
+    ]);
+    useSecondReads(secondReads, comingDate);
+    // Kept for the next start, under whoever is signed in now.
+    try { localStorage.setItem('state-hub:last-person', person?.userId ?? ''); } catch { /* the page works without it */ }
+    keepRead('start:first', firstReads);
+    keepRead('start:second', secondReads);
+    if (!drawnFromKept) startListening();
+    draw();
+  } catch (problem) {
+    if (drawnFromKept) return;
+    const message = problem instanceof Error ? problem.message : String(problem);
+    app.innerHTML = problemBar() + '<main class="page">' + problemPanel(message) + '</main>';
+  }
+}
+
+// What the page listens to, set once whichever reads draw it first.
+function startListening(): void {
+  {
     document.addEventListener('click', handleClicks);
     setBattleRedraw(draw);
     // SvS Plan and Battle map: a field left or a choice picked in a draft.
@@ -6770,10 +6830,6 @@ async function start(): Promise<void> {
     window.addEventListener('resize', fitToolbar);
     document.fonts?.addEventListener('loadingdone', layOutCalendarAgain);
     void document.fonts?.ready.then(layOutCalendarAgain);
-    draw();
-  } catch (problem) {
-    const message = problem instanceof Error ? problem.message : String(problem);
-    app.innerHTML = problemBar() + '<main class="page">' + problemPanel(message) + '</main>';
   }
 }
 
