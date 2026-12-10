@@ -3,7 +3,7 @@
 // select 1 or 2 or more alliances that play ... when we select people to play we select them for 1 alliance, we also
 // need a total power for those alliances shown because we qualify based on power and we need to remember what the
 // power was for the last alliance that qualified in the last event". On a computer Attendance on 8 columns and a card per
-// playing alliance on 3 (its Combatants, 60, over its Fillers, 40), centred.
+// playing alliance on 4 (its Combatants, 60, over its Fillers, 40): centred with one alliance, all 16 columns with two.
 import './tyrant-roster.css';
 import { escapeForPage } from './escape.ts';
 import { shortNumber } from './invite-row.ts';
