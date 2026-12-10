@@ -85,7 +85,7 @@ const THEIRS_COLOUR = '#C24A52';
 export const PICKABLE_COLOURS: [string, string][] = [[OURS_COLOUR, 'Blue'], [THEIRS_COLOUR, 'Red'], ['#9A6CCF', 'Purple'], ['#4FB36B', 'Green'],
   ['#E3B53B', 'Gold'], ['#4FB3B0', 'Teal'], ['#E08A4F', 'Orange'], ['#D66FB0', 'Pink'], ['#8F9AB8', 'Grey']];
 
-function mapOf(content: DraftContent, allianceColour: (tag: string) => string | null, theirState: number | null, ourState = 0): MapData {
+export function mapOf(content: DraftContent, allianceColour: (tag: string) => string | null, theirState: number | null, ourState = 0): MapData {
   const areas: Area[] = [];
   const spots = new Map<string, { time: number; player: SpotPlayer }[]>();
   for (const [key, raw] of Object.entries(content)) {
@@ -141,16 +141,19 @@ function centre(row: number, column: number, size = 1): [number, number] {
   return corner(row + size / 2, column + size / 2);
 }
 
-function mapSvg(data: MapData, time: number, editing: boolean, selected: string | null, brushTiles: Set<string> | null): string {
+export function mapSvg(data: MapData, time: number, editing: boolean, selected: string | null, brushTiles: Set<string> | null): string {
   const shapes: string[] = [];
   const names: string[] = [];
   for (let row = 0; row < SPOTS_PER_SIDE; row++) {
     for (let column = 0; column < SPOTS_PER_SIDE; column++) {
       if (inCastle(row, column)) continue;
+      // An area's colour lies light over the ground, which shows through it (Roxanne, 10 Dec: "the blue, purple, red ...
+      // they are gonna be light, like transparent. They're just gonna sit on top of that texture"); a spot of no area
+      // shows only its outline.
       const area = data.areaOfTile(row, column);
-      const fill = area ? `color-mix(in srgb, ${area.colour}, #FFFFFF ${14 * nearness(row, column)}%)` : 'rgba(255,255,255,0.07)';
-      shapes.push(`<polygon points="${diamond(row, column)}" fill="${fill}" stroke="rgba(255,255,255,${area ? 0.7 : 0.22})"` +
-        ` stroke-width="1.2"${editing ? ` data-bt-tile="${row}-${column}" class="bt-tile"` : ''}/>`);
+      const fill = area ? `color-mix(in srgb, ${area.colour}, #FFFFFF ${14 * nearness(row, column)}%)` : 'transparent';
+      shapes.push(`<polygon points="${diamond(row, column)}" fill="${fill}" fill-opacity="${area ? 0.42 : 0}"` +
+        ` stroke="rgba(255,255,255,${area ? 0.55 : 0.16})" stroke-width="1.2"${editing ? ` data-bt-tile="${row}-${column}" class="bt-tile"` : ''}/>`);
       if (brushTiles?.has(row + '-' + column)) {
         shapes.push(`<polygon points="${diamond(row, column)}" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="6 5" pointer-events="none"/>`);
       }
@@ -166,12 +169,29 @@ function mapSvg(data: MapData, time: number, editing: boolean, selected: string 
     const [row, column] = selected.split('-').map(Number);
     shapes.push(`<polygon points="${diamond(row, column)}" fill="none" stroke="#FFFFFF" stroke-width="5" pointer-events="none"/>`);
   }
-  shapes.push(`<polygon points="${diamond(CASTLE_FIRST, CASTLE_FIRST, CASTLE_LAST - CASTLE_FIRST + 1)}" fill="rgba(255,255,255,0.16)"/>`);
-  for (const [row, column] of TURRETS) {
-    shapes.push(`<polygon points="${diamond(row, column)}" fill="#5A6378" stroke="rgba(255,255,255,0.16)"/>`);
+  // The castle's ground: a darker grey over the texture (Roxanne, 10 Dec), then the turrets on its four corners and the
+  // castle in its middle, drawn from the back to the front so the nearer ones stand in front.
+  const castleSize = CASTLE_LAST - CASTLE_FIRST + 1;
+  shapes.push(`<polygon points="${diamond(CASTLE_FIRST, CASTLE_FIRST, castleSize)}" fill="rgba(16, 18, 32, 0.42)" pointer-events="none"/>`);
+  const [castleX, castleY] = centre(CASTLE_FIRST, CASTLE_FIRST, castleSize);
+  const buildings: { y: number; markup: string }[] = TURRETS.map(([row, column]) => {
+    // A turret stands on its spot, its foot on the spot's lowest point (the picture is 553 x 640).
+    const [x, bottom] = corner(row + 1, column + 1);
+    const width = CELL_WIDTH * 1.25;
+    const height = width * 640 / 553;
+    return { y: bottom, markup: `<image href="${imageUrl('map/turret')}" x="${(x - width / 2).toFixed(1)}" y="${(bottom - height + CELL_HEIGHT * 0.28).toFixed(1)}"` +
+      ` width="${width.toFixed(1)}" height="${height.toFixed(1)}" pointer-events="none"/>` };
+  });
+  {
+    // The castle stands in the square between the turrets, its round wall on the square's front point, small enough
+    // that the turret behind it still shows, as in the game (the picture is 991 x 1024).
+    const width = CELL_WIDTH * (castleSize - 2) * 0.85;
+    const height = width * 1024 / 991;
+    const bottom = castleY + CELL_HEIGHT * (castleSize - 2) / 2;
+    buildings.push({ y: castleY, markup: `<image href="${imageUrl('map/sunfire-castle')}" x="${(castleX - width / 2).toFixed(1)}"` +
+      ` y="${(bottom - height).toFixed(1)}" width="${width.toFixed(1)}" height="${height.toFixed(1)}" pointer-events="none"/>` });
   }
-  const [castleX, castleY] = centre(CASTLE_FIRST, CASTLE_FIRST, CASTLE_LAST - CASTLE_FIRST + 1);
-  shapes.push(`<image href="${imageUrl('castle-battle')}" x="${castleX - 110}" y="${castleY - 130}" width="220" height="220"/>`);
+  for (const building of buildings.sort((left, right) => left.y - right.y)) shapes.push(building.markup);
   // An area's name on each side it holds (her, 3 Dec: one name in the middle of two sides is not a good place), on
   // the empty spot nearest the middle of its part of that side; the opponent's bigger.
   for (const area of data.areas) {
@@ -198,8 +218,13 @@ function mapSvg(data: MapData, time: number, editing: boolean, selected: string 
   }
   const width = CELL_WIDTH * SPOTS_PER_SIDE;
   const height = CELL_HEIGHT * SPOTS_PER_SIDE;
-  return `<svg class="bt-castle-map${editing ? ' editing' : ''}${editing && !brushTiles ? ' players' : ''}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">` +
-    shapes.join('') + `<g pointer-events="none">${names.join('')}</g></svg>`;
+  // The ground texture over the whole rectangle, outside the planned spots too (Roxanne, 10 Dec: "We are gonna have the
+  // texture that I sent you over all of this ... in rectangle"); her picture is 2048 square, laid at half size.
+  const ground = `<defs><pattern id="bt-ground" patternUnits="userSpaceOnUse" width="1024" height="1024">` +
+    `<image href="${imageUrl('map/ground-texture')}" width="1024" height="1024"/></pattern></defs>` +
+    `<rect width="${width}" height="${height}" fill="url(#bt-ground)" pointer-events="none"/>`;
+  return `<svg class="bt-castle-map${editing ? ' editing' : ''}${editing && !brushTiles ? ' players' : ''}" viewBox="0 0 ${width.toFixed(1)} ${height.toFixed(1)}" xmlns="http://www.w3.org/2000/svg">` +
+    ground + shapes.join('') + `<g pointer-events="none">${names.join('')}</g></svg>`;
 }
 
 // The map's tools while a draft is open: who sits where at the time picked, or the areas.

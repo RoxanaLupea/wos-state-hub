@@ -1,0 +1,25 @@
+"""A picture of the SvS castle map alone, drawn by the site's own code from tools/render/castle-map/draft.json
+(her 5 Dec map draft) with a few made-up names. Needs a build in /tmp/rb for the pictures (rebuild.sh).
+    python3 tools/render/castle-map/shoot.py OUT.png [WIDTH]"""
+import os, subprocess, sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+from playwright.sync_api import sync_playwright
+import shoot
+
+here = os.path.dirname(os.path.abspath(__file__))
+subprocess.run(['npx', '--yes', 'esbuild', os.path.join(here, 'preview.ts'), '--bundle', '--format=iife', '--loader:.css=empty',
+                '--define:import.meta.env.BASE_URL="./"', '--outfile=/tmp/rb/castle-map-preview.js', '--log-level=warning'], check=True)
+open('/tmp/rb/castle-map-preview.html', 'w').write('<!doctype html><html><head><link rel="stylesheet" href="main.css">'
+  '<style>body{margin:0;background:#1b2033}body::before,body::after{display:none!important}#map{width:100%}</style></head><body><div id="map"></div>'
+  '<script src="castle-map-preview.js"></script></body></html>')
+shoot.serve('/tmp/rb', 8881)
+width = int(sys.argv[2]) if len(sys.argv) > 2 else 1200
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    page = browser.new_page(viewport={'width': width, 'height': 800})
+    page.on('pageerror', lambda error: print('page error:', error))
+    page.goto('http://127.0.0.1:8881/castle-map-preview.html'); page.wait_for_timeout(1500)
+    print('at the line:', page.evaluate("document.elementsFromPoint(10, 35).map(e => e.tagName + '.' + (e.getAttribute('class') || '') + (e.id ? '#' + e.id : '')).slice(0, 4)"))
+    print('before/after on html, body:', page.evaluate("['html','body'].map(t => getComputedStyle(document.querySelector(t), '::before').content + ' / ' + getComputedStyle(document.querySelector(t), '::after').content + ' ' + getComputedStyle(document.querySelector(t), '::after').top)"))
+    page.locator('#map').screenshot(path=sys.argv[1]); print(sys.argv[1])
+    browser.close()
