@@ -249,12 +249,17 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
   const height = CELL_HEIGHT * SPOTS_PER_SIDE;
   // The ground texture over the whole rectangle, outside the planned spots too (Roxanne, 10 Dec: "We are gonna have the
   // texture that I sent you over all of this ... in rectangle"); her picture is 2048 square, laid at half size.
-  // The backing behind a name (Roxanne, 10 Dec: "just a shadow and it has rounded corners ... make it easy to read"): the
-  // name's own box with a little room around it, filled see-through dark, its edges softened so the corners round off.
+  // The label behind a name: a light, slightly see-through box with crisp rounded corners and the name dark on it, so it
+  // reads on every colour without dark patches over the map (Roxanne, 10 Dec: dark shades "look muddy ... like it's
+  // dirty"). The box is the name's own box with room around it; blurring it and cutting the blur sharp again rounds its
+  // corners.
   const ground = `<defs><pattern id="bt-ground" patternUnits="userSpaceOnUse" width="1024" height="1024">` +
     `<image href="${imageUrl('map/ground-texture')}" width="1024" height="1024"/></pattern>` +
-    `<filter id="bt-name-band" x="-0.14" y="-0.3" width="1.28" height="1.6"><feFlood flood-color="rgb(10, 12, 24)" flood-opacity="0.62" result="box"/>` +
-    `<feGaussianBlur in="box" stdDeviation="2.2" result="soft"/><feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
+    `<filter id="bt-name-band" x="-0.14" y="-0.32" width="1.28" height="1.64"><feFlood flood-color="#F4F6FB" result="box"/>` +
+    `<feGaussianBlur in="box" stdDeviation="2.4" result="soft"/>` +
+    `<feComponentTransfer in="soft" result="rounded"><feFuncA type="linear" slope="3" intercept="-1.1"/></feComponentTransfer>` +
+    `<feComponentTransfer in="rounded" result="label"><feFuncA type="linear" slope="0.9"/></feComponentTransfer>` +
+    `<feMerge><feMergeNode in="label"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
     `<rect width="${width}" height="${height}" fill="url(#bt-ground)" pointer-events="none"/>`;
   return `<svg class="bt-castle-map${editing ? ' editing' : ''}${editing && !brushTiles ? ' players' : ''}" viewBox="0 0 ${width.toFixed(1)} ${height.toFixed(1)}" xmlns="http://www.w3.org/2000/svg">` +
     ground + shapes.join('') + `<g pointer-events="none">${names.join('')}</g></svg>`;
