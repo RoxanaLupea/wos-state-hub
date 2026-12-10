@@ -121,7 +121,6 @@
 .pp .char-actions .remove:disabled { opacity: .35; cursor: default; }
 .pp .items { display: grid; column-gap: 0.5rem; }
 .pp .items.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.pp .items.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .pp .item { display: flex; flex-direction: column; align-items: center; gap: 0.4375rem; min-width: 0; }
 .pp .art { width: 3.75rem; height: 3.75rem; position: relative; display: flex; align-items: center; justify-content: center; flex: none; }
 .pp .art.troop .p { height: 3.75rem; }
@@ -130,24 +129,6 @@
 .pp .tname { font-size: 0.75rem; display: block; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; line-height: 1; white-space: nowrap; color: var(--text); }
 .pp .nodata { margin: 0; font-size: 0.8125rem; font-weight: 600; color: var(--text-faint); }
 
-/* The game's hero card: a tall card, light orange at the top to deeper orange at the
-   bottom, the portrait filling it, a thin dark edge. */
-.pp .art.hero { width: 100%; height: auto; aspect-ratio: 232 / 408; border-radius: 0.4375rem; background: linear-gradient(#F4B77C, #EB935A);
-  box-shadow: 0 0 0 1px rgba(60, 25, 10, .55), inset 0 0 0 1px rgba(255, 220, 170, .35), 0 0.25rem 0.625rem rgba(0,0,0,.35); overflow: hidden; }
-.pp .art.hero .hp { position: absolute; inset: 0; width: 100%; height: 100%; }
-.pp .art.hero .sil { position: absolute; left: 50%; bottom: 0.625rem; width: 3.25rem; height: 3.25rem; transform: translateX(-50%); fill: #9A5A2E; opacity: .35; }
-/* The class icon on the game's blue badge, on a drawn card. */
-.pp .art.hero .cm-badge { position: absolute; top: 0.1875rem; left: 0.1875rem; z-index: 1; width: 1rem; height: 1rem; border-radius: 0.3125rem;
-  display: flex; align-items: center; justify-content: center; background: linear-gradient(#78BCD8, #3F84A8);
-  box-shadow: 0 0 0 1px rgba(20, 50, 80, .6), 0 1px 0.125rem rgba(0,0,0,.4); }
-.pp .art.hero .cm { height: 0.6875rem; filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
-/* The level on the card, as in the game: white, bold, with a dark outline, over the stars. */
-.pp .art.hero .hlv { position: absolute; left: 7%; bottom: 1.0625rem; z-index: 1; font-size: 0.625rem; font-weight: 900; line-height: 1; color: #FFF8EC;
-  -webkit-text-stroke: 0.125rem #3A2418; paint-order: stroke fill; letter-spacing: .01em; }
-.pp .art.hero .stars { position: absolute; bottom: 0.3125rem; left: 0; right: 0; z-index: 1; display: flex; justify-content: center; }
-.pp .art.hero .stars svg { width: 0.6875rem; height: 0.6875rem; }
-.pp .art.hero .stars .on { fill: #6FD9F6; stroke: #1F4D7A; stroke-width: .8; }
-.pp .art.hero .stars .off { fill: #A8683A; }
 
 /* "Update skill level" after the title, centred on its capitals, taking no height from
    the title line: the edit icon, then the words in normal letters. The icon's stroke
@@ -213,11 +194,6 @@
    centred in its column: its short name, then its value with its rank after it. The
    Labyrinth's stages are a part of their own under them, with a small title, drawn the same
    way, smaller. */
-.pp .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 0.75rem; }
-.pp .board { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
-.pp .board .cap { font-size: 0.71875rem; font-weight: 700; line-height: 1.25; color: var(--text-muted); white-space: nowrap; }
-.pp .board .v { margin-top: 0.375rem; font-size: 1.1875rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.pp .board .r { margin-left: 0.25rem; font-size: 0.6875rem; font-weight: 800; color: var(--accent); }
 /* The stages' title: Leaderboards' capitals a little smaller, with the arrow after it. */
 .pp .stages { margin-top: 1.375rem; padding: 0 1rem; }
 .pp .stages-title { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0; border: none; background: none; font: inherit;
@@ -228,8 +204,6 @@
 /* Closed at first on a phone, open at first on a computer, until the player taps it. */
 .pp .stages:not(.open) .areas { display: none; }
 .pp .stages.open .chev { transform: rotate(180deg); }
-.pp .board.area .cap { font-size: 0.65625rem; }
-.pp .board.area .v { font-size: 1rem; }
 
 /* When the game was last read, and Refresh: at the end of the page on a phone. */
 .pp .fresh { margin: 2rem 0 0; font-size: 0.8125rem; font-weight: 600; color: var(--text-faint); line-height: 1; }
@@ -369,45 +343,131 @@
   .pp:where(:not(.in-card)) .acc-name { font-size: 0.71875rem; }
   .pp:where(:not(.in-card)) .ph { font-size: 1.25rem; border-radius: 0.8125rem; }
   .pp:where(:not(.in-card)) { --row: 10.625rem; --name-line: 1.375rem; --troop: calc(var(--row) - var(--name-line)); }
-  .pp:where(:not(.in-card)) .body { margin-top: 2.75rem; display: grid; justify-content: space-between;
-    grid-template-columns: calc(3 * var(--troop) * 120 / 147 + 2.25rem) calc(5 * var(--row) * 232 / 408 + 5rem);
-    grid-template-areas: "troops arena" "boards boards"; column-gap: 4rem; row-gap: 2.75rem; }
-  .pp:where(:not(.in-card)) .troops { grid-area: troops; }
-  .pp:where(:not(.in-card)) .arena { grid-area: arena; }
-  .pp:where(:not(.in-card)) .boards { grid-area: boards; }
   .pp:where(:not(.in-card)) .items.three { grid-template-columns: repeat(3, calc(var(--troop) * 120 / 147)); column-gap: 1.125rem; }
-  .pp:where(:not(.in-card)) .items.five { grid-template-columns: repeat(5, calc(var(--row) * 232 / 408)); column-gap: 1.25rem; }
   .pp:where(:not(.in-card)) .art.troop { width: calc(var(--troop) * 120 / 147); height: var(--troop); }
   .pp:where(:not(.in-card)) .art.troop .p { height: var(--troop); }
   .pp:where(:not(.in-card)) .art.troop .fc { height: 2.75rem; top: 0.25rem; left: -4px; }
   .pp:where(:not(.in-card)) .art.troop .sk { left: -4px; bottom: 0.25rem; width: 2.234375rem; height: 2.4921875rem; }
   .pp:where(:not(.in-card)) .troops .tname { height: 0.9375rem; font-size: 0.9375rem; line-height: 0.9375rem; }
-  .pp:where(:not(.in-card)) .art.hero { width: 100%; height: var(--row); }
-  .pp:where(:not(.in-card)) .art.hero .hlv { font-size: 0.9375rem; bottom: 1.625rem; -webkit-text-stroke-width: 0.1875rem; }
-  .pp:where(:not(.in-card)) .art.hero .stars { bottom: 0.5rem; }
-  .pp:where(:not(.in-card)) .art.hero .stars svg { width: 1.0625rem; height: 1.0625rem; }
-  .pp:where(:not(.in-card)) .art.hero .cm-badge { width: 1.5rem; height: 1.5rem; top: 0.3125rem; left: 0.3125rem; border-radius: 0.4375rem; }
-  .pp:where(:not(.in-card)) .art.hero .cm { height: 1rem; }
   /* On a computer the nine boards are one line in their three groups (owner, 25 Nov): the
      boards of a group the same distance apart, edge to edge, and the groups spread evenly
      over the width. */
-  .pp:where(:not(.in-card)) .grid { grid-template-columns: repeat(3, auto) 1fr repeat(3, auto) 1fr repeat(3, auto); column-gap: 2rem; }
-  .pp:where(:not(.in-card)) .grid > * { grid-row: 1; }
-  .pp:where(:not(.in-card)) .grid > :nth-child(1) { grid-column: 1; } .pp:where(:not(.in-card)) .grid > :nth-child(2) { grid-column: 2; } .pp:where(:not(.in-card)) .grid > :nth-child(3) { grid-column: 3; }
-  .pp:where(:not(.in-card)) .grid > :nth-child(4) { grid-column: 5; } .pp:where(:not(.in-card)) .grid > :nth-child(5) { grid-column: 6; } .pp:where(:not(.in-card)) .grid > :nth-child(6) { grid-column: 7; }
-  .pp:where(:not(.in-card)) .grid > :nth-child(7) { grid-column: 9; } .pp:where(:not(.in-card)) .grid > :nth-child(8) { grid-column: 10; } .pp:where(:not(.in-card)) .grid > :nth-child(9) { grid-column: 11; }
-  .pp:where(:not(.in-card)) .board .cap { font-size: 0.8125rem; }
-  .pp:where(:not(.in-card)) .board .v { font-size: 1.375rem; }
-  .pp:where(:not(.in-card)) .board .r { font-size: 0.75rem; }
-  .pp:where(:not(.in-card)) .areas { grid-template-columns: repeat(6, auto); justify-content: space-between; }
   .pp:where(:not(.in-card)) .stages:not(.closed) .areas { display: grid; }
   .pp:where(:not(.in-card)) .stages:not(.closed) .chev { transform: rotate(180deg); }
   /* The section titles larger on a computer (owner, 25 Nov), the stages' a little smaller. */
   .pp:where(:not(.in-card)) h2 { font-size: 1rem; }
   .pp:where(:not(.in-card)) .stages-title { font-size: 0.875rem; }
   /* The stages set in from both sides, a part of the leaderboards (owner, 25 Nov). */
-  .pp:where(:not(.in-card)) .stages { padding: 0 3rem; }
   .pp:where(:not(.in-card)) .remind { font-size: 0.84375rem; }
   .pp:where(:not(.in-card)) .remind .edit-icon { width: 1.125rem; height: 1.125rem; }
   .pp:where(:not(.in-card)).adding { padding-top: 2.5rem; }
+}
+
+/* The profile as designed 10 Dec (Roxanne; the trial in tools/render/profile-trial/): the Arena team as hero cards, the
+   leaderboards as places with a bar, the Labyrinth's stages their own part under them. */
+
+/* A hero card in its troop's colour, taken from her gear pictures (infantry the green of its boots, lancer the blue of
+   its glove, marksmen the gold of its belt), running into a lighter version of itself, never flat or dark. On the left
+   the hero's facts; on the right the hero's picture with the gear on both sides, as the game places them. */
+.pp .hero-cards { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+.pp .hero-card { --tile: 2.75rem; --gap: 0.375rem; --picture: calc(var(--tile) * 2 + var(--gap));
+  display: grid; grid-template-columns: 1fr var(--tile) var(--picture) var(--tile); grid-template-rows: var(--tile) var(--tile);
+  gap: var(--gap); align-items: stretch; width: 100%; box-sizing: border-box; padding: 0.625rem 0.75rem; border-radius: 1.125rem;
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 8%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent); }
+.pp .hero-card.infantry { --troop-colour: #7FAC63; } .pp .hero-card.lancer { --troop-colour: #59BCD4; } .pp .hero-card.marksmen { --troop-colour: #F6C945; }
+.pp .hero-card:not(.empty) {
+  background: linear-gradient(135deg, var(--troop-colour) 0%, color-mix(in srgb, var(--troop-colour) 82%, white 18%) 55%, color-mix(in srgb, var(--troop-colour) 62%, white 38%) 100%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 40%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--troop-colour) 70%, black 12%), 0 0.25rem 0.75rem rgba(0, 0, 0, .3); }
+.pp .hero-facts { grid-column: 1; grid-row: 1 / span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 0.125rem; min-width: 0; }
+.pp .hero-name { font-size: 1.0625rem; font-weight: 900; line-height: 1.05; letter-spacing: .03em; text-transform: uppercase; color: var(--text);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .35), 0 1px 3px rgba(0, 0, 0, .45); }
+.pp .hero-level { font-size: 1rem; font-weight: 900; line-height: 1; color: #fff; -webkit-text-stroke: 0.1875rem #3B2A16; paint-order: stroke fill; }
+.pp .hero-level i { font-style: normal; font-size: 0.6875rem; margin-right: 0.125rem; }
+/* The site's hero stars, bigger; the steps not reached grey. */
+.pp .hero-facts .stars { display: flex; gap: 0.125rem; }
+.pp .hero-facts .stars svg { width: 1rem; height: 1rem; }
+.pp .hero-facts .stars .on { fill: #6FD9F6; stroke: #1F4D7A; stroke-width: .8; }
+.pp .hero-facts .stars .off { fill: #7C8594; stroke: #3B4250; stroke-width: .8; }
+.pp .hero-widget { display: flex; align-items: center; gap: 0.375rem; }
+.pp .hero-card .hero-widget .widget { width: 2.25rem; height: 2.25rem; flex: none; }
+.pp .widget-name { font-size: 0.625rem; font-weight: 800; line-height: 1.15; text-transform: uppercase; white-space: nowrap;
+  color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, .35), 0 1px 3px rgba(0, 0, 0, .45); }
+/* On the phone and in a side card the hero card is a size smaller than on a computer, so its left part has room for the
+   stars and the widget's name. The widget's name, in the game's words, has room for its longest word (DRAGONSLAYER). */
+/* The hero's cut picture whole on the game's orange. */
+.pp .hero-picture { grid-column: 3; grid-row: 1 / span 2; display: block; width: var(--picture); height: var(--picture); object-fit: contain;
+  border-radius: 0.875rem; background: linear-gradient(#F4B77C, #EB935A); }
+.pp .hero-card.empty .hero-picture { background: color-mix(in srgb, var(--text) 6%, transparent); }
+.pp .hero-card .reward-tile { width: var(--tile); height: var(--tile); overflow: visible; }
+.pp .hero-card .goggles { grid-column: 2; grid-row: 1; } .pp .hero-card .belt { grid-column: 2; grid-row: 2; }
+.pp .hero-card .gloves { grid-column: 4; grid-row: 1; } .pp .hero-card .boots { grid-column: 4; grid-row: 2; }
+.pp .hero-card .reward-tile.empty { background: color-mix(in srgb, var(--text) 6%, transparent); border: none; box-shadow: none; border-radius: 0.5rem; }
+/* The +N the game writes on a piece, in a badge on the tile's corner coloured by how high it is; on the widget, plain. */
+.pp .hero-card .plus { position: absolute; z-index: 1; top: -0.25rem; right: -0.1875rem; padding: 0.0625rem 0.3125rem; border-radius: 0.3125rem;
+  font-size: 0.6875rem; font-weight: 900; line-height: 1.15; color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, .45); }
+.pp .hero-card .plus.red { background: #E0443A; } .pp .hero-card .plus.orange { background: #F08A24; } .pp .hero-card .plus.purple { background: #8E5BE0; }
+.pp .hero-card .plus.blue { background: #3D8BE0; } .pp .hero-card .plus.green { background: #3FB24F; }
+.pp .hero-card .plus.plain { background: none; top: 0.0625rem; right: 0.1875rem; text-shadow: 0 1px 0 rgba(0, 0, 0, .6), 0 0 2px rgba(0, 0, 0, .6); }
+.pp .widget-placeholder { position: absolute; inset: 19%; width: 62%; height: 62%; fill: none; stroke: rgba(255, 255, 255, .75); stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round; }
+/* The Arena team's title opens and closes it on a phone, like the Labyrinth's stages. */
+.pp .arena h2 { text-align: left; }
+.pp .arena-title { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0; border: none; background: none; font: inherit; color: inherit;
+  letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+.pp .arena-title .chev { width: 0.875rem; height: 0.875rem; transition: transform .2s; }
+.pp .arena.open .arena-title .chev { transform: rotate(180deg); }
+.pp .arena:not(.open) .hero-cards { display: none; }
+
+/* A board: its name in small capitals, its place big with the value beside it, and a line under them that fills by how
+   high the place is in the top 100. Three to a row, each from its column's left. */
+.pp .grid, .pp .areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.pp .areas { gap: 1.25rem 1.5rem; margin-top: 0.625rem; }
+.pp .board { display: flex; flex-direction: column; gap: 0.1875rem; min-width: 0; text-align: left; }
+.pp .board .cap { font-size: 0.6875rem; font-weight: 800; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; color: var(--text-faint); }
+.pp .board .line { display: flex; align-items: baseline; gap: 0.5rem; }
+.pp .board .place { font-size: 1.625rem; font-weight: 900; line-height: 1; color: color-mix(in srgb, var(--ally) 70%, var(--text)); }
+.pp .board .value { font-size: 0.875rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pp .board .bar { display: block; width: 100%; height: 0.1875rem; margin-top: 0.25rem; border-radius: 1rem;
+  background: linear-gradient(90deg, var(--ally) calc(var(--fill) * 100%), color-mix(in srgb, var(--text) 10%, transparent) 0); }
+.pp .stages .board .place { font-size: 1.25rem; }
+.pp .stages { margin-top: 0.875rem; padding: 0; }
+
+/* On a computer: the page on the 18 columns, the main 12 in two halves (troops on the left, leaderboards and the
+   Labyrinth's stages on the right), the Arena team in the side 4, always open, one hero card under another. */
+@media (min-width: 1000px) {
+  .player-page.admin-page:has(.pp:not(.in-card)) { max-width: none; width: auto; margin: 0; padding: 0; }
+  .pp:where(:not(.in-card)) { --edge: 0px; max-width: none; margin: 0; padding: 2.5rem 0 3rem; display: grid;
+    grid-template-columns: calc((var(--main-area) - var(--gutter)) / 2) calc((var(--main-area) - var(--gutter)) / 2) var(--side-panel);
+    grid-template-areas: "chief chief arena" "chars chars arena" "left right arena" "end end arena";
+    grid-template-rows: auto auto 1fr auto; column-gap: var(--gutter); align-items: start; }
+  .pp:where(:not(.in-card)) > .chief { grid-area: chief; grid-template-columns: 10rem max-content 1fr auto; }
+  .pp:where(:not(.in-card)) .chief > .side { grid-column: 4; justify-self: end; align-self: center; height: 10rem; margin: 0; justify-content: center; align-items: center; }
+  .pp:where(:not(.in-card)) .chief > .side .badge { align-items: center; }
+  .pp:where(:not(.in-card)) .chief > .side .badge .logo { height: 7rem; }
+  .pp:where(:not(.in-card)) .chief .fresh.top { display: none; }
+  .pp:where(:not(.in-card)) > .characters { grid-area: chars; }
+  .pp:where(:not(.in-card)) > .body { display: contents; }
+  .pp:where(:not(.in-card)) .half { margin-top: 2.75rem; min-width: 0; }
+  .pp:where(:not(.in-card)) .half.left { grid-area: left; } .pp:where(:not(.in-card)) .half.right { grid-area: right; }
+  .pp:where(:not(.in-card)) > .fresh.end { grid-area: end; display: block; margin: 2.5rem 0 0; }
+  .pp:where(:not(.in-card)) .arena { grid-area: arena; }
+  .pp:where(:not(.in-card)) .arena .hero-cards, .pp:where(:not(.in-card)) .arena:not(.open) .hero-cards { display: grid; gap: 0.5rem; }
+  .pp:where(:not(.in-card)) .hero-card { --tile: 3.5rem; }
+  .pp:where(:not(.in-card)) .hero-name { font-size: 1.125rem; }
+  .pp:where(:not(.in-card)) .hero-facts { gap: 0.1875rem; }
+  .pp:where(:not(.in-card)) .hero-facts .stars svg { width: 1.25rem; height: 1.25rem; }
+  .pp:where(:not(.in-card)) .hero-widget { margin-top: 0.25rem; }
+  .pp:where(:not(.in-card)) .hero-card .hero-widget .widget { width: 2.5rem; height: 2.5rem; }
+  .pp:where(:not(.in-card)) .arena-title { pointer-events: none; }
+  .pp:where(:not(.in-card)) .arena-title .chev { display: none; }
+  .pp:where(:not(.in-card)) { --troop: 6.5rem; }
+  .pp:where(:not(.in-card)) .items.three { grid-template-columns: repeat(3, calc(var(--troop) * 120 / 147)); column-gap: 1.125rem; }
+  .pp:where(:not(.in-card)) .art.troop .fc { height: calc(var(--troop) * 0.3); top: calc(var(--troop) * 0.03); }
+  .pp:where(:not(.in-card)) .art.troop .sk { width: calc(var(--troop) * 0.24); height: calc(var(--troop) * 0.27); bottom: calc(var(--troop) * 0.03); }
+  .pp:where(:not(.in-card)) .troops .tname { font-size: 0.8125rem; }
+  .pp:where(:not(.in-card)) .grid, .pp:where(:not(.in-card)) .areas { column-gap: var(--gutter); }
+  .pp:where(:not(.in-card)) .board .place { font-size: 2rem; }
+  .pp:where(:not(.in-card)) .stages { margin-top: 2.5rem; }
+  .pp:where(:not(.in-card)) .stages .board .place { font-size: 1.375rem; }
 }

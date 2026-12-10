@@ -62,9 +62,17 @@ export function idProblem(id: string): string {
 // FC level (0 before the first one).
 export interface GameTroop { tier: number; fc: number }
 
-// A hero of the Arena team: its number, its class (from its gear), level, stars (0 to
-// 30, six steps to a star) and widget level.
-export interface GameHero { id: number; troopClass: string; level: number; star: number; widget: number }
+// A hero's gear piece as the game has it: the tile colour of its quality (red for an empowered piece), the +N the game
+// writes on it (an empowered piece counts again from 100), and its refine level (0 when not refined).
+export interface GearPiece { colour: string; plus: number; refine: number }
+
+// A hero of the Arena team: its number, name, its class (from its gear), level, stars (0
+// to 30, six steps to a star), widget level and the widget's name, and its gear in the game's
+// places (goggles, gloves, belt, boots), null where nothing is worn.
+export interface GameHero {
+  id: number; name: string; troopClass: string; level: number; star: number; widget: number; widgetName: string;
+  gear: (GearPiece | null)[];
+}
 
 // A leaderboard the account is on: its value, the value as the game writes it (a
 // Labyrinth area's "57-4"), and its rank in the state.
@@ -94,6 +102,25 @@ export interface GameRead {
 // The game's troop types are infantry, lancer and marksman; the site's are the camps.
 const GAME_TROOP_KINDS: Record<string, TroopKind> = { infantry: 'infantry', lancer: 'lancer', marksman: 'marksmen', marksmen: 'marksmen' };
 
+// The game's gear places in the order the card draws them, with the name the game data
+// gives each and the name of its picture (public/images/gear/<troop>-<place>.png).
+const GEAR_SLOTS = [{ game: 'Helmet', picture: 'goggles' }, { game: 'Gloves', picture: 'gloves' },
+  { game: 'Armor', picture: 'belt' }, { game: 'Boots', picture: 'boots' }];
+// The tile colour of each gear quality, the site's reward tile colours; an empowered
+// ("red") piece has a red tile, as the game draws it.
+const GEAR_COLOURS: Record<string, string> = { common: 'grey', uncommon: 'green', rare: 'blue', epic: 'purple', mythic: 'orange', legendary: 'orange' };
+
+function gearPieceOf(piece: any): GearPiece | null {
+  if (!piece) return null;
+  const red = piece.red === true;
+  const enhancement = Number(piece.enhancement_level) || 0;
+  return {
+    colour: red ? 'red' : GEAR_COLOURS[String(piece.quality_key)] ?? 'grey',
+    plus: red ? Math.max(0, enhancement - 100) : enhancement,
+    refine: Number(piece.refine_level) || 0
+  };
+}
+
 const numberOrNull = (value: unknown) => value === null || value === undefined || value === '' || Number.isNaN(Number(value)) ? null : Number(value);
 
 // When the game was read for a row's copy; rows kept before game_read_at existed fall
@@ -117,9 +144,12 @@ export function gameReadOf(row: Row | null | undefined): GameRead | null {
     .map((hero: any) => ({
       id: Number(hero?.id),
       troopClass: String((Array.isArray(hero?.gear) ? hero.gear : []).find((piece: any) => piece?.troop_label)?.troop_label ?? ''),
+      name: String(hero?.name ?? ''),
       level: Number(hero?.level) || 0,
       star: Number(hero?.star) || 0,
-      widget: Number(hero?.exclusive_gear_level) || 0
+      widget: Number(hero?.exclusive_gear_level) || 0,
+      widgetName: String(hero?.exclusive_gear?.name ?? ''),
+      gear: GEAR_SLOTS.map(slot => gearPieceOf((Array.isArray(hero?.gear) ? hero.gear : []).find((piece: any) => piece?.slot === slot.game)))
     }));
   const boards: Record<string, BoardEntry> = {};
   for (const board of Array.isArray(data?.ranks?.leaderboards) ? data.ranks.leaderboards : []) {
@@ -257,10 +287,9 @@ export const REFRESH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d
   'stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CHEVRON = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" ' +
   'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const HEAD = '<svg class="sil" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="7"/>' +
-  '<path d="M6 38c1-9 7-14 14-14s13 5 14 14z"/></svg>';
 
-// The game's hero cards by hero number (public/images/heroes/cards). Wu Ming, Edith,
+// The heroes' picture names by hero number: the cut picture the Arena team shows
+// (public/images/heroes) and the game's hero card (public/images/heroes/cards). Wu Ming, Edith,
 // Gregory, Blanchette, Eleonora and Rufus come from the state's Hero Power board. From
 // Gen 8 on the numbers follow the generations, three to a generation in the order
 // infantry, lancer, marksman (the game data's classes agree, and Gen 12's are held only
@@ -409,21 +438,55 @@ function troopsSection(options: ProfileOptions, game: GameRead | null): string {
   return `<section class="troops"><h2>Troops${update}</h2><div class="items three">${items}</div></section>`;
 }
 
-// The Arena team: the game's own hero cards, with the level written on the card over the
-// stars.
-function arenaSection(game: GameRead | null): string {
-  if (!game || game.heroes.length === 0) return '<section class="arena"><h2>Arena team</h2><p class="nodata">The game data has no heroes for this chief.</p></section>';
-  const heroes = game.heroes.map(hero => {
-    const card = HERO_CARDS[hero.id];
-    const classFile = CLASS_FILES[hero.troopClass];
-    // The game's card carries its own class badge; the drawn card gets the game's icon.
-    const art = card ? `<img class="hp" src="${imageUrl('heroes/cards/' + card)}" alt="">`
-      : HEAD + (classFile ? `<span class="cm-badge"><img class="cm" src="${imageUrl('troops/' + classFile + '-class')}" alt="${escapeForPage(hero.troopClass)}"></span>` : '');
-    // No widget level under the cards for now (Roxanne, 9 Dec: "until I actually have time to give you the gear").
-    return `<div class="item"><div class="art hero${card ? ' known' : ''}">${art}` +
-      `<span class="hlv">Lv. ${hero.level}</span>${starsOf(hero.star)}</div></div>`;
-  }).join('');
-  return `<section class="arena"><h2>Arena team</h2><div class="items five">${heroes}</div></section>`;
+// The widget's picture until the game's widget pictures are in the site: a plain star.
+const WIDGET_PLACEHOLDER = '<svg class="drawn-picture widget-placeholder" viewBox="0 0 24 24" aria-hidden="true">' +
+  '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>';
+// The colour of a gear piece's +N mark, by how high it is.
+const plusColour = (plus: number) => plus >= 100 ? 'red' : plus >= 80 ? 'orange' : plus >= 60 ? 'purple' : plus >= 40 ? 'blue' : 'green';
+
+// A gear piece in the site's own reward tile (event-panel.ts): the quality's colour, the piece's picture, the +N mark in
+// the top corner and the refine level where the tile writes its amount; an empty place where nothing is worn.
+function gearTile(piece: GearPiece | null, place: string, troop: string): string {
+  if (!piece) return `<span class="reward-tile tile-none empty ${place}"></span>`;
+  return `<span class="reward-tile tile-${piece.colour} ${place}"><img src="${imageUrl('gear/' + troop + '-' + place)}" alt="">` +
+    (piece.plus > 0 ? `<b class="plus ${plusColour(piece.plus)}">+${piece.plus}</b>` : '') +
+    (piece.refine > 0 ? `<span class="tile-qty">Lv.${piece.refine}</span>` : '') + '</span>';
+}
+
+// One hero of the Arena team as one card in its troop's colour (Roxanne, 10 Dec): on the left the name, the level, the
+// stars and the widget with its name; on the right the hero's picture on the game's orange with its gear on both sides,
+// goggles and belt on the left, gloves and boots on the right, as the game places them.
+function heroCard(hero: GameHero | null): string {
+  if (!hero) return '<div class="hero-card empty"><span class="hero-picture"></span>' +
+    GEAR_SLOTS.map(slot => `<span class="reward-tile tile-none empty ${slot.picture}"></span>`).join('') + '</div>';
+  const troop = CLASS_FILES[hero.troopClass] ?? 'infantry';
+  const slug = HERO_CARDS[hero.id];
+  const picture = slug ? `<img class="hero-picture" src="${imageUrl('heroes/' + slug)}" alt="">` : '<span class="hero-picture"></span>';
+  const widget = hero.widget > 0
+    ? `<span class="reward-tile tile-orange widget">${WIDGET_PLACEHOLDER}<b class="plus plain">+${hero.widget}</b></span>`
+    : '<span class="reward-tile tile-none empty widget"></span>';
+  // The widget's name on two lines, broken at the space nearest its middle ("Spirit of / Winterwind").
+  const words = hero.widgetName;
+  const spaces = Array.from(words).map((letter, index) => letter === ' ' ? index : -1).filter(index => index >= 0);
+  const middle = spaces.length ? spaces.reduce((best, index) => Math.abs(index - words.length / 2) < Math.abs(best - words.length / 2) ? index : best) : -1;
+  const widgetName = middle < 0 ? escapeForPage(words) : escapeForPage(words.slice(0, middle)) + '<br>' + escapeForPage(words.slice(middle + 1));
+  const facts = `<div class="hero-facts"><b class="hero-name">${escapeForPage(hero.name)}</b>` +
+    `<span class="hero-level"><i>Lv.</i>${hero.level}</span>${starsOf(hero.star)}` +
+    `<span class="hero-widget">${widget}<span class="widget-name">${widgetName}</span></span></div>`;
+  return `<div class="hero-card ${troop}">${facts}${picture}` +
+    hero.gear.map((piece, index) => gearTile(piece, GEAR_SLOTS[index].picture, troop)).join('') + '</div>';
+}
+
+// The Arena team: a card per hero, one under another, the five places always shown. On a
+// phone it opens and closes like the Labyrinth's stages (closed at first; open is null until
+// the player taps it); on a computer it is always open, in the side column.
+function arenaSection(game: GameRead | null, open: boolean | null): string {
+  const state = open === null ? '' : open ? ' open' : ' closed';
+  const title = `<h2><button type="button" class="arena-title" data-arena-team>Arena team${CHEVRON}</button></h2>`;
+  if (!game || game.heroes.length === 0) return `<section class="arena${state}">${title}<p class="nodata">The game data has no heroes for this chief.</p></section>`;
+  const places: (GameHero | null)[] = [...game.heroes.slice(0, 5)];
+  while (places.length < 5) places.push(null);
+  return `<section class="arena${state}">${title}<div class="hero-cards">${places.map(heroCard).join('')}</div></section>`;
 }
 
 // The boards in the order of their groups (owner, 25 Nov): Research, Chief Gear and
@@ -442,9 +505,13 @@ const SHORT_NAMES: Record<string, string> = {
 };
 const LABYRINTH_AREAS = ['Land of Heroes', 'Cave of Monsters', 'Charm Mine', 'Research Center', 'Gear Forge', 'Gaia Heart'];
 
+// A board: its name, the place big with the value beside it, and a line that fills by how
+// high the place is in the state's top 100 (Roxanne, 10 Dec, the trial's boards).
 function board(name: string, value: string, rank: number | null, className = 'board'): string {
+  const fill = rank ? Math.max(0.03, (101 - Math.min(rank, 100)) / 100) : 0;
   return `<div class="${className}"><span class="cap">${escapeForPage(SHORT_NAMES[name] ?? name)}</span>` +
-    `<span class="v">${escapeForPage(value)}${rank ? `<span class="r">#${rank}</span>` : ''}</span></div>`;
+    `<span class="line">${rank ? `<b class="place">#${rank}</b>` : ''}<span class="value">${escapeForPage(value)}</span></span>` +
+    `<i class="bar" style="--fill: ${fill}"></i></div>`;
 }
 
 function boardValue(name: string, entry: BoardEntry): string {
@@ -468,9 +535,9 @@ function boardsSection(boards: Record<string, BoardEntry>, open: boolean | null)
   if (shown.length === 0 && !areas) return '';
   const cells = shown.map(name => board(name, boardValue(name, boards[name]), boards[name].rank)).join('');
   const state = open === null ? '' : open ? ' open' : ' closed';
-  const stages = areas ? `<div class="stages${state}"><button type="button" class="stages-title" data-labyrinth-stages>` +
-    `Labyrinth stages${CHEVRON}</button><div class="areas">${areas}</div></div>` : '';
-  return `<section class="boards"><h2>Leaderboards</h2>${cells ? `<div class="grid">${cells}</div>` : ''}${stages}</section>`;
+  const stages = areas ? `<section class="stages${state}"><button type="button" class="stages-title" data-labyrinth-stages>` +
+    `Labyrinth stages${CHEVRON}</button><div class="areas">${areas}</div></section>` : '';
+  return `<section class="boards"><h2>Leaderboards</h2>${cells ? `<div class="grid">${cells}</div>` : ''}</section>${stages}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -511,6 +578,8 @@ export interface ProfileOptions {
   foundryDue: boolean;
   // The Labyrinth's stages opened or closed by the player; null until they tap it.
   labyrinthOpen: boolean | null;
+  // The Arena team opened or closed on a phone; null until they tap it.
+  arenaOpen: boolean | null;
   skills: SkillLevels;
   skillDraft: SkillLevels;
   editingTroops: boolean;
@@ -563,8 +632,12 @@ export function playerProfile(options: ProfileOptions): string {
     options.ownAccount ? `<section class="characters"><div class="char-row">${photos}<div class="char-actions">${editCharacters}${addCharacter}</div></div></section>` :
     photos ? `<section class="characters">${photos}</section>` : '';
   const boards = { ...options.stateBoards, ...(game?.boards ?? {}) };
+  // The body in two halves of the main columns on a computer, troops on the left, leaderboards and the Labyrinth's
+  // stages on the right, and the Arena team in the side column; on a phone one under another, the Arena team after
+  // the troops (Roxanne, 10 Dec).
   return `<div class="pp"${colour ? ` style="--ally: ${escapeForPage(colour)}"` : ''}>${header}${bar}<div class="body">` +
-    troopsSection(options, game) + arenaSection(game) + boardsSection(boards, options.labyrinthOpen) +
+    `<div class="half left">${troopsSection(options, game)}</div>${arenaSection(game, options.arenaOpen)}` +
+    `<div class="half right">${boardsSection(boards, options.labyrinthOpen)}</div>` +
     `</div>${freshLine(game, id, options.now, 'end')}</div>`;
 }
 

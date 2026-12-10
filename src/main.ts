@@ -1835,7 +1835,7 @@ function inviteProfileMarkup(invite: Invite): string {
   return playerProfile({
     account: { in_game_id: id }, game, countedIn: null, move: null, stateBoards: stateBoards.get(id) ?? {},
     alliances: alliancesStillHere(alliances), homeState: Number(STATE_NUMBER), now: Date.now(), others: [],
-    kindsEditing: null, ownAccount: false, foundryEditing: null, foundryDue: false, labyrinthOpen,
+    kindsEditing: null, ownAccount: false, foundryEditing: null, foundryDue: false, labyrinthOpen, arenaOpen,
     skills: invite.skills, skillDraft: {}, editingTroops: false, pickedTroop: null, troopsChanged: false, skillsDue: false
   }).replace('<div class="pp"', '<div class="pp in-card"');
 }
@@ -2375,6 +2375,8 @@ function scrollPlaces(app: HTMLElement): ScrollPlaces {
 // The Labyrinth's stages opened or closed by the player; null until they tap the title,
 // and then a phone starts with them closed and a computer with them open (owner, 25 Nov).
 let labyrinthOpen: boolean | null = null;
+// The profile's Arena team opened or closed on a phone; null until the player taps it.
+let arenaOpen: boolean | null = null;
 
 // While the characters are edited (25 Nov): the one picked for editing, and the one
 // waiting for its removal to be confirmed.
@@ -4571,7 +4573,7 @@ function profileOptions(): ProfileOptions | null {
     ownAccount: own, skills: skillsOf(id), skillDraft,
     editingTroops: editingTroops, pickedTroop,
     troopsChanged: partHasChanges('troops') || levelsToConfirm('troops'),
-    skillsDue: own && skillsNeedALook(row), labyrinthOpen,
+    skillsDue: own && skillsNeedALook(row), labyrinthOpen, arenaOpen,
     foundryEditing: own && playerEditing.has('foundry') ? {
       typed: foundryText(draftValue('foundry_power', 'foundry')), changed: partHasChanges('foundry')
     } : null,
@@ -4955,6 +4957,11 @@ function handlePlayerPicks(target: HTMLElement): boolean {
       startAtTop.wholePage = true;
       draw();
     });
+    return true;
+  }
+  if (target.closest('[data-arena-team]')) {
+    // Closed at first on a phone; on a computer the Arena team is always open.
+    if (window.innerWidth < 1000) { arenaOpen = !(arenaOpen ?? false); draw(); }
     return true;
   }
   const stagesButton = target.closest<HTMLElement>('[data-labyrinth-stages]');
