@@ -73,7 +73,7 @@ import { attendancePage, type AttendanceSort } from './ui/attendance-page.ts';
 import { answerOf, castleClock, readAttendance, saveBattleAnswer, type AttendanceLine } from './data/battle-availability.ts';
 import { preferencesFrom, readPreferences, savePreferencesWithLogin, writePreferences, type Preferences } from './data/preferences.ts';
 import {
-  comparesStates, isAdmin, isOwner, leadsAlliance, managesBattles, managesState, signInWith, signOut,
+  comparesStates, isAdmin, isOwner, leadsAlliance, managesBattles, managesState, plansForts, signInWith, signOut,
   isStateMemberNow, seesAsGuest, signedInPerson, type SignedInPerson, type SignInProvider
 } from './data/auth.ts';
 import {
@@ -986,8 +986,8 @@ function fortBattlesHtmlOf(firstDay: number, lastDay: number, myAllianceIds: str
     return fortBattlesSection({
       battleDay: day, phase: fortDay.phase, myAllianceIds,
       battles: fortBattlesOnDay(day, count, fortAssignments),
-      // State managers and admins set who holds each fort and when its battle starts.
-      pencilFor: battle => managesState(person) ? pencilButton(fortKey(battle), 'Change this fort') : '',
+      // State managers, admins and R4s set who holds each fort and when its battle starts.
+      pencilFor: battle => plansForts(person) ? pencilButton(fortKey(battle), 'Change this fort') : '',
       formFor: battle => {
         if (view.editing !== fortKey(battle)) return '';
         const held = fortAssignments.find(one =>
@@ -1094,9 +1094,9 @@ function fortProblemLine(): string {
   return fortSaveProblem ? `<p class="form-message">${escapeForPage(fortSaveProblem)}</p>` : '';
 }
 
-// State managers and admins plan the forts: the pencil switches picking in place on.
+// State managers, admins and R4s plan the forts: the pencil switches picking in place on.
 function fortressPencil(): string {
-  return managesState(person)
+  return plansForts(person)
     ? `<button type="button" class="edit-button${view.fortressEditing ? ' on' : ''}" data-fortress-edit title="Plan the forts">` +
       `${EDIT_ICON}<span><span class="words">Edit</span></span></button>`
     : '';
@@ -1483,7 +1483,7 @@ function fortDraftTakes(placeText: string, choice: string): boolean {
 }
 
 function fortressInPlace(season: number): InPlaceEditing | null {
-  return managesState(person) && view.fortressEditing
+  return plansForts(person) && view.fortressEditing
     ? { season, alliances: alliancesStillHere(alliances), style: view.fortressPickStyle,
         brush: view.fortressBrush, openPlace: view.fortressOpenPlace }
     : null;
@@ -1505,10 +1505,10 @@ function fortressSeasonMarkup(): string {
     playedPhase: played.season === place.season ? played.phase : null,
     pencil: fortressPencil(), editing: fortressInPlace(place.season), showsAlliances
   };
-  // On a computer, state managers plan here: Edit in the title row, and while planning the season planned with its
+  // On a computer, state managers, admins and R4s plan here: Edit in the title row, and while planning the season planned with its
   // drafts, the open draft on screen.
   if (onComputer()) {
-    if (!managesState(person)) return seasonPlanPage({ ...options, pencil: '' }) + fortProblemLine();
+    if (!plansForts(person)) return seasonPlanPage({ ...options, pencil: '' }) + fortProblemLine();
     // While planning the alliances always show (the open draft's, or the season's plan to compare with).
     fortPlansLoad();
     const current = played.season;

@@ -815,9 +815,9 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 - Ace admin (her, 10 Dec): set 10 Dec in roles_waiting_for_sign_in (supabase/roles-waiting-for-sign-in.sql); he
   becomes admin by himself when he links 178408442. Then he appoints alliance managers on the Roles page (admins
-  already can; only people who signed in). R4s to change every fort (her, 10 Dec: "every
-  fort"); open: R4s also make and publish season drafts, or only change forts directly. Straight to the live site,
-  not the preview (her, 10 Dec: the preview "is something i ask for").
+  already can; only people who signed in). R4s (alliance managers) plan every fort and the Season drafts like
+  admins: live 10 Dec (supabase/forts-by-r4s.sql, plansForts in auth.ts), straight to the live site (her, 10 Dec:
+  the preview "is something i ask for").
 - Artisan's Trove Charms (2 Dec): all 5 packs × 3 versions live from her 15 screenshots, with her crates and blue
   chests. The 5 crates are also Dawn of Wisdom's last item (her, 2 Dec); their name is not seen.
 - Cut twice, or already pictured? (asked 2 Dec; her, 2 Dec: she needs to see them, so it waits for a review of all

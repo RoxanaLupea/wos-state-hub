@@ -95,6 +95,12 @@ export function managesState(person: SignedInPerson | null): boolean {
   return isAdmin(person) || Boolean(person?.roles.some(one => one.role === 'state_manager'));
 }
 
+// Who plans the forts, every fort and the Season drafts: state managers, admins and R4s (Roxanne, 10 Dec: "they get
+// to edit, in the same way everyone else does"). The database checks the same with plans_forts().
+export function plansForts(person: SignedInPerson | null): boolean {
+  return managesState(person) || Boolean(person?.roles.some(one => one.role === 'alliance_manager'));
+}
+
 // The Admin tab's Compare page: admins, and those given the right to it alone (Tif, 29 Nov: "let Tif see it", "Just this").
 export function comparesStates(person: SignedInPerson | null): boolean {
   return isAdmin(person) || Boolean(person?.roles.some(one => one.role === 'state_comparer'));
