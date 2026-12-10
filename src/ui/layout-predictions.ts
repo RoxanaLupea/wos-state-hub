@@ -92,10 +92,13 @@ function visibleBottom(): number {
 // inside the sheet, which scrolls up and down, so the strip gets marks of its own.
 function placeSnapMarks(strip: HTMLElement): void {
   for (const mark of Array.from(strip.querySelectorAll('.snap-mark'))) mark.remove();
-  for (const column of Array.from(strip.querySelectorAll<HTMLElement>('.date-block'))) {
+  // Every column's place is read first and the marks added after: adding a mark between two reads made the
+  // browser lay the whole page out again for each date, seconds on the real Timeline (10 Dec).
+  const lefts = Array.from(strip.querySelectorAll<HTMLElement>('.date-block')).map(column => column.offsetLeft);
+  for (const left of lefts) {
     const mark = document.createElement('div');
     mark.className = 'snap-mark';
-    mark.style.left = column.offsetLeft + 'px';
+    mark.style.left = left + 'px';
     strip.appendChild(mark);
   }
 }
