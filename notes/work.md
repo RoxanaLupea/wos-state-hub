@@ -813,8 +813,9 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 ## Waiting on her
 
-- Ace admin (her, 10 Dec): make Ace (178408442) admin when she says he has signed in and linked that ID; then he
-  appoints alliance managers on the Roles page (admins already can). R4s to change every fort (her, 10 Dec: "every
+- Ace admin (her, 10 Dec): set 10 Dec in roles_waiting_for_sign_in (supabase/roles-waiting-for-sign-in.sql); he
+  becomes admin by himself when he links 178408442. Then he appoints alliance managers on the Roles page (admins
+  already can; only people who signed in). R4s to change every fort (her, 10 Dec: "every
   fort"); open: R4s also make and publish season drafts, or only change forts directly. Straight to the live site,
   not the preview (her, 10 Dec: the preview "is something i ask for").
 - Artisan's Trove Charms (2 Dec): all 5 packs × 3 versions live from her 15 screenshots, with her crates and blue
