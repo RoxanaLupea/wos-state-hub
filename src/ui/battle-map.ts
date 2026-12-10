@@ -11,6 +11,7 @@ import './battle-map.css';
 import { escapeForPage } from './escape.ts';
 import { imageUrl } from './event-icon.ts';
 import { playerSearchField } from './player-search.ts';
+import { evenName } from './plain-name.ts';
 import type { DraftContent } from '../data/battle-drafts.ts';
 import {
   type PartView, contentOf, openDraftOf, draftsBar, richText, clock, newId, addButton, textField,
@@ -175,7 +176,7 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
       const [x, y] = centre(row, column);
       if (player) {
         // On a dark band, on two lines when long (Roxanne, 10 Dec: "the name can wrap on 2 lines and a dark band is better").
-        const lines = nameLines(player.name);
+        const lines = nameLines(evenName(player.name));
         const first = y + 6 - (lines.length - 1) * 9;
         names.push(`<text x="${x.toFixed(1)}" y="${first.toFixed(1)}" text-anchor="middle"` +
           ` class="bt-spot-name${player.lead ? ' lead' : ''}">` +

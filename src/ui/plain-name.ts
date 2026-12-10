@@ -56,3 +56,10 @@ export function plainName(name: string): string {
   }
   return plain;
 }
+
+// A name as it is written on a map: every letter and digit at the normal size (Roxanne, 10 Dec: "ace is too big, izzy too
+// small"): circled, raised, wide or styled letters and digits become their plain form (⓪ to 0, ᴵ to I), the marks laid
+// over letters (the ҉ around Ace's) are left out, and other decorations stay as they are.
+export function evenName(name: string): string {
+  return Array.from(name.normalize('NFKC')).filter(character => !/\p{M}/u.test(character)).join('').replace(/\s+/g, ' ').trim();
+}
