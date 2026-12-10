@@ -126,7 +126,10 @@ file whenever something here changes. She tells you what to do next; do only tha
   Pictures: her-pictures/heroes/ on the screenshots branch holds heroes-all-wos-wiki (596) and gen18 (Aisha, Jordan,
   Nikola + 27 hero-source files, still to name).
   Fortress Season on the phone: her note to fix it (e.g. "Phase 1" on one line) was on branch season-phone, never
-  pushed, lost. Shown to her again 10 Dec as the site has it; waiting for her word on what to change.
+  pushed, lost. Her words again, 10 Dec 13:24: "We're displaying the season at the top, so no need for the season
+  thingy" (the SEASON 16 row with arrows goes); Edit sits on the phone where it does on the other pages; seasons
+  change by swiping left and right, "and have the button that we also added on the other ones to go back to the
+  current season"; "The dates, if anything, can sit under season 16 under the thing, and that should scroll up too".
   Open: her foundry power empty since 4 Dec (cause unknown); her refresh stuck on "Updating" (API read at 01:11 UTC).
   WHERE IT STANDS, night of 10 Dec, 04:30.
   Tile amounts: outline 0.15em, kept clear of the border: on the preview, her "perfect".
