@@ -129,9 +129,6 @@ export function mapOf(content: DraftContent, allianceColour: (tag: string) => st
   };
 }
 
-// Names on the castle map at the site's own name size on screen (0.875rem, as the rosters write names), whatever size
-// the map is drawn at, each shortened with "…" until it fits inside its spot (Roxanne, 10 Dec). Run after every draw and
-// when the window changes size.
 // Moves a name so its lines, one or two, sit with their middle on the spot's middle.
 function centreOn(text: SVGTextElement, spotMiddle: number): void {
   const box = text.getBBox();
@@ -139,63 +136,102 @@ function centreOn(text: SVGTextElement, spotMiddle: number): void {
   text.setAttribute('y', (spotMiddle + shift).toFixed(2));
 }
 
+// The places a name may break: after a space, an underscore or a dot, or before a capital after a small letter
+// (Jump|Mstr). Returns the letter positions where a new word starts.
+function wordStarts(letters: string[]): number[] {
+  const starts: number[] = [];
+  letters.forEach((letter, index) => {
+    if (index === 0 || /\s/.test(letter)) return;
+    if (/\s/.test(letters[index - 1]) || /[_.]/.test(letters[index - 1]) ||
+      (/\p{Lu}/u.test(letter) && /\p{Ll}/u.test(letters[index - 1]))) starts.push(index);
+  });
+  return starts;
+}
+
+// A name's short form for the map: its first word (Ace), or the first letters of a long single word (Rox), never
+// shorter than 3 letters, made longer letter by letter while another name on the map would read the same.
+function shortForm(full: string, length: number, others: string[]): string {
+  const letters = Array.from(full);
+  const take = (count: number) => letters.slice(0, count).join('').replace(/[\s_.]+$/, '');
+  let count = Math.min(letters.length, Math.max(3, length));
+  while (count < letters.length && others.some(other => other !== full && take(count) === Array.from(other).slice(0, count).join('').replace(/[\s_.]+$/, ''))) count++;
+  return take(count);
+}
+
+// Names on the castle map, each as big as its spot allows and never smaller than the site's name size (0.875rem):
+// a short name fills its spot, a name of two words may take two lines, and a name too long for that is written in its
+// short form, never cut with "…"; the full name shows on hover (Roxanne, 10 Dec: "if we have Izzy or Zike, which are
+// short names, we are gonna make them bigger ... DVL Baby, they can be 2 rows ... it's enough to write just ace ...
+// Roxanne can be Rox ... I don't think we want to do the 3 dots after, but a short version of their names"). Run after
+// every draw and when the window changes size.
 export function fitMapNames(): void {
+  const rootPixels = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   for (const map of Array.from(document.querySelectorAll<SVGSVGElement>('svg.bt-castle-map'))) {
     const drawnWidth = map.getBoundingClientRect().width;
     if (!drawnWidth) continue;
-    // Names take the tile's own measure, so they grow and shrink with the map and stay as big as the tile allows.
-    const size = CELL_WIDTH * 0.15;
-    // How wide a line can be inside the diamond when it reaches this far above or below the spot's middle, leaving a
-    // little room at the ends.
-    const pad = size * 0.15;
-    const roomAt = (reach: number) => CELL_WIDTH * (1 - 2 * reach / CELL_HEIGHT) - 2 * pad;
-    const lineHeight = size * 1.12;
-    for (const text of Array.from(map.querySelectorAll<SVGTextElement>('text.bt-spot-name'))) {
-      text.style.fontSize = size.toFixed(2) + 'px';
+    const scale = drawnWidth / map.viewBox.baseVal.width;
+    const smallest = 0.875 * rootPixels / scale;
+    const biggest = CELL_HEIGHT * 0.36;
+    // How wide a line can be inside the diamond when its letters reach this far above or below the spot's middle.
+    const roomAt = (reach: number) => CELL_WIDTH * (1 - 2 * reach / CELL_HEIGHT) * 0.9;
+    const texts = Array.from(map.querySelectorAll<SVGTextElement>('text.bt-spot-name'));
+    const everyone = texts.map(text => text.dataset.full ?? '');
+    for (const text of texts) {
       const full = text.dataset.full ?? '';
       const x = text.getAttribute('x') ?? '0';
       const title = text.querySelector('title');
-      text.replaceChildren(...(title ? [title] : []));
-      // The spot's middle, kept so the name can be centred on it again on every redraw.
       if (!text.dataset.middle) text.dataset.middle = text.getAttribute('y') ?? '0';
       const spotMiddle = parseFloat(text.dataset.middle);
       text.setAttribute('y', spotMiddle.toFixed(2));
       text.removeAttribute('dy');
-      const line = (words: string, dy: number) => {
+      // Measures lines at size 1 and finds the biggest size, up to the spot's own limit, at which they fit.
+      const sizeFor = (lines: string[]) => {
+        text.style.fontSize = '100px';
+        text.replaceChildren(...(title ? [title] : []));
+        const widths = lines.map(words => {
+          const span = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+          span.textContent = words;
+          text.appendChild(span);
+          return span.getComputedTextLength() / 100;
+        });
+        let size = biggest;
+        while (size > 1) {
+          const reach = size * 1.12 * lines.length / 2;
+          if (widths.every(width => width * size <= roomAt(reach))) break;
+          size -= 0.25;
+        }
+        return size;
+      };
+      // Letters spaced apart (Ƙ ᗩ Ƭ) are read as one word (KAT).
+      const word = /^(\S\s)+\S(\s.*)?$/u.test(full) ? full.replace(/^((?:\S\s)+\S)/u, match => match.replace(/\s/g, '')) : full;
+      const letters = Array.from(word);
+      const starts = wordStarts(letters);
+      const split = starts.length ? starts.reduce((best, one) => Math.abs(one - letters.length / 2) < Math.abs(best - letters.length / 2) ? one : best) : -1;
+      // The full name on one line; else on two lines where it breaks naturally (a little smaller is allowed there,
+      // down to 0.75rem); else its short form: its first word, or the first 3 letters of a long word (Rox).
+      let lines = [word];
+      let size = sizeFor(lines);
+      if (size < smallest && split > 0) {
+        const twoLines = [letters.slice(0, split).join('').trim(), letters.slice(split).join('').trim()];
+        const twoSize = sizeFor(twoLines);
+        if (twoSize >= smallest * 0.75 / 0.875) { lines = twoLines; size = twoSize; }
+      }
+      if (size < smallest * 0.75 / 0.875) {
+        let short = shortForm(word, starts.length ? starts[0] : letters.length, everyone);
+        size = sizeFor([short]);
+        if (size < smallest) { short = shortForm(word, 3, everyone); size = sizeFor([short]); }
+        lines = [short];
+      }
+      text.replaceChildren(...(title ? [title] : []));
+      text.style.fontSize = size.toFixed(2) + 'px';
+      const lineHeight = size * 1.12;
+      lines.forEach((words, index) => {
         const span = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
         span.setAttribute('x', x);
-        span.setAttribute('dy', dy.toFixed(2));
+        span.setAttribute('dy', (index === 0 ? -(lines.length - 1) * lineHeight / 2 : lineHeight).toFixed(2));
         span.textContent = words;
         text.appendChild(span);
-        return span;
-      };
-      // One line when it fits through the middle.
-      const single = line(full, 0);
-      if (single.getComputedTextLength() <= roomAt(lineHeight / 2)) { centreOn(text, spotMiddle); continue; }
-      single.remove();
-      // Else two lines, only where the name breaks naturally: at a space, after an underscore or a dot, or before a
-      // capital after a small letter (Jump|Mstr), the break nearest the middle. A name with no such break stays on one
-      // line, shortened with "…", never cut in the middle of a word.
-      const letters = Array.from(full);
-      const middle = letters.length / 2;
-      let split = -1;
-      letters.forEach((letter, index) => {
-        const breaks = index > 0 && (/\s/.test(letter) || /[_.]/.test(letters[index - 1]) ||
-          (/\p{Lu}/u.test(letter) && /\p{Ll}/u.test(letters[index - 1])));
-        if (breaks && (split < 0 || Math.abs(index - middle) < Math.abs(split - middle))) split = index;
       });
-      const fit = (span: SVGTSpanElement, words: string, room: number) => {
-        let kept = Array.from(words.trim());
-        span.textContent = kept.join('');
-        while (kept.length > 2 && span.getComputedTextLength() > room) {
-          kept = kept.slice(0, -1);
-          span.textContent = kept.join('').trimEnd() + '…';
-        }
-      };
-      if (split < 0) { fit(line('', 0), full, roomAt(lineHeight / 2)); centreOn(text, spotMiddle); continue; }
-      const room = roomAt(lineHeight);
-      fit(line('', -lineHeight / 2), letters.slice(0, split).join(''), room);
-      fit(line('', lineHeight), letters.slice(split).join(''), room);
       centreOn(text, spotMiddle);
     }
   }
