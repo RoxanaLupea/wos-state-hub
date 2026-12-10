@@ -40,5 +40,9 @@ Follows notes/standards/. This file holds only what is particular to this event.
   lit letter is where the player is, tapping another moves them, the lit one takes them off. The run's "Last qualified"
   and "This time" and "+ Alliance" in the row under the top bar. Picking is for battle managers, as the rosters were.
   The Availability tab is gone for FDT.
+- Live 10 Dec 22:07 (her "that looks okay"): Attendance's columns Player | Power | Troops | Labyrinth | UTC | Alliance |
+  Role, sorted by UTC with the longest there first; the alliance and role lit only once a player is sent, the alliance a
+  role would send them to outlined before; on the phone Power, Alliance and Role on a second line under the name.
+  Computer: 9 + 3.5 + 3.5 columns with two alliances, centred with one.
 - Open: Plan and Rules as one page (her: formations, guideline information, instructions, the target, maybe a Tyrant
   map); the phone of the Roster page (Claude's: the three cards one under another).
