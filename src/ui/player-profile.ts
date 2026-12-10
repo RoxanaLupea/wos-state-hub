@@ -511,16 +511,64 @@ function timesBand(label: string, times: PlayTimes | undefined): string {
   return `<div class="pt-row"><span class="pt-label">${label}</span><div class="pt-track"><i class="can" style="${span(times.can)}"></i>` +
     `<i class="ideal" style="${span(times.ideal)}"></i></div><span class="pt-hours">${times.ideal[0]}:00 – ${times.ideal[1]}:00</span></div>`;
 }
+// The details as the account holds them, or as the form has them while editing.
+export interface PersonDetails { time_zone: string | null; birthday: string | null; languages: string[] | null; preferred_times: { weekdays?: PlayTimes; weekend?: PlayTimes } | null }
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+// A birthday kept as 'MM-DD', shown as "14 March".
+const birthdayText = (value: string | null) => {
+  const match = /^(\d\d)-(\d\d)$/.exec(value ?? '');
+  return match ? `${Number(match[2])} ${MONTHS[Number(match[1]) - 1] ?? ''}`.trim() : '';
+};
+// The time zones as offsets from UTC, as the device gives them (Roxanne's decision: an offset only).
+const ZONES = Array.from({ length: 27 }, (_, index) => index - 12).map(hours => 'UTC' + (hours === 0 ? '' : (hours > 0 ? '+' : '') + hours));
+export function deviceZone(): string {
+  const hours = -new Date().getTimezoneOffset() / 60;
+  return 'UTC' + (hours === 0 ? '' : (hours > 0 ? '+' : '') + hours);
+}
+function choice(field: string, options: string[][], value: string, label: string): string {
+  return `<select class="svs-field person-field" data-person-field="${field}" aria-label="${label}">` +
+    options.map(([key, text]) => `<option value="${escapeForPage(key)}"${key === value ? ' selected' : ''}>${escapeForPage(text)}</option>`).join('') + '</select>';
+}
+const HOURS = Array.from({ length: 25 }, (_, hour) => [String(hour), hour + ':00']);
+function timesFields(kind: 'weekdays' | 'weekend', label: string, times: PlayTimes | undefined): string {
+  const [can, ideal] = [times?.can ?? [18, 23], times?.ideal ?? [19, 22]];
+  return `<div class="person-times"><span class="pt-label">${label}</span>` +
+    `<span class="person-range"><i>Can play</i>${choice(kind + '.can.0', HOURS, String(can[0]), label + ' can play from')}–${choice(kind + '.can.1', HOURS, String(can[1]), label + ' can play until')}</span>` +
+    `<span class="person-range"><i>Best</i>${choice(kind + '.ideal.0', HOURS, String(ideal[0]), label + ' best from')}–${choice(kind + '.ideal.1', HOURS, String(ideal[1]), label + ' best until')}</span></div>`;
+}
+
 function personSection(account: Row, options: ProfileOptions): string {
+  const own = options.ownAccount;
+  const title = `<h2>${foldTitle('person', 'Player')}` + (own && !options.personEditing
+    ? `<button type="button" class="remind icon-only" data-player-edit="person" aria-label="Edit your details">${EDIT_ICON}<span></span></button>` : '') + '</h2>';
+  if (own && options.personEditing) {
+    const details = options.personEditing.values;
+    const birthday = /^(\d\d)-(\d\d)$/.exec(details.birthday ?? '');
+    const times = details.preferred_times ?? {};
+    return `<section class="person editing${closedClass(options, 'person')}">${title}<div class="person-form">` +
+      `<label class="person-row"><i>Time zone</i>${choice('time_zone', ZONES.map(zone => [zone, zone]), details.time_zone ?? deviceZone(), 'Time zone')}</label>` +
+      `<label class="person-row"><i>Birthday</i>${choice('birthday.day', [['', 'Day'], ...Array.from({ length: 31 }, (_, day) => [String(day + 1).padStart(2, '0'), String(day + 1)])], birthday?.[2] ?? '', 'Birthday day')}` +
+      `${choice('birthday.month', [['', 'Month'], ...MONTHS.map((month, index) => [String(index + 1).padStart(2, '0'), month])], birthday?.[1] ?? '', 'Birthday month')}</label>` +
+      `<label class="person-row"><i>Languages</i><input class="svs-field person-field" data-person-field="languages" autocomplete="off" placeholder="English, Română"` +
+      ` value="${escapeForPage((details.languages ?? []).join(', '))}"></label>` +
+      `<h3>Preferred times</h3>${timesFields('weekdays', 'Weekdays', times.weekdays)}${timesFields('weekend', 'Weekend', times.weekend)}` +
+      `<div class="person-actions"><button type="button" class="quiet cancel" data-cancel-part="person" aria-label="Cancel">${CANCEL_ICON}</button>` +
+      `<button type="button" class="quiet confirm" data-player-save="person" aria-label="Save"${options.personEditing.changed ? '' : ' disabled'}>${SAVE_ICON}</button></div>` +
+      '<small class="player-note" data-note-for="person"></small></div></section>';
+  }
   const zone = account.time_zone ? String(account.time_zone) : '';
-  const birthday = account.birthday ? String(account.birthday) : '';
+  const birthday = birthdayText(account.birthday ? String(account.birthday) : null);
   const languages = Array.isArray(account.languages) ? (account.languages as unknown[]).map(String).join(', ') : '';
   const times = (account.preferred_times ?? {}) as { weekdays?: PlayTimes; weekend?: PlayTimes };
-  if (!zone && !birthday && !languages && !times.weekdays && !times.weekend) return '';
+  const empty = !zone && !birthday && !languages && !times.weekdays && !times.weekend;
+  // Someone else's empty details are not shown; on their own character an empty section asks for them.
+  if (empty && !own) return '';
+  if (empty) return `<section class="person${closedClass(options, 'person')}">${title}<button type="button" class="remind" data-player-edit="person">` +
+    `${ADD_ICON}<span><span class="words">Add your time zone, birthday, languages and play times</span></span></button></section>`;
   const info = (zone ? infoItem('Time zone', zone, INFO_ICONS.zone) : '') + (birthday ? infoItem('Birthday', birthday, INFO_ICONS.birthday) : '') +
     (languages ? infoItem('Languages', languages, INFO_ICONS.languages) : '');
   const bands = timesBand('Weekdays', times.weekdays) + timesBand('Weekend', times.weekend);
-  return `<section class="person${closedClass(options, 'person')}"><h2>${foldTitle('person', 'Player')}</h2><div class="info">${info}</div>` +
+  return `<section class="person${closedClass(options, 'person')}">${title}<div class="info">${info}</div>` +
     (bands ? `<h3>Preferred times</h3>${bands}<div class="pt-scale"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>` : '') +
     '</section>';
 }
@@ -639,6 +687,9 @@ export interface ProfileOptions {
   arenaOpen: boolean | null;
   // The profile's parts the player closed on a phone (Player, Troops, Leaderboards); open at first.
   closedParts: string[];
+  // The Player section being edited on the person's own character: the details as the form has them, and whether
+  // they differ from what is saved.
+  personEditing: { values: PersonDetails; changed: boolean } | null;
   skills: SkillLevels;
   skillDraft: SkillLevels;
   editingTroops: boolean;
