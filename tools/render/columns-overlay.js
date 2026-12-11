@@ -1,14 +1,14 @@
 // Draws the frame's grid columns over the page, to see where a page's parts sit on them.
 // Use as the TRIAL.js of frame-shots.py. It reads the frame from the site's own tokens (--edge, --column, --gutter),
 // so a trial style file that changes them is drawn as it is. The number of columns and how many the main area takes
-// come from --columns-count and --main-columns when a trial sets them (the site's frame: 12 and 8). A trial that
-// counts each edge as a column sets --edge-columns: 1, and the two edges are drawn as columns too.
+// come from --columns-count and --main-columns when a trial sets them; otherwise the site's frame: 16 columns, 12 for the
+// main area, and the two edges drawn as columns too (a trial sets --edge-columns: 0 to leave them out).
 (() => {
   const old = document.getElementById('columns-overlay');
   if (old) old.remove();
   const rootStyle = getComputedStyle(document.documentElement);
-  const columnsCount = parseInt(rootStyle.getPropertyValue('--columns-count')) || 12;
-  const mainColumns = parseInt(rootStyle.getPropertyValue('--main-columns')) || 8;
+  const columnsCount = parseInt(rootStyle.getPropertyValue('--columns-count')) || 16;
+  const mainColumns = parseInt(rootStyle.getPropertyValue('--main-columns')) || 12;
 
   // The width in pixels of one of the frame's tokens.
   const pixels = (token) => {
@@ -37,7 +37,7 @@
     band.append(label);
     layer.append(band);
   }
-  if (parseInt(rootStyle.getPropertyValue('--edge-columns')) === 1) {
+  if (parseInt(rootStyle.getPropertyValue('--edge-columns')) !== 0) {
     for (const left of [edge - column - gutter, edge + columnsCount * (column + gutter)]) {
       const band = document.createElement('div');
       band.style.cssText = `position:absolute;top:0;bottom:0;left:${left}px;width:${column}px;background:rgba(255,80,140,0.10);`
