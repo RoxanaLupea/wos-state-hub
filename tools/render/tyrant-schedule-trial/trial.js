@@ -67,7 +67,7 @@
         ['What will be the shortest occupation of a Capital by a Frostdragon Tyrant across all Zones?', '≤ 1.5 hours', '> 1.5 hours']]
         .map(([question, one, two]) => `<div class="ts-q"><span>${question}</span><p><i>${one}</i><i>${two}</i></p></div>`).join('') + '</div></details>' +
       '<details class="points-list ts-part" open><summary>Champions’ Eve</summary>' +
-      '<div class="ts-key">Join ICE and open your Chief Chests there <em>before Saturday’s reset</em>.</div>' +
+      '<div class="ts-key">Open your Chief Chests in ICE <em>before Saturday’s reset</em>.</div>' +
       '<div class="ts-sub">Each chest adds 50 points to the alliance it is opened in, and the alliance’s points raise our healing in the battle.</div>' +
       // The game's tasks (her picture, 11 Dec 21:29): a chest for every 20,000 personal points.
       '<details class="points-list"><summary>Points (15)</summary>' +
