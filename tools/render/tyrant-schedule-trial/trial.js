@@ -61,12 +61,12 @@
       '<div class="ts-outcomes"><span>Right<em>10,000</em>Dragonmarks</span><span>Wrong<em>500</em>back</span></div></div>' +
       '<div class="ts-pred"><b>Trivia</b><span>Five questions, free to answer.</span>' +
       '<div class="ts-outcomes"><span>Right<em>1,000</em>Dragonmarks each</span></div></div>' +
-      '<div class="ts-trivia">' + [['How long will our Zone\u2019s Frostdragon Tyrant hold the Capital?', '2.5 h or less', 'More than 2.5 h'],
+      '<div class="ts-trivia">' + [['How long will our Zone\u2019s Frostdragon Tyrant hold the Capital?', '\u2264 2.5 hours', '> 2.5 hours'],
         ['Will the first Chief to take our Zone\u2019s Capital end up as Tyrant?', 'Yes', 'No'],
-        ['How many enemy troops will our Zone\u2019s deadliest Chief defeat?', '100M or fewer', 'More than 100M'],
-        ['What will be the longest single hold of a Capital by a Tyrant, across all Zones?', 'Half an hour or less', 'More than half an hour'],
-        ['What will be the shortest hold of a Capital by a Tyrant, across all Zones?', '1.5 h or less', 'More than 1.5 h']]
-        .map(([question, one, two], index) => `<div><b>${index + 1}</b><span>${question}</span><p><i>${one}</i><i>${two}</i></p></div>`).join('') + '</div>', false, 'ts-same') +
+        ['How many enemy troops will our Zone\u2019s deadliest Chief defeat?', '\u2264 100M', '> 100M'],
+        ['What will be the longest single hold of a Capital by a Tyrant, across all Zones?', '\u2264 0.5 hour', '> 0.5 hour'],
+        ['What will be the shortest hold of a Capital by a Tyrant, across all Zones?', '\u2264 1.5 hours', '> 1.5 hours']]
+        .map(([question, one, two]) => `<div class="ts-q"><span>${question}</span><p><i>${one}</i><i>${two}</i></p></div>`).join('') + '</div>', false, 'ts-same') +
     // Champions' Eve (4 days; its days are a guess, until she says): Chief Chests and the alliance's preparation level.
     phase('', 'Champions\u2019 Eve', '4 days',
       '<div class="ts-key">Open your Chief Chests <em>in this alliance</em>.</div>' +
