@@ -885,6 +885,9 @@ file whenever something here changes. She tells you what to do next; do only tha
   Dec: "Ask me about both later").
 
 LIVE 11 Dec 15:20: the SvS map's view from above and Export (notes/standards/maps.md, "Views and export").
+LIVE 11 Dec 17:20: Tyrant roster sorting (src/ui/attendance-page.ts): Time (default, header "Time" not UTC) = most hours,
+  then troops (tier, FC, skill), then labyrinth; Troops = troops, hours, labyrinth; Labyrinth = score only.
+  Next: the phone swipe Attendance <-> alliance lists, drawn for her first.
 
 ## To discuss later (her, 11 Dec: "I'll put it in the notes and we'll discuss it later")
 
