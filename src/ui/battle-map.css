@@ -157,6 +157,12 @@
   .bt-map-frame { display: flex; flex-direction: column; }
   .bt-map-frame > .bt-map-toolbar { position: static; order: -1; margin: 0 0 0.75rem; }
   .bt-map-frame::before { display: none; }
+  /* Two rows above the map: the drafts row as in the rules' card (the name, then Edit, Private, Publish, Delete on one
+     line), then the view switch and Export (Roxanne, 11 Dec, the phone's three ragged rows: "this is bs"). */
+  .bt-map-frame > .bt-map-toolbar { display: flex; flex-flow: row wrap; align-items: center; gap: 0.625rem 1.25rem; }
+  .bt-map-frame > .bt-map-toolbar .bt-drafts { flex: 1 1 100%; min-width: 0; max-width: 100%; display: flex; flex-wrap: nowrap; align-items: center; column-gap: 0.75rem; }
+  .bt-map-frame > .bt-map-toolbar .bt-draft-acts { margin-left: auto !important; }
+  .bt-map-frame > .bt-map-toolbar .bt-view-tools { flex: 1 1 100%; order: 10; margin: 0; justify-content: space-between; }
   /* The spot's card under the map, not over it: the map is too small to hold it. */
   .bt-map-frame > .bt-spot-card { position: static; width: auto; margin-top: 0.75rem; }
 }

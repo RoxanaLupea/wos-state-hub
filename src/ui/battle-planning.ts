@@ -13,7 +13,7 @@ import { type PartView, pickChoices, sunfireLogo, askMarkup, draftsBar } from '.
 import { joinerHeroes } from '../data/hero-list.ts';
 import { imageUrl } from './event-icon.ts';
 import { battlePlanPage, leadSlots, withFormations, newFormation, type Formation, firstPlanEntries, rallyEntry, sectionEntry, setupEntry, ralliesOfSection, type Lead } from './battle-plan.ts';
-import { battleMapPage, firstRulesEntries, ruleSectionEntry, areaEntry, sideTiles, shownTime, type Side, type SpotPlayer, exportMap, setMapView, type BattleMapOptions } from './battle-map.ts';
+import { battleMapPage, firstRulesEntries, ruleSectionEntry, areaEntry, sideTiles, shownTime, type Side, type SpotPlayer, exportMap, setMapView, shownMapView, type BattleMapOptions } from './battle-map.ts';
 import { forgetMapView } from './map-pan-zoom.ts';
 
 export interface BattleContext {
@@ -358,7 +358,7 @@ function act(action: string, part: BattlePart, first: string, second: string, co
   if (action === 'time') { mapTime = Number(first); selectedSpot = null; redraw(); return true; }
   if (action === 'unspot') { selectedSpot = null; redraw(); return true; }
   // The view from above or the game's view; the map starts again whole, since the two are drawn differently.
-  if (action === 'mapview') { setMapView(first === 'grid' ? 'grid' : 'game', true); forgetMapView('castle'); redraw(); return true; }
+  if (action === 'mapview') { if ((first === 'grid' ? 'grid' : 'game') === shownMapView()) return true; setMapView(first === 'grid' ? 'grid' : 'game', true); forgetMapView('castle'); redraw(); return true; }
   if (action === 'export') {
     if (current) {
       const button = document.querySelector<HTMLButtonElement>('.bt-export');

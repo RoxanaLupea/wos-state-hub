@@ -14,6 +14,7 @@ import { playerSearchField } from './player-search.ts';
 import { pictureOf } from './player-profile.ts';
 import { TICK } from './invite-row.ts';
 import { nicknameOf } from '../data/nicknames.ts';
+import { eventTypeColor } from '../data/catalog.ts';
 import { nicknameMarkup } from './nickname-field.ts';
 import { evenName, mapWords } from './plain-name.ts';
 import type { DraftContent } from '../data/battle-drafts.ts';
@@ -630,9 +631,11 @@ export function shownTime(content: DraftContent, options: { time: number | null;
 // other two-way choices (Roxanne, 11 Dec: "I want a switch"), and Export, a picture of the map as it is shown, in the
 // view shown, without any tool on it ("If I make an export from one view, that's what is gonna export").
 function viewTools(): string {
-  const view = (value: MapView, word: string) => `<button type="button" aria-pressed="${mapView === value}"` +
-    (mapView === value ? '' : ` data-bt="mapview|map|${value}"`) + `>${word}</button>`;
-  return '<div class="bt-view-tools"><div class="segmented time-switch prediction-pair" role="group" aria-label="View">' +
+  // The views as the site's tabs, the same element as Players | Areas, no box around them (Roxanne, 11 Dec: "Stop
+  // adding boxes over boxes ... Use what we've already defined").
+  const view = (value: MapView, word: string) => `<button type="button" class="info-tab" role="tab" aria-selected="${mapView === value}"` +
+    ` data-bt="mapview|map|${value}">${word}</button>`;
+  return `<div class="bt-view-tools"><div class="info-tabs bt-page-tabs" role="tablist" aria-label="View" style="--tab-color:${eventTypeColor('svs')}">` +
     view('game', 'Game view') + view('grid', 'From above') + '</div>' +
     `<button type="button" class="row-word bt-export" data-bt="export|map|">${EXPORT_ICON}<span>Export</span></button></div>`;
 }
