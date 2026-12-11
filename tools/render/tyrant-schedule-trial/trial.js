@@ -64,33 +64,42 @@
     `<div class="ts-skill">${pic('skills/' + file)}<b>${cost}</b><small>${name}</small>` +
     `<div class="ts-times"><span>${lineIcon(cooldownPath)}${cd}m</span><span>${lineIcon(lastsPath)}${last}m</span></div></div>`).join('') + '</div></div>';
   const spot = (cls, file, name, left, top, bonus = '') => `<div class="ts-spot ${cls}" style="left:${left}%;top:${top}%">${pic(file)}<b>${name}</b>${bonus ? `<span>${bonus}</span>` : ''}</div>`;
-  // A building's footprint on the map, as a diamond: centre and half sizes in % of the map.
-  const footprints = { capital: [49.2, 55, 15, 11], shield: [49.2, 22, 7.5, 5.5], blade: [18.8, 54, 7.5, 5.5], dragonbane: [80, 54, 7.5, 5.5], life: [49.2, 85, 7.5, 5.5] };
-  const side = (tag, colour, building, which, depth = 7) => {
+  // Our areas (her, 11 Dec 21:06): a slice of pizza with its tip bitten off, starting under a building's side (NW, NE, SW,
+  // SE) and fanning outward, strongest at the building, fading to nothing at its round edge. Between buildings: a circle
+  // that fades the same way. Drawn in the map picture's own pixels (2144 x 1907).
+  const footprints = { capital: [1055, 1049, 322, 210], shield: [1055, 420, 161, 105], blade: [403, 1030, 161, 105],
+    dragonbane: [1715, 1030, 161, 105], life: [1055, 1621, 161, 105] };
+  let areaCount = 0;
+  const fade = (colour, x, y, inner, outer) => { const id = 'ts-area-' + (areaCount++);
+    return [id, `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="${outer}">` +
+      `<stop offset="${inner / outer}" stop-color="${colour}" stop-opacity="0.7"/><stop offset="1" stop-color="${colour}" stop-opacity="0"/></radialGradient>`]; };
+  const slice = (tag, colour, building, which, reach) => {
     const [cx, cy, hx, hy] = footprints[building];
-    const corner = { N: [cx, cy - hy], S: [cx, cy + hy], W: [cx - hx, cy], E: [cx + hx, cy] };
-    const [one, two] = [corner[which[0]], corner[which[1]]];
-    const out = [which[1] === 'W' ? -1 : 1, which[0] === 'N' ? -1 : 1];
-    const length = Math.hypot(hx, hy); const push = [out[0] * hy / length * depth, out[1] * hx / length * depth];
-    // The band starts a little off the side (in front of it) and reaches outward.
-    const at = (p, k) => [p[0] + push[0] * k, p[1] + push[1] * k];
-    const points = [at(one, 0.25), at(two, 0.25), at(two, 1.25), at(one, 1.25)];
-    const middle = at([(one[0] + two[0]) / 2, (one[1] + two[1]) / 2], 0.75);
-    return `<polygon points="${points.map(p => p.join(',')).join(' ')}" style="--pin:${colour}"/>` +
-      `<text x="${middle[0]}" y="${middle[1]}" style="--pin:${colour}">${tag}</text>`;
+    const direction = Math.atan2(which[0] === 'N' ? -hx : hx, which[1] === 'W' ? -hy : hy);
+    const half = 34 * Math.PI / 180, inner = Math.min(hx, hy) * 0.9, outer = inner + reach;
+    const at = (r, angle) => [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+    const [a1, a2] = [direction - half, direction + half];
+    const p = [at(inner, a1), at(outer, a1), at(outer, a2), at(inner, a2)];
+    const path = `M${p[0]} L${p[1]} A${outer} ${outer} 0 0 1 ${p[2]} L${p[3]} A${inner} ${inner} 0 0 0 ${p[0]} Z`;
+    const [id, gradient] = fade(colour, cx, cy, inner, outer);
+    const label = at(inner + reach * 0.55, direction);
+    return [`<defs>${gradient}</defs><path d="${path}" fill="url(#${id})"/>`, `<text x="${label[0]}" y="${label[1]}" style="--pin:${colour}">${tag}</text>`];
   };
-  const circle = (tag, colour, x, y, r) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 2144 / 1907}" style="--pin:${colour}"/><text x="${x}" y="${y}" style="--pin:${colour}">${tag}</text>`;
-  const areas = '<svg class="ts-areas" viewBox="0 0 100 100" preserveAspectRatio="none">' +
-    side('ICE', '#9DDCF0', 'capital', 'NW', 8) + side('TFS', '#F2B36B', 'shield', 'NE', 7) + circle('DVL', '#C9A2F5', 66, 56, 5) + '</svg>';
+  const circle = (tag, colour, x, y, r) => { const [id, gradient] = fade(colour, x, y, r * 0.25, r);
+    return [`<defs>${gradient}</defs><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id})"/>`, `<text x="${x}" y="${y}" style="--pin:${colour}">${tag}</text>`]; };
+  const drawn = [slice('ICE', '#9DDCF0', 'capital', 'NW', 420), slice('TFS', '#F2B36B', 'shield', 'NE', 380), circle('DVL', '#C9A2F5', 1400, 1040, 170)];
+  // The areas under the buildings, their tags over them.
+  const areas = '<svg class="ts-areas" viewBox="0 0 2144 1907">' + drawn.map(one => one[0]).join('') + '</svg>';
+  const tags = '<svg class="ts-areas" viewBox="0 0 2144 1907">' + drawn.map(one => one[1]).join('') + '</svg>';
   const exportIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>';
   const addIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4.5v15M4.5 12h15"/></svg>';
   const mapCol = '<div class="ts-col ts-mapcol"><div class="ts-colhead">Where we go<span style="display:flex;gap:0.875rem">' +
     `<span class="ts-action">${addIcon}Add</span><span class="ts-action">${exportIcon}Export</span></span></div>` +
-    '<div class="ts-board"><img src="' + img('map-background-cross') + '" alt="">' +
+    '<div class="ts-board"><img src="' + img('map-background-cross') + '" alt="">' + areas +
     spot('ts-spire', 'shield-spire', 'Shield', 49.2, 21.2, '+50% Defense') + spot('ts-spire', 'blade-spire', 'Blade', 18.8, 53.3, '+50% Attack') +
     spot('ts-spire', 'dragonbane-spire', 'Dragonbane', 80, 53.3, '+50% Lethality') + spot('ts-spire', 'life-spire', 'Life', 49.2, 84.2, '+50% Health') +
-    spot('ts-capital', 'capital', 'Capital', 49.2, 53.3) +
-    areas + '</div></div>';
+    spot('ts-capital', 'capital', 'Capital', 49.2, 53.3) + tags +
+    '</div></div>';
 
   document.querySelector('.tyrant-roster').outerHTML = `<div class="ts-page">${schedule}${skillCol}${mapCol}</div>`;
   const controls = document.querySelector('.tr-controls');
