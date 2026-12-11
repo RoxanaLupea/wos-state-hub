@@ -20,7 +20,6 @@ const ADD_ICON = '<svg class="edit-icon" viewBox="0 0 24 24" aria-hidden="true">
 import './player-profile.css';
 import { playerPictureMarkup } from './broken-picture.ts';
 import { escapeForPage } from './escape.ts';
-import { nicknameMarkup } from './nickname-field.ts';
 import { imageUrl } from './event-icon.ts';
 import type { Alliance } from '../data/alliances.ts';
 import type { Row } from '../data/records.ts';
@@ -755,8 +754,6 @@ export interface ProfileOptions {
   // Whether the skill levels are out of date: never set or not changed for over a month,
   // with one under Lvl. 3. "Update skill level" then carries a red dot.
   skillsDue: boolean;
-  // The player's nickname line (nickname-field.ts), and whether the person may set it (battle planners).
-  nickname?: { canEdit: boolean };
 }
 
 export function playerProfile(options: ProfileOptions): string {
@@ -783,7 +780,7 @@ export function playerProfile(options: ProfileOptions): string {
   const header = '<header class="chief">' +
     `<div class="pic">${pictureOf(game?.avatar ?? null, name)}</div>` +
     `<div class="who"><div class="name">${escapeForPage(name)}${rank}</div>` +
-    `<div class="id"><span class="k">ID</span> ${escapeForPage(id)}${elsewhere}</div>${options.nickname ? nicknameMarkup(id, options.nickname.canEdit, 'id', true) : ''}${powerLine}${foundry}</div>` +
+    `<div class="id"><span class="k">ID</span> ${escapeForPage(id)}${elsewhere}</div>${powerLine}${foundry}</div>` +
     `<div class="side">${badge}${freshLine(game, id, options.now, 'top')}</div></header>`;
   // The person's other characters, with no title (owner, 25 Nov): Edit and Add under them
   // on a phone, after the last one on a computer; with no other character, only Add.

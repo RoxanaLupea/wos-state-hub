@@ -1,6 +1,6 @@
-// A player's nickname where it can be set: on their profile under the ID, and on the castle map next to the player on
-// the spot picked (Roxanne, 11 Dec: "I should be able to add one on the map ... selecting Mr. Bombastic, I could just
-// add the nickname as Boom, and then that gets saved"). One element used in both places: the nickname with its edit
+// A player's nickname, set and shown only on the maps, next to the player on the spot picked (Roxanne, 11 Dec: "We can
+// only add it on the maps, and that's the only place we display it"; "selecting Mr. Bombastic, I could just add the
+// nickname as Boom, and then that gets saved"). The element: the nickname with its edit
 // icon, or "Add nickname"; editing in place, a small box, then Cancel and Save as icons; an empty box clears it.
 // Battle planners set nicknames (supabase/player-nicknames.sql).
 import { nicknameOf, saveNickname } from '../data/nicknames.ts';

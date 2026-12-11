@@ -33,8 +33,9 @@ The standard for every map on the site: the SvS castle map now, the alliance map
 ## Nicknames
 - One per in-game ID (table player_nicknames), set by battle planners (her: "Whomever can do the planning and put
   people on the map, those can edit"), read by everyone signed in.
-- Set on the player's profile under the ID, and on the map next to the player on the spot picked (her: "I should be
-  able to add one on the map"). The player search finds a nickname and shows it after the name.
+- Set and shown only on the maps, next to the player on the spot picked; never on profiles (her, 11 Dec: "I don't want
+  them to be able to change their nickname in their profile ... We can only add it on the maps, and that's the only
+  place we display it"). The map's player search finds a nickname and shows it after the name; other searches don't.
 
 ## Editing a map
 - Follow the site's conventions; never invent controls (her: "if we edit or change something in one way throughout the

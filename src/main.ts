@@ -1863,8 +1863,7 @@ function inviteProfileMarkup(invite: Invite): string {
     account: { in_game_id: id }, game, countedIn: null, move: null, stateBoards: stateBoards.get(id) ?? {},
     alliances: alliancesStillHere(alliances), homeState: Number(STATE_NUMBER), now: Date.now(), others: [],
     kindsEditing: null, ownAccount: false, foundryEditing: null, foundryDue: false, labyrinthOpen, arenaOpen, closedParts: Array.from(closedProfileParts), personEditing: null,
-    skills: invite.skills, skillDraft: {}, editingTroops: false, pickedTroop: null, troopsChanged: false, skillsDue: false,
-    nickname: { canEdit: managesBattles(person) }
+    skills: invite.skills, skillDraft: {}, editingTroops: false, pickedTroop: null, troopsChanged: false, skillsDue: false
   }).replace('<div class="pp"', '<div class="pp in-card"');
 }
 
@@ -2564,7 +2563,7 @@ function draw(): void {
   keepRowScrolls(app);
   // Linked players show their current names (data/current-players.ts): the rosters are read once someone signs in.
   if (person && !rostersRead && !rostersAsked) statePlayers();
-  // Players' nicknames, read once someone signs in (the map and the profiles use them).
+  // Players' nicknames, read once someone signs in (only the maps use them).
   if (person) readNicknamesOnce(() => draw());
   const place = view.openPage + '|' + (view.openEventKey ?? '') + '|' + view.chosenDay;
   if (place !== editingPlace) {
@@ -4982,8 +4981,7 @@ function profileOptions(): ProfileOptions | null {
       changed: partHasChanges('person'), openPick: personPickOpen,
       birthdayPart: playerDraft.birthday_part ? String(playerDraft.birthday_part) : null
     } : null,
-    foundryDue: own && foundryNeedsALook(row),
-    nickname: { canEdit: managesBattles(person) }
+    foundryDue: own && foundryNeedsALook(row)
   };
 }
 

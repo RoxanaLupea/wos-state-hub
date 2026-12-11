@@ -114,14 +114,14 @@ export function forgetPlayerSearch(key: string): void {
   searches.delete(key);
 }
 
-function optionMarkup(player: FoundPlayer, sources: PlayerSources): string {
+function optionMarkup(player: FoundPlayer, sources: PlayerSources, onMap = false): string {
   if (player.isAlliance) {
     return `<button type="button" class="ps-option alliance" data-player-pick="${escapeForPage(player.id)}">` +
       `<span class="ps-who">${sources.tagPill(player.alliance ?? '')}<span class="ps-name">${escapeForPage(player.name)}</span></span></button>`;
   }
   return `<button type="button" class="ps-option" data-player-pick="${escapeForPage(player.id)}">` +
     `<span class="ps-who"><span class="ps-pic">${pictureOf(player.avatar, player.name)}</span><span class="ps-name">${escapeForPage(player.name)}</span>` +
-    `${nicknameOf(player.id) ? `<span class="ps-nick">${escapeForPage(nicknameOf(player.id) ?? '')}</span>` : ''}</span>` +
+    `${onMap && nicknameOf(player.id) ? `<span class="ps-nick">${escapeForPage(nicknameOf(player.id) ?? '')}</span>` : ''}</span>` +
     `${player.alliance ? sources.tagPill(player.alliance) : ''}</button>`;
 }
 
@@ -129,13 +129,14 @@ function noteMarkup(text: string): string {
   return `<p class="ps-note">${escapeForPage(text)}</p>`;
 }
 
-// Names (or nicknames) that start with what was typed first, then names that hold it; six at most. Both are compared as plain letters
+// Names (or, on the map, nicknames) that start with what was typed first, then names that hold it; six at most. Both are compared as plain letters
 // (plain-name.ts), so "ace" finds A҉c҉e҉ ⓪⓪⑦ and "kat" finds Ƙ ᗩ Ƭ (Roxanne, 10 Dec).
-function matchesOf(typed: string, people: FoundPlayer[]): FoundPlayer[] {
+function matchesOf(typed: string, people: FoundPlayer[], onMap = false): FoundPlayer[] {
   const wanted = plainName(typed);
   if (!wanted) return [];
-  // A player's nickname is searched as their name is (Roxanne, 11 Dec: "when I look for Boom next").
-  const plain = people.map(one => ({ one, names: [plainName(one.name), plainName(nicknameOf(one.id) ?? '')].filter(Boolean) }));
+  // On the map a player's nickname is searched as their name is (Roxanne, 11 Dec: "when I look for Boom next");
+  // nicknames are only for the maps ("that's the only place we display it").
+  const plain = people.map(one => ({ one, names: [plainName(one.name), onMap ? plainName(nicknameOf(one.id) ?? '') : ''].filter(Boolean) }));
   const starts = plain.filter(entry => entry.names.some(name => name.startsWith(wanted))).map(entry => entry.one);
   const holds = plain.filter(entry => !entry.names.some(name => name.startsWith(wanted)) && entry.names.some(name => name.includes(wanted)))
     .map(entry => entry.one);
@@ -211,8 +212,9 @@ export function handlePlayerSearchInput(target: HTMLElement, sources: PlayerSour
       const teams: FoundPlayer[] = isContact && wanted ? (sources.stateAlliances?.() ?? [])
         .filter(one => plainName(one.tag).startsWith(wanted) || plainName(one.name).startsWith(wanted)).slice(0, 3)
         .map(one => ({ id: 'alliance:' + one.tag, name: one.name || one.tag, avatar: null, alliance: one.tag, isAlliance: true })) : [];
-      search.listed = [...teams, ...matchesOf(typed, people)].slice(0, 6);
-      search.listMarkup = search.listed.length ? search.listed.map(one => optionMarkup(one, sources)).join('')
+      const onMap = box.closest('.bt-map') !== null;
+      search.listed = [...teams, ...matchesOf(typed, people, onMap)].slice(0, 6);
+      search.listMarkup = search.listed.length ? search.listed.map(one => optionMarkup(one, sources, onMap)).join('')
         : noteMarkup(isContact ? 'No player or alliance of the state has this name. Type the in-game ID instead.'
           : 'No player of the state has this name. Type the in-game ID instead.');
     }
