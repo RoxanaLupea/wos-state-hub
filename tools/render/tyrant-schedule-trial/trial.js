@@ -80,8 +80,10 @@
       `<stop offset="${inner / outer}" stop-color="${colour}" stop-opacity="0.7"/><stop offset="1" stop-color="${colour}" stop-opacity="0"/></radialGradient>`]; };
   const slice = (tag, colour, building, which, reach) => {
     const [cx, cy, hx, hy] = footprints[building];
-    const direction = Math.atan2(which[0] === 'N' ? -hx : hx, which[1] === 'W' ? -hy : hy);
-    const half = 34 * Math.PI / 180, inner = Math.min(hx, hy) * 0.9, outer = inner + reach;
+    // The cross cuts the map in four: a side is the quarter between two arms of the cross (her, 11 Dec 21:08).
+    const quarter = { NE: -45, SE: 45, SW: 135, NW: -135 }[which];
+    const direction = quarter * Math.PI / 180;
+    const half = 45 * Math.PI / 180, inner = Math.min(hx, hy) * 0.9, outer = inner + reach;
     const at = (r, angle) => [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
     const [a1, a2] = [direction - half, direction + half];
     const p = [at(inner, a1), at(outer, a1), at(outer, a2), at(inner, a2)];
