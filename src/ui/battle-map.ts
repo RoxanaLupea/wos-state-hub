@@ -11,6 +11,7 @@ import './battle-map.css';
 import { escapeForPage } from './escape.ts';
 import { imageUrl } from './event-icon.ts';
 import { playerSearchField } from './player-search.ts';
+import { nicknameOf } from '../data/nicknames.ts';
 import { evenName, mapWords } from './plain-name.ts';
 import type { DraftContent } from '../data/battle-drafts.ts';
 import {
@@ -148,22 +149,11 @@ function wordStarts(letters: string[]): number[] {
   return starts;
 }
 
-// A name's short form for the map: its first word (Ace), or the first letters of a long single word (Rox), never
-// shorter than 3 letters, made longer letter by letter while another name on the map would read the same.
-function shortForm(full: string, length: number, others: string[]): string {
-  const letters = Array.from(full);
-  const take = (count: number) => letters.slice(0, count).join('').replace(/[\s_.]+$/, '');
-  let count = Math.min(letters.length, Math.max(3, length));
-  while (count < letters.length && others.some(other => other !== full && take(count) === Array.from(other).slice(0, count).join('').replace(/[\s_.]+$/, ''))) count++;
-  return take(count);
-}
-
-// Names on the castle map, each as big as its spot allows and never smaller than the site's name size (0.875rem):
-// a short name fills its spot, a name of two words may take two lines, and a name too long for that is written in its
-// short form, never cut with "…"; the full name shows on hover (Roxanne, 10 Dec: "if we have Izzy or Zike, which are
-// short names, we are gonna make them bigger ... DVL Baby, they can be 2 rows ... it's enough to write just ace ...
-// Roxanne can be Rox ... I don't think we want to do the 3 dots after, but a short version of their names"). Run after
-// every draw and when the window changes size.
+// Names on the castle map, each as big as its spot allows: a short name fills its spot; a longer one shows the
+// nickname battle planners set; else its words go on two lines, or it is written whole and smaller; never cut with "…".
+// The full name shows on hover (Roxanne, 10 Dec: "if we have Izzy or Zike, which are short names, we are gonna make
+// them bigger ... DVL Baby, they can be 2 rows ... I don't think we want to do the 3 dots after"). Run after every
+// draw and when the window changes size.
 export function fitMapNames(): void {
   const rootPixels = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   for (const map of Array.from(document.querySelectorAll<SVGSVGElement>('svg.bt-castle-map'))) {
@@ -201,13 +191,17 @@ export function fitMapNames(): void {
         }
         return size;
       };
-      // Every word the map keeps (mapWords) is shown: on one line when it fits at the site's name size, else on two
-      // lines. A single long word may break before a capital (Jump|Mstr); else it shows its first 3 letters (Rox),
-      // more while another name on the map would start the same.
+      // The full name, its decoration dropped (mapWords), on one line when it fits at the site's name size. Else the
+      // player's nickname when a battle planner set one (Rox, Cathy). Else every word is kept: two words on two lines,
+      // one long word broken before a capital (Jump|Mstr) or written whole, smaller, never cut (Roxanne, 11 Dec).
       const words = (text.dataset.words || full).split(' ');
+      const nickname = nicknameOf(text.dataset.player ?? '');
       let lines = [words.join(' ')];
       let size = sizeFor(lines);
-      if (size < smallest && words.length > 1) {
+      if (size < smallest && nickname) {
+        lines = [nickname];
+        size = sizeFor(lines);
+      } else if (size < smallest && words.length > 1) {
         let split = 1;
         let best = Infinity;
         for (let index = 1; index < words.length; index++) {
@@ -221,12 +215,10 @@ export function fitMapNames(): void {
         const breaks = wordStarts(letters);
         const split = breaks.length ? breaks.reduce((closest, one) => Math.abs(one - letters.length / 2) < Math.abs(closest - letters.length / 2) ? one : closest) : -1;
         const twoSize = split > 0 ? sizeFor([letters.slice(0, split).join(''), letters.slice(split).join('')]) : 0;
-        if (twoSize >= smallest * 0.75 / 0.875) {
+        if (twoSize > size) {
           lines = [letters.slice(0, split).join(''), letters.slice(split).join('')];
           size = twoSize;
         } else {
-          const firstWords = texts.map(other => (other.dataset.words || other.dataset.full || '').split(' ')[0]);
-          lines = [shortForm(words[0], 3, firstWords)];
           size = sizeFor(lines);
         }
       }
@@ -283,7 +275,7 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
         const name = evenName(player.name);
         const words = mapWords(player.name).join(' ');
         names.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" dy="0.35em" text-anchor="middle"` +
-          ` data-full="${escapeForPage(name)}" data-words="${escapeForPage(words)}" class="bt-spot-name${player.lead ? ' lead' : ''}"${area ? ` style="--area: ${area.colour}"` : ''}>` +
+          ` data-full="${escapeForPage(name)}" data-words="${escapeForPage(words)}" data-player="${escapeForPage(String(player.id ?? ''))}" class="bt-spot-name${player.lead ? ' lead' : ''}"${area ? ` style="--area: ${area.colour}"` : ''}>` +
           `<title>${escapeForPage(name)}</title><tspan>${escapeForPage(name)}</tspan></text>`);
       }
     }

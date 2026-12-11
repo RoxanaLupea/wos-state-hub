@@ -124,6 +124,12 @@ const auth = {
 async function rpc(name, args) {
   const players = tables.game_players ?? [];
   // The attendance answers with each player's troops (add-test-tyrant.py puts made-up ones in the copy).
+  // A nickname set or cleared, as supabase/player-nicknames.sql does.
+  if (name === 'set_nickname') {
+    tables.player_nicknames = (tables.player_nicknames ?? []).filter(one => one.player_id !== args.player_number);
+    if (String(args.nickname ?? '').trim()) tables.player_nicknames.push({ player_id: args.player_number, nickname: String(args.nickname).trim() });
+    return { data: null, error: null };
+  }
   if (name === 'battle_attendance') return { data: tables.battle_attendance_rows ?? [], error: null };
   if (name === 'look_up_game_account') {
     const row = players.find(one => one.player_id === args.player_number);
