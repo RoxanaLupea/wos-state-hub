@@ -128,6 +128,10 @@ file whenever something here changes. She tells you what to do next; do only tha
   with data-pan-key and data-base-view, for her alliance map planner too): wheel or pinch zooms around the point,
   double tap zooms in, a drag moves it; whole map to 4 times closer, never dragged off; the view stays across redraws;
   in edit, dragging a name still moves the player. Names grow with the zoom (fitMapNames reads the view box).
+  LIVE 11 Dec 05:00: nicknames also set on the map, next to the player on the spot picked ("Add nickname", written as
+  Lead and Empty are), one element with the profile's (nickname-field.ts); the player search finds a nickname and
+  shows it after the name. The map framed as the cards (radius, shadow) with a stronger edge (white 28%, her "a little
+  stronger"); its height fitted to the room under it on the page (fitMapHeight), so the edit tools never push it off.
   NEXT, her map (notes/pages/map.md): she explains it; nothing built before that.
   WHERE IT STANDS, end of the chat of 10 Dec, 18:50 (read this first; the blocks under it are older).
   LIVE 10 Dec evening (straight to the site): SvS Battle plan sections lit only on battle day; FDT availability asked from a
