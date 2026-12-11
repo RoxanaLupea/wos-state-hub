@@ -225,3 +225,13 @@ Differences from the game: WoSTools gives Rearmament 54 h (game 55 h); mobi.gg g
   to kick the enemy out of the spire. Gathering and hunting, "extremely important": gathering speed buff, at least 2
   marches gathering, everyone not close enough to join rallies gathers and hunts, lower tier troops gather and hunt
   with all 6 marches; the search button shows when the next Dragonite tiles and Escorts come.
+
+## In-game Events calendar (her 4 screenshots, 11 Dec 20:50 UTC; the game, confirmed)
+
+- Frostdragon Tyrant: 2026-12-14 00:00 to 2026-12-22 24:00.
+- Championship Prediction: 2026-12-14 00:00 to 2026-12-22 24:00 ("Predict the Frostdragon Tyrant!").
+- Frostwind Journey: 2026-12-14 00:00 to 2026-12-19 24:00 ("Earn Dragonmarks from Missions").
+- Dragonborn's Truck: 2026-12-14 00:00 to 2026-12-20 24:00 ("Rare Scaled Crystals that can be redeemed for many fine wares").
+- Champions' Eve has no bar of its own in the calendar.
+- The grey coin with a dragon head (first reward of Championship Prediction and Frostwind Journey) is the Dragonmarks icon.
+- The phases' hours (48 + 48 + 59 + 7 + 55) end Wed 23 01:00, one hour after the event's 22 24:00 end.
