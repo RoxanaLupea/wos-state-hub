@@ -5,9 +5,9 @@
   grid-template-rows: 100%; height: calc(100vh - 7.5rem); }
 .ts-page > .ts-col { grid-row: 1; }
 .ts-col { min-height: 0; max-height: 100%; overflow-y: auto; scrollbar-width: none; }
-.ts-schedule { grid-column: 1 / 10; height: 100%; padding: 0.75rem 0.75rem 1rem 0; }
-.ts-skillcol { grid-column: 10 / 14; width: calc(var(--column) * 3.5 + var(--gutter) * 2.5); padding-top: 0.75rem; }
-.ts-mapcol { grid-column: 13 / 17; justify-self: end; width: calc(var(--column) * 3.5 + var(--gutter) * 2.5); padding-top: 0.75rem; }
+.ts-schedule { grid-column: 1 / 6; height: 100%; padding: 0.75rem 0.75rem 1rem 0; }
+.ts-skillcol { grid-column: 6 / 12; padding-top: 0.75rem; }
+.ts-mapcol { grid-column: 12 / 17; padding-top: 0.75rem; }
 .ts-colhead { display: flex; align-items: center; justify-content: space-between; margin: 0 0 0.625rem; font-size: 0.8125rem; letter-spacing: 0.1em;
   text-transform: uppercase; font-weight: 800; color: var(--section); }
 .ts-colhead .ts-action { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.8125rem; letter-spacing: 0; text-transform: none;
@@ -137,7 +137,7 @@
   background: color-mix(in srgb, var(--section) 70%, transparent); }
 .ts-step .ts-when { position: absolute; left: -4.75rem; top: 50%; transform: translateY(-50%); width: 2.75rem; text-align: right;
   font-size: 0.875rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
-.ts-items { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; }
+.ts-items { display: grid; gap: 0.5rem; }
 .ts-step.ts-step-now { background: color-mix(in srgb, var(--section) 16%, transparent);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--section) 55%, transparent), 0 0 1rem color-mix(in srgb, var(--section) 30%, transparent); }
 .ts-step.ts-step-now::before { width: 0.75rem; height: 0.75rem; left: -1.375rem; margin-top: -0.375rem; background: var(--section); box-shadow: 0 0 0.625rem var(--section); }

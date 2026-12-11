@@ -18,16 +18,21 @@
   const step = (time, items, cls = '') => `<section class="ts-step ${cls}"><div class="ts-when">${time}</div><div class="ts-items">${items}</div></section>`;
   const spireOpen = n => item(pic('shield-spire'), 'Spires open', `Round ${n}`, 'ts-open-spires');
   const spireClosed = item(pic('shield-spire'), 'Spires close', '', 'ts-closed-spires');
-  const escorts = (minute, amount) => item(pic('frostdragon-escort'), `Escorts`, amount ? '<em>300</em> each' : '');
-  const dragonite = (minute, amount) => item(pic('dragonite-ore-large'), `${minute} Dragonite`, amount ? '<em>600</em> and <em>1,200</em> Ores' : '');
+  const escorts = (minute, amount) => item(pic('frostdragon-escort'), 'Escorts available', amount ? '<em>300</em> Dragonite each' : '');
+  const dragonite = amount => item(pic('dragonite-ore-large'), 'Dragonite available', amount ? 'Ores of <em>600</em> and <em>1,200</em>' : '');
   const steps = [];
   steps.push(step('11:00', item(enter, 'Teleport in', 'You land at a random spot')));
   steps.push(step('11:05', item(move, 'Move to our spots', 'We have until 12:00')));
-  steps.push(step('12:00', item(pic('capital'), 'Capital opens', '', 'ts-capital-item') + spireOpen(1) + escorts('00', true) + dragonite('12:15', true)));
-  steps.push(step('12:30', spireClosed + escorts(30) + dragonite('12:45'), 'ts-step-now'));
+  // Every time on its own point of the line (her, 11 Dec 21:07): the hour and half hour, then the Dragonite 15 minutes later.
+  steps.push(step('12:00', item(pic('capital'), 'Capital opens', '', 'ts-capital-item') + spireOpen(1) + escorts('00', true)));
+  steps.push(step('12:15', dragonite(true)));
+  steps.push(step('12:30', spireClosed + escorts(30), 'ts-step-now'));
+  steps.push(step('12:45', dragonite()));
   for (let hour = 13; hour <= 16; hour++) {
-    steps.push(step(hour + ':00', spireOpen(hour - 11) + escorts('00') + dragonite(hour + ':15')));
-    steps.push(step(hour + ':30', spireClosed + escorts(30) + dragonite(hour + ':45')));
+    steps.push(step(hour + ':00', spireOpen(hour - 11) + escorts('00')));
+    steps.push(step(hour + ':15', dragonite()));
+    steps.push(step(hour + ':30', spireClosed + escorts(30)));
+    steps.push(step(hour + ':45', dragonite()));
   }
   steps.push(step('17:00', item(pic('capital'), 'Capital closes', 'No more Crystal Skills', 'ts-capital-item')));
   steps.push(step('18:00', item(flag, 'Battlefield closes')));
