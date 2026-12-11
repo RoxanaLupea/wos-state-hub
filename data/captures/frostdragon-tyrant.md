@@ -142,3 +142,53 @@ combatants and mailed after the Frostdragon Capital battle.
 Her 1458 screenshot of the event page, 7 Dec 00:07 UTC: "Countdown to Event Start 6d 23:52:38", so it starts
 Mon 14 Dec 2026 00:00 UTC. Saved as the schedule's first date (it already gave 14 Dec from 19 Oct, every 8 weeks).
 For a few minutes the schedule said 7 Dec, from her message "It starts now", which she took back.
+
+## Battlefield rules (her 18 game screenshots, 11 Dec 19:47; the game, confirmed)
+
+Sent in the chat (not yet on the screenshots branch). In-game "Frostdragon Battlefield Guide" (8 pages) and the event's
+Rules Overview, Building Details, Crystal Skills and Other tabs.
+- Phases: Alliance Sign-up 48 h (leader or R4 registers; only the Zone's top alliances eligible after it); Combatant
+  Dispatch 48 h (leader or R4 dispatch; members joining after sign-up are disqualified; Championship Prediction);
+  Eve of Battle 59 h; Battlefield Opens 7 h (Capital vulnerable 1 h after it opens, for 5 h; First Occupancy Reward to
+  every member of the first controlling alliance); Rearmament 55 h (Healing Speed +500%, Healing Cost -30%; Tyrant may
+  host the State-wide feast, 5 likes a day each).
+- Map: Dragon Crypt (inside the red line) around the Capital, Border Region (inside the yellow line); cities placed at
+  random in the Border Region; chiefs moving into the Dragon Crypt "cannot activate" (cut off in the screenshot).
+  First 5 minutes are Battle Preparation Time: no teleport, attack, scout or garrison.
+- Capital: occupied after 1 hour; the Old Guard defenders must also be beaten; only the rally captain's occupation
+  time counts; the longest occupant at the end is Tyrant (a tie goes to who reached it first). Title 30 days.
+- Spires (alternate 30 min battle, 30 min protected; bonus for its dominating alliance each round, 30 minutes):
+  Life Spire +50% Health; Dragonbane Spire +50% Lethality; Shield Spire +50% Defense; Blade Spire +50% Attack.
+- Frostdragon Escorts appear in the border region when the Capital becomes available, refresh 30 minutes; fought
+  alone; give alliance Dragonites and Personal Points. Dragonites (ores) appear in the border region for mining,
+  refresh 30 minutes; mining gives alliance Dragonites and Personal Points.
+- Crystal Skills: R4/R5 on the field spend alliance Dragonites; each has its cost and a cooldown; none after the battle
+  for the Capital ends. Eight skills: Dragonblood Ward, Dragonic Revival, Dragonbone Shackle, Wyrmbreath Hold,
+  Dragonscale Aegis, Drakecrest Banner, Swift Emberwing, Dragonclaw Rupture (effects as on WoSTools below, the same
+  words). Costs and cooldowns are not shown in game.
+- Battle rules 1 to 10: no entry with squads scouting or on expedition, burning Barricade or Embassy reinforcements;
+  own troops, march queues as unlocked; Infirmary unlimited in battle, back to capacity on leaving, excess dies; other
+  alliances attack freely, troops die in City attacks, only severely injured at Capital and Spires; one squad per
+  Chief per Capital or Spire battle (more troops can join a garrisoned squad); Rally Speedups for all; no plunder;
+  cities burn much faster, forced teleport, a City in the Dragon Crypt is teleported at once when defeated; leaving
+  allowed, 10 minutes before coming back; Presidential titles and skills, Pet, City, VIP, Personal and Alliance Tech
+  and skins work as normal.
+
+## Guides (11 Dec), marked as guides
+
+WoSTools, https://wostools.net/wiki/events/frostdragon-tyrant (read in her Chrome, 11 Dec):
+- Escorts appear while the Capital is contested; Dragonite Ores 15 minutes later; both refresh every 30 minutes.
+  Lv. 1 Ore 600 Dragonite, Lv. 2 Ore 1,200 (gathers faster; gathering bonuses do not apply); Ores can be attacked
+  and taken. An Escort (recommended Power 25,080,000) drops 300 Dragonite and 30,000 Personal Points.
+- Crystal Skills (Dragonite cost, cooldown; lasts): Dragonblood Ward 40,000, 60 min (10 min); Dragonic Revival
+  10,000, 30 min (10 min); Dragonbone Shackle 35,000, 20 min (10 min); Wyrmbreath Hold 20,000, 30 min (10 min);
+  Dragonscale Aegis 50,000, 60 min (30 min); Drakecrest Banner 50,000, 60 min (30 min); Swift Emberwing 20,000,
+  30 min (10 min); Dragonclaw Rupture 20,000, 30 min (10 min).
+  Google's summary and a YouTube video (Kalanabha Gaming) give the same 40,000 and 60 min for Dragonblood Ward.
+- Champions' Eve (4 days): every 20,000 Personal Preparation Points one Chief Chest; opened at Furnace 16+ adds Alliance
+  Preparation Points; levels 2 to 6 at 50k/100k/150k/200k/250k give Healing Speed up to +200%, Cost down to -30%.
+- Members offline more than 5 days cannot be dispatched. Minimum Furnace by State age (Day 0-175 Lv. 30 ... Day 701+
+  FC6).
+- Points: Carnage, Casualty, Gathering, Clearance.
+Differences from the game: WoSTools gives Rearmament 54 h (game 55 h); mobi.gg gives the battlefield 8 h and Rearmament
+54 h; heaven-guardian gives the Spires +20% (game +50%); whiteoutsurvival.wiki gives the Capital 6 h (game 5 h).

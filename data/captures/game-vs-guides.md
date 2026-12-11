@@ -34,3 +34,8 @@ gold); the site had Charms' first pack only, and its Exquisite and Sublime witho
 ## Harvests and Feasts 2026
 - WoSTools lists Bountiful Blessings and Gratitude Messages as parts; the game had neither (her screenshots, 24 Nov - 2 Dec).
   Taken off the site 1 Dec ("The last two, I don't even know where you got those from").
+
+## Frostdragon Tyrant (11 Dec)
+- Rearmament: game 55 h; WoSTools and mobi.gg 54 h. Battlefield: game 7 h; mobi.gg and whiteoutsurvival.wiki 8 h.
+- Capital contested: game 5 h; whiteoutsurvival.wiki and heaven-guardian 6 h.
+- Spire bonuses: game +50%; heaven-guardian +20%.
