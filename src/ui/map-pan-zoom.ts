@@ -38,6 +38,11 @@ function viewOf(map: SVGSVGElement): View | null {
   return views.get(map.dataset.panKey ?? '') ?? base;
 }
 
+// Shows a map whole again (its drawing changed, as when the view is switched).
+export function forgetMapView(key: string): void {
+  views.delete(key);
+}
+
 // Puts each map back where the person left it after the page is drawn again.
 export function applyMapViews(): void {
   for (const map of Array.from(document.querySelectorAll<SVGSVGElement>('svg[data-pan-key]'))) {

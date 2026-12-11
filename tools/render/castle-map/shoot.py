@@ -1,3 +1,4 @@
+from pathlib import Path
 """A picture of the SvS castle map alone, drawn by the site's own code from tools/render/castle-map/draft.json
 (her 5 Dec map draft) with a few made-up names. Needs a build in /tmp/rb for the pictures (rebuild.sh).
     python3 tools/render/castle-map/shoot.py OUT.png [WIDTH]"""
@@ -7,8 +8,8 @@ from playwright.sync_api import sync_playwright
 import shoot
 
 here = os.path.dirname(os.path.abspath(__file__))
-subprocess.run(['npx', '--yes', 'esbuild', os.path.join(here, 'preview.ts'), '--bundle', '--format=iife', '--loader:.css=empty',
-                '--define:import.meta.env.BASE_URL="./"', '--outfile=/tmp/rb/castle-map-preview.js', '--log-level=warning'], check=True)
+subprocess.run(['npx', '--yes', 'esbuild', os.path.join(here, 'preview.ts'), '--bundle', '--format=iife', '--loader:.css=empty', '--alias:@supabase/supabase-js=' + str(Path(__file__).resolve().parents[1] / 'supabase-stand-in.js'),
+                '--define:import.meta.env.BASE_URL="./"', '--define:import.meta.env.VITE_SUPABASE_URL=""', '--define:import.meta.env.VITE_SUPABASE_ANON_KEY=""', '--outfile=/tmp/rb/castle-map-preview.js', '--log-level=warning'], check=True)
 page_html = ('<!doctype html><html><head><link rel="stylesheet" href="main.css">'
   '<style>@font-face{font-family:Roboto;font-weight:100 900;font-stretch:75% 100%;src:url(fonts/roboto.ttf)}body{margin:0;background:#1b2033}body::before,body::after{display:none!important}#map{width:MAPWIDTHpx}</style></head><body><div id="map"></div>'
   '<script src="castle-map-preview.js"></script></body></html>')
@@ -20,9 +21,9 @@ width = int(sys.argv[2]) if len(sys.argv) > 2 else 1200
 window = int(sys.argv[3]) if len(sys.argv) > 3 else 1864
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
-    page = browser.new_page(viewport={'width': window, 'height': 950})
+    page = browser.new_page(viewport={'width': window, 'height': 1500})
     page.on('pageerror', lambda error: print('page error:', error))
-    page.goto('http://127.0.0.1:8881/castle-map-preview.html'); page.wait_for_timeout(1500)
+    page.goto('http://127.0.0.1:8881/castle-map-preview.html' + ('?view=' + sys.argv[4] if len(sys.argv) > 4 else '')); page.wait_for_timeout(1500)
     # The map's own styles as they are in the repo now, over the build's.
     page.add_style_tag(path=os.path.join(here, '..', '..', '..', 'src', 'ui', 'battle-map.css')); page.wait_for_timeout(300)
     page.evaluate("window.dispatchEvent(new Event('resize'))"); page.wait_for_timeout(300)
