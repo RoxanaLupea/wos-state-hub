@@ -13,6 +13,7 @@ The standard for every map on the site: the SvS castle map now, the alliance map
 - Framed as the site's cards: their rounded corners and shadow, the edge in the page's own colour (her: "use the
   color of the page for the border").
 - Where a page goes on below, its fade is short and light, never a strong dark one.
+- On a phone the rules come first and the map under them (her, 11 Dec: asked whether the map should come first, "No").
 
 ## Views and export
 - Two views, side by side as the site's two-way choices: Game view, and From above (a plain grid of squares, not
