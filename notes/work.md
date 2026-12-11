@@ -884,6 +884,16 @@ file whenever something here changes. She tells you what to do next; do only tha
 - Alliance pages (WSH-77): ask her later about the hidden Academies and Opponents tabs (her, 3
   Dec: "Ask me about both later").
 
+## To discuss later (her, 11 Dec: "I'll put it in the notes and we'll discuss it later")
+
+- Showing the signed-in player "you are here": their spot on the map, their row in lists (her idea, 11 Dec). Her
+  concern: "we might want to show something from our side to someone else, and we don't want us to be highlighted
+  then". Open: all her linked accounts or only the main.
+- Snapshots of a part of the site as a picture to post on Discord, without controls or the personal highlight ("just
+  the pretty pictures"): the map, state times, a plan. Ready-made tool: html-to-image (a page part to PNG in the
+  browser); the map is SVG already. Ways out: copy to paste (computer), the phone's share menu, save; or posted
+  straight into a Discord channel by a webhook. Open: share it herself, or post to a channel too.
+
 ## Waiting on her
 
 - Ace admin (her, 10 Dec): set 10 Dec in roles_waiting_for_sign_in (supabase/roles-waiting-for-sign-in.sql); he
