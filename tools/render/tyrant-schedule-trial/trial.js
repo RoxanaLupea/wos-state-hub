@@ -50,10 +50,12 @@
     phase('Mon 14<br>00:00', 'Alliance sign-up', '2 days',
       '<div class="ts-key">Join the alliance <em>before Tuesday’s reset</em>.</div>' +
       '<div class="ts-sub">Members who join after sign-up can’t be dispatched.</div>') +
+    // Dispatch, Championship Prediction and Champions' Eve all start at Wednesday's reset: one card, the two long parts fold
+    // with the site's own fold (details.points-list), points with the site's points rows.
     phase('Wed 16<br>00:00', 'Combatant dispatch', '2 days',
       '<div class="ts-key">Join the alliance <em>before Thursday’s reset</em>.</div>' +
-      '<div class="ts-sub">We dispatch 60 combatants.</div>') +
-    phase('', 'Championship Prediction', 'until the battle starts', '', false, 'ts-same',
+      '<div class="ts-sub">Our leaders pick the 60 members who fight in the battle.</div>' +
+      '<details class="points-list ts-part" open><summary>Championship Prediction</summary>' +
       '<div class="ts-pred"><b>Tyrant prediction</b><span>Bet 1,000 Dragonmarks on each of up to 3 alliances.</span>' +
       '<div class="ts-outcomes"><span>Right<em>10,000</em>Dragonmarks</span><span>Wrong<em>500</em>back</span></div></div>' +
       '<div class="ts-pred"><b>Trivia</b><span>Five questions about the battle, free to answer.</span>' +
@@ -63,17 +65,22 @@
         ['How many enemy troops will the deadliest Chief defeat in your Frostdragon Tyrant zone?', '≤ 100M', '> 100M'],
         ['What will be the longest single-occupation of a Capital by a Frostdragon Tyrant across all Zones?', '≤ 0.5 hour', '> 0.5 hour'],
         ['What will be the shortest occupation of a Capital by a Frostdragon Tyrant across all Zones?', '≤ 1.5 hours', '> 1.5 hours']]
-        .map(([question, one, two]) => `<div class="ts-q"><span>${question}</span><p><i>${one}</i><i>${two}</i></p></div>`).join('') + '</div>') +
-    phase('', 'Champions’ Eve', '4 days',
-      '<div class="ts-key">Join ICE and open your Chief Chests there <em>before Saturday’s reset</em>.</div>', false, 'ts-same',
-      '<div class="ts-sub">Each chest adds <b>50</b> Alliance Preparation Points to the alliance it is opened in. Those points unlock our healing levels for the battle.</div>' +
-      '<div class="ts-earn"><span>A chest for every <b>20,000</b> points</span><span>Gathering <b>1</b> point</span><span>Training <b>1–30</b> points by troop level</span></div>' +
-      '<div class="ts-levels"><span class="ts-levels-names"><small>Level</small><small>Healing speed</small><small>Healing cost</small><small>Points</small></span>' +
-        [['2', '+100%', '', '50K'], ['3', '+100%', '−10%', '100K'], ['4', '+150%', '−10%', '150K'], ['5', '+150%', '−20%', '200K'], ['6', '+200%', '−30%', '250K']]
-        .map(([level, speed, cost, points]) => `<span><strong>${level}</strong><b>${speed}</b><b>${cost}</b><small>${points}</small></span>`).join('') + '</div>') +
+        .map(([question, one, two]) => `<div class="ts-q"><span>${question}</span><p><i>${one}</i><i>${two}</i></p></div>`).join('') + '</div></details>' +
+      '<details class="points-list ts-part" open><summary>Champions’ Eve</summary>' +
+      '<div class="ts-key">Join ICE and open your Chief Chests there <em>before Saturday’s reset</em>.</div>' +
+      '<div class="ts-sub">Each chest adds 50 points to the alliance it is opened in, and the alliance’s points raise our healing in the battle.</div>' +
+      // The game's tasks (her picture, 11 Dec 21:29): a chest for every 20,000 personal points.
+      '<details class="points-list"><summary>Points (15)</summary>' +
+        [['Gather 1,000 Meat in the Wilderness', '1'], ['Gather 1,000 Wood in the Wilderness', '1'], ['Gather 200 Coal in the Wilderness', '1'],
+         ['Gather 50 Iron in the Wilderness', '1'], ...[1, 1, 2, 3, 4, 7, 10, 14, 18, 24, 30].map((points, level) => [`Train 1 Lv. ${level + 1} Troop`, String(points)])]
+        .map(([task, points]) => `<div class="points-row"><span>${task}</span><span class="points-value">${points}</span></div>`).join('') +
+        '<p class="points-note">A Chief Chest for every 20,000 points. Promoting troops earns the difference between the levels.</p></details>' +
+      // The levels as a graphic: a bar per level, as tall as its healing speed; its cost cut under it; the alliance points to reach it.
+      '<div class="ts-heal">' + [['2', 100, '', '50K'], ['3', 100, '−10%', '100K'], ['4', 150, '−10%', '150K'], ['5', 150, '−20%', '200K'], ['6', 200, '−30%', '250K']]
+        .map(([level, speed, cost, points]) => `<span><em>+${speed}%</em><i style="height:${speed / 200 * 4.5}rem"></i><b>${cost}</b><strong>Lv. ${level}</strong><small>${points}</small></span>`).join('') +
+      '</div></details>') +
     phase('Fri 18<br>00:00', 'Eve of battle', '2 days 11 h',
       '<div class="ts-key">Last chance for predictions: they close <em>when the battle starts</em>.</div>') +
-    phase('Sun 20<br>00:00', 'Chief Chests close', '', '') +
     phase('Sun 20<br>11:00', 'Battle', '7 hours', '', true) + steps.join('') +
     phase('Sun 20<br>18:00', 'Rearmament', '2 days 7 h',
       '<div class="ts-boosts"><div><b>+500%</b><span>Healing speed</span></div><div><b>\u221230%</b><span>Healing cost</span></div></div>' +

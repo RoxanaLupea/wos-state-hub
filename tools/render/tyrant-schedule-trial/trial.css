@@ -232,3 +232,15 @@
 .ts-pred { grid-template-columns: 1fr; }
 .ts-pred > b { grid-row: auto; }
 .ts-pred .ts-outcomes { grid-column: 1; flex-wrap: wrap; }
+
+/* The folding parts inside the dispatch card use the site's fold; a little room above each. */
+.ts-phase details.ts-part { margin-top: 0.875rem; }
+.ts-phase details.ts-part > .ts-key { margin-top: 0.25rem; }
+/* Healing levels as bars: as tall as the healing speed, the cost under, then the level and the points to reach it. */
+.ts-heal { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; align-items: end; margin-top: 1rem; }
+.ts-heal > span { display: grid; justify-items: center; align-content: end; gap: 0.25rem; }
+.ts-heal em { font-style: normal; font-size: 0.875rem; font-weight: 900; color: var(--section); }
+.ts-heal i { width: 100%; border-radius: 0.375rem 0.375rem 0 0; background: linear-gradient(180deg, var(--section), color-mix(in srgb, var(--section) 20%, transparent)); }
+.ts-heal b { min-height: 1.25rem; font-size: 0.8125rem; font-weight: 800; color: var(--text); }
+.ts-heal strong { font-size: 0.8125rem; font-weight: 800; color: var(--text); }
+.ts-heal small { font-size: 0.75rem; color: var(--text-muted); }

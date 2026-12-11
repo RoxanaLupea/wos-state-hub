@@ -16,7 +16,7 @@ with sync_playwright() as p:
     pg.add_style_tag(path=os.path.join(here, 'trial.css'))
     pg.evaluate(open(os.path.join(here, 'trial.js')).read()); pg.clock.run_for(2500)
     # Open every fold, and let the schedule run its full height instead of scrolling.
-    pg.evaluate("document.querySelectorAll('.ts-closed').forEach(f => f.classList.remove('ts-closed'))")
+    pg.evaluate("document.querySelectorAll('.ts-closed').forEach(f => f.classList.remove('ts-closed')); document.querySelectorAll('.ts-schedule details').forEach(d => d.open = true)")
     pg.add_style_tag(content='.ts-schedule { overflow: visible !important; height: auto !important; max-height: none !important; }')
     height = pg.evaluate("Math.ceil(document.querySelector('.ts-schedule').getBoundingClientRect().bottom) + 40")
     pg.set_viewport_size({'width': 1864, 'height': height}); pg.clock.run_for(500)
