@@ -900,12 +900,20 @@ LIVE 11 Dec 19:4x: Tyrant alliance cards: the tag in the title opens the site's 
      + Alliance and its cards, Fortress pop-up rows and Rewards rows, pickers, Times/Members, the State page's cards:
      ICE now first there).
      Also hers (earlier): a snapshot of the state alliance shortly before reset would be useful.
-  2. Phone swipe on the Tyrant roster between Attendance and the alliance lists: drawn 11 Dec, waiting on her yes
-     (tools/render/tyrant-swipe-trial.py): the SvS phone switch (wordChoice) "Attendance | ICE | DVL" on the + Alliance
-     row, one card at a time, a swipe moves to the next. Also seen: on the phone the list rows' picture shows as a bare
-     letter in the corner, not a tile.
-  3. Her 18 game screenshots of the Tyrant rules and the mobi.gg guide (11 Dec 19:47), for the Plan & Rules page:
-     asked whether now or after the swipe; nothing written from them yet.
+  2. Tyrant pages, her plan (11 Dec 19:59-20:01), being gathered, nothing built: the first tab a SCHEDULE, the site's
+     timeline top to bottom, a card per phase (how long, what to do, when and where), battle day in detail (port,
+     every Spire round, when Dragonite ores and Escorts show up, Dragonite targets per time); the current card a little
+     bigger with a light around it, nothing dimmed. On it too: the map (Capital and the 4 Spires named, our spots
+     marked), what each Spire gives, the Crystal Skills with costs and cooldowns, best practice and instructions; tabs
+     only on the phone. Second tab the state alliances (today's Roster, renamed). The Plan (heroes, who rallies) later,
+     optional. She wants it to discuss with the team on 12 Dec.
+     Facts: data/captures/frostdragon-tyrant.md (game rules from her 18 screenshots; WoSTools skill costs, a guide).
+     Pictures: her 8 (Capital, 4 Spires, Escort, 2 ores) in public/images/frostdragon-tyrant/ (notes/crops.md); the 8
+     skill icons still missing (only in her screenshots).
+     Roster corrections from her (11 Dec 19:49-19:53), for when it is redone: no Last qualified / This time row and no
+     threshold on the cards (cards show power only); Add as the site's add icon (ADD_ICON, edit-button), never "+ Alliance";
+     no segmented switch: swipe as Fortress Season does. The threshold: one number, known when sign-up ends (asked her
+     where; open).
   Also open: what she dislikes in the SvS map's top row (Game view / From above tabs, Export), asked 11 Dec, no answer;
   slow reload on the phone (4 s+), not looked into further.
 
