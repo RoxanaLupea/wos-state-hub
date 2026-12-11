@@ -66,3 +66,4 @@ Follows notes/standards/. This file holds only what is particular to this event.
 - Trivia questions in the game's exact words, two answer tiles each as in game.
 - Folds start closed. Only what she named folds.
 - Instructions (target, spots, battle, gathering) are a separate section, from her Discord instructions post.
+- Phone (her, 11 Dec 23:17): the schedule alone in its tab; the rest (Crystal Skills, the map) each in its own tab, never all in one tab.
