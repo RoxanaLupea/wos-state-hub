@@ -165,6 +165,27 @@ export function fitMapHeight(): void {
   }
 }
 
+// The spot's card sits on the map above the spot tapped (below it when there is no room above), kept inside the map;
+// placed again after every draw and every zoom or drag.
+export function placeSpotCard(): void {
+  for (const card of Array.from(document.querySelectorAll<HTMLElement>('.bt-spot-card'))) {
+    const frame = card.closest<HTMLElement>('.bt-map-frame');
+    const tile = frame?.querySelector<SVGElement>(`[data-bt-tile="${card.dataset.spotCard}"]`);
+    const map = frame?.querySelector<SVGSVGElement>('svg.bt-castle-map');
+    if (!frame || !tile || !map) continue;
+    const place = frame.getBoundingClientRect();
+    const spot = tile.getBoundingClientRect();
+    const edges = map.getBoundingClientRect();
+    const gap = 8;
+    let left = spot.left + spot.width / 2 - card.offsetWidth / 2;
+    left = Math.max(edges.left + gap, Math.min(edges.right - gap - card.offsetWidth, left));
+    let top = spot.top - card.offsetHeight - gap;
+    if (top < edges.top + gap) top = spot.bottom + gap;
+    card.style.left = (left - place.left) + 'px';
+    card.style.top = (top - place.top) + 'px';
+  }
+}
+
 // Names on the castle map, each as big as its spot allows: a short name fills its spot; a longer one shows the
 // nickname battle planners set; else its words go on two lines, or it is written whole and smaller; never cut with "…".
 // The full name shows on hover (Roxanne, 10 Dec: "if we have Izzy or Zike, which are short names, we are gonna make
@@ -368,7 +389,12 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
 }
 
 // The map's tools while a draft is open: who sits where at the time picked, or the areas.
-function mapTools(data: MapData, options: BattleMapOptions, time: number): string {
+// The map's edit tools, as map editors lay them out (Roxanne, 11 Dec: "look like how a real interface looks"): what
+// goes on the one toolbar row (Players | Areas, + Time), what goes under it (the areas' own tools), and the card that
+// opens on the map next to the spot tapped (the player there, their nickname, Lead, Remove, Swap in).
+interface MapTools { toolbar: string; below: string; card: string }
+
+function mapTools(data: MapData, options: BattleMapOptions, time: number): MapTools {
   const mode = pageTabs('bt-map-mode', [['players', 'Players'], ['areas', 'Areas']], options.mode);
   if (options.mode === 'areas') {
     const chips = data.areas.map((area, index) => `<button type="button" class="work-choice${options.brush === area.id ? ' on' : ''}"` +
@@ -388,28 +414,30 @@ function mapTools(data: MapData, options: BattleMapOptions, time: number): strin
         `<div class="bt-tool-line">${SIDES.map(([side, word]) => `<button type="button" class="row-word" data-bt="side|map|${side}">${word}</button>`).join('')}</div>` +
         '<p class="bt-tool-word">Tap spots to add or take them off; a side adds all its spots.</p>';
     }
-    return `<div class="bt-map-tools">${mode}<div class="bt-tool-line">${chips}${addButton('area|map|', 'Area')}</div>${edit}</div>`;
+    return { toolbar: mode, below: `<div class="bt-map-tools"><div class="bt-tool-line">${chips}${addButton('area|map|', 'Area')}</div>${edit}</div>`, card: '' };
   }
   const minutes: number[] = [];
   for (let minute = BATTLE_START + 15; minute < BATTLE_END; minute += 15) if (!data.times.includes(minute)) minutes.push(minute);
   const addTime = `<span class="bt-pick-at"><button type="button" class="bt-add" data-bt="pick|map|time">+ Time</button>` +
     (options.openPick === 'time' ? pickMenu('map', 'time', minutes.map(minute => ({ value: String(minute), label: clock(minute) })), 'bt-time-menu') : '') + '</span>';
-  let spot = '<p class="bt-tool-word">Tap a spot to put a player on it.</p>';
+  let card = '';
   if (options.selectedSpot) {
     const [row, column] = options.selectedSpot.split('-').map(Number);
     const where = `${time}:${options.selectedSpot}`;
     const player = data.playerAt(time, row, column);
     const changed = data.changedAt(time, row, column);
-    spot = `<div class="bt-tool-line"><span class="bt-tool-word">At ${clock(time)}:</span>` +
-      (player ? `<b class="bt-spot-who${player.lead ? ' lead' : ''}">${escapeForPage(player.name)}</b>` +
-        nicknameMarkup(String(player.id ?? ''), true, 'bt-nick', false) +
-        `<button type="button" class="row-word" data-bt="spotlead|map|${where}">${player.lead ? 'Not a lead' : 'Lead'}</button>` +
-        `<button type="button" class="row-word" data-bt="spotempty|map|${where}">Empty</button>` : '') +
-      playerSearchField({ key: 'btspot|' + where, shown: null, placeholder: player ? 'Swap in' : 'Put a player', label: 'Player',
-        className: 'bt-search', fieldClass: 'svs-field' }) +
-      (changed ? `<button type="button" class="row-word" data-bt="spotundo|map|${where}">Undo this change</button>` : '') + '</div>';
+    // Remove clears the name from the spot (Roxanne, 11 Dec: "I need to be able to clear a name from a tile").
+    card = `<div class="bt-spot-card" data-spot-card="${options.selectedSpot}">` +
+      (player ? `<div class="bt-card-line"><b class="bt-spot-who${player.lead ? ' lead' : ''}">${escapeForPage(player.name)}</b>` +
+        nicknameMarkup(String(player.id ?? ''), true, 'bt-nick', false) + '</div>' +
+        `<div class="bt-card-line"><button type="button" class="row-word" data-bt="spotlead|map|${where}">${player.lead ? 'Not a lead' : 'Lead'}</button>` +
+        `<button type="button" class="row-word" data-bt="spotempty|map|${where}">Remove</button>` +
+        (changed ? `<button type="button" class="row-word" data-bt="spotundo|map|${where}">Undo</button>` : '') + '</div>' : '') +
+      `<div class="bt-card-line">${playerSearchField({ key: 'btspot|' + where, shown: null, placeholder: player ? 'Swap in' : 'Put a player',
+        label: 'Player', className: 'bt-search', fieldClass: 'svs-field' })}` +
+      (!player && changed ? `<button type="button" class="row-word" data-bt="spotundo|map|${where}">Undo</button>` : '') + '</div></div>';
   }
-  return `<div class="bt-map-tools">${mode}<div class="bt-tool-line">${addTime}</div>${spot}</div>`;
+  return { toolbar: mode + addTime, below: '', card };
 }
 
 // The rules' icons, drawn (her, 3 Dec: "a pin for location, the sunfire logo for battle rules or a battle
@@ -547,8 +575,10 @@ export function battleMapPage(options: BattleMapOptions): string {
     return `<button type="button" class="bt-snapshot${kind}${time === shown ? ' on' : ''}" data-bt="time|map|${time}">${clock(time)}</button>`;
   }).join('') + '</div>' : '';
   const brushTiles = editing && options.mode === 'areas' ? new Set(data.areas.find(area => area.id === options.brush)?.tiles ?? []) : null;
-  return `<div class="work-page bt-page bt-map-page">${rules}<section class="bt-map">${bar}` +
-    (editing ? mapTools(data, options, shown) : '') +
-    `<div class="bt-map-frame">${mapSvg(data, shown, editing, editing && options.mode === 'players' ? options.selectedSpot : null, brushTiles)}${snapshots}</div>` +
+  const tools = editing ? mapTools(data, options, shown) : null;
+  return `<div class="work-page bt-page bt-map-page">${rules}<section class="bt-map">` +
+    (tools ? `<div class="bt-map-toolbar">${bar}${tools.toolbar}</div>${tools.below}` : bar) +
+    `<div class="bt-map-frame">${mapSvg(data, shown, editing, editing && options.mode === 'players' ? options.selectedSpot : null, brushTiles)}${snapshots}` +
+    `${tools?.card ?? ''}</div>` +
     '</section></div>';
 }
