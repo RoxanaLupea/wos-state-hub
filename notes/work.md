@@ -132,21 +132,12 @@ file whenever something here changes. She tells you what to do next; do only tha
   Lead and Empty are), one element with the profile's (nickname-field.ts); the player search finds a nickname and
   shows it after the name. The map framed as the cards (radius, shadow) with a stronger edge (white 28%, her "a little
   stronger"); its height fitted to the room under it on the page (fitMapHeight), so the edit tools never push it off.
-  IN PROGRESS 11 Dec 05:00, branch map-editor (not live; c07c90de): the map always on columns 5 to 16 (her: "Did you
-  forget that we already established the width?"; "Starting editing a map doesn't change the map size"), rules in a
-  card level with the map (her: "I need a card on the rules"), the map's tools floating in its top corners, a card by
-  the spot tapped (name, nickname, Lead, Remove, Swap in). Her feedback on it, to do next:
-  - a darker band at the top of the map behind the tools, so the words read (her: "add like a darker thing on the top
-    of the map") — in the page's colours, not black;
-  - the spot's pop-up redesigned properly: clear what each part does (her: "why do we have a pop-up thing if we still
-    have to guess");
-  - "Make private" replaced by something clearer, on every drafts row (Fortress too: main.ts fortress plans);
-  - every draft nameable with her own name, all of them (her: "not half a row with my name and draft"): use the
-    Fortress draft picker convention of 9 Dec (main.ts ~1280: the name in a pick, typed in place while editing, the
-    list holds the drafts and + New draft) for the SvS Plan, Map and Rules drafts too (battle-common.ts draftsBar;
-    data/battle-drafts.ts renameDraft exists, unused);
-  - Edit where the site's convention puts it: the open draft's actions at the end of the drafts row (as Fortress), not
-    on a second row in the rules card.
+  LIVE 11 Dec 06:20 (map-editor merged): the map always on columns 5 to 16, the same size editing or not; the rules in
+  a card as tall as the map; the map's tools over its top (a darker band in the page's colour), both drafts rows at the
+  same height; the drafts row as Fortress's (the name in a pick, typed in place while editing, Cancel undoes it; Edit,
+  Private, Publish, Delete on the same row, the name ends in "..." first); Private a choice with the lock (Fortress
+  too); the spot's card: picture, name, nickname, Swap in, Lead tick box, Remove from spot, a cross to close. Rules in
+  notes/standards/maps.md.
   NEXT, her map (notes/pages/map.md): she explains it; nothing built before that.
   WHERE IT STANDS, end of the chat of 10 Dec, 18:50 (read this first; the blocks under it are older).
   LIVE 10 Dec evening (straight to the site): SvS Battle plan sections lit only on battle day; FDT availability asked from a

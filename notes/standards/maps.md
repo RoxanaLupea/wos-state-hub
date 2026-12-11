@@ -36,8 +36,12 @@ The standard for every map on the site: the SvS castle map now, the alliance map
 - Set on the player's profile under the ID, and on the map next to the player on the spot picked (her: "I should be
   able to add one on the map"). The player search finds a nickname and shows it after the name.
 
-## Editing a map (being redone, branch map-editor)
+## Editing a map
 - Follow the site's conventions; never invent controls (her: "if we edit or change something in one way throughout the
   site, then players know where to find it"). Drafts follow the Fortress drafts row: the name in a picker, typed in
   place while editing, the open draft's actions at the row's end.
-- Remove clears a name from a spot. Lead is a choice that is on or off.
+- The drafts row stays one line: the name in its pick, then Edit, Private, Publish, Delete written out; a long name
+  ends in "..." first. Private is a choice with the lock, on every drafts row (Fortress too).
+- The map's tools sit over its top edge, on a darker band in the page's colour, level with the rules' drafts row.
+- The spot's card says what each thing does: picture, name, nickname, Swap in, Lead (a tick box), Remove from spot
+  (clears the name), a cross to close.
