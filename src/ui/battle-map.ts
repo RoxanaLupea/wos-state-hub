@@ -205,9 +205,12 @@ export function fitMapNames(): void {
     if (!drawnWidth) continue;
     const scale = drawnWidth / map.viewBox.baseVal.width;
     const smallest = 0.875 * rootPixels / scale;
-    const biggest = CELL_HEIGHT * 0.36;
+    // A tile's room for a name: a diamond narrows away from its middle, a grid square does not.
+    const square = mapView === 'grid';
+    const biggest = square ? GRID_SIDE * 0.3 : tileHeight() * 0.36;
     // How wide a line can be inside the diamond when its letters reach this far above or below the spot's middle.
-    const roomAt = (reach: number) => CELL_WIDTH * (1 - 2 * reach / CELL_HEIGHT) * 0.9;
+    const roomAt = (reach: number) => square ? (reach * 2 <= GRID_SIDE * 0.9 ? GRID_SIDE * 0.86 : 0)
+      : CELL_WIDTH * (1 - 2 * reach / tileHeight()) * 0.9;
     const texts = Array.from(map.querySelectorAll<SVGTextElement>('text.bt-spot-name'));
     for (const text of texts) {
       const full = text.dataset.full ?? '';
@@ -281,8 +284,31 @@ export function fitMapNames(): void {
   }
 }
 
+// How the map is looked at (Roxanne, 11 Dec: "can we swap the view for the maps? So it turns from the isometric map
+// into a plane from above view, and maybe even rotated. So we have squares"): the game's angle; from above, still
+// turned so a corner points up (square tiles standing on a corner); from above, not turned (a plain grid of squares,
+// rows across, columns down). Only these few functions know the angle.
+export type MapView = 'game' | 'above' | 'grid';
+let mapView: MapView = 'game';
+export function setMapView(view: MapView): void {
+  mapView = view;
+}
+// A grid tile's side: the same area as a turned square tile, so the whole map is the same size either way.
+const GRID_SIDE = CELL_WIDTH / Math.SQRT2;
+// How tall a tile is drawn: squashed at the game's angle, a full square from above.
+function tileHeight(): number {
+  return mapView === 'game' ? CELL_HEIGHT : CELL_WIDTH;
+}
+function mapWidth(): number {
+  return mapView === 'grid' ? GRID_SIDE * SPOTS_PER_SIDE : CELL_WIDTH * SPOTS_PER_SIDE;
+}
+function mapHeight(): number {
+  return mapView === 'grid' ? GRID_SIDE * SPOTS_PER_SIDE : tileHeight() * SPOTS_PER_SIDE;
+}
+
 function corner(row: number, column: number): [number, number] {
-  return [SPOTS_PER_SIDE * CELL_WIDTH / 2 + (column - row) * CELL_WIDTH / 2, (column + row) * CELL_HEIGHT / 2];
+  if (mapView === 'grid') return [column * GRID_SIDE, row * GRID_SIDE];
+  return [SPOTS_PER_SIDE * CELL_WIDTH / 2 + (column - row) * CELL_WIDTH / 2, (column + row) * tileHeight() / 2];
 }
 
 function diamond(row: number, column: number, size = 1): string {
@@ -339,10 +365,11 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
   // the spots behind them, where names go (Roxanne, 10 Dec: "let's not cover our tiles").
   const standing = (row: number, column: number, size: number, picture: string, heightToWidth: number, fit: number) => {
     const [x, y] = centre(row, column, size);
-    const width = CELL_WIDTH * size * fit;
+    const width = (mapView === 'grid' ? GRID_SIDE * 1.2 : CELL_WIDTH) * size * fit;
     const height = width * heightToWidth;
-    // The base is drawn at the game's angle, so its middle sits half its own height above the picture's bottom.
-    const bottom = y + width / TILE_WIDTH_TO_HEIGHT / 2;
+    // The base is drawn at the game's angle, so its middle sits half its own height above the picture's bottom; seen
+    // from above the picture stands upright on the spot's middle, as a symbol.
+    const bottom = mapView === 'game' ? y + width / TILE_WIDTH_TO_HEIGHT / 2 : y + height / 2;
     return { y, markup: `<image href="${imageUrl(picture)}" x="${(x - width / 2).toFixed(1)}" y="${(bottom - height).toFixed(1)}"` +
       ` width="${width.toFixed(1)}" height="${height.toFixed(1)}" pointer-events="none"/>` };
   };
@@ -375,8 +402,8 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
         `${escapeForPage(area.label)}</text>`);
     }
   }
-  const width = CELL_WIDTH * SPOTS_PER_SIDE;
-  const height = CELL_HEIGHT * SPOTS_PER_SIDE;
+  const width = mapWidth();
+  const height = mapHeight();
   // The ground texture over the whole rectangle, outside the planned spots too (Roxanne, 10 Dec: "We are gonna have the
   // texture that I sent you over all of this ... in rectangle"); her picture is 2048 square, laid at half size.
   // The label behind a name: a light, slightly see-through box with crisp rounded corners and the name dark on it, so it
