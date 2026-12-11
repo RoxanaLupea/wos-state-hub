@@ -891,7 +891,16 @@ LIVE 11 Dec 19:4x: Tyrant alliance cards: the tag in the title opens the site's 
   picks stay) or "Remove alliance" (its picks go with it); the card in the event colour (tint, tag, power, lines under
   Combatants/Fillers); lists strongest first. One alliance: 9 + 7 columns, each list on two halves of 3 with 1 between,
   filled left, right. Two alliances: 9 + 3.5 + 3.5, one list each.
-  Next: the phone swipe Attendance <-> alliance lists, drawn for her first.
+  Next, in this order:
+  1. Alliance order for every alliance list (her, 11 Dec 19:38): "First are state alliances. ICE is marked as a state
+     alliance ... Then all the main alliances, then academies, then those who are not even academies. This is how we
+     are going to prioritize every alliance list." Checked 11 Dec: the database has no state-alliance mark (alliances
+     has is_main and main_alliance_id only; ICE: not main, no main alliance, in_nap false; results.state_alliance_id
+     is empty; settings has none). Needs her word on how ICE gets marked before building; then the order goes into one
+     shared function used by every list (Tyrant tags, + Alliance, Fortress pop-up, pickers, Members).
+  2. Phone swipe on the Tyrant roster between Attendance and the alliance lists: draw it for her first.
+  Also open: what she dislikes in the SvS map's top row (Game view / From above tabs, Export), asked 11 Dec, no answer;
+  slow reload on the phone (4 s+), not looked into further.
 
 ## To discuss later (her, 11 Dec: "I'll put it in the notes and we'll discuss it later")
 
