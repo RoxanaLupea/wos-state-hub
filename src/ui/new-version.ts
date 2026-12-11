@@ -10,7 +10,8 @@ const RELOAD_ICON = '<svg class="edit-icon" viewBox="0 0 24 24" aria-hidden="tru
   '<g fill="none" stroke="url(#reload-icon-colour)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
   '<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.5 3.5v5h-5"/></g></svg>';
 
-const CHECK_EVERY_MINUTES = 5;
+// Every minute (her yes, 12 Dec): the notice comes about a minute after a build is live.
+const CHECK_EVERY_MINUTES = 1;
 
 export function watchForNewVersion(isEditing: () => boolean): void {
   const ownVersion = String(import.meta.env.VITE_SITE_VERSION ?? '');
