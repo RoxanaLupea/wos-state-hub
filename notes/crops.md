@@ -311,3 +311,5 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
   kept around the crystal's glow cleared with tools/images/clear-dark-halo.py (top 32%). Still wrong: the dark gaps
   between the wings and the statue went partly see-through (specks on a light background, hardly seen on the site's
   dark one).
+
+- items/chief-chest.png: her clean Chief Chest (11 Dec 23:29, on black), cut once with tools/images/cut-on-black.py; no flaw seen. Original: screenshots branch her-pictures/frostdragon-tyrant/2026-12-11-chief-chest.jpg.
