@@ -904,7 +904,15 @@ LIVE 11 Dec 19:4x: Tyrant alliance cards: the tag in the title opens the site's 
      src/ui/tyrant-schedule.ts (+ .css), built from the trial; dates and the lit phase from the run's start. Her decisions
      for it: notes/events/frostdragon-tyrant.md "Schedule tab". Phone: Schedule, Crystal Skills and Map tabs (phone only). Chief Chest
      picture in. Still open: battle part not reviewed by her; Champions' Eve points should come from the site's own data
-     (16 rows, incl. 38); the instructions section (her Discord post); the map's spots are made up; "Where we go" uses "we".
+     (16 rows, incl. 38); the instructions section (her Discord post); "Where we go" uses "we".
+  12 Dec (on the preview): Plan and Rules tabs gone for Tyrant; the Schedule's phone edge 0.5rem (as Calendar, Fortress);
+  new-version check every minute (live). Map placing built like SvS (her yes): drafts (battle_drafts part 'tyrant-map',
+  added on the live database), tap a building's side or an empty spot, pick our alliance or type another state's tag;
+  circles drag. Export not built. Waiting: her check of placing on the preview.
+  Tabs decided (12 Dec): the event becomes three tabs — the battle-week tab (schedule left, instructions middle, map right;
+  name not found yet: not Battle, Plan, Schedule, Briefing, Orders), Line-up (availability + the selected alliances),
+  Info (chests, alliance levels and rewards, Champions' Eve trivia; Crystal Skills likely there). Then the schedule is
+  cleaned up and reorganised.
      Earlier plan, her words (11 Dec 19:59-20:01): the first tab a SCHEDULE, the site's
      timeline top to bottom, a card per phase (how long, what to do, when and where), battle day in detail (port,
      every Spire round, when Dragonite ores and Escorts show up, Dragonite targets per time); the current card a little
