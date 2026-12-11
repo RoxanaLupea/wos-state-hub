@@ -814,6 +814,11 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 ## Next, when she says (her decisions already taken)
 
+- Aina (DVL) and Molly (TOP) plan battles (her, 11 Dec: "these two people should be able to plan at state level and
+  their own alliances for sure"). Neither is on the site yet. Every account of theirs is theirs; we see their main when
+  they link one. Game accounts found 11 Dec: Aina 252209341 Aina（猫）, 493442984 REI x aina x (DVL); Molly 217499513
+  molly, 339518222 ᵐᵒˡˡʸ, 779194721 baby molly, 766496190 tiny molly (TOP). When they sign up: battle planner role and
+  their alliance's manager role.
 - Armament and Officer Project, ask her (3 Dec: "next time I'll see them on or you estimate them, tell me to check if
   they're on and what version of each we have"): estimated Officer Project 9 Dec (Wed), Armament 11 Dec (Fri),
   Officer Project 13 Dec (Sun). From 9 Dec, ask her at the start of the chat.
