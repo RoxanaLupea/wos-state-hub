@@ -244,3 +244,24 @@
 .ts-heal b { min-height: 1.25rem; font-size: 0.8125rem; font-weight: 800; color: var(--text); }
 .ts-heal strong { font-size: 0.8125rem; font-weight: 800; color: var(--text); }
 .ts-heal small { font-size: 0.75rem; color: var(--text-muted); }
+
+/* Categories inside a card: uppercase in the section colour, the blue chevron after; no lines, no indent. */
+.ts-phase details.ts-part { margin-top: 1rem; }
+.ts-phase details.ts-part > summary { list-style: none; display: flex; align-items: center; gap: 0.5rem; padding: 0; cursor: pointer;
+  font-size: 0.875rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--section); }
+.ts-phase details.ts-part > summary::-webkit-details-marker { display: none; }
+.ts-phase details.ts-part > summary .chev { width: 0.875rem; height: 0.875rem; color: var(--section); transform: none; }
+.ts-phase details.ts-part[open] > summary .chev { transform: rotate(180deg); }
+.ts-pred + .ts-pred { border-top: 0; padding-top: 0; }
+.ts-pred { margin-top: 0.625rem; }
+.ts-bet, .ts-pred .ts-outcomes { display: flex; align-items: center; gap: 0.5rem; margin: 0.25rem 0 0; font-size: 0.8125rem; color: var(--text-muted); }
+.ts-bet > span, .ts-pred .ts-outcomes > span { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 1rem; font-weight: 900; color: var(--text); }
+.ts-pred .ts-outcomes > span { margin-right: 0.75rem; }
+.ts-right, .ts-wrong { width: 1.125rem; height: 1.125rem; flex: none; }
+.ts-right { color: #B8E6A8; }
+.ts-wrong { color: var(--danger); }
+.ts-mark { display: inline-block; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: color-mix(in srgb, var(--section) 45%, transparent); box-shadow: inset 0 0 0 1px var(--section); }
+.ts-points { margin-top: 0.5rem; }
+/* The points rows inside Champions' Eve: no line above the first row. */
+.ts-points { border-top: 0; padding-top: 0; }
+.ts-points > .points-row:first-child { border-top: 0; }

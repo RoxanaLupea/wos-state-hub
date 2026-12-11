@@ -6,6 +6,9 @@
   const pic = (name, small) => `<img src="${img(name)}" alt=""${small ? ' class="ts-small"' : ''}>`;
   // A card folds like the profile's parts (fold-title and its chevron): closed, it shows its main line; open, everything.
   const chevron = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const mark = '<i class="ts-mark" title="Dragonmarks"></i>';
+  const right = '<svg class="ts-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const wrong = '<svg class="ts-wrong" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
   const phase = (when, name, length, body, now = false, extra = '', more = '') => {
     return `<section class="ts-phase${now ? ' ts-now' : ''} ${extra}${body || more ? '' : ' ts-bare'}"><div class="ts-when">${when}</div>` +
       `<h3>${name}${length ? `<span>${length}</span>` : ''}${more ? chevron : ''}</h3>${body}${more ? `<div class="ts-more">${more}</div>` : ''}</section>`; };
@@ -55,32 +58,33 @@
     phase('Wed 16<br>00:00', 'Combatant dispatch', '2 days',
       '<div class="ts-key">Join the alliance <em>before Thursday’s reset</em>.</div>' +
       '<div class="ts-sub">Our leaders pick the 60 members who fight in the battle.</div>' +
-      '<details class="points-list ts-part" open><summary>Championship Prediction</summary>' +
-      '<div class="ts-pred"><b>Tyrant prediction</b><span>Bet 1,000 Dragonmarks on each of up to 3 alliances.</span>' +
-      '<div class="ts-outcomes"><span>Right<em>10,000</em>Dragonmarks</span><span>Wrong<em>500</em>back</span></div></div>' +
-      '<div class="ts-pred"><b>Trivia</b><span>Five questions about the battle, free to answer.</span>' +
-      '<div class="ts-outcomes"><span>Right<em>1,000</em>Dragonmarks each</span></div></div>' +
+      '<details class="ts-part" open><summary>Championship Prediction' + chevron + '</summary>' +
+      '<div class="ts-pred"><b>Tyrant prediction</b>' +
+        '<p class="ts-bet"><span>' + mark + '1K</span>each, up to 3 alliances</p>' +
+        '<p class="ts-outcomes">' + right + '<span>' + mark + '10K</span>' + wrong + '<span>' + mark + '500</span></p></div>' +
+      '<div class="ts-pred"><b>Trivia</b>' +
+        '<p class="ts-outcomes">' + right + '<span>' + mark + '1K</span>each answer</p></div>' +
       '<div class="ts-trivia">' + [['How long will the Frostdragon Tyrant in your Zone occupy the Capital?', '≤ 2.5 hours', '> 2.5 hours'],
         ['Will the first Chief to occupy the Capital of your Zone be the Frostdragon Tyrant in the end?', 'Yes', 'No'],
         ['How many enemy troops will the deadliest Chief defeat in your Frostdragon Tyrant zone?', '≤ 100M', '> 100M'],
         ['What will be the longest single-occupation of a Capital by a Frostdragon Tyrant across all Zones?', '≤ 0.5 hour', '> 0.5 hour'],
         ['What will be the shortest occupation of a Capital by a Frostdragon Tyrant across all Zones?', '≤ 1.5 hours', '> 1.5 hours']]
         .map(([question, one, two]) => `<div class="ts-q"><span>${question}</span><p><i>${one}</i><i>${two}</i></p></div>`).join('') + '</div></details>' +
-      '<details class="points-list ts-part" open><summary>Champions’ Eve</summary>' +
+      '<details class="ts-part" open><summary>Champions’ Eve' + chevron + '</summary>' +
       '<div class="ts-key">Open your Chief Chests in ICE <em>before Saturday’s reset</em>.</div>' +
       '<div class="ts-sub">Each chest adds 50 points to the alliance it is opened in, and the alliance’s points raise our healing in the battle.</div>' +
       // The game's tasks (her picture, 11 Dec 21:29): a chest for every 20,000 personal points.
-      '<details class="points-list"><summary>Points (15)</summary>' +
+      '<div class="points-list ts-points">' +
         [['Gather 1,000 Meat in the Wilderness', '1'], ['Gather 1,000 Wood in the Wilderness', '1'], ['Gather 200 Coal in the Wilderness', '1'],
          ['Gather 50 Iron in the Wilderness', '1'], ...[1, 1, 2, 3, 4, 7, 10, 14, 18, 24, 30].map((points, level) => [`Train 1 Lv. ${level + 1} Troop`, String(points)])]
         .map(([task, points]) => `<div class="points-row"><span>${task}</span><span class="points-value">${points}</span></div>`).join('') +
-        '<p class="points-note">A Chief Chest for every 20,000 points. Promoting troops earns the difference between the levels.</p></details>' +
+        '<p class="points-note">A Chief Chest for every 20,000 points. Promoting troops earns the difference between the levels.</p></div>' +
       // The levels as a graphic: a bar per level, as tall as its healing speed; its cost cut under it; the alliance points to reach it.
       '<div class="ts-heal">' + [['2', 100, '', '50K'], ['3', 100, '−10%', '100K'], ['4', 150, '−10%', '150K'], ['5', 150, '−20%', '200K'], ['6', 200, '−30%', '250K']]
         .map(([level, speed, cost, points]) => `<span><em>+${speed}%</em><i style="height:${speed / 200 * 4.5}rem"></i><b>${cost}</b><strong>Lv. ${level}</strong><small>${points}</small></span>`).join('') +
       '</div></details>') +
     phase('Fri 18<br>00:00', 'Eve of battle', '2 days 11 h',
-      '<div class="ts-key">Last chance for predictions: they close <em>when the battle starts</em>.</div>') +
+      '<div class="ts-key">Open your last Chief Chests in ICE <em>before Saturday\u2019s reset</em>.</div>') +
     phase('Sun 20<br>11:00', 'Battle', '7 hours', '', true) + steps.join('') +
     phase('Sun 20<br>18:00', 'Rearmament', '2 days 7 h',
       '<div class="ts-boosts"><div><b>+500%</b><span>Healing speed</span></div><div><b>\u221230%</b><span>Healing cost</span></div></div>' +
