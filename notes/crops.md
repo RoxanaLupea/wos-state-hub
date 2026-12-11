@@ -305,5 +305,5 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
   2026-12-11-skill-*.jpg), cut off black with cut-on-white.py, 512 wide, the white frame kept. Named by matching them to
   the game's Crystal Skills tab: dragonblood-ward (drop with cross), dragonbone-shackle (cage), wyrmbreath-hold (castle
   in flames), dragonscale-aegis (scale shield), drakecrest-banner (banner), swift-emberwing (wing), dragonclaw-rupture
-  (claw with crystal), dragonic-revival (glowing dragon). To check: dragonblood-ward keeps a dark shadow along its
-  frame's right and bottom edge (in her picture), not cut away.
+  (claw with crystal), dragonic-revival (glowing dragon). dragonblood-ward retouched on her word (11 Dec): the dark shadow
+  outside its frame cleared with tools/images/clip-to-frame.py.
