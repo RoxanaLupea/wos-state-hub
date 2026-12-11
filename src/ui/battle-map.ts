@@ -289,9 +289,17 @@ export function fitMapNames(): void {
 // turned so a corner points up (square tiles standing on a corner); from above, not turned (a plain grid of squares,
 // rows across, columns down). Only these few functions know the angle.
 export type MapView = 'game' | 'above' | 'grid';
-let mapView: MapView = 'game';
-export function setMapView(view: MapView): void {
+// The view each person last picked, kept in their browser (Roxanne, 11 Dec: "I want a switch").
+const VIEW_KEPT = 'state-hub:map-view';
+let mapView: MapView = (() => {
+  try { return localStorage.getItem(VIEW_KEPT) === 'grid' ? 'grid' : 'game'; } catch { return 'game'; }
+})();
+export function setMapView(view: MapView, keep = false): void {
   mapView = view;
+  if (keep) { try { localStorage.setItem(VIEW_KEPT, view); } catch { /* the browser keeps nothing: the view lasts the visit */ } }
+}
+export function shownMapView(): MapView {
+  return mapView;
 }
 // A grid tile's side: the same area as a turned square tile, so the whole map is the same size either way.
 const GRID_SIDE = CELL_WIDTH / Math.SQRT2;
@@ -601,6 +609,119 @@ export function shownTime(content: DraftContent, options: { time: number | null;
   return options.time !== null && times.includes(options.time) ? options.time : now ?? times[0];
 }
 
+// The map's own tools for anyone looking at it: the game's view or the view from above, side by side as the site's
+// other two-way choices (Roxanne, 11 Dec: "I want a switch"), and Export, a picture of the map as it is shown, in the
+// view shown, without any tool on it ("If I make an export from one view, that's what is gonna export").
+function viewTools(): string {
+  const view = (value: MapView, word: string) => `<button type="button" aria-pressed="${mapView === value}"` +
+    (mapView === value ? '' : ` data-bt="mapview|map|${value}"`) + `>${word}</button>`;
+  return '<div class="bt-view-tools"><div class="segmented time-switch prediction-pair" role="group" aria-label="View">' +
+    view('game', 'Game view') + view('grid', 'From above') + '</div>' +
+    `<button type="button" class="row-word bt-export" data-bt="export|map|">${EXPORT_ICON}<span>Export</span></button></div>`;
+}
+
+const EXPORT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14" fill="none"' +
+  ' stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+// The properties a map's drawing takes from the site's styles; a picture of it carries them written on each element,
+// since a picture is drawn without the site's styles.
+const DRAWN_STYLES = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-opacity', 'stroke-linejoin', 'paint-order', 'opacity',
+  'font-family', 'font-size', 'font-weight', 'font-stretch', 'letter-spacing', 'text-anchor', 'dominant-baseline', 'display', 'visibility'];
+
+// A file turned into text a picture can carry (a data address).
+async function asDataAddress(address: string): Promise<string> {
+  const response = await fetch(address);
+  const blob = await response.blob();
+  return await new Promise(resolve => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.readAsDataURL(blob);
+  });
+}
+
+// The site's name font (Roboto) carried in the picture, so the names look as on the site.
+async function nameFontRules(): Promise<string> {
+  try {
+    const sheet = document.querySelector<HTMLLinkElement>('link[href*="fonts.googleapis.com/css2"]');
+    if (!sheet) return '';
+    const rules = await (await fetch(sheet.href)).text();
+    const roboto = rules.split('@font-face').filter(rule => rule.includes("'Roboto'") && /U\+0000-00FF/.test(rule));
+    const carried: string[] = [];
+    for (const rule of roboto) {
+      const address = /url\(([^)]+)\)/.exec(rule)?.[1];
+      if (address) carried.push('@font-face' + rule.replace(address, await asDataAddress(address)));
+    }
+    return carried.join('\n');
+  } catch {
+    return '';
+  }
+}
+
+// A picture (PNG) of the map in the view shown, the whole map at the time shown, without tools, the spot picked or the
+// edit outlines; saved, or offered to the phone's share menu (Discord among them).
+export async function exportMap(options: BattleMapOptions): Promise<void> {
+  const content = contentOf(options.map) ?? {};
+  const data = mapOf(content, options.allianceColour, options.theirState, options.ourState);
+  const shown = shownTime(content, options, false);
+  // Drawn out of sight at a large size, so the names are fitted to it as on a big screen.
+  const holder = document.createElement('div');
+  holder.style.cssText = 'position: fixed; left: -20000px; top: 0; width: 2400px; pointer-events: none;';
+  holder.innerHTML = mapSvg(data, shown, false, null, null);
+  document.body.appendChild(holder);
+  try {
+    const drawn = holder.querySelector<SVGSVGElement>('svg.bt-castle-map');
+    if (!drawn) return;
+    drawn.removeAttribute('data-pan-key');
+    drawn.style.cssText = 'width: 2400px; height: auto; max-height: none; border: none; border-radius: 0; box-shadow: none;';
+    fitMapNames();
+    const picture = drawn.cloneNode(true) as SVGSVGElement;
+    const originals = Array.from(drawn.querySelectorAll<SVGElement>('*'));
+    Array.from(picture.querySelectorAll<SVGElement>('*')).forEach((element, index) => {
+      const computed = getComputedStyle(originals[index]);
+      const style = DRAWN_STYLES.map(name => `${name}: ${computed.getPropertyValue(name)}`).join('; ');
+      element.setAttribute('style', style + '; ' + (element.getAttribute('style') ?? ''));
+    });
+    for (const image of Array.from(picture.querySelectorAll('image'))) {
+      const address = image.getAttribute('href');
+      if (address && !address.startsWith('data:')) image.setAttribute('href', await asDataAddress(address));
+    }
+    const fonts = await nameFontRules();
+    if (fonts) picture.insertAdjacentHTML('afterbegin', `<style>${fonts}</style>`);
+    const box = drawn.viewBox.baseVal;
+    const width = 2400;
+    const height = Math.round(width * box.height / box.width);
+    picture.setAttribute('width', String(width));
+    picture.setAttribute('height', String(height));
+    picture.setAttribute('style', '');
+    const text = new XMLSerializer().serializeToString(picture);
+    const image = new Image();
+    await new Promise<void>((resolve, reject) => {
+      image.onload = () => resolve();
+      image.onerror = () => reject(new Error('The map could not be drawn as a picture.'));
+      image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(text);
+    });
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    canvas.getContext('2d')?.drawImage(image, 0, 0, width, height);
+    const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) return;
+    const name = `SvS map ${mapView === 'grid' ? 'from above' : 'game view'} ${clock(shown).replace(':', '')}.png`;
+    const file = new File([blob], name, { type: 'image/png' });
+    // A phone offers its share menu; a computer saves the file.
+    if (navigator.canShare?.({ files: [file] }) && matchMedia('(pointer: coarse)').matches) {
+      try { await navigator.share({ files: [file] }); return; } catch { /* closed without sharing: save it instead */ }
+    }
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+  } finally {
+    holder.remove();
+  }
+}
+
 // Event > Rules (her, 3 Dec: the page is named Rules, "and the location is there too for now"): the SvS rules
 // on the left, the map on the right, always there, empty until one is published.
 export function battleMapPage(options: BattleMapOptions): string {
@@ -624,6 +745,6 @@ export function battleMapPage(options: BattleMapOptions): string {
   return `<div class="work-page bt-page bt-map-page">${rules}<section class="bt-map">` +
     `${tools?.below ?? ''}<div class="bt-map-frame">` +
     `${mapSvg(data, shown, editing, editing && options.mode === 'players' ? options.selectedSpot : null, brushTiles)}` +
-    `<div class="bt-map-toolbar">${bar}${tools?.toolbar ?? ''}${snapshots}</div>${tools?.card ?? ''}</div>` +
+    `<div class="bt-map-toolbar">${bar}${tools?.toolbar ?? ''}${snapshots}${viewTools()}</div>${tools?.card ?? ''}</div>` +
     '</section></div>';
 }

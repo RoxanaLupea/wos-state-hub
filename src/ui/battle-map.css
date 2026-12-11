@@ -160,3 +160,9 @@
   /* The spot's card under the map, not over it: the map is too small to hold it. */
   .bt-map-frame > .bt-spot-card { position: static; width: auto; margin-top: 0.75rem; }
 }
+
+/* The map's view switch and Export, at the toolbar's end before the draft's actions (battle-map.ts viewTools). */
+.bt-view-tools { display: flex; align-items: center; gap: 1rem; order: 8; margin-left: auto; pointer-events: auto; }
+.bt-map-toolbar .bt-draft-acts { margin-left: 0 !important; }
+.bt-export { display: inline-flex; align-items: center; gap: 0.3125rem; }
+.bt-export svg { width: 1rem; height: 1rem; }
