@@ -115,7 +115,10 @@
    next to the spot tapped (placeSpotCard). */
 /* The rules in a card, the site's card, starting level with the map (Roxanne, 11 Dec: "if we are using a map here, I
    need a card on the rules"); its draft bar is its first row. */
-.bt-rules.glass { padding: 1rem 1.25rem 1.25rem; align-self: start; }
+/* As tall as the map beside it; longer rules scroll inside the card (Roxanne, 11 Dec: "make the panel the same
+   height"). */
+.bt-rules.glass { padding: 1rem 1.25rem 1.25rem; align-self: stretch; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+@media (min-width: 1000px) { .bt-map-page { align-items: start; } .bt-map-page > .bt-rules.glass { height: var(--map-height, auto); } }
 /* The map's tools over the map's top edge, in its corners where there are no tiles. */
 .bt-map-frame > .bt-map-toolbar { position: absolute; z-index: 4; top: 0.5rem; left: 1rem; right: 1rem; margin: 0; pointer-events: none; }
 .bt-map-frame > .bt-map-toolbar > *, .bt-map-frame > .bt-map-toolbar .bt-drafts > * { pointer-events: auto; }

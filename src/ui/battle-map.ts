@@ -152,6 +152,15 @@ function wordStarts(letters: string[]): number[] {
   return starts;
 }
 
+// The rules' card as tall as the map beside it (Roxanne, 11 Dec: "make the panel the same height"). Run after every
+// draw and when the window changes size.
+export function matchRulesToMap(): void {
+  for (const page of Array.from(document.querySelectorAll<HTMLElement>('.bt-map-page'))) {
+    const map = page.querySelector<SVGSVGElement>('svg.bt-castle-map');
+    if (map) page.style.setProperty('--map-height', map.getBoundingClientRect().height + 'px');
+  }
+}
+
 // The spot's card sits on the map above the spot tapped (below it when there is no room above), kept inside the map;
 // placed again after every draw and every zoom or drag.
 export function placeSpotCard(): void {

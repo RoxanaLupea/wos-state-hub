@@ -2,6 +2,12 @@
 .bt-drafts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 1.375rem; }
 /* The open draft's actions at the row's end, as on Fortress. */
 .bt-drafts .bt-draft-acts { display: flex; align-items: center; gap: 0.375rem 1rem; margin-left: auto; }
+/* One row always (Roxanne, 11 Dec: "I'm sure they can fit"): the actions keep their words; a long draft name ends in
+   "..." before anything moves to a second row. */
+.bt-drafts:has(> .fp-draft-pick-at) { flex-wrap: nowrap; column-gap: 0.75rem; }
+.bt-drafts > .fp-draft-pick-at { flex: 0 1 auto; min-width: 0; }
+.bt-drafts > .bt-draft-acts { flex: none; gap: 0.75rem; }
+.bt-drafts .fp-draft-pick { max-width: 100%; }
 .bt-private > span { display: inline-flex; align-items: center; gap: 0.3125rem; }
 .bt-private svg { width: 0.8125rem; height: 0.8125rem; }
 .bt-drafts .work-choice > span { display: inline-flex; align-items: center; gap: 0.3125rem; }
@@ -49,3 +55,4 @@
 .bt-logo { width: 1.125rem; height: 1.125rem; object-fit: contain; flex: none; }
 .bt-typed-field { width: 6.5em; }
 .bt-page-tabs { margin: 0 0 0.25rem; }
+
