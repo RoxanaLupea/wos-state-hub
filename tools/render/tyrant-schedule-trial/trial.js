@@ -6,39 +6,46 @@
   const pic = (name, small) => `<img src="${img(name)}" alt=""${small ? ' class="ts-small"' : ''}>`;
   const phase = (when, name, length, body, now = false) =>
     `<section class="ts-phase${now ? ' ts-now' : ''}"><div class="ts-when">${when}</div><h3>${name}<span>${length}</span></h3>${body}</section>`;
-  const deadline = (label, day, time) => `<div class="ts-deadline"><small>${label}</small><b>${day} ${time}<i>UTC</i></b></div>`;
-  const spires = '<span class="ts-spires4">' + pic('shield-spire') + pic('blade-spire') + pic('dragonbane-spire') + pic('life-spire') + '</span>';
-  const spireRow = pic('shield-spire') + pic('blade-spire') + pic('dragonbane-spire') + pic('life-spire');
-  const mark = (minute, name, amount) => `<span class="ts-mark" style="left:${minute / 60 * 100}%">${pic(name)}${amount}</span>`;
-  const nowHour = 12, nowMinute = 40;
-  const notes = {
-    11: 'Enter at a random spot. 11:05 preparation over',
-    12: '<em>Capital opens.</em> Escorts come, Ores from 12:15',
-    13: 'Target ' + pic('skills/dragonblood-ward') + '<em>40,000</em> Dragonblood Ward',
-    14: 'Target ' + pic('skills/drakecrest-banner') + '<em>50,000</em> Drakecrest Banner',
-    17: '<em>Capital closes.</em> No more skills. Battlefield closes 18:00' };
-  const hour = h => {
-    const now = h === nowHour ? `<span class="ts-nowline" style="left:${nowMinute / 60 * 100}%"></span>` : '';
-    const first = h === 12;
-    const lane = h >= 12 ? '<div class="ts-lane">' + mark(0, 'frostdragon-escort', first ? '300' : '') + mark(15, 'dragonite-ore-small', first ? '600 / 1,200' : '') +
-      mark(30, 'frostdragon-escort', '') + mark(45, 'dragonite-ore-small', '') + '</div>' : '';
-    return `<div class="ts-hour${h === nowHour ? ' ts-hour-now' : ''}"><b>${h}:00</b><div class="ts-trackwrap"><div class="ts-track">` +
-      `<div class="ts-open">${spireRow}<span>Round ${h - 10}</span></div><div class="ts-closed">protected</div>${now}</div>${lane}</div>` +
-      `<span class="ts-cap-lane${h >= 12 && h < 17 ? '' : ' off'}">${pic('capital')}</span><div class="ts-hour-note">${notes[h] || ''}</div></div>`;
-  };
-  const battle = '<div class="ts-hours">' + [11, 12, 13, 14, 15, 16, 17].map(hour).join('') + '</div>';
-  const schedule = '<div class="ts-col ts-schedule"><div class="ts-line">' +
+  const glyph = path => `<span class="ts-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`;
+  const enter = glyph('<path d="M10 17l5-5-5-5M15 12H3M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/>');
+  const move = glyph('<path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>');
+  const flag = glyph('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>');
+  const four = pic('shield-spire');
+  // Battle day, Sun 20. Shot at 12:40: the moment now is the 12:30 Escorts.
+  const moment = (time, icon, title, line = '', cls = '') => `<div class="ts-moment ${cls}"><b>${time}</b>${icon}<div><strong>${title}</strong>${line ? `<small>${line}</small>` : ''}</div></div>`;
+  const battle = '<div class="ts-moments">' +
+    moment('11:00', enter, 'Teleport in', 'You land at a random spot') +
+    moment('11:05', move, 'Move to our spots', 'Teleporting is open; we have until 12:00') +
+    moment('12:00', pic('capital'), 'Capital opens', 'Rallies on the Capital start', 'ts-big') +
+    moment('', four, 'Spires open: round 1') +
+    moment('', pic('frostdragon-escort'), 'Escorts appear', '<em>300</em> Dragonite each') +
+    moment('12:15', pic('dragonite-ore-large'), 'Dragonite appears', 'Ores of <em>600</em> and <em>1,200</em>') +
+    moment('12:30', pic('frostdragon-escort'), 'Escorts again', '', 'ts-moment-now') +
+    moment('12:45', pic('dragonite-ore-large'), 'Dragonite again') +
+    moment('13:00', four, 'Spires: round 2', 'Escorts and Dragonite keep coming every 30 min') +
+    moment('14:00', four, 'Spires: round 3') +
+    moment('15:00', four, 'Spires: round 4') +
+    moment('16:00', four, 'Spires: round 5') +
+    moment('17:00', pic('capital'), 'Capital closes', 'No more Crystal Skills', 'ts-big') +
+    moment('18:00', flag, 'Battlefield closes') + '</div>';
+  const before = '<div class="ts-line ts-ends">' +
     phase('Mon 14<br>00:00', 'Alliance sign-up', '2 days',
-      '<p>Everyone who wants to fight must be in the alliance before reset. Whoever isn\u2019t there by then can\u2019t be picked as a combatant.</p>' +
-      deadline('In the alliance by', 'Tue', '24:00')) +
+      '<div class="ts-key">In the alliance <em>before Tuesday\u2019s reset</em></div>' +
+      '<div class="ts-sub"><b>Tue 24:00 UTC.</b> Join later and you can\u2019t be picked to fight.</div>') +
     phase('Wed 16<br>00:00', 'Combatant dispatch', '2 days',
-      '<p>R4s pick up to 60 combatants. Stay in the alliance through Thursday\u2019s reset.</p>' + deadline('Still in by', 'Thu', '24:00')) +
-    phase('Fri 18<br>00:00', 'Eve of battle', '2 days 11 h', '<p>Rosters are set. Predictions open.</p>') +
-    phase('Sun 20<br>11:00', 'Battle', '7 h', battle, true) +
+      '<div class="ts-key">Back in the alliance <em>a few hours before Thursday\u2019s reset</em></div>' +
+      '<div class="ts-sub">So we can register you. Reset is <b>Thu 24:00 UTC</b>.</div>') +
+    phase('Fri 18<br>00:00', 'Predictions', 'until Sun 11:00',
+      '<div class="ts-pred"><b>Tyrant</b><span>Back up to 3 alliances, <em>1,000</em> Dragonmarks each.</span>' +
+      '<span>Right: <em>10,000</em>. Wrong: <em>500</em> back.</span></div>' +
+      '<div class="ts-pred"><b>Trivia</b><span>5 free questions.</span><span><em>1,000</em> Dragonmarks for each right answer.</span></div>') +
+    phase('Sun 20<br>11:00', 'Battle', '7 hours', '<div class="ts-key">Sunday <em>11:00 to 18:00 UTC</em></div>', true) +
     phase('Sun 20<br>18:00', 'Rearmament', '2 days 7 h',
       '<div class="ts-boosts"><div><b>+500%</b><span>Healing speed</span></div><div><b>\u221230%</b><span>Healing cost</span></div></div>' +
-      '<p>The Tyrant may host the feast: 5 likes a day each, every like a gift.</p>') +
-    '<div class="ts-cap">Wed 23<br>01:00</div></div></div>';
+      '<div class="ts-sub">The Tyrant may host the feast.</div>') +
+    '<div class="ts-cap">Wed 23<br>01:00</div></div>';
+  const after = '<div class="ts-day"><div class="ts-dayhead">Battle day<span>Sunday 20</span></div>' + battle + '</div>';
+  const schedule = `<div class="ts-col ts-schedule">${before}${after}</div>`;
   const cooldown = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>';
   const lasts = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/></svg>';
   const skills = [['dragonic-revival', 'Dragonic Revival', '10,000', '30', '10'], ['wyrmbreath-hold', 'Wyrmbreath Hold', '20,000', '30', '10'],

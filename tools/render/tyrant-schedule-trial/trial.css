@@ -14,64 +14,62 @@
   font-weight: 700; color: var(--text); }
 .ts-colhead .ts-action svg { width: 1rem; height: 1rem; color: var(--section); filter: drop-shadow(0 0 0.375rem color-mix(in srgb, var(--section) 60%, transparent)); }
 
-/* Schedule: the timeline line, a card per phase. A phase says how long it lasts and, above all, its deadline (her,
-   11 Dec: "you're telling me when it opens, but not what the deadline is"). The phase we are in: a light around it and
-   a touch more room, never cut (no scaling). The line ends with a cap carrying its end time. */
-.ts-line { position: relative; padding-left: 4.5rem; padding-bottom: 2rem; }
-.ts-line::before { content: ''; position: absolute; left: 3.5rem; top: 0.6rem; bottom: 1.1rem; width: 2px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--section) 70%, transparent), color-mix(in srgb, var(--section) 15%, transparent)); }
+/* Schedule (third, 11 Dec 20:57): short lines. The 9 columns split in two halves: before the battle on the left,
+   battle day and after on the right, one timeline running down the left half and on down the right. */
+.ts-schedule { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); align-items: start; padding: 0.75rem 0 1rem; }
+.ts-line { position: relative; padding-left: 4.25rem; }
+.ts-line::before { content: ''; position: absolute; left: 3.25rem; top: 0.6rem; bottom: 0.6rem; width: 2px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--section) 70%, transparent), color-mix(in srgb, var(--section) 25%, transparent)); }
+.ts-line.ts-ends { padding-bottom: 2.25rem; }
+.ts-line.ts-ends::before { bottom: 1.1rem; }
 .ts-cap { position: absolute; left: 0; bottom: 0; width: 2.625rem; text-align: right; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); line-height: 1.25; }
-.ts-cap::after { content: ''; position: absolute; left: 3.25rem; bottom: 0.95rem; width: 0.75rem; height: 2px; background: color-mix(in srgb, var(--section) 40%, transparent); }
-.ts-phase { position: relative; margin-bottom: 0.75rem; padding: 0.625rem 0.875rem; border-radius: 0.75rem;
+.ts-cap::after { content: ''; position: absolute; left: 2.875rem; bottom: 0.95rem; width: 0.75rem; height: 2px; background: color-mix(in srgb, var(--section) 50%, transparent); }
+.ts-phase { position: relative; margin-bottom: 0.875rem; padding: 0.75rem 1rem 0.875rem; border-radius: 0.75rem;
   background: color-mix(in srgb, var(--section) 6%, rgba(255,255,255,0.03)); }
-.ts-phase .ts-when { position: absolute; left: -4.5rem; top: 0.7rem; width: 2.625rem; text-align: right;
+.ts-phase .ts-when { position: absolute; left: -4.25rem; top: 0.8rem; width: 2.625rem; text-align: right;
   font-size: 0.75rem; font-weight: 700; color: var(--text-muted); line-height: 1.25; }
-.ts-phase::before { content: ''; position: absolute; left: -1.375rem; top: 0.9rem; width: 0.75rem; height: 0.75rem; border-radius: 50%;
+.ts-phase::before { content: ''; position: absolute; left: -1.375rem; top: 1rem; width: 0.75rem; height: 0.75rem; border-radius: 50%;
   background: var(--section); box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--section) 18%, transparent); }
-.ts-phase h3 { margin: 0; display: flex; align-items: baseline; gap: 0.625rem; font-size: 0.8125rem; letter-spacing: 0.08em;
+.ts-phase h3 { margin: 0 0 0.5rem; display: flex; align-items: baseline; gap: 0.625rem; font-size: 0.8125rem; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--section); }
 .ts-phase h3 span { font-size: 0.75rem; letter-spacing: 0; text-transform: none; color: var(--text-muted); font-weight: 700; }
-.ts-phase p { margin: 0.375rem 0 0; font-size: 0.8125rem; line-height: 1.4; color: var(--text); }
-.ts-deadline { display: flex; align-items: baseline; gap: 0.5rem; margin-top: 0.5rem; }
-.ts-deadline small { font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 800; color: var(--text-muted); }
-.ts-deadline b { font-size: 1.25rem; font-weight: 900; color: var(--text); font-variant-numeric: tabular-nums; }
-.ts-deadline b i { font-style: normal; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); margin-left: 0.25rem; }
-.ts-boosts { display: flex; gap: 1.25rem; margin-top: 0.5rem; }
+.ts-key { font-size: 1.0625rem; font-weight: 800; line-height: 1.3; color: var(--text); }
+.ts-key em { font-style: normal; color: var(--section); }
+.ts-sub { margin-top: 0.25rem; font-size: 0.8125rem; line-height: 1.4; color: var(--text-muted); }
+.ts-sub b { color: var(--text); font-weight: 800; }
+.ts-pred { display: grid; grid-template-columns: auto 1fr; column-gap: 0.75rem; row-gap: 0.125rem; margin-top: 0.75rem; align-items: baseline; }
+.ts-pred > b { font-size: 0.875rem; font-weight: 800; color: var(--text); grid-row: span 2; }
+.ts-pred > span { font-size: 0.8125rem; line-height: 1.4; color: var(--text-muted); }
+.ts-pred > span em { font-style: normal; font-weight: 800; color: var(--section); }
+.ts-pred + .ts-pred { padding-top: 0.625rem; border-top: 1px solid rgba(255,255,255,0.07); }
+.ts-boosts { display: flex; gap: 1.5rem; }
 .ts-boosts div { display: flex; flex-direction: column; }
-.ts-boosts b { font-size: 1.25rem; font-weight: 900; color: var(--section); }
-.ts-boosts span { font-size: 0.75rem; font-weight: 700; color: var(--text); }
-.ts-phase.ts-now { margin: 1rem 0 1.25rem; padding: 0.875rem 1rem 1rem;
-  background: color-mix(in srgb, var(--section) 12%, rgba(255,255,255,0.04));
+.ts-boosts b { font-size: 1.5rem; font-weight: 900; color: var(--section); line-height: 1.1; }
+.ts-boosts span { font-size: 0.8125rem; font-weight: 700; color: var(--text); }
+.ts-phase.ts-now { padding: 0.875rem 1rem 1rem; background: color-mix(in srgb, var(--section) 12%, rgba(255,255,255,0.04));
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--section) 55%, transparent), 0 0 1.5rem color-mix(in srgb, var(--section) 35%, transparent); }
 .ts-phase.ts-now::before { width: 1rem; height: 1rem; left: -1.5rem; box-shadow: 0 0 0 0.3rem color-mix(in srgb, var(--section) 25%, transparent), 0 0 0.75rem var(--section); }
 
-/* Battle day, hour by hour: a 60-minute track per hour, the Spire round open in its first half, protected in the second;
-   under it, a lane with the Escorts (:00, :30) and Ores (:15, :45) once they come; the Capital on the right while open. */
-.ts-hours { margin-top: 0.625rem; display: grid; gap: 0.25rem; }
-.ts-hour { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 2.5rem minmax(0, 0.9fr); column-gap: 0.75rem; align-items: start;
-  padding: 0.3125rem 0.5rem; border-radius: 0.5rem; }
-.ts-hour > b, .ts-hour > .ts-cap-lane, .ts-hour > .ts-hour-note { min-height: 2rem; display: flex; align-items: center; }
-.ts-hour > b { font-size: 0.875rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text); }
-.ts-hour.ts-hour-now { background: color-mix(in srgb, var(--section) 14%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--section) 45%, transparent); }
-.ts-hour.ts-hour-now > b { color: var(--section); }
-.ts-track { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 2rem; border-radius: 0.375rem; overflow: hidden; }
-.ts-open { display: flex; align-items: center; gap: 0.375rem; padding: 0 0.5rem; background: color-mix(in srgb, var(--section) 34%, transparent);
-  font-size: 0.75rem; font-weight: 800; color: var(--text); }
-.ts-open img { height: 1.375rem; width: 1.375rem; object-fit: contain; margin-right: -0.25rem; }
-.ts-open span { margin-left: 0.375rem; }
-.ts-closed { display: flex; align-items: center; padding: 0 0.5rem; background: rgba(255,255,255,0.05); font-size: 0.6875rem; font-weight: 700; color: var(--text-muted); }
-.ts-nowline { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--text); box-shadow: 0 0 0.5rem var(--text); }
-.ts-trackwrap { min-width: 0; }
-.ts-lane { position: relative; height: 1.25rem; margin-top: 0.125rem; }
-.ts-lane .ts-mark { position: absolute; top: 0; transform: none; display: flex; align-items: center; gap: 0.125rem;
-  font-size: 0.6875rem; font-weight: 800; color: var(--section); }
-.ts-lane .ts-mark img { height: 1.25rem; filter: drop-shadow(0 0.125rem 0.25rem rgba(7,43,56,0.6)); }
-.ts-cap-lane { display: flex; justify-content: center; }
-.ts-cap-lane img { height: 2rem; }
-.ts-cap-lane.off img { opacity: 0.2; filter: grayscale(1); }
-.ts-hour-note { display: flex; align-items: center; gap: 0.375rem; flex-wrap: wrap; font-size: 0.75rem; line-height: 1.3; color: var(--text); }
-.ts-hour-note img { height: 1.25rem; }
-.ts-hour-note em { font-style: normal; font-weight: 800; color: var(--section); }
+/* Battle day on the right half, under its own head. */
+.ts-dayhead { display: flex; align-items: baseline; gap: 0.625rem; margin: 0.25rem 0 0.5rem 0.5rem; font-size: 0.8125rem; letter-spacing: 0.08em;
+  text-transform: uppercase; font-weight: 800; color: var(--section); }
+.ts-dayhead span { font-size: 0.75rem; letter-spacing: 0; text-transform: none; color: var(--text-muted); font-weight: 700; }
+/* Battle day: one moment at a time, in order, each with its picture. */
+.ts-moments { display: grid; gap: 0.125rem; }
+.ts-moment { display: grid; grid-template-columns: 2.75rem 2.75rem 1fr; column-gap: 0.625rem; align-items: center; padding: 0.25rem 0.5rem; border-radius: 0.5rem; }
+.ts-moment > b { font-size: 0.875rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+.ts-moment > img, .ts-moment > .ts-glyph { width: 2.75rem; height: 2.75rem; object-fit: contain; }
+.ts-moment .ts-glyph { display: grid; place-items: center; color: var(--section); }
+.ts-moment .ts-glyph svg { width: 1.5rem; height: 1.5rem; filter: drop-shadow(0 0 0.375rem color-mix(in srgb, var(--section) 60%, transparent)); }
+.ts-moment .ts-four { display: grid; grid-template-columns: 1fr 1fr; width: 2.75rem; height: 2.75rem; }
+.ts-moment .ts-four img { width: 100%; height: 100%; object-fit: contain; }
+.ts-moment div > strong { display: block; font-size: 0.9375rem; font-weight: 800; color: var(--text); line-height: 1.25; }
+.ts-moment div > small { display: block; font-size: 0.75rem; color: var(--text-muted); line-height: 1.35; }
+.ts-moment div > small em { font-style: normal; font-weight: 800; color: var(--section); }
+.ts-moment.ts-big div > strong { font-size: 1.0625rem; color: var(--section); }
+.ts-moment.ts-big > img { width: 3.25rem; height: 3.25rem; }
+.ts-moment.ts-moment-now { background: color-mix(in srgb, var(--section) 16%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--section) 50%, transparent), 0 0 1rem color-mix(in srgb, var(--section) 25%, transparent); }
+.ts-moment.ts-moment-now > b { color: var(--section); }
 
 /* Crystal Skills: two columns of four, as compact as in the game: icon, cost, name, cooldown and how long it lasts. */
 .ts-skills { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 0.75rem; }
