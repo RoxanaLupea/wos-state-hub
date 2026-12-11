@@ -6,11 +6,9 @@
   const pic = (name, small) => `<img src="${img(name)}" alt=""${small ? ' class="ts-small"' : ''}>`;
   // A card folds like the profile's parts (fold-title and its chevron): closed, it shows its main line; open, everything.
   const chevron = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  // Only the predictions and the chests fold (her, 11 Dec 21:35 and 21:40), not their cards: a title row with the chevron, the part under it.
-  const fold = (title, body, closed = true) => `<div class="ts-fold${closed ? ' ts-closed' : ''}"><button class="ts-fold-title">${title}${chevron}</button><div class="ts-fold-body">${body}</div></div>`;
-  const phase = (when, name, length, body, now = false, extra = '') => {
-    return `<section class="ts-phase${now ? ' ts-now' : ''} ${extra}${body ? '' : ' ts-bare'}"><div class="ts-when">${when}</div>` +
-      `<h3>${name}<span>${length}</span></h3>${body}</section>`; };
+  const phase = (when, name, length, body, now = false, extra = '', more = '') => {
+    return `<section class="ts-phase${now ? ' ts-now' : ''} ${extra}${body || more ? '' : ' ts-bare'}"><div class="ts-when">${when}</div>` +
+      `<h3>${name}${length ? `<span>${length}</span>` : ''}${more ? chevron : ''}</h3>${body}${more ? `<div class="ts-more">${more}</div>` : ''}</section>`; };
   const glyph = path => `<span class="ts-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`;
   const enter = glyph('<path d="M10 17l5-5-5-5M15 12H3M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/>');
   const move = glyph('<path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>');
@@ -48,38 +46,33 @@
   steps.push(step('17:00', item(pic('capital'), 'Capital closes', 'No more Crystal Skills')));
   steps.push(step('18:00', item(flag, 'Battlefield closes')));
   const before = '<div class="ts-line ts-ends">' +
+    // Phase texts from the game's rules (her screenshots, 11 Dec); Champions' Eve days from the guides (BlueStacks: Wednesday to Saturday 24:00).
     phase('Mon 14<br>00:00', 'Alliance sign-up', '2 days',
-      '<div class="ts-key">Join the alliance <em>before Tuesday\u2019s reset</em>.</div>' +
-      '<div class="ts-sub">Only members in the alliance when sign-up ends can be dispatched as combatants. The top 100 alliances by power qualify.</div>') +
+      '<div class="ts-key">Be in the alliance <em>before Tuesday’s reset</em>.</div>' +
+      '<div class="ts-sub">R4 and R5 sign the alliance up. Members who join after sign-up can’t be dispatched.</div>') +
     phase('Wed 16<br>00:00', 'Combatant dispatch', '2 days',
-      '<div class="ts-key">Join the alliance <em>before Thursday\u2019s reset</em>.</div>' +
-      '<div class="ts-sub">We dispatch 60 combatants.</div>') +
-    // Predictions open during dispatch (the game's rules) and close when the battle starts.
-    phase('', 'Predictions', 'until the battle starts',
-      '<div class="ts-key">Back up to 3 alliances and answer <em>5 free questions</em>.</div>' +
-      fold('Tyrant and trivia', '<div class="ts-pred"><b>Tyrant</b><span>1,000 Dragonmarks on each alliance.</span>' +
+      '<div class="ts-key">R4 and R5 dispatch up to <em>60 members</em>.</div>') +
+    phase('', 'Championship Prediction', 'until the battle starts', '', false, 'ts-same',
+      '<div class="ts-pred"><b>Tyrant prediction</b><span>Bet 1,000 Dragonmarks on each of up to 3 alliances.</span>' +
       '<div class="ts-outcomes"><span>Right<em>10,000</em>Dragonmarks</span><span>Wrong<em>500</em>back</span></div></div>' +
-      '<div class="ts-pred"><b>Trivia</b><span>Five questions, free to answer.</span>' +
+      '<div class="ts-pred"><b>Trivia</b><span>Five questions about the battle, free to answer.</span>' +
       '<div class="ts-outcomes"><span>Right<em>1,000</em>Dragonmarks each</span></div></div>' +
-      '<div class="ts-trivia">' + [['How long will our Zone\u2019s Frostdragon Tyrant hold the Capital?', '\u2264 2.5 hours', '> 2.5 hours'],
-        ['Will the first Chief to take our Zone\u2019s Capital end up as Tyrant?', 'Yes', 'No'],
-        ['How many enemy troops will our Zone\u2019s deadliest Chief defeat?', '\u2264 100M', '> 100M'],
-        ['What will be the longest single hold of a Capital by a Tyrant, across all Zones?', '\u2264 0.5 hour', '> 0.5 hour'],
-        ['What will be the shortest hold of a Capital by a Tyrant, across all Zones?', '\u2264 1.5 hours', '> 1.5 hours']]
-        .map(([question, one, two]) => `<div class="ts-q"><span>${question}</span><p><i>${one}</i><i>${two}</i></p></div>`).join('') + '</div>') , false, 'ts-same') +
-    // Champions' Eve (4 days; its days are a guess, until she says): Chief Chests and the alliance's preparation level.
-    phase('', 'Champions\u2019 Eve', '4 days',
-      '<div class="ts-key">Open your Chief Chests <em>in this alliance</em>.</div>' +
-      fold('Chief Chests', '<div class="ts-sub">The alliance you are in when you open a chest gets its points. Furnace 16 or higher. ' +
-      'Borrowed players keep their chests until they are back with us.</div>' +
-      '<div class="ts-earn"><span>A chest for every <b>20,000</b> points</span><span>Gathering <b>1</b> point</span><span>Training <b>1\u201330</b> points by troop level</span></div>') +
-      '<div class="ts-ladder">' + [['1', '', '', ''], ['2', '50K', '+100%', ''], ['3', '100K', '', '\u221210%'], ['4', '150K', '+150%', ''],
-        ['5', '200K', '', '\u221220%'], ['6', '250K', '+200%', '\u221230%']].map(([level, points, speed, cost]) =>
-        `<div class="ts-rung"><span class="ts-gain">${speed ? `<b>${speed}</b><small>speed</small>` : ''}${cost ? `<b>${cost}</b><small>cost</small>` : ''}</span>` +
-        `<i></i><strong>${level}</strong><small>${points || 'start'}</small></div>`).join('') + '</div>' +
-      '<div class="ts-sub">Each level is 50,000 points from the whole alliance, and raises our healing in the battle.</div>', false, 'ts-same') +
+      '<div class="ts-trivia">' + [['How long will the Frostdragon Tyrant in your Zone occupy the Capital?', '≤ 2.5 hours', '> 2.5 hours'],
+        ['Will the first Chief to occupy the Capital of your Zone be the Frostdragon Tyrant in the end?', 'Yes', 'No'],
+        ['How many enemy troops will the deadliest Chief defeat in your Frostdragon Tyrant zone?', '≤ 100M', '> 100M'],
+        ['What will be the longest single-occupation of a Capital by a Frostdragon Tyrant across all Zones?', '≤ 0.5 hour', '> 0.5 hour'],
+        ['What will be the shortest occupation of a Capital by a Frostdragon Tyrant across all Zones?', '≤ 1.5 hours', '> 1.5 hours']]
+        .map(([question, one, two]) => `<div class="ts-q"><span>${question}</span><p><i>${one}</i><i>${two}</i></p></div>`).join('') + '</div>') +
+    phase('', 'Champions’ Eve', '4 days',
+      '<div class="ts-key">Join ICE and open your Chief Chests there <em>before Saturday’s reset</em>.</div>', false, 'ts-same',
+      '<div class="ts-sub">Each chest adds <b>50</b> Alliance Preparation Points to the alliance it is opened in. Those points unlock our healing levels for the battle.</div>' +
+      '<div class="ts-sub">A chest for every <b>20,000</b> personal points, from gathering and training troops.</div>' +
+      '<div class="ts-levels"><span class="ts-levels-names"><small>Level</small><small>Healing speed</small><small>Healing cost</small><small>Points</small></span>' +
+        [['2', '+100%', '', '50K'], ['3', '+100%', '−10%', '100K'], ['4', '+150%', '−10%', '150K'], ['5', '+150%', '−20%', '200K'], ['6', '+200%', '−30%', '250K']]
+        .map(([level, speed, cost, points]) => `<span><strong>${level}</strong><b>${speed}</b><b>${cost}</b><small>${points}</small></span>`).join('') + '</div>') +
     phase('Fri 18<br>00:00', 'Eve of battle', '2 days 11 h',
-      '<div class="ts-key">Last chance for predictions: they close <em>when the battle starts</em>.</div>') +
+      '<div class="ts-key">Predictions close <em>when the battle starts</em>.</div>') +
+    phase('Sun 20<br>00:00', 'Chief Chests close', '', '') +
     phase('Sun 20<br>11:00', 'Battle', '7 hours', '', true) + steps.join('') +
     phase('Sun 20<br>18:00', 'Rearmament', '2 days 7 h',
       '<div class="ts-boosts"><div><b>+500%</b><span>Healing speed</span></div><div><b>\u221230%</b><span>Healing cost</span></div></div>' +
@@ -159,6 +152,6 @@
   });
 })();
 document.addEventListener('click', event => {
-  const title = event.target.closest && event.target.closest('.ts-fold-title');
-  if (title) title.parentElement.classList.toggle('ts-closed');
+  const title = event.target.closest && event.target.closest('.ts-phase h3');
+  if (title && title.querySelector('.chev')) title.parentElement.classList.toggle('ts-closed');
 });
