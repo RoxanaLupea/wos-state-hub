@@ -894,10 +894,10 @@ LIVE 11 Dec 19:4x: Tyrant alliance cards: the tag in the title opens the site's 
   Next, in this order:
   1. Alliance order for every alliance list (her, 11 Dec 19:38): "First are state alliances. ICE is marked as a state
      alliance ... Then all the main alliances, then academies, then those who are not even academies. This is how we
-     are going to prioritize every alliance list." Checked 11 Dec: the database has no state-alliance mark (alliances
-     has is_main and main_alliance_id only; ICE: not main, no main alliance, in_nap false; results.state_alliance_id
-     is empty; settings has none). Needs her word on how ICE gets marked before building; then the order goes into one
-     shared function used by every list (Tyrant tags, + Alliance, Fortress pop-up, pickers, Members).
+     are going to prioritize every alliance list." Marked 11 Dec on her "do it": alliances.is_state_alliance (ICE true;
+     supabase/state-alliance-mark.sql). Next: one shared order function in src/data/alliances.ts (load the new column)
+     used by every alliance list (Tyrant tags, + Alliance, Fortress pop-up, pickers, Members).
+     Also hers (earlier): a snapshot of the state alliance shortly before reset would be useful.
   2. Phone swipe on the Tyrant roster between Attendance and the alliance lists: draw it for her first.
   Also open: what she dislikes in the SvS map's top row (Game view / From above tabs, Export), asked 11 Dec, no answer;
   slow reload on the phone (4 s+), not looked into further.
