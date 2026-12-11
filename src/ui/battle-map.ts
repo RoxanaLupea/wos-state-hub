@@ -480,7 +480,7 @@ export function sideTiles(side: Side): string[] {
 function rulesMarkup(view: PartView, ourState: number, theirState: number | null, openPick: string | null): string {
   const bar = draftsBar(view, 'No rules yet.');
   const content = contentOf(view);
-  if (!content) return `<section class="bt-rules">${bar}</section>`;
+  if (!content) return `<section class="bt-rules glass">${bar}</section>`;
   const editing = view.editing && Boolean(openDraftOf(view));
   const rules = rulesOf(content);
   const theirs = rules.theirs ?? theirState;
@@ -505,7 +505,7 @@ function rulesMarkup(view: PartView, ourState: number, theirState: number | null
     return `<section class="bt-rule-section"><h3>${section.icon ? `<span class="bt-rule-icon">${RULE_ICONS[section.icon]?.() ?? ''}</span>` : ''}` +
       `${escapeForPage(section.title)}</h3><ul>${lines.map(line => `<li>${richText(line)}</li>`).join('')}</ul></section>`;
   }).join('');
-  return `<section class="bt-rules">${bar}${heading}${sections}${editing ? addButton('section|rules|', 'Section') : ''}</section>`;
+  return `<section class="bt-rules glass">${bar}${heading}${sections}${editing ? addButton('section|rules|', 'Section') : ''}</section>`;
 }
 
 export interface BattleMapOptions {
@@ -560,9 +560,11 @@ export function battleMapPage(options: BattleMapOptions): string {
   const brushTiles = editing && options.mode === 'areas' ? new Set(data.areas.find(area => area.id === options.brush)?.tiles ?? []) : null;
   const tools = editing ? mapTools(data, options, shown) : null;
   // One row above the map, as wide as the map: the draft, the edit tools, the times, and the draft's actions at its end.
+  // The map's tools float inside the map, in its top corners where there are no tiles, as map apps do (Roxanne,
+  // 11 Dec: the map has to fit, with no dead rows above it): the draft and the tools top-left, its actions top-right.
   return `<div class="work-page bt-page bt-map-page">${rules}<section class="bt-map">` +
-    `<div class="bt-map-toolbar">${bar}${tools?.toolbar ?? ''}${snapshots}</div>${tools?.below ?? ''}` +
-    `<div class="bt-map-frame">${mapSvg(data, shown, editing, editing && options.mode === 'players' ? options.selectedSpot : null, brushTiles)}` +
-    `${tools?.card ?? ''}</div>` +
+    `${tools?.below ?? ''}<div class="bt-map-frame">` +
+    `${mapSvg(data, shown, editing, editing && options.mode === 'players' ? options.selectedSpot : null, brushTiles)}` +
+    `<div class="bt-map-toolbar">${bar}${tools?.toolbar ?? ''}${snapshots}</div>${tools?.card ?? ''}</div>` +
     '</section></div>';
 }
