@@ -10,7 +10,7 @@ GRID = """(() => { const s = getComputedStyle(document.documentElement); const c
   const w = innerWidth; const c = (w - 17 * col) / 18; const p = document.querySelector('.ts-page').getBoundingClientRect().left; const o = document.createElement('div'); o.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9999';
   for (let i = 0; i < 18; i++) { const d = document.createElement('div'); d.style.cssText = `position:absolute;top:0;bottom:0;left:${p - (c + col) + i * (c + col)}px;width:${c}px;background:rgba(255,120,200,0.10);border-left:1px solid rgba(255,120,200,0.35);border-right:1px solid rgba(255,120,200,0.35)`;
     const n = document.createElement('div'); n.textContent = i === 0 || i === 17 ? 'edge' : i; n.style.cssText = 'position:absolute;bottom:4px;left:0;right:0;text-align:center;font:700 12px sans-serif;color:#FF9AD5'; d.appendChild(n); o.appendChild(d); }
-  [[1, 5, 'Schedule'], [6, 11, 'Skills'], [12, 16, 'Map']].forEach(([a, b, name]) => { const d = document.createElement('div');
+  [[1, 5, 'Schedule'], [7, 11, 'Skills and map']].forEach(([a, b, name]) => { const d = document.createElement('div');
     d.textContent = name + ' ' + a + '–' + b; d.style.cssText = `position:absolute;top:2px;left:${(a - 1) * (c + col)}px;width:${(b - a + 1) * c + (b - a) * col}px;text-align:center;font:700 12px sans-serif;color:#FF9AD5;background:rgba(40,10,40,0.6)`; o.appendChild(d); });
   document.body.appendChild(o); })()"""
 shoot.serve('/tmp/rb', 8800)

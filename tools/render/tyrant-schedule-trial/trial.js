@@ -21,10 +21,10 @@
   const escorts = (minute, amount) => item(pic('frostdragon-escort'), 'Escorts available', amount ? '<em>300</em> Dragonite each' : '');
   const dragonite = amount => item(pic('dragonite-ore-large'), 'Dragonite available', amount ? 'Ores of <em>600</em> and <em>1,200</em>' : '');
   const steps = [];
-  steps.push(step('11:00', item(enter, 'Teleport in', 'You land at a random spot')));
-  steps.push(step('11:05', item(move, 'Move to our spots', 'We have until 12:00')));
+  steps.push(step('11:00', item(enter, 'Enter the battlefield', 'Cities are placed at random')));
+  steps.push(step('11:05', item(move, 'Teleport to our spots', 'Be in place before the Capital opens')));
   // Every time on its own point of the line (her, 11 Dec 21:07): the hour and half hour, then the Dragonite 15 minutes later.
-  steps.push(step('12:00', item(pic('capital'), 'Capital opens', '', 'ts-capital-item') + spireOpen(1) + escorts('00', true)));
+  steps.push(step('12:00', item(pic('capital'), 'Capital opens') + spireOpen(1) + escorts('00', true)));
   steps.push(step('12:15', dragonite(true)));
   steps.push(step('12:30', spireClosed + escorts(30), 'ts-step-now'));
   steps.push(step('12:45', dragonite()));
@@ -34,24 +34,24 @@
     steps.push(step(hour + ':30', spireClosed + escorts(30)));
     steps.push(step(hour + ':45', dragonite()));
   }
-  steps.push(step('17:00', item(pic('capital'), 'Capital closes', 'No more Crystal Skills', 'ts-capital-item')));
+  steps.push(step('17:00', item(pic('capital'), 'Capital closes', 'No more Crystal Skills')));
   steps.push(step('18:00', item(flag, 'Battlefield closes')));
   // The cards before the battle, in proper language (her, 11 Dec 21:12): one voice speaking to the player, each deadline said
   // once, no UTC on the timeline, the game's own words (dispatch, combatant).
   const before = '<div class="ts-line ts-ends">' +
     phase('Mon 14<br>00:00', 'Alliance sign-up', '2 days',
       '<div class="ts-key">Join the alliance <em>before Tuesday\u2019s reset</em>.</div>' +
-      '<div class="ts-sub">Only members who are in when sign-up ends can be dispatched, and their power decides whether we qualify.</div>') +
+      '<div class="ts-sub">Only members in the alliance when sign-up ends can be dispatched as combatants. The top 100 alliances by power qualify.</div>') +
     phase('Wed 16<br>00:00', 'Combatant dispatch', '2 days',
-      '<div class="ts-key">Be in the alliance <em>before Thursday\u2019s reset</em>.</div>' +
-      '<div class="ts-sub">The R4s dispatch up to 60 combatants. Come in early enough for them to dispatch you before it.</div>') +
+      '<div class="ts-key">Join the alliance <em>before Thursday\u2019s reset</em>.</div>' +
+      '<div class="ts-sub">We dispatch 60 combatants.</div>') +
     phase('Fri 18<br>00:00', 'Eve of battle', '2 days 11 h',
       '<div class="ts-key">Place your predictions <em>before the battle starts</em>.</div>' +
-      '<div class="ts-pred"><b>Tyrant</b><span>Pick up to 3 alliances, <em>1,000</em> Dragonmarks each.</span>' +
-      '<span>A right pick pays <em>10,000</em>; a wrong one returns <em>500</em>.</span></div>' +
-      '<div class="ts-pred"><b>Trivia</b><span>5 free questions.</span><span>Each right answer pays <em>1,000</em> Dragonmarks.</span></div>' +
-      '<div class="ts-sub">Dragonmarks come from the Frostwind Journey missions.</div>') +
-    phase('Sun 20<br>11:00', 'Battle', '7 hours', '<div class="ts-key">Only the <em>rally captain\u2019s</em> time on the Capital counts.</div>', true) + steps.join('') +
+      '<div class="ts-pred"><b>Tyrant</b><span>Predict the winner: up to 3 alliances, <em>1,000</em> Dragonmarks each.</span>' +
+      '<div class="ts-outcomes"><span><small>Right</small><em>10,000</em></span><span><small>Wrong</small><em>500</em></span></div></div>' +
+      '<div class="ts-pred"><b>Trivia</b><span>5 questions, free.</span>' +
+      '<div class="ts-outcomes"><span><small>Right</small><em>1,000</em> each</span></div></div>') +
+    phase('Sun 20<br>11:00', 'Battle', '7 hours', '', true) + steps.join('') +
     phase('Sun 20<br>18:00', 'Rearmament', '2 days 7 h',
       '<div class="ts-boosts"><div><b>+500%</b><span>Healing speed</span></div><div><b>\u221230%</b><span>Healing cost</span></div></div>' +
       '<div class="ts-sub">The Tyrant may host the feast.</div>') +
@@ -69,9 +69,15 @@
     ['swift-emberwing', 'Swift Emberwing', '20,000', '30', '10'], ['dragonclaw-rupture', 'Dragonclaw Rupture', '20,000', '30', '10'],
     ['dragonbone-shackle', 'Dragonbone Shackle', '35,000', '20', '10'], ['dragonblood-ward', 'Dragonblood Ward', '40,000', '60', '10'],
     ['dragonscale-aegis', 'Dragonscale Aegis', '50,000', '60', '30'], ['drakecrest-banner', 'Drakecrest Banner', '50,000', '60', '30']];
-  const skillCol = '<div class="ts-col ts-skillcol"><div class="ts-colhead">Crystal Skills</div><div class="ts-skills">' + skills.map(([file, name, cost, cd, last]) =>
-    `<div class="ts-skill">${pic('skills/' + file)}<b>${cost}</b><small>${name}</small>` +
-    `<div class="ts-times"><span>${lineIcon(cooldownPath)}${cd}m</span><span>${lineIcon(lastsPath)}${last}m</span></div></div>`).join('') + '</div></div>';
+  const byName = Object.fromEntries(skills.map(one => [one[0], one]));
+  // As in the game's Crystal Skills screen: three on top, one each side of the crystal, three below.
+  const ring = [['dragonclaw-rupture', 'dragonblood-ward', 'dragonic-revival'], ['swift-emberwing', null, 'dragonbone-shackle'],
+    ['drakecrest-banner', 'dragonscale-aegis', 'wyrmbreath-hold']];
+  const skillTile = file => { const [, name, cost, cd, last] = byName[file];
+    return `<div class="ts-ring-skill">${pic('skills/' + file)}<b>${pic('dragonite-ore-large')}${cost}</b><small>${name}</small>` +
+      `<span class="ts-times"><span>${lineIcon(cooldownPath)}${cd}m</span><span>${lineIcon(lastsPath)}${last}m</span></span></div>`; };
+  const skillCol = '<div class="ts-col ts-sidecol"><div class="ts-colhead">Crystal Skills</div><div class="ts-ring">' +
+    ring.flat().map(file => file ? skillTile(file) : `<div class="ts-ring-core">${pic('dragonite-ore-large')}</div>`).join('') + '</div>';
   const spot = (cls, file, name, left, top, bonus = '') => `<div class="ts-spot ${cls}" style="left:${left}%;top:${top}%">${pic(file)}<b>${name}</b>${bonus ? `<span>${bonus}</span>` : ''}</div>`;
   // Our areas (her, 11 Dec 21:06): a slice of pizza with its tip bitten off, starting under a building's side (NW, NE, SW,
   // SE) and fanning outward, strongest at the building, fading to nothing at its round edge. Between buildings: a circle
@@ -104,7 +110,7 @@
   const tags = '<svg class="ts-areas" viewBox="0 0 2144 1907">' + drawn.map(one => one[1]).join('') + '</svg>';
   const exportIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>';
   const addIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4.5v15M4.5 12h15"/></svg>';
-  const mapCol = '<div class="ts-col ts-mapcol"><div class="ts-colhead">Where we go<span style="display:flex;gap:0.875rem">' +
+  const mapCol = '<div class="ts-colhead ts-maphead">Where we go<span style="display:flex;gap:0.875rem">' +
     `<span class="ts-action">${addIcon}Add</span><span class="ts-action">${exportIcon}Export</span></span></div>` +
     '<div class="ts-board"><img src="' + img('map-background-cross') + '" alt="">' + areas +
     spot('ts-spire', 'shield-spire', 'Shield', 49.2, 21.2, '+50% Defense') + spot('ts-spire', 'blade-spire', 'Blade', 18.8, 53.3, '+50% Attack') +
