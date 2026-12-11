@@ -117,6 +117,13 @@ file whenever something here changes. She tells you what to do next; do only tha
   her turret on the 4 corners and her castle half the square's width in the middle, none covering a name spot
   (battle-map.ts; pictures public/images/map/, originals her-pictures/map/; preview tool tools/render/castle-map/).
   Still to come from her: the other turrets; the dark scorched ground (Claude proposed drawing it in code).
+  LIVE 11 Dec 04:30 (map-names-fit merged): the map on columns 5 to 16, as tall as the window (rules on 1 to 4);
+  nothing on the opponent's side (no players, no "Opponent" labels); names white, heavy, centred on their spot with no
+  box and no black (her: "I think I might have to forbid you to use black"), each as big as its spot allows,
+  decoration dropped (mapWords in plain-name.ts: Ace), every real word kept (DVL Baby, BosS Tiger on two lines), never
+  cut with "…". A name too long for one line shows the player's nickname: table player_nicknames
+  (supabase/player-nicknames.sql, on her yes 11 Dec), set on the profile by battle planners (her: "Whomever can do the
+  planning and put people on the map"). Without a nickname a long single word shows whole, smaller.
   NEXT, her map (notes/pages/map.md): she explains it; nothing built before that.
   WHERE IT STANDS, end of the chat of 10 Dec, 18:50 (read this first; the blocks under it are older).
   LIVE 10 Dec evening (straight to the site): SvS Battle plan sections lit only on battle day; FDT availability asked from a
