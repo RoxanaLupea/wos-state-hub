@@ -307,3 +307,7 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
   in flames), dragonscale-aegis (scale shield), drakecrest-banner (banner), swift-emberwing (wing), dragonclaw-rupture
   (claw with crystal), dragonic-revival (glowing dragon). dragonblood-ward retouched on her word (11 Dec): the dark shadow
   outside its frame cleared with tools/images/clip-to-frame.py.
+- life-spire.webp retouched on her word (11 Dec 20:37: "background at the top around that blue thing"): the dark halo
+  kept around the crystal's glow cleared with tools/images/clear-dark-halo.py (top 32%). Still wrong: the dark gaps
+  between the wings and the statue went partly see-through (specks on a light background, hardly seen on the site's
+  dark one).
