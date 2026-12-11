@@ -28,4 +28,6 @@ python3 tools/images/make-webp.py public/images /tmp/webp-cache > /dev/null
 mkdir -p "$output_folder/images" && cp -r /tmp/webp-cache/. "$output_folder/images/"
 # Vector pictures are served as they are, as the site's build copies everything in public/.
 (cd public && find images -name '*.svg' -print0 | xargs -0 -r cp --parents -t "$(cd "$OLDPWD" && cd "$output_folder" && pwd)")
+# The site's own fonts (public/fonts), as the site's build copies everything in public/.
+mkdir -p "$output_folder/fonts" && cp public/fonts/* "$output_folder/fonts/" 2>/dev/null || true
 echo "built into $output_folder"
