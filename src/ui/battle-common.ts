@@ -25,6 +25,8 @@ export interface PartView {
   deleteAsked?: boolean;
   // The open draft is being edited in place (the site's Edit, then Save).
   editing: boolean;
+  // The pop-up pick open on the page (the drafts' list is "drafts-<part>").
+  openPick?: string | null;
 }
 
 export function openDraftOf(view: PartView): BattleDraft | null {
@@ -169,6 +171,18 @@ export function askMarkup(question: string, yes: string): string {
 // The drafts bar: for the battle roles, what is published and the drafts to pick from, a new
 // draft, and on an open draft sharing (its maker only), publishing and deleting. For everyone
 // else, nothing until something is published, then nothing at all: they only see the result.
+// Whether a draft is private, as a choice that is on or off with the lock, on every drafts row (SvS parts and Fortress
+// plans; Roxanne, 11 Dec: "find something else for make private"). attribute: what tapping it does.
+export function privateChoice(isShared: boolean, attribute: string): string {
+  return `<button type="button" class="work-choice bt-private${isShared ? '' : ' on'}" ${attribute} aria-pressed="${!isShared}">` +
+    `<span>${LOCK_ICON}Private</span></button>`;
+}
+
+// A part's drafts row, as Fortress's (Roxanne, 9 and 11 Dec): the open draft's name in a pick whose list holds the
+// published part, every draft and + New draft; while editing the name is typed in place ("I want to be able to name my
+// drafts, and I mean all of them"); the open draft's actions at the row's end, where the site puts them ("if we edit
+// or change something in one way throughout the site, then players know where to find it"). Private is a choice that
+// is on or off, with the lock (her: "find something else for make private").
 export function draftsBar(view: PartView, nothingWord: string): string {
   if (view.loading) return '<p class="work-empty">Loading…</p>';
   if (!view.canEdit) {
@@ -176,16 +190,30 @@ export function draftsBar(view: PartView, nothingWord: string): string {
     return `<p class="work-empty bt-wip">${view.workStarted ? 'Work in progress.' : escapeForPage(nothingWord)}</p>`;
   }
   const part = view.part;
-  const chips: string[] = [];
-  if (view.published) {
-    chips.push(`<button type="button" class="work-choice${view.openDraftId === null ? ' on' : ''}" data-bt="open|${part}|" data-label="Published"><span>Published</span></button>`);
-  }
-  for (const draft of view.drafts.filter(one => one.part === part)) {
-    chips.push(`<button type="button" class="work-choice${view.openDraftId === draft.id ? ' on' : ''}" data-bt="open|${part}|${draft.id}"` +
-      ` data-label="${escapeForPage(draft.title || 'Draft')}"><span>${escapeForPage(draft.title || 'Draft')}` +
-      `${draft.isShared ? '' : `<i class="bt-lock" title="Private">${LOCK_ICON}</i>`}</span></button>`);
-  }
+  const drafts = view.drafts.filter(one => one.part === part);
   const open = openDraftOf(view);
+  if (!open && !view.published && drafts.length === 0) {
+    return `<div class="bt-drafts"><button type="button" class="text-input fp-draft-pick" data-bt="new|${part}|">+ New draft</button>` +
+      `<p class="work-empty">${escapeForPage(nothingWord)}</p></div>`;
+  }
+  const listKey = 'drafts-' + part;
+  const listOpen = view.openPick === listKey;
+  const lock = (isShared: boolean) => isShared ? '' : `<i class="bt-lock" title="Private">${LOCK_ICON}</i>`;
+  const name = open ? open.title || 'Draft' : 'Published';
+  const pick = open && view.editing
+    ? '<span class="text-input opens-list fp-draft-pick naming">' +
+      `<input class="fp-draft-name" type="text" value="${escapeForPage(name)}" size="${Math.max(3, name.length)}" maxlength="40"` +
+      ` data-bt-draft-name="${open.id}" autocomplete="off" spellcheck="false" aria-label="Draft name">` +
+      `<button type="button" class="fp-draft-arrow" data-bt="pick|${part}|${listKey}" aria-haspopup="menu" aria-expanded="${listOpen}" aria-label="Drafts"></button></span>`
+    : `<button type="button" class="text-input opens-list fp-draft-pick" data-bt="pick|${part}|${listKey}" aria-haspopup="menu"` +
+      ` aria-expanded="${listOpen}" aria-label="Draft">${escapeForPage(name)}${open ? lock(open.isShared) : ''}</button>`;
+  const choice = (action: string, words: string, picked: boolean, extra = '') =>
+    `<button type="button" class="bt-opt${picked ? ' on' : ''}" role="menuitemradio" aria-checked="${picked}" data-bt="${action}">` +
+    `<span class="bt-ow"><span>${escapeForPage(words)}</span>${extra}</span></button>`;
+  const list = listOpen ? '<div class="bt-pick" role="menu">' +
+    (view.published ? choice(`open|${part}|`, 'Published', view.openDraftId === null) : '') +
+    drafts.map(draft => choice(`open|${part}|${draft.id}`, draft.title || 'Draft', view.openDraftId === draft.id, lock(draft.isShared))).join('') +
+    choice(`new|${part}|`, '+ New draft', false) + '</div>' : '';
   const actions: string[] = [];
   if (open && view.editing) {
     // Cancel puts the draft back as it was when Edit was pressed (her, 3 Dec: "I should be able to cancel all my changes").
@@ -194,16 +222,13 @@ export function draftsBar(view: PartView, nothingWord: string): string {
   } else if (open) {
     actions.push(`<button type="button" class="edit-button" data-bt="edit|${part}|">${EDIT_ICON}<span><span class="words">Edit</span></span></button>`);
     if (open.createdBy === view.userId) {
-      actions.push(`<button type="button" class="row-word" data-bt="share|${part}|${open.id}">${open.isShared ? 'Make private' : 'Share'}</button>`);
+      actions.push(privateChoice(open.isShared, `data-bt="share|${part}|${open.id}"`));
     }
     actions.push(`<button type="button" class="row-word" data-bt="publish|${part}|${open.id}">Publish</button>`);
     if (open.createdBy === view.userId) actions.push(`<button type="button" class="row-word" data-bt="delete|${part}|${open.id}">Delete</button>`);
   }
-  return `<div class="bt-drafts"><div class="work-choices">${chips.join('')}` +
-    `<button type="button" class="work-choice bt-new" data-bt="new|${part}|">+ New draft</button></div>` +
-    (actions.length ? `<div class="bt-draft-acts">${actions.join('')}</div>` : '') +
-    (!view.published && !view.drafts.some(one => one.part === part) ? `<p class="work-empty">${escapeForPage(nothingWord)}</p>` : '') +
-    '</div>';
+  return `<div class="bt-drafts"><span class="bt-pick-at fp-draft-pick-at">${pick}${list}</span>` +
+    (actions.length ? `<div class="bt-draft-acts">${actions.join('')}</div>` : '') + '</div>';
 }
 
 // A page's own tabs (Plan / Ratio & joiners, Players / Areas), drawn as the event panels' tabs in SvS's colour so they

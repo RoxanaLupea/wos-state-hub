@@ -11,13 +11,15 @@ import './battle-map.css';
 import { escapeForPage } from './escape.ts';
 import { imageUrl } from './event-icon.ts';
 import { playerSearchField } from './player-search.ts';
+import { pictureOf } from './player-profile.ts';
+import { TICK } from './invite-row.ts';
 import { nicknameOf } from '../data/nicknames.ts';
 import { nicknameMarkup } from './nickname-field.ts';
 import { evenName, mapWords } from './plain-name.ts';
 import type { DraftContent } from '../data/battle-drafts.ts';
 import {
   type PartView, contentOf, openDraftOf, draftsBar, richText, clock, newId, addButton, textField,
-  textArea, pickMenu, typedPick, pageTabs, sunfireLogo, iconButton, PIN_DRAWN, BATTLE_ICON, GLOBE_DRAWN, UP_ICON, DOWN_ICON, ATTACK_PICTURE, DEFENCE_PICTURE
+  textArea, pickMenu, CANCEL_ICON, typedPick, pageTabs, sunfireLogo, iconButton, PIN_DRAWN, BATTLE_ICON, GLOBE_DRAWN, UP_ICON, DOWN_ICON, ATTACK_PICTURE, DEFENCE_PICTURE
 } from './battle-common.ts';
 
 // The map as her example draws it: 14 x 14 spots; spot (row, column), row growing down-left,
@@ -410,15 +412,25 @@ function mapTools(data: MapData, options: BattleMapOptions, time: number): MapTo
     const [row, column] = options.selectedSpot.split('-').map(Number);
     const where = `${time}:${options.selectedSpot}`;
     const player = data.playerAt(time, row, column);
-    // Remove clears the name from the spot (Roxanne, 11 Dec: "I need to be able to clear a name from a tile").
-    card = `<div class="bt-spot-card" data-spot-card="${options.selectedSpot}">` +
-      (player ? `<div class="bt-card-line"><b class="bt-spot-who${player.lead ? ' lead' : ''}">${escapeForPage(player.name)}</b>` +
-        nicknameMarkup(String(player.id ?? ''), true, 'bt-nick', false) + '</div>' +
-        // Lead is a choice that is on or off, as the site's other choices are.
-        `<div class="bt-card-line"><button type="button" class="work-choice${player.lead ? ' on' : ''}" data-bt="spotlead|map|${where}">Lead</button>` +
-        `<button type="button" class="row-word" data-bt="spotempty|map|${where}">Remove</button></div>` : '') +
-      `<div class="bt-card-line">${playerSearchField({ key: 'btspot|' + where, shown: null, placeholder: player ? 'Swap in' : 'Put a player',
-        label: 'Player', className: 'bt-search', fieldClass: 'svs-field' })}</div></div>`;
+    // The spot's card (Roxanne, 11 Dec: "why do we have a pop-up thing if we still have to guess"): who is on the spot
+    // at the time shown, with their picture and nickname; what can be done, each written as what it does: Lead on or
+    // off, swap someone in, remove the name from the spot ("I need to be able to clear a name from a tile"). An empty
+    // spot only offers to put a player on it. The cross closes it.
+    const close = `<button type="button" class="quiet-word cancel bt-card-close" data-bt="unspot|map|" aria-label="Close">${CANCEL_ICON}</button>`;
+    const search = (words: string) => `<label class="bt-card-row"><span class="bt-card-word">${words}</span>` +
+      playerSearchField({ key: 'btspot|' + where, shown: null, placeholder: 'Search a player', label: words,
+        className: 'bt-search', fieldClass: 'svs-field' }) + '</label>';
+    card = `<div class="bt-spot-card" data-spot-card="${options.selectedSpot}">` + (player
+      ? `<div class="bt-card-head"><span class="bt-card-pic">${pictureOf(player.avatar ?? null, player.name)}</span>` +
+        `<span class="bt-card-who"><b class="bt-spot-who">${escapeForPage(player.name)}</b>` +
+        nicknameMarkup(String(player.id ?? ''), true, 'bt-nick', false) + `</span>${close}</div>` +
+        search('Swap in') +
+        // Lead is ticked or not, as the site's other boxes you tick are (predictions.ts checkBox).
+        `<div class="bt-card-row bt-card-acts"><button type="button" role="checkbox" aria-checked="${Boolean(player.lead)}" class="filter-check"` +
+        ` data-bt="spotlead|map|${where}"><span class="check-box">${TICK}</span>Lead</button>` +
+        `<button type="button" class="quiet-word remove" data-bt="spotempty|map|${where}">${CANCEL_ICON}<span class="words">Remove from spot</span></button></div>`
+      : `<div class="bt-card-head"><span class="bt-card-who"><b class="bt-spot-who">Empty spot</b></span>${close}</div>` + search('Put a player')) +
+      '</div>';
   }
   return { toolbar: mode + addTime, below: '', card };
 }

@@ -17,7 +17,7 @@ import { escapeForPage } from './ui/escape.ts';
 import { watchBrokenPictures } from './ui/broken-picture.ts';
 import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES, SHARED_WITH_STATE } from './calendar/fort-season.ts';
 import { fortressBoard, leadBuffsCard, planPlaces, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
-import { CANCEL_ICON, SAVE_ICON } from './ui/battle-common.ts';
+import { CANCEL_ICON, SAVE_ICON, privateChoice } from './ui/battle-common.ts';
 import {
   readFortDrafts, startFortDraft, setFortDraftEntry, setFortDraftPlaces, shareFortDraft, deleteFortDraft, publishFortDraft, renameFortDraft, type FortDraft,
   type FortDraftEntry
@@ -1310,7 +1310,7 @@ function fortDraftActs(): string {
   if (!open) return '';
   const mine = open.createdBy === person?.userId;
   return '<div class="bt-draft-acts fp-draft-acts">' +
-    (mine ? `<button type="button" class="row-word" data-fort-plan="share|${open.id}">${open.isShared ? 'Make private' : 'Share'}</button>` : '') +
+    (mine ? privateChoice(open.isShared, `data-fort-plan="share|${open.id}"`) : '') +
     `<button type="button" class="row-word" data-fort-plan="publish|${open.id}">Publish</button>` +
     (mine ? `<button type="button" class="row-word" data-fort-plan="delete|${open.id}">Delete</button>` : '') + '</div>';
 }

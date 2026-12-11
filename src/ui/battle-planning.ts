@@ -5,7 +5,7 @@
 // element saved on its own (src/data/battle-drafts.ts).
 import { database } from '../data/database.ts';
 import {
-  readBattleDrafts, readPublishedParts, battleWorkStarted, startBattleDraft, setDraftEntry, shareDraft, deleteDraft,
+  readBattleDrafts, readPublishedParts, battleWorkStarted, startBattleDraft, setDraftEntry, shareDraft, deleteDraft, renameDraft,
   publishDraft, watchBattle, type BattleDraft, type BattlePart, type PublishedPart, type DraftContent
 } from '../data/battle-drafts.ts';
 import { forgetPlayerSearch, playerSearchChoice } from './player-search.ts';
@@ -61,7 +61,7 @@ let openPick: string | null = null;
 // A delete waiting for its yes (her, 3 Dec: "Can we be more careful with those delete buttons?").
 let asking: { action: string; part: BattlePart; first: string; second: string; question: string; yes: string } | null = null;
 // Each draft being edited: what it was when Edit was pressed and the elements changed since, for Cancel.
-const snapshots = new Map<number, { content: DraftContent; touched: Set<string> }>();
+const snapshots = new Map<number, { content: DraftContent; touched: Set<string>; title?: string }>();
 // A lead not added because they are already in a wave of that time block, with the words shown under it.
 let refused: { rally: string; words: string } | null = null;
 
@@ -140,7 +140,7 @@ function partView(context: BattleContext, state: BattleState, part: BattlePart):
   if (open === undefined || (open !== null && !drafts.some(one => one.id === open))) open = published ? null : drafts[0]?.id ?? null;
   return { part, canEdit, drafts, published, openDraftId: canEdit ? open : null, workStarted: Boolean(state.started[part]),
     userId: context.userId, loading: state.published === null || state.drafts === null,
-    deleteAsked: open !== null && state.deleteAsked === open, editing: canEdit && open !== null && Boolean(state.editing[part]) };
+    deleteAsked: open !== null && state.deleteAsked === open, editing: canEdit && open !== null && Boolean(state.editing[part]), openPick };
 }
 
 // Starts reading a battle's plan in the background, so its tab shows at once when opened.
@@ -284,7 +284,7 @@ function act(action: string, part: BattlePart, first: string, second: string, co
   if (action === 'open') { state.open[part] = first ? Number(first) : null; state.editing[part] = false; selectedSpot = null; redraw(); return true; }
   if (action === 'edit') {
     const draft = openDraft(part);
-    if (draft) snapshots.set(draft.id, { content: JSON.parse(JSON.stringify(draft.content)), touched: new Set() });
+    if (draft) snapshots.set(draft.id, { content: JSON.parse(JSON.stringify(draft.content)), touched: new Set(), title: draft.title });
     state.editing[part] = true;
     redraw();
     return true;
@@ -295,6 +295,11 @@ function act(action: string, part: BattlePart, first: string, second: string, co
     if (draft && snapshot) {
       snapshots.delete(draft.id);
       for (const key of Array.from(snapshot.touched)) void setEntry(draft, key, snapshot.content[key] ?? null);
+      // A name typed while editing goes back too.
+      if (snapshot.title !== undefined && draft.title !== snapshot.title) {
+        draft.title = snapshot.title;
+        void renameDraft(draft.id, snapshot.title).catch(reread);
+      }
     }
     state.editing[part] = false;
     openPick = null;
@@ -346,6 +351,7 @@ function act(action: string, part: BattlePart, first: string, second: string, co
     return true;
   }
   if (action === 'time') { mapTime = Number(first); selectedSpot = null; redraw(); return true; }
+  if (action === 'unspot') { selectedSpot = null; redraw(); return true; }
   if (action === 'brush') { brush = first; redraw(); return true; }
 
   const draft = openDraft(part);
@@ -574,6 +580,14 @@ const NUMBERS = new Set(['start', 'end', 'theirs']);
 
 // A field left or a choice picked on the Plan or Battle map page.
 export function battleChange(target: HTMLElement): boolean {
+  // A draft's name typed in place is written as its box is left (an empty box keeps the name it had).
+  if (target instanceof HTMLInputElement && target.dataset.btDraftName) {
+    const draft = current ? (stateOf(current).drafts ?? []).find(one => one.id === Number(target.dataset.btDraftName)) : undefined;
+    const title = target.value.trim();
+    if (draft && title && title !== draft.title) { draft.title = title; void renameDraft(draft.id, title).catch(reread); }
+    else if (draft) target.value = draft.title || 'Draft';
+    return true;
+  }
   // A typed name emptied clears it; one not picked from the list goes back to what it was.
   if (target instanceof HTMLInputElement && target.dataset.btSearch && target.closest('.bt-page')) {
     const [kind, key, path] = (target.dataset.btSearch as string).split('|');
