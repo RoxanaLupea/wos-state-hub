@@ -209,7 +209,9 @@
 .ts-rung strong { font-size: 0.875rem; font-weight: 900; color: var(--text); }
 .ts-rung > small { font-size: 0.6875rem; color: var(--text-muted); }
 
-/* Folding cards, the profile's fold: the chevron at the end of the title row, up when open. */
-.ts-phase h3 .chev { width: 0.875rem; height: 0.875rem; margin-left: auto; align-self: center; color: var(--text-muted); transform: rotate(180deg); }
-.ts-phase.ts-closed h3 .chev { transform: none; }
-.ts-phase.ts-closed > :not(h3):not(.ts-when):not(.ts-key) { display: none; }
+/* A folding part inside a card, the profile's fold: its title row with the chevron at the end, up when open. */
+.ts-fold-title { display: flex; align-items: center; width: 100%; margin-top: 0.5rem; padding: 0.25rem 0; background: none; border: 0; cursor: pointer;
+  font: inherit; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--section); }
+.ts-fold-title .chev { width: 0.875rem; height: 0.875rem; margin-left: auto; color: var(--text-muted); transform: rotate(180deg); }
+.ts-fold.ts-closed .ts-fold-title .chev { transform: none; }
+.ts-fold.ts-closed .ts-fold-body { display: none; }
