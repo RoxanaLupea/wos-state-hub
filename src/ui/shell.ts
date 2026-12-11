@@ -61,6 +61,8 @@ export const PAGES: Page[] = [
       // over every page, so Availability is not a page for it.
       // SvS's Battle: Attendance, the Plan and its formations in one sliding row (Roxanne, 10 Dec: "i don't want 4 pages").
       { id: 'battle', label: 'Battle', onlyFor: 'svs' },
+      // Frostdragon Tyrant's Schedule, its first page (her, 11 Dec: the whole event on one timeline).
+      { id: 'schedule', label: 'Schedule', onlyFor: 'tyrant' },
       { id: 'availability', label: 'Availability', notFor: ['svs', 'tyrant'] },
       { id: 'roster', label: 'Roster', notFor: 'svs' },
       { id: 'plan', label: 'Plan', notFor: 'svs' },
