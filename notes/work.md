@@ -908,8 +908,8 @@ LIVE 11 Dec 19:4x: Tyrant alliance cards: the tag in the title opens the site's 
      only on the phone. Second tab the state alliances (today's Roster, renamed). The Plan (heroes, who rallies) later,
      optional. She wants it to discuss with the team on 12 Dec.
      Facts: data/captures/frostdragon-tyrant.md (game rules from her 18 screenshots; WoSTools skill costs, a guide).
-     Pictures: her 8 (Capital, 4 Spires, Escort, 2 ores) in public/images/frostdragon-tyrant/ (notes/crops.md); the 8
-     skill icons still missing (only in her screenshots).
+     Pictures: her 8 (Capital, 4 Spires, Escort, 2 ores) in public/images/frostdragon-tyrant/ (notes/crops.md); her 8
+     Crystal Skill icons in public/images/frostdragon-tyrant/skills/.
      Roster corrections from her (11 Dec 19:49-19:53), for when it is redone: no Last qualified / This time row and no
      threshold on the cards (cards show power only); Add as the site's add icon (ADD_ICON, edit-button), never "+ Alliance";
      no segmented switch: swipe as Fortress Season does. The threshold (her "Yes", 19:55, to Claude's
