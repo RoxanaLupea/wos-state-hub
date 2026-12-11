@@ -912,8 +912,9 @@ LIVE 11 Dec 19:4x: Tyrant alliance cards: the tag in the title opens the site's 
      skill icons still missing (only in her screenshots).
      Roster corrections from her (11 Dec 19:49-19:53), for when it is redone: no Last qualified / This time row and no
      threshold on the cards (cards show power only); Add as the site's add icon (ADD_ICON, edit-button), never "+ Alliance";
-     no segmented switch: swipe as Fortress Season does. The threshold: one number, known when sign-up ends (asked her
-     where; open).
+     no segmented switch: swipe as Fortress Season does. The threshold (her "Yes", 19:55, to Claude's
+     proposal): one number in the row next to Add, never on the cards; last time's until sign-up ends, then this
+     time's, set by battle managers.
   Also open: what she dislikes in the SvS map's top row (Game view / From above tabs, Export), asked 11 Dec, no answer;
   slow reload on the phone (4 s+), not looked into further.
 
