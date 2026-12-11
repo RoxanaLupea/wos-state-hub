@@ -8,7 +8,8 @@ const DAY = 1440;
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 // startMinute: the event's start in minutes since 1970 (UTC); nowMinute: the time now, the same way.
-export function tyrantSchedulePage(startMinute: number, nowMinute: number): string {
+// part: the whole page on a computer; on the phone each in its own tab (her, 11 Dec 23:17): 'schedule', 'skills', 'map'.
+export function tyrantSchedulePage(startMinute: number, nowMinute: number, part = 'all'): string {
   // A date on the timeline: the day after the start, and the time (minutes after midnight UTC).
   const when = (dayAfter, minuteOfDay) => {
     const date = new Date((startMinute + dayAfter * DAY + minuteOfDay) * 60000);
@@ -179,6 +180,8 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number): stri
     spot('ts-capital', 'capital', 'Capital', 49.2, 53.3) + tags +
     '</div></div>';
 
+  if (part === 'skills') return `<div class="ts-page ts-part-page">${skillCol}</div></div>`;
+  if (part === 'map') return `<div class="ts-page ts-part-page"><div class="ts-col ts-sidecol">${mapCol}</div>`;
   const page = `<div class="ts-page">${schedule}${skillCol}${mapCol}</div>`;
   return page;
 }

@@ -17,6 +17,8 @@ export interface SubPage {
   notFor?: string | string[];
   // A page only admins see (the Admin section's own pages, apart from Compare).
   adminOnly?: boolean;
+  // A tab only on the phone: on a computer its content is on the page beside the others (Tyrant's Crystal Skills, Map).
+  phoneOnly?: boolean;
   // A page a guest (not signed in) sees too.
   forGuests?: boolean;
 }
@@ -63,6 +65,8 @@ export const PAGES: Page[] = [
       { id: 'battle', label: 'Battle', onlyFor: 'svs' },
       // Frostdragon Tyrant's Schedule, its first page (her, 11 Dec: the whole event on one timeline).
       { id: 'schedule', label: 'Schedule', onlyFor: 'tyrant' },
+      { id: 'crystal-skills', label: 'Crystal Skills', onlyFor: 'tyrant', phoneOnly: true },
+      { id: 'tyrant-map', label: 'Map', onlyFor: 'tyrant', phoneOnly: true },
       { id: 'availability', label: 'Availability', notFor: ['svs', 'tyrant'] },
       { id: 'roster', label: 'Roster', notFor: 'svs' },
       { id: 'plan', label: 'Plan', notFor: 'svs' },
@@ -280,7 +284,7 @@ export function sectionNav(pageId: string, openSubPage: string, controls = '', e
   // With no page named, the first one is the open one.
   const openId = openSubPage || pages[0].id;
   const tabs = pages.map(sub =>
-    `<button type="button" class="section-tab" data-sub-page="${sub.id}"` +
+    `<button type="button" class="section-tab${sub.phoneOnly ? ' phone-only' : ''}" data-sub-page="${sub.id}"` +
     `${sub.id === openId ? ' aria-current="page"' : ''}>${escapeForPage(labels[sub.id] ?? sub.label)}</button>`).join('');
 
   return `<nav class="section-nav" aria-label="${escapeForPage(page.label)}">` +

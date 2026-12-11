@@ -306,3 +306,16 @@
 img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: none; border-radius: 0; object-fit: contain; }
 /* No dividing lines inside the schedule's cards (her, 11 Dec): the points fold has no line above it. */
 .ts-phase .points-list { border-top: 0; }
+/* Phone (her, 11 Dec 23:17): the schedule alone in its tab; Crystal Skills and the map each in their own tab. */
+@media (min-width: 1000px) {
+  .section-tab.phone-only { display: none; }
+}
+@media (max-width: 999.98px) {
+  .ts-page { display: block; }
+  .ts-page .ts-col { max-height: none; overflow: visible; }
+  .ts-page > .ts-sidecol { display: none; }
+  .ts-page.ts-part-page > .ts-sidecol { display: block; padding-top: 0.5rem; }
+  .ts-schedule { height: auto; padding: 0.5rem 0 1.5rem; }
+  .ts-part-page .ts-board { width: 100%; height: auto; aspect-ratio: 2144 / 1907; }
+  .ts-part-page .ts-maphead { width: 100%; }
+}
