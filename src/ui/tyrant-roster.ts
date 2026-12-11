@@ -22,6 +22,7 @@ export interface RosterPerson {
 
 export interface AllianceRoster {
   rosterId: string;
+  allianceId: string;
   tag: string;
   combatants: RosterPerson[];
   fillers: RosterPerson[];
@@ -33,6 +34,9 @@ export interface TyrantRosterOptions {
   // The alliances that play, each with its list; Attendance takes the columns they leave.
   alliances: AllianceRoster[];
   mayEdit: boolean;
+  // The alliances that can play (id, tag), for changing an alliance's tag; and the alliance whose list of tags is open.
+  allianceChoices: [string, string][];
+  openTagRosterId: string;
 }
 
 // One line per player, so as much of the list as can be is seen at once (Roxanne, 10 Dec: "the rows shouldn't be too
@@ -52,11 +56,24 @@ function part(title: string, people: RosterPerson[], places: number): string {
   return `<h4 class="tr-part">${escapeForPage(title)}<span>${people.length}/${places}</span></h4><div class="tr-list">${rows}</div>`;
 }
 
-// An alliance's list: its tag and its power (the sum of its picked players' power), Combatants on top, Fillers under.
-function allianceCard(alliance: AllianceRoster): string {
+// An alliance's list (Roxanne, 11 Dec): its tag and its power (the sum of its picked players' power) in the event's
+// colour, Combatants on top, Fillers under, each strongest first. Those who pick change the tag from the title, as a
+// label only ("putting a name on it is just like a label ... Only the tag changes"), or remove the alliance there.
+function allianceCard(alliance: AllianceRoster, options: TyrantRosterOptions): string {
+  const strongestFirst = (people: RosterPerson[]) => people.slice().sort((left, right) => (right.power ?? 0) - (left.power ?? 0));
   const total = alliance.combatants.concat(alliance.fillers).reduce((sum, one) => sum + (one.power ?? 0), 0);
-  return `<section class="tr-card glass"><h3 class="tr-title">${escapeForPage(alliance.tag)}<b>${escapeForPage(shortNumber(total))}</b></h3>` +
-    part('Combatants', alliance.combatants, COMBATANT_PLACES) + part('Fillers', alliance.fillers, FILLER_PLACES) + '</section>';
+  const isOpen = options.openTagRosterId === alliance.rosterId;
+  const taken = new Set(options.alliances.filter(one => one.rosterId !== alliance.rosterId).map(one => one.allianceId));
+  const list = isOpen ? '<div class="bt-pick" role="menu">' + options.allianceChoices.filter(([id]) => !taken.has(id)).map(([id, tag]) =>
+      `<button type="button" class="bt-opt${id === alliance.allianceId ? ' on' : ''}" role="menuitemradio" aria-checked="${id === alliance.allianceId}"` +
+      ` data-tyrant="${escapeForPage('retag|' + alliance.rosterId + '|' + id)}">${escapeForPage(tag)}</button>`).join('') +
+      `<button type="button" class="bt-opt remove" role="menuitem" data-tyrant="${escapeForPage('unroster|' + alliance.rosterId)}">Remove alliance</button></div>` : '';
+  const tag = options.mayEdit
+    ? `<span class="bt-pick-at tr-tag-at"><button type="button" class="tr-tag" aria-haspopup="menu" aria-expanded="${isOpen}"` +
+      ` data-tyrant="${escapeForPage('tagopen|' + alliance.rosterId)}">${escapeForPage(alliance.tag)}</button>${list}</span>`
+    : `<span class="tr-tag-name">${escapeForPage(alliance.tag)}</span>`;
+  return `<section class="tr-card tr-alliance glass${isOpen ? ' tr-open' : ''}"><h3 class="tr-title">${tag}<b>${escapeForPage(shortNumber(total))}</b></h3>` +
+    part('Combatants', strongestFirst(alliance.combatants), COMBATANT_PLACES) + part('Fillers', strongestFirst(alliance.fillers), FILLER_PLACES) + '</section>';
 }
 
 // The run's qualifying power, in the row under the top bar: the last alliance that qualified the time before, and
@@ -71,9 +88,11 @@ export function qualifyingFacts(lastQualified: number | null, thisQualified: num
 
 export function tyrantRosterPage(options: TyrantRosterOptions): string {
   const attendance = `<section class="tr-card tr-attendance glass">${options.attendanceHtml}</section>`;
-  const lists = options.alliances.length ? options.alliances.map(one => allianceCard(one)).join('')
+  const lists = options.alliances.length ? options.alliances.map(one => allianceCard(one, options)).join('')
     : `<section class="tr-card glass"><p class="tr-empty">${options.mayEdit ? 'Add the alliances that play with + Alliance.' : 'No alliance is picked yet.'}</p></section>`;
-  return `<div class="tyrant-roster" style="--alliances: ${Math.max(1, options.alliances.length)}">${attendance}${lists}</div>`;
+  // One alliance takes the room of two, its lists on two halves (Roxanne, 11 Dec).
+  const single = options.alliances.length === 1 ? ' tr-single' : '';
+  return `<div class="tyrant-roster${single}" style="--alliances: ${Math.max(1, options.alliances.length)}">${attendance}${lists}</div>`;
 }
 
 // A row of Attendance for those who pick (Roxanne, 10 Dec): an Alliance column and a Role column. "we have an alliance

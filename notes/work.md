@@ -887,6 +887,10 @@ file whenever something here changes. She tells you what to do next; do only tha
 LIVE 11 Dec 15:20: the SvS map's view from above and Export (notes/standards/maps.md, "Views and export").
 LIVE 11 Dec 17:20: Tyrant roster sorting (src/ui/attendance-page.ts): Time (default, header "Time" not UTC) = most hours,
   then troops (tier, FC, skill), then labyrinth; Troops = troops, hours, labyrinth; Labyrinth = score only.
+LIVE 11 Dec 19:4x: Tyrant alliance cards: the tag in the title opens the site's list to change it (a label only, the
+  picks stay) or "Remove alliance" (its picks go with it); the card in the event colour (tint, tag, power, lines under
+  Combatants/Fillers); lists strongest first. One alliance: 9 + 7 columns, each list on two halves of 3 with 1 between,
+  filled left, right. Two alliances: 9 + 3.5 + 3.5, one list each.
   Next: the phone swipe Attendance <-> alliance lists, drawn for her first.
 
 ## To discuss later (her, 11 Dec: "I'll put it in the notes and we'll discuss it later")

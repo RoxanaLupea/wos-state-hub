@@ -3702,6 +3702,7 @@ function handleClicks(event: MouseEvent): void {
   }
 
   // Frostdragon Tyrant's Roster: adding an alliance, and picking people for one.
+  if (workChoices.get('tyrant-tag-open') && !target.closest('.tr-tag-at')) { workChoices.set('tyrant-tag-open', ''); draw(); }
   const tyrantNew = target.closest<HTMLElement>('[data-tyrant-new-alliance]');
   const tyrantAction = target.closest<HTMLElement>('[data-tyrant]')?.dataset.tyrant;
   if (tyrantNew || tyrantAction) {
@@ -4544,7 +4545,7 @@ function tyrantRosterMarkup(): string {
       return { memberId: String(one.id), playerId: String(one.in_game_id), name: line?.player.name || String(one.in_game_name ?? ''),
         avatar: line?.player.avatar ?? null, power: line?.player.power ?? null };
     });
-  const lists = rosters.map(roster => ({ rosterId: String(roster.id), tag: allianceTagOf(roster.alliance_id),
+  const lists = rosters.map(roster => ({ rosterId: String(roster.id), allianceId: String(roster.alliance_id), tag: allianceTagOf(roster.alliance_id),
     combatants: people(roster.id, 'joiner'), fillers: people(roster.id, 'filler') }));
   const choices = lists.map(list => ({ rosterId: list.rosterId, tag: list.tag,
     full: { joiner: list.combatants.length >= COMBATANT_PLACES, filler: list.fillers.length >= FILLER_PLACES } }));
@@ -4558,7 +4559,9 @@ function tyrantRosterMarkup(): string {
     actions: mayEdit && choices.length ? line => pickButtons(line.player.playerId, choices, heldBy(line.player.playerId),
       workChoices.get('tyrant-ally|' + line.player.playerId) || defaultRosterId) : undefined,
     actionsHead: PICK_HEADS, playerHead: 'Player', longestFirst: true, withPower: true });
-  return tyrantRosterPage({ attendanceHtml, alliances: lists, mayEdit });
+  return tyrantRosterPage({ attendanceHtml, alliances: lists, mayEdit,
+    allianceChoices: alliancesStillHere(alliances).map(one => [one.id, one.tag] as [string, string]),
+    openTagRosterId: workChoices.get('tyrant-tag-open') ?? '' });
 }
 
 // The power of the last alliance that qualified: this run's once known, and the run before's.
@@ -4580,6 +4583,10 @@ async function changeTyrantRoster(action: string): Promise<void> {
     draw();
     return;
   }
+  // The list of tags in an alliance's title: opened by its tag, closed by any other choice.
+  const openTag = workChoices.get('tyrant-tag-open') ?? '';
+  workChoices.set('tyrant-tag-open', what === 'tagopen' && openTag !== first ? first : '');
+  if (what === 'tagopen') { draw(); return; }
   const run = tyrantRun();
   if (!run || !person) return;
   try {
@@ -4618,6 +4625,18 @@ async function changeTyrantRoster(action: string): Promise<void> {
       await rereadTables('roster_members');
     } else if (what === 'remove') {
       await deleteRow('roster_members', 'id', Number(first));
+      await rereadTables('roster_members');
+    } else if (what === 'retag') {
+      // Only the label changes: the players picked stay in that alliance (Roxanne, 11 Dec).
+      const [, rosterId, allianceId] = action.split('|');
+      const roster = run.rosters.find(one => String(one.id) === rosterId);
+      if (!roster || roster.alliance_id === allianceId) { draw(); return; }
+      await saveRow('rosters', { id: roster.id, alliance_id: allianceId, updated_by: person.userId, updated_at: new Date().toISOString() });
+      await rereadTables('rosters');
+    } else if (what === 'unroster') {
+      // Removing an alliance removes its picks with it (roster_members cascade); those players are free to pick again.
+      await deleteRow('rosters', 'id', Number(first));
+      await rereadTables('rosters');
       await rereadTables('roster_members');
     }
   } catch (problem) {

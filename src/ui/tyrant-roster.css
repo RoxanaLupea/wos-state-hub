@@ -1,6 +1,6 @@
 /* Frostdragon Tyrant > Roster (tyrant-roster.ts). On a computer Attendance on 9 columns and each playing alliance on 3.5 (Roxanne, 10 Dec),
-   starting at the same height, each scrolling inside itself (Roxanne, 10 Dec): with one alliance the two cards sit in
-   the middle, with two they fill the 16 (9 + 3.5 + 3.5). On a phone one under another. */
+   starting at the same height, each scrolling inside itself (Roxanne, 10 Dec): with one alliance 9 + 7 (the alliance on two halves),
+   with two 9 + 3.5 + 3.5. On a phone one under another. */
 .tyrant-roster { display: flex; flex-direction: column; gap: 1rem; }
 .tr-card { display: flex; flex-direction: column; gap: 0.625rem; padding: 0.875rem; min-width: 0; }
 .tr-attendance > .work-page { margin: 0 !important; padding: 0 !important; width: auto; max-width: none !important; }
@@ -65,8 +65,26 @@
   .tyrant-roster { display: grid; height: calc(100vh - 9.375rem); column-gap: var(--gutter); align-items: start; justify-content: center;
     grid-template-columns: calc(var(--column) * 9 + var(--gutter) * 8) repeat(var(--alliances), calc(var(--column) * 3.5 + var(--gutter) * 2.5)); }
   .tr-card { max-height: 100%; overflow-y: auto; }
+  .tr-card.tr-open { overflow: visible; }
+  /* One alliance (Roxanne, 11 Dec): its card on 7 columns, the room of two; each list on two halves of 3 columns with
+     one column between, filled left, right, left, right from the strongest, so a new pick never makes the rest jump. */
+  .tyrant-roster.tr-single { grid-template-columns: calc(var(--column) * 9 + var(--gutter) * 8) calc(var(--column) * 7 + var(--gutter) * 6); }
+  .tr-single .tr-alliance .tr-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--column) + var(--gutter) * 2); }
 }
 .tr-controls { display: flex; align-items: center; gap: 0.5rem 1rem; flex-wrap: wrap; }
 .tr-controls .predictions-head { width: auto; }
 
 .tr-attendance .inv.att .att-power { font-size: 0.875rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* An alliance's card in the event's colour (Roxanne, 11 Dec: "use the event color ... a hint of that color in the background"):
+   a tint fading down the card, the tag and the power in the colour, a line in it under Combatants and Fillers. */
+.tr-alliance { background-image: linear-gradient(180deg, color-mix(in srgb, var(--section) 14%, transparent),
+  color-mix(in srgb, var(--section) 4%, transparent) 40%); }
+.tr-alliance .tr-title { padding-bottom: 0.5rem; }
+.tr-alliance .tr-title b { color: var(--section); font-size: 1.125rem; }
+.tr-tag-name { color: var(--section); }
+.tr-tag { all: unset; cursor: pointer; font: inherit; letter-spacing: inherit; color: var(--section); padding-right: 1.25rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23B9C2D9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right center; }
+.tr-tag-at .bt-pick { max-height: none; font-family: var(--font); letter-spacing: normal; text-transform: none; }
+.tr-alliance .tr-part { padding-bottom: 0.375rem; border-bottom: 1px solid color-mix(in srgb, var(--section) 55%, transparent); color: var(--section); }
+.tr-alliance .tr-part span { color: var(--text); }
