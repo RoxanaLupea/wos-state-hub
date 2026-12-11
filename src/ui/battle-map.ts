@@ -659,12 +659,12 @@ async function asDataAddress(address: string): Promise<string> {
   });
 }
 
-// The site's name font (Roboto) carried in the picture, so the names look as on the site; the site holds its own copy
-// of it (public/fonts, from the Fontsource package, SIL Open Font License), so a picture never depends on Google Fonts
-// (Roxanne, 11 Dec: "It's not acceptable to render with another font").
+// The site's name font (Roboto, its common letters) carried in the picture, so the names look as on the site; the
+// site serves its own fonts (public/fonts), so a picture never depends on Google Fonts (Roxanne, 11 Dec: "It's not
+// acceptable to render with another font").
 async function nameFontRules(): Promise<string> {
-  const font = await asDataAddress(`${import.meta.env.BASE_URL}fonts/roboto-latin-wght.woff2`);
-  return `@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 100 900; src: url(${font}) format('woff2'); }`;
+  const font = await asDataAddress(`${import.meta.env.BASE_URL}fonts/roboto-latin-wdth-normal.woff2`);
+  return `@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 100 900; font-stretch: 75% 100%; src: url(${font}) format('woff2'); }`;
 }
 
 // A picture (PNG) of the map in the view shown, the whole map at the time shown, without tools, the spot picked or the
