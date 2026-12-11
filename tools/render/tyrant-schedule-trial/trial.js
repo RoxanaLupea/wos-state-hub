@@ -6,7 +6,7 @@
   const pic = (name, small) => `<img src="${img(name)}" alt=""${small ? ' class="ts-small"' : ''}>`;
   // A card folds like the profile's parts (fold-title and its chevron): closed, it shows its main line; open, everything.
   const chevron = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const mark = '<img class="ts-mark" src="' + img('dragonmark') + '" alt="Dragonmarks">';
+  const mark = '<img class="ts-mark" src="https://raw.githubusercontent.com/RoxanaLupea/wos-state-hub/main/public/images/items/dragon-mark.png" alt="Dragonmarks">';
   const right = '<svg class="ts-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const wrong = '<svg class="ts-wrong" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
   const phase = (when, name, length, body, now = false, extra = '', more = '') => {

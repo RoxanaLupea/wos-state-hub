@@ -57,8 +57,8 @@ Follows notes/standards/. This file holds only what is particular to this event.
 - Dispatch: "Join the alliance before Thursday's reset." (the line about the 60 is still to be written well).
 - Parts that start with a phase sit inside that phase's card, written as a category (uppercase, section colour), no
   lines between, no indent.
-- Tyrant prediction (Wednesday, in dispatch): one row only: Dragonmarks 1K x 3, green check 10K, red cross 500.
-  Not folding. Dragonmarks icon: the grey coin with the dragon head (game calendar), picture still needed.
+- Tyrant prediction (Wednesday, in dispatch): its title, then one row under it: Dragonmarks 1K x 3, green check 10K, red cross 500.
+  Not folding. Dragonmarks: items/dragon-mark.png (hers). No we/our/us, no naming ICE: chests are opened in the state alliance.
 - Champions' Eve (in dispatch, from when sign-up ends): a title, not folding; only its points fold, closed; the
   points come from the site's own Champions' Eve data (16 rows), not hand-written. Levels start at 1, shown as a
   graphic that makes sense, never a table. Chest picture to add when she sends it.

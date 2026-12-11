@@ -311,7 +311,3 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
   kept around the crystal's glow cleared with tools/images/clear-dark-halo.py (top 32%). Still wrong: the dark gaps
   between the wings and the statue went partly see-through (specks on a light background, hardly seen on the site's
   dark one).
-
-- dragonmark.webp (public/images/frostdragon-tyrant/): Dragonmarks coin cut by Claude, one attempt, from her in-game
-  calendar screenshot (11 Dec 20:50 UTC, Championship Prediction rewards, first tile). Flaw: a little of the orange
-  tile shows at the top left and bottom right edge.
