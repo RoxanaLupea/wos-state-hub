@@ -11,8 +11,8 @@
     step(hour + ':00', `Spire round ${index + 1}, open until ${hour}:30`)).slice(0, 2);
   const battleSteps = '<div class="ts-steps">' +
     step('11:00', 'Enter. Cities land at random in the Border Region') +
-    step('11:05', 'Preparation over: teleport, attack, scout, garrison') +
     spireRounds[0] +
+    step('11:05', 'Preparation over: teleport, attack, scout, garrison') +
     step('12:00', 'Capital opens; Frostdragon Escorts appear') +
     spireRounds[1].replace('ts-step ', 'ts-step ts-step-now ') +
     step('12:15', 'Dragonite Ores appear; both refresh every 30 min') +
@@ -59,8 +59,7 @@
     spot('ts-spire', 'blade-spire', 'Blade', '+50% Attack', 50, 73) +
     spot('ts-capital', 'capital', 'Capital', '', 50, 48) + '</div></div>';
   const roster = document.querySelector('.tyrant-roster');
-  const holder = roster.parentElement;
-  holder.innerHTML = `<div class="ts-page">${schedule}${info}${map}</div>`;
+  roster.outerHTML = `<div class="ts-page">${schedule}${info}${map}</div>`;
   const controls = document.querySelector('.tr-controls');
   if (controls) controls.style.display = 'none';
   const names = { roster: 'Schedule', plan: 'Alliances', 'battle-map': 'Plan' };
