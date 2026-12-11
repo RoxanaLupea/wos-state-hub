@@ -22,19 +22,32 @@ function strength(line: AttendanceLine): number {
   }, 0);
 }
 
+// Who can attend, the longest first, can't attend last: the hours they are there (Roxanne, 11 Dec: "We care if they
+// can attend the full event").
+function hours(line: AttendanceLine): number {
+  return line.answer.cannotAttend || line.answer.arrive === null || line.answer.leave === null ? -1 : line.answer.leave - line.answer.arrive;
+}
+
 function sorted(lines: AttendanceLine[], sort: AttendanceSort, longestFirst = false): AttendanceLine[] {
   const byStrength = (left: AttendanceLine, right: AttendanceLine) => strength(right) - strength(left);
+  const byLabyrinth = (left: AttendanceLine, right: AttendanceLine) => (right.player.labyrinth ?? 0) - (left.player.labyrinth ?? 0);
+  const byHours = (left: AttendanceLine, right: AttendanceLine) => hours(right) - hours(left);
   const copy = lines.slice();
-  if (sort === 'troops') return copy.sort(byStrength);
-  if (sort === 'labyrinth') return copy.sort((left, right) => (right.player.labyrinth ?? 0) - (left.player.labyrinth ?? 0));
+  // Troops: the strongest troops first, then the most hours, then the highest labyrinth (Roxanne, 11 Dec: "if we sort
+  // by those with the best troops, then we're gonna prioritize those with best troops and the most time, and then
+  // highest labyrinth score").
+  if (sort === 'troops') return copy.sort((left, right) => byStrength(left, right) || byHours(left, right) || byLabyrinth(left, right));
+  // Labyrinth: the score alone ("for this one, just do the labyrinth").
+  if (sort === 'labyrinth') return copy.sort(byLabyrinth);
   if (sort === 'power') return copy.sort((left, right) => (right.player.power ?? 0) - (left.player.power ?? 0));
   if (sort === 'answered') return copy.sort((left, right) => left.answer.answeredAt.localeCompare(right.answer.answeredAt));
-  // By time: those who come first, then those who stay longest; can't attend last. With longestFirst, those who can be
-  // there the longest come first (Frostdragon Tyrant, Roxanne 10 Dec).
-  const length = (line: AttendanceLine) => (line.answer.leave ?? 0) - (line.answer.arrive ?? 0);
+  // By time with longestFirst (Frostdragon Tyrant): the most hours first, then the strongest troops, then the highest
+  // labyrinth (her, 11 Dec: "we prioritize by how many hours they can attend ... take all the ones who have T12 skill 3
+  // and then sort those based on labyrinth. Then the lower troops and so on"). Otherwise those who come first, then
+  // those who stay longest; can't attend last.
+  if (longestFirst) return copy.sort((left, right) => byHours(left, right) || byStrength(left, right) || byLabyrinth(left, right));
   return copy.sort((left, right) =>
     Number(left.answer.cannotAttend) - Number(right.answer.cannotAttend) ||
-    (longestFirst ? length(right) - length(left) : 0) ||
     (left.answer.arrive ?? 0) - (right.answer.arrive ?? 0) || (right.answer.leave ?? 0) - (left.answer.leave ?? 0) ||
     byStrength(left, right));
 }
@@ -88,6 +101,6 @@ export function attendancePage(options: AttendanceOptions): string {
   };
   return `<div class="work-page inv inset att">` +
     `<div class="att-list" aria-label="${escapeForPage('Attendance')}">` +
-    `<div class="att-row att-head"><span></span><span class="att-player-head">${escapeForPage(options.playerHead ?? '')}</span>${options.withPower ? head('power', 'Power') : ''}${head('troops', 'Troops')}${head('labyrinth', 'Labyrinth')}${head('times', 'UTC')}${options.actions ? options.actionsHead ?? '<span></span>' : ''}</div>` +
+    `<div class="att-row att-head"><span></span><span class="att-player-head">${escapeForPage(options.playerHead ?? '')}</span>${options.withPower ? head('power', 'Power') : ''}${head('troops', 'Troops')}${head('labyrinth', 'Labyrinth')}${head('times', options.longestFirst ? 'Time' : 'UTC')}${options.actions ? options.actionsHead ?? '<span></span>' : ''}</div>` +
     `${rows}</div></div>`;
 }
