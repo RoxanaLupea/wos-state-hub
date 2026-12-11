@@ -124,6 +124,10 @@ file whenever something here changes. She tells you what to do next; do only tha
   cut with "…". A name too long for one line shows the player's nickname: table player_nicknames
   (supabase/player-nicknames.sql, on her yes 11 Dec), set on the profile by battle planners (her: "Whomever can do the
   planning and put people on the map"). Without a nickname a long single word shows whole, smaller.
+  LIVE 11 Dec 04:40: the map zooms and drags like a map on the web (src/ui/map-pan-zoom.ts, shared by any SVG map
+  with data-pan-key and data-base-view, for her alliance map planner too): wheel or pinch zooms around the point,
+  double tap zooms in, a drag moves it; whole map to 4 times closer, never dragged off; the view stays across redraws;
+  in edit, dragging a name still moves the player. Names grow with the zoom (fitMapNames reads the view box).
   NEXT, her map (notes/pages/map.md): she explains it; nothing built before that.
   WHERE IT STANDS, end of the chat of 10 Dec, 18:50 (read this first; the blocks under it are older).
   LIVE 10 Dec evening (straight to the site): SvS Battle plan sections lit only on battle day; FDT availability asked from a
