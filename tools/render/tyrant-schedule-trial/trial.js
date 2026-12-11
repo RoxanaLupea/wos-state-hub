@@ -58,9 +58,7 @@
       '<div class="ts-key">Join the alliance <em>before Thursday’s reset</em>.</div>' +
       '<div class="ts-sub">Our leaders pick the 60 members who fight in the battle.</div>' +
       // Tyrant prediction: a part of the card, not folding; what it costs and pays in one line.
-      '<div class="ts-part-title">Tyrant prediction</div>' +
-      '<p class="ts-bet">Bet <span>' + mark + '1K</span> on each of up to 3 alliances.</p>' +
-        '<p class="ts-bet"><span class="ts-pay">' + right + mark + '10K</span><span class="ts-pay">' + wrong + mark + '500</span></p>' +
+      '<div class="ts-part-title">Tyrant prediction<span class="ts-part-pay">' + mark + '1K \u00d7 3<span class="ts-pay">' + right + mark + '10K</span><span class="ts-pay">' + wrong + mark + '500</span></span></div>' +
       // Champions' Eve: a part of the card, not folding; only its points fold, closed, with the site's points fold.
       '<div class="ts-part-title">Champions’ Eve</div>' +
       '<div class="ts-key">Open your Chief Chests in ICE <em>before Saturday’s reset</em>.</div>' +

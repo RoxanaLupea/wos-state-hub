@@ -291,3 +291,7 @@
 .ts-track b { display: grid; justify-items: center; line-height: 1.1; min-height: 2.25rem; }
 .ts-track b em { margin-left: 0; }
 .ts-pay:first-child { margin-left: 0; }
+/* Tyrant prediction in one row: the title, the bet, right and wrong. */
+.ts-part-title { display: flex; align-items: center; flex-wrap: wrap; }
+.ts-part-pay .ts-pay { display: inline-flex; align-items: center; gap: 0.25rem; margin-left: 0.75rem; font-weight: 800; color: var(--text); }
+.ts-part-pay .ts-right, .ts-part-pay .ts-wrong { width: 1rem; height: 1rem; }
