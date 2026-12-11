@@ -27,9 +27,10 @@
 .bt-rules-heading .bt-state { width: 3.4em; height: 1.3em; font: inherit; font-weight: 700; color: var(--theirs); }
 
 .bt-map-frame { position: relative; }
-/* The whole map fits the window's height, nothing below it cut or faded (Roxanne, 10 Dec: "Make it as big as the height
+/* The map starts on the same column as its tools above it (Roxanne, 11 Dec: "They should be aligned"). The whole map
+   fits the window's height, nothing below it cut or faded (Roxanne, 10 Dec: "Make it as big as the height
    of the screen"; "Why ... do I have fade at the bottom?"): the room under the site's bar, the tabs and the draft line. */
-.bt-castle-map { width: auto; max-width: 100%; height: auto; max-height: calc(100dvh - 14rem); display: block; margin: 0 auto; }
+.bt-castle-map { width: auto; max-width: 100%; height: auto; max-height: calc(100dvh - 14rem); display: block; margin: 0; }
 /* The map zooms and drags like a map on the web (map-pan-zoom.ts): the page leaves fingers and double taps to it. */
 .bt-castle-map { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
 /* The map framed as the site's cards are: their rounded corners and their shadow, with a light edge a step stronger

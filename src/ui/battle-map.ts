@@ -158,8 +158,10 @@ export function fitMapHeight(): void {
     const page = map.closest<HTMLElement>('.work-page');
     if (!page) continue;
     const bottom = page.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(page).paddingBottom) || 0);
-    const room = Math.floor(bottom - map.getBoundingClientRect().top + page.scrollTop);
+    const room = Math.floor(bottom - map.getBoundingClientRect().top - 2);
     map.style.maxHeight = Math.max(240, room) + 'px';
+    // The page measures again whether anything is below, so it shows no fade once the map fits.
+    page.dispatchEvent(new Event('scroll'));
   }
 }
 

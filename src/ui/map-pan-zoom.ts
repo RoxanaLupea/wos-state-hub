@@ -1,6 +1,7 @@
 // Any map drawn as an SVG moves like a map on the web (Roxanne, 11 Dec: "This map should act like any other map, like a
-// Google map. We should be able to zoom in and out and drag"): the wheel or a pinch zooms around the point under it, a
-// double tap zooms in, a drag with the mouse or one finger moves it. Never smaller than the whole map, never dragged
+// Google map. We should be able to zoom in and out and drag"), on a phone too: the wheel or a pinch zooms around the
+// point under it, a drag with the mouse or one finger moves it, and a double tap (or double click) brings the whole map
+// back ("double tap should bring it back to normal"), or zooms in where the whole map shows. Never smaller than the whole map, never dragged
 // off it. A map takes part by carrying data-pan-key (which map it is, so its view stays across redraws) and
 // data-base-view (its whole view box, "x y width height").
 // main.ts calls applyMapViews after every draw, before the names are fitted, and watchMapPanZoom once.
@@ -61,6 +62,23 @@ function zoomAround(map: SVGSVGElement, factor: number, clientX: number, clientY
   whenMoved();
 }
 
+// A second tap close in time and place to the first: back to the whole map, or twice closer where it is whole.
+let lastTap = { time: 0, x: 0, y: 0 };
+function doubleTap(map: SVGSVGElement, event: PointerEvent): void {
+  const now = event.timeStamp;
+  const near = Math.hypot(event.clientX - lastTap.x, event.clientY - lastTap.y) < 30;
+  if (now - lastTap.time < 350 && near) {
+    lastTap = { time: 0, x: 0, y: 0 };
+    const base = baseOf(map);
+    const view = viewOf(map);
+    if (!base || !view) return;
+    if (view.width < base.width - 0.5) { show(map, base); whenMoved(); }
+    else zoomAround(map, 2, event.clientX, event.clientY);
+    return;
+  }
+  lastTap = { time: now, x: event.clientX, y: event.clientY };
+}
+
 // Fingers or the mouse on a map: where each started and the view at that moment.
 const pointers = new Map<number, { x: number; y: number }>();
 let held: { map: SVGSVGElement; view: View; moved: boolean; spread: number; middleX: number; middleY: number } | null = null;
@@ -90,10 +108,6 @@ export function watchMapPanZoom(onMoved: () => void, busy: () => boolean): void 
     event.preventDefault();
     zoomAround(map, Math.exp(-event.deltaY * (event.deltaMode === 1 ? 0.05 : 0.0015)), event.clientX, event.clientY);
   }, { passive: false });
-  document.addEventListener('dblclick', event => {
-    const map = (event.target as Element | null)?.closest?.<SVGSVGElement>('svg[data-pan-key]');
-    if (map) zoomAround(map, 2, event.clientX, event.clientY);
-  });
   document.addEventListener('pointerdown', event => {
     const map = (event.target as Element | null)?.closest?.<SVGSVGElement>('svg[data-pan-key]');
     if (!map || busy() || (event.pointerType === 'mouse' && event.button !== 0)) return;
@@ -128,6 +142,7 @@ export function watchMapPanZoom(onMoved: () => void, busy: () => boolean): void 
   const release = (event: PointerEvent) => {
     if (!pointers.delete(event.pointerId) || !held) return;
     if (held.moved) swallowClick = true;
+    else if (!pointers.size) doubleTap(held.map, event);
     if (pointers.size) restart(held.map);
     else held = null;
   };
