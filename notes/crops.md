@@ -291,3 +291,13 @@ Picture-19 (penguin with a sack) and picture-20 (the reindeer on blue) are not u
 - 2026-12-10-castle-ground-in-game-x596-y602.png: the scorched ground around the castle in game, for reference only
   (no texture for it yet; she could not get one generated).
 - Still to come from her: the turrets.
+
+## Frostdragon Tyrant (her pictures made with Gemini, 11 Dec; originals on the screenshots branch,
+## her-pictures/frostdragon-tyrant/2026-12-11-*.jpg)
+Cut off their black background with tools/images/cut-on-white.py (one cut each, checked with --report: only a thin edge
+line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not used on a page yet.
+- life-spire.webp (crystal staff), dragonbane-spire.webp (trident), shield-spire.webp (shield), blade-spire.webp
+  (sword): named by matching them to the game's Building Details pictures, which carry the same weapons.
+- frostdragon-escort.webp: the armoured beast, as on the game's Battlefield Guide page.
+- dragonite-ore-small.webp and dragonite-ore-large.webp: my names; which is a Lv. 1 and which a Lv. 2 Ore is not known.
+- capital.webp: the Capital with the dragon.
