@@ -46,3 +46,23 @@ Follows notes/standards/. This file holds only what is particular to this event.
   Computer: 9 + 3.5 + 3.5 columns with two alliances, centred with one.
 - Open: Plan and Rules as one page (her: formations, guideline information, instructions, the target, maybe a Tyrant
   map); the phone of the Roster page (Claude's: the three cards one under another).
+
+## Schedule tab: what she has decided (11 Dec; check every change against this list before showing it)
+
+- One timeline top to bottom; the line starts at the first dot. Dates left, cards right. Battle in detail on the same
+  line, quarter-hour points. Current phase lit, nothing dimmed.
+- Titles are the biggest text in a card; the line under a title is smaller. Text: only what a player needs to act on,
+  written from the game and her procedure post; no filler, no R4/R5 anywhere.
+- Sign-up: "Join the alliance before Tuesday's reset." / "Members who join after sign-up can't be dispatched."
+- Dispatch: "Join the alliance before Thursday's reset." (the line about the 60 is still to be written well).
+- Parts that start with a phase sit inside that phase's card, written as a category (uppercase, section colour), no
+  lines between, no indent.
+- Tyrant prediction (Wednesday, in dispatch): one row only: Dragonmarks 1K x 3, green check 10K, red cross 500.
+  Not folding. Dragonmarks icon: the grey coin with the dragon head (game calendar), picture still needed.
+- Champions' Eve (in dispatch, from when sign-up ends): a title, not folding; only its points fold, closed; the
+  points come from the site's own Champions' Eve data (16 rows), not hand-written. Levels start at 1, shown as a
+  graphic that makes sense, never a table. Chest picture to add when she sends it.
+- Eve of battle: the chest deadline; Trivia (one name, folds, closed) with its reward written once, beside the title.
+- Trivia questions in the game's exact words, two answer tiles each as in game.
+- Folds start closed. Only what she named folds.
+- Instructions (target, spots, battle, gathering) are a separate section, from her Discord instructions post.
