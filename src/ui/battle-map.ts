@@ -165,6 +165,7 @@ export function matchRulesToMap(): void {
 // placed again after every draw and every zoom or drag.
 export function placeSpotCard(): void {
   for (const card of Array.from(document.querySelectorAll<HTMLElement>('.bt-spot-card'))) {
+    if (getComputedStyle(card).position === 'static') { card.style.left = ''; card.style.top = ''; continue; }
     const frame = card.closest<HTMLElement>('.bt-map-frame');
     const tile = frame?.querySelector<SVGElement>(`[data-bt-tile="${card.dataset.spotCard}"]`);
     const map = frame?.querySelector<SVGSVGElement>('svg.bt-castle-map');

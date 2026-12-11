@@ -157,4 +157,6 @@
   .bt-map-frame { display: flex; flex-direction: column; }
   .bt-map-frame > .bt-map-toolbar { position: static; order: -1; margin: 0 0 0.75rem; }
   .bt-map-frame::before { display: none; }
+  /* The spot's card under the map, not over it: the map is too small to hold it. */
+  .bt-map-frame > .bt-spot-card { position: static; width: auto; margin-top: 0.75rem; }
 }
