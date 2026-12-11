@@ -133,3 +133,15 @@
 .ts-item.ts-open-spires strong { color: var(--section); }
 .ts-item.ts-closed-spires > img { opacity: 0.4; filter: grayscale(0.8); }
 .ts-half.ts-half-wide { grid-column: 1 / -1; grid-template-columns: auto 1fr 1fr; align-items: center; column-gap: 1.5rem; }
+
+/* A battle moment on the timeline: a smaller dot on the same line, its time on the left, what happens in one row. */
+.ts-step { position: relative; margin: -0.25rem 0 0.625rem; padding: 0.625rem 1rem; border-radius: 0.625rem; background: rgba(255,255,255,0.035); }
+.ts-step::before { content: ''; position: absolute; left: -1.25rem; top: 50%; width: 0.5rem; height: 0.5rem; margin-top: -0.25rem; border-radius: 50%;
+  background: color-mix(in srgb, var(--section) 70%, transparent); }
+.ts-step .ts-when { position: absolute; left: -4.75rem; top: 50%; transform: translateY(-50%); width: 2.75rem; text-align: right;
+  font-size: 0.875rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+.ts-items { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; }
+.ts-step.ts-step-now { background: color-mix(in srgb, var(--section) 16%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--section) 55%, transparent), 0 0 1rem color-mix(in srgb, var(--section) 30%, transparent); }
+.ts-step.ts-step-now::before { width: 0.75rem; height: 0.75rem; left: -1.375rem; margin-top: -0.375rem; background: var(--section); box-shadow: 0 0 0.625rem var(--section); }
+.ts-step.ts-step-now .ts-when { color: var(--section); }
