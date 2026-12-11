@@ -49,9 +49,10 @@
     // Phase texts from the game's rules (her screenshots, 11 Dec); Champions' Eve days from the guides (BlueStacks: Wednesday to Saturday 24:00).
     phase('Mon 14<br>00:00', 'Alliance sign-up', '2 days',
       '<div class="ts-key">Be in the alliance <em>before Tuesday’s reset</em>.</div>' +
-      '<div class="ts-sub">R4 and R5 sign the alliance up. Members who join after sign-up can’t be dispatched.</div>') +
+      '<div class="ts-sub">Members who join after sign-up can’t be dispatched.</div>') +
     phase('Wed 16<br>00:00', 'Combatant dispatch', '2 days',
-      '<div class="ts-key">R4 and R5 dispatch up to <em>60 members</em>.</div>') +
+      '<div class="ts-key">Join the alliance <em>before Thursday’s reset</em>.</div>' +
+      '<div class="ts-sub">We dispatch 60 combatants.</div>') +
     phase('', 'Championship Prediction', 'until the battle starts', '', false, 'ts-same',
       '<div class="ts-pred"><b>Tyrant prediction</b><span>Bet 1,000 Dragonmarks on each of up to 3 alliances.</span>' +
       '<div class="ts-outcomes"><span>Right<em>10,000</em>Dragonmarks</span><span>Wrong<em>500</em>back</span></div></div>' +
