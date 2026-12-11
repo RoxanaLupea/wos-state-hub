@@ -7,9 +7,32 @@ const BASE = (import.meta.env?.BASE_URL ?? './');
 const DAY = 1440;
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
+// The map picture's own pixels; the buildings' middles and half sizes in them.
+export const TYRANT_MAP_WIDTH = 2144;
+export const TYRANT_MAP_HEIGHT = 1907;
+const FOOTPRINTS = { capital: [1055, 1049, 322, 210], shield: [1055, 420, 161, 105], blade: [403, 1030, 161, 105],
+  dragonbane: [1715, 1030, 161, 105], life: [1055, 1621, 161, 105] };
+const SLICE_REACH = 360;
+const CIRCLE_RADIUS = 170;
+// The cross cuts the map in four: a side is the quarter between two arms of the cross (her, 11 Dec 21:08).
+const QUARTERS = { NE: -45, SE: 45, SW: 135, NW: -135 };
+
+// Where a place's tag sits, in % of the map: a slice's middle, or a circle's.
+export function tyrantPlacePoint(place) {
+  let x = place.x, y = place.y;
+  if (place.building && FOOTPRINTS[place.building]) {
+    const [cx, cy, hx, hy] = FOOTPRINTS[place.building];
+    const direction = (QUARTERS[place.side] ?? -45) * Math.PI / 180;
+    const r = Math.min(hx, hy) * 0.9 + SLICE_REACH * 0.55;
+    x = cx + r * Math.cos(direction); y = cy + r * Math.sin(direction);
+  }
+  return [Math.round(x / TYRANT_MAP_WIDTH * 1000) / 10, Math.round(y / TYRANT_MAP_HEIGHT * 1000) / 10];
+}
+
 // startMinute: the event's start in minutes since 1970 (UTC); nowMinute: the time now, the same way.
 // part: the whole page on a computer; on the phone each in its own tab (her, 11 Dec 23:17): 'schedule', 'skills', 'map'.
-export function tyrantSchedulePage(startMinute: number, nowMinute: number, part = 'all'): string {
+// map: the alliances placed on the map and its drafts bar (battle-planning.ts, tyrantMapMarkup).
+export function tyrantSchedulePage(startMinute: number, nowMinute: number, part = 'all', map: any = null): string {
   // A date on the timeline: the day after the start, and the time (minutes after midnight UTC).
   const when = (dayAfter, minuteOfDay) => {
     const date = new Date((startMinute + dayAfter * DAY + minuteOfDay) * 60000);
@@ -49,8 +72,8 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // per half hour with its own smaller dot and time. Every half hour the Spires open or close; Escorts on the hour and half
   // hour, Dragonite 15 minutes after (WoSTools). Shot at 12:40: the 12:30 entry is now.
   // Where we go decides the Spire shown on the timeline (her, 11 Dec 21:24): our area is on the Blade Spire, so its picture.
-  const ours = { tag: 'ICE', building: 'blade', side: 'NE' };
-  const ourSpire = ['shield', 'blade', 'dragonbane', 'life'].includes(ours.building) ? ours.building + '-spire' : 'shield-spire';
+  const ourBuilding = map?.ourBuilding ?? null;
+  const ourSpire = ['shield', 'blade', 'dragonbane', 'life'].includes(ourBuilding) ? ourBuilding + '-spire' : 'shield-spire';
   const item = (icon, title, line = '', values = '') => `<div class="ts-item">${icon}<div><strong>${title}</strong>${line ? `<small>${line}</small>` : ''}</div>` +
     (values ? `<div class="ts-values">${values}</div>` : '') + '</div>';
   const value = (file, amount, label) => `<span>${pic(file)}<b>${amount}</b><small>${label}</small></span>`;
@@ -145,44 +168,57 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // Our areas (her, 11 Dec 21:06): a slice of pizza with its tip bitten off, starting under a building's side (NW, NE, SW,
   // SE) and fanning outward, strongest at the building, fading to nothing at its round edge. Between buildings: a circle
   // that fades the same way. Drawn in the map picture's own pixels (2144 x 1907).
-  const footprints = { capital: [1055, 1049, 322, 210], shield: [1055, 420, 161, 105], blade: [403, 1030, 161, 105],
-    dragonbane: [1715, 1030, 161, 105], life: [1055, 1621, 161, 105] };
+  const footprints = FOOTPRINTS;
   let areaCount = 0;
   const fade = (colour, x, y, inner, outer) => { const id = 'ts-area-' + (areaCount++);
     return [id, `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="${outer}">` +
       `<stop offset="${inner / outer}" stop-color="${colour}" stop-opacity="0.7"/><stop offset="1" stop-color="${colour}" stop-opacity="0"/></radialGradient>`]; };
-  const slice = (tag, colour, building, which, reach) => {
+  const slicePath = (building, which, reach) => {
     const [cx, cy, hx, hy] = footprints[building];
-    // The cross cuts the map in four: a side is the quarter between two arms of the cross (her, 11 Dec 21:08).
-    const quarter = { NE: -45, SE: 45, SW: 135, NW: -135 }[which];
-    const direction = quarter * Math.PI / 180;
+    const direction = QUARTERS[which] * Math.PI / 180;
     const half = 45 * Math.PI / 180, inner = Math.min(hx, hy) * 0.9, outer = inner + reach;
     const at = (r, angle) => [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
     const [a1, a2] = [direction - half, direction + half];
     const p = [at(inner, a1), at(outer, a1), at(outer, a2), at(inner, a2)];
-    const path = `M${p[0]} L${p[1]} A${outer} ${outer} 0 0 1 ${p[2]} L${p[3]} A${inner} ${inner} 0 0 0 ${p[0]} Z`;
-    const [id, gradient] = fade(colour, cx, cy, inner, outer);
-    const label = at(inner + reach * 0.55, direction);
-    return [`<defs>${gradient}</defs><path d="${path}" fill="url(#${id})"/>`, `<text x="${label[0]}" y="${label[1]}" style="--pin:${colour}">${tag}</text>`];
+    return { path: `M${p[0]} L${p[1]} A${outer} ${outer} 0 0 1 ${p[2]} L${p[3]} A${inner} ${inner} 0 0 0 ${p[0]} Z`, cx, cy, inner, outer };
   };
-  const circle = (tag, colour, x, y, r) => { const [id, gradient] = fade(colour, x, y, r * 0.25, r);
-    return [`<defs>${gradient}</defs><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id})"/>`, `<text x="${x}" y="${y}" style="--pin:${colour}">${tag}</text>`]; };
-  const drawn = [slice(ours.tag, '#9DDCF0', ours.building, ours.side, 360), slice('TFS', '#F2B36B', 'shield', 'NE', 380), circle('DVL', '#C9A2F5', 1400, 1040, 170)];
+  const tagText = (place, colour) => { const [px, py] = tyrantPlacePoint(place);
+    return `<text data-tplace="${place.id}" x="${px * TYRANT_MAP_WIDTH / 100}" y="${py * TYRANT_MAP_HEIGHT / 100}" style="--pin:${colour}">${escapeText(place.tag)}</text>`; };
+  const slice = (place) => {
+    const { path, cx, cy, inner, outer } = slicePath(place.building, place.side, SLICE_REACH);
+    const [id, gradient] = fade(place.colour, cx, cy, inner, outer);
+    return [`<defs>${gradient}</defs><path d="${path}" fill="url(#${id})"/>`, tagText(place, place.colour)];
+  };
+  const circle = (place) => { const [id, gradient] = fade(place.colour, place.x, place.y, CIRCLE_RADIUS * 0.25, CIRCLE_RADIUS);
+    return [`<g data-tplace="${place.id}"><defs>${gradient}</defs><circle cx="${place.x}" cy="${place.y}" r="${CIRCLE_RADIUS}" fill="url(#${id})"/></g>`,
+      tagText(place, place.colour)]; };
+  // The alliances placed on the map (its drafts, like the SvS map's).
+  const placed = map?.places ?? [];
+  const drawn = placed.map(place => place.building && footprints[place.building] ? slice(place) : circle(place));
+  // In Edit, over everything: an empty spot takes a circle, each building's four sides a slice, a circle drags.
+  const hit = map?.editing ? `<svg class="ts-areas ts-hit" viewBox="0 0 ${TYRANT_MAP_WIDTH} ${TYRANT_MAP_HEIGHT}">` +
+    `<rect class="ts-hit-spot" width="${TYRANT_MAP_WIDTH}" height="${TYRANT_MAP_HEIGHT}" data-bt="tspot|tyrant-map|"/>` +
+    Object.keys(footprints).map(building => Object.keys(QUARTERS).map(which =>
+      `<path class="ts-hit-side" d="${slicePath(building, which, SLICE_REACH).path}" data-bt="tside|tyrant-map|${building}:${which}"/>`).join('')).join('') +
+    placed.filter(place => !place.building).map(place => `<circle class="ts-hit-circle" data-tplace="${place.id}" data-bt-tcircle="${place.id}"` +
+      ` data-bt="tarea|tyrant-map|${place.id}" cx="${place.x}" cy="${place.y}" r="${CIRCLE_RADIUS * 0.6}"/>`).join('') + '</svg>' : '';
   // The areas under the buildings, their tags over them.
   const areas = '<svg class="ts-areas" viewBox="0 0 2144 1907">' + drawn.map(one => one[0]).join('') + '</svg>';
   const tags = '<svg class="ts-areas" viewBox="0 0 2144 1907">' + drawn.map(one => one[1]).join('') + '</svg>';
-  const exportIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>';
-  const addIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4.5v15M4.5 12h15"/></svg>';
-  const mapCol = '<div class="ts-colhead ts-maphead">Where we go<span style="display:flex;gap:0.875rem">' +
-    `<span class="ts-action">${addIcon}Add</span><span class="ts-action">${exportIcon}Export</span></span></div>` +
+  // The drafts bar in place of the head's actions, as on the SvS map (Edit, the drafts, Private, Publish).
+  const mapCol = (map?.ask ?? '') + `<div class="ts-mapwork${map?.editing ? ' ts-editing' : ''}"><div class="ts-colhead ts-maphead">Where we go${map?.bar ?? ''}</div>` +
     '<div class="ts-board"><img src="' + img('map-background-cross') + '" alt="">' + areas +
     spot('ts-spire', 'shield-spire', 'Shield', 49.2, 21.2, '+50% Defense') + spot('ts-spire', 'blade-spire', 'Blade', 18.8, 53.3, '+50% Attack') +
     spot('ts-spire', 'dragonbane-spire', 'Dragonbane', 80, 53.3, '+50% Lethality') + spot('ts-spire', 'life-spire', 'Life', 49.2, 84.2, '+50% Health') +
-    spot('ts-capital', 'capital', 'Capital', 49.2, 53.3) + tags +
-    '</div></div>';
+    spot('ts-capital', 'capital', 'Capital', 49.2, 53.3) + tags + hit + (map?.pick ?? '') +
+    '</div></div></div>';
 
   if (part === 'skills') return `<div class="ts-page ts-part-page">${skillCol}</div></div>`;
   if (part === 'map') return `<div class="ts-page ts-part-page"><div class="ts-col ts-sidecol">${mapCol}</div>`;
   const page = `<div class="ts-page">${schedule}${skillCol}${mapCol}</div>`;
   return page;
+}
+
+function escapeText(text) {
+  return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }

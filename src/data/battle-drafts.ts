@@ -6,7 +6,7 @@
 
 import { database } from './database.ts';
 
-export type BattlePart = 'plan' | 'map' | 'rules';
+export type BattlePart = 'plan' | 'map' | 'rules' | 'tyrant-map';
 
 // A draft's content: one entry per element (a section, a rally row, a note, a spot), each
 // under its own key, so two people editing different elements never overwrite each other.

@@ -125,7 +125,7 @@ import { evenColour } from './ui/even-colour.ts';
 import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, pageById, isPreview, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
 import { previewSample } from './data/preview-sample.ts';
 import { pagePlan } from './ui/page-plan.ts';
-import { battleCarries, battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, warmBattle, svsPlanMarkup, svsPlanBarMarkup, type BattleContext } from './ui/battle-planning.ts';
+import { battleCarries, battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, warmBattle, svsPlanMarkup, svsPlanBarMarkup, tyrantMapMarkup, type BattleContext } from './ui/battle-planning.ts';
 import { playerPage } from './ui/player-page.ts';
 import type { AddOptions, ProfileOptions, ProfilePlayer } from './ui/player-profile.ts';
 import { CATEGORY_ORDER, DEFAULT_CATEGORIES, filtersSheet } from './ui/category-chips.ts';
@@ -2256,9 +2256,9 @@ function workingPageMarkup(openPage: string, subPage: string): string {
   const key = openPage + '|' + subPage;
   if (key === 'event|availability') return availabilityPage(workContext());
   if (key === 'event|roster') return currentEventTypeId() === 'tyrant' ? tyrantRosterMarkup() : rosterPage(workContext());
-  if (key === 'event|schedule') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute()) : ''; }
+  if (key === 'event|schedule') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'all', tyrantMap(run)) : ''; }
   if (key === 'event|crystal-skills') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'skills') : ''; }
-  if (key === 'event|tyrant-map') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'map') : ''; }
+  if (key === 'event|tyrant-map') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'map', tyrantMap(run)) : ''; }
   if (key === 'event|plan') return planPage(workContext());
   if (key === 'alliance|members') return allianceMembersPage(workContext(), allianceFamilyOf(viewedAllianceId()));
   if (key === 'alliance|academies') return academiesPage(workContext());
@@ -4429,6 +4429,20 @@ function battlePageMarkup(which: 'plan' | 'map' | 'bar'): string {
   const context = battleContext();
   if (!context) return '<div class="work-page"><p class="work-empty">No Sunfire Castle is coming up.</p></div>';
   return which === 'bar' ? svsPlanBarMarkup(context) : which === 'plan' ? svsPlanMarkup(context) : svsBattleMapMarkup(context);
+}
+
+// Frostdragon Tyrant's map, drafted and published as the SvS map (her, 12 Dec: "do it like SvS"), by the battle roles,
+// kept under the Tyrant battle's day.
+function tyrantMap(run: BattleWindow) {
+  const main = person ? myGameAccounts().find(one => one.kind === 'main') : undefined;
+  return tyrantMapMarkup({
+    battleDate: run.battleDate, dayStart: run.day * MINUTES_PER_DAY, now: nowMinute(),
+    userId: person?.userId ?? '', userName: main ? barAccountOf(main).name : person?.loginName ?? '',
+    signedIn: Boolean(person), isAdmin: isAdmin(person), isPlanner: managesBattles(person),
+    ourState: Number(STATE_NUMBER), theirState: null,
+    alliances: alliancesStillHere(alliances).map(one => ({ tag: one.tag, colour: one.baseColor })),
+    planTab: 'plan', mapMode: 'areas', generation: 14
+  });
 }
 
 function battleContext(): BattleContext | null {

@@ -9,12 +9,13 @@ import {
   publishDraft, watchBattle, type BattleDraft, type BattlePart, type PublishedPart, type DraftContent
 } from '../data/battle-drafts.ts';
 import { forgetPlayerSearch, playerSearchChoice } from './player-search.ts';
-import { type PartView, pickChoices, sunfireLogo, askMarkup, draftsBar } from './battle-common.ts';
+import { type PartView, pickChoices, sunfireLogo, askMarkup, draftsBar, contentOf, newId } from './battle-common.ts';
 import { joinerHeroes } from '../data/hero-list.ts';
 import { imageUrl } from './event-icon.ts';
 import { battlePlanPage, leadSlots, withFormations, newFormation, type Formation, firstPlanEntries, rallyEntry, sectionEntry, setupEntry, ralliesOfSection, type Lead } from './battle-plan.ts';
 import { battleMapPage, firstRulesEntries, ruleSectionEntry, areaEntry, sideTiles, shownTime, type Side, type SpotPlayer, exportMap, setMapView, shownMapView, type BattleMapOptions } from './battle-map.ts';
 import { forgetMapView } from './map-pan-zoom.ts';
+import { tyrantPlacePoint, TYRANT_MAP_WIDTH, TYRANT_MAP_HEIGHT } from './tyrant-schedule.ts';
 
 export interface BattleContext {
   battleDate: string;
@@ -46,7 +47,7 @@ interface BattleState {
   deleteAsked: number | null;
 }
 
-const PARTS: BattlePart[] = ['plan', 'map', 'rules'];
+const PARTS: BattlePart[] = ['plan', 'map', 'rules', 'tyrant-map'];
 const battles = new Map<string, BattleState>();
 let current: BattleContext | null = null;
 let redraw: () => void = () => undefined;
@@ -77,7 +78,7 @@ export function setBattleRedraw(draw: () => void): void {
 
 function typing(): boolean {
   const active = document.activeElement;
-  return Boolean(active && active.closest('.bt-page') && active.matches('input, textarea, select'));
+  return Boolean(active && active.closest('.bt-page, .ts-mapwork') && active.matches('input, textarea, select'));
 }
 
 function requestRedraw(): void {
@@ -457,6 +458,25 @@ function act(action: string, part: BattlePart, first: string, second: string, co
       void setEntry(draft, first, section);
       return done();
     }
+    // Frostdragon Tyrant's map: a building's side, an empty spot, an alliance already placed.
+    case 'tside': {
+      const [building, side] = first.split(':');
+      const there = tyrantPlaces(content).find(place => place.building === building && place.side === side);
+      if (there) openPick = 'tarea:' + there.id;
+      else { tyrantPending = { building, side }; openPick = 'tnew'; }
+      return done();
+    }
+    case 'tspot': {
+      const board = document.querySelector('.ts-hit');
+      if (!board) return true;
+      const box = board.getBoundingClientRect();
+      const x = Math.round((lastPointer.x - box.left) / box.width * TYRANT_MAP_WIDTH);
+      const y = Math.round((lastPointer.y - box.top) / box.height * TYRANT_MAP_HEIGHT);
+      tyrantPending = { x, y };
+      openPick = 'tnew';
+      return done();
+    }
+    case 'tarea': openPick = 'tarea:' + first; return done();
     case 'area': {
       const [key, value] = areaEntry(content);
       brush = key.slice(5);
@@ -509,6 +529,7 @@ function waveHolding(draft: BattleDraft, rallyKey: string, player: { id?: string
 
 // A choice in a pop-up pick.
 function choose(draft: BattleDraft, part: BattlePart, pick: string, value: string): boolean {
+  if (part === 'tyrant-map') { tyrantChoose(draft, pick, value); return false; }
   const steps = pick.split(':');
   if (steps[0] === 'kind') {
     const rallyKey = steps.slice(1).join(':');
@@ -564,12 +585,12 @@ export function battleClick(target: HTMLElement): boolean {
   // A tap anywhere else closes an open pop-up pick.
   if (openPick && !target.closest('.bt-pick, [data-bt^="pick|"]')) {
     openPick = null;
-    if (!target.closest('[data-bt], [data-bt-tile]')) { redraw(); return Boolean(target.closest('.bt-page')); }
+    if (!target.closest('[data-bt], [data-bt-tile]')) { redraw(); return Boolean(target.closest('.bt-page, .ts-mapwork')); }
   }
   for (const list of Array.from(document.querySelectorAll<HTMLElement>('.bt-typed .bt-pick:not([hidden])'))) {
     if (!list.parentElement?.contains(target)) list.hidden = true;
   }
-  if (!target.closest('.bt-page, .bt-ask')) return false;
+  if (!target.closest('.bt-page, .ts-mapwork, .bt-ask')) return false;
   if (Date.now() - dragEndedAt < 300) return true;
   const tile = target.closest<SVGElement>('[data-bt-tile]');
   if (tile && current) {
@@ -595,6 +616,13 @@ const NUMBERS = new Set(['start', 'end', 'theirs']);
 
 // A field left or a choice picked on the Plan or Battle map page.
 export function battleChange(target: HTMLElement): boolean {
+  // Another state's tag typed on the Tyrant map: placed as it is entered.
+  if (target instanceof HTMLInputElement && target.dataset.btTyrantTag) {
+    const draft = openDraft('tyrant-map');
+    const tag = target.value.trim();
+    if (draft && tag) { openPick = null; tyrantChoose(draft, target.dataset.btTyrantTag, tag); redraw(); }
+    return true;
+  }
   // A draft's name typed in place is written as its box is left (an empty box keeps the name it had).
   if (target instanceof HTMLInputElement && target.dataset.btDraftName) {
     const draft = current ? (stateOf(current).drafts ?? []).find(one => one.id === Number(target.dataset.btDraftName)) : undefined;
@@ -745,7 +773,7 @@ let dragEndedAt = 0;
 // Whether a press on the page is carrying something (a player on the map, a section, a wave), so the map does not
 // move under it (map-pan-zoom.ts).
 export function battleCarries(): boolean {
-  return carried !== null;
+  return carried !== null || tyrantDrag !== null;
 }
 let carried: {
   kind: string; key: string; element: HTMLElement | null; ghost: HTMLElement | null; startX: number; startY: number;
@@ -753,8 +781,16 @@ let carried: {
 } | null = null;
 
 export function battlePointerDown(event: PointerEvent): void {
-  if (!current || event.button > 0 || carried) return;
+  lastPointer = { x: event.clientX, y: event.clientY };
+  if (!current || event.button > 0 || carried || tyrantDrag) return;
   const target = event.target as Element;
+  const circle = target.closest?.<SVGElement>('[data-bt-tcircle]');
+  if (circle && stateOf(current).editing['tyrant-map'] && openDraft('tyrant-map')) {
+    const board = circle.closest('svg')?.getBoundingClientRect();
+    if (board) tyrantDrag = { id: circle.dataset.btTcircle as string, startX: event.clientX, startY: event.clientY, moving: false,
+      scale: TYRANT_MAP_WIDTH / board.width, dx: 0, dy: 0 };
+    return;
+  }
   if (!target.closest?.('.bt-page')) return;
   const grip = target.closest('[data-bt-grip]');
   if (grip) {
@@ -802,6 +838,7 @@ function lift(): void {
 }
 
 function moveDrag(event: PointerEvent): void {
+  if (tyrantDrag) { moveTyrantCircle(event); return; }
   if (!carried) return;
   if (!carried.moving) {
     if (Math.hypot(event.clientX - carried.startX, event.clientY - carried.startY) < 8) return;
@@ -843,6 +880,7 @@ function moveDrag(event: PointerEvent): void {
 }
 
 function endDrag(event: PointerEvent | null): void {
+  if (tyrantDrag) { endTyrantCircle(); return; }
   if (!carried) return;
   const done = carried;
   carried = null;
@@ -905,4 +943,93 @@ function dropSpot(from: string, to: string): void {
   void setEntry(draft, `spot:${time}:${to}`, moving);
   void setEntry(draft, `spot:${time}:${from}`, there ?? (time === 720 ? null : { empty: true }));
   selectedSpot = to;
+}
+
+
+// ---------------------------------------------------------------------------
+// Frostdragon Tyrant's map (her, 12 Dec: "do it like SvS"): the alliances placed on it, drafted and published as the
+// SvS map is, one map everyone works on. In Edit, a tap on a building's side places an alliance's slice there ("tapping
+// one building's side would be enough"); a tap on an empty spot places its circle, which drags to where it goes. The
+// alliance is one of ours or another state's tag typed in place, kept only on this map, never added to the site.
+
+export interface TyrantPlace { id: string; tag: string; colour: string; building?: string; side?: string; x?: number; y?: number }
+export interface TyrantMapView { bar: string; ask: string; places: TyrantPlace[]; editing: boolean; pick: string; ourBuilding: string | null }
+
+const OTHER_STATE_COLOUR = '#8F9AB8';
+let tyrantPending: { building?: string; side?: string; x?: number; y?: number } | null = null;
+let lastPointer = { x: 0, y: 0 };
+let tyrantDrag: { id: string; startX: number; startY: number; moving: boolean; scale: number; dx: number; dy: number } | null = null;
+
+function tyrantPlaces(content: DraftContent | null): TyrantPlace[] {
+  return Object.entries(content ?? {}).filter(([key, value]) => key.startsWith('place:') && value && typeof value === 'object')
+    .map(([key, value]) => {
+      const place = value as Record<string, any>;
+      const tag = String(place.tag ?? '');
+      return { id: key.slice(6), tag, colour: current?.alliances.find(one => one.tag === tag)?.colour ?? OTHER_STATE_COLOUR,
+        ...(place.building ? { building: String(place.building), side: String(place.side) } : { x: Number(place.x) || 0, y: Number(place.y) || 0 }) };
+    });
+}
+
+export function tyrantMapMarkup(context: BattleContext): TyrantMapView {
+  current = context;
+  const state = stateOf(context);
+  const view = partView(context, state, 'tyrant-map');
+  const places = tyrantPlaces(contentOf(view));
+  let pick = '';
+  if (view.editing && openPick && (openPick === 'tnew' || openPick.startsWith('tarea:'))) {
+    const placed = openPick.startsWith('tarea:') ? places.find(one => one.id === openPick?.slice(6)) : undefined;
+    const at = placed ? tyrantPlacePoint(placed) : tyrantPending ? tyrantPlacePoint(tyrantPending) : null;
+    if (at) {
+      const ours = context.alliances.some(one => one.tag === placed?.tag);
+      const choices = context.alliances.map(one => ({ value: one.tag, label: one.tag, on: placed?.tag === one.tag,
+        icon: `<i class="bt-dot" style="background: ${one.colour ?? OTHER_STATE_COLOUR}"></i>` }));
+      if (placed) choices.push({ value: '', label: 'Remove', on: false, remove: true, icon: '' } as any);
+      const typed = `<input class="svs-field bt-typed-field" data-bt-tyrant-tag="${openPick}" value="${placed && !ours ? placed.tag.replace(/"/g, '&quot;') : ''}"` +
+        ' placeholder="Another state\'s tag" autocomplete="off" spellcheck="false" maxlength="12">';
+      pick = `<span class="bt-pick-at ts-map-pick" style="left: ${at[0]}%; top: ${at[1]}%"><div class="bt-pick" role="menu">${typed}` +
+        pickChoices('tyrant-map', openPick, choices) + '</div></span>';
+    }
+  }
+  // Our place decides the Spire the timeline shows: the first of our alliances, in the site's order, placed on a building.
+  const ourPlace = context.alliances.map(one => places.find(place => place.tag === one.tag && place.building)).find(Boolean);
+  const ask = asking && asking.part === 'tyrant-map' ? askMarkup(asking.question, asking.yes) : '';
+  return { bar: draftsBar(view, 'No map yet.'), ask, places, editing: view.editing, pick, ourBuilding: ourPlace?.building ?? null };
+}
+
+function tyrantChoose(draft: BattleDraft, pick: string, value: string): void {
+  openPick = null;
+  if (pick === 'tnew') {
+    if (value && tyrantPending) void setEntry(draft, 'place:' + newId(), { tag: value, ...tyrantPending });
+    tyrantPending = null;
+  } else if (pick.startsWith('tarea:')) {
+    const key = 'place:' + pick.slice(6);
+    if (!value) void setEntry(draft, key, null);
+    else { const place = entry(draft, key); place.tag = value; void setEntry(draft, key, place); }
+  }
+}
+
+function moveTyrantCircle(event: PointerEvent): void {
+  const drag = tyrantDrag;
+  if (!drag) return;
+  if (!drag.moving && Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < 8) return;
+  drag.moving = true;
+  event.preventDefault();
+  drag.dx = (event.clientX - drag.startX) * drag.scale;
+  drag.dy = (event.clientY - drag.startY) * drag.scale;
+  for (const element of Array.from(document.querySelectorAll(`[data-tplace="${drag.id}"]`))) element.setAttribute('transform', `translate(${drag.dx} ${drag.dy})`);
+}
+
+function endTyrantCircle(): void {
+  const drag = tyrantDrag;
+  tyrantDrag = null;
+  if (!drag || !drag.moving) return;
+  dragEndedAt = Date.now();
+  const draft = openDraft('tyrant-map');
+  if (!draft) return redraw();
+  const key = 'place:' + drag.id;
+  const place = entry(draft, key);
+  place.x = Math.round(Math.min(TYRANT_MAP_WIDTH, Math.max(0, (Number(place.x) || 0) + drag.dx)));
+  place.y = Math.round(Math.min(TYRANT_MAP_HEIGHT, Math.max(0, (Number(place.y) || 0) + drag.dy)));
+  void setEntry(draft, key, place);
+  redraw();
 }

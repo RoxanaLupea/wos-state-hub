@@ -323,3 +323,14 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 /* Champions' Eve: the Chief Chest beside what to do with it. */
 .ts-chest { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.25rem; }
 .ts-chest > img { width: 4rem; flex: none; }
+
+/* The map in Edit (her, 12 Dec): a building's four sides and an empty spot are tapped to place an alliance; a circle drags.
+   The sides show as the map's quarters, outlined in the page's text colour; the pick is the site's pop-up pick. */
+.ts-mapwork .ts-maphead { flex-wrap: wrap; gap: 0.5rem; }
+.ts-hit { z-index: 3; }
+.ts-hit-spot { fill: transparent; cursor: crosshair; }
+.ts-hit-side { fill: transparent; stroke: color-mix(in srgb, var(--text) 40%, transparent); stroke-width: 4; stroke-dasharray: 14 12; cursor: pointer; }
+.ts-hit-side:hover { fill: color-mix(in srgb, var(--text) 12%, transparent); }
+.ts-hit-circle { fill: transparent; cursor: grab; touch-action: none; }
+.ts-map-pick { position: absolute; z-index: 5; }
+.ts-map-pick .bt-typed-field { margin: 0.25rem 0.25rem 0.375rem; width: calc(100% - 0.5rem); }

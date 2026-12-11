@@ -13,10 +13,13 @@
 -- Every battle's published parts are kept, to look back at what was used. A new draft
 -- starts from the last published one of the same part.
 
+-- 'tyrant-map': Frostdragon Tyrant's map, the alliances placed on it, drafted and published like the SvS map
+-- (her, 12 Dec: "do it like SvS"); battle_date is the Tyrant battle's day. Added on the live database with:
+--   alter table battle_drafts drop constraint battle_drafts_part_check; ... add constraint ... check (part in (..., 'tyrant-map'));
 create table if not exists battle_drafts (
   id            bigint generated always as identity primary key,
   battle_date   date not null,                 -- the day of the castle battle (UTC)
-  part          text not null check (part in ('plan', 'map', 'rules')),
+  part          text not null check (part in ('plan', 'map', 'rules', 'tyrant-map')),
   title         text not null default '',
   is_shared     boolean not null default false,
   -- The draft's content, one entry per element (a section, a rally row, a note, a spot on
@@ -32,7 +35,7 @@ create index if not exists battle_drafts_by_battle on battle_drafts (battle_date
 
 create table if not exists battle_published (
   battle_date   date not null,
-  part          text not null check (part in ('plan', 'map', 'rules')),
+  part          text not null check (part in ('plan', 'map', 'rules', 'tyrant-map')),
   draft_id      bigint references battle_drafts (id) on delete set null,
   content       jsonb not null,
   published_by  uuid references accounts (id),
