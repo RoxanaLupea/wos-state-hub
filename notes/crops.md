@@ -301,3 +301,9 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
 - frostdragon-escort.webp: the armoured beast, as on the game's Battlefield Guide page.
 - dragonite-ore-small.webp and dragonite-ore-large.webp: my names; which is a Lv. 1 and which a Lv. 2 Ore is not known.
 - capital.webp: the Capital with the dragon.
+- skills/*.webp: her 8 Crystal Skill icons (Gemini, 11 Dec 20:30; originals her-pictures/frostdragon-tyrant/
+  2026-12-11-skill-*.jpg), cut off black with cut-on-white.py, 512 wide, the white frame kept. Named by matching them to
+  the game's Crystal Skills tab: dragonblood-ward (drop with cross), dragonbone-shackle (cage), wyrmbreath-hold (castle
+  in flames), dragonscale-aegis (scale shield), drakecrest-banner (banner), swift-emberwing (wing), dragonclaw-rupture
+  (claw with crystal), dragonic-revival (glowing dragon). To check: dragonblood-ward keeps a dark shadow along its
+  frame's right and bottom edge (in her picture), not cut away.
