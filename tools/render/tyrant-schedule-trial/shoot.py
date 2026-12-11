@@ -7,10 +7,10 @@ import shoot, page
 from playwright.sync_api import sync_playwright
 out = sys.argv[1]; os.makedirs(out, exist_ok=True)
 GRID = """(() => { const s = getComputedStyle(document.documentElement); const col = parseFloat(getComputedStyle(document.querySelector('.ts-page')).columnGap);
-  const w = innerWidth; const c = (w - 17 * col) / 18; const o = document.createElement('div'); o.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9999';
-  for (let i = 0; i < 18; i++) { const d = document.createElement('div'); d.style.cssText = `position:absolute;top:0;bottom:0;left:${i * (c + col)}px;width:${c}px;background:rgba(255,120,200,0.10);border-left:1px solid rgba(255,120,200,0.35);border-right:1px solid rgba(255,120,200,0.35)`;
-    const n = document.createElement('div'); n.textContent = i + 1; n.style.cssText = 'position:absolute;bottom:4px;left:0;right:0;text-align:center;font:700 12px sans-serif;color:#FF9AD5'; d.appendChild(n); o.appendChild(d); }
-  [[2, 6, 'Schedule'], [7, 12, 'What to know'], [13, 17, 'Map']].forEach(([a, b, name]) => { const d = document.createElement('div');
+  const w = innerWidth; const c = (w - 17 * col) / 18; const p = document.querySelector('.ts-page').getBoundingClientRect().left; const o = document.createElement('div'); o.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9999';
+  for (let i = 0; i < 18; i++) { const d = document.createElement('div'); d.style.cssText = `position:absolute;top:0;bottom:0;left:${p - (c + col) + i * (c + col)}px;width:${c}px;background:rgba(255,120,200,0.10);border-left:1px solid rgba(255,120,200,0.35);border-right:1px solid rgba(255,120,200,0.35)`;
+    const n = document.createElement('div'); n.textContent = i === 0 || i === 17 ? 'edge' : i; n.style.cssText = 'position:absolute;bottom:4px;left:0;right:0;text-align:center;font:700 12px sans-serif;color:#FF9AD5'; d.appendChild(n); o.appendChild(d); }
+  [[1, 9, 'Schedule'], [10, 13, 'Skills 3.5'], [13, 16, 'Map 3.5']].forEach(([a, b, name]) => { const d = document.createElement('div');
     d.textContent = name + ' ' + a + '–' + b; d.style.cssText = `position:absolute;top:2px;left:${(a - 1) * (c + col)}px;width:${(b - a + 1) * c + (b - a) * col}px;text-align:center;font:700 12px sans-serif;color:#FF9AD5;background:rgba(40,10,40,0.6)`; o.appendChild(d); });
   document.body.appendChild(o); })()"""
 shoot.serve('/tmp/rb', 8800)
@@ -22,7 +22,10 @@ with sync_playwright() as p:
     pg.add_style_tag(path=os.path.join(here, 'trial.css'))
     pg.evaluate(open(os.path.join(here, 'trial.js')).read()); pg.clock.run_for(2500)
     pg.screenshot(path=os.path.join(out, 'laptop.png'))
+    pg.evaluate("document.querySelector('.ts-schedule').scrollTop = 9999"); pg.clock.run_for(200)
+    pg.screenshot(path=os.path.join(out, 'laptop-scrolled.png'))
+    pg.evaluate("document.querySelector('.ts-schedule').scrollTop = 0")
     pg.evaluate(GRID); pg.clock.run_for(200)
     pg.screenshot(path=os.path.join(out, 'laptop-grid.png'))
-    print(pg.evaluate("[document.querySelector('.ts-schedule').scrollHeight, document.querySelector('.ts-schedule').clientHeight, document.querySelector('.ts-info').scrollHeight, document.querySelector('.ts-info').clientHeight]"))
+    print(pg.evaluate("[document.querySelector('.ts-schedule').scrollHeight, document.querySelector('.ts-schedule').clientHeight]"))
     b.close()

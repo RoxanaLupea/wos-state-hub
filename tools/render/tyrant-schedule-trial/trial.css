@@ -1,83 +1,107 @@
-/* Trial (11 Dec): the Frostdragon Tyrant schedule page on a computer, drawn over the real Tyrant page.
-   Schedule on columns 2-6, what to know on 7-12, the map on 13-17 (of 18). Site tokens only. */
-.ts-page { display: grid; grid-template-columns: repeat(18, var(--column)); column-gap: var(--gutter); align-items: start;
-  height: calc(100vh - 9.5rem); }
+/* Trial (11 Dec, second): the Frostdragon Tyrant schedule page on a computer, on the approved Rules page frame
+   (SvS Rules: text on columns 1-5, the map from column 7, 10 wide; columns counted 1-16 between the edges).
+   Site tokens only; no boxes but the phase cards she asked for. */
+.ts-page { display: grid; grid-template-columns: repeat(16, var(--column)); column-gap: var(--gutter); align-items: start;
+  grid-template-rows: 100%; height: calc(100vh - 7.5rem); }
+.ts-page > .ts-col { grid-row: 1; }
 .ts-col { min-height: 0; max-height: 100%; overflow-y: auto; scrollbar-width: none; }
-.ts-schedule { grid-column: 2 / 7; padding: 0.5rem 0.75rem 1rem 0; }
-.ts-info { grid-column: 7 / 13; }
-.ts-map { grid-column: 13 / 18; height: 100%; }
+.ts-schedule { grid-column: 1 / 10; height: 100%; padding: 0.75rem 0.75rem 1rem 0; }
+.ts-skillcol { grid-column: 10 / 14; width: calc(var(--column) * 3.5 + var(--gutter) * 2.5); padding-top: 0.75rem; }
+.ts-mapcol { grid-column: 13 / 17; justify-self: end; width: calc(var(--column) * 3.5 + var(--gutter) * 2.5); padding-top: 0.75rem; }
+.ts-colhead { display: flex; align-items: center; justify-content: space-between; margin: 0 0 0.625rem; font-size: 0.8125rem; letter-spacing: 0.1em;
+  text-transform: uppercase; font-weight: 800; color: var(--section); }
+.ts-colhead .ts-action { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.8125rem; letter-spacing: 0; text-transform: none;
+  font-weight: 700; color: var(--text); }
+.ts-colhead .ts-action svg { width: 1rem; height: 1rem; color: var(--section); filter: drop-shadow(0 0 0.375rem color-mix(in srgb, var(--section) 60%, transparent)); }
 
-/* Schedule: the timeline's line on the left, a card per phase. */
-.ts-line { position: relative; padding-left: 4.25rem; }
-.ts-line::before { content: ''; position: absolute; left: 3.25rem; top: 0.6rem; bottom: 0.6rem; width: 2px;
+/* Schedule: the timeline line, a card per phase. A phase says how long it lasts and, above all, its deadline (her,
+   11 Dec: "you're telling me when it opens, but not what the deadline is"). The phase we are in: a light around it and
+   a touch more room, never cut (no scaling). The line ends with a cap carrying its end time. */
+.ts-line { position: relative; padding-left: 4.5rem; padding-bottom: 2rem; }
+.ts-line::before { content: ''; position: absolute; left: 3.5rem; top: 0.6rem; bottom: 1.1rem; width: 2px;
   background: linear-gradient(180deg, color-mix(in srgb, var(--section) 70%, transparent), color-mix(in srgb, var(--section) 15%, transparent)); }
-.ts-phase { position: relative; margin-bottom: 0.875rem; padding: 0.75rem 1rem; border-radius: 0.75rem;
-  background: color-mix(in srgb, var(--section) 6%, rgba(255,255,255,0.03)); transition: none; }
-.ts-phase .ts-when { position: absolute; left: -4.25rem; top: 0.75rem; width: 2.75rem; text-align: right;
+.ts-cap { position: absolute; left: 0; bottom: 0; width: 2.625rem; text-align: right; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); line-height: 1.25; }
+.ts-cap::after { content: ''; position: absolute; left: 3.25rem; bottom: 0.95rem; width: 0.75rem; height: 2px; background: color-mix(in srgb, var(--section) 40%, transparent); }
+.ts-phase { position: relative; margin-bottom: 0.75rem; padding: 0.625rem 0.875rem; border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--section) 6%, rgba(255,255,255,0.03)); }
+.ts-phase .ts-when { position: absolute; left: -4.5rem; top: 0.7rem; width: 2.625rem; text-align: right;
   font-size: 0.75rem; font-weight: 700; color: var(--text-muted); line-height: 1.25; }
-.ts-phase::before { content: ''; position: absolute; left: -1.375rem; top: 0.95rem; width: 0.75rem; height: 0.75rem; border-radius: 50%;
+.ts-phase::before { content: ''; position: absolute; left: -1.375rem; top: 0.9rem; width: 0.75rem; height: 0.75rem; border-radius: 50%;
   background: var(--section); box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--section) 18%, transparent); }
 .ts-phase h3 { margin: 0; display: flex; align-items: baseline; gap: 0.625rem; font-size: 0.8125rem; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--section); }
 .ts-phase h3 span { font-size: 0.75rem; letter-spacing: 0; text-transform: none; color: var(--text-muted); font-weight: 700; }
-.ts-phase p { margin: 0.375rem 0 0; font-size: 0.875rem; line-height: 1.4; color: var(--text); }
-/* The phase we are in: a little bigger, a light around it, nothing else dimmed (her, 11 Dec). */
-.ts-phase.ts-now { transform: scale(1.03); transform-origin: left center; margin: 1.25rem 0 1.5rem;
+.ts-phase p { margin: 0.375rem 0 0; font-size: 0.8125rem; line-height: 1.4; color: var(--text); }
+.ts-deadline { display: flex; align-items: baseline; gap: 0.5rem; margin-top: 0.5rem; }
+.ts-deadline small { font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 800; color: var(--text-muted); }
+.ts-deadline b { font-size: 1.25rem; font-weight: 900; color: var(--text); font-variant-numeric: tabular-nums; }
+.ts-deadline b i { font-style: normal; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); margin-left: 0.25rem; }
+.ts-boosts { display: flex; gap: 1.25rem; margin-top: 0.5rem; }
+.ts-boosts div { display: flex; flex-direction: column; }
+.ts-boosts b { font-size: 1.25rem; font-weight: 900; color: var(--section); }
+.ts-boosts span { font-size: 0.75rem; font-weight: 700; color: var(--text); }
+.ts-phase.ts-now { margin: 1rem 0 1.25rem; padding: 0.875rem 1rem 1rem;
   background: color-mix(in srgb, var(--section) 12%, rgba(255,255,255,0.04));
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--section) 55%, transparent), 0 0 1.5rem color-mix(in srgb, var(--section) 35%, transparent); }
-.ts-steps { margin-top: 0.5rem; }
-.ts-step { display: grid; grid-template-columns: 3rem 1fr; gap: 0.5rem; padding: 0.3125rem 0; font-size: 0.8125rem; line-height: 1.35; }
-.ts-step b { color: var(--text); font-variant-numeric: tabular-nums; }
-.ts-step span { color: var(--text); }
-.ts-step em { font-style: normal; color: var(--section); font-weight: 700; }
-.ts-step.ts-step-now { color: var(--section); }
-.ts-step.ts-step-now b { color: var(--section); }
-.ts-step.ts-step-now b::before { content: ''; display: inline-block; width: 0.5rem; height: 0.5rem; margin: 0 0.3rem 0.05rem -0.8rem;
-  border-radius: 50%; background: var(--section); box-shadow: 0 0 0.5rem var(--section); }
-.ts-step.ts-target span { color: var(--text-muted); }
+.ts-phase.ts-now::before { width: 1rem; height: 1rem; left: -1.5rem; box-shadow: 0 0 0 0.3rem color-mix(in srgb, var(--section) 25%, transparent), 0 0 0.75rem var(--section); }
 
-/* What to know: Spires, Crystal Skills, Dragonite. Hierarchy by type, no boxes. */
-.ts-info h2 { margin: 0.5rem 0 0.75rem; font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--section); }
-.ts-info h2 + .ts-sub { margin: -0.5rem 0 0.75rem; font-size: 0.8125rem; color: var(--text-muted); }
-.ts-spires { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-bottom: 1.5rem; text-align: center; }
-.ts-spires img { width: 100%; max-width: 5.5rem; aspect-ratio: 1; object-fit: contain; display: block; margin: 0 auto 0.25rem; }
-.ts-spires b { display: block; font-size: 0.8125rem; color: var(--text); }
-.ts-spires span { display: block; font-size: 0.8125rem; font-weight: 800; color: var(--section); }
-.ts-skills { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
-.ts-skills th { font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); text-align: right;
-  font-weight: 700; padding: 0 0 0.375rem 0.75rem; }
-.ts-skills th:first-child { text-align: left; padding-left: 0; }
-.ts-skills td { padding: 0.375rem 0 0.375rem 0.75rem; border-top: 1px solid rgba(255,255,255,0.07); vertical-align: middle;
-  font-size: 0.8125rem; text-align: right; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
-.ts-skills td:first-child { text-align: left; padding-left: 0; white-space: normal; }
-.ts-skill { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.625rem; align-items: center; }
-.ts-skill img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
-.ts-skill b { display: block; font-size: 0.875rem; }
-.ts-skill small { display: block; font-size: 0.75rem; color: var(--text-muted); line-height: 1.3; }
-.ts-skills td.ts-cost { font-weight: 800; color: var(--section); font-size: 0.875rem; }
-.ts-dragonite { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; text-align: center; margin-bottom: 1rem; }
-.ts-dragonite img { width: 4.5rem; height: 4.5rem; object-fit: contain; display: block; margin: 0 auto 0.25rem; }
-.ts-dragonite b { display: block; font-size: 1rem; font-weight: 800; color: var(--section); }
-.ts-dragonite span { display: block; font-size: 0.8125rem; color: var(--text); }
+/* Battle day, hour by hour: a 60-minute track per hour, the Spire round open in its first half, protected in the second;
+   under it, a lane with the Escorts (:00, :30) and Ores (:15, :45) once they come; the Capital on the right while open. */
+.ts-hours { margin-top: 0.625rem; display: grid; gap: 0.25rem; }
+.ts-hour { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 2.5rem minmax(0, 0.9fr); column-gap: 0.75rem; align-items: start;
+  padding: 0.3125rem 0.5rem; border-radius: 0.5rem; }
+.ts-hour > b, .ts-hour > .ts-cap-lane, .ts-hour > .ts-hour-note { min-height: 2rem; display: flex; align-items: center; }
+.ts-hour > b { font-size: 0.875rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text); }
+.ts-hour.ts-hour-now { background: color-mix(in srgb, var(--section) 14%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--section) 45%, transparent); }
+.ts-hour.ts-hour-now > b { color: var(--section); }
+.ts-track { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 2rem; border-radius: 0.375rem; overflow: hidden; }
+.ts-open { display: flex; align-items: center; gap: 0.375rem; padding: 0 0.5rem; background: color-mix(in srgb, var(--section) 34%, transparent);
+  font-size: 0.75rem; font-weight: 800; color: var(--text); }
+.ts-open img { height: 1.375rem; width: 1.375rem; object-fit: contain; margin-right: -0.25rem; }
+.ts-open span { margin-left: 0.375rem; }
+.ts-closed { display: flex; align-items: center; padding: 0 0.5rem; background: rgba(255,255,255,0.05); font-size: 0.6875rem; font-weight: 700; color: var(--text-muted); }
+.ts-nowline { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--text); box-shadow: 0 0 0.5rem var(--text); }
+.ts-trackwrap { min-width: 0; }
+.ts-lane { position: relative; height: 1.25rem; margin-top: 0.125rem; }
+.ts-lane .ts-mark { position: absolute; top: 0; transform: none; display: flex; align-items: center; gap: 0.125rem;
+  font-size: 0.6875rem; font-weight: 800; color: var(--section); }
+.ts-lane .ts-mark img { height: 1.25rem; filter: drop-shadow(0 0.125rem 0.25rem rgba(7,43,56,0.6)); }
+.ts-cap-lane { display: flex; justify-content: center; }
+.ts-cap-lane img { height: 2rem; }
+.ts-cap-lane.off img { opacity: 0.2; filter: grayscale(1); }
+.ts-hour-note { display: flex; align-items: center; gap: 0.375rem; flex-wrap: wrap; font-size: 0.75rem; line-height: 1.3; color: var(--text); }
+.ts-hour-note img { height: 1.25rem; }
+.ts-hour-note em { font-style: normal; font-weight: 800; color: var(--section); }
 
-/* The map: the Border Region, the Dragon Crypt, the Capital and the four Spires on the cross. */
-.ts-board { position: relative; width: 100%; height: 100%; min-height: 30rem; }
-.ts-ground { position: absolute; left: 50%; top: 50%; width: 68%; aspect-ratio: 1; transform: translate(-50%, -50%) scaleY(0.62) rotate(45deg);
-  border-radius: 1.25rem; background: radial-gradient(circle, #DCE8F6 0%, #B9CCE4 70%, #9FB6D4 100%);
-  box-shadow: 0 0 2rem rgba(157,220,240,0.25); }
-.ts-crypt { position: absolute; left: 50%; top: 50%; width: 34%; aspect-ratio: 1; transform: translate(-50%, -50%) scaleY(0.62) rotate(45deg);
-  border-radius: 0.75rem; background: radial-gradient(circle, #3D6596 0%, #27486F 100%); }
-.ts-beam { position: absolute; left: 50%; top: 50%; background: linear-gradient(90deg, rgba(157,220,240,0), #9DDCF0, rgba(157,220,240,0));
-  box-shadow: 0 0 0.75rem #9DDCF0; }
-.ts-beam.h { width: 60%; height: 0.25rem; transform: translate(-50%, -50%); }
-.ts-beam.v { height: 40%; width: 0.25rem; transform: translate(-50%, -50%);
-  background: linear-gradient(180deg, rgba(157,220,240,0), #9DDCF0, rgba(157,220,240,0)); }
-.ts-spot { position: absolute; transform: translate(-50%, -50%); text-align: center; }
-.ts-spot img { display: block; margin: 0 auto; filter: drop-shadow(0 0.5rem 0.75rem rgba(7,43,56,0.55)); }
-.ts-spot b { display: block; margin-top: 0.125rem; font-size: 0.875rem; font-weight: 900; color: #FFFFFF; letter-spacing: 0.02em;
-  text-shadow: 0 0 0.5rem rgba(7,43,56,0.9), 0 0 0.125rem rgba(7,43,56,0.9); }
-.ts-spot span { display: block; font-size: 0.75rem; font-weight: 800; color: #FFFFFF; text-shadow: 0 0 0.5rem rgba(7,43,56,0.9); }
-.ts-capital img { width: 9rem; }
-.ts-spire img { width: 4.75rem; }
-.ts-area { position: absolute; font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 800;
-  color: color-mix(in srgb, #27486F 80%, transparent); }
+/* Crystal Skills: two columns of four, as compact as in the game: icon, cost, name, cooldown and how long it lasts. */
+.ts-skills { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 0.75rem; }
+.ts-skill { display: grid; grid-template-columns: 2.75rem 1fr; column-gap: 0.5rem; align-items: center; }
+.ts-skill img { width: 2.75rem; height: 2.75rem; object-fit: contain; grid-row: span 3; }
+.ts-skill b { font-size: 0.9375rem; font-weight: 800; color: var(--section); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.ts-skill small { font-size: 0.75rem; font-weight: 700; color: var(--text); line-height: 1.2; }
+.ts-skill .ts-times { display: flex; gap: 0.5rem; font-size: 0.6875rem; color: var(--text-muted); }
+.ts-skill .ts-times span { display: inline-flex; align-items: center; gap: 0.1875rem; }
+.ts-skill .ts-times svg { width: 0.6875rem; height: 0.6875rem; }
+
+/* The map: small, only for where we go (her, 11 Dec): her background with the cross, the buildings named, our pins with
+   an area each, allies' tags included even when they are not one of ours; Export like the SvS map. */
+.ts-board { position: relative; width: 100%; aspect-ratio: 2144 / 1907; border-radius: 0.75rem; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.28), 0 0.75rem 2rem rgba(7,43,56,0.45); }
+.ts-board > img { width: 100%; height: 100%; display: block; }
+.ts-spot { position: absolute; transform: translate(-50%, -62%); text-align: center; white-space: nowrap; }
+.ts-spot img { display: block; margin: 0 auto -0.125rem; filter: drop-shadow(0 0.25rem 0.5rem rgba(7,43,56,0.55)); }
+.ts-spot.ts-spire img { width: 3.25rem; }
+.ts-spot.ts-capital img { width: 6rem; }
+.ts-spot span { display: block; font-size: 0.625rem; font-weight: 800; color: var(--section); text-shadow: 0 0 0.375rem rgba(7,43,56,0.95), 0 0 0.125rem rgba(7,43,56,0.95); }
+.ts-spot b { display: block; font-size: 0.6875rem; font-weight: 900; color: #FFFFFF; text-shadow: 0 0 0.375rem rgba(7,43,56,0.95), 0 0 0.125rem rgba(7,43,56,0.95); }
+.ts-pin { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--pin) 22%, transparent); box-shadow: 0 0 0 2px var(--pin), 0 0 1rem color-mix(in srgb, var(--pin) 50%, transparent); }
+.ts-pin b { font-size: 0.75rem; font-weight: 900; color: #FFFFFF; text-shadow: 0 0 0.375rem rgba(7,43,56,0.95); }
+.ts-sources { margin-top: 1rem; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; gap: 0.5rem; }
+.ts-sources img { height: 3rem; display: block; margin: 0 auto 0.125rem; }
+.ts-sources b { display: block; font-size: 0.9375rem; font-weight: 800; color: var(--section); }
+.ts-sources span { display: block; font-size: 0.75rem; color: var(--text); }
+.ts-bonuses { margin-top: 1rem; display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; gap: 0.25rem; }
+.ts-bonuses img { height: 2.75rem; display: block; margin: 0 auto; }
+.ts-bonuses b { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text); }
+.ts-bonuses span { display: block; font-size: 0.75rem; font-weight: 800; color: var(--section); }
