@@ -11,6 +11,8 @@ import './battle-map.css';
 import { escapeForPage } from './escape.ts';
 import { imageUrl } from './event-icon.ts';
 import { playerSearchField } from './player-search.ts';
+import { nicknameOf } from '../data/nicknames.ts';
+import { evenName, mapWords } from './plain-name.ts';
 import type { DraftContent } from '../data/battle-drafts.ts';
 import {
   type PartView, contentOf, openDraftOf, draftsBar, richText, clock, newId, addButton, textField,
@@ -128,18 +130,111 @@ export function mapOf(content: DraftContent, allianceColour: (tag: string) => st
   };
 }
 
-// A name on one line when it fits a spot (about 11 letters), else on two, split at the space nearest its middle, or in
-// its middle when it has no space.
-function nameLines(name: string): string[] {
-  const letters = Array.from(name.trim());
-  if (letters.length <= 11) return [name.trim()];
-  const middle = letters.length / 2;
-  let split = -1;
+// Moves a name so its lines, one or two, sit with their middle on the spot's middle.
+function centreOn(text: SVGTextElement, spotMiddle: number): void {
+  const box = text.getBBox();
+  const shift = spotMiddle - (box.y + box.height / 2);
+  text.setAttribute('y', (spotMiddle + shift).toFixed(2));
+}
+
+// The places a name may break: after a space, an underscore or a dot, or before a capital after a small letter
+// (Jump|Mstr). Returns the letter positions where a new word starts.
+function wordStarts(letters: string[]): number[] {
+  const starts: number[] = [];
   letters.forEach((letter, index) => {
-    if (/\s/.test(letter) && (split < 0 || Math.abs(index - middle) < Math.abs(split - middle))) split = index;
+    if (index === 0 || /\s/.test(letter)) return;
+    if (/\s/.test(letters[index - 1]) || /[_.]/.test(letters[index - 1]) ||
+      (/\p{Lu}/u.test(letter) && /\p{Ll}/u.test(letters[index - 1]))) starts.push(index);
   });
-  if (split < 0) split = Math.round(middle);
-  return [letters.slice(0, split).join('').trim(), letters.slice(split).join('').trim()].filter(Boolean);
+  return starts;
+}
+
+// Names on the castle map, each as big as its spot allows: a short name fills its spot; a longer one shows the
+// nickname battle planners set; else its words go on two lines, or it is written whole and smaller; never cut with "…".
+// The full name shows on hover (Roxanne, 10 Dec: "if we have Izzy or Zike, which are short names, we are gonna make
+// them bigger ... DVL Baby, they can be 2 rows ... I don't think we want to do the 3 dots after"). Run after every
+// draw and when the window changes size.
+export function fitMapNames(): void {
+  const rootPixels = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  for (const map of Array.from(document.querySelectorAll<SVGSVGElement>('svg.bt-castle-map'))) {
+    const drawnWidth = map.getBoundingClientRect().width;
+    if (!drawnWidth) continue;
+    const scale = drawnWidth / map.viewBox.baseVal.width;
+    const smallest = 0.875 * rootPixels / scale;
+    const biggest = CELL_HEIGHT * 0.36;
+    // How wide a line can be inside the diamond when its letters reach this far above or below the spot's middle.
+    const roomAt = (reach: number) => CELL_WIDTH * (1 - 2 * reach / CELL_HEIGHT) * 0.9;
+    const texts = Array.from(map.querySelectorAll<SVGTextElement>('text.bt-spot-name'));
+    for (const text of texts) {
+      const full = text.dataset.full ?? '';
+      const x = text.getAttribute('x') ?? '0';
+      const title = text.querySelector('title');
+      if (!text.dataset.middle) text.dataset.middle = text.getAttribute('y') ?? '0';
+      const spotMiddle = parseFloat(text.dataset.middle);
+      text.setAttribute('y', spotMiddle.toFixed(2));
+      text.removeAttribute('dy');
+      // Measures lines at size 1 and finds the biggest size, up to the spot's own limit, at which they fit.
+      const sizeFor = (lines: string[]) => {
+        text.style.fontSize = '100px';
+        text.replaceChildren(...(title ? [title] : []));
+        const widths = lines.map(words => {
+          const span = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+          span.textContent = words;
+          text.appendChild(span);
+          return span.getComputedTextLength() / 100;
+        });
+        let size = biggest;
+        while (size > 1) {
+          const reach = size * 1.12 * lines.length / 2;
+          if (widths.every(width => width * size <= roomAt(reach))) break;
+          size -= 0.25;
+        }
+        return size;
+      };
+      // The full name, its decoration dropped (mapWords), on one line when it fits at the site's name size. Else the
+      // player's nickname when a battle planner set one (Rox, Cathy). Else every word is kept: two words on two lines,
+      // one long word broken before a capital (Jump|Mstr) or written whole, smaller, never cut (Roxanne, 11 Dec).
+      const words = (text.dataset.words || full).split(' ');
+      const nickname = nicknameOf(text.dataset.player ?? '');
+      let lines = [words.join(' ')];
+      let size = sizeFor(lines);
+      if (size < smallest && nickname) {
+        lines = [nickname];
+        size = sizeFor(lines);
+      } else if (size < smallest && words.length > 1) {
+        let split = 1;
+        let best = Infinity;
+        for (let index = 1; index < words.length; index++) {
+          const difference = Math.abs(words.slice(0, index).join(' ').length - words.slice(index).join(' ').length);
+          if (difference < best) { best = difference; split = index; }
+        }
+        lines = [words.slice(0, split).join(' '), words.slice(split).join(' ')];
+        size = sizeFor(lines);
+      } else if (size < smallest) {
+        const letters = Array.from(words[0]);
+        const breaks = wordStarts(letters);
+        const split = breaks.length ? breaks.reduce((closest, one) => Math.abs(one - letters.length / 2) < Math.abs(closest - letters.length / 2) ? one : closest) : -1;
+        const twoSize = split > 0 ? sizeFor([letters.slice(0, split).join(''), letters.slice(split).join('')]) : 0;
+        if (twoSize > size) {
+          lines = [letters.slice(0, split).join(''), letters.slice(split).join('')];
+          size = twoSize;
+        } else {
+          size = sizeFor(lines);
+        }
+      }
+      text.replaceChildren(...(title ? [title] : []));
+      text.style.fontSize = size.toFixed(2) + 'px';
+      const lineHeight = size * 1.12;
+      lines.forEach((words, index) => {
+        const span = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+        span.setAttribute('x', x);
+        span.setAttribute('dy', (index === 0 ? -(lines.length - 1) * lineHeight / 2 : lineHeight).toFixed(2));
+        span.textContent = words;
+        text.appendChild(span);
+      });
+      centreOn(text, spotMiddle);
+    }
+  }
 }
 
 function corner(row: number, column: number): [number, number] {
@@ -171,15 +266,17 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
       if (brushTiles?.has(row + '-' + column)) {
         shapes.push(`<polygon points="${diamond(row, column)}" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="6 5" pointer-events="none"/>`);
       }
-      const player = data.playerAt(time, row, column);
+      // No player is shown on the opponent's side: we never place anyone there (Roxanne, 10 Dec).
+      const player = area?.owner === 'opponent' ? null : data.playerAt(time, row, column);
       const [x, y] = centre(row, column);
       if (player) {
-        // On a dark band, on two lines when long (Roxanne, 10 Dec: "the name can wrap on 2 lines and a dark band is better").
-        const lines = nameLines(player.name);
-        const first = y + 6 - (lines.length - 1) * 9;
-        names.push(`<text x="${x.toFixed(1)}" y="${first.toFixed(1)}" text-anchor="middle"` +
-          ` class="bt-spot-name${player.lead ? ' lead' : ''}">` +
-          lines.map((line, index) => `<tspan x="${x.toFixed(1)}" dy="${index ? 18 : 0}">${escapeForPage(line)}</tspan>`).join('') + '</text>');
+        // At a fixed size on screen whatever the map's size, shortened to its spot by fitMapNames once drawn (Roxanne,
+        // 10 Dec: "I need to be able to read those things"); the full name on hover.
+        const name = evenName(player.name);
+        const words = mapWords(player.name).join(' ');
+        names.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" dy="0.35em" text-anchor="middle"` +
+          ` data-full="${escapeForPage(name)}" data-words="${escapeForPage(words)}" data-player="${escapeForPage(String(player.id ?? ''))}" class="bt-spot-name${player.lead ? ' lead' : ''}"${area ? ` style="--area: ${area.colour}"` : ''}>` +
+          `<title>${escapeForPage(name)}</title><tspan>${escapeForPage(name)}</tspan></text>`);
       }
     }
   }
@@ -211,7 +308,9 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
   // An area's name on each side it holds (her, 3 Dec: one name in the middle of two sides is not a good place), on
   // the empty spot nearest the middle of its part of that side; the opponent's bigger.
   for (const area of data.areas) {
-    if (!area.label) continue;
+    // Nothing is written on the opponent's side, not even its name (Roxanne, 10 Dec: "we will never have anything there,
+    // not even the two stupid opponent names").
+    if (!area.label || area.owner === 'opponent') continue;
     const bySide = new Map<Side, [number, number][]>();
     for (const tile of area.tiles) {
       const [row, column] = tile.split('-').map(Number);
@@ -236,11 +335,17 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
   const height = CELL_HEIGHT * SPOTS_PER_SIDE;
   // The ground texture over the whole rectangle, outside the planned spots too (Roxanne, 10 Dec: "We are gonna have the
   // texture that I sent you over all of this ... in rectangle"); her picture is 2048 square, laid at half size.
-  // The dark band behind a name: the name's own box, a little wider and taller, filled dark under the letters.
+  // The label behind a name: a light, slightly see-through box with crisp rounded corners and the name dark on it, so it
+  // reads on every colour without dark patches over the map (Roxanne, 10 Dec: dark shades "look muddy ... like it's
+  // dirty"). The box is the name's own box with room around it; blurring it and cutting the blur sharp again rounds its
+  // corners.
   const ground = `<defs><pattern id="bt-ground" patternUnits="userSpaceOnUse" width="1024" height="1024">` +
     `<image href="${imageUrl('map/ground-texture')}" width="1024" height="1024"/></pattern>` +
-    `<filter id="bt-name-band" x="-0.08" y="-0.12" width="1.16" height="1.24"><feFlood flood-color="rgb(12, 14, 26)" flood-opacity="0.72"/>` +
-    `<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
+    `<filter id="bt-name-band" x="-0.14" y="-0.32" width="1.28" height="1.64"><feFlood flood-color="#F4F6FB" result="box"/>` +
+    `<feGaussianBlur in="box" stdDeviation="2.4" result="soft"/>` +
+    `<feComponentTransfer in="soft" result="rounded"><feFuncA type="linear" slope="3" intercept="-1.1"/></feComponentTransfer>` +
+    `<feComponentTransfer in="rounded" result="label"><feFuncA type="linear" slope="0.9"/></feComponentTransfer>` +
+    `<feMerge><feMergeNode in="label"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
     `<rect width="${width}" height="${height}" fill="url(#bt-ground)" pointer-events="none"/>`;
   return `<svg class="bt-castle-map${editing ? ' editing' : ''}${editing && !brushTiles ? ' players' : ''}" viewBox="0 0 ${width.toFixed(1)} ${height.toFixed(1)}" xmlns="http://www.w3.org/2000/svg">` +
     ground + shapes.join('') + `<g pointer-events="none">${names.join('')}</g></svg>`;
