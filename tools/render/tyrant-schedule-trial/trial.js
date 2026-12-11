@@ -6,7 +6,7 @@
   const pic = (name, small) => `<img src="${img(name)}" alt=""${small ? ' class="ts-small"' : ''}>`;
   // A card folds like the profile's parts (fold-title and its chevron): closed, it shows its main line; open, everything.
   const chevron = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const mark = '<i class="ts-mark" title="Dragonmarks"></i>';
+  const mark = '<img class="ts-mark" src="' + img('dragonmark') + '" alt="Dragonmarks">';
   const right = '<svg class="ts-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const wrong = '<svg class="ts-wrong" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
   const phase = (when, name, length, body, now = false, extra = '', more = '') => {
@@ -34,7 +34,7 @@
     value('dragonite-ore-small', '600', 'Lv. 1') + value('dragonite-ore-large', '1,200', 'Lv. 2'));
   const steps = [];
   steps.push(step('11:00', item(enter, 'Enter the battlefield', 'Cities are placed at random')));
-  steps.push(step('11:05', item(move, 'Take our spots', 'Rally leads clear the cities around them. Stay online and in voice, and teleport in as soon as a spot frees up.', '<span class="ts-length"><b>55</b><small>min</small></span>')));
+  steps.push(step('11:05', item(move, 'Take the spots', 'Rally leads clear the cities around them. Stay online and in voice, and teleport in as soon as a spot frees up.')));
   // Every time on its own point of the line: the hour and half hour, then the Dragonite 15 minutes later.
   steps.push(step('12:00', item(pic('capital'), 'Capital opens') + spireOpen(1) + escorts()));
   steps.push(step('12:15', dragonite()));
@@ -56,13 +56,13 @@
     // Dispatch, the Tyrant prediction and Champions' Eve all start at Wednesday's reset: one card.
     phase('Wed 16<br>00:00', 'Combatant dispatch', '2 days',
       '<div class="ts-key">Join the alliance <em>before Thursday’s reset</em>.</div>' +
-      '<div class="ts-sub">Our leaders pick the 60 members who fight in the battle.</div>' +
       // Tyrant prediction: a part of the card, not folding; what it costs and pays in one line.
-      '<div class="ts-part-title">Tyrant prediction<span class="ts-part-pay">' + mark + '1K \u00d7 3<span class="ts-pay">' + right + mark + '10K</span><span class="ts-pay">' + wrong + mark + '500</span></span></div>' +
+      '<div class="ts-part-title">Tyrant prediction</div>' +
+      '<p class="ts-bet"><span>' + mark + '1K</span>\u00d7 3<span class="ts-pay">' + right + mark + '10K</span><span class="ts-pay">' + wrong + mark + '500</span></p>' +
       // Champions' Eve: a part of the card, not folding; only its points fold, closed, with the site's points fold.
       '<div class="ts-part-title">Champions’ Eve</div>' +
-      '<div class="ts-key">Open your Chief Chests in ICE <em>before Saturday’s reset</em>.</div>' +
-      '<div class="ts-sub">Each chest adds 50 points to the alliance it is opened in, and the alliance’s points raise our healing in the battle.</div>' +
+      '<div class="ts-key">Open your Chief Chests only in the state alliance, <em>before Saturday’s reset</em>.</div>' +
+      '<div class="ts-sub">Each chest adds 50 points to the alliance it is opened in, and those points raise the alliance’s healing in the battle.</div>' +
       // The game's tasks (her picture, 11 Dec 21:29): a chest for every 20,000 personal points.
       '<details class="points-list"><summary>Points (15)</summary>' +
         [['Gather 1,000 Meat in the Wilderness', '1'], ['Gather 1,000 Wood in the Wilderness', '1'], ['Gather 200 Coal in the Wilderness', '1'],
@@ -71,14 +71,14 @@
         '<p class="points-note">A Chief Chest for every 20,000 points. Promoting troops earns the difference between the levels.</p></details>' +
       // The levels (WoSTools: level 1 is the start, then one every 50,000 alliance points): a track, each level's points
       // and the healing it gives in the battle, in total.
-      '<div class="ts-levels-title">Our healing in the battle</div>' +
+      '<div class="ts-levels-title">Healing in the battle</div>' +
       '<div class="ts-track">' + [['1', 'Start', '', ''], ['2', '50K', '+100%', ''], ['3', '100K', '+100%', '−10%'], ['4', '150K', '+150%', '−10%'], ['5', '200K', '+150%', '−20%'], ['6', '250K', '+200%', '−30%']]
         .map(([level, points, speed, cost]) => `<span><strong>Lv. ${level}</strong><i></i><small>${points}</small>` +
           `<b>${speed ? `${speed}<em>speed</em>` : ''}</b><b>${cost ? `${cost}<em>cost</em>` : ''}</b></span>`).join('') + '</div>') +
     phase('Fri 18<br>00:00', 'Eve of battle', '2 days 11 h',
-      '<div class="ts-key">Open your last Chief Chests in ICE <em>before Saturday’s reset</em>.</div>' +
+      '<div class="ts-key">Open your last Chief Chests in the state alliance <em>before Saturday’s reset</em>.</div>' +
       // Trivia: a part that folds, closed; what it pays written beside its title.
-      '<details class="ts-part"><summary>Trivia<span class="ts-part-pay">' + mark + '1K for each right answer</span>' + chevron + '</summary>' +
+      '<details class="ts-part"><summary><span class="ts-part-name">Trivia' + chevron + '</span><p class="ts-bet"><span>' + mark + '1K</span>for each right answer</p></summary>' +
       '<div class="ts-trivia">' + [['How long will the Frostdragon Tyrant in your Zone occupy the Capital?', '≤ 2.5 hours', '> 2.5 hours'],
         ['Will the first Chief to occupy the Capital of your Zone be the Frostdragon Tyrant in the end?', 'Yes', 'No'],
         ['How many enemy troops will the deadliest Chief defeat in your Frostdragon Tyrant zone?', '≤ 100M', '> 100M'],
