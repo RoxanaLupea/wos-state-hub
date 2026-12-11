@@ -37,6 +37,7 @@
 .ts-key em { font-style: normal; color: var(--section); }
 .ts-sub { margin-top: 0.25rem; font-size: 0.8125rem; line-height: 1.4; color: var(--text-muted); }
 .ts-sub b { color: var(--text); font-weight: 800; }
+.ts-phase .ts-pred + .ts-sub, .ts-phase .ts-pred + .ts-pred + .ts-sub { margin-top: 0.625rem; }
 .ts-pred { display: grid; grid-template-columns: auto 1fr; column-gap: 0.75rem; row-gap: 0.125rem; margin-top: 0.75rem; align-items: baseline; }
 .ts-pred > b { font-size: 0.875rem; font-weight: 800; color: var(--text); grid-row: span 2; }
 .ts-pred > span { font-size: 0.8125rem; line-height: 1.4; color: var(--text-muted); }

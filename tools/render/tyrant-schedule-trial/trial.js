@@ -36,18 +36,22 @@
   }
   steps.push(step('17:00', item(pic('capital'), 'Capital closes', 'No more Crystal Skills', 'ts-capital-item')));
   steps.push(step('18:00', item(flag, 'Battlefield closes')));
+  // The cards before the battle, in proper language (her, 11 Dec 21:12): one voice speaking to the player, each deadline said
+  // once, no UTC on the timeline, the game's own words (dispatch, combatant).
   const before = '<div class="ts-line ts-ends">' +
     phase('Mon 14<br>00:00', 'Alliance sign-up', '2 days',
-      '<div class="ts-key">In the alliance <em>before Tuesday\u2019s reset</em></div>' +
-      '<div class="ts-sub"><b>Tue 24:00 UTC.</b> Join later and you can\u2019t be picked to fight.</div>') +
+      '<div class="ts-key">Join the alliance <em>before Tuesday\u2019s reset</em>.</div>' +
+      '<div class="ts-sub">Only members who are in when sign-up ends can be dispatched, and their power decides whether we qualify.</div>') +
     phase('Wed 16<br>00:00', 'Combatant dispatch', '2 days',
-      '<div class="ts-key">Back in the alliance <em>a few hours before Thursday\u2019s reset</em></div>' +
-      '<div class="ts-sub">So we can register you. Reset is <b>Thu 24:00 UTC</b>.</div>') +
-    phase('Fri 18<br>00:00', 'Predictions', 'until Sun 11:00',
-      '<div class="ts-pred"><b>Tyrant</b><span>Back up to 3 alliances, <em>1,000</em> Dragonmarks each.</span>' +
-      '<span>Right: <em>10,000</em>. Wrong: <em>500</em> back.</span></div>' +
-      '<div class="ts-pred"><b>Trivia</b><span>5 free questions.</span><span><em>1,000</em> Dragonmarks for each right answer.</span></div>') +
-    phase('Sun 20<br>11:00', 'Battle', '7 hours', '<div class="ts-key">Sunday <em>11:00 to 18:00 UTC</em></div>', true) + steps.join('') +
+      '<div class="ts-key">Be in the alliance <em>before Thursday\u2019s reset</em>.</div>' +
+      '<div class="ts-sub">The R4s dispatch up to 60 combatants. Come in early enough for them to dispatch you before it.</div>') +
+    phase('Fri 18<br>00:00', 'Eve of battle', '2 days 11 h',
+      '<div class="ts-key">Place your predictions <em>before the battle starts</em>.</div>' +
+      '<div class="ts-pred"><b>Tyrant</b><span>Pick up to 3 alliances, <em>1,000</em> Dragonmarks each.</span>' +
+      '<span>A right pick pays <em>10,000</em>; a wrong one returns <em>500</em>.</span></div>' +
+      '<div class="ts-pred"><b>Trivia</b><span>5 free questions.</span><span>Each right answer pays <em>1,000</em> Dragonmarks.</span></div>' +
+      '<div class="ts-sub">Dragonmarks come from the Frostwind Journey missions.</div>') +
+    phase('Sun 20<br>11:00', 'Battle', '7 hours', '<div class="ts-key">Only the <em>rally captain\u2019s</em> time on the Capital counts.</div>', true) + steps.join('') +
     phase('Sun 20<br>18:00', 'Rearmament', '2 days 7 h',
       '<div class="ts-boosts"><div><b>+500%</b><span>Healing speed</span></div><div><b>\u221230%</b><span>Healing cost</span></div></div>' +
       '<div class="ts-sub">The Tyrant may host the feast.</div>') +
