@@ -62,14 +62,7 @@
       '<div class="ts-pred"><b>Tyrant prediction</b>' +
         '<p class="ts-bet"><span>' + mark + '1K</span>each, up to 3 alliances</p>' +
         '<p class="ts-outcomes">' + right + '<span>' + mark + '10K</span>' + wrong + '<span>' + mark + '500</span></p></div>' +
-      '<div class="ts-pred"><b>Trivia</b>' +
-        '<p class="ts-outcomes">' + right + '<span>' + mark + '1K</span>each answer</p></div>' +
-      '<div class="ts-trivia">' + [['How long will the Frostdragon Tyrant in your Zone occupy the Capital?', '≤ 2.5 hours', '> 2.5 hours'],
-        ['Will the first Chief to occupy the Capital of your Zone be the Frostdragon Tyrant in the end?', 'Yes', 'No'],
-        ['How many enemy troops will the deadliest Chief defeat in your Frostdragon Tyrant zone?', '≤ 100M', '> 100M'],
-        ['What will be the longest single-occupation of a Capital by a Frostdragon Tyrant across all Zones?', '≤ 0.5 hour', '> 0.5 hour'],
-        ['What will be the shortest occupation of a Capital by a Frostdragon Tyrant across all Zones?', '≤ 1.5 hours', '> 1.5 hours']]
-        .map(([question, one, two]) => `<div class="ts-q"><span>${question}</span><p><i>${one}</i><i>${two}</i></p></div>`).join('') + '</div></details>' +
+      '</details>' +
       '<details class="ts-part" open><summary>Champions’ Eve' + chevron + '</summary>' +
       '<div class="ts-key">Open your Chief Chests in ICE <em>before Saturday’s reset</em>.</div>' +
       '<div class="ts-sub">Each chest adds 50 points to the alliance it is opened in, and the alliance’s points raise our healing in the battle.</div>' +
@@ -84,7 +77,16 @@
         .map(([level, speed, cost, points]) => `<span><em>+${speed}%</em><i style="height:${speed / 200 * 4.5}rem"></i><b>${cost}</b><strong>Lv. ${level}</strong><small>${points}</small></span>`).join('') +
       '</div></details>') +
     phase('Fri 18<br>00:00', 'Eve of battle', '2 days 11 h',
-      '<div class="ts-key">Open your last Chief Chests in ICE <em>before Saturday\u2019s reset</em>.</div>') +
+      '<div class="ts-key">Open your last Chief Chests in ICE <em>before Saturday\u2019s reset</em>.</div>' +
+      '<details class="ts-part" open><summary>Championship Prediction' + chevron + '</summary>' +
+      '<div class="ts-pred"><b>Trivia</b>' +
+        '<p class="ts-outcomes">' + right + '<span>' + mark + '1K</span>each answer</p></div>' +
+      '<div class="ts-trivia">' + [['How long will the Frostdragon Tyrant in your Zone occupy the Capital?', '≤ 2.5 hours', '> 2.5 hours'],
+        ['Will the first Chief to occupy the Capital of your Zone be the Frostdragon Tyrant in the end?', 'Yes', 'No'],
+        ['How many enemy troops will the deadliest Chief defeat in your Frostdragon Tyrant zone?', '≤ 100M', '> 100M'],
+        ['What will be the longest single-occupation of a Capital by a Frostdragon Tyrant across all Zones?', '≤ 0.5 hour', '> 0.5 hour'],
+        ['What will be the shortest occupation of a Capital by a Frostdragon Tyrant across all Zones?', '≤ 1.5 hours', '> 1.5 hours']]
+        .map(([question, one, two]) => `<div class="ts-q"><span>${question}</span><p><i>${one}</i><i>${two}</i></p></div>`).join('') + '</div></details>') +
     phase('Sun 20<br>11:00', 'Battle', '7 hours', '', true) + steps.join('') +
     phase('Sun 20<br>18:00', 'Rearmament', '2 days 7 h',
       '<div class="ts-boosts"><div><b>+500%</b><span>Healing speed</span></div><div><b>\u221230%</b><span>Healing cost</span></div></div>' +
