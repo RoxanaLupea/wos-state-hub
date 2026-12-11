@@ -347,7 +347,7 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
     `<feComponentTransfer in="rounded" result="label"><feFuncA type="linear" slope="0.9"/></feComponentTransfer>` +
     `<feMerge><feMergeNode in="label"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
     `<rect width="${width}" height="${height}" fill="url(#bt-ground)" pointer-events="none"/>`;
-  return `<svg class="bt-castle-map${editing ? ' editing' : ''}${editing && !brushTiles ? ' players' : ''}" viewBox="0 0 ${width.toFixed(1)} ${height.toFixed(1)}" xmlns="http://www.w3.org/2000/svg">` +
+  return `<svg class="bt-castle-map${editing ? ' editing' : ''}${editing && !brushTiles ? ' players' : ''}" viewBox="0 0 ${width.toFixed(1)} ${height.toFixed(1)}" data-pan-key="castle" data-base-view="0 0 ${width.toFixed(1)} ${height.toFixed(1)}" xmlns="http://www.w3.org/2000/svg">` +
     ground + shapes.join('') + `<g pointer-events="none">${names.join('')}</g></svg>`;
 }
 

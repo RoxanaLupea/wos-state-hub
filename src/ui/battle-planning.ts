@@ -712,6 +712,12 @@ export function battlePicked(key: string): boolean {
 // On the map, a player dragged onto another spot swaps places with whoever is there, at the time shown.
 
 let dragEndedAt = 0;
+
+// Whether a press on the page is carrying something (a player on the map, a section, a wave), so the map does not
+// move under it (map-pan-zoom.ts).
+export function battleCarries(): boolean {
+  return carried !== null;
+}
 let carried: {
   kind: string; key: string; element: HTMLElement | null; ghost: HTMLElement | null; startX: number; startY: number;
   offsetY: number; moving: boolean; before: string | null; into: string | null; label: string

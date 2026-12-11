@@ -1,6 +1,7 @@
 import './ui/tokens.css';
 import './ui/layout.css';
 import { fitMapNames } from './ui/battle-map.ts';
+import { applyMapViews, watchMapPanZoom } from './ui/map-pan-zoom.ts';
 import { nicknameOf, readNicknamesOnce, saveNickname } from './data/nicknames.ts';
 import { watchSheetDrags } from './ui/sheet-drag.ts';
 import {
@@ -122,7 +123,7 @@ import { evenColour } from './ui/even-colour.ts';
 import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, pageById, isPreview, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
 import { previewSample } from './data/preview-sample.ts';
 import { pagePlan } from './ui/page-plan.ts';
-import { battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, warmBattle, svsPlanMarkup, svsPlanBarMarkup, type BattleContext } from './ui/battle-planning.ts';
+import { battleCarries, battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, warmBattle, svsPlanMarkup, svsPlanBarMarkup, type BattleContext } from './ui/battle-planning.ts';
 import { playerPage } from './ui/player-page.ts';
 import type { AddOptions, ProfileOptions, ProfilePlayer } from './ui/player-profile.ts';
 import { CATEGORY_ORDER, DEFAULT_CATEGORIES, filtersSheet } from './ui/category-chips.ts';
@@ -6861,7 +6862,14 @@ function startListening(): void {
     window.addEventListener('pointerdown', wakeWaysBack, { passive: true });
     afterEachDraw.push(holdDayNames);
     // Castle map names at one size on screen, shortened to their spots (battle-map.ts).
-    afterEachDraw.push(fitMapNames);
+    // Maps keep where the person zoomed and dragged them, then their names are fitted to the tiles' size on screen.
+    afterEachDraw.push(applyMapViews, fitMapNames);
+    let namesFitting = false;
+    watchMapPanZoom(() => {
+      if (namesFitting) return;
+      namesFitting = true;
+      requestAnimationFrame(() => { namesFitting = false; fitMapNames(); });
+    }, battleCarries);
     window.addEventListener('resize', fitMapNames);
     // On a narrow phone the date steps down in size until the calendar's line fits.
     const fitToolbar = () => {

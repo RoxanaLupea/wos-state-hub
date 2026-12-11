@@ -30,6 +30,8 @@
 /* The whole map fits the window's height, nothing below it cut or faded (Roxanne, 10 Dec: "Make it as big as the height
    of the screen"; "Why ... do I have fade at the bottom?"): the room under the site's bar, the tabs and the draft line. */
 .bt-castle-map { width: auto; max-width: 100%; height: auto; max-height: calc(100dvh - 14rem); display: block; margin: 0 auto; }
+/* The map zooms and drags like a map on the web (map-pan-zoom.ts): the page leaves fingers and double taps to it. */
+.bt-castle-map { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
 .bt-castle-map.editing .bt-tile { cursor: pointer; }
 /* Every name on the map in white, heavy letters straight on its spot, with a thin edge drawn behind the letters in a
    deep shade of its own area's colour, so it reads on the see-through ground (Roxanne, 10 Dec: "no box, no black, no

@@ -1,0 +1,142 @@
+// Any map drawn as an SVG moves like a map on the web (Roxanne, 11 Dec: "This map should act like any other map, like a
+// Google map. We should be able to zoom in and out and drag"): the wheel or a pinch zooms around the point under it, a
+// double tap zooms in, a drag with the mouse or one finger moves it. Never smaller than the whole map, never dragged
+// off it. A map takes part by carrying data-pan-key (which map it is, so its view stays across redraws) and
+// data-base-view (its whole view box, "x y width height").
+// main.ts calls applyMapViews after every draw, before the names are fitted, and watchMapPanZoom once.
+
+interface View { x: number; y: number; width: number; height: number }
+
+const MOST_ZOOM = 4;
+const views = new Map<string, View>();
+let whenMoved: () => void = () => undefined;
+
+function baseOf(map: SVGSVGElement): View | null {
+  const numbers = (map.dataset.baseView ?? '').split(/\s+/).map(Number);
+  if (numbers.length !== 4 || numbers.some(number => !Number.isFinite(number))) return null;
+  return { x: numbers[0], y: numbers[1], width: numbers[2], height: numbers[3] };
+}
+
+// Keeps a view inside the whole map, between the whole map and MOST_ZOOM times closer.
+function kept(view: View, base: View): View {
+  const width = Math.min(base.width, Math.max(base.width / MOST_ZOOM, view.width));
+  const height = width * base.height / base.width;
+  const x = Math.min(base.x + base.width - width, Math.max(base.x, view.x));
+  const y = Math.min(base.y + base.height - height, Math.max(base.y, view.y));
+  return { x, y, width, height };
+}
+
+function show(map: SVGSVGElement, view: View): void {
+  views.set(map.dataset.panKey ?? '', view);
+  map.setAttribute('viewBox', `${view.x.toFixed(2)} ${view.y.toFixed(2)} ${view.width.toFixed(2)} ${view.height.toFixed(2)}`);
+}
+
+function viewOf(map: SVGSVGElement): View | null {
+  const base = baseOf(map);
+  if (!base) return null;
+  return views.get(map.dataset.panKey ?? '') ?? base;
+}
+
+// Puts each map back where the person left it after the page is drawn again.
+export function applyMapViews(): void {
+  for (const map of Array.from(document.querySelectorAll<SVGSVGElement>('svg[data-pan-key]'))) {
+    const base = baseOf(map);
+    const view = views.get(map.dataset.panKey ?? '');
+    if (base && view) show(map, kept(view, base));
+  }
+}
+
+// Zooms a map by a factor around a point on the screen.
+function zoomAround(map: SVGSVGElement, factor: number, clientX: number, clientY: number): void {
+  const base = baseOf(map);
+  const view = viewOf(map);
+  if (!base || !view) return;
+  const box = map.getBoundingClientRect();
+  if (!box.width) return;
+  const pointX = view.x + (clientX - box.left) / box.width * view.width;
+  const pointY = view.y + (clientY - box.top) / box.height * view.height;
+  const width = view.width / factor;
+  const height = view.height / factor;
+  show(map, kept({ x: pointX - (pointX - view.x) / factor, y: pointY - (pointY - view.y) / factor, width, height }, base));
+  whenMoved();
+}
+
+// Fingers or the mouse on a map: where each started and the view at that moment.
+const pointers = new Map<number, { x: number; y: number }>();
+let held: { map: SVGSVGElement; view: View; moved: boolean; spread: number; middleX: number; middleY: number } | null = null;
+let swallowClick = false;
+
+function middleAndSpread(): { x: number; y: number; spread: number } {
+  const points = Array.from(pointers.values());
+  const x = points.reduce((sum, point) => sum + point.x, 0) / points.length;
+  const y = points.reduce((sum, point) => sum + point.y, 0) / points.length;
+  const spread = points.length > 1 ? Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y) : 0;
+  return { x, y, spread };
+}
+
+function restart(map: SVGSVGElement): void {
+  const view = viewOf(map);
+  if (!view) return;
+  const { x, y, spread } = middleAndSpread();
+  held = { map, view, moved: held?.moved ?? false, spread, middleX: x, middleY: y };
+}
+
+// Starts watching the page's maps. busy() says when something else owns the press (a player being moved on the map).
+export function watchMapPanZoom(onMoved: () => void, busy: () => boolean): void {
+  whenMoved = onMoved;
+  document.addEventListener('wheel', event => {
+    const map = (event.target as Element | null)?.closest?.<SVGSVGElement>('svg[data-pan-key]');
+    if (!map) return;
+    event.preventDefault();
+    zoomAround(map, Math.exp(-event.deltaY * (event.deltaMode === 1 ? 0.05 : 0.0015)), event.clientX, event.clientY);
+  }, { passive: false });
+  document.addEventListener('dblclick', event => {
+    const map = (event.target as Element | null)?.closest?.<SVGSVGElement>('svg[data-pan-key]');
+    if (map) zoomAround(map, 2, event.clientX, event.clientY);
+  });
+  document.addEventListener('pointerdown', event => {
+    const map = (event.target as Element | null)?.closest?.<SVGSVGElement>('svg[data-pan-key]');
+    if (!map || busy() || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (!held) swallowClick = false;
+    restart(map);
+  });
+  document.addEventListener('pointermove', event => {
+    if (!held || !pointers.has(event.pointerId)) return;
+    if (busy()) { pointers.clear(); held = null; return; }
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    const base = baseOf(held.map);
+    const box = held.map.getBoundingClientRect();
+    if (!base || !box.width) return;
+    const { x, y, spread } = middleAndSpread();
+    if (!held.moved && Math.hypot(x - held.middleX, y - held.middleY) < 5 && Math.abs(spread - held.spread) < 5) return;
+    held.moved = true;
+    // A pinch zooms around the middle of the two fingers, and both drags move the map with them.
+    const factor = held.spread && spread ? spread / held.spread : 1;
+    const width = held.view.width / factor;
+    const height = held.view.height / factor;
+    const startX = held.view.x + (held.middleX - box.left) / box.width * held.view.width;
+    const startY = held.view.y + (held.middleY - box.top) / box.height * held.view.height;
+    const view = {
+      x: startX - (x - box.left) / box.width * width,
+      y: startY - (y - box.top) / box.height * height,
+      width, height
+    };
+    show(held.map, kept(view, base));
+    whenMoved();
+  });
+  const release = (event: PointerEvent) => {
+    if (!pointers.delete(event.pointerId) || !held) return;
+    if (held.moved) swallowClick = true;
+    if (pointers.size) restart(held.map);
+    else held = null;
+  };
+  document.addEventListener('pointerup', release);
+  document.addEventListener('pointercancel', release);
+  // A drag that moved the map is not also a tap on the tile under it.
+  document.addEventListener('click', event => {
+    if (!swallowClick) return;
+    swallowClick = false;
+    if ((event.target as Element | null)?.closest?.('svg[data-pan-key]')) { event.stopPropagation(); event.preventDefault(); }
+  }, true);
+}
