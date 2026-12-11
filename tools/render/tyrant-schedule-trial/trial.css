@@ -165,3 +165,16 @@
 .ts-outcomes em { font-style: normal; font-size: 1rem; font-weight: 900; color: var(--section); }
 .ts-sidecol .ts-board { width: auto; height: calc(100vh - 36.5rem); margin: 0 auto; }
 .ts-sidecol .ts-maphead { width: calc((100vh - 36.5rem) * 2144 / 1907); margin-left: auto; margin-right: auto; }
+
+/* Every entry's title the same colour; what an item holds on the right. */
+.ts-item { grid-template-columns: 2.25rem 1fr auto !important; }
+.ts-item strong { color: var(--text) !important; }
+.ts-item small { max-width: 22rem; }
+.ts-values { display: flex; gap: 0.875rem; align-items: center; }
+.ts-values > span { display: grid; grid-template-columns: auto auto; column-gap: 0.25rem; align-items: center; }
+.ts-values > span img { width: 1.625rem; height: 1.625rem; object-fit: contain; grid-row: span 2; }
+.ts-values b { font-size: 0.875rem; font-weight: 800; color: var(--section); line-height: 1.1; }
+.ts-values small { font-size: 0.6875rem; color: var(--text-muted); line-height: 1.1; }
+.ts-length { display: grid; justify-items: center; }
+.ts-length b { font-size: 1.125rem; font-weight: 900; color: var(--section); line-height: 1; }
+.ts-length small { font-size: 0.6875rem; color: var(--text-muted); }

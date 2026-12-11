@@ -14,30 +14,34 @@
   // Battle day, Sun 20, on the same timeline (her, 11 Dec 21:04: "I need a fucking timeline"): after the Battle row, an entry
   // per half hour with its own smaller dot and time. Every half hour the Spires open or close; Escorts on the hour and half
   // hour, Dragonite 15 minutes after (WoSTools). Shot at 12:40: the 12:30 entry is now.
-  const item = (icon, title, line = '', cls = '') => `<div class="ts-item ${cls}">${icon}<div><strong>${title}</strong>${line ? `<small>${line}</small>` : ''}</div></div>`;
+  // Where we go decides the Spire shown on the timeline (her, 11 Dec 21:24): our area is on the Blade Spire, so its picture.
+  const ours = { tag: 'ICE', building: 'blade', side: 'NE' };
+  const ourSpire = ['shield', 'blade', 'dragonbane', 'life'].includes(ours.building) ? ours.building + '-spire' : 'shield-spire';
+  const item = (icon, title, line = '', values = '') => `<div class="ts-item">${icon}<div><strong>${title}</strong>${line ? `<small>${line}</small>` : ''}</div>` +
+    (values ? `<div class="ts-values">${values}</div>` : '') + '</div>';
+  const value = (file, amount, label) => `<span>${pic(file)}<b>${amount}</b><small>${label}</small></span>`;
   const step = (time, items, cls = '') => `<section class="ts-step ${cls}"><div class="ts-when">${time}</div><div class="ts-items">${items}</div></section>`;
-  const spireOpen = n => item(pic('shield-spire'), 'Spires open', `Round ${n}`, 'ts-open-spires');
-  const spireClosed = item(pic('shield-spire'), 'Spires close', '', 'ts-closed-spires');
-  const escorts = (minute, amount) => item(pic('frostdragon-escort'), 'Escorts available', amount ? '<em>300</em> Dragonite each' : '');
-  const dragonite = amount => item(pic('dragonite-ore-large'), 'Dragonite available', amount ? 'Ores of <em>600</em> and <em>1,200</em>' : '');
+  const spireOpen = n => item(pic(ourSpire), 'Spires open', `Round ${n}`);
+  const spireClosed = item(pic(ourSpire), 'Spires close');
+  const escorts = () => item(pic('frostdragon-escort'), 'Escorts available', '', value('frostdragon-escort', '300', 'each'));
+  const dragonite = () => item(pic('dragonite-ore-large'), 'Dragonite available', '',
+    value('dragonite-ore-small', '600', 'Lv. 1') + value('dragonite-ore-large', '1,200', 'Lv. 2'));
   const steps = [];
   steps.push(step('11:00', item(enter, 'Enter the battlefield', 'Cities are placed at random')));
-  steps.push(step('11:05', item(move, 'Teleport to our spots', 'Be in place before the Capital opens')));
-  // Every time on its own point of the line (her, 11 Dec 21:07): the hour and half hour, then the Dragonite 15 minutes later.
-  steps.push(step('12:00', item(pic('capital'), 'Capital opens') + spireOpen(1) + escorts('00', true)));
-  steps.push(step('12:15', dragonite(true)));
-  steps.push(step('12:30', spireClosed + escorts(30), 'ts-step-now'));
+  steps.push(step('11:05', item(move, 'Take our spots', 'Rally leads clear the cities around them. Stay online and in voice, and teleport in as soon as a spot frees up.', '<span class="ts-length"><b>55</b><small>min</small></span>')));
+  // Every time on its own point of the line: the hour and half hour, then the Dragonite 15 minutes later.
+  steps.push(step('12:00', item(pic('capital'), 'Capital opens') + spireOpen(1) + escorts()));
+  steps.push(step('12:15', dragonite()));
+  steps.push(step('12:30', spireClosed + escorts(), 'ts-step-now'));
   steps.push(step('12:45', dragonite()));
   for (let hour = 13; hour <= 16; hour++) {
-    steps.push(step(hour + ':00', spireOpen(hour - 11) + escorts('00')));
+    steps.push(step(hour + ':00', spireOpen(hour - 11) + escorts()));
     steps.push(step(hour + ':15', dragonite()));
-    steps.push(step(hour + ':30', spireClosed + escorts(30)));
+    steps.push(step(hour + ':30', spireClosed + escorts()));
     steps.push(step(hour + ':45', dragonite()));
   }
   steps.push(step('17:00', item(pic('capital'), 'Capital closes', 'No more Crystal Skills')));
   steps.push(step('18:00', item(flag, 'Battlefield closes')));
-  // The cards before the battle, in proper language (her, 11 Dec 21:12): one voice speaking to the player, each deadline said
-  // once, no UTC on the timeline, the game's own words (dispatch, combatant).
   const before = '<div class="ts-line ts-ends">' +
     phase('Mon 14<br>00:00', 'Alliance sign-up', '2 days',
       '<div class="ts-key">Join the alliance <em>before Tuesday\u2019s reset</em>.</div>' +
@@ -104,7 +108,7 @@
   };
   const circle = (tag, colour, x, y, r) => { const [id, gradient] = fade(colour, x, y, r * 0.25, r);
     return [`<defs>${gradient}</defs><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id})"/>`, `<text x="${x}" y="${y}" style="--pin:${colour}">${tag}</text>`]; };
-  const drawn = [slice('ICE', '#9DDCF0', 'capital', 'NW', 420), slice('TFS', '#F2B36B', 'shield', 'NE', 380), circle('DVL', '#C9A2F5', 1400, 1040, 170)];
+  const drawn = [slice(ours.tag, '#9DDCF0', ours.building, ours.side, 360), slice('TFS', '#F2B36B', 'shield', 'NE', 380), circle('DVL', '#C9A2F5', 1400, 1040, 170)];
   // The areas under the buildings, their tags over them.
   const areas = '<svg class="ts-areas" viewBox="0 0 2144 1907">' + drawn.map(one => one[0]).join('') + '</svg>';
   const tags = '<svg class="ts-areas" viewBox="0 0 2144 1907">' + drawn.map(one => one[1]).join('') + '</svg>';
