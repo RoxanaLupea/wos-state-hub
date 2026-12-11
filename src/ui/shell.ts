@@ -69,10 +69,11 @@ export const PAGES: Page[] = [
       { id: 'tyrant-map', label: 'Map', onlyFor: 'tyrant', phoneOnly: true },
       { id: 'availability', label: 'Availability', notFor: ['svs', 'tyrant'] },
       { id: 'roster', label: 'Roster', notFor: 'svs' },
-      { id: 'plan', label: 'Plan', notFor: 'svs' },
+      // Not for Frostdragon Tyrant (her, 12 Dec: they have nothing to do with it).
+      { id: 'plan', label: 'Plan', notFor: ['svs', 'tyrant'] },
       // The SvS rules and the castle map, named Rules (her, 3 Dec: "you moved rules away from the battle map when I
       // only said that should be named differently ... Let's make it at rules, and the location is there too for now").
-      { id: 'battle-map', label: 'Rules' }
+      { id: 'battle-map', label: 'Rules', notFor: 'tyrant' }
     ]
   },
   // The state at a glance, and its leaderboards (Roxanne, 29 Nov).
