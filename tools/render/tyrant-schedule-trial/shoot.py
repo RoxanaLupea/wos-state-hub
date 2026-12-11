@@ -22,7 +22,7 @@ with sync_playwright() as p:
     pg.add_style_tag(path=os.path.join(here, 'trial.css'))
     pg.evaluate(open(os.path.join(here, 'trial.js')).read()); pg.clock.run_for(2500)
     pg.screenshot(path=os.path.join(out, 'laptop.png'))
-    pg.evaluate("document.querySelector('.ts-schedule').scrollTop = 9999"); pg.clock.run_for(200)
+    pg.evaluate("(() => { const s = document.querySelector('.ts-schedule'); const now = document.querySelector('.ts-now'); s.scrollTop = now ? now.offsetTop - 16 : 9999; })()"); pg.clock.run_for(200)
     pg.screenshot(path=os.path.join(out, 'laptop-scrolled.png'))
     pg.evaluate("document.querySelector('.ts-schedule').scrollTop = 0")
     pg.evaluate(GRID); pg.clock.run_for(200)

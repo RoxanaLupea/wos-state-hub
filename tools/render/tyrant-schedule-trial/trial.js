@@ -11,23 +11,25 @@
   const move = glyph('<path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>');
   const flag = glyph('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>');
   const four = pic('shield-spire');
-  // Battle day, Sun 20. Shot at 12:40: the moment now is the 12:30 Escorts.
-  const moment = (time, icon, title, line = '', cls = '') => `<div class="ts-moment ${cls}"><b>${time}</b>${icon}<div><strong>${title}</strong>${line ? `<small>${line}</small>` : ''}</div></div>`;
-  const battle = '<div class="ts-moments">' +
-    moment('11:00', enter, 'Teleport in', 'You land at a random spot') +
-    moment('11:05', move, 'Move to our spots', 'Teleporting is open; we have until 12:00') +
-    moment('12:00', pic('capital'), 'Capital opens', 'Rallies on the Capital start', 'ts-big') +
-    moment('', four, 'Spires open: round 1') +
-    moment('', pic('frostdragon-escort'), 'Escorts appear', '<em>300</em> Dragonite each') +
-    moment('12:15', pic('dragonite-ore-large'), 'Dragonite appears', 'Ores of <em>600</em> and <em>1,200</em>') +
-    moment('12:30', pic('frostdragon-escort'), 'Escorts again', '', 'ts-moment-now') +
-    moment('12:45', pic('dragonite-ore-large'), 'Dragonite again') +
-    moment('13:00', four, 'Spires: round 2', 'Escorts and Dragonite keep coming every 30 min') +
-    moment('14:00', four, 'Spires: round 3') +
-    moment('15:00', four, 'Spires: round 4') +
-    moment('16:00', four, 'Spires: round 5') +
-    moment('17:00', pic('capital'), 'Capital closes', 'No more Crystal Skills', 'ts-big') +
-    moment('18:00', flag, 'Battlefield closes') + '</div>';
+  // Battle day, Sun 20, inside the Battle card: a card per half hour (her, 11 Dec 21:02). Every half hour the Spires open
+  // or close; Escorts on the hour and half hour, Dragonite 15 minutes after (WoSTools). Shot at 12:40: the 12:30 card.
+  const item = (icon, title, line = '', cls = '') => `<div class="ts-item ${cls}">${icon}<div><strong>${title}</strong>${line ? `<small>${line}</small>` : ''}</div></div>`;
+  const half = (time, items, cls = '') => `<div class="ts-half ${cls}"><b>${time}</b>${items}</div>`;
+  const spireOpen = n => item(pic('shield-spire'), `Spires open`, `Round ${n}`, 'ts-open-spires');
+  const spireClosed = item(pic('shield-spire'), 'Spires close', 'Until the next round', 'ts-closed-spires');
+  const escorts = (minute, amount) => item(pic('frostdragon-escort'), `:${minute} Escorts`, amount ? '<em>300</em> each' : '');
+  const dragonite = (minute, amount) => item(pic('dragonite-ore-large'), `:${minute} Dragonite`, amount ? 'Ores of <em>600</em> and <em>1,200</em>' : '');
+  const halves = [];
+  halves.push(half('11:00', item(enter, 'Teleport in', 'You land at a random spot') + item(move, '11:05 Move to our spots', 'Until 12:00'), 'ts-half-wide'));
+  halves.push(half('12:00', item(pic('capital'), 'Capital opens', '', 'ts-capital-item') + spireOpen(1) + escorts('00', true) + dragonite(15, true)));
+  halves.push(half('12:30', spireClosed + escorts(30) + dragonite(45), 'ts-half-now'));
+  for (let hour = 13; hour <= 16; hour++) {
+    halves.push(half(hour + ':00', spireOpen(hour - 11) + escorts('00') + dragonite(15)));
+    halves.push(half(hour + ':30', spireClosed + escorts(30) + dragonite(45)));
+  }
+  halves.push(half('17:00', item(pic('capital'), 'Capital closes', 'No more Crystal Skills', 'ts-capital-item')));
+  halves.push(half('18:00', item(flag, 'Battlefield closes')));
+  const battle = '<div class="ts-halves">' + halves.join('') + '</div>';
   const before = '<div class="ts-line ts-ends">' +
     phase('Mon 14<br>00:00', 'Alliance sign-up', '2 days',
       '<div class="ts-key">In the alliance <em>before Tuesday\u2019s reset</em></div>' +
@@ -39,13 +41,12 @@
       '<div class="ts-pred"><b>Tyrant</b><span>Back up to 3 alliances, <em>1,000</em> Dragonmarks each.</span>' +
       '<span>Right: <em>10,000</em>. Wrong: <em>500</em> back.</span></div>' +
       '<div class="ts-pred"><b>Trivia</b><span>5 free questions.</span><span><em>1,000</em> Dragonmarks for each right answer.</span></div>') +
-    phase('Sun 20<br>11:00', 'Battle', '7 hours', '<div class="ts-key">Sunday <em>11:00 to 18:00 UTC</em></div>', true) +
+    phase('Sun 20<br>11:00', 'Battle', '7 hours', battle, true) +
     phase('Sun 20<br>18:00', 'Rearmament', '2 days 7 h',
       '<div class="ts-boosts"><div><b>+500%</b><span>Healing speed</span></div><div><b>\u221230%</b><span>Healing cost</span></div></div>' +
       '<div class="ts-sub">The Tyrant may host the feast.</div>') +
     '<div class="ts-cap">Wed 23<br>01:00</div></div>';
-  const after = '<div class="ts-day"><div class="ts-dayhead">Battle day<span>Sunday 20</span></div>' + battle + '</div>';
-  const schedule = `<div class="ts-col ts-schedule">${before}${after}</div>`;
+  const schedule = `<div class="ts-col ts-schedule">${before}</div>`;
   // The site's line icons (invite-row.ts lineIcon): one stroke from the page's colour into white.
   let iconCount = 0;
   const lineIcon = path => { const id = 'ts-icon-' + (iconCount++);
