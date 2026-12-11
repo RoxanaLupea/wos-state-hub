@@ -13,7 +13,7 @@ import { type PartView, pickChoices, sunfireLogo, askMarkup, draftsBar } from '.
 import { joinerHeroes } from '../data/hero-list.ts';
 import { imageUrl } from './event-icon.ts';
 import { battlePlanPage, leadSlots, withFormations, newFormation, type Formation, firstPlanEntries, rallyEntry, sectionEntry, setupEntry, ralliesOfSection, type Lead } from './battle-plan.ts';
-import { battleMapPage, firstRulesEntries, ruleSectionEntry, areaEntry, sideTiles, shownTime, type Side, type SpotPlayer, battleMapToolbar } from './battle-map.ts';
+import { battleMapPage, firstRulesEntries, ruleSectionEntry, areaEntry, sideTiles, shownTime, type Side, type SpotPlayer } from './battle-map.ts';
 
 export interface BattleContext {
   battleDate: string;
@@ -166,17 +166,6 @@ export function svsPlanBarMarkup(context: BattleContext): string {
 function mapOptions(context: BattleContext) {
   return { time: mapTime, nowOfDay: context.now >= context.dayStart && context.now < context.dayStart + 1440 ? context.now - context.dayStart : null,
     extraTimes };
-}
-
-// The map's toolbar for the page's top row on a computer (battle-map.ts battleMapToolbar).
-export function svsMapBarMarkup(context: BattleContext): string {
-  current = context;
-  const state = stateOf(context);
-  return battleMapToolbar({
-    map: partView(context, state, 'map'), rules: partView(context, state, 'rules'), ourState: context.ourState, theirState: context.theirState,
-    allianceColour: tag => context.alliances.find(one => one.tag === tag)?.colour ?? null,
-    ...mapOptions(context), mode: context.mapMode, brush, selectedSpot, openPick
-  });
 }
 
 export function svsBattleMapMarkup(context: BattleContext): string {
@@ -559,7 +548,7 @@ export function battleClick(target: HTMLElement): boolean {
   for (const list of Array.from(document.querySelectorAll<HTMLElement>('.bt-typed .bt-pick:not([hidden])'))) {
     if (!list.parentElement?.contains(target)) list.hidden = true;
   }
-  if (!target.closest('.bt-page, .bt-ask, .map-bar, .battle-bar')) return false;
+  if (!target.closest('.bt-page, .bt-ask')) return false;
   if (Date.now() - dragEndedAt < 300) return true;
   const tile = target.closest<SVGElement>('[data-bt-tile]');
   if (tile && current) {

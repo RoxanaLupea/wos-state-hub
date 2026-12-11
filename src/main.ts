@@ -124,7 +124,7 @@ import { evenColour } from './ui/even-colour.ts';
 import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, pageById, isPreview, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
 import { previewSample } from './data/preview-sample.ts';
 import { pagePlan } from './ui/page-plan.ts';
-import { battleCarries, battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, svsMapBarMarkup, warmBattle, svsPlanMarkup, svsPlanBarMarkup, type BattleContext } from './ui/battle-planning.ts';
+import { battleCarries, battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, warmBattle, svsPlanMarkup, svsPlanBarMarkup, type BattleContext } from './ui/battle-planning.ts';
 import { playerPage } from './ui/player-page.ts';
 import type { AddOptions, ProfileOptions, ProfilePlayer } from './ui/player-profile.ts';
 import { CATEGORY_ORDER, DEFAULT_CATEGORIES, filtersSheet } from './ui/category-chips.ts';
@@ -2332,9 +2332,6 @@ function usePreviewSample(): void {
 
 function pageControls(openPage: string, subPage: string): string {
   if (openPage === 'event' && subPage === 'battle' && currentEventTypeId() === 'svs') return battleSwitch();
-  if (openPage === 'event' && subPage === 'battle-map' && currentEventTypeId() === 'svs' && battleContext()) {
-    return `<div class="map-bar on-computer">${battlePageMarkup('mapbar')}</div>`;
-  }
   if (openPage === 'event' && subPage === 'roster' && currentEventTypeId() === 'tyrant') return tyrantRosterControls();
   if (openPage === 'fortress' && isPreview) {
     return choiceRow('preview-forts', [['real', 'Real'], ['sample', 'Made-up alliances']], workChoices.get('preview-forts') === 'sample' ? 'sample' : 'real');
@@ -4427,10 +4424,9 @@ function svsBattleDay(): { battleDate: string; day: number } | null {
 }
 
 // SvS > Plan and Battle map (Roxanne, 3 Dec), drawn by src/ui/battle-planning.ts.
-function battlePageMarkup(which: 'plan' | 'map' | 'bar' | 'mapbar'): string {
+function battlePageMarkup(which: 'plan' | 'map' | 'bar'): string {
   const context = battleContext();
   if (!context) return '<div class="work-page"><p class="work-empty">No Sunfire Castle is coming up.</p></div>';
-  if (which === 'mapbar') return svsMapBarMarkup(context);
   return which === 'bar' ? svsPlanBarMarkup(context) : which === 'plan' ? svsPlanMarkup(context) : svsBattleMapMarkup(context);
 }
 
