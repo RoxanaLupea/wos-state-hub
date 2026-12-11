@@ -46,19 +46,40 @@
     '<div class="ts-cap">Wed 23<br>01:00</div></div>';
   const after = '<div class="ts-day"><div class="ts-dayhead">Battle day<span>Sunday 20</span></div>' + battle + '</div>';
   const schedule = `<div class="ts-col ts-schedule">${before}${after}</div>`;
-  const cooldown = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>';
-  const lasts = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/></svg>';
+  // The site's line icons (invite-row.ts lineIcon): one stroke from the page's colour into white.
+  let iconCount = 0;
+  const lineIcon = path => { const id = 'ts-icon-' + (iconCount++);
+    return `<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">` +
+      `<stop offset="0" style="stop-color: var(--section)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs>` +
+      `<path d="${path}" fill="none" stroke="url(#${id})" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`; };
+  const cooldownPath = 'M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5';
+  const lastsPath = 'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9';
   const skills = [['dragonic-revival', 'Dragonic Revival', '10,000', '30', '10'], ['wyrmbreath-hold', 'Wyrmbreath Hold', '20,000', '30', '10'],
     ['swift-emberwing', 'Swift Emberwing', '20,000', '30', '10'], ['dragonclaw-rupture', 'Dragonclaw Rupture', '20,000', '30', '10'],
     ['dragonbone-shackle', 'Dragonbone Shackle', '35,000', '20', '10'], ['dragonblood-ward', 'Dragonblood Ward', '40,000', '60', '10'],
     ['dragonscale-aegis', 'Dragonscale Aegis', '50,000', '60', '30'], ['drakecrest-banner', 'Drakecrest Banner', '50,000', '60', '30']];
   const skillCol = '<div class="ts-col ts-skillcol"><div class="ts-colhead">Crystal Skills</div><div class="ts-skills">' + skills.map(([file, name, cost, cd, last]) =>
     `<div class="ts-skill">${pic('skills/' + file)}<b>${cost}</b><small>${name}</small>` +
-    `<div class="ts-times"><span>${cooldown}${cd}m</span><span>${lasts}${last}m</span></div></div>`).join('') + '</div>' +
-    '<div class="ts-sources">' + `<div>${pic('dragonite-ore-small')}<b>600</b><span>Ore Lv. 1</span></div>` +
-    `<div>${pic('dragonite-ore-large')}<b>1,200</b><span>Ore Lv. 2</span></div>` + `<div>${pic('frostdragon-escort')}<b>300</b><span>Escort</span></div></div></div>`;
+    `<div class="ts-times"><span>${lineIcon(cooldownPath)}${cd}m</span><span>${lineIcon(lastsPath)}${last}m</span></div></div>`).join('') + '</div></div>';
   const spot = (cls, file, name, left, top, bonus = '') => `<div class="ts-spot ${cls}" style="left:${left}%;top:${top}%">${pic(file)}<b>${name}</b>${bonus ? `<span>${bonus}</span>` : ''}</div>`;
-  const pin = (tag, colour, left, top, size) => `<div class="ts-pin" style="--pin:${colour};left:${left}%;top:${top}%;width:${size}%;aspect-ratio:1"><b>${tag}</b></div>`;
+  // A building's footprint on the map, as a diamond: centre and half sizes in % of the map.
+  const footprints = { capital: [49.2, 55, 15, 11], shield: [49.2, 22, 7.5, 5.5], blade: [18.8, 54, 7.5, 5.5], dragonbane: [80, 54, 7.5, 5.5], life: [49.2, 85, 7.5, 5.5] };
+  const side = (tag, colour, building, which, depth = 7) => {
+    const [cx, cy, hx, hy] = footprints[building];
+    const corner = { N: [cx, cy - hy], S: [cx, cy + hy], W: [cx - hx, cy], E: [cx + hx, cy] };
+    const [one, two] = [corner[which[0]], corner[which[1]]];
+    const out = [which[1] === 'W' ? -1 : 1, which[0] === 'N' ? -1 : 1];
+    const length = Math.hypot(hx, hy); const push = [out[0] * hy / length * depth, out[1] * hx / length * depth];
+    // The band starts a little off the side (in front of it) and reaches outward.
+    const at = (p, k) => [p[0] + push[0] * k, p[1] + push[1] * k];
+    const points = [at(one, 0.25), at(two, 0.25), at(two, 1.25), at(one, 1.25)];
+    const middle = at([(one[0] + two[0]) / 2, (one[1] + two[1]) / 2], 0.75);
+    return `<polygon points="${points.map(p => p.join(',')).join(' ')}" style="--pin:${colour}"/>` +
+      `<text x="${middle[0]}" y="${middle[1]}" style="--pin:${colour}">${tag}</text>`;
+  };
+  const circle = (tag, colour, x, y, r) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 2144 / 1907}" style="--pin:${colour}"/><text x="${x}" y="${y}" style="--pin:${colour}">${tag}</text>`;
+  const areas = '<svg class="ts-areas" viewBox="0 0 100 100" preserveAspectRatio="none">' +
+    side('ICE', '#9DDCF0', 'capital', 'NW', 8) + side('TFS', '#F2B36B', 'shield', 'NE', 7) + circle('DVL', '#C9A2F5', 66, 56, 5) + '</svg>';
   const exportIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>';
   const addIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4.5v15M4.5 12h15"/></svg>';
   const mapCol = '<div class="ts-col ts-mapcol"><div class="ts-colhead">Where we go<span style="display:flex;gap:0.875rem">' +
@@ -67,7 +88,7 @@
     spot('ts-spire', 'shield-spire', 'Shield', 49.2, 21.2, '+50% Defense') + spot('ts-spire', 'blade-spire', 'Blade', 18.8, 53.3, '+50% Attack') +
     spot('ts-spire', 'dragonbane-spire', 'Dragonbane', 80, 53.3, '+50% Lethality') + spot('ts-spire', 'life-spire', 'Life', 49.2, 84.2, '+50% Health') +
     spot('ts-capital', 'capital', 'Capital', 49.2, 53.3) +
-    pin('ICE', '#9DDCF0', 30, 36, 22) + pin('TFS', '#F2B36B', 72, 74, 18) + '</div></div>';
+    areas + '</div></div>';
 
   document.querySelector('.tyrant-roster').outerHTML = `<div class="ts-page">${schedule}${skillCol}${mapCol}</div>`;
   const controls = document.querySelector('.tr-controls');
