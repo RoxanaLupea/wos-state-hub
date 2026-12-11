@@ -900,7 +900,12 @@ LIVE 11 Dec 19:4x: Tyrant alliance cards: the tag in the title opens the site's 
      + Alliance and its cards, Fortress pop-up rows and Rewards rows, pickers, Times/Members, the State page's cards:
      ICE now first there).
      Also hers (earlier): a snapshot of the state alliance shortly before reset would be useful.
-  2. Phone swipe on the Tyrant roster between Attendance and the alliance lists: draw it for her first.
+  2. Phone swipe on the Tyrant roster between Attendance and the alliance lists: drawn 11 Dec, waiting on her yes
+     (tools/render/tyrant-swipe-trial.py): the SvS phone switch (wordChoice) "Attendance | ICE | DVL" on the + Alliance
+     row, one card at a time, a swipe moves to the next. Also seen: on the phone the list rows' picture shows as a bare
+     letter in the corner, not a tile.
+  3. Her 18 game screenshots of the Tyrant rules and the mobi.gg guide (11 Dec 19:47), for the Plan & Rules page:
+     asked whether now or after the swipe; nothing written from them yet.
   Also open: what she dislikes in the SvS map's top row (Game view / From above tabs, Export), asked 11 Dec, no answer;
   slow reload on the phone (4 s+), not looked into further.
 
