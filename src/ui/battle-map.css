@@ -32,6 +32,10 @@
 .bt-castle-map { width: auto; max-width: 100%; height: auto; max-height: calc(100dvh - 14rem); display: block; margin: 0 auto; }
 /* The map zooms and drags like a map on the web (map-pan-zoom.ts): the page leaves fingers and double taps to it. */
 .bt-castle-map { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+/* The map framed as the site's cards are: their rounded corners, their thin light edge and their shadow, so it reads as
+   part of the page and not as a photo laid on it (Roxanne, 11 Dec: "It needs at least a border"). */
+.bt-castle-map { border: 1px solid var(--glass-border); border-radius: var(--radius); box-shadow: var(--glass-shadow);
+  overflow: hidden; box-sizing: border-box; }
 .bt-castle-map.editing .bt-tile { cursor: pointer; }
 /* Every name on the map in white, heavy letters straight on its spot, with a thin edge drawn behind the letters in a
    deep shade of its own area's colour, so it reads on the see-through ground (Roxanne, 10 Dec: "no box, no black, no
