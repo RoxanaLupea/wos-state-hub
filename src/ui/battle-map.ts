@@ -544,8 +544,9 @@ export function shownTime(content: DraftContent, options: { time: number | null;
 
 // Event > Rules (her, 3 Dec: the page is named Rules, "and the location is there too for now"): the SvS rules
 // on the left, the map on the right, always there, empty until one is published.
-export function battleMapPage(options: BattleMapOptions): string {
-  const rules = rulesMarkup(options.rules, options.ourState, options.theirState, options.openPick);
+// What the map page is made of: its toolbar row (the draft, the edit tools, the times, the draft's actions at its end),
+// what goes under it while areas are edited, and the map with the spot's card.
+function mapParts(options: BattleMapOptions): { toolbar: string; below: string; frame: string } {
   const bar = draftsBar(options.map, 'No battle map yet.');
   const content = contentOf(options.map) ?? {};
   const editing = options.map.editing && Boolean(openDraftOf(options.map));
@@ -559,10 +560,24 @@ export function battleMapPage(options: BattleMapOptions): string {
   }).join('') + '</div>' : '';
   const brushTiles = editing && options.mode === 'areas' ? new Set(data.areas.find(area => area.id === options.brush)?.tiles ?? []) : null;
   const tools = editing ? mapTools(data, options, shown) : null;
-  // One row above the map, as wide as the map: the draft, the edit tools, the times, and the draft's actions at its end.
+  return {
+    toolbar: `<div class="bt-map-toolbar">${bar}${tools?.toolbar ?? ''}${snapshots}</div>`,
+    below: tools?.below ?? '',
+    frame: `<div class="bt-map-frame">${mapSvg(data, shown, editing, editing && options.mode === 'players' ? options.selectedSpot : null, brushTiles)}` +
+      `${tools?.card ?? ''}</div>`
+  };
+}
+
+// The map's toolbar on a computer: in the page's top row, on the map's columns, where that row is otherwise empty, so
+// the whole map fits under it (Roxanne, 11 Dec: "it doesn't fit in the page ... there's a bunch of dead space at the
+// top"). On a phone it stays above the map.
+export function battleMapToolbar(options: BattleMapOptions): string {
+  return mapParts(options).toolbar;
+}
+
+export function battleMapPage(options: BattleMapOptions): string {
+  const rules = rulesMarkup(options.rules, options.ourState, options.theirState, options.openPick);
+  const parts = mapParts(options);
   return `<div class="work-page bt-page bt-map-page">${rules}<section class="bt-map">` +
-    `<div class="bt-map-toolbar">${bar}${tools?.toolbar ?? ''}${snapshots}</div>${tools?.below ?? ''}` +
-    `<div class="bt-map-frame">${mapSvg(data, shown, editing, editing && options.mode === 'players' ? options.selectedSpot : null, brushTiles)}` +
-    `${tools?.card ?? ''}</div>` +
-    '</section></div>';
+    `<div class="on-phone">${parts.toolbar}</div>${parts.below}${parts.frame}</section></div>`;
 }

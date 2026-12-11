@@ -122,3 +122,19 @@
   padding: 0.625rem 0.875rem; max-width: 24rem; border-radius: 0.75rem; background: var(--popup-glass); border: 1px solid var(--glass-border);
   box-shadow: var(--popup-edge), 0 0.75rem 1.75rem rgba(0, 0, 0, 0.55); }
 .bt-card-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 1rem; }
+
+/* On a computer the map's toolbar sits in the page's top row, on the map's columns (5 to 16), ending at the map's edge. */
+.map-bar { display: none; }
+@media (min-width: 1000px) {
+  .bt-map > .on-phone { display: none; }
+  .section-side > .map-bar { display: block; }
+  .section-side > .map-bar { flex: none; width: calc(var(--column) * 12 + var(--gutter) * 11); margin-left: auto; }
+  .map-bar .bt-map-toolbar { margin: 0; min-height: 0; }
+  .map-bar .work-choices, .map-bar .bt-draft-acts { flex: none !important; width: auto; justify-content: flex-start; }
+  .map-bar .bt-draft-acts { margin-left: auto !important; }
+  /* Its controls at the top row's one size (shell.css: "The controls, one size"). */
+  .map-bar .work-choice { flex: none; }
+  .map-bar .work-choice[data-label] { display: inline-grid; align-items: center; }
+  .map-bar .info-tab, .map-bar .bt-add, .map-bar .bt-snapshot, .map-bar .quiet-word, .map-bar .row-word {
+    height: 2rem; display: inline-flex; align-items: center; font-size: 0.9375rem; font-weight: 800; }
+}
