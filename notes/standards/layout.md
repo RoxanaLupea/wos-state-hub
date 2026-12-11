@@ -194,7 +194,7 @@ Every page today on a computer (Claude, from the code, 7 Dec; widths and caps to
   screen width, cards 460px. State Leaderboards: the same cards with one state, 2 to 5 a row, 340px.
 - SvS Attendance: one list, a row per account (picture, name and ID, troops, Labyrinth, times), capped at 760px.
 - SvS Plan: the plan (sections, waves, leads) left, the setups (Attack, Defence, more) right at 380-512px.
-- SvS Rules: the rules left (30%), the castle map right (70%).
+- SvS Rules: the rules on columns 1 to 4, the castle map on columns 5 to 16 (notes/standards/maps.md).
 - Other events' Availability (a form for one's accounts, the answers in a table), Roster (a table), Plan (the
   published or draft plan per run): stacked sections, the old style, capped at 1180px.
 - State Overview: each alliance with its academies and their event times, then the SvS history and the Sunfire

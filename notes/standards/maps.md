@@ -1,0 +1,43 @@
+# Maps
+
+The standard for every map on the site: the SvS castle map now, the alliance map planner later. Settled with her on
+10 and 11 Dec. Code: src/ui/battle-map.ts, src/ui/map-pan-zoom.ts, src/ui/nickname-field.ts, src/data/nicknames.ts.
+
+## Size and place
+- A map sits on the grid like every page: SvS Rules has the rules on columns 1 to 4 and the map on columns 5 to 16.
+  The map's width is its columns; never sized from the window's height (her, 11 Dec: "Did you forget that we already
+  established the width?").
+- Editing never changes the map's size or place (her: "Starting editing a map doesn't change the map size").
+- No dead rows above a map. Its tools sit where there is room, never as extra rows that push it down (her: "it
+  doesn't fit in the page ... there's a bunch of dead space at the top").
+- Framed as the site's cards: their rounded corners and shadow, the edge in the page's own colour (her: "use the
+  color of the page for the border").
+- Where a page goes on below, its fade is short and light, never a strong dark one.
+
+## Moving the map
+- Like any map on the web, on a phone too: wheel or pinch zooms around the point, a drag moves it, a double tap brings
+  the whole map back (her: "like a Google map"; "double tap should bring it back to normal"). Whole map to 4 times
+  closer, never dragged off. The view stays across redraws. Shared code: map-pan-zoom.ts.
+- While editing, dragging a player moves the player; dragging the ground moves the map.
+
+## Names on the map
+- White, heavy letters straight on the spot, centred on it. No box, no label, no black anywhere (her: "I think I might
+  have to forbid you to use black"; "Stop adding elements over elements").
+- Each name as big as its spot allows; short names are big (her: "if we have Izzy or Zike ... make them bigger").
+- Decoration is dropped (Ace), every real word is kept (DVL Baby, BosS Tiger on two lines), never cut with "…".
+- A name too long for one line shows the player's nickname. Without one, the name shows whole and smaller. No automatic
+  short forms: no rule knows Rox or Cathy (her: "Shortening everything to 3 letters is not gonna work").
+- Nothing is drawn on the opponent's side: no players, no labels (her: "we will never have anything there").
+- Zooming in makes names bigger with the tiles.
+
+## Nicknames
+- One per in-game ID (table player_nicknames), set by battle planners (her: "Whomever can do the planning and put
+  people on the map, those can edit"), read by everyone signed in.
+- Set on the player's profile under the ID, and on the map next to the player on the spot picked (her: "I should be
+  able to add one on the map"). The player search finds a nickname and shows it after the name.
+
+## Editing a map (being redone, branch map-editor)
+- Follow the site's conventions; never invent controls (her: "if we edit or change something in one way throughout the
+  site, then players know where to find it"). Drafts follow the Fortress drafts row: the name in a picker, typed in
+  place while editing, the open draft's actions at the row's end.
+- Remove clears a name from a spot. Lead is a choice that is on or off.
