@@ -120,7 +120,11 @@
 .bt-rules.glass { padding: 1rem 1.25rem 1.25rem; align-self: stretch; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
 @media (min-width: 1000px) { .bt-map-page { align-items: start; } .bt-map-page > .bt-rules.glass { height: var(--map-height, auto); } }
 /* The map's tools over the map's top edge, in its corners where there are no tiles. */
-.bt-map-frame > .bt-map-toolbar { position: absolute; z-index: 4; top: 0.5rem; left: 1rem; right: 1rem; margin: 0; pointer-events: none; }
+/* The same inset as the rules' card padding, so both drafts rows sit at the same height (Roxanne, 11 Dec: "they're
+   not aligned"). */
+.bt-map-frame > .bt-map-toolbar { position: absolute; z-index: 4; top: calc(1rem + 1px); left: calc(1.25rem + 1px); right: calc(1.25rem + 1px); margin: 0; min-height: 2rem;
+  pointer-events: none; }
+.bt-rules.glass > .bt-drafts { min-height: 2rem; }
 .bt-map-frame > .bt-map-toolbar > *, .bt-map-frame > .bt-map-toolbar .bt-drafts > * { pointer-events: auto; }
 .bt-map-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 1.375rem; margin-bottom: 0.75rem; }
 .bt-map-toolbar .bt-drafts { display: contents; }
@@ -143,6 +147,6 @@
 .bt-card-acts { justify-content: space-between; }
 /* The top of the map darker in the page's colour, so the tools over it read (Roxanne, 11 Dec: "add like a darker
    thing on the top of the map so they see the words there"). */
-.bt-map-frame::before { content: ''; position: absolute; z-index: 3; top: 1px; left: 1px; right: 1px; height: 4rem; pointer-events: none;
+.bt-map-frame::before { content: ''; position: absolute; z-index: 3; top: 1px; left: 1px; right: 1px; height: 4.5rem; pointer-events: none;
   border-radius: var(--radius) var(--radius) 0 0;
   background: linear-gradient(to bottom, color-mix(in srgb, var(--page-color) 82%, transparent), transparent); }
