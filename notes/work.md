@@ -900,7 +900,12 @@ LIVE 11 Dec 19:4x: Tyrant alliance cards: the tag in the title opens the site's 
      + Alliance and its cards, Fortress pop-up rows and Rewards rows, pickers, Times/Members, the State page's cards:
      ICE now first there).
      Also hers (earlier): a snapshot of the state alliance shortly before reset would be useful.
-  2. Tyrant pages, her plan (11 Dec 19:59-20:01), being gathered, nothing built: the first tab a SCHEDULE, the site's
+  2. Tyrant Schedule tab ON THE PREVIEW (11 Dec 23:12, her word "put it on the preview. Not live"): branch preview,
+     src/ui/tyrant-schedule.ts (+ .css), built from the trial; dates and the lit phase from the run's start. Her decisions
+     for it: notes/events/frostdragon-tyrant.md "Schedule tab". Still open: battle part not reviewed by her; no phone
+     layout; Champions' Eve points should come from the site's own data (16 rows, incl. 38); Chief Chest picture; the
+     instructions section (her Discord post); the map's spots are made up; "Where we go" heading uses "we".
+     Earlier plan, her words (11 Dec 19:59-20:01): the first tab a SCHEDULE, the site's
      timeline top to bottom, a card per phase (how long, what to do, when and where), battle day in detail (port,
      every Spire round, when Dragonite ores and Escorts show up, Dragonite targets per time); the current card a little
      bigger with a light around it, nothing dimmed. On it too: the map (Capital and the 4 Spires named, our spots
