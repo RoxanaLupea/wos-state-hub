@@ -18,7 +18,7 @@
    battle day and after on the right, one timeline running down the left half and on down the right. */
 .ts-schedule { padding: 0.75rem 0 1rem; }
 .ts-line { position: relative; padding-left: 4.75rem; }
-.ts-line::before { content: ''; position: absolute; left: calc(3.75rem - 1px); top: 0.6rem; bottom: 0.6rem; width: 2px;
+.ts-line::before { content: ''; position: absolute; left: calc(3.75rem - 1px); top: 1.35rem; bottom: 0.6rem; width: 2px;
   background: linear-gradient(180deg, color-mix(in srgb, var(--section) 70%, transparent), color-mix(in srgb, var(--section) 25%, transparent)); }
 .ts-line.ts-ends { padding-bottom: 2.25rem; }
 .ts-line.ts-ends::before { bottom: 1.1rem; }
@@ -265,3 +265,29 @@
 /* The points rows inside Champions' Eve: no line above the first row. */
 .ts-points { border-top: 0; padding-top: 0; }
 .ts-points > .points-row:first-child { border-top: 0; }
+
+/* A part inside a card (Tyrant prediction, Champions' Eve, Trivia): written like a category, uppercase in the section colour. */
+.ts-part-title, .ts-phase details.ts-part > summary { margin-top: 1rem; font-size: 0.875rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--section); }
+.ts-part-title + .ts-key { margin-top: 0.25rem; }
+.ts-phase .ts-bet { flex-wrap: wrap; margin-top: 0.375rem; font-size: 0.9375rem; color: var(--text); }
+.ts-phase .ts-bet > span { font-size: 0.9375rem; }
+.ts-pay { margin-left: 0.75rem; gap: 0.375rem !important; }
+.ts-part-pay { display: inline-flex; align-items: center; gap: 0.25rem; margin-left: 0.25rem; font-size: 0.8125rem; letter-spacing: 0; text-transform: none; font-weight: 700; color: var(--text-muted); }
+.ts-phase details.points-list { margin-top: 0.625rem; }
+/* The healing levels: a track with a dot per level, its points under it, then the healing it gives in total. */
+.ts-levels-title { margin-top: 1rem; font-size: 0.8125rem; font-weight: 700; color: var(--text-muted); }
+.ts-track { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 0.5rem; }
+.ts-track > span { display: grid; justify-items: center; row-gap: 0.25rem; position: relative; }
+.ts-track strong { font-size: 0.8125rem; font-weight: 800; color: var(--text); }
+.ts-track i { width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--section); position: relative; z-index: 1; }
+.ts-track > span::before { content: ''; position: absolute; top: calc(1.25rem + 0.3rem); left: 0; right: 0; height: 2px; background: color-mix(in srgb, var(--section) 40%, transparent); }
+.ts-track > span:first-child::before { left: 50%; }
+.ts-track > span:last-child::before { right: 50%; }
+.ts-track small { font-size: 0.75rem; color: var(--text-muted); }
+.ts-track b { min-height: 1.125rem; font-size: 0.875rem; font-weight: 900; color: var(--section); white-space: nowrap; }
+.ts-track b em { font-style: normal; margin-left: 0.25rem; font-size: 0.6875rem; font-weight: 700; color: var(--text-muted); }
+/* Level columns stay equal; each gain shows its number with its word under it. */
+.ts-track { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.ts-track b { display: grid; justify-items: center; line-height: 1.1; min-height: 2.25rem; }
+.ts-track b em { margin-left: 0; }
+.ts-pay:first-child { margin-left: 0; }

@@ -53,34 +53,34 @@
     phase('Mon 14<br>00:00', 'Alliance sign-up', '2 days',
       '<div class="ts-key">Join the alliance <em>before Tuesday’s reset</em>.</div>' +
       '<div class="ts-sub">Members who join after sign-up can’t be dispatched.</div>') +
-    // Dispatch, Championship Prediction and Champions' Eve all start at Wednesday's reset: one card, the two long parts fold
-    // with the site's own fold (details.points-list), points with the site's points rows.
+    // Dispatch, the Tyrant prediction and Champions' Eve all start at Wednesday's reset: one card.
     phase('Wed 16<br>00:00', 'Combatant dispatch', '2 days',
       '<div class="ts-key">Join the alliance <em>before Thursday’s reset</em>.</div>' +
       '<div class="ts-sub">Our leaders pick the 60 members who fight in the battle.</div>' +
-      '<details class="ts-part" open><summary>Championship Prediction' + chevron + '</summary>' +
-      '<div class="ts-pred"><b>Tyrant prediction</b>' +
-        '<p class="ts-bet"><span>' + mark + '1K</span>each, up to 3 alliances</p>' +
-        '<p class="ts-outcomes">' + right + '<span>' + mark + '10K</span>' + wrong + '<span>' + mark + '500</span></p></div>' +
-      '</details>' +
-      '<details class="ts-part" open><summary>Champions’ Eve' + chevron + '</summary>' +
+      // Tyrant prediction: a part of the card, not folding; what it costs and pays in one line.
+      '<div class="ts-part-title">Tyrant prediction</div>' +
+      '<p class="ts-bet">Bet <span>' + mark + '1K</span> on each of up to 3 alliances.</p>' +
+        '<p class="ts-bet"><span class="ts-pay">' + right + mark + '10K</span><span class="ts-pay">' + wrong + mark + '500</span></p>' +
+      // Champions' Eve: a part of the card, not folding; only its points fold, closed, with the site's points fold.
+      '<div class="ts-part-title">Champions’ Eve</div>' +
       '<div class="ts-key">Open your Chief Chests in ICE <em>before Saturday’s reset</em>.</div>' +
       '<div class="ts-sub">Each chest adds 50 points to the alliance it is opened in, and the alliance’s points raise our healing in the battle.</div>' +
       // The game's tasks (her picture, 11 Dec 21:29): a chest for every 20,000 personal points.
-      '<div class="points-list ts-points">' +
+      '<details class="points-list"><summary>Points (15)</summary>' +
         [['Gather 1,000 Meat in the Wilderness', '1'], ['Gather 1,000 Wood in the Wilderness', '1'], ['Gather 200 Coal in the Wilderness', '1'],
          ['Gather 50 Iron in the Wilderness', '1'], ...[1, 1, 2, 3, 4, 7, 10, 14, 18, 24, 30].map((points, level) => [`Train 1 Lv. ${level + 1} Troop`, String(points)])]
         .map(([task, points]) => `<div class="points-row"><span>${task}</span><span class="points-value">${points}</span></div>`).join('') +
-        '<p class="points-note">A Chief Chest for every 20,000 points. Promoting troops earns the difference between the levels.</p></div>' +
-      // The levels as a graphic: a bar per level, as tall as its healing speed; its cost cut under it; the alliance points to reach it.
-      '<div class="ts-heal">' + [['2', 100, '', '50K'], ['3', 100, '−10%', '100K'], ['4', 150, '−10%', '150K'], ['5', 150, '−20%', '200K'], ['6', 200, '−30%', '250K']]
-        .map(([level, speed, cost, points]) => `<span><em>+${speed}%</em><i style="height:${speed / 200 * 4.5}rem"></i><b>${cost}</b><strong>Lv. ${level}</strong><small>${points}</small></span>`).join('') +
-      '</div></details>') +
+        '<p class="points-note">A Chief Chest for every 20,000 points. Promoting troops earns the difference between the levels.</p></details>' +
+      // The levels (WoSTools: level 1 is the start, then one every 50,000 alliance points): a track, each level's points
+      // and the healing it gives in the battle, in total.
+      '<div class="ts-levels-title">Our healing in the battle</div>' +
+      '<div class="ts-track">' + [['1', 'Start', '', ''], ['2', '50K', '+100%', ''], ['3', '100K', '+100%', '−10%'], ['4', '150K', '+150%', '−10%'], ['5', '200K', '+150%', '−20%'], ['6', '250K', '+200%', '−30%']]
+        .map(([level, points, speed, cost]) => `<span><strong>Lv. ${level}</strong><i></i><small>${points}</small>` +
+          `<b>${speed ? `${speed}<em>speed</em>` : ''}</b><b>${cost ? `${cost}<em>cost</em>` : ''}</b></span>`).join('') + '</div>') +
     phase('Fri 18<br>00:00', 'Eve of battle', '2 days 11 h',
-      '<div class="ts-key">Open your last Chief Chests in ICE <em>before Saturday\u2019s reset</em>.</div>' +
-      '<details class="ts-part" open><summary>Championship Prediction' + chevron + '</summary>' +
-      '<div class="ts-pred"><b>Trivia</b>' +
-        '<p class="ts-outcomes">' + right + '<span>' + mark + '1K</span>each answer</p></div>' +
+      '<div class="ts-key">Open your last Chief Chests in ICE <em>before Saturday’s reset</em>.</div>' +
+      // Trivia: a part that folds, closed; what it pays written beside its title.
+      '<details class="ts-part"><summary>Trivia<span class="ts-part-pay">' + mark + '1K for each right answer</span>' + chevron + '</summary>' +
       '<div class="ts-trivia">' + [['How long will the Frostdragon Tyrant in your Zone occupy the Capital?', '≤ 2.5 hours', '> 2.5 hours'],
         ['Will the first Chief to occupy the Capital of your Zone be the Frostdragon Tyrant in the end?', 'Yes', 'No'],
         ['How many enemy troops will the deadliest Chief defeat in your Frostdragon Tyrant zone?', '≤ 100M', '> 100M'],
