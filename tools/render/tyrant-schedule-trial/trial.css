@@ -303,3 +303,6 @@
 .ts-phase details.ts-part:not([open]) > summary .ts-part-name .chev { transform: none; }
 /* Dragonmarks: the game's coin. */
 img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: none; border-radius: 0; object-fit: contain; }
+
+/* No dividing lines inside the schedule cards (her, 11 Dec). */
+.ts-phase .points-list { border-top: 0; }
