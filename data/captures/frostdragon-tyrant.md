@@ -209,3 +209,19 @@ Differences from the game: WoSTools gives Rearmament 54 h (game 55 h); mobi.gg g
 - Guides: six preparation levels, one every 50,000 Alliance Preparation Points (WoSTools: Lv. 2 50k +100% healing speed;
   Lv. 3 100k +100%, -10% cost; Lv. 4 150k +150%, -10%; Lv. 5 200k +150%, -20%; Lv. 6 250k +200%, -30%). Champions'
   Eve lasts 4 days (WoSTools); which days, not confirmed.
+
+## Her Discord posts about the event (sent 11 Dec 22:15; her instructions, not the game)
+
+- FDT Procedure (xSK-council, 18 Nov 2025): Sign-up 48 h Mon & Tue (only the Zone's highest-ranking alliances are
+  eligible after it). Dispatch 48 h Wed & Thu (leader/R4 dispatch): complete missions for alliance preparation points
+  but do not open the chests until you join the state alliance (then T60). Eve of Battle 59 h Fri, Sat and part of Sun:
+  predictions; the same chest rule. Battle 7 h on Sun: 1 h to take the spots, 6 h of battle. Once the state alliance
+  reaches level 6, our chests can boost other alliances.
+- FDT Instructions (xSK-announcements, 15 Mar 2026): target spire and the side to port to, allies by state.
+  Securing spots 11 to 12 UTC: teleport as soon as possible, aim for the first 3 rows, else any close spot at once;
+  reinforce the people around you, say if attacked; be online in voice or chat, spots get shuffled so leads are
+  closest to the spire. Battle 12 UTC: full Helios to the rally lead with pets active (alliance notice updated every
+  2 h, pet schedule by lead); rally leads; joiners for attack and defence with troop ratios and heroes; the goal is
+  to kick the enemy out of the spire. Gathering and hunting, "extremely important": gathering speed buff, at least 2
+  marches gathering, everyone not close enough to join rallies gathers and hunts, lower tier troops gather and hunt
+  with all 6 marches; the search button shows when the next Dragonite tiles and Escorts come.
