@@ -178,3 +178,16 @@
 .ts-length { display: grid; justify-items: center; }
 .ts-length b { font-size: 1.125rem; font-weight: 900; color: var(--section); line-height: 1; }
 .ts-length small { font-size: 0.6875rem; color: var(--text-muted); }
+
+/* Champions' Eve: the six levels side by side, the points above, what they give under. */
+.ts-levels { display: grid; grid-template-columns: repeat(6, 1fr) auto; gap: 0.25rem; margin-top: 0.75rem; text-align: center; }
+.ts-levels > div { display: grid; gap: 0.125rem; }
+.ts-levels small { font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 800; color: var(--text-muted); }
+.ts-levels b { font-size: 0.875rem; font-weight: 900; color: var(--text); }
+.ts-levels span { font-size: 0.8125rem; font-weight: 800; color: var(--section); }
+.ts-levels .ts-levels-key { text-align: left; padding-left: 0.375rem; }
+.ts-levels .ts-levels-key span { font-size: 0.6875rem; font-weight: 700; color: var(--text-muted); line-height: 1.55; }
+/* The five trivia questions, each with its two answers. */
+.ts-trivia { display: grid; gap: 0.375rem; margin-top: 0.625rem; }
+.ts-trivia > div { display: grid; grid-template-columns: 1fr auto auto; gap: 0.5rem; align-items: center; font-size: 0.75rem; color: var(--text); }
+.ts-trivia i { font-style: normal; font-weight: 800; color: var(--section); min-width: 3.25rem; text-align: center; }

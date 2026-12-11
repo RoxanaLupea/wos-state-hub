@@ -192,3 +192,20 @@ WoSTools, https://wostools.net/wiki/events/frostdragon-tyrant (read in her Chrom
 - Points: Carnage, Casualty, Gathering, Clearance.
 Differences from the game: WoSTools gives Rearmament 54 h (game 55 h); mobi.gg gives the battlefield 8 h and Rearmament
 54 h; heaven-guardian gives the Spires +20% (game +50%); whiteoutsurvival.wiki gives the Capital 6 h (game 5 h).
+
+## Champions' Eve and trivia (her two pictures, 11 Dec 21:29)
+
+- Trivia, five questions, two answers each: How long will the Frostdragon Tyrant in your Zone occupy the Capital? (<=2.5 h /
+  >2.5 h). Will the first Chief to occupy the Capital of your Zone be the Frostdragon Tyrant in the end? (Yes / No). How
+  many enemy troops will the deadliest Chief defeat in your Frostdragon Tyrant zone? (<=100M / >100M). What will be the
+  longest single-occupation of a Capital by a Frostdragon Tyrant across all Zones? (<=0.5 h / >0.5 h). What will be the
+  shortest occupation of a Capital by a Frostdragon Tyrant across all Zones? (<=1.5 h / >1.5 h).
+- Champions' Eve: Total Personal Points, next chest every 20,000. Tasks: gather 1,000 Meat / 1,000 Wood / 200 Coal / 50
+  Iron in the Wilderness 1 point each; train 1 troop Lv. 1-11: 1, 1, 2, 3, 4, 7, 10, 14, 18, 24, 30 points (promotion
+  earns the difference).
+- Chief Chest, one of: Fire Crystal x5 7.5%, Design Plans x1 7.5%, Polishing Solution x5 7.5%, Hardened Alloy x500
+  7.5%, 1h General Speedup x2 10%, 1h Construction / Training / Research / Healing Speedup x1 15% each. Opened by
+  alliance members to gain 50 Alliance Preparation Points.
+- Guides: six preparation levels, one every 50,000 Alliance Preparation Points (WoSTools: Lv. 2 50k +100% healing speed;
+  Lv. 3 100k +100%, -10% cost; Lv. 4 150k +150%, -10%; Lv. 5 200k +150%, -20%; Lv. 6 250k +200%, -30%). Champions'
+  Eve lasts 4 days (WoSTools); which days, not confirmed.

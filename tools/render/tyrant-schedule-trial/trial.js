@@ -49,12 +49,24 @@
     phase('Wed 16<br>00:00', 'Combatant dispatch', '2 days',
       '<div class="ts-key">Join the alliance <em>before Thursday\u2019s reset</em>.</div>' +
       '<div class="ts-sub">We dispatch 60 combatants.</div>') +
+    // Champions' Eve (4 days; its days are a guess, Wed to Sat, until she says): Chief Chests and the alliance's six levels.
+    phase('Wed 16<br>00:00', 'Champions\u2019 Eve', '4 days',
+      '<div class="ts-key">Open your Chief Chests <em>while you are in the alliance</em>.</div>' +
+      '<div class="ts-sub">Every 20,000 personal points gives a chest. Each chest you open adds 50 points to the alliance\u2019s preparation level, and that level is our healing in the battle.</div>' +
+      '<div class="ts-levels">' + [['1', '0', '', ''], ['2', '50K', '+100%', ''], ['3', '100K', '+100%', '\u221210%'], ['4', '150K', '+150%', '\u221210%'],
+        ['5', '200K', '+150%', '\u221220%'], ['6', '250K', '+200%', '\u221230%']].map(([level, points, speed, cost]) =>
+        `<div><small>Lv. ${level}</small><b>${points}</b><span>${speed || '\u2013'}</span><span>${cost || '\u2013'}</span></div>`).join('') +
+      '<div class="ts-levels-key"><small></small><b></b><span>Healing speed</span><span>Healing cost</span></div></div>') +
     phase('Fri 18<br>00:00', 'Eve of battle', '2 days 11 h',
       '<div class="ts-key">Place your predictions <em>before the battle starts</em>.</div>' +
       '<div class="ts-pred"><b>Tyrant</b><span>Predict the winner: up to 3 alliances, <em>1,000</em> Dragonmarks each.</span>' +
       '<div class="ts-outcomes"><span><small>Right</small><em>10,000</em></span><span><small>Wrong</small><em>500</em></span></div></div>' +
       '<div class="ts-pred"><b>Trivia</b><span>5 questions, free.</span>' +
-      '<div class="ts-outcomes"><span><small>Right</small><em>1,000</em> each</span></div></div>') +
+      '<div class="ts-outcomes"><span><small>Right</small><em>1,000</em> each</span></div></div>' +
+      '<div class="ts-trivia">' + [['How long will our Zone\u2019s Tyrant hold the Capital?', '\u2264 2.5 h', '> 2.5 h'],
+        ['Will the first Chief on the Capital end up Tyrant?', 'Yes', 'No'], ['Troops defeated by our Zone\u2019s deadliest Chief', '\u2264 100M', '> 100M'],
+        ['Longest single hold of a Capital, all Zones', '\u2264 0.5 h', '> 0.5 h'], ['Shortest hold of a Capital by a Tyrant, all Zones', '\u2264 1.5 h', '> 1.5 h']]
+        .map(([question, one, two]) => `<div><span>${question}</span><i>${one}</i><i>${two}</i></div>`).join('') + '</div>') +
     phase('Sun 20<br>11:00', 'Battle', '7 hours', '', true) + steps.join('') +
     phase('Sun 20<br>18:00', 'Rearmament', '2 days 7 h',
       '<div class="ts-boosts"><div><b>+500%</b><span>Healing speed</span></div><div><b>\u221230%</b><span>Healing cost</span></div></div>' +
