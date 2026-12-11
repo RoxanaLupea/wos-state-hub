@@ -311,8 +311,8 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
   .section-tab.phone-only { display: none; }
 }
 @media (max-width: 999.98px) {
-  /* The phone's page edge, as the top bar's (her, 12 Dec: the cards ran to the screen's edge). */
-  .ts-page { display: block; height: auto; padding: 0 0.75rem; }
+  /* The phone's page edge, 0.5rem as Calendar's and Fortress' cards (her, 12 Dec: the cards ran to the screen's edge). */
+  .ts-page { display: block; height: auto; padding: 0 0.5rem; }
   .ts-page .ts-col { max-height: none; overflow: visible; }
   .ts-page > .ts-sidecol { display: none; }
   .ts-page.ts-part-page > .ts-sidecol { display: block; padding-top: 0.5rem; }
