@@ -1,6 +1,6 @@
 import './ui/tokens.css';
 import './ui/layout.css';
-import { fitMapHeight, fitMapNames } from './ui/battle-map.ts';
+import { fitMapNames, matchRulesToMap, placeSpotCard } from './ui/battle-map.ts';
 import { applyMapViews, watchMapPanZoom } from './ui/map-pan-zoom.ts';
 import { readNicknamesOnce } from './data/nicknames.ts';
 import { nicknameClick, nicknameKey, nicknameTyping, setNicknameRedraw } from './ui/nickname-field.ts';
@@ -17,7 +17,7 @@ import { escapeForPage } from './ui/escape.ts';
 import { watchBrokenPictures } from './ui/broken-picture.ts';
 import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES, SHARED_WITH_STATE } from './calendar/fort-season.ts';
 import { fortressBoard, leadBuffsCard, planPlaces, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
-import { CANCEL_ICON, SAVE_ICON } from './ui/battle-common.ts';
+import { CANCEL_ICON, SAVE_ICON, privateChoice } from './ui/battle-common.ts';
 import {
   readFortDrafts, startFortDraft, setFortDraftEntry, setFortDraftPlaces, shareFortDraft, deleteFortDraft, publishFortDraft, renameFortDraft, type FortDraft,
   type FortDraftEntry
@@ -1310,7 +1310,7 @@ function fortDraftActs(): string {
   if (!open) return '';
   const mine = open.createdBy === person?.userId;
   return '<div class="bt-draft-acts fp-draft-acts">' +
-    (mine ? `<button type="button" class="row-word" data-fort-plan="share|${open.id}">${open.isShared ? 'Make private' : 'Share'}</button>` : '') +
+    (mine ? privateChoice(open.isShared, `data-fort-plan="share|${open.id}"`) : '') +
     `<button type="button" class="row-word" data-fort-plan="publish|${open.id}">Publish</button>` +
     (mine ? `<button type="button" class="row-word" data-fort-plan="delete|${open.id}">Delete</button>` : '') + '</div>';
 }
@@ -6828,14 +6828,14 @@ function startListening(): void {
     afterEachDraw.push(holdDayNames);
     // Castle map names at one size on screen, shortened to their spots (battle-map.ts).
     // Maps keep where the person zoomed and dragged them, then their names are fitted to the tiles' size on screen.
-    afterEachDraw.push(fitMapHeight, applyMapViews, fitMapNames);
+    afterEachDraw.push(applyMapViews, fitMapNames, placeSpotCard, matchRulesToMap);
     let namesFitting = false;
     watchMapPanZoom(() => {
       if (namesFitting) return;
       namesFitting = true;
-      requestAnimationFrame(() => { namesFitting = false; fitMapNames(); });
+      requestAnimationFrame(() => { namesFitting = false; fitMapNames(); placeSpotCard(); });
     }, battleCarries);
-    window.addEventListener('resize', () => { fitMapHeight(); fitMapNames(); });
+    window.addEventListener('resize', () => { fitMapNames(); placeSpotCard(); matchRulesToMap(); });
     // On a narrow phone the date steps down in size until the calendar's line fits.
     const fitToolbar = () => {
       const toolbar = document.querySelector<HTMLElement>('.page > .toolbar');

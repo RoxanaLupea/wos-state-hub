@@ -11,13 +11,15 @@ import './battle-map.css';
 import { escapeForPage } from './escape.ts';
 import { imageUrl } from './event-icon.ts';
 import { playerSearchField } from './player-search.ts';
+import { pictureOf } from './player-profile.ts';
+import { TICK } from './invite-row.ts';
 import { nicknameOf } from '../data/nicknames.ts';
 import { nicknameMarkup } from './nickname-field.ts';
 import { evenName, mapWords } from './plain-name.ts';
 import type { DraftContent } from '../data/battle-drafts.ts';
 import {
   type PartView, contentOf, openDraftOf, draftsBar, richText, clock, newId, addButton, textField,
-  textArea, pickMenu, typedPick, pageTabs, sunfireLogo, iconButton, PIN_DRAWN, BATTLE_ICON, GLOBE_DRAWN, UP_ICON, DOWN_ICON, ATTACK_PICTURE, DEFENCE_PICTURE
+  textArea, pickMenu, CANCEL_ICON, typedPick, pageTabs, sunfireLogo, iconButton, PIN_DRAWN, BATTLE_ICON, GLOBE_DRAWN, UP_ICON, DOWN_ICON, ATTACK_PICTURE, DEFENCE_PICTURE
 } from './battle-common.ts';
 
 // The map as her example draws it: 14 x 14 spots; spot (row, column), row growing down-left,
@@ -150,18 +152,33 @@ function wordStarts(letters: string[]): number[] {
   return starts;
 }
 
-// The map as tall as the room left under it on its page, whatever is above it (the edit tools take room), so nothing
-// of it is cut or faded at the bottom (Roxanne, 10 Dec: "Make it as big as the height of the screen"). Run after every
-// draw and when the window changes size, before the names are fitted.
-export function fitMapHeight(): void {
-  for (const map of Array.from(document.querySelectorAll<SVGSVGElement>('svg.bt-castle-map'))) {
-    const page = map.closest<HTMLElement>('.work-page');
-    if (!page) continue;
-    const bottom = page.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(page).paddingBottom) || 0);
-    const room = Math.floor(bottom - map.getBoundingClientRect().top - 2);
-    map.style.maxHeight = Math.max(240, room) + 'px';
-    // The page measures again whether anything is below, so it shows no fade once the map fits.
-    page.dispatchEvent(new Event('scroll'));
+// The rules' card as tall as the map beside it (Roxanne, 11 Dec: "make the panel the same height"). Run after every
+// draw and when the window changes size.
+export function matchRulesToMap(): void {
+  for (const page of Array.from(document.querySelectorAll<HTMLElement>('.bt-map-page'))) {
+    const map = page.querySelector<SVGSVGElement>('svg.bt-castle-map');
+    if (map) page.style.setProperty('--map-height', map.getBoundingClientRect().height + 'px');
+  }
+}
+
+// The spot's card sits on the map above the spot tapped (below it when there is no room above), kept inside the map;
+// placed again after every draw and every zoom or drag.
+export function placeSpotCard(): void {
+  for (const card of Array.from(document.querySelectorAll<HTMLElement>('.bt-spot-card'))) {
+    const frame = card.closest<HTMLElement>('.bt-map-frame');
+    const tile = frame?.querySelector<SVGElement>(`[data-bt-tile="${card.dataset.spotCard}"]`);
+    const map = frame?.querySelector<SVGSVGElement>('svg.bt-castle-map');
+    if (!frame || !tile || !map) continue;
+    const place = frame.getBoundingClientRect();
+    const spot = tile.getBoundingClientRect();
+    const edges = map.getBoundingClientRect();
+    const gap = 8;
+    let left = spot.left + spot.width / 2 - card.offsetWidth / 2;
+    left = Math.max(edges.left + gap, Math.min(edges.right - gap - card.offsetWidth, left));
+    let top = spot.top - card.offsetHeight - gap;
+    if (top < edges.top + gap) top = spot.bottom + gap;
+    card.style.left = (left - place.left) + 'px';
+    card.style.top = (top - place.top) + 'px';
   }
 }
 
@@ -368,7 +385,12 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
 }
 
 // The map's tools while a draft is open: who sits where at the time picked, or the areas.
-function mapTools(data: MapData, options: BattleMapOptions, time: number): string {
+// The map's edit tools, as map editors lay them out (Roxanne, 11 Dec: "look like how a real interface looks"): what
+// goes on the one toolbar row (Players | Areas, + Time), what goes under it (the areas' own tools), and the card that
+// opens on the map next to the spot tapped (the player there, their nickname, Lead, Remove, Swap in).
+interface MapTools { toolbar: string; below: string; card: string }
+
+function mapTools(data: MapData, options: BattleMapOptions, time: number): MapTools {
   const mode = pageTabs('bt-map-mode', [['players', 'Players'], ['areas', 'Areas']], options.mode);
   if (options.mode === 'areas') {
     const chips = data.areas.map((area, index) => `<button type="button" class="work-choice${options.brush === area.id ? ' on' : ''}"` +
@@ -388,28 +410,38 @@ function mapTools(data: MapData, options: BattleMapOptions, time: number): strin
         `<div class="bt-tool-line">${SIDES.map(([side, word]) => `<button type="button" class="row-word" data-bt="side|map|${side}">${word}</button>`).join('')}</div>` +
         '<p class="bt-tool-word">Tap spots to add or take them off; a side adds all its spots.</p>';
     }
-    return `<div class="bt-map-tools">${mode}<div class="bt-tool-line">${chips}${addButton('area|map|', 'Area')}</div>${edit}</div>`;
+    return { toolbar: mode, below: `<div class="bt-map-tools"><div class="bt-tool-line">${chips}${addButton('area|map|', 'Area')}</div>${edit}</div>`, card: '' };
   }
   const minutes: number[] = [];
   for (let minute = BATTLE_START + 15; minute < BATTLE_END; minute += 15) if (!data.times.includes(minute)) minutes.push(minute);
   const addTime = `<span class="bt-pick-at"><button type="button" class="bt-add" data-bt="pick|map|time">+ Time</button>` +
     (options.openPick === 'time' ? pickMenu('map', 'time', minutes.map(minute => ({ value: String(minute), label: clock(minute) })), 'bt-time-menu') : '') + '</span>';
-  let spot = '<p class="bt-tool-word">Tap a spot to put a player on it.</p>';
+  let card = '';
   if (options.selectedSpot) {
     const [row, column] = options.selectedSpot.split('-').map(Number);
     const where = `${time}:${options.selectedSpot}`;
     const player = data.playerAt(time, row, column);
-    const changed = data.changedAt(time, row, column);
-    spot = `<div class="bt-tool-line"><span class="bt-tool-word">At ${clock(time)}:</span>` +
-      (player ? `<b class="bt-spot-who${player.lead ? ' lead' : ''}">${escapeForPage(player.name)}</b>` +
-        nicknameMarkup(String(player.id ?? ''), true, 'bt-nick', false) +
-        `<button type="button" class="row-word" data-bt="spotlead|map|${where}">${player.lead ? 'Not a lead' : 'Lead'}</button>` +
-        `<button type="button" class="row-word" data-bt="spotempty|map|${where}">Empty</button>` : '') +
-      playerSearchField({ key: 'btspot|' + where, shown: null, placeholder: player ? 'Swap in' : 'Put a player', label: 'Player',
-        className: 'bt-search', fieldClass: 'svs-field' }) +
-      (changed ? `<button type="button" class="row-word" data-bt="spotundo|map|${where}">Undo this change</button>` : '') + '</div>';
+    // The spot's card (Roxanne, 11 Dec: "why do we have a pop-up thing if we still have to guess"): who is on the spot
+    // at the time shown, with their picture and nickname; what can be done, each written as what it does: Lead on or
+    // off, swap someone in, remove the name from the spot ("I need to be able to clear a name from a tile"). An empty
+    // spot only offers to put a player on it. The cross closes it.
+    const close = `<button type="button" class="quiet-word cancel bt-card-close" data-bt="unspot|map|" aria-label="Close">${CANCEL_ICON}</button>`;
+    const search = (words: string) => `<label class="bt-card-row"><span class="bt-card-word">${words}</span>` +
+      playerSearchField({ key: 'btspot|' + where, shown: null, placeholder: 'Search a player', label: words,
+        className: 'bt-search', fieldClass: 'svs-field' }) + '</label>';
+    card = `<div class="bt-spot-card" data-spot-card="${options.selectedSpot}">` + (player
+      ? `<div class="bt-card-head"><span class="bt-card-pic">${pictureOf(player.avatar ?? null, player.name)}</span>` +
+        `<span class="bt-card-who"><b class="bt-spot-who">${escapeForPage(player.name)}</b>` +
+        nicknameMarkup(String(player.id ?? ''), true, 'bt-nick', false) + `</span>${close}</div>` +
+        search('Swap in') +
+        // Lead is ticked or not, as the site's other boxes you tick are (predictions.ts checkBox).
+        `<div class="bt-card-row bt-card-acts"><button type="button" role="checkbox" aria-checked="${Boolean(player.lead)}" class="filter-check"` +
+        ` data-bt="spotlead|map|${where}"><span class="check-box">${TICK}</span>Lead</button>` +
+        `<button type="button" class="quiet-word remove" data-bt="spotempty|map|${where}">${CANCEL_ICON}<span class="words">Remove from spot</span></button></div>`
+      : `<div class="bt-card-head"><span class="bt-card-who"><b class="bt-spot-who">Empty spot</b></span>${close}</div>` + search('Put a player')) +
+      '</div>';
   }
-  return `<div class="bt-map-tools">${mode}<div class="bt-tool-line">${addTime}</div>${spot}</div>`;
+  return { toolbar: mode + addTime, below: '', card };
 }
 
 // The rules' icons, drawn (her, 3 Dec: "a pin for location, the sunfire logo for battle rules or a battle
@@ -469,7 +501,7 @@ export function sideTiles(side: Side): string[] {
 function rulesMarkup(view: PartView, ourState: number, theirState: number | null, openPick: string | null): string {
   const bar = draftsBar(view, 'No rules yet.');
   const content = contentOf(view);
-  if (!content) return `<section class="bt-rules">${bar}</section>`;
+  if (!content) return `<section class="bt-rules glass">${bar}</section>`;
   const editing = view.editing && Boolean(openDraftOf(view));
   const rules = rulesOf(content);
   const theirs = rules.theirs ?? theirState;
@@ -494,7 +526,7 @@ function rulesMarkup(view: PartView, ourState: number, theirState: number | null
     return `<section class="bt-rule-section"><h3>${section.icon ? `<span class="bt-rule-icon">${RULE_ICONS[section.icon]?.() ?? ''}</span>` : ''}` +
       `${escapeForPage(section.title)}</h3><ul>${lines.map(line => `<li>${richText(line)}</li>`).join('')}</ul></section>`;
   }).join('');
-  return `<section class="bt-rules">${bar}${heading}${sections}${editing ? addButton('section|rules|', 'Section') : ''}</section>`;
+  return `<section class="bt-rules glass">${bar}${heading}${sections}${editing ? addButton('section|rules|', 'Section') : ''}</section>`;
 }
 
 export interface BattleMapOptions {
@@ -547,8 +579,13 @@ export function battleMapPage(options: BattleMapOptions): string {
     return `<button type="button" class="bt-snapshot${kind}${time === shown ? ' on' : ''}" data-bt="time|map|${time}">${clock(time)}</button>`;
   }).join('') + '</div>' : '';
   const brushTiles = editing && options.mode === 'areas' ? new Set(data.areas.find(area => area.id === options.brush)?.tiles ?? []) : null;
-  return `<div class="work-page bt-page bt-map-page">${rules}<section class="bt-map">${bar}` +
-    (editing ? mapTools(data, options, shown) : '') +
-    `<div class="bt-map-frame">${mapSvg(data, shown, editing, editing && options.mode === 'players' ? options.selectedSpot : null, brushTiles)}${snapshots}</div>` +
+  const tools = editing ? mapTools(data, options, shown) : null;
+  // One row above the map, as wide as the map: the draft, the edit tools, the times, and the draft's actions at its end.
+  // The map's tools float inside the map, in its top corners where there are no tiles, as map apps do (Roxanne,
+  // 11 Dec: the map has to fit, with no dead rows above it): the draft and the tools top-left, its actions top-right.
+  return `<div class="work-page bt-page bt-map-page">${rules}<section class="bt-map">` +
+    `${tools?.below ?? ''}<div class="bt-map-frame">` +
+    `${mapSvg(data, shown, editing, editing && options.mode === 'players' ? options.selectedSpot : null, brushTiles)}` +
+    `<div class="bt-map-toolbar">${bar}${tools?.toolbar ?? ''}${snapshots}</div>${tools?.card ?? ''}</div>` +
     '</section></div>';
 }
