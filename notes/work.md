@@ -907,6 +907,13 @@ LIVE 11 Dec 19:4x: Tyrant alliance cards: the tag in the title opens the site's 
      marked), what each Spire gives, the Crystal Skills with costs and cooldowns, best practice and instructions; tabs
      only on the phone. Second tab the state alliances (today's Roster, renamed). The Plan (heroes, who rallies) later,
      optional. She wants it to discuss with the team on 12 Dec.
+     Mockup (not built): tools/render/tyrant-schedule-trial/ (trial.js, trial.css, shoot.py; RENDER_TIME=2026-12-20T12:40:00Z),
+     third version 11 Dec 21:0x: 9 + 3.5 + 3.5; left half the whole event (sign-up deadline Tue reset, dispatch back a
+     few hours before Thu reset, predictions, battle, rearmament, end cap), right half battle day moment by moment
+     (11:00 teleport in, 11:05 move to spots, 12:00 Capital opens, Spires round 1, Escorts; 12:15 Dragonite; 12:30, 12:45
+     again; rounds hourly to 16:00; 17:00 Capital closes; 18:00 closes); skills 2 x 4; small map with pins, Add, Export.
+     Her word: Spires open at 12:00 with the Capital ("if I'm not mistaken"). Open: a round at 17:00 or not; the trivia
+     instructions (she knows which predictions win).
      Facts: data/captures/frostdragon-tyrant.md (game rules from her 18 screenshots; WoSTools skill costs, a guide).
      Pictures: her 8 (Capital, 4 Spires, Escort, 2 ores) in public/images/frostdragon-tyrant/ (notes/crops.md); her 8
      Crystal Skill icons in public/images/frostdragon-tyrant/skills/.
