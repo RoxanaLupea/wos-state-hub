@@ -22,7 +22,14 @@ function closerOf(sheet: HTMLElement): HTMLElement | null {
   return wrap && wrap.matches('.sheet-wrap') ? wrap : null;
 }
 
-function scrollerOf(sheet: HTMLElement): HTMLElement {
+// What scrolls under the finger: the nearest box between the finger and the sheet that scrolls up and down (a
+// profile scrolls inside its sheet, not the sheet itself), else the sheet's list (Roxanne, 11 Dec, a video of a profile
+// on the phone: scrolling back up closed the profile instead of scrolling).
+function scrollerOf(sheet: HTMLElement, touched: HTMLElement): HTMLElement {
+  for (let box: HTMLElement | null = touched; box && box !== sheet.parentElement; box = box.parentElement) {
+    const overflow = getComputedStyle(box).overflowY;
+    if ((overflow === 'auto' || overflow === 'scroll') && box.scrollHeight > box.clientHeight + 1) return box;
+  }
   return sheet.querySelector<HTMLElement>(':scope > .filters-scroll') ?? sheet;
 }
 
@@ -44,7 +51,7 @@ export function watchSheetDrags(isBusy: () => boolean): void {
     if (!sheet || !closerOf(sheet)) return;
     const touch = event.touches[0];
     drag = {
-      sheet, scroller: scrollerOf(sheet), startX: touch.clientX, startY: touch.clientY, startTime: Date.now(),
+      sheet, scroller: scrollerOf(sheet, event.target as HTMLElement), startX: touch.clientX, startY: touch.clientY, startTime: Date.now(),
       fromHandle: touch.clientY - sheet.getBoundingClientRect().top < HANDLE_HEIGHT, moving: false, distance: 0
     };
   }, { passive: true });
