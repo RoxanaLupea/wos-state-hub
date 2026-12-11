@@ -14,6 +14,14 @@ The standard for every map on the site: the SvS castle map now, the alliance map
   color of the page for the border").
 - Where a page goes on below, its fade is short and light, never a strong dark one.
 
+## Views and export
+- Two views, side by side as the site's two-way choices: Game view, and From above (a plain grid of squares, not
+  turned; her, 11 Dec: "I definitely prefer that because there's much less wasted space"). Each person's pick is kept
+  in their browser. From above, the map keeps the same area on the page: the square map in its middle on plain ground,
+  an equal band above and below, the texture in one piece (her: "It has to be continuous"); zooming in fills the area.
+- Export: a picture (PNG, 2400 wide) of the view shown, the whole map at the time shown, without tools; saved on a
+  computer, the share menu on a phone (her: "If I make an export from one view, that's what is gonna export").
+
 ## Moving the map
 - Like any map on the web, on a phone too: wheel or pinch zooms around the point, a drag moves it, a double tap brings
   the whole map back (her: "like a Google map"; "double tap should bring it back to normal"). Whole map to 4 times

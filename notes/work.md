@@ -884,6 +884,8 @@ file whenever something here changes. She tells you what to do next; do only tha
 - Alliance pages (WSH-77): ask her later about the hidden Academies and Opponents tabs (her, 3
   Dec: "Ask me about both later").
 
+LIVE 11 Dec 15:20: the SvS map's view from above and Export (notes/standards/maps.md, "Views and export").
+
 ## To discuss later (her, 11 Dec: "I'll put it in the notes and we'll discuss it later")
 
 - Showing the signed-in player "you are here": their spot on the map, their row in lists (her idea, 11 Dec). Her
