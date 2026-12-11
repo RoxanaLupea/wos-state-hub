@@ -48,7 +48,7 @@
   const before = '<div class="ts-line ts-ends">' +
     // Phase texts from the game's rules (her screenshots, 11 Dec); Champions' Eve days from the guides (BlueStacks: Wednesday to Saturday 24:00).
     phase('Mon 14<br>00:00', 'Alliance sign-up', '2 days',
-      '<div class="ts-key">Be in the alliance <em>before Tuesday’s reset</em>.</div>' +
+      '<div class="ts-key">Join the alliance <em>before Tuesday’s reset</em>.</div>' +
       '<div class="ts-sub">Members who join after sign-up can’t be dispatched.</div>') +
     phase('Wed 16<br>00:00', 'Combatant dispatch', '2 days',
       '<div class="ts-key">Join the alliance <em>before Thursday’s reset</em>.</div>' +
@@ -67,12 +67,12 @@
     phase('', 'Champions’ Eve', '4 days',
       '<div class="ts-key">Join ICE and open your Chief Chests there <em>before Saturday’s reset</em>.</div>', false, 'ts-same',
       '<div class="ts-sub">Each chest adds <b>50</b> Alliance Preparation Points to the alliance it is opened in. Those points unlock our healing levels for the battle.</div>' +
-      '<div class="ts-sub">A chest for every <b>20,000</b> personal points, from gathering and training troops.</div>' +
+      '<div class="ts-earn"><span>A chest for every <b>20,000</b> points</span><span>Gathering <b>1</b> point</span><span>Training <b>1–30</b> points by troop level</span></div>' +
       '<div class="ts-levels"><span class="ts-levels-names"><small>Level</small><small>Healing speed</small><small>Healing cost</small><small>Points</small></span>' +
         [['2', '+100%', '', '50K'], ['3', '+100%', '−10%', '100K'], ['4', '+150%', '−10%', '150K'], ['5', '+150%', '−20%', '200K'], ['6', '+200%', '−30%', '250K']]
         .map(([level, speed, cost, points]) => `<span><strong>${level}</strong><b>${speed}</b><b>${cost}</b><small>${points}</small></span>`).join('') + '</div>') +
     phase('Fri 18<br>00:00', 'Eve of battle', '2 days 11 h',
-      '<div class="ts-key">Predictions close <em>when the battle starts</em>.</div>') +
+      '<div class="ts-key">Last chance for predictions: they close <em>when the battle starts</em>.</div>') +
     phase('Sun 20<br>00:00', 'Chief Chests close', '', '') +
     phase('Sun 20<br>11:00', 'Battle', '7 hours', '', true) + steps.join('') +
     phase('Sun 20<br>18:00', 'Rearmament', '2 days 7 h',
