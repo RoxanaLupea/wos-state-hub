@@ -150,21 +150,6 @@ function wordStarts(letters: string[]): number[] {
   return starts;
 }
 
-// The map as tall as the room left under it on its page, whatever is above it (the edit tools take room), so nothing
-// of it is cut or faded at the bottom (Roxanne, 10 Dec: "Make it as big as the height of the screen"). Run after every
-// draw and when the window changes size, before the names are fitted.
-export function fitMapHeight(): void {
-  for (const map of Array.from(document.querySelectorAll<SVGSVGElement>('svg.bt-castle-map'))) {
-    const page = map.closest<HTMLElement>('.work-page');
-    if (!page) continue;
-    const bottom = page.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(page).paddingBottom) || 0);
-    const room = Math.floor(bottom - map.getBoundingClientRect().top - 2);
-    map.style.maxHeight = Math.max(240, room) + 'px';
-    // The page measures again whether anything is below, so it shows no fade once the map fits.
-    page.dispatchEvent(new Event('scroll'));
-  }
-}
-
 // The spot's card sits on the map above the spot tapped (below it when there is no room above), kept inside the map;
 // placed again after every draw and every zoom or drag.
 export function placeSpotCard(): void {
@@ -425,17 +410,15 @@ function mapTools(data: MapData, options: BattleMapOptions, time: number): MapTo
     const [row, column] = options.selectedSpot.split('-').map(Number);
     const where = `${time}:${options.selectedSpot}`;
     const player = data.playerAt(time, row, column);
-    const changed = data.changedAt(time, row, column);
     // Remove clears the name from the spot (Roxanne, 11 Dec: "I need to be able to clear a name from a tile").
     card = `<div class="bt-spot-card" data-spot-card="${options.selectedSpot}">` +
       (player ? `<div class="bt-card-line"><b class="bt-spot-who${player.lead ? ' lead' : ''}">${escapeForPage(player.name)}</b>` +
         nicknameMarkup(String(player.id ?? ''), true, 'bt-nick', false) + '</div>' +
-        `<div class="bt-card-line"><button type="button" class="row-word" data-bt="spotlead|map|${where}">${player.lead ? 'Not a lead' : 'Lead'}</button>` +
-        `<button type="button" class="row-word" data-bt="spotempty|map|${where}">Remove</button>` +
-        (changed ? `<button type="button" class="row-word" data-bt="spotundo|map|${where}">Undo</button>` : '') + '</div>' : '') +
+        // Lead is a choice that is on or off, as the site's other choices are.
+        `<div class="bt-card-line"><button type="button" class="work-choice${player.lead ? ' on' : ''}" data-bt="spotlead|map|${where}">Lead</button>` +
+        `<button type="button" class="row-word" data-bt="spotempty|map|${where}">Remove</button></div>` : '') +
       `<div class="bt-card-line">${playerSearchField({ key: 'btspot|' + where, shown: null, placeholder: player ? 'Swap in' : 'Put a player',
-        label: 'Player', className: 'bt-search', fieldClass: 'svs-field' })}` +
-      (!player && changed ? `<button type="button" class="row-word" data-bt="spotundo|map|${where}">Undo</button>` : '') + '</div></div>';
+        label: 'Player', className: 'bt-search', fieldClass: 'svs-field' })}</div></div>`;
   }
   return { toolbar: mode + addTime, below: '', card };
 }
@@ -576,9 +559,10 @@ export function battleMapPage(options: BattleMapOptions): string {
   }).join('') + '</div>' : '';
   const brushTiles = editing && options.mode === 'areas' ? new Set(data.areas.find(area => area.id === options.brush)?.tiles ?? []) : null;
   const tools = editing ? mapTools(data, options, shown) : null;
+  // One row above the map, as wide as the map: the draft, the edit tools, the times, and the draft's actions at its end.
   return `<div class="work-page bt-page bt-map-page">${rules}<section class="bt-map">` +
-    (tools ? `<div class="bt-map-toolbar">${bar}${tools.toolbar}</div>${tools.below}` : bar) +
-    `<div class="bt-map-frame">${mapSvg(data, shown, editing, editing && options.mode === 'players' ? options.selectedSpot : null, brushTiles)}${snapshots}` +
+    `<div class="bt-map-toolbar">${bar}${tools?.toolbar ?? ''}${snapshots}</div>${tools?.below ?? ''}` +
+    `<div class="bt-map-frame">${mapSvg(data, shown, editing, editing && options.mode === 'players' ? options.selectedSpot : null, brushTiles)}` +
     `${tools?.card ?? ''}</div>` +
     '</section></div>';
 }

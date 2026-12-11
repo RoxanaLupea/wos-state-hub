@@ -27,10 +27,17 @@
 .bt-rules-heading .bt-state { width: 3.4em; height: 1.3em; font: inherit; font-weight: 700; color: var(--theirs); }
 
 .bt-map-frame { position: relative; }
-/* The map starts on the same column as its tools above it (Roxanne, 11 Dec: "They should be aligned"). The whole map
-   fits the window's height, nothing below it cut or faded (Roxanne, 10 Dec: "Make it as big as the height
-   of the screen"; "Why ... do I have fade at the bottom?"): the room under the site's bar, the tabs and the draft line. */
-.bt-castle-map { width: auto; max-width: 100%; height: auto; max-height: calc(100dvh - 14rem); display: block; margin: 0; }
+/* The map is as wide as its columns on the grid, 5 to 16, whether it is being edited or not (Roxanne, 11 Dec: "Did you
+   forget that we already established the width?"; "Starting editing a map doesn't change the map size"). */
+.bt-castle-map { width: 100%; height: auto; display: block; margin: 0; }
+/* Where the page goes on under the map, its fade is short and light (her, 11 Dec: "if it is, it's very small and
+   lighter, not that strong black"). */
+.bt-map-page.more-below { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1rem), rgba(0, 0, 0, 0.55));
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 1rem), rgba(0, 0, 0, 0.55)); }
+.bt-map-page.more-above { -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), #000 1rem);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), #000 1rem); }
+.bt-map-page.more-above.more-below { -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), #000 1rem, #000 calc(100% - 1rem), rgba(0, 0, 0, 0.55));
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), #000 1rem, #000 calc(100% - 1rem), rgba(0, 0, 0, 0.55)); }
 /* The map zooms and drags like a map on the web (map-pan-zoom.ts): the page leaves fingers and double taps to it. */
 .bt-castle-map { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
 /* The map framed as the site's cards are: their rounded corners and their shadow, with an edge in the page's own colour
@@ -49,7 +56,10 @@
 .bt-area-tag { font: 700 1.75rem Montserrat, sans-serif; letter-spacing: 0.12em; fill: rgba(255, 255, 255, 0.85);
   filter: drop-shadow(0 0.0625rem 0.25rem rgba(8, 10, 20, 0.85)); }
 .bt-area-tag.theirs { font-size: 2.75rem; fill: #FFFFFF; }
-.bt-snapshots { position: absolute; top: 0; right: 0; display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end; }
+.bt-snapshots { display: flex; align-items: center; gap: 0.875rem; }
+/* The times sit in the toolbar, written as its other words are. */
+.bt-map-toolbar .bt-snapshot { font-size: 0.78125rem; }
+.bt-map-toolbar { min-height: 2rem; }
 .bt-snapshot { position: relative; padding: 0.125rem 0; border: none; background: none; font: inherit; font-size: 0.9375rem; font-weight: 500;
   color: var(--text-muted); cursor: pointer; font-variant-numeric: tabular-nums; }
 .bt-snapshot.past { color: var(--text-faint); }
