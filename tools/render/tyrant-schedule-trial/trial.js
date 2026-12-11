@@ -7,7 +7,8 @@
   // A card folds like the profile's parts (fold-title and its chevron): closed, it shows its main line; open, everything.
   const chevron = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const phase = (when, name, length, body, now = false, extra = '') => {
-    const folds = /ts-sub|ts-pred|ts-ladder|ts-trivia/.test(body);
+    // Only the long ones fold (her, 11 Dec 21:35): Predictions and Champions' Eve.
+    const folds = /Predictions|Champions/.test(name);
     return `<section class="ts-phase${now ? ' ts-now' : ''} ${extra}${body ? '' : ' ts-bare'}"><div class="ts-when">${when}</div>` +
       `<h3>${name}<span>${length}</span>${folds ? chevron : ''}</h3>${body}</section>`; };
   const glyph = path => `<span class="ts-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`;
@@ -148,11 +149,6 @@
 
   const page = `<div class="ts-page">${schedule}${skillCol}${mapCol}</div>`;
   document.querySelector('.tyrant-roster').outerHTML = page;
-  // Shown open: Predictions and Champions' Eve; the others closed.
-  document.querySelectorAll('.ts-phase').forEach(card => {
-    const title = card.querySelector('h3').textContent;
-    if (card.querySelector('.chev') && !/Predictions|Champions/.test(title)) card.classList.add('ts-closed');
-  });
   if (false) document.querySelector('.tyrant-roster').outerHTML = `<div class="ts-page">${schedule}${skillCol}${mapCol}</div>`;
   const controls = document.querySelector('.tr-controls');
   if (controls) controls.style.display = 'none';
