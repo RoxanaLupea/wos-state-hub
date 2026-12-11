@@ -431,8 +431,12 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
   // reads on every colour without dark patches over the map (Roxanne, 10 Dec: dark shades "look muddy ... like it's
   // dirty"). The box is the name's own box with room around it; blurring it and cutting the blur sharp again rounds its
   // corners.
-  const ground = `<defs><pattern id="bt-ground" patternUnits="userSpaceOnUse" width="1024" height="1024">` +
-    `<image href="${imageUrl('map/ground-texture')}" width="1024" height="1024"/></pattern>` +
+  // Her texture does not join at its edges, so from above, where the area is taller than one copy of it, it is laid
+  // once over the whole area instead of repeated (Roxanne, 11 Dec: "It has to be continuous").
+  const groundSize = square === null ? 1024 : Math.max(width, height);
+  const ground = `<defs><pattern id="bt-ground" patternUnits="userSpaceOnUse" x="${left.toFixed(1)}" y="${top.toFixed(1)}"` +
+    ` width="${groundSize.toFixed(1)}" height="${groundSize.toFixed(1)}">` +
+    `<image href="${imageUrl('map/ground-texture')}" width="${groundSize.toFixed(1)}" height="${groundSize.toFixed(1)}"/></pattern>` +
     `<filter id="bt-name-band" x="-0.14" y="-0.32" width="1.28" height="1.64"><feFlood flood-color="#F4F6FB" result="box"/>` +
     `<feGaussianBlur in="box" stdDeviation="2.4" result="soft"/>` +
     `<feComponentTransfer in="soft" result="rounded"><feFuncA type="linear" slope="3" intercept="-1.1"/></feComponentTransfer>` +
