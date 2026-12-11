@@ -163,9 +163,19 @@ export function matchRulesToMap(): void {
 
 // The spot's card sits on the map above the spot tapped (below it when there is no room above), kept inside the map;
 // placed again after every draw and every zoom or drag.
+let shownCardSpot: string | null = null;
+
 export function placeSpotCard(): void {
+  if (!document.querySelector('.bt-spot-card')) shownCardSpot = null;
   for (const card of Array.from(document.querySelectorAll<HTMLElement>('.bt-spot-card'))) {
-    if (getComputedStyle(card).position === 'static') { card.style.left = ''; card.style.top = ''; continue; }
+    // On a phone the card is under the map, often below the screen: a spot newly tapped brings its card into view.
+    if (getComputedStyle(card).position === 'static') {
+      card.style.left = '';
+      card.style.top = '';
+      if (card.dataset.spotCard !== shownCardSpot) card.scrollIntoView({ block: 'nearest' });
+      shownCardSpot = card.dataset.spotCard ?? null;
+      continue;
+    }
     const frame = card.closest<HTMLElement>('.bt-map-frame');
     const tile = frame?.querySelector<SVGElement>(`[data-bt-tile="${card.dataset.spotCard}"]`);
     const map = frame?.querySelector<SVGSVGElement>('svg.bt-castle-map');
