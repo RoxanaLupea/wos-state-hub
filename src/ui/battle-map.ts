@@ -410,8 +410,21 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
         `${escapeForPage(area.label)}</text>`);
     }
   }
-  const width = mapWidth();
-  const height = mapHeight();
+  // The map's area on the page is the same in every view (Roxanne, 11 Dec: "I don't want that map area to change"): as
+  // wide and tall as the game's view. From above, the square map fits its height under the map's tools and sits in its
+  // middle, the ground going on at its sides; zooming in fills the area with the map ("when we zoom in ... the thing
+  // gets full").
+  const areaWidth = CELL_WIDTH * SPOTS_PER_SIDE;
+  const areaHeight = CELL_HEIGHT * SPOTS_PER_SIDE;
+  const square = mapView === 'game' ? null : mapWidth();
+  const toolsRoom = areaHeight * 0.085;
+  // The same band of plain ground under the map as above it (Roxanne, 11 Dec: "one row above and below").
+  const scale = square === null ? 1 : (areaHeight - toolsRoom * 2) / mapHeight();
+  const left = square === null ? 0 : -(areaWidth / scale - square) / 2;
+  const top = square === null ? 0 : -toolsRoom / scale;
+  const width = areaWidth / scale;
+  const height = areaHeight / scale;
+  const view = `${left.toFixed(1)} ${top.toFixed(1)} ${width.toFixed(1)} ${height.toFixed(1)}`;
   // The ground texture over the whole rectangle, outside the planned spots too (Roxanne, 10 Dec: "We are gonna have the
   // texture that I sent you over all of this ... in rectangle"); her picture is 2048 square, laid at half size.
   // The label behind a name: a light, slightly see-through box with crisp rounded corners and the name dark on it, so it
@@ -425,8 +438,8 @@ export function mapSvg(data: MapData, time: number, editing: boolean, selected: 
     `<feComponentTransfer in="soft" result="rounded"><feFuncA type="linear" slope="3" intercept="-1.1"/></feComponentTransfer>` +
     `<feComponentTransfer in="rounded" result="label"><feFuncA type="linear" slope="0.9"/></feComponentTransfer>` +
     `<feMerge><feMergeNode in="label"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
-    `<rect width="${width}" height="${height}" fill="url(#bt-ground)" pointer-events="none"/>`;
-  return `<svg class="bt-castle-map${editing ? ' editing' : ''}${editing && !brushTiles ? ' players' : ''}" viewBox="0 0 ${width.toFixed(1)} ${height.toFixed(1)}" data-pan-key="castle" data-base-view="0 0 ${width.toFixed(1)} ${height.toFixed(1)}" xmlns="http://www.w3.org/2000/svg">` +
+    `<rect x="${left.toFixed(1)}" y="${top.toFixed(1)}" width="${width.toFixed(1)}" height="${height.toFixed(1)}" fill="url(#bt-ground)" pointer-events="none"/>`;
+  return `<svg class="bt-castle-map${editing ? ' editing' : ''}${editing && !brushTiles ? ' players' : ''}" viewBox="${view}" data-pan-key="castle" data-base-view="${view}" xmlns="http://www.w3.org/2000/svg">` +
     ground + shapes.join('') + `<g pointer-events="none">${names.join('')}</g></svg>`;
 }
 
@@ -687,7 +700,9 @@ export async function exportMap(options: BattleMapOptions): Promise<void> {
     }
     const fonts = await nameFontRules();
     if (fonts) picture.insertAdjacentHTML('afterbegin', `<style>${fonts}</style>`);
-    const box = drawn.viewBox.baseVal;
+    // The picture holds the map itself: from above, the square without the ground at its sides.
+    const box = mapView === 'game' ? drawn.viewBox.baseVal : { width: mapWidth(), height: mapHeight() };
+    if (mapView !== 'game') picture.setAttribute('viewBox', `0 0 ${mapWidth().toFixed(1)} ${mapHeight().toFixed(1)}`);
     const width = 2400;
     const height = Math.round(width * box.height / box.width);
     picture.setAttribute('width', String(width));
