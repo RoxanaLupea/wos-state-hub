@@ -32,6 +32,11 @@
 .bt-castle-map { width: auto; max-width: 100%; height: auto; max-height: calc(100dvh - 14rem); display: block; margin: 0 auto; }
 /* The map zooms and drags like a map on the web (map-pan-zoom.ts): the page leaves fingers and double taps to it. */
 .bt-castle-map { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+/* The map framed as the site's cards are: their rounded corners and their shadow, with a light edge a step stronger
+   than theirs, so it reads as part of the page and not as a photo laid on it (Roxanne, 11 Dec: "It needs at least a
+   border"; "A little stronger frame"). */
+.bt-castle-map { border: 1px solid rgba(255, 255, 255, 0.28); border-radius: var(--radius); box-shadow: var(--glass-shadow);
+  overflow: hidden; box-sizing: border-box; }
 .bt-castle-map.editing .bt-tile { cursor: pointer; }
 /* Every name on the map in white, heavy letters straight on its spot, with a thin edge drawn behind the letters in a
    deep shade of its own area's colour, so it reads on the see-through ground (Roxanne, 10 Dec: "no box, no black, no
@@ -87,3 +92,9 @@
   :root[data-event="svs"] .bt-map-page { grid-template-columns: calc(var(--column) * 4 + var(--gutter) * 3) calc(var(--column) * 12 + var(--gutter) * 11);
     column-gap: var(--gutter); }
 }
+
+/* The nickname box, the same on the profile and next to the player on the map's spot (nickname-field.ts). */
+.nickname-field { width: 8em; height: 1.375rem; margin: -4px 0 -4px 0.125rem; font-size: 0.875rem; font-weight: 700; color: var(--text); }
+.bt-nick.nickname { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.875rem; font-weight: 700; color: var(--text-muted); }
+.bt-nick.nickname .nick { color: var(--text); }
+.bt-nick.nickname.editing .quiet { padding: 0.25rem 0.125rem; }

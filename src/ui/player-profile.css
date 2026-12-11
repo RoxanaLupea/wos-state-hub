@@ -52,7 +52,6 @@
 .pp .id.nickname { display: flex; align-items: center; gap: 0.25rem; }
 .pp .id.nickname .remind { margin: -6px 0 -6px 0.125rem; white-space: nowrap; }
 .pp .id.nickname .remind .words { text-box: none; }
-.pp .nickname-field { width: 8em; height: 1.375rem; margin: -4px 0 -4px 0.125rem; font-size: 0.875rem; font-weight: 700; color: var(--text); }
 .pp .id.nickname.editing .quiet { margin: -6px 0 -6px 0.25rem; padding: 0.25rem 0.125rem; }
 .pp .foundry-field { width: 4.6em; height: 1.375rem; margin: -4px 0 -4px -3px; font-size: 0.875rem; font-weight: 700; color: var(--text); }
 .pp .foundry.editing .quiet { margin: -6px 0 -6px 0.375rem; padding: 0.25rem 0.125rem; }

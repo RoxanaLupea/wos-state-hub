@@ -1,8 +1,9 @@
 import './ui/tokens.css';
 import './ui/layout.css';
-import { fitMapNames } from './ui/battle-map.ts';
+import { fitMapHeight, fitMapNames } from './ui/battle-map.ts';
 import { applyMapViews, watchMapPanZoom } from './ui/map-pan-zoom.ts';
-import { nicknameOf, readNicknamesOnce, saveNickname } from './data/nicknames.ts';
+import { readNicknamesOnce } from './data/nicknames.ts';
+import { nicknameClick, nicknameKey, nicknameTyping, setNicknameRedraw } from './ui/nickname-field.ts';
 import { watchSheetDrags } from './ui/sheet-drag.ts';
 import {
   allianceById, allianceFamilyOf, allianceTag, alliancesStillHere, loadAlliances, rememberAlliances, rememberPlaceAlliances,
@@ -1832,38 +1833,6 @@ const invitedGameAsked = new Set<string>();
 // A player's profile as Invites shows it, opened from any page by tapping their picture or name (profileOpener).
 let shownProfile: ProfilePlayer | null = null;
 
-// The nickname being edited on a profile: whose, and what is typed (data/nicknames.ts).
-let nicknameEditing: { playerId: string; typed: string } | null = null;
-
-// A profile's nickname line: the nickname, whether the person may set it (battle planners), and the edit under way.
-function nicknameOption(playerId: string): { value: string; canEdit: boolean; editing: { typed: string; changed: boolean } | null } {
-  const value = nicknameOf(playerId) ?? '';
-  const editing = nicknameEditing?.playerId === playerId
-    ? { typed: nicknameEditing.typed, changed: nicknameEditing.typed.trim() !== value } : null;
-  return { value, canEdit: managesBattles(person), editing };
-}
-
-// Taps on a profile's nickname: Add or change opens the box, Cancel closes it, Save sets it (empty clears it).
-function nicknameClick(target: HTMLElement): boolean {
-  const playerId = target.closest<HTMLElement>('[data-nickname-edit]')?.dataset.nicknameEdit ?? '';
-  if (playerId) {
-    nicknameEditing = { playerId, typed: nicknameOf(playerId) ?? '' };
-    draw();
-    document.querySelector<HTMLInputElement>('[data-nickname-field]')?.focus();
-    return true;
-  }
-  if (target.closest('[data-nickname-cancel]')) { nicknameEditing = null; draw(); return true; }
-  const save = target.closest<HTMLButtonElement>('[data-nickname-save]');
-  if (save && nicknameEditing) {
-    const editing = nicknameEditing;
-    save.disabled = true;
-    void saveNickname(editing.playerId, editing.typed).then(() => { nicknameEditing = null; draw(); })
-      .catch(() => { save.disabled = false; });
-    return true;
-  }
-  return false;
-}
-
 function shownProfileMarkup(): string {
   if (!shownProfile) return '';
   const player = { ...shownProfile, skills: {} } as unknown as Invite;
@@ -1895,7 +1864,7 @@ function inviteProfileMarkup(invite: Invite): string {
     alliances: alliancesStillHere(alliances), homeState: Number(STATE_NUMBER), now: Date.now(), others: [],
     kindsEditing: null, ownAccount: false, foundryEditing: null, foundryDue: false, labyrinthOpen, arenaOpen, closedParts: Array.from(closedProfileParts), personEditing: null,
     skills: invite.skills, skillDraft: {}, editingTroops: false, pickedTroop: null, troopsChanged: false, skillsDue: false,
-    nickname: nicknameOption(id)
+    nickname: { canEdit: managesBattles(person) }
   }).replace('<div class="pp"', '<div class="pp in-card"');
 }
 
@@ -5014,7 +4983,7 @@ function profileOptions(): ProfileOptions | null {
       birthdayPart: playerDraft.birthday_part ? String(playerDraft.birthday_part) : null
     } : null,
     foundryDue: own && foundryNeedsALook(row),
-    nickname: nicknameOption(id)
+    nickname: { canEdit: managesBattles(person) }
   };
 }
 
@@ -6631,14 +6600,10 @@ function startListening(): void {
     document.addEventListener('pointerdown', battlePointerDown);
     document.addEventListener('submit', handleSubmits);
     document.addEventListener('input', filterPlayerTyping);
-    // Typing a nickname keeps what is typed and lights Save, without redrawing the box.
-    document.addEventListener('input', event => {
-      const field = event.target instanceof HTMLInputElement && event.target.matches('[data-nickname-field]') ? event.target : null;
-      if (!field || !nicknameEditing) return;
-      nicknameEditing.typed = field.value;
-      const save = field.parentElement?.querySelector<HTMLButtonElement>('[data-nickname-save]');
-      if (save) save.disabled = field.value.trim() === (nicknameOf(nicknameEditing.playerId) ?? '');
-    });
+    // Typing a nickname keeps what is typed and lights Save; Enter saves, Escape cancels (nickname-field.ts).
+    document.addEventListener('input', event => nicknameTyping(event.target));
+    document.addEventListener('keydown', nicknameKey);
+    setNicknameRedraw(() => draw());
     document.addEventListener('input', event => { if (event.target instanceof HTMLElement) handleTimesTyping(event.target); });
     // Showdown's bars, horns and total follow its points as they are typed.
     document.addEventListener('input', event => {
@@ -6863,14 +6828,14 @@ function startListening(): void {
     afterEachDraw.push(holdDayNames);
     // Castle map names at one size on screen, shortened to their spots (battle-map.ts).
     // Maps keep where the person zoomed and dragged them, then their names are fitted to the tiles' size on screen.
-    afterEachDraw.push(applyMapViews, fitMapNames);
+    afterEachDraw.push(fitMapHeight, applyMapViews, fitMapNames);
     let namesFitting = false;
     watchMapPanZoom(() => {
       if (namesFitting) return;
       namesFitting = true;
       requestAnimationFrame(() => { namesFitting = false; fitMapNames(); });
     }, battleCarries);
-    window.addEventListener('resize', fitMapNames);
+    window.addEventListener('resize', () => { fitMapHeight(); fitMapNames(); });
     // On a narrow phone the date steps down in size until the calendar's line fits.
     const fitToolbar = () => {
       const toolbar = document.querySelector<HTMLElement>('.page > .toolbar');

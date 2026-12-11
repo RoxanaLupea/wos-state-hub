@@ -20,6 +20,7 @@ const ADD_ICON = '<svg class="edit-icon" viewBox="0 0 24 24" aria-hidden="true">
 import './player-profile.css';
 import { playerPictureMarkup } from './broken-picture.ts';
 import { escapeForPage } from './escape.ts';
+import { nicknameMarkup } from './nickname-field.ts';
 import { imageUrl } from './event-icon.ts';
 import type { Alliance } from '../data/alliances.ts';
 import type { Row } from '../data/records.ts';
@@ -754,9 +755,8 @@ export interface ProfileOptions {
   // Whether the skill levels are out of date: never set or not changed for over a month,
   // with one under Lvl. 3. "Update skill level" then carries a red dot.
   skillsDue: boolean;
-  // The player's nickname (data/nicknames.ts), and whether the person may set it (battle planners); being edited,
-  // with what is typed.
-  nickname?: { value: string; canEdit: boolean; editing: { typed: string; changed: boolean } | null };
+  // The player's nickname line (nickname-field.ts), and whether the person may set it (battle planners).
+  nickname?: { canEdit: boolean };
 }
 
 export function playerProfile(options: ProfileOptions): string {
@@ -783,7 +783,7 @@ export function playerProfile(options: ProfileOptions): string {
   const header = '<header class="chief">' +
     `<div class="pic">${pictureOf(game?.avatar ?? null, name)}</div>` +
     `<div class="who"><div class="name">${escapeForPage(name)}${rank}</div>` +
-    `<div class="id"><span class="k">ID</span> ${escapeForPage(id)}${elsewhere}</div>${nicknameLine(options, id)}${powerLine}${foundry}</div>` +
+    `<div class="id"><span class="k">ID</span> ${escapeForPage(id)}${elsewhere}</div>${options.nickname ? nicknameMarkup(id, options.nickname.canEdit, 'id', true) : ''}${powerLine}${foundry}</div>` +
     `<div class="side">${badge}${freshLine(game, id, options.now, 'top')}</div></header>`;
   // The person's other characters, with no title (owner, 25 Nov): Edit and Add under them
   // on a phone, after the last one on a computer; with no other character, only Add.
@@ -856,27 +856,6 @@ function accountsEditor(editing: NonNullable<ProfileOptions['kindsEditing']>): s
     `${remove}<button type="button" class="quiet confirm" data-player-save="kinds"${editing.changed ? '' : ' disabled'}>${SAVE_ICON}<span class="words">Save</span></button></div>`;
   return `<section class="characters editing"><div class="accgrid">${items}</div>${line}${actions}` +
     `<small class="player-note" data-note-for="kinds"></small></section>${ask}`;
-}
-
-// The nickname under the ID, as the ID is written (Roxanne, 11 Dec: nicknames set by "whomever can do the planning and
-// put people on the map"). For them: with none yet, the edit icon and "Add nickname"; once set, the edit icon after
-// it. Editing is in place, as the foundry power: a small box, then Cancel and Save as icons; an empty box clears it.
-function nicknameLine(options: ProfileOptions, id: string): string {
-  const nickname = options.nickname;
-  if (!nickname) return '';
-  if (nickname.canEdit && nickname.editing) {
-    const editing = nickname.editing;
-    return `<div class="id nickname editing"><span class="k">Nickname</span><input class="svs-field nickname-field" data-nickname-field` +
-      ` maxlength="24" autocomplete="off" aria-label="Nickname" placeholder="Nickname" value="${escapeForPage(editing.typed)}">` +
-      `<button type="button" class="quiet cancel" data-nickname-cancel aria-label="Cancel">${CANCEL_ICON}</button>` +
-      `<button type="button" class="quiet confirm" data-nickname-save aria-label="Save"${editing.changed ? '' : ' disabled'}>${SAVE_ICON}</button></div>`;
-  }
-  if (!nickname.value) {
-    return nickname.canEdit ? `<div class="id nickname"><button type="button" class="remind" data-nickname-edit="${escapeForPage(id)}">` +
-      `${EDIT_ICON}<span><span class="words">Add nickname</span></span></button></div>` : '';
-  }
-  const edit = nickname.canEdit ? `<button type="button" class="remind icon-only" data-nickname-edit="${escapeForPage(id)}" aria-label="Change nickname">${EDIT_ICON}<span></span></button>` : '';
-  return `<div class="id nickname"><span class="k">Nickname</span> ${escapeForPage(nickname.value)}${edit}</div>`;
 }
 
 // The foundry power under the power, its logo first (owner, 25 Nov). On the person's own

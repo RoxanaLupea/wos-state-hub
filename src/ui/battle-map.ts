@@ -12,6 +12,7 @@ import { escapeForPage } from './escape.ts';
 import { imageUrl } from './event-icon.ts';
 import { playerSearchField } from './player-search.ts';
 import { nicknameOf } from '../data/nicknames.ts';
+import { nicknameMarkup } from './nickname-field.ts';
 import { evenName, mapWords } from './plain-name.ts';
 import type { DraftContent } from '../data/battle-drafts.ts';
 import {
@@ -147,6 +148,19 @@ function wordStarts(letters: string[]): number[] {
       (/\p{Lu}/u.test(letter) && /\p{Ll}/u.test(letters[index - 1]))) starts.push(index);
   });
   return starts;
+}
+
+// The map as tall as the room left under it on its page, whatever is above it (the edit tools take room), so nothing
+// of it is cut or faded at the bottom (Roxanne, 10 Dec: "Make it as big as the height of the screen"). Run after every
+// draw and when the window changes size, before the names are fitted.
+export function fitMapHeight(): void {
+  for (const map of Array.from(document.querySelectorAll<SVGSVGElement>('svg.bt-castle-map'))) {
+    const page = map.closest<HTMLElement>('.work-page');
+    if (!page) continue;
+    const bottom = page.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(page).paddingBottom) || 0);
+    const room = Math.floor(bottom - map.getBoundingClientRect().top + page.scrollTop);
+    map.style.maxHeight = Math.max(240, room) + 'px';
+  }
 }
 
 // Names on the castle map, each as big as its spot allows: a short name fills its spot; a longer one shows the
@@ -386,6 +400,7 @@ function mapTools(data: MapData, options: BattleMapOptions, time: number): strin
     const changed = data.changedAt(time, row, column);
     spot = `<div class="bt-tool-line"><span class="bt-tool-word">At ${clock(time)}:</span>` +
       (player ? `<b class="bt-spot-who${player.lead ? ' lead' : ''}">${escapeForPage(player.name)}</b>` +
+        nicknameMarkup(String(player.id ?? ''), true, 'bt-nick', false) +
         `<button type="button" class="row-word" data-bt="spotlead|map|${where}">${player.lead ? 'Not a lead' : 'Lead'}</button>` +
         `<button type="button" class="row-word" data-bt="spotempty|map|${where}">Empty</button>` : '') +
       playerSearchField({ key: 'btspot|' + where, shown: null, placeholder: player ? 'Swap in' : 'Put a player', label: 'Player',

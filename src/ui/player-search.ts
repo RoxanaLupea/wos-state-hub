@@ -4,6 +4,7 @@
 // results. Typing shows the players found in a list under the box; picking one puts the
 // name in the box and its picture beside it. The list is drawn into the page directly, so
 // typing never redraws the page.
+import { nicknameOf } from '../data/nicknames.ts';
 import './player-search.css';
 import { escapeForPage } from './escape.ts';
 import { plainName } from './plain-name.ts';
@@ -119,7 +120,8 @@ function optionMarkup(player: FoundPlayer, sources: PlayerSources): string {
       `<span class="ps-who">${sources.tagPill(player.alliance ?? '')}<span class="ps-name">${escapeForPage(player.name)}</span></span></button>`;
   }
   return `<button type="button" class="ps-option" data-player-pick="${escapeForPage(player.id)}">` +
-    `<span class="ps-who"><span class="ps-pic">${pictureOf(player.avatar, player.name)}</span><span class="ps-name">${escapeForPage(player.name)}</span></span>` +
+    `<span class="ps-who"><span class="ps-pic">${pictureOf(player.avatar, player.name)}</span><span class="ps-name">${escapeForPage(player.name)}</span>` +
+    `${nicknameOf(player.id) ? `<span class="ps-nick">${escapeForPage(nicknameOf(player.id) ?? '')}</span>` : ''}</span>` +
     `${player.alliance ? sources.tagPill(player.alliance) : ''}</button>`;
 }
 
@@ -127,14 +129,16 @@ function noteMarkup(text: string): string {
   return `<p class="ps-note">${escapeForPage(text)}</p>`;
 }
 
-// Names that start with what was typed first, then names that hold it; six at most. Both are compared as plain letters
+// Names (or nicknames) that start with what was typed first, then names that hold it; six at most. Both are compared as plain letters
 // (plain-name.ts), so "ace" finds A҉c҉e҉ ⓪⓪⑦ and "kat" finds Ƙ ᗩ Ƭ (Roxanne, 10 Dec).
 function matchesOf(typed: string, people: FoundPlayer[]): FoundPlayer[] {
   const wanted = plainName(typed);
   if (!wanted) return [];
-  const plain = people.map(one => ({ one, name: plainName(one.name) }));
-  const starts = plain.filter(entry => entry.name.startsWith(wanted)).map(entry => entry.one);
-  const holds = plain.filter(entry => !entry.name.startsWith(wanted) && entry.name.includes(wanted)).map(entry => entry.one);
+  // A player's nickname is searched as their name is (Roxanne, 11 Dec: "when I look for Boom next").
+  const plain = people.map(one => ({ one, names: [plainName(one.name), plainName(nicknameOf(one.id) ?? '')].filter(Boolean) }));
+  const starts = plain.filter(entry => entry.names.some(name => name.startsWith(wanted))).map(entry => entry.one);
+  const holds = plain.filter(entry => !entry.names.some(name => name.startsWith(wanted)) && entry.names.some(name => name.includes(wanted)))
+    .map(entry => entry.one);
   return [...starts, ...holds].slice(0, 6);
 }
 
