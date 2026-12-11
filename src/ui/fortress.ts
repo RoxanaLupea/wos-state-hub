@@ -5,7 +5,7 @@ import './pages.css';
 import { fortRewardOf, isBuffItem, itemLabel, itemName, itemShortName } from '../data/catalog.ts';
 import { PIN_ICON } from './edit-forms.ts';
 import type { FortReward } from '../data/catalog.ts';
-import { allianceById } from '../data/alliances.ts';
+import { allianceById, inAllianceOrder } from '../data/alliances.ts';
 import {
   FORT_NAMES, FORT_PHASES, SHARED_WITH_STATE, battleDayOf, creditedAllianceId,
   isStronghold
@@ -114,19 +114,19 @@ function choiceChip(choice: string, label: string, alliance: Alliance | undefine
 }
 
 function choiceRows(editing: InPlaceEditing, attribute: string, isOn: (choice: string) => boolean): string {
-  const sorted = editing.alliances.slice().sort((left, right) => left.sortOrder - right.sortOrder);
-  // Her order (8 Dec): the 4 main alliances on the first row, then their academies, then the state alliances, then the
-  // extras (a plan's EX places), each on a row of its own; "—" (nobody) closes the last row.
+  const sorted = inAllianceOrder(editing.alliances);
+  // The site's alliance order (11 Dec), a row per group: the state alliances, the main alliances, the academies, the
+  // other alliances, then the extras (a plan's EX places); "—" (nobody) closes the last row.
   const isExtra = (alliance: Alliance) => alliance.id.startsWith('@EXTRA');
-  const mains = sorted.filter(alliance => !alliance.mainAllianceId && !isExtra(alliance)).slice(0, 4);
-  const mainOrder = (alliance: Alliance) => mains.findIndex(main => main.id === alliance.mainAllianceId);
-  const academies = sorted.filter(alliance => alliance.mainAllianceId && mainOrder(alliance) >= 0)
-    .sort((left, right) => mainOrder(left) - mainOrder(right));
-  const others = sorted.filter(alliance => !mains.includes(alliance) && !academies.includes(alliance) && !isExtra(alliance));
+  const states = sorted.filter(alliance => alliance.isStateAlliance);
+  const mains = sorted.filter(alliance => !states.includes(alliance) && alliance.isMain);
+  const academies = sorted.filter(alliance => !states.includes(alliance) && !alliance.isMain && alliance.mainAllianceId);
+  const others = sorted.filter(alliance =>
+    !states.includes(alliance) && !mains.includes(alliance) && !academies.includes(alliance) && !isExtra(alliance));
   const extras = sorted.filter(isExtra);
   const chips = (list: Alliance[]) => list.map(alliance =>
     choiceChip('holder|' + alliance.id, alliance.tag, alliance, isOn('holder|' + alliance.id), attribute)).join('');
-  const holders = [mains, academies, others, extras].filter(list => list.length)
+  const holders = [states, mains, academies, others, extras].filter(list => list.length)
     .map((list, index, all) => `<div class="fort-choices-row">${chips(list)}` +
       (index === all.length - 1 ? choiceChip('holder|', '—', undefined, isOn('holder|'), attribute) : '') + '</div>').join('');
   // A reward counts for the holder unless it is given to someone else, so only the
@@ -366,8 +366,7 @@ function buildMatrix(
     row.counts.set(reward.itemId, (row.counts.get(reward.itemId) ?? 0) + 1);
   }
 
-  const rows = [...byAlliance.values()]
-    .sort((left, right) => left.alliance.sortOrder - right.alliance.sortOrder);
+  const rows = inAllianceOrder([...byAlliance.values()], row => row.alliance);
   return { items, rewards, rows };
 }
 

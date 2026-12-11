@@ -6,7 +6,7 @@ import { EXALTED_FC, FC_LEVELS } from '../data/fc-levels.ts';
 import { choiceRow, dataTable, formSection, rowButton, rowEditForm, rowForm, rowWord, text, workSection, type Column, type Field } from './data-table.ts';
 import type { Row } from '../data/records.ts';
 import type { Alliance } from '../data/alliances.ts';
-import { allianceTag } from '../data/alliances.ts';
+import { allianceTag, inAllianceOrder } from '../data/alliances.ts';
 import { eventTypeName } from '../data/catalog.ts';
 import { longDayText } from './day-names.ts';
 import { dayFromText } from '../calendar/days.ts';
@@ -53,8 +53,7 @@ function page(sections: string[]): string {
 }
 
 function allianceChoices(alliances: Alliance[], emptyLabel = ''): [string, string][] {
-  const choices: [string, string][] = alliances
-    .slice().sort((left, right) => left.sortOrder - right.sortOrder)
+  const choices: [string, string][] = inAllianceOrder(alliances)
     .map(one => [one.id, one.tag]);
   return emptyLabel ? [['', emptyLabel], ...choices] : choices;
 }

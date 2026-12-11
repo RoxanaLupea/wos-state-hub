@@ -3,6 +3,7 @@
 import './pages.css';
 import './data-table.css';
 import type { Alliance } from '../data/alliances.ts';
+import { inAllianceOrder } from '../data/alliances.ts';
 import type { Schedule } from '../calendar/occurrences.ts';
 
 // One alliance's own event times: which event, which of its slots, and at what hour.
@@ -39,28 +40,24 @@ export interface StatePageOptions {
 
 // The State page's Alliances tab: every alliance's card.
 export function statePage(options: StatePageOptions): string {
-  const mains = options.alliances
-    .filter(alliance => !alliance.mainAllianceId)
-    .sort((left, right) => left.sortOrder - right.sortOrder);
-
-  if (!mains.length) {
+  if (!options.alliances.length) {
     return '<p class="work-empty">No alliances yet.</p>';
   }
 
   // Every alliance that has times set, as its own card: the one its alliance page shows, a copy of it here so the
   // state's alliances are seen together (Roxanne, 9 Dec: "I need this to contain the alliances that have times set, in
   // the way we did them for alliance on mobile"; "these will just be copies of that to be displayed together for the
-  // state"). The main alliances first (her, 9 Dec: "main alliances are always at the top"), then their academies,
-  // then the others, one after another with no place left empty ("academies go under the main alliances but no
-  // empty spots if some don't have them").
+  // state"), in the site's alliance order (11 Dec: the state alliances, the main alliances, the academies, the others),
+  // one after another with no place left empty ("academies go under the main alliances but no empty spots if some
+  // don't have them").
   const shown = (alliance: Alliance) => timesOf(alliance.id, options.schedules).length > 0;
   // A main alliance's academy has its card even before it has times (her, 9 Dec, on abc: "add it without times").
-  const academiesOf = (main: Alliance) => options.alliances
-    .filter(alliance => alliance.mainAllianceId === main.id && (main.isMain || shown(alliance)))
-    .sort((left, right) => left.sortOrder - right.sortOrder);
-  const top = mains.filter(alliance => alliance.isMain && shown(alliance));
-  const others = mains.filter(alliance => !alliance.isMain).flatMap(alliance => [alliance, ...academiesOf(alliance)]).filter(shown);
-  const cards = [...top, ...top.flatMap(academiesOf), ...others].map(alliance => options.cardOf(alliance)).join('');
+  const mainOf = (alliance: Alliance) => options.alliances.find(one => one.id === alliance.mainAllianceId);
+  const academyOfShownMain = (alliance: Alliance) => {
+    const main = mainOf(alliance);
+    return !!main && main.isMain && shown(main);
+  };
+  const cards = inAllianceOrder(options.alliances).filter(alliance => shown(alliance) || academyOfShownMain(alliance)).map(alliance => options.cardOf(alliance)).join('');
 
   // The cards alone: no title and no count over them (her, 9 Dec: "We don't need a total like that. I never asked for
   // it. There's no point in saying what state we are").

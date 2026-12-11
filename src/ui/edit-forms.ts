@@ -7,6 +7,7 @@ import { escapeForPage } from './escape.ts';
 import { timeField } from './time-field.ts';
 import type { Schedule, DateChange } from '../calendar/occurrences.ts';
 import type { Alliance } from '../data/alliances.ts';
+import { inAllianceOrder } from '../data/alliances.ts';
 import { formField, formHead } from './data-table.ts';
 
 export { EDIT_ICON } from './edit-icon.ts';
@@ -120,7 +121,7 @@ export function fortForm(
   key: string, title: string, alliances: Alliance[], allianceId: string, battleTime: string | null,
   creditedTo: string
 ): string {
-  const sorted = alliances.slice().sort((left, right) => left.sortOrder - right.sortOrder);
+  const sorted = inAllianceOrder(alliances);
   // A fort can be taken for someone else: its reward then counts for that alliance, or
   // for the whole state. Left as it is, it counts for the holder.
   const creditChoices: [string, string][] = [['', 'The holder'], ['shared', 'The whole state'],

@@ -6,7 +6,7 @@ import { readNicknamesOnce } from './data/nicknames.ts';
 import { nicknameClick, nicknameKey, nicknameTyping, setNicknameRedraw } from './ui/nickname-field.ts';
 import { watchSheetDrags } from './ui/sheet-drag.ts';
 import {
-  allianceById, allianceFamilyOf, allianceTag, alliancesStillHere, loadAlliances, rememberAlliances, rememberPlaceAlliances,
+  allianceById, allianceFamilyOf, allianceTag, alliancesStillHere, inAllianceOrder, loadAlliances, rememberAlliances, rememberPlaceAlliances,
   type Alliance
 } from './data/alliances.ts';
 import {
@@ -451,8 +451,7 @@ function panelContents(): string {
     stateNumber: STATE_NUMBER,
     restricted: !person ? 'sign-in' : seesAsGuest(person) ? 'link-account' : null,
     needsAlliancePick: !seesAsGuest(person) && view.shownCategories.has('alliance') && !myAllianceIds.length,
-    allianceChoices: alliancesStillHere(alliances)
-      .slice().sort((left, right) => left.sortOrder - right.sortOrder)
+    allianceChoices: inAllianceOrder(alliancesStillHere(alliances))
       .map(one => ({ id: one.id, tag: one.tag }))
   });
 }
@@ -663,9 +662,7 @@ function timesOf(occurrence: Occurrence, tree: EventTree, nearby: Occurrence[], 
 
 // Admins may set every alliance's times; an R4 or R5 their own alliance's and its academies'.
 function timesOrderedAlliances(): Alliance[] {
-  const here = alliances.filter(one => !one.leftOn);
-  return here.filter(one => !one.mainAllianceId).sort((left, right) => left.sortOrder - right.sortOrder)
-    .flatMap(main => [main, ...here.filter(one => one.mainAllianceId === main.id)]);
+  return inAllianceOrder(alliancesStillHere(alliances));
 }
 
 // The state's alliances in their order, each main alliance followed by its academies.
@@ -1171,7 +1168,8 @@ const PLACE_NAMES = [...MAIN_PLACES, ...MAIN_PLACES.map(name => name.toLowerCase
 const PLACE_ALLIANCES: Alliance[] = PLACE_NAMES.map((name, index) => ({
   // An extra's pill and totals row read EX1 to EX4: "EXTRA 1" does not fit a pill.
   id: '@' + name, name, tag: name.replace('EXTRA ', 'EX'), sortOrder: index, baseColor: null, secondColor: null, accentColor: null, logoFile: null,
-  leftOn: null, isMain: false, mainAllianceId: MAIN_PLACES.includes(name.toUpperCase()) && name !== name.toUpperCase() ? '@' + name.toUpperCase() : null
+  // The four main places are the plan's main alliances, so they sit where main alliances do in every list.
+  leftOn: null, isMain: MAIN_PLACES.includes(name), isStateAlliance: false, mainAllianceId: MAIN_PLACES.includes(name.toUpperCase()) && name !== name.toUpperCase() ? '@' + name.toUpperCase() : null
 }));
 rememberPlaceAlliances(PLACE_ALLIANCES);
 
@@ -1190,12 +1188,11 @@ function colourPlaces(places: Record<string, string>): void {
 // Which of our alliances each place is: the plan's own choice, else the site's order for the main places; an academy
 // place is its main place's academy; an extra is whatever was picked for it, or nobody.
 function resolvedPlaces(draft: FortDraft | null): Record<string, string> {
-  const mains = alliancesStillHere(alliances).filter(one => !one.mainAllianceId).sort((left, right) => left.sortOrder - right.sortOrder);
+  const mains = inAllianceOrder(alliancesStillHere(alliances)).filter(one => one.isMain);
   const resolved: Record<string, string> = {};
   MAIN_PLACES.forEach((name, index) => { resolved[name] = draft?.places[name] ?? mains[index]?.id ?? ''; });
   for (const name of MAIN_PLACES) {
-    const academy = alliancesStillHere(alliances).filter(one => one.mainAllianceId === resolved[name])
-      .sort((left, right) => left.sortOrder - right.sortOrder)[0];
+    const academy = inAllianceOrder(alliancesStillHere(alliances)).filter(one => one.mainAllianceId === resolved[name])[0];
     resolved[name.toLowerCase()] = academy?.id ?? '';
   }
   for (const name of EXTRA_PLACES) resolved[name] = draft?.places[name] ?? '';
@@ -1536,7 +1533,7 @@ function fortressSeasonMarkup(): string {
     // The season's own plan has no places of its own: the site's order stands for them.
     const places = fortPlans.planning ? resolvedPlaces(open) : {};
     colourPlaces(places);
-    const ours = alliancesStillHere(alliances).slice().sort((left, right) => left.sortOrder - right.sortOrder);
+    const ours = inAllianceOrder(alliancesStillHere(alliances));
     return seasonPlanPage({
       ...options, seasonNumber: shown, seasonStart, pencil: fortPlansBar(current),
       playedPhase: played.season === shown ? played.phase : null,
@@ -4545,7 +4542,8 @@ function tyrantRosterMarkup(): string {
       return { memberId: String(one.id), playerId: String(one.in_game_id), name: line?.player.name || String(one.in_game_name ?? ''),
         avatar: line?.player.avatar ?? null, power: line?.player.power ?? null };
     });
-  const lists = rosters.map(roster => ({ rosterId: String(roster.id), allianceId: String(roster.alliance_id), tag: allianceTagOf(roster.alliance_id),
+  const lists = inAllianceOrder(rosters, roster => allianceById(String(roster.alliance_id)) ??
+    { id: String(roster.alliance_id), tag: String(roster.alliance_id), sortOrder: 999, isMain: false, isStateAlliance: false, mainAllianceId: null } as Alliance).map(roster => ({ rosterId: String(roster.id), allianceId: String(roster.alliance_id), tag: allianceTagOf(roster.alliance_id),
     combatants: people(roster.id, 'joiner'), fillers: people(roster.id, 'filler') }));
   const choices = lists.map(list => ({ rosterId: list.rosterId, tag: list.tag,
     full: { joiner: list.combatants.length >= COMBATANT_PLACES, filler: list.fillers.length >= FILLER_PLACES } }));

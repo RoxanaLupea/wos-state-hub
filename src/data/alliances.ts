@@ -8,6 +8,8 @@ export interface Alliance {
   // One of the state's main alliances (Roxanne, 9 Dec: "Main are first 4"): its card shows every event time, a dash
   // where none is set yet.
   isMain: boolean;
+  // Plays as the state's alliance (Roxanne, 11 Dec: "ICE is marked as a state alliance"): first in every alliance list.
+  isStateAlliance: boolean;
   baseColor: string | null;
   secondColor: string | null;
   // The colour only this alliance has, from its logo, or null until it is set.
@@ -22,25 +24,55 @@ export interface Alliance {
 export async function loadAlliances(): Promise<Alliance[]> {
   const { data, error } = await database()
     .from('alliances')
-    .select('id, name, tag, main_alliance_id, base_color, second_color, accent_color, logo_file, sort_order, left_on, is_main')
+    .select('id, name, tag, main_alliance_id, base_color, second_color, accent_color, logo_file, sort_order, left_on, is_main, is_state_alliance')
     .eq('status', 'approved')
     .order('sort_order');
 
   if (error) throw new Error('Could not read the alliances: ' + error.message);
 
-  return (data ?? []).map(row => ({
+  return inAllianceOrder((data ?? []).map(row => ({
     id: row.id,
     name: row.name,
     tag: row.tag,
     mainAllianceId: row.main_alliance_id,
     isMain: row.is_main === true,
+    isStateAlliance: row.is_state_alliance === true,
     baseColor: row.base_color,
     secondColor: row.second_color,
     accentColor: row.accent_color,
     sortOrder: row.sort_order,
     logoFile: row.logo_file,
     leftOn: row.left_on
-  }));
+  })));
+}
+
+// The one order of every alliance list on the site (Roxanne, 11 Dec): "First are state alliances ... Then all the
+// main alliances, then academies, then those who are not even academies. This is how we are going to prioritize every
+// alliance list." Inside a group the alliances keep their sort order; academies follow their main alliances' order.
+function groupOf(alliance: Alliance): number {
+  if (alliance.isStateAlliance) return 0;
+  if (alliance.isMain) return 1;
+  if (alliance.mainAllianceId) return 2;
+  return 3;
+}
+
+export function inAllianceOrder<T>(items: T[], allianceOf: (item: T) => Alliance = item => item as unknown as Alliance): T[] {
+  const alliances = items.map(allianceOf);
+  const sortOrderOf = (id: string) =>
+    (alliances.find(one => one.id === id) ?? allianceById(id))?.sortOrder ?? Number.MAX_SAFE_INTEGER;
+  const placeOf = (alliance: Alliance) => [
+    groupOf(alliance),
+    alliance.mainAllianceId ? sortOrderOf(alliance.mainAllianceId) : 0,
+    alliance.sortOrder
+  ];
+  return items.slice().sort((left, right) => {
+    const one = placeOf(allianceOf(left));
+    const other = placeOf(allianceOf(right));
+    for (let index = 0; index < one.length; index++) {
+      if (one[index] !== other[index]) return one[index] - other[index];
+    }
+    return allianceOf(left).tag.localeCompare(allianceOf(right).tag);
+  });
 }
 
 // The alliances still in the state. An alliance that left keeps its name on past
