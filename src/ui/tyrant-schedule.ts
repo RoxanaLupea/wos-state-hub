@@ -89,8 +89,9 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
       '<p class="ts-bet"><span>' + mark + '1K</span>\u00d7 3<span class="ts-pay">' + right + mark + '10K</span><span class="ts-pay">' + wrong + mark + '500</span></p>' +
       // Champions' Eve: a part of the card, not folding; only its points fold, closed, with the site's points fold.
       '<div class="ts-part-title">Champions’ Eve</div>' +
+      '<div class="ts-chest"><img src="' + BASE + 'images/items/chief-chest.png" alt="Chief Chest"><div>' +
       '<div class="ts-key">Open your Chief Chests only in the state alliance, <em>before Saturday’s reset</em>.</div>' +
-      '<div class="ts-sub">Each chest adds 50 points to the alliance it is opened in, and those points raise the alliance’s healing in the battle.</div>' +
+      '<div class="ts-sub">Each chest adds 50 points to the alliance it is opened in, and those points raise the alliance’s healing in the battle.</div></div></div>' +
       // The game's tasks (her picture, 11 Dec 21:29): a chest for every 20,000 personal points.
       '<details class="points-list"><summary>Points (15)</summary>' +
         [['Gather 1,000 Meat in the Wilderness', '1'], ['Gather 1,000 Wood in the Wilderness', '1'], ['Gather 200 Coal in the Wilderness', '1'],

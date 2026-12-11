@@ -1254,7 +1254,8 @@
     "id": "lantern-of-blessings"
   },
   {
-    "id": "chief-chest"
+    "id": "chief-chest",
+    "imageFile": "items/chief-chest.png"
   },
   {
     "id": "alliance-preparation-points"
