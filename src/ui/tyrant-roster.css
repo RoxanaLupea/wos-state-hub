@@ -88,3 +88,5 @@
 .tr-tag-at .bt-pick { max-height: none; font-family: var(--font); letter-spacing: normal; text-transform: none; }
 .tr-alliance .tr-part { padding-bottom: 0.375rem; border-bottom: 1px solid color-mix(in srgb, var(--section) 55%, transparent); color: var(--section); }
 .tr-alliance .tr-part span { color: var(--text); }
+/* On a phone Line-up keeps the screen's edge like every other page (0.5rem, as Calendar and Fortress; her, 12 Dec 15:50). */
+@media (max-width: 999px) { .tyrant-roster { padding: 0 0.5rem; } }
