@@ -510,3 +510,22 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-part .ts-glyph { width: 1.75rem; height: 1.75rem; display: inline-flex; align-items: center; justify-content: center; color: var(--section); }
 .ts-part .ts-glyph svg { width: 1.25rem; height: 1.25rem; }
 .ts-part small { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
+
+/* 12 Dec 08:13: Next and Then on their own line above the step; the step's parts one under the other; the time and its
+   point lined up with the first part; the timer at the end of that line; ROUND in capitals. */
+.ts-brow { display: block; position: relative; padding: 0.375rem 0.5rem; }
+.ts-brow::before { display: none; }
+.ts-brow-parts { display: flex; flex-direction: column; gap: 0.375rem; }
+.ts-brow .ts-part { position: relative; display: flex; align-items: center; gap: 0.5rem; }
+.ts-brow .ts-part .ts-row-time { position: absolute; left: -5.75rem; top: 50%; transform: translateY(-50%); width: 2.75rem; text-align: right;
+  font-size: 0.75rem; font-weight: 800; color: var(--text-muted); }
+.ts-brow .ts-part:first-child::before { content: ''; position: absolute; left: -2.1875rem; top: 50%; transform: translateY(-50%); width: 0.375rem;
+  height: 0.375rem; border-radius: 50%; background: color-mix(in srgb, var(--section) 70%, transparent); }
+.ts-brow.ts-row-first .ts-part:first-child::before { display: none; }
+.ts-part-words { flex: 1; font-size: 0.875rem; font-weight: 700; }
+.ts-part-words small { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
+.ts-part-words small.ts-caps { text-transform: uppercase; letter-spacing: 0.08em; font-weight: 800; }
+.ts-step-word { margin-bottom: 0.25rem; font-size: 0.6875rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+.ts-step-next .ts-step-word { color: var(--section); }
+.ts-brow.ts-step-next .ts-part-words { font-size: 1rem; }
+.ts-brow.ts-step-current .ts-part .ts-row-time { color: var(--section); }

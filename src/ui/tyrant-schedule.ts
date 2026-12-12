@@ -165,31 +165,37 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // time, the Capital closing; three show at once and move along with the clock: the step happening now, lit and in the
   // present ("Capital open"), the next one in blue and bigger, then the one after; each with its time and point on the
   // line on the left, and a timer with the time left on the right.
-  // 11:00 and 11:05 first, the game's names (her rules screenshots); 11:00 is the card's own time, shown once.
-  const STEPS = [[660, [['prep', 'Battle Preparation Time', 'Battle Preparation Time', 'No teleport, attack, scout or garrison']]],
-    [665, [['prepEnd', 'Preparation Time ends', 'Preparation Time over']]]];
+  // Her words (12 Dec 08:13): Battle starts at 11:00, everyone teleported in at random (the wiki: cities "dropped there at
+  // random when the battlefield opens"); 11:05 Securing spots (her Discord instructions); then the Capital, each Spire
+  // round, the Escorts and the Dragonite deposits (the wiki's names). Each step: what happens, one under the other.
+  // [key, words before it happens, words once it has, line under it]
+  const STEPS = [[660, [['prep', 'Battle starts', 'Battle started', 'Everyone is teleported in at random.']]], [665, [['prepEnd', 'Securing spots', 'Securing spots', '']]]];
   for (let at = 720; at < 1020; at += 15) {
     const parts = [];
-    if (at === 720) parts.push(['capital', 'Capital opens', 'Capital open']);
-    if (at % 60 === 0) parts.push(['spires', `Spires open, round ${at / 60 - 11}`, `Spires open, round ${at / 60 - 11}`]);
-    if (at % 30 === 0) parts.push(['escorts', 'Escorts', 'Escorts']);
-    else parts.push(['dragonite', 'Dragonite Ores', 'Dragonite Ores']);
+    if (at === 720) parts.push(['capital', 'Capital opens', 'Capital open', '']);
+    if (at % 60 === 0) parts.push(['spires', 'Spires open', 'Spires open', `Round ${at / 60 - 11}`]);
+    if (at % 30 === 0) parts.push(['escorts', 'Escorts appear', 'Escorts out', '']);
+    else parts.push(['dragonite', 'Dragonite deposits appear', 'Dragonite deposits out', '']);
     STEPS.push([at, parts]);
   }
-  STEPS.push([1020, [['capital', 'Capital closes', 'Capital closed']]]);
+  STEPS.push([1020, [['capital', 'Capital closes', 'Capital closed', '']]]);
   const PICS = { prep: enter, prepEnd: move, capital: pic('capital'), spires: pic(ourSpire), escorts: pic('frostdragon-escort'), dragonite: pic('dragonite-ore-large') };
   const timerPath = 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 2M10 2h4';
   const currentIndex = STEPS.reduce((found, [at], index) => at <= battleMinute ? index : found, -1);
   const firstShown = Math.max(0, Math.min(currentIndex, STEPS.length - 3));
   const shown = STEPS.slice(firstShown, firstShown + 3);
+  // The step happening now lit; then Next and Then, each word on its own line above its step; the time lines up with the
+  // step's first line, the timer at the end of that line.
   const battleRows = shown.map(([at, parts]) => {
     const index = STEPS.findIndex(([when]) => when === at);
-    const kind = index === currentIndex ? 'ts-step-current' : index === currentIndex + 1 ? 'ts-step-next' : '';
-    const words = parts.map(([key, future, present, note]) => `<span class="ts-part">${PICS[key]}<span>${index <= currentIndex ? present : future}` +
-      `${note ? `<small>${note}</small>` : ''}</span></span>`).join('');
+    const kind = index === currentIndex ? 'ts-step-current' : index === currentIndex + 1 ? 'ts-step-next' : index === currentIndex + 2 ? 'ts-step-then' : '';
+    const label = kind === 'ts-step-next' ? 'Next' : kind === 'ts-step-then' ? 'Then' : '';
     const timer = index > currentIndex && battleDayNow ? `<span class="ts-timer">${lineIcon(timerPath)}${left(at - battleMinute)}</span>` : '';
-    return `<div class="ts-row ts-brow ${kind}${at === 660 ? ' ts-row-first' : ''}">${at === 660 ? '' : `<span class="ts-row-time">${timeOf(at)}</span>`}` +
-      (kind === 'ts-step-next' ? '<span class="ts-next-word">Next</span>' : '') + `<div class="ts-brow-parts">${words}</div>${timer}</div>`;
+    const lines = parts.map(([key, future, present, under], line) => `<div class="ts-part">` +
+      (line === 0 && at !== 660 ? `<span class="ts-row-time">${timeOf(at)}</span>` : '') + PICS[key] +
+      `<span class="ts-part-words">${index <= currentIndex ? present : future}${under ? `<small${key === 'spires' ? ' class="ts-caps"' : ''}>${under}</small>` : ''}</span>` +
+      (line === 0 ? timer : '') + '</div>').join('');
+    return `<div class="ts-brow ${kind}${at === 660 ? ' ts-row-first' : ''}">${label ? `<div class="ts-step-word">${label}</div>` : ''}<div class="ts-brow-parts">${lines}</div></div>`;
   }).join('');
   const battleBody = `<div class="ts-rows ts-brows">${battleRows}</div>`;
   const before = '<div class="ts-line ts-ends">' +
