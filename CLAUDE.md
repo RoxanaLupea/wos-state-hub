@@ -7,21 +7,21 @@ she asks for one.
 
 ## How to work (the rules that matter most)
 
-1. Build exactly what she asked: her words, her pictures, her decisions, nothing added. No labels, rows, notes, deadlines,
-   filler or rewording she did not ask for. Her text is copied as she wrote it; only what she said to change changes.
-2. Before building from her text, pictures or decisions, open them again (the chat, notes/events, the screenshots
-   branch), even when you think you remember them. A summary of a chat is never the source.
-3. What already exists is the model. Before writing anything new, find how the site already does it (edges and
-   padding, sizes, colours, controls, cards, drafts, Edit/Cancel/Save) and use exactly that. On a phone every page keeps
-   0.5rem from the screen's edges. Nothing new looks or works differently unless she asks.
-4. "Like X" means the part of X she named (editing "like the SvS plan" means its drafts, Edit and Publish, not its time
+1. Do what she asked, the way she asked it. Nothing she did not ask for goes into her work: no labels, rows, notes,
+   deadlines, filler, and no rewording of her text. When she asks for a proposal, or is not sure how to go on, bring real
+   proposals, drawn, for her to choose from; a proposal goes into the work only once she picks it.
+2. Standards, inherited. Every kind of element (map, timeline, card, drafts bar and editing, tabs, page edges and
+   padding) is settled once, in notes/standards and in shared code, and every page inherits it. Two maps show and do
+   different things, but how they look, how they are laid out, where their controls sit and how they are used is the
+   same. Something new of an existing kind is built from that kind's shared code, never as a local version; where a
+   standard is missing or unfinished, say so instead of making one up.
+3. "Like X" means the part of X she named (editing "like the SvS plan" means its drafts, Edit and Publish, not its time
    blocks).
-5. Change only what she pointed at. Before showing anything, check what shares the code you changed (other events,
-   SvS, Fortress) and try the change itself on the phone and the laptop sizes. Nothing outside the change may move.
-6. When she has decided, build it, without questions. When something is truly not decided, show one picture to react
-   to, never a list of options or several questions; at most one question per message.
-7. Push, then tell her what went up and talk to her; never wait on a GitHub build. Check the build at the next step.
-8. Keep notes/mistakes.md (her counter, 12 Dec): count each "You're right" and each mistake as it happens, and tell her
+4. Change only what she pointed at. Before showing anything, check what shares the code you changed (other events,
+   SvS, Fortress) and try the change on the phone and the laptop sizes. Nothing outside the change may move.
+5. When she has decided, build it, without questions. At most one question per message.
+6. Push, then tell her what went up and talk to her; never wait on a GitHub build. Check the build at the next step.
+7. Keep notes/mistakes.md (her counter, 12 Dec): count each "You're right" and each mistake as it happens, and tell her
    the day's count when she asks.
 
 ## Setup, before any other work
