@@ -182,7 +182,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   }
   CYCLE.push([1020, line('capital', 'Capital closes')]);
   // A row of the card: its time and point on the line (none for the card's own 11:00), Next or Then above it.
-  const brow = (at, body, kind = '', word = '', timer = '') => `<div class="ts-brow ${kind}">${word ? `<div class="ts-step-word">${word}</div>` : ''}` +
+  const brow = (at, body, kind = '', word = '', timer = '') => `<div class="ts-brow ${kind}${timer && at !== null && at - battleMinute <= 3 ? ' ts-soon' : ''}">${word ? `<div class="ts-step-word">${word}</div>` : ''}` +
     `<div class="ts-brow-parts">${at === null ? '' : `<span class="ts-row-time">${timeOf(at)}</span>`}${body}${timer}</div></div>`;
   const nowMs = nowMinute * 60000;
   const countdown = at => `<span class="ts-timer">${lineIcon(timerPath)}<span data-ts-countdown="${(startMinute + 6 * DAY + at) * 60000}"` +

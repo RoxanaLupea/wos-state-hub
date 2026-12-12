@@ -6634,6 +6634,8 @@ function startListening(): void {
         const seconds = Math.max(0, Math.round((Number(element.dataset.tsCountdown) - pageNow) / 1000));
         const hours = Math.floor(seconds / 3600), minutes = Math.floor(seconds % 3600 / 60), rest = seconds % 60;
         element.textContent = hours ? `${hours}h ${minutes}m ${rest}s` : `${minutes}m ${rest}s`;
+        // The last 3 minutes: the row is lit, so the next action gets announced (her, 12 Dec 08:22).
+        element.closest('.ts-brow')?.classList.toggle('ts-soon', seconds <= 180);
       }
     }, 1000);
     void startedAt;
