@@ -70,6 +70,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     const window = PHASE_WINDOWS[name]; if (window && within(window[0], window[1])) now = true;
     // Started: a countdown to its end in place of its length (Eve of battle's end is the battle's start).
     if (window && within(window[0], window[1])) length = left(startMinute + window[1] - nowMinute);
+    if (extra.includes('ts-battle')) now = false;
     return `<section class="ts-phase${now ? ' ts-now' : ''} ${extra}${body || more ? '' : ' ts-bare'}"><div class="ts-when">${when}</div>` +
       `<h3>${name}${length ? `<span>${length}</span>` : ''}${more ? chevron : ''}</h3>${body}${more ? `<div class="ts-more">${more}</div>` : ''}</section>`; };
   const glyph = path => `<span class="ts-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`;
@@ -152,18 +153,34 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     ['dragonite', pic('dragonite-ore-large'), 'Dragonite Ores', 'Every 30 minutes, 15 minutes after the Escorts.']];
   const battleDayNow = battleMinute >= 0 && battleMinute < 1080;
   const kindRow = ([, picture, name, how]) => `<div class="ts-kind">${picture}<div class="ts-kind-text"><strong>${name}</strong><small>${how}</small></div></div>`;
-  const battleBody = '<div class="ts-kinds">' + KINDS.map(kindRow).join('') + '</div>';
-  // On the line, in time order (her, 12 Dec 07:55: a timeline): the Capital opening and closing, and during the battle
-  // the next thing and the one after it, each at its time, with its countdown as the biggest thing on it.
-  const NAMES = { spires: [ourSpire, 'Spires open'], escorts: ['frostdragon-escort', 'Escorts'], dragonite: ['dragonite-ore-large', 'Dragonite Ores'] };
-  const upcoming = [];
-  [['spires', SPIRE_TIMES], ['escorts', ESCORT_TIMES], ['dragonite', DRAGONITE_TIMES]].forEach(([key, times]) =>
-    times.forEach(at => { if (at > battleMinute) upcoming.push([at, key]); }));
-  const nextTimes = battleDayNow ? Array.from(new Set(upcoming.map(([at]) => at))).sort((one, two) => one - two).slice(0, 2) : [];
-  const points = [[720, item(pic('capital'), 'Capital opens')], [1020, item(pic('capital'), 'Capital closes')],
-    ...nextTimes.map(at => [at, upcoming.filter(([when]) => when === at).map(([, key]) => item(pic(NAMES[key][0]), NAMES[key][1])).join('') +
-      `<b class="ts-count">in ${left(at - battleMinute)}</b>`])].sort((one, two) => one[0] - two[0]);
-  const battlePoints = points.map(([at, items]) => step(timeOf(at), items)).join('');
+  // The battle's full list of steps from 12:00 (her, 12 Dec 08:00): every Spire opening, every Escort and Dragonite Ores
+  // time, the Capital closing; three show at once and move along with the clock: the step happening now, lit and in the
+  // present ("Capital open"), the next one in blue and bigger, then the one after; each with its time and point on the
+  // line on the left, and a timer with the time left on the right.
+  const STEPS = [];
+  for (let at = 720; at < 1020; at += 15) {
+    const parts = [];
+    if (at === 720) parts.push(['capital', 'Capital opens', 'Capital open']);
+    if (at % 60 === 0) parts.push(['spires', `Spires open, round ${at / 60 - 11}`, `Spires open, round ${at / 60 - 11}`]);
+    if (at % 30 === 0) parts.push(['escorts', 'Escorts', 'Escorts']);
+    else parts.push(['dragonite', 'Dragonite Ores', 'Dragonite Ores']);
+    STEPS.push([at, parts]);
+  }
+  STEPS.push([1020, [['capital', 'Capital closes', 'Capital closed']]]);
+  const PICS = { capital: pic('capital'), spires: pic(ourSpire), escorts: pic('frostdragon-escort'), dragonite: pic('dragonite-ore-large') };
+  const timerPath = 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 2M10 2h4';
+  const currentIndex = STEPS.reduce((found, [at], index) => at <= battleMinute ? index : found, -1);
+  const firstShown = Math.max(0, Math.min(currentIndex, STEPS.length - 3));
+  const shown = STEPS.slice(firstShown, firstShown + 3);
+  const battleRows = shown.map(([at, parts]) => {
+    const index = STEPS.findIndex(([when]) => when === at);
+    const kind = index === currentIndex ? 'ts-step-current' : index === currentIndex + 1 ? 'ts-step-next' : '';
+    const words = parts.map(([key, future, present]) => `<span class="ts-part">${PICS[key]}<span>${index <= currentIndex ? present : future}</span></span>`).join('');
+    const timer = index > currentIndex && battleDayNow ? `<span class="ts-timer">${lineIcon(timerPath)}${left(at - battleMinute)}</span>` : '';
+    return `<div class="ts-row ts-brow ${kind}"><span class="ts-row-time">${timeOf(at)}</span>` +
+      (kind === 'ts-step-next' ? '<span class="ts-next-word">Next</span>' : '') + `<div class="ts-brow-parts">${words}</div>${timer}</div>`;
+  }).join('');
+  const battleBody = `<div class="ts-rows ts-brows">${battleRows}</div>`;
   const before = '<div class="ts-line ts-ends">' +
     // Phase texts from the game's rules (her screenshots, 11 Dec), as short as she asked (12 Dec).
     phase(when(0, 0), 'Alliance sign-up', '2 days', `<div class="ts-key">Join ${joinWords} ${reset('Tuesday')}.</div>`) +
@@ -174,9 +191,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     `<section class="ts-phase ts-follow"><h3>Chief Chests</h3>${chests}` +
       levelNow(chestLevel) + '</section>' +
     phase(when(4, 0), 'Eve of battle', '2 days 11 h', `<div class="ts-chestline ts-chestnote"><img src="${BASE}images/items/chief-chest.png" alt=""><span>Open your Chief Chests in ${joinWords}.</span></div>`, false, 'ts-card') +
-    phase(when(6, 660), 'Battle', '7 hours', battleBody) +
-    // The Capital opens first; the Spires, Escorts and Dragonite Ores come after it, so they sit in its card.
-    battlePoints +
+    phase(when(6, 660), 'Battle', '7 hours', battleBody, false, 'ts-battle') +
     phase(when(6, 1080), 'Rearmament', '2 days 7 h', `<div class="ts-buffs">${healingBuffs}</div>`) +
     '<div class="ts-cap">' + when(9, 60) + '</div></div>';
   // Battle day (her, 12 Dec: "on battle day we only see the battle, the view swaps"): from Sunday 00:00 until Rearmament,
@@ -259,7 +274,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // What the battlefield gives (WoSTools): Escorts every 30 minutes, the Ores 15 minutes after them; the skills' own
   // "every" timer and their Dragonite picture.
   const every = minutes => `<span class="ts-every">${lineIcon(cooldownPath)}${minutes}m</span>`;
-  const battlefield = card('Battlefield',
+  const battlefield = card('Battlefield', item(pic(ourSpire), 'Spires', 'Open every hour from 12:00 UTC, for 30 minutes.') +
     item(pic('frostdragon-escort'), 'Escorts', '', every(30) + value('dragonite-ore-large', '300', 'Dragonite') + value('', '30K', 'points')) +
     item(pic('dragonite-ore-large'), 'Dragonite Ores', '', every(30) + value('dragonite-ore-small', '600', 'Lv. 1') + value('dragonite-ore-large', '1,200', 'Lv. 2')));
   const skillsCard = () => card('Crystal Skills', SKILL_RING, 'ts-skills-card');
