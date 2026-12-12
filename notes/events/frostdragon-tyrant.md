@@ -95,3 +95,5 @@ Follows notes/standards/. This file holds only what is particular to this event.
   with an Edit in the card; everyone sees the picked answers selected; saved.
 - Battlefield card is bad: write Escorts and Dragonite properly; she will find the Dragonite picture.
 - Rearmament leaves Info (it is on the Rearmament card). Crystal Skills is its own card.
+- Laptop (12 Dec 06:11): the Schedule's map tiny in a corner is "a problem for another time". Info: all the cards on
+  the page, spread over the columns; never empty columns while cards run off the bottom.
