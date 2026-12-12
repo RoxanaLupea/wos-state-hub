@@ -1006,7 +1006,7 @@ export function tyrantMapMarkup(context: BattleContext): TyrantMapView {
   // Our place decides the Spire the timeline shows: the first of our alliances, in the site's order, placed on a building.
   const ourPlace = context.alliances.map(one => places.find(place => place.tag === one.tag && place.building)).find(Boolean);
   const ask = asking && asking.part === 'tyrant-map' ? askMarkup(asking.question, asking.yes) : '';
-  return { bar: draftsBar(view, 'No map yet.'), ask, places, editing: view.editing, pick, ourBuilding: ourPlace?.building ?? null };
+  return { bar: draftsBar(view, ''), ask, places, editing: view.editing, pick, ourBuilding: ourPlace?.building ?? null };
 }
 
 function tyrantChoose(draft: BattleDraft, pick: string, value: string): void {

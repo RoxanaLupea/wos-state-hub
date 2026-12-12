@@ -729,7 +729,7 @@ export async function exportMap(options: BattleMapOptions): Promise<void> {
 // on the left, the map on the right, always there, empty until one is published.
 export function battleMapPage(options: BattleMapOptions): string {
   const rules = rulesMarkup(options.rules, options.ourState, options.theirState, options.openPick);
-  const bar = draftsBar(options.map, 'No battle map yet.');
+  const bar = draftsBar(options.map, '');
   const content = contentOf(options.map) ?? {};
   const editing = options.map.editing && Boolean(openDraftOf(options.map));
   const data = mapOf(content, options.allianceColour, options.theirState, options.ourState);

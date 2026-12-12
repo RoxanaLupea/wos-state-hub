@@ -187,14 +187,18 @@ export function draftsBar(view: PartView, nothingWord: string): string {
   if (view.loading) return '<p class="work-empty">Loading…</p>';
   if (!view.canEdit) {
     if (view.published) return '';
+    // A map says nothing above itself when nothing is drawn yet (her, 12 Dec: "remove that garbage that says no map yet").
+    if (!view.workStarted && !nothingWord) return '';
     return `<p class="work-empty bt-wip">${view.workStarted ? 'Work in progress.' : escapeForPage(nothingWord)}</p>`;
   }
   const part = view.part;
   const drafts = view.drafts.filter(one => one.part === part);
   const open = openDraftOf(view);
+  // No draft yet: Edit, which makes the first draft and opens it for editing (her, 12 Dec: "It should be an edit button,
+  // and an edit button creates the first draft").
+  const editNew = `<button type="button" class="edit-button" data-bt="new|${part}|">${EDIT_ICON}<span><span class="words">Edit</span></span></button>`;
   if (!open && !view.published && drafts.length === 0) {
-    return `<div class="bt-drafts"><button type="button" class="text-input fp-draft-pick" data-bt="new|${part}|">+ New draft</button>` +
-      `<p class="work-empty">${escapeForPage(nothingWord)}</p></div>`;
+    return `<div class="bt-drafts"><div class="bt-draft-acts">${editNew}</div></div>`;
   }
   const listKey = 'drafts-' + part;
   const listOpen = view.openPick === listKey;
@@ -219,6 +223,9 @@ export function draftsBar(view: PartView, nothingWord: string): string {
     // Cancel puts the draft back as it was when Edit was pressed (her, 3 Dec: "I should be able to cancel all my changes").
     actions.push(`<button type="button" class="quiet-word cancel" data-bt="cancel|${part}|">${CANCEL_ICON}<span class="words">Cancel</span></button>`);
     actions.push(`<button type="button" class="quiet-word confirm" data-bt="save|${part}|">${SAVE_ICON}<span class="words">Save</span></button>`);
+  } else if (!open && drafts.length === 0) {
+    // Only what is published: Edit makes the first draft from it.
+    actions.push(editNew);
   } else if (open) {
     actions.push(`<button type="button" class="edit-button" data-bt="edit|${part}|">${EDIT_ICON}<span><span class="words">Edit</span></span></button>`);
     if (open.createdBy === view.userId) {

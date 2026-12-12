@@ -1401,6 +1401,8 @@ function fortPlansClick(target: HTMLElement): boolean {
     for (const draft of fortPlans.drafts ?? []) copy.set(draft.id, JSON.parse(JSON.stringify({ content: draft.content, places: draft.places })));
     fortPlans.renamed.clear();
     Object.assign(fortPlans, { planning: true, season: fortPlans.season ?? current, snapshot: copy });
+    // No draft yet: Edit makes the first one (her, 12 Dec: "an edit button creates the first draft").
+    if (!(fortPlans.drafts ?? []).length) startNewFortDraft();
   }
   if (action === 'season') fortPlans.season = Number(first);
   if (action === 'open') fortPlans.open = fortPlans.open === Number(first) ? null : Number(first);
