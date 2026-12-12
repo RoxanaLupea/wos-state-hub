@@ -35,7 +35,7 @@ import {
 } from './ui/invites-page.ts';
 import { setCurrentPlayers, currentName, currentAvatar } from './data/current-players.ts';
 import { handlePlayerSearchInput, handlePlayerSearchClick, forgetPlayerSearch, type FoundPlayer, type PlayerSources } from './ui/player-search.ts';
-import { allianceTagPill, TICK } from './ui/invite-row.ts';
+import { ADD_ICON, allianceTagPill, TICK } from './ui/invite-row.ts';
 import svsSeed from '../seed/svs-results.json';
 import sunfireSeed from '../seed/sunfire-results.json';
 import { layoutPredictions } from './ui/layout-predictions.ts';
@@ -4710,13 +4710,17 @@ function tyrantRosterControls(): string {
   const run = tyrantRun();
   if (!run) return '';
   const qualified = tyrantQualified(run.battleDate);
-  const facts = qualifyingFacts(qualified.last, qualified.now, managesBattles(person));
+  // Sign-up ends two days after the run starts.
+  const signUpOver = nowMinute() >= (tyrantRunNow()?.start ?? 0) + 2 * MINUTES_PER_DAY;
+  const facts = qualifyingFacts(qualified.last, qualified.now, managesBattles(person), signUpOver);
   if (!managesBattles(person)) return facts;
   const adding = workChoices.get('tyrant-adding') === 'yes';
   const free = alliancesStillHere(alliances).filter(one => !run.rosters.some(roster => roster.alliance_id === one.id));
   const list = adding ? wordChoice('data-tyrant-new-alliance', 'Alliance to add', free.map(one => [one.id, one.tag] as [string, string]), '') : '';
-  return `<div class="tr-controls">${facts}<button type="button" class="quiet-word" data-tyrant="adding">` +
-    `<span class="words">${adding ? 'Cancel' : '+ Alliance'}</span></button>${list}</div>`;
+  // Add as the site's Add (her, 11 Dec: "Add as the site's add icon, never + Alliance").
+  const add = adding ? `<button type="button" class="quiet-word" data-tyrant="adding"><span class="words">Cancel</span></button>`
+    : `<button type="button" class="edit-button" data-tyrant="adding">${ADD_ICON}<span><span class="words">Add</span></span></button>`;
+  return `<div class="tr-controls">${facts}${add}${list}</div>`;
 }
 
 // SvS's Attendance: the castle being asked about, or the last one until the next Matchmaking.

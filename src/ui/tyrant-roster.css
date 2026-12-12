@@ -90,3 +90,8 @@
 .tr-alliance .tr-part span { color: var(--text); }
 /* On a phone Line-up keeps the screen's edge like every other page (0.5rem, as Calendar and Fortress; her, 12 Dec 15:50). */
 @media (max-width: 999px) { .tyrant-roster { padding: 0 0.5rem; } }
+
+/* Line-up's cards in the timeline's card look, like every card on Tyrant (her, 12 Dec 18:28). */
+.tyrant-roster .tr-card.glass { border: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--section) 6%, rgba(255,255,255,0.03)); }
+.tr-controls .tr-qualified { width: 4.5rem; text-align: center; }

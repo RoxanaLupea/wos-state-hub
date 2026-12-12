@@ -80,18 +80,24 @@ function allianceCard(alliance: AllianceRoster, options: TyrantRosterOptions): s
 
 // The run's qualifying power, in the row under the top bar: the last alliance that qualified the time before, and
 // this time once it is known (typed by those who pick).
-export function qualifyingFacts(lastQualified: number | null, thisQualified: number | null, mayEdit: boolean): string {
-  const thisTime = mayEdit
-    ? `<label class="tr-fact">This time<input type="text" inputmode="numeric" class="svs-field tr-qualified" data-tyrant-qualified` +
-      ` value="${thisQualified !== null ? escapeForPage(shortNumber(thisQualified)) : ''}" placeholder="–"></label>`
-    : thisQualified !== null ? `<span class="tr-fact">This time<b>${escapeForPage(shortNumber(thisQualified))}</b></span>` : '';
-  return `<div class="tr-facts"><span class="tr-fact">Last qualified<b>${lastQualified !== null ? escapeForPage(shortNumber(lastQualified)) : '–'}</b></span>${thisTime}</div>`;
+// The power to qualify, one number beside Add, never on the cards (her, 11 Dec 19:49-19:55): last time's until sign-up
+// ends, then this time's, set by the battle managers. No "Last qualified" or "This time" words.
+export function qualifyingFacts(lastQualified: number | null, thisQualified: number | null, mayEdit: boolean, signUpOver: boolean): string {
+  if (!signUpOver) {
+    return lastQualified !== null ? `<span class="tr-fact" title="Power to qualify, last time"><b>${escapeForPage(shortNumber(lastQualified))}</b></span>` : '';
+  }
+  if (mayEdit) {
+    return `<input type="text" inputmode="numeric" class="svs-field tr-qualified" data-tyrant-qualified title="Power to qualify"` +
+      ` value="${thisQualified !== null ? escapeForPage(shortNumber(thisQualified)) : ''}"` +
+      ` placeholder="${lastQualified !== null ? escapeForPage(shortNumber(lastQualified)) : '–'}">`;
+  }
+  return thisQualified !== null ? `<span class="tr-fact" title="Power to qualify"><b>${escapeForPage(shortNumber(thisQualified))}</b></span>` : '';
 }
 
 export function tyrantRosterPage(options: TyrantRosterOptions): string {
   const attendance = `<section class="tr-card tr-attendance glass">${options.attendanceHtml}</section>`;
   const lists = options.alliances.length ? options.alliances.map(one => allianceCard(one, options)).join('')
-    : `<section class="tr-card glass"><p class="tr-empty">${options.mayEdit ? 'Add the alliances that play with + Alliance.' : 'No alliance is picked yet.'}</p></section>`;
+    : `<section class="tr-card glass"><p class="tr-empty">${options.mayEdit ? 'Add the alliances that play.' : 'No alliance is picked yet.'}</p></section>`;
   // One alliance takes the room of two, its lists on two halves (Roxanne, 11 Dec).
   const single = options.alliances.length === 1 ? ' tr-single' : '';
   // On the phone, Attendance and the line-up are small tabs under the page's tabs (her, 12 Dec 18:17).

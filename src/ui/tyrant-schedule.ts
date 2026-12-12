@@ -360,7 +360,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const battlefield = card('Battlefield', '<div class="ts-field">' +
     fieldRow(pic(ourSpire), 'Spires', 'Open every hour from 12:00 UTC, for 30 minutes.') +
     fieldRow(pic('frostdragon-escort'), 'Escorts', 'Every 30 minutes from 12:00 UTC. Fought alone.',
-      gives('300', 'Dragonite') + gives('30,000', 'Personal Points')) +
+      gives('300', '', pic('dragonite-ore-large')) + gives('30,000', 'Personal Points')) +
     fieldRow(pic('dragonite-ore-large'), 'Dragonite Ores', 'Every 30 minutes from 12:15 UTC. Can be attacked and taken.',
       gives('600', 'Lv. 1', pic('dragonite-ore-small')) + gives('1,200', 'Lv. 2', pic('dragonite-ore-large'))) + '</div>');
   // Rearmament: the infirmary rule from her rules screenshots and the two bonuses, as on the timeline.
