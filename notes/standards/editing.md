@@ -17,3 +17,11 @@ Applies to every event and page. A page or event never draws this element anothe
 - "When we edit from the phone, the time, make sure the : are there and we insert the
   number only" (25 Nov). Built: a time held takes digits only and keeps its colons, each
   digit coming in from the right as on a timer (SvS Battle and Sunfire Castle).
+
+## Drafts (her, 12 Dec)
+
+Every draft anywhere on the site, now and later, follows one rule: "Whenever we have a draft, it has to be like that.
+Everywhere."
+- A new draft is named Draft 1, Draft 2, Draft 3: the first number not taken. No maker's name ("Doesn't have to have my
+  name ... It's much shorter too"). Code: src/ui/draft-names.ts, used by battle drafts (SvS, Tyrant map) and Fortress.
+- Every draft can be renamed: its name typed in place while editing, written by Save.
