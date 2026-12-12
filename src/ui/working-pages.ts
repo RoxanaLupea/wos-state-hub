@@ -188,11 +188,11 @@ export function availabilityPage(context: WorkContext): string {
 const MEMBER_ROLES: [string, string][] = [['joiner', 'Joiner'], ['filler', 'Filler'], ['sub', 'Substitute']];
 
 export function rosterPage(context: WorkContext): string {
-  if (!context.run) return page([workSection('Roster', '<p class="work-empty">No event is coming up.</p>')]);
+  if (!context.run) return page([workSection('Line-up', '<p class="work-empty">No event is coming up.</p>')]);
   const run = context.run;
   const rosters = context.rowsOf('rosters');
   const members = context.rowsOf('roster_members');
-  if (!rosters || !members) return page([workSection('Roster', LOADING)]);
+  if (!rosters || !members) return page([workSection('Line-up', LOADING)]);
   const canEdit = context.isAdmin || context.managesBattles;
 
   const ofRun = rosters.filter(one => one.event_type_id === run.eventTypeId && one.event_date === run.date);
