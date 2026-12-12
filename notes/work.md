@@ -7,8 +7,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 
 1. Every page on the 18 columns (notes/standards/layout.md), the most natural move for each page we have; pages with
    no content are hidden until they have some. Already on the 18: Calendar, Fortress, Transfers, SvS, Tyrant, State
-   Alliances, My alliance Times, the player profile. Fortress Phase: check whether it keeps its proportions (an old
-   fix of 7 Dec sits on branch site-scale, made before the 18 columns).
+   Alliances, My alliance Times, the player profile. Fortress Phase keeps its proportions on the small laptop, her
+   laptop and the monitor (checked 12 Dec; the old fix on branch site-scale is not needed).
 2. Frostdragon Tyrant, live (released 12 Dec 19:15): tabs Overview / Line-up / Info; on the phone each with small tabs
    (Timeline, Instructions, Setups and map; Attendance, Line-up; Champions' Eve, Prediction, Rearmament). A Test box by the
    tabs shows the test slider. Detail in notes/events/frostdragon-tyrant.md. Open: icons (she says which go where); which
