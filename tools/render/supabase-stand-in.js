@@ -259,9 +259,24 @@ async function rpc(name, args) {
     row[args.troop] = args.level;
     return { data: null, error: null };
   }
+  // Battle drafts (supabase/battle-drafts.sql): a new draft, and one element of it set or removed.
+  if (name === 'start_battle_draft') {
+    tables.battle_drafts = tables.battle_drafts ?? [];
+    const id = tables.battle_drafts.reduce((most, one) => Math.max(most, one.id), 0) + 1;
+    tables.battle_drafts.push({ id, battle_date: args.battle, part: args.which, title: args.draft_title ?? '', is_shared: Boolean(args.shared),
+      content: {}, created_by: auth.userId ?? null, created_at: new Date().toISOString() });
+    return { data: id, error: null };
+  }
+  if (name === 'set_battle_draft_entry') {
+    const draft = (tables.battle_drafts ?? []).find(one => one.id === args.draft);
+    if (draft) { draft.content = { ...draft.content }; if (args.entry_value === null) delete draft.content[args.entry]; else draft.content[args.entry] = args.entry_value; }
+    return { data: null, error: null };
+  }
   return { data: null, error: { message: 'The stand-in has no function ' + name } };
 }
 
 export function createClient() {
-  return { from: query, auth, rpc };
+  // Live changes from others never come in a render: a channel that does nothing.
+  const channel = () => ({ on() { return this; }, subscribe() { return this; }, unsubscribe() {} });
+  return { from: query, auth, rpc, channel, removeChannel() {} };
 }
