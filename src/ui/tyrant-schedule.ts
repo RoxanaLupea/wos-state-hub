@@ -430,8 +430,8 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const instructions = '<div class="ts-col ts-guide"><div class="ts-colhead">Instructions</div>' +
     (map?.plan ? `${map.plan.ask}<div class="bt-page ts-planwork${map.plan.editing ? ' editing' : ''}">${map.plan.bar}${target}${allies}${map.plan.sections}</div>` : '') + '</div>';
   const setups = map?.plan?.setups ? `<div class="bt-page ts-setups${map.plan.editing ? ' editing' : ''}">${map.plan.setups}</div>` : '';
-  // The map's own code closes its column: the setups go in just before that last closing.
-  const page = `<div class="ts-page">${schedule}${instructions}<div class="ts-col ts-sidecol ts-mapside">${mapCol.replace(/<\/div>$/, setups + '</div>')}</div>`;
+  // Attack and Defence at the top of the map's column, above the map (her, 12 Dec 14:35).
+  const page = `<div class="ts-page">${schedule}${instructions}<div class="ts-col ts-sidecol ts-mapside">${setups}${mapCol}</div>`;
   return page;
 }
 
