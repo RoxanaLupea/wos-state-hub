@@ -6,6 +6,9 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 ## In progress
 
+- Frostdragon Tyrant (12 Dec 13:55, her "put them on the preview"): branch tyrant-tabs merged into preview, not live: tabs
+  Schedule / Line-up / Info, her timeline (08:53 version), editable instructions (part 'tyrant-plan', DB allowed 13:41).
+  Map fix live: Cancel undoes placements in a draft just made by Edit.
 - The preview (her, 8 Dec, on her "yes"): the site's address + /preview/, from the preview branch; site changes go
   there first and reach users only when she says to release (CLAUDE.md, "The preview and releasing"). Set up 8 Dec.
   The preview has a small "PREVIEW" tab above the logo (her yes, 8 Dec; only the preview shows it): on the preview
