@@ -983,3 +983,10 @@
   .page[data-section="transfers"] .inv[data-invites-page] .tstat .sc > b { order: 2; color: var(--text, #e8ecf4) !important; font-size: 1.5rem; }
   .page[data-section="transfers"] .inv[data-invites-page] .tstat .sc > .stc { order: 1; }
 }
+
+/* The phone's grid (her, 12 Dec 20:11): a long alliance name in the last column is cut with an ellipsis instead of
+   running past the screen's 8px edge. */
+@media (max-width: 999px) {
+  .inv .ic .side .con { min-width: 0; max-width: 100%; }
+  .inv .ic .side .con > .tag, .inv .ic .side .con > .via { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}

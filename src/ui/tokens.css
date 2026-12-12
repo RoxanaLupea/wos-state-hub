@@ -125,6 +125,18 @@ html { font-size: 1rem; } /* size rule */
   }
 }
 
+/* The phone's grid (Roxanne, 12 Dec 20:09: "8 it is"; 20:11: "create the grid, and then if the grid is 8 pixels,
+   everything falls into those 8 pixels"): 4 columns, 0.5rem at each edge and between columns. The page holds the edge
+   (layout.css); a span of n columns is calc(var(--column) * n + var(--gutter) * (n - 1)), as on a computer. */
+@media (max-width: 999px) {
+  :root {
+    --edge: 0.5rem;
+    --gutter: 0.5rem;
+    --column: calc((100vw - 2 * var(--edge) - 3 * var(--gutter)) / 4);
+    --container: calc(100vw - 2 * var(--edge));
+  }
+}
+
 /* The 18 columns (Roxanne, 8 Dec, from pictures: "1+12+4+1"): the columns run across the whole window, one for each
    edge, 12 for the main area and 4 for the side panel. Every page on a computer (her, 12 Dec: "put everything on the
    grid"); first approved on the Calendar, Fortress, State's Alliances, the player's profile, Transfers and SvS (10 Dec). */

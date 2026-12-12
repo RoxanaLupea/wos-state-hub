@@ -573,3 +573,8 @@
 /* A picture or a name that opens a player's profile (profileOpener): a button that looks like what it holds. */
 .opens-profile { padding: 0; border: none; background: none; font: inherit; color: inherit; text-align: left;
   cursor: pointer; min-width: 0; -webkit-tap-highlight-color: transparent; }
+
+/* The phone's grid (her, 12 Dec 20:11): the profile's content sits on the page's 8px edge, with no edge of its own. */
+@media (max-width: 999px) {
+  .pp { --edge: 0rem; }
+}

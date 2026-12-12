@@ -12,7 +12,7 @@
    side, each scrolling in its own box so the window itself never scrolls. */
 
 .calendar-layout { display: flex; flex-direction: column; gap: 1rem; }
-.calendar-panel { margin: 0 0.5rem; padding: 0.625rem 0.25rem 0.25rem; flex: none; }
+.calendar-panel { margin: 0; padding: 0.625rem 0.25rem 0.25rem; flex: none; }
 .side-column { display: flex; flex-direction: column; gap: 0.75rem; }
 @media (min-width: 1000px) {
   .calendar-layout { flex-direction: row; align-items: flex-start; }
@@ -33,6 +33,14 @@
 @media (min-width: 1000px) {
   .page[data-section="calendar"] > .toolbar { width: var(--main-area); margin-right: 0; }
 }
+/* The phone: the page holds the grid's edge, so every page's content starts and ends 0.5rem from the screen. The
+   page's own wrappers add no side space of their own (they had 0 to 16px); the rows of tabs keep theirs. */
+@media (max-width: 999px) {
+  .app > .page { padding-left: var(--edge); padding-right: var(--edge); }
+  .app > .page > :not(.section-nav, .info-tabs), .app > .page .work-page { padding-left: 0 !important; padding-right: 0 !important;
+    margin-left: 0 !important; margin-right: 0 !important; }
+}
+
 /* Computers: the app fills the screen and the window never scrolls (its scrollbar would narrow the calendar
    and make it jump). The calendar and the right panel each scroll in their own box; other pages scroll on their own. */
 @media (min-width: 1000px) {
