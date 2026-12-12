@@ -105,7 +105,7 @@ import {
 } from './ui/state-leaderboards.ts';
 import {
   ALLIANCE_RESULT_EVENTS, addResultsHead, allianceResultsPage, championshipStars, opponentNotesPage, resultsTab, resultsTabActions,
-  svsHistorySection, sunfireHistorySection, tyrantHistorySection
+  svsHistorySection, sunfireHistorySection, tyrantHistorySection, allianceResultsControls
 } from './ui/results.ts';
 import { FOUNDRY_RESULT_FORM_ID, drawFoundryResults, foundryMemberRow } from './ui/foundry-result.ts';
 import { SVS_EDIT_FORM_ID, preparationOutcome, totalsOutcome, updateSvsEditor } from './ui/svs-results.ts';
@@ -2344,6 +2344,11 @@ function pageControls(openPage: string, subPage: string): string {
     const viewedMain = alliances.find(one => one.id === viewed)?.mainAllianceId ?? viewed ?? '';
     const picker = isAdmin(person) ? choiceRow('alliance-view', mains.map(one => [one.id, one.tag] as [string, string]), viewedMain) : '';
     return picker + (subPage === 'times' ? timeSwapButton() : '');
+  }
+  // My alliance · Results: Settings at the right of the tabs, where Edit sits (her, 12 Dec).
+  if (openPage === 'alliance' && subPage === 'results') {
+    const context = workContext();
+    return allianceResultsControls(!!context.myAllianceId && context.leads(context.myAllianceId), view.filtersOpen);
   }
   if (openPage === 'transfers' && subPage === 'timeline') return predictionsControlsMarkup();
   // Invites on a computer: Add and Edit in the tabs row (Roxanne, 7 Dec).

@@ -731,17 +731,42 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
       })
     : section(allianceTitle, dataTable(facts, record ? [record] : [], 'Nothing is recorded yet.'));
 
-  // The alliance's ratings and tiers are set in a pop-up behind the settings button (her, 12 Dec: "put a settings
-  // button so we can set them in a pop-up"); the page itself shows the latest results as cards.
-  const settingsButton = canEdit
-    ? `<button type="button" class="quiet-button filters-button${settingsOpen ? ' open' : ''}" data-filters-open` +
-      ` aria-expanded="${settingsOpen}" aria-label="Settings">${GEAR}<span>Settings</span></button>` : '';
+  // The alliance's ratings and tiers are set in a pop-up behind the settings button, on the tabs' line at the right
+  // where Edit sits (allianceResultsControls); the sheet holds one line per event: its logo, its name and its switch,
+  // with what is set for it beneath (her, 12 Dec).
+  const pickWords = (name: string, tiers: string[], value: unknown) => {
+    const picked = tiers.includes(String(value ?? '')) ? String(value) : '';
+    return `<input type="hidden" name="${name}" value="${escapeForPage(picked)}"><div class="pick-words" role="group">` +
+      tiers.map(tier => `<button type="button" class="pick-word${tier === picked ? ' on' : ''}" data-pick="${escapeForPage(tier)}"` +
+        ` aria-pressed="${tier === picked}">${escapeForPage(tier)}</button>`).join('') + '</div>';
+  };
+  const numberBox = (name: string, value: unknown, label: string) =>
+    `<label class="rs-value"><span class="work-field-name">${escapeForPage(label)}</span>` +
+    `<input class="text-input rs-number" name="${name}" value="${escapeForPage(String(value ?? ''))}" inputmode="decimal"></label>`;
+  const eventLine = (eventTypeId: string, values: string) => {
+    const isOn = !switchedOff.includes(eventTypeId);
+    return '<div class="rs-event">' +
+      `<div class="rs-event-head work-field">${eventBadge(eventTypeId, 'small')}<span class="rs-event-name">${escapeForPage(eventTypeName(eventTypeId))}</span>` +
+      `<input type="hidden" name="keep_${eventTypeId}" value="${isOn ? 'on' : ''}">` +
+      `<button type="button" class="filter-switch${isOn ? ' on' : ''}" data-switch aria-pressed="${isOn}"` +
+      ` aria-label="${escapeForPage(eventTypeName(eventTypeId))}"></button></div>` +
+      (values ? `<div class="rs-event-values">${values}</div>` : '') + '</div>';
+  };
+  const valuesOf: Record<string, string> = {
+    showdown: numberBox('showdown_star_rating', record?.showdown_star_rating, 'Star Rating'),
+    'alliance-championship': `<div class="rs-value work-field"><span class="work-field-name">Tier</span>${pickWords('championship_tier', CHAMPIONSHIP_TIERS, record?.championship_tier)}</div>` +
+      numberBox('championship_stars', record?.championship_stars, 'Stars'),
+    'winter-siege': `<div class="rs-value work-field"><span class="work-field-name">Tier</span>${pickWords('winter_siege_tier', WINTER_SIEGE_TIERS, record?.winter_siege_tier)}</div>`
+  };
   const settingsSheet = canEdit && settingsOpen
     ? '<div class="filters-shade" data-filters-close></div>' +
       '<div class="filters-sheet results-settings" role="dialog" aria-label="Settings"><div class="filters-scroll">' +
       '<div class="filters-grab" aria-hidden="true"></div>' +
-      '<div class="filters-head"><h2>Settings</h2><button type="button" class="filters-done" data-filters-close>Done</button></div>' +
-      kept + '</div></div>'
+      `<form class="work-form rs-form" data-form="alliance-records" data-key="${escapeForPage(allianceId)}">` +
+      `<div class="filters-head"><h2>Settings</h2><span class="form-actions">${saveWord('Save')}` +
+      '<button type="button" class="filters-done" data-filters-close>Done</button></span></div>' +
+      ALLIANCE_RESULT_EVENTS.map(eventTypeId => eventLine(eventTypeId, valuesOf[eventTypeId] ?? '')).join('') +
+      '<p class="form-message" data-form-message></p></form></div></div>'
     : '';
   // The latest results, a card per legion, at the width they have on the event's timeline (her, 12 Dec: "show me how
   // a Foundry card would look like on this page at the same size it is on the timeline"). Tapping one is to open
@@ -768,8 +793,8 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
   const latest = foundryCards.length
     ? `<div class="latest-results">${foundryCards.join('')}</div>`
     : '<p class="work-empty">Nothing is recorded yet.</p>';
-  return '<div class="work-page alliance-results">' +
-    `<div class="work-head"><h2>${escapeForPage(allianceTitle)}</h2>${settingsButton}</div>` + latest + '</div>' + settingsSheet;
+  void kept;
+  return '<div class="work-page alliance-results">' + latest + '</div>' + settingsSheet;
 }
 
 // ---------------------------------------------------------------------------
@@ -936,3 +961,11 @@ function foundryResults(options: ResultsOptions, allianceId: string, recorded: R
     editing: edited ? { formKey: formKey('foundry', options.runDate, allianceId, existing), note: String(existing?.row.note ?? '') } : null
   });
 }
+
+// My alliance · Results: Settings on the tabs' line, at the right where Edit sits, for whoever leads the alliance.
+export function allianceResultsControls(canEdit: boolean, settingsOpen: boolean): string {
+  return canEdit
+    ? `<button type="button" class="quiet-button filters-button${settingsOpen ? ' open' : ''}" data-filters-open` +
+      ` aria-expanded="${settingsOpen}" aria-label="Settings">${GEAR}<span>Settings</span></button>` : '';
+}
+
