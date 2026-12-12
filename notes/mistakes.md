@@ -76,7 +76,7 @@ Mistakes: 62
 
 "You're right" said: 8
 
-Mistakes: 34
+Mistakes: 37
 1. Made up tab names without checking what the game, the guides or her Discord posts call them.
 2. Spent the time on a render and waited on its build instead of pushing the fix.
 3. Invented a 0.75rem phone edge without checking the other pages (they use 0.5rem).
@@ -111,3 +111,6 @@ Mistakes: 34
 32. Asked her questions instead of building what she had already decided (14:15).
 33. Made her wait on GitHub builds again (14:18).
 34. Map pick cut off by the map's frame when tapped low (found before she saw it, still a mistake of the first build).
+35. Built the instructions from my summary instead of her Discord pictures, which were in the chat (14:36).
+36. Matched the trial admin on a Discord name I guessed ("icetothecore") instead of looking his account up (15:01).
+37. The first-draft Edit on the drafts bar broke the SvS plan's Edit: its bar sits outside the part the clicks are read in (15:21).
