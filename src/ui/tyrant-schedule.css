@@ -737,5 +737,3 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-part small, .ts-part-words small, .ts-kind-text small, .ts-field-text small, .ts-sub, .ts-fact { font-weight: 400; }
 .ts-ring-skill small, .ts-skill small, .ts-levels-title { font-weight: 500; }
 .ts-battle-note { font-weight: 400; }
-/* The instructions' icons read on the dark card: a thin light outline (her, 12 Dec 19:37). */
-.ts-guide-card .bt-rule-icon img, .ts-guide-card .bt-rule-icon .bt-logo { filter: drop-shadow(0 0 1px color-mix(in srgb, var(--text) 85%, transparent)) drop-shadow(0 0 3px color-mix(in srgb, var(--text) 35%, transparent)); }
