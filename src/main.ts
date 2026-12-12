@@ -105,7 +105,7 @@ import {
 } from './ui/state-leaderboards.ts';
 import {
   ALLIANCE_RESULT_EVENTS, addResultsHead, allianceResultsPage, championshipStars, opponentNotesPage, resultsTab, resultsTabActions,
-  svsHistorySection, sunfireHistorySection
+  svsHistorySection, sunfireHistorySection, tyrantHistorySection
 } from './ui/results.ts';
 import { FOUNDRY_RESULT_FORM_ID, drawFoundryResults, foundryMemberRow } from './ui/foundry-result.ts';
 import { SVS_EDIT_FORM_ID, preparationOutcome, totalsOutcome, updateSvsEditor } from './ui/svs-results.ts';
@@ -3270,7 +3270,7 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'event' && subPage === 'side-by-side' && currentEventTypeId() === 'svs' ? leaderboardsMarkup('svs') :
       view.openPage === 'admin' && subPage === 'compare' && comparesStates(person) ? leaderboardsMarkup('compare') :
       view.openPage === 'state' && subPage === 'results'
-        ? '<div class="state-results">' + svsHistorySection(workContext()) + sunfireHistorySection(workContext()) + '</div>' :
+        ? '<div class="state-results">' + svsHistorySection(workContext()) + sunfireHistorySection(workContext()) + tyrantHistorySection(workContext()) + '</div>' :
       view.openPage === 'state'
         ? '<div class="work-page state-overview">' + statePage({ alliances: alliancesStillHere(alliances), schedules,
             cardOf: alliance => allianceCard(workContext(), alliance, schedules) }) + '</div>' :

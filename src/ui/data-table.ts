@@ -15,6 +15,8 @@ export interface Column<T = Row> {
   isNumber?: boolean;
   // Written text (a note, a reason) that wraps, where every other cell stays on one line.
   isLong?: boolean;
+  // Centred under a centred heading (short values such as Win or #1453).
+  isCentred?: boolean;
 }
 
 // A part of a working page: its title, anything after the title on the same line, and
@@ -30,12 +32,12 @@ export function dataTable<T = Row>(columns: Column<T>[], rows: T[], emptyText: s
   editRow?: (row: T) => string): string {
   if (!rows.length) return `<p class="work-empty">${escapeForPage(emptyText)}</p>`;
   return '<div class="table-scroll"><table class="data-table"><thead><tr>' +
-    columns.map(column => `<th${column.isNumber ? ' class="number"' : ''}>${escapeForPage(column.label)}</th>`).join('') +
+    columns.map(column => `<th${column.isNumber ? ' class="number"' : column.isCentred ? ' class="centred"' : ''}>${escapeForPage(column.label)}</th>`).join('') +
     '</tr></thead><tbody>' +
     rows.map(row => {
       const form = editRow ? editRow(row) : '';
       return `<tr${form ? ' class="editing"' : ''}>` + columns.map(column =>
-        `<td${column.isNumber ? ' class="number"' : column.isLong ? ' class="long"' : ''}>${column.cell(row)}</td>`).join('') + '</tr>' +
+        `<td${column.isNumber ? ' class="number"' : column.isLong ? ' class="long"' : column.isCentred ? ' class="centred"' : ''}>${column.cell(row)}</td>`).join('') + '</tr>' +
         (form ? `<tr class="edit-row"><td colspan="${columns.length}"><div class="edit-row-form">${form}</div></td></tr>` : '');
     }).join('') +
     '</tbody></table></div>';

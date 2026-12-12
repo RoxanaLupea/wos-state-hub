@@ -35,6 +35,7 @@
 .edit-row-form .work-form { margin: 0; }
 .data-table th:last-child, .data-table td:last-child { padding-right: 0; }
 .data-table .number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.data-table .centred { text-align: center; white-space: nowrap; }
 .data-table small { display: block; margin-top: 0.125rem; font-size: 0.75rem; color: var(--text-faint); font-weight: 600; }
 .data-table .muted { color: var(--text-muted); }
 .data-table .cell-actions { display: flex; gap: 1rem; justify-content: flex-end; }

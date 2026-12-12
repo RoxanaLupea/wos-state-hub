@@ -239,19 +239,26 @@ function outcomeMark(value: unknown): string {
 const runOf = (row: Row) => row.run as SvsRun;
 const SVS_COLUMNS: Column[] = [
   { label: 'Date', cell: row => dateCell(row.date) },
-  { label: 'Opponent', cell: row => runOf(row).opponentState ? '#' + runOf(row).opponentState : '—' },
-  { label: 'Prep', cell: row => outcomeMark(runOf(row).preparation) },
-  { label: 'Battle', cell: row => outcomeMark(runOf(row).battle) },
-  { label: 'Total', cell: row => outcomeMark(runOf(row).result) },
+  { label: 'Opponent', cell: row => runOf(row).opponentState ? '#' + runOf(row).opponentState : '—', isCentred: true },
+  { label: 'Prep', cell: row => outcomeMark(runOf(row).preparation), isCentred: true },
+  { label: 'Battle', cell: row => outcomeMark(runOf(row).battle), isCentred: true },
+  { label: 'Total', cell: row => outcomeMark(runOf(row).result), isCentred: true },
   { label: 'President', cell: row => presidentCell(runOf(row)) }
 ];
 
-// One event's history on the State page's Results: a panel headed by the event's logo and name, in its colour
-// (her, 12 Dec: SvS on the left, Sunfire on the right; Tyrant, Hellfire and Icefire Warhymn to come).
+// One event's history on the State page's Results: its logo and name above a panel, in the event's colour (her,
+// 12 Dec: SvS on columns 1-7, Sunfire 8-11, Tyrant 12-16; Hellfire and Icefire Warhymn to come).
 function historyPanel(eventTypeId: string, id: string, body: string): string {
-  return `<section class="history-panel glass" id="${id}" style="--event-colour:${escapeForPage(eventTypeColor(eventTypeId))}">` +
-    `<div class="history-head">${eventBadge(eventTypeId, 'small')}<h2>${escapeForPage(eventTypeShortName(eventTypeId))}</h2></div>` +
-    body + '</section>';
+  return `<section class="history-part" id="${id}" style="--event-colour:${escapeForPage(eventTypeColor(eventTypeId))}">` +
+    `<div class="history-head">${eventBadge(eventTypeId, 'small')}<h2>${escapeForPage(eventTypeName(eventTypeId))}</h2></div>` +
+    `<div class="history-panel glass">${body}</div></section>`;
+}
+
+// Frostdragon Tyrant's results: none recorded yet; its place is kept (her, 12 Dec: "put it there anyway").
+export function tyrantHistorySection(context: WorkContext): string {
+  const recorded = resultsOf(context, 'tyrant');
+  return historyPanel('tyrant', 'tyrant-history', recorded === null ? '<p class="work-empty">Loading…</p>'
+    : '<p class="work-empty">Nothing is recorded yet.</p>');
 }
 
 // The whole SvS history, for the State page.
