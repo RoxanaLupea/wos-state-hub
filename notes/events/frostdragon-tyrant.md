@@ -107,3 +107,22 @@ Follows notes/standards/. This file holds only what is particular to this event.
   highlighted. Each phase gets a countdown once it starts (sign-up, dispatch, Eve counting down to the battle); until
   then "2 days" etc. During the battle, announcements at the top: "Dragonite available in 2 minutes", "Escorts
   available in 2 minutes", "Spires open in 2 minutes".
+
+## How the event flows (written 12 Dec 08:30, after her corrections): the timeline follows this chain
+1. Mon–Tue, Alliance sign-up: R4/R5 register the alliance; everyone in the battle alliance (ICE; Line-up's picks)
+   before Tuesday's RESET.
+2. Wed–Thu, Combatant dispatch: leaders pick who fights; anyone who joins after sign-up can't be picked.
+3. Wed–Sat, Champions' Eve alongside: personal points earn Chief Chests; each chest opened in the battle alliance
+   raises its preparation level = its healing bonus in the battle; chests opened through dispatch and Eve of battle.
+   The planners set the level reached; the timeline shows the current level only.
+4. Predictions through the week (Tyrant bet, trivia).
+5. Fri–Sun, Eve of battle: the last chests, getting ready.
+6. Sun 11:00 Battle starts (everyone teleported in at random; one item with the Battle card); 11:05 Securing spots
+   (her name); 12:00 Capital opens (CAPITAL OPEN once open). These three stay on the card for good.
+   Then the cycle, her words (08:29): 12:00 Escorts, 12:15 Dragonite deposits, 12:30 Escorts, 12:45 deposits, ...
+   "at 12:45 we are gonna go gather. We're not hunting the escorts anymore": the current row shows the Spires' status
+   (open, round N, or closed) and the one that came last, Escorts or deposits, never both. Spires open on the hour,
+   12:00 to 16:00, 30 minutes each. 17:00 Capital closes.
+   On the card: the current row lit; Next with a countdown in minutes and seconds on its own line, lit in its last 3
+   minutes (to announce the next action); Then without a time. Times always on the line on the left.
+7. Sun 18:00–Wed 01:00, Rearmament: the healing bonuses on the timeline; the infirmary note on Info.
