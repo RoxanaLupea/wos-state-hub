@@ -89,23 +89,14 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const joinWords = playing.length ? playing.join(' or ') : 'the state alliance';
   // The reset in the page's red, RESET written large (her, 12 Dec).
   const reset = day => `<em class="ts-reset">before ${day}’s RESET</em>`;
-  // Battle day in one card (her, 12 Dec: "battle will be one card"): a row per time, only when the Spires open (they stay
-  // open 30 minutes), the Escorts and the Dragonite in turn; no row for the battlefield closing, Rearmament starts then.
-  const row = (time, items) => `<div class="ts-row${stepNow(time) ? ' ts-step-now' : ''}"><span class="ts-row-time">${time}</span><div class="ts-items">${items}</div></div>`;
-  const rows = [];
-  rows.push(row('11:00', item(enter, 'Battlefield opens')));
-  rows.push(row('11:05', item(move, 'Take the spots', 'Free up spots and move to better ones before the Capital opens.')));
-  rows.push(row('12:00', item(pic('capital'), 'Capital opens') + spireOpen(1) + escorts()));
-  rows.push(row('12:15', dragonite()));
-  rows.push(row('12:30', escorts()));
-  rows.push(row('12:45', dragonite()));
-  for (let hour = 13; hour <= 16; hour++) {
-    rows.push(row(hour + ':00', spireOpen(hour - 11) + escorts()));
-    rows.push(row(hour + ':15', dragonite()));
-    rows.push(row(hour + ':30', escorts()));
-    rows.push(row(hour + ':45', dragonite()));
-  }
-  rows.push(row('17:00', item(pic('capital'), 'Capital closes', 'No more Crystal Skills')));
+  // Battle day in one small card (her, 12 Dec): the game's names for its first minutes (her rules screenshots: the first 5
+  // minutes are Battle Preparation Time), the Capital, each Spire opening; no Escorts or Dragonite on the whole week's
+  // view. Each time sits on the timeline on the left ("The times are on the timeline on the left"), with a small point.
+  const row = (time, title, line = '') => `<div class="ts-row${stepNow(time) ? ' ts-step-now' : ''}"><span class="ts-row-time">${time}</span>` +
+    `<strong>${title}</strong>${line ? `<small>${line}</small>` : ''}</div>`;
+  const rows = [row('11:00', 'Battle Preparation Time', 'No teleport, attack, scout or garrison'), row('11:05', 'Preparation Time ends'),
+    row('12:00', 'Capital opens', 'Spires open, round 1'), ...[13, 14, 15, 16].map(hour => row(hour + ':00', 'Spires open', `Round ${hour - 11}`)),
+    row('17:00', 'Capital closes', 'No more Crystal Skills')];
   // Rearmament's two bonuses, with her two pictures (her, 12 Dec), and what the infirmary does after the battle.
   const buff = (file, amount, label) => `<div class="ts-buff"><img src="${img(file)}" alt=""><b>${amount}</b><span>${label}</span></div>`;
   const healingBuffs = buff('healing-speed', '+500%', 'Healing speed') + buff('healing-cost', '\u221230%', 'Healing cost');
@@ -114,12 +105,11 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     phase(when(0, 0), 'Alliance sign-up', '2 days', `<div class="ts-key">Join ${joinWords} ${reset('Tuesday')}.</div>`) +
     phase(when(2, 0), 'Combatant dispatch', '2 days',
       `<div class="ts-key">Join ${joinWords} ${reset('Thursday')}.</div>` +
-      '<div class="ts-warn">Members who join after sign-up can’t be dispatched.</div>') +
-    phase(when(4, 0), 'Eve of battle', '2 days 11 h', '') +
+      '<div class="ts-note">Members who join after sign-up can’t be dispatched.</div>') +
+    phase(when(4, 0), 'Eve of battle', '2 days 11 h', '', false, 'ts-card') +
     phase(when(6, 660), 'Battle', '7 hours', `<div class="ts-rows">${rows.join('')}</div>`) +
     phase(when(6, 1080), 'Rearmament', '2 days 7 h', `<div class="ts-buffs">${healingBuffs}</div>` +
-      '<div class="ts-sub">Your wounded stay safe in the infirmary after you leave the battlefield, even beyond its capacity. ' +
-      'Heal back under capacity before using your troops again: anything wounded until then is lost at once.</div>') +
+      '<div class="ts-sub">Heal back under your infirmary’s capacity before fighting again: new wounded over it die.</div>') +
     '<div class="ts-cap">' + when(9, 60) + '</div></div>';
   const schedule = `<div class="ts-col ts-schedule">${before}</div>`;
   const POINTS_LIST = '<details class="ts-part ts-points"><summary><span class="ts-part-name">How to get points' + chevron + '</span></summary>' +
