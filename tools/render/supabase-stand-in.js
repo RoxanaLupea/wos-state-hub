@@ -71,6 +71,8 @@ function query(table) {
       const count = rows.length;
       // Like the real project, one request hands back at most 1000 rows.
       let data = rows.slice(firstRow, firstRow + Math.min(rowCount, 1000)).map(fromJson);
+      // Every write that reaches the stand-in is counted, so a render can check that a sandbox saved nothing.
+      if (action !== 'select') (window.__standInWrites = window.__standInWrites ?? []).push(action + ' ' + table);
       if (action === 'insert' || action === 'upsert') {
         const list = Array.isArray(payload) ? payload : [payload];
         data = list.map(values => {
@@ -122,6 +124,7 @@ const auth = {
 
 // The database functions the site calls, answered from the same copy of the tables.
 async function rpc(name, args) {
+  if (/^(set_|start_|publish_|mark_|ask_)/.test(name)) (window.__standInWrites = window.__standInWrites ?? []).push('rpc ' + name);
   const players = tables.game_players ?? [];
   // The attendance answers with each player's troops (add-test-tyrant.py puts made-up ones in the copy).
   // A nickname set or cleared, as supabase/player-nicknames.sql does.
@@ -259,12 +262,14 @@ async function rpc(name, args) {
     row[args.troop] = args.level;
     return { data: null, error: null };
   }
+  // The trial admin (supabase trial admin): a render can sign in as one with localStorage standInTrial = '1'.
+  if (name === 'is_trial_admin') return { data: window.localStorage.getItem('standInTrial') === '1', error: null };
   // Battle drafts (supabase/battle-drafts.sql): a new draft, and one element of it set or removed.
   if (name === 'start_battle_draft') {
     tables.battle_drafts = tables.battle_drafts ?? [];
     const id = tables.battle_drafts.reduce((most, one) => Math.max(most, one.id), 0) + 1;
     tables.battle_drafts.push({ id, battle_date: args.battle, part: args.which, title: args.draft_title ?? '', is_shared: Boolean(args.shared),
-      content: {}, created_by: auth.userId ?? null, created_at: new Date().toISOString() });
+      content: {}, created_by: JSON.parse(window.localStorage.getItem('standInSession') ?? 'null')?.user?.id ?? null, created_at: new Date().toISOString() });
     return { data: id, error: null };
   }
   if (name === 'set_battle_draft_entry') {
