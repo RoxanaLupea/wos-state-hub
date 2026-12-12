@@ -28,6 +28,9 @@ and Alliance requests as three cards on one page.
 
 ## Open
 
+- Roles (12 Dec 20:00): State manager and Battle planner have the same rights for now (she divides them later). The
+  site's part is on the preview; the database's (manages_state, manages_battles, plans_forts) waits for her yes.
+
 - Armament and Officer Project: one row on the calendar (her, 12 Dec, live). Runs of 11 and 13 Dec confirmed from her
   in-game calendar (event_occurrences). Still to build: one event each, a tab per version.
 - Ice Traveler and Ice Conqueror: a pair, on one row (her, 12 Dec; ids glacial-traveller and conqueror-pack). Ice
