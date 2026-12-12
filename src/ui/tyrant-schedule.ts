@@ -133,7 +133,9 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const nextWords = next ? (NEXT_WORDS[next[0]] ?? (next[0] % 60 === 0 ? 'Spires open' : next[0] % 30 === 0 ? 'Escorts available' : 'Dragonite available')) : '';
   const announce = next ? `<div class="ts-announce"><b>${nextWords}</b><span>in ${left(next[0] - minuteOfBattle)}</span></div>` : '';
   const battleLine = announce + '<div class="ts-line ts-ends">' +
-    phase(when(6, 660), 'Battle', '7 hours', '') + moments.map(([at, items]) => step(clockOf(at), items.join(''))).join('') +
+    // The battle starts with its Preparation Time: in the Battle card, at its own time (one time once).
+    phase(when(6, 660), 'Battle', '7 hours', `<div class="ts-items">${moments[0][1].join('')}</div>`) +
+    moments.slice(1).map(([at, items]) => step(clockOf(at), items.join(''))).join('') +
     '<div class="ts-cap">' + when(6, 1080) + '</div></div>';
   const schedule = `<div class="ts-col ts-schedule">${battleDay ? battleLine : before}</div>`;
   const POINTS_LIST = '<details class="ts-part ts-points"><summary><span class="ts-part-name">How to get points' + chevron + '</span></summary>' +
