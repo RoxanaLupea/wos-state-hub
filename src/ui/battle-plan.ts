@@ -117,6 +117,9 @@ export function firstTyrantPlanEntries(): [string, unknown][] {
   const formation = (ratio: number[], leads: string[], joiners: [string, string][]) => ({ ratio, leads,
     joiners: [...joiners, ...Array.from({ length: 4 - joiners.length }, () => ['', ''])].map(([hero, alt]) => ({ hero, alt })) });
   return [
+    // Her post's target and allies ("Target HEALTH SPIRE — SOUTH", "Allies 1016|1008|954|967").
+    ['target', 'Health Spire, South'],
+    ['allies', '1016 · 1008 · 954 · 967'],
     ['section:' + newId(), { order: 0, icon: 'location', title: 'Securing spots, 11:00 to 12:00 UTC', text: 'Enter the battlefield as soon as possible.\n' +
       'Teleporting starts at **11:05**: aim for the **first 3 rows**; if you don\'t get a spot there in the first seconds, take any close spot at once.\n' +
       '**Reinforce** the people around you and say when you are attacked.\n' +

@@ -422,10 +422,9 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   if (part === 'map') return `<div class="ts-page ts-part-page"><div class="ts-col ts-sidecol">${mapCol}</div>`;
   // The instructions in the middle (her, 12 Dec 13:30): editable like the SvS plan (its own sections and notes, drafts,
   // Publish); the target written from where ICE is placed on the map, the allies by state; Attack and Defence under the map.
-  const SIDE_WORDS = { NE: 'North-east', NW: 'North-west', SE: 'South-east', SW: 'South-west' };
-  const BUILDING_WORDS = { capital: 'Capital', shield: 'Shield Spire', blade: 'Blade Spire', dragonbane: 'Dragonbane Spire', life: 'Life Spire' };
-  const target = map?.ourBuilding ? `<div class="ts-target"><span class="ts-step-word ts-blue"><span>Target</span></span>` +
-    `<strong>${BUILDING_WORDS[map.ourBuilding] ?? ''}${map.ourSide ? ' · ' + (SIDE_WORDS[map.ourSide] ?? map.ourSide) : ''}</strong></div>` : '';
+  // The target, written in the instructions (her, 12 Dec 14:21: editable, never read from the map).
+  const target = map?.plan?.target ? `<div class="ts-target"><span class="ts-step-word ts-blue"><span>Target</span></span>` +
+    `${map.plan.editing ? map.plan.target : `<strong>${map.plan.target}</strong>`}</div>` : '';
   const allies = map?.plan?.allies ? `<div class="ts-target"><span class="ts-step-word ts-blue"><span>Allies</span></span>` +
     `${map.plan.editing ? map.plan.allies : `<strong>${map.plan.allies}</strong>`}</div>` : '';
   const instructions = '<div class="ts-col ts-guide"><div class="ts-colhead">Instructions</div>' +

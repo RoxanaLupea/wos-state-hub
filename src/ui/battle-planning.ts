@@ -1091,7 +1091,7 @@ function endTyrantCircle(): void {
 // The Tyrant's instructions (her, 12 Dec 13:30; 14:14: "These are instructions. The blocks are not the times"): drafted
 // like the SvS plan; her points as the rules' items (title, one point per line) in the middle of the Schedule; the SvS
 // plan's setups (Attack, Defence) under the map; the allies a field of their own.
-export function tyrantPlanMarkup(context: BattleContext): { bar: string; sections: string; setups: string; allies: string; editing: boolean; ask: string } {
+export function tyrantPlanMarkup(context: BattleContext): { bar: string; sections: string; setups: string; allies: string; target: string; editing: boolean; ask: string } {
   current = context;
   planPart = 'tyrant-plan';
   const state = stateOf(context);
@@ -1099,8 +1099,11 @@ export function tyrantPlanMarkup(context: BattleContext): { bar: string; section
     generation: context.generation, alliances: context.alliances, refused: null, part: 'tyrant-plan' });
   const alliesText = String((pieces.content as Record<string, unknown> | null)?.allies ?? '');
   const allies = pieces.editing ? textField('tyrant-plan', 'allies', '', alliesText, 'Allies by state, e.g. 1016 · 1008 · 954 · 967', 'bt-grow') : alliesText;
+  // The target written by the planners (her decisions, 13:30: "written and on the map"; 14:21: editable).
+  const targetText = String((pieces.content as Record<string, unknown> | null)?.target ?? '');
+  const target = pieces.editing ? textField('tyrant-plan', 'target', '', targetText, 'A Spire or the Capital, and the side', 'bt-grow') : targetText;
   const ask = asking && asking.part === 'tyrant-plan' ? askMarkup(asking.question, asking.yes) : '';
   const points = pieces.content ? ruleSectionsMarkup('tyrant-plan', pieces.content, pieces.editing, openPick) +
     (pieces.editing ? addButton('section|tyrant-plan|', 'Section') : '') : '';
-  return { bar: pieces.bar, sections: points, setups: pieces.right, allies, editing: pieces.editing, ask };
+  return { bar: pieces.bar, sections: points, setups: pieces.right, allies, target, editing: pieces.editing, ask };
 }
