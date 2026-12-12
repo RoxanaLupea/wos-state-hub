@@ -289,7 +289,7 @@ function ratioMarkup(setup: Setup, formation: Formation, at: number, editing: bo
   return '<span class="bt-ratio">' + TROOPS.map(([kind, word], index) => {
     const mark = `<i class="bt-troop ${kind}" style="--mask: url('${imageUrl('troops/' + kind + '-class')}')" title="${word}"></i>`;
     const value = editing
-      ? `<input type="number" inputmode="numeric" min="0" max="100" class="svs-field bt-field bt-percent" data-bt-field="plan|${setup.key}|formations.${at}.ratio.${index}"` +
+      ? `<input type="number" inputmode="numeric" min="0" max="100" class="svs-field bt-field bt-percent" data-bt-field="${PART}|${setup.key}|formations.${at}.ratio.${index}"` +
         ` value="${formation.ratio[index] ?? ''}" aria-label="${word} %">`
       : `${formation.ratio[index] ?? '–'}`;
     return `<span class="bt-ratio-one ${kind}">${mark}<b>${value}%</b></span>`;
