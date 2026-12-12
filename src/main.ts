@@ -74,7 +74,7 @@ import { dayRangeText, spanText } from './calendar/spans.ts';
 import { longDayText, shortDayText } from './ui/day-names.ts';
 import { availabilityAsk, startTimes, watchAvailabilitySlider, type AskAccount, type AskState } from './ui/availability-ask.ts';
 import { attendancePage, type AttendanceSort } from './ui/attendance-page.ts';
-import { tyrantSchedulePage } from './ui/tyrant-schedule.ts';
+import { placeTyrantRearmament, tyrantSchedulePage } from './ui/tyrant-schedule.ts';
 import { nextDraftName } from './ui/draft-names.ts';
 import { COMBATANT_PLACES, FILLER_PLACES, pickButtons, PICK_HEADS, qualifyingFacts, tyrantRosterPage, type RosterPerson } from './ui/tyrant-roster.ts';
 import { SVS_WINDOW, TYRANT_WINDOW, answerOf, castleClock, readAttendance, saveBattleAnswer, type AttendanceLine, type BattleWindowLook } from './data/battle-availability.ts';
@@ -3314,6 +3314,7 @@ function drawPage(app: HTMLElement): void {
     layoutPredictions(app);
     if (view.openPage === 'transfers') afterInvitesDrawn(app);
     if (isOnLeaderboards()) placeFiltersPanel(app);
+    placeTyrantRearmament();
     return;
   }
 

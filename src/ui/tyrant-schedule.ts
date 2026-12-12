@@ -366,7 +366,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
       gives('600', 'Lv. 1', pic('dragonite-ore-small')) + gives('1,200', 'Lv. 2', pic('dragonite-ore-large'))) + '</div>');
   // Rearmament: the infirmary rule from her rules screenshots and the two bonuses, as on the timeline.
   const rearmament = card('Rearmament', '<div class="ts-sub">In battle the infirmary has no limit. When you leave the battlefield it goes ' +
-    'back to its capacity, and the wounded over it die.</div>' + `<div class="ts-buffs">${healingBuffs}</div>`);
+    'back to its capacity, and the wounded over it die.</div>' + `<div class="ts-buffs">${healingBuffs}</div>`, 'ts-rearmament');
   const skillsCard = () => card('Crystal Skills', SKILL_RING, 'ts-skills-card');
   // Our areas (her, 11 Dec 21:06): a slice of pizza with its tip bitten off, starting under a building's side (NW, NE, SW,
   // SE) and fanning outward, strongest at the building, fading to nothing at its round edge. Between buildings: a circle
@@ -511,3 +511,26 @@ export async function exportTyrantMap() {
   const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
   if (blob) await savePicture(blob, 'Frostdragon Tyrant map.png');
 }
+
+// Where Rearmament goes on Info, a rule that stays whatever the cards hold (her, 12 Dec 19:31): under the Battlefield if it
+// fits on the screen there; if not, above the Championship Prediction if it fits there; if not, in the third column.
+// Run after the page is drawn (main.ts) and measured on the screen it is on; the phone keeps it in its own small tab.
+export function placeTyrantRearmament(): void {
+  const page = document.querySelector<HTMLElement>('.ts-info-page');
+  const card = page?.querySelector<HTMLElement>('.ts-rearmament');
+  if (!page || !card) return;
+  const columns = Array.from(page.querySelectorAll<HTMLElement>(':scope > .ts-col'));
+  if (columns.length < 3) return;
+  if (window.innerWidth < 1000) { if (card.parentElement !== columns[2]) columns[2].prepend(card); return; }
+  columns[2].prepend(card);
+  const gap = parseFloat(getComputedStyle(page).columnGap) || 24;
+  const room = window.innerHeight - gap;
+  const height = card.getBoundingClientRect().height;
+  // The bottom of a column's cards, leaving Rearmament out.
+  const bottomOf = (column: HTMLElement) => Math.max(...Array.from(column.children).filter(one => one !== card)
+    .map(one => one.getBoundingClientRect().bottom), column.getBoundingClientRect().top);
+  if (bottomOf(columns[0]) + gap + height <= room) { columns[0].append(card); return; }
+  if (bottomOf(columns[1]) + gap + height <= room) { columns[1].prepend(card); return; }
+}
+
+if (typeof window !== 'undefined') window.addEventListener('resize', () => placeTyrantRearmament());

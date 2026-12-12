@@ -166,3 +166,7 @@ map on the right if they don't fit (they may be wider).
   Attendance, Line-up; Info: Champions' Eve, Prediction, Rearmament).
 - Chief Chests on the timeline: no title of its own; CHIEF CHESTS in capitals in the page's colour inside the line.
 - Dragonite: the ore picture stands in until she has the Dragonite picture.
+- Text weight (19:30): sentences in regular weight, names a little heavier, titles and numbers bold. Nothing bold that
+  doesn't need it ("It just makes it aggressive").
+- Rearmament on Info, a rule that stays when the content changes (19:31): under the Battlefield if it fits on the screen;
+  if not, above the Championship Prediction if it fits there; if not, in the third column. Code: placeTyrantRearmament.
