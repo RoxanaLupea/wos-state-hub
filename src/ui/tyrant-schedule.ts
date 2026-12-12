@@ -154,7 +154,9 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const kindRow = ([key, picture, name, how]) => { const [, minute] = nextOf[key];
     return `<div class="ts-kind">${picture}<div class="ts-kind-text"><strong>${name}</strong><small>${how}</small></div>` +
       `<div class="ts-kind-next">${battleDayNow && minute !== null ? `<b class="ts-count">in ${left(minute - battleMinute)}</b>` : ''}</div></div>`; };
-  const battleBody = '<div class="ts-kinds">' + KINDS.map(kindRow).join('') + '</div>';
+  // The one coming soonest first (her, 12 Dec 07:54).
+  const soon = key => nextOf[key][1] ?? 9999;
+  const battleBody = '<div class="ts-kinds">' + KINDS.slice().sort((one, two) => soon(one[0]) - soon(two[0])).map(kindRow).join('') + '</div>';
   const before = '<div class="ts-line ts-ends">' +
     // Phase texts from the game's rules (her screenshots, 11 Dec), as short as she asked (12 Dec).
     phase(when(0, 0), 'Alliance sign-up', '2 days', `<div class="ts-key">Join ${joinWords} ${reset('Tuesday')}.</div>`) +
@@ -164,11 +166,11 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     // Chief Chests, their own card under dispatch (her, 12 Dec 07:17 and 07:19): where to open them, the level reached.
     `<section class="ts-phase ts-follow"><h3>Chief Chests</h3>${chests}` +
       levelNow(chestLevel) + '</section>' +
-    phase(when(4, 0), 'Eve of battle', '2 days 11 h', `<div class="ts-note">Open your Chief Chests in ${joinWords}.</div>`, false, 'ts-card') +
-    phase(when(6, 660), 'Battle', '7 hours', battleBody) +
-    step('12:00', item(pic('capital'), 'Capital opens')) + step('17:00', item(pic('capital'), 'Capital closes')) +
-    phase(when(6, 1080), 'Rearmament', '2 days 7 h', `<div class="ts-buffs">${healingBuffs}</div>` +
-      '<div class="ts-sub">Heal back under your infirmary’s capacity before fighting again: new wounded over it die.</div>') +
+    phase(when(4, 0), 'Eve of battle', '2 days 11 h', `<div class="ts-chestline ts-chestnote"><img src="${BASE}images/items/chief-chest.png" alt=""><span>Open your Chief Chests in ${joinWords}.</span></div>`, false, 'ts-card') +
+    phase(when(6, 660), 'Battle', '7 hours', '', false, 'ts-card') +
+    // The Capital opens first; the Spires, Escorts and Dragonite Ores come after it, so they sit in its card.
+    step('12:00', item(pic('capital'), 'Capital opens') + battleBody) + step('17:00', item(pic('capital'), 'Capital closes')) +
+    phase(when(6, 1080), 'Rearmament', '2 days 7 h', `<div class="ts-buffs">${healingBuffs}</div>`) +
     '<div class="ts-cap">' + when(9, 60) + '</div></div>';
   // Battle day (her, 12 Dec: "on battle day we only see the battle, the view swaps"): from Sunday 00:00 until Rearmament,
   // a timeline of the battle alone, a card per time, the current one lit, with the Escorts and the Dragonite.
@@ -324,7 +326,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
 
   if (part === 'skills') return `<div class="ts-page ts-part-page">${skillCol}</div></div>`;
   if (part === 'info') return `<div class="ts-page ts-info-page"><div class="ts-col ts-info-col">${champions}</div>` +
-    `<div class="ts-col ts-info-col">${prediction}</div><div class="ts-col ts-info-col">${battlefield}${skillsCard()}</div></div>`;
+    `<div class="ts-col ts-info-col">${prediction}</div><div class="ts-col ts-info-col">${battlefield}${card('Rearmament', '<div class="ts-sub">Heal back under your infirmary’s capacity before fighting again: new wounded over it die.</div>')}${skillsCard()}</div></div>`;
   if (part === 'map') return `<div class="ts-page ts-part-page"><div class="ts-col ts-sidecol">${mapCol}</div>`;
   // The instructions, in the middle (her, 12 Dec: "I gave you my instructions. Write them out so I can add and change"):
   // her Discord post FDT Instructions (15 Mar 2026), as data/captures/frostdragon-tyrant.md holds it; no "we" or "our".
