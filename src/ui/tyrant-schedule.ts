@@ -151,12 +151,19 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     ['escorts', pic('frostdragon-escort'), 'Escorts', 'Every 30 minutes.'],
     ['dragonite', pic('dragonite-ore-large'), 'Dragonite Ores', 'Every 30 minutes, 15 minutes after the Escorts.']];
   const battleDayNow = battleMinute >= 0 && battleMinute < 1080;
-  const kindRow = ([key, picture, name, how]) => { const [, minute] = nextOf[key];
-    return `<div class="ts-kind">${picture}<div class="ts-kind-text"><strong>${name}</strong><small>${how}</small></div>` +
-      `<div class="ts-kind-next">${battleDayNow && minute !== null ? `<b class="ts-count">in ${left(minute - battleMinute)}</b>` : ''}</div></div>`; };
-  // The one coming soonest first (her, 12 Dec 07:54).
-  const soon = key => nextOf[key][1] ?? 9999;
-  const battleBody = '<div class="ts-kinds">' + KINDS.slice().sort((one, two) => soon(one[0]) - soon(two[0])).map(kindRow).join('') + '</div>';
+  const kindRow = ([, picture, name, how]) => `<div class="ts-kind">${picture}<div class="ts-kind-text"><strong>${name}</strong><small>${how}</small></div></div>`;
+  const battleBody = '<div class="ts-kinds">' + KINDS.map(kindRow).join('') + '</div>';
+  // On the line, in time order (her, 12 Dec 07:55: a timeline): the Capital opening and closing, and during the battle
+  // the next thing and the one after it, each at its time, with its countdown as the biggest thing on it.
+  const NAMES = { spires: [ourSpire, 'Spires open'], escorts: ['frostdragon-escort', 'Escorts'], dragonite: ['dragonite-ore-large', 'Dragonite Ores'] };
+  const upcoming = [];
+  [['spires', SPIRE_TIMES], ['escorts', ESCORT_TIMES], ['dragonite', DRAGONITE_TIMES]].forEach(([key, times]) =>
+    times.forEach(at => { if (at > battleMinute) upcoming.push([at, key]); }));
+  const nextTimes = battleDayNow ? Array.from(new Set(upcoming.map(([at]) => at))).sort((one, two) => one - two).slice(0, 2) : [];
+  const points = [[720, item(pic('capital'), 'Capital opens')], [1020, item(pic('capital'), 'Capital closes')],
+    ...nextTimes.map(at => [at, upcoming.filter(([when]) => when === at).map(([, key]) => item(pic(NAMES[key][0]), NAMES[key][1])).join('') +
+      `<b class="ts-count">in ${left(at - battleMinute)}</b>`])].sort((one, two) => one[0] - two[0]);
+  const battlePoints = points.map(([at, items]) => step(timeOf(at), items)).join('');
   const before = '<div class="ts-line ts-ends">' +
     // Phase texts from the game's rules (her screenshots, 11 Dec), as short as she asked (12 Dec).
     phase(when(0, 0), 'Alliance sign-up', '2 days', `<div class="ts-key">Join ${joinWords} ${reset('Tuesday')}.</div>`) +
@@ -167,9 +174,9 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     `<section class="ts-phase ts-follow"><h3>Chief Chests</h3>${chests}` +
       levelNow(chestLevel) + '</section>' +
     phase(when(4, 0), 'Eve of battle', '2 days 11 h', `<div class="ts-chestline ts-chestnote"><img src="${BASE}images/items/chief-chest.png" alt=""><span>Open your Chief Chests in ${joinWords}.</span></div>`, false, 'ts-card') +
-    phase(when(6, 660), 'Battle', '7 hours', '', false, 'ts-card') +
+    phase(when(6, 660), 'Battle', '7 hours', battleBody) +
     // The Capital opens first; the Spires, Escorts and Dragonite Ores come after it, so they sit in its card.
-    step('12:00', item(pic('capital'), 'Capital opens') + battleBody) + step('17:00', item(pic('capital'), 'Capital closes')) +
+    battlePoints +
     phase(when(6, 1080), 'Rearmament', '2 days 7 h', `<div class="ts-buffs">${healingBuffs}</div>`) +
     '<div class="ts-cap">' + when(9, 60) + '</div></div>';
   // Battle day (her, 12 Dec: "on battle day we only see the battle, the view swaps"): from Sunday 00:00 until Rearmament,
