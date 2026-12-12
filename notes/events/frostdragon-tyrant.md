@@ -67,3 +67,17 @@ Follows notes/standards/. This file holds only what is particular to this event.
 - Folds start closed. Only what she named folds.
 - Instructions (target, spots, battle, gathering) are a separate section, from her Discord instructions post.
 - Phone (her, 11 Dec 23:17): the schedule alone in its tab; the rest (Crystal Skills, the map) each in its own tab, never all in one tab.
+
+## Schedule tab, her feedback on the trial (12 Dec 06:04, first picture: phone Schedule)
+- Cards: Alliance sign-up, Combatant dispatch, Eve of battle, Battle (one card), Rearmament (one card). Nothing else.
+- Sign-up (2 days fine): "Join ICE" (or "Join ICE or <second>"): the alliance names come from the alliances selected
+  in Line-up, one or two. "before Tuesday's RESET" in red, RESET uppercase.
+- Dispatch (2 days fine): same for "before Thursday's RESET". The chests note goes, or something very short. "Members
+  who join after sign-up can't be dispatched" moves to this card, smaller, in red.
+- Eve of battle: the last-chests line goes ("We're gonna figure out how we're gonna put the open chests, but not like this").
+- Battle: "Battlefield opens", one short line. "Take the spots": far shorter; say there is this time (55 min, without
+  saying 55) to free up spots and get a better one. No "Spires close" rows (open 30 min, known): only when they open.
+  Then Escorts, Dragonite, Escorts, Dragonite. No "Battlefield closes" (Rearmament starts at that time: one time once).
+- Rearmament (55 h in game = 2 days 7 h): inside a card; its buffs; in eloquent words: they can leave the battlefield
+  and keep the troops in the infirmary even over capacity, but must heal before using troops again, since anything
+  injured after that point dies at once; enough time to heal, only don't use troops until the infirmary is under capacity.
