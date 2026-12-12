@@ -75,23 +75,27 @@ function allianceCard(alliance: AllianceRoster, options: TyrantRosterOptions): s
       ` data-tyrant="${escapeForPage('tagopen|' + alliance.rosterId)}">${escapeForPage(alliance.tag)}</button>${list}</span>`
     : `<span class="tr-tag-name">${escapeForPage(alliance.tag)}</span>`;
   return `<section class="tr-card tr-alliance glass${isOpen ? ' tr-open' : ''}"><h3 class="tr-title">${tag}<b>${escapeForPage(shortNumber(total))}</b></h3>` +
-    part('Combatants', strongestFirst(alliance.combatants), COMBATANT_PLACES) + part('Fillers', strongestFirst(alliance.fillers), FILLER_PLACES) + '</section>';
+    '<div class="tr-scroll">' + part('Combatants', strongestFirst(alliance.combatants), COMBATANT_PLACES) +
+    part('Fillers', strongestFirst(alliance.fillers), FILLER_PLACES) + '</div></section>';
 }
 
 // The run's qualifying power, in the row under the top bar: the last alliance that qualified the time before, and
 // this time once it is known (typed by those who pick).
 // The power to qualify, one number beside Add, never on the cards (her, 11 Dec 19:49-19:55): last time's until sign-up
 // ends, then this time's, set by the battle managers. No "Last qualified" or "This time" words.
+// The power to qualify, beside Add and lined up with the first alliance's card, never on the cards (her, 11 Dec 19:49-19:55;
+// 12 Dec 18:36: no box, words before it): last time's until sign-up ends, then this time's, set by the battle managers,
+// typed in place.
 export function qualifyingFacts(lastQualified: number | null, thisQualified: number | null, mayEdit: boolean, signUpOver: boolean): string {
   if (!signUpOver) {
-    return lastQualified !== null ? `<span class="tr-fact" title="Power to qualify, last time"><b>${escapeForPage(shortNumber(lastQualified))}</b></span>` : '';
+    return `<span class="tr-fact">Last threshold<b>${lastQualified !== null ? escapeForPage(shortNumber(lastQualified)) : '–'}</b></span>`;
   }
   if (mayEdit) {
-    return `<input type="text" inputmode="numeric" class="svs-field tr-qualified" data-tyrant-qualified title="Power to qualify"` +
+    return `<label class="tr-fact">Threshold<input type="text" inputmode="numeric" class="tr-qualified" data-tyrant-qualified` +
       ` value="${thisQualified !== null ? escapeForPage(shortNumber(thisQualified)) : ''}"` +
-      ` placeholder="${lastQualified !== null ? escapeForPage(shortNumber(lastQualified)) : '–'}">`;
+      ` placeholder="${lastQualified !== null ? escapeForPage(shortNumber(lastQualified)) : '–'}"></label>`;
   }
-  return thisQualified !== null ? `<span class="tr-fact" title="Power to qualify"><b>${escapeForPage(shortNumber(thisQualified))}</b></span>` : '';
+  return `<span class="tr-fact">Threshold<b>${thisQualified !== null ? escapeForPage(shortNumber(thisQualified)) : '–'}</b></span>`;
 }
 
 export function tyrantRosterPage(options: TyrantRosterOptions): string {
