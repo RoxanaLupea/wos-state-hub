@@ -8,7 +8,7 @@ import { EDIT_ICON, editButton } from './edit-forms.ts';
 import { cancelWord, dataTable, formSection, rowForm, saveWord, text, type Column, type Field } from './data-table.ts';
 import type { Row } from '../data/records.ts';
 import { allianceTag } from '../data/alliances.ts';
-import { SVS_FAMILY, dayNameOf, eventTypeById, eventTypeName, eventsWithResults } from '../data/catalog.ts';
+import { SVS_FAMILY, dayNameOf, eventTypeById, eventTypeColor, eventTypeName, eventTypeShortName, eventsWithResults } from '../data/catalog.ts';
 import { longDayText, shortDayText } from './day-names.ts';
 import { dayFromText } from '../calendar/days.ts';
 import type { WorkContext } from './working-pages.ts';
@@ -19,6 +19,7 @@ import svsHistory from '../../seed/svs-results.json';
 import sunfireHistory from '../../seed/sunfire-results.json';
 import talHistory from '../../seed/tal-results.json';
 import { ADD_ICON } from './invite-row.ts';
+import { eventBadge, imageUrl } from './event-icon.ts';
 import { CHAMPIONSHIP_EDIT_FORM_ID, addResultsButton, championshipResult, championshipViewOf, championshipViewOfFields } from './championship-results.ts';
 import { SUBMITTED_EVENTS } from './submissions.ts';
 import { personChip, type PersonShown } from './person-chip.ts';
@@ -219,29 +220,45 @@ function svsRows(context: WorkContext): Row[] | null {
 }
 
 // The president as the game writes it, blue for ours and red for theirs (the invader,
-// when they won both parts).
+// when they won both parts), after the game's president or Supreme President logo.
 function presidentCell(run: SvsRun): string {
   if (!run.president) return '—';
   const side = run.preparation === 'loss' && run.battle === 'loss' ? 'theirs' : 'ours';
-  return `<span class="svs-name ${side}">[${escapeForPage(run.president.tag)}]${escapeForPage(run.president.name)}</span>`;
+  const isSupreme = !!run.preparation && run.preparation === run.battle;
+  const title = isSupreme ? 'Supreme President' : 'President';
+  return `<span class="history-president"><img src="${imageUrl(isSupreme ? 'supreme-president' : 'president')}" alt="${title}"` +
+    ` title="${title}"><span class="svs-name ${side}">[${escapeForPage(run.president.tag)}]${escapeForPage(run.president.name)}</span></span>`;
+}
+
+// A win, loss or draw in SvS's colours: blue for a win, red for a loss.
+function outcomeMark(value: unknown): string {
+  const word = outcomeText(value);
+  return word === '—' ? word : `<span class="history-outcome ${String(value)}">${word}</span>`;
 }
 
 const runOf = (row: Row) => row.run as SvsRun;
 const SVS_COLUMNS: Column[] = [
   { label: 'Date', cell: row => dateCell(row.date) },
   { label: 'Opponent', cell: row => runOf(row).opponentState ? '#' + runOf(row).opponentState : '—' },
-  { label: 'Preparation', cell: row => outcomeText(runOf(row).preparation) },
-  { label: 'Battle', cell: row => outcomeText(runOf(row).battle) },
-  { label: 'State of Power', cell: row => outcomeText(runOf(row).result) },
+  { label: 'Prep', cell: row => outcomeMark(runOf(row).preparation) },
+  { label: 'Battle', cell: row => outcomeMark(runOf(row).battle) },
+  { label: 'Total', cell: row => outcomeMark(runOf(row).result) },
   { label: 'President', cell: row => presidentCell(runOf(row)) }
 ];
+
+// One event's history on the State page's Results: a panel headed by the event's logo and name, in its colour
+// (her, 12 Dec: SvS on the left, Sunfire on the right; Tyrant, Hellfire and Icefire Warhymn to come).
+function historyPanel(eventTypeId: string, id: string, body: string): string {
+  return `<section class="history-panel glass" id="${id}" style="--event-colour:${escapeForPage(eventTypeColor(eventTypeId))}">` +
+    `<div class="history-head">${eventBadge(eventTypeId, 'small')}<h2>${escapeForPage(eventTypeShortName(eventTypeId))}</h2></div>` +
+    body + '</section>';
+}
 
 // The whole SvS history, for the State page.
 export function svsHistorySection(context: WorkContext): string {
   const rows = svsRows(context);
-  return '<section class="work-section" id="svs-history"><div class="work-head"><h2>SvS history</h2></div>' +
-    (rows ? dataTable(SVS_COLUMNS, rows, 'No SvS is recorded yet.') : '<p class="work-empty">Loading…</p>') +
-    '</section>';
+  return historyPanel('svs', 'svs-history',
+    rows ? dataTable(SVS_COLUMNS, rows, 'No SvS is recorded yet.') : '<p class="work-empty">Loading…</p>');
 }
 
 // An SvS event's Results tab: this SvS, drawn like the game's screens, and the way to
@@ -371,7 +388,7 @@ function sunfireResults(options: ResultsOptions): string {
 // Every Sunfire Castle's president: those recorded here, and the Hall of Fame before.
 export function sunfireHistorySection(context: WorkContext): string {
   const recorded = resultsOf(context, 'sunfire');
-  if (!recorded) return '<section class="work-section" id="sunfire-history"><p class="work-empty">Loading…</p></section>';
+  if (!recorded) return historyPanel('sunfire', 'sunfire-history', '<p class="work-empty">Loading…</p>');
   const dates = new Set(recorded.map(one => String(one.row.event_date)));
   const rows: Row[] = recorded.map(one => ({ date: one.row.event_date, run: sunfireRunOf(one, undefined) } as Row))
     .concat((sunfireHistory as Record<string, unknown>[]).filter(one => !dates.has(String(one.date)))
@@ -381,11 +398,11 @@ export function sunfireHistorySection(context: WorkContext): string {
     { label: 'Date', cell: row => dateCell(row.date) },
     { label: 'President', cell: row => {
       const president = (row.run as SunfireRun).president;
-      return president ? `[${escapeForPage(president.tag)}]${escapeForPage(president.name)}` : '—';
+      return president ? `<span class="history-president"><img src="${imageUrl('president')}" alt="President" title="President">` +
+        `<span>[${escapeForPage(president.tag)}]${escapeForPage(president.name)}</span></span>` : '—';
     } }
   ];
-  return '<section class="work-section" id="sunfire-history"><div class="work-head"><h2>Sunfire Castle history</h2></div>' +
-    dataTable(columns, rows, 'No Sunfire Castle is recorded yet.') + '</section>';
+  return historyPanel('sunfire', 'sunfire-history', dataTable(columns, rows, 'No Sunfire Castle is recorded yet.'));
 }
 
 // ---------------------------------------------------------------------------

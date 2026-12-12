@@ -176,12 +176,14 @@ main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 0.2
   :root[data-section="event"][data-event="svs"] .lb-boards { justify-content: space-between; column-gap: 0; }
 }
 
-/* State's Leaderboards and Admin's Compare on the 18 columns (her, 12 Dec: "put everything on the grid"; her reason for
-   more columns, 8 Dec: "displaying 4 or 5 leaderboards or 6 depending on width"): four boards a line, each 4 columns
-   wide with the grid's gap, the tabs where every page's tabs start. */
+/* State's Leaderboards on the 18 columns (her, 12 Dec: "make them 3 columns, and that will make five of them fit"):
+   five boards a line, each 3 columns wide, the spare column shared out as the gaps (as SvS's Side by side does), and
+   less room on the left of each board so the millions fit. The tabs start where every page's tabs start. */
 @media (min-width: 1000px) {
-  :root:not([data-section="event"]) main.page:has(> .lb-page) { --lb-cols: 4; --lb-card: calc(var(--column) * 4 + var(--gutter) * 3); }
-  :root:not([data-section="event"]) main.page:has(> .lb-page) > .section-nav { width: auto; margin-left: 0; margin-right: 0; }
-  :root:not([data-section="event"]) .lb-boards { justify-content: start; column-gap: var(--gutter); }
+  :root[data-section="state"] main.page:has(> .lb-page) { --lb-cols: 5; --lb-card: calc(var(--column) * 3 + var(--gutter) * 2); }
+  :root[data-section="state"] main.page:has(> .lb-page) > .section-nav { width: auto; margin-left: 0; margin-right: 0; }
+  :root[data-section="state"] .lb-boards { justify-content: space-between; column-gap: 0; }
+  :root[data-section="state"] .lb-board.glass { padding: 0.75rem 0.75rem 0.375rem 0.5rem; }
+  :root[data-section="state"] .lb-page.alone .lb-row { grid-template-columns: 1.125rem minmax(0, 1fr); }
+  :root[data-section="state"] .lb-page.alone .lb-side { column-gap: 0.375rem; }
 }
-
