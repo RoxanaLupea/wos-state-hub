@@ -4442,7 +4442,7 @@ function tyrantMap(run: BattleWindow) {
   const playing = inAllianceOrder(rosters, roster => allianceById(String(roster.alliance_id)) ??
     { id: String(roster.alliance_id), tag: String(roster.alliance_id), sortOrder: 999, isMain: false, isStateAlliance: false, mainAllianceId: null } as Alliance)
     .map(roster => allianceById(String(roster.alliance_id))?.tag ?? String(roster.alliance_id));
-  return { playing, ...tyrantMapMarkup({
+  return { playing, admin: isAdmin(person), ...tyrantMapMarkup({
     battleDate: run.battleDate, dayStart: run.day * MINUTES_PER_DAY, now: nowMinute(),
     userId: person?.userId ?? '', userName: main ? barAccountOf(main).name : person?.loginName ?? '',
     signedIn: Boolean(person), isAdmin: isAdmin(person), isPlanner: managesBattles(person),
@@ -6622,6 +6622,21 @@ function startListening(): void {
     setBattleRedraw(draw);
     // SvS Plan and Battle map: a field left or a choice picked in a draft.
     document.addEventListener('change', event => { if (event.target instanceof HTMLElement) battleChange(event.target); });
+    // Her test slider on the Tyrant Schedule (12 Dec): the clock under it follows while it moves; the page when let go.
+    document.addEventListener('input', event => {
+      const slider = event.target instanceof HTMLInputElement && event.target.matches('[data-ts-slider]') ? event.target : null;
+      const clock = slider?.parentElement?.querySelector('[data-ts-slider-clock]');
+      if (slider && clock) { const at = Number(slider.value); clock.textContent = String(Math.floor(at / 60)).padStart(2, '0') + ':' + String(at % 60).padStart(2, '0'); }
+    });
+    document.addEventListener('change', event => {
+      if (event.target instanceof HTMLInputElement && event.target.matches('[data-ts-slider]')) { (window as any).TS_TEST_MINUTE = Number(event.target.value); draw(); }
+    });
+    document.addEventListener('click', event => {
+      const target = event.target instanceof Element ? event.target : null;
+      const view = target?.closest<HTMLElement>('[data-ts-view]');
+      if (view) { (window as any).TS_BATTLE_VIEW = view.dataset.tsView; draw(); }
+      if (target?.closest('[data-ts-slider-off]')) { delete (window as any).TS_TEST_MINUTE; draw(); }
+    });
     document.addEventListener('change', event => { if (event.target instanceof HTMLElement) fortPlaceChange(event.target); });
     // Frostdragon Tyrant's Roster: this run's qualifying power, kept for the next run.
     document.addEventListener('change', event => {

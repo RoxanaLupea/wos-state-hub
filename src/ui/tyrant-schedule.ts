@@ -34,6 +34,9 @@ export function tyrantPlacePoint(place) {
 // part: the whole page on a computer; on the phone each in its own tab (her, 11 Dec 23:17): 'schedule', 'skills', 'map'.
 // map: the alliances placed on the map and its drafts bar (battle-planning.ts, tyrantMapMarkup).
 export function tyrantSchedulePage(startMinute: number, nowMinute: number, part = 'all', map: any = null): string {
+  // Her test slider (12 Dec 07:20): a time picked on battle day stands in for now, so every part shows it.
+  const testMinute = typeof window !== 'undefined' ? window.TS_TEST_MINUTE : undefined;
+  if (typeof testMinute === 'number') nowMinute = startMinute + 6 * DAY + testMinute;
   // A date on the timeline: the day after the start, and the time (minutes after midnight UTC).
   const when = (dayAfter, minuteOfDay) => {
     const date = new Date((startMinute + dayAfter * DAY + minuteOfDay) * 60000);
@@ -190,7 +193,16 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const versionStatus = '<div class="ts-line ts-ends">' + phase(when(6, 660), 'Battle', '7 hours', weekBattle) + nowPoint +
     '<div class="ts-cap">' + when(6, 1080) + '</div></div>';
   const battleView = (typeof window !== 'undefined' && window.TS_BATTLE_VIEW === 'status') ? versionStatus : versionNext;
-  const schedule = `<div class="ts-col ts-schedule">${battleDay ? battleView : before}</div>`;
+  // Admins see the test slider over the schedule: battle day from 10:30 to 18:00, a minute a step, and the two versions
+  // side by side as the site's tabs; the page follows when the slider is let go.
+  const picked = typeof testMinute === 'number' ? testMinute : Math.max(630, Math.min(1080, minuteOfBattle));
+  const versionTab = (value, words) => `<button type="button" class="info-tab" role="tab" aria-selected="${(window.TS_BATTLE_VIEW === 'status') === (value === 'status')}"` +
+    ` data-ts-view="${value}">${words}</button>`;
+  const slider = map?.admin ? `<div class="ts-test"><input type="range" min="630" max="1080" step="1" value="${picked}" data-ts-slider aria-label="Battle time">` +
+    `<b data-ts-slider-clock>${typeof testMinute === 'number' ? clockOf(testMinute) : 'Now'}</b>` +
+    `<div class="info-tabs" role="tablist">${versionTab('next', 'Version 1')}${versionTab('status', 'Version 2')}</div>` +
+    (typeof testMinute === 'number' ? '<button type="button" class="row-word" data-ts-slider-off>Now</button>' : '') + '</div>' : '';
+  const schedule = `<div class="ts-col ts-schedule">${slider}${battleDay ? battleView : before}</div>`;
   const POINTS_LIST = '<details class="ts-part ts-points"><summary><span class="ts-part-name">How to get points' + chevron + '</span></summary>' +
         [['Gather 1,000 Meat in the Wilderness', '1'], ['Gather 1,000 Wood in the Wilderness', '1'], ['Gather 200 Coal in the Wilderness', '1'],
          ['Gather 50 Iron in the Wilderness', '1'], ...[1, 1, 2, 3, 4, 7, 10, 14, 18, 24, 30].map((points, level) => [`Train 1 Lv. ${level + 1} Troop`, String(points)])]

@@ -475,3 +475,8 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-track > span.ts-here strong { color: var(--section); }
 .ts-track > span.ts-here i { box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--section) 35%, transparent); }
 .ts-maxed { margin-top: 0.375rem; font-size: 0.8125rem; font-weight: 800; color: var(--section); }
+/* Her test slider (admins): battle day's time and the two versions. */
+.ts-test { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0 0 0.875rem 4.75rem; }
+.ts-test input[type="range"] { flex: 1 1 12rem; accent-color: var(--section); }
+.ts-test b { min-width: 3rem; font-size: 0.9375rem; font-weight: 800; color: var(--section); }
+.ts-test .info-tabs { margin: 0; border: none; }
