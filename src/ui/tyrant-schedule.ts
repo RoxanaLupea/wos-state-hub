@@ -208,14 +208,14 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const tags = '<svg class="ts-areas" viewBox="0 0 2144 1907">' + drawn.map(one => one[1]).join('') + '</svg>';
   // The drafts bar in its own row above the map, the SvS map's toolbar row (Edit, the drafts, Private, Publish).
   const mapCol = (map?.ask ?? '') + `<div class="bt-page ts-mapwork${map?.editing ? ' ts-editing' : ''}"><div class="ts-colhead ts-maphead">Where we go</div>` +
-    // Export, the SvS map's: a picture of the map as it is shown, for anyone looking at it.
-    (map ? `<div class="bt-map-toolbar">${map.bar}<div class="bt-view-tools"><button type="button" class="row-word bt-export"` +
+    // The SvS map's frame: its tools over the map's top edge (a row above it on a phone), and its Export.
+    '<div class="bt-map-frame">' + (map ? `<div class="bt-map-toolbar">${map.bar}<div class="bt-view-tools"><button type="button" class="row-word bt-export"` +
       ` data-bt="export|tyrant-map|">${EXPORT_ICON}<span>Export</span></button></div></div>` : '') +
     '<div class="ts-board"><img src="' + img('map-background-cross') + '" alt="">' + areas +
     spot('ts-spire', 'shield-spire', 'Shield', 49.2, 21.2, '+50% Defense') + spot('ts-spire', 'blade-spire', 'Blade', 18.8, 53.3, '+50% Attack') +
     spot('ts-spire', 'dragonbane-spire', 'Dragonbane', 80, 53.3, '+50% Lethality') + spot('ts-spire', 'life-spire', 'Life', 49.2, 84.2, '+50% Health') +
     spot('ts-capital', 'capital', 'Capital', 49.2, 53.3) + tags + hit + (map?.pick ?? '') +
-    '</div></div></div>';
+    '</div></div></div></div>';
 
   if (part === 'skills') return `<div class="ts-page ts-part-page">${skillCol}</div></div>`;
   if (part === 'map') return `<div class="ts-page ts-part-page"><div class="ts-col ts-sidecol">${mapCol}</div>`;
@@ -234,12 +234,15 @@ export async function exportTyrantMap() {
   const board = document.querySelector('.ts-mapwork .ts-board');
   if (!board) return;
   const box = board.getBoundingClientRect();
+  // 2400 wide, as every map's picture (notes/standards/maps.md); drawn in the map's own pixels, scaled to it.
+  const outWidth = 2400, outHeight = Math.round(2400 * TYRANT_MAP_HEIGHT / TYRANT_MAP_WIDTH);
   const scale = TYRANT_MAP_WIDTH / box.width;
   const canvas = document.createElement('canvas');
-  canvas.width = TYRANT_MAP_WIDTH;
-  canvas.height = TYRANT_MAP_HEIGHT;
+  canvas.width = outWidth;
+  canvas.height = outHeight;
   const paint = canvas.getContext('2d');
   if (!paint) return;
+  paint.scale(outWidth / TYRANT_MAP_WIDTH, outHeight / TYRANT_MAP_HEIGHT);
   const fonts = await nameFontRules();
   const asPicture = (text) => new Promise((resolve, reject) => {
     const image = new Image();

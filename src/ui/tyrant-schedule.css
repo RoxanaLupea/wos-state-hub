@@ -111,7 +111,7 @@
 /* Our areas on the map: slices and circles that fade from the building outward; the tag in white. */
 .ts-areas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .ts-areas text { font-size: 64px; font-weight: 900; fill: #FFFFFF; text-anchor: middle; dominant-baseline: central;
-  paint-order: stroke; stroke: color-mix(in srgb, var(--pin) 55%, #0B2240); stroke-width: 10px; stroke-linejoin: round; }
+  paint-order: stroke; stroke: color-mix(in srgb, var(--pin) 45%, var(--page-color)); stroke-width: 10px; stroke-linejoin: round; } /* the SvS names' outline */
 
 /* The battle, a card per half hour, two to a row: the hour on the left, its half past on the right. */
 .ts-halves { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; margin-top: 0.25rem; }
