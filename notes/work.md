@@ -6,9 +6,14 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 ## In progress
 
-- Frostdragon Tyrant (12 Dec 13:55, her "put them on the preview"): branch tyrant-tabs merged into preview, not live: tabs
-  Schedule / Line-up / Info, her timeline (08:53 version), editable instructions (part 'tyrant-plan', DB allowed 13:41).
-  Map fix live: Cancel undoes placements in a draft just made by Edit.
+- Frostdragon Tyrant, on the preview (not live): tabs Schedule / Line-up / Info (phone also Map). Schedule on a computer:
+  timeline columns 1-5, instructions 6-10, Attack/Defence cards then the map 11-16. Instructions = the rules' items
+  (icon, title, points), part 'tyrant-plan', Draft 1 in the database holds her points (she is editing it). Map: only the
+  playing alliances, another state's tag + number, colours, pin under ours. Test slider steps through phases.
+  Open: on the phone the Attack/Defence cards show nowhere; the phone layout has edge problems (Line-up fixed 15:55; she
+  wants the phone fixed in another chat); icons: she will say which go where.
+- Trial admin (live and preview, 12 Dec): Discord "ice2thecore" sees all an admin sees, saves nothing
+  (src/data/trial-sandbox.ts, supabase/trial-admin.sql).
 - The preview (her, 8 Dec, on her "yes"): the site's address + /preview/, from the preview branch; site changes go
   there first and reach users only when she says to release (CLAUDE.md, "The preview and releasing"). Set up 8 Dec.
   The preview has a small "PREVIEW" tab above the logo (her yes, 8 Dec; only the preview shows it): on the preview
