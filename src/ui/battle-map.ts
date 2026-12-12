@@ -512,9 +512,12 @@ function mapTools(data: MapData, options: BattleMapOptions, time: number): MapTo
 // logo, and something else for others, like global rules"); whoever makes them picks one.
 const RULE_ICONS: Record<string, () => string> = { location: () => PIN_DRAWN, sunfire: sunfireLogo, battle: () => BATTLE_ICON,
   attack: () => ATTACK_PICTURE, defence: () => DEFENCE_PICTURE,
-  global: () => GLOBE_DRAWN, other: () => GLOBE_DRAWN };
+  global: () => GLOBE_DRAWN, other: () => GLOBE_DRAWN,
+  // The Frostdragon Tyrant's own pictures (12 Dec): its Dragonite and its Escorts.
+  dragonite: () => `<img class="bt-drawn bt-logo" src="${imageUrl('frostdragon-tyrant/dragonite-ore-large')}" alt="">`,
+  escort: () => `<img class="bt-drawn bt-logo" src="${imageUrl('frostdragon-tyrant/frostdragon-escort')}" alt="">` };
 const RULE_ICON_WORDS: [string, string][] = [['location', 'Location'], ['sunfire', 'Sunfire Castle'], ['battle', 'Battle'],
-  ['attack', 'Attack'], ['defence', 'Defence'], ['global', 'Global'], ['', 'No icon']];
+  ['attack', 'Attack'], ['defence', 'Defence'], ['global', 'Global'], ['dragonite', 'Dragonite'], ['escort', 'Escort'], ['', 'No icon']];
 
 interface RuleSection { key: string; order: number; icon: string; title: string; text: string }
 

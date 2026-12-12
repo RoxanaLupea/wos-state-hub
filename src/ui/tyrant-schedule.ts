@@ -422,13 +422,9 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   if (part === 'map') return `<div class="ts-page ts-part-page"><div class="ts-col ts-sidecol">${mapCol}</div>`;
   // The instructions in the middle (her, 12 Dec 13:30): editable like the SvS plan (its own sections and notes, drafts,
   // Publish); the target written from where ICE is placed on the map, the allies by state; Attack and Defence under the map.
-  // The target, written in the instructions (her, 12 Dec 14:21: editable, never read from the map).
-  const target = map?.plan?.target ? `<div class="ts-target"><span class="ts-step-word ts-blue"><span>Target</span></span>` +
-    `${map.plan.editing ? map.plan.target : `<strong>${map.plan.target}</strong>`}</div>` : '';
-  const allies = map?.plan?.allies ? `<div class="ts-target"><span class="ts-step-word ts-blue"><span>Allies</span></span>` +
-    `${map.plan.editing ? map.plan.allies : `<strong>${map.plan.allies}</strong>`}</div>` : '';
+  // Target and Allies are items of the instructions like every other point (her, 12 Dec 14:42).
   const instructions = '<div class="ts-col ts-guide"><div class="ts-colhead">Instructions</div>' +
-    (map?.plan ? `${map.plan.ask}<div class="bt-page ts-planwork${map.plan.editing ? ' editing' : ''}">${map.plan.bar}${target}${allies}${map.plan.sections}</div>` : '') + '</div>';
+    (map?.plan ? `${map.plan.ask}<div class="bt-page ts-planwork${map.plan.editing ? ' editing' : ''}">${map.plan.bar}${map.plan.sections}</div>` : '') + '</div>';
   const setups = map?.plan?.setups ? `<div class="bt-page ts-setups${map.plan.editing ? ' editing' : ''}">${map.plan.setups}</div>` : '';
   // Attack and Defence at the top of the map's column, above the map (her, 12 Dec 14:35).
   const page = `<div class="ts-page">${schedule}${instructions}<div class="ts-col ts-sidecol ts-mapside">${setups}${mapCol}</div>`;
