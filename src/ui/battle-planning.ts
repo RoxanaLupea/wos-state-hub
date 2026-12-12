@@ -9,11 +9,11 @@ import {
   publishDraft, watchBattle, type BattleDraft, type BattlePart, type PublishedPart, type DraftContent
 } from '../data/battle-drafts.ts';
 import { forgetPlayerSearch, playerSearchChoice } from './player-search.ts';
-import { type PartView, pickChoices, sunfireLogo, askMarkup, draftsBar, contentOf, newId, textField } from './battle-common.ts';
+import { type PartView, pickChoices, sunfireLogo, askMarkup, draftsBar, contentOf, newId, textField, addButton } from './battle-common.ts';
 import { joinerHeroes } from '../data/hero-list.ts';
 import { imageUrl } from './event-icon.ts';
 import { battlePlanPage, leadSlots, withFormations, newFormation, type Formation, firstPlanEntries, firstTyrantPlanEntries, planPieces, rallyEntry, sectionEntry, setupEntry, ralliesOfSection, type Lead } from './battle-plan.ts';
-import { battleMapPage, firstRulesEntries, ruleSectionEntry, areaEntry, sideTiles, shownTime, type Side, type SpotPlayer, exportMap, setMapView, shownMapView, type BattleMapOptions, PICKABLE_COLOURS } from './battle-map.ts';
+import { battleMapPage, firstRulesEntries, ruleSectionEntry, areaEntry, sideTiles, shownTime, type Side, type SpotPlayer, exportMap, setMapView, shownMapView, type BattleMapOptions, PICKABLE_COLOURS, ruleSectionsMarkup } from './battle-map.ts';
 import { forgetMapView } from './map-pan-zoom.ts';
 import { nextDraftName } from './draft-names.ts';
 import { exportTyrantMap, TYRANT_MAP_WIDTH, TYRANT_MAP_HEIGHT } from './tyrant-schedule.ts';
@@ -277,7 +277,7 @@ function askedQuestion(action: string, part: BattlePart, first: string): string 
   }
   const draft = openDraft(part);
   const value = draft ? entry(draft, first) : {};
-  if (action === 'unsection' && (part === 'plan' || part === 'tyrant-plan')) {
+  if (action === 'unsection' && part === 'plan') {
     const minute = Number(value.start) || 0;
     return `Delete the ${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')} section and its waves?`;
   }
@@ -433,7 +433,7 @@ function act(action: string, part: BattlePart, first: string, second: string, co
       return done();
     }
     case 'section': {
-      const [key, value] = part === 'rules' ? ruleSectionEntry(content) : sectionEntry(content);
+      const [key, value] = part === 'rules' || part === 'tyrant-plan' ? ruleSectionEntry(content) : sectionEntry(content);
       void setEntry(draft, key, value);
       return done();
     }
@@ -1088,9 +1088,9 @@ function endTyrantCircle(): void {
   redraw();
 }
 
-// The Tyrant's instructions (her, 12 Dec 13:30): the SvS plan's own pieces for the part 'tyrant-plan': its drafts bar and
-// sections (Securing spots, the battle, their notes) for the middle of the Schedule, its setups (Attack, Defence) for
-// under the map; the allies a field of its own.
+// The Tyrant's instructions (her, 12 Dec 13:30; 14:14: "These are instructions. The blocks are not the times"): drafted
+// like the SvS plan; her points as the rules' items (title, one point per line) in the middle of the Schedule; the SvS
+// plan's setups (Attack, Defence) under the map; the allies a field of their own.
 export function tyrantPlanMarkup(context: BattleContext): { bar: string; sections: string; setups: string; allies: string; editing: boolean; ask: string } {
   current = context;
   planPart = 'tyrant-plan';
@@ -1100,5 +1100,7 @@ export function tyrantPlanMarkup(context: BattleContext): { bar: string; section
   const alliesText = String((pieces.content as Record<string, unknown> | null)?.allies ?? '');
   const allies = pieces.editing ? textField('tyrant-plan', 'allies', '', alliesText, 'Allies by state, e.g. 1016 · 1008 · 954 · 967', 'bt-grow') : alliesText;
   const ask = asking && asking.part === 'tyrant-plan' ? askMarkup(asking.question, asking.yes) : '';
-  return { bar: pieces.bar, sections: pieces.left, setups: pieces.right, allies, editing: pieces.editing, ask };
+  const points = pieces.content ? ruleSectionsMarkup('tyrant-plan', pieces.content, pieces.editing, openPick) +
+    (pieces.editing ? addButton('section|tyrant-plan|', 'Section') : '') : '';
+  return { bar: pieces.bar, sections: points, setups: pieces.right, allies, editing: pieces.editing, ask };
 }

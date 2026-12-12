@@ -17,7 +17,7 @@ import { nicknameOf } from '../data/nicknames.ts';
 import { eventTypeColor } from '../data/catalog.ts';
 import { nicknameMarkup } from './nickname-field.ts';
 import { evenName, mapWords } from './plain-name.ts';
-import type { DraftContent } from '../data/battle-drafts.ts';
+import type { DraftContent, BattlePart } from '../data/battle-drafts.ts';
 import {
   type PartView, contentOf, openDraftOf, draftsBar, richText, clock, newId, addButton, textField,
   textArea, pickMenu, CANCEL_ICON, typedPick, pageTabs, sunfireLogo, iconButton, PIN_DRAWN, BATTLE_ICON, GLOBE_DRAWN, UP_ICON, DOWN_ICON, ATTACK_PICTURE, DEFENCE_PICTURE
@@ -572,25 +572,31 @@ function rulesMarkup(view: PartView, ourState: number, theirState: number | null
   const heading = `<h2 class="bt-rules-heading">SvS RULES <span><i class="ours">${ourState}</i> vs ` +
     (editing ? `<input type="number" inputmode="numeric" class="svs-field bt-field bt-state" data-bt-field="rules|heading|theirs" value="${theirs ?? ''}" aria-label="Their state">`
       : `<i class="theirs">${theirs ?? '?'}</i>`) + '</span></h2>';
-  const sections = rules.sections.map((section, at) => {
+  const sections = ruleSectionsMarkup('rules', content, editing, openPick);
+  return `<section class="bt-rules glass">${bar}${heading}${sections}${editing ? addButton('section|rules|', 'Section') : ''}</section>`;
+}
+
+// The rules' items (icon, title, one point per line), shared by the SvS rules and the Tyrant instructions (her, 12 Dec).
+export function ruleSectionsMarkup(part: BattlePart, content: DraftContent, editing: boolean, openPick: string | null): string {
+  const rules = rulesOf(content);
+  return rules.sections.map((section, at) => {
     if (editing) {
       // Up and down move the section (her, 4 Dec); the first has no up, the last no down.
-      const moves = (at > 0 ? iconButton(`ruleup|rules|${section.key}`, UP_ICON, 'Move up') : '') +
-        (at < rules.sections.length - 1 ? iconButton(`ruledown|rules|${section.key}`, DOWN_ICON, 'Move down') : '');
+      const moves = (at > 0 ? iconButton(`ruleup|${part}|${section.key}`, UP_ICON, 'Move up') : '') +
+        (at < rules.sections.length - 1 ? iconButton(`ruledown|${part}|${section.key}`, DOWN_ICON, 'Move down') : '');
       const pick = 'icon:' + section.key;
-      const menu = openPick === pick ? pickMenu('rules', pick, RULE_ICON_WORDS.map(([value, word]) =>
+      const menu = openPick === pick ? pickMenu(part, pick, RULE_ICON_WORDS.map(([value, word]) =>
         ({ value, label: word, icon: value ? RULE_ICONS[value]() : '', on: value === section.icon }))) : '';
       return `<section class="bt-rule-section editing"><h3><span class="bt-pick-at"><button type="button" class="bt-rule-icon bt-icon-pick"` +
-        ` data-bt="pick|rules|${pick}">${section.icon ? RULE_ICONS[section.icon]?.() ?? '' : '+'}</button>${menu}</span>` +
-        `${textField('rules', section.key, 'title', section.title, 'Title', 'bt-grow')}${moves}</h3>` +
-        textArea('rules', section.key, 'text', section.text, 'One rule per line, **bold**', Math.max(2, section.text.split('\n').length)) +
-        `<button type="button" class="quiet-word remove" data-bt="unsection|rules|${section.key}"><span class="words">Delete section</span></button></section>`;
+        ` data-bt="pick|${part}|${pick}">${section.icon ? RULE_ICONS[section.icon]?.() ?? '' : '+'}</button>${menu}</span>` +
+        `${textField(part, section.key, 'title', section.title, 'Title', 'bt-grow')}${moves}</h3>` +
+        textArea(part, section.key, 'text', section.text, 'One rule per line, **bold**', Math.max(2, section.text.split('\n').length)) +
+        `<button type="button" class="quiet-word remove" data-bt="unsection|${part}|${section.key}"><span class="words">Delete section</span></button></section>`;
     }
     const lines = section.text.split('\n').map(line => line.trim()).filter(Boolean);
     return `<section class="bt-rule-section"><h3>${section.icon ? `<span class="bt-rule-icon">${RULE_ICONS[section.icon]?.() ?? ''}</span>` : ''}` +
       `${escapeForPage(section.title)}</h3><ul>${lines.map(line => `<li>${richText(line)}</li>`).join('')}</ul></section>`;
   }).join('');
-  return `<section class="bt-rules glass">${bar}${heading}${sections}${editing ? addButton('section|rules|', 'Section') : ''}</section>`;
 }
 
 export interface BattleMapOptions {

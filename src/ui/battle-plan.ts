@@ -111,21 +111,23 @@ export function firstPlanEntries(): [string, unknown][] {
   return entries;
 }
 
-// The Tyrant instructions' first draft (her Discord post "FDT Instructions", her decisions 12 Dec 13:30): Securing spots
-// 11:00-12:00 and the battle 12:00-17:00, each with its notes; Attack and Defence with her ratios, leads and joiners.
+// The Tyrant instructions' first draft (her Discord post "FDT Instructions", her decisions 12 Dec 13:30, point by point):
+// the rules' items, each point one line; Attack and Defence with her ratios, leads and joiners.
 export function firstTyrantPlanEntries(): [string, unknown][] {
   const formation = (ratio: number[], leads: string[], joiners: [string, string][]) => ({ ratio, leads,
     joiners: [...joiners, ...Array.from({ length: 4 - joiners.length }, () => ['', ''])].map(([hero, alt]) => ({ hero, alt })) });
   return [
-    ['section:' + newId(), { start: 660, end: 720, swaps: [], notes: '**Securing spots.** Enter the battlefield as soon as possible. Teleporting ' +
-      'starts at 11:05: aim for the **first 3 rows**; if you don\'t get a spot there in the first seconds, take any close spot at once. ' +
-      '**Reinforce** the people around you and say when you are attacked. Be **online** in voice or chat: spots get shuffled a lot, so the ' +
-      'leads end up as close to the Spire as possible, with room for as many people as possible.' }],
-    ['section:' + newId(), { start: 720, end: 1020, swaps: [], notes: '**Battle.** Full **T12** with the highest kills to the rally lead who ' +
-      'has **pets** active. Pet schedule: **Twisty › Richie › TIF**. The goal: secure the Spire.\n\n**Gathering & hunting** is extremely ' +
-      'important. Use a **gathering speed buff** and keep **at least 2 marches gathering**, your best ones. Everyone not close enough to the ' +
-      'Spire to join rallies prioritises gathering and hunting. The next Dragonite tiles and Escorts are announced in alliance chat and found ' +
-      'with the magnifying glass.' }],
+    ['section:' + newId(), { order: 0, icon: 'location', title: 'Securing spots, 11:00 to 12:00 UTC', text: 'Enter the battlefield as soon as possible.\n' +
+      'Teleporting starts at **11:05**: aim for the **first 3 rows**; if you don\'t get a spot there in the first seconds, take any close spot at once.\n' +
+      '**Reinforce** the people around you and say when you are attacked.\n' +
+      'Be **online** in voice or chat: spots get shuffled so the leads end up closest to the Spire, with room for as many people as possible.' }],
+    ['section:' + newId(), { order: 1, icon: 'battle', title: 'Battle', text: 'Full **T12** with the highest kills to the rally lead who has **pets** active.\n' +
+      'Pet schedule: **Twisty › Richie › TIF**.' }],
+    ['section:' + newId(), { order: 2, icon: 'attack', title: 'Goal', text: 'Secure a Spire.' }],
+    ['section:' + newId(), { order: 3, icon: '', title: 'Gathering & hunting', text: '**Extremely important.**\n' +
+      'Use a **gathering speed buff** and keep **at least 2 marches** gathering, your best ones.\n' +
+      'Not close to the Spire: prioritise gathering & hunting.\n' +
+      'Dragonite tiles and Escorts are announced in alliance chat; find them with the **magnifying glass**.' }],
     ['setup:' + newId(), { order: 0, title: 'Attack', note: 'Join with Norah if you can, otherwise one of the others. More than one Norah is fine. ' +
       'Leads: Gregory instead of Magnus, Blanchette instead of Hendrik.',
       formations: [formation([50, 1, 49], ['magnus', 'mia', 'hendrik'], [['norah', ''], ['seo-yoon', ''], ['jessie', ''], ['gwen', 'hendrik']])] }],
