@@ -202,7 +202,6 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     '<div class="ts-part-title ts-trivia-title">Trivia<span class="ts-pay">' + right + mark + '1K</span></div>' + TRIVIA);
   // What the battlefield gives (WoSTools): Escorts every 30 minutes, the Ores 15 minutes after them; the skills' own
   // "every" timer and their Dragonite picture.
-  const every = minutes => `<span class="ts-every">${lineIcon(cooldownPath)}${minutes}m</span>`;
   const battlefield = card('Battlefield',
     item(pic('frostdragon-escort'), 'Escorts', '', every(30) + value('dragonite-ore-large', '300', 'Dragonite') + value('', '30K', 'points')) +
     item(pic('dragonite-ore-large'), 'Dragonite Ores', '', every(30) + value('dragonite-ore-small', '600', 'Lv. 1') + value('dragonite-ore-large', '1,200', 'Lv. 2')));
