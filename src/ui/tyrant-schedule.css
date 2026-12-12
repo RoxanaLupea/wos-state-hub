@@ -507,3 +507,6 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-brow.ts-step-next .ts-part img { width: 2.25rem; height: 2.25rem; }
 .ts-brow.ts-step-next .ts-timer { font-size: 1.125rem; }
 .ts-brow.ts-step-next .ts-timer .line-icon { width: 1.25rem; height: 1.25rem; }
+.ts-part .ts-glyph { width: 1.75rem; height: 1.75rem; display: inline-flex; align-items: center; justify-content: center; color: var(--section); }
+.ts-part .ts-glyph svg { width: 1.25rem; height: 1.25rem; }
+.ts-part small { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }

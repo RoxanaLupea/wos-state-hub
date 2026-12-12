@@ -166,7 +166,8 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // present ("Capital open"), the next one in blue and bigger, then the one after; each with its time and point on the
   // line on the left, and a timer with the time left on the right.
   // 11:00 and 11:05 first, the game's names (her rules screenshots); 11:00 is the card's own time, shown once.
-  const STEPS = [[660, [['prep', 'Battle Preparation Time', 'Battle Preparation Time']]], [665, [['prepEnd', 'Preparation Time ends', 'Preparation Time over']]]];
+  const STEPS = [[660, [['prep', 'Battle Preparation Time', 'Battle Preparation Time', 'No teleport, attack, scout or garrison']]],
+    [665, [['prepEnd', 'Preparation Time ends', 'Preparation Time over']]]];
   for (let at = 720; at < 1020; at += 15) {
     const parts = [];
     if (at === 720) parts.push(['capital', 'Capital opens', 'Capital open']);
@@ -184,7 +185,8 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const battleRows = shown.map(([at, parts]) => {
     const index = STEPS.findIndex(([when]) => when === at);
     const kind = index === currentIndex ? 'ts-step-current' : index === currentIndex + 1 ? 'ts-step-next' : '';
-    const words = parts.map(([key, future, present]) => `<span class="ts-part">${PICS[key]}<span>${index <= currentIndex ? present : future}</span></span>`).join('');
+    const words = parts.map(([key, future, present, note]) => `<span class="ts-part">${PICS[key]}<span>${index <= currentIndex ? present : future}` +
+      `${note ? `<small>${note}</small>` : ''}</span></span>`).join('');
     const timer = index > currentIndex && battleDayNow ? `<span class="ts-timer">${lineIcon(timerPath)}${left(at - battleMinute)}</span>` : '';
     return `<div class="ts-row ts-brow ${kind}${at === 660 ? ' ts-row-first' : ''}">${at === 660 ? '' : `<span class="ts-row-time">${timeOf(at)}</span>`}` +
       (kind === 'ts-step-next' ? '<span class="ts-next-word">Next</span>' : '') + `<div class="ts-brow-parts">${words}</div>${timer}</div>`;
