@@ -515,9 +515,11 @@ const RULE_ICONS: Record<string, () => string> = { location: () => PIN_DRAWN, su
   global: () => GLOBE_DRAWN, other: () => GLOBE_DRAWN,
   // The Frostdragon Tyrant's own pictures (12 Dec): its Dragonite and its Escorts.
   dragonite: () => `<img class="bt-drawn bt-logo" src="${imageUrl('frostdragon-tyrant/dragonite-ore-large')}" alt="">`,
-  escort: () => `<img class="bt-drawn bt-logo" src="${imageUrl('frostdragon-tyrant/frostdragon-escort')}" alt="">` };
+  escort: () => `<img class="bt-drawn bt-logo" src="${imageUrl('frostdragon-tyrant/frostdragon-escort')}" alt="">`,
+  // The game's beast, for hunting (her, 12 Dec 14:53: "both Dragonite tiles and the beast").
+  beast: () => `<img class="bt-drawn bt-logo" src="${imageUrl('festival/quest-beasts')}" alt="">` };
 const RULE_ICON_WORDS: [string, string][] = [['location', 'Location'], ['sunfire', 'Sunfire Castle'], ['battle', 'Battle'],
-  ['attack', 'Attack'], ['defence', 'Defence'], ['global', 'Global'], ['dragonite', 'Dragonite'], ['escort', 'Escort'], ['', 'No icon']];
+  ['attack', 'Attack'], ['defence', 'Defence'], ['global', 'Global'], ['dragonite', 'Dragonite'], ['beast', 'Beast'], ['escort', 'Escort'], ['', 'No icon']];
 
 interface RuleSection { key: string; order: number; icon: string; title: string; text: string }
 
