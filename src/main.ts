@@ -75,6 +75,7 @@ import { longDayText, shortDayText } from './ui/day-names.ts';
 import { availabilityAsk, startTimes, watchAvailabilitySlider, type AskAccount, type AskState } from './ui/availability-ask.ts';
 import { attendancePage, type AttendanceSort } from './ui/attendance-page.ts';
 import { tyrantSchedulePage } from './ui/tyrant-schedule.ts';
+import { nextDraftName } from './ui/draft-names.ts';
 import { COMBATANT_PLACES, FILLER_PLACES, pickButtons, PICK_HEADS, qualifyingFacts, tyrantRosterPage, type RosterPerson } from './ui/tyrant-roster.ts';
 import { SVS_WINDOW, TYRANT_WINDOW, answerOf, castleClock, readAttendance, saveBattleAnswer, type AttendanceLine, type BattleWindowLook } from './data/battle-availability.ts';
 import { preferencesFrom, readPreferences, savePreferencesWithLogin, writePreferences, type Preferences } from './data/preferences.ts';
@@ -1313,13 +1314,12 @@ function fortDraftActs(): string {
     (mine ? `<button type="button" class="row-word" data-fort-plan="delete|${open.id}">Delete</button>` : '') + '</div>';
 }
 
-// A new draft of the season being planned, named after its maker, opened at once.
+// A new draft of the season being planned, named Draft 1, Draft 2... (draft-names.ts), opened at once.
 function startNewFortDraft(): void {
   const season = fortPlans.season;
   if (season === null) return;
-  const name = (() => { const main = myGameAccounts().find(one => one.kind === 'main'); return main ? barAccountOf(main).name : person?.loginName ?? ''; })();
-  const mine = (fortPlans.drafts ?? []).filter(one => one.createdBy === person?.userId).length;
-  startFortDraft(season, `${name || 'My'}'s draft${mine ? ' ' + (mine + 1) : ''}`).then(async id => {
+  const taken = (fortPlans.drafts ?? []).map(one => one.title);
+  startFortDraft(season, nextDraftName(taken)).then(async id => {
     // Names typed while planning are not written yet: they stay on their drafts when the drafts are read again.
     const typedNames = new Map((fortPlans.drafts ?? []).filter(one => fortPlans.renamed.has(one.id)).map(one => [one.id, one.title] as const));
     fortPlans.drafts = await readFortDrafts();
