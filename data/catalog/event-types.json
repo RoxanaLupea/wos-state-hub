@@ -373,6 +373,7 @@
   },
   {
     "id": "officer-stone",
+    "sameRowAs": "armament-plan",
     "category": "personal",
     "color": "#A0704E",
     "colorEnd": "#D0A84A",
@@ -383,7 +384,7 @@
   },
   {
     "id": "officer-charm",
-    "sameRowAs": "officer-stone",
+    "sameRowAs": "armament-plan",
     "category": "personal",
     "color": "#A0704E",
     "colorEnd": "#D0A84A",
