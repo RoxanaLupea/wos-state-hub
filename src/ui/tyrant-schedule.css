@@ -549,3 +549,13 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-step-word { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
 .ts-step-word .ts-timer { position: static; letter-spacing: 0; text-transform: none; }
 .ts-caps-words { text-transform: uppercase; letter-spacing: 0.06em; }
+/* 12 Dec 08:38: Chief Chests as a part of its phase; a finished phase only its name; Next and Then's time centred on the
+   whole row. */
+.ts-chestpart { margin-top: 0.625rem; }
+.ts-phase.ts-past h3 { color: var(--text-muted); }
+.ts-brow { position: relative; }
+.ts-brow > .ts-row-time-mid { position: absolute; left: -5.25rem; top: 50%; transform: translateY(-50%); width: 2.75rem; text-align: right;
+  font-size: 0.75rem; font-weight: 800; color: var(--text-muted); }
+.ts-brow > .ts-row-time-mid::after { content: ''; position: absolute; right: -1.1875rem; top: 50%; transform: translateY(-50%); width: 0.375rem;
+  height: 0.375rem; border-radius: 50%; background: color-mix(in srgb, var(--section) 70%, transparent); }
+.ts-caps-words { text-transform: uppercase; letter-spacing: 0.06em; }

@@ -79,6 +79,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     // Started: a countdown to its end in place of its length (Eve of battle's end is the battle's start).
     if (window && within(window[0], window[1])) length = left(startMinute + window[1] - nowMinute);
     if (extra.includes('ts-battle')) now = false;
+    if (window && nowMinute >= startMinute + window[1]) return `<section class="ts-phase ts-bare ts-past"><div class="ts-when">${when}</div><h3>${name}</h3></section>`;
     return `<section class="ts-phase${now ? ' ts-now' : ''} ${extra}${body || more ? '' : ' ts-bare'}"><div class="ts-when">${when}</div>` +
       `<h3>${name}${length ? `<span>${length}</span>` : ''}${more ? chevron : ''}</h3>${body}${more ? `<div class="ts-more">${more}</div>` : ''}</section>`; };
   const glyph = path => `<span class="ts-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`;
@@ -136,6 +137,20 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // while there is nowhere to save it yet.
   const chestLevel = Number(map?.chestLevel ?? (typeof window !== 'undefined' ? window.TS_CHEST_LEVEL : 0)) || 0;
   const chests = `<div class="ts-chestline"><img src="${BASE}images/items/chief-chest.png" alt=""><span>Open Chief Chests only in ${joinWords}.</span></div>`;
+  // Where level 6 was reached (dispatch or Eve of battle), set with the level by the planners; a sample until it can be saved.
+  const reachedIn = typeof window !== 'undefined' ? window.TS_CHEST_REACHED : undefined;
+  const levelWords = level => !level ? '' : `<div class="ts-level-now"><strong>Alliance Preparation Level ${level}${level >= 6 ? ' reached' : ''}</strong>` +
+    bonus('healing-speed', LEVELS[level - 1][2]) + bonus('healing-cost', LEVELS[level - 1][3]) + '</div>';
+  // Chief Chests as a part of the phase it belongs to (her, 12 Dec 08:38): in dispatch until it ends, then in Eve of
+  // battle until that ends; level 6 stays written in the phase where it was reached.
+  const dispatchOver = nowMinute >= startMinute + 4 * DAY;
+  const chestPart = phaseName => {
+    const here = phaseName === 'dispatch' ? !dispatchOver : dispatchOver;
+    const reachedHere = chestLevel >= 6 && reachedIn === phaseName;
+    if (!here && !reachedHere) return '';
+    return '<div class="ts-chestpart"><div class="ts-step-word"><span>Chief Chests</span></div>' + (here ? chests : '') +
+      levelWords(reachedHere || (here && !(chestLevel >= 6 && reachedIn && reachedIn !== phaseName)) ? chestLevel : 0) + '</div>';
+  };
   // The Battle card (her notes of 12 Dec, 06:51 to 07:32): Capital, Spires, Escorts and Dragonite, each with its picture,
   // what it is and when it comes next; no Battle Preparation Time. Two versions while she decides (window.TS_BATTLE_VIEW):
   // 1, the four explained, then what comes next and after, with countdowns; 2, the four as an ongoing status, each with
@@ -184,8 +199,8 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // A row of the card: its time and point on the line (none for the card's own 11:00), Next or Then above it.
   // Next or Then on its own line, the timer at the end of that same line (her, 12 Dec 08:27); the parts under it.
   const brow = (at, body, kind = '', word = '', timer = '') => `<div class="ts-brow ${kind}${timer && at !== null && at - battleMinute <= 3 ? ' ts-soon' : ''}">` +
-    (word ? `<div class="ts-step-word"><span>${word}</span>${timer}</div>` : '') +
-    `<div class="ts-brow-parts">${at === null ? '' : `<span class="ts-row-time">${timeOf(at)}</span>`}${body}</div></div>`;
+    (word ? `<div class="ts-step-word"><span>${word}</span>${timer}</div>` : '') + (word && at !== null ? `<span class="ts-row-time ts-row-time-mid">${timeOf(at)}</span>` : '') +
+    `<div class="ts-brow-parts">${at === null || word ? '' : `<span class="ts-row-time">${timeOf(at)}</span>`}${body}</div></div>`;
   const nowMs = nowMinute * 60000;
   const countdown = at => `<span class="ts-timer">${lineIcon(timerPath)}<span data-ts-countdown="${(startMinute + 6 * DAY + at) * 60000}"` +
     ` data-ts-offset="${nowMs}">${left(at - battleMinute)}</span></span>`;
@@ -193,7 +208,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // For good: the note (lit until 11:05), Securing spots (lit until 12:00), the Capital opening.
   // Until 12:00, Next and Then are these rows themselves: Securing spots, then the Capital opening with the cycle's first
   // step (the Spires' first round and the Escorts come with it).
-  const capitalBody = (battleMinute >= 720 ? line('capital', '<span class="ts-caps-words">Capital open</span>') : line('capital', 'Capital opens')) +
+  const capitalBody = (battleMinute >= 1020 ? line('capital', 'Capital <span class="ts-caps-words">closed</span>') : battleMinute >= 720 ? line('capital', 'Capital <span class="ts-caps-words">open</span>') : line('capital', 'Capital opens')) +
     (battleMinute < 720 ? CYCLE[0][1] : '');
   const before665 = battleMinute < 665, before720 = battleMinute < 720;
   rowsOut.push(brow(665, line('securing', 'Securing spots'), battleMinute >= 665 && before720 ? 'ts-step-current' : before665 ? 'ts-step-next' : '',
@@ -205,8 +220,8 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   if (battleMinute >= 720 && battleMinute < 1020) {
     const spireOpen = SPIRE_TIMES.find(at => battleMinute >= at && battleMinute < at + 30);
     const lastStep = CYCLE.filter(([at]) => at <= battleMinute).pop()[0];
-    const nowLines = (spireOpen !== undefined ? line('spires', 'Spires open', `Round ${spireOpen / 60 - 11} · until ${timeOf(spireOpen + 30)}`, true)
-      : line('spires', 'Spires closed')) +
+    const nowLines = (spireOpen !== undefined ? line('spires', 'Spires <span class="ts-caps-words">open</span>', `Round ${spireOpen / 60 - 11} · until ${timeOf(spireOpen + 30)}`, true)
+      : line('spires', 'Spires <span class="ts-caps-words">closed</span>')) +
       (lastStep % 30 === 0 ? line('escorts', 'Escorts out') : line('dragonite', 'Dragonite deposits out'));
     rowsOut.push(brow(lastStep === 720 ? null : lastStep, nowLines, 'ts-step-current'));
   }
@@ -224,11 +239,8 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     phase(when(0, 0), 'Alliance sign-up', '2 days', `<div class="ts-key">Join ${joinWords} ${reset('Tuesday')}.</div>`) +
     phase(when(2, 0), 'Combatant dispatch', '2 days',
       `<div class="ts-key">Join ${joinWords} ${reset('Thursday')}.</div>` +
-      '<div class="ts-note">Members who join after sign-up can’t be dispatched.</div>') +
-    // Chief Chests, their own card under dispatch (her, 12 Dec 07:17 and 07:19): where to open them, the level reached.
-    `<section class="ts-phase ts-follow"><h3>Chief Chests</h3>${chests}` +
-      levelNow(chestLevel) + '</section>' +
-    phase(when(4, 0), 'Eve of battle', '2 days 11 h', `<div class="ts-chestline ts-chestnote"><img src="${BASE}images/items/chief-chest.png" alt=""><span>Open your Chief Chests in ${joinWords}.</span></div>`, false, 'ts-card') +
+      '<div class="ts-note">Members who join after sign-up can’t be dispatched.</div>' + chestPart('dispatch')) +
+    phase(when(4, 0), 'Eve of battle', '2 days 11 h', chestPart('eve'), false, 'ts-card') +
     // The Battle and its note are one item, lit together until 11:05 (her, 12 Dec 08:20).
     `<section class="ts-phase ts-battle"><div class="ts-when">${when(6, 660)}</div>` +
       `<div class="ts-battle-head${battleMinute >= 660 && battleMinute < 665 ? ' ts-step-current' : ''}"><h3>Battle<span>` +
