@@ -649,7 +649,7 @@ export const DRAWN_STYLES = ['fill', 'fill-opacity', 'stroke', 'stroke-width', '
   'font-family', 'font-size', 'font-weight', 'font-stretch', 'letter-spacing', 'text-anchor', 'dominant-baseline', 'display', 'visibility'];
 
 // A file turned into text a picture can carry (a data address).
-async function asDataAddress(address: string): Promise<string> {
+export async function asDataAddress(address: string): Promise<string> {
   const response = await fetch(address);
   const blob = await response.blob();
   return await new Promise(resolve => {

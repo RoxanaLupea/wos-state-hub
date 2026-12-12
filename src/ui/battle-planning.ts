@@ -16,7 +16,7 @@ import { battlePlanPage, leadSlots, withFormations, newFormation, type Formation
 import { battleMapPage, firstRulesEntries, ruleSectionEntry, areaEntry, sideTiles, shownTime, type Side, type SpotPlayer, exportMap, setMapView, shownMapView, type BattleMapOptions } from './battle-map.ts';
 import { forgetMapView } from './map-pan-zoom.ts';
 import { nextDraftName } from './draft-names.ts';
-import { tyrantPlacePoint, exportTyrantMap, TYRANT_MAP_WIDTH, TYRANT_MAP_HEIGHT } from './tyrant-schedule.ts';
+import { exportTyrantMap, TYRANT_MAP_WIDTH, TYRANT_MAP_HEIGHT } from './tyrant-schedule.ts';
 
 export interface BattleContext {
   battleDate: string;
@@ -464,19 +464,21 @@ function act(action: string, part: BattlePart, first: string, second: string, co
       const there = tyrantPlaces(content).find(place => place.building === building && place.side === side);
       if (there) openPick = 'tarea:' + there.id;
       else { tyrantPending = { building, side }; openPick = 'tnew'; }
+      tyrantPickAt = tappedOnBoard();
       return done();
     }
     case 'tspot': {
-      const board = document.querySelector('.ts-hit');
-      if (!board) return true;
-      const box = board.getBoundingClientRect();
-      const x = Math.round((lastPointer.x - box.left) / box.width * TYRANT_MAP_WIDTH);
-      const y = Math.round((lastPointer.y - box.top) / box.height * TYRANT_MAP_HEIGHT);
-      tyrantPending = { x, y };
+      // The spot tapped, in the map's own pixels whatever its zoom.
+      const drawing = document.querySelector<SVGSVGElement>('.ts-mapwork svg.ts-map');
+      const toMap = drawing?.getScreenCTM()?.inverse();
+      if (!drawing || !toMap) return true;
+      const point = new DOMPoint(lastPointer.x, lastPointer.y).matrixTransform(toMap);
+      tyrantPending = { x: Math.round(point.x), y: Math.round(point.y) };
       openPick = 'tnew';
+      tyrantPickAt = tappedOnBoard();
       return done();
     }
-    case 'tarea': openPick = 'tarea:' + first; return done();
+    case 'tarea': openPick = 'tarea:' + first; tyrantPickAt = tappedOnBoard(); return done();
     case 'area': {
       const [key, value] = areaEntry(content);
       brush = key.slice(5);
@@ -786,9 +788,11 @@ export function battlePointerDown(event: PointerEvent): void {
   const target = event.target as Element;
   const circle = target.closest?.<SVGElement>('[data-bt-tcircle]');
   if (circle && stateOf(current).editing['tyrant-map'] && openDraft('tyrant-map')) {
-    const board = circle.closest('svg')?.getBoundingClientRect();
-    if (board) tyrantDrag = { id: circle.dataset.btTcircle as string, startX: event.clientX, startY: event.clientY, moving: false,
-      scale: TYRANT_MAP_WIDTH / board.width, dx: 0, dy: 0 };
+    // The map's pixels per screen pixel at its zoom.
+    const drawing = circle.ownerSVGElement;
+    const box = drawing?.getBoundingClientRect();
+    if (drawing && box) tyrantDrag = { id: circle.dataset.btTcircle as string, startX: event.clientX, startY: event.clientY, moving: false,
+      scale: drawing.viewBox.baseVal.width / box.width, dx: 0, dy: 0 };
     return;
   }
   if (!target.closest?.('.bt-page')) return;
@@ -958,6 +962,14 @@ export interface TyrantMapView { bar: string; ask: string; places: TyrantPlace[]
 const OTHER_STATE_COLOUR = '#8F9AB8';
 let tyrantPending: { building?: string; side?: string; x?: number; y?: number } | null = null;
 let lastPointer = { x: 0, y: 0 };
+let tyrantPickAt: [number, number] | null = null;
+
+// Where the last tap was on the map's frame, in % of it, for the pick to open there.
+function tappedOnBoard(): [number, number] | null {
+  const box = document.querySelector('.ts-mapwork .ts-board')?.getBoundingClientRect();
+  if (!box || !box.width) return null;
+  return [Math.round((lastPointer.x - box.left) / box.width * 1000) / 10, Math.round((lastPointer.y - box.top) / box.height * 1000) / 10];
+}
 let tyrantDrag: { id: string; startX: number; startY: number; moving: boolean; scale: number; dx: number; dy: number } | null = null;
 
 function tyrantPlaces(content: DraftContent | null): TyrantPlace[] {
@@ -978,7 +990,8 @@ export function tyrantMapMarkup(context: BattleContext): TyrantMapView {
   let pick = '';
   if (view.editing && openPick && (openPick === 'tnew' || openPick.startsWith('tarea:'))) {
     const placed = openPick.startsWith('tarea:') ? places.find(one => one.id === openPick?.slice(6)) : undefined;
-    const at = placed ? tyrantPlacePoint(placed) : tyrantPending ? tyrantPlacePoint(tyrantPending) : null;
+    // The pick opens where the map was tapped.
+    const at = tyrantPickAt;
     if (at) {
       const ours = context.alliances.some(one => one.tag === placed?.tag);
       const choices = context.alliances.map(one => ({ value: one.tag, label: one.tag, on: placed?.tag === one.tag,
