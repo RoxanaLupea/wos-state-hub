@@ -67,3 +67,80 @@ Follows notes/standards/. This file holds only what is particular to this event.
 - Folds start closed. Only what she named folds.
 - Instructions (target, spots, battle, gathering) are a separate section, from her Discord instructions post.
 - Phone (her, 11 Dec 23:17): the schedule alone in its tab; the rest (Crystal Skills, the map) each in its own tab, never all in one tab.
+
+## Schedule tab, her feedback on the trial (12 Dec 06:04, first picture: phone Schedule)
+- Cards: Alliance sign-up, Combatant dispatch, Eve of battle, Battle (one card), Rearmament (one card). Nothing else.
+- Sign-up (2 days fine): "Join ICE" (or "Join ICE or <second>"): the alliance names come from the alliances selected
+  in Line-up, one or two. "before Tuesday's RESET" in red, RESET uppercase.
+- Dispatch (2 days fine): same for "before Thursday's RESET". The chests note goes, or something very short. "Members
+  who join after sign-up can't be dispatched" moves to this card, smaller, in red.
+- Eve of battle: the last-chests line goes ("We're gonna figure out how we're gonna put the open chests, but not like this").
+- Battle: "Battlefield opens", one short line. "Take the spots": far shorter; say there is this time (55 min, without
+  saying 55) to free up spots and get a better one. No "Spires close" rows (open 30 min, known): only when they open.
+  Then Escorts, Dragonite, Escorts, Dragonite. No "Battlefield closes" (Rearmament starts at that time: one time once).
+- Rearmament (55 h in game = 2 days 7 h): inside a card; its buffs; in eloquent words: they can leave the battlefield
+  and keep the troops in the infirmary even over capacity, but must heal before using troops again, since anything
+  injured after that point dies at once; enough time to heal, only don't use troops until the infirmary is under capacity.
+
+## Info tab, her feedback on the trial (12 Dec 06:09)
+- Champions' Eve: "Open your Chief Chests only in ICE" (the selected alliances' names; ICE by default; "the state
+  alliance" only if none) goes under the title, the chest picture lower. "Each chest adds 50 points ... raise the
+  alliance's healing" is not the official explanation: use the game's words. The Lv. 1 to Lv. 6 track is not clear:
+  her two healing icons (crosses, syringe; her-pictures/frostdragon-tyrant) are to be used. "Points (15)" becomes "How
+  to get points" (or similar), its arrow right after the words, not at the line's end.
+- Tyrant prediction, its own card: explain it properly (bet on the alliance you think will win, up to 3, the cost,
+  what a right and a wrong prediction pay), nicely worded.
+- Spacing between cards must be even (Champions' Eve to Tyrant prediction was bigger than to Trivia).
+- Trivia: "1K for each right answer" written properly. Planners (admins, battle planners) pick an answer per question
+  with an Edit in the card; everyone sees the picked answers selected; saved.
+- Battlefield card is bad: write Escorts and Dragonite properly; she will find the Dragonite picture.
+- Rearmament leaves Info (it is on the Rearmament card). Crystal Skills is its own card.
+- Laptop (12 Dec 06:11): the Schedule's map tiny in a corner is "a problem for another time". Info: all the cards on
+  the page, spread over the columns; never empty columns while cards run off the bottom.
+
+## Schedule, her idea (12 Dec 06:28)
+- Late-joiner note in white, not red. Battle's first rows: the game's names (Battle Preparation Time 11:00, its end
+  11:05); no filler line. Eve of battle is a card. Rearmament text: one precise thought.
+- The week's battle card: small; Battle Preparation Time, its end, Capital opens with Spires round 1, each Spire
+  opening, Capital closes. No Escorts or Dragonite. Times on the timeline on the left, never inside the card.
+- Later (her idea): on battle day the Schedule swaps to a timeline of the battle only, card by card, the current one
+  highlighted. Each phase gets a countdown once it starts (sign-up, dispatch, Eve counting down to the battle); until
+  then "2 days" etc. During the battle, announcements at the top: "Dragonite available in 2 minutes", "Escorts
+  available in 2 minutes", "Spires open in 2 minutes".
+
+## How the event flows (written 12 Dec 08:30, after her corrections): the timeline follows this chain
+1. Mon–Tue, Alliance sign-up: R4/R5 register the alliance; everyone in the battle alliance (ICE; Line-up's picks)
+   before Tuesday's RESET.
+2. Wed–Thu, Combatant dispatch: leaders pick who fights; anyone who joins after sign-up can't be picked.
+3. Wed–Sat, Champions' Eve alongside: personal points earn Chief Chests; each chest opened in the battle alliance
+   raises its preparation level = its healing bonus in the battle; chests opened through dispatch and Eve of battle.
+   The planners set the level reached; the timeline shows the current level only.
+4. Predictions through the week (Tyrant bet, trivia).
+5. Fri–Sun, Eve of battle: the last chests, getting ready.
+6. Sun 11:00 Battle starts (everyone teleported in at random; one item with the Battle card); 11:05 Securing spots
+   (her name); 12:00 Capital opens (CAPITAL OPEN once open). These three stay on the card for good.
+   Then the cycle, her words (08:29): 12:00 Escorts, 12:15 Dragonite deposits, 12:30 Escorts, 12:45 deposits, ...
+   "at 12:45 we are gonna go gather. We're not hunting the escorts anymore": the current row shows the Spires' status
+   (open, round N, or closed) and the one that came last, Escorts or deposits, never both. Spires open on the hour,
+   12:00 to 16:00, 30 minutes each. 17:00 Capital closes.
+   On the card: the current row lit; Next with a countdown in minutes and seconds on its own line, lit in its last 3
+   minutes (to announce the next action); Then without a time. Times always on the line on the left.
+7. Sun 18:00–Wed 01:00, Rearmament: the healing bonuses on the timeline; the infirmary note on Info.
+
+## Instructions, her decisions idea by idea (12 Dec 13:30), from her Discord post "FDT Instructions" (15 Mar 2026)
+Editable like the SvS plan (drafts, Publish). In the middle of the Schedule; Attack and Defence formations under the
+map on the right if they don't fit (they may be wider).
+1. Target, written and on the map: a Spire or the Capital ("the middle"), and the side: NE, NW, SE or SW.
+2. Allies, written (by state), "because we need to not hit them".
+3. Securing spots, 11 to 12: enter the battlefield as soon as possible; teleporting starts at 11:05; the rest of her
+   text stays ("It's written well"): first 3 rows, else any close spot; reinforce, say when attacked; be online in
+   voice or chat while spots are shuffled so the leads are closest to the Spire with room for as many as possible.
+4. Battle: full T12 with the highest kills to the rally lead who has active pets; "alliance notice updated every 2h"
+   she is not sure of; the pet schedule named (the leads in order), not developed like SvS's.
+5. Rally leads and joiners are the Attack and Defence cards (the SvS plan's setups: ratio, 3 lead heroes, joiners);
+   Defence too, when a Spire is held and defended.
+6. The goal: secure a Spire.
+7. Gathering & hunting: extremely important; "prioritise gathering & hunting" is fine; the lower tiers / non-Helios
+   line needs better words; Dragonite tiles and Escorts are announced in alliance chat and found with the
+   magnifying glass.
+8. The map picture is the map.

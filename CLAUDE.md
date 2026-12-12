@@ -22,7 +22,8 @@ reverting what she calls bad) is in Claude's memory and is not repeated here.
    project WSH) only to close and open tickets, Claude in Chrome only for investigating, Google Sheets only when she
    asks. Google Drive when she asks (her, 7 Dec: "if i ask you to use it you do it").
 
-Then read notes/work.md (what is in progress and what waits on her). Nothing else is read or called at the start:
+Then read notes/work.md (what is in progress and what waits on her). Keep notes/mistakes.md (her counter, 12 Dec):
+count each "You're right" and each mistake as it happens, and tell her the day's count when she asks. Nothing else is read or called at the start:
 no Jira, no build check. For the part being worked on, notes/README.md says what to read.
 
 ## Keeping chats small (2 Dec)
