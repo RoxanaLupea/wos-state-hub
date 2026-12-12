@@ -11,7 +11,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
    laptop and the monitor (checked 12 Dec; the old fix on branch site-scale is not needed).
 2. Frostdragon Tyrant, live (released 12 Dec 19:15): tabs Overview / Line-up / Info; on the phone each with small tabs
    (Timeline, Instructions, Setups and map; Attendance, Line-up; Champions' Eve, Prediction, Rearmament). A Test box by the
-   tabs shows the test slider. Detail in notes/events/frostdragon-tyrant.md. Open: icons (she says which go where); which
+   tabs shows the test slider. On the preview (12 Dec 19:55): Battle setup has the drafts bar too (Edit), the phone's
+   Setups tab as well; waits for her release. Detail in notes/events/frostdragon-tyrant.md. Open: icons (she says which go where); which
    level gives the first Preparation buff (she confirms this week); a Dragonite picture for Escorts (ask her).
 3. The Hive map (12 Dec, discussing): one state map, saved once; a Hive view per alliance family (its area in full,
    neighbours fainter) and a state-wide view. Where: My alliance Times | Hive | Results and a Map tab under State were

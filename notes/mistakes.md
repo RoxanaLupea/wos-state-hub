@@ -127,3 +127,4 @@ Mistakes: 50
 48. Still drew the instructions in a style other than the timeline's cards after she asked for one card look (18:28).
 49. Wrote "Dragonite" beside its picture (18:29).
 50. Put a new look (the icons' outline) on the live site before she had seen it (19:43).
+51. Left Attack and Defence with no Edit of their own: editable only from the Instructions bar, and on the phone not at all (19:49).
