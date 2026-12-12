@@ -560,3 +560,17 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
   height: 0.375rem; border-radius: 50%; background: color-mix(in srgb, var(--section) 70%, transparent); }
 .ts-caps-words { text-transform: uppercase; letter-spacing: 0.06em; }
 .ts-phase.ts-past .ts-level-now { margin-top: 0.25rem; }
+
+/* 12 Dec 08:47: Chief Chests and Goal reached in blue; the level on one row, its bonuses under it; Next's step the same
+   size as the others, its NEXT word and timer a little bigger; a running phase's countdown with the timer icon. */
+.ts-step-word.ts-blue { color: var(--section); }
+.ts-level-now { display: block; }
+.ts-level-now strong { display: block; }
+.ts-level-buffs { display: flex; gap: 1rem; margin-top: 0.25rem; }
+.ts-brow.ts-step-next .ts-part-words { font-size: 0.875rem; }
+.ts-brow.ts-step-next .ts-part img { width: 1.75rem; height: 1.75rem; }
+.ts-brow.ts-step-next .ts-step-word { font-size: 0.8125rem; }
+.ts-brow.ts-step-next .ts-step-word .ts-timer { font-size: 0.8125rem; }
+.ts-brow.ts-step-next .ts-step-word .ts-timer .line-icon { width: 0.875rem; height: 0.875rem; }
+.ts-phase-timer { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--section); }
+.ts-phase-timer .line-icon { width: 0.875rem; height: 0.875rem; }
