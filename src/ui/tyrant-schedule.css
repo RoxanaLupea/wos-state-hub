@@ -673,3 +673,48 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-give small { font-size: 0.6875rem; color: var(--text-muted); }
 .ts-info-col > .ts-info + .ts-info { margin-top: var(--gutter); }
 .ts-info .ts-facts + .ts-points { margin-top: 0.25rem; }
+/* The phone's small tabs under each Tyrant page (her, 12 Dec 18:17); the computer shows the columns side by side. */
+.ts-phone-tabs { display: none; }
+@media (max-width: 999px) {
+  .ts-phone-tabs { display: flex; margin: 0 0.5rem 0.75rem; }
+  .ts-page[data-phone-tab="timeline"] > :not(.ts-schedule), .ts-page[data-phone-tab="instructions"] > :not(.ts-guide),
+  .ts-page[data-phone-tab="map"] > :not(.ts-mapside) { display: none; }
+  .ts-info-page[data-phone-tab="eve"] > :not(:nth-child(1)), .ts-info-page[data-phone-tab="prediction"] > :not(:nth-child(2)),
+  .ts-info-page[data-phone-tab="rearmament"] > :not(:nth-child(3)) { display: none; }
+  .tyrant-roster[data-phone-tab="attendance"] > :not(.tr-attendance), .tyrant-roster[data-phone-tab="lineup"] > .tr-attendance { display: none; }
+}
+@media (max-width: 999px) {
+  /* The setups and the map are the third small tab now, no longer a page of their own. */
+  .ts-page[data-phone-tab="map"] > .ts-mapside { display: block; padding-top: 0; }
+  .ts-mapside .ts-board { height: auto; width: 100%; }
+  /* The small tab says Timeline already. */
+  .ts-timeline-head { display: none; }
+  /* The Instructions card's title line wraps on a phone, its actions on a line of their own. */
+  .ts-cardhead { flex-wrap: wrap; row-gap: 0.375rem; }
+  .ts-cardhead .bt-drafts { flex: 1 1 100%; }
+  /* Battlefield: what each gives goes under its words. */
+  .ts-field-row { grid-template-columns: 2.75rem minmax(0, 1fr); row-gap: 0.375rem; }
+  .ts-field-gives { grid-column: 2; }
+}
+/* The test switch sits in the tabs' row, at its right end, on the phone too (the row is sticky, so it holds it). */
+@media (max-width: 999px) {
+  .section-side > .ts-test-switch { position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); }
+}
+/* One card look on the whole of Tyrant (her, 12 Dec 18:24: "They should all look like the ones in the timeline"): the
+   timeline's card, for the instructions, the battle setups and every card on Info. Column titles in one row above. */
+.ts-guide-card, .ts-page .ts-setups .bt-card, .ts-info-page .ts-phase.ts-info {
+  padding: 0.75rem 1rem 0.875rem; border-radius: 0.75rem; border: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+  background: color-mix(in srgb, var(--section) 6%, rgba(255,255,255,0.03)); }
+.ts-page > .ts-guide, .ts-page > .ts-mapside, .ts-page > .ts-schedule { padding-top: 0.75rem; }
+.ts-page > .ts-col > .ts-colhead { min-height: 1.75rem; margin: 0 0 0.625rem; }
+.ts-colhead .bt-drafts { margin: 0; font-size: 0.8125rem; letter-spacing: 0; text-transform: none; font-weight: 700; }
+.ts-colhead .bt-drafts .bt-draft-acts { gap: 1rem; }
+.ts-timeline-head { margin-bottom: 0.625rem; }
+@media (max-width: 999px) { .ts-page > .ts-col > .ts-colhead { display: none; } .ts-page > .ts-guide > .ts-colhead:has(.bt-drafts) { display: flex; justify-content: flex-end; } .ts-page > .ts-guide > .ts-colhead:has(.bt-drafts) { font-size: 0; } }
+/* The small tabs are the phone's only. */
+@media (min-width: 1000px) { main .info-tabs.ts-phone-tabs { display: none !important; } }
+.ts-page.ts-info-page .ts-col .ts-phase.ts-info { background: color-mix(in srgb, var(--section) 6%, rgba(255,255,255,0.03)); border: none;
+  box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* Each level's gain under its own level, the size that fits the level's column. */
+.ts-info .ts-track .ts-lv-bonus { font-size: 0.875rem; gap: 0.125rem; }
+.ts-info .ts-track .ts-lv-bonus img { width: 1rem; height: 1rem; }

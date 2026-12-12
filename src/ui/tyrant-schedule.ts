@@ -60,6 +60,13 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   };
 
   const img = name => BASE + 'images/frostdragon-tyrant/' + name + '.webp';
+  // On the phone each tab's columns are small tabs of their own under the page's tabs (her, 12 Dec 18:17: "we will have like
+  // smaller tabs underneath"); the computer shows the columns side by side and no small tabs.
+  const phoneTabs = (choice, tabs) => {
+    const picked = tabs.some(([id]) => id === map?.phoneTab?.[choice]) ? map.phoneTab[choice] : tabs[0][0];
+    return [picked, `<div class="info-tabs rank-tabs sub-tabs ts-phone-tabs" role="tablist">` + tabs.map(([id, words]) =>
+      `<button type="button" class="info-tab" role="tab" aria-selected="${id === picked}" data-work-choice="ts-phone-${choice}|${id}">${words}</button>`).join('') + '</div>'];
+  };
   const pic = (name, small) => `<img src="${img(name)}" alt=""${small ? ' class="ts-small"' : ''}>`;
   // The site's line icons (invite-row.ts lineIcon): one stroke from the page's colour into white.
   let iconCount = 0;
@@ -122,8 +129,12 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const healingBuffs = buff('healing-speed', '+500%', 'Healing speed') + buff('healing-cost', '\u221230%', 'Healing cost');
   // Alliance Preparation Level (whiteoutdata: one level every 50,000 points, up to 6): the levels on their bar with the
   // points under each and what each gives, every bonus with its picture; the level reached lit (her, 12 Dec 07:19).
-  const LEVELS = [['1', 'Start', '', ''], ['2', '50K', '+100%', ''], ['3', '100K', '+100%', '−10%'], ['4', '150K', '+150%', '−10%'],
-    ['5', '200K', '+150%', '−20%'], ['6', '250K', '+200%', '−30%']];
+  // Each level shows only what it adds (her, 12 Dec 18:17: "we get plus 100, then a minus 10, then a plus 150, then ...
+  // 20, then the 2 of them"); the totals are WoSTools' (a guide). Which level gives the first one she confirms this week.
+  const LEVELS = [['1', 'Start', '', ''], ['2', '50K', '+100%', ''], ['3', '100K', '', '−10%'], ['4', '150K', '+150%', ''],
+    ['5', '200K', '', '−20%'], ['6', '250K', '+200%', '−30%']];
+  // What a level gives in all, for the level reached on the timeline (WoSTools).
+  const LEVEL_TOTALS = [['', ''], ['+100%', ''], ['+100%', '−10%'], ['+150%', '−10%'], ['+150%', '−20%'], ['+200%', '−30%']];
   const bonus = (file, amount) => amount ? `<b class="ts-lv-bonus"><img src="${img(file)}" alt="">${amount}</b>` : '';
   const levelsTrack = (reached = 0) => `<div class="ts-track${reached ? ' ts-progress' : ''}">` + LEVELS.map(([level, points, speed, cost]) =>
     `<span class="${Number(level) <= reached ? 'ts-reached' : ''}${Number(level) === reached ? ' ts-here' : ''}"><strong>Lv. ${level}</strong><i></i><small>${points}</small>` +
@@ -133,7 +144,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // The level reached only, with what it gives (her, 12 Dec 07:49: "I said current level"); maxed at 6.
   const levelNow = level => !level ? '' : `<div class="ts-level-now"><strong>Level ${level}</strong>` +
     (level >= 6 ? '<span class="ts-maxed">Chests maxed</span>' : '') +
-    bonus('healing-speed', LEVELS[level - 1][2]) + bonus('healing-cost', LEVELS[level - 1][3]) + '</div>';
+    bonus('healing-speed', LEVEL_TOTALS[level - 1][0]) + bonus('healing-cost', LEVEL_TOTALS[level - 1][1]) + '</div>';
   // The level the alliance has reached, set by the planners (her: "the R4s need to be able to set that level"); a sample
   // while there is nowhere to save it yet.
   const chestLevel = Number(map?.chestLevel ?? (typeof window !== 'undefined' ? window.TS_CHEST_LEVEL : 0)) || 0;
@@ -141,7 +152,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // Where level 6 was reached (dispatch or Eve of battle), set with the level by the planners; a sample until it can be saved.
   const reachedIn = typeof window !== 'undefined' ? window.TS_CHEST_REACHED : undefined;
   const levelWords = level => !level ? '' : `<div class="ts-level-now"><strong>Alliance Preparation Level ${level}</strong>` +
-    `<div class="ts-level-buffs">${bonus('healing-speed', LEVELS[level - 1][2])}${bonus('healing-cost', LEVELS[level - 1][3])}</div></div>`;
+    `<div class="ts-level-buffs">${bonus('healing-speed', LEVEL_TOTALS[level - 1][0])}${bonus('healing-cost', LEVEL_TOTALS[level - 1][1])}</div></div>`;
   // Chief Chests as a part of the phase it belongs to (her, 12 Dec 08:38): in dispatch until it ends, then in Eve of
   // battle until that ends; level 6 stays written in the phase where it was reached.
   const dispatchOver = nowMinute >= startMinute + 4 * DAY;
@@ -433,8 +444,11 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   if (part === 'skills') return `<div class="ts-page ts-part-page">${skillCol}</div></div>`;
   // Info (her, 12 Dec 18:17): Champions' Eve with the Battlefield under it, the Prediction in the middle, Rearmament and
   // the Crystal Skills on the right.
-  if (part === 'info') return `<div class="ts-page ts-info-page"><div class="ts-col ts-info-col">${champions}${battlefield}</div>` +
-    `<div class="ts-col ts-info-col">${prediction}</div><div class="ts-col ts-info-col">${rearmament}${skillsCard()}</div></div>`;
+  if (part === 'info') {
+    const [shown, tabs] = phoneTabs('info', [['eve', 'Champions’ Eve'], ['prediction', 'Prediction'], ['rearmament', 'Rearmament']]);
+    return tabs + `<div class="ts-page ts-info-page" data-phone-tab="${shown}"><div class="ts-col ts-info-col">${champions}${battlefield}</div>` +
+      `<div class="ts-col ts-info-col">${prediction}</div><div class="ts-col ts-info-col">${rearmament}${skillsCard()}</div></div>`;
+  }
   if (part === 'map') return `<div class="ts-page ts-part-page"><div class="ts-col ts-sidecol">${mapCol}</div>`;
   // The instructions in the middle (her, 12 Dec 13:30): editable like the SvS plan (its own sections and notes, drafts,
   // Publish); the target written from where ICE is placed on the map, the allies by state; Attack and Defence under the map.
@@ -442,12 +456,16 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // Instructions in a card of their own, the title and the drafts' actions on its top line (her, 12 Dec: "a full card, so
   // then edit, private and all of that goes on top of it").
   const instructions = '<div class="ts-col ts-guide">' +
-    (map?.plan ? `${map.plan.ask}<section class="ts-guide-card glass bt-page ts-planwork${map.plan.editing ? ' editing' : ''}">` +
-      `<div class="ts-cardhead"><h3>Instructions</h3>${map.plan.bar}</div>${map.plan.sections}</section>`
-      : '<section class="ts-guide-card glass"><div class="ts-cardhead"><h3>Instructions</h3></div></section>') + '</div>';
-  const setups = map?.plan?.setups ? `<div class="bt-page ts-setups${map.plan.editing ? ' editing' : ''}">${map.plan.setups}</div>` : '';
+    (map?.plan ? `${map.plan.ask}<div class="ts-colhead">Instructions${map.plan.bar}</div>` +
+      `<section class="ts-guide-card bt-page ts-planwork${map.plan.editing ? ' editing' : ''}">${map.plan.sections}</section>`
+      : '<div class="ts-colhead">Instructions</div>') + '</div>';
+  // Column titles in one row, the cards under them starting at the same height (her, 12 Dec 18:24): Timeline, Instructions,
+  // Battle setup.
+  const setups = '<div class="ts-colhead">Battle setup</div>' +
+    (map?.plan?.setups ? `<div class="bt-page ts-setups${map.plan.editing ? ' editing' : ''}">${map.plan.setups}</div>` : '');
   // Attack and Defence at the top of the map's column, above the map (her, 12 Dec 14:35).
-  const page = `<div class="ts-page">${schedule}${instructions}<div class="ts-col ts-sidecol ts-mapside">${setups}${mapCol}</div>`;
+  const [shown, tabs] = phoneTabs('overview', [['timeline', 'Timeline'], ['instructions', 'Instructions'], ['map', 'Setups and map']]);
+  const page = tabs + `<div class="ts-page" data-phone-tab="${shown}">${schedule}${instructions}<div class="ts-col ts-sidecol ts-mapside">${setups}${mapCol}</div>`;
   return page;
 }
 

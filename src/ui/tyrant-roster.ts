@@ -37,6 +37,8 @@ export interface TyrantRosterOptions {
   // The alliances that can play (id, tag), for changing an alliance's tag; and the alliance whose list of tags is open.
   allianceChoices: [string, string][];
   openTagRosterId: string;
+  // On the phone, the small tab open under Line-up: 'attendance' or 'lineup'.
+  phoneTab?: string;
 }
 
 // One line per player, so as much of the list as can be is seen at once (Roxanne, 10 Dec: "the rows shouldn't be too
@@ -92,7 +94,12 @@ export function tyrantRosterPage(options: TyrantRosterOptions): string {
     : `<section class="tr-card glass"><p class="tr-empty">${options.mayEdit ? 'Add the alliances that play with + Alliance.' : 'No alliance is picked yet.'}</p></section>`;
   // One alliance takes the room of two, its lists on two halves (Roxanne, 11 Dec).
   const single = options.alliances.length === 1 ? ' tr-single' : '';
-  return `<div class="tyrant-roster${single}" style="--alliances: ${Math.max(1, options.alliances.length)}">${attendance}${lists}</div>`;
+  // On the phone, Attendance and the line-up are small tabs under the page's tabs (her, 12 Dec 18:17).
+  const phoneTab = options.phoneTab === 'lineup' ? 'lineup' : 'attendance';
+  const tab = (id: string, words: string) => `<button type="button" class="info-tab" role="tab" aria-selected="${id === phoneTab}"` +
+    ` data-work-choice="ts-phone-lineup|${id}">${words}</button>`;
+  const tabs = `<div class="info-tabs rank-tabs sub-tabs ts-phone-tabs" role="tablist">${tab('attendance', 'Attendance')}${tab('lineup', 'Line-up')}</div>`;
+  return tabs + `<div class="tyrant-roster${single}" data-phone-tab="${phoneTab}" style="--alliances: ${Math.max(1, options.alliances.length)}">${attendance}${lists}</div>`;
 }
 
 // A row of Attendance for those who pick (Roxanne, 10 Dec): an Alliance column and a Role column. "we have an alliance

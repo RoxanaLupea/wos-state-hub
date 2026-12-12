@@ -2258,8 +2258,10 @@ function workingPageMarkup(openPage: string, subPage: string): string {
   const key = openPage + '|' + subPage;
   if (key === 'event|availability') return availabilityPage(workContext());
   if (key === 'event|roster') return currentEventTypeId() === 'tyrant' ? tyrantRosterMarkup() : rosterPage(workContext());
-  if (key === 'event|schedule') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'all', tyrantMap(run)) : ''; }
-  if (key === 'event|tyrant-info') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'info', tyrantMap(run)) : ''; }
+  // The phone's small tabs under each page's tabs (her, 12 Dec): which one is open.
+  const tyrantPhoneTabs = () => ({ overview: workChoices.get('ts-phone-overview') ?? '', info: workChoices.get('ts-phone-info') ?? '' });
+  if (key === 'event|schedule') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'all', { ...tyrantMap(run), phoneTab: tyrantPhoneTabs() }) : ''; }
+  if (key === 'event|tyrant-info') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'info', { ...tyrantMap(run), phoneTab: tyrantPhoneTabs() }) : ''; }
   if (key === 'event|tyrant-map') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'map', tyrantMap(run)) : ''; }
   if (key === 'event|plan') return planPage(workContext());
   if (key === 'alliance|members') return allianceMembersPage(workContext(), allianceFamilyOf(viewedAllianceId()));
@@ -4564,12 +4566,22 @@ function allianceTagOf(allianceId: unknown): string {
   return alliances.find(one => one.id === allianceId)?.tag ?? String(allianceId ?? '');
 }
 
+// The run whose state-alliance list was added on opening, so it is added once.
+let tyrantStateListAdded = '';
+
 function tyrantRosterMarkup(): string {
   const window = tyrantRunNow();
   if (!window) return '<div class="work-page"><p class="work-empty">Frostdragon Tyrant opens on its first day.</p></div>';
   const lines = attendanceOf('tyrant', window.battleDate);
   const run = tyrantRun();
   const mayEdit = managesBattles(person);
+  // A new run starts with the state alliance's list in place (her, 12 Dec: "the empty list already has ICE ... by default
+  // the state alliance and by default selected"): the first planner to open it adds it, once.
+  const stateAllianceId = alliancesStillHere(alliances).find(one => one.isStateAlliance)?.id;
+  if (mayEdit && run && run.rosters.length === 0 && stateAllianceId && tyrantStateListAdded !== run.battleDate) {
+    tyrantStateListAdded = run.battleDate;
+    void changeTyrantRoster('alliance|' + stateAllianceId);
+  }
   const sort = (workChoices.get('attendance-sort') || 'times') as AttendanceSort;
   const rosters = run?.rosters ?? [];
   const members = run?.members ?? [];
@@ -4598,7 +4610,7 @@ function tyrantRosterMarkup(): string {
     actionsHead: PICK_HEADS, playerHead: 'Player', longestFirst: true, withPower: true });
   return tyrantRosterPage({ attendanceHtml, alliances: lists, mayEdit,
     allianceChoices: alliancesStillHere(alliances).map(one => [one.id, one.tag] as [string, string]),
-    openTagRosterId: workChoices.get('tyrant-tag-open') ?? '' });
+    openTagRosterId: workChoices.get('tyrant-tag-open') ?? '', phoneTab: workChoices.get('ts-phone-lineup') ?? '' });
 }
 
 // The power of the last alliance that qualified: this run's once known, and the run before's.
