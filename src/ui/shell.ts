@@ -65,10 +65,11 @@ export const PAGES: Page[] = [
       { id: 'battle', label: 'Battle', onlyFor: 'svs' },
       // Frostdragon Tyrant's Schedule, its first page (her, 11 Dec: the whole event on one timeline).
       { id: 'schedule', label: 'Schedule', onlyFor: 'tyrant' },
-      { id: 'crystal-skills', label: 'Crystal Skills', onlyFor: 'tyrant', phoneOnly: true },
       { id: 'tyrant-map', label: 'Map', onlyFor: 'tyrant', phoneOnly: true },
       { id: 'availability', label: 'Availability', notFor: ['svs', 'tyrant'] },
       { id: 'roster', label: 'Line-up', notFor: 'svs' },
+      // Frostdragon Tyrant's facts: chests, levels, trivia, Crystal Skills, the battlefield (her, 12 Dec).
+      { id: 'tyrant-info', label: 'Info', onlyFor: 'tyrant' },
       // Not for Frostdragon Tyrant (her, 12 Dec: they have nothing to do with it).
       { id: 'plan', label: 'Plan', notFor: ['svs', 'tyrant'] },
       // The SvS rules and the castle map, named Rules (her, 3 Dec: "you moved rules away from the battle map when I

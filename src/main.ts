@@ -2259,7 +2259,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
   if (key === 'event|availability') return availabilityPage(workContext());
   if (key === 'event|roster') return currentEventTypeId() === 'tyrant' ? tyrantRosterMarkup() : rosterPage(workContext());
   if (key === 'event|schedule') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'all', tyrantMap(run)) : ''; }
-  if (key === 'event|crystal-skills') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'skills') : ''; }
+  if (key === 'event|tyrant-info') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'info') : ''; }
   if (key === 'event|tyrant-map') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'map', tyrantMap(run)) : ''; }
   if (key === 'event|plan') return planPage(workContext());
   if (key === 'alliance|members') return allianceMembersPage(workContext(), allianceFamilyOf(viewedAllianceId()));

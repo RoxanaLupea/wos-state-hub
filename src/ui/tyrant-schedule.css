@@ -347,3 +347,17 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
   .ts-mapwork .bt-map-frame { width: fit-content; margin: 0 auto; }
   .ts-mapwork .bt-map-frame > .ts-board { margin: 0; }
 }
+
+/* Schedule: the timeline on the left, the map on the right on its own columns (the middle is for the instructions); the
+   map's width is its columns, never the window's height (notes/standards/maps.md). */
+.ts-page > .ts-mapside { grid-column: 12 / 17; }
+.ts-mapside .ts-board { width: 100%; height: auto; }
+/* Info (her, 12 Dec): the event's facts in three columns on a computer, one under the other on a phone. */
+.ts-info-page { height: auto; }
+.ts-info-page > .ts-info-col:nth-child(1) { grid-column: 1 / 6; padding-top: 0.75rem; }
+.ts-info-page > .ts-info-col:nth-child(2) { grid-column: 6 / 12; padding-top: 0.75rem; }
+.ts-info-page > .ts-sidecol { grid-column: 12 / 17; }
+.ts-phase.ts-info::before { display: none; }
+@media (max-width: 999.98px) {
+  .ts-info-page > .ts-sidecol { display: block; }
+}
