@@ -182,8 +182,10 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   }
   CYCLE.push([1020, line('capital', 'Capital closes')]);
   // A row of the card: its time and point on the line (none for the card's own 11:00), Next or Then above it.
-  const brow = (at, body, kind = '', word = '', timer = '') => `<div class="ts-brow ${kind}${timer && at !== null && at - battleMinute <= 3 ? ' ts-soon' : ''}">${word ? `<div class="ts-step-word">${word}</div>` : ''}` +
-    `<div class="ts-brow-parts">${at === null ? '' : `<span class="ts-row-time">${timeOf(at)}</span>`}${body}${timer}</div></div>`;
+  // Next or Then on its own line, the timer at the end of that same line (her, 12 Dec 08:27); the parts under it.
+  const brow = (at, body, kind = '', word = '', timer = '') => `<div class="ts-brow ${kind}${timer && at !== null && at - battleMinute <= 3 ? ' ts-soon' : ''}">` +
+    (word ? `<div class="ts-step-word"><span>${word}</span>${timer}</div>` : '') +
+    `<div class="ts-brow-parts">${at === null ? '' : `<span class="ts-row-time">${timeOf(at)}</span>`}${body}</div></div>`;
   const nowMs = nowMinute * 60000;
   const countdown = at => `<span class="ts-timer">${lineIcon(timerPath)}<span data-ts-countdown="${(startMinute + 6 * DAY + at) * 60000}"` +
     ` data-ts-offset="${nowMs}">${left(at - battleMinute)}</span></span>`;
@@ -191,7 +193,8 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // For good: the note (lit until 11:05), Securing spots (lit until 12:00), the Capital opening.
   // Until 12:00, Next and Then are these rows themselves: Securing spots, then the Capital opening with the cycle's first
   // step (the Spires' first round and the Escorts come with it).
-  const capitalBody = line('capital', battleMinute >= 720 ? 'Capital open' : 'Capital opens') + (battleMinute < 720 ? CYCLE[0][1] : '');
+  const capitalBody = (battleMinute >= 720 ? line('capital', '<span class="ts-caps-words">Capital open</span>') : line('capital', 'Capital opens')) +
+    (battleMinute < 720 ? CYCLE[0][1] : '');
   const before665 = battleMinute < 665, before720 = battleMinute < 720;
   rowsOut.push(brow(665, line('securing', 'Securing spots'), battleMinute >= 665 && before720 ? 'ts-step-current' : before665 ? 'ts-step-next' : '',
     before665 ? 'Next' : '', before665 && battleDayNow ? countdown(665) : ''));
@@ -202,8 +205,9 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   if (battleMinute >= 720 && battleMinute < 1020) {
     const spireOpen = SPIRE_TIMES.find(at => battleMinute >= at && battleMinute < at + 30);
     const lastStep = CYCLE.filter(([at]) => at <= battleMinute).pop()[0];
-    const nowLines = (spireOpen !== undefined ? line('spires', 'Spires open', `Round ${spireOpen / 60 - 11} · until ${timeOf(spireOpen + 30)}`, true) : '') +
-      line('escorts', 'Escorts out') + (battleMinute >= 735 ? line('dragonite', 'Dragonite deposits out') : '');
+    const nowLines = (spireOpen !== undefined ? line('spires', 'Spires open', `Round ${spireOpen / 60 - 11} · until ${timeOf(spireOpen + 30)}`, true)
+      : line('spires', 'Spires closed')) +
+      (lastStep % 30 === 0 ? line('escorts', 'Escorts out') : line('dragonite', 'Dragonite deposits out'));
     rowsOut.push(brow(lastStep === 720 ? null : lastStep, nowLines, 'ts-step-current'));
   }
   if (before665) { /* Next and Then are the rows above */ }

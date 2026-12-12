@@ -545,3 +545,7 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-battle-head.ts-step-current { background: color-mix(in srgb, var(--section) 14%, transparent); }
 /* Next in its last 3 minutes: lit in the page's colour, so it gets announced (her, 12 Dec 08:22). */
 .ts-brow.ts-soon { background: color-mix(in srgb, var(--section) 24%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--section) 60%, transparent); }
+/* 12 Dec 08:27: the timer on the Next line; CAPITAL OPEN in capitals. */
+.ts-step-word { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.ts-step-word .ts-timer { position: static; letter-spacing: 0; text-transform: none; }
+.ts-caps-words { text-transform: uppercase; letter-spacing: 0.06em; }
