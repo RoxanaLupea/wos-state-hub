@@ -6625,6 +6625,18 @@ function startListening(): void {
     setBattleRedraw(draw);
     // SvS Plan and Battle map: a field left or a choice picked in a draft.
     document.addEventListener('change', event => { if (event.target instanceof HTMLElement) battleChange(event.target); });
+    // The Tyrant Schedule's Next countdown, in minutes and seconds, every second (her, 12 Dec 08:19). Each keeps the
+    // page's own now (a test time too) as its start.
+    const startedAt = Date.now();
+    setInterval(() => {
+      for (const element of Array.from(document.querySelectorAll<HTMLElement>('[data-ts-countdown]'))) {
+        const pageNow = Number(element.dataset.tsOffset) + (Date.now() - Number(element.dataset.tsShownAt || (element.dataset.tsShownAt = String(Date.now())))) ;
+        const seconds = Math.max(0, Math.round((Number(element.dataset.tsCountdown) - pageNow) / 1000));
+        const hours = Math.floor(seconds / 3600), minutes = Math.floor(seconds % 3600 / 60), rest = seconds % 60;
+        element.textContent = hours ? `${hours}h ${minutes}m ${rest}s` : `${minutes}m ${rest}s`;
+      }
+    }, 1000);
+    void startedAt;
     // Her test slider on the Tyrant Schedule (12 Dec): the clock under it follows while it moves; the page when let go.
     document.addEventListener('input', event => {
       const slider = event.target instanceof HTMLInputElement && event.target.matches('[data-ts-slider]') ? event.target : null;
