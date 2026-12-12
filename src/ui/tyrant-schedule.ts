@@ -205,8 +205,9 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // The areas under the buildings, their tags over them.
   const areas = '<svg class="ts-areas" viewBox="0 0 2144 1907">' + drawn.map(one => one[0]).join('') + '</svg>';
   const tags = '<svg class="ts-areas" viewBox="0 0 2144 1907">' + drawn.map(one => one[1]).join('') + '</svg>';
-  // The drafts bar in place of the head's actions, as on the SvS map (Edit, the drafts, Private, Publish).
-  const mapCol = (map?.ask ?? '') + `<div class="ts-mapwork${map?.editing ? ' ts-editing' : ''}"><div class="ts-colhead ts-maphead">Where we go${map?.bar ?? ''}</div>` +
+  // The drafts bar in its own row above the map, the SvS map's toolbar row (Edit, the drafts, Private, Publish).
+  const mapCol = (map?.ask ?? '') + `<div class="ts-mapwork${map?.editing ? ' ts-editing' : ''}"><div class="ts-colhead ts-maphead">Where we go</div>` +
+    (map?.bar ? `<div class="bt-map-toolbar">${map.bar}</div>` : '') +
     '<div class="ts-board"><img src="' + img('map-background-cross') + '" alt="">' + areas +
     spot('ts-spire', 'shield-spire', 'Shield', 49.2, 21.2, '+50% Defense') + spot('ts-spire', 'blade-spire', 'Blade', 18.8, 53.3, '+50% Attack') +
     spot('ts-spire', 'dragonbane-spire', 'Dragonbane', 80, 53.3, '+50% Lethality') + spot('ts-spire', 'life-spire', 'Life', 49.2, 84.2, '+50% Health') +
