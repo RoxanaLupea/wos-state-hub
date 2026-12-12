@@ -16,11 +16,14 @@ import { playerSearchField } from './player-search.ts';
 import { GRIP_ICON } from './invite-row.ts';
 import { pictureOf } from './player-profile.ts';
 import { heroById, leadHeroes, type HeroTroop } from '../data/hero-list.ts';
-import type { DraftContent } from '../data/battle-drafts.ts';
+import type { DraftContent, BattlePart } from '../data/battle-drafts.ts';
 import {
   type PartView, type PickChoice, contentOf, openDraftOf, draftsBar, richText, clock, newId, iconButton, addButton, textField,
   textArea, timeBox, pickMenu, pageTabs, typedPick, sunfireLogo, PAW, ATTACK_ICON, ATTACK_PICTURE, DEFENCE_PICTURE, HANDOVER_DRAWN, REMOVE_ICON, UP_ICON, DOWN_ICON
 } from './battle-common.ts';
+
+// The part being drawn: SvS's plan, or the Tyrant's instructions, which reuse it as it is (her, 12 Dec: "like SvS").
+let PART: BattlePart = 'plan';
 
 export type RallyKind = 'main' | 'counter' | 'handover';
 // pets: 0 none, 1 pets, 2 pets with one hour left.
@@ -106,6 +109,29 @@ export function firstPlanEntries(): [string, unknown][] {
   ['Attack', 'Defence'].forEach((title, order) => entries.push(['setup:' + newId(),
     { order, title, formations: [newFormation()], note: '' }]));
   return entries;
+}
+
+// The Tyrant instructions' first draft (her Discord post "FDT Instructions", her decisions 12 Dec 13:30): Securing spots
+// 11:00-12:00 and the battle 12:00-17:00, each with its notes; Attack and Defence with her ratios, leads and joiners.
+export function firstTyrantPlanEntries(): [string, unknown][] {
+  const formation = (ratio: number[], leads: string[], joiners: [string, string][]) => ({ ratio, leads,
+    joiners: [...joiners, ...Array.from({ length: 4 - joiners.length }, () => ['', ''])].map(([hero, alt]) => ({ hero, alt })) });
+  return [
+    ['section:' + newId(), { start: 660, end: 720, swaps: [], notes: '**Securing spots.** Enter the battlefield as soon as possible. Teleporting ' +
+      'starts at 11:05: aim for the **first 3 rows**; if you don\'t get a spot there in the first seconds, take any close spot at once. ' +
+      '**Reinforce** the people around you and say when you are attacked. Be **online** in voice or chat: spots get shuffled a lot, so the ' +
+      'leads end up as close to the Spire as possible, with room for as many people as possible.' }],
+    ['section:' + newId(), { start: 720, end: 1020, swaps: [], notes: '**Battle.** Full **T12** with the highest kills to the rally lead who ' +
+      'has **pets** active. Pet schedule: **Twisty › Richie › TIF**. The goal: secure the Spire.\n\n**Gathering & hunting** is extremely ' +
+      'important. Use a **gathering speed buff** and keep **at least 2 marches gathering**, your best ones. Everyone not close enough to the ' +
+      'Spire to join rallies prioritises gathering and hunting. The next Dragonite tiles and Escorts are announced in alliance chat and found ' +
+      'with the magnifying glass.' }],
+    ['setup:' + newId(), { order: 0, title: 'Attack', note: 'Join with Norah if you can, otherwise one of the others. More than one Norah is fine. ' +
+      'Leads: Gregory instead of Magnus, Blanchette instead of Hendrik.',
+      formations: [formation([50, 1, 49], ['magnus', 'mia', 'hendrik'], [['norah', ''], ['seo-yoon', ''], ['jessie', ''], ['gwen', 'hendrik']])] }],
+    ['setup:' + newId(), { order: 1, title: 'Defence', note: 'When a Spire is held and defended.',
+      formations: [formation([60, 40, 0], ['', '', ''], [['renee', ''], ['patrick', '']])] }]
+  ];
 }
 
 export function rallyEntry(content: DraftContent, sectionKey: string): [string, unknown] {
@@ -194,10 +220,10 @@ function swapsMarkup(section: Section, editing: boolean, alliances: AllianceLook
   }
   const swaps = section.swaps.map((swap, index) => {
     const pick = `swapto:${section.key}:${index}`;
-    const menu = openPick === pick ? pickMenu('plan', pick, alliances.map(one => ({ value: one.tag, label: one.tag, on: one.tag === swap.to }))) : '';
+    const menu = openPick === pick ? pickMenu(PART, pick, alliances.map(one => ({ value: one.tag, label: one.tag, on: one.tag === swap.to }))) : '';
     return `<span class="bt-swap-one">${escapeForPage(swap.name)} to <span class="bt-pick-at"><button type="button" class="bt-kind-btn"` +
-      ` data-bt="pick|plan|${pick}">${allianceTag(swap.to, alliances)}${CHEVRON}</button>${menu}</span>` +
-      iconButton(`unswap|plan|${section.key}|${index}`, REMOVE_ICON, 'Take off') + '</span>';
+      ` data-bt="pick|${PART}|${pick}">${allianceTag(swap.to, alliances)}${CHEVRON}</button>${menu}</span>` +
+      iconButton(`unswap|${PART}|${section.key}|${index}`, REMOVE_ICON, 'Take off') + '</span>';
   }).join('');
   return `<p class="bt-swap"><i>At ${clock(section.start)}</i> ${swaps}` +
     playerSearchField({ key: 'btswap|' + section.key, shown: null, placeholder: 'Add a swap', label: 'Add a swap', className: 'bt-search',
@@ -217,12 +243,12 @@ function sectionMarkup(section: Section, editing: boolean, timing: string, openP
       return `<div class="bt-rally ${tone}"><span class="bt-kind" title="${labels[index]}">${icon}</span>${leadsShown(rally)}</div>`;
     }
     const pick = 'kind:' + rally.key;
-    const menu = openPick === pick ? pickMenu('plan', pick, [
+    const menu = openPick === pick ? pickMenu(PART, pick, [
       ...(['main', 'counter', 'handover'] as RallyKind[]).map(kind => ({ value: kind, label: KIND_WORDS[kind], icon: KIND_ICONS[kind](), on: kind === rally.kind })),
       { value: 'up', label: 'Earlier', icon: UP_ICON }, { value: 'down', label: 'Later', icon: DOWN_ICON },
       { value: 'delete', label: 'Delete wave', icon: REMOVE_ICON, remove: true }]) : '';
     return `<div class="bt-rally ${tone} editing" data-bt-drag="rally|${rally.key}"><span class="bt-kind bt-pick-at">${GRIP}` +
-      `<button type="button" class="bt-kind-btn" data-bt="pick|plan|${pick}" title="${labels[index]}">${icon}${CHEVRON}</button>${menu}</span>` +
+      `<button type="button" class="bt-kind-btn" data-bt="pick|${PART}|${pick}" title="${labels[index]}">${icon}${CHEVRON}</button>${menu}</span>` +
       `<span class="bt-wave">${leadsEdited(rally, refused?.rally === rally.key ? refused.words : '')}</span></div>`;
   }).join('');
   if (!editing) {
@@ -230,11 +256,11 @@ function sectionMarkup(section: Section, editing: boolean, timing: string, openP
       swapsMarkup(section, false, alliances, openPick) + rows +
       (section.notes ? `<p class="bt-note">${richText(section.notes).replace(/\n/g, '<br>')}</p>` : '') + '</section>';
   }
-  return `<section class="bt-sec editing" data-bt-drag="section|${section.key}" data-bt-section="${section.key}"><h3 class="bt-time">${GRIP}<b>${timeBox('plan', section.key, 'start', section.start, 'Starts')}</b>` +
-    `<span>– ${timeBox('plan', section.key, 'end', section.end, 'Ends')}</span>` +
-    `<button type="button" class="quiet-word remove" data-bt="unsection|plan|${section.key}"><span class="words">Delete section</span></button></h3>` +
-    swapsMarkup(section, true, alliances, openPick) + rows + addButton('rally|plan|' + section.key, 'Wave') +
-    `<div class="bt-note">${textArea('plan', section.key, 'notes', section.notes, 'Notes')}</div></section>`;
+  return `<section class="bt-sec editing" data-bt-drag="section|${section.key}" data-bt-section="${section.key}"><h3 class="bt-time">${GRIP}<b>${timeBox(PART, section.key, 'start', section.start, 'Starts')}</b>` +
+    `<span>– ${timeBox(PART, section.key, 'end', section.end, 'Ends')}</span>` +
+    `<button type="button" class="quiet-word remove" data-bt="unsection|${PART}|${section.key}"><span class="words">Delete section</span></button></h3>` +
+    swapsMarkup(section, true, alliances, openPick) + rows + addButton(`rally|${PART}|` + section.key, 'Wave') +
+    `<div class="bt-note">${textArea(PART, section.key, 'notes', section.notes, 'Notes')}</div></section>`;
 }
 
 function heroPicture(id: string): string {
@@ -249,7 +275,7 @@ function leadHeroMenu(pick: string, generation: number, troop: HeroTroop, chosen
     group: 'Gen ' + hero.generation, on: hero.id === chosen,
     icon: hero.hasPicture ? `<img src="${imageUrl('heroes/' + hero.id)}" alt="">` : `<span class="bt-letter">${escapeForPage(hero.name[0])}</span>` }));
   if (chosen) choices.unshift({ value: '', label: 'None', remove: true });
-  return pickMenu('plan', pick, choices, 'bt-hero-menu');
+  return pickMenu(PART, pick, choices, 'bt-hero-menu');
 }
 
 const TROOPS: [string, string][] = [['infantry', 'Infantry'], ['lancer', 'Lancer'], ['marksmen', 'Marksmen']];
@@ -286,7 +312,7 @@ function formationMarkup(setup: Setup, formation: Formation, at: number, editing
     const name = `<span class="bt-hero-name">${escapeForPage(hero?.name ?? '')}</span>`;
     if (!editing) return `<span class="bt-hero">${hero ? heroPicture(id) : ''}${name}</span>`;
     const pick = `hero:${setup.key}:formations.${at}.leads.${index}`;
-    return `<span class="bt-hero bt-pick-at"><button type="button" class="bt-hero-btn" data-bt="pick|plan|${pick}" title="${LEAD_TROOPS[index]}">` +
+    return `<span class="bt-hero bt-pick-at"><button type="button" class="bt-hero-btn" data-bt="pick|${PART}|${pick}" title="${LEAD_TROOPS[index]}">` +
       `${heroPicture(id)}${name}</button>${openPick === pick ? leadHeroMenu(pick, generation, LEAD_TROOPS[index], id) : ''}</span>`;
   }).join('');
   const joiners = formation.joiners.map((joiner, index) => {
@@ -300,10 +326,10 @@ function formationMarkup(setup: Setup, formation: Formation, at: number, editing
     return `<span class="bt-hero editing">${heroPicture(joiner.hero)}` +
       typedPick(`hero|${setup.key}|${path}.hero`, heroById(joiner.hero)?.name ?? '', 'Hero') +
       typedPick(`hero|${setup.key}|${path}.alt`, heroById(joiner.alt)?.name ?? '', 'or…', 'bt-alt') +
-      iconButton(`unjoiner|plan|${setup.key}|${at}.${index}`, REMOVE_ICON, 'Take off') + '</span>';
+      iconButton(`unjoiner|${PART}|${setup.key}|${at}.${index}`, REMOVE_ICON, 'Take off') + '</span>';
   }).join('');
-  const acts = editing ? `<div class="bt-card-acts">${addButton(`joiner|plan|${setup.key}|${at}`, 'Joiner')}` +
-    (setup.formations.length > 1 ? `<button type="button" class="quiet-word remove" data-bt="unformation|plan|${setup.key}|${at}"><span class="words">Delete formation</span></button>` : '') +
+  const acts = editing ? `<div class="bt-card-acts">${addButton(`joiner|${PART}|${setup.key}|${at}`, 'Joiner')}` +
+    (setup.formations.length > 1 ? `<button type="button" class="quiet-word remove" data-bt="unformation|${PART}|${setup.key}|${at}"><span class="words">Delete formation</span></button>` : '') +
     '</div>' : '';
   // A second set and on: its own head where the card's title is, "Alternative" with its ratio (Roxanne, 10 Dec: "put the
   // attack then alternative where the attack is written").
@@ -325,13 +351,13 @@ function setupPicture(title: string): string {
 function setupCard(setup: Setup, editing: boolean, openPick: string | null, generation: number): string {
   const formations = setup.formations.map((formation, at) => formationMarkup(setup, formation, at, editing, openPick, generation)).join('');
   const picture = setupPicture(setup.title);
-  const title = editing ? textField('plan', setup.key, 'title', setup.title, 'Title', 'bt-title-field') : escapeForPage(setup.title);
+  const title = editing ? textField(PART, setup.key, 'title', setup.title, 'Title', 'bt-title-field') : escapeForPage(setup.title);
   const firstRatio = setup.formations[0] ? ratioMarkup(setup, setup.formations[0], 0, editing) : '';
   const head = `<div class="bt-card-head"><h3>${picture}${title}</h3>${firstRatio}</div>`;
   return `<div class="bt-card${editing ? ' editing' : ''}">${head}${formations}` +
-    (editing ? `<div class="bt-card-acts">${addButton('formation|plan|' + setup.key, 'Formation')}` +
-      `<button type="button" class="quiet-word remove" data-bt="unsetup|plan|${setup.key}"><span class="words">Delete ${escapeForPage(setup.title || 'setup')}</span></button></div>` +
-      `<div class="bt-card-note">${textArea('plan', setup.key, 'note', setup.note, 'Note')}</div>`
+    (editing ? `<div class="bt-card-acts">${addButton(`formation|${PART}|` + setup.key, 'Formation')}` +
+      `<button type="button" class="quiet-word remove" data-bt="unsetup|${PART}|${setup.key}"><span class="words">Delete ${escapeForPage(setup.title || 'setup')}</span></button></div>` +
+      `<div class="bt-card-note">${textArea(PART, setup.key, 'note', setup.note, 'Note')}</div>`
       : setup.note ? `<p class="bt-card-note">${richText(setup.note).replace(/\n/g, '<br>')}</p>` : '') + '</div>';
 }
 
@@ -349,14 +375,19 @@ export interface PlanPageOptions {
   alliances: AllianceLook[];
   // A lead not added: already in a wave at that time (her, 3 Dec: "be in only one wave at one time").
   refused: { rally: string; words: string } | null;
+  // The part drawn: SvS's plan unless told (the Tyrant's instructions).
+  part?: BattlePart;
 }
 
-export function battlePlanPage(options: PlanPageOptions): string {
+// The plan's pieces: its drafts bar, its sections (with their add button and the reserves) and its setups; the SvS page
+// lays them out as plan and setups, the Tyrant Schedule puts the sections in the middle and the setups on the right.
+export function planPieces(options: PlanPageOptions): { bar: string; left: string; right: string; editing: boolean; content: DraftContent | null } {
+  PART = options.part ?? 'plan';
   const { view } = options;
-  const bar = draftsBar(view, 'No plan yet.');
+  const bar = draftsBar(view, PART === 'plan' ? 'No plan yet.' : '');
   const content = contentOf(view);
   const editing = view.editing && Boolean(openDraftOf(view));
-  if (!content) return `<div class="work-page bt-page bt-plan">${bar}</div>`;
+  if (!content) return { bar, left: '', right: '', editing, content };
   const plan = planOf(content);
   // Only on the battle day do the sections light up (Roxanne, 10 Dec: "all of the plan's cards in svs will be normal if
   // the thing is not even on the same day, after that we start with the first and change it as we go"): before the
@@ -371,11 +402,17 @@ export function battlePlanPage(options: PlanPageOptions): string {
     return sectionMarkup(section, editing, timing, options.openPick, options.alliances, options.refused);
   }).join('');
   const reserves = editing
-    ? `<p class="bt-reserves">${textField('plan', 'reserves', '', plan.reserves, 'Reserves, e.g. Reserves, pets saved for a gap: **Boom**', 'bt-grow')}</p>`
+    ? `<p class="bt-reserves">${textField(PART, 'reserves', '', plan.reserves, 'Reserves, e.g. Reserves, pets saved for a gap: **Boom**', 'bt-grow')}</p>`
     : plan.reserves ? `<p class="bt-reserves">${richText(plan.reserves)}</p>` : '';
-  const left = `<div class="bt-plan-left">${sections}${editing ? addButton('section|plan|', 'Section') : ''}${reserves}</div>`;
+  const left = `<div class="bt-plan-left">${sections}${editing ? addButton(`section|${PART}|`, 'Section') : ''}${reserves}</div>`;
   const right = `<div class="bt-plan-right">${plan.setups.map(setup => setupCard(setup, editing, options.openPick, options.generation)).join('')}` +
-    `${editing ? addButton('setup|plan|', 'Setup') : ''}</div>`;
+    `${editing ? addButton(`setup|${PART}|`, 'Setup') : ''}</div>`;
+  return { bar, left, right, editing, content };
+}
+
+export function battlePlanPage(options: PlanPageOptions): string {
+  const { bar, left, right, editing, content } = planPieces(options);
+  if (!content) return `<div class="work-page bt-page bt-plan">${bar}</div>`;
   return `<div class="work-page bt-page bt-plan tab-${options.tab}${editing ? ' editing' : ''}">${bar}` +
     `<div class="bt-tabs">${pageTabs('bt-plan-tab', [['plan', 'Plan'], ['setup', 'Ratio & joiners']], options.tab)}</div>` +
     `<div class="bt-plan-grid">${left}${right}</div></div>`;

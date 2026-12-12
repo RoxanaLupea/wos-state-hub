@@ -34,6 +34,9 @@ export function tyrantPlacePoint(place) {
 // part: the whole page on a computer; on the phone each in its own tab (her, 11 Dec 23:17): 'schedule', 'skills', 'map'.
 // map: the alliances placed on the map and its drafts bar (battle-planning.ts, tyrantMapMarkup).
 export function tyrantSchedulePage(startMinute: number, nowMinute: number, part = 'all', map: any = null): string {
+  // Her test slider (12 Dec 07:20): a time picked on battle day stands in for now, so every part shows it.
+  const testMinute = typeof window !== 'undefined' ? window.TS_TEST_MINUTE : undefined;
+  if (typeof testMinute === 'number') nowMinute = startMinute + 6 * DAY + testMinute;
   // A date on the timeline: the day after the start, and the time (minutes after midnight UTC).
   const when = (dayAfter, minuteOfDay) => {
     const date = new Date((startMinute + dayAfter * DAY + minuteOfDay) * 60000);
@@ -45,6 +48,9 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // Each phase's window, in minutes after the start (the game's hours: 48, 48, 59, 7, 55).
   const PHASE_WINDOWS = { 'Alliance sign-up': [0, 2 * DAY], 'Combatant dispatch': [2 * DAY, 4 * DAY],
     'Eve of battle': [4 * DAY, 6 * DAY + 660], 'Battle': [6 * DAY + 660, 6 * DAY + 1080], 'Rearmament': [6 * DAY + 1080, 9 * DAY + 60] };
+  // Time left, short: "1d 4h", "3h 12m", "12m".
+  const left = minutes => { const days = Math.floor(minutes / DAY), hours = Math.floor(minutes % DAY / 60), mins = minutes % 60;
+    return days ? `${days}d ${hours}h` : hours ? `${hours}h ${mins}m` : `${mins}m`; };
   // A battle step is lit from its time until the next step's.
   const stepNow = time => {
     const [hour, minute] = time.split(':').map(Number);
@@ -55,13 +61,26 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
 
   const img = name => BASE + 'images/frostdragon-tyrant/' + name + '.webp';
   const pic = (name, small) => `<img src="${img(name)}" alt=""${small ? ' class="ts-small"' : ''}>`;
+  // The site's line icons (invite-row.ts lineIcon): one stroke from the page's colour into white.
+  let iconCount = 0;
+  const lineIcon = path => { const id = 'ts-icon-' + (iconCount++);
+    return `<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">` +
+      `<stop offset="0" style="stop-color: var(--section)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs>` +
+      `<path d="${path}" fill="none" stroke="url(#${id})" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`; };
+  const cooldownPath = 'M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5';
+  const lastsPath = 'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9';
   // A card folds like the profile's parts (fold-title and its chevron): closed, it shows its main line; open, everything.
   const chevron = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const mark = '<img class="ts-mark" src="' + BASE + 'images/items/dragon-mark.png" alt="Dragonmarks">';
   const right = '<svg class="ts-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const wrong = '<svg class="ts-wrong" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
-  const phase = (when, name, length, body, now = false, extra = '', more = '') => {
+  // A finished phase shows its name only, and what has to stay written in it (pastBody: level 6 reached there).
+  const phase = (when, name, length, body, now = false, extra = '', more = '', pastBody = '') => {
     const window = PHASE_WINDOWS[name]; if (window && within(window[0], window[1])) now = true;
+    // Started: a countdown to its end in place of its length (Eve of battle's end is the battle's start).
+    if (window && within(window[0], window[1])) length = `<span class="ts-phase-timer">${lineIcon('M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 2M10 2h4')}${left(startMinute + window[1] - nowMinute)}</span>`;
+    if (extra.includes('ts-battle')) now = false;
+    if (window && nowMinute >= startMinute + window[1]) return `<section class="ts-phase ts-past"><div class="ts-when">${when}</div><h3>${name}</h3>${pastBody}</section>`;
     return `<section class="ts-phase${now ? ' ts-now' : ''} ${extra}${body || more ? '' : ' ts-bare'}"><div class="ts-when">${when}</div>` +
       `<h3>${name}${length ? `<span>${length}</span>` : ''}${more ? chevron : ''}</h3>${body}${more ? `<div class="ts-more">${more}</div>` : ''}</section>`; };
   const glyph = path => `<span class="ts-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`;
@@ -77,81 +96,208 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const ourSpire = ['shield', 'blade', 'dragonbane', 'life'].includes(ourBuilding) ? ourBuilding + '-spire' : 'shield-spire';
   const item = (icon, title, line = '', values = '') => `<div class="ts-item">${icon}<div><strong>${title}</strong>${line ? `<small>${line}</small>` : ''}</div>` +
     (values ? `<div class="ts-values">${values}</div>` : '') + '</div>';
-  const value = (file, amount, label) => `<span>${pic(file)}<b>${amount}</b><small>${label}</small></span>`;
+  const value = (file, amount, label) => `<span>${file ? pic(file) : ''}<b>${amount}</b><small>${label}</small></span>`;
   const step = (time, items, cls = '') => `<section class="ts-step ${cls}${stepNow(time) ? ' ts-step-now' : ''}"><div class="ts-when">${time}</div><div class="ts-items">${items}</div></section>`;
   const spireOpen = n => item(pic(ourSpire), 'Spires open', `Round ${n}`);
   const spireClosed = item(pic(ourSpire), 'Spires close');
-  const escorts = () => item(pic('frostdragon-escort'), 'Escorts available', '', value('frostdragon-escort', '300', 'each'));
-  const dragonite = () => item(pic('dragonite-ore-large'), 'Dragonite available', '',
-    value('dragonite-ore-small', '600', 'Lv. 1') + value('dragonite-ore-large', '1,200', 'Lv. 2'));
-  const steps = [];
-  steps.push(step('11:00', item(enter, 'Enter the battlefield', 'Cities are placed at random')));
-  steps.push(step('11:05', item(move, 'Take the spots', 'Rally leads clear the cities around them. Stay online and in voice, and teleport in as soon as a spot frees up.')));
-  // Every time on its own point of the line: the hour and half hour, then the Dragonite 15 minutes later.
-  steps.push(step('12:00', item(pic('capital'), 'Capital opens') + spireOpen(1) + escorts()));
-  steps.push(step('12:15', dragonite()));
-  steps.push(step('12:30', spireClosed + escorts()));
-  steps.push(step('12:45', dragonite()));
-  for (let hour = 13; hour <= 16; hour++) {
-    steps.push(step(hour + ':00', spireOpen(hour - 11) + escorts()));
-    steps.push(step(hour + ':15', dragonite()));
-    steps.push(step(hour + ':30', spireClosed + escorts()));
-    steps.push(step(hour + ':45', dragonite()));
+  // What each gives is on Info (her, 12 Dec: the schedule says what happens when; the event's facts go to Info).
+  const escorts = () => item(pic('frostdragon-escort'), 'Escorts available');
+  const dragonite = () => item(pic('dragonite-ore-large'), 'Dragonite available');
+  // The alliances to join (her, 12 Dec): those picked in Line-up, ICE by default; "the state alliance" only with none.
+  const playing = map?.playing?.length ? map.playing : [];
+  const joinWords = playing.length ? playing.join(' or ') : 'the state alliance';
+  // The reset in the page's red, RESET written large (her, 12 Dec).
+  const reset = day => `<em class="ts-reset">before ${day}’s RESET</em>`;
+  // Battle day in one small card (her, 12 Dec): the game's names for its first minutes (her rules screenshots: the first 5
+  // minutes are Battle Preparation Time), the Capital, each Spire opening; no Escorts or Dragonite on the whole week's
+  // view. Each time sits on the timeline on the left ("The times are on the timeline on the left"), with a small point.
+  // The first row is at the card's own time: it shows no time or point of its own (one time once).
+  const row = (time, title, line = '', first = false) => `<div class="ts-row${first ? ' ts-row-first' : ''}${stepNow(time) ? ' ts-step-now' : ''}">${first ? '' : `<span class="ts-row-time">${time}</span>`}` +
+    `<strong>${title}</strong>${line ? `<small>${line}</small>` : ''}</div>`;
+  const rows = [row('11:00', 'Battle Preparation Time', 'No teleport, attack, scout or garrison', true), row('11:05', 'Preparation Time ends'),
+    row('12:00', 'Capital opens', 'Spires open, round 1'), ...[13, 14, 15, 16].map(hour => row(hour + ':00', 'Spires open', `Round ${hour - 11}`)),
+    row('17:00', 'Capital closes', 'No more Crystal Skills')];
+  // Rearmament's two bonuses, with her two pictures (her, 12 Dec), and what the infirmary does after the battle.
+  const buff = (file, amount, label) => `<div class="ts-buff"><img src="${img(file)}" alt=""><b>${amount}</b><span>${label}</span></div>`;
+  const healingBuffs = buff('healing-speed', '+500%', 'Healing speed') + buff('healing-cost', '\u221230%', 'Healing cost');
+  // Alliance Preparation Level (whiteoutdata: one level every 50,000 points, up to 6): the levels on their bar with the
+  // points under each and what each gives, every bonus with its picture; the level reached lit (her, 12 Dec 07:19).
+  const LEVELS = [['1', 'Start', '', ''], ['2', '50K', '+100%', ''], ['3', '100K', '+100%', '−10%'], ['4', '150K', '+150%', '−10%'],
+    ['5', '200K', '+150%', '−20%'], ['6', '250K', '+200%', '−30%']];
+  const bonus = (file, amount) => amount ? `<b class="ts-lv-bonus"><img src="${img(file)}" alt="">${amount}</b>` : '';
+  const levelsTrack = (reached = 0) => `<div class="ts-track${reached ? ' ts-progress' : ''}">` + LEVELS.map(([level, points, speed, cost]) =>
+    `<span class="${Number(level) <= reached ? 'ts-reached' : ''}${Number(level) === reached ? ' ts-here' : ''}"><strong>Lv. ${level}</strong><i></i><small>${points}</small>` +
+    `${bonus('healing-speed', speed)}${bonus('healing-cost', cost)}</span>`).join('') + '</div>' +
+    '<div class="ts-lv-key"><span><img src="' + img('healing-speed') + '" alt="">Healing speed</span><span><img src="' + img('healing-cost') + '" alt="">Healing cost</span></div>';
+  const LEVELS_TRACK = levelsTrack();
+  // The level reached only, with what it gives (her, 12 Dec 07:49: "I said current level"); maxed at 6.
+  const levelNow = level => !level ? '' : `<div class="ts-level-now"><strong>Level ${level}</strong>` +
+    (level >= 6 ? '<span class="ts-maxed">Chests maxed</span>' : '') +
+    bonus('healing-speed', LEVELS[level - 1][2]) + bonus('healing-cost', LEVELS[level - 1][3]) + '</div>';
+  // The level the alliance has reached, set by the planners (her: "the R4s need to be able to set that level"); a sample
+  // while there is nowhere to save it yet.
+  const chestLevel = Number(map?.chestLevel ?? (typeof window !== 'undefined' ? window.TS_CHEST_LEVEL : 0)) || 0;
+  const chests = `<div class="ts-chestline"><img src="${BASE}images/items/chief-chest.png" alt=""><span>Open Chief Chests only in ${joinWords}.</span></div>`;
+  // Where level 6 was reached (dispatch or Eve of battle), set with the level by the planners; a sample until it can be saved.
+  const reachedIn = typeof window !== 'undefined' ? window.TS_CHEST_REACHED : undefined;
+  const levelWords = level => !level ? '' : `<div class="ts-level-now"><strong>Alliance Preparation Level ${level}</strong>` +
+    `<div class="ts-level-buffs">${bonus('healing-speed', LEVELS[level - 1][2])}${bonus('healing-cost', LEVELS[level - 1][3])}</div></div>`;
+  // Chief Chests as a part of the phase it belongs to (her, 12 Dec 08:38): in dispatch until it ends, then in Eve of
+  // battle until that ends; level 6 stays written in the phase where it was reached.
+  const dispatchOver = nowMinute >= startMinute + 4 * DAY;
+  const chestPart = phaseName => {
+    const here = phaseName === 'dispatch' ? !dispatchOver : dispatchOver;
+    const reachedHere = chestLevel >= 6 && reachedIn === phaseName;
+    if (!here && !reachedHere) return '';
+    // Level 6: no more chests; "Goal reached" with the level and its bonuses, kept where it was reached.
+    if (reachedHere) return '<div class="ts-chestpart"><div class="ts-step-word ts-blue"><span>Goal reached</span></div>' + levelWords(6) + '</div>';
+    if (chestLevel >= 6) return '';
+    return '<div class="ts-chestpart"><div class="ts-step-word ts-blue"><span>Chief Chests</span></div>' + chests + levelWords(chestLevel) + '</div>';
+  };
+  // The Battle card (her notes of 12 Dec, 06:51 to 07:32): Capital, Spires, Escorts and Dragonite, each with its picture,
+  // what it is and when it comes next; no Battle Preparation Time. Two versions while she decides (window.TS_BATTLE_VIEW):
+  // 1, the four explained, then what comes next and after, with countdowns; 2, the four as an ongoing status, each with
+  // its countdown, the card's time on the left following the clock during the battle.
+  const battleMinute = nowMinute - startMinute - 6 * DAY;
+  const timeOf = at => String(Math.floor(at / 60)).padStart(2, '0') + ':' + String(at % 60).padStart(2, '0');
+  const SPIRE_TIMES = [720, 780, 840, 900, 960];
+  const ESCORT_TIMES = Array.from({ length: 10 }, (_, k) => 720 + 30 * k);
+  const DRAGONITE_TIMES = ESCORT_TIMES.map(at => at + 15);
+  const after = list => list.find(at => at > battleMinute);
+  const spireOpenNow = SPIRE_TIMES.find(at => battleMinute >= at && battleMinute < at + 30);
+  // Each kind's next moment: [words, minute] (minute null when nothing is left).
+  const nextOf = {
+    capital: battleMinute < 720 ? ['Opens', 720] : battleMinute < 1020 ? ['Closes', 1020] : ['Closed', null],
+    spires: spireOpenNow !== undefined ? ['Open until', spireOpenNow + 30] : after(SPIRE_TIMES) ? ['Opens', after(SPIRE_TIMES)] : ['Done', null],
+    escorts: after(ESCORT_TIMES) ? ['Next', after(ESCORT_TIMES)] : ['Done', null],
+    dragonite: after(DRAGONITE_TIMES) ? ['Next', after(DRAGONITE_TIMES)] : ['Done', null]
+  };
+  // Her words (12 Dec 07:49): the three that repeat, each with its picture, its rule in a few words and a countdown to
+  // its next time during the battle; clock times only on the timeline on the left.
+  const KINDS = [['spires', pic(ourSpire), 'Spires', 'Open every hour from 12:00 UTC, for 30 minutes.'],
+    ['escorts', pic('frostdragon-escort'), 'Escorts', 'Every 30 minutes.'],
+    ['dragonite', pic('dragonite-ore-large'), 'Dragonite Ores', 'Every 30 minutes, 15 minutes after the Escorts.']];
+  const battleDayNow = battleMinute >= 0 && battleMinute < 1080;
+  const kindRow = ([, picture, name, how]) => `<div class="ts-kind">${picture}<div class="ts-kind-text"><strong>${name}</strong><small>${how}</small></div></div>`;
+  // The battle's full list of steps from 12:00 (her, 12 Dec 08:00): every Spire opening, every Escort and Dragonite Ores
+  // time, the Capital closing; three show at once and move along with the clock: the step happening now, lit and in the
+  // present ("Capital open"), the next one in blue and bigger, then the one after; each with its time and point on the
+  // line on the left, and a timer with the time left on the right.
+  // The Battle card (her, 12 Dec 08:19): the battle's note, Securing spots and the Capital opening stay for good; after
+  // them the cycle of Spires, Escorts and Dragonite deposits moves along: what is happening now (lit), Next with its
+  // countdown in minutes and seconds, then Then without a time. Times and points on the line on the left.
+  const timerPath = 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 2M10 2h4';
+  const PICS = { securing: move, capital: pic('capital'), spires: pic(ourSpire), escorts: pic('frostdragon-escort'), dragonite: pic('dragonite-ore-large') };
+  const line = (key, words, under = '', caps = false) => `<div class="ts-part">${key ? PICS[key] : ''}<span class="ts-part-words">${words}` +
+    `${under ? `<small${caps ? ' class="ts-caps"' : ''}>${under}</small>` : ''}</span></div>`;
+  // The cycle's steps from 12:00, each with what happens then.
+  const CYCLE = [];
+  for (let at = 720; at < 1020; at += 15) {
+    const parts = [];
+    if (at % 60 === 0) parts.push(line('spires', 'Spires open', `Round ${at / 60 - 11}`, true));
+    parts.push(at % 30 === 0 ? line('escorts', 'Escorts appear') : line('dragonite', 'Dragonite deposits appear'));
+    CYCLE.push([at, parts.join('')]);
   }
-  steps.push(step('17:00', item(pic('capital'), 'Capital closes', 'No more Crystal Skills')));
-  steps.push(step('18:00', item(flag, 'Battlefield closes')));
+  CYCLE.push([1020, line('capital', 'Capital closes')]);
+  // A row of the card: its time and point on the line (none for the card's own 11:00), Next or Then above it.
+  // Next or Then on its own line, the timer at the end of that same line (her, 12 Dec 08:27); the parts under it.
+  const brow = (at, body, kind = '', word = '', timer = '') => `<div class="ts-brow ${kind}${timer && at !== null && at - battleMinute <= 3 ? ' ts-soon' : ''}">` +
+    (word ? `<div class="ts-step-word"><span>${word}</span>${timer}</div>` : '') + (word && at !== null ? `<span class="ts-row-time ts-row-time-mid">${timeOf(at)}</span>` : '') +
+    `<div class="ts-brow-parts">${at === null || word ? '' : `<span class="ts-row-time">${timeOf(at)}</span>`}${body}</div></div>`;
+  const nowMs = nowMinute * 60000;
+  const countdown = at => `<span class="ts-timer">${lineIcon(timerPath)}<span data-ts-countdown="${(startMinute + 6 * DAY + at) * 60000}"` +
+    ` data-ts-offset="${nowMs}">${left(at - battleMinute)}</span></span>`;
+  const rowsOut = [];
+  // For good: the note (lit until 11:05), Securing spots (lit until 12:00), the Capital opening.
+  // Until 12:00, Next and Then are these rows themselves: Securing spots, then the Capital opening with the cycle's first
+  // step (the Spires' first round and the Escorts come with it).
+  const capitalBody = (battleMinute >= 1020 ? line('capital', 'Capital <span class="ts-caps-words">closed</span>') : battleMinute >= 720 ? line('capital', 'Capital <span class="ts-caps-words">open</span>') : line('capital', 'Capital opens')) +
+    (battleMinute < 720 ? CYCLE[0][1] : '');
+  const before665 = battleMinute < 665, before720 = battleMinute < 720;
+  rowsOut.push(brow(665, line('securing', 'Secure spots'), battleMinute >= 665 && before720 ? 'ts-step-current' : before665 ? 'ts-step-next' : '',
+    before665 ? 'Next' : '', before665 && battleDayNow ? countdown(665) : ''));
+  rowsOut.push(brow(720, capitalBody, !before665 && before720 ? 'ts-step-next' : '', before665 ? 'Then' : before720 ? 'Next' : '',
+    !before665 && before720 && battleDayNow ? countdown(720) : ''));
+  // The cycle: what is happening now, then Next and Then.
+  const nextIndex = CYCLE.findIndex(([at]) => at > battleMinute);
+  if (battleMinute >= 720 && battleMinute < 1020) {
+    const spireOpen = SPIRE_TIMES.find(at => battleMinute >= at && battleMinute < at + 30);
+    const lastStep = CYCLE.filter(([at]) => at <= battleMinute).pop()[0];
+    const nowLines = (spireOpen !== undefined ? line('spires', 'Spires <span class="ts-caps-words">open</span>', `Round ${spireOpen / 60 - 11}`, true)
+      : line('spires', 'Spires <span class="ts-caps-words">closed</span>')) +
+      (lastStep % 30 === 0 ? line('escorts', 'Escorts out') : line('dragonite', 'Dragonite deposits out'));
+    rowsOut.push(brow(lastStep === 720 ? null : lastStep, nowLines, 'ts-step-current'));
+  }
+  if (before665) { /* Next and Then are the rows above */ }
+  else if (before720) { if (CYCLE[1]) rowsOut.push(brow(CYCLE[1][0], CYCLE[1][1], 'ts-step-then', 'Then')); }
+  else if (nextIndex >= 0) {
+    const [at, body] = CYCLE[nextIndex];
+    rowsOut.push(brow(at === 720 ? null : at, body, 'ts-step-next', 'Next', battleDayNow ? countdown(at) : ''));
+    if (CYCLE[nextIndex + 1]) rowsOut.push(brow(CYCLE[nextIndex + 1][0], CYCLE[nextIndex + 1][1], 'ts-step-then', 'Then'));
+  }
+  const battleRows = rowsOut.join('');
+  // Until 10:00 UTC on battle day the card explains when each comes and how it works; from then on, the battle as it goes.
+  const explain = (picture, name, rule) => `<div class="ts-kind">${picture}<div class="ts-kind-text"><strong>${name}</strong><small>${rule}</small></div></div>`;
+  const battleExplained = '<div class="ts-kinds">' +
+    explain(pic('capital'), 'Capital', 'Open from 12:00 to 17:00 UTC.') +
+    explain(pic(ourSpire), 'Spires', 'Open every hour from 12:00 UTC, for 30 minutes.') +
+    explain(pic('frostdragon-escort'), 'Escorts', 'Every 30 minutes from 12:00 UTC.') +
+    explain(pic('dragonite-ore-large'), 'Dragonite deposits', 'Every 30 minutes from 12:15 UTC.') + '</div>';
+  const battleBody = battleMinute < 600 ? battleExplained : `<div class="ts-rows ts-brows">${battleRows}</div>`;
   const before = '<div class="ts-line ts-ends">' +
-    // Phase texts from the game's rules (her screenshots, 11 Dec); Champions' Eve days from the guides (BlueStacks: Wednesday to Saturday 24:00).
-    phase(when(0, 0), 'Alliance sign-up', '2 days',
-      '<div class="ts-key">Join the alliance <em>before Tuesday’s reset</em>.</div>' +
-      '<div class="ts-sub">Members who join after sign-up can’t be dispatched.</div>') +
-    // Dispatch, the Tyrant prediction and Champions' Eve all start at Wednesday's reset: one card.
+    // Phase texts from the game's rules (her screenshots, 11 Dec), as short as she asked (12 Dec).
+    phase(when(0, 0), 'Alliance sign-up', '2 days', `<div class="ts-key">Join ${joinWords} ${reset('Tuesday')}.</div>`) +
     phase(when(2, 0), 'Combatant dispatch', '2 days',
-      '<div class="ts-key">Join the alliance <em>before Thursday’s reset</em>.</div>' +
-      // Tyrant prediction: a part of the card, not folding; what it costs and pays in one line.
-      '<div class="ts-part-title">Tyrant prediction</div>' +
-      '<p class="ts-bet"><span>' + mark + '1K</span>\u00d7 3<span class="ts-pay">' + right + mark + '10K</span><span class="ts-pay">' + wrong + mark + '500</span></p>' +
-      // Champions' Eve: a part of the card, not folding; only its points fold, closed, with the site's points fold.
-      '<div class="ts-part-title">Champions’ Eve</div>' +
-      '<div class="ts-chest"><img src="' + BASE + 'images/items/chief-chest.png" alt="Chief Chest"><div>' +
-      '<div class="ts-key">Open your Chief Chests only in the state alliance, <em>before Saturday’s reset</em>.</div>' +
-      '<div class="ts-sub">Each chest adds 50 points to the alliance it is opened in, and those points raise the alliance’s healing in the battle.</div></div></div>' +
-      // The game's tasks (her picture, 11 Dec 21:29): a chest for every 20,000 personal points.
-      '<details class="points-list"><summary>Points (15)</summary>' +
+      `<div class="ts-key">Join ${joinWords} ${reset('Thursday')}.</div>` +
+      '<div class="ts-note">Members who join after sign-up can’t be dispatched.</div>' + chestPart('dispatch'), false, '', '',
+      chestLevel >= 6 && reachedIn === 'dispatch' ? chestPart('dispatch') : '') +
+    phase(when(4, 0), 'Eve of battle', '2 days 11 h', chestPart('eve'), false, 'ts-card', '', chestLevel >= 6 && reachedIn === 'eve' ? chestPart('eve') : '') +
+    // The Battle and its note are one item, lit together until 11:05 (her, 12 Dec 08:20).
+    `<section class="ts-phase ts-battle"><div class="ts-when">${when(6, 660)}</div>` +
+      `<div class="ts-battle-head${battleMinute >= 660 && battleMinute < 665 ? ' ts-step-current' : ''}"><h3>Battle<span>` +
+      `${within(6 * DAY + 660, 6 * DAY + 1080) ? `<span class="ts-phase-timer">${lineIcon(timerPath)}${left(startMinute + 6 * DAY + 1080 - nowMinute)}</span>` : '7 hours'}</span></h3>` +
+      '<div class="ts-battle-note">Enter battlefield</div></div>' + battleBody + '</section>' +
+    phase(when(6, 1080), 'Rearmament', '2 days 7 h', `<div class="ts-buffs">${healingBuffs}</div>`) +
+    '<div class="ts-cap">' + when(9, 60) + '</div></div>';
+  // Battle day (her, 12 Dec: "on battle day we only see the battle, the view swaps"): from Sunday 00:00 until Rearmament,
+  // a timeline of the battle alone, a card per time, the current one lit, with the Escorts and the Dragonite.
+  const battleDay = within(6 * DAY, 6 * DAY + 1080);
+  const moments = [[660, [item(enter, 'Battle Preparation Time', 'No teleport, attack, scout or garrison')]], [665, [item(move, 'Preparation Time ends')]],
+    [720, [item(pic('capital'), 'Capital opens'), spireOpen(1), escorts()]], [735, [dragonite()]], [750, [escorts()]], [765, [dragonite()]]];
+  for (let hour = 13; hour <= 16; hour++) moments.push([hour * 60, [spireOpen(hour - 11), escorts()]], [hour * 60 + 15, [dragonite()]],
+    [hour * 60 + 30, [escorts()]], [hour * 60 + 45, [dragonite()]]);
+  moments.push([1020, [item(pic('capital'), 'Capital closes', 'No more Crystal Skills')]]);
+  const clockOf = at => String(Math.floor(at / 60)).padStart(2, '0') + ':' + String(at % 60).padStart(2, '0');
+  // At the top, what comes next and in how long ("Dragonite available in 2 minutes", her, 12 Dec).
+  const minuteOfBattle = nowMinute - startMinute - 6 * DAY;
+  const next = moments.find(([at]) => at > minuteOfBattle);
+  const NEXT_WORDS = { 660: 'Battle Preparation Time', 665: 'Preparation Time ends', 720: 'Capital and Spires open', 1020: 'Capital closes' };
+  const nextWords = next ? (NEXT_WORDS[next[0]] ?? (next[0] % 60 === 0 ? 'Spires open' : next[0] % 30 === 0 ? 'Escorts available' : 'Dragonite available')) : '';
+  const announce = next ? `<div class="ts-announce"><b>${nextWords}</b><span>in ${left(next[0] - minuteOfBattle)}</span></div>` : '';
+  const battleLine = announce + '<div class="ts-line ts-ends">' +
+    // The battle starts with its Preparation Time: in the Battle card, at its own time (one time once).
+    phase(when(6, 660), 'Battle', '7 hours', `<div class="ts-items">${moments[0][1].join('')}</div>`) +
+    moments.slice(1).map(([at, items]) => step(clockOf(at), items.join(''))).join('') +
+    '<div class="ts-cap">' + when(6, 1080) + '</div></div>';
+  // Her test slider (admins): battle day from 10:30 to 18:00, a minute a step; the page follows when it is let go.
+  const picked = typeof testMinute === 'number' ? testMinute : Math.max(630, Math.min(1080, minuteOfBattle));
+  const slider = map?.admin ? `<div class="ts-test"><input type="range" min="630" max="1080" step="1" value="${picked}" data-ts-slider aria-label="Battle time">` +
+    `<b data-ts-slider-clock>${typeof testMinute === 'number' ? clockOf(testMinute) : 'Now'}</b>` +
+    (typeof testMinute === 'number' ? '<button type="button" class="row-word" data-ts-slider-off>Now</button>' : '') + '</div>' : '';
+  // One timeline, the battle on it like every phase (her, 12 Dec 07:29: no battle-day view of its own).
+  const schedule = `<div class="ts-col ts-schedule">${slider}${before}</div>`;
+  const POINTS_LIST = '<details class="ts-part ts-points"><summary><span class="ts-part-name">How to get points' + chevron + '</span></summary>' +
         [['Gather 1,000 Meat in the Wilderness', '1'], ['Gather 1,000 Wood in the Wilderness', '1'], ['Gather 200 Coal in the Wilderness', '1'],
          ['Gather 50 Iron in the Wilderness', '1'], ...[1, 1, 2, 3, 4, 7, 10, 14, 18, 24, 30].map((points, level) => [`Train 1 Lv. ${level + 1} Troop`, String(points)])]
         .map(([task, points]) => `<div class="points-row"><span>${task}</span><span class="points-value">${points}</span></div>`).join('') +
-        '<p class="points-note">A Chief Chest for every 20,000 points. Promoting troops earns the difference between the levels.</p></details>' +
-      // The levels (WoSTools: level 1 is the start, then one every 50,000 alliance points): a track, each level's points
-      // and the healing it gives in the battle, in total.
-      '<div class="ts-levels-title">Healing in the battle</div>' +
-      '<div class="ts-track">' + [['1', 'Start', '', ''], ['2', '50K', '+100%', ''], ['3', '100K', '+100%', '−10%'], ['4', '150K', '+150%', '−10%'], ['5', '200K', '+150%', '−20%'], ['6', '250K', '+200%', '−30%']]
-        .map(([level, points, speed, cost]) => `<span><strong>Lv. ${level}</strong><i></i><small>${points}</small>` +
-          `<b>${speed ? `${speed}<em>speed</em>` : ''}</b><b>${cost ? `${cost}<em>cost</em>` : ''}</b></span>`).join('') + '</div>') +
-    phase(when(4, 0), 'Eve of battle', '2 days 11 h',
-      '<div class="ts-key">Open your last Chief Chests in the state alliance <em>before Saturday’s reset</em>.</div>' +
-      // Trivia: a part that folds, closed; what it pays written beside its title.
-      '<details class="ts-part"><summary><span class="ts-part-name">Trivia' + chevron + '</span><p class="ts-bet"><span>' + mark + '1K</span>for each right answer</p></summary>' +
-      '<div class="ts-trivia">' + [['How long will the Frostdragon Tyrant in your Zone occupy the Capital?', '≤ 2.5 hours', '> 2.5 hours'],
+        '<p class="points-note">A Chief Chest for every 20,000 points. Promoting troops earns the difference between the levels.</p></details>';
+  const TRIVIA = '<div class="ts-trivia">' + [['How long will the Frostdragon Tyrant in your Zone occupy the Capital?', '≤ 2.5 hours', '> 2.5 hours'],
         ['Will the first Chief to occupy the Capital of your Zone be the Frostdragon Tyrant in the end?', 'Yes', 'No'],
         ['How many enemy troops will the deadliest Chief defeat in your Frostdragon Tyrant zone?', '≤ 100M', '> 100M'],
         ['What will be the longest single-occupation of a Capital by a Frostdragon Tyrant across all Zones?', '≤ 0.5 hour', '> 0.5 hour'],
         ['What will be the shortest occupation of a Capital by a Frostdragon Tyrant across all Zones?', '≤ 1.5 hours', '> 1.5 hours']]
-        .map(([question, one, two]) => `<div class="ts-q"><span>${question}</span><p><i>${one}</i><i>${two}</i></p></div>`).join('') + '</div></details>') +
-    phase(when(6, 660), 'Battle', '7 hours', '') + steps.join('') +
-    phase(when(6, 1080), 'Rearmament', '2 days 7 h',
-      '<div class="ts-boosts"><div><b>+500%</b><span>Healing speed</span></div><div><b>\u221230%</b><span>Healing cost</span></div></div>' +
-      '<div class="ts-sub">The Tyrant may host the feast.</div>') +
-    '<div class="ts-cap">' + when(9, 60) + '</div></div>';
-  const schedule = `<div class="ts-col ts-schedule">${before}</div>`;
-  // The site's line icons (invite-row.ts lineIcon): one stroke from the page's colour into white.
-  let iconCount = 0;
-  const lineIcon = path => { const id = 'ts-icon-' + (iconCount++);
-    return `<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">` +
-      `<stop offset="0" style="stop-color: var(--section)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs>` +
-      `<path d="${path}" fill="none" stroke="url(#${id})" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`; };
-  const cooldownPath = 'M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5';
-  const lastsPath = 'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9';
+        .map(([question, one, two]) => `<div class="ts-q"><span>${question}</span><p><i>${one}</i><i>${two}</i></p></div>`).join('') + '</div>';
+
   const skills = [['dragonic-revival', 'Dragonic Revival', '10,000', '30', '10'], ['wyrmbreath-hold', 'Wyrmbreath Hold', '20,000', '30', '10'],
     ['swift-emberwing', 'Swift Emberwing', '20,000', '30', '10'], ['dragonclaw-rupture', 'Dragonclaw Rupture', '20,000', '30', '10'],
     ['dragonbone-shackle', 'Dragonbone Shackle', '35,000', '20', '10'], ['dragonblood-ward', 'Dragonblood Ward', '40,000', '60', '10'],
@@ -165,6 +311,30 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
       `<span class="ts-times"><span>${lineIcon(cooldownPath)}${cd}m</span><span>${lineIcon(lastsPath)}${last}m</span></span></div>`; };
   const skillCol = '<div class="ts-col ts-sidecol"><div class="ts-colhead">Crystal Skills</div><div class="ts-ring">' +
     ring.flat().map(file => file ? skillTile(file) : `<div class="ts-ring-core">${pic('dragonite-ore-large')}</div>`).join('') + '</div>';
+  const SKILL_RING = '<div class="ts-ring">' + ring.flat().map(file => file ? skillTile(file) : `<div class="ts-ring-core">${pic('dragonite-ore-large')}</div>`).join('') + '</div>';
+  // Info (her, 12 Dec): Champions' Eve on the left, the Championship Prediction in the middle, the battlefield then the
+  // Crystal Skills on the right; values drawn, not spelled out ("It's about graphics. Show me, draw it").
+  const card = (title, body, extra = '') => `<section class="ts-phase ts-info ${extra}"><h3>${title}</h3>${body}</section>`;
+  // The game's own explanation (Help Center, "What is Champions' Eve?"); what the levels give sits on the levels.
+  const champions = card('Champions’ Eve',
+    `<div class="ts-key">Open your Chief Chests only in ${joinWords}.</div>` +
+    '<div class="ts-chest"><img src="' + BASE + 'images/items/chief-chest.png" alt="Chief Chest">' +
+    '<div class="ts-sub">Your Personal Preparation Points earn a Chief Chest every 20,000. Each chest you open adds Alliance Preparation ' +
+    'Points to the alliance you are in, and they stay there if you leave.</div></div>' +
+    POINTS_LIST + '<div class="ts-levels-title">Alliance Preparation Level</div>' + LEVELS_TRACK);
+  // The game's Championship Prediction: the Tyrant and the trivia, one card; what they cost and pay drawn as on the
+  // first version (three bets of 1K, right 10K, wrong 500; 1K for each right answer).
+  const prediction = card('Championship Prediction',
+    '<div class="ts-part-title">Tyrant</div><div class="ts-sub">Predict who becomes the Frostdragon Tyrant.</div>' +
+    '<p class="ts-bet"><span>' + mark + '1K</span>\u00d7 3<span class="ts-pay">' + right + mark + '10K</span><span class="ts-pay">' + wrong + mark + '500</span></p>' +
+    '<div class="ts-part-title ts-trivia-title">Trivia<span class="ts-pay">' + right + mark + '1K</span></div>' + TRIVIA);
+  // What the battlefield gives (WoSTools): Escorts every 30 minutes, the Ores 15 minutes after them; the skills' own
+  // "every" timer and their Dragonite picture.
+  const every = minutes => `<span class="ts-every">${lineIcon(cooldownPath)}${minutes}m</span>`;
+  const battlefield = card('Battlefield', item(pic(ourSpire), 'Spires', 'Open every hour from 12:00 UTC, for 30 minutes.') +
+    item(pic('frostdragon-escort'), 'Escorts', '', every(30) + value('dragonite-ore-large', '300', 'Dragonite') + value('', '30K', 'points')) +
+    item(pic('dragonite-ore-large'), 'Dragonite Ores', '', every(30) + value('dragonite-ore-small', '600', 'Lv. 1') + value('dragonite-ore-large', '1,200', 'Lv. 2')));
+  const skillsCard = () => card('Crystal Skills', SKILL_RING, 'ts-skills-card');
   // Our areas (her, 11 Dec 21:06): a slice of pizza with its tip bitten off, starting under a building's side (NW, NE, SW,
   // SE) and fanning outward, strongest at the building, fading to nothing at its round edge. Between buildings: a circle
   // that fades the same way. Drawn in the map picture's own pixels (2144 x 1907).
@@ -234,8 +404,22 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     '<div class="ts-board">' + drawing + (map?.pick ?? '') + '</div></div></div></div>';
 
   if (part === 'skills') return `<div class="ts-page ts-part-page">${skillCol}</div></div>`;
+  if (part === 'info') return `<div class="ts-page ts-info-page"><div class="ts-col ts-info-col">${champions}</div>` +
+    `<div class="ts-col ts-info-col">${prediction}</div><div class="ts-col ts-info-col">${battlefield}${card('Rearmament', '<div class="ts-sub">Heal back under your infirmary’s capacity before fighting again: new wounded over it die.</div>')}${skillsCard()}</div></div>`;
   if (part === 'map') return `<div class="ts-page ts-part-page"><div class="ts-col ts-sidecol">${mapCol}</div>`;
-  const page = `<div class="ts-page">${schedule}${skillCol}${mapCol}</div>`;
+  // The instructions in the middle (her, 12 Dec 13:30): editable like the SvS plan (its own sections and notes, drafts,
+  // Publish); the target written from where ICE is placed on the map, the allies by state; Attack and Defence under the map.
+  const SIDE_WORDS = { NE: 'North-east', NW: 'North-west', SE: 'South-east', SW: 'South-west' };
+  const BUILDING_WORDS = { capital: 'Capital', shield: 'Shield Spire', blade: 'Blade Spire', dragonbane: 'Dragonbane Spire', life: 'Life Spire' };
+  const target = map?.ourBuilding ? `<div class="ts-target"><span class="ts-step-word ts-blue"><span>Target</span></span>` +
+    `<strong>${BUILDING_WORDS[map.ourBuilding] ?? ''}${map.ourSide ? ' · ' + (SIDE_WORDS[map.ourSide] ?? map.ourSide) : ''}</strong></div>` : '';
+  const allies = map?.plan?.allies ? `<div class="ts-target"><span class="ts-step-word ts-blue"><span>Allies</span></span>` +
+    `${map.plan.editing ? map.plan.allies : `<strong>${map.plan.allies}</strong>`}</div>` : '';
+  const instructions = '<div class="ts-col ts-guide"><div class="ts-colhead">Instructions</div>' +
+    (map?.plan ? `${map.plan.ask}<div class="bt-page ts-planwork${map.plan.editing ? ' editing' : ''}">${map.plan.bar}${target}${allies}${map.plan.sections}</div>` : '') + '</div>';
+  const setups = map?.plan?.setups ? `<div class="bt-page ts-setups${map.plan.editing ? ' editing' : ''}">${map.plan.setups}</div>` : '';
+  // The map's own code closes its column: the setups go in just before that last closing.
+  const page = `<div class="ts-page">${schedule}${instructions}<div class="ts-col ts-sidecol ts-mapside">${mapCol.replace(/<\/div>$/, setups + '</div>')}</div>`;
   return page;
 }
 

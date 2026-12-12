@@ -126,7 +126,7 @@ import { evenColour } from './ui/even-colour.ts';
 import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, pageById, isPreview, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
 import { previewSample } from './data/preview-sample.ts';
 import { pagePlan } from './ui/page-plan.ts';
-import { battleCarries, battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, warmBattle, svsPlanMarkup, svsPlanBarMarkup, tyrantMapMarkup, type BattleContext } from './ui/battle-planning.ts';
+import { battleCarries, battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, warmBattle, svsPlanMarkup, svsPlanBarMarkup, tyrantMapMarkup, tyrantPlanMarkup, type BattleContext } from './ui/battle-planning.ts';
 import { playerPage } from './ui/player-page.ts';
 import type { AddOptions, ProfileOptions, ProfilePlayer } from './ui/player-profile.ts';
 import { CATEGORY_ORDER, DEFAULT_CATEGORIES, filtersSheet } from './ui/category-chips.ts';
@@ -2259,7 +2259,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
   if (key === 'event|availability') return availabilityPage(workContext());
   if (key === 'event|roster') return currentEventTypeId() === 'tyrant' ? tyrantRosterMarkup() : rosterPage(workContext());
   if (key === 'event|schedule') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'all', tyrantMap(run)) : ''; }
-  if (key === 'event|crystal-skills') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'skills') : ''; }
+  if (key === 'event|tyrant-info') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'info', tyrantMap(run)) : ''; }
   if (key === 'event|tyrant-map') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'map', tyrantMap(run)) : ''; }
   if (key === 'event|plan') return planPage(workContext());
   if (key === 'alliance|members') return allianceMembersPage(workContext(), allianceFamilyOf(viewedAllianceId()));
@@ -4437,14 +4437,25 @@ function battlePageMarkup(which: 'plan' | 'map' | 'bar'): string {
 // kept under the Tyrant battle's day.
 function tyrantMap(run: BattleWindow) {
   const main = person ? myGameAccounts().find(one => one.kind === 'main') : undefined;
-  return tyrantMapMarkup({
+  // The alliances picked in Line-up, in the site's order: "Join ICE" or "Join ICE or TFS" (her, 12 Dec).
+  const rosters = tyrantRun()?.rosters ?? [];
+  const playing = inAllianceOrder(rosters, roster => allianceById(String(roster.alliance_id)) ??
+    { id: String(roster.alliance_id), tag: String(roster.alliance_id), sortOrder: 999, isMain: false, isStateAlliance: false, mainAllianceId: null } as Alliance)
+    .map(roster => allianceById(String(roster.alliance_id))?.tag ?? String(roster.alliance_id));
+  // None picked yet: the state alliance (her, 12 Dec 07:49: "the state alliance, which is ICE").
+  const stateTag = alliancesStillHere(alliances).find(one => one.isStateAlliance)?.tag;
+  if (!playing.length && stateTag) playing.push(stateTag);
+  const context: BattleContext = {
     battleDate: run.battleDate, dayStart: run.day * MINUTES_PER_DAY, now: nowMinute(),
     userId: person?.userId ?? '', userName: main ? barAccountOf(main).name : person?.loginName ?? '',
     signedIn: Boolean(person), isAdmin: isAdmin(person), isPlanner: managesBattles(person),
     ourState: Number(STATE_NUMBER), theirState: null,
     alliances: alliancesStillHere(alliances).map(one => ({ tag: one.tag, colour: one.baseColor })),
     planTab: 'plan', mapMode: 'areas', generation: 14
-  });
+  };
+  // The map and the instructions (the SvS plan's pieces), both drafted by the battle roles.
+  const map = tyrantMapMarkup(context);
+  return { playing, admin: isAdmin(person), ...map, plan: tyrantPlanMarkup(context) };
 }
 
 function battleContext(): BattleContext | null {
@@ -6617,6 +6628,35 @@ function startListening(): void {
     setBattleRedraw(draw);
     // SvS Plan and Battle map: a field left or a choice picked in a draft.
     document.addEventListener('change', event => { if (event.target instanceof HTMLElement) battleChange(event.target); });
+    // The Tyrant Schedule's Next countdown, in minutes and seconds, every second (her, 12 Dec 08:19). Each keeps the
+    // page's own now (a test time too) as its start.
+    const startedAt = Date.now();
+    setInterval(() => {
+      for (const element of Array.from(document.querySelectorAll<HTMLElement>('[data-ts-countdown]'))) {
+        const pageNow = Number(element.dataset.tsOffset) + (Date.now() - Number(element.dataset.tsShownAt || (element.dataset.tsShownAt = String(Date.now())))) ;
+        const seconds = Math.max(0, Math.round((Number(element.dataset.tsCountdown) - pageNow) / 1000));
+        const hours = Math.floor(seconds / 3600), minutes = Math.floor(seconds % 3600 / 60), rest = seconds % 60;
+        element.textContent = hours ? `${hours}h ${minutes}m ${rest}s` : `${minutes}m ${rest}s`;
+        // The last 3 minutes: the row is lit, so the next action gets announced (her, 12 Dec 08:22).
+        element.closest('.ts-brow')?.classList.toggle('ts-soon', seconds <= 180);
+      }
+    }, 1000);
+    void startedAt;
+    // Her test slider on the Tyrant Schedule (12 Dec): the clock under it follows while it moves; the page when let go.
+    document.addEventListener('input', event => {
+      const slider = event.target instanceof HTMLInputElement && event.target.matches('[data-ts-slider]') ? event.target : null;
+      const clock = slider?.parentElement?.querySelector('[data-ts-slider-clock]');
+      if (slider && clock) { const at = Number(slider.value); clock.textContent = String(Math.floor(at / 60)).padStart(2, '0') + ':' + String(at % 60).padStart(2, '0'); }
+    });
+    document.addEventListener('change', event => {
+      if (event.target instanceof HTMLInputElement && event.target.matches('[data-ts-slider]')) { (window as any).TS_TEST_MINUTE = Number(event.target.value); draw(); }
+    });
+    document.addEventListener('click', event => {
+      const target = event.target instanceof Element ? event.target : null;
+      const view = target?.closest<HTMLElement>('[data-ts-view]');
+      if (view) { (window as any).TS_BATTLE_VIEW = view.dataset.tsView; draw(); }
+      if (target?.closest('[data-ts-slider-off]')) { delete (window as any).TS_TEST_MINUTE; draw(); }
+    });
     document.addEventListener('change', event => { if (event.target instanceof HTMLElement) fortPlaceChange(event.target); });
     // Frostdragon Tyrant's Roster: this run's qualifying power, kept for the next run.
     document.addEventListener('change', event => {

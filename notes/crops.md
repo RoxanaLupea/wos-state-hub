@@ -313,3 +313,7 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
   dark one).
 
 - items/chief-chest.png: her clean Chief Chest (11 Dec 23:29, on black), cut once with tools/images/cut-on-black.py; no flaw seen. Original: screenshots branch her-pictures/frostdragon-tyrant/2026-12-11-chief-chest.jpg.
+
+- 12 Dec: public/images/frostdragon-tyrant/healing-speed.webp and healing-cost.webp, from her two pictures
+  (her-pictures/frostdragon-tyrant/healing-buff-crosses.jpg, healing-buff-syringe.jpg): the black around them made
+  see-through, cropped, 192 px. Which is speed and which is cost is a guess (her, 12 Dec: "just use them however").

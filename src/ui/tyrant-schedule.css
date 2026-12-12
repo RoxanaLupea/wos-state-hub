@@ -347,3 +347,248 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
   .ts-mapwork .bt-map-frame { width: fit-content; margin: 0 auto; }
   .ts-mapwork .bt-map-frame > .ts-board { margin: 0; }
 }
+
+/* Schedule: the timeline on the left, the map on the right on its own columns (the middle is for the instructions); the
+   map's width is its columns, never the window's height (notes/standards/maps.md). */
+.ts-page > .ts-mapside { grid-column: 12 / 17; }
+.ts-mapside .ts-board { width: 100%; height: auto; }
+/* Info (her, 12 Dec): the event's facts in three columns on a computer, one under the other on a phone. */
+.ts-info-page { height: auto; }
+.ts-info-page > .ts-info-col:nth-child(1) { grid-column: 1 / 6; padding-top: 0.75rem; }
+.ts-info-page > .ts-info-col:nth-child(2) { grid-column: 6 / 12; padding-top: 0.75rem; }
+.ts-info-page > .ts-sidecol { grid-column: 12 / 17; }
+.ts-phase.ts-info::before { display: none; }
+@media (max-width: 999.98px) {
+  .ts-info-page > .ts-sidecol { display: block; }
+}
+
+/* 12 Dec, her feedback on the trial. */
+/* The reset in the page's red, RESET large. */
+.ts-phase .ts-key em.ts-reset { color: var(--danger); font-style: normal; }
+/* A warning on a card: smaller, in red. */
+.ts-warn { margin-top: 0.25rem; font-size: 0.75rem; font-weight: 700; color: var(--danger); }
+/* Battle day inside its card: a row per time. */
+.ts-rows { display: flex; flex-direction: column; gap: 0.625rem; margin-top: 0.5rem; }
+.ts-row { display: grid; grid-template-columns: 2.75rem 1fr; column-gap: 0.75rem; align-items: start; }
+.ts-row-time { padding-top: 0.375rem; font-size: 0.8125rem; font-weight: 800; color: var(--text-muted); }
+.ts-row.ts-step-now .ts-row-time { color: var(--section); }
+.ts-row .ts-items { display: flex; flex-direction: column; gap: 0.375rem; }
+/* Rearmament's bonuses, her two pictures. */
+.ts-buffs { display: flex; gap: 1.5rem; margin: 0.375rem 0 0.5rem; }
+.ts-buff { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 0.5rem; align-items: center; }
+.ts-buff img { grid-row: 1 / 3; width: 2.25rem; height: 2.25rem; }
+.ts-buff b { font-size: 1.125rem; font-weight: 900; color: var(--section); }
+.ts-buff span { font-size: 0.75rem; color: var(--text-muted); }
+/* Info: the same space between every card; the levels as a table of their own with her pictures. */
+.ts-info-page .ts-info { margin-bottom: 0.875rem; }
+.ts-info-page > .ts-info-col:nth-child(3) { grid-column: 12 / 17; padding-top: 0.75rem; }
+.ts-info .ts-chest { margin-top: 0.5rem; }
+.ts-info .ts-ring { margin-top: 0.5rem; }
+.ts-lv { display: grid; grid-template-columns: 2rem repeat(6, 1fr); row-gap: 0.375rem; align-items: center; text-align: center; margin-top: 0.375rem; }
+.ts-lv-level strong { display: block; font-size: 0.75rem; }
+.ts-lv-level small { display: block; font-size: 0.6875rem; color: var(--text-muted); }
+.ts-lv-head img { width: 1.5rem; height: 1.5rem; display: block; }
+.ts-lv b { font-size: 0.8125rem; font-weight: 800; color: var(--section); }
+.ts-lv-key { display: flex; gap: 1.25rem; margin-top: 0.5rem; font-size: 0.6875rem; color: var(--text-muted); }
+.ts-lv-key span { display: inline-flex; align-items: center; gap: 0.375rem; }
+.ts-lv-key img { width: 1rem; height: 1rem; }
+.ts-outcome-row { display: flex; gap: 1.5rem; margin-top: 0.5rem; font-size: 0.8125rem; }
+.ts-outcome-row .ts-pay { display: inline-flex; align-items: center; gap: 0.375rem; }
+.ts-outcome-row b { display: inline-flex; align-items: center; gap: 0.25rem; }
+.ts-info .ts-sub b { display: inline; }
+.ts-info .ts-sub .ts-mark, .ts-outcome-row .ts-mark { width: 1rem; height: 1rem; vertical-align: -0.2rem; }
+
+/* 12 Dec 06:28: the late-joiner note small and in white; Eve of battle a card even when empty; the battle's times on the
+   timeline on the left, each with a small point, the card holding only what happens. */
+.ts-note { margin-top: 0.25rem; font-size: 0.75rem; font-weight: 700; color: #FFFFFF; }
+.ts-phase.ts-bare.ts-card { padding: 0.75rem 1rem 0.875rem; background: color-mix(in srgb, var(--section) 6%, rgba(255,255,255,0.03)); }
+.ts-phase.ts-bare.ts-card h3 { margin: 0; font-size: 1rem; }
+.ts-rows { gap: 0.5rem; margin-top: 0.375rem; }
+.ts-row { position: relative; display: block; }
+.ts-row strong { display: block; font-size: 0.875rem; }
+.ts-row small { display: block; font-size: 0.75rem; color: var(--text-muted); }
+.ts-row .ts-row-time { position: absolute; left: -5.75rem; top: 0.0625rem; width: 2.75rem; padding: 0; text-align: right; font-size: 0.75rem; }
+.ts-row::before { content: ''; position: absolute; left: -2.1875rem; top: 0.375rem; width: 0.375rem; height: 0.375rem; border-radius: 50%;
+  background: color-mix(in srgb, var(--section) 70%, transparent); }
+.ts-row.ts-row-first::before { display: none; }
+
+/* 12 Dec 06:33: the levels' bonuses on their bar, each with its picture; the Championship Prediction's parts; the
+   battlefield's timers; the instructions in the middle of the Schedule. */
+.ts-track .ts-lv-bonus { display: flex; align-items: center; justify-content: center; gap: 0.1875rem; margin-top: 0.25rem;
+  font-size: 0.75rem; font-weight: 800; color: var(--section); }
+.ts-track .ts-lv-bonus img { width: 1rem; height: 1rem; }
+.ts-trivia-title { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
+.ts-trivia-title .ts-pay { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.8125rem; letter-spacing: 0; text-transform: none; color: var(--text); }
+.ts-every { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+.ts-every .line-icon { width: 0.875rem; height: 0.875rem; }
+.ts-page > .ts-guide { grid-column: 6 / 12; padding-top: 0.75rem; }
+.ts-guide .ts-info { margin-bottom: 0.875rem; }
+.ts-guide .ts-info h3 span { font-size: 0.75rem; }
+.ts-guide .ts-sub + .ts-sub { margin-top: 0.375rem; }
+.ts-info-page > .ts-info-col .ts-info:last-child { margin-bottom: 0; }
+.ts-track > span { align-content: start; } /* every level's dot on the line, whatever it gives */
+@media (max-width: 999.98px) {
+  /* On a phone each bonus's picture sits above its value, so six levels fit. */
+  .ts-track .ts-lv-bonus { flex-direction: column; gap: 0.125rem; font-size: 0.6875rem; }
+}
+
+/* Battle day's announcement at the top: what comes next and in how long (new element, her idea 12 Dec). */
+.ts-announce { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 0 0 0.875rem 4.75rem;
+  padding: 0.625rem 1rem; border-radius: 0.75rem; background: color-mix(in srgb, var(--section) 16%, rgba(255,255,255,0.04)); }
+.ts-announce b { font-size: 0.9375rem; font-weight: 800; }
+.ts-announce span { font-size: 0.9375rem; font-weight: 800; color: var(--section); }
+
+/* 12 Dec 07:29: Chief Chests under dispatch with the level reached; her test slider; the instructions two-thirds as wide
+   (4 columns instead of 6), the map taking the rest. */
+.ts-chestline { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem; font-size: 0.875rem; font-weight: 700; }
+.ts-chestline img { width: 1.75rem; height: 1.75rem; object-fit: contain; }
+.ts-phase.ts-follow::before { display: none; }
+.ts-track.ts-progress > span:not(.ts-reached) { opacity: 0.45; }
+.ts-track > span.ts-here strong { color: var(--section); }
+.ts-track > span.ts-here i { box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--section) 35%, transparent); }
+.ts-maxed { margin-top: 0.375rem; font-size: 0.8125rem; font-weight: 800; color: var(--section); }
+.ts-test { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0 0 0.875rem 4.75rem; }
+.ts-test input[type="range"] { flex: 1 1 12rem; accent-color: var(--section); }
+.ts-test b { min-width: 3rem; font-size: 0.9375rem; font-weight: 800; color: var(--section); }
+.ts-page > .ts-guide { grid-column: 6 / 10; }
+.ts-page > .ts-mapside { grid-column: 10 / 17; }
+@media (min-width: 1000px) {
+  /* The map takes its columns' width (maps standard), its frame and tools with it. */
+  .ts-mapside .bt-map-frame { width: 100%; }
+  .ts-mapside .bt-map-frame > .ts-board, .ts-mapside .ts-board { width: 100%; height: auto; }
+}
+
+/* The Battle card (12 Dec 07:32): the four kinds, each with its picture, what it is or its status, and its next time;
+   version 1 adds what comes next and after. */
+.ts-kinds { display: flex; flex-direction: column; gap: 0.625rem; margin-top: 0.5rem; }
+.ts-kind { display: grid; grid-template-columns: 2.25rem 1fr auto; column-gap: 0.75rem; align-items: center; }
+.ts-kind > img { width: 2.25rem; height: 2.25rem; object-fit: contain; }
+.ts-kind-text strong { display: block; font-size: 0.875rem; }
+.ts-kind-text small { display: block; font-size: 0.75rem; color: var(--text-muted); }
+.ts-kind-next { text-align: right; }
+.ts-count { display: block; font-size: 0.9375rem; font-weight: 800; color: var(--section); }
+.ts-count-in { display: block; font-size: 0.75rem; color: var(--text-muted); }
+.ts-comings { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.875rem; }
+.ts-coming { display: grid; grid-template-columns: 2.75rem 1fr auto auto; column-gap: 0.75rem; align-items: baseline; }
+.ts-coming > span { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.ts-coming strong { font-size: 0.875rem; }
+.ts-coming .ts-count, .ts-coming .ts-count-in { display: inline; }
+.ts-coming-first > span, .ts-coming-first strong { color: var(--section); }
+.ts-test .info-tabs { margin: 0; border: none; }
+/* Chief Chests' level reached, with what it gives, in one line. */
+.ts-level-now { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 0.875rem; margin-top: 0.5rem; }
+.ts-level-now strong { font-size: 0.875rem; color: var(--section); }
+.ts-level-now .ts-lv-bonus { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.8125rem; font-weight: 800; color: var(--section); }
+.ts-level-now .ts-lv-bonus img { width: 1.125rem; height: 1.125rem; }
+.ts-level-now .ts-maxed { margin: 0; }
+/* The countdown is what matters most in the Battle card (her, 12 Dec 07:50): the biggest, boldest thing in it. */
+.ts-kind .ts-count { font-size: 1.375rem; font-weight: 900; line-height: 1.1; white-space: nowrap; }
+.ts-kind-text small { font-size: 0.6875rem; }
+.ts-chestnote { font-size: 0.8125rem; }
+.ts-step .ts-kinds { margin-top: 0.625rem; }
+/* A point's countdown: the biggest thing on it. */
+.ts-step .ts-count { display: block; margin-top: 0.25rem; font-size: 1.375rem; font-weight: 900; color: var(--section); }
+
+/* The Battle card's three moving steps (her, 12 Dec 08:00): times and points on the line on the left; the step now lit;
+   the next one in blue and bigger, a timer and the time left on the right. */
+.ts-brows { gap: 0.5rem; margin-top: 0.5rem; }
+.ts-brow { display: flex; align-items: center; gap: 0.625rem; padding: 0.25rem 0.5rem; margin: 0 -0.5rem; border-radius: 0.5rem; }
+.ts-brow .ts-row-time { left: -5.25rem; top: 50%; transform: translateY(-50%); }
+.ts-brow::before { left: -1.6875rem; top: 50%; transform: translateY(-50%); }
+.ts-brow-parts { display: flex; flex-wrap: wrap; gap: 0.25rem 0.875rem; flex: 1; }
+.ts-part { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.875rem; font-weight: 700; }
+.ts-part img { width: 1.75rem; height: 1.75rem; object-fit: contain; }
+.ts-timer { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.875rem; font-weight: 800; color: var(--section); white-space: nowrap; }
+.ts-timer .line-icon { width: 1rem; height: 1rem; }
+.ts-brow.ts-step-current { background: color-mix(in srgb, var(--section) 14%, transparent); }
+.ts-brow.ts-step-current .ts-row-time { color: var(--section); }
+.ts-next-word { font-size: 0.75rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--section); }
+.ts-brow.ts-step-next .ts-part { font-size: 1rem; }
+.ts-brow.ts-step-next .ts-part img { width: 2.25rem; height: 2.25rem; }
+.ts-brow.ts-step-next .ts-timer { font-size: 1.125rem; }
+.ts-brow.ts-step-next .ts-timer .line-icon { width: 1.25rem; height: 1.25rem; }
+.ts-part .ts-glyph { width: 1.75rem; height: 1.75rem; display: inline-flex; align-items: center; justify-content: center; color: var(--section); }
+.ts-part .ts-glyph svg { width: 1.25rem; height: 1.25rem; }
+.ts-part small { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
+
+/* 12 Dec 08:13: Next and Then on their own line above the step; the step's parts one under the other; the time and its
+   point lined up with the first part; the timer at the end of that line; ROUND in capitals. */
+.ts-brow { display: block; position: relative; padding: 0.375rem 0.5rem; }
+.ts-brow::before { display: none; }
+.ts-brow-parts { display: flex; flex-direction: column; gap: 0.375rem; }
+.ts-brow .ts-part { position: relative; display: flex; align-items: center; gap: 0.5rem; }
+.ts-brow .ts-part .ts-row-time { position: absolute; left: -5.75rem; top: 50%; transform: translateY(-50%); width: 2.75rem; text-align: right;
+  font-size: 0.75rem; font-weight: 800; color: var(--text-muted); }
+.ts-brow .ts-part:first-child::before { content: ''; position: absolute; left: -2.1875rem; top: 50%; transform: translateY(-50%); width: 0.375rem;
+  height: 0.375rem; border-radius: 50%; background: color-mix(in srgb, var(--section) 70%, transparent); }
+.ts-brow.ts-row-first .ts-part:first-child::before { display: none; }
+.ts-part-words { flex: 1; font-size: 0.875rem; font-weight: 700; }
+.ts-part-words small { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
+.ts-part-words small.ts-caps { text-transform: uppercase; letter-spacing: 0.08em; font-weight: 800; }
+.ts-step-word { margin-bottom: 0.25rem; font-size: 0.6875rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+.ts-step-next .ts-step-word { color: var(--section); }
+.ts-brow.ts-step-next .ts-part-words { font-size: 1rem; }
+.ts-brow.ts-step-current .ts-part .ts-row-time { color: var(--section); }
+/* 12 Dec 08:19: the time on the first line of each row; the rows that stay and the cycle share one look. */
+.ts-brow-parts { position: relative; }
+.ts-brow-parts > .ts-row-time { position: absolute; left: -5.75rem; top: 0.5rem; transform: none; width: 2.75rem; text-align: right;
+  font-size: 0.75rem; font-weight: 800; color: var(--text-muted); }
+.ts-brow-parts > .ts-row-time::after { content: ''; position: absolute; right: -1.1875rem; top: 50%; transform: translateY(-50%); width: 0.375rem;
+  height: 0.375rem; border-radius: 50%; background: color-mix(in srgb, var(--section) 70%, transparent); }
+.ts-brow .ts-part:first-child::before { display: none; }
+.ts-brow-parts > .ts-timer { position: absolute; right: 0; top: 0.375rem; }
+.ts-brow.ts-step-current .ts-row-time { color: var(--section); }
+/* The Battle and its note, one item, lit as one (her, 12 Dec 08:20). */
+.ts-battle-head { padding: 0.375rem 0.5rem; margin: -0.375rem -0.5rem 0; border-radius: 0.5rem; }
+.ts-battle-head h3 { margin-bottom: 0.125rem; }
+.ts-battle-note { font-size: 0.8125rem; color: var(--text-muted); }
+.ts-battle-head.ts-step-current { background: color-mix(in srgb, var(--section) 14%, transparent); }
+/* Next in its last 3 minutes: lit in the page's colour, so it gets announced (her, 12 Dec 08:22). */
+.ts-brow.ts-soon { background: color-mix(in srgb, var(--section) 24%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--section) 60%, transparent); }
+/* 12 Dec 08:27: the timer on the Next line; CAPITAL OPEN in capitals. */
+.ts-step-word { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.ts-step-word .ts-timer { position: static; letter-spacing: 0; text-transform: none; }
+.ts-caps-words { text-transform: uppercase; letter-spacing: 0.06em; }
+/* 12 Dec 08:38: Chief Chests as a part of its phase; a finished phase only its name; Next and Then's time centred on the
+   whole row. */
+.ts-chestpart { margin-top: 0.625rem; }
+.ts-phase.ts-past h3 { color: var(--text-muted); }
+.ts-brow { position: relative; }
+.ts-brow > .ts-row-time-mid { position: absolute; left: -5.25rem; top: 50%; transform: translateY(-50%); width: 2.75rem; text-align: right;
+  font-size: 0.75rem; font-weight: 800; color: var(--text-muted); }
+.ts-brow > .ts-row-time-mid::after { content: ''; position: absolute; right: -1.1875rem; top: 50%; transform: translateY(-50%); width: 0.375rem;
+  height: 0.375rem; border-radius: 50%; background: color-mix(in srgb, var(--section) 70%, transparent); }
+.ts-caps-words { text-transform: uppercase; letter-spacing: 0.06em; }
+.ts-phase.ts-past .ts-level-now { margin-top: 0.25rem; }
+
+/* 12 Dec 08:47: Chief Chests and Goal reached in blue; the level on one row, its bonuses under it; Next's step the same
+   size as the others, its NEXT word and timer a little bigger; a running phase's countdown with the timer icon. */
+.ts-step-word.ts-blue { color: var(--section); }
+.ts-level-now { display: block; }
+.ts-level-now strong { display: block; }
+.ts-level-buffs { display: flex; gap: 1rem; margin-top: 0.25rem; }
+.ts-brow.ts-step-next .ts-part-words { font-size: 0.875rem; }
+.ts-brow.ts-step-next .ts-part img { width: 1.75rem; height: 1.75rem; }
+.ts-brow.ts-step-next .ts-step-word { font-size: 0.8125rem; }
+.ts-brow.ts-step-next .ts-step-word .ts-timer { font-size: 0.8125rem; }
+.ts-brow.ts-step-next .ts-step-word .ts-timer .line-icon { width: 0.875rem; height: 0.875rem; }
+.ts-phase-timer { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--section); }
+.ts-phase-timer .line-icon { width: 0.875rem; height: 0.875rem; }
+
+/* 12 Dec 08:53: a running phase is lit even when it has no text (Eve of battle); its timer lines up with its name; a
+   finished phase keeps its card, dimmed; the Battle card's explanations before battle day. */
+.ts-phase.ts-bare.ts-card.ts-now { padding: 0.875rem 1rem 1rem; background: color-mix(in srgb, var(--section) 12%, rgba(255,255,255,0.04));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--section) 55%, transparent), 0 0 1.5rem color-mix(in srgb, var(--section) 35%, transparent); }
+.ts-phase h3 { align-items: center; }
+.ts-phase h3 .ts-phase-timer { line-height: 1; }
+.ts-phase.ts-past { opacity: 0.55; padding: 0.625rem 1rem; background: color-mix(in srgb, var(--section) 6%, rgba(255,255,255,0.03)); }
+.ts-phase.ts-past h3 { margin: 0; font-size: 0.9375rem; }
+.ts-battle .ts-kinds { margin-top: 0.625rem; }
+
+/* The instructions (the SvS plan's sections) in the middle, the target and allies above them; Attack and Defence under
+   the map (12 Dec 13:30). */
+.ts-target { display: flex; align-items: baseline; gap: 0.75rem; margin: 0.25rem 0 0.625rem; font-size: 0.9375rem; }
+.ts-target .ts-step-word { margin: 0; }
+.ts-planwork .bt-plan-left { display: flex; flex-direction: column; gap: 0.875rem; }
+.ts-setups { margin-top: 1rem; }
+.ts-setups .bt-plan-right { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.875rem; }
