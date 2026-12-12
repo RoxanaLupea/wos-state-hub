@@ -175,3 +175,13 @@ main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 0.2
   :root[data-section="event"][data-event="svs"] main.page:has(> .lb-page) > .section-nav { width: auto; margin-left: 0; margin-right: 0; }
   :root[data-section="event"][data-event="svs"] .lb-boards { justify-content: space-between; column-gap: 0; }
 }
+
+/* State's Leaderboards and Admin's Compare on the 18 columns (her, 12 Dec: "put everything on the grid"; her reason for
+   more columns, 8 Dec: "displaying 4 or 5 leaderboards or 6 depending on width"): four boards a line, each 4 columns
+   wide with the grid's gap, the tabs where every page's tabs start. */
+@media (min-width: 1000px) {
+  :root:not([data-event="svs"]) main.page:has(> .lb-page) { --lb-cols: 4; --lb-card: calc(var(--column) * 4 + var(--gutter) * 3); }
+  :root:not([data-event="svs"]) main.page:has(> .lb-page) > .section-nav { width: auto; margin-left: 0; margin-right: 0; }
+  :root:not([data-event="svs"]) .lb-boards { justify-content: start; column-gap: var(--gutter); }
+}
+
