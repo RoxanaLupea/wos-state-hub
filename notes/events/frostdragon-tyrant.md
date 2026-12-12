@@ -81,3 +81,17 @@ Follows notes/standards/. This file holds only what is particular to this event.
 - Rearmament (55 h in game = 2 days 7 h): inside a card; its buffs; in eloquent words: they can leave the battlefield
   and keep the troops in the infirmary even over capacity, but must heal before using troops again, since anything
   injured after that point dies at once; enough time to heal, only don't use troops until the infirmary is under capacity.
+
+## Info tab, her feedback on the trial (12 Dec 06:09)
+- Champions' Eve: "Open your Chief Chests only in ICE" (the selected alliances' names; ICE by default; "the state
+  alliance" only if none) goes under the title, the chest picture lower. "Each chest adds 50 points ... raise the
+  alliance's healing" is not the official explanation: use the game's words. The Lv. 1 to Lv. 6 track is not clear:
+  her two healing icons (crosses, syringe; her-pictures/frostdragon-tyrant) are to be used. "Points (15)" becomes "How
+  to get points" (or similar), its arrow right after the words, not at the line's end.
+- Tyrant prediction, its own card: explain it properly (bet on the alliance you think will win, up to 3, the cost,
+  what a right and a wrong prediction pay), nicely worded.
+- Spacing between cards must be even (Champions' Eve to Tyrant prediction was bigger than to Trivia).
+- Trivia: "1K for each right answer" written properly. Planners (admins, battle planners) pick an answer per question
+  with an Edit in the card; everyone sees the picked answers selected; saved.
+- Battlefield card is bad: write Escorts and Dragonite properly; she will find the Dragonite picture.
+- Rearmament leaves Info (it is on the Rearmament card). Crystal Skills is its own card.
