@@ -14,6 +14,7 @@
 -- starts from the last published one of the same part.
 
 create table if not exists battle_drafts (
+-- 'tyrant-plan': Frostdragon Tyrant's instructions (the SvS plan's code), drafted and published like the SvS plan (12 Dec)
   id            bigint generated always as identity primary key,
   battle_date   date not null,                 -- the day of the castle battle (UTC)
   part          text not null check (part in ('plan', 'map', 'rules')),
