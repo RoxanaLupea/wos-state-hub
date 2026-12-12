@@ -1041,6 +1041,7 @@
   },
   {
     "id": "glacial-traveller",
+    "sameRowAs": "conqueror-pack",
     "category": "packs",
     "color": "#6FD3F5",
     "colorEnd": "#3A7FD0",

@@ -19,4 +19,6 @@ shards. Her runs fit this, except that the Monday Armament did not run on 23 Nov
 
 ## Decisions
 
+- Her, 12 Dec: what this file holds is what she confirmed (from her screenshots); nothing here waits on her. If
+  something more is needed, ask her for it; never move the estimates on our own.
 - Officer Project and Armament Competition (25 Nov): "we'll just have to keep tracking them and see, i need you to remind me to tell you about them".

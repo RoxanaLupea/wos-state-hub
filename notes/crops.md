@@ -196,7 +196,7 @@ her-pictures/<folder>/.
   before she said which it is, 2 Dec).
 - public/images/packs/custom-armament-chest.png, Custom Armament Chest's logo (her-pictures/packs/custom-armament-chest-2.jpg, 2 Dec).
 - public/images/packs/conqueror-pack.png, Conqueror Pack's logo (her-pictures/packs/, 2 Dec).
-- public/images/packs/glacial-traveller.png, Glacial Traveller's logo (her-pictures/packs/glacial-traveller.jpg, 3 Dec); the white inside the crossbow and the bow loops cleared with tools/images/clear-holes.py.
+- public/images/packs/glacial-traveller.png, Ice Traveler's logo (her-pictures/packs/glacial-traveller.jpg, 3 Dec); the white inside the crossbow and the bow loops cleared with tools/images/clear-holes.py.
 - public/images/packs/chief-stamina-pack.png (the tins of fish) and troops-training-pack.png, their logos (her-pictures/packs/, 2 Dec); neither pack is on the site yet.
 - public/images/packs/dawn-market.png, Dawn Market's logo (her-pictures/packs/, 2 Dec).
 - public/images/items/ (her pictures, 2 Dec, her-pictures/items/): epic-exploration-manual (purple book with a flag),
