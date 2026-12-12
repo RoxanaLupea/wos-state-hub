@@ -76,7 +76,7 @@ Mistakes: 62
 
 "You're right" said: 8
 
-Mistakes: 49
+Mistakes: 50
 1. Made up tab names without checking what the game, the guides or her Discord posts call them.
 2. Spent the time on a render and waited on its build instead of pushing the fix.
 3. Invented a 0.75rem phone edge without checking the other pages (they use 0.5rem).
@@ -126,4 +126,4 @@ Mistakes: 49
 47. Kept Line-up's "Last qualified / This time" row and "+ Alliance" though she had decided on 11 Dec to drop them (18:28).
 48. Still drew the instructions in a style other than the timeline's cards after she asked for one card look (18:28).
 49. Wrote "Dragonite" beside its picture (18:29).
-
+50. Put a new look (the icons' outline) on the live site before she had seen it (19:43).
