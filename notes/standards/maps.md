@@ -22,6 +22,9 @@ The standard for every map on the site: the SvS castle map now, the alliance map
   an equal band above and below, the texture in one piece (her: "It has to be continuous"); zooming in fills the area.
 - Export: a picture (PNG, 2400 wide) of the view shown, the whole map at the time shown, without tools; saved on a
   computer, the share menu on a phone (her: "If I make an export from one view, that's what is gonna export").
+- Export sits in the map's bottom-right corner, over the map, on a backing that keeps it readable (her, 12 Dec: "on all
+  the maps it's gonna go in the bottom right corner. Make sure it's visible"). Code: exportCorner() in battle-map.ts.
+- No title above a map (her, 12 Dec, Tyrant: "Where we go just disappears").
 
 ## Moving the map
 - Like any map on the web, on a phone too: wheel or pinch zooms around the point, a drag moves it, a double tap brings

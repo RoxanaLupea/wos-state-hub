@@ -176,3 +176,13 @@ Her decisions, for every page:
 - Page text holds only what the reader needs to act on (when, what to do, why), worded from the game. No "we/our/us",
   no rank names (R4/R5).
 - No width cap, size limit or bound on a page without her yes; pages stay consistent with each other (7 Dec).
+
+## Cards on one page (her, 12 Dec)
+
+- All the cards on a page have one look; on an event's pages that is the timeline's card ("They should all look like
+  the ones in the timeline"). Columns side by side have their titles in one row above them and their cards start at the
+  same height.
+- On the phone, a page whose computer view has columns side by side shows each column as a small tab under the page's
+  tabs (Tyrant, 12 Dec).
+- An icon never has its name written beside it (her, 12 Dec: "if you use an icon, you don't have to write the name too").
+- A test or debugging control is a small box by the tabs, never a big button (her, 12 Dec).

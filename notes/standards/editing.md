@@ -25,3 +25,6 @@ Everywhere."
 - A new draft is named Draft 1, Draft 2, Draft 3: the first number not taken. No maker's name ("Doesn't have to have my
   name ... It's much shorter too"). Code: src/ui/draft-names.ts, used by battle drafts (SvS, Tyrant map) and Fortress.
 - Every draft can be renamed: its name typed in place while editing, written by Save.
+- With one draft and nothing published, the draft's name is not shown; New draft sits with the actions, and once a
+  second draft exists the drafts' pick shows (her, 12 Dec: "we don't display the draft unless we add it").
+  Code: draftsBar() in battle-common.ts, for every battle part.

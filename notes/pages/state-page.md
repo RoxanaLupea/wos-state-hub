@@ -87,3 +87,16 @@ Follows the standards; this file holds what is particular to State.
 - Admin comparison of 2 states (WSH-53, not built, to discuss): "I want a page that does a comparison between 2 states that
   I input, this will be a feature that only admins can use or see, add it in an Admin tab at the end and let Tif see it",
   then "It comes with a separate set of filters too".
+
+## Results (her, 12 Dec; live 12 Dec)
+
+One panel per event, its logo and name above the panel in the event's colour (the name never inside the panel's top).
+On a computer: State of Power on columns 1-7, Sunfire Castle 8-11, Frostdragon Tyrant 12-16 (no results yet, kept anyway).
+Hellfire and Icefire Warhymn come later; how people look through them is decided then. State of Power: Date and
+President left, Opponent, Prep, Battle and Total centred ("Total" in place of State of Power); Win in blue, Loss in red;
+the President or Supreme President logo before the name. Sunfire: Date and President.
+
+## Leaderboards on the 18 columns (her, 12 Dec; live)
+
+Five boards a line across the 16 columns, the space between boards the same as between rows, less room on the left
+of each board so the millions fit.

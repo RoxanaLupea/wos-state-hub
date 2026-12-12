@@ -78,3 +78,11 @@ Her words, as she gave them, then what was built.
 
 - Records (above). The logo uploaded by the alliance, or one of her two defaults (not sent yet). The ratings on the
   card. The State page made of every alliance's card.
+
+## Results (her, 12 Dec; live)
+
+- The latest results as cards, each event once with its logo and its cards under it (Foundry: a card per legion, 3
+  columns each). Tapping one is to open that event's history (not built). The rest of the events are figured out later.
+- No alliance name on the page. Settings at the right of the tabs opens a sheet with only what is set per event
+  (Showdown Star Rating; Championship tier and stars; Winter Siege tier), small boxes, each value on one line. The
+  events' on/off switches are not asked there.
