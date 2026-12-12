@@ -249,6 +249,8 @@ async function newDraft(part: BattlePart): Promise<void> {
     redraw();
     for (const [key, value] of first) await setEntry(draft, key, value);
   }
+  // Cancel brings the new draft back to how it started (her, 12 Dec: "Even if I hit cancel, they are still saved").
+  if (draft) snapshots.set(draft.id, { content: JSON.parse(JSON.stringify(draft.content)), touched: new Set(), title: draft.title });
   redraw();
 }
 
