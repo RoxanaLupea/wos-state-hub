@@ -17,6 +17,7 @@
 -- (her, 12 Dec: "do it like SvS"); battle_date is the Tyrant battle's day. Added on the live database with:
 --   alter table battle_drafts drop constraint battle_drafts_part_check; ... add constraint ... check (part in (..., 'tyrant-map'));
 create table if not exists battle_drafts (
+-- 'tyrant-plan': Frostdragon Tyrant's instructions (the SvS plan's code), drafted and published like the SvS plan (12 Dec)
   id            bigint generated always as identity primary key,
   battle_date   date not null,                 -- the day of the castle battle (UTC)
   part          text not null check (part in ('plan', 'map', 'rules', 'tyrant-map')),
