@@ -2333,6 +2333,11 @@ function usePreviewSample(): void {
 function pageControls(openPage: string, subPage: string): string {
   if (openPage === 'event' && subPage === 'battle' && currentEventTypeId() === 'svs') return battleSwitch();
   if (openPage === 'event' && subPage === 'roster' && currentEventTypeId() === 'tyrant') return tyrantRosterControls();
+  // Frostdragon Tyrant's test switch for admins, a small box by the tabs (her, 12 Dec: "just put a checkbox ... It's just for
+  // debugging"): on, the Overview shows the test slider to step through the event.
+  if (openPage === 'event' && (subPage === 'schedule' || subPage === '') && currentEventTypeId() === 'tyrant' && isAdmin(person)) {
+    return `<label class="ts-test-switch" title="Test"><input type="checkbox" data-ts-test${(window as any).TS_TEST_ON ? ' checked' : ''}><span>Test</span></label>`;
+  }
   if (openPage === 'fortress' && isPreview) {
     return choiceRow('preview-forts', [['real', 'Real'], ['sample', 'Made-up alliances']], workChoices.get('preview-forts') === 'sample' ? 'sample' : 'real');
   }
@@ -6652,6 +6657,12 @@ function startListening(): void {
       if (slider && clock) clock.textContent = (slider.dataset.tsWords ?? '').split(',')[Number(slider.value)] ?? '';
     });
     document.addEventListener('change', event => {
+      // The test switch by the tabs: shows the test slider; off, the page is at the real time again.
+      if (event.target instanceof HTMLInputElement && event.target.matches('[data-ts-test]')) {
+        (window as any).TS_TEST_ON = event.target.checked;
+        if (!event.target.checked) delete (window as any).TS_TEST_MINUTE;
+        draw();
+      }
       if (event.target instanceof HTMLInputElement && event.target.matches('[data-ts-slider]')) {
         // The step picked, as minutes after the event's start.
         (window as any).TS_TEST_MINUTE = Number((event.target.dataset.tsSteps ?? '').split(',')[Number(event.target.value)]); draw();

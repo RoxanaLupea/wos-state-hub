@@ -234,6 +234,12 @@ export function draftsBar(view: PartView, nothingWord: string): string {
     actions.push(`<button type="button" class="row-word" data-bt="publish|${part}|${open.id}">Publish</button>`);
     if (open.createdBy === view.userId) actions.push(`<button type="button" class="row-word" data-bt="delete|${part}|${open.id}">Delete</button>`);
   }
+  // One draft and nothing published: no draft name shown (her, 12 Dec: "we don't display the draft unless we add it");
+  // New draft beside the actions adds a second one, and from then on the drafts' pick shows.
+  if (drafts.length === 1 && open && !view.published && !view.editing) {
+    actions.unshift(`<button type="button" class="row-word" data-bt="new|${part}|">New draft</button>`);
+    return `<div class="bt-drafts bt-one-draft"><div class="bt-draft-acts">${actions.join('')}</div></div>`;
+  }
   return `<div class="bt-drafts"><span class="bt-pick-at fp-draft-pick-at">${pick}${list}</span>` +
     (actions.length ? `<div class="bt-draft-acts">${actions.join('')}</div>` : '') + '</div>';
 }

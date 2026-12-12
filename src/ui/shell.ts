@@ -64,7 +64,7 @@ export const PAGES: Page[] = [
       // SvS's Battle: Attendance, the Plan and its formations in one sliding row (Roxanne, 10 Dec: "i don't want 4 pages").
       { id: 'battle', label: 'Battle', onlyFor: 'svs' },
       // Frostdragon Tyrant's Schedule, its first page (her, 11 Dec: the whole event on one timeline).
-      { id: 'schedule', label: 'Schedule', onlyFor: 'tyrant' },
+      { id: 'schedule', label: 'Overview', onlyFor: 'tyrant' },
       { id: 'tyrant-map', label: 'Map', onlyFor: 'tyrant', phoneOnly: true },
       { id: 'availability', label: 'Availability', notFor: ['svs', 'tyrant'] },
       { id: 'roster', label: 'Line-up', notFor: 'svs' },

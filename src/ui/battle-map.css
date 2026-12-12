@@ -175,3 +175,9 @@
 /* A note line in italics, without a bullet (the Tyrant instructions, from her Discord post, 12 Dec). */
 .bt-rule-section li.bt-note-line { font-style: italic; margin-left: -2.25rem; } /* level with the heading, as in her post */
 .bt-rule-section li.bt-note-line::before { content: none; }
+
+/* Export on every map, in its bottom-right corner over the map, on a glass backing so it reads on any map (her, 12 Dec). */
+.bt-map-frame > .bt-export-corner { position: absolute; z-index: 4; right: 0.75rem; bottom: 0.75rem; display: inline-flex; align-items: center;
+  gap: 0.3125rem; padding: 0.3125rem 0.625rem; border-radius: 0.625rem; color: var(--text);
+  background: color-mix(in srgb, var(--section) 75%, transparent); border: 1px solid color-mix(in srgb, var(--text) 25%, transparent); }
+.bt-map-frame > .bt-export-corner svg { width: 1rem; height: 1rem; }

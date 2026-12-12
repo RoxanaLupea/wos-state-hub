@@ -1,7 +1,7 @@
 // @ts-nocheck -- built from the schedule trial (tools/render/tyrant-schedule-trial), her design of 11 Dec.
 // Frostdragon Tyrant's Schedule tab: the whole event on one timeline, Crystal Skills and the map beside it.
 // Facts: data/captures/frostdragon-tyrant.md; her decisions: notes/events/frostdragon-tyrant.md.
-import { EXPORT_ICON, DRAWN_STYLES, nameFontRules, savePicture, asDataAddress } from './battle-map.ts';
+import { exportCorner, DRAWN_STYLES, nameFontRules, savePicture, asDataAddress } from './battle-map.ts';
 import './tyrant-schedule.css';
 
 const BASE = (import.meta.env?.BASE_URL ?? './');
@@ -287,12 +287,15 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     return WEEKDAYS[date.getUTCDay()] + ' ' + String(date.getUTCHours()).padStart(2, '0') + ':' + String(date.getUTCMinutes()).padStart(2, '0'); };
   const sinceStart = nowMinute - startMinute;
   const pickedStep = Math.max(0, testSteps.reduce((found, at, index) => (at <= sinceStart ? index : found), 0));
-  const slider = map?.admin ? `<div class="ts-test"><input type="range" min="0" max="${testSteps.length - 1}" step="1" value="${pickedStep}" data-ts-slider` +
+  // The test slider shows only with the test switch on (window.TS_TEST_ON, the small box by the tabs; her, 12 Dec: "it's
+  // not gonna show unless I activate it"); otherwise the column is headed Timeline.
+  const testOn = typeof window !== 'undefined' && !!window.TS_TEST_ON;
+  const slider = map?.admin && testOn ? `<div class="ts-test"><input type="range" min="0" max="${testSteps.length - 1}" step="1" value="${pickedStep}" data-ts-slider` +
     ` data-ts-steps="${testSteps.join(',')}" data-ts-words="${testSteps.map(stepWords).join(',')}" aria-label="Moment of the event">` +
     `<b data-ts-slider-clock>${typeof testMinute === 'number' ? stepWords(testMinute) : 'Now'}</b>` +
     (typeof testMinute === 'number' ? '<button type="button" class="row-word" data-ts-slider-off>Now</button>' : '') + '</div>' : '';
   // One timeline, the battle on it like every phase (her, 12 Dec 07:29: no battle-day view of its own).
-  const schedule = `<div class="ts-col ts-schedule">${slider}${before}</div>`;
+  const schedule = `<div class="ts-col ts-schedule">${slider || '<div class="ts-colhead ts-timeline-head">Timeline</div>'}${before}</div>`;
   const POINTS_LIST = '<details class="ts-part ts-points"><summary><span class="ts-part-name">How to get points' + chevron + '</span></summary>' +
         [['Gather 1,000 Meat in the Wilderness', '1'], ['Gather 1,000 Wood in the Wilderness', '1'], ['Gather 200 Coal in the Wilderness', '1'],
          ['Gather 50 Iron in the Wilderness', '1'], ...[1, 1, 2, 3, 4, 7, 10, 14, 18, 24, 30].map((points, level) => [`Train 1 Lv. ${level + 1} Troop`, String(points)])]
@@ -325,10 +328,10 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // The game's own explanation (Help Center, "What is Champions' Eve?"); what the levels give sits on the levels.
   const champions = card('Champions’ Eve',
     `<div class="ts-key">Open your Chief Chests only in ${joinWords}.</div>` +
-    '<div class="ts-chest"><img src="' + BASE + 'images/items/chief-chest.png" alt="Chief Chest">' +
-    '<div class="ts-sub">Your Personal Preparation Points earn a Chief Chest every 20,000. Each chest you open adds Alliance Preparation ' +
-    'Points to the alliance you are in, and they stay there if you leave.</div></div>' +
-    POINTS_LIST + '<div class="ts-levels-title">Alliance Preparation Level</div>' + LEVELS_TRACK);
+    '<div class="ts-facts">' +
+    `<div class="ts-fact"><img src="${BASE}images/items/chief-chest.png" alt=""><span>A Chief Chest for every <b>20,000</b> Personal Preparation Points.</span></div>` +
+    '<div class="ts-fact"><span class="ts-fact-pad"></span><span>Each chest you open adds Alliance Preparation Points to the alliance you are in. They stay there if you leave.</span></div>' +
+    '</div>' + POINTS_LIST + '<div class="ts-levels-title">Alliance Preparation Level</div>' + LEVELS_TRACK);
   // The game's Championship Prediction: the Tyrant and the trivia, one card; what they cost and pay drawn as on the
   // first version (three bets of 1K, right 10K, wrong 500; 1K for each right answer).
   const prediction = card('Championship Prediction',
@@ -338,9 +341,20 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // What the battlefield gives (WoSTools): Escorts every 30 minutes, the Ores 15 minutes after them; the skills' own
   // "every" timer and their Dragonite picture.
   const every = minutes => `<span class="ts-every">${lineIcon(cooldownPath)}${minutes}m</span>`;
-  const battlefield = card('Battlefield', item(pic(ourSpire), 'Spires', 'Open every hour from 12:00 UTC, for 30 minutes.') +
-    item(pic('frostdragon-escort'), 'Escorts', '', every(30) + value('dragonite-ore-large', '300', 'Dragonite') + value('', '30K', 'points')) +
-    item(pic('dragonite-ore-large'), 'Dragonite Ores', '', every(30) + value('dragonite-ore-small', '600', 'Lv. 1') + value('dragonite-ore-large', '1,200', 'Lv. 2')));
+  // The battlefield's three that come back (her review, 12 Dec): each on one line, its picture, its name and rule, and what it
+  // gives on the right, all lined up. Facts: data/captures/frostdragon-tyrant.md (her rules screenshots; Escort drop, WoSTools).
+  const fieldRow = (picture, name, rule, gives = '') => `<div class="ts-field-row">${picture}<div class="ts-field-text"><strong>${name}</strong>` +
+    `<small>${rule}</small></div><div class="ts-field-gives">${gives}</div></div>`;
+  const gives = (amount, words, picture = '') => `<span class="ts-give">${picture}<b>${amount}</b><small>${words}</small></span>`;
+  const battlefield = card('Battlefield', '<div class="ts-field">' +
+    fieldRow(pic(ourSpire), 'Spires', 'Open every hour from 12:00 UTC, for 30 minutes.') +
+    fieldRow(pic('frostdragon-escort'), 'Escorts', 'Every 30 minutes from 12:00 UTC. Fought alone.',
+      gives('300', 'Dragonite') + gives('30,000', 'Personal Points')) +
+    fieldRow(pic('dragonite-ore-large'), 'Dragonite Ores', 'Every 30 minutes from 12:15 UTC. Can be attacked and taken.',
+      gives('600', 'Lv. 1', pic('dragonite-ore-small')) + gives('1,200', 'Lv. 2', pic('dragonite-ore-large'))) + '</div>');
+  // Rearmament: the infirmary rule from her rules screenshots and the two bonuses, as on the timeline.
+  const rearmament = card('Rearmament', '<div class="ts-sub">In battle the infirmary has no limit. When you leave the battlefield it goes ' +
+    'back to its capacity, and the wounded over it die.</div>' + `<div class="ts-buffs">${healingBuffs}</div>`);
   const skillsCard = () => card('Crystal Skills', SKILL_RING, 'ts-skills-card');
   // Our areas (her, 11 Dec 21:06): a slice of pizza with its tip bitten off, starting under a building's side (NW, NE, SW,
   // SE) and fanning outward, strongest at the building, fading to nothing at its round edge. Between buildings: a circle
@@ -410,21 +424,27 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     '<feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#072B38" flood-opacity="0.95"/></filter></defs>' +
     `<image href="${img('map-background-cross')}" width="${TYRANT_MAP_WIDTH}" height="${TYRANT_MAP_HEIGHT}"/>` + areas + buildings + tags + hit + '</svg>';
   // The drafts bar in its own row above the map, the SvS map's toolbar row (Edit, the drafts, Private, Publish).
-  const mapCol = (map?.ask ?? '') + `<div class="bt-page ts-mapwork${map?.editing ? ' ts-editing' : ''}"><div class="ts-colhead ts-maphead">Where we go</div>` +
-    // The SvS map's frame: its tools over the map's top edge (a row above it on a phone), and its Export.
-    '<div class="bt-map-frame">' + (map ? `<div class="bt-map-toolbar">${map.bar}<div class="bt-view-tools"><button type="button" class="row-word bt-export"` +
-      ` data-bt="export|tyrant-map|">${EXPORT_ICON}<span>Export</span></button></div></div>` : '') +
-    '<div class="ts-board">' + drawing + (map?.pick ?? '') + '</div></div></div></div>';
+  // The map in its frame, as the SvS map: the drafts row over the map's top edge (a row above it on a phone), Export in
+  // its bottom-right corner; no title above it (her, 12 Dec: "Where we go just disappears").
+  const mapCol = (map?.ask ?? '') + `<div class="bt-page ts-mapwork${map?.editing ? ' ts-editing' : ''}">` +
+    '<div class="bt-map-frame">' + (map ? `<div class="bt-map-toolbar">${map.bar}</div>` : '') +
+    '<div class="ts-board">' + drawing + (map?.pick ?? '') + '</div>' + (map ? exportCorner('tyrant-map') : '') + '</div></div>';
 
   if (part === 'skills') return `<div class="ts-page ts-part-page">${skillCol}</div></div>`;
-  if (part === 'info') return `<div class="ts-page ts-info-page"><div class="ts-col ts-info-col">${champions}</div>` +
-    `<div class="ts-col ts-info-col">${prediction}</div><div class="ts-col ts-info-col">${battlefield}${card('Rearmament', '<div class="ts-sub">Heal back under your infirmary’s capacity before fighting again: new wounded over it die.</div>')}${skillsCard()}</div></div>`;
+  // Info (her, 12 Dec 18:17): Champions' Eve with the Battlefield under it, the Prediction in the middle, Rearmament and
+  // the Crystal Skills on the right.
+  if (part === 'info') return `<div class="ts-page ts-info-page"><div class="ts-col ts-info-col">${champions}${battlefield}</div>` +
+    `<div class="ts-col ts-info-col">${prediction}</div><div class="ts-col ts-info-col">${rearmament}${skillsCard()}</div></div>`;
   if (part === 'map') return `<div class="ts-page ts-part-page"><div class="ts-col ts-sidecol">${mapCol}</div>`;
   // The instructions in the middle (her, 12 Dec 13:30): editable like the SvS plan (its own sections and notes, drafts,
   // Publish); the target written from where ICE is placed on the map, the allies by state; Attack and Defence under the map.
   // Target and Allies are items of the instructions like every other point (her, 12 Dec 14:42).
-  const instructions = '<div class="ts-col ts-guide"><div class="ts-colhead">Instructions</div>' +
-    (map?.plan ? `${map.plan.ask}<div class="bt-page ts-planwork${map.plan.editing ? ' editing' : ''}">${map.plan.bar}${map.plan.sections}</div>` : '') + '</div>';
+  // Instructions in a card of their own, the title and the drafts' actions on its top line (her, 12 Dec: "a full card, so
+  // then edit, private and all of that goes on top of it").
+  const instructions = '<div class="ts-col ts-guide">' +
+    (map?.plan ? `${map.plan.ask}<section class="ts-guide-card glass bt-page ts-planwork${map.plan.editing ? ' editing' : ''}">` +
+      `<div class="ts-cardhead"><h3>Instructions</h3>${map.plan.bar}</div>${map.plan.sections}</section>`
+      : '<section class="ts-guide-card glass"><div class="ts-cardhead"><h3>Instructions</h3></div></section>') + '</div>';
   const setups = map?.plan?.setups ? `<div class="bt-page ts-setups${map.plan.editing ? ' editing' : ''}">${map.plan.setups}</div>` : '';
   // Attack and Defence at the top of the map's column, above the map (her, 12 Dec 14:35).
   const page = `<div class="ts-page">${schedule}${instructions}<div class="ts-col ts-sidecol ts-mapside">${setups}${mapCol}</div>`;

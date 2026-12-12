@@ -658,8 +658,13 @@ function viewTools(): string {
   const view = (value: MapView, word: string) => `<button type="button" class="info-tab" role="tab" aria-selected="${mapView === value}"` +
     ` data-bt="mapview|map|${value}">${word}</button>`;
   return `<div class="bt-view-tools"><div class="info-tabs bt-page-tabs" role="tablist" aria-label="View" style="--tab-color:${eventTypeColor('svs')}">` +
-    view('game', 'Game view') + view('grid', 'From above') + '</div>' +
-    `<button type="button" class="row-word bt-export" data-bt="export|map|">${EXPORT_ICON}<span>Export</span></button></div>`;
+    view('game', 'Game view') + view('grid', 'From above') + '</div></div>';
+}
+
+// Export on every map: in the map's bottom-right corner, over the map (her, 12 Dec: "on all the maps it's gonna go in the
+// bottom right corner. Make sure it's visible"). part: which map it exports.
+export function exportCorner(part: string): string {
+  return `<button type="button" class="row-word bt-export bt-export-corner" data-bt="export|${part}|">${EXPORT_ICON}<span>Export</span></button>`;
 }
 
 export const EXPORT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14" fill="none"' +
@@ -770,7 +775,7 @@ export function battleMapPage(options: BattleMapOptions): string {
   return `<div class="work-page bt-page bt-map-page">${rules}<section class="bt-map">` +
     `${tools?.below ?? ''}<div class="bt-map-frame">` +
     `${mapSvg(data, shown, editing, editing && options.mode === 'players' ? options.selectedSpot : null, brushTiles)}` +
-    `<div class="bt-map-toolbar">${bar}${tools?.toolbar ?? ''}${snapshots}${viewTools()}</div>${tools?.card ?? ''}</div>` +
+    `<div class="bt-map-toolbar">${bar}${tools?.toolbar ?? ''}${snapshots}${viewTools()}</div>${tools?.card ?? ''}${exportCorner('map')}</div>` +
     '</section></div>';
 }
 
