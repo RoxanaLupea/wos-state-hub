@@ -4451,7 +4451,7 @@ function tyrantMap(run: BattleWindow) {
     signedIn: Boolean(person), isAdmin: isAdmin(person), isPlanner: managesBattles(person),
     ourState: Number(STATE_NUMBER), theirState: null,
     alliances: alliancesStillHere(alliances).map(one => ({ tag: one.tag, colour: one.baseColor })),
-    planTab: 'plan', mapMode: 'areas', generation: 14
+    planTab: 'plan', mapMode: 'areas', generation: 14, playing
   };
   // The map and the instructions (the SvS plan's pieces), both drafted by the battle roles.
   const map = tyrantMapMarkup(context);

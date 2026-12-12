@@ -13,7 +13,7 @@ import { type PartView, pickChoices, sunfireLogo, askMarkup, draftsBar, contentO
 import { joinerHeroes } from '../data/hero-list.ts';
 import { imageUrl } from './event-icon.ts';
 import { battlePlanPage, leadSlots, withFormations, newFormation, type Formation, firstPlanEntries, firstTyrantPlanEntries, planPieces, rallyEntry, sectionEntry, setupEntry, ralliesOfSection, type Lead } from './battle-plan.ts';
-import { battleMapPage, firstRulesEntries, ruleSectionEntry, areaEntry, sideTiles, shownTime, type Side, type SpotPlayer, exportMap, setMapView, shownMapView, type BattleMapOptions } from './battle-map.ts';
+import { battleMapPage, firstRulesEntries, ruleSectionEntry, areaEntry, sideTiles, shownTime, type Side, type SpotPlayer, exportMap, setMapView, shownMapView, type BattleMapOptions, PICKABLE_COLOURS } from './battle-map.ts';
 import { forgetMapView } from './map-pan-zoom.ts';
 import { nextDraftName } from './draft-names.ts';
 import { exportTyrantMap, TYRANT_MAP_WIDTH, TYRANT_MAP_HEIGHT } from './tyrant-schedule.ts';
@@ -31,6 +31,8 @@ export interface BattleContext {
   ourState: number;
   theirState: number | null;
   alliances: { tag: string; colour: string | null }[];
+  // The Tyrant's alliances in this battle (Line-up), the only ones its map offers (her, 12 Dec 14:10).
+  playing?: string[];
   planTab: 'plan' | 'setup';
   mapMode: 'players' | 'areas';
   // The state's hero generation: the heroes it has.
@@ -483,7 +485,13 @@ function act(action: string, part: BattlePart, first: string, second: string, co
       tyrantPickAt = tappedOnBoard();
       return done();
     }
-    case 'tarea': openPick = 'tarea:' + first; tyrantPickAt = tappedOnBoard(); return done();
+    case 'tarea': openPick = 'tarea:' + first; tyrantPickAt = tappedOnBoard(); tyrantPendingColour = ''; return done();
+    // A colour from the pick's bottom row: for the place open, or kept for the one about to be placed; the pick stays.
+    case 'tcolour': {
+      if (openPick?.startsWith('tarea:')) { const key = 'place:' + openPick.slice(6); const place = entry(draft, key); place.colour = first; void setEntry(draft, key, place); }
+      else tyrantPendingColour = first;
+      return done();
+    }
     case 'area': {
       const [key, value] = areaEntry(content);
       brush = key.slice(5);
@@ -624,10 +632,20 @@ const NUMBERS = new Set(['start', 'end', 'theirs']);
 // A field left or a choice picked on the Plan or Battle map page.
 export function battleChange(target: HTMLElement): boolean {
   // Another state's tag typed on the Tyrant map: placed as it is entered.
-  if (target instanceof HTMLInputElement && target.dataset.btTyrantTag) {
+  // Another state's tag or number typed on the Tyrant map: placed once a tag is there, with the number beside it.
+  if (target instanceof HTMLInputElement && (target.dataset.btTyrantTag || target.dataset.btTyrantState)) {
     const draft = openDraft('tyrant-map');
-    const tag = target.value.trim();
-    if (draft && tag) { openPick = null; tyrantChoose(draft, target.dataset.btTyrantTag, tag); redraw(); }
+    const pick = target.closest('.bt-pick');
+    const tag = pick?.querySelector<HTMLInputElement>('[data-bt-tyrant-tag]')?.value.trim() ?? '';
+    const state = pick?.querySelector<HTMLInputElement>('[data-bt-tyrant-state]')?.value.replace(/\D/g, '') ?? '';
+    const which = target.dataset.btTyrantTag ?? target.dataset.btTyrantState ?? '';
+    const place = () => { if (draft && tag) { openPick = null; tyrantChoose(draft, which, tag, state); redraw(); } };
+    // A tag typed waits while the number is being typed next, so both go in together.
+    if (target.dataset.btTyrantTag && !state) {
+      window.setTimeout(() => { if (!(document.activeElement as HTMLElement | null)?.dataset?.btTyrantState) place(); }, 0);
+      return true;
+    }
+    place();
     return true;
   }
   // A draft's name typed in place is written as its box is left (an empty box keeps the name it had).
@@ -961,7 +979,7 @@ function dropSpot(from: string, to: string): void {
 // one building's side would be enough"); a tap on an empty spot places its circle, which drags to where it goes. The
 // alliance is one of ours or another state's tag typed in place, kept only on this map, never added to the site.
 
-export interface TyrantPlace { id: string; tag: string; colour: string; building?: string; side?: string; x?: number; y?: number }
+export interface TyrantPlace { id: string; tag: string; colour: string; state: string; ours: boolean; building?: string; side?: string; x?: number; y?: number }
 export interface TyrantMapView { bar: string; ask: string; places: TyrantPlace[]; editing: boolean; pick: string; ourBuilding: string | null; ourSide: string | null }
 
 const OTHER_STATE_COLOUR = '#8F9AB8';
@@ -975,6 +993,8 @@ function tappedOnBoard(): [number, number] | null {
   if (!box || !box.width) return null;
   return [Math.round((lastPointer.x - box.left) / box.width * 1000) / 10, Math.round((lastPointer.y - box.top) / box.height * 1000) / 10];
 }
+// The colour picked before a new place gets its tag.
+let tyrantPendingColour = '';
 let tyrantDrag: { id: string; startX: number; startY: number; moving: boolean; scale: number; dx: number; dy: number } | null = null;
 
 function tyrantPlaces(content: DraftContent | null): TyrantPlace[] {
@@ -982,7 +1002,10 @@ function tyrantPlaces(content: DraftContent | null): TyrantPlace[] {
     .map(([key, value]) => {
       const place = value as Record<string, any>;
       const tag = String(place.tag ?? '');
-      return { id: key.slice(6), tag, colour: current?.alliances.find(one => one.tag === tag)?.colour ?? OTHER_STATE_COLOUR,
+      // The colour picked for it, else its alliance's, else grey; another state's tag carries its state's number.
+      const ours = !place.state && Boolean(current?.alliances.some(one => one.tag === tag));
+      return { id: key.slice(6), tag, colour: String(place.colour || current?.alliances.find(one => one.tag === tag)?.colour || OTHER_STATE_COLOUR),
+        state: String(place.state ?? ''), ours,
         ...(place.building ? { building: String(place.building), side: String(place.side) } : { x: Number(place.x) || 0, y: Number(place.y) || 0 }) };
     });
 }
@@ -998,14 +1021,24 @@ export function tyrantMapMarkup(context: BattleContext): TyrantMapView {
     // The pick opens where the map was tapped.
     const at = tyrantPickAt;
     if (at) {
-      const ours = context.alliances.some(one => one.tag === placed?.tag);
-      const choices = context.alliances.map(one => ({ value: one.tag, label: one.tag, on: placed?.tag === one.tag,
+      // Only the alliances playing this battle; another state's tag and number typed (her, 12 Dec 14:10).
+      const offered = context.playing?.length ? context.alliances.filter(one => context.playing?.includes(one.tag)) : context.alliances;
+      const choices = offered.map(one => ({ value: one.tag, label: one.tag, on: Boolean(placed?.ours) && placed?.tag === one.tag,
         icon: `<i class="bt-dot" style="background: ${one.colour ?? OTHER_STATE_COLOUR}"></i>` }));
       if (placed) choices.push({ value: '', label: 'Remove', on: false, remove: true, icon: '' } as any);
-      const typed = `<input class="svs-field bt-typed-field" data-bt-tyrant-tag="${openPick}" value="${placed && !ours ? placed.tag.replace(/"/g, '&quot;') : ''}"` +
-        ' placeholder="Another state\'s tag" autocomplete="off" spellcheck="false" maxlength="12">';
-      pick = `<span class="bt-pick-at ts-map-pick" style="left: ${at[0]}%; top: ${at[1]}%"><div class="bt-pick" role="menu">${typed}` +
-        pickChoices('tyrant-map', openPick, choices) + '</div></span>';
+      const quote = (text: string) => text.replace(/"/g, '&quot;');
+      const typed = `<input class="svs-field bt-typed-field" data-bt-tyrant-tag="${openPick}" value="${placed && !placed.ours ? quote(placed.tag) : ''}"` +
+        ' placeholder="Another state\'s tag" autocomplete="off" spellcheck="false" maxlength="12">' +
+        `<input class="svs-field bt-typed-field" data-bt-tyrant-state="${openPick}" value="${placed ? quote(placed.state) : ''}"` +
+        ' placeholder="State number" inputmode="numeric" autocomplete="off" maxlength="5">';
+      // The colours, the SvS map's, at the bottom (her: "colors on the bottom so I can set the colors").
+      const chosen = placed ? placed.colour : tyrantPendingColour;
+      const colours = '<div class="ts-pick-colours">' + PICKABLE_COLOURS.map(([colour, word]) =>
+        `<button type="button" class="ts-pick-colour${colour === chosen ? ' on' : ''}" style="--pin: ${colour}" aria-label="${word}" data-bt="tcolour|tyrant-map|${colour}"></button>`).join('') + '</div>';
+      // It opens away from the nearer edges, so it is never cut by the map's frame.
+      const where = (at[1] > 50 ? `bottom: ${100 - at[1]}%` : `top: ${at[1]}%`) + '; ' + (at[0] > 50 ? `right: ${100 - at[0]}%` : `left: ${at[0]}%`);
+      pick = `<span class="bt-pick-at ts-map-pick${at[1] > 50 ? ' up' : ''}${at[0] > 50 ? ' leftward' : ''}" style="${where}"><div class="bt-pick" role="menu">` +
+        pickChoices('tyrant-map', openPick, choices) + typed + colours + '</div></span>';
     }
   }
   // Our place decides the Spire the timeline shows: the first of our alliances, in the site's order, placed on a building.
@@ -1014,16 +1047,19 @@ export function tyrantMapMarkup(context: BattleContext): TyrantMapView {
   return { bar: draftsBar(view, ''), ask, places, editing: view.editing, pick, ourBuilding: ourPlace?.building ?? null, ourSide: ourPlace?.side ?? null };
 }
 
-function tyrantChoose(draft: BattleDraft, pick: string, value: string): void {
+// state: another state's number, typed with its tag; '' for one of ours.
+function tyrantChoose(draft: BattleDraft, pick: string, value: string, state = ''): void {
   openPick = null;
+  const extra = { ...(state ? { state } : {}), ...(tyrantPendingColour ? { colour: tyrantPendingColour } : {}) };
   if (pick === 'tnew') {
-    if (value && tyrantPending) void setEntry(draft, 'place:' + newId(), { tag: value, ...tyrantPending });
+    if (value && tyrantPending) void setEntry(draft, 'place:' + newId(), { tag: value, ...tyrantPending, ...extra });
     tyrantPending = null;
   } else if (pick.startsWith('tarea:')) {
     const key = 'place:' + pick.slice(6);
     if (!value) void setEntry(draft, key, null);
-    else { const place = entry(draft, key); place.tag = value; void setEntry(draft, key, place); }
+    else { const place = entry(draft, key); place.tag = value; delete place.state; Object.assign(place, extra); void setEntry(draft, key, place); }
   }
+  tyrantPendingColour = '';
 }
 
 function moveTyrantCircle(event: PointerEvent): void {

@@ -349,7 +349,8 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   let areaCount = 0;
   const fade = (colour, x, y, inner, outer) => { const id = 'ts-area-' + (areaCount++);
     return [id, `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="${outer}">` +
-      `<stop offset="${inner / outer}" stop-color="${colour}" stop-opacity="0.7"/><stop offset="1" stop-color="${colour}" stop-opacity="0"/></radialGradient>`]; };
+      `<stop offset="${inner / outer}" stop-color="${colour}" stop-opacity="0.95"/><stop offset="${(inner / outer + 1) / 2}" stop-color="${colour}" stop-opacity="0.7"/>` +
+      `<stop offset="1" stop-color="${colour}" stop-opacity="0"/></radialGradient>`]; };
   const slicePath = (building, which, reach) => {
     const [cx, cy, hx, hy] = footprints[building];
     const direction = QUARTERS[which] * Math.PI / 180;
@@ -359,8 +360,13 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     const p = [at(inner, a1), at(outer, a1), at(outer, a2), at(inner, a2)];
     return { path: `M${p[0]} L${p[1]} A${outer} ${outer} 0 0 1 ${p[2]} L${p[3]} A${inner} ${inner} 0 0 0 ${p[0]} Z`, cx, cy, inner, outer };
   };
+  // The tag; another state's number under it; a pin under ours, where we are (her, 12 Dec 14:10).
   const tagText = (place, colour) => { const [px, py] = tyrantPlacePoint(place);
-    return `<text data-tplace="${place.id}" x="${px * TYRANT_MAP_WIDTH / 100}" y="${py * TYRANT_MAP_HEIGHT / 100}" style="--pin:${colour}">${escapeText(place.tag)}</text>`; };
+    const x = px * TYRANT_MAP_WIDTH / 100, y = py * TYRANT_MAP_HEIGHT / 100;
+    const under = place.state ? `<text class="ts-tag-state" data-tplace="${place.id}" x="${x}" y="${y + 62}" style="--pin:${colour}">#${escapeText(place.state)}</text>`
+      : place.ours ? `<g class="ts-tag-pin" data-tplace="${place.id}" transform="translate(${x - 30} ${y + 38}) scale(2.5)" style="--pin:${colour}">` +
+        '<path d="M12 21.3c-.6-.5-7-6.2-7-11.4a7 7 0 0 1 14 0c0 5.2-6.4 10.9-7 11.4zM12 7.4a2.6 2.6 0 1 0 0 5.2a2.6 2.6 0 0 0 0-5.2z"/></g>' : '';
+    return `<text data-tplace="${place.id}" x="${x}" y="${y}" style="--pin:${colour}">${escapeText(place.tag)}</text>${under}`; };
   const slice = (place) => {
     const { path, cx, cy, inner, outer } = slicePath(place.building, place.side, SLICE_REACH);
     const [id, gradient] = fade(place.colour, cx, cy, inner, outer);

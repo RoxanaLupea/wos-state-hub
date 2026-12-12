@@ -592,3 +592,16 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-planwork .bt-plan-left { display: flex; flex-direction: column; gap: 0.875rem; }
 .ts-setups { margin-top: 1rem; }
 .ts-setups .bt-plan-right { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.875rem; }
+
+/* Under a tag on the map: another state's number, or a pin where we are (her, 12 Dec 14:10). */
+.ts-map .ts-tags .ts-tag-state { font-size: 44px; font-weight: 800; }
+.ts-map .ts-tags .ts-tag-pin path { fill: #FFFFFF; fill-rule: evenodd; stroke: color-mix(in srgb, var(--pin) 45%, var(--page-color)); stroke-width: 1.6px;
+  paint-order: stroke; stroke-linejoin: round; }
+/* The pick's colours, a row at its bottom. */
+.ts-pick-colours { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem 0.625rem 0.375rem; }
+.ts-pick-colour { width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 0; padding: 0; background: var(--pin); cursor: pointer; }
+.ts-pick-colour.on { box-shadow: 0 0 0 2px var(--page-color), 0 0 0 4px var(--pin); }
+.ts-map-pick .bt-typed-field + .bt-typed-field { margin-top: 0.375rem; }
+/* Tapped low or on the right: the pick opens upward or leftward, inside the map's frame. */
+.ts-map-pick.up .bt-pick { top: auto; bottom: 0.25rem; }
+.ts-map-pick.leftward .bt-pick { left: auto; right: 0; }
