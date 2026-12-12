@@ -559,3 +559,4 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-brow > .ts-row-time-mid::after { content: ''; position: absolute; right: -1.1875rem; top: 50%; transform: translateY(-50%); width: 0.375rem;
   height: 0.375rem; border-radius: 50%; background: color-mix(in srgb, var(--section) 70%, transparent); }
 .ts-caps-words { text-transform: uppercase; letter-spacing: 0.06em; }
+.ts-phase.ts-past .ts-level-now { margin-top: 0.25rem; }

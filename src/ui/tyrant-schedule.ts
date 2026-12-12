@@ -74,12 +74,13 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const mark = '<img class="ts-mark" src="' + BASE + 'images/items/dragon-mark.png" alt="Dragonmarks">';
   const right = '<svg class="ts-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const wrong = '<svg class="ts-wrong" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
-  const phase = (when, name, length, body, now = false, extra = '', more = '') => {
+  // A finished phase shows its name only, and what has to stay written in it (pastBody: level 6 reached there).
+  const phase = (when, name, length, body, now = false, extra = '', more = '', pastBody = '') => {
     const window = PHASE_WINDOWS[name]; if (window && within(window[0], window[1])) now = true;
     // Started: a countdown to its end in place of its length (Eve of battle's end is the battle's start).
     if (window && within(window[0], window[1])) length = left(startMinute + window[1] - nowMinute);
     if (extra.includes('ts-battle')) now = false;
-    if (window && nowMinute >= startMinute + window[1]) return `<section class="ts-phase ts-bare ts-past"><div class="ts-when">${when}</div><h3>${name}</h3></section>`;
+    if (window && nowMinute >= startMinute + window[1]) return `<section class="ts-phase ts-past${pastBody ? '' : ' ts-bare'}"><div class="ts-when">${when}</div><h3>${name}</h3>${pastBody}</section>`;
     return `<section class="ts-phase${now ? ' ts-now' : ''} ${extra}${body || more ? '' : ' ts-bare'}"><div class="ts-when">${when}</div>` +
       `<h3>${name}${length ? `<span>${length}</span>` : ''}${more ? chevron : ''}</h3>${body}${more ? `<div class="ts-more">${more}</div>` : ''}</section>`; };
   const glyph = path => `<span class="ts-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`;
@@ -239,8 +240,9 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     phase(when(0, 0), 'Alliance sign-up', '2 days', `<div class="ts-key">Join ${joinWords} ${reset('Tuesday')}.</div>`) +
     phase(when(2, 0), 'Combatant dispatch', '2 days',
       `<div class="ts-key">Join ${joinWords} ${reset('Thursday')}.</div>` +
-      '<div class="ts-note">Members who join after sign-up can’t be dispatched.</div>' + chestPart('dispatch')) +
-    phase(when(4, 0), 'Eve of battle', '2 days 11 h', chestPart('eve'), false, 'ts-card') +
+      '<div class="ts-note">Members who join after sign-up can’t be dispatched.</div>' + chestPart('dispatch'), false, '', '',
+      chestLevel >= 6 && reachedIn === 'dispatch' ? levelWords(6) : '') +
+    phase(when(4, 0), 'Eve of battle', '2 days 11 h', chestPart('eve'), false, 'ts-card', '', chestLevel >= 6 && reachedIn === 'eve' ? levelWords(6) : '') +
     // The Battle and its note are one item, lit together until 11:05 (her, 12 Dec 08:20).
     `<section class="ts-phase ts-battle"><div class="ts-when">${when(6, 660)}</div>` +
       `<div class="ts-battle-head${battleMinute >= 660 && battleMinute < 665 ? ' ts-step-current' : ''}"><h3>Battle<span>` +
