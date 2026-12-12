@@ -120,19 +120,25 @@ export function firstTyrantPlanEntries(): [string, unknown][] {
     // Her post's target and allies ("Target HEALTH SPIRE — SOUTH", "Allies 1016|1008|954|967").
     ['target', 'Health Spire, South'],
     ['allies', '1016 · 1008 · 954 · 967'],
-    ['section:' + newId(), { order: 0, icon: 'location', title: 'Securing spots, 11:00 to 12:00 UTC', text: 'Enter the battlefield as soon as possible.\n' +
-      'Teleporting starts at **11:05**: aim for the **first 3 rows**; if you don\'t get a spot there in the first seconds, take any close spot at once.\n' +
-      '**Reinforce** the people around you and say when you are attacked.\n' +
-      'Be **online** in voice or chat: spots get shuffled so the leads end up closest to the Spire, with room for as many people as possible.' }],
-    ['section:' + newId(), { order: 1, icon: 'battle', title: 'Battle', text: 'Full **T12** with the highest kills to the rally lead who has **pets** active.\n' +
-      'Pet schedule: **Twisty › Richie › TIF**.' }],
-    ['section:' + newId(), { order: 2, icon: 'attack', title: 'Goal', text: 'Secure a Spire.' }],
-    ['section:' + newId(), { order: 3, icon: '', title: 'Gathering & hunting', text: '**Extremely important.**\n' +
-      'Use a **gathering speed buff** and keep **at least 2 marches** gathering, your best ones.\n' +
-      'Not close to the Spire: prioritise gathering & hunting.\n' +
-      'Dragonite tiles and Escorts are announced in alliance chat; find them with the **magnifying glass**.' }],
-    ['setup:' + newId(), { order: 0, title: 'Attack', note: 'Join with Norah if you can, otherwise one of the others. More than one Norah is fine. ' +
-      'Leads: Gregory instead of Magnus, Blanchette instead of Hendrik.',
+    // Her post's sections in her words; her 13:30 changes: enter as soon as possible, teleport from 11:05, full T12 with
+    // the highest kills, no alliance notice line, the goal a Spire, no lower-tiers line. _A line like this_ is her italic note.
+    ['section:' + newId(), { order: 0, icon: '', title: 'Securing spots — 11 UTC › 12 UTC', text:
+      '**Enter the battlefield** as soon as possible.\n' +
+      '**TELEPORT** from **11:05**, aim for the **first 3 rows**. If you didn\'t get a spot there in the first seconds, immediately try to secure any close spot.\n' +
+      '**Reinforce** people around you, let us know if you are being attacked.\n' +
+      '_Please be **online**, **available** either in voice call or chat. In this time frame we will shuffle spots a lot, we\'ll have to make sure ' +
+      'our leads are as close to the spire as possible and make room for as many people as possible._' }],
+    ['section:' + newId(), { order: 1, icon: '', title: 'Battle — 12 UTC', text:
+      'We will prioritise sending **FULL T12** with the highest kills to the rally lead that has **PETS** active. Pet schedule: **Twisty › Richie › TIF**.\n' +
+      '_Our goal is to secure a spire, if we have to defend we will let you know._' }],
+    ['section:' + newId(), { order: 2, icon: '', title: 'Gathering & hunting', text:
+      'This is extremely important.\n' +
+      '**USE GATHERING SPEED BUFF**\n' +
+      'Everyone should aim to have **at least 2 marches gathering** - send your best marches.\n' +
+      'Everyone that isn\'t close enough to the spire to join rallies should prioritise gathering & hunting.\n' +
+      '_There is a search button that will show you when the next round of dragonite tiles/escorts will be available, we will also announce it in the alliance chat._' }],
+    ['setup:' + newId(), { order: 0, title: 'Attack', note: 'Join with Norah if you can, otherwise one of the others. More than 1 Norah is OK, so if you have her send her. ' +
+      'Rally leads: Magnus/Gregory | Mia | Hendrick/Blanchette.',
       formations: [formation([50, 1, 49], ['magnus', 'mia', 'hendrik'], [['norah', ''], ['seo-yoon', ''], ['jessie', ''], ['gwen', 'hendrik']])] }],
     ['setup:' + newId(), { order: 1, title: 'Defence', note: 'When a Spire is held and defended.',
       formations: [formation([60, 40, 0], ['', '', ''], [['renee', ''], ['patrick', '']])] }]

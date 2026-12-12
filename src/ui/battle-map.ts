@@ -604,7 +604,9 @@ export function ruleSectionsMarkup(part: BattlePart, content: DraftContent, edit
     }
     const lines = section.text.split('\n').map(line => line.trim()).filter(Boolean);
     return `<section class="bt-rule-section"><h3>${section.icon ? `<span class="bt-rule-icon">${RULE_ICONS[section.icon]?.() ?? ''}</span>` : ''}` +
-      `${escapeForPage(section.title)}</h3><ul>${lines.map(line => `<li>${richText(line)}</li>`).join('')}</ul></section>`;
+      `${escapeForPage(section.title)}</h3><ul>${lines.map(line => /^_.+_$/.test(line)
+      // A line written _like this_ is a note in italics, without a bullet (her Discord posts' notes, 12 Dec).
+      ? `<li class="bt-note-line">${richText(line.slice(1, -1))}</li>` : `<li>${richText(line)}</li>`).join('')}</ul></section>`;
   }).join('');
 }
 

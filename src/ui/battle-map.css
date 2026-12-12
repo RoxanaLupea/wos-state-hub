@@ -172,3 +172,6 @@
 .bt-map-toolbar .bt-draft-acts { margin-left: 0 !important; }
 .bt-export { display: inline-flex; align-items: center; gap: 0.3125rem; }
 .bt-export svg { width: 1rem; height: 1rem; }
+/* A note line in italics, without a bullet (the Tyrant instructions, from her Discord post, 12 Dec). */
+.bt-rule-section li.bt-note-line { font-style: italic; margin-left: -2.25rem; } /* level with the heading, as in her post */
+.bt-rule-section li.bt-note-line::before { content: none; }
