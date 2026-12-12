@@ -208,7 +208,18 @@ function setEntry(draft: BattleDraft, key: string, value: unknown): Promise<void
   if (value === null || value === undefined) delete content[key]; else content[key] = value;
   draft.content = content;
   snapshots.get(draft.id)?.touched.add(key);
-  return setDraftEntry(draft.id, key, value ?? null).catch(error => { console.error(error); reread(); });
+  // Each draft's saves go out one after another, in the order made, so Cancel's putting back always lands last
+  // (her, 12 Dec 15:33: a title typed then cancelled stayed saved, the two saves having crossed).
+  const previous = savesInOrder.get(draft.id) ?? Promise.resolve();
+  const saved = previous.then(() => setDraftEntry(draft.id, key, value ?? null)).catch(error => { console.error(error); reread(); });
+  savesInOrder.set(draft.id, saved);
+  return saved;
+}
+const savesInOrder = new Map<number, Promise<void>>();
+// A draft's name, in the same line as its other saves.
+function renameInOrder(draftId: number, title: string): void {
+  const previous = savesInOrder.get(draftId) ?? Promise.resolve();
+  savesInOrder.set(draftId, previous.then(() => renameDraft(draftId, title)).catch(reread));
 }
 
 function entry(draft: BattleDraft, key: string): Record<string, any> {
@@ -305,7 +316,7 @@ function act(action: string, part: BattlePart, first: string, second: string, co
       // A name typed while editing goes back too.
       if (snapshot.title !== undefined && draft.title !== snapshot.title) {
         draft.title = snapshot.title;
-        void renameDraft(draft.id, snapshot.title).catch(reread);
+        renameInOrder(draft.id, snapshot.title);
       }
     }
     state.editing[part] = false;
@@ -602,7 +613,7 @@ export function battleChange(target: HTMLElement): boolean {
   if (target instanceof HTMLInputElement && target.dataset.btDraftName) {
     const draft = current ? (stateOf(current).drafts ?? []).find(one => one.id === Number(target.dataset.btDraftName)) : undefined;
     const title = target.value.trim();
-    if (draft && title && title !== draft.title) { draft.title = title; void renameDraft(draft.id, title).catch(reread); }
+    if (draft && title && title !== draft.title) { draft.title = title; renameInOrder(draft.id, title); }
     else if (draft) target.value = draft.title || 'Draft';
     return true;
   }
