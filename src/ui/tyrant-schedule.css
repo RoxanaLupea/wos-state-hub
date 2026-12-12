@@ -475,3 +475,9 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-coming .ts-count, .ts-coming .ts-count-in { display: inline; }
 .ts-coming-first > span, .ts-coming-first strong { color: var(--section); }
 .ts-test .info-tabs { margin: 0; border: none; }
+/* Chief Chests' level reached, with what it gives, in one line. */
+.ts-level-now { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 0.875rem; margin-top: 0.5rem; }
+.ts-level-now strong { font-size: 0.875rem; color: var(--section); }
+.ts-level-now .ts-lv-bonus { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.8125rem; font-weight: 800; color: var(--section); }
+.ts-level-now .ts-lv-bonus img { width: 1.125rem; height: 1.125rem; }
+.ts-level-now .ts-maxed { margin: 0; }

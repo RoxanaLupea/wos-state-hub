@@ -119,6 +119,10 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     `${bonus('healing-speed', speed)}${bonus('healing-cost', cost)}</span>`).join('') + '</div>' +
     '<div class="ts-lv-key"><span><img src="' + img('healing-speed') + '" alt="">Healing speed</span><span><img src="' + img('healing-cost') + '" alt="">Healing cost</span></div>';
   const LEVELS_TRACK = levelsTrack();
+  // The level reached only, with what it gives (her, 12 Dec 07:49: "I said current level"); maxed at 6.
+  const levelNow = level => !level ? '' : `<div class="ts-level-now"><strong>Level ${level}</strong>` +
+    (level >= 6 ? '<span class="ts-maxed">Chests maxed</span>' : '') +
+    bonus('healing-speed', LEVELS[level - 1][2]) + bonus('healing-cost', LEVELS[level - 1][3]) + '</div>';
   // The level the alliance has reached, set by the planners (her: "the R4s need to be able to set that level"); a sample
   // while there is nowhere to save it yet.
   const chestLevel = Number(map?.chestLevel ?? (typeof window !== 'undefined' ? window.TS_CHEST_LEVEL : 0)) || 0;
@@ -141,29 +145,16 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     escorts: after(ESCORT_TIMES) ? ['Next', after(ESCORT_TIMES)] : ['Done', null],
     dragonite: after(DRAGONITE_TIMES) ? ['Next', after(DRAGONITE_TIMES)] : ['Done', null]
   };
-  const KINDS = [['capital', pic('capital'), 'Capital', 'Open 12:00 to 17:00. The Chief who holds it longest becomes Tyrant.'],
-    ['spires', pic(ourSpire), 'Spires', 'Open every hour from 12:00, for 30 minutes. The alliance holding one gets +20%.'],
-    ['escorts', pic('frostdragon-escort'), 'Escorts', 'Every 30 minutes from 12:00. Each drops 300 Dragonite and 30,000 points.'],
-    ['dragonite', pic('dragonite-ore-large'), 'Dragonite', 'Ores every 30 minutes from 12:15. Lv. 1 holds 600, Lv. 2 holds 1,200.']];
-  const countdown = minute => minute === null ? '' : `<b class="ts-count">${timeOf(minute)}</b><small class="ts-count-in">in ${left(minute - battleMinute + 0)}</small>`;
-  const kindRow = ([key, picture, name, how], explained) => { const [words, minute] = nextOf[key];
-    return `<div class="ts-kind">${picture}<div class="ts-kind-text"><strong>${name}</strong>${explained ? `<small>${how}</small>` : `<small>${words}</small>`}</div>` +
-      `<div class="ts-kind-next">${explained ? '' : countdown(minute)}</div></div>`; };
-  // Version 1: what comes next, then the two after it, each with its time and countdown.
-  const coming = [];
-  [['capital', [720, 1020]], ['spires', SPIRE_TIMES], ['escorts', ESCORT_TIMES], ['dragonite', DRAGONITE_TIMES]].forEach(([key, times]) =>
-    times.forEach(at => { if (at > battleMinute) coming.push([at, key === 'capital' ? (at === 720 ? 'Capital opens' : 'Capital closes') :
-      key === 'spires' ? 'Spires open' : key === 'escorts' ? 'Escorts' : 'Dragonite']); }));
-  coming.sort((one, two) => one[0] - two[0]);
-  const comingTimes = Array.from(new Set(coming.map(([at]) => at))).slice(0, 3);
-  const comingRows = comingTimes.map((at, index) => `<div class="ts-coming${index === 0 ? ' ts-coming-first' : ''}"><span>${index === 0 ? 'Next' : 'Then'}</span>` +
-    `<strong>${coming.filter(([when]) => when === at).map(([, words]) => words).join(' · ')}</strong>${countdown(at)}</div>`).join('');
-  const battleV1 = '<div class="ts-kinds">' + KINDS.map(kind => kindRow(kind, true)).join('') + '</div>' +
-    (comingRows ? `<div class="ts-comings">${comingRows}</div>` : '');
-  const battleV2 = '<div class="ts-kinds">' + KINDS.map(kind => kindRow(kind, false)).join('') + '</div>';
-  const statusView = typeof window !== 'undefined' && window.TS_BATTLE_VIEW === 'status';
-  const battleNow = battleMinute >= 660 && battleMinute < 1080;
-  const battleWhen = statusView && battleNow ? `Now<br>${timeOf(battleMinute)}` : when(6, 660);
+  // Her words (12 Dec 07:49): the three that repeat, each with its picture, its rule in a few words and a countdown to
+  // its next time during the battle; clock times only on the timeline on the left.
+  const KINDS = [['spires', pic(ourSpire), 'Spires', 'Open every hour from 12:00 UTC, for 30 minutes.'],
+    ['escorts', pic('frostdragon-escort'), 'Escorts', 'Every 30 minutes.'],
+    ['dragonite', pic('dragonite-ore-large'), 'Dragonite Ores', 'Every 30 minutes, 15 minutes after the Escorts.']];
+  const battleDayNow = battleMinute >= 0 && battleMinute < 1080;
+  const kindRow = ([key, picture, name, how]) => { const [, minute] = nextOf[key];
+    return `<div class="ts-kind">${picture}<div class="ts-kind-text"><strong>${name}</strong><small>${how}</small></div>` +
+      `<div class="ts-kind-next">${battleDayNow && minute !== null ? `<b class="ts-count">in ${left(minute - battleMinute)}</b>` : ''}</div></div>`; };
+  const battleBody = '<div class="ts-kinds">' + KINDS.map(kindRow).join('') + '</div>';
   const before = '<div class="ts-line ts-ends">' +
     // Phase texts from the game's rules (her screenshots, 11 Dec), as short as she asked (12 Dec).
     phase(when(0, 0), 'Alliance sign-up', '2 days', `<div class="ts-key">Join ${joinWords} ${reset('Tuesday')}.</div>`) +
@@ -172,9 +163,10 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
       '<div class="ts-note">Members who join after sign-up can’t be dispatched.</div>') +
     // Chief Chests, their own card under dispatch (her, 12 Dec 07:17 and 07:19): where to open them, the level reached.
     `<section class="ts-phase ts-follow"><h3>Chief Chests</h3>${chests}` +
-      (chestLevel >= 6 ? '<div class="ts-maxed">Chests maxed: level 6 reached.</div>' : '') + levelsTrack(chestLevel) + '</section>' +
-    phase(when(4, 0), 'Eve of battle', '2 days 11 h', '', false, 'ts-card') +
-    phase(battleWhen, 'Battle', '7 hours', statusView ? battleV2 : battleV1) +
+      levelNow(chestLevel) + '</section>' +
+    phase(when(4, 0), 'Eve of battle', '2 days 11 h', `<div class="ts-note">Open your Chief Chests in ${joinWords}.</div>`, false, 'ts-card') +
+    phase(when(6, 660), 'Battle', '7 hours', battleBody) +
+    step('12:00', item(pic('capital'), 'Capital opens')) + step('17:00', item(pic('capital'), 'Capital closes')) +
     phase(when(6, 1080), 'Rearmament', '2 days 7 h', `<div class="ts-buffs">${healingBuffs}</div>` +
       '<div class="ts-sub">Heal back under your infirmary’s capacity before fighting again: new wounded over it die.</div>') +
     '<div class="ts-cap">' + when(9, 60) + '</div></div>';
@@ -202,8 +194,6 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const picked = typeof testMinute === 'number' ? testMinute : Math.max(630, Math.min(1080, minuteOfBattle));
   const slider = map?.admin ? `<div class="ts-test"><input type="range" min="630" max="1080" step="1" value="${picked}" data-ts-slider aria-label="Battle time">` +
     `<b data-ts-slider-clock>${typeof testMinute === 'number' ? clockOf(testMinute) : 'Now'}</b>` +
-    `<div class="info-tabs" role="tablist">${['next', 'status'].map((value, index) => `<button type="button" class="info-tab" role="tab"` +
-      ` aria-selected="${statusView === (value === 'status')}" data-ts-view="${value}">Version ${index + 1}</button>`).join('')}</div>` +
     (typeof testMinute === 'number' ? '<button type="button" class="row-word" data-ts-slider-off>Now</button>' : '') + '</div>' : '';
   // One timeline, the battle on it like every phase (her, 12 Dec 07:29: no battle-day view of its own).
   const schedule = `<div class="ts-col ts-schedule">${slider}${before}</div>`;

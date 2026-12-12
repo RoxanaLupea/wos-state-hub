@@ -4442,6 +4442,9 @@ function tyrantMap(run: BattleWindow) {
   const playing = inAllianceOrder(rosters, roster => allianceById(String(roster.alliance_id)) ??
     { id: String(roster.alliance_id), tag: String(roster.alliance_id), sortOrder: 999, isMain: false, isStateAlliance: false, mainAllianceId: null } as Alliance)
     .map(roster => allianceById(String(roster.alliance_id))?.tag ?? String(roster.alliance_id));
+  // None picked yet: the state alliance (her, 12 Dec 07:49: "the state alliance, which is ICE").
+  const stateTag = alliancesStillHere(alliances).find(one => one.isStateAlliance)?.tag;
+  if (!playing.length && stateTag) playing.push(stateTag);
   return { playing, admin: isAdmin(person), ...tyrantMapMarkup({
     battleDate: run.battleDate, dayStart: run.day * MINUTES_PER_DAY, now: nowMinute(),
     userId: person?.userId ?? '', userName: main ? barAccountOf(main).name : person?.loginName ?? '',
