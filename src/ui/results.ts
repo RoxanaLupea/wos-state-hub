@@ -20,6 +20,7 @@ import sunfireHistory from '../../seed/sunfire-results.json';
 import talHistory from '../../seed/tal-results.json';
 import { ADD_ICON } from './invite-row.ts';
 import { eventBadge, imageUrl } from './event-icon.ts';
+import { GEAR } from './shell.ts';
 import { CHAMPIONSHIP_EDIT_FORM_ID, addResultsButton, championshipResult, championshipViewOf, championshipViewOfFields } from './championship-results.ts';
 import { SUBMITTED_EVENTS } from './submissions.ts';
 import { personChip, type PersonShown } from './person-chip.ts';
@@ -691,7 +692,7 @@ function allianceTitleOf(context: WorkContext, allianceId: string): string {
   return alliance ? `${alliance.tag} · ${alliance.name}` : allianceTag(allianceId);
 }
 
-export function allianceResultsPage(context: WorkContext): string {
+export function allianceResultsPage(context: WorkContext, stateNumber: number, settingsOpen = false): string {
   const allianceId = context.myAllianceId;
   const wrap = (body: string) => '<div class="work-page">' + body + '</div>';
   const section = (title: string, body: string) =>
@@ -730,10 +731,45 @@ export function allianceResultsPage(context: WorkContext): string {
       })
     : section(allianceTitle, dataTable(facts, record ? [record] : [], 'Nothing is recorded yet.'));
 
-  const histories = ALLIANCE_RESULT_EVENTS.filter(eventTypeId => !switchedOff.includes(eventTypeId)).map(eventTypeId =>
-    section(eventTypeName(eventTypeId),
-      allianceRunsTable(eventTypeId, (resultsOf(context, eventTypeId) ?? []).filter(one => one.row.alliance_id === allianceId))));
-  return wrap(kept + histories.join(''));
+  // The alliance's ratings and tiers are set in a pop-up behind the settings button (her, 12 Dec: "put a settings
+  // button so we can set them in a pop-up"); the page itself shows the latest results as cards.
+  const settingsButton = canEdit
+    ? `<button type="button" class="quiet-button filters-button${settingsOpen ? ' open' : ''}" data-filters-open` +
+      ` aria-expanded="${settingsOpen}" aria-label="Settings">${GEAR}<span>Settings</span></button>` : '';
+  const settingsSheet = canEdit && settingsOpen
+    ? '<div class="filters-shade" data-filters-close></div>' +
+      '<div class="filters-sheet results-settings" role="dialog" aria-label="Settings"><div class="filters-scroll">' +
+      '<div class="filters-grab" aria-hidden="true"></div>' +
+      '<div class="filters-head"><h2>Settings</h2><button type="button" class="filters-done" data-filters-close>Done</button></div>' +
+      kept + '</div></div>'
+    : '';
+  // The latest results, a card per legion, at the width they have on the event's timeline (her, 12 Dec: "show me how
+  // a Foundry card would look like on this page at the same size it is on the timeline"). Tapping one is to open
+  // that event's history (not built yet).
+  const latestFoundry = (resultsOf(context, 'foundry') ?? []).filter(one => one.row.alliance_id === allianceId);
+  const lastDate = latestFoundry[0]?.row.event_date;
+  const alliance = context.alliances.find(one => one.id === allianceId);
+  const members = (context.membersOf(allianceId) ?? []).map(entry => ({
+    name: String(entry.member.nick_name ?? ''), avatar: entry.member.avatar_url ? String(entry.member.avatar_url) : null
+  })).filter(one => one.name);
+  const foundryCards = latestFoundry.filter(one => one.row.event_date === lastDate)
+    .sort((left, right) => String(left.details.get('legion') ?? '1').localeCompare(String(right.details.get('legion') ?? '1')))
+    .map(one => {
+      const legion = one.details.get('legion') || '1';
+      const opponent = one.opponents.find(other => Number(other.slot) === 1);
+      return '<div class="latest-result">' + foundryResult({
+        tabsHtml: `<div class="info-tabs rank-tabs sub-tabs legion-tabs" role="tablist"><span class="info-tab" aria-selected="true">` +
+          `${escapeForPage(eventTypeShortName('foundry'))} · Legion ${escapeForPage(legion)}</span></div>`,
+        actionsHtml: '', legion, ourState: stateNumber, ourTag: allianceTag(allianceId), ourName: alliance?.name ?? '',
+        outcome: String(one.row.outcome ?? ''), opponentState: String(opponent?.opponent_state ?? ''),
+        opponentTag: String(opponent?.opponent_alliance ?? ''), details: one.details, members, editing: null
+      }) + '</div>';
+    });
+  const latest = foundryCards.length
+    ? `<div class="latest-results">${foundryCards.join('')}</div>`
+    : '<p class="work-empty">Nothing is recorded yet.</p>';
+  return '<div class="work-page alliance-results">' +
+    `<div class="work-head"><h2>${escapeForPage(allianceTitle)}</h2>${settingsButton}</div>` + latest + '</div>' + settingsSheet;
 }
 
 // ---------------------------------------------------------------------------

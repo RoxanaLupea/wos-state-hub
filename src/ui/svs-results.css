@@ -180,3 +180,11 @@
   .history-panel .data-table th, .history-panel .data-table td { padding-right: 0.875rem; }
   .history-panel .data-table th:last-child, .history-panel .data-table td:last-child { padding-right: 0; }
 }
+
+/* My alliance · Results (her, 12 Dec): the latest results as cards, each as wide as on the event's timeline
+   (the side panel's 4 columns), four a line on a computer. */
+.latest-results { display: grid; gap: var(--gap, 1rem); align-items: start; }
+.alliance-results > .work-head { margin-bottom: 0.75rem; }
+@media (min-width: 1000px) {
+  .latest-results { grid-template-columns: repeat(4, var(--side-panel)); column-gap: var(--gutter); row-gap: var(--gutter); }
+}
