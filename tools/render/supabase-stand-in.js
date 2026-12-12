@@ -264,7 +264,7 @@ async function rpc(name, args) {
     tables.battle_drafts = tables.battle_drafts ?? [];
     const id = tables.battle_drafts.reduce((most, one) => Math.max(most, one.id), 0) + 1;
     tables.battle_drafts.push({ id, battle_date: args.battle, part: args.which, title: args.draft_title ?? '', is_shared: Boolean(args.shared),
-      content: {}, created_by: auth.userId ?? null, created_at: new Date().toISOString() });
+      content: {}, created_by: JSON.parse(window.localStorage.getItem('standInSession') ?? 'null')?.user?.id ?? null, created_at: new Date().toISOString() });
     return { data: id, error: null };
   }
   if (name === 'set_battle_draft_entry') {
