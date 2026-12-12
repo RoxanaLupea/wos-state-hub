@@ -6,8 +6,8 @@ file whenever something here changes. She tells you what to do next; do only tha
 
 ## In progress
 
-- The way we work (12 Dec 16:11, her): CLAUDE.md and Claude's notes about her are to be reviewed and fixed in a new chat,
-  against notes/mistakes.md (11 and 12 Dec). The 12 Dec rewrite of CLAUDE.md is not accepted by her.
+- The way we work: CLAUDE.md rewritten 12 Dec 16:25 to six rules (her: very few, explicit, not restraining);
+  her design rules moved from Claude's memory into notes/standards/page-style.md.
 - Frostdragon Tyrant, on the preview (not live): tabs Schedule / Line-up / Info (phone also Map). Schedule on a computer:
   timeline columns 1-5, instructions 6-10, Attack/Defence cards then the map 11-16. Instructions = the rules' items
   (icon, title, points), part 'tyrant-plan', Draft 1 in the database holds her points (she is editing it). Map: only the

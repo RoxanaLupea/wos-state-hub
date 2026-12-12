@@ -160,3 +160,20 @@ to be brought in line.
   or shadow is clipped (26 Nov).
 - The UI must be fun, dynamic and pleasant to the eye, not forms, lines and text thrown together (25 Nov).
 - Reference pictures are cut out and used as they are, never redrawn badly (25 Nov).
+
+## Her design rules (moved from Claude's memory, 12 Dec)
+
+Her decisions, for every page:
+- Use the site's own style and colour tokens for every new element; nothing styled from outside. No black, not even
+  near-black.
+- A graphical site, never a spreadsheet: pictures and layout carry things, not table rows or text lists.
+- No labels, counts or notes she didn't ask for.
+- No boxes around everything and no divider lines inside cards: hierarchy comes from type weight, size and spacing.
+- Items side by side stay in line: a longer text makes the whole row taller and never pushes one item's parts below.
+- Text gets enough room: no letter is cut at the top or bottom (decorated names, the tails of p and q).
+- Something that fades never gets a dark background or band behind it.
+- Pick lists use the site's own dropdown, never the phone's or the system's. A control works and reads the same
+  everywhere it is used (Cancel and Save as in the other editable parts).
+- Page text holds only what the reader needs to act on (when, what to do, why), worded from the game. No "we/our/us",
+  no rank names (R4/R5). Her wording stays as she wrote it.
+- A design she approved is built on every screen, phone included.
