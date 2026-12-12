@@ -232,8 +232,11 @@ async function newDraft(part: BattlePart): Promise<void> {
   if (!current) return;
   const context = current;
   const state = stateOf(context);
-  const mine = (state.drafts ?? []).filter(one => one.part === part && one.createdBy === context.userId).length;
-  const title = `${context.userName || 'My'}'s draft${mine ? ' ' + (mine + 1) : ''}`;
+  // Draft 1, Draft 2, Draft 3: the first number no draft of this part has yet (her, 12 Dec: "Doesn't have to have my name").
+  const taken = new Set((state.drafts ?? []).filter(one => one.part === part).map(one => one.title));
+  let number = 1;
+  while (taken.has(`Draft ${number}`)) number += 1;
+  const title = `Draft ${number}`;
   const id = await startBattleDraft(context.battleDate, part, title, false);
   const drafts = await readBattleDrafts(context.battleDate);
   state.drafts = drafts;
