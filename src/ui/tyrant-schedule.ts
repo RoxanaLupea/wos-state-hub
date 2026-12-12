@@ -92,9 +92,10 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // Battle day in one small card (her, 12 Dec): the game's names for its first minutes (her rules screenshots: the first 5
   // minutes are Battle Preparation Time), the Capital, each Spire opening; no Escorts or Dragonite on the whole week's
   // view. Each time sits on the timeline on the left ("The times are on the timeline on the left"), with a small point.
-  const row = (time, title, line = '') => `<div class="ts-row${stepNow(time) ? ' ts-step-now' : ''}"><span class="ts-row-time">${time}</span>` +
+  // The first row is at the card's own time: it shows no time or point of its own (one time once).
+  const row = (time, title, line = '', first = false) => `<div class="ts-row${first ? ' ts-row-first' : ''}${stepNow(time) ? ' ts-step-now' : ''}">${first ? '' : `<span class="ts-row-time">${time}</span>`}` +
     `<strong>${title}</strong>${line ? `<small>${line}</small>` : ''}</div>`;
-  const rows = [row('11:00', 'Battle Preparation Time', 'No teleport, attack, scout or garrison'), row('11:05', 'Preparation Time ends'),
+  const rows = [row('11:00', 'Battle Preparation Time', 'No teleport, attack, scout or garrison', true), row('11:05', 'Preparation Time ends'),
     row('12:00', 'Capital opens', 'Spires open, round 1'), ...[13, 14, 15, 16].map(hour => row(hour + ':00', 'Spires open', `Round ${hour - 11}`)),
     row('17:00', 'Capital closes', 'No more Crystal Skills')];
   // Rearmament's two bonuses, with her two pictures (her, 12 Dec), and what the infirmary does after the battle.
