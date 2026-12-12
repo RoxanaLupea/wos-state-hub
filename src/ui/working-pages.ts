@@ -462,3 +462,12 @@ export function requestsPage(context: WorkContext): string {
   return page([workSection('Alliances asking to join the site', dataTable(columns, waiting, 'No alliance is waiting.'))]);
 }
 
+// Admin's one page (her, 12 Dec: "everything you have in all these tabs, you can just put in 3 cards in one page"):
+// Settings, Roles and Alliance requests side by side, each in a card.
+export function adminPage(context: WorkContext): string {
+  const card = (id: string, inner: string) =>
+    `<div class="admin-card glass" id="${id}">` + inner.replace(/^<div class="work-page">/, '').replace(/<\/div>$/, '') + '</div>';
+  return '<div class="admin-cards">' + card('admin-settings', settingsPage(context)) + card('admin-roles', rolesPage(context)) +
+    card('admin-requests', requestsPage(context)) + '</div>';
+}
+

@@ -140,3 +140,15 @@
   .data-table th:last-child, .data-table td:last-child { padding-right: 0; }
   .work-fields { max-width: 47.5rem; }
 }
+
+/* Admin's one page (her, 12 Dec): Settings, Roles and Alliance requests, a card each, side by side on a computer. */
+.admin-cards { display: grid; gap: var(--gap, 1rem); align-items: start; }
+.admin-card { padding: 1rem 1.125rem; min-width: 0; }
+.admin-card > .work-section + .work-section { margin-top: 1.25rem; }
+.admin-card .data-table td { border-top: none; }
+@media (min-width: 1000px) {
+  .admin-cards { grid-template-columns: repeat(16, var(--column)); column-gap: var(--gutter); }
+  #admin-settings { grid-column: 1 / span 5; }
+  #admin-roles { grid-column: 6 / span 6; }
+  #admin-requests { grid-column: 12 / span 5; }
+}

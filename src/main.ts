@@ -117,8 +117,8 @@ import { SUBMITTED_EVENTS, fieldsOfForm, hasSubmissionsDot, submissionsPage } fr
 import { markOwnSubmissionsSeen } from './data/submissions.ts';
 import { personalEntryForm, personalEntryOf } from './ui/personal-entry.ts';
 import {
-  academiesPage, availabilityPage, facilitiesPage, planPage, requestsPage, rolesPage,
-  rosterPage, settingsPage, territoryPage, type WorkContext,
+  academiesPage, availabilityPage, facilitiesPage, planPage,
+  rosterPage, adminPage, territoryPage, type WorkContext,
   ROLE_NAMES
 } from './ui/working-pages.ts';
 import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.ts';
@@ -2279,9 +2279,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
   if (key === 'map|territory') return territoryPage(workContext());
   if (key === 'map|facilities') return facilitiesPage(workContext());
   if (openPage === 'admin' && isAdmin(person)) {
-    if (subPage === 'settings') return settingsPage(workContext());
-    if (subPage === 'roles') return rolesPage(workContext());
-    if (subPage === 'requests') return requestsPage(workContext());
+    if (subPage === 'settings') return adminPage(workContext());
   }
   return '';
 }

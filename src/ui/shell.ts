@@ -110,9 +110,8 @@ export const PAGES: Page[] = [
 export const ADMIN_PAGE: Page = {
   id: 'admin', label: 'Admin', pages: [
     { id: 'compare', label: 'Compare' },
-    { id: 'settings', label: 'Settings', adminOnly: true },
-    { id: 'roles', label: 'Roles', adminOnly: true },
-    { id: 'requests', label: 'Alliance requests', adminOnly: true }
+    // Settings, Roles and Alliance requests on one page, a card each (her, 12 Dec).
+    { id: 'settings', label: 'Settings', adminOnly: true }
   ]
 };
 
