@@ -523,7 +523,16 @@ function rulesOf(content: DraftContent): { theirs: number | null; sections: Rule
   for (const [key, raw] of Object.entries(content)) {
     if (!raw || !key.startsWith('section:')) continue;
     const value = object(raw);
-    sections.push({ key, order: Number(value.order) || 0, icon: String(value.icon ?? ''), title: String(value.title ?? ''), text: String(value.text ?? '') });
+    let title = String(value.title ?? ''), text = String(value.text ?? '');
+    // A section kept as one paragraph of notes (the Tyrant instructions' first drafts, 12 Dec): its bold start is its
+    // title and each sentence a line, so nothing written there is hidden.
+    const notes = String(value.notes ?? '');
+    if (!title && !text && notes) {
+      const start = notes.match(/^\*\*(.+?)\.?\*\*\.?\s*/);
+      title = start ? start[1] : '';
+      text = notes.slice(start ? start[0].length : 0).split(/\n+/).flatMap(part => part.split(/(?<=\.)\s+(?=[A-Z*])/)).map(line => line.trim()).filter(Boolean).join('\n');
+    }
+    sections.push({ key, order: Number(value.order ?? value.start) || 0, icon: String(value.icon ?? ''), title, text });
   }
   const heading = object(content.heading);
   return { theirs: heading.theirs ? Number(heading.theirs) : null, sections: sections.sort((left, right) => left.order - right.order) };
