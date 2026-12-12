@@ -206,7 +206,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const areas = '<svg class="ts-areas" viewBox="0 0 2144 1907">' + drawn.map(one => one[0]).join('') + '</svg>';
   const tags = '<svg class="ts-areas" viewBox="0 0 2144 1907">' + drawn.map(one => one[1]).join('') + '</svg>';
   // The drafts bar in its own row above the map, the SvS map's toolbar row (Edit, the drafts, Private, Publish).
-  const mapCol = (map?.ask ?? '') + `<div class="ts-mapwork${map?.editing ? ' ts-editing' : ''}"><div class="ts-colhead ts-maphead">Where we go</div>` +
+  const mapCol = (map?.ask ?? '') + `<div class="bt-page ts-mapwork${map?.editing ? ' ts-editing' : ''}"><div class="ts-colhead ts-maphead">Where we go</div>` +
     (map?.bar ? `<div class="bt-map-toolbar">${map.bar}</div>` : '') +
     '<div class="ts-board"><img src="' + img('map-background-cross') + '" alt="">' + areas +
     spot('ts-spire', 'shield-spire', 'Shield', 49.2, 21.2, '+50% Defense') + spot('ts-spire', 'blade-spire', 'Blade', 18.8, 53.3, '+50% Attack') +

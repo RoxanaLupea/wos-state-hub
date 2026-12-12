@@ -78,7 +78,7 @@ export function setBattleRedraw(draw: () => void): void {
 
 function typing(): boolean {
   const active = document.activeElement;
-  return Boolean(active && active.closest('.bt-page, .ts-mapwork') && active.matches('input, textarea, select'));
+  return Boolean(active && active.closest('.bt-page') && active.matches('input, textarea, select'));
 }
 
 function requestRedraw(): void {
@@ -585,12 +585,12 @@ export function battleClick(target: HTMLElement): boolean {
   // A tap anywhere else closes an open pop-up pick.
   if (openPick && !target.closest('.bt-pick, [data-bt^="pick|"]')) {
     openPick = null;
-    if (!target.closest('[data-bt], [data-bt-tile]')) { redraw(); return Boolean(target.closest('.bt-page, .ts-mapwork')); }
+    if (!target.closest('[data-bt], [data-bt-tile]')) { redraw(); return Boolean(target.closest('.bt-page')); }
   }
   for (const list of Array.from(document.querySelectorAll<HTMLElement>('.bt-typed .bt-pick:not([hidden])'))) {
     if (!list.parentElement?.contains(target)) list.hidden = true;
   }
-  if (!target.closest('.bt-page, .ts-mapwork, .bt-ask')) return false;
+  if (!target.closest('.bt-page, .bt-ask')) return false;
   if (Date.now() - dragEndedAt < 300) return true;
   const tile = target.closest<SVGElement>('[data-bt-tile]');
   if (tile && current) {
