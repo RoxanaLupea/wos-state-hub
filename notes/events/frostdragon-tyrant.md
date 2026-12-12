@@ -97,3 +97,13 @@ Follows notes/standards/. This file holds only what is particular to this event.
 - Rearmament leaves Info (it is on the Rearmament card). Crystal Skills is its own card.
 - Laptop (12 Dec 06:11): the Schedule's map tiny in a corner is "a problem for another time". Info: all the cards on
   the page, spread over the columns; never empty columns while cards run off the bottom.
+
+## Schedule, her idea (12 Dec 06:28)
+- Late-joiner note in white, not red. Battle's first rows: the game's names (Battle Preparation Time 11:00, its end
+  11:05); no filler line. Eve of battle is a card. Rearmament text: one precise thought.
+- The week's battle card: small; Battle Preparation Time, its end, Capital opens with Spires round 1, each Spire
+  opening, Capital closes. No Escorts or Dragonite. Times on the timeline on the left, never inside the card.
+- Later (her idea): on battle day the Schedule swaps to a timeline of the battle only, card by card, the current one
+  highlighted. Each phase gets a countdown once it starts (sign-up, dispatch, Eve counting down to the battle); until
+  then "2 days" etc. During the battle, announcements at the top: "Dragonite available in 2 minutes", "Escorts
+  available in 2 minutes", "Spires open in 2 minutes".
