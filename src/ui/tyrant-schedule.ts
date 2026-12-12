@@ -58,6 +58,14 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
 
   const img = name => BASE + 'images/frostdragon-tyrant/' + name + '.webp';
   const pic = (name, small) => `<img src="${img(name)}" alt=""${small ? ' class="ts-small"' : ''}>`;
+  // The site's line icons (invite-row.ts lineIcon): one stroke from the page's colour into white.
+  let iconCount = 0;
+  const lineIcon = path => { const id = 'ts-icon-' + (iconCount++);
+    return `<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">` +
+      `<stop offset="0" style="stop-color: var(--section)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs>` +
+      `<path d="${path}" fill="none" stroke="url(#${id})" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`; };
+  const cooldownPath = 'M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5';
+  const lastsPath = 'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9';
   // A card folds like the profile's parts (fold-title and its chevron): closed, it shows its main line; open, everything.
   const chevron = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const mark = '<img class="ts-mark" src="' + BASE + 'images/items/dragon-mark.png" alt="Dragonmarks">';
@@ -98,10 +106,14 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // minutes are Battle Preparation Time), the Capital, each Spire opening; no Escorts or Dragonite on the whole week's
   // view. Each time sits on the timeline on the left ("The times are on the timeline on the left"), with a small point.
   // The first row is at the card's own time: it shows no time or point of its own (one time once).
-  const row = (time, title, line = '', first = false) => `<div class="ts-row${first ? ' ts-row-first' : ''}${stepNow(time) ? ' ts-step-now' : ''}">${first ? '' : `<span class="ts-row-time">${time}</span>`}` +
-    `<strong>${title}</strong>${line ? `<small>${line}</small>` : ''}</div>`;
+  const row = (time, title, line = '', first = false, extra = '') => `<div class="ts-row${first ? ' ts-row-first' : ''}${stepNow(time) ? ' ts-step-now' : ''}">${first ? '' : `<span class="ts-row-time">${time}</span>`}` +
+    `<strong>${title}</strong>${line ? `<small>${line}</small>` : ''}${extra}</div>`;
+  // Escorts and Dragonite, both pictures and their schedule, so the day can be planned (her, 12 Dec 07:06).
+  const every = minutes => `<span class="ts-every">${lineIcon(cooldownPath)}${minutes}m</span>`;
+  const comes = (file, title, from) => `<span class="ts-comes">${pic(file)}<b>${title}</b><span>from ${from}</span>${every(30)}</span>`;
+  const gatherRow = `<div class="ts-gather">${comes('frostdragon-escort', 'Escorts', '12:00')}${comes('dragonite-ore-large', 'Dragonite', '12:15')}</div>`;
   const rows = [row('11:00', 'Battle Preparation Time', 'No teleport, attack, scout or garrison', true), row('11:05', 'Preparation Time ends'),
-    row('12:00', 'Capital opens', 'Spires open, round 1'), ...[13, 14, 15, 16].map(hour => row(hour + ':00', 'Spires open', `Round ${hour - 11}`)),
+    row('12:00', 'Capital opens', 'Spires open, round 1', false, gatherRow), ...[13, 14, 15, 16].map(hour => row(hour + ':00', 'Spires open', `Round ${hour - 11}`)),
     row('17:00', 'Capital closes', 'No more Crystal Skills')];
   // Rearmament's two bonuses, with her two pictures (her, 12 Dec), and what the infirmary does after the battle.
   const buff = (file, amount, label) => `<div class="ts-buff"><img src="${img(file)}" alt=""><b>${amount}</b><span>${label}</span></div>`;
@@ -158,14 +170,6 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
         ['What will be the shortest occupation of a Capital by a Frostdragon Tyrant across all Zones?', '≤ 1.5 hours', '> 1.5 hours']]
         .map(([question, one, two]) => `<div class="ts-q"><span>${question}</span><p><i>${one}</i><i>${two}</i></p></div>`).join('') + '</div>';
 
-  // The site's line icons (invite-row.ts lineIcon): one stroke from the page's colour into white.
-  let iconCount = 0;
-  const lineIcon = path => { const id = 'ts-icon-' + (iconCount++);
-    return `<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">` +
-      `<stop offset="0" style="stop-color: var(--section)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs>` +
-      `<path d="${path}" fill="none" stroke="url(#${id})" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`; };
-  const cooldownPath = 'M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5';
-  const lastsPath = 'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9';
   const skills = [['dragonic-revival', 'Dragonic Revival', '10,000', '30', '10'], ['wyrmbreath-hold', 'Wyrmbreath Hold', '20,000', '30', '10'],
     ['swift-emberwing', 'Swift Emberwing', '20,000', '30', '10'], ['dragonclaw-rupture', 'Dragonclaw Rupture', '20,000', '30', '10'],
     ['dragonbone-shackle', 'Dragonbone Shackle', '35,000', '20', '10'], ['dragonblood-ward', 'Dragonblood Ward', '40,000', '60', '10'],
