@@ -76,7 +76,7 @@ Mistakes: 62
 
 "You're right" said: 8
 
-Mistakes: 28
+Mistakes: 29
 1. Made up tab names without checking what the game, the guides or her Discord posts call them.
 2. Spent the time on a render and waited on its build instead of pushing the fix.
 3. Invented a 0.75rem phone edge without checking the other pages (they use 0.5rem).
@@ -105,3 +105,4 @@ Mistakes: 28
 26. Built the battle card again before she had finished talking.
 27. The biggest one: at 07:17 threw away her whole timeline, followed not even half of what she asked, misunderstood it, and redid everything differently (a separate battle day she had given up, Capital without its picture, times inside cards, three explanations in a row, the status outside the battle card).
 28. Read her list of my mistakes (11:00 and 11:05 removed) as an instruction, and removed them again.
+29. Built the timeline for hours without putting the event's flow together from what I already had, then asked her to explain what I could have worked out.
