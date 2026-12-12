@@ -8,7 +8,7 @@ import { EDIT_ICON, editButton } from './edit-forms.ts';
 import { cancelWord, dataTable, formSection, rowForm, saveWord, text, type Column, type Field } from './data-table.ts';
 import type { Row } from '../data/records.ts';
 import { allianceTag } from '../data/alliances.ts';
-import { SVS_FAMILY, dayNameOf, eventTypeById, eventTypeColor, eventTypeName, eventTypeShortName, eventsWithResults } from '../data/catalog.ts';
+import { SVS_FAMILY, dayNameOf, eventTypeById, eventTypeColor, eventTypeName, eventsWithResults } from '../data/catalog.ts';
 import { longDayText, shortDayText } from './day-names.ts';
 import { dayFromText } from '../calendar/days.ts';
 import type { WorkContext } from './working-pages.ts';
@@ -743,15 +743,12 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
   const numberBox = (name: string, value: unknown, label: string) =>
     `<label class="rs-value"><span class="work-field-name">${escapeForPage(label)}</span>` +
     `<input class="text-input rs-number" name="${name}" value="${escapeForPage(String(value ?? ''))}" inputmode="decimal"></label>`;
-  const eventLine = (eventTypeId: string, values: string) => {
-    const isOn = !switchedOff.includes(eventTypeId);
-    return '<div class="rs-event">' +
-      `<div class="rs-event-head work-field">${eventBadge(eventTypeId, 'small')}<span class="rs-event-name">${escapeForPage(eventTypeName(eventTypeId))}</span>` +
-      `<input type="hidden" name="keep_${eventTypeId}" value="${isOn ? 'on' : ''}">` +
-      `<button type="button" class="filter-switch${isOn ? ' on' : ''}" data-switch aria-pressed="${isOn}"` +
-      ` aria-label="${escapeForPage(eventTypeName(eventTypeId))}"></button></div>` +
-      (values ? `<div class="rs-event-values">${values}</div>` : '') + '</div>';
-  };
+  // Which events show their results is kept as it is, in hidden fields: the sheet does not ask it (her, 12 Dec).
+  const keptSwitches = ALLIANCE_RESULT_EVENTS.map(eventTypeId =>
+    `<input type="hidden" name="keep_${eventTypeId}" value="${switchedOff.includes(eventTypeId) ? '' : 'on'}">`).join('');
+  const eventLine = (eventTypeId: string, values: string) => '<div class="rs-event">' +
+    `<div class="rs-event-head">${eventBadge(eventTypeId, 'small')}<span class="rs-event-name">${escapeForPage(eventTypeName(eventTypeId))}</span></div>` +
+    `<div class="rs-event-values">${values}</div></div>`;
   const valuesOf: Record<string, string> = {
     showdown: numberBox('showdown_star_rating', record?.showdown_star_rating, 'Star Rating'),
     'alliance-championship': `<div class="rs-value work-field"><span class="work-field-name">Tier</span>${pickWords('championship_tier', CHAMPIONSHIP_TIERS, record?.championship_tier)}</div>` +
@@ -765,7 +762,7 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
       `<form class="work-form rs-form" data-form="alliance-records" data-key="${escapeForPage(allianceId)}">` +
       `<div class="filters-head"><h2>Settings</h2><span class="form-actions">${saveWord('Save')}` +
       '<button type="button" class="filters-done" data-filters-close>Done</button></span></div>' +
-      ALLIANCE_RESULT_EVENTS.map(eventTypeId => eventLine(eventTypeId, valuesOf[eventTypeId] ?? '')).join('') +
+      keptSwitches + Object.keys(valuesOf).map(eventTypeId => eventLine(eventTypeId, valuesOf[eventTypeId])).join('') +
       '<p class="form-message" data-form-message></p></form></div></div>'
     : '';
   // The latest results, a card per legion, at the width they have on the event's timeline (her, 12 Dec: "show me how
@@ -784,14 +781,18 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
       const opponent = one.opponents.find(other => Number(other.slot) === 1);
       return '<div class="latest-result">' + foundryResult({
         tabsHtml: `<div class="info-tabs rank-tabs sub-tabs legion-tabs" role="tablist"><span class="info-tab" aria-selected="true">` +
-          `${escapeForPage(eventTypeShortName('foundry'))} · Legion ${escapeForPage(legion)}</span></div>`,
+          `Legion ${escapeForPage(legion)}</span></div>`,
         actionsHtml: '', legion, ourState: stateNumber, ourTag: allianceTag(allianceId), ourName: alliance?.name ?? '',
         outcome: String(one.row.outcome ?? ''), opponentState: String(opponent?.opponent_state ?? ''),
         opponentTag: String(opponent?.opponent_alliance ?? ''), details: one.details, members, editing: null
       }) + '</div>';
     });
+  // Each event once, with its logo, and its cards under it (her, 12 Dec: "display Foundry once with the logo, and then
+  // Legion 1, Legion 2").
   const latest = foundryCards.length
-    ? `<div class="latest-results">${foundryCards.join('')}</div>`
+    ? `<section class="latest-event" style="--event-colour:${escapeForPage(eventTypeColor('foundry'))}">` +
+      `<div class="history-head">${eventBadge('foundry', 'small')}<h2>${escapeForPage(eventTypeName('foundry'))}</h2></div>` +
+      `<div class="latest-results">${foundryCards.join('')}</div></section>`
     : '<p class="work-empty">Nothing is recorded yet.</p>';
   void kept;
   return '<div class="work-page alliance-results">' + latest + '</div>' + settingsSheet;

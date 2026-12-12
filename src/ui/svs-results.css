@@ -187,18 +187,21 @@
   .latest-results { grid-template-columns: repeat(5, calc(var(--column) * 3 + var(--gutter) * 2)); column-gap: var(--gutter); row-gap: var(--gutter); }
 }
 
-/* The Settings sheet of My alliance · Results (her, 12 Dec): one line per event, its logo, name and switch, and what is
-   set for it beneath, lined up with the name. */
+/* The Settings sheet of My alliance · Results (her, 12 Dec): only the events that have something to set, each its logo
+   and name with its values beneath; small, with boxes the size of what goes in them. */
 .rs-form .filters-head .form-actions { display: inline-flex; align-items: center; gap: 1.25rem; }
-.rs-event { padding: 0.625rem 0; }
-.rs-event + .rs-event { margin-top: 0.25rem; }
-.rs-event-head.work-field { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.625rem; margin: 0; }
-.rs-event-name { font-size: 0.9375rem; font-weight: 800; }
-.rs-event-values { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem 1.5rem; padding: 0.5rem 0 0 2.625rem; }
-.rs-value { display: flex; flex-direction: column; gap: 0.3125rem; margin: 0; }
-.rs-number { width: 4.5rem; }
+.rs-event { padding: 0.375rem 0; }
+.rs-event + .rs-event { margin-top: 0.5rem; }
+.rs-event-head { display: flex; align-items: center; gap: 0.5rem; }
+.rs-event-head .event-badge.small { width: 1.75rem; height: 1.75rem; }
+.rs-event-name { font-size: 0.875rem; font-weight: 800; }
+.rs-event-values { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem 1.25rem; padding: 0.375rem 0 0 2.25rem; }
+.rs-value { display: flex; flex-direction: column; gap: 0.25rem; margin: 0; }
+.rs-form .rs-number { width: 3.25rem; height: 1.875rem; padding: 0 0.5rem; font-size: 0.875rem; box-sizing: border-box; }
+.rs-form .pick-words { gap: 0.25rem 0.875rem; }
 @media (min-width: 1000px) {
-  .filters-sheet.results-settings { width: 30rem; }
+  .filters-sheet.results-settings { width: 24rem; }
 }
 /* The cards use the whole width of the 16 columns and start where State's Results start, right under the tabs. */
 .work-page.alliance-results { max-width: none; padding-top: 0; }
+.latest-event .history-head { margin-bottom: 0.25rem; }
