@@ -9,10 +9,10 @@ import {
   publishDraft, watchBattle, type BattleDraft, type BattlePart, type PublishedPart, type DraftContent
 } from '../data/battle-drafts.ts';
 import { forgetPlayerSearch, playerSearchChoice } from './player-search.ts';
-import { type PartView, pickChoices, sunfireLogo, askMarkup, draftsBar, contentOf, newId } from './battle-common.ts';
+import { type PartView, pickChoices, sunfireLogo, askMarkup, draftsBar, contentOf, newId, textField } from './battle-common.ts';
 import { joinerHeroes } from '../data/hero-list.ts';
 import { imageUrl } from './event-icon.ts';
-import { battlePlanPage, leadSlots, withFormations, newFormation, type Formation, firstPlanEntries, rallyEntry, sectionEntry, setupEntry, ralliesOfSection, type Lead } from './battle-plan.ts';
+import { battlePlanPage, leadSlots, withFormations, newFormation, type Formation, firstPlanEntries, firstTyrantPlanEntries, planPieces, rallyEntry, sectionEntry, setupEntry, ralliesOfSection, type Lead } from './battle-plan.ts';
 import { battleMapPage, firstRulesEntries, ruleSectionEntry, areaEntry, sideTiles, shownTime, type Side, type SpotPlayer, exportMap, setMapView, shownMapView, type BattleMapOptions } from './battle-map.ts';
 import { forgetMapView } from './map-pan-zoom.ts';
 import { nextDraftName } from './draft-names.ts';
@@ -48,7 +48,9 @@ interface BattleState {
   deleteAsked: number | null;
 }
 
-const PARTS: BattlePart[] = ['plan', 'map', 'rules', 'tyrant-map'];
+const PARTS: BattlePart[] = ['plan', 'map', 'rules', 'tyrant-map', 'tyrant-plan'];
+// The plan being worked on: SvS's, or the Tyrant's instructions (they share the plan's code).
+let planPart: BattlePart = 'plan';
 const battles = new Map<string, BattleState>();
 let current: BattleContext | null = null;
 let redraw: () => void = () => undefined;
@@ -152,6 +154,7 @@ export function warmBattle(context: BattleContext): void {
 }
 
 export function svsPlanMarkup(context: BattleContext): string {
+  planPart = 'plan';
   current = context;
   const state = stateOf(context);
   const ask = asking ? askMarkup(asking.question, asking.yes) : '';
@@ -242,7 +245,7 @@ async function newDraft(part: BattlePart): Promise<void> {
   const draft = drafts.find(one => one.id === id);
   // Nothing published before: the plan starts with its usual sections, the rules with her post's.
   if (draft && !Object.keys(draft.content).length) {
-    const first = part === 'plan' ? firstPlanEntries() : part === 'rules' ? firstRulesEntries() : [];
+    const first = part === 'plan' ? firstPlanEntries() : part === 'tyrant-plan' ? firstTyrantPlanEntries() : part === 'rules' ? firstRulesEntries() : [];
     redraw();
     for (const [key, value] of first) await setEntry(draft, key, value);
   }
@@ -270,7 +273,7 @@ function askedQuestion(action: string, part: BattlePart, first: string): string 
   }
   const draft = openDraft(part);
   const value = draft ? entry(draft, first) : {};
-  if (action === 'unsection' && part === 'plan') {
+  if (action === 'unsection' && (part === 'plan' || part === 'tyrant-plan')) {
     const minute = Number(value.start) || 0;
     return `Delete the ${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')} section and its waves?`;
   }
@@ -432,7 +435,7 @@ function act(action: string, part: BattlePart, first: string, second: string, co
     }
     case 'unsection': {
       void setEntry(draft, first, null);
-      if (part === 'plan') for (const key of ralliesOfSection(content, first)) void setEntry(draft, key, null);
+      if (part === 'plan' || part === 'tyrant-plan') for (const key of ralliesOfSection(content, first)) void setEntry(draft, key, null);
       return done();
     }
     case 'setup': { const [key, value] = setupEntry(content); void setEntry(draft, key, value); return done(); }
@@ -636,7 +639,7 @@ export function battleChange(target: HTMLElement): boolean {
   // A typed name emptied clears it; one not picked from the list goes back to what it was.
   if (target instanceof HTMLInputElement && target.dataset.btSearch && target.closest('.bt-page')) {
     const [kind, key, path] = (target.dataset.btSearch as string).split('|');
-    const draft = openDraft(kind === 'hero' ? 'plan' : 'map');
+    const draft = openDraft(kind === 'hero' ? planPart : 'map');
     if (draft && !target.value.trim()) {
       if (kind === 'hero') { const setup = withFormations(entry(draft, key)); setPath(setup, path, ''); void setEntry(draft, key, setup); }
       else { const area = entry(draft, 'area:' + key); area.owner = ''; void setEntry(draft, 'area:' + key, area); }
@@ -735,7 +738,7 @@ export function battlePicked(key: string): boolean {
   const picked = { name: player.name, id: player.id, ...(player.avatar ? { avatar: player.avatar } : {}) };
   if (key.startsWith('btswap|')) {
     const sectionKey = key.slice(7);
-    const draft = openDraft('plan');
+    const draft = openDraft(planPart);
     if (draft) {
       const section = entry(draft, sectionKey);
       section.swaps = [...(Array.isArray(section.swaps) ? section.swaps : []), { ...picked, to: '' }];
@@ -745,7 +748,7 @@ export function battlePicked(key: string): boolean {
     }
   } else if (key.startsWith('btlead|')) {
     const rallyKey = key.slice(7);
-    const draft = openDraft('plan');
+    const draft = openDraft(planPart);
     refused = null;
     const already = draft ? waveHolding(draft, rallyKey, picked) : null;
     if (already) refused = { rally: rallyKey, words: `${picked.name} is already in ${already} at this time.` };
@@ -901,7 +904,7 @@ function endDrag(event: PointerEvent | null): void {
 }
 
 function dropWave(rallyKey: string, sectionKey: string, beforeKey: string | null): void {
-  const draft = openDraft('plan');
+  const draft = openDraft(planPart);
   if (!draft) return;
   const order = ralliesOfSection(draft.content, sectionKey).filter(key => key !== rallyKey);
   const at = beforeKey ? order.indexOf(beforeKey) : -1;
@@ -913,7 +916,7 @@ function dropWave(rallyKey: string, sectionKey: string, beforeKey: string | null
 }
 
 function dropSection(sectionKey: string, beforeKey: string | null): void {
-  const draft = openDraft('plan');
+  const draft = openDraft(planPart);
   if (!draft || sectionKey === beforeKey) return;
   const sections = Object.keys(draft.content).filter(key => key.startsWith('section:') && draft.content[key])
     .map(key => ({ key, value: entry(draft, key) })).sort((left, right) => Number(left.value.start) - Number(right.value.start));
@@ -957,7 +960,7 @@ function dropSpot(from: string, to: string): void {
 // alliance is one of ours or another state's tag typed in place, kept only on this map, never added to the site.
 
 export interface TyrantPlace { id: string; tag: string; colour: string; building?: string; side?: string; x?: number; y?: number }
-export interface TyrantMapView { bar: string; ask: string; places: TyrantPlace[]; editing: boolean; pick: string; ourBuilding: string | null }
+export interface TyrantMapView { bar: string; ask: string; places: TyrantPlace[]; editing: boolean; pick: string; ourBuilding: string | null; ourSide: string | null }
 
 const OTHER_STATE_COLOUR = '#8F9AB8';
 let tyrantPending: { building?: string; side?: string; x?: number; y?: number } | null = null;
@@ -1006,7 +1009,7 @@ export function tyrantMapMarkup(context: BattleContext): TyrantMapView {
   // Our place decides the Spire the timeline shows: the first of our alliances, in the site's order, placed on a building.
   const ourPlace = context.alliances.map(one => places.find(place => place.tag === one.tag && place.building)).find(Boolean);
   const ask = asking && asking.part === 'tyrant-map' ? askMarkup(asking.question, asking.yes) : '';
-  return { bar: draftsBar(view, ''), ask, places, editing: view.editing, pick, ourBuilding: ourPlace?.building ?? null };
+  return { bar: draftsBar(view, ''), ask, places, editing: view.editing, pick, ourBuilding: ourPlace?.building ?? null, ourSide: ourPlace?.side ?? null };
 }
 
 function tyrantChoose(draft: BattleDraft, pick: string, value: string): void {
@@ -1045,4 +1048,19 @@ function endTyrantCircle(): void {
   place.y = Math.round(Math.min(TYRANT_MAP_HEIGHT, Math.max(0, (Number(place.y) || 0) + drag.dy)));
   void setEntry(draft, key, place);
   redraw();
+}
+
+// The Tyrant's instructions (her, 12 Dec 13:30): the SvS plan's own pieces for the part 'tyrant-plan': its drafts bar and
+// sections (Securing spots, the battle, their notes) for the middle of the Schedule, its setups (Attack, Defence) for
+// under the map; the allies a field of its own.
+export function tyrantPlanMarkup(context: BattleContext): { bar: string; sections: string; setups: string; allies: string; editing: boolean; ask: string } {
+  current = context;
+  planPart = 'tyrant-plan';
+  const state = stateOf(context);
+  const pieces = planPieces({ view: partView(context, state, 'tyrant-plan'), tab: 'plan', dayStart: context.dayStart, now: context.now, openPick,
+    generation: context.generation, alliances: context.alliances, refused: null, part: 'tyrant-plan' });
+  const alliesText = String((pieces.content as Record<string, unknown> | null)?.allies ?? '');
+  const allies = pieces.editing ? textField('tyrant-plan', 'allies', '', alliesText, 'Allies by state, e.g. 1016 · 1008 · 954 · 967', 'bt-grow') : alliesText;
+  const ask = asking && asking.part === 'tyrant-plan' ? askMarkup(asking.question, asking.yes) : '';
+  return { bar: pieces.bar, sections: pieces.left, setups: pieces.right, allies, editing: pieces.editing, ask };
 }

@@ -407,20 +407,19 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   if (part === 'info') return `<div class="ts-page ts-info-page"><div class="ts-col ts-info-col">${champions}</div>` +
     `<div class="ts-col ts-info-col">${prediction}</div><div class="ts-col ts-info-col">${battlefield}${card('Rearmament', '<div class="ts-sub">Heal back under your infirmary’s capacity before fighting again: new wounded over it die.</div>')}${skillsCard()}</div></div>`;
   if (part === 'map') return `<div class="ts-page ts-part-page"><div class="ts-col ts-sidecol">${mapCol}</div>`;
-  // The instructions, in the middle (her, 12 Dec: "I gave you my instructions. Write them out so I can add and change"):
-  // her Discord post FDT Instructions (15 Mar 2026), as data/captures/frostdragon-tyrant.md holds it; no "we" or "our".
-  const say = (title, lines) => `<section class="ts-phase ts-info"><h3>${title}</h3>` + lines.map(line => `<div class="ts-sub">${line}</div>`).join('') + '</section>';
+  // The instructions in the middle (her, 12 Dec 13:30): editable like the SvS plan (its own sections and notes, drafts,
+  // Publish); the target written from where ICE is placed on the map, the allies by state; Attack and Defence under the map.
+  const SIDE_WORDS = { NE: 'North-east', NW: 'North-west', SE: 'South-east', SW: 'South-west' };
+  const BUILDING_WORDS = { capital: 'Capital', shield: 'Shield Spire', blade: 'Blade Spire', dragonbane: 'Dragonbane Spire', life: 'Life Spire' };
+  const target = map?.ourBuilding ? `<div class="ts-target"><span class="ts-step-word ts-blue"><span>Target</span></span>` +
+    `<strong>${BUILDING_WORDS[map.ourBuilding] ?? ''}${map.ourSide ? ' · ' + (SIDE_WORDS[map.ourSide] ?? map.ourSide) : ''}</strong></div>` : '';
+  const allies = map?.plan?.allies ? `<div class="ts-target"><span class="ts-step-word ts-blue"><span>Allies</span></span>` +
+    `${map.plan.editing ? map.plan.allies : `<strong>${map.plan.allies}</strong>`}</div>` : '';
   const instructions = '<div class="ts-col ts-guide"><div class="ts-colhead">Instructions</div>' +
-    say('Before the battle', ['The target Spire and the side to teleport to are on the map, with the allies by state.']) +
-    say('Taking the spots <span>11:00 – 12:00</span>', ['Teleport as soon as you can. Aim for the first 3 rows; otherwise take any close spot at once.',
-      'Reinforce the people around you, and say when you are attacked.',
-      'Stay online in voice or chat: spots get shuffled so the rally leads end up closest to the Spire.']) +
-    say('Battle <span>from 12:00</span>', ['Full Helios to the rally lead, with pets active. The alliance notice is updated every 2 hours; the rally lead sets the pet schedule.',
-      'Join the rallies for attack and defence with the troop ratios and heroes given.', 'The goal: kick the enemy out of the Spire.']) +
-    say('Gathering and hunting', ['Extremely important. Use a gathering speed buff and keep at least 2 marches gathering.',
-      'Everyone not close enough to join rallies gathers and hunts. Lower-tier troops gather and hunt with all 6 marches.',
-      'The search button shows when the next Dragonite tiles and Escorts come.']) + '</div>';
-  const page = `<div class="ts-page">${schedule}${instructions}<div class="ts-col ts-sidecol ts-mapside">${mapCol}</div>`;
+    (map?.plan ? `${map.plan.ask}<div class="bt-page ts-planwork${map.plan.editing ? ' editing' : ''}">${map.plan.bar}${target}${allies}${map.plan.sections}</div>` : '') + '</div>';
+  const setups = map?.plan?.setups ? `<div class="bt-page ts-setups${map.plan.editing ? ' editing' : ''}">${map.plan.setups}</div>` : '';
+  // The map's own code closes its column: the setups go in just before that last closing.
+  const page = `<div class="ts-page">${schedule}${instructions}<div class="ts-col ts-sidecol ts-mapside">${mapCol.replace(/<\/div>$/, setups + '</div>')}</div>`;
   return page;
 }
 

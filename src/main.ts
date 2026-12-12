@@ -126,7 +126,7 @@ import { evenColour } from './ui/even-colour.ts';
 import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, pageById, isPreview, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
 import { previewSample } from './data/preview-sample.ts';
 import { pagePlan } from './ui/page-plan.ts';
-import { battleCarries, battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, warmBattle, svsPlanMarkup, svsPlanBarMarkup, tyrantMapMarkup, type BattleContext } from './ui/battle-planning.ts';
+import { battleCarries, battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, warmBattle, svsPlanMarkup, svsPlanBarMarkup, tyrantMapMarkup, tyrantPlanMarkup, type BattleContext } from './ui/battle-planning.ts';
 import { playerPage } from './ui/player-page.ts';
 import type { AddOptions, ProfileOptions, ProfilePlayer } from './ui/player-profile.ts';
 import { CATEGORY_ORDER, DEFAULT_CATEGORIES, filtersSheet } from './ui/category-chips.ts';
@@ -4445,14 +4445,17 @@ function tyrantMap(run: BattleWindow) {
   // None picked yet: the state alliance (her, 12 Dec 07:49: "the state alliance, which is ICE").
   const stateTag = alliancesStillHere(alliances).find(one => one.isStateAlliance)?.tag;
   if (!playing.length && stateTag) playing.push(stateTag);
-  return { playing, admin: isAdmin(person), ...tyrantMapMarkup({
+  const context: BattleContext = {
     battleDate: run.battleDate, dayStart: run.day * MINUTES_PER_DAY, now: nowMinute(),
     userId: person?.userId ?? '', userName: main ? barAccountOf(main).name : person?.loginName ?? '',
     signedIn: Boolean(person), isAdmin: isAdmin(person), isPlanner: managesBattles(person),
     ourState: Number(STATE_NUMBER), theirState: null,
     alliances: alliancesStillHere(alliances).map(one => ({ tag: one.tag, colour: one.baseColor })),
     planTab: 'plan', mapMode: 'areas', generation: 14
-  }) };
+  };
+  // The map and the instructions (the SvS plan's pieces), both drafted by the battle roles.
+  const map = tyrantMapMarkup(context);
+  return { playing, admin: isAdmin(person), ...map, plan: tyrantPlanMarkup(context) };
 }
 
 function battleContext(): BattleContext | null {
