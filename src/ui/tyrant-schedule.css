@@ -86,8 +86,9 @@
 
 /* The map: small, only for where we go (her, 11 Dec): her background with the cross, the buildings named, our pins with
    an area each, allies' tags included even when they are not one of ours; Export like the SvS map. */
-.ts-board { position: relative; width: 100%; aspect-ratio: 2144 / 1907; border-radius: 0.75rem; overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(255,255,255,0.28), 0 0.75rem 2rem rgba(7,43,56,0.45); }
+/* Framed as the SvS map (notes/standards/maps.md, her: "use the color of the page for the border"). */
+.ts-board { position: relative; width: 100%; aspect-ratio: 2144 / 1907; overflow: hidden; box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--section) 55%, transparent); border-radius: var(--radius); box-shadow: var(--glass-shadow); }
 .ts-board > img { width: 100%; height: 100%; display: block; }
 .ts-spot { position: absolute; transform: translate(-50%, -62%); text-align: center; white-space: nowrap; }
 .ts-spot img { display: block; margin: 0 auto -0.125rem; filter: drop-shadow(0 0.25rem 0.5rem rgba(7,43,56,0.55)); }
