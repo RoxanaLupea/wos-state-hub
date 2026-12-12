@@ -2259,7 +2259,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
   if (key === 'event|availability') return availabilityPage(workContext());
   if (key === 'event|roster') return currentEventTypeId() === 'tyrant' ? tyrantRosterMarkup() : rosterPage(workContext());
   if (key === 'event|schedule') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'all', tyrantMap(run)) : ''; }
-  if (key === 'event|tyrant-info') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'info') : ''; }
+  if (key === 'event|tyrant-info') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'info', tyrantMap(run)) : ''; }
   if (key === 'event|tyrant-map') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'map', tyrantMap(run)) : ''; }
   if (key === 'event|plan') return planPage(workContext());
   if (key === 'alliance|members') return allianceMembersPage(workContext(), allianceFamilyOf(viewedAllianceId()));
@@ -4437,14 +4437,19 @@ function battlePageMarkup(which: 'plan' | 'map' | 'bar'): string {
 // kept under the Tyrant battle's day.
 function tyrantMap(run: BattleWindow) {
   const main = person ? myGameAccounts().find(one => one.kind === 'main') : undefined;
-  return tyrantMapMarkup({
+  // The alliances picked in Line-up, in the site's order: "Join ICE" or "Join ICE or TFS" (her, 12 Dec).
+  const rosters = tyrantRun()?.rosters ?? [];
+  const playing = inAllianceOrder(rosters, roster => allianceById(String(roster.alliance_id)) ??
+    { id: String(roster.alliance_id), tag: String(roster.alliance_id), sortOrder: 999, isMain: false, isStateAlliance: false, mainAllianceId: null } as Alliance)
+    .map(roster => allianceById(String(roster.alliance_id))?.tag ?? String(roster.alliance_id));
+  return { playing, ...tyrantMapMarkup({
     battleDate: run.battleDate, dayStart: run.day * MINUTES_PER_DAY, now: nowMinute(),
     userId: person?.userId ?? '', userName: main ? barAccountOf(main).name : person?.loginName ?? '',
     signedIn: Boolean(person), isAdmin: isAdmin(person), isPlanner: managesBattles(person),
     ourState: Number(STATE_NUMBER), theirState: null,
     alliances: alliancesStillHere(alliances).map(one => ({ tag: one.tag, colour: one.baseColor })),
     planTab: 'plan', mapMode: 'areas', generation: 14
-  });
+  }) };
 }
 
 function battleContext(): BattleContext | null {
