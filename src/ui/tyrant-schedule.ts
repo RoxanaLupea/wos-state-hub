@@ -189,8 +189,14 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     ` data-ts-offset="${nowMs}">${left(at - battleMinute)}</span></span>`;
   const rowsOut = [];
   // For good: the note (lit until 11:05), Securing spots (lit until 12:00), the Capital opening.
-  rowsOut.push(brow(665, line('securing', 'Securing spots'), battleMinute >= 665 && battleMinute < 720 ? 'ts-step-current' : ''));
-  rowsOut.push(brow(720, line('capital', battleMinute >= 720 ? 'Capital open' : 'Capital opens')));
+  // Until 12:00, Next and Then are these rows themselves: Securing spots, then the Capital opening with the cycle's first
+  // step (the Spires' first round and the Escorts come with it).
+  const capitalBody = line('capital', battleMinute >= 720 ? 'Capital open' : 'Capital opens') + (battleMinute < 720 ? CYCLE[0][1] : '');
+  const before665 = battleMinute < 665, before720 = battleMinute < 720;
+  rowsOut.push(brow(665, line('securing', 'Securing spots'), battleMinute >= 665 && before720 ? 'ts-step-current' : before665 ? 'ts-step-next' : '',
+    before665 ? 'Next' : '', before665 && battleDayNow ? countdown(665) : ''));
+  rowsOut.push(brow(720, capitalBody, !before665 && before720 ? 'ts-step-next' : '', before665 ? 'Then' : before720 ? 'Next' : '',
+    !before665 && before720 && battleDayNow ? countdown(720) : ''));
   // The cycle: what is happening now, then Next and Then.
   const nextIndex = CYCLE.findIndex(([at]) => at > battleMinute);
   if (battleMinute >= 720 && battleMinute < 1020) {
@@ -200,7 +206,9 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
       line('escorts', 'Escorts out') + (battleMinute >= 735 ? line('dragonite', 'Dragonite deposits out') : '');
     rowsOut.push(brow(lastStep === 720 ? null : lastStep, nowLines, 'ts-step-current'));
   }
-  if (nextIndex >= 0) {
+  if (before665) { /* Next and Then are the rows above */ }
+  else if (before720) { if (CYCLE[1]) rowsOut.push(brow(CYCLE[1][0], CYCLE[1][1], 'ts-step-then', 'Then')); }
+  else if (nextIndex >= 0) {
     const [at, body] = CYCLE[nextIndex];
     rowsOut.push(brow(at === 720 ? null : at, body, 'ts-step-next', 'Next', battleDayNow ? countdown(at) : ''));
     if (CYCLE[nextIndex + 1]) rowsOut.push(brow(CYCLE[nextIndex + 1][0], CYCLE[nextIndex + 1][1], 'ts-step-then', 'Then'));
