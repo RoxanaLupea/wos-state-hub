@@ -9,13 +9,18 @@ in git log and notes/work-history.md (the old version of this file, kept in case
    no content are hidden until they have some. Already on the 18: Calendar, Fortress, Transfers, SvS, Tyrant, State
    Alliances, My alliance Times, the player profile. Fortress Phase: check whether it keeps its proportions (an old
    fix of 7 Dec sits on branch site-scale, made before the 18 columns).
-2. Frostdragon Tyrant, on the preview (not live): tabs Overview / Line-up / Info; on the phone each with small tabs
+2. Frostdragon Tyrant, live (released 12 Dec 19:15): tabs Overview / Line-up / Info; on the phone each with small tabs
    (Timeline, Instructions, Setups and map; Attendance, Line-up; Champions' Eve, Prediction, Rearmament). A Test box by the
    tabs shows the test slider. Detail in notes/events/frostdragon-tyrant.md. Open: icons (she says which go where); which
    level gives the first Preparation buff (she confirms this week); a Dragonite picture for Escorts (ask her).
-3. The Hive map: notes/pages/map.md (game rules and her plan; nothing built).
+3. The Hive map (12 Dec, discussing): one state map, saved once; a Hive view per alliance family (its area in full,
+   neighbours fainter) and a state-wide view. Where: My alliance Times | Hive | Results and a Map tab under State were
+   proposed, not decided. Her facts: no-teleport zones around forts, strongholds and facilities; mountains, lakes and
+   alliance mills are fixed scenery; two views, players' current positions and the plan; a globe (Lv. 1-6) comes with a
+   player and gives a see-through area around the city, its size by level (she checks). She sends in-game screenshots.
+   notes/pages/map.md holds the rest.
 
-On the preview, not released (12 Dec): every computer page on the 18 columns; empty pages hidden (Map, Rules except
+Released to the live site 12 Dec 19:15 (was on the preview): every computer page on the 18 columns; empty pages hidden (Map, Rules except
 SvS, Plan for Tyrant); State Results as panels (State of Power 1-7, Sunfire 8-11, Tyrant 12-16); State Leaderboards
 five a line; My alliance Results (Settings sheet by event, latest Foundry cards by legion); Admin's Settings, Roles
 and Alliance requests as three cards on one page.
