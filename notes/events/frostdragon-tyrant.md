@@ -126,3 +126,21 @@ Follows notes/standards/. This file holds only what is particular to this event.
    On the card: the current row lit; Next with a countdown in minutes and seconds on its own line, lit in its last 3
    minutes (to announce the next action); Then without a time. Times always on the line on the left.
 7. Sun 18:00–Wed 01:00, Rearmament: the healing bonuses on the timeline; the infirmary note on Info.
+
+## Instructions, her decisions idea by idea (12 Dec 13:30), from her Discord post "FDT Instructions" (15 Mar 2026)
+Editable like the SvS plan (drafts, Publish). In the middle of the Schedule; Attack and Defence formations under the
+map on the right if they don't fit (they may be wider).
+1. Target, written and on the map: a Spire or the Capital ("the middle"), and the side: NE, NW, SE or SW.
+2. Allies, written (by state), "because we need to not hit them".
+3. Securing spots, 11 to 12: enter the battlefield as soon as possible; teleporting starts at 11:05; the rest of her
+   text stays ("It's written well"): first 3 rows, else any close spot; reinforce, say when attacked; be online in
+   voice or chat while spots are shuffled so the leads are closest to the Spire with room for as many as possible.
+4. Battle: full T12 with the highest kills to the rally lead who has active pets; "alliance notice updated every 2h"
+   she is not sure of; the pet schedule named (the leads in order), not developed like SvS's.
+5. Rally leads and joiners are the Attack and Defence cards (the SvS plan's setups: ratio, 3 lead heroes, joiners);
+   Defence too, when a Spire is held and defended.
+6. The goal: secure a Spire.
+7. Gathering & hunting: extremely important; "prioritise gathering & hunting" is fine; the lower tiers / non-Helios
+   line needs better words; Dragonite tiles and Escorts are announced in alliance chat and found with the
+   magnifying glass.
+8. The map picture is the map.
