@@ -1,6 +1,7 @@
 // @ts-nocheck -- built from the schedule trial (tools/render/tyrant-schedule-trial), her design of 11 Dec.
 // Frostdragon Tyrant's Schedule tab: the whole event on one timeline, Crystal Skills and the map beside it.
 // Facts: data/captures/frostdragon-tyrant.md; her decisions: notes/events/frostdragon-tyrant.md.
+import { EXPORT_ICON, DRAWN_STYLES, nameFontRules, savePicture } from './battle-map.ts';
 import './tyrant-schedule.css';
 
 const BASE = (import.meta.env?.BASE_URL ?? './');
@@ -207,7 +208,9 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const tags = '<svg class="ts-areas" viewBox="0 0 2144 1907">' + drawn.map(one => one[1]).join('') + '</svg>';
   // The drafts bar in its own row above the map, the SvS map's toolbar row (Edit, the drafts, Private, Publish).
   const mapCol = (map?.ask ?? '') + `<div class="bt-page ts-mapwork${map?.editing ? ' ts-editing' : ''}"><div class="ts-colhead ts-maphead">Where we go</div>` +
-    (map?.bar ? `<div class="bt-map-toolbar">${map.bar}</div>` : '') +
+    // Export, the SvS map's: a picture of the map as it is shown, for anyone looking at it.
+    (map ? `<div class="bt-map-toolbar">${map.bar}<div class="bt-view-tools"><button type="button" class="row-word bt-export"` +
+      ` data-bt="export|tyrant-map|">${EXPORT_ICON}<span>Export</span></button></div></div>` : '') +
     '<div class="ts-board"><img src="' + img('map-background-cross') + '" alt="">' + areas +
     spot('ts-spire', 'shield-spire', 'Shield', 49.2, 21.2, '+50% Defense') + spot('ts-spire', 'blade-spire', 'Blade', 18.8, 53.3, '+50% Attack') +
     spot('ts-spire', 'dragonbane-spire', 'Dragonbane', 80, 53.3, '+50% Lethality') + spot('ts-spire', 'life-spire', 'Life', 49.2, 84.2, '+50% Health') +
@@ -222,4 +225,70 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
 
 function escapeText(text) {
   return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// Export (as the SvS map's, her 11 Dec: "If I make an export from one view, that's what is gonna export"): a picture
+// (PNG) of the map as it is shown, its placed alliances and buildings, without the Edit outlines or a pick open; saved,
+// or offered to the phone's share menu. Drawn from the page itself, at the map picture's own size.
+export async function exportTyrantMap() {
+  const board = document.querySelector('.ts-mapwork .ts-board');
+  if (!board) return;
+  const box = board.getBoundingClientRect();
+  const scale = TYRANT_MAP_WIDTH / box.width;
+  const canvas = document.createElement('canvas');
+  canvas.width = TYRANT_MAP_WIDTH;
+  canvas.height = TYRANT_MAP_HEIGHT;
+  const paint = canvas.getContext('2d');
+  if (!paint) return;
+  const fonts = await nameFontRules();
+  const asPicture = (text) => new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error('The map could not be drawn as a picture.'));
+    image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(text);
+  });
+  for (const element of Array.from(board.children)) {
+    if (element.matches('.ts-hit, .ts-map-pick')) continue;
+    if (element.matches('img')) { paint.drawImage(element, 0, 0, TYRANT_MAP_WIDTH, TYRANT_MAP_HEIGHT); continue; }
+    if (element.matches('svg')) {
+      const picture = element.cloneNode(true);
+      const originals = Array.from(element.querySelectorAll('*'));
+      Array.from(picture.querySelectorAll('*')).forEach((one, index) => {
+        const computed = getComputedStyle(originals[index]);
+        one.setAttribute('style', DRAWN_STYLES.map(name => `${name}: ${computed.getPropertyValue(name)}`).join('; ') + '; ' + (one.getAttribute('style') ?? ''));
+      });
+      picture.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      picture.setAttribute('width', String(TYRANT_MAP_WIDTH));
+      picture.setAttribute('height', String(TYRANT_MAP_HEIGHT));
+      picture.insertAdjacentHTML('afterbegin', `<style>${fonts}</style>`);
+      paint.drawImage(await asPicture(new XMLSerializer().serializeToString(picture)), 0, 0, TYRANT_MAP_WIDTH, TYRANT_MAP_HEIGHT);
+      continue;
+    }
+    if (element.matches('.ts-spot')) {
+      // A building: its picture with its shadow, its name and bonus as the page shows them.
+      for (const part of Array.from(element.children)) {
+        const at = part.getBoundingClientRect();
+        const x = (at.left - box.left) * scale, y = (at.top - box.top) * scale, width = at.width * scale, height = at.height * scale;
+        paint.save();
+        paint.shadowColor = 'rgba(7, 43, 56, 0.55)';
+        paint.shadowBlur = 8 * scale;
+        paint.shadowOffsetY = 4 * scale;
+        if (part.matches('img')) paint.drawImage(part, x, y, width, height);
+        else {
+          const computed = getComputedStyle(part);
+          paint.shadowColor = 'rgba(7, 43, 56, 0.95)';
+          paint.shadowBlur = 6 * scale;
+          paint.shadowOffsetY = 0;
+          paint.font = `${computed.fontWeight} ${parseFloat(computed.fontSize) * scale}px ${computed.fontFamily}`;
+          paint.fillStyle = computed.color;
+          paint.textAlign = 'center';
+          paint.textBaseline = 'middle';
+          paint.fillText(part.textContent ?? '', x + width / 2, y + height / 2);
+        }
+        paint.restore();
+      }
+    }
+  }
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+  if (blob) await savePicture(blob, 'Frostdragon Tyrant map.png');
 }

@@ -16,7 +16,7 @@ import { battlePlanPage, leadSlots, withFormations, newFormation, type Formation
 import { battleMapPage, firstRulesEntries, ruleSectionEntry, areaEntry, sideTiles, shownTime, type Side, type SpotPlayer, exportMap, setMapView, shownMapView, type BattleMapOptions } from './battle-map.ts';
 import { forgetMapView } from './map-pan-zoom.ts';
 import { nextDraftName } from './draft-names.ts';
-import { tyrantPlacePoint, TYRANT_MAP_WIDTH, TYRANT_MAP_HEIGHT } from './tyrant-schedule.ts';
+import { tyrantPlacePoint, exportTyrantMap, TYRANT_MAP_WIDTH, TYRANT_MAP_HEIGHT } from './tyrant-schedule.ts';
 
 export interface BattleContext {
   battleDate: string;
@@ -364,7 +364,7 @@ function act(action: string, part: BattlePart, first: string, second: string, co
     if (current) {
       const button = document.querySelector<HTMLButtonElement>('.bt-export');
       if (button) button.disabled = true;
-      void exportMap(mapPageOptions(current)).finally(() => { if (button) button.disabled = false; });
+      void (part === 'tyrant-map' ? exportTyrantMap() : exportMap(mapPageOptions(current))).finally(() => { if (button) button.disabled = false; });
     }
     return true;
   }

@@ -640,12 +640,12 @@ function viewTools(): string {
     `<button type="button" class="row-word bt-export" data-bt="export|map|">${EXPORT_ICON}<span>Export</span></button></div>`;
 }
 
-const EXPORT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14" fill="none"' +
+export const EXPORT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14" fill="none"' +
   ' stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 // The properties a map's drawing takes from the site's styles; a picture of it carries them written on each element,
 // since a picture is drawn without the site's styles.
-const DRAWN_STYLES = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-opacity', 'stroke-linejoin', 'paint-order', 'opacity',
+export const DRAWN_STYLES = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-opacity', 'stroke-linejoin', 'paint-order', 'opacity',
   'font-family', 'font-size', 'font-weight', 'font-stretch', 'letter-spacing', 'text-anchor', 'dominant-baseline', 'display', 'visibility'];
 
 // A file turned into text a picture can carry (a data address).
@@ -662,7 +662,7 @@ async function asDataAddress(address: string): Promise<string> {
 // The site's name font (Roboto, its common letters) carried in the picture, so the names look as on the site; the
 // site serves its own fonts (public/fonts), so a picture never depends on Google Fonts (Roxanne, 11 Dec: "It's not
 // acceptable to render with another font").
-async function nameFontRules(): Promise<string> {
+export async function nameFontRules(): Promise<string> {
   const font = await asDataAddress(`${import.meta.env.BASE_URL}fonts/roboto-latin-wdth-normal.woff2`);
   return `@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 100 900; font-stretch: 75% 100%; src: url(${font}) format('woff2'); }`;
 }
@@ -719,16 +719,7 @@ export async function exportMap(options: BattleMapOptions): Promise<void> {
     const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
     if (!blob) return;
     const name = `SvS map ${mapView === 'grid' ? 'from above' : 'game view'} ${clock(shown).replace(':', '')}.png`;
-    const file = new File([blob], name, { type: 'image/png' });
-    // A phone offers its share menu; a computer saves the file.
-    if (navigator.canShare?.({ files: [file] }) && matchMedia('(pointer: coarse)').matches) {
-      try { await navigator.share({ files: [file] }); return; } catch { /* closed without sharing: save it instead */ }
-    }
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = name;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+    await savePicture(blob, name);
   } finally {
     holder.remove();
   }
@@ -759,4 +750,17 @@ export function battleMapPage(options: BattleMapOptions): string {
     `${mapSvg(data, shown, editing, editing && options.mode === 'players' ? options.selectedSpot : null, brushTiles)}` +
     `<div class="bt-map-toolbar">${bar}${tools?.toolbar ?? ''}${snapshots}${viewTools()}</div>${tools?.card ?? ''}</div>` +
     '</section></div>';
+}
+
+// A map's picture handed over: a phone offers its share menu; a computer saves the file. Used by every map's Export.
+export async function savePicture(blob: Blob, name: string): Promise<void> {
+  const file = new File([blob], name, { type: 'image/png' });
+  if (navigator.canShare?.({ files: [file] }) && matchMedia('(pointer: coarse)').matches) {
+    try { await navigator.share({ files: [file] }); return; } catch { /* closed without sharing: save it instead */ }
+  }
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 4000);
 }
