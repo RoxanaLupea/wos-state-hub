@@ -76,7 +76,7 @@ Mistakes: 62
 
 "You're right" said: 8
 
-Mistakes: 43
+Mistakes: 46
 1. Made up tab names without checking what the game, the guides or her Discord posts call them.
 2. Spent the time on a render and waited on its build instead of pushing the fix.
 3. Invented a 0.75rem phone edge without checking the other pages (they use 0.5rem).
@@ -120,3 +120,7 @@ Mistakes: 43
 41. Kept "Glacial Traveller" though she had said Ice Traveler from the start (16:50).
 42. Listed Armament and Officer Project as waiting on her though she had confirmed the notes (16:50).
 43. Then saved this week's runs as confirmed and moved the estimates two weeks on, which she never said; reverted (16:57).
+44. Left her explanation of the Alliance Preparation Levels (each level shows only what it adds) out of the first rework (18:24).
+45. Gave Tyrant three card styles on one page and Instructions a title inside its card, out of line with the others (18:24).
+46. Showed Tyrant without its pictures at first (the render's images folder was not copied) (17:55).
+
