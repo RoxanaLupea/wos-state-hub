@@ -9,9 +9,10 @@ in git log and notes/work-history.md (the old version of this file, kept in case
    no content are hidden until they have some. Already on the 18: Calendar, Fortress, Transfers, SvS, Tyrant, State
    Alliances, My alliance Times, the player profile. Fortress Phase: check whether it keeps its proportions (an old
    fix of 7 Dec sits on branch site-scale, made before the 18 columns).
-2. Frostdragon Tyrant, on the preview (not live): tabs Schedule / Line-up / Info (phone also Map); detail in
-   notes/events/frostdragon-tyrant.md. Open: on the phone the Attack and Defence cards show nowhere and the edges are
-   wrong; icons: she says which go where.
+2. Frostdragon Tyrant, on the preview (not live): tabs Overview / Line-up / Info; on the phone each with small tabs
+   (Timeline, Instructions, Setups and map; Attendance, Line-up; Champions' Eve, Prediction, Rearmament). A Test box by the
+   tabs shows the test slider. Detail in notes/events/frostdragon-tyrant.md. Open: icons (she says which go where); which
+   level gives the first Preparation buff (she confirms this week); a Dragonite picture for Escorts (ask her).
 3. The Hive map: notes/pages/map.md (game rules and her plan; nothing built).
 
 On the preview, not released (12 Dec): every computer page on the 18 columns; empty pages hidden (Map, Rules except
