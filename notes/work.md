@@ -17,7 +17,7 @@ file whenever something here changes. She tells you what to do next; do only tha
 - Trial admin (live and preview, 12 Dec): Discord "ice2thecore" sees all an admin sees, saves nothing
   (src/data/trial-sandbox.ts, supabase/trial-admin.sql).
 - The preview (her, 8 Dec, on her "yes"): the site's address + /preview/, from the preview branch; site changes go
-  there first and reach users only when she says to release (CLAUDE.md, "The preview and releasing"). Set up 8 Dec.
+  there first and reach users only when she says to release. Set up 8 Dec.
   The preview has a small "PREVIEW" tab above the logo (her yes, 8 Dec; only the preview shows it): on the preview
   branch, not released. Her phone opens the preview link inside the installed app, which has no address bar.
   For her to check: that the preview opens and that she is signed in there (same address, so the sign-in is shared;
@@ -53,7 +53,7 @@ file whenever something here changes. She tells you what to do next; do only tha
 - All her screenshots (her, 4 Dec: her ~4,000 phone screenshots, "we're still missing a bunch of them"): she shrinks
   them with tools/images/shrink-screenshots.py (tested 4 Dec: 1.3 MB -> 133 KB, OCR and matcher read them the same)
   and pushes them to the screenshots branch, folder phone/. Then scripts comb them: OCR for text, the matcher for
-  items; facts into the database as usual. Then the branch is deleted (CLAUDE.md).
+  items; facts into the database as usual. Then the branch is deleted (her, 4 Dec).
 
 - What a guest sees (her, 7 Dec: "the site is public"): calendar with only the event info and packs (no state
   times, legions or results); Fortress only the week/season rewards, no alliance attached; Transfers only the

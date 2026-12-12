@@ -5,7 +5,7 @@ phone"; "i am not sure if we decided on everything we need to for the consistenc
 be asked (Calendar, Fortress and Transfers are the likeliest; she also named My alliance).
 
 Each problem below is her point, then what her screenshots showed (Claude's reading, to confirm with her). Fix each
-one once, in the shared element, so it lands on every page (CLAUDE.md, "Build like classes"). Check laptop 100%
+one once, in the shared element, so it lands on every page (notes/standards). Check laptop 100%
 (1864 x 950), monitor (2480 x 1300) and phone before showing; with nothing published as the live site is.
 
 ## The row under the top bar (tabs, page title, controls)

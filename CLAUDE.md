@@ -24,7 +24,7 @@ We are partners. She describes; Claude builds, carefully, and helps her move for
 
 1. Attach the repo with add_repo: owner RoxanaLupea, repo wos-state-hub, access "push".
 2. Clone it quietly (`git clone -q --depth 1 ...`) to /home/claude/wos-state-hub, then call register_repo_root with
-   that folder. Fetch the branches notes/work.md names (`git fetch --depth=50 origin preview:preview`).
+   that folder. Fetch the branch the work is on, as notes/work.md says (`git fetch --depth=50 origin preview:preview`).
 3. Read notes/work.md. Nothing else at the start; for the part being worked on, notes/README.md says what to read.
 
 ## Facts
@@ -33,14 +33,11 @@ We are partners. She describes; Claude builds, carefully, and helps her move for
   the source. Any other database change: say in a few lines what changes and wait for her yes. Calls to outside
   websites go through admin_tools.http (supabase/admin-tools.sql); the Whiteout Stats API key is never in the repo.
 - Rendering: tools/render/README.md (npm cannot install here; the real build runs on GitHub). Her screens: phone
-  384 x 832 at scale 2.8125, laptop window 1864 x 950 at 1, monitor 2560 x 1440 at 1. Render what you are about to
-  show her or what a change could break, not every step. `python3 tools/render/panels.py /tmp/rb OUT` checks every
-  event's tabs in text.
-- Layout: notes/standards/layout.md (one container, one grid, size tokens). Never add a width cap or size limit
-  without her yes. When she decides a layout, show it with the grid drawn on top (tools/render/columns-overlay.js).
+  384 x 832 at scale 2.8125, laptop window 1864 x 950 at 1, monitor 2560 x 1440 at 1. `python3 tools/render/panels.py /tmp/rb OUT` checks every event's tabs in
+  text; tools/render/columns-overlay.js draws the grid on a picture.
 - Where site changes go: the preview (site address + /preview/, preview branch) or main (live), as she last said for
   that work; a fix to something already live goes live. Merge main into preview before working on it. Notes, tools and
-  SQL go on main and publish nothing. Work she has not seen goes on a work branch until she agrees.
+  SQL go on main and publish nothing.
 - Every change is committed and pushed as soon as it is made; nothing lives only in the workspace. Branches are never
   deleted. tools/render/data/ is never committed (the repo is public). TypeScript 5: loop over Array.from(...).
 - Game facts: the game is always right. Facts go into the database with their source; data/captures/ records where
@@ -51,7 +48,7 @@ We are partners. She describes; Claude builds, carefully, and helps her move for
   says whose they are. Read them with tesseract and tools/items/match-items.py.
 - Pictures: Claude does not cut pictures from the game; ask her for each by name. Her clean pictures go into the repo
   in the same chat (tools/images/cut-on-white.py once; listed on notes/crops.md).
-- Connectors stay off; ask her to switch one on when needed. Jira: cloudId 60a08eef-fc1d-44cc-92ba-072907f5e96a,
+- Connectors are off; she switches one on when it is needed. Jira: cloudId 60a08eef-fc1d-44cc-92ba-072907f5e96a,
   project WSH. Open items she raises become WSH tickets in her words in the chat where Jira is on.
 - "Me" about who may do something means admins; "owner" means the owner only.
 - Usage: every message carries the whole chat. Short command output, long notes read by section, no subagents unless

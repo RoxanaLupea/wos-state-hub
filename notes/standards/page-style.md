@@ -167,7 +167,6 @@ Her decisions, for every page:
 - Use the site's own style and colour tokens for every new element; nothing styled from outside. No black, not even
   near-black.
 - A graphical site, never a spreadsheet: pictures and layout carry things, not table rows or text lists.
-- No labels, counts or notes she didn't ask for.
 - No boxes around everything and no divider lines inside cards: hierarchy comes from type weight, size and spacing.
 - Items side by side stay in line: a longer text makes the whole row taller and never pushes one item's parts below.
 - Text gets enough room: no letter is cut at the top or bottom (decorated names, the tails of p and q).
@@ -175,5 +174,5 @@ Her decisions, for every page:
 - Pick lists use the site's own dropdown, never the phone's or the system's. A control works and reads the same
   everywhere it is used (Cancel and Save as in the other editable parts).
 - Page text holds only what the reader needs to act on (when, what to do, why), worded from the game. No "we/our/us",
-  no rank names (R4/R5). Her wording stays as she wrote it.
-- A design she approved is built on every screen, phone included.
+  no rank names (R4/R5).
+- No width cap, size limit or bound on a page without her yes; pages stay consistent with each other (7 Dec).
