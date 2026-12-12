@@ -574,3 +574,13 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-brow.ts-step-next .ts-step-word .ts-timer .line-icon { width: 0.875rem; height: 0.875rem; }
 .ts-phase-timer { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--section); }
 .ts-phase-timer .line-icon { width: 0.875rem; height: 0.875rem; }
+
+/* 12 Dec 08:53: a running phase is lit even when it has no text (Eve of battle); its timer lines up with its name; a
+   finished phase keeps its card, dimmed; the Battle card's explanations before battle day. */
+.ts-phase.ts-bare.ts-card.ts-now { padding: 0.875rem 1rem 1rem; background: color-mix(in srgb, var(--section) 12%, rgba(255,255,255,0.04));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--section) 55%, transparent), 0 0 1.5rem color-mix(in srgb, var(--section) 35%, transparent); }
+.ts-phase h3 { align-items: center; }
+.ts-phase h3 .ts-phase-timer { line-height: 1; }
+.ts-phase.ts-past { opacity: 0.55; padding: 0.625rem 1rem; background: color-mix(in srgb, var(--section) 6%, rgba(255,255,255,0.03)); }
+.ts-phase.ts-past h3 { margin: 0; font-size: 0.9375rem; }
+.ts-battle .ts-kinds { margin-top: 0.625rem; }

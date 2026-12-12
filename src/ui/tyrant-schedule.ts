@@ -80,7 +80,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     // Started: a countdown to its end in place of its length (Eve of battle's end is the battle's start).
     if (window && within(window[0], window[1])) length = `<span class="ts-phase-timer">${lineIcon('M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 2M10 2h4')}${left(startMinute + window[1] - nowMinute)}</span>`;
     if (extra.includes('ts-battle')) now = false;
-    if (window && nowMinute >= startMinute + window[1]) return `<section class="ts-phase ts-past${pastBody ? '' : ' ts-bare'}"><div class="ts-when">${when}</div><h3>${name}</h3>${pastBody}</section>`;
+    if (window && nowMinute >= startMinute + window[1]) return `<section class="ts-phase ts-past"><div class="ts-when">${when}</div><h3>${name}</h3>${pastBody}</section>`;
     return `<section class="ts-phase${now ? ' ts-now' : ''} ${extra}${body || more ? '' : ' ts-bare'}"><div class="ts-when">${when}</div>` +
       `<h3>${name}${length ? `<span>${length}</span>` : ''}${more ? chevron : ''}</h3>${body}${more ? `<div class="ts-more">${more}</div>` : ''}</section>`; };
   const glyph = path => `<span class="ts-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`;
@@ -236,7 +236,14 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     if (CYCLE[nextIndex + 1]) rowsOut.push(brow(CYCLE[nextIndex + 1][0], CYCLE[nextIndex + 1][1], 'ts-step-then', 'Then'));
   }
   const battleRows = rowsOut.join('');
-  const battleBody = `<div class="ts-rows ts-brows">${battleRows}</div>`;
+  // Until 10:00 UTC on battle day the card explains when each comes and how it works; from then on, the battle as it goes.
+  const explain = (picture, name, rule) => `<div class="ts-kind">${picture}<div class="ts-kind-text"><strong>${name}</strong><small>${rule}</small></div></div>`;
+  const battleExplained = '<div class="ts-kinds">' +
+    explain(pic('capital'), 'Capital', 'Open from 12:00 to 17:00 UTC.') +
+    explain(pic(ourSpire), 'Spires', 'Open every hour from 12:00 UTC, for 30 minutes.') +
+    explain(pic('frostdragon-escort'), 'Escorts', 'Every 30 minutes from 12:00 UTC.') +
+    explain(pic('dragonite-ore-large'), 'Dragonite deposits', 'Every 30 minutes from 12:15 UTC.') + '</div>';
+  const battleBody = battleMinute < 600 ? battleExplained : `<div class="ts-rows ts-brows">${battleRows}</div>`;
   const before = '<div class="ts-line ts-ends">' +
     // Phase texts from the game's rules (her screenshots, 11 Dec), as short as she asked (12 Dec).
     phase(when(0, 0), 'Alliance sign-up', '2 days', `<div class="ts-key">Join ${joinWords} ${reset('Tuesday')}.</div>`) +
