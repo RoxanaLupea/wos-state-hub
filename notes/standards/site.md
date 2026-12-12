@@ -183,3 +183,8 @@ Applies to every event and page. A page or event never draws this element anothe
   requests 2 states they show for everyone until other states are requested, we are not gonna store all these states or
   get updates on them, we manually refresh them", then "I mean, we're gonna store it, but overwrite it when we type other
   states".
+
+## Admin (her, 12 Dec; live)
+
+Compare keeps its tab; Settings, Roles and Alliance requests are three cards on one page ("everything else is useless").
+Its settings being mingled is known; per event later, not now.
