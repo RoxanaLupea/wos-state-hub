@@ -571,7 +571,8 @@ export function battleClick(target: HTMLElement): boolean {
   for (const list of Array.from(document.querySelectorAll<HTMLElement>('.bt-typed .bt-pick:not([hidden])'))) {
     if (!list.parentElement?.contains(target)) list.hidden = true;
   }
-  if (!target.closest('.bt-page, .bt-ask')) return false;
+  // The SvS plan's drafts bar sits in the page's head, outside its .bt-page (her, 12 Dec 15:21: its Edit did nothing).
+  if (!target.closest('.bt-page, .bt-ask, .bt-drafts')) return false;
   if (Date.now() - dragEndedAt < 300) return true;
   const tile = target.closest<SVGElement>('[data-bt-tile]');
   if (tile && current) {
