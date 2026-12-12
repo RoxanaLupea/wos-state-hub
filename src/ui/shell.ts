@@ -74,7 +74,8 @@ export const PAGES: Page[] = [
       { id: 'plan', label: 'Plan', notFor: ['svs', 'tyrant'] },
       // The SvS rules and the castle map, named Rules (her, 3 Dec: "you moved rules away from the battle map when I
       // only said that should be named differently ... Let's make it at rules, and the location is there too for now").
-      { id: 'battle-map', label: 'Rules', notFor: 'tyrant' }
+      // Only SvS has a Rules page built; for the others it would be empty (her, 12 Dec: no pages without content).
+      { id: 'battle-map', label: 'Rules', onlyFor: 'svs' }
     ]
   },
   // The state at a glance, and its leaderboards (Roxanne, 29 Nov).
@@ -92,13 +93,15 @@ export const PAGES: Page[] = [
       { id: 'results', label: 'Results' }
       // { id: 'opponents', label: 'Opponents' }
     ]
-  },
-  {
-    id: 'map', label: 'Map', pages: [
-      { id: 'territory', label: 'Territory' },
-      { id: 'facilities', label: 'Facilities' }
-    ]
   }
+  // Map is hidden until it has content (her, 12 Dec: "we shouldn't show pages with no content yet"); the Hive map
+  // brings it back.
+  // {
+  //   id: 'map', label: 'Map', pages: [
+  //     { id: 'territory', label: 'Territory' },
+  //     { id: 'facilities', label: 'Facilities' }
+  //   ]
+  // }
 ];
 
 // Behind the gear for admins, and the Admin tab at the end of the top bar for admins and for those let compare states
