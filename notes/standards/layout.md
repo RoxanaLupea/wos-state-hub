@@ -56,7 +56,9 @@ Built on the branch one-size-rule (not live until her yes), src/ui/tokens.css:
   smaller step; the 2200 and the 101rem are Claude's values, to confirm with her).
 - The frame: --container 90rem (Bootstrap's own 1320px cut the Invites and Season tables), 12 columns, 1.5rem between
   them, --main-area 8, --side-panel 4; the two edges are what is left of the window, never under 5.5rem.
-- Still open: the top bar (full window, or with the page); the phone's own values; moving each page's markup onto
+- The phone's grid (her, 12 Dec 20:09, "8 it is"): 4 columns, --edge and --gutter 0.5rem (tokens.css); the page holds
+  the edge (layout.css .app > .page), page wrappers add no side space, the top bar uses --edge too.
+- Still open: the top bar (full window, or with the page); moving each page's markup onto
   Bootstrap's row and column classes (its file is not in the site yet; the frame has its measurements).
 
 Below: the 7 Dec frame. Its rules 1 to 6 and her placing decisions stand; its sizes (1rem from the window, 11 columns,

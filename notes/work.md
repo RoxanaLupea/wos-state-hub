@@ -28,6 +28,9 @@ and Alliance requests as three cards on one page.
 
 ## Open
 
+- Phone grid (12 Dec 20:15, on the preview, waits for her release): 4 columns, 8px edges and gaps; every phone page
+  and the top bar measured on the 8px edges.
+
 - Roles (12 Dec 20:00): State manager and Battle planner have the same rights for now (she divides them later). The
   site's part is on the preview; the database's (manages_state, manages_battles, plans_forts) waits for her yes.
 
