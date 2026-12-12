@@ -34,9 +34,9 @@ export function tyrantPlacePoint(place) {
 // part: the whole page on a computer; on the phone each in its own tab (her, 11 Dec 23:17): 'schedule', 'skills', 'map'.
 // map: the alliances placed on the map and its drafts bar (battle-planning.ts, tyrantMapMarkup).
 export function tyrantSchedulePage(startMinute: number, nowMinute: number, part = 'all', map: any = null): string {
-  // Her test slider (12 Dec 07:20): a time picked on battle day stands in for now, so every part shows it.
+  // Her test slider (12 Dec 07:20, 14:05): a moment picked stands in for now, in minutes after the start, so every part shows it.
   const testMinute = typeof window !== 'undefined' ? window.TS_TEST_MINUTE : undefined;
-  if (typeof testMinute === 'number') nowMinute = startMinute + 6 * DAY + testMinute;
+  if (typeof testMinute === 'number') nowMinute = startMinute + testMinute;
   // A date on the timeline: the day after the start, and the time (minutes after midnight UTC).
   const when = (dayAfter, minuteOfDay) => {
     const date = new Date((startMinute + dayAfter * DAY + minuteOfDay) * 60000);
@@ -279,10 +279,17 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     phase(when(6, 660), 'Battle', '7 hours', `<div class="ts-items">${moments[0][1].join('')}</div>`) +
     moments.slice(1).map(([at, items]) => step(clockOf(at), items.join(''))).join('') +
     '<div class="ts-cap">' + when(6, 1080) + '</div></div>';
-  // Her test slider (admins): battle day from 10:30 to 18:00, a minute a step; the page follows when it is let go.
-  const picked = typeof testMinute === 'number' ? testMinute : Math.max(630, Math.min(1080, minuteOfBattle));
-  const slider = map?.admin ? `<div class="ts-test"><input type="range" min="630" max="1080" step="1" value="${picked}" data-ts-slider aria-label="Battle time">` +
-    `<b data-ts-slider-clock>${typeof testMinute === 'number' ? clockOf(testMinute) : 'Now'}</b>` +
+  // Her test slider (admins; her, 14:05: "steps for each of the things before battle, then for the hours during the battle"):
+  // one step per phase before the battle, then battle day from 10:00, every change of the battle (each 15 minutes), Rearmament.
+  const testSteps = [60, 2 * DAY + 60, 4 * DAY + 60, 6 * DAY + 600, 6 * DAY + 660, 6 * DAY + 665,
+    ...Array.from({ length: 21 }, (_, index) => 6 * DAY + 720 + index * 15), 6 * DAY + 1080];
+  const stepWords = at => { const date = new Date((startMinute + at) * 60000);
+    return WEEKDAYS[date.getUTCDay()] + ' ' + String(date.getUTCHours()).padStart(2, '0') + ':' + String(date.getUTCMinutes()).padStart(2, '0'); };
+  const sinceStart = nowMinute - startMinute;
+  const pickedStep = Math.max(0, testSteps.reduce((found, at, index) => (at <= sinceStart ? index : found), 0));
+  const slider = map?.admin ? `<div class="ts-test"><input type="range" min="0" max="${testSteps.length - 1}" step="1" value="${pickedStep}" data-ts-slider` +
+    ` data-ts-steps="${testSteps.join(',')}" data-ts-words="${testSteps.map(stepWords).join(',')}" aria-label="Moment of the event">` +
+    `<b data-ts-slider-clock>${typeof testMinute === 'number' ? stepWords(testMinute) : 'Now'}</b>` +
     (typeof testMinute === 'number' ? '<button type="button" class="row-word" data-ts-slider-off>Now</button>' : '') + '</div>' : '';
   // One timeline, the battle on it like every phase (her, 12 Dec 07:29: no battle-day view of its own).
   const schedule = `<div class="ts-col ts-schedule">${slider}${before}</div>`;
