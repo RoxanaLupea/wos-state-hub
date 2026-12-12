@@ -908,7 +908,9 @@ LIVE 11 Dec 19:4x: Tyrant alliance cards: the tag in the title opens the site's 
   12 Dec (on the preview): Plan and Rules tabs gone for Tyrant; the Schedule's phone edge 0.5rem (as Calendar, Fortress);
   new-version check every minute (live). Map placing built like SvS (her yes): drafts (battle_drafts part 'tyrant-map',
   added on the live database), tap a building's side or an empty spot, pick our alliance or type another state's tag;
-  circles drag. Export not built. Waiting: her check of placing on the preview.
+  circles drag. Export, frame, tools band, zoom and drag as the SvS map (one drawing, maps standard). Roster renamed
+  Line-up. Every draft named Draft 1, 2, 3 (editing standard). Waiting: her check on the preview; the dashed side outlines
+  in Edit are new (asked whether to keep them).
   Tabs decided (12 Dec): the event becomes three tabs — the battle-week tab (schedule left, instructions middle, map right;
   name not found yet: not Battle, Plan, Schedule, Briefing, Orders), Line-up (availability + the selected alliances),
   Info (chests, alliance levels and rewards, Champions' Eve trivia; Crystal Skills likely there). Then the schedule is
