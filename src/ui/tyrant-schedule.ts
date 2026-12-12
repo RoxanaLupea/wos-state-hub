@@ -189,7 +189,6 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     ` data-ts-offset="${nowMs}">${left(at - battleMinute)}</span></span>`;
   const rowsOut = [];
   // For good: the note (lit until 11:05), Securing spots (lit until 12:00), the Capital opening.
-  rowsOut.push(brow(null, line('', 'Everyone is teleported in at random.'), battleMinute >= 660 && battleMinute < 665 ? 'ts-step-current' : ''));
   rowsOut.push(brow(665, line('securing', 'Securing spots'), battleMinute >= 665 && battleMinute < 720 ? 'ts-step-current' : ''));
   rowsOut.push(brow(720, line('capital', battleMinute >= 720 ? 'Capital open' : 'Capital opens')));
   // The cycle: what is happening now, then Next and Then.
@@ -218,7 +217,11 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     `<section class="ts-phase ts-follow"><h3>Chief Chests</h3>${chests}` +
       levelNow(chestLevel) + '</section>' +
     phase(when(4, 0), 'Eve of battle', '2 days 11 h', `<div class="ts-chestline ts-chestnote"><img src="${BASE}images/items/chief-chest.png" alt=""><span>Open your Chief Chests in ${joinWords}.</span></div>`, false, 'ts-card') +
-    phase(when(6, 660), 'Battle', '7 hours', battleBody, false, 'ts-battle') +
+    // The Battle and its note are one item, lit together until 11:05 (her, 12 Dec 08:20).
+    `<section class="ts-phase ts-battle"><div class="ts-when">${when(6, 660)}</div>` +
+      `<div class="ts-battle-head${battleMinute >= 660 && battleMinute < 665 ? ' ts-step-current' : ''}"><h3>Battle<span>` +
+      `${within(6 * DAY + 660, 6 * DAY + 1080) ? left(startMinute + 6 * DAY + 1080 - nowMinute) : '7 hours'}</span></h3>` +
+      '<div class="ts-battle-note">Everyone is teleported in at random.</div></div>' + battleBody + '</section>' +
     phase(when(6, 1080), 'Rearmament', '2 days 7 h', `<div class="ts-buffs">${healingBuffs}</div>`) +
     '<div class="ts-cap">' + when(9, 60) + '</div></div>';
   // Battle day (her, 12 Dec: "on battle day we only see the battle, the view swaps"): from Sunday 00:00 until Rearmament,
