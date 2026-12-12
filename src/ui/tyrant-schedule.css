@@ -733,3 +733,4 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-guide-card .bt-rule-section li.bt-note-line { list-style: none; margin-left: -1.125rem; font-size: 0.8125rem; color: var(--text-muted); }
 /* The battle setups' titles in the same style. */
 .ts-page .ts-setups .bt-card-head h3 { font-size: 1rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--section); }
+.ts-chest-word { font-weight: 900; letter-spacing: 0.06em; color: var(--section); }

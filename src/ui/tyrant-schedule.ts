@@ -148,7 +148,8 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // The level the alliance has reached, set by the planners (her: "the R4s need to be able to set that level"); a sample
   // while there is nowhere to save it yet.
   const chestLevel = Number(map?.chestLevel ?? (typeof window !== 'undefined' ? window.TS_CHEST_LEVEL : 0)) || 0;
-  const chests = `<div class="ts-chestline"><img src="${BASE}images/items/chief-chest.png" alt=""><span>Open Chief Chests only in ${joinWords}.</span></div>`;
+  // No title of its own: CHIEF CHESTS written in capitals in the page's colour in the line itself (her, 12 Dec 19:23).
+  const chests = `<div class="ts-chestline"><img src="${BASE}images/items/chief-chest.png" alt=""><span>Open <b class="ts-chest-word">CHIEF CHESTS</b> only in ${joinWords}.</span></div>`;
   // Where level 6 was reached (dispatch or Eve of battle), set with the level by the planners; a sample until it can be saved.
   const reachedIn = typeof window !== 'undefined' ? window.TS_CHEST_REACHED : undefined;
   const levelWords = level => !level ? '' : `<div class="ts-level-now"><strong>Alliance Preparation Level ${level}</strong>` +
@@ -163,7 +164,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     // Level 6: no more chests; "Goal reached" with the level and its bonuses, kept where it was reached.
     if (reachedHere) return '<div class="ts-chestpart"><div class="ts-step-word ts-blue"><span>Goal reached</span></div>' + levelWords(6) + '</div>';
     if (chestLevel >= 6) return '';
-    return '<div class="ts-chestpart"><div class="ts-step-word ts-blue"><span>Chief Chests</span></div>' + chests + levelWords(chestLevel) + '</div>';
+    return '<div class="ts-chestpart">' + chests + levelWords(chestLevel) + '</div>';
   };
   // The Battle card (her notes of 12 Dec, 06:51 to 07:32): Capital, Spires, Escorts and Dragonite, each with its picture,
   // what it is and when it comes next; no Battle Preparation Time. Two versions while she decides (window.TS_BATTLE_VIEW):
