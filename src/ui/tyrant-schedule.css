@@ -457,3 +457,21 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
   .ts-mapside .bt-map-frame { width: 100%; }
   .ts-mapside .bt-map-frame > .ts-board, .ts-mapside .ts-board { width: 100%; height: auto; }
 }
+
+/* The Battle card (12 Dec 07:32): the four kinds, each with its picture, what it is or its status, and its next time;
+   version 1 adds what comes next and after. */
+.ts-kinds { display: flex; flex-direction: column; gap: 0.625rem; margin-top: 0.5rem; }
+.ts-kind { display: grid; grid-template-columns: 2.25rem 1fr auto; column-gap: 0.75rem; align-items: center; }
+.ts-kind > img { width: 2.25rem; height: 2.25rem; object-fit: contain; }
+.ts-kind-text strong { display: block; font-size: 0.875rem; }
+.ts-kind-text small { display: block; font-size: 0.75rem; color: var(--text-muted); }
+.ts-kind-next { text-align: right; }
+.ts-count { display: block; font-size: 0.9375rem; font-weight: 800; color: var(--section); }
+.ts-count-in { display: block; font-size: 0.75rem; color: var(--text-muted); }
+.ts-comings { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.875rem; }
+.ts-coming { display: grid; grid-template-columns: 2.75rem 1fr auto auto; column-gap: 0.75rem; align-items: baseline; }
+.ts-coming > span { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.ts-coming strong { font-size: 0.875rem; }
+.ts-coming .ts-count, .ts-coming .ts-count-in { display: inline; }
+.ts-coming-first > span, .ts-coming-first strong { color: var(--section); }
+.ts-test .info-tabs { margin: 0; border: none; }

@@ -123,6 +123,47 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // while there is nowhere to save it yet.
   const chestLevel = Number(map?.chestLevel ?? (typeof window !== 'undefined' ? window.TS_CHEST_LEVEL : 0)) || 0;
   const chests = `<div class="ts-chestline"><img src="${BASE}images/items/chief-chest.png" alt=""><span>Open Chief Chests only in ${joinWords}.</span></div>`;
+  // The Battle card (her notes of 12 Dec, 06:51 to 07:32): Capital, Spires, Escorts and Dragonite, each with its picture,
+  // what it is and when it comes next; no Battle Preparation Time. Two versions while she decides (window.TS_BATTLE_VIEW):
+  // 1, the four explained, then what comes next and after, with countdowns; 2, the four as an ongoing status, each with
+  // its countdown, the card's time on the left following the clock during the battle.
+  const battleMinute = nowMinute - startMinute - 6 * DAY;
+  const timeOf = at => String(Math.floor(at / 60)).padStart(2, '0') + ':' + String(at % 60).padStart(2, '0');
+  const SPIRE_TIMES = [720, 780, 840, 900, 960];
+  const ESCORT_TIMES = Array.from({ length: 10 }, (_, k) => 720 + 30 * k);
+  const DRAGONITE_TIMES = ESCORT_TIMES.map(at => at + 15);
+  const after = list => list.find(at => at > battleMinute);
+  const spireOpenNow = SPIRE_TIMES.find(at => battleMinute >= at && battleMinute < at + 30);
+  // Each kind's next moment: [words, minute] (minute null when nothing is left).
+  const nextOf = {
+    capital: battleMinute < 720 ? ['Opens', 720] : battleMinute < 1020 ? ['Closes', 1020] : ['Closed', null],
+    spires: spireOpenNow !== undefined ? ['Open until', spireOpenNow + 30] : after(SPIRE_TIMES) ? ['Opens', after(SPIRE_TIMES)] : ['Done', null],
+    escorts: after(ESCORT_TIMES) ? ['Next', after(ESCORT_TIMES)] : ['Done', null],
+    dragonite: after(DRAGONITE_TIMES) ? ['Next', after(DRAGONITE_TIMES)] : ['Done', null]
+  };
+  const KINDS = [['capital', pic('capital'), 'Capital', 'Open 12:00 to 17:00. The Chief who holds it longest becomes Tyrant.'],
+    ['spires', pic(ourSpire), 'Spires', 'Open every hour from 12:00, for 30 minutes. The alliance holding one gets +20%.'],
+    ['escorts', pic('frostdragon-escort'), 'Escorts', 'Every 30 minutes from 12:00. Each drops 300 Dragonite and 30,000 points.'],
+    ['dragonite', pic('dragonite-ore-large'), 'Dragonite', 'Ores every 30 minutes from 12:15. Lv. 1 holds 600, Lv. 2 holds 1,200.']];
+  const countdown = minute => minute === null ? '' : `<b class="ts-count">${timeOf(minute)}</b><small class="ts-count-in">in ${left(minute - battleMinute + 0)}</small>`;
+  const kindRow = ([key, picture, name, how], explained) => { const [words, minute] = nextOf[key];
+    return `<div class="ts-kind">${picture}<div class="ts-kind-text"><strong>${name}</strong>${explained ? `<small>${how}</small>` : `<small>${words}</small>`}</div>` +
+      `<div class="ts-kind-next">${explained ? '' : countdown(minute)}</div></div>`; };
+  // Version 1: what comes next, then the two after it, each with its time and countdown.
+  const coming = [];
+  [['capital', [720, 1020]], ['spires', SPIRE_TIMES], ['escorts', ESCORT_TIMES], ['dragonite', DRAGONITE_TIMES]].forEach(([key, times]) =>
+    times.forEach(at => { if (at > battleMinute) coming.push([at, key === 'capital' ? (at === 720 ? 'Capital opens' : 'Capital closes') :
+      key === 'spires' ? 'Spires open' : key === 'escorts' ? 'Escorts' : 'Dragonite']); }));
+  coming.sort((one, two) => one[0] - two[0]);
+  const comingTimes = Array.from(new Set(coming.map(([at]) => at))).slice(0, 3);
+  const comingRows = comingTimes.map((at, index) => `<div class="ts-coming${index === 0 ? ' ts-coming-first' : ''}"><span>${index === 0 ? 'Next' : 'Then'}</span>` +
+    `<strong>${coming.filter(([when]) => when === at).map(([, words]) => words).join(' · ')}</strong>${countdown(at)}</div>`).join('');
+  const battleV1 = '<div class="ts-kinds">' + KINDS.map(kind => kindRow(kind, true)).join('') + '</div>' +
+    (comingRows ? `<div class="ts-comings">${comingRows}</div>` : '');
+  const battleV2 = '<div class="ts-kinds">' + KINDS.map(kind => kindRow(kind, false)).join('') + '</div>';
+  const statusView = typeof window !== 'undefined' && window.TS_BATTLE_VIEW === 'status';
+  const battleNow = battleMinute >= 660 && battleMinute < 1080;
+  const battleWhen = statusView && battleNow ? `Now<br>${timeOf(battleMinute)}` : when(6, 660);
   const before = '<div class="ts-line ts-ends">' +
     // Phase texts from the game's rules (her screenshots, 11 Dec), as short as she asked (12 Dec).
     phase(when(0, 0), 'Alliance sign-up', '2 days', `<div class="ts-key">Join ${joinWords} ${reset('Tuesday')}.</div>`) +
@@ -133,7 +174,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     `<section class="ts-phase ts-follow"><h3>Chief Chests</h3>${chests}` +
       (chestLevel >= 6 ? '<div class="ts-maxed">Chests maxed: level 6 reached.</div>' : '') + levelsTrack(chestLevel) + '</section>' +
     phase(when(4, 0), 'Eve of battle', '2 days 11 h', '', false, 'ts-card') +
-    phase(when(6, 660), 'Battle', '7 hours', `<div class="ts-rows">${rows.join('')}</div>`) +
+    phase(battleWhen, 'Battle', '7 hours', statusView ? battleV2 : battleV1) +
     phase(when(6, 1080), 'Rearmament', '2 days 7 h', `<div class="ts-buffs">${healingBuffs}</div>` +
       '<div class="ts-sub">Heal back under your infirmary’s capacity before fighting again: new wounded over it die.</div>') +
     '<div class="ts-cap">' + when(9, 60) + '</div></div>';
@@ -161,6 +202,8 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const picked = typeof testMinute === 'number' ? testMinute : Math.max(630, Math.min(1080, minuteOfBattle));
   const slider = map?.admin ? `<div class="ts-test"><input type="range" min="630" max="1080" step="1" value="${picked}" data-ts-slider aria-label="Battle time">` +
     `<b data-ts-slider-clock>${typeof testMinute === 'number' ? clockOf(testMinute) : 'Now'}</b>` +
+    `<div class="info-tabs" role="tablist">${['next', 'status'].map((value, index) => `<button type="button" class="info-tab" role="tab"` +
+      ` aria-selected="${statusView === (value === 'status')}" data-ts-view="${value}">Version ${index + 1}</button>`).join('')}</div>` +
     (typeof testMinute === 'number' ? '<button type="button" class="row-word" data-ts-slider-off>Now</button>' : '') + '</div>' : '';
   // One timeline, the battle on it like every phase (her, 12 Dec 07:29: no battle-day view of its own).
   const schedule = `<div class="ts-col ts-schedule">${slider}${before}</div>`;
