@@ -144,3 +144,25 @@ map on the right if they don't fit (they may be wider).
    line needs better words; Dragonite tiles and Escorts are announced in alliance chat and found with the
    magnifying glass.
 8. The map picture is the map.
+
+## Her review of 12 Dec, 18:17 to 19:23 (each point as she said it; all built 12 Dec)
+
+- A Test box by the tabs turns on the test slider; without it the column is headed TIMELINE. Small, never a big button.
+- The timeline ends before its column so the lit card's glow and colour fade show on the right.
+- Column titles TIMELINE, INSTRUCTIONS, BATTLE SETUP in one row above the cards; the cards start at the same height.
+- One card look on the whole event: the timeline's cards. Each instruction (Allies, Securing spots, Battle, Gathering,
+  Hunting Escorts) is its own card. Instructions' Edit / Private / Publish sit on its title line.
+- The draft name shows only once a second draft is added.
+- The map: no "Where we go" title; Export in the bottom-right corner of every map, visible.
+- "Schedule" is the wrong name: the main page of the event is Overview.
+- Line-up: the last line-up shows until a new attendance starts; the new list already holds ICE (state alliance by
+  default). The threshold: words then the number, no box ("Last threshold" until sign-up ends, then "Threshold"), lined
+  up with the first alliance's card, Add beside it. Cards reach the page's bottom; no row cut in the middle.
+- Info: Battlefield under Champions' Eve. Champions' Eve written better, the levels drawn bigger; each level shows only
+  what it adds (+100%, then −10%, then +150%, then −20%, then +200% and −30%); which level gives the first she confirms.
+  Battlefield lined up, each with its picture; an icon never has its name written beside it. Rearmament with its two
+  bonuses and a better sentence. Predictions stay as they are for now.
+- Phone: three tabs, each with small tabs under it (Overview: Timeline, Instructions, Setups and map; Line-up:
+  Attendance, Line-up; Info: Champions' Eve, Prediction, Rearmament).
+- Chief Chests on the timeline: no title of its own; CHIEF CHESTS in capitals in the page's colour inside the line.
+- Dragonite: the ore picture stands in until she has the Dragonite picture.
