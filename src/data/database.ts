@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { sandboxed } from './trial-sandbox.ts';
 
 // The project address and key. Both are safe to ship inside the page: they say which
 // project to talk to, not who you are. What stops a stranger changing anything is the
@@ -17,10 +18,16 @@ const projectUrl: string = import.meta.env.VITE_SUPABASE_URL || STATE_HUB_PROJEC
 const publicKey: string = import.meta.env.VITE_SUPABASE_ANON_KEY || STATE_HUB_PUBLIC_KEY;
 
 let openConnection: SupabaseClient | null = null;
+// The trial admin's: the same connection, its writes kept in the browser (trial-sandbox.ts).
+let sandboxConnection: SupabaseClient | null = null;
 
 export function database(): SupabaseClient {
   if (!openConnection) {
     openConnection = createClient(projectUrl, publicKey);
   }
-  return openConnection;
+  return sandboxConnection ?? openConnection;
+}
+
+export function useSandbox(userId: string): void {
+  if (!sandboxConnection) sandboxConnection = sandboxed(database(), () => userId);
 }
