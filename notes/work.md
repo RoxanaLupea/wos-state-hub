@@ -14,12 +14,15 @@ in git log and notes/work-history.md (the old version of this file, kept in case
    wrong; icons: she says which go where.
 3. The Hive map: notes/pages/map.md (game rules and her plan; nothing built).
 
+On the preview, not released (12 Dec): every computer page on the 18 columns; empty pages hidden (Map, Rules except
+SvS, Plan for Tyrant); State Results as panels (State of Power 1-7, Sunfire 8-11, Tyrant 12-16); State Leaderboards
+five a line; My alliance Results (Settings sheet by event, latest Foundry cards by legion); Admin's Settings, Roles
+and Alliance requests as three cards on one page.
+
 ## Open
 
-- Molly (TOP) signed in with 217499513 (11 Dec), no roles yet: battle_manager and TOP's alliance_manager, on her yes.
-  Aina (DVL): none of her accounts linked yet. Ace (178408442): admin, done.
-- Armament and Officer Project: what notes/events/armament-and-officer-project.md holds is confirmed (her, 12 Dec).
-  Still to build: one event each, a tab per version.
+- Armament and Officer Project: one row on the calendar (her, 12 Dec, live). Runs of 11 and 13 Dec confirmed from her
+  in-game calendar (event_occurrences). Still to build: one event each, a tab per version.
 - Ice Traveler and Ice Conqueror: a pair, on one row (her, 12 Dec; ids glacial-traveller and conqueror-pack). Ice
   Traveler's 5 packs and their items: to search on the web (live: its logo, 3-5 Dec, pack 1's gems and points).
 - Trial admin (12 Dec): Discord "ice2thecore" sees all an admin sees, saves nothing (src/data/trial-sandbox.ts).
