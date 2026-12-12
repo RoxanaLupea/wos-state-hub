@@ -18,6 +18,19 @@ export function watchForNewVersion(isEditing: () => boolean): void {
   // Only a published build has a version file to compare with.
   if (!ownVersion || import.meta.env.DEV) return;
   let isNewerLive = false;
+  let newerVersion = '';
+  // The page fetched again under a new address, so no browser or server cache can hand back the old one (her, 12 Dec:
+  // "he clicks it and it's doing nothing"); the extra word is taken off the address once the new page is open.
+  const reloadFresh = () => {
+    const address = new URL(window.location.href);
+    address.searchParams.set('fresh', newerVersion || String(Date.now()));
+    window.location.replace(address.toString());
+  };
+  const opened = new URL(window.location.href);
+  if (opened.searchParams.has('fresh')) {
+    opened.searchParams.delete('fresh');
+    window.history.replaceState(window.history.state, '', opened.toString());
+  }
 
   const showNotice = () => {
     if (document.querySelector('.new-version')) return;
@@ -26,13 +39,13 @@ export function watchForNewVersion(isEditing: () => boolean): void {
     notice.innerHTML = `<span class="new-version-words">${escapeForPage('A new version is ready')}</span>` +
       `<button type="button" class="edit-button" data-reload-site>${RELOAD_ICON}` +
       '<span><span class="words">Reload</span></span></button>';
-    notice.querySelector('[data-reload-site]')?.addEventListener('click', () => window.location.reload());
+    notice.querySelector('[data-reload-site]')?.addEventListener('click', reloadFresh);
     document.body.appendChild(notice);
   };
 
   const actOnNewer = () => {
     if (!isNewerLive) return;
-    if (document.visibilityState === 'hidden' && !isEditing()) window.location.reload();
+    if (document.visibilityState === 'hidden' && !isEditing()) reloadFresh();
     else showNotice();
   };
 
@@ -45,6 +58,7 @@ export function watchForNewVersion(isEditing: () => boolean): void {
       const { version } = await answer.json() as { version?: string };
       if (version && version !== ownVersion) {
         isNewerLive = true;
+        newerVersion = version;
         actOnNewer();
       }
     } catch {
