@@ -76,7 +76,7 @@ Mistakes: 62
 
 "You're right" said: 8
 
-Mistakes: 46
+Mistakes: 49
 1. Made up tab names without checking what the game, the guides or her Discord posts call them.
 2. Spent the time on a render and waited on its build instead of pushing the fix.
 3. Invented a 0.75rem phone edge without checking the other pages (they use 0.5rem).
@@ -123,4 +123,7 @@ Mistakes: 46
 44. Left her explanation of the Alliance Preparation Levels (each level shows only what it adds) out of the first rework (18:24).
 45. Gave Tyrant three card styles on one page and Instructions a title inside its card, out of line with the others (18:24).
 46. Showed Tyrant without its pictures at first (the render's images folder was not copied) (17:55).
+47. Kept Line-up's "Last qualified / This time" row and "+ Alliance" though she had decided on 11 Dec to drop them (18:28).
+48. Still drew the instructions in a style other than the timeline's cards after she asked for one card look (18:28).
+49. Wrote "Dragonite" beside its picture (18:29).
 
