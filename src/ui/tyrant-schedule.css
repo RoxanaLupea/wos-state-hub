@@ -431,3 +431,9 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
   /* On a phone each bonus's picture sits above its value, so six levels fit. */
   .ts-track .ts-lv-bonus { flex-direction: column; gap: 0.125rem; font-size: 0.6875rem; }
 }
+
+/* Battle day's announcement at the top: what comes next and in how long (new element, her idea 12 Dec). */
+.ts-announce { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 0 0 0.875rem 4.75rem;
+  padding: 0.625rem 1rem; border-radius: 0.75rem; background: color-mix(in srgb, var(--section) 16%, rgba(255,255,255,0.04)); }
+.ts-announce b { font-size: 0.9375rem; font-weight: 800; }
+.ts-announce span { font-size: 0.9375rem; font-weight: 800; color: var(--section); }

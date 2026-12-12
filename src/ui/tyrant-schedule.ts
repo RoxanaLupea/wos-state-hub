@@ -45,6 +45,9 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // Each phase's window, in minutes after the start (the game's hours: 48, 48, 59, 7, 55).
   const PHASE_WINDOWS = { 'Alliance sign-up': [0, 2 * DAY], 'Combatant dispatch': [2 * DAY, 4 * DAY],
     'Eve of battle': [4 * DAY, 6 * DAY + 660], 'Battle': [6 * DAY + 660, 6 * DAY + 1080], 'Rearmament': [6 * DAY + 1080, 9 * DAY + 60] };
+  // Time left, short: "1d 4h", "3h 12m", "12m".
+  const left = minutes => { const days = Math.floor(minutes / DAY), hours = Math.floor(minutes % DAY / 60), mins = minutes % 60;
+    return days ? `${days}d ${hours}h` : hours ? `${hours}h ${mins}m` : `${mins}m`; };
   // A battle step is lit from its time until the next step's.
   const stepNow = time => {
     const [hour, minute] = time.split(':').map(Number);
@@ -62,6 +65,8 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const wrong = '<svg class="ts-wrong" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
   const phase = (when, name, length, body, now = false, extra = '', more = '') => {
     const window = PHASE_WINDOWS[name]; if (window && within(window[0], window[1])) now = true;
+    // Started: a countdown to its end in place of its length (Eve of battle's end is the battle's start).
+    if (window && within(window[0], window[1])) length = left(startMinute + window[1] - nowMinute);
     return `<section class="ts-phase${now ? ' ts-now' : ''} ${extra}${body || more ? '' : ' ts-bare'}"><div class="ts-when">${when}</div>` +
       `<h3>${name}${length ? `<span>${length}</span>` : ''}${more ? chevron : ''}</h3>${body}${more ? `<div class="ts-more">${more}</div>` : ''}</section>`; };
   const glyph = path => `<span class="ts-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`;
@@ -112,7 +117,25 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     phase(when(6, 1080), 'Rearmament', '2 days 7 h', `<div class="ts-buffs">${healingBuffs}</div>` +
       '<div class="ts-sub">Heal back under your infirmary’s capacity before fighting again: new wounded over it die.</div>') +
     '<div class="ts-cap">' + when(9, 60) + '</div></div>';
-  const schedule = `<div class="ts-col ts-schedule">${before}</div>`;
+  // Battle day (her, 12 Dec: "on battle day we only see the battle, the view swaps"): from Sunday 00:00 until Rearmament,
+  // a timeline of the battle alone, a card per time, the current one lit, with the Escorts and the Dragonite.
+  const battleDay = within(6 * DAY, 6 * DAY + 1080);
+  const moments = [[660, [item(enter, 'Battle Preparation Time', 'No teleport, attack, scout or garrison')]], [665, [item(move, 'Preparation Time ends')]],
+    [720, [item(pic('capital'), 'Capital opens'), spireOpen(1), escorts()]], [735, [dragonite()]], [750, [escorts()]], [765, [dragonite()]]];
+  for (let hour = 13; hour <= 16; hour++) moments.push([hour * 60, [spireOpen(hour - 11), escorts()]], [hour * 60 + 15, [dragonite()]],
+    [hour * 60 + 30, [escorts()]], [hour * 60 + 45, [dragonite()]]);
+  moments.push([1020, [item(pic('capital'), 'Capital closes', 'No more Crystal Skills')]]);
+  const clockOf = at => String(Math.floor(at / 60)).padStart(2, '0') + ':' + String(at % 60).padStart(2, '0');
+  // At the top, what comes next and in how long ("Dragonite available in 2 minutes", her, 12 Dec).
+  const minuteOfBattle = nowMinute - startMinute - 6 * DAY;
+  const next = moments.find(([at]) => at > minuteOfBattle);
+  const NEXT_WORDS = { 660: 'Battle Preparation Time', 665: 'Preparation Time ends', 720: 'Capital and Spires open', 1020: 'Capital closes' };
+  const nextWords = next ? (NEXT_WORDS[next[0]] ?? (next[0] % 60 === 0 ? 'Spires open' : next[0] % 30 === 0 ? 'Escorts available' : 'Dragonite available')) : '';
+  const announce = next ? `<div class="ts-announce"><b>${nextWords}</b><span>in ${left(next[0] - minuteOfBattle)}</span></div>` : '';
+  const battleLine = announce + '<div class="ts-line ts-ends">' +
+    phase(when(6, 660), 'Battle', '7 hours', '') + moments.map(([at, items]) => step(clockOf(at), items.join(''))).join('') +
+    '<div class="ts-cap">' + when(6, 1080) + '</div></div>';
+  const schedule = `<div class="ts-col ts-schedule">${battleDay ? battleLine : before}</div>`;
   const POINTS_LIST = '<details class="ts-part ts-points"><summary><span class="ts-part-name">How to get points' + chevron + '</span></summary>' +
         [['Gather 1,000 Meat in the Wilderness', '1'], ['Gather 1,000 Wood in the Wilderness', '1'], ['Gather 200 Coal in the Wilderness', '1'],
          ['Gather 50 Iron in the Wilderness', '1'], ...[1, 1, 2, 3, 4, 7, 10, 14, 18, 24, 30].map((points, level) => [`Train 1 Lv. ${level + 1} Troop`, String(points)])]
