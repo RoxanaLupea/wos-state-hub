@@ -605,3 +605,5 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 /* Tapped low or on the right: the pick opens upward or leftward, inside the map's frame. */
 .ts-map-pick.up .bt-pick { top: auto; bottom: 0.25rem; }
 .ts-map-pick.leftward .bt-pick { left: auto; right: 0; }
+/* The instructions take the column's whole height, so their draft list never gets cut when they are short (her, 12 Dec 14:31). */
+@media (min-width: 1000px) { .ts-page > .ts-guide { align-self: stretch; } }
