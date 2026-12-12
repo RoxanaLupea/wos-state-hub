@@ -462,7 +462,9 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
       : '<div class="ts-colhead">Instructions</div>') + '</div>';
   // Column titles in one row, the cards under them starting at the same height (her, 12 Dec 18:24): Timeline, Instructions,
   // Battle setup.
-  const setups = '<div class="ts-colhead">Battle setup</div>' +
+  // The same draft's bar on Battle setup too (her, 12 Dec: "I don't even have an edit button"): Attack and Defence are
+  // edited with the instructions, and on the phone the Setups tab shows no Instructions head.
+  const setups = `<div class="ts-colhead">Battle setup${map?.plan?.bar ?? ''}</div>` +
     (map?.plan?.setups ? `<div class="bt-page ts-setups${map.plan.editing ? ' editing' : ''}">${map.plan.setups}</div>` : '');
   // Attack and Defence at the top of the map's column, above the map (her, 12 Dec 14:35).
   const [shown, tabs] = phoneTabs('overview', [['timeline', 'Timeline'], ['instructions', 'Instructions'], ['map', 'Setups and map']]);
