@@ -119,19 +119,19 @@ export function firstTyrantPlanEntries(): [string, unknown][] {
   return [
     // Her points, each its own item with an icon, a title and its points (her, 12 Dec 13:30 and 14:42: "it has an icon,
     // it has a title, and it has points"), in her post's words with her changes; Rally leads and Joiners are the cards.
-    ['section:' + newId(), { order: 0, icon: 'location', title: 'Target', text: 'Health Spire, South' }],
-    ['section:' + newId(), { order: 1, icon: 'global', title: 'Allies', text: '1016 | 1008 | 954 | 967' }],
-    ['section:' + newId(), { order: 2, icon: 'defence', title: 'Securing spots, 11:00 to 12:00 UTC', text: [
-      'Enter the battlefield as soon as possible.',
-      'Teleporting starts at 11:05: aim for the first 3 rows.',
-      'If you didn\'t get a spot there in the first seconds, immediately try to secure any close spot.',
+    // The goal first (her, 14:48: "The goal has to be way higher").
+    ['section:' + newId(), { order: 0, icon: 'attack', title: 'Goal', text: 'Secure a Spire.' }],
+    ['section:' + newId(), { order: 1, icon: 'location', title: 'Target', text: 'Health Spire, South' }],
+    ['section:' + newId(), { order: 2, icon: 'global', title: 'Allies', text: '1016 | 1008 | 954 | 967' }],
+    // Her 13:30 decision: enter as soon as possible, teleporting from 11:05, the rest of her text as it is.
+    ['section:' + newId(), { order: 3, icon: 'defence', title: 'Securing spots, 11:00 to 12:00 UTC', text: [
+      'Enter the battlefield as soon as possible. Teleporting starts at 11:05.',
+      'Aim for the first 3 rows. If you didn\'t get a spot there in the first seconds, immediately try to secure any close spot.',
       'Reinforce people around you, let us know if you are being attacked.',
-      'Please be online, available either in voice call or chat.',
-      'We will shuffle spots a lot, so our leads are as close to the spire as possible, with room for as many people as possible.'].join('\n') }],
-    ['section:' + newId(), { order: 3, icon: 'battle', title: 'Battle, 12:00 UTC', text: [
+      'Be online, available in voice call or chat: we will shuffle spots so our leads are as close to the spire as possible and make room for as many people as possible.'].join('\n') }],
+    ['section:' + newId(), { order: 4, icon: 'battle', title: 'Battle, 12:00 UTC', text: [
       'Send full T12 with the highest kills to the rally lead that has pets active.',
       'Pet schedule: Twisty › Richie › TIF.'].join('\n') }],
-    ['section:' + newId(), { order: 4, icon: 'attack', title: 'Goal', text: 'Secure a Spire.' }],
     ['section:' + newId(), { order: 5, icon: 'dragonite', title: 'Gathering & hunting', text: [
       'Extremely important.',
       'Use a gathering speed buff.',
@@ -140,10 +140,9 @@ export function firstTyrantPlanEntries(): [string, unknown][] {
     ['section:' + newId(), { order: 6, icon: 'escort', title: 'Dragonite tiles & Escorts', text: [
       'Announced in the alliance chat.',
       'The search button (magnifying glass) shows when the next round is available.'].join('\n') }],
-    ['setup:' + newId(), { order: 0, title: 'Attack', note: 'Join with Norah if you can, otherwise one of the others. More than 1 Norah is OK, so if you have her send her. ' +
-      'Rally leads: Magnus/Gregory | Mia | Hendrick/Blanchette.',
+    ['setup:' + newId(), { order: 0, title: 'Attack', note: '',
       formations: [formation([50, 1, 49], ['magnus', 'mia', 'hendrik'], [['norah', ''], ['seo-yoon', ''], ['jessie', ''], ['gwen', 'hendrik']])] }],
-    ['setup:' + newId(), { order: 1, title: 'Defence', note: 'When a Spire is held and defended.',
+    ['setup:' + newId(), { order: 1, title: 'Defence', note: '',
       formations: [formation([60, 40, 0], ['', '', ''], [['renee', ''], ['patrick', '']])] }]
   ];
 }
