@@ -6646,10 +6646,13 @@ function startListening(): void {
     document.addEventListener('input', event => {
       const slider = event.target instanceof HTMLInputElement && event.target.matches('[data-ts-slider]') ? event.target : null;
       const clock = slider?.parentElement?.querySelector('[data-ts-slider-clock]');
-      if (slider && clock) { const at = Number(slider.value); clock.textContent = String(Math.floor(at / 60)).padStart(2, '0') + ':' + String(at % 60).padStart(2, '0'); }
+      if (slider && clock) clock.textContent = (slider.dataset.tsWords ?? '').split(',')[Number(slider.value)] ?? '';
     });
     document.addEventListener('change', event => {
-      if (event.target instanceof HTMLInputElement && event.target.matches('[data-ts-slider]')) { (window as any).TS_TEST_MINUTE = Number(event.target.value); draw(); }
+      if (event.target instanceof HTMLInputElement && event.target.matches('[data-ts-slider]')) {
+        // The step picked, as minutes after the event's start.
+        (window as any).TS_TEST_MINUTE = Number((event.target.dataset.tsSteps ?? '').split(',')[Number(event.target.value)]); draw();
+      }
     });
     document.addEventListener('click', event => {
       const target = event.target instanceof Element ? event.target : null;
