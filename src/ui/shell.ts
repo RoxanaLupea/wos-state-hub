@@ -21,6 +21,8 @@ export interface SubPage {
   phoneOnly?: boolean;
   // A page a guest (not signed in) sees too.
   forGuests?: boolean;
+  // A page a player of the state sees without seeing the planning (under 100M power or furnace 30; her, 13 Dec).
+  forLimited?: boolean;
 }
 export interface Page {
   id: string;
@@ -32,6 +34,8 @@ export interface Page {
   pages: SubPage[];
   // A section a guest (not signed in) sees too, with only its pages marked forGuests.
   forGuests?: boolean;
+  // A section a player who does not see the planning sees, with only its pages marked forGuests or forLimited.
+  forLimited?: boolean;
 }
 
 // The big sections, in the order they sit in the top bar. The event section is named
@@ -55,7 +59,8 @@ export const PAGES: Page[] = [
     ]
   },
   {
-    id: 'event', label: 'Event', pages: [
+    // Without the planning (her, 13 Dec 04:01): Frostdragon Tyrant's timeline and Info, and the SvS Rules.
+    id: 'event', label: 'Event', forLimited: true, pages: [
       // The two states' leaderboards side by side, first while it is SvS (Roxanne, 29 Nov: "I want a page under svs tab
       // called side by side", then "Put the side by side first").
       { id: 'side-by-side', label: 'Side by side', onlyFor: 'svs' },
@@ -64,30 +69,31 @@ export const PAGES: Page[] = [
       // SvS's Battle: Attendance, the Plan and its formations in one sliding row (Roxanne, 10 Dec: "i don't want 4 pages").
       { id: 'battle', label: 'Battle', onlyFor: 'svs' },
       // Frostdragon Tyrant's Schedule, its first page (her, 11 Dec: the whole event on one timeline).
-      { id: 'schedule', label: 'Overview', onlyFor: 'tyrant' },
+      { id: 'schedule', label: 'Overview', onlyFor: 'tyrant', forLimited: true },
       { id: 'availability', label: 'Availability', notFor: ['svs', 'tyrant'] },
       { id: 'roster', label: 'Line-up', notFor: 'svs' },
       // Frostdragon Tyrant's facts: chests, levels, trivia, Crystal Skills, the battlefield (her, 12 Dec).
-      { id: 'tyrant-info', label: 'Info', onlyFor: 'tyrant' },
+      { id: 'tyrant-info', label: 'Info', onlyFor: 'tyrant', forLimited: true },
       // Not for Frostdragon Tyrant (her, 12 Dec: they have nothing to do with it).
       { id: 'plan', label: 'Plan', notFor: ['svs', 'tyrant'] },
       // The SvS rules and the castle map, named Rules (her, 3 Dec: "you moved rules away from the battle map when I
       // only said that should be named differently ... Let's make it at rules, and the location is there too for now").
       // Only SvS has a Rules page built; for the others it would be empty (her, 12 Dec: no pages without content).
-      { id: 'battle-map', label: 'Rules', onlyFor: 'svs' }
+      { id: 'battle-map', label: 'Rules', onlyFor: 'svs', forLimited: true }
     ]
   },
   // The state at a glance, and its leaderboards (Roxanne, 29 Nov).
   { id: 'state', label: 'State', forGuests: true,
-    pages: [{ id: 'overview', label: 'Alliances', forGuests: true }, { id: 'results', label: 'Results' },
+    pages: [{ id: 'overview', label: 'Alliances', forGuests: true }, { id: 'results', label: 'Results', forLimited: true },
       { id: 'leaderboards', label: 'Leaderboards' }] },
   {
     // The alliance's own pages (Roxanne, 3 Dec): Times is its card (logo, name, leader, event times), Members its
     // members as cards. Academies and Opponents are hidden for now, not deleted ("just hide it for now ... Ask me
     // about both later").
-    id: 'alliance', label: 'My alliance', pages: [
-      { id: 'times', label: 'Times' },
-      { id: 'members', label: 'Members' },
+    // Without the planning: Times and Members (her, 13 Dec 04:01).
+    id: 'alliance', label: 'My alliance', forLimited: true, pages: [
+      { id: 'times', label: 'Times', forLimited: true },
+      { id: 'members', label: 'Members', forLimited: true },
       // { id: 'academies', label: 'Academies' },
       { id: 'results', label: 'Results' }
       // { id: 'opponents', label: 'Opponents' }
@@ -120,16 +126,16 @@ export const ADMIN_PAGE: Page = {
 // the live site (Roxanne, 8 Dec). The live site never shows the mark.
 export const isPreview = (import.meta.env?.BASE_URL ?? '/') !== '/';
 
-export function shownSubPages(page: Page, eventTypeId: string | null, isAdmin = true, isGuest = false): SubPage[] {
+export function shownSubPages(page: Page, eventTypeId: string | null, isAdmin = true, isGuest = false, isLimited = false): SubPage[] {
   return page.pages.filter(sub => (!sub.onlyFor || sub.onlyFor === eventTypeId) && (!sub.notFor || ![sub.notFor].flat().includes(eventTypeId ?? '')) &&
-    (!sub.adminOnly || isAdmin) && (!isGuest || Boolean(sub.forGuests)));
+    (!sub.adminOnly || isAdmin) && (!isGuest || Boolean(sub.forGuests)) && (!isLimited || Boolean(sub.forGuests || sub.forLimited)));
 }
 
 // The sections in the top bar: a guest gets only those marked forGuests.
-// The Event section only for those who see the planning (her, 13 Dec: under 100M power or furnace 30 "they should not
-// see event planning").
-export function shownSections(isGuest: boolean, seesPlanning = true): Page[] {
-  return (isGuest ? PAGES.filter(page => page.forGuests) : PAGES).filter(page => seesPlanning || page.id !== 'event');
+// A player who does not see the planning (under 100M power or furnace 30; her, 13 Dec) gets the sections marked
+// forGuests or forLimited.
+export function shownSections(isGuest: boolean, isLimited = false): Page[] {
+  return isGuest ? PAGES.filter(page => page.forGuests) : isLimited ? PAGES.filter(page => page.forGuests || page.forLimited) : PAGES;
 }
 
 // Whether a guest may open this section and page (an empty page id is the section's first page).
@@ -138,6 +144,14 @@ export function guestMayOpen(pageId: string, subPageId: string): boolean {
   const page = PAGES.find(one => one.id === pageId);
   if (!page?.forGuests) return false;
   return !subPageId || page.pages.length === 0 || page.pages.some(sub => sub.id === subPageId && sub.forGuests);
+}
+
+// The same for a player who does not see the planning.
+export function limitedMayOpen(pageId: string, subPageId: string): boolean {
+  if (pageId === 'player') return true;
+  const page = PAGES.find(one => one.id === pageId);
+  if (!page?.forGuests && !page?.forLimited) return false;
+  return !subPageId || page.pages.length === 0 || page.pages.some(sub => sub.id === subPageId && (sub.forGuests || sub.forLimited));
 }
 
 export function pageById(id: string): Page | undefined {
@@ -177,7 +191,8 @@ export interface TopBarOptions {
   adminTab?: boolean;
   // Not signed in: only the sections a guest sees.
   isGuest?: boolean;
-  seesPlanning?: boolean;
+  // A player who does not see the planning.
+  isLimited?: boolean;
   // The logo of the alliance My alliance shows, a picture's address, or null when it has none.
   allianceLogo?: string | null;
 }
@@ -237,7 +252,7 @@ function openTab(page: Page, options: TopBarOptions): string {
 }
 
 export function topBar(options: TopBarOptions): string {
-  const sections = shownSections(Boolean(options.isGuest), options.seesPlanning !== false);
+  const sections = shownSections(Boolean(options.isGuest), Boolean(options.isLimited));
   const tabs = (options.adminTab ? sections.concat(ADMIN_PAGE) : sections).map(page => {
     if (page.id === 'event' && options.eventChoices?.length) {
       return options.eventChoices.map(choice => {
@@ -282,10 +297,10 @@ export function topBar(options: TopBarOptions): string {
 // the band above, so the row does not repeat them.
 // A tab can carry what it shows in its label (Fortress: "Phase 6", "Season 16"), passed by the page's id.
 export function sectionNav(pageId: string, openSubPage: string, controls = '', eventTypeId: string | null = null,
-  isAdmin = true, isGuest = false, labels: Record<string, string> = {}): string {
+  isAdmin = true, isGuest = false, labels: Record<string, string> = {}, isLimited = false): string {
   const page = pageById(pageId);
   if (!page || page.pages.length === 0) return '';
-  const pages = shownSubPages(page, eventTypeId, isAdmin, isGuest);
+  const pages = shownSubPages(page, eventTypeId, isAdmin, isGuest, isLimited);
   if (pages.length === 0) return '';
   // With no page named, the first one is the open one.
   const openId = openSubPage || pages[0].id;

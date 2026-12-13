@@ -123,7 +123,7 @@ import {
 } from './ui/working-pages.ts';
 import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.ts';
 import { evenColour } from './ui/even-colour.ts';
-import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, pageById, isPreview, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
+import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, limitedMayOpen, pageById, isPreview, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
 import { previewSample } from './data/preview-sample.ts';
 import { pagePlan } from './ui/page-plan.ts';
 import { battleCarries, battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, warmBattle, svsPlanMarkup, svsPlanBarMarkup, tyrantMapMarkup, tyrantPlanMarkup, type BattleContext } from './ui/battle-planning.ts';
@@ -1052,7 +1052,7 @@ function fortressBoardMarkup(): string {
         ? fortAssignments.filter(one => one.season === place.season && one.phase === place.phase - 1)
         : [],
       // With no plan published for the season, the rewards only, no empty pills (Roxanne, 8 Dec).
-      showsAlliances: !seesAsGuest(person) && fortAssignments.some(one => one.season === place.season),
+      showsAlliances: !seesAsGuest(person) && !limitedView() && fortAssignments.some(one => one.season === place.season),
       isPlayedPhase: battleDay === playedDay, isSide, weekText: dayRangeText(battleDay - fortRunDays + 1, battleDay)
     });
   };
@@ -1079,7 +1079,7 @@ function fortressBoardMarkup(): string {
   // The leads' buffs for the picked phase sit in the side panel; with none to move the phases sit in the middle alone
   // (Roxanne, 8 Dec: "there will be phases where no leads have to move and the we display the phase centered").
   const pickedPlace = fortPlaceOf(pickedDay);
-  const leads = seesAsGuest(person) ? '' : leadBuffsCard({
+  const leads = seesAsGuest(person) || limitedView() ? '' : leadBuffsCard({
     phase: pickedPlace.phase, battleDay: pickedDay, leads: rallyLeads, players: statePlayers(), now: Date.now(),
     assignments: fortAssignments.filter(one => one.season === pickedPlace.season && one.phase === pickedPlace.phase)
   });
@@ -1508,7 +1508,7 @@ function fortressSeasonMarkup(): string {
   const played = fortPlaceOf(playedDay);
   const assignments = fortAssignments.filter(one => one.season === place.season);
   // With no plan published for the season, only each fort's reward shows: no empty pills, no totals (Roxanne, 8 Dec).
-  const showsAlliances = !seesAsGuest(person) && assignments.length > 0;
+  const showsAlliances = !seesAsGuest(person) && !limitedView() && assignments.length > 0;
   // Season and Rewards are one tab (Roxanne, 7 Dec): side by side on a computer, one under the other on a phone. The
   // totals are not shown to guests.
   const options = {
@@ -1540,7 +1540,7 @@ function fortressSeasonMarkup(): string {
     return seasonPlanPage({
       ...options, seasonNumber: shown, seasonStart, pencil: fortPlansBar(current),
       playedPhase: played.season === shown ? played.phase : null,
-      showsAlliances: !seesAsGuest(person) && (Boolean(open) || fortAssignments.some(one => one.season === shown)),
+      showsAlliances: !seesAsGuest(person) && !limitedView() && (Boolean(open) || fortAssignments.some(one => one.season === shown)),
       assignments: open ? draftAssignments(open, shown)
         : fortAssignments.filter(one => one.season === shown)
           .map(one => fortPlans.planning
@@ -1769,7 +1769,7 @@ function leaderboardsMarkup(mode: BoardsMode): string {
 function openSubPageId(): string {
   if (view.openSubPage) return view.openSubPage;
   const page = pageById(view.openPage);
-  return page ? shownSubPages(page, currentEventTypeId(), isAdmin(person), seesAsGuest(person))[0]?.id ?? '' : '';
+  return page ? shownSubPages(page, currentEventTypeId(), isAdmin(person), seesAsGuest(person), limitedView())[0]?.id ?? '' : '';
 }
 
 // The open leaderboards page's own filter.
@@ -2280,7 +2280,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
   if (key === 'event|roster') return currentEventTypeId() === 'tyrant' ? tyrantRosterMarkup() : rosterPage(workContext());
   // The phone's small tabs under each page's tabs (her, 12 Dec): which one is open.
   const tyrantPhoneTabs = () => ({ overview: workChoices.get('ts-phone-overview') ?? '', info: workChoices.get('ts-phone-info') ?? '' });
-  if (key === 'event|schedule') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'all', { ...tyrantMap(run), phoneTab: tyrantPhoneTabs() }) : ''; }
+  if (key === 'event|schedule') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'all', limitedView() ? { timelineOnly: true } : { ...tyrantMap(run), phoneTab: tyrantPhoneTabs() }) : ''; }
   if (key === 'event|tyrant-info') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'info', { ...tyrantMap(run), phoneTab: tyrantPhoneTabs() }) : ''; }
   if (key === 'event|tyrant-map') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'map', tyrantMap(run)) : ''; }
   if (key === 'event|plan') return planPage(workContext());
@@ -2661,7 +2661,7 @@ function openSection(pageId: string): void {
   view.openPage = pageId;
   const kept = view.openSubPages.get(pageId) ?? '';
   const page = pageById(pageId);
-  view.openSubPage = kept && page && shownSubPages(page, currentEventTypeId(), isAdmin(person), seesAsGuest(person)).some(sub => sub.id === kept)
+  view.openSubPage = kept && page && shownSubPages(page, currentEventTypeId(), isAdmin(person), seesAsGuest(person), limitedView()).some(sub => sub.id === kept)
     ? kept : '';
 }
 
@@ -3225,8 +3225,11 @@ function drawPage(app: HTMLElement): void {
     if (guestMayOpen(view.openPage, '')) view.openSubPage = '';
     else { view.openPage = 'calendar'; view.openSubPage = ''; }
   }
-  // No event planning under 100M power and furnace 30 (her, 13 Dec): the Event section goes to the calendar.
-  if (view.openPage === 'event' && !seesPlanning()) { view.openPage = 'calendar'; view.openSubPage = ''; }
+  // Without the planning (under 100M power or furnace 30; her, 13 Dec) the same for the pages not shown to them.
+  if (limitedView() && !limitedMayOpen(view.openPage, view.openSubPage)) {
+    if (limitedMayOpen(view.openPage, '')) view.openSubPage = '';
+    else { view.openPage = 'calendar'; view.openSubPage = ''; }
+  }
   const range = viewRange();
   if (person) readGameDataOfMyAccounts();
   // The alliance of the account the player is on becomes "my alliance" once the game
@@ -3260,7 +3263,7 @@ function drawPage(app: HTMLElement): void {
       : undefined,
     adminTab: comparesStates(person),
     isGuest: seesAsGuest(person),
-    seesPlanning: seesPlanning(),
+    isLimited: limitedView(),
     allianceLogo: myAlliance ? allianceLogoOf(myAlliance.tag) || (mainOfMine ? allianceLogoOf(mainOfMine.tag) : '') : null
   });
   // The open section's colour goes on the page's root, so the band, the page and any
@@ -3327,7 +3330,7 @@ function drawPage(app: HTMLElement): void {
     app.innerHTML = bar +
       `<main class="page" data-section="${view.openPage}">` +
       `${sectionNav(view.openPage, shownTab(view.openPage, subPage), pageControls(view.openPage, subPage), currentEventTypeId(),
-        isAdmin(person), seesAsGuest(person), view.openPage === 'fortress' ? fortressTabLabels() : {})}` +
+        isAdmin(person), seesAsGuest(person), view.openPage === 'fortress' ? fortressTabLabels() : {}, limitedView())}` +
       `${built || pagePlan(view.openPage, subPage)}</main>`;
     if (typing) {
       const box = Array.from(app.querySelectorAll<HTMLInputElement>(`[data-compare-state="${typing.index}"]`))
@@ -3470,7 +3473,7 @@ function showEvent(eventTypeId: string | null): void {
   view.viewedEventTypeId = eventTypeId;
   view.editing = null;
   const page = pageById('event');
-  if (page && !shownSubPages(page, currentEventTypeId(), isAdmin(person), seesAsGuest(person)).some(sub => sub.id === view.openSubPage)) {
+  if (page && !shownSubPages(page, currentEventTypeId(), isAdmin(person), seesAsGuest(person), limitedView()).some(sub => sub.id === view.openSubPage)) {
     view.openSubPage = '';
   }
 }
@@ -5037,6 +5040,10 @@ function barAccountOf(row: Row): BarAccount {
 // accounts' game data has been read, nothing is hidden.
 const PLANNING_MIN_POWER = 100_000_000;
 const PLANNING_MIN_FURNACE = 30;
+// A player of the state who does not see the planning.
+function limitedView(): boolean {
+  return !seesAsGuest(person) && !seesPlanning();
+}
 function seesPlanning(): boolean {
   if (!person || isAdmin(person)) return true;
   const mine = (rowsOf('game_accounts') ?? []).filter(one => one.owner_id === person?.userId);

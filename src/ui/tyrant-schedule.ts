@@ -467,6 +467,8 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const setups = `<div class="ts-colhead">Battle setup${map?.plan?.bar ?? ''}</div>` +
     (map?.plan?.setups ? `<div class="bt-page ts-setups${map.plan.editing ? ' editing' : ''}">${map.plan.setups}</div>` : '');
   // Attack and Defence at the top of the map's column, above the map (her, 12 Dec 14:35).
+  // Without the planning only the timeline (her, 13 Dec 04:01).
+  if (map?.timelineOnly) return `<div class="ts-page ts-timeline-only" data-phone-tab="timeline">${schedule}</div>`;
   const [shown, tabs] = phoneTabs('overview', [['timeline', 'Timeline'], ['instructions', 'Instructions'], ['map', 'Setups and map']]);
   const page = tabs + `<div class="ts-page" data-phone-tab="${shown}">${schedule}${instructions}<div class="ts-col ts-sidecol ts-mapside">${setups}${mapCol}</div>`;
   return page;
