@@ -115,3 +115,11 @@ Championship Badge. Prestige Rewards show only in the Ultimate tier.
 - "Win glory with your allies!" Rewards shown: four items, each 14 day(s), the same as the
   site's Prestige Rewards (Knight of the Watch, Knight of Conquest, Knight's Glory avatar frame
   and nameplate).
+
+## DVL, week of Mon 7 Dec 2026 (results id 131)
+Source: Roxanne's screenshots of Group Ranking and Schedule rounds 1-5, sent 14 Dec 2026 00:44 (screenshots branch,
+alliance-championship/2026-12-07/). Week taken as the last finished one (7-11 Dec): her screenshots do not show the
+date. Group rank 1st; DVL won every round 2:1 (R1 #1490 GOM, R2 #1277 ROU, R3 #1276 OLD, R4 #1305 GBC, R5 #1438 JAS).
+Ranking: DVL 15 pts 10 flags 234 defeated; ROU 12/10/240; GOM 6/7/221; GBC 6/6/190; OLD 3/6/183; JAS 3/6/143.
+The game shows only each round's score, not which lane was won: lanes are saved as won, won, lost in that order.
+Championship stars left as saved (Ultimate, 5); not raised for this rank.
