@@ -139,3 +139,4 @@ Mistakes: 50
 60. Told her Foundry long and short were established when she had approved neither version (13 Dec 18:59).
 61. Asked whether to move the Showdown start back when the saved runs already showed the event ran on those dates (13 Dec 19:15).
 62. Said Foundry has no Timeline; the whole Foundry event has one (registration, voting, battle), only one alliance's legion page has none; and kept 'from 14:00' in that head (13 Dec 19:20).
+63. Asked to show My alliance › Results as it is, built a Showdown section on it first instead of showing the page (13 Dec 19:25).
