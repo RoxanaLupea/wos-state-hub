@@ -189,7 +189,10 @@ saved to results (event foundry, alliance dvl) with result_opponents (state, tag
 opponent_name, opponent_legion, our_points, their_points, members_count, their_members_count, battle_mvp
 ([tag]name, the tag from the MVP band's colour: blue DVL, red the opponent), source.
 - Not on the record: 2026-04-05 14:00, 2025-10-19 14:00, 2024-12-29 14:00 (one legion that day).
-- DVL's legions were not always at the same hour: Legion 1 or 2 played at 14:00 or 19:00 UTC, changing over time.
+- DVL's legions were not always at the same hour. The schedules say Legion 1 14:00, Legion 2 19:00 (true on 13 Dec 2026,
+  her). On 33 past dates the record shows Legion 1 at 19:00 and Legion 2 at 14:00; each is saved as that date's own
+  time (event_occurrences, 13 Dec 2026, her yes): 2025-01-12, 2025-06-15, 2025-07-13 to 2025-08-24, 2025-10-05,
+  2025-11-30 to 2026-03-22, 2026-04-19 to 2026-11-29.
 - MVP names read with decorations as shown; 2025-07-13 Legion 2's MVP (TKG) has symbols that could not be read
   for certain and is saved as ゆキMKC.
 - Foundry start moved back: s-foundry first_date 2024-12-23, d-dvl-foundry-1/2 first_date 2024-12-29.
