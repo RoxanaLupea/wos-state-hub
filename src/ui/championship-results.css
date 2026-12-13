@@ -52,3 +52,7 @@ button.ac-lane::after { content: ''; position: absolute; inset: -9px 0; }
 .add-results-top span { font-size: 0.59375rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
 /* A round's flags take only the room they need, so the opponent's name fits between them. */
 .ac-round .svs-day-values > span:first-child, .ac-round .svs-day-values > span:last-child { min-width: 1.75rem; flex: none; }
+/* The game's WIN with its stars beside the winning side's flags (her, 14 Dec 01:18). */
+.ac-round .svs-day-values > span:has(.ac-win) { display: inline-flex; align-items: center; gap: 0.25rem; }
+.ac-round .svs-day-values > span:last-child:has(.ac-win) { justify-content: flex-end; }
+.ac-round .ac-win { display: block; height: 1.125rem; width: auto; }

@@ -7,6 +7,7 @@
 // the rows are sorted on save.
 import { escapeForPage } from './escape.ts';
 import './championship-results.css';
+import { imageUrl } from './event-icon.ts';
 
 export const CHAMPIONSHIP_EDIT_FORM_ID = 'championship-result';
 export const CHAMPIONSHIP_ROUND_COUNT = 5;
@@ -131,10 +132,13 @@ function roundRow(round: ChampionshipRound, isEditing: boolean): string {
   const hidden = isEditing ? `<input type="hidden" name="detail_round${round.number}_lanes" value="${round.lanes}">` +
     `<input type="hidden" name="detail_round${round.number}_ours" value="${ours}">` +
     `<input type="hidden" name="detail_round${round.number}_theirs" value="${theirs}">` : '';
+  // Drawn: the game's WIN with its stars on the side that won the round, and no lane bars: the game shows only the
+  // round's score, not which lanes were won (her, 14 Dec 00:48-01:18). While adding, the lanes are still tapped.
+  const win = isEditing ? '' : `<img class="ac-win" src="${imageUrl('results/win')}" alt="WIN">`;
   return `<div class="svs-day ac-round" data-ac-round="${round.number}"><div class="svs-day-values">` +
-    `<span class="${ours > theirs ? 'led' : ''}" data-ac-ours>${ours}</span>${opponent}` +
-    `<span class="${theirs > ours ? 'led' : ''}" data-ac-theirs>${theirs}</span></div>` +
-    lanesBar(round.lanes, isEditing, round.number) + hidden + '</div>';
+    `<span class="${ours > theirs ? 'led' : ''}" data-ac-ours>${ours}${ours > theirs ? win : ''}</span>${opponent}` +
+    `<span class="${theirs > ours ? 'led' : ''}" data-ac-theirs>${theirs > ours ? win : ''}${theirs}</span></div>` +
+    (isEditing ? lanesBar(round.lanes, isEditing, round.number) : '') + hidden + '</div>';
 }
 
 // The result form's opponent fields: round 1 has no ending, the others "_2" to "_5".
