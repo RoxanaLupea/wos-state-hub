@@ -5009,6 +5009,17 @@ function barAccountOf(row: Row): BarAccount {
   };
 }
 
+// An alt has at least 500M power; under it an account is a farm, whatever was picked (her, 13 Dec: "under 500
+// millions, they cannot be alt. Those are farms").
+const ALT_MIN_POWER = 500_000_000;
+const ALT_TOO_SMALL = 'An alt has at least 500M power.';
+function tooSmallForAlt(power: number | null | undefined): boolean {
+  return typeof power === 'number' && power < ALT_MIN_POWER;
+}
+function powerOfAccount(row: Row): number | null {
+  return gameReads.get(String(row.in_game_id ?? ''))?.power ?? null;
+}
+
 // The account shown on the player's page: a farm opened from the photo bar, otherwise
 // the account the player is on.
 function shownAccountRow(): Row | null {
@@ -5102,7 +5113,8 @@ function draftFor(part: string): Row {
 // A part's saved value. The very first account is the main; a new one after it starts as
 // an alt until the player picks otherwise.
 function savedOf(part: string, column: string): unknown {
-  if (part === 'listed') return column === 'kind' ? (myGameAccounts().length === 0 ? 'main' : 'alt') : null;
+  if (part === 'listed') return column === 'kind' ? (myGameAccounts().length === 0 ? 'main'
+    : lookUp.kind === 'found' && tooSmallForAlt(lookUp.game.power) ? 'farm' : 'alt') : null;
   if (part === 'kinds') return allMyAccounts().find(row => 'kind:' + String(row.id) === column)?.kind ?? null;
   return savedValue(column);
 }
@@ -5350,7 +5362,8 @@ async function saveNewAccount(): Promise<boolean> {
   const found = lookUp.kind === 'found' ? lookUp.game : null;
   if (!person || !found) return false;
   const userId = person.userId;
-  const kind = String(draftValue('kind', 'listed')) as 'main' | 'alt' | 'farm';
+  const picked = String(draftValue('kind', 'listed')) as 'main' | 'alt' | 'farm';
+  const kind = picked === 'alt' && tooSmallForAlt(found.power) ? 'farm' : picked;
   // Only the link to the game's account is kept; its name, power and alliance stay in
   // the game data.
   const fields: Row = { kind, in_game_id: String(listedDraft.in_game_id) };
@@ -5360,7 +5373,8 @@ async function saveNewAccount(): Promise<boolean> {
   const oldMain = kind === 'main' ? myGameAccounts().find(one => one.kind === 'main') ?? null : null;
   let row: Row;
   try {
-    if (oldMain) Object.assign(oldMain, await saveGameAccount(Number(oldMain.id), userId, 'alt', { kind: 'alt' }));
+    const oldMainKind = oldMain && tooSmallForAlt(powerOfAccount(oldMain)) ? 'farm' : 'alt';
+    if (oldMain) Object.assign(oldMain, await saveGameAccount(Number(oldMain.id), userId, oldMainKind, { kind: oldMainKind }));
     try {
       row = await saveGameAccount(null, userId, kind, fields);
     } catch (problem) {
@@ -5546,11 +5560,16 @@ function handlePlayerPicks(target: HTMLElement): boolean {
       draw();
       return true;
     }
-    // Always one main: a new main makes the old one an alt.
+    const pickedRow = allMyAccounts().find(row => String(row.id) === id);
+    if (kind === 'alt' && pickedRow && tooSmallForAlt(powerOfAccount(pickedRow))) {
+      showPlayerNote('kinds', ALT_TOO_SMALL);
+      return true;
+    }
+    // Always one main: a new main makes the old one an alt (a farm under 500M).
     if (kind === 'main') {
       for (const row of allMyAccounts()) {
         const column = 'kind:' + String(row.id);
-        if (String(row.id) !== id && draftValue(column, 'kinds') === 'main') kindsDraft[column] = 'alt';
+        if (String(row.id) !== id && draftValue(column, 'kinds') === 'main') kindsDraft[column] = tooSmallForAlt(powerOfAccount(row)) ? 'farm' : 'alt';
       }
     }
     kindsDraft['kind:' + id] = kind;
@@ -5574,6 +5593,10 @@ function handlePlayerPicks(target: HTMLElement): boolean {
   }
   const kindPick = target.closest<HTMLButtonElement>('[data-kind-pick]');
   if (kindPick && !kindPick.disabled) {
+    if (kindPick.dataset.kindPick === 'alt' && lookUp.kind === 'found' && tooSmallForAlt(lookUp.game.power)) {
+      showPlayerNote('in_game_id', ALT_TOO_SMALL);
+      return true;
+    }
     listedDraft.kind = kindPick.dataset.kindPick;
     draw();
     return true;
