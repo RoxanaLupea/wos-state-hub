@@ -102,6 +102,11 @@ export function showdownResult(view: ShowdownResultView): string {
       `<div class="sd-line2">${horns('us')}${person}${horns('them')}</div></div>`;
   }).join('');
 
+  // A run kept from the game's Battle Record only (her, 13 Dec): its two totals and the battle's MVP, no days. The
+  // card shows the head with those totals, Victory or Defeat, and the MVP in place of the days.
+  const recordOnly = !editing && days.every(({ day }) => !detail('our_points' + day) && !detail('their_points' + day)) &&
+    detail('total_ours') !== '' && detail('total_theirs') !== '';
+  if (recordOnly) { ours = Number(detail('total_ours')) || 0; theirs = Number(detail('total_theirs')) || 0; }
   const theirSide = editing
     ? box('opponent_alliance', view.opponentTag, 'sd-tag-box', 'Opponent tag', 'Tag')
     : `<span class="sd-tag them">${escapeForPage(view.opponentTag || '—')}</span>`;
@@ -118,7 +123,13 @@ export function showdownResult(view: ShowdownResultView): string {
   // While editing: who won each day follows the points as they are typed and is saved with them; the note is kept.
   const kept = editing ? `<input type="hidden" name="note" value="${escapeForPage(editing.note)}">` +
     days.map(({ day }) => `<input type="hidden" name="detail_winner${day}" value="${escapeForPage(detail('winner' + day))}">`).join('') : '';
-  const body = `<div class="sd${editing ? ' editing' : ''}">${head}<div class="sd-days">${items}</div>${kept}</div>`;
+  const battleMvp = writtenPlayer(detail('battle_mvp'), detail('battle_mvp_id'), detail('battle_mvp_avatar'));
+  const recordBody = !recordOnly ? '' : `<div class="sd-record${ours > theirs ? ' won' : ours < theirs ? ' lost' : ''}">` +
+    `<b class="sd-verdict">${ours > theirs ? 'Victory!' : ours < theirs ? 'Defeat!' : 'Draw'}</b>` +
+    (battleMvp ? `<div class="sd-record-mvp"><b>MVP</b><span class="sd-player"><span class="pic">${pictureOf(battleMvp.avatar, battleMvp.name)}</span>` +
+      `<span>${battleMvp.alliance ? `<i>[${escapeForPage(battleMvp.alliance)}]</i>` : ''}${escapeForPage(battleMvp.name)}</span></span></div>` : '') + '</div>';
+  const body = `<div class="sd${editing ? ' editing' : ''}${recordOnly ? ' record-only' : ''}">${head}` +
+    (recordOnly ? recordBody : `<div class="sd-days">${items}</div>`) + `${kept}</div>`;
   if (!editing) return body;
   return `<form id="${SHOWDOWN_RESULT_FORM_ID}" class="showdown-result-form" data-form="result" data-key="${escapeForPage(editing.formKey)}">` +
     body + '<p class="form-message" data-form-message></p></form>';

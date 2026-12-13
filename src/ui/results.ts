@@ -661,6 +661,8 @@ function allianceResults(options: ResultsOptions): string {
 
 function showdownTotalText(view: ResultView | undefined): string {
   if (!view) return '—';
+  // A run kept from the Battle Record only: its two Victory Point totals.
+  if (view.details.get('total_ours') && view.details.get('total_theirs')) return `${view.details.get('total_ours')}–${view.details.get('total_theirs')}`;
   const wins = [1, 2, 3, 4, 5, 6].filter(day => view.details.get('winner' + day) === 'us').length;
   const losses = [1, 2, 3, 4, 5, 6].filter(day => view.details.get('winner' + day) === 'them').length;
   return wins || losses ? `${wins}–${losses} days` : '—';
