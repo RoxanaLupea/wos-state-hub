@@ -7,7 +7,7 @@
 /* A lane is tapped while adding: the tap reaches a little above and below it. */
 button.ac-lane { position: relative; cursor: pointer; }
 button.ac-lane::after { content: ''; position: absolute; inset: -9px 0; }
-.ac-opp b { color: var(--theirs); font-weight: 800; }
+.ac-opp b { color: inherit; font-weight: 800; }
 .svs-day-values .ac-opp .ac-alliance-name { display: block; min-width: 0; text-align: center; color: var(--text); }
 .ac-opp .svs-field { height: 1.25rem; padding: 0 0.25rem; font-size: 0.78125rem; font-weight: 700; line-height: 1; color: var(--text); vertical-align: middle; }
 .ac-opp .ac-state { width: 3.4em; text-align: center; }
