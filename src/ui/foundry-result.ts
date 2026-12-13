@@ -298,12 +298,8 @@ function drawBanner(banner: HTMLElement): void {
   banner.style.marginBottom = -below + 'px';
   const middle = width / 2, top = above, flat = width * 0.37, dip = width * 0.075;
   const corner = 0;
-  // A banner of ours alone (the Championship's, her 14 Dec 00:48: "not the half split"): one blue piece, no V cut.
-  const oneColour = banner.classList.contains('one-colour');
-  const left = oneColour
-    ? roundedPath([[0, top], [width, top], [width, height], [0, height]], [30, 30, corner, corner])
-    : roundedPath([[0, top], [flat, top], [middle, top + dip], [middle, height], [0, height]], [30, 5, 0, 0, corner]);
-  const right = oneColour ? '' : roundedPath([[width, top], [width - flat, top], [middle, top + dip], [middle, height], [width, height]], [30, 5, 0, 0, corner]);
+  const left = roundedPath([[0, top], [flat, top], [middle, top + dip], [middle, height], [0, height]], [30, 5, 0, 0, corner]);
+  const right = roundedPath([[width, top], [width - flat, top], [middle, top + dip], [middle, height], [width, height]], [30, 5, 0, 0, corner]);
   const art = banner.querySelector('.art');
   if (!art) return;
   art.setAttribute('width', String(width));
@@ -319,10 +315,10 @@ function drawBanner(banner: HTMLElement): void {
     <radialGradient id="fb-light-${uid}" cx="0.5" cy="0.08" r="0.55"><stop offset="0" stop-color="#fff" stop-opacity="0.20"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <linearGradient id="fb-streak-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0.30" stop-color="#fff" stop-opacity="0"/><stop offset="0.40" stop-color="#fff" stop-opacity="0.07"/><stop offset="0.47" stop-color="#fff" stop-opacity="0"/><stop offset="0.62" stop-color="#fff" stop-opacity="0"/><stop offset="0.66" stop-color="#fff" stop-opacity="0.04"/><stop offset="0.70" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <filter id="fb-grain-${uid}"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-    <clipPath id="fb-both-${uid}"><path d="${left}"/>${right ? `<path d="${right}"/>` : ''}</clipPath>
+    <clipPath id="fb-both-${uid}"><path d="${left}"/><path d="${right}"/></clipPath>
     <linearGradient id="fb-fade-colour-${uid}" gradientUnits="userSpaceOnUse" x1="0" y1="${lastLine ? fadeStart : height - width * 0.36}" x2="0" y2="${fadeEnd}"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <mask id="fb-fade-${uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><rect x="0" y="0" width="${width}" height="${height}" fill="url(#fb-fade-colour-${uid})"/></mask></defs>
-    <g mask="url(#fb-fade-${uid})"><path d="${left}" fill="url(#fb-blue-${uid})"/>${right ? `<path d="${right}" fill="url(#fb-red-${uid})"/>` : ''}
+    <g mask="url(#fb-fade-${uid})"><path d="${left}" fill="url(#fb-blue-${uid})"/><path d="${right}" fill="url(#fb-red-${uid})"/>
     ${['fb-shade', '', 'fb-sheen', 'fb-light', 'fb-streak'].map(fill => fill
       ? `<rect x="0" y="${top}" width="${width}" height="${height - top}" fill="url(#${fill}-${uid})" clip-path="url(#fb-both-${uid})"/>`
       : `<rect x="0" y="${top}" width="${width}" height="${height - top}" fill="#fff" filter="url(#fb-grain-${uid})" clip-path="url(#fb-both-${uid})"/>`).join('')}</g>`;
