@@ -144,3 +144,4 @@ Mistakes: 50
 65. Winter Siege values: she asked for the values smaller with a bit of space between them; made only the pictures smaller and reduced the space (13 Dec 19:50).
 66. Told her Showdown was not on My alliance › Results yet, from a stale note; Showdown and Winter Siege panels were already there (14 Dec 00:09).
 67. Championship: she asked for WIN on the winner's side and no red/blue split; I rebuilt her card as a banner instead of keeping it (14 Dec 01:00).
+68. Asked what her Championship design was, then misread her "No" and her picture: removed the lane bars and the red state numbers that were her design (14 Dec 01:23).
