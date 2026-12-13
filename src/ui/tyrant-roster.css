@@ -104,6 +104,8 @@
   .tr-attendance > .work-page, .tr-alliance > .tr-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none;
     -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
     padding-bottom: 2rem !important; }
+  /* The attendance list is an .inv.work-page, which invites.css lets overflow; here it scrolls inside its card. */
+  .tyrant-roster .tr-attendance > .inv.work-page { overflow-y: auto !important; }
   /* The threshold and Add start where the first alliance's card starts. */
   .page[data-section="event"] .section-side > .tr-controls { width: calc(var(--column) * 7 + var(--gutter) * 6); justify-content: space-between; }
 }

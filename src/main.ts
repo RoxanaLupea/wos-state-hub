@@ -108,6 +108,7 @@ import {
   svsHistorySection, sunfireHistorySection, tyrantHistorySection, allianceResultsControls
 } from './ui/results.ts';
 import { FOUNDRY_RESULT_FORM_ID, drawFoundryResults, foundryMemberRow, layOutResultPanels } from './ui/foundry-result.ts';
+import { letWheelScrollSidewaysRows } from './ui/wheel-sideways.ts';
 import { SVS_EDIT_FORM_ID, preparationOutcome, totalsOutcome, updateSvsEditor } from './ui/svs-results.ts';
 import { handleTimeFieldBlur, handleTimeFieldFocus, handleTimeFieldInput, handleTimeFieldKeys, handleTimeFieldPaste } from './ui/time-field.ts';
 import { moveRankingRow, rankingFromForm, toggleChampionshipLane } from './ui/championship-results.ts';
@@ -6908,6 +6909,8 @@ function startListening(): void {
       sizeLanes(panel);
     };
     window.addEventListener('resize', layOutCalendarAgain);
+    // With a mouse, the wheel also moves rows that scroll only sideways.
+    letWheelScrollSidewaysRows();
     // The dots between a timeline's points follow its rows' heights.
     window.addEventListener('resize', () => { layOutTimelineDots(document); drawFoundryResults(document); layOutResultPanels(document); sizeLabelSlots(document); fitRewardLabels(document.body); placeRewardLines(document); });
     void document.fonts?.ready.then(() => layOutTimelineDots(document));
