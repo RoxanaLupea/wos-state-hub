@@ -234,8 +234,8 @@ export function drawFoundryResults(root: ParentNode): void {
 // My alliance · Results: the panels share one width, the most that fit across the page at no less than a phone card's
 // width (where nothing on a card is cut), stretched so the row fills the page; the first row in order, then each next
 // panel under the shortest column (her, 13 Dec 19:33-19:34: "the algorithm has to figure out how to arrange them so the
-// entire page is full").
-const PANEL_MIN_WIDTH = 330;
+// entire page is full"). The least width lets 5 fit on her laptop and 6 on her monitor (her, 14 Dec 00:40-00:41).
+const PANEL_MIN_WIDTH = 310;
 export function layOutResultPanels(root: ParentNode): void {
   for (const box of Array.from(root.querySelectorAll<HTMLElement>('[data-result-panels]'))) {
     const panels = Array.from(box.children) as HTMLElement[];
