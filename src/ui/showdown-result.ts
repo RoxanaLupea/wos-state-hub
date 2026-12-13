@@ -11,6 +11,7 @@ import { escapeForPage } from './escape.ts';
 import { imageUrl } from './event-icon.ts';
 import { pictureOf } from './player-profile.ts';
 import { playerSearchField, type FoundPlayer } from './player-search.ts';
+import { battleBanner } from './foundry-result.ts';
 
 export const SHOWDOWN_RESULT_FORM_ID = 'showdown-result-form';
 
@@ -123,13 +124,29 @@ export function showdownResult(view: ShowdownResultView): string {
   // While editing: who won each day follows the points as they are typed and is saved with them; the note is kept.
   const kept = editing ? `<input type="hidden" name="note" value="${escapeForPage(editing.note)}">` +
     days.map(({ day }) => `<input type="hidden" name="detail_winner${day}" value="${escapeForPage(detail('winner' + day))}">`).join('') : '';
-  const battleMvp = writtenPlayer(detail('battle_mvp'), detail('battle_mvp_id'), detail('battle_mvp_avatar'));
-  const recordBody = !recordOnly ? '' : `<div class="sd-record${ours > theirs ? ' won' : ours < theirs ? ' lost' : ''}">` +
-    `<b class="sd-verdict">${ours > theirs ? 'Victory!' : ours < theirs ? 'Defeat!' : 'Draw'}</b>` +
-    (battleMvp ? `<div class="sd-record-mvp"><b>MVP</b><span class="sd-player"><span class="pic">${pictureOf(battleMvp.avatar, battleMvp.name)}</span>` +
-      `<span>${battleMvp.alliance ? `<i>[${escapeForPage(battleMvp.alliance)}]</i>` : ''}${escapeForPage(battleMvp.name)}</span></span></div>` : '') + '</div>';
-  const body = `<div class="sd${editing ? ' editing' : ''}${recordOnly ? ' record-only' : ''}">${head}` +
-    (recordOnly ? recordBody : `<div class="sd-days">${items}</div>`) + `${kept}</div>`;
+  if (!editing) {
+    // Shown as the game's battle banner, as Foundry's: the Victory Points totals with the horn, a row per day with
+    // both sides' points, then the MVPs: the battle's MVP from the Battle Record (ours or theirs) and our MVP of each day.
+    const won = ours > theirs, lost = ours < theirs;
+    const dayRows = recordOnly ? '' : days.map(({ day, name }) =>
+      `<div class="fb-row"><span>${escapeForPage(detail('our_points' + day) || '—')}</span><em>${escapeForPage(name)}</em>` +
+      `<span>${escapeForPage(detail('their_points' + day) || '—')}</span></div>`).join('');
+    const mvpCell = (what: string, player: FoundPlayer | null, battle = false) => !player ? '' :
+      `<div class="fb-mvp"><span class="what">${escapeForPage(what)}</span><span class="pic-spot"><span class="pic">${pictureOf(player.avatar, player.name)}</span>` +
+      `${battle ? '<b class="fb-battle-mvp">MVP</b>' : ''}</span><span class="name">${player.alliance ? `[${escapeForPage(player.alliance)}]` : ''}${escapeForPage(player.name)}</span></div>`;
+    const battleMvp = writtenPlayer(detail('battle_mvp'), detail('battle_mvp_id'), detail('battle_mvp_avatar'));
+    const cells = mvpCell('Battle', battleMvp, true) + days.map(({ day, name }) =>
+      mvpCell(name, writtenPlayer(detail('mvp' + day), detail('mvp' + day + '_id'), detail('mvp' + day + '_avatar')))).join('');
+    const horn = hornImage ? hornImage.replace('<img ', '<img class="sd-horn-icon" ') : '';
+    return '<div class="foundry-result showdown-banner">' + battleBanner({
+      className: `${won ? ' won' : lost ? ' lost' : ''}${dayRows ? '' : ' no-rows'}`, verdictHtml: won ? '<b>Victory!</b>' : lost ? '<b>Defeat</b>' : '',
+      oursHtml: `<b>#${view.ourState} [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small>`,
+      theirsHtml: `<b>${view.opponentTag ? `[${escapeForPage(view.opponentTag)}] ` : ''}${view.opponentState ? '#' + escapeForPage(view.opponentState) : ''}</b>` +
+        `<small>${escapeForPage(detail('opponent_name'))}</small>`,
+      icon: horn, ourTotalHtml: String(ours), theirTotalHtml: String(theirs), rowsHtml: dayRows
+    }) + (cells ? `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${cells}</div>` : '') + '</div>';
+  }
+  const body = `<div class="sd editing">${head}<div class="sd-days">${items}</div>${kept}</div>`;
   if (!editing) return body;
   return `<form id="${SHOWDOWN_RESULT_FORM_ID}" class="showdown-result-form" data-form="result" data-key="${escapeForPage(editing.formKey)}">` +
     body + '<p class="form-message" data-form-message></p></form>';

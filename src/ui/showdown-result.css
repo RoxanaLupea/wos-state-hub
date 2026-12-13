@@ -45,11 +45,8 @@
 .sd.editing .sd-line2 .player-search .svs-field { width: 100%; height: 1.625rem; padding-left: 1.875rem; font-size: 0.75rem; }
 .sd.editing .sd-line2 .player-search > .ps-pic { width: 1.25rem; height: 1.25rem; left: 0.25rem; }
 
-/* A run kept from the game's Battle Record only (her, 13 Dec): Victory or Defeat in the Foundry banner's colours, then
-   the battle's MVP, ours or theirs, centred under the head. */
-.sd-record { display: flex; flex-direction: column; align-items: center; gap: 0.625rem; padding: 0.25rem 0 0.5rem; }
-.sd-record .sd-verdict { font-size: 1.25rem; font-weight: 900; font-style: italic; letter-spacing: .01em; color: var(--text); }
-.sd-record.won .sd-verdict { color: #F6D66A; text-shadow: 0 0 0.75rem rgba(240, 200, 90, 0.45); }
-.sd-record.lost .sd-verdict { color: #FFC2B6; text-shadow: 0 0 0.75rem rgba(230, 80, 60, 0.4); }
-.sd-record-mvp { display: flex; align-items: center; gap: 0.625rem; }
-.sd-record-mvp > b { font-size: 0.6875rem; font-weight: 800; letter-spacing: .08em; color: #F6D66A; }
+/* Shown as the battle banner (foundry-result.css draws it): the horn in the totals. */
+.showdown-banner .fb .totals img.sd-horn-icon { width: 1.125rem; height: 1.125rem; object-fit: contain; flex: none; }
+/* The MVPs centred, however many there are (the battle's and up to six days'). */
+.foundry-result.showdown-banner .fb-mvps { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 0.75rem; }
+.foundry-result.showdown-banner .fb-mvps .fb-mvp { flex: 0 0 25%; }

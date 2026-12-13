@@ -115,20 +115,33 @@ export function foundryResult(view: FoundryResultView): string {
     Array.from(view.details).filter(([key]) => !SHOWN.has(key))
       .map(([key, text]) => `<input type="hidden" name="detail_${escapeForPage(key)}" value="${escapeForPage(text)}">`).join('') : '';
 
-  const banner = `<div class="fb${won ? ' won' : lost ? ' lost' : ''}${editing ? ' editing' : ''}">` +
-    `<svg class="art" aria-hidden="true"></svg><div class="verdict">${verdict}</div>` +
-    `<div class="sides"><span class="side"><b>#${view.ourState} [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small></span>` +
-    `<div class="vs">VS</div><span class="side theirs">${theirs}</span></div>` +
-    `<div class="totals"><strong class="ours">${AXE}${value('detail_our_points', detail('our_points'))}</strong>` +
-    `<strong class="theirs">${AXE}${value('detail_their_points', detail('their_points'))}</strong></div>` +
-    `<div class="rows">${rows}</div></div>` +
-    `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${mvps}</div>`;
+  const banner = battleBanner({
+    className: `${won ? ' won' : lost ? ' lost' : ''}${editing ? ' editing' : ''}`, verdictHtml: verdict,
+    oursHtml: `<b>#${view.ourState} [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small>`, theirsHtml: theirs,
+    icon: AXE, ourTotalHtml: value('detail_our_points', detail('our_points')), theirTotalHtml: value('detail_their_points', detail('their_points')),
+    rowsHtml: rows
+  }) + `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${mvps}</div>`;
 
   const tabLine = `<div class="fb-tab-line">${view.tabsHtml}<span class="fb-actions">${view.actionsHtml}</span></div>`;
   const body = `<div class="foundry-result">${tabLine}${banner}${membersFold(view)}${kept}</div>`;
   if (!editing) return body;
   return `<form id="${FOUNDRY_RESULT_FORM_ID}" class="foundry-result-form" data-form="result" data-key="${escapeForPage(editing.formKey)}">` +
     body + '<p class="form-message" data-form-message></p></form>';
+}
+
+// The game's battle banner (Foundry's, then Showdown's, her 13 Dec: "something graphical similar to what we did for
+// Foundry"): Victory or Defeat above the blue and red halves, both alliances with VS between them, the two totals
+// with the event's icon, and a row per part of the battle. Drawn by drawFoundryResults inside a .foundry-result.
+export interface BattleBannerParts {
+  className: string; verdictHtml: string; oursHtml: string; theirsHtml: string;
+  icon: string; ourTotalHtml: string; theirTotalHtml: string; rowsHtml: string;
+}
+export function battleBanner(parts: BattleBannerParts): string {
+  return `<div class="fb${parts.className}"><svg class="art" aria-hidden="true"></svg><div class="verdict">${parts.verdictHtml}</div>` +
+    `<div class="sides"><span class="side">${parts.oursHtml}</span><div class="vs">VS</div><span class="side theirs">${parts.theirsHtml}</span></div>` +
+    `<div class="totals"><strong class="ours">${parts.icon}${parts.ourTotalHtml}</strong>` +
+    `<strong class="theirs">${parts.icon}${parts.theirTotalHtml}</strong></div>` +
+    `<div class="rows">${parts.rowsHtml}</div></div>`;
 }
 
 // A player as the game writes them ("[DVL]name"), with their in-game ID and picture when known.
