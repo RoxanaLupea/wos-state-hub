@@ -4556,8 +4556,10 @@ function svsBattleMarkup(): string {
 function battleSwitch(): string {
   const side = battleSide();
   return `<div class="battle-bar on-computer">${battlePageMarkup('bar')}</div>` +
-    wordChoice('data-battle-side', 'What to show', [['attendance', 'Attendance'], ['plan', 'Plan'], ['formations', 'Formations']],
-      side, 'battle-switch on-phone');
+    // The phone's small tabs, as Frostdragon Tyrant's (her, 13 Dec 04:05: "The extra tabs for sliding get the same style").
+    `<div class="info-tabs rank-tabs sub-tabs ts-phone-tabs battle-switch on-phone" role="tablist" aria-label="What to show">` +
+    ([['attendance', 'Attendance'], ['plan', 'Plan'], ['formations', 'Formations']] as [string, string][]).map(([value, word]) =>
+      `<button type="button" class="info-tab" role="tab" aria-selected="${value === side}" data-battle-side="${value}">${word}</button>`).join('') + '</div>';
 }
 
 // The answers of a battle, read once and kept until someone answers again.
