@@ -1318,10 +1318,10 @@
 .fs-row-chest::before { left: 0.375rem; top: 50%; margin-top: -6px; border-left-color: rgba(240, 178, 58, 0.82); }
 .fs-column-chest::before { top: 0.375rem; left: 50%; margin-left: -6px; border-top-color: rgba(240, 178, 58, 0.82); }
 .fs-pop { display: none; position: absolute; z-index: 5; top: calc(100% + 0.375rem); left: 50%; transform: translateX(-50%);
-  width: 13.125rem; flex-direction: column; padding: 0.25rem 0.625rem; border-radius: 0.75rem; color: var(--text); text-align: left;
+  width: 13.125rem; flex-direction: column; padding: 0.25rem 0.625rem; border-radius: 0.75rem; color: #1D2130; text-align: left; /* dark words on the frosted white */
   /* One frosted glass for every pop-up, white and only a little see-through, whatever the event (her, 13 Dec: "just a
      transparent white and be the same everywhere"; then "less transparent, more like a frosted thingy"). */
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.72);
   border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
   backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
 .fs-cell:hover .fs-pop, .fs-cell:focus .fs-pop, .fs-chest:hover .fs-pop, .fs-chest:focus .fs-pop { display: flex; }
@@ -1332,9 +1332,9 @@
 .fs-board > [style*="/ 3"] .fs-pop, .fs-board > [style*="/ 4"] .fs-pop { left: auto; right: 0; transform: none; }
 .fs-board > [style^="grid-area:4 "] .fs-pop, .fs-board > [style^="grid-area:5 "] .fs-pop, .fs-board > [style^="grid-area:6 "] .fs-pop { top: auto; bottom: calc(100% + 0.375rem); }
 .fs-pop-row { display: flex; align-items: center; gap: 0.5rem; padding: 0.3125rem 0; font-size: 0.75rem; font-weight: 700; }
-.fs-pop-row + .fs-pop-row { border-top: 1px solid var(--glass-border); }
+.fs-pop-row + .fs-pop-row { border-top: 1px solid rgba(20, 24, 40, 0.14); }
 .fs-pop-row > span { flex: 1; }
-.fs-pop-row > b { font-weight: 800; color: #B8E6A8; font-variant-numeric: tabular-nums; }
+.fs-pop-row > b { font-weight: 800; color: #2E7D32; font-variant-numeric: tabular-nums; }
 .fs-pop-picture { width: 1.75rem; height: 1.75rem; object-fit: contain; flex: none; }
 /* Top-up Benefits: the game's track. */
 .tu-track { position: relative; display: flex; flex-direction: column; gap: 0.625rem; margin: 0.25rem 0 0.5rem; }
