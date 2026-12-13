@@ -291,5 +291,5 @@ function drawBanner(banner: HTMLElement): void {
     vs.style.transform = `translate(${(middle - (ink.left + ink.width / 2 - box.left)).toFixed(1)}px, ${below.toFixed(1)}px)`;
   }
   const verdict = banner.querySelector<HTMLElement>('.verdict');
-  if (verdict) verdict.style.top = (verdict.querySelector('.verdict-art') ? width * 0.018 : top - width * 0.125) + 'px';
+  if (verdict) verdict.style.top = (verdict.querySelector('.verdict-art') ? -2 : top - width * 0.125) + 'px';
 }
