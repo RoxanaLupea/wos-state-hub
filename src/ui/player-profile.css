@@ -108,6 +108,8 @@
 /* Editing: the picked character ringed in the alliance colour, its name brighter; then the line that sets the picked one, its name, Main, Alt and Farm, and
    Remove apart at the end in the danger colour. */
 .pp .acc .ph { cursor: pointer; }
+/* Under another player's character: Main, Alt or Farm (her, 13 Dec). */
+.pp .acc-kind { margin-top: -0.25rem; font-size: 0.5625rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
 .pp .acc.picked .ph { box-shadow: 0 0 0 0.125rem var(--ally), 0 0 0.75rem color-mix(in srgb, var(--ally) 45%, transparent); }
 .pp .acc.picked .acc-name { color: var(--text); }
 .pp .kind-line { display: flex; align-items: center; gap: 0.875rem; margin-top: 0.75rem; }
@@ -576,5 +578,5 @@
 
 /* The phone's grid (her, 12 Dec 20:11): the profile's content sits on the page's 8px edge, with no edge of its own. */
 @media (max-width: 999px) {
-  .pp { --edge: 0rem; }
+  .pp:not(.in-card) { --edge: 0rem; } /* the profile in a card keeps its edge inside the card */
 }

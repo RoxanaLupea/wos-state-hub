@@ -641,7 +641,8 @@ function closedClass(options: ProfileOptions, part: string): string {
 // phone it opens and closes like the Labyrinth's stages (closed at first; open is null until
 // the player taps it); on a computer it is always open, in the side column.
 function arenaSection(game: GameRead | null, open: boolean | null): string {
-  const state = open === null ? '' : open ? ' open' : ' closed';
+  // Open until the player closes it (her, 13 Dec: "I also need to have the arena team expanded").
+  const state = open === false ? ' closed' : ' open';
   const title = `<h2><button type="button" class="arena-title" data-arena-team>Arena team${CHEVRON}</button></h2>`;
   if (!game || game.heroes.length === 0) return `<section class="arena${state}">${title}<p class="nodata">The game data has no heroes for this chief.</p></section>`;
   const places: (GameHero | null)[] = [...game.heroes.slice(0, 5)];
@@ -727,6 +728,9 @@ export interface ProfileOptions {
   now: number;
   // The person's other accounts, never the one shown.
   others: BarAccount[];
+  // Another player's characters, those of the same person (her, 13 Dec: "I need to know which accounts are connected"):
+  // each opens its own profile.
+  linked?: { player: ProfilePlayer; kind: string }[];
   // While "Edit accounts" is open: every account (the one shown too), what each is in
   // the draft, and whether anything changed.
   kindsEditing: { accounts: BarAccount[]; kinds: Record<string, string>; changed: boolean; picked: string | null; removing: string | null } | null;
@@ -768,9 +772,10 @@ export function playerProfile(options: ProfileOptions): string {
   const colour = allianceColour(alliance, options.alliances);
   // The tag above the logo. While a move is under way: the alliance the account counts
   // in, dimmed, an arrow, the one the game shows now, and Confirm under them.
-  // No alliance badge on the profile for now (Roxanne, 10 Dec: "don't display the alliance. I'm gonna add it at some
-  // point if I can figure out where"); a transfer's move between alliances still shows.
-  const badge = options.move ? moveBadge(options.move, id, options) : '';
+  // The alliance's badge in the corner, its tag above its logo (her, 13 Dec: "I need ... an alliance badge ... I cannot
+  // see where these people are coming from"); a transfer's move between alliances shows instead while it is under way.
+  const shownTag = counted ? counted.tag ?? '' : game?.allianceTag ?? '';
+  const badge = options.move ? moveBadge(options.move, id, options) : shownTag ? allianceBadge(shownTag, alliance, '') : '';
   const rank = game?.allianceRank ? `<span class="rank">${escapeForPage(game.allianceRank)}</span>` : '';
   const power = game?.power ?? null;
   const powerLine = power ? `<div class="power"><b>${short(power)}</b>${game?.powerRank ? `<span class="pr">#${game.powerRank}</span>` : ''}</div>` : '';
@@ -794,7 +799,12 @@ export function playerProfile(options: ProfileOptions): string {
     return `<button type="button" class="ph" ${attribute}="${escapeForPage(String(other.row.id))}" aria-label="${escapeForPage(other.name)}"` +
       ` title="${escapeForPage(other.name)}">${pictureOf(other.avatar, other.name)}</button>`;
   }).join('') + '</nav>';
-  const bar = options.kindsEditing ? accountsEditor(options.kindsEditing) :
+  const kindWords: Record<string, string> = { main: 'Main', alt: 'Alt', farm: 'Farm' };
+  const linked = options.linked?.length ? '<section class="characters linked"><div class="accgrid">' + options.linked.map(one =>
+    `<div class="acc">${profileOpener(one.player, pictureOf(one.player.avatar, one.player.name || one.player.playerId), 'ph')}` +
+    `<span class="acc-name" title="${escapeForPage(one.player.name)}">${escapeForPage(one.player.name || one.player.playerId)}</span>` +
+    `<span class="acc-kind">${escapeForPage(kindWords[one.kind] ?? one.kind)}</span></div>`).join('') + '</div></section>' : '';
+  const bar = options.kindsEditing ? accountsEditor(options.kindsEditing) : linked ? linked :
     options.ownAccount ? `<section class="characters"><div class="char-row">${photos}<div class="char-actions">${editCharacters}${addCharacter}</div></div></section>` :
     photos ? `<section class="characters">${photos}</section>` : '';
   const boards = { ...options.stateBoards, ...(game?.boards ?? {}) };

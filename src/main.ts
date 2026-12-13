@@ -1859,9 +1859,29 @@ function inviteProfileMarkup(invite: Invite): string {
     allianceTag: null, allianceRank: null, troops: invite.troops, heroes: [], boards: {},
     readAt: null, shownAt: null, asked: false
   };
+  // The same person's other characters, main first, then alts, then farms; their game data read when missing.
+  const accounts = rowsOf('game_accounts') ?? [];
+  const ownerId = accounts.find(one => String(one.in_game_id) === id)?.owner_id;
+  const order: Record<string, number> = { main: 0, alt: 1, farm: 2 };
+  const sameOwner = ownerId ? accounts.filter(one => one.owner_id === ownerId && String(one.in_game_id) !== id)
+    .sort((a, b) => (order[String(a.kind)] ?? 3) - (order[String(b.kind)] ?? 3)) : [];
+  const missing = sameOwner.map(one => String(one.in_game_id)).filter(other => !gameReads.has(other) && !invitedGameAsked.has(other));
+  if (person && missing.length) {
+    for (const other of missing) invitedGameAsked.add(other);
+    void readGamePlayers(missing).then(rows => {
+      for (const row of rows) { const read = gameReadOf(row); if (read) gameReads.set(String(row.player_id), read); }
+      draw();
+    }).catch(() => undefined);
+  }
+  const linked = sameOwner.map(one => {
+    const otherId = String(one.in_game_id);
+    const read = gameReads.get(otherId);
+    return { kind: String(one.kind), player: { playerId: otherId, name: read?.name ?? '', avatar: read?.avatar ?? null,
+      power: read?.power ?? null, state: read?.state ?? null, troops: read?.troops ?? {} } };
+  });
   return playerProfile({
     account: { in_game_id: id }, game, countedIn: null, move: null, stateBoards: stateBoards.get(id) ?? {},
-    alliances: alliancesStillHere(alliances), homeState: Number(STATE_NUMBER), now: Date.now(), others: [],
+    alliances: alliancesStillHere(alliances), homeState: Number(STATE_NUMBER), now: Date.now(), others: [], linked,
     kindsEditing: null, ownAccount: false, foundryEditing: null, foundryDue: false, labyrinthOpen, arenaOpen, closedParts: Array.from(closedProfileParts), personEditing: null,
     skills: invite.skills, skillDraft: {}, editingTroops: false, pickedTroop: null, troopsChanged: false, skillsDue: false
   }).replace('<div class="pp"', '<div class="pp in-card"');
@@ -5528,7 +5548,7 @@ function handlePlayerPicks(target: HTMLElement): boolean {
   }
   if (target.closest('[data-arena-team]')) {
     // Closed at first on a phone; on a computer the Arena team is always open.
-    if (window.innerWidth < 1000) { arenaOpen = !(arenaOpen ?? false); draw(); }
+    if (window.innerWidth < 1000) { arenaOpen = !(arenaOpen ?? true); draw(); }
     return true;
   }
   const stagesButton = target.closest<HTMLElement>('[data-labyrinth-stages]');
