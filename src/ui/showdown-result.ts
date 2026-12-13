@@ -145,8 +145,8 @@ export function showdownResult(view: ShowdownResultView): string {
     const horn = hornImage ? hornImage.replace('<img ', '<img class="sd-horn-icon" ') : '';
     return '<div class="foundry-result showdown-banner">' + battleBanner({
       className: `${won ? ' won' : lost ? ' lost' : ''}${dayRows ? '' : ' no-rows'}`, verdictHtml: won ? '<b>Victory!</b>' : lost ? '<b>Defeat</b>' : '',
-      oursHtml: `<b>#${view.ourState} [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small>`,
-      theirsHtml: `<b>${view.opponentTag ? `[${escapeForPage(view.opponentTag)}] ` : ''}${view.opponentState ? '#' + escapeForPage(view.opponentState) : ''}</b>` +
+      oursHtml: `<b><i class="st">#${view.ourState}</i> [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small>`,
+      theirsHtml: `<b>${view.opponentTag ? `[${escapeForPage(view.opponentTag)}] ` : ''}${view.opponentState ? '<i class="st">#' + escapeForPage(view.opponentState) + '</i>' : ''}</b>` +
         `<small>${escapeForPage(detail('opponent_name'))}</small>`,
       icon: horn, ourTotalHtml: String(ours), theirTotalHtml: String(theirs), rowsHtml: dayRows + oneLine
     }) + (cells ? `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${cells}</div>` : '') + '</div>';

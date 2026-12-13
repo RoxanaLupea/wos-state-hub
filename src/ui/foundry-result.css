@@ -114,3 +114,7 @@
 /* The banner across the panel's whole width (her, 13 Dec: "isn't the card too narrow? The text doesn't fit"): the
    panel's lists keep their side margins, the results banner does not. */
 .event-folds .tab-page.points-list > .foundry-result { margin-left: 0; margin-right: 0; }
+/* The side lines (her, 13 Dec): the state smaller, the alliance tag bold, the alliance's name smaller. */
+.foundry-result .fb .side b .st { font-style: normal; font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.75); }
+.foundry-result .fb .side b { font-weight: 900; }
+.foundry-result .fb .side small { font-size: 0.75rem; }

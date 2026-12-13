@@ -75,7 +75,7 @@ export function foundryResult(view: FoundryResultView): string {
   const theirs = editing
     ? `<b class="fb-pair">${value('opponent_alliance', view.opponentTag, false, 'Tag')}${value('opponent_state', view.opponentState, false, 'State')}</b>` +
       `<small>${value('detail_opponent_name', detail('opponent_name'), true, 'Alliance name')}</small>`
-    : `<b>${view.opponentTag ? `[${escapeForPage(view.opponentTag)}] ` : ''}${view.opponentState ? '#' + escapeForPage(view.opponentState) : ''}</b>` +
+    : `<b>${view.opponentTag ? `[${escapeForPage(view.opponentTag)}] ` : ''}${view.opponentState ? '<i class="st">#' + escapeForPage(view.opponentState) + '</i>' : ''}</b>` +
       `<small>${escapeForPage(detail('opponent_name'))}</small>`;
 
   const rows = FOUNDRY_RESULT_ROWS.map(([ours, label, theirsKey]) =>
@@ -117,7 +117,7 @@ export function foundryResult(view: FoundryResultView): string {
 
   const banner = battleBanner({
     className: `${won ? ' won' : lost ? ' lost' : ''}${editing ? ' editing' : ''}`, verdictHtml: verdict,
-    oursHtml: `<b>#${view.ourState} [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small>`, theirsHtml: theirs,
+    oursHtml: `<b><i class="st">#${view.ourState}</i> [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small>`, theirsHtml: theirs,
     icon: AXE, ourTotalHtml: value('detail_our_points', detail('our_points')), theirTotalHtml: value('detail_their_points', detail('their_points')),
     rowsHtml: rows
   }) + `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${mvps}</div>`;
@@ -238,15 +238,15 @@ function drawBanner(banner: HTMLElement): void {
   // Measured from the content (the rows' bottom), never from the art drawn last time.
   const rows = banner.querySelector<HTMLElement>('.rows');
   const contentBottom = rows ? rows.offsetTop + rows.offsetHeight : banner.scrollHeight;
-  // The halves run on below the rows and fade. A short banner (Showdown kept from the Battle Record) ends with its last
-  // line, as the game's card does: rounded at the bottom, no fade (her, 13 Dec: "the card end with the mvp").
+  // The halves run on below the rows and fade. A short banner (Showdown kept from the Battle Record) fades the same way
+  // but ends just under its last line (her, 13 Dec: "the card end with the mvp"; "the short card should fade like the tall one").
   const short = banner.classList.contains('no-rows');
-  const below = short ? width * 0.045 : width * 0.30;
+  const below = width * 0.30;
   const height = contentBottom + below;
   banner.style.height = height + 'px';
-  banner.style.marginBottom = short ? '0px' : -below + 'px';
+  banner.style.marginBottom = -below + 'px';
   const middle = width / 2, top = above, flat = width * 0.37, dip = width * 0.075;
-  const corner = short ? 30 : 0;
+  const corner = 0;
   const left = roundedPath([[0, top], [flat, top], [middle, top + dip], [middle, height], [0, height]], [30, 5, 0, 0, corner]);
   const right = roundedPath([[width, top], [width - flat, top], [middle, top + dip], [middle, height], [width, height]], [30, 5, 0, 0, corner]);
   const art = banner.querySelector('.art');
@@ -263,7 +263,7 @@ function drawBanner(banner: HTMLElement): void {
     <linearGradient id="fb-streak" x1="0" y1="0" x2="1" y2="1"><stop offset="0.30" stop-color="#fff" stop-opacity="0"/><stop offset="0.40" stop-color="#fff" stop-opacity="0.07"/><stop offset="0.47" stop-color="#fff" stop-opacity="0"/><stop offset="0.62" stop-color="#fff" stop-opacity="0"/><stop offset="0.66" stop-color="#fff" stop-opacity="0.04"/><stop offset="0.70" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <filter id="fb-grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
     <clipPath id="fb-both"><path d="${left}"/><path d="${right}"/></clipPath>
-    <linearGradient id="fb-fade-colour" gradientUnits="userSpaceOnUse" x1="0" y1="${short ? height : height - width * 0.36}" x2="0" y2="${short ? height + 1 : height}"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fb-fade-colour" gradientUnits="userSpaceOnUse" x1="0" y1="${height - width * 0.36}" x2="0" y2="${height}"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <mask id="fb-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><rect x="0" y="0" width="${width}" height="${height}" fill="url(#fb-fade-colour)"/></mask></defs>
     <g mask="url(#fb-fade)"><path d="${left}" fill="url(#fb-blue)"/><path d="${right}" fill="url(#fb-red)"/>
     ${['fb-shade', '', 'fb-sheen', 'fb-light', 'fb-streak'].map(fill => fill
