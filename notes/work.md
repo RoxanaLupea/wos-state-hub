@@ -15,6 +15,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
    2024-12-23 (data/captures/foundry-battle.md). Tables over 1000 rows are now read in pages (preview), so they all show.
    Lists on the PC (13 Dec, preview): Tyrant Line-up attendance scrolls in its card; the mouse wheel moves rows that
    scroll only sideways (src/ui/wheel-sideways.ts). Swept every page on laptop and monitor: no other list was cut off.
+   My alliance › Results (14 Dec, preview): tapping an event's panel opens its history (every saved result, newest
+   first, same panels, each titled by its date; Foundry with the legion), Back returns to the latest. Not approved yet.
    Open: Showdown on My alliance › Results (only Foundry there now). Not approved yet (waits on her): Foundry long (MVPs in the card) and short (totals, members count, one
    MVP), State of Power card: goes on the State page, to be talked about later (her, 14 Dec 00:11); parked.
    Her pictures in (notes/crops.md): Victory/Defeat/ice VS on the banners, foundry power sword, Showdown star trophy;
