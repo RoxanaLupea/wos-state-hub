@@ -143,3 +143,4 @@ Mistakes: 50
 64. Built My alliance › Results panels on a 330 px minimum width she had not approved; also built the panel layout before she answered (13 Dec 19:39).
 65. Winter Siege values: she asked for the values smaller with a bit of space between them; made only the pictures smaller and reduced the space (13 Dec 19:50).
 66. Told her Showdown was not on My alliance › Results yet, from a stale note; Showdown and Winter Siege panels were already there (14 Dec 00:09).
+67. Championship: she asked for WIN on the winner's side and no red/blue split; I rebuilt her card as a banner instead of keeping it (14 Dec 01:00).
