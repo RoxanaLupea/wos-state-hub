@@ -820,9 +820,8 @@ export function playerProfile(options: ProfileOptions): string {
   // In a card (her, 13 Dec 03:16): the name; under it the ID, the power and its place, and the alliance with the rank in it
   // ("DVL R4"); the alliance's logo beside those three lines, as tall as they are. No foundry power (only Hellfire
   // needs it) and no rank beside the name.
-  // The person's own page gets the card's head too (her, 13 Dec 18:37), with foundry power kept for them to edit.
+  // The person's own page gets the card's head too (her, 13 Dec 18:37); foundry power is out of the head (18:39).
   if (options.card || (options.ownAccount && !options.move)) {
-    const ownFoundry = options.card ? '' : foundry;
     const tag = alliance?.tag ?? game?.allianceTag ?? '';
     const allyLine = tag || game?.allianceRank ? `<div class="ally-line">${tag ? `<b>${escapeForPage(tag)}</b>` : ''}${rank}</div>` : '';
     const logo = !tag ? '' : alliance?.logoFile ? `<img class="ally-logo" src="${imageUrl('alliances/' + alliance.logoFile.replace(/\.png$/, ''))}" alt="">`
@@ -830,14 +829,20 @@ export function playerProfile(options: ProfileOptions): string {
     const cardHeader = '<header class="chief card-head">' +
       `<div class="pic">${pictureOf(game?.avatar ?? null, name)}</div>` +
       `<div class="who"><div class="name">${escapeForPage(name)}</div><div class="who-rest"><div class="who-lines">` +
-      `<div class="id"><span class="k">ID</span> ${escapeForPage(id)}${elsewhere}</div>${powerLine}${allyLine}${FOUNDRY_IN_LINES ? ownFoundry : ''}</div>${logo}</div>` +
-      `${FOUNDRY_IN_LINES ? '' : ownFoundry}</div></header>`;
+      `<div class="id"><span class="k">ID</span> ${escapeForPage(id)}${elsewhere}</div>${powerLine}${allyLine}</div>${logo}</div></div></header>`;
     return cardBody(cardHeader);
   }
   return cardBody(header);
+  // Foundry power out of the head, at the end of Troops on the person's own page (her, 13 Dec 18:39: "It's out of the
+  // header"); a card has none.
+  function troopsWithFoundry(): string {
+    const troops = troopsSection(options, game);
+    if (options.card || !options.ownAccount || options.move) return troops;
+    return troops.replace(/<\/section>$/, foundry + '</section>');
+  }
   function cardBody(head: string): string {
     return `<div class="pp"${colour ? ` style="--ally: ${escapeForPage(colour)}"` : ''}>${head}${bar}<div class="body">` +
-      `<div class="half left">${personSection(account, options)}${troopsSection(options, game)}</div>${arenaSection(game, options.arenaOpen)}` +
+      `<div class="half left">${personSection(account, options)}${troopsWithFoundry()}</div>${arenaSection(game, options.arenaOpen)}` +
       `<div class="half right">${boardsSection(boards, options.labyrinthOpen, options)}</div>` +
       `</div>${freshLine(game, id, options.now, 'end')}</div>`;
   }
@@ -896,8 +901,6 @@ function accountsEditor(editing: NonNullable<ProfileOptions['kindsEditing']>): s
 // edit icon alone after it, red with a dot while it is out of date, as "Update skill
 // level" is. Editing is in place: a small box where the number is, then Cancel and Save
 // as icons.
-const FOUNDRY_IN_LINES = true;
-
 function foundryLine(account: Row, options: ProfileOptions): string {
   // Foundry power's own picture, the sword on the banner (her, 13 Dec).
   const logo = `<img src="${imageUrl('results/foundry-power')}" alt="Foundry power">`;

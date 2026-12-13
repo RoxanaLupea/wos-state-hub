@@ -586,11 +586,11 @@
 /* The profile in a card (her, 13 Dec 03:16 and 03:20): the name, the ID and the power as on every profile, then the
    alliance's tag in bold with the rank in its usual chip, at the same distance as the lines above; the logo beside the
    ID, power and alliance lines, as tall as they are; the whole block centred on the picture. */
+.pp .troops > .foundry { margin-top: 1rem; }
 .pp .chief.card-head { grid-template-columns: var(--pic) minmax(0, 1fr); }
 .pp .chief.card-head .who { grid-column: 2; }
 .pp .card-head .who-rest { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.75rem; align-items: stretch; }
 .pp .card-head .who-lines { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
-.pp .card-head .who > .foundry { margin-top: 0.75rem; }
 .pp .card-head .who-lines > * { white-space: nowrap; }
 .pp .ally-line b { color: var(--ally); } /* the tag in purple (her, 13 Dec 03:39) */
 .pp .ally-line { font-size: 0.875rem; font-weight: 800; line-height: 1.1; text-box: trim-both cap alphabetic; }
