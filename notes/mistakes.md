@@ -141,3 +141,4 @@ Mistakes: 50
 62. Said Foundry has no Timeline; the whole Foundry event has one (registration, voting, battle), only one alliance's legion page has none; and kept 'from 14:00' in that head (13 Dec 19:20).
 63. Asked to show My alliance › Results as it is, built a Showdown section on it first instead of showing the page (13 Dec 19:25).
 64. Built My alliance › Results panels on a 330 px minimum width she had not approved; also built the panel layout before she answered (13 Dec 19:39).
+65. Winter Siege values: she asked for the values smaller with a bit of space between them; made only the pictures smaller and reduced the space (13 Dec 19:50).
