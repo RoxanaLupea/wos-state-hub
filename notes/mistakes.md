@@ -131,3 +131,4 @@ Mistakes: 50
 52. The 8px phone edge took the inner padding off the profile card opened from lists (13 Dec 03:10); fixed before she saw it.
 53. Restyled and re-spaced the profile card head (name, ID, rank) when she only asked to add the alliance line (13 Dec 03:20).
 54. Attendance heads (Player, Troops, Lab, Time) not over their columns on SvS and Tyrant after she had said it (13 Dec 04:21).
+55. Said the attendance heads were centred after measuring their boxes, not the words; the button reset had left the words at the left (13 Dec 05:19).
