@@ -126,8 +126,10 @@ export function shownSubPages(page: Page, eventTypeId: string | null, isAdmin = 
 }
 
 // The sections in the top bar: a guest gets only those marked forGuests.
-export function shownSections(isGuest: boolean): Page[] {
-  return isGuest ? PAGES.filter(page => page.forGuests) : PAGES;
+// The Event section only for those who see the planning (her, 13 Dec: under 100M power or furnace 30 "they should not
+// see event planning").
+export function shownSections(isGuest: boolean, seesPlanning = true): Page[] {
+  return (isGuest ? PAGES.filter(page => page.forGuests) : PAGES).filter(page => seesPlanning || page.id !== 'event');
 }
 
 // Whether a guest may open this section and page (an empty page id is the section's first page).
@@ -175,6 +177,7 @@ export interface TopBarOptions {
   adminTab?: boolean;
   // Not signed in: only the sections a guest sees.
   isGuest?: boolean;
+  seesPlanning?: boolean;
   // The logo of the alliance My alliance shows, a picture's address, or null when it has none.
   allianceLogo?: string | null;
 }
@@ -234,7 +237,7 @@ function openTab(page: Page, options: TopBarOptions): string {
 }
 
 export function topBar(options: TopBarOptions): string {
-  const sections = shownSections(Boolean(options.isGuest));
+  const sections = shownSections(Boolean(options.isGuest), options.seesPlanning !== false);
   const tabs = (options.adminTab ? sections.concat(ADMIN_PAGE) : sections).map(page => {
     if (page.id === 'event' && options.eventChoices?.length) {
       return options.eventChoices.map(choice => {

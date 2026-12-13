@@ -3225,6 +3225,8 @@ function drawPage(app: HTMLElement): void {
     if (guestMayOpen(view.openPage, '')) view.openSubPage = '';
     else { view.openPage = 'calendar'; view.openSubPage = ''; }
   }
+  // No event planning under 100M power and furnace 30 (her, 13 Dec): the Event section goes to the calendar.
+  if (view.openPage === 'event' && !seesPlanning()) { view.openPage = 'calendar'; view.openSubPage = ''; }
   const range = viewRange();
   if (person) readGameDataOfMyAccounts();
   // The alliance of the account the player is on becomes "my alliance" once the game
@@ -3258,6 +3260,7 @@ function drawPage(app: HTMLElement): void {
       : undefined,
     adminTab: comparesStates(person),
     isGuest: seesAsGuest(person),
+    seesPlanning: seesPlanning(),
     allianceLogo: myAlliance ? allianceLogoOf(myAlliance.tag) || (mainOfMine ? allianceLogoOf(mainOfMine.tag) : '') : null
   });
   // The open section's colour goes on the page's root, so the band, the page and any
@@ -5029,10 +5032,25 @@ function barAccountOf(row: Row): BarAccount {
   };
 }
 
+// The event planning is seen by admins and by a person with an account of at least 100M power and furnace level 30
+// (her, 13 Dec: "if they're not 100 million, then they cannot see any of the planning. And furnace 30"). Until their
+// accounts' game data has been read, nothing is hidden.
+const PLANNING_MIN_POWER = 100_000_000;
+const PLANNING_MIN_FURNACE = 30;
+function seesPlanning(): boolean {
+  if (!person || isAdmin(person)) return true;
+  const mine = (rowsOf('game_accounts') ?? []).filter(one => one.owner_id === person?.userId);
+  const reads = mine.map(one => gameReads.get(String(one.in_game_id ?? '')));
+  if (!mine.length || reads.some(read => !read)) return true;
+  return reads.some(read => (read?.power ?? 0) >= PLANNING_MIN_POWER && (read?.furnace ?? 0) >= PLANNING_MIN_FURNACE);
+}
+
 // An alt has at least 500M power; under it an account is a farm, whatever was picked (her, 13 Dec: "under 500
 // millions, they cannot be alt. Those are farms").
 const ALT_MIN_POWER = 500_000_000;
 const ALT_TOO_SMALL = 'An alt has at least 500M power.';
+// A main the same (her, 13 Dec: "It's automatically a farm. She only has a farm. That's not a main account").
+const MAIN_TOO_SMALL = 'A main has at least 500M power.';
 function tooSmallForAlt(power: number | null | undefined): boolean {
   return typeof power === 'number' && power < ALT_MIN_POWER;
 }
@@ -5133,8 +5151,8 @@ function draftFor(part: string): Row {
 // A part's saved value. The very first account is the main; a new one after it starts as
 // an alt until the player picks otherwise.
 function savedOf(part: string, column: string): unknown {
-  if (part === 'listed') return column === 'kind' ? (myGameAccounts().length === 0 ? 'main'
-    : lookUp.kind === 'found' && tooSmallForAlt(lookUp.game.power) ? 'farm' : 'alt') : null;
+  if (part === 'listed') return column === 'kind' ? (lookUp.kind === 'found' && tooSmallForAlt(lookUp.game.power) ? 'farm'
+    : myGameAccounts().length === 0 ? 'main' : 'alt') : null;
   if (part === 'kinds') return allMyAccounts().find(row => 'kind:' + String(row.id) === column)?.kind ?? null;
   return savedValue(column);
 }
@@ -5383,7 +5401,7 @@ async function saveNewAccount(): Promise<boolean> {
   if (!person || !found) return false;
   const userId = person.userId;
   const picked = String(draftValue('kind', 'listed')) as 'main' | 'alt' | 'farm';
-  const kind = picked === 'alt' && tooSmallForAlt(found.power) ? 'farm' : picked;
+  const kind = picked !== 'farm' && tooSmallForAlt(found.power) ? 'farm' : picked;
   // Only the link to the game's account is kept; its name, power and alliance stay in
   // the game data.
   const fields: Row = { kind, in_game_id: String(listedDraft.in_game_id) };
@@ -5581,8 +5599,8 @@ function handlePlayerPicks(target: HTMLElement): boolean {
       return true;
     }
     const pickedRow = allMyAccounts().find(row => String(row.id) === id);
-    if (kind === 'alt' && pickedRow && tooSmallForAlt(powerOfAccount(pickedRow))) {
-      showPlayerNote('kinds', ALT_TOO_SMALL);
+    if ((kind === 'alt' || kind === 'main') && pickedRow && tooSmallForAlt(powerOfAccount(pickedRow))) {
+      showPlayerNote('kinds', kind === 'main' ? MAIN_TOO_SMALL : ALT_TOO_SMALL);
       return true;
     }
     // Always one main: a new main makes the old one an alt (a farm under 500M).
@@ -5613,8 +5631,8 @@ function handlePlayerPicks(target: HTMLElement): boolean {
   }
   const kindPick = target.closest<HTMLButtonElement>('[data-kind-pick]');
   if (kindPick && !kindPick.disabled) {
-    if (kindPick.dataset.kindPick === 'alt' && lookUp.kind === 'found' && tooSmallForAlt(lookUp.game.power)) {
-      showPlayerNote('in_game_id', ALT_TOO_SMALL);
+    if ((kindPick.dataset.kindPick === 'alt' || kindPick.dataset.kindPick === 'main') && lookUp.kind === 'found' && tooSmallForAlt(lookUp.game.power)) {
+      showPlayerNote('in_game_id', kindPick.dataset.kindPick === 'main' ? MAIN_TOO_SMALL : ALT_TOO_SMALL);
       return true;
     }
     listedDraft.kind = kindPick.dataset.kindPick;

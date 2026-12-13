@@ -84,6 +84,8 @@ export interface GameRead {
   avatar: string | null;
   power: number | null;
   powerRank: number | null;
+  // The furnace level (30 before the Fire Crystal levels).
+  furnace?: number | null;
   state: number | null;
   allianceTag: string | null;
   // The rank in the alliance, as the game writes it ("R4").
@@ -160,6 +162,7 @@ export function gameReadOf(row: Row | null | undefined): GameRead | null {
     name: String(player.nick_name),
     avatar: player.avatar_url ? String(player.avatar_url) : null,
     power: player.power ? Number(player.power) : null,
+    furnace: numberOrNull(player.furnace_level),
     powerRank: numberOrNull(data?.ranks?.power_rank) ?? boards['Personal Power']?.rank ?? null,
     state: player.kid ? Number(player.kid) : row.state_number ? Number(row.state_number) : null,
     allianceTag: player.alliance?.abbr ? String(player.alliance.abbr) : null,
