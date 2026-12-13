@@ -228,6 +228,8 @@
 .bt-ratio-one b { color: var(--text); }
 /* A column head of Attendance that sorts it: the head's own look, the lit one in the text colour. */
 .inv.att .att-sort { all: unset; cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+/* After the reset: the word in the middle of its column (her, 13 Dec 05:19). */
+.inv.att .att-head > .att-sort { justify-self: center; text-align: center; }
 .inv.att .att-sort.on { color: var(--text); }
 /* The phone's small tabs across the page's width, as Frostdragon Tyrant's (her, 13 Dec 04:05). */
 @media (max-width: 999px) {
