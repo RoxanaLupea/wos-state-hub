@@ -67,8 +67,10 @@
 /* A day's name may take two lines: every label keeps two lines' height, so the pictures sit on one line. */
 .foundry-result.showdown-banner .fb-mvp .what { display: flex; align-items: flex-end; justify-content: center; text-align: center; }
 .foundry-result.showdown-banner .fb-mvps .fb-mvp .what { white-space: nowrap; }
-/* Winter Siege (winter-siege-result.ts): the star with the stars left, the fist on the Remaining Power line. */
-.winter-siege-banner .fb .totals img.ws-star { width: 1.125rem; height: 1.125rem; object-fit: contain; flex: none; }
-.winter-siege-banner .fb-row.fb-end-line em { display: inline-flex; align-items: center; gap: 0.3125rem; }
-.winter-siege-banner .fb-row.fb-end-line em img { width: 1rem; height: 1rem; object-fit: contain; }
-.winter-siege-banner .fb-row.fb-end-line { background: rgba(10, 14, 26, 0.16); }
+/* Winter Siege (winter-siege-result.ts): each side's box holds the stars left (star) and the power left (fist). */
+.foundry-result.winter-siege-banner .fb .totals strong { gap: 0.875rem; }
+.foundry-result.winter-siege-banner .fb .totals strong.theirs { justify-content: flex-end; }
+.winter-siege-banner .ws-v { display: inline-flex; align-items: center; gap: 0.3125rem; }
+.winter-siege-banner .ws-v img { width: 1.125rem; height: 1.125rem; object-fit: contain; flex: none; }
+.foundry-result.winter-siege-banner .fb .totals { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.foundry-result.winter-siege-banner .fb .totals strong { font-size: 1.0625rem; white-space: nowrap; gap: 0.5rem; }
