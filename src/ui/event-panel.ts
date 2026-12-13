@@ -2231,7 +2231,7 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
     '<div class="event-page-title"><h2>' +
     (occurrence.wasCancelled ? '<span class="cancelled-mark" aria-label="Cancelled">&times;</span> ' : '') +
     escapeForPage(eventTypeName(headEventTypeId) + options.allianceTags) + '</h2>' +
-    `<span class="event-note">${escapeForPage(tabs.some(tab => tab.id === 'timeline') ? spanDaysText(headStart, headEnd) : spanText(headStart, headEnd))}</span>` +
+    `<span class="event-note">${escapeForPage(spanDaysText(headStart, headEnd))}</span>` +
     // The alliance's tier under the name, in capitals, with a tiny edit for R4s (Roxanne,
     // 27 Nov: "we are not gonna write tier").
     (options.tierLineHtml ?? '') +
