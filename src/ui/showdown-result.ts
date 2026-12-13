@@ -135,15 +135,20 @@ export function showdownResult(view: ShowdownResultView): string {
       `<div class="fb-mvp"><span class="what">${escapeForPage(what)}</span><span class="pic-spot"><span class="pic">${pictureOf(player.avatar, player.name)}</span>` +
       `${battle ? '<b class="fb-battle-mvp">MVP</b>' : ''}</span><span class="name">${player.alliance ? `[${escapeForPage(player.alliance)}]` : ''}${escapeForPage(player.name)}</span></div>`;
     const battleMvp = writtenPlayer(detail('battle_mvp'), detail('battle_mvp_id'), detail('battle_mvp_avatar'));
-    const cells = mvpCell('Battle', battleMvp, true) + days.map(({ day, name }) =>
+    const dayMvps = days.map(({ day, name }) =>
       mvpCell(name, writtenPlayer(detail('mvp' + day), detail('mvp' + day + '_id'), detail('mvp' + day + '_avatar')))).join('');
+    // Only the battle's MVP (the Battle Record): one line on the banner, a small picture and the name, as the game's
+    // card (her, 13 Dec: "only 1 line with a small pic when we only have one mvp"). With the days' MVPs: all of them below.
+    const oneLine = battleMvp && !dayMvps ? `<div class="fb-row sd-one-mvp"><b>MVP</b><span class="pic">${pictureOf(battleMvp.avatar, battleMvp.name)}</span>` +
+      `<span class="name">${battleMvp.alliance ? `[${escapeForPage(battleMvp.alliance)}]` : ''}${escapeForPage(battleMvp.name)}</span></div>` : '';
+    const cells = oneLine ? '' : mvpCell('Battle', battleMvp, true) + dayMvps;
     const horn = hornImage ? hornImage.replace('<img ', '<img class="sd-horn-icon" ') : '';
     return '<div class="foundry-result showdown-banner">' + battleBanner({
       className: `${won ? ' won' : lost ? ' lost' : ''}${dayRows ? '' : ' no-rows'}`, verdictHtml: won ? '<b>Victory!</b>' : lost ? '<b>Defeat</b>' : '',
       oursHtml: `<b>#${view.ourState} [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small>`,
       theirsHtml: `<b>${view.opponentTag ? `[${escapeForPage(view.opponentTag)}] ` : ''}${view.opponentState ? '#' + escapeForPage(view.opponentState) : ''}</b>` +
         `<small>${escapeForPage(detail('opponent_name'))}</small>`,
-      icon: horn, ourTotalHtml: String(ours), theirTotalHtml: String(theirs), rowsHtml: dayRows
+      icon: horn, ourTotalHtml: String(ours), theirTotalHtml: String(theirs), rowsHtml: dayRows + oneLine
     }) + (cells ? `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${cells}</div>` : '') + '</div>';
   }
   const body = `<div class="sd editing">${head}<div class="sd-days">${items}</div>${kept}</div>`;

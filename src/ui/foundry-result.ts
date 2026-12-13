@@ -238,9 +238,11 @@ function drawBanner(banner: HTMLElement): void {
   // Measured from the content (the rows' bottom), never from the art drawn last time.
   const rows = banner.querySelector<HTMLElement>('.rows');
   const contentBottom = rows ? rows.offsetTop + rows.offsetHeight : banner.scrollHeight;
-  const height = contentBottom + width * 0.30;       // the halves run on below the rows and fade
+  // The halves run on below the rows and fade; a short banner (Showdown kept from the Battle Record) only a little.
+  const below = banner.classList.contains('no-rows') ? width * 0.06 : width * 0.30;
+  const height = contentBottom + below;
   banner.style.height = height + 'px';
-  banner.style.marginBottom = -(width * 0.30) + 'px';
+  banner.style.marginBottom = -below + 'px';
   const middle = width / 2, top = above, flat = width * 0.37, dip = width * 0.075;
   const left = roundedPath([[0, top], [flat, top], [middle, top + dip], [middle, height], [0, height]], [30, 5, 0, 0, 0]);
   const right = roundedPath([[width, top], [width - flat, top], [middle, top + dip], [middle, height], [width, height]], [30, 5, 0, 0, 0]);

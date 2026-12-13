@@ -50,3 +50,10 @@
 /* The MVPs centred, however many there are (the battle's and up to six days'). */
 .foundry-result.showdown-banner .fb-mvps { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 0.75rem; }
 .foundry-result.showdown-banner .fb-mvps .fb-mvp { flex: 0 0 25%; }
+/* The battle's MVP alone: one line on the banner, as the game's Battle Record card. */
+.foundry-result.showdown-banner .fb-row.sd-one-mvp { display: flex; justify-content: center; align-items: center; gap: 0.625rem; }
+.foundry-result.showdown-banner .sd-one-mvp > b { font-size: 0.8125rem; font-weight: 900; letter-spacing: .04em; color: #F4CF63; }
+.foundry-result.showdown-banner .sd-one-mvp .pic { width: 1.5rem; height: 1.5rem; border-radius: 25%; overflow: hidden; display: inline-flex; align-items: center;
+  justify-content: center; background: rgba(255, 255, 255, 0.12); font-size: 0.6875rem; font-weight: 800; color: var(--text-muted); flex: none; }
+.foundry-result.showdown-banner .sd-one-mvp .pic img { width: 100%; height: 100%; object-fit: cover; }
+.foundry-result.showdown-banner .sd-one-mvp .name { font-size: 0.875rem; font-weight: 800; color: #fff; }
