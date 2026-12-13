@@ -174,6 +174,8 @@ const view = {
   hiddenEvents: new Set<string>(),
   // Whether "Show on the calendar" is open (on the leaderboards, the boards' priority list).
   filtersOpen: false,
+  // My alliance › Results: the event whose history is open, or empty for the latest results.
+  resultHistory: '',
   // The leaderboards' filters, one for State > Leaderboards and one for SvS > Side by side (Roxanne, 29 Nov: "it should
   // be a filter for the svs and a separate one for state leaderboards"): the boards' order, those hidden (on the phone
   // and the computer alike), and how many ranks.
@@ -2287,7 +2289,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
   if (key === 'event|plan') return planPage(workContext());
   if (key === 'alliance|members') return allianceMembersPage(workContext(), allianceFamilyOf(viewedAllianceId()));
   if (key === 'alliance|academies') return academiesPage(workContext());
-  if (key === 'alliance|results') return allianceResultsPage(workContext(), Number(STATE_NUMBER), view.filtersOpen);
+  if (key === 'alliance|results') return allianceResultsPage(workContext(), Number(STATE_NUMBER), view.filtersOpen, view.resultHistory);
   if (key === 'alliance|opponents') {
     return opponentNotesPage(workContext(), workChoices.get('opponents-others') === 'on', workChoices.get('opponents-all') === 'on');
   }
@@ -3733,6 +3735,7 @@ function handleClicks(event: MouseEvent): void {
     // One of the events in the top bar: the current one follows the calendar again, another stays picked.
     if (pageButton.dataset.eventPick !== undefined) showEvent(pageButton.dataset.eventPick || null);
     view.filtersOpen = false;
+    view.resultHistory = '';
     // Opening Submissions clears the member's red dot at once.
     if (view.openPage === 'submissions') markSubmissionsSeen();
     startAtTop.wholePage = true;
@@ -3843,10 +3846,20 @@ function handleClicks(event: MouseEvent): void {
     draw();
     return;
   }
+  // My alliance › Results: a result opens its event's history; Back (an empty value) returns to the latest results.
+  // A tap on a button, link or field inside a card does its own thing instead.
+  const historyOpener = target.closest<HTMLElement>('[data-result-history]');
+  if (historyOpener && (historyOpener.tagName === 'BUTTON' || !target.closest('button, a, summary, input, select, label, textarea'))) {
+    view.resultHistory = historyOpener.dataset.resultHistory ?? '';
+    startAtTop.wholePage = true;
+    draw();
+    return;
+  }
   const subPageButton = target.closest<HTMLElement>('[data-sub-page]');
   if (subPageButton) {
     view.openSubPage = subPageButton.dataset.subPage as string;
     view.filtersOpen = false;
+    view.resultHistory = '';
     startAtTop.wholePage = true;
     draw();
     return;

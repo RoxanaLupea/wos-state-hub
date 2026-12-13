@@ -216,4 +216,12 @@
 .latest-panel { position: absolute; top: 0; left: 0; }
 .latest-panel .history-head { margin-bottom: 0.25rem; }
 .latest-panel .fb-tab-line { display: none; }
-.latest-panel .head-beside { margin-left: auto; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text); }
+.latest-panel .head-beside, .result-history-top .head-beside { margin-left: auto; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text); }
+/* My alliance › Results: a result opens its event's history; the history has Back, the site's back button, on every
+   screen (her, 14 Dec 00:31). */
+.alliance-results .latest-panel.opens-history { cursor: pointer; }
+.alliance-results .result-history-top { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; margin-bottom: 1.25rem; }
+.alliance-results .result-history-top .history-head { width: 100%; }
+@media (min-width: 1000px) {
+  .alliance-results .result-back.day-back { display: inline-flex !important; }
+}
