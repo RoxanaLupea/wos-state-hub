@@ -5,6 +5,11 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 
 ## In order (her, 12 Dec)
 
+0. Results from her screenshots (13 Dec): Foundry Legion 1 DVL saved (results 5). Alliance Showdown banner like
+   Foundry's, on the preview: full card with day rows, short card (totals and one MVP line) whose fade is gone before the
+   MVP line ends. The 20 Showdown runs and DVL star rating 9 are read, not saved: saved once she accepts the card.
+   She sent game graphics (Victory, Defeat, two VS, sword banner, star trophy, star, fist, WIN); where they go is hers.
+
 1. Every page on the 18 columns (notes/standards/layout.md), the most natural move for each page we have; pages with
    no content are hidden until they have some. Already on the 18: Calendar, Fortress, Transfers, SvS, Tyrant, State
    Alliances, My alliance Times, the player profile. Fortress Phase keeps its proportions on the small laptop, her
