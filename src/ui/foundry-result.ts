@@ -116,12 +116,15 @@ export function foundryResult(view: FoundryResultView): string {
     Array.from(view.details).filter(([key]) => !SHOWN.has(key))
       .map(([key, text]) => `<input type="hidden" name="detail_${escapeForPage(key)}" value="${escapeForPage(text)}">`).join('') : '';
 
+  // Only the totals (a Battle Record): the short banner, as Showdown's, without the empty rows and MVPs (her, 13 Dec).
+  const hasRows = editing || FOUNDRY_RESULT_ROWS.some(([ours, , theirsKey]) => detail(ours) || detail(theirsKey));
+  const hasMvps = editing || FOUNDRY_MVPS.some(([, nameKey]) => detail(nameKey));
   const banner = battleBanner({
-    className: `${won ? ' won' : lost ? ' lost' : ''}${editing ? ' editing' : ''}`, verdictHtml: verdict,
+    className: `${won ? ' won' : lost ? ' lost' : ''}${editing ? ' editing' : ''}${hasRows ? '' : ' no-rows'}`, verdictHtml: verdict,
     oursHtml: `<b><i class="st">#${view.ourState}</i> [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small>`, theirsHtml: theirs,
     icon: AXE, ourTotalHtml: value('detail_our_points', detail('our_points')), theirTotalHtml: value('detail_their_points', detail('their_points')),
-    rowsHtml: rows
-  }) + `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${mvps}</div>`;
+    rowsHtml: (hasRows ? rows : '') + (hasMvps ? `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${mvps}</div>` : '')
+  });
 
   const tabLine = `<div class="fb-tab-line">${view.tabsHtml}<span class="fb-actions">${view.actionsHtml}</span></div>`;
   const body = `<div class="foundry-result">${tabLine}${banner}${membersFold(view)}${kept}</div>`;
@@ -247,10 +250,11 @@ function drawBanner(banner: HTMLElement): void {
   const contentBottom = rows ? rows.offsetTop + rows.offsetHeight : banner.scrollHeight;
   // The halves run on below the rows and fade. A short banner (Showdown kept from the Battle Record) ends with its MVP line:
   // the fade starts higher and is gone before the MVP line ends (her, 13 Dec).
+  // Foundry's full card ends with its MVPs the same way (her, 13 Dec: "the card ends with MVPs").
   const short = banner.classList.contains('no-rows');
-  const below = short ? 0 : width * 0.30;
+  const lastLine = short ? banner.querySelector<HTMLElement>('.sd-one-mvp, .fb-mvps') : banner.querySelector<HTMLElement>('.rows .fb-mvps');
+  const below = lastLine || short ? 0 : width * 0.30;
   const height = contentBottom + below;
-  const lastLine = short ? banner.querySelector<HTMLElement>('.sd-one-mvp, .fb-mvps') : null;
   const fadeEnd = lastLine ? lastLine.offsetTop + lastLine.offsetHeight * 0.6 : height;
   const fadeStart = fadeEnd - width * 0.42;
   banner.style.height = height + 'px';
@@ -273,7 +277,7 @@ function drawBanner(banner: HTMLElement): void {
     <linearGradient id="fb-streak" x1="0" y1="0" x2="1" y2="1"><stop offset="0.30" stop-color="#fff" stop-opacity="0"/><stop offset="0.40" stop-color="#fff" stop-opacity="0.07"/><stop offset="0.47" stop-color="#fff" stop-opacity="0"/><stop offset="0.62" stop-color="#fff" stop-opacity="0"/><stop offset="0.66" stop-color="#fff" stop-opacity="0.04"/><stop offset="0.70" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <filter id="fb-grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
     <clipPath id="fb-both"><path d="${left}"/><path d="${right}"/></clipPath>
-    <linearGradient id="fb-fade-colour" gradientUnits="userSpaceOnUse" x1="0" y1="${short ? fadeStart : height - width * 0.36}" x2="0" y2="${fadeEnd}"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fb-fade-colour" gradientUnits="userSpaceOnUse" x1="0" y1="${lastLine ? fadeStart : height - width * 0.36}" x2="0" y2="${fadeEnd}"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <mask id="fb-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><rect x="0" y="0" width="${width}" height="${height}" fill="url(#fb-fade-colour)"/></mask></defs>
     <g mask="url(#fb-fade)"><path d="${left}" fill="url(#fb-blue)"/><path d="${right}" fill="url(#fb-red)"/>
     ${['fb-shade', '', 'fb-sheen', 'fb-light', 'fb-streak'].map(fill => fill
