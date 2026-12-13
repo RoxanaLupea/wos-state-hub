@@ -201,5 +201,5 @@ opponent_name, opponent_legion, our_points, their_points, members_count, their_m
 Source: Roxanne's screenshots of the result, Legion Tally and Personal Arsenal Points, sent 13 Dec 2026 (screenshots
 branch, foundry-battle/result-2026-12-13-legion-2/). Win vs #1491 [HOM]HOMEOFMAYHEM, 371,859 to 152,111; rewards,
 control duration, the four MVPs, 18 mercenary sieges, 37 members with points. Legion 2 taken from the time she sent
-them (after 19:00 UTC). Opponent legion and members are not needed: "We only care about our legion" (her, 13 Dec 2026). Member 23's name
-read as °ɞfam5202ɞ° (not certain).
+them (after 19:00 UTC). Opponent legion and members are not needed: "We only care about our legion" (her, 13 Dec 2026). Members and MVPs matched to
+their accounts (game_players, DVL): names as the game spells them, with player ids; Izzy has no account there yet.
