@@ -7,6 +7,8 @@
 // the rows are sorted on save.
 import { escapeForPage } from './escape.ts';
 import './championship-results.css';
+import { battleBanner } from './foundry-result.ts';
+import { imageUrl } from './event-icon.ts';
 
 export const CHAMPIONSHIP_EDIT_FORM_ID = 'championship-result';
 export const CHAMPIONSHIP_ROUND_COUNT = 5;
@@ -192,9 +194,40 @@ function rankingSection(options: ChampionshipDrawOptions): string {
     `<b>${place}</b></h3><div class="ac-rank${editing ? ' editing' : ''}">${head}${body}</div></section>`;
 }
 
+// The Championship as a card (her, 14 Dec 00:48-00:59): the battle banner's look in one colour, not split, since the
+// group has no one opponent; the group rank at the top where Victory sits; a row per round with the flags, the game's
+// WIN with its stars on the side that won; the group ranking folded under the card, opened and closed like Members.
+function championshipBanner(options: ChampionshipDrawOptions): string {
+  const { view } = options;
+  const win = `<img class="ac-win" src="${imageUrl('results/win')}" alt="WIN">`;
+  const rows = view.rounds.map((round, index) => {
+    const ours = lanesWon(round.lanes), theirs = LANE_COUNT - ours;
+    const opponent = (round.opponentState ? `#${escapeForPage(round.opponentState)} ` : '') + escapeForPage(round.opponentAlliance);
+    return `<div class="fb-row ac-row${index === view.rounds.length - 1 ? ' fb-end-line' : ''}">` +
+      `<span>${ours}${ours > theirs ? win : ''}</span><em>Round ${round.number}<small>${opponent}</small></em>` +
+      `<span>${theirs > ours ? win : ''}${theirs}</span></div>`;
+  }).join('');
+  const match = /^\[([^\]]+)\](.*)$/.exec(options.ourAlliance);
+  const ours = `<b><i class="st">#${options.ourState}</i> [${escapeForPage(match ? match[1] : options.ourAlliance)}]</b>` +
+    `<small>${escapeForPage(match ? match[2] : '')}</small>`;
+  const banner = battleBanner({
+    className: ' one-colour no-rows', verdictHtml: view.rank ? `<b>${ordinal(view.rank)} Place</b>` : '',
+    oursHtml: ours, theirsHtml: '', icon: '', ourTotalHtml: '', theirTotalHtml: '', rowsHtml: rows
+  });
+  const ranking = view.ranking.length
+    ? `<details class="points-list fb-members ac-ranking-fold"><summary><span class="fb-members-title">Group ranking</span>` +
+      `<span class="count">${view.ranking.length}</span></summary>${rankingSection({ ...options, isEditing: false, withRanking: false })}</details>`
+    : '';
+  return `<div class="foundry-result ac-banner">${banner}${ranking}</div>`;
+}
+
 // The Results tab of a Championship run: drawn, or being added or changed in place.
 export function championshipResult(options: ChampionshipDrawOptions): string {
   const { view, isEditing } = options;
+  if (!isEditing && view.rounds.length) {
+    return championshipBanner(options) +
+      (options.contributors.length ? `<div class="ac-credit"><span>Submitted by</span>${options.contributors.join('')}</div>` : '');
+  }
   // While adding, every round already fought is asked for, those not recorded yet empty.
   const shownRounds: ChampionshipRound[] = isEditing
     ? Array.from({ length: Math.min(CHAMPIONSHIP_ROUND_COUNT, Math.max(options.roundsFought, view.rounds.length)) }, (_, index) =>
