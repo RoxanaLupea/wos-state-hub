@@ -177,9 +177,7 @@ function rankingSection(options: ChampionshipDrawOptions): string {
     const us = row.isUs ? ' us' : '';
     const who = `<span class="who${us}">${escapeForPage(row.alliance)}<small>#${escapeForPage(row.state)}</small></span>`;
     if (!editing) {
-      // Places 1 to 3 as the game's rank badges, the same pictures as the rewards' ranks (her, 14 Dec 01:30).
-      const place = index < 3 ? `<img class="ac-rank-badge" src="${imageUrl('ranks/rank-' + (index + 1))}" alt="${index + 1}">` : String(index + 1);
-      return `<span class="${us.trim()}">${place}</span>${who}` +
+      return `<span class="${us.trim()}">${index + 1}</span>${who}` +
         `<span class="n${us}">${escapeForPage(row.points)}</span><span class="n${us}">${escapeForPage(row.flags)}</span>` +
         `<span class="n${us}">${escapeForPage(row.defeated)}</span>`;
     }
