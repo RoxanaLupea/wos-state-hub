@@ -6806,8 +6806,19 @@ function startListening(): void {
     // The site puts every scroll back itself; the browser's own would jump to the top
     // whenever the history steps back.
     history.scrollRestoration = 'manual';
+    // A new day (her, 13 Dec: at 00:33 UTC the calendar still marked the 12th): the page is drawn again once the
+    // date changes, unless something is open or being edited; then at the next check.
+    let drawnDay = todayNumber();
+    const drawIfNewDay = () => {
+      if (todayNumber() === drawnDay) return;
+      if (document.querySelector('.app.sheet-open, .editing, .dragging, .leave-prompt')) return;
+      drawnDay = todayNumber();
+      draw();
+    };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') drawIfNewDay(); });
     // The clock in the top bar, and the bars when the window changes width.
     window.setInterval(() => {
+      drawIfNewDay();
       const clock = document.getElementById('clockTime');
       if (clock) clock.textContent = gameClockText(nowMinute());
       // The countdown on Invites, while nothing is being typed or moved there.

@@ -692,6 +692,9 @@
   .app.sheet-open .page > :not(.calendar-layout),
   .app.sheet-open .calendar-panel,
   .app.sheet-open .next-up { visibility: hidden; }
+  /* The held dates show themselves while the month scrolls; under an open day they stay hidden (her, 13 Dec: the
+     dates were drawn over the day's timeline). */
+  .app.sheet-open .held-dates.showing { visibility: hidden; }
 }
 
 /* The Fortress Battles event's battles: one row per fort, its time and when its rewards
