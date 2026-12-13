@@ -191,9 +191,14 @@ function rankingSection(options: ChampionshipDrawOptions): string {
       `<input type="hidden" name="ranking_us" value="${row.isUs ? '1' : ''}"></span>` + who +
       field('points', row.points) + field('flags', row.flags) + field('defeated', row.defeated);
   }).join('');
-  const place = !editing && view.rank ? ordinal(view.rank) : '';
+  // Drawn, the ranking opens and closes under its title; the place is shown at the top of the card (her, 14 Dec
+  // 00:58: "The rank should be noted at the top and then the rounds with the ranking details with expand/colapse").
+  if (!editing) {
+    return '<section class="svs-part ac-ranking-part"><details class="ac-ranking-fold"><summary class="panel-title part-title">Group ranking</summary>' +
+      `<div class="ac-rank">${head}${body}</div></details></section>`;
+  }
   return '<section class="svs-part ac-ranking-part"><h3 class="panel-title part-title">Group ranking' +
-    `<b>${place}</b></h3><div class="ac-rank${editing ? ' editing' : ''}">${head}${body}</div></section>`;
+    `<b></b></h3><div class="ac-rank editing">${head}${body}</div></section>`;
 }
 
 // The Results tab of a Championship run: drawn, or being added or changed in place.
@@ -221,7 +226,11 @@ export function championshipResult(options: ChampionshipDrawOptions): string {
   const keptRanking = isEditing && !options.withRanking && view.ranking.length
     ? `<input type="hidden" name="detail_ranking" value="${escapeForPage(JSON.stringify(view.ranking))}">` +
       `<input type="hidden" name="rank" value="${view.rank ?? ''}">` : '';
-  const body = rounds + ranking + keptRanking;
+  // The group place first, with the game's rank badge for 1st to 3rd (her, 14 Dec 01:30-01:32).
+  const place = !isEditing && view.rank
+    ? `<div class="ac-place">${view.rank <= 3 ? `<img class="ac-place-badge" src="${imageUrl('ranks/rank-' + view.rank)}" alt="">` : ''}` +
+      `<b>${ordinal(view.rank)}</b></div>` : '';
+  const body = place + rounds + ranking + keptRanking;
   return isEditing
     ? `<form class="svs-result ac-result ac-editing" id="${CHAMPIONSHIP_EDIT_FORM_ID}" data-form="result" data-key="${escapeForPage(options.formKey)}">` +
       body + (options.submissionId ? `<input type="hidden" name="submission_id" value="${escapeForPage(options.submissionId)}">` : '') +

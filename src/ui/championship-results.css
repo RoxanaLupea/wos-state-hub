@@ -56,3 +56,12 @@ button.ac-lane::after { content: ''; position: absolute; inset: -9px 0; }
 .ac-round .svs-day-values > span:has(.ac-win) { display: inline-flex; align-items: center; gap: 0.25rem; }
 .ac-round .svs-day-values > span:last-child:has(.ac-win) { justify-content: flex-end; }
 .ac-round .ac-win { display: block; height: 1.125rem; width: auto; }
+/* The group place at the top of the card, with the game's rank badge for 1st to 3rd (her, 14 Dec 01:30-01:32). */
+.ac-place { display: flex; align-items: center; justify-content: center; gap: 0.625rem; margin: 0.25rem 0 0; }
+.ac-place .ac-place-badge { display: block; width: 3rem; height: auto; filter: drop-shadow(0 0.125rem 0.25rem rgba(0,0,0,.35)); }
+.ac-place b { font-size: 1.5rem; font-weight: 900; color: var(--text); letter-spacing: 0.02em; }
+/* The group ranking opens and closes under its title. */
+.ac-ranking-fold > summary { list-style: none; cursor: pointer; }
+.ac-ranking-fold > summary::-webkit-details-marker { display: none; }
+.ac-result .ac-ranking-part .ac-ranking-fold > summary::after { transform: rotate(-45deg); margin-top: 0; }
+.ac-result .ac-ranking-part .ac-ranking-fold[open] > summary::after { transform: rotate(45deg); margin-top: -4px; }
