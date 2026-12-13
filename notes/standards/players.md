@@ -152,3 +152,6 @@ Exalted only on FC10 (confirmed 22 Nov). Not confirmed: skill levels 0 to 3.
   player is shown (Roxanne, 3 Dec: "those who are using the app will have the link thing. So I think this should be a
   generic rule wherever we are displaying a player. If they are connected, they will have the link thingy tiny after
   their name").
+
+- The troop icon is one object (her, 13 Dec 05:26): the FC badge (38% of its height) and the skill level (33% of its width) are
+  measured from the .tp box in invites.css; a list sets only the box and the picture size.
