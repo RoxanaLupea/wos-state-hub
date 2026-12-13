@@ -122,8 +122,6 @@
 .alliance-page .am-card .am-troops .tp .p { height: 2.15em; }
 /* An empty troop slot keeps its place without the Invites page's margin for its empty lists (.inv .empty). */
 .alliance-page .am-card .am-troops .tp.empty { margin: 0; }
-.alliance-page .am-card .am-troops .tp .f { height: 0.9em; top: -0.05em; left: -0.2em; }
-.alliance-page .am-card .am-troops .tp .sk { transform: scale(0.75); transform-origin: left bottom; }
 .alliance-page .am-power { grid-area: power; align-self: end; font-size: 0.9em; font-weight: 700; color: rgba(255, 255, 255, 0.88);
   font-variant-numeric: tabular-nums; white-space: nowrap; }
 
@@ -131,13 +129,11 @@
 @media (min-width: 600px) {
   .alliance-page .ap-card { font-size: 0.9375rem; }
   .alliance-page .am-colours { font-size: 0.875rem; }
-  .alliance-page .am-card .am-troops .tp .sk { transform: scale(0.8); }
 }
 @media (min-width: 1000px) {
   .alliance-page .ap-card { font-size: 1.0625rem; padding: 1.6em 1.8em 1.6em; }
   .alliance-page .ap-name { font-size: 2.2em; }
   .alliance-page .am-colours { font-size: 1.0625rem; }
-  .alliance-page .am-card .am-troops .tp .sk { transform: scale(0.95); }
 }
 
 /* On the State page the alliances' cards stand together: under each other on a phone, four beside each other on a
@@ -177,7 +173,6 @@
     justify-self: stretch; gap: 0.3em; margin-top: 0.6em; }
   .alliance-merged .am-card .am-troops .tp { width: 3em; height: 3.2em; }
   .alliance-merged .am-card .am-troops .tp .p { height: 3em; width: auto; }
-  .alliance-merged .am-card .am-troops .tp .f { height: 1em; top: -2px; left: -4px; }
   .alliance-merged .am-card .am-troops:empty, .alliance-merged .am-card .am-troops:not(:has(.tp:not(.empty))) { display: none; }
   /* The R5: the same card as the others, 3 columns wide (her, 10 Dec: "why it's bigger but the name still doesn't fit";
      "3 columns, 4 members"). */

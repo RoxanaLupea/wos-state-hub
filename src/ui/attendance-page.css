@@ -22,8 +22,6 @@
 .inv.att .att-row .troops { display: flex; gap: 0.25rem; }
 .inv.att .att-row .tp { width: 1.875rem; height: 2rem; }
 .inv.att .att-row .tp .p { height: 1.875rem; }
-.inv.att .att-row .tp .f { height: 0.75rem; top: -1px; left: -3px; }
-.inv.att .att-row .tp .sk { transform: scale(0.85); transform-origin: left bottom; }
 .inv.att .att-lab { text-align: right; font-size: 0.875rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
 .inv.att .att-times { text-align: right; font-size: 0.875rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums;
   white-space: nowrap; }
@@ -37,7 +35,6 @@
   .inv.att .att-row .troops { gap: 0.125rem; }
   .inv.att .att-row .tp { width: 1.5625rem; height: 1.6875rem; }
   .inv.att .att-row .tp .p { height: 1.5625rem; }
-  .inv.att .att-row .tp .f { height: 0.625rem; }
   .inv.att .att-lab, .inv.att .att-times { font-size: 0.8125rem; }
   .inv.att .att-times.cant { font-size: 0.75rem; }
 }
