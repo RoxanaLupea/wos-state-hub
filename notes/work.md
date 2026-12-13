@@ -32,6 +32,8 @@ and Alliance requests as three cards on one page.
   day; reward tiles' top line one size (16% of the tile) everywhere; pop-ups plain glass with spaced tiles; Alt needs
   500M power (under it Farm; El Gato and Janice made farms in the database); empty troop slots keep no margins.
 - Roles: the database part is done (13 Dec, her yes).
+- Profile on the preview (13 Dec 03:20): alliance badge in the corner, the same person's characters (Main/Alt/Farm) under
+  the name, Arena team open; pop-ups frosted white (72%) with dark words.
 - Good Girl (902072173, 0.4M) is a main, its owner's only account: waits for her word on mains under 500M.
 
 - Phone grid (12 Dec 20:15, on the preview, waits for her release): 4 columns, 8px edges and gaps; every phone page

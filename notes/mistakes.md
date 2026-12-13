@@ -128,3 +128,4 @@ Mistakes: 50
 49. Wrote "Dragonite" beside its picture (18:29).
 50. Put a new look (the icons' outline) on the live site before she had seen it (19:43).
 51. Left Attack and Defence with no Edit of their own: editable only from the Instructions bar, and on the phone not at all (19:49).
+52. The 8px phone edge took the inner padding off the profile card opened from lists (13 Dec 03:10); fixed before she saw it.
