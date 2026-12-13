@@ -58,4 +58,6 @@
 .foundry-result.showdown-banner .sd-one-mvp .pic img { width: 100%; height: 100%; object-fit: cover; }
 .foundry-result.showdown-banner .sd-one-mvp .name { font-size: 0.875rem; font-weight: 800; color: #fff; }
 /* The short banner's shadow lighter: its halves end close under the MVP line (her, 13 Dec: "the shadow is too strong"). */
-.foundry-result.showdown-banner .fb.no-rows .art { filter: drop-shadow(0 0.375rem 0.75rem rgba(0, 0, 0, 0.08)); }
+.foundry-result.showdown-banner .fb.no-rows .art { filter: none; }
+/* The MVP line lighter than the dark rows (her, 13 Dec: "maybe too black"). */
+.foundry-result.showdown-banner .fb-row.sd-one-mvp { background: rgba(10, 14, 26, 0.16); }
