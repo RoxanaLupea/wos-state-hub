@@ -10,7 +10,7 @@ in git log and notes/work-history.md (the old version of this file, kept in case
    MVP line ends. Showdown long and short APPROVED (her, 13 Dec 19:10). The 20 Battle Record runs (results 6-25) and
    DVL star rating 9 saved 13 Dec 19:11; s-showdown first_date moved to 2025-06-23 so every run opens with its card.
    Winter Siege: 5 DVL runs saved 13 Dec 19:45, start moved to 2026-08-17; no card yet (she designs it). DVL tier saved
-   Exalted (was Legendary); the game's level III and 3 gears have no place yet. Card: short version only (her), APPROVED 13 Dec 19:53.
+   Exalted (was Legendary); level III and 3 gears saved (new columns winter_siege_level, winter_siege_gears). Card: short version only (her), APPROVED 13 Dec 19:53.
    Open: Showdown on My alliance › Results (only Foundry there now). Not approved yet (waits on her): Foundry long (MVPs in the card) and short (totals, members count, one
    MVP), State of Power banner (my draft, she has not said how).
    Her pictures in (notes/crops.md): Victory/Defeat/ice VS on the banners, foundry power sword, Showdown star trophy;
