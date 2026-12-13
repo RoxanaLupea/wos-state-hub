@@ -6924,6 +6924,12 @@ function startListening(): void {
     window.addEventListener('resize', layOutCalendarAgain);
     // With a mouse, the wheel also moves rows that scroll only sideways.
     letWheelScrollSidewaysRows();
+    // My alliance › Results: a panel that opens or closes a list (Members) grows or shrinks, so the panels under it
+    // are placed again instead of being drawn over (her, 14 Dec 00:37).
+    document.addEventListener('toggle', event => {
+      const box = event.target instanceof Element ? event.target.closest('[data-result-panels]') : null;
+      if (box?.parentElement) layOutResultPanels(box.parentElement);
+    }, true);
     // The dots between a timeline's points follow its rows' heights.
     window.addEventListener('resize', () => { layOutTimelineDots(document); drawFoundryResults(document); layOutResultPanels(document); sizeLabelSlots(document); fitRewardLabels(document.body); placeRewardLines(document); });
     void document.fonts?.ready.then(() => layOutTimelineDots(document));
