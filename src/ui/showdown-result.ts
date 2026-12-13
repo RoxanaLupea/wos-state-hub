@@ -152,7 +152,7 @@ export function showdownResult(view: ShowdownResultView): string {
       theirsHtml: `<b>${view.opponentTag ? `[${escapeForPage(view.opponentTag)}] ` : ''}${view.opponentState ? '<i class="st">#' + escapeForPage(view.opponentState) + '</i>' : ''}</b>` +
         `<small>${escapeForPage(detail('opponent_name'))}</small>`,
       icon: horn, ourTotalHtml: String(ours), theirTotalHtml: String(theirs), rowsHtml: dayRows + oneLine
-    }) + (cells ? `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${cells}</div>` : '') + '</div>';
+    }) + (cells ? `<div class="fb-mvps">${cells}</div>` : '') + '</div>';
   }
   const body = `<div class="sd editing">${head}<div class="sd-days">${items}</div>${kept}</div>`;
   if (!editing) return body;
