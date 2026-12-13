@@ -13,6 +13,7 @@ import { longDayText, shortDayText } from './day-names.ts';
 import { dayFromText } from '../calendar/days.ts';
 import type { WorkContext } from './working-pages.ts';
 import { SHOWDOWN_RESULT_FORM_ID, showdownResult } from './showdown-result.ts';
+import { winterSiegeResult } from './winter-siege-result.ts';
 import { SUNFIRE_EDIT_FORM_ID, sunfireResult, sunfireResultEditor, type SunfireRun } from './sunfire-results.ts';
 import { SVS_EDIT_FORM_ID, historyLink, svsResult, svsResultEditor, type Outcome, type SvsHold, type SvsPart, type SvsRun } from './svs-results.ts';
 import svsHistory from '../../seed/svs-results.json';
@@ -639,6 +640,16 @@ function allianceResults(options: ResultsOptions): string {
   if (eventTypeId === 'alliance-championship') return championshipResults(options, allianceId, recorded);
   if (eventTypeId === 'foundry') return foundryResults(options, allianceId, recorded);
   if (eventTypeId === 'showdown') return showdownResults(options, allianceId, recorded);
+  if (eventTypeId === 'winter-siege' && !isEditing(options)) {
+    const run = recorded.find(one => one.row.event_date === options.runDate && one.row.alliance_id === allianceId);
+    if (run) {
+      const opponent = run.opponents.find(one => Number(one.slot) === 1);
+      return winterSiegeResult({
+        ourState: options.stateNumber, ourTag: allianceTag(allianceId), ourName: context.alliances.find(one => one.id === allianceId)?.name ?? '',
+        opponentState: String(opponent?.opponent_state ?? ''), opponentTag: String(opponent?.opponent_alliance ?? ''), details: run.details
+      });
+    }
+  }
   const ours = recorded.filter(one => one.row.alliance_id === allianceId);
   const runTitle = `${allianceTag(allianceId)} · ${eventTypeName(eventTypeId)} of ${longDayText(dayFromText(options.runDate))}`;
 

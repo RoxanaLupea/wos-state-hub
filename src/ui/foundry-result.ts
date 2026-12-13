@@ -289,7 +289,7 @@ function drawBanner(banner: HTMLElement): void {
   // the fade starts higher and is gone before the MVP line ends (her, 13 Dec).
   // Foundry's full card ends with its MVPs the same way (her, 13 Dec: "the card ends with MVPs").
   const short = banner.classList.contains('no-rows');
-  const lastLine = short ? banner.querySelector<HTMLElement>('.sd-one-mvp, .fb-mvps') : banner.querySelector<HTMLElement>('.rows .fb-mvps');
+  const lastLine = short ? banner.querySelector<HTMLElement>('.sd-one-mvp, .fb-mvps, .fb-end-line') : banner.querySelector<HTMLElement>('.rows .fb-mvps');
   const below = lastLine || short ? 0 : width * 0.30;
   const height = contentBottom + below;
   const fadeEnd = lastLine ? lastLine.offsetTop + lastLine.offsetHeight * 0.6 : height;
