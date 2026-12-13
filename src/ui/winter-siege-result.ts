@@ -21,9 +21,11 @@ export function winterSiegeResult(view: WinterSiegeView): string {
   const star = `<img class="ws-star" src="${imageUrl('results/siege-star')}" alt="">`;
   const fist = `<img class="ws-fist" src="${imageUrl('results/siege-power')}" alt="">`;
   // Stars and power left have the same weight: both in each side's box (her, 13 Dec 19:48).
-  const box = (side: 'ours' | 'theirs') =>
-    `<span class="ws-v">${star}${escapeForPage(detail('stars_left_' + side) || '—')}</span>` +
-    `<span class="ws-v">${fist}${escapeForPage(detail('power_left_' + side) || '—')}</span>`;
+  // The two sides mirror each other: stars then power on the left, power then stars on the right (her, 13 Dec 19:52).
+  const value = (picture: string, key: string) => `<span class="ws-v">${picture}${escapeForPage(detail(key) || '—')}</span>`;
+  const box = (side: 'ours' | 'theirs') => side === 'ours'
+    ? value(star, 'stars_left_ours') + value(fist, 'power_left_ours')
+    : value(fist, 'power_left_theirs') + value(star, 'stars_left_theirs');
   return '<div class="foundry-result showdown-banner winter-siege-banner">' + battleBanner({
     className: `${won ? ' won' : lost ? ' lost' : ''} no-rows`, verdictHtml: verdictArt(won, lost),
     oursHtml: `<b><i class="st">#${view.ourState}</i> [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small>`,
