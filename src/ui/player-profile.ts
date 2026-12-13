@@ -893,7 +893,8 @@ function accountsEditor(editing: NonNullable<ProfileOptions['kindsEditing']>): s
 // level" is. Editing is in place: a small box where the number is, then Cancel and Save
 // as icons.
 function foundryLine(account: Row, options: ProfileOptions): string {
-  const logo = `<img src="${imageUrl('events/foundry')}" alt="Foundry">`;
+  // Foundry power's own picture, the sword on the banner (her, 13 Dec).
+  const logo = `<img src="${imageUrl('results/foundry-power')}" alt="Foundry power">`;
   const value = account.foundry_power ? foundryText(account.foundry_power) : '';
   if (options.ownAccount && options.foundryEditing) {
     const editing = options.foundryEditing;

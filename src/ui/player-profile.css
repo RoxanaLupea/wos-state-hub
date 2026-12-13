@@ -39,7 +39,7 @@
 .pp .foundry span { text-box: trim-both cap alphabetic; }
 /* The words of Add foundry power keep their full height, so the tails of y and p are never cut (Roxanne, 10 Dec). */
 .pp .foundry .remind .words { text-box: none; }
-.pp .foundry img { width: 1.125rem; height: 1.125rem; margin: -4px 0; }
+.pp .foundry img { width: 1.125rem; height: 1.125rem; margin: -4px 0; object-fit: contain; }
 /* On the person's own character (owner, 25 Nov): Add foundry power, or the edit icon alone
    after the number, red with a dot while out of date; editing in place, a small box where
    the number is (its digits where they were) and Cancel and Save as icons. */

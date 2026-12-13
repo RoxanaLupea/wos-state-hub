@@ -711,7 +711,10 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
   const tierChoices = (tiers: string[]): [string, string][] => [['', 'Not set'], ...tiers.map(tier => [tier, tier] as [string, string])];
 
   const facts: Column[] = [
-    { label: 'Showdown Star Rating', cell: row => text(row.showdown_star_rating), isNumber: true },
+    // The Star Rating with Alliance Showdown's star trophy, her picture (13 Dec).
+    { label: 'Showdown Star Rating', cell: row => row.showdown_star_rating === null || row.showdown_star_rating === undefined || row.showdown_star_rating === ''
+      ? text(row.showdown_star_rating)
+      : `<span class="rs-star"><img src="${imageUrl('results/showdown-star')}" alt="">${text(row.showdown_star_rating)}</span>`, isNumber: true },
     { label: 'Winter Siege tier', cell: row => text(row.winter_siege_tier) },
     { label: 'Championship tier', cell: row => text(row.championship_tier) },
     { label: 'Championship Stars', cell: row => text(row.championship_stars), isNumber: true }

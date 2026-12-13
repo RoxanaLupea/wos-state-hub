@@ -5,6 +5,7 @@
 // Cancel and Save sit on the tab line. It is also the template for Tundra Arms League's games.
 import './foundry-result.css';
 import { escapeForPage } from './escape.ts';
+import { imageUrl } from './event-icon.ts';
 import { timeField } from './time-field.ts';
 import { pictureOf } from './player-profile.ts';
 import { gameName, playerSearchField, type FoundPlayer } from './player-search.ts';
@@ -70,7 +71,7 @@ export function foundryResult(view: FoundryResultView): string {
     ? `<span class="fb-outcome"><input type="hidden" name="outcome" value="${escapeForPage(view.outcome)}">` +
       `<button type="button" class="pick-word${won ? ' on' : ''}" data-result-outcome="win">Victory!</button>` +
       `<button type="button" class="pick-word${lost ? ' on' : ''}" data-result-outcome="loss">Defeat</button></span>`
-    : won ? '<b>Victory!</b>' : lost ? '<b>Defeat</b>' : '';
+    : verdictArt(won, lost);
 
   const theirs = editing
     ? `<b class="fb-pair">${value('opponent_alliance', view.opponentTag, false, 'Tag')}${value('opponent_state', view.opponentState, false, 'State')}</b>` +
@@ -136,9 +137,15 @@ export interface BattleBannerParts {
   className: string; verdictHtml: string; oursHtml: string; theirsHtml: string;
   icon: string; ourTotalHtml: string; theirTotalHtml: string; rowsHtml: string;
 }
+// Victory or Defeat as the game draws them, her pictures (13 Dec).
+export function verdictArt(won: boolean, lost: boolean): string {
+  if (!won && !lost) return '';
+  return `<img class="verdict-art" src="${imageUrl(won ? 'results/victory' : 'results/defeat')}" alt="${won ? 'Victory!' : 'Defeat'}">`;
+}
+
 export function battleBanner(parts: BattleBannerParts): string {
   return `<div class="fb${parts.className}"><svg class="art" aria-hidden="true"></svg><div class="verdict">${parts.verdictHtml}</div>` +
-    `<div class="sides"><span class="side">${parts.oursHtml}</span><div class="vs">VS</div><span class="side theirs">${parts.theirsHtml}</span></div>` +
+    `<div class="sides"><span class="side">${parts.oursHtml}</span><div class="vs"><img src="${imageUrl('results/vs-ice')}" alt="VS"></div><span class="side theirs">${parts.theirsHtml}</span></div>` +
     `<div class="totals"><strong class="ours">${parts.icon}${parts.ourTotalHtml}</strong>` +
     `<strong class="theirs">${parts.icon}${parts.theirTotalHtml}</strong></div>` +
     `<div class="rows">${parts.rowsHtml}</div></div>`;
@@ -233,7 +240,7 @@ function drawBanner(banner: HTMLElement): void {
   banner.style.setProperty('--w', width + 'px');
   banner.style.height = '';
   banner.style.marginBottom = '';
-  const above = width * 0.13;                       // room above the halves for Victory
+  const above = width * 0.16;                       // room above the halves for Victory (her picture, 0.19 tall, overlaps them a little)
   banner.style.paddingTop = (above + width * 0.035) + 'px';
   // Measured from the content (the rows' bottom), never from the art drawn last time.
   const rows = banner.querySelector<HTMLElement>('.rows');
@@ -282,5 +289,5 @@ function drawBanner(banner: HTMLElement): void {
     vs.style.transform = `translateX(${(middle - (ink.left + ink.width / 2 - box.left)).toFixed(1)}px)`;
   }
   const verdict = banner.querySelector<HTMLElement>('.verdict');
-  if (verdict) verdict.style.top = (top - width * 0.125) + 'px';
+  if (verdict) verdict.style.top = (verdict.querySelector('.verdict-art') ? 0 : top - width * 0.125) + 'px';
 }

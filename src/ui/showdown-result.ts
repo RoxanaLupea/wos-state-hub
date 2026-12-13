@@ -11,7 +11,7 @@ import { escapeForPage } from './escape.ts';
 import { imageUrl } from './event-icon.ts';
 import { pictureOf } from './player-profile.ts';
 import { playerSearchField, type FoundPlayer } from './player-search.ts';
-import { battleBanner } from './foundry-result.ts';
+import { verdictArt, battleBanner } from './foundry-result.ts';
 
 export const SHOWDOWN_RESULT_FORM_ID = 'showdown-result-form';
 
@@ -147,7 +147,7 @@ export function showdownResult(view: ShowdownResultView): string {
     const cells = dayMvps;
     const horn = hornImage ? hornImage.replace('<img ', '<img class="sd-horn-icon" ') : '';
     return '<div class="foundry-result showdown-banner">' + battleBanner({
-      className: `${won ? ' won' : lost ? ' lost' : ''}${dayRows ? '' : ' no-rows'}`, verdictHtml: won ? '<b>Victory!</b>' : lost ? '<b>Defeat</b>' : '',
+      className: `${won ? ' won' : lost ? ' lost' : ''}${dayRows ? '' : ' no-rows'}`, verdictHtml: verdictArt(won, lost),
       oursHtml: `<b><i class="st">#${view.ourState}</i> [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small>`,
       theirsHtml: `<b>${view.opponentTag ? `[${escapeForPage(view.opponentTag)}] ` : ''}${view.opponentState ? '<i class="st">#' + escapeForPage(view.opponentState) + '</i>' : ''}</b>` +
         `<small>${escapeForPage(detail('opponent_name'))}</small>`,

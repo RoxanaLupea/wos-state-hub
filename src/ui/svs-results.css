@@ -208,3 +208,6 @@
 /* The cards use the whole width of the 16 columns and start where State's Results start, right under the tabs. */
 .work-page.alliance-results { max-width: none; padding-top: 0; }
 .latest-event .history-head { margin-bottom: 0.25rem; }
+/* Showdown Star Rating with its star trophy (her picture, 13 Dec). */
+.rs-star { display: inline-flex; align-items: center; gap: 0.3125rem; }
+.rs-star img { width: 1.125rem; height: 1.125rem; object-fit: contain; }
