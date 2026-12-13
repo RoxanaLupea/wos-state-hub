@@ -61,3 +61,5 @@
 .foundry-result.showdown-banner .fb.no-rows .art { filter: none; }
 /* The MVP line lighter than the dark rows (her, 13 Dec: "maybe too black"). */
 .foundry-result.showdown-banner .fb-row.sd-one-mvp { background: rgba(10, 14, 26, 0.16); }
+/* A day's name may take two lines: every label keeps two lines' height, so the pictures sit on one line. */
+.foundry-result.showdown-banner .fb-mvp .what { min-height: 2.5em; display: flex; align-items: flex-end; justify-content: center; text-align: center; }
