@@ -580,3 +580,15 @@
 @media (max-width: 999px) {
   .pp:not(.in-card) { --edge: 0rem; } /* the profile in a card keeps its edge inside the card */
 }
+
+/* The profile in a card (her, 13 Dec 03:16): the name, then the ID, the power and the alliance line ("DVL R4"), with the
+   alliance's logo beside those three lines and as tall as they are. */
+.pp .chief.card-head { grid-template-columns: var(--pic) minmax(0, 1fr); }
+.pp .chief.card-head .who { grid-column: 2; gap: 0.5rem; }
+.pp .card-head .who-rest { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.75rem; align-items: stretch; }
+.pp .card-head .who-lines { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+.pp .card-head .ally-line { font-size: 0.875rem; font-weight: 800; letter-spacing: .04em; color: color-mix(in srgb, var(--ally) 55%, var(--text)); }
+.pp .card-head .ally-logo { height: 0; min-height: 100%; width: auto; aspect-ratio: 1; object-fit: contain; display: block; }
+.pp .card-head .ally-logo.none { display: flex; align-items: center; justify-content: center; border-radius: 0.5rem; background: var(--glass-strong);
+  font-weight: 800; font-size: 1.25rem; color: var(--text-muted); }
+.pp .card-head .who-lines > * { white-space: nowrap; }

@@ -731,6 +731,8 @@ export interface ProfileOptions {
   // Another player's characters, those of the same person (her, 13 Dec: "I need to know which accounts are connected"):
   // each opens its own profile.
   linked?: { player: ProfilePlayer; kind: string }[];
+  // The profile in a card (opened from a list): its own head, below.
+  card?: boolean;
   // While "Edit accounts" is open: every account (the one shown too), what each is in
   // the draft, and whether anything changed.
   kindsEditing: { accounts: BarAccount[]; kinds: Record<string, string>; changed: boolean; picked: string | null; removing: string | null } | null;
@@ -811,10 +813,27 @@ export function playerProfile(options: ProfileOptions): string {
   // The body in two halves of the main columns on a computer, troops on the left, leaderboards and the Labyrinth's
   // stages on the right, and the Arena team in the side column; on a phone one under another, the Arena team after
   // the troops (Roxanne, 10 Dec).
-  return `<div class="pp"${colour ? ` style="--ally: ${escapeForPage(colour)}"` : ''}>${header}${bar}<div class="body">` +
-    `<div class="half left">${personSection(account, options)}${troopsSection(options, game)}</div>${arenaSection(game, options.arenaOpen)}` +
-    `<div class="half right">${boardsSection(boards, options.labyrinthOpen, options)}</div>` +
-    `</div>${freshLine(game, id, options.now, 'end')}</div>`;
+  // In a card (her, 13 Dec 03:16): the name; under it the ID, the power and its place, and the alliance with the rank in it
+  // ("DVL R4"); the alliance's logo beside those three lines, as tall as they are. No foundry power (only Hellfire
+  // needs it) and no rank beside the name.
+  if (options.card) {
+    const tag = alliance?.tag ?? game?.allianceTag ?? '';
+    const allyLine = tag || game?.allianceRank ? `<div class="ally-line">${escapeForPage([tag, game?.allianceRank ?? ''].filter(Boolean).join(' '))}</div>` : '';
+    const logo = !tag ? '' : alliance?.logoFile ? `<img class="ally-logo" src="${imageUrl('alliances/' + alliance.logoFile.replace(/\.png$/, ''))}" alt="">`
+      : `<span class="ally-logo none">${escapeForPage(firstLetter(tag))}</span>`;
+    const cardHeader = '<header class="chief card-head">' +
+      `<div class="pic">${pictureOf(game?.avatar ?? null, name)}</div>` +
+      `<div class="who"><div class="name">${escapeForPage(name)}</div><div class="who-rest"><div class="who-lines">` +
+      `<div class="id"><span class="k">ID</span> ${escapeForPage(id)}${elsewhere}</div>${powerLine}${allyLine}</div>${logo}</div></div></header>`;
+    return cardBody(cardHeader);
+  }
+  return cardBody(header);
+  function cardBody(head: string): string {
+    return `<div class="pp"${colour ? ` style="--ally: ${escapeForPage(colour)}"` : ''}>${head}${bar}<div class="body">` +
+      `<div class="half left">${personSection(account, options)}${troopsSection(options, game)}</div>${arenaSection(game, options.arenaOpen)}` +
+      `<div class="half right">${boardsSection(boards, options.labyrinthOpen, options)}</div>` +
+      `</div>${freshLine(game, id, options.now, 'end')}</div>`;
+  }
 }
 
 // Editing the characters (owner, 25 Nov: "see all characters and select which one we're
