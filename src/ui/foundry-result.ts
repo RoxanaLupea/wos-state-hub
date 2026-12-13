@@ -238,14 +238,17 @@ function drawBanner(banner: HTMLElement): void {
   // Measured from the content (the rows' bottom), never from the art drawn last time.
   const rows = banner.querySelector<HTMLElement>('.rows');
   const contentBottom = rows ? rows.offsetTop + rows.offsetHeight : banner.scrollHeight;
-  // The halves run on below the rows and fade; a short banner (Showdown kept from the Battle Record) only a little.
-  const below = banner.classList.contains('no-rows') ? width * 0.20 : width * 0.30;
+  // The halves run on below the rows and fade. A short banner (Showdown kept from the Battle Record) ends with its last
+  // line, as the game's card does: rounded at the bottom, no fade (her, 13 Dec: "the card end with the mvp").
+  const short = banner.classList.contains('no-rows');
+  const below = short ? width * 0.045 : width * 0.30;
   const height = contentBottom + below;
   banner.style.height = height + 'px';
-  banner.style.marginBottom = -below + 'px';
+  banner.style.marginBottom = short ? '0px' : -below + 'px';
   const middle = width / 2, top = above, flat = width * 0.37, dip = width * 0.075;
-  const left = roundedPath([[0, top], [flat, top], [middle, top + dip], [middle, height], [0, height]], [30, 5, 0, 0, 0]);
-  const right = roundedPath([[width, top], [width - flat, top], [middle, top + dip], [middle, height], [width, height]], [30, 5, 0, 0, 0]);
+  const corner = short ? 30 : 0;
+  const left = roundedPath([[0, top], [flat, top], [middle, top + dip], [middle, height], [0, height]], [30, 5, 0, 0, corner]);
+  const right = roundedPath([[width, top], [width - flat, top], [middle, top + dip], [middle, height], [width, height]], [30, 5, 0, 0, corner]);
   const art = banner.querySelector('.art');
   if (!art) return;
   art.setAttribute('width', String(width));
@@ -260,7 +263,7 @@ function drawBanner(banner: HTMLElement): void {
     <linearGradient id="fb-streak" x1="0" y1="0" x2="1" y2="1"><stop offset="0.30" stop-color="#fff" stop-opacity="0"/><stop offset="0.40" stop-color="#fff" stop-opacity="0.07"/><stop offset="0.47" stop-color="#fff" stop-opacity="0"/><stop offset="0.62" stop-color="#fff" stop-opacity="0"/><stop offset="0.66" stop-color="#fff" stop-opacity="0.04"/><stop offset="0.70" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <filter id="fb-grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
     <clipPath id="fb-both"><path d="${left}"/><path d="${right}"/></clipPath>
-    <linearGradient id="fb-fade-colour" gradientUnits="userSpaceOnUse" x1="0" y1="${height - width * (banner.classList.contains('no-rows') ? 0.5 : 0.36)}" x2="0" y2="${height}"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fb-fade-colour" gradientUnits="userSpaceOnUse" x1="0" y1="${short ? height : height - width * 0.36}" x2="0" y2="${short ? height + 1 : height}"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <mask id="fb-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><rect x="0" y="0" width="${width}" height="${height}" fill="url(#fb-fade-colour)"/></mask></defs>
     <g mask="url(#fb-fade)"><path d="${left}" fill="url(#fb-blue)"/><path d="${right}" fill="url(#fb-red)"/>
     ${['fb-shade', '', 'fb-sheen', 'fb-light', 'fb-streak'].map(fill => fill
