@@ -28,11 +28,17 @@ and Alliance requests as three cards on one page.
 
 ## Open
 
+- On the preview (13 Dec 03:00, waits for her release): calendar redraws on a new day; held dates hidden under an open
+  day; reward tiles' top line one size (16% of the tile) everywhere; pop-ups plain glass with spaced tiles; Alt needs
+  500M power (under it Farm; El Gato and Janice made farms in the database); empty troop slots keep no margins.
+- Roles: the database part is done (13 Dec, her yes).
+- Good Girl (902072173, 0.4M) is a main, its owner's only account: waits for her word on mains under 500M.
+
 - Phone grid (12 Dec 20:15, on the preview, waits for her release): 4 columns, 8px edges and gaps; every phone page
   and the top bar measured on the 8px edges.
 
 - Roles (12 Dec 20:00): State manager and Battle planner have the same rights for now (she divides them later). The
-  site's part is on the preview; the database's (manages_state, manages_battles, plans_forts) waits for her yes.
+  site's part is on the preview; the database's is done.
 
 - Armament and Officer Project: one row on the calendar (her, 12 Dec, live). Runs of 11 and 13 Dec confirmed from her
   in-game calendar (event_occurrences). Still to build: one event each, a tab per version.
