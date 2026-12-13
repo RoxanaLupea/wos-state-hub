@@ -123,7 +123,7 @@ export function foundryResult(view: FoundryResultView): string {
     className: `${won ? ' won' : lost ? ' lost' : ''}${editing ? ' editing' : ''}${hasRows ? '' : ' no-rows'}`, verdictHtml: verdict,
     oursHtml: `<b><i class="st">#${view.ourState}</i> [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small>`, theirsHtml: theirs,
     icon: AXE, ourTotalHtml: value('detail_our_points', detail('our_points')), theirTotalHtml: value('detail_their_points', detail('their_points')),
-    rowsHtml: (hasRows ? rows : '') + (hasMvps ? `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${mvps}</div>` : '')
+    rowsHtml: (hasRows ? rows : '') + (hasRows ? '' : battleMvpBand(detail)) + (hasMvps ? `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${mvps}</div>` : '')
   });
 
   const tabLine = `<div class="fb-tab-line">${view.tabsHtml}<span class="fb-actions">${view.actionsHtml}</span></div>`;
@@ -152,6 +152,13 @@ export function battleBanner(parts: BattleBannerParts): string {
     `<div class="totals"><strong class="ours">${parts.icon}${parts.ourTotalHtml}</strong>` +
     `<strong class="theirs">${parts.icon}${parts.theirTotalHtml}</strong></div>` +
     `<div class="rows">${parts.rowsHtml}</div></div>`;
+}
+
+// The one MVP a Battle Record keeps, as a band on the short banner, as Showdown's (her, 13 Dec).
+function battleMvpBand(detail: (key: string) => string): string {
+  const mvp = writtenPlayer(detail('battle_mvp'), detail('battle_mvp_id'), detail('battle_mvp_avatar'));
+  return mvp ? `<div class="fb-row sd-one-mvp"><b>MVP</b><span class="pic">${pictureOf(mvp.avatar, mvp.name)}</span>` +
+    `<span class="name">${mvp.alliance ? `[${escapeForPage(mvp.alliance)}]` : ''}${escapeForPage(mvp.name)}</span></div>` : '';
 }
 
 // A player as the game writes them ("[DVL]name"), with their in-game ID and picture when known.
@@ -203,7 +210,10 @@ function membersFold(view: FoundryResultView): string {
       '<svg class="edit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' +
       '<span><span class="words">Add member</span></span></button></details>';
   }
-  if (!listed.length) return '';
+  // A Battle Record keeps only how many joined (her, 13 Dec): the count, no list to open.
+  const counted = view.details.get('members_count') ?? '';
+  if (!listed.length) return counted ? '<div class="points-list fb-members fb-members-count"><span class="fb-members-row"><span class="fb-members-title">Members</span>' +
+    `<span class="count">${escapeForPage(counted)}</span></span></div>` : '';
   const rows = listed.map((one, index) => {
     const player = writtenPlayer(one.name, one.id, one.avatar) as FoundPlayer;
     return `<div class="fb-member${pointsOf(one.points) ? '' : ' zero'}"><span class="rank">${index + 1}</span>` +
