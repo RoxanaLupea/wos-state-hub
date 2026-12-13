@@ -226,8 +226,35 @@ function membersFold(view: FoundryResultView): string {
 
 // The banner's glass halves and its sizes depend on its width, so they are drawn once the page is
 // laid out (and again when the window changes size), from the measurements of the game's own screen.
+let bannerCount = 0;
 export function drawFoundryResults(root: ParentNode): void {
   for (const banner of Array.from(root.querySelectorAll<HTMLElement>('.foundry-result .fb'))) drawBanner(banner);
+}
+
+// My alliance · Results: the panels share one width, the most that fit across the page at no less than a phone card's
+// width (where nothing on a card is cut), stretched so the row fills the page; the first row in order, then each next
+// panel under the shortest column (her, 13 Dec 19:33-19:34: "the algorithm has to figure out how to arrange them so the
+// entire page is full").
+const PANEL_MIN_WIDTH = 330;
+export function layOutResultPanels(root: ParentNode): void {
+  for (const box of Array.from(root.querySelectorAll<HTMLElement>('[data-result-panels]'))) {
+    const panels = Array.from(box.children) as HTMLElement[];
+    const width = box.clientWidth;
+    if (!panels.length || !width) continue;
+    const gap = parseFloat(getComputedStyle(box).columnGap) || 16;
+    const columns = Math.max(1, Math.floor((width + gap) / (PANEL_MIN_WIDTH + gap)));
+    const panelWidth = (width - (columns - 1) * gap) / columns;
+    for (const panel of panels) panel.style.width = panelWidth + 'px';
+    drawFoundryResults(box);
+    const heights = new Array<number>(columns).fill(0);
+    panels.forEach((panel, index) => {
+      const column = index < columns ? index : heights.indexOf(Math.min(...heights));
+      panel.style.left = column * (panelWidth + gap) + 'px';
+      panel.style.top = heights[column] + 'px';
+      heights[column] += panel.offsetHeight + gap;
+    });
+    box.style.height = Math.max(0, Math.max(...heights) - gap) + 'px';
+  }
 }
 
 function roundedPath(points: number[][], radii: number[]): string {
@@ -278,21 +305,23 @@ function drawBanner(banner: HTMLElement): void {
   art.setAttribute('width', String(width));
   art.setAttribute('height', String(height));
   art.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  // Each banner its own ids: several on one page (My alliance · Results) would all use the first one's fade otherwise.
+  const uid = banner.dataset.fbId || (banner.dataset.fbId = String(++bannerCount));
   art.innerHTML = `<defs>
-    <linearGradient id="fb-blue" x1="1" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="rgb(124,157,214)" stop-opacity="0.44"/><stop offset="0.55" stop-color="rgb(79,120,200)" stop-opacity="0.32"/><stop offset="1" stop-color="rgb(60,95,170)" stop-opacity="0.36"/></linearGradient>
-    <linearGradient id="fb-red" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="rgb(245,120,95)" stop-opacity="0.42"/><stop offset="0.55" stop-color="rgb(190,60,46)" stop-opacity="0.30"/><stop offset="1" stop-color="rgb(160,44,36)" stop-opacity="0.34"/></linearGradient>
-    <linearGradient id="fb-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.10"/><stop offset="0.3" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <radialGradient id="fb-shade" cx="0.5" cy="0.2" r="0.85"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.08"/></radialGradient>
-    <radialGradient id="fb-light" cx="0.5" cy="0.08" r="0.55"><stop offset="0" stop-color="#fff" stop-opacity="0.20"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="fb-streak" x1="0" y1="0" x2="1" y2="1"><stop offset="0.30" stop-color="#fff" stop-opacity="0"/><stop offset="0.40" stop-color="#fff" stop-opacity="0.07"/><stop offset="0.47" stop-color="#fff" stop-opacity="0"/><stop offset="0.62" stop-color="#fff" stop-opacity="0"/><stop offset="0.66" stop-color="#fff" stop-opacity="0.04"/><stop offset="0.70" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <filter id="fb-grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-    <clipPath id="fb-both"><path d="${left}"/><path d="${right}"/></clipPath>
-    <linearGradient id="fb-fade-colour" gradientUnits="userSpaceOnUse" x1="0" y1="${lastLine ? fadeStart : height - width * 0.36}" x2="0" y2="${fadeEnd}"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <mask id="fb-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><rect x="0" y="0" width="${width}" height="${height}" fill="url(#fb-fade-colour)"/></mask></defs>
-    <g mask="url(#fb-fade)"><path d="${left}" fill="url(#fb-blue)"/><path d="${right}" fill="url(#fb-red)"/>
+    <linearGradient id="fb-blue-${uid}" x1="1" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="rgb(124,157,214)" stop-opacity="0.44"/><stop offset="0.55" stop-color="rgb(79,120,200)" stop-opacity="0.32"/><stop offset="1" stop-color="rgb(60,95,170)" stop-opacity="0.36"/></linearGradient>
+    <linearGradient id="fb-red-${uid}" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="rgb(245,120,95)" stop-opacity="0.42"/><stop offset="0.55" stop-color="rgb(190,60,46)" stop-opacity="0.30"/><stop offset="1" stop-color="rgb(160,44,36)" stop-opacity="0.34"/></linearGradient>
+    <linearGradient id="fb-sheen-${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.10"/><stop offset="0.3" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="fb-shade-${uid}" cx="0.5" cy="0.2" r="0.85"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.08"/></radialGradient>
+    <radialGradient id="fb-light-${uid}" cx="0.5" cy="0.08" r="0.55"><stop offset="0" stop-color="#fff" stop-opacity="0.20"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="fb-streak-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0.30" stop-color="#fff" stop-opacity="0"/><stop offset="0.40" stop-color="#fff" stop-opacity="0.07"/><stop offset="0.47" stop-color="#fff" stop-opacity="0"/><stop offset="0.62" stop-color="#fff" stop-opacity="0"/><stop offset="0.66" stop-color="#fff" stop-opacity="0.04"/><stop offset="0.70" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="fb-grain-${uid}"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <clipPath id="fb-both-${uid}"><path d="${left}"/><path d="${right}"/></clipPath>
+    <linearGradient id="fb-fade-colour-${uid}" gradientUnits="userSpaceOnUse" x1="0" y1="${lastLine ? fadeStart : height - width * 0.36}" x2="0" y2="${fadeEnd}"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="fb-fade-${uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><rect x="0" y="0" width="${width}" height="${height}" fill="url(#fb-fade-colour-${uid})"/></mask></defs>
+    <g mask="url(#fb-fade-${uid})"><path d="${left}" fill="url(#fb-blue-${uid})"/><path d="${right}" fill="url(#fb-red-${uid})"/>
     ${['fb-shade', '', 'fb-sheen', 'fb-light', 'fb-streak'].map(fill => fill
-      ? `<rect x="0" y="${top}" width="${width}" height="${height - top}" fill="url(#${fill})" clip-path="url(#fb-both)"/>`
-      : `<rect x="0" y="${top}" width="${width}" height="${height - top}" fill="#fff" filter="url(#fb-grain)" clip-path="url(#fb-both)"/>`).join('')}</g>`;
+      ? `<rect x="0" y="${top}" width="${width}" height="${height - top}" fill="url(#${fill}-${uid})" clip-path="url(#fb-both-${uid})"/>`
+      : `<rect x="0" y="${top}" width="${width}" height="${height - top}" fill="#fff" filter="url(#fb-grain-${uid})" clip-path="url(#fb-both-${uid})"/>`).join('')}</g>`;
   // VS is slanted: its letters, not its box, sit on the seam.
   const vs = banner.querySelector<HTMLElement>('.vs');
   if (vs) {

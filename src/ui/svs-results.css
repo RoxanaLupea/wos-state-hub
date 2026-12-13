@@ -211,3 +211,7 @@
 /* Showdown Star Rating with its star trophy (her picture, 13 Dec). */
 .rs-star { display: inline-flex; align-items: center; gap: 0.3125rem; }
 .rs-star img { width: 1.125rem; height: 1.125rem; object-fit: contain; }
+/* My alliance · Results: the panels are placed by layOutResultPanels (foundry-result.ts). */
+.latest-panels { position: relative; column-gap: var(--gutter, 1rem); }
+.latest-panel { position: absolute; top: 0; left: 0; }
+.latest-panel .history-head { margin-bottom: 0.25rem; }

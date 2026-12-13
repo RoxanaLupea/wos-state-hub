@@ -792,13 +792,25 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
         opponentTag: String(opponent?.opponent_alliance ?? ''), details: one.details, members, editing: null
       }) + '</div>';
     });
-  // Each event once, with its logo, and its cards under it (her, 12 Dec: "display Foundry once with the logo, and then
-  // Legion 1, Legion 2").
-  const latest = foundryCards.length
-    ? `<section class="latest-event" style="--event-colour:${escapeForPage(eventTypeColor('foundry'))}">` +
-      `<div class="history-head">${eventBadge('foundry', 'small')}<h2>${escapeForPage(eventTypeName('foundry'))}</h2></div>` +
-      `<div class="latest-results">${foundryCards.join('')}</div></section>`
-    : '<p class="work-empty">Nothing is recorded yet.</p>';
+  // Every event's latest result this month, in her order (Foundry, Canyon, Showdown, ...; an event without one is left
+  // out and the next moves up), as panels of one width that fill the page: the first row in order, then each next one
+  // under the shortest column (her, 13 Dec 19:31-19:34). The width and the places are set by layOutResultPanels.
+  const head = (eventTypeId: string) =>
+    `<div class="history-head">${eventBadge(eventTypeId, 'small')}<h2>${escapeForPage(eventTypeName(eventTypeId))}</h2></div>`;
+  const panel = (eventTypeId: string, body: string, first: boolean) =>
+    `<div class="latest-panel" style="--event-colour:${escapeForPage(eventTypeColor(eventTypeId))}">${first ? head(eventTypeId) : ''}${body}</div>`;
+  const showdownLatest = (resultsOf(context, 'showdown') ?? []).filter(one => one.row.alliance_id === allianceId)
+    .sort((left, right) => String(right.row.event_date).localeCompare(String(left.row.event_date)))[0];
+  const showdownPanel = showdownLatest ? (() => {
+    const opponent = showdownLatest.opponents.find(other => Number(other.slot) === 1);
+    return panel('showdown', showdownResult({
+      eventTypeId: 'showdown', ourState: stateNumber, ourTag: allianceTag(allianceId), ourName: alliance?.name ?? '',
+      opponentState: String(opponent?.opponent_state ?? ''), opponentTag: String(opponent?.opponent_alliance ?? ''),
+      details: showdownLatest.details, editing: null
+    }), true);
+  })() : '';
+  const panels = foundryCards.map((card, index) => panel('foundry', card, index === 0)).join('') + showdownPanel;
+  const latest = panels ? `<div class="latest-panels" data-result-panels>${panels}</div>` : '<p class="work-empty">Nothing is recorded yet.</p>';
   void kept;
   return '<div class="work-page alliance-results">' + latest + '</div>' + settingsSheet;
 }

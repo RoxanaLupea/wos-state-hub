@@ -107,7 +107,7 @@ import {
   ALLIANCE_RESULT_EVENTS, addResultsHead, allianceResultsPage, championshipStars, opponentNotesPage, resultsTab, resultsTabActions,
   svsHistorySection, sunfireHistorySection, tyrantHistorySection, allianceResultsControls
 } from './ui/results.ts';
-import { FOUNDRY_RESULT_FORM_ID, drawFoundryResults, foundryMemberRow } from './ui/foundry-result.ts';
+import { FOUNDRY_RESULT_FORM_ID, drawFoundryResults, foundryMemberRow, layOutResultPanels } from './ui/foundry-result.ts';
 import { SVS_EDIT_FORM_ID, preparationOutcome, totalsOutcome, updateSvsEditor } from './ui/svs-results.ts';
 import { handleTimeFieldBlur, handleTimeFieldFocus, handleTimeFieldInput, handleTimeFieldKeys, handleTimeFieldPaste } from './ui/time-field.ts';
 import { moveRankingRow, rankingFromForm, toggleChampionshipLane } from './ui/championship-results.ts';
@@ -2636,6 +2636,7 @@ function draw(): void {
   watchScrollEdges(app);
   layOutTimelineDots(app);
   drawFoundryResults(app);
+  layOutResultPanels(app);
   showOpenTab(app);
   sizeLabelSlots(app);
   fitRewardLabels(app);
@@ -6908,7 +6909,7 @@ function startListening(): void {
     };
     window.addEventListener('resize', layOutCalendarAgain);
     // The dots between a timeline's points follow its rows' heights.
-    window.addEventListener('resize', () => { layOutTimelineDots(document); drawFoundryResults(document); sizeLabelSlots(document); fitRewardLabels(document.body); placeRewardLines(document); });
+    window.addEventListener('resize', () => { layOutTimelineDots(document); drawFoundryResults(document); layOutResultPanels(document); sizeLabelSlots(document); fitRewardLabels(document.body); placeRewardLines(document); });
     void document.fonts?.ready.then(() => layOutTimelineDots(document));
     // On a phone the day names stay under the top bar while the weeks scroll; they take
     // the bar's tone only once they are held there.
