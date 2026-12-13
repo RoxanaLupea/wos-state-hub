@@ -4548,7 +4548,7 @@ function battleSide(): 'attendance' | 'plan' | 'formations' {
 
 function svsBattleMarkup(): string {
   return `<div class="svs-battle shows-${battleSide()}"><div class="svs-battle-track">` +
-    `<div class="svs-battle-attendance">${attendanceMarkup()}</div>${battlePageMarkup('plan')}</div></div>`;
+    `<div class="svs-battle-attendance tr-card glass">${attendanceMarkup()}</div>${battlePageMarkup('plan')}</div></div>`;
 }
 
 // The row under the top bar: on a computer the Plan's drafts bar (all three parts show); on a phone the switch between
