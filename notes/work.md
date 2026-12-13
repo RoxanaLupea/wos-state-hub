@@ -16,7 +16,7 @@ in git log and notes/work-history.md (the old version of this file, kept in case
    Lists on the PC (13 Dec, preview): Tyrant Line-up attendance scrolls in its card; the mouse wheel moves rows that
    scroll only sideways (src/ui/wheel-sideways.ts). Swept every page on laptop and monitor: no other list was cut off.
    Open: Showdown on My alliance › Results (only Foundry there now). Not approved yet (waits on her): Foundry long (MVPs in the card) and short (totals, members count, one
-   MVP), State of Power banner (my draft, she has not said how).
+   MVP), State of Power card: goes on the State page, to be talked about later (her, 14 Dec 00:11); parked.
    Her pictures in (notes/crops.md): Victory/Defeat/ice VS on the banners, foundry power sword, Showdown star trophy;
    Winter Siege star and power wait for siege results with stars/power remaining. All on the preview.
 
