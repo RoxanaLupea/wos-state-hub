@@ -13,6 +13,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
    Exalted (was Legendary); level III and 3 gears saved (new columns winter_siege_level, winter_siege_gears). Card: short version only (her), APPROVED 13 Dec 19:53.
    Foundry Battle Record: 100 DVL legion battles (29 Dec 2024 to 13 Dec 2026) saved 13 Dec 20:10, start moved to
    2024-12-23 (data/captures/foundry-battle.md). Tables over 1000 rows are now read in pages (preview), so they all show.
+   Lists on the PC (13 Dec, preview): Tyrant Line-up attendance scrolls in its card; the mouse wheel moves rows that
+   scroll only sideways (src/ui/wheel-sideways.ts). Swept every page on laptop and monitor: no other list was cut off.
    Open: Showdown on My alliance › Results (only Foundry there now). Not approved yet (waits on her): Foundry long (MVPs in the card) and short (totals, members count, one
    MVP), State of Power banner (my draft, she has not said how).
    Her pictures in (notes/crops.md): Victory/Defeat/ice VS on the banners, foundry power sword, Showdown star trophy;
