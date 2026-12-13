@@ -135,3 +135,4 @@ Mistakes: 50
 56. Told her she was in the academy (babydvl) from my day-old test copy of the game data; the database read that day shows DVL R4 (13 Dec 17:20).
 57. Short Showdown card: kept drawing the fade below the MVP line for several messages when she asked for it to start higher and be gone before the MVP line ends (13 Dec 18:09).
 58. Put foundry power back into the profile head (two versions) when she had asked where it goes on the rest of the profile; she had taken it out of the card head to keep it balanced (13 Dec 18:39).
+59. Foundry power block: left a wide gap under the title, the number grey instead of white like the other values, and removed the sword she had not asked to remove (13 Dec 18:49).
