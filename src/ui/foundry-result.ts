@@ -239,7 +239,7 @@ function drawBanner(banner: HTMLElement): void {
   const rows = banner.querySelector<HTMLElement>('.rows');
   const contentBottom = rows ? rows.offsetTop + rows.offsetHeight : banner.scrollHeight;
   // The halves run on below the rows and fade; a short banner (Showdown kept from the Battle Record) only a little.
-  const below = banner.classList.contains('no-rows') ? width * 0.06 : width * 0.30;
+  const below = banner.classList.contains('no-rows') ? width * 0.20 : width * 0.30;
   const height = contentBottom + below;
   banner.style.height = height + 'px';
   banner.style.marginBottom = -below + 'px';
@@ -260,7 +260,7 @@ function drawBanner(banner: HTMLElement): void {
     <linearGradient id="fb-streak" x1="0" y1="0" x2="1" y2="1"><stop offset="0.30" stop-color="#fff" stop-opacity="0"/><stop offset="0.40" stop-color="#fff" stop-opacity="0.07"/><stop offset="0.47" stop-color="#fff" stop-opacity="0"/><stop offset="0.62" stop-color="#fff" stop-opacity="0"/><stop offset="0.66" stop-color="#fff" stop-opacity="0.04"/><stop offset="0.70" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <filter id="fb-grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
     <clipPath id="fb-both"><path d="${left}"/><path d="${right}"/></clipPath>
-    <linearGradient id="fb-fade-colour" gradientUnits="userSpaceOnUse" x1="0" y1="${height - width * (banner.classList.contains('no-rows') ? 0.12 : 0.36)}" x2="0" y2="${height}"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fb-fade-colour" gradientUnits="userSpaceOnUse" x1="0" y1="${height - width * (banner.classList.contains('no-rows') ? 0.28 : 0.36)}" x2="0" y2="${height}"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <mask id="fb-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><rect x="0" y="0" width="${width}" height="${height}" fill="url(#fb-fade-colour)"/></mask></defs>
     <g mask="url(#fb-fade)"><path d="${left}" fill="url(#fb-blue)"/><path d="${right}" fill="url(#fb-red)"/>
     ${['fb-shade', '', 'fb-sheen', 'fb-light', 'fb-streak'].map(fill => fill
