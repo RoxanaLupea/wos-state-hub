@@ -26,9 +26,10 @@
 .pp .id { font-size: 0.875rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .pp .id .k { color: var(--text-faint); font-weight: 800; letter-spacing: .06em; }
 /* The rank is the person's: a small label beside the name, tinted in the alliance's colour. */
-.pp .name .rank { display: inline-block; position: relative; top: 0.25rem; margin-left: 0.5rem; padding: 0.1875rem 0.3125rem 0.125rem; border-radius: 0.3125rem;
+.pp :is(.name, .ally-line) .rank { display: inline-block; position: relative; top: 0.25rem; margin-left: 0.5rem; padding: 0.1875rem 0.3125rem 0.125rem; border-radius: 0.3125rem;
   vertical-align: top; font-size: 0.6875rem; font-weight: 800; letter-spacing: .04em; line-height: 1;
-  color: color-mix(in srgb, var(--ally) 50%, var(--text)); background: color-mix(in srgb, var(--ally) 22%, transparent);
+  /* White words on the purple (her, 13 Dec 03:39). */
+  color: #fff; background: color-mix(in srgb, var(--ally) 72%, #241a40);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ally) 35%, transparent); }
 .pp .power { font-size: 1.625rem; font-weight: 800; line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pp .power .pr { margin-left: 0.375rem; font-size: 0.8125rem; color: var(--accent); }
@@ -108,6 +109,8 @@
 /* Editing: the picked character ringed in the alliance colour, its name brighter; then the line that sets the picked one, its name, Main, Alt and Farm, and
    Remove apart at the end in the danger colour. */
 .pp .acc .ph { cursor: pointer; }
+/* Under another player's character: Main, Alt or Farm (her, 13 Dec). */
+.pp .acc-kind { margin-top: -0.25rem; font-size: 0.5625rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
 .pp .acc.picked .ph { box-shadow: 0 0 0 0.125rem var(--ally), 0 0 0.75rem color-mix(in srgb, var(--ally) 45%, transparent); }
 .pp .acc.picked .acc-name { color: var(--text); }
 .pp .kind-line { display: flex; align-items: center; gap: 0.875rem; margin-top: 0.75rem; }
@@ -573,3 +576,23 @@
 /* A picture or a name that opens a player's profile (profileOpener): a button that looks like what it holds. */
 .opens-profile { padding: 0; border: none; background: none; font: inherit; color: inherit; text-align: left;
   cursor: pointer; min-width: 0; -webkit-tap-highlight-color: transparent; }
+
+/* The phone's grid (her, 12 Dec 20:11): the profile's content sits on the page's 8px edge, with no edge of its own. */
+@media (max-width: 999px) {
+  .pp:not(.in-card) { --edge: 0rem; } /* the profile in a card keeps its edge inside the card */
+}
+
+/* The profile in a card (her, 13 Dec 03:16 and 03:20): the name, the ID and the power as on every profile, then the
+   alliance's tag in bold with the rank in its usual chip, at the same distance as the lines above; the logo beside the
+   ID, power and alliance lines, as tall as they are; the whole block centred on the picture. */
+.pp .chief.card-head { grid-template-columns: var(--pic) minmax(0, 1fr); }
+.pp .chief.card-head .who { grid-column: 2; }
+.pp .card-head .who-rest { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.75rem; align-items: stretch; }
+.pp .card-head .who-lines { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+.pp .card-head .who-lines > * { white-space: nowrap; }
+.pp .ally-line b { color: var(--ally); } /* the tag in purple (her, 13 Dec 03:39) */
+.pp .ally-line { font-size: 0.875rem; font-weight: 800; line-height: 1.1; text-box: trim-both cap alphabetic; }
+.pp .ally-line .rank { top: 0; margin-left: 0.5rem; vertical-align: middle; }
+.pp .card-head .ally-logo { height: 0; min-height: 100%; width: auto; aspect-ratio: 1; object-fit: contain; display: block; }
+.pp .card-head .ally-logo.none { display: flex; align-items: center; justify-content: center; border-radius: 0.5rem; background: var(--glass-strong);
+  font-weight: 800; font-size: 1.25rem; color: var(--text-muted); }

@@ -87,15 +87,16 @@ function allianceCard(alliance: AllianceRoster, options: TyrantRosterOptions): s
 // 12 Dec 18:36: no box, words before it): last time's until sign-up ends, then this time's, set by the battle managers,
 // typed in place.
 export function qualifyingFacts(lastQualified: number | null, thisQualified: number | null, mayEdit: boolean, signUpOver: boolean): string {
+  // A threshold not known is not shown (her, 13 Dec 04:05: "I do not want that line").
   if (!signUpOver) {
-    return `<span class="tr-fact">Last threshold<b>${lastQualified !== null ? escapeForPage(shortNumber(lastQualified)) : '–'}</b></span>`;
+    return lastQualified !== null ? `<span class="tr-fact">Last threshold<b>${escapeForPage(shortNumber(lastQualified))}</b></span>` : '';
   }
   if (mayEdit) {
     return `<label class="tr-fact">Threshold<input type="text" inputmode="numeric" class="tr-qualified" data-tyrant-qualified` +
       ` value="${thisQualified !== null ? escapeForPage(shortNumber(thisQualified)) : ''}"` +
       ` placeholder="${lastQualified !== null ? escapeForPage(shortNumber(lastQualified)) : '–'}"></label>`;
   }
-  return `<span class="tr-fact">Threshold<b>${thisQualified !== null ? escapeForPage(shortNumber(thisQualified)) : '–'}</b></span>`;
+  return thisQualified !== null ? `<span class="tr-fact">Threshold<b>${escapeForPage(shortNumber(thisQualified))}</b></span>` : '';
 }
 
 export function tyrantRosterPage(options: TyrantRosterOptions): string {

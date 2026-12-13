@@ -19,7 +19,7 @@
 @media (max-width: 999px) {
   .page[data-section="calendar"] > .calendar-layout,
   .page[data-section="calendar"] .side-column { display: contents; }
-  .page[data-section="calendar"] .next-up { order: -1; margin: 0 0.75rem 0.875rem; transform-origin: center top; }
+  .page[data-section="calendar"] .next-up { order: -1; margin: 0 0 0.875rem; /* the page holds the phone's 8px edge */ transform-origin: center top; }
 }
 @media (min-width: 1000px) {
   .next-up { margin: 0; }

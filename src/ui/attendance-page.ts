@@ -101,6 +101,6 @@ export function attendancePage(options: AttendanceOptions): string {
   };
   return `<div class="work-page inv inset att">` +
     `<div class="att-list" aria-label="${escapeForPage('Attendance')}">` +
-    `<div class="att-row att-head"><span></span><span class="att-player-head">${escapeForPage(options.playerHead ?? '')}</span>${options.withPower ? head('power', 'Power') : ''}${head('troops', 'Troops')}${head('labyrinth', 'Labyrinth')}${head('times', options.longestFirst ? 'Time' : 'UTC')}${options.actions ? options.actionsHead ?? '<span></span>' : ''}</div>` +
+    `<div class="att-row att-head"><span></span><span class="att-player-head">${escapeForPage(options.playerHead ?? 'Player')}</span>${options.withPower ? head('power', 'Power') : ''}${head('troops', 'Troops')}${head('labyrinth', 'Lab')}${head('times', 'Time')}${options.actions ? options.actionsHead ?? '<span></span>' : ''}</div>` +
     `${rows}</div></div>`;
 }

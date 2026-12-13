@@ -268,8 +268,11 @@
   border: 1px dashed rgba(255, 255, 255, 0.7); border-radius: 0.3125rem; font-size: 0.8125rem; font-weight: 900; color: #fff; }
 /* Below a tile's top mark ("1 hr(s)"), so the dashed line never runs through it. */
 .reward-tile.no-picture:has(.tile-top)::after { top: 24%; }
-.reward-tile .tile-top { position: absolute; top: 0; left: 0; right: 0; padding: 1px 0 0.125rem; text-align: center; font-size: 0.4375rem; font-weight: 700; line-height: 1;
-  color: #fff; }
+.reward-tile .tile-top { position: absolute; top: 0; left: 0; right: 0; padding: 1px 0 0.125rem; text-align: center; font-weight: 700; line-height: 1;
+  color: #fff;
+  /* The line at the top is measured from its own tile, as the amount is, one size everywhere (her, 13 Dec: the "5min"
+     was tiny in a pop-up: sizes written for a panel came out a few percent of the tile). */
+  font-size: 16cqw; }
 /* A number drawn over an item's picture: the amount on a tile, the line at its top, the amount on a wish or an
    ingredient. One definition for all of them. Each digit has a dark outline, a fifth of the number's own size, drawn
    behind the digit, and a shadow under it, so it stands off any picture; both are measured from the number, so they
@@ -310,7 +313,7 @@
 .prestige-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.875rem 0.625rem; margin: 0.5rem 0 0.375rem; }
 .prestige-reward { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; }
 .prestige-reward .reward-tile { width: 6.5rem; height: 6.5rem; border-radius: 1.1875rem; border-width: 0.21875rem; }
-.prestige-reward .reward-tile .tile-top { padding: 0.25rem 0 0.375rem; font-size: 0.8125rem; }
+.prestige-reward .reward-tile .tile-top { padding: 0.25rem 0 0.375rem; }
 .prestige-name { font-size: 0.78125rem; font-weight: 600; line-height: 1.3; color: var(--text-muted); }
 .event-folds .range-lines.group-ranking .reward-row { grid-template-columns: 3.25rem 1fr; }
 /* Winter Siege's Win Streak, Victory and Loss: words, so the column fits "Victory" whole. */
@@ -425,7 +428,6 @@
 .shop-card.exclusive .shop-item { margin-top: 0.1875rem; }
 .shop-item { margin-top: 0.75rem; }
 .shop-item .reward-tile { width: 3.375rem; height: 3.375rem; border-radius: 0.625rem; border-width: 0.125rem; }
-.shop-item .reward-tile .tile-top { font-size: 0.5625rem; }
 .shop-limit { margin: 0.1875rem 0 0.3125rem; padding: 0 0.25rem; font-size: 0.71875rem; font-weight: 800; line-height: 1.2; color: #fff;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45), 0 0 0.1875rem rgba(0, 0, 0, 0.35); white-space: nowrap; }
 /* The price on a see-through white glass bar (Roxanne, 27 Nov night: "Make it like a transparent
@@ -471,7 +473,6 @@
 .pack-buy:empty { display: none; }
 .pack-body:has(.pack-buy:empty) { justify-content: center; }
 .pack-items .reward-tile { flex: none; width: var(--pack-tile); height: var(--pack-tile); border-radius: 0.625rem; border-width: 0.125rem; }
-.pack-items .reward-tile .tile-top { font-size: 0.5625rem; }
 /* The pick slot of a custom chest: a dark box with the glowing "+", as in the game. */
 .pack-items .reward-tile.tile-none { background: rgba(0, 0, 0, 0.28); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
 .pack-buy { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 0.25rem; }
@@ -562,13 +563,11 @@
 .day-chests .reward-label { font-size: 0.71875rem; }
 .day-chests .reward-items { gap: 0.1875rem; }
 .day-chests .reward-tile { width: 2.125rem; height: 2.125rem; border-radius: 0.4375rem; }
-.day-chests .reward-tile .tile-top { font-size: 0.40625rem; }
 /* Phones: 6 rewards of a rank fit on one line. */
 @media (max-width: 480px) {
   .reward-row { grid-template-columns: 2.5rem 1fr; gap: 0.25rem; }
   .reward-items, .reward-flat { gap: 0.1875rem; }
   .reward-tile { width: 2.375rem; height: 2.375rem; border-radius: 0.4375rem; }
-  .reward-tile .tile-top { font-size: 0.40625rem; }
 }
 /* A note with a picture beside it (Baldur). */
 .points-note.with-picture { position: relative; padding-left: 3.25rem; min-height: 2.75rem; }
@@ -692,6 +691,9 @@
   .app.sheet-open .page > :not(.calendar-layout),
   .app.sheet-open .calendar-panel,
   .app.sheet-open .next-up { visibility: hidden; }
+  /* The held dates show themselves while the month scrolls; under an open day they stay hidden (her, 13 Dec: the
+     dates were drawn over the day's timeline). */
+  .app.sheet-open .held-dates.showing { visibility: hidden; }
 }
 
 /* The Fortress Battles event's battles: one row per fort, its time and when its rewards
@@ -964,7 +966,6 @@
       var(--club-tile-gaps) * var(--club-tile-gap)) / var(--club-tiles))); }
 .event-folds .club-cell > .reward-tile { width: var(--club-tile); height: auto; aspect-ratio: 1;
   border-radius: 16%; container-type: inline-size; }
-.event-folds .club-cell > .reward-tile .tile-top { font-size: 16cqw; }
 .event-folds .club-level { justify-content: center; padding-right: 0; font-size: calc(var(--club-tile) * 0.36); }
 /* Holiday Greetings' day labels a size up (her, 6 Dec: "Text on the days is too small"). */
 .event-folds .club-grid.two .club-level { font-size: calc(var(--club-tile) * 0.42); }
@@ -1023,7 +1024,6 @@
 .event-folds :is(.reward-items, .reward-flat):not(.day-chests *):not(.rate-lines .reward-items) > .reward-tile {
   width: 100%; height: auto; aspect-ratio: 1; border-radius: 16%; container-type: inline-size; scroll-snap-align: start;
 }
-.event-folds :is(.reward-items, .reward-flat):not(.day-chests *):not(.rate-lines .reward-items) > .reward-tile .tile-top { font-size: 16cqw; }
 
 /* The dots between a timeline's points (layOutTimelineDots): the preparation's grow toward each
    point where something is done, as on the calendar; the shop's extra day is a dashed line. */
@@ -1190,7 +1190,6 @@
   background: rgba(255, 255, 255, 0.14); z-index: 0; }
 .wish-milestone { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 3.5cqw; }
 .wish-milestone .reward-tile { width: 14cqw; height: 14cqw; border-radius: 2.6cqw; }
-.wish-milestone .tile-top { font-size: 2.8cqw; }
 .wish-milestone > span:last-child { font-size: 4.2cqw; font-weight: 800; font-variant-numeric: tabular-nums; }
 .wish-board, .wish-middle { position: relative; overflow: hidden;
   background:
@@ -1210,7 +1209,6 @@
 .wish-middle img { width: 82%; height: auto; object-fit: contain; filter: drop-shadow(0 1cqw 1.8cqw rgba(0, 0, 0, 0.4)); }
 .wish-cell { position: relative; min-width: 0; min-height: 0; display: flex; }
 .wish-cell .reward-tile { width: 100%; height: 100%; border-radius: 3cqw; }
-.wish-cell .tile-top { font-size: 3.2cqw; }
 .wish-cell.rare .reward-tile { box-shadow: 0 0 0 0.6cqw color-mix(in srgb, var(--shop-a) 40%, white),
   0 0 3.6cqw color-mix(in srgb, var(--shop-a) 60%, white); }
 .wish-qty { position: absolute; right: 1.8cqw; bottom: 0.8cqw; font-size: 4cqw; font-weight: 800; }
@@ -1235,7 +1233,7 @@
 .wheel-slot .reward-tile img[src*="mystery-pack"] { inset: 20.5%; width: 59%; height: 59%; }
 /* The label on a see-through band across the circle, as in the game, not the dark shadow a square tile has (Roxanne,
    30 Nov: "The black shadow on them is a problem", then "the transparent line ... Behind the 10k"). */
-.wheel-slot .tile-top { font-size: 2.6cqw; top: 2.4cqw; left: 50%; right: auto; transform: translateX(-50%);
+.wheel-slot .tile-top { top: 2.4cqw; left: 50%; right: auto; transform: translateX(-50%);
   padding: 0.4cqw 1cqw; background: rgba(10, 22, 44, 0.32); }
 .wheel-qty { position: absolute; left: 50%; top: 50%; width: 8.2cqw; height: 3.7cqw; margin: -1.85cqw 0 0 -4.1cqw;
   display: flex; align-items: center; justify-content: center; font-size: 2.8cqw; font-weight: 800; line-height: 1;
@@ -1320,14 +1318,12 @@
 .fs-row-chest::before { left: 0.375rem; top: 50%; margin-top: -6px; border-left-color: rgba(240, 178, 58, 0.82); }
 .fs-column-chest::before { top: 0.375rem; left: 50%; margin-left: -6px; border-top-color: rgba(240, 178, 58, 0.82); }
 .fs-pop { display: none; position: absolute; z-index: 5; top: calc(100% + 0.375rem); left: 50%; transform: translateX(-50%);
-  width: 13.125rem; flex-direction: column; padding: 0.25rem 0.625rem; border-radius: 0.75rem; color: var(--text); text-align: left;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--pop-tint) 28%, transparent),
-    color-mix(in srgb, var(--pop-tint) 6%, transparent) 65%), rgba(46, 34, 44, 0.72);
+  width: 13.125rem; flex-direction: column; padding: 0.25rem 0.625rem; border-radius: 0.75rem; color: #1D2130; text-align: left; /* dark words on the frosted white */
+  /* One frosted glass for every pop-up, white and only a little see-through, whatever the event (her, 13 Dec: "just a
+     transparent white and be the same everywhere"; then "less transparent, more like a frosted thingy"). */
+  background: rgba(255, 255, 255, 0.72);
   border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
   backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
-/* The pop-up takes each event's own colour (her, 6 Dec: Christmas's was Harvests' gold); Harvests keeps its gold. */
-.event-page { --pop-tint: var(--event-color); }
-.event-page[data-event-type="harvest-festival"] { --pop-tint: rgb(240, 166, 58); }
 .fs-cell:hover .fs-pop, .fs-cell:focus .fs-pop, .fs-chest:hover .fs-pop, .fs-chest:focus .fs-pop { display: flex; }
 .fs-cell:focus, .fs-chest:focus { outline: none; }
 /* The pop-up stays inside the page: from the left edge in the first column, from the right edge in the last two, above
@@ -1336,9 +1332,9 @@
 .fs-board > [style*="/ 3"] .fs-pop, .fs-board > [style*="/ 4"] .fs-pop { left: auto; right: 0; transform: none; }
 .fs-board > [style^="grid-area:4 "] .fs-pop, .fs-board > [style^="grid-area:5 "] .fs-pop, .fs-board > [style^="grid-area:6 "] .fs-pop { top: auto; bottom: calc(100% + 0.375rem); }
 .fs-pop-row { display: flex; align-items: center; gap: 0.5rem; padding: 0.3125rem 0; font-size: 0.75rem; font-weight: 700; }
-.fs-pop-row + .fs-pop-row { border-top: 1px solid var(--glass-border); }
+.fs-pop-row + .fs-pop-row { border-top: 1px solid rgba(20, 24, 40, 0.14); }
 .fs-pop-row > span { flex: 1; }
-.fs-pop-row > b { font-weight: 800; color: #B8E6A8; font-variant-numeric: tabular-nums; }
+.fs-pop-row > b { font-weight: 800; color: #2E7D32; font-variant-numeric: tabular-nums; }
 .fs-pop-picture { width: 1.75rem; height: 1.75rem; object-fit: contain; flex: none; }
 /* Top-up Benefits: the game's track. */
 .tu-track { position: relative; display: flex; flex-direction: column; gap: 0.625rem; margin: 0.25rem 0 0.5rem; }
@@ -1474,6 +1470,8 @@
 .target-point { outline: none; }
 .target-point .fs-pop { top: calc(100% + 0.25rem); width: auto; white-space: nowrap; }
 .target-point:focus .target-gift { filter: drop-shadow(0 0 0.375rem var(--event-color)); }
+/* The tiles in a pop-up stand apart as in every row of rewards (her, 13 Dec: "stuck to each other"). */
+.fs-pop-tiles { display: flex; gap: 0.25rem; }
 .target-point .fs-pop-tiles { flex-wrap: nowrap; }
 .target-point:first-child .fs-pop { left: 0; transform: none; }
 .target-point:last-child .fs-pop { left: auto; right: 0; transform: none; }
@@ -1488,7 +1486,6 @@
 /* Seven milestones (to 1,000 wishes) fit the width: smaller tiles and words than the line's default. */
 .wish-house:not(:has(.target-line)) .wish-milestones { gap: 1cqw; padding-left: 0; padding-right: 0; }
 .wish-house:not(:has(.target-line)) .wish-milestone .reward-tile { width: 11.5cqw; height: 11.5cqw; border-radius: 2.2cqw; }
-.wish-house:not(:has(.target-line)) .wish-milestone .tile-top { font-size: 2.4cqw; }
 .wish-house:not(:has(.target-line)) .wish-milestone > span:last-child { font-size: 3.7cqw; }
 .wish-count-icon { width: 4.2cqw; height: 4.2cqw; object-fit: contain; }
 .festival-page .part-note + .part-note { margin-top: 0.375rem; }

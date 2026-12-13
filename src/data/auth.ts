@@ -99,7 +99,9 @@ export function leadsAlliance(person: SignedInPerson | null, allianceId: string)
 }
 
 export function managesState(person: SignedInPerson | null): boolean {
-  return isAdmin(person) || Boolean(person?.roles.some(one => one.role === 'state_manager'));
+  // State managers and battle planners have the same rights for now (her, 12 Dec: "they should be able to edit what we
+  // have"; she divides them later). The database's manages_state() and manages_battles() check the same.
+  return isAdmin(person) || Boolean(person?.roles.some(one => one.role === 'state_manager' || one.role === 'battle_manager'));
 }
 
 // Who may open every event, not only the current one: admins (the owner among them) and R4s (Roxanne, 10 Dec: "I want
@@ -120,5 +122,7 @@ export function comparesStates(person: SignedInPerson | null): boolean {
 }
 
 export function managesBattles(person: SignedInPerson | null): boolean {
-  return isAdmin(person) || Boolean(person?.roles.some(one => one.role === 'battle_manager'));
+  // State managers and battle planners have the same rights for now (her, 12 Dec: "they should be able to edit what we
+  // have"; she divides them later). The database's manages_state() and manages_battles() check the same.
+  return isAdmin(person) || Boolean(person?.roles.some(one => one.role === 'state_manager' || one.role === 'battle_manager'));
 }

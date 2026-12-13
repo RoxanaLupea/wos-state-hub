@@ -49,7 +49,15 @@
 .inv .troops:not(.in-card *) {display: flex; gap: 0.3125rem; }
 .inv .tp:not(.in-card *) {position: relative; width: 2.5rem; height: 2.625rem; display: flex; align-items: flex-end; justify-content: center; }
 .inv .tp .p:not(.in-card *) {height: 2.5rem; }
-.inv .tp .f:not(.in-card *) {position: absolute; top: -1px; left: -3px; height: 1rem; filter: drop-shadow(0 1px 0.125rem rgba(0,0,0,.6)); }
+.inv .tp .f:not(.in-card *) {position: absolute; filter: drop-shadow(0 1px 0.125rem rgba(0,0,0,.6)); }
+/* One troop icon, one set of proportions (her, 13 Dec 05:26: "Isn't this an object?"): the FC badge and the skill level
+   are measured from the troop's own box, so they grow and shrink with the picture in every list (Invites, Records,
+   Attendance, My alliance). The shares are the Invites list's, where the picture is 40px: the FC badge 16px high,
+   1px above and 3px left of the corner; the skill 13 x 14.5px, 2px left and 1px up from the bottom corner. A list sets
+   only the size of the .tp box and of its picture. */
+:is(.inv, .alliance-page) .tp { container-type: size; }
+:is(.inv, .alliance-page) .tp > img.f { position: absolute; height: 38cqh; top: -2.4cqh; left: -7.5cqw; }
+:is(.inv, .alliance-page) .tp > img.sk { position: absolute; width: 32.5cqw; height: 36.25cqw; left: -5cqw; bottom: 2.4cqh; transform: none; }
 .inv .vals:not(.in-card *) {display: grid; grid-template-columns: 4rem 4.625rem 4rem; column-gap: 0.375rem; }
 .inv .vals.one:not(.in-card *) {grid-template-columns: 4.625rem; }
 .inv .vals div:not(.in-card *) {display: flex; flex-direction: column; align-items: center; gap: 1px; }
@@ -588,7 +596,6 @@
   .inv .two .il:not(.cmp) .ic:has(.idnew) .troops:not(.in-card *) {gap: 0.1875rem; }
   .inv .two .il:not(.cmp) .ic:has(.idnew) .tp:not(.in-card *) {width: 2.5rem; height: 2.625rem; }
   .inv .two .il:not(.cmp) .ic:has(.idnew) .tp .p:not(.in-card *) {height: 2.5rem; }
-  .inv .two .il:not(.cmp) .ic:has(.idnew) .tp .f:not(.in-card *) {height: 0.9375rem; }
   .inv .two .il:not(.cmp) .ic:has(.idnew) .who:not(.in-card *) {padding-right: 0.5rem; }
   .inv .two .il:not(.cmp) .ic:has(.idnew) .troops:not(.in-card *) {padding-left: 0.25rem; }
   .inv .two .il:not(.cmp) .ic:has(.idnew) .side:not(.in-card *) {justify-self: stretch; }
@@ -630,7 +637,8 @@
   .inv .cmp:has(.idnew) .ic .cpw:not(.in-card *) {grid-column: 4 !important; }
   .inv .cmp:has(.idnew) .ic .side:not(.in-card *) {grid-column: 5 !important; }
 }
-.inv .empty:not(.in-card *) {font-size: 0.8125rem; font-weight: 600; color: var(--text-faint); margin: 0.9375rem 0 1.5625rem; }
+/* Not the empty troop slots, which share the class (her, 13 Dec: a row with one troop was twice as tall). */
+.inv .empty:not(.in-card *):not(.tp) {font-size: 0.8125rem; font-weight: 600; color: var(--text-faint); margin: 0.9375rem 0 1.5625rem; }
 
 /* ---------------------------------------------------------------------------
    What the real page adds to the mockup: phone or computer parts, the picture as a
@@ -653,7 +661,7 @@
 .inv .ic.extra-row .av, .inv .ic.extra-row .stw { opacity: 1; }
 .inv .from { margin-top: 0.125rem; color: color-mix(in srgb, var(--lc) 70%, var(--text-faint)) !important; font-size: 0.71875rem !important; }
 .inv .inv-problem { margin: 0 0 0.9375rem; font-size: 0.8125rem; font-weight: 600; color: var(--notice-red); }
-.inv .empty { margin: 0.9375rem 0 1.5625rem; }
+.inv .empty:not(.tp) { margin: 0.9375rem 0 1.5625rem; }
 /* Moving a row: it lifts and follows; the line shows where it lands. */
 .inv .ic.carried { opacity: .25; }
 .inv .ic.lifted { z-index: 60; margin: 0; }
@@ -982,4 +990,11 @@
   .page[data-section="transfers"] .inv[data-invites-page] .tstat .sc { display: flex !important; flex-direction: column !important; align-items: center !important; gap: 0.25rem; }
   .page[data-section="transfers"] .inv[data-invites-page] .tstat .sc > b { order: 2; color: var(--text, #e8ecf4) !important; font-size: 1.5rem; }
   .page[data-section="transfers"] .inv[data-invites-page] .tstat .sc > .stc { order: 1; }
+}
+
+/* The phone's grid (her, 12 Dec 20:11): a long alliance name in the last column is cut with an ellipsis instead of
+   running past the screen's 8px edge. */
+@media (max-width: 999px) {
+  .inv .ic .side .con { min-width: 0; max-width: 100%; }
+  .inv .ic .side .con > .tag, .inv .ic .side .con > .via { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }

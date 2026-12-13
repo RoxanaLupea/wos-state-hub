@@ -123,7 +123,7 @@ import {
 } from './ui/working-pages.ts';
 import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.ts';
 import { evenColour } from './ui/even-colour.ts';
-import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, pageById, isPreview, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
+import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, limitedMayOpen, pageById, isPreview, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
 import { previewSample } from './data/preview-sample.ts';
 import { pagePlan } from './ui/page-plan.ts';
 import { battleCarries, battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, warmBattle, svsPlanMarkup, svsPlanBarMarkup, tyrantMapMarkup, tyrantPlanMarkup, type BattleContext } from './ui/battle-planning.ts';
@@ -1052,7 +1052,7 @@ function fortressBoardMarkup(): string {
         ? fortAssignments.filter(one => one.season === place.season && one.phase === place.phase - 1)
         : [],
       // With no plan published for the season, the rewards only, no empty pills (Roxanne, 8 Dec).
-      showsAlliances: !seesAsGuest(person) && fortAssignments.some(one => one.season === place.season),
+      showsAlliances: !seesAsGuest(person) && !limitedView() && fortAssignments.some(one => one.season === place.season),
       isPlayedPhase: battleDay === playedDay, isSide, weekText: dayRangeText(battleDay - fortRunDays + 1, battleDay)
     });
   };
@@ -1079,7 +1079,7 @@ function fortressBoardMarkup(): string {
   // The leads' buffs for the picked phase sit in the side panel; with none to move the phases sit in the middle alone
   // (Roxanne, 8 Dec: "there will be phases where no leads have to move and the we display the phase centered").
   const pickedPlace = fortPlaceOf(pickedDay);
-  const leads = seesAsGuest(person) ? '' : leadBuffsCard({
+  const leads = seesAsGuest(person) || limitedView() ? '' : leadBuffsCard({
     phase: pickedPlace.phase, battleDay: pickedDay, leads: rallyLeads, players: statePlayers(), now: Date.now(),
     assignments: fortAssignments.filter(one => one.season === pickedPlace.season && one.phase === pickedPlace.phase)
   });
@@ -1508,7 +1508,7 @@ function fortressSeasonMarkup(): string {
   const played = fortPlaceOf(playedDay);
   const assignments = fortAssignments.filter(one => one.season === place.season);
   // With no plan published for the season, only each fort's reward shows: no empty pills, no totals (Roxanne, 8 Dec).
-  const showsAlliances = !seesAsGuest(person) && assignments.length > 0;
+  const showsAlliances = !seesAsGuest(person) && !limitedView() && assignments.length > 0;
   // Season and Rewards are one tab (Roxanne, 7 Dec): side by side on a computer, one under the other on a phone. The
   // totals are not shown to guests.
   const options = {
@@ -1540,7 +1540,7 @@ function fortressSeasonMarkup(): string {
     return seasonPlanPage({
       ...options, seasonNumber: shown, seasonStart, pencil: fortPlansBar(current),
       playedPhase: played.season === shown ? played.phase : null,
-      showsAlliances: !seesAsGuest(person) && (Boolean(open) || fortAssignments.some(one => one.season === shown)),
+      showsAlliances: !seesAsGuest(person) && !limitedView() && (Boolean(open) || fortAssignments.some(one => one.season === shown)),
       assignments: open ? draftAssignments(open, shown)
         : fortAssignments.filter(one => one.season === shown)
           .map(one => fortPlans.planning
@@ -1769,7 +1769,7 @@ function leaderboardsMarkup(mode: BoardsMode): string {
 function openSubPageId(): string {
   if (view.openSubPage) return view.openSubPage;
   const page = pageById(view.openPage);
-  return page ? shownSubPages(page, currentEventTypeId(), isAdmin(person), seesAsGuest(person))[0]?.id ?? '' : '';
+  return page ? shownSubPages(page, currentEventTypeId(), isAdmin(person), seesAsGuest(person), limitedView())[0]?.id ?? '' : '';
 }
 
 // The open leaderboards page's own filter.
@@ -1859,9 +1859,29 @@ function inviteProfileMarkup(invite: Invite): string {
     allianceTag: null, allianceRank: null, troops: invite.troops, heroes: [], boards: {},
     readAt: null, shownAt: null, asked: false
   };
+  // The same person's other characters, main first, then alts, then farms; their game data read when missing.
+  const accounts = rowsOf('game_accounts') ?? [];
+  const ownerId = accounts.find(one => String(one.in_game_id) === id)?.owner_id;
+  const order: Record<string, number> = { main: 0, alt: 1, farm: 2 };
+  const sameOwner = ownerId ? accounts.filter(one => one.owner_id === ownerId && String(one.in_game_id) !== id)
+    .sort((a, b) => (order[String(a.kind)] ?? 3) - (order[String(b.kind)] ?? 3)) : [];
+  const missing = sameOwner.map(one => String(one.in_game_id)).filter(other => !gameReads.has(other) && !invitedGameAsked.has(other));
+  if (person && missing.length) {
+    for (const other of missing) invitedGameAsked.add(other);
+    void readGamePlayers(missing).then(rows => {
+      for (const row of rows) { const read = gameReadOf(row); if (read) gameReads.set(String(row.player_id), read); }
+      draw();
+    }).catch(() => undefined);
+  }
+  const linked = sameOwner.map(one => {
+    const otherId = String(one.in_game_id);
+    const read = gameReads.get(otherId);
+    return { kind: String(one.kind), player: { playerId: otherId, name: read?.name ?? '', avatar: read?.avatar ?? null,
+      power: read?.power ?? null, state: read?.state ?? null, troops: read?.troops ?? {} } };
+  });
   return playerProfile({
     account: { in_game_id: id }, game, countedIn: null, move: null, stateBoards: stateBoards.get(id) ?? {},
-    alliances: alliancesStillHere(alliances), homeState: Number(STATE_NUMBER), now: Date.now(), others: [],
+    alliances: alliancesStillHere(alliances), homeState: Number(STATE_NUMBER), now: Date.now(), others: [], linked, card: true,
     kindsEditing: null, ownAccount: false, foundryEditing: null, foundryDue: false, labyrinthOpen, arenaOpen, closedParts: Array.from(closedProfileParts), personEditing: null,
     skills: invite.skills, skillDraft: {}, editingTroops: false, pickedTroop: null, troopsChanged: false, skillsDue: false
   }).replace('<div class="pp"', '<div class="pp in-card"');
@@ -2260,7 +2280,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
   if (key === 'event|roster') return currentEventTypeId() === 'tyrant' ? tyrantRosterMarkup() : rosterPage(workContext());
   // The phone's small tabs under each page's tabs (her, 12 Dec): which one is open.
   const tyrantPhoneTabs = () => ({ overview: workChoices.get('ts-phone-overview') ?? '', info: workChoices.get('ts-phone-info') ?? '' });
-  if (key === 'event|schedule') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'all', { ...tyrantMap(run), phoneTab: tyrantPhoneTabs() }) : ''; }
+  if (key === 'event|schedule') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'all', limitedView() ? { timelineOnly: true } : { ...tyrantMap(run), phoneTab: tyrantPhoneTabs() }) : ''; }
   if (key === 'event|tyrant-info') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'info', { ...tyrantMap(run), phoneTab: tyrantPhoneTabs() }) : ''; }
   if (key === 'event|tyrant-map') { const run = tyrantRunNow(); return run ? tyrantSchedulePage(run.start, nowMinute(), 'map', tyrantMap(run)) : ''; }
   if (key === 'event|plan') return planPage(workContext());
@@ -2641,7 +2661,7 @@ function openSection(pageId: string): void {
   view.openPage = pageId;
   const kept = view.openSubPages.get(pageId) ?? '';
   const page = pageById(pageId);
-  view.openSubPage = kept && page && shownSubPages(page, currentEventTypeId(), isAdmin(person), seesAsGuest(person)).some(sub => sub.id === kept)
+  view.openSubPage = kept && page && shownSubPages(page, currentEventTypeId(), isAdmin(person), seesAsGuest(person), limitedView()).some(sub => sub.id === kept)
     ? kept : '';
 }
 
@@ -3205,6 +3225,11 @@ function drawPage(app: HTMLElement): void {
     if (guestMayOpen(view.openPage, '')) view.openSubPage = '';
     else { view.openPage = 'calendar'; view.openSubPage = ''; }
   }
+  // Without the planning (under 100M power or furnace 30; her, 13 Dec) the same for the pages not shown to them.
+  if (limitedView() && !limitedMayOpen(view.openPage, view.openSubPage)) {
+    if (limitedMayOpen(view.openPage, '')) view.openSubPage = '';
+    else { view.openPage = 'calendar'; view.openSubPage = ''; }
+  }
   const range = viewRange();
   if (person) readGameDataOfMyAccounts();
   // The alliance of the account the player is on becomes "my alliance" once the game
@@ -3238,6 +3263,7 @@ function drawPage(app: HTMLElement): void {
       : undefined,
     adminTab: comparesStates(person),
     isGuest: seesAsGuest(person),
+    isLimited: limitedView(),
     allianceLogo: myAlliance ? allianceLogoOf(myAlliance.tag) || (mainOfMine ? allianceLogoOf(mainOfMine.tag) : '') : null
   });
   // The open section's colour goes on the page's root, so the band, the page and any
@@ -3304,7 +3330,7 @@ function drawPage(app: HTMLElement): void {
     app.innerHTML = bar +
       `<main class="page" data-section="${view.openPage}">` +
       `${sectionNav(view.openPage, shownTab(view.openPage, subPage), pageControls(view.openPage, subPage), currentEventTypeId(),
-        isAdmin(person), seesAsGuest(person), view.openPage === 'fortress' ? fortressTabLabels() : {})}` +
+        isAdmin(person), seesAsGuest(person), view.openPage === 'fortress' ? fortressTabLabels() : {}, limitedView())}` +
       `${built || pagePlan(view.openPage, subPage)}</main>`;
     if (typing) {
       const box = Array.from(app.querySelectorAll<HTMLInputElement>(`[data-compare-state="${typing.index}"]`))
@@ -3447,7 +3473,7 @@ function showEvent(eventTypeId: string | null): void {
   view.viewedEventTypeId = eventTypeId;
   view.editing = null;
   const page = pageById('event');
-  if (page && !shownSubPages(page, currentEventTypeId(), isAdmin(person), seesAsGuest(person)).some(sub => sub.id === view.openSubPage)) {
+  if (page && !shownSubPages(page, currentEventTypeId(), isAdmin(person), seesAsGuest(person), limitedView()).some(sub => sub.id === view.openSubPage)) {
     view.openSubPage = '';
   }
 }
@@ -4522,7 +4548,7 @@ function battleSide(): 'attendance' | 'plan' | 'formations' {
 
 function svsBattleMarkup(): string {
   return `<div class="svs-battle shows-${battleSide()}"><div class="svs-battle-track">` +
-    `<div class="svs-battle-attendance">${attendanceMarkup()}</div>${battlePageMarkup('plan')}</div></div>`;
+    `<div class="svs-battle-attendance tr-card glass">${attendanceMarkup()}</div>${battlePageMarkup('plan')}</div></div>`;
 }
 
 // The row under the top bar: on a computer the Plan's drafts bar (all three parts show); on a phone the switch between
@@ -4530,8 +4556,10 @@ function svsBattleMarkup(): string {
 function battleSwitch(): string {
   const side = battleSide();
   return `<div class="battle-bar on-computer">${battlePageMarkup('bar')}</div>` +
-    wordChoice('data-battle-side', 'What to show', [['attendance', 'Attendance'], ['plan', 'Plan'], ['formations', 'Formations']],
-      side, 'battle-switch on-phone');
+    // The phone's small tabs, as Frostdragon Tyrant's (her, 13 Dec 04:05: "The extra tabs for sliding get the same style").
+    `<div class="info-tabs rank-tabs sub-tabs ts-phone-tabs battle-switch on-phone" role="tablist" aria-label="What to show">` +
+    ([['attendance', 'Attendance'], ['plan', 'Plan'], ['formations', 'Formations']] as [string, string][]).map(([value, word]) =>
+      `<button type="button" class="info-tab" role="tab" aria-selected="${value === side}" data-battle-side="${value}">${word}</button>`).join('') + '</div>';
 }
 
 // The answers of a battle, read once and kept until someone answers again.
@@ -5009,6 +5037,36 @@ function barAccountOf(row: Row): BarAccount {
   };
 }
 
+// The event planning is seen by admins and by a person with an account of at least 100M power and furnace level 30
+// (her, 13 Dec: "if they're not 100 million, then they cannot see any of the planning. And furnace 30"). Until their
+// accounts' game data has been read, nothing is hidden.
+const PLANNING_MIN_POWER = 100_000_000;
+const PLANNING_MIN_FURNACE = 30;
+// A player of the state who does not see the planning.
+function limitedView(): boolean {
+  return !seesAsGuest(person) && !seesPlanning();
+}
+function seesPlanning(): boolean {
+  if (!person || isAdmin(person)) return true;
+  const mine = (rowsOf('game_accounts') ?? []).filter(one => one.owner_id === person?.userId);
+  const reads = mine.map(one => gameReads.get(String(one.in_game_id ?? '')));
+  if (!mine.length || reads.some(read => !read)) return true;
+  return reads.some(read => (read?.power ?? 0) >= PLANNING_MIN_POWER && (read?.furnace ?? 0) >= PLANNING_MIN_FURNACE);
+}
+
+// An alt has at least 500M power; under it an account is a farm, whatever was picked (her, 13 Dec: "under 500
+// millions, they cannot be alt. Those are farms").
+const ALT_MIN_POWER = 500_000_000;
+const ALT_TOO_SMALL = 'An alt has at least 500M power.';
+// A main the same (her, 13 Dec: "It's automatically a farm. She only has a farm. That's not a main account").
+const MAIN_TOO_SMALL = 'A main has at least 500M power.';
+function tooSmallForAlt(power: number | null | undefined): boolean {
+  return typeof power === 'number' && power < ALT_MIN_POWER;
+}
+function powerOfAccount(row: Row): number | null {
+  return gameReads.get(String(row.in_game_id ?? ''))?.power ?? null;
+}
+
 // The account shown on the player's page: a farm opened from the photo bar, otherwise
 // the account the player is on.
 function shownAccountRow(): Row | null {
@@ -5102,7 +5160,8 @@ function draftFor(part: string): Row {
 // A part's saved value. The very first account is the main; a new one after it starts as
 // an alt until the player picks otherwise.
 function savedOf(part: string, column: string): unknown {
-  if (part === 'listed') return column === 'kind' ? (myGameAccounts().length === 0 ? 'main' : 'alt') : null;
+  if (part === 'listed') return column === 'kind' ? (lookUp.kind === 'found' && tooSmallForAlt(lookUp.game.power) ? 'farm'
+    : myGameAccounts().length === 0 ? 'main' : 'alt') : null;
   if (part === 'kinds') return allMyAccounts().find(row => 'kind:' + String(row.id) === column)?.kind ?? null;
   return savedValue(column);
 }
@@ -5350,7 +5409,8 @@ async function saveNewAccount(): Promise<boolean> {
   const found = lookUp.kind === 'found' ? lookUp.game : null;
   if (!person || !found) return false;
   const userId = person.userId;
-  const kind = String(draftValue('kind', 'listed')) as 'main' | 'alt' | 'farm';
+  const picked = String(draftValue('kind', 'listed')) as 'main' | 'alt' | 'farm';
+  const kind = picked !== 'farm' && tooSmallForAlt(found.power) ? 'farm' : picked;
   // Only the link to the game's account is kept; its name, power and alliance stay in
   // the game data.
   const fields: Row = { kind, in_game_id: String(listedDraft.in_game_id) };
@@ -5360,7 +5420,8 @@ async function saveNewAccount(): Promise<boolean> {
   const oldMain = kind === 'main' ? myGameAccounts().find(one => one.kind === 'main') ?? null : null;
   let row: Row;
   try {
-    if (oldMain) Object.assign(oldMain, await saveGameAccount(Number(oldMain.id), userId, 'alt', { kind: 'alt' }));
+    const oldMainKind = oldMain && tooSmallForAlt(powerOfAccount(oldMain)) ? 'farm' : 'alt';
+    if (oldMain) Object.assign(oldMain, await saveGameAccount(Number(oldMain.id), userId, oldMainKind, { kind: oldMainKind }));
     try {
       row = await saveGameAccount(null, userId, kind, fields);
     } catch (problem) {
@@ -5514,7 +5575,7 @@ function handlePlayerPicks(target: HTMLElement): boolean {
   }
   if (target.closest('[data-arena-team]')) {
     // Closed at first on a phone; on a computer the Arena team is always open.
-    if (window.innerWidth < 1000) { arenaOpen = !(arenaOpen ?? false); draw(); }
+    if (window.innerWidth < 1000) { arenaOpen = !(arenaOpen ?? true); draw(); }
     return true;
   }
   const stagesButton = target.closest<HTMLElement>('[data-labyrinth-stages]');
@@ -5546,11 +5607,16 @@ function handlePlayerPicks(target: HTMLElement): boolean {
       draw();
       return true;
     }
-    // Always one main: a new main makes the old one an alt.
+    const pickedRow = allMyAccounts().find(row => String(row.id) === id);
+    if ((kind === 'alt' || kind === 'main') && pickedRow && tooSmallForAlt(powerOfAccount(pickedRow))) {
+      showPlayerNote('kinds', kind === 'main' ? MAIN_TOO_SMALL : ALT_TOO_SMALL);
+      return true;
+    }
+    // Always one main: a new main makes the old one an alt (a farm under 500M).
     if (kind === 'main') {
       for (const row of allMyAccounts()) {
         const column = 'kind:' + String(row.id);
-        if (String(row.id) !== id && draftValue(column, 'kinds') === 'main') kindsDraft[column] = 'alt';
+        if (String(row.id) !== id && draftValue(column, 'kinds') === 'main') kindsDraft[column] = tooSmallForAlt(powerOfAccount(row)) ? 'farm' : 'alt';
       }
     }
     kindsDraft['kind:' + id] = kind;
@@ -5574,6 +5640,10 @@ function handlePlayerPicks(target: HTMLElement): boolean {
   }
   const kindPick = target.closest<HTMLButtonElement>('[data-kind-pick]');
   if (kindPick && !kindPick.disabled) {
+    if ((kindPick.dataset.kindPick === 'alt' || kindPick.dataset.kindPick === 'main') && lookUp.kind === 'found' && tooSmallForAlt(lookUp.game.power)) {
+      showPlayerNote('in_game_id', kindPick.dataset.kindPick === 'main' ? MAIN_TOO_SMALL : ALT_TOO_SMALL);
+      return true;
+    }
     listedDraft.kind = kindPick.dataset.kindPick;
     draw();
     return true;
@@ -6806,8 +6876,19 @@ function startListening(): void {
     // The site puts every scroll back itself; the browser's own would jump to the top
     // whenever the history steps back.
     history.scrollRestoration = 'manual';
+    // A new day (her, 13 Dec: at 00:33 UTC the calendar still marked the 12th): the page is drawn again once the
+    // date changes, unless something is open or being edited; then at the next check.
+    let drawnDay = todayNumber();
+    const drawIfNewDay = () => {
+      if (todayNumber() === drawnDay) return;
+      if (document.querySelector('.app.sheet-open, .editing, .dragging, .leave-prompt')) return;
+      drawnDay = todayNumber();
+      draw();
+    };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') drawIfNewDay(); });
     // The clock in the top bar, and the bars when the window changes width.
     window.setInterval(() => {
+      drawIfNewDay();
       const clock = document.getElementById('clockTime');
       if (clock) clock.textContent = gameClockText(nowMinute());
       // The countdown on Invites, while nothing is being typed or moved there.

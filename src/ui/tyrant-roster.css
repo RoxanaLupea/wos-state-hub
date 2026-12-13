@@ -57,8 +57,8 @@
   .tr-attendance .inv.att .att-head > :nth-child(3) { display: none; }
   .tr-attendance .inv.att .att-row:not(.att-head) { row-gap: 0.375rem; }
   /* The Labyrinth column as wide as its head, so "Labyrinth" and "UTC" never run into each other. */
-  .tr-attendance .inv.att .att-row { grid-template-columns: 1.875rem minmax(0, 1fr) auto auto 4.625rem; }
-  .tr-attendance .inv.att .att-head { grid-template-columns: 1.875rem minmax(0, 1fr) auto auto 4.625rem; }
+  .tr-attendance .inv.att .att-row { grid-template-columns: 1.875rem minmax(0, 1fr) var(--att-troops) 2.875rem 4.625rem; }
+  .tr-attendance .inv.att .att-head { grid-template-columns: 1.875rem minmax(0, 1fr) var(--att-troops) 2.875rem 4.625rem; }
   .tr-attendance .inv.att .att-head .tr-head { display: none; }
 }
 @media (min-width: 1000px) {
@@ -112,3 +112,7 @@
 .tr-fact .tr-qualified { all: unset; width: 4.5rem; font-size: 0.9375rem; font-weight: 800; letter-spacing: 0; text-transform: none;
   color: var(--text); font-variant-numeric: tabular-nums; border-bottom: 1px dashed color-mix(in srgb, var(--text) 30%, transparent); }
 .tr-fact .tr-qualified:focus { border-bottom-color: var(--section); }
+/* On the phone the threshold and Add belong to the Line-up tab, not to Attendance (her, 13 Dec 04:05). */
+@media (max-width: 999px) {
+  .page:has(.tyrant-roster[data-phone-tab="attendance"]) .section-side > .tr-controls { display: none; }
+}
