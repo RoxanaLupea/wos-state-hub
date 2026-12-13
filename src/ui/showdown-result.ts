@@ -131,19 +131,20 @@ export function showdownResult(view: ShowdownResultView): string {
     const dayRows = recordOnly ? '' : days.map(({ day, name }) =>
       `<div class="fb-row"><span>${escapeForPage(detail('our_points' + day) || '—')}</span><em>${escapeForPage(name)}</em>` +
       `<span>${escapeForPage(detail('their_points' + day) || '—')}</span></div>`).join('');
-    const mvpCell = (what: string, player: FoundPlayer | null, battle = false) => !player ? '' :
-      `<div class="fb-mvp"><span class="what">${escapeForPage(what)}</span><span class="pic-spot"><span class="pic">${pictureOf(player.avatar, player.name)}</span>` +
-      `${battle ? '<b class="fb-battle-mvp">MVP</b>' : ''}</span><span class="name">${player.alliance ? `[${escapeForPage(player.alliance)}]` : ''}${escapeForPage(player.name)}</span></div>`;
+    // A day's MVP: the day, the picture, the player's name and their alliance under it (her, 13 Dec).
+    const mvpCell = (what: string, player: FoundPlayer | null) => !player ? '' :
+      `<div class="fb-mvp"><span class="what">${escapeForPage(what)}</span><span class="pic-spot"><span class="pic">${pictureOf(player.avatar, player.name)}</span></span>` +
+      `<span class="name">${escapeForPage(player.name)}</span>${player.alliance ? `<span class="ally">[${escapeForPage(player.alliance)}]</span>` : ''}</div>`;
     const battleMvp = writtenPlayer(detail('battle_mvp'), detail('battle_mvp_id'), detail('battle_mvp_avatar'));
     // All the MVPs on one row (her, 13 Dec: "They have to fit in one row"): the days by number, the names they won under
     // are on the rows above.
     const dayMvps = days.map(({ day }) =>
       mvpCell('Day ' + day, writtenPlayer(detail('mvp' + day), detail('mvp' + day + '_id'), detail('mvp' + day + '_avatar')))).join('');
-    // Only the battle's MVP (the Battle Record): one line on the banner, a small picture and the name, as the game's
-    // card (her, 13 Dec: "only 1 line with a small pic when we only have one mvp"). With the days' MVPs: all of them below.
-    const oneLine = battleMvp && !dayMvps ? `<div class="fb-row sd-one-mvp"><b>MVP</b><span class="pic">${pictureOf(battleMvp.avatar, battleMvp.name)}</span>` +
+    // The event's MVP: one band on the banner, a small picture and the name, as the game's card (her, 13 Dec: "only 1 line
+    // with a small pic when we only have one mvp"; "keep the band from the short card"). The days' MVPs: one row below.
+    const oneLine = battleMvp ? `<div class="fb-row sd-one-mvp"><b>MVP</b><span class="pic">${pictureOf(battleMvp.avatar, battleMvp.name)}</span>` +
       `<span class="name">${battleMvp.alliance ? `[${escapeForPage(battleMvp.alliance)}]` : ''}${escapeForPage(battleMvp.name)}</span></div>` : '';
-    const cells = oneLine ? '' : mvpCell('Battle', battleMvp, true) + dayMvps;
+    const cells = dayMvps;
     const horn = hornImage ? hornImage.replace('<img ', '<img class="sd-horn-icon" ') : '';
     return '<div class="foundry-result showdown-banner">' + battleBanner({
       className: `${won ? ' won' : lost ? ' lost' : ''}${dayRows ? '' : ' no-rows'}`, verdictHtml: won ? '<b>Victory!</b>' : lost ? '<b>Defeat</b>' : '',
