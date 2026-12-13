@@ -820,7 +820,9 @@ export function playerProfile(options: ProfileOptions): string {
   // In a card (her, 13 Dec 03:16): the name; under it the ID, the power and its place, and the alliance with the rank in it
   // ("DVL R4"); the alliance's logo beside those three lines, as tall as they are. No foundry power (only Hellfire
   // needs it) and no rank beside the name.
-  if (options.card) {
+  // The person's own page gets the card's head too (her, 13 Dec 18:37), with foundry power kept for them to edit.
+  if (options.card || (options.ownAccount && !options.move)) {
+    const ownFoundry = options.card ? '' : foundry;
     const tag = alliance?.tag ?? game?.allianceTag ?? '';
     const allyLine = tag || game?.allianceRank ? `<div class="ally-line">${tag ? `<b>${escapeForPage(tag)}</b>` : ''}${rank}</div>` : '';
     const logo = !tag ? '' : alliance?.logoFile ? `<img class="ally-logo" src="${imageUrl('alliances/' + alliance.logoFile.replace(/\.png$/, ''))}" alt="">`
@@ -828,7 +830,8 @@ export function playerProfile(options: ProfileOptions): string {
     const cardHeader = '<header class="chief card-head">' +
       `<div class="pic">${pictureOf(game?.avatar ?? null, name)}</div>` +
       `<div class="who"><div class="name">${escapeForPage(name)}</div><div class="who-rest"><div class="who-lines">` +
-      `<div class="id"><span class="k">ID</span> ${escapeForPage(id)}${elsewhere}</div>${powerLine}${allyLine}</div>${logo}</div></div></header>`;
+      `<div class="id"><span class="k">ID</span> ${escapeForPage(id)}${elsewhere}</div>${powerLine}${allyLine}${FOUNDRY_IN_LINES ? ownFoundry : ''}</div>${logo}</div>` +
+      `${FOUNDRY_IN_LINES ? '' : ownFoundry}</div></header>`;
     return cardBody(cardHeader);
   }
   return cardBody(header);
@@ -893,6 +896,8 @@ function accountsEditor(editing: NonNullable<ProfileOptions['kindsEditing']>): s
 // edit icon alone after it, red with a dot while it is out of date, as "Update skill
 // level" is. Editing is in place: a small box where the number is, then Cancel and Save
 // as icons.
+const FOUNDRY_IN_LINES = true;
+
 function foundryLine(account: Row, options: ProfileOptions): string {
   // Foundry power's own picture, the sword on the banner (her, 13 Dec).
   const logo = `<img src="${imageUrl('results/foundry-power')}" alt="Foundry power">`;
