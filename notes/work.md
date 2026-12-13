@@ -32,8 +32,9 @@ and Alliance requests as three cards on one page.
   day; reward tiles' top line one size (16% of the tile) everywhere; pop-ups plain glass with spaced tiles; Alt needs
   500M power (under it Farm; El Gato and Janice made farms in the database); empty troop slots keep no margins.
 - Roles: the database part is done (13 Dec, her yes).
-- Event planning (13 Dec 03:46): only from 100M power and furnace 30, admins always. Site part on the preview (the Event
-  section hidden); database part proposed, waits for her yes. Good Girl made a farm; a main needs 500M too.
+- Limited view (13 Dec 04:01, on the preview): a 1458 player under 100M power or furnace 30 sees Calendar, Fortress
+  Phase/Season without alliances, Transfers Timeline, State Alliances and Results, My alliance Times and Members,
+  Tyrant Timeline and Info, SvS Rules. Database part proposed, waits for her yes. Good Girl made a farm; mains need 500M.
 - Profile on the preview (13 Dec 03:20): alliance badge in the corner, the same person's characters (Main/Alt/Farm) under
   the name, Arena team open; pop-ups frosted white (72%) with dark words.
 - Good Girl (902072173, 0.4M) is a main, its owner's only account: waits for her word on mains under 500M.
