@@ -2,7 +2,7 @@
 -- "they get to edit, in the same way everyone else does"). An R4 is an alliance manager. Safe to run again.
 
 create or replace function public.plans_forts() returns boolean language sql stable as $$
-  select public.has_any_role(array['owner', 'admin', 'state_manager', 'alliance_manager']);
+  select public.has_any_role(array['owner', 'admin', 'state_manager', 'battle_manager', 'alliance_manager']);
 $$;
 
 drop policy if exists "state managers change fort_assignments" on fort_assignments;

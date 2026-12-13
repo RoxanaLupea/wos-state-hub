@@ -32,11 +32,11 @@ create or replace function public.is_admin() returns boolean language sql stable
 $$;
 
 create or replace function public.manages_state() returns boolean language sql stable as $$
-  select public.has_any_role(array['owner', 'admin', 'state_manager']);
+  select public.has_any_role(array['owner', 'admin', 'state_manager', 'battle_manager']);
 $$;
 
 create or replace function public.manages_battles() returns boolean language sql stable as $$
-  select public.has_any_role(array['owner', 'admin', 'battle_manager']);
+  select public.has_any_role(array['owner', 'admin', 'battle_manager', 'state_manager']);
 $$;
 
 -- An admin, or an alliance manager of this alliance.
