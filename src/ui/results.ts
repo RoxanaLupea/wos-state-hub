@@ -11,6 +11,7 @@ import { allianceTag } from '../data/alliances.ts';
 import { SVS_FAMILY, dayNameOf, eventTypeById, eventTypeColor, eventTypeName, eventsWithResults } from '../data/catalog.ts';
 import { longDayText, shortDayText } from './day-names.ts';
 import { dayFromText } from '../calendar/days.ts';
+import { dayRangeText } from '../calendar/spans.ts';
 import type { WorkContext } from './working-pages.ts';
 import { SHOWDOWN_RESULT_FORM_ID, showdownResult } from './showdown-result.ts';
 import { SUNFIRE_EDIT_FORM_ID, sunfireResult, sunfireResultEditor, type SunfireRun } from './sunfire-results.ts';
@@ -799,8 +800,31 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
       `<div class="history-head">${eventBadge('foundry', 'small')}<h2>${escapeForPage(eventTypeName('foundry'))}</h2></div>` +
       `<div class="latest-results">${foundryCards.join('')}</div></section>`
     : '<p class="work-empty">Nothing is recorded yet.</p>';
+  // Alliance Showdown: its Star Rating with the star trophy, then every run recorded, newest first, each card with its
+  // dates above it (her, 13 Dec: "it has to have all the results we record").
+  const showdownRuns = (resultsOf(context, 'showdown') ?? []).filter(one => one.row.alliance_id === allianceId)
+    .sort((left, right) => String(right.row.event_date).localeCompare(String(left.row.event_date)));
+  const rating = record?.showdown_star_rating;
+  const ratingLine = rating === null || rating === undefined || rating === '' ? '' :
+    `<p class="latest-rating"><img src="${imageUrl('results/showdown-star')}" alt="">Star Rating <b>${escapeForPage(String(rating))}</b></p>`;
+  const showdownCards = showdownRuns.map(one => {
+    const opponent = one.opponents.find(other => Number(other.slot) === 1);
+    const first = dayFromText(String(one.row.event_date));
+    return `<div class="latest-result"><p class="latest-date">${escapeForPage(dayRangeText(first, first + 6))} ${escapeForPage(String(one.row.event_date).slice(0, 4))}</p>` +
+      showdownResult({
+        eventTypeId: 'showdown', ourState: stateNumber, ourTag: allianceTag(allianceId), ourName: alliance?.name ?? '',
+        opponentState: String(opponent?.opponent_state ?? ''), opponentTag: String(opponent?.opponent_alliance ?? ''),
+        details: one.details, editing: null
+      }) + '</div>';
+  });
+  const showdownPart = showdownCards.length || ratingLine
+    ? `<section class="latest-event" style="--event-colour:${escapeForPage(eventTypeColor('showdown'))}">` +
+      `<div class="history-head">${eventBadge('showdown', 'small')}<h2>${escapeForPage(eventTypeName('showdown'))}</h2></div>` +
+      ratingLine + `<div class="latest-results">${showdownCards.join('')}</div></section>`
+    : '';
   void kept;
-  return '<div class="work-page alliance-results">' + latest + '</div>' + settingsSheet;
+  return '<div class="work-page alliance-results">' + (foundryCards.length ? latest : '') + showdownPart +
+    (foundryCards.length || showdownPart ? '' : latest) + '</div>' + settingsSheet;
 }
 
 // ---------------------------------------------------------------------------

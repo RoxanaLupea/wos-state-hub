@@ -211,3 +211,9 @@
 /* Showdown Star Rating with its star trophy (her picture, 13 Dec). */
 .rs-star { display: inline-flex; align-items: center; gap: 0.3125rem; }
 .rs-star img { width: 1.125rem; height: 1.125rem; object-fit: contain; }
+/* Each event its own part, Showdown under Foundry; a run's dates above its card; Showdown's Star Rating under its name. */
+.latest-event + .latest-event { margin-top: 2rem; }
+.latest-date { margin: 0 0 0.375rem; text-align: center; font-size: 0.8125rem; font-weight: 700; color: var(--text-muted); }
+.latest-rating { display: flex; align-items: center; gap: 0.375rem; margin: 0 0 0.75rem; font-size: 0.875rem; font-weight: 700; color: var(--text-muted); }
+.latest-rating img { width: 1.25rem; height: 1.25rem; object-fit: contain; }
+.latest-rating b { color: var(--text); font-weight: 800; }
