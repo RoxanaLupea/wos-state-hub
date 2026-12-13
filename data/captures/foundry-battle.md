@@ -174,3 +174,10 @@ Source: her screenshots of 29 Nov 21:48–22:03, foundry-battle/2026-11-29-1252-
 - Reward Tally (sent by mail): 24K Arsenal steel(?), 100 Gems ×20, puzzle piece ×10, grey "?" chest ×16, gold ticket
   ×3, 1h troop speedup ×20, 5K EXP ×60, then the Rewards part of the mail: 4,000 steel(?), 100 Gems ×6 (purple), a
   purple building-move item ×2, purple key ×4, 10K Meat ×80, 10K Wood ×80, 10K Coal ×16.
+
+## DVL · Legion 1, 13 Dec 2026 (results id 5)
+Roxanne's screenshots, 13 Dec 17:14 (Bucharest): the Victory banner (S tier, +1), the battle mail (Control, Gathering,
+Loot, KO rewards, Foundry control duration), the MVP card (BosS_Tiger, 19,441,401 Personal Arsenal Points), the Legion
+Tally mail (MVPs, Sieges by Mercenaries 21) and Personal Arsenal Points, 28 members. Opponent: state 1490, [GOM]
+CrazyBearHunters. Members matched to their game IDs by name among DVL's players in the game data; "✝Ali✝", "&Sophie" and
+"Koku" were not found there and are kept by name only.
