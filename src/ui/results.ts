@@ -821,7 +821,16 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
       details: showdownLatest.details, editing: null
     }));
   })() : '';
-  const panels = foundryCards.map(card => panel('foundry', card.html, 'Legion ' + card.legion)).join('') + showdownPanel;
+  const siegeLatest = (resultsOf(context, 'winter-siege') ?? []).filter(one => one.row.alliance_id === allianceId)
+    .sort((left, right) => String(right.row.event_date).localeCompare(String(left.row.event_date)))[0];
+  const siegePanel = siegeLatest ? (() => {
+    const opponent = siegeLatest.opponents.find(other => Number(other.slot) === 1);
+    return panel('winter-siege', winterSiegeResult({
+      ourState: stateNumber, ourTag: allianceTag(allianceId), ourName: alliance?.name ?? '',
+      opponentState: String(opponent?.opponent_state ?? ''), opponentTag: String(opponent?.opponent_alliance ?? ''), details: siegeLatest.details
+    }));
+  })() : '';
+  const panels = foundryCards.map(card => panel('foundry', card.html, 'Legion ' + card.legion)).join('') + showdownPanel + siegePanel;
   const latest = panels ? `<div class="latest-panels" data-result-panels>${panels}</div>` : '<p class="work-empty">Nothing is recorded yet.</p>';
   void kept;
   return '<div class="work-page alliance-results">' + latest + '</div>' + settingsSheet;
