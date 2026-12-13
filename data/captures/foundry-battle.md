@@ -181,3 +181,15 @@ Loot, KO rewards, Foundry control duration), the MVP card (BosS_Tiger, 19,441,40
 Tally mail (MVPs, Sieges by Mercenaries 21) and Personal Arsenal Points, 28 members. Opponent: state 1490, [GOM]
 CrazyBearHunters. Members matched to their game IDs by name among DVL's players in the game data; "✝Ali✝", "&Sophie" and
 "Koku" were not found there and are kept by name only.
+
+## DVL Battle Record (13 Dec 2026)
+Source: Roxanne's game screenshots of Battle Results › Battle Record, sent 13 Dec 2026 in three batches, kept on the
+screenshots branch in foundry-battle/battle-record-2026-12-13/. 100 DVL legion battles, 29 Dec 2024 to 13 Dec 2026,
+saved to results (event foundry, alliance dvl) with result_opponents (state, tag) and result_details: legion,
+opponent_name, opponent_legion, our_points, their_points, members_count, their_members_count, battle_mvp
+([tag]name, the tag from the MVP band's colour: blue DVL, red the opponent), source.
+- Not on the record: 2026-04-05 14:00, 2025-10-19 14:00, 2024-12-29 14:00 (one legion that day).
+- DVL's legions were not always at the same hour: Legion 1 or 2 played at 14:00 or 19:00 UTC, changing over time.
+- MVP names read with decorations as shown; 2025-07-13 Legion 2's MVP (TKG) has symbols that could not be read
+  for certain and is saved as ゆキMKC.
+- Foundry start moved back: s-foundry first_date 2024-12-23, d-dvl-foundry-1/2 first_date 2024-12-29.
