@@ -137,3 +137,4 @@ Mistakes: 50
 58. Put foundry power back into the profile head (two versions) when she had asked where it goes on the rest of the profile; she had taken it out of the card head to keep it balanced (13 Dec 18:39).
 59. Foundry power block: left a wide gap under the title, the number grey instead of white like the other values, and removed the sword she had not asked to remove (13 Dec 18:49).
 60. Told her Foundry long and short were established when she had approved neither version (13 Dec 18:59).
+61. Asked whether to move the Showdown start back when the saved runs already showed the event ran on those dates (13 Dec 19:15).
