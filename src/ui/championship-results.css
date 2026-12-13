@@ -56,3 +56,8 @@ button.ac-lane::after { content: ''; position: absolute; inset: -9px 0; }
 .ac-round .svs-day-values > span:has(.ac-win) { display: inline-flex; align-items: center; gap: 0.25rem; }
 .ac-round .svs-day-values > span:last-child:has(.ac-win) { justify-content: flex-end; }
 .ac-round .ac-win { display: block; height: 1.125rem; width: auto; }
+/* Places 1 to 3 as the game's rank badges (her, 14 Dec 01:30). */
+.ac-rank:not(.editing) { grid-template-columns: 1.25rem minmax(0, 1fr) 1.375rem 2.25rem 3.375rem; }
+.ac-rank > span:has(.ac-rank-badge) { display: flex; align-items: center; justify-content: center; }
+.ac-rank .ac-rank-badge { display: block; width: 1.375rem; height: auto; flex: none; }
+.ac-rank:not(.editing) > span:nth-child(5n+6) { text-align: center; }
