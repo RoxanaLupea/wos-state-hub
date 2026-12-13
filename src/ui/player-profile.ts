@@ -833,16 +833,16 @@ export function playerProfile(options: ProfileOptions): string {
     return cardBody(cardHeader);
   }
   return cardBody(header);
-  // Foundry power out of the head, at the end of Troops on the person's own page (her, 13 Dec 18:39: "It's out of the
-  // header"); a card has none.
-  function troopsWithFoundry(): string {
-    const troops = troopsSection(options, game);
-    if (options.card || !options.ownAccount || options.move) return troops;
-    return troops.replace(/<\/section>$/, foundry + '</section>');
+  // Foundry power out of the head, first in Player on the person's own page (her, 13 Dec 18:39: "It's out of the
+  // header"; 18:40: "somewhere where the player info is"); a card has none.
+  function personWithFoundry(): string {
+    const person = personSection(account, options);
+    if (options.card || !options.ownAccount || options.move || !person) return person;
+    return person.replace('</h2>', '</h2>' + foundry);
   }
   function cardBody(head: string): string {
     return `<div class="pp"${colour ? ` style="--ally: ${escapeForPage(colour)}"` : ''}>${head}${bar}<div class="body">` +
-      `<div class="half left">${personSection(account, options)}${troopsWithFoundry()}</div>${arenaSection(game, options.arenaOpen)}` +
+      `<div class="half left">${personWithFoundry()}${troopsSection(options, game)}</div>${arenaSection(game, options.arenaOpen)}` +
       `<div class="half right">${boardsSection(boards, options.labyrinthOpen, options)}</div>` +
       `</div>${freshLine(game, id, options.now, 'end')}</div>`;
   }
