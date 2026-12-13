@@ -833,12 +833,13 @@ export function playerProfile(options: ProfileOptions): string {
     return cardBody(cardHeader);
   }
   return cardBody(header);
-  // Foundry power out of the head, first in Player on the person's own page (her, 13 Dec 18:39: "It's out of the
-  // header"; 18:40: "somewhere where the player info is"); a card has none.
+  // Foundry power out of the head (her, 13 Dec 18:39), at the end of Player on the person's own page: its own title with the
+  // Foundry logo after it, the number under it (18:46). A card has none.
   function personWithFoundry(): string {
     const person = personSection(account, options);
     if (options.card || !options.ownAccount || options.move || !person) return person;
-    return person.replace('</h2>', '</h2>' + foundry);
+    const block = `<h3 class="foundry-head">Foundry troop power<img src="${imageUrl('events/foundry')}" alt=""></h3>${foundryLine(account, options, false)}`;
+    return person.replace(/<\/section>$/, block + '</section>');
   }
   function cardBody(head: string): string {
     return `<div class="pp"${colour ? ` style="--ally: ${escapeForPage(colour)}"` : ''}>${head}${bar}<div class="body">` +
@@ -901,9 +902,9 @@ function accountsEditor(editing: NonNullable<ProfileOptions['kindsEditing']>): s
 // edit icon alone after it, red with a dot while it is out of date, as "Update skill
 // level" is. Editing is in place: a small box where the number is, then Cancel and Save
 // as icons.
-function foundryLine(account: Row, options: ProfileOptions): string {
+function foundryLine(account: Row, options: ProfileOptions, withLogo = true): string {
   // Foundry power's own picture, the sword on the banner (her, 13 Dec).
-  const logo = `<img src="${imageUrl('results/foundry-power')}" alt="Foundry power">`;
+  const logo = withLogo ? `<img src="${imageUrl('results/foundry-power')}" alt="Foundry power">` : '';
   const value = account.foundry_power ? foundryText(account.foundry_power) : '';
   if (options.ownAccount && options.foundryEditing) {
     const editing = options.foundryEditing;

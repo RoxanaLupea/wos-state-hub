@@ -453,7 +453,7 @@
 .pp .info-item span { display: flex; flex-direction: column; gap: 0.125rem; }
 .pp .info-item i { font-style: normal; font-size: 0.625rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
 .pp .info-item b { font-size: 0.9375rem; font-weight: 800; color: var(--text); white-space: nowrap; }
-.pp .person h3 { margin: 1.75rem 0 0.875rem; font-size: 0.6875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
+.pp .person h3 { margin: 1rem 0 0.875rem; font-size: 0.6875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
 .pp .pt-row { display: grid; grid-template-columns: 4.5rem 1fr; grid-template-rows: auto auto; column-gap: 0.75rem; align-items: center; margin-bottom: 0.875rem; }
 .pp .pt-label { grid-row: 1 / span 2; font-size: 0.8125rem; font-weight: 800; color: var(--text); }
 .pp .pt-track { position: relative; height: 0.625rem; border-radius: 1rem; background: color-mix(in srgb, var(--text) 8%, transparent); }
@@ -586,7 +586,8 @@
 /* The profile in a card (her, 13 Dec 03:16 and 03:20): the name, the ID and the power as on every profile, then the
    alliance's tag in bold with the rank in its usual chip, at the same distance as the lines above; the logo beside the
    ID, power and alliance lines, as tall as they are; the whole block centred on the picture. */
-.pp .person > .foundry { margin-bottom: 0.75rem; }
+.pp .person h3.foundry-head { display: flex; align-items: center; gap: 0.375rem; margin-top: 1.25rem; }
+.pp .person h3.foundry-head img { width: 1.125rem; height: 1.125rem; object-fit: contain; }
 .pp .chief.card-head { grid-template-columns: var(--pic) minmax(0, 1fr); }
 .pp .chief.card-head .who { grid-column: 2; }
 .pp .card-head .who-rest { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.75rem; align-items: stretch; }
