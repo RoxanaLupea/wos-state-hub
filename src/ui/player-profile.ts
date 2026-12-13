@@ -834,11 +834,11 @@ export function playerProfile(options: ProfileOptions): string {
   }
   return cardBody(header);
   // Foundry power out of the head (her, 13 Dec 18:39), at the end of Player on the person's own page: its own title with the
-  // Foundry logo after it, the number under it (18:46). A card has none.
+  // Foundry logo after it, the number under it with the sword, as the other values: white, close under its title (18:46, 18:49). A card has none.
   function personWithFoundry(): string {
     const person = personSection(account, options);
     if (options.card || !options.ownAccount || options.move || !person) return person;
-    const block = `<h3 class="foundry-head">Foundry troop power<img src="${imageUrl('events/foundry')}" alt=""></h3>${foundryLine(account, options, false)}`;
+    const block = `<h3 class="foundry-head">Foundry power<img src="${imageUrl('events/foundry')}" alt=""></h3>${foundryLine(account, options)}`;
     return person.replace(/<\/section>$/, block + '</section>');
   }
   function cardBody(head: string): string {
