@@ -68,9 +68,8 @@
 .foundry-result.showdown-banner .fb-mvp .what { display: flex; align-items: flex-end; justify-content: center; text-align: center; }
 .foundry-result.showdown-banner .fb-mvps .fb-mvp .what { white-space: nowrap; }
 /* Winter Siege (winter-siege-result.ts): each side's box holds the stars left (star) and the power left (fist). */
-.foundry-result.winter-siege-banner .fb .totals strong { gap: 0.875rem; }
 .foundry-result.winter-siege-banner .fb .totals strong.theirs { justify-content: flex-end; }
-.winter-siege-banner .ws-v { display: inline-flex; align-items: center; gap: 0.1875rem; }
-.winter-siege-banner .ws-v img { width: 0.875rem; height: 0.875rem; object-fit: contain; flex: none; }
+.winter-siege-banner .ws-v { display: inline-flex; align-items: center; gap: 0.25rem; }
+.winter-siege-banner .ws-v img { width: 1em; height: 1em; object-fit: contain; flex: none; }
 .foundry-result.winter-siege-banner .fb .totals { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.foundry-result.winter-siege-banner .fb .totals strong { font-size: 1.0625rem; white-space: nowrap; gap: 0.375rem; }
+.foundry-result.winter-siege-banner .fb .totals strong { font-size: 0.9375rem; white-space: nowrap; gap: 0.75rem; }
