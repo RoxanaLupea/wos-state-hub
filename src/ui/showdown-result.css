@@ -48,8 +48,10 @@
 /* Shown as the battle banner (foundry-result.css draws it): the horn in the totals. */
 .showdown-banner .fb .totals img.sd-horn-icon { width: 1.125rem; height: 1.125rem; object-fit: contain; flex: none; }
 /* The MVPs centred, however many there are (the battle's and up to six days'). */
-.foundry-result.showdown-banner .fb-mvps { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 0.75rem; }
-.foundry-result.showdown-banner .fb-mvps .fb-mvp { flex: 0 0 25%; }
+.foundry-result.showdown-banner .fb-mvps { display: flex; flex-wrap: nowrap; justify-content: center; column-gap: 0.25rem; }
+.foundry-result.showdown-banner .fb-mvps .fb-mvp { flex: 1 1 0; min-width: 0; }
+.foundry-result.showdown-banner .fb-mvps .fb-mvp .pic { width: 2.25rem; height: 2.25rem; }
+.foundry-result.showdown-banner .fb-mvps .fb-mvp .name { font-size: 0.625rem; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
 /* The battle's MVP alone: one line on the banner, as the game's Battle Record card. */
 .foundry-result.showdown-banner .fb-row.sd-one-mvp { display: flex; justify-content: center; align-items: center; gap: 0.625rem; }
 .foundry-result.showdown-banner .sd-one-mvp > b { font-size: 0.8125rem; font-weight: 900; letter-spacing: .04em; color: #F4CF63; }
@@ -62,4 +64,5 @@
 /* The MVP line lighter than the dark rows (her, 13 Dec: "maybe too black"). */
 .foundry-result.showdown-banner .fb-row.sd-one-mvp { background: rgba(10, 14, 26, 0.16); }
 /* A day's name may take two lines: every label keeps two lines' height, so the pictures sit on one line. */
-.foundry-result.showdown-banner .fb-mvp .what { min-height: 2.5em; display: flex; align-items: flex-end; justify-content: center; text-align: center; }
+.foundry-result.showdown-banner .fb-mvp .what { display: flex; align-items: flex-end; justify-content: center; text-align: center; }
+.foundry-result.showdown-banner .fb-mvps .fb-mvp .what { white-space: nowrap; }
