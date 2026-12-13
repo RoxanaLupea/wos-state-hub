@@ -203,3 +203,5 @@ branch, foundry-battle/result-2026-12-13-legion-2/). Win vs #1491 [HOM]HOMEOFMAY
 control duration, the four MVPs, 18 mercenary sieges, 37 members with points. Legion 2 taken from the time she sent
 them (after 19:00 UTC). Opponent legion and members are not needed: "We only care about our legion" (her, 13 Dec 2026). Members and MVPs matched to
 their accounts (game_players, DVL): names as the game spells them, with player ids; Izzy has no account there yet.
+Legion 1 (id 5) members matched too (13 Dec): Koku is [GAL] 216110147, &Sophie 179305798, ✝Ali✝ is ༒Ali༒ 141406207.
+Members can be from other alliances; match by name over all game_players.
