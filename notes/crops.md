@@ -317,3 +317,10 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
 - 12 Dec: public/images/frostdragon-tyrant/healing-speed.webp and healing-cost.webp, from her two pictures
   (her-pictures/frostdragon-tyrant/healing-buff-crosses.jpg, healing-buff-syringe.jpg): the black around them made
   see-through, cropped, 192 px. Which is speed and which is cost is a guess (her, 12 Dec: "just use them however").
+
+- 13 Dec: public/images/results/ from her nine pictures (screenshots branch her-pictures/results/2026-12-13-*.jpg), cut
+  once with tools/images/cut-on-black.py, 512 px. Used: victory, defeat and vs-ice on the battle banners (Foundry,
+  Showdown); foundry-power (sword on banner) for foundry power on the profile; showdown-star (star trophy) by the
+  Showdown Star Rating. Kept for later: siege-star (Winter Siege stars remaining); siege-power (the fist) also for the player's power, used on the profile, win (the
+  winning side's mark, "we might not use that"), vs-blue (not used for now); siege-gear (her gear picture, Winter Siege tier gears, kept for the tier). defeat.png: the dark streak tails outside
+  the band made see-through.

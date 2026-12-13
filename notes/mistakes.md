@@ -133,3 +133,12 @@ Mistakes: 50
 54. Attendance heads (Player, Troops, Lab, Time) not over their columns on SvS and Tyrant after she had said it (13 Dec 04:21).
 55. Said the attendance heads were centred after measuring their boxes, not the words; the button reset had left the words at the left (13 Dec 05:19).
 56. Told her she was in the academy (babydvl) from my day-old test copy of the game data; the database read that day shows DVL R4 (13 Dec 17:20).
+57. Short Showdown card: kept drawing the fade below the MVP line for several messages when she asked for it to start higher and be gone before the MVP line ends (13 Dec 18:09).
+58. Put foundry power back into the profile head (two versions) when she had asked where it goes on the rest of the profile; she had taken it out of the card head to keep it balanced (13 Dec 18:39).
+59. Foundry power block: left a wide gap under the title, the number grey instead of white like the other values, and removed the sword she had not asked to remove (13 Dec 18:49).
+60. Told her Foundry long and short were established when she had approved neither version (13 Dec 18:59).
+61. Asked whether to move the Showdown start back when the saved runs already showed the event ran on those dates (13 Dec 19:15).
+62. Said Foundry has no Timeline; the whole Foundry event has one (registration, voting, battle), only one alliance's legion page has none; and kept 'from 14:00' in that head (13 Dec 19:20).
+63. Asked to show My alliance › Results as it is, built a Showdown section on it first instead of showing the page (13 Dec 19:25).
+64. Built My alliance › Results panels on a 330 px minimum width she had not approved; also built the panel layout before she answered (13 Dec 19:39).
+65. Winter Siege values: she asked for the values smaller with a bit of space between them; made only the pictures smaller and reduced the space (13 Dec 19:50).
