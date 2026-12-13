@@ -28,7 +28,9 @@ and Alliance requests as three cards on one page.
 
 ## Open
 
-- On the preview (13 Dec 03:00, waits for her release): calendar redraws on a new day; held dates hidden under an open
+- DVL Foundry Legion 1, 13 Dec saved (results id 5, her screenshots). Legion 2 still to come if she sends it.
+
+- Released 13 Dec 17:15 (all of 12–13 Dec's preview work). Earlier note: calendar redraws on a new day; held dates hidden under an open
   day; reward tiles' top line one size (16% of the tile) everywhere; pop-ups plain glass with spaced tiles; Alt needs
   500M power (under it Farm; El Gato and Janice made farms in the database); empty troop slots keep no margins.
 - Roles: the database part is done (13 Dec, her yes).
