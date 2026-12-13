@@ -16,7 +16,7 @@ import {
   dayNameOf
 } from '../data/catalog.ts';
 import { clockText, nowMinute, shownDayOf } from '../calendar/time-mode.ts';
-import { spanText } from '../calendar/spans.ts';
+import { spanDaysText, spanText } from '../calendar/spans.ts';
 import { shortDayText } from './day-names.ts';
 import { escapeForPage } from './escape.ts';
 import { rewardAmount } from './reward-amount.ts';
@@ -2231,7 +2231,7 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
     '<div class="event-page-title"><h2>' +
     (occurrence.wasCancelled ? '<span class="cancelled-mark" aria-label="Cancelled">&times;</span> ' : '') +
     escapeForPage(eventTypeName(headEventTypeId) + options.allianceTags) + '</h2>' +
-    `<span class="event-note">${escapeForPage(spanText(headStart, headEnd))}</span>` +
+    `<span class="event-note">${escapeForPage(tabs.some(tab => tab.id === 'timeline') ? spanDaysText(headStart, headEnd) : spanText(headStart, headEnd))}</span>` +
     // The alliance's tier under the name, in capitals, with a tiny edit for R4s (Roxanne,
     // 27 Nov: "we are not gonna write tier").
     (options.tierLineHtml ?? '') +
