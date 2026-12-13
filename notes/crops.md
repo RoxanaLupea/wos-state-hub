@@ -321,6 +321,6 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
 - 13 Dec: public/images/results/ from her nine pictures (screenshots branch her-pictures/results/2026-12-13-*.jpg), cut
   once with tools/images/cut-on-black.py, 512 px. Used: victory, defeat and vs-ice on the battle banners (Foundry,
   Showdown); foundry-power (sword on banner) for foundry power on the profile; showdown-star (star trophy) by the
-  Showdown Star Rating. Kept for later: siege-star and siege-power (Winter Siege stars and power remaining), win (the
+  Showdown Star Rating. Kept for later: siege-star (Winter Siege stars remaining); siege-power (the fist) also for the player's power, used on the profile, win (the
   winning side's mark, "we might not use that"), vs-blue (not used for now). defeat.png: the dark streak tails outside
   the band made see-through.
