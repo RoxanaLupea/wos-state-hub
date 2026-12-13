@@ -784,21 +784,22 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
     .map(one => {
       const legion = one.details.get('legion') || '1';
       const opponent = one.opponents.find(other => Number(other.slot) === 1);
-      return '<div class="latest-result">' + foundryResult({
-        tabsHtml: `<div class="info-tabs rank-tabs sub-tabs legion-tabs" role="tablist"><span class="info-tab" aria-selected="true">` +
-          `Legion ${escapeForPage(legion)}</span></div>`,
-        actionsHtml: '', legion, ourState: stateNumber, ourTag: allianceTag(allianceId), ourName: alliance?.name ?? '',
+      return { legion, html: '<div class="latest-result">' + foundryResult({
+        tabsHtml: '', actionsHtml: '', legion, ourState: stateNumber, ourTag: allianceTag(allianceId), ourName: alliance?.name ?? '',
         outcome: String(one.row.outcome ?? ''), opponentState: String(opponent?.opponent_state ?? ''),
         opponentTag: String(opponent?.opponent_alliance ?? ''), details: one.details, members, editing: null
-      }) + '</div>';
+      }) + '</div>' };
     });
   // Every event's latest result this month, in her order (Foundry, Canyon, Showdown, ...; an event without one is left
   // out and the next moves up), as panels of one width that fill the page: the first row in order, then each next one
   // under the shortest column (her, 13 Dec 19:31-19:34). The width and the places are set by layOutResultPanels.
-  const head = (eventTypeId: string) =>
-    `<div class="history-head">${eventBadge(eventTypeId, 'small')}<h2>${escapeForPage(eventTypeName(eventTypeId))}</h2></div>`;
-  const panel = (eventTypeId: string, body: string, first: boolean) =>
-    `<div class="latest-panel" style="--event-colour:${escapeForPage(eventTypeColor(eventTypeId))}">${first ? head(eventTypeId) : ''}${body}</div>`;
+  // Every panel has its event's title, the legion at its right for Foundry, so every card starts at the same height
+  // (her, 13 Dec 19:37: "something that I could put on the right of Foundry Battle ... Legion 1 or Legion 2").
+  const head = (eventTypeId: string, beside: string) =>
+    `<div class="history-head">${eventBadge(eventTypeId, 'small')}<h2>${escapeForPage(eventTypeName(eventTypeId))}</h2>` +
+    `${beside ? `<span class="head-beside">${escapeForPage(beside)}</span>` : ''}</div>`;
+  const panel = (eventTypeId: string, body: string, beside = '') =>
+    `<div class="latest-panel" style="--event-colour:${escapeForPage(eventTypeColor(eventTypeId))}">${head(eventTypeId, beside)}${body}</div>`;
   const showdownLatest = (resultsOf(context, 'showdown') ?? []).filter(one => one.row.alliance_id === allianceId)
     .sort((left, right) => String(right.row.event_date).localeCompare(String(left.row.event_date)))[0];
   const showdownPanel = showdownLatest ? (() => {
@@ -807,9 +808,9 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
       eventTypeId: 'showdown', ourState: stateNumber, ourTag: allianceTag(allianceId), ourName: alliance?.name ?? '',
       opponentState: String(opponent?.opponent_state ?? ''), opponentTag: String(opponent?.opponent_alliance ?? ''),
       details: showdownLatest.details, editing: null
-    }), true);
+    }));
   })() : '';
-  const panels = foundryCards.map((card, index) => panel('foundry', card, index === 0)).join('') + showdownPanel;
+  const panels = foundryCards.map(card => panel('foundry', card.html, 'Legion ' + card.legion)).join('') + showdownPanel;
   const latest = panels ? `<div class="latest-panels" data-result-panels>${panels}</div>` : '<p class="work-empty">Nothing is recorded yet.</p>';
   void kept;
   return '<div class="work-page alliance-results">' + latest + '</div>' + settingsSheet;

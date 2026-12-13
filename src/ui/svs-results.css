@@ -215,3 +215,5 @@
 .latest-panels { position: relative; column-gap: var(--gutter, 1rem); }
 .latest-panel { position: absolute; top: 0; left: 0; }
 .latest-panel .history-head { margin-bottom: 0.25rem; }
+.latest-panel .fb-tab-line { display: none; }
+.latest-panel .head-beside { margin-left: auto; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text); }
