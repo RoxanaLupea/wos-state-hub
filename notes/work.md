@@ -17,6 +17,7 @@ in git log and notes/work-history.md (the old version of this file, kept in case
    scroll only sideways (src/ui/wheel-sideways.ts). Swept every page on laptop and monitor: no other list was cut off.
    My alliance › Results (14 Dec, preview): tapping an event's panel opens its history (every saved result, newest
    first, same panels, each titled by its date; Foundry with the legion), Back returns to the latest. Not approved yet.
+   Panel width: 5 a row on her laptop, 6 on her monitor (her, 14 Dec 00:41); least width 310 px.
    On My alliance › Results now: Foundry (both legions), Showdown, Winter Siege. Not approved yet (waits on her): Foundry long (MVPs in the card) and short (totals, members count, one
    MVP), State of Power card: goes on the State page, to be talked about later (her, 14 Dec 00:11); parked.
    Her pictures in (notes/crops.md): Victory/Defeat/ice VS on the banners, foundry power sword, Showdown star trophy;
