@@ -122,4 +122,4 @@
 .foundry-result .fb .verdict:has(.verdict-art)::before { display: none; }
 .foundry-result .fb .verdict-art { display: block; height: calc(var(--w) * 0.19); width: auto; filter: drop-shadow(0 0.125rem 0.25rem rgba(0,0,0,.35)); }
 .foundry-result .fb .vs:has(img) { padding: 0; background: none; filter: drop-shadow(0 0.125rem 0.125rem rgba(0,0,0,.45)); }
-.foundry-result .fb .vs img { display: block; height: calc(var(--w) * 0.115); width: auto; }
+.foundry-result .fb .vs img { display: block; height: calc(var(--w) * 0.075); width: auto; }

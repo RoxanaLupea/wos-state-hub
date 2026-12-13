@@ -783,7 +783,8 @@ export function playerProfile(options: ProfileOptions): string {
   const badge = options.move ? moveBadge(options.move, id, options) : shownTag ? allianceBadge(shownTag, alliance, '') : '';
   const rank = game?.allianceRank ? `<span class="rank">${escapeForPage(game.allianceRank)}</span>` : '';
   const power = game?.power ?? null;
-  const powerLine = power ? `<div class="power"><b>${short(power)}</b>${game?.powerRank ? `<span class="pr">#${game.powerRank}</span>` : ''}</div>` : '';
+  // The player's power with the fist, her picture (13 Dec: "also for player's power").
+  const powerLine = power ? `<div class="power"><img class="power-icon" src="${imageUrl('results/siege-power')}" alt=""><b>${short(power)}</b>${game?.powerRank ? `<span class="pr">#${game.powerRank}</span>` : ''}</div>` : '';
   const foundry = foundryLine(account, options);
   // Another state's chief is marked with the state: our alliances are only ours here.
   const elsewhere = game?.state && game.state !== options.homeState ? ` · #${game.state}` : '';

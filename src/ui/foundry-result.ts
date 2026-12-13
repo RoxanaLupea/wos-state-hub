@@ -286,8 +286,10 @@ function drawBanner(banner: HTMLElement): void {
     const range = document.createRange();
     range.selectNodeContents(vs);
     const ink = range.getBoundingClientRect(), box = banner.getBoundingClientRect();
-    vs.style.transform = `translateX(${(middle - (ink.left + ink.width / 2 - box.left)).toFixed(1)}px)`;
+    // Her VS picture stays under the V cut, never over it (her, 13 Dec).
+    const below = vs.querySelector('img') ? Math.max(0, top + dip + width * 0.012 - (ink.top - box.top)) : 0;
+    vs.style.transform = `translate(${(middle - (ink.left + ink.width / 2 - box.left)).toFixed(1)}px, ${below.toFixed(1)}px)`;
   }
   const verdict = banner.querySelector<HTMLElement>('.verdict');
-  if (verdict) verdict.style.top = (verdict.querySelector('.verdict-art') ? 0 : top - width * 0.125) + 'px';
+  if (verdict) verdict.style.top = (verdict.querySelector('.verdict-art') ? width * 0.018 : top - width * 0.125) + 'px';
 }
