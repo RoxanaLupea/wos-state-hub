@@ -196,3 +196,10 @@ opponent_name, opponent_legion, our_points, their_points, members_count, their_m
 - MVP names read with decorations as shown; 2025-07-13 Legion 2's MVP (TKG) has symbols that could not be read
   for certain and is saved as ゆキMKC.
 - Foundry start moved back: s-foundry first_date 2024-12-23, d-dvl-foundry-1/2 first_date 2024-12-29.
+
+## DVL Legion 2, 13 Dec 2026 19:00 (results id 130)
+Source: Roxanne's screenshots of the result, Legion Tally and Personal Arsenal Points, sent 13 Dec 2026 (screenshots
+branch, foundry-battle/result-2026-12-13-legion-2/). Win vs #1491 [HOM]HOMEOFMAYHEM, 371,859 to 152,111; rewards,
+control duration, the four MVPs, 18 mercenary sieges, 37 members with points. Legion 2 taken from the time she sent
+them (after 19:00 UTC). Not on these screens: opponent legion and members, battle MVP, player ids. Member 23's name
+read as °ɞfam5202ɞ° (not certain).
