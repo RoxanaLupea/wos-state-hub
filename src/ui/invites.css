@@ -630,7 +630,8 @@
   .inv .cmp:has(.idnew) .ic .cpw:not(.in-card *) {grid-column: 4 !important; }
   .inv .cmp:has(.idnew) .ic .side:not(.in-card *) {grid-column: 5 !important; }
 }
-.inv .empty:not(.in-card *) {font-size: 0.8125rem; font-weight: 600; color: var(--text-faint); margin: 0.9375rem 0 1.5625rem; }
+/* Not the empty troop slots, which share the class (her, 13 Dec: a row with one troop was twice as tall). */
+.inv .empty:not(.in-card *):not(.tp) {font-size: 0.8125rem; font-weight: 600; color: var(--text-faint); margin: 0.9375rem 0 1.5625rem; }
 
 /* ---------------------------------------------------------------------------
    What the real page adds to the mockup: phone or computer parts, the picture as a
@@ -653,7 +654,7 @@
 .inv .ic.extra-row .av, .inv .ic.extra-row .stw { opacity: 1; }
 .inv .from { margin-top: 0.125rem; color: color-mix(in srgb, var(--lc) 70%, var(--text-faint)) !important; font-size: 0.71875rem !important; }
 .inv .inv-problem { margin: 0 0 0.9375rem; font-size: 0.8125rem; font-weight: 600; color: var(--notice-red); }
-.inv .empty { margin: 0.9375rem 0 1.5625rem; }
+.inv .empty:not(.tp) { margin: 0.9375rem 0 1.5625rem; }
 /* Moving a row: it lifts and follows; the line shows where it lands. */
 .inv .ic.carried { opacity: .25; }
 .inv .ic.lifted { z-index: 60; margin: 0; }
