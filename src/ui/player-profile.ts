@@ -818,7 +818,7 @@ export function playerProfile(options: ProfileOptions): string {
   // needs it) and no rank beside the name.
   if (options.card) {
     const tag = alliance?.tag ?? game?.allianceTag ?? '';
-    const allyLine = tag || game?.allianceRank ? `<div class="ally-line">${escapeForPage([tag, game?.allianceRank ?? ''].filter(Boolean).join(' '))}</div>` : '';
+    const allyLine = tag || game?.allianceRank ? `<div class="ally-line">${tag ? `<b>${escapeForPage(tag)}</b>` : ''}${rank}</div>` : '';
     const logo = !tag ? '' : alliance?.logoFile ? `<img class="ally-logo" src="${imageUrl('alliances/' + alliance.logoFile.replace(/\.png$/, ''))}" alt="">`
       : `<span class="ally-logo none">${escapeForPage(firstLetter(tag))}</span>`;
     const cardHeader = '<header class="chief card-head">' +

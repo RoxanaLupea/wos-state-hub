@@ -26,7 +26,7 @@
 .pp .id { font-size: 0.875rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .pp .id .k { color: var(--text-faint); font-weight: 800; letter-spacing: .06em; }
 /* The rank is the person's: a small label beside the name, tinted in the alliance's colour. */
-.pp .name .rank { display: inline-block; position: relative; top: 0.25rem; margin-left: 0.5rem; padding: 0.1875rem 0.3125rem 0.125rem; border-radius: 0.3125rem;
+.pp :is(.name, .ally-line) .rank { display: inline-block; position: relative; top: 0.25rem; margin-left: 0.5rem; padding: 0.1875rem 0.3125rem 0.125rem; border-radius: 0.3125rem;
   vertical-align: top; font-size: 0.6875rem; font-weight: 800; letter-spacing: .04em; line-height: 1;
   color: color-mix(in srgb, var(--ally) 50%, var(--text)); background: color-mix(in srgb, var(--ally) 22%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ally) 35%, transparent); }
@@ -581,14 +581,16 @@
   .pp:not(.in-card) { --edge: 0rem; } /* the profile in a card keeps its edge inside the card */
 }
 
-/* The profile in a card (her, 13 Dec 03:16): the name, then the ID, the power and the alliance line ("DVL R4"), with the
-   alliance's logo beside those three lines and as tall as they are. */
+/* The profile in a card (her, 13 Dec 03:16 and 03:20): the name, the ID and the power as on every profile, then the
+   alliance's tag in bold with the rank in its usual chip, at the same distance as the lines above; the logo beside the
+   ID, power and alliance lines, as tall as they are; the whole block centred on the picture. */
 .pp .chief.card-head { grid-template-columns: var(--pic) minmax(0, 1fr); }
-.pp .chief.card-head .who { grid-column: 2; gap: 0.5rem; }
+.pp .chief.card-head .who { grid-column: 2; }
 .pp .card-head .who-rest { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.75rem; align-items: stretch; }
-.pp .card-head .who-lines { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
-.pp .card-head .ally-line { font-size: 0.875rem; font-weight: 800; letter-spacing: .04em; color: color-mix(in srgb, var(--ally) 55%, var(--text)); }
+.pp .card-head .who-lines { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+.pp .card-head .who-lines > * { white-space: nowrap; }
+.pp .ally-line { font-size: 0.875rem; font-weight: 800; line-height: 1.1; text-box: trim-both cap alphabetic; }
+.pp .ally-line .rank { top: 0; margin-left: 0.5rem; vertical-align: middle; }
 .pp .card-head .ally-logo { height: 0; min-height: 100%; width: auto; aspect-ratio: 1; object-fit: contain; display: block; }
 .pp .card-head .ally-logo.none { display: flex; align-items: center; justify-content: center; border-radius: 0.5rem; background: var(--glass-strong);
   font-weight: 800; font-size: 1.25rem; color: var(--text-muted); }
-.pp .card-head .who-lines > * { white-space: nowrap; }
