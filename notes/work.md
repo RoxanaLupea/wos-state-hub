@@ -15,6 +15,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - On the preview (14 Dec 06:48): on the phone a result panel keeps the computer's width (310 px), centred (her, 06:46).
   Results players matched to IDs: rule in standards/results.md; 18 old MVP entries match exactly, wait for her yes.
   Foundry card green: kept as it is (her, 11:04, after seeing the bar's shades and strength).
+  Foundry panel (preview, 11:20): Edit in the head in Add results' place once both legions have results, not on the
+  legions' line, which is centred again (her, 11:10). Notes say no Edit in any event's head (by 11 Dec) but Edit in
+  Add results' place (28 Nov); she said 11:10 Edit goes where Add results is.
 - Released 14 Dec 02:57 (all preview work since 13 Dec 17:15): results cards (Foundry, Showdown, Winter Siege,
   Championship), My alliance › Results with history, lists scrolling on the PC, 1000-row reading. The State of Power
   banner draft went live with it (she has not designed it); taken off on the preview 14 Dec 04:50 (her: "nothing
