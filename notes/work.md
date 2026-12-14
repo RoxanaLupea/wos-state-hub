@@ -5,7 +5,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 
 - Released 14 Dec 02:57 (all preview work since 13 Dec 17:15): results cards (Foundry, Showdown, Winter Siege,
   Championship), My alliance › Results with history, lists scrolling on the PC, 1000-row reading. The State of Power
-  banner draft went live with it (she has not designed it).
+  banner draft went live with it (she has not designed it); taken off on the preview 14 Dec 04:50 (her: "nothing
+  should have changed there"), SvS results as before; live waits for her push.
 - Released 14 Dec 04:06 (her "push it on main"): everything on the preview since 02:57 (Results arrangement and titles,
   Championship card with rank banner, sub-cards, card endings, event history pages).
 - Released 14 Dec 04:22 (her "push it"): Winter Siege card ending, Championship third, history rows aligned.
