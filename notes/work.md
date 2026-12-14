@@ -25,7 +25,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   name small under it, state), no second rank badge; one line per stat as the game's mail (total, then the MVP and
   how much); podium coloured from the game's rank badges (gold, silver, bronze) until she sends the game's podium.
   12:05: the game's podium shields (cut from her screenshot, public/images/results/podium-1..3.png on the preview)
-  rise out of the card's top; each alliance under its shield; stats as two lines (stat and total; MVP under it).
+  rise out of the card's top; stats as two lines (stat and total; MVP under it). 12:12: her own clean shields
+  (podium-1..3.png, preview), close together, 1 in the middle bigger and higher, each alliance written inside its
+  shield (tag, name, state, points).
 - Released 14 Dec 02:57 (all preview work since 13 Dec 17:15): results cards (Foundry, Showdown, Winter Siege,
   Championship), My alliance › Results with history, lists scrolling on the PC, 1000-row reading. The State of Power
   banner draft went live with it (she has not designed it); taken off on the preview 14 Dec 04:50 (her: "nothing
