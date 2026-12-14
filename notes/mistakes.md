@@ -155,3 +155,4 @@ Mistakes: 50
 76. Canyon podium: she said the shields were too far apart; I made them overlap each other, which she never asked for (14 Dec 12:10).
 77. Canyon podium: "make the first rank bigger" became the biggest size that fits, wings touching; she wants a moderate step with space kept (14 Dec 12:16).
 78. Her spacing remark (17:03): asked instead of trying, then changed the phone legion gap and moved Foundry's content up, neither what she meant; both reverted (14 Dec 17:17).
+79. Canyon card: claimed it started at Foundry's height from code numbers; the visible card and podium were 22 and 40 px off, then 24 px off after a later change she had not asked for (14 Dec 17:29-17:35).

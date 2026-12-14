@@ -17,6 +17,7 @@ with sync_playwright() as p:
     pg.on('pageerror', lambda e: print('page error:', e))
     pg.goto(f'http://127.0.0.1:{port}/?page=alliance&sub=results'); pg.wait_for_timeout(3500)
     pg.evaluate(open('/tmp/work/foundry_art_mock.js').read()); pg.wait_for_timeout(800)
+    pg.evaluate(open('/tmp/work/champ_mock.js').read()); pg.wait_for_timeout(600)
     pg.evaluate("window.__ccAll=true; window.__ccLayout='list'")
     pg.evaluate(open('/tmp/work/canyon_mock.js').read()); pg.wait_for_timeout(1500)
     pg.evaluate(open('/tmp/work/canyon_patch.js').read()); pg.wait_for_timeout(300)
@@ -24,7 +25,7 @@ with sync_playwright() as p:
     pg.evaluate(open('/tmp/work/canyon_patch.js').read()); pg.wait_for_timeout(300)
     # Canyon's card shape (the Championship kind) starts 25 px higher in its drawing than Foundry's: move it down so
     # the card tops line up and both pictures rise the same 52 px above them.
-    pg.evaluate("(()=>{const f=document.querySelector('.latest-panel[data-result-history=foundry] .fb').getBoundingClientRect().top; Array.from(document.querySelectorAll('.latest-panel[data-result-history=canyon] .foundry-legion')).forEach(lg=>{const c=lg.querySelector('.fb').getBoundingClientRect().top; const m=parseFloat(getComputedStyle(lg).marginTop)||0; lg.style.setProperty('margin-top',(m+(f-c)+24)+'px','important')})})()")
+    pg.evaluate("(()=>{const f=document.querySelector('.latest-panel[data-result-history=foundry] .fb').getBoundingClientRect().top; Array.from(document.querySelectorAll('.latest-panel[data-result-history=canyon] .foundry-legion')).forEach(lg=>{const c=lg.querySelector('.fb').getBoundingClientRect().top; const m=parseFloat(getComputedStyle(lg).marginTop)||0; lg.style.setProperty('margin-top',(m+(f-c))+'px','important')})})()")
     pg.wait_for_timeout(600)
     print('heights', pg.evaluate("Array.from(document.querySelectorAll('.latest-panel[data-result-history=foundry] .fb, .latest-panel[data-result-history=canyon] .fb')).map(f=>{const r=f.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]})"))
     h = pg.evaluate("Math.max(...Array.from(document.querySelectorAll('.latest-panel')).map(e=>e.getBoundingClientRect().bottom))")

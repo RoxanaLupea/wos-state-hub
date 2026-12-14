@@ -103,7 +103,7 @@
   .foundry-result .fb.canyon-orange .cc-pic,.foundry-result .fb.canyon-orange .cc-pic .pic{width:1.125rem !important;height:1.125rem !important}
   .foundry-result .fb-sub-card.canyon-orange .fb-member .rank{color:#fff !important}
   .foundry-result .fb.canyon-orange .rows:has(.cc-line){grid-template-columns:1fr;gap:.375rem}
-  .foundry-result .fb.canyon-orange .fb-row.cc-line{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.5rem;background:rgba(96,46,14,.42);margin:0;padding:.4rem .625rem}
+  .foundry-result .fb.canyon-orange .fb-row.cc-line{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.5rem;background:rgba(96,46,14,.42);margin:0;padding:.42rem .625rem}
   .foundry-result .fb.canyon-orange .cc-line .cc-pic,.foundry-result .fb.canyon-orange .cc-line .cc-pic .pic{width:1.75rem !important;height:1.75rem !important}
   .foundry-result .fb.canyon-orange .cc-who{display:flex;flex-direction:column;align-items:flex-start;min-width:0;line-height:1.15}
   .foundry-result .fb.canyon-orange .cc-who b{color:#fff;font-size:.85rem;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -126,7 +126,7 @@
   .foundry-result .fb.canyon-orange .verdict{left:0;right:0;transform:none;width:auto}
   .foundry-result .fb.canyon-orange .verdict::before,.foundry-result .fb.canyon-orange .verdict::after{display:none}
   /* 1 rises above the card as far as Victory does on Foundry; 2 and 3 keep their places, 1 is bigger in its own. */
-  .foundry-result .fb.canyon-orange .cc-shields{position:relative;height:8.5rem;margin-top:-37px}
+  .foundry-result .fb.canyon-orange .cc-shields{position:relative;height:8.5rem;margin-top:-13px}
   .foundry-result .fb.canyon-orange .cc-shield{position:absolute;top:0}
   .foundry-result .fb.canyon-orange .cc-shield img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
   .foundry-result .fb.canyon-orange .cc-shield.s1{width:7.75rem;left:50%;transform:translateX(-50%);z-index:2}
@@ -142,7 +142,7 @@
   .foundry-result .fb.canyon-orange .cc-in small{font-size:.58rem;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .foundry-result .fb.canyon-orange .cc-in .st{font-style:normal;font-size:.58rem;opacity:.9}
   .foundry-result .fb.canyon-orange .cc-in strong{font-size:.72rem;font-weight:800;margin-top:.15rem}
-  .foundry-result .fb.canyon-orange .cc-podium-space{height:2.875rem}`;
+  .foundry-result .fb.canyon-orange .cc-podium-space{height:4.2rem}`;
   document.head.appendChild(st);
   // Only the Canyon panel on the page.
   if (!all) { for (const other of Array.from(document.querySelectorAll('.latest-panel'))) if (other !== panel) other.style.display = 'none'; }

@@ -41,6 +41,10 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   banner, tags and VS moved down under them (tools/render/mockups/foundry_art_mock.js). 13:00: legion on the card,
   left under the cannons, white, only a label (moves nothing), its bottom at the red flag's corner, starting where the
   #1458 [DVL] line starts. Rays: her own picture (16:35) now in foundry-victory.png on the preview. Waits on her.
+- Mockups 17:45 (tools/render/mockups): Foundry (her Victory with rays), Canyon and Championship (her podium with the
+  top 3 from Ranking Details, her 17:33) side by side: every card starts on one line, every picture rises 52 px above
+  it, Foundry, Canyon and Championship cards the same height. Rule from her: cards start at the same point and the
+  decoration starts at the same point. Check with line_up.py (one card of each event in a line), not by code numbers.
 - Released 14 Dec 02:57 (all preview work since 13 Dec 17:15): results cards (Foundry, Showdown, Winter Siege,
   Championship), My alliance › Results with history, lists scrolling on the PC, 1000-row reading. The State of Power
   banner draft went live with it (she has not designed it); taken off on the preview 14 Dec 04:50 (her: "nothing
