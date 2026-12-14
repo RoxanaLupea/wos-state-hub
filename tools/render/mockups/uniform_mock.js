@@ -13,6 +13,9 @@
   /* Canyon's name and title as the other cards': the name as the MVP band's name, the title as the rows' labels, both white (her, 19:16). */
   .foundry-result .fb.canyon-orange .cc-who b{font-size:.875rem !important;font-weight:800 !important;color:#fff !important}
   .foundry-result .fb.canyon-orange .cc-who small{font-size:.71875rem !important;font-weight:700 !important;color:#fff !important}
+  /* ROUNDS and Canyon's Legion a few pixels lower, nothing else moves (her, 19:28). */
+  .foundry-result .fb.champ-podium .ac-rounds-part > .part-title{translate:0 4px}
+  .latest-panel[data-result-history=canyon] .fb .legion-label{translate:0 4px}
   /* The rows a little less padded so the card keeps Foundry's height. */
   .foundry-result .fb.canyon-orange .fb-row.cc-line{padding-top:.38rem !important;padding-bottom:.38rem !important}`;
   document.head.appendChild(st);
@@ -31,6 +34,8 @@
       fb.appendChild(rows); sub.remove();
     }
   }
+  // The Championship's Ranking details open (her, 19:28: "I wanna see the ranking details too").
+  for (const d of Array.from(document.querySelectorAll('details.ac-ranking-fold'))) d.open = true;
   window.dispatchEvent(new Event('resize'));
   setTimeout(() => {
     const card = (sel) => { const f = document.querySelector(sel); return f ? f.querySelector('svg.art path').getBoundingClientRect() : null; };
