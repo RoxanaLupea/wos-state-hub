@@ -21,7 +21,7 @@
   }
   for (const fb of Array.from(document.querySelectorAll('.fb.showdown-colours'))) {
     const g = fb.querySelector('svg.art linearGradient[id^="fb-blend-"]');
-    if (g) g.innerHTML = '<stop offset="0" stop-color="#4F86C6" stop-opacity="0.80"/><stop offset="1" stop-color="#3E63A8" stop-opacity="0.75"/>';
+    if (g) g.innerHTML = '<stop offset="0" stop-color="#4FA3C9" stop-opacity="0.85"/><stop offset="1" stop-color="#3B7AA8" stop-opacity="0.80"/>';
   }
   if (!window.__ccAll) { const d = document.querySelector('.fb-sub-card.canyon-orange details'); if (d) d.open = true; }
 })();
