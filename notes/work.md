@@ -21,7 +21,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   Championship's Edit moved to the head too (preview, 11:30). Canyon has no results card yet; her Canyon mail
   screenshot (1060 xSK Legion 1, 8 Aug) is read in data/captures/other-states.md.
   Canyon card mockup shown 11:40 (scratch, from that mail): Canyon orange, place badge, three alliances, eight stats,
-  eight MVPs, Members with personal points. Waits on her.
+  eight MVPs, Members with personal points. Then (11:31-11:33): a real podium (2 left, 1 middle, 3 right; tag big,
+  name small under it, state), no second rank badge; one line per stat as the game's mail (total, then the MVP and
+  how much); podium coloured from the game's rank badges (gold, silver, bronze) until she sends the game's podium.
 - Released 14 Dec 02:57 (all preview work since 13 Dec 17:15): results cards (Foundry, Showdown, Winter Siege,
   Championship), My alliance › Results with history, lists scrolling on the PC, 1000-row reading. The State of Power
   banner draft went live with it (she has not designed it); taken off on the preview 14 Dec 04:50 (her: "nothing
