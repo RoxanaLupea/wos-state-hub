@@ -2,16 +2,33 @@
 // plans, members, the map, settings, roles, results, notes). Each page reads whole rows
 // and shows them; a form writes one row back.
 import { database } from './database.ts';
+import { readEveryRow } from './read-every-row.ts';
 
 export type Row = Record<string, unknown>;
 
-// Every row of a table, optionally only those whose column equals a value.
+// The columns that put a table's rows in a fixed order, for reading it in pages: its key.
+const KEY_COLUMNS: Record<string, string[]> = {
+  result_details: ['result_id', 'detail_key'],
+  result_opponents: ['result_id', 'slot']
+};
+
+// Every row of a table, optionally only those whose column equals a value. A table longer
+// than one read (ROWS_PER_READ) is read again in pages, in the order of its key.
 export async function loadRows(table: string, filters: [string, unknown][] = []): Promise<Row[]> {
-  let query = database().from(table).select('*');
-  for (const [column, value] of filters) query = query.eq(column, value);
-  const { data, error } = await query;
+  const select = () => {
+    let query = database().from(table).select('*', { count: 'exact' });
+    for (const [column, value] of filters) query = query.eq(column, value);
+    return query;
+  };
+  const { data, error, count } = await select();
   if (error) throw new Error(`Could not read ${table}: ${error.message}`);
-  return (data ?? []) as Row[];
+  const rows = (data ?? []) as Row[];
+  if (count === null || count === undefined || count <= rows.length) return rows;
+  return readEveryRow((first, last) => {
+    let query = select();
+    for (const column of KEY_COLUMNS[table] ?? ['id']) query = query.order(column);
+    return query.range(first, last);
+  }).catch(pageError => { throw new Error(`Could not read ${table}: ${pageError.message}`); }) as Promise<Row[]>;
 }
 
 // Writes one row. With an id it changes that row; with the columns that make a row

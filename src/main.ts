@@ -107,7 +107,8 @@ import {
   ALLIANCE_RESULT_EVENTS, addResultsHead, allianceResultsPage, championshipStars, opponentNotesPage, resultsTab, resultsTabActions,
   svsHistorySection, sunfireHistorySection, tyrantHistorySection, allianceResultsControls
 } from './ui/results.ts';
-import { FOUNDRY_RESULT_FORM_ID, drawFoundryResults, foundryMemberRow } from './ui/foundry-result.ts';
+import { FOUNDRY_RESULT_FORM_ID, drawFoundryResults, foundryMemberRow, layOutResultPanels } from './ui/foundry-result.ts';
+import { letWheelScrollSidewaysRows } from './ui/wheel-sideways.ts';
 import { SVS_EDIT_FORM_ID, preparationOutcome, totalsOutcome, updateSvsEditor } from './ui/svs-results.ts';
 import { handleTimeFieldBlur, handleTimeFieldFocus, handleTimeFieldInput, handleTimeFieldKeys, handleTimeFieldPaste } from './ui/time-field.ts';
 import { moveRankingRow, rankingFromForm, toggleChampionshipLane } from './ui/championship-results.ts';
@@ -173,6 +174,8 @@ const view = {
   hiddenEvents: new Set<string>(),
   // Whether "Show on the calendar" is open (on the leaderboards, the boards' priority list).
   filtersOpen: false,
+  // My alliance › Results: the event whose history is open, or empty for the latest results.
+  resultHistory: '',
   // The leaderboards' filters, one for State > Leaderboards and one for SvS > Side by side (Roxanne, 29 Nov: "it should
   // be a filter for the svs and a separate one for state leaderboards"): the boards' order, those hidden (on the phone
   // and the computer alike), and how many ranks.
@@ -2286,7 +2289,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
   if (key === 'event|plan') return planPage(workContext());
   if (key === 'alliance|members') return allianceMembersPage(workContext(), allianceFamilyOf(viewedAllianceId()));
   if (key === 'alliance|academies') return academiesPage(workContext());
-  if (key === 'alliance|results') return allianceResultsPage(workContext(), Number(STATE_NUMBER), view.filtersOpen);
+  if (key === 'alliance|results') return allianceResultsPage(workContext(), Number(STATE_NUMBER), view.filtersOpen, view.resultHistory);
   if (key === 'alliance|opponents') {
     return opponentNotesPage(workContext(), workChoices.get('opponents-others') === 'on', workChoices.get('opponents-all') === 'on');
   }
@@ -2636,6 +2639,7 @@ function draw(): void {
   watchScrollEdges(app);
   layOutTimelineDots(app);
   drawFoundryResults(app);
+  layOutResultPanels(app);
   showOpenTab(app);
   sizeLabelSlots(app);
   fitRewardLabels(app);
@@ -3731,6 +3735,7 @@ function handleClicks(event: MouseEvent): void {
     // One of the events in the top bar: the current one follows the calendar again, another stays picked.
     if (pageButton.dataset.eventPick !== undefined) showEvent(pageButton.dataset.eventPick || null);
     view.filtersOpen = false;
+    view.resultHistory = '';
     // Opening Submissions clears the member's red dot at once.
     if (view.openPage === 'submissions') markSubmissionsSeen();
     startAtTop.wholePage = true;
@@ -3841,10 +3846,20 @@ function handleClicks(event: MouseEvent): void {
     draw();
     return;
   }
+  // My alliance › Results: a result opens its event's history; Back (an empty value) returns to the latest results.
+  // A tap on a button, link or field inside a card does its own thing instead.
+  const historyOpener = target.closest<HTMLElement>('[data-result-history]');
+  if (historyOpener && (historyOpener.tagName === 'BUTTON' || !target.closest('button, a, summary, input, select, label, textarea'))) {
+    view.resultHistory = historyOpener.dataset.resultHistory ?? '';
+    startAtTop.wholePage = true;
+    draw();
+    return;
+  }
   const subPageButton = target.closest<HTMLElement>('[data-sub-page]');
   if (subPageButton) {
     view.openSubPage = subPageButton.dataset.subPage as string;
     view.filtersOpen = false;
+    view.resultHistory = '';
     startAtTop.wholePage = true;
     draw();
     return;
@@ -6907,8 +6922,19 @@ function startListening(): void {
       sizeLanes(panel);
     };
     window.addEventListener('resize', layOutCalendarAgain);
+    // With a mouse, the wheel also moves rows that scroll only sideways.
+    letWheelScrollSidewaysRows();
+    // My alliance › Results: a panel that opens or closes a list (Members) grows or shrinks, so the panels under it
+    // are placed again instead of being drawn over (her, 14 Dec 00:37).
+    document.addEventListener('toggle', event => {
+      // A list opened inside a banner (the Championship's Ranking details) makes the banner taller: drawn again.
+      const card = event.target instanceof Element ? event.target.closest('.foundry-result') : null;
+      if (card) drawFoundryResults(card);
+      const box = event.target instanceof Element ? event.target.closest('[data-result-panels]') : null;
+      if (box?.parentElement) layOutResultPanels(box.parentElement);
+    }, true);
     // The dots between a timeline's points follow its rows' heights.
-    window.addEventListener('resize', () => { layOutTimelineDots(document); drawFoundryResults(document); sizeLabelSlots(document); fitRewardLabels(document.body); placeRewardLines(document); });
+    window.addEventListener('resize', () => { layOutTimelineDots(document); drawFoundryResults(document); layOutResultPanels(document); sizeLabelSlots(document); fitRewardLabels(document.body); placeRewardLines(document); });
     void document.fonts?.ready.then(() => layOutTimelineDots(document));
     // On a phone the day names stay under the top bar while the weeks scroll; they take
     // the bar's tone only once they are held there.

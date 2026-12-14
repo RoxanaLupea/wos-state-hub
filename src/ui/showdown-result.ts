@@ -11,6 +11,7 @@ import { escapeForPage } from './escape.ts';
 import { imageUrl } from './event-icon.ts';
 import { pictureOf } from './player-profile.ts';
 import { playerSearchField, type FoundPlayer } from './player-search.ts';
+import { verdictArt, battleBanner } from './foundry-result.ts';
 
 export const SHOWDOWN_RESULT_FORM_ID = 'showdown-result-form';
 
@@ -102,6 +103,11 @@ export function showdownResult(view: ShowdownResultView): string {
       `<div class="sd-line2">${horns('us')}${person}${horns('them')}</div></div>`;
   }).join('');
 
+  // A run kept from the game's Battle Record only (her, 13 Dec): its two totals and the battle's MVP, no days. The
+  // card shows the head with those totals, Victory or Defeat, and the MVP in place of the days.
+  const recordOnly = !editing && days.every(({ day }) => !detail('our_points' + day) && !detail('their_points' + day)) &&
+    detail('total_ours') !== '' && detail('total_theirs') !== '';
+  if (recordOnly) { ours = Number(detail('total_ours')) || 0; theirs = Number(detail('total_theirs')) || 0; }
   const theirSide = editing
     ? box('opponent_alliance', view.opponentTag, 'sd-tag-box', 'Opponent tag', 'Tag')
     : `<span class="sd-tag them">${escapeForPage(view.opponentTag || '—')}</span>`;
@@ -118,7 +124,37 @@ export function showdownResult(view: ShowdownResultView): string {
   // While editing: who won each day follows the points as they are typed and is saved with them; the note is kept.
   const kept = editing ? `<input type="hidden" name="note" value="${escapeForPage(editing.note)}">` +
     days.map(({ day }) => `<input type="hidden" name="detail_winner${day}" value="${escapeForPage(detail('winner' + day))}">`).join('') : '';
-  const body = `<div class="sd${editing ? ' editing' : ''}">${head}<div class="sd-days">${items}</div>${kept}</div>`;
+  if (!editing) {
+    // Shown as the game's battle banner, as Foundry's: the Victory Points totals with the horn, a row per day with
+    // both sides' points, then the MVPs: the battle's MVP from the Battle Record (ours or theirs) and our MVP of each day.
+    const won = ours > theirs, lost = ours < theirs;
+    const dayRows = recordOnly ? '' : days.map(({ day, name }) =>
+      `<div class="fb-row"><span>${escapeForPage(detail('our_points' + day) || '—')}</span><em>${escapeForPage(name)}</em>` +
+      `<span>${escapeForPage(detail('their_points' + day) || '—')}</span></div>`).join('');
+    // A day's MVP: the day, the picture, the player's name and their alliance under it (her, 13 Dec).
+    const mvpCell = (what: string, player: FoundPlayer | null) => !player ? '' :
+      `<div class="fb-mvp"><span class="what">${escapeForPage(what)}</span><span class="pic-spot"><span class="pic">${pictureOf(player.avatar, player.name)}</span></span>` +
+      `<span class="name">${escapeForPage(player.name)}</span>${player.alliance ? `<span class="ally">[${escapeForPage(player.alliance)}]</span>` : ''}</div>`;
+    const battleMvp = writtenPlayer(detail('battle_mvp'), detail('battle_mvp_id'), detail('battle_mvp_avatar'));
+    // All the MVPs on one row (her, 13 Dec: "They have to fit in one row"): the days by number, the names they won under
+    // are on the rows above.
+    const dayMvps = days.map(({ day }) =>
+      mvpCell('Day ' + day, writtenPlayer(detail('mvp' + day), detail('mvp' + day + '_id'), detail('mvp' + day + '_avatar')))).join('');
+    // The event's MVP: one band on the banner, a small picture and the name, as the game's card (her, 13 Dec: "only 1 line
+    // with a small pic when we only have one mvp"; "keep the band from the short card"). The days' MVPs: one row below.
+    const oneLine = battleMvp ? `<div class="fb-row sd-one-mvp"><b>MVP</b><span class="pic">${pictureOf(battleMvp.avatar, battleMvp.name)}</span>` +
+      `<span class="name">${battleMvp.alliance ? `[${escapeForPage(battleMvp.alliance)}]` : ''}${escapeForPage(battleMvp.name)}</span></div>` : '';
+    const cells = dayMvps;
+    const horn = hornImage ? hornImage.replace('<img ', '<img class="sd-horn-icon" ') : '';
+    return '<div class="foundry-result showdown-banner">' + battleBanner({
+      className: `${won ? ' won' : lost ? ' lost' : ''}${dayRows ? '' : ' no-rows'}`, verdictHtml: verdictArt(won, lost),
+      oursHtml: `<b><i class="st">#${view.ourState}</i> [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small>`,
+      theirsHtml: `<b>${view.opponentTag ? `[${escapeForPage(view.opponentTag)}] ` : ''}${view.opponentState ? '<i class="st">#' + escapeForPage(view.opponentState) + '</i>' : ''}</b>` +
+        `<small>${escapeForPage(detail('opponent_name'))}</small>`,
+      icon: horn, ourTotalHtml: String(ours), theirTotalHtml: String(theirs), rowsHtml: dayRows + oneLine
+    }) + (cells ? `<div class="fb-mvps">${cells}</div>` : '') + '</div>';
+  }
+  const body = `<div class="sd editing">${head}<div class="sd-days">${items}</div>${kept}</div>`;
   if (!editing) return body;
   return `<form id="${SHOWDOWN_RESULT_FORM_ID}" class="showdown-result-form" data-form="result" data-key="${escapeForPage(editing.formKey)}">` +
     body + '<p class="form-message" data-form-message></p></form>';

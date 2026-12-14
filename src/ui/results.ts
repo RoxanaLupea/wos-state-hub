@@ -9,10 +9,11 @@ import { cancelWord, dataTable, formSection, rowForm, saveWord, text, type Colum
 import type { Row } from '../data/records.ts';
 import { allianceTag } from '../data/alliances.ts';
 import { SVS_FAMILY, dayNameOf, eventTypeById, eventTypeColor, eventTypeName, eventsWithResults } from '../data/catalog.ts';
-import { longDayText, shortDayText } from './day-names.ts';
+import { longDayText, shortDayText, shortDayYearText } from './day-names.ts';
 import { dayFromText } from '../calendar/days.ts';
 import type { WorkContext } from './working-pages.ts';
 import { SHOWDOWN_RESULT_FORM_ID, showdownResult } from './showdown-result.ts';
+import { winterSiegeResult } from './winter-siege-result.ts';
 import { SUNFIRE_EDIT_FORM_ID, sunfireResult, sunfireResultEditor, type SunfireRun } from './sunfire-results.ts';
 import { SVS_EDIT_FORM_ID, historyLink, svsResult, svsResultEditor, type Outcome, type SvsHold, type SvsPart, type SvsRun } from './svs-results.ts';
 import svsHistory from '../../seed/svs-results.json';
@@ -639,6 +640,16 @@ function allianceResults(options: ResultsOptions): string {
   if (eventTypeId === 'alliance-championship') return championshipResults(options, allianceId, recorded);
   if (eventTypeId === 'foundry') return foundryResults(options, allianceId, recorded);
   if (eventTypeId === 'showdown') return showdownResults(options, allianceId, recorded);
+  if (eventTypeId === 'winter-siege' && !isEditing(options)) {
+    const run = recorded.find(one => one.row.event_date === options.runDate && one.row.alliance_id === allianceId);
+    if (run) {
+      const opponent = run.opponents.find(one => Number(one.slot) === 1);
+      return winterSiegeResult({
+        ourState: options.stateNumber, ourTag: allianceTag(allianceId), ourName: context.alliances.find(one => one.id === allianceId)?.name ?? '',
+        opponentState: String(opponent?.opponent_state ?? ''), opponentTag: String(opponent?.opponent_alliance ?? ''), details: run.details
+      });
+    }
+  }
   const ours = recorded.filter(one => one.row.alliance_id === allianceId);
   const runTitle = `${allianceTag(allianceId)} · ${eventTypeName(eventTypeId)} of ${longDayText(dayFromText(options.runDate))}`;
 
@@ -661,6 +672,8 @@ function allianceResults(options: ResultsOptions): string {
 
 function showdownTotalText(view: ResultView | undefined): string {
   if (!view) return '—';
+  // A run kept from the Battle Record only: its two Victory Point totals.
+  if (view.details.get('total_ours') && view.details.get('total_theirs')) return `${view.details.get('total_ours')}–${view.details.get('total_theirs')}`;
   const wins = [1, 2, 3, 4, 5, 6].filter(day => view.details.get('winner' + day) === 'us').length;
   const losses = [1, 2, 3, 4, 5, 6].filter(day => view.details.get('winner' + day) === 'them').length;
   return wins || losses ? `${wins}–${losses} days` : '—';
@@ -692,7 +705,9 @@ function allianceTitleOf(context: WorkContext, allianceId: string): string {
   return alliance ? `${alliance.tag} · ${alliance.name}` : allianceTag(allianceId);
 }
 
-export function allianceResultsPage(context: WorkContext, stateNumber: number, settingsOpen = false): string {
+// historyOf: the event whose history is open (her, 14 Dec 00:31: "Clicking on the event should open that event history
+// and we should have a back button to go to the current results"); empty shows the latest results.
+export function allianceResultsPage(context: WorkContext, stateNumber: number, settingsOpen = false, historyOf = ''): string {
   const allianceId = context.myAllianceId;
   const wrap = (body: string) => '<div class="work-page">' + body + '</div>';
   const section = (title: string, body: string) =>
@@ -709,7 +724,10 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
   const tierChoices = (tiers: string[]): [string, string][] => [['', 'Not set'], ...tiers.map(tier => [tier, tier] as [string, string])];
 
   const facts: Column[] = [
-    { label: 'Showdown Star Rating', cell: row => text(row.showdown_star_rating), isNumber: true },
+    // The Star Rating with Alliance Showdown's star trophy, her picture (13 Dec).
+    { label: 'Showdown Star Rating', cell: row => row.showdown_star_rating === null || row.showdown_star_rating === undefined || row.showdown_star_rating === ''
+      ? text(row.showdown_star_rating)
+      : `<span class="rs-star"><img src="${imageUrl('results/showdown-star')}" alt="">${text(row.showdown_star_rating)}</span>`, isNumber: true },
     { label: 'Winter Siege tier', cell: row => text(row.winter_siege_tier) },
     { label: 'Championship tier', cell: row => text(row.championship_tier) },
     { label: 'Championship Stars', cell: row => text(row.championship_stars), isNumber: true }
@@ -766,34 +784,78 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
       '<p class="form-message" data-form-message></p></form></div></div>'
     : '';
   // The latest results, a card per legion, at the width they have on the event's timeline (her, 12 Dec: "show me how
-  // a Foundry card would look like on this page at the same size it is on the timeline"). Tapping one is to open
-  // that event's history (not built yet).
-  const latestFoundry = (resultsOf(context, 'foundry') ?? []).filter(one => one.row.alliance_id === allianceId);
-  const lastDate = latestFoundry[0]?.row.event_date;
+  // a Foundry card would look like on this page at the same size it is on the timeline"). Tapping one opens that
+  // event's history.
+  type SavedResult = ResultView;
   const alliance = context.alliances.find(one => one.id === allianceId);
   const members = (context.membersOf(allianceId) ?? []).map(entry => ({
     name: String(entry.member.nick_name ?? ''), avatar: entry.member.avatar_url ? String(entry.member.avatar_url) : null
   })).filter(one => one.name);
-  const foundryCards = latestFoundry.filter(one => one.row.event_date === lastDate)
-    .sort((left, right) => String(left.details.get('legion') ?? '1').localeCompare(String(right.details.get('legion') ?? '1')))
-    .map(one => {
-      const legion = one.details.get('legion') || '1';
-      const opponent = one.opponents.find(other => Number(other.slot) === 1);
-      return '<div class="latest-result">' + foundryResult({
-        tabsHtml: `<div class="info-tabs rank-tabs sub-tabs legion-tabs" role="tablist"><span class="info-tab" aria-selected="true">` +
-          `Legion ${escapeForPage(legion)}</span></div>`,
-        actionsHtml: '', legion, ourState: stateNumber, ourTag: allianceTag(allianceId), ourName: alliance?.name ?? '',
-        outcome: String(one.row.outcome ?? ''), opponentState: String(opponent?.opponent_state ?? ''),
-        opponentTag: String(opponent?.opponent_alliance ?? ''), details: one.details, members, editing: null
-      }) + '</div>';
-    });
-  // Each event once, with its logo, and its cards under it (her, 12 Dec: "display Foundry once with the logo, and then
-  // Legion 1, Legion 2").
-  const latest = foundryCards.length
-    ? `<section class="latest-event" style="--event-colour:${escapeForPage(eventTypeColor('foundry'))}">` +
-      `<div class="history-head">${eventBadge('foundry', 'small')}<h2>${escapeForPage(eventTypeName('foundry'))}</h2></div>` +
-      `<div class="latest-results">${foundryCards.join('')}</div></section>`
-    : '<p class="work-empty">Nothing is recorded yet.</p>';
+  const opponentOf = (one: SavedResult) => one.opponents.find(other => Number(other.slot) === 1);
+  const legionOf = (one: SavedResult) => String(one.details.get('legion') || '1');
+  // The alliance's saved results of an event, newest first; Foundry's legions in order on the same day.
+  const runsOf = (eventTypeId: string) => (resultsOf(context, eventTypeId) ?? []).filter(one => one.row.alliance_id === allianceId)
+    .sort((left, right) => String(right.row.event_date).localeCompare(String(left.row.event_date)) || legionOf(left).localeCompare(legionOf(right)));
+  const cardOf = (eventTypeId: string, one: SavedResult): string => {
+    const opponent = opponentOf(one);
+    const sides = { ourState: stateNumber, ourTag: allianceTag(allianceId), ourName: alliance?.name ?? '',
+      opponentState: String(opponent?.opponent_state ?? ''), opponentTag: String(opponent?.opponent_alliance ?? ''), details: one.details };
+    if (eventTypeId === 'foundry') {
+      return '<div class="latest-result">' + foundryResult({ ...sides, tabsHtml: '', actionsHtml: '', legion: legionOf(one),
+        outcome: String(one.row.outcome ?? ''), members, editing: null }) + '</div>';
+    }
+    if (eventTypeId === 'showdown') return showdownResult({ ...sides, eventTypeId: 'showdown', editing: null });
+    if (eventTypeId === 'alliance-championship') {
+      // Her Championship card as on the event's Results (approved 14 Dec 02:17), without its edit parts.
+      return championshipResult({
+        view: championshipViewOf(one.details, one.opponents.map(other => ({
+          slot: Number(other.slot), state: other.opponent_state ? String(other.opponent_state) : '',
+          alliance: other.opponent_alliance ? String(other.opponent_alliance) : '' })), one.row.rank ? Number(one.row.rank) : null),
+        ourState: stateNumber, ourAlliance: alliance ? `[${alliance.tag}]${alliance.name}` : allianceTag(allianceId),
+        roundsFought: 5, isEditing: false, withRanking: false, submissionId: '', formKey: '', addRankingEdit: '',
+        addIcon: ADD_ICON, contributors: []
+      });
+    }
+    return winterSiegeResult(sides);
+  };
+  // Every panel has a title, the legion at its right for Foundry, so every card starts at the same height (her, 13 Dec
+  // 19:37: "something that I could put on the right of Foundry Battle ... Legion 1 or Legion 2").
+  const head = (eventTypeId: string, title: string, beside: string) =>
+    `<div class="history-head">${eventBadge(eventTypeId, 'small')}<h2>${escapeForPage(title)}</h2>` +
+    `${beside ? `<span class="head-beside">${escapeForPage(beside)}</span>` : ''}</div>`;
+  const panel = (eventTypeId: string, title: string, body: string, beside: string, opensHistory: boolean) =>
+    `<div class="latest-panel${opensHistory ? ' opens-history' : ''}" style="--event-colour:${escapeForPage(eventTypeColor(eventTypeId))}"` +
+    (opensHistory ? ` data-result-history="${escapeForPage(eventTypeId)}" role="button" tabindex="0"` +
+      ` aria-label="${escapeForPage(eventTypeName(eventTypeId))} history"` : '') + `>${head(eventTypeId, title, beside)}${body}</div>`;
+  const RESULT_PANEL_EVENTS = ['foundry', 'showdown', 'winter-siege', 'alliance-championship'];
+  let latest: string;
+  if (historyOf && RESULT_PANEL_EVENTS.includes(historyOf)) {
+    // One event's history: every saved result, newest first, as the same panels laid out the same way, each titled by
+    // its date. Back returns to the latest results.
+    const runs = runsOf(historyOf);
+    const panels = runs.map(one => panel(historyOf, shortDayYearText(dayFromText(String(one.row.event_date))), cardOf(historyOf, one),
+      historyOf === 'foundry' ? 'Legion ' + legionOf(one) : '', false)).join('');
+    latest = `<div class="result-history"><div class="result-history-top"><button type="button" class="day-back result-back" data-result-history="">` +
+      `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"` +
+      ` stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>` +
+      `${head(historyOf, eventTypeName(historyOf), runs.length + (runs.length === 1 ? ' result' : ' results'))}</div>` +
+      (panels ? `<div class="latest-panels" data-result-panels>${panels}</div>` : '<p class="work-empty">Nothing is recorded yet.</p>') + '</div>';
+  } else {
+    // Every event's latest result, in her order (Foundry, Canyon, Showdown, ...; an event without one is left out and the
+    // next moves up), as panels of one width that fill the page: the first row in order, then each next one under the
+    // shortest column (her, 13 Dec 19:31-19:34). The width and the places are set by layOutResultPanels.
+    const foundryRuns = runsOf('foundry');
+    const lastFoundryDate = foundryRuns[0]?.row.event_date;
+    const panels = [
+      ...foundryRuns.filter(one => one.row.event_date === lastFoundryDate)
+        .map(one => panel('foundry', eventTypeName('foundry'), cardOf('foundry', one), 'Legion ' + legionOf(one), true)),
+      ...['showdown', 'winter-siege', 'alliance-championship'].map(eventTypeId => {
+        const newest = runsOf(eventTypeId)[0];
+        return newest ? panel(eventTypeId, eventTypeName(eventTypeId), cardOf(eventTypeId, newest), '', true) : '';
+      })
+    ].join('');
+    latest = panels ? `<div class="latest-panels" data-result-panels>${panels}</div>` : '<p class="work-empty">Nothing is recorded yet.</p>';
+  }
   void kept;
   return '<div class="work-page alliance-results">' + latest + '</div>' + settingsSheet;
 }

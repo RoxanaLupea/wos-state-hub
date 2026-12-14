@@ -208,3 +208,20 @@
 /* The cards use the whole width of the 16 columns and start where State's Results start, right under the tabs. */
 .work-page.alliance-results { max-width: none; padding-top: 0; }
 .latest-event .history-head { margin-bottom: 0.25rem; }
+/* Showdown Star Rating with its star trophy (her picture, 13 Dec). */
+.rs-star { display: inline-flex; align-items: center; gap: 0.3125rem; }
+.rs-star img { width: 1.125rem; height: 1.125rem; object-fit: contain; }
+/* My alliance · Results: the panels are placed by layOutResultPanels (foundry-result.ts). */
+.latest-panels { position: relative; column-gap: var(--gutter, 1rem); }
+.latest-panel { position: absolute; top: 0; left: 0; }
+.latest-panel .history-head { margin-bottom: 0.25rem; }
+.latest-panel .fb-tab-line { display: none; }
+.latest-panel .head-beside, .result-history-top .head-beside { margin-left: auto; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text); }
+/* My alliance › Results: a result opens its event's history; the history has Back, the site's back button, on every
+   screen (her, 14 Dec 00:31). */
+.alliance-results .latest-panel.opens-history { cursor: pointer; }
+.alliance-results .result-history-top { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; margin-bottom: 1.25rem; }
+.alliance-results .result-history-top .history-head { width: 100%; }
+@media (min-width: 1000px) {
+  .alliance-results .result-back.day-back { display: inline-flex !important; }
+}

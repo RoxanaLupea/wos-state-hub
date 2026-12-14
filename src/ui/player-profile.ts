@@ -783,7 +783,8 @@ export function playerProfile(options: ProfileOptions): string {
   const badge = options.move ? moveBadge(options.move, id, options) : shownTag ? allianceBadge(shownTag, alliance, '') : '';
   const rank = game?.allianceRank ? `<span class="rank">${escapeForPage(game.allianceRank)}</span>` : '';
   const power = game?.power ?? null;
-  const powerLine = power ? `<div class="power"><b>${short(power)}</b>${game?.powerRank ? `<span class="pr">#${game.powerRank}</span>` : ''}</div>` : '';
+  // The player's power with the fist, her picture (13 Dec: "also for player's power").
+  const powerLine = power ? `<div class="power"><img class="power-icon" src="${imageUrl('results/siege-power')}" alt=""><b>${short(power)}</b>${game?.powerRank ? `<span class="pr">#${game.powerRank}</span>` : ''}</div>` : '';
   const foundry = foundryLine(account, options);
   // Another state's chief is marked with the state: our alliances are only ours here.
   const elsewhere = game?.state && game.state !== options.homeState ? ` · #${game.state}` : '';
@@ -819,7 +820,8 @@ export function playerProfile(options: ProfileOptions): string {
   // In a card (her, 13 Dec 03:16): the name; under it the ID, the power and its place, and the alliance with the rank in it
   // ("DVL R4"); the alliance's logo beside those three lines, as tall as they are. No foundry power (only Hellfire
   // needs it) and no rank beside the name.
-  if (options.card) {
+  // The person's own page gets the card's head too (her, 13 Dec 18:37); foundry power is out of the head (18:39).
+  if (options.card || (options.ownAccount && !options.move)) {
     const tag = alliance?.tag ?? game?.allianceTag ?? '';
     const allyLine = tag || game?.allianceRank ? `<div class="ally-line">${tag ? `<b>${escapeForPage(tag)}</b>` : ''}${rank}</div>` : '';
     const logo = !tag ? '' : alliance?.logoFile ? `<img class="ally-logo" src="${imageUrl('alliances/' + alliance.logoFile.replace(/\.png$/, ''))}" alt="">`
@@ -831,9 +833,17 @@ export function playerProfile(options: ProfileOptions): string {
     return cardBody(cardHeader);
   }
   return cardBody(header);
+  // Foundry power out of the head (her, 13 Dec 18:39), at the end of Player on the person's own page: its own title with the
+  // Foundry logo after it, the number under it with the sword, as the other values: white, close under its title (18:46, 18:49). A card has none.
+  function personWithFoundry(): string {
+    const person = personSection(account, options);
+    if (options.card || !options.ownAccount || options.move || !person) return person;
+    const block = `<h3 class="foundry-head">Foundry power<img src="${imageUrl('events/foundry')}" alt=""></h3>${foundryLine(account, options)}`;
+    return person.replace(/<\/section>$/, block + '</section>');
+  }
   function cardBody(head: string): string {
     return `<div class="pp"${colour ? ` style="--ally: ${escapeForPage(colour)}"` : ''}>${head}${bar}<div class="body">` +
-      `<div class="half left">${personSection(account, options)}${troopsSection(options, game)}</div>${arenaSection(game, options.arenaOpen)}` +
+      `<div class="half left">${personWithFoundry()}${troopsSection(options, game)}</div>${arenaSection(game, options.arenaOpen)}` +
       `<div class="half right">${boardsSection(boards, options.labyrinthOpen, options)}</div>` +
       `</div>${freshLine(game, id, options.now, 'end')}</div>`;
   }
@@ -892,8 +902,9 @@ function accountsEditor(editing: NonNullable<ProfileOptions['kindsEditing']>): s
 // edit icon alone after it, red with a dot while it is out of date, as "Update skill
 // level" is. Editing is in place: a small box where the number is, then Cancel and Save
 // as icons.
-function foundryLine(account: Row, options: ProfileOptions): string {
-  const logo = `<img src="${imageUrl('events/foundry')}" alt="Foundry">`;
+function foundryLine(account: Row, options: ProfileOptions, withLogo = true): string {
+  // Foundry power's own picture, the sword on the banner (her, 13 Dec).
+  const logo = withLogo ? `<img src="${imageUrl('results/foundry-power')}" alt="Foundry power">` : '';
   const value = account.foundry_power ? foundryText(account.foundry_power) : '';
   if (options.ownAccount && options.foundryEditing) {
     const editing = options.foundryEditing;

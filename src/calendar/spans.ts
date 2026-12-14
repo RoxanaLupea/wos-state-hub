@@ -47,6 +47,12 @@ function spanTimeText(parts: SpanParts): string {
   return '';
 }
 
+// Only the days, no time: an event page's head (her, 13 Dec: "we are not going to show the time"; "from 14, that is completely wrong").
+export function spanDaysText(startMinute: number, endMinute: number): string {
+  const parts = spanParts(startMinute, endMinute);
+  return dayRangeText(parts.firstDay, parts.lastDay);
+}
+
 export function spanText(startMinute: number, endMinute: number): string {
   const parts = spanParts(startMinute, endMinute);
   if (parts.firstDay === parts.lastDay || !parts.startTime) {
