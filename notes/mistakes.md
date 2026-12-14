@@ -146,3 +146,4 @@ Mistakes: 50
 67. Championship: she asked for WIN on the winner's side and no red/blue split; I rebuilt her card as a banner instead of keeping it (14 Dec 01:00).
 68. Asked what her Championship design was, then misread her "No" and her picture: removed the lane bars and the red state numbers that were her design (14 Dec 01:23).
 69. Championship: she said to use the 1/2/3 rank for the rank shown first; I put the badges in the ranking rows instead (14 Dec 01:30).
+70. Championship: "It needs a card too, but not the half split" meant her content inside a card like the banners, one colour; I first replaced her content, then put it on My alliance › Results with no card (14 Dec 00:48-02:25).
