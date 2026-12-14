@@ -37,8 +37,10 @@
    page's own wrappers add no side space of their own (they had 0 to 16px); the rows of tabs keep theirs. */
 @media (max-width: 999px) {
   .app > .page { padding-left: var(--edge); padding-right: var(--edge); }
-  .app > .page > :not(.section-nav, .info-tabs), .app > .page .work-page { padding-left: 0 !important; padding-right: 0 !important;
+  .app > .page > :not(.section-nav, .info-tabs, .sign-in), .app > .page .work-page { padding-left: 0 !important; padding-right: 0 !important;
     margin-left: 0 !important; margin-right: 0 !important; }
+  /* The sign-in card is a card, not a wrapper: it keeps its own inside space and sits on the edges, full width. */
+  .app > .page > .sign-in { width: 100%; max-width: none; }
 }
 
 /* Computers: the app fills the screen and the window never scrolls (its scrollbar would narrow the calendar
