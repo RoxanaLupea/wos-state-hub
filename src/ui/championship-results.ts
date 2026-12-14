@@ -8,6 +8,7 @@
 import { escapeForPage } from './escape.ts';
 import './championship-results.css';
 import { imageUrl } from './event-icon.ts';
+import { battleBanner } from './foundry-result.ts';
 
 export const CHAMPIONSHIP_EDIT_FORM_ID = 'championship-result';
 export const CHAMPIONSHIP_ROUND_COUNT = 5;
@@ -201,6 +202,16 @@ function rankingSection(options: ChampionshipDrawOptions): string {
     `<b></b></h3><div class="ac-rank editing">${head}${body}</div></section>`;
 }
 
+// Her card inside the battle banner's shape (her, 14 Dec 02:36): the V cut kept, one piece going from blue to red, the
+// rank badge where Victory sits (the place written out from 4th down).
+function championshipCard(rank: number | null, inside: string): string {
+  const verdict = rank && rank <= 3 ? `<img class="verdict-art ac-verdict-badge" src="${imageUrl('ranks/rank-' + rank)}" alt="${ordinal(rank)}">`
+    : rank ? `<b>${ordinal(rank)}</b>` : '';
+  return '<div class="foundry-result ac-banner">' + battleBanner({
+    className: ' blend', verdictHtml: verdict, oursHtml: '', theirsHtml: '', icon: '', ourTotalHtml: '', theirTotalHtml: '', rowsHtml: inside
+  }) + '</div>';
+}
+
 // The Results tab of a Championship run: drawn, or being added or changed in place.
 export function championshipResult(options: ChampionshipDrawOptions): string {
   const { view, isEditing } = options;
@@ -226,19 +237,18 @@ export function championshipResult(options: ChampionshipDrawOptions): string {
   const keptRanking = isEditing && !options.withRanking && view.ranking.length
     ? `<input type="hidden" name="detail_ranking" value="${escapeForPage(JSON.stringify(view.ranking))}">` +
       `<input type="hidden" name="rank" value="${view.rank ?? ''}">` : '';
-  // First the group ranking's title with the place at its right, the game's rank badge for 1st to 3rd; then the rounds;
+  // First the group ranking's title with the place at its right (its badge sits where Victory does, championshipCard); then the rounds;
   // then the ranking's details (her, 14 Dec 01:48: "group ranking and 1st place then the rounds then details for the ranking").
   const place = !isEditing && view.rank
     ? '<section class="svs-part ac-place-part"><h3 class="panel-title part-title">Group ranking<span class="ac-place">' +
-      `${view.rank <= 3 ? `<img class="ac-place-badge" src="${imageUrl('ranks/rank-' + view.rank)}" alt="">` : ''}` +
       `<b>${ordinal(view.rank)} place</b></span></h3></section>` : '';
   const body = place + rounds + ranking + keptRanking;
   return isEditing
     ? `<form class="svs-result ac-result ac-editing" id="${CHAMPIONSHIP_EDIT_FORM_ID}" data-form="result" data-key="${escapeForPage(options.formKey)}">` +
       body + (options.submissionId ? `<input type="hidden" name="submission_id" value="${escapeForPage(options.submissionId)}">` : '') +
       '<p class="form-message" data-form-message></p></form>'
-    : `<div class="svs-result ac-result">${body}` +
-      (options.contributors.length ? `<div class="ac-credit"><span>Submitted by</span>${options.contributors.join('')}</div>` : '') + '</div>';
+    : championshipCard(view.rank, `<div class="svs-result ac-result">${body}` +
+      (options.contributors.length ? `<div class="ac-credit"><span>Submitted by</span>${options.contributors.join('')}</div>` : '') + '</div>');
 }
 
 // A lane tapped while adding: it turns won or lost, and its round's flags follow.

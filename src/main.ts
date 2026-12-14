@@ -6927,6 +6927,9 @@ function startListening(): void {
     // My alliance › Results: a panel that opens or closes a list (Members) grows or shrinks, so the panels under it
     // are placed again instead of being drawn over (her, 14 Dec 00:37).
     document.addEventListener('toggle', event => {
+      // A list opened inside a banner (the Championship's Ranking details) makes the banner taller: drawn again.
+      const card = event.target instanceof Element ? event.target.closest('.foundry-result') : null;
+      if (card) drawFoundryResults(card);
       const box = event.target instanceof Element ? event.target.closest('[data-result-panels]') : null;
       if (box?.parentElement) layOutResultPanels(box.parentElement);
     }, true);
