@@ -160,3 +160,4 @@ Mistakes: 50
 80. 14 Dec: showed colour swatches instead of the cards in those colours; she cannot judge a colour from a swatch.
 
 81. 14 Dec 18:56: replaced Foundry's number colours with yellow/grey she never asked for, read "this" as Showdown, called the MVP band "darker" instead of the rows' background; then rendered without understanding.
+82. 14 Dec 19:07: changed the Canyon card to a brown it never asked for (her complaint was its rows), off the calendar colour.

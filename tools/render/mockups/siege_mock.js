@@ -18,8 +18,11 @@
   .foundry-result .fb.siege-art .vs{visibility:hidden}
   .foundry-result .fb.siege-art .sides{margin-top:1.3rem}
   /* Boxes in shades that go with the cobalt card; numbers white (her, 18:17). */
-  /* Both boxes on the card's dark cobalt glass; all text white, no yellow (her, 19:03). */
-  .foundry-result .fb.siege-art .totals strong.ours,.foundry-result .fb.siege-art .totals strong.theirs{background:rgba(12,16,52,.42);color:#fff}
+  /* Both boxes on the card's dark cobalt glass; the numbers as Foundry's: ours light (light cobalt), theirs light red (her, 19:10). */
+  .foundry-result .fb.siege-art{--ours:#C4D0FA;--theirs:#FFA999}
+  .foundry-result .fb.siege-art .totals strong.ours,.foundry-result .fb.siege-art .totals strong.theirs{background:rgba(12,16,52,.42)}
+  .foundry-result .fb.siege-art .totals strong.ours{color:var(--ours)}
+  .foundry-result .fb.siege-art .totals strong.theirs{color:var(--theirs)}
   /* Our tier change in gears, under the boxes (her, 18:56). SAMPLE value: not saved anywhere yet. */
   .foundry-result .fb.siege-art .mm-gears{display:flex;justify-content:center;align-items:center;gap:.4rem;margin:.6rem .875rem 0;
     min-height:1.9375rem;border-radius:.5rem;background:rgba(12,16,52,.42);font-size:1rem;font-weight:900}
