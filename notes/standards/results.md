@@ -4,6 +4,25 @@ Applies to every event and page. A page or event never draws this element anothe
 
 ## Decisions
 
+- Alliance tags on result cards are written without square brackets (Roxanne, 14 Dec 12:16 Canyon, 16:42 Foundry,
+  Showdown, Winter Siege). Players' names keep their [TAG] prefix.
+
+- Canyon card APPROVED as a mockup (Roxanne, 14 Dec 12:31: "Ok, I like it"; tools/render/mockups/canyon_mock.js):
+  one card per legion in Canyon's orange (#E08A45 to a lighter orange of the same hue, #E9AB79, at the calendar bar's
+  strength); her podium shields (results/podium-1..3) rise out of the top as far as Victory does on Foundry, side by
+  side with space between the wings, 1 in the middle a little bigger and higher, each alliance written inside its
+  shield (tag without brackets, name small, state, points), no glow; one line per stat as the game's mail: the MVP's
+  picture, name, the stat small under it, then their part / the total; Members with the personal points, place
+  numbers white; Edit in the head. Not built yet.
+
+- Edit, every event with results (Roxanne, 14 Dec 11:21: "that should be how all of them are done"): once results
+  are saved, Edit is in the event's head in Add results' place, never on the tabs' or legions' line; Cancel and Save
+  stay on that line while editing. Foundry and Championship moved there 14 Dec (preview).
+
+- Players of our alliance in results (MVPs, battle MVPs, members), old results too: always matched to their game
+  account's ID, so the card shows the account with its picture; the written name only when no account is found
+  (Roxanne, 14 Dec 06:39: "we should always try to match an id to display the account with the pic").
+
 - Each alliance records its own result for alliance events: Foundry, Canyon, Showdown,
   Winter Siege and Alliance Championship. Foundry and Canyon record one result per
   legion.

@@ -151,3 +151,13 @@ Mistakes: 50
 72. Put a count of results on the history page's title; she never asked for it (14 Dec 00:31; removed 03:44).
 73. Release 04:22: merged a stale origin/preview (fetched without a refspec), so the first push published nothing new; caught before telling her and merged again (14 Dec 04:25).
 74. The State of Power banner draft (never approved) replaced the SvS results and went live with the 02:57 release; asked twice instead of taking it off (14 Dec 02:57-04:47).
+75. Canyon podium mockup: kept the stems under the shields though she said "cut only the shell, not the support"; set the shields far apart instead of close as in the game; put each alliance's information under its shield instead of inside it. She will cut the shields herself (14 Dec 12:04).
+76. Canyon podium: she said the shields were too far apart; I made them overlap each other, which she never asked for (14 Dec 12:10).
+77. Canyon podium: "make the first rank bigger" became the biggest size that fits, wings touching; she wants a moderate step with space kept (14 Dec 12:16).
+78. Her spacing remark (17:03): asked instead of trying, then changed the phone legion gap and moved Foundry's content up, neither what she meant; both reverted (14 Dec 17:17).
+79. Canyon card: claimed it started at Foundry's height from code numbers; the visible card and podium were 22 and 40 px off, then 24 px off after a later change she had not asked for (14 Dec 17:29-17:35).
+
+80. 14 Dec: showed colour swatches instead of the cards in those colours; she cannot judge a colour from a swatch.
+
+81. 14 Dec 18:56: replaced Foundry's number colours with yellow/grey she never asked for, read "this" as Showdown, called the MVP band "darker" instead of the rows' background; then rendered without understanding.
+82. 14 Dec 19:07: changed the Canyon card to a brown it never asked for (her complaint was its rows), off the calendar colour.
