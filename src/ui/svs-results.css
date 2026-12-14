@@ -236,6 +236,7 @@
    go-to arrow after it; each legion's name in white just above its card, on the left. */
 .latest-panel .history-head { justify-content: center; }
 .latest-panel .history-head h2 { text-transform: none; letter-spacing: 0; font-size: 1.0625rem; font-weight: 800; color: var(--text); }
-.latest-panel .history-head .go-to { width: 1rem; height: 1rem; flex: none; color: var(--text-muted); margin-left: -0.125rem; }
+.latest-panel .history-head .go-to { --edit-colour: var(--accent); width: 1.0625rem; height: 1.0625rem; flex: none; overflow: visible; margin-left: -0.125rem;
+  filter: drop-shadow(0 0 0.1875rem color-mix(in srgb, var(--edit-colour) 50%, transparent)); }
 .latest-panel .foundry-legion { container-type: inline-size; }
 .latest-panel .legion-label { top: calc(16cqw - 1.125rem); left: 0.25rem; color: var(--text); }
