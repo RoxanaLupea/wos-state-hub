@@ -4,6 +4,9 @@ Applies to every event and page. A page or event never draws this element anothe
 
 ## Decisions
 
+- Alliance tags on result cards are written without square brackets (Roxanne, 14 Dec 12:16 Canyon, 16:42 Foundry,
+  Showdown, Winter Siege). Players' names keep their [TAG] prefix.
+
 - Canyon card APPROVED as a mockup (Roxanne, 14 Dec 12:31: "Ok, I like it"; tools/render/mockups/canyon_mock.js):
   one card per legion in Canyon's orange (#E08A45 to a lighter orange of the same hue, #E9AB79, at the calendar bar's
   strength); her podium shields (results/podium-1..3) rise out of the top as far as Victory does on Foundry, side by
