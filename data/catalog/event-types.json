@@ -150,8 +150,12 @@
     "id": "showdown",
     "daysOnLineTwo": true,
     "category": "alliance",
-    "color": "#4F86C6",
-    "colorEnd": "#3E63A8",
+    "color": "#2673B7",
+    "colorEnd": "#175796",
+    "logoColors": [
+      "#2673B7",
+      "#175796"
+    ],
     "icon": "shield",
     "resultType": "winloss",
     "sortOrder": 6,
@@ -176,8 +180,12 @@
     "factsInHead": true,
     "rewardListsTogether": true,
     "category": "alliance",
-    "color": "#3E60A8",
-    "colorEnd": "#BC5247",
+    "color": "#4F78C8",
+    "colorEnd": "#BE3C2E",
+    "logoColors": [
+      "#BE3C2E",
+      "#4F78C8"
+    ],
     "icon": "trophy",
     "imageFile": "alliance_championship",
     "resultType": "rank",
@@ -212,8 +220,12 @@
   {
     "id": "winter-siege",
     "category": "alliance",
-    "color": "#5B7FD9",
-    "colorEnd": "#4D5E9D",
+    "color": "#4463C3",
+    "colorEnd": "#3048A6",
+    "logoColors": [
+      "#4463C3",
+      "#3048A6"
+    ],
     "icon": "castle",
     "imageFile": "wintersiege",
     "resultType": "winloss",
