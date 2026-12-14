@@ -1,24 +1,29 @@
 (() => {
-  const panel = document.querySelector('.latest-panel[data-result-history="foundry"]');
+  const foundryPanel = document.querySelector('.latest-panel[data-result-history="foundry"]');
+  const all = window.__ccAll === true;
+  // With every event shown, Canyon is a copy of the Foundry panel placed after it; alone, it takes Foundry's place.
+  const panel = all ? foundryPanel.cloneNode(true) : foundryPanel;
+  if (all) foundryPanel.after(panel);
   const champVerdict = document.querySelector('.latest-panel[data-result-history="alliance-championship"] .fb .verdict');
-  panel.removeAttribute('data-span'); panel.dataset.resultHistory = 'canyon';
+  if (!all) panel.removeAttribute('data-span'); panel.dataset.resultHistory = 'canyon';
   panel.style.setProperty('--event-colour', '#E08A45');
   panel.querySelector('.history-head h2').textContent = 'Canyon Clash';
   panel.querySelector('.history-head img.event-icon').src = './images/events/canyon.webp';
   const legions = panel.querySelectorAll('.foundry-legion'); if (legions[1]) legions[1].remove();
+  if (all) panel.querySelectorAll('.fb.cannon-art').forEach(e => e.classList.remove('cannon-art', 'cannon-won'));
   const fb = panel.querySelector('.fb');
   fb.classList.remove('foundry-green'); fb.classList.add('canyon-orange', 'blend');
   // No second rank badge: the podium shows the place (her, 11:33).
 
   const badge = fb.querySelector('.ac-verdict-badge'); if (badge) badge.src = badge.src.replace('rank-1', 'rank-2');
-  const pair = panel.querySelector('.foundry-pair'); if (pair) pair.style.gridTemplateColumns = '1fr';
+  const pair = panel.querySelector('.foundry-pair'); if (pair && !all) pair.style.gridTemplateColumns = '1fr';
   const places = [['1','#1299','NWC','NoWomanNoCry','537,228',false],['2','#1060','xSK','SuicideKings','496,913',true],['3','#1230','LSM','TheLastSamurai','489,926',false]];
   // The game's podium shields, close together, 1 in the middle bigger and higher, each alliance written inside its
   // shield (her, 12:04-12:07).
   const order = [places[1], places[0], places[2]];
   fb.querySelector('.sides').outerHTML = '<div class="cc-podium-space"></div>';
   // Legion on the card, under the podium (her, 16:38).
-  const legionLabel = panel.querySelector('.foundry-legion > .legion-label');
+  const legionLabel = panel.querySelector('.foundry-legion .legion-label');
   if (legionLabel) fb.querySelector('.cc-podium-space').after(legionLabel);
   fb.querySelector('.verdict').innerHTML = '<div class="cc-shields">' + order.map(p =>
     `<div class="cc-shield s${p[0]}${p[5]?' ours':''}"><img src="./images/results/podium-${p[0]}.webp" alt="${p[0]}">` +
@@ -84,7 +89,7 @@
   .foundry-result .fb-sub-card.canyon-orange .fb-members-title,.foundry-result .fb-sub-card.canyon-orange .points-list summary::after{color:#FFE1C2;border-color:#FFE1C2}
   .foundry-result .fb-sub-card.canyon-orange .count,.foundry-result .fb-sub-card.canyon-orange .fb-member{color:#fff}
   .foundry-result .fb-sub-card.canyon-orange .fb-member{display:grid;grid-template-columns:1.5rem 1fr auto;gap:.5rem;padding:.2rem .25rem}
-  .latest-panel[data-result-history=canyon] .fb .legion-label{position:static;display:block;transform:none;color:#FFFFFF !important;margin:.375rem .875rem .375rem}
+  .latest-panel[data-result-history=canyon] .fb .legion-label{position:static !important;top:auto !important;bottom:auto !important;left:auto !important;display:block;transform:none !important;color:#FFFFFF !important;margin:.375rem .875rem .375rem}
   .latest-panel[data-result-history=canyon] .foundry-legion{margin-top:1.5rem}`;
   st.textContent += `
   /* Darker behind each element; the stats two by two, tighter (her, 12:22). */
@@ -98,7 +103,7 @@
   .foundry-result .fb.canyon-orange .cc-pic,.foundry-result .fb.canyon-orange .cc-pic .pic{width:1.125rem !important;height:1.125rem !important}
   .foundry-result .fb-sub-card.canyon-orange .fb-member .rank{color:#fff !important}
   .foundry-result .fb.canyon-orange .rows:has(.cc-line){grid-template-columns:1fr}
-  .foundry-result .fb.canyon-orange .fb-row.cc-line{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.5rem;background:rgba(10,14,26,.28);margin:0;padding:.3rem .625rem}
+  .foundry-result .fb.canyon-orange .fb-row.cc-line{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.5rem;background:rgba(10,14,26,.28);margin:0;padding:.39rem .625rem}
   .foundry-result .fb.canyon-orange .cc-line .cc-pic,.foundry-result .fb.canyon-orange .cc-line .cc-pic .pic{width:1.75rem !important;height:1.75rem !important}
   .foundry-result .fb.canyon-orange .cc-who{display:flex;flex-direction:column;align-items:flex-start;min-width:0;line-height:1.15}
   .foundry-result .fb.canyon-orange .cc-who b{color:#fff;font-size:.85rem;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -121,7 +126,7 @@
   .foundry-result .fb.canyon-orange .verdict{left:0;right:0;transform:none;width:auto}
   .foundry-result .fb.canyon-orange .verdict::before,.foundry-result .fb.canyon-orange .verdict::after{display:none}
   /* 1 rises above the card as far as Victory does on Foundry; 2 and 3 keep their places, 1 is bigger in its own. */
-  .foundry-result .fb.canyon-orange .cc-shields{position:relative;height:8.5rem;margin-top:-13px}
+  .foundry-result .fb.canyon-orange .cc-shields{position:relative;height:8.5rem;margin-top:-37px}
   .foundry-result .fb.canyon-orange .cc-shield{position:absolute;top:0}
   .foundry-result .fb.canyon-orange .cc-shield img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
   .foundry-result .fb.canyon-orange .cc-shield.s1{width:7.75rem;left:50%;transform:translateX(-50%);z-index:2}
@@ -137,9 +142,15 @@
   .foundry-result .fb.canyon-orange .cc-in small{font-size:.58rem;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .foundry-result .fb.canyon-orange .cc-in .st{font-style:normal;font-size:.58rem;opacity:.9}
   .foundry-result .fb.canyon-orange .cc-in strong{font-size:.72rem;font-weight:800;margin-top:.15rem}
-  .foundry-result .fb.canyon-orange .cc-podium-space{height:4.375rem}`;
+  .foundry-result .fb.canyon-orange .cc-podium-space{height:2.875rem}`;
   document.head.appendChild(st);
   // Only the Canyon panel on the page.
-  for (const other of Array.from(document.querySelectorAll('.latest-panel'))) if (other !== panel) other.style.display = 'none';
+  if (!all) { for (const other of Array.from(document.querySelectorAll('.latest-panel'))) if (other !== panel) other.style.display = 'none'; }
+  else {
+    // Legion 2: the same mail again, only to show two legions side by side (there is no second Canyon result).
+    const legion1 = panel.querySelector('.foundry-legion');
+    const legion2 = legion1.cloneNode(true); legion1.after(legion2);
+    const label2 = legion2.querySelector('.legion-label'); if (label2) label2.textContent = 'Legion 2';
+  }
   window.dispatchEvent(new Event('resize'));
 })();
