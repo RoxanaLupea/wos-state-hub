@@ -850,19 +850,22 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
       if (historyOf === 'foundry' && last && last[0].row.event_date === one.row.event_date) last.push(one);
       else days.push([one]);
     }
+    // Each legion its own panel in date order, so no column stays empty; the date is written once over a day's two
+    // legions when they share a row, and over both when the second goes to the next row (her, 14 Dec 03:57). The row
+    // order and the date are set by layOutResultPanels (data-in-order, data-day-part).
     const panels = days.map(day => {
       const date = shortDayYearText(dayFromText(String(day[0].row.event_date)));
       if (historyOf !== 'foundry') return panel(historyOf, date, cardOf(historyOf, day[0]), '', false, false);
-      const pair = '<div class="foundry-pair">' + day.map(one =>
-        `<div class="foundry-legion"><span class="legion-label">Legion ${escapeForPage(legionOf(one))}</span>${cardOf(historyOf, one)}</div>`).join('') + '</div>';
-      // Every day two columns wide, a day with one legion too (its card on the left), so the days stay in date order.
-      return panel(historyOf, date, pair, '', false, false).replace('<div class="latest-panel', '<div data-span="2" class="latest-panel');
+      return day.map((one, index) => panel(historyOf, date,
+        `<div class="foundry-legion"><span class="legion-label">Legion ${escapeForPage(legionOf(one))}</span>${cardOf(historyOf, one)}</div>`,
+        '', false, false).replace('<div class="latest-panel',
+        `<div${day.length > 1 ? ` data-day-part="${index ? 'second' : 'first'}"` : ''} class="latest-panel`)).join('');
     }).join('');
     latest = `<div class="result-history"><div class="result-history-top"><button type="button" class="day-back result-back" data-result-history="">` +
       `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"` +
       ` stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>` +
       `${head(historyOf, eventTypeName(historyOf), '')}</div>` +
-      (panels ? `<div class="latest-panels" data-result-panels>${panels}</div>` : '<p class="work-empty">Nothing is recorded yet.</p>') + '</div>';
+      (panels ? `<div class="latest-panels" data-result-panels data-in-order>${panels}</div>` : '<p class="work-empty">Nothing is recorded yet.</p>') + '</div>';
   } else {
     // Every event's latest result, in her order (Foundry, Canyon, Showdown, ...; an event without one is left out and the
     // next moves up), as panels of one width that fill the page: the first row in order, then each next one under the

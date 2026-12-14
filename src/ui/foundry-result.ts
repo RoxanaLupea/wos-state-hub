@@ -269,6 +269,7 @@ export function layOutResultPanels(root: ParentNode): void {
       panel.classList.toggle('narrowed', span < (Number(panel.dataset.span) || 1));
     }
     drawFoundryResults(box);
+    if (box.hasAttribute('data-in-order')) { layOutInOrder(box, panels, columns, panelWidth, gap); continue; }
     const heights = new Array<number>(columns).fill(0);
     let nextColumn = 0, lastColumn = 0;
     panels.forEach(panel => {
@@ -294,6 +295,29 @@ export function layOutResultPanels(root: ParentNode): void {
     });
     box.style.height = Math.max(0, Math.max(...heights) - gap) + 'px';
   }
+}
+
+// An event's history: the panels in date order, row by row. A Foundry day's two legions (data-day-part) carry their date
+// once, over both, when they share a row, and each its own when the second goes to the next row (her, 14 Dec 03:57).
+function layOutInOrder(box: HTMLElement, panels: HTMLElement[], columns: number, panelWidth: number, gap: number): void {
+  let rowTop = 0, rowBottom = 0, column = 0, firstColumn = -1;
+  for (const panel of panels) {
+    if (column === columns) { column = 0; rowTop = rowBottom; }
+    const head = panel.querySelector<HTMLElement>(':scope > .history-head');
+    if (head) { head.style.width = ''; head.style.visibility = ''; }
+    const part = panel.dataset.dayPart;
+    if (part === 'first') firstColumn = column;
+    if (part === 'second' && head && column === firstColumn + 1) {
+      head.style.visibility = 'hidden';
+      const firstHead = panel.previousElementSibling?.querySelector<HTMLElement>(':scope > .history-head');
+      if (firstHead) firstHead.style.width = 2 * panelWidth + gap + 'px';
+    }
+    panel.style.left = column * (panelWidth + gap) + 'px';
+    panel.style.top = rowTop + 'px';
+    rowBottom = Math.max(rowBottom, rowTop + panel.offsetHeight + gap);
+    column++;
+  }
+  box.style.height = Math.max(0, rowBottom - gap) + 'px';
 }
 
 function roundedPath(points: number[][], radii: number[]): string {
