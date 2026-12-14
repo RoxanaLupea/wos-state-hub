@@ -206,7 +206,9 @@ function rankingSection(options: ChampionshipDrawOptions): string {
 // Her card inside the battle banner's shape (her, 14 Dec 02:36): the V cut kept, one piece going from blue to red, the
 // rank badge where Victory sits (the place written out from 4th down).
 function championshipCard(rank: number | null, inside: string, under: string): string {
-  const verdict = rank && rank <= 3 ? `<img class="verdict-art ac-verdict-badge" src="${imageUrl('ranks/rank-' + rank)}" alt="${ordinal(rank)}">`
+  // The badge on her silver banner with its snowflake, the same kind as Victory and Defeat (her, 14 Dec 03:19).
+  const verdict = rank && rank <= 3 ? `<span class="ac-verdict"><img class="verdict-art" src="${imageUrl('results/rank-banner')}" alt="">` +
+    `<img class="ac-verdict-badge" src="${imageUrl('ranks/rank-' + rank)}" alt="${ordinal(rank)}"></span>`
     : rank ? `<b>${ordinal(rank)}</b>` : '';
   return '<div class="foundry-result ac-banner">' + battleBanner({
     className: ' blend', verdictHtml: verdict, oursHtml: '', theirsHtml: '', icon: '', ourTotalHtml: '', theirTotalHtml: '', rowsHtml: inside

@@ -80,5 +80,7 @@ button.ac-lane::after { content: ''; position: absolute; inset: -9px 0; }
 .event-page[data-event-type="alliance-championship"] .tab-page .ac-banner details.fb-members > summary { pointer-events: auto; cursor: pointer; }
 .event-page[data-event-type="alliance-championship"] .tab-page .ac-banner details.fb-members > summary::after { display: block; }
 .foundry-result.ac-banner details.ac-ranking-fold > .ac-rank { margin-left: 0; margin-right: 0; padding: 0.25rem 0 0; }
-/* The rank badge no bigger than Victory and Defeat (her, 14 Dec 03:01); no shine behind it (03:05). */
-.foundry-result.ac-banner .fb .verdict-art.ac-verdict-badge { height: calc(var(--w) * 0.15); margin-top: calc(var(--w) * 0.02); }
+/* The rank badge no bigger than Victory and Defeat (her, 14 Dec 03:01), on her silver snowflake banner (03:19). */
+.foundry-result.ac-banner .fb .ac-verdict { position: relative; display: block; }
+.foundry-result.ac-banner .fb .ac-verdict-badge { position: absolute; left: 50%; top: 50%; height: calc(var(--w) * 0.15); width: auto;
+  transform: translate(-50%, -50%); filter: drop-shadow(0 0.125rem 0.25rem rgba(0,0,0,.35)); }
