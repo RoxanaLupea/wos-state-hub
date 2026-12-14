@@ -3,6 +3,10 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+- Released 14 Dec 02:57 (all preview work since 13 Dec 17:15): results cards (Foundry, Showdown, Winter Siege,
+  Championship), My alliance › Results with history, lists scrolling on the PC, 1000-row reading. The State of Power
+  banner draft went live with it (she has not designed it).
+
 ## In order (her, 12 Dec)
 
 0. Results from her screenshots (13 Dec): Foundry Legion 1 DVL saved (results 5). Alliance Showdown banner like
