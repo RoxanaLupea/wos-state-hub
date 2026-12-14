@@ -197,7 +197,7 @@ function rankingSection(options: ChampionshipDrawOptions): string {
   if (!editing) {
     // Opened and closed the same way as Foundry's Members (her, 14 Dec 02:46: "Members and details should be the same").
     return `<details class="points-list fb-members ac-ranking-fold"><summary><span class="fb-members-title">Ranking details</span>` +
-      `<span class="count">${rows.length}</span></summary><div class="ac-rank">${head}${body}</div></details>`;
+      `<span class="count"></span></summary><div class="ac-rank">${head}${body}</div></details>`;
   }
   return '<section class="svs-part ac-ranking-part"><h3 class="panel-title part-title">Group ranking' +
     `<b></b></h3><div class="ac-rank editing">${head}${body}</div></section>`;
