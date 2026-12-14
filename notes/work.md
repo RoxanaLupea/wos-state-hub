@@ -12,6 +12,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Released 14 Dec 06:31 (her "push this one too"): phone sign-in card on the edges with its own inside space again (the
   phone grid of 12 Dec 20:20 had taken both away; she saw it 06:23).
 - Released 14 Dec 06:34 (her "Yes"): result cards read only players' pictures. Preview and live the same again.
+- On the preview (14 Dec 06:48): on the phone a result panel keeps the computer's width (310 px), centred (her, 06:46).
+  Results players matched to IDs: rule in standards/results.md; 18 old MVP entries match exactly, wait for her yes.
 - Released 14 Dec 02:57 (all preview work since 13 Dec 17:15): results cards (Foundry, Showdown, Winter Siege,
   Championship), My alliance › Results with history, lists scrolling on the PC, 1000-row reading. The State of Power
   banner draft went live with it (she has not designed it); taken off on the preview 14 Dec 04:50 (her: "nothing
