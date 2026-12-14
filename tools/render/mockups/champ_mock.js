@@ -31,8 +31,9 @@
   .foundry-result .fb.champ-podium .cc-in .st{font-style:normal;font-size:.58rem;opacity:.9}
   .foundry-result .fb.champ-podium .cc-in strong{font-size:.72rem;font-weight:800;margin-top:.15rem}
   
-  .foundry-result .fb.champ-podium .cc-podium-space{height:68px}
-  .foundry-result .fb.champ-podium .ac-round{padding-top:.2rem;padding-bottom:.2rem}
+  .foundry-result .fb.champ-podium .cc-podium-space{height:51px}
+  .foundry-result .fb.champ-podium .ac-rounds-part > .part-title{text-align:center;justify-content:center;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .foundry-result .fb.champ-podium .ac-round{padding-top:.3rem;padding-bottom:.3rem}
   .foundry-result .fb.champ-podium .ac-rounds-title, .foundry-result .fb.champ-podium .rounds-title{margin-top:0}`;
   document.head.appendChild(st);
   window.dispatchEvent(new Event('resize'));
