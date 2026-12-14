@@ -821,8 +821,9 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
   // Every panel has a title, the legion at its right for Foundry, so every card starts at the same height (her, 13 Dec
   // 19:37: "something that I could put on the right of Foundry Battle ... Legion 1 or Legion 2").
   // A panel that opens its history has a go-to arrow after its name (her, 14 Dec 03:33).
-  const GO_TO = '<svg class="go-to" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"' +
-    ' stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  // Drawn as a link (her, 14 Dec 03:35: "more like a link"): a box with an arrow going out of it.
+  const GO_TO = '<svg class="go-to" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"' +
+    ' stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
   const head = (eventTypeId: string, title: string, beside: string, goes = false) =>
     `<div class="history-head">${eventBadge(eventTypeId, 'small')}<h2>${escapeForPage(title)}</h2>${goes ? GO_TO : ''}` +
     `${beside ? `<span class="head-beside">${escapeForPage(beside)}</span>` : ''}</div>`;
