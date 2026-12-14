@@ -141,7 +141,7 @@ export function showdownResult(view: ShowdownResultView): string {
     const dayMvps = days.map(({ day }) =>
       mvpCell('Day ' + day, writtenPlayer(detail('mvp' + day), detail('mvp' + day + '_id'), detail('mvp' + day + '_avatar')))).join('');
     // The event's MVP: one band on the banner, a small picture and the name, as the game's card (her, 13 Dec: "only 1 line
-    // with a small pic when we only have one mvp"; "keep the band from the short card"). The days' MVPs: one row below.
+    // with a small pic when we only have one mvp"; "keep the band from the short card"). The days' MVPs: one row under it.
     const oneLine = battleMvp ? `<div class="fb-row sd-one-mvp"><b>MVP</b><span class="pic">${pictureOf(battleMvp.avatar, battleMvp.name)}</span>` +
       `<span class="name">${battleMvp.alliance ? `[${escapeForPage(battleMvp.alliance)}]` : ''}${escapeForPage(battleMvp.name)}</span></div>` : '';
     const cells = dayMvps;
@@ -152,8 +152,9 @@ export function showdownResult(view: ShowdownResultView): string {
       oursHtml: `<b><i class="st">#${view.ourState}</i> ${escapeForPage(view.ourTag)}</b><small>${escapeForPage(view.ourName)}</small>`,
       theirsHtml: `<b>${view.opponentTag ? `${escapeForPage(view.opponentTag)} ` : ''}${view.opponentState ? '<i class="st">#' + escapeForPage(view.opponentState) + '</i>' : ''}</b>` +
         `<small>${escapeForPage(detail('opponent_name'))}</small>`,
-      icon: horn, ourTotalHtml: String(ours), theirTotalHtml: String(theirs), rowsHtml: dayRows + oneLine
-    }) + (cells ? `<div class="fb-mvps">${cells}</div>` : '') + '</div>';
+      icon: horn, ourTotalHtml: String(ours), theirTotalHtml: String(theirs), // The days' MVPs inside the card, under the MVP band, as Foundry's (her, 14 Dec 18:37).
+      rowsHtml: dayRows + oneLine + (cells ? `<div class="fb-mvps">${cells}</div>` : '')
+    }) + '</div>';
   }
   const body = `<div class="sd editing">${head}<div class="sd-days">${items}</div>${kept}</div>`;
   if (!editing) return body;
