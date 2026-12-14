@@ -30,8 +30,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
    golden shine behind it, no Group ranking line (03:01-03:03). On the preview. On My alliance › Results
    after Winter Siege (place not said by her), with its history.
    Arrangement (her, 14 Dec 03:29, preview): Foundry once over both legions (2 columns, legion in the card's corner),
-   Showdown with Winter Siege under it in the 3rd column, Championship after; each opens its history. Titles: she asked
-   for proposals (A title case white, B small capitals with a line, C chip); waits on her pick.
+   Showdown with Winter Siege under it in the 3rd column, Championship after; each opens its history. Titles: her pick A
+   (14 Dec 03:33): as written, white, centred, go-to arrow; legions white just above their cards on the left.
    Panel width: 5 a row on her laptop, 6 on her monitor (her, 14 Dec 00:41); least width 310 px.
    On My alliance › Results now: Foundry (both legions), Showdown, Winter Siege. Not approved yet (waits on her): Foundry long (MVPs in the card) and short (totals, members count, one
    MVP), State of Power card: goes on the State page, to be talked about later (her, 14 Dec 00:11); parked.
