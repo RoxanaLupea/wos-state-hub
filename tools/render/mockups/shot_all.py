@@ -31,7 +31,7 @@ with sync_playwright() as p:
     h = pg.evaluate("Math.max(...Array.from(document.querySelectorAll('.latest-panel')).map(e=>e.getBoundingClientRect().bottom))")
     pg.set_viewport_size({'width': W, 'height': int(h)+40}); pg.wait_for_timeout(1200)
     pg.evaluate(open('/tmp/work/canyon_patch.js').read()); pg.wait_for_timeout(300)
-    print('cards', pg.evaluate("Array.from(document.querySelectorAll('.latest-panel[data-result-history=foundry] .fb, .latest-panel[data-result-history=canyon] .fb')).map(f=>{const s=f.querySelector('svg.art');const r=s.getBoundingClientRect();const b=s.querySelector('path').getBBox();const a=f.querySelector('.verdict img, .cc-shield.s1 img').getBoundingClientRect();return Math.round(r.top+b.y)+'-'+Math.round(r.top+b.y+b.height)+' art '+Math.round(a.top)})"))
+    print('cards', pg.evaluate("Array.from(document.querySelectorAll('.latest-panel .fb')).map(f=>{const s=f.querySelector('svg.art');const r=s.getBoundingClientRect();const b=s.querySelector('path').getBBox();const a=f.querySelector('.verdict img, .cc-shield.s1 img').getBoundingClientRect();return Math.round(r.top+b.y)+'-'+Math.round(r.top+b.y+b.height)+' art '+Math.round(a.top)})"))
     print('boxes', pg.evaluate("Array.from(document.querySelectorAll('.latest-panel')).map(e=>{const r=e.getBoundingClientRect();return [e.dataset.resultHistory,Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)]})"))
     print('panels', pg.evaluate("Array.from(document.querySelectorAll('.latest-panel')).map(e=>e.dataset.resultHistory+' '+Math.round(e.getBoundingClientRect().left)+','+Math.round(e.getBoundingClientRect().top))"))
     pg.screenshot(path=out)
