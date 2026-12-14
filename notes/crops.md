@@ -324,3 +324,4 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
   Showdown Star Rating. Kept for later: siege-star (Winter Siege stars remaining); siege-power (the fist) also for the player's power, used on the profile, win (the
   winning side's mark, "we might not use that"), vs-blue (not used for now); siege-gear (her gear picture, Winter Siege tier gears, kept for the tier). defeat.png: the dark streak tails outside
   the band made see-through.
+- 14 Dec: public/images/results/rank-banner.png from her picture (screenshots branch her-pictures/rank-banner.jpg), cut from its black page with cut-on-white.py (--clear for specks near the right sparkles, one dark speck cleared by colour); the Championship's rank badge sits on it.
