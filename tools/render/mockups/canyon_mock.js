@@ -17,6 +17,9 @@
   // shield (her, 12:04-12:07).
   const order = [places[1], places[0], places[2]];
   fb.querySelector('.sides').outerHTML = '<div class="cc-podium-space"></div>';
+  // Legion on the card, under the podium (her, 16:38).
+  const legionLabel = panel.querySelector('.foundry-legion > .legion-label');
+  if (legionLabel) fb.querySelector('.cc-podium-space').after(legionLabel);
   fb.querySelector('.verdict').innerHTML = '<div class="cc-shields">' + order.map(p =>
     `<div class="cc-shield s${p[0]}${p[5]?' ours':''}"><img src="./images/results/podium-${p[0]}.webp" alt="${p[0]}">` +
     `<div class="cc-in"><b>${p[2]}</b><small>${p[3]}</small><i class="st">${p[1]}</i><strong>${p[4]}</strong></div></div>`).join('') + '</div>';
@@ -81,7 +84,7 @@
   .foundry-result .fb-sub-card.canyon-orange .fb-members-title,.foundry-result .fb-sub-card.canyon-orange .points-list summary::after{color:#FFE1C2;border-color:#FFE1C2}
   .foundry-result .fb-sub-card.canyon-orange .count,.foundry-result .fb-sub-card.canyon-orange .fb-member{color:#fff}
   .foundry-result .fb-sub-card.canyon-orange .fb-member{display:grid;grid-template-columns:1.5rem 1fr auto;gap:.5rem;padding:.2rem .25rem}
-  .latest-panel[data-result-history=canyon] .legion-label{color:#FFE1C2;transform:translateY(-2.5rem)}
+  .latest-panel[data-result-history=canyon] .fb .legion-label{position:static;display:block;transform:none;color:#FFFFFF !important;margin:.375rem .875rem .375rem}
   .latest-panel[data-result-history=canyon] .foundry-legion{margin-top:1.5rem}`;
   st.textContent += `
   /* Darker behind each element; the stats two by two, tighter (her, 12:22). */
