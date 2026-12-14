@@ -168,3 +168,4 @@ and Alliance requests as three cards on one page.
   to a channel too.
 - 14 Dec 18:21: opponent's score box mirrors ours (number then picture) on Foundry, Showdown, Winter Siege: on the preview. Mockups (not code): Showdown azure #2673B7→#175796, Winter Siege cobalt #4463C3→#3048A6 from their logos, short cards' bottom corners 30, Winter Siege without VS, castle 8rem, white numbers.
 - 14 Dec 18:37: Showdown's day MVPs inside the card: on the preview.
+- 14 Dec 19:46-19:50: calendar colours on the preview: Showdown #2673B7/#175796 and Winter Siege #4463C3/#3048A6 (logo blues, logoColors), Championship #3E60A8/#BE3C2E with logoColors (blue, purple, red). Mockups: Canyon card ends in #E8B85A; calendar cards 19.375rem on the phone, min(22.875rem, panel - 2.45rem) on a computer.
