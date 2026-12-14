@@ -249,8 +249,19 @@ function membersFold(view: FoundryResultView): string {
 // The banner's glass halves and its sizes depend on its width, so they are drawn once the page is
 // laid out (and again when the window changes size), from the measurements of the game's own screen.
 let bannerCount = 0;
+// All the banners at once, in steps that first read the page and then write it, so the page is measured a few times
+// instead of several times per banner (a history of 100 cards opened slowly, her 14 Dec 04:34).
 export function drawFoundryResults(root: ParentNode): void {
-  for (const banner of Array.from(root.querySelectorAll<HTMLElement>('.foundry-result .fb'))) drawBanner(banner);
+  const banners = Array.from(root.querySelectorAll<HTMLElement>('.foundry-result .fb'));
+  const widths = banners.map(banner => banner.clientWidth);
+  banners.forEach((banner, index) => { if (widths[index]) startBanner(banner, widths[index]); });
+  const measured = banners.map((banner, index) => widths[index] ? measureBanner(banner, widths[index]) : null);
+  banners.forEach((banner, index) => { const one = measured[index]; if (one) drawBanner(banner, one); });
+  const slants = banners.map((banner, index) => measured[index] ? measureVs(banner, measured[index] as BannerSize) : null);
+  banners.forEach((banner, index) => {
+    const vs = banner.querySelector<HTMLElement>('.vs');
+    if (vs && slants[index]) vs.style.transform = slants[index] as string;
+  });
 }
 
 // My alliance · Results: the panels share one width, the most that fit across the page at no less than a phone card's
@@ -379,14 +390,19 @@ function roundedPath(points: number[][], radii: number[]): string {
   return path + 'Z';
 }
 
-function drawBanner(banner: HTMLElement): void {
-  const width = banner.clientWidth;
-  if (!width) return;
+interface BannerSize { width: number; above: number; contentBottom: number; lastLine: HTMLElement | null; lastLineEnd: number; short: boolean }
+
+function startBanner(banner: HTMLElement, width: number): void {
   banner.style.setProperty('--w', width + 'px');
   banner.style.height = '';
   banner.style.marginBottom = '';
   const above = width * 0.16;                       // room above the halves for Victory (her picture, 0.19 tall, overlaps them a little)
   banner.style.paddingTop = (above + width * 0.035) + 'px';
+  const vs = banner.querySelector<HTMLElement>('.vs');
+  if (vs) vs.style.transform = '';
+}
+
+function measureBanner(banner: HTMLElement, width: number): BannerSize {
   // Measured from the content (the rows' bottom), never from the art drawn last time.
   const rows = banner.querySelector<HTMLElement>('.rows');
   const contentBottom = rows ? rows.offsetTop + rows.offsetHeight : banner.scrollHeight;
@@ -395,13 +411,19 @@ function drawBanner(banner: HTMLElement): void {
   // Foundry's full card ends with its MVPs the same way (her, 13 Dec: "the card ends with MVPs").
   const short = banner.classList.contains('no-rows');
   const lastLine = short ? banner.querySelector<HTMLElement>('.sd-one-mvp, .fb-mvps, .fb-end-line') : banner.querySelector<HTMLElement>('.rows .fb-mvps');
+  const lastLineEnd = lastLine ? lastLine.offsetTop + lastLine.offsetHeight * 0.6 : 0;
+  return { width, above: width * 0.16, contentBottom, lastLine, lastLineEnd, short };
+}
+
+function drawBanner(banner: HTMLElement, size: BannerSize): void {
+  const { width, above, contentBottom, lastLine, lastLineEnd, short } = size;
   // A card with a list at its end (the Championship's Ranking details, Foundry's Members) ends just after it: no fade,
   // no room below (her, 14 Dec 02:46-02:49).
   // Foundry's, Showdown's and the Championship's cards (class ends) stop just after their last line (her, 14 Dec 02:46-03:01).
   const ends = banner.classList.contains('blend') || banner.classList.contains('ends');
   const below = lastLine || short || ends ? 0 : width * 0.30;
   const height = contentBottom + below + (ends ? 12 : 0);
-  const fadeEnd = lastLine ? lastLine.offsetTop + lastLine.offsetHeight * 0.6 : height;
+  const fadeEnd = lastLine ? lastLineEnd : height;
   const fadeStart = fadeEnd - width * 0.42;
   banner.style.height = height + 'px';
   banner.style.marginBottom = -below + 'px';
@@ -437,17 +459,19 @@ function drawBanner(banner: HTMLElement): void {
     ${['fb-shade', '', 'fb-sheen', 'fb-light', 'fb-streak'].map(fill => fill
       ? `<rect x="0" y="${top}" width="${width}" height="${height - top}" fill="url(#${fill}-${uid})" clip-path="url(#fb-both-${uid})"/>`
       : `<rect x="0" y="${top}" width="${width}" height="${height - top}" fill="#fff" filter="url(#fb-grain-${uid})" clip-path="url(#fb-both-${uid})"/>`).join('')}</g>`;
-  // VS is slanted: its letters, not its box, sit on the seam.
-  const vs = banner.querySelector<HTMLElement>('.vs');
-  if (vs) {
-    vs.style.transform = '';
-    const range = document.createRange();
-    range.selectNodeContents(vs);
-    const ink = range.getBoundingClientRect(), box = banner.getBoundingClientRect();
-    // Her VS picture stays under the V cut, never over it (her, 13 Dec).
-    const below = vs.querySelector('img') ? Math.max(0, top + dip + width * 0.012 - (ink.top - box.top)) : 0;
-    vs.style.transform = `translate(${(middle - (ink.left + ink.width / 2 - box.left)).toFixed(1)}px, ${below.toFixed(1)}px)`;
-  }
   const verdict = banner.querySelector<HTMLElement>('.verdict');
   if (verdict) verdict.style.top = (verdict.querySelector('.verdict-art') ? -2 : top - width * 0.125) + 'px';
+}
+
+// VS is slanted: its letters, not its box, sit on the seam.
+function measureVs(banner: HTMLElement, size: BannerSize): string | null {
+  const vs = banner.querySelector<HTMLElement>('.vs');
+  if (!vs) return null;
+  const width = size.width, middle = width / 2, top = size.above, dip = width * 0.075;
+  const range = document.createRange();
+  range.selectNodeContents(vs);
+  const ink = range.getBoundingClientRect(), box = banner.getBoundingClientRect();
+  // Her VS picture stays under the V cut, never over it (her, 13 Dec).
+  const below = vs.querySelector('img') ? Math.max(0, top + dip + width * 0.012 - (ink.top - box.top)) : 0;
+  return `translate(${(middle - (ink.left + ink.width / 2 - box.left)).toFixed(1)}px, ${below.toFixed(1)}px)`;
 }

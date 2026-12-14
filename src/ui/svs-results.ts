@@ -10,8 +10,6 @@ import { imageUrl } from './event-icon.ts';
 import { allianceByTag } from '../data/alliances.ts';
 import { pageButton } from './edit-forms.ts';
 import { playerSearchField } from './player-search.ts';
-import { battleBanner, verdictArt } from './foundry-result.ts';
-import { pictureOf } from './player-profile.ts';
 
 export type Outcome = 'win' | 'loss' | 'draw' | '';
 export type Side = 'ours' | 'theirs';
@@ -70,37 +68,11 @@ export function historyLink(historyId = 'svs-history'): string {
 
 export function svsResult(options: SvsResultOptions): string {
   const { run, part } = options;
-  if (part === 'whole') return svsBanner(options);
   const parts = [statesHead(options)];
   if (part !== 'battle') parts.push(preparationPart(options));
   if (part !== 'preparation') parts.push(battlePart(run));
+  if (part === 'whole') parts.push(stateOfPowerPart(run));
   return '<div class="svs-result">' + parts.join('') + historyLink() + '</div>';
-}
-
-// The whole SvS as the battle banner (her, 13 Dec: "for State of Power we do" need a card): Victory or Defeat, the two
-// states, Preparation's totals, a row per preparation day, then the castle's holds on the side that held it, and the
-// president on a band at the end, as Showdown's MVP.
-function svsBanner(options: SvsResultOptions): string {
-  const { run } = options;
-  const won = run.result === 'win', lost = run.result === 'loss';
-  const dayRows = run.points ? run.points.days.map(([ourDay, theirDay], index) =>
-    `<div class="fb-row"><span>${shortPoints(ourDay)}</span><em>${escapeForPage(options.dayNameOf(index + 1))}</em><span>${shortPoints(theirDay)}</span></div>`).join('') : '';
-  const holdRows = run.holds.map(hold =>
-    `<div class="fb-row svs-hold-row"><span>${hold.side === 'ours' ? holdTime(hold.seconds) : ''}</span>` +
-    `<em><span class="fort-spot-tag svs-pill ${hold.side}">${escapeForPage(hold.tag)}</span></em>` +
-    `<span>${hold.side === 'theirs' ? holdTime(hold.seconds) : ''}</span></div>`).join('');
-  const isSupreme = !!run.preparation && run.preparation === run.battle;
-  const president = run.president ? `<div class="fb-row sd-one-mvp"><b>${isSupreme ? 'Supreme President' : 'President'}</b>` +
-    `<span class="pic">${pictureOf(run.president.avatar ?? null, run.president.name)}</span>` +
-    `<span class="name">[${escapeForPage(run.president.tag)}]${escapeForPage(run.president.name)}</span></div>` : '';
-  const rows = dayRows + holdRows + president;
-  return '<div class="svs-result"><div class="foundry-result showdown-banner svs-banner">' + battleBanner({
-    className: `${won ? ' won' : lost ? ' lost' : ''}${dayRows || holdRows ? '' : ' no-rows'}`, verdictHtml: verdictArt(won, lost),
-    oursHtml: `<b>#${options.ourState}</b>`,
-    theirsHtml: `<b>${run.opponentState ? `#${run.opponentState}` : ''}</b>`,
-    icon: '', ourTotalHtml: run.points ? shortPoints(run.points.ours) : '', theirTotalHtml: run.points ? shortPoints(run.points.theirs) : '',
-    rowsHtml: rows
-  }) + '</div>' + historyLink() + '</div>';
 }
 
 // Preparation's totals in full, as the game writes them: 11,028,870,560.
@@ -189,6 +161,23 @@ function battlePart(run: SvsRun): string {
     '</div>').join('');
   return '<section class="svs-part battle">' + partTitle('Battle', run.battle) +
     (rows ? `<div class="svs-holds">${rows}</div>` : '') + '</section>';
+}
+
+// The president is always known from our castle records: when we win both parts ours
+// becomes Supreme President; when they win both, their invader does; otherwise we keep
+// our own President.
+function stateOfPowerPart(run: SvsRun): string {
+  if (!run.result && !run.president) return '';
+  let president = '';
+  if (run.president) {
+    const isSupreme = !!run.preparation && run.preparation === run.battle;
+    const side: Side = run.preparation === 'loss' && run.battle === 'loss' ? 'theirs' : 'ours';
+    const title = isSupreme ? 'Supreme President' : 'President';
+    president = '<div class="svs-president">' +
+      `<img src="${imageUrl(isSupreme ? 'supreme-president' : 'president')}" alt="${title}" title="${title}">` +
+      `<span class="${side}">[${escapeForPage(run.president.tag)}]${escapeForPage(run.president.name)}</span></div>`;
+  }
+  return '<section class="svs-part state-of-power">' + partTitle('State of Power', run.result) + president + '</section>';
 }
 
 // ---------------------------------------------------------------------------
