@@ -42,6 +42,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
    with Winter Siege under it after.
    History (14 Dec 04:14, preview): two short cards take one full card's height, the second ending with it, so
    rows line up at the bottom.
+   14 Dec 04:27 (preview): Members opens fast on the history (places again, no redraw of every card: 709 to 22 ms in
+   the render); MVP and member pictures read from game_players by ID when the result has none.
    Panel width: 5 a row on her laptop, 6 on her monitor (her, 14 Dec 00:41); least width 310 px.
    On My alliance › Results now: Foundry (both legions), Showdown, Winter Siege. Not approved yet (waits on her): Foundry long (MVPs in the card) and short (totals, members count, one
    MVP), State of Power card: goes on the State page, to be talked about later (her, 14 Dec 00:11); parked.
