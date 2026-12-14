@@ -8,6 +8,7 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   banner draft went live with it (she has not designed it).
 - Released 14 Dec 04:06 (her "push it on main"): everything on the preview since 02:57 (Results arrangement and titles,
   Championship card with rank banner, sub-cards, card endings, event history pages).
+- Released 14 Dec 04:22 (her "push it"): Winter Siege card ending, Championship third, history rows aligned.
 
 ## In order (her, 12 Dec)
 
