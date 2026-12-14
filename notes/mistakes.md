@@ -151,3 +151,6 @@ Mistakes: 50
 72. Put a count of results on the history page's title; she never asked for it (14 Dec 00:31; removed 03:44).
 73. Release 04:22: merged a stale origin/preview (fetched without a refspec), so the first push published nothing new; caught before telling her and merged again (14 Dec 04:25).
 74. The State of Power banner draft (never approved) replaced the SvS results and went live with the 02:57 release; asked twice instead of taking it off (14 Dec 02:57-04:47).
+- 14 Dec 12:04, Canyon podium mockup: kept the stems under the shields though she said "cut only the shell, not the
+  support"; set the three shields far apart instead of close as in the game; put each alliance's information under its
+  shield instead of inside it. She will cut the shields herself.
