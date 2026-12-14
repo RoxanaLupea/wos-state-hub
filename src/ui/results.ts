@@ -846,7 +846,7 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
     latest = `<div class="result-history"><div class="result-history-top"><button type="button" class="day-back result-back" data-result-history="">` +
       `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"` +
       ` stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>` +
-      `${head(historyOf, eventTypeName(historyOf), runs.length + (runs.length === 1 ? ' result' : ' results'))}</div>` +
+      `${head(historyOf, eventTypeName(historyOf), '')}</div>` +
       (panels ? `<div class="latest-panels" data-result-panels>${panels}</div>` : '<p class="work-empty">Nothing is recorded yet.</p>') + '</div>';
   } else {
     // Every event's latest result, in her order (Foundry, Canyon, Showdown, ...; an event without one is left out and the
