@@ -25,7 +25,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
    the rounds (WIN on the winner's side, lane bars), then Ranking details that open and close; inside the banner's V shape going blue to red, the rank badge where
    Victory sits (her, 14 Dec 02:36; not approved yet). Ends just after Ranking details, which fold
    like Foundry's Members; no fade (02:46). KO points written as millions, 41.9M (02:46).
-   Foundry: Members inside the card at its end, the card ends after them, no fade (her, 14 Dec 02:46-02:49). On My alliance › Results
+   Cards end just after their last line, no fade: Foundry, Showdown, Championship. Members and Ranking details are
+   cards of their own under the main card, one piece blue to red (her, 14 Dec 03:01). Championship: rank badge smaller,
+   golden shine behind it, no Group ranking line (03:01-03:03). On the preview. On My alliance › Results
    after Winter Siege (place not said by her), with its history.
    Panel width: 5 a row on her laptop, 6 on her monitor (her, 14 Dec 00:41); least width 310 px.
    On My alliance › Results now: Foundry (both legions), Showdown, Winter Siege. Not approved yet (waits on her): Foundry long (MVPs in the card) and short (totals, members count, one
