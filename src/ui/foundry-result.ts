@@ -77,7 +77,7 @@ export function foundryResult(view: FoundryResultView): string {
   const theirs = editing
     ? `<b class="fb-pair">${value('opponent_alliance', view.opponentTag, false, 'Tag')}${value('opponent_state', view.opponentState, false, 'State')}</b>` +
       `<small>${value('detail_opponent_name', detail('opponent_name'), true, 'Alliance name')}</small>`
-    : `<b>${view.opponentTag ? `[${escapeForPage(view.opponentTag)}] ` : ''}${view.opponentState ? '<i class="st">#' + escapeForPage(view.opponentState) + '</i>' : ''}</b>` +
+    : `<b>${view.opponentTag ? `${escapeForPage(view.opponentTag)} ` : ''}${view.opponentState ? '<i class="st">#' + escapeForPage(view.opponentState) + '</i>' : ''}</b>` +
       `<small>${escapeForPage(detail('opponent_name'))}</small>`;
 
   const rows = FOUNDRY_RESULT_ROWS.map(([ours, label, theirsKey]) =>
@@ -122,7 +122,7 @@ export function foundryResult(view: FoundryResultView): string {
   const hasMvps = editing || FOUNDRY_MVPS.some(([, nameKey]) => detail(nameKey));
   const banner = battleBanner({
     className: `${won ? ' won' : lost ? ' lost' : ''}${editing ? ' editing' : ''}${hasRows ? '' : ' no-rows'} ends foundry-green`, verdictHtml: verdict,
-    oursHtml: `<b><i class="st">#${view.ourState}</i> [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small>`, theirsHtml: theirs,
+    oursHtml: `<b><i class="st">#${view.ourState}</i> ${escapeForPage(view.ourTag)}</b><small>${escapeForPage(view.ourName)}</small>`, theirsHtml: theirs,
     icon: BULLET, ourTotalHtml: value('detail_our_points', detail('our_points')), theirTotalHtml: value('detail_their_points', detail('their_points')),
     rowsHtml: (hasRows ? rows : '') + (hasRows ? '' : battleMvpBand(detail, view.ourTag)) + (hasMvps ? `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${mvps}</div>` : '')
   });

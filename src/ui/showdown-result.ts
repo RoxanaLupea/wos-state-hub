@@ -149,8 +149,8 @@ export function showdownResult(view: ShowdownResultView): string {
     return '<div class="foundry-result showdown-banner">' + battleBanner({
       // Ends just after its last line, as Foundry's and the Championship's (her, 14 Dec 03:01).
       className: `${won ? ' won' : lost ? ' lost' : ''}${dayRows ? '' : ' no-rows'} ends`, verdictHtml: verdictArt(won, lost),
-      oursHtml: `<b><i class="st">#${view.ourState}</i> [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small>`,
-      theirsHtml: `<b>${view.opponentTag ? `[${escapeForPage(view.opponentTag)}] ` : ''}${view.opponentState ? '<i class="st">#' + escapeForPage(view.opponentState) + '</i>' : ''}</b>` +
+      oursHtml: `<b><i class="st">#${view.ourState}</i> ${escapeForPage(view.ourTag)}</b><small>${escapeForPage(view.ourName)}</small>`,
+      theirsHtml: `<b>${view.opponentTag ? `${escapeForPage(view.opponentTag)} ` : ''}${view.opponentState ? '<i class="st">#' + escapeForPage(view.opponentState) + '</i>' : ''}</b>` +
         `<small>${escapeForPage(detail('opponent_name'))}</small>`,
       icon: horn, ourTotalHtml: String(ours), theirTotalHtml: String(theirs), rowsHtml: dayRows + oneLine
     }) + (cells ? `<div class="fb-mvps">${cells}</div>` : '') + '</div>';

@@ -28,8 +28,8 @@ export function winterSiegeResult(view: WinterSiegeView): string {
     : value(fist, 'power_left_theirs') + value(star, 'stars_left_theirs');
   return '<div class="foundry-result showdown-banner winter-siege-banner">' + battleBanner({
     className: `${won ? ' won' : lost ? ' lost' : ''} no-rows ends`, verdictHtml: verdictArt(won, lost),
-    oursHtml: `<b><i class="st">#${view.ourState}</i> [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small>`,
-    theirsHtml: `<b>${view.opponentTag ? `[${escapeForPage(view.opponentTag)}] ` : ''}${view.opponentState ? '<i class="st">#' + escapeForPage(view.opponentState) + '</i>' : ''}</b>` +
+    oursHtml: `<b><i class="st">#${view.ourState}</i> ${escapeForPage(view.ourTag)}</b><small>${escapeForPage(view.ourName)}</small>`,
+    theirsHtml: `<b>${view.opponentTag ? `${escapeForPage(view.opponentTag)} ` : ''}${view.opponentState ? '<i class="st">#' + escapeForPage(view.opponentState) + '</i>' : ''}</b>` +
       `<small>${escapeForPage(detail('opponent_name'))}</small>`,
     icon: '', ourTotalHtml: box('ours'), theirTotalHtml: box('theirs'),
     rowsHtml: ''
