@@ -1,0 +1,14 @@
+diff --git a/src/ui/foundry-result.ts b/src/ui/foundry-result.ts
+index b72e464..98af4ff 100644
+--- a/src/ui/foundry-result.ts
++++ b/src/ui/foundry-result.ts
+@@ -433,7 +433,8 @@ function drawBanner(banner: HTMLElement, size: BannerSize): void {
+   banner.style.height = height + 'px';
+   banner.style.marginBottom = -below + 'px';
+   const middle = width / 2, top = above, flat = width * 0.37, dip = width * 0.075;
+-  const corner = ends ? 12 : 0;
++  // A short card (no rows): its bottom corners as round as its top ones (her, 14 Dec 18:10).
++  const corner = banner.classList.contains('no-rows') ? 30 : ends ? 12 : 0;
+   // A banner of one piece with the V cut, going from blue to red (the Championship's, her 14 Dec 02:36: "keep the v shape
+   // ... and the card going from blue to red").
+   // Foundry's card: one piece in Foundry green, the same on both sides (her, 14 Dec 05:10-06:10).

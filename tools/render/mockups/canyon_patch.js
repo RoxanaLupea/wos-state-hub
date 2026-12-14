@@ -19,5 +19,9 @@
     const g = fb.querySelector('svg.art linearGradient[id^="fb-blend-"]');
     if (g) g.innerHTML = '<stop offset="0" stop-color="#5B7FD9" stop-opacity="0.80"/><stop offset="1" stop-color="#4D5E9D" stop-opacity="0.75"/>';
   }
+  for (const fb of Array.from(document.querySelectorAll('.fb.showdown-colours'))) {
+    const g = fb.querySelector('svg.art linearGradient[id^="fb-blend-"]');
+    if (g) g.innerHTML = '<stop offset="0" stop-color="#4F86C6" stop-opacity="0.80"/><stop offset="1" stop-color="#3E63A8" stop-opacity="0.75"/>';
+  }
   if (!window.__ccAll) { const d = document.querySelector('.fb-sub-card.canyon-orange details'); if (d) d.open = true; }
 })();
