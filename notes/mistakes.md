@@ -158,3 +158,5 @@ Mistakes: 50
 79. Canyon card: claimed it started at Foundry's height from code numbers; the visible card and podium were 22 and 40 px off, then 24 px off after a later change she had not asked for (14 Dec 17:29-17:35).
 
 80. 14 Dec: showed colour swatches instead of the cards in those colours; she cannot judge a colour from a swatch.
+
+81. 14 Dec 18:56: replaced Foundry's number colours with yellow/grey she never asked for, read "this" as Showdown, called the MVP band "darker" instead of the rows' background; then rendered without understanding.

@@ -11,6 +11,9 @@
   const space = document.createElement('div'); space.className = 'cc-podium-space'; fb.querySelector('.verdict').after(space);
   const st = document.createElement('style');
   st.textContent = `
+  /* Lanes: golden for a lane we won, neutral for one we lost, not blue and red (her, 19:03). */
+  .ac-lane.o{background:linear-gradient(90deg,#D9A93E,#F8D068) !important}
+  .ac-lane.t{background:linear-gradient(90deg,#7C8597,#5E6676) !important}
   .foundry-result .fb.champ-podium .verdict{left:0;right:0;transform:none;width:auto}
   .foundry-result .fb.champ-podium .verdict::before,.foundry-result .fb.champ-podium .verdict::after{display:none}
   /* 1 rises above the card as far as Victory does on Foundry; 2 and 3 keep their places, 1 is bigger in its own. */
