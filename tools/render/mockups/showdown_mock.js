@@ -4,7 +4,8 @@
     fb.classList.add('showdown-colours', 'blend');
   }
   const st = document.createElement('style');
-  st.textContent = `.foundry-result .fb.showdown-colours .totals strong.ours{background:rgba(10,40,84,.72)}`;
+  st.textContent = `.foundry-result .fb.showdown-colours .totals strong.ours{background:rgba(8,44,96,.70)}
+  .foundry-result .fb.showdown-colours .totals strong.theirs{background:rgba(196,58,64,.50)}`;
   document.head.appendChild(st);
   window.dispatchEvent(new Event('resize'));
 })();
