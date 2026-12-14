@@ -166,3 +166,4 @@ and Alliance requests as three cards on one page.
 - Snapshots of a part of the site as a picture to post on Discord, without controls or the personal highlight ("just
   the pretty pictures"): the map, state times, a plan. Ready-made tool: html-to-image. Open: share it herself, or post
   to a channel too.
+- 14 Dec 18:21: opponent's score box mirrors ours (number then picture) on Foundry, Showdown, Winter Siege: on the preview. Mockups (not code): Showdown azure #2673B7→#175796, Winter Siege cobalt #4463C3→#3048A6 from their logos, short cards' bottom corners 30, Winter Siege without VS, castle 8rem, white numbers.
