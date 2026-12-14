@@ -846,14 +846,21 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
     // shortest column (her, 13 Dec 19:31-19:34). The width and the places are set by layOutResultPanels.
     const foundryRuns = runsOf('foundry');
     const lastFoundryDate = foundryRuns[0]?.row.event_date;
-    const panels = [
-      ...foundryRuns.filter(one => one.row.event_date === lastFoundryDate)
-        .map(one => panel('foundry', eventTypeName('foundry'), cardOf('foundry', one), 'Legion ' + legionOf(one), true)),
-      ...['showdown', 'winter-siege', 'alliance-championship'].map(eventTypeId => {
-        const newest = runsOf(eventTypeId)[0];
-        return newest ? panel(eventTypeId, eventTypeName(eventTypeId), cardOf(eventTypeId, newest), '', true) : '';
-      })
-    ].join('');
+    // Her arrangement (14 Dec 03:29): Foundry once over both legions, two columns; Showdown with Winter Siege under it in
+    // the third; the Championship after. Each opens its history.
+    const legions = foundryRuns.filter(one => one.row.event_date === lastFoundryDate);
+    const foundryPanel = legions.length
+      ? panel('foundry', eventTypeName('foundry'), '<div class="foundry-pair">' + legions.map(one =>
+          `<div class="foundry-legion"><span class="legion-label">Legion ${escapeForPage(legionOf(one))}</span>${cardOf('foundry', one)}</div>`).join('') +
+          '</div>', '', true).replace('<div class="latest-panel', `<div data-span="${legions.length}" class="latest-panel`)
+      : '';
+    const newestPanel = (eventTypeId: string, under = false) => {
+      const newest = runsOf(eventTypeId)[0];
+      const drawn = newest ? panel(eventTypeId, eventTypeName(eventTypeId), cardOf(eventTypeId, newest), '', true) : '';
+      return under && drawn ? drawn.replace('<div class="latest-panel', '<div data-stack="under" class="latest-panel') : drawn;
+    };
+    const panels = foundryPanel + newestPanel('showdown') + newestPanel('winter-siege', Boolean(runsOf('showdown')[0])) +
+      newestPanel('alliance-championship');
     latest = panels ? `<div class="latest-panels" data-result-panels>${panels}</div>` : '<p class="work-empty">Nothing is recorded yet.</p>';
   }
   void kept;

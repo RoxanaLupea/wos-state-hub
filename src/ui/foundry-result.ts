@@ -260,14 +260,37 @@ export function layOutResultPanels(root: ParentNode): void {
     const gap = parseFloat(getComputedStyle(box).columnGap) || 16;
     const columns = Math.max(1, Math.floor((width + gap) / (PANEL_MIN_WIDTH + gap)));
     const panelWidth = (width - (columns - 1) * gap) / columns;
-    for (const panel of panels) panel.style.width = panelWidth + 'px';
+    // A panel may take several columns (data-span: Foundry's two legions under one title) or go under the panel before
+    // it (data-stack="under": Winter Siege under Showdown), her 14 Dec 03:29.
+    const spanOf = (panel: HTMLElement) => Math.min(columns, Math.max(1, Number(panel.dataset.span) || 1));
+    for (const panel of panels) {
+      const span = spanOf(panel);
+      panel.style.width = span * panelWidth + (span - 1) * gap + 'px';
+      panel.classList.toggle('narrowed', span < (Number(panel.dataset.span) || 1));
+    }
     drawFoundryResults(box);
     const heights = new Array<number>(columns).fill(0);
-    panels.forEach((panel, index) => {
-      const column = index < columns ? index : heights.indexOf(Math.min(...heights));
+    let nextColumn = 0, lastColumn = 0;
+    panels.forEach(panel => {
+      const span = spanOf(panel);
+      let column: number;
+      if (panel.dataset.stack === 'under') column = Math.min(lastColumn, columns - span);
+      else if (nextColumn + span <= columns) { column = nextColumn; nextColumn += span; }
+      else {
+        // After the first row, where the span's tallest column is lowest.
+        column = 0;
+        let best = Infinity;
+        for (let start = 0; start + span <= columns; start++) {
+          const top = Math.max(...heights.slice(start, start + span));
+          if (top < best) { best = top; column = start; }
+        }
+        nextColumn = columns;
+      }
+      const top = Math.max(...heights.slice(column, column + span));
       panel.style.left = column * (panelWidth + gap) + 'px';
-      panel.style.top = heights[column] + 'px';
-      heights[column] += panel.offsetHeight + gap;
+      panel.style.top = top + 'px';
+      for (let index = column; index < column + span; index++) heights[index] = top + panel.offsetHeight + gap;
+      lastColumn = column;
     });
     box.style.height = Math.max(0, Math.max(...heights) - gap) + 'px';
   }
