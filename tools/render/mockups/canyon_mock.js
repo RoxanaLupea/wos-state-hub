@@ -77,7 +77,7 @@
   .foundry-result .fb.canyon-orange .fb-mvps-title{color:#FFE1C2}
   .foundry-result .fb.canyon-orange .fb-mvp .what,.foundry-result .fb.canyon-orange .fb-mvp .name,.foundry-result .fb.canyon-orange .fb-mvp .amount{color:#fff}
   .foundry-result .fb.canyon-orange .fb-mvps{row-gap:.625rem}
-  .foundry-result .fb-sub-card.canyon-orange{background:linear-gradient(90deg,rgba(224,138,69,.80),rgba(228,154,78,.72) 40%,rgba(232,184,90,.66))}
+  .foundry-result .fb-sub-card.canyon-orange{background:linear-gradient(90deg,rgba(224,138,69,.80),rgba(228,152,91,.72) 40%,rgba(233,171,121,.66))}
   .foundry-result .fb-sub-card.canyon-orange .fb-members-title,.foundry-result .fb-sub-card.canyon-orange .points-list summary::after{color:#FFE1C2;border-color:#FFE1C2}
   .foundry-result .fb-sub-card.canyon-orange .count,.foundry-result .fb-sub-card.canyon-orange .fb-member{color:#fff}
   .foundry-result .fb-sub-card.canyon-orange .fb-member{display:grid;grid-template-columns:1.5rem 1fr auto;gap:.5rem;padding:.2rem .25rem}
