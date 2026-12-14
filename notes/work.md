@@ -17,8 +17,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
    scroll only sideways (src/ui/wheel-sideways.ts). Swept every page on laptop and monitor: no other list was cut off.
    My alliance › Results (14 Dec, preview): tapping an event's panel opens its history (every saved result, newest
    first, same panels, each titled by its date; Foundry with the legion), Back returns to the latest. Not approved yet.
-   Alliance Championship card: her card kept; the place first with the 1/2/3 rank badge, WIN (her picture) on the
-   side that won each round, the group ranking opens and closes (14 Dec 00:58-01:32). Where it goes on My alliance › Results waits on her.
+   Alliance Championship card APPROVED (her, 14 Dec 02:17): Group ranking with the 1/2/3 badge and place first, then
+   the rounds (WIN on the winner's side, lane bars), then Ranking details that open and close. On My alliance › Results
+   after Winter Siege (place not said by her), with its history.
    Panel width: 5 a row on her laptop, 6 on her monitor (her, 14 Dec 00:41); least width 310 px.
    On My alliance › Results now: Foundry (both legions), Showdown, Winter Siege. Not approved yet (waits on her): Foundry long (MVPs in the card) and short (totals, members count, one
    MVP), State of Power card: goes on the State page, to be talked about later (her, 14 Dec 00:11); parked.
