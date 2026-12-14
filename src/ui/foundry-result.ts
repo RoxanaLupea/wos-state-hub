@@ -121,19 +121,25 @@ export function foundryResult(view: FoundryResultView): string {
   const hasRows = editing || FOUNDRY_RESULT_ROWS.some(([ours, , theirsKey]) => detail(ours) || detail(theirsKey));
   const hasMvps = editing || FOUNDRY_MVPS.some(([, nameKey]) => detail(nameKey));
   const banner = battleBanner({
-    className: `${won ? ' won' : lost ? ' lost' : ''}${editing ? ' editing' : ''}${hasRows ? '' : ' no-rows'}`, verdictHtml: verdict,
+    className: `${won ? ' won' : lost ? ' lost' : ''}${editing ? ' editing' : ''}${hasRows ? '' : ' no-rows'} ends`, verdictHtml: verdict,
     oursHtml: `<b><i class="st">#${view.ourState}</i> [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small>`, theirsHtml: theirs,
     icon: AXE, ourTotalHtml: value('detail_our_points', detail('our_points')), theirTotalHtml: value('detail_their_points', detail('their_points')),
-    // Members inside the card, at its end, the same as the Championship's Ranking details (her, 14 Dec 02:46-02:49).
-    rowsHtml: (hasRows ? rows : '') + (hasRows ? '' : battleMvpBand(detail)) + (hasMvps ? `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${mvps}</div>` : '') +
-      membersFold(view)
+    rowsHtml: (hasRows ? rows : '') + (hasRows ? '' : battleMvpBand(detail)) + (hasMvps ? `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${mvps}</div>` : '')
   });
+  // Members as a card of its own under the main card, the same as the Championship's Ranking details (her, 14 Dec 03:01).
+  const members = membersFold(view);
 
   const tabLine = `<div class="fb-tab-line">${view.tabsHtml}<span class="fb-actions">${view.actionsHtml}</span></div>`;
-  const body = `<div class="foundry-result">${tabLine}${banner}${kept}</div>`;
+  const body = `<div class="foundry-result">${tabLine}${banner}${subCard(members)}${kept}</div>`;
   if (!editing) return body;
   return `<form id="${FOUNDRY_RESULT_FORM_ID}" class="foundry-result-form" data-form="result" data-key="${escapeForPage(editing.formKey)}">` +
     body + '<p class="form-message" data-form-message></p></form>';
+}
+
+// A list under a result's main card (Foundry's Members, the Championship's Ranking details) as a card of its own: one piece
+// going from blue to red (her, 14 Dec 03:01: "separate cards under the main card").
+export function subCard(inner: string): string {
+  return inner ? `<div class="fb-sub-card">${inner}</div>` : '';
 }
 
 // A number of a million or more as millions with one decimal (43,812,000 as 43.8M); a smaller one as written.
@@ -302,7 +308,8 @@ function drawBanner(banner: HTMLElement): void {
   const lastLine = short ? banner.querySelector<HTMLElement>('.sd-one-mvp, .fb-mvps, .fb-end-line') : banner.querySelector<HTMLElement>('.rows .fb-mvps');
   // A card with a list at its end (the Championship's Ranking details, Foundry's Members) ends just after it: no fade,
   // no room below (her, 14 Dec 02:46-02:49).
-  const ends = banner.classList.contains('blend') || Boolean(banner.querySelector('.rows > .fb-members'));
+  // Foundry's, Showdown's and the Championship's cards (class ends) stop just after their last line (her, 14 Dec 02:46-03:01).
+  const ends = banner.classList.contains('blend') || banner.classList.contains('ends');
   const below = lastLine || short || ends ? 0 : width * 0.30;
   const height = contentBottom + below + (ends ? 12 : 0);
   const fadeEnd = lastLine ? lastLine.offsetTop + lastLine.offsetHeight * 0.6 : height;
@@ -314,15 +321,10 @@ function drawBanner(banner: HTMLElement): void {
   // A banner of one piece with the V cut, going from blue to red (the Championship's, her 14 Dec 02:36: "keep the v shape
   // ... and the card going from blue to red").
   const blend = banner.classList.contains('blend');
-  // Foundry's Members, at the card's end, sit on one piece going from blue to red, not on the split (her, 14 Dec 02:59).
-  const membersBox = blend ? null : banner.querySelector<HTMLElement>('.rows > .fb-members');
-  const seam = membersBox ? membersBox.getBoundingClientRect().top - banner.getBoundingClientRect().top - 6 : height;
-  const halvesCorner = membersBox ? 0 : corner;
   const left = blend
     ? roundedPath([[0, top], [flat, top], [middle, top + dip], [width - flat, top], [width, top], [width, height], [0, height]], [30, 5, 0, 5, 30, corner, corner])
-    : roundedPath([[0, top], [flat, top], [middle, top + dip], [middle, seam], [0, seam]], [30, 5, 0, 0, halvesCorner]);
-  const right = blend ? '' : roundedPath([[width, top], [width - flat, top], [middle, top + dip], [middle, seam], [width, seam]], [30, 5, 0, 0, halvesCorner]);
-  const bottom = membersBox ? roundedPath([[0, seam], [width, seam], [width, height], [0, height]], [0, 0, corner, corner]) : '';
+    : roundedPath([[0, top], [flat, top], [middle, top + dip], [middle, height], [0, height]], [30, 5, 0, 0, corner]);
+  const right = blend ? '' : roundedPath([[width, top], [width - flat, top], [middle, top + dip], [middle, height], [width, height]], [30, 5, 0, 0, corner]);
   const art = banner.querySelector('.art');
   if (!art) return;
   art.setAttribute('width', String(width));
@@ -339,10 +341,10 @@ function drawBanner(banner: HTMLElement): void {
     <radialGradient id="fb-light-${uid}" cx="0.5" cy="0.08" r="0.55"><stop offset="0" stop-color="#fff" stop-opacity="0.20"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <linearGradient id="fb-streak-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0.30" stop-color="#fff" stop-opacity="0"/><stop offset="0.40" stop-color="#fff" stop-opacity="0.07"/><stop offset="0.47" stop-color="#fff" stop-opacity="0"/><stop offset="0.62" stop-color="#fff" stop-opacity="0"/><stop offset="0.66" stop-color="#fff" stop-opacity="0.04"/><stop offset="0.70" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <filter id="fb-grain-${uid}"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-    <clipPath id="fb-both-${uid}"><path d="${left}"/>${right ? `<path d="${right}"/>` : ''}${bottom ? `<path d="${bottom}"/>` : ''}</clipPath>
+    <clipPath id="fb-both-${uid}"><path d="${left}"/>${right ? `<path d="${right}"/>` : ''}</clipPath>
     <linearGradient id="fb-fade-colour-${uid}" gradientUnits="userSpaceOnUse" x1="0" y1="${ends ? height : lastLine ? fadeStart : height - width * 0.36}" x2="0" y2="${ends ? height + 1 : fadeEnd}"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <mask id="fb-fade-${uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><rect x="0" y="0" width="${width}" height="${height}" fill="url(#fb-fade-colour-${uid})"/></mask></defs>
-    <g mask="url(#fb-fade-${uid})"><path d="${left}" fill="url(#fb-${blend ? 'blend' : 'blue'}-${uid})"/>${right ? `<path d="${right}" fill="url(#fb-red-${uid})"/>` : ''}${bottom ? `<path d="${bottom}" fill="url(#fb-blend-${uid})"/>` : ''}
+    <g mask="url(#fb-fade-${uid})"><path d="${left}" fill="url(#fb-${blend ? 'blend' : 'blue'}-${uid})"/>${right ? `<path d="${right}" fill="url(#fb-red-${uid})"/>` : ''}
     ${['fb-shade', '', 'fb-sheen', 'fb-light', 'fb-streak'].map(fill => fill
       ? `<rect x="0" y="${top}" width="${width}" height="${height - top}" fill="url(#${fill}-${uid})" clip-path="url(#fb-both-${uid})"/>`
       : `<rect x="0" y="${top}" width="${width}" height="${height - top}" fill="#fff" filter="url(#fb-grain-${uid})" clip-path="url(#fb-both-${uid})"/>`).join('')}</g>`;
