@@ -124,11 +124,13 @@ export function foundryResult(view: FoundryResultView): string {
     className: `${won ? ' won' : lost ? ' lost' : ''}${editing ? ' editing' : ''}${hasRows ? '' : ' no-rows'}`, verdictHtml: verdict,
     oursHtml: `<b><i class="st">#${view.ourState}</i> [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small>`, theirsHtml: theirs,
     icon: AXE, ourTotalHtml: value('detail_our_points', detail('our_points')), theirTotalHtml: value('detail_their_points', detail('their_points')),
-    rowsHtml: (hasRows ? rows : '') + (hasRows ? '' : battleMvpBand(detail)) + (hasMvps ? `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${mvps}</div>` : '')
+    // Members inside the card, at its end, the same as the Championship's Ranking details (her, 14 Dec 02:46-02:49).
+    rowsHtml: (hasRows ? rows : '') + (hasRows ? '' : battleMvpBand(detail)) + (hasMvps ? `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${mvps}</div>` : '') +
+      membersFold(view)
   });
 
   const tabLine = `<div class="fb-tab-line">${view.tabsHtml}<span class="fb-actions">${view.actionsHtml}</span></div>`;
-  const body = `<div class="foundry-result">${tabLine}${banner}${membersFold(view)}${kept}</div>`;
+  const body = `<div class="foundry-result">${tabLine}${banner}${kept}</div>`;
   if (!editing) return body;
   return `<form id="${FOUNDRY_RESULT_FORM_ID}" class="foundry-result-form" data-form="result" data-key="${escapeForPage(editing.formKey)}">` +
     body + '<p class="form-message" data-form-message></p></form>';
@@ -298,8 +300,9 @@ function drawBanner(banner: HTMLElement): void {
   // Foundry's full card ends with its MVPs the same way (her, 13 Dec: "the card ends with MVPs").
   const short = banner.classList.contains('no-rows');
   const lastLine = short ? banner.querySelector<HTMLElement>('.sd-one-mvp, .fb-mvps, .fb-end-line') : banner.querySelector<HTMLElement>('.rows .fb-mvps');
-  // The Championship's card (blend) ends just after its last line: no fade, no room below (her, 14 Dec 02:46).
-  const ends = banner.classList.contains('blend');
+  // A card with a list at its end (the Championship's Ranking details, Foundry's Members) ends just after it: no fade,
+  // no room below (her, 14 Dec 02:46-02:49).
+  const ends = banner.classList.contains('blend') || Boolean(banner.querySelector('.rows > .fb-members'));
   const below = lastLine || short || ends ? 0 : width * 0.30;
   const height = contentBottom + below + (ends ? 12 : 0);
   const fadeEnd = lastLine ? lastLine.offsetTop + lastLine.offsetHeight * 0.6 : height;
