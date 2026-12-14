@@ -198,7 +198,13 @@ export function addResultsHead(options: ResultsOptions): string {
   // Once results are kept, Edit takes the place of Add results, drawn the same way (Roxanne, 28 Nov: "add results and
   // edit, they swap places, and the edit has the design we agreed on").
   const has = runHasResults(options);
-  if (has === true && resultsEventOf(options.eventTypeId) !== 'alliance-championship') return editResultsButton(resultsKey(options));
+  // Every event the same, Championship too (her, 14 Dec 11:21: "that should be how all of them are done"); there only
+  // its R4s edit, members submit.
+  if (has === true && resultsEventOf(options.eventTypeId) === 'alliance-championship') {
+    const allianceId = options.context.myAllianceId;
+    return allianceId && options.context.leads(allianceId) ? editResultsButton(championshipEdit(options.runDate)) : '';
+  }
+  if (has === true) return editResultsButton(resultsKey(options));
   return has === false ? addResultsButton(resultsKey(options)) : '';
 }
 
@@ -974,8 +980,8 @@ function championshipResults(options: ResultsOptions, allianceId: string, record
   });
 }
 
-// At the right of the tabs' line on a Championship's Results: Edit for its R4s, and
-// Cancel and Save while it is being added or changed.
+// At the right of the tabs' line on a Championship's Results: Cancel and Save while it is being added or changed.
+// Edit is in the event's head, in Add results' place (her, 14 Dec 11:21).
 function championshipTabActions(options: ResultsOptions): string {
   const { context } = options;
   const allianceId = context.myAllianceId;
@@ -991,10 +997,7 @@ function championshipTabActions(options: ResultsOptions): string {
     }
     return cancelWord() + submit(context.leads(allianceId) ? 'Save' : 'Submit');
   }
-  if (!context.leads(allianceId)) return '';
-  const recorded = resultsOf(context, 'alliance-championship');
-  const existing = recorded?.find(one => one.row.alliance_id === allianceId && one.row.event_date === options.runDate);
-  return existing ? editButton(edit) : '';
+  return '';
 }
 
 // ---------------------------------------------------------------------------
