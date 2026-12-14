@@ -51,8 +51,8 @@ export interface FoundryResultView {
 }
 
 // The axe on the totals, as the game draws it.
-const AXE = '<svg viewBox="0 0 16 16" aria-hidden="true"><g transform="rotate(-40 8 8)"><rect x="5.5" y="5" width="5" height="9" rx="1" fill="#E9B44C"/>' +
-  '<path d="M5.5 6 Q8 -1 10.5 6 Z" fill="#F6D27A"/><rect x="5.5" y="11.5" width="5" height="1.2" fill="#B9852A"/></g></svg>';
+// Her bullet picture by the totals (her, 14 Dec 06:02).
+const BULLET = `<img class="fb-bullet" src="${imageUrl('results/arsenal-bullet')}" alt="">`;
 
 export function foundryResult(view: FoundryResultView): string {
   const detail = (key: string) => view.details.get(key) ?? '';
@@ -121,16 +121,16 @@ export function foundryResult(view: FoundryResultView): string {
   const hasRows = editing || FOUNDRY_RESULT_ROWS.some(([ours, , theirsKey]) => detail(ours) || detail(theirsKey));
   const hasMvps = editing || FOUNDRY_MVPS.some(([, nameKey]) => detail(nameKey));
   const banner = battleBanner({
-    className: `${won ? ' won' : lost ? ' lost' : ''}${editing ? ' editing' : ''}${hasRows ? '' : ' no-rows'} ends`, verdictHtml: verdict,
+    className: `${won ? ' won' : lost ? ' lost' : ''}${editing ? ' editing' : ''}${hasRows ? '' : ' no-rows'} ends foundry-green`, verdictHtml: verdict,
     oursHtml: `<b><i class="st">#${view.ourState}</i> [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small>`, theirsHtml: theirs,
-    icon: AXE, ourTotalHtml: value('detail_our_points', detail('our_points')), theirTotalHtml: value('detail_their_points', detail('their_points')),
-    rowsHtml: (hasRows ? rows : '') + (hasRows ? '' : battleMvpBand(detail)) + (hasMvps ? `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${mvps}</div>` : '')
+    icon: BULLET, ourTotalHtml: value('detail_our_points', detail('our_points')), theirTotalHtml: value('detail_their_points', detail('their_points')),
+    rowsHtml: (hasRows ? rows : '') + (hasRows ? '' : battleMvpBand(detail, view.ourTag)) + (hasMvps ? `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${mvps}</div>` : '')
   });
   // Members as a card of its own under the main card, the same as the Championship's Ranking details (her, 14 Dec 03:01).
   const members = membersFold(view);
 
   const tabLine = `<div class="fb-tab-line">${view.tabsHtml}<span class="fb-actions">${view.actionsHtml}</span></div>`;
-  const body = `<div class="foundry-result">${tabLine}${banner}${subCard(members)}${kept}</div>`;
+  const body = `<div class="foundry-result">${tabLine}${banner}${subCard(members, 'foundry-green')}${kept}</div>`;
   if (!editing) return body;
   return `<form id="${FOUNDRY_RESULT_FORM_ID}" class="foundry-result-form" data-form="result" data-key="${escapeForPage(editing.formKey)}">` +
     body + '<p class="form-message" data-form-message></p></form>';
@@ -138,8 +138,8 @@ export function foundryResult(view: FoundryResultView): string {
 
 // A list under a result's main card (Foundry's Members, the Championship's Ranking details) as a card of its own: one piece
 // going from blue to red (her, 14 Dec 03:01: "separate cards under the main card").
-export function subCard(inner: string): string {
-  return inner ? `<div class="fb-sub-card">${inner}</div>` : '';
+export function subCard(inner: string, extraClass = ''): string {
+  return inner ? `<div class="fb-sub-card${extraClass ? ' ' + extraClass : ''}">${inner}</div>` : '';
 }
 
 // A number of a million or more as millions with one decimal (43,812,000 as 43.8M); a smaller one as written.
@@ -171,10 +171,12 @@ export function battleBanner(parts: BattleBannerParts): string {
 }
 
 // The one MVP a Battle Record keeps, as a band on the short banner, as Showdown's (her, 13 Dec).
-function battleMvpBand(detail: (key: string) => string): string {
+// The player's name white when ours, red when the opponent's (her, 14 Dec 06:10-06:13).
+function battleMvpBand(detail: (key: string) => string, ourTag = ''): string {
   const mvp = writtenPlayer(detail('battle_mvp'), detail('battle_mvp_id'), detail('battle_mvp_avatar'));
   return mvp ? `<div class="fb-row sd-one-mvp"><b>MVP</b><span class="pic">${pictureOf(mvp.avatar, mvp.name)}</span>` +
-    `<span class="name">${mvp.alliance ? `[${escapeForPage(mvp.alliance)}]` : ''}${escapeForPage(mvp.name)}</span></div>` : '';
+    `<span class="name${mvp.alliance && mvp.alliance.toUpperCase() !== ourTag.toUpperCase() ? ' theirs' : ''}">` +
+    `${mvp.alliance ? `[${escapeForPage(mvp.alliance)}]` : ''}${escapeForPage(mvp.name)}</span></div>` : '';
 }
 
 // The players' pictures as the game has them (game_players), by in-game ID: a result saved with a matched account but no
@@ -431,7 +433,9 @@ function drawBanner(banner: HTMLElement, size: BannerSize): void {
   const corner = ends ? 12 : 0;
   // A banner of one piece with the V cut, going from blue to red (the Championship's, her 14 Dec 02:36: "keep the v shape
   // ... and the card going from blue to red").
-  const blend = banner.classList.contains('blend');
+  // Foundry's card: one piece in Foundry green, the same on both sides (her, 14 Dec 05:10-06:10).
+  const green = banner.classList.contains('foundry-green');
+  const blend = banner.classList.contains('blend') || green;
   const left = blend
     ? roundedPath([[0, top], [flat, top], [middle, top + dip], [width - flat, top], [width, top], [width, height], [0, height]], [30, 5, 0, 5, 30, corner, corner])
     : roundedPath([[0, top], [flat, top], [middle, top + dip], [middle, height], [0, height]], [30, 5, 0, 0, corner]);
@@ -446,7 +450,9 @@ function drawBanner(banner: HTMLElement, size: BannerSize): void {
   art.innerHTML = `<defs>
     <linearGradient id="fb-blue-${uid}" x1="1" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="rgb(124,157,214)" stop-opacity="0.44"/><stop offset="0.55" stop-color="rgb(79,120,200)" stop-opacity="0.32"/><stop offset="1" stop-color="rgb(60,95,170)" stop-opacity="0.36"/></linearGradient>
     <linearGradient id="fb-red-${uid}" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="rgb(245,120,95)" stop-opacity="0.42"/><stop offset="0.55" stop-color="rgb(190,60,46)" stop-opacity="0.30"/><stop offset="1" stop-color="rgb(160,44,36)" stop-opacity="0.34"/></linearGradient>
-    <linearGradient id="fb-blend-${uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgb(79,120,200)" stop-opacity="0.40"/><stop offset="0.5" stop-color="rgb(120,95,160)" stop-opacity="0.30"/><stop offset="1" stop-color="rgb(190,60,46)" stop-opacity="0.36"/></linearGradient>
+    <linearGradient id="fb-blend-${uid}" x1="0" y1="0" x2="1" y2="0">${green
+      ? '<stop offset="0" stop-color="#9CC07A" stop-opacity="0.44"/><stop offset="0.5" stop-color="#7FAA62" stop-opacity="0.40"/><stop offset="1" stop-color="#9CC07A" stop-opacity="0.44"/>'
+      : '<stop offset="0" stop-color="rgb(79,120,200)" stop-opacity="0.40"/><stop offset="0.5" stop-color="rgb(120,95,160)" stop-opacity="0.30"/><stop offset="1" stop-color="rgb(190,60,46)" stop-opacity="0.36"/>'}</linearGradient>
     <linearGradient id="fb-sheen-${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.10"/><stop offset="0.3" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <radialGradient id="fb-shade-${uid}" cx="0.5" cy="0.2" r="0.85"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.08"/></radialGradient>
     <radialGradient id="fb-light-${uid}" cx="0.5" cy="0.08" r="0.55"><stop offset="0" stop-color="#fff" stop-opacity="0.20"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
