@@ -9,7 +9,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   Foundry card mockup (scratch build in /tmp/mock, nothing on the site), as she has steered it 05:10-05:48: one piece in
   Foundry green, even on both sides (no light/dark split); our tag, state, name and numbers light green (#C9EBA6), MVP
   amounts too; the opponent's tag, state, name and numbers soft red (#FF9480); reward names, MVPs, MVP titles, MVP
-  names and Members white; totals boxes both dark glass. Not approved yet.
+  names and Members white; totals boxes both dark glass. Then (05:57-06:03): alliances at the top white; MVP scores
+  white; Members word, arrow and count light green, its names and scores white; her bullet picture by the totals
+  (public/images/results/arsenal-bullet.png, on the preview branch, not used yet). Not approved yet.
 - Released 14 Dec 02:57 (all preview work since 13 Dec 17:15): results cards (Foundry, Showdown, Winter Siege,
   Championship), My alliance › Results with history, lists scrolling on the PC, 1000-row reading. The State of Power
   banner draft went live with it (she has not designed it); taken off on the preview 14 Dec 04:50 (her: "nothing
