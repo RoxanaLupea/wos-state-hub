@@ -23,6 +23,7 @@
       radial-gradient(ellipse 50% 50% at 50% 60%, rgba(255,205,100,.65) 0%, rgba(190,140,70,.4) 60%, rgba(150,110,60,0) 100%);
     -webkit-mask:radial-gradient(ellipse 50% 52% at 50% 62%, #000 55%, rgba(0,0,0,.6) 80%, transparent 100%);
     mask:radial-gradient(ellipse 50% 52% at 50% 62%, #000 55%, rgba(0,0,0,.6) 80%, transparent 100%)}
+  .foundry-result .fb.cannon-won .verdict::before{display:none !important}
   .foundry-result .fb.cannon-art .sides{margin-top:2.6rem}`;
   document.head.appendChild(st);
   window.dispatchEvent(new Event('resize'));

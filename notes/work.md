@@ -37,7 +37,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   12:57: her Foundry Victory / Defeat pictures (cannons and flags; results/foundry-victory.png, -defeat.png on the
   preview) mocked on the Foundry cards in place of the snowflake banners, rising 52 px above the card like the old
   banner, tags and VS moved down under them (tools/render/mockups/foundry_art_mock.js). 13:00: legion on the card,
-  left under the cannons, white, only a label (moves nothing); soft rays behind Victory only. Waits on her.
+  left under the cannons, white, only a label (moves nothing), its bottom at the red flag's corner, starting where the
+  #1458 [DVL] line starts. Shine/rays dropped: she will make them into the picture herself (13:37). Waits on her.
 - Released 14 Dec 02:57 (all preview work since 13 Dec 17:15): results cards (Foundry, Showdown, Winter Siege,
   Championship), My alliance › Results with history, lists scrolling on the PC, 1000-row reading. The State of Power
   banner draft went live with it (she has not designed it); taken off on the preview 14 Dec 04:50 (her: "nothing
