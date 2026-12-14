@@ -220,8 +220,24 @@
 /* My alliance › Results: a result opens its event's history; the history has Back, the site's back button, on every
    screen (her, 14 Dec 00:31). */
 .alliance-results .latest-panel.opens-history { cursor: pointer; }
-.alliance-results .result-history-top { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; margin-bottom: 1.25rem; }
-.alliance-results .result-history-top .history-head { width: 100%; }
+.alliance-results .result-history-top { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.25rem; }
+/* The event's name on the same row as Back (her, 14 Dec 04:06). */
+.alliance-results .result-history-top .history-head { flex: 1; min-width: 0; margin-bottom: 0; }
 @media (min-width: 1000px) {
   .alliance-results .result-back.day-back { display: inline-flex !important; }
 }
+/* Foundry's two legions side by side under one title (her, 14 Dec 03:29); one under the other where there is one column. */
+.latest-panel .foundry-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter, 1rem); row-gap: 1rem; }
+.latest-panel.narrowed .foundry-pair { grid-template-columns: 1fr; }
+/* Each legion's name in the empty corner above its card, so both cards start at the same height as the others. */
+.latest-panel .foundry-legion { position: relative; min-width: 0; }
+.latest-panel .legion-label { position: absolute; top: 0.375rem; left: 0; z-index: 5; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.latest-panel[data-stack="under"] { margin-top: 0; }
+/* Her pick for the panel titles (14 Dec 03:33): proposal A, the name as written, white, a little larger, centred, with a
+   go-to arrow after it; each legion's name in white just above its card, on the left. */
+.latest-panel .history-head { justify-content: center; }
+.latest-panel .history-head h2 { text-transform: none; letter-spacing: 0; font-size: 1.0625rem; font-weight: 800; color: var(--text); }
+.latest-panel .history-head .go-to { --edit-colour: var(--event-colour, var(--accent)); width: 1.0625rem; height: 1.0625rem; flex: none; overflow: visible; margin-left: -0.125rem;
+  filter: drop-shadow(0 0 0.1875rem color-mix(in srgb, var(--edit-colour) 50%, transparent)); }
+.latest-panel .foundry-legion { container-type: inline-size; }
+.latest-panel .legion-label { top: calc(16cqw - 1.125rem); left: 0.25rem; color: var(--text); }

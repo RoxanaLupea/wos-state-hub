@@ -121,19 +121,25 @@ export function foundryResult(view: FoundryResultView): string {
   const hasRows = editing || FOUNDRY_RESULT_ROWS.some(([ours, , theirsKey]) => detail(ours) || detail(theirsKey));
   const hasMvps = editing || FOUNDRY_MVPS.some(([, nameKey]) => detail(nameKey));
   const banner = battleBanner({
-    className: `${won ? ' won' : lost ? ' lost' : ''}${editing ? ' editing' : ''}${hasRows ? '' : ' no-rows'}`, verdictHtml: verdict,
+    className: `${won ? ' won' : lost ? ' lost' : ''}${editing ? ' editing' : ''}${hasRows ? '' : ' no-rows'} ends`, verdictHtml: verdict,
     oursHtml: `<b><i class="st">#${view.ourState}</i> [${escapeForPage(view.ourTag)}]</b><small>${escapeForPage(view.ourName)}</small>`, theirsHtml: theirs,
     icon: AXE, ourTotalHtml: value('detail_our_points', detail('our_points')), theirTotalHtml: value('detail_their_points', detail('their_points')),
-    // Members inside the card, at its end, the same as the Championship's Ranking details (her, 14 Dec 02:46-02:49).
-    rowsHtml: (hasRows ? rows : '') + (hasRows ? '' : battleMvpBand(detail)) + (hasMvps ? `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${mvps}</div>` : '') +
-      membersFold(view)
+    rowsHtml: (hasRows ? rows : '') + (hasRows ? '' : battleMvpBand(detail)) + (hasMvps ? `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${mvps}</div>` : '')
   });
+  // Members as a card of its own under the main card, the same as the Championship's Ranking details (her, 14 Dec 03:01).
+  const members = membersFold(view);
 
   const tabLine = `<div class="fb-tab-line">${view.tabsHtml}<span class="fb-actions">${view.actionsHtml}</span></div>`;
-  const body = `<div class="foundry-result">${tabLine}${banner}${kept}</div>`;
+  const body = `<div class="foundry-result">${tabLine}${banner}${subCard(members)}${kept}</div>`;
   if (!editing) return body;
   return `<form id="${FOUNDRY_RESULT_FORM_ID}" class="foundry-result-form" data-form="result" data-key="${escapeForPage(editing.formKey)}">` +
     body + '<p class="form-message" data-form-message></p></form>';
+}
+
+// A list under a result's main card (Foundry's Members, the Championship's Ranking details) as a card of its own: one piece
+// going from blue to red (her, 14 Dec 03:01: "separate cards under the main card").
+export function subCard(inner: string): string {
+  return inner ? `<div class="fb-sub-card">${inner}</div>` : '';
 }
 
 // A number of a million or more as millions with one decimal (43,812,000 as 43.8M); a smaller one as written.
@@ -254,17 +260,80 @@ export function layOutResultPanels(root: ParentNode): void {
     const gap = parseFloat(getComputedStyle(box).columnGap) || 16;
     const columns = Math.max(1, Math.floor((width + gap) / (PANEL_MIN_WIDTH + gap)));
     const panelWidth = (width - (columns - 1) * gap) / columns;
-    for (const panel of panels) panel.style.width = panelWidth + 'px';
+    // A panel may take several columns (data-span: Foundry's two legions under one title) or go under the panel before
+    // it (data-stack="under": Winter Siege under Showdown), her 14 Dec 03:29.
+    const spanOf = (panel: HTMLElement) => Math.min(columns, Math.max(1, Number(panel.dataset.span) || 1));
+    for (const panel of panels) {
+      const span = spanOf(panel);
+      panel.style.width = span * panelWidth + (span - 1) * gap + 'px';
+      panel.classList.toggle('narrowed', span < (Number(panel.dataset.span) || 1));
+    }
     drawFoundryResults(box);
+    if (box.hasAttribute('data-in-order')) { layOutInOrder(box, panels, columns, panelWidth, gap); continue; }
     const heights = new Array<number>(columns).fill(0);
-    panels.forEach((panel, index) => {
-      const column = index < columns ? index : heights.indexOf(Math.min(...heights));
+    let nextColumn = 0, lastColumn = 0;
+    panels.forEach(panel => {
+      const span = spanOf(panel);
+      let column: number;
+      if (panel.dataset.stack === 'under') column = Math.min(lastColumn, columns - span);
+      else if (nextColumn + span <= columns) { column = nextColumn; nextColumn += span; }
+      else {
+        // After the first row, where the span's tallest column is lowest.
+        column = 0;
+        let best = Infinity;
+        for (let start = 0; start + span <= columns; start++) {
+          const top = Math.max(...heights.slice(start, start + span));
+          if (top < best) { best = top; column = start; }
+        }
+        nextColumn = columns;
+      }
+      const top = Math.max(...heights.slice(column, column + span));
       panel.style.left = column * (panelWidth + gap) + 'px';
-      panel.style.top = heights[column] + 'px';
-      heights[column] += panel.offsetHeight + gap;
+      panel.style.top = top + 'px';
+      for (let index = column; index < column + span; index++) heights[index] = top + panel.offsetHeight + gap;
+      lastColumn = column;
     });
     box.style.height = Math.max(0, Math.max(...heights) - gap) + 'px';
   }
+}
+
+// An event's history: the panels in date order, each under the shortest column (leftmost when even), so no space is left
+// under a short card (her, 14 Dec 04:00). A Foundry day's two legions (data-day-part) go side by side when the shortest
+// column has a neighbour about as low, with their date once over both; otherwise each carries its own date (03:57).
+const SAME_ROW_SLACK = 24;
+function layOutInOrder(box: HTMLElement, panels: HTMLElement[], columns: number, panelWidth: number, gap: number): void {
+  const heights = new Array<number>(columns).fill(0);
+  const shortest = () => heights.indexOf(Math.min(...heights));
+  const place = (panel: HTMLElement, column: number, top: number) => {
+    panel.style.left = column * (panelWidth + gap) + 'px';
+    panel.style.top = top + 'px';
+    heights[column] = top + panel.offsetHeight + gap;
+  };
+  for (let index = 0; index < panels.length; index++) {
+    const panel = panels[index];
+    for (const head of [panel, panels[index + 1]].map(one => one?.querySelector<HTMLElement>(':scope > .history-head')))
+      if (head) { head.style.width = ''; head.style.visibility = ''; }
+    let column = shortest();
+    const second = panel.dataset.dayPart === 'first' ? panels[index + 1] : undefined;
+    // The two neighbouring columns that are lowest together, used when about as low as the shortest column.
+    let pairStart = -1, pairTop = Infinity;
+    for (let start = 0; second && start + 1 < columns; start++) {
+      const top = Math.max(heights[start], heights[start + 1]);
+      if (top < pairTop) { pairTop = top; pairStart = start; }
+    }
+    if (second && pairStart >= 0 && pairTop - heights[column] <= SAME_ROW_SLACK) {
+      column = pairStart;
+      const top = pairTop;
+      place(panel, column, top);
+      place(second, column + 1, top);
+      const head = panel.querySelector<HTMLElement>(':scope > .history-head');
+      const secondHead = second.querySelector<HTMLElement>(':scope > .history-head');
+      if (head) head.style.width = 2 * panelWidth + gap + 'px';
+      if (secondHead) secondHead.style.visibility = 'hidden';
+      index++;
+    } else place(panel, column, heights[column]);
+  }
+  box.style.height = Math.max(0, Math.max(...heights) - gap) + 'px';
 }
 
 function roundedPath(points: number[][], radii: number[]): string {
@@ -302,7 +371,8 @@ function drawBanner(banner: HTMLElement): void {
   const lastLine = short ? banner.querySelector<HTMLElement>('.sd-one-mvp, .fb-mvps, .fb-end-line') : banner.querySelector<HTMLElement>('.rows .fb-mvps');
   // A card with a list at its end (the Championship's Ranking details, Foundry's Members) ends just after it: no fade,
   // no room below (her, 14 Dec 02:46-02:49).
-  const ends = banner.classList.contains('blend') || Boolean(banner.querySelector('.rows > .fb-members'));
+  // Foundry's, Showdown's and the Championship's cards (class ends) stop just after their last line (her, 14 Dec 02:46-03:01).
+  const ends = banner.classList.contains('blend') || banner.classList.contains('ends');
   const below = lastLine || short || ends ? 0 : width * 0.30;
   const height = contentBottom + below + (ends ? 12 : 0);
   const fadeEnd = lastLine ? lastLine.offsetTop + lastLine.offsetHeight * 0.6 : height;

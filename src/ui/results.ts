@@ -820,40 +820,73 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
   };
   // Every panel has a title, the legion at its right for Foundry, so every card starts at the same height (her, 13 Dec
   // 19:37: "something that I could put on the right of Foundry Battle ... Legion 1 or Legion 2").
-  const head = (eventTypeId: string, title: string, beside: string) =>
-    `<div class="history-head">${eventBadge(eventTypeId, 'small')}<h2>${escapeForPage(title)}</h2>` +
+  // A panel that opens its history has a go-to arrow after its name (her, 14 Dec 03:33).
+  // Drawn as a link (her, 14 Dec 03:35: "more like a link"): a box with an arrow going out of it.
+  // In the page's icon style (her, 14 Dec 03:38), the edit icon's: one stroke from the page's colour into white, a soft glow.
+  // Each its own gradient id: one shared id would draw every icon in the first panel's colour (her, 14 Dec 03:43).
+  const goTo = (eventTypeId: string) => `<svg class="go-to edit-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="go-to-${eventTypeId}" x1="0" y1="0" x2="1" y2="1">` +
+    '<stop offset="0" style="stop-color: var(--edit-colour)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs>' +
+    `<g fill="none" stroke="url(#go-to-${eventTypeId})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">` +
+    '<path d="M11 3.5H7A3.5 3.5 0 0 0 3.5 7v10A3.5 3.5 0 0 0 7 20.5h10a3.5 3.5 0 0 0 3.5-3.5v-4"/><path d="M14.5 3.5h6v6"/><path d="M20.5 3.5L11 13"/></g></svg>';
+  const head = (eventTypeId: string, title: string, beside: string, goes = false, withBadge = true) =>
+    `<div class="history-head">${withBadge ? eventBadge(eventTypeId, 'small') : ''}<h2>${escapeForPage(title)}</h2>${goes ? goTo(eventTypeId) : ''}` +
     `${beside ? `<span class="head-beside">${escapeForPage(beside)}</span>` : ''}</div>`;
-  const panel = (eventTypeId: string, title: string, body: string, beside: string, opensHistory: boolean) =>
+  const panel = (eventTypeId: string, title: string, body: string, beside: string, opensHistory: boolean, withBadge = true) =>
     `<div class="latest-panel${opensHistory ? ' opens-history' : ''}" style="--event-colour:${escapeForPage(eventTypeColor(eventTypeId))}"` +
     (opensHistory ? ` data-result-history="${escapeForPage(eventTypeId)}" role="button" tabindex="0"` +
-      ` aria-label="${escapeForPage(eventTypeName(eventTypeId))} history"` : '') + `>${head(eventTypeId, title, beside)}${body}</div>`;
+      ` aria-label="${escapeForPage(eventTypeName(eventTypeId))} history"` : '') + `>${head(eventTypeId, title, beside, opensHistory, withBadge)}${body}</div>`;
   const RESULT_PANEL_EVENTS = ['foundry', 'showdown', 'winter-siege', 'alliance-championship'];
   let latest: string;
   if (historyOf && RESULT_PANEL_EVENTS.includes(historyOf)) {
     // One event's history: every saved result, newest first, as the same panels laid out the same way, each titled by
     // its date. Back returns to the latest results.
     const runs = runsOf(historyOf);
-    const panels = runs.map(one => panel(historyOf, shortDayYearText(dayFromText(String(one.row.event_date))), cardOf(historyOf, one),
-      historyOf === 'foundry' ? 'Legion ' + legionOf(one) : '', false)).join('');
+    // Each titled by its date alone, no event logo; Foundry's legion just above its card on the left, as on the results
+    // page (her, 14 Dec 03:54).
+    // Foundry's legions of one day under that date written once, side by side, as on the results page (her, 14 Dec 03:55).
+    const days: SavedResult[][] = [];
+    for (const one of runs) {
+      const last = days[days.length - 1];
+      if (historyOf === 'foundry' && last && last[0].row.event_date === one.row.event_date) last.push(one);
+      else days.push([one]);
+    }
+    // Each legion its own panel in date order, so no column stays empty; the date is written once over a day's two
+    // legions when they share a row, and over both when the second goes to the next row (her, 14 Dec 03:57). The row
+    // order and the date are set by layOutResultPanels (data-in-order, data-day-part).
+    const panels = days.map(day => {
+      const date = shortDayYearText(dayFromText(String(day[0].row.event_date)));
+      if (historyOf !== 'foundry') return panel(historyOf, date, cardOf(historyOf, day[0]), '', false, false);
+      return day.map((one, index) => panel(historyOf, date,
+        `<div class="foundry-legion"><span class="legion-label">Legion ${escapeForPage(legionOf(one))}</span>${cardOf(historyOf, one)}</div>`,
+        '', false, false).replace('<div class="latest-panel',
+        `<div${day.length > 1 ? ` data-day-part="${index ? 'second' : 'first'}"` : ''} class="latest-panel`)).join('');
+    }).join('');
     latest = `<div class="result-history"><div class="result-history-top"><button type="button" class="day-back result-back" data-result-history="">` +
       `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"` +
       ` stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>` +
-      `${head(historyOf, eventTypeName(historyOf), runs.length + (runs.length === 1 ? ' result' : ' results'))}</div>` +
-      (panels ? `<div class="latest-panels" data-result-panels>${panels}</div>` : '<p class="work-empty">Nothing is recorded yet.</p>') + '</div>';
+      `${head(historyOf, eventTypeName(historyOf), '')}</div>` +
+      (panels ? `<div class="latest-panels" data-result-panels data-in-order>${panels}</div>` : '<p class="work-empty">Nothing is recorded yet.</p>') + '</div>';
   } else {
     // Every event's latest result, in her order (Foundry, Canyon, Showdown, ...; an event without one is left out and the
     // next moves up), as panels of one width that fill the page: the first row in order, then each next one under the
     // shortest column (her, 13 Dec 19:31-19:34). The width and the places are set by layOutResultPanels.
     const foundryRuns = runsOf('foundry');
     const lastFoundryDate = foundryRuns[0]?.row.event_date;
-    const panels = [
-      ...foundryRuns.filter(one => one.row.event_date === lastFoundryDate)
-        .map(one => panel('foundry', eventTypeName('foundry'), cardOf('foundry', one), 'Legion ' + legionOf(one), true)),
-      ...['showdown', 'winter-siege', 'alliance-championship'].map(eventTypeId => {
-        const newest = runsOf(eventTypeId)[0];
-        return newest ? panel(eventTypeId, eventTypeName(eventTypeId), cardOf(eventTypeId, newest), '', true) : '';
-      })
-    ].join('');
+    // Her arrangement (14 Dec 03:29): Foundry once over both legions, two columns; Showdown with Winter Siege under it in
+    // the third; the Championship after. Each opens its history.
+    const legions = foundryRuns.filter(one => one.row.event_date === lastFoundryDate);
+    const foundryPanel = legions.length
+      ? panel('foundry', eventTypeName('foundry'), '<div class="foundry-pair">' + legions.map(one =>
+          `<div class="foundry-legion"><span class="legion-label">Legion ${escapeForPage(legionOf(one))}</span>${cardOf('foundry', one)}</div>`).join('') +
+          '</div>', '', true).replace('<div class="latest-panel', `<div data-span="${legions.length}" class="latest-panel`)
+      : '';
+    const newestPanel = (eventTypeId: string, under = false) => {
+      const newest = runsOf(eventTypeId)[0];
+      const drawn = newest ? panel(eventTypeId, eventTypeName(eventTypeId), cardOf(eventTypeId, newest), '', true) : '';
+      return under && drawn ? drawn.replace('<div class="latest-panel', '<div data-stack="under" class="latest-panel') : drawn;
+    };
+    const panels = foundryPanel + newestPanel('showdown') + newestPanel('winter-siege', Boolean(runsOf('showdown')[0])) +
+      newestPanel('alliance-championship');
     latest = panels ? `<div class="latest-panels" data-result-panels>${panels}</div>` : '<p class="work-empty">Nothing is recorded yet.</p>';
   }
   void kept;
