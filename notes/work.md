@@ -18,7 +18,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
    My alliance › Results (14 Dec, preview): tapping an event's panel opens its history (every saved result, newest
    first, same panels, each titled by its date; Foundry with the legion), Back returns to the latest. Not approved yet.
    Alliance Championship card APPROVED (her, 14 Dec 02:17): Group ranking with the 1/2/3 badge and place first, then
-   the rounds (WIN on the winner's side, lane bars), then Ranking details that open and close. On My alliance › Results
+   the rounds (WIN on the winner's side, lane bars), then Ranking details that open and close; inside the banner's V shape going blue to red, the rank badge where
+   Victory sits (her, 14 Dec 02:36; not approved yet). On My alliance › Results
    after Winter Siege (place not said by her), with its history.
    Panel width: 5 a row on her laptop, 6 on her monitor (her, 14 Dec 00:41); least width 310 px.
    On My alliance › Results now: Foundry (both legions), Showdown, Winter Siege. Not approved yet (waits on her): Foundry long (MVPs in the card) and short (totals, members count, one
