@@ -153,3 +153,4 @@ Mistakes: 50
 74. The State of Power banner draft (never approved) replaced the SvS results and went live with the 02:57 release; asked twice instead of taking it off (14 Dec 02:57-04:47).
 75. Canyon podium mockup: kept the stems under the shields though she said "cut only the shell, not the support"; set the shields far apart instead of close as in the game; put each alliance's information under its shield instead of inside it. She will cut the shields herself (14 Dec 12:04).
 76. Canyon podium: she said the shields were too far apart; I made them overlap each other, which she never asked for (14 Dec 12:10).
+77. Canyon podium: "make the first rank bigger" became the biggest size that fits, wings touching; she wants a moderate step with space kept (14 Dec 12:16).
