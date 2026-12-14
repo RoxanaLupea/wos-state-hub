@@ -9,8 +9,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Released 14 Dec 06:26 (her "this can go on the live site", 06:22): Foundry card in Foundry green (one piece, ours
   light green, theirs light red #FFA999, alliances and labels white, MVPs title, Members and arrow light green, her
   bullet by the totals, VS turned green, Legion 1/2 light green). Only that went live (cherry-picked).
-- On the preview, not live: result cards read only players' pictures (0c048c1); phone sign-in card on the edges with
-  its own inside space again (the phone grid of 12 Dec 20:20 had taken both away; she saw it 06:23).
+- Released 14 Dec 06:31 (her "push this one too"): phone sign-in card on the edges with its own inside space again (the
+  phone grid of 12 Dec 20:20 had taken both away; she saw it 06:23).
+- On the preview, not live: result cards read only players' pictures (0c048c1).
 - Released 14 Dec 02:57 (all preview work since 13 Dec 17:15): results cards (Foundry, Showdown, Winter Siege,
   Championship), My alliance › Results with history, lists scrolling on the PC, 1000-row reading. The State of Power
   banner draft went live with it (she has not designed it); taken off on the preview 14 Dec 04:50 (her: "nothing
