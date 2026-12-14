@@ -82,5 +82,9 @@ button.ac-lane::after { content: ''; position: absolute; inset: -9px 0; }
 .foundry-result.ac-banner details.ac-ranking-fold > .ac-rank { margin-left: 0; margin-right: 0; padding: 0.25rem 0 0; }
 /* The rank badge no bigger than Victory and Defeat, with a wide golden shine behind it (her, 14 Dec 03:01). */
 .foundry-result.ac-banner .fb .verdict-art.ac-verdict-badge { height: calc(var(--w) * 0.15); margin-top: calc(var(--w) * 0.02); }
-.foundry-result.ac-banner .fb .verdict:has(.ac-verdict-badge)::before { display: block; left: 12%; right: 12%; top: 18%; bottom: 8%; border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(255,214,102,0.75) 0%, rgba(255,190,60,0.38) 35%, rgba(255,170,40,0) 70%); filter: blur(2px); }
+.foundry-result.ac-banner .fb .verdict:has(.ac-verdict-badge)::before { display: block; z-index: -1;
+  /* Shaped like her Victory and Defeat pictures: a slanted bar behind, in gold (her, 14 Dec 03:04). */
+  left: 50%; right: auto; top: 50%; bottom: auto; width: calc(var(--w) * 0.46); height: calc(var(--w) * 0.075);
+  transform: translate(-50%, -30%) skewX(-18deg); border-radius: 0.25rem;
+  background: linear-gradient(180deg, #FFE38A 0%, #F6BE3A 45%, #D98E12 100%);
+  box-shadow: 0 0 0.75rem rgba(255,200,70,0.55), inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -2px 0 rgba(150,80,0,0.45); }
