@@ -4,6 +4,10 @@ Applies to every event and page. A page or event never draws this element anothe
 
 ## Decisions
 
+- Edit, every event with results (Roxanne, 14 Dec 11:21: "that should be how all of them are done"): once results
+  are saved, Edit is in the event's head in Add results' place, never on the tabs' or legions' line; Cancel and Save
+  stay on that line while editing. Foundry and Championship moved there 14 Dec (preview).
+
 - Players of our alliance in results (MVPs, battle MVPs, members), old results too: always matched to their game
   account's ID, so the card shows the account with its picture; the written name only when no account is found
   (Roxanne, 14 Dec 06:39: "we should always try to match an id to display the account with the pic").

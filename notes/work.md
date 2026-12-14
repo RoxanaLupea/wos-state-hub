@@ -18,6 +18,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   Foundry panel (preview, 11:20): Edit in the head in Add results' place once both legions have results, not on the
   legions' line, which is centred again (her, 11:10). Notes say no Edit in any event's head (by 11 Dec) but Edit in
   Add results' place (28 Nov); she said 11:10 Edit goes where Add results is.
+  Championship's Edit moved to the head too (preview, 11:30). Canyon has no results card yet; her Canyon mail
+  screenshot (1060 xSK Legion 1, 8 Aug) is read in data/captures/other-states.md.
 - Released 14 Dec 02:57 (all preview work since 13 Dec 17:15): results cards (Foundry, Showdown, Winter Siege,
   Championship), My alliance › Results with history, lists scrolling on the PC, 1000-row reading. The State of Power
   banner draft went live with it (she has not designed it); taken off on the preview 14 Dec 04:50 (her: "nothing
