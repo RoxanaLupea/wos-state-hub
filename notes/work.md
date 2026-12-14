@@ -39,6 +39,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
    are apart (phone: each); its name on the same row as Back (04:06). Approved and released (her, 14 Dec 04:06).
    14 Dec 04:11 (preview): Winter Siege card ends after its last line like the others; Championship third, Showdown
    with Winter Siege under it after.
+   History (14 Dec 04:14, preview): two short cards take one full card's height, the second ending with it, so
+   rows line up at the bottom.
    Panel width: 5 a row on her laptop, 6 on her monitor (her, 14 Dec 00:41); least width 310 px.
    On My alliance › Results now: Foundry (both legions), Showdown, Winter Siege. Not approved yet (waits on her): Foundry long (MVPs in the card) and short (totals, members count, one
    MVP), State of Power card: goes on the State page, to be talked about later (her, 14 Dec 00:11); parked.
