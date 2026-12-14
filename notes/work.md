@@ -45,6 +45,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
    rows line up at the bottom.
    14 Dec 04:27 (preview): Members opens fast on the history (places again, no redraw of every card: 709 to 22 ms in
    the render); MVP and member pictures read from game_players by ID when the result has none.
+   14 Dec 04:34 (preview): cards drawn in read-then-write steps (render: history open 1.4 s to 0.33 s, resize 1.0 s
+   to 0.16 s); pictures read in parts, drawn once.
    Panel width: 5 a row on her laptop, 6 on her monitor (her, 14 Dec 00:41); least width 310 px.
    On My alliance › Results now: Foundry (both legions), Showdown, Winter Siege. Not approved yet (waits on her): Foundry long (MVPs in the card) and short (totals, members count, one
    MVP), State of Power card: goes on the State page, to be talked about later (her, 14 Dec 00:11); parked.
