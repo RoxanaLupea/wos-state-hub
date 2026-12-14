@@ -59,8 +59,9 @@ export function foundryResult(view: FoundryResultView): string {
   const editing = view.editing;
   // A value, or its small box while editing.
   // The control time is a duration, typed in its pairs of digits (time-field.ts).
+  // KO points are written short, as the game's millions: 41,861,360 as 41.9M (her, 14 Dec 02:46).
   const value = (name: string, shown: string, wide = false, placeholder = '') => !editing
-    ? escapeForPage(shown || '—')
+    ? escapeForPage((/^detail_ko_(rewards_ours|rewards_theirs|amount)$/.test(name) ? millions(shown) : shown) || '—')
     : name.startsWith('detail_control_duration')
       ? timeField({ name, value: shown, withSeconds: true, isDuration: true, className: 'fb-box', label: 'Foundry Control' })
       : `<input class="fb-box${wide ? ' wide' : ''}" name="${name}" value="${escapeForPage(shown)}" placeholder="${escapeForPage(placeholder)}" autocomplete="off">`;
@@ -131,6 +132,13 @@ export function foundryResult(view: FoundryResultView): string {
   if (!editing) return body;
   return `<form id="${FOUNDRY_RESULT_FORM_ID}" class="foundry-result-form" data-form="result" data-key="${escapeForPage(editing.formKey)}">` +
     body + '<p class="form-message" data-form-message></p></form>';
+}
+
+// A number of a million or more as millions with one decimal (43,812,000 as 43.8M); a smaller one as written.
+export function millions(written: string): string {
+  const number = Number(written.replace(/[^0-9.]/g, ''));
+  if (!written || !Number.isFinite(number) || number < 1_000_000) return written;
+  return (Math.round(number / 100_000) / 10).toFixed(1) + 'M';
 }
 
 // The game's battle banner (Foundry's, then Showdown's, her 13 Dec: "something graphical similar to what we did for
@@ -290,14 +298,16 @@ function drawBanner(banner: HTMLElement): void {
   // Foundry's full card ends with its MVPs the same way (her, 13 Dec: "the card ends with MVPs").
   const short = banner.classList.contains('no-rows');
   const lastLine = short ? banner.querySelector<HTMLElement>('.sd-one-mvp, .fb-mvps, .fb-end-line') : banner.querySelector<HTMLElement>('.rows .fb-mvps');
-  const below = lastLine || short ? 0 : width * 0.30;
-  const height = contentBottom + below;
+  // The Championship's card (blend) ends just after its last line: no fade, no room below (her, 14 Dec 02:46).
+  const ends = banner.classList.contains('blend');
+  const below = lastLine || short || ends ? 0 : width * 0.30;
+  const height = contentBottom + below + (ends ? 12 : 0);
   const fadeEnd = lastLine ? lastLine.offsetTop + lastLine.offsetHeight * 0.6 : height;
   const fadeStart = fadeEnd - width * 0.42;
   banner.style.height = height + 'px';
   banner.style.marginBottom = -below + 'px';
   const middle = width / 2, top = above, flat = width * 0.37, dip = width * 0.075;
-  const corner = 0;
+  const corner = ends ? 12 : 0;
   // A banner of one piece with the V cut, going from blue to red (the Championship's, her 14 Dec 02:36: "keep the v shape
   // ... and the card going from blue to red").
   const blend = banner.classList.contains('blend');
@@ -322,7 +332,7 @@ function drawBanner(banner: HTMLElement): void {
     <linearGradient id="fb-streak-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0.30" stop-color="#fff" stop-opacity="0"/><stop offset="0.40" stop-color="#fff" stop-opacity="0.07"/><stop offset="0.47" stop-color="#fff" stop-opacity="0"/><stop offset="0.62" stop-color="#fff" stop-opacity="0"/><stop offset="0.66" stop-color="#fff" stop-opacity="0.04"/><stop offset="0.70" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <filter id="fb-grain-${uid}"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
     <clipPath id="fb-both-${uid}"><path d="${left}"/>${right ? `<path d="${right}"/>` : ''}</clipPath>
-    <linearGradient id="fb-fade-colour-${uid}" gradientUnits="userSpaceOnUse" x1="0" y1="${lastLine ? fadeStart : height - width * 0.36}" x2="0" y2="${fadeEnd}"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fb-fade-colour-${uid}" gradientUnits="userSpaceOnUse" x1="0" y1="${ends ? height : lastLine ? fadeStart : height - width * 0.36}" x2="0" y2="${ends ? height + 1 : fadeEnd}"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <mask id="fb-fade-${uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><rect x="0" y="0" width="${width}" height="${height}" fill="url(#fb-fade-colour-${uid})"/></mask></defs>
     <g mask="url(#fb-fade-${uid})"><path d="${left}" fill="url(#fb-${blend ? 'blend' : 'blue'}-${uid})"/>${right ? `<path d="${right}" fill="url(#fb-red-${uid})"/>` : ''}
     ${['fb-shade', '', 'fb-sheen', 'fb-light', 'fb-streak'].map(fill => fill

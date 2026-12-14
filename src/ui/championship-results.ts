@@ -195,8 +195,9 @@ function rankingSection(options: ChampionshipDrawOptions): string {
   // Drawn, the ranking opens and closes under its title; the place is shown at the top of the card (her, 14 Dec
   // 00:58: "The rank should be noted at the top and then the rounds with the ranking details with expand/colapse").
   if (!editing) {
-    return '<section class="svs-part ac-ranking-part"><details class="ac-ranking-fold"><summary class="panel-title part-title">Ranking details</summary>' +
-      `<div class="ac-rank">${head}${body}</div></details></section>`;
+    // Opened and closed the same way as Foundry's Members (her, 14 Dec 02:46: "Members and details should be the same").
+    return `<details class="points-list fb-members ac-ranking-fold"><summary><span class="fb-members-title">Ranking details</span>` +
+      `<span class="count">${rows.length}</span></summary><div class="ac-rank">${head}${body}</div></details>`;
   }
   return '<section class="svs-part ac-ranking-part"><h3 class="panel-title part-title">Group ranking' +
     `<b></b></h3><div class="ac-rank editing">${head}${body}</div></section>`;
