@@ -103,7 +103,7 @@
   .foundry-result .fb.canyon-orange .cc-pic,.foundry-result .fb.canyon-orange .cc-pic .pic{width:1.125rem !important;height:1.125rem !important}
   .foundry-result .fb-sub-card.canyon-orange .fb-member .rank{color:#fff !important}
   .foundry-result .fb.canyon-orange .rows:has(.cc-line){grid-template-columns:1fr;gap:.375rem}
-  .foundry-result .fb.canyon-orange .fb-row.cc-line{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.5rem;background:rgba(96,46,14,.42);margin:0;padding:.4rem .625rem}
+  .foundry-result .fb.canyon-orange .fb-row.cc-line{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.5rem;background:rgba(96,46,14,.42);margin:0;padding:.5rem .625rem}
   .foundry-result .fb.canyon-orange .cc-line .cc-pic,.foundry-result .fb.canyon-orange .cc-line .cc-pic .pic{width:1.75rem !important;height:1.75rem !important}
   .foundry-result .fb.canyon-orange .cc-who{display:flex;flex-direction:column;align-items:flex-start;min-width:0;line-height:1.15}
   .foundry-result .fb.canyon-orange .cc-who b{color:#fff;font-size:.85rem;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
