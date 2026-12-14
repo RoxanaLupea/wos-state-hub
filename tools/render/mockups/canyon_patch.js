@@ -17,11 +17,11 @@
   // Winter Siege in its event colours, one piece (her, 18:03).
   for (const fb of Array.from(document.querySelectorAll('.fb.siege-art'))) {
     const g = fb.querySelector('svg.art linearGradient[id^="fb-blend-"]');
-    if (g) g.innerHTML = '<stop offset="0" stop-color="#5B7FD9" stop-opacity="0.80"/><stop offset="1" stop-color="#4D5E9D" stop-opacity="0.75"/>';
+    if (g) g.innerHTML = '<stop offset="0" stop-color="#4463C3" stop-opacity="0.80"/><stop offset="1" stop-color="#3048A6" stop-opacity="0.75"/>';
   }
   for (const fb of Array.from(document.querySelectorAll('.fb.showdown-colours'))) {
     const g = fb.querySelector('svg.art linearGradient[id^="fb-blend-"]');
-    if (g) g.innerHTML = '<stop offset="0" stop-color="#4FA3C9" stop-opacity="0.85"/><stop offset="1" stop-color="#3B7AA8" stop-opacity="0.80"/>';
+    if (g) g.innerHTML = '<stop offset="0" stop-color="#2673B7" stop-opacity="0.80"/><stop offset="1" stop-color="#175796" stop-opacity="0.75"/>';
   }
   if (!window.__ccAll) { const d = document.querySelector('.fb-sub-card.canyon-orange details'); if (d) d.open = true; }
 })();
