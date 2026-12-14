@@ -9,7 +9,12 @@
   .foundry-result .fb-sub-card:not(.foundry-green):not(.canyon-orange){background:linear-gradient(90deg,rgba(79,120,200,.62),rgba(120,95,160,.52) 50%,rgba(190,60,46,.58))}
   .foundry-result .fb .rows.mm-members{margin-top:.75rem}
   /* Canyon's rows on the same dark glass as the other cards' rows (her, 19:10). */
-  .foundry-result .fb .fb-row.cc-line{background:rgba(10,14,26,.40) !important}`;
+  .foundry-result .fb .fb-row.cc-line{background:rgba(10,14,26,.40) !important}
+  /* Canyon's name and title as the other cards': the name as the MVP band's name, the title as the rows' labels, both white (her, 19:16). */
+  .foundry-result .fb.canyon-orange .cc-who b{font-size:.875rem !important;font-weight:800 !important;color:#fff !important}
+  .foundry-result .fb.canyon-orange .cc-who small{font-size:.71875rem !important;font-weight:700 !important;color:#fff !important}
+  /* The rows a little less padded so the card keeps Foundry's height. */
+  .foundry-result .fb.canyon-orange .fb-row.cc-line{padding-top:.38rem !important;padding-bottom:.38rem !important}`;
   document.head.appendChild(st);
   // The short Foundry card: "ours Members theirs" as a row of the card, the Members card under it gone.
   for (const panel of Array.from(document.querySelectorAll('.latest-panel[data-result-history=foundry] .foundry-legion, .latest-panel[data-result-history=foundry]'))) {
