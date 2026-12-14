@@ -279,7 +279,10 @@ export function layOutResultPanels(root: ParentNode, redraw = true): void {
     if (!panels.length || !width) continue;
     const gap = parseFloat(getComputedStyle(box).columnGap) || 16;
     const columns = Math.max(1, Math.floor((width + gap) / (PANEL_MIN_WIDTH + gap)));
-    const panelWidth = (width - (columns - 1) * gap) / columns;
+    // One column (the phone): the panel keeps the computer's width, centred, so the card has the same proportions
+    // everywhere (her, 14 Dec 06:46).
+    const panelWidth = columns === 1 ? Math.min(width, PANEL_MIN_WIDTH) : (width - (columns - 1) * gap) / columns;
+    const inset = columns === 1 ? (width - panelWidth) / 2 : 0;
     // A panel may take several columns (data-span: Foundry's two legions under one title) or go under the panel before
     // it (data-stack="under": Winter Siege under Showdown), her 14 Dec 03:29.
     const spanOf = (panel: HTMLElement) => Math.min(columns, Math.max(1, Number(panel.dataset.span) || 1));
@@ -289,7 +292,7 @@ export function layOutResultPanels(root: ParentNode, redraw = true): void {
       panel.classList.toggle('narrowed', span < (Number(panel.dataset.span) || 1));
     }
     if (redraw) drawFoundryResults(box);
-    if (box.hasAttribute('data-in-order')) { layOutInOrder(box, panels, columns, panelWidth, gap); continue; }
+    if (box.hasAttribute('data-in-order')) { layOutInOrder(box, panels, columns, panelWidth, gap, inset); continue; }
     const heights = new Array<number>(columns).fill(0);
     let nextColumn = 0, lastColumn = 0;
     panels.forEach(panel => {
@@ -308,7 +311,7 @@ export function layOutResultPanels(root: ParentNode, redraw = true): void {
         nextColumn = columns;
       }
       const top = Math.max(...heights.slice(column, column + span));
-      panel.style.left = column * (panelWidth + gap) + 'px';
+      panel.style.left = inset + column * (panelWidth + gap) + 'px';
       panel.style.top = top + 'px';
       for (let index = column; index < column + span; index++) heights[index] = top + panel.offsetHeight + gap;
       lastColumn = column;
@@ -323,7 +326,7 @@ export function layOutResultPanels(root: ParentNode, redraw = true): void {
 // (data-day-part) go side by side when two neighbouring columns are equally filled, with their date once over both;
 // otherwise each carries its own date (03:57).
 const LEAST_GAP_BETWEEN_SHORT = 8;
-function layOutInOrder(box: HTMLElement, panels: HTMLElement[], columns: number, panelWidth: number, gap: number): void {
+function layOutInOrder(box: HTMLElement, panels: HTMLElement[], columns: number, panelWidth: number, gap: number, inset = 0): void {
   for (const panel of panels) {
     const head = panel.querySelector<HTMLElement>(':scope > .history-head');
     if (head) { head.style.width = ''; head.style.visibility = ''; }
@@ -343,7 +346,7 @@ function layOutInOrder(box: HTMLElement, panels: HTMLElement[], columns: number,
     const start = startOf(column, index);
     const rowTop = Math.floor(start / 2) * (rowHeight + gap);
     const top = start % 2 ? rowTop + rowHeight - sizes[index] : rowTop;
-    panels[index].style.left = column * (panelWidth + gap) + 'px';
+    panels[index].style.left = inset + column * (panelWidth + gap) + 'px';
     panels[index].style.top = top + 'px';
     halves[column] = start + needs(index);
   };
