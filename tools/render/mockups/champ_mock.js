@@ -11,6 +11,9 @@
   const space = document.createElement('div'); space.className = 'cc-podium-space'; fb.querySelector('.verdict').after(space);
   const st = document.createElement('style');
   st.textContent = `
+  /* Our row in Ranking details in the WIN's yellow, not blue (her, 19:37). */
+  .ac-rank > .us, .ac-rank > .us.who{color:#F8D068 !important}
+  .ac-rank > .us.who small{color:color-mix(in srgb,#F8D068 70%,transparent) !important}
   /* Lanes: golden for a lane we won, neutral for one we lost, not blue and red (her, 19:03). */
   .ac-lane.o{background:linear-gradient(90deg,#D9A93E,#F8D068) !important}
   .ac-lane.t{background:linear-gradient(90deg,#D3D8E0,#B4BAC6) !important}
