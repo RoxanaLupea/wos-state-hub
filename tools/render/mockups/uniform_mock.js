@@ -5,7 +5,7 @@
   const st = document.createElement('style');
   st.textContent = `
   .foundry-result .fb-sub-card.foundry-green{background:linear-gradient(90deg,rgba(156,192,122,.62),rgba(127,170,98,.56) 50%,rgba(156,192,122,.62))}
-  .foundry-result .fb-sub-card.canyon-orange{background:linear-gradient(90deg,rgba(224,138,69,.62),rgba(228,152,91,.56) 40%,rgba(233,171,121,.52))}
+  .foundry-result .fb-sub-card.canyon-orange{background:linear-gradient(90deg,rgba(224,138,69,.62),rgba(200,116,58,.56) 50%,rgba(224,138,69,.62))}
   .foundry-result .fb-sub-card:not(.foundry-green):not(.canyon-orange){background:linear-gradient(90deg,rgba(79,120,200,.62),rgba(120,95,160,.52) 50%,rgba(190,60,46,.58))}
   .foundry-result .fb .rows.mm-members{margin-top:.75rem}`;
   document.head.appendChild(st);
