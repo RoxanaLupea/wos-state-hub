@@ -823,12 +823,13 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
   // A panel that opens its history has a go-to arrow after its name (her, 14 Dec 03:33).
   // Drawn as a link (her, 14 Dec 03:35: "more like a link"): a box with an arrow going out of it.
   // In the page's icon style (her, 14 Dec 03:38), the edit icon's: one stroke from the page's colour into white, a soft glow.
-  const GO_TO = '<svg class="go-to edit-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="go-to-colour" x1="0" y1="0" x2="1" y2="1">' +
+  // Each its own gradient id: one shared id would draw every icon in the first panel's colour (her, 14 Dec 03:43).
+  const goTo = (eventTypeId: string) => `<svg class="go-to edit-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="go-to-${eventTypeId}" x1="0" y1="0" x2="1" y2="1">` +
     '<stop offset="0" style="stop-color: var(--edit-colour)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs>' +
-    '<g fill="none" stroke="url(#go-to-colour)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+    `<g fill="none" stroke="url(#go-to-${eventTypeId})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">` +
     '<path d="M11 3.5H7A3.5 3.5 0 0 0 3.5 7v10A3.5 3.5 0 0 0 7 20.5h10a3.5 3.5 0 0 0 3.5-3.5v-4"/><path d="M14.5 3.5h6v6"/><path d="M20.5 3.5L11 13"/></g></svg>';
   const head = (eventTypeId: string, title: string, beside: string, goes = false) =>
-    `<div class="history-head">${eventBadge(eventTypeId, 'small')}<h2>${escapeForPage(title)}</h2>${goes ? GO_TO : ''}` +
+    `<div class="history-head">${eventBadge(eventTypeId, 'small')}<h2>${escapeForPage(title)}</h2>${goes ? goTo(eventTypeId) : ''}` +
     `${beside ? `<span class="head-beside">${escapeForPage(beside)}</span>` : ''}</div>`;
   const panel = (eventTypeId: string, title: string, body: string, beside: string, opensHistory: boolean) =>
     `<div class="latest-panel${opensHistory ? ' opens-history' : ''}" style="--event-colour:${escapeForPage(eventTypeColor(eventTypeId))}"` +
