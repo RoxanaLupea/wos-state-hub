@@ -1909,13 +1909,19 @@ function fillResultPictures(): void {
   hand();
   if (!person || !missing.length) return;
   for (const id of missing) resultPicturesAsked.add(id);
-  for (let start = 0; start < missing.length; start += 200) {
-    void readGamePlayers(missing.slice(start, start + 200)).then(rows => {
-      for (const row of rows) { const read = gameReadOf(row); if (read) gameReads.set(String(row.player_id), read); }
-      hand();
-      draw();
-    }).catch(() => undefined);
-  }
+  // Read in parts, then drawn once, so the cards do not jump each time a part arrives.
+  const parts: Promise<Row[]>[] = [];
+  for (let start = 0; start < missing.length; start += 200)
+    parts.push(readGamePlayers(missing.slice(start, start + 200)).catch(() => [] as Row[]));
+  void Promise.all(parts).then(results => {
+    let found = false;
+    for (const row of results.flat()) {
+      const read = gameReadOf(row);
+      if (read) { gameReads.set(String(row.player_id), read); if (read.avatar) found = true; }
+    }
+    hand();
+    if (found) draw();
+  });
 }
 
 // The state's players from its alliances' rosters, to find the transfer manager by name.
