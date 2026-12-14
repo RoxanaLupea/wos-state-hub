@@ -154,6 +154,7 @@ export function millions(written: string): string {
 // with the event's icon, and a row per part of the battle. Drawn by drawFoundryResults inside a .foundry-result.
 export interface BattleBannerParts {
   className: string; verdictHtml: string; oursHtml: string; theirsHtml: string;
+  // The opponent's box mirrors ours: number then picture (her, 14 Dec 18:21).
   icon: string; ourTotalHtml: string; theirTotalHtml: string; rowsHtml: string;
 }
 // Victory or Defeat as the game draws them, her pictures (13 Dec).
@@ -166,7 +167,7 @@ export function battleBanner(parts: BattleBannerParts): string {
   return `<div class="fb${parts.className}"><svg class="art" aria-hidden="true"></svg><div class="verdict">${parts.verdictHtml}</div>` +
     `<div class="sides"><span class="side">${parts.oursHtml}</span><div class="vs"><img src="${imageUrl('results/vs-ice')}" alt="VS"></div><span class="side theirs">${parts.theirsHtml}</span></div>` +
     `<div class="totals"><strong class="ours">${parts.icon}${parts.ourTotalHtml}</strong>` +
-    `<strong class="theirs">${parts.icon}${parts.theirTotalHtml}</strong></div>` +
+    `<strong class="theirs">${parts.theirTotalHtml}${parts.icon}</strong></div>` +
     `<div class="rows">${parts.rowsHtml}</div></div>`;
 }
 
