@@ -4,6 +4,14 @@ Applies to every event and page. A page or event never draws this element anothe
 
 ## Decisions
 
+- Canyon card APPROVED as a mockup (Roxanne, 14 Dec 12:31: "Ok, I like it"; tools/render/mockups/canyon_mock.js):
+  one card per legion in Canyon's orange (#E08A45 to a lighter orange of the same hue, #E9AB79, at the calendar bar's
+  strength); her podium shields (results/podium-1..3) rise out of the top as far as Victory does on Foundry, side by
+  side with space between the wings, 1 in the middle a little bigger and higher, each alliance written inside its
+  shield (tag without brackets, name small, state, points), no glow; one line per stat as the game's mail: the MVP's
+  picture, name, the stat small under it, then their part / the total; Members with the personal points, place
+  numbers white; Edit in the head. Not built yet.
+
 - Edit, every event with results (Roxanne, 14 Dec 11:21: "that should be how all of them are done"): once results
   are saved, Edit is in the event's head in Add results' place, never on the tabs' or legions' line; Cancel and Save
   stay on that line while editing. Foundry and Championship moved there 14 Dec (preview).
