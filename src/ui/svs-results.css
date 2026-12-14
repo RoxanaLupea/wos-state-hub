@@ -226,7 +226,7 @@
   .alliance-results .result-back.day-back { display: inline-flex !important; }
 }
 /* Foundry's two legions side by side under one title (her, 14 Dec 03:29); one under the other where there is one column. */
-.latest-panel .foundry-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); column-gap: var(--gutter, 1rem); row-gap: 1rem; }
+.latest-panel .foundry-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter, 1rem); row-gap: 1rem; }
 .latest-panel.narrowed .foundry-pair { grid-template-columns: 1fr; }
 /* Each legion's name in the empty corner above its card, so both cards start at the same height as the others. */
 .latest-panel .foundry-legion { position: relative; min-width: 0; }

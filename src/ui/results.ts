@@ -843,11 +843,20 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
     const runs = runsOf(historyOf);
     // Each titled by its date alone, no event logo; Foundry's legion just above its card on the left, as on the results
     // page (her, 14 Dec 03:54).
-    const panels = runs.map(one => {
-      const card = historyOf === 'foundry'
-        ? `<div class="foundry-legion"><span class="legion-label">Legion ${escapeForPage(legionOf(one))}</span>${cardOf(historyOf, one)}</div>`
-        : cardOf(historyOf, one);
-      return panel(historyOf, shortDayYearText(dayFromText(String(one.row.event_date))), card, '', false, false);
+    // Foundry's legions of one day under that date written once, side by side, as on the results page (her, 14 Dec 03:55).
+    const days: SavedResult[][] = [];
+    for (const one of runs) {
+      const last = days[days.length - 1];
+      if (historyOf === 'foundry' && last && last[0].row.event_date === one.row.event_date) last.push(one);
+      else days.push([one]);
+    }
+    const panels = days.map(day => {
+      const date = shortDayYearText(dayFromText(String(day[0].row.event_date)));
+      if (historyOf !== 'foundry') return panel(historyOf, date, cardOf(historyOf, day[0]), '', false, false);
+      const pair = '<div class="foundry-pair">' + day.map(one =>
+        `<div class="foundry-legion"><span class="legion-label">Legion ${escapeForPage(legionOf(one))}</span>${cardOf(historyOf, one)}</div>`).join('') + '</div>';
+      // Every day two columns wide, a day with one legion too (its card on the left), so the days stay in date order.
+      return panel(historyOf, date, pair, '', false, false).replace('<div class="latest-panel', '<div data-span="2" class="latest-panel');
     }).join('');
     latest = `<div class="result-history"><div class="result-history-top"><button type="button" class="day-back result-back" data-result-history="">` +
       `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"` +
