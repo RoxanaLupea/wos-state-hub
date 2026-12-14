@@ -184,13 +184,17 @@ export function resultsTab(options: ResultsOptions): string {
 // says add results"), for whoever may record them, once the run has something to record,
 // while it has none.
 export function addResultsHead(options: ResultsOptions): string {
-  if (!keepsResults(options.eventTypeId) || !options.canRecord || !mayRecord(options)) return '';
+  if (!keepsResults(options.eventTypeId) || !mayRecord(options)) return '';
   if (options.eventTypeId === 'foundry') {
     if (isEditing(options)) return '';
     const missing = foundryLegionsMissing(options);
-    return missing.length ? addResultsButton(resultsKey(options) + '|' + missing[0]) : '';
+    if (missing.length) return options.canRecord ? addResultsButton(resultsKey(options) + '|' + missing[0]) : '';
+    // Once every legion has its results, Edit takes Add results' place in the head, for the legion shown, not on the
+    // legions' line (her, 14 Dec 11:10: "If add results is at the top, that's where edit goes").
+    const shown = foundryLegionShown(options);
+    return shown ? editResultsButton(resultsKey(options) + '|' + shown) : '';
   }
-  if (isEditing(options)) return '';
+  if (!options.canRecord || isEditing(options)) return '';
   // Once results are kept, Edit takes the place of Add results, drawn the same way (Roxanne, 28 Nov: "add results and
   // edit, they swap places, and the edit has the design we agreed on").
   const has = runHasResults(options);
@@ -1045,9 +1049,11 @@ function foundryResults(options: ResultsOptions, allianceId: string, recorded: R
     name: String(entry.member.nick_name ?? ''), avatar: entry.member.avatar_url ? String(entry.member.avatar_url) : null
   })).filter(one => one.name);
   void recorded;
+  // Edit is in the head once every legion has results (addResultsHead); on this line only while a legion still has
+  // none, and Cancel and Save while editing.
   const actions = !mayRecord(options) ? ''
     : edited ? cancelWord() + saveWord('Save').replace('type="submit"', `type="submit" form="${FOUNDRY_RESULT_FORM_ID}"`)
-      : editButton(resultsKey(options) + '|' + shown);
+      : foundryLegionsMissing(options).length ? editButton(resultsKey(options) + '|' + shown) : '';
   return foundryResult({
     tabsHtml: tabs, actionsHtml: actions,
     legion: shown, ourState: options.stateNumber, ourTag: tag, ourName: alliance?.name ?? '',
