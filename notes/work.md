@@ -28,6 +28,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   rise out of the card's top; stats as two lines (stat and total; MVP under it). 12:12: her own clean shields
   (podium-1..3.png, preview), close together, 1 in the middle bigger and higher, each alliance written inside its
   shield (tag, name, state, points).
+  12:16-12:19: shield 1 124 px (moderate, space between wings), text padded, tags without brackets, no glow, 1 rises
+  52 px above the card as Victory does; card in Canyon's colours at the calendar bar's strength (was brown at
+  Foundry's strength). Every Canyon picture shows the Foundry card next to it (her, 12:18).
 - Released 14 Dec 02:57 (all preview work since 13 Dec 17:15): results cards (Foundry, Showdown, Winter Siege,
   Championship), My alliance › Results with history, lists scrolling on the PC, 1000-row reading. The State of Power
   banner draft went live with it (she has not designed it); taken off on the preview 14 Dec 04:50 (her: "nothing
