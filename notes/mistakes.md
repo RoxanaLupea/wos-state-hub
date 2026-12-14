@@ -149,3 +149,4 @@ Mistakes: 50
 70. Championship: "It needs a card too, but not the half split" meant her content inside a card like the banners, one colour; I first replaced her content, then put it on My alliance › Results with no card (14 Dec 00:48-02:25).
 71. Link icons on My alliance › Results shared one gradient id, so all took Foundry's colour; showed it as each event's colour without checking (14 Dec 03:42).
 72. Put a count of results on the history page's title; she never asked for it (14 Dec 00:31; removed 03:44).
+73. Release 04:22: merged a stale origin/preview (fetched without a refspec), so the first push published nothing new; caught before telling her and merged again (14 Dec 04:25).
