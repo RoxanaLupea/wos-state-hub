@@ -297,27 +297,43 @@ export function layOutResultPanels(root: ParentNode): void {
   }
 }
 
-// An event's history: the panels in date order, row by row. A Foundry day's two legions (data-day-part) carry their date
-// once, over both, when they share a row, and each its own when the second goes to the next row (her, 14 Dec 03:57).
+// An event's history: the panels in date order, each under the shortest column (leftmost when even), so no space is left
+// under a short card (her, 14 Dec 04:00). A Foundry day's two legions (data-day-part) go side by side when the shortest
+// column has a neighbour about as low, with their date once over both; otherwise each carries its own date (03:57).
+const SAME_ROW_SLACK = 24;
 function layOutInOrder(box: HTMLElement, panels: HTMLElement[], columns: number, panelWidth: number, gap: number): void {
-  let rowTop = 0, rowBottom = 0, column = 0, firstColumn = -1;
-  for (const panel of panels) {
-    if (column === columns) { column = 0; rowTop = rowBottom; }
-    const head = panel.querySelector<HTMLElement>(':scope > .history-head');
-    if (head) { head.style.width = ''; head.style.visibility = ''; }
-    const part = panel.dataset.dayPart;
-    if (part === 'first') firstColumn = column;
-    if (part === 'second' && head && column === firstColumn + 1) {
-      head.style.visibility = 'hidden';
-      const firstHead = panel.previousElementSibling?.querySelector<HTMLElement>(':scope > .history-head');
-      if (firstHead) firstHead.style.width = 2 * panelWidth + gap + 'px';
-    }
+  const heights = new Array<number>(columns).fill(0);
+  const shortest = () => heights.indexOf(Math.min(...heights));
+  const place = (panel: HTMLElement, column: number, top: number) => {
     panel.style.left = column * (panelWidth + gap) + 'px';
-    panel.style.top = rowTop + 'px';
-    rowBottom = Math.max(rowBottom, rowTop + panel.offsetHeight + gap);
-    column++;
+    panel.style.top = top + 'px';
+    heights[column] = top + panel.offsetHeight + gap;
+  };
+  for (let index = 0; index < panels.length; index++) {
+    const panel = panels[index];
+    for (const head of [panel, panels[index + 1]].map(one => one?.querySelector<HTMLElement>(':scope > .history-head')))
+      if (head) { head.style.width = ''; head.style.visibility = ''; }
+    let column = shortest();
+    const second = panel.dataset.dayPart === 'first' ? panels[index + 1] : undefined;
+    // The two neighbouring columns that are lowest together, used when about as low as the shortest column.
+    let pairStart = -1, pairTop = Infinity;
+    for (let start = 0; second && start + 1 < columns; start++) {
+      const top = Math.max(heights[start], heights[start + 1]);
+      if (top < pairTop) { pairTop = top; pairStart = start; }
+    }
+    if (second && pairStart >= 0 && pairTop - heights[column] <= SAME_ROW_SLACK) {
+      column = pairStart;
+      const top = pairTop;
+      place(panel, column, top);
+      place(second, column + 1, top);
+      const head = panel.querySelector<HTMLElement>(':scope > .history-head');
+      const secondHead = second.querySelector<HTMLElement>(':scope > .history-head');
+      if (head) head.style.width = 2 * panelWidth + gap + 'px';
+      if (secondHead) secondHead.style.visibility = 'hidden';
+      index++;
+    } else place(panel, column, heights[column]);
   }
-  box.style.height = Math.max(0, rowBottom - gap) + 'px';
+  box.style.height = Math.max(0, Math.max(...heights) - gap) + 'px';
 }
 
 function roundedPath(points: number[][], radii: number[]): string {
