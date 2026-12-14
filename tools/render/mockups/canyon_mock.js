@@ -89,7 +89,7 @@
   .foundry-result .fb-sub-card.canyon-orange .fb-members-title,.foundry-result .fb-sub-card.canyon-orange .points-list summary::after{color:#FFE1C2;border-color:#FFE1C2}
   .foundry-result .fb-sub-card.canyon-orange .count,.foundry-result .fb-sub-card.canyon-orange .fb-member{color:#fff}
   .foundry-result .fb-sub-card.canyon-orange .fb-member{display:grid;grid-template-columns:1.5rem 1fr auto;gap:.5rem;padding:.2rem .25rem}
-  .latest-panel[data-result-history=canyon] .fb .legion-label{position:static !important;top:auto !important;bottom:auto !important;left:auto !important;display:block;transform:none !important;color:#FFFFFF !important;margin:.375rem .875rem .375rem}
+  .latest-panel[data-result-history=canyon] .fb .legion-label{position:static !important;top:auto !important;bottom:auto !important;left:auto !important;display:block;text-align:center;transform:none !important;color:#FFFFFF !important;margin:.375rem .875rem .375rem}
   .latest-panel[data-result-history=canyon] .foundry-legion{margin-top:1.5rem}`;
   st.textContent += `
   /* Darker behind each element; the stats two by two, tighter (her, 12:22). */
