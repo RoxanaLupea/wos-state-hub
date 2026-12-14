@@ -6,14 +6,11 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Now (14 Dec 05:15): "buggy" meant only the time to load or swap a tab (her, 05:03). Measured in the render: a swap
   takes 50-90 ms on the laptop, 300-600 ms on a phone slowed 4x. On the preview (0c048c1): result cards read only the
   players' pictures (was each player's whole game read, about 740 kB). Foundry card in Foundry green, one piece, a
-  Foundry card mockup (scratch build in /tmp/mock, nothing on the site), as she has steered it 05:10-05:48: one piece in
-  Foundry green, even on both sides (no light/dark split); our tag, state, name and numbers light green (#C9EBA6), MVP
-  amounts too; the opponent's tag, state, name and numbers soft red (#FF9480); reward names, MVPs, MVP titles, MVP
-  names and Members white; totals boxes both dark glass. Then (05:57-06:03): alliances at the top white; MVP scores
-  white; Members word, arrow and count light green, its names and scores white; her bullet picture by the totals
-  (public/images/results/arsenal-bullet.png, on the preview branch, not used yet); member place numbers white; MVPs
-  title light green; opponent red lighter (#FFA999); her ice VS turned green (CSS filter), a little darker; Legion 1/2
-  light green, a little right. Long card: her "ok" (06:10). Short card shown: MVP light green, our MVP white, theirs red.
+- Released 14 Dec 06:26 (her "this can go on the live site", 06:22): Foundry card in Foundry green (one piece, ours
+  light green, theirs light red #FFA999, alliances and labels white, MVPs title, Members and arrow light green, her
+  bullet by the totals, VS turned green, Legion 1/2 light green). Only that went live (cherry-picked).
+- On the preview, not live: result cards read only players' pictures (0c048c1); phone sign-in card on the edges with
+  its own inside space again (the phone grid of 12 Dec 20:20 had taken both away; she saw it 06:23).
 - Released 14 Dec 02:57 (all preview work since 13 Dec 17:15): results cards (Foundry, Showdown, Winter Siege,
   Championship), My alliance › Results with history, lists scrolling on the PC, 1000-row reading. The State of Power
   banner draft went live with it (she has not designed it); taken off on the preview 14 Dec 04:50 (her: "nothing
