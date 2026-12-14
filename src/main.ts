@@ -2283,6 +2283,13 @@ function resultRunDate(occurrence: Occurrence, nearby: Occurrence[]): string {
       .sort((left, right) => left.startDay - right.startDay)[0];
     if (battle) return textFromDay(battle.startDay);
   }
+  // Foundry's results are kept on its legions' battle day: the state's Foundry week (Monday to Sunday) shows the results of
+  // the day our legions fought in it (her, 14 Dec 04:41: the 13 Dec result was missing from the calendar's card).
+  if (occurrence.eventTypeId === 'foundry' && occurrence.endDay > occurrence.startDay) {
+    const legion = nearby.find(one => one.eventTypeId === 'foundry' && one.startDay === one.endDay &&
+      one.startDay >= occurrence.startDay && one.startDay <= occurrence.endDay && one.allianceIds.includes(view.myAllianceId ?? ''));
+    return textFromDay(legion ? legion.startDay : occurrence.endDay);
+  }
   const parentId = partOfByEventTypeId.get(occurrence.eventTypeId);
   const parent = parentId ? nearby.find(one => one.eventTypeId === parentId &&
     one.startDay <= occurrence.startDay && one.endDay >= occurrence.startDay) : undefined;
