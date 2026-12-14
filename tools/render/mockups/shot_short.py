@@ -22,6 +22,8 @@ with sync_playwright() as p:
     pg.evaluate(open('/tmp/work/showdown_mock.js').read()); pg.wait_for_timeout(600)
     pg.evaluate("window.__ccAll=true; window.__ccLayout='list'")
     pg.evaluate(open('/tmp/work/canyon_patch.js').read()); pg.wait_for_timeout(300)
+    pg.evaluate(open('/tmp/work/uniform_mock.js').read()); pg.wait_for_timeout(2500)
+    print('short heights', pg.evaluate('window.__uniformDone'))
     pg.evaluate("window.dispatchEvent(new Event('resize'))"); pg.wait_for_timeout(1500)
     pg.evaluate(open('/tmp/work/canyon_patch.js').read()); pg.wait_for_timeout(300)
     # Canyon's card shape (the Championship kind) starts 25 px higher in its drawing than Foundry's: move it down so
