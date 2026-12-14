@@ -1,6 +1,8 @@
 /* A Foundry legion's result as the game's banner (foundry-result.ts). Sizes follow the banner's
    width (--w), so the proportions hold on every screen, as on the accepted mockup. */
-.foundry-result { margin-top: 0.125rem; }
+/* Padding, not margin: a margin folds into the title's and is lost on every event but Foundry, whose legions hold it;
+   so every card starts on the same line (her, 14 Dec 17:51). */
+.foundry-result { padding-top: 0.125rem; }
 .foundry-result .fb { position: relative; isolation: isolate; --w: 18.75rem; }
 .foundry-result .fb .art { position: absolute; left: 0; top: 0; z-index: -1; overflow: visible; filter: drop-shadow(0 0.625rem 1.125rem rgba(0,0,0,0.22)); }
 .foundry-result .fb .verdict { position: absolute; left: 0; right: 0; z-index: 4; display: flex; justify-content: center; }
