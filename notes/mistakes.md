@@ -147,3 +147,4 @@ Mistakes: 50
 68. Asked what her Championship design was, then misread her "No" and her picture: removed the lane bars and the red state numbers that were her design (14 Dec 01:23).
 69. Championship: she said to use the 1/2/3 rank for the rank shown first; I put the badges in the ranking rows instead (14 Dec 01:30).
 70. Championship: "It needs a card too, but not the half split" meant her content inside a card like the banners, one colour; I first replaced her content, then put it on My alliance › Results with no card (14 Dec 00:48-02:25).
+71. Link icons on My alliance › Results shared one gradient id, so all took Foundry's colour; showed it as each event's colour without checking (14 Dec 03:42).
