@@ -49,8 +49,11 @@
       const tallest = Math.max(...heights);
       shorts.forEach((f, i) => {
         const add = tallest - heights[i]; if (add < 1) return;
+        // Half the room above the content, half under it, so the content sits lower (her, 18:49).
+        const sides = f.querySelector('.sides');
+        if (sides) sides.style.setProperty('margin-top', (parseFloat(getComputedStyle(sides).marginTop) + add / 2) + 'px', 'important');
         const last = f.querySelector('.rows') || f;
-        last.style.paddingBottom = (parseFloat(getComputedStyle(last).paddingBottom) + add) + 'px';
+        last.style.paddingBottom = (parseFloat(getComputedStyle(last).paddingBottom) + add / 2) + 'px';
       });
       window.dispatchEvent(new Event('resize'));
       window.__uniformDone = shorts.map(f => Math.round(f.querySelector('svg.art path').getBBox().height));
