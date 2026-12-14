@@ -298,42 +298,61 @@ export function layOutResultPanels(root: ParentNode): void {
 }
 
 // An event's history: the panels in date order, each under the shortest column (leftmost when even), so no space is left
-// under a short card (her, 14 Dec 04:00). A Foundry day's two legions (data-day-part) go side by side when the shortest
-// column has a neighbour about as low, with their date once over both; otherwise each carries its own date (03:57).
-const SAME_ROW_SLACK = 24;
+// under a short card (her, 14 Dec 04:00). Two short cards take the height of one full card: the first at the top of the
+// full card's row, the second ending with it, so every row lines up at the bottom (04:14). A Foundry day's two legions
+// (data-day-part) go side by side when two neighbouring columns are equally filled, with their date once over both;
+// otherwise each carries its own date (03:57).
+const LEAST_GAP_BETWEEN_SHORT = 8;
 function layOutInOrder(box: HTMLElement, panels: HTMLElement[], columns: number, panelWidth: number, gap: number): void {
-  const heights = new Array<number>(columns).fill(0);
-  const shortest = () => heights.indexOf(Math.min(...heights));
-  const place = (panel: HTMLElement, column: number, top: number) => {
-    panel.style.left = column * (panelWidth + gap) + 'px';
-    panel.style.top = top + 'px';
-    heights[column] = top + panel.offsetHeight + gap;
+  for (const panel of panels) {
+    const head = panel.querySelector<HTMLElement>(':scope > .history-head');
+    if (head) { head.style.width = ''; head.style.visibility = ''; }
+  }
+  const sizes = panels.map(panel => panel.offsetHeight);
+  const shortest = Math.min(...sizes);
+  const isFull = sizes.map(size => size > shortest * 1.5);
+  const tallestShort = Math.max(...sizes.filter((_, index) => !isFull[index]), 0);
+  const tallestFull = Math.max(...sizes.filter((_, index) => isFull[index]), 0);
+  // One row: a full card, or two short cards with at least a small gap between them.
+  const rowHeight = Math.max(tallestFull, 2 * tallestShort + (tallestFull ? LEAST_GAP_BETWEEN_SHORT : gap));
+  // Each column counts halves of a row; a full card takes two halves and starts at a row's top.
+  const halves = new Array<number>(columns).fill(0);
+  const needs = (index: number) => isFull[index] ? 2 : 1;
+  const startOf = (column: number, index: number) => isFull[index] && halves[column] % 2 ? halves[column] + 1 : halves[column];
+  const place = (index: number, column: number) => {
+    const start = startOf(column, index);
+    const rowTop = Math.floor(start / 2) * (rowHeight + gap);
+    const top = start % 2 ? rowTop + rowHeight - sizes[index] : rowTop;
+    panels[index].style.left = column * (panelWidth + gap) + 'px';
+    panels[index].style.top = top + 'px';
+    halves[column] = start + needs(index);
+  };
+  const lowest = (index: number) => {
+    let best = 0;
+    for (let column = 1; column < columns; column++) if (startOf(column, index) < startOf(best, index)) best = column;
+    return best;
   };
   for (let index = 0; index < panels.length; index++) {
     const panel = panels[index];
-    for (const head of [panel, panels[index + 1]].map(one => one?.querySelector<HTMLElement>(':scope > .history-head')))
-      if (head) { head.style.width = ''; head.style.visibility = ''; }
-    let column = shortest();
+    const column = lowest(index);
     const second = panel.dataset.dayPart === 'first' ? panels[index + 1] : undefined;
-    // The two neighbouring columns that are lowest together, used when about as low as the shortest column.
-    let pairStart = -1, pairTop = Infinity;
+    let pairStart = -1;
     for (let start = 0; second && start + 1 < columns; start++) {
-      const top = Math.max(heights[start], heights[start + 1]);
-      if (top < pairTop) { pairTop = top; pairStart = start; }
+      const begins = startOf(start, index);
+      if (begins === startOf(column, index) && begins === startOf(start + 1, index + 1) && isFull[index] === isFull[index + 1]) { pairStart = start; break; }
     }
-    if (second && pairStart >= 0 && pairTop - heights[column] <= SAME_ROW_SLACK) {
-      column = pairStart;
-      const top = pairTop;
-      place(panel, column, top);
-      place(second, column + 1, top);
+    if (second && pairStart >= 0) {
+      place(index, pairStart);
+      place(index + 1, pairStart + 1);
       const head = panel.querySelector<HTMLElement>(':scope > .history-head');
       const secondHead = second.querySelector<HTMLElement>(':scope > .history-head');
       if (head) head.style.width = 2 * panelWidth + gap + 'px';
       if (secondHead) secondHead.style.visibility = 'hidden';
       index++;
-    } else place(panel, column, heights[column]);
+    } else place(index, column);
   }
-  box.style.height = Math.max(0, Math.max(...heights) - gap) + 'px';
+  const rows = Math.ceil(Math.max(...halves) / 2);
+  box.style.height = Math.max(0, rows * (rowHeight + gap) - gap) + 'px';
 }
 
 function roundedPath(points: number[][], radii: number[]): string {
