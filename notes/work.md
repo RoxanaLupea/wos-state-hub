@@ -12,8 +12,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Released 14 Dec 06:31 (her "push this one too"): phone sign-in card on the edges with its own inside space again (the
   phone grid of 12 Dec 20:20 had taken both away; she saw it 06:23).
 - Released 14 Dec 06:34 (her "Yes"): result cards read only players' pictures. Preview and live the same again.
-- On the preview (14 Dec 17:16): result tags without brackets (Foundry, Showdown, Winter Siege); on the phone Foundry's
-  two legions 8 px apart, like two events (was 16).
+- On the preview (14 Dec 17:18): result tags without brackets (Foundry, Showdown, Winter Siege). The 8 px legion gap
+  and a try moving Foundry's content up were reverted (her, 17:15-17:17: not what she meant).
 - On the preview (14 Dec 06:48): on the phone a result panel keeps the computer's width (310 px), centred (her, 06:46).
   Results players matched to IDs: rule in standards/results.md; 18 old MVP entries match exactly, wait for her yes.
   Foundry card green: kept as it is (her, 11:04, after seeing the bar's shades and strength).
