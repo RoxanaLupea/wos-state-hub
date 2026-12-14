@@ -232,3 +232,10 @@
 .latest-panel .foundry-legion { position: relative; min-width: 0; }
 .latest-panel .legion-label { position: absolute; top: 0.375rem; left: 0; z-index: 5; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
 .latest-panel[data-stack="under"] { margin-top: 0; }
+/* Her pick for the panel titles (14 Dec 03:33): proposal A, the name as written, white, a little larger, centred, with a
+   go-to arrow after it; each legion's name in white just above its card, on the left. */
+.latest-panel .history-head { justify-content: center; }
+.latest-panel .history-head h2 { text-transform: none; letter-spacing: 0; font-size: 1.0625rem; font-weight: 800; color: var(--text); }
+.latest-panel .history-head .go-to { width: 1.125rem; height: 1.125rem; flex: none; color: var(--text); margin-left: -0.25rem; }
+.latest-panel .foundry-legion { container-type: inline-size; }
+.latest-panel .legion-label { top: calc(16cqw - 1.125rem); left: 0.25rem; color: var(--text); }

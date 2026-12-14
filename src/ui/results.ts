@@ -820,13 +820,16 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
   };
   // Every panel has a title, the legion at its right for Foundry, so every card starts at the same height (her, 13 Dec
   // 19:37: "something that I could put on the right of Foundry Battle ... Legion 1 or Legion 2").
-  const head = (eventTypeId: string, title: string, beside: string) =>
-    `<div class="history-head">${eventBadge(eventTypeId, 'small')}<h2>${escapeForPage(title)}</h2>` +
+  // A panel that opens its history has a go-to arrow after its name (her, 14 Dec 03:33).
+  const GO_TO = '<svg class="go-to" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"' +
+    ' stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  const head = (eventTypeId: string, title: string, beside: string, goes = false) =>
+    `<div class="history-head">${eventBadge(eventTypeId, 'small')}<h2>${escapeForPage(title)}</h2>${goes ? GO_TO : ''}` +
     `${beside ? `<span class="head-beside">${escapeForPage(beside)}</span>` : ''}</div>`;
   const panel = (eventTypeId: string, title: string, body: string, beside: string, opensHistory: boolean) =>
     `<div class="latest-panel${opensHistory ? ' opens-history' : ''}" style="--event-colour:${escapeForPage(eventTypeColor(eventTypeId))}"` +
     (opensHistory ? ` data-result-history="${escapeForPage(eventTypeId)}" role="button" tabindex="0"` +
-      ` aria-label="${escapeForPage(eventTypeName(eventTypeId))} history"` : '') + `>${head(eventTypeId, title, beside)}${body}</div>`;
+      ` aria-label="${escapeForPage(eventTypeName(eventTypeId))} history"` : '') + `>${head(eventTypeId, title, beside, opensHistory)}${body}</div>`;
   const RESULT_PANEL_EVENTS = ['foundry', 'showdown', 'winter-siege', 'alliance-championship'];
   let latest: string;
   if (historyOf && RESULT_PANEL_EVENTS.includes(historyOf)) {
