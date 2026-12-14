@@ -34,6 +34,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   12:22-12:28: shade behind elements between the first and the too-dark one; Accelerator I / II Used; Members place
   numbers white; her pick B: one line per stat (MVP picture, name, the stat small under it; their part / the total),
   a little closer to the shields; right side a lighter orange of the same hue (#E9AB79), not the yellow #E8B85A (12:29). Mockup scripts kept in tools/render/mockups/ (canyon_mock.js, canyon_patch.js).
+  12:57: her Foundry Victory / Defeat pictures (cannons and flags; results/foundry-victory.png, -defeat.png on the
+  preview) mocked on the Foundry cards in place of the snowflake banners, rising 52 px above the card like the old
+  banner, tags and VS moved down under them (tools/render/mockups/foundry_art_mock.js). Waits on her.
 - Released 14 Dec 02:57 (all preview work since 13 Dec 17:15): results cards (Foundry, Showdown, Winter Siege,
   Championship), My alliance › Results with history, lists scrolling on the PC, 1000-row reading. The State of Power
   banner draft went live with it (she has not designed it); taken off on the preview 14 Dec 04:50 (her: "nothing
