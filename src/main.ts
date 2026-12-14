@@ -98,7 +98,7 @@ import {
   accountColour, stillUpdating, accountMenu, accountQuestion, playerProfile, deviceZone, type PersonDetails, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS, withRoster,
   type AllianceMove, type BarAccount, type BoardEntry, type GameRead, type LookUpState, type RosterEntry, type SkillLevels, type TroopKind
 } from './ui/player-profile.ts';
-import { askComparison, askGameRefresh, lookUpGameAccount, readComparison, readGamePlayers, readGameRosters, readPlayerAlliances, readStateBoards, readStateRanks, readSkillLevels, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
+import { askComparison, askGameRefresh, lookUpGameAccount, readComparison, readGamePictures, readGamePlayers, readGameRosters, readPlayerAlliances, readStateBoards, readStateRanks, readSkillLevels, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
 import {
   LABYRINTH_STAGES, boardDragActive, boardsFrom, endBoardDrag, leaderboardsControls, leaderboardsPage, moveBoardDrag, orderedBoardKeys,
   compareBoxesMarkup, startBoardDrag, versusMarkup, type Board
@@ -1891,7 +1891,9 @@ function inviteProfileMarkup(invite: Invite): string {
 }
 
 // The pictures of the players on saved results (MVPs, members), read from the game once per ID and handed to the cards.
+// Only the picture is read (readGamePictures), not each player's whole read.
 const resultPicturesAsked = new Set<string>();
+const resultPictures = new Map<string, string>();
 function fillResultPictures(): void {
   const ids = new Set<string>();
   for (const row of rowsOf('result_details') ?? []) {
@@ -1904,20 +1906,22 @@ function fillResultPictures(): void {
     }
   }
   const missing = Array.from(ids).filter(id => !gameReads.has(id) && !resultPicturesAsked.has(id));
-  const hand = () => usePlayerPictures(new Map(Array.from(gameReads.entries())
-    .filter(([, read]) => read.avatar).map(([id, read]) => [id, String(read.avatar)])));
+  const hand = () => {
+    const pictures = new Map(resultPictures);
+    for (const [id, read] of Array.from(gameReads.entries())) if (read.avatar) pictures.set(id, String(read.avatar));
+    usePlayerPictures(pictures);
+  };
   hand();
   if (!person || !missing.length) return;
   for (const id of missing) resultPicturesAsked.add(id);
   // Read in parts, then drawn once, so the cards do not jump each time a part arrives.
   const parts: Promise<Row[]>[] = [];
   for (let start = 0; start < missing.length; start += 200)
-    parts.push(readGamePlayers(missing.slice(start, start + 200)).catch(() => [] as Row[]));
+    parts.push(readGamePictures(missing.slice(start, start + 200)).catch(() => [] as Row[]));
   void Promise.all(parts).then(results => {
     let found = false;
     for (const row of results.flat()) {
-      const read = gameReadOf(row);
-      if (read) { gameReads.set(String(row.player_id), read); if (read.avatar) found = true; }
+      if (typeof row.avatar === 'string' && row.avatar) { resultPictures.set(String(row.player_id), row.avatar); found = true; }
     }
     hand();
     if (found) draw();
