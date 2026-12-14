@@ -805,6 +805,17 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
         outcome: String(one.row.outcome ?? ''), members, editing: null }) + '</div>';
     }
     if (eventTypeId === 'showdown') return showdownResult({ ...sides, eventTypeId: 'showdown', editing: null });
+    if (eventTypeId === 'alliance-championship') {
+      // Her Championship card as on the event's Results (approved 14 Dec 02:17), without its edit parts.
+      return championshipResult({
+        view: championshipViewOf(one.details, one.opponents.map(other => ({
+          slot: Number(other.slot), state: other.opponent_state ? String(other.opponent_state) : '',
+          alliance: other.opponent_alliance ? String(other.opponent_alliance) : '' })), one.row.rank ? Number(one.row.rank) : null),
+        ourState: stateNumber, ourAlliance: alliance ? `[${alliance.tag}]${alliance.name}` : allianceTag(allianceId),
+        roundsFought: 5, isEditing: false, withRanking: false, submissionId: '', formKey: '', addRankingEdit: '',
+        addIcon: ADD_ICON, contributors: []
+      });
+    }
     return winterSiegeResult(sides);
   };
   // Every panel has a title, the legion at its right for Foundry, so every card starts at the same height (her, 13 Dec
@@ -816,7 +827,7 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
     `<div class="latest-panel${opensHistory ? ' opens-history' : ''}" style="--event-colour:${escapeForPage(eventTypeColor(eventTypeId))}"` +
     (opensHistory ? ` data-result-history="${escapeForPage(eventTypeId)}" role="button" tabindex="0"` +
       ` aria-label="${escapeForPage(eventTypeName(eventTypeId))} history"` : '') + `>${head(eventTypeId, title, beside)}${body}</div>`;
-  const RESULT_PANEL_EVENTS = ['foundry', 'showdown', 'winter-siege'];
+  const RESULT_PANEL_EVENTS = ['foundry', 'showdown', 'winter-siege', 'alliance-championship'];
   let latest: string;
   if (historyOf && RESULT_PANEL_EVENTS.includes(historyOf)) {
     // One event's history: every saved result, newest first, as the same panels laid out the same way, each titled by
@@ -838,7 +849,7 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
     const panels = [
       ...foundryRuns.filter(one => one.row.event_date === lastFoundryDate)
         .map(one => panel('foundry', eventTypeName('foundry'), cardOf('foundry', one), 'Legion ' + legionOf(one), true)),
-      ...['showdown', 'winter-siege'].map(eventTypeId => {
+      ...['showdown', 'winter-siege', 'alliance-championship'].map(eventTypeId => {
         const newest = runsOf(eventTypeId)[0];
         return newest ? panel(eventTypeId, eventTypeName(eventTypeId), cardOf(eventTypeId, newest), '', true) : '';
       })
