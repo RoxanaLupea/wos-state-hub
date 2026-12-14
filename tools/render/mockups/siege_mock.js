@@ -10,8 +10,8 @@
   const st = document.createElement('style');
   st.textContent = `
   .foundry-result .fb.siege-art .verdict::before,.foundry-result .fb.siege-art .verdict::after{display:none}
-  .foundry-result .fb.siege-art .verdict img.verdict-art{width:var(--siege-w,8.5rem);height:auto;max-width:none;margin-top:var(--siege-top,0px)}
-  .foundry-result .fb.siege-art .sides{margin-top:3.8rem}`;
+  .foundry-result .fb.siege-art .verdict img.verdict-art{width:7rem;height:auto;max-width:none;margin-top:-14px}
+  .foundry-result .fb.siege-art .sides{margin-top:1.75rem}`;
   document.head.appendChild(st);
   window.dispatchEvent(new Event('resize'));
 })();
