@@ -872,8 +872,8 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
     // shortest column (her, 13 Dec 19:31-19:34). The width and the places are set by layOutResultPanels.
     const foundryRuns = runsOf('foundry');
     const lastFoundryDate = foundryRuns[0]?.row.event_date;
-    // Her arrangement (14 Dec 03:29): Foundry once over both legions, two columns; Showdown with Winter Siege under it in
-    // the third; the Championship after. Each opens its history.
+    // Her arrangement (14 Dec 03:29): Foundry once over both legions, two columns; the Championship third (04:11); Showdown
+    // with Winter Siege under it after. Each opens its history.
     const legions = foundryRuns.filter(one => one.row.event_date === lastFoundryDate);
     const foundryPanel = legions.length
       ? panel('foundry', eventTypeName('foundry'), '<div class="foundry-pair">' + legions.map(one =>
@@ -885,8 +885,8 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
       const drawn = newest ? panel(eventTypeId, eventTypeName(eventTypeId), cardOf(eventTypeId, newest), '', true) : '';
       return under && drawn ? drawn.replace('<div class="latest-panel', '<div data-stack="under" class="latest-panel') : drawn;
     };
-    const panels = foundryPanel + newestPanel('showdown') + newestPanel('winter-siege', Boolean(runsOf('showdown')[0])) +
-      newestPanel('alliance-championship');
+    const panels = foundryPanel + newestPanel('alliance-championship') + newestPanel('showdown') +
+      newestPanel('winter-siege', Boolean(runsOf('showdown')[0]));
     latest = panels ? `<div class="latest-panels" data-result-panels>${panels}</div>` : '<p class="work-empty">Nothing is recorded yet.</p>';
   }
   void kept;
