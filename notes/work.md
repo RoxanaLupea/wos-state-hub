@@ -47,6 +47,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
    the render); MVP and member pictures read from game_players by ID when the result has none.
    14 Dec 04:34 (preview): cards drawn in read-then-write steps (render: history open 1.4 s to 0.33 s, resize 1.0 s
    to 0.16 s); pictures read in parts, drawn once.
+   14 Dec 04:41 (preview): the calendar's Foundry week card (Mon-Sun) shows the results of our legions' day in it
+   (it looked for results on the Monday). Showdown, Winter Siege, Championship cards already showed theirs.
    Panel width: 5 a row on her laptop, 6 on her monitor (her, 14 Dec 00:41); least width 310 px.
    On My alliance › Results now: Foundry (both legions), Showdown, Winter Siege. Not approved yet (waits on her): Foundry long (MVPs in the card) and short (totals, members count, one
    MVP), State of Power card: goes on the State page, to be talked about later (her, 14 Dec 00:11); parked.
