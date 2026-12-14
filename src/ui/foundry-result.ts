@@ -177,11 +177,17 @@ function battleMvpBand(detail: (key: string) => string): string {
     `<span class="name">${mvp.alliance ? `[${escapeForPage(mvp.alliance)}]` : ''}${escapeForPage(mvp.name)}</span></div>` : '';
 }
 
+// The players' pictures as the game has them (game_players), by in-game ID: a result saved with a matched account but no
+// picture shows the account's picture (her, 14 Dec 04:27: "the images are not loading for mvps").
+let playerPictures = new Map<string, string>();
+export function usePlayerPictures(pictures: Map<string, string>): void { playerPictures = pictures; }
+
 // A player as the game writes them ("[DVL]name"), with their in-game ID and picture when known.
 function writtenPlayer(written: string, id: string, avatar: string): FoundPlayer | null {
   if (!written) return null;
   const match = /^\[([^\]]+)\](.*)$/.exec(written);
-  return { id: id || written, name: match ? match[2] : written, alliance: match ? match[1] : null, avatar: avatar || null };
+  return { id: id || written, name: match ? match[2] : written, alliance: match ? match[1] : null,
+    avatar: avatar || (id ? playerPictures.get(id) : undefined) || null };
 }
 
 // The legion's members and their Personal Arsenal Points (the accepted mockup's Members, folded
@@ -252,7 +258,8 @@ export function drawFoundryResults(root: ParentNode): void {
 // panel under the shortest column (her, 13 Dec 19:33-19:34: "the algorithm has to figure out how to arrange them so the
 // entire page is full"). The least width lets 5 fit on her laptop and 6 on her monitor (her, 14 Dec 00:40-00:41).
 const PANEL_MIN_WIDTH = 310;
-export function layOutResultPanels(root: ParentNode): void {
+// redraw false: only placing again (a list opened or closed; the widths are the same), every banner is not drawn again.
+export function layOutResultPanels(root: ParentNode, redraw = true): void {
   for (const box of Array.from(root.querySelectorAll<HTMLElement>('[data-result-panels]'))) {
     const panels = Array.from(box.children) as HTMLElement[];
     const width = box.clientWidth;
@@ -268,7 +275,7 @@ export function layOutResultPanels(root: ParentNode): void {
       panel.style.width = span * panelWidth + (span - 1) * gap + 'px';
       panel.classList.toggle('narrowed', span < (Number(panel.dataset.span) || 1));
     }
-    drawFoundryResults(box);
+    if (redraw) drawFoundryResults(box);
     if (box.hasAttribute('data-in-order')) { layOutInOrder(box, panels, columns, panelWidth, gap); continue; }
     const heights = new Array<number>(columns).fill(0);
     let nextColumn = 0, lastColumn = 0;

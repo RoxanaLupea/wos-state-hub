@@ -107,7 +107,7 @@ import {
   ALLIANCE_RESULT_EVENTS, addResultsHead, allianceResultsPage, championshipStars, opponentNotesPage, resultsTab, resultsTabActions,
   svsHistorySection, sunfireHistorySection, tyrantHistorySection, allianceResultsControls
 } from './ui/results.ts';
-import { FOUNDRY_RESULT_FORM_ID, drawFoundryResults, foundryMemberRow, layOutResultPanels } from './ui/foundry-result.ts';
+import { FOUNDRY_RESULT_FORM_ID, drawFoundryResults, foundryMemberRow, layOutResultPanels, usePlayerPictures } from './ui/foundry-result.ts';
 import { letWheelScrollSidewaysRows } from './ui/wheel-sideways.ts';
 import { SVS_EDIT_FORM_ID, preparationOutcome, totalsOutcome, updateSvsEditor } from './ui/svs-results.ts';
 import { handleTimeFieldBlur, handleTimeFieldFocus, handleTimeFieldInput, handleTimeFieldKeys, handleTimeFieldPaste } from './ui/time-field.ts';
@@ -958,7 +958,7 @@ function openEventMarkup(key: string, day: number, myAllianceIds: string[]): str
     editFormHtml: headFormOf(occurrence),
     fortBattlesHtml: !isGuest && occurrence.eventTypeId === 'fortress-battles'
       ? fortBattlesHtmlOf(occurrence.startDay, occurrence.endDay, myAllianceIds) : '',
-    resultsHtml: isGuest ? '' : resultsTab(resultsOptions),
+    resultsHtml: isGuest ? '' : (fillResultPictures(), resultsTab(resultsOptions)),
     tabActions: isGuest ? {} : { results: resultsTabActions(resultsOptions) },
     firstRowPlan: isGuest ? undefined : wholeEvent?.eventTypeId === 'svs' ? svsOpponentRow(resultsOptions.runDate) : planFirstRow({
       eventTypeId: occurrence.eventTypeId, allianceId: view.myAllianceId, note: planNoteOf(occurrence.eventTypeId),
@@ -1890,6 +1890,34 @@ function inviteProfileMarkup(invite: Invite): string {
   }).replace('<div class="pp"', '<div class="pp in-card"');
 }
 
+// The pictures of the players on saved results (MVPs, members), read from the game once per ID and handed to the cards.
+const resultPicturesAsked = new Set<string>();
+function fillResultPictures(): void {
+  const ids = new Set<string>();
+  for (const row of rowsOf('result_details') ?? []) {
+    const key = String(row.detail_key), value = row.detail_value;
+    if (key.endsWith('_id') && /^\d+$/.test(String(value ?? ''))) ids.add(String(value));
+    if (key === 'members') {
+      let members: unknown = value;
+      if (typeof value === 'string') { try { members = JSON.parse(value); } catch { members = []; } }
+      if (Array.isArray(members)) for (const one of members) if (/^\d+$/.test(String(one?.id ?? ''))) ids.add(String(one.id));
+    }
+  }
+  const missing = Array.from(ids).filter(id => !gameReads.has(id) && !resultPicturesAsked.has(id));
+  const hand = () => usePlayerPictures(new Map(Array.from(gameReads.entries())
+    .filter(([, read]) => read.avatar).map(([id, read]) => [id, String(read.avatar)])));
+  hand();
+  if (!person || !missing.length) return;
+  for (const id of missing) resultPicturesAsked.add(id);
+  for (let start = 0; start < missing.length; start += 200) {
+    void readGamePlayers(missing.slice(start, start + 200)).then(rows => {
+      for (const row of rows) { const read = gameReadOf(row); if (read) gameReads.set(String(row.player_id), read); }
+      hand();
+      draw();
+    }).catch(() => undefined);
+  }
+}
+
 // The state's players from its alliances' rosters, to find the transfer manager by name.
 // The rosters are read the first time they are needed.
 function statePlayers(): FoundPlayer[] | null {
@@ -2289,6 +2317,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
   if (key === 'event|plan') return planPage(workContext());
   if (key === 'alliance|members') return allianceMembersPage(workContext(), allianceFamilyOf(viewedAllianceId()));
   if (key === 'alliance|academies') return academiesPage(workContext());
+  if (key === 'alliance|results') fillResultPictures();
   if (key === 'alliance|results') return allianceResultsPage(workContext(), Number(STATE_NUMBER), view.filtersOpen, view.resultHistory);
   if (key === 'alliance|opponents') {
     return opponentNotesPage(workContext(), workChoices.get('opponents-others') === 'on', workChoices.get('opponents-all') === 'on');
@@ -6931,7 +6960,7 @@ function startListening(): void {
       const card = event.target instanceof Element ? event.target.closest('.foundry-result') : null;
       if (card) drawFoundryResults(card);
       const box = event.target instanceof Element ? event.target.closest('[data-result-panels]') : null;
-      if (box?.parentElement) layOutResultPanels(box.parentElement);
+      if (box?.parentElement) layOutResultPanels(box.parentElement, false);
     }, true);
     // The dots between a timeline's points follow its rows' heights.
     window.addEventListener('resize', () => { layOutTimelineDots(document); drawFoundryResults(document); layOutResultPanels(document); sizeLabelSlots(document); fitRewardLabels(document.body); placeRewardLines(document); });
