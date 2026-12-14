@@ -32,6 +32,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
    Arrangement (her, 14 Dec 03:29, preview): Foundry once over both legions (2 columns, legion in the card's corner),
    Showdown with Winter Siege under it in the 3rd column, Championship after; each opens its history. Titles: her pick A
    (14 Dec 03:33): as written, white, centred, go-to arrow; legions white just above their cards on the left.
+   History page (14 Dec 03:51-03:57, preview): no counter, no logo per result; Foundry legion placed as on Results;
+   panels in date order row by row, the date once over a day's two legions on one row, on each when the second
+   wraps to the next row (phone: each). Not approved yet.
    Panel width: 5 a row on her laptop, 6 on her monitor (her, 14 Dec 00:41); least width 310 px.
    On My alliance › Results now: Foundry (both legions), Showdown, Winter Siege. Not approved yet (waits on her): Foundry long (MVPs in the card) and short (totals, members count, one
    MVP), State of Power card: goes on the State page, to be talked about later (her, 14 Dec 00:11); parked.
