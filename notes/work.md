@@ -6,7 +6,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Now (14 Dec 05:15): "buggy" meant only the time to load or swap a tab (her, 05:03). Measured in the render: a swap
   takes 50-90 ms on the laptop, 300-600 ms on a phone slowed 4x. On the preview (0c048c1): result cards read only the
   players' pictures (was each player's whole game read, about 740 kB). Foundry card in Foundry green, one piece, a
-  little red on the opponent's side: mockup shown (scratch build, nothing on the site); waits for her word.
+  little red on the opponent's side: mockup shown (scratch build, nothing on the site). Red not liked; green only (light
+  ours, dark theirs) not liked either, and the yellow numbers look off on the green (her, 05:18-05:20).
 - Released 14 Dec 02:57 (all preview work since 13 Dec 17:15): results cards (Foundry, Showdown, Winter Siege,
   Championship), My alliance › Results with history, lists scrolling on the PC, 1000-row reading. The State of Power
   banner draft went live with it (she has not designed it); taken off on the preview 14 Dec 04:50 (her: "nothing
