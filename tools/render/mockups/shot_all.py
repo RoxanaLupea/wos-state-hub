@@ -18,6 +18,7 @@ with sync_playwright() as p:
     pg.goto(f'http://127.0.0.1:{port}/?page=alliance&sub=results'); pg.wait_for_timeout(3500)
     pg.evaluate(open('/tmp/work/foundry_art_mock.js').read()); pg.wait_for_timeout(800)
     pg.evaluate(open('/tmp/work/champ_mock.js').read()); pg.wait_for_timeout(600)
+    pg.evaluate(open('/tmp/work/siege_mock.js').read()); pg.wait_for_timeout(600)
     pg.evaluate("window.__ccAll=true; window.__ccLayout='list'")
     pg.evaluate(open('/tmp/work/canyon_mock.js').read()); pg.wait_for_timeout(1500)
     pg.evaluate(open('/tmp/work/canyon_patch.js').read()); pg.wait_for_timeout(300)
