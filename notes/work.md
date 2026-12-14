@@ -6,6 +6,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Released 14 Dec 02:57 (all preview work since 13 Dec 17:15): results cards (Foundry, Showdown, Winter Siege,
   Championship), My alliance › Results with history, lists scrolling on the PC, 1000-row reading. The State of Power
   banner draft went live with it (she has not designed it).
+- Released 14 Dec 04:06 (her "push it on main"): everything on the preview since 02:57 (Results arrangement and titles,
+  Championship card with rank banner, sub-cards, card endings, event history pages).
 
 ## In order (her, 12 Dec)
 
@@ -34,7 +36,7 @@ in git log and notes/work-history.md (the old version of this file, kept in case
    (14 Dec 03:33): as written, white, centred, go-to arrow; legions white just above their cards on the left.
    History page (14 Dec 03:51-03:57, preview): no counter, no logo per result; Foundry legion placed as on Results;
    each card under the shortest column in date order (04:00), the date once over a day's two legions side by side, on each when they
-   are apart (phone: each). Not approved yet.
+   are apart (phone: each); its name on the same row as Back (04:06). Approved and released (her, 14 Dec 04:06).
    Panel width: 5 a row on her laptop, 6 on her monitor (her, 14 Dec 00:41); least width 310 px.
    On My alliance › Results now: Foundry (both legions), Showdown, Winter Siege. Not approved yet (waits on her): Foundry long (MVPs in the card) and short (totals, members count, one
    MVP), State of Power card: goes on the State page, to be talked about later (her, 14 Dec 00:11); parked.
