@@ -14,6 +14,16 @@ export async function readGamePlayers(ids: string[]): Promise<Row[]> {
   return (data ?? []) as Row[];
 }
 
+// Only the pictures of the given in-game IDs: for cards that show a face, without each player's whole read.
+export async function readGamePictures(ids: string[]): Promise<Row[]> {
+  const numbers = ids.filter(id => /^\d+$/.test(id)).map(Number);
+  if (numbers.length === 0) return [];
+  const { data, error } = await database().from('game_players')
+    .select('player_id, avatar:data->player->avatar_url').in('player_id', numbers);
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Row[];
+}
+
 // The given players' places on their states' top-100 boards (supabase/state-ranks.sql):
 // one row per board they are on, for every state the site reads.
 export async function readStateRanks(ids: string[]): Promise<Row[]> {
