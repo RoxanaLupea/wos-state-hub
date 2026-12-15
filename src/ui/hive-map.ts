@@ -33,8 +33,9 @@ const ELEMENTS: [string, string][] = [
 // where it fades into the lighter ground. All of it centred on the state's middle, so the other turrets and the far
 // corners mirror these.
 const CASTLE = { x: 597, y: 597, size: 6 };
-const TURRET_SIZE = 3;
-const TURRETS = [[594, 594], [594, 603], [603, 594], [603, 603]];
+// Turrets are 2x2 (her, 15:22); the others mirror the Southwing Turret around the middle.
+const TURRET_SIZE = 2;
+const TURRETS = [[594, 594], [594, 604], [604, 594], [604, 604]];
 const CASTLE_SQUARE = { x: 594, y: 594, size: 12 };
 const RED_ZONE = { x: 586, y: 586, size: 28 };
 const RUINS = { x: 554, y: 554, size: 92 };
@@ -47,7 +48,7 @@ function standing(x: number, y: number, size: number, picture: string, heightToW
     ` width="${width.toFixed(2)}" height="${height.toFixed(2)}" pointer-events="none"/>` };
 }
 function castleMarkup(): string {
-  const buildings = TURRETS.map(([x, y]) => standing(x, y, TURRET_SIZE, 'map/turret', 640 / 553, 0.75));
+  const buildings = TURRETS.map(([x, y]) => standing(x, y, TURRET_SIZE, 'map/turret', 640 / 553, 0.9));
   buildings.push(standing(CASTLE.x, CASTLE.y, CASTLE.size, 'map/sunfire-castle', 1024 / 991, 0.9));
   // From the back (top of the map) to the front, so the nearer ones stand in front.
   // The grey area darkens the ground and fades out at its edge; the red zone is red over it with a hard edge; the
