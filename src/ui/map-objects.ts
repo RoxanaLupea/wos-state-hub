@@ -26,6 +26,7 @@ const MARK_COLOUR: Record<Exclude<State, 'onMap'>, string> = {
 export interface MapIndex {
   objectAt(tile: Tile): MapObject | undefined;
   territoryOwner(tile: Tile): string | undefined;   // alliance id
+  noPortingAt(tile: Tile): MapObject | undefined;    // a facility's or the castle's area: no porting, nothing placed
   inRedZoneOrCastle(tile: Tile): boolean;           // the castle's zones (open: what each zone allows)
 }
 
@@ -64,8 +65,11 @@ export abstract class MapObject {
   // Why it cannot stand at x,y (undefined: it can). Every kind adds its own rules on top of this one.
   placingProblem(x: number, y: number, map: MapIndex): string | undefined {
     for (let dx = 0; dx < this.size; dx++) for (let dy = 0; dy < this.size; dy++) {
-      const other = map.objectAt({ x: x + dx, y: y + dy });
+      const tile = { x: x + dx, y: y + dy };
+      const other = map.objectAt(tile);
       if (other && other !== this) return 'Something stands there.';
+      const area = map.noPortingAt(tile);
+      if (area && area !== this) return 'No one can port there.';
     }
     return undefined;
   }
@@ -179,12 +183,17 @@ export class City extends AreaObject {
 export class MapGrid implements MapIndex {
   private readonly standing = new Map<number, MapObject>();
   private readonly owners = new Map<number, string>();
+  private readonly noPorting = new Map<number, MapObject>();
 
   constructor(private readonly objects: MapObject[], private readonly castleZones: (tile: Tile) => boolean) { this.rebuild(); }
 
   rebuild(): void {
     this.standing.clear();
-    for (const one of this.objects) for (const tile of one.tiles()) this.standing.set(tileKey(tile.x, tile.y), one);
+    this.noPorting.clear();
+    for (const one of this.objects) {
+      for (const tile of one.tiles()) this.standing.set(tileKey(tile.x, tile.y), one);
+      if (one instanceof NoPorting) for (const tile of one.areaTiles()) this.noPorting.set(tileKey(tile.x, tile.y), one);
+    }
     this.rebuildTerritory();
   }
 
@@ -213,6 +222,7 @@ export class MapGrid implements MapIndex {
 
   objectAt(tile: Tile): MapObject | undefined { return this.standing.get(tileKey(tile.x, tile.y)); }
   territoryOwner(tile: Tile): string | undefined { return this.owners.get(tileKey(tile.x, tile.y)); }
+  noPortingAt(tile: Tile): MapObject | undefined { return this.noPorting.get(tileKey(tile.x, tile.y)); }
   inRedZoneOrCastle(tile: Tile): boolean { return this.castleZones(tile); }
 }
 
