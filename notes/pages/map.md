@@ -11,8 +11,8 @@ Game rules and her plan for the maps.
 ## Her description of her screenshots (15 Dec 13:18; screenshots branch, map/2026-12-15-*)
 
 - Globe (domain): the blue "galaxy" ground around some cities is that player's domain, from a globe; its owner gives buffs.
-  [dvl]Lord Daddy Tif has a globe 3; [dvl]Baby Tif a globe 1, room for about one castle around her, where Lord Daddy's has
-  about two.
+  [dvl]Lord Daddy Tif has a globe 3; [dvl]Baby Tif a globe 1. A globe 1's domain holds exactly one castle around her city,
+  Lord Daddy's globe 3 exactly two (her, 15 Dec 13:20: "it's exactly 1 or 2 castles").
 - A banner claims 7x7. Territory goes to whoever claimed it first: a banner placed later takes only what is left of its
   7x7 (the blue area was built first and got its full square; the red one placed after got the rest). Where banners
   already cover the area, a new one adds only the lines still free (the cross shape in her screenshots).
