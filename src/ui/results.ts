@@ -14,6 +14,7 @@ import { dayFromText } from '../calendar/days.ts';
 import type { WorkContext } from './working-pages.ts';
 import { SHOWDOWN_RESULT_FORM_ID, showdownResult } from './showdown-result.ts';
 import { winterSiegeResult } from './winter-siege-result.ts';
+import { canyonResult } from './canyon-result.ts';
 import { SUNFIRE_EDIT_FORM_ID, sunfireResult, sunfireResultEditor, type SunfireRun } from './sunfire-results.ts';
 import { SVS_EDIT_FORM_ID, historyLink, svsResult, svsResultEditor, type Outcome, type SvsHold, type SvsPart, type SvsRun } from './svs-results.ts';
 import svsHistory from '../../seed/svs-results.json';
@@ -835,6 +836,12 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
         addIcon: ADD_ICON, contributors: []
       });
     }
+    if (eventTypeId === 'canyon') {
+      return canyonResult({ ...sides, legion: legionOf(one), opponents: [1, 2].map(slot => {
+        const other = one.opponents.find(each => Number(each.slot) === slot);
+        return { state: String(other?.opponent_state ?? ''), tag: String(other?.opponent_alliance ?? '') };
+      }).filter(other => other.state || other.tag) });
+    }
     return winterSiegeResult({ ...sides, previousOutcome: previousOutcomeOf(runsOf('winter-siege'), allianceId, String(one.row.event_date)),
       tier: String(record?.winter_siege_tier ?? '') });
   };
@@ -867,7 +874,7 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
     const days: SavedResult[][] = [];
     for (const one of runs) {
       const last = days[days.length - 1];
-      if (historyOf === 'foundry' && last && last[0].row.event_date === one.row.event_date) last.push(one);
+      if (LEGION_EVENTS.includes(historyOf) && last && last[0].row.event_date === one.row.event_date) last.push(one);
       else days.push([one]);
     }
     // Each legion its own panel in date order, so no column stays empty; the date is written once over a day's two
@@ -875,9 +882,10 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
     // order and the date are set by layOutResultPanels (data-in-order, data-day-part).
     const panels = days.map(day => {
       const date = shortDayYearText(dayFromText(String(day[0].row.event_date)));
-      if (historyOf !== 'foundry') return panel(historyOf, date, cardOf(historyOf, day[0]), '', false, false);
+      if (!LEGION_EVENTS.includes(historyOf)) return panel(historyOf, date, cardOf(historyOf, day[0]), '', false, false);
+      // Canyon's legion is written on its card, under the podium (her, 14 Dec 16:38).
       return day.map((one, index) => panel(historyOf, date,
-        `<div class="foundry-legion"><span class="legion-label">Legion ${escapeForPage(legionOf(one))}</span>${cardOf(historyOf, one)}</div>`,
+        `<div class="foundry-legion">${historyOf === 'foundry' ? `<span class="legion-label">Legion ${escapeForPage(legionOf(one))}</span>` : ''}${cardOf(historyOf, one)}</div>`,
         '', false, false).replace('<div class="latest-panel',
         `<div${day.length > 1 ? ` data-day-part="${index ? 'second' : 'first'}"` : ''} class="latest-panel`)).join('');
     }).join('');
@@ -900,12 +908,20 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
           `<div class="foundry-legion"><span class="legion-label">Legion ${escapeForPage(legionOf(one))}</span>${cardOf('foundry', one)}</div>`).join('') +
           '</div>', '', true).replace('<div class="latest-panel', `<div data-span="${legions.length}" class="latest-panel`)
       : '';
+    // Canyon after Foundry, its legions side by side the same way, the legion on each card (her arrangement, 14 Dec).
+    const canyonRuns = runsOf('canyon');
+    const canyonLegions = canyonRuns.filter(one => one.row.event_date === canyonRuns[0]?.row.event_date);
+    const canyonPanel = canyonLegions.length
+      ? panel('canyon', eventTypeName('canyon'), '<div class="foundry-pair">' + canyonLegions.map(one =>
+          `<div class="foundry-legion">${cardOf('canyon', one)}</div>`).join('') + '</div>', '', true)
+        .replace('<div class="latest-panel', `<div data-span="${canyonLegions.length}" class="latest-panel`)
+      : '';
     const newestPanel = (eventTypeId: string, under = false) => {
       const newest = runsOf(eventTypeId)[0];
       const drawn = newest ? panel(eventTypeId, eventTypeName(eventTypeId), cardOf(eventTypeId, newest), '', true) : '';
       return under && drawn ? drawn.replace('<div class="latest-panel', '<div data-stack="under" class="latest-panel') : drawn;
     };
-    const panels = foundryPanel + newestPanel('alliance-championship') + newestPanel('showdown') +
+    const panels = foundryPanel + canyonPanel + newestPanel('alliance-championship') + newestPanel('showdown') +
       newestPanel('winter-siege', Boolean(runsOf('showdown')[0]));
     latest = panels ? `<div class="latest-panels" data-result-panels>${panels}</div>` : '<p class="work-empty">Nothing is recorded yet.</p>';
   }

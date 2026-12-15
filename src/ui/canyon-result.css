@@ -1,0 +1,22 @@
+/* Canyon Clash's card (her mockups, 14 Dec 11:32-19:28): no sides or totals, the podium instead; Legion under it, centred,
+   white; one line per stat on the rows' dark glass: the MVP's picture, the name as the MVP band's, the title as the rows'
+   labels, both white; their part bold, the total after it lighter. */
+.foundry-result .fb.canyon-orange .sides, .foundry-result .fb.canyon-orange .totals { display: none; }
+.foundry-result .fb.canyon-orange .cc-podium-space { height: 3rem; } /* the mockup's 4.2rem over the sides, here inside the rows */
+.foundry-result .fb.canyon-orange .cc-legion { position: static; display: block; text-align: center; transform: none; color: #FFFFFF;
+  margin: -5px .875rem .375rem; translate: 0 4px; font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.foundry-result .fb.canyon-orange .rows { display: grid; grid-template-columns: 1fr; gap: .375rem; }
+.foundry-result .fb.canyon-orange .fb-row.cc-line { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .5rem;
+  background: rgba(10, 14, 26, .40); margin: 0; padding: .38rem .625rem; }
+.foundry-result .fb.canyon-orange .cc-pic, .foundry-result .fb.canyon-orange .cc-pic .pic { width: 1.75rem; height: 1.75rem; flex: none; }
+.foundry-result .fb.canyon-orange .cc-who { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; line-height: 1.15; }
+.foundry-result .fb.canyon-orange .cc-who b { color: #FFFFFF; font-size: .875rem; font-weight: 800; max-width: 100%; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; }
+.foundry-result .fb.canyon-orange .cc-who small { color: #FFFFFF; font-size: .71875rem; font-weight: 700; }
+.foundry-result .fb.canyon-orange .cc-of { color: #FFFFFF; white-space: nowrap; }
+.foundry-result .fb.canyon-orange .cc-of strong { font-size: .9rem; font-weight: 800; color: #FFFFFF; }
+.foundry-result .fb.canyon-orange .cc-of small { font-size: .7rem; font-weight: 700; color: #FFE1C2; }
+.foundry-result .fb.canyon-orange .fb-row span { color: inherit; }
+.foundry-result .fb-sub-card.canyon-orange .fb-members-title, .foundry-result .fb-sub-card.canyon-orange .points-list summary::after { color: #FFE1C2; border-color: #FFE1C2; }
+.foundry-result .fb-sub-card.canyon-orange .count, .foundry-result .fb-sub-card.canyon-orange .fb-member,
+.foundry-result .fb-sub-card.canyon-orange .fb-member .rank { color: #FFFFFF; }
