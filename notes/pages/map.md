@@ -117,6 +117,17 @@
     castle and turrets in their square. A buff area: a city with a globe, a square bigger than the city where other
     players sit and get the buff.
 
+- How the game highlights (her video, 16 Dec 01:40, 1000131809.mp4, 38 s; "build it like that, like it is in game"):
+  - Selected, the same for every object (city 2 s, banner 9 s, coal mine 18 s, iron mine 30 s, HQ 33 s): a light cyan
+    diamond on the ground under the building, a little larger than its base, the building inside it with room around.
+    Two lines: a thin bright cyan line on the edge and a fainter one just outside it. The colour is strongest along
+    the inside of the edge and fades to almost clear towards the middle.
+  - A selected banner also shows its territory: its outline in bold blue dashes (9-12 s).
+  - Territory zoomed in (36 s): a strong coloured band along the inside of its edge, fading inwards, the middle almost
+    clear; one alliance purple with a solid edge, one yellow with a dashed edge and a faint beige inside.
+  - Territory zoomed out (25-28 s, 37 s): much more even; each banner's square shows as its own diamond with a thin
+    line in the alliance's colour (ours light blue, others purple, yellow), the insides evenly faint where they overlap.
+
 ## The Hive map user flow (draft 15 Dec 20:40, waiting for her okay; nothing built from it yet)
 
 Her words are the spec above. Lines marked (proposed) are Claude's fill-ins from the research; they are built only
