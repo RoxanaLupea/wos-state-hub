@@ -31,7 +31,7 @@ function query(table) {
     const copy = { ...row };
     for (const part of parts) {
       const [alias, path] = part.includes(':') ? part.split(':') : [part.split('->').pop(), part];
-      const [column, ...keys] = path.split('->');
+      const [column, ...keys] = path.replace(/->>/g, '->').split('->');
       copy[alias] = keys.reduce((value, key) => (value == null ? value : value[key]), row[column]) ?? null;
     }
     return copy;
@@ -45,6 +45,13 @@ function query(table) {
     in(column, values) { filters.push(row => values.includes(row[column])); rows = rows.filter(row => values.includes(row[column])); return builder; },
     gte(column, value) { filters.push(row => row[column] >= value); rows = rows.filter(row => row[column] >= value); return builder; },
     lte(column, value) { filters.push(row => row[column] <= value); rows = rows.filter(row => row[column] <= value); return builder; },
+    // not(column, 'is', null) as the site uses it: rows whose value at that path is there.
+    not(column, operator, value) {
+      const [name, ...keys] = column.replace(/->>/g, '->').split('->');
+      const valueOf = row => keys.reduce((one, key) => (one == null ? one : one[key]), row[name]);
+      if (operator === 'is' && value === null) { filters.push(row => valueOf(row) != null); rows = rows.filter(row => valueOf(row) != null); }
+      return builder;
+    },
     is(column, value) { filters.push(row => row[column] === value); rows = rows.filter(row => row[column] === value); return builder; },
     order(column, options = {}) { orders.push({ column, direction: options.ascending === false ? -1 : 1 }); return builder; },
     limit(count) { rowCount = count; return builder; },
