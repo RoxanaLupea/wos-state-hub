@@ -170,3 +170,4 @@ Mistakes: 50
 89. 15 Dec 05:00: built the Canyon card but left Canyon out of the events whose history opens (RESULT_PANEL_EVENTS); found 13:05, fixed on the preview.
 90. 15 Dec 14:19: read the blue "Icefield" pop-up tile as a lake tile; it is a free tile you can move to, the blocked (red) tiles have no name. Notes corrected.
 91. 15 Dec 15:13: tinted the square between the turrets red as the red zone before she had counted; the red zone is the 4 rows around it. Reverted.
+92. 15 Dec 15:40: said the scrolling and the castle textures were on the preview while their build was still queued; she found the old ones.
