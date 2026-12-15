@@ -4,10 +4,12 @@ Follows notes/standards/. This file holds only what is particular to this event.
 
 ## Game rules (confirmed in game unless marked)
 
-- Winter Siege tiers (Rookie, Stalwart, Pioneer, Exalted, Mythic, Legendary): a run
-  gives tier points, +1 for a loss, +2 for a victory, +4 for a win streak. Still
-  unknown: how many points each tier needs, and whether an alliance can drop a tier.
-  Guides do not give it (searched 20 Nov 2026).
+- Winter Siege tiers (Rookie, Stalwart, Pioneer, Exalted, Mythic, Legendary). How many gears a run gives or takes:
+  NOT KNOWN. A line here said "+1 for a loss, +2 for a victory, +4 for a win streak", written by Claude on 22 Nov with
+  no source (her, 15 Dec 04:31: "where did you get the +4 from?"); removed. Her mockup examples (14 Dec) were +1, +2
+  and -1, outcome for each not said. The game's text only says: winning two events in a row gives Win Streak rewards
+  instead of Victory rewards. Also unknown: how many gears each tier needs. Guides do not give it (searched 20 Nov and
+  15 Dec 2026).
 
 ## Decisions
 
