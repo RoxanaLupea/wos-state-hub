@@ -231,7 +231,11 @@ Game rules and her plan for the maps.
   to the HQ is a dead banner, shown grey.
 - Her answers on the object (16 Dec 01:10):
   - A facility's area blocks everything: no banners, no porting, nothing in it.
-  - HQ zones: two areas of the map, which she sends. A Tundra HQ can go everywhere; the other HQ only in its own zone.
+  - Zones (her, 16 Dec 01:25, with screenshots; replaces "a Tundra HQ can go everywhere"): three land zones one
+    inside the other. From the bottom corner: Icefield outside, Tundra from X and Y 300, Fertile Land from 450 (in game:
+    X:299 Y:299 Icefield, X:300 Y:301 Tundra, X:449 Y:449 Tundra, X:450 Y:450 Fertile Land). The Icefield HQ goes only in
+    the Icefield, the Tundra HQ only in the Tundra; none on Fertile Land. Taken as the same on every side (unconfirmed):
+    Tundra 300-899, Fertile 450-749; it matches DVL's HQs, Icefield X:186 Y:724 and Tundra X:756 Y:473.
   - The castle's area is the dark square with the castle in it, and 4 turrets 2x2 in its corners. That's it.
   - Globes: only the highest level counts, so overlapping loses the smaller buff; we need to see the areas to place
     them well. Globes can sit next to each other; the bigger globe covers the area. The sizes are not known.
