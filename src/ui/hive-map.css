@@ -118,11 +118,11 @@
    territory it would take in its alliance's colour, and the picture half see-through. */
 /* The item's own tile stands out (her, 17:03: "has to be more intense"); its territory is a quiet blue zone, deeper
    towards the edge like the castle's red one, with the tile lines barely there. */
-.hm-ghost-tile { fill: rgba(92, 170, 255, 0.62); stroke: #CFE9FF; stroke-width: 0.06; }
-.hm-ghost-tile.bad { fill: rgba(214, 48, 58, 0.62); stroke: #FF8A90; }
-.hm-ghost-reach { fill: rgba(80, 150, 240, 0.08); stroke: #FFFFFF; stroke-opacity: 0.18; stroke-width: 0.015; pointer-events: none; }
-.hm-reach-glow { fill: none; stroke: rgba(60, 140, 255, 0.28); pointer-events: none; }
-.hm-reach-edge { fill: none; stroke: #5AA8FF; stroke-opacity: 1; stroke-width: 0.12; pointer-events: none; }
+.hm-ghost-tile { fill: var(--tag-colour, #5CAAFF); fill-opacity: 0.7; stroke: #FFFFFF; stroke-opacity: 0.8; stroke-width: 0.06; }
+.hm-ghost-tile.bad { fill: #D6303A; fill-opacity: 0.7; stroke: #FF8A90; }
+.hm-ghost-reach { fill: var(--tag-colour, #5096F0); fill-opacity: 0.1; stroke: #FFFFFF; stroke-opacity: 0.18; stroke-width: 0.015; pointer-events: none; }
+.hm-reach-glow { fill: none; stroke: var(--tag-colour, #3C8CFF); stroke-opacity: 0.32; pointer-events: none; }
+.hm-reach-edge { fill: none; stroke: var(--tag-colour, #5AA8FF); stroke-opacity: 1; stroke-width: 0.12; stroke-linejoin: miter; stroke-miterlimit: 10; pointer-events: none; }
 .hm-ghost-picture { opacity: 0.8; }
 .hive-page.placing .hm-map, body.hm-carrying, body.hm-carrying * { cursor: crosshair; }
 .hive-page .hm-map:active { cursor: grabbing; }
@@ -148,7 +148,7 @@
 .hm-glow.hover .hm-glow-outer { stroke: rgba(240, 244, 252, 0.3); }
 
 /* The tiles a bear trap takes, under its picture (her, 17:15). */
-.hm-footprint { fill: rgba(126, 196, 255, 0.18); stroke: #9AD4FF; stroke-width: 0.06; pointer-events: none; }
+.hm-footprint { fill: var(--tag-colour, #9AD4FF); fill-opacity: 0.25; stroke: var(--tag-colour, #9AD4FF); stroke-width: 0.06; pointer-events: none; }
 
 /* Her sliders for placing a picture in its tiles (17:33). */
 .hm-fitting { display: flex; flex-direction: column; gap: 0.375rem; padding-top: 0.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1); }
@@ -157,4 +157,4 @@
 .hm-fit-numbers { font-size: 0.6875rem; word-break: break-all; color: var(--text); }
 
 /* A territory's edge, as in the game: a light dashed line (17:37). */
-.hm-territory-edge { stroke: var(--tag-colour); stroke-opacity: 1; stroke-width: 0.12; stroke-linecap: round; pointer-events: none; }
+.hm-territory-edge { stroke: var(--tag-colour); stroke-opacity: 1; stroke-width: 0.12; stroke-linecap: square; pointer-events: none; }
