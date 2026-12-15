@@ -124,7 +124,8 @@
     the inside of the edge and fades to almost clear towards the middle.
   - A selected banner also shows its territory: its outline in bold blue dashes (9-12 s).
   - Territory zoomed in (36 s): a strong coloured band along the inside of its edge, fading inwards, the middle almost
-    clear; one alliance purple with a solid edge, one yellow with a dashed edge and a faint beige inside.
+    clear; one alliance purple with a solid edge, one yellow with a dashed edge and a faint beige inside. Zoomed in,
+    this replaces "territory one even colour" (20:41).
   - Territory zoomed out (25-28 s, 37 s): much more even; each banner's square shows as its own diamond with a thin
     line in the alliance's colour (ours light blue, others purple, yellow), the insides evenly faint where they overlap.
 

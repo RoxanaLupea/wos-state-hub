@@ -10,10 +10,14 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   bear trap as single elements taking the alliance of the territory under them or asking (search window), X and Y
   boxes with Enter (place / move / go to), 53 facilities placed from the facilities table, trap and HQ sizes from her
   sliders. She is not happy with the flow as a whole.
-- 15 Dec 20:40: research redone, preview gone through (laptop and phone), the user flow written in map.md ("The Hive
-  map user flow"), with her locking rule (19:58). Waits on her okay; nothing built from it yet.
-- Waits on her: Icefield/Tundra zones screenshot; mountain and lake pictures; slider numbers for the other elements;
-  yes or no on a tag column in map_elements; fort/stronghold sizes; locking fixed items.
+- 16 Dec 01:40: the map's objects designed as classes, her first rule (CLAUDE.md): src/ui/map-objects.ts on the
+  preview branch, compiled and tested, not wired into the map yet. Every rule she gave on 15-16 Dec is in map.md under
+  "The Hive map as she specified it" (the object, zones, banner order and connection to the HQ, labels, pop-up pick,
+  colours) and "How the game highlights" (her video 1000131809.mp4: selected, territory zoomed in and out).
+  Next: build the look like the game, from that note, and show her a picture of each object in each state.
+- Selected's look is not settled: hers on 21:31 too faint, 00:26 near black; the video shows the game's.
+- Waits on her: mountain and lake pictures; slider numbers for the other elements; yes or no on a tag column in
+  map_elements; whether a dead banner holds tiles; TOP and top's colours (their banner colours offered).
 
 ## Parked (her, 15 Dec 13:11: "skip it, we're gonna get to it later")
 - Foundry settings: its tier (only "S" known from her screenshots; no tier list saved). Needs her screenshot of the tiers and a
