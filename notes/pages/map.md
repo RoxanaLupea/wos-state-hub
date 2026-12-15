@@ -43,6 +43,9 @@ Game rules and her plan for the maps.
 - GAL (her, 15 Dec 14:11): an alliance connected to DVL, not its main academy; "we do hold some bears here i believe". Added 15 Dec 14:16 (her yes): alliances.connected_to_id = 'dvl' (supabase/connected-alliances.sql); name = tag until she gives it, no colour, in_nap false.
 - Banner territory (her, 15 Dec 14:14): each banner gives territory to one alliance; territories are distinct between
   alliances; a city cannot teleport onto another alliance's territory, even if only 1x1 of its 2x2 is on it.
+- The Hive map's layers (her, 15 Dec 14:56): the ice field texture over the whole map, the alliances' territory coloured
+  over it, the castles (a picture, not coloured blocks) on the territory. Dark grey goes under the places no one can
+  teleport to, like around facilities (her, 14:58).
 - Mountains and lakes (her screenshots 15 Dec 14:18-14:19, screenshots branch map/2026-12-15-10..24): a mountain or a
   lake is one big picture over an irregular group of tiles; trying to place a city on any of its tiles gives "Target cannot
   be occupied!" (red diamond). Red tiles have no name. The "Icefield, Occupied by None" pop-up (X:916 Y:1118, state 1614)
