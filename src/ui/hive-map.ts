@@ -55,7 +55,9 @@ function castleMarkup(): string {
   // square between the turrets is the darkest.
   return `<defs><filter id="hm-fade" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="2.5"/></filter></defs>` +
     `<polygon class="hm-ruins" points="${corners(RUINS.x, RUINS.y, RUINS.size)}" filter="url(#hm-fade)"/>` +
-    `<polygon class="hm-red-zone" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}"/>` +
+    // The red zone is the ring around the castle's square, not the square itself (her, 15:23).
+    `<path class="hm-red-zone" fill-rule="evenodd" d="M${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}Z M${corners(CASTLE_SQUARE.x, CASTLE_SQUARE.y, CASTLE_SQUARE.size)}Z"/>` +
+    `<polygon class="hm-red-edge" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}"/>` +
     `<polygon class="hm-castle-ground" points="${corners(CASTLE_SQUARE.x, CASTLE_SQUARE.y, CASTLE_SQUARE.size)}"/>` +
     buildings.sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
 }
