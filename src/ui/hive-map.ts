@@ -147,13 +147,24 @@ function castleMarkup(): string {
     `<mask id="hm-ruins-fade" maskUnits="userSpaceOnUse" x="${BASE.x}" y="${BASE.y}" width="${BASE.width}" height="${BASE.height}">` +
     `<polygon fill="#FFFFFF" points="${corners(RUINS.x + 2, RUINS.y + 2, RUINS.size - 4)}" filter="url(#hm-fade)"/></mask>` +
     `<clipPath id="hm-red-ring"><path fill-rule="evenodd" clip-rule="evenodd" d="${ring}"/></clipPath>` +
-    `<filter id="hm-red-glow" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="1.6"/></filter></defs>` +
+    `<filter id="hm-red-glow" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="1.6"/></filter>` +
+    `<filter id="hm-glow" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="0.09" result="soft"/>` +
+    `<feMerge><feMergeNode in="soft"/><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
     `<polygon fill="url(#hm-castle-ground)" points="${corners(RUINS.x, RUINS.y, RUINS.size)}" mask="url(#hm-ruins-fade)" pointer-events="none"/>` +
     `<path class="hm-red-zone" fill-rule="evenodd" d="${ring}"/>` +
     `<polygon class="hm-red-glow" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}" clip-path="url(#hm-red-ring)" filter="url(#hm-red-glow)"/>` +
     `<polygon class="hm-red-edge" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}"/>` +
     `<polygon class="hm-castle-ground" points="${corners(CASTLE_SQUARE.x, CASTLE_SQUARE.y, CASTLE_SQUARE.size)}"/>` +
     buildings.sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
+}
+
+// A chosen tile as the game marks it (her, 16:30): a soft glowing light-blue diamond with a fainter second edge just
+// outside it; the tile under the pointer the same in a quiet grey.
+function glowTile(x: number, y: number, size: number, kind: 'chosen' | 'hover'): string {
+  const out = 0.1;
+  return `<g class="hm-glow ${kind}"><polygon class="hm-glow-fill" points="${corners(x, y, size)}"/>` +
+    `<polygon class="hm-glow-outer" points="${corners(x - out, y - out, size + out * 2)}"/>` +
+    `<polygon class="hm-glow-edge" points="${corners(x, y, size)}" filter="url(#hm-glow)"/></g>`;
 }
 
 // The placed items: banners' territory first (each tile to the banner placed first), facilities' dark areas, then
@@ -187,7 +198,7 @@ function placedMarkup(items: PlacedElement[]): string {
     // buildings a little inside their tiles.
     const width = size * TILE_WIDTH_TO_HEIGHT * (one.kind === 'banner' ? 0.7 : 0.9), height = width * 1.4;
     const bottom = middleY + size * HALF_HEIGHT * 0.8;
-    const outline = one.id === selectedId ? `<polygon class="hm-selected" points="${corners(one.x, one.y, size)}"/>` : '';
+    const outline = one.id === selectedId ? glowTile(one.x, one.y, size, 'chosen') : '';
     if (!pictureOf(one)) {
       return { depth: middleY, markup: `<polygon class="hm-hq" data-placed="${escapeForPage(one.id)}" points="${corners(one.x, one.y, size)}"` +
         ` style="--tag-colour: ${hooks?.allianceColour(one.allianceId ?? '') ?? '#8C96A8'}"><title>${escapeForPage(labelOf(one))} · X:${one.x} Y:${one.y}</title></polygon>` + outline };
@@ -196,7 +207,7 @@ function placedMarkup(items: PlacedElement[]): string {
       ` x="${(middleX - width / 2).toFixed(2)}" y="${(bottom - height).toFixed(2)}" width="${width.toFixed(2)}" height="${height.toFixed(2)}"` +
       ` preserveAspectRatio="xMidYMax meet"><title>${escapeForPage(labelOf(one))} · X:${one.x} Y:${one.y}</title></image>` };
   }).sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
-  const picked = pickedTile ? `<polygon class="hm-picked" points="${corners(pickedTile[0], pickedTile[1], 1)}"/>` : '';
+  const picked = pickedTile ? glowTile(pickedTile[0], pickedTile[1], 1, 'chosen') : '';
   return territory + areas + pictures + picked;
 }
 
@@ -337,21 +348,21 @@ function watchClicks(): void {
     const map = (event.target as Element | null)?.closest?.<SVGSVGElement>('svg.hm-map');
     const layer = document.querySelector<SVGGElement>('.hive-page .hm-hover');
     if (!layer) return;
-    const tile = map && (chosen || pickedTile || moving || selectedId) ? tileAt(map, event.clientX, event.clientY) : null;
+    // Always with a mouse (her: coordinates wherever she points); not while the map is being dragged.
+    const tile = map && event.pointerType === 'mouse' && !event.buttons ? tileAt(map, event.clientX, event.clientY) : null;
     if (!tile) { layer.innerHTML = ''; return; }
     const key = tile.join(',');
     if (layer.dataset.tile === key) return;
     layer.dataset.tile = key;
     const size = chosen?.size ?? 1;
-    let markup = `<polygon class="hm-hover-foot" points="${corners(tile[0], tile[1], size)}"/>`;
+    let markup = glowTile(tile[0], tile[1], size, chosen ? 'chosen' : 'hover');
     for (let dx = -2; dx <= 2; dx++) {
       for (let dy = -2; dy <= 2; dy++) {
         const [x, y] = [tile[0] + dx, tile[1] + dy];
         if (x < 0 || y < 0 || x >= SIDE || y >= SIDE) continue;
         const [middleX, middleY] = at(x + 0.5, y + 0.5);
         const here = dx === 0 && dy === 0;
-        markup += `<polygon class="hm-hover-tile${here ? ' here' : ''}" points="${corners(x, y, 1)}"/>` +
-          `<text class="hm-hover-text${here ? ' here' : ''}" x="${middleX.toFixed(2)}" y="${middleY.toFixed(2)}">${x},${y}</text>`;
+        markup += `<text class="hm-hover-text${here ? ' here' : ''}" x="${middleX.toFixed(2)}" y="${middleY.toFixed(2)}">${x},${y}</text>`;
       }
     }
     layer.innerHTML = markup;
@@ -368,13 +379,8 @@ function watchClicks(): void {
     shown?.setAttribute('transform', `translate(${shiftX.toFixed(2)} ${shiftY.toFixed(2)})`);
     const item = placed?.find(one => one.id === dragging?.id);
     const size = item ? optionOf(item)?.size ?? 1 : 1;
-    let ghost = dragging.map.querySelector<SVGPolygonElement>('.hm-drag-ghost');
-    if (!ghost) {
-      ghost = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
-      ghost.setAttribute('class', 'hm-drag-ghost');
-      dragging.map.appendChild(ghost);
-    }
-    if (item) ghost.setAttribute('points', corners(item.x + dx, item.y + dy, size));
+    const layer = dragging.map.querySelector<SVGGElement>('.hm-hover');
+    if (layer && item) { layer.dataset.tile = ''; layer.innerHTML = glowTile(item.x + dx, item.y + dy, size, 'chosen'); }
   });
   const letGo = () => {
     if (!dragging) return;

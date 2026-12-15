@@ -53,7 +53,6 @@
 .hm-selected-item img { width: 2.75rem; height: 2.75rem; object-fit: contain; }
 .hm-problem { margin: 0; font-size: 0.8125rem; color: #F2A0A0; }
 .hm-territory { fill: var(--tag-colour); fill-opacity: 0.35; pointer-events: none; }
-.hm-selected { fill: none; stroke: #FFFFFF; stroke-width: 0.12; pointer-events: none; }
 .hm-placed { cursor: pointer; }
 .hive-page.placing .hm-map { cursor: crosshair; }
 /* Where no one can teleport (her, 15 Dec 14:58: dark grey), as the castle's ground on the castle map. */
@@ -80,14 +79,9 @@
 .hm-view { padding: 0.375rem 0.875rem !important; }
 .hm-view { border: 0; border-radius: 0.5rem; padding: 0.375rem 0; background: none; color: var(--text-faint); font: inherit; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
 .hm-view.open { background: var(--section, #A78BFA); color: #10131C; }
-.hm-picked { fill: rgba(255, 255, 255, 0.35); stroke: #FFFFFF; stroke-width: 0.1; pointer-events: none; }
-.hm-drag-ghost { fill: rgba(255, 255, 255, 0.25); stroke: #FFFFFF; stroke-width: 0.1; pointer-events: none; }
 .hm-placed { touch-action: none; }
 /* The tile under the pointer with its X and Y, its neighbours fainter (her, 16:23). */
 .hm-hover { pointer-events: none; }
-.hm-hover-foot { fill: rgba(255, 255, 255, 0.22); stroke: #FFFFFF; stroke-width: 0.08; }
-.hm-hover-tile { fill: none; stroke: rgba(30, 34, 51, 0.25); stroke-width: 0.03; }
-.hm-hover-tile.here { stroke: #1E2233; stroke-width: 0.06; }
 .hm-hover-text { font-family: var(--font, sans-serif); font-weight: 600; font-size: calc(var(--map-unit, 1) * 10px); text-anchor: middle;
   dominant-baseline: middle; fill: rgba(30, 34, 51, 0.45); }
 .hm-hover-text.here { font-weight: 800; font-size: calc(var(--map-unit, 1) * 13px); fill: #1E2233; }
@@ -102,3 +96,11 @@
 .hm-option small { font-size: 0.625rem; color: var(--text-faint); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hm-type { width: 100%; margin-top: 0.25rem; padding: 0.25rem; border-radius: 0.375rem; border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(10, 14, 26, 0.6); color: var(--text); font: inherit; font-size: 0.75rem; }
+/* Chosen and hovered tiles as the game marks them (her, 16:30). */
+.hm-glow { pointer-events: none; }
+.hm-glow-fill { fill: rgba(126, 196, 255, 0.22); }
+.hm-glow-edge { fill: none; stroke: #9AD4FF; stroke-width: 0.07; stroke-linejoin: round; }
+.hm-glow-outer { fill: none; stroke: rgba(154, 212, 255, 0.45); stroke-width: 0.035; stroke-linejoin: round; }
+.hm-glow.hover .hm-glow-fill { fill: rgba(84, 94, 124, 0.10); }
+.hm-glow.hover .hm-glow-edge { stroke: rgba(84, 94, 124, 0.4); stroke-width: 0.035; }
+.hm-glow.hover .hm-glow-outer { stroke: rgba(84, 94, 124, 0.22); }
