@@ -297,3 +297,10 @@ Differences from the game: WoSTools gives Rearmament 54 h (game 55 h); mobi.gg g
   already on the site). The Truck's three puzzle pieces are Gen 12's: Hervor, Karol, Ligeia (heroes/*-shard.png).
   The blue rocket is Vivid Flames: "A fiery emblem woven upon evening's canvas. Sets off fireworks above a City for 1
   minute." (her tooltip screenshot; her clean picture: items/vivid-flames.png).
+- WOS Wiki (whiteoutsurvival.wiki, a guide), checked 15 Dec 20:30: its cosmetics with source "Frostdragon Tyrant" are
+  Dragonhold, Frost Dragon, Dragon Dominion (the chief profile skin; the game's name stays as in her screenshots),
+  Frostwing Nameplate, Frostwing Avatar Frame, and Winter Watcher (City Skin, occupation rank 2-3 30 days, 4-10 14
+  days, Troop Attack +2%): Winter Watcher is the purple tower skin (items/winter-watcher-skin.png already on the
+  site). The wiki has no icon of the third Tyrant skin, the Tyrant title, the four appointed titles, the Commendation
+  chests, Dragon Pagoda, Serpent Sanctuary or the trophies (only screenshots of the game's panels). The six wiki icons
+  were downloaded into her Chrome's Downloads as tyrant-*.png (128x128) for her to send.
