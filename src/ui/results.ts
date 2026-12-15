@@ -22,7 +22,7 @@ import sunfireHistory from '../../seed/sunfire-results.json';
 import talHistory from '../../seed/tal-results.json';
 import { ADD_ICON } from './invite-row.ts';
 import { eventBadge, imageUrl } from './event-icon.ts';
-import { GEAR } from './shell.ts';
+import { GEAR_3D } from './shell.ts';
 import { CHAMPIONSHIP_EDIT_FORM_ID, addResultsButton, championshipResult, championshipViewOf, championshipViewOfFields } from './championship-results.ts';
 import { SUBMITTED_EVENTS } from './submissions.ts';
 import { personChip, type PersonShown } from './person-chip.ts';
@@ -889,7 +889,7 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
         '', false, false).replace('<div class="latest-panel',
         `<div${day.length > 1 ? ` data-day-part="${index ? 'second' : 'first'}"` : ''} class="latest-panel`)).join('');
     }).join('');
-    latest = `<div class="result-history"><div class="result-history-top"><button type="button" class="day-back result-back" data-result-history="">` +
+    latest = `<div class="result-history" data-colour="${escapeForPage(eventTypeColor(historyOf))}"><div class="result-history-top"><button type="button" class="day-back result-back" data-result-history="">` +
       `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"` +
       ` stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>` +
       `${head(historyOf, eventTypeName(historyOf), '')}</div>` +
@@ -1096,7 +1096,7 @@ function foundryResults(options: ResultsOptions, allianceId: string, recorded: R
 // My alliance · Results: Settings on the tabs' line, at the right where Edit sits, for whoever leads the alliance.
 export function allianceResultsControls(canEdit: boolean, settingsOpen: boolean): string {
   return canEdit
-    ? `<button type="button" class="quiet-button filters-button${settingsOpen ? ' open' : ''}" data-filters-open` +
-      ` aria-expanded="${settingsOpen}" aria-label="Settings">${GEAR}<span>Settings</span></button>` : '';
+    ? `<button type="button" class="quiet-button filters-button rs-gear${settingsOpen ? ' open' : ''}" data-filters-open` +
+      ` aria-expanded="${settingsOpen}" aria-label="Settings">${GEAR_3D}<span class="rs-gear-word">Settings</span></button>` : '';
 }
 

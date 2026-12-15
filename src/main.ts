@@ -2688,6 +2688,12 @@ function draw(): void {
   layOutTimelineDots(app);
   drawFoundryResults(app);
   layOutResultPanels(app);
+  // An event's results history in the event's colour: the tabs, the gear, everything (her, 15 Dec 05:03).
+  const historyColour = app.querySelector<HTMLElement>('.result-history')?.dataset.colour ?? '';
+  for (const page of Array.from(app.querySelectorAll<HTMLElement>('.page'))) {
+    if (historyColour && page.querySelector('.result-history')) page.style.setProperty('--section', historyColour);
+    else page.style.removeProperty('--section');
+  }
   showOpenTab(app);
   sizeLabelSlots(app);
   fitRewardLabels(app);
@@ -6573,6 +6579,7 @@ function backLevel(): number {
   if (isOnInvitesOrRecords()) return invitesOverlayCount();
   // The leaderboards' list is one step above the page.
   if (isOnLeaderboards()) return view.filtersOpen ? 1 : 0;
+  if (view.openPage === 'alliance' && view.openSubPage === 'results') return (view.resultHistory ? 1 : 0) + (view.filtersOpen ? 1 : 0);
   if (view.openPage !== 'calendar') return 0;
   // Open filters are one step above whatever is under them, so back closes them first.
   const filters = view.filtersOpen ? 1 : 0;
@@ -6608,7 +6615,9 @@ function placeSnapshot() {
     // A minute that is not a number cannot be written into the history, so it is kept
     // as null and read back as not a number.
     tappedMinute: Number.isNaN(view.tappedMinute) ? null : view.tappedMinute,
-    pickedRowKey: view.pickedRowKey, pickedYearRun: view.pickedYearRun
+    pickedRowKey: view.pickedRowKey, pickedYearRun: view.pickedYearRun,
+    // My alliance › Results: an event's history is a step, so the phone's own back returns from it (her, 15 Dec 05:03).
+    resultHistory: view.resultHistory
   };
 }
 type PlaceSnapshot = ReturnType<typeof placeSnapshot>;
@@ -6747,6 +6756,8 @@ function returnToPlace(event: PopStateEvent): void {
         if (!closeInvitesOverlays()) break;
       } else if (view.filtersOpen) {
         view.filtersOpen = false;
+      } else if (view.resultHistory) {
+        view.resultHistory = '';
       } else if (view.openEventKey && view.openedFromDay !== null) {
         view.openEventKey = null;
         view.pickedRowKey = null;

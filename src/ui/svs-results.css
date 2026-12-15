@@ -241,3 +241,5 @@
   filter: drop-shadow(0 0 0.1875rem color-mix(in srgb, var(--edit-colour) 50%, transparent)); }
 .latest-panel .foundry-legion { container-type: inline-size; }
 .latest-panel .legion-label { top: calc(16cqw - 1.125rem); left: 0.25rem; color: var(--text); }
+/* On the phone no Back beside the event's name: the phone's own back returns (her, 15 Dec 05:03). */
+@media (max-width: 999px) { .result-history-top .result-back { display: none; } }
