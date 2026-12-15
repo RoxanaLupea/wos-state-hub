@@ -244,7 +244,7 @@ Game rules and her plan for the maps.
     on all maps, always, not decided by us. Plan takes only these fixed items from the game; everything else we build.
   - Drag anything from the bar onto the map (city, mountain, mill, anything), as well as click and place. Select and
     place several of the same thing at once: that is how a mountain or a lake is made.
-  - She gets the fortress and stronghold sizes.
+  - Fortresses and strongholds are 6x6 (her, 16 Dec 01:14).
 - A Hunting Trap is 3x3 and claims no territory (her, 15 Dec 13:20: "It gives no territory. It does nothing").
   Hunting Trap 2's current position: X:747 Y:490.
 - An HQ claims a lot: she thinks the HQ is 3x3 with about 6 tiles of territory on each side (unconfirmed). Alliance HQ
