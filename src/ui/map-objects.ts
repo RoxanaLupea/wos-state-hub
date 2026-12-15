@@ -43,10 +43,10 @@ export interface MapIndex {
   ownedBy(kind: string, owner: string): MapObject[];          // an alliance's objects of one kind
 }
 
-// The alliance an HQ, a banner or a bear trap belongs to: the alliance whose territory it stands on, or, on no one's
-// territory, the one picked in the window. Banners work the same as HQs; only their icon changes per alliance
-// (her, 16 Dec 01:15).
+// The alliance an object belongs to when placed. A banner creates territory, so it is the alliance of the banner picked
+// (each alliance's banner has its own icon; her, 16 Dec 01:27). For an HQ and a bear trap: open, asked.
 export function allianceForPlacing(object: MapObject, x: number, y: number, map: MapIndex): string | 'ask' {
+  if (object.kind === 'banner' && object.owner) return object.owner;
   return map.territoryOwner({ x, y }) ?? 'ask';
 }
 
@@ -99,9 +99,9 @@ export abstract class MapObject {
     return { x: middleX - width / 2, y: middleY - this.picture.baseCentreY * scale, width, height };
   }
 
-  // Its label on the map: an alliance's two bear traps are BT1 and BT2, its HQs Tundra HQ and Icefield HQ (her, 16 Dec
-  // 01:15). Others have none.
-  label(): string | undefined { return undefined; }
+  // Its label on the map, one or two lines, with the alliance's tag: "DVL BT1" and "DVL BT2" for its bear traps,
+  // "DVL Alliance HQ" with "Tundra" or "Icefield" under it for its HQs (her, 16 Dec 01:27). Others have none.
+  label(tag?: string): string[] | undefined { return undefined; }
 
   // Why its alliance cannot have one more of it (undefined: it can).
   limitProblem(map: MapIndex): string | undefined { return undefined; }
@@ -134,7 +134,7 @@ export abstract class MapObject {
 // all maps; her, 16 Dec 01:14). Inherits everything, overrides nothing.
 export class Building extends MapObject {
   trapNumber?: 1 | 2;
-  override label(): string | undefined { return this.trapNumber ? `BT${this.trapNumber}` : undefined; }
+  override label(tag?: string): string[] | undefined { return this.trapNumber ? [`${tag ?? ''} BT${this.trapNumber}`.trim()] : undefined; }
   override limitProblem(map: MapIndex): string | undefined {
     if (this.kind !== 'bear-trap' || !this.owner) return undefined;
     return map.ownedBy('bear-trap', this.owner).filter(one => one !== this).length >= 2 ? 'An alliance has two bear traps.' : undefined;
@@ -190,20 +190,21 @@ export class Territory extends AreaObject {
   }
   reach(): number { return this.kind === 'hq' ? 6 : 3; }
   isDead(): boolean { return this.kind === 'banner' && !this.connected; }
-  override label(): string | undefined {
-    return this.kind !== 'hq' ? undefined : this.hqZone === 'tundra' ? 'Tundra HQ' : 'Icefield HQ';
+  override label(tag?: string): string[] | undefined {
+    return this.kind !== 'hq' ? undefined : [`${tag ?? ''} Alliance HQ`.trim(), this.zoneName()];
   }
+  zoneName(): string { return this.hqZone === 'tundra' ? 'Tundra' : 'Icefield'; }
   // One HQ of each zone per alliance.
   override limitProblem(map: MapIndex): string | undefined {
     if (this.kind !== 'hq' || !this.owner) return undefined;
     const taken = map.ownedBy('hq', this.owner).some(one => one !== this && one instanceof Territory && one.hqZone === this.hqZone);
-    return taken ? `The alliance has its ${this.label()}.` : undefined;
+    return taken ? `The alliance has its ${this.zoneName()} HQ.` : undefined;
   }
   override placingProblem(x: number, y: number, map: MapIndex): string | undefined {
     const problem = super.placingProblem(x, y, map);
     if (problem || this.kind !== 'hq') return problem;
     for (let dx = 0; dx < this.size; dx++) for (let dy = 0; dy < this.size; dy++)
-      if (map.hqZone({ x: x + dx, y: y + dy }) !== this.hqZone) return `The ${this.label()} goes only in the ${this.hqZone === 'tundra' ? 'Tundra' : 'Icefield'}.`;
+      if (map.hqZone({ x: x + dx, y: y + dy }) !== this.hqZone) return `The ${this.zoneName()} HQ goes only in the ${this.zoneName()}.`;
     return undefined;
   }
 }
