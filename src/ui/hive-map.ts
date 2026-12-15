@@ -413,6 +413,17 @@ export function hiveCarries(): boolean {
   return dragging !== null || carrying !== null;
 }
 
+// The X and Y box sits just beside the pointer and goes with it (her, 16:51 and 17:12: the coordinates in a small box,
+// not on the tiles, and "that box follows the mouse").
+function follow(readout: HTMLElement, clientX: number, clientY: number): void {
+  const card = readout.parentElement?.getBoundingClientRect();
+  if (!card) return;
+  const left = Math.min(clientX - card.left + 16, card.width - readout.offsetWidth - 4);
+  const top = Math.min(clientY - card.top + 18, card.height - readout.offsetHeight - 4);
+  readout.style.left = `${left}px`;
+  readout.style.top = `${top}px`;
+}
+
 let watching = false;
 function watchClicks(): void {
   if (watching) return;
@@ -435,6 +446,7 @@ function watchClicks(): void {
   const showUnder = (map: SVGSVGElement, clientX: number, clientY: number, mouse: boolean) => {
     const layer = map.querySelector<SVGGElement>('.hm-hover');
     const readout = map.closest('.hm-card')?.querySelector<HTMLElement>('.hm-readout');
+    if (readout) follow(readout, clientX, clientY);
     if (!layer) return;
     const tile = tileAt(map, clientX, clientY);
     if (!tile) { layer.innerHTML = ''; layer.dataset.tile = ''; if (readout) readout.textContent = ''; return; }
@@ -443,26 +455,20 @@ function watchClicks(): void {
     layer.dataset.tile = key;
     if (readout) readout.textContent = `X ${tile[0]}  Y ${tile[1]}`;
     const option = carrying ?? chosen;
+    void mouse;
     // Over a placed item or a city, its whole footprint lights up, never one of its tiles (her, 17:17).
     const under = option ? undefined : itemOnTile(tile[0], tile[1]);
     const city = option || under || viewIsPlan() ? undefined : shownCities.find(one => insideArea({ x: one.x, y: one.y, size: 2 }, tile[0], tile[1]));
     let markup = option ? ghostMarkup(option, tile[0], tile[1])
       : under ? glowTile(under.x, under.y, optionOf(under)?.size ?? 1, 'hover')
       : city ? glowTile(city.x, city.y, 2, 'hover') : glowTile(tile[0], tile[1], 1, 'hover');
-    if (mouse) for (let dx = -1; dx <= 1; dx++) {
-      for (let dy = -1; dy <= 1; dy++) {
-        const [x, y] = [tile[0] + dx, tile[1] + dy];
-        if (x < 0 || y < 0 || x >= SIDE || y >= SIDE) continue;
-        const [middleX, middleY] = at(x + 0.5, y + 0.5);
-        const here = dx === 0 && dy === 0;
-        markup += `<text class="hm-hover-text${here ? ' here' : ''}" x="${middleX.toFixed(2)}" y="${(middleY + HALF_HEIGHT * 0.5).toFixed(2)}">${x},${y}</text>`;
-      }
-    }
     layer.innerHTML = markup;
   };
   const clearUnder = (map: SVGSVGElement) => {
     const layer = map.querySelector<SVGGElement>('.hm-hover');
     if (layer) { layer.innerHTML = ''; layer.dataset.tile = ''; }
+    const readout = map.closest('.hm-card')?.querySelector<HTMLElement>('.hm-readout');
+    if (readout) readout.textContent = '';
   };
   const isOver = (map: SVGSVGElement, clientX: number, clientY: number) => {
     const box = map.getBoundingClientRect();
@@ -533,7 +539,7 @@ function watchClicks(): void {
     const option = item ? optionOf(item) : undefined;
     const layer = dragging.map.querySelector<SVGGElement>('.hm-hover');
     const readout = dragging.map.closest('.hm-card')?.querySelector<HTMLElement>('.hm-readout');
-    if (readout && item) readout.textContent = `X ${item.x + dx}  Y ${item.y + dy}`;
+    if (readout && item) { readout.textContent = `X ${item.x + dx}  Y ${item.y + dy}`; follow(readout, event.clientX, event.clientY); }
     if (layer && item && option) { layer.dataset.tile = ''; layer.innerHTML = ghostMarkup({ ...option, allianceId: item.allianceId ?? undefined }, item.x + dx, item.y + dy, item.id); }
   });
   const letGo = () => {
