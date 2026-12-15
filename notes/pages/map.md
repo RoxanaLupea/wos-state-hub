@@ -75,6 +75,7 @@
     II 10; 10/10; 4; 10, III 20; 15/15; 6; 15, IV 30; 20/20; 9; 20, V 40; 25/25; 12; 25, VI 50; 30/30; 15; 30 (%).
     Matches her screenshots: globe 1 one ring of castles round the city, globe 3 two rings.
     Not marked as a guide: she has no globe to check it with (her, 20:48).
+    The half-city (2 tiles) rule: she tests it in game and says (her, 20:49).
   - Build the globe domains: place a globe on a city with its level, change the level; she says who has one (her, 20:48).
   - Hover (her, 20:45, on 5-hover.png): she likes the double line (one stronger, one fainter); its white a little less
     intense; drawn on the ground under the element, never over it (today it cuts across the picture).
