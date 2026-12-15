@@ -4759,8 +4759,7 @@ function tyrantRosterMarkup(): string {
   const attendanceHtml = attendancePage({ lines, sort, startUtc: TYRANT_WINDOW.startUtc,
     actions: mayEdit && choices.length ? line => pickButtons(line.player.playerId, choices, heldBy(line.player.playerId),
       workChoices.get('tyrant-ally|' + line.player.playerId) || defaultRosterId) : undefined,
-    actionsHead: PICK_HEADS, playerHead: 'Player', longestFirst: true, withPower: true,
-    answerFor: answerForMarkup(window.look, window.battleDate, window.day) });
+    actionsHead: PICK_HEADS, playerHead: 'Player', longestFirst: true, withPower: true });
   return tyrantRosterPage({ attendanceHtml, alliances: lists, mayEdit,
     allianceChoices: alliancesStillHere(alliances).map(one => [one.id, one.tag] as [string, string]),
     openTagRosterId: workChoices.get('tyrant-tag-open') ?? '', phoneTab: workChoices.get('ts-phone-lineup') ?? '' });
@@ -4866,14 +4865,18 @@ function tyrantRosterControls(): string {
   // Sign-up ends two days after the run starts.
   const signUpOver = nowMinute() >= (tyrantRunNow()?.start ?? 0) + 2 * MINUTES_PER_DAY;
   const facts = qualifyingFacts(qualified.last, qualified.now, managesBattles(person), signUpOver);
-  if (!managesBattles(person)) return facts;
+  // "Answer for a player" above the Attendance card, in the row of Add (her, 15 Dec 03:37: "our add is above the table").
+  const window = tyrantRunNow();
+  const answerButton = window ? answerForMarkup(window.look, window.battleDate, window.day) : '';
+  const answer = answerButton ? `<span class="tr-answer-for">${answerButton}</span>` : '';
+  if (!managesBattles(person)) return answer ? `<div class="tr-controls">${facts}${answer}</div>` : facts;
   const adding = workChoices.get('tyrant-adding') === 'yes';
   const free = alliancesStillHere(alliances).filter(one => !run.rosters.some(roster => roster.alliance_id === one.id));
   const list = adding ? wordChoice('data-tyrant-new-alliance', 'Alliance to add', free.map(one => [one.id, one.tag] as [string, string]), '') : '';
   // Add as the site's Add (her, 11 Dec: "Add as the site's add icon, never + Alliance").
   const add = adding ? `<button type="button" class="quiet-word" data-tyrant="adding"><span class="words">Cancel</span></button>`
     : `<button type="button" class="edit-button" data-tyrant="adding">${ADD_ICON}<span><span class="words">Add</span></span></button>`;
-  return `<div class="tr-controls">${facts}${add}${list}</div>`;
+  return `<div class="tr-controls">${facts}${add}${list}${answer}</div>`;
 }
 
 // SvS's Attendance: the castle being asked about, or the last one until the next Matchmaking.
