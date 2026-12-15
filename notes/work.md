@@ -41,9 +41,10 @@ To build (all approved by her as mocked, 14 Dec 17:00-15 Dec 02:59):
 
 Database, her yes (15 Dec 03:02):
 - Those who pick may put a player on a list who has not answered (for now: the first run, too few answers).
-- A leader may save an answer for a player (answered in game). The flow is not decided: show her a flow first (my
-  proposal: "Answer for a player" in Attendance, the same search, the same pop-up, saved as given by that leader; the
-  player's own answer replaces it later).
+- Answer for a player: BUILT on the preview 15 Dec 03:40 (supabase/answer-for-player.sql applied). Over the Attendance
+  list only (SvS and Tyrant): R4s/R5s for their alliance's players, planners and admins for any; the same search, the
+  player's own pop-up (Cancel for Later); "by" the leader under the times; the player's own answer replaces it.
+- Tyrant Attendance (her, 03:35): only the rows scroll, the button and the heads stay, phone and computer: on the preview.
 - Every name typed anywhere (MVPs, members, any list) is matched to a state player by in-game ID, one small generic
   matcher used everywhere; text only when nothing matches. The 18 old MVP entries that match exactly: write them.
 
