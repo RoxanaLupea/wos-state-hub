@@ -1,6 +1,18 @@
 /* The Hive map (her, 15 Dec): the map on the left, the elements on the right on a computer, under the map on a phone. */
 .work-page.hive-page { display: grid; grid-template-columns: 1fr; gap: var(--gutter, 1rem); max-width: none; width: 100%; }
-@media (min-width: 1000px) { .work-page.hive-page { grid-template-columns: 1fr calc(var(--column) * 3 + var(--gutter) * 2); align-items: start; } }
+/* The controls on the left unless the person moved them right (her, 15 Dec 15:42: "on the left side, or let the user
+   pick"); no fade at the bottom of this page. */
+@media (min-width: 1000px) {
+  .work-page.hive-page { grid-template-columns: calc(var(--column) * 3 + var(--gutter) * 2) 1fr; align-items: start; }
+  .work-page.hive-page .hm-elements { order: -1; }
+  .work-page.hive-page.controls-right { grid-template-columns: 1fr calc(var(--column) * 3 + var(--gutter) * 2); }
+  .work-page.hive-page.controls-right .hm-elements { order: 1; }
+}
+.work-page.hive-page.more-below, .work-page.hive-page.more-above { -webkit-mask-image: none; mask-image: none; }
+.hm-panel-head { display: flex; align-items: center; justify-content: space-between; }
+.hm-side { border: 0; background: none; color: var(--text-faint); cursor: pointer; padding: 0.25rem; display: none; }
+.hm-side svg { width: 1.125rem; height: 1.125rem; }
+@media (min-width: 1000px) { .hm-side { display: inline-flex; } }
 .hm-card { border-radius: 0.75rem; overflow: hidden; background: rgba(10, 14, 26, 0.40); }
 .hive-page .hm-map { display: block; width: 100%; height: auto; aspect-ratio: 1.56; touch-action: none; cursor: grab; user-select: none; }
 .hm-state { fill: none; stroke: #F2D06B; stroke-width: 1.5; vector-effect: non-scaling-stroke; }

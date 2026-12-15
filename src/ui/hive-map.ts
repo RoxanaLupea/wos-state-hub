@@ -20,8 +20,9 @@ const corners = (x: number, y: number, size: number) =>
 const MAP_KEY = 'hive-map';
 // One copy of her ice field (1190 x 2576): in her screenshots at the same size a tile is about 115 pixels across.
 const GROUND_W = +(1190 / 115 * TILE_WIDTH_TO_HEIGHT).toFixed(3), GROUND_H = +(GROUND_W * 2576 / 1190).toFixed(3);
-// One copy of the castle zones' ground: as on the SvS castle map, about 9.85 tiles across.
-const CASTLE_GROUND = +(1024 / 104 * TILE_WIDTH_TO_HEIGHT).toFixed(3);
+// One copy of the castle zones' ground: about 30 tiles across, so its patches are a few tiles wide as in her
+// screenshots of the red zone (her, 15:43: the pattern was too dense at the SvS castle map's 10 tiles).
+const CASTLE_GROUND = +(30 * TILE_WIDTH_TO_HEIGHT).toFixed(3);
 const BASE = { x: -SIDE * HALF_WIDTH, y: -SIDE, width: SIDE * TILE_WIDTH_TO_HEIGHT, height: SIDE };
 
 // The items to place (her, 15 Dec 15:32): one entry per category; picking a category shows which ones it holds, and
@@ -69,6 +70,10 @@ let chosen: PlaceOption | null = null;
 let selectedId = '';
 let moving = false;
 let problem = '';
+const SIDE_KEY = 'hiveControlsRight';
+function controlsRight(): boolean {
+  try { return window.localStorage.getItem(SIDE_KEY) === 'yes'; } catch { return false; }
+}
 
 // Sunfire Castle as the game has it (her screenshots, 15 Dec 15:19; bottom corners): the castle at X:597 Y:597, the
 // Southwing Turret at X:594 Y:594, the red zone (Relic) from X:586 Y:586, the grey area (Ruins) out to X:554 Y:554,
@@ -172,7 +177,10 @@ function panelMarkup(): string {
     (hooks?.canPlace(item.allianceId) ? where(String(item.x), String(item.y), 'move', 'Move') +
       `<div class="hm-where"><button type="button" class="edit-button${moving ? ' open' : ''}" data-hm-action="move-tap"><span><span class="words">${moving ? 'Tap the new tile' : 'Move by tapping'}</span></span></button>` +
       '<button type="button" class="edit-button" data-hm-action="remove"><span><span class="words">Remove</span></span></button></div>' : '') : '';
-  return `<aside class="hm-elements"><h3 class="part-title">Elements</h3>${categories}${options}${choosing}${selected}` +
+  // Which side the controls are on, the person's own choice (kept in this browser).
+  const sideButton = `<button type="button" class="hm-side" data-hm-action="side" title="${controlsRight() ? 'Controls on the left' : 'Controls on the right'}">` +
+    `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${controlsRight() ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+  return `<aside class="hm-elements"><div class="hm-panel-head"><h3 class="part-title">Elements</h3>${sideButton}</div>${categories}${options}${choosing}${selected}` +
     (problem ? `<p class="hm-problem">${escapeForPage(problem)}</p>` : '') + '</aside>';
 }
 
@@ -186,9 +194,21 @@ function tileAt(map: SVGSVGElement, clientX: number, clientY: number): [number, 
   return x >= 0 && y >= 0 && x < SIDE && y < SIDE ? [x, y] : null;
 }
 
+// Banners cannot be built in the castle area (out to the grey area's edge) or in a facility's area (her, 15 Dec 15:44).
+function whyNotHere(kind: string, x: number, y: number, ignoreId = ''): string {
+  if (kind !== 'banner') return '';
+  const inside = (area: { x: number; y: number; size: number }) => x >= area.x && y >= area.y && x < area.x + area.size && y < area.y + area.size;
+  if (inside(RUINS)) return 'Banners cannot be built in the castle area.';
+  const facility = (placed ?? []).find(one => one.id !== ignoreId && one.kind.startsWith('facility-') &&
+    inside({ x: one.x - FACILITY_REACH, y: one.y - FACILITY_REACH, size: 3 + FACILITY_REACH * 2 }));
+  return facility ? 'Banners cannot be built in a facility\'s area.' : '';
+}
+
 async function place(x: number, y: number): Promise<void> {
   if (!hooks || !chosen) return;
   const option = chosen;
+  const refused = whyNotHere(option.kind, x, y);
+  if (refused) { problem = refused; hooks.redraw(); return; }
   try {
     const item = await placeMapElement(hooks.stateNumber, { kind: option.kind, x, y, allianceId: option.allianceId ?? null, map: option.map });
     placed = [...(placed ?? []), item];
@@ -204,6 +224,8 @@ async function place(x: number, y: number): Promise<void> {
 async function move(x: number, y: number): Promise<void> {
   const item = placed?.find(one => one.id === selectedId);
   if (!hooks || !item) return;
+  const refused = whyNotHere(item.kind, x, y, item.id);
+  if (refused) { problem = refused; moving = false; hooks.redraw(); return; }
   try {
     await moveMapElement(item.id, x, y);
     item.x = x;
@@ -254,6 +276,11 @@ function watchClicks(): void {
       return;
     }
     if (action === 'move-tap') { moving = !moving; hooks?.redraw(); return; }
+    if (action === 'side') {
+      try { window.localStorage.setItem(SIDE_KEY, controlsRight() ? 'no' : 'yes'); } catch { /* kept for this view only */ }
+      hooks?.redraw();
+      return;
+    }
     if (action === 'remove') {
       const id = selectedId;
       removeMapElement(id).then(() => {
@@ -328,5 +355,5 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
     `<polygon points="0,0 ${SIDE},0 ${SIDE},${SIDE} 0,${SIDE}" fill="url(#hm-tiles)" transform="matrix(${HALF_WIDTH} ${-HALF_HEIGHT} ${-HALF_WIDTH} ${-HALF_HEIGHT} 0 0)"/>` +
     castleMarkup() + placedMarkup(placed ?? []) + cityShapes + names + '</svg>';
   const panel = panelMarkup();
-  return `<div class="work-page hive-page${chosen || moving ? ' placing' : ''}"><div class="hm-card">${map}</div>${panel}</div>`;
+  return `<div class="work-page hive-page${chosen || moving ? ' placing' : ''}${controlsRight() ? ' controls-right' : ''}"><div class="hm-card">${map}</div>${panel}</div>`;
 }
