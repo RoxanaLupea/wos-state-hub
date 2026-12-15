@@ -6,7 +6,7 @@
 // "We will not register the other [MVP], only if we have it").
 import './showdown-result.css';
 import { dayNameOf, itemImageFile, rewardsOf } from '../data/catalog.ts';
-import { currentAvatar, currentName } from '../data/current-players.ts';
+import { currentAvatar, currentName, currentTag } from '../data/current-players.ts';
 import { escapeForPage } from './escape.ts';
 import { imageUrl } from './event-icon.ts';
 import { pictureOf } from './player-profile.ts';
@@ -61,7 +61,7 @@ function writtenPlayer(written: string, id: string, avatar: string): FoundPlayer
   if (!written) return null;
   const match = /^\[([^\]]+)\](.*)$/.exec(written);
   const kept = match ? match[2] : written;
-  return { id: id || written, name: currentName(id, kept), alliance: match ? match[1] : null, avatar: currentAvatar(id, avatar) };
+  return { id: id || written, name: currentName(id, kept), alliance: currentTag(id, match ? match[1] : null), avatar: currentAvatar(id, avatar) };
 }
 
 export function showdownResult(view: ShowdownResultView): string {

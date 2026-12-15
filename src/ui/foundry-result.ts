@@ -3,6 +3,7 @@
 // glass halves with VS between the alliances, the two totals, the five reward rows, then the MVPs
 // as players. Edit puts a small box on each value in the same layout (the site's editing rule);
 // Cancel and Save sit on the tab line. It is also the template for Tundra Arms League's games.
+import { currentName, currentTag } from '../data/current-players.ts';
 import './foundry-result.css';
 import { escapeForPage } from './escape.ts';
 import { imageUrl } from './event-icon.ts';
@@ -189,7 +190,7 @@ export function usePlayerPictures(pictures: Map<string, string>): void { playerP
 function writtenPlayer(written: string, id: string, avatar: string): FoundPlayer | null {
   if (!written) return null;
   const match = /^\[([^\]]+)\](.*)$/.exec(written);
-  return { id: id || written, name: match ? match[2] : written, alliance: match ? match[1] : null,
+  return { id: id || written, name: currentName(id, match ? match[2] : written), alliance: currentTag(id, match ? match[1] : null),
     avatar: avatar || (id ? playerPictures.get(id) : undefined) || null };
 }
 

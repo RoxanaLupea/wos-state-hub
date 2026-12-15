@@ -1895,6 +1895,8 @@ function inviteProfileMarkup(invite: Invite): string {
 const resultPicturesAsked = new Set<string>();
 const resultPictures = new Map<string, string>();
 function fillResultPictures(): void {
+  // The state's rosters give matched players their name and tag of now (her, 15 Dec 04:00).
+  statePlayers();
   const ids = new Set<string>();
   for (const row of rowsOf('result_details') ?? []) {
     const key = String(row.detail_key), value = row.detail_value;
