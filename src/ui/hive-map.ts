@@ -18,8 +18,8 @@ const at = (x: number, y: number) => [(x - y) * HALF_WIDTH, -(x + y) * HALF_HEIG
 const corners = (x: number, y: number, size: number) =>
   [at(x, y), at(x + size, y), at(x + size, y + size), at(x, y + size)].map(([a, b]) => `${a.toFixed(2)},${b.toFixed(2)}`).join(' ');
 const MAP_KEY = 'hive-map';
-// One copy of the ground texture: as on the SvS map, 1024 of its units over 104-unit cells, about 9.85 tiles across.
-const GROUND = +(1024 / 104 * TILE_WIDTH_TO_HEIGHT).toFixed(2);
+// One copy of her ice field (1190 x 2576): in her screenshots at the same size a tile is about 115 pixels across.
+const GROUND_W = +(1190 / 115 * TILE_WIDTH_TO_HEIGHT).toFixed(3), GROUND_H = +(GROUND_W * 2576 / 1190).toFixed(3);
 const BASE = { x: -SIDE * HALF_WIDTH, y: -SIDE, width: SIDE * TILE_WIDTH_TO_HEIGHT, height: SIDE };
 
 // The elements to place, with their size in tiles as she gave them; a size not known yet is left out.
@@ -59,10 +59,11 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   }).join('');
   const map = `<svg class="hm-map" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="40" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
     ` viewBox="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}" role="img" aria-label="State map">` +
-    // Her ground texture (the one the SvS map uses) over the whole state, the same size per tile as there: one copy about
-    // 10 tiles across (her, 15 Dec 14:56: the field first, the territory over it, the castles on the territory).
-    `<defs><pattern id="hm-ground" patternUnits="userSpaceOnUse" width="${GROUND}" height="${GROUND}">` +
-    `<image href="${imageUrl('map/ground-texture')}" width="${GROUND}" height="${GROUND}"/></pattern></defs>` +
+    // Her ice field (15 Dec 15:02) over the whole state, about the game's size: one copy about 10 tiles across. Her
+    // picture's edges did not join, so ice-field.webp is her picture blended with itself shifted by half (edges from its
+    // middle), which repeats without seams; each copy overlaps the next a little so no hairline shows between them.
+    `<defs><pattern id="hm-ground" patternUnits="userSpaceOnUse" width="${GROUND_W}" height="${GROUND_H}">` +
+    `<image href="${imageUrl('map/ice-field')}" width="${GROUND_W + 0.05}" height="${GROUND_H + 0.05}" preserveAspectRatio="none"/></pattern></defs>` +
     `<polygon class="hm-ground" points="${corners(0, 0, SIDE)}" fill="url(#hm-ground)"/>` +
     `<polygon class="hm-state" points="${corners(0, 0, SIDE)}"/>` +
     // The tiles' lines, only noticed when zoomed in: one line every tile along both edges of the diamond.
