@@ -2369,7 +2369,8 @@ function workingPageMarkup(openPage: string, subPage: string): string {
     const ordered = inAllianceOrder(alliancesStillHere(alliances));
     const familyFirst = [...ordered.filter(one => allyTags.includes(one.tag)), ...ordered.filter(one => !allyTags.includes(one.tag))]
       .map(one => ({ id: one.id, tag: one.tag }));
-    return hiveMapPage(mapCities, ourTag, colourOf, { stateNumber: Number(STATE_NUMBER), redraw: draw, canPlace, allianceColour, allyTags, alliances: familyFirst });
+    return hiveMapPage(mapCities, ourTag, colourOf, { stateNumber: Number(STATE_NUMBER), redraw: draw, canPlace, allianceColour, allyTags, alliances: familyFirst,
+      pickList: ordered.map(one => ({ id: one.id, tag: one.tag, name: one.name })) });
   }
   if (key === 'alliance|results') fillResultPictures();
   if (key === 'alliance|results') return allianceResultsPage(workContext(), Number(STATE_NUMBER), view.filtersOpen, view.resultHistory);

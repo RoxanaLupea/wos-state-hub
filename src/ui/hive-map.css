@@ -19,9 +19,6 @@
   .hive-page .hm-element { min-width: 0; padding: 0.25rem; }
   .hive-page .hm-element img { width: auto; height: 3rem; max-width: 100%; }
   .hive-page .hm-element small { white-space: normal; text-align: center; line-height: 1.15; }
-  .hive-page .hm-where { flex-direction: column; align-items: stretch; }
-  .hive-page .hm-where label { justify-content: space-between; }
-  .hive-page .hm-where input { width: 3.75rem; padding: 0.25rem 0.375rem; }
   .hive-page .hm-elements .part-title { font-size: 0.8125rem; }
   .hive-page .hm-selected-item { flex-direction: column; text-align: center; font-size: 0.8125rem; }
   .hive-page .hm-hint, .hive-page .hm-problem { font-size: 0.75rem; }
@@ -159,3 +156,26 @@
 /* A territory's edge, as in the game: a dotted line (17:37, 17:49), each tile's side starting and ending on a dash so
    the corners always meet (17:46). */
 .hm-territory-edge { stroke: var(--tag-colour); stroke-opacity: 1; stroke-width: 0.06; stroke-dasharray: 0.19 0.178; stroke-linecap: butt; pointer-events: none; }
+
+/* X and Y on one line in the site's text boxes (her, 19:07: "one next to each other", no up/down arrows). */
+.hm-coordinates { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.375rem; }
+.hm-coordinates-what { flex-basis: 100%; font-size: 0.75rem; color: var(--text-faint); }
+@media (max-width: 999px) { .hm-coordinates-what { flex-basis: auto; } }
+.hm-coordinates .text-input { flex: 1 1 0; width: auto; min-width: 0; max-width: 5rem; min-height: 2rem; padding: 0 0.25rem; font-size: 0.8125rem; text-align: center; }
+.hm-selected-item small { font-weight: 600; color: var(--text-faint); }
+.hm-text-button { border: 0; background: none; padding: 0.125rem 0; color: var(--text); font: inherit; font-size: 0.8125rem; font-weight: 700; text-align: left; cursor: pointer; }
+.hm-text-button:hover { color: var(--section); }
+/* What is selected: its ground in light blue with a crisp edge, under its picture (19:07). */
+.hm-selected-ground { fill: rgba(110, 190, 255, 0.38); stroke: #8FD0FF; stroke-width: 0.06; stroke-linejoin: miter; pointer-events: none; }
+/* Whose HQ or trap it is: a small window over the map with a search and the alliances (19:07). */
+.hm-picker { position: absolute; z-index: 4; top: 0.75rem; left: 50%; transform: translateX(-50%); width: min(18rem, calc(100% - 1.5rem));
+  max-height: calc(100% - 1.5rem); display: flex; flex-direction: column; gap: 0.5rem; padding: 0.75rem; border-radius: 0.875rem;
+  background: rgba(16, 20, 34, 0.96); box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.5); }
+.hm-picker-title { margin: 0; font-weight: 800; }
+.hm-pick-list { display: flex; flex-direction: column; gap: 0.125rem; overflow-y: auto; min-height: 0; }
+.hm-pick-alliance { display: flex; gap: 0.5rem; align-items: baseline; padding: 0.375rem 0.5rem; border: 0; border-radius: 0.5rem;
+  background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.hm-pick-alliance:hover, .hm-pick-alliance:focus-visible { background: rgba(255, 255, 255, 0.08); outline: none; }
+.hm-pick-alliance b { min-width: 2.75rem; }
+.hm-pick-alliance span { color: var(--text-faint); font-size: 0.8125rem; }
+.hm-pick-none { margin: 0; font-size: 0.8125rem; color: var(--text-faint); }

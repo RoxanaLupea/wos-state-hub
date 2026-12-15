@@ -43,3 +43,9 @@ export async function removeMapElement(id: string): Promise<void> {
   const { error } = await database().from('map_elements').delete().eq('id', id);
   if (error) throw new Error(error.message);
 }
+
+// Gives a placed HQ or trap its alliance (picked after it is placed; her, 15 Dec 19:07).
+export async function setMapElementAlliance(id: string, allianceId: string | null): Promise<void> {
+  const { error } = await database().from('map_elements').update({ alliance_id: allianceId }).eq('id', id);
+  if (error) throw new Error(error.message);
+}

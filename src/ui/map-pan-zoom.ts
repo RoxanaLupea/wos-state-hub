@@ -61,6 +61,12 @@ function viewOf(map: SVGSVGElement): View | null {
   return views.get(map.dataset.panKey ?? '') ?? base;
 }
 
+// Moves a map so a point of its drawing is in the middle, at the same zoom (the Hive map's "go to X Y").
+export function centreMapView(key: string, middleX: number, middleY: number): void {
+  const view = views.get(key);
+  if (view) views.set(key, { ...view, x: middleX - view.width / 2, y: middleY - view.height / 2 });
+}
+
 // Shows a map whole again (its drawing changed, as when the view is switched).
 export function forgetMapView(key: string): void {
   views.delete(key);
