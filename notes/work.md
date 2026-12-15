@@ -22,6 +22,10 @@ height with round bottom corners, short Foundry's Members row, full Showdown as 
 (shows once she gives Canyon results; keys in src/ui/canyon-result.ts: our_points, opponent_points(_2), opponent_name(_2),
 {stat}_total / _mvp / _mvp_id / _amount, members), Winter Siege gears by rank (WoSTools' table), calendar card widths,
 her MVP crest (Foundry's battle MVP, the MVP band). All on the preview, waiting for her release.
+15 Dec 05:15 (her 04:38-04:46): Results 5 a row on the laptop, 6 on the monitor (kept); a card narrower than the laptop's in
+text units is drawn at the laptop's and scaled (monitor); Winter Siege no longer under Showdown (each next card under the
+shortest column, leftmost first); VS clear of the names; every card's bottom corners round; phone cards with half the side
+room (Results; the calendar as far as the event panel allows).
 To build (all approved by her as mocked, 14 Dec 17:00-15 Dec 02:59):
 - Result cards: every card at the in-between strength (stops 0.62 / 0.56 / 0.62; Canyon 0.62 / 0.56 / 0.52 ending in the
   calendar's #E8B85A); Members / Ranking details cards in the same style and strength; Showdown azure #2673B7->#175796,
