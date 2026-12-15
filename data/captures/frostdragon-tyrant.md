@@ -235,3 +235,54 @@ Differences from the game: WoSTools gives Rearmament 54 h (game 55 h); mobi.gg g
 - Champions' Eve has no bar of its own in the calendar.
 - The grey coin with a dragon head (first reward of Championship Prediction and Frostwind Journey) is the Dragonmarks icon.
 - The phases' hours (48 + 48 + 59 + 7 + 55) end Wed 23 01:00, one hour after the event's 22 24:00 end.
+
+## Her 40 screenshots, 15 Dec 18:04-18:10 UTC (screenshots branch, tyrant/2026-12-15-01..40); the game, confirmed
+
+- This run: Zone 13, states #1352-#1467. Phase I Alliance Signup ends 16 Dec 00:00 UTC (05:55 left at 18:04).
+  "R4 and R5 members may register their alliances for the Frostdragon Battlefield, but only the top 110 alliances
+  after sign-up may enter." Sign-up list (18:07): "The Power top 110 alliances can join the battlefield after sign-up
+  (as well as their Chiefs)". Top 8 at 18:07: 1 [FBO] #1433 117,436,501,172; 2 [TNS]TeamNoSleep #1389 115,511,505,548;
+  3 [DVL]DEVILEMPIRE #1458 102,944,434,604; 4 [M90] #1377 100,622,241,073; 5 [CAT] #1426 97,737,879,428;
+  6 [DMT]Dreamteam #1366 94,836,031,000; 7 [MAD]SithHappens #1358 94,560,301,250; 8 [TOP]TowardTheTOP #1439
+  92,580,978,477. [dvl]babydvl #1458 ranked 203 with 23,431,971,881. The 110th's power was not shown.
+- Championship Prediction: "Event Coming Soon" until sign-up ends; "Place Tyrant and Champion predictions after signup
+  for great rewards!"
+- Champions' Eve starts when sign-up ends (countdown 05:55:48). Its banner: "Fight for the supreme honor of the
+  Tyrant's throne." / "Earn exclusive battlefield bonuses with allies to outcompete rivals for the Frostdragon Tyrant
+  throne!" Its reward strip: two healing icons (syringe, green crosses) + a red ore and a scroll (names not shown).
+- Frostwind Journey missions (rewards: Dragonmarks, Scaled Crystals, and in Season Missions a blue rocket item, name
+  not shown). Daily: Log in 1 time today 200 + 5; Make 25 Alliance Contribution(s) 100 + 5; Train/Promote up 100,000
+  Troop Power 200 + 5; Gather 10,000,000 resources 100 + 5; Call rally and hunt down 5 Polar Terror(s) 200 + 5;
+  Defeat 10 Beasts 200 + 5. Season: Log in for 5 day(s) 1,000 + 30 + 5; Do 40 trades with Nomadic Merchants 500 + 10
+  + 5; Use 5,000m of Any Speedup 1,000 + 30 + 5; Place 1 Tyrant Prediction(s) (Available on Day 3) 500 + 15 + 5;
+  Make any payment 1 time(s) 1,000 + 35 + 5.
+- Dragonborn's Truck (Scaled Crystals; item names not shown, described): three hero puzzle pieces ×1, limit 1,075,
+  20 each; red-and-gold gear chest ×1, limit 2, 1,000; grey "?" gear chest ×28, limit 100, 200; grey stone with a red
+  hammer ×28, limit 40, 200; Mithril ×1, limit 25, 160; yellow scroll ×20, limit 100, 40; bottle ×100 (purple), limit
+  100, 40; silver ingot 10000, limit 100, 40; red book ×1, limit 80, 80; manual scroll ×32, limit 100, 80; brown book
+  ×32, limit 100, 80; paw-print bag 3000, limit 50, 40; pet chest ×4, limit 50, 80; claw stone ×1, limit 50, 80; red ore
+  ×20, limit 50, 40; 1h General Speedup ×8, limit 100, 40; 1h research speedup ×9, limit 100, 40; 1h training speedup
+  ×9, limit 100, 40; purple resource chest ×1, limit 9999, 5.
+- Appoint Title bonuses (each stacks with other titles): Bloodwyrm Emissary Title-based Troops' Health +20.00%;
+  Firebreather Vanguard Lethality +20.00%; Scaled Guardian Defense +20.00%; Dragontooth Governor Attack +20.00%; each
+  also Troops Deployment Capacity +2,000.
+- The grey "?" gear chest is the Lucky Hero Gear Chest (named in the Commendation tooltips, confirmed). The
+  purple-tile resource chest with "?" in the Tyrant pack is the 10K Resource Supply Chest's picture (same picture,
+  named in the tooltips).
+- Occupation Ranking, State Rewards: "All Chiefs at Furnace Lv. 20 or higher in the States of the top 10 Chiefs on the
+  Occupation Ranking can claim State Rewards." 1: Gems 5,000, red ore ×50, gold puzzle piece ×5, 100 Enhancement XP
+  Component ×10; 2: 4,000, ×40, ×4, ×8; 3: 3,000, ×30, ×3, ×7; 4-10: 2,000, ×20, ×2, ×5.
+- Point Rewards, Personal Point Tiers ("An immediate reward for certain Personal Point milestones on the
+  battlefield!"): ≥150,000 1h Healing Speedup ×30, 10K Meat ×500; ≥350,000 1h speedup with a hammer ×10, 10K Wood ×500;
+  ≥500,000 1h Training Speedup ×10, 10K Coal ×100; ≥700,000 1h Research Speedup ×10, 10K Iron ×25; ≥900,000, ≥3,800,000
+  and ≥6,700,000 each: manual scroll ×50, brown book ×50, blue resource chest ×100; ≥10,000,000 Mithril ×1, Lucky Hero
+  Gear Chest ×15, blue resource chest ×150; ≥20,000,000 Mithril ×1, Lucky Hero Gear Chest ×30, blue resource chest ×150.
+- Personal Point Ranking (mailed after the battle): Gems, manual scroll, brown book, purple resource chest.
+  1: 30K, 700, 700, 300; 2: 25K, 650, 650, 280; 3: 22K, 600, 600, 260; 4: 20K, 580, 580, 250; 5: 18K, 570, 570, 240;
+  6: 16K, 550, 550, 230; 7: 15K, 530, 530, 220; 8: 14K, 500, 500, 210; 9: 13K, 480, 480, 200; 10: 12K, 450, 450, 190;
+  11-20: 11K, 400, 400, 180; 21-50: 10K, 360, 360, 170; 51-100: 9,000, 320, 320, 160; 101-150: 8,000, 280, 280, 150;
+  151-200: 7,000, 240, 240, 140; 201-400: 6,000, 200, 200, 130; 401-600: 5,000, 150, 150, 120; 601-800: 4,000, 100, 100,
+  110; 801-1,000: 3,000, 80, 80, 100; 1,001+: 2,000, 60, 60, 90.
+- Alliance Point Ranking: Gems, Lucky Hero Gear Chest, 1h Healing Speedup, 10K Resource Supply Chest. 1: 2,000, 20,
+  50, 200; 2: 1,500, 15, 40, 180; 3: 1,200, 12, 30, 160; 4-10: 1,000, 10, 20, 140; 11-20: 800, 8, 15, 120; 21-50: 600,
+  6, 10, 100; 51+: 400, 4, 5, 50. (Its header line in the game repeats the Tiers' text.)
