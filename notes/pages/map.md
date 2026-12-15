@@ -39,6 +39,90 @@
 - Her next step (19:49): a new chat that redoes the research on the best map UIs, goes through the UI, and writes the
   whole user flow with no loose ends before building.
 
+## The Hive map user flow (draft 15 Dec 20:40, waiting for her okay; nothing built from it yet)
+
+Her words are the spec above. Lines marked (proposed) are Claude's fill-ins from the research; they are built only
+after her okay. (open) is hers to decide.
+
+Opening
+- The map fills the screen; laptop: the column on the left, the map in the rest; phone portrait: the elements in one
+  row on top, the map under it down to the bottom of the screen, the page does not scroll. Opens on most of our hive, on
+  Now, nothing chosen, nothing selected.
+- Who: people who may place see the column; everyone else sees the map, hovers, selects and uses X Y to go to (proposed).
+
+Moving the map
+- Wheel up/down, side wheel sideways, Shift nothing, Ctrl+wheel zooms around the pointer, click-and-hold on the ground
+  pans. Zoom from the whole state to a single tile. Text bigger closer; zoomed out alliance names, not castles; zoomed
+  in castles with names, no alliance names over them (proposed).
+- Phone: one finger pans, pinch zooms, double tap as the site's other maps.
+
+Pointer over the map (laptop; a phone has no hover)
+- A small X Y box follows the pointer always: looking, placing, dragging. No numbers on tiles, no browser tooltips.
+- Nothing selected: a faint square under the pointer (tile, element's or city's whole square). Something selected:
+  nothing. Build mode: the ghost.
+
+The column
+- Only the elements: Banners, Alliance HQ, Bear trap, Alliance resources, Facilities, Mountain, Lake (stand-in looks
+  until her pictures). No titles, no label rows.
+- A group (Banners, resources, Facilities) opens its choices beside it, two per row; clicking it again, Esc or right click
+  closes it. Facilities: the type first, then the level (proposed; today a facility can be saved with no type).
+- X and Y: one line, plain boxes, normal height. With an element chosen: right under that element. With something
+  selected: under its element (proposed). Nothing chosen or selected: on the map's corner next to Now / Plan (proposed).
+
+Placing (build mode)
+- Click an element or a choice: it lights up, the ghost follows the pointer, each tile red where it cannot go, banner and
+  HQ show the territory they would take. Clicking it again, Esc or right click ends build mode.
+- Or press an element and drag it onto the map; letting go outside the map places nothing; Esc while dragging cancels.
+- Click (or let go) on a good tile: placed and saved. Build mode ends, choices close, nothing selected.
+- On a red tile: nothing placed; the reason shows in red in the X Y box by the pointer, for 2 seconds (proposed; today it
+  is a line in the column, which on the phone pushes the map down).
+- X, Enter, Y, Enter: the map moves to that tile, the ghost shows there and it is placed if it fits.
+- Phone (proposed): tap the element, tap the map: the ghost appears there, not placed yet; drag it to adjust (its X Y
+  shows over it); a check mark places it, a cross cancels.
+- Then, in this order: an HQ or a trap takes the alliance of the territory under it, or the alliance window opens; a
+  mill, mountain or lake asks "Lock?" with Lock and No beside it (her, 19:58; Esc or right click = No).
+
+The alliance window
+- Search box focused, alliances in the site's order (mains, then academies); typing filters; Enter takes the first;
+  clicking one saves it. Esc or right click closes it: the element stays, with no alliance, grey, and "Change alliance"
+  sets it later (proposed). Any of the state's alliances: waits on her yes to a tag column on map_elements (open).
+
+Selecting
+- With nothing selected: click an element (any of its tiles), a city (its 2x2), Sunfire Castle or a turret (proposed:
+  selectable to see, never movable), or an empty tile. Its ground turns light blue under its picture.
+- One at a time; clicks elsewhere do nothing until Esc or right click (her). Territory shows while a banner or HQ is selected.
+- The column shows the selected one: its picture and name, X Y in the boxes (no second X Y line), then Change alliance
+  (HQ, trap), Lock / Unlock, Remove, and her size sliders until she sends the numbers.
+
+Moving
+- Press on the selected element (or any element while nothing is selected) and drag: ghost, red tiles, territory, X Y by
+  the pointer. Let go on a good tile: moved and saved, and it stays selected (proposed). On a bad tile: it goes back,
+  the reason shows. Esc while dragging: back where it was.
+- X, Enter, Y, Enter with an element selected: moved there if it fits, the map follows it.
+- Cities on Now are the game's positions and never move.
+
+Locking (her, 19:58)
+- Everything except cities can be locked; mills, mountains and lakes ask when placed, the rest from Lock in the column.
+- Locked: it can be selected; dragging it pans the map instead, X Y Enter only goes to it, Remove and Change alliance are
+  hidden until Unlock (proposed). A small lock shows on its ground while selected (proposed).
+- A locked mill, mountain or lake shows on every map (Now, Plan, the alliance map later). Unlocked, it stays on the view
+  it was placed on (proposed).
+- Who may lock and unlock (open).
+
+Removing
+- Remove in the column takes the selected element off, nothing selected after. No confirm (today); an undo (Ctrl+Z, last
+  step) is offered, not in the flow (open).
+
+Mountains and lakes (stand-in)
+- Proposed, not approved: chosen like any element, then click tiles or drag across them to paint; Esc ends; a painted
+  group is selected, locked and removed as one. They block every element and city.
+
+Now and Plan
+- On the map's corner. Switching keeps the place and zoom, ends build mode and drops the selection.
+- Plan: cities to place from the column and starting Plan from Now (her planner notes, 13:19-13:22) (open: how).
+
+Esc and right click, everywhere: close the topmost thing, one per press: the Lock? question or the alliance window, a
+drag, build mode, the open choices, the selection (proposed; today one press clears all of them at once).
 
 Game rules and her plan for the maps.
 

@@ -10,8 +10,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   bear trap as single elements taking the alliance of the territory under them or asking (search window), X and Y
   boxes with Enter (place / move / go to), 53 facilities placed from the facilities table, trap and HQ sizes from her
   sliders. She is not happy with the flow as a whole.
-- Next (her, 19:49): redo the research on the best map UIs, go through the current UI, write the complete user flow
-  with no loose ends and show it to her; build only after her okay.
+- 15 Dec 20:40: research redone, preview gone through (laptop and phone), the user flow written in map.md ("The Hive
+  map user flow"), with her locking rule (19:58). Waits on her okay; nothing built from it yet.
 - Waits on her: Icefield/Tundra zones screenshot; mountain and lake pictures; slider numbers for the other elements;
   yes or no on a tag column in map_elements; fort/stronghold sizes; locking fixed items.
 
