@@ -160,15 +160,17 @@ function showList(box: HTMLElement, search: SearchState): void {
 }
 
 // The one matcher for every typed name (her, 15 Dec 03:02): a name typed and not picked is tied to a state player's
-// in-game ID when exactly one player has that name, written as the game writes it ("[TAG]Name" needs the same tag);
-// otherwise it stays text. Used by every search box that saves a name.
+// in-game ID when exactly one player has that name; otherwise it stays text. A written tag ("[TAG]Name") is only where
+// the player was then: players move between alliances (her, 15 Dec 04:00), so the tag only decides between players who
+// share the name. Used by every search box that saves a name.
 export function matchTypedName(typed: string, people: FoundPlayer[] | null): FoundPlayer | null {
   const written = typed.trim().match(/^\[([^\]]+)\]\s*(.*)$/);
   const tag = written ? written[1].toUpperCase() : null;
   const name = (written ? written[2] : typed).trim();
   if (!name || !people) return null;
-  const found = people.filter(one => !one.isAlliance && one.name.trim() === name && (tag === null || (one.alliance ?? '').toUpperCase() === tag));
-  return new Set(found.map(one => one.id)).size === 1 ? found[0] : null;
+  const one = (found: FoundPlayer[]) => new Set(found.map(player => player.id)).size === 1 ? found[0] : null;
+  const named = people.filter(player => !player.isAlliance && player.name.trim() === name);
+  return one(named) ?? (tag ? one(named.filter(player => (player.alliance ?? '').toUpperCase() === tag)) : null);
 }
 
 function fillHidden(box: HTMLElement, search: SearchState, sources?: PlayerSources): void {
