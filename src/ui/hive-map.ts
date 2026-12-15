@@ -136,9 +136,9 @@ const BASES: Record<string, [number, number, number, number]> = {
 // How much of its tiles' width a picture's base covers: a building's base sits just inside its tiles, so they show
 // round it; its towers may rise above (her, 17:20: "when we place it we place the base"). A banner's stand is smaller,
 // as in the game; a city small as in the game, its name under it.
-// The bear trap's round base (drawn taller than the map's diamonds) fits inside its diamond at about 0.64 of its width (her, 15 Dec 17:15: no element
+// The bear trap's stone base is its 3x3 (her, 17:20: "when we place it we place the base"; not smaller) (her, 15 Dec 17:15: no element
 // overflows its squares).
-const baseFit = (picture: string) => picture.startsWith('map/banner') ? 0.6 : picture.startsWith('map/castle') ? 0.42 : picture === 'map/bear-trap' ? 0.64 : 0.9;
+const baseFit = (picture: string) => picture.startsWith('map/banner') ? 0.6 : picture.startsWith('map/castle') ? 0.42 : picture === 'map/bear-trap' ? 0.92 : 0.9;
 
 // The box a picture is drawn in so that its base sits in the middle of its tiles.
 function onItsBase(picture: string, x: number, y: number, size: number): string {
