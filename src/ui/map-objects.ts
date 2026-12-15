@@ -30,6 +30,14 @@ export interface MapIndex {
   territoryOwner(tile: Tile): string | undefined;   // alliance id
   noPortingAt(tile: Tile): MapObject | undefined;    // a facility's or the castle's area: no porting, nothing placed
   hqZone(tile: Tile): 'icefield' | 'tundra' | undefined;   // the two HQ areas of the map (outlines from her)
+  ownedBy(kind: string, owner: string): MapObject[];          // an alliance's objects of one kind
+}
+
+// The alliance an HQ, a banner or a bear trap belongs to: the alliance whose territory it stands on, or, on no one's
+// territory, the one picked in the window. Banners work the same as HQs; only their icon changes per alliance
+// (her, 16 Dec 01:15).
+export function allianceForPlacing(object: MapObject, x: number, y: number, map: MapIndex): string | 'ask' {
+  return map.territoryOwner({ x, y }) ?? 'ask';
 }
 
 // A picture of an object: a 2D drawing with a base and a height. Measured once per picture, in its own pixels.
@@ -81,6 +89,13 @@ export abstract class MapObject {
     return { x: middleX - width / 2, y: middleY - this.picture.baseCentreY * scale, width, height };
   }
 
+  // Its label on the map: an alliance's two bear traps are BT1 and BT2, its HQs Tundra HQ and Icefield HQ (her, 16 Dec
+  // 01:15). Others have none.
+  label(): string | undefined { return undefined; }
+
+  // Why its alliance cannot have one more of it (undefined: it can).
+  limitProblem(map: MapIndex): string | undefined { return undefined; }
+
   canLock(): boolean { return true; }
   canMove(view: 'now' | 'plan'): boolean { return !this.locked && (view === 'plan' || !this.fromGame); }
 
@@ -105,9 +120,16 @@ export abstract class MapObject {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Only its own tiles: bear trap 3x3, alliance resources 2x2 (coal, wood, food, iron), fortress and stronghold 6x6 (on
+// Only its own tiles: bear trap 3x3 (two per alliance, BT1 and BT2), alliance resources 2x2 (coal, wood, food, iron), fortress and stronghold 6x6 (on
 // all maps; her, 16 Dec 01:14). Inherits everything, overrides nothing.
-export class Building extends MapObject {}
+export class Building extends MapObject {
+  trapNumber?: 1 | 2;
+  override label(): string | undefined { return this.trapNumber ? `BT${this.trapNumber}` : undefined; }
+  override limitProblem(map: MapIndex): string | undefined {
+    if (this.kind !== 'bear-trap' || !this.owner) return undefined;
+    return map.ownedBy('bear-trap', this.owner).filter(one => one !== this).length >= 2 ? 'An alliance has two bear traps.' : undefined;
+  }
+}
 
 // Mountains, lakes, alliance mills: its tiles can be any shape, placed several at once; no porting on them. Drawn for
 // now as a red see-through patch with a tiny icon (her, 15 Dec 20:43). On all maps. When placed, the site asks whether
@@ -157,6 +179,15 @@ export class Territory extends AreaObject {
   }
   reach(): number { return this.kind === 'hq' ? 6 : 3; }
   isDead(): boolean { return this.kind === 'banner' && !this.connected; }
+  override label(): string | undefined {
+    return this.kind !== 'hq' ? undefined : this.hqZone === 'tundra' ? 'Tundra HQ' : 'Icefield HQ';
+  }
+  // One HQ of each zone per alliance.
+  override limitProblem(map: MapIndex): string | undefined {
+    if (this.kind !== 'hq' || !this.owner) return undefined;
+    const taken = map.ownedBy('hq', this.owner).some(one => one !== this && one instanceof Territory && one.hqZone === this.hqZone);
+    return taken ? `The alliance has its ${this.label()}.` : undefined;
+  }
   override placingProblem(x: number, y: number, map: MapIndex): string | undefined {
     const problem = super.placingProblem(x, y, map);
     if (problem || this.hqZone !== 'icefield') return problem;
@@ -269,6 +300,7 @@ export class MapGrid implements MapIndex {
   territoryOwner(tile: Tile): string | undefined { return this.owners.get(tileKey(tile.x, tile.y)); }
   noPortingAt(tile: Tile): MapObject | undefined { return this.noPorting.get(tileKey(tile.x, tile.y)); }
   hqZone(tile: Tile): 'icefield' | 'tundra' | undefined { return this.zoneOf(tile); }
+  ownedBy(kind: string, owner: string): MapObject[] { return this.objects.filter(one => one.kind === kind && one.owner === owner); }
 }
 
 // Two areas touch when they overlap or meet at an edge or a corner.
