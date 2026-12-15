@@ -22,7 +22,19 @@
 - Cities small as in the game, name under them, selected as their whole 2x2.
 - HQ zones (her, 19:07): one HQ in the Icefield and one in the Tundra; an Icefield HQ cannot go in the Tundra, a Tundra HQ
   can go in the Icefield. The zones' outline waits on her zoomed-out screenshot.
-- Facilities: placed from the facilities table (53, 15 Dec), kind facility-<level>:<Type>, map 'both'.
+- Facilities: placed from the facilities table (53, 15 Dec), kind facility-<level>:<Type>, map 'both'; each saved
+  coordinate taken as the facility's bottom tile (unconfirmed).
+- Her notes on the preview as of 15 Dec 19:46, not built yet:
+  - No label rows she did not ask for ("Place at", "Go to", titles): X and Y speak for themselves.
+  - X and Y sit right next to the element chosen (under HQ when HQ is chosen), not at the bottom of the column;
+    normal height, not tall.
+  - Mountains and lakes are missing: put them in now with a stand-in look until her pictures come (do not wait for
+    pictures). Proposed, not approved: placed tile by tile, drag to paint, blocking, on both Now and Plan.
+- Open: the alliance window offers only the site's 11 alliances; any of the state's alliances needs a tag column on
+  map_elements (asked, no answer). Element sizes beyond the trap and the HQ wait on her slider numbers (sliders show
+  for a selected element; Copy gives "name size up side").
+- Her next step (19:49): a new chat that redoes the research on the best map UIs, goes through the UI, and writes the
+  whole user flow with no loose ends before building.
 
 
 Game rules and her plan for the maps.

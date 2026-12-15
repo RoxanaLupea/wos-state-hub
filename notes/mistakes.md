@@ -176,3 +176,6 @@ Mistakes: 50
 95. 15 Dec 17:25: she had said no element overflows its squares; I asked her again whether the trap should stay inside instead of doing it.
 96. 15 Dec 17:45: she said the border was barely visible; I removed the dotted line instead of making it visible, and changed territory colours she had not asked about.
 97. 15 Dec 17:53: she meant the selected building's border was not visible; I changed the banner's territory border instead, which was fine.
+98. 15 Dec 18:00-19:07: built without her yes after she said stop and think; auto-selected placed items, left build mode on, showed warnings from old attempts, shine over selected elements.
+99. 15 Dec 19:23: added a "Place at" row again and put X/Y at the bottom of the column, too tall.
+100. 15 Dec 19:28: said mountains and lakes had to wait for pictures instead of putting a stand-in.

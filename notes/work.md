@@ -3,13 +3,17 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: Hive map on the PREVIEW (15 Dec, her: "start with the map on the preview"; nothing live until she says)
-- Done on preview: castles, castle zones, ice field, Now/Plan, elements column (categories, 2 per row, facility type),
-  placing/moving/removing saved in map_elements; 16:51 spec: map fills the screen (phone: elements row on top), side
-  wheel sideways, Ctrl zoom, drag pans, build mode ghost with red tiles and territory preview, carry from the column,
-  Esc/right click cancel, X Y readout, ring numbers in tiles' bottom half, opens on most of the family's hive.
-- Waits on her: where a "go to X Y" box goes; locking fixed items (forts 12, strongholds 4, facilities, lakes,
-  mountains) needs a locked column (asked); fort/stronghold sizes; clean pictures of mountains and lakes.
+## Now: Hive map on the PREVIEW (15 Dec; nothing live until she says)
+- Everything she specified is in notes/pages/map.md, section "The Hive map as she specified it", with her notes not
+  built yet and the open questions. Read it whole before any Hive work.
+- On the preview (last push 15 Dec 19:15 local): selection as ground, one selection until right click/Esc, HQ and
+  bear trap as single elements taking the alliance of the territory under them or asking (search window), X and Y
+  boxes with Enter (place / move / go to), 53 facilities placed from the facilities table, trap and HQ sizes from her
+  sliders. She is not happy with the flow as a whole.
+- Next (her, 19:49): redo the research on the best map UIs, go through the current UI, write the complete user flow
+  with no loose ends and show it to her; build only after her okay.
+- Waits on her: Icefield/Tundra zones screenshot; mountain and lake pictures; slider numbers for the other elements;
+  yes or no on a tag column in map_elements; fort/stronghold sizes; locking fixed items.
 
 ## Parked (her, 15 Dec 13:11: "skip it, we're gonna get to it later")
 - Foundry settings: its tier (only "S" known from her screenshots; no tier list saved). Needs her screenshot of the tiers and a
