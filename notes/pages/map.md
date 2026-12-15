@@ -74,6 +74,11 @@
     applies. Bonus by level (owner troops attack; defender attack and defense; training; gathering): I 5; 5/5; 2; 5,
     II 10; 10/10; 4; 10, III 20; 15/15; 6; 15, IV 30; 20/20; 9; 20, V 40; 25/25; 12; 25, VI 50; 30/30; 15; 30 (%).
     Matches her screenshots: globe 1 one ring of castles round the city, globe 3 two rings.
+  - Hover (her, 20:45, on 5-hover.png): she likes the double line (one stronger, one fainter); its white a little less
+    intense; drawn on the ground under the element, never over it (today it cuts across the picture).
+  - Selected ground (on 4-selected.png): more importance than now, so it is clear what is selected: a clearer border
+    like the hover's double line and a tint stronger at the edges, lighter towards the middle; on the ground under the
+    element.
 
 ## The Hive map user flow (draft 15 Dec 20:40, waiting for her okay; nothing built from it yet)
 
