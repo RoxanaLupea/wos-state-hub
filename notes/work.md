@@ -7,7 +7,7 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Foundry settings: its tier (only "S" known from her screenshots; no tier list saved). Needs her screenshot of the tiers and a
   database field; then Foundry's history gets the gear with its tier.
 
-## On the preview, not live: Canyon's history opens; Back in the event's colour on every screen (15 Dec 13:08).
+Released 15 Dec 13:14 (her word): Canyon's history opens; Back in the event's colour on every screen.
 
 ## Now: RELEASED to the live site 15 Dec 05:24 (her word), everything below that was on the preview
 
