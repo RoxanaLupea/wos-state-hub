@@ -268,7 +268,7 @@ function placedMarkup(items: PlacedElement[]): string {
     const [, middleY] = at(one.x + size / 2, one.y + size / 2);
     // Every picture's base stays inside its own tiles (her, 17:15: "no element will overflow their squares").
     const box = onItsBase(pictureOf(one), one.x, one.y, size);
-    const outline = one.id === selectedId ? glowTile(one.x, one.y, size, 'chosen') : '';
+    const outline = '';
     if (!pictureOf(one)) {
       return { depth: middleY, markup: `<polygon class="hm-hq" data-placed="${escapeForPage(one.id)}" points="${corners(one.x, one.y, size)}"` +
         ` style="--tag-colour: ${colourFor(one.allianceId ?? '') ?? '#8C96A8'}"><title>${escapeForPage(labelOf(one))} · X:${one.x} Y:${one.y}</title></polygon>` + outline };
@@ -285,7 +285,9 @@ function placedMarkup(items: PlacedElement[]): string {
   // activated when we select a banner").
   const selectedItem = items.find(one => one.id === selectedId);
   const bannerView = chosen?.kind === 'banner' || carrying?.kind === 'banner' || selectedItem?.kind === 'banner';
-  return (bannerView ? territory : '') + areas + pictures + picked;
+  // The selected building's border is drawn over everything, so it is plain to see (her, 17:45, 17:53).
+  const selectedBorder = selectedItem ? glowTile(selectedItem.x, selectedItem.y, optionOf(selectedItem)?.size ?? 1, 'chosen') : '';
+  return (bannerView ? territory : '') + areas + pictures + picked + selectedBorder;
 }
 
 // An item's picture in the panel; one with no picture yet (the HQs) is its tiles in the alliance's colour.
@@ -411,12 +413,8 @@ function ghostMarkup(option: PlaceOption, x: number, y: number, ignoreId = ''): 
       if (tx < 0 || ty < 0 || tx >= SIDE || ty >= SIDE || owners.has(`${tx},${ty}`)) continue;
       reach += `<polygon class="hm-ghost-reach" points="${corners(tx, ty, 1)}"${tint}/>`;
     }
-    const zone = corners(x - from, y - from, side);
-    reach += `<clipPath id="hm-reach-clip"><polygon points="${zone}"/></clipPath>` +
-      `<filter id="hm-reach-glow" x="-0.2" y="-0.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="${(side * 0.06).toFixed(2)}"/></filter>` +
-      `<polygon class="hm-reach-glow" points="${zone}" clip-path="url(#hm-reach-clip)" filter="url(#hm-reach-glow)" style="stroke-width: ${(side * 0.22).toFixed(2)}; --tag-colour: ${colourFor(option.allianceId) ?? '#5AA8FF'}"/>` +
-      territoryEdges(new Map(Array.from({ length: side * side }, (_, index) =>
-        [`${x - from + (index % side)},${y - from + Math.floor(index / side)}`, 'new'] as [string, string])), colourFor(option.allianceId));
+    reach += territoryEdges(new Map(Array.from({ length: side * side }, (_, index) =>
+      [`${x - from + (index % side)},${y - from + Math.floor(index / side)}`, 'new'] as [string, string])), colourFor(option.allianceId));
   }
   const picture = option.picture ? `<image class="hm-ghost-picture" href="${imageUrl(option.picture)}" ${onItsBase(option.picture, x, y, option.size)} preserveAspectRatio="xMidYMid meet"/>` : '';
   return reach + tiles.join('') + picture;

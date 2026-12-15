@@ -75,7 +75,7 @@
 .hm-selected-item img { width: 2.75rem; height: 2.75rem; object-fit: contain; }
 .hm-problem { margin: 0; font-size: 0.8125rem; color: #F2A0A0; }
 /* Territory keeps its tiles visible: very thin lines, not one flat colour (her, 16:51). */
-.hm-territory { fill: var(--tag-colour); fill-opacity: 0.35; stroke: #FFFFFF; stroke-opacity: 0.13; stroke-width: 0.015; pointer-events: none; }
+.hm-territory { fill: var(--tag-colour); fill-opacity: 0.16; stroke: #FFFFFF; stroke-opacity: 0.13; stroke-width: 0.015; pointer-events: none; }
 .hm-placed { cursor: pointer; }
 .hive-page.placing .hm-map { cursor: crosshair; }
 /* Where no one can teleport (her, 15 Dec 14:58: dark grey), as the castle's ground on the castle map. */
@@ -140,11 +140,11 @@
   background: rgba(10, 14, 26, 0.6); color: var(--text); font: inherit; font-size: 0.75rem; }
 /* Chosen and hovered tiles as the game marks them (her, 16:30); the hover white (her, 16:35: "i liked the white"). */
 .hm-glow { pointer-events: none; }
-.hm-glow-fill { fill: rgba(126, 196, 255, 0.22); }
-.hm-glow-edge { fill: none; stroke: #9AD4FF; stroke-width: 0.07; stroke-linejoin: round; }
-.hm-glow-outer { fill: none; stroke: rgba(154, 212, 255, 0.45); stroke-width: 0.035; stroke-linejoin: round; }
+.hm-glow-fill { fill: rgba(126, 196, 255, 0.12); }
+.hm-glow-edge { fill: none; stroke: #D2EEFF; stroke-width: 0.13; stroke-linejoin: miter; }
+.hm-glow-outer { fill: none; stroke: rgba(154, 212, 255, 0.8); stroke-width: 0.06; stroke-linejoin: miter; }
 .hm-glow.hover .hm-glow-fill { fill: rgba(225, 230, 242, 0.20); }
-.hm-glow.hover .hm-glow-edge { stroke: rgba(240, 244, 252, 0.75); stroke-width: 0.05; }
+.hm-glow.hover .hm-glow-edge { stroke: rgba(240, 244, 252, 0.75); stroke-width: 0.05; stroke-linejoin: round; }
 .hm-glow.hover .hm-glow-outer { stroke: rgba(240, 244, 252, 0.3); }
 
 /* The tiles a bear trap takes, under its picture (her, 17:15). */
@@ -158,4 +158,4 @@
 
 /* A territory's edge, as in the game: a dotted line (17:37, 17:49), each tile's side starting and ending on a dash so
    the corners always meet (17:46). */
-.hm-territory-edge { stroke: var(--tag-colour); stroke-opacity: 1; stroke-width: 0.12; stroke-dasharray: 0.19 0.178; stroke-linecap: butt; pointer-events: none; }
+.hm-territory-edge { stroke: var(--tag-colour); stroke-opacity: 1; stroke-width: 0.06; stroke-dasharray: 0.19 0.178; stroke-linecap: butt; pointer-events: none; }
