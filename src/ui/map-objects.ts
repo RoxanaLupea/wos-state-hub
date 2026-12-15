@@ -44,10 +44,11 @@ export interface MapIndex {
 }
 
 // The alliance an object belongs to when placed. A banner creates territory, so it is the alliance of the banner picked
-// (each alliance's banner has its own icon; her, 16 Dec 01:27). For an HQ and a bear trap: open, asked.
-export function allianceForPlacing(object: MapObject, x: number, y: number, map: MapIndex): string | 'ask' {
-  if (object.kind === 'banner' && object.owner) return object.owner;
-  return map.territoryOwner({ x, y }) ?? 'ask';
+// (each alliance's banner has its own icon; her, 16 Dec 01:27). An HQ or a bear trap asks, in the site's pop-up pick
+// opened where it was placed (battle-common.ts pickChoices / typedPick, as on the SvS and Tyrant maps): the main
+// alliances first, then the academies and the other known alliances, or a tag typed (her, 16 Dec 01:28).
+export function allianceForPlacing(object: MapObject): string | 'ask' {
+  return object.kind === 'banner' && object.owner ? object.owner : 'ask';
 }
 
 // A picture of an object: a 2D drawing with a base and a height. Measured once per picture, in its own pixels.
