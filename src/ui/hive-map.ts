@@ -126,7 +126,7 @@ const RUINS = { x: 554, y: 554, size: 92 };
 // the base's diamond, and that row's width, as parts of the picture's width and height; then height / width.
 const BASES: Record<string, [number, number, number, number]> = {
   'banner-dvl-yellow': [0.524, 0.837, 0.827, 1.634], 'banner-dvl-red': [0.533, 0.836, 0.831, 1.637],
-  'banner-gal': [0.523, 0.837, 0.827, 1.636], hq: [0.518, 0.694, 0.920, 0.969], 'bear-trap': [0.504, 0.595, 0.970, 0.969],
+  'banner-gal': [0.523, 0.837, 0.827, 1.636], hq: [0.518, 0.694, 0.920, 0.969], 'bear-trap': [0.515, 0.615, 0.970, 0.969],
   'alliance-coal-mine': [0.498, 0.603, 0.997, 0.808], 'alliance-woodmill': [0.506, 0.636, 0.984, 0.870],
   'alliance-farm': [0.500, 0.636, 0.972, 0.861], 'alliance-iron-mine': [0.506, 0.602, 0.931, 0.753],
   'facility-1': [0.502, 0.590, 0.977, 0.767], 'facility-2': [0.500, 0.633, 0.981, 0.861],
@@ -136,10 +136,9 @@ const BASES: Record<string, [number, number, number, number]> = {
 // How much of its tiles' width a picture's base covers: a building's base sits just inside its tiles, so they show
 // round it; its towers may rise above (her, 17:20: "when we place it we place the base"). A banner's stand is smaller,
 // as in the game; a city small as in the game, its name under it.
-// The bear trap's stone base fills its 3x3 as in the game, its walls rising (her in-game pictures, 17:37); the 3x3 glows
-// round it. She can set it exactly with the sliders. (her, 15 Dec 17:15: no element
+// The bear trap as she placed it with the sliders (her, 15 Dec 17:44: bear-trap 0.620 0.615 0.515). (her, 15 Dec 17:15: no element
 // overflows its squares).
-const baseFit = (picture: string) => picture.startsWith('map/banner') ? 0.6 : picture.startsWith('map/castle') ? 0.3 : picture === 'map/bear-trap' ? 0.9 : 0.9;
+const baseFit = (picture: string) => picture.startsWith('map/banner') ? 0.6 : picture.startsWith('map/castle') ? 0.3 : picture === 'map/bear-trap' ? 0.62 : 0.9;
 
 // The box a picture is drawn in so that its base sits in the middle of its tiles.
 // Her own placing of a picture in its tiles (her, 17:33: "a way for me to place it in the 3x3"): size, up/down and
