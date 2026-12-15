@@ -169,3 +169,4 @@ Mistakes: 50
 88. 15 Dec 05:06-05:12: drew a gear of my own (filled 3D, then a line one) instead of the site's style she asked for; she dropped it.
 89. 15 Dec 05:00: built the Canyon card but left Canyon out of the events whose history opens (RESULT_PANEL_EVENTS); found 13:05, fixed on the preview.
 90. 15 Dec 14:19: read the blue "Icefield" pop-up tile as a lake tile; it is a free tile you can move to, the blocked (red) tiles have no name. Notes corrected.
+91. 15 Dec 15:13: tinted the square between the turrets red as the red zone before she had counted; the red zone is the 4 rows around it. Reverted.
