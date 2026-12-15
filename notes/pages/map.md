@@ -7,6 +7,10 @@ Game rules and her plan for the maps.
 - Its purpose: to build the hive the way the alliance wants it, not the way it is now.
 - The elements (HQ, banners, traps, cities and the rest) wait at the side, she thinks on the right, and are dragged and
   dropped onto the map.
+- A switch between the plan and the current positions (where everyone is now, from the game data); the plan may start
+  from the current one (her, 13:22).
+- Water, mountains and alliance mills are the same in the plan and the current view: set once, they hold for every map.
+  She thinks these come first (13:22).
 
 ## Her description of her screenshots (15 Dec 13:18; screenshots branch, map/2026-12-15-*)
 
