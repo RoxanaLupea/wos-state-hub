@@ -286,3 +286,10 @@ Differences from the game: WoSTools gives Rearmament 54 h (game 55 h); mobi.gg g
 - Alliance Point Ranking: Gems, Lucky Hero Gear Chest, 1h Healing Speedup, 10K Resource Supply Chest. 1: 2,000, 20,
   50, 200; 2: 1,500, 15, 40, 180; 3: 1,200, 12, 30, 160; 4-10: 1,000, 10, 20, 140; 11-20: 800, 8, 15, 120; 21-50: 600,
   6, 10, 100; 51+: 400, 4, 5, 50. (Its header line in the game repeats the Tiers' text.)
+- Matched to the site's own item pictures (public/images/items), 15 Dec: red ore = Fire Crystals; gold puzzle piece =
+  Mythic General Hero Shard; manual scroll = Charm Design; brown book = Charm Guide; red book = Charm Secrets; grey
+  stone with a red hammer = Essence Stones; yellow scroll with a seal = Design Plans; bottle = Polishing Solution;
+  silver ingot = Hardened Alloy; paw-print bag = Pet Food; pet chest = Pet Advancement Materials Custom Chest; purple
+  resource chest = Custom Resource Chest Lv. 3; blue resource chest = Custom Resource Chest Lv. 1-2; red-and-gold gear
+  chest = Custom Mythic Hero Gear Chest; 1h speedup with a hammer = 1h Construction Speedup. Not matched: the dark stone
+  with claw marks (Truck), the blue rocket (Frostwind Journey), and which heroes the Truck's three puzzle pieces are.
