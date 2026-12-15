@@ -122,7 +122,7 @@
 .hm-ghost-tile.bad { fill: #D6303A; fill-opacity: 0.7; stroke: #FF8A90; }
 .hm-ghost-reach { fill: var(--tag-colour, #5096F0); fill-opacity: 0.1; stroke: #FFFFFF; stroke-opacity: 0.18; stroke-width: 0.015; pointer-events: none; }
 .hm-reach-glow { fill: none; stroke: var(--tag-colour, #3C8CFF); stroke-opacity: 0.32; pointer-events: none; }
-.hm-reach-edge { fill: none; stroke: var(--tag-colour, #5AA8FF); stroke-opacity: 1; stroke-width: 0.12; stroke-linejoin: miter; stroke-miterlimit: 10; pointer-events: none; }
+.hm-reach-edge { fill: none; stroke: var(--tag-colour, #5AA8FF); stroke-opacity: 1; stroke-width: 0.12; stroke-dasharray: 0.3 0.18; stroke-linejoin: miter; stroke-miterlimit: 10; pointer-events: none; }
 .hm-ghost-picture { opacity: 0.8; }
 .hive-page.placing .hm-map, body.hm-carrying, body.hm-carrying * { cursor: crosshair; }
 .hive-page .hm-map:active { cursor: grabbing; }
@@ -156,5 +156,6 @@
 .hm-fit { width: 100%; }
 .hm-fit-numbers { font-size: 0.6875rem; word-break: break-all; color: var(--text); }
 
-/* A territory's edge, as in the game: a light dashed line (17:37). */
-.hm-territory-edge { stroke: var(--tag-colour); stroke-opacity: 1; stroke-width: 0.12; stroke-linecap: square; pointer-events: none; }
+/* A territory's edge, as in the game: a dotted line (17:37, 17:49), each tile's side starting and ending on a dash so
+   the corners always meet (17:46). */
+.hm-territory-edge { stroke: var(--tag-colour); stroke-opacity: 1; stroke-width: 0.12; stroke-dasharray: 0.19 0.178; stroke-linecap: butt; pointer-events: none; }
