@@ -8,7 +8,7 @@
 import { escapeForPage } from './escape.ts';
 import './championship-results.css';
 import { imageUrl } from './event-icon.ts';
-import { battleBanner, subCard } from './foundry-result.ts';
+import { battleBanner, podiumShields, subCard } from './foundry-result.ts';
 
 export const CHAMPIONSHIP_EDIT_FORM_ID = 'championship-result';
 export const CHAMPIONSHIP_ROUND_COUNT = 5;
@@ -205,19 +205,13 @@ function rankingSection(options: ChampionshipDrawOptions): string {
 
 // Her card inside the battle banner's shape (her, 14 Dec 02:36): the V cut kept, one piece going from blue to red, the
 // rank badge where Victory sits (the place written out from 4th down).
-// The game's podium (her, 14 Dec 17:33-17:35): the top 3 from the saved Ranking details on her shields, 2 / 1 / 3, ours
-// marked; tag, name, state and points as the game writes them. 1 rises above the card as far as Victory does on Foundry.
+// The podium from the saved Ranking details (her, 14 Dec 17:33-17:35).
 function podium(ranking: RankingRow[]): string {
-  const top = ranking.slice(0, 3);
-  if (top.length < 3) return '';
-  const shield = (row: RankingRow, place: number) => {
+  return podiumShields(ranking.slice(0, 3).map(row => {
     const written = /^\[([^\]]+)\]\s*(.*)$/.exec(row.alliance);
-    const tag = written ? written[1] : row.alliance, name = written ? written[2] : '';
-    return `<div class="cc-shield s${place}${row.isUs ? ' ours' : ''}"><img src="${imageUrl('results/podium-' + place)}" alt="${place}">` +
-      `<div class="cc-in"><b>${escapeForPage(tag)}</b>${name ? `<small>${escapeForPage(name)}</small>` : ''}` +
-      `<i class="st">#${escapeForPage(row.state)}</i>${row.points ? `<strong>${escapeForPage(row.points)} pts</strong>` : ''}</div></div>`;
-  };
-  return `<div class="cc-shields">${shield(top[1], 2)}${shield(top[0], 1)}${shield(top[2], 3)}</div>`;
+    return { tag: written ? written[1] : row.alliance, name: written ? written[2] : '', state: row.state,
+      points: row.points ? row.points + ' pts' : '', ours: row.isUs };
+  }));
 }
 
 function championshipCard(rank: number | null, inside: string, under: string, ranking: RankingRow[] = []): string {
@@ -228,7 +222,7 @@ function championshipCard(rank: number | null, inside: string, under: string, ra
     `<img class="ac-verdict-badge" src="${imageUrl('ranks/rank-' + rank)}" alt="${ordinal(rank)}"></span>`
     : rank ? `<b>${ordinal(rank)}</b>` : '';
   return '<div class="foundry-result ac-banner">' + battleBanner({
-    className: ` blend champ-colours${shields ? ' champ-podium' : ''}`, verdictHtml: verdict, oursHtml: '', theirsHtml: '', icon: '', ourTotalHtml: '',
+    className: ` blend champ-colours${shields ? ' champ-podium has-podium' : ''}`, verdictHtml: verdict, oursHtml: '', theirsHtml: '', icon: '', ourTotalHtml: '',
     theirTotalHtml: '', rowsHtml: (shields ? '<div class="cc-podium-space"></div>' : '') + inside
   }) + subCard(under) + '</div>';
 }

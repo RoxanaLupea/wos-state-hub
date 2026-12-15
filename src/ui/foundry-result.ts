@@ -201,7 +201,7 @@ let playerPictures = new Map<string, string>();
 export function usePlayerPictures(pictures: Map<string, string>): void { playerPictures = pictures; }
 
 // A player as the game writes them ("[DVL]name"), with their in-game ID and picture when known.
-function writtenPlayer(written: string, id: string, avatar: string): FoundPlayer | null {
+export function writtenPlayer(written: string, id: string, avatar: string): FoundPlayer | null {
   if (!written) return null;
   const match = /^\[([^\]]+)\](.*)$/.exec(written);
   return { id: id || written, name: currentName(id, match ? match[2] : written), alliance: currentTag(id, match ? match[1] : null),
@@ -240,7 +240,7 @@ export function foundryMemberRow(legion: string, index: number, member?: Foundry
     `<input class="fb-box" name="member_points" value="${escapeForPage(member?.points ?? '')}" placeholder="Points" autocomplete="off" inputmode="numeric"></div>`;
 }
 
-function membersFold(view: FoundryResultView): string {
+export function membersFold(view: Pick<FoundryResultView, 'details' | 'editing' | 'legion'>): string {
   const listed = membersOf(view.details).sort((left, right) => pointsOf(right.points) - pointsOf(left.points));
   if (view.editing) {
     const rows = listed.map((one, index) => foundryMemberRow(view.legion, index, one)).join('') + foundryMemberRow(view.legion, listed.length);
@@ -262,6 +262,19 @@ function membersFold(view: FoundryResultView): string {
   }).join('');
   return `<details class="points-list fb-members"><summary><span class="fb-members-title">Members</span><span class="count">${listed.length}</span></summary>` +
     `<div class="fb-member-list">${rows}</div></details>`;
+}
+
+// The game's podium (her, 14 Dec 11:33-17:35): the top 3 on her shields, 2 / 1 / 3, 1 bigger in the middle and rising
+// above the card as far as Victory does on Foundry; each alliance written inside its shield as the game does (tag,
+// name, state, points). Used by the Championship and Canyon.
+export interface PodiumPlace { tag: string; name: string; state: string; points: string; ours: boolean }
+export function podiumShields(places: PodiumPlace[]): string {
+  if (places.length < 3) return '';
+  const shield = (one: PodiumPlace, place: number) =>
+    `<div class="cc-shield s${place}${one.ours ? ' ours' : ''}"><img src="${imageUrl('results/podium-' + place)}" alt="${place}">` +
+    `<div class="cc-in"><b>${escapeForPage(one.tag)}</b>${one.name ? `<small>${escapeForPage(one.name)}</small>` : ''}` +
+    `${one.state ? `<i class="st">#${escapeForPage(one.state)}</i>` : ''}${one.points ? `<strong>${escapeForPage(one.points)}</strong>` : ''}</div></div>`;
+  return `<div class="cc-shields">${shield(places[1], 2)}${shield(places[0], 1)}${shield(places[2], 3)}</div>`;
 }
 
 // The banner's glass halves and its sizes depend on its width, so they are drawn once the page is
