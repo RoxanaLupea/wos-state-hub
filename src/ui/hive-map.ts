@@ -46,7 +46,9 @@ function castleMarkup(): string {
   const buildings = TURRETS.map(([x, y]) => standing(x, y, 2, 'map/turret', 640 / 553, 0.55));
   buildings.push(standing(CASTLE.x, CASTLE.y, CASTLE.size, 'map/sunfire-castle', 1024 / 991, 0.5));
   // From the back (top of the map) to the front, so the nearer ones stand in front.
+  // The square is the castle's red zone (her, 15 Dec 15:13): a red tint over the dark ground.
   return `<polygon class="hm-no-teleport" points="${corners(CASTLE_SQUARE.x, CASTLE_SQUARE.y, CASTLE_SQUARE.size)}"/>` +
+    `<polygon class="hm-castle-zone" points="${corners(CASTLE_SQUARE.x, CASTLE_SQUARE.y, CASTLE_SQUARE.size)}"/>` +
     buildings.sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
 }
 
