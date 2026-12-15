@@ -105,7 +105,7 @@ import {
 } from './ui/state-leaderboards.ts';
 import {
   ALLIANCE_RESULT_EVENTS, addResultsHead, allianceResultsPage, championshipStars, opponentNotesPage, resultsTab, resultsTabActions,
-  svsHistorySection, sunfireHistorySection, tyrantHistorySection, allianceResultsControls
+  svsHistorySection, sunfireHistorySection, tyrantHistorySection, allianceResultsControls, EVENTS_WITH_RESULT_SETTINGS
 } from './ui/results.ts';
 import { FOUNDRY_RESULT_FORM_ID, drawFoundryResults, foundryMemberRow, layOutResultPanels, usePlayerPictures } from './ui/foundry-result.ts';
 import { letWheelScrollSidewaysRows } from './ui/wheel-sideways.ts';
@@ -2426,7 +2426,8 @@ function pageControls(openPage: string, subPage: string): string {
   // My alliance · Results: Settings at the right of the tabs, where Edit sits (her, 12 Dec).
   if (openPage === 'alliance' && subPage === 'results') {
     const context = workContext();
-    return allianceResultsControls(!!context.myAllianceId && context.leads(context.myAllianceId), view.filtersOpen);
+    return allianceResultsControls(!!context.myAllianceId && context.leads(context.myAllianceId) &&
+      (!view.resultHistory || EVENTS_WITH_RESULT_SETTINGS.includes(view.resultHistory)), view.filtersOpen);
   }
   if (openPage === 'transfers' && subPage === 'timeline') return predictionsControlsMarkup();
   // Invites on a computer: Add and Edit in the tabs row (Roxanne, 7 Dec).

@@ -793,14 +793,21 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
       numberBox('championship_stars', record?.championship_stars, 'Stars'),
     'winter-siege': `<div class="rs-value work-field"><span class="work-field-name">Tier</span>${pickWords('winter_siege_tier', WINTER_SIEGE_TIERS, record?.winter_siege_tier)}</div>`
   };
-  const settingsSheet = canEdit && settingsOpen
+  // In an event's history only that event's settings; on Results every event's (her, 15 Dec 05:13). The others are kept
+  // as they are, in hidden fields, since the sheet saves them all.
+  const shownSettings = Object.keys(valuesOf).filter(eventTypeId => !historyOf || eventTypeId === historyOf);
+  const hidden = (name: string, value: unknown) => `<input type="hidden" name="${name}" value="${escapeForPage(String(value ?? ''))}">`;
+  const keptValues = (shownSettings.includes('showdown') ? '' : hidden('showdown_star_rating', record?.showdown_star_rating)) +
+    (shownSettings.includes('alliance-championship') ? '' : hidden('championship_tier', record?.championship_tier) + hidden('championship_stars', record?.championship_stars)) +
+    (shownSettings.includes('winter-siege') ? '' : hidden('winter_siege_tier', record?.winter_siege_tier));
+  const settingsSheet = canEdit && settingsOpen && shownSettings.length
     ? '<div class="filters-shade" data-filters-close></div>' +
       '<div class="filters-sheet results-settings" role="dialog" aria-label="Settings"><div class="filters-scroll">' +
       '<div class="filters-grab" aria-hidden="true"></div>' +
       `<form class="work-form rs-form" data-form="alliance-records" data-key="${escapeForPage(allianceId)}">` +
       `<div class="filters-head"><h2>Settings</h2><span class="form-actions">${saveWord('Save')}` +
       '<button type="button" class="filters-done" data-filters-close>Done</button></span></div>' +
-      keptSwitches + Object.keys(valuesOf).map(eventTypeId => eventLine(eventTypeId, valuesOf[eventTypeId])).join('') +
+      keptSwitches + keptValues + shownSettings.map(eventTypeId => eventLine(eventTypeId, valuesOf[eventTypeId])).join('') +
       '<p class="form-message" data-form-message></p></form></div></div>'
     : '';
   // The latest results, a card per legion, at the width they have on the event's timeline (her, 12 Dec: "show me how
@@ -1092,6 +1099,9 @@ function foundryResults(options: ResultsOptions, allianceId: string, recorded: R
     editing: edited ? { formKey: formKey('foundry', options.runDate, allianceId, existing), note: String(existing?.row.note ?? '') } : null
   });
 }
+
+// The events with settings on My alliance › Results; an event's history shows the gear only when it has some.
+export const EVENTS_WITH_RESULT_SETTINGS = ['showdown', 'alliance-championship', 'winter-siege'];
 
 // My alliance · Results: Settings on the tabs' line, at the right where Edit sits, for whoever leads the alliance.
 export function allianceResultsControls(canEdit: boolean, settingsOpen: boolean): string {
