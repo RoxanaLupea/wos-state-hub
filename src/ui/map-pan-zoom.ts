@@ -20,12 +20,20 @@ function baseOf(map: SVGSVGElement): View | null {
 
 // Keeps a view inside the whole map, between the whole map and MOST_ZOOM times closer (a map may allow more with
 // data-most-zoom: the state's map is 1200 tiles across).
-function kept(view: View, base: View, most = MOST_ZOOM): View {
-  const width = Math.min(base.width, Math.max(base.width / most, view.width));
-  const height = width * base.height / base.width;
-  const x = Math.min(base.x + base.width - width, Math.max(base.x, view.x));
-  const y = Math.min(base.y + base.height - height, Math.max(base.y, view.y));
-  return { x, y, width, height };
+// A map with data-fill takes the shape of the box it sits in (the Hive map; her, 15 Dec 16:51: "the box will take the
+// shape of the surface it's in, because it's just a window to look at the map"): its view has the box's proportions,
+// and where the whole map is narrower than the view it sits in the middle.
+function kept(view: View, base: View, map: SVGSVGElement): View {
+  const most = mostOf(map);
+  const aspect = map.dataset.fill && map.clientWidth && map.clientHeight ? map.clientHeight / map.clientWidth : base.height / base.width;
+  const widest = map.dataset.fill ? Math.max(base.width, base.height / aspect) : base.width;
+  const width = Math.min(widest, Math.max(base.width / most, view.width));
+  const height = width * aspect;
+  const within = (start: number, size: number, from: number, whole: number) =>
+    size >= whole ? from + (whole - size) / 2 : Math.min(from + whole - size, Math.max(from, start));
+  // A view asked for in another shape keeps its middle.
+  const startX = view.x + (view.width - width) / 2, startY = view.y + (view.height - height) / 2;
+  return { x: within(startX, width, base.x, base.width), y: within(startY, height, base.y, base.height), width, height };
 }
 
 function mostOf(map: SVGSVGElement): number {
@@ -42,8 +50,9 @@ function show(map: SVGSVGElement, view: View): void {
   map.setAttribute('viewBox', `${view.x.toFixed(2)} ${view.y.toFixed(2)} ${view.width.toFixed(2)} ${view.height.toFixed(2)}`);
   // How many of the map's units one screen pixel is, so its labels can keep their size on the screen at any zoom.
   if (map.clientWidth) map.style.setProperty('--map-unit', String(view.width / map.clientWidth));
-  // A map can show its small labels only when close enough (data-close-below: the view's width, in map units).
-  if (map.dataset.closeBelow) map.classList.toggle('close-view', view.width <= Number(map.dataset.closeBelow));
+  // A map can show its small labels only when close enough (data-close-below: map units per screen pixel), the same on a
+  // phone as on a monitor.
+  if (map.dataset.closeBelow && map.clientWidth) map.classList.toggle('close-view', view.width / map.clientWidth <= Number(map.dataset.closeBelow));
 }
 
 function viewOf(map: SVGSVGElement): View | null {
@@ -62,7 +71,7 @@ export function applyMapViews(): void {
   for (const map of Array.from(document.querySelectorAll<SVGSVGElement>('svg[data-pan-key]'))) {
     const base = baseOf(map);
     const view = views.get(map.dataset.panKey ?? '');
-    if (base && view) show(map, kept(view, base, mostOf(map)));
+    if (base && view) show(map, kept(view, base, map));
   }
 }
 
@@ -77,7 +86,7 @@ function zoomAround(map: SVGSVGElement, factor: number, clientX: number, clientY
   const pointY = view.y + (clientY - box.top) / box.height * view.height;
   const width = view.width / factor;
   const height = view.height / factor;
-  show(map, kept({ x: pointX - (pointX - view.x) / factor, y: pointY - (pointY - view.y) / factor, width, height }, base, mostOf(map)));
+  show(map, kept({ x: pointX - (pointX - view.x) / factor, y: pointY - (pointY - view.y) / factor, width, height }, base, map));
   whenMoved();
 }
 
@@ -91,7 +100,7 @@ function doubleTap(map: SVGSVGElement, event: PointerEvent): void {
     const base = baseOf(map);
     const view = viewOf(map);
     if (!base || !view) return;
-    if (view.width < base.width - 0.5) { show(map, base); whenMoved(); }
+    if (view.width < base.width - 0.5) { show(map, kept(base, base, map)); whenMoved(); }
     else zoomAround(map, 2, event.clientX, event.clientY);
     return;
   }
@@ -133,10 +142,11 @@ export function watchMapPanZoom(onMoved: () => void, busy: () => boolean): void 
       const base = baseOf(map);
       const box = map.getBoundingClientRect();
       if (!view || !base || !box.width) return;
-      const across = event.shiftKey && !event.deltaX ? event.deltaY : event.deltaX;
-      const down = event.shiftKey && !event.deltaX ? 0 : event.deltaY;
+      // The side wheel moves it sideways; Shift does not (her, 16:51).
+      const across = event.deltaX;
+      const down = event.deltaY;
       const unit = view.width / box.width;
-      show(map, kept({ ...view, x: view.x + across * lines * unit, y: view.y + down * lines * unit }, base, mostOf(map)));
+      show(map, kept({ ...view, x: view.x + across * lines * unit, y: view.y + down * lines * unit }, base, map));
       whenMoved();
       return;
     }
@@ -170,7 +180,7 @@ export function watchMapPanZoom(onMoved: () => void, busy: () => boolean): void 
       y: startY - (y - box.top) / box.height * height,
       width, height
     };
-    show(held.map, kept(view, base, mostOf(held.map)));
+    show(held.map, kept(view, base, held.map));
     whenMoved();
   });
   const release = (event: PointerEvent) => {
