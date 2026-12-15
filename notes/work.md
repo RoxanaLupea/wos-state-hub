@@ -35,12 +35,13 @@ To build (all approved by her as mocked, 14 Dec 17:00-15 Dec 02:59):
   "+1"/"+2"/"-1", white) only when a run's gear change is known: she has none for past runs, so it shows nothing yet.
 - Calendar (calwidth.py): the card 19.375rem on the phone; on a computer min(22.875rem, panel - 2.45rem), centred.
 - Tyrant line-up (roster3.css, roster3-add.js): three alliances BUILT on the preview 15 Dec 03:55 (Attendance 8 columns,
-  alliances share 8, row squeezed, threshold at the first alliance's card); still to build:
+  alliances share 8, row squeezed, threshold at the first alliance's card); "Add player" and "Add alliance" BUILT 04:05
+  (a full role says so in the panel). Spec was:
   "Add player" and "Add alliance" (her words, in place of Add); Add player: name or in-game ID search, then the
   alliance (ICE lit first) and the role, Cancel / Add.
 
 Database, her yes (15 Dec 03:02):
-- Those who pick may put a player on a list who has not answered (for now: the first run, too few answers).
+- Those who pick may put a player on a list who has not answered: the database already allows it; Add player does it.
 - Answer for a player: BUILT on the preview 15 Dec 03:40 (supabase/answer-for-player.sql applied). Tyrant: above the
   Attendance card in Add's row (her, 03:37), on the phone over the small tabs on Attendance; SvS: on top of its list.
   R4s/R5s for their alliance's players, planners and admins for any; the same search, the
