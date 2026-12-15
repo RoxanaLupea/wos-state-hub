@@ -42,7 +42,7 @@
 - Her answers on part 1 of the flow (15 Dec 20:30):
   - The elements bar moves between two edges: left or right when the map is landscape, top or bottom when the map is
     portrait (her, 20:33). While it is moved, the edges it can go to are shown ("move the toolbars here or here").
-  - X Y needs a place to tap for everyone, also for those who cannot place.
+  - X Y needs a place to tap for everyone, also for those who cannot place. Where: open, not decided (her, 20:33).
   - Shift + wheel moves sideways too, for those without a side wheel (replaces "Shift nothing").
   - Zoom down to one tile is too close (how close: asked).
   - Zoomed out: the alliances' territory with their names, the facilities and the forts. Facilities we hold have a
