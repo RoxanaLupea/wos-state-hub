@@ -172,3 +172,4 @@ Mistakes: 50
 91. 15 Dec 15:13: tinted the square between the turrets red as the red zone before she had counted; the red zone is the 4 rows around it. Reverted.
 92. 15 Dec 15:40: said the scrolling and the castle textures were on the preview while their build was still queued; she found the old ones.
 93. 15 Dec 16:21: she asked for only the elements in the column; I kept a Now/Plan row there. Moved onto the map corner.
+94. 15 Dec 17:17: shrank every picture into a box inside its tiles, so the trap sat off its base and too small; pictures now stand on their measured base in the middle of their tiles.
