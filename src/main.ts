@@ -34,7 +34,7 @@ import {
   type InvitesContext
 } from './ui/invites-page.ts';
 import { setCurrentPlayers, currentName, currentAvatar } from './data/current-players.ts';
-import { handlePlayerSearchInput, handlePlayerSearchClick, forgetPlayerSearch, type FoundPlayer, type PlayerSources } from './ui/player-search.ts';
+import { handlePlayerSearchInput, handlePlayerSearchClick, forgetPlayerSearch, playerSearchChoice, playerSearchField, type FoundPlayer, type PlayerSources } from './ui/player-search.ts';
 import { ADD_ICON, allianceTagPill, TICK } from './ui/invite-row.ts';
 import svsSeed from '../seed/svs-results.json';
 import sunfireSeed from '../seed/sunfire-results.json';
@@ -80,7 +80,7 @@ import { COMBATANT_PLACES, FILLER_PLACES, pickButtons, PICK_HEADS, qualifyingFac
 import { SVS_WINDOW, TYRANT_WINDOW, answerOf, castleClock, readAttendance, saveBattleAnswer, type AttendanceLine, type BattleWindowLook } from './data/battle-availability.ts';
 import { preferencesFrom, readPreferences, savePreferencesWithLogin, writePreferences, type Preferences } from './data/preferences.ts';
 import {
-  comparesStates, isAdmin, isOwner, leadsAlliance, managesBattles, managesState, plansForts, switchesEvents, signInWith, signOut,
+  answersForPlayerOf, answersForPlayers, comparesStates, isAdmin, isOwner, leadsAlliance, managesBattles, managesState, plansForts, switchesEvents, signInWith, signOut,
   isStateMemberNow, seesAsGuest, signedInPerson, type SignedInPerson, type SignInProvider
 } from './data/auth.ts';
 import {
@@ -3581,9 +3581,11 @@ function handleClicks(event: MouseEvent): void {
   if (nicknameClick(target)) return;
   if (answerWhichAccount(target)) return;
   if (handleAvailabilityClick(target)) return;
+  if (answerForClick(target)) return;
   if (battleClick(target)) return;
   if (fortPlansClick(target)) return;
   const picked = handlePlayerSearchClick(target);
+  if (picked === ANSWER_FOR_SEARCH) { answerForPicked(); return; }
   if (picked) { battlePicked(picked); return; }
   if (handleTimesTap(target)) return;
   // Another member row on a Foundry result being edited, without redrawing what is typed.
@@ -4425,6 +4427,7 @@ const LATER_KEY = 'svsAvailabilityLater';
 function maybeAskAvailability(): void {
   // An open question takes the accounts' names and pictures once the game's copies arrive.
   if (askState) {
+    if (askState.forPlayer) return;
     const fresh = availabilityAccounts(askState.battleDate, askState.look.eventTypeId);
     const holder = document.querySelector<HTMLElement>('.availability-question');
     if (fresh && holder && fresh.some((one, index) => one.name !== askState?.accounts[index]?.name || one.avatar !== askState?.accounts[index]?.avatar)) {
@@ -4455,12 +4458,69 @@ function openAvailabilityAsk(index?: number): void {
   const picked = index ?? (unanswered >= 0 ? unanswered : Math.max(0, on));
   askState = { look: castle.look, battleDate: castle.battleDate, dayText: longDayText(castle.day), accounts, index: picked,
     ...startTimes(accounts[picked], castle.look.length), offset: -new Date().getTimezoneOffset() };
+  showAvailabilityAsk(askState);
+}
+
+function showAvailabilityAsk(state: AskState): void {
   document.querySelector('.availability-question')?.remove();
   const holder = document.createElement('div');
   holder.className = 'availability-question';
-  holder.innerHTML = availabilityAsk(askState);
+  holder.innerHTML = availabilityAsk(state);
   document.body.appendChild(holder);
-  watchAvailabilitySlider(holder, askState);
+  watchAvailabilitySlider(holder, state);
+}
+
+// "Answer for a player" over an Attendance list (her, 15 Dec 03:02-03:22): a leader picks a player who answered in the
+// game, with the same search as Add player, and saves the answer in the player's own pop-up; it shows "by" that leader
+// until the player answers himself. Never over an answer the player gave.
+const ANSWER_FOR_SEARCH = 'answerfor';
+let answerForWindow: { look: BattleWindowLook; battleDate: string; day: number } | null = null;
+
+function answerForMarkup(look: BattleWindowLook, battleDate: string, day: number): string {
+  if (!answersForPlayers(person)) return '';
+  answerForWindow = { look, battleDate, day };
+  const button = `<button type="button" class="edit-button" data-answer-for="open">${ADD_ICON}<span><span class="words">Answer for a player</span></span></button>`;
+  if (workChoices.get('answer-for') !== look.eventTypeId + '|' + battleDate) return button;
+  const note = workChoices.get('answer-for-note') ?? '';
+  return button + '<div class="add-panel glass"><p class="add-label">Player</p>' +
+    playerSearchField({ key: ANSWER_FOR_SEARCH, shown: null, placeholder: 'Name or in-game ID', label: 'Player', picture: true }) +
+    (note ? `<p class="add-note">${escapeForPage(note)}</p>` : '') +
+    '<span class="add-actions"><button type="button" class="quiet-word" data-answer-for="close"><span class="words">Cancel</span></button></span></div>';
+}
+
+function closeAnswerFor(): void {
+  workChoices.delete('answer-for');
+  workChoices.delete('answer-for-note');
+  forgetPlayerSearch(ANSWER_FOR_SEARCH);
+}
+
+function answerForClick(target: HTMLElement): boolean {
+  const button = target.closest<HTMLElement>('[data-answer-for]');
+  if (!button || !answerForWindow) return false;
+  const key = answerForWindow.look.eventTypeId + '|' + answerForWindow.battleDate;
+  if (button.dataset.answerFor === 'open' && workChoices.get('answer-for') !== key) {
+    closeAnswerFor();
+    workChoices.set('answer-for', key);
+  } else closeAnswerFor();
+  draw();
+  return true;
+}
+
+function answerForPicked(): void {
+  const player = playerSearchChoice(ANSWER_FOR_SEARCH);
+  const at = answerForWindow;
+  if (!player || !at) return;
+  const allianceId = alliances.find(one => one.tag.toLowerCase() === (player.alliance ?? '').toLowerCase())?.id ?? null;
+  const say = (text: string) => { workChoices.set('answer-for-note', text); draw(); };
+  if (!answersForPlayerOf(person, allianceId)) { say('Only players of your alliance.'); return; }
+  const line = (attendanceOf(at.look.eventTypeId, at.battleDate) ?? []).find(one => one.player.playerId === player.id);
+  if (line && !line.answer.answeredBy) { say(`${player.name} answered.`); return; }
+  workChoices.delete('answer-for-note');
+  const account: AskAccount = { playerId: player.id, name: player.name, avatar: player.avatar,
+    kindWord: player.alliance ? `[${player.alliance}]` : '', answer: line?.answer ?? null };
+  askState = { look: at.look, battleDate: at.battleDate, dayText: longDayText(at.day), accounts: [account], index: 0,
+    ...startTimes(account, at.look.length), offset: -new Date().getTimezoneOffset(), forPlayer: true };
+  showAvailabilityAsk(askState);
 }
 
 function closeAvailabilityAsk(): void {
@@ -4476,6 +4536,7 @@ function handleAvailabilityClick(target: HTMLElement): boolean {
   const action = target.closest<HTMLElement>('[data-av]')?.dataset.av;
   // A tap inside the box but not on a button does nothing; a tap beside it is Later.
   if (!action || (action === 'later' && target.closest('.leave-prompt-box') && !target.closest('button'))) return true;
+  if (action === 'later' && state.forPlayer) { closeAvailabilityAsk(); return true; }
   if (action === 'later') {
     try { localStorage.setItem(LATER_KEY, state.look.eventTypeId + '|' + state.battleDate + '|' + todayNumber()); } catch { /* storage can be closed */ }
     closeAvailabilityAsk();
@@ -4489,6 +4550,7 @@ function handleAvailabilityClick(target: HTMLElement): boolean {
     .then(() => rereadTables('battle_availability'))
     .then(() => {
       attendanceLines.delete(state.look.eventTypeId + '|' + state.battleDate);
+      if (state.forPlayer) { closeAvailabilityAsk(); closeAnswerFor(); draw(); return; }
       // The next account still to answer, or done.
       const accounts = availabilityAccounts(state.battleDate, state.look.eventTypeId) ?? [];
       const next = accounts.findIndex(one => !one.answer);
@@ -4697,7 +4759,8 @@ function tyrantRosterMarkup(): string {
   const attendanceHtml = attendancePage({ lines, sort, startUtc: TYRANT_WINDOW.startUtc,
     actions: mayEdit && choices.length ? line => pickButtons(line.player.playerId, choices, heldBy(line.player.playerId),
       workChoices.get('tyrant-ally|' + line.player.playerId) || defaultRosterId) : undefined,
-    actionsHead: PICK_HEADS, playerHead: 'Player', longestFirst: true, withPower: true });
+    actionsHead: PICK_HEADS, playerHead: 'Player', longestFirst: true, withPower: true,
+    answerFor: answerForMarkup(window.look, window.battleDate, window.day) });
   return tyrantRosterPage({ attendanceHtml, alliances: lists, mayEdit,
     allianceChoices: alliancesStillHere(alliances).map(one => [one.id, one.tag] as [string, string]),
     openTagRosterId: workChoices.get('tyrant-tag-open') ?? '', phoneTab: workChoices.get('ts-phone-lineup') ?? '' });
@@ -4818,7 +4881,10 @@ function attendanceMarkup(): string {
   const castle = svsCastle() ?? previousSvsCastle();
   if (!castle) return '<div class="work-page inv inset att"><p class="empty">Attendance opens on the first day of preparation.</p></div>';
   const sort = (workChoices.get('attendance-sort') || 'times') as AttendanceSort;
-  return attendancePage({ lines: attendanceOf('svs', castle.battleDate), sort, startUtc: SVS_WINDOW.startUtc });
+  // Answering for a player is for the castle being asked about, not the last one.
+  const current = svsCastle();
+  return attendancePage({ lines: attendanceOf('svs', castle.battleDate), sort, startUtc: SVS_WINDOW.startUtc,
+    answerFor: current ? answerForMarkup(SVS_WINDOW, current.battleDate, current.day) : undefined });
 }
 
 // "Save for which accounts?": put over the page (outside the part that is drawn again, so

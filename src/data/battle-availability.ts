@@ -23,17 +23,21 @@ export interface BattleAnswer {
   arrive: number | null;
   leave: number | null;
   answeredAt: string;
+  // The leader who saved it for the player (answered in game); null for the player's own answer.
+  answeredBy: string | null;
 }
 
 export function answerOf(row: Record<string, unknown>): BattleAnswer {
   const minute = (value: unknown) => value === null || value === undefined ? null : Number(value);
   return {
     battleDate: String(row.battle_date), playerId: String(row.player_id), cannotAttend: Boolean(row.cannot_attend),
-    arrive: minute(row.arrive_minute), leave: minute(row.leave_minute), answeredAt: String(row.answered_at ?? '')
+    arrive: minute(row.arrive_minute), leave: minute(row.leave_minute), answeredAt: String(row.answered_at ?? ''),
+    answeredBy: row.answered_by ? String(row.answered_by) : null
   };
 }
 
-// An answer is saved for one account: its times, or that it cannot attend.
+// An answer is saved for one account: its times, or that it cannot attend. Who saved it (the player, or a leader for the
+// player) is set by the database.
 export async function saveBattleAnswer(eventTypeId: string, battleDate: string, playerId: string, answer: { cannotAttend: boolean; arrive: number; leave: number }): Promise<void> {
   const { error } = await database().from('battle_availability').upsert({
     event_type_id: eventTypeId, battle_date: battleDate, player_id: playerId, cannot_attend: answer.cannotAttend,

@@ -126,3 +126,14 @@ export function managesBattles(person: SignedInPerson | null): boolean {
   // have"; she divides them later). The database's manages_state() and manages_battles() check the same.
   return isAdmin(person) || Boolean(person?.roles.some(one => one.role === 'state_manager' || one.role === 'battle_manager'));
 }
+
+// Who may save an answer for a player who answered in the game (her, 15 Dec 03:02): battle planners, state managers and
+// admins for any player; R4s and R5s for their own alliance's players. The database checks the same with
+// answers_for_player().
+export function answersForPlayers(person: SignedInPerson | null): boolean {
+  return managesBattles(person) || Boolean(person?.roles.some(one => one.role === 'alliance_manager'));
+}
+
+export function answersForPlayerOf(person: SignedInPerson | null, allianceId: string | null): boolean {
+  return managesBattles(person) || (allianceId !== null && leadsAlliance(person, allianceId));
+}

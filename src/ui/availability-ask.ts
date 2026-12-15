@@ -24,6 +24,8 @@ export interface AskState {
   leave: number;
   // The player's own time: minutes east of UTC, and its name ("your time").
   offset: number;
+  // A leader answering for a player who answered in the game (her, 15 Dec): the player is shown, and Cancel in place of Later.
+  forPlayer?: boolean;
 }
 
 const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor"' +
@@ -45,7 +47,7 @@ function timeBlock(which: 'arrive' | 'leave', minute: number, offset: number, st
 
 export function availabilityAsk(state: AskState): string {
   const percent = (minute: number) => (minute / state.look.length) * 100;
-  const accounts = state.accounts.length > 1 ? '<div class="av-accounts">' + state.accounts.map((account, index) =>
+  const accounts = state.accounts.length > 1 || state.forPlayer ? '<div class="av-accounts">' + state.accounts.map((account, index) =>
     `<button type="button" class="av-account${index === state.index ? ' picked' : ''}" data-av-account="${index}" aria-pressed="${index === state.index}">` +
     `<span class="av-pic">${pictureOf(account.avatar, account.name)}${account.answer ? `<i class="av-done">${TICK}</i>` : ''}</span>` +
     `<span class="av-kind">${escapeForPage(account.kindWord)}</span><span class="av-name">${escapeForPage(account.name)}</span></button>`).join('') + '</div>' : '';
@@ -63,7 +65,7 @@ export function availabilityAsk(state: AskState): string {
     `<span class="av-fill" style="left: ${percent(state.arrive)}%; width: ${percent(state.leave - state.arrive)}%"></span>` +
     handle('arrive', state.arrive) + handle('leave', state.leave) + `</div><div class="av-hours">${hours}</div></div>` +
     '<div class="leave-prompt-actions av-actions"><button type="button" class="ghost-button danger" data-av="cant">Can\'t attend</button>' +
-    '<button type="button" class="ghost-button" data-av="later">Later</button>' +
+    `<button type="button" class="ghost-button" data-av="later">${state.forPlayer ? 'Cancel' : 'Later'}</button>` +
     '<button type="button" class="primary-button" data-av="save">Save</button></div></div></div>';
 }
 

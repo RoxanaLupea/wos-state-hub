@@ -58,6 +58,11 @@ function timesOf(line: AttendanceLine, startUtc: number): string {
   return `<span class="att-times">${castleClock(answer.arrive, 0, startUtc)}–${castleClock(answer.leave, 0, startUtc)}</span>`;
 }
 
+// A leader's answer for the player: "by" that leader under the times (her, 15 Dec).
+function byOf(line: AttendanceLine): string {
+  return line.answer.answeredBy ? `<i class="att-by">by ${escapeForPage(line.answer.answeredBy)}</i>` : '';
+}
+
 function rowOf(line: AttendanceLine, startUtc: number, actions: (line: AttendanceLine) => string, withPower = false): string {
   const { player } = line;
   const name = player.name || player.playerId;
@@ -67,7 +72,7 @@ function rowOf(line: AttendanceLine, startUtc: number, actions: (line: Attendanc
     (withPower ? `<span class="att-power">${player.power !== null ? escapeForPage(shortNumber(player.power)) : '–'}</span>` : '') +
     `<span class="troops att-troops">${troopIcons(player)}</span>` +
     `<span class="att-lab">${player.labyrinth !== null ? player.labyrinth.toLocaleString('en-US') : ''}</span>` +
-    timesOf(line, startUtc) + actions(line) + '</div>';
+    timesOf(line, startUtc).replace(/<\/span>$/, byOf(line) + '</span>') + actions(line) + '</div>';
 }
 
 export interface AttendanceOptions {
@@ -85,11 +90,15 @@ export interface AttendanceOptions {
   longestFirst?: boolean;
   // A Power column after the player (Frostdragon Tyrant, where alliances qualify on power; Roxanne, 10 Dec).
   withPower?: boolean;
+  // Over the list, on its right: "Answer for a player" for those who may (her, 15 Dec 03:22: on top of the Attendance
+  // list only, never over the alliances' lists).
+  answerFor?: string;
 }
 
 export function attendancePage(options: AttendanceOptions): string {
   if (!options.lines) return '<div class="work-page inv inset att"><p class="empty">Loading…</p></div>';
-  if (!options.lines.length) return '<div class="work-page inv inset att"><p class="empty">No one has answered yet.</p></div>';
+  const top = options.answerFor ? `<div class="att-top">${options.answerFor}</div>` : '';
+  if (!options.lines.length) return `<div class="work-page inv inset att">${top}<p class="empty">No one has answered yet.</p></div>`;
   const actions = options.actions ?? (() => '');
   const rows = sorted(options.lines, options.sort, options.longestFirst).map(line => rowOf(line, options.startUtc, actions, options.withPower)).join('');
   // The column heads sort the list (Roxanne, 10 Dec: "why can't we use the table header as filters too"): the lit one is
@@ -99,7 +108,7 @@ export function attendancePage(options: AttendanceOptions): string {
     return `<button type="button" class="att-sort${isOn ? ' on' : ''}" aria-pressed="${isOn}"` +
       ` data-work-choice="${escapeForPage('attendance-sort|' + (isOn ? 'answered' : sort))}">${escapeForPage(word)}</button>`;
   };
-  return `<div class="work-page inv inset att">` +
+  return `<div class="work-page inv inset att">${top}` +
     `<div class="att-list" aria-label="${escapeForPage('Attendance')}">` +
     `<div class="att-row att-head"><span></span><span class="att-player-head">${escapeForPage(options.playerHead ?? 'Player')}</span>${options.withPower ? head('power', 'Power') : ''}${head('troops', 'Troops')}${head('labyrinth', 'Lab')}${head('times', 'Time')}${options.actions ? options.actionsHead ?? '<span></span>' : ''}</div>` +
     `${rows}</div></div>`;
