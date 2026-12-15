@@ -572,14 +572,10 @@
 
 /* An event in the top bar that is not running now, for those who switch events: a little dim (Roxanne, 10 Dec). */
 .nav-tab.not-current:not([aria-current]) { opacity: 0.6; }
-/* The gear in the site's icon style, with the Edit icon's glow, in the colour of where it is (her, 15 Dec 05:03-05:06). */
-.gear-3d { width: 1.625rem; height: 1.625rem; flex: none; overflow: visible; --edit-colour: var(--section);
-  filter: drop-shadow(0 0 0.1875rem color-mix(in srgb, var(--section) 50%, transparent)); }
 /* My alliance › Results on the phone: only the gear, in the tabs' row's corner, no row of its own. */
 @media (max-width: 999px) {
   .rs-gear .rs-gear-word { display: none; }
   .section-side:has(> .rs-gear) { position: relative; }
   /* The tabs' row is centred on the screen, so the screen's right edge is half the screen right of its middle. */
   .section-side > .rs-gear { position: absolute; left: calc(50% + 50vw - 2.75rem); top: 50%; transform: translateY(-50%); margin: 0; padding: 0.25rem; }
-  .section-side > .rs-gear .gear-3d { width: 2rem; height: 2rem; }
 }

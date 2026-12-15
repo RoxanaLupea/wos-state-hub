@@ -22,7 +22,7 @@ import sunfireHistory from '../../seed/sunfire-results.json';
 import talHistory from '../../seed/tal-results.json';
 import { ADD_ICON } from './invite-row.ts';
 import { eventBadge, imageUrl } from './event-icon.ts';
-import { GEAR_3D } from './shell.ts';
+import { GEAR } from './shell.ts';
 import { CHAMPIONSHIP_EDIT_FORM_ID, addResultsButton, championshipResult, championshipViewOf, championshipViewOfFields } from './championship-results.ts';
 import { SUBMITTED_EVENTS } from './submissions.ts';
 import { personChip, type PersonShown } from './person-chip.ts';
@@ -1097,6 +1097,6 @@ function foundryResults(options: ResultsOptions, allianceId: string, recorded: R
 export function allianceResultsControls(canEdit: boolean, settingsOpen: boolean): string {
   return canEdit
     ? `<button type="button" class="quiet-button filters-button rs-gear${settingsOpen ? ' open' : ''}" data-filters-open` +
-      ` aria-expanded="${settingsOpen}" aria-label="Settings">${GEAR_3D}<span class="rs-gear-word">Settings</span></button>` : '';
+      ` aria-expanded="${settingsOpen}" aria-label="Settings">${GEAR}<span class="rs-gear-word">Settings</span></button>` : '';
 }
 

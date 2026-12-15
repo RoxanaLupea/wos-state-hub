@@ -460,15 +460,3 @@ export function calendarToolbar(options: ToolbarOptions): string {
     </div>
   </div>`;
 }
-
-// The gear in the site's icon style (her, 15 Dec 05:03-05:06): one rounded stroke running from the colour of where it is
-// into white, as the Edit icon; seen at her picture's angle, mirrored, with its thickness drawn as a second, fainter
-// outline behind, so it is not flat.
-// The site's own gear (GEAR), its circle and its outline.
-const GEAR_SHAPE = '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>';
-export const GEAR_3D = '<svg class="gear-3d edit-icon" viewBox="-1 -1 26 26" aria-hidden="true"><defs>' +
-  '<linearGradient id="gear-3d-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--edit-colour)"/>' +
-  '<stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs>' +
-  '<g transform="translate(12 12) rotate(12) skewX(10) scale(0.82 0.74) translate(-12 -12)" fill="none" stroke="url(#gear-3d-colour)"' +
-  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-  `<g transform="translate(1.6 1.2)" opacity="0.45">${GEAR_SHAPE}</g>${GEAR_SHAPE}</g></svg>`;
