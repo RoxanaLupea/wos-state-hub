@@ -1,6 +1,6 @@
 /* SvS > Attendance: a list, one line per account (Roxanne, 3 Dec): picture, name with the ID under
    it, the troop types, the Labyrinth score and the times. Lines kept apart by a thin rule, no cards. */
-.inv.att .att-list { display: flex; flex-direction: column; }
+.inv.att .att-list, .inv.att .att-rows { display: flex; flex-direction: column; }
 /* The troops' column as wide as three troops, never "auto": every row is its own grid, so a column sized by its content
    would sit differently under the heads (her, 13 Dec 04:21). */
 .inv.att { --att-troops: 6.125rem; }

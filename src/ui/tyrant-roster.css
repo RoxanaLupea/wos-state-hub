@@ -101,11 +101,9 @@
   .tyrant-roster { height: calc(100vh - 7.25rem); align-items: stretch; }
   .tyrant-roster .tr-card { max-height: none; height: 100%; overflow: hidden; box-sizing: border-box; }
   .tyrant-roster .tr-card.tr-open { overflow: visible; }
-  .tr-attendance > .work-page, .tr-alliance > .tr-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none;
+  .tr-alliance > .tr-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none;
     -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
     padding-bottom: 2rem !important; }
-  /* The attendance list is an .inv.work-page, which invites.css lets overflow; here it scrolls inside its card. */
-  .tyrant-roster .tr-attendance > .inv.work-page { overflow-y: auto !important; }
   /* The threshold and Add start where the first alliance's card starts. */
   .page[data-section="event"] .section-side > .tr-controls { width: calc(var(--column) * 7 + var(--gutter) * 6); justify-content: space-between; }
 }
@@ -117,4 +115,17 @@
 /* On the phone the threshold and Add belong to the Line-up tab, not to Attendance (her, 13 Dec 04:05). */
 @media (max-width: 999px) {
   .page:has(.tyrant-roster[data-phone-tab="attendance"]) .section-side > .tr-controls { display: none; }
+}
+
+/* Attendance: only its rows scroll; "Answer for a player" and the column heads stay in place, on the phone and on a
+   computer (her, 15 Dec 03:35: "the tables scroll, not the whole page, and the header of the table stays in place").
+   The attendance list is an .inv.work-page, which invites.css lets overflow; here it holds still and its rows scroll. */
+.tyrant-roster .tr-attendance > .inv.work-page { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden !important; }
+.tyrant-roster .tr-attendance .att-list { flex: 1 1 auto; min-height: 0; }
+.tyrant-roster .tr-attendance .att-rows { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 2rem;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent); }
+.tyrant-roster .tr-attendance .att-rows::-webkit-scrollbar { display: none; }
+/* On the phone the Attendance card reaches the screen's bottom edge, its rows scrolling inside it. */
+@media (max-width: 999px) {
+  .tyrant-roster .tr-attendance { height: calc(100dvh - 11.25rem); box-sizing: border-box; }
 }
