@@ -9,7 +9,7 @@ count, labels = cv2.connectedComponents(page_like, connectivity=4)
 border = set(np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))) - {0}
 page = np.isin(labels, list(border)) & (page_like == 1)
 # closed-in bits of page (inside pipe loops, rings): very white and not tiny
-for i in set(range(1, count)) - border:
+for i in (set(range(1, count)) - border) if "keep-inside" not in sys.argv else []:
     piece = labels == i
     if piece.sum() > 150 and lo[piece].mean() > 212: page |= piece
 keep = (~page).astype(np.uint8)
