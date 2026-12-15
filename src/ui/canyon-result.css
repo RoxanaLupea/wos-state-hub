@@ -4,7 +4,7 @@
 .foundry-result .fb.canyon-orange .sides, .foundry-result .fb.canyon-orange .totals { display: none; }
 .foundry-result .fb.canyon-orange .cc-podium-space { height: 3rem; } /* the mockup's 4.2rem over the sides, here inside the rows */
 .foundry-result .fb.canyon-orange .cc-legion { position: static; display: block; text-align: center; transform: none; color: #FFFFFF;
-  margin: -5px .875rem .375rem; translate: 0 4px; font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  margin: -0.3125rem .875rem .375rem; translate: 0 0.25rem; font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .foundry-result .fb.canyon-orange .rows { display: grid; grid-template-columns: 1fr; gap: .375rem; }
 .foundry-result .fb.canyon-orange .fb-row.cc-line { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .5rem;
   background: rgba(10, 14, 26, .40); margin: 0; padding: .38rem .625rem; }

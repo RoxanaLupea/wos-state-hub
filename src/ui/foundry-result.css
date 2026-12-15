@@ -190,7 +190,7 @@
 .foundry-result .fb.siege-colours .side b, .foundry-result .fb.siege-colours .side small, .foundry-result .fb.siege-colours .side b .st { color: #FFFFFF; }
 
 /* Championship: ROUNDS 4 px lower (her, 14 Dec 19:28). */
-.foundry-result .fb.champ-colours .ac-rounds-part > .part-title { translate: 0 4px; }
+.foundry-result .fb.champ-colours .ac-rounds-part > .part-title { translate: 0 0.25rem; }
 
 /* Foundry's Victory / Defeat: her cannons, rising above the card as far as Victory did (her, 14 Dec 13:00-16:35); Legion on
    the card, on the left under the cannons, in white (13:00). */
@@ -210,6 +210,8 @@
 /* In the calendar (her, 14 Dec 19:40-19:47): the card keeps the phone card's width, centred; on a computer the laptop
    panel's width (22.875rem, growing with the monitor's bigger text), with the monitor's margin on each side. */
 .event-folds .foundry-result { max-width: 19.375rem; margin-left: auto !important; margin-right: auto !important; }
+/* On the phone half the room it left on each side (her, 15 Dec 04:38), as far as the event's panel allows. */
+@media (max-width: 999px) { .event-folds .foundry-result { max-width: min(100%, calc(50vw + 9.6875rem)); } }
 @media (min-width: 1000px) { .event-folds .foundry-result { max-width: min(22.875rem, calc(100% - 2.45rem)); } }
 /* Her MVP crest (15 Dec 04:20): in the MVP band in place of the word, and on Foundry's battle MVP's picture, bigger than the
    old label. */
@@ -220,3 +222,9 @@
 .foundry-result .fb.siege-art .ws-gears { display: flex; justify-content: center; align-items: center; gap: .4rem; margin: .6rem 0 0;
   min-height: 1.9375rem; border-radius: .5rem; background: rgba(12, 16, 52, .42); font-size: 1rem; font-weight: 900; color: #FFFFFF; }
 .foundry-result .fb.siege-art .ws-gears img { width: 1.375rem; height: 1.375rem; object-fit: contain; }
+/* A result card narrower than the laptop's, in text units, keeps the laptop's proportions, scaled to fit (her, 15 Dec 04:46). */
+.latest-panel > :not(.history-head) { zoom: var(--card-zoom, 1); }
+/* The alliances' names kept clear of VS (her, 15 Dec 04:46: "the opponent is way too close"): a little room on each side of
+   VS; a name too long for its side ends in "…". */
+.foundry-result .fb .sides { column-gap: 0.5rem; }
+.foundry-result .fb .side b, .foundry-result .fb .side small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }

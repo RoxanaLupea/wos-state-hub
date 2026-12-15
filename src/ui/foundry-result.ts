@@ -333,6 +333,8 @@ export function drawFoundryResults(root: ParentNode): void {
 // panel under the shortest column (her, 13 Dec 19:33-19:34: "the algorithm has to figure out how to arrange them so the
 // entire page is full"). The least width lets 5 fit on her laptop and 6 on her monitor (her, 14 Dec 00:40-00:41).
 const PANEL_MIN_WIDTH = 310;
+// The laptop card's width in text units (312 px at 16 px text), the proportions every result card keeps.
+const CARD_DESIGN_REM = 19.5;
 // redraw false: only placing again (a list opened or closed; the widths are the same), every banner is not drawn again.
 export function layOutResultPanels(root: ParentNode, redraw = true): void {
   for (const box of Array.from(root.querySelectorAll<HTMLElement>('[data-result-panels]'))) {
@@ -343,25 +345,31 @@ export function layOutResultPanels(root: ParentNode, redraw = true): void {
     const columns = Math.max(1, Math.floor((width + gap) / (PANEL_MIN_WIDTH + gap)));
     // One column (the phone): the panel keeps the computer's width, centred, so the card has the same proportions
     // everywhere (her, 14 Dec 06:46).
-    const panelWidth = columns === 1 ? Math.min(width, PANEL_MIN_WIDTH) : (width - (columns - 1) * gap) / columns;
+    // The phone: half the room the smallest card used to leave on each side (her, 15 Dec 04:38).
+    const panelWidth = columns === 1 ? Math.min(width, (width + PANEL_MIN_WIDTH) / 2) : (width - (columns - 1) * gap) / columns;
     const inset = columns === 1 ? (width - panelWidth) / 2 : 0;
     // A panel may take several columns (data-span: Foundry's two legions under one title) or go under the panel before
     // it (data-stack="under": Winter Siege under Showdown), her 14 Dec 03:29.
     const spanOf = (panel: HTMLElement) => Math.min(columns, Math.max(1, Number(panel.dataset.span) || 1));
+    // A card keeps the laptop's proportions wherever it is: the monitor's bigger text in a card the same width would push
+    // its parts into each other (her, 15 Dec 04:46), so a card narrower than the laptop's, measured in text size, is
+    // drawn at the laptop's and scaled down to fit.
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const cardZoom = Math.min(1, panelWidth / (CARD_DESIGN_REM * rem));
     for (const panel of panels) {
       const span = spanOf(panel);
       panel.style.width = span * panelWidth + (span - 1) * gap + 'px';
+      panel.style.setProperty('--card-zoom', String(cardZoom));
       panel.classList.toggle('narrowed', span < (Number(panel.dataset.span) || 1));
     }
     if (redraw) drawFoundryResults(box);
     if (box.hasAttribute('data-in-order')) { layOutInOrder(box, panels, columns, panelWidth, gap, inset); continue; }
     const heights = new Array<number>(columns).fill(0);
-    let nextColumn = 0, lastColumn = 0;
+    let nextColumn = 0;
     panels.forEach(panel => {
       const span = spanOf(panel);
       let column: number;
-      if (panel.dataset.stack === 'under') column = Math.min(lastColumn, columns - span);
-      else if (nextColumn + span <= columns) { column = nextColumn; nextColumn += span; }
+      if (nextColumn + span <= columns) { column = nextColumn; nextColumn += span; }
       else {
         // After the first row, where the span's tallest column is lowest.
         column = 0;
@@ -376,7 +384,6 @@ export function layOutResultPanels(root: ParentNode, redraw = true): void {
       panel.style.left = inset + column * (panelWidth + gap) + 'px';
       panel.style.top = top + 'px';
       for (let index = column; index < column + span; index++) heights[index] = top + panel.offsetHeight + gap;
-      lastColumn = column;
     });
     box.style.height = Math.max(0, Math.max(...heights) - gap) + 'px';
   }
@@ -500,8 +507,9 @@ function drawBanner(banner: HTMLElement, size: BannerSize): void {
   banner.style.height = height + 'px';
   banner.style.marginBottom = -below + 'px';
   const middle = width / 2, top = above, flat = width * 0.37, dip = width * 0.075;
-  // A short card (no rows): its bottom corners as round as its top ones (her, 14 Dec 18:10).
-  const corner = short ? 30 : ends ? 12 : 0;
+  // A card's bottom corners as round as its top ones, short or full (her, 14 Dec 18:10; 15 Dec 04:46: "Even if it's like
+  // the list, it's still rounder").
+  const corner = short || ends ? 30 : 0;
   // A banner of one piece with the V cut, going from blue to red (the Championship's, her 14 Dec 02:36: "keep the v shape
   // ... and the card going from blue to red").
   // Foundry's card: one piece in Foundry green, the same on both sides (her, 14 Dec 05:10-06:10).
@@ -568,7 +576,9 @@ function measureVs(banner: HTMLElement, size: BannerSize): string | null {
   const range = document.createRange();
   range.selectNodeContents(vs);
   const ink = range.getBoundingClientRect(), box = banner.getBoundingClientRect();
+  // Measured on the screen, moved in the card's own units: a scaled card (--card-zoom) shows them smaller.
+  const scale = banner.offsetWidth ? box.width / banner.offsetWidth : 1;
   // Her VS picture stays under the V cut, never over it (her, 13 Dec).
-  const below = vs.querySelector('img') ? Math.max(0, top + dip + width * 0.012 - (ink.top - box.top)) : 0;
-  return `translate(${(middle - (ink.left + ink.width / 2 - box.left)).toFixed(1)}px, ${below.toFixed(1)}px)`;
+  const below = vs.querySelector('img') ? Math.max(0, top + dip + width * 0.012 - (ink.top - box.top) / scale) : 0;
+  return `translate(${(middle - (ink.left + ink.width / 2 - box.left) / scale).toFixed(1)}px, ${below.toFixed(1)}px)`;
 }

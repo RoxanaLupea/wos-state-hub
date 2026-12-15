@@ -922,7 +922,7 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
       return under && drawn ? drawn.replace('<div class="latest-panel', '<div data-stack="under" class="latest-panel') : drawn;
     };
     const panels = foundryPanel + canyonPanel + newestPanel('alliance-championship') + newestPanel('showdown') +
-      newestPanel('winter-siege', Boolean(runsOf('showdown')[0]));
+      newestPanel('winter-siege');
     latest = panels ? `<div class="latest-panels" data-result-panels>${panels}</div>` : '<p class="work-empty">Nothing is recorded yet.</p>';
   }
   void kept;

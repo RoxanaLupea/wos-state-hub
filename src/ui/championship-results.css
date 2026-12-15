@@ -91,7 +91,7 @@ button.ac-lane::after { content: ''; position: absolute; inset: -9px 0; }
    and 3 lower beside it; ROUNDS centred under it. */
 .foundry-result .fb.has-podium .verdict { left: 0; right: 0; transform: none; width: auto; }
 .foundry-result .fb.has-podium .verdict::before, .foundry-result .fb.has-podium .verdict::after { display: none; }
-.foundry-result .fb.has-podium .cc-shields { position: relative; height: 8.5rem; margin-top: -14px; }
+.foundry-result .fb.has-podium .cc-shields { position: relative; height: 8.5rem; margin-top: -0.875rem; }
 .foundry-result .fb.has-podium .cc-shield { position: absolute; top: 0; }
 .foundry-result .fb.has-podium .cc-shield img { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,.5)); }
 .foundry-result .fb.has-podium .cc-shield.s1 { width: 7.75rem; left: 50%; transform: translateX(-50%); z-index: 2; }
@@ -108,7 +108,7 @@ button.ac-lane::after { content: ''; position: absolute; inset: -9px 0; }
 .foundry-result .fb.has-podium .cc-in strong { font-size: .72rem; font-weight: 800; margin-top: .15rem; }
 .foundry-result .fb.has-podium .s1 .cc-in small, .foundry-result .fb.has-podium .s1 .cc-in .st { font-size: .58rem; }
 .foundry-result .fb.has-podium .s1 .cc-in strong { font-size: .85rem; }
-.foundry-result .fb.champ-podium .cc-podium-space { height: 45px; } /* the mockup's 51 px over the sides, here at the top of the rows */
+.foundry-result .fb.champ-podium .cc-podium-space { height: 2.8125rem; } /* the mockup's 51 px over the sides, here at the top of the rows */
 .foundry-result .fb.champ-podium .ac-rounds-part > .part-title { text-align: center; justify-content: center; margin-left: 0; margin-right: 0;
   padding-left: 0; padding-right: 0; }
 .foundry-result .fb.champ-podium .ac-round { padding-top: .3rem; padding-bottom: .3rem; }
