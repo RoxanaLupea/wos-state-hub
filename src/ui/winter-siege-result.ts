@@ -16,11 +16,9 @@ export interface WinterSiegeView {
   previousOutcome?: string;
 }
 
-// The gears a run gives the alliance's tier (notes/events/winter-siege.md, the game's rule): +1 for a loss, +2 for a
-// victory, +4 for a win streak; none without an opponent (her, 15 Dec 04:28: "just put plus whatever gears we get").
-export function winterSiegeGears(outcome: string, previousOutcome = ''): number {
-  if (outcome === 'loss') return 1;
-  if (outcome === 'win') return previousOutcome === 'win' ? 4 : 2;
+// The gears a run gives the alliance's tier: not known yet. The rule in the notes (+1 / +2 / +4) had no source (her, 15 Dec
+// 04:31), so the row shows nothing until she gives the game's rule.
+export function winterSiegeGears(_outcome: string, _previousOutcome = ''): number {
   return 0;
 }
 
