@@ -161,3 +161,4 @@ Mistakes: 50
 
 81. 14 Dec 18:56: replaced Foundry's number colours with yellow/grey she never asked for, read "this" as Showdown, called the MVP band "darker" instead of the rows' background; then rendered without understanding.
 82. 14 Dec 19:07: changed the Canyon card to a brown it never asked for (her complaint was its rows), off the calendar colour.
+83. 15 Dec 03:10: described the leader flow with "next to Times / Troops / Answered" without checking: those are the list's column heads (Player, Troops, Lab, Time), not buttons beside it.
