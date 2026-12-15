@@ -187,3 +187,7 @@ Mistakes: 50
 106. 15 Dec 20:48: gave her notes on hover and selection without pictures showing I understood them.
 107. 15 Dec 21:24: selected mock with a lighter border instead of darker and too weak an edge fade (buildings fade darker at the edges, said from the start); removed the hover shine instead of toning it down behind the building.
 108. 15 Dec 21:27: selected mock drawn as 6 hard bands with a heavy border instead of one smooth fade; did not check it closely before sending.
+109. 15 Dec 21:46: she rejected the pictures of everything settled so far (established-so-far.png, selected-before-and-today.png) (1 of 4).
+110. 15 Dec 21:46: she rejected the pictures of everything settled so far (established-so-far.png, selected-before-and-today.png) (2 of 4).
+111. 15 Dec 21:46: she rejected the pictures of everything settled so far (established-so-far.png, selected-before-and-today.png) (3 of 4).
+112. 15 Dec 21:46: she rejected the pictures of everything settled so far (established-so-far.png, selected-before-and-today.png) (4 of 4).
