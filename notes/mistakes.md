@@ -185,3 +185,4 @@ Mistakes: 50
 104. 15 Dec 20:33: wrote "X Y goes on the bar" as decided; she never approved it or saw it.
 105. 15 Dec 20:37: put every kind of tint on the map in one bucket (territory, placing preview, buildings) instead of defining each kind.
 106. 15 Dec 20:48: gave her notes on hover and selection without pictures showing I understood them.107. 15 Dec 21:24: selected mock with a lighter border instead of darker and too weak an edge fade (buildings fade darker at the edges, said from the start); removed the hover shine instead of toning it down behind the building.
+108. 15 Dec 21:27: selected mock drawn as 6 hard bands with a heavy border instead of one smooth fade; did not check it closely before sending.
