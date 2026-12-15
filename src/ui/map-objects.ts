@@ -26,7 +26,7 @@ const MARK_COLOUR: Record<Exclude<State, 'onMap'>, string> = {
 
 // The state's three land zones, one inside the other (her screenshots, 16 Dec 01:25): Icefield outside, Tundra from
 // X and Y 300, Fertile Land from 450 (X:299 Y:299 Icefield, X:300 Y:301 Tundra, X:449 Y:449 Tundra, X:450 Y:450 Fertile
-// Land). Read on the bottom corner; taken as the same on every side (unconfirmed): Tundra 300-899, Fertile 450-749,
+// Land). Everything is centred, so the same on every side (her, 01:27): Tundra 300-899, Fertile 450-749,
 // which matches the Tundra HQ at X:756 Y:473.
 export type Zone = 'icefield' | 'tundra' | 'fertile';
 export function zoneOf(tile: Tile): Zone {
