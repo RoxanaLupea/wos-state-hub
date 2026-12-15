@@ -175,3 +175,4 @@ Mistakes: 50
 94. 15 Dec 17:17: shrank every picture into a box inside its tiles, so the trap sat off its base and too small; pictures now stand on their measured base in the middle of their tiles.
 95. 15 Dec 17:25: she had said no element overflows its squares; I asked her again whether the trap should stay inside instead of doing it.
 96. 15 Dec 17:45: she said the border was barely visible; I removed the dotted line instead of making it visible, and changed territory colours she had not asked about.
+97. 15 Dec 17:53: she meant the selected building's border was not visible; I changed the banner's territory border instead, which was fine.
