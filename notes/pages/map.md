@@ -251,8 +251,10 @@ Game rules and her plan for the maps.
   - Fortresses and strongholds are 6x6 (her, 16 Dec 01:14).
 - Alliances and labels (her, 16 Dec 01:15 and 01:27): banners create the territory, so a banner is the alliance of
   the banner picked (each alliance's banner has its own icon). An alliance has two bear traps and two HQs. Labels carry
-  the alliance's tag: "DVL BT1", "DVL BT2"; "DVL Alliance HQ" with "Tundra" or "Icefield" under it. How an HQ's and a
-  bear trap's alliance is set: asked.
+  the alliance's tag: "DVL BT1", "DVL BT2"; "DVL Alliance HQ" with "Tundra" or "Icefield" under it. An HQ or a bear
+  trap gets its alliance from the site's pop-up pick, opened where it is placed (her, 01:28: "We have this pop-up
+  already"): battle-common.ts pickChoices / typedPick, as on the SvS and Tyrant maps; main alliances first, then the
+  academies and the other known alliances, or a tag typed. It replaces the Hive map's own alliance window.
 - A Hunting Trap is 3x3 and claims no territory (her, 15 Dec 13:20: "It gives no territory. It does nothing").
   Hunting Trap 2's current position: X:747 Y:490.
 - An HQ claims a lot: she thinks the HQ is 3x3 with about 6 tiles of territory on each side (unconfirmed). Alliance HQ
