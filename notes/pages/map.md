@@ -88,6 +88,21 @@
   - Hover and selected are one element that changes only colour and intensity; everything else the same (her, 21:31).
     Two kinds of elements: buildings that sit on an area, and those that also give territory. It must look right on
     every size, a 2x2 city as much as a 3x3 trap.
+  - Her verdict on the state pictures (22:01), as rules:
+    - Territory always sits under every object on the map: castles, banners, buildings; never over them.
+    - Selected must be clearly visible, more than hover, also on our blue territory: not a faint blue.
+    - The fade: the colour is more intense at the edges and fades (not to nothing) towards the centre, so the edge is
+      clear; doubled by a thin line. No thick borders, no dark border.
+    - One construction for every state, only the colour changes: placing where it fits blue squares with a blue line,
+      where it does not red squares with a red line (no white border around blue squares); hover and selected the same.
+    - No element overflows its squares: its picture inside them with a little padding from the edge (trap, alliance
+      resources and facility were too big).
+    - A facility's no-teleport area works like territory, a place no one can port to: clearly visible, in the colour of
+      the alliance holding it, the facility in its middle.
+    - Facilities have no "does not fit": she places and locks them, and nothing goes in their area (no banners, no
+      alliance resources, nothing).
+    - Cities: hover and selected must be visible.
+    - The mountain and lake picture was ridiculous (huge icons, a checkerboard of pink tiles).
 
 ## The Hive map user flow (draft 15 Dec 20:40, waiting for her okay; nothing built from it yet)
 
