@@ -179,3 +179,4 @@ Mistakes: 50
 98. 15 Dec 18:00-19:07: built without her yes after she said stop and think; auto-selected placed items, left build mode on, showed warnings from old attempts, shine over selected elements.
 99. 15 Dec 19:23: added a "Place at" row again and put X/Y at the bottom of the column, too tall.
 100. 15 Dec 19:28: said mountains and lakes had to wait for pictures instead of putting a stand-in.
+101. 15 Dec 20:17: listed the Advanced Wild Mark and Gen 12 hero shards as unknown though the site has their pictures; and said the Chief Chest and 1h Healing Speedup pictures were missing.

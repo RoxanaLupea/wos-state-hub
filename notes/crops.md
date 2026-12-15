@@ -340,3 +340,4 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
   her-pictures/map/2026-12-15-ice-field.jpg), evened in light, then blended with itself shifted by half (left-right, then top-bottom) so it repeats without seams; the Hive
   map's ground, about 10 tiles per copy.
 - 15 Dec 16:04-16:05: public/images/map/hq.png (175), bear-trap.png (240 keep-inside), castle-ally.png and castle-other.png (205 keep-inside), her pictures sent in the chat, cut with tools/images/cut-with-shadow.py (preview branch).
+| public/images/items/vivid-flames.png | her picture, 15 Dec 20:22 (chat) | Vivid Flames, the rocket in Frostwind Journey. tools/images/cut-on-white.py, trimmed and centred on 256x256; looked clean on dark. On the preview branch. | not yet |

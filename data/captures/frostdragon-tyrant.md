@@ -293,3 +293,7 @@ Differences from the game: WoSTools gives Rearmament 54 h (game 55 h); mobi.gg g
   resource chest = Custom Resource Chest Lv. 3; blue resource chest = Custom Resource Chest Lv. 1-2; red-and-gold gear
   chest = Custom Mythic Hero Gear Chest; 1h speedup with a hammer = 1h Construction Speedup. Not matched: the dark stone
   with claw marks (Truck), the blue rocket (Frostwind Journey), and which heroes the Truck's three puzzle pieces are.
+- Her corrections (15 Dec 20:22): the dark stone with claw marks is the Advanced Wild Mark (items/advanced-wild-mark.png,
+  already on the site). The Truck's three puzzle pieces are Gen 12's: Hervor, Karol, Ligeia (heroes/*-shard.png).
+  The blue rocket is Vivid Flames: "A fiery emblem woven upon evening's canvas. Sets off fireworks above a City for 1
+  minute." (her tooltip screenshot; her clean picture: items/vivid-flames.png).
