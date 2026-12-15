@@ -103,6 +103,11 @@
       alliance resources, nothing).
     - Cities: hover and selected must be visible.
     - The mountain and lake picture was ridiculous (huge icons, a checkerboard of pink tiles).
+  - One class for every map object (her, 22:03): one object with variations, not separate things. Each has its size
+    (2x2, 3x3, 4x4...) and has or has not an area around it, and the area says what it does: a city's globe domain
+    gives a boost; a banner's or HQ's gives territory; a facility's stops porting there; a stronghold's area lets
+    you port next to it (her words, as an example). Hover, selected and placing are the same for all, unless the
+    area changes how they are treated (it gives territory or keeps you out).
 
 ## The Hive map user flow (draft 15 Dec 20:40, waiting for her okay; nothing built from it yet)
 
