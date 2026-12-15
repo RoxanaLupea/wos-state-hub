@@ -40,6 +40,7 @@ Game rules and her plan for the maps.
 - Territory starts at an alliance's HQs and spreads through its banners.
 - A city may sit outside territory. It may not sit on mountains, water or alliance
   buildings.
+- GAL (her, 15 Dec 14:11): an alliance connected to DVL, not its main academy; "we do hold some bears here i believe". Not in the alliances table yet (14 GAL players in game_players); adding it waits on her yes for the link column.
 - Alliance coal mine, woodmill, farm and iron mine: each 2x2 (her, 15 Dec 14:09 and 14:11).
 - Facility no-teleport area (her, 15 Dec 14:00): "the facility is 3x3 in the middle, the edge of the area is 15
   tiles" - read as a 15 x 15 square with the 3 x 3 facility at its centre (6 tiles each side).
