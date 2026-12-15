@@ -335,3 +335,4 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
 - 15 Dec 14:09: public/images/map/alliance-coal-mine.png (preview branch): her picture, cut-with-shadow.py at 240 so the snow stays (at 175 the snow went with the page).
 - 15 Dec 14:10: public/images/map/alliance-woodmill.png (preview branch): her picture, cut-with-shadow.py at 240 (snow kept).
 - 15 Dec 14:10: public/images/map/alliance-farm.png, alliance-iron-mine.png (240, snow kept); banner-dvl-red.png is the dvl banner (red, scales), banner-dvl-yellow.png the DVL banner (yellow, lion); banners cut at 205 with keep-inside so the white emblems stay (preview branch). All her pictures sent in the chat.
+- 15 Dec 14:11: public/images/map/banner-gal.png (preview branch): the GAL banner (purple, paw), her picture, cut at 205 keep-inside.
