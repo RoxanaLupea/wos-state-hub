@@ -68,12 +68,14 @@
   - Mountains and lakes for now: a red patch with a tiny mountain or lake icon on it; nothing can be placed there. How
     to draw a big mountain chain is decided later (her, 20:43).
   - Globe domains: to be built (her, 20:43: "build the globe domains").
-  - Globe = Frost Sphere city skin, levels I-VI (guide: heaven-guardian.com Frost Sphere guide, 17 Nov 2026). Domain
+  - Globe = Frost Sphere city skin, levels I-VI. Domain
     range around the city / allied cities it holds: I 2 tiles / 8, II 2 / 8, III 4 / 24, IV 4 / 24, V 4 / 24, VI 6 / 48.
-    An allied city counts with at least half of it (2 tiles) inside (one guide only, unconfirmed in game; her doubt 20:46). Domains do not stack: only the highest level
+    An allied city counts with at least half of it (2 tiles) inside. Domains do not stack: only the highest level
     applies. Bonus by level (owner troops attack; defender attack and defense; training; gathering): I 5; 5/5; 2; 5,
     II 10; 10/10; 4; 10, III 20; 15/15; 6; 15, IV 30; 20/20; 9; 20, V 40; 25/25; 12; 25, VI 50; 30/30; 15; 30 (%).
     Matches her screenshots: globe 1 one ring of castles round the city, globe 3 two rings.
+    Not marked as a guide: she has no globe to check it with (her, 20:48).
+  - Build the globe domains: place a globe on a city with its level, change the level; she says who has one (her, 20:48).
   - Hover (her, 20:45, on 5-hover.png): she likes the double line (one stronger, one fainter); its white a little less
     intense; drawn on the ground under the element, never over it (today it cuts across the picture).
   - Selected ground (on 4-selected.png): more importance than now, so it is clear what is selected: a clearer border
