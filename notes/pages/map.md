@@ -48,6 +48,15 @@
   - Zoomed out: the alliances' territory with their names, the facilities and the forts. Facilities we hold have a
     blue tint; others take the colour of the alliance holding them, when it has one.
 
+- Her answers on the kinds of tint (15 Dec 20:40):
+  - Alliance territory is always shown once placed (replaces "territory shows only while a banner or an HQ is chosen"):
+    ours always a faint blue, every other alliance's faint in its colour. Seeing territory is why the map exists.
+  - Selecting an HQ shows the HQ's own area with the dotted edge, as a banner's.
+  - What is placed while placing or moving a banner or HQ looks like the rest of the territory, a little more intense,
+    so the one being placed now stands out.
+  - Everything built on this map ("once we also approve it, this is how things are built") shows on the state map: all
+    mapped territory, lakes, mountains, mills, facilities, forts, strongholds, the centre.
+
 ## The Hive map user flow (draft 15 Dec 20:40, waiting for her okay; nothing built from it yet)
 
 Her words are the spec above. Lines marked (proposed) are Claude's fill-ins from the research; they are built only
