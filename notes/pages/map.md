@@ -56,6 +56,8 @@
     so the one being placed now stands out.
   - Everything built on this map ("once we also approve it, this is how things are built") shows on the state map: all
     mapped territory, lakes, mountains, mills, facilities, forts, strongholds, the centre.
+  - Nothing on the map is solid: every coloured area is a see-through layer over the others, and territories overlap;
+    only the pictures (buildings, cities) are drawn whole (her, 20:40).
 
 ## The Hive map user flow (draft 15 Dec 20:40, waiting for her okay; nothing built from it yet)
 
