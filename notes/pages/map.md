@@ -108,6 +108,7 @@
     gives a boost; a banner's or HQ's gives territory; a facility's stops porting there; a stronghold's area lets
     you port next to it (her words, as an example). Hover, selected and placing are the same for all, unless the
     area changes how they are treated (it gives territory or keeps you out).
+  - Selected is blue: a deep, saturated blue, not a whitened one; too much white is why it vanished on territory (her, 22:08).
 
 ## The Hive map user flow (draft 15 Dec 20:40, waiting for her okay; nothing built from it yet)
 
