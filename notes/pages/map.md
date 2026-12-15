@@ -85,6 +85,9 @@
   - Corrections (her, 21:24): hover keeps today's shine, toned down and behind the building, not removed. Selected:
     the border darker blue, never lighter (a light border only works if white, and it is blue), plus the fainter second
     line; a building's ground has the see-through fade, darker at the edges (said from the start for buildings).
+  - Hover and selected are one element that changes only colour and intensity; everything else the same (her, 21:31).
+    Two kinds of elements: buildings that sit on an area, and those that also give territory. It must look right on
+    every size, a 2x2 city as much as a 3x3 trap.
 
 ## The Hive map user flow (draft 15 Dec 20:40, waiting for her okay; nothing built from it yet)
 
