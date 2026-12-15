@@ -7,6 +7,7 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - My alliance › Hive: the state diamond, every city with x,y from game_players coloured by alliance, tags at each
   alliance's middle (DVL and dvl apart), opens on her alliance's area, zooms out to the whole state; Elements list on
   the right (phone: under the map). Not live.
+- 15 Dec: her map pictures cut (public/images/map, notes/crops.md); GAL added, connected to DVL.
 - Next: placing elements (drag from the list) needs a database table for placed elements; asked her yes 15 Dec.
   Then the plan/current switch; water, mountains, mills set once for all maps.
 
