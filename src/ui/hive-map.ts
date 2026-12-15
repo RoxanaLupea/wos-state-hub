@@ -291,13 +291,65 @@ function typedTile(from: Element): [number, number] | null {
   return Number.isInteger(x) && Number.isInteger(y) && x >= 0 && y >= 0 && x < SIDE && y < SIDE ? [x, y] : null;
 }
 
+// Dragging a placed item to move it (her, 16:16: "select and drag"), as in the game: press on it, drag, let go on the
+// new tile. While an item is held the map does not pan (hiveCarries, given to map-pan-zoom as busy).
+let dragging: { id: string; from: [number, number]; to: [number, number]; map: SVGSVGElement } | null = null;
+let skipClick = false;
+export function hiveCarries(): boolean {
+  return dragging !== null;
+}
+
 let watching = false;
 function watchClicks(): void {
   if (watching) return;
   watching = true;
+  document.addEventListener('pointerdown', event => {
+    const target = event.target as Element | null;
+    const id = target?.getAttribute?.('data-placed');
+    const map = target?.closest?.<SVGSVGElement>('svg.hm-map');
+    if (!id || !map || chosen || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    const item = placed?.find(one => one.id === id);
+    const tile = tileAt(map, event.clientX, event.clientY);
+    if (!item || !tile || !(hooks?.canPlace(item.allianceId) ?? false)) return;
+    dragging = { id, from: tile, to: tile, map };
+  }, true);
+  document.addEventListener('pointermove', event => {
+    if (!dragging) return;
+    const tile = tileAt(dragging.map, event.clientX, event.clientY);
+    if (!tile || (tile[0] === dragging.to[0] && tile[1] === dragging.to[1])) return;
+    dragging.to = tile;
+    // The item follows the pointer tile by tile, its footprint outlined where it would land.
+    const [dx, dy] = [tile[0] - dragging.from[0], tile[1] - dragging.from[1]];
+    const [shiftX, shiftY] = at(dx, dy);
+    const shown = dragging.map.querySelector<SVGElement>(`[data-placed="${CSS.escape(dragging.id)}"]`);
+    shown?.setAttribute('transform', `translate(${shiftX.toFixed(2)} ${shiftY.toFixed(2)})`);
+    const item = placed?.find(one => one.id === dragging?.id);
+    const size = item ? optionOf(item)?.size ?? 1 : 1;
+    let ghost = dragging.map.querySelector<SVGPolygonElement>('.hm-drag-ghost');
+    if (!ghost) {
+      ghost = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+      ghost.setAttribute('class', 'hm-drag-ghost');
+      dragging.map.appendChild(ghost);
+    }
+    if (item) ghost.setAttribute('points', corners(item.x + dx, item.y + dy, size));
+  });
+  const letGo = () => {
+    if (!dragging) return;
+    const { id, from, to } = dragging;
+    dragging = null;
+    if (from[0] === to[0] && from[1] === to[1]) return;
+    skipClick = true;
+    const item = placed?.find(one => one.id === id);
+    if (!item) return;
+    selectedId = id;
+    void move(item.x + to[0] - from[0], item.y + to[1] - from[1]);
+  };
+  document.addEventListener('pointerup', letGo);
+  document.addEventListener('pointercancel', letGo);
   document.addEventListener('click', event => {
     const target = event.target as Element | null;
     if (!target?.closest?.('.hive-page')) return;
+    if (skipClick) { skipClick = false; return; }
     const category = target.closest<HTMLElement>('[data-hm-category]');
     if (category) {
       openCategory = openCategory === category.dataset.hmCategory ? '' : category.dataset.hmCategory ?? '';

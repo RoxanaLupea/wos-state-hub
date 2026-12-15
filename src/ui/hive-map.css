@@ -77,3 +77,5 @@
 .hm-view { border: 0; border-radius: 0.5rem; padding: 0.375rem 0; background: none; color: var(--text-faint); font: inherit; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
 .hm-view.open { background: var(--section, #A78BFA); color: #10131C; }
 .hm-picked { fill: rgba(255, 255, 255, 0.35); stroke: #FFFFFF; stroke-width: 0.1; pointer-events: none; }
+.hm-drag-ghost { fill: rgba(255, 255, 255, 0.25); stroke: #FFFFFF; stroke-width: 0.1; pointer-events: none; }
+.hm-placed { touch-action: none; }

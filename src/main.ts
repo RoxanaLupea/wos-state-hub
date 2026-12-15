@@ -1,5 +1,5 @@
 import './ui/tokens.css';
-import { hiveMapPage, type MapCity } from './ui/hive-map.ts';
+import { hiveCarries, hiveMapPage, type MapCity } from './ui/hive-map.ts';
 import './ui/layout.css';
 import { fitMapNames, matchRulesToMap, placeSpotCard } from './ui/battle-map.ts';
 import { applyMapViews, watchMapPanZoom } from './ui/map-pan-zoom.ts';
@@ -7280,7 +7280,7 @@ function startListening(): void {
       if (namesFitting) return;
       namesFitting = true;
       requestAnimationFrame(() => { namesFitting = false; fitMapNames(); placeSpotCard(); });
-    }, battleCarries);
+    }, () => battleCarries() || hiveCarries());
     window.addEventListener('resize', () => { fitMapNames(); placeSpotCard(); matchRulesToMap(); });
     // On a narrow phone the date steps down in size until the calendar's line fits.
     const fitToolbar = () => {
