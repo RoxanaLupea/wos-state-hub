@@ -82,6 +82,9 @@
   - Selected ground (on 4-selected.png): more importance than now, so it is clear what is selected: a clearer border
     like the hover's double line and a tint stronger at the edges, lighter towards the middle; on the ground under the
     element.
+  - Corrections (her, 21:24): hover keeps today's shine, toned down and behind the building, not removed. Selected:
+    the border darker blue, never lighter (a light border only works if white, and it is blue), plus the fainter second
+    line; a building's ground has the see-through fade, darker at the edges (said from the start for buildings).
 
 ## The Hive map user flow (draft 15 Dec 20:40, waiting for her okay; nothing built from it yet)
 
