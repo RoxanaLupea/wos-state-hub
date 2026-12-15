@@ -136,10 +136,10 @@ const BASES: Record<string, [number, number, number, number]> = {
 // How much of its tiles' width a picture's base covers: a building's base sits just inside its tiles, so they show
 // round it; its towers may rise above (her, 17:20: "when we place it we place the base"). A banner's stand is smaller,
 // as in the game; a city small as in the game, its name under it.
-// The bear trap, walls and all, sits inside its 3x3 with the 3x3's edges showing; only its one tall tower rises above
-// (her, 17:15, 17:20, 17:33). 0.56 is the largest that fits (measured on its outline). (her, 15 Dec 17:15: no element
+// The bear trap's stone base fills its 3x3 as in the game, its walls rising (her in-game pictures, 17:37); the 3x3 glows
+// round it. She can set it exactly with the sliders. (her, 15 Dec 17:15: no element
 // overflows its squares).
-const baseFit = (picture: string) => picture.startsWith('map/banner') ? 0.6 : picture.startsWith('map/castle') ? 0.42 : picture === 'map/bear-trap' ? 0.56 : 0.9;
+const baseFit = (picture: string) => picture.startsWith('map/banner') ? 0.6 : picture.startsWith('map/castle') ? 0.3 : picture === 'map/bear-trap' ? 0.9 : 0.9;
 
 // The box a picture is drawn in so that its base sits in the middle of its tiles.
 // Her own placing of a picture in its tiles (her, 17:33: "a way for me to place it in the 3x3"): size, up/down and
@@ -226,6 +226,25 @@ function territoryOwners(items: PlacedElement[]): Map<string, string> {
   return owner;
 }
 
+// The edge of each alliance's territory, as the game draws it (her in-game pictures, 15 Dec 17:37): a light dashed line
+// along the outside of the zone, the inside only faintly tinted.
+function territoryEdges(owner: Map<string, string>, colour?: string): string {
+  const lines: string[] = [];
+  owner.forEach((allianceId, tile) => {
+    const [x, y] = tile.split(',').map(Number);
+    const sides: [number, number, [number, number], [number, number]][] = [
+      [x - 1, y, [x, y], [x, y + 1]], [x + 1, y, [x + 1, y], [x + 1, y + 1]],
+      [x, y - 1, [x, y], [x + 1, y]], [x, y + 1, [x, y + 1], [x + 1, y + 1]]];
+    sides.forEach(([nx, ny, from, to]) => {
+      if (owner.get(`${nx},${ny}`) === allianceId) return;
+      const [x1, y1] = at(...from), [x2, y2] = at(...to);
+      lines.push(`<line class="hm-territory-edge" x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}"` +
+        ` style="--tag-colour: ${colour ?? hooks?.allianceColour(allianceId) ?? '#8C96A8'}"/>`);
+    });
+  });
+  return lines.join('');
+}
+
 // The placed items: banners' territory first (each tile to the banner placed first), facilities' dark areas, then
 // every picture standing on its tiles, from the back to the front.
 function placedMarkup(items: PlacedElement[]): string {
@@ -234,7 +253,7 @@ function placedMarkup(items: PlacedElement[]): string {
   const territory = Array.from(owner.entries()).map(([tile, allianceId]) => {
     const [x, y] = tile.split(',').map(Number);
     return `<polygon class="hm-territory" points="${corners(x, y, 1)}" style="--tag-colour: ${hooks?.allianceColour(allianceId) ?? '#8C96A8'}"/>`;
-  }).join('');
+  }).join('') + territoryEdges(owner);
   const areas = ordered.filter(one => one.kind.startsWith('facility-')).map(one =>
     `<polygon class="hm-no-teleport" points="${corners(one.x - FACILITY_REACH, one.y - FACILITY_REACH, 3 + FACILITY_REACH * 2)}"/>`).join('');
   const pictures = ordered.map(one => {
@@ -249,7 +268,7 @@ function placedMarkup(items: PlacedElement[]): string {
     }
     // A bear trap's picture is smaller than its 3x3, so its tiles are marked under it (her, 17:15: "i should see the edges
     // of the 3x3").
-    const footprint = one.kind === 'bear-trap' ? `<polygon class="hm-footprint" points="${corners(one.x, one.y, size)}"/>` : '';
+    const footprint = one.kind === 'bear-trap' ? `<polygon class="hm-footprint" points="${corners(one.x, one.y, size)}" filter="url(#hm-glow)"/>` : '';
     return { depth: middleY, markup: footprint + outline + `<image class="hm-placed" data-placed="${escapeForPage(one.id)}" href="${imageUrl(pictureOf(one))}"` +
       ` ${box} preserveAspectRatio="xMidYMid meet"><title>${escapeForPage(labelOf(one))} · X:${one.x} Y:${one.y}</title></image>` };
   }).sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
@@ -377,11 +396,11 @@ function ghostMarkup(option: PlaceOption, x: number, y: number, ignoreId = ''): 
       if (tx < 0 || ty < 0 || tx >= SIDE || ty >= SIDE || owners.has(`${tx},${ty}`)) continue;
       reach += `<polygon class="hm-ghost-reach" points="${corners(tx, ty, 1)}"/>`;
     }
-    const zone = corners(x - from, y - from, side);
-    reach += `<clipPath id="hm-reach-clip"><polygon points="${zone}"/></clipPath>` +
-      `<filter id="hm-reach-glow" x="-0.2" y="-0.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="${(side * 0.06).toFixed(2)}"/></filter>` +
-      `<polygon class="hm-reach-glow" points="${zone}" clip-path="url(#hm-reach-clip)" filter="url(#hm-reach-glow)" style="stroke-width: ${(side * 0.22).toFixed(2)}"/>` +
-      `<polygon class="hm-reach-edge" points="${zone}"/>`;
+    const zone = new Map<string, string>();
+    for (let tx = x - from; tx < x - from + side; tx++) for (let ty = y - from; ty < y - from + side; ty++) {
+      if (tx >= 0 && ty >= 0 && tx < SIDE && ty < SIDE && !owners.has(`${tx},${ty}`)) zone.set(`${tx},${ty}`, 'new');
+    }
+    reach += territoryEdges(zone, '#9FD6FF');
   }
   const picture = option.picture ? `<image class="hm-ghost-picture" href="${imageUrl(option.picture)}" ${onItsBase(option.picture, x, y, option.size)} preserveAspectRatio="xMidYMid meet"/>` : '';
   return reach + tiles.join('') + picture;
@@ -745,7 +764,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
       `<title>${escapeForPage(city.tag ? `[${city.tag}]` : '')}${escapeForPage(city.name)} · X:${city.x} Y:${city.y}</title></image>`;
   }).join('') + '<g class="hm-city-names">' + sorted.map(city => {
     const [middleX, middleY] = at(city.x + 1, city.y + 1);
-    return `<text class="hm-city-name${allies.has(city.tag) ? ' ally' : ''}" x="${middleX.toFixed(2)}" y="${(middleY + 0.7).toFixed(2)}">${escapeForPage(city.name)}</text>`;
+    return `<text class="hm-city-name${allies.has(city.tag) ? ' ally' : ''}" x="${middleX.toFixed(2)}" y="${(middleY + 0.2).toFixed(2)}">${escapeForPage(city.name)}</text>`;
   }).join('') + '</g>';
   // Zoomed out, the alliances' names where most of their members are (her: "we should see names, not the castles").
   const names = Array.from(byTag.entries()).filter(([tag, members]) => tag && members.length >= 3).map(([tag, members]) => {
