@@ -176,8 +176,10 @@ export function battleBanner(parts: BattleBannerParts): string {
 // The player's name white when ours, red when the opponent's (her, 14 Dec 06:10-06:13).
 function battleMvpBand(detail: (key: string) => string, ourTag = ''): string {
   const mvp = writtenPlayer(detail('battle_mvp'), detail('battle_mvp_id'), detail('battle_mvp_avatar'));
+  // Whose MVP he was is the tag written then; the tag shown is where he is now.
+  const thenTag = /^\[([^\]]+)\]/.exec(detail('battle_mvp'))?.[1] ?? '';
   return mvp ? `<div class="fb-row sd-one-mvp"><b>MVP</b><span class="pic">${pictureOf(mvp.avatar, mvp.name)}</span>` +
-    `<span class="name${mvp.alliance && mvp.alliance.toUpperCase() !== ourTag.toUpperCase() ? ' theirs' : ''}">` +
+    `<span class="name${thenTag && thenTag.toUpperCase() !== ourTag.toUpperCase() ? ' theirs' : ''}">` +
     `${mvp.alliance ? `[${escapeForPage(mvp.alliance)}]` : ''}${escapeForPage(mvp.name)}</span></div>` : '';
 }
 
