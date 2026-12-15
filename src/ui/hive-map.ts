@@ -85,8 +85,17 @@ let openCategory = '';
 let chosen: PlaceOption | null = null;
 let selectedId = '';
 let moving = false;
+// A tile picked on the map before choosing what goes there (her, 16:15: click selects a 1x1 square, then a building).
+let pickedTile: [number, number] | null = null;
 let problem = '';
 const SIDE_KEY = 'hiveControlsRight';
+// Two views (her, 15 Dec 16:15): Now, the castles where they are in the game; Plan, where the territory is rebuilt.
+// Banners, HQs and traps belong to the view they are placed on; resources and facilities ('both') show on both.
+const VIEW_KEY = 'hiveView';
+function viewIsPlan(): boolean {
+  try { return window.localStorage.getItem(VIEW_KEY) === 'plan'; } catch { return false; }
+}
+const inThisView = (item: PlacedElement) => item.map === 'both' || item.map === (viewIsPlan() ? 'plan' : 'current');
 function controlsRight(): boolean {
   try { return window.localStorage.getItem(SIDE_KEY) === 'yes'; } catch { return false; }
 }
@@ -176,7 +185,8 @@ function placedMarkup(items: PlacedElement[]): string {
       ` x="${(middleX - width / 2).toFixed(2)}" y="${(bottom - height).toFixed(2)}" width="${width.toFixed(2)}" height="${height.toFixed(2)}"` +
       ` preserveAspectRatio="xMidYMax meet"><title>${escapeForPage(optionOf(one)?.label ?? one.kind)}${one.kind === 'hq' ? ' HQ' : one.kind === 'bear-trap' ? ' bear trap' : ''} · X:${one.x} Y:${one.y}</title></image>` };
   }).sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
-  return territory + areas + pictures;
+  const picked = pickedTile ? `<polygon class="hm-picked" points="${corners(pickedTile[0], pickedTile[1], 1)}"/>` : '';
+  return territory + areas + pictures + picked;
 }
 
 // An item's picture in the panel; one with no picture yet (the HQs) is its tiles in the alliance's colour.
@@ -204,7 +214,8 @@ function panelMarkup(): string {
     `<label>X <input type="number" min="0" max="1199" class="hm-x" value="${x}"></label>` +
     `<label>Y <input type="number" min="0" max="1199" class="hm-y" value="${y}"></label>` +
     `<button type="button" class="edit-button" data-hm-action="${action}"><span><span class="words">${words}</span></span></button></div>`;
-  const choosing = chosen ? `<p class="hm-hint">Tap a tile on the map, or give its X and Y.</p>${where('', '', 'place', 'Place')}` : '';
+  const choosing = chosen ? `<p class="hm-hint">Tap a tile on the map, or give its X and Y.</p>${where('', '', 'place', 'Place')}`
+    : pickedTile ? `<p class="hm-hint">X:${pickedTile[0]} Y:${pickedTile[1]}. Pick what goes here.</p>` : '';
   const item = placed?.find(one => one.id === selectedId);
   const selected = item ? `<div class="hm-selected-item">${pictureMarkup(pictureOf(item), item.allianceId ?? undefined)}<span>${escapeForPage(optionOf(item)?.label ?? item.kind)}</span></div>` +
     (hooks?.canPlace(item.allianceId) ? where(String(item.x), String(item.y), 'move', 'Move') +
@@ -213,7 +224,9 @@ function panelMarkup(): string {
   // Which side the controls are on, the person's own choice (kept in this browser).
   const sideButton = `<button type="button" class="hm-side" data-hm-action="side" title="${controlsRight() ? 'Controls on the left' : 'Controls on the right'}">` +
     `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${controlsRight() ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
-  return `<aside class="hm-elements"><div class="hm-panel-head"><h3 class="part-title">Elements</h3>${sideButton}</div>${categories}${options}${choosing}${selected}` +
+  const views = `<div class="hm-views"><button type="button" class="hm-view${viewIsPlan() ? '' : ' open'}" data-hm-action="view-now">Now</button>` +
+    `<button type="button" class="hm-view${viewIsPlan() ? ' open' : ''}" data-hm-action="view-plan">Plan</button></div>`;
+  return `<aside class="hm-elements"><div class="hm-panel-head"><h3 class="part-title">Elements</h3>${sideButton}</div>${views}${categories}${options}${choosing}${selected}` +
     (problem ? `<p class="hm-problem">${escapeForPage(problem)}</p>` : '') + '</aside>';
 }
 
@@ -243,7 +256,7 @@ async function place(x: number, y: number): Promise<void> {
   const refused = whyNotHere(option.kind, x, y);
   if (refused) { problem = refused; hooks.redraw(); return; }
   try {
-    const item = await placeMapElement(hooks.stateNumber, { kind: option.kind, x, y, allianceId: option.allianceId ?? null, map: option.map });
+    const item = await placeMapElement(hooks.stateNumber, { kind: option.kind, x, y, allianceId: option.allianceId ?? null, map: option.map === 'both' ? 'both' : viewIsPlan() ? 'plan' : 'current' });
     placed = [...(placed ?? []), item];
     selectedId = item.id;
     chosen = null;
@@ -295,9 +308,17 @@ function watchClicks(): void {
     const option = target.closest<HTMLButtonElement>('[data-hm-option]');
     if (option && !option.disabled) {
       const picked = CATEGORIES.find(one => one.id === openCategory)?.options[Number(option.dataset.hmOption)] ?? null;
-      chosen = chosen && picked && chosen.kind === picked.kind && chosen.allianceId === picked.allianceId ? null : picked;
       selectedId = '';
       moving = false;
+      // A tile already picked: the building goes there at once.
+      if (pickedTile && picked) {
+        chosen = picked;
+        const [x, y] = pickedTile;
+        pickedTile = null;
+        void place(x, y);
+        return;
+      }
+      chosen = chosen && picked && chosen.kind === picked.kind && chosen.allianceId === picked.allianceId ? null : picked;
       hooks?.redraw();
       return;
     }
@@ -309,6 +330,13 @@ function watchClicks(): void {
       return;
     }
     if (action === 'move-tap') { moving = !moving; hooks?.redraw(); return; }
+    if (action === 'view-now' || action === 'view-plan') {
+      try { window.localStorage.setItem(VIEW_KEY, action === 'view-plan' ? 'plan' : 'now'); } catch { /* this view only */ }
+      selectedId = '';
+      moving = false;
+      hooks?.redraw();
+      return;
+    }
     if (action === 'side') {
       try { window.localStorage.setItem(SIDE_KEY, controlsRight() ? 'no' : 'yes'); } catch { /* kept for this view only */ }
       hooks?.redraw();
@@ -335,7 +363,13 @@ function watchClicks(): void {
     if (!tile) return;
     if (chosen) void place(...tile);
     else if (moving) void move(...tile);
-    else if (selectedId) { selectedId = ''; hooks?.redraw(); }
+    else {
+      // No building chosen yet: the tap picks the tile (tap it again to let it go).
+      selectedId = '';
+      pickedTile = pickedTile && pickedTile[0] === tile[0] && pickedTile[1] === tile[1] ? null : tile;
+      problem = '';
+      hooks?.redraw();
+    }
   });
 }
 
@@ -400,7 +434,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
     // The tiles' lines, only noticed when zoomed in: one line every tile along both edges of the diamond.
     `<defs><pattern id="hm-tiles" patternUnits="userSpaceOnUse" width="1" height="1"><path d="M1 0 L0 0 L0 1" class="hm-tile"/></pattern></defs>` +
     `<polygon points="0,0 ${SIDE},0 ${SIDE},${SIDE} 0,${SIDE}" fill="url(#hm-tiles)" transform="matrix(${HALF_WIDTH} ${-HALF_HEIGHT} ${-HALF_WIDTH} ${-HALF_HEIGHT} 0 0)"/>` +
-    castleMarkup() + placedMarkup(placed ?? []) + cityShapes + names + '</svg>';
+    castleMarkup() + placedMarkup((placed ?? []).filter(inThisView)) + (viewIsPlan() ? '' : cityShapes) + names + '</svg>';
   const panel = panelMarkup();
   return `<div class="work-page hive-page${chosen || moving ? ' placing' : ''}${controlsRight() ? ' controls-right' : ''}"><div class="hm-card">${map}</div>${panel}</div>`;
 }
