@@ -181,3 +181,5 @@ Mistakes: 50
 100. 15 Dec 19:28: said mountains and lakes had to wait for pictures instead of putting a stand-in.
 101. 15 Dec 20:17: listed the Advanced Wild Mark and Gen 12 hero shards as unknown though the site has their pictures; and said the Chief Chest and 1h Healing Speedup pictures were missing.
 102. 15 Dec 20:20: poured the research, findings and the whole flow into one huge message instead of a short one she can follow.
+103. 15 Dec 20:20: poured the research, findings and the whole flow into one huge message instead of a short one she can follow.
+104. 15 Dec 20:30: part 1 of the flow in unclear words she could not follow ("pointer", "30 tiles", the phone line); did not use the map edges to show where the bar can go.

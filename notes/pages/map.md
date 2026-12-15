@@ -39,6 +39,15 @@
 - Her next step (19:49): a new chat that redoes the research on the best map UIs, goes through the UI, and writes the
   whole user flow with no loose ends before building.
 
+- Her answers on part 1 of the flow (15 Dec 20:30):
+  - The elements bar can sit on any edge of the map: left, right, top or bottom, and she moves it. While it is moved,
+    the edges it can go to are shown ("move the toolbars here or here").
+  - X Y needs a place to tap for everyone, also for those who cannot place.
+  - Shift + wheel moves sideways too, for those without a side wheel (replaces "Shift nothing").
+  - Zoom down to one tile is too close (how close: asked).
+  - Zoomed out: the alliances' territory with their names, the facilities and the forts. Facilities we hold have a
+    blue tint; others take the colour of the alliance holding them, when it has one.
+
 ## The Hive map user flow (draft 15 Dec 20:40, waiting for her okay; nothing built from it yet)
 
 Her words are the spec above. Lines marked (proposed) are Claude's fill-ins from the research; they are built only
