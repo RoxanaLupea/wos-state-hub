@@ -1,13 +1,13 @@
 // The Hive map (her, 15 Dec 13:15-13:43, notes/pages/map.md): the whole state, 1200 by 1200 tiles, drawn as the game
 // draws it, a diamond with tile 0,0 at the bottom point and the tiles at the game's angle (1.56 wide to 1 high). It
-// moves like any map (map-pan-zoom.ts) and opens on the alliance's area: where most of its members' cities are. For
-// now it shows the current positions from the game data; the elements at the side (HQ, banners, traps, cities, water,
-// mountains, mills) are dragged onto it once their places can be saved.
+// moves like any map (map-pan-zoom.ts) and opens on the alliance's area: where most of its members' cities are. It
+// shows the current positions from the game data, Sunfire Castle, and the items placed from the panel (map_elements).
 import './hive-map.css';
 import { escapeForPage } from './escape.ts';
 import { TILE_WIDTH_TO_HEIGHT } from './battle-map.ts';
 import { startMapView } from './map-pan-zoom.ts';
 import { imageUrl } from './event-icon.ts';
+import { type PlacedElement, readMapElements, placeMapElement, moveMapElement, removeMapElement } from '../data/map-elements.ts';
 
 export interface MapCity { id: string; name: string; tag: string; x: number; y: number }
 
@@ -22,27 +22,51 @@ const MAP_KEY = 'hive-map';
 const GROUND_W = +(1190 / 115 * TILE_WIDTH_TO_HEIGHT).toFixed(3), GROUND_H = +(GROUND_W * 2576 / 1190).toFixed(3);
 const BASE = { x: -SIDE * HALF_WIDTH, y: -SIDE, width: SIDE * TILE_WIDTH_TO_HEIGHT, height: SIDE };
 
-// The elements to place: her pictures (public/images/map, 15 Dec), each with its size in tiles where she gave it.
-// Banners belong to an alliance; one is shown per alliance she sent a banner for.
-interface MapElement { id: string; picture: string; label: string; size?: number }
-const ELEMENT_GROUPS: [string, MapElement[]][] = [
-  ['Banners', [
-    { id: 'banner-dvl-yellow', picture: 'map/banner-dvl-yellow', label: 'DVL', size: 1 },
-    { id: 'banner-dvl-red', picture: 'map/banner-dvl-red', label: 'dvl', size: 1 },
-    { id: 'banner-gal', picture: 'map/banner-gal', label: 'GAL', size: 1 }
-  ]],
-  ['Alliance resources', [
-    { id: 'alliance-coal-mine', picture: 'map/alliance-coal-mine', label: 'Coal', size: 2 },
-    { id: 'alliance-woodmill', picture: 'map/alliance-woodmill', label: 'Wood', size: 2 },
-    { id: 'alliance-farm', picture: 'map/alliance-farm', label: 'Food', size: 2 },
-    { id: 'alliance-iron-mine', picture: 'map/alliance-iron-mine', label: 'Iron', size: 2 }
-  ]],
-  ['Facilities', [1, 2, 3, 4].map(level => ({ id: `facility-${level}`, picture: `map/facility-${level}`, label: `Lv. ${level}`, size: 3 }))],
-  ['Forts', [
-    { id: 'fortress', picture: 'map/fortress', label: 'Fortress' },
-    { id: 'stronghold', picture: 'map/stronghold', label: 'Stronghold' }
-  ]]
+// The items to place (her, 15 Dec 15:32): one entry per category; picking a category shows which ones it holds, and
+// picking one of those places it. Her pictures (public/images/map); sizes in tiles as she gave them. Forts are left
+// out until their size is known.
+interface PlaceOption { kind: string; picture: string; label: string; size: number; allianceId?: string; map: string }
+interface Category { id: string; label: string; picture: string; options: PlaceOption[] }
+// A banner belongs to an alliance: one option per alliance she sent a banner for. Saved as kind 'banner' with the alliance.
+const BANNER_PICTURES: Record<string, string> = { dvl: 'map/banner-dvl-yellow', 'dvl-academy': 'map/banner-dvl-red', gal: 'map/banner-gal' };
+const CATEGORIES: Category[] = [
+  { id: 'banners', label: 'Banners', picture: 'map/banner-dvl-yellow', options: [
+    { kind: 'banner', picture: BANNER_PICTURES.dvl, label: 'DVL', size: 1, allianceId: 'dvl', map: 'current' },
+    { kind: 'banner', picture: BANNER_PICTURES['dvl-academy'], label: 'dvl', size: 1, allianceId: 'dvl-academy', map: 'current' },
+    { kind: 'banner', picture: BANNER_PICTURES.gal, label: 'GAL', size: 1, allianceId: 'gal', map: 'current' }
+  ] },
+  { id: 'resources', label: 'Alliance resources', picture: 'map/alliance-coal-mine', options: [
+    { kind: 'alliance-coal-mine', picture: 'map/alliance-coal-mine', label: 'Coal', size: 2, map: 'both' },
+    { kind: 'alliance-woodmill', picture: 'map/alliance-woodmill', label: 'Wood', size: 2, map: 'both' },
+    { kind: 'alliance-farm', picture: 'map/alliance-farm', label: 'Food', size: 2, map: 'both' },
+    { kind: 'alliance-iron-mine', picture: 'map/alliance-iron-mine', label: 'Iron', size: 2, map: 'both' }
+  ] },
+  { id: 'facilities', label: 'Facilities', picture: 'map/facility-1',
+    options: [1, 2, 3, 4].map(level => ({ kind: `facility-${level}`, picture: `map/facility-${level}`, label: `Lv. ${level}`, size: 3, map: 'both' })) }
 ];
+const optionOf = (item: PlacedElement): PlaceOption | undefined => CATEGORIES.flatMap(one => one.options)
+  .find(one => one.kind === item.kind && (item.kind !== 'banner' || one.allianceId === item.allianceId));
+const pictureOf = (item: PlacedElement): string => item.kind === 'banner' ? BANNER_PICTURES[item.allianceId ?? ''] ?? 'map/banner-dvl-yellow' : `map/${item.kind}`;
+// A banner's territory: 7x7 centred on it; a facility's no-teleport area: 15x15 with the facility in the middle.
+const BANNER_REACH = 3;
+const FACILITY_REACH = 6;
+
+// What the page needs from the rest of the site, given on every draw.
+export interface HiveHooks {
+  stateNumber: number;
+  redraw: () => void;
+  // Whether the signed-in person may place, move or remove an item of this alliance (null: no alliance).
+  canPlace: (allianceId: string | null) => boolean;
+  allianceColour: (allianceId: string) => string;
+}
+let hooks: HiveHooks | null = null;
+let placed: PlacedElement[] | null = null;
+let placedAsked = false;
+let openCategory = '';
+let chosen: PlaceOption | null = null;
+let selectedId = '';
+let moving = false;
+let problem = '';
 
 // Sunfire Castle as the game has it (her screenshots, 15 Dec 15:19; bottom corners): the castle at X:597 Y:597, the
 // Southwing Turret at X:594 Y:594, the red zone (Relic) from X:586 Y:586, the grey area (Ruins) out to X:554 Y:554,
@@ -78,13 +102,183 @@ function castleMarkup(): string {
     buildings.sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
 }
 
+// The placed items: banners' territory first (each tile to the banner placed first), facilities' dark areas, then
+// every picture standing on its tiles, from the back to the front.
+function placedMarkup(items: PlacedElement[]): string {
+  const ordered = [...items].sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  const owner = new Map<string, string>();
+  for (const banner of ordered.filter(one => one.kind === 'banner' && one.allianceId)) {
+    for (let x = banner.x - BANNER_REACH; x <= banner.x + BANNER_REACH; x++) {
+      for (let y = banner.y - BANNER_REACH; y <= banner.y + BANNER_REACH; y++) {
+        if (x < 0 || y < 0 || x >= SIDE || y >= SIDE || owner.has(`${x},${y}`)) continue;
+        owner.set(`${x},${y}`, banner.allianceId as string);
+      }
+    }
+  }
+  const territory = Array.from(owner.entries()).map(([tile, allianceId]) => {
+    const [x, y] = tile.split(',').map(Number);
+    return `<polygon class="hm-territory" points="${corners(x, y, 1)}" style="--tag-colour: ${hooks?.allianceColour(allianceId) ?? '#8C96A8'}"/>`;
+  }).join('');
+  const areas = ordered.filter(one => one.kind.startsWith('facility-')).map(one =>
+    `<polygon class="hm-no-teleport" points="${corners(one.x - FACILITY_REACH, one.y - FACILITY_REACH, 3 + FACILITY_REACH * 2)}"/>`).join('');
+  const pictures = ordered.map(one => {
+    const size = optionOf(one)?.size ?? 1;
+    const [middleX, middleY] = at(one.x + size / 2, one.y + size / 2);
+    // The picture's box: as wide as the footprint, standing on its bottom point, the picture kept whole inside it.
+    const width = size * TILE_WIDTH_TO_HEIGHT * (one.kind === 'banner' ? 1.6 : 1.1), height = width * 1.4;
+    const bottom = middleY + size * HALF_HEIGHT;
+    const outline = one.id === selectedId ? `<polygon class="hm-selected" points="${corners(one.x, one.y, size)}"/>` : '';
+    return { depth: middleY, markup: outline + `<image class="hm-placed" data-placed="${escapeForPage(one.id)}" href="${imageUrl(pictureOf(one))}"` +
+      ` x="${(middleX - width / 2).toFixed(2)}" y="${(bottom - height).toFixed(2)}" width="${width.toFixed(2)}" height="${height.toFixed(2)}"` +
+      ` preserveAspectRatio="xMidYMax meet"><title>${escapeForPage(optionOf(one)?.label ?? one.kind)} · X:${one.x} Y:${one.y}</title></image>` };
+  }).sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
+  return territory + areas + pictures;
+}
+
+// The panel: the categories; the open one's items; the chosen item's place (tap a tile, or type X and Y); a placed
+// item's own place and removal.
+function panelMarkup(): string {
+  const categories = '<div class="hm-categories">' + CATEGORIES.map(one =>
+    `<button type="button" class="hm-element${one.id === openCategory ? ' open' : ''}" data-hm-category="${one.id}" title="${escapeForPage(one.label)}">` +
+    `<img src="${imageUrl(one.picture)}" alt="" draggable="false"><small>${escapeForPage(one.label)}</small></button>`).join('') + '</div>';
+  const category = CATEGORIES.find(one => one.id === openCategory);
+  const options = category ? '<div class="hm-options">' + category.options.map((one, index) => {
+    const allowed = hooks?.canPlace(one.allianceId ?? null) ?? false;
+    const isChosen = chosen?.kind === one.kind && chosen?.allianceId === one.allianceId;
+    return `<button type="button" class="hm-element${isChosen ? ' open' : ''}" data-hm-option="${index}"${allowed ? '' : ' disabled'}` +
+      ` title="${escapeForPage(one.label)} · ${one.size}×${one.size}"><img src="${imageUrl(one.picture)}" alt="" draggable="false">` +
+      `<small>${escapeForPage(one.label)}</small></button>`;
+  }).join('') + '</div>' : '';
+  const where = (x: string, y: string, action: string, words: string) => '<div class="hm-where">' +
+    `<label>X <input type="number" min="0" max="1199" class="hm-x" value="${x}"></label>` +
+    `<label>Y <input type="number" min="0" max="1199" class="hm-y" value="${y}"></label>` +
+    `<button type="button" class="edit-button" data-hm-action="${action}"><span><span class="words">${words}</span></span></button></div>`;
+  const choosing = chosen ? `<p class="hm-hint">Tap a tile on the map, or give its X and Y.</p>${where('', '', 'place', 'Place')}` : '';
+  const item = placed?.find(one => one.id === selectedId);
+  const selected = item ? `<div class="hm-selected-item"><img src="${imageUrl(pictureOf(item))}" alt=""><span>${escapeForPage(optionOf(item)?.label ?? item.kind)}</span></div>` +
+    (hooks?.canPlace(item.allianceId) ? where(String(item.x), String(item.y), 'move', 'Move') +
+      `<div class="hm-where"><button type="button" class="edit-button${moving ? ' open' : ''}" data-hm-action="move-tap"><span><span class="words">${moving ? 'Tap the new tile' : 'Move by tapping'}</span></span></button>` +
+      '<button type="button" class="edit-button" data-hm-action="remove"><span><span class="words">Remove</span></span></button></div>' : '') : '';
+  return `<aside class="hm-elements"><h3 class="part-title">Elements</h3>${categories}${options}${choosing}${selected}` +
+    (problem ? `<p class="hm-problem">${escapeForPage(problem)}</p>` : '') + '</aside>';
+}
+
+// The tile under a point of the screen: the drawing's point turned back into the game's x and y.
+function tileAt(map: SVGSVGElement, clientX: number, clientY: number): [number, number] | null {
+  const matrix = map.getScreenCTM();
+  if (!matrix) return null;
+  const point = new DOMPoint(clientX, clientY).matrixTransform(matrix.inverse());
+  const across = point.x / HALF_WIDTH, up = -point.y / HALF_HEIGHT;
+  const x = Math.floor((up + across) / 2), y = Math.floor((up - across) / 2);
+  return x >= 0 && y >= 0 && x < SIDE && y < SIDE ? [x, y] : null;
+}
+
+async function place(x: number, y: number): Promise<void> {
+  if (!hooks || !chosen) return;
+  const option = chosen;
+  try {
+    const item = await placeMapElement(hooks.stateNumber, { kind: option.kind, x, y, allianceId: option.allianceId ?? null, map: option.map });
+    placed = [...(placed ?? []), item];
+    selectedId = item.id;
+    chosen = null;
+    problem = '';
+  } catch (error) {
+    problem = `Not placed: ${(error as Error).message}`;
+  }
+  hooks.redraw();
+}
+
+async function move(x: number, y: number): Promise<void> {
+  const item = placed?.find(one => one.id === selectedId);
+  if (!hooks || !item) return;
+  try {
+    await moveMapElement(item.id, x, y);
+    item.x = x;
+    item.y = y;
+    problem = '';
+  } catch (error) {
+    problem = `Not moved: ${(error as Error).message}`;
+  }
+  moving = false;
+  hooks.redraw();
+}
+
+function typedTile(from: Element): [number, number] | null {
+  const box = from.closest('.hm-elements');
+  const x = Number((box?.querySelector('.hm-where .hm-x') as HTMLInputElement | null)?.value);
+  const y = Number((box?.querySelector('.hm-where .hm-y') as HTMLInputElement | null)?.value);
+  return Number.isInteger(x) && Number.isInteger(y) && x >= 0 && y >= 0 && x < SIDE && y < SIDE ? [x, y] : null;
+}
+
+let watching = false;
+function watchClicks(): void {
+  if (watching) return;
+  watching = true;
+  document.addEventListener('click', event => {
+    const target = event.target as Element | null;
+    if (!target?.closest?.('.hive-page')) return;
+    const category = target.closest<HTMLElement>('[data-hm-category]');
+    if (category) {
+      openCategory = openCategory === category.dataset.hmCategory ? '' : category.dataset.hmCategory ?? '';
+      chosen = null;
+      hooks?.redraw();
+      return;
+    }
+    const option = target.closest<HTMLButtonElement>('[data-hm-option]');
+    if (option && !option.disabled) {
+      const picked = CATEGORIES.find(one => one.id === openCategory)?.options[Number(option.dataset.hmOption)] ?? null;
+      chosen = chosen && picked && chosen.kind === picked.kind && chosen.allianceId === picked.allianceId ? null : picked;
+      selectedId = '';
+      moving = false;
+      hooks?.redraw();
+      return;
+    }
+    const action = target.closest<HTMLElement>('[data-hm-action]')?.dataset.hmAction;
+    if (action === 'place' || action === 'move') {
+      const tile = typedTile(target);
+      if (!tile) { problem = 'X and Y are whole numbers from 0 to 1199.'; hooks?.redraw(); return; }
+      void (action === 'place' ? place(...tile) : move(...tile));
+      return;
+    }
+    if (action === 'move-tap') { moving = !moving; hooks?.redraw(); return; }
+    if (action === 'remove') {
+      const id = selectedId;
+      removeMapElement(id).then(() => {
+        placed = (placed ?? []).filter(one => one.id !== id);
+        selectedId = '';
+        problem = '';
+      }).catch(error => { problem = `Not removed: ${(error as Error).message}`; }).finally(() => hooks?.redraw());
+      return;
+    }
+    const map = target.closest<SVGSVGElement>('svg.hm-map');
+    if (!map) return;
+    const placedId = (target as Element).getAttribute?.('data-placed');
+    if (placedId && !chosen && !moving) {
+      selectedId = selectedId === placedId ? '' : placedId;
+      hooks?.redraw();
+      return;
+    }
+    const tile = tileAt(map, (event as MouseEvent).clientX, (event as MouseEvent).clientY);
+    if (!tile) return;
+    if (chosen) void place(...tile);
+    else if (moving) void move(...tile);
+    else if (selectedId) { selectedId = ''; hooks?.redraw(); }
+  });
+}
+
 // The middle of an alliance's members (the median of their x and of their y), so a few far cities do not pull it.
 function middleOf(cities: MapCity[]): [number, number] {
   const middle = (values: number[]) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
   return [middle(cities.map(one => one.x)), middle(cities.map(one => one.y))];
 }
 
-export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: (tag: string) => string): string {
+export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: (tag: string) => string, given: HiveHooks): string {
+  hooks = given;
+  watchClicks();
+  if (!placedAsked) {
+    placedAsked = true;
+    readMapElements(given.stateNumber).then(rows => { placed = rows; hooks?.redraw(); }).catch(() => { placedAsked = false; });
+  }
   if (!cities) return '<div class="work-page hive-page"><p class="empty">Reading the state\'s cities.</p></div>';
   const byTag = new Map<string, MapCity[]>();
   // Tags as the game writes them: DVL and dvl are two alliances.
@@ -119,12 +313,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
     // The tiles' lines, only noticed when zoomed in: one line every tile along both edges of the diamond.
     `<defs><pattern id="hm-tiles" patternUnits="userSpaceOnUse" width="1" height="1"><path d="M1 0 L0 0 L0 1" class="hm-tile"/></pattern></defs>` +
     `<polygon points="0,0 ${SIDE},0 ${SIDE},${SIDE} 0,${SIDE}" fill="url(#hm-tiles)" transform="matrix(${HALF_WIDTH} ${-HALF_HEIGHT} ${-HALF_WIDTH} ${-HALF_HEIGHT} 0 0)"/>` +
-    castleMarkup() + cityShapes + names + '</svg>';
-  const panel = '<aside class="hm-elements"><h3 class="part-title">Elements</h3>' +
-    ELEMENT_GROUPS.map(([group, elements]) => `<div class="hm-group"><h4>${escapeForPage(group)}</h4><div class="hm-group-items">` +
-      elements.map(one => `<button type="button" class="hm-element" data-element="${one.id}" title="${escapeForPage(one.label)}${one.size ? ` · ${one.size}×${one.size}` : ''}">` +
-        `<img src="${imageUrl(one.picture)}" alt="" draggable="false"><small>${escapeForPage(one.label)}</small></button>`).join('') +
-      '</div></div>').join('') +
-    '</aside>';
-  return `<div class="work-page hive-page"><div class="hm-card">${map}</div>${panel}</div>`;
+    castleMarkup() + placedMarkup(placed ?? []) + cityShapes + names + '</svg>';
+  const panel = panelMarkup();
+  return `<div class="work-page hive-page${chosen || moving ? ' placing' : ''}"><div class="hm-card">${map}</div>${panel}</div>`;
 }

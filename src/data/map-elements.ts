@@ -1,0 +1,45 @@
+// The Hive map's placed items (supabase/map-elements.sql): banners, alliance resources, facilities, placed on the
+// state map by admins and alliance leaders. x and y are the item's bottom tile, as the game gives coordinates.
+import { database } from './database.ts';
+
+export interface PlacedElement {
+  id: string;
+  map: string;
+  kind: string;
+  x: number;
+  y: number;
+  allianceId: string | null;
+  createdAt: string;
+}
+
+function placedOf(row: Record<string, unknown>): PlacedElement {
+  return {
+    id: String(row.id), map: String(row.map ?? 'current'), kind: String(row.kind ?? ''), x: Number(row.x), y: Number(row.y),
+    allianceId: row.alliance_id ? String(row.alliance_id) : null, createdAt: String(row.created_at ?? '')
+  };
+}
+
+export async function readMapElements(stateNumber: number): Promise<PlacedElement[]> {
+  const { data, error } = await database().from('map_elements')
+    .select('id, map, kind, x, y, alliance_id, created_at').eq('state_number', stateNumber);
+  if (error) throw new Error(error.message);
+  return ((data ?? []) as Record<string, unknown>[]).map(placedOf);
+}
+
+export async function placeMapElement(stateNumber: number, item: { kind: string; x: number; y: number; allianceId: string | null; map: string }): Promise<PlacedElement> {
+  const { data, error } = await database().from('map_elements')
+    .insert({ state_number: stateNumber, kind: item.kind, x: item.x, y: item.y, alliance_id: item.allianceId, map: item.map })
+    .select('id, map, kind, x, y, alliance_id, created_at').single();
+  if (error) throw new Error(error.message);
+  return placedOf(data as Record<string, unknown>);
+}
+
+export async function moveMapElement(id: string, x: number, y: number): Promise<void> {
+  const { error } = await database().from('map_elements').update({ x, y }).eq('id', id);
+  if (error) throw new Error(error.message);
+}
+
+export async function removeMapElement(id: string): Promise<void> {
+  const { error } = await database().from('map_elements').delete().eq('id', id);
+  if (error) throw new Error(error.message);
+}

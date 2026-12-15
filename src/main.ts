@@ -2351,7 +2351,19 @@ function workingPageMarkup(openPage: string, subPage: string): string {
       const alliance = alliances.find(one => one.tag === tag) ?? alliances.find(one => one.tag.toUpperCase() === tag.toUpperCase());
       return alliance?.accentColor || alliance?.baseColor || '#8C96A8';
     };
-    return hiveMapPage(mapCities, ourTag, colourOf);
+    // Who may place an item: admins and alliance leaders; an alliance's items its own leaders or those of its main
+    // alliance (an academy, a connected alliance), as the database allows (supabase/map-elements.sql).
+    const canPlace = (allianceId: string | null) => {
+      if (isAdmin(person)) return true;
+      if (!allianceId) return switchesEvents(person);
+      const alliance = allianceById(allianceId);
+      return leadsAlliance(person, allianceId) || [alliance?.mainAllianceId, alliance?.connectedToId].some(id => !!id && leadsAlliance(person, id));
+    };
+    const allianceColour = (allianceId: string) => {
+      const alliance = allianceById(allianceId);
+      return alliance?.accentColor || alliance?.baseColor || '#8C96A8';
+    };
+    return hiveMapPage(mapCities, ourTag, colourOf, { stateNumber: Number(STATE_NUMBER), redraw: draw, canPlace, allianceColour });
   }
   if (key === 'alliance|results') fillResultPictures();
   if (key === 'alliance|results') return allianceResultsPage(workContext(), Number(STATE_NUMBER), view.filtersOpen, view.resultHistory);
