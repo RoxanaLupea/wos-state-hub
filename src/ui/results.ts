@@ -869,7 +869,7 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
     `<div class="latest-panel${opensHistory ? ' opens-history' : ''}" style="--event-colour:${escapeForPage(eventTypeColor(eventTypeId))}"` +
     (opensHistory ? ` data-result-history="${escapeForPage(eventTypeId)}" role="button" tabindex="0"` +
       ` aria-label="${escapeForPage(eventTypeName(eventTypeId))} history"` : '') + `>${head(eventTypeId, title, beside, opensHistory, withBadge)}${body}</div>`;
-  const RESULT_PANEL_EVENTS = ['foundry', 'showdown', 'winter-siege', 'alliance-championship'];
+  const RESULT_PANEL_EVENTS = ['foundry', 'canyon', 'showdown', 'winter-siege', 'alliance-championship'];
   let latest: string;
   if (historyOf && RESULT_PANEL_EVENTS.includes(historyOf)) {
     // One event's history: every saved result, newest first, as the same panels laid out the same way, each titled by
