@@ -28,6 +28,28 @@ const ELEMENTS: [string, string][] = [
   ['Hunting trap', '3×3'], ['City', '2×2']
 ];
 
+// Sunfire Castle and its turrets, laid out as the SvS castle map draws them (battle-map.ts: 2x2 spots, the castle's
+// square 6 spots across with a turret on each corner and the castle on the middle 4), centred on the state's middle; the
+// castle in her screenshot is at X:599 Y:599 (notes/events/svs.md). The square is dark: no one teleports there.
+const CASTLE_SQUARE = { x: 594, y: 594, size: 12 };
+const TURRETS = [[594, 594], [594, 604], [604, 594], [604, 604]];
+const CASTLE = { x: 596, y: 596, size: 8 };
+// A picture standing on its footprint as on the castle map: its base fits the footprint's diamond, centred on it.
+function standing(x: number, y: number, size: number, picture: string, heightToWidth: number, fit: number): { depth: number; markup: string } {
+  const [middleX, middleY] = at(x + size / 2, y + size / 2);
+  const width = size * TILE_WIDTH_TO_HEIGHT * fit, height = width * heightToWidth;
+  const bottom = middleY + width / TILE_WIDTH_TO_HEIGHT / 2;
+  return { depth: middleY, markup: `<image href="${imageUrl(picture)}" x="${(middleX - width / 2).toFixed(2)}" y="${(bottom - height).toFixed(2)}"` +
+    ` width="${width.toFixed(2)}" height="${height.toFixed(2)}" pointer-events="none"/>` };
+}
+function castleMarkup(): string {
+  const buildings = TURRETS.map(([x, y]) => standing(x, y, 2, 'map/turret', 640 / 553, 0.55));
+  buildings.push(standing(CASTLE.x, CASTLE.y, CASTLE.size, 'map/sunfire-castle', 1024 / 991, 0.5));
+  // From the back (top of the map) to the front, so the nearer ones stand in front.
+  return `<polygon class="hm-no-teleport" points="${corners(CASTLE_SQUARE.x, CASTLE_SQUARE.y, CASTLE_SQUARE.size)}"/>` +
+    buildings.sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
+}
+
 // The middle of an alliance's members (the median of their x and of their y), so a few far cities do not pull it.
 function middleOf(cities: MapCity[]): [number, number] {
   const middle = (values: number[]) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
@@ -69,7 +91,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
     // The tiles' lines, only noticed when zoomed in: one line every tile along both edges of the diamond.
     `<defs><pattern id="hm-tiles" patternUnits="userSpaceOnUse" width="1" height="1"><path d="M1 0 L0 0 L0 1" class="hm-tile"/></pattern></defs>` +
     `<polygon points="0,0 ${SIDE},0 ${SIDE},${SIDE} 0,${SIDE}" fill="url(#hm-tiles)" transform="matrix(${HALF_WIDTH} ${-HALF_HEIGHT} ${-HALF_WIDTH} ${-HALF_HEIGHT} 0 0)"/>` +
-    cityShapes + names + '</svg>';
+    castleMarkup() + cityShapes + names + '</svg>';
   const panel = '<aside class="hm-elements"><h3 class="part-title">Elements</h3>' +
     ELEMENTS.map(([name, size]) => `<div class="hm-element"><b>${escapeForPage(name)}</b>${size ? `<small>${escapeForPage(size)}</small>` : ''}</div>`).join('') +
     '</aside>';
