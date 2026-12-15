@@ -163,8 +163,10 @@ function placedMarkup(items: PlacedElement[]): string {
     const size = optionOf(one)?.size ?? 1;
     const [middleX, middleY] = at(one.x + size / 2, one.y + size / 2);
     // The picture's box: as wide as the footprint, standing on its bottom point, the picture kept whole inside it.
-    const width = size * TILE_WIDTH_TO_HEIGHT * (one.kind === 'banner' ? 1.6 : 1.1), height = width * 1.4;
-    const bottom = middleY + size * HALF_HEIGHT;
+    // As the game draws them (her, 16:12: the graphic does not fill all its area): a banner about two thirds of its tile,
+    // buildings a little inside their tiles.
+    const width = size * TILE_WIDTH_TO_HEIGHT * (one.kind === 'banner' ? 0.7 : 0.9), height = width * 1.4;
+    const bottom = middleY + size * HALF_HEIGHT * 0.8;
     const outline = one.id === selectedId ? `<polygon class="hm-selected" points="${corners(one.x, one.y, size)}"/>` : '';
     if (!pictureOf(one)) {
       return { depth: middleY, markup: `<polygon class="hm-hq" data-placed="${escapeForPage(one.id)}" points="${corners(one.x, one.y, size)}"` +
