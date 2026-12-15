@@ -34,8 +34,8 @@ To build (all approved by her as mocked, 14 Dec 17:00-15 Dec 02:59):
 - Winter Siege (siege_mock.js): no VS; castle 8rem rising 52 px, its plate in the card; gear row (her gear picture,
   "+1"/"+2"/"-1", white) only when a run's gear change is known: she has none for past runs, so it shows nothing yet.
 - Calendar (calwidth.py): the card 19.375rem on the phone; on a computer min(22.875rem, panel - 2.45rem), centred.
-- Tyrant line-up (roster3.css, roster3-add.js): with three alliances Attendance on 8 columns and the alliances share 8,
-  the Attendance row squeezed; the threshold starts where the first alliance's card starts, whatever the columns;
+- Tyrant line-up (roster3.css, roster3-add.js): three alliances BUILT on the preview 15 Dec 03:55 (Attendance 8 columns,
+  alliances share 8, row squeezed, threshold at the first alliance's card); still to build:
   "Add player" and "Add alliance" (her words, in place of Add); Add player: name or in-game ID search, then the
   alliance (ICE lit first) and the role, Cancel / Add.
 
