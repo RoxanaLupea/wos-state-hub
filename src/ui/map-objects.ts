@@ -8,11 +8,13 @@ export interface Tile { x: number; y: number; }
 const STATE_SIDE = 1200;
 const tileKey = (x: number, y: number) => y * STATE_SIDE + x;
 
-// Which maps an object shows on. Mountains, lakes and mills, set once, hold for every map (her, 15 Dec 13:22).
+// Which maps an object shows on. Mills, lakes, mountains, facilities, fortresses, strongholds, the castle and turrets
+// are part of the game's map: on all maps, always, not decided by us; Plan takes only these from the game, everything
+// else we build (her, 16 Dec 01:10).
 export type Maps = 'now' | 'plan' | 'all';
 
-// Every object has the same states, drawn the same way; only the mark's colour changes. A locked object looks the
-// same as an unlocked one (her, 16 Dec 00:57).
+// Every object has the same states, drawn the same way; only the mark's colour changes. A locked object shows a tiny
+// lock icon, so a missed one is noticed (her, 16 Dec 01:10).
 export type State = 'onMap' | 'hover' | 'selected' | 'placingFits' | 'placingBlocked';
 
 // The mark under an object's picture: the colour stronger at its edges, fading (not to nothing) towards the middle,
@@ -27,8 +29,22 @@ export interface MapIndex {
   objectAt(tile: Tile): MapObject | undefined;
   territoryOwner(tile: Tile): string | undefined;   // alliance id
   noPortingAt(tile: Tile): MapObject | undefined;    // a facility's or the castle's area: no porting, nothing placed
-  inRedZoneOrCastle(tile: Tile): boolean;           // the castle's zones (open: what each zone allows)
+  hqZone(tile: Tile): 'icefield' | 'tundra' | undefined;   // the two HQ areas of the map (outlines from her)
 }
+
+// A picture of an object: a 2D drawing with a base and a height. Measured once per picture, in its own pixels.
+export interface Picture {
+  file: string;
+  width: number; height: number;   // the whole picture
+  baseWidth: number;               // the base's left-to-right width
+  baseCentreY: number;             // how far down the picture the base's middle is
+}
+
+// The base fits its diamond with a little padding, so the tile's colour and its fade show around it: a 3x3 object's
+// base is 2.5 tiles wide, not 3 and not 1; the base (not the whole picture) is centred on the object's tiles, and the
+// height rises above (her, 16 Dec 01:10).
+const BASE_PADDING_TILES = 0.5;
+export const TILE_WIDTH = 1.56;   // one tile's width in map units, to its height of 1
 
 // ---------------------------------------------------------------------------------------------------------------
 // The main class. Its X Y is its bottom tile; it covers the tiles up and to the right of it (her: "the anchor is the
@@ -40,8 +56,7 @@ export abstract class MapObject {
     public x: number,
     public y: number,
     readonly size: number,
-    readonly picture: string,
-    readonly pictureScale: number,   // from her slider numbers; only the trap and the HQ known so far
+    readonly picture: Picture,
     public owner: string | undefined, // alliance id, or none
     public locked: boolean,
     readonly maps: Maps,
@@ -57,6 +72,13 @@ export abstract class MapObject {
   // No porting and nothing placed on its own tiles.
   blocks(tile: Tile): boolean {
     return tile.x >= this.x && tile.x < this.x + this.size && tile.y >= this.y && tile.y < this.y + this.size;
+  }
+
+  // Where the picture goes, in map units: its base, size - 0.5 tiles wide, centred on the middle of its tiles.
+  pictureBox(middleX: number, middleY: number): { x: number; y: number; width: number; height: number } {
+    const scale = (this.size - BASE_PADDING_TILES) * TILE_WIDTH / this.picture.baseWidth;
+    const width = this.picture.width * scale, height = this.picture.height * scale;
+    return { x: middleX - width / 2, y: middleY - this.picture.baseCentreY * scale, width, height };
   }
 
   canLock(): boolean { return true; }
@@ -77,20 +99,23 @@ export abstract class MapObject {
   markColour(state: State): string | undefined { return state === 'onMap' ? undefined : MARK_COLOUR[state]; }
 
   // The one drawing for every kind: the mark under the picture, then the picture.
-  draw(state: State): { mark?: string; picture: string } { return { mark: this.markColour(state), picture: this.picture }; }
+  draw(state: State): { mark?: string; picture: Picture; lockIcon: boolean } {
+    return { mark: this.markColour(state), picture: this.picture, lockIcon: this.locked };
+  }
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Only its own tiles: bear trap 3x3, alliance resources 2x2 (coal, wood, food, iron), fortress, stronghold.
-// Inherits everything, overrides nothing.
+// Only its own tiles: bear trap 3x3, alliance resources 2x2 (coal, wood, food, iron), fortress and stronghold (on all
+// maps; sizes from her). Inherits everything, overrides nothing.
 export class Building extends MapObject {}
 
-// Mountains, lakes, alliance mills: its tiles can be any shape; no porting on them. Drawn for now as a red see-through
-// patch with a tiny icon (her, 15 Dec 20:43). When placed, the site asks whether to lock it; locked, it shows on every
-// map (her, 15 Dec 19:58).
+// Mountains, lakes, alliance mills: its tiles can be any shape, placed several at once; no porting on them. Drawn for
+// now as a red see-through patch with a tiny icon (her, 15 Dec 20:43). On all maps. When placed, the site asks whether
+// to lock it, normally yes at once (her, 16 Dec 01:10).
 export class Block extends MapObject {
-  constructor(kind: string, readonly shape: Tile[], picture: string, locked: boolean, placedOn: 'now' | 'plan') {
-    super(kind, shape[0].x, shape[0].y, 1, picture, 1, undefined, locked, locked ? 'all' : placedOn, false);
+  readonly asksToLock = true;
+  constructor(kind: string, readonly shape: Tile[], picture: Picture, locked: boolean) {
+    super(kind, shape[0].x, shape[0].y, 1, picture, undefined, locked, 'all', false);
   }
   override tiles(): Tile[] { return this.shape; }
   override blocks(tile: Tile): boolean { return this.shape.some(one => one.x === tile.x && one.y === tile.y); }
@@ -126,22 +151,29 @@ export class Territory extends AreaObject {
   readonly effect = 'territory';
   order = 0;          // lower holds the overlap
   connected = true;   // worked out for the whole map each time a banner or HQ is placed, moved or removed
-  constructor(kind: 'banner' | 'hq', x: number, y: number, owner: string, picture: string, pictureScale: number) {
-    super(kind, x, y, kind === 'hq' ? 3 : 1, picture, pictureScale, owner, false, 'now', false);
+  // An HQ belongs to a zone: a Tundra HQ can go everywhere, the other HQ only in its own zone (her, 16 Dec 01:10).
+  constructor(kind: 'banner' | 'hq', x: number, y: number, owner: string, picture: Picture, readonly hqZone?: 'icefield' | 'tundra') {
+    super(kind, x, y, kind === 'hq' ? 3 : 1, picture, owner, false, 'now', false);
   }
   reach(): number { return this.kind === 'hq' ? 6 : 3; }
   isDead(): boolean { return this.kind === 'banner' && !this.connected; }
-  // Open: an HQ in the Icefield cannot go in the Tundra; a Tundra HQ can go in the Icefield. The zones' outline waits
-  // on her zoomed-out screenshot.
+  override placingProblem(x: number, y: number, map: MapIndex): string | undefined {
+    const problem = super.placingProblem(x, y, map);
+    if (problem || this.hqZone !== 'icefield') return problem;
+    for (let dx = 0; dx < this.size; dx++) for (let dy = 0; dy < this.size; dy++)
+      if (map.hqZone({ x: x + dx, y: y + dy }) !== 'icefield') return 'This HQ stays in its own zone.';
+    return undefined;
+  }
 }
 
-// An area no one can port into and nothing is placed in: facility 3x3 (15x15), the castle and its turrets in their
-// square. A facility is placed and locked by her, so it has no "placing where it does not fit" (her, 15 Dec 22:01).
+// An area no one can port into and nothing is placed in: facility 3x3 (15x15); the castle's dark square with the
+// castle in it, and 4 turrets 2x2 in its corners (her, 16 Dec 01:10). A facility is placed and locked by her, so it has
+// no "placing where it does not fit" (her, 15 Dec 22:01). On all maps.
 export class NoPorting extends AreaObject {
   readonly effect = 'noPorting';
-  constructor(kind: string, x: number, y: number, size: number, private readonly areaReach: number, picture: string,
-    pictureScale: number, owner: string | undefined, readonly level?: number, readonly facilityType?: string) {
-    super(kind, x, y, size, picture, pictureScale, owner, kind.startsWith('facility'), 'all', !kind.startsWith('facility'));
+  constructor(kind: string, x: number, y: number, size: number, private readonly areaReach: number, picture: Picture,
+    owner: string | undefined, readonly level?: number, readonly facilityType?: string) {
+    super(kind, x, y, size, picture, owner, kind.startsWith('facility'), 'all', !kind.startsWith('facility'));
   }
   reach(): number { return this.areaReach; }
   override blocks(tile: Tile): boolean {
@@ -152,13 +184,14 @@ export class NoPorting extends AreaObject {
 }
 
 // A city, 2x2, from the game. Never locked; moves only on Plan. With a globe it has a buff area: levels I-II reach 2,
-// III-V reach 4, VI reach 6; where domains overlap only the highest level counts. Its owner gives the buff to the
-// players sitting in it.
+// III-V reach 4, VI reach 6 (sizes not known in game yet). Globes can sit next to each other; where domains overlap
+// only the highest level counts, so the smaller buff is lost there; the map shows the areas so they are placed well
+// (her, 16 Dec 01:10). Its owner gives the buff to the players sitting in it.
 export class City extends AreaObject {
   readonly effect = 'buff';
   globeLevel = 0;
-  constructor(readonly playerId: string, readonly name: string, x: number, y: number, owner: string | undefined, picture: string) {
-    super('city', x, y, 2, picture, 1, owner, false, 'now', true);
+  constructor(readonly playerId: string, readonly name: string, x: number, y: number, owner: string | undefined, picture: Picture) {
+    super('city', x, y, 2, picture, owner, false, 'now', true);
   }
   reach(): number { return this.globeLevel === 0 ? 0 : [2, 2, 4, 4, 4, 6][this.globeLevel - 1]; }
   override canLock(): boolean { return false; }
@@ -184,8 +217,9 @@ export class MapGrid implements MapIndex {
   private readonly standing = new Map<number, MapObject>();
   private readonly owners = new Map<number, string>();
   private readonly noPorting = new Map<number, MapObject>();
+  private readonly buffLevel = new Map<number, number>();
 
-  constructor(private readonly objects: MapObject[], private readonly castleZones: (tile: Tile) => boolean) { this.rebuild(); }
+  constructor(private readonly objects: MapObject[], private readonly zoneOf: (tile: Tile) => 'icefield' | 'tundra' | undefined) { this.rebuild(); }
 
   rebuild(): void {
     this.standing.clear();
@@ -194,6 +228,7 @@ export class MapGrid implements MapIndex {
       for (const tile of one.tiles()) this.standing.set(tileKey(tile.x, tile.y), one);
       if (one instanceof NoPorting) for (const tile of one.areaTiles()) this.noPorting.set(tileKey(tile.x, tile.y), one);
     }
+    this.rebuildBuffs();
     this.rebuildTerritory();
   }
 
@@ -220,10 +255,20 @@ export class MapGrid implements MapIndex {
     }
   }
 
+  // Each tile's buff: the highest globe level whose domain covers it.
+  rebuildBuffs(): void {
+    this.buffLevel.clear();
+    for (const one of this.objects) if (one instanceof City && one.globeLevel > 0) for (const tile of one.areaTiles()) {
+      const key = tileKey(tile.x, tile.y);
+      this.buffLevel.set(key, Math.max(this.buffLevel.get(key) ?? 0, one.globeLevel));
+    }
+  }
+  buffAt(tile: Tile): number { return this.buffLevel.get(tileKey(tile.x, tile.y)) ?? 0; }
+
   objectAt(tile: Tile): MapObject | undefined { return this.standing.get(tileKey(tile.x, tile.y)); }
   territoryOwner(tile: Tile): string | undefined { return this.owners.get(tileKey(tile.x, tile.y)); }
   noPortingAt(tile: Tile): MapObject | undefined { return this.noPorting.get(tileKey(tile.x, tile.y)); }
-  inRedZoneOrCastle(tile: Tile): boolean { return this.castleZones(tile); }
+  hqZone(tile: Tile): 'icefield' | 'tundra' | undefined { return this.zoneOf(tile); }
 }
 
 // Two areas touch when they overlap or meet at an edge or a corner.
