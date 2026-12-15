@@ -60,6 +60,10 @@
     only the pictures (buildings, cities) are drawn whole (her, 20:40).
   - Territory is the same colour everywhere, not stronger at its edges (her, 20:41: "territory is territory"); the
     edge-strong tint is not for territory. Territory and a building or object placed on the map are different kinds.
+  - Territory a tiny bit more visible than in ghost-now.png (her, 20:42: "just a tiny bit ... a little more"; read as
+    more visible, to show her).
+  - The squares under an element being placed (blue where it fits, red where not) are see-through too: over territory
+    the blue simply adds up to a darker blue, still see-through (her, 20:42).
 
 ## The Hive map user flow (draft 15 Dec 20:40, waiting for her okay; nothing built from it yet)
 
