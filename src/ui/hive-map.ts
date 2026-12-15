@@ -364,24 +364,29 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
     const width = 70 * TILE_WIDTH_TO_HEIGHT, height = width * BASE.height / BASE.width;
     startMapView(mapKey, { x: middleX - width / 2, y: middleY - height / 2, width, height });
   }
-  // Castles as her pictures (16:05): blue for our alliance's family, orange for everyone else, standing on their 2x2,
-  // drawn from the back (top of the map) to the front.
+  // Castles as her pictures (16:05), blue for our alliance's family, orange for everyone else, drawn the way the game
+  // puts them on its map (her, 16:07): a small castle in the middle of its 2x2 with the player's name under it; the
+  // names show once the map is close enough to read them (her, 16:08). Drawn from the back (top) to the front.
   const allies = new Set(given.allyTags);
-  const cityShapes = [...cities].sort((a, b) => (b.x + b.y) - (a.x + a.y)).map(city => {
+  const sorted = [...cities].sort((a, b) => (b.x + b.y) - (a.x + a.y));
+  const cityShapes = sorted.map(city => {
     const [middleX, middleY] = at(city.x + 1, city.y + 1);
-    const width = 2 * TILE_WIDTH_TO_HEIGHT * 0.95, height = width * 1.25;
-    const bottom = middleY + HALF_HEIGHT * 2;
+    const width = 2 * TILE_WIDTH_TO_HEIGHT * 0.5, height = width * 1.25;
+    const bottom = middleY + HALF_HEIGHT * 0.5;
     return `<image class="hm-castle" href="${imageUrl(allies.has(city.tag) ? 'map/castle-ally' : 'map/castle-other')}" x="${(middleX - width / 2).toFixed(2)}"` +
       ` y="${(bottom - height).toFixed(2)}" width="${width.toFixed(2)}" height="${height.toFixed(2)}" preserveAspectRatio="xMidYMax meet">` +
       `<title>${escapeForPage(city.tag ? `[${city.tag}]` : '')}${escapeForPage(city.name)} · X:${city.x} Y:${city.y}</title></image>`;
-  }).join('');
+  }).join('') + '<g class="hm-city-names">' + sorted.map(city => {
+    const [middleX, middleY] = at(city.x + 1, city.y + 1);
+    return `<text class="hm-city-name${allies.has(city.tag) ? ' ally' : ''}" x="${middleX.toFixed(2)}" y="${(middleY + HALF_HEIGHT * 0.5).toFixed(2)}">${escapeForPage(city.name)}</text>`;
+  }).join('') + '</g>';
   // Zoomed out, the alliances' names where most of their members are (her: "we should see names, not the castles").
   const names = Array.from(byTag.entries()).filter(([tag, members]) => tag && members.length >= 3).map(([tag, members]) => {
     const [x, y] = middleOf(members);
     const [a, b] = at(x + 1, y + 1);
     return `<text class="hm-name" x="${a.toFixed(1)}" y="${b.toFixed(1)}" style="--tag-colour: ${colourOf(tag)}">${escapeForPage(tag)}</text>`;
   }).join('');
-  const map = `<svg class="hm-map" data-wheel="scroll" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
+  const map = `<svg class="hm-map" data-wheel="scroll" data-close-below="70" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
     ` viewBox="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}" role="img" aria-label="State map">` +
     // Her ice field (15 Dec 15:02) over the whole state, about the game's size: one copy about 10 tiles across. Her
     // picture's edges did not join, so ice-field.webp is her picture blended with itself shifted by half (edges from its

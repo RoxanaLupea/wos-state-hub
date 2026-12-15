@@ -64,3 +64,10 @@
 .hm-hq { fill: var(--tag-colour); fill-opacity: 0.85; stroke: rgba(0, 0, 0, 0.55); stroke-width: 0.08; cursor: pointer; }
 .hm-tile-picture { width: 100%; height: 3rem; }
 .hm-selected-item .hm-tile-picture { width: 2.75rem; height: 2.75rem; }
+/* Players' names under their castles, the game's way (her, 16:07-16:08): orange for others, blue for allies, a dark
+   edge to read on the ice; only when the map is close enough. */
+.hm-city-names { display: none; pointer-events: none; }
+.hm-map.close-view .hm-city-names { display: inline; }
+.hm-city-name { font-family: var(--font, sans-serif); font-weight: 800; font-size: calc(var(--map-unit, 1) * 11px); text-anchor: middle;
+  dominant-baseline: hanging; fill: #F2B272; paint-order: stroke; stroke: rgba(40, 30, 40, 0.8); stroke-width: calc(var(--map-unit, 1) * 2.5px); }
+.hm-city-name.ally { fill: #8FC4FF; }

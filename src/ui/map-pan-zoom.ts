@@ -42,6 +42,8 @@ function show(map: SVGSVGElement, view: View): void {
   map.setAttribute('viewBox', `${view.x.toFixed(2)} ${view.y.toFixed(2)} ${view.width.toFixed(2)} ${view.height.toFixed(2)}`);
   // How many of the map's units one screen pixel is, so its labels can keep their size on the screen at any zoom.
   if (map.clientWidth) map.style.setProperty('--map-unit', String(view.width / map.clientWidth));
+  // A map can show its small labels only when close enough (data-close-below: the view's width, in map units).
+  if (map.dataset.closeBelow) map.classList.toggle('close-view', view.width <= Number(map.dataset.closeBelow));
 }
 
 function viewOf(map: SVGSVGElement): View | null {
