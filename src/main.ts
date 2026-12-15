@@ -2365,7 +2365,11 @@ function workingPageMarkup(openPage: string, subPage: string): string {
     };
     const family = allianceFamilyOf(viewedAllianceId());
     const allyTags = alliances.filter(one => family.includes(one.id) || (!!one.connectedToId && family.includes(one.connectedToId))).map(one => one.tag);
-    return hiveMapPage(mapCities, ourTag, colourOf, { stateNumber: Number(STATE_NUMBER), redraw: draw, canPlace, allianceColour, allyTags });
+    // The alliances an item can belong to: the viewer's family first (her, 16:21), then the others in the site's order.
+    const ordered = inAllianceOrder(alliancesStillHere(alliances));
+    const familyFirst = [...ordered.filter(one => allyTags.includes(one.tag)), ...ordered.filter(one => !allyTags.includes(one.tag))]
+      .map(one => ({ id: one.id, tag: one.tag }));
+    return hiveMapPage(mapCities, ourTag, colourOf, { stateNumber: Number(STATE_NUMBER), redraw: draw, canPlace, allianceColour, allyTags, alliances: familyFirst });
   }
   if (key === 'alliance|results') fillResultPictures();
   if (key === 'alliance|results') return allianceResultsPage(workContext(), Number(STATE_NUMBER), view.filtersOpen, view.resultHistory);
