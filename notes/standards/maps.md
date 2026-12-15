@@ -10,6 +10,7 @@ The standard for every map on the site: the SvS castle map now, the alliance map
   territory, the territory shown while placing, the tiles of the element being placed, the selected ground, the hover
   square, a facility's area, the castle zones, mountains and lakes, globe domains. Which of them takes the tint, and
   how, is decided with her one by one; nothing is assumed from another kind.
+- Alliance territory: one even, faint colour everywhere (her, 20:41), ours blue, others their colour.
 
 ## Size and place
 - A map sits on the grid like every page: SvS Rules has the rules on columns 1 to 4 and the map on columns 5 to 16.

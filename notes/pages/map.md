@@ -58,6 +58,8 @@
     mapped territory, lakes, mountains, mills, facilities, forts, strongholds, the centre.
   - Nothing on the map is solid: every coloured area is a see-through layer over the others, and territories overlap;
     only the pictures (buildings, cities) are drawn whole (her, 20:40).
+  - Territory is the same colour everywhere, not stronger at its edges (her, 20:41: "territory is territory"); the
+    edge-strong tint is not for territory. Territory and a building or object placed on the map are different kinds.
 
 ## The Hive map user flow (draft 15 Dec 20:40, waiting for her okay; nothing built from it yet)
 
