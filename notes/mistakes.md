@@ -174,3 +174,4 @@ Mistakes: 50
 93. 15 Dec 16:21: she asked for only the elements in the column; I kept a Now/Plan row there. Moved onto the map corner.
 94. 15 Dec 17:17: shrank every picture into a box inside its tiles, so the trap sat off its base and too small; pictures now stand on their measured base in the middle of their tiles.
 95. 15 Dec 17:25: she had said no element overflows its squares; I asked her again whether the trap should stay inside instead of doing it.
+96. 15 Dec 17:45: she said the border was barely visible; I removed the dotted line instead of making it visible, and changed territory colours she had not asked about.
