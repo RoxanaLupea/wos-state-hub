@@ -3,7 +3,7 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now (her, 15 Dec 03:02): build every mockup into real code on the preview; she checks, then says when to merge
+## Now: RELEASED to the live site 15 Dec 05:24 (her word), everything below that was on the preview
 
 Nothing goes live until she says. Read tools/render/mockups/README.md first. The mockup scripts there are the specification (what each looks
 like, with her words in the comments); render with shot_all.py / shot_short.py (full and short data: tools/render/data
