@@ -168,3 +168,4 @@ Mistakes: 50
 87. 15 Dec 04:28: built Winter Siege gears from a note's +1/+2/+4 rule without checking its source; an earlier session wrote it on 22 Nov with none. Hidden again.
 88. 15 Dec 05:06-05:12: drew a gear of my own (filled 3D, then a line one) instead of the site's style she asked for; she dropped it.
 89. 15 Dec 05:00: built the Canyon card but left Canyon out of the events whose history opens (RESULT_PANEL_EVENTS); found 13:05, fixed on the preview.
+90. 15 Dec 14:19: read the blue "Icefield" pop-up tile as a lake tile; it is a free tile you can move to, the blocked (red) tiles have no name. Notes corrected.

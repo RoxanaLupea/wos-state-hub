@@ -45,8 +45,8 @@ Game rules and her plan for the maps.
   alliances; a city cannot teleport onto another alliance's territory, even if only 1x1 of its 2x2 is on it.
 - Mountains and lakes (her screenshots 15 Dec 14:18-14:19, screenshots branch map/2026-12-15-10..24): a mountain or a
   lake is one big picture over an irregular group of tiles; trying to place a city on any of its tiles gives "Target cannot
-  be occupied!". A lake tile reads "Icefield, Occupied by None" (X:916 Y:1118, state 1614). A lake can hold a ring of
-  free land inside it.
+  be occupied!" (red diamond). Red tiles have no name. The "Icefield, Occupied by None" pop-up (X:916 Y:1118, state 1614)
+  is a free tile next to the lake, shown blue: one you can tap and move to (her, 14:53), not a lake tile.
 - Alliance coal mine, woodmill, farm and iron mine: each 2x2 (her, 15 Dec 14:09 and 14:11).
 - Facility no-teleport area (her, 15 Dec 14:00): "the facility is 3x3 in the middle, the edge of the area is 15
   tiles" - read as a 15 x 15 square with the 3 x 3 facility at its centre (6 tiles each side).
