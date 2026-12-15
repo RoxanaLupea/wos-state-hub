@@ -159,14 +159,27 @@ function showList(box: HTMLElement, search: SearchState): void {
   list.classList.toggle('up', !list.hidden && room < list.offsetHeight + 16);
 }
 
-function fillHidden(box: HTMLElement, search: SearchState): void {
+// The one matcher for every typed name (her, 15 Dec 03:02): a name typed and not picked is tied to a state player's
+// in-game ID when exactly one player has that name, written as the game writes it ("[TAG]Name" needs the same tag);
+// otherwise it stays text. Used by every search box that saves a name.
+export function matchTypedName(typed: string, people: FoundPlayer[] | null): FoundPlayer | null {
+  const written = typed.trim().match(/^\[([^\]]+)\]\s*(.*)$/);
+  const tag = written ? written[1].toUpperCase() : null;
+  const name = (written ? written[2] : typed).trim();
+  if (!name || !people) return null;
+  const found = people.filter(one => !one.isAlliance && one.name.trim() === name && (tag === null || (one.alliance ?? '').toUpperCase() === tag));
+  return new Set(found.map(one => one.id)).size === 1 ? found[0] : null;
+}
+
+function fillHidden(box: HTMLElement, search: SearchState, sources?: PlayerSources): void {
   const set = (selector: string, value: string) => {
     const field = box.querySelector<HTMLInputElement>(selector);
     if (field) field.value = value;
   };
+  const matched = search.chosen ?? (sources ? matchTypedName(search.typed, sources.statePlayers()) : null);
   set('[data-player-search-text]', search.chosen ? asGameWrites(search.chosen) : search.typed);
-  set('[data-player-search-id]', search.chosen?.id ?? '');
-  set('[data-player-search-avatar]', search.chosen?.avatar ?? '');
+  set('[data-player-search-id]', matched?.id ?? '');
+  set('[data-player-search-avatar]', matched?.avatar ?? '');
 }
 
 // Typing in a search box: the list under it follows what is typed.
@@ -220,7 +233,7 @@ export function handlePlayerSearchInput(target: HTMLElement, sources: PlayerSour
     }
   }
   showList(box, search);
-  fillHidden(box, search);
+  fillHidden(box, search, sources);
   return true;
 }
 
