@@ -3,6 +3,13 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: Hive map on the PREVIEW (15 Dec, her: "start with the map on the preview")
+- My alliance › Hive: the state diamond, every city with x,y from game_players coloured by alliance, tags at each
+  alliance's middle (DVL and dvl apart), opens on her alliance's area, zooms out to the whole state; Elements list on
+  the right (phone: under the map). Not live.
+- Next: placing elements (drag from the list) needs a database table for placed elements; asked her yes 15 Dec.
+  Then the plan/current switch; water, mountains, mills set once for all maps.
+
 ## Parked (her, 15 Dec 13:11: "skip it, we're gonna get to it later")
 - Foundry settings: its tier (only "S" known from her screenshots; no tier list saved). Needs her screenshot of the tiers and a
   database field; then Foundry's history gets the gear with its tier.
