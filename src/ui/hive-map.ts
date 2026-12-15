@@ -125,18 +125,20 @@ const RUINS = { x: 554, y: 554, size: 92 };
 // Where each picture's base is (measured from the pictures): the middle of its widest row, which is the middle line of
 // the base's diamond, and that row's width, as parts of the picture's width and height; then height / width.
 const BASES: Record<string, [number, number, number, number]> = {
-  'banner-dvl-yellow': [0.524, 0.900, 0.827, 1.634], 'banner-dvl-red': [0.533, 0.862, 0.831, 1.637],
-  'banner-gal': [0.523, 0.902, 0.827, 1.636], hq: [0.518, 0.605, 0.920, 0.969], 'bear-trap': [0.504, 0.666, 0.970, 0.969],
-  'alliance-coal-mine': [0.498, 0.613, 0.997, 0.808], 'alliance-woodmill': [0.506, 0.612, 0.984, 0.870],
-  'alliance-farm': [0.500, 0.621, 0.972, 0.861], 'alliance-iron-mine': [0.506, 0.598, 0.931, 0.753],
-  'facility-1': [0.502, 0.626, 0.977, 0.767], 'facility-2': [0.500, 0.612, 0.981, 0.861],
-  'facility-3': [0.495, 0.587, 0.986, 0.963], 'facility-4': [0.499, 0.666, 0.998, 0.941],
-  'castle-ally': [0.498, 0.759, 0.991, 1.317], 'castle-other': [0.495, 0.848, 0.988, 1.192]
+  'banner-dvl-yellow': [0.524, 0.837, 0.827, 1.634], 'banner-dvl-red': [0.533, 0.836, 0.831, 1.637],
+  'banner-gal': [0.523, 0.837, 0.827, 1.636], hq: [0.518, 0.694, 0.920, 0.969], 'bear-trap': [0.504, 0.600, 0.970, 0.969],
+  'alliance-coal-mine': [0.498, 0.603, 0.997, 0.808], 'alliance-woodmill': [0.506, 0.636, 0.984, 0.870],
+  'alliance-farm': [0.500, 0.636, 0.972, 0.861], 'alliance-iron-mine': [0.506, 0.602, 0.931, 0.753],
+  'facility-1': [0.502, 0.590, 0.977, 0.767], 'facility-2': [0.500, 0.633, 0.981, 0.861],
+  'facility-3': [0.495, 0.670, 0.986, 0.963], 'facility-4': [0.499, 0.658, 0.998, 0.941],
+  'castle-ally': [0.498, 0.758, 0.991, 1.317], 'castle-other': [0.495, 0.733, 0.988, 1.192]
 };
 // How much of its tiles' width a picture's base covers: a building's base sits just inside its tiles, so they show
 // round it; its towers may rise above (her, 17:20: "when we place it we place the base"). A banner's stand is smaller,
 // as in the game; a city small as in the game, its name under it.
-const baseFit = (picture: string) => picture.startsWith('map/banner') ? 0.6 : picture.startsWith('map/castle') ? 0.42 : 0.9;
+// The bear trap's round base (drawn taller than the map's diamonds) fits inside its diamond at about 0.64 of its width (her, 15 Dec 17:15: no element
+// overflows its squares).
+const baseFit = (picture: string) => picture.startsWith('map/banner') ? 0.6 : picture.startsWith('map/castle') ? 0.42 : picture === 'map/bear-trap' ? 0.64 : 0.9;
 
 // The box a picture is drawn in so that its base sits in the middle of its tiles.
 function onItsBase(picture: string, x: number, y: number, size: number): string {
