@@ -39,11 +39,17 @@ const CATEGORIES: Category[] = [
     { kind: 'banner', picture: BANNER_PICTURES.gal, label: 'GAL', size: 1, allianceId: 'gal', map: 'current' }
   ] },
   // HQs (her, 15 Dec 15:52): 3x3, two per alliance; the territory is 15x15, 6 tiles on each side (DVL's HQ at X:186
-  // Y:724 holds X:180 Y:718 at its bottom corner). No clean picture yet: drawn as the alliance's colour on its tiles.
-  { id: 'hqs', label: 'Alliance HQs', picture: '', options: [
-    { kind: 'hq', picture: '', label: 'DVL', size: 3, allianceId: 'dvl', map: 'current' },
-    { kind: 'hq', picture: '', label: 'dvl', size: 3, allianceId: 'dvl-academy', map: 'current' },
-    { kind: 'hq', picture: '', label: 'GAL', size: 3, allianceId: 'gal', map: 'current' }
+  // Y:724 holds X:180 Y:718 at its bottom corner). Her HQ picture (16:04).
+  { id: 'hqs', label: 'Alliance HQs', picture: 'map/hq', options: [
+    { kind: 'hq', picture: 'map/hq', label: 'DVL', size: 3, allianceId: 'dvl', map: 'current' },
+    { kind: 'hq', picture: 'map/hq', label: 'dvl', size: 3, allianceId: 'dvl-academy', map: 'current' },
+    { kind: 'hq', picture: 'map/hq', label: 'GAL', size: 3, allianceId: 'gal', map: 'current' }
+  ] },
+  // Bear traps (her picture, 16:05): 3x3, no territory (her, 15 Dec 13:20), an alliance's own.
+  { id: 'traps', label: 'Bear traps', picture: 'map/bear-trap', options: [
+    { kind: 'bear-trap', picture: 'map/bear-trap', label: 'DVL', size: 3, allianceId: 'dvl', map: 'current' },
+    { kind: 'bear-trap', picture: 'map/bear-trap', label: 'dvl', size: 3, allianceId: 'dvl-academy', map: 'current' },
+    { kind: 'bear-trap', picture: 'map/bear-trap', label: 'GAL', size: 3, allianceId: 'gal', map: 'current' }
   ] },
   { id: 'resources', label: 'Alliance resources', picture: 'map/alliance-coal-mine', options: [
     { kind: 'alliance-coal-mine', picture: 'map/alliance-coal-mine', label: 'Coal', size: 2, map: 'both' },
@@ -56,7 +62,7 @@ const CATEGORIES: Category[] = [
 ];
 const optionOf = (item: PlacedElement): PlaceOption | undefined => CATEGORIES.flatMap(one => one.options)
   .find(one => one.kind === item.kind && (!one.allianceId || one.allianceId === item.allianceId));
-const pictureOf = (item: PlacedElement): string => item.kind === 'hq' ? '' : item.kind === 'banner' ? BANNER_PICTURES[item.allianceId ?? ''] ?? 'map/banner-dvl-yellow' : `map/${item.kind}`;
+const pictureOf = (item: PlacedElement): string => item.kind === 'banner' ? BANNER_PICTURES[item.allianceId ?? ''] ?? 'map/banner-dvl-yellow' : `map/${item.kind}`;
 // A banner's territory: 7x7 centred on it; a facility's no-teleport area: 15x15 with the facility in the middle.
 const BANNER_REACH = 3;
 const HQ_REACH = 6;
@@ -69,6 +75,8 @@ export interface HiveHooks {
   // Whether the signed-in person may place, move or remove an item of this alliance (null: no alliance).
   canPlace: (allianceId: string | null) => boolean;
   allianceColour: (allianceId: string) => string;
+  // The tags of the viewer's alliance family: their castles are drawn as allies.
+  allyTags: string[];
 }
 let hooks: HiveHooks | null = null;
 let placed: PlacedElement[] | null = null;
@@ -164,7 +172,7 @@ function placedMarkup(items: PlacedElement[]): string {
     }
     return { depth: middleY, markup: outline + `<image class="hm-placed" data-placed="${escapeForPage(one.id)}" href="${imageUrl(pictureOf(one))}"` +
       ` x="${(middleX - width / 2).toFixed(2)}" y="${(bottom - height).toFixed(2)}" width="${width.toFixed(2)}" height="${height.toFixed(2)}"` +
-      ` preserveAspectRatio="xMidYMax meet"><title>${escapeForPage(optionOf(one)?.label ?? one.kind)} · X:${one.x} Y:${one.y}</title></image>` };
+      ` preserveAspectRatio="xMidYMax meet"><title>${escapeForPage(optionOf(one)?.label ?? one.kind)}${one.kind === 'hq' ? ' HQ' : one.kind === 'bear-trap' ? ' bear trap' : ''} · X:${one.x} Y:${one.y}</title></image>` };
   }).sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
   return territory + areas + pictures;
 }
@@ -356,8 +364,17 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
     const width = 70 * TILE_WIDTH_TO_HEIGHT, height = width * BASE.height / BASE.width;
     startMapView(mapKey, { x: middleX - width / 2, y: middleY - height / 2, width, height });
   }
-  const cityShapes = cities.map(city => `<polygon class="hm-city" points="${corners(city.x, city.y, 2)}" style="--tag-colour: ${colourOf(city.tag)}">` +
-    `<title>${escapeForPage(city.tag ? `[${city.tag}]` : '')}${escapeForPage(city.name)} · X:${city.x} Y:${city.y}</title></polygon>`).join('');
+  // Castles as her pictures (16:05): blue for our alliance's family, orange for everyone else, standing on their 2x2,
+  // drawn from the back (top of the map) to the front.
+  const allies = new Set(given.allyTags);
+  const cityShapes = [...cities].sort((a, b) => (b.x + b.y) - (a.x + a.y)).map(city => {
+    const [middleX, middleY] = at(city.x + 1, city.y + 1);
+    const width = 2 * TILE_WIDTH_TO_HEIGHT * 0.95, height = width * 1.25;
+    const bottom = middleY + HALF_HEIGHT * 2;
+    return `<image class="hm-castle" href="${imageUrl(allies.has(city.tag) ? 'map/castle-ally' : 'map/castle-other')}" x="${(middleX - width / 2).toFixed(2)}"` +
+      ` y="${(bottom - height).toFixed(2)}" width="${width.toFixed(2)}" height="${height.toFixed(2)}" preserveAspectRatio="xMidYMax meet">` +
+      `<title>${escapeForPage(city.tag ? `[${city.tag}]` : '')}${escapeForPage(city.name)} · X:${city.x} Y:${city.y}</title></image>`;
+  }).join('');
   // Zoomed out, the alliances' names where most of their members are (her: "we should see names, not the castles").
   const names = Array.from(byTag.entries()).filter(([tag, members]) => tag && members.length >= 3).map(([tag, members]) => {
     const [x, y] = middleOf(members);

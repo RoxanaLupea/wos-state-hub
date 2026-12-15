@@ -2363,7 +2363,9 @@ function workingPageMarkup(openPage: string, subPage: string): string {
       const alliance = allianceById(allianceId);
       return alliance?.accentColor || alliance?.baseColor || '#8C96A8';
     };
-    return hiveMapPage(mapCities, ourTag, colourOf, { stateNumber: Number(STATE_NUMBER), redraw: draw, canPlace, allianceColour });
+    const family = allianceFamilyOf(viewedAllianceId());
+    const allyTags = alliances.filter(one => family.includes(one.id) || (!!one.connectedToId && family.includes(one.connectedToId))).map(one => one.tag);
+    return hiveMapPage(mapCities, ourTag, colourOf, { stateNumber: Number(STATE_NUMBER), redraw: draw, canPlace, allianceColour, allyTags });
   }
   if (key === 'alliance|results') fillResultPictures();
   if (key === 'alliance|results') return allianceResultsPage(workContext(), Number(STATE_NUMBER), view.filtersOpen, view.resultHistory);
