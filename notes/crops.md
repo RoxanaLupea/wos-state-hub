@@ -339,3 +339,4 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
 - 15 Dec 15:02: public/images/map/ice-field.webp (preview branch): her ice field (screenshots branch
   her-pictures/map/2026-12-15-ice-field.jpg), evened in light, then blended with itself shifted by half (left-right, then top-bottom) so it repeats without seams; the Hive
   map's ground, about 10 tiles per copy.
+- 15 Dec 16:04-16:05: public/images/map/hq.png (175), bear-trap.png (240 keep-inside), castle-ally.png and castle-other.png (205 keep-inside), her pictures sent in the chat, cut with tools/images/cut-with-shadow.py (preview branch).
