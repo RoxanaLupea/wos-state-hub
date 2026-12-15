@@ -16,7 +16,8 @@ Game rules and her plan for the maps.
 - A banner claims 7x7. Territory goes to whoever claimed it first: a banner placed later takes only what is left of its
   7x7 (the blue area was built first and got its full square; the red one placed after got the rest). Where banners
   already cover the area, a new one adds only the lines still free (the cross shape in her screenshots).
-- Hunting Trap 2's current position: X:747 Y:490.
+- A Hunting Trap is 3x3 and claims no territory (her, 15 Dec 13:20: "It gives no territory. It does nothing").
+  Hunting Trap 2's current position: X:747 Y:490.
 - An HQ claims a lot: she thinks the HQ is 3x3 with about 6 tiles of territory on each side (unconfirmed). Alliance HQ
   (Tundra) at X:760 Y:506 in her screenshots.
 - Zoomed out, the map should show names (alliances), not the castles.
