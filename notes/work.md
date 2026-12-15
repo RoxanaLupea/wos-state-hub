@@ -48,8 +48,10 @@ Database, her yes (15 Dec 03:02):
   R4s/R5s for their alliance's players, planners and admins for any; the same search, the
   player's own pop-up (Cancel for Later); "by" the leader under the times; the player's own answer replaces it.
 - Tyrant Attendance (her, 03:35): only the rows scroll, the button and the heads stay, phone and computer: on the preview.
-- Every name typed anywhere (MVPs, members, any list) is matched to a state player by in-game ID, one small generic
-  matcher used everywhere; text only when nothing matches. The 18 old MVP entries that match exactly: write them.
+- Name matcher BUILT on the preview 15 Dec 04:15 (matchTypedName in src/ui/player-search.ts, every search box that saves a
+  name). Old MVPs: 13 battle MVPs written with their ID (exact "[TAG]Name" in 1458's rosters today, one player each:
+  results 7, 9, 10, 11, 13, 17, 18, 32, 34, 38, 43, 50, 87). Not 18: today's rosters give 13; [DVL]Kote (result 35) has
+  that exact name in TOP now, not written (her word).
 
 ## In order (her, 12 Dec)
 
