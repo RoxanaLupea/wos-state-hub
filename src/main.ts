@@ -1,4 +1,5 @@
 import './ui/tokens.css';
+import { hiveMapPage, type MapCity } from './ui/hive-map.ts';
 import './ui/layout.css';
 import { fitMapNames, matchRulesToMap, placeSpotCard } from './ui/battle-map.ts';
 import { applyMapViews, watchMapPanZoom } from './ui/map-pan-zoom.ts';
@@ -98,7 +99,7 @@ import {
   accountColour, stillUpdating, accountMenu, accountQuestion, playerProfile, deviceZone, type PersonDetails, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS, withRoster,
   type AllianceMove, type BarAccount, type BoardEntry, type GameRead, type LookUpState, type RosterEntry, type SkillLevels, type TroopKind
 } from './ui/player-profile.ts';
-import { askComparison, askGameRefresh, lookUpGameAccount, readComparison, readGamePictures, readGamePlayers, readGameRosters, readPlayerAlliances, readStateBoards, readStateRanks, readSkillLevels, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
+import { askComparison, askGameRefresh, lookUpGameAccount, readComparison, readGamePictures, readGamePlayers, readGameRosters, readMapCities, readPlayerAlliances, readStateBoards, readStateRanks, readSkillLevels, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
 import {
   LABYRINTH_STAGES, boardDragActive, boardsFrom, endBoardDrag, leaderboardsControls, leaderboardsPage, moveBoardDrag, orderedBoardKeys,
   compareBoxesMarkup, startBoardDrag, versusMarkup, type Board
@@ -2336,6 +2337,22 @@ function workingPageMarkup(openPage: string, subPage: string): string {
   if (key === 'event|plan') return planPage(workContext());
   if (key === 'alliance|members') return allianceMembersPage(workContext(), allianceFamilyOf(viewedAllianceId()));
   if (key === 'alliance|academies') return academiesPage(workContext());
+  if (key === 'alliance|hive') {
+    if (!mapCitiesAsked) {
+      mapCitiesAsked = true;
+      readMapCities(Number(STATE_NUMBER)).then(rows => {
+        mapCities = rows.map(row => ({ id: String(row.player_id), name: String(row.name ?? ''), tag: String(row.alliance_tag ?? ''),
+          x: Number(row.x), y: Number(row.y) })).filter(city => Number.isFinite(city.x) && Number.isFinite(city.y));
+        draw();
+      }).catch(() => { mapCitiesAsked = false; });
+    }
+    const ourTag = allianceById(viewedAllianceId() ?? '')?.tag ?? '';
+    const colourOf = (tag: string) => {
+      const alliance = alliances.find(one => one.tag === tag) ?? alliances.find(one => one.tag.toUpperCase() === tag.toUpperCase());
+      return alliance?.accentColor || alliance?.baseColor || '#8C96A8';
+    };
+    return hiveMapPage(mapCities, ourTag, colourOf);
+  }
   if (key === 'alliance|results') fillResultPictures();
   if (key === 'alliance|results') return allianceResultsPage(workContext(), Number(STATE_NUMBER), view.filtersOpen, view.resultHistory);
   if (key === 'alliance|opponents') {
@@ -2360,6 +2377,10 @@ function workingPageMarkup(openPage: string, subPage: string): string {
 // The alliance My alliance shows: the character's own, or for an admin the one picked above the page (Roxanne,
 // 3 Dec: "Just for now, I need to be able to pick each of those alliances for myself because I need to see how they
 // all look").
+// The state's cities for the Hive map, read once when it first opens.
+let mapCities: MapCity[] | null = null;
+let mapCitiesAsked = false;
+
 function viewedAllianceId(): string | null {
   return (isAdmin(person) ? workChoices.get('alliance-view') : '') || view.myAllianceId;
 }

@@ -18,18 +18,30 @@ function baseOf(map: SVGSVGElement): View | null {
   return { x: numbers[0], y: numbers[1], width: numbers[2], height: numbers[3] };
 }
 
-// Keeps a view inside the whole map, between the whole map and MOST_ZOOM times closer.
-function kept(view: View, base: View): View {
-  const width = Math.min(base.width, Math.max(base.width / MOST_ZOOM, view.width));
+// Keeps a view inside the whole map, between the whole map and MOST_ZOOM times closer (a map may allow more with
+// data-most-zoom: the state's map is 1200 tiles across).
+function kept(view: View, base: View, most = MOST_ZOOM): View {
+  const width = Math.min(base.width, Math.max(base.width / most, view.width));
   const height = width * base.height / base.width;
   const x = Math.min(base.x + base.width - width, Math.max(base.x, view.x));
   const y = Math.min(base.y + base.height - height, Math.max(base.y, view.y));
   return { x, y, width, height };
 }
 
+function mostOf(map: SVGSVGElement): number {
+  return Number(map.dataset.mostZoom) || MOST_ZOOM;
+}
+
+// A map's first view when it has none yet (the state's map opens on the alliance's area).
+export function startMapView(key: string, view: View): void {
+  if (!views.has(key)) views.set(key, view);
+}
+
 function show(map: SVGSVGElement, view: View): void {
   views.set(map.dataset.panKey ?? '', view);
   map.setAttribute('viewBox', `${view.x.toFixed(2)} ${view.y.toFixed(2)} ${view.width.toFixed(2)} ${view.height.toFixed(2)}`);
+  // How many of the map's units one screen pixel is, so its labels can keep their size on the screen at any zoom.
+  if (map.clientWidth) map.style.setProperty('--map-unit', String(view.width / map.clientWidth));
 }
 
 function viewOf(map: SVGSVGElement): View | null {
@@ -48,7 +60,7 @@ export function applyMapViews(): void {
   for (const map of Array.from(document.querySelectorAll<SVGSVGElement>('svg[data-pan-key]'))) {
     const base = baseOf(map);
     const view = views.get(map.dataset.panKey ?? '');
-    if (base && view) show(map, kept(view, base));
+    if (base && view) show(map, kept(view, base, mostOf(map)));
   }
 }
 
@@ -63,7 +75,7 @@ function zoomAround(map: SVGSVGElement, factor: number, clientX: number, clientY
   const pointY = view.y + (clientY - box.top) / box.height * view.height;
   const width = view.width / factor;
   const height = view.height / factor;
-  show(map, kept({ x: pointX - (pointX - view.x) / factor, y: pointY - (pointY - view.y) / factor, width, height }, base));
+  show(map, kept({ x: pointX - (pointX - view.x) / factor, y: pointY - (pointY - view.y) / factor, width, height }, base, mostOf(map)));
   whenMoved();
 }
 
@@ -141,7 +153,7 @@ export function watchMapPanZoom(onMoved: () => void, busy: () => boolean): void 
       y: startY - (y - box.top) / box.height * height,
       width, height
     };
-    show(held.map, kept(view, base));
+    show(held.map, kept(view, base, mostOf(held.map)));
     whenMoved();
   });
   const release = (event: PointerEvent) => {

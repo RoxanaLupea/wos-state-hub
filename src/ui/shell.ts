@@ -94,6 +94,8 @@ export const PAGES: Page[] = [
     id: 'alliance', label: 'My alliance', forLimited: true, pages: [
       { id: 'times', label: 'Times', forLimited: true },
       { id: 'members', label: 'Members', forLimited: true },
+      // The Hive map: the whole state, opening on the alliance's area (her, 15 Dec 13:15-13:43).
+      { id: 'hive', label: 'Hive' },
       // { id: 'academies', label: 'Academies' },
       { id: 'results', label: 'Results' }
       // { id: 'opponents', label: 'Opponents' }

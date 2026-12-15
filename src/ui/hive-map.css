@@ -1,0 +1,15 @@
+/* The Hive map (her, 15 Dec): the map on the left, the elements on the right on a computer, under the map on a phone. */
+.work-page.hive-page { display: grid; grid-template-columns: 1fr; gap: var(--gutter, 1rem); max-width: none; width: 100%; }
+@media (min-width: 1000px) { .work-page.hive-page { grid-template-columns: 1fr calc(var(--column) * 3 + var(--gutter) * 2); align-items: start; } }
+.hm-card { border-radius: 0.75rem; overflow: hidden; background: rgba(10, 14, 26, 0.40); }
+.hive-page .hm-map { display: block; width: 100%; height: auto; aspect-ratio: 1.56; touch-action: none; cursor: grab; user-select: none; }
+.hm-state { fill: #DCE3EE; fill-opacity: 0.10; stroke: #F2D06B; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.hm-tile { fill: none; stroke: #FFFFFF; stroke-opacity: 0.14; stroke-width: 0.03; }
+.hm-city { fill: var(--tag-colour); fill-opacity: 0.85; stroke: rgba(0, 0, 0, 0.5); stroke-width: 0.5; vector-effect: non-scaling-stroke; }
+.hm-name { font-family: var(--font, sans-serif); font-weight: 800; font-size: calc(var(--map-unit, 1) * 15px); text-anchor: middle; dominant-baseline: middle; fill: #FFFFFF;
+  paint-order: stroke; stroke: rgba(0, 0, 0, 0.75); stroke-width: calc(var(--map-unit, 1) * 3px); pointer-events: none; }
+.hm-elements { display: flex; flex-direction: column; gap: 0.5rem; }
+.hm-element { display: flex; flex-direction: column; padding: 0.625rem 0.75rem; border-radius: 0.625rem; background: rgba(10, 14, 26, 0.40); }
+.hm-element b { font-size: 0.9375rem; color: var(--text); }
+.hm-element small { font-size: 0.75rem; color: var(--text-faint); }
+@media (max-width: 999px) { .hm-elements { flex-direction: row; overflow-x: auto; } .hm-element { flex: none; } }

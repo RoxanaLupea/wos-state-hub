@@ -118,3 +118,13 @@ export async function readStateBoards(states: number[]): Promise<Row[]> {
   if (error) throw new Error(error.message);
   return (data ?? []) as Row[];
 }
+
+// Every city of a state with its place on the map (the game data's player.x and player.y): the Hive map's current
+// positions (her, 15 Dec).
+export async function readMapCities(stateNumber: number): Promise<Row[]> {
+  const { data, error } = await database().from('game_players')
+    .select('player_id, alliance_tag, name:data->player->>nick_name, x:data->player->>x, y:data->player->>y')
+    .eq('state_number', stateNumber).not('data->player->>x', 'is', null);
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Row[];
+}

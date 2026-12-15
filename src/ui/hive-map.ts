@@ -1,0 +1,68 @@
+// The Hive map (her, 15 Dec 13:15-13:43, notes/pages/map.md): the whole state, 1200 by 1200 tiles, drawn as the game
+// draws it, a diamond with tile 0,0 at the bottom point and the tiles at the game's angle (1.56 wide to 1 high). It
+// moves like any map (map-pan-zoom.ts) and opens on the alliance's area: where most of its members' cities are. For
+// now it shows the current positions from the game data; the elements at the side (HQ, banners, traps, cities, water,
+// mountains, mills) are dragged onto it once their places can be saved.
+import './hive-map.css';
+import { escapeForPage } from './escape.ts';
+import { TILE_WIDTH_TO_HEIGHT } from './battle-map.ts';
+import { startMapView } from './map-pan-zoom.ts';
+
+export interface MapCity { id: string; name: string; tag: string; x: number; y: number }
+
+const SIDE = 1200;
+const HALF_WIDTH = TILE_WIDTH_TO_HEIGHT / 2, HALF_HEIGHT = 0.5;
+// A tile's corner on the drawing: x to the upper right, y to the upper left.
+const at = (x: number, y: number) => [(x - y) * HALF_WIDTH, -(x + y) * HALF_HEIGHT];
+const corners = (x: number, y: number, size: number) =>
+  [at(x, y), at(x + size, y), at(x + size, y + size), at(x, y + size)].map(([a, b]) => `${a.toFixed(2)},${b.toFixed(2)}`).join(' ');
+const MAP_KEY = 'hive-map';
+const BASE = { x: -SIDE * HALF_WIDTH, y: -SIDE, width: SIDE * TILE_WIDTH_TO_HEIGHT, height: SIDE };
+
+// The elements to place, with their size in tiles as she gave them; a size not known yet is left out.
+const ELEMENTS: [string, string][] = [
+  ['Water', ''], ['Mountain', ''], ['Alliance mill', ''], ['Alliance HQ', '3×3'], ['Alliance banner', '1×1 · 7×7 territory'],
+  ['Hunting trap', '3×3'], ['City', '2×2']
+];
+
+// The middle of an alliance's members (the median of their x and of their y), so a few far cities do not pull it.
+function middleOf(cities: MapCity[]): [number, number] {
+  const middle = (values: number[]) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
+  return [middle(cities.map(one => one.x)), middle(cities.map(one => one.y))];
+}
+
+export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: (tag: string) => string): string {
+  if (!cities) return '<div class="work-page hive-page"><p class="empty">Reading the state\'s cities.</p></div>';
+  const byTag = new Map<string, MapCity[]>();
+  // Tags as the game writes them: DVL and dvl are two alliances.
+  for (const city of cities) byTag.set(city.tag, [...(byTag.get(city.tag) ?? []), city]);
+  // Opens on the alliance's area, about 70 tiles across.
+  // The view is kept per alliance, started once its tag is known.
+  const mapKey = MAP_KEY + '|' + ourTag;
+  const ours = ourTag ? byTag.get(ourTag) : undefined;
+  if (ours?.length) {
+    const [x, y] = middleOf(ours);
+    const [middleX, middleY] = at(x + 1, y + 1);
+    const width = 70 * TILE_WIDTH_TO_HEIGHT, height = width * BASE.height / BASE.width;
+    startMapView(mapKey, { x: middleX - width / 2, y: middleY - height / 2, width, height });
+  }
+  const cityShapes = cities.map(city => `<polygon class="hm-city" points="${corners(city.x, city.y, 2)}" style="--tag-colour: ${colourOf(city.tag)}">` +
+    `<title>${escapeForPage(city.tag ? `[${city.tag}]` : '')}${escapeForPage(city.name)} · X:${city.x} Y:${city.y}</title></polygon>`).join('');
+  // Zoomed out, the alliances' names where most of their members are (her: "we should see names, not the castles").
+  const names = Array.from(byTag.entries()).filter(([tag, members]) => tag && members.length >= 3).map(([tag, members]) => {
+    const [x, y] = middleOf(members);
+    const [a, b] = at(x + 1, y + 1);
+    return `<text class="hm-name" x="${a.toFixed(1)}" y="${b.toFixed(1)}" style="--tag-colour: ${colourOf(tag)}">${escapeForPage(tag)}</text>`;
+  }).join('');
+  const map = `<svg class="hm-map" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="40" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
+    ` viewBox="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}" role="img" aria-label="State map">` +
+    `<polygon class="hm-state" points="${corners(0, 0, SIDE)}"/>` +
+    // The tiles' lines, only noticed when zoomed in: one line every tile along both edges of the diamond.
+    `<defs><pattern id="hm-tiles" patternUnits="userSpaceOnUse" width="1" height="1"><path d="M1 0 L0 0 L0 1" class="hm-tile"/></pattern></defs>` +
+    `<polygon points="0,0 ${SIDE},0 ${SIDE},${SIDE} 0,${SIDE}" fill="url(#hm-tiles)" transform="matrix(${HALF_WIDTH} ${-HALF_HEIGHT} ${-HALF_WIDTH} ${-HALF_HEIGHT} 0 0)"/>` +
+    cityShapes + names + '</svg>';
+  const panel = '<aside class="hm-elements"><h3 class="part-title">Elements</h3>' +
+    ELEMENTS.map(([name, size]) => `<div class="hm-element"><b>${escapeForPage(name)}</b>${size ? `<small>${escapeForPage(size)}</small>` : ''}</div>`).join('') +
+    '</aside>';
+  return `<div class="work-page hive-page"><div class="hm-card">${map}</div>${panel}</div>`;
+}
