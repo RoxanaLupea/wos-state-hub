@@ -41,8 +41,9 @@ To build (all approved by her as mocked, 14 Dec 17:00-15 Dec 02:59):
 
 Database, her yes (15 Dec 03:02):
 - Those who pick may put a player on a list who has not answered (for now: the first run, too few answers).
-- Answer for a player: BUILT on the preview 15 Dec 03:40 (supabase/answer-for-player.sql applied). Over the Attendance
-  list only (SvS and Tyrant): R4s/R5s for their alliance's players, planners and admins for any; the same search, the
+- Answer for a player: BUILT on the preview 15 Dec 03:40 (supabase/answer-for-player.sql applied). Tyrant: above the
+  Attendance card in Add's row (her, 03:37), on the phone over the small tabs on Attendance; SvS: on top of its list.
+  R4s/R5s for their alliance's players, planners and admins for any; the same search, the
   player's own pop-up (Cancel for Later); "by" the leader under the times; the player's own answer replaces it.
 - Tyrant Attendance (her, 03:35): only the rows scroll, the button and the heads stay, phone and computer: on the preview.
 - Every name typed anywhere (MVPs, members, any list) is matched to a state player by in-game ID, one small generic
