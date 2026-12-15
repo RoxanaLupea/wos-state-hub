@@ -207,3 +207,7 @@
 /* Legion on Foundry's card, under the cannons on the left, white (her, 14 Dec 13:00). */
 .latest-panel .foundry-legion:has(.fb.cannon-art) .legion-label { left: 1.625rem; top: calc(16cqw + 1.3125rem); color: #FFFFFF; }
 .foundry-result .fb .fb-row.fb-members-row:not(:first-child) { margin-top: .75rem; }
+/* In the calendar (her, 14 Dec 19:40-19:47): the card keeps the phone card's width, centred; on a computer the laptop
+   panel's width (22.875rem, growing with the monitor's bigger text), with the monitor's margin on each side. */
+.event-folds .foundry-result { max-width: 19.375rem; margin-left: auto !important; margin-right: auto !important; }
+@media (min-width: 1000px) { .event-folds .foundry-result { max-width: min(22.875rem, calc(100% - 2.45rem)); } }
