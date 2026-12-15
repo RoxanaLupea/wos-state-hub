@@ -2,6 +2,12 @@
 
 Game rules and her plan for the maps.
 
+## The Hive planner (her, 15 Dec 13:19)
+
+- Its purpose: to build the hive the way the alliance wants it, not the way it is now.
+- The elements (HQ, banners, traps, cities and the rest) wait at the side, she thinks on the right, and are dragged and
+  dropped onto the map; nothing is placed from the game data for the plan.
+
 ## Her description of her screenshots (15 Dec 13:18; screenshots branch, map/2026-12-15-*)
 
 - Globe (domain): the blue "galaxy" ground around some cities is that player's domain, from a globe; its owner gives buffs.
