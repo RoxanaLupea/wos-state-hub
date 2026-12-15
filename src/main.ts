@@ -4482,7 +4482,7 @@ function answerForMarkup(look: BattleWindowLook, battleDate: string, day: number
   const button = `<button type="button" class="edit-button" data-answer-for="open">${ADD_ICON}<span><span class="words">Answer for a player</span></span></button>`;
   if (workChoices.get('answer-for') !== look.eventTypeId + '|' + battleDate) return button;
   const note = workChoices.get('answer-for-note') ?? '';
-  return button + '<div class="add-panel glass"><p class="add-label">Player</p>' +
+  return button + '<div class="add-panel"><p class="add-label">Player</p>' +
     playerSearchField({ key: ANSWER_FOR_SEARCH, shown: null, placeholder: 'Name or in-game ID', label: 'Player', picture: true }) +
     (note ? `<p class="add-note">${escapeForPage(note)}</p>` : '') +
     '<span class="add-actions"><button type="button" class="quiet-word" data-answer-for="close"><span class="words">Cancel</span></button></span></div>';
@@ -4515,7 +4515,7 @@ function answerForPicked(): void {
   if (!answersForPlayerOf(person, allianceId)) { say('Only players of your alliance.'); return; }
   const line = (attendanceOf(at.look.eventTypeId, at.battleDate) ?? []).find(one => one.player.playerId === player.id);
   if (line && !line.answer.answeredBy) { say(`${player.name} answered.`); return; }
-  workChoices.delete('answer-for-note');
+  if (workChoices.has('answer-for-note')) { workChoices.delete('answer-for-note'); draw(); }
   const account: AskAccount = { playerId: player.id, name: player.name, avatar: player.avatar,
     kindWord: player.alliance ? `[${player.alliance}]` : '', answer: line?.answer ?? null };
   askState = { look: at.look, battleDate: at.battleDate, dayText: longDayText(at.day), accounts: [account], index: 0,
