@@ -213,6 +213,6 @@
 @media (min-width: 1000px) { .event-folds .foundry-result { max-width: min(22.875rem, calc(100% - 2.45rem)); } }
 /* Her MVP crest (15 Dec 04:20): in the MVP band in place of the word, and on Foundry's battle MVP's picture, bigger than the
    old label. */
-.foundry-result .sd-one-mvp > b .mvp-crest { display: block; height: 1.75rem; width: auto; margin: -0.35rem 0; }
-.foundry-result .fb-battle-mvp { padding: 0; background: none; box-shadow: none; bottom: -0.3rem; line-height: 0; }
+.foundry-result .sd-one-mvp > b .mvp-crest { display: block; height: 1.5rem; width: auto; } /* as tall as the picture beside it (her, 04:26) */
+.foundry-result .fb-battle-mvp { padding: 0; background: none; box-shadow: none; bottom: -0.49rem; line-height: 0; }
 .foundry-result .fb-battle-mvp .mvp-crest { display: block; width: 2.75rem; height: auto; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
