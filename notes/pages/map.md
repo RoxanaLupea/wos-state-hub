@@ -229,6 +229,22 @@ Game rules and her plan for the maps.
 - Banners connect to the HQ (her, 16 Dec 00:59): a banner's territory must touch territory that leads back to its
   alliance's HQ territory, even only corner to corner; touching is enough, no overlap needed. A banner not connected
   to the HQ is a dead banner, shown grey.
+- Her answers on the object (16 Dec 01:10):
+  - A facility's area blocks everything: no banners, no porting, nothing in it.
+  - HQ zones: two areas of the map, which she sends. A Tundra HQ can go everywhere; the other HQ only in its own zone.
+  - The castle's area is the dark square with the castle in it, and 4 turrets 2x2 in its corners. That's it.
+  - Globes: only the highest level counts, so overlapping loses the smaller buff; we need to see the areas to place
+    them well. Globes can sit next to each other; the bigger globe covers the area. The sizes are not known.
+  - Every object is a 2D picture with a base and a height. The base fits its diamond with a little padding, so the
+    tile's colour and its fade show around it: a 3x3 object's base is about 2.5x2.5, not 3x3 and not 1x1. The base is
+    centred on its tiles (not the whole picture), the height rising above.
+  - Placing a mill, mountain or lake asks whether to lock it (normally locked at once). A locked object shows a tiny
+    lock icon, so a missed one is noticed (replaces "locked looks the same").
+  - Mills, lakes, mountains, facilities, fortresses, strongholds, the castle and turrets are part of the game's map:
+    on all maps, always, not decided by us. Plan takes only these fixed items from the game; everything else we build.
+  - Drag anything from the bar onto the map (city, mountain, mill, anything), as well as click and place. Select and
+    place several of the same thing at once: that is how a mountain or a lake is made.
+  - She gets the fortress and stronghold sizes.
 - A Hunting Trap is 3x3 and claims no territory (her, 15 Dec 13:20: "It gives no territory. It does nothing").
   Hunting Trap 2's current position: X:747 Y:490.
 - An HQ claims a lot: she thinks the HQ is 3x3 with about 6 tiles of territory on each side (unconfirmed). Alliance HQ
