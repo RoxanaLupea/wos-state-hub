@@ -32,6 +32,22 @@ export function watchForNewVersion(isEditing: () => boolean): void {
     window.history.replaceState(window.history.state, '', opened.toString());
   }
 
+  // The page itself can still come back old for a few minutes after a build is live (the host keeps a copy up to ten
+  // minutes): Reload then opened the old page and the notice came straight back (her video, 15 Dec 15:27). So the
+  // notice waits until the page the host hands out loads other code than this one.
+  const ownCode = document.querySelector<HTMLScriptElement>('script[type="module"][src*="/assets/"]')?.getAttribute('src') ?? '';
+  const pageIsNew = async (): Promise<boolean> => {
+    if (!ownCode) return true;
+    try {
+      const page = await (await fetch(`${import.meta.env.BASE_URL}?at=${Date.now()}`, { cache: 'no-store' })).text();
+      const code = /<script[^>]+type="module"[^>]+src="([^"]*\/assets\/[^"]+)"/.exec(page)?.[1]
+        ?? /<script[^>]+src="([^"]*\/assets\/[^"]+)"[^>]+type="module"/.exec(page)?.[1];
+      return !!code && code !== ownCode;
+    } catch {
+      return false;
+    }
+  };
+
   const showNotice = () => {
     if (document.querySelector('.new-version')) return;
     const notice = document.createElement('div');
@@ -56,7 +72,7 @@ export function watchForNewVersion(isEditing: () => boolean): void {
       const answer = await fetch(`${import.meta.env.BASE_URL}version.json?at=${Date.now()}`, { cache: 'no-store' });
       if (!answer.ok) return;
       const { version } = await answer.json() as { version?: string };
-      if (version && version !== ownVersion) {
+      if (version && version !== ownVersion && await pageIsNew()) {
         isNewerLive = true;
         newerVersion = version;
         actOnNewer();
