@@ -123,6 +123,21 @@ export function watchMapPanZoom(onMoved: () => void, busy: () => boolean): void 
     const map = (event.target as Element | null)?.closest?.<SVGSVGElement>('svg[data-pan-key]');
     if (!map) return;
     event.preventDefault();
+    const lines = event.deltaMode === 1 ? 33 : 1;
+    // A map that scrolls (data-wheel="scroll", the Hive map; her, 15 Dec 15:37): the wheel moves it up and down, the
+    // mouse's side wheel (or Shift) left and right, and Ctrl with the wheel zooms (a touchpad pinch arrives that way too).
+    if (map.dataset.wheel === 'scroll' && !event.ctrlKey) {
+      const view = viewOf(map);
+      const base = baseOf(map);
+      const box = map.getBoundingClientRect();
+      if (!view || !base || !box.width) return;
+      const across = event.shiftKey && !event.deltaX ? event.deltaY : event.deltaX;
+      const down = event.shiftKey && !event.deltaX ? 0 : event.deltaY;
+      const unit = view.width / box.width;
+      show(map, kept({ ...view, x: view.x + across * lines * unit, y: view.y + down * lines * unit }, base, mostOf(map)));
+      whenMoved();
+      return;
+    }
     zoomAround(map, Math.exp(-event.deltaY * (event.deltaMode === 1 ? 0.05 : 0.0015)), event.clientX, event.clientY);
   }, { passive: false });
   document.addEventListener('pointerdown', event => {

@@ -20,6 +20,8 @@ const corners = (x: number, y: number, size: number) =>
 const MAP_KEY = 'hive-map';
 // One copy of her ice field (1190 x 2576): in her screenshots at the same size a tile is about 115 pixels across.
 const GROUND_W = +(1190 / 115 * TILE_WIDTH_TO_HEIGHT).toFixed(3), GROUND_H = +(GROUND_W * 2576 / 1190).toFixed(3);
+// One copy of the castle zones' ground: as on the SvS castle map, about 9.85 tiles across.
+const CASTLE_GROUND = +(1024 / 104 * TILE_WIDTH_TO_HEIGHT).toFixed(3);
 const BASE = { x: -SIDE * HALF_WIDTH, y: -SIDE, width: SIDE * TILE_WIDTH_TO_HEIGHT, height: SIDE };
 
 // The items to place (her, 15 Dec 15:32): one entry per category; picking a category shows which ones it holds, and
@@ -93,10 +95,21 @@ function castleMarkup(): string {
   // From the back (top of the map) to the front, so the nearer ones stand in front.
   // The grey area darkens the ground and fades out at its edge; the red zone is red over it with a hard edge; the
   // square between the turrets is the darkest.
-  return `<defs><filter id="hm-fade" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="2.5"/></filter></defs>` +
-    `<polygon class="hm-ruins" points="${corners(RUINS.x, RUINS.y, RUINS.size)}" filter="url(#hm-fade)"/>` +
-    // The red zone is the ring around the castle's square, not the square itself (her, 15:23).
-    `<path class="hm-red-zone" fill-rule="evenodd" d="M${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}Z M${corners(CASTLE_SQUARE.x, CASTLE_SQUARE.y, CASTLE_SQUARE.size)}Z"/>` +
+  // Her darker ground (the SvS castle map's texture, made to repeat without seams: castle-ground.webp) under the castle
+  // zones, as the game draws them (her, 15 Dec 15:37: "use the texture you had for the castle area"). The grey area
+  // (Ruins) fades into the ice at its edge; the red zone is the same ground under a red glass, deeper red towards its
+  // edge, with a crisp red line; the square between the turrets is the darkest.
+  const ring = `M${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}Z M${corners(CASTLE_SQUARE.x, CASTLE_SQUARE.y, CASTLE_SQUARE.size)}Z`;
+  return `<defs><pattern id="hm-castle-ground" patternUnits="userSpaceOnUse" width="${CASTLE_GROUND}" height="${CASTLE_GROUND}">` +
+    `<image href="${imageUrl('map/castle-ground')}" width="${CASTLE_GROUND + 0.05}" height="${CASTLE_GROUND + 0.05}" preserveAspectRatio="none"/></pattern>` +
+    `<filter id="hm-fade" x="-0.2" y="-0.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="3"/></filter>` +
+    `<mask id="hm-ruins-fade" maskUnits="userSpaceOnUse" x="${BASE.x}" y="${BASE.y}" width="${BASE.width}" height="${BASE.height}">` +
+    `<polygon fill="#FFFFFF" points="${corners(RUINS.x + 2, RUINS.y + 2, RUINS.size - 4)}" filter="url(#hm-fade)"/></mask>` +
+    `<clipPath id="hm-red-ring"><path fill-rule="evenodd" clip-rule="evenodd" d="${ring}"/></clipPath>` +
+    `<filter id="hm-red-glow" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="1.6"/></filter></defs>` +
+    `<polygon fill="url(#hm-castle-ground)" points="${corners(RUINS.x, RUINS.y, RUINS.size)}" mask="url(#hm-ruins-fade)" pointer-events="none"/>` +
+    `<path class="hm-red-zone" fill-rule="evenodd" d="${ring}"/>` +
+    `<polygon class="hm-red-glow" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}" clip-path="url(#hm-red-ring)" filter="url(#hm-red-glow)"/>` +
     `<polygon class="hm-red-edge" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}"/>` +
     `<polygon class="hm-castle-ground" points="${corners(CASTLE_SQUARE.x, CASTLE_SQUARE.y, CASTLE_SQUARE.size)}"/>` +
     buildings.sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
@@ -301,7 +314,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
     const [a, b] = at(x + 1, y + 1);
     return `<text class="hm-name" x="${a.toFixed(1)}" y="${b.toFixed(1)}" style="--tag-colour: ${colourOf(tag)}">${escapeForPage(tag)}</text>`;
   }).join('');
-  const map = `<svg class="hm-map" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
+  const map = `<svg class="hm-map" data-wheel="scroll" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
     ` viewBox="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}" role="img" aria-label="State map">` +
     // Her ice field (15 Dec 15:02) over the whole state, about the game's size: one copy about 10 tiles across. Her
     // picture's edges did not join, so ice-field.webp is her picture blended with itself shifted by half (edges from its
