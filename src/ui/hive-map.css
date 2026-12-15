@@ -3,7 +3,7 @@
 @media (min-width: 1000px) { .work-page.hive-page { grid-template-columns: 1fr calc(var(--column) * 3 + var(--gutter) * 2); align-items: start; } }
 .hm-card { border-radius: 0.75rem; overflow: hidden; background: rgba(10, 14, 26, 0.40); }
 .hive-page .hm-map { display: block; width: 100%; height: auto; aspect-ratio: 1.56; touch-action: none; cursor: grab; user-select: none; }
-.hm-state { fill: #DCE3EE; fill-opacity: 0.10; stroke: #F2D06B; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.hm-state { fill: none; stroke: #F2D06B; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .hm-tile { fill: none; stroke: #FFFFFF; stroke-opacity: 0.14; stroke-width: 0.03; }
 .hm-city { fill: var(--tag-colour); fill-opacity: 0.85; stroke: rgba(0, 0, 0, 0.5); stroke-width: 0.5; vector-effect: non-scaling-stroke; }
 .hm-name { font-family: var(--font, sans-serif); font-weight: 800; font-size: calc(var(--map-unit, 1) * 15px); text-anchor: middle; dominant-baseline: middle; fill: #FFFFFF;

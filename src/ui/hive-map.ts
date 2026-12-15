@@ -7,6 +7,7 @@ import './hive-map.css';
 import { escapeForPage } from './escape.ts';
 import { TILE_WIDTH_TO_HEIGHT } from './battle-map.ts';
 import { startMapView } from './map-pan-zoom.ts';
+import { imageUrl } from './event-icon.ts';
 
 export interface MapCity { id: string; name: string; tag: string; x: number; y: number }
 
@@ -17,6 +18,8 @@ const at = (x: number, y: number) => [(x - y) * HALF_WIDTH, -(x + y) * HALF_HEIG
 const corners = (x: number, y: number, size: number) =>
   [at(x, y), at(x + size, y), at(x + size, y + size), at(x, y + size)].map(([a, b]) => `${a.toFixed(2)},${b.toFixed(2)}`).join(' ');
 const MAP_KEY = 'hive-map';
+// One copy of the ground texture: as on the SvS map, 1024 of its units over 104-unit cells, about 9.85 tiles across.
+const GROUND = +(1024 / 104 * TILE_WIDTH_TO_HEIGHT).toFixed(2);
 const BASE = { x: -SIDE * HALF_WIDTH, y: -SIDE, width: SIDE * TILE_WIDTH_TO_HEIGHT, height: SIDE };
 
 // The elements to place, with their size in tiles as she gave them; a size not known yet is left out.
@@ -56,6 +59,11 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   }).join('');
   const map = `<svg class="hm-map" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="40" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
     ` viewBox="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}" role="img" aria-label="State map">` +
+    // Her ground texture (the one the SvS map uses) over the whole state, the same size per tile as there: one copy about
+    // 10 tiles across (her, 15 Dec 14:56: the field first, the territory over it, the castles on the territory).
+    `<defs><pattern id="hm-ground" patternUnits="userSpaceOnUse" width="${GROUND}" height="${GROUND}">` +
+    `<image href="${imageUrl('map/ground-texture')}" width="${GROUND}" height="${GROUND}"/></pattern></defs>` +
+    `<polygon class="hm-ground" points="${corners(0, 0, SIDE)}" fill="url(#hm-ground)"/>` +
     `<polygon class="hm-state" points="${corners(0, 0, SIDE)}"/>` +
     // The tiles' lines, only noticed when zoomed in: one line every tile along both edges of the diamond.
     `<defs><pattern id="hm-tiles" patternUnits="userSpaceOnUse" width="1" height="1"><path d="M1 0 L0 0 L0 1" class="hm-tile"/></pattern></defs>` +
