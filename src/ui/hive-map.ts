@@ -265,9 +265,9 @@ function placedMarkup(items: PlacedElement[]): string {
       return { depth: middleY, markup: `<polygon class="hm-hq" data-placed="${escapeForPage(one.id)}" points="${corners(one.x, one.y, size)}"` +
         ` style="--tag-colour: ${hooks?.allianceColour(one.allianceId ?? '') ?? '#8C96A8'}"><title>${escapeForPage(labelOf(one))} · X:${one.x} Y:${one.y}</title></polygon>` + outline };
     }
-    // A bear trap's picture is smaller than its 3x3, so its tiles are marked under it (her, 17:15: "i should see the edges
-    // of the 3x3").
-    const footprint = one.kind === 'bear-trap' ? `<polygon class="hm-footprint" points="${corners(one.x, one.y, size)}" filter="url(#hm-glow)"/>` : '';
+    // Every element's tiles are marked under its picture (her, 17:15: "i should see the edges of the 3x3"; 17:44: "this
+    // goes for all the elements").
+    const footprint = pictureOf(one) ? `<polygon class="hm-footprint" points="${corners(one.x, one.y, size)}" filter="url(#hm-glow)"/>` : '';
     return { depth: middleY, markup: footprint + outline + `<image class="hm-placed" data-placed="${escapeForPage(one.id)}" href="${imageUrl(pictureOf(one))}"` +
       ` ${box} preserveAspectRatio="xMidYMid meet"><title>${escapeForPage(labelOf(one))} · X:${one.x} Y:${one.y}</title></image>` };
   }).sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
