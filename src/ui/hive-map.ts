@@ -356,8 +356,8 @@ function watchClicks(): void {
     layer.dataset.tile = key;
     const size = chosen?.size ?? 1;
     let markup = glowTile(tile[0], tile[1], size, chosen ? 'chosen' : 'hover');
-    for (let dx = -2; dx <= 2; dx++) {
-      for (let dy = -2; dy <= 2; dy++) {
+    for (let dx = -1; dx <= 1; dx++) {
+      for (let dy = -1; dy <= 1; dy++) {
         const [x, y] = [tile[0] + dx, tile[1] + dy];
         if (x < 0 || y < 0 || x >= SIDE || y >= SIDE) continue;
         const [middleX, middleY] = at(x + 0.5, y + 0.5);
