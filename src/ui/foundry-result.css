@@ -135,7 +135,7 @@
 /* A list under the main card (Foundry's Members, the Championship's Ranking details) as a card of its own: one piece
    going from blue to red (her, 14 Dec 03:01). */
 .foundry-result .fb-sub-card { margin-top: 0.625rem; padding: 0 0.625rem; border-radius: 0.75rem;
-  background: linear-gradient(90deg, rgba(79,120,200,0.40) 0%, rgba(120,95,160,0.30) 50%, rgba(190,60,46,0.36) 100%);
+  background: linear-gradient(90deg, rgba(62,96,168,0.62) 0%, rgba(120,95,160,0.52) 50%, rgba(190,60,46,0.58) 100%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
 .foundry-result .fb-sub-card > .fb-members, .foundry-result .fb-sub-card .fb-members { margin-top: 0; }
 .foundry-result .fb-sub-card > .ac-result { padding: 0; background: none; }
@@ -156,10 +156,54 @@
 .foundry-result .fb.foundry-green .fb-mvps-title { color: var(--ours); }
 .foundry-result .fb.foundry-green .vs img { filter: hue-rotate(-100deg) saturate(0.85) brightness(0.92); }
 .foundry-result .fb-sub-card.foundry-green {
-  background: linear-gradient(90deg, rgba(156,192,122,0.40) 0%, rgba(127,170,98,0.36) 50%, rgba(156,192,122,0.40) 100%); }
+  background: linear-gradient(90deg, rgba(156,192,122,0.62) 0%, rgba(127,170,98,0.56) 50%, rgba(156,192,122,0.62) 100%); }
 .foundry-result .fb-sub-card.foundry-green .fb-members-title { color: var(--ours); }
 .foundry-result .fb-sub-card.foundry-green .points-list summary::after { border-color: var(--ours); }
 .foundry-result .fb-sub-card.foundry-green .count, .foundry-result .fb-sub-card.foundry-green .fb-members,
 .foundry-result .fb-sub-card.foundry-green .fb-member .rank { color: #FFFFFF; }
 /* Legion 1 / 2 above Foundry's cards: light green, a little in from the left (her, 14 Dec 06:08). */
 .latest-panel .foundry-legion .legion-label { left: 1rem; color: #C9EBA6; }
+
+/* The cards at the in-between strength (her, 14 Dec 18:25-18:42); the Members / Ranking details cards in the same colours
+   and strength as their card. Canyon's sub-card ends in the calendar's #E8B85A. */
+.foundry-result .fb-sub-card.canyon-orange { background: linear-gradient(90deg, rgba(224,138,69,0.62), rgba(228,152,91,0.56) 40%, rgba(232,184,90,0.52)); }
+
+/* Alliance Showdown in its logo azure (her, 14 Dec 18:10-19:03): numbers as Foundry's, ours light azure, theirs light red;
+   labels, alliances and MVPs white; both totals and the MVP band on the rows' dark glass. */
+.foundry-result .fb.showdown-colours { --ours: #BCDCF6; --theirs: #FFA999; }
+.foundry-result .fb.showdown-colours .totals strong.ours, .foundry-result .fb.showdown-colours .fb-row span:first-child { color: var(--ours); }
+.foundry-result .fb.showdown-colours .totals strong.theirs, .foundry-result .fb.showdown-colours .fb-row span:last-child { color: var(--theirs); }
+.foundry-result .fb.showdown-colours .totals strong { background: rgba(10, 14, 26, 0.40); }
+.foundry-result .fb.showdown-colours .fb-row em, .foundry-result .fb.showdown-colours .sd-one-mvp > b,
+.foundry-result .fb.showdown-colours .fb-row.sd-one-mvp span.name, .foundry-result .fb.showdown-colours .fb-mvp .what,
+.foundry-result .fb.showdown-colours .fb-mvp .name, .foundry-result .fb.showdown-colours .side b, .foundry-result .fb.showdown-colours .side small,
+.foundry-result .fb.showdown-colours .side b .st { color: #FFFFFF; }
+.foundry-result .fb.showdown-colours .fb-row.sd-one-mvp span.name.theirs { color: var(--theirs); }
+.foundry-result .fb.showdown-colours .fb-row.sd-one-mvp { background: rgba(10, 14, 26, 0.40); }
+
+/* Winter Siege in its logo cobalt (her, 14 Dec 18:03-19:10): both boxes on dark cobalt glass, ours light cobalt, theirs
+   light red; no yellow text. */
+.foundry-result .fb.siege-colours { --ours: #C4D0FA; --theirs: #FFA999; }
+.foundry-result .fb.siege-colours .totals strong.ours, .foundry-result .fb.siege-colours .totals strong.theirs { background: rgba(12, 16, 52, 0.42); }
+.foundry-result .fb.siege-colours .totals strong.ours { color: var(--ours); }
+.foundry-result .fb.siege-colours .totals strong.theirs { color: var(--theirs); }
+.foundry-result .fb.siege-colours .side b, .foundry-result .fb.siege-colours .side small, .foundry-result .fb.siege-colours .side b .st { color: #FFFFFF; }
+
+/* Championship: ROUNDS 4 px lower (her, 14 Dec 19:28). */
+.foundry-result .fb.champ-colours .ac-rounds-part > .part-title { translate: 0 4px; }
+
+/* Foundry's Victory / Defeat: her cannons, rising above the card as far as Victory did (her, 14 Dec 13:00-16:35); Legion on
+   the card, on the left under the cannons, in white (13:00). */
+.foundry-result .fb.cannon-art .verdict::before, .foundry-result .fb.cannon-art .verdict::after { display: none; }
+.foundry-result .fb.cannon-art .verdict img.verdict-art { width: 11.25rem; height: auto; max-width: none; position: relative; z-index: 1; }
+.foundry-result .fb.cannon-won .verdict img.verdict-art { width: 10.14rem; margin-top: 0; }
+.foundry-result .fb.cannon-art .sides { margin-top: 2.6rem; }
+
+/* Winter Siege: her castle, no VS; the castle 8rem, its Victory / Defeat plate in the card where VS was (her, 14 Dec 18:17). */
+.foundry-result .fb.siege-art .verdict::before, .foundry-result .fb.siege-art .verdict::after { display: none; }
+.foundry-result .fb.siege-art .verdict img.verdict-art { width: 8rem; height: auto; max-width: none; margin-top: 0; }
+.foundry-result .fb.siege-art .vs { visibility: hidden; }
+.foundry-result .fb.siege-art .sides { margin-top: 1.3rem; }
+/* Legion on Foundry's card, under the cannons on the left, white (her, 14 Dec 13:00). */
+.latest-panel .foundry-legion:has(.fb.cannon-art) .legion-label { left: 1.625rem; top: calc(16cqw + 1.3125rem); color: #FFFFFF; }
+.foundry-result .fb .fb-row.fb-members-row:not(:first-child) { margin-top: .75rem; }

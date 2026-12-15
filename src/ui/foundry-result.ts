@@ -73,7 +73,7 @@ export function foundryResult(view: FoundryResultView): string {
     ? `<span class="fb-outcome"><input type="hidden" name="outcome" value="${escapeForPage(view.outcome)}">` +
       `<button type="button" class="pick-word${won ? ' on' : ''}" data-result-outcome="win">Victory!</button>` +
       `<button type="button" class="pick-word${lost ? ' on' : ''}" data-result-outcome="loss">Defeat</button></span>`
-    : verdictArt(won, lost);
+    : verdictArt(won, lost, 'foundry');
 
   const theirs = editing
     ? `<b class="fb-pair">${value('opponent_alliance', view.opponentTag, false, 'Tag')}${value('opponent_state', view.opponentState, false, 'State')}</b>` +
@@ -121,14 +121,21 @@ export function foundryResult(view: FoundryResultView): string {
   // Only the totals (a Battle Record): the short banner, as Showdown's, without the empty rows and MVPs (her, 13 Dec).
   const hasRows = editing || FOUNDRY_RESULT_ROWS.some(([ours, , theirsKey]) => detail(ours) || detail(theirsKey));
   const hasMvps = editing || FOUNDRY_MVPS.some(([, nameKey]) => detail(nameKey));
+  // The short card's members: "ours Members theirs" as one of its rows (her, 14 Dec 18:42).
+  const ourMembers = detail('members_count'), theirMembers = detail('their_members_count');
+  const shortMembers = !hasRows && (ourMembers || theirMembers)
+    ? `<div class="fb-row fb-members-row"><span>${escapeForPage(ourMembers || '—')}</span><em>Members</em><span>${escapeForPage(theirMembers || '—')}</span></div>` : '';
   const banner = battleBanner({
-    className: `${won ? ' won' : lost ? ' lost' : ''}${editing ? ' editing' : ''}${hasRows ? '' : ' no-rows'} ends foundry-green`, verdictHtml: verdict,
+    className: `${won ? ' won' : lost ? ' lost' : ''}${editing ? ' editing' : ''}${hasRows ? '' : ' no-rows'} ends foundry-green` +
+      `${!editing && (won || lost) ? ' cannon-art' : ''}${!editing && won ? ' cannon-won' : ''}`, verdictHtml: verdict,
     oursHtml: `<b><i class="st">#${view.ourState}</i> ${escapeForPage(view.ourTag)}</b><small>${escapeForPage(view.ourName)}</small>`, theirsHtml: theirs,
     icon: BULLET, ourTotalHtml: value('detail_our_points', detail('our_points')), theirTotalHtml: value('detail_their_points', detail('their_points')),
-    rowsHtml: (hasRows ? rows : '') + (hasRows ? '' : battleMvpBand(detail, view.ourTag)) + (hasMvps ? `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${mvps}</div>` : '')
+    rowsHtml: (hasRows ? rows : '') + (hasRows ? '' : battleMvpBand(detail, view.ourTag) + shortMembers) +
+      (hasMvps ? `<div class="fb-mvps-title">MVPs</div><div class="fb-mvps">${mvps}</div>` : '')
   });
-  // Members as a card of its own under the main card, the same as the Championship's Ranking details (her, 14 Dec 03:01).
-  const members = membersFold(view);
+  // Members as a card of its own under the main card, the same as the Championship's Ranking details (her, 14 Dec 03:01);
+  // on the short card a row inside it instead, since its list cannot open (her, 14 Dec 18:42).
+  const members = hasRows || editing ? membersFold(view) : '';
 
   const tabLine = `<div class="fb-tab-line">${view.tabsHtml}<span class="fb-actions">${view.actionsHtml}</span></div>`;
   const body = `<div class="foundry-result">${tabLine}${banner}${subCard(members, 'foundry-green')}${kept}</div>`;
@@ -158,10 +165,12 @@ export interface BattleBannerParts {
   // The opponent's box mirrors ours: number then picture (her, 14 Dec 18:21).
   icon: string; ourTotalHtml: string; theirTotalHtml: string; rowsHtml: string;
 }
-// Victory or Defeat as the game draws them, her pictures (13 Dec).
-export function verdictArt(won: boolean, lost: boolean): string {
+// Victory or Defeat as the game draws them, her pictures (13 Dec): the snowflake banners; Foundry's cannons (her, 14 Dec
+// 13:00-16:35) and Winter Siege's castle (her, 14 Dec 18:03) have their own.
+export function verdictArt(won: boolean, lost: boolean, kind: '' | 'foundry' | 'siege' = ''): string {
   if (!won && !lost) return '';
-  return `<img class="verdict-art" src="${imageUrl(won ? 'results/victory' : 'results/defeat')}" alt="${won ? 'Victory!' : 'Defeat'}">`;
+  const name = (kind ? kind + '-' : '') + (won ? 'victory' : 'defeat');
+  return `<img class="verdict-art" src="${imageUrl('results/' + name)}" alt="${won ? 'Victory!' : 'Defeat'}">`;
 }
 
 export function battleBanner(parts: BattleBannerParts): string {
@@ -261,8 +270,41 @@ export function drawFoundryResults(root: ParentNode): void {
   const banners = Array.from(root.querySelectorAll<HTMLElement>('.foundry-result .fb'));
   const widths = banners.map(banner => banner.clientWidth);
   banners.forEach((banner, index) => { if (widths[index]) startBanner(banner, widths[index]); });
-  const measured = banners.map((banner, index) => widths[index] ? measureBanner(banner, widths[index]) : null);
+  let measured = banners.map((banner, index) => widths[index] ? measureBanner(banner, widths[index]) : null);
+  // The latest results (not a history): the short cards one height, the room a shorter one gains shared half above its
+  // content, half under it (her, 14 Dec 18:42-18:49).
+  const boxOf = (banner: HTMLElement) => banner.closest<HTMLElement>('[data-result-panels]:not([data-in-order])');
+  const boxes = Array.from(new Set(banners.map(boxOf).filter((box): box is HTMLElement => box !== null)));
+  let grew = false;
+  for (const box of boxes) {
+    const shorts = banners.map((banner, index) => ({ banner, size: measured[index] }))
+      .filter(one => one.size && boxOf(one.banner) === box && one.banner.classList.contains('no-rows'));
+    const tallest = Math.max(0, ...shorts.map(one => (one.size as BannerSize).contentBottom));
+    for (const { banner, size } of shorts) {
+      const add = tallest - (size as BannerSize).contentBottom;
+      if (add < 1) continue;
+      const sides = banner.querySelector<HTMLElement>('.sides');
+      if (sides) sides.style.setProperty('margin-top', (parseFloat(getComputedStyle(sides).marginTop) + add / 2) + 'px', 'important');
+      const rows = banner.querySelector<HTMLElement>('.rows');
+      if (rows) rows.style.paddingBottom = add / 2 + 'px';
+      grew = true;
+    }
+  }
+  if (grew) measured = banners.map((banner, index) => widths[index] ? measureBanner(banner, widths[index]) : null);
   banners.forEach((banner, index) => { const one = measured[index]; if (one) drawBanner(banner, one); });
+  // The full Showdown card as tall as Foundry's panel beside it, the extra shared between its rows (her, 14 Dec 18:42).
+  for (const box of boxes) {
+    const foundry = box.querySelector<HTMLElement>('.latest-panel[data-result-history="foundry"] .foundry-result');
+    const showdown = box.querySelector<HTMLElement>('.latest-panel[data-result-history="showdown"] .fb.showdown-colours:not(.no-rows)');
+    const rows = showdown?.querySelector<HTMLElement>('.rows');
+    if (!foundry || !showdown || !rows || rows.children.length < 2) continue;
+    const extra = foundry.offsetHeight - (showdown.closest('.foundry-result') as HTMLElement).offsetHeight;
+    if (extra <= 0) continue;
+    rows.style.rowGap = (parseFloat(getComputedStyle(rows).rowGap) || 0) + extra / (rows.children.length - 1) + 'px';
+    const index = banners.indexOf(showdown);
+    measured[index] = measureBanner(showdown, widths[index]);
+    drawBanner(showdown, measured[index] as BannerSize);
+  }
   const slants = banners.map((banner, index) => measured[index] ? measureVs(banner, measured[index] as BannerSize) : null);
   banners.forEach((banner, index) => {
     const vs = banner.querySelector<HTMLElement>('.vs');
@@ -405,6 +447,11 @@ function startBanner(banner: HTMLElement, width: number): void {
   banner.style.setProperty('--w', width + 'px');
   banner.style.height = '';
   banner.style.marginBottom = '';
+  // Room added to match other cards is measured again each time.
+  const sides = banner.querySelector<HTMLElement>('.sides');
+  if (sides && banner.classList.contains('no-rows')) sides.style.removeProperty('margin-top');
+  const rows = banner.querySelector<HTMLElement>('.rows');
+  if (rows) { rows.style.paddingBottom = ''; rows.style.rowGap = ''; }
   const above = width * 0.16;                       // room above the halves for Victory (her picture, 0.19 tall, overlaps them a little)
   banner.style.paddingTop = (above + width * 0.035) + 'px';
   const vs = banner.querySelector<HTMLElement>('.vs');
@@ -437,7 +484,8 @@ function drawBanner(banner: HTMLElement, size: BannerSize): void {
   banner.style.height = height + 'px';
   banner.style.marginBottom = -below + 'px';
   const middle = width / 2, top = above, flat = width * 0.37, dip = width * 0.075;
-  const corner = ends ? 12 : 0;
+  // A short card (no rows): its bottom corners as round as its top ones (her, 14 Dec 18:10).
+  const corner = short ? 30 : ends ? 12 : 0;
   // A banner of one piece with the V cut, going from blue to red (the Championship's, her 14 Dec 02:36: "keep the v shape
   // ... and the card going from blue to red").
   // Foundry's card: one piece in Foundry green, the same on both sides (her, 14 Dec 05:10-06:10).
@@ -457,9 +505,7 @@ function drawBanner(banner: HTMLElement, size: BannerSize): void {
   art.innerHTML = `<defs>
     <linearGradient id="fb-blue-${uid}" x1="1" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="rgb(124,157,214)" stop-opacity="0.44"/><stop offset="0.55" stop-color="rgb(79,120,200)" stop-opacity="0.32"/><stop offset="1" stop-color="rgb(60,95,170)" stop-opacity="0.36"/></linearGradient>
     <linearGradient id="fb-red-${uid}" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="rgb(245,120,95)" stop-opacity="0.42"/><stop offset="0.55" stop-color="rgb(190,60,46)" stop-opacity="0.30"/><stop offset="1" stop-color="rgb(160,44,36)" stop-opacity="0.34"/></linearGradient>
-    <linearGradient id="fb-blend-${uid}" x1="0" y1="0" x2="1" y2="0">${green
-      ? '<stop offset="0" stop-color="#9CC07A" stop-opacity="0.44"/><stop offset="0.5" stop-color="#7FAA62" stop-opacity="0.40"/><stop offset="1" stop-color="#9CC07A" stop-opacity="0.44"/>'
-      : '<stop offset="0" stop-color="rgb(79,120,200)" stop-opacity="0.40"/><stop offset="0.5" stop-color="rgb(120,95,160)" stop-opacity="0.30"/><stop offset="1" stop-color="rgb(190,60,46)" stop-opacity="0.36"/>'}</linearGradient>
+    <linearGradient id="fb-blend-${uid}" x1="0" y1="0" x2="1" y2="0">${cardStops(banner)}</linearGradient>
     <linearGradient id="fb-sheen-${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.10"/><stop offset="0.3" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <radialGradient id="fb-shade-${uid}" cx="0.5" cy="0.2" r="0.85"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.08"/></radialGradient>
     <radialGradient id="fb-light-${uid}" cx="0.5" cy="0.08" r="0.55"><stop offset="0" stop-color="#fff" stop-opacity="0.20"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -474,6 +520,28 @@ function drawBanner(banner: HTMLElement, size: BannerSize): void {
       : `<rect x="0" y="${top}" width="${width}" height="${height - top}" fill="#fff" filter="url(#fb-grain-${uid})" clip-path="url(#fb-both-${uid})"/>`).join('')}</g>`;
   const verdict = banner.querySelector<HTMLElement>('.verdict');
   if (verdict) verdict.style.top = (verdict.querySelector('.verdict-art') ? -2 : top - width * 0.125) + 'px';
+}
+
+// Each card in its event's colours, at the in-between strength (her, 14 Dec 18:25-18:42: "the more fuller card", less
+// see-through than before, still see-through): Foundry green, Canyon orange ending in the calendar's #E8B85A, Showdown
+// azure and Winter Siege cobalt from their logos, the Championship blue to red.
+export const CARD_COLOURS: Record<string, [number, string, number][]> = {
+  'foundry-green': [[0, '#9CC07A', 0.62], [0.5, '#7FAA62', 0.56], [1, '#9CC07A', 0.62]],
+  'canyon-orange': [[0, '#E08A45', 0.62], [0.4, '#E4985B', 0.56], [1, '#E8B85A', 0.52]],
+  'showdown-colours': [[0, '#2673B7', 0.62], [1, '#175796', 0.58]],
+  'siege-colours': [[0, '#4463C3', 0.62], [1, '#3048A6', 0.58]],
+  'champ-colours': [[0, '#3E60A8', 0.62], [0.5, '#785FA0', 0.52], [1, '#BE3C2E', 0.58]]
+};
+
+function cardStops(banner: HTMLElement): string {
+  const name = Object.keys(CARD_COLOURS).find(one => banner.classList.contains(one)) ?? 'champ-colours';
+  return CARD_COLOURS[name].map(([at, colour, strength]) => `<stop offset="${at}" stop-color="${colour}" stop-opacity="${strength}"/>`).join('');
+}
+
+// The same colours as a CSS gradient, for the Members / Ranking details cards under a card (her, 14 Dec 18:42).
+export function cardGradient(name: string): string {
+  return `linear-gradient(90deg, ${(CARD_COLOURS[name] ?? CARD_COLOURS['champ-colours']).map(([at, colour, strength]) =>
+    `color-mix(in srgb, ${colour} ${Math.round(strength * 100)}%, transparent) ${at * 100}%`).join(', ')})`;
 }
 
 // VS is slanted: its letters, not its box, sit on the seam.

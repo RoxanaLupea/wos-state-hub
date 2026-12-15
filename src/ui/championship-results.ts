@@ -205,13 +205,31 @@ function rankingSection(options: ChampionshipDrawOptions): string {
 
 // Her card inside the battle banner's shape (her, 14 Dec 02:36): the V cut kept, one piece going from blue to red, the
 // rank badge where Victory sits (the place written out from 4th down).
-function championshipCard(rank: number | null, inside: string, under: string): string {
-  // The badge on her silver banner with its snowflake, the same kind as Victory and Defeat (her, 14 Dec 03:19).
-  const verdict = rank && rank <= 3 ? `<span class="ac-verdict"><img class="verdict-art" src="${imageUrl('results/rank-banner')}" alt="">` +
+// The game's podium (her, 14 Dec 17:33-17:35): the top 3 from the saved Ranking details on her shields, 2 / 1 / 3, ours
+// marked; tag, name, state and points as the game writes them. 1 rises above the card as far as Victory does on Foundry.
+function podium(ranking: RankingRow[]): string {
+  const top = ranking.slice(0, 3);
+  if (top.length < 3) return '';
+  const shield = (row: RankingRow, place: number) => {
+    const written = /^\[([^\]]+)\]\s*(.*)$/.exec(row.alliance);
+    const tag = written ? written[1] : row.alliance, name = written ? written[2] : '';
+    return `<div class="cc-shield s${place}${row.isUs ? ' ours' : ''}"><img src="${imageUrl('results/podium-' + place)}" alt="${place}">` +
+      `<div class="cc-in"><b>${escapeForPage(tag)}</b>${name ? `<small>${escapeForPage(name)}</small>` : ''}` +
+      `<i class="st">#${escapeForPage(row.state)}</i>${row.points ? `<strong>${escapeForPage(row.points)} pts</strong>` : ''}</div></div>`;
+  };
+  return `<div class="cc-shields">${shield(top[1], 2)}${shield(top[0], 1)}${shield(top[2], 3)}</div>`;
+}
+
+function championshipCard(rank: number | null, inside: string, under: string, ranking: RankingRow[] = []): string {
+  const shields = podium(ranking);
+  // The badge on her silver banner with its snowflake, the same kind as Victory and Defeat (her, 14 Dec 03:19), while
+  // no Ranking details are saved.
+  const verdict = shields ? shields : rank && rank <= 3 ? `<span class="ac-verdict"><img class="verdict-art" src="${imageUrl('results/rank-banner')}" alt="">` +
     `<img class="ac-verdict-badge" src="${imageUrl('ranks/rank-' + rank)}" alt="${ordinal(rank)}"></span>`
     : rank ? `<b>${ordinal(rank)}</b>` : '';
   return '<div class="foundry-result ac-banner">' + battleBanner({
-    className: ' blend', verdictHtml: verdict, oursHtml: '', theirsHtml: '', icon: '', ourTotalHtml: '', theirTotalHtml: '', rowsHtml: inside
+    className: ` blend champ-colours${shields ? ' champ-podium' : ''}`, verdictHtml: verdict, oursHtml: '', theirsHtml: '', icon: '', ourTotalHtml: '',
+    theirTotalHtml: '', rowsHtml: (shields ? '<div class="cc-podium-space"></div>' : '') + inside
   }) + subCard(under) + '</div>';
 }
 
@@ -249,7 +267,7 @@ export function championshipResult(options: ChampionshipDrawOptions): string {
       '<p class="form-message" data-form-message></p></form>'
     : championshipCard(view.rank, `<div class="svs-result ac-result">${body}` +
       (options.contributors.length ? `<div class="ac-credit"><span>Submitted by</span>${options.contributors.join('')}</div>` : '') + '</div>',
-      ranking ? `<div class="svs-result ac-result">${ranking}</div>` : '');
+      ranking ? `<div class="svs-result ac-result">${ranking}</div>` : '', view.ranking);
 }
 
 // A lane tapped while adding: it turns won or lost, and its round's flags follow.

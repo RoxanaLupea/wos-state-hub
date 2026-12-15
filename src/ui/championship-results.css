@@ -2,8 +2,9 @@
    blue for a lane we won and red for one we lost, and the group ranking. */
 .ac-lanes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem; margin-top: 0.375rem; }
 .ac-lane { display: block; height: 0.375rem; padding: 0; border: none; border-radius: 62.4375rem; }
-.ac-lane.o { background: linear-gradient(90deg, var(--ours-deep), var(--ours)); }
-.ac-lane.t { background: linear-gradient(90deg, var(--theirs), var(--theirs-deep)); }
+/* Lanes golden for a lane we won, light grey for one we lost (her, 14 Dec 19:03). */
+.ac-lane.o { background: linear-gradient(90deg, #D9A93E, #F8D068); }
+.ac-lane.t { background: linear-gradient(90deg, #D3D8E0, #B4BAC6); }
 /* A lane is tapped while adding: the tap reaches a little above and below it. */
 button.ac-lane { position: relative; cursor: pointer; }
 button.ac-lane::after { content: ''; position: absolute; inset: -9px 0; }
@@ -22,8 +23,9 @@ button.ac-lane::after { content: ''; position: absolute; inset: -9px 0; }
 .ac-rank > span.who { color: var(--text); white-space: nowrap; overflow: hidden; overflow: clip visible; min-width: 0; text-overflow: ellipsis; }
 .ac-rank > span.who small { display: block; margin-top: 1px; font-size: 0.75rem; font-weight: 700; color: var(--text-faint); }
 .ac-rank > .head { padding: 0 0 0.25rem; font-size: 0.65625rem; font-weight: 800; letter-spacing: 0.02em; color: var(--text-faint); }
-.ac-rank > .us, .ac-rank > .us.who { color: var(--ours); font-weight: 800; }
-.ac-rank > .us.who small { color: color-mix(in srgb, var(--ours) 70%, transparent); }
+/* Our row in the WIN's yellow (her, 14 Dec 19:37). */
+.ac-rank > .us, .ac-rank > .us.who { color: #F8D068; font-weight: 800; }
+.ac-rank > .us.who small { color: color-mix(in srgb, #F8D068 70%, transparent); }
 .ac-rank.editing { grid-template-columns: 2.75rem minmax(0, 1fr) 1.5rem 1.75rem 2.25rem; column-gap: 0.25rem; }
 .ac-rank.editing > .head { font-size: 0.59375rem; letter-spacing: 0; }
 .ac-rank .svs-field { width: 100%; height: 1.375rem; padding: 0 0.1875rem; box-sizing: border-box; font-size: 0.8125rem; font-weight: 700; line-height: 1; text-align: right; color: var(--text); }
@@ -84,3 +86,30 @@ button.ac-lane::after { content: ''; position: absolute; inset: -9px 0; }
 .foundry-result.ac-banner .fb .ac-verdict { position: relative; display: block; }
 .foundry-result.ac-banner .fb .ac-verdict-badge { position: absolute; left: 50%; top: 50%; height: calc(var(--w) * 0.15); width: auto;
   transform: translate(-50%, -50%); filter: drop-shadow(0 0.125rem 0.25rem rgba(0,0,0,.35)); }
+
+/* The podium (her, 14 Dec 17:33-19:28): 1 bigger in the middle, rising above the card as far as Victory does on Foundry; 2
+   and 3 lower beside it; ROUNDS centred under it. */
+.foundry-result .fb.champ-podium .verdict { left: 0; right: 0; transform: none; width: auto; }
+.foundry-result .fb.champ-podium .verdict::before, .foundry-result .fb.champ-podium .verdict::after { display: none; }
+.foundry-result .fb.champ-podium .cc-shields { position: relative; height: 8.5rem; margin-top: -14px; }
+.foundry-result .fb.champ-podium .cc-shield { position: absolute; top: 0; }
+.foundry-result .fb.champ-podium .cc-shield img { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,.5)); }
+.foundry-result .fb.champ-podium .cc-shield.s1 { width: 7.75rem; left: 50%; transform: translateX(-50%); z-index: 2; }
+.foundry-result .fb.champ-podium .cc-shield.s2, .foundry-result .fb.champ-podium .cc-shield.s3 { width: 5.9rem; top: 1.5rem; }
+.foundry-result .fb.champ-podium .cc-shield.s2 { left: calc(50% - 3.625rem - .15rem - 5.9rem); }
+.foundry-result .fb.champ-podium .cc-shield.s3 { right: calc(50% - 3.625rem - .15rem - 5.9rem); }
+.foundry-result .fb.champ-podium .cc-in { position: absolute; left: 22%; right: 22%; top: 34%; bottom: 16%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.7); line-height: 1.1; min-width: 0; }
+.foundry-result .fb.champ-podium .s1 .cc-in { left: 29%; right: 29%; top: 30%; }
+.foundry-result .fb.champ-podium .cc-in b { font-size: .85rem; font-weight: 800; color: #fff; font-style: normal; }
+.foundry-result .fb.champ-podium .s1 .cc-in b { font-size: 1.15rem; }
+.foundry-result .fb.champ-podium .cc-in small { font-size: .58rem; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.foundry-result .fb.champ-podium .cc-in .st { font-style: normal; font-size: .58rem; opacity: .9; }
+.foundry-result .fb.champ-podium .cc-in strong { font-size: .72rem; font-weight: 800; margin-top: .15rem; }
+.foundry-result .fb.champ-podium .s1 .cc-in small, .foundry-result .fb.champ-podium .s1 .cc-in .st { font-size: .58rem; }
+.foundry-result .fb.champ-podium .s1 .cc-in strong { font-size: .85rem; }
+.foundry-result .fb.champ-podium .cc-podium-space { height: 45px; } /* the mockup's 51 px over the sides, here at the top of the rows */
+.foundry-result .fb.champ-podium .ac-rounds-part > .part-title { text-align: center; justify-content: center; margin-left: 0; margin-right: 0;
+  padding-left: 0; padding-right: 0; }
+.foundry-result .fb.champ-podium .ac-round { padding-top: .3rem; padding-bottom: .3rem; }
+.foundry-result .fb.champ-podium .ac-rounds-title, .foundry-result .fb.champ-podium .rounds-title { margin-top: 0; }

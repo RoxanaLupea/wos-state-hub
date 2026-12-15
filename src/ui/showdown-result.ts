@@ -136,6 +136,9 @@ export function showdownResult(view: ShowdownResultView): string {
       `<div class="fb-mvp"><span class="what">${escapeForPage(what)}</span><span class="pic-spot"><span class="pic">${pictureOf(player.avatar, player.name)}</span></span>` +
       `<span class="name">${escapeForPage(player.name)}</span>${player.alliance ? `<span class="ally">[${escapeForPage(player.alliance)}]</span>` : ''}</div>`;
     const battleMvp = writtenPlayer(detail('battle_mvp'), detail('battle_mvp_id'), detail('battle_mvp_avatar'));
+    // An opponent's MVP in light red, as Foundry's (her, 14 Dec): whose he was is the tag written then.
+    const thenTag = /^\[([^\]]+)\]/.exec(detail('battle_mvp'))?.[1] ?? '';
+    const battleMvpIsTheirs = Boolean(thenTag) && thenTag.toUpperCase() !== view.ourTag.toUpperCase();
     // All the MVPs on one row (her, 13 Dec: "They have to fit in one row"): the days by number, the names they won under
     // are on the rows above.
     const dayMvps = days.map(({ day }) =>
@@ -143,12 +146,12 @@ export function showdownResult(view: ShowdownResultView): string {
     // The event's MVP: one band on the banner, a small picture and the name, as the game's card (her, 13 Dec: "only 1 line
     // with a small pic when we only have one mvp"; "keep the band from the short card"). The days' MVPs: one row under it.
     const oneLine = battleMvp ? `<div class="fb-row sd-one-mvp"><b>MVP</b><span class="pic">${pictureOf(battleMvp.avatar, battleMvp.name)}</span>` +
-      `<span class="name">${battleMvp.alliance ? `[${escapeForPage(battleMvp.alliance)}]` : ''}${escapeForPage(battleMvp.name)}</span></div>` : '';
+      `<span class="name${battleMvpIsTheirs ? ' theirs' : ''}">${battleMvp.alliance ? `[${escapeForPage(battleMvp.alliance)}]` : ''}${escapeForPage(battleMvp.name)}</span></div>` : '';
     const cells = dayMvps;
     const horn = hornImage ? hornImage.replace('<img ', '<img class="sd-horn-icon" ') : '';
     return '<div class="foundry-result showdown-banner">' + battleBanner({
       // Ends just after its last line, as Foundry's and the Championship's (her, 14 Dec 03:01).
-      className: `${won ? ' won' : lost ? ' lost' : ''}${dayRows ? '' : ' no-rows'} ends`, verdictHtml: verdictArt(won, lost),
+      className: `${won ? ' won' : lost ? ' lost' : ''}${dayRows ? '' : ' no-rows'} ends blend showdown-colours`, verdictHtml: verdictArt(won, lost),
       oursHtml: `<b><i class="st">#${view.ourState}</i> ${escapeForPage(view.ourTag)}</b><small>${escapeForPage(view.ourName)}</small>`,
       theirsHtml: `<b>${view.opponentTag ? `${escapeForPage(view.opponentTag)} ` : ''}${view.opponentState ? '<i class="st">#' + escapeForPage(view.opponentState) + '</i>' : ''}</b>` +
         `<small>${escapeForPage(detail('opponent_name'))}</small>`,
