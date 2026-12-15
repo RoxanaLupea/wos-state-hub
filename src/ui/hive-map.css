@@ -15,3 +15,6 @@
 @media (max-width: 999px) { .hm-elements { flex-direction: row; overflow-x: auto; } .hm-element { flex: none; } }
 /* Where no one can teleport (her, 15 Dec 14:58: dark grey), as the castle's ground on the castle map. */
 .hm-no-teleport { fill: rgba(16, 18, 32, 0.42); pointer-events: none; }
+.hm-ruins { fill: rgba(40, 42, 62, 0.42); pointer-events: none; }
+.hm-red-zone { fill: rgba(150, 40, 48, 0.35); stroke: rgba(200, 40, 40, 0.9); stroke-width: 0.15; pointer-events: none; }
+.hm-castle-ground { fill: rgba(16, 18, 32, 0.45); pointer-events: none; }

@@ -28,12 +28,16 @@ const ELEMENTS: [string, string][] = [
   ['Hunting trap', '3×3'], ['City', '2×2']
 ];
 
-// Sunfire Castle and its turrets, laid out as the SvS castle map draws them (battle-map.ts: 2x2 spots, the castle's
-// square 6 spots across with a turret on each corner and the castle on the middle 4), centred on the state's middle; the
-// castle in her screenshot is at X:599 Y:599 (notes/events/svs.md). The square is dark: no one teleports there.
+// Sunfire Castle as the game has it (her screenshots, 15 Dec 15:19; bottom corners): the castle at X:597 Y:597, the
+// Southwing Turret at X:594 Y:594, the red zone (Relic) from X:586 Y:586, the grey area (Ruins) out to X:554 Y:554,
+// where it fades into the lighter ground. All of it centred on the state's middle, so the other turrets and the far
+// corners mirror these.
+const CASTLE = { x: 597, y: 597, size: 6 };
+const TURRET_SIZE = 3;
+const TURRETS = [[594, 594], [594, 603], [603, 594], [603, 603]];
 const CASTLE_SQUARE = { x: 594, y: 594, size: 12 };
-const TURRETS = [[594, 594], [594, 604], [604, 594], [604, 604]];
-const CASTLE = { x: 596, y: 596, size: 8 };
+const RED_ZONE = { x: 586, y: 586, size: 28 };
+const RUINS = { x: 554, y: 554, size: 92 };
 // A picture standing on its footprint as on the castle map: its base fits the footprint's diamond, centred on it.
 function standing(x: number, y: number, size: number, picture: string, heightToWidth: number, fit: number): { depth: number; markup: string } {
   const [middleX, middleY] = at(x + size / 2, y + size / 2);
@@ -43,10 +47,15 @@ function standing(x: number, y: number, size: number, picture: string, heightToW
     ` width="${width.toFixed(2)}" height="${height.toFixed(2)}" pointer-events="none"/>` };
 }
 function castleMarkup(): string {
-  const buildings = TURRETS.map(([x, y]) => standing(x, y, 2, 'map/turret', 640 / 553, 0.55));
-  buildings.push(standing(CASTLE.x, CASTLE.y, CASTLE.size, 'map/sunfire-castle', 1024 / 991, 0.5));
+  const buildings = TURRETS.map(([x, y]) => standing(x, y, TURRET_SIZE, 'map/turret', 640 / 553, 0.75));
+  buildings.push(standing(CASTLE.x, CASTLE.y, CASTLE.size, 'map/sunfire-castle', 1024 / 991, 0.9));
   // From the back (top of the map) to the front, so the nearer ones stand in front.
-  return `<polygon class="hm-no-teleport" points="${corners(CASTLE_SQUARE.x, CASTLE_SQUARE.y, CASTLE_SQUARE.size)}"/>` +
+  // The grey area darkens the ground and fades out at its edge; the red zone is red over it with a hard edge; the
+  // square between the turrets is the darkest.
+  return `<defs><filter id="hm-fade" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="2.5"/></filter></defs>` +
+    `<polygon class="hm-ruins" points="${corners(RUINS.x, RUINS.y, RUINS.size)}" filter="url(#hm-fade)"/>` +
+    `<polygon class="hm-red-zone" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}"/>` +
+    `<polygon class="hm-castle-ground" points="${corners(CASTLE_SQUARE.x, CASTLE_SQUARE.y, CASTLE_SQUARE.size)}"/>` +
     buildings.sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
 }
 
