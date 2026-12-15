@@ -5,7 +5,7 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 
 ## Now (her, 15 Dec 03:02): build every mockup into real code on the preview; she checks, then says when to merge
 
-Nothing goes live until she says. The mockup scripts in tools/render/mockups/ are the specification (what each looks
+Nothing goes live until she says. Read tools/render/mockups/README.md first. The mockup scripts there are the specification (what each looks
 like, with her words in the comments); render with shot_all.py / shot_short.py (full and short data: tools/render/data
 copies made by hand; Showdown day points and "Sample" MVPs are made up, never saved) and calwidth.py, roster3.py.
 
