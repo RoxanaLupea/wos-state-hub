@@ -186,3 +186,7 @@ Mistakes: 50
 105. 15 Dec 20:20: poured the research, findings and the whole flow into one huge message instead of a short one she can follow.
 106. 15 Dec 20:30: part 1 of the flow in unclear words she could not follow ("pointer", "30 tiles", the phone line); did not use the map edges to show where the bar can go.
 107. 15 Dec 20:33: wrote "X Y goes on the bar" as decided; she never approved it or saw it.
+108. 15 Dec 20:20: poured the research, findings and the whole flow into one huge message instead of a short one she can follow.
+109. 15 Dec 20:30: part 1 of the flow in unclear words she could not follow ("pointer", "30 tiles", the phone line); did not use the map edges to show where the bar can go.
+110. 15 Dec 20:33: wrote "X Y goes on the bar" as decided; she never approved it or saw it.
+111. 15 Dec 20:37: put every kind of tint on the map in one bucket (territory, placing preview, buildings) instead of defining each kind.
