@@ -226,6 +226,9 @@ Game rules and her plan for the maps.
   which banner holds an overlapping area, to match the game (her, 16 Dec 00:57). Above all for banners of different
   alliances: a banner on existing territory gives less than 7x7.
 - A locked object looks the same as an unlocked one (her, 16 Dec 00:57).
+- Banners connect to the HQ (her, 16 Dec 00:59): a banner's territory must touch territory that leads back to its
+  alliance's HQ territory, even only corner to corner; touching is enough, no overlap needed. A banner not connected
+  to the HQ is a dead banner, shown grey.
 - A Hunting Trap is 3x3 and claims no territory (her, 15 Dec 13:20: "It gives no territory. It does nothing").
   Hunting Trap 2's current position: X:747 Y:490.
 - An HQ claims a lot: she thinks the HQ is 3x3 with about 6 tiles of territory on each side (unconfirmed). Alliance HQ
