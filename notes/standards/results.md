@@ -21,7 +21,9 @@ Applies to every event and page. A page or event never draws this element anothe
 
 - Players of our alliance in results (MVPs, battle MVPs, members), old results too: always matched to their game
   account's ID, so the card shows the account with its picture; the written name only when no account is found
-  (Roxanne, 14 Dec 06:39: "we should always try to match an id to display the account with the pic").
+  (Roxanne, 14 Dec 06:39: "we should always try to match an id to display the account with the pic"). Matched by ID,
+  the player shows the tag of where they are now (her, 15 Dec 04:00: "wherever they go, they get the tag"); the tag
+  written in a result only decides between players who share a name.
 
 - Each alliance records its own result for alliance events: Foundry, Canyon, Showdown,
   Winter Siege and Alliance Championship. Foundry and Canyon record one result per
