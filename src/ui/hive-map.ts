@@ -126,7 +126,7 @@ const RUINS = { x: 554, y: 554, size: 92 };
 // the base's diamond, and that row's width, as parts of the picture's width and height; then height / width.
 const BASES: Record<string, [number, number, number, number]> = {
   'banner-dvl-yellow': [0.524, 0.837, 0.827, 1.634], 'banner-dvl-red': [0.533, 0.836, 0.831, 1.637],
-  'banner-gal': [0.523, 0.837, 0.827, 1.636], hq: [0.518, 0.694, 0.920, 0.969], 'bear-trap': [0.504, 0.560, 0.970, 0.969],
+  'banner-gal': [0.523, 0.837, 0.827, 1.636], hq: [0.518, 0.694, 0.920, 0.969], 'bear-trap': [0.504, 0.595, 0.970, 0.969],
   'alliance-coal-mine': [0.498, 0.603, 0.997, 0.808], 'alliance-woodmill': [0.506, 0.636, 0.984, 0.870],
   'alliance-farm': [0.500, 0.636, 0.972, 0.861], 'alliance-iron-mine': [0.506, 0.602, 0.931, 0.753],
   'facility-1': [0.502, 0.590, 0.977, 0.767], 'facility-2': [0.500, 0.633, 0.981, 0.861],
@@ -136,15 +136,29 @@ const BASES: Record<string, [number, number, number, number]> = {
 // How much of its tiles' width a picture's base covers: a building's base sits just inside its tiles, so they show
 // round it; its towers may rise above (her, 17:20: "when we place it we place the base"). A banner's stand is smaller,
 // as in the game; a city small as in the game, its name under it.
-// The bear trap's round stone base sits inside its 3x3 with the 3x3's edges showing (her, 17:15 and 17:31) (her, 15 Dec 17:15: no element
+// The bear trap, walls and all, sits inside its 3x3 with the 3x3's edges showing; only its one tall tower rises above
+// (her, 17:15, 17:20, 17:33). 0.56 is the largest that fits (measured on its outline). (her, 15 Dec 17:15: no element
 // overflows its squares).
-const baseFit = (picture: string) => picture.startsWith('map/banner') ? 0.6 : picture.startsWith('map/castle') ? 0.42 : picture === 'map/bear-trap' ? 0.66 : 0.9;
+const baseFit = (picture: string) => picture.startsWith('map/banner') ? 0.6 : picture.startsWith('map/castle') ? 0.42 : picture === 'map/bear-trap' ? 0.56 : 0.9;
 
 // The box a picture is drawn in so that its base sits in the middle of its tiles.
+// Her own placing of a picture in its tiles (her, 17:33: "a way for me to place it in the 3x3"): size, up/down and
+// left/right from the sliders, kept in this browser only until she sends the numbers and they go into BASES.
+const TRY_KEY = 'hivePictureTry';
+function tried(): Record<string, [number, number, number]> {
+  try { return JSON.parse(window.localStorage.getItem(TRY_KEY) ?? '{}') as Record<string, [number, number, number]>; } catch { return {}; }
+}
+function settingsOf(picture: string): [number, number, number] {
+  const name = picture.replace('map/', '');
+  const [baseX, baseY] = BASES[name] ?? [0.5, 0.75];
+  return tried()[name] ?? [baseFit(picture), baseY, baseX];
+}
+
 function onItsBase(picture: string, x: number, y: number, size: number): string {
   const [middleX, middleY] = at(x + size / 2, y + size / 2);
-  const [baseX, baseY, baseWidth, heightToWidth] = BASES[picture.replace('map/', '')] ?? [0.5, 0.75, 1, 1];
-  const width = size * TILE_WIDTH_TO_HEIGHT * baseFit(picture) / baseWidth, height = width * heightToWidth;
+  const [, , baseWidth, heightToWidth] = BASES[picture.replace('map/', '')] ?? [0.5, 0.75, 1, 1];
+  const [fit, baseY, baseX] = settingsOf(picture);
+  const width = size * TILE_WIDTH_TO_HEIGHT * fit / baseWidth, height = width * heightToWidth;
   return `x="${(middleX - baseX * width).toFixed(2)}" y="${(middleY - baseY * height).toFixed(2)}" width="${width.toFixed(2)}" height="${height.toFixed(2)}"`;
 }
 
@@ -258,6 +272,16 @@ function viewsMarkup(): string {
     `<button type="button" class="hm-view${viewIsPlan() ? ' open' : ''}" data-hm-action="view-plan">Plan</button></div>`;
 }
 
+function fittingMarkup(picture: string): string {
+  if (!picture || !BASES[picture.replace('map/', '')]) return '';
+  const [fit, baseY, baseX] = settingsOf(picture);
+  const slider = (name: string, label: string, value: number, min: number, max: number) =>
+    `<label class="hm-fit-row">${label}<input type="range" class="hm-fit" data-fit="${name}" min="${min}" max="${max}" step="0.005" value="${value}"></label>`;
+  return `<div class="hm-fitting">${slider('size', 'Size', fit, 0.2, 1.4)}${slider('up', 'Up / down', 1.2 - baseY, 0.2, 0.9)}` +
+    `${slider('side', 'Left / right', 1 - baseX, 0.2, 0.8)}<code class="hm-fit-numbers">${picture.replace('map/', '')} ${fit.toFixed(3)} ${baseY.toFixed(3)} ${baseX.toFixed(3)}</code>` +
+    `<button type="button" class="edit-button" data-hm-action="copy-fit"><span><span class="words">Copy</span></span></button></div>`;
+}
+
 function panelMarkup(): string {
   // The categories down the side; the open one's choices right under it, small, two per row.
   const list = categories().map(category => {
@@ -285,7 +309,8 @@ function panelMarkup(): string {
   const item = placed?.find(one => one.id === selectedId);
   const selected = item ? `<div class="hm-selected-item">${pictureMarkup(pictureOf(item), item.allianceId ?? undefined)}<span>${escapeForPage(labelOf(item))}</span></div>` +
     (hooks?.canPlace(item.allianceId) ? where(String(item.x), String(item.y), 'move', 'Move') +
-      '<div class="hm-where"><button type="button" class="edit-button" data-hm-action="remove"><span><span class="words">Remove</span></span></button></div>' : '') : '';
+      '<div class="hm-where"><button type="button" class="edit-button" data-hm-action="remove"><span><span class="words">Remove</span></span></button></div>' +
+      fittingMarkup(pictureOf(item)) : '') : '';
   return `<aside class="hm-elements"><div class="hm-categories">${list}</div>${choosing}${selected}` +
     (problem ? `<p class="hm-problem">${escapeForPage(problem)}</p>` : '') + '</aside>';
 }
@@ -553,6 +578,28 @@ function watchClicks(): void {
     selectedId = id;
     void move(item.x + to[0] - from[0], item.y + to[1] - from[1]);
   };
+  document.addEventListener('input', event => {
+    const input = (event.target as Element | null)?.closest?.<HTMLInputElement>('.hive-page .hm-fit');
+    const item = placed?.find(one => one.id === selectedId);
+    if (!input || !item) return;
+    const picture = pictureOf(item), name = picture.replace('map/', '');
+    const [fit, baseY, baseX] = settingsOf(picture);
+    const value = Number(input.value);
+    const next: [number, number, number] = input.dataset.fit === 'size' ? [value, baseY, baseX]
+      : input.dataset.fit === 'up' ? [fit, 1.2 - value, baseX] : [fit, baseY, 1 - value];
+    const all = tried();
+    all[name] = next;
+    try { window.localStorage.setItem(TRY_KEY, JSON.stringify(all)); } catch { /* this view only */ }
+    // Only the pictures move; the sliders stay where her finger is.
+    document.querySelectorAll<SVGImageElement>(`.hive-page image[href*="${name}"]`).forEach(image => {
+      const owner = placed?.find(one => one.id === image.getAttribute('data-placed'));
+      if (!owner) return;
+      const box = onItsBase(picture, owner.x, owner.y, optionOf(owner)?.size ?? 1).match(/[\d.-]+/g) ?? [];
+      ['x', 'y', 'width', 'height'].forEach((key, index) => image.setAttribute(key, box[index]));
+    });
+    const numbers = document.querySelector('.hive-page .hm-fit-numbers');
+    if (numbers) numbers.textContent = `${name} ${next[0].toFixed(3)} ${next[1].toFixed(3)} ${next[2].toFixed(3)}`;
+  });
   document.addEventListener('change', event => {
     const select = (event.target as Element | null)?.closest?.<HTMLSelectElement>('.hive-page .hm-type');
     if (select) facilityType = select.value;
@@ -592,6 +639,11 @@ function watchClicks(): void {
       const tile = typedTile(target);
       if (!tile) { problem = 'X and Y are whole numbers from 0 to 1199.'; hooks?.redraw(); return; }
       void (action === 'place' ? place(...tile) : move(...tile));
+      return;
+    }
+    if (action === 'copy-fit') {
+      const text = document.querySelector('.hive-page .hm-fit-numbers')?.textContent ?? '';
+      void navigator.clipboard?.writeText(text).catch(() => undefined);
       return;
     }
     if (action === 'move-tap') { moving = !moving; hooks?.redraw(); return; }
