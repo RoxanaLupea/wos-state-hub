@@ -24,12 +24,22 @@ const MARK_COLOUR: Record<Exclude<State, 'onMap'>, string> = {
   hover: 'white', selected: 'blue', placingFits: 'blue', placingBlocked: 'red'
 };
 
+// The state's three land zones, one inside the other (her screenshots, 16 Dec 01:25): Icefield outside, Tundra from
+// X and Y 300, Fertile Land from 450 (X:299 Y:299 Icefield, X:300 Y:301 Tundra, X:449 Y:449 Tundra, X:450 Y:450 Fertile
+// Land). Read on the bottom corner; taken as the same on every side (unconfirmed): Tundra 300-899, Fertile 450-749,
+// which matches the Tundra HQ at X:756 Y:473.
+export type Zone = 'icefield' | 'tundra' | 'fertile';
+export function zoneOf(tile: Tile): Zone {
+  const inside = (low: number, high: number) => tile.x >= low && tile.x <= high && tile.y >= low && tile.y <= high;
+  return inside(450, 749) ? 'fertile' : inside(300, 899) ? 'tundra' : 'icefield';
+}
+
 // What the map knows while deciding: which object stands on a tile, and who owns a territory tile.
 export interface MapIndex {
   objectAt(tile: Tile): MapObject | undefined;
   territoryOwner(tile: Tile): string | undefined;   // alliance id
   noPortingAt(tile: Tile): MapObject | undefined;    // a facility's or the castle's area: no porting, nothing placed
-  hqZone(tile: Tile): 'icefield' | 'tundra' | undefined;   // the two HQ areas of the map (outlines from her)
+  hqZone(tile: Tile): Zone;
   ownedBy(kind: string, owner: string): MapObject[];          // an alliance's objects of one kind
 }
 
@@ -173,7 +183,8 @@ export class Territory extends AreaObject {
   readonly effect = 'territory';
   order = 0;          // lower holds the overlap
   connected = true;   // worked out for the whole map each time a banner or HQ is placed, moved or removed
-  // An HQ belongs to a zone: a Tundra HQ can go everywhere, the other HQ only in its own zone (her, 16 Dec 01:10).
+  // An alliance has an Icefield HQ, only in the Icefield, and a Tundra HQ, only in the Tundra; none on Fertile Land
+  // (her, 16 Dec 01:25).
   constructor(kind: 'banner' | 'hq', x: number, y: number, owner: string, picture: Picture, readonly hqZone?: 'icefield' | 'tundra') {
     super(kind, x, y, kind === 'hq' ? 3 : 1, picture, owner, false, 'now', false);
   }
@@ -190,9 +201,9 @@ export class Territory extends AreaObject {
   }
   override placingProblem(x: number, y: number, map: MapIndex): string | undefined {
     const problem = super.placingProblem(x, y, map);
-    if (problem || this.hqZone !== 'icefield') return problem;
+    if (problem || this.kind !== 'hq') return problem;
     for (let dx = 0; dx < this.size; dx++) for (let dy = 0; dy < this.size; dy++)
-      if (map.hqZone({ x: x + dx, y: y + dy }) !== 'icefield') return 'This HQ stays in its own zone.';
+      if (map.hqZone({ x: x + dx, y: y + dy }) !== this.hqZone) return `The ${this.label()} goes only in the ${this.hqZone === 'tundra' ? 'Tundra' : 'Icefield'}.`;
     return undefined;
   }
 }
@@ -250,7 +261,7 @@ export class MapGrid implements MapIndex {
   private readonly noPorting = new Map<number, MapObject>();
   private readonly buffLevel = new Map<number, number>();
 
-  constructor(private readonly objects: MapObject[], private readonly zoneOf: (tile: Tile) => 'icefield' | 'tundra' | undefined) { this.rebuild(); }
+  constructor(private readonly objects: MapObject[]) { this.rebuild(); }
 
   rebuild(): void {
     this.standing.clear();
@@ -299,7 +310,7 @@ export class MapGrid implements MapIndex {
   objectAt(tile: Tile): MapObject | undefined { return this.standing.get(tileKey(tile.x, tile.y)); }
   territoryOwner(tile: Tile): string | undefined { return this.owners.get(tileKey(tile.x, tile.y)); }
   noPortingAt(tile: Tile): MapObject | undefined { return this.noPorting.get(tileKey(tile.x, tile.y)); }
-  hqZone(tile: Tile): 'icefield' | 'tundra' | undefined { return this.zoneOf(tile); }
+  hqZone(tile: Tile): Zone { return zoneOf(tile); }
   ownedBy(kind: string, owner: string): MapObject[] { return this.objects.filter(one => one.kind === kind && one.owner === owner); }
 }
 
