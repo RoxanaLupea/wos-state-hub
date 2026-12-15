@@ -12,7 +12,7 @@
       for (const user of Array.from(svg.querySelectorAll('[clip-path="url(#' + old + ')"]'))) user.setAttribute('clip-path', 'url(#' + fresh + ')');
     }
     const g = svg.querySelector('linearGradient[id^="fb-blend-"]');
-    if (g) g.innerHTML = '<stop offset="0" stop-color="#E08A45" stop-opacity="0.62"/><stop offset="0.4" stop-color="#E4985B" stop-opacity="0.56"/><stop offset="1" stop-color="#E9AB79" stop-opacity="0.52"/>';
+    if (g) g.innerHTML = '<stop offset="0" stop-color="#E08A45" stop-opacity="0.62"/><stop offset="0.4" stop-color="#E4985B" stop-opacity="0.56"/><stop offset="1" stop-color="#E8B85A" stop-opacity="0.52"/>';
   }
   // Winter Siege in its event colours, one piece (her, 18:03).
   for (const fb of Array.from(document.querySelectorAll('.fb.siege-art'))) {
@@ -29,7 +29,7 @@
     if (!g) continue;
     g.innerHTML = fb.classList.contains('foundry-green')
       ? '<stop offset="0" stop-color="#9CC07A" stop-opacity="0.62"/><stop offset="0.5" stop-color="#7FAA62" stop-opacity="0.56"/><stop offset="1" stop-color="#9CC07A" stop-opacity="0.62"/>'
-      : '<stop offset="0" stop-color="rgb(79,120,200)" stop-opacity="0.62"/><stop offset="0.5" stop-color="rgb(120,95,160)" stop-opacity="0.52"/><stop offset="1" stop-color="rgb(190,60,46)" stop-opacity="0.58"/>';
+      : '<stop offset="0" stop-color="rgb(62,96,168)" stop-opacity="0.62"/><stop offset="0.5" stop-color="rgb(120,95,160)" stop-opacity="0.52"/><stop offset="1" stop-color="rgb(190,60,46)" stop-opacity="0.58"/>';
   }
   if (!window.__ccAll) { const d = document.querySelector('.fb-sub-card.canyon-orange details'); if (d) d.open = true; }
 })();
