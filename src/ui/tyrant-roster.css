@@ -159,3 +159,18 @@
 .tr-adds .add-panel .add-label:not(:first-child) { margin-top: 0.375rem; }
 /* On the phone the buttons sit at the left, so the panel opens from their left edge and stays on the screen. */
 @media (max-width: 999px) { .tr-adds .add-panel { left: 0; right: auto; } }
+
+/* Four alliances in one row (her, 15 Dec 03:54, option 2): Attendance on 6 columns, the four alliances share 10. Attendance
+   rows take the phone's two lines (Power, Alliance and Role on the second), so nothing is cut. */
+@media (min-width: 1000px) {
+  .tyrant-roster.tr-four { grid-template-columns: calc(var(--column) * 6 + var(--gutter) * 5) repeat(4, calc((var(--column) * 10 + var(--gutter) * 6) / 4)); }
+  .page[data-section="event"]:has(.tyrant-roster.tr-four) .section-side > .tr-controls { width: calc(var(--column) * 10 + var(--gutter) * 9); }
+  .tyrant-roster.tr-four .tr-attendance .inv.att .att-row { grid-template-columns: 2.125rem minmax(0, 1fr) var(--att-troops) 3.25rem 5.25rem !important;
+    column-gap: 0.625rem !important; }
+  .tyrant-roster.tr-four .tr-attendance .inv.att .att-row:not(.att-head) { row-gap: 0.375rem; }
+  .tyrant-roster.tr-four .tr-attendance .inv.att .att-row:not(.att-head) > .att-power { grid-row: 2; grid-column: 2; justify-self: start; }
+  .tyrant-roster.tr-four .tr-attendance .inv.att .att-row:not(.att-head) > .tr-group:nth-child(7) { grid-row: 2; grid-column: 3 / 4; justify-self: end; margin-left: 0 !important; }
+  .tyrant-roster.tr-four .tr-attendance .inv.att .att-row:not(.att-head) > .tr-group:nth-child(8) { grid-row: 2; grid-column: 4 / -1; justify-self: end; }
+  .tyrant-roster.tr-four .tr-attendance .inv.att .att-head > :nth-child(3), .tyrant-roster.tr-four .tr-attendance .inv.att .att-head .tr-head { display: none; }
+  .tyrant-roster.tr-four .tr-pick { padding: 0 0.4rem; }
+}
