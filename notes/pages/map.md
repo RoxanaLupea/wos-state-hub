@@ -255,6 +255,9 @@ Game rules and her plan for the maps.
   trap gets its alliance from the site's pop-up pick, opened where it is placed (her, 01:28: "We have this pop-up
   already"): battle-common.ts pickChoices / typedPick, as on the SvS and Tyrant maps; main alliances first, then the
   academies and the other known alliances, or a tag typed. It replaces the Hive map's own alliance window.
+- Colours on the map (her, 16 Dec 01:32), as the game does: the viewer's own alliance is always blue, everyone else in
+  their alliance's colour where we have it. DVL sees DVL blue; SKY sees SKY blue and DVL in DVL's colour. Blue alliances:
+  TOP #5582E0 (its academy top #93B4F5) and JSV #2F55D4 are near our blue #4FA3FF (asked how they show).
 - A Hunting Trap is 3x3 and claims no territory (her, 15 Dec 13:20: "It gives no territory. It does nothing").
   Hunting Trap 2's current position: X:747 Y:490.
 - An HQ claims a lot: she thinks the HQ is 3x3 with about 6 tiles of territory on each side (unconfirmed). Alliance HQ
