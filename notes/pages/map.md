@@ -109,6 +109,8 @@
     you port next to it (her words, as an example). Hover, selected and placing are the same for all, unless the
     area changes how they are treated (it gives territory or keeps you out).
   - Selected is blue: a deep, saturated blue, not a whitened one; too much white is why it vanished on territory (her, 22:08).
+  - The deep blue selected (00:26) was ugly: from the faint blue (21:31) it jumped to the far end, almost black.
+    Selected is a moderate step between the two (her, 00:37).
   - The object's kinds (her, 00:33): every object sits on its own square. Only its square, no area around it: bear
     trap, alliance resources, fortresses, strongholds, cities without a globe; mountains, lakes and alliance mills
     block (no porting on them). Territory around it: banners and HQ. An area no one can port into: facility, and the

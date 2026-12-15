@@ -195,3 +195,4 @@ Mistakes: 50
 114. 15 Dec 22:07: designed the map elements one by one instead of as one object with variations and shared states.
 115. 16 Dec 00:26: the deep blue selected picture (sel-blue-ice.png, sel-blue-territory.png) is not the selected look.
 116. 16 Dec 00:33: object diagram with strongholds under an invented "port next to" area and areas mixed up; strongholds, fortresses, traps and resources have only their square, said before.
+117. 16 Dec 00:37: selected jumped from too faint straight to a near-black deep blue instead of a moderate step.
