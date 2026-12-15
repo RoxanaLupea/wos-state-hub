@@ -3,6 +3,12 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Parked (her, 15 Dec 13:11: "skip it, we're gonna get to it later")
+- Foundry settings: its tier (only "S" known from her screenshots; no tier list saved). Needs her screenshot of the tiers and a
+  database field; then Foundry's history gets the gear with its tier.
+
+## On the preview, not live: Canyon's history opens; Back in the event's colour on every screen (15 Dec 13:08).
+
 ## Now: RELEASED to the live site 15 Dec 05:24 (her word), everything below that was on the preview
 
 Nothing goes live until she says. Read tools/render/mockups/README.md first. The mockup scripts there are the specification (what each looks
