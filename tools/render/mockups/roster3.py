@@ -12,6 +12,7 @@ with sync_playwright() as p:
     pg.evaluate("Array.from(document.querySelectorAll('[data-page=event]')).find(e=>/tyrant/i.test(e.getAttribute('aria-label')||'')).click()")
     pg.clock.run_for(2500); page.click(pg, '[data-sub-page=roster]'); pg.clock.run_for(3000)
     if mock: pg.add_style_tag(content=open(mock).read()); pg.clock.run_for(500)
+    if os.environ.get('ADDS'): pg.evaluate(open('/tmp/work/roster3-add.js').read(), os.environ['ADDS'] == 'open'); pg.clock.run_for(300)
     print(pg.evaluate("""() => { const r = document.querySelector('.tyrant-roster'); if (!r) return 'no roster';
       const cards = Array.from(r.children).map(c => Math.round(c.getBoundingClientRect().width));
       const row = document.querySelector('.tr-attendance .att-row:not(.att-head)');
