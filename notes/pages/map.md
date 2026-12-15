@@ -109,6 +109,11 @@
     you port next to it (her words, as an example). Hover, selected and placing are the same for all, unless the
     area changes how they are treated (it gives territory or keeps you out).
   - Selected is blue: a deep, saturated blue, not a whitened one; too much white is why it vanished on territory (her, 22:08).
+  - The object's kinds (her, 00:33): every object sits on its own square. Only its square, no area around it: bear
+    trap, alliance resources, fortresses, strongholds, cities without a globe; mountains, lakes and alliance mills
+    block (no porting on them). Territory around it: banners and HQ. An area no one can port into: facility, and the
+    castle and turrets in their square. A buff area: a city with a globe, a square bigger than the city where other
+    players sit and get the buff.
 
 ## The Hive map user flow (draft 15 Dec 20:40, waiting for her okay; nothing built from it yet)
 

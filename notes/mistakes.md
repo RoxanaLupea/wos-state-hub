@@ -194,3 +194,4 @@ Mistakes: 50
 113. 15 Dec 22:01: state pictures: selected invisible (fainter than hover, lost on our blue territory), no fade, territory drawn over castles, white border round blue placing squares, elements overflowing their squares, facility area grey and too big, facilities given a "does not fit", ridiculous mountain and lake.
 114. 15 Dec 22:07: designed the map elements one by one instead of as one object with variations and shared states.
 115. 16 Dec 00:26: the deep blue selected picture (sel-blue-ice.png, sel-blue-territory.png) is not the selected look.
+116. 16 Dec 00:33: object diagram with strongholds under an invented "port next to" area and areas mixed up; strongholds, fortresses, traps and resources have only their square, said before.
