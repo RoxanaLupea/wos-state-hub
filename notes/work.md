@@ -18,8 +18,10 @@ Championship #3E60A8/#BE3C2E with logoColors (bars start with the darker colour:
 BUILT on the preview 15 Dec 04:40 (matching the mockups' measurements): every card's colours and strength, sub-cards,
 Showdown azure / numbers / MVP band, Winter Siege castle and boxes, Championship podium (from saved Ranking details;
 the rank badge while none), lanes and our row, ROUNDS lower, Foundry cannons with Legion on the card, short cards one
-height with round bottom corners, short Foundry's Members row, full Showdown as tall as Foundry. Still to build: Canyon
-card (no Canyon results saved), Winter Siege gear row (no gear change known), calendar card widths.
+height with round bottom corners, short Foundry's Members row, full Showdown as tall as Foundry. 05:00: Canyon card
+(shows once she gives Canyon results; keys in src/ui/canyon-result.ts: our_points, opponent_points(_2), opponent_name(_2),
+{stat}_total / _mvp / _mvp_id / _amount, members), Winter Siege gears by rank (WoSTools' table), calendar card widths,
+her MVP crest (Foundry's battle MVP, the MVP band). All on the preview, waiting for her release.
 To build (all approved by her as mocked, 14 Dec 17:00-15 Dec 02:59):
 - Result cards: every card at the in-between strength (stops 0.62 / 0.56 / 0.62; Canyon 0.62 / 0.56 / 0.52 ending in the
   calendar's #E8B85A); Members / Ranking details cards in the same style and strength; Showdown azure #2673B7->#175796,
