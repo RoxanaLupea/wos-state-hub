@@ -40,6 +40,8 @@ Game rules and her plan for the maps.
 - Territory starts at an alliance's HQs and spreads through its banners.
 - A city may sit outside territory. It may not sit on mountains, water or alliance
   buildings.
+- Facility no-teleport area (her, 15 Dec 14:00): "the facility is 3x3 in the middle, the edge of the area is 15
+  tiles" - read as a 15 x 15 square with the 3 x 3 facility at its centre (6 tiles each side).
 - A complete facility set is 12: construction and tech at levels 1 and 3, defense and
   weapons at levels 2 and 4, and one each of training, expedition, production and
   gathering. Two of the same type and level do not stack.
