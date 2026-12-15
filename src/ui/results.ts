@@ -642,6 +642,13 @@ function allianceRunsTable(eventTypeId: string, ours: ResultView[]): string {
   return dataTable(columns, ours.map(one => one.row), 'Nothing is recorded yet.');
 }
 
+// The outcome of the alliance's run just before a date (Winter Siege's win streak).
+function previousOutcomeOf(recorded: { row: Record<string, unknown> }[], allianceId: string, date: string): string {
+  const before = recorded.filter(one => one.row.alliance_id === allianceId && String(one.row.event_date) < date)
+    .sort((left, right) => String(right.row.event_date).localeCompare(String(left.row.event_date)))[0];
+  return before ? String(before.row.outcome ?? '') : '';
+}
+
 function allianceResults(options: ResultsOptions): string {
   const { context, eventTypeId } = options;
   const allianceId = context.myAllianceId;
@@ -656,7 +663,8 @@ function allianceResults(options: ResultsOptions): string {
       const opponent = run.opponents.find(one => Number(one.slot) === 1);
       return winterSiegeResult({
         ourState: options.stateNumber, ourTag: allianceTag(allianceId), ourName: context.alliances.find(one => one.id === allianceId)?.name ?? '',
-        opponentState: String(opponent?.opponent_state ?? ''), opponentTag: String(opponent?.opponent_alliance ?? ''), details: run.details
+        opponentState: String(opponent?.opponent_state ?? ''), opponentTag: String(opponent?.opponent_alliance ?? ''), details: run.details,
+        previousOutcome: previousOutcomeOf(recorded, allianceId, String(run.row.event_date))
       });
     }
   }
@@ -826,7 +834,7 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
         addIcon: ADD_ICON, contributors: []
       });
     }
-    return winterSiegeResult(sides);
+    return winterSiegeResult({ ...sides, previousOutcome: previousOutcomeOf(runsOf('winter-siege'), allianceId, String(one.row.event_date)) });
   };
   // Every panel has a title, the legion at its right for Foundry, so every card starts at the same height (her, 13 Dec
   // 19:37: "something that I could put on the right of Foundry Battle ... Legion 1 or Legion 2").

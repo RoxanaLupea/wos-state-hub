@@ -12,12 +12,23 @@ export interface WinterSiegeView {
   opponentState: string;
   opponentTag: string;
   details: Map<string, string>;
+  // The alliance's run before this one: a victory after a victory is a win streak.
+  previousOutcome?: string;
+}
+
+// The gears a run gives the alliance's tier (notes/events/winter-siege.md, the game's rule): +1 for a loss, +2 for a
+// victory, +4 for a win streak; none without an opponent (her, 15 Dec 04:28: "just put plus whatever gears we get").
+export function winterSiegeGears(outcome: string, previousOutcome = ''): number {
+  if (outcome === 'loss') return 1;
+  if (outcome === 'win') return previousOutcome === 'win' ? 4 : 2;
+  return 0;
 }
 
 export function winterSiegeResult(view: WinterSiegeView): string {
   const detail = (key: string) => view.details.get(key) ?? '';
   const outcome = detail('outcome');
   const won = outcome === 'win', lost = outcome === 'loss';
+  const gears = winterSiegeGears(outcome, view.previousOutcome);
   const star = `<img class="ws-star" src="${imageUrl('results/siege-star')}" alt="">`;
   const fist = `<img class="ws-fist" src="${imageUrl('results/siege-power')}" alt="">`;
   // Stars and power left have the same weight: both in each side's box (her, 13 Dec 19:48).
@@ -36,6 +47,7 @@ export function winterSiegeResult(view: WinterSiegeView): string {
     theirsHtml: `<b>${view.opponentTag ? `${escapeForPage(view.opponentTag)} ` : ''}${view.opponentState ? '<i class="st">#' + escapeForPage(view.opponentState) + '</i>' : ''}</b>` +
       `<small>${escapeForPage(detail('opponent_name'))}</small>`,
     icon: '', ourTotalHtml: box('ours'), theirTotalHtml: box('theirs'),
-    rowsHtml: ''
+    // Our gears for the run, under the boxes, her gear picture, white (her, 14 Dec 18:56).
+    rowsHtml: gears ? `<div class="ws-gears"><img src="${imageUrl('results/siege-gear')}" alt="">+${gears}</div>` : ''
   }) + '</div>';
 }
