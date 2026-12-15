@@ -104,7 +104,7 @@ export function tyrantRosterPage(options: TyrantRosterOptions): string {
   const lists = options.alliances.length ? options.alliances.map(one => allianceCard(one, options)).join('')
     : `<section class="tr-card glass"><p class="tr-empty">${options.mayEdit ? 'Add the alliances that play.' : 'No alliance is picked yet.'}</p></section>`;
   // One alliance takes the room of two, its lists on two halves (Roxanne, 11 Dec).
-  const single = options.alliances.length === 1 ? ' tr-single' : '';
+  const single = options.alliances.length === 1 ? ' tr-single' : options.alliances.length === 3 ? ' tr-three' : '';
   // On the phone, Attendance and the line-up are small tabs under the page's tabs (her, 12 Dec 18:17).
   const phoneTab = options.phoneTab === 'lineup' ? 'lineup' : 'attendance';
   const tab = (id: string, words: string) => `<button type="button" class="info-tab" role="tab" aria-selected="${id === phoneTab}"` +

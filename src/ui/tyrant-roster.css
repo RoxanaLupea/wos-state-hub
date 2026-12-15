@@ -140,3 +140,15 @@
   /* With "Answer for a player" over the small tabs, the card is that row shorter. */
   .page:has(.tr-answer-for) .tyrant-roster .tr-attendance { height: calc(100dvh - 13.125rem); }
 }
+
+/* Three alliances (her, 15 Dec 02:35, as mocked in tools/render/mockups/roster3.css): Attendance on 8 columns, the 8 left
+   shared by the three alliances; the Attendance row a little squeezed (the name, the numbers and the gaps take less). The
+   threshold and Add start where the first alliance's card starts, whatever the columns (02:50). */
+@media (min-width: 1000px) {
+  .tyrant-roster.tr-three { grid-template-columns: calc(var(--column) * 8 + var(--gutter) * 7) repeat(3, calc((var(--column) * 8 + var(--gutter) * 5) / 3)); }
+  .tyrant-roster.tr-three .tr-attendance .inv.att .att-row { grid-template-columns: 2.125rem minmax(8.5rem, 1.5fr) minmax(3rem, 0.7fr)
+    minmax(6.125rem, 1fr) minmax(3.25rem, 0.8fr) minmax(5.25rem, 1fr) minmax(7.25rem, 1fr) minmax(7.5rem, 1fr) !important; column-gap: 0.5rem !important; }
+  .tyrant-roster.tr-three .tr-attendance .inv.att .att-row > :nth-child(7) { margin-left: 0.25rem !important; }
+  .tyrant-roster.tr-three .tr-pick { padding: 0 0.4rem; }
+  .page[data-section="event"]:has(.tyrant-roster.tr-three) .section-side > .tr-controls { width: calc(var(--column) * 8 + var(--gutter) * 7); }
+}
