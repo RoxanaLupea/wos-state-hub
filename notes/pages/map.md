@@ -49,7 +49,8 @@ Game rules and her plan for the maps.
 - Sunfire Castle on the Hive map (15 Dec 15:10, her: "you know where the castle is placed in the turrets"): the SvS
   castle map's layout in tiles, centred on the state's middle: a dark 12x12 square from X:594 Y:594, turrets 2x2 at its
   corners (594,594 / 594,604 / 604,594 / 604,604), the castle on the middle 8x8 (from 596,596). Her screenshot puts the
-  castle at X:599 Y:599. Turret coordinates from the game would replace these.
+  castle at X:599 Y:599. Turret coordinates from the game would replace these. The square is the red zone: red tint over
+  the dark ground (her, 15:13); a grey area lies around it, its size in tiles still to come from her count.
 - Facility area (her, 15 Dec 15:02; screenshots branch map/2026-12-15-25, -26): the facility's no-teleport area is
   drawn darker on the ground; an alliance's territory has to touch that area before the alliance can attack the
   facility. When an alliance holds it (Lv. 1 Production Facility, DVL), the area shows in that alliance's territory colour.
