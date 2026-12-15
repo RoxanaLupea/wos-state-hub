@@ -3,13 +3,13 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: Hive map on the PREVIEW (15 Dec, her: "start with the map on the preview")
-- My alliance › Hive: the state diamond, every city with x,y from game_players coloured by alliance, tags at each
-  alliance's middle (DVL and dvl apart), opens on her alliance's area, zooms out to the whole state; Elements list on
-  the right (phone: under the map). Not live.
-- 15 Dec: her map pictures cut (public/images/map, notes/crops.md); GAL added, connected to DVL.
-- Next: placing elements (drag from the list) needs a database table for placed elements; asked her yes 15 Dec.
-  Then the plan/current switch; water, mountains, mills set once for all maps.
+## Now: Hive map on the PREVIEW (15 Dec, her: "start with the map on the preview"; nothing live until she says)
+- Done on preview: castles, castle zones, ice field, Now/Plan, elements column (categories, 2 per row, facility type),
+  placing/moving/removing saved in map_elements; 16:51 spec: map fills the screen (phone: elements row on top), side
+  wheel sideways, Ctrl zoom, drag pans, build mode ghost with red tiles and territory preview, carry from the column,
+  Esc/right click cancel, X Y readout, ring numbers in tiles' bottom half, opens on most of the family's hive.
+- Waits on her: where a "go to X Y" box goes; locking fixed items (forts 12, strongholds 4, facilities, lakes,
+  mountains) needs a locked column (asked); fort/stronghold sizes; clean pictures of mountains and lakes.
 
 ## Parked (her, 15 Dec 13:11: "skip it, we're gonna get to it later")
 - Foundry settings: its tier (only "S" known from her screenshots; no tier list saved). Needs her screenshot of the tiers and a
