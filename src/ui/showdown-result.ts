@@ -11,7 +11,7 @@ import { escapeForPage } from './escape.ts';
 import { imageUrl } from './event-icon.ts';
 import { pictureOf } from './player-profile.ts';
 import { playerSearchField, type FoundPlayer } from './player-search.ts';
-import { verdictArt, battleBanner } from './foundry-result.ts';
+import { MVP_CREST, verdictArt, battleBanner } from './foundry-result.ts';
 
 export const SHOWDOWN_RESULT_FORM_ID = 'showdown-result-form';
 
@@ -145,7 +145,7 @@ export function showdownResult(view: ShowdownResultView): string {
       mvpCell('Day ' + day, writtenPlayer(detail('mvp' + day), detail('mvp' + day + '_id'), detail('mvp' + day + '_avatar')))).join('');
     // The event's MVP: one band on the banner, a small picture and the name, as the game's card (her, 13 Dec: "only 1 line
     // with a small pic when we only have one mvp"; "keep the band from the short card"). The days' MVPs: one row under it.
-    const oneLine = battleMvp ? `<div class="fb-row sd-one-mvp"><b>MVP</b><span class="pic">${pictureOf(battleMvp.avatar, battleMvp.name)}</span>` +
+    const oneLine = battleMvp ? `<div class="fb-row sd-one-mvp"><b>${MVP_CREST}</b><span class="pic">${pictureOf(battleMvp.avatar, battleMvp.name)}</span>` +
       `<span class="name${battleMvpIsTheirs ? ' theirs' : ''}">${battleMvp.alliance ? `[${escapeForPage(battleMvp.alliance)}]` : ''}${escapeForPage(battleMvp.name)}</span></div>` : '';
     const cells = dayMvps;
     const horn = hornImage ? hornImage.replace('<img ', '<img class="sd-horn-icon" ') : '';

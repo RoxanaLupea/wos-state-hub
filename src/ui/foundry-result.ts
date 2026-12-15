@@ -54,6 +54,9 @@ export interface FoundryResultView {
 // The axe on the totals, as the game draws it.
 // Her bullet picture by the totals (her, 14 Dec 06:02).
 const BULLET = `<img class="fb-bullet" src="${imageUrl('results/arsenal-bullet')}" alt="">`;
+// Her MVP crest (15 Dec 04:14-04:20): only where the one MVP is, Foundry's battle MVP and the battle's MVP band; never
+// on the days' MVPs.
+export const MVP_CREST = `<img class="mvp-crest" src="${imageUrl('results/mvp-crest')}" alt="MVP">`;
 
 export function foundryResult(view: FoundryResultView): string {
   const detail = (key: string) => view.details.get(key) ?? '';
@@ -101,7 +104,7 @@ export function foundryResult(view: FoundryResultView): string {
     // on their picture, the MVP, if they got it"). While editing, KO has the check for it.
     const isKo = nameKey === 'ko_mvp';
     const isBattleMvp = isKo && detail('ko_battle_mvp') === 'yes';
-    const label = isKo ? `<b class="fb-battle-mvp"${isBattleMvp ? '' : ' hidden'}>MVP</b>` : '';
+    const label = isKo ? `<b class="fb-battle-mvp"${isBattleMvp ? '' : ' hidden'}>${MVP_CREST}</b>` : '';
     const check = isKo && editing
       ? `<button type="button" class="fb-battle-check${isBattleMvp ? ' on' : ''}" data-result-battle-mvp aria-pressed="${isBattleMvp}">` +
         `<input type="hidden" name="detail_ko_battle_mvp" value="${isBattleMvp ? 'yes' : ''}">` +
@@ -187,7 +190,7 @@ function battleMvpBand(detail: (key: string) => string, ourTag = ''): string {
   const mvp = writtenPlayer(detail('battle_mvp'), detail('battle_mvp_id'), detail('battle_mvp_avatar'));
   // Whose MVP he was is the tag written then; the tag shown is where he is now.
   const thenTag = /^\[([^\]]+)\]/.exec(detail('battle_mvp'))?.[1] ?? '';
-  return mvp ? `<div class="fb-row sd-one-mvp"><b>MVP</b><span class="pic">${pictureOf(mvp.avatar, mvp.name)}</span>` +
+  return mvp ? `<div class="fb-row sd-one-mvp"><b>${MVP_CREST}</b><span class="pic">${pictureOf(mvp.avatar, mvp.name)}</span>` +
     `<span class="name${thenTag && thenTag.toUpperCase() !== ourTag.toUpperCase() ? ' theirs' : ''}">` +
     `${mvp.alliance ? `[${escapeForPage(mvp.alliance)}]` : ''}${escapeForPage(mvp.name)}</span></div>` : '';
 }
