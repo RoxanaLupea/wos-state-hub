@@ -664,7 +664,8 @@ function allianceResults(options: ResultsOptions): string {
       return winterSiegeResult({
         ourState: options.stateNumber, ourTag: allianceTag(allianceId), ourName: context.alliances.find(one => one.id === allianceId)?.name ?? '',
         opponentState: String(opponent?.opponent_state ?? ''), opponentTag: String(opponent?.opponent_alliance ?? ''), details: run.details,
-        previousOutcome: previousOutcomeOf(recorded, allianceId, String(run.row.event_date))
+        previousOutcome: previousOutcomeOf(recorded, allianceId, String(run.row.event_date)),
+        tier: String((context.rowsOf('alliance_records') ?? []).find(one => one.alliance_id === allianceId)?.winter_siege_tier ?? '')
       });
     }
   }
@@ -834,7 +835,8 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
         addIcon: ADD_ICON, contributors: []
       });
     }
-    return winterSiegeResult({ ...sides, previousOutcome: previousOutcomeOf(runsOf('winter-siege'), allianceId, String(one.row.event_date)) });
+    return winterSiegeResult({ ...sides, previousOutcome: previousOutcomeOf(runsOf('winter-siege'), allianceId, String(one.row.event_date)),
+      tier: String(record?.winter_siege_tier ?? '') });
   };
   // Every panel has a title, the legion at its right for Foundry, so every card starts at the same height (her, 13 Dec
   // 19:37: "something that I could put on the right of Foundry Battle ... Legion 1 or Legion 2").
