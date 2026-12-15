@@ -73,6 +73,8 @@ const labelOf = (item: PlacedElement): string => {
 };
 const pictureOf = (item: PlacedElement): string => item.kind === 'banner' ? BANNER_PICTURES[item.allianceId ?? ''] ?? '' : `map/${baseKind(item.kind)}`;
 // A banner's territory: 7x7 centred on it; a facility's no-teleport area: 15x15 with the facility in the middle.
+// Where a banner's stand is in its picture: its middle 14% of the picture's height up from the bottom (measured).
+const BANNER_STAND = 0.14;
 const BANNER_REACH = 3;
 const HQ_REACH = 6;
 const FACILITY_REACH = 6;
@@ -204,7 +206,8 @@ function placedMarkup(items: PlacedElement[]): string {
     // As the game draws them (her, 16:12: the graphic does not fill all its area): a banner about two thirds of its tile,
     // buildings a little inside their tiles.
     const width = size * TILE_WIDTH_TO_HEIGHT * (one.kind === 'banner' ? 0.7 : 0.9), height = width * 1.4;
-    const bottom = middleY + size * HALF_HEIGHT * 0.8;
+    // A banner's stand sits in the middle of its tile (her, 17:03: "it's not centered in the square").
+    const bottom = one.kind === 'banner' ? middleY + height * BANNER_STAND : middleY + size * HALF_HEIGHT * 0.8;
     const outline = one.id === selectedId ? glowTile(one.x, one.y, size, 'chosen') : '';
     if (!pictureOf(one)) {
       return { depth: middleY, markup: `<polygon class="hm-hq" data-placed="${escapeForPage(one.id)}" points="${corners(one.x, one.y, size)}"` +
@@ -248,7 +251,8 @@ function panelMarkup(): string {
         ` title="${escapeForPage(one.label)} · ${one.size}×${one.size}">${pictureMarkup(one.picture, one.allianceId)}` +
         `<small>${escapeForPage(one.label)}</small></button>`;
     }).join('');
-    return head + `${types}<div class="hm-options">${options}</div>`;
+    // The choices open beside their category, not under it (her, 17:04: "they should come next to the banner").
+    return `<div class="hm-group">${head}<div class="hm-flyout">${types}<div class="hm-options">${options}</div></div></div>`;
   }).join('');
   const where = (x: string, y: string, action: string, words: string) => '<div class="hm-where">' +
     `<label>X <input type="number" min="0" max="1199" class="hm-x" value="${x}"></label>` +
@@ -309,22 +313,28 @@ function whyNotHere(kind: string, x: number, y: number, ignoreId = ''): string {
 function ghostMarkup(option: PlaceOption, x: number, y: number, ignoreId = ''): string {
   const tiles: string[] = [];
   for (let dx = 0; dx < option.size; dx++) for (let dy = 0; dy < option.size; dy++) {
-    tiles.push(`<polygon class="hm-ghost-tile${tileProblem(option.kind, x + dx, y + dy, ignoreId) ? ' bad' : ''}" points="${corners(x + dx, y + dy, 1)}"/>`);
+    tiles.push(`<polygon class="hm-ghost-tile${tileProblem(option.kind, x + dx, y + dy, ignoreId) ? ' bad' : ''}" points="${corners(x + dx, y + dy, 1)}" filter="url(#hm-glow)"/>`);
   }
+  // The territory it would take: a quiet blue zone drawn like the castle's red one (her, 17:03), a soft tint deeper towards
+  // its edge, a fine edge line, and the tiles' lines barely there.
   let reach = '';
   if ((option.kind === 'banner' || option.kind === 'hq') && option.allianceId) {
     const owners = territoryOwners((placed ?? []).filter(one => inThisView(one) && one.id !== ignoreId));
     const [from, side] = option.kind === 'hq' ? [HQ_REACH, 3 + HQ_REACH * 2] : [BANNER_REACH, 1 + BANNER_REACH * 2];
-    const colour = hooks?.allianceColour(option.allianceId) ?? '#8C96A8';
     for (let tx = x - from; tx < x - from + side; tx++) for (let ty = y - from; ty < y - from + side; ty++) {
       if (tx < 0 || ty < 0 || tx >= SIDE || ty >= SIDE || owners.has(`${tx},${ty}`)) continue;
-      reach += `<polygon class="hm-ghost-reach" points="${corners(tx, ty, 1)}" style="--tag-colour: ${colour}"/>`;
+      reach += `<polygon class="hm-ghost-reach" points="${corners(tx, ty, 1)}"/>`;
     }
+    const zone = corners(x - from, y - from, side);
+    reach += `<clipPath id="hm-reach-clip"><polygon points="${zone}"/></clipPath>` +
+      `<filter id="hm-reach-glow" x="-0.2" y="-0.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="${(side * 0.06).toFixed(2)}"/></filter>` +
+      `<polygon class="hm-reach-glow" points="${zone}" clip-path="url(#hm-reach-clip)" filter="url(#hm-reach-glow)" style="stroke-width: ${(side * 0.22).toFixed(2)}"/>` +
+      `<polygon class="hm-reach-edge" points="${zone}"/>`;
   }
   const [middleX, middleY] = at(x + option.size / 2, y + option.size / 2);
   const width = option.size * TILE_WIDTH_TO_HEIGHT * (option.kind === 'banner' ? 0.7 : 0.9), height = width * 1.4;
   const picture = option.picture ? `<image class="hm-ghost-picture" href="${imageUrl(option.picture)}" x="${(middleX - width / 2).toFixed(2)}"` +
-    ` y="${(middleY + option.size * HALF_HEIGHT * 0.8 - height).toFixed(2)}" width="${width.toFixed(2)}" height="${height.toFixed(2)}" preserveAspectRatio="xMidYMax meet"/>` : '';
+    ` y="${((option.kind === 'banner' ? middleY + height * BANNER_STAND : middleY + option.size * HALF_HEIGHT * 0.8) - height).toFixed(2)}" width="${width.toFixed(2)}" height="${height.toFixed(2)}" preserveAspectRatio="xMidYMax meet"/>` : '';
   return reach + tiles.join('') + picture;
 }
 

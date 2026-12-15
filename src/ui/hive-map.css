@@ -8,7 +8,13 @@
   .work-page.hive-page .hm-elements { order: -1; }
   .work-page.hive-page.controls-right { grid-template-columns: 1fr var(--column); }
   .hive-page .hm-categories { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
-  .hive-page .hm-categories .hm-options { grid-column: 1; }
+  .hive-page .hm-group { position: relative; min-width: 0; }
+  .hive-page .hm-group > .hm-element { width: 100%; }
+  .hive-page .hm-flyout { position: absolute; z-index: 5; top: 0; left: calc(100% + 0.5rem); width: 10rem; padding: 0.375rem;
+    border-radius: 0.75rem; background: rgba(16, 20, 34, 0.94); box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.45); }
+  .work-page.hive-page.controls-right .hm-flyout { left: auto; right: calc(100% + 0.5rem); }
+  .hive-page .hm-flyout .hm-options { padding: 0; }
+  .hive-page .hm-flyout .hm-type { width: 100%; margin-bottom: 0.375rem; }
   .hive-page .hm-elements { gap: 0.5rem; min-width: 0; }
   .hive-page .hm-element { min-width: 0; padding: 0.25rem; }
   .hive-page .hm-element img { width: auto; height: 3rem; max-width: 100%; }
@@ -38,7 +44,7 @@
   .work-page.hive-page > * { min-width: 0; }
   .work-page.hive-page .hm-elements { order: -1; gap: 0.375rem; }
   .hive-page .hm-categories { display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: none; }
-  .hive-page .hm-categories .hm-options { display: contents; }
+  .hive-page .hm-categories .hm-options, .hive-page .hm-group, .hive-page .hm-flyout { display: contents; }
   .hive-page .hm-element, .hive-page .hm-option { flex: none; width: 3.5rem; padding: 0.1875rem; }
   .hive-page .hm-element img, .hive-page .hm-option img { width: 100%; height: 2.25rem; }
   .hive-page .hm-element small, .hive-page .hm-option small { font-size: 0.625rem; }
@@ -69,7 +75,7 @@
 .hm-selected-item img { width: 2.75rem; height: 2.75rem; object-fit: contain; }
 .hm-problem { margin: 0; font-size: 0.8125rem; color: #F2A0A0; }
 /* Territory keeps its tiles visible: very thin lines, not one flat colour (her, 16:51). */
-.hm-territory { fill: var(--tag-colour); fill-opacity: 0.35; stroke: #FFFFFF; stroke-opacity: 0.3; stroke-width: 0.025; pointer-events: none; }
+.hm-territory { fill: var(--tag-colour); fill-opacity: 0.35; stroke: #FFFFFF; stroke-opacity: 0.13; stroke-width: 0.015; pointer-events: none; }
 .hm-placed { cursor: pointer; }
 .hive-page.placing .hm-map { cursor: crosshair; }
 /* Where no one can teleport (her, 15 Dec 14:58: dark grey), as the castle's ground on the castle map. */
@@ -110,9 +116,13 @@
 .hm-readout:empty { display: none; }
 /* The ghost of the item being built or moved (her, 16:51): its tiles blue where it fits, red where it does not, the
    territory it would take in its alliance's colour, and the picture half see-through. */
-.hm-ghost-tile { fill: rgba(126, 196, 255, 0.35); stroke: #9AD4FF; stroke-width: 0.05; }
-.hm-ghost-tile.bad { fill: rgba(214, 48, 58, 0.5); stroke: #FF5A63; }
-.hm-ghost-reach { fill: var(--tag-colour); fill-opacity: 0.3; stroke: #FFFFFF; stroke-opacity: 0.35; stroke-width: 0.03; }
+/* The item's own tile stands out (her, 17:03: "has to be more intense"); its territory is a quiet blue zone, deeper
+   towards the edge like the castle's red one, with the tile lines barely there. */
+.hm-ghost-tile { fill: rgba(92, 170, 255, 0.62); stroke: #CFE9FF; stroke-width: 0.06; }
+.hm-ghost-tile.bad { fill: rgba(214, 48, 58, 0.62); stroke: #FF8A90; }
+.hm-ghost-reach { fill: rgba(80, 150, 240, 0.08); stroke: #FFFFFF; stroke-opacity: 0.18; stroke-width: 0.015; pointer-events: none; }
+.hm-reach-glow { fill: none; stroke: rgba(60, 140, 255, 0.28); pointer-events: none; }
+.hm-reach-edge { fill: none; stroke: #5AA8FF; stroke-opacity: 0.8; stroke-width: 0.04; pointer-events: none; }
 .hm-ghost-picture { opacity: 0.8; }
 .hive-page.placing .hm-map, body.hm-carrying, body.hm-carrying * { cursor: crosshair; }
 .hive-page .hm-map:active { cursor: grabbing; }
