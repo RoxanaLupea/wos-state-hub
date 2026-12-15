@@ -166,3 +166,4 @@ Mistakes: 50
 85. 15 Dec 04:00: the matcher required the old tag and left [DVL]Kote as text; players move between alliances (notes/standards/players.md), the tag is only where they were then.
 86. 15 Dec 04:28: listed "pages on the 18 columns" as still to build; every computer page was on them and released 12 Dec (work.md said so). Also offered to build a way to enter Canyon results; she gives the data herself.
 87. 15 Dec 04:28: built Winter Siege gears from a note's +1/+2/+4 rule without checking its source; an earlier session wrote it on 22 Nov with none. Hidden again.
+88. 15 Dec 05:06-05:12: drew a gear of my own (filled 3D, then a line one) instead of the site's style she asked for; she dropped it.

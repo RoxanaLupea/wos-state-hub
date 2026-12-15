@@ -26,6 +26,9 @@ her MVP crest (Foundry's battle MVP, the MVP band). All on the preview, waiting 
 text units is drawn at the laptop's and scaled (monitor); Winter Siege no longer under Showdown (each next card under the
 shortest column, leftmost first); VS clear of the names; every card's bottom corners round; phone cards with half the side
 room (Results; the calendar as far as the event panel allows).
+15 Dec 05:15 (her, preview): phone Results: only the site's gear (as before), in the tabs row's corner, no Settings row; an
+event's history in the event's colour (tabs, gear); no Back on the phone, the phone's back closes the history. A gear
+drawn with depth was refused ("forget the gear and just use the one you had before").
 To build (all approved by her as mocked, 14 Dec 17:00-15 Dec 02:59):
 - Result cards: every card at the in-between strength (stops 0.62 / 0.56 / 0.62; Canyon 0.62 / 0.56 / 0.52 ending in the
   calendar's #E8B85A); Members / Ranking details cards in the same style and strength; Showdown azure #2673B7->#175796,
