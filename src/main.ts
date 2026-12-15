@@ -3586,6 +3586,7 @@ function handleClicks(event: MouseEvent): void {
   if (fortPlansClick(target)) return;
   const picked = handlePlayerSearchClick(target);
   if (picked === ANSWER_FOR_SEARCH) { answerForPicked(); return; }
+  if (picked === TYRANT_ADD_SEARCH) return;
   if (picked) { battlePicked(picked); return; }
   if (handleTimesTap(target)) return;
   // Another member row on a Foundry result being edited, without redrawing what is typed.
@@ -4781,6 +4782,20 @@ async function changeTyrantRoster(action: string): Promise<void> {
   const [what, first] = action.split('|');
   if (what === 'adding') {
     workChoices.set('tyrant-adding', workChoices.get('tyrant-adding') === 'yes' ? '' : 'yes');
+    closeAddPlayer();
+    draw();
+    return;
+  }
+  if (what === 'addplayer') {
+    const opening = workChoices.get('tyrant-add-player') !== 'yes';
+    closeAddPlayer();
+    if (opening) { workChoices.set('tyrant-add-player', 'yes'); workChoices.set('tyrant-adding', ''); }
+    draw();
+    return;
+  }
+  if (what === 'addally' || what === 'addrole') {
+    workChoices.set(what === 'addally' ? 'tyrant-add-ally' : 'tyrant-add-role', first);
+    workChoices.delete('tyrant-add-note');
     draw();
     return;
   }
@@ -4823,6 +4838,24 @@ async function changeTyrantRoster(action: string): Promise<void> {
       const line = (attendanceLines.get('tyrant|' + run.battleDate) as AttendanceLine[] | undefined)?.find(one => one.player.playerId === playerId);
       await saveRow('roster_members', { ...(held ? { id: held.id } : {}), roster_id: roster.id, in_game_id: playerId,
         in_game_name: line?.player.name ?? held?.in_game_name ?? null, member_role: role, sort_order: taken });
+      await rereadTables('roster_members');
+    } else if (what === 'addconfirm') {
+      const [, rosterId, role0] = action.split('|');
+      const player = playerSearchChoice(TYRANT_ADD_SEARCH);
+      const roster = run.rosters.find(one => String(one.id) === rosterId);
+      if (!player || !roster) return;
+      const role = role0 === 'filler' ? 'filler' : 'joiner';
+      const taken = run.members.filter(one => one.roster_id === roster.id && one.member_role === role).length;
+      if (taken >= (role === 'joiner' ? COMBATANT_PLACES : FILLER_PLACES)) {
+        workChoices.set('tyrant-add-note', `${allianceTagOf(roster.alliance_id)} ${role === 'joiner' ? 'combatants' : 'fillers'} are full.`);
+        draw();
+        return;
+      }
+      // One alliance each: someone already picked moves to this alliance and role.
+      const held = run.members.find(one => String(one.in_game_id) === player.id);
+      await saveRow('roster_members', { ...(held ? { id: held.id } : {}), roster_id: roster.id, in_game_id: player.id,
+        in_game_name: player.name, member_role: role, sort_order: taken });
+      closeAddPlayer();
       await rereadTables('roster_members');
     } else if (what === 'remove') {
       await deleteRow('roster_members', 'id', Number(first));
@@ -4873,10 +4906,43 @@ function tyrantRosterControls(): string {
   const adding = workChoices.get('tyrant-adding') === 'yes';
   const free = alliancesStillHere(alliances).filter(one => !run.rosters.some(roster => roster.alliance_id === one.id));
   const list = adding ? wordChoice('data-tyrant-new-alliance', 'Alliance to add', free.map(one => [one.id, one.tag] as [string, string]), '') : '';
-  // Add as the site's Add (her, 11 Dec: "Add as the site's add icon, never + Alliance").
-  const add = adding ? `<button type="button" class="quiet-word" data-tyrant="adding"><span class="words">Cancel</span></button>`
-    : `<button type="button" class="edit-button" data-tyrant="adding">${ADD_ICON}<span><span class="words">Add</span></span></button>`;
-  return `<div class="tr-controls">${facts}${add}${list}${answer}</div>`;
+  // Add as the site's Add (her, 11 Dec: "Add as the site's add icon, never + Alliance"); two of them, "Add player" and
+  // "Add alliance" (her, 15 Dec 02:50).
+  const addAlliance = adding ? `<button type="button" class="quiet-word" data-tyrant="adding"><span class="words">Cancel</span></button>`
+    : `<button type="button" class="edit-button" data-tyrant="adding">${ADD_ICON}<span><span class="words">Add alliance</span></span></button>`;
+  const addPlayer = `<button type="button" class="edit-button" data-tyrant="addplayer">${ADD_ICON}<span><span class="words">Add player</span></span></button>`;
+  return `<div class="tr-controls">${facts}<span class="tr-adds">${addPlayer}${addPlayerPanel(run)}${addAlliance}${list}</span>${answer}</div>`;
+}
+
+// Add player (her, 15 Dec 02:50, roster3-add.js): the player by name or in-game ID, also one who has not answered (her yes,
+// 15 Dec 03:02: the first run has too few answers), then the alliance (ICE lit first) and the role, Cancel / Add.
+const TYRANT_ADD_SEARCH = 'tyrantadd';
+
+function addPlayerPanel(run: NonNullable<ReturnType<typeof tyrantRun>>): string {
+  if (workChoices.get('tyrant-add-player') !== 'yes') return '';
+  const lists = inAllianceOrder(run.rosters, roster => allianceById(String(roster.alliance_id)) ??
+    { id: String(roster.alliance_id), tag: String(roster.alliance_id), sortOrder: 999, isMain: false, isStateAlliance: false, mainAllianceId: null } as Alliance);
+  const defaultRosterId = String(run.rosters.find(one => one.alliance_id === 'ice')?.id ?? lists[0]?.id ?? '');
+  const rosterId = workChoices.get('tyrant-add-ally') || defaultRosterId;
+  const role = workChoices.get('tyrant-add-role') || 'joiner';
+  const pick = (words: string, on: boolean, action: string) =>
+    `<button type="button" class="tr-pick${on ? ' on' : ''}" aria-pressed="${on}" data-tyrant="${escapeForPage(action)}">${escapeForPage(words)}</button>`;
+  return '<div class="add-panel"><p class="add-label">Player</p>' +
+    playerSearchField({ key: TYRANT_ADD_SEARCH, shown: null, placeholder: 'Name or in-game ID', label: 'Player', picture: true }) +
+    '<p class="add-label">Alliance</p><span class="tr-group">' +
+    lists.map(roster => pick(allianceTagOf(roster.alliance_id), String(roster.id) === rosterId, 'addally|' + String(roster.id))).join('') + '</span>' +
+    `<p class="add-label">Role</p><span class="tr-group">${pick('Combatant', role === 'joiner', 'addrole|joiner')}${pick('Filler', role === 'filler', 'addrole|filler')}</span>` +
+    (workChoices.get('tyrant-add-note') ? `<p class="add-note">${escapeForPage(workChoices.get('tyrant-add-note') ?? '')}</p>` : '') +
+    '<span class="add-actions"><button type="button" class="quiet-word" data-tyrant="addplayer"><span class="words">Cancel</span></button>' +
+    `<button type="button" class="edit-button" data-tyrant="addconfirm|${escapeForPage(rosterId)}|${role}"><span><span class="words">Add</span></span></button></span></div>`;
+}
+
+function closeAddPlayer(): void {
+  workChoices.delete('tyrant-add-player');
+  workChoices.delete('tyrant-add-ally');
+  workChoices.delete('tyrant-add-role');
+  workChoices.delete('tyrant-add-note');
+  forgetPlayerSearch(TYRANT_ADD_SEARCH);
 }
 
 // SvS's Attendance: the castle being asked about, or the last one until the next Matchmaking.
