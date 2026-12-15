@@ -163,3 +163,4 @@ Mistakes: 50
 82. 14 Dec 19:07: changed the Canyon card to a brown it never asked for (her complaint was its rows), off the calendar colour.
 83. 15 Dec 03:10: described the leader flow with "next to Times / Troops / Answered" without checking: those are the list's column heads (Player, Troops, Lab, Time), not buttons beside it.
 84. 15 Dec 03:43: read "put it there" as "no pictures, only the preview" and sent none; she could not see the change on the site to give feedback.
+85. 15 Dec 04:00: the matcher required the old tag and left [DVL]Kote as text; players move between alliances (notes/standards/players.md), the tag is only where they were then.

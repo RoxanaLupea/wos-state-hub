@@ -50,8 +50,8 @@ Database, her yes (15 Dec 03:02):
 - Tyrant Attendance (her, 03:35): only the rows scroll, the button and the heads stay, phone and computer: on the preview.
 - Name matcher BUILT on the preview 15 Dec 04:15 (matchTypedName in src/ui/player-search.ts, every search box that saves a
   name). Old MVPs: 13 battle MVPs written with their ID (exact "[TAG]Name" in 1458's rosters today, one player each:
-  results 7, 9, 10, 11, 13, 17, 18, 32, 34, 38, 43, 50, 87). Not 18: today's rosters give 13; [DVL]Kote (result 35) has
-  that exact name in TOP now, not written (her word).
+  results 7, 9, 10, 11, 13, 17, 18, 32, 34, 38, 43, 50, 87) and [DVL]Kote, now in TOP (result 35): 14, as today's
+  rosters give. The tag only decides between players who share a name (her, 04:00: players move).
 
 ## In order (her, 12 Dec)
 
