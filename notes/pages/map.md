@@ -249,9 +249,10 @@ Game rules and her plan for the maps.
   - Drag anything from the bar onto the map (city, mountain, mill, anything), as well as click and place. Select and
     place several of the same thing at once: that is how a mountain or a lake is made.
   - Fortresses and strongholds are 6x6 (her, 16 Dec 01:14).
-- Alliances and labels (her, 16 Dec 01:15): banners take their alliance like HQs and bear traps (from the territory
-  they stand on, or the window asks); banners differ only by their icon. An alliance has two bear traps, labelled BT1
-  and BT2, and two HQs, labelled Tundra HQ and Icefield HQ.
+- Alliances and labels (her, 16 Dec 01:15 and 01:27): banners create the territory, so a banner is the alliance of
+  the banner picked (each alliance's banner has its own icon). An alliance has two bear traps and two HQs. Labels carry
+  the alliance's tag: "DVL BT1", "DVL BT2"; "DVL Alliance HQ" with "Tundra" or "Icefield" under it. How an HQ's and a
+  bear trap's alliance is set: asked.
 - A Hunting Trap is 3x3 and claims no territory (her, 15 Dec 13:20: "It gives no territory. It does nothing").
   Hunting Trap 2's current position: X:747 Y:490.
 - An HQ claims a lot: she thinks the HQ is 3x3 with about 6 tiles of territory on each side (unconfirmed). Alliance HQ
