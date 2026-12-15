@@ -146,3 +146,6 @@
 .hm-glow.hover .hm-glow-fill { fill: rgba(225, 230, 242, 0.20); }
 .hm-glow.hover .hm-glow-edge { stroke: rgba(240, 244, 252, 0.75); stroke-width: 0.05; }
 .hm-glow.hover .hm-glow-outer { stroke: rgba(240, 244, 252, 0.3); }
+
+/* The tiles a bear trap takes, under its picture (her, 17:15). */
+.hm-footprint { fill: rgba(255, 255, 255, 0.12); stroke: rgba(255, 255, 255, 0.6); stroke-width: 0.04; pointer-events: none; }

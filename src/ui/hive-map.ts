@@ -73,8 +73,6 @@ const labelOf = (item: PlacedElement): string => {
 };
 const pictureOf = (item: PlacedElement): string => item.kind === 'banner' ? BANNER_PICTURES[item.allianceId ?? ''] ?? '' : `map/${baseKind(item.kind)}`;
 // A banner's territory: 7x7 centred on it; a facility's no-teleport area: 15x15 with the facility in the middle.
-// Where a banner's stand is in its picture: its middle 14% of the picture's height up from the bottom (measured).
-const BANNER_STAND = 0.14;
 const BANNER_REACH = 3;
 const HQ_REACH = 6;
 const FACILITY_REACH = 6;
@@ -124,6 +122,13 @@ const TURRETS = [[594, 594], [594, 604], [604, 594], [604, 604]];
 const CASTLE_SQUARE = { x: 594, y: 594, size: 12 };
 const RED_ZONE = { x: 586, y: 586, size: 28 };
 const RUINS = { x: 554, y: 554, size: 92 };
+// The box a placed item's picture is drawn in: the middle of its tiles, kept inside their diamond.
+function insideSquare(x: number, y: number, size: number): string {
+  const [middleX, middleY] = at(x + size / 2, y + size / 2);
+  const width = size * TILE_WIDTH_TO_HEIGHT * 0.72, height = size * 0.72;
+  return `x="${(middleX - width / 2).toFixed(2)}" y="${(middleY - height / 2).toFixed(2)}" width="${width.toFixed(2)}" height="${height.toFixed(2)}"`;
+}
+
 // A picture standing on its footprint as on the castle map: its base fits the footprint's diamond, centred on it.
 function standing(x: number, y: number, size: number, picture: string, heightToWidth: number, fit: number): { depth: number; markup: string } {
   const [middleX, middleY] = at(x + size / 2, y + size / 2);
@@ -201,21 +206,19 @@ function placedMarkup(items: PlacedElement[]): string {
     `<polygon class="hm-no-teleport" points="${corners(one.x - FACILITY_REACH, one.y - FACILITY_REACH, 3 + FACILITY_REACH * 2)}"/>`).join('');
   const pictures = ordered.map(one => {
     const size = optionOf(one)?.size ?? 1;
-    const [middleX, middleY] = at(one.x + size / 2, one.y + size / 2);
-    // The picture's box: as wide as the footprint, standing on its bottom point, the picture kept whole inside it.
-    // As the game draws them (her, 16:12: the graphic does not fill all its area): a banner about two thirds of its tile,
-    // buildings a little inside their tiles.
-    const width = size * TILE_WIDTH_TO_HEIGHT * (one.kind === 'banner' ? 0.7 : 0.9), height = width * 1.4;
-    // A banner's stand sits in the middle of its tile (her, 17:03: "it's not centered in the square").
-    const bottom = one.kind === 'banner' ? middleY + height * BANNER_STAND : middleY + size * HALF_HEIGHT * 0.8;
+    const [, middleY] = at(one.x + size / 2, one.y + size / 2);
+    // Every picture stays inside its own tiles (her, 17:15: "no element will overflow their squares").
+    const box = insideSquare(one.x, one.y, size);
     const outline = one.id === selectedId ? glowTile(one.x, one.y, size, 'chosen') : '';
     if (!pictureOf(one)) {
       return { depth: middleY, markup: `<polygon class="hm-hq" data-placed="${escapeForPage(one.id)}" points="${corners(one.x, one.y, size)}"` +
         ` style="--tag-colour: ${hooks?.allianceColour(one.allianceId ?? '') ?? '#8C96A8'}"><title>${escapeForPage(labelOf(one))} · X:${one.x} Y:${one.y}</title></polygon>` + outline };
     }
-    return { depth: middleY, markup: outline + `<image class="hm-placed" data-placed="${escapeForPage(one.id)}" href="${imageUrl(pictureOf(one))}"` +
-      ` x="${(middleX - width / 2).toFixed(2)}" y="${(bottom - height).toFixed(2)}" width="${width.toFixed(2)}" height="${height.toFixed(2)}"` +
-      ` preserveAspectRatio="xMidYMax meet"><title>${escapeForPage(labelOf(one))} · X:${one.x} Y:${one.y}</title></image>` };
+    // A bear trap's picture is smaller than its 3x3, so its tiles are marked under it (her, 17:15: "i should see the edges
+    // of the 3x3").
+    const footprint = one.kind === 'bear-trap' ? `<polygon class="hm-footprint" points="${corners(one.x, one.y, size)}"/>` : '';
+    return { depth: middleY, markup: footprint + outline + `<image class="hm-placed" data-placed="${escapeForPage(one.id)}" href="${imageUrl(pictureOf(one))}"` +
+      ` ${box} preserveAspectRatio="xMidYMid meet"><title>${escapeForPage(labelOf(one))} · X:${one.x} Y:${one.y}</title></image>` };
   }).sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
   const picked = pickedTile ? glowTile(pickedTile[0], pickedTile[1], 1, 'chosen') : '';
   return territory + areas + pictures + picked;
@@ -331,10 +334,7 @@ function ghostMarkup(option: PlaceOption, x: number, y: number, ignoreId = ''): 
       `<polygon class="hm-reach-glow" points="${zone}" clip-path="url(#hm-reach-clip)" filter="url(#hm-reach-glow)" style="stroke-width: ${(side * 0.22).toFixed(2)}"/>` +
       `<polygon class="hm-reach-edge" points="${zone}"/>`;
   }
-  const [middleX, middleY] = at(x + option.size / 2, y + option.size / 2);
-  const width = option.size * TILE_WIDTH_TO_HEIGHT * (option.kind === 'banner' ? 0.7 : 0.9), height = width * 1.4;
-  const picture = option.picture ? `<image class="hm-ghost-picture" href="${imageUrl(option.picture)}" x="${(middleX - width / 2).toFixed(2)}"` +
-    ` y="${((option.kind === 'banner' ? middleY + height * BANNER_STAND : middleY + option.size * HALF_HEIGHT * 0.8) - height).toFixed(2)}" width="${width.toFixed(2)}" height="${height.toFixed(2)}" preserveAspectRatio="xMidYMax meet"/>` : '';
+  const picture = option.picture ? `<image class="hm-ghost-picture" href="${imageUrl(option.picture)}" ${insideSquare(x, y, option.size)} preserveAspectRatio="xMidYMid meet"/>` : '';
   return reach + tiles.join('') + picture;
 }
 
