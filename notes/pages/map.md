@@ -33,6 +33,9 @@
 - Open: the alliance window offers only the site's 11 alliances; any of the state's alliances needs a tag column on
   map_elements (asked, no answer). Element sizes beyond the trap and the HQ wait on her slider numbers (sliders show
   for a selected element; Copy gives "name size up side").
+- Locking (her, 15 Dec 19:58): when she places an obstacle (a mill, a lake, a mountain) the site asks whether to lock
+  it. Locked: it can be selected but not moved until unlocked. Everything can be locked except cities. Locked
+  obstacles are synced on all maps.
 - Her next step (19:49): a new chat that redoes the research on the best map UIs, goes through the UI, and writes the
   whole user flow with no loose ends before building.
 
