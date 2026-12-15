@@ -3,6 +3,12 @@
 The standard for every map on the site: the SvS castle map now, the alliance map planner later. Settled with her on
 10 and 11 Dec. Code: src/ui/battle-map.ts, src/ui/map-pan-zoom.ts, src/ui/nickname-field.ts, src/data/nicknames.ts.
 
+## Tints on a map
+- Every tinted area on a map (territory, zones, the ghost's territory, our facilities' blue) is strongest at its edges
+  and corners and lighter towards its middle, as Sunfire Castle's red zone (her, 15 Dec 20:34; first on the red zone
+  and the ghost's territory). Today the Hive map's territory and ghost are still flat: built to this when the Hive
+  map work goes on.
+
 ## Size and place
 - A map sits on the grid like every page: SvS Rules has the rules on columns 1 to 4 and the map on columns 5 to 16.
   The map's width is its columns; never sized from the window's height (her, 11 Dec: "Did you forget that we already
