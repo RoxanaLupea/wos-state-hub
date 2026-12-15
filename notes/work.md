@@ -36,7 +36,8 @@ To build (all approved by her as mocked, 14 Dec 17:00-15 Dec 02:59):
 - Calendar (calwidth.py): the card 19.375rem on the phone; on a computer min(22.875rem, panel - 2.45rem), centred.
 - Tyrant line-up (roster3.css, roster3-add.js): three alliances BUILT on the preview 15 Dec 03:55 (Attendance 8 columns,
   alliances share 8, row squeezed, threshold at the first alliance's card); "Add player" and "Add alliance" BUILT 04:05
-  (a full role says so in the panel). Spec was:
+  (a full role says so in the panel). Four alliances BUILT 04:10 (her pick, option 2): Attendance 6 columns in two-line
+  rows, alliances share 10. Spec was:
   "Add player" and "Add alliance" (her words, in place of Add); Add player: name or in-game ID search, then the
   alliance (ICE lit first) and the role, Cancel / Add.
 
