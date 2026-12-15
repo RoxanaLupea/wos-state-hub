@@ -75,7 +75,7 @@
 .hm-selected-item img { width: 2.75rem; height: 2.75rem; object-fit: contain; }
 .hm-problem { margin: 0; font-size: 0.8125rem; color: #F2A0A0; }
 /* Territory keeps its tiles visible: very thin lines, not one flat colour (her, 16:51). */
-.hm-territory { fill: var(--tag-colour); fill-opacity: 0.16; stroke: #FFFFFF; stroke-opacity: 0.13; stroke-width: 0.015; pointer-events: none; }
+.hm-territory { fill: var(--tag-colour); fill-opacity: 0.35; stroke: #FFFFFF; stroke-opacity: 0.13; stroke-width: 0.015; pointer-events: none; }
 .hm-placed { cursor: pointer; }
 .hive-page.placing .hm-map { cursor: crosshair; }
 /* Where no one can teleport (her, 15 Dec 14:58: dark grey), as the castle's ground on the castle map. */
@@ -122,7 +122,7 @@
 .hm-ghost-tile.bad { fill: rgba(214, 48, 58, 0.62); stroke: #FF8A90; }
 .hm-ghost-reach { fill: rgba(80, 150, 240, 0.08); stroke: #FFFFFF; stroke-opacity: 0.18; stroke-width: 0.015; pointer-events: none; }
 .hm-reach-glow { fill: none; stroke: rgba(60, 140, 255, 0.28); pointer-events: none; }
-.hm-reach-edge { fill: none; stroke: #5AA8FF; stroke-opacity: 0.8; stroke-width: 0.04; pointer-events: none; }
+.hm-reach-edge { fill: none; stroke: #5AA8FF; stroke-opacity: 1; stroke-width: 0.12; pointer-events: none; }
 .hm-ghost-picture { opacity: 0.8; }
 .hive-page.placing .hm-map, body.hm-carrying, body.hm-carrying * { cursor: crosshair; }
 .hive-page .hm-map:active { cursor: grabbing; }
@@ -157,4 +157,4 @@
 .hm-fit-numbers { font-size: 0.6875rem; word-break: break-all; color: var(--text); }
 
 /* A territory's edge, as in the game: a light dashed line (17:37). */
-.hm-territory-edge { stroke: var(--tag-colour); stroke-opacity: 0.9; stroke-width: 0.06; stroke-dasharray: 0.28 0.2; stroke-linecap: round; pointer-events: none; }
+.hm-territory-edge { stroke: var(--tag-colour); stroke-opacity: 1; stroke-width: 0.12; stroke-linecap: round; pointer-events: none; }

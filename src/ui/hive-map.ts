@@ -395,11 +395,11 @@ function ghostMarkup(option: PlaceOption, x: number, y: number, ignoreId = ''): 
       if (tx < 0 || ty < 0 || tx >= SIDE || ty >= SIDE || owners.has(`${tx},${ty}`)) continue;
       reach += `<polygon class="hm-ghost-reach" points="${corners(tx, ty, 1)}"/>`;
     }
-    const zone = new Map<string, string>();
-    for (let tx = x - from; tx < x - from + side; tx++) for (let ty = y - from; ty < y - from + side; ty++) {
-      if (tx >= 0 && ty >= 0 && tx < SIDE && ty < SIDE && !owners.has(`${tx},${ty}`)) zone.set(`${tx},${ty}`, 'new');
-    }
-    reach += territoryEdges(zone, '#9FD6FF');
+    const zone = corners(x - from, y - from, side);
+    reach += `<clipPath id="hm-reach-clip"><polygon points="${zone}"/></clipPath>` +
+      `<filter id="hm-reach-glow" x="-0.2" y="-0.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="${(side * 0.06).toFixed(2)}"/></filter>` +
+      `<polygon class="hm-reach-glow" points="${zone}" clip-path="url(#hm-reach-clip)" filter="url(#hm-reach-glow)" style="stroke-width: ${(side * 0.22).toFixed(2)}"/>` +
+      `<polygon class="hm-reach-edge" points="${zone}"/>`;
   }
   const picture = option.picture ? `<image class="hm-ghost-picture" href="${imageUrl(option.picture)}" ${onItsBase(option.picture, x, y, option.size)} preserveAspectRatio="xMidYMid meet"/>` : '';
   return reach + tiles.join('') + picture;
