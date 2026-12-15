@@ -3,59 +3,49 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-- Now (14 Dec 05:15): "buggy" meant only the time to load or swap a tab (her, 05:03). Measured in the render: a swap
-  takes 50-90 ms on the laptop, 300-600 ms on a phone slowed 4x. On the preview (0c048c1): result cards read only the
-  players' pictures (was each player's whole game read, about 740 kB). Foundry card in Foundry green, one piece, a
-- Released 14 Dec 06:26 (her "this can go on the live site", 06:22): Foundry card in Foundry green (one piece, ours
-  light green, theirs light red #FFA999, alliances and labels white, MVPs title, Members and arrow light green, her
-  bullet by the totals, VS turned green, Legion 1/2 light green). Only that went live (cherry-picked).
-- Released 14 Dec 06:31 (her "push this one too"): phone sign-in card on the edges with its own inside space again (the
-  phone grid of 12 Dec 20:20 had taken both away; she saw it 06:23).
-- Released 14 Dec 06:34 (her "Yes"): result cards read only players' pictures. Preview and live the same again.
-- On the preview (14 Dec 17:55): every event's card starts on the same line (.foundry-result padding, not a margin
-  that folded into the title's on all but Foundry: Championship, Showdown, Winter Siege were 2 px higher).
-- On the preview (14 Dec 17:18): result tags without brackets (Foundry, Showdown, Winter Siege). The 8 px legion gap
-  and a try moving Foundry's content up were reverted (her, 17:15-17:17: not what she meant).
-- On the preview (14 Dec 06:48): on the phone a result panel keeps the computer's width (310 px), centred (her, 06:46).
-  Results players matched to IDs: rule in standards/results.md; 18 old MVP entries match exactly, wait for her yes.
-  Foundry card green: kept as it is (her, 11:04, after seeing the bar's shades and strength).
-  Foundry panel (preview, 11:20): Edit in the head in Add results' place once both legions have results, not on the
-  legions' line, which is centred again (her, 11:10). Notes say no Edit in any event's head (by 11 Dec) but Edit in
-  Add results' place (28 Nov); she said 11:10 Edit goes where Add results is.
-  Championship's Edit moved to the head too (preview, 11:30). Canyon has no results card yet; her Canyon mail
-  screenshot (1060 xSK Legion 1, 8 Aug) is read in data/captures/other-states.md.
-  Canyon card mockup shown 11:40 (scratch, from that mail): Canyon orange, place badge, three alliances, eight stats,
-  eight MVPs, Members with personal points. Then (11:31-11:33): a real podium (2 left, 1 middle, 3 right; tag big,
-  name small under it, state), no second rank badge; one line per stat as the game's mail (total, then the MVP and
-  how much); podium coloured from the game's rank badges (gold, silver, bronze) until she sends the game's podium.
-  12:05: the game's podium shields (cut from her screenshot, public/images/results/podium-1..3.png on the preview)
-  rise out of the card's top; stats as two lines (stat and total; MVP under it). 12:12: her own clean shields
-  (podium-1..3.png, preview), close together, 1 in the middle bigger and higher, each alliance written inside its
-  shield (tag, name, state, points).
-  12:16-12:19: shield 1 124 px (moderate, space between wings), text padded, tags without brackets, no glow, 1 rises
-  52 px above the card as Victory does; card in Canyon's colours at the calendar bar's strength (was brown at
-  Foundry's strength). Every Canyon picture shows the Foundry card next to it (her, 12:18).
-  12:22-12:28: shade behind elements between the first and the too-dark one; Accelerator I / II Used; Members place
-  numbers white; her pick B: one line per stat (MVP picture, name, the stat small under it; their part / the total),
-  a little closer to the shields; right side a lighter orange of the same hue (#E9AB79), not the yellow #E8B85A (12:29). Mockup scripts kept in tools/render/mockups/ (canyon_mock.js, canyon_patch.js).
-  12:57: her Foundry Victory / Defeat pictures (cannons and flags; results/foundry-victory.png, -defeat.png on the
-  preview) mocked on the Foundry cards in place of the snowflake banners, rising 52 px above the card like the old
-  banner, tags and VS moved down under them (tools/render/mockups/foundry_art_mock.js). 13:00: legion on the card,
-  left under the cannons, white, only a label (moves nothing), its bottom at the red flag's corner, starting where the
-  #1458 [DVL] line starts. Rays: her own picture (16:35) now in foundry-victory.png on the preview. Waits on her.
-- Mockups 17:45 (tools/render/mockups): Foundry (her Victory with rays), Canyon and Championship (her podium with the
-  top 3 from Ranking Details, her 17:33) side by side: every card starts on one line, every picture rises 52 px above
-  it, Foundry, Canyon and Championship cards the same height. Rule from her: cards start at the same point and the
-  decoration starts at the same point. Check with line_up.py (one card of each event in a line), not by code numbers.
-- Released 14 Dec 02:57 (all preview work since 13 Dec 17:15): results cards (Foundry, Showdown, Winter Siege,
-  Championship), My alliance › Results with history, lists scrolling on the PC, 1000-row reading. The State of Power
-  banner draft went live with it (she has not designed it); taken off on the preview 14 Dec 04:50 (her: "nothing
-  should have changed there"), SvS results as before; released 04:53.
-- Released 14 Dec 04:06 (her "push it on main"): everything on the preview since 02:57 (Results arrangement and titles,
-  Championship card with rank banner, sub-cards, card endings, event history pages).
-- Released 14 Dec 04:22 (her "push it"): Winter Siege card ending, Championship third, history rows aligned.
-- Released 14 Dec 04:33 (her "Now"): Members opens fast, MVP and member pictures.
-- Released 14 Dec 04:53 (her "Yes"): SvS results restored, Foundry week card results, faster card drawing.
+## Now (her, 15 Dec 03:02): build every mockup into real code on the preview; she checks, then says when to merge
+
+Nothing goes live until she says. The mockup scripts in tools/render/mockups/ are the specification (what each looks
+like, with her words in the comments); render with shot_all.py / shot_short.py (full and short data: tools/render/data
+copies made by hand; Showdown day points and "Sample" MVPs are made up, never saved) and calwidth.py, roster3.py.
+
+On the preview already (real code): Edit in the event's head (Foundry, Championship); phone result panel keeps 310 px,
+centred; tags without brackets; every card on one line; her pictures (podium-1..3, foundry-victory/-defeat with rays,
+siege-victory/-defeat, siege-gear, arsenal-bullet); the opponent's box mirrored (number, then picture); Showdown's day
+MVPs inside the card; calendar colours Showdown #2673B7/#175796 and Winter Siege #4463C3/#3048A6 (logo blues, logoColors),
+Championship #3E60A8/#BE3C2E with logoColors (bars start with the darker colour: blue, purple, red).
+
+To build (all approved by her as mocked, 14 Dec 17:00-15 Dec 02:59):
+- Result cards: every card at the in-between strength (stops 0.62 / 0.56 / 0.62; Canyon 0.62 / 0.56 / 0.52 ending in the
+  calendar's #E8B85A); Members / Ranking details cards in the same style and strength; Showdown azure #2673B7->#175796,
+  Winter Siege cobalt #4463C3->#3048A6, Championship blue #3E60A8 / purple / red #BE3C2E; short cards' bottom corners as
+  round as the top (30); short cards one height, extra room half above, half under the content; full Showdown as tall
+  as the others (extra shared between its rows); rows on dark glass rgba(10,14,26,.40) everywhere (Canyon too).
+- Numbers as Foundry's on every card: ours light (green / azure #BCDCF6 / cobalt #C4D0FA), theirs light red #FFA999; totals
+  on the rows' dark glass (Showdown), Winter Siege boxes rgba(12,16,52,.42); no yellow text. Showdown MVP band on the rows'
+  background; an opponent's MVP name in light red. Championship lanes: won golden (#D9A93E->#F8D068), lost light grey;
+  our Ranking details row in the WIN's yellow #F8D068; ROUNDS 4 px lower; Canyon legion 4 px lower.
+- Foundry: her cannon Victory / Defeat (foundry_art_mock.js), legion label on the card. Short Foundry: Members as a row
+  inside ("ours Members theirs"), no Members card (it cannot open).
+- Canyon card (canyon_mock.js + uniform_mock.js): podium of her shields, legion under it, one line per stat (MVP picture,
+  name as the MVP band's, the stat as the rows' labels, white; their part / the total). Canyon has no saved results:
+  the card needs Canyon results to be entered (the only data is her 1060 xSK mail, other-states.md).
+- Championship: podium of the top 3 from Ranking Details (champ_mock.js).
+- Winter Siege (siege_mock.js): no VS; castle 8rem rising 52 px, its plate in the card; gear row (her gear picture,
+  "+1"/"+2"/"-1", white) only when a run's gear change is known: she has none for past runs, so it shows nothing yet.
+- Calendar (calwidth.py): the card 19.375rem on the phone; on a computer min(22.875rem, panel - 2.45rem), centred.
+- Tyrant line-up (roster3.css, roster3-add.js): with three alliances Attendance on 8 columns and the alliances share 8,
+  the Attendance row squeezed; the threshold starts where the first alliance's card starts, whatever the columns;
+  "Add player" and "Add alliance" (her words, in place of Add); Add player: name or in-game ID search, then the
+  alliance (ICE lit first) and the role, Cancel / Add.
+
+Database, her yes (15 Dec 03:02):
+- Those who pick may put a player on a list who has not answered (for now: the first run, too few answers).
+- A leader may save an answer for a player (answered in game). The flow is not decided: show her a flow first (my
+  proposal: "Answer for a player" in Attendance, the same search, the same pop-up, saved as given by that leader; the
+  player's own answer replaces it later).
+- Every name typed anywhere (MVPs, members, any list) is matched to a state player by in-game ID, one small generic
+  matcher used everywhere; text only when nothing matches. The 18 old MVP entries that match exactly: write them.
 
 ## In order (her, 12 Dec)
 
