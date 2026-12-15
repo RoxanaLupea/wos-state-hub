@@ -64,6 +64,10 @@
     more visible, to show her).
   - The squares under an element being placed (blue where it fits, red where not) are see-through too: over territory
     the blue simply adds up to a darker blue, still see-through (her, 20:42).
+  - A facility's area: darker ground with the tint of the alliance holding it (her, 20:43).
+  - Mountains and lakes for now: a red patch with a tiny mountain or lake icon on it; nothing can be placed there. How
+    to draw a big mountain chain is decided later (her, 20:43).
+  - Globe domains: to be built (her, 20:43: "build the globe domains").
 
 ## The Hive map user flow (draft 15 Dec 20:40, waiting for her okay; nothing built from it yet)
 
