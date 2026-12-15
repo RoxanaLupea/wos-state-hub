@@ -1,4 +1,29 @@
-# Maps (not started)
+# Maps
+
+## The Hive map as she specified it (15 Dec; kept here so it is never lost again)
+
+- Moving: wheel up/down, mouse side wheel sideways, Shift nothing, Ctrl+wheel zoom; click-and-hold drag pans; zoom to a
+  single tile; opens on most of our hive; text bigger closer. The map fills the screen; phone portrait, controls on top.
+- Column: only the elements, no title. Banners (one per alliance), Alliance HQ and Bear trap (one element each, no
+  alliance list), Alliance resources and Facilities (Lv 1-4 + type) open their choices beside them, two per row.
+  X and Y on one line, plain boxes: X, Enter, Y, Enter. Build mode: places there; a selected element: moves it;
+  otherwise: goes to that tile and selects it. Now/Plan on the map's corner.
+- Placing: tap an element (build mode, the ghost follows the mouse) or drag it from the column; each tile red where it
+  cannot go; Esc or right click cancels. Placing ends build mode, closes the choices, selects nothing.
+- An HQ or a trap takes the alliance whose territory it stands on; otherwise a window asks, with a search box and the
+  alliances in the site's order (mains, then academies). Any of the state's alliances should be possible (hundreds).
+- Elements sit on their base inside their own squares, nothing overflows; sizes from her slider numbers.
+- Hover: with nothing selected, a faint square (tile, or an element's or city's whole square). Selection: one thing at
+  a time, its ground in light blue under its picture, never a shine over it; it stays until right click or Esc; while
+  something is selected, hovering shows nothing. Unselected elements show no square.
+- Territory shows only while a banner or an HQ is chosen, dragged or selected: thin dotted border whose dots meet at the
+  corners, faint tint; our alliances blue, others their colours.
+- Coordinates: a small X Y box following the mouse, no numbers on tiles.
+- Cities small as in the game, name under them, selected as their whole 2x2.
+- HQ zones (her, 19:07): one HQ in the Icefield and one in the Tundra; an Icefield HQ cannot go in the Tundra, a Tundra HQ
+  can go in the Icefield. The zones' outline waits on her zoomed-out screenshot.
+- Facilities: placed from the facilities table (53, 15 Dec), kind facility-<level>:<Type>, map 'both'.
+
 
 Game rules and her plan for the maps.
 
