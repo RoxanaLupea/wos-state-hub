@@ -192,3 +192,4 @@ Mistakes: 50
 111. 15 Dec 21:46: she rejected the pictures of everything settled so far (established-so-far.png, selected-before-and-today.png) (3 of 4).
 112. 15 Dec 21:46: she rejected the pictures of everything settled so far (established-so-far.png, selected-before-and-today.png) (4 of 4).
 113. 15 Dec 22:01: state pictures: selected invisible (fainter than hover, lost on our blue territory), no fade, territory drawn over castles, white border round blue placing squares, elements overflowing their squares, facility area grey and too big, facilities given a "does not fit", ridiculous mountain and lake.
+114. 15 Dec 22:07: designed the map elements one by one instead of as one object with variations and shared states.
