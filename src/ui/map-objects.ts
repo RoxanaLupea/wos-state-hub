@@ -105,8 +105,8 @@ export abstract class MapObject {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Only its own tiles: bear trap 3x3, alliance resources 2x2 (coal, wood, food, iron), fortress and stronghold (on all
-// maps; sizes from her). Inherits everything, overrides nothing.
+// Only its own tiles: bear trap 3x3, alliance resources 2x2 (coal, wood, food, iron), fortress and stronghold 6x6 (on
+// all maps; her, 16 Dec 01:14). Inherits everything, overrides nothing.
 export class Building extends MapObject {}
 
 // Mountains, lakes, alliance mills: its tiles can be any shape, placed several at once; no porting on them. Drawn for
