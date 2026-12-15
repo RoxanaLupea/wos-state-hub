@@ -2,6 +2,19 @@
 
 Game rules and her plan for the maps.
 
+## Her description of her screenshots (15 Dec 13:18; screenshots branch, map/2026-12-15-*)
+
+- Globe (domain): the blue "galaxy" ground around some cities is that player's domain, from a globe; its owner gives buffs.
+  [dvl]Lord Daddy Tif has a globe 3; [dvl]Baby Tif a globe 1, room for about one castle around her, where Lord Daddy's has
+  about two.
+- A banner claims 7x7. Territory goes to whoever claimed it first: a banner placed later takes only what is left of its
+  7x7 (the blue area was built first and got its full square; the red one placed after got the rest). Where banners
+  already cover the area, a new one adds only the lines still free (the cross shape in her screenshots).
+- Hunting Trap 2's current position: X:747 Y:490.
+- An HQ claims a lot: she thinks the HQ is 3x3 with about 6 tiles of territory on each side (unconfirmed). Alliance HQ
+  (Tundra) at X:760 Y:506 in her screenshots.
+- Zoomed out, the map should show names (alliances), not the castles.
+
 ## Game rules (confirmed in game unless marked)
 
 - The state is 1200 by 1200 tiles, corners 0,0 and 1199,1199.
