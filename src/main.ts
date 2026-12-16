@@ -1117,32 +1117,49 @@ function leadsViewer(): boolean {
 }
 function fortressLeadsMarkup(): string {
   if (!leadsViewer()) return '';
-  return fortLeadsPage({ alliances, leads: rallyLeads, canEdit: keepsLeadsOf, players: statePlayers(),
-    adding: workChoices.get('leads-add') === 'yes', addAllianceId: workChoices.get('leads-add-ally') ?? '',
+  return fortLeadsPage({ alliances, leads: rallyLeads, canEdit: keepsLeadsOf, canAddAlliance: managesState(person),
+    players: statePlayers(), addedAllianceIds: (workChoices.get('leads-added') ?? '').split(',').filter(Boolean),
+    addingAlliance: workChoices.get('leads-adding-alliance') === 'yes', addingTo: workChoices.get('leads-add') ?? '',
     addRole: workChoices.get('leads-add-role') ?? '', addNote: workChoices.get('leads-add-note') ?? '' }) + fortProblemLine();
 }
 
-// Add lead's panel closed, its box emptied.
+// An alliance's Add panel closed, its box emptied.
 function closeAddLead(): void {
   workChoices.delete('leads-add');
   workChoices.delete('leads-add-note');
   forgetPlayerSearch(LEADS_ADD_SEARCH);
 }
 
-// Add lead, its alliance and role, and Add (as the Tyrant line-up's Add player).
+// Add alliance, each alliance's Add and its role, Add, and a lead's role switched (Fortress › Leads).
 async function leadsAction(action: string): Promise<void> {
   const [what, first, second] = action.split('|');
+  if (what === 'alliance') {
+    workChoices.set('leads-adding-alliance', workChoices.get('leads-adding-alliance') === 'yes' ? '' : 'yes');
+    draw();
+    return;
+  }
   if (what === 'add') {
-    const opening = workChoices.get('leads-add') !== 'yes';
+    const opening = workChoices.get('leads-add') !== first;
     closeAddLead();
-    if (opening) workChoices.set('leads-add', 'yes');
+    if (opening) workChoices.set('leads-add', first);
     draw();
     if (opening) focusPlayerSearch(LEADS_ADD_SEARCH);
     return;
   }
-  if (what === 'ally') { workChoices.set('leads-add-ally', first); draw(); return; }
   if (what === 'role') { workChoices.set('leads-add-role', first); draw(); return; }
-  if (what !== 'confirm' || !person || !keepsLeadsOf(first)) return;
+  if (!person) return;
+  if (what === 'switch') {
+    const lead = rallyLeads.find(one => one.id === Number(first));
+    if (!lead || !keepsLeadsOf(lead.allianceId)) return;
+    try {
+      await saveRow('rally_leads', { id: lead.id, tier: lead.tier === 'castle' ? 'turret' : 'castle',
+        updated_by: person.userId, updated_at: new Date().toISOString() });
+      await rereadTables('rally_leads');
+    } catch (problem) { fortPlansProblem(problem); }
+    draw();
+    return;
+  }
+  if (what !== 'confirm' || !keepsLeadsOf(first)) return;
   const player = playerSearchChoice(LEADS_ADD_SEARCH);
   if (!player) { workChoices.set('leads-add-note', 'Pick the player from the list.'); draw(); return; }
   if (rallyLeads.some(one => one.inGameId === player.id && one.allianceId === first)) {
@@ -3974,6 +3991,15 @@ function handleClicks(event: MouseEvent): void {
     // An alliance picked closes the card; who the reward is for keeps it open.
     if (choice.startsWith('holder|')) view.fortressOpenPlace = '';
     saveFortChoice(placeText, choice);
+    return;
+  }
+  // Add alliance's list: the alliance picked gets its card.
+  const leadsAlliance = target.closest<HTMLElement>('[data-leads-alliance]');
+  if (leadsAlliance) {
+    const added = (workChoices.get('leads-added') ?? '').split(',').filter(Boolean);
+    workChoices.set('leads-added', [...added, leadsAlliance.dataset.leadsAlliance as string].join(','));
+    workChoices.set('leads-adding-alliance', '');
+    draw();
     return;
   }
   const leadsButton = target.closest<HTMLElement>('[data-leads]');
