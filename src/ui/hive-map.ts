@@ -163,9 +163,9 @@ const FORT_COUNTS: Record<string, number> = { fortress: 12, stronghold: 4 };
 const GROW_A = 63.3, GROW_POWER = 0.65;
 // Past the point where it is as big as its ruins it grows no more: from there it shrinks with the map, the size of its ruins.
 const growOf = (size: number, most: number) => `min(${most}, max(1, calc(${GROW_A} * pow(calc(var(--map-unit, 1) / ${(size * TILE_WIDTH).toFixed(4)}), ${GROW_POWER}))))`;
-function landmark(x: number, y: number, size: number, most: number, inner: string): string {
+function landmark(x: number, y: number, size: number, most: number, inner: string, look = 1): string {
   const [middleX, middleY] = at(x + size / 2, y + size / 2);
-  return `<g style="transform-origin: ${middleX.toFixed(2)}px ${middleY.toFixed(2)}px; transform: scale(${growOf(size, most)})">${inner}</g>`;
+  return `<g style="transform-origin: ${middleX.toFixed(2)}px ${middleY.toFixed(2)}px; transform: scale(calc(${look} * ${growOf(size, most)}))">${inner}</g>`;
 }
 // The name under the base, at its middle, however much the base has grown.
 function landmarkName(x: number, y: number, size: number, most: number, words: string): string {
@@ -179,6 +179,8 @@ function landmarkName(x: number, y: number, size: number, most: number, words: s
 const goneAt = (times: number) => 6 * TILE_WIDTH / Math.pow(times / GROW_A, -1 / GROW_POWER);
 // How many times its own size each one's ruins are (fort 60 tiles, castle 96, both 6).
 const FORT_RUINS_TIMES = 10;
+// A stronghold looks slightly smaller than a fortress on the same base (her, 16 Dec 19:31).
+const STRONGHOLD_LOOK = 0.88;
 const CASTLE_RUINS_TIMES = 16;
 const FORT_RUINS_GONE = goneAt(FORT_RUINS_TIMES);
 const CASTLE_RUINS_GONE = goneAt(CASTLE_RUINS_TIMES);
@@ -319,7 +321,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
   const title = (text: string) => `<title>${escapeForPage(text)}</title>`;
   const pictures = [
     ...placedObjects.map(one => ({ depth: depthOf(one.object), markup: `<g class="hm-placed" data-placed="${escapeForPage(one.id)}">` +
-      (isObstacle(one.object.kind) ? '' : one.object.shownPicture.file ? (FORT_COUNTS[one.object.kind] ? landmark(one.object.x, one.object.y, one.object.size, FORT_RUINS_TIMES, one.object.pictureMarkup()) : one.object.pictureMarkup())
+      (isObstacle(one.object.kind) ? '' : one.object.shownPicture.file ? (FORT_COUNTS[one.object.kind] ? landmark(one.object.x, one.object.y, one.object.size, FORT_RUINS_TIMES, one.object.pictureMarkup(), one.object.kind.startsWith('stronghold') ? STRONGHOLD_LOOK : 1) : one.object.pictureMarkup())
         : `<polygon class="hm-hq" points="${corners(one.object.x, one.object.y, one.object.size)}" style="--tag-colour: ${ownerColour(one.item.allianceId ?? undefined)}"/>`) +
       title(`${labelOf(one.item)} · X:${one.item.x} Y:${one.item.y}${notNeeded(one.object) ? ' · not needed' : ''}`) + '</g>' })),
     ...cityObjects.map(one => ({ depth: depthOf(one.object), markup: `<g class="hm-castle" data-city="${escapeForPage(one.id)}">${one.object.pictureMarkup()}` +
