@@ -472,8 +472,11 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
       totalsPanel('gold', 'SH', buildMatrix(options.assignments, options.seasonStart, true))
     : '';
   const ranking = panels ? options.prepRanking ?? '' : '';
-  const totals = options.places || panels
-    ? `<div class="fp-side totals">${panels}${ranking}${options.places ?? ''}${options.lines ?? ''}</div>` : '';
+  // While planning (her, 16 Dec 23:49): the lines on top, then the Fort and SH totals, the places, and the SvS ranking
+  // last; otherwise the totals and the ranking under them.
+  const side = options.lines
+    ? `${options.lines}${panels}${options.places ?? ''}${ranking}` : `${panels}${ranking}${options.places ?? ''}`;
+  const totals = options.places || panels ? `<div class="fp-side totals">${side}</div>` : '';
 
   // Without totals (nothing published, or a guest) the Season panel sits in the middle (Roxanne, 8 Dec).
   return `<div class="season-merge${totals ? '' : ' alone'}">` +
@@ -491,7 +494,8 @@ export function planPlaces(places: Record<string, string>, names: string[], alli
     `<select class="text-input" data-fort-place="${escapeForPage(name)}"><option value="">—</option>` +
     alliances.map(alliance => `<option value="${escapeForPage(alliance.id)}"${places[name] === alliance.id ? ' selected' : ''}>` +
       `${escapeForPage(alliance.tag)}</option>`).join('') + '</select></label>';
-  return `<div class="fp-places">${names.map(pick).join('')}</div>`;
+  // A panel as the totals are (her, 16 Dec 23:49: "make that one a panel too").
+  return `<section class="fp fp-places">${names.map(pick).join('')}</section>`;
 }
 
 // The season as lines while it is planned (her, 16 Dec 23:36, from her sheet "State - Fortress Battle Rewards", the
