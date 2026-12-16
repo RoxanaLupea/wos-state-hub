@@ -548,8 +548,9 @@
   .fp thead th:first-child { border-top-left-radius: var(--radius); }
   .fp thead th:last-child { border-top-right-radius: var(--radius); }
   /* The site's pop-up (as SvS's picks): its own solid glass, over everything under it. */
+  /* Wide enough for the first row: the main four and the state alliance (her, 16 Dec: "those don't fit"). */
   .fp .fort-spot.editable .fort-card-choices { position: absolute; z-index: 20; top: 100%; left: 50%; transform: translateX(-50%);
-    width: max-content; max-width: 16.25rem; margin-top: 0.25rem; padding: 0.5rem; border-radius: 0.75rem; background: var(--popup-glass);
+    width: max-content; max-width: 18.5rem; margin-top: 0.25rem; padding: 0.5rem; border-radius: 0.75rem; background: var(--popup-glass);
     border: 1px solid var(--glass-border); box-shadow: var(--popup-edge), 0 0.75rem 1.75rem rgba(0, 0, 0, 0.55); }
   /* Near the panel's sides it opens inward, so the panel never cuts it off. */
   /* The lowest rows open their choices upward: all 16 rows fill the screen's height, so under the pill there is no
