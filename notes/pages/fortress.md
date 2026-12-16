@@ -208,6 +208,6 @@ Follows the standards; this file holds what is particular to Fortress.
 ## Leads (her, 16 Dec 21:36-21:41)
 - Fortress › Leads, after Season, seen only by R4s (alliance managers) and admins: the main alliances only (her: "only
   main alliances ffs"), each keeps its own leads
-  who move for buffs. No main or junior lead any more ("scratch it"). Built on the preview; R4s can save only once
-  the database lets them: done 16 Dec (supabase/rally-leads-r4.sql). The tier column still only takes castle/turret;
-  every lead is saved as turret and nothing reads it.
+  who move for buffs, each a Lead (castle, x2) or a Junior lead (turret, x1), picked as words. Built on the preview; R4s can save only once
+  the database lets them: done 16 Dec (supabase/rally-leads-r4.sql).
+
