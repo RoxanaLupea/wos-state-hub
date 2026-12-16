@@ -1303,10 +1303,13 @@ function resolvedPlaces(draft: FortDraft | null): Record<string, string> {
   const resolved: Record<string, string> = {};
   MAIN_PLACES.forEach((name, index) => { resolved[name] = draft?.places[name] ?? mains[index]?.id ?? ''; });
   for (const name of MAIN_PLACES) {
+    // An academy place: the one picked for it (her, 16 Dec 22:21: "let me set 1st"), else its main place's academy.
     const academy = inAllianceOrder(alliancesStillHere(alliances)).filter(one => one.mainAllianceId === resolved[name])[0];
-    resolved[name.toLowerCase()] = academy?.id ?? '';
+    resolved[name.toLowerCase()] = draft?.places[name.toLowerCase()] ?? academy?.id ?? '';
   }
   for (const name of EXTRA_PLACES) resolved[name] = draft?.places[name] ?? '';
+  // The order of the alliances in the totals, kept with the plan.
+  if (draft?.places.order) resolved.order = draft.places.order;
   return resolved;
 }
 
@@ -1663,7 +1666,8 @@ function fortressSeasonMarkup(): string {
               : [...alliances, ...PLACE_ALLIANCES.filter(one => one.id.startsWith('@EXTRA'))],
             brush: '', openPlace: view.fortressOpenPlace }
         : null,
-      places: open ? planPlaces(places, [...MAIN_PLACES, ...EXTRA_PLACES], ours) : ''
+      places: open ? planPlaces(places, PLACE_NAMES, ours) : '',
+      totalsOrder: open ? (places.order ?? '').split(',').filter(Boolean) : [], ordersTotals: Boolean(open)
     }) + fortProblemLine() + fortPlansAsk();
   }
   // On a phone the way back to the season being played floats at the screen's edge, as on Phase.
@@ -4028,6 +4032,24 @@ function handleClicks(event: MouseEvent): void {
   if (leadsMatch) { addLeadsAlliance(leadsMatch.dataset.leadsMatch as string); return; }
   const leadsButton = target.closest<HTMLElement>('[data-leads]');
   if (leadsButton) { void leadsAction(leadsButton.dataset.leads as string); return; }
+  // An alliance moved up or down in the Fort and SH totals: the order is kept with the open plan.
+  const orderButton = target.closest<HTMLElement>('[data-fort-order]');
+  if (orderButton) {
+    const open = openFortDraft();
+    const [allianceId, step] = (orderButton.dataset.fortOrder as string).split('|');
+    const shown = Array.from(orderButton.closest('table')?.querySelectorAll<HTMLElement>('tr[data-order-alliance]') ?? [])
+      .map(row => row.dataset.orderAlliance as string);
+    // The alliances only in the other table keep their place after these.
+    const kept = (open?.places.order ?? '').split(',').filter(id => id && !shown.includes(id));
+    const at = shown.indexOf(allianceId), to = at + Number(step);
+    if (open && at >= 0 && to >= 0 && to < shown.length) {
+      [shown[at], shown[to]] = [shown[to], shown[at]];
+      open.places = { ...resolvedPlaces(open), order: [...shown, ...kept].join(',') };
+      setFortDraftPlaces(open.id, open.places).catch(fortPlansProblem);
+      draw();
+    }
+    return;
+  }
   // More and its search open and type in place; they are not a tap on the card.
   if (target.closest('.fort-more summary, .fort-more-search')) return;
   const fortTap = target.closest<HTMLElement>('[data-fort-tap]');

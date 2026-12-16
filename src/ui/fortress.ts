@@ -235,8 +235,12 @@ export function fortressBoard(options: FortressBoardOptions): string {
 export interface SeasonTableOptions {
   // While planning, over both sides: the drafts and a plan's places (planPlaces), so the Season panels and the totals
   // drop together (Roxanne, 8 Dec: "I need the totals to also be lower, like the whole thing to drop lower").
-  // While planning with a draft open: the places' pickers, shown above the totals.
+  // While planning with a draft open: the places' pickers, shown under the totals (her, 16 Dec 22:21).
   places?: string;
+  // The order of the alliances in the Fort and SH totals, set with the arrows while a draft is open (her, 16 Dec 22:21:
+  // "let me order the alliances in the fort/sh list"); the site's order for those not in it.
+  totalsOrder?: string[];
+  ordersTotals?: boolean;
   seasonNumber: number;
   seasonStart: number;
   // This season's holders only.
@@ -376,7 +380,10 @@ function buildMatrix(
 
 // The column heads (each reward in its tile, with the amount one fort pays) and the rows (each alliance's count of
 // each reward) of one season matrix.
-function matrixParts(built: Matrix): { headings: string; rows: string } {
+const ORDER_UP = '<svg viewBox="0 0 14 9" aria-hidden="true"><path d="M1.5 7.5L7 2l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ORDER_DOWN = '<svg viewBox="0 0 14 9" aria-hidden="true"><path d="M1.5 1.5L7 7l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function matrixParts(built: Matrix, ordering = false): { headings: string; rows: string } {
   const headings = built.items.map(itemId => {
     const reward = built.rewards.get(itemId);
     return '<th>' +
@@ -388,7 +395,11 @@ function matrixParts(built: Matrix): { headings: string; rows: string } {
       const count = row.counts.get(itemId) ?? 0;
       return `<td class="${count ? '' : 'zero'}">${count}</td>`;
     }).join('');
-    return `<tr><td class="alliance-name">${escapeForPage(row.alliance.tag)}</td>` +
+    // While a draft is open, arrows move the alliance up or down (as the Championship's ranking rows).
+    const arrows = ordering
+      ? `<span class="fp-order"><button type="button" data-fort-order="${escapeForPage(row.alliance.id + '|-1')}" aria-label="Move up">${ORDER_UP}</button>` +
+        `<button type="button" data-fort-order="${escapeForPage(row.alliance.id + '|1')}" aria-label="Move down">${ORDER_DOWN}</button></span>` : '';
+    return `<tr data-order-alliance="${escapeForPage(row.alliance.id)}"><td class="alliance-name">${arrows}${escapeForPage(row.alliance.tag)}</td>` +
       `${cells}</tr>`;
   }).join('');
   return { headings, rows };
@@ -443,9 +454,12 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
     `<tbody class="fp-strongholds">${rowsOf(FORT_NAMES.filter(isStronghold))}</tbody></table></section></div>`;
 
   // The totals: the alliance tags down the side, under "Fort" or "SH", one column per reward, the tile only.
+  const order = options.totalsOrder ?? [];
+  const placeOf = (id: string) => order.includes(id) ? order.indexOf(id) : order.length;
   const totalsPanel = (kind: string, corner: string, built: Matrix) => {
     if (!built.rows.length) return '';
-    const { headings: rewardHeads, rows } = matrixParts(built);
+    built.rows.sort((one, other) => placeOf(one.alliance.id) - placeOf(other.alliance.id));
+    const { headings: rewardHeads, rows } = matrixParts(built, Boolean(options.ordersTotals));
     return `<section class="fp ${kind}"><table class="reward-matrix"><colgroup><col class="fp-tag-column">` +
       '<col>'.repeat(built.items.length) + '</colgroup>' +
       `<thead><tr><th class="alliance-column">${corner}</th>${rewardHeads}</tr></thead><tbody>${rows}</tbody></table></section>`;
@@ -456,7 +470,7 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
     ? totalsPanel('purple', 'Fort', buildMatrix(options.assignments, options.seasonStart, false)) +
       totalsPanel('gold', 'SH', buildMatrix(options.assignments, options.seasonStart, true))
     : '';
-  const totals = options.places || panels ? `<div class="fp-side totals">${options.places ?? ''}${panels}</div>` : '';
+  const totals = options.places || panels ? `<div class="fp-side totals">${panels}${options.places ?? ''}</div>` : '';
 
   // Without totals (nothing published, or a guest) the Season panel sits in the middle (Roxanne, 8 Dec).
   return `<div class="season-merge${totals ? '' : ' alone'}">` +
@@ -466,7 +480,7 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
 }
 
 // A generic plan's places while it is edited (Roxanne, 8 Dec): each main place and each extra with the site's dropdown
-// of our alliances, starting in the site's order. The academies follow their main place, so they are not picked. The
+// of our alliances, starting in the site's order. The academies start as their main place's academy and can be picked too (her, 16 Dec 22:21). The
 // switch between seeing places and tags sits in the title row (main.ts fortPlansBar).
 export function planPlaces(places: Record<string, string>, names: string[], alliances: Alliance[]): string {
   // The extras read EX1 to EX4 here too, as on their pills.
