@@ -437,7 +437,8 @@ function placeObjectBar(map: SVGSVGElement): void {
   const [x, y] = at(item.x, item.y);
   const point = new DOMPoint(x, y).matrixTransform(matrix);
   bar.style.left = `${(point.x - card.left).toFixed(1)}px`;
-  bar.style.top = `${(point.y - card.top + 8).toFixed(1)}px`;
+  // Under a fortress's or castle's name, which sits under it.
+  bar.style.top = `${(point.y - card.top + (FORT_COUNTS[baseKind(item.kind)] ? 26 : 8)).toFixed(1)}px`;
 }
 
 // The placer (her, 16 Dec 16:03, 16:41): the element's button in the toolbar grows into it, the toolbar keeping its
