@@ -225,3 +225,4 @@ Mistakes: 50
 - 16 Dec 23:18: told her no site had alliance SvS prep points after only web searches; she said to look on the sites in her browser. The Whiteout Stats API docs list /v1/states/{kid}/svs/ranks?type=alliances (Frosty only) and WoS Oracle has SvS prep boards behind Discord sign-in.
 - 16 Dec 23:43: asked for less space between phases, I shrank the season's tags and tiles and cut a whole column; she had said only the distance. Rebuilt: 11 columns, items untouched.
 - 17 Dec 00:00: the places' tags kept the alliances' faded fill, so 1ST looked like the fainter 1st; now solid in the line's colour.
+- 17 Dec 00:24: put the Rank/ranking change and the squeezed lines live without showing her; "Of course it should be live" was for that one fix, not every change after it. Live only after her yes on what she has seen. And the lines were squeezed though the side has the left table's height to use.
