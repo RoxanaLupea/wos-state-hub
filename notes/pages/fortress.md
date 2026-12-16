@@ -197,3 +197,7 @@ Follows the standards; this file holds what is particular to Fortress.
   alliances"). Mockup: tools/render/mockups/fortress-season-spacing.py, C-split. Not built yet.
 - The tabs carry the numbers (her, 8 Dec): "Phase N" and "Season N", following the phase on screen as we navigate
   ("change as we navigate"); while planning, the Season tab names the season being planned. Built 8 Dec.
+
+- 16 Dec: each phase's choices offer the alliances in the state on its battle day (an alliance that left is offered
+  in the phases before its left date; painting it later is refused). Season planning shows each phase's date small
+  under it (her: "just so i can orient myself").
