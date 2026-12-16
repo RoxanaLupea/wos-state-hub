@@ -55,3 +55,10 @@ export async function setMapElementKind(id: string, kind: string): Promise<void>
   const { error } = await database().from('map_elements').update({ kind }).eq('id', id);
   if (error) throw new Error(error.message);
 }
+
+// Puts a banner or HQ on top: where its square overlaps another alliance's, the one placed first holds the tiles, so
+// its placing time is moved before theirs (her yes, 16 Dec 18:32).
+export async function setMapElementPlacedAt(id: string, createdAt: string): Promise<void> {
+  const { error } = await database().from('map_elements').update({ created_at: createdAt }).eq('id', id);
+  if (error) throw new Error(error.message);
+}

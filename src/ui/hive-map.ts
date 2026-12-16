@@ -14,7 +14,7 @@ import { type MapObject, type State, type Tile, TILE_WIDTH, PICTURES, NO_PICTURE
 // How wide a tile is on the screen when the map opens, CSS pixels (her screenshot, 16 Dec 14:02).
 const OPENING_TILE_PIXELS = 76;
 import { imageUrl } from './event-icon.ts';
-import { type PlacedElement, readMapElements, placeMapElement, moveMapElement, removeMapElement, setMapElementAlliance, setMapElementKind } from '../data/map-elements.ts';
+import { type PlacedElement, readMapElements, placeMapElement, moveMapElement, removeMapElement, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt } from '../data/map-elements.ts';
 
 export interface MapCity { id: string; name: string; tag: string; x: number; y: number }
 
@@ -414,6 +414,15 @@ function allianceChoices(attribute: string, onId = ''): string {
 // the list under it until one is picked) and a bin, which asks once before it removes. Only for who may change it.
 let pickingFor = '';
 let removeAsking = false;
+const ON_TOP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">' +
+  '<rect x="3" y="9" width="11" height="11" rx="2" opacity="0.5"/><rect x="9" y="4" width="11" height="11" rx="2" fill="currentColor" fill-opacity="0.25"/></svg>';
+// The square a banner or HQ claims.
+function claimOf(item: PlacedElement): { x: number; y: number; size: number } {
+  return baseKind(item.kind) === 'hq' ? { x: item.x - HQ_REACH, y: item.y - HQ_REACH, size: 3 + HQ_REACH * 2 }
+    : { x: item.x - BANNER_REACH, y: item.y - BANNER_REACH, size: 1 + BANNER_REACH * 2 };
+}
+const squaresOverlap = (a: { x: number; y: number; size: number }, b: { x: number; y: number; size: number }) =>
+  a.x < b.x + b.size && b.x < a.x + a.size && a.y < b.y + b.size && b.y < a.y + a.size;
 function objectBarMarkup(): string {
   const item = placed?.find(one => one.id === selectedId);
   if (!item || !hooks?.canPlace(item.allianceId)) return '';
@@ -421,6 +430,9 @@ function objectBarMarkup(): string {
   const chip = !takesAlliance(item.kind) ? ''
     : `<button type="button" class="fort-choice held hm-placer-alliance" data-hm-action="alliance"${alliance ? ` style="${allianceStyle(alliance)}"` : ''}>` +
       `${escapeForPage(alliance?.tag ?? 'Alliance')}<span class="hm-caret" aria-hidden="true">${pickingFor === item.id ? '▴' : '▾'}</span></button><span class="hm-bar-line"></span>`;
+  // On top (her, 16 Dec 18:31): a banner or HQ takes the tiles it shares with other alliances' squares.
+  const onTop = item.kind === 'banner' || baseKind(item.kind) === 'hq'
+    ? `<button type="button" class="hm-on-top" data-hm-action="on-top" title="On top" aria-label="On top">${ON_TOP_ICON}</button>` : '';
   const bin = `<button type="button" class="quiet-word remove${removeAsking ? ' asking' : ''}" data-hm-action="remove" aria-label="Remove">${REMOVE_ICON}` +
     (removeAsking ? '<span class="words">Remove?</span>' : '') + '</button>';
   // A fortress's or stronghold's number, typed and saved with Enter (her, 16 Dec 17:41).
@@ -428,7 +440,7 @@ function objectBarMarkup(): string {
   const number = FORT_COUNTS[base] ? `<label class="hm-object-number">No.<input type="text" inputmode="numeric" maxlength="2" class="hm-fort-number"` +
     ` value="${escapeForPage(item.kind.split(':')[1] ?? '')}" aria-label="Number"></label><span class="hm-bar-line"></span>` : '';
   const list = pickingFor === item.id ? `<div class="hm-object-list">${allianceChoices('data-hm-alliance', item.allianceId ?? '')}</div>` : '';
-  return `<div class="hm-object-bar" data-for="${escapeForPage(item.id)}"><div class="hm-object-row">${chip}${number}${bin}</div>${list}</div>`;
+  return `<div class="hm-object-bar" data-for="${escapeForPage(item.id)}"><div class="hm-object-row">${chip}${number}${onTop}${bin}</div>${list}</div>`;
 }
 // Under the element's bottom corner, wherever the map has moved it.
 function placeObjectBar(map: SVGSVGElement): void {
@@ -1033,6 +1045,20 @@ function watchClicks(): void {
     if (action === 'side') {
       try { window.localStorage.setItem(SIDE_KEY, controlsRight() ? 'no' : 'yes'); } catch { /* kept for this view only */ }
       hooks?.redraw();
+      return;
+    }
+    if (action === 'on-top') {
+      // Before every other alliance's banner or HQ whose square overlaps its own.
+      const item = placed?.find(one => one.id === selectedId);
+      if (!item) return;
+      const others = (placed ?? []).filter(one => one !== item && inThisView(one) && one.allianceId !== item.allianceId &&
+        (one.kind === 'banner' || baseKind(one.kind) === 'hq') && squaresOverlap(claimOf(one), claimOf(item)));
+      if (!others.length) { problem = 'No other alliance\'s territory overlaps it.'; hooks?.redraw(); return; }
+      const first = Math.min(...others.map(one => Date.parse(one.createdAt)));
+      if (Date.parse(item.createdAt) < first) { problem = ''; hooks?.redraw(); return; }
+      const placedAt = new Date(first - 1000).toISOString();
+      setMapElementPlacedAt(item.id, placedAt).then(() => { item.createdAt = placedAt; problem = ''; })
+        .catch(error => { problem = `Not saved: ${(error as Error).message}`; }).finally(() => hooks?.redraw());
       return;
     }
     if (action === 'remove') {
