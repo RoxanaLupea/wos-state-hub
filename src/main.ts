@@ -16,7 +16,7 @@ import {
 import { escapeForPage } from './ui/escape.ts';
 import { watchBrokenPictures } from './ui/broken-picture.ts';
 import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES, SHARED_WITH_STATE } from './calendar/fort-season.ts';
-import { fortressBoard, leadBuffsCard, planPlaces, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
+import { SeasonLines, fortressBoard, leadBuffsCard, planPlaces, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
 import { CANCEL_ICON, SAVE_ICON, privateChoice } from './ui/battle-common.ts';
 import { fortLeadsPage, LEADS_ADD_SEARCH } from './ui/fort-leads.ts';
 import {
@@ -1328,6 +1328,14 @@ function shownAs(allianceId: string, places: Record<string, string>): string {
   return place ? '@' + place : allianceId;
 }
 
+// Which of the 4 places' families a holder is in (0 for 1ST, 1st and EX1, and so on) and how faint (0 the main place,
+// 1 its academy, 2 its extra), as a place or as the alliance standing at a place; null for an alliance at no place.
+function placeFamilyOf(holder: string, places: Record<string, string>): { family: number; faint: number } | null {
+  const name = holder.startsWith('@') ? holder.slice(1) : PLACE_NAMES.find(one => places[one] === holder);
+  const index = name ? PLACE_NAMES.indexOf(name) : -1;
+  return index < 0 ? null : { family: index % MAIN_PLACES.length, faint: Math.floor(index / MAIN_PLACES.length) };
+}
+
 // Who a reward is for, shown the same way as the holders, so one alliance has one row in the totals; "shared with the
 // state" and "the holder" stay as they are.
 function creditShownAs<Credit extends string | null | undefined>(creditedTo: Credit, places: Record<string, string>): Credit | string {
@@ -1672,6 +1680,9 @@ function fortressSeasonMarkup(): string {
     const ours = inAllianceOrder(alliancesStillHere(alliances));
     return seasonSteps(seasonPlanPage({
       ...options, seasonNumber: shown, seasonStart, pencil: fortPlansBar(current),
+      // The SvS ranking of the season planned, not of the one on screen.
+      prepRanking: seasonPrepRankingMarkup(rowsOf('results'), rowsOf('result_details'), alliances, seasonStart,
+        battleDayOf(seasonStart, FORT_PHASES)),
       playedPhase: played.season === shown ? played.phase : null,
       showsAlliances: !seesAsGuest(person) && !limitedView() && (Boolean(open) || fortAssignments.some(one => one.season === shown)),
       assignments: open ? draftAssignments(open, shown)
@@ -1691,6 +1702,7 @@ function fortressSeasonMarkup(): string {
           ? { season: shown, seasonStart, style: 'chips', alliances, brush: '', openPlace: view.fortressOpenPlace }
           : null,
       places: open ? planPlaces(places, PLACE_NAMES, ours) : '',
+      lines: open ? new SeasonLines(draftAssignments(open, shown), holder => placeFamilyOf(holder, places)).markup() : '',
       totalsOrder: open ? (places.order ?? '').split(',').filter(Boolean) : [], ordersTotals: Boolean(open)
     })) + fortProblemLine() + fortPlansAsk();
   }

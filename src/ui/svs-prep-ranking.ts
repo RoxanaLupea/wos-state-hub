@@ -90,12 +90,14 @@ abstract class PrepRanking {
     return total === null || !this.stateTotal ? '–' : total > 0 && total * 1000 < this.stateTotal ? '<0.1%' : (total * 100 / this.stateTotal).toFixed(1) + '%';
   }
 
+  // Short numbers throughout, so the table fits a phone: under a million as 0.6M.
+  protected pointsText(value: number | null): string {
+    return value === null ? '–' : escapeForPage(value >= 1e6 ? shortPoints(value) : (value / 1e6).toFixed(1) + 'M');
+  }
+
   markup(): string {
     if (!this.runs.length) return '<p class="work-empty">No SvS in this time.</p>';
-    // Short numbers throughout, so the table fits a phone: under a million as 0.6M.
-    const points = (value: number | null) => value === null ? '–'
-      : escapeForPage(value >= 1e6 ? shortPoints(value) : (value / 1e6).toFixed(1) + 'M');
-    return dataTable(this.columns(points), this.lines, 'No alliance points are recorded yet.');
+    return dataTable(this.columns(value => this.pointsText(value)), this.lines, 'No alliance points are recorded yet.');
   }
 }
 
@@ -139,13 +141,18 @@ export class SeasonPrepRanking extends PrepRanking {
       new PrepGroup(main, [main.id, ...alliances.filter(one => one.mainAllianceId === main.id).map(one => one.id)]));
   }
 
-  protected columns(points: (value: number | null) => string): Column<PrepLine>[] {
-    return [
-      { label: '#', cell: line => this.rankOf(line), isCentred: true },
-      { label: 'SvS prep', cell: line => `<b class="prep-tag">${escapeForPage(line.alliance.tag)}</b>` },
-      { label: 'Points', cell: line => points(line.total), isNumber: true },
-      { label: '%', cell: line => this.shareText(line.total), isNumber: true }
-    ];
+  protected columns(): Column<PrepLine>[] {
+    return [];
+  }
+
+  // Drawn as the Fort and SH totals above it (her, 16 Dec 23:36: "after that much design, you thought to just put it
+  // there like that?"): the same table, the alliances down the side under "SvS", their points and their share.
+  override markup(): string {
+    const rows = this.lines.map(line => `<tr><td class="alliance-name">${escapeForPage(line.alliance.tag)}</td>` +
+      `<td>${this.pointsText(line.total)}</td><td>${this.shareText(line.total)}</td></tr>`).join('');
+    return '<table class="reward-matrix prep-matrix"><colgroup><col class="fp-tag-column"><col><col></colgroup>' +
+      '<thead><tr><th class="alliance-column">SvS</th><th>Prep points</th><th>%</th></tr></thead>' +
+      `<tbody>${this.runs.length ? rows : '<tr><td colspan="3" class="zero">No SvS in this season.</td></tr>'}</tbody></table>`;
   }
 }
 
@@ -158,5 +165,5 @@ export function prepRankingMarkup(context: WorkContext): string | null {
 export function seasonPrepRankingMarkup(results: Row[] | null, details: Row[] | null, alliances: Alliance[],
   firstDay: number, lastDay: number): string {
   if (!results || !details) return '';
-  return `<section class="fp prep-ranking">${new SeasonPrepRanking(results, details, alliances, firstDay, lastDay).markup()}</section>`;
+  return `<section class="fp blue prep-ranking">${new SeasonPrepRanking(results, details, alliances, firstDay, lastDay).markup()}</section>`;
 }

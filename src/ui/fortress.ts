@@ -243,6 +243,8 @@ export interface SeasonTableOptions {
   ordersTotals?: boolean;
   // Under the totals: the season's SvS preparation ranking of the 4 main alliances (her, 16 Dec 23:31).
   prepRanking?: string;
+  // While planning with a draft open, under the places: the season as lines (seasonLines).
+  lines?: string;
   seasonNumber: number;
   seasonStart: number;
   // This season's holders only.
@@ -474,7 +476,8 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
       totalsPanel('gold', 'SH', buildMatrix(options.assignments, options.seasonStart, true))
     : '';
   const ranking = panels ? options.prepRanking ?? '' : '';
-  const totals = options.places || panels ? `<div class="fp-side totals">${panels}${ranking}${options.places ?? ''}</div>` : '';
+  const totals = options.places || panels
+    ? `<div class="fp-side totals">${panels}${ranking}${options.places ?? ''}${options.lines ?? ''}</div>` : '';
 
   // Without totals (nothing published, or a guest) the Season panel sits in the middle (Roxanne, 8 Dec).
   return `<div class="season-merge${totals ? '' : ' alone'}">` +
@@ -493,6 +496,60 @@ export function planPlaces(places: Record<string, string>, names: string[], alli
     alliances.map(alliance => `<option value="${escapeForPage(alliance.id)}"${places[name] === alliance.id ? ' selected' : ''}>` +
       `${escapeForPage(alliance.tag)}</option>`).join('') + '</select></label>';
   return `<div class="fp-places">${names.map(pick).join('')}</div>`;
+}
+
+// The season as lines while it is planned (her, 16 Dec 23:36, from her sheet "State - Fortress Battle Rewards", the
+// table at the right of Alliance Assignment): one row per fort, each run of phases with the same holder one long bar,
+// a line where the holder changes, and 4 distinct colours, one for each place's family (1ST, 1st and EX1 are one), "I
+// need to know what I'm planning for". A holder of no place is grey. The colours are her sheet's. The academy (1st) and
+// the extra (EX1) take their family's colour slightly fainter (her, 16 Dec 23:38: "lowercase and x can be just slightly
+// fainter, but still the same color").
+export const LINE_COLOURS = ['#4fb0d8', '#e8553f', '#f2a35a', '#9b70cf'];
+
+class FortLine {
+  constructor(readonly fort: string, readonly holders: (string | null)[]) {}
+
+  // Each run of the same holder: who, from which phase, for how many.
+  runs(): { holder: string | null; span: number }[] {
+    const runs: { holder: string | null; span: number }[] = [];
+    for (const holder of this.holders) {
+      const last = runs[runs.length - 1];
+      if (last && last.holder === holder) last.span += 1;
+      else runs.push({ holder, span: 1 });
+    }
+    return runs;
+  }
+}
+
+export class SeasonLines {
+  private readonly lines: FortLine[];
+
+  // familyOf: which of the 4 colours a holder takes (0 to 3) and how faint (0 the main place, 1 its academy, 2 its
+  // extra), or null for none.
+  constructor(assignments: FortAssignment[],
+    private readonly familyOf: (allianceId: string) => { family: number; faint: number } | null) {
+    const held = holdersOf(assignments);
+    this.lines = FORT_NAMES.map(fort => new FortLine(fort, Array.from({ length: FORT_PHASES }, (_, index) =>
+      held.get(fort + '|' + (index + 1))?.allianceId || null)));
+  }
+
+  private bar(holder: string | null): string {
+    if (!holder) return '<span class="sl-bar empty"></span>';
+    const family = this.familyOf(holder);
+    const colour = family === null ? ''
+      : ` style="--line-colour:color-mix(in srgb, ${LINE_COLOURS[family.family]} ${[100, 72, 52][family.faint]}%, transparent)"`;
+    return `<span class="sl-bar${family === null ? ' other' : ''}"${colour}>${escapeForPage(allianceById(holder)?.tag ?? holder)}</span>`;
+  }
+
+  markup(): string {
+    const head = Array.from({ length: FORT_PHASES }, (_, index) => `<th>${index + 1}</th>`).join('');
+    const row = (line: FortLine) => `<tr${isStronghold(line.fort) ? ' class="sl-sh"' : ''}>` +
+      `<th class="sl-name">${(isStronghold(line.fort) ? 'SH' : 'F') + line.fort.replace(/^\D+/, '')}</th>` +
+      line.runs().map(run => `<td colspan="${run.span}">${this.bar(run.holder)}</td>`).join('') + '</tr>';
+    return '<section class="fp season-lines"><table class="sl-table"><colgroup><col class="sl-name-column">' +
+      '<col>'.repeat(FORT_PHASES) + `</colgroup><thead><tr><th class="sl-name"></th>${head}</tr></thead>` +
+      `<tbody>${this.lines.map(row).join('')}</tbody></table></section>`;
+  }
 }
 
 // The leads' buffs for one phase (Roxanne, 8 Dec): every lead collects the buff of each buff fort another alliance
