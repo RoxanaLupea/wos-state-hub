@@ -1336,7 +1336,7 @@ function fortPlansAsk(): string {
   const publishing = asked.action === 'publish';
   const current = fortPlaceOf(playedFortBattleDay()).season;
   const which = fortPlans.season === current ? 'the current season' : 'the next season';
-  const question = publishing ? `Publish ${title} for ${which}? Played phases stay as they are.` : `Delete ${title}?`;
+  const question = publishing ? `Publish ${title} for ${which}?` : `Delete ${title}?`;
   return '<div class="leave-prompt"><div class="leave-prompt-box glass" role="dialog" aria-modal="true">' +
     `<p class="leave-prompt-text">${escapeForPage(question)}</p><div class="leave-prompt-actions">` +
     '<button type="button" class="ghost-button" data-fort-ask="no">Cancel</button>' +
@@ -1373,7 +1373,12 @@ function fortPlansClick(target: HTMLElement): boolean {
     if (answer.dataset.fortAsk === 'yes' && asked.action === 'publish' && season !== null) {
       const draft = fortPlans.drafts?.find(one => one.id === asked.id);
       const places = draft ? resolvedPlaces(draft) : {};
-      setFortDraftPlaces(asked.id, places).then(() => publishFortDraft(asked.id, season, 1)).then(async () => {
+      // Published, the draft becomes the season: no second copy is kept (her, 16 Dec). The season itself is edited
+      // from then on.
+      setFortDraftPlaces(asked.id, places).then(() => publishFortDraft(asked.id, season, 1)).then(() => deleteFortDraft(asked.id)).then(async () => {
+        fortPlans.drafts = (fortPlans.drafts ?? []).filter(one => one.id !== asked.id);
+        fortPlans.snapshot?.delete(asked.id);
+        if (fortPlans.open === asked.id) fortPlans.open = null;
         fortAssignments = await loadFortAssignments().catch(() => fortAssignments);
         fortSaveProblem = '';
         draw();
