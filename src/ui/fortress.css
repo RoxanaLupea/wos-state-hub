@@ -622,3 +622,5 @@
 .fl-add .form-message { grid-column: 1 / -1; margin: 0; }
 .fl-tier { display: inline-flex; gap: 0.25rem; }
 .fl-add .fl-tier-pick { display: inline-flex; margin: 0; }
+/* The lead's name keeps the room: the remove cross alone; it still asks first. */
+.fl-lead .remove .words { display: none; }

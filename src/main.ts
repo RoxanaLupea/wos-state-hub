@@ -3942,12 +3942,6 @@ function handleClicks(event: MouseEvent): void {
       .then(() => rereadTables('rally_leads')).then(() => draw()).catch(fortPlansProblem);
     return;
   }
-  const leadRemove = target.closest<HTMLElement>('[data-lead-remove]');
-  if (leadRemove) {
-    void deleteRow('rally_leads', 'id', Number(leadRemove.dataset.leadRemove))
-      .then(() => rereadTables('rally_leads')).then(() => draw()).catch(fortPlansProblem);
-    return;
-  }
   // More and its search open and type in place; they are not a tap on the card.
   if (target.closest('.fort-more summary, .fort-more-search')) return;
   const fortTap = target.closest<HTMLElement>('[data-fort-tap]');
