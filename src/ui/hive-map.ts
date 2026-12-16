@@ -390,7 +390,6 @@ function pickerMarkup(): string {
 let listOpen = false;
 let placeX = '';
 let placeY = '';
-let placeArmed = false;      // Y was entered once: the next Enter places
 let placeZone: 'icefield' | 'tundra' | '' = '';
 const placeTile = (): [number, number] | null => {
   const x = Number(placeX), y = Number(placeY);
@@ -535,7 +534,7 @@ async function place(option: PlaceOption, x: number, y: number): Promise<boolean
     // ends build mode once placed.
     if (option.kind !== 'banner') chosen = null;
     openCategory = ''; selectedId = ''; selectedCity = ''; pickedTile = null; problem = '';
-    placeX = ''; placeY = ''; placeArmed = false; placeZone = '';
+    placeX = ''; placeY = ''; placeZone = '';
   } catch (error) {
     problem = `Not placed: ${(error as Error).message}`;
   }
@@ -755,7 +754,7 @@ function watchClicks(): void {
     if (dragging) dragging.map.querySelector(`[data-placed="${CSS.escape(dragging.id)}"]`)?.removeAttribute('transform');
     chosen = null; dragging = null; carrying = null; pressed = null; pickedTile = null; problem = '';
     selectedId = ''; selectedCity = ''; openCategory = ''; pickingFor = '';
-    placeX = ''; placeY = ''; placeArmed = false; placeZone = ''; listOpen = false;
+    placeX = ''; placeY = ''; placeZone = ''; listOpen = false;
     document.body.classList.remove('hm-carrying');
     const map = mapOf();
     if (map) clearUnder(map);
@@ -771,21 +770,20 @@ function watchClicks(): void {
       if (last) { event.preventDefault(); selectedId = last.id; selectedCity = ''; pickedTile = null; void move(last.id, last.x, last.y, true); }
       return;
     }
-    // The placer: X, Enter, Y, Enter (the map goes there and shows it), Enter to place (her, 16 Dec 16:03).
+    // The placer: X, Enter, Y, Enter (the map goes there and shows it, the tick is next), Enter on the tick places (her,
+    // 16 Dec 16:03, 17:02).
     const box = (event.target as Element | null)?.closest?.<HTMLInputElement>('.hive-page .hm-place-x, .hive-page .hm-place-y');
     if (box && event.key === 'Enter') {
       event.preventDefault();
       if (box.classList.contains('hm-place-x')) { document.querySelector<HTMLInputElement>('.hive-page .hm-place-y')?.focus(); return; }
       const tile = placeTile();
       if (!tile || !chosen) { problem = 'X and Y are whole numbers from 0 to 1199.'; hooks?.redraw(); return; }
-      if (!placeArmed) {
-        placeArmed = true;
-        const map = mapOf();
-        if (map?.dataset.panKey) centreMapView(map.dataset.panKey, ...(at(tile[0] + chosen.size / 2, tile[1] + chosen.size / 2) as [number, number]));
-        showPlaced(tile);
-        return;
-      }
-      void place(chosen, ...tile);
+      // Y, Enter: the map goes to the tile, shows the element there, and the green tick is next; Enter on it places
+      // (her, 16 Dec 17:02).
+      const map = mapOf();
+      if (map?.dataset.panKey) centreMapView(map.dataset.panKey, ...(at(tile[0] + chosen.size / 2, tile[1] + chosen.size / 2) as [number, number]));
+      showPlaced(tile);
+      document.querySelector<HTMLButtonElement>('.hive-page .hm-placer [data-hm-action="place-confirm"]')?.focus();
       return;
     }
     // A new alliance's tag: added, then chosen (admins).
@@ -836,7 +834,7 @@ function watchClicks(): void {
     else if (box.classList.contains('hm-y')) typedY = box.value;
     else {
       if (box.classList.contains('hm-place-x')) placeX = box.value; else placeY = box.value;
-      placeArmed = false;
+     
       const tile = placeTile();
       if (tile) showPlaced(tile);
       const zones = document.querySelector('.hive-page .hm-placer-zones');
@@ -902,7 +900,7 @@ function watchClicks(): void {
       listOpen = false;
       // A selected tile fills the placer's X and Y.
       placeX = chosen && pickedTile ? String(pickedTile[0]) : ''; placeY = chosen && pickedTile ? String(pickedTile[1]) : '';
-      placeArmed = false; placeZone = '';
+      placeZone = '';
       if (!pick.closest('.hm-flyout')) openCategory = '';
       selectedId = ''; selectedCity = ''; pickedTile = null; problem = '';
       hooks?.redraw();

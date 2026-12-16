@@ -177,6 +177,9 @@
 .hm-placer-actions { display: flex; justify-content: space-between; width: 100%; padding: 0 0.25rem; }
 .hm-placer-actions .quiet-word { padding: 0.125rem; }
 .hm-placer-actions .line-icon { width: 1.125rem; height: 1.125rem; }
+.hm-placer-actions .quiet-word { border-radius: 0.375rem; }
+.hm-placer-actions .quiet-word:focus-visible { outline: 2px solid var(--save-green); outline-offset: 1px; }
+.hm-placer-actions .quiet-word.cancel:focus-visible { outline-color: var(--notice-red); }
 .hm-placer-list { position: absolute; z-index: 6; top: 0; left: calc(100% + 0.5rem); width: 13rem; padding: 0.5rem; border-radius: 0.75rem;
   background: rgba(16, 20, 34, 0.97); box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.45); }
 .controls-right .hm-placer-list { left: auto; right: calc(100% + 0.5rem); }
