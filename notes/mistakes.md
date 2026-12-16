@@ -215,3 +215,4 @@ Mistakes: 50
 - 16 Dec 19:33: she said forts look too big; I shrank the strongholds instead of the fortresses.
 - 16 Dec 20:46: publishing a fort plan kept the played phases (only phase 8 written); and I limited the fort choices by leaving date and asked her when FUN left, instead of offering every alliance.
 - 16 Dec 21:38: sent her fort choices whose first two rows stuck out of the pop-up; I didn't check the picture before sending.
+- 16 Dec 21:44: asked for the alliances yes buried at the end of long replies; she didn't see it. Ask alone, plainly.
