@@ -5,7 +5,10 @@
 import './hive-map.css';
 import { escapeForPage } from './escape.ts';
 import { TILE_WIDTH_TO_HEIGHT } from './battle-map.ts';
-import { centreMapView, startMapView } from './map-pan-zoom.ts';
+import { centreMapView, startMapViewAt } from './map-pan-zoom.ts';
+
+// How wide a tile is on the screen when the map opens, CSS pixels (her screenshot, 16 Dec 14:02).
+const OPENING_TILE_PIXELS = 76;
 import { imageUrl } from './event-icon.ts';
 import { type PlacedElement, readMapElements, placeMapElement, moveMapElement, removeMapElement, setMapElementAlliance } from '../data/map-elements.ts';
 
@@ -868,9 +871,9 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   const byTag = new Map<string, MapCity[]>();
   // Tags as the game writes them: DVL and dvl are two alliances.
   for (const city of cities) byTag.set(city.tag, [...(byTag.get(city.tag) ?? []), city]);
-  // Opens on the alliance family's hive, most of it in view (her, 16:51: "the default zoom of the map should be something
-  // that covers most of our hive"): the middle 80% of the family's castles, with a little room around them.
-  // The view is kept per alliance, started once its tag is known.
+  // Opens on the middle of the alliance family's hive (the middle 80% of its castles), as close as her screenshot of
+  // 16 Dec 14:02 ("this is the zoom I'd like it to open at, we are too zoomed out"): a tile about 76 screen pixels
+  // across, on any screen. The view is kept per alliance, started once its tag is known.
   const mapKey = MAP_KEY + '|' + ourTag;
   const family = cities.filter(city => given.allyTags.includes(city.tag));
   const ours = family.length ? family : ourTag ? byTag.get(ourTag) : undefined;
@@ -882,9 +885,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
     };
     const [left, right] = spread(points.map(one => one[0]));
     const [top, bottom] = spread(points.map(one => one[1]));
-    const width = Math.max(30 * TILE_WIDTH_TO_HEIGHT, (right - left) * 1.3, (bottom - top) * 1.3 * TILE_WIDTH_TO_HEIGHT);
-    const height = width / TILE_WIDTH_TO_HEIGHT;
-    startMapView(mapKey, { x: (left + right) / 2 - width / 2, y: (top + bottom) / 2 - height / 2, width, height });
+    startMapViewAt(mapKey, { middleX: (left + right) / 2, middleY: (top + bottom) / 2, unitsPerPixel: TILE_WIDTH_TO_HEIGHT / OPENING_TILE_PIXELS });
   }
   // Castles as her pictures (16:05), blue for our alliance's family, orange for everyone else, drawn the way the game
   // puts them on its map (her, 16:07): a small castle in the middle of its 2x2 with the player's name under it; the

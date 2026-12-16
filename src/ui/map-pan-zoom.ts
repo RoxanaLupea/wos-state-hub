@@ -7,6 +7,10 @@
 // main.ts calls applyMapViews after every draw, before the names are fitted, and watchMapPanZoom once.
 
 interface View { x: number; y: number; width: number; height: number }
+// A first view given by how close it is rather than how much it shows: its middle, and how many map units one screen
+// pixel is; it becomes a view once the map's box has a size (the Hive map opens at a tile size, her, 16 Dec 14:02).
+interface CloseView { middleX: number; middleY: number; unitsPerPixel: number }
+const closeViews = new Map<string, CloseView>();
 
 const MOST_ZOOM = 4;
 const views = new Map<string, View>();
@@ -61,6 +65,11 @@ function viewOf(map: SVGSVGElement): View | null {
   return views.get(map.dataset.panKey ?? '') ?? base;
 }
 
+// A map's first view by closeness, when it has none yet: the same tile size on a phone as on a monitor.
+export function startMapViewAt(key: string, close: CloseView): void {
+  if (!views.has(key) && !closeViews.has(key)) closeViews.set(key, close);
+}
+
 // Moves a map so a point of its drawing is in the middle, at the same zoom (the Hive map's "go to X Y").
 export function centreMapView(key: string, middleX: number, middleY: number): void {
   const view = views.get(key);
@@ -76,7 +85,14 @@ export function forgetMapView(key: string): void {
 export function applyMapViews(): void {
   for (const map of Array.from(document.querySelectorAll<SVGSVGElement>('svg[data-pan-key]'))) {
     const base = baseOf(map);
-    const view = views.get(map.dataset.panKey ?? '');
+    const key = map.dataset.panKey ?? '';
+    const close = closeViews.get(key);
+    if (base && close && !views.has(key) && map.clientWidth && map.clientHeight) {
+      const width = map.clientWidth * close.unitsPerPixel, height = map.clientHeight * close.unitsPerPixel;
+      views.set(key, { x: close.middleX - width / 2, y: close.middleY - height / 2, width, height });
+      closeViews.delete(key);
+    }
+    const view = views.get(key);
     if (base && view) show(map, kept(view, base, map));
   }
 }
