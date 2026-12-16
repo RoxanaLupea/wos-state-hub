@@ -216,3 +216,4 @@ Follows the standards; this file holds what is particular to Fortress.
 - One card per main alliance (and those added with Add alliance, typed tag matched to ours): each its own Add (player,
   role), one list: picture, name, role under it (tap to switch Lead/Junior lead), cross asks first.
 - Season planning (preview): 1st-4th pickable, places under the totals, arrows order the totals' alliances (kept with the draft).
+- Admins can change anything on the site; at most a warning, never a block (her, 16 Dec 22:49: "I am admin. I need rights to do anything I want ... At most, you give me a warning").
