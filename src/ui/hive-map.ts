@@ -167,11 +167,11 @@ function landmark(x: number, y: number, size: number, most: number, inner: strin
   const [middleX, middleY] = at(x + size / 2, y + size / 2);
   return `<g style="transform-origin: ${middleX.toFixed(2)}px ${middleY.toFixed(2)}px; transform: scale(calc(${look} * ${growOf(size, most)}))">${inner}</g>`;
 }
-// The name under the base, at its middle, however much the base has grown.
-function landmarkName(x: number, y: number, size: number, most: number, words: string): string {
+// The name on the building, at the bottom of its base, however much it has grown.
+function landmarkName(x: number, y: number, size: number, most: number, words: string, look = 1): string {
   const [middleX, middleY] = at(x + size / 2, y + size / 2);
   return `<text class="hm-city-name hm-landmark-name" x="${middleX.toFixed(2)}" y="${middleY.toFixed(2)}" dy="0.2em"` +
-    ` style="transform: translateY(calc(${(size * 0.3).toFixed(2)}px * ${growOf(size, most)}))">${escapeForPage(words)}</text>`;
+    ` style="transform: translateY(calc(${(size / 2).toFixed(2)}px * ${look} * ${growOf(size, most)} - var(--map-unit, 1) * 17px))">${escapeForPage(words)}</text>`;
 }
 // When a fortress, grown, is as big as its ruins, the ruins go (her, 16 Dec 18:58): with the ruins 10 times its width
 // (60 tiles to 6) that is a true width of 17 CSS pixels; the castle's ruins, 16 times, at 8.3 pixels. In map units per
@@ -344,7 +344,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
       lines.map((line, index) => `<tspan x="${middleX.toFixed(2)}" dy="${index ? '1.15em' : '0'}"${facility ? (index && colour ? ` style="fill: ${colour}"` : ' style="fill: #FFFFFF"') : ''}>${escapeForPage(line)}</tspan>`).join('') + '</text>';
   };
   const landmarkNames = '<g class="hm-landmark-names">' + landmarkName(CASTLE.x, CASTLE.y, CASTLE.size, CASTLE_RUINS_TIMES, 'Sunfire Castle') +
-    placedObjects.filter(one => FORT_COUNTS[one.object.kind]).map(one => landmarkName(one.object.x, one.object.y, one.object.size, FORT_RUINS_TIMES, one.object.label()?.[0] ?? '')).join('') + '</g>';
+    placedObjects.filter(one => FORT_COUNTS[one.object.kind]).map(one => landmarkName(one.object.x, one.object.y, one.object.size, FORT_RUINS_TIMES, one.object.label()?.[0] ?? '', one.object.kind.startsWith('fortress') ? FORTRESS_LOOK : 1)).join('') + '</g>';
   const labels = landmarkNames + '<g class="hm-city-names">' + placedObjects.filter(one => !(one.object instanceof NoPorting) && !FORT_COUNTS[one.object.kind]).map(nameUnder).join('') + '</g>' +
     '<g class="hm-facility-names">' + placedObjects.filter(one => one.object instanceof NoPorting).map(nameUnder).join('') + '</g>';
   return layer('near') + layer('far') + layer('far', 'squares', true) + obstaclesMarkup(items) + `<g class="hm-not-needed">${notNeededMarks}</g>` + '<g class="hm-hover-mark"></g>' + `<g class="hm-selected-mark">${mark}</g>` + pictures + labels;
