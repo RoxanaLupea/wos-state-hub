@@ -457,7 +457,8 @@ function totalsPanelOf(kind: string, corner: string, built: Matrix, order: strin
 // the phone too ... the phone is just like stuck in the version we had 1 million years ago"): the Fort and SH totals,
 // the SvS prep points and the lines.
 export function phoneSeasonPanels(assignments: FortAssignment[], seasonStart: number, prepRanking: string, linesFirst: boolean): string {
-  const lines = new SeasonLines(assignments).markup();
+  const seasonLines = new SeasonLines(assignments);
+  const lines = seasonLines.markup() + seasonLines.countsMarkup();
   // While planning the lines come first, as beside the season on a computer.
   return '<div class="fp-side totals phone-totals">' + (linesFirst ? lines : '') +
     totalsPanelOf('purple', 'Fort', buildMatrix(assignments, seasonStart, false), [], false) +
@@ -513,7 +514,8 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
   const ranking = panels ? options.prepRanking ?? '' : '';
   // While planning (her, 16 Dec 23:49): the lines on top, then the Fort and SH totals, the places, and the SvS ranking
   // last; otherwise the totals, the ranking and the lines (her, 16 Dec 23:57).
-  const lines = panels && options.showsLines ? new SeasonLines(options.assignments).markup() : '';
+  const seasonLines = new SeasonLines(options.assignments);
+  const lines = panels && options.showsLines ? seasonLines.markup() + seasonLines.countsMarkup() : '';
   const side = options.linesFirst
     ? `${lines}${panels}${options.places ?? ''}${ranking}` : `${panels}${ranking}${options.places ?? ''}${lines}`;
   const totals = options.places || panels
@@ -611,15 +613,23 @@ export class SeasonLines {
     const row = (line: FortLine) => `<tr${isStronghold(line.fort) ? ' class="sl-sh"' : ''}>` +
       `<th class="sl-name">${(isStronghold(line.fort) ? 'SH' : 'F') + line.fort.replace(/^\D+/, '')}</th>` +
       line.runs().map(run => `<td colspan="${run.span}">${this.bar(run.holder)}</td>`).join('') + '</tr>';
-    // Under the strongholds, a row per alliance: its tag in its colour and its fortresses in each phase.
-    const countRow = (count: { alliance: Alliance; perPhase: number[] }, index: number) =>
-      `<tr class="sl-count${index === 0 ? ' first' : ''}"><th class="sl-name"><span class="sl-count-tag" style="--line-colour:${tagColour(count.alliance)}">` +
-      `${escapeForPage(count.alliance.tag)}</span></th>` +
-      count.perPhase.map(number => `<td class="${number ? '' : 'zero'}">${number}</td>`).join('') + '</tr>';
     return '<section class="fp season-lines"><table class="sl-table"><colgroup><col class="sl-name-column">' +
       '<col>'.repeat(FORT_PHASES) + `</colgroup><thead><tr><th class="sl-name"></th>${head}</tr></thead>` +
-      `<tbody>${this.lines.map(row).join('')}</tbody>` +
-      (this.counts.length ? `<tbody class="sl-counts">${this.counts.map(countRow).join('')}</tbody>` : '') + '</table></section>';
+      `<tbody>${this.lines.map(row).join('')}</tbody></table></section>`;
+  }
+
+  // The forts per phase as a table of its own (her, 17 Dec 01:35: "make it another table"), under the lines: a row
+  // per alliance, its tag in its colour, its fortresses in each phase, the phases' columns as the lines'.
+  countsMarkup(): string {
+    if (!this.counts.length) return '';
+    const head = Array.from({ length: FORT_PHASES }, (_, index) => `<th>${index + 1}</th>`).join('');
+    const countRow = (count: { alliance: Alliance; perPhase: number[] }) =>
+      `<tr><th class="sl-name"><span class="sl-count-tag" style="--line-colour:${tagColour(count.alliance)}">` +
+      `${escapeForPage(count.alliance.tag)}</span></th>` +
+      count.perPhase.map(number => `<td class="${number ? '' : 'zero'}">${number}</td>`).join('') + '</tr>';
+    return '<section class="fp season-counts"><table class="sl-table"><colgroup><col class="sl-name-column">' +
+      '<col>'.repeat(FORT_PHASES) + `</colgroup><thead><tr><th class="sl-name">Forts</th>${head}</tr></thead>` +
+      `<tbody class="sl-counts">${this.counts.map(countRow).join('')}</tbody></table></section>`;
   }
 }
 
