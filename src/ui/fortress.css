@@ -410,10 +410,7 @@
   .fp .fort-grid .reward-tile { zoom: 0.78; }
 }
 @media (min-width: 1000px) {
-  /* The season one column narrower than the main area, so the side has room for the totals' tiles, the SvS ranking and
-     the lines (her, 16 Dec 23:39: "the fortress table can be narrower ... reduce the distance between them a little and
-     make more room"). */
-  .season-merge { --season-area: calc(var(--column) * 7 + var(--gutter) * 6);
+  .season-merge { --season-area: var(--main-area);
     display: grid; grid-template-columns: var(--season-area) minmax(0, 1fr);
     grid-template-rows: minmax(2.75rem, auto) auto minmax(0, 1fr); column-gap: var(--gutter); align-items: start; flex: 1 1 auto; min-height: 0; }
   .season-merge > .distribution { grid-column: 1; }
@@ -511,10 +508,7 @@
   .fp .fort-grid td { padding: 0.3125rem 0; text-align: center; }
   .fp .fort-grid tbody tr + tr td, .fp .fort-grid tbody tr + tr th { border-top: 1px solid var(--glass-border); }
   /* The pill stands clear of the reward (her, 9 Dec: "too close to the reward"; 0.625rem is Claude's value). */
-  .fp .fort-grid .fort-spot { width: auto; margin: 0 auto; flex-direction: row; justify-content: center; align-items: center; gap: 0.25rem; }
-  /* The season one column narrower (her, 16 Dec 23:39): its tags and tiles a little smaller, closer together. */
-  .fp.season-whole { --pill-width: 2.375rem; --pill-text: 0.78125rem; }
-  .fp.season-whole .fort-grid .reward-tile { zoom: 0.8; }
+  .fp .fort-grid .fort-spot { width: auto; margin: 0 auto; flex-direction: row; justify-content: center; align-items: center; gap: 0.625rem; }
   .fp .fort-grid .fort-spot .fort-spot-tag { order: 0; flex: none; }
   .fp .fort-grid .fort-spot .fort-reward { order: 1; flex: none; }
 
