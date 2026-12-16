@@ -556,8 +556,28 @@ function outline(tiles: Tile[]): [number, number][][] {
   }
   return loops;
 }
-const pathOf = (loops: [number, number][][]) => loops.map(loop =>
-  'M' + loop.map(([x, y]) => at(x, y).map(one => one.toFixed(3)).join(',')).join('L') + 'Z').join('');
+// Territory borders, dotted or not, are rounded at every corner, not sharp (her, 16 Dec 13:52; the game's yellow and
+// purple corners, 36 s: about 5 phone pixels round, growing with the map).
+const CORNER_PIXELS = 5;
+function pathOf(loops: [number, number][][]): string {
+  const round = gamePixels(CORNER_PIXELS), text = (point: number[]) => point.map(one => one.toFixed(3)).join(',');
+  return loops.map(loop => {
+    const points = loop.map(([x, y]) => at(x, y));
+    const count = points.length;
+    const cut = (from: number[], to: number[]) => {
+      const dx = to[0] - from[0], dy = to[1] - from[1], length = Math.hypot(dx, dy), part = Math.min(round, length / 2) / length;
+      return [from[0] + dx * part, from[1] + dy * part];
+    };
+    const before = (i: number) => cut(points[i], points[(i - 1 + count) % count]);
+    const after = (i: number) => cut(points[i], points[(i + 1) % count]);
+    let path = `M${text(after(0))}`;
+    for (let i = 1; i <= count; i++) {
+      const at = i % count;
+      path += `L${text(before(at))}Q${text(points[at])} ${text(after(at))}`;
+    }
+    return path + 'Z';
+  }).join('');
+}
 
 // The band of colour along the inside of a territory's edge, as the game's (purple, 36 s): strongest at the line and
 // fading to nothing about 72 phone pixels in, faster at first (0.8 of its colour at the line, 0.46 at 20 px, 0.2 at
@@ -593,7 +613,7 @@ export class AreaLook {
   private band(path: string, lift: number): string {
     const id = `mo-area-${++lookCount}`;
     const layers = bandWidths.map(width => `<path d="${path}" fill="none" stroke="#FFFFFF" stroke-opacity="${(BAND_LAYER + lift / 8).toFixed(4)}"` +
-      ` stroke-width="${width.toFixed(3)}" stroke-linejoin="miter"/>`).join('');
+      ` stroke-width="${width.toFixed(3)}" stroke-linejoin="round"/>`).join('');
     return `<clipPath id="${id}-c"><path d="${path}"/></clipPath><mask id="${id}-m">${layers}${this.gap(path)}</mask>` +
       `<path d="${path}" fill="${this.colour}" mask="url(#${id}-m)" clip-path="url(#${id}-c)"/>`;
   }
@@ -603,13 +623,13 @@ export class AreaLook {
     const id = `mo-area-${++lookCount}`;
     const width = (EDGE_GAP + Number(screenPixels(phonePixels))) * 2;
     return `<clipPath id="${id}-c"><path d="${path}"/></clipPath><mask id="${id}-m">` +
-      `<path d="${path}" fill="none" stroke="#FFFFFF" stroke-width="${width.toFixed(2)}" stroke-linejoin="miter" ${LINE}/>${this.gap(path)}</mask>` +
+      `<path d="${path}" fill="none" stroke="#FFFFFF" stroke-width="${width.toFixed(2)}" stroke-linejoin="round" ${LINE}/>${this.gap(path)}</mask>` +
       `<path d="${path}" fill="${this.colour}" fill-opacity="${strength}" mask="url(#${id}-m)" clip-path="url(#${id}-c)"/>`;
   }
 
   // A selected banner's or HQ's own territory, as the game's (yellow, 36 s; blue, 9 s): its colour laid faintly over
   // it (16%) and a row of dashes along the inside of its edge, just inside the line, 8 px thick, 30 px long with
-  // 12.5 px gaps, in the alliance's colour, growing and shrinking with the map like the band. It follows the tiles the
+  // 12.5 px gaps and round ends (the dash is 22 px and its round ends add 4 px each), in the alliance's colour, growing and shrinking with the map like the band. It follows the tiles the
   // object holds: where another alliance holds part of its square, the border goes round that part (her video, 9 s;
   // her, 16 Dec 12:51).
   private dotted(piece: Tile[]): string {
@@ -618,7 +638,7 @@ export class AreaLook {
     return `<path d="${path}" fill="${this.colour}" fill-opacity="0.16"/><clipPath id="${id}-c"><path d="${path}"/></clipPath>` +
       `<mask id="${id}-m"><path d="${path}" fill="#FFFFFF"/><path d="${path}" fill="none" stroke="#000000" stroke-width="${lineWidth.toFixed(2)}" ${LINE}/></mask>` +
       `<g mask="url(#${id}-m)"><path d="${path}" fill="none" stroke="${this.colour}" stroke-width="${gamePixels(28).toFixed(3)}" clip-path="url(#${id}-c)"` +
-      ` stroke-dasharray="${gamePixels(30).toFixed(3)} ${gamePixels(12.5).toFixed(3)}" stroke-linejoin="miter"/></g>`;
+      ` stroke-dasharray="${gamePixels(22).toFixed(3)} ${gamePixels(20.5).toFixed(3)}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
   }
 
   markup(): string {
