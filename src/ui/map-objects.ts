@@ -63,8 +63,8 @@ export const at = (x: number, y: number): [number, number] => [(x - y) * TILE_WI
 // fit: how much of its tiles' width the base covers. As the game draws them (her, 16 Dec: "copy it identically, sizing,
 // everything"): each picture matched against her video's frames (tools/render/fit-picture.py), which also gives the
 // base point the game uses: HQ, banners, iron mine and coal mine (the coal mine partly off the screen, so its size
-// is the iron mine's). Woodmill and farm take the coal and iron mines' size; a city 0.61 by eye (the game's city
-// pictures are not hers). Not in the video: the bear trap keeps her 0.62, the rest (0) her rule, the base half a tile
+// is the iron mine's). Woodmill and farm take the coal and iron mines' size. A city keeps her 0.3 (her, 15 Dec 17:18: "the cities
+// are too big"; the game's city pictures are other art, 0.6 of the square). Not in the video: the bear trap keeps her 0.62, the rest (0) her rule, the base half a tile
 // narrower than its squares (her, 15 Dec 22:01, 16 Dec 01:10).
 export interface Picture {
   file: string;            // under public/images, e.g. 'map/hq'
@@ -89,8 +89,8 @@ export const PICTURES: Record<string, Picture> = {
   'facility-2': picture('facility-2', 0.500, 0.633, 0.981, 0.861, 0),
   'facility-3': picture('facility-3', 0.495, 0.670, 0.986, 0.963, 0),
   'facility-4': picture('facility-4', 0.499, 0.658, 0.998, 0.941, 0),
-  'castle-ally': picture('castle-ally', 0.498, 0.758, 0.991, 1.317, 0.61),
-  'castle-other': picture('castle-other', 0.495, 0.733, 0.988, 1.192, 0.61),
+  'castle-ally': picture('castle-ally', 0.498, 0.758, 0.991, 1.317, 0.3),
+  'castle-other': picture('castle-other', 0.495, 0.733, 0.988, 1.192, 0.3),
   // Measured 16 Dec from the pictures' widest row (the fortress by its ground's corners: its widest row is its
   // towers); not on the map yet.
   fortress: picture('fortress', 0.492, 0.68, 0.984, 0.978, 0),
