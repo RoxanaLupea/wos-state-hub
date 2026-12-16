@@ -204,7 +204,8 @@ export class Building extends MapObject {
   // Fortresses 1 to 12 and strongholds 1 to 4, named as the game names them: "Fortress No. 1" (her, 16 Dec 17:27-17:29).
   fortNumber?: number;
   override label(tag?: string): string[] | undefined {
-    if (this.fortNumber) return [`${this.kind === 'stronghold' ? 'Stronghold' : 'Fortress'} No. ${this.fortNumber}`];
+    const fortName = this.kind === 'stronghold' ? 'Stronghold' : this.kind === 'fortress' ? 'Fortress' : '';
+    if (fortName) return [this.fortNumber ? `${fortName} No. ${this.fortNumber}` : fortName];
     return this.trapNumber ? [`${tag ?? ''} BT${this.trapNumber}`.trim()] : undefined;
   }
   override limitProblem(map: MapIndex): string | undefined {

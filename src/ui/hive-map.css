@@ -95,6 +95,13 @@
   dominant-baseline: hanging; fill: #FFC98A; paint-order: stroke; stroke: #1E2233; stroke-width: calc(var(--map-unit, 1) * 3px + 0.018px);
   stroke-linejoin: round; letter-spacing: 0.01em; }
 .hm-city-name.ally { fill: #A9D3FF; }
+/* The castle's, fortresses' and strongholds' names: at every zoom (her, 16 Dec 17:42). */
+.hm-landmark-names { pointer-events: none; }
+.hm-landmark-name { fill: #FFFFFF; }
+.hm-object-number { display: flex; align-items: center; gap: 0.1875rem; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+.hm-object-number input { width: 1.75rem; height: 1.25rem; padding: 0; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 0.375rem;
+  background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; text-align: center; }
+.hm-object-number input:focus { outline: none; border-color: var(--section); }
 /* Now and Plan (her, 16:15): two halves of one switch at the top of the elements. */
 .hm-card { position: relative; }
 .hm-switches { position: absolute; top: 0.625rem; left: 0.625rem; display: flex; gap: 0.375rem; }

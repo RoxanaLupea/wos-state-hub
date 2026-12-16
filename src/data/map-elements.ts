@@ -49,3 +49,9 @@ export async function setMapElementAlliance(id: string, allianceId: string | nul
   const { error } = await database().from('map_elements').update({ alliance_id: allianceId }).eq('id', id);
   if (error) throw new Error(error.message);
 }
+
+// Changes what a placed item is, as a fortress's number ('fortress:3'; her, 16 Dec 17:41).
+export async function setMapElementKind(id: string, kind: string): Promise<void> {
+  const { error } = await database().from('map_elements').update({ kind }).eq('id', id);
+  if (error) throw new Error(error.message);
+}
