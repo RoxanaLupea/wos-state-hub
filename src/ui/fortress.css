@@ -640,3 +640,10 @@
 
 /* Season's arrows at the page's edges, as Phase's (her, 16 Dec 23:12). */
 .fort-season-steps { position: relative; }
+
+/* The season's SvS preparation ranking under the totals (her, 16 Dec 23:31): the 4 main alliances, their points, their share. */
+.fp.prep-ranking { padding: 0.75rem 0.875rem; }
+.fp.prep-ranking .data-table { width: 100%; }
+.fp.prep-ranking .data-table th, .fp.prep-ranking .data-table td { border-top: none; padding: 0.25rem 0.625rem 0.25rem 0; }
+.fp.prep-ranking .data-table th:last-child, .fp.prep-ranking .data-table td:last-child { padding-right: 0; }
+.fp.prep-ranking .prep-tag { font-weight: 800; }
