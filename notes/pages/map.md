@@ -125,6 +125,10 @@
     diamond on the ground under the building, a little larger than its base, the building inside it with room around.
     Two lines: a thin bright cyan line on the edge and a fainter one just outside it. The colour is strongest along
     the inside of the edge and fades to almost clear towards the middle.
+  - Selected is animated (measured at 10 frames a second, 1.0-2.4 s, selected-city-animation/): the bright line on the
+    edge stays put and gently pulses; a second, fainter line starts just outside it and moves outwards while fading,
+    about 3 times its gap from the edge, then starts again, about every 0.6-0.7 s: a ripple going out. The glow inside
+    the edge stays, strongest at the edge and fading towards the middle.
   - A selected banner also shows its territory: its outline in bold blue dashes (9-12 s).
   - Territory zoomed in (36 s): a strong coloured band along the inside of its edge, fading inwards, the middle almost
     clear; one alliance purple with a solid edge, one yellow with a dashed edge and a faint beige inside. Zoomed in,
