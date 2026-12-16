@@ -8,8 +8,7 @@ import { nicknameClick, nicknameKey, nicknameTyping, setNicknameRedraw } from '.
 import { watchSheetDrags } from './ui/sheet-drag.ts';
 import {
   allianceById, allianceFamilyOf, allianceTag, alliancesStillHere, inAllianceOrder, loadAlliances, rememberAlliances, rememberPlaceAlliances,
-  type Alliance
-} from './data/alliances.ts';
+  type Alliance, addAllianceByTag } from './data/alliances.ts';
 import {
   loadFortAssignments, loadRallyLeads, loadBuffAllocations,
   type FortAssignment, type RallyLead, type BuffAllocation
@@ -2370,7 +2369,15 @@ function workingPageMarkup(openPage: string, subPage: string): string {
     const familyFirst = [...ordered.filter(one => allyTags.includes(one.tag)), ...ordered.filter(one => !allyTags.includes(one.tag))]
       .map(one => ({ id: one.id, tag: one.tag }));
     return hiveMapPage(mapCities, ourTag, colourOf, { stateNumber: Number(STATE_NUMBER), redraw: draw, canPlace, allianceColour, allyTags, alliances: familyFirst,
-      pickList: ordered.map(one => ({ id: one.id, tag: one.tag, name: one.name })) });
+      pickList: ordered,
+      // A new alliance typed on the Hive map by its tag (her, 16 Dec 15:54): admins add it, approved, after the others.
+      addAlliance: isAdmin(person) ? async (tag: string) => {
+        const known = alliances.find(one => one.tag.toUpperCase() === tag.toUpperCase());
+        if (known) return known.id;
+        const id = await addAllianceByTag(tag, Math.max(0, ...alliances.map(one => one.sortOrder)) + 1, person?.userId);
+        alliances = await loadAlliances().catch(() => alliances);
+        return id;
+      } : undefined });
   }
   if (key === 'alliance|results') fillResultPictures();
   if (key === 'alliance|results') return allianceResultsPage(workContext(), Number(STATE_NUMBER), view.filtersOpen, view.resultHistory);

@@ -121,3 +121,25 @@ export function allianceFamilyOf(allianceId: string | null): string[] {
   return [mainId].concat(
     allianceList.filter(alliance => alliance.mainAllianceId === mainId).map(alliance => alliance.id));
 }
+
+// The groups every alliance picker shows, a row each in the site's order: the state alliances, the main alliances, the
+// academies, the other alliances, then the extras (a plan's EX places).
+export function allianceGroups(sorted: Alliance[]): Alliance[][] {
+  const isExtra = (alliance: Alliance) => alliance.id.startsWith('@EXTRA');
+  const states = sorted.filter(alliance => alliance.isStateAlliance);
+  const mains = sorted.filter(alliance => !states.includes(alliance) && alliance.isMain);
+  const academies = sorted.filter(alliance => !states.includes(alliance) && !alliance.isMain && alliance.mainAllianceId);
+  const others = sorted.filter(alliance =>
+    !states.includes(alliance) && !mains.includes(alliance) && !academies.includes(alliance) && !isExtra(alliance));
+  return [states, mains, academies, others, sorted.filter(isExtra)].filter(list => list.length);
+}
+
+// An alliance added by its tag (admins, from the Hive map): approved at once, after the others; its id is the tag in
+// small letters, as the seeded ones ('dvl', 'gal').
+export async function addAllianceByTag(tag: string, sortOrder: number, userId: string | undefined): Promise<string> {
+  const id = tag.toLowerCase().replace(/[^a-z0-9]/g, '') || tag;
+  const { error } = await database().from('alliances').insert({ id, name: tag, tag, status: 'approved', sort_order: sortOrder,
+    requested_by: userId ?? null, approved_by: userId ?? null, approved_at: new Date().toISOString() });
+  if (error) throw new Error(error.message);
+  return id;
+}

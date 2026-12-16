@@ -145,18 +145,31 @@
 .hm-selected-item small { font-weight: 600; color: var(--text-faint); }
 .hm-text-button { border: 0; background: none; padding: 0.125rem 0; color: var(--text); font: inherit; font-size: 0.8125rem; font-weight: 700; text-align: left; cursor: pointer; }
 .hm-text-button:hover { color: var(--section); }
-/* Whose HQ or trap it is: a small window over the map with a search and the alliances (19:07). */
-.hm-picker { position: absolute; z-index: 4; top: 0.75rem; left: 50%; transform: translateX(-50%); width: min(18rem, calc(100% - 1.5rem));
-  max-height: calc(100% - 1.5rem); display: flex; flex-direction: column; gap: 0.5rem; padding: 0.75rem; border-radius: 0.875rem;
-  background: rgba(16, 20, 34, 0.96); box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.5); }
-.hm-picker-title { margin: 0; font-weight: 800; }
-.hm-pick-list { display: flex; flex-direction: column; gap: 0.125rem; overflow-y: auto; min-height: 0; }
-.hm-pick-alliance { display: flex; gap: 0.5rem; align-items: baseline; padding: 0.375rem 0.5rem; border: 0; border-radius: 0.5rem;
-  background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
-.hm-pick-alliance:hover, .hm-pick-alliance:focus-visible { background: rgba(255, 255, 255, 0.08); outline: none; }
-.hm-pick-alliance b { min-width: 2.75rem; }
-.hm-pick-alliance span { color: var(--text-faint); font-size: 0.8125rem; }
-.hm-pick-none { margin: 0; font-size: 0.8125rem; color: var(--text-faint); }
+/* Whose an element is: a small window over the map with the alliances as the forts' choices (her, 16 Dec 15:54). */
+.hm-picker { position: absolute; z-index: 4; top: 0.75rem; left: 50%; transform: translateX(-50%); width: min(20rem, calc(100% - 1.5rem));
+  max-height: calc(100% - 1.5rem); display: flex; flex-direction: column; gap: 0.5rem; padding: 0.625rem; border-radius: 0.875rem;
+  background: rgba(16, 20, 34, 0.96); box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.5); overflow-y: auto; }
+.hm-alliances { flex-direction: column; align-items: center; gap: 0.375rem; }
+.hm-alliances .fort-choices-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3125rem; }
+.hm-picker .fort-choice, .hm-placer .fort-choice { min-width: 0; padding: 0.125rem 0.5rem; font-size: 0.75rem; }
+.hm-new-alliance { width: 100%; min-width: 0; height: 1.625rem; padding: 0 0.5rem; font-size: 0.75rem; text-align: center; }
+/* The placer (her, 16 Dec 16:03): small, under Now and Plan, or in the side bar in place of the element's button. */
+.hm-placer { position: absolute; z-index: 4; top: 3.125rem; left: 0.625rem; width: 11.5rem; max-height: calc(100% - 4.5rem); overflow-y: auto;
+  display: flex; flex-direction: column; gap: 0.375rem; padding: 0.375rem; border-radius: 0.625rem; background: rgba(16, 20, 34, 0.9);
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.3); }
+.hm-placer.on-side { position: static; width: auto; max-height: none; border: 1px solid var(--section, #A78BFA); background: rgba(255, 255, 255, 0.06); box-shadow: none; }
+.hm-placer-head { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; }
+.hm-placer-head img, .hm-placer-head .hm-tile-picture { width: 2rem; height: 2rem; object-fit: contain; }
+.hm-placer-move { border: 0; border-radius: 0.375rem; padding: 0.0625rem 0.375rem; background: rgba(255, 255, 255, 0.06); color: var(--text-faint);
+  font: inherit; font-size: 0.8125rem; cursor: pointer; }
+.hm-placer-move:hover { color: var(--text); }
+.hm-placer .fort-choices { justify-content: center; }
+.hm-placer-tile { display: flex; justify-content: center; gap: 0.375rem; flex-wrap: wrap; font-size: 0.75rem; font-weight: 700; }
+.hm-placer-tile label { display: flex; align-items: center; gap: 0.1875rem; }
+.hm-placer-tile input { width: 2.75rem; height: 1.375rem; padding: 0 0.25rem; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 0.375rem;
+  background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; text-align: center; font-variant-numeric: tabular-nums; }
+.hm-placer-tile input:focus { outline: none; border-color: var(--section); }
+.hm-placer-zones:empty { display: none; }
 
 /* The map's objects (map-objects.ts), as the game draws them: zoomed in the territory with its band, zoomed out each
    square on its own; the map shows the one for how close it is. */
