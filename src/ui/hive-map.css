@@ -23,8 +23,8 @@
   .hive-page .hm-flyout .hm-type { width: 100%; margin-bottom: 0.375rem; }
   .hive-page .hm-elements { gap: 0.5rem; min-width: 0; }
   /* One size for every button (her, 16 Dec 16:41). */
-  .hive-page .hm-element { min-width: 0; height: 4.75rem; padding: 0.25rem; justify-content: center; }
-  .hive-page .hm-element img { width: auto; height: 3rem; max-width: 100%; }
+  .hive-page .hm-element { min-width: 0; height: 5rem; padding: 0.25rem; justify-content: center; }
+  .hive-page .hm-element img { width: auto; height: 2.75rem; max-width: 100%; flex: none; }
   .hive-page .hm-element small { white-space: normal; text-align: center; line-height: 1.15; }
   .hive-page .hm-elements .part-title { font-size: 0.8125rem; }
   .hive-page .hm-selected-item { flex-direction: column; text-align: center; font-size: 0.8125rem; }
@@ -180,7 +180,8 @@
 .hm-placer-list { position: absolute; z-index: 6; top: 0; left: calc(100% + 0.5rem); width: 13rem; padding: 0.5rem; border-radius: 0.75rem;
   background: rgba(16, 20, 34, 0.97); box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.45); }
 .controls-right .hm-placer-list { left: auto; right: calc(100% + 0.5rem); }
-.hm-placer-list .hm-new-alliance { margin-top: 0.375rem; }
+.hm-placer-list .hm-new-alliance.text-input { display: block; width: 4.5rem; height: 1.375rem; min-height: 0; margin: 0.375rem auto 0; padding: 0 0.375rem;
+  border-radius: 999px; font-size: 0.75rem; line-height: 1; }
 .hm-placer-zones:empty { display: none; }
 
 /* The map's objects (map-objects.ts), as the game draws them: zoomed in the territory with its band, zoomed out each
