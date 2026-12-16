@@ -218,3 +218,4 @@ Mistakes: 50
 - 16 Dec 21:44: asked for the alliances yes buried at the end of long replies; she didn't see it. Ask alone, plainly.
 - 16 Dec 21:45: wrote her alliance "cow" as COW; tags are written exactly as she types them.
 - 16 Dec 21:49: took her "scratch it" (the leads set so far) as dropping lead/junior lead, which she had asked for on 8 Dec.
+- 16 Dec 21:51: the Leads remove cross deleted at once, no question; every remove asks first.
