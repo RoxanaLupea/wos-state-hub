@@ -685,12 +685,13 @@ export function rankPill(rank: number, place: string, main: Alliance, isOpen: bo
     ` style="--line-colour:${placeColour(rank, 0)}"><b>${escapeForPage(place)}</b><span>${escapeForPage(main.tag)}</span></button>`;
 }
 
-// The academy's and the extra's places of a rank, each a pill in the rank's fainter colours with who stands there.
+// The pop-up of a rank's pill: its academy's and extra's places, each a pill in the rank's fainter colours with who
+// stands there.
 export function rankMore(rank: number, names: [string, string], places: Record<string, string>, alliances: Alliance[]): string {
   const part = (name: string, faint: number) =>
     `<label class="trio-part" style="--line-colour:${placeColour(rank, faint)}"><b>${escapeForPage(name.replace('EXTRA ', 'EX'))}</b>` +
     `<select class="trio-pick" data-fort-place="${escapeForPage(name)}"><option value="">—</option>` +
     alliances.map(alliance => `<option value="${escapeForPage(alliance.id)}"${places[name] === alliance.id ? ' selected' : ''}>` +
       `${escapeForPage(alliance.tag)}</option>`).join('') + '</select></label>';
-  return `<div class="rank-more-picks">${part(names[0], 1)}${part(names[1], 2)}</div>`;
+  return `<div class="rank-pop">${part(names[0], 1)}${part(names[1], 2)}</div>`;
 }

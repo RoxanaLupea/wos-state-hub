@@ -686,16 +686,22 @@
 
 /* The season's SvS ranking while planning (her, 17 Dec 00:30): each rank one colourful pill, a little bigger, its place
    and its alliance; tapped, its academy and extra pills open under its row. */
+/* The pills in the middle of their column, under a centred Rank (her, 17 Dec 00:33). */
 .prep-matrix .prep-pill-column { width: 40%; }
-.prep-matrix td.prep-pill-cell { text-align: left; padding-left: 0.5rem; }
+.prep-matrix td.prep-pill-cell { text-align: center; padding-left: 0; }
+.prep-matrix thead th.alliance-column { text-align: center; }
+.fp.prep-ranking { overflow: visible; }
+.rank-pill-at { position: relative; display: inline-block; }
+/* The pop-up as the forts' choices: glass over the pill, opening upward as the ranking is the last panel. */
+.rank-pop { position: absolute; z-index: 20; bottom: 100%; left: 50%; transform: translateX(-50%); display: flex; gap: 0.375rem;
+  width: max-content; margin-bottom: 0.375rem; padding: 0.5rem; border-radius: 0.75rem; background: var(--popup-glass);
+  border: 1px solid var(--glass-border); box-shadow: var(--popup-edge), 0 0.75rem 1.75rem rgba(0, 0, 0, 0.55); }
 .rank-pill { display: inline-flex; align-items: center; gap: 0.5rem; height: 1.875rem; padding: 0 0.3125rem 0 0.625rem;
   border: none; border-radius: 999px; background: var(--line-colour); color: #fff; font: inherit; font-size: 0.8125rem;
   font-weight: 800; cursor: pointer; }
 .rank-pill b { font-weight: 800; letter-spacing: 0.03em; }
 .rank-pill span { padding: 0.125rem 0.5rem; border-radius: 999px; background: rgba(0, 0, 0, 0.22); }
 .rank-pill.open { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7); }
-.prep-matrix tr.rank-more td { padding: 0 0.5rem 0.5rem; text-align: left; }
-.rank-more-picks { display: flex; gap: 0.375rem; padding-left: 1.25rem; }
 .trio-part { display: inline-flex; align-items: center; gap: 0.375rem; height: 1.625rem; padding: 0 0.25rem 0 0.5rem;
   border-radius: 999px; background: var(--line-colour); color: #fff; font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
 .trio-part b { font-weight: 800; letter-spacing: 0.03em; }
