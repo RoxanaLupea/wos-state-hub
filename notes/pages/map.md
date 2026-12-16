@@ -344,3 +344,6 @@ Game rules and her plan for the maps.
 - Territory doesn't overlap: there is a thin line of ground between two alliances; our borders sit inward, at least 1px from the edge.
 - Borders, dotted or not, are rounded at the corners and ends, not sharp (her, 16 Dec 13:52).
 - The Hive map opens at the zoom of her 16 Dec 14:02 screenshot: a tile about 76 screen pixels across (hive-map.ts OPENING_TILE_PIXELS).
+- X and Y at the bottom of the map like the game; no picture-fitting slider; no "Move to" (her, 16 Dec 14:07).
+- The Hive map opens where the screen holds the most players (her, 16 Dec 14:07).
+- Castle skins for players are coming later: City.skin, picture castle-skin-<name> (her, 16 Dec 14:07).

@@ -28,7 +28,11 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   inside their edge, 1 phone pixel of ground clear, as the game's. 13:52 her: OK on that; borders rounded at the
   corners, not sharp: done (5 phone px round, dashes with round ends). 14:00 her: the selected border is just
   dotted; the solid line is left out along it. 14:01 her: line too rigid; now soft, fading into the band.
-  14:02 her: open the Hive map closer (her screenshot): preview opens at a tile about 76 px across on the hive's middle.
+  14:02 her: open the Hive map closer (her screenshot): preview opens at a tile about 76 px across.
+  14:07 her, built on the preview: the Hive map draws elements and cities with the map objects (game look, tile shape
+  the game's 1.41, territory always shown, hover/selected/placing marks); X and Y in a small bar at the bottom of the
+  map; slider and "Move to" removed (elements move by dragging); opens where the screen holds the most players; City
+  has a skin field for the castle skins to come. Cities kept at her 0.3.
   12:36 her: every object is selected the same way with the same animation; her frames are moments of it. Built so:
   one ring and line beat for all, each comparison stopped at its frame's moment.
 - Waits on her: mountain and lake pictures; slider numbers for the other elements; yes or no on a tag column in
