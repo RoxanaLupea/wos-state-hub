@@ -4,9 +4,15 @@
    pick"); no fade at the bottom of this page. */
 @media (min-width: 1000px) {
   /* One column of elements, the rest of the width the map (her, 15:45). */
-  .work-page.hive-page { grid-template-columns: var(--column) 1fr; align-items: start; }
-  .work-page.hive-page .hm-elements { order: -1; }
-  .work-page.hive-page.controls-right { grid-template-columns: 1fr var(--column); }
+  /* The toolbar and the map are one rectangle (her, 16 Dec 16:41): the toolbar takes the column and the gap beside it,
+     so the map keeps its size and place. */
+  .work-page.hive-page { grid-template-columns: calc(var(--column) + var(--gutter)) 1fr; gap: 0; align-items: stretch; }
+  .work-page.hive-page .hm-elements { order: -1; align-self: stretch; padding: 0.375rem; border-radius: 0.75rem 0 0 0.75rem;
+    background: rgba(10, 14, 26, 0.55); border-right: 1px solid rgba(255, 255, 255, 0.06); }
+  .work-page.hive-page .hm-card { border-radius: 0 0.75rem 0.75rem 0; }
+  .work-page.hive-page.controls-right { grid-template-columns: 1fr calc(var(--column) + var(--gutter)); }
+  .work-page.hive-page.controls-right .hm-elements { border-radius: 0 0.75rem 0.75rem 0; border-right: 0; border-left: 1px solid rgba(255, 255, 255, 0.06); }
+  .work-page.hive-page.controls-right .hm-card { border-radius: 0.75rem 0 0 0.75rem; }
   .hive-page .hm-categories { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
   .hive-page .hm-group { position: relative; min-width: 0; }
   .hive-page .hm-group > .hm-element { width: 100%; }
@@ -16,27 +22,14 @@
   .hive-page .hm-flyout .hm-options { padding: 0; }
   .hive-page .hm-flyout .hm-type { width: 100%; margin-bottom: 0.375rem; }
   .hive-page .hm-elements { gap: 0.5rem; min-width: 0; }
-  .hive-page .hm-element { min-width: 0; padding: 0.25rem; }
+  /* One size for every button (her, 16 Dec 16:41). */
+  .hive-page .hm-element { min-width: 0; height: 4.75rem; padding: 0.25rem; justify-content: center; }
   .hive-page .hm-element img { width: auto; height: 3rem; max-width: 100%; }
   .hive-page .hm-element small { white-space: normal; text-align: center; line-height: 1.15; }
   .hive-page .hm-elements .part-title { font-size: 0.8125rem; }
   .hive-page .hm-selected-item { flex-direction: column; text-align: center; font-size: 0.8125rem; }
   .hive-page .hm-hint, .hive-page .hm-problem { font-size: 0.75rem; }
   .work-page.hive-page.controls-right .hm-elements { order: 1; }
-  /* Placing from the side bar (her, 16 Dec 16:27): the bar keeps its width; the other buttons shrink to their
-     pictures, the element's button grows into the placer, everything in it one under the other. */
-  .hive-page.placer-open .hm-element { padding: 0.125rem; }
-  .hive-page.placer-open .hm-element img { height: 1.75rem; }
-  .hive-page.placer-open .hm-element small { display: none; }
-  .hive-page .hm-placer.on-side { padding: 0.375rem 0.25rem; gap: 0.375rem; }
-  .hive-page .hm-placer.on-side .hm-placer-head { flex-direction: column; }
-  .hive-page .hm-placer.on-side .hm-placer-head img, .hive-page .hm-placer.on-side .hm-placer-head .hm-tile-picture { width: 100%; height: 3rem; }
-  .hive-page .hm-placer.on-side .hm-alliances .fort-choices-row { gap: 0.25rem; }
-  .hive-page .hm-placer.on-side .fort-choice { padding: 0.125rem 0.375rem; font-size: 0.6875rem; }
-  .hive-page .hm-placer.on-side .hm-placer-tile { flex-direction: column; align-items: stretch; }
-  .hive-page .hm-placer.on-side .hm-placer-tile label { justify-content: space-between; }
-  .hive-page .hm-placer.on-side .hm-placer-tile input { width: 2.75rem; }
-  .hive-page .hm-placer.on-side .hm-new-alliance { padding: 0 0.25rem; }
 }
 .work-page.hive-page.more-below, .work-page.hive-page.more-above { -webkit-mask-image: none; mask-image: none; }
 .hm-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; min-width: 0; }
@@ -104,7 +97,8 @@
 .hm-city-name.ally { fill: #A9D3FF; }
 /* Now and Plan (her, 16:15): two halves of one switch at the top of the elements. */
 .hm-card { position: relative; }
-.hm-views { position: absolute; top: 0.625rem; left: 0.625rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.125rem; padding: 0.125rem;
+.hm-switches { position: absolute; top: 0.625rem; left: 0.625rem; display: flex; gap: 0.375rem; }
+.hm-views { display: grid; grid-template-columns: 1fr 1fr; gap: 0.125rem; padding: 0.125rem;
   border-radius: 0.625rem; background: rgba(16, 20, 34, 0.78); box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.3); }
 .hm-view { padding: 0.375rem 0.875rem !important; }
 .hm-view { border: 0; border-radius: 0.5rem; padding: 0.375rem 0; background: none; color: var(--text-faint); font: inherit; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
@@ -167,28 +161,34 @@
 .hm-alliances .fort-choices-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3125rem; }
 .hm-picker .fort-choice, .hm-placer .fort-choice { min-width: 0; padding: 0.125rem 0.5rem; font-size: 0.75rem; }
 .hm-new-alliance { width: 100%; min-width: 0; height: 1.625rem; padding: 0 0.5rem; font-size: 0.75rem; text-align: center; }
-/* The placer (her, 16 Dec 16:03): small, under Now and Plan, or in the side bar in place of the element's button. */
-.hm-placer { position: absolute; z-index: 4; top: 3.125rem; left: 0.625rem; width: 11.5rem; max-height: calc(100% - 4.5rem); overflow-y: auto;
-  display: flex; flex-direction: column; gap: 0.375rem; padding: 0.375rem; border-radius: 0.625rem; background: rgba(16, 20, 34, 0.96);
-  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.3); }
-.hm-placer.on-side { position: static; width: auto; max-height: none; gap: 0.5rem; padding: 0.5rem; border: 1px solid var(--section, #A78BFA);
-  background: rgba(255, 255, 255, 0.08); box-shadow: none; }
-.hm-placer-head { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; }
-.hm-placer-head img, .hm-placer-head .hm-tile-picture { width: 2rem; height: 2rem; object-fit: contain; }
-.hm-placer-move { border: 0; border-radius: 0.375rem; padding: 0.0625rem 0.375rem; background: rgba(255, 255, 255, 0.06); color: var(--text-faint);
-  font: inherit; font-size: 0.8125rem; cursor: pointer; }
-.hm-placer-move:hover { color: var(--text); }
-.hm-placer .fort-choices { justify-content: center; }
-.hm-placer-tile { display: flex; justify-content: center; gap: 0.375rem; flex-wrap: wrap; font-size: 0.75rem; font-weight: 700; }
-.hm-placer-tile label { display: flex; align-items: center; gap: 0.1875rem; }
-.hm-placer-tile input { width: 2.75rem; height: 1.375rem; padding: 0 0.25rem; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 0.375rem;
-  background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; text-align: center; font-variant-numeric: tabular-nums; }
+/* The placer (her, 16 Dec 16:41): the element's button grown in place: its picture and name, its alliance (tap: the
+   list beside the toolbar until one is picked), X and Y on one row, the cross on the left and the tick on the right. */
+.hm-placer { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.375rem; padding: 0.375rem 0.25rem;
+  border: 1px solid var(--section, #A78BFA); border-radius: 0.625rem; background: rgba(255, 255, 255, 0.10); }
+.hm-placer > img, .hm-placer > .hm-tile-picture { width: auto; height: 3rem; max-width: 100%; object-fit: contain; }
+.hm-placer > small { font-size: 0.6875rem; color: var(--text-muted); }
+.hm-placer-alliance { display: inline-flex; align-items: center; gap: 0.1875rem; min-width: 0; padding: 0.125rem 0.5rem; font-size: 0.75rem; }
+.hm-caret { font-size: 0.625rem; opacity: 0.85; }
+.hm-placer-tile { display: flex; justify-content: center; gap: 0.25rem; font-size: 0.6875rem; font-weight: 700; }
+.hm-placer-tile label { display: flex; align-items: center; gap: 0.125rem; }
+.hm-placer-tile input { width: 2.125rem; height: 1.375rem; padding: 0; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 0.375rem;
+  background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; font-size: 0.75rem; text-align: center; font-variant-numeric: tabular-nums; }
 .hm-placer-tile input:focus { outline: none; border-color: var(--section); }
+.hm-placer-actions { display: flex; justify-content: space-between; width: 100%; padding: 0 0.25rem; }
+.hm-placer-actions .quiet-word { padding: 0.125rem; }
+.hm-placer-actions .line-icon { width: 1.125rem; height: 1.125rem; }
+.hm-placer-list { position: absolute; z-index: 6; top: 0; left: calc(100% + 0.5rem); width: 13rem; padding: 0.5rem; border-radius: 0.75rem;
+  background: rgba(16, 20, 34, 0.97); box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.45); }
+.controls-right .hm-placer-list { left: auto; right: calc(100% + 0.5rem); }
+.hm-placer-list .hm-new-alliance { margin-top: 0.375rem; }
 .hm-placer-zones:empty { display: none; }
 
 /* The map's objects (map-objects.ts), as the game draws them: zoomed in the territory with its band, zoomed out each
    square on its own; the map shows the one for how close it is. */
-.hm-map .hm-far { display: none; }
+.hm-map .hm-far, .hm-map .hm-squares { display: none; }
+/* Squares (her, 16 Dec 16:44): every banner's and HQ's own square at any zoom, in place of the territory. */
+.hive-page.squares-view .hm-map .hm-near, .hive-page.squares-view .hm-map .hm-far { display: none !important; }
+.hive-page.squares-view .hm-map .hm-squares { display: inline; }
 .hm-map:not(.close-view) .hm-far { display: inline; }
 .hm-map:not(.close-view) .hm-near { display: none; }
 .hm-castle { cursor: pointer; }

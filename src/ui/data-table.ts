@@ -60,8 +60,8 @@ function lineIcon(id: string, path: string): string {
 }
 const CROSS = 'M6 6l12 12M18 6L6 18';
 const TICK = 'M4.5 12.5l5 5L19.5 6.5';
-const CANCEL_ICON = lineIcon('work-cancel-colour', CROSS);
-const SAVE_ICON = lineIcon('work-save-colour', TICK);
+export const CANCEL_ICON = lineIcon('work-cancel-colour', CROSS);
+export const SAVE_ICON = lineIcon('work-save-colour', TICK);
 const REMOVE_ICON = lineIcon('work-remove-colour', CROSS);
 
 function smallIcon(paths: string): string {

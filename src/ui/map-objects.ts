@@ -399,7 +399,9 @@ export class MapGrid implements MapIndex {
   // Every alliance's territory, once each: its tiles as the map gives them, and each of its squares as far as it holds
   // them (zoomed out the game draws each banner's square with its own line).
   // selected: the banner or HQ selected, if any: along its border its alliance's line gives way to its dots.
-  territoryMarkup(zoom: Zoom, colourOf: (owner?: string) => string, selected?: MapObject): string {
+  // eachSquare: every banner's and HQ's square drawn on its own (her Squares view, 16 Dec 16:44); otherwise each
+  // alliance's territory as one, at every zoom.
+  territoryMarkup(zoom: Zoom, colourOf: (owner?: string) => string, selected?: MapObject, eachSquare = zoom === 'far'): string {
     const byAlliance = new Map<string, Tile[]>();
     this.owners.forEach((owner, key) => {
       const list = byAlliance.get(owner) ?? [];
@@ -413,10 +415,10 @@ export class MapGrid implements MapIndex {
     const deadTiles = new Map<number, Tile>();
     for (const one of dead) for (const tile of one.areaTiles()) if (!this.owners.has(tileKey(tile.x, tile.y))) deadTiles.set(tileKey(tile.x, tile.y), tile);
     const deadPieces = dead.map(one => one.areaTiles().filter(tile => deadTiles.has(tileKey(tile.x, tile.y))));
-    const greyLook = deadTiles.size ? new AreaLook('territory', DEAD_GREY, Array.from(deadTiles.values()), deadPieces, zoom, 'onMap',
+    const greyLook = deadTiles.size ? new AreaLook('territory', DEAD_GREY, Array.from(deadTiles.values()), eachSquare ? deadPieces : [Array.from(deadTiles.values())], zoom, 'onMap',
       selected instanceof Territory && selected.isDead() ? deadPieces[dead.indexOf(selected)] : undefined).markup() : '';
     return greyLook + Array.from(byAlliance.entries()).map(([owner, tiles]) => new AreaLook('territory', colourOf(owner), tiles,
-      live.filter(one => one.owner === owner).map(one => one.heldTiles()), zoom, 'onMap',
+      eachSquare ? live.filter(one => one.owner === owner).map(one => one.heldTiles()) : [tiles], zoom, 'onMap',
       selected instanceof Territory && selected.owner === owner ? selected.heldTiles() : undefined).markup()).join('');
   }
 

@@ -5,7 +5,8 @@
 import './hive-map.css';
 import { escapeForPage } from './escape.ts';
 import { centreMapView, startMapViewAt } from './map-pan-zoom.ts';
-import { choiceChip } from './fortress.ts';
+import { bannerStyle, choiceChip } from './fortress.ts';
+import { CANCEL_ICON, SAVE_ICON } from './data-table.ts';
 import { type Alliance, allianceGroups } from '../data/alliances.ts';
 import { type MapObject, type State, type Tile, TILE_WIDTH, PICTURES, NO_PICTURE, Building, Territory, NoPorting, City, MapGrid, Mark,
   MARK_STYLES, NOT_NEEDED_STYLE, zoneOf } from './map-objects.ts';
@@ -105,6 +106,8 @@ export interface HiveHooks {
   pickList: Alliance[];
   // Adding an alliance typed by its tag (admins): its id once saved.
   addAlliance?: (tag: string) => Promise<string>;
+  // The viewer's alliance: what is placed takes it unless another is chosen (her, 16 Dec 16:41).
+  defaultAllianceId?: string;
 }
 let hooks: HiveHooks | null = null;
 let placed: PlacedElement[] | null = null;
@@ -242,7 +245,8 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
   const selected = placedObjects.find(one => one.id === selectedId)?.object ?? cityObjects.find(one => one.id === selectedCity)?.object;
   const stateOf = (object: MapObject): State => object === selected ? 'selected' : 'onMap';
   // Zoomed in and zoomed out are drawn once each; the map shows the one for how close it is (CSS: .close-view).
-  const layer = (zoom: 'near' | 'far') => `<g class="hm-${zoom}">${grid.territoryMarkup(zoom, ownerColour, selected)}` +
+  // Territory (one shape per alliance) or Squares (each banner's and HQ's own square), at any zoom (her, 16 Dec 16:44).
+  const layer = (zoom: 'near' | 'far', name: string = zoom, eachSquare = false) => `<g class="hm-${name}">${grid.territoryMarkup(zoom, ownerColour, selected, eachSquare)}` +
     placedObjects.map(one => one.object.areaMarkup(stateOf(one.object), zoom, ownerColour)).join('') + '</g>';
   const mark = selected ? selected.marks('selected').map(one => one.markup()).join('')
     : pickedTile ? new Mark(pickedTile[0], pickedTile[1], 1, MARK_STYLES.selected).markup() : '';
@@ -271,7 +275,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
     return `<text class="hm-city-name hm-object-label" x="${middleX.toFixed(2)}" y="${top.toFixed(2)}"${colour ? ` style="fill: ${colour}"` : ''}>` +
       lines.map((line, index) => `<tspan x="${middleX.toFixed(2)}" dy="${index ? '1.15em' : '0'}">${escapeForPage(line)}</tspan>`).join('') + '</text>';
   }).join('') + '</g>';
-  return layer('near') + layer('far') + `<g class="hm-not-needed">${notNeededMarks}</g>` + '<g class="hm-hover-mark"></g>' + `<g class="hm-selected-mark">${mark}</g>` + pictures + labels;
+  return layer('near') + layer('far') + layer('far', 'squares', true) + `<g class="hm-not-needed">${notNeededMarks}</g>` + '<g class="hm-hover-mark"></g>' + `<g class="hm-selected-mark">${mark}</g>` + pictures + labels;
 }
 
 // An item's picture in the column.
@@ -290,9 +294,17 @@ function coordinatesMarkup(): string {
 }
 
 // Now and Plan sit on the map's corner, not in the column: the column holds only the elements (her, 16:24).
+// Beside them, Territory or Squares (her, 16 Dec 16:44): each alliance's territory as one, or every banner's and HQ's
+// own square, for planning banners; at any zoom, kept in this browser.
+const SQUARES_KEY = 'hiveSquares';
+function squaresShown(): boolean {
+  try { return window.localStorage.getItem(SQUARES_KEY) === 'yes'; } catch { return false; }
+}
 function viewsMarkup(): string {
-  return `<div class="hm-views"><button type="button" class="hm-view${viewIsPlan() ? '' : ' open'}" data-hm-action="view-now">Now</button>` +
-    `<button type="button" class="hm-view${viewIsPlan() ? ' open' : ''}" data-hm-action="view-plan">Plan</button></div>`;
+  const two = (first: [string, string, boolean], second: [string, string, boolean]) => '<div class="hm-views">' +
+    [first, second].map(([action, word, open]) => `<button type="button" class="hm-view${open ? ' open' : ''}" data-hm-action="${action}">${word}</button>`).join('') + '</div>';
+  return '<div class="hm-switches">' + two(['view-now', 'Now', !viewIsPlan()], ['view-plan', 'Plan', viewIsPlan()]) +
+    two(['territory', 'Territory', !squaresShown()], ['squares', 'Squares', squaresShown()]) + '</div>';
 }
 
 // The map's bar is the game's: it shows where the map is and goes to a tile (her, 16 Dec 15:40); placing has its own
@@ -329,8 +341,8 @@ function panelMarkup(): string {
         `${pictureMarkup(category.picture)}<small>${escapeForPage(category.label)}</small></button>`
       : `<button type="button" class="hm-element${category.id === openCategory ? ' open' : ''}" data-hm-category="${category.id}" title="${escapeForPage(category.label)}">` +
         `${pictureMarkup(category.picture)}<small>${escapeForPage(category.label)}</small></button>`;
-    const placerHere = placerOnSide() && !!chosen && category.options.some(isChosen);
-    const shown = placerHere ? placerMarkup(true) : head;
+    const placerHere = !!chosen && category.options.some(isChosen);
+    const shown = placerHere ? placerMarkup() : head;
     if (single || category.id !== openCategory) return shown;
     const types = category.id === 'facilities' ? `<select class="hm-type" aria-label="Facility type"><option value="">Type</option>` +
       FACILITY_TYPES.map(one => `<option${one === facilityType ? ' selected' : ''}>${one}</option>`).join('') + '</select>' : '';
@@ -371,13 +383,11 @@ function pickerMarkup(): string {
   return `<div class="hm-picker" role="dialog" aria-label="Alliance">${allianceChoices('data-hm-alliance', item.allianceId ?? '')}</div>`;
 }
 
-// The placer (her, 16 Dec 16:03): what is being placed, its alliance, then X, Enter, Y, Enter, and Enter to place, as
-// the Tyrant map's tag box. It is the element's button in the side bar, grown while the others shrink and the bar keeps
-// its width (her, 16 Dec 16:15, 16:27: "the elements resize"), or under Now and Plan (her choice, kept in this browser). Banners keep it open for the next one until a right click.
-const PLACER_SIDE_KEY = 'hivePlacerOnSide';
-function placerOnSide(): boolean {
-  try { return window.localStorage.getItem(PLACER_SIDE_KEY) !== 'no'; } catch { return true; }
-}
+// The placer (her, 16 Dec 16:03, 16:41): the element's button in the toolbar grows into it, the toolbar keeping its
+// width. The alliance is the viewer's unless changed (tapping it opens the list until one is picked); X and Y on one
+// row; then the site's cross to cancel, on the left as everywhere, and its green tick to place (her, 16 Dec 16:48).
+// X, Enter, Y, Enter, Enter places too, as the Tyrant map's tag box.
+let listOpen = false;
 let placeX = '';
 let placeY = '';
 let placeArmed = false;      // Y was entered once: the next Enter places
@@ -411,20 +421,23 @@ function zoneChoices(): string {
   const zone = hqZoneFor(chosen.allianceId, ...tile).zone;
   return free.map(one => choiceChip(one, ZONE_NAMES[one], undefined, one === zone, 'data-hm-zone')).join('');
 }
-function placerMarkup(onSide: boolean): string {
+function placerMarkup(): string {
   if (!chosen || !hooks) return '';
   const option = chosen;
-  const move = `<button type="button" class="hm-placer-move" data-hm-action="placer-side" title="${onSide ? 'Move onto the map' : 'Move to the side bar'}"` +
-    ` aria-label="${onSide ? 'Move onto the map' : 'Move to the side bar'}">⇄</button>`;
-  const head = `<div class="hm-placer-head">${pictureMarkup(option.picture, option.allianceId)}${move}</div>`;
-  if (takesAlliance(option.kind) && !option.allianceId)
-    return `<div class="hm-placer${onSide ? ' on-side' : ''}">${head}${allianceChoices('data-hm-place-alliance')}</div>`;
+  const label = categories().find(one => one.options.some(choice => choice.kind === option.kind))?.label ?? option.label;
+  const head = `${pictureMarkup(option.picture, option.allianceId)}<small>${escapeForPage(label)}</small>`;
   const alliance = option.allianceId ? hooks.pickList.find(one => one.id === option.allianceId) : undefined;
-  const chip = alliance ? `<div class="fort-choices">${choiceChip(alliance.id, alliance.tag, alliance, true, 'data-hm-place-change')}</div>` : '';
+  const chip = !takesAlliance(option.kind) ? ''
+    : `<button type="button" class="fort-choice held hm-placer-alliance" data-hm-action="alliance-list"${alliance ? ` style="${allianceStyle(alliance)}"` : ''}>` +
+      `${escapeForPage(alliance?.tag ?? 'Alliance')}<span class="hm-caret" aria-hidden="true">▾</span></button>`;
   const boxes = `<div class="hm-placer-tile"><label>X<input type="text" inputmode="numeric" maxlength="4" class="hm-place-x" value="${escapeForPage(placeX)}" aria-label="X"></label>` +
     `<label>Y<input type="text" inputmode="numeric" maxlength="4" class="hm-place-y" value="${escapeForPage(placeY)}" aria-label="Y"></label></div>`;
   const zones = option.kind === 'hq' ? `<div class="fort-choices hm-placer-zones">${zoneChoices()}</div>` : '';
-  return `<div class="hm-placer${onSide ? ' on-side' : ''}">${head}${chip}${boxes}${zones}</div>`;
+  const actions = '<div class="hm-placer-actions">' +
+    `<button type="button" class="quiet-word cancel" data-hm-action="place-cancel" aria-label="Cancel">${CANCEL_ICON}</button>` +
+    `<button type="button" class="quiet-word confirm" data-hm-action="place-confirm" aria-label="Place">${SAVE_ICON}</button></div>`;
+  const list = listOpen && takesAlliance(option.kind) ? `<div class="hm-placer-list">${allianceChoices('data-hm-place-alliance', option.allianceId ?? '')}</div>` : '';
+  return `<div class="hm-placer">${head}${chip}${boxes}${zones}${actions}${list}</div>`;
 }
 
 // The alliance whose territory covers an item's tiles, when it is one alliance's (her, 19:07: "you're gonna assume it's
@@ -583,7 +596,16 @@ const typedTile = (): [number, number] | null => {
 const anythingSelected = () => !!(selectedId || selectedCity || pickedTile);
 // The chosen element can go down: it has its alliance, or needs none.
 const ready = () => !!chosen && (!takesAlliance(chosen.kind) || !!chosen.allianceId);
+const allianceStyle = (alliance: Alliance) => bannerStyle(alliance);
 
+// The alliance placed by default: the viewer's, when they may place for it (her, 16 Dec 16:41).
+function defaultAlliance(): string {
+  const mine = hooks?.defaultAllianceId;
+  return mine && placeable().some(one => one.id === mine) ? mine : placeable()[0]?.id ?? '';
+}
+function withAlliance(option: PlaceOption, allianceId: string): PlaceOption {
+  return { ...option, allianceId: allianceId || undefined, picture: option.kind === 'banner' ? BANNER_PICTURES[allianceId] ?? option.picture : option.picture };
+}
 // The chosen element's ghost on a typed tile.
 function showPlaced(tile: [number, number]): void {
   const layer = document.querySelector<SVGGElement>('.hive-page svg.hm-map .hm-hover');
@@ -649,7 +671,7 @@ function watchClicks(): void {
     if (dragging) return;
     const map = mapOf();
     if (!map) return;
-    const over = isOver(map, event.clientX, event.clientY) && !(event.target as Element | null)?.closest?.('.hm-picker, .hm-views, .hm-placer, .hm-coordinates');
+    const over = isOver(map, event.clientX, event.clientY) && !(event.target as Element | null)?.closest?.('.hm-picker, .hm-switches, .hm-placer, .hm-coordinates');
     if (over && (carrying || (event.pointerType === 'mouse' && !event.buttons))) showUnder(map, event.clientX, event.clientY);
     else if (!over || event.buttons) clearUnder(map);
   });
@@ -733,7 +755,7 @@ function watchClicks(): void {
     if (dragging) dragging.map.querySelector(`[data-placed="${CSS.escape(dragging.id)}"]`)?.removeAttribute('transform');
     chosen = null; dragging = null; carrying = null; pressed = null; pickedTile = null; problem = '';
     selectedId = ''; selectedCity = ''; openCategory = ''; pickingFor = '';
-    placeX = ''; placeY = ''; placeArmed = false; placeZone = '';
+    placeX = ''; placeY = ''; placeArmed = false; placeZone = ''; listOpen = false;
     document.body.classList.remove('hm-carrying');
     const map = mapOf();
     if (map) clearUnder(map);
@@ -774,7 +796,8 @@ function watchClicks(): void {
       typed.disabled = true;
       hooks.addAlliance(tag).then(id => {
         if (pickingFor) return chooseAllianceFor(pickingFor, id);
-        if (chosen) chosen = { ...chosen, allianceId: id };
+        if (chosen) chosen = withAlliance(chosen, id);
+        listOpen = false;
         hooks?.redraw();
         window.setTimeout(() => document.querySelector<HTMLInputElement>('.hive-page .hm-place-x')?.focus(), 30);
       }).catch(error => { problem = `Alliance not added: ${(error as Error).message}`; hooks?.redraw(); });
@@ -835,13 +858,12 @@ function watchClicks(): void {
     const placeAlliance = target.closest<HTMLElement>('[data-hm-place-alliance]');
     if (placeAlliance && chosen) {
       const allianceId = placeAlliance.dataset.hmPlaceAlliance ?? '';
-      chosen = { ...chosen, allianceId, picture: chosen.kind === 'banner' ? BANNER_PICTURES[allianceId] ?? chosen.picture : chosen.picture };
-      problem = '';
+      chosen = withAlliance(chosen, allianceId);
+      listOpen = false; problem = '';
       hooks?.redraw();
       window.setTimeout(() => document.querySelector<HTMLInputElement>('.hive-page .hm-place-x')?.focus(), 30);
       return;
     }
-    if (target.closest('[data-hm-place-change]') && chosen) { chosen = { ...chosen, allianceId: undefined }; placeArmed = false; hooks?.redraw(); return; }
     const zoneButton = target.closest<HTMLElement>('[data-hm-zone]');
     if (zoneButton) {
       placeZone = zoneButton.dataset.hmZone === 'tundra' ? 'tundra' : 'icefield';
@@ -852,9 +874,13 @@ function watchClicks(): void {
       return;
     }
     if (target.closest('.hm-placer')) {
-      if (target.closest<HTMLElement>('[data-hm-action]')?.dataset.hmAction === 'placer-side') {
-        try { window.localStorage.setItem(PLACER_SIDE_KEY, placerOnSide() ? 'no' : 'yes'); } catch { /* this view only */ }
-        hooks?.redraw();
+      const placerAction = target.closest<HTMLElement>('[data-hm-action]')?.dataset.hmAction;
+      if (placerAction === 'alliance-list') { listOpen = !listOpen; hooks?.redraw(); }
+      if (placerAction === 'place-cancel') cancel();
+      if (placerAction === 'place-confirm' && chosen) {
+        const tile = placeTile();
+        if (tile) void place(chosen, ...tile);
+        else { problem = 'X and Y are whole numbers from 0 to 1199.'; hooks?.redraw(); }
       }
       return;
     }
@@ -872,7 +898,8 @@ function watchClicks(): void {
       // places it there.
       const option = pickOf(pick.dataset.hmPick);
       const same = !!option && chosen?.kind === option.kind;
-      chosen = same ? null : option;
+      chosen = same || !option ? null : takesAlliance(option.kind) ? withAlliance(option, defaultAlliance()) : option;
+      listOpen = false;
       // A selected tile fills the placer's X and Y.
       placeX = chosen && pickedTile ? String(pickedTile[0]) : ''; placeY = chosen && pickedTile ? String(pickedTile[1]) : '';
       placeArmed = false; placeZone = '';
@@ -884,6 +911,13 @@ function watchClicks(): void {
     const action = target.closest<HTMLElement>('[data-hm-action]')?.dataset.hmAction;
     if (action === 'alliance') {
       pickingFor = selectedId; hooks?.redraw();
+      return;
+    }
+    if (action === 'territory' || action === 'squares') {
+      try { window.localStorage.setItem(SQUARES_KEY, action === 'squares' ? 'yes' : 'no'); } catch { /* this view only */ }
+      document.querySelector('.hive-page')?.classList.toggle('squares-view', action === 'squares');
+      for (const button of Array.from(document.querySelectorAll<HTMLElement>('.hive-page [data-hm-action="territory"], .hive-page [data-hm-action="squares"]')))
+        button.classList.toggle('open', button.dataset.hmAction === action);
       return;
     }
     if (action === 'view-now' || action === 'view-plan') {
@@ -907,7 +941,7 @@ function watchClicks(): void {
       return;
     }
     const map = target.closest<SVGSVGElement>('svg.hm-map');
-    if (!map || target.closest('.hm-views')) return;
+    if (!map || target.closest('.hm-switches')) return;
     const tile = tileAt(map, (event as MouseEvent).clientX, (event as MouseEvent).clientY);
     if (!tile) return;
     if (chosen) {
@@ -1005,8 +1039,5 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   // A banner or an HQ being placed, selected or moved shows its alliance's territory tinted at any zoom.
   const claims = (kind?: string) => kind === 'banner' || baseKind(kind ?? '') === 'hq';
   const active = claims(chosen?.kind) || claims(placed?.find(one => one.id === selectedId)?.kind) || !!pickingFor;
-  // A toolbar, as in a drawing program (her, 16 Dec 16:15, 16:27): the side bar keeps its width; while an element is
-  // placed from it, its button grows into the placer and the other buttons shrink.
-  const toolbar = !!chosen && placerOnSide();
-  return `<div class="work-page hive-page${chosen ? ' placing' : ''}${toolbar ? ' placer-open' : ''}${active ? ' territory-active' : ''}"><div class="hm-card">${map}${viewsMarkup()}${placerOnSide() ? '' : placerMarkup(false)}${coordinatesMarkup()}${pickerMarkup()}<div class="hm-readout" aria-live="off"></div></div>${panel}</div>`;
+  return `<div class="work-page hive-page${chosen ? ' placing' : ''}${squaresShown() ? ' squares-view' : ''}${active ? ' territory-active' : ''}"><div class="hm-card">${map}${viewsMarkup()}${coordinatesMarkup()}${pickerMarkup()}<div class="hm-readout" aria-live="off"></div></div>${panel}</div>`;
 }

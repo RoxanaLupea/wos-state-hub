@@ -2370,6 +2370,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
       .map(one => ({ id: one.id, tag: one.tag }));
     return hiveMapPage(mapCities, ourTag, colourOf, { stateNumber: Number(STATE_NUMBER), redraw: draw, canPlace, allianceColour, allyTags, alliances: familyFirst,
       pickList: ordered,
+      defaultAllianceId: viewedAllianceId() ?? undefined,
       // A new alliance typed on the Hive map by its tag (her, 16 Dec 15:54): admins add it, approved, after the others.
       addAlliance: isAdmin(person) ? async (tag: string) => {
         const known = alliances.find(one => one.tag.toUpperCase() === tag.toUpperCase());
