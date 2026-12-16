@@ -435,9 +435,9 @@ function freeNumbers(kind: string): number[] {
   const taken = new Set((placed ?? []).filter(one => baseKind(one.kind) === kind).map(one => Number(one.kind.split(':')[1])));
   return Array.from({ length: FORT_COUNTS[kind] ?? 0 }, (_, index) => index + 1).filter(one => !taken.has(one));
 }
+// The number typed in the placer (her, 16 Dec 17:38: "let me insert the number"); empty, the first free one.
 function fortNumberFor(kind: string): number {
-  const free = freeNumbers(kind);
-  return free.includes(placeNumber) ? placeNumber : free[0] ?? 0;
+  return placeNumber || freeNumbers(kind)[0] || 0;
 }
 const placeTile = (): [number, number] | null => {
   const x = Number(placeX), y = Number(placeY);
@@ -481,8 +481,8 @@ function placerMarkup(): string {
     `<label>Y<input type="text" inputmode="numeric" maxlength="4" class="hm-place-y" value="${escapeForPage(placeY)}" aria-label="Y"></label></div>`;
   const zones = option.kind === 'hq' ? `<div class="fort-choices hm-placer-zones">${zoneChoices()}</div>` : '';
   const number = fortNumberFor(option.kind);
-  const numbers = FORT_COUNTS[option.kind] ? `<div class="fort-choices hm-placer-numbers">` +
-    freeNumbers(option.kind).map(one => choiceChip(String(one), String(one), undefined, one === number, 'data-hm-number')).join('') + '</div>' : '';
+  const numbers = FORT_COUNTS[option.kind] ? `<div class="hm-placer-tile"><label>No.<input type="text" inputmode="numeric" maxlength="2" class="hm-place-number"` +
+    ` value="${placeNumber || ''}" placeholder="${number || ''}" aria-label="Number"></label></div>` : '';
   const actions = '<div class="hm-placer-actions">' +
     `<button type="button" class="quiet-word cancel" data-hm-action="place-cancel" aria-label="Cancel">${CANCEL_ICON}</button>` +
     `<button type="button" class="quiet-word confirm" data-hm-action="place-confirm" aria-label="Place">${SAVE_ICON}</button></div>`;
@@ -575,7 +575,10 @@ async function place(option: PlaceOption, x: number, y: number): Promise<boolean
   let kind = option.kind.startsWith('facility-') && facilityType ? `${option.kind}:${facilityType}` : option.kind;
   if (FORT_COUNTS[option.kind]) {
     const number = fortNumberFor(option.kind);
+    const name = option.kind === 'stronghold' ? 'Stronghold' : 'Fortress';
     if (!number) { problem = `All ${FORT_COUNTS[option.kind]} are on the map.`; hooks.redraw(); return false; }
+    if (number > FORT_COUNTS[option.kind]) { problem = `${name}s go from 1 to ${FORT_COUNTS[option.kind]}.`; hooks.redraw(); return false; }
+    if (!freeNumbers(option.kind).includes(number)) { problem = `${name} No. ${number} is on the map.`; hooks.redraw(); return false; }
     kind = `${option.kind}:${number}`;
   }
   if (option.kind === 'hq') {
@@ -590,7 +593,7 @@ async function place(option: PlaceOption, x: number, y: number): Promise<boolean
     // ends build mode once placed.
     if (option.kind !== 'banner') chosen = null;
     openCategory = ''; selectedId = ''; selectedCity = ''; pickedTile = null; problem = '';
-    placeX = ''; placeY = ''; placeZone = '';
+    placeX = ''; placeY = ''; placeZone = ''; placeNumber = 0;
   } catch (error) {
     problem = `Not placed: ${(error as Error).message}`;
   }
@@ -828,9 +831,10 @@ function watchClicks(): void {
     }
     // The placer: X, Enter, Y, Enter (the map goes there and shows it, the tick is next), Enter on the tick places (her,
     // 16 Dec 16:03, 17:02).
-    const box = (event.target as Element | null)?.closest?.<HTMLInputElement>('.hive-page .hm-place-x, .hive-page .hm-place-y');
+    const box = (event.target as Element | null)?.closest?.<HTMLInputElement>('.hive-page .hm-place-x, .hive-page .hm-place-y, .hive-page .hm-place-number');
     if (box && event.key === 'Enter') {
       event.preventDefault();
+      if (box.classList.contains('hm-place-number')) { document.querySelector<HTMLInputElement>('.hive-page .hm-place-x')?.focus(); return; }
       if (box.classList.contains('hm-place-x')) { document.querySelector<HTMLInputElement>('.hive-page .hm-place-y')?.focus(); return; }
       const tile = placeTile();
       if (!tile || !chosen) { problem = 'X and Y are whole numbers from 0 to 1199.'; hooks?.redraw(); return; }
@@ -883,9 +887,10 @@ function watchClicks(): void {
   document.addEventListener('input', event => {
     const target = event.target as Element | null;
     // The bar's and the placer's X and Y keep only digits; the placer's show the ghost on the typed tile.
-    const box = target?.closest?.<HTMLInputElement>('.hive-page .hm-coordinates input, .hive-page .hm-place-x, .hive-page .hm-place-y');
+    const box = target?.closest?.<HTMLInputElement>('.hive-page .hm-coordinates input, .hive-page .hm-place-x, .hive-page .hm-place-y, .hive-page .hm-place-number');
     if (!box) return;
     box.value = box.value.replace(/\D/g, '').slice(0, 4);
+    if (box.classList.contains('hm-place-number')) { placeNumber = Number(box.value) || 0; return; }
     if (box.classList.contains('hm-x')) typedX = box.value;
     else if (box.classList.contains('hm-y')) typedY = box.value;
     else {
@@ -916,12 +921,6 @@ function watchClicks(): void {
       listOpen = false; problem = '';
       hooks?.redraw();
       window.setTimeout(() => document.querySelector<HTMLInputElement>('.hive-page .hm-place-x')?.focus(), 30);
-      return;
-    }
-    const numberButton = target.closest<HTMLElement>('[data-hm-number]');
-    if (numberButton) {
-      placeNumber = Number(numberButton.dataset.hmNumber);
-      for (const one of Array.from(document.querySelectorAll<HTMLElement>('.hive-page [data-hm-number]'))) one.classList.toggle('on', one === numberButton);
       return;
     }
     const zoneButton = target.closest<HTMLElement>('[data-hm-zone]');
@@ -960,8 +959,8 @@ function watchClicks(): void {
       const same = !!option && chosen?.kind === option.kind;
       chosen = same || !option ? null : takesAlliance(option.kind) ? withAlliance(option, defaultAlliance()) : option;
       listOpen = false;
-      // X is ready for typing as soon as an element is picked.
-      if (chosen) window.setTimeout(() => document.querySelector<HTMLInputElement>('.hive-page .hm-place-x')?.focus(), 30);
+      // The number (forts) or X is ready for typing as soon as an element is picked.
+      if (chosen) window.setTimeout(() => document.querySelector<HTMLInputElement>('.hive-page .hm-place-number, .hive-page .hm-place-x')?.focus(), 30);
       // A selected tile fills the placer's X and Y.
       placeX = chosen && pickedTile ? String(pickedTile[0]) : ''; placeY = chosen && pickedTile ? String(pickedTile[1]) : ''; placeNumber = 0;
       placeZone = '';
