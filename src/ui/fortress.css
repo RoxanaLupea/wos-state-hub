@@ -428,7 +428,7 @@
   .season-merge > .fp-head.distribution { height: auto; min-height: 2.75rem; flex-wrap: wrap; row-gap: 0.375rem; padding-bottom: 0.375rem; }
   .season-merge > .fp-head.totals { align-self: start; }
   .season-merge > .fp-head .bt-drafts { flex-wrap: wrap; row-gap: 0.375rem; }
-  .season-merge > .fp-head .bt-drafts > :last-child { margin-left: auto; }
+  .season-merge > .fp-head .bt-drafts .fp-draft-acts + .bt-draft-acts:last-child { margin-left: auto; }
   .season-merge > .fp-head .bt-drafts > *, .season-merge > .fp-head .fp-draft-pick { flex-shrink: 0; }
   /* While planning: the drafts and places over Season's area; both sides' panels start under them. */
   .season-merge > .fp-planning { grid-row: 2; grid-column: 1; display: flex; flex-direction: column; gap: 0.625rem; padding-bottom: 1rem; }
