@@ -2,6 +2,9 @@
 // objects first, inheritance, consistency, then no lag). Her rules are in notes/pages/map.md, "The Hive map as she
 // specified it" and the notes under it. Not wired into the map yet: this is the plan for the code, waiting on her okay.
 
+import './map-objects.css';
+import { imageUrl } from './event-icon.ts';
+
 // One spot on the map. The state is 1200 x 1200 tiles, 0,0 to 1199,1199.
 export interface Tile { x: number; y: number; }
 
@@ -17,12 +20,10 @@ export type Maps = 'now' | 'plan' | 'all';
 // lock icon, so a missed one is noticed (her, 16 Dec 01:10).
 export type State = 'onMap' | 'hover' | 'selected' | 'placingFits' | 'placingBlocked';
 
-// The mark under an object's picture: the colour stronger at its edges, fading (not to nothing) towards the middle,
-// and one thin line on the edge. Hover white, selected blue (a moderate step, not near black: her, 16 Dec 00:37),
-// placing blue where it fits, red where it does not. The exact strengths are hers to approve on a picture.
-const MARK_COLOUR: Record<Exclude<State, 'onMap'>, string> = {
-  hover: 'white', selected: 'blue', placingFits: 'blue', placingBlocked: 'red'
-};
+// How objects look comes from the game (her video, 16 Dec 01:40, frames on the screenshots branch,
+// map/2026-12-16-game-highlights; notes/pages/map.md "How the game highlights"): see Mark and AreaLook below.
+// Zoomed in the map draws areas with a band along their edge; zoomed out, evenly, each square with its own thin line.
+export type Zoom = 'near' | 'far';
 
 // The state's three land zones, one inside the other (her screenshots, 16 Dec 01:25): Icefield outside, Tundra from
 // X and Y 300, Fertile Land from 450 (X:299 Y:299 Icefield, X:300 Y:301 Tundra, X:449 Y:449 Tundra, X:450 Y:450 Fertile
@@ -51,19 +52,45 @@ export function allianceForPlacing(object: MapObject): string | 'ask' {
   return object.kind === 'banner' && object.owner ? object.owner : 'ask';
 }
 
-// A picture of an object: a 2D drawing with a base and a height. Measured once per picture, in its own pixels.
-export interface Picture {
-  file: string;
-  width: number; height: number;   // the whole picture
-  baseWidth: number;               // the base's left-to-right width
-  baseCentreY: number;             // how far down the picture the base's middle is
-}
-
-// The base fits its diamond with a little padding, so the tile's colour and its fade show around it: a 3x3 object's
-// base is 2.5 tiles wide, not 3 and not 1; the base (not the whole picture) is centred on the object's tiles, and the
-// height rises above (her, 16 Dec 01:10).
-const BASE_PADDING_TILES = 0.5;
 export const TILE_WIDTH = 1.56;   // one tile's width in map units, to its height of 1
+// A tile corner on the drawing, as the map draws it: tile 0,0 at the bottom point, x to the upper right, y to the upper left.
+export const at = (x: number, y: number): [number, number] => [(x - y) * TILE_WIDTH / 2, -(x + y) / 2];
+
+// A picture of an object: her picture file and where its base is, measured once: the middle of its widest row (the base
+// diamond's middle line) and that row's width, as parts of the picture's width and height; then height / width.
+// fit: how much of its tiles' width the base covers: her slider numbers where she gave them (trap 0.62, HQ 0.56,
+// 15 Dec 17:44 and 18:55), banners and cities small as in the game (as the map draws them today); 0 for the rest,
+// which take her rule: the base half a tile narrower than its squares, so nothing overflows (her, 15 Dec 22:01, 16 Dec 01:10).
+export interface Picture {
+  file: string;            // under public/images, e.g. 'map/hq'
+  baseX: number; baseY: number; baseWidth: number; heightToWidth: number;
+  fit: number;
+}
+const picture = (file: string, baseX: number, baseY: number, baseWidth: number, heightToWidth: number, fit: number): Picture =>
+  ({ file: `map/${file}`, baseX, baseY, baseWidth, heightToWidth, fit });
+export const PICTURES: Record<string, Picture> = {
+  'banner-dvl-yellow': picture('banner-dvl-yellow', 0.524, 0.837, 0.827, 1.634, 0.42),
+  'banner-dvl-red': picture('banner-dvl-red', 0.533, 0.836, 0.831, 1.637, 0.42),
+  'banner-gal': picture('banner-gal', 0.523, 0.837, 0.827, 1.636, 0.42),
+  hq: picture('hq', 0.505, 0.605, 0.920, 0.969, 0.56),
+  'bear-trap': picture('bear-trap', 0.515, 0.615, 0.970, 0.969, 0.62),
+  'alliance-coal-mine': picture('alliance-coal-mine', 0.498, 0.603, 0.997, 0.808, 0),
+  'alliance-woodmill': picture('alliance-woodmill', 0.506, 0.636, 0.984, 0.870, 0),
+  'alliance-farm': picture('alliance-farm', 0.500, 0.636, 0.972, 0.861, 0),
+  'alliance-iron-mine': picture('alliance-iron-mine', 0.506, 0.602, 0.931, 0.753, 0),
+  'facility-1': picture('facility-1', 0.502, 0.590, 0.977, 0.767, 0),
+  'facility-2': picture('facility-2', 0.500, 0.633, 0.981, 0.861, 0),
+  'facility-3': picture('facility-3', 0.495, 0.670, 0.986, 0.963, 0),
+  'facility-4': picture('facility-4', 0.499, 0.658, 0.998, 0.941, 0),
+  'castle-ally': picture('castle-ally', 0.498, 0.758, 0.991, 1.317, 0.3),
+  'castle-other': picture('castle-other', 0.495, 0.733, 0.988, 1.192, 0.3),
+  // Measured 16 Dec from the pictures' widest row (the fortress by its ground's corners: its widest row is its
+  // towers); not on the map yet.
+  fortress: picture('fortress', 0.492, 0.68, 0.984, 0.978, 0),
+  stronghold: picture('stronghold', 0.495, 0.554, 0.984, 0.798, 0),
+  'sunfire-castle': picture('sunfire-castle', 0.505, 0.660, 0.989, 1.033, 0),
+  turret: picture('turret', 0.499, 0.681, 0.998, 1.157, 0)
+};
 
 // ---------------------------------------------------------------------------------------------------------------
 // The main class. Its X Y is its bottom tile; it covers the tiles up and to the right of it (her: "the anchor is the
@@ -93,11 +120,13 @@ export abstract class MapObject {
     return tile.x >= this.x && tile.x < this.x + this.size && tile.y >= this.y && tile.y < this.y + this.size;
   }
 
-  // Where the picture goes, in map units: its base, size - 0.5 tiles wide, centred on the middle of its tiles.
-  pictureBox(middleX: number, middleY: number): { x: number; y: number; width: number; height: number } {
-    const scale = (this.size - BASE_PADDING_TILES) * TILE_WIDTH / this.picture.baseWidth;
-    const width = this.picture.width * scale, height = this.picture.height * scale;
-    return { x: middleX - width / 2, y: middleY - this.picture.baseCentreY * scale, width, height };
+  // Where the picture goes, in map units: its base centred on the middle of its tiles, as wide as fit says, the height
+  // rising above (her, 16 Dec 01:10: the base, not the whole picture, sits in the squares, never overflowing).
+  pictureBox(): { x: number; y: number; width: number; height: number } {
+    const [middleX, middleY] = at(this.x + this.size / 2, this.y + this.size / 2);
+    const fit = this.picture.fit || (this.size - 0.5) / this.size;
+    const width = this.size * TILE_WIDTH * fit / this.picture.baseWidth, height = width * this.picture.heightToWidth;
+    return { x: middleX - this.picture.baseX * width, y: middleY - this.picture.baseY * height, width, height };
   }
 
   // Its label on the map, one or two lines, with the alliance's tag: "DVL BT1" and "DVL BT2" for its bear traps,
@@ -122,11 +151,34 @@ export abstract class MapObject {
     return undefined;
   }
 
-  markColour(state: State): string | undefined { return state === 'onMap' ? undefined : MARK_COLOUR[state]; }
+  // The style its mark takes in a state; a kind changes it only where its rules say so (a facility never "does not fit").
+  markStyle(state: State): MarkStyle | undefined { return state === 'onMap' ? undefined : MARK_STYLES[state]; }
 
-  // The one drawing for every kind: the mark under the picture, then the picture.
-  draw(state: State): { mark?: string; picture: Picture; lockIcon: boolean } {
-    return { mark: this.markColour(state), picture: this.picture, lockIcon: this.locked };
+  // The marks under it: one over its whole square; while placing, one per tile, each blue where that tile fits and red
+  // where it does not (her, 15 Dec 22:01: "placing where it fits blue squares with a blue line").
+  marks(state: State, blockedTiles: Tile[] = []): Mark[] {
+    const style = this.markStyle(state);
+    if (!style) return [];
+    if (state !== 'placingFits' && state !== 'placingBlocked') return [new Mark(this.x, this.y, this.size, style)];
+    return this.tiles().map(tile => new Mark(tile.x, tile.y, 1,
+      blockedTiles.some(one => one.x === tile.x && one.y === tile.y) ? this.markStyle('placingBlocked') ?? style : MARK_STYLES.placingFits));
+  }
+
+  // Its area, under every object (none for kinds without one).
+  areaMarkup(_state: State, _zoom: Zoom, _colourOf: (owner?: string) => string): string { return ''; }
+
+  pictureMarkup(): string {
+    const box = this.pictureBox();
+    return `<image class="mo-picture" href="${imageUrl(this.picture.file)}" x="${box.x.toFixed(3)}" y="${box.y.toFixed(3)}"` +
+      ` width="${box.width.toFixed(3)}" height="${box.height.toFixed(3)}" preserveAspectRatio="none"/>` +
+      (this.locked ? lockMarkup(this) : '');
+  }
+
+  // The one drawing for every kind, in the map's layers: its area, then its mark, then its picture (her, 15 Dec 22:01:
+  // territory always under every object; the mark on the ground under the picture, never over it).
+  draw(state: State, zoom: Zoom, colourOf: (owner?: string) => string, blockedTiles: Tile[] = []): { area: string; mark: string; picture: string } {
+    return { area: this.areaMarkup(state, zoom, colourOf), mark: this.marks(state, blockedTiles).map(one => one.markup()).join(''),
+      picture: this.pictureMarkup() };
   }
 }
 
@@ -169,9 +221,17 @@ export abstract class AreaObject extends MapObject {
     return all;
   }
 
-  areaStronger(state: State): boolean { return state !== 'onMap'; }
+  // Its own square of area, as the game draws a banner's (zoomed out each banner's square shows as its own diamond).
+  areaSquare(): { x: number; y: number; size: number } { const reach = this.reach(); return { x: this.x - reach, y: this.y - reach, size: this.size + reach * 2 }; }
 
-  override draw(state: State) { return { ...super.draw(state), area: this.areaTiles(), areaStronger: this.areaStronger(state) }; }
+  // Territory is drawn once per alliance by the map (MapGrid.territoryMarkup), so overlapping squares make one area;
+  // a banner or an HQ adds only its own square when selected (bold dashes) or being placed (a little more intense).
+  override areaMarkup(state: State, zoom: Zoom, colourOf: (owner?: string) => string): string {
+    if (this.reach() === 0) return '';
+    if (this.effect === 'territory' && state !== 'selected' && state !== 'placingFits' && state !== 'placingBlocked') return '';
+    const tiles = this.effect === 'territory' && state === 'selected' ? [] : this.areaTiles();
+    return new AreaLook(this.effect, colourOf(this.owner), tiles, [this.areaSquare()], zoom, state).markup();
+  }
 }
 
 // Gives territory: banner 1x1 (7x7), HQ 3x3 (15x15). Always shown, one even faint colour, dotted edge; ours blue
@@ -224,7 +284,7 @@ export class NoPorting extends AreaObject {
     const reach = this.reach();
     return tile.x >= this.x - reach && tile.x < this.x + this.size + reach && tile.y >= this.y - reach && tile.y < this.y + this.size + reach;
   }
-  override markColour(state: State) { return state === 'placingBlocked' && this.kind.startsWith('facility') ? MARK_COLOUR.placingFits : super.markColour(state); }
+  override markStyle(state: State) { return super.markStyle(state === 'placingBlocked' && this.kind.startsWith('facility') ? 'placingFits' : state); }
 }
 
 // A city, 2x2, from the game. Never locked; moves only on Plan. With a globe it has a buff area: levels I-II reach 2,
@@ -309,6 +369,20 @@ export class MapGrid implements MapIndex {
   }
   buffAt(tile: Tile): number { return this.buffLevel.get(tileKey(tile.x, tile.y)) ?? 0; }
 
+  // Every alliance's territory, once each: its tiles as the map gives them, and each of its squares (zoomed out the
+  // game draws each banner's square with its own line).
+  territoryMarkup(zoom: Zoom, colourOf: (owner?: string) => string): string {
+    const byAlliance = new Map<string, Tile[]>();
+    this.owners.forEach((owner, key) => {
+      const list = byAlliance.get(owner) ?? [];
+      list.push({ x: key % STATE_SIDE, y: Math.floor(key / STATE_SIDE) });
+      byAlliance.set(owner, list);
+    });
+    const live = this.objects.filter((one): one is Territory => one instanceof Territory && !one.isDead());
+    return Array.from(byAlliance.entries()).map(([owner, tiles]) => new AreaLook('territory', colourOf(owner), tiles,
+      live.filter(one => one.owner === owner).map(one => one.areaSquare()), zoom, 'onMap').markup()).join('');
+  }
+
   objectAt(tile: Tile): MapObject | undefined { return this.standing.get(tileKey(tile.x, tile.y)); }
   territoryOwner(tile: Tile): string | undefined { return this.owners.get(tileKey(tile.x, tile.y)); }
   noPortingAt(tile: Tile): MapObject | undefined { return this.noPorting.get(tileKey(tile.x, tile.y)); }
@@ -322,4 +396,123 @@ function areasTouch(first: AreaObject, second: AreaObject): boolean {
   const firstLow = { x: first.x - a, y: first.y - a }, firstHigh = { x: first.x + first.size + a - 1, y: first.y + first.size + a - 1 };
   const secondLow = { x: second.x - b, y: second.y - b }, secondHigh = { x: second.x + second.size + b - 1, y: second.y + second.size + b - 1 };
   return firstLow.x <= secondHigh.x + 1 && secondLow.x <= firstHigh.x + 1 && firstLow.y <= secondHigh.y + 1 && secondLow.y <= firstHigh.y + 1;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The look, as the game draws it (her video, 16 Dec; "build it like that, like it is in game").
+
+const diamond = (x: number, y: number, size: number) =>
+  [at(x, y), at(x + size, y), at(x + size, y + size), at(x, y + size)].map(([a, b]) => `${a.toFixed(3)},${b.toFixed(3)}`).join(' ');
+
+// The mark's colours and strengths in each state. One construction, only these change (her, 15 Dec 21:31):
+// selected the game's light cyan with its bright edge (sampled from the frames: edge #AFE9FF, glow cyan); hover
+// the same in white, toned down, still; placing blue where it fits, red where it does not.
+export interface MarkStyle {
+  name: string;
+  glow: string;          // the colour of the fill and of the glow inside the edge
+  edge: string;          // the thin bright line on the edge
+  fill: number;          // how strong the colour is in the middle (faint, never nothing)
+  glowStep: number;      // each of the glow's five steps towards the edge adds this much
+  edgeStrength: number;
+  second: number;        // the fainter second line just outside the edge
+  ripple: boolean;       // selected: the second line moves out and fades, again and again; the edge pulses
+}
+export const MARK_STYLES: Record<Exclude<State, 'onMap'>, MarkStyle> = {
+  selected: { name: 'selected', glow: '#56CDFF', edge: '#B4ECFF', fill: 0.10, glowStep: 0.09, edgeStrength: 1, second: 0.8, ripple: true },
+  hover: { name: 'hover', glow: '#FFFFFF', edge: '#FFFFFF', fill: 0.07, glowStep: 0.05, edgeStrength: 0.6, second: 0.28, ripple: false },
+  placingFits: { name: 'fits', glow: '#3D8FFF', edge: '#7DB8FF', fill: 0.14, glowStep: 0.07, edgeStrength: 0.95, second: 0.4, ripple: false },
+  placingBlocked: { name: 'blocked', glow: '#FF3434', edge: '#FF7B7B', fill: 0.14, glowStep: 0.07, edgeStrength: 0.95, second: 0.4, ripple: false }
+};
+
+// The mark on the ground of a square: the colour strongest along the inside of the edge, fading to almost clear in the
+// middle (five steps), a thin bright line on the edge and a fainter one just outside it. Selected, the outer line
+// leaves the edge and fades as it goes out to about three times its gap, every 0.65 s, while the edge gently pulses
+// (her video at 10 frames a second). The same on every size: the gap and the glow's depth are in tiles, not in parts
+// of the square, so a 1x1 banner and a 6x6 fortress look alike.
+export class Mark {
+  static readonly GAP = 0.09;             // the second line's distance from the edge, in tiles
+  constructor(readonly x: number, readonly y: number, readonly size: number, readonly style: MarkStyle) {}
+
+  glowDepth(): number { return Math.min(this.size * 0.3, 0.16 + this.size * 0.08); }
+
+  markup(): string {
+    const { x, y, size, style } = this, depth = this.glowDepth(), gap = Mark.GAP;
+    const ring = (part: number) => `M${diamond(x, y, size)}Z M${diamond(x + depth * part, y + depth * part, size - depth * part * 2)}Z`;
+    const glow = [1, 0.8, 0.6, 0.4, 0.2].map(part => `<path d="${ring(part)}" fill-rule="evenodd" fill="${style.glow}" fill-opacity="${style.glowStep}"/>`).join('');
+    const grow = (size + gap * 6) / (size + gap * 2);
+    return `<g class="mo-mark mo-${style.name}" pointer-events="none">` +
+      `<polygon points="${diamond(x, y, size)}" fill="${style.glow}" fill-opacity="${style.fill}"/>${glow}` +
+      `<polygon class="mo-second${style.ripple ? ' mo-ripple' : ''}" points="${diamond(x - gap, y - gap, size + gap * 2)}" fill="none"` +
+      ` stroke="${style.edge}" stroke-opacity="${style.second}" stroke-width="0.03" style="--grow: ${grow.toFixed(3)}"/>` +
+      `<polygon class="mo-edge${style.ripple ? ' mo-pulse' : ''}" points="${diamond(x, y, size)}" fill="none" stroke="${style.edge}"` +
+      ` stroke-opacity="${style.edgeStrength}" stroke-width="0.04"/></g>`;
+  }
+}
+
+// An area around an object: territory, an area no one can port into, a globe's buff. Every area is see-through and
+// sits under every object (her, 15 Dec 20:40).
+// Zoomed in, territory as the game draws it (36 s): a strong band of its colour along the inside of the edge, fading
+// inwards, the middle almost clear, a solid line on the edge. Zoomed out (25-28 s): evenly faint, each square with its
+// own thin line in the alliance's colour. A selected banner or HQ shows its own square in bold dashes (9-12 s); one
+// being placed is a little more intense, so it stands out (her, 15 Dec 20:40).
+// A facility's area: darker ground with the tint of the alliance holding it, clearly visible (her, 15 Dec 20:43, 22:01).
+// A globe's domain: its owner's colour, faint, with a thin line.
+let areaCount = 0;
+export class AreaLook {
+  constructor(readonly effect: AreaEffect, readonly colour: string, readonly tiles: Tile[],
+    readonly squares: { x: number; y: number; size: number }[], readonly zoom: Zoom, readonly state: State) {}
+
+  // The outer edge of a set of tiles, as lines: every tile side with no tile of the set beyond it.
+  edges(): [number, number, number, number][] {
+    const inSet = new Set(this.tiles.map(one => tileKey(one.x, one.y)));
+    const lines: [number, number, number, number][] = [];
+    for (const { x, y } of this.tiles) {
+      const sides: [number, number, Tile, Tile][] = [[x - 1, y, { x, y }, { x, y: y + 1 }], [x + 1, y, { x: x + 1, y }, { x: x + 1, y: y + 1 }],
+        [x, y - 1, { x, y }, { x: x + 1, y }], [x, y + 1, { x, y: y + 1 }, { x: x + 1, y: y + 1 }]];
+      for (const [nx, ny, from, to] of sides) if (!inSet.has(tileKey(nx, ny))) lines.push([...at(from.x, from.y), ...at(to.x, to.y)]);
+    }
+    return lines;
+  }
+
+  markup(): string {
+    const { colour, state } = this;
+    const placing = state === 'placingFits' || state === 'placingBlocked', selected = state === 'selected';
+    const lift = placing ? 0.07 : 0;
+    const shape = this.tiles.map(one => `<polygon points="${diamond(one.x, one.y, 1)}"/>`).join('');
+    const lines = (style: string) => this.edges().map(([x1, y1, x2, y2]) =>
+      `<line x1="${x1.toFixed(3)}" y1="${y1.toFixed(3)}" x2="${x2.toFixed(3)}" y2="${y2.toFixed(3)}"${style}/>`).join('');
+    const squareLines = (style: string) => this.squares.map(one => `<polygon points="${diamond(one.x, one.y, one.size)}" fill="none"${style}/>`).join('');
+    // Selected: its own square in bold dashes, as the game shows a selected banner's (her video, 9-12 s).
+    const dashes = selected && this.effect === 'territory'
+      ? squareLines(` stroke="#2E86FF" stroke-width="0.11" stroke-dasharray="0.42 0.3" stroke-linecap="butt"`) : '';
+    let body = '';
+    if (!this.tiles.length) {
+      body = '';
+    } else if (this.effect === 'noPorting') {
+      body = `<g fill="#101220" fill-opacity="0.42">${shape}</g><g fill="${colour}" fill-opacity="${0.2 + lift}">${shape}</g>` +
+        lines(` stroke="${colour}" stroke-opacity="0.85" stroke-width="0.05" stroke-linecap="square"`);
+    } else if (this.effect === 'buff') {
+      body = `<g fill="${colour}" fill-opacity="${0.1 + lift}">${shape}</g>` +
+        lines(` stroke="${colour}" stroke-opacity="0.75" stroke-width="0.035" stroke-dasharray="0.12 0.1"`);
+    } else if (this.zoom === 'far') {
+      body = `<g fill="${colour}" fill-opacity="${0.16 + lift}">${shape}</g>` +
+        squareLines(` stroke="${colour}" stroke-opacity="0.9" stroke-width="0.07"`);
+    } else {
+      const id = `mo-area-${++areaCount}`;
+      const band = [1.6, 1.35, 1.1, 0.85, 0.6, 0.35].map(width =>
+        `<g stroke="${colour}" stroke-opacity="${0.075 + lift / 4}" stroke-width="${width}" stroke-linecap="square">${lines('')}</g>`).join('');
+      body = `<clipPath id="${id}">${shape}</clipPath><g fill="${colour}" fill-opacity="${0.07 + lift}">${shape}</g>` +
+        `<g clip-path="url(#${id})">${band}</g>` + lines(` stroke="${colour}" stroke-opacity="0.95" stroke-width="0.07" stroke-linecap="square"`);
+    }
+    return `<g class="mo-area mo-${this.effect}" pointer-events="none">${body}${dashes}</g>`;
+  }
+}
+
+// A locked object shows a tiny lock, so a missed one is noticed (her, 16 Dec 01:10): at its square's right corner.
+function lockMarkup(object: MapObject): string {
+  const [x, y] = at(object.x + object.size, object.y);
+  return `<g class="mo-lock" transform="translate(${(x - 0.32).toFixed(3)} ${(y - 0.36).toFixed(3)}) scale(0.022)" pointer-events="none">` +
+    '<rect x="2" y="10" width="16" height="12" rx="2" fill="#FFFFFF" stroke="#1C2236" stroke-width="1.6"/>' +
+    '<path d="M6 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>' +
+    '<path d="M6 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#1C2236" stroke-width="1"/></g>';
 }
