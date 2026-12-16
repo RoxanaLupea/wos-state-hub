@@ -201,11 +201,12 @@ function territoryOwners(items: PlacedElement[]): Map<string, string> {
   return owner;
 }
 
-// Our own alliances are blue, as everyone sees theirs in the game; every other alliance keeps its own colour (her, 17:48).
+// Our own alliance is blue, as everyone sees theirs in the game; every other alliance keeps its own colour (her, 17:48).
 const OWN_BLUE = '#28B8FA';   // the game's blue for your own alliance (her video, 16 Dec, 9 s)
+// Only the viewer's own alliance is blue; every other one, its academy and connected alliances too, keeps its own
+// colour (her, 16 Dec 17:13: "dvl and DVL are different alliances").
 function colourFor(allianceId: string): string {
-  const tag = hooks?.alliances.find(one => one.id === allianceId)?.tag;
-  if (tag && hooks?.allyTags.includes(tag)) return OWN_BLUE;
+  if (allianceId === hooks?.defaultAllianceId) return OWN_BLUE;
   return hooks?.allianceColour(allianceId) ?? '#8C96A8';
 }
 
