@@ -352,3 +352,49 @@ Game rules and her plan for the maps.
 - Banners: placing keeps going, one after another, until a right click; only banners (her, 16 Dec 15:18).
 - A banner is not needed when removing it would change no tile's alliance; such banners are marked (her, 16 Dec 15:25).
 - X and Y place everything, and move the selected element (her, 16 Dec 15:28-15:29). Ctrl+Z puts the last moved item back where it was (her, 16 Dec 15:30).
+- The bottom X Y bar is the game's navigation: it goes to a tile and shows where the map is; never empty: the selected
+  object's tile, or the tile at the bottom middle of the map (her, 16 Dec 15:40, 16:03).
+- Placing has its own placer: alliance first (the forts' choices, tags, and a box for a new alliance), then X, Enter,
+  Y, Enter, Enter to place, like the Tyrant map's input. The side bar is a toolbar: the element's button changes into
+  the placer and the bar resizes; it can also sit under Now/Plan (her, 16 Dec 15:54-16:15).
+- Banners, HQs, bear traps and facilities belong to alliances (her, 16 Dec 15:54, 16:08). No HQ on Fertile Land; the HQ
+  zone follows the area; a Tundra HQ can also go in the Icefield, offered only while the alliance has no Tundra HQ.
+- Tapping another tile selects it (her, 16 Dec 16:03). Drag only what is already selected (her, 16 Dec 16:07).
+- The buildings' labels are in their alliance's colour (her, 16 Dec 16:05).
+- The toolbar and the map are one rectangle; the map keeps its size and place. Buttons one size. The picked element's
+  button grows into the placer: its alliance (the viewer's by default; tapping it opens the list beside it until one is
+  picked, with a small New tag box), X and Y on one row, cancel cross left and green tick right (her, 16 Dec 16:41).
+- Everywhere on the site: cancel on the left, confirm on the right (her, 16 Dec 16:48-16:49).
+- Territory or Squares switch beside Now/Plan, at any zoom; Squares for planning banners (her, 16 Dec 16:44).
+- To come, each shown to her first: mountains and lakes (no third kind), cities placed on Plan from the players with
+  their current tag (a player of another alliance may sit on our territory; they lose its buffs), skins (likely from
+  the API: check), the map as squares as on the other maps, and toggling the simple and skin views (her, 16 Dec 16:41-16:44).
+- Placer keys: X, Enter goes to Y; Y, Enter goes to the green tick; Enter on the tick places (her, 16 Dec 17:02).
+- Built (her yes 17:27): a small bar under the selected object with its alliance tag (list on tap) and the site's remove cross (asks once), in place of the left bar's Change alliance and Remove.
+- Far out (a tile under 8 pixels) territory is one even colour, no border or squares (her, 16 Dec 17:08).
+- Only the viewer's own alliance is blue; academies and connected alliances keep their own colour: dvl is not DVL
+  (her, 16 Dec 17:13). SCT's colour: magenta #D63AAF, picked to differ from the others (her ask, 16 Dec 17:09).
+- Fortress and Stronghold are in the toolbar to place, 6x6, on every view (her, 16 Dec 17:10), under one Forts button (17:18).
+- Far-out territory stays see-through, not solid (her, 16 Dec 17:17).
+- Fortresses (12) and strongholds (4) are numbered, named "Fortress No. N"; the placer picks the number. A fortress's
+  ruins: grey like the castle's, 27 tiles out from it all round (Fortress No. 1 X:237 Y:828, ruins from X:210 Y:801),
+  cities may port in. Stronghold ruins the same, 27 tiles out (Stronghold No. 2 X:400 Y:597, ruins from X:373 Y:570). Castle ruins from X:552 Y:552 (her, 16 Dec 17:27-17:31).
+- The castle, fortresses and strongholds stay in sight zoomed out (never under 48 px across) with their names under them
+  at every zoom; tapping an element's picture selects it (her, 16 Dec 17:42).
+- A placed fortress's or stronghold's number is typed in its bar (No. box, Enter saves) (her, 16 Dec 17:41); the placer
+  takes the number typed too (17:38).
+- One item per tile: no two map elements on the same tile on the same view; the database refuses it (trigger
+  map_elements_one_per_tile, her yes 16 Dec 18:54). A city's corner may share a tile with a banner (her, 18:53).
+- On top in a banner's or HQ's bar moves its placing time before the other alliances' squares it overlaps; a banner cut
+  off from its HQ holds nothing, so it does not help until that alliance's HQ is placed.
+
+
+## Castle, fortresses and strongholds as the game draws them (her, 16 Dec; measured from her screenshots and videos)
+- They shrink slower than the map, until as big as their ruins; from there they shrink with the map (her, 19:25: too big zoomed out). Drawn width (screen px) = 63.3 x (true width px)^0.35, never smaller than true
+  (src/ui/hive-map.ts growOf). They grow about the middle of their base (footprint), not of the picture.
+- When a grown fort is as big as its ruins square, the ruins square goes (FORT_RUINS_GONE); the castle's ruins and red
+  zone the same at its own size (CASTLE_RUINS_GONE). Facility names go at that step too.
+- Fortresses look 20% smaller (0.8, her 19:34) than their base would make them; strongholds as they are (her, 19:33: forts looked too big).
+- One difference from the game, hers: the name on every fort, stronghold and castle at every zoom, written over the base, in the selected blue #74E4FB (her 19:40-19:42).
+- Once she is done, facilities, forts, castle and turrets are fixed (no one else edits them); their side tools become
+  navigation only (go to them). Not built yet.

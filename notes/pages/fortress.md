@@ -197,3 +197,10 @@ Follows the standards; this file holds what is particular to Fortress.
   alliances"). Mockup: tools/render/mockups/fortress-season-spacing.py, C-split. Not built yet.
 - The tabs carry the numbers (her, 8 Dec): "Phase N" and "Season N", following the phase on screen as we navigate
   ("change as we navigate"); while planning, the Season tab names the season being planned. Built 8 Dec.
+
+- 16 Dec: every alliance is offered in every phase, those that left too (her: "I decide where I put them").
+  Publish writes every phase of the season (her: "you publish it fully"); it used to keep played phases. Season planning shows each phase's date small
+  under it (her: "just so i can orient myself").
+- 16 Dec 20:50: publishing a draft makes it the season and removes the draft (no two copies); the season is then
+  edited itself (Edit with no draft open writes the season).
+- 16 Dec 20:53: the installed app can't be reloaded; coming back to it after 15 s reads the forts again (preview).

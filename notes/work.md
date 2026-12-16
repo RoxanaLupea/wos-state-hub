@@ -4,6 +4,8 @@ Only what is open, a few lines each. Detail lives in notes/events, notes/pages a
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
 ## Now: Hive map on the PREVIEW (15 Dec; nothing live until she says)
+- 16 Dec: castle, forts, strongholds grow as in the game, ruins go when outgrown, names under (map.md, last section).
+  On the preview; waits on her verdict. Next she named: fixed items, side tools as navigation only.
 - Everything she specified is in notes/pages/map.md, section "The Hive map as she specified it", with her notes not
   built yet and the open questions. Read it whole before any Hive work.
 - On the preview (last push 15 Dec 19:15 local): selection as ground, one selection until right click/Esc, HQ and
@@ -40,6 +42,16 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   15:25-15:30 her, built: banners not needed (removing one changes no tile's alliance) get an amber mark on the ground
   and "not needed" in their tooltip (look is Claude's, shown to her); X Y + Enter places the chosen element (banners again
   and again, X ready) or moves the selected element there, the map going to the tile; Ctrl+Z puts the last moved item back.
+  15:40-16:16 her, built (5e06e77..): the bottom bar is navigation only, never empty (selected object, else the bottom
+  middle tile); a placer: the element's button in the side bar grows (bar two columns wide, a toolbar) into the forts'
+  alliance choices + "New tag" box (admins add an approved alliance) then X, Enter, Y, Enter (map goes there, ghost),
+  Enter places; can sit under Now/Plan instead (⇄). Banners, HQs, traps, facilities take an alliance; HQ zone from the
+  area, saved as hq:<zone>, in the Icefield a Tundra choice while the alliance has none, none on Fertile Land. Tapping
+  another tile selects it; drag only an already selected element; building labels in alliance colour; side buttons
+  lighter. Answered 16:44 (cities on Plan from players).
+  16:27-16:52: she asked for pictures first, always; toolbar now as her picture (16:48 approved with cancel left):
+  one rectangle with the map, one button size, placer in the grown button, Territory/Squares switch. Next, each shown
+  first: mountains and lakes, cities on Plan, skins and the simple/skin view, the map as squares.
   12:36 her: every object is selected the same way with the same animation; her frames are moments of it. Built so:
   one ring and line beat for all, each comparison stopped at its frame's moment.
 - Waits on her: mountain and lake pictures; slider numbers for the other elements; yes or no on a tag column in

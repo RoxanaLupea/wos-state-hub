@@ -204,3 +204,13 @@ Mistakes: 50
 - 16 Dec 14:15: a regex edit of hive-map.css cut an @media line in half; the unclosed rule left the whole preview unstyled until fixed (623534e). Check every stylesheet parses before pushing.
 - 16 Dec 14:40: wiring the objects into the Hive map, dead banners drew no territory (should be grey) and a selection blocked tapping anything else; she found both.
 - 16 Dec 15:40: made the map's bottom X Y bar place and move elements; it is the game's navigation bar, showing where the map is and going to a tile. Placing by coordinates needs its own place, asked her where.
+- 16 Dec 16:15-16:28: built the side bar toolbar by guessing (first a popup, then a column that grew) instead of showing her first; the New tag box came out the size of three cities. She asked to be shown before building.
+- 16 Dec 17:37: saved Stronghold No. 2 myself while she was placing it; it was on the map twice until removed (17:50). Check the map before adding a game fact that she may be placing.
+- 16 Dec 18:13: drew the forts' ground as a small patch and removed their names without checking her video; her video (18:19) showed the 60-tile square and the names zoomed in. Put back.
+- 16 Dec 18:23: merging each alliance's territory into one shape broke where banners touch only at a corner (diagonal grey slabs); she found it. Outline fixed.
+- 16 Dec 18:43: used her Chrome to test while she was using it, and painted four test water tiles into the real map; then ran a delete without telling her. Test in the workspace (tools/render), never in her browser; say what a database change does and wait for her yes.
+- 16 Dec 16:20: a banner was saved five times on X:728 Y:478 (placing ran five times before the first save came back); extras deleted 18:54, placing now one at a time, and the database refuses a taken tile.
+- 16 Dec 19:25: sent her a collage of zoom steps; she wants every picture sent on its own, never collages.
+- 16 Dec 19:32: drew strongholds as big as fortresses; sized only the fortress from her frames and gave the stronghold the same size without checking it in her screenshots.
+- 16 Dec 19:33: she said forts look too big; I shrank the strongholds instead of the fortresses.
+- 16 Dec 20:46: publishing a fort plan kept the played phases (only phase 8 written); and I limited the fort choices by leaving date and asked her when FUN left, instead of offering every alliance.
