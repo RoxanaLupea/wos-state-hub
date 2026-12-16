@@ -5082,7 +5082,21 @@ function tyrantRosterMarkup(): string {
     const member = members.find(one => String(one.in_game_id) === playerId);
     return member ? { rosterId: String(member.roster_id), role: String(member.member_role), memberId: String(member.id) } : null;
   };
-  const attendanceHtml = attendancePage({ lines, sort, startUtc: TYRANT_WINDOW.startUtc,
+  // Those picked into a list who have not answered are in Attendance too, with No reply for their time (her, 16 Dec 13:43).
+  const answered = new Set((lines ?? []).map(one => one.player.playerId));
+  const unanswered: AttendanceLine[] = Array.from(new Map(members.filter(one => !answered.has(String(one.in_game_id)))
+    .map(one => [String(one.in_game_id), one])).values()).map((one, index) => {
+      const playerId = String(one.in_game_id);
+      const known = rosterEntries.get(playerId)?.member;
+      const power = known?.power === undefined || known?.power === null || !Number.isFinite(Number(known.power)) ? null : Number(known.power);
+      const player: Invite = { id: -1 - index, windowId: 0, playerId, list: 'ordinary', position: 0, setStatus: null, transferredAt: null,
+        gameReadAt: null, groupNumber: null, contactTag: '', contactName: '', contactPlayerId: '',
+        name: String(known?.nick_name ?? '') || String(one.in_game_name ?? ''), avatar: known?.avatar_url ?? null, power, state: null,
+        furnace: null, kills: null, labyrinth: null, migrantScore: null, troops: {}, skills: {}, onSite: false };
+      return { player, noReply: true, answer: { battleDate: window.battleDate, playerId, cannotAttend: false, arrive: null, leave: null,
+        answeredAt: '', answeredBy: null } };
+    });
+  const attendanceHtml = attendancePage({ lines: lines ? lines.concat(unanswered) : unanswered.length ? unanswered : lines, sort, startUtc: TYRANT_WINDOW.startUtc,
     actions: mayEdit && choices.length ? line => pickButtons(line.player.playerId, choices, heldBy(line.player.playerId),
       workChoices.get('tyrant-ally|' + line.player.playerId) || defaultRosterId) : undefined,
     actionsHead: PICK_HEADS, playerHead: 'Player', longestFirst: true, withPower: true });

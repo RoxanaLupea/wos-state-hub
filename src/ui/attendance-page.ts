@@ -25,6 +25,7 @@ function strength(line: AttendanceLine): number {
 // Who can attend, the longest first, can't attend last: the hours they are there (Roxanne, 11 Dec: "We care if they
 // can attend the full event").
 function hours(line: AttendanceLine): number {
+  if (line.noReply) return -2;
   return line.answer.cannotAttend || line.answer.arrive === null || line.answer.leave === null ? -1 : line.answer.leave - line.answer.arrive;
 }
 
@@ -54,6 +55,7 @@ function sorted(lines: AttendanceLine[], sort: AttendanceSort, longestFirst = fa
 
 function timesOf(line: AttendanceLine, startUtc: number): string {
   const { answer } = line;
+  if (line.noReply) return '<span class="att-times none">No reply</span>';
   if (answer.cannotAttend || answer.arrive === null || answer.leave === null) return '<span class="att-times cant">Can\'t attend</span>';
   return `<span class="att-times">${castleClock(answer.arrive, 0, startUtc)}–${castleClock(answer.leave, 0, startUtc)}</span>`;
 }

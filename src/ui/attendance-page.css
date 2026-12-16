@@ -26,6 +26,7 @@
 .inv.att .att-times { text-align: right; font-size: 0.875rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums;
   white-space: nowrap; }
 .inv.att .att-times.cant { font-size: 0.8125rem; color: var(--danger); }
+.inv.att .att-times.none { font-size: 0.8125rem; font-weight: 600; color: var(--text-faint); }
 /* A leader's answer for the player: "by" that leader under the times, as the ID under a name. */
 .inv.att .att-times .att-by { display: block; font-style: normal; font-size: 0.6875rem; font-weight: 500; color: var(--text-faint);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 6.5rem; margin-inline: auto; }

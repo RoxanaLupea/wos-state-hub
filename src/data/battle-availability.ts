@@ -54,7 +54,9 @@ export function castleClock(minute: number, offsetMinutes = 0, startUtc = CASTLE
 
 // One line of Attendance: the answer and the game's copy of the player, shaped as the Invites
 // page's players are, so the same row draws it.
-export interface AttendanceLine { answer: BattleAnswer; player: Invite }
+// noReply: a player picked into an alliance's list who has not answered (her, 16 Dec 13:43: "add those who were added
+// in an alliance in the answer list with no reply for time").
+export interface AttendanceLine { answer: BattleAnswer; player: Invite; noReply?: boolean }
 
 const TROOP_TYPES: Record<string, TroopKind> = { infantry: 'infantry', lancer: 'lancer', marksman: 'marksmen', marksmen: 'marksmen' };
 const numberOrNull = (value: unknown) =>
