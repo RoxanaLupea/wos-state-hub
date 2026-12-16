@@ -116,7 +116,8 @@ export function applyMapViews(): void {
     const view = views.get(key);
     if (base && view) show(map, kept(view, base, map));
     // A map shown whole still gets its closeness classes (the Hive map's steps).
-    else if (base && map.clientWidth) closeness(map, base);
+    // (The whole base fits in the frame: its width on screen is what the tighter side leaves.)
+    else if (base && map.clientWidth && map.clientHeight) closeness(map, { ...base, width: Math.max(base.width, base.height * map.clientWidth / map.clientHeight) });
   }
 }
 
