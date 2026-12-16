@@ -29,12 +29,31 @@ function mixWithWhite(hex: string, amount: number): string {
     .map(channel => channel.toString(16).padStart(2, '0')).join('');
 }
 
+// A colour taken a share of the way to the panels' dark, so it reads fainter on them.
+function mixWithDark(hex: string, amount: number): string {
+  const rgb = hexToRgb(hex), dark = hexToRgb('#232637');
+  const blend = (channel: number, to: number) => Math.round(channel + (to - channel) * amount);
+  return '#' + [blend(rgb.red, dark.red), blend(rgb.green, dark.green), blend(rgb.blue, dark.blue)]
+    .map(channel => channel.toString(16).padStart(2, '0')).join('');
+}
+
 export function bannerStyle(alliance: Alliance): string {
-  const main = alliance.mainAllianceId ? allianceById(alliance.mainAllianceId) : undefined;
+  // A place (1ST, 1st, EX1 ...) is drawn in its own colour, the one its lines have (placeColour).
+  const main = alliance.mainAllianceId && !alliance.id.startsWith('@') ? allianceById(alliance.mainAllianceId) : undefined;
   const owner = main ?? alliance;
   const base = main
     ? mixWithWhite(owner.baseColor ?? '#6F9BE6', 0.4)
     : owner.baseColor ?? '#6F9BE6';
+  return bannerStyleOf(base);
+}
+
+// The colour a holder's tag is drawn in: a place's own colour, an academy its main's made lighter, else its own.
+export function tagColour(alliance: Alliance): string {
+  const main = alliance.mainAllianceId && !alliance.id.startsWith('@') ? allianceById(alliance.mainAllianceId) : undefined;
+  return main ? mixWithWhite(main.baseColor ?? '#6F9BE6', 0.4) : alliance.baseColor ?? '#6F9BE6';
+}
+
+function bannerStyleOf(base: string): string {
   return `--banner-base:${base};` +
     `--banner-fill:linear-gradient(90deg,${colorWithAlpha(base, 0.8)} 0%,` +
     `${colorWithAlpha(mixWithWhite(base, 0.18), 0.68)} 40%,` +
@@ -243,8 +262,9 @@ export interface SeasonTableOptions {
   ordersTotals?: boolean;
   // Under the totals: the season's SvS preparation ranking of the 4 main alliances (her, 16 Dec 23:31).
   prepRanking?: string;
-  // While planning with a draft open, under the places: the season as lines (seasonLines).
-  lines?: string;
+  // The season as lines (SeasonLines) beside it: first while planning, last otherwise.
+  showsLines?: boolean;
+  linesFirst?: boolean;
   seasonNumber: number;
   seasonStart: number;
   // This season's holders only.
@@ -477,9 +497,10 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
     : '';
   const ranking = panels ? options.prepRanking ?? '' : '';
   // While planning (her, 16 Dec 23:49): the lines on top, then the Fort and SH totals, the places, and the SvS ranking
-  // last; otherwise the totals and the ranking under them.
-  const side = options.lines
-    ? `${options.lines}${panels}${options.places ?? ''}${ranking}` : `${panels}${ranking}${options.places ?? ''}`;
+  // last; otherwise the totals, the ranking and the lines (her, 16 Dec 23:57).
+  const lines = panels && options.showsLines ? new SeasonLines(options.assignments).markup() : '';
+  const side = options.linesFirst
+    ? `${lines}${panels}${options.places ?? ''}${ranking}` : `${panels}${ranking}${options.places ?? ''}${lines}`;
   const totals = options.places || panels ? `<div class="fp-side totals">${side}</div>` : '';
 
   // Without totals (nothing published, or a guest) the Season panel sits in the middle (Roxanne, 8 Dec).
@@ -510,6 +531,13 @@ export function planPlaces(places: Record<string, string>, names: string[], alli
 // fainter, but still the same color").
 export const LINE_COLOURS = ['#4fb0d8', '#e8553f', '#f2a35a', '#9b70cf'];
 
+// A place family's colour, fainter for the academy (1) and fainter still for the extra (2). The places' tags take the
+// same colours, so a tag in the season reads as its line (her, 16 Dec 23:57: "the tags for first and all of that will
+// match those colors").
+export function placeColour(family: number, faint: number): string {
+  return faint ? mixWithDark(LINE_COLOURS[family], faint === 1 ? 0.3 : 0.5) : LINE_COLOURS[family];
+}
+
 class FortLine {
   constructor(readonly fort: string, readonly holders: (string | null)[]) {}
 
@@ -528,10 +556,9 @@ class FortLine {
 export class SeasonLines {
   private readonly lines: FortLine[];
 
-  // familyOf: which of the 4 colours a holder takes (0 to 3) and how faint (0 the main place, 1 its academy, 2 its
-  // extra), or null for none.
-  constructor(assignments: FortAssignment[],
-    private readonly familyOf: (allianceId: string) => { family: number; faint: number } | null) {
+  // Each bar in the colour of its holder's tag in the season (tagColour), so a tag and its line read as one: while
+  // planning with places the places' colours, otherwise the alliances' own.
+  constructor(assignments: FortAssignment[]) {
     const held = holdersOf(assignments);
     this.lines = FORT_NAMES.map(fort => new FortLine(fort, Array.from({ length: FORT_PHASES }, (_, index) =>
       held.get(fort + '|' + (index + 1))?.allianceId || null)));
@@ -539,10 +566,9 @@ export class SeasonLines {
 
   private bar(holder: string | null): string {
     if (!holder) return '<span class="sl-bar empty"></span>';
-    const family = this.familyOf(holder);
-    const colour = family === null ? ''
-      : ` style="--line-colour:color-mix(in srgb, ${LINE_COLOURS[family.family]} ${[100, 72, 52][family.faint]}%, transparent)"`;
-    return `<span class="sl-bar${family === null ? ' other' : ''}"${colour}>${escapeForPage(allianceById(holder)?.tag ?? holder)}</span>`;
+    const alliance = allianceById(holder);
+    const colour = alliance ? ` style="--line-colour:${tagColour(alliance)}"` : '';
+    return `<span class="sl-bar${alliance ? '' : ' other'}"${colour}>${escapeForPage(alliance?.tag ?? holder)}</span>`;
   }
 
   markup(): string {

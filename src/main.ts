@@ -16,7 +16,7 @@ import {
 import { escapeForPage } from './ui/escape.ts';
 import { watchBrokenPictures } from './ui/broken-picture.ts';
 import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES, SHARED_WITH_STATE } from './calendar/fort-season.ts';
-import { SeasonLines, fortressBoard, leadBuffsCard, planPlaces, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
+import { placeColour, fortressBoard, leadBuffsCard, planPlaces, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
 import { CANCEL_ICON, SAVE_ICON, privateChoice } from './ui/battle-common.ts';
 import { fortLeadsPage, LEADS_ADD_SEARCH } from './ui/fort-leads.ts';
 import {
@@ -1290,14 +1290,15 @@ rememberPlaceAlliances(PLACE_ALLIANCES);
 
 // The places in the colours of the alliances they stand for, so they are told apart at a glance (Roxanne, 8 Dec: "i
 // need different colours tho for 1st and all of that to see them better"); a place standing for nobody stays plain.
+// Since 16 Dec 23:57 every place takes its family's colour, the one of its lines (placeColour), whoever it stands for:
+// "otherwise how ... would I be able to follow it on the rewards?"
 function colourPlaces(places: Record<string, string>): void {
-  for (const place of PLACE_ALLIANCES) {
-    const ours = allianceById(places[place.name] ?? '');
-    const main = ours?.mainAllianceId ? allianceById(ours.mainAllianceId) ?? ours : ours;
-    place.baseColor = main?.baseColor ?? null;
-    place.secondColor = main?.secondColor ?? null;
-    place.accentColor = main?.accentColor ?? null;
-  }
+  void places;
+  PLACE_ALLIANCES.forEach((place, index) => {
+    place.baseColor = placeColour(index % MAIN_PLACES.length, Math.floor(index / MAIN_PLACES.length));
+    place.secondColor = null;
+    place.accentColor = null;
+  });
 }
 
 // Which of our alliances each place is: the plan's own choice, else the site's order for the main places; an academy
@@ -1326,14 +1327,6 @@ function shownAs(allianceId: string, places: Record<string, string>): string {
   if (!fortPlans.showsPlaces) return allianceId;
   const place = PLACE_NAMES.find(name => places[name] === allianceId);
   return place ? '@' + place : allianceId;
-}
-
-// Which of the 4 places' families a holder is in (0 for 1ST, 1st and EX1, and so on) and how faint (0 the main place,
-// 1 its academy, 2 its extra), as a place or as the alliance standing at a place; null for an alliance at no place.
-function placeFamilyOf(holder: string, places: Record<string, string>): { family: number; faint: number } | null {
-  const name = holder.startsWith('@') ? holder.slice(1) : PLACE_NAMES.find(one => places[one] === holder);
-  const index = name ? PLACE_NAMES.indexOf(name) : -1;
-  return index < 0 ? null : { family: index % MAIN_PLACES.length, faint: Math.floor(index / MAIN_PLACES.length) };
 }
 
 // Who a reward is for, shown the same way as the holders, so one alliance has one row in the totals; "shared with the
@@ -1648,7 +1641,11 @@ function fortressSeasonMarkup(): string {
     playedPhase: played.season === place.season ? played.phase : null,
     pencil: fortressPencil(), editing: fortressInPlace(place.season, place.seasonStart), showsAlliances,
     prepRanking: seasonPrepRankingMarkup(rowsOf('results'), rowsOf('result_details'), alliances, place.seasonStart,
-      battleDayOf(place.seasonStart, FORT_PHASES))
+      battleDayOf(place.seasonStart, FORT_PHASES)),
+    // The season as lines, last when not planning (her, 16 Dec 23:57: "forts, strongholds, prep points, and then the
+    // thing at the top"), coloured by the site's order of the main alliances.
+    showsLines: showsAlliances,
+    linesFirst: false
   };
   // On a computer, state managers, admins and R4s plan here: Edit in the title row, and while planning the season planned with its
   // drafts, the open draft on screen.
@@ -1702,7 +1699,9 @@ function fortressSeasonMarkup(): string {
           ? { season: shown, seasonStart, style: 'chips', alliances, brush: '', openPlace: view.fortressOpenPlace }
           : null,
       places: open ? planPlaces(places, PLACE_NAMES, ours) : '',
-      lines: open ? new SeasonLines(draftAssignments(open, shown), holder => placeFamilyOf(holder, places)).markup() : '',
+      // While planning, the lines of what is planned, first (her, 16 Dec 23:49).
+      showsLines: true,
+      linesFirst: fortPlans.planning,
       totalsOrder: open ? (places.order ?? '').split(',').filter(Boolean) : [], ordersTotals: Boolean(open)
     })) + fortProblemLine() + fortPlansAsk();
   }
