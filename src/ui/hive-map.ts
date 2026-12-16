@@ -330,15 +330,15 @@ function panelMarkup(): string {
       : `<button type="button" class="hm-element${category.id === openCategory ? ' open' : ''}" data-hm-category="${category.id}" title="${escapeForPage(category.label)}">` +
         `${pictureMarkup(category.picture)}<small>${escapeForPage(category.label)}</small></button>`;
     const placerHere = placerOnSide() && !!chosen && category.options.some(isChosen);
-    if (single) return placerHere ? placerMarkup(true) : head;
-    if (category.id !== openCategory) return head;
+    const shown = placerHere ? placerMarkup(true) : head;
+    if (single || category.id !== openCategory) return shown;
     const types = category.id === 'facilities' ? `<select class="hm-type" aria-label="Facility type"><option value="">Type</option>` +
       FACILITY_TYPES.map(one => `<option${one === facilityType ? ' selected' : ''}>${one}</option>`).join('') + '</select>' : '';
     const options = category.options.map((one, index) =>
       `<button type="button" class="hm-option${isChosen(one) ? ' open' : ''}" data-hm-pick="${category.id}:${index}"${allowed(one) ? '' : ' disabled'}` +
       ` title="${escapeForPage(one.label)} · ${one.size}×${one.size}">${pictureMarkup(one.picture, one.allianceId)}` +
       `<small>${escapeForPage(one.label)}</small></button>`).join('');
-    return `<div class="hm-group">${head}<div class="hm-flyout">${types}<div class="hm-options">${options}</div>${placerHere ? placerMarkup(true) : ''}</div></div>`;
+    return `<div class="hm-group">${shown}<div class="hm-flyout">${types}<div class="hm-options">${options}</div></div></div>`;
   }).join('');
   const item = placed?.find(one => one.id === selectedId);
   const city = shownCities.find(one => one.id === selectedCity);
@@ -372,8 +372,8 @@ function pickerMarkup(): string {
 }
 
 // The placer (her, 16 Dec 16:03): what is being placed, its alliance, then X, Enter, Y, Enter, and Enter to place, as
-// the Tyrant map's tag box. It is the element's button in the side bar, grown (her, 16 Dec 16:15: a toolbar that
-// changes and resizes), or under Now and Plan (her choice, kept in this browser). Banners keep it open for the next one until a right click.
+// the Tyrant map's tag box. It is the element's button in the side bar, grown while the others shrink and the bar keeps
+// its width (her, 16 Dec 16:15, 16:27: "the elements resize"), or under Now and Plan (her choice, kept in this browser). Banners keep it open for the next one until a right click.
 const PLACER_SIDE_KEY = 'hivePlacerOnSide';
 function placerOnSide(): boolean {
   try { return window.localStorage.getItem(PLACER_SIDE_KEY) !== 'no'; } catch { return true; }
@@ -1005,8 +1005,8 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   // A banner or an HQ being placed, selected or moved shows its alliance's territory tinted at any zoom.
   const claims = (kind?: string) => kind === 'banner' || baseKind(kind ?? '') === 'hq';
   const active = claims(chosen?.kind) || claims(placed?.find(one => one.id === selectedId)?.kind) || !!pickingFor;
-  // A toolbar, as in a drawing program (her, 16 Dec 16:15): while an element is being placed from the side bar, the bar
-  // grows to two of the page's columns and the element's button becomes its placer.
-  const wide = !!chosen && placerOnSide();
-  return `<div class="work-page hive-page${chosen ? ' placing' : ''}${wide ? ' placer-wide' : ''}${active ? ' territory-active' : ''}"><div class="hm-card">${map}${viewsMarkup()}${placerOnSide() ? '' : placerMarkup(false)}${coordinatesMarkup()}${pickerMarkup()}<div class="hm-readout" aria-live="off"></div></div>${panel}</div>`;
+  // A toolbar, as in a drawing program (her, 16 Dec 16:15, 16:27): the side bar keeps its width; while an element is
+  // placed from it, its button grows into the placer and the other buttons shrink.
+  const toolbar = !!chosen && placerOnSide();
+  return `<div class="work-page hive-page${chosen ? ' placing' : ''}${toolbar ? ' placer-open' : ''}${active ? ' territory-active' : ''}"><div class="hm-card">${map}${viewsMarkup()}${placerOnSide() ? '' : placerMarkup(false)}${coordinatesMarkup()}${pickerMarkup()}<div class="hm-readout" aria-live="off"></div></div>${panel}</div>`;
 }

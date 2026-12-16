@@ -23,10 +23,20 @@
   .hive-page .hm-selected-item { flex-direction: column; text-align: center; font-size: 0.8125rem; }
   .hive-page .hm-hint, .hive-page .hm-problem { font-size: 0.75rem; }
   .work-page.hive-page.controls-right .hm-elements { order: 1; }
-  /* Placing from the side bar: it grows to two columns of the page's grid, the element's button becomes its placer. */
-  .work-page.hive-page.placer-wide { grid-template-columns: calc(2 * var(--column) + var(--gutter)) 1fr; }
-  .work-page.hive-page.placer-wide.controls-right { grid-template-columns: 1fr calc(2 * var(--column) + var(--gutter)); }
-  .hive-page.placer-wide .hm-flyout { position: static; width: auto; box-shadow: none; background: none; padding: 0.25rem 0 0; }
+  /* Placing from the side bar (her, 16 Dec 16:27): the bar keeps its width; the other buttons shrink to their
+     pictures, the element's button grows into the placer, everything in it one under the other. */
+  .hive-page.placer-open .hm-element { padding: 0.125rem; }
+  .hive-page.placer-open .hm-element img { height: 1.75rem; }
+  .hive-page.placer-open .hm-element small { display: none; }
+  .hive-page .hm-placer.on-side { padding: 0.375rem 0.25rem; gap: 0.375rem; }
+  .hive-page .hm-placer.on-side .hm-placer-head { flex-direction: column; }
+  .hive-page .hm-placer.on-side .hm-placer-head img, .hive-page .hm-placer.on-side .hm-placer-head .hm-tile-picture { width: 100%; height: 3rem; }
+  .hive-page .hm-placer.on-side .hm-alliances .fort-choices-row { gap: 0.25rem; }
+  .hive-page .hm-placer.on-side .fort-choice { padding: 0.125rem 0.375rem; font-size: 0.6875rem; }
+  .hive-page .hm-placer.on-side .hm-placer-tile { flex-direction: column; align-items: stretch; }
+  .hive-page .hm-placer.on-side .hm-placer-tile label { justify-content: space-between; }
+  .hive-page .hm-placer.on-side .hm-placer-tile input { width: 2.75rem; }
+  .hive-page .hm-placer.on-side .hm-new-alliance { padding: 0 0.25rem; }
 }
 .work-page.hive-page.more-below, .work-page.hive-page.more-above { -webkit-mask-image: none; mask-image: none; }
 .hm-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; min-width: 0; }
@@ -163,7 +173,6 @@
   box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.3); }
 .hm-placer.on-side { position: static; width: auto; max-height: none; gap: 0.5rem; padding: 0.5rem; border: 1px solid var(--section, #A78BFA);
   background: rgba(255, 255, 255, 0.08); box-shadow: none; }
-.hm-placer.on-side .hm-placer-head img, .hm-placer.on-side .hm-placer-head .hm-tile-picture { width: 3rem; height: 3rem; }
 .hm-placer-head { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; }
 .hm-placer-head img, .hm-placer-head .hm-tile-picture { width: 2rem; height: 2rem; object-fit: contain; }
 .hm-placer-move { border: 0; border-radius: 0.375rem; padding: 0.0625rem 0.375rem; background: rgba(255, 255, 255, 0.06); color: var(--text-faint);
