@@ -731,7 +731,7 @@ export class AreaLook {
       // Far out, where a tile is a few pixels, the territory is one even colour: no border, no squares (her, 16 Dec
       // 17:08: "we should just see blue territory"); the map shows .mo-solid in place of the details then.
       const whole = this.tiles.length ? pathOf(outline(this.tiles)) : '';
-      body = `<path class="mo-solid" d="${whole}" fill="${colour}" fill-opacity="0.55"/><g class="mo-detail">` +
+      body = `<path class="mo-solid" d="${whole}" fill="${colour}" fill-opacity="0.3"/><g class="mo-detail">` +
         shapes.map(shape => `<path d="${shape}" fill="${colour}" fill-opacity="${0.06 + lift}"/>` + this.band(shape, lift)).join('') +
         shapes.map(shape => this.edge(shape, 2.5, 0.75)).join('') + '</g>';
     } else {
