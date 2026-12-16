@@ -547,7 +547,8 @@
   .fp-head .bt-drafts .line-icon { width: 1rem; height: 1rem; }
   /* The season planned: the site's two-way switch at the controls' size. */
   .fp-head .fp-season-pick { flex: none; height: 2rem; }
-  .fp-head .fp-season-pick > button { height: 100%; min-height: 0; font-size: 0.9375rem; font-weight: 800; padding: 0 0.75rem; }
+  .fp-head .fp-season-pick > button { height: 100%; min-height: 0; font-size: 0.9375rem; font-weight: 800; padding: 0 0.75rem;
+    text-transform: uppercase; letter-spacing: 0.03em; }
   .fp-head .bt-drafts .work-empty { margin: 0; font-size: 0.9375rem; }
   /* While planning, the drafts row over the panels, at the panels' own size: the names, + New draft, and the open
      draft's actions at its end. */
@@ -751,7 +752,11 @@
 @media (max-width: 999px) {
   .fort-season-head:has(.bt-drafts) { flex-wrap: wrap; justify-content: flex-start; }
   .fort-season-head .bt-drafts, .fort-season-head .bt-drafts:has(> .fp-draft-pick-at) { width: 100%; flex-wrap: wrap; gap: 0.5rem 0.75rem; }
-  .fort-season-head .bt-drafts .segmented button { padding-left: 0.625rem; padding-right: 0.625rem; }
+  /* Current / Next and Rank / Tag as on the computer: in capitals, one height and weight with the rest of the bar (her,
+     17 Dec 01:27: "they were uppercase ... I don't understand why that has to be that tall"). */
+  .fort-season-head .fp-season-pick { flex: none; height: 2rem; }
+  .fort-season-head .fp-season-pick > button { height: 100%; min-height: 0; font-size: 0.8125rem; font-weight: 800;
+    padding: 0 0.625rem; text-transform: uppercase; letter-spacing: 0.03em; }
   .fort-season-head .bt-drafts .fp-draft-pick { max-width: 11rem; height: 2rem; min-height: 0; padding: 0 1.5rem 0 0.625rem;
     font-size: 0.875rem; font-weight: 800; }
   .fort-season-head .bt-drafts > .bt-draft-acts:last-child { margin-left: auto; }
