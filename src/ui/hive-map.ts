@@ -179,8 +179,8 @@ function landmarkName(x: number, y: number, size: number, most: number, words: s
 const goneAt = (times: number) => 6 * TILE_WIDTH / Math.pow(times / GROW_A, -1 / GROW_POWER);
 // How many times its own size each one's ruins are (fort 60 tiles, castle 96, both 6).
 const FORT_RUINS_TIMES = 10;
-// A stronghold looks slightly smaller than a fortress on the same base (her, 16 Dec 19:31).
-const STRONGHOLD_LOOK = 0.88;
+// A fortress looks slightly smaller than its base would make it (her, 16 Dec 19:33: forts looked too big).
+const FORTRESS_LOOK = 0.88;
 const CASTLE_RUINS_TIMES = 16;
 const FORT_RUINS_GONE = goneAt(FORT_RUINS_TIMES);
 const CASTLE_RUINS_GONE = goneAt(CASTLE_RUINS_TIMES);
@@ -321,7 +321,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
   const title = (text: string) => `<title>${escapeForPage(text)}</title>`;
   const pictures = [
     ...placedObjects.map(one => ({ depth: depthOf(one.object), markup: `<g class="hm-placed" data-placed="${escapeForPage(one.id)}">` +
-      (isObstacle(one.object.kind) ? '' : one.object.shownPicture.file ? (FORT_COUNTS[one.object.kind] ? landmark(one.object.x, one.object.y, one.object.size, FORT_RUINS_TIMES, one.object.pictureMarkup(), one.object.kind.startsWith('stronghold') ? STRONGHOLD_LOOK : 1) : one.object.pictureMarkup())
+      (isObstacle(one.object.kind) ? '' : one.object.shownPicture.file ? (FORT_COUNTS[one.object.kind] ? landmark(one.object.x, one.object.y, one.object.size, FORT_RUINS_TIMES, one.object.pictureMarkup(), one.object.kind.startsWith('fortress') ? FORTRESS_LOOK : 1) : one.object.pictureMarkup())
         : `<polygon class="hm-hq" points="${corners(one.object.x, one.object.y, one.object.size)}" style="--tag-colour: ${ownerColour(one.item.allianceId ?? undefined)}"/>`) +
       title(`${labelOf(one.item)} · X:${one.item.x} Y:${one.item.y}${notNeeded(one.object) ? ' · not needed' : ''}`) + '</g>' })),
     ...cityObjects.map(one => ({ depth: depthOf(one.object), markup: `<g class="hm-castle" data-city="${escapeForPage(one.id)}">${one.object.pictureMarkup()}` +
