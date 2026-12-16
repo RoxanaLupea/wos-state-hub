@@ -264,6 +264,7 @@ export class Territory extends AreaObject {
   readonly effect = 'territory';
   placedAt = 0;       // when it was placed (any rising count); earlier holds the overlap with another alliance
   connected = true;   // worked out for the whole map each time a banner or HQ is placed, moved or removed
+  needed = true;      // false: a banner whose removal would change no tile's alliance (MapGrid.rebuildTerritory)
   held?: Tile[];      // the tiles of its square its alliance holds (MapGrid.rebuildTerritory); none known: the square
   // An alliance has an Icefield HQ, only in the Icefield, and a Tundra HQ, only in the Tundra; none on Fertile Land
   // (her, 16 Dec 01:25).
@@ -366,28 +367,23 @@ export class MapGrid implements MapIndex {
   // Each tile to the territory placed first; a banner counts only once it is connected to its HQ.
   rebuildTerritory(): void {
     const territories = this.objects.filter((one): one is Territory => one instanceof Territory);
-    for (const one of territories) one.connected = one.kind === 'hq';
-    // A banner connects when its area touches, even corner to corner, the area of a connected territory of its alliance.
-    let changed = true;
-    while (changed) {
-      changed = false;
-      for (const banner of territories) {
-        if (banner.connected) continue;
-        if (territories.some(other => other.connected && other.owner === banner.owner && areasTouch(banner, other))) {
-          banner.connected = true; changed = true;
-        }
-      }
-    }
+    const connected = connectedOf(territories);
+    for (const one of territories) one.connected = connected.has(one);
     this.owners.clear();
-    const ordered = territories.filter(one => !one.isDead()).sort((a, b) => a.placedAt - b.placedAt);
-    for (const one of ordered) for (const tile of one.areaTiles()) {
-      const key = tileKey(tile.x, tile.y);
-      if (!this.owners.has(key) && one.owner) this.owners.set(key, one.owner);
-    }
+    holdersOf(territories, connected).forEach((owner, key) => this.owners.set(key, owner));
     // What each territory holds: the tiles of its square that are its alliance's. Squares of one alliance overlap
     // freely and both keep the shared tiles; where two alliances' squares overlap, the tile is the one placed first's, and
     // the other's border goes round it (her, 16 Dec 12:51: "we're doing it when 2 alliances intersect").
     for (const one of territories) one.held = one.isDead() ? one.areaTiles().filter(tile => !this.owners.has(tileKey(tile.x, tile.y))) : one.areaTiles().filter(tile => this.owners.get(tileKey(tile.x, tile.y)) === one.owner);
+    // A banner is not needed when the map without it gives every tile to the same alliance as now: its whole square
+    // is held by its alliance's other banners and HQ, and no banner reaches the HQ only through it (her, 16 Dec 15:25).
+    for (const one of territories) {
+      one.needed = true;
+      if (one.kind !== 'banner' || one.isDead()) continue;
+      const others = territories.filter(other => other !== one);
+      const without = holdersOf(others, connectedOf(others));
+      one.needed = without.size !== this.owners.size || Array.from(this.owners.entries()).some(([key, owner]) => without.get(key) !== owner);
+    }
   }
 
   // Each tile's buff: the highest globe level whose domain covers it.
@@ -429,6 +425,34 @@ export class MapGrid implements MapIndex {
   noPortingAt(tile: Tile): MapObject | undefined { return this.noPorting.get(tileKey(tile.x, tile.y)); }
   hqZone(tile: Tile): Zone { return zoneOf(tile); }
   ownedBy(kind: string, owner: string): MapObject[] { return this.objects.filter(one => one.kind === kind && one.owner === owner); }
+}
+
+// The territories that count: every HQ, and every banner whose area touches, even corner to corner, the area of a
+// counted territory of its alliance.
+function connectedOf(territories: Territory[]): Set<Territory> {
+  const connected = new Set(territories.filter(one => one.kind === 'hq'));
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const banner of territories) {
+      if (connected.has(banner)) continue;
+      if (territories.some(other => connected.has(other) && other.owner === banner.owner && areasTouch(banner, other))) {
+        connected.add(banner); changed = true;
+      }
+    }
+  }
+  return connected;
+}
+
+// Each tile's alliance: the counted territory placed first that covers it.
+function holdersOf(territories: Territory[], connected: Set<Territory>): Map<number, string> {
+  const holders = new Map<number, string>();
+  const ordered = territories.filter(one => connected.has(one)).sort((a, b) => a.placedAt - b.placedAt);
+  for (const one of ordered) for (const tile of one.areaTiles()) {
+    const key = tileKey(tile.x, tile.y);
+    if (!holders.has(key) && one.owner) holders.set(key, one.owner);
+  }
+  return holders;
 }
 
 // Two areas touch when they overlap or meet at an edge or a corner.
@@ -486,6 +510,8 @@ export const MARK_STYLES: Record<Exclude<State, 'onMap'>, MarkStyle> = {
   placingFits: { name: 'fits', glow: [0, 90, 255], glowStrength: 0.8, line: '#3D8FFF', lineFaint: 1, ring: false },
   placingBlocked: { name: 'blocked', glow: [255, 40, 40], glowStrength: 0.6, line: '#FF4B4B', lineFaint: 1, ring: false }
 };
+// A banner that is not needed (her, 16 Dec 15:25): the same mark, steady, in amber; not a game look.
+export const NOT_NEEDED_STYLE: MarkStyle = { name: 'not-needed', glow: [255, 150, 0], glowStrength: 0.55, line: '#FFB020', lineFaint: 1, ring: false };
 
 // How strong the glow is at a distance inside the edge (phone pixels): full for the first 20, then fading to half in
 // the middle (the city's: full to 22, 0.55 at 50; the HQ's 0.8 at 60); past the line it still lights the ground for

@@ -6,7 +6,7 @@ import './hive-map.css';
 import { escapeForPage } from './escape.ts';
 import { centreMapView, startMapViewAt } from './map-pan-zoom.ts';
 import { type MapObject, type State, type Tile, TILE_WIDTH, PICTURES, NO_PICTURE, Building, Territory, NoPorting, City, MapGrid, Mark,
-  MARK_STYLES, zoneOf } from './map-objects.ts';
+  MARK_STYLES, NOT_NEEDED_STYLE, zoneOf } from './map-objects.ts';
 
 // How wide a tile is on the screen when the map opens, CSS pixels (her screenshot, 16 Dec 14:02).
 const OPENING_TILE_PIXELS = 76;
@@ -239,12 +239,16 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
     placedObjects.map(one => one.object.areaMarkup(stateOf(one.object), zoom, ownerColour)).join('') + '</g>';
   const mark = selected ? selected.marks('selected').map(one => one.markup()).join('')
     : pickedTile ? new Mark(pickedTile[0], pickedTile[1], 1, MARK_STYLES.selected).markup() : '';
+  // Banners not needed, marked on the ground under their picture (her, 16 Dec 15:25).
+  const notNeeded = (object: MapObject) => object instanceof Territory && !object.needed;
+  const notNeededMarks = placedObjects.filter(one => notNeeded(one.object) && one.object !== selected)
+    .map(one => new Mark(one.object.x, one.object.y, one.object.size, NOT_NEEDED_STYLE).markup()).join('');
   const title = (text: string) => `<title>${escapeForPage(text)}</title>`;
   const pictures = [
     ...placedObjects.map(one => ({ depth: depthOf(one.object), markup: `<g class="hm-placed" data-placed="${escapeForPage(one.id)}">` +
       (one.object.shownPicture.file ? one.object.pictureMarkup()
         : `<polygon class="hm-hq" points="${corners(one.object.x, one.object.y, one.object.size)}" style="--tag-colour: ${ownerColour(one.item.allianceId ?? undefined)}"/>`) +
-      title(`${labelOf(one.item)} · X:${one.item.x} Y:${one.item.y}`) + '</g>' })),
+      title(`${labelOf(one.item)} · X:${one.item.x} Y:${one.item.y}${notNeeded(one.object) ? ' · not needed' : ''}`) + '</g>' })),
     ...cityObjects.map(one => ({ depth: depthOf(one.object), markup: `<g class="hm-castle" data-city="${escapeForPage(one.id)}">${one.object.pictureMarkup()}` +
       title(`${one.city.tag ? `[${one.city.tag}]` : ''}${one.city.name} · X:${one.city.x} Y:${one.city.y}`) + '</g>' }))
   ].sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
@@ -258,7 +262,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
     return `<text class="hm-city-name hm-object-label" x="${middleX.toFixed(2)}" y="${top.toFixed(2)}">` +
       lines.map((line, index) => `<tspan x="${middleX.toFixed(2)}" dy="${index ? '1.15em' : '0'}">${escapeForPage(line)}</tspan>`).join('') + '</text>';
   }).join('') + '</g>';
-  return layer('near') + layer('far') + '<g class="hm-hover-mark"></g>' + `<g class="hm-selected-mark">${mark}</g>` + pictures + labels;
+  return layer('near') + layer('far') + `<g class="hm-not-needed">${notNeededMarks}</g>` + '<g class="hm-hover-mark"></g>' + `<g class="hm-selected-mark">${mark}</g>` + pictures + labels;
 }
 
 // An item's picture in the column.
