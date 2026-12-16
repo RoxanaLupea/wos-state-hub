@@ -227,6 +227,9 @@ export abstract class AreaObject extends MapObject {
   }
 
   // Its own square of area, as the game draws a banner's (zoomed out each banner's square shows as its own diamond).
+  // The tiles of its area it actually holds; for territory the map works this out (Territory.held), the rest hold all.
+  heldTiles(): Tile[] { return this.areaTiles(); }
+
   areaSquare(): { x: number; y: number; size: number } { const reach = this.reach(); return { x: this.x - reach, y: this.y - reach, size: this.size + reach * 2 }; }
 
   // Territory is drawn once per alliance by the map (MapGrid.territoryMarkup), so overlapping squares make one area.
@@ -235,7 +238,8 @@ export abstract class AreaObject extends MapObject {
   override areaMarkup(state: State, zoom: Zoom, colourOf: (owner?: string) => string): string {
     if (this.reach() === 0) return '';
     if (this.effect === 'territory' && state !== 'selected' && state !== 'placingFits' && state !== 'placingBlocked') return '';
-    return new AreaLook(this.effect, colourOf(this.owner), this.areaTiles(), [this.areaSquare()], zoom, state).markup();
+    const placing = state === 'placingFits' || state === 'placingBlocked';
+    return new AreaLook(this.effect, colourOf(this.owner), this.areaTiles(), [placing ? this.areaTiles() : this.heldTiles()], zoom, state).markup();
   }
 }
 
@@ -249,6 +253,7 @@ export class Territory extends AreaObject {
   readonly effect = 'territory';
   order = 0;          // lower holds the overlap
   connected = true;   // worked out for the whole map each time a banner or HQ is placed, moved or removed
+  held?: Tile[];      // the tiles of its square its alliance holds (MapGrid.rebuildTerritory); none known: the square
   // An alliance has an Icefield HQ, only in the Icefield, and a Tundra HQ, only in the Tundra; none on Fertile Land
   // (her, 16 Dec 01:25).
   constructor(kind: 'banner' | 'hq', x: number, y: number, owner: string, picture: Picture, readonly hqZone?: 'icefield' | 'tundra') {
@@ -256,6 +261,8 @@ export class Territory extends AreaObject {
   }
   reach(): number { return this.kind === 'hq' ? 6 : 3; }
   isDead(): boolean { return this.kind === 'banner' && !this.connected; }
+  // Being placed it is not on the map yet, so it shows its whole square; on the map, what its alliance holds.
+  override heldTiles(): Tile[] { return this.held ?? this.areaTiles(); }
   override label(tag?: string): string[] | undefined {
     return this.kind !== 'hq' ? undefined : [`${tag ?? ''} Alliance HQ`.trim(), this.zoneName()];
   }
@@ -362,6 +369,10 @@ export class MapGrid implements MapIndex {
       const key = tileKey(tile.x, tile.y);
       if (!this.owners.has(key) && one.owner) this.owners.set(key, one.owner);
     }
+    // What each territory holds: the tiles of its square that are its alliance's. Squares of one alliance overlap
+    // freely and both keep the shared tiles; where two alliances' squares overlap, the tile is the lower order's, and
+    // the other's border goes round it (her, 16 Dec 12:51: "we're doing it when 2 alliances intersect").
+    for (const one of territories) one.held = one.isDead() ? [] : one.areaTiles().filter(tile => this.owners.get(tileKey(tile.x, tile.y)) === one.owner);
   }
 
   // Each tile's buff: the highest globe level whose domain covers it.
@@ -374,8 +385,8 @@ export class MapGrid implements MapIndex {
   }
   buffAt(tile: Tile): number { return this.buffLevel.get(tileKey(tile.x, tile.y)) ?? 0; }
 
-  // Every alliance's territory, once each: its tiles as the map gives them, and each of its squares (zoomed out the
-  // game draws each banner's square with its own line).
+  // Every alliance's territory, once each: its tiles as the map gives them, and each of its squares as far as it holds
+  // them (zoomed out the game draws each banner's square with its own line).
   territoryMarkup(zoom: Zoom, colourOf: (owner?: string) => string): string {
     const byAlliance = new Map<string, Tile[]>();
     this.owners.forEach((owner, key) => {
@@ -385,7 +396,7 @@ export class MapGrid implements MapIndex {
     });
     const live = this.objects.filter((one): one is Territory => one instanceof Territory && !one.isDead());
     return Array.from(byAlliance.entries()).map(([owner, tiles]) => new AreaLook('territory', colourOf(owner), tiles,
-      live.filter(one => one.owner === owner).map(one => one.areaSquare()), zoom, 'onMap').markup()).join('');
+      live.filter(one => one.owner === owner).map(one => one.heldTiles()), zoom, 'onMap').markup()).join('');
   }
 
   objectAt(tile: Tile): MapObject | undefined { return this.standing.get(tileKey(tile.x, tile.y)); }
@@ -564,8 +575,10 @@ const bandWidths = Array.from({ length: BAND_LAYERS }, (_, i) => {
 // A facility's area: darker ground with the tint of the alliance holding it (her, 15 Dec 20:43, 22:01).
 // A globe's domain: its owner's colour, faint, with a thin dashed line.
 export class AreaLook {
+  // tiles: the whole area; pieces: each square's own tiles, as far as its alliance holds them (zoomed out every square
+  // is drawn on its own; a selected banner's or HQ's dotted border follows what it holds).
   constructor(readonly effect: AreaEffect, readonly colour: string, readonly tiles: Tile[],
-    readonly squares: { x: number; y: number; size: number }[], readonly zoom: Zoom, readonly state: State) {}
+    readonly pieces: Tile[][], readonly zoom: Zoom, readonly state: State) {}
 
   // The strokes build how strong the colour is (a mask), and the colour is laid once through it: many faint layers of
   // the colour itself would shift its shade as each layer is rounded.
@@ -581,20 +594,21 @@ export class AreaLook {
     return `<path d="${path}" fill="none" stroke="${this.colour}" stroke-opacity="${strength}" stroke-width="${screenPixels(phonePixels)}" stroke-linejoin="miter" ${LINE}/>`;
   }
 
-  // A selected banner's or HQ's own square, as the game's (yellow, 36 s; blue, 9 s): its colour laid faintly over it
-  // (16%) and a row of dashes just inside its edge, 8 px thick, 30 px long with 12.5 px gaps, in the alliance's colour,
-  // growing and shrinking with the map like the band.
-  private dotted(one: { x: number; y: number; size: number }): string {
-    const square = pathOf([[[one.x, one.y], [one.x + one.size, one.y], [one.x + one.size, one.y + one.size], [one.x, one.y + one.size]]]);
-    const inset = scaledDiamond(one.x, one.y, one.size, 1 - gamePixels(6.5) / perpendicular(one.size));
-    return `<path d="${square}" fill="${this.colour}" fill-opacity="0.16"/>` +
-      `<polygon points="${inset}" fill="none" stroke="${this.colour}" stroke-width="${gamePixels(8).toFixed(3)}"` +
+  // A selected banner's or HQ's own territory, as the game's (yellow, 36 s; blue, 9 s): its colour laid faintly over
+  // it (16%) and a row of dashes along the inside of its edge, about 8 px past the line, 30 px long with 12.5 px
+  // gaps, in the alliance's colour, growing and shrinking with the map like the band. It follows the tiles the
+  // object holds: where another alliance holds part of its square, the border goes round that part (her video, 9 s;
+  // her, 16 Dec 12:51).
+  private dotted(piece: Tile[]): string {
+    const path = pathOf(outline(piece)), id = `mo-area-${++lookCount}`;
+    return `<path d="${path}" fill="${this.colour}" fill-opacity="0.16"/><clipPath id="${id}"><path d="${path}"/></clipPath>` +
+      `<path d="${path}" fill="none" stroke="${this.colour}" stroke-width="${gamePixels(21).toFixed(3)}" clip-path="url(#${id})"` +
       ` stroke-dasharray="${gamePixels(30).toFixed(3)} ${gamePixels(12.5).toFixed(3)}" stroke-linejoin="miter"/>`;
   }
 
   markup(): string {
     const { colour, state } = this;
-    if (!this.tiles.length && !this.squares.length) return '';
+    if (!this.tiles.length && !this.pieces.some(one => one.length)) return '';
     const placing = state === 'placingFits' || state === 'placingBlocked';
     const lift = placing ? 0.04 : 0;
     const path = this.tiles.length ? pathOf(outline(this.tiles)) : '';
@@ -605,13 +619,11 @@ export class AreaLook {
       body = `<path d="${path}" fill="${colour}" fill-opacity="${0.1 + lift}"/>` +
         `<path d="${path}" fill="none" stroke="${colour}" stroke-opacity="0.8" stroke-width="${screenPixels(4)}" stroke-dasharray="4 3" ${LINE}/>`;
     } else if (this.effect === 'territory' && state === 'selected') {
-      body = this.squares.map(one => this.dotted(one)).join('');
+      body = this.pieces.filter(one => one.length).map(one => this.dotted(one)).join('');
     } else if (this.zoom === 'far') {
-      body = this.squares.map(one => {
-        const square = pathOf([[[one.x, one.y], [one.x + one.size, one.y], [one.x + one.size, one.y + one.size], [one.x, one.y + one.size]]]);
-        return `<path d="${square}" fill="${colour}" fill-opacity="${0.06 + lift}"/>` + this.band(square, lift);
-      }).join('') + this.squares.map(one =>
-        this.edge(pathOf([[[one.x, one.y], [one.x + one.size, one.y], [one.x + one.size, one.y + one.size], [one.x, one.y + one.size]]]), 2.5, 0.75)).join('');
+      const shapes = this.pieces.filter(one => one.length).map(one => pathOf(outline(one)));
+      body = shapes.map(shape => `<path d="${shape}" fill="${colour}" fill-opacity="${0.06 + lift}"/>` + this.band(shape, lift)).join('') +
+        shapes.map(shape => this.edge(shape, 2.5, 0.75)).join('');
     } else {
       body = (placing ? `<path d="${path}" fill="${colour}" fill-opacity="0.08"/>` : '') + this.band(path, lift) + this.edge(path, 5);
     }

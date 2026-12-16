@@ -28,9 +28,10 @@ function sceneSvg(scene: Scene): string {
   const [cx, cy] = at(scene.centre.x, scene.centre.y);
   const width = scene.tilesAcross * TILE_WIDTH, height = scene.tilesUp;
   const x = cx - width / 2, y = cy - height * 0.52 - (scene.rise ?? 0);
+  // The map first: it decides which alliance holds each tile, which the borders follow.
+  const territory = new MapGrid(scene.objects.filter(one => !one.state.startsWith('placing')).map(one => one.object)).territoryMarkup(scene.zoom, colourOf);
   const drawn = scene.objects.map(one => ({ ...one.object.draw(one.state, scene.zoom, colourOf, one.blocked),
     depth: at(one.object.x + one.object.size / 2, one.object.y + one.object.size / 2)[1], ghost: one.state.startsWith('placing') }));
-  const territory = new MapGrid(scene.objects.map(one => one.object)).territoryMarkup(scene.zoom, colourOf);
   // Areas under everything; then marks; then pictures from the back to the front, the one being placed on top.
   const pictures = drawn.slice().sort((a, b) => (+a.ghost - +b.ghost) || a.depth - b.depth);
   const groundId = `ice-${++grounds}`;
@@ -165,10 +166,28 @@ const compares: Compare[] = [
       { object: new Territory('hq', 106, 106, 'other', PICTURES.hq, 'tundra'), state: 'onMap' }] }
 ];
 
+// Two alliances side by side (her, 16 Dec 12:51): where their squares overlap the tile is the lower order's (here
+// GAL's), and the other's territory and border go round it; squares of one alliance just overlap.
+function meeting(state: State, selected: 'dvl' | 'gal' | 'own' | null, zoom: Zoom): string {
+  const dvlHq = new Territory('hq', 100, 100, 'dvl', PICTURES.hq, 'tundra');
+  const dvlBanner = new Territory('banner', 110, 102, 'dvl', PICTURES['banner-dvl-yellow']);
+  const dvlBanner2 = new Territory('banner', 104, 110, 'dvl', PICTURES['banner-dvl-yellow']);
+  const galHq = new Territory('hq', 122, 98, 'gal', PICTURES.hq, 'tundra');
+  const galBanner = new Territory('banner', 116, 105, 'gal', PICTURES['banner-gal']);
+  for (const one of [galHq, galBanner]) one.order = -1;
+  const pick = selected === 'dvl' ? dvlBanner : selected === 'gal' ? galBanner : selected === 'own' ? dvlBanner2 : undefined;
+  const objects = [dvlHq, dvlBanner, dvlBanner2, galHq, galBanner].map(object => ({ object, state: object === pick ? state : 'onMap' as State }));
+  return sceneSvg({ objects, centre: { x: 111, y: 106 }, tilesAcross: zoom === 'far' ? 30 : 17, tilesUp: zoom === 'far' ? 16 : 10, zoom });
+}
+const meetings = `<section data-sheet="Two alliances meeting"><h2>Two alliances meeting: GAL's banner holds the overlap</h2><table>` +
+  `<tr><th>On the map</th><th>Our banner selected (GAL holds part of its square)</th><th>Our other banner selected (overlaps only our own)</th><th>GAL's banner selected</th></tr>` +
+  `<tr><td>${meeting('onMap', null, 'near')}</td><td>${meeting('selected', 'dvl', 'near')}</td><td>${meeting('selected', 'own', 'near')}</td><td>${meeting('selected', 'gal', 'near')}</td></tr>` +
+  `<tr><td colspan="4"><div style="zoom:0.5">${meeting('onMap', null, 'far')}</div> Zoomed out</td></tr></table></section>`;
+
 const style = `body{margin:0;background:#1B2030;font-family:Roboto,sans-serif;color:#E8ECF6}section{padding:16px;display:inline-block}
 h2{margin:0 0 8px;font-size:20px}table{border-spacing:8px}th{font-weight:500;font-size:15px;text-align:left}th.name{width:120px;vertical-align:middle}
 td svg{display:block;border-radius:6px}.pair{display:flex;gap:12px}.cut{border-radius:6px}`;
 document.head.insertAdjacentHTML('beforeend', `<style>${style}</style>`);
-document.body.innerHTML = compares.map(compare).join('') + sheets.join('') +
+document.body.innerHTML = compares.map(compare).join('') + meetings + sheets.join('') +
   `<section data-sheet="Territory zoomed in"><h2>Territory zoomed in</h2>${territoryScene('near', 22, 15, 0.67)}</section>` +
   `<section data-sheet="Territory zoomed out"><h2>Territory zoomed out</h2>${territoryScene('far', 44, 30, 0.25)}</section>`;
