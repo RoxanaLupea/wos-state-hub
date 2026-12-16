@@ -203,3 +203,4 @@ Mistakes: 50
 - 16 Dec: Add player's panel did not close with a click outside (she found it).
 - 16 Dec 14:15: a regex edit of hive-map.css cut an @media line in half; the unclosed rule left the whole preview unstyled until fixed (623534e). Check every stylesheet parses before pushing.
 - 16 Dec 14:40: wiring the objects into the Hive map, dead banners drew no territory (should be grey) and a selection blocked tapping anything else; she found both.
+- 16 Dec 15:40: made the map's bottom X Y bar place and move elements; it is the game's navigation bar, showing where the map is and going to a tile. Placing by coordinates needs its own place, asked her where.

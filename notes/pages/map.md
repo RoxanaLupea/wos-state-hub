@@ -350,3 +350,5 @@ Game rules and her plan for the maps.
 - Dead banners have grey territory, selected too (her, 16 Dec 15:12).
 - Territory has a faint tint of its colour; it goes away only closer than the opening zoom, and shows at any zoom while a banner is placed, selected or moved (her, 16 Dec 15:17).
 - Banners: placing keeps going, one after another, until a right click; only banners (her, 16 Dec 15:18).
+- A banner is not needed when removing it would change no tile's alliance; such banners are marked (her, 16 Dec 15:25).
+- X and Y place everything, and move the selected element (her, 16 Dec 15:28-15:29). Ctrl+Z puts the last moved item back where it was (her, 16 Dec 15:30).
