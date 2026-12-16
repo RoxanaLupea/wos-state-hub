@@ -248,3 +248,6 @@ Follows the standards; this file holds what is particular to Fortress.
   swap"), the lowercase ones their academies; a place picked by hand in a plan still wins. The extras stay placeholders:
   each main alliance is to add a third alliance just for forts. The side fits a monitor's height (lines shorter,
   panels closer).
+- 17 Dec 00:19, her: the planning switch reads Rank and Tag. While planning, the SvS ranking is the places' table: each
+  rank (1ST to 4TH in its colour), the alliance, its prep points and share, and the rank's academy (1st ...) and extra
+  (EX1 ...) picked on the same row; the separate places panel is gone. The ranking alone decides 1ST to 4TH.
