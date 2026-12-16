@@ -6,7 +6,7 @@ import './hive-map.css';
 import { escapeForPage } from './escape.ts';
 import { centreMapView, startMapViewAt } from './map-pan-zoom.ts';
 import { type MapObject, type State, type Tile, TILE_WIDTH, PICTURES, NO_PICTURE, Building, Territory, NoPorting, City, MapGrid, Mark,
-  MARK_STYLES } from './map-objects.ts';
+  MARK_STYLES, zoneOf } from './map-objects.ts';
 
 // How wide a tile is on the screen when the map opens, CSS pixels (her screenshot, 16 Dec 14:02).
 const OPENING_TILE_PIXELS = 76;
@@ -206,7 +206,8 @@ function objectFor(kind: string, x: number, y: number, allianceId: string | null
   const base = baseKind(kind), owner = allianceId ?? undefined;
   const picture = pictureFor(base === 'banner' ? BANNER_PICTURES[owner ?? ''] ?? '' : `map/${base}`);
   if (base === 'banner' || base === 'hq') {
-    const territory = new Territory(base, x, y, owner ?? '', picture);
+    const zone = base === 'hq' ? zoneOf({ x: x + 1, y: y + 1 }) : 'fertile';
+    const territory = new Territory(base, x, y, owner ?? '', picture, zone === 'fertile' ? undefined : zone);
     territory.placedAt = order;
     return territory;
   }
@@ -223,6 +224,13 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
   const placedObjects = ordered.map((one, index) => ({ id: one.id, item: one, object: objectFor(one.kind, one.x, one.y, one.allianceId, index, one.kind.split(':')[1]) }));
   const cityObjects = cities.map(city => ({ id: city.id, city,
     object: new City(city.id, city.name, city.x, city.y, city.tag, PICTURES[allies.has(city.tag) ? 'castle-ally' : 'castle-other']) }));
+  // An alliance's bear traps are BT1 and BT2 in the order they were placed (her, 16 Dec 01:27).
+  const traps = new Map<string, number>();
+  for (const one of placedObjects) if (one.object instanceof Building && one.object.kind === 'bear-trap') {
+    const count = (traps.get(one.item.allianceId ?? '') ?? 0) + 1;
+    traps.set(one.item.allianceId ?? '', count);
+    if (count <= 2) one.object.trapNumber = count as 1 | 2;
+  }
   const grid = new MapGrid(placedObjects.map(one => one.object));
   const selected = placedObjects.find(one => one.id === selectedId)?.object ?? cityObjects.find(one => one.id === selectedCity)?.object;
   const stateOf = (object: MapObject): State => object === selected ? 'selected' : 'onMap';
@@ -240,7 +248,17 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
     ...cityObjects.map(one => ({ depth: depthOf(one.object), markup: `<g class="hm-castle" data-city="${escapeForPage(one.id)}">${one.object.pictureMarkup()}` +
       title(`${one.city.tag ? `[${one.city.tag}]` : ''}${one.city.name} · X:${one.city.x} Y:${one.city.y}`) + '</g>' }))
   ].sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
-  return layer('near') + layer('far') + '<g class="hm-hover-mark"></g>' + `<g class="hm-selected-mark">${mark}</g>` + pictures;
+  // Labels under their objects with the alliance's tag (her, 16 Dec 01:27, 15:20): "DVL BT1", "DVL Alliance HQ" over
+  // "Tundra"; shown with the players' names.
+  const labels = '<g class="hm-city-names">' + placedObjects.map(one => {
+    const lines = one.object.label(hooks?.alliances.find(alliance => alliance.id === one.item.allianceId)?.tag);
+    if (!lines?.length) return '';
+    const [middleX, middleY] = at(one.object.x + one.object.size / 2, one.object.y + one.object.size / 2);
+    const top = middleY + one.object.size * 0.3;
+    return `<text class="hm-city-name hm-object-label" x="${middleX.toFixed(2)}" y="${top.toFixed(2)}">` +
+      lines.map((line, index) => `<tspan x="${middleX.toFixed(2)}" dy="${index ? '1.15em' : '0'}">${escapeForPage(line)}</tspan>`).join('') + '</text>';
+  }).join('') + '</g>';
+  return layer('near') + layer('far') + '<g class="hm-hover-mark"></g>' + `<g class="hm-selected-mark">${mark}</g>` + pictures + labels;
 }
 
 // An item's picture in the column.
@@ -394,7 +412,8 @@ function ghostMarkup(option: PlaceOption, x: number, y: number, ignoreId = ''): 
   return look.area + look.mark + `<g class="hm-ghost-picture">${look.picture}</g>`;
 }
 
-// Placing ends build mode and closes the choices, and leaves nothing selected (her, 19:07). An HQ or a trap takes the
+// Placing ends build mode (but for banners, which keep going until a right click) and closes the choices, and leaves
+// nothing selected (her, 19:07). An HQ or a trap takes the
 // alliance whose territory it stands on, or asks.
 async function place(option: PlaceOption, x: number, y: number): Promise<boolean> {
   if (!hooks) return false;
@@ -406,7 +425,10 @@ async function place(option: PlaceOption, x: number, y: number): Promise<boolean
     const kind = option.kind.startsWith('facility-') && facilityType ? `${option.kind}:${facilityType}` : option.kind;
     const item = await placeMapElement(hooks.stateNumber, { kind, x, y, allianceId, map: option.map === 'both' ? 'both' : viewIsPlan() ? 'plan' : 'current' });
     placed = [...(placed ?? []), item];
-    chosen = null; openCategory = ''; selectedId = ''; selectedCity = ''; pickedTile = null; problem = '';
+    // Banners go down one after another until a right click (her, 16 Dec 15:18: "only for banners"); everything else
+    // ends build mode once placed.
+    if (option.kind !== 'banner') chosen = null;
+    openCategory = ''; selectedId = ''; selectedCity = ''; pickedTile = null; problem = '';
     typedX = ''; typedY = '';
     if (takesAlliance && !allianceId) {
       pickingFor = item.id; pickSearch = '';
