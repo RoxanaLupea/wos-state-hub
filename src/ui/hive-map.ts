@@ -286,8 +286,8 @@ function viewsMarkup(): string {
     `<button type="button" class="hm-view${viewIsPlan() ? ' open' : ''}" data-hm-action="view-plan">Plan</button></div>`;
 }
 
-// What the X and Y boxes do (her, 19:07: X then Enter, Y then Enter): with an element chosen they place it there;
-// otherwise they go to that tile and select it (her, 16 Dec 14:07: no "Move to"; elements move by dragging).
+// What the X and Y boxes do (her, 19:07: X then Enter, Y then Enter): with an element chosen they place it there; with
+// a placed element selected they move it there (her, 16 Dec 15:29); otherwise they go to that tile and select it.
 function coordinatesAction(): 'place' | 'go' {
   return chosen ? 'place' : 'go';
 }
@@ -445,15 +445,19 @@ async function place(option: PlaceOption, x: number, y: number): Promise<boolean
   return true;
 }
 
-async function move(id: string, x: number, y: number): Promise<void> {
+// Each move's starting tile, last first: Ctrl+Z puts the last moved item back where it was (her, 16 Dec 15:30).
+const moves: { id: string; x: number; y: number }[] = [];
+async function move(id: string, x: number, y: number, undoing = false): Promise<void> {
   const item = placed?.find(one => one.id === id);
   if (!hooks || !item) return;
+  const from = { id, x: item.x, y: item.y };
   const refused = whyNotHere(item.kind, x, y, item.id);
   if (refused) { problem = `Not moved to X:${x} Y:${y}: ${refused}`; hooks.redraw(); return; }
   try {
     await moveMapElement(item.id, x, y);
     item.x = x;
     item.y = y;
+    if (!undoing) moves.push(from);
     problem = '';
   } catch (error) {
     problem = `Not moved: ${(error as Error).message}`;
@@ -632,6 +636,12 @@ function watchClicks(): void {
   document.addEventListener('keydown', event => {
     if (!document.querySelector('.hive-page')) return;
     if (event.key === 'Escape') { cancel(); return; }
+    // Ctrl+Z: the last moved item back where it was; not while typing in a box.
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z' && !(event.target as Element | null)?.closest?.('input, textarea')) {
+      const last = moves.pop();
+      if (last) { event.preventDefault(); selectedId = last.id; selectedCity = ''; pickedTile = null; void move(last.id, last.x, last.y, true); }
+      return;
+    }
     // X, Enter, then Y, Enter (her, 19:07).
     const input = (event.target as Element | null)?.closest?.<HTMLInputElement>('.hive-page .hm-coordinates input');
     if (!input || event.key !== 'Enter') return;
@@ -644,11 +654,16 @@ function watchClicks(): void {
     const [middleX, middleY] = at(tile[0] + 0.5, tile[1] + 0.5);
     const map = mapOf();
     if (map?.dataset.panKey) centreMapView(map.dataset.panKey, middleX, middleY);
+    const selectedItem = placed?.find(one => one.id === selectedId);
     if (action === 'place' && chosen) {
       // Banners by coordinates one after another (her, 16 Dec 15:28): once placed, X is ready for the next.
       void place(chosen, ...tile).then(() => {
         if (chosen) window.setTimeout(() => document.querySelector<HTMLInputElement>('.hive-page .hm-x')?.focus(), 30);
       });
+    } else if (selectedItem) {
+      // A selected element goes to the typed tile (her, 16 Dec 15:29: "insert coordinates instead").
+      typedX = ''; typedY = '';
+      void move(selectedItem.id, ...tile);
     } else {
       // Go to the tile and select it.
       selectedId = ''; selectedCity = ''; pickedTile = tile; problem = '';
