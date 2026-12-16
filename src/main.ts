@@ -1616,7 +1616,9 @@ function fortDraftTakes(placeText: string, choice: string): boolean {
     // Giving a reward to the one it already goes to gives it back to the holder.
     next = { allianceId: held.allianceId, creditedTo: held.creditedTo === value ? '' : value };
   } else {
-    next = value ? { allianceId: value, creditedTo: held?.creditedTo ?? '' } : null;
+    // A new holder starts counting for its own default (her, 17 Dec 00:09: "Once I pick a different thing like EX1 or
+    // EX2 ... the counts for should reset ... that shouldn't stick"); the same holder picked again keeps it.
+    next = value ? { allianceId: value, creditedTo: held && held.allianceId === value ? held.creditedTo : '' } : null;
   }
   if (next) open.content[key] = next; else delete open.content[key];
   setFortDraftEntry(open.id, key, next).catch(fortPlansProblem);
@@ -6207,7 +6209,8 @@ function saveFortChoice(placeText: string, choice: string): void {
     // Only a held fort has a reward to count for anyone.
     ? (held ? saveFortAssignment(place, { allianceId: held.allianceId, creditedTo, battleAt }, userId) : Promise.resolve())
     : value
-      ? saveFortAssignment(place, { allianceId: value, creditedTo: held?.creditedTo ?? '', battleAt }, userId)
+      // A new holder starts counting for its own default; the same holder keeps who it counts for (her, 17 Dec 00:09).
+      ? saveFortAssignment(place, { allianceId: value, creditedTo: held && held.allianceId === value ? held.creditedTo : '', battleAt }, userId)
       : held ? deleteRow('fort_assignments', 'id', held.id) : Promise.resolve();
   save.then(async () => {
     fortAssignments = await loadFortAssignments().catch(() => fortAssignments);
