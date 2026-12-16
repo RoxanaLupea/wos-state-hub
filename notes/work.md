@@ -37,6 +37,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   15:17-15:20 her, built: territory tint (gone only closer than the opening zoom unless a banner/HQ is active); banners
   placed one after another until right click; BT1/BT2 and HQ labels under their objects. 15:21 her: the alliance picker
   (list with names, from 15 Dec 19:15) is not what she asked; asked her how it should be.
+  15:25-15:30 her, built: banners not needed (removing one changes no tile's alliance) get an amber mark on the ground
+  and "not needed" in their tooltip (look is Claude's, shown to her); X Y + Enter places the chosen element (banners again
+  and again, X ready) or moves the selected element there, the map going to the tile; Ctrl+Z puts the last moved item back.
   12:36 her: every object is selected the same way with the same animation; her frames are moments of it. Built so:
   one ring and line beat for all, each comparison stopped at its frame's moment.
 - Waits on her: mountain and lake pictures; slider numbers for the other elements; yes or no on a tag column in
