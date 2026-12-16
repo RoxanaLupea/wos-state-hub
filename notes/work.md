@@ -34,6 +34,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   map; slider and "Move to" removed (elements move by dragging); opens where the screen holds the most players; City
   has a skin field for the castle skins to come. Cities kept at her 0.3. 14:40 her: could not select, banners showed no
   territory: tapping another element or city now selects it; dead banners (dvl's two, no dvl HQ placed) show grey.
+  15:17-15:20 her, built: territory tint (gone only closer than the opening zoom unless a banner/HQ is active); banners
+  placed one after another until right click; BT1/BT2 and HQ labels under their objects. 15:21 her: the alliance picker
+  (list with names, from 15 Dec 19:15) is not what she asked; asked her how it should be.
   12:36 her: every object is selected the same way with the same animation; her frames are moments of it. Built so:
   one ring and line beat for all, each comparison stopped at its frame's moment.
 - Waits on her: mountain and lake pictures; slider numbers for the other elements; yes or no on a tag column in
