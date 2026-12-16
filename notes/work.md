@@ -25,7 +25,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   built: each territory keeps the tiles its alliance holds (lower order wins between alliances, one alliance's squares
   overlap freely); the dotted border and the zoomed-out squares follow them. 12:55 her: the banner placed first holds
   the overlap (Territory.placedAt; saving it needs a database column when the map is wired: ask her then); borders sit
-  inside their edge, 1 phone pixel of ground clear, as the game's.
+  inside their edge, 1 phone pixel of ground clear, as the game's. 13:52 her: OK on that; borders rounded at the
+  corners, not sharp: done (5 phone px round, dashes with round ends).
   12:36 her: every object is selected the same way with the same animation; her frames are moments of it. Built so:
   one ring and line beat for all, each comparison stopped at its frame's moment.
 - Waits on her: mountain and lake pictures; slider numbers for the other elements; yes or no on a tag column in

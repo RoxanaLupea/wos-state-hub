@@ -342,3 +342,4 @@ Game rules and her plan for the maps.
 - A selected object that gives territory (banner, HQ) has the dotted border.
 - Where two alliances' banners meet, the banner placed first gets the territory; squares of one alliance just overlap.
 - Territory doesn't overlap: there is a thin line of ground between two alliances; our borders sit inward, at least 1px from the edge.
+- Borders, dotted or not, are rounded at the corners and ends, not sharp (her, 16 Dec 13:52).
