@@ -166,9 +166,10 @@ function ruinsMarkup(area: { x: number; y: number; size: number }): string {
     `<polygon fill="#FFFFFF" points="${corners(area.x + 2, area.y + 2, area.size - 4)}" filter="url(#hm-fade)"/></mask>` +
     `<polygon fill="url(#hm-castle-ground)" points="${corners(area.x, area.y, area.size)}" mask="url(#${id})" pointer-events="none"/>`;
 }
-// The game's ground around a fortress or stronghold (her screenshots, 16 Dec 17:27): a soft, ragged dark patch hugging
-// the building, about one and a half times its size; nothing else about it changes (cities port into it).
-const FORT_PATCH_REACH = 2;
+// The game's ground around a fortress or stronghold, its ruins: a dark slate square with a soft, ragged edge (her video,
+// 16 Dec 18:19), 27 tiles out from the building all round: Fortress No. 1 at X:237 Y:828 has its ruins' bottom corner at
+// X:210 Y:801, Stronghold No. 2 at X:400 Y:597 at X:373 Y:570 (her screenshots, 17:29, 17:37). Cities port into it.
+const FORT_PATCH_REACH = 27;
 function fortRuinsMarkup(items: PlacedElement[]): string {
   return items.filter(one => FORT_COUNTS[baseKind(one.kind)]).map(one => {
     const size = 6 + FORT_PATCH_REACH * 2;
@@ -198,8 +199,8 @@ function castleMarkup(): string {
   return `<defs><pattern id="hm-castle-ground" patternUnits="userSpaceOnUse" width="${CASTLE_GROUND}" height="${CASTLE_GROUND}">` +
     `<image href="${imageUrl('map/castle-ground')}" width="${CASTLE_GROUND + 0.05}" height="${CASTLE_GROUND + 0.05}" preserveAspectRatio="none"/></pattern>` +
     `<filter id="hm-fade" x="-0.2" y="-0.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="3"/></filter>` +
-    `<filter id="hm-ragged" x="-0.3" y="-0.3" width="1.6" height="1.6"><feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="7" result="noise"/>` +
-    `<feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="ragged"/><feGaussianBlur in="ragged" stdDeviation="0.35"/></filter>` +
+    `<filter id="hm-ragged" x="-0.1" y="-0.1" width="1.2" height="1.2"><feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="3" seed="7" result="noise"/>` +
+    `<feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" result="ragged"/><feGaussianBlur in="ragged" stdDeviation="0.8"/></filter>` +
     `<clipPath id="hm-red-ring"><path fill-rule="evenodd" clip-rule="evenodd" d="${ring}"/></clipPath>` +
     `<filter id="hm-red-glow" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="1.6"/></filter>` +
     `<filter id="hm-glow" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="0.09" result="soft"/>` +
@@ -309,11 +310,12 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
     // In the alliance's colour (her, 16 Dec 16:05).
     // A facility's name is white as in the game, its alliance's tag under it in the alliance's colour.
     const colour = one.item.allianceId ? colourFor(one.item.allianceId) : '';
-    const facility = one.object instanceof NoPorting;
+    // A fortress's name shows zoomed in, white, as the game's "Fortress No. 2" (her video, 16 Dec 18:19).
+    const facility = one.object instanceof NoPorting || !!FORT_COUNTS[one.object.kind];
     return `<text class="hm-city-name hm-object-label" x="${middleX.toFixed(2)}" y="${top.toFixed(2)}"${colour && !facility ? ` style="fill: ${colour}"` : ''}>` +
       lines.map((line, index) => `<tspan x="${middleX.toFixed(2)}" dy="${index ? '1.15em' : '0'}"${facility ? (index && colour ? ` style="fill: ${colour}"` : ' style="fill: #FFFFFF"') : ''}>${escapeForPage(line)}</tspan>`).join('') + '</text>';
   };
-  const labels = '<g class="hm-city-names">' + placedObjects.filter(one => !FORT_COUNTS[one.object.kind] && !(one.object instanceof NoPorting)).map(nameUnder).join('') + '</g>' +
+  const labels = '<g class="hm-city-names">' + placedObjects.filter(one => !(one.object instanceof NoPorting)).map(nameUnder).join('') + '</g>' +
     '<g class="hm-facility-names">' + placedObjects.filter(one => one.object instanceof NoPorting).map(nameUnder).join('') + '</g>';
   return layer('near') + layer('far') + layer('far', 'squares', true) + `<g class="hm-not-needed">${notNeededMarks}</g>` + '<g class="hm-hover-mark"></g>' + `<g class="hm-selected-mark">${mark}</g>` + pictures + labels;
 }
