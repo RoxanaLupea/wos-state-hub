@@ -474,7 +474,8 @@ export function planPlaces(places: Record<string, string>, names: string[], alli
 }
 
 // The leads' buffs for one phase (Roxanne, 8 Dec): every lead collects the buff of each buff fort another alliance
-// holds, by joining that alliance and coming back; their own alliance's comes on its own. One block per buff fort: its buff, the alliance to join, the time left, and the leads who
+// holds, by joining that alliance and coming back; their own alliance's comes on its own. A main (castle) lead takes 2,
+// a junior (turret) lead 1. One block per buff fort: its buff, the alliance to join, the time left, and the leads who
 // go there. Empty when no lead has to move, and the phase then sits in the middle on its own.
 // Each block (Roxanne, 8 Dec): the holding alliance's logo, three lines beside it (its name, the fort, the buff's
 // short name), the time left and the buff's small tile on the right; under it the leads as the Foundry's members'
@@ -518,14 +519,16 @@ export function leadBuffsCard(options: LeadBuffsOptions): string {
     const held = options.assignments.find(one => one.fort === fort);
     const holder = held ? allianceById(held.allianceId) : undefined;
     if (!reward || !isBuffItem(reward.itemId) || !held || !holder) return '';
-    // In the order each alliance keeps on Leads; no main or junior lead any more (her, 16 Dec).
-    const going = options.leads.filter(lead => lead.allianceId !== holder.id).sort((one, other) => one.sortOrder - other.sortOrder);
+    // Main leads first, each kind in the order the state managers keep.
+    const going = options.leads.filter(lead => lead.allianceId !== holder.id)
+      .sort((one, other) => Number(other.tier === 'castle') - Number(one.tier === 'castle') || one.sortOrder - other.sortOrder);
     if (!going.length) return '';
     const leadRows = going.map(lead => {
       const home = allianceById(lead.allianceId);
       return '<span class="lb-lead">' +
         `<span class="pic">${pictureOf(pictureById.get(lead.inGameId) ?? null, lead.inGameName)}</span>` +
-        `<span class="name">${gameName({ name: lead.inGameName, alliance: home?.tag ?? null })}</span></span>`;
+        `<span class="name">${gameName({ name: lead.inGameName, alliance: home?.tag ?? null })}</span>` +
+        `<b>×${lead.tier === 'castle' ? 2 : 1}</b></span>`;
     }).join('');
     // The alliance's logo, or its tag in the logo's place until it has one (as on My alliance).
     const logo = holder.logoFile

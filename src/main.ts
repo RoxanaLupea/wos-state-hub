@@ -3881,6 +3881,14 @@ function handleClicks(event: MouseEvent): void {
     saveFortChoice(placeText, choice);
     return;
   }
+  // Lead or junior lead, changed on Fortress › Leads.
+  const leadTier = target.closest<HTMLElement>('[data-lead-tier]');
+  if (leadTier && person) {
+    const [id, tier] = (leadTier.dataset.leadTier as string).split('|');
+    void saveRow('rally_leads', { id: Number(id), tier, updated_by: person.userId, updated_at: new Date().toISOString() })
+      .then(() => rereadTables('rally_leads')).then(() => draw()).catch(fortPlansProblem);
+    return;
+  }
   const leadRemove = target.closest<HTMLElement>('[data-lead-remove]');
   if (leadRemove) {
     void deleteRow('rally_leads', 'id', Number(leadRemove.dataset.leadRemove))
@@ -6331,9 +6339,7 @@ async function saveWorkingForm(
   if (formName === 'rally-lead') {
     await saveRow('rally_leads', {
       alliance_id: text('alliance_id'), in_game_name: text('in_game_name'), in_game_id: orNull('in_game_id'),
-      // No main or junior lead any more (her, 16 Dec: "scratch it"): nothing reads the tier; the database still asks for
-      // one of its two old values, so every lead is saved with the same one.
-      tier: 'turret', sort_order: rallyLeads.length,
+      tier: text('tier') === 'castle' ? 'castle' : 'turret', sort_order: rallyLeads.length,
       updated_by: userId, updated_at: now
     });
     return ['rally_leads'];
