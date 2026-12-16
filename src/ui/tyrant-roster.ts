@@ -124,7 +124,7 @@ export function tyrantRosterPage(options: TyrantRosterOptions): string {
 export const PICK_HEADS = '<span class="tr-head">Alliance</span><span class="tr-head">Role</span>';
 
 export function pickButtons(playerId: string, alliances: { rosterId: string; tag: string; full: { joiner: boolean; filler: boolean } }[],
-  held: { rosterId: string; role: string; memberId: string } | null, chosenRosterId: string): string {
+  held: { rosterId: string; role: string; memberId: string } | null, chosenRosterId: string, chosenRole = ''): string {
   const litId = held?.rosterId ?? (alliances.some(one => one.rosterId === chosenRosterId) ? chosenRosterId : alliances[0]?.rosterId);
   const lit = alliances.find(one => one.rosterId === litId) ?? alliances[0];
   const allianceButtons = alliances.map(alliance => {
@@ -140,7 +140,10 @@ export function pickButtons(playerId: string, alliances: { rosterId: string; tag
     const isOn = held?.rosterId === lit.rosterId && held.role === role;
     const action = isOn && held ? 'remove|' + held.memberId : 'pick|' + role + '|' + playerId + '|' + lit.rosterId;
     const isFull = !isOn && lit.full[role];
-    return `<button type="button" class="tr-pick${isOn ? ' on' : ''}" aria-pressed="${isOn}"${isFull ? ' disabled' : ''}` +
+    // The role a tap would most likely use is outlined, as the alliance is: the one picked last, the same as Add player's
+    // (her, 16 Dec 13:44: "the alliance and role has to be synced").
+    const isChosen = !held && role === chosenRole;
+    return `<button type="button" class="tr-pick${isOn ? ' on' : isChosen ? ' chosen' : ''}" aria-pressed="${isOn}"${isFull ? ' disabled' : ''}` +
       ` data-tyrant="${escapeForPage(action)}">${word}</button>`;
   };
   return `<span class="tr-group">${allianceButtons}</span><span class="tr-group">${roleButton('joiner', 'Combatant')}${roleButton('filler', 'Filler')}</span>`;

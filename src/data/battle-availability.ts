@@ -65,7 +65,34 @@ const numberOrNull = (value: unknown) =>
 export async function readAttendance(battleDate: string, eventTypeId = 'svs'): Promise<AttendanceLine[]> {
   const { data, error } = await database().rpc('battle_attendance', { battle: battleDate, event_type: eventTypeId });
   if (error) throw new Error(error.message);
-  return ((data ?? []) as Record<string, unknown>[]).map((row, index) => {
+  return ((data ?? []) as Record<string, unknown>[]).map((row, index) => lineOf(row, index, battleDate));
+}
+
+// Players picked into a list who have not answered (her, 16 Dec 13:45: "we have the power and the troops and labyrinth
+// for them too"): what the game read of them, as the attendance reads it (supabase/answer-for-player.sql), with No reply.
+export async function readUnanswered(ids: string[], battleDate: string): Promise<AttendanceLine[]> {
+  const numbers = ids.filter(id => /^\d+$/.test(id)).map(Number);
+  if (!numbers.length) return [];
+  const [players, skills] = await Promise.all([
+    database().from('game_players').select('player_id, data').in('player_id', numbers),
+    database().from('exalted_skill_levels').select('player_id, infantry, lancer, marksmen').in('player_id', numbers)]);
+  if (players.error) throw new Error(players.error.message);
+  const skillsOf = new Map(((skills.data ?? []) as Record<string, unknown>[]).map(row => [String(row.player_id), row]));
+  const readOf = new Map(((players.data ?? []) as Record<string, any>[]).map(row => [String(row.player_id), row.data ?? {}]));
+  return ids.map((playerId, index) => {
+    const data = readOf.get(playerId) ?? {};
+    const row: Record<string, unknown> = { player_id: playerId, cannot_attend: false, arrive_minute: null, leave_minute: null, answered_at: '',
+      name: data.player?.nick_name ?? '', avatar: data.player?.avatar_url ?? null, power: data.player?.power ?? null,
+      furnace: data.player?.furnace_level ?? null, labyrinth: data.ranks?.labyrinth ?? null,
+      troops: Array.isArray(data.troops) ? data.troops.map((troop: Record<string, unknown>) =>
+        ({ type: troop.type, tier: troop.tier, fc: troop.fire_crystal_level })) : [],
+      skills: skillsOf.get(playerId) ?? {}, answered_by: null };
+    return { ...lineOf(row, -1 - index, battleDate), noReply: true };
+  });
+}
+
+function lineOf(row: Record<string, unknown>, index: number, battleDate: string): AttendanceLine {
+  {
     const troops: Invite['troops'] = {};
     for (const troop of Array.isArray(row.troops) ? row.troops as Record<string, unknown>[] : []) {
       const kind = TROOP_TYPES[String(troop.type)];
@@ -83,5 +110,5 @@ export async function readAttendance(battleDate: string, eventTypeId = 'svs'): P
       troops, skills, onSite: false
     };
     return { answer: answerOf({ ...row, battle_date: battleDate }), player };
-  });
+  }
 }
