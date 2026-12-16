@@ -13,6 +13,7 @@ import type { Row } from '../data/records.ts';
 import type { WorkContext } from './working-pages.ts';
 
 const MONTHS_COUNTED = 2;
+const SVS_PER_SEASON = 2;
 
 // One SvS: its date, our state's preparation points and each alliance's, when they are recorded.
 class PrepRun {
@@ -129,11 +130,15 @@ export class SvsPrepRanking extends PrepRanking {
 }
 
 // Fortress > Season, under the Alliance season totals (her, 16 Dec 23:31: "a ranking of the top 4 and the total and the
-// percentage"): the SvS of the season on screen, the 4 main alliances each with its academies, as the totals count them.
+// percentage"): the 4 main alliances each with its academies, as the totals count them. The SvS counted are the 2 before
+// the season starts (her, 17 Dec 00:12: "For each fort season that starts, we are going to count the previous 2 SvSs").
 export class SeasonPrepRanking extends PrepRanking {
-  // From the first phase's week (it starts six days before its battle) to the last phase's battle.
-  constructor(results: Row[], details: Row[], alliances: Alliance[], seasonStart: number, lastBattleDay: number) {
-    super(results, details, alliances, day => day >= seasonStart - 6 && day <= lastBattleDay);
+  // The season starts with its first phase's week, six days before that phase's battle.
+  constructor(results: Row[], details: Row[], alliances: Alliance[], seasonStart: number) {
+    const before = results.filter(one => one.event_type_id === 'svs')
+      .map(one => dayFromText(String(one.event_date))).filter(day => day < seasonStart - 6)
+      .sort((left, right) => right - left).slice(0, SVS_PER_SEASON);
+    super(results, details, alliances, day => before.includes(day));
   }
 
   protected groupsOf(alliances: Alliance[]): PrepGroup[] {
@@ -152,7 +157,7 @@ export class SeasonPrepRanking extends PrepRanking {
       `<td>${this.pointsText(line.total)}</td><td>${this.shareText(line.total)}</td></tr>`).join('');
     return '<table class="reward-matrix prep-matrix"><colgroup><col class="fp-tag-column"><col><col></colgroup>' +
       '<thead><tr><th class="alliance-column">SvS</th><th>Prep points</th><th>%</th></tr></thead>' +
-      `<tbody>${this.runs.length ? rows : '<tr><td colspan="3" class="zero">No SvS in this season.</td></tr>'}</tbody></table>`;
+      `<tbody>${this.runs.length ? rows : '<tr><td colspan="3" class="zero">No SvS before this season.</td></tr>'}</tbody></table>`;
   }
 }
 
@@ -163,7 +168,7 @@ export function prepRankingMarkup(context: WorkContext): string | null {
 }
 
 export function seasonPrepRankingMarkup(results: Row[] | null, details: Row[] | null, alliances: Alliance[],
-  firstDay: number, lastDay: number): string {
+  seasonStart: number): string {
   if (!results || !details) return '';
-  return `<section class="fp blue prep-ranking">${new SeasonPrepRanking(results, details, alliances, firstDay, lastDay).markup()}</section>`;
+  return `<section class="fp blue prep-ranking">${new SeasonPrepRanking(results, details, alliances, seasonStart).markup()}</section>`;
 }

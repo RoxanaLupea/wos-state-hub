@@ -1648,8 +1648,7 @@ function fortressSeasonMarkup(): string {
     seasonNumber: place.season, seasonStart: place.seasonStart, assignments,
     playedPhase: played.season === place.season ? played.phase : null,
     pencil: fortressPencil(), editing: fortressInPlace(place.season), showsAlliances,
-    prepRanking: seasonPrepRankingMarkup(rowsOf('results'), rowsOf('result_details'), alliances, place.seasonStart,
-      battleDayOf(place.seasonStart, FORT_PHASES)),
+    prepRanking: seasonPrepRankingMarkup(rowsOf('results'), rowsOf('result_details'), alliances, place.seasonStart),
     // The season as lines, last when not planning (her, 16 Dec 23:57: "forts, strongholds, prep points, and then the
     // thing at the top"), coloured by the site's order of the main alliances.
     showsLines: showsAlliances,
@@ -1686,8 +1685,7 @@ function fortressSeasonMarkup(): string {
     return seasonSteps(seasonPlanPage({
       ...options, seasonNumber: shown, seasonStart, pencil: fortPlansBar(current),
       // The SvS ranking of the season planned, not of the one on screen.
-      prepRanking: seasonPrepRankingMarkup(rowsOf('results'), rowsOf('result_details'), alliances, seasonStart,
-        battleDayOf(seasonStart, FORT_PHASES)),
+      prepRanking: seasonPrepRankingMarkup(rowsOf('results'), rowsOf('result_details'), alliances, seasonStart),
       playedPhase: played.season === shown ? played.phase : null,
       showsAlliances: !seesAsGuest(person) && !limitedView() && (Boolean(open) || fortAssignments.some(one => one.season === shown)),
       assignments: open ? draftAssignments(open, shown)
