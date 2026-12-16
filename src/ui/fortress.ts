@@ -579,6 +579,9 @@ class FortLine {
 
 export class SeasonLines {
   private readonly lines: FortLine[];
+  // How many fortresses each alliance has in each phase (her, 17 Dec 01:31: "I need to know how many forts each
+  // alliance has per phase"), counted for whom they count as the totals do (an academy or extra for its main).
+  private readonly counts: { alliance: Alliance; perPhase: number[] }[];
 
   // Each bar in the colour of its holder's tag in the season (tagColour), so a tag and its line read as one: while
   // planning with places the places' colours, otherwise the alliances' own.
@@ -586,6 +589,18 @@ export class SeasonLines {
     const held = holdersOf(assignments);
     this.lines = FORT_NAMES.map(fort => new FortLine(fort, Array.from({ length: FORT_PHASES }, (_, index) =>
       held.get(fort + '|' + (index + 1))?.allianceId || null)));
+    const counted = new Map<string, number[]>();
+    for (const one of assignments) {
+      if (isStronghold(one.fort) || !allianceById(one.allianceId)) continue;
+      const credited = creditedAllianceId(one, mainAllianceIdOf);
+      if (credited === SHARED_WITH_STATE || !allianceById(credited)) continue;
+      const perPhase = counted.get(credited) ?? Array.from({ length: FORT_PHASES }, () => 0);
+      perPhase[one.phase - 1] += 1;
+      counted.set(credited, perPhase);
+    }
+    this.counts = Array.from(counted.entries())
+      .map(([id, perPhase]) => ({ alliance: allianceById(id) as Alliance, perPhase }))
+      .sort((one, other) => (one.alliance.sortOrder ?? 0) - (other.alliance.sortOrder ?? 0));
   }
 
   private bar(holder: string | null): string {
@@ -600,9 +615,15 @@ export class SeasonLines {
     const row = (line: FortLine) => `<tr${isStronghold(line.fort) ? ' class="sl-sh"' : ''}>` +
       `<th class="sl-name">${(isStronghold(line.fort) ? 'SH' : 'F') + line.fort.replace(/^\D+/, '')}</th>` +
       line.runs().map(run => `<td colspan="${run.span}">${this.bar(run.holder)}</td>`).join('') + '</tr>';
+    // Under the strongholds, a row per alliance: its tag in its colour and its fortresses in each phase.
+    const countRow = (count: { alliance: Alliance; perPhase: number[] }, index: number) =>
+      `<tr class="sl-count${index === 0 ? ' first' : ''}"><th class="sl-name"><span class="sl-count-tag" style="--line-colour:${tagColour(count.alliance)}">` +
+      `${escapeForPage(count.alliance.tag)}</span></th>` +
+      count.perPhase.map(number => `<td class="${number ? '' : 'zero'}">${number}</td>`).join('') + '</tr>';
     return '<section class="fp season-lines"><table class="sl-table"><colgroup><col class="sl-name-column">' +
       '<col>'.repeat(FORT_PHASES) + `</colgroup><thead><tr><th class="sl-name"></th>${head}</tr></thead>` +
-      `<tbody>${this.lines.map(row).join('')}</tbody></table></section>`;
+      `<tbody>${this.lines.map(row).join('')}</tbody>` +
+      (this.counts.length ? `<tbody class="sl-counts">${this.counts.map(countRow).join('')}</tbody>` : '') + '</table></section>';
   }
 }
 
