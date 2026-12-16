@@ -378,5 +378,5 @@ Game rules and her plan for the maps.
 - Far-out territory stays see-through, not solid (her, 16 Dec 17:17).
 - Fortresses (12) and strongholds (4) are numbered, named "Fortress No. N"; the placer picks the number. A fortress's
   ruins: grey like the castle's, 27 tiles out from it all round (Fortress No. 1 X:237 Y:828, ruins from X:210 Y:801),
-  cities may port in. Stronghold ruins: waiting for her numbers. Castle ruins from X:552 Y:552 (her, 16 Dec 17:27-17:31).
+  cities may port in. Stronghold ruins the same, 27 tiles out (Stronghold No. 2 X:400 Y:597, ruins from X:373 Y:570). Castle ruins from X:552 Y:552 (her, 16 Dec 17:27-17:31).
 
