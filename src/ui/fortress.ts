@@ -5,7 +5,7 @@ import './pages.css';
 import { fortRewardOf, isBuffItem, itemLabel, itemName, itemShortName } from '../data/catalog.ts';
 import { PIN_ICON } from './edit-forms.ts';
 import type { FortReward } from '../data/catalog.ts';
-import { allianceById, allianceGroups, alliancesHereOn, inAllianceOrder } from '../data/alliances.ts';
+import { allianceById, allianceGroups, inAllianceOrder } from '../data/alliances.ts';
 import {
   FORT_NAMES, FORT_PHASES, SHARED_WITH_STATE, battleDayOf, creditedAllianceId,
   isStronghold
@@ -98,7 +98,7 @@ const STEP_RIGHT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" 
 // same way, as a second, smaller row of choices.
 export interface InPlaceEditing {
   season: number;
-  // Every alliance, those that left too: each phase offers the ones in the state on its battle day.
+  // Every alliance, those that left too: she decides who holds what (her, 16 Dec).
   alliances: Alliance[];
   // The season's first battle day, for the phases' days.
   seasonStart: number;
@@ -117,7 +117,7 @@ export function choiceChip(choice: string, label: string, alliance: Alliance | u
 }
 
 function choiceRows(editing: InPlaceEditing, attribute: string, isOn: (choice: string) => boolean, phase: number): string {
-  const sorted = inAllianceOrder(alliancesHereOn(editing.alliances, battleDayOf(editing.seasonStart, phase)));
+  const sorted = inAllianceOrder(editing.alliances);
   // The site's alliance order (11 Dec), a row per group (allianceGroups); "—" (nobody) closes the last row.
   const chips = (list: Alliance[]) => list.map(alliance =>
     choiceChip('holder|' + alliance.id, alliance.tag, alliance, isOn('holder|' + alliance.id), attribute)).join('');

@@ -1,5 +1,4 @@
 import { database } from './database.ts';
-import { dayFromText } from '../calendar/days.ts';
 
 export interface Alliance {
   id: string;
@@ -83,12 +82,6 @@ export function inAllianceOrder<T>(items: T[], allianceOf: (item: T) => Alliance
 // records, such as the forts it held, but is no longer offered anywhere else.
 export function alliancesStillHere(alliances: Alliance[]): Alliance[] {
   return alliances.filter(alliance => !alliance.leftOn);
-}
-
-// The alliances that were in the state on a day: those still here and those that left after it (her, 16 Dec: FUN
-// held forts in season 16 before the November transfer).
-export function alliancesHereOn(alliances: Alliance[], day: number): Alliance[] {
-  return alliances.filter(alliance => !alliance.leftOn || dayFromText(alliance.leftOn) > day);
 }
 
 // The alliances loaded for this page, so a tag can be looked up wherever a time is

@@ -6144,10 +6144,6 @@ function saveFortChoice(placeText: string, choice: string): void {
   const [season, phase, fort] = placeText.split('|');
   const [field, value] = choice.split('|');
   const place = { season: Number(season), phase: Number(phase), fort };
-  // An alliance holds forts only in the phases before it left the state.
-  const paintedDay = fortBattleDayOf(place.season, place.phase);
-  const painted = field === 'holder' && value ? alliances.find(one => one.id === value) : undefined;
-  if (painted?.leftOn && paintedDay !== null && dayFromText(painted.leftOn) <= paintedDay) return;
   const held = fortAssignments.find(one => one.season === place.season && one.phase === place.phase && one.fort === fort);
   const battleDay = fortBattleDayOf(place.season, place.phase);
   const battleAt = held?.battleTimeUtc && battleDay !== null
