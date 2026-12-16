@@ -310,6 +310,11 @@ export class NoPorting extends AreaObject {
     super(kind, x, y, size, picture, owner, kind.startsWith('facility'), 'all', !kind.startsWith('facility'));
   }
   reach(): number { return this.areaReach; }
+  // As the game labels a facility (her screenshots, 16 Dec 17:27): "Lv. 3 Tech Facility", its alliance's tag under it.
+  override label(tag?: string): string[] | undefined {
+    if (!this.kind.startsWith('facility')) return undefined;
+    return [`Lv. ${this.level ?? ''} ${this.facilityType ?? ''} Facility`.replace(/\s+/g, ' '), ...(tag ? [tag] : [])];
+  }
   override blocks(tile: Tile): boolean {
     const reach = this.reach();
     return tile.x >= this.x - reach && tile.x < this.x + this.size + reach && tile.y >= this.y - reach && tile.y < this.y + this.size + reach;
@@ -737,9 +742,11 @@ export class AreaLook {
       // Far out, where a tile is a few pixels, the territory is one even colour: no border, no squares (her, 16 Dec
       // 17:08: "we should just see blue territory"); the map shows .mo-solid in place of the details then.
       const whole = this.tiles.length ? pathOf(outline(this.tiles)) : '';
+      // Zoomed out the game draws each alliance's territory as a faint fill of its colour with a fine line of it (her
+      // screenshots, 16 Dec 17:27: yellow, blue, purple, pink), no glow.
       body = `<path class="mo-solid" d="${whole}" fill="${colour}" fill-opacity="0.3"/><g class="mo-detail">` +
-        shapes.map(shape => `<path d="${shape}" fill="${colour}" fill-opacity="${0.06 + lift}"/>` + this.band(shape, lift)).join('') +
-        shapes.map(shape => this.edge(shape, 2.5, 0.75)).join('') + '</g>';
+        shapes.map(shape => `<path d="${shape}" fill="${colour}" fill-opacity="${0.18 + lift}"/>`).join('') +
+        shapes.map(shape => this.edge(shape, 1.25, 0.8)).join('') + '</g>';
     } else {
       // A faint tint of its colour over the whole territory (her, 16 Dec 15:17: "faint but there"); the map hides it
       // only when closer than its opening zoom, unless a banner or HQ is being placed, selected or moved (.mo-tint).

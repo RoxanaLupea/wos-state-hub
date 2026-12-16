@@ -149,23 +149,14 @@ const TURRETS = [[594, 594], [594, 604], [604, 594], [604, 604]];
 const CASTLE_SQUARE = { x: 594, y: 594, size: 12 };
 const RED_ZONE = { x: 586, y: 586, size: 28 };
 const RUINS = { x: 552, y: 552, size: 96 };
-// A fortress's or stronghold's ruins: grey ground like the castle's, which cities can port into, always on the map (her,
-// 16 Dec 17:27). Fortress No. 1 stands at X:237 Y:828, its ruins' bottom corner X:210 Y:801; Stronghold No. 2 at X:400
-// Y:597, its ruins' X:373 Y:570 (her screenshots, 16 Dec 17:29, 17:37): 27 tiles out from the bottom corner for both,
-// taken as the same all round, as the castle's ruins are centred on the castle.
-const FORT_RUINS_REACH = 27;
 const FORT_COUNTS: Record<string, number> = { fortress: 12, stronghold: 4 };
 // The castle, fortresses and strongholds stay in sight zoomed out, as in the game, their names under them (her, 16 Dec
 // 17:42): never drawn smaller than LANDMARK_PIXELS across on the screen, grown from their bottom corner.
-const LANDMARK_PIXELS = 48;
+const LANDMARK_PIXELS = 64;
 function landmark(x: number, y: number, size: number, inner: string): string {
   const [bottomX, bottomY] = at(x, y);
   const grow = (LANDMARK_PIXELS / (size * TILE_WIDTH)).toFixed(3);
   return `<g style="transform-origin: ${bottomX.toFixed(2)}px ${bottomY.toFixed(2)}px; transform: scale(max(1, calc(var(--map-unit, 1) * ${grow})))">${inner}</g>`;
-}
-function landmarkName(x: number, y: number, words: string): string {
-  const [bottomX, bottomY] = at(x, y);
-  return `<text class="hm-city-name hm-landmark-name" x="${bottomX.toFixed(2)}" y="${bottomY.toFixed(2)}" dy="0.3em">${escapeForPage(words)}</text>`;
 }
 // Grey ruins ground over a square, fading into the ice at its edge (the castle's and the fortresses').
 let ruinsCount = 0;
@@ -175,9 +166,14 @@ function ruinsMarkup(area: { x: number; y: number; size: number }): string {
     `<polygon fill="#FFFFFF" points="${corners(area.x + 2, area.y + 2, area.size - 4)}" filter="url(#hm-fade)"/></mask>` +
     `<polygon fill="url(#hm-castle-ground)" points="${corners(area.x, area.y, area.size)}" mask="url(#${id})" pointer-events="none"/>`;
 }
+// The game's ground around a fortress or stronghold (her screenshots, 16 Dec 17:27): a soft, ragged dark patch hugging
+// the building, about one and a half times its size; nothing else about it changes (cities port into it).
+const FORT_PATCH_REACH = 2;
 function fortRuinsMarkup(items: PlacedElement[]): string {
-  return items.filter(one => FORT_COUNTS[baseKind(one.kind)])
-    .map(one => ruinsMarkup({ x: one.x - FORT_RUINS_REACH, y: one.y - FORT_RUINS_REACH, size: 6 + FORT_RUINS_REACH * 2 })).join('');
+  return items.filter(one => FORT_COUNTS[baseKind(one.kind)]).map(one => {
+    const size = 6 + FORT_PATCH_REACH * 2;
+    return `<polygon class="hm-fort-patch" points="${corners(one.x - FORT_PATCH_REACH, one.y - FORT_PATCH_REACH, size)}" filter="url(#hm-ragged)"/>`;
+  }).join('');
 }
 // A picture standing on its footprint as on the castle map: its base fits the footprint's diamond, centred on it.
 function standing(x: number, y: number, size: number, picture: string, heightToWidth: number, fit: number): { depth: number; markup: string } {
@@ -190,7 +186,7 @@ function standing(x: number, y: number, size: number, picture: string, heightToW
 function castleMarkup(): string {
   const buildings = TURRETS.map(([x, y]) => standing(x, y, TURRET_SIZE, 'map/turret', 640 / 553, 0.9));
   const castle = standing(CASTLE.x, CASTLE.y, CASTLE.size, 'map/sunfire-castle', 1024 / 991, 0.9);
-  buildings.push({ depth: castle.depth, markup: landmark(CASTLE.x, CASTLE.y, CASTLE.size, castle.markup) + landmarkName(CASTLE.x, CASTLE.y, 'Sunfire Castle') });
+  buildings.push({ depth: castle.depth, markup: landmark(CASTLE.x, CASTLE.y, CASTLE.size, castle.markup) });
   // From the back (top of the map) to the front, so the nearer ones stand in front.
   // The grey area darkens the ground and fades out at its edge; the red zone is red over it with a hard edge; the
   // square between the turrets is the darkest.
@@ -202,6 +198,8 @@ function castleMarkup(): string {
   return `<defs><pattern id="hm-castle-ground" patternUnits="userSpaceOnUse" width="${CASTLE_GROUND}" height="${CASTLE_GROUND}">` +
     `<image href="${imageUrl('map/castle-ground')}" width="${CASTLE_GROUND + 0.05}" height="${CASTLE_GROUND + 0.05}" preserveAspectRatio="none"/></pattern>` +
     `<filter id="hm-fade" x="-0.2" y="-0.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="3"/></filter>` +
+    `<filter id="hm-ragged" x="-0.3" y="-0.3" width="1.6" height="1.6"><feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="7" result="noise"/>` +
+    `<feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="ragged"/><feGaussianBlur in="ragged" stdDeviation="0.35"/></filter>` +
     `<clipPath id="hm-red-ring"><path fill-rule="evenodd" clip-rule="evenodd" d="${ring}"/></clipPath>` +
     `<filter id="hm-red-glow" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="1.6"/></filter>` +
     `<filter id="hm-glow" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="0.09" result="soft"/>` +
@@ -302,18 +300,18 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
   ].sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
   // Labels under their objects with the alliance's tag (her, 16 Dec 01:27, 15:20): "DVL BT1", "DVL Alliance HQ" over
   // "Tundra"; shown with the players' names.
-  const landmarkNames = placedObjects.filter(one => FORT_COUNTS[one.object.kind])
-    .map(one => landmarkName(one.object.x, one.object.y, one.object.label()?.[0] ?? '')).join('');
   const labels = '<g class="hm-city-names">' + placedObjects.filter(one => !FORT_COUNTS[one.object.kind]).map(one => {
     const lines = one.object.label(hooks?.alliances.find(alliance => alliance.id === one.item.allianceId)?.tag);
     if (!lines?.length) return '';
     const [middleX, middleY] = at(one.object.x + one.object.size / 2, one.object.y + one.object.size / 2);
     const top = middleY + one.object.size * 0.3;
     // In the alliance's colour (her, 16 Dec 16:05).
+    // A facility's name is white as in the game, its alliance's tag under it in the alliance's colour.
     const colour = one.item.allianceId ? colourFor(one.item.allianceId) : '';
-    return `<text class="hm-city-name hm-object-label" x="${middleX.toFixed(2)}" y="${top.toFixed(2)}"${colour ? ` style="fill: ${colour}"` : ''}>` +
-      lines.map((line, index) => `<tspan x="${middleX.toFixed(2)}" dy="${index ? '1.15em' : '0'}">${escapeForPage(line)}</tspan>`).join('') + '</text>';
-  }).join('') + '</g>' + `<g class="hm-landmark-names">${landmarkNames}</g>`;
+    const facility = one.object instanceof NoPorting;
+    return `<text class="hm-city-name hm-object-label" x="${middleX.toFixed(2)}" y="${top.toFixed(2)}"${colour && !facility ? ` style="fill: ${colour}"` : ''}>` +
+      lines.map((line, index) => `<tspan x="${middleX.toFixed(2)}" dy="${index ? '1.15em' : '0'}"${facility ? (index && colour ? ` style="fill: ${colour}"` : ' style="fill: #FFFFFF"') : ''}>${escapeForPage(line)}</tspan>`).join('') + '</text>';
+  }).join('') + '</g>';
   return layer('near') + layer('far') + layer('far', 'squares', true) + `<g class="hm-not-needed">${notNeededMarks}</g>` + '<g class="hm-hover-mark"></g>' + `<g class="hm-selected-mark">${mark}</g>` + pictures + labels;
 }
 
