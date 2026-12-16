@@ -351,3 +351,6 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
   Not cut: Triumph of Tyrant (its wings don't separate from the tile), the Frostwing Phantom, Serpent Sanctuary and
   Dragon Pagoda (text over them).
 - items/frostwing-phantom-teleport-skin.png (16 Dec, her way): a square cut from her Teleport Skin screenshot (tyrant/2026-12-16-08, 190,680-890,1380) with a drawn gold-to-orange rounded border sampled from the reward tile in 2026-12-15-16; 256x256.
+- items/serpent-sanctuary.png, dragon-pagoda.png: her clean pictures on white (16 Dec 12:32), 256x256. Serpent Sanctuary
+  cut with cut-on-white.py; on Dragon Pagoda that tool left white specks and lost the black outline at the lower left,
+  so it was cut by flood-filling the white from the edges instead (outline kept). Originals: her-pictures/frostdragon-tyrant/.
