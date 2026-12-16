@@ -256,3 +256,7 @@ Follows the standards; this file holds what is particular to Fortress.
   main.ts matchSeasonSide). Each rank one colourful pill (1ST TOP ...), centred; tapped, a pop-up over it picks its
   academy (1st) and extra (EX1). On a phone the old reward tables are replaced by the same panels under the season
   (Fort, SH, SvS prep points, lines). Mockups first: changes are shown as pictures and pushed only on her word.
+- 17 Dec 00:37-00:41, her ("I need to be able to check that and edit and load one of the drafts"): planning works on a
+  phone too. Edit opens the same plans' bar (Current/Next, Rank/Tag, drafts, Private/Publish/Delete, Cancel/Save),
+  wrapping over the screen; a tapped fort's choices float as a pop-up; under the season the lines, Fort, SH and the SvS
+  ranking with its rank pop-up. Seen: the Season tab still names the season on screen (16) while 17 is planned.
