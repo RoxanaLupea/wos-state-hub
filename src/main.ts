@@ -1641,8 +1641,15 @@ function fortressSeasonMarkup(): string {
   };
   // On a computer, state managers, admins and R4s plan here: Edit in the title row, and while planning the season planned with its
   // drafts, the open draft on screen.
+  // The arrows at the page's edges step a whole season, as Phase's step a phase (her, 16 Dec 23:12: "why am I missing
+  // the arrows to move to the next season"); hidden while planning, where Current / Next picks the season.
+  const seasonSteps = (inner: string) => fortPlans.planning ? inner
+    : '<div class="fort-season-steps">' +
+      `<div class="fort-phase-side left"><button type="button" class="step-arrow" data-fortress-step="-${FORT_PHASES}" aria-label="Season before">${ARROW_LEFT}</button></div>` +
+      inner +
+      `<div class="fort-phase-side right"><button type="button" class="step-arrow" data-fortress-step="${FORT_PHASES}" aria-label="Season after">${ARROW_RIGHT}</button></div></div>`;
   if (onComputer()) {
-    if (!plansForts(person)) return seasonPlanPage({ ...options, pencil: '' }) + fortProblemLine();
+    if (!plansForts(person)) return seasonSteps(seasonPlanPage({ ...options, pencil: '' })) + fortProblemLine();
     // While planning the alliances always show (the open draft's, or the season's plan to compare with).
     fortPlansLoad();
     const current = played.season;
@@ -1660,7 +1667,7 @@ function fortressSeasonMarkup(): string {
     const places = fortPlans.planning ? resolvedPlaces(open) : {};
     colourPlaces(places);
     const ours = inAllianceOrder(alliancesStillHere(alliances));
-    return seasonPlanPage({
+    return seasonSteps(seasonPlanPage({
       ...options, seasonNumber: shown, seasonStart, pencil: fortPlansBar(current),
       playedPhase: played.season === shown ? played.phase : null,
       showsAlliances: !seesAsGuest(person) && !limitedView() && (Boolean(open) || fortAssignments.some(one => one.season === shown)),
@@ -1682,7 +1689,7 @@ function fortressSeasonMarkup(): string {
           : null,
       places: open ? planPlaces(places, PLACE_NAMES, ours) : '',
       totalsOrder: open ? (places.order ?? '').split(',').filter(Boolean) : [], ordersTotals: Boolean(open)
-    }) + fortProblemLine() + fortPlansAsk();
+    })) + fortProblemLine() + fortPlansAsk();
   }
   // On a phone the way back to the season being played floats at the screen's edge, as on Phase.
   const wayBack = place.season === played.season ? ''

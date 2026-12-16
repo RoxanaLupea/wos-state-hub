@@ -637,3 +637,6 @@
 .fp .reward-matrix td.alliance-name:has(.fp-order) { white-space: nowrap; }
 /* With the arrows the tag column is a little wider, so each row stays one line. */
 .fp .reward-matrix:has(.fp-order) .fp-tag-column { width: 4.25rem; }
+
+/* Season's arrows at the page's edges, as Phase's (her, 16 Dec 23:12). */
+.fort-season-steps { position: relative; }
