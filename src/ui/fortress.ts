@@ -517,13 +517,17 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
 // of our alliances, starting in the site's order. The academies start as their main place's academy and can be picked too (her, 16 Dec 22:21). The
 // switch between seeing places and tags sits in the title row (main.ts fortPlansBar).
 export function planPlaces(places: Record<string, string>, names: string[], alliances: Alliance[]): string {
-  // The extras read EX1 to EX4 here too, as on their pills.
-  const pick = (name: string) => `<label class="fp-place"><span>${escapeForPage(name.replace('EXTRA ', 'EX'))}</span>` +
+  // A panel as the totals are (her, 16 Dec 23:49: "make that one a panel too").
+  return `<section class="fp fp-places">${names.map(name => placePick(name, places, alliances)).join('')}</section>`;
+}
+
+// One place's name and the dropdown of our alliances standing at it. The extras read EX1 to EX4 here too, as on their
+// pills.
+export function placePick(name: string, places: Record<string, string>, alliances: Alliance[]): string {
+  return `<label class="fp-place"><span>${escapeForPage(name.replace('EXTRA ', 'EX'))}</span>` +
     `<select class="text-input" data-fort-place="${escapeForPage(name)}"><option value="">—</option>` +
     alliances.map(alliance => `<option value="${escapeForPage(alliance.id)}"${places[name] === alliance.id ? ' selected' : ''}>` +
       `${escapeForPage(alliance.tag)}</option>`).join('') + '</select></label>';
-  // A panel as the totals are (her, 16 Dec 23:49: "make that one a panel too").
-  return `<section class="fp fp-places">${names.map(pick).join('')}</section>`;
 }
 
 // The season as lines while it is planned (her, 16 Dec 23:36, from her sheet "State - Fortress Battle Rewards", the
