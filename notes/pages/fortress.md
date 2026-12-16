@@ -235,3 +235,7 @@ Follows the standards; this file holds what is particular to Fortress.
 - Planning's side order (her, 16 Dec 23:49): the lines on top, then the Fort and SH totals, the places, the SvS ranking
   "the last thing on the page". The places are a panel too, with small boxes ("the alliances really do not need to be
   that big"), each name right beside its box and the columns further apart than that.
+- 16 Dec 23:57, her: not planning, the side reads Fort, SH, SvS prep points, then the lines; the lines a little less
+  tall; "the tags for first and all of that will match those colors": every place (1ST, 1st, EX1 ...) takes its
+  family's colour (fortress.ts placeColour, the academy and extra fainter), and each line is drawn in the colour of
+  its holder's tag (tagColour), so with alliances shown the lines take the alliances' own colours.
