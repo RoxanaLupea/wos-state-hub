@@ -18,6 +18,7 @@ import { watchBrokenPictures } from './ui/broken-picture.ts';
 import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES, SHARED_WITH_STATE } from './calendar/fort-season.ts';
 import { fortressBoard, leadBuffsCard, planPlaces, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
 import { CANCEL_ICON, SAVE_ICON, privateChoice } from './ui/battle-common.ts';
+import { fortLeadsPage } from './ui/fort-leads.ts';
 import {
   readFortDrafts, startFortDraft, setFortDraftEntry, setFortDraftPlaces, shareFortDraft, deleteFortDraft, publishFortDraft, renameFortDraft, type FortDraft,
   type FortDraftEntry
@@ -124,7 +125,7 @@ import {
 } from './ui/working-pages.ts';
 import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.ts';
 import { evenColour } from './ui/even-colour.ts';
-import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, limitedMayOpen, pageById, isPreview, sectionNav, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
+import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, limitedMayOpen, pageById, isPreview, sectionNav, setViewerLeads, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
 import { previewSample } from './data/preview-sample.ts';
 import { pagePlan } from './ui/page-plan.ts';
 import { battleCarries, battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, warmBattle, svsPlanMarkup, svsPlanBarMarkup, tyrantMapMarkup, tyrantPlanMarkup, type BattleContext } from './ui/battle-planning.ts';
@@ -1101,6 +1102,22 @@ function fortressTabLabels(): Record<string, string> {
   const place = fortPlaceOf(view.fortressBattleDay ?? playedFortBattleDay());
   const season = onComputer() && fortPlans.planning && fortPlans.season !== null ? fortPlans.season : place.season;
   return { phase: `Phase ${place.phase}`, season: `Season ${season}` };
+}
+
+// Fortress › Leads (her, 16 Dec): an R4 keeps their alliance's leads (its academy's and those linked to it too); admins
+// and state managers every alliance's.
+function keepsLeadsOf(allianceId: string): boolean {
+  if (managesState(person)) return true;
+  const alliance = alliances.find(one => one.id === allianceId);
+  const family = [allianceId, alliance?.mainAllianceId, alliance?.connectedToId].filter((id): id is string => Boolean(id));
+  return Boolean(person?.roles.some(one => one.role === 'alliance_manager' && one.allianceId && family.includes(one.allianceId)));
+}
+function leadsViewer(): boolean {
+  return managesState(person) || Boolean(person?.roles.some(one => one.role === 'alliance_manager'));
+}
+function fortressLeadsMarkup(): string {
+  if (!leadsViewer()) return '';
+  return fortLeadsPage({ alliances, leads: rallyLeads, canEdit: keepsLeadsOf, players: statePlayers() }) + fortProblemLine();
 }
 
 function fortProblemLine(): string {
@@ -2412,7 +2429,7 @@ function pageControls(openPage: string, subPage: string): string {
   if (openPage === 'event' && (subPage === 'schedule' || subPage === '') && currentEventTypeId() === 'tyrant' && isAdmin(person)) {
     return `<label class="ts-test-switch" title="Test"><input type="checkbox" data-ts-test${(window as any).TS_TEST_ON ? ' checked' : ''}><span>Test</span></label>`;
   }
-  if (openPage === 'fortress' && isPreview) {
+  if (openPage === 'fortress' && isPreview && subPage !== 'leads') {
     return choiceRow('preview-forts', [['real', 'Real'], ['sample', 'Made-up alliances']], workChoices.get('preview-forts') === 'sample' ? 'sample' : 'real');
   }
   // The alliance's Times: the time swap (her, 3 Dec: "make it clear that is UTC and swap to my time"), and for an
@@ -3361,6 +3378,7 @@ function drawPage(app: HTMLElement): void {
     const built =
       view.openPage === 'fortress' && subPage === 'phase' ? fortressBoardMarkup() :
       view.openPage === 'fortress' && subPage === 'season' ? fortressSeasonMarkup() :
+      view.openPage === 'fortress' && subPage === 'leads' ? fortressLeadsMarkup() :
       view.openPage === 'fortress' && subPage === 'rewards' ? fortressRewardsMarkup() :
       view.openPage === 'state' && subPage === 'leaderboards' ? leaderboardsMarkup('state') :
       view.openPage === 'event' && subPage === 'side-by-side' && currentEventTypeId() === 'svs' ? leaderboardsMarkup('svs') :
@@ -3387,6 +3405,7 @@ function drawPage(app: HTMLElement): void {
     const typing = document.activeElement instanceof HTMLInputElement && document.activeElement.matches('[data-compare-state]')
       ? { index: document.activeElement.dataset.compareState, value: document.activeElement.value,
           caret: document.activeElement.selectionStart ?? document.activeElement.value.length } : null;
+    setViewerLeads(leadsViewer());
     app.innerHTML = bar +
       `<main class="page" data-section="${view.openPage}">` +
       `${sectionNav(view.openPage, shownTab(view.openPage, subPage), pageControls(view.openPage, subPage), currentEventTypeId(),
@@ -3860,6 +3879,12 @@ function handleClicks(event: MouseEvent): void {
     // An alliance picked closes the card; who the reward is for keeps it open.
     if (choice.startsWith('holder|')) view.fortressOpenPlace = '';
     saveFortChoice(placeText, choice);
+    return;
+  }
+  const leadRemove = target.closest<HTMLElement>('[data-lead-remove]');
+  if (leadRemove) {
+    void deleteRow('rally_leads', 'id', Number(leadRemove.dataset.leadRemove))
+      .then(() => rereadTables('rally_leads')).then(() => draw()).catch(fortPlansProblem);
     return;
   }
   // More and its search open and type in place; they are not a tap on the card.
@@ -6306,7 +6331,8 @@ async function saveWorkingForm(
   if (formName === 'rally-lead') {
     await saveRow('rally_leads', {
       alliance_id: text('alliance_id'), in_game_name: text('in_game_name'), in_game_id: orNull('in_game_id'),
-      tier: text('tier') === 'castle' ? 'castle' : 'turret', sort_order: rallyLeads.length,
+      // No main or junior lead any more (her, 16 Dec: "scratch it"); the column keeps its old values until it goes.
+      tier: 'lead', sort_order: rallyLeads.length,
       updated_by: userId, updated_at: now
     });
     return ['rally_leads'];
