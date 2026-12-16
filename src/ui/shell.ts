@@ -17,6 +17,8 @@ export interface SubPage {
   notFor?: string | string[];
   // A page only admins see (the Admin section's own pages, apart from Compare).
   adminOnly?: boolean;
+  // A page only R4s (alliance managers) and admins see (Fortress › Leads; her, 16 Dec).
+  leadersOnly?: boolean;
   // A tab only on the phone: on a computer its content is on the page beside the others (Tyrant's Crystal Skills, Map).
   phoneOnly?: boolean;
   // A page a guest (not signed in) sees too.
@@ -48,7 +50,8 @@ export const PAGES: Page[] = [
   {
     id: 'fortress', label: 'Fortress', eventTypeId: 'fortress-battles', forGuests: true, pages: [
       { id: 'phase', label: 'Phase', forGuests: true },
-      { id: 'season', label: 'Season', forGuests: true }
+      { id: 'season', label: 'Season', forGuests: true },
+      { id: 'leads', label: 'Leads', leadersOnly: true }
     ]
   },
   {
@@ -128,9 +131,13 @@ export const ADMIN_PAGE: Page = {
 // the live site (Roxanne, 8 Dec). The live site never shows the mark.
 export const isPreview = (import.meta.env?.BASE_URL ?? '/') !== '/';
 
+// Whether the viewer is an R4 or an admin, set by the page before it draws its tabs.
+let viewerLeads = false;
+export function setViewerLeads(leads: boolean): void { viewerLeads = leads; }
+
 export function shownSubPages(page: Page, eventTypeId: string | null, isAdmin = true, isGuest = false, isLimited = false): SubPage[] {
   return page.pages.filter(sub => (!sub.onlyFor || sub.onlyFor === eventTypeId) && (!sub.notFor || ![sub.notFor].flat().includes(eventTypeId ?? '')) &&
-    (!sub.adminOnly || isAdmin) && (!isGuest || Boolean(sub.forGuests)) && (!isLimited || Boolean(sub.forGuests || sub.forLimited)));
+    (!sub.adminOnly || isAdmin) && (!sub.leadersOnly || viewerLeads) && (!isGuest || Boolean(sub.forGuests)) && (!isLimited || Boolean(sub.forGuests || sub.forLimited)));
 }
 
 // The sections in the top bar: a guest gets only those marked forGuests.
