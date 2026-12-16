@@ -16,7 +16,7 @@ import {
 import { escapeForPage } from './ui/escape.ts';
 import { watchBrokenPictures } from './ui/broken-picture.ts';
 import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES, SHARED_WITH_STATE } from './calendar/fort-season.ts';
-import { placeColour, placePick, fortressBoard, leadBuffsCard, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
+import { placeColour, rankTrio, fortressBoard, leadBuffsCard, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
 import { CANCEL_ICON, SAVE_ICON, privateChoice } from './ui/battle-common.ts';
 import { fortLeadsPage, LEADS_ADD_SEARCH } from './ui/fort-leads.ts';
 import {
@@ -1699,8 +1699,8 @@ function fortressSeasonMarkup(): string {
       // The SvS ranking of the season planned, not of the one on screen.
       // With a draft open, each rank's row also picks its academy and its extra (her, 17 Dec 00:19).
       prepRanking: seasonPrepRankingMarkup(rowsOf('results'), rowsOf('result_details'), inAllianceOrder(alliancesStillHere(alliances)),
-        seasonStart, open ? rank => placePick(MAIN_PLACES[rank].toLowerCase(), places, ours) + placePick(EXTRA_PLACES[rank], places, ours)
-          : undefined),
+        seasonStart, open ? (rank, main) => rankTrio(rank, main,
+          [MAIN_PLACES[rank], MAIN_PLACES[rank].toLowerCase(), EXTRA_PLACES[rank]], places, ours) : undefined),
       playedPhase: played.season === shown ? played.phase : null,
       showsAlliances: !seesAsGuest(person) && !limitedView() && (Boolean(open) || fortAssignments.some(one => one.season === shown)),
       assignments: open ? draftAssignments(open, shown)
@@ -2900,6 +2900,7 @@ function draw(): void {
   // On a phone the day's panel is a sheet over the page. While it is up, the page under
   // it is hidden, so the sheet can fade at its edges into the same background.
   app.classList.toggle('sheet-open', view.isPanelOpen && view.openPage === 'calendar');
+  matchSeasonSide(app);
   watchScrollEdges(app);
   layOutTimelineDots(app);
   drawFoundryResults(app);
@@ -3213,7 +3214,23 @@ document.addEventListener('click', event => {
 // A resized window moves the card: close Reward Rates rather than leave it over the wrong place.
 window.addEventListener('resize', () => {
   for (const dialog of Array.from(document.querySelectorAll<HTMLDialogElement>('dialog.rates-box[open]'))) dialog.close();
+  const app = document.getElementById('app');
+  if (app) matchSeasonSide(app);
 });
+
+// While planning, the side beside the season ends exactly where the season's table ends (her, 17 Dec 00:27: "those are
+// not aligned. I have eyes"): its height is measured from the table, and its lines take what is left (fortress.css).
+function matchSeasonSide(app: HTMLElement): void {
+  for (const merge of Array.from(app.querySelectorAll<HTMLElement>('.season-merge'))) {
+    const table = merge.querySelector<HTMLElement>('.fp.season-whole');
+    const side = merge.querySelector<HTMLElement>('.fp-side.totals.lines-first');
+    if (!table || !side) continue;
+    side.style.height = '';
+    if (!onComputer()) continue;
+    const height = table.getBoundingClientRect().bottom - side.getBoundingClientRect().top;
+    if (height > 0) side.style.height = height + 'px';
+  }
+}
 
 function watchScrollEdges(app: HTMLElement): void {
   for (const box of Array.from(app.querySelectorAll<HTMLElement>(FADING_BOXES))) {
