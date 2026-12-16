@@ -180,7 +180,7 @@ const goneAt = (times: number) => 6 * TILE_WIDTH / Math.pow(times / GROW_A, -1 /
 // How many times its own size each one's ruins are (fort 60 tiles, castle 96, both 6).
 const FORT_RUINS_TIMES = 10;
 // A fortress looks slightly smaller than its base would make it (her, 16 Dec 19:33: forts looked too big).
-const FORTRESS_LOOK = 0.88;
+const FORTRESS_LOOK = 0.8;
 const CASTLE_RUINS_TIMES = 16;
 const FORT_RUINS_GONE = goneAt(FORT_RUINS_TIMES);
 const CASTLE_RUINS_GONE = goneAt(CASTLE_RUINS_TIMES);
