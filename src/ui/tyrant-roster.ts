@@ -26,6 +26,9 @@ export interface AllianceRoster {
   tag: string;
   combatants: RosterPerson[];
   fillers: RosterPerson[];
+  // The alliance's power on the game's Alliance Battle Roster once sign-up closes (her, 16 Dec); shown in place of the
+  // sum of its picked players' power.
+  gamePower: number | null;
 }
 
 export interface TyrantRosterOptions {
@@ -63,7 +66,7 @@ function part(title: string, people: RosterPerson[], places: number): string {
 // label only ("putting a name on it is just like a label ... Only the tag changes"), or remove the alliance there.
 function allianceCard(alliance: AllianceRoster, options: TyrantRosterOptions): string {
   const strongestFirst = (people: RosterPerson[]) => people.slice().sort((left, right) => (right.power ?? 0) - (left.power ?? 0));
-  const total = alliance.combatants.concat(alliance.fillers).reduce((sum, one) => sum + (one.power ?? 0), 0);
+  const total = alliance.gamePower ?? alliance.combatants.concat(alliance.fillers).reduce((sum, one) => sum + (one.power ?? 0), 0);
   const isOpen = options.openTagRosterId === alliance.rosterId;
   const taken = new Set(options.alliances.filter(one => one.rosterId !== alliance.rosterId).map(one => one.allianceId));
   const list = isOpen ? '<div class="bt-pick" role="menu">' + options.allianceChoices.filter(([id]) => !taken.has(id)).map(([id, tag]) =>
