@@ -354,3 +354,4 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
 - items/serpent-sanctuary.png, dragon-pagoda.png: her clean pictures on white (16 Dec 12:32), 256x256. Serpent Sanctuary
   cut with cut-on-white.py; on Dragon Pagoda that tool left white specks and lost the black outline at the lower left,
   so it was cut by flood-filling the white from the edges instead (outline kept). Originals: her-pictures/frostdragon-tyrant/.
+- items/triumph-of-tyrant.png: her clean picture on white (16 Dec 12:34), 256x256, cut by flood-filling the white and grey shadow from the edges (outline kept, the shadow line under the base removed). Original: her-pictures/frostdragon-tyrant/triumph-of-tyrant.jpg.
