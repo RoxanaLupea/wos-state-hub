@@ -4794,10 +4794,12 @@ function answerForClick(target: HTMLElement): boolean {
   return true;
 }
 
-// Keyboard shortcuts on the Tyrant Line-up (her, 16 Dec): A answers for a player, P adds a player, L adds an alliance;
-// never while typing in a box or with a pop-up open.
+// Keyboard shortcuts on the Tyrant Line-up (her, 16 Dec 13:06): Ctrl+P adds a player, Ctrl+A adds an alliance (Cmd on a
+// Mac); never while typing in a box or with a pop-up open, so Ctrl+A still selects the text in a box. Answer for a player
+// waits for its key (Ctrl+T is the browser's new tab, which a page cannot take).
+const LINE_UP_KEYS: Record<string, string> = { p: '[data-tyrant="addplayer"]', a: '[data-tyrant="adding"]' };
 function lineUpKeys(event: KeyboardEvent): void {
-  if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+  if (event.repeat) return;
   const typing = event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable="true"]');
   // Enter in the player box of Answer for a player or Add player takes the first player listed.
   if (event.key === 'Enter' && event.target instanceof HTMLElement && event.target.matches('[data-player-search-input]')) {
@@ -4806,13 +4808,17 @@ function lineUpKeys(event: KeyboardEvent): void {
     if (first) { event.preventDefault(); event.stopImmediatePropagation(); first.click(); }
     return;
   }
+  if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
   if (typing || document.querySelector('.availability-question') || !document.querySelector('.tr-controls')) return;
-  const button = { a: '[data-answer-for="open"]', p: '[data-tyrant="addplayer"]', l: '[data-tyrant="adding"]' }[event.key.toLowerCase()];
-  const found = button ? document.querySelector<HTMLElement>('.tr-controls ' + button) : null;
+  const selector = LINE_UP_KEYS[event.key.toLowerCase()];
+  const found = selector ? document.querySelector<HTMLElement>('.tr-controls ' + selector) : null;
   if (!found) return;
   event.preventDefault();
   found.click();
 }
+
+// The shortcut written on its button, on a computer (her, 16 Dec: "it would be nice if we saw the shortcuts somewhere").
+const keyHint = (letter: string) => `<kbd class="key-hint">${/Mac|iPhone|iPad/.test(navigator.platform) ? '\u2318' : 'Ctrl'} ${letter}</kbd>`;
 
 // The cursor in a player box, so typing starts at once.
 function focusPlayerSearch(key: string): void {
@@ -5229,8 +5235,8 @@ function tyrantRosterControls(): string {
   // Add as the site's Add (her, 11 Dec: "Add as the site's add icon, never + Alliance"); two of them, "Add player" and
   // "Add alliance" (her, 15 Dec 02:50).
   const addAlliance = adding ? `<button type="button" class="quiet-word" data-tyrant="adding"><span class="words">Cancel</span></button>`
-    : `<button type="button" class="edit-button" data-tyrant="adding">${ADD_ICON}<span><span class="words">Add alliance</span></span></button>`;
-  const addPlayer = `<button type="button" class="edit-button" data-tyrant="addplayer">${ADD_ICON}<span><span class="words">Add player</span></span></button>`;
+    : `<button type="button" class="edit-button" data-tyrant="adding">${ADD_ICON}<span><span class="words">Add alliance</span>${keyHint('A')}</span></button>`;
+  const addPlayer = `<button type="button" class="edit-button" data-tyrant="addplayer">${ADD_ICON}<span><span class="words">Add player</span>${keyHint('P')}</span></button>`;
   return `<div class="tr-controls">${facts}<span class="tr-adds">${addPlayer}${addPlayerPanel(run)}${addAlliance}${list}</span>${answer}</div>`;
 }
 

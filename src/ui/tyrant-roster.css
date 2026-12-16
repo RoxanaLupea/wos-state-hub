@@ -174,3 +174,7 @@
   .tyrant-roster.tr-four .tr-attendance .inv.att .att-head > :nth-child(3), .tyrant-roster.tr-four .tr-attendance .inv.att .att-head .tr-head { display: none; }
   .tyrant-roster.tr-four .tr-pick { padding: 0 0.4rem; }
 }
+/* A shortcut written on its button, small and faint, on a computer only (her, 16 Dec). */
+.key-hint { margin-left: 0.5rem; padding: 0.0625rem 0.3125rem; border: 1px solid var(--glass-border); border-radius: 0.25rem;
+  font: inherit; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.02em; color: var(--text-faint); background: rgba(255, 255, 255, 0.04); }
+@media (max-width: 999px), (hover: none) { .key-hint { display: none; } }
