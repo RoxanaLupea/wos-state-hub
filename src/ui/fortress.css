@@ -620,7 +620,7 @@
 /* The name box across the card; Lead or Junior lead and the tick under it. */
 .fl-add .player-search { grid-column: 1 / -1; }
 .fl-add .form-message { grid-column: 1 / -1; margin: 0; }
-.fl-tier { display: inline-flex; gap: 0.25rem; }
+.fl-tier { display: inline-flex; gap: 0 0.875rem; }
 .fl-add .fl-tier-pick { display: inline-flex; margin: 0; }
 /* The lead's name keeps the room: the remove cross alone; it still asks first. */
 .fl-lead .remove .words { display: none; }
