@@ -21107,7 +21107,7 @@
     "list": "ranking",
     "band": "Occupation",
     "itemId": "tyrant-silver-trophy",
-    "tile": "none",
+    "tile": "orange",
     "quantity": 1,
     "sortOrder": 5378
   },
@@ -21167,7 +21167,7 @@
     "list": "ranking",
     "band": "Occupation",
     "itemId": "tyrant-silver-trophy",
-    "tile": "none",
+    "tile": "orange",
     "quantity": 1,
     "sortOrder": 5384
   },
@@ -21227,7 +21227,7 @@
     "list": "ranking",
     "band": "Occupation",
     "itemId": "tyrant-bronze-trophy",
-    "tile": "none",
+    "tile": "orange",
     "quantity": 1,
     "sortOrder": 5390
   },
@@ -22386,7 +22386,7 @@
     "eventTypeId": "tyrant",
     "list": "ranking",
     "band": "Alliance Points",
-    "itemId": "resource-chest-1-2",
+    "itemId": "resource-supply-chest-10k",
     "tile": "blue",
     "quantity": 200,
     "sortOrder": 5506
@@ -22426,7 +22426,7 @@
     "eventTypeId": "tyrant",
     "list": "ranking",
     "band": "Alliance Points",
-    "itemId": "resource-chest-1-2",
+    "itemId": "resource-supply-chest-10k",
     "tile": "blue",
     "quantity": 180,
     "sortOrder": 5510
@@ -22466,7 +22466,7 @@
     "eventTypeId": "tyrant",
     "list": "ranking",
     "band": "Alliance Points",
-    "itemId": "resource-chest-1-2",
+    "itemId": "resource-supply-chest-10k",
     "tile": "blue",
     "quantity": 160,
     "sortOrder": 5514
@@ -22506,7 +22506,7 @@
     "eventTypeId": "tyrant",
     "list": "ranking",
     "band": "Alliance Points",
-    "itemId": "resource-chest-1-2",
+    "itemId": "resource-supply-chest-10k",
     "tile": "blue",
     "quantity": 140,
     "sortOrder": 5518
@@ -22546,7 +22546,7 @@
     "eventTypeId": "tyrant",
     "list": "ranking",
     "band": "Alliance Points",
-    "itemId": "resource-chest-1-2",
+    "itemId": "resource-supply-chest-10k",
     "tile": "blue",
     "quantity": 120,
     "sortOrder": 5522
@@ -22586,7 +22586,7 @@
     "eventTypeId": "tyrant",
     "list": "ranking",
     "band": "Alliance Points",
-    "itemId": "resource-chest-1-2",
+    "itemId": "resource-supply-chest-10k",
     "tile": "blue",
     "quantity": 100,
     "sortOrder": 5526
@@ -22626,7 +22626,7 @@
     "eventTypeId": "tyrant",
     "list": "ranking",
     "band": "Alliance Points",
-    "itemId": "resource-chest-1-2",
+    "itemId": "resource-supply-chest-10k",
     "tile": "blue",
     "quantity": 50,
     "sortOrder": 5530

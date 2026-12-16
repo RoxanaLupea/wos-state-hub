@@ -313,11 +313,11 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
          ['Gather 50 Iron in the Wilderness', '1'], ...[1, 1, 2, 3, 4, 7, 10, 14, 18, 24, 30].map((points, level) => [`Train 1 Lv. ${level + 1} Troop`, String(points)])]
         .map(([task, points]) => `<div class="points-row"><span>${task}</span><span class="points-value">${points}</span></div>`).join('') +
         '<p class="points-note">A Chief Chest for every 20,000 points. Promoting troops earns the difference between the levels.</p></details>';
-  const TRIVIA = '<div class="ts-trivia">' + [['How long will the Frostdragon Tyrant in your Zone occupy the Capital?', '≤ 2.5 hours', '> 2.5 hours'],
+  const TRIVIA = '<div class="ts-trivia">' + [['How long will the Frostdragon Tyrant in your Zone occupy the Capital?', '≤ 1 hours', '> 1 hours'],
         ['Will the first Chief to occupy the Capital of your Zone be the Frostdragon Tyrant in the end?', 'Yes', 'No'],
-        ['How many enemy troops will the deadliest Chief defeat in your Frostdragon Tyrant zone?', '≤ 100M', '> 100M'],
+        ['How many enemy troops will the deadliest Chief defeat in your Frostdragon Tyrant zone?', '≤ 70M', '> 70M'],
         ['What will be the longest single-occupation of a Capital by a Frostdragon Tyrant across all Zones?', '≤ 0.5 hour', '> 0.5 hour'],
-        ['What will be the shortest occupation of a Capital by a Frostdragon Tyrant across all Zones?', '≤ 1.5 hours', '> 1.5 hours']]
+        ['What will be the shortest occupation of a Capital by a Frostdragon Tyrant across all Zones?', '≤ 1 hours', '> 1 hours']]
         .map(([question, one, two]) => `<div class="ts-q"><span>${question}</span><p><i>${one}</i><i>${two}</i></p></div>`).join('') + '</div>';
 
   const skills = [['dragonic-revival', 'Dragonic Revival', '10,000', '30', '10'], ['wyrmbreath-hold', 'Wyrmbreath Hold', '20,000', '30', '10'],

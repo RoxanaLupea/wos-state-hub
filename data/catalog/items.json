@@ -988,13 +988,16 @@
     "imageFile": "items/dragonhold-skin.png"
   },
   {
-    "id": "frost-dragon-skin"
+    "id": "frost-dragon-skin",
+    "imageFile": "items/frost-dragon-march-skin.png"
   },
   {
-    "id": "tyrant-third-skin"
+    "id": "tyrant-third-skin",
+    "imageFile": "items/frostwing-phantom-teleport-skin.png"
   },
   {
-    "id": "dragonis-dominion"
+    "id": "dragonis-dominion",
+    "imageFile": "items/dragon-dominion-profile-skin.png"
   },
   {
     "id": "frostwing-avatar-frame",
@@ -1005,13 +1008,16 @@
     "imageFile": "items/frostwing-nameplate.png"
   },
   {
-    "id": "triumph-of-tyrant"
+    "id": "triumph-of-tyrant",
+    "imageFile": "items/triumph-of-tyrant.png"
   },
   {
-    "id": "serpent-sanctuary"
+    "id": "serpent-sanctuary",
+    "imageFile": "items/serpent-sanctuary.png"
   },
   {
-    "id": "dragon-pagoda"
+    "id": "dragon-pagoda",
+    "imageFile": "items/dragon-pagoda.png"
   },
   {
     "id": "speedup-general-8h",
@@ -1022,16 +1028,20 @@
     "imageFile": "items/resource-chest-lvl-1-2.png"
   },
   {
-    "id": "tyrant-tower-skin-30d"
+    "id": "tyrant-tower-skin-30d",
+    "imageFile": "items/winter-watcher-skin.png"
   },
   {
-    "id": "tyrant-tower-skin-14d"
+    "id": "tyrant-tower-skin-14d",
+    "imageFile": "items/winter-watcher-skin.png"
   },
   {
-    "id": "tyrant-silver-trophy"
+    "id": "tyrant-silver-trophy",
+    "imageFile": "items/silver-trophy.png"
   },
   {
-    "id": "tyrant-bronze-trophy"
+    "id": "tyrant-bronze-trophy",
+    "imageFile": "items/bronze-trophy.png"
   },
   {
     "id": "speedup-healing-1h",
