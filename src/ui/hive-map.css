@@ -103,7 +103,7 @@
 .hm-paint-mountain { fill: rgba(140, 144, 166, 0.8); }
 .hm-obstacle { pointer-events: none; }
 .hm-landmark-names { pointer-events: none; }
-.hm-landmark-name { fill: #FFFFFF; }
+.hm-landmark-name { fill: #74E4FB; } /* the selected mark's blue (map-objects.ts MARK_STYLES), her 19:42 */
 .hm-map.fort-ruins-gone .hm-fort-ruins, .hm-map.castle-zone-gone .hm-castle-zone { display: none; }
 .hm-fort-patch { fill: rgba(62, 66, 92, 0.62); pointer-events: none; }
 .hm-object-number { display: flex; align-items: center; gap: 0.1875rem; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
