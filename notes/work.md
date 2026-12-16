@@ -252,3 +252,7 @@ and Alliance requests as three cards on one page.
 - 14 Dec 19:46-19:50: calendar colours on the preview: Showdown #2673B7/#175796 and Winter Siege #4463C3/#3048A6 (logo blues, logoColors), Championship #3E60A8/#BE3C2E with logoColors (blue, purple, red). Mockups: Canyon card ends in #E8B85A; calendar cards 19.375rem on the phone, min(22.875rem, panel - 2.45rem) on a computer.
 - 15 Dec 02:35: Tyrant line-up with 3 alliances mocked (tools/render/mockups/roster3.css): Attendance 8 columns, alliances share 8; row squeezed. Waiting on her.
 - 16 Dec: Tyrant pictures all on their rewards; Truck and Prediction shops (Shop tab) and Frostwind missions (Missions tab) added on her yes (preview). Line-up: threshold 59,813,611,399 saved, alliances DVL SKY TOP; their game powers saved in rosters.game_power (her yes) and shown on the cards. Not on the site: the 5 titles, Tyrant's Gift, Commendation chest pictures, Alliance Preparation Points picture (hers).
+
+## SvS preparation ranking (16 Dec 23:40)
+- Built on the preview branch locally (commit on preview, not pushed): State > Results, under the SvS history. 5 Dec alliance points saved (result 4, prep_alliances). Waits on her: preview or live, together with the season commits 8cc7e9d and c490d68.
+- 7 Nov alliance points: not on Whiteout Stats; only the game or WoS Oracle (Discord sign-in) might have them.

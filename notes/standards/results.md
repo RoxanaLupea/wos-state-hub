@@ -147,3 +147,9 @@ Applies to every event and page. A page or event never draws this element anothe
   (points_ours_N, points_theirs_N) and the totals as their sums (points_ours, points_theirs); preparation is left empty
   until all five days are in (main.ts, the SvS save). 1 Dec: Day I of 1458 vs 1453 was first saved without the totals
   and the card showed nothing.
+- SvS preparation ranking (her, 16 Dec): "alliance points, and percentage of the total", the last two months added up,
+  "visible for everyone", with a minus where the points are missing. Built under the SvS history on State > Results:
+  the main alliances and their academies, a column per SvS of the last two months, Total and its share of our state's
+  points in the SvS whose alliance points are recorded. Saved on the SvS's result as prep_alliances
+  ([{alliance, points}]) with prep_alliances_source. 5 Dec saved from Whiteout Stats (its SvS Rankings > Alliances, free
+  on the site; only the latest SvS is kept there, so 7 Nov is not available). The official API's alliance ranks need Frosty.
