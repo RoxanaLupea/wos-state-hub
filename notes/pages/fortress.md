@@ -203,3 +203,4 @@ Follows the standards; this file holds what is particular to Fortress.
   under it (her: "just so i can orient myself").
 - 16 Dec 20:50: publishing a draft makes it the season and removes the draft (no two copies); the season is then
   edited itself (Edit with no draft open writes the season).
+- 16 Dec 20:53: the installed app can't be reloaded; coming back to it after 15 s reads the forts again (preview).
