@@ -46,48 +46,106 @@ class PrepLine {
   }
 }
 
-export class SvsPrepRanking {
+// One line of the ranking: the alliances it counts (an alliance alone, or a main with its academies) and their points
+// in each SvS.
+class PrepGroup {
+  constructor(readonly alliance: Alliance, readonly counted: string[]) {}
+
+  pointsIn(run: PrepRun): number | null {
+    const known = this.counted.map(id => run.pointsOf(id)).filter((one): one is number => one !== null);
+    return known.length ? known.reduce((sum, one) => sum + one, 0) : null;
+  }
+}
+
+// The ranking: some SvS, some lines, each line's total and its share of our state's points in the SvS whose alliance
+// points are recorded (so the shares add up to what was counted). The kinds below choose the SvS and the lines.
+abstract class PrepRanking {
   readonly runs: PrepRun[];
   readonly lines: PrepLine[];
-  // The state's points in the SvS whose alliance points are known, so the shares add up to what was counted.
   readonly stateTotal: number;
 
-  constructor(results: Row[], details: Row[], alliances: Alliance[], today: Date) {
-    const from = new Date(today);
-    from.setMonth(from.getMonth() - MONTHS_COUNTED);
-    const fromText = from.toISOString().slice(0, 10);
-    this.runs = results.filter(one => one.event_type_id === 'svs' && String(one.event_date) >= fromText)
+  // counts: whether an SvS on a day is counted. Given to the constructor, as a kind's own fields are set only after it.
+  constructor(results: Row[], details: Row[], alliances: Alliance[], counts: (day: number) => boolean) {
+    this.runs = results.filter(one => one.event_type_id === 'svs' && counts(dayFromText(String(one.event_date))))
       .sort((left, right) => String(left.event_date).localeCompare(String(right.event_date)))
       .map(one => PrepRun.from(one, details.filter(detail => detail.result_id === one.id)));
-    const counted = alliances.filter(one => !one.connectedToId && (one.mainAllianceId || this.isMain(one, alliances)));
-    this.lines = counted.map(alliance => new PrepLine(alliance, this.runs.map(run => run.pointsOf(alliance.id))))
+    this.lines = this.groupsOf(alliances).map(group => new PrepLine(group.alliance, this.runs.map(run => group.pointsIn(run))))
       .sort((left, right) => (right.total ?? -1) - (left.total ?? -1));
     this.stateTotal = this.runs.filter(run => run.allianceShare).reduce((sum, run) => sum + run.statePoints, 0);
   }
 
-  // A main alliance is one with an academy.
-  private isMain(alliance: Alliance, alliances: Alliance[]): boolean {
-    return alliances.some(one => one.mainAllianceId === alliance.id);
+  protected abstract groupsOf(alliances: Alliance[]): PrepGroup[];
+  protected abstract columns(points: (value: number | null) => string): Column<PrepLine>[];
+
+  // A main alliance is one with an academy; linked alliances count only for forts.
+  protected static mains(alliances: Alliance[]): Alliance[] {
+    return alliances.filter(one => !one.connectedToId && !one.mainAllianceId && alliances.some(other => other.mainAllianceId === one.id));
   }
 
-  private shareText(total: number | null): string {
+  protected rankOf(line: PrepLine): string {
+    return line.total === null ? '' : String(this.lines.indexOf(line) + 1);
+  }
+
+  protected shareText(total: number | null): string {
     return total === null || !this.stateTotal ? '–' : total > 0 && total * 1000 < this.stateTotal ? '<0.1%' : (total * 100 / this.stateTotal).toFixed(1) + '%';
   }
 
   markup(): string {
-    if (!this.runs.length) return '<p class="work-empty">No SvS in the last two months.</p>';
+    if (!this.runs.length) return '<p class="work-empty">No SvS in this time.</p>';
     // Short numbers throughout, so the table fits a phone: under a million as 0.6M.
     const points = (value: number | null) => value === null ? '–'
       : escapeForPage(value >= 1e6 ? shortPoints(value) : (value / 1e6).toFixed(1) + 'M');
-    const columns: Column<PrepLine>[] = [
-      { label: '#', cell: line => line.total === null ? '' : String(this.lines.indexOf(line) + 1), isCentred: true },
+    return dataTable(this.columns(points), this.lines, 'No alliance points are recorded yet.');
+  }
+}
+
+// State > Results: the last two months, every main alliance and every academy on its own line, a column per SvS.
+export class SvsPrepRanking extends PrepRanking {
+  constructor(results: Row[], details: Row[], alliances: Alliance[], today: Date) {
+    const from = new Date(today);
+    from.setMonth(from.getMonth() - MONTHS_COUNTED);
+    const firstDay = dayFromText(from.toISOString().slice(0, 10));
+    super(results, details, alliances, day => day >= firstDay);
+  }
+
+  protected groupsOf(alliances: Alliance[]): PrepGroup[] {
+    const mains = PrepRanking.mains(alliances);
+    return alliances.filter(one => mains.includes(one) || (one.mainAllianceId && mains.some(main => main.id === one.mainAllianceId)))
+      .map(one => new PrepGroup(one, [one.id]));
+  }
+
+  protected columns(points: (value: number | null) => string): Column<PrepLine>[] {
+    return [
+      { label: '#', cell: line => this.rankOf(line), isCentred: true },
       { label: 'Alliance', cell: line => `<b class="prep-tag">${escapeForPage(line.alliance.tag)}</b>` },
       ...this.runs.map((run, index): Column<PrepLine> => ({
         label: shortDayText(dayFromText(run.date)).replace(/^\w+ /, ''), cell: line => points(line.perRun[index]), isNumber: true })),
       { label: 'Total', cell: line => points(line.total), isNumber: true },
       { label: '%', cell: line => this.shareText(line.total), isNumber: true }
     ];
-    return dataTable(columns, this.lines, 'No alliance points are recorded yet.');
+  }
+}
+
+// Fortress > Season, under the Alliance season totals (her, 16 Dec 23:31: "a ranking of the top 4 and the total and the
+// percentage"): the SvS of the season on screen, the 4 main alliances each with its academies, as the totals count them.
+export class SeasonPrepRanking extends PrepRanking {
+  // From the first phase's week (it starts six days before its battle) to the last phase's battle.
+  constructor(results: Row[], details: Row[], alliances: Alliance[], seasonStart: number, lastBattleDay: number) {
+    super(results, details, alliances, day => day >= seasonStart - 6 && day <= lastBattleDay);
+  }
+
+  protected groupsOf(alliances: Alliance[]): PrepGroup[] {
+    return PrepRanking.mains(alliances).map(main =>
+      new PrepGroup(main, [main.id, ...alliances.filter(one => one.mainAllianceId === main.id).map(one => one.id)]));
+  }
+
+  protected columns(points: (value: number | null) => string): Column<PrepLine>[] {
+    return [
+      { label: '#', cell: line => this.rankOf(line), isCentred: true },
+      { label: 'SvS prep', cell: line => `<b class="prep-tag">${escapeForPage(line.alliance.tag)}</b>` },
+      { label: 'Points', cell: line => points(line.total), isNumber: true },
+      { label: '%', cell: line => this.shareText(line.total), isNumber: true }
+    ];
   }
 }
 
@@ -95,4 +153,10 @@ export function prepRankingMarkup(context: WorkContext): string | null {
   const results = context.rowsOf('results'), details = context.rowsOf('result_details');
   if (!results || !details) return null;
   return new SvsPrepRanking(results, details, context.alliances, new Date()).markup();
+}
+
+export function seasonPrepRankingMarkup(results: Row[] | null, details: Row[] | null, alliances: Alliance[],
+  firstDay: number, lastDay: number): string {
+  if (!results || !details) return '';
+  return `<section class="fp prep-ranking">${new SeasonPrepRanking(results, details, alliances, firstDay, lastDay).markup()}</section>`;
 }

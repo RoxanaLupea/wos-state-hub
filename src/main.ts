@@ -108,6 +108,7 @@ import {
   ALLIANCE_RESULT_EVENTS, addResultsHead, allianceResultsPage, championshipStars, opponentNotesPage, resultsTab, resultsTabActions,
   svsHistorySection, sunfireHistorySection, tyrantHistorySection, allianceResultsControls, EVENTS_WITH_RESULT_SETTINGS
 } from './ui/results.ts';
+import { seasonPrepRankingMarkup } from './ui/svs-prep-ranking.ts';
 import { FOUNDRY_RESULT_FORM_ID, drawFoundryResults, foundryMemberRow, layOutResultPanels, usePlayerPictures } from './ui/foundry-result.ts';
 import { letWheelScrollSidewaysRows } from './ui/wheel-sideways.ts';
 import { SVS_EDIT_FORM_ID, preparationOutcome, totalsOutcome, updateSvsEditor } from './ui/svs-results.ts';
@@ -1637,7 +1638,9 @@ function fortressSeasonMarkup(): string {
   const options = {
     seasonNumber: place.season, seasonStart: place.seasonStart, assignments,
     playedPhase: played.season === place.season ? played.phase : null,
-    pencil: fortressPencil(), editing: fortressInPlace(place.season, place.seasonStart), showsAlliances
+    pencil: fortressPencil(), editing: fortressInPlace(place.season, place.seasonStart), showsAlliances,
+    prepRanking: seasonPrepRankingMarkup(rowsOf('results'), rowsOf('result_details'), alliances, place.seasonStart,
+      battleDayOf(place.seasonStart, FORT_PHASES))
   };
   // On a computer, state managers, admins and R4s plan here: Edit in the title row, and while planning the season planned with its
   // drafts, the open draft on screen.
@@ -1695,7 +1698,7 @@ function fortressSeasonMarkup(): string {
   const wayBack = place.season === played.season ? ''
     : wayBackTab(`Season ${played.season}`, 'data-fortress-season-now data-shown="phone"',
       place.season > played.season ? 'on-left' : 'on-right');
-  return seasonTable({ ...options, wayBack }) + fortProblemLine() + (showsAlliances ? seasonTotalsTables(assignments, place.seasonStart) : '');
+  return seasonTable({ ...options, wayBack }) + fortProblemLine() + (showsAlliances ? seasonTotalsTables(assignments, place.seasonStart, options.prepRanking) : '');
 }
 
 // The tab lit for the page open: Fortress Rewards is part of the Season tab (Roxanne, 7 Dec), for a link or a saved

@@ -241,6 +241,8 @@ export interface SeasonTableOptions {
   // "let me order the alliances in the fort/sh list"); the site's order for those not in it.
   totalsOrder?: string[];
   ordersTotals?: boolean;
+  // Under the totals: the season's SvS preparation ranking of the 4 main alliances (her, 16 Dec 23:31).
+  prepRanking?: string;
   seasonNumber: number;
   seasonStart: number;
   // This season's holders only.
@@ -419,10 +421,11 @@ function matrixTable(title: string, what: string, built: Matrix): string {
 
 // The season's reward totals as tables, under the season on a phone (Roxanne, 7 Dec: Season and Rewards are one tab,
 // "displayed one and then the other").
-export function seasonTotalsTables(assignments: FortAssignment[], seasonStart: number): string {
+export function seasonTotalsTables(assignments: FortAssignment[], seasonStart: number, prepRanking = ''): string {
   return '<div class="fort-totals">' +
     matrixTable('Fortress rewards', 'fortresses', buildMatrix(assignments, seasonStart, false)) +
-    matrixTable('Stronghold rewards', 'strongholds', buildMatrix(assignments, seasonStart, true)) + '</div>';
+    matrixTable('Stronghold rewards', 'strongholds', buildMatrix(assignments, seasonStart, true)) +
+    (prepRanking ? `<section class="admin-section"><h2>SvS preparation</h2>${prepRanking}</section>` : '') + '</div>';
 }
 
 
@@ -470,7 +473,8 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
     ? totalsPanel('purple', 'Fort', buildMatrix(options.assignments, options.seasonStart, false)) +
       totalsPanel('gold', 'SH', buildMatrix(options.assignments, options.seasonStart, true))
     : '';
-  const totals = options.places || panels ? `<div class="fp-side totals">${panels}${options.places ?? ''}</div>` : '';
+  const ranking = panels ? options.prepRanking ?? '' : '';
+  const totals = options.places || panels ? `<div class="fp-side totals">${panels}${ranking}${options.places ?? ''}</div>` : '';
 
   // Without totals (nothing published, or a guest) the Season panel sits in the middle (Roxanne, 8 Dec).
   return `<div class="season-merge${totals ? '' : ' alone'}">` +
