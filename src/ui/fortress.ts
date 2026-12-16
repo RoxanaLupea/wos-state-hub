@@ -116,7 +116,7 @@ export function choiceChip(choice: string, label: string, alliance: Alliance | u
     (alliance ? ` style="${bannerStyle(alliance)}"` : '') + `>${escapeForPage(label)}</button>`;
 }
 
-function choiceRows(editing: InPlaceEditing, attribute: string, isOn: (choice: string) => boolean, phase: number): string {
+function choiceRows(editing: InPlaceEditing, attribute: string, isOn: (choice: string) => boolean): string {
   const sorted = inAllianceOrder(editing.alliances);
   // The site's alliance order (11 Dec), a row per group (allianceGroups); "—" (nobody) closes the last row.
   const chips = (list: Alliance[]) => list.map(alliance =>
@@ -136,7 +136,7 @@ function choiceRows(editing: InPlaceEditing, attribute: string, isOn: (choice: s
 // The palette above the cards, for painting.
 function paintPalette(editing: InPlaceEditing | null): string {
   if (!editing || editing.style !== 'paint') return '';
-  return `<div class="fort-palette">${choiceRows(editing, 'data-fort-brush', choice => choice === editing.brush, 1)}</div>`;
+  return `<div class="fort-palette">${choiceRows(editing, 'data-fort-brush', choice => choice === editing.brush)}</div>`;
 }
 
 // A card or cell while planning: tapping it paints the picked choice on it, or opens
@@ -149,7 +149,7 @@ function editingAttributes(editing: InPlaceEditing | null, phase: number, fort: 
 function openChoices(editing: InPlaceEditing | null, phase: number, fort: string, one: FortAssignment | undefined): string {
   if (!editing || editing.style !== 'chips' || editing.openPlace !== editing.season + '|' + phase + '|' + fort) return '';
   return `<div class="fort-card-choices">${choiceRows(editing, 'data-fort-choose', choice =>
-    choice === 'holder|' + (one?.allianceId ?? '') || (Boolean(one) && choice === 'credit|' + (one?.creditedTo ?? '')), phase)}</div>`;
+    choice === 'holder|' + (one?.allianceId ?? '') || (Boolean(one) && choice === 'credit|' + (one?.creditedTo ?? '')))}</div>`;
 }
 
 // The season and phase on screen in the middle, the arrows to the other phases at the
