@@ -350,3 +350,4 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
   warriors-commendation (2026-12-15-19, upscaled from ~104 px, soft); items/silver-trophy, bronze-trophy (2026-12-15-26).
   Not cut: Triumph of Tyrant (its wings don't separate from the tile), the Frostwing Phantom, Serpent Sanctuary and
   Dragon Pagoda (text over them).
+- items/frostwing-phantom-teleport-skin.png (16 Dec, her way): a square cut from her Teleport Skin screenshot (tyrant/2026-12-16-08, 190,680-890,1380) with a drawn gold-to-orange rounded border sampled from the reward tile in 2026-12-15-16; 256x256.
