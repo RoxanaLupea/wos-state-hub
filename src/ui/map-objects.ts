@@ -621,15 +621,27 @@ export class AreaLook {
       `<path d="${path}" fill="${this.colour}" mask="url(#${id}-m)" clip-path="url(#${id}-c)"/>`;
   }
 
-  // The line in the alliance's colour, inside the edge: from the gap, as wide as the game's.
+  // The line in the alliance's colour, inside the edge, from the gap. Not a hard stripe: the game's (36 s, where purple
+  // meets yellow) is a full core about 3.5 phone pixels wide, softening over a pixel into the ground on the outside and
+  // over about 9 pixels into the band on the inside (the strokes widen only inwards: the gap keeps the outside).
   private edge(path: string, phonePixels: number, strength = 1): string {
     const id = `mo-area-${++lookCount}`;
-    const width = (EDGE_GAP + Number(screenPixels(phonePixels))) * 2;
+    const core = phonePixels * 0.7, soft = 4.5;
+    const width = (pixels: number) => ((EDGE_GAP + Number(screenPixels(pixels))) * 2).toFixed(2);
+    const stroke = (pixels: number, light: number) =>
+      `<path d="${path}" fill="none" stroke="#FFFFFF" stroke-opacity="${light}" stroke-width="${width(pixels)}" stroke-linejoin="round" ${LINE}/>`;
     const dottedPath = this.dotted?.length ? pathOf(outline(this.dotted)) : '';
-    const leaveOut = dottedPath ? `<path d="${dottedPath}" fill="none" stroke="#000000" stroke-width="${(width + 1).toFixed(2)}" ${LINE}/>` : '';
+    const leaveOut = dottedPath ? `<path d="${dottedPath}" fill="none" stroke="#000000" stroke-width="${width(core + soft * 2 + 1)}" ${LINE}/>` : '';
     return `<clipPath id="${id}-c"><path d="${path}"/></clipPath><mask id="${id}-m">` +
-      `<path d="${path}" fill="none" stroke="#FFFFFF" stroke-width="${width.toFixed(2)}" stroke-linejoin="round" ${LINE}/>${this.gap(path)}${leaveOut}</mask>` +
+      stroke(core + 9, 0.15) + stroke(core + 6, 0.3) + stroke(core + 4, 0.5) + stroke(core + 2, 0.75) + stroke(core, 1) +
+      this.softGap(path) + leaveOut + '</mask>' +
       `<path d="${path}" fill="${this.colour}" fill-opacity="${strength}" mask="url(#${id}-m)" clip-path="url(#${id}-c)"/>`;
+  }
+
+  // The gap of ground before the line, its own edge soft too.
+  private softGap(path: string): string {
+    return `<path d="${path}" fill="none" stroke="#000000" stroke-opacity="0.5" stroke-width="${(EDGE_GAP * 2 + Number(screenPixels(1))).toFixed(2)}" ${LINE}/>` +
+      this.gap(path);
   }
 
   // A selected banner's or HQ's own territory, as the game's (yellow, 36 s; blue, 9 s): its colour laid faintly over
