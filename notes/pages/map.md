@@ -390,7 +390,7 @@ Game rules and her plan for the maps.
 
 
 ## Castle, fortresses and strongholds as the game draws them (her, 16 Dec; measured from her screenshots and videos)
-- They shrink slower than the map: drawn width (screen px) = 63.3 x (true width px)^0.35, never smaller than true
+- They shrink slower than the map, until as big as their ruins; from there they shrink with the map (her, 19:25: too big zoomed out). Drawn width (screen px) = 63.3 x (true width px)^0.35, never smaller than true
   (src/ui/hive-map.ts growOf). They grow about the middle of their base (footprint), not of the picture.
 - When a grown fort is as big as its ruins square, the ruins square goes (FORT_RUINS_GONE); the castle's ruins and red
   zone the same at its own size (CASTLE_RUINS_GONE). Facility names go at that step too.
