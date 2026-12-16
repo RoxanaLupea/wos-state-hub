@@ -27,6 +27,7 @@ import { CHAMPIONSHIP_EDIT_FORM_ID, addResultsButton, championshipResult, champi
 import { SUBMITTED_EVENTS } from './submissions.ts';
 import { personChip, type PersonShown } from './person-chip.ts';
 import { FOUNDRY_RESULT_FORM_ID, foundryResult } from './foundry-result.ts';
+import { prepRankingMarkup } from './svs-prep-ranking.ts';
 
 // Every event with results follows one rule (Roxanne, 27 Nov: "if at the start, when we have
 // no results recorded ... there should not be a results tab"; "it's not applied for svs so
@@ -261,10 +262,10 @@ const SVS_COLUMNS: Column[] = [
 
 // One event's history on the State page's Results: its logo and name above a panel, in the event's colour (her,
 // 12 Dec: SvS on columns 1-7, Sunfire 8-11, Tyrant 12-16; Hellfire and Icefire Warhymn to come).
-function historyPanel(eventTypeId: string, id: string, body: string): string {
+function historyPanel(eventTypeId: string, id: string, body: string, after = ''): string {
   return `<section class="history-part" id="${id}" style="--event-colour:${escapeForPage(eventTypeColor(eventTypeId))}">` +
     `<div class="history-head">${eventBadge(eventTypeId, 'small')}<h2>${escapeForPage(eventTypeName(eventTypeId))}</h2></div>` +
-    `<div class="history-panel glass">${body}</div></section>`;
+    `<div class="history-panel glass">${body}</div>${after}</section>`;
 }
 
 // Frostdragon Tyrant's results: none recorded yet; its place is kept (her, 12 Dec: "put it there anyway").
@@ -277,8 +278,11 @@ export function tyrantHistorySection(context: WorkContext): string {
 // The whole SvS history, for the State page.
 export function svsHistorySection(context: WorkContext): string {
   const rows = svsRows(context);
+  // Under the history, its own panel: the preparation ranking of the last two months (her, 16 Dec).
+  const ranking = prepRankingMarkup(context) ?? '<p class="work-empty">Loading…</p>';
   return historyPanel('svs', 'svs-history',
-    rows ? dataTable(SVS_COLUMNS, rows, 'No SvS is recorded yet.') : '<p class="work-empty">Loading…</p>');
+    rows ? dataTable(SVS_COLUMNS, rows, 'No SvS is recorded yet.') : '<p class="work-empty">Loading…</p>',
+    `<div class="history-panel glass prep-panel"><h3 class="prep-title">Preparation ranking</h3>${ranking}</div>`);
 }
 
 // An SvS event's Results tab: this SvS, drawn like the game's screens, and the way to
