@@ -1487,10 +1487,17 @@ function fortPlansClick(target: HTMLElement): boolean {
       const places = draft ? resolvedPlaces(draft) : {};
       // Published, the draft becomes the season: no second copy is kept (her, 16 Dec). The season itself is edited
       // from then on.
-      setFortDraftPlaces(asked.id, places).then(() => publishFortDraft(asked.id, season, 1)).then(() => deleteFortDraft(asked.id)).then(async () => {
-        fortPlans.drafts = (fortPlans.drafts ?? []).filter(one => one.id !== asked.id);
-        fortPlans.snapshot?.delete(asked.id);
-        if (fortPlans.open === asked.id) fortPlans.open = null;
+      // A fort whose place stands for no alliance (an EX place left empty) cannot go into the season; then the draft is
+      // kept, so nothing it holds is lost (16 Dec: Fort 3 and Fort 10 of phase 1 were dropped this way).
+      const dropped = Object.entries(draft?.content ?? {}).filter(([, entry]) =>
+        entry?.allianceId?.startsWith('@') && !places[entry.allianceId.slice(1)]).length;
+      setFortDraftPlaces(asked.id, places).then(() => publishFortDraft(asked.id, season, 1))
+        .then(() => dropped ? undefined : deleteFortDraft(asked.id)).then(async () => {
+        if (!dropped) {
+          fortPlans.drafts = (fortPlans.drafts ?? []).filter(one => one.id !== asked.id);
+          fortPlans.snapshot?.delete(asked.id);
+          if (fortPlans.open === asked.id) fortPlans.open = null;
+        }
         fortAssignments = await loadFortAssignments().catch(() => fortAssignments);
         fortSaveProblem = '';
         draw();
@@ -1668,7 +1675,11 @@ function fortressSeasonMarkup(): string {
             alliances: fortPlans.showsPlaces ? PLACE_ALLIANCES
               : [...alliances, ...PLACE_ALLIANCES.filter(one => one.id.startsWith('@EXTRA'))],
             brush: '', openPlace: view.fortressOpenPlace }
-        : null,
+        // Planning with no draft open edits the published season itself, every phase (her, 16 Dec 22:40: "why can't I
+        // edit phase 1"): a pick saves straight to the season.
+        : fortPlans.planning && plansForts(person)
+          ? { season: shown, style: 'chips', alliances, brush: '', openPlace: view.fortressOpenPlace }
+          : null,
       places: open ? planPlaces(places, [...MAIN_PLACES, ...EXTRA_PLACES], ours) : ''
     }) + fortProblemLine() + fortPlansAsk();
   }
@@ -3987,7 +3998,7 @@ function handleClicks(event: MouseEvent): void {
   if (fortTap) {
     const placeText = fortTap.dataset.fortTap as string;
     // A draft being edited picks with dropdowns (her pick, 7 Dec); the older editing keeps its own style.
-    const dropdowns = fortPlans.planning && openFortDraft() !== null && onComputer();
+    const dropdowns = fortPlans.planning && onComputer();
     if (view.fortressPickStyle === 'paint' && !dropdowns) {
       if (view.fortressBrush) saveFortChoice(placeText, view.fortressBrush);
     } else {
