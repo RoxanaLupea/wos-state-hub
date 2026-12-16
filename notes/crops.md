@@ -344,3 +344,9 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
 - items/frost-dragon-march-skin.png: her Frost Dragon march skin (16 Dec, from WOS Wiki, 128x128, already transparent, no cut needed). Original: screenshots branch her-pictures/frostdragon-tyrant/tyrant-frost-dragon-march-skin.png.
 - items/dragon-dominion-profile-skin.png: her Dragon Dominion profile skin (16 Dec, from WOS Wiki, 128x128, with the game's orange item frame, used as sent). Original: screenshots branch her-pictures/frostdragon-tyrant/tyrant-dragon-dominion-profile-skin.png.
 - items/dragonhold-city-skin.png, frostwing-avatar-frame.png, frostwing-nameplate.png: her Tyrant pictures from WOS Wiki (16 Dec, 128x128, transparent, used as sent). Her Winter Watcher is the same picture as items/winter-watcher-skin.png (kept; hers is 128 instead of 107). Originals: screenshots branch her-pictures/frostdragon-tyrant/tyrant-*.png.
+- 16 Dec, cut by Claude from her Tyrant screenshots (she allowed it for the clean ones, no text over them), rembg + edge clean-up,
+  256x256: frostdragon-tyrant/titles/tyrant-title, bloodwyrm-emissary, firebreather-vanguard, scaled-guardian,
+  dragontooth-governor (.webp; from tyrant/2026-12-15-11..15); items/marshals-commendation, generals-commendation,
+  warriors-commendation (2026-12-15-19, upscaled from ~104 px, soft); items/silver-trophy, bronze-trophy (2026-12-15-26).
+  Not cut: Triumph of Tyrant (its wings don't separate from the tile), the Frostwing Phantom, Serpent Sanctuary and
+  Dragon Pagoda (text over them).
