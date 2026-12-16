@@ -5,7 +5,7 @@ export interface Alliance {
   name: string;
   tag: string;
   mainAllianceId: string | null;
-  // An alliance in a main alliance's family that is not its academy (GAL, connected to DVL; her, 15 Dec).
+  // The alliance this one takes forts for: its rewards count for that one (COW and KOT for TOP, GAL and FG1 for DVL).
   connectedToId?: string | null;
   // One of the state's main alliances (Roxanne, 9 Dec: "Main are first 4"): its card shows every event time, a dash
   // where none is set yet.

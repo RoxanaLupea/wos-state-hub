@@ -214,3 +214,10 @@ Mistakes: 50
 - 16 Dec 19:32: drew strongholds as big as fortresses; sized only the fortress from her frames and gave the stronghold the same size without checking it in her screenshots.
 - 16 Dec 19:33: she said forts look too big; I shrank the strongholds instead of the fortresses.
 - 16 Dec 20:46: publishing a fort plan kept the played phases (only phase 8 written); and I limited the fort choices by leaving date and asked her when FUN left, instead of offering every alliance.
+- 16 Dec 21:38: sent her fort choices whose first two rows stuck out of the pop-up; I didn't check the picture before sending.
+- 16 Dec 21:44: asked for the alliances yes buried at the end of long replies; she didn't see it. Ask alone, plainly.
+- 16 Dec 21:45: wrote her alliance "cow" as COW; tags are written exactly as she types them.
+- 16 Dec 21:49: took her "scratch it" (the leads set so far) as dropping lead/junior lead, which she had asked for on 8 Dec.
+- 16 Dec 21:51: the Leads remove cross deleted at once, no question; every remove asks first.
+- 16 Dec 22:02: built the Leads page my own way (big boxes, tags, round pictures, role words, a box that never cleared) instead of as the site adds people (Tyrant Add player).
+- 16 Dec 22:11: added a "moves for buffs" switch she never asked for, guessing instead of asking what selecting leads means.
