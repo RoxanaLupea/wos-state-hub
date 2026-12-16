@@ -232,3 +232,6 @@ Follows the standards; this file holds what is particular to Fortress.
   only thing you are allowed to touch ... is the distance between phases"; 23:45 "Make it fit in 11 columns"): the
   season on 11 of the main area's 12 columns, every tag and tile its own size, the space between phases a quarter less;
   the side on 12-16. The planning bar takes a second line only when it does not fit.
+- Planning's side order (her, 16 Dec 23:49): the lines on top, then the Fort and SH totals, the places, the SvS ranking
+  "the last thing on the page". The places are a panel too, with small boxes ("the alliances really do not need to be
+  that big"), each name right beside its box and the columns further apart than that.
