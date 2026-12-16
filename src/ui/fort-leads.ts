@@ -1,5 +1,5 @@
-// Fortress › Leads (her, 16 Dec): which leads of each alliance move for the buffs. Seen only by R4s (and admins);
-// each alliance's R4s keep their own alliance's list. No main or junior lead: a lead is a lead.
+// Fortress › Leads (her, 16 Dec): which leads of each main alliance move for the buffs, each a lead (castle, takes 2)
+// or a junior lead (turret, takes 1). Seen only by R4s (and admins); each alliance's R4s keep their own list.
 import type { Alliance } from '../data/alliances.ts';
 import type { RallyLead } from '../data/forts.ts';
 import { allianceGroups, inAllianceOrder } from '../data/alliances.ts';
@@ -28,11 +28,20 @@ class AllianceLeadsCard {
   constructor(private alliance: Alliance, private leads: RallyLead[], private editable: boolean,
     private pictureOf: (id: string) => string | null) {}
 
+  // Lead or junior lead, as words: the picked one lit; an R4 changes it with a tap.
+  private tierWords(lead: RallyLead): string {
+    const word = (tier: string, label: string) => this.editable
+      ? `<button type="button" class="pick-word${lead.tier === tier ? ' on' : ''}" data-lead-tier="${lead.id}|${tier}"` +
+        ` aria-pressed="${lead.tier === tier}">${label}</button>`
+      : lead.tier === tier ? `<span class="pick-word on">${label}</span>` : '';
+    return `<span class="pick-words fl-tier">${word('castle', 'Lead')}${word('turret', 'Junior lead')}</span>`;
+  }
+
   private leadRow(lead: RallyLead): string {
     const remove = this.editable
       ? `<button type="button" class="quiet-word remove" data-lead-remove="${lead.id}" aria-label="Remove">${REMOVE_ICON}</button>` : '';
     return `<li class="fl-lead"><span class="pic">${pictureOf(this.pictureOf(lead.inGameId), lead.inGameName)}</span>` +
-      `<span class="name">${gameName({ name: lead.inGameName, alliance: this.alliance.tag })}</span>${remove}</li>`;
+      `<span class="name">${gameName({ name: lead.inGameName, alliance: this.alliance.tag })}</span>${this.tierWords(lead)}${remove}</li>`;
   }
 
   private addRow(): string {
@@ -41,7 +50,11 @@ class AllianceLeadsCard {
       `<input type="hidden" name="alliance_id" value="${escapeForPage(this.alliance.id)}">` +
       playerSearchField({ key: leadSearchKey(this.alliance.id), shown: null, placeholder: 'Name or in-game ID', label: 'Lead',
         picture: true, formNames: { text: 'in_game_name', id: 'in_game_id', avatar: 'avatar' } }) +
-      `<button type="submit" class="quiet-word confirm" aria-label="Add">${SAVE_ICON}</button></form>`;
+      `<span class="work-field fl-tier-pick"><input type="hidden" name="tier" value="" data-required="Lead or junior lead">` +
+      `<span class="pick-words fl-tier" role="group"><button type="button" class="pick-word" data-pick="castle" aria-pressed="false">Lead</button>` +
+      `<button type="button" class="pick-word" data-pick="turret" aria-pressed="false">Junior lead</button></span></span>` +
+      `<button type="submit" class="quiet-word confirm" aria-label="Add">${SAVE_ICON}</button>` +
+      '<p class="form-message" data-form-message></p></form>';
   }
 
   markup(): string {
@@ -56,7 +69,7 @@ export function fortLeadsPage(options: FortLeadsOptions): string {
   const [, mains] = allianceGroups(inAllianceOrder(options.alliances.filter(one => !one.leftOn)), true);
   const shown = mains.filter(one => options.canEdit(one.id) || options.leads.some(lead => lead.allianceId === one.id));
   const cards = shown.map(alliance => new AllianceLeadsCard(alliance,
-    options.leads.filter(lead => lead.allianceId === alliance.id).sort((one, other) => one.sortOrder - other.sortOrder),
+    options.leads.filter(lead => lead.allianceId === alliance.id).sort((one, other) => Number(other.tier === 'castle') - Number(one.tier === 'castle') || one.sortOrder - other.sortOrder),
     options.canEdit(alliance.id), id => pictureById.get(id) ?? null).markup());
   return `<div class="fl-page">${cards.join('')}</div>`;
 }
