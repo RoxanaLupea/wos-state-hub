@@ -16,7 +16,7 @@ import {
 import { escapeForPage } from './ui/escape.ts';
 import { watchBrokenPictures } from './ui/broken-picture.ts';
 import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES, SHARED_WITH_STATE } from './calendar/fort-season.ts';
-import { placeColour, fortressBoard, leadBuffsCard, planPlaces, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
+import { placeColour, placePick, fortressBoard, leadBuffsCard, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
 import { CANCEL_ICON, SAVE_ICON, privateChoice } from './ui/battle-common.ts';
 import { fortLeadsPage, LEADS_ADD_SEARCH } from './ui/fort-leads.ts';
 import {
@@ -1310,13 +1310,13 @@ function colourPlaces(places: Record<string, string>): void {
 // Which of our alliances each place is: the plan's own choice, else the site's order for the main places; an academy
 // place is its main place's academy; an extra is whatever was picked for it, or nobody.
 function resolvedPlaces(draft: FortDraft | null): Record<string, string> {
-  // 1ST to 4TH follow the SvS prep ranking of the season planned, so they swap when it changes (her, 17 Dec 00:15-00:16);
-  // a place picked by hand in the plan still wins.
+  // 1ST to 4TH follow the SvS prep ranking of the season planned, so they swap when it changes (her, 17 Dec 00:15-00:16).
+  // Since 17 Dec 00:19 the ranking alone decides them: the ranking's table holds only the academies' and extras' choices.
   const ranked = prepRankedMainIds();
   const mains = inAllianceOrder(alliancesStillHere(alliances)).filter(one => one.isMain)
     .sort((left, right) => rankOf(ranked, left.id) - rankOf(ranked, right.id));
   const resolved: Record<string, string> = {};
-  MAIN_PLACES.forEach((name, index) => { resolved[name] = draft?.places[name] ?? mains[index]?.id ?? ''; });
+  MAIN_PLACES.forEach((name, index) => { resolved[name] = mains[index]?.id ?? ''; });
   for (const name of MAIN_PLACES) {
     // An academy place: the one picked for it (her, 16 Dec 22:21: "let me set 1st"), else its main place's academy.
     const academy = inAllianceOrder(alliancesStillHere(alliances)).filter(one => one.mainAllianceId === resolved[name])[0];
@@ -1337,7 +1337,8 @@ function prepRankedMainIds(): string[] {
   const season = fortPlans.season ?? fortPlaceOf(playedFortBattleDay()).season;
   const firstDay = fortBattleDayOf(season, 1);
   if (firstDay === null) return [];
-  return seasonPrepOrder(rowsOf('results'), rowsOf('result_details'), alliances, fortPlaceOf(firstDay).seasonStart);
+  return seasonPrepOrder(rowsOf('results'), rowsOf('result_details'), inAllianceOrder(alliancesStillHere(alliances)),
+    fortPlaceOf(firstDay).seasonStart);
 }
 
 // While the plan shows its places, an alliance that stands at one reads as that place: DVL as 1ST, its academy as
@@ -1383,13 +1384,13 @@ function fortPlansBar(current: number): string {
   const seasonButton = (season: number) => `<button type="button" aria-pressed="${fortPlans.season === season}"` +
     (fortPlans.season === season ? '' : ` data-fort-plan="season|${season}"`) + `>${season === current ? 'Current' : 'Next'}</button>`;
   // How the plan is seen, next to the season: places or our tags (her, 8 Dec: "it should be an option right next to the
-  // season ... let us pick how we plan").
+  // season ... let us pick how we plan"), named Rank and Tag (her, 17 Dec 00:19).
   const showButton = (word: string, places: boolean) => `<button type="button" aria-pressed="${fortPlans.showsPlaces === places}"` +
     (fortPlans.showsPlaces === places ? '' : ` data-fort-places-show="${places ? 'places' : 'tags'}"`) + `>${escapeForPage(word)}</button>`;
   return '<div class="bt-drafts"><div class="segmented time-switch prediction-pair fp-season-pick" role="group" aria-label="Season planned">' +
     seasonButton(current) + seasonButton(current + 1) + '</div>' +
     '<div class="segmented time-switch prediction-pair fp-season-pick" role="group" aria-label="Plan with">' +
-    showButton('1ST', true) + showButton('TAG', false) + '</div>' + fortDraftsPick() + fortDraftActs() + '<div class="bt-draft-acts">' +
+    showButton('Rank', true) + showButton('Tag', false) + '</div>' + fortDraftsPick() + fortDraftActs() + '<div class="bt-draft-acts">' +
     `<button type="button" class="quiet-word cancel" data-fort-plan="cancel|">${CANCEL_ICON}<span class="words">Cancel</span></button>` +
     `<button type="button" class="quiet-word confirm" data-fort-plan="save|">${SAVE_ICON}<span class="words">Save</span></button></div></div>`;
 }
@@ -1664,7 +1665,8 @@ function fortressSeasonMarkup(): string {
     seasonNumber: place.season, seasonStart: place.seasonStart, assignments,
     playedPhase: played.season === place.season ? played.phase : null,
     pencil: fortressPencil(), editing: fortressInPlace(place.season), showsAlliances,
-    prepRanking: seasonPrepRankingMarkup(rowsOf('results'), rowsOf('result_details'), alliances, place.seasonStart),
+    prepRanking: seasonPrepRankingMarkup(rowsOf('results'), rowsOf('result_details'), inAllianceOrder(alliancesStillHere(alliances)),
+      place.seasonStart),
     // The season as lines, last when not planning (her, 16 Dec 23:57: "forts, strongholds, prep points, and then the
     // thing at the top"), coloured by the site's order of the main alliances.
     showsLines: showsAlliances,
@@ -1701,7 +1703,10 @@ function fortressSeasonMarkup(): string {
     return seasonSteps(seasonPlanPage({
       ...options, seasonNumber: shown, seasonStart, pencil: fortPlansBar(current),
       // The SvS ranking of the season planned, not of the one on screen.
-      prepRanking: seasonPrepRankingMarkup(rowsOf('results'), rowsOf('result_details'), alliances, seasonStart),
+      // With a draft open, each rank's row also picks its academy and its extra (her, 17 Dec 00:19).
+      prepRanking: seasonPrepRankingMarkup(rowsOf('results'), rowsOf('result_details'), inAllianceOrder(alliancesStillHere(alliances)),
+        seasonStart, open ? rank => placePick(MAIN_PLACES[rank].toLowerCase(), places, ours) + placePick(EXTRA_PLACES[rank], places, ours)
+          : undefined),
       playedPhase: played.season === shown ? played.phase : null,
       showsAlliances: !seesAsGuest(person) && !limitedView() && (Boolean(open) || fortAssignments.some(one => one.season === shown)),
       assignments: open ? draftAssignments(open, shown)
@@ -1720,7 +1725,7 @@ function fortressSeasonMarkup(): string {
         : fortPlans.planning && plansForts(person)
           ? { season: shown, style: 'chips', alliances, brush: '', openPlace: view.fortressOpenPlace }
           : null,
-      places: open ? planPlaces(places, PLACE_NAMES, ours) : '',
+      places: '',
       // While planning, the lines of what is planned, first (her, 16 Dec 23:49).
       showsLines: true,
       linesFirst: fortPlans.planning,
