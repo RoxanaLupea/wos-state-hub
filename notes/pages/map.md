@@ -352,3 +352,12 @@ Game rules and her plan for the maps.
 - Banners: placing keeps going, one after another, until a right click; only banners (her, 16 Dec 15:18).
 - A banner is not needed when removing it would change no tile's alliance; such banners are marked (her, 16 Dec 15:25).
 - X and Y place everything, and move the selected element (her, 16 Dec 15:28-15:29). Ctrl+Z puts the last moved item back where it was (her, 16 Dec 15:30).
+- The bottom X Y bar is the game's navigation: it goes to a tile and shows where the map is; never empty: the selected
+  object's tile, or the tile at the bottom middle of the map (her, 16 Dec 15:40, 16:03).
+- Placing has its own placer: alliance first (the forts' choices, tags, and a box for a new alliance), then X, Enter,
+  Y, Enter, Enter to place, like the Tyrant map's input. The side bar is a toolbar: the element's button changes into
+  the placer and the bar resizes; it can also sit under Now/Plan (her, 16 Dec 15:54-16:15).
+- Banners, HQs, bear traps and facilities belong to alliances (her, 16 Dec 15:54, 16:08). No HQ on Fertile Land; the HQ
+  zone follows the area; a Tundra HQ can also go in the Icefield, offered only while the alliance has no Tundra HQ.
+- Tapping another tile selects it (her, 16 Dec 16:03). Drag only what is already selected (her, 16 Dec 16:07).
+- The buildings' labels are in their alliance's colour (her, 16 Dec 16:05).

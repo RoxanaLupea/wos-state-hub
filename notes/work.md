@@ -40,6 +40,13 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   15:25-15:30 her, built: banners not needed (removing one changes no tile's alliance) get an amber mark on the ground
   and "not needed" in their tooltip (look is Claude's, shown to her); X Y + Enter places the chosen element (banners again
   and again, X ready) or moves the selected element there, the map going to the tile; Ctrl+Z puts the last moved item back.
+  15:40-16:16 her, built (5e06e77..): the bottom bar is navigation only, never empty (selected object, else the bottom
+  middle tile); a placer: the element's button in the side bar grows (bar two columns wide, a toolbar) into the forts'
+  alliance choices + "New tag" box (admins add an approved alliance) then X, Enter, Y, Enter (map goes there, ghost),
+  Enter places; can sit under Now/Plan instead (⇄). Banners, HQs, traps, facilities take an alliance; HQ zone from the
+  area, saved as hq:<zone>, in the Icefield a Tundra choice while the alliance has none, none on Fertile Land. Tapping
+  another tile selects it; drag only an already selected element; building labels in alliance colour; side buttons
+  lighter. Asked her: what "we're missing cities" means.
   12:36 her: every object is selected the same way with the same animation; her frames are moments of it. Built so:
   one ring and line beat for all, each comparison stopped at its frame's moment.
 - Waits on her: mountain and lake pictures; slider numbers for the other elements; yes or no on a tag column in
