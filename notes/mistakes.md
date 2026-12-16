@@ -212,3 +212,4 @@ Mistakes: 50
 - 16 Dec 16:20: a banner was saved five times on X:728 Y:478 (placing ran five times before the first save came back); extras deleted 18:54, placing now one at a time, and the database refuses a taken tile.
 - 16 Dec 19:25: sent her a collage of zoom steps; she wants every picture sent on its own, never collages.
 - 16 Dec 19:32: drew strongholds as big as fortresses; sized only the fortress from her frames and gave the stronghold the same size without checking it in her screenshots.
+- 16 Dec 19:33: she said forts look too big; I shrank the strongholds instead of the fortresses.
