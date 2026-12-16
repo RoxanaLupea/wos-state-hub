@@ -32,7 +32,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   14:07 her, built on the preview: the Hive map draws elements and cities with the map objects (game look, tile shape
   the game's 1.41, territory always shown, hover/selected/placing marks); X and Y in a small bar at the bottom of the
   map; slider and "Move to" removed (elements move by dragging); opens where the screen holds the most players; City
-  has a skin field for the castle skins to come. Cities kept at her 0.3.
+  has a skin field for the castle skins to come. Cities kept at her 0.3. 14:40 her: could not select, banners showed no
+  territory: tapping another element or city now selects it; dead banners (dvl's two, no dvl HQ placed) show grey.
   12:36 her: every object is selected the same way with the same animation; her frames are moments of it. Built so:
   one ring and line beat for all, each comparison stopped at its frame's moment.
 - Waits on her: mountain and lake pictures; slider numbers for the other elements; yes or no on a tag column in
