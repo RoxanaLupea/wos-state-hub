@@ -1234,11 +1234,7 @@ function draftAssignments(draft: FortDraft, season: number): FortAssignment[] {
   }).filter(one => one.allianceId);
 }
 
-// The first phase of a season that publishing may still change: the phases already played stay.
-function firstOpenPhase(season: number): number {
-  const played = fortPlaceOf(playedFortBattleDay());
-  return season < played.season ? FORT_PHASES + 1 : season > played.season ? 1 : played.phase;
-}
+// Publishing writes the whole season, every phase (her, 16 Dec: "you publish it fully").
 
 // The title row's controls: Edit alone when not planning; while planning everything sits on this one row, so the
 // table stays where it is when only viewed (Roxanne, 9 Dec: "can't we do all of that on only one row"): the season
@@ -1377,7 +1373,7 @@ function fortPlansClick(target: HTMLElement): boolean {
     if (answer.dataset.fortAsk === 'yes' && asked.action === 'publish' && season !== null) {
       const draft = fortPlans.drafts?.find(one => one.id === asked.id);
       const places = draft ? resolvedPlaces(draft) : {};
-      setFortDraftPlaces(asked.id, places).then(() => publishFortDraft(asked.id, season, firstOpenPhase(season))).then(async () => {
+      setFortDraftPlaces(asked.id, places).then(() => publishFortDraft(asked.id, season, 1)).then(async () => {
         fortAssignments = await loadFortAssignments().catch(() => fortAssignments);
         fortSaveProblem = '';
         draw();
