@@ -239,3 +239,6 @@ Follows the standards; this file holds what is particular to Fortress.
   tall; "the tags for first and all of that will match those colors": every place (1ST, 1st, EX1 ...) takes its
   family's colour (fortress.ts placeColour, the academy and extra fainter), and each line is drawn in the colour of
   its holder's tag (tagColour), so with alliances shown the lines take the alliances' own colours.
+- 17 Dec 00:09, her: picking a different holder for a fort resets who it counts for ("Once I pick a different thing like
+  EX1 or EX2 ... the counts for should reset ... that shouldn't stick"); picking the same holder keeps it. In drafts and
+  in the published season alike.
