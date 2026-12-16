@@ -229,12 +229,12 @@ export abstract class AreaObject extends MapObject {
   // Its own square of area, as the game draws a banner's (zoomed out each banner's square shows as its own diamond).
   areaSquare(): { x: number; y: number; size: number } { const reach = this.reach(); return { x: this.x - reach, y: this.y - reach, size: this.size + reach * 2 }; }
 
-  // Territory is drawn once per alliance by the map (MapGrid.territoryMarkup), so overlapping squares make one area;
-  // a banner or an HQ being placed adds its own square, a little more intense (her, 15 Dec 20:40). Selected, the game
-  // shows only the mark (its video, 9 and 33 s).
+  // Territory is drawn once per alliance by the map (MapGrid.territoryMarkup), so overlapping squares make one area.
+  // A banner or an HQ adds its own square when selected, with the dotted border (her, 16 Dec 12:45: "a selected
+  // object that gives territory has the dotted border"), or when being placed, a little more intense (15 Dec 20:40).
   override areaMarkup(state: State, zoom: Zoom, colourOf: (owner?: string) => string): string {
     if (this.reach() === 0) return '';
-    if (this.effect === 'territory' && state !== 'placingFits' && state !== 'placingBlocked') return '';
+    if (this.effect === 'territory' && state !== 'selected' && state !== 'placingFits' && state !== 'placingBlocked') return '';
     return new AreaLook(this.effect, colourOf(this.owner), this.areaTiles(), [this.areaSquare()], zoom, state).markup();
   }
 }
@@ -581,6 +581,17 @@ export class AreaLook {
     return `<path d="${path}" fill="none" stroke="${this.colour}" stroke-opacity="${strength}" stroke-width="${screenPixels(phonePixels)}" stroke-linejoin="miter" ${LINE}/>`;
   }
 
+  // A selected banner's or HQ's own square, as the game's (yellow, 36 s; blue, 9 s): its colour laid faintly over it
+  // (16%) and a row of dashes just inside its edge, 8 px thick, 30 px long with 12.5 px gaps, in the alliance's colour,
+  // growing and shrinking with the map like the band.
+  private dotted(one: { x: number; y: number; size: number }): string {
+    const square = pathOf([[[one.x, one.y], [one.x + one.size, one.y], [one.x + one.size, one.y + one.size], [one.x, one.y + one.size]]]);
+    const inset = scaledDiamond(one.x, one.y, one.size, 1 - gamePixels(6.5) / perpendicular(one.size));
+    return `<path d="${square}" fill="${this.colour}" fill-opacity="0.16"/>` +
+      `<polygon points="${inset}" fill="none" stroke="${this.colour}" stroke-width="${gamePixels(8).toFixed(3)}"` +
+      ` stroke-dasharray="${gamePixels(30).toFixed(3)} ${gamePixels(12.5).toFixed(3)}" stroke-linejoin="miter"/>`;
+  }
+
   markup(): string {
     const { colour, state } = this;
     if (!this.tiles.length && !this.squares.length) return '';
@@ -593,6 +604,8 @@ export class AreaLook {
     } else if (this.effect === 'buff') {
       body = `<path d="${path}" fill="${colour}" fill-opacity="${0.1 + lift}"/>` +
         `<path d="${path}" fill="none" stroke="${colour}" stroke-opacity="0.8" stroke-width="${screenPixels(4)}" stroke-dasharray="4 3" ${LINE}/>`;
+    } else if (this.effect === 'territory' && state === 'selected') {
+      body = this.squares.map(one => this.dotted(one)).join('');
     } else if (this.zoom === 'far') {
       body = this.squares.map(one => {
         const square = pathOf([[[one.x, one.y], [one.x + one.size, one.y], [one.x + one.size, one.y + one.size], [one.x, one.y + one.size]]]);

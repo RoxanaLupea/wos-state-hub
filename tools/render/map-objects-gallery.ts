@@ -153,10 +153,11 @@ const compares: Compare[] = [
   // to cut the same piece out of it.
   { title: 'Selected city moving', frame: 'tenth-09.jpg', frameWidth: 760, centreX: 398, centreY: 469, tile: 253, across: 3.2, up: 5.2,
     ground: 'rgb(179,186,214)', time: 0, objects: [{ object: new City('p', 'City', 100, 100, 'gal', PICTURES['castle-other']), state: 'selected' }], centre: { x: 101, y: 101 } },
-  // Territory zoomed in: the yellow alliance's top corner and the purple alliance's bottom corner, where they meet.
+  // Territory zoomed in: the yellow alliance's top corner and the purple alliance's bottom corner, where they meet; the
+  // yellow HQ is selected (her frame 33 just before), so its square has the dotted border.
   { title: 'Territory zoomed in', frame: 'full-second-36-territory-zoomed-in.jpg', frameWidth: 1080, centreX: 360, centreY: 1210, tile: 265, across: 2.7, up: 3.4,
     ground: 'rgb(217,219,240)', time: 0, centre: { x: 115, y: 114 }, objects: [
-      { object: new Territory('hq', 106, 106, 'other', PICTURES.hq, 'tundra'), state: 'onMap' },
+      { object: new Territory('hq', 106, 106, 'other', PICTURES.hq, 'tundra'), state: 'selected' },
       { object: new Territory('hq', 121, 120, 'gal', PICTURES.hq, 'tundra'), state: 'onMap' }] },
   // Zoomed out: the yellow alliance's HQ square, its left corner.
   { title: 'Territory zoomed out', frame: 'full-second-26-territory-zoomed-out.jpg', frameWidth: 1080, centreX: 330, centreY: 1000, tile: 31.3, across: 20, up: 24,
