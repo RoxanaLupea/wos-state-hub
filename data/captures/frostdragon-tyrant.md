@@ -336,3 +336,4 @@ Differences from the game: WoSTools gives Rearmament 54 h (game 55 h); mobi.gg g
 - Tyrant's Gift: "A special feast that may be held only by the State's Frostdragon Tyrant". "Countdown to
   Pre-Registrations 4d 16:28:21" (time of the screenshot not shown). Preview Rewards: Mythic General Hero Shard, the
   grey chest with cards (items/svs-hero-chest.png, name not shown), Chief Gear Material Chest.
+- Her, 16 Dec 12:04 (EET): the third Tyrant skin (the snowy one) is a teleportation skin, the Frosting Phantom.
