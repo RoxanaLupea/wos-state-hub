@@ -206,6 +206,7 @@ Follows the standards; this file holds what is particular to Fortress.
 - 16 Dec 20:53: the installed app can't be reloaded; coming back to it after 15 s reads the forts again (preview).
 
 ## Leads (her, 16 Dec 21:36-21:41)
-- Fortress › Leads, after Season, seen only by R4s (alliance managers) and admins: each alliance keeps its own leads
+- Fortress › Leads, after Season, seen only by R4s (alliance managers) and admins: the main alliances only (her: "only
+  main alliances ffs"), each keeps its own leads
   who move for buffs. No main or junior lead any more ("scratch it"). Built on the preview; R4s can save only once
   the database lets them (rally_leads is state managers only): waits on her yes.
