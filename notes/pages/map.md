@@ -374,5 +374,6 @@ Game rules and her plan for the maps.
 - Far out (a tile under 8 pixels) territory is one even colour, no border or squares (her, 16 Dec 17:08).
 - Only the viewer's own alliance is blue; academies and connected alliances keep their own colour: dvl is not DVL
   (her, 16 Dec 17:13). SCT's colour: magenta #D63AAF, picked to differ from the others (her ask, 16 Dec 17:09).
-- Fortress and Stronghold are in the toolbar to place, 6x6, on every view (her, 16 Dec 17:10).
+- Fortress and Stronghold are in the toolbar to place, 6x6, on every view (her, 16 Dec 17:10), under one Forts button (17:18).
+- Far-out territory stays see-through, not solid (her, 16 Dec 17:17).
 
