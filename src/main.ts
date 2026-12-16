@@ -4561,7 +4561,11 @@ function lineUpKeys(event: KeyboardEvent): void {
   if (event.key === 'Enter' && event.target instanceof HTMLElement && event.target.matches('[data-player-search-input]')) {
     const box = event.target.closest<HTMLElement>(`[data-player-search="${ANSWER_FOR_SEARCH}"], [data-player-search="${TYRANT_ADD_SEARCH}"]`);
     const first = box?.querySelector<HTMLElement>('.ps-list:not([hidden]) .ps-option');
-    if (first) { event.preventDefault(); event.stopImmediatePropagation(); first.click(); }
+    if (first) { event.preventDefault(); event.stopImmediatePropagation(); first.click(); return; }
+    // With the player picked, a second Enter in Add player adds him to the alliance and role lit (her, 16 Dec 13:18).
+    const add = box?.dataset.playerSearch === TYRANT_ADD_SEARCH && playerSearchChoice(TYRANT_ADD_SEARCH)
+      ? box.closest('.add-panel')?.querySelector<HTMLElement>('[data-tyrant^="addconfirm|"]') : null;
+    if (add) { event.preventDefault(); event.stopImmediatePropagation(); add.click(); }
     return;
   }
   if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
@@ -5007,7 +5011,8 @@ function addPlayerPanel(run: NonNullable<ReturnType<typeof tyrantRun>>): string 
   const lists = inAllianceOrder(run.rosters, roster => allianceById(String(roster.alliance_id)) ??
     { id: String(roster.alliance_id), tag: String(roster.alliance_id), sortOrder: 999, isMain: false, isStateAlliance: false, mainAllianceId: null } as Alliance);
   const defaultRosterId = String(run.rosters.find(one => one.alliance_id === 'ice')?.id ?? lists[0]?.id ?? '');
-  const rosterId = workChoices.get('tyrant-add-ally') || defaultRosterId;
+  const lastRosterId = workChoices.get('tyrant-add-ally') ?? '';
+  const rosterId = run.rosters.some(one => String(one.id) === lastRosterId) ? lastRosterId : defaultRosterId;
   const role = workChoices.get('tyrant-add-role') || 'joiner';
   const pick = (words: string, on: boolean, action: string) =>
     `<button type="button" class="tr-pick${on ? ' on' : ''}" aria-pressed="${on}" data-tyrant="${escapeForPage(action)}">${escapeForPage(words)}</button>`;
@@ -5021,10 +5026,9 @@ function addPlayerPanel(run: NonNullable<ReturnType<typeof tyrantRun>>): string 
     `<button type="button" class="edit-button" data-tyrant="addconfirm|${escapeForPage(rosterId)}|${role}"><span><span class="words">Add</span></span></button></span></div>`;
 }
 
+// The alliance and role picked stay for the next player added (her, 16 Dec 13:18: "they stay the same as the last one").
 function closeAddPlayer(): void {
   workChoices.delete('tyrant-add-player');
-  workChoices.delete('tyrant-add-ally');
-  workChoices.delete('tyrant-add-role');
   workChoices.delete('tyrant-add-note');
   forgetPlayerSearch(TYRANT_ADD_SEARCH);
 }
