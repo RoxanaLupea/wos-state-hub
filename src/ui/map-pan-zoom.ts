@@ -9,7 +9,8 @@
 interface View { x: number; y: number; width: number; height: number }
 // A first view given by how close it is rather than how much it shows: its middle, and how many map units one screen
 // pixel is; it becomes a view once the map's box has a size (the Hive map opens at a tile size, her, 16 Dec 14:02).
-interface CloseView { middleX: number; middleY: number; unitsPerPixel: number }
+// bestMiddle: where to put the middle once the screen's size is known (the Hive map: where the most players fit).
+interface CloseView { middleX: number; middleY: number; unitsPerPixel: number; bestMiddle?: (width: number, height: number) => [number, number] }
 const closeViews = new Map<string, CloseView>();
 
 const MOST_ZOOM = 4;
@@ -89,7 +90,8 @@ export function applyMapViews(): void {
     const close = closeViews.get(key);
     if (base && close && !views.has(key) && map.clientWidth && map.clientHeight) {
       const width = map.clientWidth * close.unitsPerPixel, height = map.clientHeight * close.unitsPerPixel;
-      views.set(key, { x: close.middleX - width / 2, y: close.middleY - height / 2, width, height });
+      const [middleX, middleY] = close.bestMiddle ? close.bestMiddle(width, height) : [close.middleX, close.middleY];
+      views.set(key, { x: middleX - width / 2, y: middleY - height / 2, width, height });
       closeViews.delete(key);
     }
     const view = views.get(key);

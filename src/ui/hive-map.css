@@ -72,11 +72,9 @@
 .hm-selected-item img { width: 2.75rem; height: 2.75rem; object-fit: contain; }
 .hm-problem { margin: 0; font-size: 0.8125rem; color: #F2A0A0; }
 /* Territory keeps its tiles visible: very thin lines, not one flat colour (her, 16:51). */
-.hm-territory { fill: var(--tag-colour); fill-opacity: 0.16; stroke: #FFFFFF; stroke-opacity: 0.13; stroke-width: 0.015; pointer-events: none; }
 .hm-placed { cursor: pointer; }
 .hive-page.placing .hm-map { cursor: crosshair; }
 /* Where no one can teleport (her, 15 Dec 14:58: dark grey), as the castle's ground on the castle map. */
-.hm-no-teleport { fill: rgba(16, 18, 32, 0.42); pointer-events: none; }
 .hm-red-zone { fill: rgba(158, 34, 44, 0.30); pointer-events: none; }
 .hm-red-glow { fill: none; stroke: rgba(214, 40, 48, 0.55); stroke-width: 3; pointer-events: none; }
 .hm-red-edge { fill: none; stroke: #C8252E; stroke-width: 0.14; pointer-events: none; }
@@ -136,13 +134,6 @@
 .hm-type { width: 100%; margin-top: 0.25rem; padding: 0.25rem; border-radius: 0.375rem; border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(10, 14, 26, 0.6); color: var(--text); font: inherit; font-size: 0.75rem; }
 /* Chosen and hovered tiles as the game marks them (her, 16:30); the hover white (her, 16:35: "i liked the white"). */
-.hm-glow { pointer-events: none; }
-.hm-glow-fill { fill: rgba(126, 196, 255, 0.12); }
-.hm-glow-edge { fill: none; stroke: #D2EEFF; stroke-width: 0.13; stroke-linejoin: miter; }
-.hm-glow-outer { fill: none; stroke: rgba(154, 212, 255, 0.8); stroke-width: 0.06; stroke-linejoin: miter; }
-.hm-glow.hover .hm-glow-fill { fill: rgba(225, 230, 242, 0.20); }
-.hm-glow.hover .hm-glow-edge { stroke: rgba(240, 244, 252, 0.75); stroke-width: 0.05; stroke-linejoin: round; }
-.hm-glow.hover .hm-glow-outer { stroke: rgba(240, 244, 252, 0.3); }
 
 /* The tiles a bear trap takes, under its picture (her, 17:15). */
 .hm-footprint { fill: var(--tag-colour, #9AD4FF); fill-opacity: 0.25; stroke: var(--tag-colour, #9AD4FF); stroke-width: 0.06; pointer-events: none; }
@@ -155,18 +146,11 @@
 
 /* A territory's edge, as in the game: a dotted line (17:37, 17:49), each tile's side starting and ending on a dash so
    the corners always meet (17:46). */
-.hm-territory-edge { stroke: var(--tag-colour); stroke-opacity: 1; stroke-width: 0.06; stroke-dasharray: 0.19 0.178; stroke-linecap: butt; pointer-events: none; }
 
 /* X and Y on one line in the site's text boxes (her, 19:07: "one next to each other", no up/down arrows). */
-.hm-coordinates { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.375rem; }
-.hm-coordinates-what { flex-basis: 100%; font-size: 0.75rem; color: var(--text-faint); }
-@media (max-width: 999px) { .hm-coordinates-what { flex-basis: auto; } }
-.hm-coordinates .text-input { flex: 1 1 0; width: auto; min-width: 0; max-width: 5rem; min-height: 2rem; padding: 0 0.25rem; font-size: 0.8125rem; text-align: center; }
-.hm-selected-item small { font-weight: 600; color: var(--text-faint); }
+@media (max-width: 999px) { .hm-selected-item small { font-weight: 600; color: var(--text-faint); }
 .hm-text-button { border: 0; background: none; padding: 0.125rem 0; color: var(--text); font: inherit; font-size: 0.8125rem; font-weight: 700; text-align: left; cursor: pointer; }
 .hm-text-button:hover { color: var(--section); }
-/* What is selected: its ground in light blue with a crisp edge, under its picture (19:07). */
-.hm-selected-ground { fill: rgba(110, 190, 255, 0.38); stroke: #8FD0FF; stroke-width: 0.06; stroke-linejoin: miter; pointer-events: none; }
 /* Whose HQ or trap it is: a small window over the map with a search and the alliances (19:07). */
 .hm-picker { position: absolute; z-index: 4; top: 0.75rem; left: 50%; transform: translateX(-50%); width: min(18rem, calc(100% - 1.5rem));
   max-height: calc(100% - 1.5rem); display: flex; flex-direction: column; gap: 0.5rem; padding: 0.75rem; border-radius: 0.875rem;
@@ -179,3 +163,20 @@
 .hm-pick-alliance b { min-width: 2.75rem; }
 .hm-pick-alliance span { color: var(--text-faint); font-size: 0.8125rem; }
 .hm-pick-none { margin: 0; font-size: 0.8125rem; color: var(--text-faint); }
+
+/* The map's objects (map-objects.ts), as the game draws them: zoomed in the territory with its band, zoomed out each
+   square on its own; the map shows the one for how close it is. */
+.hm-map .hm-far { display: none; }
+.hm-map:not(.close-view) .hm-far { display: inline; }
+.hm-map:not(.close-view) .hm-near { display: none; }
+.hm-castle { cursor: pointer; }
+/* The X and Y boxes at the bottom of the map, as the game's coordinates (her, 16 Dec 14:07): a small dark bar in the
+   middle, the state, then X and Y. */
+.hm-coordinates { position: absolute; left: 50%; bottom: 0.625rem; z-index: 3; transform: translateX(-50%); display: flex; align-items: center;
+  gap: 0.5rem; padding: 0.1875rem 0.625rem; border-radius: 999px; background: rgba(10, 14, 26, 0.72); color: var(--text);
+  font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hm-coordinates label { display: flex; align-items: center; gap: 0.25rem; }
+.hm-coordinates input { width: 2.75rem; height: 1.375rem; padding: 0 0.25rem; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 0.375rem;
+  background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; text-align: center; }
+.hm-coordinates input:focus { outline: none; border-color: var(--section); }
+.hm-coordinates-state { color: var(--text-faint); }

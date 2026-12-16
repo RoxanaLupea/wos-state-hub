@@ -73,6 +73,8 @@ export interface Picture {
 }
 const picture = (file: string, baseX: number, baseY: number, baseWidth: number, heightToWidth: number, fit: number): Picture =>
   ({ file: `map/${file}`, baseX, baseY, baseWidth, heightToWidth, fit });
+// No picture yet (a banner of an alliance she has not sent one for).
+export const NO_PICTURE: Picture = { file: '', baseX: 0.5, baseY: 0.5, baseWidth: 1, heightToWidth: 1, fit: 0.5 };
 export const PICTURES: Record<string, Picture> = {
   'banner-dvl-yellow': picture('banner-dvl-yellow', 0.460, 0.854, 0.827, 1.634, 0.372),
   'banner-dvl-red': picture('banner-dvl-red', 0.469, 0.853, 0.831, 1.637, 0.372),
@@ -127,11 +129,15 @@ export abstract class MapObject {
 
   // Where the picture goes, in map units: its base centred on the middle of its tiles, as wide as fit says, the height
   // rising above (her, 16 Dec 01:10: the base, not the whole picture, sits in the squares, never overflowing).
+  // The picture it shows (a city's skin, when it has one).
+  get shownPicture(): Picture { return this.picture; }
+
   pictureBox(): { x: number; y: number; width: number; height: number } {
+    const picture = this.shownPicture;
     const [middleX, middleY] = at(this.x + this.size / 2, this.y + this.size / 2);
-    const fit = this.picture.fit || (this.size - 0.5) / this.size;
-    const width = this.size * TILE_WIDTH * fit / this.picture.baseWidth, height = width * this.picture.heightToWidth;
-    return { x: middleX - this.picture.baseX * width, y: middleY - this.picture.baseY * height, width, height };
+    const fit = picture.fit || (this.size - 0.5) / this.size;
+    const width = this.size * TILE_WIDTH * fit / picture.baseWidth, height = width * picture.heightToWidth;
+    return { x: middleX - picture.baseX * width, y: middleY - picture.baseY * height, width, height };
   }
 
   // Its label on the map, one or two lines, with the alliance's tag: "DVL BT1" and "DVL BT2" for its bear traps,
@@ -173,8 +179,9 @@ export abstract class MapObject {
   areaMarkup(_state: State, _zoom: Zoom, _colourOf: (owner?: string) => string): string { return ''; }
 
   pictureMarkup(): string {
+    if (!this.shownPicture.file) return this.locked ? lockMarkup(this) : '';
     const box = this.pictureBox();
-    return `<image class="mo-picture" href="${imageUrl(this.picture.file)}" x="${box.x.toFixed(3)}" y="${box.y.toFixed(3)}"` +
+    return `<image class="mo-picture" href="${imageUrl(this.shownPicture.file)}" x="${box.x.toFixed(3)}" y="${box.y.toFixed(3)}"` +
       ` width="${box.width.toFixed(3)}" height="${box.height.toFixed(3)}" preserveAspectRatio="none"/>` +
       (this.locked ? lockMarkup(this) : '');
   }
@@ -306,9 +313,13 @@ export class NoPorting extends AreaObject {
 export class City extends AreaObject {
   readonly effect = 'buff';
   globeLevel = 0;
+  // A player's castle skin, to come (her, 16 Dec 14:07: "we'll be able to set castle skins for players too, but
+  // later"): its name, whose picture (PICTURES['castle-skin-<name>']) replaces the plain castle once she sends it.
+  skin = '';
   constructor(readonly playerId: string, readonly name: string, x: number, y: number, owner: string | undefined, picture: Picture) {
     super('city', x, y, 2, picture, owner, false, 'now', true);
   }
+  override get shownPicture(): Picture { return (this.skin && PICTURES[`castle-skin-${this.skin}`]) || this.picture; }
   reach(): number { return this.globeLevel === 0 ? 0 : [2, 2, 4, 4, 4, 6][this.globeLevel - 1]; }
   override canLock(): boolean { return false; }
   override canMove(view: 'now' | 'plan'): boolean { return view === 'plan'; }
