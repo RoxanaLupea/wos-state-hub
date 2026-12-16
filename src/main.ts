@@ -4534,7 +4534,7 @@ let answerForWindow: { look: BattleWindowLook; battleDate: string; day: number }
 function answerForMarkup(look: BattleWindowLook, battleDate: string, day: number): string {
   if (!answersForPlayers(person)) return '';
   answerForWindow = { look, battleDate, day };
-  return `<button type="button" class="edit-button" data-answer-for="open">${ADD_ICON}<span><span class="words">Answer for a player</span></span></button>`;
+  return `<button type="button" class="edit-button" data-answer-for="open">${ADD_ICON}<span><span class="words">Answer for a player</span>${keyHint('H')}</span></button>`;
 }
 
 // The pop-up opens at once with the cursor in the player's box (her, 16 Dec).
@@ -4551,9 +4551,9 @@ function answerForClick(target: HTMLElement): boolean {
 }
 
 // Keyboard shortcuts on the Tyrant Line-up (her, 16 Dec 13:06): Ctrl+P adds a player, Ctrl+A adds an alliance (Cmd on a
-// Mac); never while typing in a box or with a pop-up open, so Ctrl+A still selects the text in a box. Answer for a player
-// waits for its key (Ctrl+T is the browser's new tab, which a page cannot take).
-const LINE_UP_KEYS: Record<string, string> = { p: '[data-tyrant="addplayer"]', a: '[data-tyrant="adding"]' };
+// Mac); Ctrl+H answers for a player (hours; her, 13:09, as Ctrl+T is the browser's new tab). Never while typing in a box
+// or with a pop-up open, so Ctrl+A still selects the text in a box.
+const LINE_UP_KEYS: Record<string, string> = { p: '[data-tyrant="addplayer"]', a: '[data-tyrant="adding"]', h: '[data-answer-for="open"]' };
 function lineUpKeys(event: KeyboardEvent): void {
   if (event.repeat) return;
   const typing = event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable="true"]');
@@ -4565,9 +4565,11 @@ function lineUpKeys(event: KeyboardEvent): void {
     return;
   }
   if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
-  if (typing || document.querySelector('.availability-question') || !document.querySelector('.tr-controls')) return;
+  if (typing || document.querySelector('.availability-question')) return;
+  // Ctrl+H works wherever Answer for a player is (SvS's Attendance too); the others on the Tyrant Line-up.
   const selector = LINE_UP_KEYS[event.key.toLowerCase()];
-  const found = selector ? document.querySelector<HTMLElement>('.tr-controls ' + selector) : null;
+  const found = !selector ? null : event.key.toLowerCase() === 'h' ? document.querySelector<HTMLElement>(selector)
+    : document.querySelector<HTMLElement>('.tr-controls ' + selector);
   if (!found) return;
   event.preventDefault();
   found.click();
