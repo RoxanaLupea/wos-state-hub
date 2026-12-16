@@ -381,18 +381,20 @@ export class MapGrid implements MapIndex {
     const connected = connectedOf(territories);
     for (const one of territories) one.connected = connected.has(one);
     this.owners.clear();
-    holdersOf(territories, connected).forEach((owner, key) => this.owners.set(key, owner));
+    const onRuins = (key: number) => this.noPorting.has(key) && this.noPorting.get(key)?.kind.startsWith('facility') === true;
+    holdersOf(territories, connected, onRuins).forEach((owner, key) => this.owners.set(key, owner));
     // What each territory holds: the tiles of its square that are its alliance's. Squares of one alliance overlap
     // freely and both keep the shared tiles; where two alliances' squares overlap, the tile is the one placed first's, and
     // the other's border goes round it (her, 16 Dec 12:51: "we're doing it when 2 alliances intersect").
-    for (const one of territories) one.held = one.isDead() ? one.areaTiles().filter(tile => !this.owners.has(tileKey(tile.x, tile.y))) : one.areaTiles().filter(tile => this.owners.get(tileKey(tile.x, tile.y)) === one.owner);
+    for (const one of territories) one.held = one.isDead() ? one.areaTiles().filter(tile => !this.owners.has(tileKey(tile.x, tile.y)) && !onRuins(tileKey(tile.x, tile.y)))
+      : one.areaTiles().filter(tile => this.owners.get(tileKey(tile.x, tile.y)) === one.owner);
     // A banner is not needed when the map without it gives every tile to the same alliance as now: its whole square
     // is held by its alliance's other banners and HQ, and no banner reaches the HQ only through it (her, 16 Dec 15:25).
     for (const one of territories) {
       one.needed = true;
       if (one.kind !== 'banner' || one.isDead()) continue;
       const others = territories.filter(other => other !== one);
-      const without = holdersOf(others, connectedOf(others));
+      const without = holdersOf(others, connectedOf(others), onRuins);
       one.needed = without.size !== this.owners.size || Array.from(this.owners.entries()).some(([key, owner]) => without.get(key) !== owner);
     }
   }
@@ -424,7 +426,7 @@ export class MapGrid implements MapIndex {
     // live territory holds.
     const dead = this.objects.filter((one): one is Territory => one instanceof Territory && one.isDead());
     const deadTiles = new Map<number, Tile>();
-    for (const one of dead) for (const tile of one.areaTiles()) if (!this.owners.has(tileKey(tile.x, tile.y))) deadTiles.set(tileKey(tile.x, tile.y), tile);
+    for (const one of dead) for (const tile of one.heldTiles()) if (!this.owners.has(tileKey(tile.x, tile.y))) deadTiles.set(tileKey(tile.x, tile.y), tile);
     const deadPieces = dead.map(one => one.areaTiles().filter(tile => deadTiles.has(tileKey(tile.x, tile.y))));
     const greyLook = deadTiles.size ? new AreaLook('territory', DEAD_GREY, Array.from(deadTiles.values()), eachSquare ? deadPieces : [Array.from(deadTiles.values())], zoom, 'onMap',
       selected instanceof Territory && selected.isDead() ? deadPieces[dead.indexOf(selected)] : undefined).markup() : '';
@@ -458,12 +460,13 @@ function connectedOf(territories: Territory[]): Set<Territory> {
 }
 
 // Each tile's alliance: the counted territory placed first that covers it.
-function holdersOf(territories: Territory[], connected: Set<Territory>): Map<number, string> {
+// No territory on a facility's ruins: next to a facility a banner holds the ground only up to them (her, 16 Dec 18:36).
+function holdersOf(territories: Territory[], connected: Set<Territory>, blocked: (key: number) => boolean = () => false): Map<number, string> {
   const holders = new Map<number, string>();
   const ordered = territories.filter(one => connected.has(one)).sort((a, b) => a.placedAt - b.placedAt);
   for (const one of ordered) for (const tile of one.areaTiles()) {
     const key = tileKey(tile.x, tile.y);
-    if (!holders.has(key) && one.owner) holders.set(key, one.owner);
+    if (!holders.has(key) && one.owner && !blocked(key)) holders.set(key, one.owner);
   }
   return holders;
 }

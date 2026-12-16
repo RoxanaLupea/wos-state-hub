@@ -414,6 +414,14 @@ function allianceChoices(attribute: string, onId = ''): string {
 // the list under it until one is picked) and a bin, which asks once before it removes. Only for who may change it.
 let pickingFor = '';
 let removeAsking = false;
+// The page drawn again, then what sits over the map put back in place: the bar under the selection, the map's X and Y.
+function redraw(): void {
+  hooks?.redraw();
+  requestAnimationFrame(() => {
+    const map = document.querySelector<SVGSVGElement>('.hive-page svg.hm-map');
+    if (map) { placeObjectBar(map); showWhere(map); }
+  });
+}
 const ON_TOP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">' +
   '<rect x="3" y="9" width="11" height="11" rx="2" opacity="0.5"/><rect x="9" y="4" width="11" height="11" rx="2" fill="currentColor" fill-opacity="0.25"/></svg>';
 // The square a banner or HQ claims.
@@ -602,23 +610,23 @@ function ghostMarkup(option: PlaceOption, x: number, y: number, ignoreId = ''): 
 async function place(option: PlaceOption, x: number, y: number): Promise<boolean> {
   if (!hooks) return false;
   const refused = whyNotHere(option.kind, x, y);
-  if (refused) { problem = `Not placed at X:${x} Y:${y}: ${refused}`; hooks.redraw(); return false; }
+  if (refused) { problem = `Not placed at X:${x} Y:${y}: ${refused}`; redraw(); return false; }
   // A banner, an HQ or a trap is placed with its alliance; one carried from the column without one takes the alliance
   // whose territory it stands on (her, 19:07).
   const allianceId = option.allianceId ?? (takesAlliance(option.kind) ? allianceUnder(x, y, option.size) : null);
-  if (takesAlliance(option.kind) && !allianceId) { problem = 'Choose the alliance first.'; hooks.redraw(); return false; }
+  if (takesAlliance(option.kind) && !allianceId) { problem = 'Choose the alliance first.'; redraw(); return false; }
   let kind = option.kind.startsWith('facility-') && facilityType ? `${option.kind}:${facilityType}` : option.kind;
   if (FORT_COUNTS[option.kind]) {
     const number = fortNumberFor(option.kind);
     const name = option.kind === 'stronghold' ? 'Stronghold' : 'Fortress';
-    if (!number) { problem = `All ${FORT_COUNTS[option.kind]} are on the map.`; hooks.redraw(); return false; }
-    if (number > FORT_COUNTS[option.kind]) { problem = `${name}s go from 1 to ${FORT_COUNTS[option.kind]}.`; hooks.redraw(); return false; }
-    if (!freeNumbers(option.kind).includes(number)) { problem = `${name} No. ${number} is on the map.`; hooks.redraw(); return false; }
+    if (!number) { problem = `All ${FORT_COUNTS[option.kind]} are on the map.`; redraw(); return false; }
+    if (number > FORT_COUNTS[option.kind]) { problem = `${name}s go from 1 to ${FORT_COUNTS[option.kind]}.`; redraw(); return false; }
+    if (!freeNumbers(option.kind).includes(number)) { problem = `${name} No. ${number} is on the map.`; redraw(); return false; }
     kind = `${option.kind}:${number}`;
   }
   if (option.kind === 'hq') {
     const { zone, problem: why } = hqZoneFor(allianceId ?? undefined, x, y);
-    if (!zone) { problem = `Not placed at X:${x} Y:${y}: ${why}`; hooks.redraw(); return false; }
+    if (!zone) { problem = `Not placed at X:${x} Y:${y}: ${why}`; redraw(); return false; }
     kind = `hq:${zone}`;
   }
   try {
@@ -632,7 +640,7 @@ async function place(option: PlaceOption, x: number, y: number): Promise<boolean
   } catch (error) {
     problem = `Not placed: ${(error as Error).message}`;
   }
-  hooks.redraw();
+  redraw();
   if (chosen) window.setTimeout(() => document.querySelector<HTMLInputElement>('.hive-page .hm-place-x')?.focus(), 30);
   return true;
 }
@@ -644,7 +652,7 @@ async function move(id: string, x: number, y: number, undoing = false): Promise<
   if (!hooks || !item) return;
   const from = { id, x: item.x, y: item.y };
   const refused = whyNotHere(item.kind, x, y, item.id);
-  if (refused) { problem = `Not moved to X:${x} Y:${y}: ${refused}`; hooks.redraw(); return; }
+  if (refused) { problem = `Not moved to X:${x} Y:${y}: ${refused}`; redraw(); return; }
   try {
     await moveMapElement(item.id, x, y);
     item.x = x;
@@ -654,7 +662,7 @@ async function move(id: string, x: number, y: number, undoing = false): Promise<
   } catch (error) {
     problem = `Not moved: ${(error as Error).message}`;
   }
-  hooks.redraw();
+  redraw();
 }
 
 // Dragging a placed item to move it (her, 16:16: "select and drag"): press on it, drag, let go on the new tile. While an
@@ -711,9 +719,9 @@ function chooseAllianceFor(id: string, allianceId: string | null): void {
   pickingFor = '';
   if (item) {
     setMapElementAlliance(id, allianceId).then(() => { item.allianceId = allianceId; problem = ''; })
-      .catch(error => { problem = `Alliance not saved: ${(error as Error).message}`; }).finally(() => hooks?.redraw());
+      .catch(error => { problem = `Alliance not saved: ${(error as Error).message}`; }).finally(() => redraw());
   }
-  hooks?.redraw();
+  redraw();
 }
 
 let watching = false;
@@ -852,7 +860,7 @@ function watchClicks(): void {
     document.body.classList.remove('hm-carrying');
     const map = mapOf();
     if (map) clearUnder(map);
-    hooks?.redraw();
+    redraw();
     return true;
   };
   document.addEventListener('keydown', event => {
@@ -872,7 +880,7 @@ function watchClicks(): void {
       if (box.classList.contains('hm-place-number')) { document.querySelector<HTMLInputElement>('.hive-page .hm-place-x')?.focus(); return; }
       if (box.classList.contains('hm-place-x')) { document.querySelector<HTMLInputElement>('.hive-page .hm-place-y')?.focus(); return; }
       const tile = placeTile();
-      if (!tile || !chosen) { problem = 'X and Y are whole numbers from 0 to 1199.'; hooks?.redraw(); return; }
+      if (!tile || !chosen) { problem = 'X and Y are whole numbers from 0 to 1199.'; redraw(); return; }
       // Y, Enter: the map goes to the tile, shows the element there, and the green tick is next; Enter on it places
       // (her, 16 Dec 17:02).
       const map = mapOf();
@@ -895,10 +903,10 @@ function watchClicks(): void {
       else if (takenBy) problem = `${name} No. ${number} is on the map.`;
       else {
         setMapElementKind(item.id, `${base}:${number}`).then(() => { item.kind = `${base}:${number}`; problem = ''; })
-          .catch(error => { problem = `Not saved: ${(error as Error).message}`; }).finally(() => hooks?.redraw());
+          .catch(error => { problem = `Not saved: ${(error as Error).message}`; }).finally(() => redraw());
         return;
       }
-      hooks?.redraw();
+      redraw();
       return;
     }
     // A new alliance's tag: added, then chosen (admins).
@@ -911,9 +919,9 @@ function watchClicks(): void {
         if (pickingFor) return chooseAllianceFor(pickingFor, id);
         if (chosen) chosen = withAlliance(chosen, id);
         listOpen = false;
-        hooks?.redraw();
+        redraw();
         window.setTimeout(() => document.querySelector<HTMLInputElement>('.hive-page .hm-place-x')?.focus(), 30);
-      }).catch(error => { problem = `Alliance not added: ${(error as Error).message}`; hooks?.redraw(); });
+      }).catch(error => { problem = `Alliance not added: ${(error as Error).message}`; redraw(); });
       return;
     }
     // The map's bar: X, Enter, Y, Enter goes to the tile and selects it (her, 19:07; 16 Dec 15:40).
@@ -922,13 +930,13 @@ function watchClicks(): void {
     event.preventDefault();
     if (input.classList.contains('hm-x')) { document.querySelector<HTMLInputElement>('.hive-page .hm-y')?.focus(); return; }
     const tile = typedTile();
-    if (!tile) { problem = 'X and Y are whole numbers from 0 to 1199.'; hooks?.redraw(); return; }
+    if (!tile) { problem = 'X and Y are whole numbers from 0 to 1199.'; redraw(); return; }
     const [middleX, middleY] = at(tile[0] + 0.5, tile[1] + 0.5);
     const map = mapOf();
     if (map?.dataset.panKey) centreMapView(map.dataset.panKey, middleX, middleY);
     (document.activeElement as HTMLElement | null)?.blur();
     selectedId = ''; selectedCity = ''; pickedTile = tile; problem = '';
-    hooks?.redraw();
+    redraw();
   });
   // The bar follows the map while nothing is selected; with something selected, it shows that.
   document.addEventListener('mapview', event => {
@@ -974,7 +982,7 @@ function watchClicks(): void {
       const allianceId = placeAlliance.dataset.hmPlaceAlliance ?? '';
       chosen = withAlliance(chosen, allianceId);
       listOpen = false; problem = '';
-      hooks?.redraw();
+      redraw();
       window.setTimeout(() => document.querySelector<HTMLInputElement>('.hive-page .hm-place-x')?.focus(), 30);
       return;
     }
@@ -989,12 +997,12 @@ function watchClicks(): void {
     }
     if (target.closest('.hm-placer')) {
       const placerAction = target.closest<HTMLElement>('[data-hm-action]')?.dataset.hmAction;
-      if (placerAction === 'alliance-list') { listOpen = !listOpen; hooks?.redraw(); }
+      if (placerAction === 'alliance-list') { listOpen = !listOpen; redraw(); }
       if (placerAction === 'place-cancel') cancel();
       if (placerAction === 'place-confirm' && chosen) {
         const tile = placeTile();
         if (tile) void place(chosen, ...tile);
-        else { problem = 'X and Y are whole numbers from 0 to 1199.'; hooks?.redraw(); }
+        else { problem = 'X and Y are whole numbers from 0 to 1199.'; redraw(); }
       }
       return;
     }
@@ -1003,7 +1011,7 @@ function watchClicks(): void {
     if (category) {
       openCategory = openCategory === category.dataset.hmCategory ? '' : category.dataset.hmCategory ?? '';
       chosen = null;
-      hooks?.redraw();
+      redraw();
       return;
     }
     const pick = target.closest<HTMLButtonElement>('[data-hm-pick]');
@@ -1021,12 +1029,12 @@ function watchClicks(): void {
       placeZone = '';
       if (!pick.closest('.hm-flyout')) openCategory = '';
       selectedId = ''; selectedCity = ''; pickedTile = null; problem = '';
-      hooks?.redraw();
+      redraw();
       return;
     }
     const action = target.closest<HTMLElement>('[data-hm-action]')?.dataset.hmAction;
     if (action === 'alliance') {
-      pickingFor = pickingFor === selectedId ? '' : selectedId; removeAsking = false; hooks?.redraw();
+      pickingFor = pickingFor === selectedId ? '' : selectedId; removeAsking = false; redraw();
       return;
     }
     if (action === 'territory' || action === 'squares') {
@@ -1039,12 +1047,12 @@ function watchClicks(): void {
     if (action === 'view-now' || action === 'view-plan') {
       try { window.localStorage.setItem(VIEW_KEY, action === 'view-plan' ? 'plan' : 'now'); } catch { /* this view only */ }
       selectedId = ''; selectedCity = ''; pickedTile = null;
-      hooks?.redraw();
+      redraw();
       return;
     }
     if (action === 'side') {
       try { window.localStorage.setItem(SIDE_KEY, controlsRight() ? 'no' : 'yes'); } catch { /* kept for this view only */ }
-      hooks?.redraw();
+      redraw();
       return;
     }
     if (action === 'on-top') {
@@ -1053,24 +1061,24 @@ function watchClicks(): void {
       if (!item) return;
       const others = (placed ?? []).filter(one => one !== item && inThisView(one) && one.allianceId !== item.allianceId &&
         (one.kind === 'banner' || baseKind(one.kind) === 'hq') && squaresOverlap(claimOf(one), claimOf(item)));
-      if (!others.length) { problem = 'No other alliance\'s territory overlaps it.'; hooks?.redraw(); return; }
+      if (!others.length) { problem = 'No other alliance\'s territory overlaps it.'; redraw(); return; }
       const first = Math.min(...others.map(one => Date.parse(one.createdAt)));
-      if (Date.parse(item.createdAt) < first) { problem = ''; hooks?.redraw(); return; }
+      if (Date.parse(item.createdAt) < first) { problem = ''; redraw(); return; }
       const placedAt = new Date(first - 1000).toISOString();
       setMapElementPlacedAt(item.id, placedAt).then(() => { item.createdAt = placedAt; problem = ''; })
-        .catch(error => { problem = `Not saved: ${(error as Error).message}`; }).finally(() => hooks?.redraw());
+        .catch(error => { problem = `Not saved: ${(error as Error).message}`; }).finally(() => redraw());
       return;
     }
     if (action === 'remove') {
       // The first tap asks, the second removes, as everywhere on the site.
-      if (!removeAsking) { removeAsking = true; hooks?.redraw(); return; }
+      if (!removeAsking) { removeAsking = true; redraw(); return; }
       removeAsking = false;
       const id = selectedId;
       removeMapElement(id).then(() => {
         placed = (placed ?? []).filter(one => one.id !== id);
         selectedId = '';
         problem = '';
-      }).catch(error => { problem = `Not removed: ${(error as Error).message}`; }).finally(() => hooks?.redraw());
+      }).catch(error => { problem = `Not removed: ${(error as Error).message}`; }).finally(() => redraw());
       return;
     }
     const map = target.closest<SVGSVGElement>('svg.hm-map');
@@ -1079,7 +1087,7 @@ function watchClicks(): void {
     if (!tile) return;
     if (chosen) {
       if (ready()) void place(chosen, ...tile);
-      else { problem = 'Choose the alliance first.'; hooks?.redraw(); }
+      else { problem = 'Choose the alliance first.'; redraw(); }
       return;
     }
     // Tapping selects what is there, or the tile; a selection ends with a right click or Escape (her, 18:04; 16 Dec
@@ -1094,7 +1102,7 @@ function watchClicks(): void {
     else pickedTile = tile;
     problem = '';
     clearUnder(map);
-    hooks?.redraw();
+    redraw();
   });
 }
 
@@ -1123,7 +1131,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   watchClicks();
   if (!placedAsked) {
     placedAsked = true;
-    readMapElements(given.stateNumber).then(rows => { placed = rows; hooks?.redraw(); }).catch(() => { placedAsked = false; });
+    readMapElements(given.stateNumber).then(rows => { placed = rows; redraw(); }).catch(() => { placedAsked = false; });
   }
   if (!cities) return '<div class="work-page hive-page"><p class="empty">Reading the state\'s cities.</p></div>';
   const byTag = new Map<string, MapCity[]>();
