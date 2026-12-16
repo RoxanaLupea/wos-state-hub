@@ -168,6 +168,13 @@
 .history-outcome.draw { color: var(--text-muted); }
 .history-president { display: inline-flex; align-items: center; gap: 0.375rem; }
 .history-president img { width: 1.375rem; height: 1.375rem; object-fit: contain; flex: none; }
+/* The preparation ranking under the SvS history (her, 16 Dec): its own panel, its title like the panels' titles. */
+.prep-panel { margin-top: var(--gap, 1rem); }
+.prep-title { margin: 0 0 0.5rem; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--event-colour) 55%, var(--text-faint)); }
+.prep-tag { font-weight: 800; }
+.prep-panel .data-table th, .prep-panel .data-table td { padding-left: 0; padding-right: 0.625rem; }
+.prep-panel .data-table th:last-child, .prep-panel .data-table td:last-child { padding-right: 0; }
 /* Inside a panel the table takes the panel's width and has no divider lines (her design rules). */
 .history-panel .table-scroll, .history-panel .data-table { width: 100%; }
 .history-panel .data-table td { border-top: none; }
