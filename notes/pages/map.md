@@ -361,3 +361,12 @@ Game rules and her plan for the maps.
   zone follows the area; a Tundra HQ can also go in the Icefield, offered only while the alliance has no Tundra HQ.
 - Tapping another tile selects it (her, 16 Dec 16:03). Drag only what is already selected (her, 16 Dec 16:07).
 - The buildings' labels are in their alliance's colour (her, 16 Dec 16:05).
+- The toolbar and the map are one rectangle; the map keeps its size and place. Buttons one size. The picked element's
+  button grows into the placer: its alliance (the viewer's by default; tapping it opens the list beside it until one is
+  picked, with a small New tag box), X and Y on one row, cancel cross left and green tick right (her, 16 Dec 16:41).
+- Everywhere on the site: cancel on the left, confirm on the right (her, 16 Dec 16:48-16:49).
+- Territory or Squares switch beside Now/Plan, at any zoom; Squares for planning banners (her, 16 Dec 16:44).
+- To come, each shown to her first: mountains and lakes (no third kind), cities placed on Plan from the players with
+  their current tag (a player of another alliance may sit on our territory; they lose its buffs), skins (likely from
+  the API: check), the map as squares as on the other maps, and toggling the simple and skin views (her, 16 Dec 16:41-16:44).
+

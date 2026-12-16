@@ -46,7 +46,10 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   Enter places; can sit under Now/Plan instead (⇄). Banners, HQs, traps, facilities take an alliance; HQ zone from the
   area, saved as hq:<zone>, in the Icefield a Tundra choice while the alliance has none, none on Fertile Land. Tapping
   another tile selects it; drag only an already selected element; building labels in alliance colour; side buttons
-  lighter. Asked her: what "we're missing cities" means.
+  lighter. Answered 16:44 (cities on Plan from players).
+  16:27-16:52: she asked for pictures first, always; toolbar now as her picture (16:48 approved with cancel left):
+  one rectangle with the map, one button size, placer in the grown button, Territory/Squares switch. Next, each shown
+  first: mountains and lakes, cities on Plan, skins and the simple/skin view, the map as squares.
   12:36 her: every object is selected the same way with the same animation; her frames are moments of it. Built so:
   one ring and line beat for all, each comparison stopped at its frame's moment.
 - Waits on her: mountain and lake pictures; slider numbers for the other elements; yes or no on a tag column in
