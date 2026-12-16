@@ -15,6 +15,8 @@
 .player-search .ps-option { display: flex; align-items: center; justify-content: space-between; gap: 0.875rem; height: 2.5rem; padding: 0 0.625rem; border: none;
   border-radius: 0.5rem; background: none; font: inherit; font-size: 0.875rem; font-weight: 700; color: var(--text); cursor: pointer; text-align: left; }
 @media (hover: hover) { .player-search .ps-option:hover { background: var(--glass); } }
+/* The player the arrows and Enter are on (her, 16 Dec 13:20). */
+.player-search .ps-option.active { background: var(--glass); box-shadow: inset 2px 0 0 var(--accent); }
 .player-search .ps-who { display: inline-flex; align-items: center; gap: 0.5625rem; min-width: 0; }
 .player-search .ps-name { overflow: hidden; overflow: clip visible; min-width: 0; text-overflow: ellipsis; white-space: nowrap; padding-block: 0.25rem; margin-block: -4px; line-height: 1.3; }
 .player-search .ps-note { margin: 0; padding: 0.5rem 0.625rem; font-size: 0.84375rem; font-weight: 600; line-height: 1.35; color: var(--text-muted); text-align: left; white-space: normal; }

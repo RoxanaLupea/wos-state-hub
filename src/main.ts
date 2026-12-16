@@ -35,7 +35,7 @@ import {
   type InvitesContext
 } from './ui/invites-page.ts';
 import { setCurrentPlayers, currentName, currentAvatar } from './data/current-players.ts';
-import { handlePlayerSearchInput, handlePlayerSearchClick, forgetPlayerSearch, playerSearchChoice, playerSearchField, type FoundPlayer, type PlayerSources } from './ui/player-search.ts';
+import { handlePlayerSearchInput, handlePlayerSearchClick, handlePlayerSearchKeys, forgetPlayerSearch, playerSearchChoice, playerSearchField, type FoundPlayer, type PlayerSources } from './ui/player-search.ts';
 import { ADD_ICON, allianceTagPill, TICK } from './ui/invite-row.ts';
 import svsSeed from '../seed/svs-results.json';
 import sunfireSeed from '../seed/sunfire-results.json';
@@ -4555,20 +4555,18 @@ function answerForClick(target: HTMLElement): boolean {
 // or with a pop-up open, so Ctrl+A still selects the text in a box.
 const LINE_UP_KEYS: Record<string, string> = { p: '[data-tyrant="addplayer"]', a: '[data-tyrant="adding"]', h: '[data-answer-for="open"]' };
 function lineUpKeys(event: KeyboardEvent): void {
-  if (event.repeat) return;
   const typing = event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable="true"]');
-  // Enter in the player box of Answer for a player or Add player takes the first player listed.
+  // A list open in a player box: the arrows and Enter pick there (player-search.ts).
+  if (handlePlayerSearchKeys(event)) return;
   if (event.key === 'Enter' && event.target instanceof HTMLElement && event.target.matches('[data-player-search-input]')) {
     const box = event.target.closest<HTMLElement>(`[data-player-search="${ANSWER_FOR_SEARCH}"], [data-player-search="${TYRANT_ADD_SEARCH}"]`);
-    const first = box?.querySelector<HTMLElement>('.ps-list:not([hidden]) .ps-option');
-    if (first) { event.preventDefault(); event.stopImmediatePropagation(); first.click(); return; }
     // With the player picked, a second Enter in Add player adds him to the alliance and role lit (her, 16 Dec 13:18).
     const add = box?.dataset.playerSearch === TYRANT_ADD_SEARCH && playerSearchChoice(TYRANT_ADD_SEARCH)
       ? box.closest('.add-panel')?.querySelector<HTMLElement>('[data-tyrant^="addconfirm|"]') : null;
     if (add) { event.preventDefault(); event.stopImmediatePropagation(); add.click(); }
     return;
   }
-  if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
+  if (event.repeat || !(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
   if (typing || document.querySelector('.availability-question')) return;
   // Ctrl+H works wherever Answer for a player is (SvS's Attendance too); the others on the Tyrant Line-up.
   const selector = LINE_UP_KEYS[event.key.toLowerCase()];

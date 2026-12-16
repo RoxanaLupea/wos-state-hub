@@ -154,6 +154,8 @@ function showList(box: HTMLElement, search: SearchState): void {
   if (!list) return;
   list.innerHTML = search.listMarkup;
   list.hidden = !search.listMarkup || !!search.chosen;
+  // The first player listed is lit; the arrows move the light and Enter picks it (her, 16 Dec 13:20).
+  list.querySelector('.ps-option')?.classList.add('active');
   // Near the bottom of the screen the list opens upwards, so none of it is cut.
   const room = window.innerHeight - box.getBoundingClientRect().bottom;
   list.classList.toggle('up', !list.hidden && room < list.offsetHeight + 16);
@@ -264,4 +266,21 @@ export function handlePlayerSearchClick(target: HTMLElement): string | null {
   showList(box, search);
   fillHidden(box, search);
   return key;
+}
+
+// The arrows move the lit player in an open list, Enter picks it (her, 16 Dec 13:20). True when the key was used.
+export function handlePlayerSearchKeys(event: KeyboardEvent): boolean {
+  const field = event.target;
+  if (!(field instanceof HTMLInputElement) || !field.matches('[data-player-search-input]')) return false;
+  const list = field.closest('[data-player-search]')?.querySelector<HTMLElement>('.ps-list:not([hidden])');
+  const options = list ? Array.from(list.querySelectorAll<HTMLElement>('.ps-option')) : [];
+  if (!options.length || !['ArrowDown', 'ArrowUp', 'Enter'].includes(event.key)) return false;
+  const lit = Math.max(0, options.findIndex(one => one.classList.contains('active')));
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if (event.key === 'Enter') { options[lit].click(); return true; }
+  const next = (lit + (event.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length;
+  options.forEach((one, index) => one.classList.toggle('active', index === next));
+  options[next].scrollIntoView({ block: 'nearest' });
+  return true;
 }
