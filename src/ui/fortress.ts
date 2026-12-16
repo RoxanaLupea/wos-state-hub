@@ -444,6 +444,28 @@ function matrixTable(title: string, what: string, built: Matrix): string {
     `<tbody>${rows}</tbody></table></div></section>`;
 }
 
+// One season total as a panel (Fort in purple, SH in gold): the alliances down the side, a column per reward, in the
+// plan's order.
+function totalsPanelOf(kind: string, corner: string, built: Matrix, order: string[], ordering: boolean): string {
+  if (!built.rows.length) return '';
+  const placeOf = (id: string) => order.includes(id) ? order.indexOf(id) : order.length;
+  built.rows.sort((one, other) => placeOf(one.alliance.id) - placeOf(other.alliance.id));
+  const { headings: rewardHeads, rows } = matrixParts(built, ordering);
+  return `<section class="fp ${kind}"><table class="reward-matrix"><colgroup><col class="fp-tag-column">` +
+    '<col>'.repeat(built.items.length) + '</colgroup>' +
+    `<thead><tr><th class="alliance-column">${corner}</th>${rewardHeads}</tr></thead><tbody>${rows}</tbody></table></section>`;
+}
+
+// On a phone, under the season, the same panels as beside it on a computer (her, 17 Dec 00:30: "I need to see these on
+// the phone too ... the phone is just like stuck in the version we had 1 million years ago"): the Fort and SH totals,
+// the SvS prep points and the lines.
+export function phoneSeasonPanels(assignments: FortAssignment[], seasonStart: number, prepRanking = ''): string {
+  return '<div class="fp-side totals phone-totals">' +
+    totalsPanelOf('purple', 'Fort', buildMatrix(assignments, seasonStart, false), [], false) +
+    totalsPanelOf('gold', 'SH', buildMatrix(assignments, seasonStart, true), [], false) +
+    prepRanking + new SeasonLines(assignments).markup() + '</div>';
+}
+
 // The season's reward totals as tables, under the season on a phone (Roxanne, 7 Dec: Season and Rewards are one tab,
 // "displayed one and then the other").
 export function seasonTotalsTables(assignments: FortAssignment[], seasonStart: number, prepRanking = ''): string {
@@ -483,15 +505,7 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
 
   // The totals: the alliance tags down the side, under "Fort" or "SH", one column per reward, the tile only.
   const order = options.totalsOrder ?? [];
-  const placeOf = (id: string) => order.includes(id) ? order.indexOf(id) : order.length;
-  const totalsPanel = (kind: string, corner: string, built: Matrix) => {
-    if (!built.rows.length) return '';
-    built.rows.sort((one, other) => placeOf(one.alliance.id) - placeOf(other.alliance.id));
-    const { headings: rewardHeads, rows } = matrixParts(built, Boolean(options.ordersTotals));
-    return `<section class="fp ${kind}"><table class="reward-matrix"><colgroup><col class="fp-tag-column">` +
-      '<col>'.repeat(built.items.length) + '</colgroup>' +
-      `<thead><tr><th class="alliance-column">${corner}</th>${rewardHeads}</tr></thead><tbody>${rows}</tbody></table></section>`;
-  };
+  const totalsPanel = (kind: string, corner: string, built: Matrix) => totalsPanelOf(kind, corner, built, order, Boolean(options.ordersTotals));
   // The side panel: while planning with a draft open the places' pickers come first, above the totals, so the table
   // is never pushed down (Roxanne, 9 Dec).
   const panels = options.showsAlliances
@@ -664,15 +678,19 @@ export function leadBuffsCard(options: LeadBuffsOptions): string {
     `<div class="lb-body">${blocks}</div></div>`;
 }
 
-// A rank's three places kept together (her, 17 Dec 00:26): 1ST and the alliance standing there, then 1st and EX1, each
-// in the rank's colour (fainter for the academy, fainter still for the extra) with the picker of who stands there.
-export function rankTrio(rank: number, main: Alliance, names: [string, string, string], places: Record<string, string>,
-  alliances: Alliance[]): string {
-  const part = (name: string, faint: number, inner: string) =>
-    `<span class="trio-part" style="--line-colour:${placeColour(rank, faint)}"><b>${escapeForPage(name.replace('EXTRA ', 'EX'))}</b>${inner}</span>`;
-  const picker = (name: string) => `<select class="trio-pick" data-fort-place="${escapeForPage(name)}"><option value="">—</option>` +
+// A rank as one pill in its colour, its place and the alliance standing there; tapped, it opens the picks of its
+// academy and extra under its row (her, 17 Dec 00:30).
+export function rankPill(rank: number, place: string, main: Alliance, isOpen: boolean): string {
+  return `<button type="button" class="rank-pill${isOpen ? ' open' : ''}" data-rank-open="${rank}" aria-expanded="${isOpen}"` +
+    ` style="--line-colour:${placeColour(rank, 0)}"><b>${escapeForPage(place)}</b><span>${escapeForPage(main.tag)}</span></button>`;
+}
+
+// The academy's and the extra's places of a rank, each a pill in the rank's fainter colours with who stands there.
+export function rankMore(rank: number, names: [string, string], places: Record<string, string>, alliances: Alliance[]): string {
+  const part = (name: string, faint: number) =>
+    `<label class="trio-part" style="--line-colour:${placeColour(rank, faint)}"><b>${escapeForPage(name.replace('EXTRA ', 'EX'))}</b>` +
+    `<select class="trio-pick" data-fort-place="${escapeForPage(name)}"><option value="">—</option>` +
     alliances.map(alliance => `<option value="${escapeForPage(alliance.id)}"${places[name] === alliance.id ? ' selected' : ''}>` +
-      `${escapeForPage(alliance.tag)}</option>`).join('') + '</select>';
-  return '<div class="rank-trio">' + part(names[0], 0, `<span class="trio-tag">${escapeForPage(main.tag)}</span>`) +
-    part(names[1], 1, picker(names[1])) + part(names[2], 2, picker(names[2])) + '</div>';
+      `${escapeForPage(alliance.tag)}</option>`).join('') + '</select></label>';
+  return `<div class="rank-more-picks">${part(names[0], 1)}${part(names[1], 2)}</div>`;
 }

@@ -16,7 +16,7 @@ import {
 import { escapeForPage } from './ui/escape.ts';
 import { watchBrokenPictures } from './ui/broken-picture.ts';
 import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES, SHARED_WITH_STATE } from './calendar/fort-season.ts';
-import { placeColour, rankTrio, fortressBoard, leadBuffsCard, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
+import { placeColour, rankMore, rankPill, fortressBoard, leadBuffsCard, seasonPlanPage, seasonTable, phoneSeasonPanels, type InPlaceEditing } from './ui/fortress.ts';
 import { CANCEL_ICON, SAVE_ICON, privateChoice } from './ui/battle-common.ts';
 import { fortLeadsPage, LEADS_ADD_SEARCH } from './ui/fort-leads.ts';
 import {
@@ -242,6 +242,8 @@ const view = {
   fortressPickStyle: 'paint' as 'paint' | 'chips',
   fortressBrush: '',
   fortressOpenPlace: '',
+  // The rank whose academy and extra are being picked under the season's SvS ranking (her, 17 Dec 00:30).
+  fortressRankOpen: null as number | null,
   // The drafts' pick in the planning row is open.
   fortDraftsOpen: false,
   rewardView: {
@@ -1699,8 +1701,11 @@ function fortressSeasonMarkup(): string {
       // The SvS ranking of the season planned, not of the one on screen.
       // With a draft open, each rank's row also picks its academy and its extra (her, 17 Dec 00:19).
       prepRanking: seasonPrepRankingMarkup(rowsOf('results'), rowsOf('result_details'), inAllianceOrder(alliancesStillHere(alliances)),
-        seasonStart, open ? (rank, main) => rankTrio(rank, main,
-          [MAIN_PLACES[rank], MAIN_PLACES[rank].toLowerCase(), EXTRA_PLACES[rank]], places, ours) : undefined),
+        seasonStart, open ? {
+          pill: (rank, main) => rankPill(rank, MAIN_PLACES[rank], main, view.fortressRankOpen === rank),
+          more: rank => view.fortressRankOpen === rank
+            ? rankMore(rank, [MAIN_PLACES[rank].toLowerCase(), EXTRA_PLACES[rank]], places, ours) : ''
+        } : undefined),
       playedPhase: played.season === shown ? played.phase : null,
       showsAlliances: !seesAsGuest(person) && !limitedView() && (Boolean(open) || fortAssignments.some(one => one.season === shown)),
       assignments: open ? draftAssignments(open, shown)
@@ -1730,7 +1735,7 @@ function fortressSeasonMarkup(): string {
   const wayBack = place.season === played.season ? ''
     : wayBackTab(`Season ${played.season}`, 'data-fortress-season-now data-shown="phone"',
       place.season > played.season ? 'on-left' : 'on-right');
-  return seasonTable({ ...options, wayBack }) + fortProblemLine() + (showsAlliances ? seasonTotalsTables(assignments, place.seasonStart, options.prepRanking) : '');
+  return seasonTable({ ...options, wayBack }) + fortProblemLine() + (showsAlliances ? phoneSeasonPanels(assignments, place.seasonStart, options.prepRanking) : '');
 }
 
 // The tab lit for the page open: Fortress Rewards is part of the Season tab (Roxanne, 7 Dec), for a link or a saved
@@ -4136,6 +4141,13 @@ function handleClicks(event: MouseEvent): void {
       view.fortressOpenPlace = view.fortressOpenPlace === placeText ? '' : placeText;
       draw();
     }
+    return;
+  }
+  const rankOpen = target.closest<HTMLElement>('[data-rank-open]');
+  if (rankOpen) {
+    const rank = Number(rankOpen.dataset.rankOpen);
+    view.fortressRankOpen = view.fortressRankOpen === rank ? null : rank;
+    draw();
     return;
   }
   if (target.closest('[data-fortress-edit]')) {
