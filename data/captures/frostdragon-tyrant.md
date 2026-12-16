@@ -304,3 +304,35 @@ Differences from the game: WoSTools gives Rearmament 54 h (game 55 h); mobi.gg g
   site). The wiki has no icon of the third Tyrant skin, the Tyrant title, the four appointed titles, the Commendation
   chests, Dragon Pagoda, Serpent Sanctuary or the trophies (only screenshots of the game's panels). The six wiki icons
   were downloaded into her Chrome's Downloads as tyrant-*.png (128x128) for her to send.
+
+## Her 7 screenshots, night of 15-16 Dec (screenshots branch, tyrant/2026-12-16-01..07); the game, confirmed
+
+01 Tyrant Prediction, 02-03 and 05 Championship (trivia) Prediction, 04 Prediction Shop, 06 its rules, 07 Tyrant's Gift.
+- Championship Prediction now has three tabs: Tyrant Prediction, Championship Prediction, Prediction Shop. Countdown
+  6d 23:54:27 on 01, 6d 23:30 on the others. Its timeline: 12/16 00:00:00, 12/18 00:00:00, 12/20 11:00:00,
+  12/20 17:00:00 (points not named).
+- Tyrant Prediction: "Use Dragonmarks to predict the winning Frostdragon Tyrant alliance"; "Your Predictions: 0/3".
+  Alliances with power and votes (the screenshot's order; more below the fold): #1389 [TNS] 118.6B 193; #1433 [FBO]
+  115.5B 117; #1436 [S36] 93.5B 52; #1366 [DMT] 105.5B 18; #1398 [K98] 76.8B 7; #1458 [DVL] 102.9B 4; #1417 [N17] 95.9B
+  2; #1352 [VER] 92.0B 1; #1407 [HOT] 89.1B 1.
+- Championship Prediction (trivia), "Tap and select an option to make your prediction", 5 questions:
+  How long will the Frostdragon Tyrant in your Zone occupy the Capital? ≤1 hours / >1 hours.
+  Will the first Chief to occupy the Capital of your Zone be the Frostdragon Tyrant in the end? Yes / No.
+  How many enemy troops will the deadliest Chief defeat in your Frostdragon Tyrant zone? ≤70M / >70M.
+  What will be the longest single-occupation of a Capital by a Frostdragon Tyrant across all Zones? ≤0.5 hour / >0.5 hour.
+  What will be the shortest occupation of a Capital by a Frostdragon Tyrant across all Zones? ≤1 hours / >1 hours.
+- Rules (Championship Prediction): 1. Earn Dragonmarks from Championship Prediction and Frostwind Journey and use them
+  to exchange for discount rewards in the Prediction Shop during the event. 2. Chiefs can predict the winning alliance
+  of a Championship Phase battle for 1,000 Dragonmarks. 2.1 up to 3 alliances. 2.2 You can change your mind in the
+  first 5 minutes after placing a prediction for a full refund. 2.3 A correct guess of future Frostdragon Tyrant earns
+  a 10,000 Dragonmark reward; otherwise, half of the Dragonmarks shall be refunded. 3. Chiefs can also place Trivia
+  Predictions for free in the pre-Championship Phase. 3.1 Each correct answer gives 1000 Dragonmarks. 3.2 Predictions
+  can be changed again 5 minutes after the selection. 4. Predictions and associated rewards will be sent by mail during
+  the Outcome Notice phase.
+- Prediction Shop (Dragonmarks; ends in 6d 23:30:00), each ×1: Custom Mythic Hero Gear Chest limit 1, 10,000; Fire
+  Crystals limit 50, 200; Mithril limit 3, 4,000; Essence Stones limit 10, 1,000; Mythic General Hero Shard limit 5,
+  2,000; Design Plans limit 50, 400; Polishing Solution limit 250, 80; Hardened Alloy limit 25000, 1; 1h General
+  Speedup limit 100, 320. (Matched to the site's item pictures, 16 Dec.)
+- Tyrant's Gift: "A special feast that may be held only by the State's Frostdragon Tyrant". "Countdown to
+  Pre-Registrations 4d 16:28:21" (time of the screenshot not shown). Preview Rewards: Mythic General Hero Shard, the
+  grey chest with cards (items/svs-hero-chest.png, name not shown), Chief Gear Material Chest.
