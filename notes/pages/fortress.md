@@ -211,3 +211,8 @@ Follows the standards; this file holds what is particular to Fortress.
   who move for buffs, each a Lead (castle, x2) or a Junior lead (turret, x1), picked as words. Built on the preview; R4s can save only once
   the database lets them: done 16 Dec (supabase/rally-leads-r4.sql).
 
+
+## Leads page as built 16 Dec 22:27 (live)
+- One card per main alliance (and those added with Add alliance, typed tag matched to ours): each its own Add (player,
+  role), one list: picture, name, role under it (tap to switch Lead/Junior lead), cross asks first.
+- Season planning (preview): 1st-4th pickable, places under the totals, arrows order the totals' alliances (kept with the draft).
