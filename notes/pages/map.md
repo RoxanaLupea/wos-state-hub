@@ -337,3 +337,8 @@ Game rules and her plan for the maps.
   will show examples before it is built.
 - Event maps, very different from the three above: one each for Winter Siege, Foundry
   Battle and Canyon Clash, and probably one for Wild Brawl.
+
+## Territory borders (her, 16 Dec 12:45-12:55)
+- A selected object that gives territory (banner, HQ) has the dotted border.
+- Where two alliances' banners meet, the banner placed first gets the territory; squares of one alliance just overlap.
+- Territory doesn't overlap: there is a thin line of ground between two alliances; our borders sit inward, at least 1px from the edge.

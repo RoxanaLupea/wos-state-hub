@@ -23,7 +23,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   on: tile shape 1.41 vs the map's 1.56. 12:45 her: a selected banner or HQ has the dotted border; built (its square:
   16% of its colour and the game's dashes, 30 px on, 12.5 off, 8 thick). 12:51 her: borders when two alliances meet;
   built: each territory keeps the tiles its alliance holds (lower order wins between alliances, one alliance's squares
-  overlap freely); the dotted border and the zoomed-out squares follow them.
+  overlap freely); the dotted border and the zoomed-out squares follow them. 12:55 her: the banner placed first holds
+  the overlap (Territory.placedAt; saving it needs a database column when the map is wired: ask her then); borders sit
+  inside their edge, 1 phone pixel of ground clear, as the game's.
   12:36 her: every object is selected the same way with the same animation; her frames are moments of it. Built so:
   one ring and line beat for all, each comparison stopped at its frame's moment.
 - Waits on her: mountain and lake pictures; slider numbers for the other elements; yes or no on a tag column in
