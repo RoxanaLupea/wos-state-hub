@@ -379,4 +379,8 @@ Game rules and her plan for the maps.
 - Fortresses (12) and strongholds (4) are numbered, named "Fortress No. N"; the placer picks the number. A fortress's
   ruins: grey like the castle's, 27 tiles out from it all round (Fortress No. 1 X:237 Y:828, ruins from X:210 Y:801),
   cities may port in. Stronghold ruins the same, 27 tiles out (Stronghold No. 2 X:400 Y:597, ruins from X:373 Y:570). Castle ruins from X:552 Y:552 (her, 16 Dec 17:27-17:31).
+- The castle, fortresses and strongholds stay in sight zoomed out (never under 48 px across) with their names under them
+  at every zoom; tapping an element's picture selects it (her, 16 Dec 17:42).
+- A placed fortress's or stronghold's number is typed in its bar (No. box, Enter saves) (her, 16 Dec 17:41); the placer
+  takes the number typed too (17:38).
 
