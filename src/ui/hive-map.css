@@ -23,6 +23,10 @@
   .hive-page .hm-selected-item { flex-direction: column; text-align: center; font-size: 0.8125rem; }
   .hive-page .hm-hint, .hive-page .hm-problem { font-size: 0.75rem; }
   .work-page.hive-page.controls-right .hm-elements { order: 1; }
+  /* Placing from the side bar: it grows to two columns of the page's grid, the element's button becomes its placer. */
+  .work-page.hive-page.placer-wide { grid-template-columns: calc(2 * var(--column) + var(--gutter)) 1fr; }
+  .work-page.hive-page.placer-wide.controls-right { grid-template-columns: 1fr calc(2 * var(--column) + var(--gutter)); }
+  .hive-page.placer-wide .hm-flyout { position: static; width: auto; box-shadow: none; background: none; padding: 0.25rem 0 0; }
 }
 .work-page.hive-page.more-below, .work-page.hive-page.more-above { -webkit-mask-image: none; mask-image: none; }
 .hm-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; min-width: 0; }
@@ -157,7 +161,9 @@
 .hm-placer { position: absolute; z-index: 4; top: 3.125rem; left: 0.625rem; width: 11.5rem; max-height: calc(100% - 4.5rem); overflow-y: auto;
   display: flex; flex-direction: column; gap: 0.375rem; padding: 0.375rem; border-radius: 0.625rem; background: rgba(16, 20, 34, 0.96);
   box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.3); }
-.hm-placer.on-side { position: static; width: auto; max-height: none; border: 1px solid var(--section, #A78BFA); background: rgba(255, 255, 255, 0.06); box-shadow: none; }
+.hm-placer.on-side { position: static; width: auto; max-height: none; gap: 0.5rem; padding: 0.5rem; border: 1px solid var(--section, #A78BFA);
+  background: rgba(255, 255, 255, 0.08); box-shadow: none; }
+.hm-placer.on-side .hm-placer-head img, .hm-placer.on-side .hm-placer-head .hm-tile-picture { width: 3rem; height: 3rem; }
 .hm-placer-head { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; }
 .hm-placer-head img, .hm-placer-head .hm-tile-picture { width: 2rem; height: 2rem; object-fit: contain; }
 .hm-placer-move { border: 0; border-radius: 0.375rem; padding: 0.0625rem 0.375rem; background: rgba(255, 255, 255, 0.06); color: var(--text-faint);

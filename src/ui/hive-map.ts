@@ -372,11 +372,11 @@ function pickerMarkup(): string {
 }
 
 // The placer (her, 16 Dec 16:03): what is being placed, its alliance, then X, Enter, Y, Enter, and Enter to place, as
-// the Tyrant map's tag box. It sits under Now and Plan, or in the side bar in place of the element's button (her
-// choice, kept in this browser). Banners keep it open for the next one until a right click.
+// the Tyrant map's tag box. It is the element's button in the side bar, grown (her, 16 Dec 16:15: a toolbar that
+// changes and resizes), or under Now and Plan (her choice, kept in this browser). Banners keep it open for the next one until a right click.
 const PLACER_SIDE_KEY = 'hivePlacerOnSide';
 function placerOnSide(): boolean {
-  try { return window.localStorage.getItem(PLACER_SIDE_KEY) === 'yes'; } catch { return false; }
+  try { return window.localStorage.getItem(PLACER_SIDE_KEY) !== 'no'; } catch { return true; }
 }
 let placeX = '';
 let placeY = '';
@@ -1005,5 +1005,8 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   // A banner or an HQ being placed, selected or moved shows its alliance's territory tinted at any zoom.
   const claims = (kind?: string) => kind === 'banner' || baseKind(kind ?? '') === 'hq';
   const active = claims(chosen?.kind) || claims(placed?.find(one => one.id === selectedId)?.kind) || !!pickingFor;
-  return `<div class="work-page hive-page${chosen ? ' placing' : ''}${active ? ' territory-active' : ''}"><div class="hm-card">${map}${viewsMarkup()}${placerOnSide() ? '' : placerMarkup(false)}${coordinatesMarkup()}${pickerMarkup()}<div class="hm-readout" aria-live="off"></div></div>${panel}</div>`;
+  // A toolbar, as in a drawing program (her, 16 Dec 16:15): while an element is being placed from the side bar, the bar
+  // grows to two of the page's columns and the element's button becomes its placer.
+  const wide = !!chosen && placerOnSide();
+  return `<div class="work-page hive-page${chosen ? ' placing' : ''}${wide ? ' placer-wide' : ''}${active ? ' territory-active' : ''}"><div class="hm-card">${map}${viewsMarkup()}${placerOnSide() ? '' : placerMarkup(false)}${coordinatesMarkup()}${pickerMarkup()}<div class="hm-readout" aria-live="off"></div></div>${panel}</div>`;
 }
