@@ -55,6 +55,8 @@ export function allianceForPlacing(object: MapObject): string | 'ask' {
 // video (16 Dec: 1.40 to 1.42, so the square root of 2). Zoomed out the game's camera is flatter (1.49 to 1.56; the
 // Hive map took 1.56 from her 10 Dec screenshot at the state's corner).
 export const TILE_WIDTH = Math.SQRT2;
+// A dead banner's territory (her, 16 Dec 00:59: "dead, grey"; 15:12).
+const DEAD_GREY = '#9AA3B5';
 // A tile corner on the drawing, as the map draws it: tile 0,0 at the bottom point, x to the upper right, y to the upper left.
 export const at = (x: number, y: number): [number, number] => [(x - y) * TILE_WIDTH / 2, -(x + y) / 2];
 
@@ -246,7 +248,9 @@ export abstract class AreaObject extends MapObject {
     if (this.reach() === 0) return '';
     if (this.effect === 'territory' && state !== 'selected' && state !== 'placingFits' && state !== 'placingBlocked') return '';
     const placing = state === 'placingFits' || state === 'placingBlocked';
-    return new AreaLook(this.effect, colourOf(this.owner), this.areaTiles(), [placing ? this.areaTiles() : this.heldTiles()], zoom, state).markup();
+    // A dead banner's territory is grey, selected too (her, 16 Dec 15:12: "Dead banners have gray territory").
+    const colour = !placing && this instanceof Territory && this.isDead() ? DEAD_GREY : colourOf(this.owner);
+    return new AreaLook(this.effect, colour, this.areaTiles(), [placing ? this.areaTiles() : this.heldTiles()], zoom, state).markup();
   }
 }
 
@@ -340,9 +344,6 @@ export class City extends AreaObject {
 // Hover reuses one mark that moves. What stands on a tile and who owns it are kept in two grids, built once and
 // updated when something is placed, moved or removed, so every check is one lookup. Territory and the banners'
 // connection are worked out again only when a banner or HQ changes. Zoomed in, only what is on screen is drawn.
-// A dead banner's square (her, 16 Dec 00:59: "dead, grey").
-const DEAD_GREY = '#9AA3B5';
-
 export class MapGrid implements MapIndex {
   private readonly standing = new Map<number, MapObject>();
   private readonly owners = new Map<number, string>();
