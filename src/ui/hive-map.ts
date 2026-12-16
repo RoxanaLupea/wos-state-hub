@@ -898,6 +898,8 @@ function watchClicks(): void {
       const same = !!option && chosen?.kind === option.kind;
       chosen = same || !option ? null : takesAlliance(option.kind) ? withAlliance(option, defaultAlliance()) : option;
       listOpen = false;
+      // X is ready for typing as soon as an element is picked.
+      if (chosen) window.setTimeout(() => document.querySelector<HTMLInputElement>('.hive-page .hm-place-x')?.focus(), 30);
       // A selected tile fills the placer's X and Y.
       placeX = chosen && pickedTile ? String(pickedTile[0]) : ''; placeY = chosen && pickedTile ? String(pickedTile[1]) : '';
       placeZone = '';
