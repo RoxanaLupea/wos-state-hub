@@ -640,12 +640,17 @@ function watchClicks(): void {
     const tile = typedTile();
     if (!tile) { problem = 'X and Y are whole numbers from 0 to 1199.'; hooks?.redraw(); return; }
     const action = coordinatesAction();
-    if (action === 'place' && chosen) void place(chosen, ...tile);
-    else {
-      // Go to the tile: the map moves to it and selects it.
-      const [middleX, middleY] = at(tile[0] + 0.5, tile[1] + 0.5);
-      const map = mapOf();
-      if (map?.dataset.panKey) centreMapView(map.dataset.panKey, middleX, middleY);
+    // Either way the map moves to the tile, so what is placed there is seen.
+    const [middleX, middleY] = at(tile[0] + 0.5, tile[1] + 0.5);
+    const map = mapOf();
+    if (map?.dataset.panKey) centreMapView(map.dataset.panKey, middleX, middleY);
+    if (action === 'place' && chosen) {
+      // Banners by coordinates one after another (her, 16 Dec 15:28): once placed, X is ready for the next.
+      void place(chosen, ...tile).then(() => {
+        if (chosen) window.setTimeout(() => document.querySelector<HTMLInputElement>('.hive-page .hm-x')?.focus(), 30);
+      });
+    } else {
+      // Go to the tile and select it.
       selectedId = ''; selectedCity = ''; pickedTile = tile; problem = '';
       hooks?.redraw();
     }
