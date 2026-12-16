@@ -29,7 +29,8 @@ function sceneSvg(scene: Scene): string {
   const width = scene.tilesAcross * TILE_WIDTH, height = scene.tilesUp;
   const x = cx - width / 2, y = cy - height * 0.52 - (scene.rise ?? 0);
   // The map first: it decides which alliance holds each tile, which the borders follow.
-  const territory = new MapGrid(scene.objects.filter(one => !one.state.startsWith('placing')).map(one => one.object)).territoryMarkup(scene.zoom, colourOf);
+  const territory = new MapGrid(scene.objects.filter(one => !one.state.startsWith('placing')).map(one => one.object)).territoryMarkup(scene.zoom, colourOf,
+    scene.objects.find(one => one.state === 'selected')?.object);
   const drawn = scene.objects.map(one => ({ ...one.object.draw(one.state, scene.zoom, colourOf, one.blocked),
     depth: at(one.object.x + one.object.size / 2, one.object.y + one.object.size / 2)[1], ghost: one.state.startsWith('placing') }));
   // Areas under everything; then marks; then pictures from the back to the front, the one being placed on top.

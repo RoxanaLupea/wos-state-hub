@@ -387,7 +387,8 @@ export class MapGrid implements MapIndex {
 
   // Every alliance's territory, once each: its tiles as the map gives them, and each of its squares as far as it holds
   // them (zoomed out the game draws each banner's square with its own line).
-  territoryMarkup(zoom: Zoom, colourOf: (owner?: string) => string): string {
+  // selected: the banner or HQ selected, if any: along its border its alliance's line gives way to its dots.
+  territoryMarkup(zoom: Zoom, colourOf: (owner?: string) => string, selected?: MapObject): string {
     const byAlliance = new Map<string, Tile[]>();
     this.owners.forEach((owner, key) => {
       const list = byAlliance.get(owner) ?? [];
@@ -396,7 +397,8 @@ export class MapGrid implements MapIndex {
     });
     const live = this.objects.filter((one): one is Territory => one instanceof Territory && !one.isDead());
     return Array.from(byAlliance.entries()).map(([owner, tiles]) => new AreaLook('territory', colourOf(owner), tiles,
-      live.filter(one => one.owner === owner).map(one => one.heldTiles()), zoom, 'onMap').markup()).join('');
+      live.filter(one => one.owner === owner).map(one => one.heldTiles()), zoom, 'onMap',
+      selected instanceof Territory && selected.owner === owner ? selected.heldTiles() : undefined).markup()).join('');
   }
 
   objectAt(tile: Tile): MapObject | undefined { return this.standing.get(tileKey(tile.x, tile.y)); }
@@ -600,8 +602,9 @@ const bandWidths = Array.from({ length: BAND_LAYERS }, (_, i) => {
 export class AreaLook {
   // tiles: the whole area; pieces: each square's own tiles, as far as its alliance holds them (zoomed out every square
   // is drawn on its own; a selected banner's or HQ's dotted border follows what it holds).
+  // dotted: a selected banner's or HQ's tiles; along their border the line is left out, as only the dots show there.
   constructor(readonly effect: AreaEffect, readonly colour: string, readonly tiles: Tile[],
-    readonly pieces: Tile[][], readonly zoom: Zoom, readonly state: State) {}
+    readonly pieces: Tile[][], readonly zoom: Zoom, readonly state: State, readonly dotted?: Tile[]) {}
 
   // Territories never touch: the game leaves a thin gap of ground between two alliances' lines (36 s, where yellow
   // meets purple), so every border here sits inside its area, at least 1 pixel from the tile edge (her, 16 Dec
@@ -622,22 +625,25 @@ export class AreaLook {
   private edge(path: string, phonePixels: number, strength = 1): string {
     const id = `mo-area-${++lookCount}`;
     const width = (EDGE_GAP + Number(screenPixels(phonePixels))) * 2;
+    const dottedPath = this.dotted?.length ? pathOf(outline(this.dotted)) : '';
+    const leaveOut = dottedPath ? `<path d="${dottedPath}" fill="none" stroke="#000000" stroke-width="${(width + 1).toFixed(2)}" ${LINE}/>` : '';
     return `<clipPath id="${id}-c"><path d="${path}"/></clipPath><mask id="${id}-m">` +
-      `<path d="${path}" fill="none" stroke="#FFFFFF" stroke-width="${width.toFixed(2)}" stroke-linejoin="round" ${LINE}/>${this.gap(path)}</mask>` +
+      `<path d="${path}" fill="none" stroke="#FFFFFF" stroke-width="${width.toFixed(2)}" stroke-linejoin="round" ${LINE}/>${this.gap(path)}${leaveOut}</mask>` +
       `<path d="${path}" fill="${this.colour}" fill-opacity="${strength}" mask="url(#${id}-m)" clip-path="url(#${id}-c)"/>`;
   }
 
   // A selected banner's or HQ's own territory, as the game's (yellow, 36 s; blue, 9 s): its colour laid faintly over
-  // it (16%) and a row of dashes along the inside of its edge, just inside the line, 8 px thick, 30 px long with
+  // it (16%) and a row of dashes along the inside of its edge, in place of the line (her, 16 Dec 14:00: "it's just
+  // dotted"), 8 px thick, 30 px long with
   // 12.5 px gaps and round ends (the dash is 22 px and its round ends add 4 px each), in the alliance's colour, growing and shrinking with the map like the band. It follows the tiles the
   // object holds: where another alliance holds part of its square, the border goes round that part (her video, 9 s;
   // her, 16 Dec 12:51).
-  private dotted(piece: Tile[]): string {
+  private dots(piece: Tile[]): string {
     const path = pathOf(outline(piece)), id = `mo-area-${++lookCount}`;
-    const lineWidth = (EDGE_GAP + Number(screenPixels(5))) * 2;
+    const lineWidth = EDGE_GAP * 2;
     return `<path d="${path}" fill="${this.colour}" fill-opacity="0.16"/><clipPath id="${id}-c"><path d="${path}"/></clipPath>` +
       `<mask id="${id}-m"><path d="${path}" fill="#FFFFFF"/><path d="${path}" fill="none" stroke="#000000" stroke-width="${lineWidth.toFixed(2)}" ${LINE}/></mask>` +
-      `<g mask="url(#${id}-m)"><path d="${path}" fill="none" stroke="${this.colour}" stroke-width="${gamePixels(28).toFixed(3)}" clip-path="url(#${id}-c)"` +
+      `<g mask="url(#${id}-m)"><path d="${path}" fill="none" stroke="${this.colour}" stroke-width="${gamePixels(16).toFixed(3)}" clip-path="url(#${id}-c)"` +
       ` stroke-dasharray="${gamePixels(22).toFixed(3)} ${gamePixels(20.5).toFixed(3)}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
   }
 
@@ -654,7 +660,7 @@ export class AreaLook {
       body = `<path d="${path}" fill="${colour}" fill-opacity="${0.1 + lift}"/>` +
         `<path d="${path}" fill="none" stroke="${colour}" stroke-opacity="0.8" stroke-width="${screenPixels(4)}" stroke-dasharray="4 3" ${LINE}/>`;
     } else if (this.effect === 'territory' && state === 'selected') {
-      body = this.pieces.filter(one => one.length).map(one => this.dotted(one)).join('');
+      body = this.pieces.filter(one => one.length).map(one => this.dots(one)).join('');
     } else if (this.zoom === 'far') {
       const shapes = this.pieces.filter(one => one.length).map(one => pathOf(outline(one)));
       body = shapes.map(shape => `<path d="${shape}" fill="${colour}" fill-opacity="${0.06 + lift}"/>` + this.band(shape, lift)).join('') +
