@@ -300,7 +300,8 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
   ].sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
   // Labels under their objects with the alliance's tag (her, 16 Dec 01:27, 15:20): "DVL BT1", "DVL Alliance HQ" over
   // "Tundra"; shown with the players' names.
-  const labels = '<g class="hm-city-names">' + placedObjects.filter(one => !FORT_COUNTS[one.object.kind]).map(one => {
+  // Facilities' names show zoomed out too, as in the game (her screenshots, 16 Dec 17:27); the rest with the players' names.
+  const nameUnder = (one: typeof placedObjects[number]) => {
     const lines = one.object.label(hooks?.alliances.find(alliance => alliance.id === one.item.allianceId)?.tag);
     if (!lines?.length) return '';
     const [middleX, middleY] = at(one.object.x + one.object.size / 2, one.object.y + one.object.size / 2);
@@ -311,7 +312,9 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
     const facility = one.object instanceof NoPorting;
     return `<text class="hm-city-name hm-object-label" x="${middleX.toFixed(2)}" y="${top.toFixed(2)}"${colour && !facility ? ` style="fill: ${colour}"` : ''}>` +
       lines.map((line, index) => `<tspan x="${middleX.toFixed(2)}" dy="${index ? '1.15em' : '0'}"${facility ? (index && colour ? ` style="fill: ${colour}"` : ' style="fill: #FFFFFF"') : ''}>${escapeForPage(line)}</tspan>`).join('') + '</text>';
-  }).join('') + '</g>';
+  };
+  const labels = '<g class="hm-city-names">' + placedObjects.filter(one => !FORT_COUNTS[one.object.kind] && !(one.object instanceof NoPorting)).map(nameUnder).join('') + '</g>' +
+    '<g class="hm-facility-names">' + placedObjects.filter(one => one.object instanceof NoPorting).map(nameUnder).join('') + '</g>';
   return layer('near') + layer('far') + layer('far', 'squares', true) + `<g class="hm-not-needed">${notNeededMarks}</g>` + '<g class="hm-hover-mark"></g>' + `<g class="hm-selected-mark">${mark}</g>` + pictures + labels;
 }
 
