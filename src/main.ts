@@ -3839,6 +3839,11 @@ function handleClicks(event: MouseEvent): void {
     draw();
     return;
   }
+  // Add player's panel and Add alliance's list close with a click anywhere outside them (her, 16 Dec 13:04); the click
+  // still does what it was on.
+  if (workChoices.get('tyrant-add-player') === 'yes' && !target.closest('.add-panel, [data-tyrant="addplayer"]')) { closeAddPlayer(); draw(); }
+  if (workChoices.get('tyrant-adding') === 'yes' && !target.closest('[data-tyrant-new-alliance], [data-tyrant="adding"]')) {
+    workChoices.set('tyrant-adding', ''); draw(); }
   if (nicknameClick(target)) return;
   if (answerWhichAccount(target)) return;
   if (!target.closest('.availability-question [data-player-search]') && handleAvailabilityClick(target)) return;
@@ -7398,6 +7403,9 @@ function startListening(): void {
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
       setAccountMenu(false);
+      // Escape closes Add player's panel and Add alliance's list too.
+      if (workChoices.get('tyrant-add-player') === 'yes' || workChoices.get('tyrant-adding') === 'yes') {
+        closeAddPlayer(); workChoices.set('tyrant-adding', ''); draw(); }
     });
     // The profile's names and board names are sized to their columns once drawn, and again
     // when the window changes width or the site's fonts arrive.
