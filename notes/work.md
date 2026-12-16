@@ -4,8 +4,19 @@ Only what is open, a few lines each. Detail lives in notes/events, notes/pages a
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
 ## Now: Hive map on the PREVIEW (15 Dec; nothing live until she says)
-- 16 Dec: castle, forts, strongholds grow as in the game, ruins go when outgrown, names under (map.md, last section).
-  On the preview; waits on her verdict. Next she named: fixed items, side tools as navigation only.
+- Where it stands, 16 Dec 22:30 (read first in a new chat):
+  - Castle, forts, strongholds grow as in the game up to their ruins' size, then shrink with the map; ruins go when
+    outgrown; fortresses drawn 20% smaller; names over the base in the selected blue #74E4FB (map.md, last section).
+  - Facility names at close zoom: she called them too crowded and liked the alliance tag showing who holds each;
+    asked her whether to show only the tag until closer: no answer yet.
+  - Next she named: once she has placed them, facilities, forts, castle and turrets are fixed (no one else edits them)
+    and their side tools become navigation only (go to them).
+  - Still open from her list: the bottom X box's first click after load goes to the map; mountains and water to check
+    on the page; cities on Plan from players with their current tag (picture first); skins and a simple/skin view;
+    the map as squares view; a holder's tag under forts and the castle.
+  - Tests only in the workspace (tools/render, /tmp/shots scripts), never her browser; no test data in her map.
+- Fortress work of 16 Dec is done and live (notes/pages/fortress.md, last sections); season planning's new places and
+  totals order are on the preview only.
 - Everything she specified is in notes/pages/map.md, section "The Hive map as she specified it", with her notes not
   built yet and the open questions. Read it whole before any Hive work.
 - On the preview (last push 15 Dec 19:15 local): selection as ground, one selection until right click/Esc, HQ and
