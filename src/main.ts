@@ -4797,7 +4797,8 @@ function tyrantRosterMarkup(): string {
     });
   const lists = inAllianceOrder(rosters, roster => allianceById(String(roster.alliance_id)) ??
     { id: String(roster.alliance_id), tag: String(roster.alliance_id), sortOrder: 999, isMain: false, isStateAlliance: false, mainAllianceId: null } as Alliance).map(roster => ({ rosterId: String(roster.id), allianceId: String(roster.alliance_id), tag: allianceTagOf(roster.alliance_id),
-    combatants: people(roster.id, 'joiner'), fillers: people(roster.id, 'filler') }));
+    combatants: people(roster.id, 'joiner'), fillers: people(roster.id, 'filler'),
+    gamePower: roster.game_power === null || roster.game_power === undefined ? null : Number(roster.game_power) }));
   const choices = lists.map(list => ({ rosterId: list.rosterId, tag: list.tag,
     full: { joiner: list.combatants.length >= COMBATANT_PLACES, filler: list.fillers.length >= FILLER_PLACES } }));
   // ICE unless the row chose another (Roxanne, 10 Dec: "By default it's ice all the time").
