@@ -201,3 +201,5 @@ Follows the standards; this file holds what is particular to Fortress.
 - 16 Dec: every alliance is offered in every phase, those that left too (her: "I decide where I put them").
   Publish writes every phase of the season (her: "you publish it fully"); it used to keep played phases. Season planning shows each phase's date small
   under it (her: "just so i can orient myself").
+- 16 Dec 20:50: publishing a draft makes it the season and removes the draft (no two copies); the season is then
+  edited itself (Edit with no draft open writes the season).
