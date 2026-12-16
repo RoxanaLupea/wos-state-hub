@@ -20,7 +20,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   pulse, ring that leaves the line once a second; territory band zoomed in, square lines zoomed out; picture sizes
   matched to the frames (tools/render/fit-picture.py); the tile shape the game's zoomed in, square root of 2. Pictures:
   tools/render/map-objects-gallery.py OUT (the game beside ours, the states, the movement). Waits on her verdict and
-  on: dashed territory edges (the game's "Not garrisoned" HQ and banner), tile shape 1.41 vs the map's 1.56.
+  on: tile shape 1.41 vs the map's 1.56. 12:45 her: a selected banner or HQ has the dotted border; built (its square:
+  16% of its colour and the game's dashes, 30 px on, 12.5 off, 8 thick).
   12:36 her: every object is selected the same way with the same animation; her frames are moments of it. Built so:
   one ring and line beat for all, each comparison stopped at its frame's moment.
 - Waits on her: mountain and lake pictures; slider numbers for the other elements; yes or no on a tag column in
