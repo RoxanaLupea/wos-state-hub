@@ -206,3 +206,5 @@ Mistakes: 50
 - 16 Dec 15:40: made the map's bottom X Y bar place and move elements; it is the game's navigation bar, showing where the map is and going to a tile. Placing by coordinates needs its own place, asked her where.
 - 16 Dec 16:15-16:28: built the side bar toolbar by guessing (first a popup, then a column that grew) instead of showing her first; the New tag box came out the size of three cities. She asked to be shown before building.
 - 16 Dec 17:37: saved Stronghold No. 2 myself while she was placing it; it was on the map twice until removed (17:50). Check the map before adding a game fact that she may be placing.
+- 16 Dec 18:13: drew the forts' ground as a small patch and removed their names without checking her video; her video (18:19) showed the 60-tile square and the names zoomed in. Put back.
+- 16 Dec 18:23: merging each alliance's territory into one shape broke where banners touch only at a corner (diagonal grey slabs); she found it. Outline fixed.
