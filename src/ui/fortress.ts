@@ -500,7 +500,8 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
   const lines = panels && options.showsLines ? new SeasonLines(options.assignments).markup() : '';
   const side = options.linesFirst
     ? `${lines}${panels}${options.places ?? ''}${ranking}` : `${panels}${ranking}${options.places ?? ''}${lines}`;
-  const totals = options.places || panels ? `<div class="fp-side totals">${side}</div>` : '';
+  const totals = options.places || panels
+    ? `<div class="fp-side totals${options.linesFirst && lines ? ' lines-first' : ''}">${side}</div>` : '';
 
   // Without totals (nothing published, or a guest) the Season panel sits in the middle (Roxanne, 8 Dec).
   return `<div class="season-merge${totals ? '' : ' alone'}">` +
@@ -657,4 +658,17 @@ export function leadBuffsCard(options: LeadBuffsOptions): string {
   return '<div class="fort-phase-card glass lead-buffs"><h2 class="fort-phase-title"><span class="fort-phase-text">' +
     '<span>Buffs to collect from</span></span></h2>' +
     `<div class="lb-body">${blocks}</div></div>`;
+}
+
+// A rank's three places kept together (her, 17 Dec 00:26): 1ST and the alliance standing there, then 1st and EX1, each
+// in the rank's colour (fainter for the academy, fainter still for the extra) with the picker of who stands there.
+export function rankTrio(rank: number, main: Alliance, names: [string, string, string], places: Record<string, string>,
+  alliances: Alliance[]): string {
+  const part = (name: string, faint: number, inner: string) =>
+    `<span class="trio-part" style="--line-colour:${placeColour(rank, faint)}"><b>${escapeForPage(name.replace('EXTRA ', 'EX'))}</b>${inner}</span>`;
+  const picker = (name: string) => `<select class="trio-pick" data-fort-place="${escapeForPage(name)}"><option value="">—</option>` +
+    alliances.map(alliance => `<option value="${escapeForPage(alliance.id)}"${places[name] === alliance.id ? ' selected' : ''}>` +
+      `${escapeForPage(alliance.tag)}</option>`).join('') + '</select>';
+  return '<div class="rank-trio">' + part(names[0], 0, `<span class="trio-tag">${escapeForPage(main.tag)}</span>`) +
+    part(names[1], 1, picker(names[1])) + part(names[2], 2, picker(names[2])) + '</div>';
 }

@@ -11,7 +11,6 @@ import { dayFromText } from '../calendar/days.ts';
 import type { Alliance } from '../data/alliances.ts';
 import type { Row } from '../data/records.ts';
 import type { WorkContext } from './working-pages.ts';
-import { placeColour } from './fortress.ts';
 
 const MONTHS_COUNTED = 2;
 const SVS_PER_SEASON = 2;
@@ -155,18 +154,17 @@ export class SeasonPrepRanking extends PrepRanking {
   // there like that?"). While planning (her, 17 Dec 00:19): "the rank, and then the alliance, and then the prep points,
   // and then the percentage, and a way of selecting the second and third alliance where needed" (choicesOf: a row's
   // dropdowns).
-  override markup(choicesOf?: (rank: number) => string): string {
-    const rankWord = (index: number) => ['1ST', '2ND', '3RD', '4TH'][index] ?? String(index + 1);
+  override markup(trioOf?: (rank: number, alliance: Alliance) => string): string {
+    // While planning (her, 17 Dec 00:26: "We need to figure out how we keep those three together. the 3 tags from the
+    // rank"): each rank's three places side by side in one group, 1ST with its alliance, then its academy (1st) and its
+    // extra (EX1) with their pickers, in the rank's colour, fainter for the academy and fainter still for the extra.
     const rows = this.lines.map((line, index) => '<tr>' +
-      (choicesOf ? `<td class="prep-rank"><span style="--line-colour:${placeColour(index % 4, 0)}">${rankWord(index)}</span></td>` : '') +
-      `<td class="alliance-name">${escapeForPage(line.alliance.tag)}</td>` +
-      `<td>${this.pointsText(line.total)}</td><td>${this.shareText(line.total)}</td>` +
-      (choicesOf ? `<td class="prep-choices">${choicesOf(index)}</td>` : '') + '</tr>').join('');
+      (trioOf ? `<td class="prep-trio-cell">${trioOf(index, line.alliance)}</td>`
+        : `<td class="alliance-name">${escapeForPage(line.alliance.tag)}</td>`) +
+      `<td>${this.pointsText(line.total)}</td><td>${this.shareText(line.total)}</td></tr>`).join('');
     return '<table class="reward-matrix prep-matrix">' +
-      (choicesOf ? '<colgroup><col class="prep-rank-column"><col class="fp-tag-column"><col><col><col class="prep-choices-column"></colgroup>'
-        : '<colgroup><col class="fp-tag-column"><col><col></colgroup>') +
-      '<thead><tr>' + (choicesOf ? '<th>Rank</th>' : '') + '<th class="alliance-column">SvS</th><th>Prep points</th><th>%</th>' +
-      (choicesOf ? '<th></th>' : '') + '</tr></thead>' +
+      (trioOf ? '<colgroup><col class="prep-trio-column"><col><col></colgroup>' : '<colgroup><col class="fp-tag-column"><col><col></colgroup>') +
+      `<thead><tr><th class="alliance-column">${trioOf ? 'Rank' : 'SvS'}</th><th>Prep points</th><th>%</th></tr></thead>` +
       `<tbody>${rows}</tbody></table>` +
       (this.runs.length ? '' : '<p class="prep-none">No SvS before this season.</p>');
   }
@@ -179,9 +177,9 @@ export function prepRankingMarkup(context: WorkContext): string | null {
 }
 
 export function seasonPrepRankingMarkup(results: Row[] | null, details: Row[] | null, alliances: Alliance[],
-  seasonStart: number, choicesOf?: (rank: number) => string): string {
+  seasonStart: number, trioOf?: (rank: number, alliance: Alliance) => string): string {
   if (!results || !details) return '';
-  return `<section class="fp blue prep-ranking">${new SeasonPrepRanking(results, details, alliances, seasonStart).markup(choicesOf)}</section>`;
+  return `<section class="fp blue prep-ranking">${new SeasonPrepRanking(results, details, alliances, seasonStart).markup(trioOf)}</section>`;
 }
 
 // The main alliances in the order of the season's SvS ranking, those with points first (her, 17 Dec 00:15: "the first,
