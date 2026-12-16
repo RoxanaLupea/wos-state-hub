@@ -5,7 +5,7 @@ import './pages.css';
 import { fortRewardOf, isBuffItem, itemLabel, itemName, itemShortName } from '../data/catalog.ts';
 import { PIN_ICON } from './edit-forms.ts';
 import type { FortReward } from '../data/catalog.ts';
-import { allianceById, inAllianceOrder } from '../data/alliances.ts';
+import { allianceById, allianceGroups, inAllianceOrder } from '../data/alliances.ts';
 import {
   FORT_NAMES, FORT_PHASES, SHARED_WITH_STATE, battleDayOf, creditedAllianceId,
   isStronghold
@@ -60,10 +60,11 @@ export function drawnReward(reward: FortReward): string {
     `<span class="tile-qty">${escapeForPage(rewardAmount(reward.quantity))}</span></span>`;
 }
 
-// The lookup the crediting rule needs: which alliance an academy belongs to.
+// The lookup the crediting rule needs: which alliance an academy belongs to, or the one an alliance taking forts
+// is linked to (her, 16 Dec: COW and KOT for TOP, GAL and FG1 for DVL).
 function mainAllianceIdOf(allianceId: string): string | null {
   const alliance = allianceById(allianceId);
-  return alliance ? alliance.mainAllianceId ?? alliance.id : null;
+  return alliance ? alliance.mainAllianceId ?? alliance.connectedToId ?? alliance.id : null;
 }
 
 export interface FortressBoardOptions {
@@ -115,24 +116,24 @@ function choiceChip(choice: string, label: string, alliance: Alliance | undefine
 
 function choiceRows(editing: InPlaceEditing, attribute: string, isOn: (choice: string) => boolean): string {
   const sorted = inAllianceOrder(editing.alliances);
-  // The site's alliance order (11 Dec), a row per group: the state alliances, the main alliances, the academies, the
-  // other alliances, then the extras (a plan's EX places); "—" (nobody) closes the last row.
-  const isExtra = (alliance: Alliance) => alliance.id.startsWith('@EXTRA');
-  const states = sorted.filter(alliance => alliance.isStateAlliance);
-  const mains = sorted.filter(alliance => !states.includes(alliance) && alliance.isMain);
-  const academies = sorted.filter(alliance => !states.includes(alliance) && !alliance.isMain && alliance.mainAllianceId);
-  const others = sorted.filter(alliance =>
-    !states.includes(alliance) && !mains.includes(alliance) && !academies.includes(alliance) && !isExtra(alliance));
-  const extras = sorted.filter(isExtra);
+  // The site's alliance order (11 Dec), a row per group (allianceGroups); "—" (nobody) closes the last row.
   const chips = (list: Alliance[]) => list.map(alliance =>
     choiceChip('holder|' + alliance.id, alliance.tag, alliance, isOn('holder|' + alliance.id), attribute)).join('');
-  const holders = [states, mains, academies, others, extras].filter(list => list.length)
-    .map((list, index, all) => `<div class="fort-choices-row">${chips(list)}` +
-      (index === all.length - 1 ? choiceChip('holder|', '—', undefined, isOn('holder|'), attribute) : '') + '</div>').join('');
+  // Two rows (her, 16 Dec): the main four, with the state alliance as this is a battle event, then their academies
+  // and "—" (nobody). Every other alliance (linked ones, those that left) waits under More, with a search.
+  const [states, mains, academies, others, extras] = allianceGroups(sorted, true);
+  const picked = others.find(alliance => isOn('holder|' + alliance.id));
+  const more = others.length
+    ? `<details class="fort-more"${picked ? ' open' : ''}><summary class="fort-choice">More</summary>` +
+      `<div class="fort-more-list"><input type="search" class="fort-more-search" placeholder="Search" aria-label="Search alliances">` +
+      `<div class="fort-choices-row">${chips(others)}</div></div></details>` : '';
+  const holders = `<div class="fort-choices-row">${chips([...states, ...mains])}</div>` +
+    `<div class="fort-choices-row">${chips(academies)}${choiceChip('holder|', '—', undefined, isOn('holder|'), attribute)}</div>` +
+    (extras.length ? `<div class="fort-choices-row">${chips(extras)}</div>` : '') + more;
   // A reward counts for the holder unless it is given to someone else, so only the
   // others are offered; giving it to the same one again gives it back to the holder.
   const credits = choiceChip('credit|' + SHARED_WITH_STATE, 'state', undefined, isOn('credit|' + SHARED_WITH_STATE), attribute) +
-    sorted.filter(alliance => !alliance.mainAllianceId)
+    sorted.filter(alliance => !alliance.mainAllianceId && !alliance.connectedToId && !alliance.id.startsWith('@EXTRA'))
       .map(alliance => choiceChip('credit|' + alliance.id, alliance.tag, undefined, isOn('credit|' + alliance.id), attribute)).join('');
   return `<div class="fort-choices holders">${holders}</div>` +
     `<div class="fort-choices credits"><span>Reward for</span>${credits}</div>`;

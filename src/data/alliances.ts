@@ -5,6 +5,8 @@ export interface Alliance {
   name: string;
   tag: string;
   mainAllianceId: string | null;
+  // The alliance this one takes forts for: its rewards count for that one (COW and KOT for TOP, GAL and FG1 for DVL).
+  connectedToId?: string | null;
   // One of the state's main alliances (Roxanne, 9 Dec: "Main are first 4"): its card shows every event time, a dash
   // where none is set yet.
   isMain: boolean;
@@ -24,7 +26,7 @@ export interface Alliance {
 export async function loadAlliances(): Promise<Alliance[]> {
   const { data, error } = await database()
     .from('alliances')
-    .select('id, name, tag, main_alliance_id, base_color, second_color, accent_color, logo_file, sort_order, left_on, is_main, is_state_alliance')
+    .select('id, name, tag, main_alliance_id, connected_to_id, base_color, second_color, accent_color, logo_file, sort_order, left_on, is_main, is_state_alliance')
     .eq('status', 'approved')
     .order('sort_order');
 
@@ -35,6 +37,7 @@ export async function loadAlliances(): Promise<Alliance[]> {
     name: row.name,
     tag: row.tag,
     mainAllianceId: row.main_alliance_id,
+    connectedToId: row.connected_to_id ?? null,
     isMain: row.is_main === true,
     isStateAlliance: row.is_state_alliance === true,
     baseColor: row.base_color,
@@ -118,3 +121,21 @@ export function allianceFamilyOf(allianceId: string | null): string[] {
   return [mainId].concat(
     allianceList.filter(alliance => alliance.mainAllianceId === mainId).map(alliance => alliance.id));
 }
+
+// The groups every alliance picker shows, a row each in the site's order: the state alliances, the main alliances, the
+// academies, the other alliances, then the extras (a plan's EX places).
+export function allianceGroups(sorted: Alliance[]): Alliance[][];
+export function allianceGroups(sorted: Alliance[], keepEmpty: true): [Alliance[], Alliance[], Alliance[], Alliance[], Alliance[]];
+// The groups in order: state alliances, the mains, the academies, the others, the made-up places. Empty ones are left
+// out unless asked to keep each in its place.
+export function allianceGroups(sorted: Alliance[], keepEmpty = false): Alliance[][] {
+  const isExtra = (alliance: Alliance) => alliance.id.startsWith('@EXTRA');
+  const states = sorted.filter(alliance => alliance.isStateAlliance);
+  const mains = sorted.filter(alliance => !states.includes(alliance) && alliance.isMain);
+  const academies = sorted.filter(alliance => !states.includes(alliance) && !alliance.isMain && alliance.mainAllianceId);
+  const others = sorted.filter(alliance =>
+    !states.includes(alliance) && !mains.includes(alliance) && !academies.includes(alliance) && !isExtra(alliance));
+  const groups = [states, mains, academies, others, sorted.filter(isExtra)];
+  return keepEmpty ? groups : groups.filter(list => list.length);
+}
+
