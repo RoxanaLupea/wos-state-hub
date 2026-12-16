@@ -456,11 +456,13 @@ function totalsPanelOf(kind: string, corner: string, built: Matrix, order: strin
 // On a phone, under the season, the same panels as beside it on a computer (her, 17 Dec 00:30: "I need to see these on
 // the phone too ... the phone is just like stuck in the version we had 1 million years ago"): the Fort and SH totals,
 // the SvS prep points and the lines.
-export function phoneSeasonPanels(assignments: FortAssignment[], seasonStart: number, prepRanking = ''): string {
-  return '<div class="fp-side totals phone-totals">' +
+export function phoneSeasonPanels(assignments: FortAssignment[], seasonStart: number, prepRanking: string, linesFirst: boolean): string {
+  const lines = new SeasonLines(assignments).markup();
+  // While planning the lines come first, as beside the season on a computer.
+  return '<div class="fp-side totals phone-totals">' + (linesFirst ? lines : '') +
     totalsPanelOf('purple', 'Fort', buildMatrix(assignments, seasonStart, false), [], false) +
     totalsPanelOf('gold', 'SH', buildMatrix(assignments, seasonStart, true), [], false) +
-    prepRanking + new SeasonLines(assignments).markup() + '</div>';
+    prepRanking + (linesFirst ? '' : lines) + '</div>';
 }
 
 // The season's reward totals as tables, under the season on a phone (Roxanne, 7 Dec: Season and Rewards are one tab,

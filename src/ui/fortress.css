@@ -738,6 +738,27 @@
   .phone-totals .fp .reward-matrix td { padding: 0.25rem 0; font-size: 0.75rem; }
   .phone-totals .fp .reward-matrix td.alliance-name { padding-left: 0.375rem; font-size: 0.6875rem; }
   .phone-totals .fp.season-lines { padding: 0.5rem; }
+  .phone-totals .fp.prep-ranking { overflow: visible; }
+  .phone-totals .rank-pop { left: 0; transform: none; }
   .phone-totals .sl-table .sl-name-column { width: 1.75rem; }
   .phone-totals .sl-bar { font-size: 0.5625rem; }
+}
+
+/* Planning on a phone (her, 17 Dec 00:37): the plans' bar wraps over the screen's width, its parts a little smaller,
+   Cancel and Save on the right of the last line. */
+@media (max-width: 999px) {
+  .fort-season-head:has(.bt-drafts) { flex-wrap: wrap; justify-content: flex-start; }
+  .fort-season-head .bt-drafts, .fort-season-head .bt-drafts:has(> .fp-draft-pick-at) { width: 100%; flex-wrap: wrap; gap: 0.5rem 0.75rem; }
+  .fort-season-head .bt-drafts .segmented button { padding-left: 0.625rem; padding-right: 0.625rem; }
+  .fort-season-head .bt-drafts .fp-draft-pick { max-width: 11rem; height: 2rem; min-height: 0; padding: 0 1.5rem 0 0.625rem;
+    font-size: 0.875rem; font-weight: 800; }
+  .fort-season-head .bt-drafts > .bt-draft-acts:last-child { margin-left: auto; }
+  .fort-season .fort-spot.editable { position: relative; }
+  /* A tapped fort's choices float over the season as on the computer, rows of pills across, opening towards the
+     middle of the screen. */
+  .fort-season .fort-card-choices { position: absolute; z-index: 20; top: 100%; left: 0; width: max-content;
+    max-width: 19.5rem; padding: 0.5rem; border-radius: 0.75rem; background: var(--popup-glass);
+    border: 1px solid var(--glass-border); box-shadow: var(--popup-edge), 0 0.75rem 1.75rem rgba(0, 0, 0, 0.55); }
+  .fort-season .fort-grid td:nth-last-child(-n+4) .fort-card-choices { left: auto; right: 0; }
+  .fort-season .fort-card-choices .fort-choices-row { display: flex; flex-direction: row; flex-wrap: wrap; gap: 0.3125rem; }
 }
