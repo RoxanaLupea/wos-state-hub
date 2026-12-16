@@ -341,3 +341,14 @@ Differences from the game: WoSTools gives Rearmament 54 h (game 55 h); mobi.gg g
   run's 2.5 h / 100M / 1.5 h); third skin named Frostwing Phantom; the tower skins named Winter Watcher (WOS Wiki, a
   guide, matches the picture); the Tyrant pack's chest named 10K Resource Supply Chest; Alliance Point Ranking's chest
   is the 10K Resource Supply Chest (was Resource Chest Lv. 1-2); trophies on orange tiles as in game.
+
+## Alliance Battle Roster after sign-up closed (her 4 screenshots, 16 Dec; tyrant/2026-12-16-09..12); the game, confirmed
+- "Registration closed". "The Power top 110 alliances can join the battlefield after sign-up (as well as their Chiefs)".
+- 1458's alliances on it (her: every alliance from our state is in these pictures): 3 [DVL]DEVILEMPIRE 104,373,466,430;
+  86 [SKY]LoveAndPeace 71,608,932,045; 92 [TOP]Habibis 68,217,516,081. [dvl]babydvl ranked 212 with 19,515,904,824
+  (out). ICE is not on it.
+- 110th, the last to qualify: [GRG] #1390 59,813,611,399.
+- Top 8: 1 [TNS] #1389 120,252,124,923; 2 [FBO] #1433 115,502,269,779; 3 [DVL] #1458; 4 [DMT] #1366 103,041,251,895;
+  5 [M90] #1377 98,585,551,403; 6 [CAT] #1426 97,764,348,336; 7 [N17] #1417 97,710,766,210; 8 [MAD] #1358 94,593,408,980.
+- Saved 16 Dec: event_run_alliances qualifying_power 59,813,611,399 for the run of 20 Dec; the line-up's alliances set to
+  DVL, SKY and TOP (ICE's empty list removed, SKY's added). The alliances' powers wait on a column (asked her).
