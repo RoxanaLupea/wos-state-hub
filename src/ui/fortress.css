@@ -410,7 +410,10 @@
   .fp .fort-grid .reward-tile { zoom: 0.78; }
 }
 @media (min-width: 1000px) {
-  .season-merge { --season-area: var(--main-area);
+  /* The season one column less than the main area, 11 of its 12: only the space between the phases gives, every tag
+     and tile keeps its size (her, 16 Dec 23:43-23:45: "The only thing you are allowed to touch in that left table is
+     the distance between phases"; "Make it fit in 11 columns"). The side takes the column. */
+  .season-merge { --season-area: calc(var(--main-area) - var(--column) - var(--gutter));
     display: grid; grid-template-columns: var(--season-area) minmax(0, 1fr);
     grid-template-rows: minmax(2.75rem, auto) auto minmax(0, 1fr); column-gap: var(--gutter); align-items: start; flex: 1 1 auto; min-height: 0; }
   .season-merge > .distribution { grid-column: 1; }
