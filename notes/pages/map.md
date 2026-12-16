@@ -388,3 +388,12 @@ Game rules and her plan for the maps.
 - On top in a banner's or HQ's bar moves its placing time before the other alliances' squares it overlaps; a banner cut
   off from its HQ holds nothing, so it does not help until that alliance's HQ is placed.
 
+
+## Castle, fortresses and strongholds as the game draws them (her, 16 Dec; measured from her screenshots and videos)
+- They shrink slower than the map: drawn width (screen px) = 63.3 x (true width px)^0.35, never smaller than true
+  (src/ui/hive-map.ts growOf). They grow about the middle of their base (footprint), not of the picture.
+- When a grown fort is as big as its ruins square, the ruins square goes (FORT_RUINS_GONE); the castle's ruins and red
+  zone the same at its own size (CASTLE_RUINS_GONE). Facility names go at that step too.
+- One difference from the game, hers: the name under every fort, stronghold and castle at every zoom.
+- Once she is done, facilities, forts, castle and turrets are fixed (no one else edits them); their side tools become
+  navigation only (go to them). Not built yet.

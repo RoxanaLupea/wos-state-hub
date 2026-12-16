@@ -4,6 +4,8 @@ Only what is open, a few lines each. Detail lives in notes/events, notes/pages a
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
 ## Now: Hive map on the PREVIEW (15 Dec; nothing live until she says)
+- 16 Dec: castle, forts, strongholds grow as in the game, ruins go when outgrown, names under (map.md, last section).
+  On the preview; waits on her verdict. Next she named: fixed items, side tools as navigation only.
 - Everything she specified is in notes/pages/map.md, section "The Hive map as she specified it", with her notes not
   built yet and the open questions. Read it whole before any Hive work.
 - On the preview (last push 15 Dec 19:15 local): selection as ground, one selection until right click/Esc, HQ and
