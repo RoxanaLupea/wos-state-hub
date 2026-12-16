@@ -5,7 +5,7 @@ import './pages.css';
 import { fortRewardOf, isBuffItem, itemLabel, itemName, itemShortName } from '../data/catalog.ts';
 import { PIN_ICON } from './edit-forms.ts';
 import type { FortReward } from '../data/catalog.ts';
-import { allianceById, allianceGroups, inAllianceOrder } from '../data/alliances.ts';
+import { allianceById, allianceGroups, alliancesHereOn, inAllianceOrder } from '../data/alliances.ts';
 import {
   FORT_NAMES, FORT_PHASES, SHARED_WITH_STATE, battleDayOf, creditedAllianceId,
   isStronghold
@@ -98,7 +98,10 @@ const STEP_RIGHT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" 
 // same way, as a second, smaller row of choices.
 export interface InPlaceEditing {
   season: number;
+  // Every alliance, those that left too: each phase offers the ones in the state on its battle day.
   alliances: Alliance[];
+  // The season's first battle day, for the phases' days.
+  seasonStart: number;
   style: 'paint' | 'chips';
   // Paint: the choice picked in the palette, as "holder|<alliance id or empty>" or
   // "credit|<'' for the holder, 'shared', or an alliance id>".
@@ -113,8 +116,8 @@ export function choiceChip(choice: string, label: string, alliance: Alliance | u
     (alliance ? ` style="${bannerStyle(alliance)}"` : '') + `>${escapeForPage(label)}</button>`;
 }
 
-function choiceRows(editing: InPlaceEditing, attribute: string, isOn: (choice: string) => boolean): string {
-  const sorted = inAllianceOrder(editing.alliances);
+function choiceRows(editing: InPlaceEditing, attribute: string, isOn: (choice: string) => boolean, phase: number): string {
+  const sorted = inAllianceOrder(alliancesHereOn(editing.alliances, battleDayOf(editing.seasonStart, phase)));
   // The site's alliance order (11 Dec), a row per group (allianceGroups); "—" (nobody) closes the last row.
   const chips = (list: Alliance[]) => list.map(alliance =>
     choiceChip('holder|' + alliance.id, alliance.tag, alliance, isOn('holder|' + alliance.id), attribute)).join('');
@@ -133,7 +136,7 @@ function choiceRows(editing: InPlaceEditing, attribute: string, isOn: (choice: s
 // The palette above the cards, for painting.
 function paintPalette(editing: InPlaceEditing | null): string {
   if (!editing || editing.style !== 'paint') return '';
-  return `<div class="fort-palette">${choiceRows(editing, 'data-fort-brush', choice => choice === editing.brush)}</div>`;
+  return `<div class="fort-palette">${choiceRows(editing, 'data-fort-brush', choice => choice === editing.brush, 1)}</div>`;
 }
 
 // A card or cell while planning: tapping it paints the picked choice on it, or opens
@@ -146,7 +149,7 @@ function editingAttributes(editing: InPlaceEditing | null, phase: number, fort: 
 function openChoices(editing: InPlaceEditing | null, phase: number, fort: string, one: FortAssignment | undefined): string {
   if (!editing || editing.style !== 'chips' || editing.openPlace !== editing.season + '|' + phase + '|' + fort) return '';
   return `<div class="fort-card-choices">${choiceRows(editing, 'data-fort-choose', choice =>
-    choice === 'holder|' + (one?.allianceId ?? '') || (Boolean(one) && choice === 'credit|' + (one?.creditedTo ?? '')))}</div>`;
+    choice === 'holder|' + (one?.allianceId ?? '') || (Boolean(one) && choice === 'credit|' + (one?.creditedTo ?? '')), phase)}</div>`;
 }
 
 // The season and phase on screen in the middle, the arrows to the other phases at the
@@ -406,8 +409,9 @@ export function seasonTotalsTables(assignments: FortAssignment[], seasonStart: n
 // Fortress Season and Rewards as one page on a computer (Roxanne, 7 Dec; notes/standards/layout.md "Page templates",
 // notes/pages/fortress.md): a planning tool. Over columns 1 to 7 the reward distribution, a Fortresses panel in purple
 // and a Strongholds panel in gold, the buildings down the side ("F1", "SH1") and the phases across, each cell as on the
-// Season page; over the other 4 the alliances' totals for the season in the same two panels. No dates, no season
-// title, no arrows, no other text ("absolutely unnecessary"). A guest sees the distribution alone, with no alliances.
+// Season page; over the other 4 the alliances' totals for the season in the same two panels. No season title, no
+// arrows, no other text ("absolutely unnecessary"); each phase's date small under it, to find her way (her, 16 Dec).
+// A guest sees the distribution alone, with no alliances.
 export function seasonPlanPage(options: SeasonTableOptions): string {
   const held = holdersOf(options.assignments);
   const phases = Array.from({ length: FORT_PHASES }, (_, index) => index + 1);
@@ -415,7 +419,7 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
   const headings = phases.map(phase =>
     `<th class="${phase === options.playedPhase ? 'now' : ''}">` +
     `<button type="button" class="fort-phase-open" data-fortress-phase-day="${battleDayOf(options.seasonStart, phase)}">` +
-    `Phase ${phase}</button></th>`).join('');
+    `Phase ${phase}<small>${weekdayAndDate(shortDayText(battleDayOf(options.seasonStart, phase)))}</small></button></th>`).join('');
   // One simple table for the whole season, as the planning spreadsheet was: the 12 forts, then the 4 strongholds
   // under a line, with a plain row of phases above (Roxanne, 9 Dec: "forts and strongholds in the same table without
   // the solid header, just a simple table"; "we need to be able to plan for the entire season, and having all the

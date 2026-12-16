@@ -1496,9 +1496,9 @@ function fortDraftTakes(placeText: string, choice: string): boolean {
   return true;
 }
 
-function fortressInPlace(season: number): InPlaceEditing | null {
+function fortressInPlace(season: number, seasonStart: number): InPlaceEditing | null {
   return plansForts(person) && view.fortressEditing
-    ? { season, alliances: alliancesStillHere(alliances), style: view.fortressPickStyle,
+    ? { season, seasonStart, alliances, style: view.fortressPickStyle,
         brush: view.fortressBrush, openPlace: view.fortressOpenPlace }
     : null;
 }
@@ -1517,7 +1517,7 @@ function fortressSeasonMarkup(): string {
   const options = {
     seasonNumber: place.season, seasonStart: place.seasonStart, assignments,
     playedPhase: played.season === place.season ? played.phase : null,
-    pencil: fortressPencil(), editing: fortressInPlace(place.season), showsAlliances
+    pencil: fortressPencil(), editing: fortressInPlace(place.season, place.seasonStart), showsAlliances
   };
   // On a computer, state managers, admins and R4s plan here: Edit in the title row, and while planning the season planned with its
   // drafts, the open draft on screen.
@@ -1550,10 +1550,10 @@ function fortressSeasonMarkup(): string {
             ? { ...one, allianceId: shownAs(one.allianceId, places), creditedTo: creditShownAs(one.creditedTo, places) } : one),
       // The dropdowns offer the places while the plan shows its places, our alliances otherwise.
       editing: open
-        ? { season: shown, style: 'chips',
+        ? { season: shown, seasonStart, style: 'chips',
             // Seeing tags, the extras are still offered as EX1 to EX4 (an extra stands for whoever its place is set to).
             alliances: fortPlans.showsPlaces ? PLACE_ALLIANCES
-              : [...alliancesStillHere(alliances), ...PLACE_ALLIANCES.filter(one => one.id.startsWith('@EXTRA'))],
+              : [...alliances, ...PLACE_ALLIANCES.filter(one => one.id.startsWith('@EXTRA'))],
             brush: '', openPlace: view.fortressOpenPlace }
         : null,
       places: open ? planPlaces(places, [...MAIN_PLACES, ...EXTRA_PLACES], ours) : ''
@@ -6148,6 +6148,10 @@ function saveFortChoice(placeText: string, choice: string): void {
   const [season, phase, fort] = placeText.split('|');
   const [field, value] = choice.split('|');
   const place = { season: Number(season), phase: Number(phase), fort };
+  // An alliance holds forts only in the phases before it left the state.
+  const paintedDay = fortBattleDayOf(place.season, place.phase);
+  const painted = field === 'holder' && value ? alliances.find(one => one.id === value) : undefined;
+  if (painted?.leftOn && paintedDay !== null && dayFromText(painted.leftOn) <= paintedDay) return;
   const held = fortAssignments.find(one => one.season === place.season && one.phase === place.phase && one.fort === fort);
   const battleDay = fortBattleDayOf(place.season, place.phase);
   const battleAt = held?.battleTimeUtc && battleDay !== null
