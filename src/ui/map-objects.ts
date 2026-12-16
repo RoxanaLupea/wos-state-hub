@@ -439,13 +439,13 @@ export interface MarkStyle {
   glow: [number, number, number];   // the light added to the ground (screen blend, as the game's glow adds light)
   glowStrength: number;
   line: string;                     // the thin line on the edge
-  lineFaint: number;                // the line's weakest moment in its slow pulse (1 = no pulse)
+  lineFaint: number;                // how faint the line starts when selected, then beats (1 = steady)
   ring: boolean;                    // selected: a ring leaves the edge again and again
 }
 export const MARK_STYLES: Record<Exclude<State, 'onMap'>, MarkStyle> = {
   // Glow: the ground gains green and blue; next to the edge the game's ground (179,186,214) turns (178,208,252),
-  // its HQ's (218,214,217) turns (216,233,254). Line (116,228,251) at its strongest, (145,220,252) at its weakest.
-  selected: { name: 'selected', glow: [0, 118, 255], glowStrength: 1, line: '#74E4FB', lineFaint: 0.55, ring: true },
+  // its HQ's (218,214,217) turns (216,233,254). Line (116,228,251) at its strongest.
+  selected: { name: 'selected', glow: [0, 118, 255], glowStrength: 1, line: '#74E4FB', lineFaint: 0.45, ring: true },
   hover: { name: 'hover', glow: [255, 255, 255], glowStrength: 0.3, line: '#FFFFFF', lineFaint: 1, ring: false },
   placingFits: { name: 'fits', glow: [0, 90, 255], glowStrength: 0.8, line: '#3D8FFF', lineFaint: 1, ring: false },
   placingBlocked: { name: 'blocked', glow: [255, 40, 40], glowStrength: 0.6, line: '#FF4B4B', lineFaint: 1, ring: false }
@@ -453,18 +453,23 @@ export const MARK_STYLES: Record<Exclude<State, 'onMap'>, MarkStyle> = {
 
 // How strong the glow is at a distance inside the edge (phone pixels): full for the first 20, then fading to half in
 // the middle (the city's: full to 22, 0.55 at 50; the HQ's 0.8 at 60); past the line it still lights the ground for
-// about 10 pixels.
+// about 15 pixels (the city's ground gains 20 in blue there).
 const glowAt = (pixels: number) => pixels < 20 ? 1 : 0.5 + 0.5 * Math.exp(-(pixels - 20) / 35);
 
-// The game's selected ring, measured at 10 frames a second on the city: it leaves the line (6.5 px out), slows as it
-// goes (12.5, 17, 21, 24, 27, 29, 29.5 px, one frame each), keeps its light until near the end, then is gone for
-// three frames before the next one: once a second. Its distance grows with the object (the HQ's was 42 px), so it is
-// the square itself, scaled about its middle: by 1.045 at the start to 1.20 at the end.
+// The game's selected ring, the same on every object (her, 16 Dec 12:36: "all of them are selected in the same way and
+// they have that animation"). Measured at 10 frames a second on the city: it leaves the line (7 px out), slows as it
+// goes (13.5, 18, 21.5, 24.5, 27, 29, 29.5 px, one frame each), brightest just after it leaves and fading all the way
+// (its light 0.89, 1, 1, 0.91, 0.83, 0.75, 0.65, 0.57), about 9 px wide; then it is gone for three frames before the
+// next one: once a second. Its distance grows with the object, so it is the square itself scaled about its middle,
+// 1.045 at the start to 1.20 at the end: her other frames are moments of the same ring (HQ at 0.55 s, iron mine 0.27,
+// coal mine 0.59, city 0.39).
 const RING_SCALES = [1.045, 1.086, 1.117, 1.144, 1.164, 1.185, 1.199, 1.202];
-const RING_LIGHT = [0.98, 1, 1, 0.98, 0.95, 0.95, 0.9, 0.83];
+const RING_LIGHT = [0.89, 1, 1, 0.91, 0.83, 0.75, 0.65, 0.57];
+// The line's strength through the same second, from the ring leaving it (her city frames 7 to 16).
+const LINE_BEAT = [0.94, 0.97, 1, 0.97, 0.94, 0.89, 0.81, 0.79, 0.79, 0.89, 0.94];
 
 // The mark on the ground of a square, as the game's selected HQ and city: light added to the ground, strongest along
-// the inside of the edge and a little past it; a thin bright line on the edge that slowly pulses; and the ring.
+// the inside of the edge and a little past it; a thin bright line on the edge that beats with the ring; and the ring.
 export class Mark {
   constructor(readonly x: number, readonly y: number, readonly size: number, readonly style: MarkStyle) {}
 
@@ -472,7 +477,7 @@ export class Mark {
     const { x, y, size, style } = this, reach = perpendicular(size);
     // The glow: squares from the outside in, each a little weaker, the whole added to the ground at once.
     const steps: string[] = [];
-    for (const [outside, strength] of [[12, 0.12], [8, 0.35], [4, 0.6]] as const)
+    for (const [outside, strength] of [[16, 0.2], [12, 0.35], [8, 0.45], [4, 0.7]] as const)
       steps.push(`<polygon points="${scaledDiamond(x, y, size, 1 + gamePixels(outside) / reach)}" fill="${rgb(style.glow, strength * style.glowStrength)}"/>`);
     for (let inside = 0; inside < 100; inside += 4) {
       const scale = 1 - gamePixels(inside) / reach;
@@ -481,14 +486,19 @@ export class Mark {
     }
     const glow = `<g style="mix-blend-mode: screen">${steps.join('')}</g>`;
     const edge = diamond(x, y, size);
+    // The line beats with the ring, once a second: strongest just after the ring leaves it, weakest while the ring is
+    // gone (the city's line: red 116 at its strongest, 131 at its weakest, on ground of 179). When the object is
+    // first selected the line comes in over half a second, from under half its strength (the city's first frames,
+    // the HQ's frame just after it was selected).
     const pulse = style.lineFaint < 1
-      ? `<animate attributeName="opacity" values="${style.lineFaint};1;${style.lineFaint}" dur="1.6s" repeatCount="indefinite"/>` : '';
-    const line = `<g>${pulse}<polygon points="${edge}" fill="none" stroke="${style.line}" stroke-opacity="0.35" stroke-width="${screenPixels(9)}" ${LINE}/>` +
-      `<polygon points="${edge}" fill="none" stroke="${style.line}" stroke-width="${screenPixels(4.5)}" ${LINE}/></g>`;
+      ? `<animate attributeName="opacity" values="${LINE_BEAT.join(';')}" keyTimes="${LINE_BEAT.map((_, i) => (i / 10).toFixed(1)).join(';')}" dur="1s" repeatCount="indefinite"/>` : '';
+    const fadeIn = style.lineFaint < 1 ? `<animate attributeName="opacity" values="${style.lineFaint};1" dur="0.5s" fill="freeze"/>` : '';
+    const line = `<g>${fadeIn}<g>${pulse}<polygon points="${edge}" fill="none" stroke="${style.line}" stroke-opacity="0.35" stroke-width="${screenPixels(9)}" ${LINE}/>` +
+      `<polygon points="${edge}" fill="none" stroke="${style.line}" stroke-width="${screenPixels(4.5)}" ${LINE}/></g></g>`;
     return `<g class="mo-mark mo-${style.name}" pointer-events="none">${glow}${line}${style.ring ? this.ring() : ''}</g>`;
   }
 
-  // The ring: about 12 phone pixels wide (at half its light) and soft, the game's light lavender-blue added to the ground.
+  // The ring: about 10 phone pixels wide (at half its light; 9.5 on the city, 11.5 on the HQ) and soft, the game's light lavender-blue added to the ground.
   ring(): string {
     const { x, y, size } = this;
     const times = RING_SCALES.map((_, i) => (i / 10).toFixed(2)).concat(['0.75', '1']);
@@ -498,7 +508,7 @@ export class Mark {
     const layer = (width: number, strength: number) =>
       `<polygon points="${scaledDiamond(x, y, size, RING_SCALES[0])}" fill="none" stroke="${rgb([20, 100, 255], strength)}" stroke-width="${screenPixels(width)}" ${LINE}>${animate}</polygon>`;
     return `<g style="mix-blend-mode: screen"><animate attributeName="opacity" values="${light}" keyTimes="${times.join(';')}" dur="1s" repeatCount="indefinite"/>` +
-      layer(16, 0.35) + layer(11, 0.7) + layer(6, 1) + '</g>';
+      layer(14, 0.35) + layer(10, 0.7) + layer(5.5, 1) + '</g>';
   }
 }
 

@@ -124,7 +124,7 @@ function territoryScene(zoom: Zoom, across: number, up: number, scale: number): 
 }
 
 // The game beside ours: her frame cut around the object, and ours drawn at the same tile size on the game's ground
-// colour there, the ring stopped at about the same moment.
+// colour there, the ring stopped at the frame's moment (measured from how far the ring is from the line).
 interface Compare { title: string; frame: string; frameWidth: number; centreX: number; centreY: number; tile: number; across: number; up: number;
   ground: string; time: number; objects: Scene['objects']; centre: Tile; zoom?: Zoom }
 function compare(one: Compare): string {
@@ -140,15 +140,15 @@ function compare(one: Compare): string {
 const hq3 = (owner: string) => new Territory('hq', 100, 100, owner, PICTURES.hq, 'tundra');
 const compares: Compare[] = [
   { title: 'Selected HQ', frame: 'full-second-33-selected-hq.jpg', frameWidth: 1080, centreX: 581.5, centreY: 1439, tile: 265, across: 3.6, up: 3.6,
-    ground: 'rgb(218,214,217)', time: 0.5, objects: [{ object: hq3('other'), state: 'selected' }], centre: { x: 101.5, y: 101.5 } },
+    ground: 'rgb(218,214,217)', time: 0.55, objects: [{ object: hq3('other'), state: 'selected' }], centre: { x: 101.5, y: 101.5 } },
   { title: 'Selected city', frame: 'full-second-2-selected-city.jpg', frameWidth: 1080, centreX: 639, centreY: 1468, tile: 264, across: 3, up: 3.2,
-    ground: 'rgb(179,186,214)', time: 0.4, objects: [{ object: new City('p', 'City', 100, 100, 'gal', PICTURES['castle-other']), state: 'selected' }], centre: { x: 101, y: 101 } },
+    ground: 'rgb(179,186,214)', time: 0.39, objects: [{ object: new City('p', 'City', 100, 100, 'gal', PICTURES['castle-other']), state: 'selected' }], centre: { x: 101, y: 101 } },
   { title: 'Selected iron mine', frame: 'full-second-30-selected-iron-mine.jpg', frameWidth: 1080, centreX: 540, centreY: 1262.5, tile: 265, across: 2.9, up: 2.7,
-    ground: 'rgb(217,220,239)', time: 0.4, objects: [{ object: new Building('alliance-iron-mine', 100, 100, 2, PICTURES['alliance-iron-mine'], 'other', false, 'all', false), state: 'selected' }], centre: { x: 101, y: 101 } },
+    ground: 'rgb(217,220,239)', time: 0.27, objects: [{ object: new Building('alliance-iron-mine', 100, 100, 2, PICTURES['alliance-iron-mine'], 'other', false, 'all', false), state: 'selected' }], centre: { x: 101, y: 101 } },
   { title: 'Selected coal mine', frame: 'full-second-18-selected-coal-mine.jpg', frameWidth: 1080, centreX: 906, centreY: 1555, tile: 259, across: 2.6, up: 2.8,
-    ground: 'rgb(158,167,198)', time: 0.4, objects: [{ object: new Building('alliance-coal-mine', 100, 100, 2, PICTURES['alliance-coal-mine'], 'dvl', false, 'all', false), state: 'selected' }], centre: { x: 101, y: 101 } },
+    ground: 'rgb(158,167,198)', time: 0.59, objects: [{ object: new Building('alliance-coal-mine', 100, 100, 2, PICTURES['alliance-coal-mine'], 'dvl', false, 'all', false), state: 'selected' }], centre: { x: 101, y: 101 } },
   { title: 'Selected banner', frame: 'full-second-9-selected-banner-and-its-territory.jpg', frameWidth: 1080, centreX: 565, centreY: 932, tile: 290, across: 2.4, up: 2.8,
-    ground: 'rgb(209,223,224)', time: 0.4, objects: [{ object: new Territory('banner', 100, 100, 'dvl', PICTURES['banner-dvl-yellow']), state: 'selected' }], centre: { x: 100.5, y: 100.5 } },
+    ground: 'rgb(209,223,224)', time: 0.48, objects: [{ object: new Territory('banner', 100, 100, 'dvl', PICTURES['banner-dvl-yellow']), state: 'selected' }], centre: { x: 100.5, y: 100.5 } },
   // For the moving comparison: the city at the size of her 10-frames-a-second cut (tenth-*.jpg), drawn large enough
   // to cut the same piece out of it.
   { title: 'Selected city moving', frame: 'tenth-09.jpg', frameWidth: 760, centreX: 398, centreY: 469, tile: 253, across: 3.2, up: 5.2,

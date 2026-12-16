@@ -52,12 +52,13 @@ with sync_playwright() as p:
         if title.endswith('moving'): continue
         section.screenshot(path=str(out / f'{name_of(title)}.png'), scale='device' if title.startswith('Game and ours') else 'css')
     # The movement beside the game's: her 14 frames of the selected city (10 a second, twice over) and ours cut the same
-    # way, ours started when the game's ring leaves the line (her frame 7).
+    # way, each of ours at the moment of the game's frame beside it (her frame 7 is the ring leaving the line), a second
+    # after selecting so the line has come in.
     moving = page.query_selector('section[data-sheet$="moving"] svg')
     (out / 'moving').mkdir(exist_ok=True)
     from PIL import Image
     for i in range(28):
-        page.evaluate(f"() => {{ const svg = document.querySelector('section[data-sheet$=\"moving\"] svg'); svg.pauseAnimations(); svg.setCurrentTime({((i - 6) % 10) / 10}); }}")
+        page.evaluate(f"() => {{ const svg = document.querySelector('section[data-sheet$=\"moving\"] svg'); svg.pauseAnimations(); svg.setCurrentTime({1 + ((i % 14 + 1 - 7) % 10) / 10}); }}")
         moving.screenshot(path='/tmp/ours.png', scale='device')
         ours = Image.open('/tmp/ours.png').convert('RGB')
         w, h = ours.size
