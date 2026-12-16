@@ -14,8 +14,11 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   preview branch, compiled and tested, not wired into the map yet. Every rule she gave on 15-16 Dec is in map.md under
   "The Hive map as she specified it" (the object, zones, banner order and connection to the HQ, labels, pop-up pick,
   colours) and "How the game highlights" (her video 1000131809.mp4: selected, territory zoomed in and out).
-  Next: build the look like the game, from that note, and show her a picture of each object in each state.
-- Selected's look is not settled: hers on 21:31 too faint, 00:26 near black; the video shows the game's.
+- 16 Dec 02:45: the game's look built into the classes (preview, src/ui/map-objects.ts: Mark, AreaLook, MapGrid
+  territoryMarkup): selected light cyan with the moving second line, hover the same in white, placing blue / red per
+  tile, territory zoomed in (band along the edge) and out (even, each square's line), facility and globe areas.
+  Pictures of every object in every state: tools/render/map-objects-gallery.py OUT. Sent to her; waits on her verdict.
+  Not wired into the map yet. Pictures without her slider numbers take her half-tile rule (fit 0).
 - Waits on her: mountain and lake pictures; slider numbers for the other elements; yes or no on a tag column in
   map_elements; whether a dead banner holds tiles; TOP and top's colours (their banner colours offered).
 
