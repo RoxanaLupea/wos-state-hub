@@ -1484,10 +1484,17 @@ function fortPlansClick(target: HTMLElement): boolean {
       const places = draft ? resolvedPlaces(draft) : {};
       // Published, the draft becomes the season: no second copy is kept (her, 16 Dec). The season itself is edited
       // from then on.
-      setFortDraftPlaces(asked.id, places).then(() => publishFortDraft(asked.id, season, 1)).then(() => deleteFortDraft(asked.id)).then(async () => {
-        fortPlans.drafts = (fortPlans.drafts ?? []).filter(one => one.id !== asked.id);
-        fortPlans.snapshot?.delete(asked.id);
-        if (fortPlans.open === asked.id) fortPlans.open = null;
+      // A fort whose place stands for no alliance (an EX place left empty) cannot go into the season; then the draft is
+      // kept, so nothing it holds is lost (16 Dec: Fort 3 and Fort 10 of phase 1 were dropped this way).
+      const dropped = Object.entries(draft?.content ?? {}).filter(([, entry]) =>
+        entry?.allianceId?.startsWith('@') && !places[entry.allianceId.slice(1)]).length;
+      setFortDraftPlaces(asked.id, places).then(() => publishFortDraft(asked.id, season, 1))
+        .then(() => dropped ? undefined : deleteFortDraft(asked.id)).then(async () => {
+        if (!dropped) {
+          fortPlans.drafts = (fortPlans.drafts ?? []).filter(one => one.id !== asked.id);
+          fortPlans.snapshot?.delete(asked.id);
+          if (fortPlans.open === asked.id) fortPlans.open = null;
+        }
         fortAssignments = await loadFortAssignments().catch(() => fortAssignments);
         fortSaveProblem = '';
         draw();
