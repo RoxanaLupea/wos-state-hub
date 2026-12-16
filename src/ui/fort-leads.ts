@@ -11,7 +11,7 @@ import { REMOVE_ICON } from './data-table.ts';
 import { SAVE_ICON } from './battle-common.ts';
 
 export interface FortLeadsOptions {
-  // Every alliance; the page shows the ones that hold forts (mains, academies, those linked to a main).
+  // Every alliance; the page shows the main alliances only (her, 16 Dec: "only main alliances").
   alliances: Alliance[];
   leads: RallyLead[];
   // The alliances this viewer keeps the leads of.
@@ -53,10 +53,8 @@ class AllianceLeadsCard {
 
 export function fortLeadsPage(options: FortLeadsOptions): string {
   const pictureById = new Map((options.players ?? []).map(player => [player.id, player.avatar]));
-  const [states, mains, academies, others] = allianceGroups(inAllianceOrder(options.alliances.filter(one => !one.leftOn)), true);
-  // The alliances that take forts: the state alliance, the mains, their academies and those linked to a main.
-  const shown = [...states, ...mains, ...academies, ...others.filter(one => one.connectedToId)]
-    .filter(one => options.canEdit(one.id) || options.leads.some(lead => lead.allianceId === one.id));
+  const [, mains] = allianceGroups(inAllianceOrder(options.alliances.filter(one => !one.leftOn)), true);
+  const shown = mains.filter(one => options.canEdit(one.id) || options.leads.some(lead => lead.allianceId === one.id));
   const cards = shown.map(alliance => new AllianceLeadsCard(alliance,
     options.leads.filter(lead => lead.allianceId === alliance.id).sort((one, other) => one.sortOrder - other.sortOrder),
     options.canEdit(alliance.id), id => pictureById.get(id) ?? null).markup());
