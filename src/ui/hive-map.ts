@@ -49,7 +49,10 @@ const FIXED_CATEGORIES: Category[] = [
     { kind: 'alliance-iron-mine', picture: 'map/alliance-iron-mine', label: 'Iron', size: 2, map: 'both' }
   ] },
   { id: 'facilities', label: 'Facilities', picture: 'map/facility-1',
-    options: [1, 2, 3, 4].map(level => ({ kind: `facility-${level}`, picture: `map/facility-${level}`, label: `Lv. ${level}`, size: 3, map: 'both' })) }
+    options: [1, 2, 3, 4].map(level => ({ kind: `facility-${level}`, picture: `map/facility-${level}`, label: `Lv. ${level}`, size: 3, map: 'both' })) },
+  // Fortresses and strongholds, 6x6 (her, 16 Dec 01:14), part of the game's map: on every view (her, 16 Dec 17:10).
+  { id: 'fortresses', label: 'Fortress', picture: 'map/fortress', options: [{ kind: 'fortress', picture: 'map/fortress', label: 'Fortress', size: 6, map: 'both' }] },
+  { id: 'strongholds', label: 'Stronghold', picture: 'map/stronghold', options: [{ kind: 'stronghold', picture: 'map/stronghold', label: 'Stronghold', size: 6, map: 'both' }] }
 ];
 // A facility's type (her, 16:21: "we also want to set the type"), the ones in her notes on a complete set; saved with
 // its level as 'facility-<level>:<type>'.
