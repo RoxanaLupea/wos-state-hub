@@ -44,6 +44,9 @@ export function bannerStyle(alliance: Alliance): string {
   const base = main
     ? mixWithWhite(owner.baseColor ?? '#6F9BE6', 0.4)
     : owner.baseColor ?? '#6F9BE6';
+  // A place's tag in its line's colour exactly, solid, not the faded fill of an alliance's tag (her, 17 Dec 00:00:
+  // "why ... are they using the colors of the lowercase ... instead of using the bright color from the uppercase").
+  if (alliance.id.startsWith('@')) return `--banner-base:${base};--banner-fill:${base};--banner-edge:${base}`;
   return bannerStyleOf(base);
 }
 
