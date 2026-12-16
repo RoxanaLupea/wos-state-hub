@@ -149,9 +149,10 @@ const TURRETS = [[594, 594], [594, 604], [604, 594], [604, 604]];
 const CASTLE_SQUARE = { x: 594, y: 594, size: 12 };
 const RED_ZONE = { x: 586, y: 586, size: 28 };
 const RUINS = { x: 552, y: 552, size: 96 };
-// A fortress's ruins: grey ground like the castle's, which cities can port into, always on the map (her, 16 Dec 17:27).
-// Fortress No. 1 stands at X:237 Y:828 and its ruins' bottom corner is X:210 Y:801 (her screenshots, 16 Dec 17:29): 27
-// tiles out from its bottom corner, taken as the same all round, as the castle's ruins are centred on the castle.
+// A fortress's or stronghold's ruins: grey ground like the castle's, which cities can port into, always on the map (her,
+// 16 Dec 17:27). Fortress No. 1 stands at X:237 Y:828, its ruins' bottom corner X:210 Y:801; Stronghold No. 2 at X:400
+// Y:597, its ruins' X:373 Y:570 (her screenshots, 16 Dec 17:29, 17:37): 27 tiles out from the bottom corner for both,
+// taken as the same all round, as the castle's ruins are centred on the castle.
 const FORT_RUINS_REACH = 27;
 const FORT_COUNTS: Record<string, number> = { fortress: 12, stronghold: 4 };
 // Grey ruins ground over a square, fading into the ice at its edge (the castle's and the fortresses').
@@ -163,7 +164,7 @@ function ruinsMarkup(area: { x: number; y: number; size: number }): string {
     `<polygon fill="url(#hm-castle-ground)" points="${corners(area.x, area.y, area.size)}" mask="url(#${id})" pointer-events="none"/>`;
 }
 function fortRuinsMarkup(items: PlacedElement[]): string {
-  return items.filter(one => baseKind(one.kind) === 'fortress')
+  return items.filter(one => FORT_COUNTS[baseKind(one.kind)])
     .map(one => ruinsMarkup({ x: one.x - FORT_RUINS_REACH, y: one.y - FORT_RUINS_REACH, size: 6 + FORT_RUINS_REACH * 2 })).join('');
 }
 // A picture standing on its footprint as on the castle map: its base fits the footprint's diamond, centred on it.
