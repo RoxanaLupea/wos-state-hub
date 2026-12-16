@@ -100112,5 +100112,545 @@
     "quantity": 500,
     "sortOrder": 13029,
     "source": "emi-wos video (guide)"
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-1-hervor-shards",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "hervor-shards",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 13030
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-2-karol-shards",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "karol-shards",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 13031
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-3-ligeia-shards",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "ligeia-shards",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 13032
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-4-custom-mythic-hero-gear-chest",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "custom-mythic-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 13033
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-5-lucky-hero-gear-chest",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "lucky-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 28,
+    "sortOrder": 13034
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-6-essence-stones",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 28,
+    "sortOrder": 13035
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-7-mithril",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "mithril",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 13036
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-8-design-plans",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "design-plans",
+    "tile": "orange",
+    "quantity": 20,
+    "sortOrder": 13037
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-9-polishing-solution",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "polishing-solution",
+    "tile": "purple",
+    "quantity": 100,
+    "sortOrder": 13038
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-10-hardened-alloy",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "hardened-alloy",
+    "tile": "blue",
+    "quantity": 10000,
+    "sortOrder": 13039
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-11-charm-secrets",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "charm-secrets",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 13040
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-12-charm-design",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "charm-design",
+    "tile": "orange",
+    "quantity": 32,
+    "sortOrder": 13041
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-13-charm-guide",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "charm-guide",
+    "tile": "orange",
+    "quantity": 32,
+    "sortOrder": 13042
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-14-pet-food",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "pet-food",
+    "tile": "blue",
+    "quantity": 3000,
+    "sortOrder": 13043
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-15-pet-advancement-materials-custom-chest",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "pet-advancement-materials-custom-chest",
+    "tile": "orange",
+    "quantity": 4,
+    "sortOrder": 13044
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-16-advanced-wild-mark",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "advanced-wild-mark",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 13045
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-17-fire-crystal",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 20,
+    "sortOrder": 13046
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-18-speedup-general-1h",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 8,
+    "sortOrder": 13047
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-19-speedup-research-1h",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "speedup-research-1h",
+    "tile": "blue",
+    "quantity": 9,
+    "sortOrder": 13048
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-20-speedup-training-1h",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "speedup-training-1h",
+    "tile": "blue",
+    "quantity": 9,
+    "sortOrder": 13049
+  },
+  {
+    "id": "rw-dragonborn-truck-shop-21-custom-resource-chest-3",
+    "eventTypeId": "dragonborn-truck",
+    "list": "shop",
+    "itemId": "custom-resource-chest-3",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 13050
+  },
+  {
+    "id": "rw-tyrant-prediction-shop-1-custom-mythic-hero-gear-chest",
+    "eventTypeId": "tyrant-prediction",
+    "list": "shop",
+    "itemId": "custom-mythic-hero-gear-chest",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 13051
+  },
+  {
+    "id": "rw-tyrant-prediction-shop-2-fire-crystal",
+    "eventTypeId": "tyrant-prediction",
+    "list": "shop",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 13052
+  },
+  {
+    "id": "rw-tyrant-prediction-shop-3-mithril",
+    "eventTypeId": "tyrant-prediction",
+    "list": "shop",
+    "itemId": "mithril",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 13053
+  },
+  {
+    "id": "rw-tyrant-prediction-shop-4-essence-stones",
+    "eventTypeId": "tyrant-prediction",
+    "list": "shop",
+    "itemId": "essence-stones",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 13054
+  },
+  {
+    "id": "rw-tyrant-prediction-shop-5-mythic-general-hero-shard",
+    "eventTypeId": "tyrant-prediction",
+    "list": "shop",
+    "itemId": "mythic-general-hero-shard",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 13055
+  },
+  {
+    "id": "rw-tyrant-prediction-shop-6-design-plans",
+    "eventTypeId": "tyrant-prediction",
+    "list": "shop",
+    "itemId": "design-plans",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 13056
+  },
+  {
+    "id": "rw-tyrant-prediction-shop-7-polishing-solution",
+    "eventTypeId": "tyrant-prediction",
+    "list": "shop",
+    "itemId": "polishing-solution",
+    "tile": "purple",
+    "quantity": 1,
+    "sortOrder": 13057
+  },
+  {
+    "id": "rw-tyrant-prediction-shop-8-hardened-alloy",
+    "eventTypeId": "tyrant-prediction",
+    "list": "shop",
+    "itemId": "hardened-alloy",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 13058
+  },
+  {
+    "id": "rw-tyrant-prediction-shop-9-speedup-general-1h",
+    "eventTypeId": "tyrant-prediction",
+    "list": "shop",
+    "itemId": "speedup-general-1h",
+    "tile": "blue",
+    "quantity": 1,
+    "sortOrder": 13059
+  },
+  {
+    "id": "rw-frostwind-journey-missions-season-missions-log-in-for-5-day-s-dragon-mark",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Season Missions",
+    "itemId": "dragon-mark",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 13060
+  },
+  {
+    "id": "rw-frostwind-journey-missions-season-missions-log-in-for-5-day-s-scaled-crystal",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Season Missions",
+    "itemId": "scaled-crystal",
+    "tile": "orange",
+    "quantity": 30,
+    "sortOrder": 13061
+  },
+  {
+    "id": "rw-frostwind-journey-missions-season-missions-log-in-for-5-day-s-vivid-flames",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Season Missions",
+    "itemId": "vivid-flames",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 13062
+  },
+  {
+    "id": "rw-frostwind-journey-missions-season-missions-do-40-trades-with-nomadic-merchants-dragon-mark",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Season Missions",
+    "itemId": "dragon-mark",
+    "tile": "orange",
+    "quantity": 500,
+    "sortOrder": 13063
+  },
+  {
+    "id": "rw-frostwind-journey-missions-season-missions-do-40-trades-with-nomadic-merchants-scaled-crystal",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Season Missions",
+    "itemId": "scaled-crystal",
+    "tile": "orange",
+    "quantity": 10,
+    "sortOrder": 13064
+  },
+  {
+    "id": "rw-frostwind-journey-missions-season-missions-do-40-trades-with-nomadic-merchants-vivid-flames",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Season Missions",
+    "itemId": "vivid-flames",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 13065
+  },
+  {
+    "id": "rw-frostwind-journey-missions-season-missions-use-5-000m-of-any-speedup-dragon-mark",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Season Missions",
+    "itemId": "dragon-mark",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 13066
+  },
+  {
+    "id": "rw-frostwind-journey-missions-season-missions-use-5-000m-of-any-speedup-scaled-crystal",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Season Missions",
+    "itemId": "scaled-crystal",
+    "tile": "orange",
+    "quantity": 30,
+    "sortOrder": 13067
+  },
+  {
+    "id": "rw-frostwind-journey-missions-season-missions-use-5-000m-of-any-speedup-vivid-flames",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Season Missions",
+    "itemId": "vivid-flames",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 13068
+  },
+  {
+    "id": "rw-frostwind-journey-missions-season-missions-place-1-tyrant-prediction-s-available-on-day-3-dragon-mark",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Season Missions",
+    "itemId": "dragon-mark",
+    "tile": "orange",
+    "quantity": 500,
+    "sortOrder": 13069
+  },
+  {
+    "id": "rw-frostwind-journey-missions-season-missions-place-1-tyrant-prediction-s-available-on-day-3-scaled-crystal",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Season Missions",
+    "itemId": "scaled-crystal",
+    "tile": "orange",
+    "quantity": 15,
+    "sortOrder": 13070
+  },
+  {
+    "id": "rw-frostwind-journey-missions-season-missions-place-1-tyrant-prediction-s-available-on-day-3-vivid-flames",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Season Missions",
+    "itemId": "vivid-flames",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 13071
+  },
+  {
+    "id": "rw-frostwind-journey-missions-season-missions-make-any-payment-1-time-s-dragon-mark",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Season Missions",
+    "itemId": "dragon-mark",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 13072
+  },
+  {
+    "id": "rw-frostwind-journey-missions-season-missions-make-any-payment-1-time-s-scaled-crystal",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Season Missions",
+    "itemId": "scaled-crystal",
+    "tile": "orange",
+    "quantity": 35,
+    "sortOrder": 13073
+  },
+  {
+    "id": "rw-frostwind-journey-missions-season-missions-make-any-payment-1-time-s-vivid-flames",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Season Missions",
+    "itemId": "vivid-flames",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 13074
+  },
+  {
+    "id": "rw-frostwind-journey-missions-daily-missions-log-in-1-time-today-dragon-mark",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "dragon-mark",
+    "tile": "orange",
+    "quantity": 200,
+    "sortOrder": 13075
+  },
+  {
+    "id": "rw-frostwind-journey-missions-daily-missions-log-in-1-time-today-scaled-crystal",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "scaled-crystal",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 13076
+  },
+  {
+    "id": "rw-frostwind-journey-missions-daily-missions-make-25-alliance-contribution-s-dragon-mark",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "dragon-mark",
+    "tile": "orange",
+    "quantity": 100,
+    "sortOrder": 13077
+  },
+  {
+    "id": "rw-frostwind-journey-missions-daily-missions-make-25-alliance-contribution-s-scaled-crystal",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "scaled-crystal",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 13078
+  },
+  {
+    "id": "rw-frostwind-journey-missions-daily-missions-train-promote-up-100-000-troop-power-dragon-mark",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "dragon-mark",
+    "tile": "orange",
+    "quantity": 200,
+    "sortOrder": 13079
+  },
+  {
+    "id": "rw-frostwind-journey-missions-daily-missions-train-promote-up-100-000-troop-power-scaled-crystal",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "scaled-crystal",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 13080
+  },
+  {
+    "id": "rw-frostwind-journey-missions-daily-missions-gather-10-000-000-resources-dragon-mark",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "dragon-mark",
+    "tile": "orange",
+    "quantity": 100,
+    "sortOrder": 13081
+  },
+  {
+    "id": "rw-frostwind-journey-missions-daily-missions-gather-10-000-000-resources-scaled-crystal",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "scaled-crystal",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 13082
+  },
+  {
+    "id": "rw-frostwind-journey-missions-daily-missions-call-rally-and-hunt-down-5-polar-terror-s-dragon-mark",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "dragon-mark",
+    "tile": "orange",
+    "quantity": 200,
+    "sortOrder": 13083
+  },
+  {
+    "id": "rw-frostwind-journey-missions-daily-missions-call-rally-and-hunt-down-5-polar-terror-s-scaled-crystal",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "scaled-crystal",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 13084
+  },
+  {
+    "id": "rw-frostwind-journey-missions-daily-missions-defeat-10-beasts-dragon-mark",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "dragon-mark",
+    "tile": "orange",
+    "quantity": 200,
+    "sortOrder": 13085
+  },
+  {
+    "id": "rw-frostwind-journey-missions-daily-missions-defeat-10-beasts-scaled-crystal",
+    "eventTypeId": "frostwind-journey",
+    "list": "missions",
+    "band": "Daily Missions",
+    "itemId": "scaled-crystal",
+    "tile": "orange",
+    "quantity": 5,
+    "sortOrder": 13086
   }
 ]

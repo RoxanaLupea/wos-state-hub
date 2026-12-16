@@ -1676,5 +1676,21 @@
   },
   {
     "id": "snowflake-points-unnamed"
+  },
+  {
+    "id": "scaled-crystal",
+    "imageFile": "items/scaled-crystal.png"
+  },
+  {
+    "id": "dragon-mark",
+    "imageFile": "items/dragon-mark.png"
+  },
+  {
+    "id": "vivid-flames",
+    "imageFile": "items/vivid-flames.png"
+  },
+  {
+    "id": "hervor-shards",
+    "imageFile": "heroes/hervor-shard.png"
   }
 ]
