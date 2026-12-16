@@ -591,30 +591,42 @@ export class Mark {
 // inside is always on the same side (corners joined cleanly, no overlaps where two sides meet).
 function outline(tiles: Tile[]): [number, number][][] {
   const inSet = new Set(tiles.map(one => tileKey(one.x, one.y)));
-  const next = new Map<string, [number, number]>();
+  // Each corner's outgoing sides, with the tile each belongs to: where two tiles meet only at a corner, two sides leave
+  // the same corner, and the walk keeps to the tile it came along, so the loops never cross there (her, 16 Dec 18:23).
+  const next = new Map<string, { to: [number, number]; tile: number }[]>();
   const key = (x: number, y: number) => `${x},${y}`;
+  const add = (from: string, to: [number, number], tile: number) => {
+    const list = next.get(from) ?? [];
+    list.push({ to, tile });
+    next.set(from, list);
+  };
   for (const { x, y } of tiles) {
-    if (!inSet.has(tileKey(x, y - 1))) next.set(key(x, y), [x + 1, y]);
-    if (!inSet.has(tileKey(x + 1, y))) next.set(key(x + 1, y), [x + 1, y + 1]);
-    if (!inSet.has(tileKey(x, y + 1))) next.set(key(x + 1, y + 1), [x, y + 1]);
-    if (!inSet.has(tileKey(x - 1, y))) next.set(key(x, y + 1), [x, y]);
+    const tile = tileKey(x, y);
+    if (!inSet.has(tileKey(x, y - 1))) add(key(x, y), [x + 1, y], tile);
+    if (!inSet.has(tileKey(x + 1, y))) add(key(x + 1, y), [x + 1, y + 1], tile);
+    if (!inSet.has(tileKey(x, y + 1))) add(key(x + 1, y + 1), [x, y + 1], tile);
+    if (!inSet.has(tileKey(x - 1, y))) add(key(x, y + 1), [x, y], tile);
   }
   const loops: [number, number][][] = [];
   while (next.size) {
     const [startKey] = Array.from(next.keys());
     let [cx, cy] = startKey.split(',').map(Number);
+    let tile = -1;
     const loop: [number, number][] = [];
     for (let guard = 0; guard < 100000; guard++) {
-      const step = next.get(key(cx, cy));
-      if (!step) break;
-      next.delete(key(cx, cy));
+      const list = next.get(key(cx, cy));
+      if (!list?.length) break;
+      const index = Math.max(0, list.findIndex(one => one.tile === tile));
+      const [step] = list.splice(index, 1);
+      if (!list.length) next.delete(key(cx, cy));
       // Keep only the corners where the outline turns.
       if (loop.length >= 2) {
         const [ax, ay] = loop[loop.length - 2], [bx, by] = loop[loop.length - 1];
         if ((bx - ax) * (cy - by) === (by - ay) * (cx - bx)) loop.pop();
       }
       loop.push([cx, cy]);
-      [cx, cy] = step;
+      tile = step.tile;
+      [cx, cy] = step.to;
     }
     loops.push(loop);
   }
