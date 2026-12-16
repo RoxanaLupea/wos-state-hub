@@ -3629,7 +3629,7 @@ function handleClicks(event: MouseEvent): void {
   }
   if (nicknameClick(target)) return;
   if (answerWhichAccount(target)) return;
-  if (handleAvailabilityClick(target)) return;
+  if (!target.closest('.availability-question [data-player-search]') && handleAvailabilityClick(target)) return;
   if (answerForClick(target)) return;
   if (battleClick(target)) return;
   if (fortPlansClick(target)) return;
@@ -4529,48 +4529,63 @@ let answerForWindow: { look: BattleWindowLook; battleDate: string; day: number }
 function answerForMarkup(look: BattleWindowLook, battleDate: string, day: number): string {
   if (!answersForPlayers(person)) return '';
   answerForWindow = { look, battleDate, day };
-  const button = `<button type="button" class="edit-button" data-answer-for="open">${ADD_ICON}<span><span class="words">Answer for a player</span></span></button>`;
-  if (workChoices.get('answer-for') !== look.eventTypeId + '|' + battleDate) return button;
-  const note = workChoices.get('answer-for-note') ?? '';
-  return button + '<div class="add-panel"><p class="add-label">Player</p>' +
-    playerSearchField({ key: ANSWER_FOR_SEARCH, shown: null, placeholder: 'Name or in-game ID', label: 'Player', picture: true }) +
-    (note ? `<p class="add-note">${escapeForPage(note)}</p>` : '') +
-    '<span class="add-actions"><button type="button" class="quiet-word" data-answer-for="close"><span class="words">Cancel</span></button></span></div>';
+  return `<button type="button" class="edit-button" data-answer-for="open">${ADD_ICON}<span><span class="words">Answer for a player</span></span></button>`;
 }
 
-function closeAnswerFor(): void {
-  workChoices.delete('answer-for');
-  workChoices.delete('answer-for-note');
-  forgetPlayerSearch(ANSWER_FOR_SEARCH);
-}
-
+// The pop-up opens at once with the cursor in the player's box (her, 16 Dec).
 function answerForClick(target: HTMLElement): boolean {
   const button = target.closest<HTMLElement>('[data-answer-for]');
   if (!button || !answerForWindow) return false;
-  const key = answerForWindow.look.eventTypeId + '|' + answerForWindow.battleDate;
-  if (button.dataset.answerFor === 'open' && workChoices.get('answer-for') !== key) {
-    closeAnswerFor();
-    workChoices.set('answer-for', key);
-  } else closeAnswerFor();
-  draw();
+  const at = answerForWindow;
+  forgetPlayerSearch(ANSWER_FOR_SEARCH);
+  askState = { look: at.look, battleDate: at.battleDate, dayText: longDayText(at.day), accounts: [], index: 0,
+    arrive: 0, leave: at.look.length, offset: -new Date().getTimezoneOffset(), forPlayer: true, searchKey: ANSWER_FOR_SEARCH };
+  showAvailabilityAsk(askState);
+  focusPlayerSearch(ANSWER_FOR_SEARCH);
   return true;
+}
+
+// Keyboard shortcuts on the Tyrant Line-up (her, 16 Dec): A answers for a player, P adds a player, L adds an alliance;
+// never while typing in a box or with a pop-up open.
+function lineUpKeys(event: KeyboardEvent): void {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+  const typing = event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable="true"]');
+  // Enter in the player box of Answer for a player or Add player takes the first player listed.
+  if (event.key === 'Enter' && event.target instanceof HTMLElement && event.target.matches('[data-player-search-input]')) {
+    const box = event.target.closest<HTMLElement>(`[data-player-search="${ANSWER_FOR_SEARCH}"], [data-player-search="${TYRANT_ADD_SEARCH}"]`);
+    const first = box?.querySelector<HTMLElement>('.ps-list:not([hidden]) .ps-option');
+    if (first) { event.preventDefault(); event.stopImmediatePropagation(); first.click(); }
+    return;
+  }
+  if (typing || document.querySelector('.availability-question') || !document.querySelector('.tr-controls')) return;
+  const button = { a: '[data-answer-for="open"]', p: '[data-tyrant="addplayer"]', l: '[data-tyrant="adding"]' }[event.key.toLowerCase()];
+  const found = button ? document.querySelector<HTMLElement>('.tr-controls ' + button) : null;
+  if (!found) return;
+  event.preventDefault();
+  found.click();
+}
+
+// The cursor in a player box, so typing starts at once.
+function focusPlayerSearch(key: string): void {
+  window.requestAnimationFrame(() =>
+    document.querySelector<HTMLInputElement>(`[data-player-search="${key}"] [data-player-search-input]`)?.focus());
 }
 
 function answerForPicked(): void {
   const player = playerSearchChoice(ANSWER_FOR_SEARCH);
-  const at = answerForWindow;
-  if (!player || !at) return;
+  const state = askState;
+  if (!player || !state?.forPlayer) return;
   const allianceId = alliances.find(one => one.tag.toLowerCase() === (player.alliance ?? '').toLowerCase())?.id ?? null;
-  const say = (text: string) => { workChoices.set('answer-for-note', text); draw(); };
-  if (!answersForPlayerOf(person, allianceId)) { say('Only players of your alliance.'); return; }
-  const line = (attendanceOf(at.look.eventTypeId, at.battleDate) ?? []).find(one => one.player.playerId === player.id);
-  if (line && !line.answer.answeredBy) { say(`${player.name} answered.`); return; }
-  if (workChoices.has('answer-for-note')) { workChoices.delete('answer-for-note'); draw(); }
+  const line = (attendanceOf(state.look.eventTypeId, state.battleDate) ?? []).find(one => one.player.playerId === player.id);
+  state.note = !answersForPlayerOf(person, allianceId) ? 'Only players of your alliance.'
+    : line && !line.answer.answeredBy ? `${player.name} answered.` : '';
   const account: AskAccount = { playerId: player.id, name: player.name, avatar: player.avatar,
     kindWord: player.alliance ? `[${player.alliance}]` : '', answer: line?.answer ?? null };
-  askState = { look: at.look, battleDate: at.battleDate, dayText: longDayText(at.day), accounts: [account], index: 0,
-    ...startTimes(account, at.look.length), offset: -new Date().getTimezoneOffset(), forPlayer: true };
-  showAvailabilityAsk(askState);
+  state.accounts = state.note ? [] : [account];
+  state.index = 0;
+  Object.assign(state, startTimes(state.accounts[0], state.look.length));
+  const holder = document.querySelector<HTMLElement>('.availability-question');
+  if (holder) { holder.innerHTML = availabilityAsk(state); watchAvailabilitySlider(holder, state); }
 }
 
 function closeAvailabilityAsk(): void {
@@ -4600,7 +4615,7 @@ function handleAvailabilityClick(target: HTMLElement): boolean {
     .then(() => rereadTables('battle_availability'))
     .then(() => {
       attendanceLines.delete(state.look.eventTypeId + '|' + state.battleDate);
-      if (state.forPlayer) { closeAvailabilityAsk(); closeAnswerFor(); draw(); return; }
+      if (state.forPlayer) { closeAvailabilityAsk(); forgetPlayerSearch(ANSWER_FOR_SEARCH); draw(); return; }
       // The next account still to answer, or done.
       const accounts = availabilityAccounts(state.battleDate, state.look.eventTypeId) ?? [];
       const next = accounts.findIndex(one => !one.answer);
@@ -4785,6 +4800,7 @@ function tyrantRosterMarkup(): string {
     void changeTyrantRoster('alliance|' + stateAllianceId);
   }
   const sort = (workChoices.get('attendance-sort') || 'times') as AttendanceSort;
+  if ((run?.members ?? []).length) statePlayers();
   const rosters = run?.rosters ?? [];
   const members = run?.members ?? [];
   const people = (rosterId: unknown, role: string): RosterPerson[] => members
@@ -4792,8 +4808,12 @@ function tyrantRosterMarkup(): string {
     .sort((left, right) => Number(left.sort_order) - Number(right.sort_order) || Number(left.id) - Number(right.id))
     .map(one => {
       const line = lines?.find(answer => answer.player.playerId === String(one.in_game_id));
-      return { memberId: String(one.id), playerId: String(one.in_game_id), name: line?.player.name || String(one.in_game_name ?? ''),
-        avatar: line?.player.avatar ?? null, power: line?.player.power ?? null };
+      // A player added without an answer takes his picture and power from the state's rosters (her, 16 Dec: "their data
+      // is not linked, photo and power").
+      const known = line ? undefined : rosterEntries.get(String(one.in_game_id))?.member;
+      const knownPower = known?.power === undefined || known?.power === null ? null : Number(known.power);
+      return { memberId: String(one.id), playerId: String(one.in_game_id), name: line?.player.name || String(known?.nick_name ?? '') || String(one.in_game_name ?? ''),
+        avatar: line?.player.avatar ?? known?.avatar_url ?? null, power: line?.player.power ?? (Number.isFinite(knownPower) ? knownPower : null) };
     });
   const lists = inAllianceOrder(rosters, roster => allianceById(String(roster.alliance_id)) ??
     { id: String(roster.alliance_id), tag: String(roster.alliance_id), sortOrder: 999, isMain: false, isStateAlliance: false, mainAllianceId: null } as Alliance).map(roster => ({ rosterId: String(roster.id), allianceId: String(roster.alliance_id), tag: allianceTagOf(roster.alliance_id),
@@ -4841,6 +4861,7 @@ async function changeTyrantRoster(action: string): Promise<void> {
     closeAddPlayer();
     if (opening) { workChoices.set('tyrant-add-player', 'yes'); workChoices.set('tyrant-adding', ''); }
     draw();
+    if (opening) focusPlayerSearch(TYRANT_ADD_SEARCH);
     return;
   }
   if (what === 'addally' || what === 'addrole') {
@@ -7102,6 +7123,7 @@ function startListening(): void {
     window.addEventListener('beforeunload', event => {
       if (view.openPage === 'player' && PLAYER_PARTS.some(partHasChanges)) event.preventDefault();
     });
+    document.addEventListener('keydown', lineUpKeys);
     document.addEventListener('keydown', leavePlayerFieldOnEnter);
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
