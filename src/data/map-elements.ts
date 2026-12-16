@@ -34,6 +34,15 @@ export async function placeMapElement(stateNumber: number, item: { kind: string;
   return placedOf(data as Record<string, unknown>);
 }
 
+// Many items at once, as the tiles of a mountain or a lake painted in one stroke (her, 16 Dec 18:37).
+export async function placeMapElements(stateNumber: number, items: { kind: string; x: number; y: number; map: string }[]): Promise<PlacedElement[]> {
+  const { data, error } = await database().from('map_elements')
+    .insert(items.map(item => ({ state_number: stateNumber, kind: item.kind, x: item.x, y: item.y, alliance_id: null, map: item.map })))
+    .select('id, map, kind, x, y, alliance_id, created_at');
+  if (error) throw new Error(error.message);
+  return ((data ?? []) as Record<string, unknown>[]).map(row => placedOf(row));
+}
+
 export async function moveMapElement(id: string, x: number, y: number): Promise<void> {
   const { error } = await database().from('map_elements').update({ x, y }).eq('id', id);
   if (error) throw new Error(error.message);

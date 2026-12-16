@@ -98,6 +98,10 @@
 /* The ground round a fortress or stronghold: a soft ragged dark patch (her screenshots, 16 Dec 17:27). */
 .hm-facility-names { pointer-events: none; }
 .hm-map.very-far .hm-facility-names { display: none; }
+.hm-paint { pointer-events: none; }
+.hm-paint-lake { fill: rgba(110, 159, 214, 0.75); }
+.hm-paint-mountain { fill: rgba(140, 144, 166, 0.8); }
+.hm-obstacle { pointer-events: none; }
 .hm-fort-patch { fill: rgba(62, 66, 92, 0.62); pointer-events: none; }
 .hm-object-number { display: flex; align-items: center; gap: 0.1875rem; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
 .hm-object-number input { width: 1.75rem; height: 1.25rem; padding: 0; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 0.375rem;

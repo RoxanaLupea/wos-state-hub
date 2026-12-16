@@ -14,7 +14,7 @@ import { type MapObject, type State, type Tile, TILE_WIDTH, PICTURES, NO_PICTURE
 // How wide a tile is on the screen when the map opens, CSS pixels (her screenshot, 16 Dec 14:02).
 const OPENING_TILE_PIXELS = 76;
 import { imageUrl } from './event-icon.ts';
-import { type PlacedElement, readMapElements, placeMapElement, moveMapElement, removeMapElement, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt } from '../data/map-elements.ts';
+import { type PlacedElement, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt } from '../data/map-elements.ts';
 
 export interface MapCity { id: string; name: string; tag: string; x: number; y: number }
 
@@ -52,6 +52,12 @@ const FIXED_CATEGORIES: Category[] = [
     options: [1, 2, 3, 4].map(level => ({ kind: `facility-${level}`, picture: `map/facility-${level}`, label: `Lv. ${level}`, size: 3, map: 'both' })) },
   // Fortresses and strongholds, 6x6 (her, 16 Dec 01:14), part of the game's map: on every view (her, 16 Dec 17:10);
   // one button, the two inside it (her, 16 Dec 17:18).
+  // Mountains and water (her, 16 Dec 18:37): tile by tile, painted by clicking or dragging across the map until a right
+  // click; the same on every view. A stand-in look until her pictures come (her, 15 Dec 20:43).
+  { id: 'obstacles', label: 'Mountains and water', picture: '', options: [
+    { kind: 'mountain', picture: '', label: 'Mountain', size: 1, map: 'both' },
+    { kind: 'lake', picture: '', label: 'Water', size: 1, map: 'both' }
+  ] },
   { id: 'forts', label: 'Forts', picture: 'map/fortress', options: [
     { kind: 'fortress', picture: 'map/fortress', label: 'Fortress', size: 6, map: 'both' },
     { kind: 'stronghold', picture: 'map/stronghold', label: 'Stronghold', size: 6, map: 'both' }
@@ -199,6 +205,8 @@ function castleMarkup(): string {
   return `<defs><pattern id="hm-castle-ground" patternUnits="userSpaceOnUse" width="${CASTLE_GROUND}" height="${CASTLE_GROUND}">` +
     `<image href="${imageUrl('map/castle-ground')}" width="${CASTLE_GROUND + 0.05}" height="${CASTLE_GROUND + 0.05}" preserveAspectRatio="none"/></pattern>` +
     `<filter id="hm-fade" x="-0.2" y="-0.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="3"/></filter>` +
+    `<filter id="hm-ragged-small" x="-0.05" y="-0.05" width="1.1" height="1.1"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="noise"/>` +
+    `<feDisplacementMap in="SourceGraphic" in2="noise" scale="0.45" xChannelSelector="R" yChannelSelector="G" result="ragged"/><feGaussianBlur in="ragged" stdDeviation="0.08"/></filter>` +
     `<filter id="hm-ragged" x="-0.1" y="-0.1" width="1.2" height="1.2"><feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="3" seed="7" result="noise"/>` +
     `<feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" result="ragged"/><feGaussianBlur in="ragged" stdDeviation="0.8"/></filter>` +
     `<clipPath id="hm-red-ring"><path fill-rule="evenodd" clip-rule="evenodd" d="${ring}"/></clipPath>` +
@@ -317,7 +325,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
   };
   const labels = '<g class="hm-city-names">' + placedObjects.filter(one => !(one.object instanceof NoPorting)).map(nameUnder).join('') + '</g>' +
     '<g class="hm-facility-names">' + placedObjects.filter(one => one.object instanceof NoPorting).map(nameUnder).join('') + '</g>';
-  return layer('near') + layer('far') + layer('far', 'squares', true) + `<g class="hm-not-needed">${notNeededMarks}</g>` + '<g class="hm-hover-mark"></g>' + `<g class="hm-selected-mark">${mark}</g>` + pictures + labels;
+  return layer('near') + layer('far') + layer('far', 'squares', true) + obstaclesMarkup(items) + `<g class="hm-not-needed">${notNeededMarks}</g>` + '<g class="hm-hover-mark"></g>' + `<g class="hm-selected-mark">${mark}</g>` + pictures + labels;
 }
 
 // An item's picture in the column.
@@ -634,7 +642,7 @@ async function place(option: PlaceOption, x: number, y: number): Promise<boolean
     placed = [...(placed ?? []), item];
     // Banners go down one after another until a right click (her, 16 Dec 15:18: "only for banners"); everything else
     // ends build mode once placed.
-    if (option.kind !== 'banner') chosen = null;
+    if (option.kind !== 'banner' && !isObstacle(option.kind)) chosen = null;
     openCategory = ''; selectedId = ''; selectedCity = ''; pickedTile = null; problem = '';
     placeX = ''; placeY = ''; placeZone = ''; placeNumber = 0;
   } catch (error) {
@@ -673,7 +681,20 @@ let skipClickUntil = 0;
 let carrying: PlaceOption | null = null;
 let pressed: { option: PlaceOption; x: number; y: number } | null = null;
 export function hiveCarries(): boolean {
-  return dragging !== null || carrying !== null;
+  return dragging !== null || carrying !== null || painting !== null;
+}
+const isObstacle = (kind?: string) => kind === 'mountain' || kind === 'lake';
+// A stroke of mountain or water being painted: the tiles it has crossed so far.
+let painting: { map: SVGSVGElement; tiles: Map<string, [number, number]> } | null = null;
+// Mountains and water as the map draws them: each kind's tiles as one shape with a soft ragged edge, stand-in colours.
+function obstaclesMarkup(items: PlacedElement[]): string {
+  const shape = (kind: string, fill: string, edge: string) => {
+    const tiles = items.filter(one => one.kind === kind);
+    if (!tiles.length) return '';
+    const path = tiles.map(one => `M${corners(one.x, one.y, 1)}Z`).join(' ');
+    return `<g class="hm-obstacle hm-${kind}" filter="url(#hm-ragged-small)"><path d="${path}" fill="${fill}" stroke="${edge}" stroke-width="0.06"/></g>`;
+  };
+  return shape('lake', '#6E9FD6', '#6E9FD6') + shape('mountain', '#8C90A6', '#8C90A6');
 }
 
 // The X and Y box sits just beside the pointer and goes with it (her, 16:51 and 17:12).
@@ -769,12 +790,50 @@ function watchClicks(): void {
     hover.innerHTML = new Mark(x, y, size, MARK_STYLES.hover).markup();
   };
   document.addEventListener('pointermove', event => {
-    if (dragging) return;
+    if (dragging || painting) return;
     const map = mapOf();
     if (!map) return;
     const over = isOver(map, event.clientX, event.clientY) && !(event.target as Element | null)?.closest?.('.hm-object-bar, .hm-switches, .hm-placer, .hm-coordinates');
     if (over && (carrying || (event.pointerType === 'mouse' && !event.buttons))) showUnder(map, event.clientX, event.clientY);
     else if (!over || event.buttons) clearUnder(map);
+  });
+
+  // Mountains and water are painted (her, 16 Dec 18:37): press and drag across the tiles, or tap one; each stroke is
+  // saved when let go. The map does not move while painting.
+  const paint = (tile: [number, number]) => {
+    if (!painting || !chosen) return;
+    const key = tile.join(',');
+    if (painting.tiles.has(key) || tileProblem(chosen.kind, ...tile)) return;
+    painting.tiles.set(key, tile);
+    const layer = layerOf(painting.map);
+    if (layer) { layer.dataset.tile = 'paint'; layer.insertAdjacentHTML('beforeend', `<polygon class="hm-paint hm-paint-${chosen.kind}" points="${corners(tile[0], tile[1], 1)}"/>`); }
+  };
+  document.addEventListener('pointerdown', event => {
+    const map = (event.target as Element | null)?.closest?.<SVGSVGElement>('svg.hm-map');
+    if (!map || !chosen || !isObstacle(chosen.kind) || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    const tile = tileAt(map, event.clientX, event.clientY);
+    if (!tile) return;
+    painting = { map, tiles: new Map() };
+    const layer = layerOf(map);
+    if (layer) layer.innerHTML = '';
+    paint(tile);
+    event.stopPropagation();
+  }, true);
+  document.addEventListener('pointermove', event => {
+    if (!painting) return;
+    const tile = tileAt(painting.map, event.clientX, event.clientY);
+    if (tile) paint(tile);
+  });
+  document.addEventListener('pointerup', () => {
+    if (!painting || !chosen || !hooks) return;
+    const tiles = Array.from(painting.tiles.values()), kind = chosen.kind, map = painting.map;
+    painting = null;
+    skipClickUntil = Date.now() + 250;
+    clearUnder(map);
+    if (!tiles.length) return;
+    placeMapElements(hooks.stateNumber, tiles.map(([x, y]) => ({ kind, x, y, map: 'both' })))
+      .then(items => { placed = [...(placed ?? []), ...items]; problem = ''; })
+      .catch(error => { problem = `Not placed: ${(error as Error).message}`; }).finally(() => redraw());
   });
 
   // Dragging moves an element only once it is selected: select it, then press on it again and drag; pressing on
