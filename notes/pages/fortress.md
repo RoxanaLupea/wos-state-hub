@@ -251,3 +251,8 @@ Follows the standards; this file holds what is particular to Fortress.
 - 17 Dec 00:19, her: the planning switch reads Rank and Tag. While planning, the SvS ranking is the places' table: each
   rank (1ST to 4TH in its colour), the alliance, its prep points and share, and the rank's academy (1st ...) and extra
   (EX1 ...) picked on the same row; the separate places panel is gone. The ranking alone decides 1ST to 4TH.
+- 17 Dec 00:26-00:34, her (accepted "decent", pushed): while planning the side reads, bottom up, the SvS ranking, SH, Fort,
+  and the lines filling what is left; the side ends exactly where the season's table ends (measured after each draw,
+  main.ts matchSeasonSide). Each rank one colourful pill (1ST TOP ...), centred; tapped, a pop-up over it picks its
+  academy (1st) and extra (EX1). On a phone the old reward tables are replaced by the same panels under the season
+  (Fort, SH, SvS prep points, lines). Mockups first: changes are shown as pictures and pushed only on her word.
