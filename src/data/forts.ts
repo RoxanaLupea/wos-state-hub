@@ -57,6 +57,8 @@ export interface RallyLead {
   inGameId: string;
   tier: string;
   sortOrder: number;
+  // Picked by its alliance to move for the buffs (Fortress › Leads; her, 16 Dec).
+  movesForBuffs: boolean;
 }
 
 // Which lead collects which fort's buff, and how many.
@@ -70,7 +72,8 @@ export interface BuffAllocation {
 export async function loadRallyLeads(): Promise<RallyLead[]> {
   const { data, error } = await database()
     .from('rally_leads')
-    .select('id, alliance_id, in_game_name, in_game_id, tier, sort_order')
+    // Every column, so the page still reads the leads before moves_for_buffs is added to the table.
+    .select('*')
     .order('sort_order');
 
   if (error) throw new Error('Could not read the rally leads: ' + error.message);
@@ -81,7 +84,8 @@ export async function loadRallyLeads(): Promise<RallyLead[]> {
     inGameName: row.in_game_name ?? '',
     inGameId: row.in_game_id ?? '',
     tier: row.tier ?? 'turret',
-    sortOrder: row.sort_order ?? 0
+    sortOrder: row.sort_order ?? 0,
+    movesForBuffs: row.moves_for_buffs === true
   }));
 }
 

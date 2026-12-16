@@ -524,7 +524,8 @@ export function leadBuffsCard(options: LeadBuffsOptions): string {
     const holder = held ? allianceById(held.allianceId) : undefined;
     if (!reward || !isBuffItem(reward.itemId) || !held || !holder) return '';
     // Main leads first, each kind in the order the state managers keep.
-    const going = options.leads.filter(lead => lead.allianceId !== holder.id)
+    // Only the leads their alliance picked to move (Fortress › Leads).
+    const going = options.leads.filter(lead => lead.movesForBuffs && lead.allianceId !== holder.id)
       .sort((one, other) => Number(other.tier === 'castle') - Number(one.tier === 'castle') || one.sortOrder - other.sortOrder);
     if (!going.length) return '';
     const leadRows = going.map(lead => {
