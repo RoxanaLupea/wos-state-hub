@@ -1280,7 +1280,10 @@ const PLACE_ALLIANCES: Alliance[] = PLACE_NAMES.map((name, index) => ({
   // An extra's pill and totals row read EX1 to EX4: "EXTRA 1" does not fit a pill.
   id: '@' + name, name, tag: name.replace('EXTRA ', 'EX'), sortOrder: index, baseColor: null, secondColor: null, accentColor: null, logoFile: null,
   // The four main places are the plan's main alliances, so they sit where main alliances do in every list.
-  leftOn: null, isMain: MAIN_PLACES.includes(name), isStateAlliance: false, mainAllianceId: MAIN_PLACES.includes(name.toUpperCase()) && name !== name.toUpperCase() ? '@' + name.toUpperCase() : null
+  leftOn: null, isMain: MAIN_PLACES.includes(name), isStateAlliance: false, mainAllianceId: MAIN_PLACES.includes(name.toUpperCase()) && name !== name.toUpperCase() ? '@' + name.toUpperCase() : null,
+  // An extra counts for its main place, as an academy does (her, 16 Dec 23:03: "first ... will account for everything
+  // that is on first with uppercase, first with lowercase, and ext one"): EX1 for 1ST, EX2 for 2ND, and so on.
+  connectedToId: EXTRA_PLACES.includes(name) ? '@' + MAIN_PLACES[EXTRA_PLACES.indexOf(name)] : null
 }));
 rememberPlaceAlliances(PLACE_ALLIANCES);
 
