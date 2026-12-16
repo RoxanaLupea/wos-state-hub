@@ -244,3 +244,7 @@ Follows the standards; this file holds what is particular to Fortress.
   in the published season alike.
 - 17 Dec 00:12, her: the season's SvS ranking counts "the previous 2 SvSs" before the season starts (its first phase's
   week), not the SvS inside it.
+- 17 Dec 00:15-00:16, her: 1ST to 4TH are the main alliances in the order of the season's SvS prep ranking ("they
+  swap"), the lowercase ones their academies; a place picked by hand in a plan still wins. The extras stay placeholders:
+  each main alliance is to add a third alliance just for forts. The side fits a monitor's height (lines shorter,
+  panels closer).

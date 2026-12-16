@@ -256,4 +256,5 @@ and Alliance requests as three cards on one page.
 ## SvS preparation ranking and season lines (live 17 Dec 00:05)
 - Live and on the preview: State > Results ranking, Fortress > Season ranking, the season lines, 11 columns, place colours, EX counting for 1ST-4TH, season arrows.
 - 7 Nov alliance prep points: not on Whiteout Stats; only the game or WoS Oracle (Discord sign-in) might have them.
-- Open question to her: replace the 5 Dec state total with Whiteout Stats' exact 8,748,939,431 (saved 8,675,717,398)?
+- 5 Dec state total and days replaced with Whiteout Stats' exact numbers (her yes, 17 Dec).
+- Waits on the alliances: each main alliance adds a third alliance just for forts (the EX places are placeholders until then).
