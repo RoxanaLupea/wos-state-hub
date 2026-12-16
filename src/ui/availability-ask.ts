@@ -8,6 +8,7 @@
 import './availability-ask.css';
 import { escapeForPage } from './escape.ts';
 import { pictureOf } from './player-profile.ts';
+import { playerSearchField } from './player-search.ts';
 import { CASTLE_STEP_MINUTES, castleClock, type BattleAnswer, type BattleWindowLook } from '../data/battle-availability.ts';
 
 export interface AskAccount { playerId: string; name: string; avatar: string | null; kindWord: string; answer: BattleAnswer | null }
@@ -26,6 +27,10 @@ export interface AskState {
   offset: number;
   // A leader answering for a player who answered in the game (her, 15 Dec): the player is shown, and Cancel in place of Later.
   forPlayer?: boolean;
+  // Answering for a player (her, 16 Dec: "opening the pop-up directly and let me type where the name is"): the player is
+  // found in a box in the pop-up's account place; what went wrong with the one picked is written under it.
+  searchKey?: string;
+  note?: string;
 }
 
 const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor"' +
@@ -47,7 +52,12 @@ function timeBlock(which: 'arrive' | 'leave', minute: number, offset: number, st
 
 export function availabilityAsk(state: AskState): string {
   const percent = (minute: number) => (minute / state.look.length) * 100;
-  const accounts = state.accounts.length > 1 || state.forPlayer ? '<div class="av-accounts">' + state.accounts.map((account, index) =>
+  const picked = state.accounts[state.index];
+  const finder = state.forPlayer && state.searchKey ? '<div class="av-find">' +
+    playerSearchField({ key: state.searchKey, shown: picked ? { id: picked.playerId, name: picked.name, avatar: picked.avatar, alliance: null } : null,
+      placeholder: 'Name or in-game ID', label: 'Player', picture: true }) +
+    (state.note ? `<p class="add-note">${escapeForPage(state.note)}</p>` : '') + '</div>' : '';
+  const accounts = finder ? finder : state.accounts.length > 1 || state.forPlayer ? '<div class="av-accounts">' + state.accounts.map((account, index) =>
     `<button type="button" class="av-account${index === state.index ? ' picked' : ''}" data-av-account="${index}" aria-pressed="${index === state.index}">` +
     `<span class="av-pic">${pictureOf(account.avatar, account.name)}${account.answer ? `<i class="av-done">${TICK}</i>` : ''}</span>` +
     `<span class="av-kind">${escapeForPage(account.kindWord)}</span><span class="av-name">${escapeForPage(account.name)}</span></button>`).join('') + '</div>' : '';
@@ -64,9 +74,9 @@ export function availabilityAsk(state: AskState): string {
     '<div class="av-slider"><div class="av-track" data-av-track>' +
     `<span class="av-fill" style="left: ${percent(state.arrive)}%; width: ${percent(state.leave - state.arrive)}%"></span>` +
     handle('arrive', state.arrive) + handle('leave', state.leave) + `</div><div class="av-hours">${hours}</div></div>` +
-    '<div class="leave-prompt-actions av-actions"><button type="button" class="ghost-button danger" data-av="cant">Can\'t attend</button>' +
+    `<div class="leave-prompt-actions av-actions"><button type="button" class="ghost-button danger" data-av="cant"${picked ? '' : ' disabled'}>Can't attend</button>` +
     `<button type="button" class="ghost-button" data-av="later">${state.forPlayer ? 'Cancel' : 'Later'}</button>` +
-    '<button type="button" class="primary-button" data-av="save">Save</button></div></div></div>';
+    `<button type="button" class="primary-button" data-av="save"${picked ? '' : ' disabled'}>Save</button></div></div></div>`;
 }
 
 // The handles' moves: drawn at once, with the times under them.
