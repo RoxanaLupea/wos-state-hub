@@ -371,3 +371,8 @@ Game rules and her plan for the maps.
   the API: check), the map as squares as on the other maps, and toggling the simple and skin views (her, 16 Dec 16:41-16:44).
 - Placer keys: X, Enter goes to Y; Y, Enter goes to the green tick; Enter on the tick places (her, 16 Dec 17:02).
 - Proposed (picture shown 17:00, waiting for her yes): a small bar under the selected object with its alliance tag (list on tap) and a bin to remove, in place of the left bar's Change alliance and Remove.
+- Far out (a tile under 8 pixels) territory is one even colour, no border or squares (her, 16 Dec 17:08).
+- Only the viewer's own alliance is blue; academies and connected alliances keep their own colour: dvl is not DVL
+  (her, 16 Dec 17:13). SCT's colour: magenta #D63AAF, picked to differ from the others (her ask, 16 Dec 17:09).
+- Fortress and Stronghold are in the toolbar to place, 6x6, on every view (her, 16 Dec 17:10).
+
