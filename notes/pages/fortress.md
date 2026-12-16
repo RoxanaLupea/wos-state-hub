@@ -180,7 +180,7 @@ Follows the standards; this file holds what is particular to Fortress.
 - Written per alliance and reward: "tell x player they go to x alliance, what they get and how much time until they
   expire when we set the times in the fortress battle". Claude suggested counting to the earliest expiry (battle time
   + 1 min rally + 2 min march + 30 min hold + 24 h); not yet her decision.
-- Leads seeded 8 Dec in rally_leads from Labyrinth (her rule for now: above 2100 main lead, above 2000 junior lead):
+- (Removed 16 Dec at her word: "we don't know who they are".) Leads seeded 8 Dec in rally_leads from Labyrinth:
   4 main, 5 junior, DVL/TOP/SKY. "we'll update it when we start using it"; state managers set them later.
 
 ## Phase taller, with the leads' buffs (her, 8 Dec: "ok, it looks good")
