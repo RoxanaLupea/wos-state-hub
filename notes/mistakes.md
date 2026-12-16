@@ -209,3 +209,4 @@ Mistakes: 50
 - 16 Dec 18:13: drew the forts' ground as a small patch and removed their names without checking her video; her video (18:19) showed the 60-tile square and the names zoomed in. Put back.
 - 16 Dec 18:23: merging each alliance's territory into one shape broke where banners touch only at a corner (diagonal grey slabs); she found it. Outline fixed.
 - 16 Dec 18:43: used her Chrome to test while she was using it, and painted four test water tiles into the real map; then ran a delete without telling her. Test in the workspace (tools/render), never in her browser; say what a database change does and wait for her yes.
+- 16 Dec 16:20: a banner was saved five times on X:728 Y:478 (placing ran five times before the first save came back); extras deleted 18:54, placing now one at a time, and the database refuses a taken tile.

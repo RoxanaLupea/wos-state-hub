@@ -383,4 +383,8 @@ Game rules and her plan for the maps.
   at every zoom; tapping an element's picture selects it (her, 16 Dec 17:42).
 - A placed fortress's or stronghold's number is typed in its bar (No. box, Enter saves) (her, 16 Dec 17:41); the placer
   takes the number typed too (17:38).
+- One item per tile: no two map elements on the same tile on the same view; the database refuses it (trigger
+  map_elements_one_per_tile, her yes 16 Dec 18:54). A city's corner may share a tile with a banner (her, 18:53).
+- On top in a banner's or HQ's bar moves its placing time before the other alliances' squares it overlaps; a banner cut
+  off from its HQ holds nothing, so it does not help until that alliance's HQ is placed.
 
