@@ -7231,7 +7231,16 @@ function startListening(): void {
       drawnDay = todayNumber();
       draw();
     };
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') drawIfNewDay(); });
+    // The installed app cannot be reloaded (her, 16 Dec): coming back to it after a while reads the forts again, so a
+    // plan published meanwhile shows without a reload.
+    let hiddenAt = 0;
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
+      drawIfNewDay();
+      if (hiddenAt && Date.now() - hiddenAt > 15000 && !document.querySelector('.editing, .dragging, .leave-prompt')) {
+        void rereadTables('fort_assignments', 'rally_leads', 'buff_allocations').then(() => draw());
+      }
+    });
     // The clock in the top bar, and the bars when the window changes width.
     window.setInterval(() => {
       drawIfNewDay();
