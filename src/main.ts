@@ -16,7 +16,7 @@ import {
 import { escapeForPage } from './ui/escape.ts';
 import { watchBrokenPictures } from './ui/broken-picture.ts';
 import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES, SHARED_WITH_STATE } from './calendar/fort-season.ts';
-import { placeColour, rankMore, rankPill, fortressBoard, leadBuffsCard, seasonPlanPage, seasonTable, phoneSeasonPanels, type InPlaceEditing } from './ui/fortress.ts';
+import { placeColour, rankMore, rankPill, fortressBoard, leadBuffsCard, seasonPlanPage, seasonTable, phoneSeasonPanels, type InPlaceEditing, type SeasonTableOptions } from './ui/fortress.ts';
 import { CANCEL_ICON, SAVE_ICON, privateChoice } from './ui/battle-common.ts';
 import { fortLeadsPage, LEADS_ADD_SEARCH } from './ui/fort-leads.ts';
 import {
@@ -1677,8 +1677,16 @@ function fortressSeasonMarkup(): string {
       `<div class="fort-phase-side left"><button type="button" class="step-arrow" data-fortress-step="-${FORT_PHASES}" aria-label="Season before">${ARROW_LEFT}</button></div>` +
       inner +
       `<div class="fort-phase-side right"><button type="button" class="step-arrow" data-fortress-step="${FORT_PHASES}" aria-label="Season after">${ARROW_RIGHT}</button></div></div>`;
-  if (onComputer()) {
-    if (!plansForts(person)) return seasonSteps(seasonPlanPage({ ...options, pencil: '' })) + fortProblemLine();
+  // On a phone the way back to the season being played floats at the screen's edge, as on Phase.
+  const wayBack = place.season === played.season ? ''
+    : wayBackTab(`Season ${played.season}`, 'data-fortress-season-now data-shown="phone"',
+      place.season > played.season ? 'on-left' : 'on-right');
+  if (!plansForts(person)) {
+    return onComputer() ? seasonSteps(seasonPlanPage({ ...options, pencil: '' })) + fortProblemLine()
+      : seasonTable({ ...options, pencil: '', wayBack }) + fortProblemLine() +
+        (showsAlliances ? phoneSeasonPanels(assignments, place.seasonStart, options.prepRanking, false) : '');
+  }
+  {
     // While planning the alliances always show (the open draft's, or the season's plan to compare with).
     fortPlansLoad();
     const current = played.season;
@@ -1696,7 +1704,7 @@ function fortressSeasonMarkup(): string {
     const places = fortPlans.planning ? resolvedPlaces(open) : {};
     colourPlaces(places);
     const ours = inAllianceOrder(alliancesStillHere(alliances));
-    return seasonSteps(seasonPlanPage({
+    const planned: SeasonTableOptions = {
       ...options, seasonNumber: shown, seasonStart, pencil: fortPlansBar(current),
       // The SvS ranking of the season planned, not of the one on screen.
       // With a draft open, each rank's row also picks its academy and its extra (her, 17 Dec 00:19).
@@ -1729,13 +1737,14 @@ function fortressSeasonMarkup(): string {
       showsLines: true,
       linesFirst: fortPlans.planning,
       totalsOrder: open ? (places.order ?? '').split(',').filter(Boolean) : [], ordersTotals: Boolean(open)
-    })) + fortProblemLine() + fortPlansAsk();
+    };
+    if (onComputer()) return seasonSteps(seasonPlanPage(planned)) + fortProblemLine() + fortPlansAsk();
+    // On a phone the same planning, one part under the other (her, 17 Dec 00:37: "I need to be able to check that and
+    // edit and load one of the drafts"): the plans' bar, the season, then the panels the computer shows beside it.
+    return seasonTable({ ...planned, wayBack: fortPlans.planning ? '' : wayBack }) + fortProblemLine() +
+      (planned.showsAlliances ? phoneSeasonPanels(planned.assignments, planned.seasonStart, planned.prepRanking ?? '', Boolean(planned.linesFirst)) : '') +
+      fortPlansAsk();
   }
-  // On a phone the way back to the season being played floats at the screen's edge, as on Phase.
-  const wayBack = place.season === played.season ? ''
-    : wayBackTab(`Season ${played.season}`, 'data-fortress-season-now data-shown="phone"',
-      place.season > played.season ? 'on-left' : 'on-right');
-  return seasonTable({ ...options, wayBack }) + fortProblemLine() + (showsAlliances ? phoneSeasonPanels(assignments, place.seasonStart, options.prepRanking) : '');
 }
 
 // The tab lit for the page open: Fortress Rewards is part of the Season tab (Roxanne, 7 Dec), for a link or a saved
@@ -4134,7 +4143,7 @@ function handleClicks(event: MouseEvent): void {
   if (fortTap) {
     const placeText = fortTap.dataset.fortTap as string;
     // A draft being edited picks with dropdowns (her pick, 7 Dec); the older editing keeps its own style.
-    const dropdowns = fortPlans.planning && onComputer();
+    const dropdowns = fortPlans.planning;
     if (view.fortressPickStyle === 'paint' && !dropdowns) {
       if (view.fortressBrush) saveFortChoice(placeText, view.fortressBrush);
     } else {
