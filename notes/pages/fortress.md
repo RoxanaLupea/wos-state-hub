@@ -228,4 +228,7 @@ Follows the standards; this file holds what is particular to Fortress.
   each run of the same holder one bar, a line where it changes, 4 distinct colours by place family (1ST/1st/EX1 ...),
   "lowercase and x ... slightly fainter, but still the same color" (fortress.ts SeasonLines). The season one column
   narrower ("the fortress table can be narrower ... reduce the distance between them a little and make more room"):
-  7 columns, tags and tiles a little smaller and closer; the planning bar takes a second line when it does not fit.
+  then (23:43, "You are not allowed to touch the height of the left table ... the size of any of the items ... The
+  only thing you are allowed to touch ... is the distance between phases"; 23:45 "Make it fit in 11 columns"): the
+  season on 11 of the main area's 12 columns, every tag and tile its own size, the space between phases a quarter less;
+  the side on 12-16. The planning bar takes a second line only when it does not fit.

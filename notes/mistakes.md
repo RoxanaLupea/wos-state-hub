@@ -223,3 +223,4 @@ Mistakes: 50
 - 16 Dec 22:11: added a "moves for buffs" switch she never asked for, guessing instead of asking what selecting leads means.
 - 16 Dec 20:46: published "Current" myself in the database without telling her it would drop Fort 3 and Fort 10 of phase 1 (EX1/EX2 linked to no alliance) and their rewards for RUU and TOP.
 - 16 Dec 23:18: told her no site had alliance SvS prep points after only web searches; she said to look on the sites in her browser. The Whiteout Stats API docs list /v1/states/{kid}/svs/ranks?type=alliances (Frosty only) and WoS Oracle has SvS prep boards behind Discord sign-in.
+- 16 Dec 23:43: asked for less space between phases, I shrank the season's tags and tiles and cut a whole column; she had said only the distance. Rebuilt: 11 columns, items untouched.
