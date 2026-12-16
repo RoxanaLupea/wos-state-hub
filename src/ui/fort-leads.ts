@@ -7,7 +7,7 @@ import { bannerStyle } from './fortress.ts';
 import { pictureOf } from './player-profile.ts';
 import { gameName, playerSearchField, type FoundPlayer } from './player-search.ts';
 import { escapeForPage } from './escape.ts';
-import { REMOVE_ICON } from './data-table.ts';
+import { rowButton } from './data-table.ts';
 import { SAVE_ICON } from './battle-common.ts';
 
 export interface FortLeadsOptions {
@@ -38,8 +38,8 @@ class AllianceLeadsCard {
   }
 
   private leadRow(lead: RallyLead): string {
-    const remove = this.editable
-      ? `<button type="button" class="quiet-word remove" data-lead-remove="${lead.id}" aria-label="Remove">${REMOVE_ICON}</button>` : '';
+    // Removing asks first, in the site's pop-up (Cancel left, Remove right).
+    const remove = this.editable ? rowButton('remove|rally_leads|' + lead.id, 'Remove') : '';
     return `<li class="fl-lead"><span class="pic">${pictureOf(this.pictureOf(lead.inGameId), lead.inGameName)}</span>` +
       `<span class="name">${gameName({ name: lead.inGameName, alliance: this.alliance.tag })}</span>${this.tierWords(lead)}${remove}</li>`;
   }
