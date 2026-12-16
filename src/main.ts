@@ -6462,8 +6462,9 @@ async function saveWorkingForm(
   if (formName === 'rally-lead') {
     await saveRow('rally_leads', {
       alliance_id: text('alliance_id'), in_game_name: text('in_game_name'), in_game_id: orNull('in_game_id'),
-      // No main or junior lead any more (her, 16 Dec: "scratch it"); the column keeps its old values until it goes.
-      tier: 'lead', sort_order: rallyLeads.length,
+      // No main or junior lead any more (her, 16 Dec: "scratch it"): nothing reads the tier; the database still asks for
+      // one of its two old values, so every lead is saved with the same one.
+      tier: 'turret', sort_order: rallyLeads.length,
       updated_by: userId, updated_at: now
     });
     return ['rally_leads'];
