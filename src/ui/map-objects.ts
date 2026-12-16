@@ -102,10 +102,10 @@ export abstract class MapObject {
 
   // Its label on the map, one or two lines, with the alliance's tag: "DVL BT1" and "DVL BT2" for its bear traps,
   // "DVL Alliance HQ" with "Tundra" or "Icefield" under it for its HQs (her, 16 Dec 01:27). Others have none.
-  label(tag?: string): string[] | undefined { return undefined; }
+  label(_tag?: string): string[] | undefined { return undefined; }
 
   // Why its alliance cannot have one more of it (undefined: it can).
-  limitProblem(map: MapIndex): string | undefined { return undefined; }
+  limitProblem(_map: MapIndex): string | undefined { return undefined; }
 
   canLock(): boolean { return true; }
   canMove(view: 'now' | 'plan'): boolean { return !this.locked && (view === 'plan' || !this.fromGame); }
