@@ -18,7 +18,7 @@ import { watchBrokenPictures } from './ui/broken-picture.ts';
 import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES, SHARED_WITH_STATE } from './calendar/fort-season.ts';
 import { fortressBoard, leadBuffsCard, planPlaces, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
 import { CANCEL_ICON, SAVE_ICON, privateChoice } from './ui/battle-common.ts';
-import { fortLeadsPage } from './ui/fort-leads.ts';
+import { fortLeadsPage, LEADS_ADD_SEARCH } from './ui/fort-leads.ts';
 import {
   readFortDrafts, startFortDraft, setFortDraftEntry, setFortDraftPlaces, shareFortDraft, deleteFortDraft, publishFortDraft, renameFortDraft, type FortDraft,
   type FortDraftEntry
@@ -1117,7 +1117,49 @@ function leadsViewer(): boolean {
 }
 function fortressLeadsMarkup(): string {
   if (!leadsViewer()) return '';
-  return fortLeadsPage({ alliances, leads: rallyLeads, canEdit: keepsLeadsOf, players: statePlayers() }) + fortProblemLine();
+  return fortLeadsPage({ alliances, leads: rallyLeads, canEdit: keepsLeadsOf, players: statePlayers(),
+    adding: workChoices.get('leads-add') === 'yes', addAllianceId: workChoices.get('leads-add-ally') ?? '',
+    addRole: workChoices.get('leads-add-role') ?? '', addNote: workChoices.get('leads-add-note') ?? '' }) + fortProblemLine();
+}
+
+// Add lead's panel closed, its box emptied.
+function closeAddLead(): void {
+  workChoices.delete('leads-add');
+  workChoices.delete('leads-add-note');
+  forgetPlayerSearch(LEADS_ADD_SEARCH);
+}
+
+// Add lead, its alliance and role, and Add (as the Tyrant line-up's Add player).
+async function leadsAction(action: string): Promise<void> {
+  const [what, first, second] = action.split('|');
+  if (what === 'add') {
+    const opening = workChoices.get('leads-add') !== 'yes';
+    closeAddLead();
+    if (opening) workChoices.set('leads-add', 'yes');
+    draw();
+    if (opening) focusPlayerSearch(LEADS_ADD_SEARCH);
+    return;
+  }
+  if (what === 'ally') { workChoices.set('leads-add-ally', first); draw(); return; }
+  if (what === 'role') { workChoices.set('leads-add-role', first); draw(); return; }
+  if (what !== 'confirm' || !person || !keepsLeadsOf(first)) return;
+  const player = playerSearchChoice(LEADS_ADD_SEARCH);
+  if (!player) { workChoices.set('leads-add-note', 'Pick the player from the list.'); draw(); return; }
+  if (rallyLeads.some(one => one.inGameId === player.id && one.allianceId === first)) {
+    workChoices.set('leads-add-note', `${player.name} is already a lead.`);
+    draw();
+    return;
+  }
+  try {
+    await saveRow('rally_leads', { alliance_id: first, in_game_name: player.name, in_game_id: player.id,
+      tier: second === 'castle' ? 'castle' : 'turret', sort_order: rallyLeads.length,
+      updated_by: person.userId, updated_at: new Date().toISOString() });
+    closeAddLead();
+    await rereadTables('rally_leads');
+  } catch (problem) {
+    workChoices.set('leads-add-note', problem instanceof Error ? problem.message : String(problem));
+  }
+  draw();
 }
 
 function fortProblemLine(): string {
@@ -3934,14 +3976,8 @@ function handleClicks(event: MouseEvent): void {
     saveFortChoice(placeText, choice);
     return;
   }
-  // Lead or junior lead, changed on Fortress › Leads.
-  const leadTier = target.closest<HTMLElement>('[data-lead-tier]');
-  if (leadTier && person) {
-    const [id, tier] = (leadTier.dataset.leadTier as string).split('|');
-    void saveRow('rally_leads', { id: Number(id), tier, updated_by: person.userId, updated_at: new Date().toISOString() })
-      .then(() => rereadTables('rally_leads')).then(() => draw()).catch(fortPlansProblem);
-    return;
-  }
+  const leadsButton = target.closest<HTMLElement>('[data-leads]');
+  if (leadsButton) { void leadsAction(leadsButton.dataset.leads as string); return; }
   // More and its search open and type in place; they are not a tap on the card.
   if (target.closest('.fort-more summary, .fort-more-search')) return;
   const fortTap = target.closest<HTMLElement>('[data-fort-tap]');
@@ -4597,10 +4633,11 @@ function lineUpKeys(event: KeyboardEvent): void {
   // A list open in a player box: the arrows and Enter pick there (player-search.ts).
   if (handlePlayerSearchKeys(event)) return;
   if (event.key === 'Enter' && event.target instanceof HTMLElement && event.target.matches('[data-player-search-input]')) {
-    const box = event.target.closest<HTMLElement>(`[data-player-search="${ANSWER_FOR_SEARCH}"], [data-player-search="${TYRANT_ADD_SEARCH}"]`);
+    const box = event.target.closest<HTMLElement>(`[data-player-search="${ANSWER_FOR_SEARCH}"], [data-player-search="${TYRANT_ADD_SEARCH}"], [data-player-search="${LEADS_ADD_SEARCH}"]`);
     // With the player picked, a second Enter in Add player adds him to the alliance and role lit (her, 16 Dec 13:18).
-    const add = box?.dataset.playerSearch === TYRANT_ADD_SEARCH && playerSearchChoice(TYRANT_ADD_SEARCH)
-      ? box.closest('.add-panel')?.querySelector<HTMLElement>('[data-tyrant^="addconfirm|"]') : null;
+    const key = box?.dataset.playerSearch ?? '';
+    const add = (key === TYRANT_ADD_SEARCH || key === LEADS_ADD_SEARCH) && playerSearchChoice(key)
+      ? box?.closest('.add-panel')?.querySelector<HTMLElement>('[data-tyrant^="addconfirm|"], [data-leads^="confirm|"]') : null;
     if (add) { event.preventDefault(); event.stopImmediatePropagation(); add.click(); }
     return;
   }
