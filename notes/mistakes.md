@@ -201,3 +201,5 @@ Mistakes: 50
 - 16 Dec 11:50: the Hive map look (02:45) was not identical to the game: colours, thickness and sizes were estimated by eye, not measured from her frames.
 - 16 Dec: added the wiki's Dragonhold, Frostwing frame and nameplate as "new" pictures without checking items.json; the site already had them (dragonhold-skin, frostwing-*). Overwrote two and duplicated one; put back the same day.
 - 16 Dec: Add player's panel did not close with a click outside (she found it).
+- 16 Dec 14:15: a regex edit of hive-map.css cut an @media line in half; the unclosed rule left the whole preview unstyled until fixed (623534e). Check every stylesheet parses before pushing.
+- 16 Dec 14:40: wiring the objects into the Hive map, dead banners drew no territory (should be grey) and a selection blocked tapping anything else; she found both.
