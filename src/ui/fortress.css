@@ -617,6 +617,10 @@
 .tr-row.fl-row { grid-template-columns: 1.75rem minmax(0, 1fr) auto; column-gap: 0.625rem; padding: 0.3125rem 0; }
 .tr-row.fl-row .tr-pic { width: 1.75rem; height: 1.75rem; }
 .fl-row .remove .words { display: none; }
-.fl-role { all: unset; cursor: pointer; font-size: 0.6875rem; color: var(--muted); }
+.fl-role { all: unset; cursor: pointer; font-size: 0.6875rem; color: var(--muted); text-decoration: underline dotted; text-underline-offset: 0.1875rem; }
+/* Add alliance: the tag typed, its matches beside the box, Cancel and Add. */
+.fl-add-alliance .tr-adds { gap: 0.75rem; flex-wrap: nowrap; }
+.tr-adds .text-input.fl-alliance-box { width: 9rem; flex: none; }
+.fl-alliance-matches { display: inline-flex; gap: 0.375rem; }
 @media (hover: hover) { .fl-role:hover { color: var(--text); } }
 .fl-row .tr-who i { font-style: normal; font-size: 0.6875rem; color: var(--muted); }

@@ -12,7 +12,6 @@ import { playerSearchField, type FoundPlayer } from './player-search.ts';
 import { escapeForPage } from './escape.ts';
 import { rowButton } from './data-table.ts';
 import { ADD_ICON } from './invite-row.ts';
-import { wordChoice } from './predictions.ts';
 
 export const LEADS_ADD_SEARCH = 'leadsadd';
 
@@ -44,7 +43,7 @@ class AllianceLeadsCard {
     const role = ROLE_WORDS[lead.tier] ?? ROLE_WORDS.turret;
     // The role under the name; tapping it makes a lead a junior lead and back.
     const roleMarkup = this.editable
-      ? `<button type="button" class="fl-role" data-leads="${escapeForPage('switch|' + lead.id)}">${role}</button>`
+      ? `<button type="button" class="fl-role" data-leads="${escapeForPage('switch|' + lead.id)}" title="Tap to make ${lead.tier === 'castle' ? 'Junior lead' : 'Lead'}">${role}</button>`
       : `<i>${role}</i>`;
     const remove = this.editable ? rowButton('remove|rally_leads|' + lead.id, 'Remove') : '';
     return '<div class="tr-row fl-row">' +
@@ -89,11 +88,15 @@ export function fortLeadsPage(options: FortLeadsOptions): string {
     .filter(one => options.canEdit(one.id) || options.leads.some(lead => lead.allianceId === one.id));
   const cards = shown.map(alliance => new AllianceLeadsCard(alliance, options.leads.filter(lead => lead.allianceId === alliance.id),
     options.canEdit(alliance.id), id => pictureById.get(id) ?? null, options).markup());
-  // Add alliance, as on the Tyrant line-up: the alliances not on the page yet, as words.
+  // Add alliance (her, 16 Dec 22:18: "just let me type the alliance and you match it with what we have"): a box where the
+  // tag is typed; the alliances it matches show under it as it is typed, and Enter or the tick adds the one it matches.
   const free = here.filter(one => !shown.includes(one));
   const addAlliance = !options.canAddAlliance || !free.length ? '' : options.addingAlliance
-    ? '<div class="tr-controls"><span class="tr-adds"><button type="button" class="quiet-word" data-leads="alliance"><span class="words">Cancel</span></button>' +
-      wordChoice('data-leads-alliance', 'Alliance to add', free.map(one => [one.id, one.tag] as [string, string]), '') + '</span></div>'
+    ? '<div class="tr-controls fl-add-alliance"><span class="tr-adds">' +
+      `<input type="text" class="text-input fl-alliance-box" data-leads-alliance-box placeholder="Alliance tag" aria-label="Alliance tag" autocomplete="off" spellcheck="false">` +
+      '<span class="fl-alliance-matches" data-leads-alliance-matches></span>' +
+      '<button type="button" class="quiet-word" data-leads="alliance"><span class="words">Cancel</span></button>' +
+      '<button type="button" class="edit-button" data-leads="alliance-add"><span><span class="words">Add</span></span></button></span></div>'
     : `<div class="tr-controls"><span class="tr-adds"><button type="button" class="edit-button" data-leads="alliance">${ADD_ICON}` +
       '<span><span class="words">Add alliance</span></span></button></span></div>';
   return `<div class="fl-page">${addAlliance}<div class="fl-cards">${cards.join('')}</div></div>`;

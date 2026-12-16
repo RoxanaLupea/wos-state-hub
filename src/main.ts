@@ -1123,6 +1123,27 @@ function fortressLeadsMarkup(): string {
     addRole: workChoices.get('leads-add-role') ?? '', addNote: workChoices.get('leads-add-note') ?? '' }) + fortProblemLine();
 }
 
+// The alliances a typed tag matches, among those not on the Leads page yet: the same tag first, then the same letters in
+// any case, then those that start with it.
+function leadsAllianceMatches(typed: string): Alliance[] {
+  const shownIds = new Set(rallyLeads.map(one => one.allianceId).concat((workChoices.get('leads-added') ?? '').split(',')));
+  const free = alliancesStillHere(alliances).filter(one => !one.isMain && !shownIds.has(one.id));
+  const text = typed.trim();
+  if (!text) return [];
+  const exact = free.filter(one => one.tag === text);
+  if (exact.length) return exact;
+  const sameLetters = free.filter(one => one.tag.toLowerCase() === text.toLowerCase());
+  if (sameLetters.length) return sameLetters;
+  return free.filter(one => one.tag.toLowerCase().startsWith(text.toLowerCase()) || one.name.toLowerCase().includes(text.toLowerCase()));
+}
+
+function addLeadsAlliance(allianceId: string): void {
+  const added = (workChoices.get('leads-added') ?? '').split(',').filter(Boolean);
+  workChoices.set('leads-added', [...added, allianceId].join(','));
+  workChoices.set('leads-adding-alliance', '');
+  draw();
+}
+
 // An alliance's Add panel closed, its box emptied.
 function closeAddLead(): void {
   workChoices.delete('leads-add');
@@ -1134,8 +1155,17 @@ function closeAddLead(): void {
 async function leadsAction(action: string): Promise<void> {
   const [what, first, second] = action.split('|');
   if (what === 'alliance') {
-    workChoices.set('leads-adding-alliance', workChoices.get('leads-adding-alliance') === 'yes' ? '' : 'yes');
+    const opening = workChoices.get('leads-adding-alliance') !== 'yes';
+    workChoices.set('leads-adding-alliance', opening ? 'yes' : '');
     draw();
+    if (opening) window.requestAnimationFrame(() => document.querySelector<HTMLInputElement>('[data-leads-alliance-box]')?.focus());
+    return;
+  }
+  if (what === 'alliance-add') {
+    const box = document.querySelector<HTMLInputElement>('[data-leads-alliance-box]');
+    const found = leadsAllianceMatches(box?.value ?? '');
+    if (found.length === 1) addLeadsAlliance(found[0].id);
+    else box?.focus();
     return;
   }
   if (what === 'add') {
@@ -3993,15 +4023,9 @@ function handleClicks(event: MouseEvent): void {
     saveFortChoice(placeText, choice);
     return;
   }
-  // Add alliance's list: the alliance picked gets its card.
-  const leadsAlliance = target.closest<HTMLElement>('[data-leads-alliance]');
-  if (leadsAlliance) {
-    const added = (workChoices.get('leads-added') ?? '').split(',').filter(Boolean);
-    workChoices.set('leads-added', [...added, leadsAlliance.dataset.leadsAlliance as string].join(','));
-    workChoices.set('leads-adding-alliance', '');
-    draw();
-    return;
-  }
+  // A tag picked under Add alliance's box gets its card.
+  const leadsMatch = target.closest<HTMLElement>('[data-leads-match]');
+  if (leadsMatch) { addLeadsAlliance(leadsMatch.dataset.leadsMatch as string); return; }
   const leadsButton = target.closest<HTMLElement>('[data-leads]');
   if (leadsButton) { void leadsAction(leadsButton.dataset.leads as string); return; }
   // More and its search open and type in place; they are not a tap on the card.
@@ -7209,6 +7233,21 @@ function startListening(): void {
       }
     });
     document.addEventListener('input', event => { if (event.target instanceof HTMLElement) battleInput(event.target); });
+    // Add alliance on Fortress › Leads: the tags the box matches, under it, as it is typed.
+    document.addEventListener('input', event => {
+      const box = event.target;
+      if (!(box instanceof HTMLInputElement) || !box.matches('[data-leads-alliance-box]')) return;
+      const place = document.querySelector<HTMLElement>('[data-leads-alliance-matches]');
+      if (place) place.innerHTML = leadsAllianceMatches(box.value).map(one =>
+        `<button type="button" class="tr-pick" data-leads-match="${escapeForPage(one.id)}">${escapeForPage(one.tag)}</button>`).join('');
+    });
+    document.addEventListener('keydown', event => {
+      const box = event.target;
+      if (event.key !== 'Enter' || !(box instanceof HTMLInputElement) || !box.matches('[data-leads-alliance-box]')) return;
+      event.preventDefault();
+      const found = leadsAllianceMatches(box.value);
+      if (found.length) addLeadsAlliance(found[0].id);
+    });
     // The search under More in the fort choices: only the alliances whose tag or name holds what is typed stay.
     document.addEventListener('input', event => {
       const box = event.target;
