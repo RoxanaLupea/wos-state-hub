@@ -530,6 +530,7 @@ function watchClicks(): void {
     const item = placed?.find(one => one.id === id);
     if (!item || !tile || !(hooks?.canPlace(item.allianceId) ?? false)) return;
     dragging = { id, from: tile, to: tile, map };
+    if (item.kind === 'banner' || item.kind === 'hq') map.closest('.hive-page')?.classList.add('territory-active');
   }, true);
   document.addEventListener('pointermove', event => {
     if (!dragging) return;
@@ -573,6 +574,7 @@ function watchClicks(): void {
     if (Math.hypot(event.clientX - pressed.x, event.clientY - pressed.y) < 8) return;
     carrying = pressed.option;
     document.body.classList.add('hm-carrying');
+    if (carrying.kind === 'banner' || carrying.kind === 'hq') document.querySelector('.hive-page')?.classList.add('territory-active');
   });
   document.addEventListener('pointerup', event => {
     const held = carrying;
@@ -804,7 +806,10 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
     const [a, b] = at(x + 1, y + 1);
     return `<text class="hm-name" x="${a.toFixed(1)}" y="${b.toFixed(1)}" style="--tag-colour: ${colourOf(tag)}">${escapeForPage(tag)}</text>`;
   }).join('');
-  const map = `<svg class="hm-map" data-fill="yes" data-wheel="scroll" data-close-below="0.045" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
+  // Closer than the opening zoom the territory loses its tint (her, 16 Dec 15:17): a little past it, so the opening
+  // view itself keeps it.
+  const veryClose = (TILE_WIDTH / OPENING_TILE_PIXELS) * 0.97;
+  const map = `<svg class="hm-map" data-fill="yes" data-wheel="scroll" data-close-below="0.045" data-very-close-below="${veryClose.toFixed(5)}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
     ` viewBox="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}" role="img" aria-label="State map">` +
     // Her ice field (15 Dec 15:02) over the whole state, about the game's size: one copy about 10 tiles across. Her
     // picture's edges did not join, so ice-field.webp is her picture blended with itself shifted by half (edges from its
@@ -818,5 +823,8 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
     `<polygon points="0,0 ${SIDE},0 ${SIDE},${SIDE} 0,${SIDE}" fill="url(#hm-tiles)" transform="matrix(${HALF_WIDTH} ${-HALF_HEIGHT} ${-HALF_WIDTH} ${-HALF_HEIGHT} 0 0)"/>` +
     castleMarkup() + objectsMarkup((placed ?? []).filter(inThisView), viewIsPlan() ? [] : cities) + (viewIsPlan() ? '' : cityNames) + names + '<g class="hm-hover"></g></svg>';
   const panel = panelMarkup();
-  return `<div class="work-page hive-page${chosen ? ' placing' : ''}"><div class="hm-card">${map}${viewsMarkup()}${coordinatesMarkup()}${pickerMarkup()}<div class="hm-readout" aria-live="off"></div></div>${panel}</div>`;
+  // A banner or an HQ being placed, selected or moved shows its alliance's territory tinted at any zoom.
+  const claims = (kind?: string) => kind === 'banner' || kind === 'hq';
+  const active = claims(chosen?.kind) || claims(placed?.find(one => one.id === selectedId)?.kind) || !!pickingFor;
+  return `<div class="work-page hive-page${chosen ? ' placing' : ''}${active ? ' territory-active' : ''}"><div class="hm-card">${map}${viewsMarkup()}${coordinatesMarkup()}${pickerMarkup()}<div class="hm-readout" aria-live="off"></div></div>${panel}</div>`;
 }

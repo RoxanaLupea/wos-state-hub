@@ -58,6 +58,8 @@ function show(map: SVGSVGElement, view: View): void {
   // A map can show its small labels only when close enough (data-close-below: map units per screen pixel), the same on a
   // phone as on a monitor.
   if (map.dataset.closeBelow && map.clientWidth) map.classList.toggle('close-view', view.width / map.clientWidth <= Number(map.dataset.closeBelow));
+  // And it can know when it is closer than a given closeness (data-very-close-below), as the Hive map past its opening zoom.
+  if (map.dataset.veryCloseBelow && map.clientWidth) map.classList.toggle('very-close', view.width / map.clientWidth < Number(map.dataset.veryCloseBelow));
 }
 
 function viewOf(map: SVGSVGElement): View | null {

@@ -607,6 +607,8 @@ function pathOf(loops: [number, number][][]): string {
 // The band of colour along the inside of a territory's edge, as the game's (purple, 36 s): strongest at the line and
 // fading to nothing about 72 phone pixels in, faster at first (0.8 of its colour at the line, 0.46 at 20 px, 0.2 at
 // 40, 0.04 at 60). Built as 40 see-through strokes along the edge, clipped to the inside.
+// How strong a territory's tint is: faint but there (her, 16 Dec 15:17).
+const TINT = 0.12;
 // The clear ground between a border and its tile edge, CSS pixels: 1 phone pixel (her: "at least 1px"; the game's two
 // lines leave 1.5 phone pixels of ground between them).
 const EDGE_GAP = 1 / 2.8125;
@@ -701,7 +703,10 @@ export class AreaLook {
       body = shapes.map(shape => `<path d="${shape}" fill="${colour}" fill-opacity="${0.06 + lift}"/>` + this.band(shape, lift)).join('') +
         shapes.map(shape => this.edge(shape, 2.5, 0.75)).join('');
     } else {
-      body = (placing ? `<path d="${path}" fill="${colour}" fill-opacity="0.08"/>` : '') + this.band(path, lift) + this.edge(path, 5);
+      // A faint tint of its colour over the whole territory (her, 16 Dec 15:17: "faint but there"); the map hides it
+      // only when closer than its opening zoom, unless a banner or HQ is being placed, selected or moved (.mo-tint).
+      body = `<path class="mo-tint" d="${path}" fill="${colour}" fill-opacity="${TINT}"/>` +
+        (placing ? `<path d="${path}" fill="${colour}" fill-opacity="0.08"/>` : '') + this.band(path, lift) + this.edge(path, 5);
     }
     return `<g class="mo-area mo-${this.effect}" pointer-events="none">${body}</g>`;
   }

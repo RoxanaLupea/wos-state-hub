@@ -174,3 +174,7 @@
   background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; text-align: center; }
 .hm-coordinates input:focus { outline: none; border-color: var(--section); }
 .hm-coordinates-state { color: var(--text-faint); }
+/* Territory's faint tint (her, 16 Dec 15:17): gone only closer than the opening zoom, and back while a banner or an
+   HQ is placed, selected or moved. */
+.hm-map.very-close .mo-tint { display: none; }
+.hive-page.territory-active .hm-map.very-close .mo-tint { display: inline; }
