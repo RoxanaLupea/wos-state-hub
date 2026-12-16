@@ -78,7 +78,11 @@ export function startMapViewAt(key: string, close: CloseView): void {
 // Moves a map so a point of its drawing is in the middle, at the same zoom (the Hive map's "go to X Y").
 export function centreMapView(key: string, middleX: number, middleY: number): void {
   const view = views.get(key);
-  if (view) views.set(key, { ...view, x: middleX - view.width / 2, y: middleY - view.height / 2 });
+  if (!view) return;
+  views.set(key, { ...view, x: middleX - view.width / 2, y: middleY - view.height / 2 });
+  // Shown at once, without waiting for the page to be drawn again.
+  const map = document.querySelector<SVGSVGElement>(`svg[data-pan-key="${CSS.escape(key)}"]`);
+  if (map) show(map, views.get(key) as View);
 }
 
 // Shows a map whole again (its drawing changed, as when the view is switched).
