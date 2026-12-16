@@ -244,14 +244,14 @@ export abstract class AreaObject extends MapObject {
 }
 
 // Gives territory: banner 1x1 (7x7), HQ 3x3 (15x15). Always shown, one even faint colour, dotted edge; ours blue
-// (with the alliances connected to us), others their colour. A tile goes to the territory with the lowest order; we
-// set the order to match the game, putting one banner on top of another (her, 16 Dec 00:57). A banner whose
+// (with the alliances connected to us), others their colour. Where two alliances' squares overlap, the tile goes to the
+// banner or HQ placed first (her, 16 Dec 12:55: "The banner placed first gets the territory"). A banner whose
 // territory does not touch, even corner to corner, territory leading back to its alliance's HQ is dead, grey
 // (her, 16 Dec 00:59). Territories of different alliances do not share tiles; a city cannot port onto another
 // alliance's territory with even one of its tiles (her, 15 Dec 14:14).
 export class Territory extends AreaObject {
   readonly effect = 'territory';
-  order = 0;          // lower holds the overlap
+  placedAt = 0;       // when it was placed (any rising count); earlier holds the overlap with another alliance
   connected = true;   // worked out for the whole map each time a banner or HQ is placed, moved or removed
   held?: Tile[];      // the tiles of its square its alliance holds (MapGrid.rebuildTerritory); none known: the square
   // An alliance has an Icefield HQ, only in the Icefield, and a Tundra HQ, only in the Tundra; none on Fertile Land
@@ -348,7 +348,7 @@ export class MapGrid implements MapIndex {
     this.rebuildTerritory();
   }
 
-  // Each tile to the territory with the lowest order; a banner counts only once it is connected to its HQ.
+  // Each tile to the territory placed first; a banner counts only once it is connected to its HQ.
   rebuildTerritory(): void {
     const territories = this.objects.filter((one): one is Territory => one instanceof Territory);
     for (const one of territories) one.connected = one.kind === 'hq';
@@ -364,13 +364,13 @@ export class MapGrid implements MapIndex {
       }
     }
     this.owners.clear();
-    const ordered = territories.filter(one => !one.isDead()).sort((a, b) => a.order - b.order);
+    const ordered = territories.filter(one => !one.isDead()).sort((a, b) => a.placedAt - b.placedAt);
     for (const one of ordered) for (const tile of one.areaTiles()) {
       const key = tileKey(tile.x, tile.y);
       if (!this.owners.has(key) && one.owner) this.owners.set(key, one.owner);
     }
     // What each territory holds: the tiles of its square that are its alliance's. Squares of one alliance overlap
-    // freely and both keep the shared tiles; where two alliances' squares overlap, the tile is the lower order's, and
+    // freely and both keep the shared tiles; where two alliances' squares overlap, the tile is the one placed first's, and
     // the other's border goes round it (her, 16 Dec 12:51: "we're doing it when 2 alliances intersect").
     for (const one of territories) one.held = one.isDead() ? [] : one.areaTiles().filter(tile => this.owners.get(tileKey(tile.x, tile.y)) === one.owner);
   }
@@ -562,6 +562,9 @@ const pathOf = (loops: [number, number][][]) => loops.map(loop =>
 // The band of colour along the inside of a territory's edge, as the game's (purple, 36 s): strongest at the line and
 // fading to nothing about 72 phone pixels in, faster at first (0.8 of its colour at the line, 0.46 at 20 px, 0.2 at
 // 40, 0.04 at 60). Built as 40 see-through strokes along the edge, clipped to the inside.
+// The clear ground between a border and its tile edge, CSS pixels: 1 phone pixel (her: "at least 1px"; the game's two
+// lines leave 1.5 phone pixels of ground between them).
+const EDGE_GAP = 1 / 2.8125;
 const BAND_PIXELS = 72, BAND_LAYERS = 40, BAND_LAYER = 1 - Math.pow(0.2, 1 / 40);
 const bandWidths = Array.from({ length: BAND_LAYERS }, (_, i) => {
   const strength = 1 - Math.pow(1 - BAND_LAYER, i + 1);
@@ -580,30 +583,42 @@ export class AreaLook {
   constructor(readonly effect: AreaEffect, readonly colour: string, readonly tiles: Tile[],
     readonly pieces: Tile[][], readonly zoom: Zoom, readonly state: State) {}
 
+  // Territories never touch: the game leaves a thin gap of ground between two alliances' lines (36 s, where yellow
+  // meets purple), so every border here sits inside its area, at least 1 pixel from the tile edge (her, 16 Dec
+  // 12:55). Each line, band and row of dashes is laid through a mask that keeps that first pixel clear.
+  private gap(path: string): string { return `<path d="${path}" fill="none" stroke="#000000" stroke-width="${(EDGE_GAP * 2).toFixed(2)}" ${LINE}/>`; }
+
   // The strokes build how strong the colour is (a mask), and the colour is laid once through it: many faint layers of
   // the colour itself would shift its shade as each layer is rounded.
   private band(path: string, lift: number): string {
     const id = `mo-area-${++lookCount}`;
     const layers = bandWidths.map(width => `<path d="${path}" fill="none" stroke="#FFFFFF" stroke-opacity="${(BAND_LAYER + lift / 8).toFixed(4)}"` +
       ` stroke-width="${width.toFixed(3)}" stroke-linejoin="miter"/>`).join('');
-    return `<clipPath id="${id}-c"><path d="${path}"/></clipPath><mask id="${id}-m">${layers}</mask>` +
+    return `<clipPath id="${id}-c"><path d="${path}"/></clipPath><mask id="${id}-m">${layers}${this.gap(path)}</mask>` +
       `<path d="${path}" fill="${this.colour}" mask="url(#${id}-m)" clip-path="url(#${id}-c)"/>`;
   }
 
+  // The line in the alliance's colour, inside the edge: from the gap, as wide as the game's.
   private edge(path: string, phonePixels: number, strength = 1): string {
-    return `<path d="${path}" fill="none" stroke="${this.colour}" stroke-opacity="${strength}" stroke-width="${screenPixels(phonePixels)}" stroke-linejoin="miter" ${LINE}/>`;
+    const id = `mo-area-${++lookCount}`;
+    const width = (EDGE_GAP + Number(screenPixels(phonePixels))) * 2;
+    return `<clipPath id="${id}-c"><path d="${path}"/></clipPath><mask id="${id}-m">` +
+      `<path d="${path}" fill="none" stroke="#FFFFFF" stroke-width="${width.toFixed(2)}" stroke-linejoin="miter" ${LINE}/>${this.gap(path)}</mask>` +
+      `<path d="${path}" fill="${this.colour}" fill-opacity="${strength}" mask="url(#${id}-m)" clip-path="url(#${id}-c)"/>`;
   }
 
   // A selected banner's or HQ's own territory, as the game's (yellow, 36 s; blue, 9 s): its colour laid faintly over
-  // it (16%) and a row of dashes along the inside of its edge, about 8 px past the line, 30 px long with 12.5 px
-  // gaps, in the alliance's colour, growing and shrinking with the map like the band. It follows the tiles the
+  // it (16%) and a row of dashes along the inside of its edge, just inside the line, 8 px thick, 30 px long with
+  // 12.5 px gaps, in the alliance's colour, growing and shrinking with the map like the band. It follows the tiles the
   // object holds: where another alliance holds part of its square, the border goes round that part (her video, 9 s;
   // her, 16 Dec 12:51).
   private dotted(piece: Tile[]): string {
     const path = pathOf(outline(piece)), id = `mo-area-${++lookCount}`;
-    return `<path d="${path}" fill="${this.colour}" fill-opacity="0.16"/><clipPath id="${id}"><path d="${path}"/></clipPath>` +
-      `<path d="${path}" fill="none" stroke="${this.colour}" stroke-width="${gamePixels(21).toFixed(3)}" clip-path="url(#${id})"` +
-      ` stroke-dasharray="${gamePixels(30).toFixed(3)} ${gamePixels(12.5).toFixed(3)}" stroke-linejoin="miter"/>`;
+    const lineWidth = (EDGE_GAP + Number(screenPixels(5))) * 2;
+    return `<path d="${path}" fill="${this.colour}" fill-opacity="0.16"/><clipPath id="${id}-c"><path d="${path}"/></clipPath>` +
+      `<mask id="${id}-m"><path d="${path}" fill="#FFFFFF"/><path d="${path}" fill="none" stroke="#000000" stroke-width="${lineWidth.toFixed(2)}" ${LINE}/></mask>` +
+      `<g mask="url(#${id}-m)"><path d="${path}" fill="none" stroke="${this.colour}" stroke-width="${gamePixels(28).toFixed(3)}" clip-path="url(#${id}-c)"` +
+      ` stroke-dasharray="${gamePixels(30).toFixed(3)} ${gamePixels(12.5).toFixed(3)}" stroke-linejoin="miter"/></g>`;
   }
 
   markup(): string {

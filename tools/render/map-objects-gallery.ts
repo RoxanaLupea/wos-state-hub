@@ -166,7 +166,7 @@ const compares: Compare[] = [
       { object: new Territory('hq', 106, 106, 'other', PICTURES.hq, 'tundra'), state: 'onMap' }] }
 ];
 
-// Two alliances side by side (her, 16 Dec 12:51): where their squares overlap the tile is the lower order's (here
+// Two alliances side by side (her, 16 Dec 12:51): where their squares overlap the tile is the one placed first's (here
 // GAL's), and the other's territory and border go round it; squares of one alliance just overlap.
 function meeting(state: State, selected: 'dvl' | 'gal' | 'own' | null, zoom: Zoom): string {
   const dvlHq = new Territory('hq', 100, 100, 'dvl', PICTURES.hq, 'tundra');
@@ -174,12 +174,12 @@ function meeting(state: State, selected: 'dvl' | 'gal' | 'own' | null, zoom: Zoo
   const dvlBanner2 = new Territory('banner', 104, 110, 'dvl', PICTURES['banner-dvl-yellow']);
   const galHq = new Territory('hq', 122, 98, 'gal', PICTURES.hq, 'tundra');
   const galBanner = new Territory('banner', 116, 105, 'gal', PICTURES['banner-gal']);
-  for (const one of [galHq, galBanner]) one.order = -1;
+  for (const one of [galHq, galBanner]) one.placedAt = -1;   // GAL's were placed first
   const pick = selected === 'dvl' ? dvlBanner : selected === 'gal' ? galBanner : selected === 'own' ? dvlBanner2 : undefined;
   const objects = [dvlHq, dvlBanner, dvlBanner2, galHq, galBanner].map(object => ({ object, state: object === pick ? state : 'onMap' as State }));
   return sceneSvg({ objects, centre: { x: 111, y: 106 }, tilesAcross: zoom === 'far' ? 30 : 17, tilesUp: zoom === 'far' ? 16 : 10, zoom });
 }
-const meetings = `<section data-sheet="Two alliances meeting"><h2>Two alliances meeting: GAL's banner holds the overlap</h2><table>` +
+const meetings = `<section data-sheet="Two alliances meeting"><h2>Two alliances meeting: GAL's banner, placed first, holds the overlap</h2><table>` +
   `<tr><th>On the map</th><th>Our banner selected (GAL holds part of its square)</th><th>Our other banner selected (overlaps only our own)</th><th>GAL's banner selected</th></tr>` +
   `<tr><td>${meeting('onMap', null, 'near')}</td><td>${meeting('selected', 'dvl', 'near')}</td><td>${meeting('selected', 'own', 'near')}</td><td>${meeting('selected', 'gal', 'near')}</td></tr>` +
   `<tr><td colspan="4"><div style="zoom:0.5">${meeting('onMap', null, 'far')}</div> Zoomed out</td></tr></table></section>`;
