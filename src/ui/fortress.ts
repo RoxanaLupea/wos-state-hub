@@ -622,18 +622,22 @@ export class SeasonLines {
       `<tbody>${this.lines.map(row).join('')}</tbody></table></section>`;
   }
 
-  // The forts per phase as a table of its own (her, 17 Dec 01:35: "make it another table"), under the lines: a row
-  // per alliance, its tag in its colour, its fortresses in each phase, the phases' columns as the lines'.
+  // The forts per phase as a panel of its own under the lines (her, 17 Dec 01:35: "make it another table"; 01:41: not "a
+  // sheet table again", and the columns are phases): each phase one stack of the alliances' colours, a block for each
+  // alliance as tall as its fortresses, its count on it.
   countsMarkup(): string {
     if (!this.counts.length) return '';
-    const head = Array.from({ length: FORT_PHASES }, (_, index) => `<th>${index + 1}</th>`).join('');
-    const countRow = (count: { alliance: Alliance; perPhase: number[] }) =>
-      `<tr><th class="sl-name"><span class="sl-count-tag" style="--line-colour:${tagColour(count.alliance)}">` +
-      `${escapeForPage(count.alliance.tag)}</span></th>` +
-      count.perPhase.map(number => `<td class="${number ? '' : 'zero'}">${number}</td>`).join('') + '</tr>';
-    return '<section class="fp season-counts"><table class="sl-table"><colgroup><col class="sl-name-column">' +
-      '<col>'.repeat(FORT_PHASES) + `</colgroup><thead><tr><th class="sl-name">Forts</th>${head}</tr></thead>` +
-      `<tbody class="sl-counts">${this.counts.map(countRow).join('')}</tbody></table></section>`;
+    const most = Math.max(1, ...Array.from({ length: FORT_PHASES }, (_, phase) =>
+      this.counts.reduce((sum, count) => sum + count.perPhase[phase], 0)));
+    const stack = (phase: number) => '<div class="fc-stack">' + this.counts.filter(count => count.perPhase[phase]).map(count =>
+      `<span class="fc-block" style="--line-colour:${tagColour(count.alliance)};flex-grow:${count.perPhase[phase]}" ` +
+      `title="${escapeForPage(count.alliance.tag)}: ${count.perPhase[phase]}">${count.perPhase[phase]}</span>`).join('') + '</div>';
+    const phases = Array.from({ length: FORT_PHASES }, (_, phase) =>
+      `<div class="fc-phase"><span class="fc-phase-name">${phase + 1}</span>${stack(phase)}</div>`).join('');
+    const key = this.counts.map(count =>
+      `<span class="sl-count-tag" style="--line-colour:${tagColour(count.alliance)}">${escapeForPage(count.alliance.tag)}</span>`).join('');
+    return `<section class="fp season-counts" style="--fc-most:${most}"><div class="fc-head"><span class="fc-title">Fortresses per phase</span>` +
+      `<span class="fc-key">${key}</span></div><div class="fc-phases">${phases}</div></section>`;
   }
 }
 
