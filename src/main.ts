@@ -18,7 +18,7 @@ import { watchBrokenPictures } from './ui/broken-picture.ts';
 import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES, SHARED_WITH_STATE } from './calendar/fort-season.ts';
 import { fortressBoard, leadBuffsCard, planPlaces, seasonPlanPage, seasonTable, seasonTotalsTables, type InPlaceEditing } from './ui/fortress.ts';
 import { CANCEL_ICON, SAVE_ICON, privateChoice } from './ui/battle-common.ts';
-import { fortLeadsPage } from './ui/fort-leads.ts';
+import { fortLeadsPage, LEADS_ADD_SEARCH } from './ui/fort-leads.ts';
 import {
   readFortDrafts, startFortDraft, setFortDraftEntry, setFortDraftPlaces, shareFortDraft, deleteFortDraft, publishFortDraft, renameFortDraft, type FortDraft,
   type FortDraftEntry
@@ -1117,7 +1117,102 @@ function leadsViewer(): boolean {
 }
 function fortressLeadsMarkup(): string {
   if (!leadsViewer()) return '';
-  return fortLeadsPage({ alliances, leads: rallyLeads, canEdit: keepsLeadsOf, players: statePlayers() }) + fortProblemLine();
+  return fortLeadsPage({ alliances, leads: rallyLeads, canEdit: keepsLeadsOf, canAddAlliance: managesState(person),
+    players: statePlayers(), addedAllianceIds: (workChoices.get('leads-added') ?? '').split(',').filter(Boolean),
+    addingAlliance: workChoices.get('leads-adding-alliance') === 'yes', addingTo: workChoices.get('leads-add') ?? '',
+    addRole: workChoices.get('leads-add-role') ?? '', addNote: workChoices.get('leads-add-note') ?? '' }) + fortProblemLine();
+}
+
+// The alliances a typed tag matches, among those not on the Leads page yet: the same tag first, then the same letters in
+// any case, then those that start with it.
+function leadsAllianceMatches(typed: string): Alliance[] {
+  const shownIds = new Set(rallyLeads.map(one => one.allianceId).concat((workChoices.get('leads-added') ?? '').split(',')));
+  const free = alliancesStillHere(alliances).filter(one => !one.isMain && !shownIds.has(one.id));
+  const text = typed.trim();
+  if (!text) return [];
+  const exact = free.filter(one => one.tag === text);
+  if (exact.length) return exact;
+  const sameLetters = free.filter(one => one.tag.toLowerCase() === text.toLowerCase());
+  if (sameLetters.length) return sameLetters;
+  return free.filter(one => one.tag.toLowerCase().startsWith(text.toLowerCase()) || one.name.toLowerCase().includes(text.toLowerCase()));
+}
+
+function addLeadsAlliance(allianceId: string): void {
+  const added = (workChoices.get('leads-added') ?? '').split(',').filter(Boolean);
+  workChoices.set('leads-added', [...added, allianceId].join(','));
+  workChoices.set('leads-adding-alliance', '');
+  draw();
+}
+
+// An alliance's Add panel closed, its box emptied.
+// The cursor in a player box, so typing starts at once.
+function focusPlayerSearch(key: string): void {
+  window.requestAnimationFrame(() =>
+    document.querySelector<HTMLInputElement>(`[data-player-search="${key}"] [data-player-search-input]`)?.focus());
+}
+
+function closeAddLead(): void {
+  workChoices.delete('leads-add');
+  workChoices.delete('leads-add-note');
+  forgetPlayerSearch(LEADS_ADD_SEARCH);
+}
+
+// Add alliance, each alliance's Add and its role, Add, and a lead's role switched (Fortress › Leads).
+async function leadsAction(action: string): Promise<void> {
+  const [what, first, second] = action.split('|');
+  if (what === 'alliance') {
+    const opening = workChoices.get('leads-adding-alliance') !== 'yes';
+    workChoices.set('leads-adding-alliance', opening ? 'yes' : '');
+    draw();
+    if (opening) window.requestAnimationFrame(() => document.querySelector<HTMLInputElement>('[data-leads-alliance-box]')?.focus());
+    return;
+  }
+  if (what === 'alliance-add') {
+    const box = document.querySelector<HTMLInputElement>('[data-leads-alliance-box]');
+    const found = leadsAllianceMatches(box?.value ?? '');
+    if (found.length === 1) addLeadsAlliance(found[0].id);
+    else box?.focus();
+    return;
+  }
+  if (what === 'add') {
+    const opening = workChoices.get('leads-add') !== first;
+    closeAddLead();
+    if (opening) workChoices.set('leads-add', first);
+    draw();
+    if (opening) focusPlayerSearch(LEADS_ADD_SEARCH);
+    return;
+  }
+  if (what === 'role') { workChoices.set('leads-add-role', first); draw(); return; }
+  if (!person) return;
+  if (what === 'switch') {
+    const lead = rallyLeads.find(one => one.id === Number(first));
+    if (!lead || !keepsLeadsOf(lead.allianceId)) return;
+    try {
+      await saveRow('rally_leads', { id: lead.id, tier: lead.tier === 'castle' ? 'turret' : 'castle',
+        updated_by: person.userId, updated_at: new Date().toISOString() });
+      await rereadTables('rally_leads');
+    } catch (problem) { fortPlansProblem(problem); }
+    draw();
+    return;
+  }
+  if (what !== 'confirm' || !keepsLeadsOf(first)) return;
+  const player = playerSearchChoice(LEADS_ADD_SEARCH);
+  if (!player) { workChoices.set('leads-add-note', 'Pick the player from the list.'); draw(); return; }
+  if (rallyLeads.some(one => one.inGameId === player.id && one.allianceId === first)) {
+    workChoices.set('leads-add-note', `${player.name} is already a lead.`);
+    draw();
+    return;
+  }
+  try {
+    await saveRow('rally_leads', { alliance_id: first, in_game_name: player.name, in_game_id: player.id,
+      tier: second === 'castle' ? 'castle' : 'turret', sort_order: rallyLeads.length,
+      updated_by: person.userId, updated_at: new Date().toISOString() });
+    closeAddLead();
+    await rereadTables('rally_leads');
+  } catch (problem) {
+    workChoices.set('leads-add-note', problem instanceof Error ? problem.message : String(problem));
+  }
+  draw();
 }
 
 function fortProblemLine(): string {
@@ -3881,14 +3976,11 @@ function handleClicks(event: MouseEvent): void {
     saveFortChoice(placeText, choice);
     return;
   }
-  // Lead or junior lead, changed on Fortress › Leads.
-  const leadTier = target.closest<HTMLElement>('[data-lead-tier]');
-  if (leadTier && person) {
-    const [id, tier] = (leadTier.dataset.leadTier as string).split('|');
-    void saveRow('rally_leads', { id: Number(id), tier, updated_by: person.userId, updated_at: new Date().toISOString() })
-      .then(() => rereadTables('rally_leads')).then(() => draw()).catch(fortPlansProblem);
-    return;
-  }
+  // A tag picked under Add alliance's box gets its card.
+  const leadsMatch = target.closest<HTMLElement>('[data-leads-match]');
+  if (leadsMatch) { addLeadsAlliance(leadsMatch.dataset.leadsMatch as string); return; }
+  const leadsButton = target.closest<HTMLElement>('[data-leads]');
+  if (leadsButton) { void leadsAction(leadsButton.dataset.leads as string); return; }
   // More and its search open and type in place; they are not a tap on the card.
   if (target.closest('.fort-more summary, .fort-more-search')) return;
   const fortTap = target.closest<HTMLElement>('[data-fort-tap]');
@@ -7015,6 +7107,21 @@ function startListening(): void {
       }
     });
     document.addEventListener('input', event => { if (event.target instanceof HTMLElement) battleInput(event.target); });
+    // Add alliance on Fortress › Leads: the tags the box matches, under it, as it is typed.
+    document.addEventListener('input', event => {
+      const box = event.target;
+      if (!(box instanceof HTMLInputElement) || !box.matches('[data-leads-alliance-box]')) return;
+      const place = document.querySelector<HTMLElement>('[data-leads-alliance-matches]');
+      if (place) place.innerHTML = leadsAllianceMatches(box.value).map(one =>
+        `<button type="button" class="tr-pick" data-leads-match="${escapeForPage(one.id)}">${escapeForPage(one.tag)}</button>`).join('');
+    });
+    document.addEventListener('keydown', event => {
+      const box = event.target;
+      if (event.key !== 'Enter' || !(box instanceof HTMLInputElement) || !box.matches('[data-leads-alliance-box]')) return;
+      event.preventDefault();
+      const found = leadsAllianceMatches(box.value);
+      if (found.length) addLeadsAlliance(found[0].id);
+    });
     // The search under More in the fort choices: only the alliances whose tag or name holds what is typed stay.
     document.addEventListener('input', event => {
       const box = event.target;
