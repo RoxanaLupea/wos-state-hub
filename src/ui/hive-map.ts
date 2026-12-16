@@ -156,14 +156,28 @@ const CASTLE_SQUARE = { x: 594, y: 594, size: 12 };
 const RED_ZONE = { x: 586, y: 586, size: 28 };
 const RUINS = { x: 552, y: 552, size: 96 };
 const FORT_COUNTS: Record<string, number> = { fortress: 12, stronghold: 4 };
-// The castle, fortresses and strongholds stay in sight zoomed out, as in the game, their names under them (her, 16 Dec
-// 17:42): never drawn smaller than LANDMARK_PIXELS across on the screen, grown from their bottom corner.
-const LANDMARK_PIXELS = 64;
+// The castle, fortresses and strongholds shrink slower than the map as it zooms out, as in the game (her videos and
+// screenshots, 16 Dec 19:06): measured there, drawn width = 63.3 * (true width in CSS pixels)^0.35, never smaller than
+// true; grown about the middle of their base, so they stay on their square. Their names under them at every zoom (her
+// one change from the game).
+const GROW_A = 63.3, GROW_POWER = 0.65;
+const growOf = (size: number) => `max(1, calc(${GROW_A} * pow(calc(var(--map-unit, 1) / ${(size * TILE_WIDTH).toFixed(4)}), ${GROW_POWER})))`;
 function landmark(x: number, y: number, size: number, inner: string): string {
-  const [bottomX, bottomY] = at(x, y);
-  const grow = (LANDMARK_PIXELS / (size * TILE_WIDTH)).toFixed(3);
-  return `<g style="transform-origin: ${bottomX.toFixed(2)}px ${bottomY.toFixed(2)}px; transform: scale(max(1, calc(var(--map-unit, 1) * ${grow})))">${inner}</g>`;
+  const [middleX, middleY] = at(x + size / 2, y + size / 2);
+  return `<g style="transform-origin: ${middleX.toFixed(2)}px ${middleY.toFixed(2)}px; transform: scale(${growOf(size)})">${inner}</g>`;
 }
+// The name under the base, at its middle, however much the base has grown.
+function landmarkName(x: number, y: number, size: number, words: string): string {
+  const [middleX, middleY] = at(x + size / 2, y + size / 2);
+  return `<text class="hm-city-name hm-landmark-name" x="${middleX.toFixed(2)}" y="${middleY.toFixed(2)}" dy="0.2em"` +
+    ` style="transform: translateY(calc(${(size / 2).toFixed(2)}px * ${growOf(size)}))">${escapeForPage(words)}</text>`;
+}
+// When a fortress, grown, is as big as its ruins, the ruins go (her, 16 Dec 18:58): with the ruins 10 times its width
+// (60 tiles to 6) that is a true width of 17 CSS pixels; the castle's ruins, 16 times, at 8.3 pixels. In map units per
+// screen pixel:
+const goneAt = (times: number) => 6 * TILE_WIDTH / Math.pow(times / GROW_A, -1 / GROW_POWER);
+const FORT_RUINS_GONE = goneAt(10);
+const CASTLE_RUINS_GONE = goneAt(16);
 // Grey ruins ground over a square, fading into the ice at its edge (the castle's and the fortresses').
 let ruinsCount = 0;
 function ruinsMarkup(area: { x: number; y: number; size: number }): string {
@@ -179,7 +193,7 @@ const FORT_PATCH_REACH = 27;
 function fortRuinsMarkup(items: PlacedElement[]): string {
   return items.filter(one => FORT_COUNTS[baseKind(one.kind)]).map(one => {
     const size = 6 + FORT_PATCH_REACH * 2;
-    return `<polygon class="hm-fort-patch" points="${corners(one.x - FORT_PATCH_REACH, one.y - FORT_PATCH_REACH, size)}" filter="url(#hm-ragged)"/>`;
+    return `<polygon class="hm-fort-patch hm-fort-ruins" points="${corners(one.x - FORT_PATCH_REACH, one.y - FORT_PATCH_REACH, size)}" filter="url(#hm-ragged)"/>`;
   }).join('');
 }
 // A picture standing on its footprint as on the castle map: its base fits the footprint's diamond, centred on it.
@@ -213,11 +227,11 @@ function castleMarkup(): string {
     `<filter id="hm-red-glow" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="1.6"/></filter>` +
     `<filter id="hm-glow" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="0.09" result="soft"/>` +
     `<feMerge><feMergeNode in="soft"/><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
-    ruinsMarkup(RUINS) + fortRuinsMarkup((placed ?? []).filter(inThisView)) +
+    fortRuinsMarkup((placed ?? []).filter(inThisView)) + '<g class="hm-castle-zone">' + ruinsMarkup(RUINS) +
     `<path class="hm-red-zone" fill-rule="evenodd" d="${ring}"/>` +
     `<polygon class="hm-red-glow" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}" clip-path="url(#hm-red-ring)" filter="url(#hm-red-glow)"/>` +
     `<polygon class="hm-red-edge" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}"/>` +
-    `<polygon class="hm-castle-ground" points="${corners(CASTLE_SQUARE.x, CASTLE_SQUARE.y, CASTLE_SQUARE.size)}"/>` +
+    `<polygon class="hm-castle-ground" points="${corners(CASTLE_SQUARE.x, CASTLE_SQUARE.y, CASTLE_SQUARE.size)}"/></g>` +
     buildings.sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
 }
 
@@ -323,7 +337,9 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
     return `<text class="hm-city-name hm-object-label" x="${middleX.toFixed(2)}" y="${top.toFixed(2)}"${colour && !facility ? ` style="fill: ${colour}"` : ''}>` +
       lines.map((line, index) => `<tspan x="${middleX.toFixed(2)}" dy="${index ? '1.15em' : '0'}"${facility ? (index && colour ? ` style="fill: ${colour}"` : ' style="fill: #FFFFFF"') : ''}>${escapeForPage(line)}</tspan>`).join('') + '</text>';
   };
-  const labels = '<g class="hm-city-names">' + placedObjects.filter(one => !(one.object instanceof NoPorting)).map(nameUnder).join('') + '</g>' +
+  const landmarkNames = '<g class="hm-landmark-names">' + landmarkName(CASTLE.x, CASTLE.y, CASTLE.size, 'Sunfire Castle') +
+    placedObjects.filter(one => FORT_COUNTS[one.object.kind]).map(one => landmarkName(one.object.x, one.object.y, one.object.size, one.object.label()?.[0] ?? '')).join('') + '</g>';
+  const labels = landmarkNames + '<g class="hm-city-names">' + placedObjects.filter(one => !(one.object instanceof NoPorting) && !FORT_COUNTS[one.object.kind]).map(nameUnder).join('') + '</g>' +
     '<g class="hm-facility-names">' + placedObjects.filter(one => one.object instanceof NoPorting).map(nameUnder).join('') + '</g>';
   return layer('near') + layer('far') + layer('far', 'squares', true) + obstaclesMarkup(items) + `<g class="hm-not-needed">${notNeededMarks}</g>` + '<g class="hm-hover-mark"></g>' + `<g class="hm-selected-mark">${mark}</g>` + pictures + labels;
 }
@@ -1238,7 +1254,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   // Closer than the opening zoom the territory loses its tint (her, 16 Dec 15:17): a little past it, so the opening
   // view itself keeps it.
   const veryClose = (TILE_WIDTH / OPENING_TILE_PIXELS) * 0.97;
-  const map = `<svg class="hm-map" data-fill="yes" data-wheel="scroll" data-close-below="0.045" data-very-close-below="${veryClose.toFixed(5)}" data-very-far-above="${(TILE_WIDTH / 8).toFixed(5)}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
+  const map = `<svg class="hm-map" data-fill="yes" data-wheel="scroll" data-close-below="0.045" data-very-close-below="${veryClose.toFixed(5)}" data-very-far-above="${(TILE_WIDTH / 8).toFixed(5)}" data-steps="fort-ruins-gone:${FORT_RUINS_GONE.toFixed(4)},castle-zone-gone:${CASTLE_RUINS_GONE.toFixed(4)}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
     ` viewBox="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}" role="img" aria-label="State map">` +
     // Her ice field (15 Dec 15:02) over the whole state, about the game's size: one copy about 10 tiles across. Her
     // picture's edges did not join, so ice-field.webp is her picture blended with itself shifted by half (edges from its

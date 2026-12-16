@@ -32,8 +32,10 @@ missing_pictures = set()
 def answer_image(route):
     match = re.search(r'/RoxanaLupea/wos-state-hub/main/public/images/(.+)$', route.request.url)
     path = IMAGES / match.group(1) if match else None
+    if path and not path.exists() and path.with_suffix('.png').exists():
+        path = path.with_suffix('.png')
     if path and path.exists():
-        route.fulfill(path=str(path), content_type='image/png')
+        route.fulfill(path=str(path), content_type='image/webp' if path.suffix == '.webp' else 'image/png')
     else:
         missing_pictures.add(route.request.url)
         route.fulfill(status=404, body='')

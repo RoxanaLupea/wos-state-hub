@@ -53,7 +53,11 @@ export function startMapView(key: string, view: View): void {
 function show(map: SVGSVGElement, view: View): void {
   views.set(map.dataset.panKey ?? '', view);
   map.setAttribute('viewBox', `${view.x.toFixed(2)} ${view.y.toFixed(2)} ${view.width.toFixed(2)} ${view.height.toFixed(2)}`);
-  // How many of the map's units one screen pixel is, so its labels can keep their size on the screen at any zoom.
+  closeness(map, view);
+}
+
+// What depends on how close the map is: its unit, its classes; and who listens hears that it moved.
+function closeness(map: SVGSVGElement, view: View): void {  // How many of the map's units one screen pixel is, so its labels can keep their size on the screen at any zoom.
   if (map.clientWidth) map.style.setProperty('--map-unit', String(view.width / map.clientWidth));
   // A map can show its small labels only when close enough (data-close-below: map units per screen pixel), the same on a
   // phone as on a monitor.
@@ -62,6 +66,11 @@ function show(map: SVGSVGElement, view: View): void {
   if (map.dataset.veryCloseBelow && map.clientWidth) map.classList.toggle('very-close', view.width / map.clientWidth < Number(map.dataset.veryCloseBelow));
   // And when it is farther than a given closeness (data-very-far-above), as the Hive map where a tile is a few pixels.
   if (map.dataset.veryFarAbove && map.clientWidth) map.classList.toggle('very-far', view.width / map.clientWidth > Number(map.dataset.veryFarAbove));
+  // And any other steps of closeness it names (data-steps="class:units per pixel,..."): the class is on past that point.
+  if (map.dataset.steps && map.clientWidth) for (const step of map.dataset.steps.split(',')) {
+    const [name, above] = step.split(':');
+    map.classList.toggle(name, view.width / map.clientWidth > Number(above));
+  }
   // Whoever shows where the map is (the Hive map's bar) hears that it moved.
   map.dispatchEvent(new Event('mapview'));
 }
@@ -106,6 +115,8 @@ export function applyMapViews(): void {
     }
     const view = views.get(key);
     if (base && view) show(map, kept(view, base, map));
+    // A map shown whole still gets its closeness classes (the Hive map's steps).
+    else if (base && map.clientWidth) closeness(map, base);
   }
 }
 
