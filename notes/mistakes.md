@@ -200,3 +200,4 @@ Mistakes: 50
 - 16 Dec: the retry (one page load per download) still let only one through; should have made one zip from the start, as she asked.
 - 16 Dec 11:50: the Hive map look (02:45) was not identical to the game: colours, thickness and sizes were estimated by eye, not measured from her frames.
 - 16 Dec: added the wiki's Dragonhold, Frostwing frame and nameplate as "new" pictures without checking items.json; the site already had them (dragonhold-skin, frostwing-*). Overwrote two and duplicated one; put back the same day.
+- 16 Dec: Add player's panel did not close with a click outside (she found it).

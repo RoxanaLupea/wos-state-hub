@@ -178,3 +178,4 @@ map on the right if they don't fit (they may be wider).
   takes the first player listed.
 - A player added who has not answered shows his picture and power from the state's rosters.
 - Each alliance's card shows its power on the game's Alliance Battle Roster once sign-up closes (rosters.game_power).
+- 16 Dec 13:04: Add player's panel and Add alliance's list close with a click outside or Escape.
