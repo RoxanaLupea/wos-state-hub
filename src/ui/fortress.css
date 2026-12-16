@@ -715,7 +715,9 @@
    left for that thing"); their rows share it. */
 @media (min-width: 1000px) {
   .season-merge > .fp-side.totals.lines-first { padding-bottom: 0; }
-  .season-merge > .fp-side.totals.lines-first > .season-lines { flex: 1 1 auto; min-height: 18rem; display: flex; }
+  /* They grow into the room left but never shrink under their own rows (her, 17 Dec 01:20: the Fort totals ran over the
+     strongholds' lines on a laptop); with no room left the side scrolls. */
+  .season-merge > .fp-side.totals.lines-first > .season-lines { flex: 1 0 auto; display: flex; }
   .season-merge > .fp-side.totals.lines-first > .season-lines .sl-table { height: 100%; }
 }
 
@@ -753,12 +755,14 @@
   .fort-season-head .bt-drafts .fp-draft-pick { max-width: 11rem; height: 2rem; min-height: 0; padding: 0 1.5rem 0 0.625rem;
     font-size: 0.875rem; font-weight: 800; }
   .fort-season-head .bt-drafts > .bt-draft-acts:last-child { margin-left: auto; }
-  .fort-season .fort-spot.editable { position: relative; }
   /* A tapped fort's choices float over the season as on the computer, rows of pills across, opening towards the
      middle of the screen. */
-  .fort-season .fort-card-choices { position: absolute; z-index: 20; top: 100%; left: 0; width: max-content;
-    max-width: 19.5rem; padding: 0.5rem; border-radius: 0.75rem; background: var(--popup-glass);
+  /* Anchored to the fort's row, in the middle of the screen, so every phase's choices stay on screen (her, 17 Dec
+     01:20). */
+  .fort-season .fort-grid tr { position: relative; }
+  .fort-season .fort-spot.editable { position: static; }
+  .fort-season .fort-card-choices { position: absolute; z-index: 20; top: 100%; left: 50%; transform: translateX(-50%);
+    width: max-content; max-width: calc(100% - 0.5rem); padding: 0.5rem; border-radius: 0.75rem; background: var(--popup-glass);
     border: 1px solid var(--glass-border); box-shadow: var(--popup-edge), 0 0.75rem 1.75rem rgba(0, 0, 0, 0.55); }
-  .fort-season .fort-grid td:nth-last-child(-n+4) .fort-card-choices { left: auto; right: 0; }
   .fort-season .fort-card-choices .fort-choices-row { display: flex; flex-direction: row; flex-wrap: wrap; gap: 0.3125rem; }
 }
