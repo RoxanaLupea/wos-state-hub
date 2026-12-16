@@ -301,7 +301,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
   const title = (text: string) => `<title>${escapeForPage(text)}</title>`;
   const pictures = [
     ...placedObjects.map(one => ({ depth: depthOf(one.object), markup: `<g class="hm-placed" data-placed="${escapeForPage(one.id)}">` +
-      (one.object.shownPicture.file ? (FORT_COUNTS[one.object.kind] ? landmark(one.object.x, one.object.y, one.object.size, one.object.pictureMarkup()) : one.object.pictureMarkup())
+      (isObstacle(one.object.kind) ? '' : one.object.shownPicture.file ? (FORT_COUNTS[one.object.kind] ? landmark(one.object.x, one.object.y, one.object.size, one.object.pictureMarkup()) : one.object.pictureMarkup())
         : `<polygon class="hm-hq" points="${corners(one.object.x, one.object.y, one.object.size)}" style="--tag-colour: ${ownerColour(one.item.allianceId ?? undefined)}"/>`) +
       title(`${labelOf(one.item)} · X:${one.item.x} Y:${one.item.y}${notNeeded(one.object) ? ' · not needed' : ''}`) + '</g>' })),
     ...cityObjects.map(one => ({ depth: depthOf(one.object), markup: `<g class="hm-castle" data-city="${escapeForPage(one.id)}">${one.object.pictureMarkup()}` +
@@ -615,7 +615,15 @@ function ghostMarkup(option: PlaceOption, x: number, y: number, ignoreId = ''): 
 // Placing ends build mode (but for banners, which keep going until a right click) and closes the choices, and leaves
 // nothing selected (her, 19:07). An HQ or a trap takes the
 // alliance whose territory it stands on, or asks.
+// One placing at a time: a second Enter or tap while the first is being saved placed the same banner five times on one
+// tile (16 Dec, X:728 Y:478).
+let placing = false;
 async function place(option: PlaceOption, x: number, y: number): Promise<boolean> {
+  if (!hooks || placing) return false;
+  placing = true;
+  try { return await placeNow(option, x, y); } finally { placing = false; }
+}
+async function placeNow(option: PlaceOption, x: number, y: number): Promise<boolean> {
   if (!hooks) return false;
   const refused = whyNotHere(option.kind, x, y);
   if (refused) { problem = `Not placed at X:${x} Y:${y}: ${refused}`; redraw(); return false; }
@@ -685,7 +693,7 @@ export function hiveCarries(): boolean {
 }
 const isObstacle = (kind?: string) => kind === 'mountain' || kind === 'lake';
 // A stroke of mountain or water being painted: the tiles it has crossed so far.
-let painting: { map: SVGSVGElement; tiles: Map<string, [number, number]> } | null = null;
+let painting: { map: SVGSVGElement; tiles: Map<string, [number, number]>; last?: [number, number] } | null = null;
 // Mountains and water as the map draws them: each kind's tiles as one shape with a soft ragged edge, stand-in colours.
 function obstaclesMarkup(items: PlacedElement[]): string {
   const shape = (kind: string, fill: string, edge: string) => {
@@ -813,7 +821,7 @@ function watchClicks(): void {
     if (!map || !chosen || !isObstacle(chosen.kind) || (event.pointerType === 'mouse' && event.button !== 0)) return;
     const tile = tileAt(map, event.clientX, event.clientY);
     if (!tile) return;
-    painting = { map, tiles: new Map() };
+    painting = { map, tiles: new Map(), last: tile };
     const layer = layerOf(map);
     if (layer) layer.innerHTML = '';
     paint(tile);
@@ -821,8 +829,14 @@ function watchClicks(): void {
   }, true);
   document.addEventListener('pointermove', event => {
     if (!painting) return;
+    // Every tile the pointer crossed since the last move, so a quick stroke leaves no gaps.
     const tile = tileAt(painting.map, event.clientX, event.clientY);
-    if (tile) paint(tile);
+    if (!tile) return;
+    const last = painting.last ?? tile;
+    const steps = Math.max(Math.abs(tile[0] - last[0]), Math.abs(tile[1] - last[1]));
+    for (let step = 1; step <= steps; step++)
+      paint([Math.round(last[0] + (tile[0] - last[0]) * step / steps), Math.round(last[1] + (tile[1] - last[1]) * step / steps)]);
+    painting.last = tile;
   });
   document.addEventListener('pointerup', () => {
     if (!painting || !chosen || !hooks) return;

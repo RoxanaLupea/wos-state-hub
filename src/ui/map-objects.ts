@@ -759,7 +759,9 @@ export class AreaLook {
       const whole = this.tiles.length ? pathOf(outline(this.tiles)) : '';
       // Zoomed out the game draws each alliance's territory as a faint fill of its colour with a fine line of it (her
       // screenshots, 16 Dec 17:27: yellow, blue, purple, pink), no glow.
-      body = `<path class="mo-solid" d="${whole}" fill="${colour}" fill-opacity="0.3"/><g class="mo-detail">` +
+      // Far out it is one see-through shape: a fine line of the same colour round it closes the pinches where squares
+      // touch only at a corner, so a chain of banners reads as one band (her, 16 Dec 18:47: "a mess").
+      body = `<g class="mo-solid" opacity="0.3"><path d="${whole}" fill="${colour}" stroke="${colour}" stroke-width="2.5" stroke-linejoin="round" ${LINE}/></g><g class="mo-detail">` +
         shapes.map(shape => `<path d="${shape}" fill="${colour}" fill-opacity="${0.18 + lift}"/>`).join('') +
         shapes.map(shape => this.edge(shape, 1.25, 0.8)).join('') + '</g>';
     } else {
