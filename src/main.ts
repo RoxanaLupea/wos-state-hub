@@ -3976,16 +3976,6 @@ function handleClicks(event: MouseEvent): void {
     saveFortChoice(placeText, choice);
     return;
   }
-  // A lead picked to move for the buffs, or not.
-  const movesSwitch = target.closest<HTMLElement>('[data-lead-moves]');
-  if (movesSwitch && person) {
-    const lead = rallyLeads.find(one => one.id === Number(movesSwitch.dataset.leadMoves));
-    if (lead) {
-      void saveRow('rally_leads', { id: lead.id, moves_for_buffs: !lead.movesForBuffs, updated_by: person.userId, updated_at: new Date().toISOString() })
-        .then(() => rereadTables('rally_leads')).then(() => draw()).catch(fortPlansProblem);
-    }
-    return;
-  }
   const leadsButton = target.closest<HTMLElement>('[data-leads]');
   if (leadsButton) { void leadsAction(leadsButton.dataset.leads as string); return; }
   // More and its search open and type in place; they are not a tap on the card.

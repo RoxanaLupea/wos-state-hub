@@ -39,22 +39,15 @@ class AllianceLeadsCard {
 
   private row(lead: RallyLead): string {
     const remove = this.editable ? rowButton('remove|rally_leads|' + lead.id, 'Remove') : '';
-    // Moves for the buffs or not: the site's on/off switch; only the alliance's R4s change it.
-    const moves = `<button type="button" class="filter-switch${lead.movesForBuffs ? ' on' : ''}"` +
-      (this.editable ? ` data-lead-moves="${lead.id}"` : ' disabled') +
-      ` aria-pressed="${lead.movesForBuffs}" aria-label="Moves for buffs"></button>`;
     return '<div class="tr-row fl-row">' +
       `<span class="tr-pic">${pictureOf(this.pictureOf(lead.inGameId), lead.inGameName)}</span>` +
-      `<span class="tr-who"><b>${escapeForPage(lead.inGameName)}</b></span>${moves}${remove}</div>`;
+      `<span class="tr-who"><b>${escapeForPage(lead.inGameName)}</b></span>${remove}</div>`;
   }
 
   private part(title: string, tier: string): string {
     const people = this.leads.filter(lead => (lead.tier === 'castle') === (tier === 'castle'));
     const rows = people.length ? people.map(lead => this.row(lead)).join('') : '<p class="tr-empty">No one yet.</p>';
-    // The part's count is how many of its leads move for the buffs, of how many it has.
-    const moving = people.filter(lead => lead.movesForBuffs).length;
-    return `<h4 class="tr-part">${title}<span>${people.length ? `Moves ${moving}/${people.length}` : ''}</span></h4>` +
-      `<div class="tr-list">${rows}</div>`;
+    return `<h4 class="tr-part">${title}<span>${people.length}</span></h4><div class="tr-list">${rows}</div>`;
   }
 
   markup(): string {
