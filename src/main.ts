@@ -3915,6 +3915,8 @@ function handleClicks(event: MouseEvent): void {
     saveFortChoice(placeText, choice);
     return;
   }
+  // More and its search open and type in place; they are not a tap on the card.
+  if (target.closest('.fort-more summary, .fort-more-search')) return;
   const fortTap = target.closest<HTMLElement>('[data-fort-tap]');
   if (fortTap) {
     const placeText = fortTap.dataset.fortTap as string;
@@ -7117,6 +7119,16 @@ function startListening(): void {
       }
     });
     document.addEventListener('input', event => { if (event.target instanceof HTMLElement) battleInput(event.target); });
+    // The search under More in the fort choices: only the alliances whose tag or name holds what is typed stay.
+    document.addEventListener('input', event => {
+      const box = event.target;
+      if (!(box instanceof HTMLInputElement) || !box.matches('.fort-more-search')) return;
+      const wanted = box.value.trim().toLowerCase();
+      for (const chip of Array.from(box.closest('.fort-more')?.querySelectorAll<HTMLElement>('.fort-choice[data-fort-choose], .fort-choice[data-fort-brush]') ?? [])) {
+        const alliance = alliances.find(one => (chip.dataset.fortChoose ?? chip.dataset.fortBrush) === 'holder|' + one.id);
+        chip.hidden = Boolean(wanted) && !`${alliance?.tag ?? chip.textContent} ${alliance?.name ?? ''}`.toLowerCase().includes(wanted);
+      }
+    });
     document.addEventListener('focusin', event => { if (event.target instanceof HTMLElement) battleFocus(event.target); });
     document.addEventListener('pointerdown', battlePointerDown);
     document.addEventListener('submit', handleSubmits);

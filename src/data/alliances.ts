@@ -124,14 +124,19 @@ export function allianceFamilyOf(allianceId: string | null): string[] {
 
 // The groups every alliance picker shows, a row each in the site's order: the state alliances, the main alliances, the
 // academies, the other alliances, then the extras (a plan's EX places).
-export function allianceGroups(sorted: Alliance[]): Alliance[][] {
+export function allianceGroups(sorted: Alliance[]): Alliance[][];
+export function allianceGroups(sorted: Alliance[], keepEmpty: true): [Alliance[], Alliance[], Alliance[], Alliance[], Alliance[]];
+// The groups in order: state alliances, the mains, the academies, the others, the made-up places. Empty ones are left
+// out unless asked to keep each in its place.
+export function allianceGroups(sorted: Alliance[], keepEmpty = false): Alliance[][] {
   const isExtra = (alliance: Alliance) => alliance.id.startsWith('@EXTRA');
   const states = sorted.filter(alliance => alliance.isStateAlliance);
   const mains = sorted.filter(alliance => !states.includes(alliance) && alliance.isMain);
   const academies = sorted.filter(alliance => !states.includes(alliance) && !alliance.isMain && alliance.mainAllianceId);
   const others = sorted.filter(alliance =>
     !states.includes(alliance) && !mains.includes(alliance) && !academies.includes(alliance) && !isExtra(alliance));
-  return [states, mains, academies, others, sorted.filter(isExtra)].filter(list => list.length);
+  const groups = [states, mains, academies, others, sorted.filter(isExtra)];
+  return keepEmpty ? groups : groups.filter(list => list.length);
 }
 
 // An alliance added by its tag (admins, from the Hive map): approved at once, after the others; its id is the tag in
