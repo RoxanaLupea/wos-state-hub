@@ -181,3 +181,4 @@ map on the right if they don't fit (they may be wider).
 - 16 Dec 13:04: Add player's panel and Add alliance's list close with a click outside or Escape.
 - 16 Dec 13:18: in Add player, Enter picks the player and a second Enter adds him; the alliance and role stay as the last player added.
 - 16 Dec 13:20: in every player search box the first player listed is lit; the arrows move the light, Enter picks (player-search.ts).
+- 16 Dec 13:43: players picked into a list who have not answered are in Attendance with No reply for their time, after those who answered.
