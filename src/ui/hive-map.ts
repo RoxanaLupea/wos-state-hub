@@ -526,7 +526,7 @@ function watchClicks(): void {
     if (!map || chosen || (event.pointerType === 'mouse' && event.button !== 0)) return;
     const tile = tileAt(map, event.clientX, event.clientY);
     const id = target?.getAttribute?.('data-placed') ?? (tile ? itemOnTile(...tile)?.id : undefined);
-    if (!id || (anythingSelected() && id !== selectedId)) return;
+    if (!id) return;
     const item = placed?.find(one => one.id === id);
     if (!item || !tile || !(hooks?.canPlace(item.allianceId) ?? false)) return;
     dragging = { id, from: tile, to: tile, map };
@@ -729,10 +729,12 @@ function watchClicks(): void {
     const tile = tileAt(map, (event as MouseEvent).clientX, (event as MouseEvent).clientY);
     if (!tile) return;
     if (chosen) { void place(chosen, ...tile); return; }
-    // A selected tile, element or city stays selected until a right click or Escape (her, 18:04).
-    if (anythingSelected()) return;
-    const placedId = target.getAttribute?.('data-placed') ?? itemOnTile(...tile)?.id;
-    const cityId = target.getAttribute?.('data-city') ?? cityOnTile(...tile)?.id;
+    // A selection stays until a right click or Escape (her, 18:04): an empty tile does not end it, but tapping another
+    // element or city selects that one, as the game does (her, 16 Dec 14:40: "I can't seem to be able to select").
+    const placedId = itemOnTile(...tile)?.id;
+    const cityId = placedId ? undefined : cityOnTile(...tile)?.id;
+    if (anythingSelected() && !placedId && !cityId) return;
+    selectedId = ''; selectedCity = ''; pickedTile = null;
     if (placedId) selectedId = placedId;
     else if (cityId) selectedCity = cityId;
     else pickedTile = tile;

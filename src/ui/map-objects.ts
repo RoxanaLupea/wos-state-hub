@@ -340,6 +340,9 @@ export class City extends AreaObject {
 // Hover reuses one mark that moves. What stands on a tile and who owns it are kept in two grids, built once and
 // updated when something is placed, moved or removed, so every check is one lookup. Territory and the banners'
 // connection are worked out again only when a banner or HQ changes. Zoomed in, only what is on screen is drawn.
+// A dead banner's square (her, 16 Dec 00:59: "dead, grey").
+const DEAD_GREY = '#9AA3B5';
+
 export class MapGrid implements MapIndex {
   private readonly standing = new Map<number, MapObject>();
   private readonly owners = new Map<number, string>();
@@ -383,7 +386,7 @@ export class MapGrid implements MapIndex {
     // What each territory holds: the tiles of its square that are its alliance's. Squares of one alliance overlap
     // freely and both keep the shared tiles; where two alliances' squares overlap, the tile is the one placed first's, and
     // the other's border goes round it (her, 16 Dec 12:51: "we're doing it when 2 alliances intersect").
-    for (const one of territories) one.held = one.isDead() ? [] : one.areaTiles().filter(tile => this.owners.get(tileKey(tile.x, tile.y)) === one.owner);
+    for (const one of territories) one.held = one.isDead() ? one.areaTiles().filter(tile => !this.owners.has(tileKey(tile.x, tile.y))) : one.areaTiles().filter(tile => this.owners.get(tileKey(tile.x, tile.y)) === one.owner);
   }
 
   // Each tile's buff: the highest globe level whose domain covers it.
@@ -407,7 +410,15 @@ export class MapGrid implements MapIndex {
       byAlliance.set(owner, list);
     });
     const live = this.objects.filter((one): one is Territory => one instanceof Territory && !one.isDead());
-    return Array.from(byAlliance.entries()).map(([owner, tiles]) => new AreaLook('territory', colourOf(owner), tiles,
+    // A dead banner (not reaching its alliance's HQ) still shows its square, grey (her, 16 Dec 00:59), on tiles no
+    // live territory holds.
+    const dead = this.objects.filter((one): one is Territory => one instanceof Territory && one.isDead());
+    const deadTiles = new Map<number, Tile>();
+    for (const one of dead) for (const tile of one.areaTiles()) if (!this.owners.has(tileKey(tile.x, tile.y))) deadTiles.set(tileKey(tile.x, tile.y), tile);
+    const deadPieces = dead.map(one => one.areaTiles().filter(tile => deadTiles.has(tileKey(tile.x, tile.y))));
+    const greyLook = deadTiles.size ? new AreaLook('territory', DEAD_GREY, Array.from(deadTiles.values()), deadPieces, zoom, 'onMap',
+      selected instanceof Territory && selected.isDead() ? deadPieces[dead.indexOf(selected)] : undefined).markup() : '';
+    return greyLook + Array.from(byAlliance.entries()).map(([owner, tiles]) => new AreaLook('territory', colourOf(owner), tiles,
       live.filter(one => one.owner === owner).map(one => one.heldTiles()), zoom, 'onMap',
       selected instanceof Territory && selected.owner === owner ? selected.heldTiles() : undefined).markup()).join('');
   }
