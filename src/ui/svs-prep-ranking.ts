@@ -172,3 +172,11 @@ export function seasonPrepRankingMarkup(results: Row[] | null, details: Row[] | 
   if (!results || !details) return '';
   return `<section class="fp blue prep-ranking">${new SeasonPrepRanking(results, details, alliances, seasonStart).markup()}</section>`;
 }
+
+// The main alliances in the order of the season's SvS ranking, those with points first (her, 17 Dec 00:15: "the first,
+// the second, the third, and the fourth should be the main alliances in the order of the ranking"); empty with none.
+export function seasonPrepOrder(results: Row[] | null, details: Row[] | null, alliances: Alliance[], seasonStart: number): string[] {
+  if (!results || !details) return [];
+  const lines = new SeasonPrepRanking(results, details, alliances, seasonStart).lines;
+  return lines.some(line => line.total !== null) ? lines.map(line => line.alliance.id) : [];
+}

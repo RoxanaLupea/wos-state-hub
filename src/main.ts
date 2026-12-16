@@ -108,7 +108,7 @@ import {
   ALLIANCE_RESULT_EVENTS, addResultsHead, allianceResultsPage, championshipStars, opponentNotesPage, resultsTab, resultsTabActions,
   svsHistorySection, sunfireHistorySection, tyrantHistorySection, allianceResultsControls, EVENTS_WITH_RESULT_SETTINGS
 } from './ui/results.ts';
-import { seasonPrepRankingMarkup } from './ui/svs-prep-ranking.ts';
+import { seasonPrepOrder, seasonPrepRankingMarkup } from './ui/svs-prep-ranking.ts';
 import { FOUNDRY_RESULT_FORM_ID, drawFoundryResults, foundryMemberRow, layOutResultPanels, usePlayerPictures } from './ui/foundry-result.ts';
 import { letWheelScrollSidewaysRows } from './ui/wheel-sideways.ts';
 import { SVS_EDIT_FORM_ID, preparationOutcome, totalsOutcome, updateSvsEditor } from './ui/svs-results.ts';
@@ -1310,7 +1310,11 @@ function colourPlaces(places: Record<string, string>): void {
 // Which of our alliances each place is: the plan's own choice, else the site's order for the main places; an academy
 // place is its main place's academy; an extra is whatever was picked for it, or nobody.
 function resolvedPlaces(draft: FortDraft | null): Record<string, string> {
-  const mains = inAllianceOrder(alliancesStillHere(alliances)).filter(one => one.isMain);
+  // 1ST to 4TH follow the SvS prep ranking of the season planned, so they swap when it changes (her, 17 Dec 00:15-00:16);
+  // a place picked by hand in the plan still wins.
+  const ranked = prepRankedMainIds();
+  const mains = inAllianceOrder(alliancesStillHere(alliances)).filter(one => one.isMain)
+    .sort((left, right) => rankOf(ranked, left.id) - rankOf(ranked, right.id));
   const resolved: Record<string, string> = {};
   MAIN_PLACES.forEach((name, index) => { resolved[name] = draft?.places[name] ?? mains[index]?.id ?? ''; });
   for (const name of MAIN_PLACES) {
@@ -1322,6 +1326,18 @@ function resolvedPlaces(draft: FortDraft | null): Record<string, string> {
   // The order of the alliances in the totals, kept with the plan.
   if (draft?.places.order) resolved.order = draft.places.order;
   return resolved;
+}
+
+function rankOf(ranked: string[], id: string): number {
+  return ranked.includes(id) ? ranked.indexOf(id) : ranked.length;
+}
+
+// The main alliances in the order of the SvS prep ranking of the season being planned (the season on screen otherwise).
+function prepRankedMainIds(): string[] {
+  const season = fortPlans.season ?? fortPlaceOf(playedFortBattleDay()).season;
+  const firstDay = fortBattleDayOf(season, 1);
+  if (firstDay === null) return [];
+  return seasonPrepOrder(rowsOf('results'), rowsOf('result_details'), alliances, fortPlaceOf(firstDay).seasonStart);
 }
 
 // While the plan shows its places, an alliance that stands at one reads as that place: DVL as 1ST, its academy as
