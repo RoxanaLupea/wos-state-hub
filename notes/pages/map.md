@@ -117,7 +117,10 @@
     castle and turrets in their square. A buff area: a city with a globe, a square bigger than the city where other
     players sit and get the buff.
 
-- How the game highlights (her video, 16 Dec 01:40, 1000131809.mp4, 38 s; "build it like that, like it is in game"):
+- How the game highlights (her video, 16 Dec 01:40, 1000131809.mp4, 38 s; "build it like that, like it is in game").
+  Its frames are on the screenshots branch, map/2026-12-16-game-highlights/: one a second (second-01..38.jpg) and the
+  key moments full size (full-second-*-selected-*.jpg, -territory-zoomed-in, -zoomed-out). Look at them before
+  building; this text is only a summary:
   - Selected, the same for every object (city 2 s, banner 9 s, coal mine 18 s, iron mine 30 s, HQ 33 s): a light cyan
     diamond on the ground under the building, a little larger than its base, the building inside it with room around.
     Two lines: a thin bright cyan line on the edge and a fainter one just outside it. The colour is strongest along
