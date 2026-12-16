@@ -182,3 +182,7 @@ map on the right if they don't fit (they may be wider).
 - 16 Dec 13:18: in Add player, Enter picks the player and a second Enter adds him; the alliance and role stay as the last player added.
 - 16 Dec 13:20: in every player search box the first player listed is lit; the arrows move the light, Enter picks (player-search.ts).
 - 16 Dec 13:43: players picked into a list who have not answered are in Attendance with No reply for their time, after those who answered.
+- 16 Dec 13:44: one alliance-and-role choice for Attendance's rows and Add player: the last used (outlined on every row
+  not picked yet), else ICE or the first list, as a Combatant.
+- 16 Dec 13:45: no-reply players show the game's power, troops and labyrinth (read from game_players and
+  exalted_skill_levels, as the attendance reads them); NO REPLY in orange (--notice-orange, added to tokens.css).
