@@ -1054,7 +1054,8 @@ function watchClicks(): void {
     }
     // Tapping selects what is there, or the tile; a selection ends with a right click or Escape (her, 18:04; 16 Dec
     // 16:03: "selecting a different one should work").
-    const placedId = itemOnTile(...tile)?.id;
+    // A fortress or stronghold drawn bigger than its tiles when zoomed out is picked by its picture too.
+    const placedId = target.closest('[data-placed]')?.getAttribute('data-placed') ?? itemOnTile(...tile)?.id;
     const cityId = placedId ? undefined : cityOnTile(...tile)?.id;
     if (placedId !== selectedId) { pickingFor = ''; removeAsking = false; }
     selectedId = ''; selectedCity = ''; pickedTile = null;
