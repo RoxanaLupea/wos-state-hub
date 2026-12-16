@@ -63,6 +63,8 @@
   --danger: #F2A0A0;
   /* The red dot of a notification, as on "Update skill level". */
   --notice-red: #E0503A;
+  /* A missing answer, softer than a warning (her, 16 Dec: "NO REPLY" in an orange). */
+  --notice-orange: #F2A65A;
   /* The green of saving, leaning to the page's teal, as on Save. */
   --save-green: #5ED6A6;
 

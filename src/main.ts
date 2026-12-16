@@ -78,7 +78,7 @@ import { attendancePage, type AttendanceSort } from './ui/attendance-page.ts';
 import { placeTyrantRearmament, tyrantSchedulePage } from './ui/tyrant-schedule.ts';
 import { nextDraftName } from './ui/draft-names.ts';
 import { COMBATANT_PLACES, FILLER_PLACES, pickButtons, PICK_HEADS, qualifyingFacts, tyrantRosterPage, type RosterPerson } from './ui/tyrant-roster.ts';
-import { SVS_WINDOW, TYRANT_WINDOW, answerOf, castleClock, readAttendance, saveBattleAnswer, type AttendanceLine, type BattleWindowLook } from './data/battle-availability.ts';
+import { SVS_WINDOW, TYRANT_WINDOW, answerOf, castleClock, readAttendance, readUnanswered, saveBattleAnswer, type AttendanceLine, type BattleWindowLook } from './data/battle-availability.ts';
 import { preferencesFrom, readPreferences, savePreferencesWithLogin, writePreferences, type Preferences } from './data/preferences.ts';
 import {
   answersForPlayerOf, answersForPlayers, comparesStates, isAdmin, isOwner, leadsAlliance, managesBattles, managesState, plansForts, switchesEvents, signInWith, signOut,
@@ -5006,6 +5006,20 @@ function battleSwitch(): string {
 }
 
 // The answers of a battle, read once and kept until someone answers again.
+// What the game read of the players picked without an answer, by battle and players (readUnanswered).
+const unansweredLines = new Map<string, AttendanceLine[] | 'reading'>();
+function unansweredOf(ids: string[], battleDate: string): AttendanceLine[] | null {
+  if (!ids.length) return [];
+  const key = battleDate + '|' + ids.slice().sort().join(',');
+  const lines = unansweredLines.get(key);
+  if (!lines && person) {
+    unansweredLines.set(key, 'reading');
+    void readUnanswered(ids, battleDate).then(read => { unansweredLines.set(key, read); drawSoon(); })
+      .catch(() => unansweredLines.delete(key));
+  }
+  return Array.isArray(lines) ? lines : null;
+}
+
 function attendanceOf(eventTypeId: string, battleDate: string): AttendanceLine[] | null {
   const key = eventTypeId + '|' + battleDate;
   const lines = attendanceLines.get(key);
@@ -5058,11 +5072,28 @@ function tyrantRosterMarkup(): string {
   if ((run?.members ?? []).length) statePlayers();
   const rosters = run?.rosters ?? [];
   const members = run?.members ?? [];
+  // Those picked into a list who have not answered are in Attendance too, with No reply for their time and what the game
+  // read of them (her, 16 Dec 13:43-13:45); while that is read, their name, picture and power from the state's rosters.
+  const answered = new Set((lines ?? []).map(one => one.player.playerId));
+  const unansweredIds = Array.from(new Set(members.map(one => String(one.in_game_id)).filter(id => !answered.has(id))));
+  const unanswered: AttendanceLine[] = unansweredOf(unansweredIds, window.battleDate) ?? unansweredIds.map((playerId, index) => {
+      const one = members.find(member => String(member.in_game_id) === playerId);
+      const known = rosterEntries.get(playerId)?.member;
+      const power = known?.power === undefined || known?.power === null || !Number.isFinite(Number(known.power)) ? null : Number(known.power);
+      const player: Invite = { id: -1 - index, windowId: 0, playerId, list: 'ordinary', position: 0, setStatus: null, transferredAt: null,
+        gameReadAt: null, groupNumber: null, contactTag: '', contactName: '', contactPlayerId: '',
+        name: String(known?.nick_name ?? '') || String(one?.in_game_name ?? ''), avatar: known?.avatar_url ?? null, power, state: null,
+        furnace: null, kills: null, labyrinth: null, migrantScore: null, troops: {}, skills: {}, onSite: false };
+      return { player, noReply: true, answer: { battleDate: window.battleDate, playerId, cannotAttend: false, arrive: null, leave: null,
+        answeredAt: '', answeredBy: null } };
+    });
+  // A player the game has not read keeps the name saved with the pick.
+  for (const line of unanswered) if (!line.player.name) line.player.name = String(members.find(one => String(one.in_game_id) === line.player.playerId)?.in_game_name ?? '');
   const people = (rosterId: unknown, role: string): RosterPerson[] => members
     .filter(one => one.roster_id === rosterId && one.member_role === role)
     .sort((left, right) => Number(left.sort_order) - Number(right.sort_order) || Number(left.id) - Number(right.id))
     .map(one => {
-      const line = lines?.find(answer => answer.player.playerId === String(one.in_game_id));
+      const line = (lines ?? []).concat(unanswered).find(answer => answer.player.playerId === String(one.in_game_id));
       // A player added without an answer takes his picture and power from the state's rosters (her, 16 Dec: "their data
       // is not linked, photo and power").
       const known = line ? undefined : rosterEntries.get(String(one.in_game_id))?.member;
@@ -5077,28 +5108,14 @@ function tyrantRosterMarkup(): string {
   const choices = lists.map(list => ({ rosterId: list.rosterId, tag: list.tag,
     full: { joiner: list.combatants.length >= COMBATANT_PLACES, filler: list.fillers.length >= FILLER_PLACES } }));
   // ICE unless the row chose another (Roxanne, 10 Dec: "By default it's ice all the time").
-  const defaultRosterId = String(rosters.find(one => one.alliance_id === 'ice')?.id ?? rosters[0]?.id ?? '');
+  const pickChoice = tyrantPickChoice(rosters);
   const heldBy = (playerId: string) => {
     const member = members.find(one => String(one.in_game_id) === playerId);
     return member ? { rosterId: String(member.roster_id), role: String(member.member_role), memberId: String(member.id) } : null;
   };
-  // Those picked into a list who have not answered are in Attendance too, with No reply for their time (her, 16 Dec 13:43).
-  const answered = new Set((lines ?? []).map(one => one.player.playerId));
-  const unanswered: AttendanceLine[] = Array.from(new Map(members.filter(one => !answered.has(String(one.in_game_id)))
-    .map(one => [String(one.in_game_id), one])).values()).map((one, index) => {
-      const playerId = String(one.in_game_id);
-      const known = rosterEntries.get(playerId)?.member;
-      const power = known?.power === undefined || known?.power === null || !Number.isFinite(Number(known.power)) ? null : Number(known.power);
-      const player: Invite = { id: -1 - index, windowId: 0, playerId, list: 'ordinary', position: 0, setStatus: null, transferredAt: null,
-        gameReadAt: null, groupNumber: null, contactTag: '', contactName: '', contactPlayerId: '',
-        name: String(known?.nick_name ?? '') || String(one.in_game_name ?? ''), avatar: known?.avatar_url ?? null, power, state: null,
-        furnace: null, kills: null, labyrinth: null, migrantScore: null, troops: {}, skills: {}, onSite: false };
-      return { player, noReply: true, answer: { battleDate: window.battleDate, playerId, cannotAttend: false, arrive: null, leave: null,
-        answeredAt: '', answeredBy: null } };
-    });
   const attendanceHtml = attendancePage({ lines: lines ? lines.concat(unanswered) : unanswered.length ? unanswered : lines, sort, startUtc: TYRANT_WINDOW.startUtc,
     actions: mayEdit && choices.length ? line => pickButtons(line.player.playerId, choices, heldBy(line.player.playerId),
-      workChoices.get('tyrant-ally|' + line.player.playerId) || defaultRosterId) : undefined,
+      workChoices.get('tyrant-ally|' + line.player.playerId) || pickChoice.rosterId, pickChoice.role) : undefined,
     actionsHead: PICK_HEADS, playerHead: 'Player', longestFirst: true, withPower: true });
   return tyrantRosterPage({ attendanceHtml, alliances: lists, mayEdit,
     allianceChoices: alliancesStillHere(alliances).map(one => [one.id, one.tag] as [string, string]),
@@ -5156,6 +5173,7 @@ async function changeTyrantRoster(action: string): Promise<void> {
       // the row's choice until a role is picked.
       const [, playerId, rosterId] = action.split('|');
       const held = run.members.find(one => String(one.in_game_id) === playerId);
+      rememberTyrantPick(rosterId, held ? String(held.member_role) : tyrantPickChoice(run.rosters).role);
       if (!held) { workChoices.set('tyrant-ally|' + playerId, rosterId); draw(); return; }
       const roster = run.rosters.find(one => String(one.id) === rosterId);
       if (!roster || roster.id === held.roster_id) return;
@@ -5170,6 +5188,7 @@ async function changeTyrantRoster(action: string): Promise<void> {
       const role = role0 === 'filler' ? 'filler' : 'joiner';
       const roster = run.rosters.find(one => String(one.id) === rosterId);
       if (!roster) return;
+      rememberTyrantPick(rosterId, role);
       // The 60 combatants and 40 fillers of an alliance are its limit.
       const taken = run.members.filter(one => one.roster_id === roster.id && one.member_role === role).length;
       if (taken >= (role === 'joiner' ? COMBATANT_PLACES : FILLER_PLACES)) return;
@@ -5258,13 +5277,27 @@ function tyrantRosterControls(): string {
 // 15 Dec 03:02: the first run has too few answers), then the alliance (ICE lit first) and the role, Cancel / Add.
 const TYRANT_ADD_SEARCH = 'tyrantadd';
 
+// The alliance and role a pick uses, one choice for Attendance's rows and Add player (her, 16 Dec 13:44: "the alliance and
+// role has to be synced"): the last one used, else ICE (or the first list) as a Combatant.
+function tyrantPickChoice(rosters: Record<string, unknown>[]): { rosterId: string; role: string } {
+  const last = workChoices.get('tyrant-add-ally') ?? '';
+  const lists = inAllianceOrder(rosters, roster => allianceById(String(roster.alliance_id)) ??
+    { id: String(roster.alliance_id), tag: String(roster.alliance_id), sortOrder: 999, isMain: false, isStateAlliance: false, mainAllianceId: null } as Alliance);
+  const rosterId = rosters.some(one => String(one.id) === last) ? last
+    : String(rosters.find(one => one.alliance_id === 'ice')?.id ?? lists[0]?.id ?? '');
+  return { rosterId, role: workChoices.get('tyrant-add-role') === 'filler' ? 'filler' : 'joiner' };
+}
+
+function rememberTyrantPick(rosterId: string, role: string): void {
+  workChoices.set('tyrant-add-ally', rosterId);
+  workChoices.set('tyrant-add-role', role);
+}
+
 function addPlayerPanel(run: NonNullable<ReturnType<typeof tyrantRun>>): string {
   if (workChoices.get('tyrant-add-player') !== 'yes') return '';
   const lists = inAllianceOrder(run.rosters, roster => allianceById(String(roster.alliance_id)) ??
     { id: String(roster.alliance_id), tag: String(roster.alliance_id), sortOrder: 999, isMain: false, isStateAlliance: false, mainAllianceId: null } as Alliance);
-  const defaultRosterId = String(run.rosters.find(one => one.alliance_id === 'ice')?.id ?? lists[0]?.id ?? '');
-  const rosterId = workChoices.get('tyrant-add-ally') || defaultRosterId;
-  const role = workChoices.get('tyrant-add-role') || 'joiner';
+  const { rosterId, role } = tyrantPickChoice(run.rosters);
   const pick = (words: string, on: boolean, action: string) =>
     `<button type="button" class="tr-pick${on ? ' on' : ''}" aria-pressed="${on}" data-tyrant="${escapeForPage(action)}">${escapeForPage(words)}</button>`;
   return '<div class="add-panel"><p class="add-label">Player</p>' +

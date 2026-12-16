@@ -55,7 +55,7 @@ function sorted(lines: AttendanceLine[], sort: AttendanceSort, longestFirst = fa
 
 function timesOf(line: AttendanceLine, startUtc: number): string {
   const { answer } = line;
-  if (line.noReply) return '<span class="att-times none">No reply</span>';
+  if (line.noReply) return '<span class="att-times none">NO REPLY</span>';
   if (answer.cannotAttend || answer.arrive === null || answer.leave === null) return '<span class="att-times cant">Can\'t attend</span>';
   return `<span class="att-times">${castleClock(answer.arrive, 0, startUtc)}–${castleClock(answer.leave, 0, startUtc)}</span>`;
 }
