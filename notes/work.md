@@ -253,6 +253,7 @@ and Alliance requests as three cards on one page.
 - 15 Dec 02:35: Tyrant line-up with 3 alliances mocked (tools/render/mockups/roster3.css): Attendance 8 columns, alliances share 8; row squeezed. Waiting on her.
 - 16 Dec: Tyrant pictures all on their rewards; Truck and Prediction shops (Shop tab) and Frostwind missions (Missions tab) added on her yes (preview). Line-up: threshold 59,813,611,399 saved, alliances DVL SKY TOP; their game powers saved in rosters.game_power (her yes) and shown on the cards. Not on the site: the 5 titles, Tyrant's Gift, Commendation chest pictures, Alliance Preparation Points picture (hers).
 
-## SvS preparation ranking (16 Dec 23:40)
-- Built on the preview branch locally (commits on preview, not pushed): State > Results, under the SvS history, and Fortress > Season under the season totals (4 mains with academies), plus the season lines while planning and the season one column narrower. 5 Dec alliance points saved (result 4, prep_alliances). Waits on her: preview or live, together with the season commits 8cc7e9d and c490d68.
-- 7 Nov alliance points: not on Whiteout Stats; only the game or WoS Oracle (Discord sign-in) might have them.
+## SvS preparation ranking and season lines (live 17 Dec 00:05)
+- Live and on the preview: State > Results ranking, Fortress > Season ranking, the season lines, 11 columns, place colours, EX counting for 1ST-4TH, season arrows.
+- 7 Nov alliance prep points: not on Whiteout Stats; only the game or WoS Oracle (Discord sign-in) might have them.
+- Open question to her: replace the 5 Dec state total with Whiteout Stats' exact 8,748,939,431 (saved 8,675,717,398)?
