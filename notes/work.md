@@ -254,5 +254,5 @@ and Alliance requests as three cards on one page.
 - 16 Dec: Tyrant pictures all on their rewards; Truck and Prediction shops (Shop tab) and Frostwind missions (Missions tab) added on her yes (preview). Line-up: threshold 59,813,611,399 saved, alliances DVL SKY TOP; their game powers saved in rosters.game_power (her yes) and shown on the cards. Not on the site: the 5 titles, Tyrant's Gift, Commendation chest pictures, Alliance Preparation Points picture (hers).
 
 ## SvS preparation ranking (16 Dec 23:40)
-- Built on the preview branch locally (commit on preview, not pushed): State > Results, under the SvS history. 5 Dec alliance points saved (result 4, prep_alliances). Waits on her: preview or live, together with the season commits 8cc7e9d and c490d68.
+- Built on the preview branch locally (commits on preview, not pushed): State > Results, under the SvS history, and Fortress > Season under the season totals (4 mains with academies). 5 Dec alliance points saved (result 4, prep_alliances). Waits on her: preview or live, together with the season commits 8cc7e9d and c490d68.
 - 7 Nov alliance points: not on Whiteout Stats; only the game or WoS Oracle (Discord sign-in) might have them.

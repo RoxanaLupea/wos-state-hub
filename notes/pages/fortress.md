@@ -217,3 +217,8 @@ Follows the standards; this file holds what is particular to Fortress.
   role), one list: picture, name, role under it (tap to switch Lead/Junior lead), cross asks first.
 - Season planning (preview): 1st-4th pickable, places under the totals, arrows order the totals' alliances (kept with the draft).
 - Admins can change anything on the site; at most a warning, never a block (her, 16 Dec 22:49: "I am admin. I need rights to do anything I want ... At most, you give me a warning").
+- SvS preparation under the Alliance season totals (her, 16 Dec 23:31: "a ranking of the top 4 and the total and the
+  percentage underneath the Alliance season totals"): the SvS whose day falls in the season on screen (from the first
+  phase's week to the last battle), the 4 main alliances each with its academies (as the totals count them), their
+  points and their share of our state's points in those SvS. On a phone under the stronghold rewards. Built on
+  src/ui/svs-prep-ranking.ts, the same class as State > Results' ranking.
