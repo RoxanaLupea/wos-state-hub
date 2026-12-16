@@ -138,7 +138,8 @@ function controlsRight(): boolean {
 }
 
 // Sunfire Castle as the game has it (her screenshots, 15 Dec 15:19; bottom corners): the castle at X:597 Y:597, the
-// Southwing Turret at X:594 Y:594, the red zone (Relic) from X:586 Y:586, the grey area (Ruins) out to X:554 Y:554,
+// Southwing Turret at X:594 Y:594, the red zone (Relic) from X:586 Y:586, the grey area (Ruins) out to X:552 Y:552 (her
+// screenshot, 16 Dec 17:31: the Ruins' bottom corner),
 // where it fades into the lighter ground. All of it centred on the state's middle, so the other turrets and the far
 // corners mirror these.
 const CASTLE = { x: 597, y: 597, size: 6 };
@@ -147,7 +148,24 @@ const TURRET_SIZE = 2;
 const TURRETS = [[594, 594], [594, 604], [604, 594], [604, 604]];
 const CASTLE_SQUARE = { x: 594, y: 594, size: 12 };
 const RED_ZONE = { x: 586, y: 586, size: 28 };
-const RUINS = { x: 554, y: 554, size: 92 };
+const RUINS = { x: 552, y: 552, size: 96 };
+// A fortress's ruins: grey ground like the castle's, which cities can port into, always on the map (her, 16 Dec 17:27).
+// Fortress No. 1 stands at X:237 Y:828 and its ruins' bottom corner is X:210 Y:801 (her screenshots, 16 Dec 17:29): 27
+// tiles out from its bottom corner, taken as the same all round, as the castle's ruins are centred on the castle.
+const FORT_RUINS_REACH = 27;
+const FORT_COUNTS: Record<string, number> = { fortress: 12, stronghold: 4 };
+// Grey ruins ground over a square, fading into the ice at its edge (the castle's and the fortresses').
+let ruinsCount = 0;
+function ruinsMarkup(area: { x: number; y: number; size: number }): string {
+  const id = `hm-ruins-fade-${++ruinsCount}`;
+  return `<mask id="${id}" maskUnits="userSpaceOnUse" x="${BASE.x}" y="${BASE.y}" width="${BASE.width}" height="${BASE.height}">` +
+    `<polygon fill="#FFFFFF" points="${corners(area.x + 2, area.y + 2, area.size - 4)}" filter="url(#hm-fade)"/></mask>` +
+    `<polygon fill="url(#hm-castle-ground)" points="${corners(area.x, area.y, area.size)}" mask="url(#${id})" pointer-events="none"/>`;
+}
+function fortRuinsMarkup(items: PlacedElement[]): string {
+  return items.filter(one => baseKind(one.kind) === 'fortress')
+    .map(one => ruinsMarkup({ x: one.x - FORT_RUINS_REACH, y: one.y - FORT_RUINS_REACH, size: 6 + FORT_RUINS_REACH * 2 })).join('');
+}
 // A picture standing on its footprint as on the castle map: its base fits the footprint's diamond, centred on it.
 function standing(x: number, y: number, size: number, picture: string, heightToWidth: number, fit: number): { depth: number; markup: string } {
   const [middleX, middleY] = at(x + size / 2, y + size / 2);
@@ -170,13 +188,11 @@ function castleMarkup(): string {
   return `<defs><pattern id="hm-castle-ground" patternUnits="userSpaceOnUse" width="${CASTLE_GROUND}" height="${CASTLE_GROUND}">` +
     `<image href="${imageUrl('map/castle-ground')}" width="${CASTLE_GROUND + 0.05}" height="${CASTLE_GROUND + 0.05}" preserveAspectRatio="none"/></pattern>` +
     `<filter id="hm-fade" x="-0.2" y="-0.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="3"/></filter>` +
-    `<mask id="hm-ruins-fade" maskUnits="userSpaceOnUse" x="${BASE.x}" y="${BASE.y}" width="${BASE.width}" height="${BASE.height}">` +
-    `<polygon fill="#FFFFFF" points="${corners(RUINS.x + 2, RUINS.y + 2, RUINS.size - 4)}" filter="url(#hm-fade)"/></mask>` +
     `<clipPath id="hm-red-ring"><path fill-rule="evenodd" clip-rule="evenodd" d="${ring}"/></clipPath>` +
     `<filter id="hm-red-glow" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="1.6"/></filter>` +
     `<filter id="hm-glow" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="0.09" result="soft"/>` +
     `<feMerge><feMergeNode in="soft"/><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
-    `<polygon fill="url(#hm-castle-ground)" points="${corners(RUINS.x, RUINS.y, RUINS.size)}" mask="url(#hm-ruins-fade)" pointer-events="none"/>` +
+    ruinsMarkup(RUINS) + fortRuinsMarkup((placed ?? []).filter(inThisView)) +
     `<path class="hm-red-zone" fill-rule="evenodd" d="${ring}"/>` +
     `<polygon class="hm-red-glow" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}" clip-path="url(#hm-red-ring)" filter="url(#hm-red-glow)"/>` +
     `<polygon class="hm-red-edge" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}"/>` +
@@ -247,6 +263,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
     traps.set(one.item.allianceId ?? '', count);
     if (count <= 2) one.object.trapNumber = count as 1 | 2;
   }
+  for (const one of placedObjects) if (one.object instanceof Building && FORT_COUNTS[one.object.kind]) one.object.fortNumber = Number(one.item.kind.split(':')[1]) || undefined;
   const grid = new MapGrid(placedObjects.map(one => one.object));
   const selected = placedObjects.find(one => one.id === selectedId)?.object ?? cityObjects.find(one => one.id === selectedCity)?.object;
   const stateOf = (object: MapObject): State => object === selected ? 'selected' : 'onMap';
@@ -411,6 +428,16 @@ let listOpen = false;
 let placeX = '';
 let placeY = '';
 let placeZone: 'icefield' | 'tundra' | '' = '';
+// A fortress's or stronghold's number, picked in the placer: the first free one unless another is tapped.
+let placeNumber = 0;
+function freeNumbers(kind: string): number[] {
+  const taken = new Set((placed ?? []).filter(one => baseKind(one.kind) === kind).map(one => Number(one.kind.split(':')[1])));
+  return Array.from({ length: FORT_COUNTS[kind] ?? 0 }, (_, index) => index + 1).filter(one => !taken.has(one));
+}
+function fortNumberFor(kind: string): number {
+  const free = freeNumbers(kind);
+  return free.includes(placeNumber) ? placeNumber : free[0] ?? 0;
+}
 const placeTile = (): [number, number] | null => {
   const x = Number(placeX), y = Number(placeY);
   return placeX !== '' && placeY !== '' && x < SIDE && y < SIDE ? [x, y] : null;
@@ -452,11 +479,14 @@ function placerMarkup(): string {
   const boxes = `<div class="hm-placer-tile"><label>X<input type="text" inputmode="numeric" maxlength="4" class="hm-place-x" value="${escapeForPage(placeX)}" aria-label="X"></label>` +
     `<label>Y<input type="text" inputmode="numeric" maxlength="4" class="hm-place-y" value="${escapeForPage(placeY)}" aria-label="Y"></label></div>`;
   const zones = option.kind === 'hq' ? `<div class="fort-choices hm-placer-zones">${zoneChoices()}</div>` : '';
+  const number = fortNumberFor(option.kind);
+  const numbers = FORT_COUNTS[option.kind] ? `<div class="fort-choices hm-placer-numbers">` +
+    freeNumbers(option.kind).map(one => choiceChip(String(one), String(one), undefined, one === number, 'data-hm-number')).join('') + '</div>' : '';
   const actions = '<div class="hm-placer-actions">' +
     `<button type="button" class="quiet-word cancel" data-hm-action="place-cancel" aria-label="Cancel">${CANCEL_ICON}</button>` +
     `<button type="button" class="quiet-word confirm" data-hm-action="place-confirm" aria-label="Place">${SAVE_ICON}</button></div>`;
   const list = listOpen && takesAlliance(option.kind) ? `<div class="hm-placer-list">${allianceChoices('data-hm-place-alliance', option.allianceId ?? '')}</div>` : '';
-  return `<div class="hm-placer">${head}${chip}${boxes}${zones}${actions}${list}</div>`;
+  return `<div class="hm-placer">${head}${chip}${numbers}${boxes}${zones}${actions}${list}</div>`;
 }
 
 // The alliance whose territory covers an item's tiles, when it is one alliance's (her, 19:07: "you're gonna assume it's
@@ -542,6 +572,11 @@ async function place(option: PlaceOption, x: number, y: number): Promise<boolean
   const allianceId = option.allianceId ?? (takesAlliance(option.kind) ? allianceUnder(x, y, option.size) : null);
   if (takesAlliance(option.kind) && !allianceId) { problem = 'Choose the alliance first.'; hooks.redraw(); return false; }
   let kind = option.kind.startsWith('facility-') && facilityType ? `${option.kind}:${facilityType}` : option.kind;
+  if (FORT_COUNTS[option.kind]) {
+    const number = fortNumberFor(option.kind);
+    if (!number) { problem = `All ${FORT_COUNTS[option.kind]} are on the map.`; hooks.redraw(); return false; }
+    kind = `${option.kind}:${number}`;
+  }
   if (option.kind === 'hq') {
     const { zone, problem: why } = hqZoneFor(allianceId ?? undefined, x, y);
     if (!zone) { problem = `Not placed at X:${x} Y:${y}: ${why}`; hooks.redraw(); return false; }
@@ -882,6 +917,12 @@ function watchClicks(): void {
       window.setTimeout(() => document.querySelector<HTMLInputElement>('.hive-page .hm-place-x')?.focus(), 30);
       return;
     }
+    const numberButton = target.closest<HTMLElement>('[data-hm-number]');
+    if (numberButton) {
+      placeNumber = Number(numberButton.dataset.hmNumber);
+      for (const one of Array.from(document.querySelectorAll<HTMLElement>('.hive-page [data-hm-number]'))) one.classList.toggle('on', one === numberButton);
+      return;
+    }
     const zoneButton = target.closest<HTMLElement>('[data-hm-zone]');
     if (zoneButton) {
       placeZone = zoneButton.dataset.hmZone === 'tundra' ? 'tundra' : 'icefield';
@@ -921,7 +962,7 @@ function watchClicks(): void {
       // X is ready for typing as soon as an element is picked.
       if (chosen) window.setTimeout(() => document.querySelector<HTMLInputElement>('.hive-page .hm-place-x')?.focus(), 30);
       // A selected tile fills the placer's X and Y.
-      placeX = chosen && pickedTile ? String(pickedTile[0]) : ''; placeY = chosen && pickedTile ? String(pickedTile[1]) : '';
+      placeX = chosen && pickedTile ? String(pickedTile[0]) : ''; placeY = chosen && pickedTile ? String(pickedTile[1]) : ''; placeNumber = 0;
       placeZone = '';
       if (!pick.closest('.hm-flyout')) openCategory = '';
       selectedId = ''; selectedCity = ''; pickedTile = null; problem = '';

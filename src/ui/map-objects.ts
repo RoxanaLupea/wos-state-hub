@@ -201,7 +201,12 @@ export abstract class MapObject {
 // all maps; her, 16 Dec 01:14). Inherits everything, overrides nothing.
 export class Building extends MapObject {
   trapNumber?: 1 | 2;
-  override label(tag?: string): string[] | undefined { return this.trapNumber ? [`${tag ?? ''} BT${this.trapNumber}`.trim()] : undefined; }
+  // Fortresses 1 to 12 and strongholds 1 to 4, named as the game names them: "Fortress No. 1" (her, 16 Dec 17:27-17:29).
+  fortNumber?: number;
+  override label(tag?: string): string[] | undefined {
+    if (this.fortNumber) return [`${this.kind === 'stronghold' ? 'Stronghold' : 'Fortress'} No. ${this.fortNumber}`];
+    return this.trapNumber ? [`${tag ?? ''} BT${this.trapNumber}`.trim()] : undefined;
+  }
   override limitProblem(map: MapIndex): string | undefined {
     if (this.kind !== 'bear-trap' || !this.owner) return undefined;
     return map.ownedBy('bear-trap', this.owner).filter(one => one !== this).length >= 2 ? 'An alliance has two bear traps.' : undefined;
