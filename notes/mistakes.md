@@ -226,3 +226,4 @@ Mistakes: 50
 - 16 Dec 23:43: asked for less space between phases, I shrank the season's tags and tiles and cut a whole column; she had said only the distance. Rebuilt: 11 columns, items untouched.
 - 17 Dec 00:00: the places' tags kept the alliances' faded fill, so 1ST looked like the fainter 1st; now solid in the line's colour.
 - 17 Dec 00:24: put the Rank/ranking change and the squeezed lines live without showing her; "Of course it should be live" was for that one fix, not every change after it. Live only after her yes on what she has seen. And the lines were squeezed though the side has the left table's height to use.
+- 17 Dec 01:20: the season's side while editing was checked only on the monitor; on the laptop the lines shrank and the Fort totals covered the strongholds' lines. Every layout change is checked on the phone, laptop and monitor, editing and not, with and without prep points.
