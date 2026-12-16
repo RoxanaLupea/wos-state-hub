@@ -174,7 +174,7 @@ map on the right if they don't fit (they may be wider).
 ## Line-up, her notes of 16 Dec 13:00
 - Add player and Answer for a player open with the cursor in the player box. Answer for a player opens the attendance
   pop-up at once, the player typed where the name sits. The box is compact.
-- Keys on the Line-up (her ask, 13:01): A answer for a player, P add player, L add alliance; Enter in the player box
+- Keys on the Line-up (her, 13:06): Ctrl+P add player, Ctrl+A add alliance, written on their buttons on a computer; Answer for a player waits for its key (Ctrl+T cannot be taken); Enter in the player box
   takes the first player listed.
 - A player added who has not answered shows his picture and power from the state's rosters.
 - Each alliance's card shows its power on the game's Alliance Battle Roster once sign-up closes (rosters.game_power).
