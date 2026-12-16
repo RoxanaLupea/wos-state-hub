@@ -347,3 +347,4 @@ Game rules and her plan for the maps.
 - X and Y at the bottom of the map like the game; no picture-fitting slider; no "Move to" (her, 16 Dec 14:07).
 - The Hive map opens where the screen holds the most players (her, 16 Dec 14:07).
 - Castle skins for players are coming later: City.skin, picture castle-skin-<name> (her, 16 Dec 14:07).
+- Dead banners have grey territory, selected too (her, 16 Dec 15:12).
