@@ -190,6 +190,10 @@
 /* The map's objects (map-objects.ts), as the game draws them: zoomed in the territory with its band, zoomed out each
    square on its own; the map shows the one for how close it is. */
 .hm-map .hm-far, .hm-map .hm-squares { display: none; }
+/* Far out, a tile under 8 pixels, territory is one even colour (her, 16 Dec 17:08). */
+.hm-map .mo-solid { display: none; }
+.hm-map.very-far .mo-solid { display: inline; }
+.hm-map.very-far .mo-detail { display: none; }
 /* Squares (her, 16 Dec 16:44): every banner's and HQ's own square at any zoom, in place of the territory. */
 .hive-page.squares-view .hm-map .hm-near, .hive-page.squares-view .hm-map .hm-far { display: none !important; }
 .hive-page.squares-view .hm-map .hm-squares { display: inline; }

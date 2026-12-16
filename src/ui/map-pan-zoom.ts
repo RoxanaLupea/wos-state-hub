@@ -60,6 +60,8 @@ function show(map: SVGSVGElement, view: View): void {
   if (map.dataset.closeBelow && map.clientWidth) map.classList.toggle('close-view', view.width / map.clientWidth <= Number(map.dataset.closeBelow));
   // And it can know when it is closer than a given closeness (data-very-close-below), as the Hive map past its opening zoom.
   if (map.dataset.veryCloseBelow && map.clientWidth) map.classList.toggle('very-close', view.width / map.clientWidth < Number(map.dataset.veryCloseBelow));
+  // And when it is farther than a given closeness (data-very-far-above), as the Hive map where a tile is a few pixels.
+  if (map.dataset.veryFarAbove && map.clientWidth) map.classList.toggle('very-far', view.width / map.clientWidth > Number(map.dataset.veryFarAbove));
   // Whoever shows where the map is (the Hive map's bar) hears that it moved.
   map.dispatchEvent(new Event('mapview'));
 }
