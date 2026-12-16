@@ -394,7 +394,7 @@ Game rules and her plan for the maps.
   (src/ui/hive-map.ts growOf). They grow about the middle of their base (footprint), not of the picture.
 - When a grown fort is as big as its ruins square, the ruins square goes (FORT_RUINS_GONE); the castle's ruins and red
   zone the same at its own size (CASTLE_RUINS_GONE). Facility names go at that step too.
-- Fortresses look slightly smaller (0.88) than their base would make them; strongholds as they are (her, 19:33: forts looked too big).
+- Fortresses look 20% smaller (0.8, her 19:34) than their base would make them; strongholds as they are (her, 19:33: forts looked too big).
 - One difference from the game, hers: the name under every fort, stronghold and castle at every zoom.
 - Once she is done, facilities, forts, castle and turrets are fixed (no one else edits them); their side tools become
   navigation only (go to them). Not built yet.
