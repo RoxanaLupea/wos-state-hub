@@ -242,3 +242,5 @@ Follows the standards; this file holds what is particular to Fortress.
 - 17 Dec 00:09, her: picking a different holder for a fort resets who it counts for ("Once I pick a different thing like
   EX1 or EX2 ... the counts for should reset ... that shouldn't stick"); picking the same holder keeps it. In drafts and
   in the published season alike.
+- 17 Dec 00:12, her: the season's SvS ranking counts "the previous 2 SvSs" before the season starts (its first phase's
+  week), not the SvS inside it.
