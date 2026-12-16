@@ -668,18 +668,19 @@
 
 /* The season as lines under the places while planning (her, 16 Dec 23:36, from her sheet): each run of the same holder
    one bar across its phases, its alliance's tag on it, in its place family's colour; a line between runs. */
-.fp.season-lines { padding: 0.5rem 0.75rem; }
+.fp.season-lines { padding: 0.625rem 0.75rem; }
 .sl-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .sl-table .sl-name-column { width: 2.25rem; }
 .sl-table thead th { font-size: 0.6875rem; font-weight: 800; color: var(--text-muted); padding: 0 0 0.25rem; text-align: center; }
 .sl-table th.sl-name { font-size: 0.6875rem; font-weight: 800; color: var(--text-muted); text-align: left; padding: 0; }
-.sl-table td { padding: 0.0625rem 0.125rem; border-left: 1px solid rgba(255, 255, 255, 0.28); }
+.sl-table td { padding: 0.125rem 0.125rem; border-left: 1px solid rgba(255, 255, 255, 0.28); }
 .sl-table td:nth-child(2) { border-left: none; }
 .sl-table tr.sl-sh:first-of-type td, .sl-table tr:not(.sl-sh) + tr.sl-sh td, .sl-table tr:not(.sl-sh) + tr.sl-sh th {
   border-top: 2px solid rgba(255, 255, 255, 0.24); }
-/* A little less tall (her, 16 Dec 23:57: "not as tall"). */
-.sl-bar { display: block; height: 0.875rem; border-radius: 999px; background: var(--line-colour, #6b6b72); color: #fff;
-  font-size: 0.625rem; font-weight: 800; line-height: 0.875rem; text-align: center; white-space: nowrap; overflow: hidden;
+/* The lines take the height the side has beside the season (her, 17 Dec 00:24: "you have the height of the left table
+   ... you could have used the space that you had"). */
+.sl-bar { display: block; height: 1.125rem; border-radius: 999px; background: var(--line-colour, #6b6b72); color: #fff;
+  font-size: 0.6875rem; font-weight: 800; line-height: 1.125rem; text-align: center; white-space: nowrap; overflow: hidden;
   text-overflow: clip; }
 .sl-bar.empty { background: rgba(255, 255, 255, 0.06); }
 
