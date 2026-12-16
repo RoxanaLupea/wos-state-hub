@@ -337,3 +337,7 @@ Differences from the game: WoSTools gives Rearmament 54 h (game 55 h); mobi.gg g
   Pre-Registrations 4d 16:28:21" (time of the screenshot not shown). Preview Rewards: Mythic General Hero Shard, the
   grey chest with cards (items/svs-hero-chest.png, name not shown), Chief Gear Material Chest.
 - Third Tyrant skin (her screenshot tyrant/2026-12-16-08, 16 Dec 12:04 EET): Teleport Skin "Frostwing Phantom (30-Day)", Stat Bonus (Activated upon Acquisition): Troops' Lethality +2.5%.
+- Site fixes from these (16 Dec, preview): trivia answers now ≤1 hours / ≤70M / ≤1 hours (the site had the previous
+  run's 2.5 h / 100M / 1.5 h); third skin named Frostwing Phantom; the tower skins named Winter Watcher (WOS Wiki, a
+  guide, matches the picture); the Tyrant pack's chest named 10K Resource Supply Chest; Alliance Point Ranking's chest
+  is the 10K Resource Supply Chest (was Resource Chest Lv. 1-2); trophies on orange tiles as in game.
