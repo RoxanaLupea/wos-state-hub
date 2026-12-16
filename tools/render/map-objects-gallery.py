@@ -22,7 +22,12 @@ shutil.copytree('/tmp/webp-cache', build / 'images')
 for one in (repo / 'public' / 'images').rglob('*.webp'):
     target = build / 'images' / one.relative_to(repo / 'public' / 'images'); target.parent.mkdir(parents=True, exist_ok=True); shutil.copy(one, target)
 shutil.copytree(repo / 'public' / 'fonts', build / 'fonts', dirs_exist_ok=True) if (repo / 'public' / 'fonts').exists() else None
-(build / 'index.html').write_text('<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="gallery.css">'
+# Her game frames, for the comparisons.
+game = Path('/home/claude/wos-screenshots/map/2026-12-16-game-highlights')
+(build / 'game').mkdir()
+for one in list(game.glob('full-*.jpg')) + [game / 'selected-city-animation' / 'tenth-09.jpg']:
+    shutil.copy(one, build / 'game' / one.name)
+(build / 'index.html').write_text('<!DOCTYPE html><html><head><meta charset="utf-8">'
                                   '</head><body><script type="module" src="gallery.js"></script></body></html>')
 shoot.serve(str(build), 8811)
 
@@ -31,29 +36,48 @@ def name_of(title):
 
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
-    page = browser.new_page(viewport={'width': 3400, 'height': 1200})
+    page = browser.new_page(viewport={'width': 3400, 'height': 1200}, device_scale_factor=2.8125)
     failed = []
     page.on('requestfailed', lambda request: failed.append(request.url))
     page.on('response', lambda response: failed.append(response.url) if response.status >= 400 else None)
     page.goto('http://127.0.0.1:8811/index.html')
     page.wait_for_selector('section')
     page.wait_for_load_state('networkidle')
-    # Stills: the selected mark at the moment its second line has just left the edge.
-    page.add_style_tag(content='.mo-ripple,.mo-pulse{animation-play-state:paused!important;animation-delay:-0.12s!important}')
+    # Stills: every picture stopped at its moment (the comparisons at the game frame's; the rest just after the ring
+    # has left the line).
+    page.evaluate("() => document.querySelectorAll('svg[data-time]').forEach(svg => { svg.pauseAnimations(); svg.setCurrentTime(+svg.dataset.time); })")
     for section in page.query_selector_all('section'):
         title = section.get_attribute('data-sheet')
-        section.screenshot(path=str(out / f'{name_of(title)}.png'))
-    # The movement: every object selected, 26 frames over two rounds of 0.65 s.
+        # The comparisons in phone pixels, as her frames; the sheets in CSS pixels, as big as her phone shows them.
+        if title.endswith('moving'): continue
+        section.screenshot(path=str(out / f'{name_of(title)}.png'), scale='device' if title.startswith('Game and ours') else 'css')
+    # The movement beside the game's: her 14 frames of the selected city (10 a second, twice over) and ours cut the same
+    # way, ours started when the game's ring leaves the line (her frame 7).
+    moving = page.query_selector('section[data-sheet$="moving"] svg')
+    (out / 'moving').mkdir(exist_ok=True)
+    from PIL import Image
+    for i in range(28):
+        page.evaluate(f"() => {{ const svg = document.querySelector('section[data-sheet$=\"moving\"] svg'); svg.pauseAnimations(); svg.setCurrentTime({((i - 6) % 10) / 10}); }}")
+        moving.screenshot(path='/tmp/ours.png', scale='device')
+        ours = Image.open('/tmp/ours.png').convert('RGB')
+        w, h = ours.size
+        cut = ours.crop((round(w / 2 - 398), round(h * 0.52 - 469), round(w / 2 - 398) + 760, round(h * 0.52 - 469) + 520))
+        both = Image.new('RGB', (1540, 520), (27, 32, 48))
+        both.paste(Image.open(game / 'selected-city-animation' / f'tenth-{i % 14 + 1:02d}.jpg').convert('RGB'), (0, 0))
+        both.paste(cut, (780, 0))
+        both.save(out / 'moving' / f'{i:02d}.png')
+    # The movement: every object selected, 20 frames a second over two seconds, at the game's size.
     frames = out / 'selected-frames'; frames.mkdir(exist_ok=True)
     page.evaluate("""() => {
       const head = Array.from(document.querySelectorAll('section')).map(one => Array.from(one.querySelectorAll('tr:first-child th')).findIndex(th => th.textContent === 'Selected'));
       const cells = Array.from(document.querySelectorAll('section')).flatMap((one, i) => head[i] < 0 ? [] :
         Array.from(one.querySelectorAll('tr')).slice(1).map(row => row.children[head[i]].innerHTML));
-      document.body.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:8px;padding:8px;width:1900px;align-items:center">' +
-        cells.map(svg => '<div style="zoom:0.5">' + svg + '</div>').join('') + '</div>';
+      document.body.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:6px;padding:6px;width:1300px;align-items:center">' +
+        cells.map(svg => '<div style="zoom:0.4">' + svg + '</div>').join('') + '</div>';
     }""")
-    for frame in range(26):
-        page.add_style_tag(content=f'.mo-ripple,.mo-pulse{{animation-delay:-{frame * 0.05:.2f}s!important}}')
-        page.screenshot(path=str(frames / f'{frame:02d}.png'), full_page=True)
+    page.set_viewport_size({'width': 1312, 'height': 1200})
+    for frame in range(40):
+        page.evaluate(f"() => document.querySelectorAll('svg').forEach(svg => {{ svg.pauseAnimations(); svg.setCurrentTime({frame * 0.05}); }})")
+        page.screenshot(path=str(frames / f'{frame:02d}.png'), full_page=True, scale='css')
     browser.close()
 print('missing:', sorted(set(failed)) or 'none')

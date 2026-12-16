@@ -1,16 +1,19 @@
 // Pictures of every Hive map object in every state, drawn by the real classes in src/ui/map-objects.ts on the map's
 // ice ground, for her to check (16 Dec). Built and shot by map-objects-gallery.py. Each sheet: one row per object,
-// one column per state; a tile is 150 pixels across, as close as her phone shows the game.
+// one column per state; a tile is 260 phone pixels across, as in her video
+// of the game; the first sheets set the game's frames beside ours at the same size.
 import {
   type MapObject, type State, type Zoom, type Tile, Building, Territory, NoPorting, City, MapGrid, PICTURES, TILE_WIDTH, at
 } from '../../src/ui/map-objects.ts';
 import { imageUrl } from '../../src/ui/event-icon.ts';
 
-const OURS = '#4FA3FF', PURPLE = '#8E5CFF', YELLOW = '#F0C419';
+// The game's colours in her video: our blue (the dashes at 9 s), the purple and yellow alliances' lines (36 s).
+const OURS = '#28B8FA', PURPLE = '#7B41EF', YELLOW = '#DEC919';
 const COLOURS: Record<string, string> = { dvl: OURS, 'dvl-academy': OURS, gal: PURPLE, other: YELLOW };
 const colourOf = (owner?: string) => COLOURS[owner ?? ''] ?? '#8C96A8';
-const TILE_PIXELS = 150;
-const UNIT = TILE_PIXELS / TILE_WIDTH;
+// The game's size: a tile 260 phone pixels across, shown on her phone at 2.8125 phone pixels a CSS pixel.
+const TILE_PIXELS = 260 / 2.8125;
+let UNIT = TILE_PIXELS / TILE_WIDTH;
 
 // The ground: her ice field, one copy about 10 tiles across, as the map draws it.
 const GROUND_W = 1190 / 115 * TILE_WIDTH, GROUND_H = GROUND_W * 2576 / 1190;
@@ -19,7 +22,7 @@ let grounds = 0;
 const ground = (id: string) => `<defs><pattern id="${id}" patternUnits="userSpaceOnUse" width="${GROUND_W}" height="${GROUND_H}">` +
   `<image href="${imageUrl('map/ice-field')}" width="${GROUND_W}" height="${GROUND_H}" preserveAspectRatio="none"/></pattern></defs>`;
 
-interface Scene { objects: { object: MapObject; state: State; blocked?: Tile[] }[]; centre: Tile; tilesAcross: number; tilesUp: number; zoom: Zoom; rise?: number }
+interface Scene { objects: { object: MapObject; state: State; blocked?: Tile[] }[]; centre: Tile; tilesAcross: number; tilesUp: number; zoom: Zoom; rise?: number; ground?: string; time?: number }
 
 function sceneSvg(scene: Scene): string {
   const [cx, cy] = at(scene.centre.x, scene.centre.y);
@@ -31,8 +34,8 @@ function sceneSvg(scene: Scene): string {
   // Areas under everything; then marks; then pictures from the back to the front, the one being placed on top.
   const pictures = drawn.slice().sort((a, b) => (+a.ghost - +b.ghost) || a.depth - b.depth);
   const groundId = `ice-${++grounds}`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${(width * UNIT).toFixed(0)}" height="${(height * UNIT).toFixed(0)}"` +
-    ` viewBox="${x} ${y} ${width} ${height}">${ground(groundId)}<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="url(#${groundId})"/>` +
+  return `<svg xmlns="http://www.w3.org/2000/svg" data-time="${scene.time ?? 0.3}" width="${(width * UNIT).toFixed(0)}" height="${(height * UNIT).toFixed(0)}"` +
+    ` viewBox="${x} ${y} ${width} ${height}">${ground(groundId)}<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="${scene.ground ?? `url(#${groundId})`}"/>` +
     territory + drawn.map(one => one.area).join('') + pictures.map(one => one.mark + one.picture).join('') + '</svg>';
 }
 
@@ -120,10 +123,51 @@ function territoryScene(zoom: Zoom, across: number, up: number, scale: number): 
   return `<div style="zoom:${scale}">${svg}</div>`;
 }
 
+// The game beside ours: her frame cut around the object, and ours drawn at the same tile size on the game's ground
+// colour there, the ring stopped at about the same moment.
+interface Compare { title: string; frame: string; frameWidth: number; centreX: number; centreY: number; tile: number; across: number; up: number;
+  ground: string; time: number; objects: Scene['objects']; centre: Tile; zoom?: Zoom }
+function compare(one: Compare): string {
+  const keep = UNIT;
+  UNIT = one.tile / 2.8125 / TILE_WIDTH;
+  const width = one.across * one.tile, height = one.up * one.tile / TILE_WIDTH;
+  const ours = sceneSvg({ objects: one.objects, centre: one.centre, tilesAcross: one.across, tilesUp: one.up, zoom: one.zoom ?? 'near', ground: one.ground, time: one.time });
+  UNIT = keep;
+  const cut = `<div class="cut" style="width:${width / 2.8125}px;height:${height / 2.8125}px;background:url(game/${one.frame}) ` +
+    `${-(one.centreX - width / 2) / 2.8125}px ${-(one.centreY - height * 0.52) / 2.8125}px / ${one.frameWidth / 2.8125}px auto no-repeat"></div>`;
+  return `<section data-sheet="Game and ours - ${one.title}"><h2>${one.title}: the game, then ours</h2><div class="pair">${cut}${ours}</div></section>`;
+}
+const hq3 = (owner: string) => new Territory('hq', 100, 100, owner, PICTURES.hq, 'tundra');
+const compares: Compare[] = [
+  { title: 'Selected HQ', frame: 'full-second-33-selected-hq.jpg', frameWidth: 1080, centreX: 581.5, centreY: 1439, tile: 265, across: 3.6, up: 3.6,
+    ground: 'rgb(218,214,217)', time: 0.5, objects: [{ object: hq3('other'), state: 'selected' }], centre: { x: 101.5, y: 101.5 } },
+  { title: 'Selected city', frame: 'full-second-2-selected-city.jpg', frameWidth: 1080, centreX: 639, centreY: 1468, tile: 264, across: 3, up: 3.2,
+    ground: 'rgb(179,186,214)', time: 0.4, objects: [{ object: new City('p', 'City', 100, 100, 'gal', PICTURES['castle-other']), state: 'selected' }], centre: { x: 101, y: 101 } },
+  { title: 'Selected iron mine', frame: 'full-second-30-selected-iron-mine.jpg', frameWidth: 1080, centreX: 540, centreY: 1262.5, tile: 265, across: 2.9, up: 2.7,
+    ground: 'rgb(217,220,239)', time: 0.4, objects: [{ object: new Building('alliance-iron-mine', 100, 100, 2, PICTURES['alliance-iron-mine'], 'other', false, 'all', false), state: 'selected' }], centre: { x: 101, y: 101 } },
+  { title: 'Selected coal mine', frame: 'full-second-18-selected-coal-mine.jpg', frameWidth: 1080, centreX: 906, centreY: 1555, tile: 259, across: 2.6, up: 2.8,
+    ground: 'rgb(158,167,198)', time: 0.4, objects: [{ object: new Building('alliance-coal-mine', 100, 100, 2, PICTURES['alliance-coal-mine'], 'dvl', false, 'all', false), state: 'selected' }], centre: { x: 101, y: 101 } },
+  { title: 'Selected banner', frame: 'full-second-9-selected-banner-and-its-territory.jpg', frameWidth: 1080, centreX: 565, centreY: 932, tile: 290, across: 2.4, up: 2.8,
+    ground: 'rgb(209,223,224)', time: 0.4, objects: [{ object: new Territory('banner', 100, 100, 'dvl', PICTURES['banner-dvl-yellow']), state: 'selected' }], centre: { x: 100.5, y: 100.5 } },
+  // For the moving comparison: the city at the size of her 10-frames-a-second cut (tenth-*.jpg), drawn large enough
+  // to cut the same piece out of it.
+  { title: 'Selected city moving', frame: 'tenth-09.jpg', frameWidth: 760, centreX: 398, centreY: 469, tile: 253, across: 3.2, up: 5.2,
+    ground: 'rgb(179,186,214)', time: 0, objects: [{ object: new City('p', 'City', 100, 100, 'gal', PICTURES['castle-other']), state: 'selected' }], centre: { x: 101, y: 101 } },
+  // Territory zoomed in: the yellow alliance's top corner and the purple alliance's bottom corner, where they meet.
+  { title: 'Territory zoomed in', frame: 'full-second-36-territory-zoomed-in.jpg', frameWidth: 1080, centreX: 360, centreY: 1210, tile: 265, across: 2.7, up: 3.4,
+    ground: 'rgb(217,219,240)', time: 0, centre: { x: 115, y: 114 }, objects: [
+      { object: new Territory('hq', 106, 106, 'other', PICTURES.hq, 'tundra'), state: 'onMap' },
+      { object: new Territory('hq', 121, 120, 'gal', PICTURES.hq, 'tundra'), state: 'onMap' }] },
+  // Zoomed out: the yellow alliance's HQ square, its left corner.
+  { title: 'Territory zoomed out', frame: 'full-second-26-territory-zoomed-out.jpg', frameWidth: 1080, centreX: 330, centreY: 1000, tile: 31.3, across: 20, up: 24,
+    ground: 'rgb(217,219,240)', time: 0, centre: { x: 104, y: 115 }, zoom: 'far', objects: [
+      { object: new Territory('hq', 106, 106, 'other', PICTURES.hq, 'tundra'), state: 'onMap' }] }
+];
+
 const style = `body{margin:0;background:#1B2030;font-family:Roboto,sans-serif;color:#E8ECF6}section{padding:16px;display:inline-block}
 h2{margin:0 0 8px;font-size:20px}table{border-spacing:8px}th{font-weight:500;font-size:15px;text-align:left}th.name{width:120px;vertical-align:middle}
-td svg{display:block;border-radius:6px}`;
+td svg{display:block;border-radius:6px}.pair{display:flex;gap:12px}.cut{border-radius:6px}`;
 document.head.insertAdjacentHTML('beforeend', `<style>${style}</style>`);
-document.body.innerHTML = sheets.join('') +
+document.body.innerHTML = compares.map(compare).join('') + sheets.join('') +
   `<section data-sheet="Territory zoomed in"><h2>Territory zoomed in</h2>${territoryScene('near', 22, 15, 0.67)}</section>` +
   `<section data-sheet="Territory zoomed out"><h2>Territory zoomed out</h2>${territoryScene('far', 44, 30, 0.25)}</section>`;

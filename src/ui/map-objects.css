@@ -1,6 +1,0 @@
-/* The selected mark's movement, as in the game (her video, 16 Dec, 10 frames a second): the second line leaves the
-   edge and fades as it goes out, every 0.65 s; the edge gently pulses with it. */
-.mo-ripple { transform-box: fill-box; transform-origin: center; animation: mo-ripple 0.65s linear infinite; }
-.mo-pulse { animation: mo-pulse 0.65s ease-in-out infinite; }
-@keyframes mo-ripple { from { transform: scale(1); opacity: 1; } to { transform: scale(var(--grow)); opacity: 0; } }
-@keyframes mo-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
