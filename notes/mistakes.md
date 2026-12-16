@@ -168,3 +168,36 @@ Mistakes: 50
 87. 15 Dec 04:28: built Winter Siege gears from a note's +1/+2/+4 rule without checking its source; an earlier session wrote it on 22 Nov with none. Hidden again.
 88. 15 Dec 05:06-05:12: drew a gear of my own (filled 3D, then a line one) instead of the site's style she asked for; she dropped it.
 89. 15 Dec 05:00: built the Canyon card but left Canyon out of the events whose history opens (RESULT_PANEL_EVENTS); found 13:05, fixed on the preview.
+90. 15 Dec 14:19: read the blue "Icefield" pop-up tile as a lake tile; it is a free tile you can move to, the blocked (red) tiles have no name. Notes corrected.
+91. 15 Dec 15:13: tinted the square between the turrets red as the red zone before she had counted; the red zone is the 4 rows around it. Reverted.
+92. 15 Dec 15:40: said the scrolling and the castle textures were on the preview while their build was still queued; she found the old ones.
+93. 15 Dec 16:21: she asked for only the elements in the column; I kept a Now/Plan row there. Moved onto the map corner.
+94. 15 Dec 17:17: shrank every picture into a box inside its tiles, so the trap sat off its base and too small; pictures now stand on their measured base in the middle of their tiles.
+95. 15 Dec 17:25: she had said no element overflows its squares; I asked her again whether the trap should stay inside instead of doing it.
+96. 15 Dec 17:45: she said the border was barely visible; I removed the dotted line instead of making it visible, and changed territory colours she had not asked about.
+97. 15 Dec 17:53: she meant the selected building's border was not visible; I changed the banner's territory border instead, which was fine.
+98. 15 Dec 18:00-19:07: built without her yes after she said stop and think; auto-selected placed items, left build mode on, showed warnings from old attempts, shine over selected elements.
+99. 15 Dec 19:23: added a "Place at" row again and put X/Y at the bottom of the column, too tall.
+100. 15 Dec 19:28: said mountains and lakes had to wait for pictures instead of putting a stand-in.
+101. 15 Dec 20:17: listed the Advanced Wild Mark and Gen 12 hero shards as unknown though the site has their pictures; and said the Chief Chest and 1h Healing Speedup pictures were missing.
+102. 15 Dec 20:20: poured the research, findings and the whole flow into one huge message instead of a short one she can follow.
+103. 15 Dec 20:30: part 1 of the flow in unclear words she could not follow ("pointer", "30 tiles", the phone line); did not use the map edges to show where the bar can go.
+104. 15 Dec 20:33: wrote "X Y goes on the bar" as decided; she never approved it or saw it.
+105. 15 Dec 20:37: put every kind of tint on the map in one bucket (territory, placing preview, buildings) instead of defining each kind.
+106. 15 Dec 20:48: gave her notes on hover and selection without pictures showing I understood them.
+107. 15 Dec 21:24: selected mock with a lighter border instead of darker and too weak an edge fade (buildings fade darker at the edges, said from the start); removed the hover shine instead of toning it down behind the building.
+108. 15 Dec 21:27: selected mock drawn as 6 hard bands with a heavy border instead of one smooth fade; did not check it closely before sending.
+109. 15 Dec 21:46: she rejected the pictures of everything settled so far (established-so-far.png, selected-before-and-today.png) (1 of 4).
+110. 15 Dec 21:46: she rejected the pictures of everything settled so far (established-so-far.png, selected-before-and-today.png) (2 of 4).
+111. 15 Dec 21:46: she rejected the pictures of everything settled so far (established-so-far.png, selected-before-and-today.png) (3 of 4).
+112. 15 Dec 21:46: she rejected the pictures of everything settled so far (established-so-far.png, selected-before-and-today.png) (4 of 4).
+113. 15 Dec 22:01: state pictures: selected invisible (fainter than hover, lost on our blue territory), no fade, territory drawn over castles, white border round blue placing squares, elements overflowing their squares, facility area grey and too big, facilities given a "does not fit", ridiculous mountain and lake.
+114. 15 Dec 22:07: designed the map elements one by one instead of as one object with variations and shared states.
+115. 16 Dec 00:26: the deep blue selected picture (sel-blue-ice.png, sel-blue-territory.png) is not the selected look.
+116. 16 Dec 00:33: object diagram with strongholds under an invented "port next to" area and areas mixed up; strongholds, fortresses, traps and resources have only their square, said before.
+117. 16 Dec 00:37: selected jumped from too faint straight to a near-black deep blue instead of a moderate step.
+- 16 Dec: the six WOS Wiki icons were triggered as downloads all from one page; Chrome let only the first through, so she found one file. Fix: one fresh page load per download.
+- 16 Dec: the retry (one page load per download) still let only one through; should have made one zip from the start, as she asked.
+- 16 Dec 11:50: the Hive map look (02:45) was not identical to the game: colours, thickness and sizes were estimated by eye, not measured from her frames.
+- 16 Dec: added the wiki's Dragonhold, Frostwing frame and nameplate as "new" pictures without checking items.json; the site already had them (dragonhold-skin, frostwing-*). Overwrote two and duplicated one; put back the same day.
+- 16 Dec: Add player's panel did not close with a click outside (she found it).

@@ -3,6 +3,15 @@
 The standard for every map on the site: the SvS castle map now, the alliance map planner later. Settled with her on
 10 and 11 Dec. Code: src/ui/battle-map.ts, src/ui/map-pan-zoom.ts, src/ui/nickname-field.ts, src/data/nicknames.ts.
 
+## Tints on a map
+- Her standard for a tint (15 Dec 20:34): more intense at the edges and corners, lighter towards the middle, as Sunfire
+  Castle's red zone.
+- Each kind of thing on a map is defined on its own (her, 20:37: "things need to be defined for all types"): alliance
+  territory, the territory shown while placing, the tiles of the element being placed, the selected ground, the hover
+  square, a facility's area, the castle zones, mountains and lakes, globe domains. Which of them takes the tint, and
+  how, is decided with her one by one; nothing is assumed from another kind.
+- Alliance territory: one even, faint colour everywhere (her, 20:41), ours blue, others their colour.
+
 ## Size and place
 - A map sits on the grid like every page: SvS Rules has the rules on columns 1 to 4 and the map on columns 5 to 16.
   The map's width is its columns; never sized from the window's height (her, 11 Dec: "Did you forget that we already

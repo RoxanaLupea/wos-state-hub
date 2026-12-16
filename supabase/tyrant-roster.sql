@@ -36,3 +36,8 @@ create policy "players read event_run_alliances" on event_run_alliances for sele
 drop policy if exists "battle managers change event_run_alliances" on event_run_alliances;
 create policy "battle managers change event_run_alliances" on event_run_alliances for all to authenticated
   using (public.manages_battles()) with check (public.manages_battles());
+
+-- 16 Dec (her yes): an alliance's power on the game's Alliance Battle Roster once sign-up closes, shown on its line-up
+-- card in place of the sum of its picked players' power.
+alter table rosters add column if not exists game_power bigint;
+comment on column rosters.game_power is 'The alliance''s power on the game''s Alliance Battle Roster once sign-up closes (Frostdragon Tyrant).';

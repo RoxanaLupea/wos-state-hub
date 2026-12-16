@@ -3,6 +3,37 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: Hive map on the PREVIEW (15 Dec; nothing live until she says)
+- Everything she specified is in notes/pages/map.md, section "The Hive map as she specified it", with her notes not
+  built yet and the open questions. Read it whole before any Hive work.
+- On the preview (last push 15 Dec 19:15 local): selection as ground, one selection until right click/Esc, HQ and
+  bear trap as single elements taking the alliance of the territory under them or asking (search window), X and Y
+  boxes with Enter (place / move / go to), 53 facilities placed from the facilities table, trap and HQ sizes from her
+  sliders. She is not happy with the flow as a whole.
+- 16 Dec 01:40: the map's objects designed as classes, her first rule (CLAUDE.md): src/ui/map-objects.ts on the
+  preview branch, compiled and tested, not wired into the map yet. Every rule she gave on 15-16 Dec is in map.md under
+  "The Hive map as she specified it" (the object, zones, banner order and connection to the HQ, labels, pop-up pick,
+  colours) and "How the game highlights" (her video 1000131809.mp4: selected, territory zoomed in and out).
+- 16 Dec 12:15: her verdict on the 02:45 look: not identical ("copy the game images identically ... shades,
+  thickness, sizing, everything"). Rebuilt on the preview from measurements of her video (src/ui/map-objects.ts:
+  Mark, AreaLook; sizes in the game's phone pixels, lines in screen pixels): selected glow added to the ground, line
+  pulse, ring that leaves the line once a second; territory band zoomed in, square lines zoomed out; picture sizes
+  matched to the frames (tools/render/fit-picture.py); the tile shape the game's zoomed in, square root of 2. Pictures:
+  tools/render/map-objects-gallery.py OUT (the game beside ours, the states, the movement). Waits on her verdict and
+  on: tile shape 1.41 vs the map's 1.56. 12:45 her: a selected banner or HQ has the dotted border; built (its square:
+  16% of its colour and the game's dashes, 30 px on, 12.5 off, 8 thick). 12:51 her: borders when two alliances meet;
+  built: each territory keeps the tiles its alliance holds (lower order wins between alliances, one alliance's squares
+  overlap freely); the dotted border and the zoomed-out squares follow them. 12:55 her: the banner placed first holds
+  the overlap (Territory.placedAt; saving it needs a database column when the map is wired: ask her then); borders sit
+  inside their edge, 1 phone pixel of ground clear, as the game's. 13:52 her: OK on that; borders rounded at the
+  corners, not sharp: done (5 phone px round, dashes with round ends). 14:00 her: the selected border is just
+  dotted; the solid line is left out along it. 14:01 her: line too rigid; now soft, fading into the band.
+  14:02 her: open the Hive map closer (her screenshot): preview opens at a tile about 76 px across on the hive's middle.
+  12:36 her: every object is selected the same way with the same animation; her frames are moments of it. Built so:
+  one ring and line beat for all, each comparison stopped at its frame's moment.
+- Waits on her: mountain and lake pictures; slider numbers for the other elements; yes or no on a tag column in
+  map_elements; whether a dead banner holds tiles; TOP and top's colours (their banner colours offered).
+
 ## Parked (her, 15 Dec 13:11: "skip it, we're gonna get to it later")
 - Foundry settings: its tier (only "S" known from her screenshots; no tier list saved). Needs her screenshot of the tiers and a
   database field; then Foundry's history gets the gear with its tier.
@@ -186,3 +217,4 @@ and Alliance requests as three cards on one page.
 - 14 Dec 18:37: Showdown's day MVPs inside the card: on the preview.
 - 14 Dec 19:46-19:50: calendar colours on the preview: Showdown #2673B7/#175796 and Winter Siege #4463C3/#3048A6 (logo blues, logoColors), Championship #3E60A8/#BE3C2E with logoColors (blue, purple, red). Mockups: Canyon card ends in #E8B85A; calendar cards 19.375rem on the phone, min(22.875rem, panel - 2.45rem) on a computer.
 - 15 Dec 02:35: Tyrant line-up with 3 alliances mocked (tools/render/mockups/roster3.css): Attendance 8 columns, alliances share 8; row squeezed. Waiting on her.
+- 16 Dec: Tyrant pictures all on their rewards; Truck and Prediction shops (Shop tab) and Frostwind missions (Missions tab) added on her yes (preview). Line-up: threshold 59,813,611,399 saved, alliances DVL SKY TOP; their game powers saved in rosters.game_power (her yes) and shown on the cards. Not on the site: the 5 titles, Tyrant's Gift, Commendation chest pictures, Alliance Preparation Points picture (hers).

@@ -331,3 +331,27 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
 - 14 Dec 16:35: public/images/results/foundry-victory.png replaced by her own transparent Victory with rays (screenshots branch her-pictures/results/2026-12-14-foundry-victory-with-rays.png), 800 px wide, a stray dot left of the flags removed; on the card its cannons keep the earlier size and place, the rays rise 12 px higher.
 - 14 Dec 18:03: public/images/results/siege-victory.png and siege-defeat.png: her Winter Siege Victory / Defeat (castle on the snow banner), screenshots branch her-pictures/results/2026-12-14-siege-victory.jpg and -defeat.jpg, cut-on-black.py at 640 px.
 - 15 Dec 04:14: public/images/results/mvp-crest.png (preview branch): her MVP crest (crown, cannons, laurels), sent in the chat; cut-on-black.py at 640 px. On Foundry's battle MVP and in the MVP band (her, 04:20), never on the days' MVPs.
+- 15 Dec 14:00: public/images/map/fortress.png, stronghold.png, facility-1.png .. facility-4.png (preview branch): her clean pictures sent in the chat, 640 px wide, cut with tools/images/cut-with-shadow.py (takes the grey floor shadow off with the white page; 165 for facilities 1-3, 175 for the others). A faint blue-grey shadow edge stays on facilities 1-3.
+- 15 Dec 14:09: public/images/map/alliance-coal-mine.png (preview branch): her picture, cut-with-shadow.py at 240 so the snow stays (at 175 the snow went with the page).
+- 15 Dec 14:10: public/images/map/alliance-woodmill.png (preview branch): her picture, cut-with-shadow.py at 240 (snow kept).
+- 15 Dec 14:10: public/images/map/alliance-farm.png, alliance-iron-mine.png (240, snow kept); banner-dvl-red.png is the dvl banner (red, scales), banner-dvl-yellow.png the DVL banner (yellow, lion); banners cut at 205 with keep-inside so the white emblems stay (preview branch). All her pictures sent in the chat.
+- 15 Dec 14:11: public/images/map/banner-gal.png (preview branch): the GAL banner (purple, paw), her picture, cut at 205 keep-inside.
+- 15 Dec 15:02: public/images/map/ice-field.webp (preview branch): her ice field (screenshots branch
+  her-pictures/map/2026-12-15-ice-field.jpg), evened in light, then blended with itself shifted by half (left-right, then top-bottom) so it repeats without seams; the Hive
+  map's ground, about 10 tiles per copy.
+- 15 Dec 16:04-16:05: public/images/map/hq.png (175), bear-trap.png (240 keep-inside), castle-ally.png and castle-other.png (205 keep-inside), her pictures sent in the chat, cut with tools/images/cut-with-shadow.py (preview branch).
+| public/images/items/vivid-flames.png | her picture, 15 Dec 20:22 (chat) | Vivid Flames, the rocket in Frostwind Journey. tools/images/cut-on-white.py, trimmed and centred on 256x256; looked clean on dark. On the preview branch. | not yet |
+- items/frost-dragon-march-skin.png: her Frost Dragon march skin (16 Dec, from WOS Wiki, 128x128, already transparent, no cut needed). Original: screenshots branch her-pictures/frostdragon-tyrant/tyrant-frost-dragon-march-skin.png.
+- items/dragon-dominion-profile-skin.png: her Dragon Dominion profile skin (16 Dec, from WOS Wiki, 128x128, with the game's orange item frame, used as sent). Original: screenshots branch her-pictures/frostdragon-tyrant/tyrant-dragon-dominion-profile-skin.png.
+- items/dragonhold-city-skin.png, frostwing-avatar-frame.png, frostwing-nameplate.png: her Tyrant pictures from WOS Wiki (16 Dec, 128x128, transparent, used as sent). Her Winter Watcher is the same picture as items/winter-watcher-skin.png (kept; hers is 128 instead of 107). Originals: screenshots branch her-pictures/frostdragon-tyrant/tyrant-*.png.
+- 16 Dec, cut by Claude from her Tyrant screenshots (she allowed it for the clean ones, no text over them), rembg + edge clean-up,
+  256x256: frostdragon-tyrant/titles/tyrant-title, bloodwyrm-emissary, firebreather-vanguard, scaled-guardian,
+  dragontooth-governor (.webp; from tyrant/2026-12-15-11..15); items/marshals-commendation, generals-commendation,
+  warriors-commendation (2026-12-15-19, upscaled from ~104 px, soft); items/silver-trophy, bronze-trophy (2026-12-15-26).
+  Not cut: Triumph of Tyrant (its wings don't separate from the tile), the Frostwing Phantom, Serpent Sanctuary and
+  Dragon Pagoda (text over them).
+- items/frostwing-phantom-teleport-skin.png (16 Dec, her way): a square cut from her Teleport Skin screenshot (tyrant/2026-12-16-08, 190,680-890,1380) with a drawn gold-to-orange rounded border sampled from the reward tile in 2026-12-15-16; 256x256.
+- items/serpent-sanctuary.png, dragon-pagoda.png: her clean pictures on white (16 Dec 12:32), 256x256. Serpent Sanctuary
+  cut with cut-on-white.py; on Dragon Pagoda that tool left white specks and lost the black outline at the lower left,
+  so it was cut by flood-filling the white from the edges instead (outline kept). Originals: her-pictures/frostdragon-tyrant/.
+- items/triumph-of-tyrant.png: her clean picture on white (16 Dec 12:34), 256x256, cut by flood-filling the white and grey shadow from the edges (outline kept, the shadow line under the base removed). Original: her-pictures/frostdragon-tyrant/triumph-of-tyrant.jpg.
