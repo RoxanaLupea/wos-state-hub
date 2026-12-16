@@ -198,3 +198,4 @@ Mistakes: 50
 117. 16 Dec 00:37: selected jumped from too faint straight to a near-black deep blue instead of a moderate step.
 - 16 Dec: the six WOS Wiki icons were triggered as downloads all from one page; Chrome let only the first through, so she found one file. Fix: one fresh page load per download.
 - 16 Dec: the retry (one page load per download) still let only one through; should have made one zip from the start, as she asked.
+- 16 Dec 11:50: the Hive map look (02:45) was not identical to the game: colours, thickness and sizes were estimated by eye, not measured from her frames.
