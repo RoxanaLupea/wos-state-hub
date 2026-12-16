@@ -220,3 +220,4 @@ Mistakes: 50
 - 16 Dec 21:49: took her "scratch it" (the leads set so far) as dropping lead/junior lead, which she had asked for on 8 Dec.
 - 16 Dec 21:51: the Leads remove cross deleted at once, no question; every remove asks first.
 - 16 Dec 22:02: built the Leads page my own way (big boxes, tags, round pictures, role words, a box that never cleared) instead of as the site adds people (Tyrant Add player).
+- 16 Dec 22:11: added a "moves for buffs" switch she never asked for, guessing instead of asking what selecting leads means.
