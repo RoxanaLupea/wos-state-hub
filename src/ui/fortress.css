@@ -771,3 +771,13 @@
     border: 1px solid var(--glass-border); box-shadow: var(--popup-edge), 0 0.75rem 1.75rem rgba(0, 0, 0, 0.55); }
   .fort-season .fort-card-choices .fort-choices-row { display: flex; flex-direction: row; flex-wrap: wrap; gap: 0.3125rem; }
 }
+
+/* Under the lines, each alliance's fortresses in each phase (her, 17 Dec 01:31): its tag in its colour, the numbers
+   under the phases' columns. */
+.sl-table tbody.sl-counts td { border-left: none; text-align: center; font-size: 0.75rem; font-weight: 800; color: var(--text);
+  font-variant-numeric: tabular-nums; padding: 0.125rem 0; }
+.sl-table tbody.sl-counts td.zero { color: var(--text-faint); font-weight: 600; }
+.sl-table tbody.sl-counts tr.first td, .sl-table tbody.sl-counts tr.first th { border-top: 2px solid rgba(255, 255, 255, 0.24);
+  padding-top: 0.3125rem; }
+.sl-count-tag { display: inline-block; min-width: 1.75rem; padding: 0 0.25rem; border-radius: 999px; background: var(--line-colour);
+  color: #fff; font-size: 0.5625rem; font-weight: 800; line-height: 0.875rem; text-align: center; }
