@@ -222,3 +222,10 @@ Follows the standards; this file holds what is particular to Fortress.
   phase's week to the last battle), the 4 main alliances each with its academies (as the totals count them), their
   points and their share of our state's points in those SvS. On a phone under the stronghold rewards. Built on
   src/ui/svs-prep-ranking.ts, the same class as State > Results' ranking.
+- 16 Dec 23:36-23:39, her: the SvS ranking drawn as the totals ("after that much design, you thought to just put it
+  there like that?"): now the Fort/SH table look in a blue tint. The season as lines while planning, from her sheet
+  State - Fortress Battle Rewards (Alliance Assignment, the table on the right): under the places, one row per fort,
+  each run of the same holder one bar, a line where it changes, 4 distinct colours by place family (1ST/1st/EX1 ...),
+  "lowercase and x ... slightly fainter, but still the same color" (fortress.ts SeasonLines). The season one column
+  narrower ("the fortress table can be narrower ... reduce the distance between them a little and make more room"):
+  7 columns, tags and tiles a little smaller and closer; the planning bar takes a second line when it does not fit.
