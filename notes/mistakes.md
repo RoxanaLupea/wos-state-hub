@@ -197,3 +197,4 @@ Mistakes: 50
 116. 16 Dec 00:33: object diagram with strongholds under an invented "port next to" area and areas mixed up; strongholds, fortresses, traps and resources have only their square, said before.
 117. 16 Dec 00:37: selected jumped from too faint straight to a near-black deep blue instead of a moderate step.
 - 16 Dec: the six WOS Wiki icons were triggered as downloads all from one page; Chrome let only the first through, so she found one file. Fix: one fresh page load per download.
+- 16 Dec: the retry (one page load per download) still let only one through; should have made one zip from the start, as she asked.
