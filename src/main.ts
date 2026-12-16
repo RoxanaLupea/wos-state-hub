@@ -1234,11 +1234,7 @@ function draftAssignments(draft: FortDraft, season: number): FortAssignment[] {
   }).filter(one => one.allianceId);
 }
 
-// The first phase of a season that publishing may still change: the phases already played stay.
-function firstOpenPhase(season: number): number {
-  const played = fortPlaceOf(playedFortBattleDay());
-  return season < played.season ? FORT_PHASES + 1 : season > played.season ? 1 : played.phase;
-}
+// Publishing writes the whole season, every phase (her, 16 Dec: "you publish it fully").
 
 // The title row's controls: Edit alone when not planning; while planning everything sits on this one row, so the
 // table stays where it is when only viewed (Roxanne, 9 Dec: "can't we do all of that on only one row"): the season
@@ -1340,7 +1336,7 @@ function fortPlansAsk(): string {
   const publishing = asked.action === 'publish';
   const current = fortPlaceOf(playedFortBattleDay()).season;
   const which = fortPlans.season === current ? 'the current season' : 'the next season';
-  const question = publishing ? `Publish ${title} for ${which}? Played phases stay as they are.` : `Delete ${title}?`;
+  const question = publishing ? `Publish ${title} for ${which}?` : `Delete ${title}?`;
   return '<div class="leave-prompt"><div class="leave-prompt-box glass" role="dialog" aria-modal="true">' +
     `<p class="leave-prompt-text">${escapeForPage(question)}</p><div class="leave-prompt-actions">` +
     '<button type="button" class="ghost-button" data-fort-ask="no">Cancel</button>' +
@@ -1377,7 +1373,12 @@ function fortPlansClick(target: HTMLElement): boolean {
     if (answer.dataset.fortAsk === 'yes' && asked.action === 'publish' && season !== null) {
       const draft = fortPlans.drafts?.find(one => one.id === asked.id);
       const places = draft ? resolvedPlaces(draft) : {};
-      setFortDraftPlaces(asked.id, places).then(() => publishFortDraft(asked.id, season, firstOpenPhase(season))).then(async () => {
+      // Published, the draft becomes the season: no second copy is kept (her, 16 Dec). The season itself is edited
+      // from then on.
+      setFortDraftPlaces(asked.id, places).then(() => publishFortDraft(asked.id, season, 1)).then(() => deleteFortDraft(asked.id)).then(async () => {
+        fortPlans.drafts = (fortPlans.drafts ?? []).filter(one => one.id !== asked.id);
+        fortPlans.snapshot?.delete(asked.id);
+        if (fortPlans.open === asked.id) fortPlans.open = null;
         fortAssignments = await loadFortAssignments().catch(() => fortAssignments);
         fortSaveProblem = '';
         draw();
@@ -1498,7 +1499,7 @@ function fortDraftTakes(placeText: string, choice: string): boolean {
 
 function fortressInPlace(season: number): InPlaceEditing | null {
   return plansForts(person) && view.fortressEditing
-    ? { season, alliances: alliancesStillHere(alliances), style: view.fortressPickStyle,
+    ? { season, alliances, style: view.fortressPickStyle,
         brush: view.fortressBrush, openPlace: view.fortressOpenPlace }
     : null;
 }
@@ -1553,7 +1554,7 @@ function fortressSeasonMarkup(): string {
         ? { season: shown, style: 'chips',
             // Seeing tags, the extras are still offered as EX1 to EX4 (an extra stands for whoever its place is set to).
             alliances: fortPlans.showsPlaces ? PLACE_ALLIANCES
-              : [...alliancesStillHere(alliances), ...PLACE_ALLIANCES.filter(one => one.id.startsWith('@EXTRA'))],
+              : [...alliances, ...PLACE_ALLIANCES.filter(one => one.id.startsWith('@EXTRA'))],
             brush: '', openPlace: view.fortressOpenPlace }
         : null,
       places: open ? planPlaces(places, [...MAIN_PLACES, ...EXTRA_PLACES], ours) : ''
@@ -7095,7 +7096,16 @@ function startListening(): void {
       drawnDay = todayNumber();
       draw();
     };
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') drawIfNewDay(); });
+    // The installed app cannot be reloaded (her, 16 Dec): coming back to it after a while reads the forts again, so a
+    // plan published meanwhile shows without a reload.
+    let hiddenAt = 0;
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
+      drawIfNewDay();
+      if (hiddenAt && Date.now() - hiddenAt > 15000 && !document.querySelector('.editing, .dragging, .leave-prompt')) {
+        void rereadTables('fort_assignments', 'rally_leads', 'buff_allocations').then(() => draw());
+      }
+    });
     // The clock in the top bar, and the bars when the window changes width.
     window.setInterval(() => {
       drawIfNewDay();

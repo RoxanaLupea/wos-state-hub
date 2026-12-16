@@ -423,7 +423,7 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
   const headings = phases.map(phase =>
     `<th class="${phase === options.playedPhase ? 'now' : ''}">` +
     `<button type="button" class="fort-phase-open" data-fortress-phase-day="${battleDayOf(options.seasonStart, phase)}">` +
-    `Phase ${phase}</button></th>`).join('');
+    `Phase ${phase}<small>${weekdayAndDate(shortDayText(battleDayOf(options.seasonStart, phase)))}</small></button></th>`).join('');
   // One simple table for the whole season, as the planning spreadsheet was: the 12 forts, then the 4 strongholds
   // under a line, with a plain row of phases above (Roxanne, 9 Dec: "forts and strongholds in the same table without
   // the solid header, just a simple table"; "we need to be able to plan for the entire season, and having all the
