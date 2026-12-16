@@ -227,3 +227,5 @@ Mistakes: 50
 - 17 Dec 00:00: the places' tags kept the alliances' faded fill, so 1ST looked like the fainter 1st; now solid in the line's colour.
 - 17 Dec 00:24: put the Rank/ranking change and the squeezed lines live without showing her; "Of course it should be live" was for that one fix, not every change after it. Live only after her yes on what she has seen. And the lines were squeezed though the side has the left table's height to use.
 - 17 Dec 01:20: the season's side while editing was checked only on the monitor; on the laptop the lines shrank and the Fort totals covered the strongholds' lines. Every layout change is checked on the phone, laptop and monitor, editing and not, with and without prep points.
+
+- 17 Dec: told her the SH shard rewards were checked, from renders whose data had no generation dates, so the shards never moved with the generation (season 16 showed 3 heroes where the site shows 5).
