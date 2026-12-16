@@ -153,13 +153,20 @@
 .hm-selected-item small { font-weight: 600; color: var(--text-faint); }
 .hm-text-button { border: 0; background: none; padding: 0.125rem 0; color: var(--text); font: inherit; font-size: 0.8125rem; font-weight: 700; text-align: left; cursor: pointer; }
 .hm-text-button:hover { color: var(--section); }
-/* Whose an element is: a small window over the map with the alliances as the forts' choices (her, 16 Dec 15:54). */
-.hm-picker { position: absolute; z-index: 4; top: 0.75rem; left: 50%; transform: translateX(-50%); width: min(20rem, calc(100% - 1.5rem));
-  max-height: calc(100% - 1.5rem); display: flex; flex-direction: column; gap: 0.5rem; padding: 0.625rem; border-radius: 0.875rem;
-  background: rgba(16, 20, 34, 0.96); box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.5); overflow-y: auto; }
+/* The bar under the selected element (her, 16 Dec 17:27): its alliance and a bin; the alliance list opens under it. */
+.hm-object-bar { position: absolute; z-index: 4; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.375rem; }
+.hm-object-row { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.5rem; border-radius: 999px; background: rgba(16, 20, 34, 0.94);
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.35); white-space: nowrap; }
+.hm-object-row .quiet-word { padding: 0.125rem; }
+.hm-object-row .line-icon { width: 1rem; height: 1rem; }
+.hm-bar-line { width: 1px; height: 0.875rem; background: rgba(255, 255, 255, 0.18); }
+.hm-object-list { width: 13rem; padding: 0.5rem; border-radius: 0.75rem; background: rgba(16, 20, 34, 0.97); box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.45); }
+.hm-object-list .hm-new-alliance.text-input { display: block; width: 4.5rem; height: 1.375rem; min-height: 0; margin: 0.375rem auto 0; padding: 0 0.375rem;
+  border-radius: 999px; font-size: 0.75rem; line-height: 1; }
+.hm-object-list .fort-choice { min-width: 0; padding: 0.125rem 0.5rem; font-size: 0.75rem; }
 .hm-alliances { flex-direction: column; align-items: center; gap: 0.375rem; }
 .hm-alliances .fort-choices-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3125rem; }
-.hm-picker .fort-choice, .hm-placer .fort-choice { min-width: 0; padding: 0.125rem 0.5rem; font-size: 0.75rem; }
+.hm-placer .fort-choice { min-width: 0; padding: 0.125rem 0.5rem; font-size: 0.75rem; }
 .hm-new-alliance { width: 100%; min-width: 0; height: 1.625rem; padding: 0 0.5rem; font-size: 0.75rem; text-align: center; }
 /* The placer (her, 16 Dec 16:41): the element's button grown in place: its picture and name, its alliance (tap: the
    list beside the toolbar until one is picked), X and Y on one row, the cross on the left and the tick on the right. */

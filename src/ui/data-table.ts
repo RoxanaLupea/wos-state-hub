@@ -62,7 +62,7 @@ const CROSS = 'M6 6l12 12M18 6L6 18';
 const TICK = 'M4.5 12.5l5 5L19.5 6.5';
 export const CANCEL_ICON = lineIcon('work-cancel-colour', CROSS);
 export const SAVE_ICON = lineIcon('work-save-colour', TICK);
-const REMOVE_ICON = lineIcon('work-remove-colour', CROSS);
+export const REMOVE_ICON = lineIcon('work-remove-colour', CROSS);
 
 function smallIcon(paths: string): string {
   return '<svg class="row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"' +

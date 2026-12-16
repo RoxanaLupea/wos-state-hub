@@ -6,7 +6,7 @@ import './hive-map.css';
 import { escapeForPage } from './escape.ts';
 import { centreMapView, startMapViewAt } from './map-pan-zoom.ts';
 import { bannerStyle, choiceChip } from './fortress.ts';
-import { CANCEL_ICON, SAVE_ICON } from './data-table.ts';
+import { CANCEL_ICON, REMOVE_ICON, SAVE_ICON } from './data-table.ts';
 import { type Alliance, allianceGroups } from '../data/alliances.ts';
 import { type MapObject, type State, type Tile, TILE_WIDTH, PICTURES, NO_PICTURE, Building, Territory, NoPorting, City, MapGrid, Mark,
   MARK_STYLES, NOT_NEEDED_STYLE, zoneOf } from './map-objects.ts';
@@ -91,7 +91,6 @@ const labelOf = (item: PlacedElement): string => {
   const type = item.kind.split(':')[1];
   return (optionOf(item)?.label ?? item.kind) + (type ? ` ${type}` : '');
 };
-const pictureOf = (item: PlacedElement): string => item.kind === 'banner' ? BANNER_PICTURES[item.allianceId ?? ''] ?? '' : `map/${baseKind(item.kind)}`;
 // A banner's territory: 7x7 centred on it; a facility's no-teleport area: 15x15 with the facility in the middle.
 const BANNER_REACH = 3;
 const HQ_REACH = 6;
@@ -359,16 +358,9 @@ function panelMarkup(): string {
       `<small>${escapeForPage(one.label)}</small></button>`).join('');
     return `<div class="hm-group">${shown}<div class="hm-flyout">${types}<div class="hm-options">${options}</div></div></div>`;
   }).join('');
-  const item = placed?.find(one => one.id === selectedId);
-  const city = shownCities.find(one => one.id === selectedCity);
-  const changesAlliance = item && takesAlliance(item.kind);
-  const selected = item ? `<div class="hm-selected-item">${pictureMarkup(pictureOf(item), item.allianceId ?? undefined)}<span>${escapeForPage(labelOf(item))}</span>` +
-      '</div>' +
-      (hooks?.canPlace(item.allianceId) ? (changesAlliance ? '<button type="button" class="hm-text-button" data-hm-action="alliance">Change alliance</button>' : '') +
-        '<button type="button" class="hm-text-button" data-hm-action="remove">Remove</button>' : '')
-    : city ? `<div class="hm-selected-item"><span>${escapeForPage(city.tag ? `[${city.tag}]` : '')}${escapeForPage(city.name)}</span></div>` : '';
-  // The coordinates are on the map's bar, not here too (her, 16 Dec 16:03).
-  return `<aside class="hm-elements"><div class="hm-categories">${list}</div>${selected}` +
+  // What is selected is changed from the bar under it on the map, not here (her, 16 Dec 17:00, 17:27); the coordinates
+  // are on the map's bar (her, 16 Dec 16:03).
+  return `<aside class="hm-elements"><div class="hm-categories">${list}</div>` +
     (problem ? `<p class="hm-problem">${escapeForPage(problem)}</p>` : '') + '</aside>';
 }
 
@@ -382,12 +374,33 @@ function allianceChoices(attribute: string, onId = ''): string {
   return `<div class="fort-choices hm-alliances">${rows}</div>${typed}`;
 }
 
-// Changing the alliance of a selected banner, HQ or trap.
+// The bar under the selected element (her, 16 Dec 17:00, 17:27, as Photoshop's contextual task bar): its alliance (tap:
+// the list under it until one is picked) and a bin, which asks once before it removes. Only for who may change it.
 let pickingFor = '';
-function pickerMarkup(): string {
-  const item = placed?.find(one => one.id === pickingFor);
-  if (!item || !hooks) return '';
-  return `<div class="hm-picker" role="dialog" aria-label="Alliance">${allianceChoices('data-hm-alliance', item.allianceId ?? '')}</div>`;
+let removeAsking = false;
+function objectBarMarkup(): string {
+  const item = placed?.find(one => one.id === selectedId);
+  if (!item || !hooks?.canPlace(item.allianceId)) return '';
+  const alliance = item.allianceId ? hooks.pickList.find(one => one.id === item.allianceId) : undefined;
+  const chip = !takesAlliance(item.kind) ? ''
+    : `<button type="button" class="fort-choice held hm-placer-alliance" data-hm-action="alliance"${alliance ? ` style="${allianceStyle(alliance)}"` : ''}>` +
+      `${escapeForPage(alliance?.tag ?? 'Alliance')}<span class="hm-caret" aria-hidden="true">${pickingFor === item.id ? '▴' : '▾'}</span></button><span class="hm-bar-line"></span>`;
+  const bin = `<button type="button" class="quiet-word remove${removeAsking ? ' asking' : ''}" data-hm-action="remove" aria-label="Remove">${REMOVE_ICON}` +
+    (removeAsking ? '<span class="words">Remove?</span>' : '') + '</button>';
+  const list = pickingFor === item.id ? `<div class="hm-object-list">${allianceChoices('data-hm-alliance', item.allianceId ?? '')}</div>` : '';
+  return `<div class="hm-object-bar" data-for="${escapeForPage(item.id)}"><div class="hm-object-row">${chip}${bin}</div>${list}</div>`;
+}
+// Under the element's bottom corner, wherever the map has moved it.
+function placeObjectBar(map: SVGSVGElement): void {
+  const bar = map.closest('.hm-card')?.querySelector<HTMLElement>('.hm-object-bar');
+  const item = placed?.find(one => one.id === bar?.dataset.for);
+  const matrix = map.getScreenCTM();
+  const card = map.closest('.hm-card')?.getBoundingClientRect();
+  if (!bar || !item || !matrix || !card) return;
+  const [x, y] = at(item.x, item.y);
+  const point = new DOMPoint(x, y).matrixTransform(matrix);
+  bar.style.left = `${(point.x - card.left).toFixed(1)}px`;
+  bar.style.top = `${(point.y - card.top + 8).toFixed(1)}px`;
 }
 
 // The placer (her, 16 Dec 16:03, 16:41): the element's button in the toolbar grows into it, the toolbar keeping its
@@ -677,7 +690,7 @@ function watchClicks(): void {
     if (dragging) return;
     const map = mapOf();
     if (!map) return;
-    const over = isOver(map, event.clientX, event.clientY) && !(event.target as Element | null)?.closest?.('.hm-picker, .hm-switches, .hm-placer, .hm-coordinates');
+    const over = isOver(map, event.clientX, event.clientY) && !(event.target as Element | null)?.closest?.('.hm-object-bar, .hm-switches, .hm-placer, .hm-coordinates');
     if (over && (carrying || (event.pointerType === 'mouse' && !event.buttons))) showUnder(map, event.clientX, event.clientY);
     else if (!over || event.buttons) clearUnder(map);
   });
@@ -760,7 +773,7 @@ function watchClicks(): void {
     if (!chosen && !dragging && !carrying && !anythingSelected() && !openCategory && !pickingFor && !problem) return false;
     if (dragging) dragging.map.querySelector(`[data-placed="${CSS.escape(dragging.id)}"]`)?.removeAttribute('transform');
     chosen = null; dragging = null; carrying = null; pressed = null; pickedTile = null; problem = '';
-    selectedId = ''; selectedCity = ''; openCategory = ''; pickingFor = '';
+    selectedId = ''; selectedCity = ''; openCategory = ''; pickingFor = ''; removeAsking = false;
     placeX = ''; placeY = ''; placeZone = ''; listOpen = false;
     document.body.classList.remove('hm-carrying');
     const map = mapOf();
@@ -825,7 +838,7 @@ function watchClicks(): void {
   // The bar follows the map while nothing is selected; with something selected, it shows that.
   document.addEventListener('mapview', event => {
     const map = (event.target as Element | null)?.closest?.<SVGSVGElement>('.hive-page svg.hm-map');
-    if (map) showWhere(map);
+    if (map) { showWhere(map); placeObjectBar(map); }
   }, true);
   document.addEventListener('contextmenu', event => {
     if ((event.target as Element | null)?.closest?.('.hive-page svg.hm-map, .hive-page .hm-elements') && cancel()) event.preventDefault();
@@ -889,7 +902,7 @@ function watchClicks(): void {
       }
       return;
     }
-    if (target.closest('.hm-picker')) return;
+    if (target.closest('.hm-object-bar') && !target.closest('[data-hm-action]')) return;
     const category = target.closest<HTMLElement>('[data-hm-category]');
     if (category) {
       openCategory = openCategory === category.dataset.hmCategory ? '' : category.dataset.hmCategory ?? '';
@@ -917,7 +930,7 @@ function watchClicks(): void {
     }
     const action = target.closest<HTMLElement>('[data-hm-action]')?.dataset.hmAction;
     if (action === 'alliance') {
-      pickingFor = selectedId; hooks?.redraw();
+      pickingFor = pickingFor === selectedId ? '' : selectedId; removeAsking = false; hooks?.redraw();
       return;
     }
     if (action === 'territory' || action === 'squares') {
@@ -939,6 +952,9 @@ function watchClicks(): void {
       return;
     }
     if (action === 'remove') {
+      // The first tap asks, the second removes, as everywhere on the site.
+      if (!removeAsking) { removeAsking = true; hooks?.redraw(); return; }
+      removeAsking = false;
       const id = selectedId;
       removeMapElement(id).then(() => {
         placed = (placed ?? []).filter(one => one.id !== id);
@@ -960,6 +976,7 @@ function watchClicks(): void {
     // 16:03: "selecting a different one should work").
     const placedId = itemOnTile(...tile)?.id;
     const cityId = placedId ? undefined : cityOnTile(...tile)?.id;
+    if (placedId !== selectedId) { pickingFor = ''; removeAsking = false; }
     selectedId = ''; selectedCity = ''; pickedTile = null;
     if (placedId) selectedId = placedId;
     else if (cityId) selectedCity = cityId;
@@ -1046,5 +1063,5 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   // A banner or an HQ being placed, selected or moved shows its alliance's territory tinted at any zoom.
   const claims = (kind?: string) => kind === 'banner' || baseKind(kind ?? '') === 'hq';
   const active = claims(chosen?.kind) || claims(placed?.find(one => one.id === selectedId)?.kind) || !!pickingFor;
-  return `<div class="work-page hive-page${chosen ? ' placing' : ''}${squaresShown() ? ' squares-view' : ''}${active ? ' territory-active' : ''}"><div class="hm-card">${map}${viewsMarkup()}${coordinatesMarkup()}${pickerMarkup()}<div class="hm-readout" aria-live="off"></div></div>${panel}</div>`;
+  return `<div class="work-page hive-page${chosen ? ' placing' : ''}${squaresShown() ? ' squares-view' : ''}${active ? ' territory-active' : ''}"><div class="hm-card">${map}${viewsMarkup()}${coordinatesMarkup()}${objectBarMarkup()}<div class="hm-readout" aria-live="off"></div></div>${panel}</div>`;
 }
