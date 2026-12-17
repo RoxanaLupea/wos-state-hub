@@ -229,7 +229,8 @@ export class Block extends MapObject {
 // A lake as the game draws it (her screenshots, 17 Dec): every tile holds one piece, chosen by which of its 4 corners
 // are ice. A corner is ice when all 4 tiles touching it are lake tiles, so a selected area gets its shore all round,
 // the shore half a tile inside the selection, and full ice inside. Pieces: public/images/map/lake, named by their
-// corners top, right, bottom, left (1 = ice); plain ice has six pieces, four with cracks, mixed.
+// corners top, right, bottom, left (1 = ice). Each has an open-ice mask (open-<name>), where the lake surface with its
+// cracks shows (lakeSurface in hive-map.ts).
 export interface LakePiece { x: number; y: number; file: string; }
 export class LakeShape {
   private readonly lake: Set<string>;
@@ -245,7 +246,7 @@ export class LakeShape {
     const corners = [this.iceAt(x + 1, y + 1), this.iceAt(x + 1, y), this.iceAt(x, y), this.iceAt(x, y + 1)];
     const code = corners.map(ice => (ice ? '1' : '0')).join('');
     if (code === '0000') return null;
-    return code === '1111' ? `1111-${((x * 7 + y * 13) % 6 + 6) % 6 + 1}` : code;
+    return code;
   }
   pieces(): LakePiece[] {
     return Array.from(this.lake).map(key => key.split(',').map(Number))

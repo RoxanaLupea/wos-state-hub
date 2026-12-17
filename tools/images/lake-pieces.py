@@ -107,10 +107,14 @@ def only_ice(rgba, code):
     r, g, b = [rgb[..., c].astype(int) for c in range(3)]
     tinted = ((g > b - 20) | (r > g)) & (ice > 0)
     rgb[tinted] = PLAIN.astype(np.uint8)
+    global last_open
+    last_open = ((1 - keep[..., 0]) * alpha * 255).astype(np.uint8)
     return np.dstack([rgb, (alpha * 255).astype(np.uint8)])
 
 def save(rgba, name):
     Image.fromarray(rgba).save(f'{out_dir}/{name}.webp', quality=86, method=6)
+    white = np.full(rgba.shape[:2] + (3,), 255, np.uint8)
+    Image.fromarray(np.dstack([white, last_open])).save(f'{out_dir}/open-{name}.webp', quality=80, method=6)
 
 for code, shot in PIECES.items():
     save(only_ice(load(shot), code), code)
@@ -119,23 +123,6 @@ for code, shot in PIECES.items():
 left, right = load(PIECES['1110']), load(PIECES['1011'])
 channel = left.copy(); channel[:, W // 2:] = right[:, W // 2:]
 save(only_ice(channel, '1010'), '1010')
-# Plain ice: two plain pieces and four with the game's cracks (two of them mirrored), taken from the plain-ice shots (her, 14:18: "an icy
-# look, a few cracks here and there"); the map picks one per tile. Cracks fade out before the tile's edge.
-def cracks(shot):
-    t = load(shot); gray = cv2.cvtColor(np.ascontiguousarray(t[..., :3]), cv2.COLOR_RGB2GRAY)
-    top = cv2.morphologyEx(gray, cv2.MORPH_TOPHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))).astype(np.float32)
-    strength = np.clip((top - 5) / 10, 0, 1) * diamond(-14)
-    n, lab, stats, _ = cv2.connectedComponentsWithStats((strength > 0.2).astype(np.uint8))
-    long = np.zeros(n, bool); long[1:] = stats[1:, cv2.CC_STAT_AREA] > 120
-    strength *= cv2.dilate(long[lab].astype(np.uint8), np.ones((3, 3), np.uint8))
-    edge = cv2.distanceTransform(diamond(0).astype(np.uint8), cv2.DIST_L2, 5)
-    return strength * np.clip((edge - 14) / 40, 0, 1)
-plain = only_ice(load(FULL_ICE[0]), '1111')
-CRACK = np.array([214, 232, 246], np.float32)
-crack_a, crack_b = cracks(33), cracks(35)
-for i, a in enumerate([None, None, crack_a, crack_b, crack_a[:, ::-1], crack_b[:, ::-1]]):   # mirrored: two more
-    piece = plain.copy()
-    if a is not None:
-        a = a[..., None]
-        piece[..., :3] = (piece[..., :3] * (1 - a * 0.8) + CRACK * a * 0.8).astype(np.uint8)
-    save(piece, f'1111-{i + 1}')
+# Plain ice: one plain piece; the cracks come from the lake surface (tools/images/lake-surface.py), shown on the
+# open ice through each piece's open-ice mask (open-<name>.webp: white, see-through where the shore keeps its picture).
+save(only_ice(load(FULL_ICE[0]), '1111'), '1111')

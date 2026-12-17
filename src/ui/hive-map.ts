@@ -720,14 +720,33 @@ let painting: { map: SVGSVGElement; tiles: Map<string, [number, number]>; last?:
 // 17 Dec). Mountains: their tiles as one shape with a soft ragged edge, stand-in colour until her pictures come.
 function obstaclesMarkup(items: PlacedElement[]): string {
   const lakeTiles = items.filter(one => one.kind === 'lake').map(one => ({ x: one.x, y: one.y }));
-  const lake = new LakeShape(lakeTiles).pieces().map(piece => {
+  const pieces = new LakeShape(lakeTiles).pieces();
+  const placed = pieces.map(piece => {
     const [middleX, middleY] = at(piece.x + 0.5, piece.y + 0.5);
-    return `<image href="${imageUrl(piece.file)}" x="${(middleX - HALF_WIDTH).toFixed(3)}" y="${(middleY - HALF_HEIGHT).toFixed(3)}" width="${TILE_WIDTH}" height="1" preserveAspectRatio="none"/>`;
-  }).join('');
+    const place = `x="${(middleX - HALF_WIDTH).toFixed(3)}" y="${(middleY - HALF_HEIGHT).toFixed(3)}" width="${TILE_WIDTH}" height="1" preserveAspectRatio="none"`;
+    return { middleX, middleY, picture: `<image href="${imageUrl(piece.file)}" ${place}/>`,
+      open: `<image href="${imageUrl(piece.file.replace('lake/', 'lake/open-'))}" ${place}/>` };
+  });
+  const lake = placed.map(one => one.picture).join('') + lakeSurface(placed);
   const mountains = items.filter(one => one.kind === 'mountain');
   const mountainPath = mountains.map(one => `M${corners(one.x, one.y, 1)}Z`).join(' ');
   return (lake ? `<g class="hm-obstacle hm-lake">${lake}</g>` : '') +
     (mountains.length ? `<g class="hm-obstacle hm-mountain" filter="url(#hm-ragged-small)"><path d="${mountainPath}" fill="#8C90A6" stroke="#8C90A6" stroke-width="0.06"/></g>` : '');
+}
+
+// The lake surface (tools/images/lake-surface.py): one seamless picture of cracks and soft light patches, 4 tiles
+// across, repeated over the map and shown only on the open ice of the pieces (their open-ice masks), so the cracks run
+// on from tile to tile (her, 17 Dec 14:18: "an icy look, like a few cracks here and there").
+const SURFACE_W = 4 * TILE_WIDTH, SURFACE_H = +(SURFACE_W * 1135 / 1600).toFixed(4);
+function lakeSurface(placed: { middleX: number; middleY: number; open: string }[]): string {
+  if (!placed.length) return '';
+  const left = Math.min(...placed.map(one => one.middleX)) - TILE_WIDTH, right = Math.max(...placed.map(one => one.middleX)) + TILE_WIDTH;
+  const top = Math.min(...placed.map(one => one.middleY)) - 1, bottom = Math.max(...placed.map(one => one.middleY)) + 1;
+  const box = `x="${left.toFixed(2)}" y="${top.toFixed(2)}" width="${(right - left).toFixed(2)}" height="${(bottom - top).toFixed(2)}"`;
+  return `<defs><pattern id="hm-lake-surface" patternUnits="userSpaceOnUse" width="${SURFACE_W}" height="${SURFACE_H}">` +
+    `<image href="${imageUrl('map/lake/surface')}" width="${SURFACE_W}" height="${SURFACE_H}" preserveAspectRatio="none"/></pattern>` +
+    `<mask id="hm-lake-open" maskUnits="userSpaceOnUse" ${box} style="mask-type:alpha">${placed.map(one => one.open).join('')}</mask></defs>` +
+    `<rect ${box} fill="url(#hm-lake-surface)" mask="url(#hm-lake-open)"/>`;
 }
 
 // The X and Y box sits just beside the pointer and goes with it (her, 16:51 and 17:12).
