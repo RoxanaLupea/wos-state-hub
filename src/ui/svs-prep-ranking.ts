@@ -157,13 +157,18 @@ export class SeasonPrepRanking extends PrepRanking {
   // While planning (her, 17 Dec 00:30): each rank as one colourful pill, its place and its alliance ("only first,
   // second, third, fourth displayed like that"); tapping it opens, under its row, the picks of its academy and extra
   // ("if we tap on it, then it's gonna let us set the lowercase first and EX1").
+  // The points written in full, as the panel has the room (her, 17 Dec 03:12).
+  private fullPointsText(value: number | null): string {
+    return value === null ? '–' : value.toLocaleString('en-US');
+  }
+
   override markup(places?: { pill: (rank: number, main: Alliance) => string; more: (rank: number) => string }): string {
     // Tapped, a rank's pill opens its academy's and extra's picks in a pop-up over it, as choices open everywhere (her,
     // 17 Dec 00:33: "we don't get an extra row. We just get like a pop-up with those settings like we normally do").
     const rows = this.lines.map((line, index) => '<tr>' +
       (places ? `<td class="prep-pill-cell"><span class="rank-pill-at">${places.pill(index, line.alliance)}${places.more(index)}</span></td>`
         : `<td class="alliance-name">${escapeForPage(line.alliance.tag)}</td>`) +
-      `<td>${this.pointsText(line.total)}</td><td>${this.shareText(line.total)}</td></tr>`).join('');
+      `<td>${this.fullPointsText(line.total)}</td><td>${this.shareText(line.total)}</td></tr>`).join('');
     return '<table class="reward-matrix prep-matrix">' +
       '<colgroup><col class="' + (places ? 'prep-pill-column' : 'fp-tag-column') + '"><col><col></colgroup>' +
       `<thead><tr><th class="alliance-column">${places ? 'Rank' : 'SvS'}</th><th>Prep points</th><th>%</th></tr></thead>` +
