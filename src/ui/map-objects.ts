@@ -714,6 +714,7 @@ export interface MarkStyle {
   line: string;                     // the thin line on the edge
   lineFaint: number;                // how faint the line starts when selected, then beats (1 = steady)
   ring: boolean;                    // selected: a ring leaves the edge again and again
+  ringLight?: [number, number, number]; // the ring's colour (the game's lavender-blue unless given)
 }
 export const MARK_STYLES: Record<Exclude<State, 'onMap'>, MarkStyle> = {
   // Glow: the ground gains green and blue; next to the edge the game's ground (179,186,214) turns (178,208,252),
@@ -725,7 +726,8 @@ export const MARK_STYLES: Record<Exclude<State, 'onMap'>, MarkStyle> = {
 };
 // Selected water or a mountain (her, 17 Dec 15:05: "areas that cannot be occupied ... should be red"): the selected
 // mark, ring and all, in the game's red.
-export const BLOCKED_SELECTED_STYLE: MarkStyle = { name: 'selected-blocked', glow: [255, 40, 40], glowStrength: 0.8, line: '#FF4B4B', lineFaint: 0.45, ring: true };
+export const BLOCKED_SELECTED_STYLE: MarkStyle = { name: 'selected-blocked', glow: [255, 40, 40], glowStrength: 0.8, line: '#FF4B4B', lineFaint: 0.45, ring: true,
+  ringLight: [255, 40, 40] };  // the ring red too (her, 17 Dec 22:46: "the animation that goes out, it's still blue")
 // A banner that is not needed (her, 16 Dec 15:25): the same mark, steady, in amber; not a game look.
 export const NOT_NEEDED_STYLE: MarkStyle = { name: 'not-needed', glow: [255, 150, 0], glowStrength: 0.55, line: '#FFB020', lineFaint: 1, ring: false };
 
@@ -773,18 +775,18 @@ export class Mark {
     const fadeIn = style.lineFaint < 1 ? `<animate attributeName="opacity" values="${style.lineFaint};1" dur="0.5s" fill="freeze"/>` : '';
     const line = `<g>${fadeIn}<g>${pulse}<polygon points="${edge}" fill="none" stroke="${style.line}" stroke-opacity="0.35" stroke-width="${screenPixels(9)}" ${LINE}/>` +
       `<polygon points="${edge}" fill="none" stroke="${style.line}" stroke-width="${screenPixels(4.5)}" ${LINE}/></g></g>`;
-    return `<g class="mo-mark mo-${style.name}" pointer-events="none">${glow}${line}${style.ring ? this.ring() : ''}</g>`;
+    return `<g class="mo-mark mo-${style.name}" pointer-events="none">${glow}${line}${style.ring ? this.ring(style.ringLight) : ''}</g>`;
   }
 
   // The ring: about 10 phone pixels wide (at half its light; 9.5 on the city, 11.5 on the HQ) and soft, the game's light lavender-blue added to the ground.
-  ring(): string {
+  ring(colour: [number, number, number] = [20, 100, 255]): string {
     const { x, y, size } = this;
     const times = RING_SCALES.map((_, i) => (i / 10).toFixed(2)).concat(['0.75', '1']);
     const shapes = RING_SCALES.concat([RING_SCALES[7], RING_SCALES[7]]).map(scale => scaledDiamond(x, y, size, scale)).join(';');
     const light = RING_LIGHT.concat([0, 0]).join(';');
     const animate = `<animate attributeName="points" values="${shapes}" keyTimes="${times.join(';')}" dur="1s" repeatCount="indefinite"/>`;
     const layer = (width: number, strength: number) =>
-      `<polygon points="${scaledDiamond(x, y, size, RING_SCALES[0])}" fill="none" stroke="${rgb([20, 100, 255], strength)}" stroke-width="${screenPixels(width)}" ${LINE}>${animate}</polygon>`;
+      `<polygon points="${scaledDiamond(x, y, size, RING_SCALES[0])}" fill="none" stroke="${rgb(colour, strength)}" stroke-width="${screenPixels(width)}" ${LINE}>${animate}</polygon>`;
     return `<g style="mix-blend-mode: screen"><animate attributeName="opacity" values="${light}" keyTimes="${times.join(';')}" dur="1s" repeatCount="indefinite"/>` +
       layer(14, 0.35) + layer(10, 0.7) + layer(5.5, 1) + '</g>';
   }
