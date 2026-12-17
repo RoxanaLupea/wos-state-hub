@@ -187,11 +187,8 @@ os.makedirs(f'{NAME}_tiles', exist_ok=True)
 for f in os.listdir(f'{NAME}_tiles'):
     os.remove(f'{NAME}_tiles/{f}')
 shot_cells = set(cell[k] for k in SHOTS)
-cells = set(shot_cells)
-for (u, v) in list(shot_cells):
-    for du in (-1, 0, 1):
-        for dv in (-1, 0, 1):
-            cells.add((u + du, v + dv))
+us = [c[0] for c in shot_cells]; vs = [c[1] for c in shot_cells]
+cells = {(u, v) for u in range(min(us) - 1, max(us) + 2) for v in range(min(vs) - 1, max(vs) + 2)}   # every tile the shots show
 cut = {}
 for (u, v) in cells:
     c = grid[0] + u * gx + v * gy
@@ -201,8 +198,11 @@ for (u, v) in cells:
                    [ex[1], ey[1], c[1] - 275 * ex[1] - 195 * ey[1]]], np.float32)
     tile = cv2.warpAffine(picture, Mt, (TW, TH), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderValue=(40, 40, 40))
     hole = cv2.warpAffine(empty.astype(np.uint8), Mt, (TW, TH), flags=cv2.INTER_NEAREST | cv2.WARP_INVERSE_MAP, borderValue=1)
-    if (u, v) not in shot_cells and (hole[diamond] > 0).mean() > 0.003:
+    if (u, v) not in shot_cells and (hole[diamond] > 0).mean() > 0.02:
         continue
+    specks = (hole > 0) & diamond
+    if (u, v) not in shot_cells and specks.any():          # a few pixels no shot shows: continued from around them
+        tile = cv2.inpaint(tile, specks.astype(np.uint8), 5, cv2.INPAINT_TELEA); hole[:] = 0
     out = np.dstack([tile, (diamond & (hole == 0)).astype(np.uint8) * 255])
     cv2.imwrite(f'{NAME}_tiles/t_{u}_{v}.png', out); cut[(u, v)] = out
 spot = {k: ((k[0] - k[1]) * 275, -(k[0] + k[1]) * 195) for k in cut}
