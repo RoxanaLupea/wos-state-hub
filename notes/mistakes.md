@@ -230,3 +230,6 @@ Mistakes: 50
 
 - 17 Dec: told her the SH shard rewards were checked, from renders whose data had no generation dates, so the shards never moved with the generation (season 16 showed 3 heroes where the site shows 5).
 - 17 Dec: added the academies into the season prep ranking without her asking (she asked only to record them).
+- 17 Dec 15:00-15:18 (lakes): changed the lake pieces round after round by guessing (cracks, white lip, snow rim,
+  thresholds) without comparing to her game screenshots; then threw away unpublished changes without telling her what
+  they were first. Rule: list what a change is before making or dropping it, and check pieces against the game.
