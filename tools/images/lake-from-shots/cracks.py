@@ -27,7 +27,7 @@ for lake in sys.argv[1:]:
     # plates: big, bigger in wide ice
     ys, xs = np.where(ice & (d > 18)); seeds = []
     for i in rng.permutation(len(ys))[:80000]:
-        y, x = ys[i], xs[i]; r = np.clip(half[y, x] * 2.2, 220, 760)     # narrow arms get smaller plates, so lines cross them
+        y, x = ys[i], xs[i]; r = np.clip(half[y, x] * 2.63, 263, 908)     # narrow arms get smaller plates, so lines cross them
         if all((y - sy) ** 2 + (x - sx) ** 2 > (r * 0.85) ** 2 for sy, sx in seeds):
             seeds.append((y, x))
     mark = np.zeros((H, W), np.uint8); seed_img = np.ones((H, W), np.uint8)
