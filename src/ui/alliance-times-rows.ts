@@ -65,6 +65,11 @@ function lineIcon(path: string, width = 2.4): string {
     `<path d="${path}" fill="none" stroke="url(#${id})" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
+// The eye, drawn as the site's line icons: something to look at without changing it.
+export function eyeIcon(): string {
+  return lineIcon(EYE, 2);
+}
+
 // The clock with a plus: adding a time (Roxanne, 28 Nov: "Put the time thing").
 const CLOCK_ADD = '<svg class="edit-icon" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="times-add-colour" x1="0" y1="0" x2="1" y2="1">' +
   '<stop offset="0" style="stop-color: var(--event-color)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs>' +

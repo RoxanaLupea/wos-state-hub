@@ -268,6 +268,9 @@ export interface SeasonTableOptions {
   // The season as lines (SeasonLines) beside it: first while planning, last otherwise.
   showsLines?: boolean;
   linesFirst?: boolean;
+  // The season table drawn as the lines instead of each cell's reward and alliance (her, 17 Dec 02:59: a switch "between
+  // the alliance and rewards to the bar view", when not editing).
+  asBars?: boolean;
   seasonNumber: number;
   seasonStart: number;
   // This season's holders only.
@@ -332,14 +335,15 @@ export function seasonTable(options: SeasonTableOptions): string {
     `<small>${weekdayAndDate(shortDayText(battleDayOf(options.seasonStart, phase)))}</small></button></th>`).join('');
 
   const cell = (fort: string, phase: number) => seasonCell(options, held, fort, phase);
+  const bars = options.asBars ? new SeasonLines(options.assignments) : null;
   const row = (fort: string) =>
     `<tr><th class="fort-row-name">${escapeForPage((isStronghold(fort) ? 'SH ' : 'Fort ') + fort.replace(/^\D+/, ''))}</th>` +
-    phases.map(phase => cell(fort, phase)).join('') + '</tr>';
+    (bars ? bars.cellsOf(fort) : phases.map(phase => cell(fort, phase)).join('')) + '</tr>';
   // The purple line of the Phase page, across the whole table.
   const line = `<tr class="fort-grid-line"><td colspan="${FORT_PHASES + 1}"><hr class="fort-spots-line"></td></tr>`;
 
   const lastBattleDay = battleDayOf(options.seasonStart, FORT_PHASES);
-  return '<section class="fort-board fort-season">' +
+  return `<section class="fort-board fort-season${bars ? ' as-bars' : ''}">` +
     // The Season tab names the season, so no title row: the dates and Edit, and a swipe changes the season, as on
     // Phase (Roxanne, 10 Dec: "We're displaying the season at the top, so no need for the season thingy").
     '<div class="fort-season-head">' +
@@ -459,9 +463,11 @@ function totalsPanelOf(kind: string, corner: string, built: Matrix, order: strin
 // On a phone, under the season, the same panels as beside it on a computer (her, 17 Dec 00:30: "I need to see these on
 // the phone too ... the phone is just like stuck in the version we had 1 million years ago"): the Fort and SH totals,
 // the SvS prep points and the lines.
-export function phoneSeasonPanels(assignments: FortAssignment[], seasonStart: number, prepRanking: string, linesFirst: boolean): string {
+export function phoneSeasonPanels(assignments: FortAssignment[], seasonStart: number, prepRanking: string, linesFirst: boolean,
+  showsLines = true): string {
   const seasonLines = new SeasonLines(assignments);
-  const lines = seasonLines.markup() + seasonLines.countsMarkup();
+  // A planner's lines only while editing; not editing, the switch draws the season itself as lines (her, 17 Dec 02:59).
+  const lines = showsLines ? seasonLines.markup() + seasonLines.countsMarkup() : '';
   // While planning the lines come first, as beside the season on a computer.
   return '<div class="fp-side totals phone-totals">' + (linesFirst ? lines : '') +
     totalsPanelOf('purple', 'Fort', buildMatrix(assignments, seasonStart, false), [], false) +
@@ -497,11 +503,12 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
   // under a line, with a plain row of phases above (Roxanne, 9 Dec: "forts and strongholds in the same table without
   // the solid header, just a simple table"; "we need to be able to plan for the entire season, and having all the
   // forts in the same table and seeing all of them is important").
+  const bars = options.asBars ? new SeasonLines(options.assignments) : null;
   const rowsOf = (buildings: string[]) => buildings.map(fort =>
     `<tr><th class="fort-row-name">${(isStronghold(fort) ? 'SH' : 'F') + fort.replace(/^\D+/, '')}</th>` +
-    phases.map(phase => seasonCell(options, held, fort, phase)).join('') + '</tr>').join('');
+    (bars ? bars.cellsOf(fort) : phases.map(phase => seasonCell(options, held, fort, phase)).join('')) + '</tr>').join('');
   const distribution = '<div class="fp-side distribution">' + paintPalette(options.editing) +
-    '<section class="fp season-whole"><table class="fort-grid"><colgroup><col class="fp-name-column">' +
+    `<section class="fp season-whole${bars ? ' as-bars' : ''}"><table class="fort-grid"><colgroup><col class="fp-name-column">` +
     '<col>'.repeat(FORT_PHASES) + `</colgroup><thead><tr><th class="fp-corner"></th>${headings}</tr></thead>` +
     `<tbody>${rowsOf(FORT_NAMES.filter(fort => !isStronghold(fort)))}</tbody>` +
     `<tbody class="fp-strongholds">${rowsOf(FORT_NAMES.filter(isStronghold))}</tbody></table></section></div>`;
@@ -612,11 +619,17 @@ export class SeasonLines {
     return `<span class="sl-bar${alliance ? '' : ' other'}"${colour}>${escapeForPage(alliance?.tag ?? holder)}</span>`;
   }
 
+  // One building's cells: a cell for each run of phases one holder keeps, as wide as the run.
+  cellsOf(fort: string): string {
+    const line = this.lines.find(one => one.fort === fort);
+    return line ? line.runs().map(run => `<td colspan="${run.span}">${this.bar(run.holder)}</td>`).join('') : '';
+  }
+
   markup(): string {
     const head = Array.from({ length: FORT_PHASES }, (_, index) => `<th>${index + 1}</th>`).join('');
     const row = (line: FortLine) => `<tr${isStronghold(line.fort) ? ' class="sl-sh"' : ''}>` +
       `<th class="sl-name">${(isStronghold(line.fort) ? 'SH' : 'F') + line.fort.replace(/^\D+/, '')}</th>` +
-      line.runs().map(run => `<td colspan="${run.span}">${this.bar(run.holder)}</td>`).join('') + '</tr>';
+      this.cellsOf(line.fort) + '</tr>';
     return '<section class="fp season-lines"><table class="sl-table"><colgroup><col class="sl-name-column">' +
       '<col>'.repeat(FORT_PHASES) + `</colgroup><thead><tr><th class="sl-name"></th>${head}</tr></thead>` +
       `<tbody>${this.lines.map(row).join('')}</tbody></table></section>`;
