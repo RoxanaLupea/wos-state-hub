@@ -777,6 +777,11 @@
 .fort-grid tr > th + td:has(> .sl-bar) { border-left: none; }
 .as-bars .fort-grid .sl-bar { height: 1.75rem; line-height: 1.75rem; font-size: 0.8125rem; }
 /* Before Edit: the shared drafts to look at, the switch, Edit (her, 17 Dec 03:01). */
-.fp-season-tools { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+/* Beside Edit, at the row's end, the switch small (her, 17 Dec 03:16). */
+.fp-season-tools { display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; flex-wrap: wrap; margin-left: auto; }
+.fp-season-tools.fp-season-tools > .edit-button { margin-left: 0; }
+.fp-season-tools.fp-season-tools .fp-season-pick { flex: none; height: 1.75rem; min-height: 0; padding: 0.125rem; }
+.fp-season-tools.fp-season-tools .fp-season-pick > button { height: 100%; min-height: 0; padding: 0 0.625rem; font-size: 0.6875rem;
+  letter-spacing: 0.05em; }
 .fp-draft-view[aria-pressed="true"] .words { color: var(--event-mark); }
 .fp-draft-view .line-icon { width: 1.125rem; height: 1.125rem; }
