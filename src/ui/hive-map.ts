@@ -9,7 +9,7 @@ import { bannerStyle, choiceChip } from './fortress.ts';
 import { CANCEL_ICON, REMOVE_ICON, SAVE_ICON } from './data-table.ts';
 import { type Alliance, allianceGroups } from '../data/alliances.ts';
 import { LakeCracks, type LakePiecePlace } from './lake-cracks.ts';
-import { type MapObject, type State, type Tile, TILE_WIDTH, LakeShape, Block, PICTURES, NO_PICTURE, Building, Territory, NoPorting, City, MapGrid, Mark,
+import { type MapObject, type State, type Tile, type LakeOption, TILE_WIDTH, LakeShape, Block, PICTURES, NO_PICTURE, Building, Territory, NoPorting, City, MapGrid, Mark,
   MARK_STYLES, NOT_NEEDED_STYLE, zoneOf } from './map-objects.ts';
 
 // How wide a tile is on the screen when the map opens, CSS pixels (her screenshot, 16 Dec 14:02).
@@ -534,34 +534,37 @@ function objectBarMarkup(): string {
     : item.kind === 'lake' ? lakePieceChoices(item) : '';
   return `<div class="hm-object-bar" data-for="${escapeForPage(item.id)}"><div class="hm-object-row">${chip}${number}${onTop}${bin}</div>${list}</div>`;
 }
-// The whole lake as drawn: water tiles of every map, with the corners turned to land by hand.
+// The whole lake as drawn: water tiles of every map, with the corners turned to land by hand and the pieces picked by
+// hand (kept for this visit until her table for them exists).
+const lakePicks = new Map<string, string>();
 function lakeShape(): LakeShape {
-  return new LakeShape((placed ?? []).filter(one => one.kind === 'lake').map(one => ({ x: one.x, y: one.y })), landCorners);
+  return new LakeShape((placed ?? []).filter(one => one.kind === 'lake').map(one => ({ x: one.x, y: one.y })), landCorners, lakePicks);
 }
-// A selected water tile offers the pieces that fit it, the one shown marked, and Auto (her, 17 Dec 15:00: "only those
-// that fit ... selecting one item that fits would make the others adjust"): a piece sets the tile's corners, and the
-// tiles sharing them follow.
+// A selected water tile offers only what can really go there (her, 17 Dec 19:57): LakeShape.optionsAt keeps the
+// pieces with which every joint around still meets. Each choice shows its own piece, the one shown now marked; Auto
+// gives the tile back to the rule.
+let lakeOptions: LakeOption[] = [];
 function lakePieceChoices(item: PlacedElement): string {
-  const shape = lakeShape();
-  const shown = shape.pieceAt(item.x, item.y);
-  const corners = LakeShape.cornersOf(item.x, item.y);
-  const byHand = corners.some(one => landCorners.some(land => land.x === one.x && land.y === one.y));
-  const pieces = shape.fittingAt(item.x, item.y).map(code =>
-    `<button type="button" class="hm-lake-piece${code === shown ? ' held' : ''}" data-hm-action="lake-piece" data-piece="${code}" aria-label="Piece">` +
-    `<img src="${imageUrl(`map/lake/${code}`)}" alt=""></button>`).join('');
-  return `<div class="hm-object-list hm-lake-pieces">${pieces}<button type="button" class="fort-choice hm-lake-auto${byHand ? '' : ' held'}" data-hm-action="lake-auto">Auto</button></div>`;
+  lakeOptions = lakeShape().optionsAt(item.x, item.y);
+  // each choice shows the very piece the map will draw on this tile
+  const choices = lakeOptions.map((option, index) =>
+    `<button type="button" class="hm-lake-piece${option.isShown ? ' held' : ''}" data-hm-action="lake-option" data-option="${index}" aria-label="Piece">` +
+    `<img src="${imageUrl(`map/lake/v2/${option.piece}`)}" alt=""></button>`).join('');
+  const byHand = lakePicks.has(`${item.x},${item.y}`) || LakeShape.cornersOf(item.x, item.y).some(one => landCorners.some(land => land.x === one.x && land.y === one.y));
+  return `<div class="hm-object-list hm-lake-pieces">${choices}<button type="button" class="fort-choice hm-lake-auto${byHand ? '' : ' held'}" data-hm-action="lake-auto">Auto</button></div>`;
 }
-// Gives a water tile the piece chosen: its corners that can be ice become ice or land as the piece shows them.
-function setLakePiece(item: PlacedElement, code: string | null): void {
+// A choice made: its corners to land (saved, lake_corners), its piece kept; Auto: the tile's corners and piece back to the rule.
+function setLakeOption(item: PlacedElement, option: LakeOption | null): void {
   if (!hooks) return;
-  const shape = lakeShape();
-  const ice = code === null ? null : code === 'puddle' ? [false, false, false, false] : code.split('').map(bit => bit === '1');
-  const toLand: Corner[] = [], toAuto: Corner[] = [];
-  LakeShape.cornersOf(item.x, item.y).forEach((corner, bit) => {
-    const isLand = landCorners.some(one => one.x === corner.x && one.y === corner.y);
-    if (ice && !ice[bit] && shape.canBeIce(corner.x, corner.y) && !isLand) toLand.push(corner);
-    if ((!ice || ice[bit]) && isLand) toAuto.push(corner);
-  });
+  const corners = LakeShape.cornersOf(item.x, item.y), key = `${item.x},${item.y}`;
+  const wanted = option ? option.land : [];
+  const isLand = (c: Corner) => landCorners.some(one => one.x === c.x && one.y === c.y);
+  const toLand = wanted.filter(c => !isLand(c));
+  const toAuto = corners.filter(c => isLand(c) && !wanted.some(w => w.x === c.x && w.y === c.y));
+  if (option) {
+    lakePicks.set(key, option.piece);
+    for (const one of option.neighbours) lakePicks.set(`${one.x},${one.y}`, one.piece);   // as the choice showed them
+  } else lakePicks.delete(key);
   const state = hooks.stateNumber;
   Promise.all([addLakeCorners(state, toLand), removeLakeCorners(state, toAuto)]).then(() => {
     landCorners = [...landCorners.filter(one => !toAuto.some(gone => gone.x === one.x && gone.y === one.y)), ...toLand];
@@ -1309,9 +1312,10 @@ function watchClicks(): void {
         .catch(error => { problem = `Not saved: ${(error as Error).message}`; }).finally(() => redraw());
       return;
     }
-    if (action === 'lake-piece' || action === 'lake-auto') {
+    if (action === 'lake-option' || action === 'lake-auto') {
       const item = placed?.find(one => one.id === selectedId);
-      if (item) setLakePiece(item, action === 'lake-auto' ? null : target.closest<HTMLElement>('[data-piece]')?.dataset.piece ?? null);
+      const option = lakeOptions[Number(target.closest<HTMLElement>('[data-option]')?.dataset.option)];
+      if (item) setLakeOption(item, action === 'lake-auto' ? null : option ?? null);
       return;
     }
     if (action === 'remove') {

@@ -237,13 +237,16 @@ export class Block extends MapObject {
 // corners top, right, bottom, left (1 = ice). Each has an open-ice mask (open-<name>), where the lake surface with its
 // cracks shows (lakeSurface in hive-map.ts).
 export interface LakePiece { x: number; y: number; file: string; }
+// One choice for a lake tile: its piece, which of its corners become land, and how it and its 8 neighbours would look.
+export interface LakeOption { piece: string; land: Tile[]; neighbours: (Tile & { piece: string })[]; around: LakePiece[]; isShown: boolean; }
 export class LakeShape {
   private readonly lake: Set<string>;
   private readonly land: Set<string>;
   // land: corners turned to land by hand (lake_corners), where the game has more land than the rule gives.
-  constructor(tiles: Tile[], land: Tile[] = []) {
+  // byHand: a tile's piece picked by hand ("x,y" -> piece name), where the game uses another of the shapes that fit.
+  constructor(private readonly tiles: Tile[], private readonly landCorners: Tile[] = [], private readonly byHand = new Map<string, string>()) {
     this.lake = new Set(tiles.map(one => `${one.x},${one.y}`));
-    this.land = new Set(land.map(one => `${one.x},${one.y}`));
+    this.land = new Set(landCorners.map(one => `${one.x},${one.y}`));
   }
   private has(x: number, y: number): boolean { return this.lake.has(`${x},${y}`); }
   // Corner x,y is the bottom point of tile x,y. It can be ice when all 4 tiles touching it are lake tiles.
@@ -286,7 +289,9 @@ export class LakeShape {
     for (const key of Array.from(this.lake)) {
       const [x, y] = key.split(',').map(Number);
       const code = this.pieceAt(x, y);
-      const fits = code && code !== 'puddle' ? LakePieceSet.withCorners(code) : [];
+      let fits = code && code !== 'puddle' ? LakePieceSet.withCorners(code) : [];
+      const picked = fits.find(one => one.name === this.byHand.get(key));
+      if (picked) fits = [picked];                                 // picked by hand: stays
       if (fits.length) { options.set(key, fits); chosen.set(key, fits[0]); }
     }
     const misfit = (x: number, y: number, piece: LakePieceFacts) => LAKE_EDGES.reduce((sum, [edge, dx, dy, theirs]) => {
@@ -316,6 +321,62 @@ export class LakeShape {
       return { x, y, file: `map/lake/v2/${piece.name}` };
     });
   }
+  // What a lake tile may show instead (the picker, her 17 Dec 19:57): every piece that could go on it - the game's
+  // other shapes for its corners, and its corners turned to land - kept only when, with the tiles around it
+  // re-chosen, every joint in the tile and its 8 neighbours still meets and no tile there is left without a piece.
+  // The one shown now comes first.
+  optionsAt(x: number, y: number): LakeOption[] {
+    if (!this.has(x, y)) return [];
+    const key = `${x},${y}`, corners = LakeShape.cornersOf(x, y);
+    const notMine = this.landCorners.filter(one => !corners.some(c => c.x === one.x && c.y === one.y));
+    const before = this.chosenPieces(), now = before.get(key)?.name;
+    // the centre, then the tiles sharing a side with it, then the diagonal ones
+    const around: Tile[] = [{ x, y }, { x: x + 1, y }, { x, y: y - 1 }, { x: x - 1, y }, { x, y: y + 1 },
+      { x: x + 1, y: y + 1 }, { x: x + 1, y: y - 1 }, { x: x - 1, y: y - 1 }, { x: x - 1, y: y + 1 }];
+    const inside = new Set(around.map(t => `${t.x},${t.y}`));
+    const possible = corners.map(one => this.canBeIce(one.x, one.y));
+    const landNow = corners.reduce((m, c, bit) => m | (this.land.has(`${c.x},${c.y}`) ? 8 >> bit : 0), 0);
+    const found: LakeOption[] = [], seen = new Set<string>();
+    for (let mask = 0; mask < 16; mask++) {
+      if (corners.some((_, bit) => !possible[bit] && (mask & (8 >> bit)))) continue;
+      const land = [...notMine, ...corners.filter((_, bit) => mask & (8 >> bit))];
+      const trial = new LakeShape(this.tiles, land);
+      const code = trial.pieceAt(x, y);
+      if (!code || code === 'puddle') continue;                    // a water tile here always shows ice
+      for (const piece of LakePieceSet.withCorners(code)) {
+        const placed = new Map<string, LakePieceFacts>([[key, piece]]);
+        const facing = (t: Tile, dx: number, dy: number) => {
+          const k = `${t.x + dx},${t.y + dy}`;
+          return inside.has(k) ? placed.get(k) : before.get(k);
+        };
+        const fitsAll = (t: Tile, one: LakePieceFacts, strict: boolean) => LAKE_EDGES.every(([side, dx, dy]) => {
+          const k = `${t.x + dx},${t.y + dy}`;
+          if (!strict && inside.has(k) && !placed.has(k)) return true; // not chosen yet: checked at the end
+          return LakePieceSet.meets(one, side, facing(t, dx, dy));
+        });
+        // each tile around takes the first of its pieces that meets what is already there (its own first)
+        let fine = true;
+        for (const t of around.slice(1)) {
+          const k = `${t.x},${t.y}`, code2 = trial.pieceAt(t.x, t.y);
+          if (!code2 || code2 === 'puddle') { if (before.has(k)) fine = false; continue; }  // never ice lost to a puddle
+          const own = this.byHand.get(k) ?? before.get(k)?.name;
+          const choices = LakePieceSet.withCorners(code2).sort((a, b) => Number(b.name === own) - Number(a.name === own));
+          const pick = choices.find(one => fitsAll(t, one, false));
+          if (!pick) { fine = false; break; }
+          placed.set(k, pick);
+        }
+        if (!fine || !around.every(t => !placed.has(`${t.x},${t.y}`) || fitsAll(t, placed.get(`${t.x},${t.y}`)!, true))) continue;
+        const look = around.map(t => placed.get(`${t.x},${t.y}`)?.name ?? '-').join('|');
+        if (seen.has(look)) continue;
+        seen.add(look);
+        found.push({ piece: piece.name, land: corners.filter((_, bit) => mask & (8 >> bit)),
+          neighbours: around.slice(1).filter(t => placed.has(`${t.x},${t.y}`)).map(t => ({ ...t, piece: placed.get(`${t.x},${t.y}`)!.name })),
+          around: around.filter(t => placed.has(`${t.x},${t.y}`)).map(t => ({ ...t, file: `map/lake/v2/${placed.get(`${t.x},${t.y}`)!.name}` })),
+          isShown: piece.name === now && mask === landNow });
+      }
+    }
+    return found.sort((a, b) => Number(b.isShown) - Number(a.isShown));
+  }
   // Water with no ice corner yet (1-3 tiles, a line one tile wide): drawn as one puddle that follows the tiles, so
   // placed water always shows (her, 17 Dec 18:34).
   puddleTiles(): Tile[] {
@@ -326,16 +387,24 @@ export class LakeShape {
 
 // The game's lake pieces, cut from her screenshots (tools/images/lake-from-shots, export_lake_pieces.py): each
 // piece's corners, how often the game showed it, and along each edge where its ice touches (48 spots, 1 = ice).
-export interface LakePieceFacts { name: string; corners: string; copies: number; edgeBits: Record<string, Uint8Array>; }
+export interface LakePieceFacts { name: string; corners: string; copies: number; edgeBits: Record<string, Uint8Array>;
+  fits: Record<string, Set<string>>; open: Set<string>;
+}
 // Each edge of a tile, the neighbour across it (dx, dy) and that neighbour's same edge, walked the same way.
 const LAKE_EDGES: [string, number, number, string][] = [['TR', 1, 0, 'LB'], ['RB', 0, -1, 'TL'], ['BL', -1, 0, 'RT'], ['LT', 0, 1, 'BR']];
 export class LakePieceSet {
-  private static readonly all: LakePieceFacts[] = (LAKE_PIECES as { name: string; corners: string; copies: number; edges: Record<string, string> }[])
-    .map(one => ({ name: one.name, corners: one.corners, copies: one.copies,
+  private static readonly all: LakePieceFacts[] = (LAKE_PIECES as { name: string; corners: string; copies: number; edges: Record<string, string>;
+    fits: Record<string, string[]>; open: string[] }[])
+    .map(one => ({ name: one.name, corners: one.corners, copies: one.copies, open: new Set(one.open),
+      fits: Object.fromEntries(Object.entries(one.fits).map(([side, names]) => [side, new Set(names)])),
       edgeBits: Object.fromEntries(Object.entries(one.edges).map(([edge, bits]) => [edge, Uint8Array.from(bits, bit => (bit === '1' ? 1 : 0))])) }));
   // The pieces with these corners, the one the game shows most first.
   static withCorners(code: string): LakePieceFacts[] {
     return LakePieceSet.all.filter(one => one.corners === code).sort((a, b) => b.copies - a.copies);
+  }
+  // From the table made with the pieces: piece meets what faces its side (nothing: no lake piece there).
+  static meets(piece: LakePieceFacts, side: string, facing: LakePieceFacts | undefined): boolean {
+    return facing ? piece.fits[side].has(facing.name) : piece.open.has(side);
   }
   // How many of the 48 spots along an edge disagree (no neighbour piece: it has no ice there).
   static difference(mine: Uint8Array, theirs: Uint8Array | null): number {

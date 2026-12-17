@@ -183,7 +183,8 @@ export class LakeCracks {
       const core = Math.min(Math.max(1 - (toCrack[i] - halfWidth) / Math.max(1.1 * K, 0.6), 0), 1) * Math.min(Math.max((crisp - 0.45) / 0.4, 0), 1) * 0.8;
       const lineColour = [0, 1, 2].map(c => LINE[c] + (BRIGHT[c] - LINE[c]) * crisp * crisp);
       for (let c = 0; c < 3; c++) o[i * 4 + c] = Math.round(Math.min(255, (colour[c] * shadow) * (1 - core) + lineColour[c] * core));
-      o[i * 4 + 3] = Math.round(255 * inside);
+      // never outside the pieces themselves: the picture is cut to their exact outline
+      o[i * 4 + 3] = Math.round(255 * inside * (pixels[i * 4 + 3] / 255));
     }
     pen.putImageData(out, 0, 0);
     return canvas.toDataURL('image/png');
