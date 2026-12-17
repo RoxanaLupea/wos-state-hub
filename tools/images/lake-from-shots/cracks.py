@@ -44,14 +44,16 @@ for lake in sys.argv[1:]:
     dist = cv2.distanceTransform((~edge).astype(np.uint8), cv2.DIST_L2, 5)
     # along each line: thickness 1.4-4 px (half), and how crisp it is; both change smoothly along the line
     halfw = 1.4 + 2.6 * np.clip(smooth_noise((H, W), 45, 3) * 0.5 + 0.5, 0, 1)
-    crisp = np.clip(smooth_noise((H, W), 90, 4) * 0.45 + 0.55, 0.05, 1.0) * np.clip(half / 260, 0.55, 1.0)
+    crisp = np.clip(smooth_noise((H, W), 90, 4) * 0.6 + 0.45, 0.0, 1.0) * np.clip(half / 260, 0.55, 1.0)
     core = np.clip(1 - (dist - halfw) / 1.3, 0, 1) * crisp
     glow = np.exp(-dist / 12.0) * crisp                         # fades over ~40 px, as measured
     line_colour = CENTRE[None, None] + (BRIGHT - CENTRE)[None, None] * (crisp[..., None] ** 2)
     # broad soft light and shade over the ice: 2% darker to 10% lighter, as measured
-    shade = 1.024 + 0.04 * smooth_noise((H, W), 140, 5)
-    surface = PLAIN * shade[..., None]
-    surface = surface + (np.array(style['profile'][12], np.float32) - PLAIN) * glow[..., None] * 2.6
+    # no broad light and shade: those were cloud shadows passing over the map, not the ice
+    surface = np.broadcast_to(PLAIN, (H, W, 3)).astype(np.float32)
+    # beside the lines: the turquoise measured on her screenshot (greener than the plain ice), fading out
+    TURQ = np.array(style['turquoise'], np.float32)
+    surface = surface + (TURQ - PLAIN)[None, None] * np.clip(glow * 1.6, 0, 1)[..., None]
     surface = surface * (1 - core[..., None]) + line_colour * core[..., None]
     inside = np.clip((d - 26) / 20, 0, 1)[..., None]            # the pieces' own shore stays exactly as it is
     out = built * (1 - inside) + surface * inside
