@@ -1731,8 +1731,9 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
       redraw();
     }).catch(() => undefined);
     watchLive(given.stateNumber);
-    watchPeople(given.stateNumber);
   }
+  // the person may not be known yet when the page first draws (the sign-in still loading): tried on every draw
+  watchPeople(given.stateNumber);
   if (!cities) return '<div class="work-page hive-page"><p class="empty">Reading the state\'s cities.</p></div>';
   const byTag = new Map<string, MapCity[]>();
   // Tags as the game writes them: DVL and dvl are two alliances.
