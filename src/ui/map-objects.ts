@@ -234,19 +234,43 @@ export class Block extends MapObject {
 export interface LakePiece { x: number; y: number; file: string; }
 export class LakeShape {
   private readonly lake: Set<string>;
-  constructor(tiles: Tile[]) { this.lake = new Set(tiles.map(one => `${one.x},${one.y}`)); }
+  private readonly land: Set<string>;
+  // land: corners turned to land by hand (lake_corners), where the game has more land than the rule gives.
+  constructor(tiles: Tile[], land: Tile[] = []) {
+    this.lake = new Set(tiles.map(one => `${one.x},${one.y}`));
+    this.land = new Set(land.map(one => `${one.x},${one.y}`));
+  }
   private has(x: number, y: number): boolean { return this.lake.has(`${x},${y}`); }
-  // Corner x,y is the bottom point of tile x,y.
-  private iceAt(x: number, y: number): boolean {
+  // Corner x,y is the bottom point of tile x,y. It can be ice when all 4 tiles touching it are lake tiles.
+  canBeIce(x: number, y: number): boolean {
     return this.has(x - 1, y - 1) && this.has(x, y - 1) && this.has(x - 1, y) && this.has(x, y);
+  }
+  private iceAt(x: number, y: number): boolean { return this.canBeIce(x, y) && !this.land.has(`${x},${y}`); }
+  // A tile's 4 corners: top, right, bottom, left.
+  static cornersOf(x: number, y: number): Tile[] {
+    return [{ x: x + 1, y: y + 1 }, { x: x + 1, y }, { x, y }, { x, y: y + 1 }];
+  }
+  private codeOf(ice: boolean[]): string {
+    const code = ice.map(one => (one ? '1' : '0')).join('');
+    // No ice corner (a single tile, a line one tile wide): a small puddle, so placed water always shows (her, 14:48).
+    return code === '0000' ? 'puddle' : code;
   }
   // The piece on one lake tile (only lake tiles have one).
   pieceAt(x: number, y: number): string | null {
     if (!this.has(x, y)) return null;
-    const corners = [this.iceAt(x + 1, y + 1), this.iceAt(x + 1, y), this.iceAt(x, y), this.iceAt(x, y + 1)];
-    const code = corners.map(ice => (ice ? '1' : '0')).join('');
-    // No ice corner (a single tile, a line one tile wide): a small puddle, so placed water always shows (her, 14:48).
-    return code === '0000' ? 'puddle' : code;
+    return this.codeOf(LakeShape.cornersOf(x, y).map(one => this.iceAt(one.x, one.y)));
+  }
+  // The pieces that fit a lake tile (her, 15:00: "only those that fit"): any of its corners that can be ice may be
+  // land instead; none that cannot be ice may be ice. The first is the algorithm's own.
+  fittingAt(x: number, y: number): string[] {
+    if (!this.has(x, y)) return [];
+    const possible = LakeShape.cornersOf(x, y).map(one => this.canBeIce(one.x, one.y));
+    const fitting = new Set<string>([this.codeOf(possible)]);
+    for (let mask = 15; mask >= 0; mask--) {
+      const ice = possible.map((can, bit) => can && !!(mask & (8 >> bit)));
+      fitting.add(this.codeOf(ice));
+    }
+    return Array.from(fitting);
   }
   pieces(): LakePiece[] {
     return Array.from(this.lake).map(key => key.split(',').map(Number))

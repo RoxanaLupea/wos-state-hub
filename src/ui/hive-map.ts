@@ -14,6 +14,7 @@ import { type MapObject, type State, type Tile, TILE_WIDTH, LakeShape, PICTURES,
 // How wide a tile is on the screen when the map opens, CSS pixels (her screenshot, 16 Dec 14:02).
 const OPENING_TILE_PIXELS = 76;
 import { imageUrl } from './event-icon.ts';
+import { type Corner, readLakeCorners, addLakeCorners, removeLakeCorners } from '../data/lake-corners.ts';
 import { type PlacedElement, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt } from '../data/map-elements.ts';
 
 export interface MapCity { id: string; name: string; tag: string; x: number; y: number }
@@ -122,6 +123,8 @@ export interface HiveHooks {
 }
 let hooks: HiveHooks | null = null;
 let placed: PlacedElement[] | null = null;
+// Lake corners turned to land by hand (lake_corners).
+let landCorners: Corner[] = [];
 let placedAsked = false;
 let openCategory = '';
 let chosen: PlaceOption | null = null;
@@ -477,9 +480,45 @@ function objectBarMarkup(): string {
   const base = baseKind(item.kind);
   const number = FORT_COUNTS[base] ? `<label class="hm-object-number">No.<input type="text" inputmode="numeric" maxlength="2" class="hm-fort-number"` +
     ` value="${escapeForPage(item.kind.split(':')[1] ?? '')}" aria-label="Number"></label><span class="hm-bar-line"></span>` : '';
-  const list = pickingFor === item.id ? `<div class="hm-object-list">${allianceChoices('data-hm-alliance', item.allianceId ?? '')}</div>` : '';
+  const list = pickingFor === item.id ? `<div class="hm-object-list">${allianceChoices('data-hm-alliance', item.allianceId ?? '')}</div>`
+    : item.kind === 'lake' ? lakePieceChoices(item) : '';
   return `<div class="hm-object-bar" data-for="${escapeForPage(item.id)}"><div class="hm-object-row">${chip}${number}${onTop}${bin}</div>${list}</div>`;
 }
+// The whole lake as drawn: water tiles of every map, with the corners turned to land by hand.
+function lakeShape(): LakeShape {
+  return new LakeShape((placed ?? []).filter(one => one.kind === 'lake').map(one => ({ x: one.x, y: one.y })), landCorners);
+}
+// A selected water tile offers the pieces that fit it, the one shown marked, and Auto (her, 17 Dec 15:00: "only those
+// that fit ... selecting one item that fits would make the others adjust"): a piece sets the tile's corners, and the
+// tiles sharing them follow.
+function lakePieceChoices(item: PlacedElement): string {
+  const shape = lakeShape();
+  const shown = shape.pieceAt(item.x, item.y);
+  const corners = LakeShape.cornersOf(item.x, item.y);
+  const byHand = corners.some(one => landCorners.some(land => land.x === one.x && land.y === one.y));
+  const pieces = shape.fittingAt(item.x, item.y).map(code =>
+    `<button type="button" class="hm-lake-piece${code === shown ? ' held' : ''}" data-hm-action="lake-piece" data-piece="${code}" aria-label="Piece">` +
+    `<img src="${imageUrl(`map/lake/${code}`)}" alt=""></button>`).join('');
+  return `<div class="hm-object-list hm-lake-pieces">${pieces}<button type="button" class="fort-choice hm-lake-auto${byHand ? '' : ' held'}" data-hm-action="lake-auto">Auto</button></div>`;
+}
+// Gives a water tile the piece chosen: its corners that can be ice become ice or land as the piece shows them.
+function setLakePiece(item: PlacedElement, code: string | null): void {
+  if (!hooks) return;
+  const shape = lakeShape();
+  const ice = code === null ? null : code === 'puddle' ? [false, false, false, false] : code.split('').map(bit => bit === '1');
+  const toLand: Corner[] = [], toAuto: Corner[] = [];
+  LakeShape.cornersOf(item.x, item.y).forEach((corner, bit) => {
+    const isLand = landCorners.some(one => one.x === corner.x && one.y === corner.y);
+    if (ice && !ice[bit] && shape.canBeIce(corner.x, corner.y) && !isLand) toLand.push(corner);
+    if ((!ice || ice[bit]) && isLand) toAuto.push(corner);
+  });
+  const state = hooks.stateNumber;
+  Promise.all([addLakeCorners(state, toLand), removeLakeCorners(state, toAuto)]).then(() => {
+    landCorners = [...landCorners.filter(one => !toAuto.some(gone => gone.x === one.x && gone.y === one.y)), ...toLand];
+    problem = '';
+  }).catch(error => { problem = `Not saved: ${(error as Error).message}`; }).finally(() => redraw());
+}
+
 // Under the element's bottom corner, wherever the map has moved it.
 function placeObjectBar(map: SVGSVGElement): void {
   const bar = map.closest('.hm-card')?.querySelector<HTMLElement>('.hm-object-bar');
@@ -720,7 +759,7 @@ let painting: { map: SVGSVGElement; tiles: Map<string, [number, number]>; last?:
 // 17 Dec). Mountains: their tiles as one shape with a soft ragged edge, stand-in colour until her pictures come.
 function obstaclesMarkup(items: PlacedElement[]): string {
   const lakeTiles = items.filter(one => one.kind === 'lake').map(one => ({ x: one.x, y: one.y }));
-  const pieces = new LakeShape(lakeTiles).pieces();
+  const pieces = new LakeShape(lakeTiles, landCorners).pieces();
   const placed = pieces.map(piece => {
     const [middleX, middleY] = at(piece.x + 0.5, piece.y + 0.5);
     const place = `x="${(middleX - HALF_WIDTH).toFixed(3)}" y="${(middleY - HALF_HEIGHT).toFixed(3)}" width="${TILE_WIDTH}" height="1" preserveAspectRatio="none"`;
@@ -1186,6 +1225,11 @@ function watchClicks(): void {
         .catch(error => { problem = `Not saved: ${(error as Error).message}`; }).finally(() => redraw());
       return;
     }
+    if (action === 'lake-piece' || action === 'lake-auto') {
+      const item = placed?.find(one => one.id === selectedId);
+      if (item) setLakePiece(item, action === 'lake-auto' ? null : target.closest<HTMLElement>('[data-piece]')?.dataset.piece ?? null);
+      return;
+    }
     if (action === 'remove') {
       // The first tap asks, the second removes, as everywhere on the site.
       if (!removeAsking) { removeAsking = true; redraw(); return; }
@@ -1249,6 +1293,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   if (!placedAsked) {
     placedAsked = true;
     readMapElements(given.stateNumber).then(rows => { placed = rows; redraw(); }).catch(() => { placedAsked = false; });
+    readLakeCorners(given.stateNumber).then(rows => { landCorners = rows; redraw(); }).catch(() => undefined);
   }
   if (!cities) return '<div class="work-page hive-page"><p class="empty">Reading the state\'s cities.</p></div>';
   const byTag = new Map<string, MapCity[]>();
