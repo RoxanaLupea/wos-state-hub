@@ -991,14 +991,24 @@ function lakesOf<T extends { x: number; y: number }>(pieces: T[]): T[][] {
 
 // The game's puddle, rounder and in the middle of its tile (her, 18 Dec 00:05): drawn a little smaller than the tile,
 // the middle of the water (271, 202 of its 550 x 390 picture) on the tile's middle, its corners faded into an oval
-// that lies flat on the ground like the tile.
+// that lies flat on the ground like the tile. Puddles side by side are joined by a channel of the same water, under
+// them (her, 00:09: "connect them"); the colours are the picture's own water and shore.
+const PUDDLE_WATER = 'rgb(111, 149, 179)', PUDDLE_SHORE = 'rgba(143, 148, 162, 0.75)';
 const PUDDLE_MIDDLE = { x: 271 / 550, y: 202 / 390 }, PUDDLE_WIDTH = TILE_WIDTH * 0.855, PUDDLE_HEIGHT = 0.775;
 function puddlesMarkup(tiles: Tile[]): string {
   if (!tiles.length) return '';
   const round = '<defs><radialGradient id="hm-puddle-oval" cx="0.493" cy="0.518" r="0.37"><stop offset="0.8" stop-color="#fff"/>' +
     '<stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="hm-puddle-round" maskContentUnits="objectBoundingBox">' +
     '<rect width="1" height="1" fill="url(#hm-puddle-oval)"/></mask></defs>';
-  return round + tiles.map(tile => {
+  const keys = new Set(tiles.map(one => `${one.x},${one.y}`));
+  const joins = tiles.flatMap(one => [[1, 0], [0, 1]].filter(([dx, dy]) => keys.has(`${one.x + dx},${one.y + dy}`)).map(([dx, dy]) => {
+    const [x1, y1] = at(one.x + 0.5, one.y + 0.5), [x2, y2] = at(one.x + dx + 0.5, one.y + dy + 0.5);
+    return `x1="${x1.toFixed(3)}" y1="${y1.toFixed(3)}" x2="${x2.toFixed(3)}" y2="${y2.toFixed(3)}"`;
+  }));
+  const channel = joins.length
+    ? `<g stroke-linecap="round">${joins.map(one => `<line ${one} stroke="${PUDDLE_SHORE}" stroke-width="0.46"/>`).join('')}` +
+      `${joins.map(one => `<line ${one} stroke="${PUDDLE_WATER}" stroke-width="0.38"/>`).join('')}</g>` : '';
+  return round + channel + tiles.map(tile => {
     const [middleX, middleY] = at(tile.x + 0.5, tile.y + 0.5);
     const left = middleX - PUDDLE_MIDDLE.x * PUDDLE_WIDTH, top = middleY - PUDDLE_MIDDLE.y * PUDDLE_HEIGHT;
     return `<image href="${imageUrl('map/lake/puddle')}" x="${left.toFixed(3)}" y="${top.toFixed(3)}" width="${PUDDLE_WIDTH.toFixed(3)}"` +
