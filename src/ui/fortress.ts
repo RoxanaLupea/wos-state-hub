@@ -268,6 +268,8 @@ export interface SeasonTableOptions {
   // The season table drawn as the lines instead of each cell's reward and alliance (her, 17 Dec 02:59: a switch "between
   // the alliance and rewards to the bar view", when not editing).
   asBars?: boolean;
+  // Not editing, a planner's side (her, 17 Dec 03:06): the ranking, the Fort and SH totals, then the forts per phase.
+  rankingFirst?: boolean;
   seasonNumber: number;
   seasonStart: number;
   // This season's holders only.
@@ -461,14 +463,16 @@ function totalsPanelOf(kind: string, corner: string, built: Matrix, order: strin
 // the phone too ... the phone is just like stuck in the version we had 1 million years ago"): the Fort and SH totals,
 // the SvS prep points and the lines.
 export function phoneSeasonPanels(assignments: FortAssignment[], seasonStart: number, prepRanking: string, linesFirst: boolean,
-  showsLines = true): string {
+  showsLines = true, rankingFirst = false): string {
   const seasonLines = new SeasonLines(assignments);
   // A planner's lines only while editing; not editing, the switch draws the season itself as lines (her, 17 Dec 02:59).
   const lines = showsLines ? seasonLines.markup() + seasonLines.countsMarkup() : '';
+  const totals = totalsPanelOf('purple', 'Fort', buildMatrix(assignments, seasonStart, false), [], false) +
+    totalsPanelOf('gold', 'SH', buildMatrix(assignments, seasonStart, true), [], false);
+  // Not editing, a planner's: the ranking, the totals, the forts per phase (her, 17 Dec 03:06), as on a computer.
+  if (rankingFirst) return '<div class="fp-side totals phone-totals">' + prepRanking + totals + seasonLines.countsMarkup() + '</div>';
   // While planning the lines come first, as beside the season on a computer.
-  return '<div class="fp-side totals phone-totals">' + (linesFirst ? lines : '') +
-    totalsPanelOf('purple', 'Fort', buildMatrix(assignments, seasonStart, false), [], false) +
-    totalsPanelOf('gold', 'SH', buildMatrix(assignments, seasonStart, true), [], false) +
+  return '<div class="fp-side totals phone-totals">' + (linesFirst ? lines : '') + totals +
     prepRanking + (linesFirst ? '' : lines) + '</div>';
 }
 
@@ -523,8 +527,9 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
   // last; otherwise the totals, the ranking and the lines (her, 16 Dec 23:57).
   const seasonLines = new SeasonLines(options.assignments);
   const lines = panels && options.showsLines ? seasonLines.markup() + seasonLines.countsMarkup() : '';
-  const side = options.linesFirst
-    ? `${lines}${panels}${options.places ?? ''}${ranking}` : `${panels}${ranking}${options.places ?? ''}${lines}`;
+  const side = options.linesFirst ? `${lines}${panels}${options.places ?? ''}${ranking}`
+    : options.rankingFirst ? `${ranking}${panels}${options.places ?? ''}${panels ? seasonLines.countsMarkup() : ''}`
+      : `${panels}${ranking}${options.places ?? ''}${lines}`;
   const totals = options.places || panels
     ? `<div class="fp-side totals${options.linesFirst && lines ? ' lines-first' : ''}">${side}</div>` : '';
 
