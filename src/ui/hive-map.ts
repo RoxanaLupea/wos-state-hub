@@ -201,7 +201,7 @@ function landmark(x: number, y: number, size: number, most: number, inner: strin
 function landmarkName(x: number, y: number, size: number, most: number, words: string, look = 1): string {
   const [middleX, middleY] = at(x + size / 2, y + size / 2);
   return `<text class="hm-city-name hm-landmark-name" x="${middleX.toFixed(2)}" y="${middleY.toFixed(2)}" dy="0.2em"` +
-    ` style="transform: translateY(calc(${(size / 4).toFixed(2)}px * ${look} * ${growOf(size, most)} - var(--map-unit, 1) * 8px))">${escapeForPage(words)}</text>`;
+    ` style="transform: translateY(calc(${(size / 4).toFixed(2)}px * ${look} * ${growOf(size, most)} - var(--map-unit, 1) * 8px * var(--label-scale)))">${escapeForPage(words)}</text>`;
 }
 // When a fortress, grown, is as big as its ruins, the ruins go (her, 16 Dec 18:58): with the ruins 10 times its width
 // (60 tiles to 6) that is a true width of 17 CSS pixels; the castle's ruins, 16 times, at 8.3 pixels. In map units per
