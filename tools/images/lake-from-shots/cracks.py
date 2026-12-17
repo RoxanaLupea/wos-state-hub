@@ -27,7 +27,7 @@ for lake in sys.argv[1:]:
     # plates: big, bigger in wide ice
     ys, xs = np.where(ice & (d > 18)); seeds = []
     for i in rng.permutation(len(ys))[:80000]:
-        y, x = ys[i], xs[i]; r = np.clip(half[y, x] * 2.6, 260, 900)     # narrow arms get smaller plates, so lines cross them
+        y, x = ys[i], xs[i]; r = np.clip(half[y, x] * 2.2, 220, 760)     # narrow arms get smaller plates, so lines cross them
         if all((y - sy) ** 2 + (x - sx) ** 2 > (r * 0.85) ** 2 for sy, sx in seeds):
             seeds.append((y, x))
     mark = np.zeros((H, W), np.uint8); seed_img = np.ones((H, W), np.uint8)
@@ -46,7 +46,7 @@ for lake in sys.argv[1:]:
     halfw = 0.9 + 1.6 * np.clip(smooth_noise((H, W), 45, 3) * 0.5 + 0.5, 0, 1)   # thin
     crisp = np.clip(smooth_noise((H, W), 90, 4) * 0.6 + 0.45, 0.0, 1.0)
     depth_left = np.clip(crisp, 0.35, 1.0)                     # where a line fades, its depth stays * np.clip(half / 260, 0.55, 1.0)
-    core = np.clip(1 - (dist - halfw) / 1.1, 0, 1) * np.clip((crisp - 0.45) / 0.4, 0, 1)   # white only on some cracks
+    core = np.clip(1 - (dist - halfw) / 1.1, 0, 1) * np.clip((crisp - 0.45) / 0.4, 0, 1) * 0.8   # white only on some cracks
     glow = np.exp(-dist / 12.0) * crisp                         # fades over ~40 px, as measured
     line_colour = CENTRE[None, None] + (BRIGHT - CENTRE)[None, None] * (crisp[..., None] ** 2)
     # broad soft light and shade over the ice: 2% darker to 10% lighter, as measured
