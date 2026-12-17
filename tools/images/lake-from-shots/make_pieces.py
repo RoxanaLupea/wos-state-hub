@@ -118,6 +118,9 @@ for n, g in enumerate(sorted(groups, key=len, reverse=True)):
     bb, gg, rr = [middle[..., i].astype(int) for i in range(3)]
     if (((bb - rr) > 70) & (gg > 160) & (alpha > 0.5)).sum() > 300:
         continue
+    # red from the selection, or black where no screenshot showed the spot: such a piece is not used either
+    if (((rr - bb) > 25) & (alpha > 0.25)).sum() > 50 or (((bb + gg + rr) < 150) & (alpha > 0.25)).sum() > 200:
+        continue
     code = corners_of(water)
     name = f'piece_{n:02d}'
     cv2.imwrite(f'pieces/{name}.png', piece)
