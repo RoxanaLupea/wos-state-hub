@@ -76,26 +76,21 @@ export function fillGeneration(text: string, day: number): string {
     : text.replace(/\{generation(-(\d))?\}/g, (_match, _back, back) => String(generation - Number(back ?? 0)));
 }
 
-// Fortress rewards that are hero shards move on with the state's generation. The
-// catalog writes them for one generation (the fortRewardsGeneration setting); a
-// generation later each shard is the next generation's hero from the same source,
-// Lucky Wheel or events: Fred Shards become Blanchette Shards. Anything else stays.
-let fortRewardsGeneration = 0;
-
-export function setFortRewardsGeneration(generation: number): void {
-  fortRewardsGeneration = Number.isFinite(generation) ? generation : 0;
-}
+// Fortress rewards that are hero shards: the catalog names one hero per shard reward, and the site shows
+// the hero of 2 generations back from the same source instead. The fortRewardsGeneration setting is no longer needed.
+export function setFortRewardsGeneration(_generation: number): void {}
 
 export function heroShardsOnDay(itemId: string, day: number): string {
+  // Her rule: fortress rewards give the heroes of 2 generations back, so every shard reward is that
+  // generation's hero from the same source (Lucky Wheel or events), whatever generation the catalog was written for.
   const match = itemId.match(/^([a-z]+)-shards$/);
   const now = generationOnDay(day);
-  if (!match || !fortRewardsGeneration || now === null || now === fortRewardsGeneration) return itemId;
-  for (const [generation, heroes] of Object.entries(HEROES_BY_GENERATION)) {
-    const source = heroes.luckyWheel.toLowerCase() === match[1] ? 'luckyWheel'
-      : heroes.events.toLowerCase() === match[1] ? 'events' : null;
-    if (!source) continue;
-    const moved = HEROES_BY_GENERATION[Number(generation) + now - fortRewardsGeneration];
-    return moved ? moved[source].toLowerCase() + '-shards' : itemId;
+  if (!match || now === null) return itemId;
+  const paid = HEROES_BY_GENERATION[now - REWARD_GENERATIONS_BACK];
+  if (!paid) return itemId;
+  for (const heroes of Object.values(HEROES_BY_GENERATION)) {
+    if (heroes.luckyWheel.toLowerCase() === match[1]) return paid.luckyWheel.toLowerCase() + '-shards';
+    if (heroes.events.toLowerCase() === match[1]) return paid.events.toLowerCase() + '-shards';
   }
   return itemId;
 }
