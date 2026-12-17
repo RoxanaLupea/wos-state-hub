@@ -2,6 +2,7 @@
 // draws it, a diamond with tile 0,0 at the bottom point and the tiles at the game's angle zoomed in (map-objects.ts). It
 // moves like any map (map-pan-zoom.ts) and opens on the alliance's area: where most of its members' cities are. It
 // shows the current positions from the game data, Sunfire Castle, and the items placed from the panel (map_elements).
+import { PuddleWater } from './puddle-water.ts';
 import './hive-map.css';
 import { escapeForPage } from './escape.ts';
 import { centreMapView, startMapViewAt, zoomMapBy, showWholeMap } from './map-pan-zoom.ts';
@@ -964,7 +965,7 @@ function obstaclesMarkup(items: PlacedElement[]): string {
   const lake = pieces.map(placeOf).map(p => `<image href="${p.file}" x="${p.left.toFixed(3)}" y="${p.top.toFixed(3)}" width="${TILE_WIDTH}" height="1" preserveAspectRatio="none"/>`).join('') +
     // Water too small for ice corners (1-3 tiles, a line one tile wide): the game's puddle on each tile, a shape
     // players know from the first tile (her, 18 Dec 00:03: one tile made "a rectangle instead of a puddle").
-    cracks + puddlesMarkup(shape.puddleTiles());
+    cracks + puddlesMarkup(shape.puddleTiles(), lakeTiles);
   const mountains = items.filter(one => one.kind === 'mountain');
   const mountainPath = mountains.map(one => `M${corners(one.x, one.y, 1)}Z`).join(' ');
   return (lake ? `<g class="hm-obstacle hm-lake">${lake}</g>` : '') +
@@ -991,23 +992,35 @@ function lakesOf<T extends { x: number; y: number }>(pieces: T[]): T[][] {
 
 // The game's puddle, rounder and in the middle of its tile (her, 18 Dec 00:05): drawn a little smaller than the tile,
 // the middle of the water (271, 202 of its 550 x 390 picture) on the tile's middle, its corners faded into an oval
-// that lies flat on the ground like the tile. Puddles side by side are joined by a channel of the same water, under
-// them (her, 00:09: "connect them"); the colours are the picture's own water and shore.
-const PUDDLE_WATER = 'rgb(111, 149, 179)', PUDDLE_SHORE = 'rgba(143, 148, 162, 0.75)';
+// that lies flat on the ground like the tile. Under them, one soft shape of water joins puddles side by side and a
+// puddle to the lake beside it, at the lake's nearest ice (her, 00:09-00:12: "connect them", "in a nicer way").
 const PUDDLE_MIDDLE = { x: 271 / 550, y: 202 / 390 }, PUDDLE_WIDTH = TILE_WIDTH * 0.855, PUDDLE_HEIGHT = 0.775;
-function puddlesMarkup(tiles: Tile[]): string {
+function puddlesMarkup(tiles: Tile[], lakeTiles: Tile[]): string {
   if (!tiles.length) return '';
   const round = '<defs><radialGradient id="hm-puddle-oval" cx="0.493" cy="0.518" r="0.37"><stop offset="0.8" stop-color="#fff"/>' +
     '<stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="hm-puddle-round" maskContentUnits="objectBoundingBox">' +
     '<rect width="1" height="1" fill="url(#hm-puddle-oval)"/></mask></defs>';
-  const keys = new Set(tiles.map(one => `${one.x},${one.y}`));
-  const joins = tiles.flatMap(one => [[1, 0], [0, 1]].filter(([dx, dy]) => keys.has(`${one.x + dx},${one.y + dy}`)).map(([dx, dy]) => {
-    const [x1, y1] = at(one.x + 0.5, one.y + 0.5), [x2, y2] = at(one.x + dx + 0.5, one.y + dy + 0.5);
-    return `x1="${x1.toFixed(3)}" y1="${y1.toFixed(3)}" x2="${x2.toFixed(3)}" y2="${y2.toFixed(3)}"`;
-  }));
-  const channel = joins.length
-    ? `<g stroke-linecap="round">${joins.map(one => `<line ${one} stroke="${PUDDLE_SHORE}" stroke-width="0.46"/>`).join('')}` +
-      `${joins.map(one => `<line ${one} stroke="${PUDDLE_WATER}" stroke-width="0.38"/>`).join('')}</g>` : '';
+  const puddles = new Set(tiles.map(one => `${one.x},${one.y}`));
+  const water = new Set(lakeTiles.map(one => `${one.x},${one.y}`));
+  const middle = (one: Tile) => ({ u: one.x + 0.5, v: one.y + 0.5 });
+  // A corner is the lake's ice where all four tiles around it are water.
+  const isIce = (u: number, v: number) => [[-1, -1], [0, -1], [-1, 0], [0, 0]].every(([dx, dy]) => water.has(`${u + dx},${v + dy}`));
+  const joins: [{ u: number; v: number }, { u: number; v: number }][] = [];
+  for (const one of tiles) {
+    for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) {
+      const key = `${one.x + dx},${one.y + dy}`;
+      if (puddles.has(key)) { if (dx + dy > 0) joins.push([middle(one), { u: one.x + dx + 0.5, v: one.y + dy + 0.5 }]); continue; }
+      if (!water.has(key)) continue;
+      // the lake beside it: to its nearest ice corner
+      const nx = one.x + dx, ny = one.y + dy;
+      const ice = [[nx, ny], [nx + 1, ny], [nx, ny + 1], [nx + 1, ny + 1]].filter(([u, v]) => isIce(u, v))
+        .sort((a, b) => Math.hypot(a[0] - one.x - 0.5, a[1] - one.y - 0.5) - Math.hypot(b[0] - one.x - 0.5, b[1] - one.y - 0.5))[0];
+      joins.push([middle(one), ice ? { u: ice[0], v: ice[1] } : { u: nx + 0.5, v: ny + 0.5 }]);
+    }
+  }
+  const shape = PuddleWater.picture(tiles.map(middle), joins, HALF_WIDTH, HALF_HEIGHT);
+  const channel = shape ? `<image href="${shape.href}" x="${shape.left.toFixed(3)}" y="${shape.top.toFixed(3)}" width="${shape.width.toFixed(3)}"` +
+    ` height="${shape.height.toFixed(3)}" preserveAspectRatio="none"/>` : '';
   return round + channel + tiles.map(tile => {
     const [middleX, middleY] = at(tile.x + 0.5, tile.y + 0.5);
     const left = middleX - PUDDLE_MIDDLE.x * PUDDLE_WIDTH, top = middleY - PUDDLE_MIDDLE.y * PUDDLE_HEIGHT;
