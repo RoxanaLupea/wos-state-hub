@@ -6,10 +6,10 @@
   /* One column of elements, the rest of the width the map (her, 15:45). */
   /* The toolbar and the map are one rectangle (her, 16 Dec 16:41): the toolbar takes the column and the gap beside it,
      so the map keeps its size and place. */
-  .work-page.hive-page { grid-template-columns: calc(var(--column) + var(--gutter)) 1fr; gap: 0; align-items: stretch; }
+  .work-page.hive-page { grid-template-columns: minmax(0, 1fr); gap: 0; align-items: stretch; }
   .work-page.hive-page .hm-elements { order: -1; align-self: stretch; padding: 0.375rem; border-radius: 0.75rem 0 0 0.75rem;
     background: rgba(10, 14, 26, 0.55); border-right: 1px solid rgba(255, 255, 255, 0.06); }
-  .work-page.hive-page .hm-card { border-radius: 0 0.75rem 0.75rem 0; }
+  .work-page.hive-page .hm-card { border-radius: 0.75rem; }
   .work-page.hive-page.controls-right { grid-template-columns: 1fr calc(var(--column) + var(--gutter)); }
   .work-page.hive-page.controls-right .hm-elements { border-radius: 0 0.75rem 0.75rem 0; border-right: 0; border-left: 1px solid rgba(255, 255, 255, 0.06); }
   .work-page.hive-page.controls-right .hm-card { border-radius: 0.75rem 0 0 0.75rem; }
@@ -47,7 +47,7 @@
   .work-page.hive-page > * { min-width: 0; }
   .work-page.hive-page .hm-elements { order: -1; gap: 0.375rem; }
   .hive-page .hm-categories { display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: none; }
-  .hive-page .hm-categories .hm-options, .hive-page .hm-group, .hive-page .hm-flyout { display: contents; }
+
   .hive-page .hm-element, .hive-page .hm-option { flex: none; width: 3.5rem; padding: 0.1875rem; }
   .hive-page .hm-element img, .hive-page .hm-option img { width: 100%; height: 2.25rem; }
   .hive-page .hm-element small, .hive-page .hm-option small { font-size: 0.625rem; }
@@ -268,3 +268,83 @@
   background: transparent; color: var(--text); font: inherit; font-size: 0.8125rem; font-weight: 700; text-align: left; cursor: pointer; }
 .hm-type-back:hover { background: rgba(255, 255, 255, 0.08); }
 .hm-type-back span { font-size: 1rem; line-height: 1; color: var(--text-muted); }
+
+/* The toolbar (her, 17 Dec, as Photoshop's and Figma's): the card holds a strip on top, the tools down the side and the
+   map; on a phone the tools are a bar along the bottom. */
+.hive-page .hm-card { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "strip strip" "rail map"; }
+.hive-page .hm-card > .hm-map { grid-area: map; min-height: 0; }
+.hive-page .hm-card.tools-hidden { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-template-areas: "map"; }
+.hm-card.tools-hidden .hm-strip, .hm-card.tools-hidden .hm-rail { display: none; }
+.hm-card.hand .hm-map { cursor: grab; }
+.hm-strip { grid-area: strip; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 0.625rem; min-height: 2.75rem; padding: 0.25rem 0.625rem;
+  background: rgba(14, 18, 30, 0.94); border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.8125rem; color: var(--text); }
+.hm-strip .hm-switches { position: static; }
+.hm-strip-line { width: 1px; align-self: stretch; margin: 0.375rem 0; background: rgba(255, 255, 255, 0.12); }
+.hm-strip .hm-coordinates { position: static; transform: none; padding: 0; background: none; box-shadow: none; border: 0; gap: 0.375rem; font-size: 0.75rem; font-weight: 700; }
+.hm-strip .hm-coordinates input, .hm-strip .hm-placer-tile input { width: 2.25rem; height: 1.125rem; padding: 0; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 0; background: transparent; color: var(--text); font: inherit; font-size: 0.75rem; text-align: center; font-variant-numeric: tabular-nums; }
+.hm-strip .hm-coordinates input:focus, .hm-strip .hm-placer-tile input:focus { outline: none; border-bottom-color: var(--section); }
+.hm-strip .hm-problem { font-size: 0.75rem; }
+/* What is being placed: its picture, its name, its alliance, X and Y, the cross and the tick with their keys. */
+.hm-placing { display: flex; align-items: center; gap: 0.5rem; }
+.hm-placing > img, .hm-placing > .hm-tile-picture { width: auto; height: 1.625rem; object-fit: contain; }
+.hm-placing-name { font-weight: 700; white-space: nowrap; }
+.hm-strip-alliance { display: inline-flex; align-items: center; gap: 0.1875rem; min-width: 0; padding: 0.125rem 0.5rem; font-size: 0.75rem; }
+.hm-strip .hm-placer { flex-direction: row; align-items: center; gap: 0.625rem; padding: 0; }
+.hm-strip .hm-placer-tile { gap: 0.5rem; font-size: 0.75rem; }
+.hm-strip .hm-placer-actions { align-items: center; gap: 0.25rem; }
+.hm-hint { margin-right: 0.375rem; padding: 0 0.3125rem; border-radius: 0.25rem; background: rgba(255, 255, 255, 0.1); font: inherit; font-size: 0.625rem;
+  font-weight: 600; line-height: 1.4; color: var(--text-muted); }
+.hm-strip-end { margin-left: auto; display: flex; align-items: center; gap: 0.125rem; color: var(--text-muted); }
+.hm-strip-button { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: 0.5rem; background: none;
+  color: var(--text); font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; }
+.hm-strip-button:hover, .hm-strip-button.on { background: rgba(255, 255, 255, 0.1); }
+.hm-strip-button svg { width: 1rem; height: 1rem; }
+.hm-strip-button.hm-help { width: 1.375rem; height: 1.375rem; margin-right: 0.375rem; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; font-size: 0.75rem; }
+.hm-zoom { min-width: 2.75rem; text-align: center; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+/* The tools: small square buttons, the key in the corner, the name and key on hover, a corner mark when a pop-up. */
+.hm-rail { grid-area: rail; z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; padding: 0.5rem 0.375rem;
+  background: rgba(14, 18, 30, 0.94); border-right: 1px solid rgba(255, 255, 255, 0.08); }
+.hm-rail-line { width: 1.75rem; height: 1px; margin: 0.125rem 0; background: rgba(255, 255, 255, 0.12); }
+.hm-tool-spot { position: relative; }
+.hm-tool { position: relative; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: 0.5rem; background: none;
+  color: var(--text); cursor: pointer; }
+.hm-tool:hover { background: rgba(255, 255, 255, 0.08); }
+.hm-tool.on { background: rgba(116, 228, 251, 0.18); box-shadow: inset 0 0 0 1px #74E4FB; }
+.hm-tool img { width: 1.875rem; height: 1.875rem; object-fit: contain; pointer-events: none; }
+.hm-tool > svg { width: 1.25rem; height: 1.25rem; pointer-events: none; }
+.hm-tool .hm-tile-picture { width: 1.875rem; height: 1.25rem; }
+.hm-tool.group::after { content: ''; position: absolute; right: 0.1875rem; bottom: 0.1875rem; border: 0.1875rem solid transparent;
+  border-right-color: rgba(255, 255, 255, 0.6); border-bottom-color: rgba(255, 255, 255, 0.6); }
+.hm-key { position: absolute; left: 0.1875rem; top: 0.125rem; font: inherit; font-size: 0.5625rem; font-weight: 700; line-height: 1; color: rgba(255, 255, 255, 0.7); pointer-events: none; }
+.hm-tool-tip { display: none; position: absolute; z-index: 7; left: calc(100% + 0.5rem); top: 50%; transform: translateY(-50%); white-space: nowrap;
+  padding: 0.25rem 0.5rem; border-radius: 0.375rem; background: #0B0E18; box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.5); font-size: 0.75rem; pointer-events: none; }
+.hm-tool-tip kbd, .hm-sheet kbd { margin-left: 0.375rem; padding: 0 0.3125rem; border-radius: 0.25rem; background: rgba(255, 255, 255, 0.12); font: inherit; font-size: 0.6875rem; font-weight: 700; }
+@media (hover: hover) { .hm-tool:hover .hm-tool-tip { display: block; } .hm-tool-spot:has(.hm-flyout) .hm-tool-tip { display: none; } }
+.hive-page .hm-tool-spot .hm-flyout { position: absolute; z-index: 6; top: 0; left: calc(100% + 0.5rem); width: 13rem; padding: 0.375rem;
+  border-radius: 0.75rem; background: rgba(16, 20, 34, 0.96); box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.45); }
+/* The ? list. */
+.hm-sheet { position: absolute; z-index: 7; right: 0.625rem; top: 3.25rem; width: 20rem; max-height: calc(100% - 4rem); overflow-y: auto; padding: 0.75rem 0.875rem;
+  border-radius: 0.75rem; background: rgba(16, 20, 34, 0.97); box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.5); font-size: 0.75rem; color: var(--text); }
+.hm-sheet h4 { margin: 0.5rem 0 0.25rem; font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.hm-sheet h4:first-child { margin-top: 0; }
+.hm-sheet-row { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.1875rem 0; }
+/* The pointer's tile readout sits on the map, past the strip and the tools. */
+.hive-page .hm-card > .hm-readout { top: 3.25rem; left: 3.75rem; }
+.hive-page .hm-card.tools-hidden > .hm-readout { top: 0.5rem; left: 0.5rem; }
+/* Full screen: only the map's card, over the whole screen. */
+html.hm-full-screen .hive-page .hm-card { position: fixed; inset: 0; z-index: 1000; height: 100vh; min-height: 0; border-radius: 0; }
+@media (max-width: 999px) {
+  .hive-page .hm-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "strip" "map" "rail"; }
+  .hm-rail { position: static; flex-direction: row; justify-content: space-around; padding: 0.25rem; border-right: 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  .hm-rail-line { width: 1px; height: 1.75rem; margin: 0; }
+  .hm-tool-spot { position: static; }
+  .hive-page .hm-tool-spot .hm-flyout { top: auto; bottom: 3.5rem; left: 0.5rem; right: 0.5rem; width: auto; }
+  .hm-strip-end { margin-left: 0; }
+  .hm-strip-end .hm-zoom, .hm-strip-end [data-hm-action="zoom-in"], .hm-strip-end [data-hm-action="zoom-out"] { display: none; }
+  .hive-page .hm-card > .hm-readout { left: 0.5rem; }
+  .hm-sheet { left: 0.5rem; right: 0.5rem; width: auto; }
+  /* No keyboard on a phone: no keys on the buttons, no Esc and Enter, no shortcuts list. */
+  .hm-key, .hm-hint, .hm-strip-end .hm-help, .hm-strip-line { display: none; }
+}

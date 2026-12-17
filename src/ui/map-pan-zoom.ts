@@ -144,6 +144,19 @@ export function applyMapViews(): void {
   }
 }
 
+// Zooms a map around its middle (the Hive map's − and +, Ctrl + and Ctrl −).
+export function zoomMapBy(map: SVGSVGElement, factor: number): void {
+  const box = map.getBoundingClientRect();
+  zoomAround(map, factor, box.left + box.width / 2, box.top + box.height / 2);
+}
+// Shows a map whole (the Hive map's whole-map button, Ctrl 0).
+export function showWholeMap(map: SVGSVGElement): void {
+  const base = baseOf(map);
+  if (!base) return;
+  show(map, kept({ ...base }, base, map));
+  whenMoved();
+}
+
 // Zooms a map by a factor around a point on the screen.
 function zoomAround(map: SVGSVGElement, factor: number, clientX: number, clientY: number): void {
   const base = baseOf(map);
@@ -211,9 +224,11 @@ export function watchMapPanZoom(onMoved: () => void, busy: () => boolean): void 
       const base = baseOf(map);
       const box = map.getBoundingClientRect();
       if (!view || !base || !box.width) return;
-      // The side wheel moves it sideways; Shift does not (her, 16:51).
-      const across = event.deltaX;
-      const down = event.deltaY;
+      // The side wheel moves it sideways, and so does Shift with the wheel, as in Figma (her, 17 Dec 21:57, in place
+      // of 16 Dec 16:51).
+      const sideways = event.shiftKey && !event.deltaX;
+      const across = sideways ? event.deltaY : event.deltaX;
+      const down = sideways ? 0 : event.deltaY;
       const unit = view.width / box.width;
       show(map, kept({ ...view, x: view.x + across * lines * unit, y: view.y + down * lines * unit }, base, map));
       whenMoved();

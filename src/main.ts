@@ -2596,6 +2596,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
     const familyFirst = [...ordered.filter(one => allyTags.includes(one.tag)), ...ordered.filter(one => !allyTags.includes(one.tag))]
       .map(one => ({ id: one.id, tag: one.tag }));
     return hiveMapPage(mapCities, ourTag, colourOf, { stateNumber: Number(STATE_NUMBER), redraw: draw, canPlace, allianceColour, allyTags, alliances: familyFirst,
+      isOwner: isOwner(person),
       pickList: ordered,
       defaultAllianceId: viewedAllianceId() ?? undefined,
       // A new alliance typed on the Hive map by its tag (her, 16 Dec 15:54): admins add it, approved, after the others.
