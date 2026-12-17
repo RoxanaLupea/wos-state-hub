@@ -15,6 +15,34 @@
   <!-- The site's own fonts (public/fonts), no Google Fonts; Roboto's common letters fetched first. -->
   <link rel="preload" href="/fonts/roboto-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css">
+  <!-- A page kept by the browser from before a new version was published asks for code files that are gone, and
+       stayed blank for minutes (her, 17 Dec: "This is a serious problem"). When a code file fails to load, the page
+       is fetched again once at a fresh address, which skips the kept copy; the extra word is taken off the address
+       again once the site has drawn. -->
+  <script>
+    (function () {
+      var key = 'hub-fresh-retry';
+      function retry() {
+        try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) { return; }
+        var address = new URL(location.href); address.searchParams.set('fresh', String(Date.now()));
+        location.replace(address.toString());
+      }
+      window.addEventListener('error', function (event) {
+        var element = event.target;
+        if (element && (element.tagName === 'SCRIPT' || element.tagName === 'LINK') && /\/assets\//.test(element.src || element.href || '')) retry();
+      }, true);
+      window.addEventListener('vite:preloadError', function (event) { event.preventDefault(); retry(); });
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          var app = document.getElementById('app');
+          if (!app || !app.childElementCount) return;
+          try { sessionStorage.removeItem(key); } catch (e) { /* storage off: nothing kept */ }
+          var address = new URL(location.href);
+          if (address.searchParams.has('fresh')) { address.searchParams.delete('fresh'); history.replaceState(history.state, '', address.toString()); }
+        }, 1500);
+      });
+    })();
+  </script>
 </head>
 <body>
   <div id="app"></div>
