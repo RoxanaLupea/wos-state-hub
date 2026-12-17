@@ -77,8 +77,9 @@ for n, g in enumerate(sorted(groups, key=len, reverse=True)):
         filled = np.where(np.isnan(stack), middle[None].astype(np.float32), stack)
         typical = int(np.argmin([np.abs(c - middle).mean() for c in filled]))
         one = filled[typical].clip(0, 255).astype(np.uint8)
-        ice = water_of(one)
-        inside = cv2.distanceTransform(ice, cv2.DIST_L2, 5)
+        ice = water_of(one).astype(bool)
+        inside = cv2.distanceTransform((ice | ~diamond).astype(np.uint8), cv2.DIST_L2, 5)
+        inside[~ice] = 0
         blend = np.clip((inside - 25) / 15, 0, 1)[..., None]       # 25 px from the shore: all the middle value
         middle = (one * (1 - blend) + middle * blend).astype(np.uint8)
     # the shore line: water, with the white lips and small gaps inside it filled; land stays out
@@ -98,6 +99,20 @@ for n, g in enumerate(sorted(groups, key=len, reverse=True)):
     water = water & diamond
     outside = cv2.distanceTransform((1 - water).astype(np.uint8), cv2.DIST_L2, 5)
     alpha = np.clip(1 - outside / FADE, 0, 1) * diamond
+    if os.path.exists('full_ice.png'):
+        full = cv2.imread('full_ice.png')
+        ice_only = water_of(middle)                                  # the ice itself, not the white ledges
+        # distance from the real shore only: past the tile's own border the lake goes on
+        inside = cv2.distanceTransform((ice_only.astype(bool) | ~diamond).astype(np.uint8), cv2.DIST_L2, 5)
+        inside[~ice_only.astype(bool)] = 0
+        # the screenshots' light differs: scale the whole piece (shore too) so its ice has the full ice's shade;
+        # one factor per colour keeps the shore's relief exactly, only lighter or darker as a whole
+        sample = (inside > 20) if (inside > 20).sum() > 500 else ice_only.astype(bool)
+        if sample.sum() > 200:
+            gain = full[sample].reshape(-1, 3).mean(0) / np.maximum(middle[sample].reshape(-1, 3).mean(0), 1)
+            middle = (middle * gain).clip(0, 255).astype(np.uint8)
+        flat = np.clip((inside - 20) / 25, 0, 1)[..., None]          # 20 px from the shore on: plain ice
+        middle = (middle * (1 - flat) + full * flat).astype(np.uint8)
     piece = np.dstack([middle, (alpha * 255).astype(np.uint8)])
     code = corners_of(water)
     name = f'piece_{n:02d}'
