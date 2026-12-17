@@ -118,6 +118,13 @@ for n, g in enumerate(sorted(groups, key=len, reverse=True)):
     name = f'piece_{n:02d}'
     cv2.imwrite(f'pieces/{name}.png', piece)
     table.append({'piece': name, 'corners': code, 'copies': len(g), 'from': g})
+# full ice: from every full-ice tile of every lake (full_ice.png), not from one screenshot
+for t in [t for t in table if t['corners'] == '1111']:
+    os.remove('pieces/' + t['piece'] + '.png')
+table = [t for t in table if t['corners'] != '1111']
+if os.path.exists('full_ice.png'):
+    cv2.imwrite('pieces/piece_full.png', np.dstack([cv2.imread('full_ice.png'), (diamond * 255).astype(np.uint8)]))
+    table.append({'piece': 'piece_full', 'corners': '1111', 'copies': 11, 'from': ['all full-ice tiles']})
 json.dump(table, open('pieces/pieces.json', 'w'), indent=1)
 from collections import Counter
 print(len(table), 'pieces')
