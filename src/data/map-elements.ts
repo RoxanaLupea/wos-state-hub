@@ -95,3 +95,30 @@ export function watchMapElements(stateNumber: number, changes: {
   channel.subscribe();
   return () => { void database().removeChannel(channel); };
 }
+
+// Who is on the map and what each has selected (her, 18 Dec 00:21: "maybe show me even when someone selected a
+// tile"): shared between open maps only, never saved. Returns how to share one's own selection, and how to stop.
+export interface MapSelection { userId: string; name: string; x: number; y: number; size: number; }
+export function shareMapSelections(stateNumber: number, me: { id: string; name: string }, others: (list: MapSelection[]) => void):
+  { share: (selection: { x: number; y: number; size: number } | null) => void; stop: () => void } {
+  const channel = database().channel('map-people-' + stateNumber, { config: { presence: { key: me.id } } });
+  const read = () => {
+    const state = (channel.presenceState?.() ?? {}) as Record<string, Record<string, unknown>[]>;
+    others(Object.entries(state).filter(([key]) => key !== me.id).flatMap(([, list]) => list.slice(-1))
+      .filter(one => typeof one.x === 'number').map(one => one as unknown as MapSelection));
+  };
+  channel.on?.('presence', { event: 'sync' }, read);
+  let ready = false, waiting: Record<string, unknown> | null = null;
+  channel.subscribe((status: string) => {
+    if (status !== 'SUBSCRIBED') return;
+    ready = true;
+    if (waiting) void channel.track?.(waiting);
+  });
+  return {
+    share: selection => {
+      const payload = { userId: me.id, name: me.name, ...(selection ?? {}) };
+      if (ready) void channel.track?.(payload); else waiting = payload;
+    },
+    stop: () => { void database().removeChannel(channel); }
+  };
+}

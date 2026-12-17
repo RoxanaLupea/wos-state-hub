@@ -18,7 +18,7 @@ const OPENING_TILE_PIXELS = 76;
 import { imageUrl } from './event-icon.ts';
 import { type Corner, readLakeCorners, addLakeCorners, removeLakeCorners } from '../data/lake-corners.ts';
 import { readLakePieces, saveLakePieces, removeLakePiece } from '../data/lake-pieces.ts';
-import { type PlacedElement, watchMapElements, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt } from '../data/map-elements.ts';
+import { type PlacedElement, type MapSelection, shareMapSelections, watchMapElements, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt } from '../data/map-elements.ts';
 
 export interface MapCity { id: string; name: string; tag: string; x: number; y: number }
 
@@ -148,6 +148,8 @@ export interface HiveHooks {
   defaultAllianceId?: string;
   // The site's owner: the only one who places, moves or removes facilities (her, 17 Dec 22:28).
   isOwner?: boolean;
+  // Who is looking: shown to others with what they select (her, 18 Dec 00:21).
+  viewer?: { id: string; name: string };
 }
 let hooks: HiveHooks | null = null;
 let placed: PlacedElement[] | null = null;
@@ -380,7 +382,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
     placedObjects.filter(one => FORT_COUNTS[one.object.kind]).map(one => landmarkName(one.object.x, one.object.y, one.object.size, FORT_RUINS_TIMES, one.object.label()?.[0] ?? '', one.object.kind.startsWith('fortress') ? FORTRESS_LOOK : 1)).join('') + '</g>';
   const labels = landmarkNames + '<g class="hm-city-names">' + placedObjects.filter(one => !(one.object instanceof NoPorting) && !FORT_COUNTS[one.object.kind]).map(nameUnder).join('') + '</g>' +
     '<g class="hm-facility-names">' + placedObjects.filter(one => one.object instanceof NoPorting).map(nameUnder).join('') + '</g>';
-  return layer('near') + layer('far') + layer('far', 'squares', true) + `<g class="hm-obstacles">${obstaclesMarkup(items)}</g>` + `<g class="hm-not-needed">${notNeededMarks}</g>` + '<g class="hm-hover-mark"></g>' + `<g class="hm-selected-mark">${mark}</g>` + pictures + labels;
+  return layer('near') + layer('far') + layer('far', 'squares', true) + `<g class="hm-obstacles">${obstaclesMarkup(items)}</g>` + `<g class="hm-not-needed">${notNeededMarks}</g>` + '<g class="hm-hover-mark"></g>' + `<g class="hm-selected-mark">${mark}</g>` + `<g class="hm-others">${othersMarkup()}</g>` + pictures + labels;
 }
 
 // An item's picture in the column.
@@ -489,6 +491,7 @@ let removeAsking = false;
 // The page drawn again, then what sits over the map put back in place: the bar under the selection, the map's X and Y.
 function redraw(): void {
   hooks?.redraw();
+  shareSelection();
   requestAnimationFrame(() => {
     const map = document.querySelector<SVGSVGElement>('.hive-page svg.hm-map');
     if (map) { placeObjectBar(map); showWhere(map); }
@@ -1674,6 +1677,40 @@ function watchLive(stateNumber: number): void {
   });
 }
 
+// Other people's selections on the map, each a dashed outline in amber with their name over it, live (her, 18 Dec
+// 00:21). Only this layer is drawn again when they change.
+let people: { share: (selection: { x: number; y: number; size: number } | null) => void } | null = null;
+let othersSelected: MapSelection[] = [];
+let lastShared = '';
+function watchPeople(stateNumber: number): void {
+  if (people || !hooks?.viewer) return;
+  people = shareMapSelections(stateNumber, hooks.viewer, list => {
+    othersSelected = list;
+    const layer = mapOf()?.querySelector('.hm-others');
+    if (layer) layer.innerHTML = othersMarkup();
+  });
+  shareSelection();
+}
+// What one has selected: an element (its square) or a tile; nothing otherwise.
+function shareSelection(): void {
+  if (!people) return;
+  const item = placed?.find(one => one.id === selectedId);
+  const claim = item ? claimOf(item) : null;
+  const selection = claim ? { x: claim.x, y: claim.y, size: claim.size } : pickedTile ? { x: pickedTile[0], y: pickedTile[1], size: 1 } : null;
+  const key = JSON.stringify(selection);
+  if (key === lastShared) return;
+  lastShared = key;
+  people.share(selection);
+}
+function othersMarkup(): string {
+  return othersSelected.map(one => {
+    const [nameX, nameY] = at(one.x + one.size, one.y + one.size);
+    return `<g class="hm-other" pointer-events="none"><polygon points="${corners(one.x, one.y, one.size)}" fill="rgba(255, 176, 32, 0.18)" stroke="#FFB020"` +
+      ` style="stroke-width: calc(var(--map-unit, 1) * 2.5px); stroke-dasharray: calc(var(--map-unit, 1) * 6px) calc(var(--map-unit, 1) * 4px)" stroke-linejoin="round"/>` +
+      `<text class="hm-name hm-other-name" x="${nameX.toFixed(2)}" y="${(nameY - 0.3).toFixed(2)}">${escapeForPage(one.name)}</text></g>`;
+  }).join('');
+}
+
 // The middle of an alliance's members (the median of their x and of their y), so a few far cities do not pull it.
 function middleOf(cities: MapCity[]): [number, number] {
   const middle = (values: number[]) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
@@ -1694,6 +1731,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
       redraw();
     }).catch(() => undefined);
     watchLive(given.stateNumber);
+    watchPeople(given.stateNumber);
   }
   if (!cities) return '<div class="work-page hive-page"><p class="empty">Reading the state\'s cities.</p></div>';
   const byTag = new Map<string, MapCity[]>();

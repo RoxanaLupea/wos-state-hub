@@ -360,3 +360,5 @@ html.hm-full-screen .hive-page .hm-card { position: fixed; inset: 0; z-index: 10
   /* No keyboard on a phone: no keys on the buttons, no Esc and Enter, no shortcuts list. */
   .hm-key, .hm-hint, .hm-strip-end .hm-help, .hm-strip-line { display: none; }
 }
+/* Someone else's selection: their name in amber over it. */
+.hm-other-name { fill: #FFB020; }
