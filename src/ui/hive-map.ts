@@ -8,6 +8,7 @@ import { centreMapView, startMapViewAt } from './map-pan-zoom.ts';
 import { bannerStyle, choiceChip } from './fortress.ts';
 import { CANCEL_ICON, REMOVE_ICON, SAVE_ICON } from './data-table.ts';
 import { type Alliance, allianceGroups } from '../data/alliances.ts';
+import { LakeCracks, type LakePiecePlace } from './lake-cracks.ts';
 import { type MapObject, type State, type Tile, TILE_WIDTH, LakeShape, Block, PICTURES, NO_PICTURE, Building, Territory, NoPorting, City, MapGrid, Mark,
   MARK_STYLES, NOT_NEEDED_STYLE, zoneOf } from './map-objects.ts';
 
@@ -787,14 +788,39 @@ let painting: { map: SVGSVGElement; tiles: Map<string, [number, number]>; last?:
 function obstaclesMarkup(items: PlacedElement[]): string {
   const lakeTiles = items.filter(one => one.kind === 'lake').map(one => ({ x: one.x, y: one.y }));
   const shape = new LakeShape(lakeTiles, landCorners);
-  const lake = shape.pieces().map(piece => {
+  const pieces = shape.pieces();
+  const placeOf = (piece: { x: number; y: number; file: string }): LakePiecePlace => {
     const [middleX, middleY] = at(piece.x + 0.5, piece.y + 0.5);
-    return `<image href="${imageUrl(piece.file)}" x="${(middleX - HALF_WIDTH).toFixed(3)}" y="${(middleY - HALF_HEIGHT).toFixed(3)}" width="${TILE_WIDTH}" height="1" preserveAspectRatio="none"/>`;
-  }).join('') + puddleMarkup(shape.puddleTiles());
+    return { file: imageUrl(piece.file), left: middleX - HALF_WIDTH, top: middleY - HALF_HEIGHT, width: TILE_WIDTH, height: 1 };
+  };
+  // the cracks and light on the ice, made in the browser from each lake's shape (one picture per lake: pieces that
+  // touch, sides or corners); drawn once ready
+  const cracks = lakesOf(pieces).map(group => LakeCracks.picture(group.map(placeOf), 1, () => redraw())).filter(one => one !== null)
+    .map(one => `<image href="${one!.href}" x="${one!.left.toFixed(3)}" y="${one!.top.toFixed(3)}" width="${one!.width.toFixed(3)}" height="${one!.height.toFixed(3)}" preserveAspectRatio="none"/>`).join('');
+  const lake = pieces.map(placeOf).map(p => `<image href="${p.file}" x="${p.left.toFixed(3)}" y="${p.top.toFixed(3)}" width="${TILE_WIDTH}" height="1" preserveAspectRatio="none"/>`).join('') +
+    cracks + puddleMarkup(shape.puddleTiles());
   const mountains = items.filter(one => one.kind === 'mountain');
   const mountainPath = mountains.map(one => `M${corners(one.x, one.y, 1)}Z`).join(' ');
   return (lake ? `<g class="hm-obstacle hm-lake">${lake}</g>` : '') +
     (mountains.length ? `<g class="hm-obstacle hm-mountain" filter="url(#hm-ragged-small)"><path d="${mountainPath}" fill="#8C90A6" stroke="#8C90A6" stroke-width="0.06"/></g>` : '');
+}
+
+// Lake pieces grouped into lakes: pieces that touch, by a side or a corner.
+function lakesOf<T extends { x: number; y: number }>(pieces: T[]): T[][] {
+  const byKey = new Map<string, T>(pieces.map(one => [`${one.x},${one.y}`, one])), seen = new Set<string>(), groups: T[][] = [];
+  for (const start of pieces) {
+    const startKey = `${start.x},${start.y}`; if (seen.has(startKey)) continue;
+    const group: T[] = [], queue = [start]; seen.add(startKey);
+    while (queue.length) {
+      const one = queue.pop()!; group.push(one);
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+        const key = `${one.x + dx},${one.y + dy}`, next = byKey.get(key);
+        if (next && !seen.has(key)) { seen.add(key); queue.push(next); }
+      }
+    }
+    groups.push(group);
+  }
+  return groups;
 }
 
 // Water too small for ice corners (1-3 tiles, a line one tile wide): one puddle following the placed tiles, joined
