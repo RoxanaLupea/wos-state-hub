@@ -639,21 +639,16 @@ export class SeasonLines {
 
   // How many fortresses, and strongholds, each alliance has in each phase, as a table like the totals (her, 17 Dec
   // 03:09): the phases on the first line, the alliances down the side in the given order (the ranking's), one row each,
-  // the others after them. A cell reads "3 / 1" (forts / strongholds), or only the forts when every main alliance has
-  // one stronghold in every phase.
+  // the others after them; each cell the alliance's fortresses in that phase.
   countsMarkup(order: string[] = []): string {
     if (!this.counts.length) return '';
     const placeOf = (id: string) => order.includes(id) ? order.indexOf(id) : order.length;
     const rows = [...this.counts].sort((one, other) => placeOf(one.alliance.id) - placeOf(other.alliance.id));
-    const mainsOneEach = rows.filter(row => row.alliance.isMain)
-      .every(row => row.strongholds.every(count => count === 1));
-    const cell = (forts: number, strongholds: number) => {
-      const words = mainsOneEach ? String(forts) : `${forts} / ${strongholds}`;
-      return `<td class="${forts || strongholds ? '' : 'zero'}">${words}</td>`;
-    };
+    // The fortresses only (her, 17 Dec 03:12: "write just the fortresses").
+    const cell = (forts: number) => `<td class="${forts ? '' : 'zero'}">${forts}</td>`;
     const head = Array.from({ length: FORT_PHASES }, (_, index) => `<th>${index + 1}</th>`).join('');
     const body = rows.map(row => `<tr><td class="alliance-name">${escapeForPage(row.alliance.tag)}</td>` +
-      row.perPhase.map((forts, phase) => cell(forts, row.strongholds[phase])).join('') + '</tr>').join('');
+      row.perPhase.map(cell).join('') + '</tr>').join('');
     return '<section class="fp season-counts"><table class="reward-matrix"><colgroup><col class="fp-tag-column">' +
       '<col>'.repeat(FORT_PHASES) + `</colgroup><thead><tr><th class="alliance-column">Phase</th>${head}</tr></thead>` +
       `<tbody>${body}</tbody></table></section>`;
