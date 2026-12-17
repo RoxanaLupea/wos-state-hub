@@ -65,6 +65,8 @@
   .hm-map { --label-scale: 0.75; }
   .hm-map.fort-ruins-gone { --label-scale: 0.6; }
   .hm-map.very-far { --label-scale: 0.38; }
+  /* Close up, a facility's name and its alliance's tag a little bigger (her, 17 Dec 22:54). */
+  .hm-map .hm-facility-names { --label-scale: 0.9; }
 }
 .hm-name { font-family: var(--font, sans-serif); font-weight: 800; font-size: calc(var(--map-unit, 1) * 15px * var(--label-scale)); text-anchor: middle; dominant-baseline: middle; fill: #FFFFFF;
   paint-order: stroke; stroke: rgba(0, 0, 0, 0.75); stroke-width: calc(var(--map-unit, 1) * 3px * var(--label-scale)); pointer-events: none; }
