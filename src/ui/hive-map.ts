@@ -369,7 +369,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
 // An item's picture in the column.
 function pictureMarkup(picture: string, allianceId?: string): string {
   // Water's button: a puddle as the map draws it (her, 17 Dec: "when I select the water, I should see the water").
-  if (picture === 'drawn:puddle') return `<svg class="hm-tile-picture" viewBox="-0.95 -1 1.9 1" aria-hidden="true">${puddleMarkup([{ x: 0, y: 0 } as Tile])}</svg>`;
+  if (picture === 'drawn:puddle') return `<svg class="hm-tile-picture" viewBox="-0.62 -0.84 1.24 0.68" aria-hidden="true">${puddleMarkup([{ x: 0, y: 0 } as Tile], false)}</svg>`;
   if (picture) return `<img src="${imageUrl(picture)}" alt="" draggable="false">`;
   const colour = colourFor(allianceId ?? '') ?? '#8C96A8';
   return `<svg class="hm-tile-picture" viewBox="-1.3 -1.1 2.6 1.6" aria-hidden="true"><polygon points="0,0.4 1.17,-0.35 0,-1.1 -1.17,-0.35" fill="${colour}" fill-opacity="0.85" stroke="rgba(0,0,0,0.5)" stroke-width="0.04"/></svg>`;
@@ -801,7 +801,7 @@ function obstaclesMarkup(items: PlacedElement[]): string {
 // across their shared edges, so the user sees where the water is (her, 17 Dec 18:34). Not in the game; the game's
 // plain ice colour, with a darker rim like the shore.
 const PUDDLE_ICE = '#668DAF', PUDDLE_RIM = '#4D6F93';
-function puddleMarkup(tiles: Tile[]): string {
+function puddleMarkup(tiles: Tile[], soft = true): string {
   if (!tiles.length) return '';
   const keys = new Set(tiles.map(one => `${one.x},${one.y}`));
   const shapes = (grow: number) => tiles.map(one => {
@@ -813,6 +813,9 @@ function puddleMarkup(tiles: Tile[]): string {
     }).join('');
     return body + joins;
   }).join('');
+  // A button's small puddle goes without the map's softening filter: its id is the map's, and there it filled the box.
+  if (!soft) return `<g fill="${PUDDLE_RIM}" stroke="${PUDDLE_RIM}" stroke-linejoin="round" stroke-width="0.04">${shapes(0.06)}</g>` +
+    `<g fill="${PUDDLE_ICE}" stroke="${PUDDLE_ICE}" stroke-linejoin="round" stroke-width="0.04">${shapes(0)}</g>`;
   return `<defs><filter id="hm-puddle-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.09"/>` +
     `<feComponentTransfer><feFuncA type="linear" slope="14" intercept="-6"/></feComponentTransfer></filter></defs>` +
     `<g filter="url(#hm-puddle-soft)"><g fill="${PUDDLE_RIM}" stroke="${PUDDLE_RIM}">${shapes(0.06)}</g><g fill="${PUDDLE_ICE}" stroke="${PUDDLE_ICE}">${shapes(0)}</g></g>`;
