@@ -92,5 +92,6 @@ for lake in sys.argv[1:]:
         px, py = pos[k][0] - 275 - x0, pos[k][1] - 195 - y0
         reg = canvas[py:py + TH, px:px + TW]
         reg[:] = (p[..., :3] * a + reg * (1 - a)).astype(np.uint8)
+    cv2.imwrite(f'{lake}_by_algorithm.png', canvas)
     cv2.imwrite(f'/home/claude/{lake}_by_algorithm.jpg', cv2.resize(canvas, None, fx=0.45, fy=0.45, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 88])
     print(lake, len(pick), 'tiles,', len(set(pick.values())), 'pieces used, edges where the shore does not meet:', bad_edges // 1)

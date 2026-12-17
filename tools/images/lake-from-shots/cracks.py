@@ -1,0 +1,62 @@
+# Cracks and shading in the game's style, with the numbers measured on her screenshot (crack_style.json):
+# - lines 3-8 px wide, each changing thickness along its length, crisp in places and faint in others
+# - each line brightest at its centre, its glow fading out over ~40 px (measured colour at each distance)
+# - plain ice with broad soft areas from 2% darker to 10% lighter
+# - lines connected, wavy, running across tile edges; plates bigger where the ice is wider
+import sys, json, numpy as np, cv2
+exec(open('make_pieces.py').read().split("groups = []")[0])
+rng = np.random.default_rng(1458)
+style = json.load(open('crack_style.json'))
+PLAIN = np.array(style['plain'], np.float32)
+CENTRE = np.array(style['profile'][0], np.float32)             # a line's centre, as measured (typical line)
+BRIGHT = np.array((236, 228, 220), np.float32)                  # the crispest lines and the white wedges
+def smooth_noise(shape, sigma, seed):
+    n = np.random.default_rng(seed).standard_normal((shape[0] // 4 + 1, shape[1] // 4 + 1)).astype(np.float32)
+    n = cv2.GaussianBlur(n, (0, 0), sigma / 4)
+    n = cv2.resize(n, (shape[1], shape[0]), interpolation=cv2.INTER_CUBIC)
+    return (n - n.mean()) / (n.std() + 1e-6)
+
+for lake in sys.argv[1:]:
+    built = cv2.imread(f'{lake}_by_algorithm.png').astype(np.float32)
+    ice = water_of(built.astype(np.uint8)).astype(bool)
+    gaps = (~ice).astype(np.uint8); k, lab, st, _ = cv2.connectedComponentsWithStats(gaps)
+    ice |= np.isin(lab, [i for i in range(1, k) if st[i, cv2.CC_STAT_AREA] < 4000])
+    H, W = ice.shape
+    d = cv2.distanceTransform(ice.astype(np.uint8), cv2.DIST_L2, 5)
+    half = cv2.dilate(d, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (201, 201)))
+    # plates: big, bigger in wide ice
+    ys, xs = np.where(ice & (d > 40)); seeds = []
+    for i in rng.permutation(len(ys))[:80000]:
+        y, x = ys[i], xs[i]; r = np.clip(half[y, x] * 1.9, 300, 650)
+        if all((y - sy) ** 2 + (x - sx) ** 2 > (r * 0.85) ** 2 for sy, sx in seeds):
+            seeds.append((y, x))
+    mark = np.zeros((H, W), np.uint8); seed_img = np.ones((H, W), np.uint8)
+    for (y, x) in seeds:
+        seed_img[y, x] = 0
+    _, labels = cv2.distanceTransformWithLabels(seed_img, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+    # wavy lines: look up each pixel's plate a little to the side, by a smooth random amount
+    Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
+    wx = smooth_noise((H, W), 70, 1) * 28; wy = smooth_noise((H, W), 70, 2) * 20
+    plate = cv2.remap(labels.astype(np.float32), X + wx, Y + wy, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
+    edge = np.zeros((H, W), np.uint8)
+    edge[:, 1:] |= (plate[:, 1:] != plate[:, :-1]); edge[1:, :] |= (plate[1:, :] != plate[:-1, :])
+    edge = (edge > 0) & ice
+    dist = cv2.distanceTransform((~edge).astype(np.uint8), cv2.DIST_L2, 5)
+    # along each line: thickness 1.4-4 px (half), and how crisp it is; both change smoothly along the line
+    halfw = 1.4 + 2.6 * np.clip(smooth_noise((H, W), 45, 3) * 0.5 + 0.5, 0, 1)
+    crisp = np.clip(smooth_noise((H, W), 90, 4) * 0.45 + 0.55, 0.05, 1.0) * np.clip(half / 260, 0.55, 1.0)
+    core = np.clip(1 - (dist - halfw) / 1.3, 0, 1) * crisp
+    glow = np.exp(-dist / 12.0) * crisp                         # fades over ~40 px, as measured
+    line_colour = CENTRE[None, None] + (BRIGHT - CENTRE)[None, None] * (crisp[..., None] ** 2)
+    # broad soft light and shade over the ice: 2% darker to 10% lighter, as measured
+    shade = 1.024 + 0.04 * smooth_noise((H, W), 140, 5)
+    surface = PLAIN * shade[..., None]
+    surface = surface + (np.array(style['profile'][12], np.float32) - PLAIN) * glow[..., None] * 2.6
+    surface = surface * (1 - core[..., None]) + line_colour * core[..., None]
+    inside = np.clip((d - 26) / 20, 0, 1)[..., None]            # the pieces' own shore stays exactly as it is
+    out = built * (1 - inside) + surface * inside
+    out[~ice] = built[~ice]
+    out = out.clip(0, 255).astype(np.uint8)
+    cv2.imwrite(f'/home/claude/{lake}_cracks.jpg', cv2.resize(out, None, fx=0.45, fy=0.45, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 90])
+    cv2.imwrite(f'/home/claude/{lake}_cracks_closeup.jpg', out[H // 3:H // 3 + 700, W // 3:W // 3 + 1000], [cv2.IMWRITE_JPEG_QUALITY, 90])
+    print(lake, len(seeds), 'plates')
