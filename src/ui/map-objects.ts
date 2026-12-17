@@ -336,14 +336,16 @@ export class LakeShape {
     const inside = new Set(around.map(t => `${t.x},${t.y}`));
     const possible = corners.map(one => this.canBeIce(one.x, one.y));
     const landNow = corners.reduce((m, c, bit) => m | (this.land.has(`${c.x},${c.y}`) ? 8 >> bit : 0), 0);
-    const found: LakeOption[] = [], seen = new Set<string>();
+    // the rule's own piece for this tile (no corner turned by hand, no pick): always the first choice
+    const rule = new LakeShape(this.tiles, notMine, new Map(Array.from(this.byHand).filter(([k]) => k !== key))).chosenPieces().get(key)?.name;
+    const found: (LakeOption & { order: number })[] = [], seen = new Set<string>();
     for (let mask = 0; mask < 16; mask++) {
       if (corners.some((_, bit) => !possible[bit] && (mask & (8 >> bit)))) continue;
       const land = [...notMine, ...corners.filter((_, bit) => mask & (8 >> bit))];
       const trial = new LakeShape(this.tiles, land);
       const code = trial.pieceAt(x, y);
       if (!code || code === 'puddle') continue;                    // a water tile here always shows ice
-      for (const piece of LakePieceSet.withCorners(code)) {
+      for (const [rank, piece] of LakePieceSet.withCorners(code).entries()) {
         const placed = new Map<string, LakePieceFacts>([[key, piece]]);
         const facing = (t: Tile, dx: number, dy: number) => {
           const k = `${t.x + dx},${t.y + dy}`;
@@ -372,10 +374,12 @@ export class LakeShape {
         found.push({ piece: piece.name, land: corners.filter((_, bit) => mask & (8 >> bit)),
           neighbours: around.slice(1).filter(t => placed.has(`${t.x},${t.y}`)).map(t => ({ ...t, piece: placed.get(`${t.x},${t.y}`)!.name })),
           around: around.filter(t => placed.has(`${t.x},${t.y}`)).map(t => ({ ...t, file: `map/lake/v2/${placed.get(`${t.x},${t.y}`)!.name}` })),
-          isShown: piece.name === now && mask === landNow });
+          isShown: piece.name === now && mask === landNow,
+          order: mask === 0 && piece.name === rule ? -1 : mask * 100 + rank });
       }
     }
-    return found.sort((a, b) => Number(b.isShown) - Number(a.isShown));
+    // a fixed order, whatever is picked now (her, 17 Dec 20:27: "keep it fixed and select the one that needs selecting")
+    return found.sort((a, b) => a.order - b.order);
   }
   // Water with no ice corner yet (1-3 tiles, a line one tile wide): drawn as one puddle that follows the tiles, so
   // placed water always shows (her, 17 Dec 18:34).

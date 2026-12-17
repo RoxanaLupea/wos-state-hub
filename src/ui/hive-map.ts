@@ -552,7 +552,10 @@ function lakePieceChoices(item: PlacedElement): string {
     `<button type="button" class="hm-lake-piece${option.isShown ? ' held' : ''}" data-hm-action="lake-option" data-option="${index}" aria-label="Piece">` +
     `<img src="${imageUrl(`map/lake/v2/${option.piece}`)}" alt=""></button>`).join('');
   const byHand = lakePicks.has(`${item.x},${item.y}`) || LakeShape.cornersOf(item.x, item.y).some(one => landCorners.some(land => land.x === one.x && land.y === one.y));
-  return `<div class="hm-object-list hm-lake-pieces">${choices}<button type="button" class="fort-choice hm-lake-auto${byHand ? '' : ' held'}" data-hm-action="lake-auto">Auto</button></div>`;
+  // her rows (17 Dec 20:27): 4 as 2x2, 5-6 as 3 a row, 7-8 as 4, 9 as 3x3, 10 as 5x2
+  const count = lakeOptions.length;
+  const columns = count <= 3 ? count : count === 9 ? 3 : count <= 10 ? Math.ceil(count / 2) : 4;
+  return `<div class="hm-object-list hm-lake-pieces"><div class="hm-lake-grid" style="grid-template-columns: repeat(${columns}, auto)">${choices}</div><button type="button" class="fort-choice hm-lake-auto${byHand ? '' : ' held'}" data-hm-action="lake-auto">Auto</button></div>`;
 }
 // A choice made: its corners to land (saved, lake_corners), its piece kept; Auto: the tile's corners and piece back to the rule.
 function setLakeOption(item: PlacedElement, option: LakeOption | null): void {
@@ -1320,7 +1323,8 @@ function watchClicks(): void {
     if (action === 'lake-option' || action === 'lake-auto') {
       const item = placed?.find(one => one.id === selectedId);
       const option = lakeOptions[Number(target.closest<HTMLElement>('[data-option]')?.dataset.option)];
-      if (item) setLakeOption(item, action === 'lake-auto' ? null : option ?? null);
+      // Auto: the rule's piece, the first choice (her, 17 Dec 20:27)
+      if (item) setLakeOption(item, action === 'lake-auto' ? lakeOptions[0] ?? null : option ?? null);
       return;
     }
     if (action === 'remove') {
