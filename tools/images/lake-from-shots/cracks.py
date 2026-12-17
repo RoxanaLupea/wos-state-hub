@@ -44,7 +44,8 @@ for lake in sys.argv[1:]:
     dist = cv2.distanceTransform((~edge).astype(np.uint8), cv2.DIST_L2, 5)
     # along each line: thickness 1.4-4 px (half), and how crisp it is; both change smoothly along the line
     halfw = 1.4 + 2.6 * np.clip(smooth_noise((H, W), 45, 3) * 0.5 + 0.5, 0, 1)
-    crisp = np.clip(smooth_noise((H, W), 90, 4) * 0.6 + 0.45, 0.0, 1.0) * np.clip(half / 260, 0.55, 1.0)
+    crisp = np.clip(smooth_noise((H, W), 90, 4) * 0.6 + 0.45, 0.0, 1.0)
+    depth_left = np.clip(crisp, 0.35, 1.0)                     # where a line fades, its depth stays * np.clip(half / 260, 0.55, 1.0)
     core = np.clip(1 - (dist - halfw) / 1.3, 0, 1) * crisp
     glow = np.exp(-dist / 12.0) * crisp                         # fades over ~40 px, as measured
     line_colour = CENTRE[None, None] + (BRIGHT - CENTRE)[None, None] * (crisp[..., None] ** 2)
@@ -60,7 +61,12 @@ for lake in sys.argv[1:]:
     surface = surface * (1 - narrowness) + narrow_colour * narrowness
     # beside the lines: the turquoise measured on her screenshot (greener than the plain ice), fading out
     TURQ = np.array(style['turquoise'], np.float32)
-    surface = surface + (TURQ - PLAIN)[None, None] * np.clip(glow * 1.6, 0, 1)[..., None]
+    # depth: the crack goes down into the ice - a turquoise glow under one side of it, a thin darker edge on the other
+    side = cv2.distanceTransform((~np.roll(np.roll(edge, 4, 0), 5, 1)).astype(np.uint8), cv2.DIST_L2, 5)   # the lit side
+    shadow_side = cv2.distanceTransform((~np.roll(np.roll(edge, -2, 0), -3, 1)).astype(np.uint8), cv2.DIST_L2, 5)
+    deep = (np.exp(-side / 16.0) * 0.75 + np.exp(-dist / 9.0) * 0.5) * depth_left
+    surface = surface + (TURQ - PLAIN)[None, None] * np.clip(deep * 2.2, 0, 2.2)[..., None]
+    surface = surface * (1 - 0.07 * np.exp(-shadow_side / 1.5) * depth_left)[..., None]
     surface = surface * (1 - core[..., None]) + line_colour * core[..., None]
     inside = np.clip((d - 26) / 20, 0, 1)[..., None]            # the pieces' own shore stays exactly as it is
     out = built * (1 - inside) + surface * inside
