@@ -258,3 +258,5 @@ and Alliance requests as three cards on one page.
 - 7 Nov alliance prep points: not on Whiteout Stats; only the game or WoS Oracle (Discord sign-in) might have them.
 - 5 Dec state total and days replaced with Whiteout Stats' exact numbers (her yes, 17 Dec).
 - Waits on the alliances: each main alliance adds a third alliance just for forts (the EX places are placeholders until then).
+
+- 17 Dec: shard rewards follow the generation by each phase's battle day (2 heroes of 2 generations back); live and preview. Next: eye + name for shared drafts before Edit (view only), mockup first.
