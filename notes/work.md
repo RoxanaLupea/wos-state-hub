@@ -65,10 +65,12 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   first: mountains and lakes, cities on Plan, skins and the simple/skin view, the map as squares.
   12:36 her: every object is selected the same way with the same animation; her frames are moments of it. Built so:
   one ring and line beat for all, each comparison stopped at its frame's moment.
-- 17 Dec 13:40, on the preview (d55cb04): lakes drawn with the game's lake pieces (LakeShape in map-objects.ts;
-  public/images/map/lake, made by tools/images/lake-pieces.py from her screenshots). Rule: a corner is ice when its 4
-  tiles are lake; each tile's piece comes from its 4 corners (16 states; up-down channel built from two bends, her
-  idea; 4 plain-ice pieces mixed). Waits on her look. Known: faint lines where pieces meet.
+- 17 Dec 14:35, on the preview: lakes with the game's lake pieces (LakeShape in map-objects.ts; pieces in
+  public/images/map/lake from tools/images/lake-pieces.py). Rule: a corner is ice when its 4 tiles are lake; each
+  tile's piece from its 4 corners (16 states; up-down channel from two bends, her idea). Her asks built: snow cut out,
+  open ice one plain blue, shores bent to meet at tile-edge middles, dark line along the shore, joins closed; cracks
+  from one seamless surface (tools/images/lake-surface.py) shown on open ice through open-<piece> masks. Waits on her look.
+  Seen: right after a publish the preview's address can show blank for a few minutes (old page cached); reload.
 - Waits on her: mountain pictures; slider numbers for the other elements; yes or no on a tag column in
   map_elements; whether a dead banner holds tiles; TOP and top's colours (their banner colours offered).
 
