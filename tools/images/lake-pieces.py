@@ -11,6 +11,10 @@ W, H = 550, 390
 PIECES = {'0001': 9, '0010': 5, '0011': 8, '0100': 1, '0101': 41, '0110': 2, '0111': 28, '1000': 0, '1001': 17,
           '1011': 10, '1100': 15, '1101': 32, '1110': 24}
 FULL_ICE = [33, 34, 35, 36]          # four pieces of plain ice, mixed inside a lake
+# The open ice is one plain blue (her, 17 Dec 14:07: "a generic blue without all those shadings"): the middle of the
+# four plain-ice shots. Only the shore keeps the game's picture: its wall and rim, within SHORE px of the snow.
+PLAIN = np.array([110, 149, 180], np.float32)
+SHORE, FADE = 26, 14
 
 def load(shot):
     return np.asarray(Image.open(f'{tiles_dir}/tile_s{shot:02d}.png').convert('RGBA')).copy()
@@ -33,7 +37,19 @@ def only_ice(rgba):
     edge = cv2.dilate((~diamond(0)).astype(np.uint8), np.ones((5, 5), np.uint8))
     n, lab = cv2.connectedComponents(1 - ice); reaches = np.zeros(n, bool); reaches[np.unique(lab[edge > 0])] = True
     ice = ice | ((~reaches[lab]) & (ice == 0)).astype(np.uint8)
-    alpha = cv2.GaussianBlur(ice.astype(np.float32), (3, 3), 0) * diamond(3)
+    soft = cv2.GaussianBlur(ice.astype(np.float32), (3, 3), 0)
+    # plain blue away from the shore; the snow inside the tile is the shore (the tile's own edge is not)
+    snow = ((ice == 0) & diamond(-2)).astype(np.uint8)
+    away = cv2.distanceTransform(1 - snow, cv2.DIST_L2, 5) if snow.any() else np.full(ice.shape, 1e6, np.float32)
+    keep = np.clip(1 - (away - SHORE) / FADE, 0, 1)[..., None]
+    rgb = (rgb * keep + PLAIN * (1 - keep)).astype(np.uint8)
+    # the overlap past the tile's edge: as solid as the edge on open ice, following the ice along the shore
+    solid = cv2.dilate(soft * diamond(0), np.ones((17, 17), np.uint8))
+    alpha = np.where(keep[..., 0] > 0.5, soft, np.maximum(soft, solid)) * diamond(8)
+    # specks of the red line's leftover tint (green-cyan or pink) take the plain blue
+    r, g, b = [rgb[..., c].astype(int) for c in range(3)]
+    tinted = ((g > b - 8) | (r > g + 5)) & (ice > 0)
+    rgb[tinted] = PLAIN.astype(np.uint8)
     return np.dstack([rgb, (alpha * 255).astype(np.uint8)])
 
 def save(rgba, name):
