@@ -18,7 +18,7 @@ const OPENING_TILE_PIXELS = 76;
 import { imageUrl } from './event-icon.ts';
 import { type Corner, readLakeCorners, addLakeCorners, removeLakeCorners } from '../data/lake-corners.ts';
 import { readLakePieces, saveLakePieces, removeLakePiece } from '../data/lake-pieces.ts';
-import { type PlacedElement, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt } from '../data/map-elements.ts';
+import { type PlacedElement, watchMapElements, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt } from '../data/map-elements.ts';
 
 export interface MapCity { id: string; name: string; tag: string; x: number; y: number }
 
@@ -380,7 +380,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
     placedObjects.filter(one => FORT_COUNTS[one.object.kind]).map(one => landmarkName(one.object.x, one.object.y, one.object.size, FORT_RUINS_TIMES, one.object.label()?.[0] ?? '', one.object.kind.startsWith('fortress') ? FORTRESS_LOOK : 1)).join('') + '</g>';
   const labels = landmarkNames + '<g class="hm-city-names">' + placedObjects.filter(one => !(one.object instanceof NoPorting) && !FORT_COUNTS[one.object.kind]).map(nameUnder).join('') + '</g>' +
     '<g class="hm-facility-names">' + placedObjects.filter(one => one.object instanceof NoPorting).map(nameUnder).join('') + '</g>';
-  return layer('near') + layer('far') + layer('far', 'squares', true) + obstaclesMarkup(items) + `<g class="hm-not-needed">${notNeededMarks}</g>` + '<g class="hm-hover-mark"></g>' + `<g class="hm-selected-mark">${mark}</g>` + pictures + labels;
+  return layer('near') + layer('far') + layer('far', 'squares', true) + `<g class="hm-obstacles">${obstaclesMarkup(items)}</g>` + `<g class="hm-not-needed">${notNeededMarks}</g>` + '<g class="hm-hover-mark"></g>' + `<g class="hm-selected-mark">${mark}</g>` + pictures + labels;
 }
 
 // An item's picture in the column.
@@ -494,6 +494,13 @@ function redraw(): void {
     if (map) { placeObjectBar(map); showWhere(map); }
   });
 }
+// Only the water and mountains drawn again, the rest of the page as it is (her, 18 Dec 00:16: "can we redraw just the
+// changed tiles?"): painting, a lake piece picked, or someone else's change arriving.
+function redrawObstacles(): void {
+  const group = mapOf()?.querySelector<SVGGElement>('.hm-obstacles');
+  if (!group) { redraw(); return; }
+  group.innerHTML = obstaclesMarkup((placed ?? []).filter(inThisView));
+}
 const ON_TOP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">' +
   '<rect x="3" y="9" width="11" height="11" rx="2" opacity="0.5"/><rect x="9" y="4" width="11" height="11" rx="2" fill="currentColor" fill-opacity="0.25"/></svg>';
 // The square a banner or HQ claims.
@@ -560,13 +567,20 @@ function setLakeOption(item: PlacedElement, option: LakeOption | null): void {
   const toForget = option ? tiles.filter(one => LakePieceSet.isDefault(one.piece) && lakePicks.has(`${one.x},${one.y}`))
     : lakePicks.has(key) ? [{ x: item.x, y: item.y, piece: '' }] : [];
   const state = hooks.stateNumber;
+  // Shown at once; the database is told after.
+  const before = { picks: new Map(lakePicks), corners: landCorners };
+  for (const one of toSave) lakePicks.set(`${one.x},${one.y}`, one.piece);
+  for (const one of toForget) lakePicks.delete(`${one.x},${one.y}`);
+  landCorners = [...landCorners.filter(one => !toAuto.some(gone => gone.x === one.x && gone.y === one.y)), ...toLand];
+  problem = '';
+  redraw();
   Promise.all([addLakeCorners(state, toLand), removeLakeCorners(state, toAuto), saveLakePieces(state, toSave),
-    ...toForget.map(one => removeLakePiece(state, one.x, one.y))]).then(() => {
-    for (const one of toSave) lakePicks.set(`${one.x},${one.y}`, one.piece);
-    for (const one of toForget) lakePicks.delete(`${one.x},${one.y}`);
-    landCorners = [...landCorners.filter(one => !toAuto.some(gone => gone.x === one.x && gone.y === one.y)), ...toLand];
-    problem = '';
-  }).catch(error => { problem = `Not saved: ${(error as Error).message}`; }).finally(() => redraw());
+    ...toForget.map(one => removeLakePiece(state, one.x, one.y))]).catch(error => {
+    lakePicks.clear(); for (const [key, piece] of Array.from(before.picks)) lakePicks.set(key, piece);
+    landCorners = before.corners;
+    problem = `Not saved: ${(error as Error).message}`;
+    redraw();
+  });
 }
 
 // Under the element's bottom corner, wherever the map has moved it.
@@ -960,7 +974,7 @@ function obstaclesMarkup(items: PlacedElement[]): string {
   };
   // the cracks and light on the ice, made in the browser from each lake's shape (one picture per lake: pieces that
   // touch, sides or corners); drawn once ready
-  const cracks = lakesOf(pieces).map(group => LakeCracks.picture(group.map(placeOf), 1, () => redraw())).filter(one => one !== null)
+  const cracks = lakesOf(pieces).map(group => LakeCracks.picture(group.map(placeOf), 1, () => redrawObstacles())).filter(one => one !== null)
     .map(one => `<image href="${one!.href}" x="${one!.left.toFixed(3)}" y="${one!.top.toFixed(3)}" width="${one!.width.toFixed(3)}" height="${one!.height.toFixed(3)}" preserveAspectRatio="none"/>`).join('');
   const lake = pieces.map(placeOf).map(p => `<image href="${p.file}" x="${p.left.toFixed(3)}" y="${p.top.toFixed(3)}" width="${TILE_WIDTH}" height="1" preserveAspectRatio="none"/>`).join('') +
     // Water too small for ice corners (1-3 tiles, a line one tile wide): the game's puddle on each tile, a shape
@@ -1229,9 +1243,19 @@ function watchClicks(): void {
     skipClickUntil = Date.now() + 250;
     clearUnder(map);
     if (!tiles.length) return;
+    // Shown at once, before the database answers; the saved rows take their place when it does.
+    const now = new Date().toISOString();
+    const waiting = tiles.map(([x, y]) => ({ id: `waiting:${kind}:${x},${y}`, map: 'both', kind, x, y, allianceId: null, createdAt: now }));
+    placed = [...(placed ?? []), ...waiting];
+    redrawObstacles();
+    const isWaiting = (one: PlacedElement) => waiting.some(wait => wait.id === one.id);
     placeMapElements(hooks.stateNumber, tiles.map(([x, y]) => ({ kind, x, y, map: 'both' })))
-      .then(items => { placed = [...(placed ?? []), ...items]; problem = ''; })
-      .catch(error => { problem = `Not placed: ${(error as Error).message}`; }).finally(() => redraw());
+      .then(items => {
+        placed = [...(placed ?? []).filter(one => !isWaiting(one)), ...items.filter(item => !(placed ?? []).some(one => one.id === item.id))];
+        problem = '';
+        redrawObstacles();
+      })
+      .catch(error => { placed = (placed ?? []).filter(one => !isWaiting(one)); problem = `Not placed: ${(error as Error).message}`; redraw(); });
   });
 
   // Dragging moves an element only once it is selected: select it, then press on it again and drag; pressing on
@@ -1612,6 +1636,44 @@ function mostPlayers(everyone: number[][], candidates: number[][], width: number
   return [held.reduce((sum, point) => sum + point[0], 0) / held.length, held.reduce((sum, point) => sum + point[1], 0) / held.length];
 }
 
+// Live editing (her, 18 Dec 00:13: "if someone else is placing them i don't see their changes unless I refresh"):
+// every change from anyone arrives as it is made. Water and mountains draw only themselves again; anything else the
+// whole map. A row already held (one's own change, already shown) changes nothing.
+let liveStateNumber = 0;
+let lakesTimer = 0;
+function watchLive(stateNumber: number): void {
+  if (liveStateNumber === stateNumber) return;
+  liveStateNumber = stateNumber;
+  const after = (kind: string | undefined) => { if (isObstacle(kind)) redrawObstacles(); else redraw(); };
+  watchMapElements(stateNumber, {
+    changed: row => {
+      const list = placed ?? [];
+      const held = list.find(one => one.id === row.id);
+      if (held && held.kind === row.kind && held.x === row.x && held.y === row.y && held.allianceId === row.allianceId && held.map === row.map) return;
+      // a tile of one's own painting still waiting for its row: the row takes its place
+      placed = [...list.filter(one => one.id !== row.id && one.id !== `waiting:${row.kind}:${row.x},${row.y}`), row];
+      after(row.kind);
+    },
+    removed: id => {
+      const gone = placed?.find(one => one.id === id);
+      if (!gone) return;
+      placed = (placed ?? []).filter(one => one.id !== id);
+      if (selectedId === id) selectedId = '';
+      after(gone.kind);
+    },
+    // several rows change together: read once they have settled
+    lakes: () => {
+      window.clearTimeout(lakesTimer);
+      lakesTimer = window.setTimeout(() => void Promise.all([readLakeCorners(stateNumber), readLakePieces(stateNumber)]).then(([corners, picks]) => {
+        landCorners = corners;
+        lakePicks.clear();
+        for (const one of picks) lakePicks.set(`${one.x},${one.y}`, one.piece);
+        redrawObstacles();
+      }).catch(() => undefined), 150);
+    }
+  });
+}
+
 // The middle of an alliance's members (the median of their x and of their y), so a few far cities do not pull it.
 function middleOf(cities: MapCity[]): [number, number] {
   const middle = (values: number[]) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
@@ -1631,6 +1693,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
       for (const one of rows) lakePicks.set(`${one.x},${one.y}`, one.piece);
       redraw();
     }).catch(() => undefined);
+    watchLive(given.stateNumber);
   }
   if (!cities) return '<div class="work-page hive-page"><p class="empty">Reading the state\'s cities.</p></div>';
   const byTag = new Map<string, MapCity[]>();

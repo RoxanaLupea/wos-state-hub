@@ -71,3 +71,27 @@ export async function setMapElementPlacedAt(id: string, createdAt: string): Prom
   const { error } = await database().from('map_elements').update({ created_at: createdAt }).eq('id', id);
   if (error) throw new Error(error.message);
 }
+
+// Live editing of the map (her, 18 Dec 00:13): every element placed, changed or removed in the state, and every lake
+// piece or corner change, arrives as it is made. Deletes carry only the id. Returns the function that stops listening.
+export function watchMapElements(stateNumber: number, changes: {
+  changed: (element: PlacedElement) => void;
+  removed: (id: string) => void;
+  lakes: () => void;
+}): () => void {
+  const channel = database().channel('map-' + stateNumber);
+  const filter = `state_number=eq.${stateNumber}`;
+  channel.on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'map_elements', filter },
+    (payload: { new: Record<string, unknown> }) => changes.changed(placedOf(payload.new)));
+  channel.on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'map_elements', filter },
+    (payload: { new: Record<string, unknown> }) => changes.changed(placedOf(payload.new)));
+  channel.on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'map_elements' },
+    (payload: { old: Record<string, unknown> }) => changes.removed(String(payload.old.id)));
+  channel.on('postgres_changes', { event: '*', schema: 'public', table: 'lake_pieces', filter }, () => changes.lakes());
+  channel.on('postgres_changes', { event: '*', schema: 'public', table: 'lake_corners', filter }, () => changes.lakes());
+  // deletes cannot be filtered
+  channel.on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'lake_pieces' }, () => changes.lakes());
+  channel.on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'lake_corners' }, () => changes.lakes());
+  channel.subscribe();
+  return () => { void database().removeChannel(channel); };
+}
