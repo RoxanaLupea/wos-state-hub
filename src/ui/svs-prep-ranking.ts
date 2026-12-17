@@ -130,7 +130,8 @@ export class SvsPrepRanking extends PrepRanking {
 }
 
 // Fortress > Season, under the Alliance season totals (her, 16 Dec 23:31: "a ranking of the top 4 and the total and the
-// percentage"): the 4 main alliances each with its academies, as the totals count them. The SvS counted are the 2 before
+// percentage"): the 4 main alliances, each on its own points, without its academies (her, 17 Dec 03:04: "I didn't ask you
+// to add the academies"). The SvS counted are the 2 before
 // the season starts (her, 17 Dec 00:12: "For each fort season that starts, we are going to count the previous 2 SvSs").
 export class SeasonPrepRanking extends PrepRanking {
   // The season starts with its first phase's week, six days before that phase's battle.
@@ -142,8 +143,7 @@ export class SeasonPrepRanking extends PrepRanking {
   }
 
   protected groupsOf(alliances: Alliance[]): PrepGroup[] {
-    return PrepRanking.mains(alliances).map(main =>
-      new PrepGroup(main, [main.id, ...alliances.filter(one => one.mainAllianceId === main.id).map(one => one.id)]));
+    return PrepRanking.mains(alliances).map(main => new PrepGroup(main, [main.id]));
   }
 
   protected columns(): Column<PrepLine>[] {
