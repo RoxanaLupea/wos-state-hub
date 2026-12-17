@@ -9,7 +9,7 @@ from PIL import Image
 
 TILE = 400; W, H = 4 * TILE, int(round(4 * TILE / 1.41))
 rng = np.random.default_rng(1458)
-seeds = rng.random((11, 2)) * [W, H]
+seeds = rng.random((17, 2)) * [W, H]          # cells about a tile across, as in her game lake
 copies = np.vstack([seeds + [dx * W, dy * H] for dx in (-1, 0, 1) for dy in (-1, 0, 1)])
 vor = Voronoi(copies)
 
@@ -31,8 +31,8 @@ for (i, j), ridge in zip(vor.ridge_points, vor.ridge_vertices):
     a, b = vor.vertices[ridge[0]], vor.vertices[ridge[1]]
     if not (-W * 0.6 < (a[0] + b[0]) / 2 < W * 1.6 and -H * 0.6 < (a[1] + b[1]) / 2 < H * 1.6): continue
     r = np.random.default_rng(periodic_key(a, b))
-    if r.random() < 0.4 or np.hypot(*(b - a)) < 60: continue      # some sides missing, no tiny bits
-    start, end = (0.0, 1.0) if r.random() < 0.6 else sorted(r.random(2))
+    if r.random() < 0.15 or np.hypot(*(b - a)) < 40: continue      # a few sides missing, no tiny bits
+    start, end = (0.0, 1.0) if r.random() < 0.85 else sorted(r.random(2))
     n = 7; ts = np.linspace(start, end, n)
     normal = np.array([-(b - a)[1], (b - a)[0]]) / (np.hypot(*(b - a)) + 1e-9)
     pts = [a + (b - a) * t + normal * (r.normal(0, 7) if 0 < k < n - 1 else 0) for k, t in enumerate(ts)]

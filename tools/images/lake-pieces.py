@@ -101,8 +101,14 @@ def only_ice(rgba, code):
     light = (0.3 * r + 0.59 * g + 0.11 * b > 195) | (g > b - 20)
     rgb[joins & (ice > 0) & light] = WALL.astype(np.uint8)
     # a thin dark line along the whole shore, the same in every piece, so the border runs on unbroken
-    line = (ice > 0) & (cv2.dilate(((ice == 0) & diamond(0)).astype(np.uint8), np.ones((7, 7), np.uint8)) > 0)
-    rgb[line] = (rgb[line] * 0.35 + WALL * 0.65).astype(np.uint8)
+    # as in the game (her lake, 17 Dec 14:54): shores with the snow above them show the dark wall, shores with the
+    # snow below them a white lip of snow
+    land = ((ice == 0) & diamond(0)).astype(np.uint8)
+    line = (ice > 0) & (cv2.dilate(land, np.ones((7, 7), np.uint8)) > 0)
+    above = cv2.dilate(land, np.ones((9, 1), np.uint8), anchor=(0, 8)) > 0      # snow just above this pixel
+    rgb[line & above] = (rgb[line & above] * 0.35 + WALL * 0.65).astype(np.uint8)
+    lip = line & ~above
+    rgb[lip] = (rgb[lip] * 0.3 + np.array([236, 242, 252]) * 0.7).astype(np.uint8)
     # specks of the red line's leftover tint (green-cyan or pink) take the plain blue
     r, g, b = [rgb[..., c].astype(int) for c in range(3)]
     tinted = ((g > b - 20) | (r > g)) & (ice > 0)
