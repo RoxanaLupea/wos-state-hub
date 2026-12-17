@@ -120,6 +120,11 @@ for n, g in enumerate(sorted(groups, key=len, reverse=True)):
         k2, lab2, _, _ = cv2.connectedComponentsWithStats(whiteish.astype(np.uint8))
         touches = set(np.unique(lab2[cv2.dilate(land.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0])) - {0}
         inner = whiteish & ~np.isin(lab2, list(touches))
+        # bright spots of light near the shore: white more than 8 px from the land is not part of the shore edge
+        from_land = cv2.distanceTransform((~land).astype(np.uint8), cv2.DIST_L2, 5)
+        glint = (middle.astype(int).sum(2) > full.astype(int).sum(2) + 40) & ice_only & (from_land > 8)
+        glint = cv2.dilate(glint.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+        inner = inner | (glint & ice_only)
         middle[inner] = full[inner]
     piece = np.dstack([middle, (alpha * 255).astype(np.uint8)])
     # march arrows and the alliance border line are brighter and bluer than any ice: such a piece is not used
