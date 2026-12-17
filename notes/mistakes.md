@@ -233,3 +233,6 @@ Mistakes: 50
 - 17 Dec 15:00-15:18 (lakes): changed the lake pieces round after round by guessing (cracks, white lip, snow rim,
   thresholds) without comparing to her game screenshots; then threw away unpublished changes without telling her what
   they were first. Rule: list what a change is before making or dropping it, and check pieces against the game.
+- 17 Dec (lakes): "remove the snow" meant only the land outside the shore line (the pieces lie on the map's snow);
+  cut by colour instead, so white snow inside the border went too. Then bent pieces to hide joins that came from
+  pairing pieces that were never neighbours in her screenshots. Stay on the stated purpose; ask when a rule is unclear.
