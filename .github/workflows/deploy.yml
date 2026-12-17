@@ -112,6 +112,29 @@ jobs:
             mkdir site/preview
             cp -r preview/dist/. site/preview/
           fi
+      # The code files of the versions published in the last day stay on the site (Vite's guide, "version skew"; her,
+      # 17 Dec: "This is a serious problem"): a page the browser kept from before this publish still finds its code
+      # instead of staying blank. assets/kept.txt lists each kept file and when it was first published; the first time,
+      # the published page itself says which files it uses. The page also reloads itself once if a file is missing.
+      - name: Keep the last day's code files
+        run: |
+          now=$(date -u +%s)
+          for part in "" "preview/"; do
+            folder="site/${part}assets"
+            [ -d "$folder" ] || continue
+            address="https://wos-state-hub.com/${part}"
+            curl -fsS "${address}assets/kept.txt" -o old-kept.txt || : > old-kept.txt
+            curl -fsS "${address}" | grep -o 'assets/[A-Za-z0-9._-]*' | sed "s|assets/||; s|$| $now|" >> old-kept.txt || true
+            : > "$folder/kept.txt"
+            for file in "$folder"/*; do
+              name=$(basename "$file"); [ "$name" = kept.txt ] || echo "$name $now" >> "$folder/kept.txt"
+            done
+            sort -u -k1,1 old-kept.txt | while read -r name since; do
+              [ -n "$name" ] && [ ! -e "$folder/$name" ] && [ $((now - since)) -lt 86400 ] || continue
+              curl -fsS "${address}assets/$name" -o "$folder/$name" && echo "$name $since" >> "$folder/kept.txt" || rm -f "$folder/$name"
+            done
+            echo "${part:-live}: $(wc -l < "$folder/kept.txt") code files kept"
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

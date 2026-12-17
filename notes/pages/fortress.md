@@ -216,3 +216,47 @@ Follows the standards; this file holds what is particular to Fortress.
 - One card per main alliance (and those added with Add alliance, typed tag matched to ours): each its own Add (player,
   role), one list: picture, name, role under it (tap to switch Lead/Junior lead), cross asks first.
 - Season planning (preview): 1st-4th pickable, places under the totals, arrows order the totals' alliances (kept with the draft).
+- Admins can change anything on the site; at most a warning, never a block (her, 16 Dec 22:49: "I am admin. I need rights to do anything I want ... At most, you give me a warning").
+- SvS preparation under the Alliance season totals (her, 16 Dec 23:31: "a ranking of the top 4 and the total and the
+  percentage underneath the Alliance season totals"): the SvS whose day falls in the season on screen (from the first
+  phase's week to the last battle), the 4 main alliances each with its academies (as the totals count them), their
+  points and their share of our state's points in those SvS. On a phone under the stronghold rewards. Built on
+  src/ui/svs-prep-ranking.ts, the same class as State > Results' ranking.
+- 16 Dec 23:36-23:39, her: the SvS ranking drawn as the totals ("after that much design, you thought to just put it
+  there like that?"): now the Fort/SH table look in a blue tint. The season as lines while planning, from her sheet
+  State - Fortress Battle Rewards (Alliance Assignment, the table on the right): under the places, one row per fort,
+  each run of the same holder one bar, a line where it changes, 4 distinct colours by place family (1ST/1st/EX1 ...),
+  "lowercase and x ... slightly fainter, but still the same color" (fortress.ts SeasonLines). The season one column
+  narrower ("the fortress table can be narrower ... reduce the distance between them a little and make more room"):
+  then (23:43, "You are not allowed to touch the height of the left table ... the size of any of the items ... The
+  only thing you are allowed to touch ... is the distance between phases"; 23:45 "Make it fit in 11 columns"): the
+  season on 11 of the main area's 12 columns, every tag and tile its own size, the space between phases a quarter less;
+  the side on 12-16. The planning bar takes a second line only when it does not fit.
+- Planning's side order (her, 16 Dec 23:49): the lines on top, then the Fort and SH totals, the places, the SvS ranking
+  "the last thing on the page". The places are a panel too, with small boxes ("the alliances really do not need to be
+  that big"), each name right beside its box and the columns further apart than that.
+- 16 Dec 23:57, her: not planning, the side reads Fort, SH, SvS prep points, then the lines; the lines a little less
+  tall; "the tags for first and all of that will match those colors": every place (1ST, 1st, EX1 ...) takes its
+  family's colour (fortress.ts placeColour, the academy and extra fainter), and each line is drawn in the colour of
+  its holder's tag (tagColour), so with alliances shown the lines take the alliances' own colours.
+- 17 Dec 00:09, her: picking a different holder for a fort resets who it counts for ("Once I pick a different thing like
+  EX1 or EX2 ... the counts for should reset ... that shouldn't stick"); picking the same holder keeps it. In drafts and
+  in the published season alike.
+- 17 Dec 00:12, her: the season's SvS ranking counts "the previous 2 SvSs" before the season starts (its first phase's
+  week), not the SvS inside it.
+- 17 Dec 00:15-00:16, her: 1ST to 4TH are the main alliances in the order of the season's SvS prep ranking ("they
+  swap"), the lowercase ones their academies; a place picked by hand in a plan still wins. The extras stay placeholders:
+  each main alliance is to add a third alliance just for forts. The side fits a monitor's height (lines shorter,
+  panels closer).
+- 17 Dec 00:19, her: the planning switch reads Rank and Tag. While planning, the SvS ranking is the places' table: each
+  rank (1ST to 4TH in its colour), the alliance, its prep points and share, and the rank's academy (1st ...) and extra
+  (EX1 ...) picked on the same row; the separate places panel is gone. The ranking alone decides 1ST to 4TH.
+- 17 Dec 00:26-00:34, her (accepted "decent", pushed): while planning the side reads, bottom up, the SvS ranking, SH, Fort,
+  and the lines filling what is left; the side ends exactly where the season's table ends (measured after each draw,
+  main.ts matchSeasonSide). Each rank one colourful pill (1ST TOP ...), centred; tapped, a pop-up over it picks its
+  academy (1st) and extra (EX1). On a phone the old reward tables are replaced by the same panels under the season
+  (Fort, SH, SvS prep points, lines). Mockups first: changes are shown as pictures and pushed only on her word.
+- 17 Dec 00:37-00:41, her ("I need to be able to check that and edit and load one of the drafts"): planning works on a
+  phone too. Edit opens the same plans' bar (Current/Next, Rank/Tag, drafts, Private/Publish/Delete, Cancel/Save),
+  wrapping over the screen; a tapped fort's choices float as a pop-up; under the season the lines, Fort, SH and the SvS
+  ranking with its rank pop-up. Seen: the Season tab still names the season on screen (16) while 17 is planned.

@@ -65,7 +65,23 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   first: mountains and lakes, cities on Plan, skins and the simple/skin view, the map as squares.
   12:36 her: every object is selected the same way with the same animation; her frames are moments of it. Built so:
   one ring and line beat for all, each comparison stopped at its frame's moment.
-- Waits on her: mountain and lake pictures; slider numbers for the other elements; yes or no on a tag column in
+- 17 Dec 15:10, on the preview: lakes with the game's lake pieces (LakeShape in map-objects.ts; pieces from
+  tools/images/lake-pieces.py, cracks from tools/images/lake-surface.py). A corner is ice when its 4 tiles are lake;
+  each tile's piece from its 4 corners; a lake tile with no ice corner shows a puddle. Selecting a water tile offers
+  the pieces that fit it + Auto: the choice turns corners to land (table lake_corners, her yes 15:01), neighbours follow.
+- 17 Dec 19:30, on the preview (7ebe6be): lakes drawn from the 30 confirmed game pieces (public/images/map/lake/v2,
+  src/data/lake-pieces.json from tools/images/lake-from-shots/export_lake_pieces.py); LakeShape.chosenPieces picks by
+  corners, then edges matching neighbours, ties to the default; 1-3 tile water as one puddle. Next: cracks in the
+  browser (cracks.py is the look she approved), then swapping a variant by hand (needs a table: ask her first).
+- 17 Dec 17:00, workspace only (her rule: nothing to the site without her yes): lake pieces rebuilt from her shots
+  with real game pixels. tools/images/lake-from-shots/build_lake.py lines up every set (all overlaps within ~1.5 px),
+  cuts 550x390 tiles on the game grid. Sets: lake1 0-32, lake2 64-97 (+ her full picture 98), lake3 99-127,
+  lake3b 33-36, lake4 38-43, lake5 55-63, lake6 44-53. Next, each with her okay: remove lake2's pale blob and dark
+  marks; cut only the land snow outside the shore (fade a few px on the land side); sort tiles by corner state and
+  check the joining rules rebuild every lake; then she sends lake pictures to check nothing is missing.
+  Water and mountains selected in red. The Hive map keeps its place and zoom across reloads (localStorage).
+  Live 14:45 (her yes): one fresh reload when code files are gone; publishing keeps the last day's code files.
+- Waits on her: mountain pictures; slider numbers for the other elements; yes or no on a tag column in
   map_elements; whether a dead banner holds tiles; TOP and top's colours (their banner colours offered).
 
 ## Parked (her, 15 Dec 13:11: "skip it, we're gonna get to it later")
@@ -252,3 +268,14 @@ and Alliance requests as three cards on one page.
 - 14 Dec 19:46-19:50: calendar colours on the preview: Showdown #2673B7/#175796 and Winter Siege #4463C3/#3048A6 (logo blues, logoColors), Championship #3E60A8/#BE3C2E with logoColors (blue, purple, red). Mockups: Canyon card ends in #E8B85A; calendar cards 19.375rem on the phone, min(22.875rem, panel - 2.45rem) on a computer.
 - 15 Dec 02:35: Tyrant line-up with 3 alliances mocked (tools/render/mockups/roster3.css): Attendance 8 columns, alliances share 8; row squeezed. Waiting on her.
 - 16 Dec: Tyrant pictures all on their rewards; Truck and Prediction shops (Shop tab) and Frostwind missions (Missions tab) added on her yes (preview). Line-up: threshold 59,813,611,399 saved, alliances DVL SKY TOP; their game powers saved in rosters.game_power (her yes) and shown on the cards. Not on the site: the 5 titles, Tyrant's Gift, Commendation chest pictures, Alliance Preparation Points picture (hers).
+
+## SvS preparation ranking and season lines (live 17 Dec 00:05)
+- Live and on the preview: State > Results ranking, Fortress > Season ranking, the season lines, 11 columns, place colours, EX counting for 1ST-4TH, season arrows.
+- 7 Nov alliance prep points: not on Whiteout Stats; only the game or WoS Oracle (Discord sign-in) might have them.
+- 5 Dec state total and days replaced with Whiteout Stats' exact numbers (her yes, 17 Dec).
+- Waits on the alliances: each main alliance adds a third alliance just for forts (the EX places are placeholders until then).
+
+- 17 Dec: shard rewards follow the generation by each phase's battle day (2 heroes of 2 generations back); live and preview. Next: eye + name for shared drafts before Edit (view only), mockup first.
+- 17 Dec 03:15: live and preview: shared-draft view (eye), Rewards/Bars switch, bars beside the season only while editing, not editing the side is ranking, Fort, SH, forts per phase (forts only, ranking order), prep points in full, ranking without academies. Open: "a slight space at the top" (not done, unclear).
+- Next (her, 17 Dec 03:14): anyone may edit someone else's shared draft, but saving never overwrites the maker's draft (save as their own copy). Mockup first.
+- 17 Dec 03:28: live and preview: Rank/Tag while viewing a draft; TIF (lord_tif) given DVL R4 + state manager (keeps Compare); Bombastic given Compare. She said "we're gonna fix it another time" about the season page.

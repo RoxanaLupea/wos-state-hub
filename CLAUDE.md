@@ -34,6 +34,10 @@ We are partners. She describes; Claude builds, carefully, and helps her move for
 
 ## Facts
 
+- Admins can do everything on the site: at most a warning, never a block (her, 16 Dec 22:49).
+- Preview or live: every time, ask her which; never decide it (her, 16 Dec 22:59: "If you ever are in a situation where
+  you think, should I put this on the preview or should I put it live? You ask me").
+
 - Database: Supabase project "wos-state-hub", id tnfghlayeguyheoyrakq. Writing game facts she sends: at once, her as
   the source. Any other database change: say in a few lines what changes and wait for her yes. Calls to outside
   websites go through admin_tools.http (supabase/admin-tools.sql); the Whiteout Stats API key is never in the repo.
