@@ -310,10 +310,10 @@ export class NoPorting extends AreaObject {
     super(kind, x, y, size, picture, owner, kind.startsWith('facility'), 'all', !kind.startsWith('facility'));
   }
   reach(): number { return this.areaReach; }
-  // As the game labels a facility (her screenshots, 16 Dec 17:27): "Lv. 3 Tech Facility", its alliance's tag under it.
+  // A facility's name kept short so it does not crowd the map (her, 17 Dec): "Lv. 3 Tech", its alliance's tag under it.
   override label(tag?: string): string[] | undefined {
     if (!this.kind.startsWith('facility')) return undefined;
-    return [`Lv. ${this.level ?? ''} ${this.facilityType ?? ''} Facility`.replace(/\s+/g, ' '), ...(tag ? [tag] : [])];
+    return [`Lv. ${this.level ?? ''} ${this.facilityType ?? ''}`.replace(/\s+/g, ' ').trim(), ...(tag ? [tag] : [])];
   }
   override blocks(tile: Tile): boolean {
     const reach = this.reach();
