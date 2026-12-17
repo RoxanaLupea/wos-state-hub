@@ -69,6 +69,10 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   tools/images/lake-pieces.py, cracks from tools/images/lake-surface.py). A corner is ice when its 4 tiles are lake;
   each tile's piece from its 4 corners; a lake tile with no ice corner shows a puddle. Selecting a water tile offers
   the pieces that fit it + Auto: the choice turns corners to land (table lake_corners, her yes 15:01), neighbours follow.
+- 17 Dec 20:11, on the preview: the picker offers only pieces that fit, looked up in the table of what may touch what
+  (fits/open in src/data/lake-pieces.json, made by tools/images/lake-from-shots/export_lake_pieces.py), thumbnails are
+  the v2 pieces. Open: two choices can look the same on the map (2/3 and 5/6 on X719 Y484). A picked shape is kept
+  until reload; keeping it needs a table (state, X, Y, piece): waits on her yes.
 - 17 Dec 19:30, on the preview (7ebe6be): lakes drawn from the 30 confirmed game pieces (public/images/map/lake/v2,
   src/data/lake-pieces.json from tools/images/lake-from-shots/export_lake_pieces.py); LakeShape.chosenPieces picks by
   corners, then edges matching neighbours, ties to the default; 1-3 tile water as one puddle. Cracks on the preview

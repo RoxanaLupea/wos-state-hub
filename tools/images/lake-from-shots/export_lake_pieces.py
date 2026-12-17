@@ -13,5 +13,12 @@ for name in used:
              for (a, b), _, (c, d) in EDGES for (a, b) in ((a, b), (c, d))}
     out.append({'name': name, 'corners': p['code'], 'copies': p['copies'], 'edges': edges})
 out.sort(key=lambda t: (t['corners'], -t['copies']))
+# The table of what may touch what (her, 17 Dec 20:00: known for all combinations, not tried on a click): for each of
+# its 4 sides, the pieces whose facing side meets it, and whether the side may face no lake piece at all.
+SIDES = [('TR', 'LB'), ('RB', 'TL'), ('BL', 'RT'), ('LT', 'BR')]
+off = lambda a, b: sum(x != y for x, y in zip(a, b))
+for one in out:
+    one['fits'] = {mine: [o['name'] for o in out if off(one['edges'][mine], o['edges'][theirs]) <= 3] for mine, theirs in SIDES}
+    one['open'] = [mine for mine, _ in SIDES if off(one['edges'][mine], '0' * 48) <= 3]
 json.dump(out, open(f'{REPO}/src/data/lake-pieces.json', 'w'), indent=0)
 print(len(out), 'pieces;', sum(os.path.getsize(f'{REPO}/public/images/map/lake/v2/{t["name"]}.webp') for t in out) // 1024, 'KB')
