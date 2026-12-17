@@ -3,6 +3,7 @@
 // specified it" and the notes under it. Not wired into the map yet: this is the plan for the code, waiting on her okay.
 
 import { imageUrl } from './event-icon.ts';
+import LAKE_PIECES from '../data/lake-pieces.json';
 
 // One spot on the map. The state is 1200 x 1200 tiles, 0,0 to 1199,1199.
 export interface Tile { x: number; y: number; }
@@ -276,11 +277,71 @@ export class LakeShape {
     }
     return Array.from(fitting);
   }
+  // Every lake tile's piece. The corners decide which pieces fit; among those, the one whose edges meet the pieces
+  // around it (the ice crosses each shared edge at the same spots; a tile with no piece has no ice on that edge);
+  // where several meet equally, the one the game shows most (her, 17 Dec 17:43: "make one the default").
+  // Tiles with no ice corner get no piece: they are drawn as a puddle (puddleTiles).
+  chosenPieces(): Map<string, LakePieceFacts> {
+    const chosen = new Map<string, LakePieceFacts>(), options = new Map<string, LakePieceFacts[]>();
+    for (const key of Array.from(this.lake)) {
+      const [x, y] = key.split(',').map(Number);
+      const code = this.pieceAt(x, y);
+      const fits = code && code !== 'puddle' ? LakePieceSet.withCorners(code) : [];
+      if (fits.length) { options.set(key, fits); chosen.set(key, fits[0]); }
+    }
+    const misfit = (x: number, y: number, piece: LakePieceFacts) => LAKE_EDGES.reduce((sum, [edge, dx, dy, theirs]) => {
+      const other = chosen.get(`${x + dx},${y + dy}`);
+      return sum + LakePieceSet.difference(piece.edgeBits[edge], other ? other.edgeBits[theirs] : null);
+    }, 0);
+    const keys = Array.from(options.keys()).sort();
+    for (let sweep = 0; sweep < 6; sweep++) {
+      let changed = false;
+      for (const key of keys) {
+        const [x, y] = key.split(',').map(Number);
+        const fits = options.get(key)!;
+        let best = fits[0], bestCost = misfit(x, y, best);           // ties: the default
+        for (const piece of fits.slice(1)) {
+          const cost = misfit(x, y, piece);
+          if (cost < bestCost) { best = piece; bestCost = cost; }
+        }
+        if (best !== chosen.get(key)) { chosen.set(key, best); changed = true; }
+      }
+      if (!changed) break;
+    }
+    return chosen;
+  }
   pieces(): LakePiece[] {
-    return Array.from(this.lake).map(key => key.split(',').map(Number))
-      .map(([x, y]) => ({ x, y, file: this.pieceAt(x, y) }))
-      .filter((one): one is LakePiece => one.file !== null)
-      .map(one => ({ ...one, file: `map/lake/${one.file}` }));
+    return Array.from(this.chosenPieces()).map(([key, piece]) => {
+      const [x, y] = key.split(',').map(Number);
+      return { x, y, file: `map/lake/v2/${piece.name}` };
+    });
+  }
+  // Water with no ice corner yet (1-3 tiles, a line one tile wide): drawn as one puddle that follows the tiles, so
+  // placed water always shows (her, 17 Dec 18:34).
+  puddleTiles(): Tile[] {
+    return Array.from(this.lake).map(key => key.split(',').map(Number)).filter(([x, y]) => this.pieceAt(x, y) === 'puddle')
+      .map(([x, y]) => ({ x, y }));
+  }
+}
+
+// The game's lake pieces, cut from her screenshots (tools/images/lake-from-shots, export_lake_pieces.py): each
+// piece's corners, how often the game showed it, and along each edge where its ice touches (48 spots, 1 = ice).
+export interface LakePieceFacts { name: string; corners: string; copies: number; edgeBits: Record<string, Uint8Array>; }
+// Each edge of a tile, the neighbour across it (dx, dy) and that neighbour's same edge, walked the same way.
+const LAKE_EDGES: [string, number, number, string][] = [['TR', 1, 0, 'LB'], ['RB', 0, -1, 'TL'], ['BL', -1, 0, 'RT'], ['LT', 0, 1, 'BR']];
+export class LakePieceSet {
+  private static readonly all: LakePieceFacts[] = (LAKE_PIECES as { name: string; corners: string; copies: number; edges: Record<string, string> }[])
+    .map(one => ({ name: one.name, corners: one.corners, copies: one.copies,
+      edgeBits: Object.fromEntries(Object.entries(one.edges).map(([edge, bits]) => [edge, Uint8Array.from(bits, bit => (bit === '1' ? 1 : 0))])) }));
+  // The pieces with these corners, the one the game shows most first.
+  static withCorners(code: string): LakePieceFacts[] {
+    return LakePieceSet.all.filter(one => one.corners === code).sort((a, b) => b.copies - a.copies);
+  }
+  // How many of the 48 spots along an edge disagree (no neighbour piece: it has no ice there).
+  static difference(mine: Uint8Array, theirs: Uint8Array | null): number {
+    let count = 0;
+    for (let i = 0; i < mine.length; i++) count += mine[i] !== (theirs ? theirs[i] : 0) ? 1 : 0;
+    return count;
   }
 }
 
