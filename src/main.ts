@@ -1767,6 +1767,7 @@ function fortressSeasonMarkup(): string {
       showsLines: fortPlans.planning,
       linesFirst: fortPlans.planning,
       asBars: !fortPlans.planning && fortPlans.asBars,
+      rankingFirst: !fortPlans.planning,
       totalsOrder: open ? (places.order ?? '').split(',').filter(Boolean) : [], ordersTotals: Boolean(open)
     };
     if (onComputer()) return seasonSteps(seasonPlanPage(planned)) + fortProblemLine() + fortPlansAsk();
@@ -1774,7 +1775,7 @@ function fortressSeasonMarkup(): string {
     // edit and load one of the drafts"): the plans' bar, the season, then the panels the computer shows beside it.
     return seasonTable({ ...planned, wayBack: fortPlans.planning ? '' : wayBack }) + fortProblemLine() +
       (planned.showsAlliances ? phoneSeasonPanels(planned.assignments, planned.seasonStart, planned.prepRanking ?? '', Boolean(planned.linesFirst),
-        Boolean(planned.showsLines)) : '') +
+        Boolean(planned.showsLines), Boolean(planned.rankingFirst)) : '') +
       fortPlansAsk();
   }
 }
