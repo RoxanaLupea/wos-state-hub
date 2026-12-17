@@ -224,6 +224,10 @@ export class Block extends MapObject {
   }
   override tiles(): Tile[] { return this.shape; }
   override blocks(tile: Tile): boolean { return this.shape.some(one => one.x === tile.x && one.y === tile.y); }
+  // Water and mountains, which cannot be occupied, are selected in red, as the game marks such a tile (her, 17 Dec 15:05).
+  override markStyle(state: State): MarkStyle | undefined {
+    return state === 'selected' && (this.kind === 'lake' || this.kind === 'mountain') ? BLOCKED_SELECTED_STYLE : super.markStyle(state);
+  }
 }
 
 // A lake as the game draws it (her screenshots, 17 Dec): every tile holds one piece, chosen by which of its 4 corners
@@ -580,6 +584,9 @@ export const MARK_STYLES: Record<Exclude<State, 'onMap'>, MarkStyle> = {
   placingFits: { name: 'fits', glow: [0, 90, 255], glowStrength: 0.8, line: '#3D8FFF', lineFaint: 1, ring: false },
   placingBlocked: { name: 'blocked', glow: [255, 40, 40], glowStrength: 0.6, line: '#FF4B4B', lineFaint: 1, ring: false }
 };
+// Selected water or a mountain (her, 17 Dec 15:05: "areas that cannot be occupied ... should be red"): the selected
+// mark, ring and all, in the game's red.
+export const BLOCKED_SELECTED_STYLE: MarkStyle = { name: 'selected-blocked', glow: [255, 40, 40], glowStrength: 0.8, line: '#FF4B4B', lineFaint: 0.45, ring: true };
 // A banner that is not needed (her, 16 Dec 15:25): the same mark, steady, in amber; not a game look.
 export const NOT_NEEDED_STYLE: MarkStyle = { name: 'not-needed', glow: [255, 150, 0], glowStrength: 0.55, line: '#FFB020', lineFaint: 1, ring: false };
 

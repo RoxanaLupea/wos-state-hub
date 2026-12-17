@@ -8,7 +8,7 @@ import { centreMapView, startMapViewAt } from './map-pan-zoom.ts';
 import { bannerStyle, choiceChip } from './fortress.ts';
 import { CANCEL_ICON, REMOVE_ICON, SAVE_ICON } from './data-table.ts';
 import { type Alliance, allianceGroups } from '../data/alliances.ts';
-import { type MapObject, type State, type Tile, TILE_WIDTH, LakeShape, PICTURES, NO_PICTURE, Building, Territory, NoPorting, City, MapGrid, Mark,
+import { type MapObject, type State, type Tile, TILE_WIDTH, LakeShape, Block, PICTURES, NO_PICTURE, Building, Territory, NoPorting, City, MapGrid, Mark,
   MARK_STYLES, NOT_NEEDED_STYLE, zoneOf } from './map-objects.ts';
 
 // How wide a tile is on the screen when the map opens, CSS pixels (her screenshot, 16 Dec 14:02).
@@ -287,6 +287,8 @@ function objectFor(kind: string, x: number, y: number, allianceId: string | null
     territory.placedAt = order;
     return territory;
   }
+  // Water and mountains: one tile each, the kind that cannot be occupied (selected in red).
+  if (isObstacle(base)) return new Block(base, [{ x, y }], picture, false);
   if (base.startsWith('facility-')) return new NoPorting(base, x, y, 3, FACILITY_REACH, picture, owner, Number(base.split('-')[1]), type);
   const size = categories().flatMap(one => one.options).find(one => one.kind === base)?.size ?? 1;
   return new Building(base, x, y, size, picture, owner, false, 'now', false);
