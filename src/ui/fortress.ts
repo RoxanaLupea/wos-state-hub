@@ -466,14 +466,14 @@ function totalsPanelOf(kind: string, corner: string, built: Matrix, order: strin
 // the phone too ... the phone is just like stuck in the version we had 1 million years ago"): the Fort and SH totals,
 // the SvS prep points and the lines.
 export function phoneSeasonPanels(assignments: FortAssignment[], seasonStart: number, prepRanking: string, linesFirst: boolean,
-  showsLines = true, rankingFirst = false): string {
+  showsLines = true, rankingFirst = false, order: string[] = []): string {
   const seasonLines = new SeasonLines(assignments);
   // A planner's lines only while editing; not editing, the switch draws the season itself as lines (her, 17 Dec 02:59).
-  const lines = showsLines ? seasonLines.markup() + seasonLines.countsMarkup() : '';
-  const totals = totalsPanelOf('purple', 'Fort', buildMatrix(assignments, seasonStart, false), [], false) +
-    totalsPanelOf('gold', 'SH', buildMatrix(assignments, seasonStart, true), [], false);
+  const lines = showsLines ? seasonLines.markup() + seasonLines.countsMarkup(order) : '';
+  const totals = totalsPanelOf('purple', 'Fort', buildMatrix(assignments, seasonStart, false), order, false) +
+    totalsPanelOf('gold', 'SH', buildMatrix(assignments, seasonStart, true), order, false);
   // Not editing, a planner's: the ranking, the totals, the forts per phase (her, 17 Dec 03:06), as on a computer.
-  if (rankingFirst) return '<div class="fp-side totals phone-totals">' + prepRanking + totals + seasonLines.countsMarkup() + '</div>';
+  if (rankingFirst) return '<div class="fp-side totals phone-totals">' + prepRanking + totals + seasonLines.countsMarkup(order) + '</div>';
   // While planning the lines come first, as beside the season on a computer.
   return '<div class="fp-side totals phone-totals">' + (linesFirst ? lines : '') + totals +
     prepRanking + (linesFirst ? '' : lines) + '</div>';
@@ -530,9 +530,9 @@ export function seasonPlanPage(options: SeasonTableOptions): string {
   // While planning (her, 16 Dec 23:49): the lines on top, then the Fort and SH totals, the places, and the SvS ranking
   // last; otherwise the totals, the ranking and the lines (her, 16 Dec 23:57).
   const seasonLines = new SeasonLines(options.assignments);
-  const lines = panels && options.showsLines ? seasonLines.markup() + seasonLines.countsMarkup() : '';
+  const lines = panels && options.showsLines ? seasonLines.markup() + seasonLines.countsMarkup(order) : '';
   const side = options.linesFirst ? `${lines}${panels}${options.places ?? ''}${ranking}`
-    : options.rankingFirst ? `${ranking}${panels}${options.places ?? ''}${panels ? seasonLines.countsMarkup() : ''}`
+    : options.rankingFirst ? `${ranking}${panels}${options.places ?? ''}${panels ? seasonLines.countsMarkup(order) : ''}`
       : `${panels}${ranking}${options.places ?? ''}${lines}`;
   const totals = options.places || panels
     ? `<div class="fp-side totals${options.linesFirst && lines ? ' lines-first' : ''}">${side}</div>` : '';
@@ -595,7 +595,7 @@ export class SeasonLines {
   private readonly lines: FortLine[];
   // How many fortresses each alliance has in each phase (her, 17 Dec 01:31: "I need to know how many forts each
   // alliance has per phase"), counted for whom they count as the totals do (an academy or extra for its main).
-  private readonly counts: { alliance: Alliance; perPhase: number[] }[];
+  private readonly counts: { alliance: Alliance; perPhase: number[]; strongholds: number[] }[];
 
   // Each bar in the colour of its holder's tag in the season (tagColour), so a tag and its line read as one: while
   // planning with places the places' colours, otherwise the alliances' own.
@@ -603,17 +603,18 @@ export class SeasonLines {
     const held = holdersOf(assignments);
     this.lines = FORT_NAMES.map(fort => new FortLine(fort, Array.from({ length: FORT_PHASES }, (_, index) =>
       held.get(fort + '|' + (index + 1))?.allianceId || null)));
-    const counted = new Map<string, number[]>();
+    const counted = new Map<string, { perPhase: number[]; strongholds: number[] }>();
+    const empty = () => Array.from({ length: FORT_PHASES }, () => 0);
     for (const one of assignments) {
-      if (isStronghold(one.fort) || !allianceById(one.allianceId)) continue;
+      if (!allianceById(one.allianceId)) continue;
       const credited = creditedAllianceId(one, mainAllianceIdOf);
       if (credited === SHARED_WITH_STATE || !allianceById(credited)) continue;
-      const perPhase = counted.get(credited) ?? Array.from({ length: FORT_PHASES }, () => 0);
-      perPhase[one.phase - 1] += 1;
-      counted.set(credited, perPhase);
+      const count = counted.get(credited) ?? { perPhase: empty(), strongholds: empty() };
+      (isStronghold(one.fort) ? count.strongholds : count.perPhase)[one.phase - 1] += 1;
+      counted.set(credited, count);
     }
     this.counts = Array.from(counted.entries())
-      .map(([id, perPhase]) => ({ alliance: allianceById(id) as Alliance, perPhase }))
+      .map(([id, count]) => ({ alliance: allianceById(id) as Alliance, ...count }))
       .sort((one, other) => (one.alliance.sortOrder ?? 0) - (other.alliance.sortOrder ?? 0));
   }
 
@@ -640,22 +641,26 @@ export class SeasonLines {
       `<tbody>${this.lines.map(row).join('')}</tbody></table></section>`;
   }
 
-  // The forts per phase as a panel of its own under the lines (her, 17 Dec 01:35: "make it another table"; 01:41: not "a
-  // sheet table again", and the columns are phases): each phase one stack of the alliances' colours, a block for each
-  // alliance as tall as its fortresses, its count on it.
-  countsMarkup(): string {
+  // How many fortresses, and strongholds, each alliance has in each phase, as a table like the totals (her, 17 Dec
+  // 03:09): the phases on the first line, the alliances down the side in the given order (the ranking's), one row each,
+  // the others after them. A cell reads "3 / 1" (forts / strongholds), or only the forts when every main alliance has
+  // one stronghold in every phase.
+  countsMarkup(order: string[] = []): string {
     if (!this.counts.length) return '';
-    const most = Math.max(1, ...Array.from({ length: FORT_PHASES }, (_, phase) =>
-      this.counts.reduce((sum, count) => sum + count.perPhase[phase], 0)));
-    const stack = (phase: number) => '<div class="fc-stack">' + this.counts.filter(count => count.perPhase[phase]).map(count =>
-      `<span class="fc-block" style="--line-colour:${tagColour(count.alliance)};flex-grow:${count.perPhase[phase]}" ` +
-      `title="${escapeForPage(count.alliance.tag)}: ${count.perPhase[phase]}">${count.perPhase[phase]}</span>`).join('') + '</div>';
-    const phases = Array.from({ length: FORT_PHASES }, (_, phase) =>
-      `<div class="fc-phase"><span class="fc-phase-name">${phase + 1}</span>${stack(phase)}</div>`).join('');
-    const key = this.counts.map(count =>
-      `<span class="sl-count-tag" style="--line-colour:${tagColour(count.alliance)}">${escapeForPage(count.alliance.tag)}</span>`).join('');
-    return `<section class="fp season-counts" style="--fc-most:${most}"><div class="fc-head"><span class="fc-title">Fortresses per phase</span>` +
-      `<span class="fc-key">${key}</span></div><div class="fc-phases">${phases}</div></section>`;
+    const placeOf = (id: string) => order.includes(id) ? order.indexOf(id) : order.length;
+    const rows = [...this.counts].sort((one, other) => placeOf(one.alliance.id) - placeOf(other.alliance.id));
+    const mainsOneEach = rows.filter(row => row.alliance.isMain)
+      .every(row => row.strongholds.every(count => count === 1));
+    const cell = (forts: number, strongholds: number) => {
+      const words = mainsOneEach ? String(forts) : `${forts} / ${strongholds}`;
+      return `<td class="${forts || strongholds ? '' : 'zero'}">${words}</td>`;
+    };
+    const head = Array.from({ length: FORT_PHASES }, (_, index) => `<th>${index + 1}</th>`).join('');
+    const body = rows.map(row => `<tr><td class="alliance-name">${escapeForPage(row.alliance.tag)}</td>` +
+      row.perPhase.map((forts, phase) => cell(forts, row.strongholds[phase])).join('') + '</tr>').join('');
+    return '<section class="fp season-counts"><table class="reward-matrix"><colgroup><col class="fp-tag-column">' +
+      '<col>'.repeat(FORT_PHASES) + `</colgroup><thead><tr><th class="alliance-column">Phase</th>${head}</tr></thead>` +
+      `<tbody>${body}</tbody></table></section>`;
   }
 }
 

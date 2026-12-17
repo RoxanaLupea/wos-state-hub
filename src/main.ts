@@ -1768,14 +1768,20 @@ function fortressSeasonMarkup(): string {
       linesFirst: fortPlans.planning,
       asBars: !fortPlans.planning && fortPlans.asBars,
       rankingFirst: !fortPlans.planning,
-      totalsOrder: open ? (places.order ?? '').split(',').filter(Boolean) : [], ordersTotals: Boolean(open)
+      // Not editing, the alliances in the ranking's order in every panel (her, 17 Dec 03:09): the places by rank while a
+      // draft is looked at, our alliances by their prep points otherwise.
+      totalsOrder: open ? (places.order ?? '').split(',').filter(Boolean)
+        : viewedDraft ? MAIN_PLACES.map(name => '@' + name)
+          : seasonPrepOrder(rowsOf('results'), rowsOf('result_details'), ours, seasonStart),
+      ordersTotals: Boolean(open)
     };
     if (onComputer()) return seasonSteps(seasonPlanPage(planned)) + fortProblemLine() + fortPlansAsk();
     // On a phone the same planning, one part under the other (her, 17 Dec 00:37: "I need to be able to check that and
     // edit and load one of the drafts"): the plans' bar, the season, then the panels the computer shows beside it.
     return seasonTable({ ...planned, wayBack: fortPlans.planning ? '' : wayBack }) + fortProblemLine() +
       (planned.showsAlliances ? phoneSeasonPanels(planned.assignments, planned.seasonStart, planned.prepRanking ?? '', Boolean(planned.linesFirst),
-        Boolean(planned.showsLines), Boolean(planned.rankingFirst)) : '') +
+        Boolean(planned.showsLines), Boolean(planned.rankingFirst),
+        planned.totalsOrder ?? []) : '') +
       fortPlansAsk();
   }
 }

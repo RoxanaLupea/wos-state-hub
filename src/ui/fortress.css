@@ -772,32 +772,6 @@
   .fort-season .fort-card-choices .fort-choices-row { display: flex; flex-direction: row; flex-wrap: wrap; gap: 0.3125rem; }
 }
 
-/* Under the lines, each alliance's fortresses in each phase (her, 17 Dec 01:31): its tag in its colour, the numbers
-   under the phases' columns. */
-.sl-table tbody.sl-counts td { border-left: none; text-align: center; font-size: 0.75rem; font-weight: 800; color: var(--text);
-  font-variant-numeric: tabular-nums; padding: 0.125rem 0; }
-.sl-table tbody.sl-counts td.zero { color: var(--text-faint); font-weight: 600; }
-.fp.season-counts { padding: 0.5rem 0.75rem; }
-.fp.season-counts thead th.sl-name { font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.05em; }
-.sl-count-tag { display: inline-block; min-width: 1.75rem; padding: 0 0.25rem; border-radius: 999px; background: var(--line-colour);
-  color: #fff; font-size: 0.5625rem; font-weight: 800; line-height: 0.875rem; text-align: center; }
-@media (max-width: 999px) { .phone-totals .fp.season-counts { padding: 0.5rem; } }
-
-/* Fortresses per phase (her, 17 Dec 01:41): a stack per phase in the alliances' colours, each block as tall as that
-   alliance's fortresses, its count on it; the phases line up with the lines' columns. */
-.fp.season-counts { padding: 0.5rem 0.75rem 0.625rem; }
-.fc-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.375rem; }
-.fc-title { font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
-.fc-key { display: inline-flex; gap: 0.25rem; }
-.fc-phases { display: grid; grid-template-columns: 2.25rem repeat(8, minmax(0, 1fr)); column-gap: 0.25rem; }
-.fc-phases::before { content: ''; }
-.fc-phase { display: flex; flex-direction: column; align-items: stretch; gap: 0.1875rem; }
-.fc-phase-name { text-align: center; font-size: 0.6875rem; font-weight: 800; color: var(--text-muted); }
-.fc-stack { display: flex; flex-direction: column; gap: 2px; height: calc(var(--fc-most) * 0.6875rem); }
-.fc-block { display: flex; align-items: center; justify-content: center; min-height: 0; border-radius: 0.375rem;
-  background: var(--line-colour); color: #fff; font-size: 0.625rem; font-weight: 800; line-height: 1; }
-@media (max-width: 999px) { .fc-phases { grid-template-columns: 1.75rem repeat(8, minmax(0, 1fr)); } }
-
 /* Not editing, the season table as the lines (her, 17 Dec 02:59): each run of phases one bar, as tall as a cell's pill. */
 .fort-grid.fort-grid td:has(> .sl-bar) { vertical-align: middle; padding: 0.125rem; border-left: 1px solid rgba(255, 255, 255, 0.28); }
 .fort-grid tr > th + td:has(> .sl-bar) { border-left: none; }
