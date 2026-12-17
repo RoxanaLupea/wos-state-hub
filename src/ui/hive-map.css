@@ -175,13 +175,13 @@
 .hm-on-top svg { width: 1.125rem; height: 1.125rem; }
 .hm-bar-line { width: 1px; height: 0.875rem; background: rgba(255, 255, 255, 0.18); }
 .hm-object-list { width: 13rem; padding: 0.5rem; border-radius: 0.75rem; background: rgba(16, 20, 34, 0.97); box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.45); }
-.hm-object-list .hm-new-alliance.text-input { display: block; width: 4.5rem; height: 1.375rem; min-height: 0; margin: 0.375rem auto 0; padding: 0 0.375rem;
+.hm-object-list .hm-alliance-find.text-input { display: block; width: 4.5rem; height: 1.375rem; min-height: 0; margin: 0.375rem auto 0; padding: 0 0.375rem;
   border-radius: 999px; font-size: 0.75rem; line-height: 1; }
 .hm-object-list .fort-choice { min-width: 0; padding: 0.125rem 0.5rem; font-size: 0.75rem; }
 .hm-alliances { flex-direction: column; align-items: center; gap: 0.375rem; }
 .hm-alliances .fort-choices-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3125rem; }
 .hm-placer .fort-choice { min-width: 0; padding: 0.125rem 0.5rem; font-size: 0.75rem; }
-.hm-new-alliance { width: 100%; min-width: 0; height: 1.625rem; padding: 0 0.5rem; font-size: 0.75rem; text-align: center; }
+.hm-alliance-find { width: 100%; min-width: 0; height: 1.625rem; padding: 0 0.5rem; font-size: 0.75rem; text-align: center; }
 /* The placer (her, 16 Dec 16:41): the element's button grown in place: its picture and name, its alliance (tap: the
    list beside the toolbar until one is picked), X and Y on one row, the cross on the left and the tick on the right. */
 .hm-placer { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; padding: 0.25rem 0.125rem 0.125rem; }
@@ -205,7 +205,7 @@
 .hm-placer-list { position: absolute; z-index: 6; top: 0; left: calc(100% + 0.5rem); width: 13rem; padding: 0.5rem; border-radius: 0.75rem;
   background: rgba(16, 20, 34, 0.97); box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.45); }
 .controls-right .hm-placer-list { left: auto; right: calc(100% + 0.5rem); }
-.hm-placer-list .hm-new-alliance.text-input { display: block; width: 4.5rem; height: 1.375rem; min-height: 0; margin: 0.375rem auto 0; padding: 0 0.375rem;
+.hm-placer-list .hm-alliance-find.text-input { display: block; width: 4.5rem; height: 1.375rem; min-height: 0; margin: 0.375rem auto 0; padding: 0 0.375rem;
   border-radius: 999px; font-size: 0.75rem; line-height: 1; }
 .hm-placer-zones:empty { display: none; }
 .hm-placer-numbers { gap: 0.1875rem; }
@@ -247,13 +247,20 @@
 .hm-lake-piece img { width: 100%; height: 100%; display: block; }
 .hm-lake-piece.held { border-color: #74E4FB; }
 
-/* A picked choice's picture, its alliance's tag written on it where the picture does not tell (her, 17 Dec). */
-.hm-picture { position: relative; display: flex; justify-content: center; align-items: flex-end; max-width: 100%; }
-.hm-picture-tag { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); font-size: 0.6875rem; font-weight: 800; line-height: 1;
-  white-space: nowrap; pointer-events: none; text-shadow: 0 0 2px #000, 0 0 2px #000, 0 1px 1px #000; }
-.hm-option .hm-picture { width: 100%; }
-.hm-flyout .hm-option img, .hm-flyout .hm-option .hm-tile-picture { height: 2.5rem; }
-/* Facility types in the pop-up, as the site's choices; the levels of the one picked under them. */
-.hm-types { flex-wrap: wrap; justify-content: center; gap: 0.25rem; margin-bottom: 0.375rem; }
-.hm-types .fort-choice { min-width: 0; padding: 0.125rem 0.375rem; font-size: 0.6875rem; }
-.hm-flyout .hm-new-alliance { margin-top: 0.25rem; }
+/* The pop-up's alliances as small tags, a box to type one above them (her, 17 Dec). */
+.hm-flyout .hm-alliance-find.text-input { display: block; width: 100%; height: 1.5rem; min-height: 0; margin: 0 0 0.375rem; padding: 0 0.5rem;
+  font-size: 0.75rem; text-align: center; }
+.hm-flyout .hm-alliances { gap: 0.25rem; }
+.hm-flyout .hm-alliances .fort-choices-row { gap: 0.25rem; }
+.hm-flyout .fort-choice { min-width: 0; padding: 0.125rem 0.4375rem; font-size: 0.75rem; }
+.hm-flyout [hidden] { display: none !important; }
+/* A button that took an alliance: its tag under the picture, as the site's chip. */
+.hm-head-tag { min-width: 0; padding: 0.0625rem 0.4375rem; font-size: 0.6875rem; pointer-events: none; }
+/* Facility types: one row each, then the picked type over its levels with a way back. */
+.hm-type-list { display: flex; flex-direction: column; gap: 0.125rem; }
+.hm-type-row, .hm-type-back { display: flex; align-items: center; gap: 0.375rem; width: 100%; padding: 0.3125rem 0.5rem; border: 0; border-radius: 0.5rem;
+  background: transparent; color: var(--text); font: inherit; font-size: 0.8125rem; text-align: left; cursor: pointer; }
+.hm-type-row:hover, .hm-type-back:hover { background: rgba(255, 255, 255, 0.08); }
+.hm-type-back { margin-bottom: 0.25rem; font-weight: 700; }
+.hm-type-back span { font-size: 1rem; line-height: 1; color: var(--text-muted); }
+.hm-flyout .hm-option img { height: 2.5rem; }
