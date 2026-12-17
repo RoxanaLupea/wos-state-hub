@@ -69,6 +69,12 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   tools/images/lake-pieces.py, cracks from tools/images/lake-surface.py). A corner is ice when its 4 tiles are lake;
   each tile's piece from its 4 corners; a lake tile with no ice corner shows a puddle. Selecting a water tile offers
   the pieces that fit it + Auto: the choice turns corners to land (table lake_corners, her yes 15:01), neighbours follow.
+- 17 Dec 17:00, workspace only (her rule: nothing to the site without her yes): lake pieces rebuilt from her shots
+  with real game pixels. tools/images/lake-from-shots/build_lake.py lines up every set (all overlaps within ~1.5 px),
+  cuts 550x390 tiles on the game grid. Sets: lake1 0-32, lake2 64-97 (+ her full picture 98), lake3 99-127,
+  lake3b 33-36, lake4 38-43, lake5 55-63, lake6 44-53. Next, each with her okay: remove lake2's pale blob and dark
+  marks; cut only the land snow outside the shore (fade a few px on the land side); sort tiles by corner state and
+  check the joining rules rebuild every lake; then she sends lake pictures to check nothing is missing.
   Water and mountains selected in red. The Hive map keeps its place and zoom across reloads (localStorage).
   Live 14:45 (her yes): one fresh reload when code files are gone; publishing keeps the last day's code files.
 - Waits on her: mountain pictures; slider numbers for the other elements; yes or no on a tag column in
