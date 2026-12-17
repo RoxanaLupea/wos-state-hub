@@ -402,6 +402,11 @@ export class LakePieceSet {
   static withCorners(code: string): LakePieceFacts[] {
     return LakePieceSet.all.filter(one => one.corners === code).sort((a, b) => b.copies - a.copies);
   }
+  // Whether the piece is the one the algorithm gives its corners anyway (the game's most common).
+  static isDefault(name: string): boolean {
+    const piece = LakePieceSet.all.find(one => one.name === name);
+    return !piece || LakePieceSet.withCorners(piece.corners)[0].name === name;
+  }
   // From the table made with the pieces: piece meets what faces its side (nothing: no lake piece there).
   static meets(piece: LakePieceFacts, side: string, facing: LakePieceFacts | undefined): boolean {
     return facing ? piece.fits[side].has(facing.name) : piece.open.has(side);

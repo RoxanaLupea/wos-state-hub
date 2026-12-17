@@ -9,13 +9,14 @@ import { bannerStyle, choiceChip } from './fortress.ts';
 import { CANCEL_ICON, REMOVE_ICON, SAVE_ICON } from './data-table.ts';
 import { type Alliance, allianceGroups } from '../data/alliances.ts';
 import { LakeCracks, type LakePiecePlace } from './lake-cracks.ts';
-import { type MapObject, type State, type Tile, type LakeOption, TILE_WIDTH, LakeShape, Block, PICTURES, NO_PICTURE, Building, Territory, NoPorting, City, MapGrid, Mark,
+import { type MapObject, type State, type Tile, type LakeOption, TILE_WIDTH, LakeShape, LakePieceSet, Block, PICTURES, NO_PICTURE, Building, Territory, NoPorting, City, MapGrid, Mark,
   MARK_STYLES, NOT_NEEDED_STYLE, zoneOf } from './map-objects.ts';
 
 // How wide a tile is on the screen when the map opens, CSS pixels (her screenshot, 16 Dec 14:02).
 const OPENING_TILE_PIXELS = 76;
 import { imageUrl } from './event-icon.ts';
 import { type Corner, readLakeCorners, addLakeCorners, removeLakeCorners } from '../data/lake-corners.ts';
+import { readLakePieces, saveLakePieces, removeLakePiece } from '../data/lake-pieces.ts';
 import { type PlacedElement, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt } from '../data/map-elements.ts';
 
 export interface MapCity { id: string; name: string; tag: string; x: number; y: number }
@@ -535,7 +536,7 @@ function objectBarMarkup(): string {
   return `<div class="hm-object-bar" data-for="${escapeForPage(item.id)}"><div class="hm-object-row">${chip}${number}${onTop}${bin}</div>${list}</div>`;
 }
 // The whole lake as drawn: water tiles of every map, with the corners turned to land by hand and the pieces picked by
-// hand (kept for this visit until her table for them exists).
+// hand (lake_pieces).
 const lakePicks = new Map<string, string>();
 function lakeShape(): LakeShape {
   return new LakeShape((placed ?? []).filter(one => one.kind === 'lake').map(one => ({ x: one.x, y: one.y })), landCorners, lakePicks);
@@ -561,12 +562,16 @@ function setLakeOption(item: PlacedElement, option: LakeOption | null): void {
   const isLand = (c: Corner) => landCorners.some(one => one.x === c.x && one.y === c.y);
   const toLand = wanted.filter(c => !isLand(c));
   const toAuto = corners.filter(c => isLand(c) && !wanted.some(w => w.x === c.x && w.y === c.y));
-  if (option) {
-    lakePicks.set(key, option.piece);
-    for (const one of option.neighbours) lakePicks.set(`${one.x},${one.y}`, one.piece);   // as the choice showed them
-  } else lakePicks.delete(key);
+  // the tile and its neighbours as the choice showed them; a tile on its default piece needs no row
+  const tiles = option ? [{ x: item.x, y: item.y, piece: option.piece }, ...option.neighbours] : [];
+  const toSave = tiles.filter(one => !LakePieceSet.isDefault(one.piece) && lakePicks.get(`${one.x},${one.y}`) !== one.piece);
+  const toForget = option ? tiles.filter(one => LakePieceSet.isDefault(one.piece) && lakePicks.has(`${one.x},${one.y}`))
+    : lakePicks.has(key) ? [{ x: item.x, y: item.y, piece: '' }] : [];
   const state = hooks.stateNumber;
-  Promise.all([addLakeCorners(state, toLand), removeLakeCorners(state, toAuto)]).then(() => {
+  Promise.all([addLakeCorners(state, toLand), removeLakeCorners(state, toAuto), saveLakePieces(state, toSave),
+    ...toForget.map(one => removeLakePiece(state, one.x, one.y))]).then(() => {
+    for (const one of toSave) lakePicks.set(`${one.x},${one.y}`, one.piece);
+    for (const one of toForget) lakePicks.delete(`${one.x},${one.y}`);
     landCorners = [...landCorners.filter(one => !toAuto.some(gone => gone.x === one.x && gone.y === one.y)), ...toLand];
     problem = '';
   }).catch(error => { problem = `Not saved: ${(error as Error).message}`; }).finally(() => redraw());
@@ -803,7 +808,7 @@ let painting: { map: SVGSVGElement; tiles: Map<string, [number, number]>; last?:
 // 17 Dec). Mountains: their tiles as one shape with a soft ragged edge, stand-in colour until her pictures come.
 function obstaclesMarkup(items: PlacedElement[]): string {
   const lakeTiles = items.filter(one => one.kind === 'lake').map(one => ({ x: one.x, y: one.y }));
-  const shape = new LakeShape(lakeTiles, landCorners);
+  const shape = new LakeShape(lakeTiles, landCorners, lakePicks);
   const pieces = shape.pieces();
   const placeOf = (piece: { x: number; y: number; file: string }): LakePiecePlace => {
     const [middleX, middleY] = at(piece.x + 0.5, piece.y + 0.5);
@@ -1382,6 +1387,11 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
     placedAsked = true;
     readMapElements(given.stateNumber).then(rows => { placed = rows; redraw(); }).catch(() => { placedAsked = false; });
     readLakeCorners(given.stateNumber).then(rows => { landCorners = rows; redraw(); }).catch(() => undefined);
+    readLakePieces(given.stateNumber).then(rows => {
+      lakePicks.clear();
+      for (const one of rows) lakePicks.set(`${one.x},${one.y}`, one.piece);
+      redraw();
+    }).catch(() => undefined);
   }
   if (!cities) return '<div class="work-page hive-page"><p class="empty">Reading the state\'s cities.</p></div>';
   const byTag = new Map<string, MapCity[]>();
