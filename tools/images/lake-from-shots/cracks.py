@@ -27,7 +27,7 @@ for lake in sys.argv[1:]:
     # plates: big, bigger in wide ice
     ys, xs = np.where(ice & (d > 18)); seeds = []
     for i in rng.permutation(len(ys))[:80000]:
-        y, x = ys[i], xs[i]; r = np.clip(half[y, x] * 1.9, 190, 650)     # narrow arms get smaller plates, so lines cross them
+        y, x = ys[i], xs[i]; r = np.clip(half[y, x] * 2.6, 260, 900)     # narrow arms get smaller plates, so lines cross them
         if all((y - sy) ** 2 + (x - sx) ** 2 > (r * 0.85) ** 2 for sy, sx in seeds):
             seeds.append((y, x))
     mark = np.zeros((H, W), np.uint8); seed_img = np.ones((H, W), np.uint8)
@@ -43,10 +43,10 @@ for lake in sys.argv[1:]:
     edge = (edge > 0) & ice
     dist = cv2.distanceTransform((~edge).astype(np.uint8), cv2.DIST_L2, 5)
     # along each line: thickness 1.4-4 px (half), and how crisp it is; both change smoothly along the line
-    halfw = 1.4 + 2.6 * np.clip(smooth_noise((H, W), 45, 3) * 0.5 + 0.5, 0, 1)
+    halfw = 0.9 + 1.6 * np.clip(smooth_noise((H, W), 45, 3) * 0.5 + 0.5, 0, 1)   # thin
     crisp = np.clip(smooth_noise((H, W), 90, 4) * 0.6 + 0.45, 0.0, 1.0)
     depth_left = np.clip(crisp, 0.35, 1.0)                     # where a line fades, its depth stays * np.clip(half / 260, 0.55, 1.0)
-    core = np.clip(1 - (dist - halfw) / 1.3, 0, 1) * crisp
+    core = np.clip(1 - (dist - halfw) / 1.1, 0, 1) * np.clip((crisp - 0.45) / 0.4, 0, 1)   # white only on some cracks
     glow = np.exp(-dist / 12.0) * crisp                         # fades over ~40 px, as measured
     line_colour = CENTRE[None, None] + (BRIGHT - CENTRE)[None, None] * (crisp[..., None] ** 2)
     # broad soft light and shade over the ice: 2% darker to 10% lighter, as measured
@@ -64,8 +64,14 @@ for lake in sys.argv[1:]:
     # depth: the crack goes down into the ice - a turquoise glow under one side of it, a thin darker edge on the other
     side = cv2.distanceTransform((~np.roll(np.roll(edge, 4, 0), 5, 1)).astype(np.uint8), cv2.DIST_L2, 5)   # the lit side
     shadow_side = cv2.distanceTransform((~np.roll(np.roll(edge, -2, 0), -3, 1)).astype(np.uint8), cv2.DIST_L2, 5)
-    deep = (np.exp(-side / 16.0) * 0.75 + np.exp(-dist / 9.0) * 0.5) * depth_left
-    surface = surface + (TURQ - PLAIN)[None, None] * np.clip(deep * 2.2, 0, 2.2)[..., None]
+    # each plate its own tone: some lighter and greener, some darker blue; a crack is often just where two tones meet
+    TEAL = np.array(style['teal'], np.float32)
+    tone_of = rng.uniform(-1, 1, int(plate.max()) + 2).astype(np.float32)
+    tone = cv2.GaussianBlur(tone_of[plate.astype(np.int32)], (0, 0), 3)
+    surface = surface + np.where(tone[..., None] > 0, (TEAL - PLAIN) * 0.45, -(TEAL - PLAIN) * 0.25) * np.abs(tone)[..., None]
+    # the lit side of each crack: a green-turquoise band right against it, fading into the plate over 20-40 px
+    band = np.exp(-side / 22.0) * depth_left
+    surface = surface + (TEAL - PLAIN)[None, None] * np.clip(band * 1.3, 0, 1.3)[..., None]
     surface = surface * (1 - 0.07 * np.exp(-shadow_side / 1.5) * depth_left)[..., None]
     surface = surface * (1 - core[..., None]) + line_colour * core[..., None]
     inside = np.clip((d - 26) / 20, 0, 1)[..., None]            # the pieces' own shore stays exactly as it is
