@@ -8,6 +8,7 @@ import { EDIT_ICON } from './edit-icon.ts';
 import { lineIcon, TICK } from './invite-row.ts';
 import { timeField } from './time-field.ts';
 import type { BattleDraft, BattlePart, DraftContent, PublishedPart } from '../data/battle-drafts.ts';
+import { LOCK_ICON } from './lock-icon.ts';
 
 // One part of a battle as a page shows it: what is published, the drafts the person sees,
 // and which one is open (null: what is published).
@@ -104,7 +105,7 @@ export const HANDOVER_ICON = icon('M6 21V4M6 4.5h11l-2.5 4 2.5 4H6');
 export const REMOVE_ICON = icon('M7 7l10 10M17 7L7 17');
 export const UP_ICON = icon('M12 18V6M7 11l5-5 5 5');
 export const DOWN_ICON = icon('M12 6v12M7 13l5 5 5-5');
-export const LOCK_ICON = icon('M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9h-13z');
+export { LOCK_ICON };
 
 export function iconButton(action: string, svg: string, label: string): string {
   return `<button type="button" class="bt-icon-btn" data-bt="${escapeForPage(action)}" aria-label="${escapeForPage(label)}" title="${escapeForPage(label)}">${svg}</button>`;

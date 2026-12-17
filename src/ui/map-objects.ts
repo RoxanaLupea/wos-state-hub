@@ -4,6 +4,7 @@
 
 import { imageUrl } from './event-icon.ts';
 import LAKE_PIECES from '../data/lake-pieces.json';
+import { LOCK_DRAWING } from './lock-icon.ts';
 
 // One spot on the map. The state is 1200 x 1200 tiles, 0,0 to 1199,1199.
 export interface Tile { x: number; y: number; }
@@ -979,8 +980,5 @@ export class AreaLook {
 // A locked object shows a tiny lock, so a missed one is noticed (her, 16 Dec 01:10): at its square's right corner.
 function lockMarkup(object: MapObject): string {
   const [x, y] = at(object.x + object.size, object.y);
-  return `<g class="mo-lock" transform="translate(${(x - 0.32).toFixed(3)} ${(y - 0.36).toFixed(3)}) scale(0.022)" pointer-events="none">` +
-    '<rect x="2" y="10" width="16" height="12" rx="2" fill="#FFFFFF" stroke="#1C2236" stroke-width="1.6"/>' +
-    '<path d="M6 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>' +
-    '<path d="M6 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#1C2236" stroke-width="1"/></g>';
+  return `<g class="mo-lock" transform="translate(${(x - 0.32).toFixed(3)} ${(y - 0.36).toFixed(3)}) scale(0.02)" pointer-events="none">${LOCK_DRAWING}</g>`;
 }
