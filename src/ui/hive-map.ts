@@ -462,7 +462,7 @@ function flyoutMarkup(category: Category): string {
     `${pictureMarkup(one.picture)}<small>${escapeForPage(one.label)}</small></button>`;
   if (category.id === 'facilities') {
     if (!FACILITY_LEVELS[facilityType])
-      return `<div class="hm-type-list">${FACILITY_TYPES.map(one => `<button type="button" class="hm-type-row" data-hm-type="${one}">${one}</button>`).join('')}</div>`;
+      return `<div class="fort-choices hm-type-list">${FACILITY_TYPES.map(one => choiceChip(one, one, undefined, false, 'data-hm-type')).join('')}</div>`;
     return `<button type="button" class="hm-type-back" data-hm-type="" aria-label="Back to the types"><span aria-hidden="true">‹</span>${escapeForPage(facilityType)}</button>` +
       `<div class="hm-options">${choicesFor(category).map(optionButton).join('')}</div>`;
   }
@@ -474,11 +474,13 @@ function flyoutMarkup(category: Category): string {
 const placeable = () => (hooks?.pickList ?? []).filter(one => hooks?.canPlace(one.id));
 // Typing a tag keeps only the alliances it fits; Enter picks the one it names (or the only one left), or, for admins,
 // adds a new alliance with that tag (her, 17 Dec: "there's way too many").
+// The map is not a state event: no state alliance, the mains first, then the academies and the rest, four tags of one
+// width on a line, the box to type under them (her, 17 Dec).
 function allianceChoices(attribute: string, onId = ''): string {
-  const rows = allianceGroups(placeable()).map(list => '<div class="fort-choices-row">' +
+  const rows = allianceGroups(placeable().filter(one => !one.isStateAlliance)).map(list => '<div class="fort-choices-row">' +
     list.map(one => choiceChip(one.id, one.tag, one, one.id === onId, attribute)).join('') + '</div>').join('');
   const typed = '<input type="text" class="hm-alliance-find text-input" maxlength="4" placeholder="Tag" aria-label="Alliance tag" autocomplete="off">';
-  return `${typed}<div class="fort-choices hm-alliances">${rows}</div>`;
+  return `<div class="fort-choices hm-alliances">${rows}</div>${typed}`;
 }
 // The chips the typed tag fits; the rest hidden, and rows left empty too.
 function filterAlliances(box: HTMLInputElement): HTMLElement[] {
