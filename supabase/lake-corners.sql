@@ -18,3 +18,7 @@ create policy "leaders add lake corners" on lake_corners for insert to authentic
   with check (public.is_admin() or public.leads_any_alliance());
 create policy "leaders remove lake corners" on lake_corners for delete to authenticated
   using (public.is_admin() or public.leads_any_alliance());
+
+-- A corner can also be turned to ice by hand (her, 18 Dec 00:58): where it sits between 2 water tiles across it, as the
+-- game's neck between 759:547 and 760:548. ice false: turned to land (every row before this); true: turned to ice.
+alter table lake_corners add column if not exists ice boolean not null default false;

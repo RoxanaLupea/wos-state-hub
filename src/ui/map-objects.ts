@@ -238,22 +238,43 @@ export class Block extends MapObject {
 // cracks shows (lakeSurface in hive-map.ts).
 export interface LakePiece { x: number; y: number; file: string; }
 // One choice for a lake tile: its piece, which of its corners become land, and how it and its 8 neighbours would look.
-export interface LakeOption { piece: string; land: Tile[]; neighbours: (Tile & { piece: string })[]; around: LakePiece[]; isShown: boolean; }
+export interface LakeOption { piece: string; land: Tile[]; ice: Tile[]; neighbours: (Tile & { piece: string })[]; around: LakePiece[]; isShown: boolean; }
 export class LakeShape {
   private readonly lake: Set<string>;
   private readonly land: Set<string>;
-  // land: corners turned to land by hand (lake_corners), where the game has more land than the rule gives.
+  private readonly iceByHand: Set<string>;
+  // landCorners: corners turned by hand (lake_corners): to land where the game has more land than the rule gives, or,
+  // with ice, to ice where it sits between 2 water tiles across it (the game's neck at 759:547, her 18 Dec 00:58).
   // byHand: a tile's piece picked by hand ("x,y" -> piece name), where the game uses another of the shapes that fit.
-  constructor(private readonly tiles: Tile[], private readonly landCorners: Tile[] = [], private readonly byHand = new Map<string, string>()) {
+  constructor(private readonly tiles: Tile[], private readonly landCorners: (Tile & { ice?: boolean })[] = [], private readonly byHand = new Map<string, string>()) {
     this.lake = new Set(tiles.map(one => `${one.x},${one.y}`));
-    this.land = new Set(landCorners.map(one => `${one.x},${one.y}`));
+    this.land = new Set(landCorners.filter(one => !one.ice).map(one => `${one.x},${one.y}`));
+    this.iceByHand = new Set(landCorners.filter(one => one.ice).map(one => `${one.x},${one.y}`));
   }
   private has(x: number, y: number): boolean { return this.lake.has(`${x},${y}`); }
   // Corner x,y is the bottom point of tile x,y. It can be ice when all 4 tiles touching it are lake tiles.
   canBeIce(x: number, y: number): boolean {
     return this.has(x - 1, y - 1) && this.has(x, y - 1) && this.has(x - 1, y) && this.has(x, y);
   }
-  private iceAt(x: number, y: number): boolean { return this.canBeIce(x, y) && !this.land.has(`${x},${y}`); }
+  // It may be turned to ice by hand when 2 water tiles face each other across it (her, 18 Dec 00:58: "it should be in
+  // between 2 water tiles"): the water passes through the point, as the game's necks.
+  mayBeIce(x: number, y: number): boolean {
+    return this.canBeIce(x, y) || (this.has(x - 1, y - 1) && this.has(x, y)) || (this.has(x, y - 1) && this.has(x - 1, y));
+  }
+  // An edge of tile x,y (TR, RB, BL, LT) that ends at a corner turned to ice by hand: there the game's neck lets its
+  // ice touch the edge even where land is across it (759:547 beside 760:547, her screenshots 18 Dec 00:55).
+  endsAtNeck(x: number, y: number, side: string): boolean {
+    const ends: Record<string, number[]> = { TR: [0, 1], RB: [1, 2], BL: [2, 3], LT: [3, 0] };
+    const corners = LakeShape.cornersOf(x, y);
+    return (ends[side] ?? []).some(bit => {
+      const corner = corners[bit];
+      return this.iceByHand.has(`${corner.x},${corner.y}`) && this.iceAt(corner.x, corner.y);
+    });
+  }
+  private iceAt(x: number, y: number): boolean {
+    const key = `${x},${y}`;
+    return (this.canBeIce(x, y) || (this.iceByHand.has(key) && this.mayBeIce(x, y))) && !this.land.has(key);
+  }
   // A tile's 4 corners: top, right, bottom, left.
   static cornersOf(x: number, y: number): Tile[] {
     return [{ x: x + 1, y: y + 1 }, { x: x + 1, y }, { x, y }, { x, y: y + 1 }];
@@ -335,14 +356,17 @@ export class LakeShape {
       { x: x + 1, y: y + 1 }, { x: x + 1, y: y - 1 }, { x: x - 1, y: y - 1 }, { x: x - 1, y: y + 1 }];
     const inside = new Set(around.map(t => `${t.x},${t.y}`));
     const possible = corners.map(one => this.canBeIce(one.x, one.y));
-    const landNow = corners.reduce((m, c, bit) => m | (this.land.has(`${c.x},${c.y}`) ? 8 >> bit : 0), 0);
+    const extra = corners.map(one => !this.canBeIce(one.x, one.y) && this.mayBeIce(one.x, one.y));
+    // a set bit turns the corner from what the rule gives: to land where the rule gives ice, to ice where it may be
+    const landNow = corners.reduce((m, c, bit) => m | (this.land.has(`${c.x},${c.y}`) || this.iceByHand.has(`${c.x},${c.y}`) ? 8 >> bit : 0), 0);
     // the rule's own piece for this tile (no corner turned by hand, no pick): always the first choice
     const rule = new LakeShape(this.tiles, notMine, new Map(Array.from(this.byHand).filter(([k]) => k !== key))).chosenPieces().get(key)?.name;
     const found: (LakeOption & { order: number })[] = [], seen = new Set<string>();
     for (let mask = 0; mask < 16; mask++) {
-      if (corners.some((_, bit) => !possible[bit] && (mask & (8 >> bit)))) continue;
-      const land = [...notMine, ...corners.filter((_, bit) => mask & (8 >> bit))];
-      const trial = new LakeShape(this.tiles, land);
+      if (corners.some((_, bit) => !possible[bit] && !extra[bit] && (mask & (8 >> bit)))) continue;
+      const land = corners.filter((_, bit) => possible[bit] && (mask & (8 >> bit)));
+      const ice = corners.filter((_, bit) => extra[bit] && (mask & (8 >> bit)));
+      const trial = new LakeShape(this.tiles, [...notMine, ...land, ...ice.map(one => ({ ...one, ice: true }))]);
       const code = trial.pieceAt(x, y);
       if (!code || code === 'puddle') continue;                    // a water tile here always shows ice
       for (const [rank, piece] of LakePieceSet.withCorners(code).entries()) {
@@ -354,7 +378,8 @@ export class LakeShape {
         const fitsAll = (t: Tile, one: LakePieceFacts, strict: boolean) => LAKE_EDGES.every(([side, dx, dy]) => {
           const k = `${t.x + dx},${t.y + dy}`;
           if (!strict && inside.has(k) && !placed.has(k)) return true; // not chosen yet: checked at the end
-          return LakePieceSet.meets(one, side, facing(t, dx, dy));
+          const across = facing(t, dx, dy);
+          return LakePieceSet.meets(one, side, across) || (!across && trial.endsAtNeck(t.x, t.y, side));
         });
         // each tile around takes the first of its pieces that meets what is already there (its own first)
         let fine = true;
@@ -371,7 +396,7 @@ export class LakeShape {
         const look = around.map(t => placed.get(`${t.x},${t.y}`)?.name ?? '-').join('|');
         if (seen.has(look)) continue;
         seen.add(look);
-        found.push({ piece: piece.name, land: corners.filter((_, bit) => mask & (8 >> bit)),
+        found.push({ piece: piece.name, land, ice,
           neighbours: around.slice(1).filter(t => placed.has(`${t.x},${t.y}`)).map(t => ({ ...t, piece: placed.get(`${t.x},${t.y}`)!.name })),
           around: around.filter(t => placed.has(`${t.x},${t.y}`)).map(t => ({ ...t, file: `map/lake/v2/${placed.get(`${t.x},${t.y}`)!.name}` })),
           isShown: piece.name === now && mask === landNow,

@@ -559,14 +559,17 @@ function lakePieceChoices(item: PlacedElement): string {
   const columns = count <= 3 ? count : count === 9 ? 3 : count <= 10 ? Math.ceil(count / 2) : 4;
   return `<div class="hm-object-list hm-lake-pieces"><div class="hm-lake-grid" style="grid-template-columns: repeat(${columns}, auto)">${choices}</div><button type="button" class="fort-choice hm-lake-auto${byHand ? '' : ' held'}" data-hm-action="lake-auto">Auto</button></div>`;
 }
-// A choice made: its corners to land (saved, lake_corners), its piece kept; Auto: the tile's corners and piece back to the rule.
+// A choice made: its corners turned (saved, lake_corners: to land, or to ice where it may be), its piece kept; Auto: the
+// tile's corners and piece back to the rule.
 function setLakeOption(item: PlacedElement, option: LakeOption | null): void {
   if (!hooks) return;
   const corners = LakeShape.cornersOf(item.x, item.y), key = `${item.x},${item.y}`;
-  const wanted = option ? option.land : [];
-  const isLand = (c: Corner) => landCorners.some(one => one.x === c.x && one.y === c.y);
-  const toLand = wanted.filter(c => !isLand(c));
-  const toAuto = corners.filter(c => isLand(c) && !wanted.some(w => w.x === c.x && w.y === c.y));
+  const wanted: Corner[] = option ? [...option.land.map(c => ({ ...c, ice: false })), ...option.ice.map(c => ({ ...c, ice: true }))] : [];
+  const same = (a: Corner, b: Corner) => a.x === b.x && a.y === b.y;
+  const savedNow = landCorners.filter(one => corners.some(c => same(c, one)));
+  // a corner whose turn changes (land to ice, or the other way) goes out first, then comes back with its new turn
+  const toAdd = wanted.filter(c => !savedNow.some(one => same(one, c) && !!one.ice === !!c.ice));
+  const toRemove = savedNow.filter(one => !wanted.some(c => same(one, c) && !!one.ice === !!c.ice));
   // the tile and its neighbours as the choice showed them; a tile on its default piece needs no row
   const tiles = option ? [{ x: item.x, y: item.y, piece: option.piece }, ...option.neighbours] : [];
   const toSave = tiles.filter(one => !LakePieceSet.isDefault(one.piece) && lakePicks.get(`${one.x},${one.y}`) !== one.piece);
@@ -577,10 +580,10 @@ function setLakeOption(item: PlacedElement, option: LakeOption | null): void {
   const before = { picks: new Map(lakePicks), corners: landCorners };
   for (const one of toSave) lakePicks.set(`${one.x},${one.y}`, one.piece);
   for (const one of toForget) lakePicks.delete(`${one.x},${one.y}`);
-  landCorners = [...landCorners.filter(one => !toAuto.some(gone => gone.x === one.x && gone.y === one.y)), ...toLand];
+  landCorners = [...landCorners.filter(one => !toRemove.some(gone => same(gone, one))), ...toAdd];
   problem = '';
   redraw();
-  Promise.all([addLakeCorners(state, toLand), removeLakeCorners(state, toAuto), saveLakePieces(state, toSave),
+  Promise.all([removeLakeCorners(state, toRemove).then(() => addLakeCorners(state, toAdd)), saveLakePieces(state, toSave),
     ...toForget.map(one => removeLakePiece(state, one.x, one.y))]).catch(error => {
     lakePicks.clear(); for (const [key, piece] of Array.from(before.picks)) lakePicks.set(key, piece);
     landCorners = before.corners;
