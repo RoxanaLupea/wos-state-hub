@@ -114,6 +114,10 @@ for n, g in enumerate(sorted(groups, key=len, reverse=True)):
         flat = np.clip((inside - 20) / 25, 0, 1)[..., None]          # 20 px from the shore on: plain ice
         middle = (middle * (1 - flat) + full * flat).astype(np.uint8)
     piece = np.dstack([middle, (alpha * 255).astype(np.uint8)])
+    # march arrows and the alliance border line are brighter and bluer than any ice: such a piece is not used
+    bb, gg, rr = [middle[..., i].astype(int) for i in range(3)]
+    if (((bb - rr) > 70) & (gg > 160) & (alpha > 0.5)).sum() > 300:
+        continue
     code = corners_of(water)
     name = f'piece_{n:02d}'
     cv2.imwrite(f'pieces/{name}.png', piece)
