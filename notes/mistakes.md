@@ -238,3 +238,4 @@ Mistakes: 50
   pairing pieces that were never neighbours in her screenshots. Stay on the stated purpose; ask when a rule is unclear.
 - 17 Dec 17:16: told her a lake tile was missing ("the one in your crop") without looking; the flagged tile was plain ice with the game's light sparkle, nothing missing. Look at a flagged tile before naming it.
 - 17 Dec 18:18 (lakes): said the lake pieces were clean before checking each one; 9 still had march arrows or the border line, then 3 had red or black. make_pieces.py now rejects those itself; look at every piece before calling them clean.
+- 17 Dec 18:25 (lakes): told her the algorithm was "better" without measuring; the comparison she asked for showed most of the gain came from cleaner pieces, the neighbour check only removed the straight bridges and 2 bad joints per lake. Measure before claiming.
