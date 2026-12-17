@@ -240,13 +240,13 @@ export class LakeShape {
   private iceAt(x: number, y: number): boolean {
     return this.has(x - 1, y - 1) && this.has(x, y - 1) && this.has(x - 1, y) && this.has(x, y);
   }
-  // The piece on one tile, or null when none of its corners is ice (only lake tiles can have one).
+  // The piece on one lake tile (only lake tiles have one).
   pieceAt(x: number, y: number): string | null {
     if (!this.has(x, y)) return null;
     const corners = [this.iceAt(x + 1, y + 1), this.iceAt(x + 1, y), this.iceAt(x, y), this.iceAt(x, y + 1)];
     const code = corners.map(ice => (ice ? '1' : '0')).join('');
-    if (code === '0000') return null;
-    return code;
+    // No ice corner (a single tile, a line one tile wide): a small puddle, so placed water always shows (her, 14:48).
+    return code === '0000' ? 'puddle' : code;
   }
   pieces(): LakePiece[] {
     return Array.from(this.lake).map(key => key.split(',').map(Number))

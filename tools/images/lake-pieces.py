@@ -126,3 +126,19 @@ save(only_ice(channel, '1010'), '1010')
 # Plain ice: one plain piece; the cracks come from the lake surface (tools/images/lake-surface.py), shown on the
 # open ice through each piece's open-ice mask (open-<name>.webp: white, see-through where the shore keeps its picture).
 save(only_ice(load(FULL_ICE[0]), '1111'), '1111')
+
+# A lake tile none of whose corners is ice (a single tile, or a line one tile wide) still shows water: a puddle, the
+# four tips that meet round an ice corner, moved to the tile's middle (her, 17 Dec 14:48: "it has to be a puddle that
+# tells me I've successfully placed water").
+def puddle(prefix):
+    canvas = np.zeros((H, W, 4), np.uint8)
+    for code, (dx, dy) in {'0010': (0, -H // 2), '1000': (0, H // 2), '0100': (-W // 2, 0), '0001': (W // 2, 0)}.items():
+        piece = np.asarray(Image.open(f'{out_dir}/{prefix}{code}.webp').convert('RGBA'))
+        moved = np.zeros_like(piece)
+        ys, xs = slice(max(dy, 0), H + min(dy, 0)), slice(max(dx, 0), W + min(dx, 0))
+        moved[ys, xs] = piece[max(-dy, 0):H - max(dy, 0), max(-dx, 0):W - max(dx, 0)]
+        a = moved[..., 3:4].astype(np.float32) / 255
+        canvas[..., :3] = (canvas[..., :3] * (1 - a) + moved[..., :3] * a).astype(np.uint8)
+        canvas[..., 3] = np.maximum(canvas[..., 3], moved[..., 3])
+    Image.fromarray(canvas).save(f'{out_dir}/{prefix}puddle.webp', quality=86, method=6)
+puddle(''); puddle('open-')
