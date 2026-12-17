@@ -229,3 +229,4 @@ Mistakes: 50
 - 17 Dec 01:20: the season's side while editing was checked only on the monitor; on the laptop the lines shrank and the Fort totals covered the strongholds' lines. Every layout change is checked on the phone, laptop and monitor, editing and not, with and without prep points.
 
 - 17 Dec: told her the SH shard rewards were checked, from renders whose data had no generation dates, so the shards never moved with the generation (season 16 showed 3 heroes where the site shows 5).
+- 17 Dec: added the academies into the season prep ranking without her asking (she asked only to record them).
