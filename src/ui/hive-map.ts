@@ -8,7 +8,7 @@ import { centreMapView, startMapViewAt } from './map-pan-zoom.ts';
 import { bannerStyle, choiceChip } from './fortress.ts';
 import { CANCEL_ICON, REMOVE_ICON, SAVE_ICON } from './data-table.ts';
 import { type Alliance, allianceGroups } from '../data/alliances.ts';
-import { type MapObject, type State, type Tile, TILE_WIDTH, PICTURES, NO_PICTURE, Building, Territory, NoPorting, City, MapGrid, Mark,
+import { type MapObject, type State, type Tile, TILE_WIDTH, LakeShape, PICTURES, NO_PICTURE, Building, Territory, NoPorting, City, MapGrid, Mark,
   MARK_STYLES, NOT_NEEDED_STYLE, zoneOf } from './map-objects.ts';
 
 // How wide a tile is on the screen when the map opens, CSS pixels (her screenshot, 16 Dec 14:02).
@@ -716,15 +716,18 @@ export function hiveCarries(): boolean {
 const isObstacle = (kind?: string) => kind === 'mountain' || kind === 'lake';
 // A stroke of mountain or water being painted: the tiles it has crossed so far.
 let painting: { map: SVGSVGElement; tiles: Map<string, [number, number]>; last?: [number, number] } | null = null;
-// Mountains and water as the map draws them: each kind's tiles as one shape with a soft ragged edge, stand-in colours.
+// Mountains and water as the map draws them. Water: the game's lake pieces, one per tile (LakeShape, her screenshots
+// 17 Dec). Mountains: their tiles as one shape with a soft ragged edge, stand-in colour until her pictures come.
 function obstaclesMarkup(items: PlacedElement[]): string {
-  const shape = (kind: string, fill: string, edge: string) => {
-    const tiles = items.filter(one => one.kind === kind);
-    if (!tiles.length) return '';
-    const path = tiles.map(one => `M${corners(one.x, one.y, 1)}Z`).join(' ');
-    return `<g class="hm-obstacle hm-${kind}" filter="url(#hm-ragged-small)"><path d="${path}" fill="${fill}" stroke="${edge}" stroke-width="0.06"/></g>`;
-  };
-  return shape('lake', '#6E9FD6', '#6E9FD6') + shape('mountain', '#8C90A6', '#8C90A6');
+  const lakeTiles = items.filter(one => one.kind === 'lake').map(one => ({ x: one.x, y: one.y }));
+  const lake = new LakeShape(lakeTiles).pieces().map(piece => {
+    const [middleX, middleY] = at(piece.x + 0.5, piece.y + 0.5);
+    return `<image href="${imageUrl(piece.file)}" x="${(middleX - HALF_WIDTH).toFixed(3)}" y="${(middleY - HALF_HEIGHT).toFixed(3)}" width="${TILE_WIDTH}" height="1" preserveAspectRatio="none"/>`;
+  }).join('');
+  const mountains = items.filter(one => one.kind === 'mountain');
+  const mountainPath = mountains.map(one => `M${corners(one.x, one.y, 1)}Z`).join(' ');
+  return (lake ? `<g class="hm-obstacle hm-lake">${lake}</g>` : '') +
+    (mountains.length ? `<g class="hm-obstacle hm-mountain" filter="url(#hm-ragged-small)"><path d="${mountainPath}" fill="#8C90A6" stroke="#8C90A6" stroke-width="0.06"/></g>` : '');
 }
 
 // The X and Y box sits just beside the pointer and goes with it (her, 16:51 and 17:12).

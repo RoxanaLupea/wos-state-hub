@@ -226,6 +226,35 @@ export class Block extends MapObject {
   override blocks(tile: Tile): boolean { return this.shape.some(one => one.x === tile.x && one.y === tile.y); }
 }
 
+// A lake as the game draws it (her screenshots, 17 Dec): every tile holds one piece, chosen by which of its 4 corners
+// are ice. A corner is ice when all 4 tiles touching it are lake tiles, so a selected area gets its shore all round,
+// the shore half a tile inside the selection, and full ice inside. Pieces: public/images/map/lake, named by their
+// corners top, right, bottom, left (1 = ice); plain ice has four pieces, mixed.
+export interface LakePiece { x: number; y: number; file: string; }
+export class LakeShape {
+  private readonly lake: Set<string>;
+  constructor(tiles: Tile[]) { this.lake = new Set(tiles.map(one => `${one.x},${one.y}`)); }
+  private has(x: number, y: number): boolean { return this.lake.has(`${x},${y}`); }
+  // Corner x,y is the bottom point of tile x,y.
+  private iceAt(x: number, y: number): boolean {
+    return this.has(x - 1, y - 1) && this.has(x, y - 1) && this.has(x - 1, y) && this.has(x, y);
+  }
+  // The piece on one tile, or null when none of its corners is ice (only lake tiles can have one).
+  pieceAt(x: number, y: number): string | null {
+    if (!this.has(x, y)) return null;
+    const corners = [this.iceAt(x + 1, y + 1), this.iceAt(x + 1, y), this.iceAt(x, y), this.iceAt(x, y + 1)];
+    const code = corners.map(ice => (ice ? '1' : '0')).join('');
+    if (code === '0000') return null;
+    return code === '1111' ? `1111-${((x * 7 + y * 13) % 4 + 4) % 4 + 1}` : code;
+  }
+  pieces(): LakePiece[] {
+    return Array.from(this.lake).map(key => key.split(',').map(Number))
+      .map(([x, y]) => ({ x, y, file: this.pieceAt(x, y) }))
+      .filter((one): one is LakePiece => one.file !== null)
+      .map(one => ({ ...one, file: `map/lake/${one.file}` }));
+  }
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 // Has an area around its tiles. The area always sits under every object, in its owner's colour; when its object is
 // hovered, selected or being placed, the area shows its edge and is a little stronger (her, 15 Dec 20:40).
