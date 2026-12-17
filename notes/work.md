@@ -65,12 +65,12 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   first: mountains and lakes, cities on Plan, skins and the simple/skin view, the map as squares.
   12:36 her: every object is selected the same way with the same animation; her frames are moments of it. Built so:
   one ring and line beat for all, each comparison stopped at its frame's moment.
-- 17 Dec 14:35, on the preview: lakes with the game's lake pieces (LakeShape in map-objects.ts; pieces in
-  public/images/map/lake from tools/images/lake-pieces.py). Rule: a corner is ice when its 4 tiles are lake; each
-  tile's piece from its 4 corners (16 states; up-down channel from two bends, her idea). Her asks built: snow cut out,
-  open ice one plain blue, shores bent to meet at tile-edge middles, dark line along the shore, joins closed; cracks
-  from one seamless surface (tools/images/lake-surface.py) shown on open ice through open-<piece> masks. Waits on her look.
-  Seen: right after a publish the preview's address can show blank for a few minutes (old page cached); reload.
+- 17 Dec 15:10, on the preview: lakes with the game's lake pieces (LakeShape in map-objects.ts; pieces from
+  tools/images/lake-pieces.py, cracks from tools/images/lake-surface.py). A corner is ice when its 4 tiles are lake;
+  each tile's piece from its 4 corners; a lake tile with no ice corner shows a puddle. Selecting a water tile offers
+  the pieces that fit it + Auto: the choice turns corners to land (table lake_corners, her yes 15:01), neighbours follow.
+  Water and mountains selected in red. The Hive map keeps its place and zoom across reloads (localStorage).
+  Live 14:45 (her yes): one fresh reload when code files are gone; publishing keeps the last day's code files.
 - Waits on her: mountain pictures; slider numbers for the other elements; yes or no on a tag column in
   map_elements; whether a dead banner holds tiles; TOP and top's colours (their banner colours offered).
 
