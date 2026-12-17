@@ -9,7 +9,7 @@ FULL, NONE = np.ones((R, R), np.float32), np.zeros((R, R), np.float32)
 
 def ice_of(img):
     b, r = img[..., 0].astype(np.int16), img[..., 2].astype(np.int16)
-    m = ((b - r) > 40).astype(np.uint8)
+    m = (((b - r) > 40) & (b < 215)).astype(np.uint8)
     m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
     return m
 
