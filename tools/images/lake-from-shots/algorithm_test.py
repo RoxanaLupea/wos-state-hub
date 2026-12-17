@@ -35,17 +35,31 @@ for t in T:
 by_code = {}
 for name, p in sorted(pieces.items(), key=lambda kv: -kv[1]['copies']):
     by_code.setdefault(p['code'], []).append(name)          # first = default
+by_code = {c: ([n for n in names if pieces[n]['copies'] >= 2] or names[:1]) for c, names in by_code.items()}
 NONE = np.zeros(N)
 SNOW = np.array((232, 214, 214), np.uint8)
 
 for lake in sys.argv[1:]:
     files = {tuple(map(int, f[2:-4].split('_'))): f for f in os.listdir(f'{lake}_tiles') if f.endswith('.png')}
     # the only input: which corners are water (read off her screenshots here; on the site, from the lake tiles)
+    pos0 = {k: ((k[0] - k[1]) * 275, -(k[0] + k[1]) * 195) for k in files}
+    ax = min(p[0] for p in pos0.values()) - 275; ay = min(p[1] for p in pos0.values()) - 195
+    AW = max(p[0] for p in pos0.values()) - ax + 275; AH = max(p[1] for p in pos0.values()) - ay + 195
+    allw = np.zeros((AH, AW), np.uint8)
+    for k, f in files.items():
+        t = cv2.imread(f'{lake}_tiles/{f}', cv2.IMREAD_UNCHANGED); px, py = pos0[k][0] - 275 - ax, pos0[k][1] - 195 - ay
+        allw[py:py + TH, px:px + TW] |= (water_of(t[..., :3]) & diamond & (t[..., 3] > 0)).astype(np.uint8)
+    n_, lab, st, _ = cv2.connectedComponentsWithStats(allw)
+    main = (lab == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])).astype(np.uint8)
+    # a corner is shared by 4 tiles: read it once, from the lake around that point, so all 4 tiles agree
+    def corner_wet(x, y):
+        x, y = int(round(x)), int(round(y))
+        patch = main[max(0, y - 14):y + 15, max(0, x - 20):x + 21]
+        return patch.size > 0 and patch.mean() > 0.5
     code = {}
     for k, f in files.items():
-        t = cv2.imread(f'{lake}_tiles/{f}', cv2.IMREAD_UNCHANGED)
-        w = water_of(t[..., :3]) & diamond & (t[..., 3] > 0)
-        c = corners_of(w)
+        cx, cy = pos0[k][0] - ax, pos0[k][1] - ay
+        c = ''.join('1' if corner_wet(cx + dx, cy + dy) else '0' for dx, dy in ((0, -195), (275, 0), (0, 195), (-275, 0)))
         if c != '0000' and c in by_code:
             code[k] = c
     pick = {k: by_code[c][0] for k, c in code.items()}

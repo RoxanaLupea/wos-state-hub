@@ -113,6 +113,14 @@ for n, g in enumerate(sorted(groups, key=len, reverse=True)):
             middle = (middle * gain).clip(0, 255).astype(np.uint8)
         flat = np.clip((inside - 20) / 25, 0, 1)[..., None]          # 20 px from the shore on: plain ice
         middle = (middle * (1 - flat) + full * flat).astype(np.uint8)
+    if os.path.exists('full_ice.png'):
+        ice_only = water_of(middle).astype(bool)
+        whiteish = (middle[..., 2] > 200) & (middle[..., 1] > 200) & diamond
+        land = ~ice_only & diamond & ~whiteish
+        k2, lab2, _, _ = cv2.connectedComponentsWithStats(whiteish.astype(np.uint8))
+        touches = set(np.unique(lab2[cv2.dilate(land.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0])) - {0}
+        inner = whiteish & ~np.isin(lab2, list(touches))
+        middle[inner] = full[inner]
     piece = np.dstack([middle, (alpha * 255).astype(np.uint8)])
     # march arrows and the alliance border line are brighter and bluer than any ice: such a piece is not used
     bb, gg, rr = [middle[..., i].astype(int) for i in range(3)]
