@@ -10,7 +10,7 @@ import { bannerStyle, choiceChip } from './fortress.ts';
 import { CANCEL_ICON, REMOVE_ICON, SAVE_ICON } from './data-table.ts';
 import { type Alliance, allianceGroups } from '../data/alliances.ts';
 import { LakeCracks, type LakePiecePlace } from './lake-cracks.ts';
-import { type MapObject, type State, type Tile, type LakeOption, TILE_WIDTH, LakeShape, LakePieceSet, Block, PICTURES, NO_PICTURE, Building, Territory, NoPorting, City, MapGrid, Mark,
+import { type MapObject, type State, type Tile, type LakeOption, TILE_WIDTH, LakeShape, LakePieceSet, Block, PICTURES, NO_PICTURE, Building, lockMarkup, Territory, NoPorting, City, MapGrid, Mark,
   MARK_STYLES, NOT_NEEDED_STYLE, zoneOf } from './map-objects.ts';
 
 // How wide a tile is on the screen when the map opens, CSS pixels (her screenshot, 16 Dec 14:02).
@@ -321,7 +321,8 @@ function objectFor(kind: string, x: number, y: number, allianceId: string | null
   if (isObstacle(base)) return new Block(base, [{ x, y }], picture, false);
   if (base.startsWith('facility-')) return new NoPorting(base, x, y, 3, FACILITY_REACH, picture, owner, Number(base.split('-')[1]), type);
   const size = categories().flatMap(one => one.options).find(one => one.kind === base)?.size ?? 1;
-  return new Building(base, x, y, size, picture, owner, false, 'now', false);
+  // Locks are only for what all maps share (her, 18 Dec 01:02): forts and strongholds are fixed, so locked.
+  return new Building(base, x, y, size, picture, owner, isFixed(base), 'now', false);
 }
 const ownerColour = (owner?: string) => owner ? colourFor(owner) : '#8C96A8';
 const depthOf = (object: MapObject) => at(object.x + object.size / 2, object.y + object.size / 2)[1];
@@ -349,7 +350,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
     placedObjects.map(one => one.object.areaMarkup(stateOf(one.object), zoom, ownerColour)).join('') + '</g>';
   // what is shared with the others: the selected thing's own tiles, never its reach
   selectedTiles = selected ? { x: selected.x, y: selected.y, size: selected.size } : pickedTile ? { x: pickedTile[0], y: pickedTile[1], size: 1 } : null;
-  const mark = selected ? selected.marks('selected').map(one => one.markup()).join('')
+  const mark = selected ? selected.marks('selected').map(one => one.markup()).join('') + (selected.locked ? lockMarkup(selected) : '')
     : pickedTile ? new Mark(pickedTile[0], pickedTile[1], 1, MARK_STYLES.selected).markup() : '';
   // Banners not needed, marked on the ground under their picture (her, 16 Dec 15:25).
   const notNeeded = (object: MapObject) => object instanceof Territory && !object.needed;

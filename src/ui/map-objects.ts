@@ -183,11 +183,10 @@ export abstract class MapObject {
   areaMarkup(_state: State, _zoom: Zoom, _colourOf: (owner?: string) => string): string { return ''; }
 
   pictureMarkup(): string {
-    if (!this.shownPicture.file) return this.locked ? lockMarkup(this) : '';
+    if (!this.shownPicture.file) return '';
     const box = this.pictureBox();
     return `<image class="mo-picture" href="${imageUrl(this.shownPicture.file)}" x="${box.x.toFixed(3)}" y="${box.y.toFixed(3)}"` +
-      ` width="${box.width.toFixed(3)}" height="${box.height.toFixed(3)}" preserveAspectRatio="none"/>` +
-      (this.locked ? lockMarkup(this) : '');
+      ` width="${box.width.toFixed(3)}" height="${box.height.toFixed(3)}" preserveAspectRatio="none"/>`;
   }
 
   // The one drawing for every kind, in the map's layers: its area, then its mark, then its picture (her, 15 Dec 22:01:
@@ -977,8 +976,9 @@ export class AreaLook {
   }
 }
 
-// A locked object shows a tiny lock, so a missed one is noticed (her, 16 Dec 01:10): at its square's right corner.
-function lockMarkup(object: MapObject): string {
+// A locked object shows a tiny lock at its square's right corner (her, 16 Dec 01:10), only while it is selected (her,
+// 18 Dec 01:02: "showing the lock only when things are selected is a general thing").
+export function lockMarkup(object: MapObject): string {
   const [x, y] = at(object.x + object.size, object.y);
   return `<g class="mo-lock" transform="translate(${(x - 0.32).toFixed(3)} ${(y - 0.36).toFixed(3)}) scale(0.02)" pointer-events="none">${LOCK_DRAWING}</g>`;
 }
