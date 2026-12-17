@@ -88,7 +88,7 @@ import {
   addAllianceTime, cleanTime, removeAllianceTime, saveAllianceTime, saveDateChange, saveFortAssignment, saveScheduleRepeat
 } from './data/editing.ts';
 import {
-  allianceTimesAsk, allianceTimesHead, allianceTimesRows, allianceTimesTimeline, freeSlots, type AllianceTimeEntry,
+  allianceTimesAsk, allianceTimesHead, allianceTimesRows, allianceTimesTimeline, eyeIcon, freeSlots, type AllianceTimeEntry,
   type AllianceTimesRowsOptions, type TimesTimelineRow
 } from './ui/alliance-times-rows.ts';
 import { EDIT_ICON, allianceTimeForm, dateChangeForm, editButton, fortForm, pencilButton, scheduleForm } from './ui/edit-forms.ts';
@@ -1245,6 +1245,11 @@ const fortPlans = {
   drafts: null as FortDraft[] | null,
   // Planning, after Edit.
   planning: false,
+  // A shared draft looked at without editing (her, 17 Dec 02:58: "an eye icon and the name of it ... before edit, so I
+  // can tap on it and view it without actually editing"), or null for the season's own plan.
+  viewing: null as number | null,
+  // Not editing, the season table as the lines instead of the alliances and rewards (her, 17 Dec 02:59).
+  asBars: false,
   open: null as number | null,
   // A plan seen as its places (1ST) or as our tags (DVL), places first (Roxanne, 8 Dec: "I would put first as default").
   showsPlaces: true,
@@ -1381,7 +1386,17 @@ function draftAssignments(draft: FortDraft, season: number): FortAssignment[] {
 // at the end of Season's area, Cancel and Save.
 function fortPlansBar(current: number): string {
   if (!fortPlans.planning) {
-    return `<button type="button" class="edit-button" data-fort-plan="edit|">${EDIT_ICON}<span><span class="words">Edit</span></span></button>`;
+    // Before Edit (her, 17 Dec 03:01: "the view the drafts, then the switch, then the edit"): each shared draft with an
+    // eye and its name, lit while it is on screen; the switch between the table and the bars; Edit.
+    const viewButtons = (fortPlans.drafts ?? []).filter(draft => draft.isShared).map(draft =>
+      `<button type="button" class="quiet-word fp-draft-view" aria-pressed="${fortPlans.viewing === draft.id}" ` +
+      `data-fort-draft-view="${draft.id}">${eyeIcon()}<span class="words">${escapeForPage(draft.title || 'Draft')}</span></button>`).join('');
+    const lookButton = (word: string, bars: boolean) => `<button type="button" aria-pressed="${fortPlans.asBars === bars}"` +
+      (fortPlans.asBars === bars ? '' : ` data-fort-season-look="${bars ? 'bars' : 'table'}"`) + `>${escapeForPage(word)}</button>`;
+    return '<div class="bt-drafts fp-season-tools">' + viewButtons +
+      '<div class="segmented time-switch prediction-pair fp-season-pick" role="group" aria-label="Season shown as">' +
+      lookButton('Rewards', false) + lookButton('Bars', true) + '</div>' +
+      `<button type="button" class="edit-button" data-fort-plan="edit|">${EDIT_ICON}<span><span class="words">Edit</span></span></button></div>`;
   }
   const seasonButton = (season: number) => `<button type="button" aria-pressed="${fortPlans.season === season}"` +
     (fortPlans.season === season ? '' : ` data-fort-plan="season|${season}"`) + `>${season === current ? 'Current' : 'Next'}</button>`;
@@ -1539,6 +1554,15 @@ function fortPlansClick(target: HTMLElement): boolean {
     draw();
     return true;
   }
+  const viewed = target.closest<HTMLElement>('[data-fort-draft-view]');
+  if (viewed) {
+    const id = Number(viewed.dataset.fortDraftView);
+    fortPlans.viewing = fortPlans.viewing === id ? null : id;
+    draw();
+    return true;
+  }
+  const look = target.closest<HTMLElement>('[data-fort-season-look]');
+  if (look) { fortPlans.asBars = look.dataset.fortSeasonLook === 'bars'; draw(); return true; }
   const show = target.closest<HTMLElement>('[data-fort-places-show]');
   if (show) { fortPlans.showsPlaces = show.dataset.fortPlacesShow === 'places'; view.fortressOpenPlace = ''; draw(); return true; }
   const button = target.closest<HTMLElement>('[data-fort-plan]');
@@ -1551,6 +1575,8 @@ function fortPlansClick(target: HTMLElement): boolean {
     for (const draft of fortPlans.drafts ?? []) copy.set(draft.id, JSON.parse(JSON.stringify({ content: draft.content, places: draft.places })));
     fortPlans.renamed.clear();
     Object.assign(fortPlans, { planning: true, season: fortPlans.season ?? current, snapshot: copy });
+    // A draft being looked at opens for editing.
+    if (fortPlans.viewing !== null) { fortPlans.open = fortPlans.viewing; fortPlans.viewing = null; }
     // No draft yet: Edit makes the first one (her, 12 Dec: "an edit button creates the first draft").
     if (!(fortPlans.drafts ?? []).length) startNewFortDraft();
   }
@@ -1706,8 +1732,11 @@ function fortressSeasonMarkup(): string {
       fortPlans.open = fortPlans.drafts[0].id;
     }
     const open = fortPlans.planning ? openFortDraft() : null;
+    // Not editing, a shared draft can be looked at in the season's place; Edit takes it back off.
+    const viewedDraft = fortPlans.planning ? null
+      : fortPlans.drafts?.find(one => one.id === fortPlans.viewing && one.isShared) ?? null;
     // The season's own plan has no places of its own: the site's order stands for them.
-    const places = fortPlans.planning ? resolvedPlaces(open) : {};
+    const places = fortPlans.planning ? resolvedPlaces(open) : viewedDraft ? resolvedPlaces(viewedDraft) : {};
     colourPlaces(places);
     const ours = inAllianceOrder(alliancesStillHere(alliances));
     const planned: SeasonTableOptions = {
@@ -1721,8 +1750,8 @@ function fortressSeasonMarkup(): string {
             ? rankMore(rank, [MAIN_PLACES[rank].toLowerCase(), EXTRA_PLACES[rank]], places, ours) : ''
         } : undefined),
       playedPhase: played.season === shown ? played.phase : null,
-      showsAlliances: !seesAsGuest(person) && !limitedView() && (Boolean(open) || fortAssignments.some(one => one.season === shown)),
-      assignments: open ? draftAssignments(open, shown)
+      showsAlliances: !seesAsGuest(person) && !limitedView() && (Boolean(open || viewedDraft) || fortAssignments.some(one => one.season === shown)),
+      assignments: open ? draftAssignments(open, shown) : viewedDraft ? draftAssignments(viewedDraft, shown)
         : fortAssignments.filter(one => one.season === shown)
           .map(one => fortPlans.planning
             ? { ...one, allianceId: shownAs(one.allianceId, places), creditedTo: creditShownAs(one.creditedTo, places) } : one),
@@ -1740,15 +1769,18 @@ function fortressSeasonMarkup(): string {
           : null,
       places: '',
       // While planning, the lines of what is planned, first (her, 16 Dec 23:49).
-      showsLines: true,
+      // The lines beside the table only while editing; otherwise the switch draws the table itself as lines.
+      showsLines: fortPlans.planning,
       linesFirst: fortPlans.planning,
+      asBars: !fortPlans.planning && fortPlans.asBars,
       totalsOrder: open ? (places.order ?? '').split(',').filter(Boolean) : [], ordersTotals: Boolean(open)
     };
     if (onComputer()) return seasonSteps(seasonPlanPage(planned)) + fortProblemLine() + fortPlansAsk();
     // On a phone the same planning, one part under the other (her, 17 Dec 00:37: "I need to be able to check that and
     // edit and load one of the drafts"): the plans' bar, the season, then the panels the computer shows beside it.
     return seasonTable({ ...planned, wayBack: fortPlans.planning ? '' : wayBack }) + fortProblemLine() +
-      (planned.showsAlliances ? phoneSeasonPanels(planned.assignments, planned.seasonStart, planned.prepRanking ?? '', Boolean(planned.linesFirst)) : '') +
+      (planned.showsAlliances ? phoneSeasonPanels(planned.assignments, planned.seasonStart, planned.prepRanking ?? '', Boolean(planned.linesFirst),
+        Boolean(planned.showsLines)) : '') +
       fortPlansAsk();
   }
 }

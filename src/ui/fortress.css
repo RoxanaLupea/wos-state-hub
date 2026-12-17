@@ -797,3 +797,12 @@
 .fc-block { display: flex; align-items: center; justify-content: center; min-height: 0; border-radius: 0.375rem;
   background: var(--line-colour); color: #fff; font-size: 0.625rem; font-weight: 800; line-height: 1; }
 @media (max-width: 999px) { .fc-phases { grid-template-columns: 1.75rem repeat(8, minmax(0, 1fr)); } }
+
+/* Not editing, the season table as the lines (her, 17 Dec 02:59): each run of phases one bar, as tall as a cell's pill. */
+.fort-grid.fort-grid td:has(> .sl-bar) { vertical-align: middle; padding: 0.125rem; border-left: 1px solid rgba(255, 255, 255, 0.28); }
+.fort-grid tr > th + td:has(> .sl-bar) { border-left: none; }
+.as-bars .fort-grid .sl-bar { height: 1.75rem; line-height: 1.75rem; font-size: 0.8125rem; }
+/* Before Edit: the shared drafts to look at, the switch, Edit (her, 17 Dec 03:01). */
+.fp-season-tools { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.fp-draft-view[aria-pressed="true"] .words { color: var(--event-mark); }
+.fp-draft-view .line-icon { width: 1.125rem; height: 1.125rem; }
