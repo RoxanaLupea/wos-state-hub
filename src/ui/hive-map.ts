@@ -347,6 +347,8 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
   // Territory (one shape per alliance) or Squares (each banner's and HQ's own square), at any zoom (her, 16 Dec 16:44).
   const layer = (zoom: 'near' | 'far', name: string = zoom, eachSquare = false) => `<g class="hm-${name}">${grid.territoryMarkup(zoom, ownerColour, selected, eachSquare)}` +
     placedObjects.map(one => one.object.areaMarkup(stateOf(one.object), zoom, ownerColour)).join('') + '</g>';
+  // what is shared with the others: the selected thing's own tiles, never its reach
+  selectedTiles = selected ? { x: selected.x, y: selected.y, size: selected.size } : pickedTile ? { x: pickedTile[0], y: pickedTile[1], size: 1 } : null;
   const mark = selected ? selected.marks('selected').map(one => one.markup()).join('')
     : pickedTile ? new Mark(pickedTile[0], pickedTile[1], 1, MARK_STYLES.selected).markup() : '';
   // Banners not needed, marked on the ground under their picture (her, 16 Dec 15:25).
@@ -1682,6 +1684,7 @@ function watchLive(stateNumber: number): void {
 let people: { share: (selection: { x: number; y: number; size: number } | null) => void } | null = null;
 let othersSelected: MapSelection[] = [];
 let lastShared = '';
+let selectedTiles: { x: number; y: number; size: number } | null = null;
 function watchPeople(stateNumber: number): void {
   if (people || !hooks?.viewer) return;
   people = shareMapSelections(stateNumber, hooks.viewer, list => {
@@ -1694,9 +1697,7 @@ function watchPeople(stateNumber: number): void {
 // What one has selected: an element (its square) or a tile; nothing otherwise.
 function shareSelection(): void {
   if (!people) return;
-  const item = placed?.find(one => one.id === selectedId);
-  const claim = item ? claimOf(item) : null;
-  const selection = claim ? { x: claim.x, y: claim.y, size: claim.size } : pickedTile ? { x: pickedTile[0], y: pickedTile[1], size: 1 } : null;
+  const selection = selectedTiles;
   const key = JSON.stringify(selection);
   if (key === lastShared) return;
   lastShared = key;
