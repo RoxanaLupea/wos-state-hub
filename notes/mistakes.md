@@ -236,3 +236,4 @@ Mistakes: 50
 - 17 Dec (lakes): "remove the snow" meant only the land outside the shore line (the pieces lie on the map's snow);
   cut by colour instead, so white snow inside the border went too. Then bent pieces to hide joins that came from
   pairing pieces that were never neighbours in her screenshots. Stay on the stated purpose; ask when a rule is unclear.
+- 17 Dec 17:16: told her a lake tile was missing ("the one in your crop") without looking; the flagged tile was plain ice with the game's light sparkle, nothing missing. Look at a flagged tile before naming it.
