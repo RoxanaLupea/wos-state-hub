@@ -10,18 +10,20 @@ export interface PlacedElement {
   y: number;
   allianceId: string | null;
   createdAt: string;
+  // Locked by a map keeper (supabase/map-locks.sql): only keepers and admins change it then.
+  locked: boolean;
 }
 
 function placedOf(row: Record<string, unknown>): PlacedElement {
   return {
     id: String(row.id), map: String(row.map ?? 'current'), kind: String(row.kind ?? ''), x: Number(row.x), y: Number(row.y),
-    allianceId: row.alliance_id ? String(row.alliance_id) : null, createdAt: String(row.created_at ?? '')
+    allianceId: row.alliance_id ? String(row.alliance_id) : null, createdAt: String(row.created_at ?? ''), locked: row.locked === true
   };
 }
 
 export async function readMapElements(stateNumber: number): Promise<PlacedElement[]> {
   const { data, error } = await database().from('map_elements')
-    .select('id, map, kind, x, y, alliance_id, created_at').eq('state_number', stateNumber);
+    .select('id, map, kind, x, y, alliance_id, created_at, locked').eq('state_number', stateNumber);
   if (error) throw new Error(error.message);
   return ((data ?? []) as Record<string, unknown>[]).map(placedOf);
 }
@@ -29,7 +31,7 @@ export async function readMapElements(stateNumber: number): Promise<PlacedElemen
 export async function placeMapElement(stateNumber: number, item: { kind: string; x: number; y: number; allianceId: string | null; map: string }): Promise<PlacedElement> {
   const { data, error } = await database().from('map_elements')
     .insert({ state_number: stateNumber, kind: item.kind, x: item.x, y: item.y, alliance_id: item.allianceId, map: item.map })
-    .select('id, map, kind, x, y, alliance_id, created_at').single();
+    .select('id, map, kind, x, y, alliance_id, created_at, locked').single();
   if (error) throw new Error(error.message);
   return placedOf(data as Record<string, unknown>);
 }
@@ -38,7 +40,7 @@ export async function placeMapElement(stateNumber: number, item: { kind: string;
 export async function placeMapElements(stateNumber: number, items: { kind: string; x: number; y: number; map: string }[]): Promise<PlacedElement[]> {
   const { data, error } = await database().from('map_elements')
     .insert(items.map(item => ({ state_number: stateNumber, kind: item.kind, x: item.x, y: item.y, alliance_id: null, map: item.map })))
-    .select('id, map, kind, x, y, alliance_id, created_at');
+    .select('id, map, kind, x, y, alliance_id, created_at, locked');
   if (error) throw new Error(error.message);
   return ((data ?? []) as Record<string, unknown>[]).map(row => placedOf(row));
 }
@@ -50,6 +52,31 @@ export async function moveMapElement(id: string, x: number, y: number): Promise<
 
 export async function removeMapElement(id: string): Promise<void> {
   const { error } = await database().from('map_elements').delete().eq('id', id);
+  if (error) throw new Error(error.message);
+}
+
+// Locks or unlocks items (a whole lake or mountain is all its tiles; her, 18 Dec 01:22), map keepers only.
+export async function setMapElementsLocked(ids: string[], locked: boolean): Promise<void> {
+  if (!ids.length) return;
+  const { error } = await database().from('map_elements').update({ locked }).in('id', ids);
+  if (error) throw new Error(error.message);
+}
+
+// Asking a map keeper to unlock a locked thing, given by one of its tiles (supabase/map-locks.sql).
+export interface UnlockRequest { id: string; x: number; y: number; kind: string; askedBy: string; askedAt: string; answer: string | null; }
+export async function askToUnlock(stateNumber: number, thing: { x: number; y: number; kind: string }): Promise<void> {
+  const { error } = await database().from('map_unlock_requests').insert({ state_number: stateNumber, x: thing.x, y: thing.y, kind: thing.kind });
+  if (error) throw new Error(error.message);
+}
+export async function readUnlockRequests(stateNumber: number): Promise<UnlockRequest[]> {
+  const { data, error } = await database().from('map_unlock_requests').select('id, x, y, kind, asked_by, asked_at, answer')
+    .eq('state_number', stateNumber).order('asked_at', { ascending: false });
+  if (error) throw new Error(error.message);
+  return ((data ?? []) as Record<string, unknown>[]).map(row => ({ id: String(row.id), x: Number(row.x), y: Number(row.y), kind: String(row.kind),
+    askedBy: String(row.asked_by), askedAt: String(row.asked_at), answer: row.answer ? String(row.answer) : null }));
+}
+export async function answerUnlockRequest(id: string, answer: 'approved' | 'declined', by: string): Promise<void> {
+  const { error } = await database().from('map_unlock_requests').update({ answer, answered_by: by, answered_at: new Date().toISOString() }).eq('id', id);
   if (error) throw new Error(error.message);
 }
 

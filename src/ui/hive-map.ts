@@ -8,9 +8,10 @@ import { escapeForPage } from './escape.ts';
 import { centreMapView, startMapViewAt, zoomMapBy, showWholeMap } from './map-pan-zoom.ts';
 import { bannerStyle, choiceChip } from './fortress.ts';
 import { CANCEL_ICON, REMOVE_ICON, SAVE_ICON } from './data-table.ts';
+import { LOCK_ICON } from './lock-icon.ts';
 import { type Alliance, allianceGroups } from '../data/alliances.ts';
 import { LakeCracks, type LakePiecePlace } from './lake-cracks.ts';
-import { type MapObject, type State, type Tile, type LakeOption, TILE_WIDTH, LakeShape, LakePieceSet, Block, PICTURES, NO_PICTURE, Building, lockMarkup, Territory, NoPorting, City, MapGrid, Mark,
+import { type MapObject, type State, type Tile, type LakeOption, TILE_WIDTH, LakeShape, LakePieceSet, Block, PICTURES, NO_PICTURE, Building, lockMarkup, AreaLook, Territory, NoPorting, City, MapGrid, Mark,
   MARK_STYLES, NOT_NEEDED_STYLE, zoneOf } from './map-objects.ts';
 
 // How wide a tile is on the screen when the map opens, CSS pixels (her screenshot, 16 Dec 14:02).
@@ -18,7 +19,7 @@ const OPENING_TILE_PIXELS = 76;
 import { imageUrl } from './event-icon.ts';
 import { type Corner, readLakeCorners, addLakeCorners, removeLakeCorners } from '../data/lake-corners.ts';
 import { readLakePieces, saveLakePieces, removeLakePiece } from '../data/lake-pieces.ts';
-import { type PlacedElement, type MapSelection, shareMapSelections, watchMapElements, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt } from '../data/map-elements.ts';
+import { type PlacedElement, type MapSelection, shareMapSelections, watchMapElements, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt, setMapElementsLocked, askToUnlock } from '../data/map-elements.ts';
 
 export interface MapCity { id: string; name: string; tag: string; x: number; y: number }
 
@@ -83,8 +84,27 @@ const isFixed = (kind?: string) => ['fortress', 'stronghold'].includes(baseKind(
 // Facilities are placed, moved and removed only by the owner; others may only change who holds one (her, 17 Dec 22:28:
 // "if they can change anything, it's just who holds that facility").
 const isFacility = (kind?: string) => (kind ?? '').startsWith('facility');
-const mayMove = (item: { kind: string; allianceId: string | null }) =>
-  !isFixed(item.kind) && (!isFacility(item.kind) || !!hooks?.isOwner) && (hooks?.canPlace(item.allianceId) ?? false);
+const mayMove = (item: { kind: string; allianceId: string | null; locked?: boolean }) =>
+  !isFixed(item.kind) && (!isFacility(item.kind) || !!hooks?.isOwner) && (hooks?.canPlace(item.allianceId) ?? false) && !stoppedByLock(item);
+// Locks (her, 18 Dec 01:02): only what all maps share - lakes, mountains, facilities, forts, strongholds, resources.
+// A lake or a mountain locks whole: every tile of its kind joined to it by a side (her, 18 Dec 01:22).
+const isResource = (kind: string) => categories().find(one => one.id === 'resources')?.options.some(option => option.kind === baseKind(kind)) ?? false;
+const isLockable = (kind: string) => kind === 'lake' || kind === 'mountain' || isFacility(kind) || isFixed(kind) || isResource(kind);
+// Keepers and admins are never stopped by a lock; anyone else is.
+const stoppedByLock = (item: { locked?: boolean }) => !!item.locked && !hooks?.isMapKeeper && !hooks?.isAdmin;
+function lockGroupOf(item: PlacedElement): PlacedElement[] {
+  if (item.kind !== 'lake' && item.kind !== 'mountain') return [item];
+  const byTile = new Map((placed ?? []).filter(one => one.kind === item.kind).map(one => [`${one.x},${one.y}`, one] as [string, PlacedElement]));
+  const group = new Map([[`${item.x},${item.y}`, item]]), todo = [item];
+  while (todo.length) {
+    const one = todo.pop()!;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const key = `${one.x + dx},${one.y + dy}`, next = byTile.get(key);
+      if (next && !group.has(key)) { group.set(key, next); todo.push(next); }
+    }
+  }
+  return Array.from(group.values());
+}
 // The toolbar's own state (her, 17 Dec): the hand picked (H), Space held for the hand, the shortcuts list (?), the
 // toolbars hidden (Tab).
 let handTool = false;
@@ -150,6 +170,9 @@ export interface HiveHooks {
   isOwner?: boolean;
   // Who is looking: shown to others with what they select (her, 18 Dec 00:21).
   viewer?: { id: string; name: string };
+  // Map keepers lock and unlock; admins are never stopped by a lock (supabase/map-locks.sql).
+  isMapKeeper?: boolean;
+  isAdmin?: boolean;
 }
 let hooks: HiveHooks | null = null;
 let placed: PlacedElement[] | null = null;
@@ -306,7 +329,7 @@ function colourFor(allianceId: string): string {
 // the way the game draws them (her video, 16 Dec): territory under everything, then areas, the mark of what is selected
 // on the ground, then the pictures from the back to the front.
 const pictureFor = (picture: string) => PICTURES[picture.replace('map/', '')] ?? NO_PICTURE;
-function objectFor(kind: string, x: number, y: number, allianceId: string | null | undefined, order: number, type?: string): MapObject {
+function objectFor(kind: string, x: number, y: number, allianceId: string | null | undefined, order: number, type?: string, locked = false): MapObject {
   const base = baseKind(kind), owner = allianceId ?? undefined;
   const picture = pictureFor(base === 'banner' ? BANNER_PICTURES[owner ?? ''] ?? '' : `map/${base}`);
   if (base === 'banner' || base === 'hq') {
@@ -318,11 +341,11 @@ function objectFor(kind: string, x: number, y: number, allianceId: string | null
     return territory;
   }
   // Water and mountains: one tile each, the kind that cannot be occupied (selected in red).
-  if (isObstacle(base)) return new Block(base, [{ x, y }], picture, false);
+  if (isObstacle(base)) return new Block(base, [{ x, y }], picture, locked);
   if (base.startsWith('facility-')) return new NoPorting(base, x, y, 3, FACILITY_REACH, picture, owner, Number(base.split('-')[1]), type);
   const size = categories().flatMap(one => one.options).find(one => one.kind === base)?.size ?? 1;
   // Locks are only for what all maps share (her, 18 Dec 01:02): forts and strongholds are fixed, so locked.
-  return new Building(base, x, y, size, picture, owner, isFixed(base), 'now', false);
+  return new Building(base, x, y, size, picture, owner, isFixed(base) || locked, 'now', false);
 }
 const ownerColour = (owner?: string) => owner ? colourFor(owner) : '#8C96A8';
 const depthOf = (object: MapObject) => at(object.x + object.size / 2, object.y + object.size / 2)[1];
@@ -330,7 +353,7 @@ const depthOf = (object: MapObject) => at(object.x + object.size / 2, object.y +
 function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
   const allies = new Set(hooks?.allyTags ?? []);
   const ordered = [...items].sort((a, b) => a.createdAt.localeCompare(b.createdAt));
-  const placedObjects = ordered.map((one, index) => ({ id: one.id, item: one, object: objectFor(one.kind, one.x, one.y, one.allianceId, index, one.kind.split(':')[1]) }));
+  const placedObjects = ordered.map((one, index) => ({ id: one.id, item: one, object: objectFor(one.kind, one.x, one.y, one.allianceId, index, one.kind.split(':')[1], one.locked) }));
   const cityObjects = cities.map(city => ({ id: city.id, city,
     object: new City(city.id, city.name, city.x, city.y, city.tag, PICTURES[allies.has(city.tag) ? 'castle-ally' : 'castle-other']) }));
   // An alliance's bear traps are BT1 and BT2 in the order they were placed (her, 16 Dec 01:27).
@@ -350,7 +373,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string {
     placedObjects.map(one => one.object.areaMarkup(stateOf(one.object), zoom, ownerColour)).join('') + '</g>';
   // what is shared with the others: the selected thing's own tiles, never its reach
   selectedTiles = selected ? { x: selected.x, y: selected.y, size: selected.size } : pickedTile ? { x: pickedTile[0], y: pickedTile[1], size: 1 } : null;
-  const mark = selected ? selected.marks('selected').map(one => one.markup()).join('') + (selected.locked ? lockMarkup(selected) : '')
+  const mark = selected ? selected.marks('selected').map(one => one.markup()).join('') + lockedMark(selected)
     : pickedTile ? new Mark(pickedTile[0], pickedTile[1], 1, MARK_STYLES.selected).markup() : '';
   // Banners not needed, marked on the ground under their picture (her, 16 Dec 15:25).
   const notNeeded = (object: MapObject) => object instanceof Territory && !object.needed;
@@ -516,9 +539,26 @@ function claimOf(item: PlacedElement): { x: number; y: number; size: number } {
 }
 const squaresOverlap = (a: { x: number; y: number; size: number }, b: { x: number; y: number; size: number }) =>
   a.x < b.x + b.size && b.x < a.x + a.size && a.y < b.y + b.size && b.y < a.y + a.size;
+// The lock in the bar (her, 18 Dec 00:43): map keepers lock and unlock what all maps share; anyone else, on a locked
+// thing, asks a keeper to unlock it. A lake or mountain locks whole.
+function lockButtonOf(item: PlacedElement): string {
+  if (!isLockable(item.kind) || !hooks) return '';
+  if (hooks.isMapKeeper) {
+    return `<button type="button" class="hm-lock${item.locked ? ' held' : ''}" data-hm-action="lock" title="${item.locked ? 'Unlock' : 'Lock'}"` +
+      ` aria-label="${item.locked ? 'Unlock' : 'Lock'}" aria-pressed="${item.locked}">${LOCK_ICON}</button>`;
+  }
+  if (!item.locked) return '';
+  return `<button type="button" class="quiet-word hm-ask-unlock" data-hm-action="ask-unlock"${askedUnlock.has(item.id) ? ' disabled' : ''}>${LOCK_ICON}` +
+    `<span class="words">${askedUnlock.has(item.id) ? 'Asked' : 'Ask to unlock'}</span></button>`;
+}
+const askedUnlock = new Set<string>();
 function objectBarMarkup(): string {
   const item = placed?.find(one => one.id === selectedId);
-  if (!item || isFixed(item.kind) || !hooks?.canPlace(item.allianceId)) return '';
+  if (!item || !hooks) return '';
+  const lock = lockButtonOf(item);
+  if (isFixed(item.kind) || !hooks.canPlace(item.allianceId) || stoppedByLock(item)) {
+    return lock ? `<div class="hm-object-bar" data-for="${escapeForPage(item.id)}"><div class="hm-object-row">${lock}</div></div>` : '';
+  }
   const movable = mayMove(item);
   const alliance = item.allianceId ? hooks.pickList.find(one => one.id === item.allianceId) : undefined;
   const chip = !takesAlliance(item.kind) ? ''
@@ -535,7 +575,20 @@ function objectBarMarkup(): string {
     ` value="${escapeForPage(item.kind.split(':')[1] ?? '')}" aria-label="Number"></label><span class="hm-bar-line"></span>` : '';
   const list = pickingFor === item.id ? `<div class="hm-object-list">${allianceChoices('data-hm-alliance', item.allianceId ?? '')}</div>`
     : item.kind === 'lake' ? lakePieceChoices(item) : '';
-  return `<div class="hm-object-bar" data-for="${escapeForPage(item.id)}"><div class="hm-object-row">${chip}${number}${onTop}${movable ? bin : ''}</div>${list}</div>`;
+  return `<div class="hm-object-bar" data-for="${escapeForPage(item.id)}"><div class="hm-object-row">${chip}${number}${onTop}${movable ? bin : ''}${lock}</div>${list}</div>`;
+}
+// A locked thing, selected: its lock at its corner; a locked lake or mountain also shows whole, its tiles red with a
+// selected banner's dotted border (her, 18 Dec 01:25: "the dotted line from a banner, and make it red since it's locked").
+const LOCKED_RED = '#FF2828';
+function lockedMark(selected: MapObject): string {
+  if (!selected.locked) return '';
+  const item = placed?.find(one => one.id === selectedId);
+  if (!item || (item.kind !== 'lake' && item.kind !== 'mountain')) return lockMarkup(selected);
+  const tiles = lockGroupOf(item).map(one => ({ x: one.x, y: one.y }));
+  // the lock at the lake's right-most point
+  const right = tiles.reduce((best, one) => (one.x - one.y > best.x - best.y ? one : best), tiles[0]);
+  return new AreaLook('territory', LOCKED_RED, tiles, [tiles], 'near', 'selected').markup() +
+    lockMarkup({ x: right.x, y: right.y, size: 1 } as MapObject);
 }
 // The whole lake as drawn: water tiles of every map, with the corners turned to land by hand and the pieces picked by
 // hand (lake_pieces).
@@ -855,6 +908,9 @@ function tileProblem(kind: string, x: number, y: number, ignoreId = ''): string 
       insideArea({ x: one.x - FACILITY_REACH, y: one.y - FACILITY_REACH, size: 3 + FACILITY_REACH * 2 }, x, y)) return 'Banners cannot be built in a facility\'s area.';
   }
   if (!viewIsPlan() && shownCities.some(city => insideArea({ x: city.x, y: city.y, size: 2 }, x, y))) return 'A castle stands there.';
+  // water or a mountain beside a locked one would change its shore
+  if ((kind === 'lake' || kind === 'mountain') && !hooks?.isMapKeeper && !hooks?.isAdmin && (placed ?? []).some(one => one.kind === kind && one.locked &&
+    Math.abs(one.x - x) + Math.abs(one.y - y) === 1)) return `That touches a locked ${kind}.`;
   return '';
 }
 // The placed item covering a tile on this view, if any: a placed item is picked by any of its tiles (her, 17:17).
@@ -1254,7 +1310,7 @@ function watchClicks(): void {
     if (!tiles.length) return;
     // Shown at once, before the database answers; the saved rows take their place when it does.
     const now = new Date().toISOString();
-    const waiting = tiles.map(([x, y]) => ({ id: `waiting:${kind}:${x},${y}`, map: 'both', kind, x, y, allianceId: null, createdAt: now }));
+    const waiting = tiles.map(([x, y]) => ({ id: `waiting:${kind}:${x},${y}`, map: 'both', kind, x, y, allianceId: null, createdAt: now, locked: false }));
     placed = [...(placed ?? []), ...waiting];
     redrawObstacles();
     const isWaiting = (one: PlacedElement) => waiting.some(wait => wait.id === one.id);
@@ -1594,6 +1650,28 @@ function watchClicks(): void {
       if (item) setLakeOption(item, action === 'lake-auto' ? lakeOptions[0] ?? null : option ?? null);
       return;
     }
+    if (action === 'lock') {
+      const item = placed?.find(one => one.id === selectedId);
+      if (!item || !hooks?.isMapKeeper) return;
+      const group = lockGroupOf(item), locked = !item.locked;
+      // shown at once, put back if the database refuses
+      for (const one of group) one.locked = locked;
+      redraw();
+      setMapElementsLocked(group.map(one => one.id), locked).then(() => { problem = ''; }).catch(error => {
+        for (const one of group) one.locked = !locked;
+        problem = `Not saved: ${(error as Error).message}`;
+      }).finally(() => redraw());
+      return;
+    }
+    if (action === 'ask-unlock') {
+      const item = placed?.find(one => one.id === selectedId);
+      if (!item || !hooks || askedUnlock.has(item.id)) return;
+      askedUnlock.add(item.id);
+      redraw();
+      askToUnlock(hooks.stateNumber, { x: item.x, y: item.y, kind: baseKind(item.kind) }).then(() => { problem = 'Asked the map keepers.'; })
+        .catch(error => { askedUnlock.delete(item.id); problem = `Not asked: ${(error as Error).message}`; }).finally(() => redraw());
+      return;
+    }
     if (action === 'remove') {
       // The first tap asks, the second removes, as everywhere on the site.
       if (!removeAsking) { removeAsking = true; redraw(); return; }
@@ -1658,7 +1736,7 @@ function watchLive(stateNumber: number): void {
     changed: row => {
       const list = placed ?? [];
       const held = list.find(one => one.id === row.id);
-      if (held && held.kind === row.kind && held.x === row.x && held.y === row.y && held.allianceId === row.allianceId && held.map === row.map) return;
+      if (held && held.kind === row.kind && held.x === row.x && held.y === row.y && held.allianceId === row.allianceId && held.map === row.map && held.locked === row.locked) return;
       // a tile of one's own painting still waiting for its row: the row takes its place
       placed = [...list.filter(one => one.id !== row.id && one.id !== `waiting:${row.kind}:${row.x},${row.y}`), row];
       after(row.kind);

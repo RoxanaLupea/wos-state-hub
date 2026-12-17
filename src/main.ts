@@ -81,7 +81,7 @@ import { COMBATANT_PLACES, FILLER_PLACES, pickButtons, PICK_HEADS, qualifyingFac
 import { SVS_WINDOW, TYRANT_WINDOW, answerOf, castleClock, readAttendance, readUnanswered, saveBattleAnswer, type AttendanceLine, type BattleWindowLook } from './data/battle-availability.ts';
 import { preferencesFrom, readPreferences, savePreferencesWithLogin, writePreferences, type Preferences } from './data/preferences.ts';
 import {
-  answersForPlayerOf, answersForPlayers, comparesStates, isAdmin, isOwner, leadsAlliance, managesBattles, managesState, plansForts, switchesEvents, signInWith, signOut,
+  answersForPlayerOf, answersForPlayers, comparesStates, isAdmin, isMapKeeper, isOwner, leadsAlliance, managesBattles, managesState, plansForts, switchesEvents, signInWith, signOut,
   isStateMemberNow, seesAsGuest, signedInPerson, type SignedInPerson, type SignInProvider
 } from './data/auth.ts';
 import {
@@ -2596,7 +2596,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
     const familyFirst = [...ordered.filter(one => allyTags.includes(one.tag)), ...ordered.filter(one => !allyTags.includes(one.tag))]
       .map(one => ({ id: one.id, tag: one.tag }));
     return hiveMapPage(mapCities, ourTag, colourOf, { stateNumber: Number(STATE_NUMBER), redraw: draw, canPlace, allianceColour, allyTags, alliances: familyFirst,
-      isOwner: isOwner(person),
+      isOwner: isOwner(person), isMapKeeper: isMapKeeper(person), isAdmin: isAdmin(person),
       viewer: person ? { id: person.userId, name: (() => { const main = myGameAccounts().find(one => one.kind === 'main'); return main ? barAccountOf(main).name : person.loginName; })() } : undefined,
       pickList: ordered,
       defaultAllianceId: viewedAllianceId() ?? undefined,

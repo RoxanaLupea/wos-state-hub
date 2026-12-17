@@ -89,6 +89,12 @@ export function isOwner(person: SignedInPerson | null): boolean {
   return Boolean(person?.isTrialAdmin || person?.roles.some(one => one.role === 'owner'));
 }
 
+// Map keepers lock and unlock what all maps share on the Hive map (her, 18 Dec 00:46: her and Tif, more as she adds
+// them): the owner and the map_keeper role (supabase/map-locks.sql).
+export function isMapKeeper(person: SignedInPerson | null): boolean {
+  return isOwner(person) || Boolean(person?.roles.some(one => one.role === 'map_keeper'));
+}
+
 export function isAdmin(person: SignedInPerson | null): boolean {
   return Boolean(person?.isTrialAdmin || person?.roles.some(one => one.role === 'owner' || one.role === 'admin'));
 }
