@@ -34,6 +34,27 @@ for k,(raw,w,ox,oy) in shots.items():
     w2=w*np.exp(-(diff/22)**2)
     acc2[oy:oy+2340,ox:ox+1080]+=raw*w2[...,None]; ws2[oy:oy+2340,ox:ox+1080]+=w2
 acc,ws=np.where((ws2>0.05)[...,None],acc2,acc),np.where(ws2>0.05,ws2,ws)
-img=(acc/np.maximum(ws,1e-6)[...,None]).clip(0,255).astype(np.uint8); img[ws<1e-6]=40
+# where no shot shows a spot without red, use that tile's own untinted pixels
+fa=np.zeros((H,W,3),np.float32); fw=np.zeros((H,W),np.float32)
+for k,(raw,w,ox,oy) in shots.items():
+    d=D[k]; clean=cv2.imread(f"s{k:02d}_clean_full.png")[:2340,:1080].astype(np.float32)
+    ok=(UI&((np.abs(X-d['cx'])/A+np.abs(Y-d['cy'])/B)<0.93)).astype(np.uint8)
+    w2=np.minimum(cv2.distanceTransform(ok,cv2.DIST_L2,5),30)/30
+    fa[oy:oy+2340,ox:ox+1080]+=clean*w2[...,None]; fw[oy:oy+2340,ox:ox+1080]+=w2
+img=(acc/np.maximum(ws,1e-6)[...,None])
+fill=(fa/np.maximum(fw,1e-6)[...,None])
+mix=np.clip(ws/0.15,0,1)[...,None]
+img=(img*mix+fill*(1-mix)).clip(0,255).astype(np.uint8); # still empty: take it from her full picture of the lake (shot 98)
+G=json.load(open('lake2_grid.json')); ov=cv2.imread(f"/mnt/user-data/uploads/{D[98]['file']}-image.png")
+f=0.395; ocx,ocy=D[98]['cx'],D[98]['cy']
+eu,ev=np.array(G['eu']),np.array(G['ev']); c0=np.array(G['c0'])-[minx,miny]
+# mosaic point = c0 + Lmat @ lattice ; overview point = (ocx,ocy) + f*(275,194.5 grid) @ lattice
+Lm=np.column_stack([eu,ev]); Lo=f*np.array([[275.,-275.],[-194.5,-194.5]])
+T=Lo@np.linalg.inv(Lm)                      # mosaic offset -> overview offset
+Mo=np.hstack([T,(np.array([ocx,ocy])-T@c0)[:,None]]).astype(np.float32)
+big=cv2.warpAffine(ov,Mo,(W,H),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP)
+empty=(ws<1e-6)&(fw<1e-6)
+img[empty]=big[empty]
+cv2.imwrite('overview_on_mosaic.png',big)
 cv2.imwrite('mosaic2.png',img)
 json.dump({'minx':minx,'miny':miny,'A':A,'B':B,'shift':{k:[v[2],v[3]] for k,v in shots.items()}},open('mosaic2.json','w'))
