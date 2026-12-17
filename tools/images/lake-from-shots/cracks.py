@@ -25,9 +25,9 @@ for lake in sys.argv[1:]:
     d = cv2.distanceTransform(ice.astype(np.uint8), cv2.DIST_L2, 5)
     half = cv2.dilate(d, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (201, 201)))
     # plates: big, bigger in wide ice
-    ys, xs = np.where(ice & (d > 40)); seeds = []
+    ys, xs = np.where(ice & (d > 18)); seeds = []
     for i in rng.permutation(len(ys))[:80000]:
-        y, x = ys[i], xs[i]; r = np.clip(half[y, x] * 1.9, 300, 650)
+        y, x = ys[i], xs[i]; r = np.clip(half[y, x] * 1.9, 190, 650)     # narrow arms get smaller plates, so lines cross them
         if all((y - sy) ** 2 + (x - sx) ** 2 > (r * 0.85) ** 2 for sy, sx in seeds):
             seeds.append((y, x))
     mark = np.zeros((H, W), np.uint8); seed_img = np.ones((H, W), np.uint8)
@@ -50,7 +50,14 @@ for lake in sys.argv[1:]:
     line_colour = CENTRE[None, None] + (BRIGHT - CENTRE)[None, None] * (crisp[..., None] ** 2)
     # broad soft light and shade over the ice: 2% darker to 10% lighter, as measured
     # no broad light and shade: those were cloud shadows passing over the map, not the ice
-    surface = np.broadcast_to(PLAIN, (H, W, 3)).astype(np.float32)
+    surface = np.broadcast_to(PLAIN, (H, W, 3)).astype(np.float32).copy()
+    # narrow parts (necks, 1-2 tile arms): darker toward the banks, lighter in the middle, as measured
+    NP = np.array(style['narrow_profile'], np.float32)
+    rel = np.clip(d / np.maximum(half, 1) * 10, 0, 10)
+    lo = np.floor(rel).astype(int); hi = np.minimum(lo + 1, 10); t = (rel - lo)[..., None]
+    narrow_colour = NP[lo] * (1 - t) + NP[hi] * t
+    narrowness = np.clip((260 - half) / 90, 0, 1)[..., None]           # 1 in arms up to ~1.5 tiles wide, 0 in wide fields
+    surface = surface * (1 - narrowness) + narrow_colour * narrowness
     # beside the lines: the turquoise measured on her screenshot (greener than the plain ice), fading out
     TURQ = np.array(style['turquoise'], np.float32)
     surface = surface + (TURQ - PLAIN)[None, None] * np.clip(glow * 1.6, 0, 1)[..., None]
