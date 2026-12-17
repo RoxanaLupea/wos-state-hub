@@ -1384,11 +1384,12 @@ function draftAssignments(draft: FortDraft, season: number): FortAssignment[] {
 // table stays where it is when only viewed (Roxanne, 9 Dec: "can't we do all of that on only one row"): the season
 // planned (the site's two-way switch), how the plan is seen, the drafts as a drop-down, the open draft's actions and,
 // at the end of Season's area, Cancel and Save.
-function fortPlansBar(current: number): string {
+function fortPlansBar(current: number, shown = current): string {
   if (!fortPlans.planning) {
     // Before Edit (her, 17 Dec 03:01: "the view the drafts, then the switch, then the edit"): each shared draft with an
     // eye and its name, lit while it is on screen; the switch between the table and the bars; Edit.
-    const viewButtons = (fortPlans.drafts ?? []).filter(draft => draft.isShared).map(draft =>
+    // Only for a season with nothing published, to see the options (her, 17 Dec 03:17).
+    const viewButtons = fortSeasonHasPlan(shown) ? '' : (fortPlans.drafts ?? []).filter(draft => draft.isShared).map(draft =>
       `<button type="button" class="quiet-word fp-draft-view" aria-pressed="${fortPlans.viewing === draft.id}" ` +
       `data-fort-draft-view="${draft.id}">${eyeIcon()}<span class="words">${escapeForPage(draft.title || 'Draft')}</span></button>`).join('');
     const lookButton = (word: string, bars: boolean) => `<button type="button" aria-pressed="${fortPlans.asBars === bars}"` +
@@ -1733,14 +1734,14 @@ function fortressSeasonMarkup(): string {
     }
     const open = fortPlans.planning ? openFortDraft() : null;
     // Not editing, a shared draft can be looked at in the season's place; Edit takes it back off.
-    const viewedDraft = fortPlans.planning ? null
+    const viewedDraft = fortPlans.planning || fortSeasonHasPlan(shown) ? null
       : fortPlans.drafts?.find(one => one.id === fortPlans.viewing && one.isShared) ?? null;
     // The season's own plan has no places of its own: the site's order stands for them.
     const places = fortPlans.planning ? resolvedPlaces(open) : viewedDraft ? resolvedPlaces(viewedDraft) : {};
     colourPlaces(places);
     const ours = inAllianceOrder(alliancesStillHere(alliances));
     const planned: SeasonTableOptions = {
-      ...options, seasonNumber: shown, seasonStart, pencil: fortPlansBar(current),
+      ...options, seasonNumber: shown, seasonStart, pencil: fortPlansBar(current, shown),
       // The SvS ranking of the season planned, not of the one on screen.
       // With a draft open, each rank's row also picks its academy and its extra (her, 17 Dec 00:19).
       prepRanking: seasonPrepRankingMarkup(rowsOf('results'), rowsOf('result_details'), inAllianceOrder(alliancesStillHere(alliances)),
