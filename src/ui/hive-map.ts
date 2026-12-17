@@ -964,8 +964,7 @@ function obstaclesMarkup(items: PlacedElement[]): string {
   const lake = pieces.map(placeOf).map(p => `<image href="${p.file}" x="${p.left.toFixed(3)}" y="${p.top.toFixed(3)}" width="${TILE_WIDTH}" height="1" preserveAspectRatio="none"/>`).join('') +
     // Water too small for ice corners (1-3 tiles, a line one tile wide): the game's puddle on each tile, a shape
     // players know from the first tile (her, 18 Dec 00:03: one tile made "a rectangle instead of a puddle").
-    cracks + shape.puddleTiles().map(tile => placeOf({ ...tile, file: 'map/lake/puddle' }))
-      .map(p => `<image href="${p.file}" x="${p.left.toFixed(3)}" y="${p.top.toFixed(3)}" width="${TILE_WIDTH}" height="1" preserveAspectRatio="none"/>`).join('');
+    cracks + puddlesMarkup(shape.puddleTiles());
   const mountains = items.filter(one => one.kind === 'mountain');
   const mountainPath = mountains.map(one => `M${corners(one.x, one.y, 1)}Z`).join(' ');
   return (lake ? `<g class="hm-obstacle hm-lake">${lake}</g>` : '') +
@@ -988,6 +987,23 @@ function lakesOf<T extends { x: number; y: number }>(pieces: T[]): T[][] {
     groups.push(group);
   }
   return groups;
+}
+
+// The game's puddle, rounder and in the middle of its tile (her, 18 Dec 00:05): drawn a little smaller than the tile,
+// the middle of the water (271, 202 of its 550 x 390 picture) on the tile's middle, its corners faded into an oval
+// that lies flat on the ground like the tile.
+const PUDDLE_MIDDLE = { x: 271 / 550, y: 202 / 390 }, PUDDLE_WIDTH = TILE_WIDTH * 0.855, PUDDLE_HEIGHT = 0.775;
+function puddlesMarkup(tiles: Tile[]): string {
+  if (!tiles.length) return '';
+  const round = '<defs><radialGradient id="hm-puddle-oval" cx="0.493" cy="0.518" r="0.37"><stop offset="0.8" stop-color="#fff"/>' +
+    '<stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="hm-puddle-round" maskContentUnits="objectBoundingBox">' +
+    '<rect width="1" height="1" fill="url(#hm-puddle-oval)"/></mask></defs>';
+  return round + tiles.map(tile => {
+    const [middleX, middleY] = at(tile.x + 0.5, tile.y + 0.5);
+    const left = middleX - PUDDLE_MIDDLE.x * PUDDLE_WIDTH, top = middleY - PUDDLE_MIDDLE.y * PUDDLE_HEIGHT;
+    return `<image href="${imageUrl('map/lake/puddle')}" x="${left.toFixed(3)}" y="${top.toFixed(3)}" width="${PUDDLE_WIDTH.toFixed(3)}"` +
+      ` height="${PUDDLE_HEIGHT}" preserveAspectRatio="none" mask="url(#hm-puddle-round)"/>`;
+  }).join('');
 }
 
 // The X and Y box sits just beside the pointer and goes with it (her, 16:51 and 17:12).
