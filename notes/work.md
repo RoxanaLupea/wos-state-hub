@@ -261,3 +261,4 @@ and Alliance requests as three cards on one page.
 
 - 17 Dec: shard rewards follow the generation by each phase's battle day (2 heroes of 2 generations back); live and preview. Next: eye + name for shared drafts before Edit (view only), mockup first.
 - 17 Dec 03:15: live and preview: shared-draft view (eye), Rewards/Bars switch, bars beside the season only while editing, not editing the side is ranking, Fort, SH, forts per phase (forts only, ranking order), prep points in full, ranking without academies. Open: "a slight space at the top" (not done, unclear).
+- Next (her, 17 Dec 03:14): anyone may edit someone else's shared draft, but saving never overwrites the maker's draft (save as their own copy). Mockup first.
