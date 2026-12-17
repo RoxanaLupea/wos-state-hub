@@ -962,7 +962,10 @@ function obstaclesMarkup(items: PlacedElement[]): string {
   const cracks = lakesOf(pieces).map(group => LakeCracks.picture(group.map(placeOf), 1, () => redraw())).filter(one => one !== null)
     .map(one => `<image href="${one!.href}" x="${one!.left.toFixed(3)}" y="${one!.top.toFixed(3)}" width="${one!.width.toFixed(3)}" height="${one!.height.toFixed(3)}" preserveAspectRatio="none"/>`).join('');
   const lake = pieces.map(placeOf).map(p => `<image href="${p.file}" x="${p.left.toFixed(3)}" y="${p.top.toFixed(3)}" width="${TILE_WIDTH}" height="1" preserveAspectRatio="none"/>`).join('') +
-    cracks + puddleMarkup(shape.puddleTiles());
+    // Water too small for ice corners (1-3 tiles, a line one tile wide): the game's puddle on each tile, a shape
+    // players know from the first tile (her, 18 Dec 00:03: one tile made "a rectangle instead of a puddle").
+    cracks + shape.puddleTiles().map(tile => placeOf({ ...tile, file: 'map/lake/puddle' }))
+      .map(p => `<image href="${p.file}" x="${p.left.toFixed(3)}" y="${p.top.toFixed(3)}" width="${TILE_WIDTH}" height="1" preserveAspectRatio="none"/>`).join('');
   const mountains = items.filter(one => one.kind === 'mountain');
   const mountainPath = mountains.map(one => `M${corners(one.x, one.y, 1)}Z`).join(' ');
   return (lake ? `<g class="hm-obstacle hm-lake">${lake}</g>` : '') +
@@ -985,27 +988,6 @@ function lakesOf<T extends { x: number; y: number }>(pieces: T[]): T[][] {
     groups.push(group);
   }
   return groups;
-}
-
-// Water too small for ice corners (1-3 tiles, a line one tile wide): one puddle following the placed tiles, joined
-// across their shared edges, so the user sees where the water is (her, 17 Dec 18:34). Not in the game; the game's
-// plain ice colour, with a darker rim like the shore.
-const PUDDLE_ICE = '#668DAF', PUDDLE_RIM = '#4D6F93';
-function puddleMarkup(tiles: Tile[]): string {
-  if (!tiles.length) return '';
-  const keys = new Set(tiles.map(one => `${one.x},${one.y}`));
-  const shapes = (grow: number) => tiles.map(one => {
-    const [x, y] = at(one.x + 0.5, one.y + 0.5), w = HALF_WIDTH * (0.55 + grow), h = HALF_HEIGHT * (0.55 + grow);
-    const body = `<polygon points="${x},${y - h} ${x + w},${y} ${x},${y + h} ${x - w},${y}"/>`;
-    const joins = [[1, 0], [0, 1]].filter(([dx, dy]) => keys.has(`${one.x + dx},${one.y + dy}`)).map(([dx, dy]) => {
-      const [nx, ny] = at(one.x + dx + 0.5, one.y + dy + 0.5);
-      return `<line x1="${x}" y1="${y}" x2="${nx}" y2="${ny}" stroke-width="${(0.52 + grow).toFixed(3)}" stroke-linecap="round"/>`;
-    }).join('');
-    return body + joins;
-  }).join('');
-  return `<defs><filter id="hm-puddle-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.09"/>` +
-    `<feComponentTransfer><feFuncA type="linear" slope="14" intercept="-6"/></feComponentTransfer></filter></defs>` +
-    `<g filter="url(#hm-puddle-soft)"><g fill="${PUDDLE_RIM}" stroke="${PUDDLE_RIM}">${shapes(0.06)}</g><g fill="${PUDDLE_ICE}" stroke="${PUDDLE_ICE}">${shapes(0)}</g></g>`;
 }
 
 // The X and Y box sits just beside the pointer and goes with it (her, 16:51 and 17:12).
