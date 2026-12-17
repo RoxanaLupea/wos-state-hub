@@ -15,6 +15,9 @@ FULL_ICE = [33, 34, 35, 36]          # four pieces of plain ice, mixed inside a 
 # four plain-ice shots. Only the shore keeps the game's picture: its wall and rim, within SHORE px of the snow.
 PLAIN = np.array([110, 149, 180], np.float32)
 SHORE, FADE = 26, 14
+# The wall's dark blue: it closes the shore where two pieces meet and runs as a thin line all along it (her, 14:18:
+# "don't be afraid to use that darker color to just fill in the gaps").
+WALL = np.array([64, 94, 134], np.float32)
 
 def load(shot):
     return np.asarray(Image.open(f'{tiles_dir}/tile_s{shot:02d}.png').convert('RGBA')).copy()
@@ -88,6 +91,18 @@ def only_ice(rgba, code):
     # the overlap past the tile's edge: as solid as the edge on open ice, following the ice along the shore
     solid = cv2.dilate(soft * diamond(0), np.ones((17, 17), np.uint8))
     alpha = np.where(keep[..., 0] > 0.5, soft, np.maximum(soft, solid)) * diamond(8)
+    # where two pieces meet (the middle of a tile edge the shore crosses), no light or turquoise: the wall's blue
+    joins = np.zeros(ice.shape, bool)
+    for i in range(4):
+        if code[i] != code[(i + 1) % 4]:
+            mx, my = (CORNERS[i] + CORNERS[(i + 1) % 4]) / 2
+            joins |= np.hypot(xx - mx, yy - my) < 45
+    r, g, b = [rgb[..., c].astype(int) for c in range(3)]
+    light = (0.3 * r + 0.59 * g + 0.11 * b > 195) | (g > b - 20)
+    rgb[joins & (ice > 0) & light] = WALL.astype(np.uint8)
+    # a thin dark line along the whole shore, the same in every piece, so the border runs on unbroken
+    line = (ice > 0) & (cv2.dilate(((ice == 0) & diamond(0)).astype(np.uint8), np.ones((7, 7), np.uint8)) > 0)
+    rgb[line] = (rgb[line] * 0.35 + WALL * 0.65).astype(np.uint8)
     # specks of the red line's leftover tint (green-cyan or pink) take the plain blue
     r, g, b = [rgb[..., c].astype(int) for c in range(3)]
     tinted = ((g > b - 20) | (r > g)) & (ice > 0)
@@ -104,5 +119,23 @@ for code, shot in PIECES.items():
 left, right = load(PIECES['1110']), load(PIECES['1011'])
 channel = left.copy(); channel[:, W // 2:] = right[:, W // 2:]
 save(only_ice(channel, '1010'), '1010')
-for i, shot in enumerate(FULL_ICE):
-    save(only_ice(load(shot), '1111'), f'1111-{i + 1}')
+# Plain ice: two plain pieces and four with the game's cracks (two of them mirrored), taken from the plain-ice shots (her, 14:18: "an icy
+# look, a few cracks here and there"); the map picks one per tile. Cracks fade out before the tile's edge.
+def cracks(shot):
+    t = load(shot); gray = cv2.cvtColor(np.ascontiguousarray(t[..., :3]), cv2.COLOR_RGB2GRAY)
+    top = cv2.morphologyEx(gray, cv2.MORPH_TOPHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))).astype(np.float32)
+    strength = np.clip((top - 5) / 10, 0, 1) * diamond(-14)
+    n, lab, stats, _ = cv2.connectedComponentsWithStats((strength > 0.2).astype(np.uint8))
+    long = np.zeros(n, bool); long[1:] = stats[1:, cv2.CC_STAT_AREA] > 120
+    strength *= cv2.dilate(long[lab].astype(np.uint8), np.ones((3, 3), np.uint8))
+    edge = cv2.distanceTransform(diamond(0).astype(np.uint8), cv2.DIST_L2, 5)
+    return strength * np.clip((edge - 14) / 40, 0, 1)
+plain = only_ice(load(FULL_ICE[0]), '1111')
+CRACK = np.array([214, 232, 246], np.float32)
+crack_a, crack_b = cracks(33), cracks(35)
+for i, a in enumerate([None, None, crack_a, crack_b, crack_a[:, ::-1], crack_b[:, ::-1]]):   # mirrored: two more
+    piece = plain.copy()
+    if a is not None:
+        a = a[..., None]
+        piece[..., :3] = (piece[..., :3] * (1 - a * 0.8) + CRACK * a * 0.8).astype(np.uint8)
+    save(piece, f'1111-{i + 1}')
