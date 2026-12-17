@@ -50,8 +50,31 @@ export function startMapView(key: string, view: View): void {
   if (!views.has(key)) views.set(key, view);
 }
 
+// A map with data-remember-view keeps where it was left and how close across reloads (the Hive map; her, 17 Dec 14:58:
+// "save the coordinates and the zoom from my current view, it gets reset on every reload"): its middle and how many
+// map units one screen pixel is, kept in this browser.
+const REMEMBERED = 'map-view:';
+let rememberTimer = 0;
+function remember(map: SVGSVGElement, view: View): void {
+  if (!map.dataset.rememberView || !map.clientWidth) return;
+  window.clearTimeout(rememberTimer);
+  rememberTimer = window.setTimeout(() => {
+    try {
+      localStorage.setItem(REMEMBERED + (map.dataset.panKey ?? ''), JSON.stringify({ middleX: view.x + view.width / 2,
+        middleY: view.y + view.height / 2, unitsPerPixel: view.width / map.clientWidth }));
+    } catch { /* storage off: the view is only kept until the page reloads */ }
+  }, 300);
+}
+function remembered(key: string): CloseView | null {
+  try {
+    const kept = JSON.parse(localStorage.getItem(REMEMBERED + key) ?? 'null');
+    return kept && [kept.middleX, kept.middleY, kept.unitsPerPixel].every(Number.isFinite) && kept.unitsPerPixel > 0 ? kept : null;
+  } catch { return null; }
+}
+
 function show(map: SVGSVGElement, view: View): void {
   views.set(map.dataset.panKey ?? '', view);
+  remember(map, view);
   map.setAttribute('viewBox', `${view.x.toFixed(2)} ${view.y.toFixed(2)} ${view.width.toFixed(2)} ${view.height.toFixed(2)}`);
   closeness(map, view);
 }
@@ -106,7 +129,7 @@ export function applyMapViews(): void {
   for (const map of Array.from(document.querySelectorAll<SVGSVGElement>('svg[data-pan-key]'))) {
     const base = baseOf(map);
     const key = map.dataset.panKey ?? '';
-    const close = closeViews.get(key);
+    const close = (map.dataset.rememberView && !views.has(key) ? remembered(key) : null) ?? closeViews.get(key);
     if (base && close && !views.has(key) && map.clientWidth && map.clientHeight) {
       const width = map.clientWidth * close.unitsPerPixel, height = map.clientHeight * close.unitsPerPixel;
       const [middleX, middleY] = close.bestMiddle ? close.bestMiddle(width, height) : [close.middleX, close.middleY];
