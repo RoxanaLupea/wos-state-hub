@@ -275,6 +275,7 @@
 "piece_01",
 "piece_15",
 "piece_06",
+"piece_60",
 "piece_full"
 ],
 "LT": [
@@ -333,6 +334,7 @@
 "piece_01",
 "piece_15",
 "piece_06",
+"piece_60",
 "piece_full"
 ],
 "LT": [
@@ -370,7 +372,8 @@
 "piece_04",
 "piece_10",
 "piece_25",
-"piece_06"
+"piece_06",
+"piece_60"
 ],
 "RB": [
 "piece_00",
@@ -378,7 +381,8 @@
 "piece_25",
 "piece_09",
 "piece_17",
-"piece_06"
+"piece_06",
+"piece_60"
 ],
 "BL": [
 "piece_12",
@@ -424,7 +428,8 @@
 "piece_04",
 "piece_10",
 "piece_25",
-"piece_06"
+"piece_06",
+"piece_60"
 ],
 "RB": [
 "piece_00",
@@ -432,7 +437,8 @@
 "piece_25",
 "piece_09",
 "piece_17",
-"piece_06"
+"piece_06",
+"piece_60"
 ],
 "BL": [
 "piece_12",
@@ -478,7 +484,8 @@
 "piece_04",
 "piece_10",
 "piece_25",
-"piece_06"
+"piece_06",
+"piece_60"
 ],
 "RB": [
 "piece_00",
@@ -486,7 +493,8 @@
 "piece_25",
 "piece_09",
 "piece_17",
-"piece_06"
+"piece_06",
+"piece_60"
 ],
 "BL": [
 "piece_00",
@@ -532,7 +540,8 @@
 "piece_04",
 "piece_10",
 "piece_25",
-"piece_06"
+"piece_06",
+"piece_60"
 ],
 "RB": [
 "piece_08",
@@ -589,7 +598,8 @@
 "piece_04",
 "piece_10",
 "piece_25",
-"piece_06"
+"piece_06",
+"piece_60"
 ],
 "RB": [
 "piece_08",
@@ -646,7 +656,8 @@
 "piece_04",
 "piece_10",
 "piece_25",
-"piece_06"
+"piece_06",
+"piece_60"
 ],
 "RB": [
 "piece_08",
@@ -667,6 +678,7 @@
 "piece_01",
 "piece_15",
 "piece_06",
+"piece_60",
 "piece_full"
 ],
 "LT": [
@@ -702,7 +714,8 @@
 "piece_04",
 "piece_10",
 "piece_25",
-"piece_06"
+"piece_06",
+"piece_60"
 ],
 "RB": [
 "piece_08",
@@ -723,6 +736,7 @@
 "piece_01",
 "piece_15",
 "piece_06",
+"piece_60",
 "piece_full"
 ],
 "LT": [
@@ -942,6 +956,7 @@
 "piece_19",
 "piece_24",
 "piece_06",
+"piece_60",
 "piece_full"
 ]
 },
@@ -1000,6 +1015,7 @@
 "piece_19",
 "piece_24",
 "piece_06",
+"piece_60",
 "piece_full"
 ]
 },
@@ -1058,6 +1074,7 @@
 "piece_19",
 "piece_24",
 "piece_06",
+"piece_60",
 "piece_full"
 ]
 },
@@ -1162,6 +1179,7 @@
 "piece_01",
 "piece_15",
 "piece_06",
+"piece_60",
 "piece_full"
 ],
 "LT": [
@@ -1171,6 +1189,7 @@
 "piece_19",
 "piece_24",
 "piece_06",
+"piece_60",
 "piece_full"
 ]
 },
@@ -1218,6 +1237,7 @@
 "piece_01",
 "piece_15",
 "piece_06",
+"piece_60",
 "piece_full"
 ],
 "LT": [
@@ -1227,6 +1247,7 @@
 "piece_19",
 "piece_24",
 "piece_06",
+"piece_60",
 "piece_full"
 ]
 },
@@ -1276,6 +1297,7 @@
 "piece_01",
 "piece_15",
 "piece_06",
+"piece_60",
 "piece_full"
 ],
 "LT": [
@@ -1285,6 +1307,7 @@
 "piece_19",
 "piece_24",
 "piece_06",
+"piece_60",
 "piece_full"
 ]
 },
@@ -1321,7 +1344,8 @@
 "piece_25",
 "piece_09",
 "piece_17",
-"piece_06"
+"piece_06",
+"piece_60"
 ],
 "BL": [
 "piece_12",
@@ -1376,7 +1400,8 @@
 "piece_25",
 "piece_09",
 "piece_17",
-"piece_06"
+"piece_06",
+"piece_60"
 ],
 "BL": [
 "piece_12",
@@ -1476,7 +1501,8 @@
 "piece_25",
 "piece_09",
 "piece_17",
-"piece_06"
+"piece_06",
+"piece_60"
 ],
 "BL": [
 "piece_00",
@@ -1496,6 +1522,7 @@
 "piece_19",
 "piece_24",
 "piece_06",
+"piece_60",
 "piece_full"
 ]
 },
@@ -1532,7 +1559,8 @@
 "piece_25",
 "piece_09",
 "piece_17",
-"piece_06"
+"piece_06",
+"piece_60"
 ],
 "BL": [
 "piece_00",
@@ -1552,6 +1580,7 @@
 "piece_19",
 "piece_24",
 "piece_06",
+"piece_60",
 "piece_full"
 ]
 },
@@ -1569,6 +1598,63 @@
 "BL": "111111111111110000000000000000000000000000000000",
 "RT": "111111111111111111111111111111111111111111111111",
 "LT": "000000000000000000000000000000000111111111111111",
+"BR": "111111111111111111111111111111111111111111111111"
+},
+"fits": {
+"TR": [
+"piece_05",
+"piece_18",
+"piece_07",
+"piece_19",
+"piece_11",
+"piece_21",
+"piece_24",
+"piece_full"
+],
+"RB": [
+"piece_08",
+"piece_22",
+"piece_23",
+"piece_11",
+"piece_21",
+"piece_24",
+"piece_01",
+"piece_15",
+"piece_full"
+],
+"BL": [
+"piece_16",
+"piece_20",
+"piece_59",
+"piece_04",
+"piece_10",
+"piece_07",
+"piece_19"
+],
+"LT": [
+"piece_16",
+"piece_20",
+"piece_59",
+"piece_09",
+"piece_17",
+"piece_01",
+"piece_15"
+]
+},
+"open": []
+},
+{
+"name": "piece_60",
+"corners": "1110",
+"copies": 1,
+"edges": {
+"TR": "111111111111111111111111111111111111111111111111",
+"LB": "000000000000000000000000000000000001111111111111",
+"RB": "111111111111111111111111111111111111111111111111",
+"TL": "111111111111110000000000000000000000000000000000",
+"BL": "111111111111100000000000000000000000000000000000",
+"RT": "111111111111111111111111111111111111111111111111",
+"LT": "000000000000000000000000000000000011111111111111",
 "BR": "111111111111111111111111111111111111111111111111"
 },
 "fits": {
@@ -1658,6 +1744,7 @@
 "piece_01",
 "piece_15",
 "piece_06",
+"piece_60",
 "piece_full"
 ],
 "LT": [
@@ -1667,6 +1754,7 @@
 "piece_19",
 "piece_24",
 "piece_06",
+"piece_60",
 "piece_full"
 ]
 },
