@@ -1,6 +1,6 @@
 # The lake pieces for the Hive map: one picture per corner state, cut from her game screenshots (17 Dec).
 # Each piece is a tile diamond (550 x 390, the map's tile shape) holding only the ice: the snow is see-through, because
-# the pieces lie on the map's own snow. The ice reaches 3 px past the diamond so neighbouring pieces overlap: no seams.
+# the pieces lie on the map's own snow. The ice reaches 8 px past the diamond so neighbouring pieces overlap: no seams.
 # Usage: python3 tools/images/lake-pieces.py TILES_DIR OUT_DIR   (TILES_DIR: the untinted cuts, tile_sNN.png)
 import sys, numpy as np, cv2
 from PIL import Image
@@ -23,23 +23,65 @@ yy, xx = np.mgrid[0:H, 0:W]
 def diamond(grow):                   # the tile's diamond, grown by some pixels
     return (np.abs(xx - W / 2 + 0.5) / (W / 2 + grow) + np.abs(yy - H / 2 + 0.5) / (H / 2 + grow * H / W)) <= 1
 
-def only_ice(rgba):
-    rgb = np.ascontiguousarray(rgba[..., :3]); inside = rgba[..., 3] > 200
-    # colours carried past the diamond's edge, so the overlap with the next piece is the same ice
-    rgb = cv2.inpaint(rgb, (~inside).astype(np.uint8), 4, cv2.INPAINT_TELEA)
+
+# Pieces come from different lakes, so their shores cross the tile edges at different points and the walls break where
+# two pieces meet (her circles, 17 Dec 14:12). Each piece is bent so its shore crosses every tile edge at the edge's
+# middle: then neighbouring pieces always meet shore to shore. Thin-plate spline: the corners and the middle stay put.
+CORNERS = np.array([[275, 0], [550, 195], [275, 390], [0, 195]], np.float64)      # top, right, bottom, left
+def rough_ice(rgb):
     r, b = rgb[..., 0].astype(int), rgb[..., 2].astype(int)
-    ice = ((b - r > 42) & (r < 190)).astype(np.uint8)
-    ice = cv2.morphologyEx(ice, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
-    n, lab, stats, _ = cv2.connectedComponentsWithStats(ice)
-    keep = np.zeros(n, bool); keep[1:] = stats[1:, cv2.CC_STAT_AREA] > 1500       # no stray specks
-    ice = keep[lab].astype(np.uint8)
-    # light streaks inside the ice stay ice: fill the holes that do not reach the tile's edge
-    edge = cv2.dilate((~diamond(0)).astype(np.uint8), np.ones((5, 5), np.uint8))
-    n, lab = cv2.connectedComponents(1 - ice); reaches = np.zeros(n, bool); reaches[np.unique(lab[edge > 0])] = True
-    ice = ice | ((~reaches[lab]) & (ice == 0)).astype(np.uint8)
+    return cv2.morphologyEx(((b - r > 42) & (r < 190)).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+def ice_mask(rgba, code, inside=None):
+    """Ice of a piece whose corners (top, right, bottom, left) are given by code: snow is only what reaches a dry
+    corner; light streaks and glare inside the ice stay ice wherever they are."""
+    inside = rgba[..., 3] > 200 if inside is None else inside
+    ice = rough_ice(rgba[..., :3]) * inside
+    n, lab = cv2.connectedComponents((1 - ice) * inside.astype(np.uint8))
+    snow = np.zeros(ice.shape, bool)
+    for bit, (cx, cy) in zip(code, CORNERS):
+        if bit == '0':
+            near = (np.hypot(xx - cx, yy - cy) < 45) & inside
+            for label in np.unique(lab[near]):
+                if label: snow |= lab == label
+    return (~snow & inside).astype(np.uint8)
+def crossing(ice, a, b):
+    """Where the shore crosses the edge from corner a to corner b, as a part of the edge (None when it does not)."""
+    middle = CORNERS.mean(axis=0)
+    ts = np.linspace(0.04, 0.96, 300)
+    pts = [(a + (b - a) * t) * 0.93 + middle * 0.07 for t in ts]          # just inside the edge, past the old red line
+    line = np.array([ice[int(round(y)), int(round(x))] for x, y in pts])
+    if line[0] == line[-1]: return None
+    flips = np.nonzero(np.diff(line))[0]
+    return ts[flips[0]] if line[0] == 0 else ts[flips[-1]]        # the shore nearest the dry corner
+def tps(src, dst):
+    """Map from dst points to src points (for remap)."""
+    n = len(dst); U = lambda r2: np.where(r2 == 0, 0, r2 * np.log(r2 + 1e-12))
+    K = U(((dst[:, None] - dst[None]) ** 2).sum(-1)); P = np.hstack([np.ones((n, 1)), dst])
+    L = np.zeros((n + 3, n + 3)); L[:n, :n] = K; L[:n, n:] = P; L[n:, :n] = P.T
+    w = np.linalg.solve(L + np.eye(n + 3) * 1e-8, np.vstack([src, np.zeros((3, 2))]))
+    gx, gy = np.meshgrid(np.arange(W, dtype=np.float64), np.arange(H, dtype=np.float64)); g = np.stack([gx.ravel(), gy.ravel()], 1)
+    out = U(((g[:, None] - dst[None]) ** 2).sum(-1)) @ w[:n] + w[n] + g @ w[n + 1:]
+    return out[:, 0].reshape(H, W).astype(np.float32), out[:, 1].reshape(H, W).astype(np.float32)
+def shores_to_middle(rgba, code):
+    ice = ice_mask(rgba, code)
+    src, dst = [*CORNERS, CORNERS.mean(axis=0)], [*CORNERS, CORNERS.mean(axis=0)]
+    for i in range(4):
+        a, b = CORNERS[i], CORNERS[(i + 1) % 4]; mid = (a + b) / 2
+        t = crossing(ice, a, b) if code[i] != code[(i + 1) % 4] else None
+        src.append(a + (b - a) * t if t is not None else mid); dst.append(mid)
+    mx, my = tps(np.array(src), np.array(dst))
+    return cv2.remap(rgba, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+def only_ice(rgba, code):
+    rgba = shores_to_middle(rgba, code)
+    warped_ice = ice_mask(rgba, code, diamond(0))
+    rgb = np.ascontiguousarray(rgba[..., :3]); inside = (rgba[..., 3] > 200) & diamond(-12)   # the last 12 px re-painted
+    # colours carried past the diamond's edge, so the overlap with the next piece is the same ice
+    rgb = cv2.inpaint(rgb, (~inside).astype(np.uint8), 6, cv2.INPAINT_TELEA)
+    ice = np.where(diamond(0), warped_ice, rough_ice(rgb)).astype(np.uint8)   # past the edge: by colour
     soft = cv2.GaussianBlur(ice.astype(np.float32), (3, 3), 0)
     # plain blue away from the shore; the snow inside the tile is the shore (the tile's own edge is not)
-    snow = ((ice == 0) & diamond(-2)).astype(np.uint8)
+    snow = ((ice == 0) & diamond(0)).astype(np.uint8)
     away = cv2.distanceTransform(1 - snow, cv2.DIST_L2, 5) if snow.any() else np.full(ice.shape, 1e6, np.float32)
     keep = np.clip(1 - (away - SHORE) / FADE, 0, 1)[..., None]
     rgb = (rgb * keep + PLAIN * (1 - keep)).astype(np.uint8)
@@ -48,7 +90,7 @@ def only_ice(rgba):
     alpha = np.where(keep[..., 0] > 0.5, soft, np.maximum(soft, solid)) * diamond(8)
     # specks of the red line's leftover tint (green-cyan or pink) take the plain blue
     r, g, b = [rgb[..., c].astype(int) for c in range(3)]
-    tinted = ((g > b - 8) | (r > g + 5)) & (ice > 0)
+    tinted = ((g > b - 20) | (r > g)) & (ice > 0)
     rgb[tinted] = PLAIN.astype(np.uint8)
     return np.dstack([rgb, (alpha * 255).astype(np.uint8)])
 
@@ -56,11 +98,11 @@ def save(rgba, name):
     Image.fromarray(rgba).save(f'{out_dir}/{name}.webp', quality=86, method=6)
 
 for code, shot in PIECES.items():
-    save(only_ice(load(shot)), code)
+    save(only_ice(load(shot), code), code)
 # Up-down channel (1010): no shot of it; the bend with snow on its left gives the left half, the bend with snow on its
 # right the right half (her idea, 17 Dec: "it's using common sense").
 left, right = load(PIECES['1110']), load(PIECES['1011'])
 channel = left.copy(); channel[:, W // 2:] = right[:, W // 2:]
-save(only_ice(channel), '1010')
+save(only_ice(channel, '1010'), '1010')
 for i, shot in enumerate(FULL_ICE):
-    save(only_ice(load(shot)), f'1111-{i + 1}')
+    save(only_ice(load(shot), '1111'), f'1111-{i + 1}')
