@@ -15,6 +15,7 @@ FULL_ICE = [33, 34, 35, 36]          # four pieces of plain ice, mixed inside a 
 # four plain-ice shots. Only the shore keeps the game's picture: its wall and rim, within SHORE px of the snow.
 PLAIN = np.array([110, 149, 180], np.float32)
 SHORE, FADE = 26, 14
+SNOW_RIM = 14
 # The wall's dark blue: it closes the shore where two pieces meet and runs as a thin line all along it (her, 14:18:
 # "don't be afraid to use that darker color to just fill in the gaps").
 WALL = np.array([64, 94, 134], np.float32)
@@ -91,6 +92,11 @@ def only_ice(rgba, code):
     # the overlap past the tile's edge: as solid as the edge on open ice, following the ice along the shore
     solid = cv2.dilate(soft * diamond(0), np.ones((17, 17), np.uint8))
     alpha = np.where(keep[..., 0] > 0.5, soft, np.maximum(soft, solid)) * diamond(8)
+    # the game's snow just past the shore stays (her, 15:07: "the snow inside the border should have stayed"): a rim
+    # of the shot's own snow, fading out over SNOW_RIM px, so the shore keeps its snowy edge on the map's ground
+    outside = cv2.distanceTransform((ice == 0).astype(np.uint8), cv2.DIST_L2, 5)
+    rim = np.clip(1 - outside / SNOW_RIM, 0, 1) * diamond(0) * (ice == 0)
+    alpha = np.maximum(alpha, rim)
     # where two pieces meet (the middle of a tile edge the shore crosses), no light or turquoise: the wall's blue
     joins = np.zeros(ice.shape, bool)
     for i in range(4):
