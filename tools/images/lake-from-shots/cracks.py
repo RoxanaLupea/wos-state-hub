@@ -36,7 +36,11 @@ for lake in sys.argv[1:]:
     _, labels = cv2.distanceTransformWithLabels(seed_img, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
     # wavy lines: look up each pixel's plate a little to the side, by a smooth random amount
     Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
-    wx = smooth_noise((H, W), 70, 1) * 28; wy = smooth_noise((H, W), 70, 2) * 20
+    # angular lines, as in the game: straight pieces with a kink every 50-90 px (straight-line steps between random points)
+    def kinks(seed, amount):
+        g = np.random.default_rng(seed).uniform(-1, 1, (H // 70 + 2, W // 70 + 2)).astype(np.float32)
+        return cv2.resize(g, (W, H), interpolation=cv2.INTER_LINEAR) * amount
+    wx = kinks(1, 14); wy = kinks(2, 10)
     plate = cv2.remap(labels.astype(np.float32), X + wx, Y + wy, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
     edge = np.zeros((H, W), np.uint8)
     edge[:, 1:] |= (plate[:, 1:] != plate[:, :-1]); edge[1:, :] |= (plate[1:, :] != plate[:-1, :])
@@ -47,6 +51,7 @@ for lake in sys.argv[1:]:
     crisp = np.clip(smooth_noise((H, W), 90, 4) * 0.6 + 0.45, 0.0, 1.0)
     depth_left = np.clip(crisp, 0.35, 1.0)                     # where a line fades, its depth stays * np.clip(half / 260, 0.55, 1.0)
     core = np.clip(1 - (dist - halfw) / 1.1, 0, 1) * np.clip((crisp - 0.45) / 0.4, 0, 1) * 0.8   # white only on some cracks
+    core = cv2.GaussianBlur(core.astype(np.float32), (0, 0), 0.8)        # smooth edges, no pixel steps
     glow = np.exp(-dist / 12.0) * crisp                         # fades over ~40 px, as measured
     line_colour = CENTRE[None, None] + (BRIGHT - CENTRE)[None, None] * (crisp[..., None] ** 2)
     # broad soft light and shade over the ice: 2% darker to 10% lighter, as measured
