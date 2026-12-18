@@ -246,3 +246,4 @@ Mistakes: 50
 - 18 Dec 14:36: sent pictures of the Champions' Eve card cut out of the page; she could not tell they were crops ("you're taking it out of the context it's in"). Send the whole screen.
 - 18 Dec 14:40: asked to mention DVL's level 6 on Info, I added two lines with the bonuses again ("i did not ask for that, you added 2 more lines for nothing").
 - 18 Dec 14:42: changed the phone's Lv. 5-6 spacing too when she asked for more space after looking at the computer; the phone was settled ("why is it changing for the phone too? that was settled").
+- 18 Dec 14:45: put "Frostdragon Battlefield" / "Alliance bonus" each beside one bonus, so it read as one bonus for the battlefield and one for the alliance; guessed instead of asking ("fucking ask me if you're clueless!").
