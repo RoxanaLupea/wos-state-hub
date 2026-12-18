@@ -123,3 +123,10 @@ date. Group rank 1st; DVL won every round 2:1 (R1 #1490 GOM, R2 #1277 ROU, R3 #1
 Ranking: DVL 15 pts 10 flags 234 defeated; ROU 12/10/240; GOM 6/7/221; GBC 6/6/190; OLD 3/6/183; JAS 3/6/143.
 The game shows only each round's score, not which lane was won: lanes are saved as won, won, lost in that order.
 Championship stars left as saved (Ultimate, 5); not raised for this rank.
+
+## Run of 14 Dec 2026 (her screenshots 18 Dec 15:16; the game)
+
+Group Ranking: 1 #1458 [DVL]DEVILEMPIRE 15 points, 14 flags, 250 defeated; 2 #1421 [NWD]NeWvisionOfDawn 12, 10, 208;
+3 #1206 [BTS]TogetherAlways 9, 7, 196; 4 #1467 [MBG]MaliceB4Glory 6, 9, 188; 5 #1276 [SSQ]SuicideSquad 3, 3, 158;
+6 #1417 [ehz]なんだかんだ 0, 2, 109. DVL: R1 3:0 ehz, R2 3:0 SSQ, R3 3:0 BTS, R4 3:0 NWD, R5 2:1 MBG (which lane was lost
+not shown). Saved as results id 132 (event_date 2026-12-14), her as the source.

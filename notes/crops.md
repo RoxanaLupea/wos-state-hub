@@ -355,3 +355,4 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
   cut with cut-on-white.py; on Dragon Pagoda that tool left white specks and lost the black outline at the lower left,
   so it was cut by flood-filling the white from the edges instead (outline kept). Originals: her-pictures/frostdragon-tyrant/.
 - items/triumph-of-tyrant.png: her clean picture on white (16 Dec 12:34), 256x256, cut by flood-filling the white and grey shadow from the edges (outline kept, the shadow line under the base removed). Original: her-pictures/frostdragon-tyrant/triumph-of-tyrant.jpg.
+- 18 Dec 15:16: public/images/results/championship-points.png: her Championship points picture (blue shield with a white flag), her upload 1000132695.jpg; cut-on-white.py, then the grey shadow under it removed; 502 x 471.
