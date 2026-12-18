@@ -41,7 +41,8 @@ cy = (red['left'][1] + red['right'][1] + red['top'][1] + red['bottom'][1]) / 4
 print('half tile', round(a, 1), round(b, 1), 'ratio', round(a / b, 3), 'centre', round(cx, 1), round(cy, 1))
 N = 8; HW, HH = N * a, N * b
 # Canvas in the bottom shot's frame, wide enough for the diamond.
-x0, y0 = int(cx - HW) - 4, int(cy - HH) - 4; W, H = int(2 * HW) + 8, int(2 * HH) + 8
+PAD = 160
+x0, y0 = int(cx - HW) - PAD, int(cy - HH) - PAD; W, H = int(2 * HW) + 2 * PAD, int(2 * HH) + 2 * PAD
 acc = np.zeros((H, W, 3), np.float32); ws = np.zeros((H, W), np.float32)
 ui = ui_mask(2340, 1080).astype(np.uint8)
 for k in shots:
@@ -71,6 +72,7 @@ far = cv2.warpAffine(out_shot.astype(np.float32), Mo, (W, H), flags=cv2.INTER_CU
 have = ws > 0.05
 res = np.where(have[..., None], acc / np.maximum(ws, 1e-6)[..., None], far)
 print('pixels from the zoomed-out shot:', int((~have).sum()))
+np.save('/tmp/m8-canvas.npy', res.clip(0,255).astype(np.uint8)); np.save('/tmp/m8-geom.npy', np.array([x0,y0,cx,cy,HW,HH]))
 # Cut along the diamond and scale to the lake pieces' tile.
 yy, xx = np.mgrid[0:H, 0:W]
 dia = (np.abs(xx + x0 - cx) / HW + np.abs(yy + y0 - cy) / HH) <= 1
