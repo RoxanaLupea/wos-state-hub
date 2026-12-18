@@ -411,17 +411,20 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const gives = (amount, words, picture = '') => `<span class="ts-give">${picture}<b>${amount}</b>${words ? `<small>${words}</small>` : ''}</span>`;
   // Points: the number first, then their picture, so the pictures line up whatever the number's width (her, 18 Dec 15:26).
   const givesPoints = amount => `<span class="ts-give ts-give-points"><b>${amount}</b>${POINTS_ICON}</span>`;
+  const source = (picture, name, amount) => `<span class="ts-give ts-give-named">${picture}<b>${name}</b><small>${amount}</small></span>`;
   const SPIRE_BONUS = [['shield', 'Defense'], ['blade', 'Attack'], ['dragonbane', 'Lethality'], ['life', 'Health']];
   const battlefield = card('Battlefield', '<div class="ts-field">' +
-    fieldRow(pic('capital'), 'Capital', 'Contested from 12:00 to 17:00 UTC. The Chief with the longest occupation time becomes the Frostdragon Tyrant.') +
-    fieldRow(pic(ourSpire), 'Spires', 'Open every 30 minutes, for 30 minutes, from 12:00 UTC. The alliance with the longest hold gets the bonus for the next 30 minutes.',
+    fieldRow(pic('capital'), 'Capital', 'The Chief with the longest occupation time becomes the Frostdragon Tyrant.') +
+    fieldRow(pic(ourSpire), 'Spires', 'Open for 30 minutes every 30 minutes. The alliance with the longest hold gets the bonus for the next 30 minutes.',
       // Each Spire by its game name, white, and what it gives under it in the page's colour (her, 18 Dec 15:42-15:43).
       SPIRE_BONUS.map(([spire, bonus]) => `<span class="ts-give ts-give-named">${pic(spire + '-spire')}<b>${spire[0].toUpperCase() + spire.slice(1)} Spire</b>` +
         `<small>+50% ${bonus}</small></span>`).join('')) +
-    fieldRow(pic('frostdragon-escort'), 'Escorts', 'Appear in the Border Region every 30 minutes from 12:00 UTC.',
-      gives('300', 'Dragonite', pic('dragonite-ore-large')) + givesPoints('30,000')) +
-    fieldRow(pic('dragonite-ore-large'), 'Dragonite Ores', 'Appear in the Border Region every 30 minutes from 12:15 UTC.',
-      gives('600', 'Lv. 1', pic('dragonite-ore-small')) + gives('1,200', 'Lv. 2', pic('dragonite-ore-large'))) + '</div>');
+    // Dragonite as one part with its sources, Escorts and Ores not repeated; no clock times, the timeline has them; no
+    // Personal Points until every source's amount is known (her, 18 Dec 16:05-16:11). Her Dragonite picture is to come;
+    // the large ore stands in.
+    fieldRow(pic('dragonite-ore-large'), 'Dragonite', 'The alliance’s currency for Crystal Skills.',
+      source(pic('frostdragon-escort'), 'Escort', '300') + source(pic('dragonite-ore-small'), 'Lv. 1 Ore', '600') +
+      source(pic('dragonite-ore-large'), 'Lv. 2 Ore', '1,200')) + '</div>');
   // Rearmament: the infirmary rule from her rules screenshots and the two bonuses, as on the timeline.
   const rearmament = card('Rearmament', '<div class="ts-sub">In battle the infirmary has no limit. When you leave the battlefield it goes ' +
     'back to its capacity, and the wounded over it die.</div>' + `<div class="ts-buffs">${healingBuffs}</div>`, 'ts-rearmament');
