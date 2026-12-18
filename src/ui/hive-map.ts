@@ -19,7 +19,7 @@ const OPENING_TILE_PIXELS = 76;
 import { imageUrl } from './event-icon.ts';
 import { type Corner, readLakeCorners, addLakeCorners, removeLakeCorners } from '../data/lake-corners.ts';
 import { readLakePieces, saveLakePieces, removeLakePiece } from '../data/lake-pieces.ts';
-import { type PlacedElement, type MapSelection, shareMapSelections, watchMapElements, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt, setMapElementsLocked, askToUnlock, lockShape, unlockShape } from '../data/map-elements.ts';
+import { type PlacedElement, type MapSelection, shareMapSelections, watchMapElements, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt, setMapElementsLocked, askToUnlock, lockShape, unlockShape, setShapeLocked } from '../data/map-elements.ts';
 
 export interface MapCity { id: string; name: string; tag: string; x: number; y: number }
 
@@ -94,6 +94,7 @@ const isLockable = (kind: string) => kind === 'lake' || kind === 'mountain' || i
 // change: it is unlocked first.
 const stoppedByLock = (item: { locked?: boolean; shapeId?: string }) => !!item.shapeId || (!!item.locked && !hooks?.isMapKeeper && !hooks?.isAdmin);
 function lockGroupOf(item: PlacedElement): PlacedElement[] {
+  if (item.shapeId) return (placed ?? []).filter(one => one.shapeId === item.shapeId);
   if (item.kind !== 'lake' && item.kind !== 'mountain') return [item];
   const byTile = new Map((placed ?? []).filter(one => one.kind === item.kind).map(one => [`${one.x},${one.y}`, one] as [string, PlacedElement]));
   const group = new Map([[`${item.x},${item.y}`, item]]), todo = [item];
@@ -639,6 +640,9 @@ function objectBarMarkup(): string {
   const item = placed?.find(one => one.id === selectedId);
   if (!item || !hooks) return '';
   const lock = lockButtonOf(item);
+  // A lake not yet locked: map keepers and admins change its look; its tiles never move or go (her, 18 Dec 22:40).
+  if (item.kind === 'lake' && item.shapeId && !item.locked && (hooks.isMapKeeper || hooks.isAdmin))
+    return `<div class="hm-object-bar" data-for="${escapeForPage(item.id)}"><div class="hm-object-row">${lock}</div>${lakePieceChoices(item)}</div>`;
   if (isFixed(item.kind) || !hooks.canPlace(item.allianceId) || stoppedByLock(item)) {
     return lock ? `<div class="hm-object-bar" data-for="${escapeForPage(item.id)}"><div class="hm-object-row">${lock}</div></div>` : '';
   }
@@ -901,7 +905,7 @@ function pickOption(option: PlaceOption, focusX = false): void {
 // Down the side: the arrow and the hand, a line, then the tools that place.
 function railMarkup(): string {
   const shown = tools().filter(one => one.shown());
-  const places = (one: MapTool) => one instanceof PlaceTool || one instanceof WaterTool;
+  const places = (one: MapTool): boolean => one instanceof PlaceTool || one instanceof WaterTool;
   return '<nav class="hm-rail" aria-label="Tools">' + shown.filter(one => !places(one)).map(one => one.button()).join('') +
     '<span class="hm-rail-line"></span>' + shown.filter(places).map(one => one.button()).join('') + '</nav>';
 }
@@ -1830,6 +1834,7 @@ function watchClicks(): void {
       const rows = group.filter(one => !one.shapeId).map(one => one.id);
       const shapes = Array.from(new Set(group.map(one => one.shapeId).filter((one): one is string => !!one)));
       const saving = !whole ? setMapElementsLocked(group.map(one => one.id), locked)
+        : item.shapeId && shapes.length === 1 && !rows.length ? setShapeLocked(item.shapeId, locked)
         : locked ? lockShape(hooks.stateNumber, item.kind, rows, shapes)
         : Promise.all(shapes.map(unlockShape)).then(() => setMapElementsLocked(rows, false));
       saving.then(() => { problem = ''; if (whole) return reloadPlaced(); }).catch(error => {

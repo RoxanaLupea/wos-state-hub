@@ -167,6 +167,13 @@ async function rpc(name, args) {
     (window.__standInWrites = window.__standInWrites ?? []).push('rpc unlock_shape');
     return { data: null, error: null };
   }
+  // A lake locked or unlocked stays one shape (supabase/map-lakes.sql).
+  if (name === 'set_shape_locked') {
+    const shape = (tables.map_shapes ?? []).find(one => one.id === args.shape);
+    if (shape) shape.locked = !!args.lock;
+    (window.__standInWrites = window.__standInWrites ?? []).push('rpc set_shape_locked ' + args.lock);
+    return { data: null, error: null };
+  }
   if (name === 'battle_attendance') return { data: tables.battle_attendance_rows ?? [], error: null };
   if (name === 'look_up_game_account') {
     const row = players.find(one => one.player_id === args.player_number);
