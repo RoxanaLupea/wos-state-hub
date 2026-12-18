@@ -49,7 +49,7 @@ create trigger map_elements_one_per_tile before insert or update of x, y, kind, 
   for each row execute function map_elements_one_per_tile();
 
 -- Import between the State map and an alliance's plan, by kind (her, 18 Dec 23:19): from the State map into the plan,
--- or from the plan onto the State map. Only onto empty tiles: what is taken is skipped and given back.
+-- or from the plan onto the State map; only the alliance's own (her, 18 Dec 23:50: "our banners"). Only onto empty tiles: what is taken is skipped and given back.
 create or replace function public.import_map_items(state integer, alliance text, to_plan boolean, kinds text[])
   returns table (kind text, x integer, y integer)
   language plpgsql security definer set search_path to 'public' as $$
@@ -59,7 +59,7 @@ begin
     raise exception 'Only this alliance''s R4s and R5s import into its plan.';
   end if;
   for one in select * from map_elements e
-    where e.state_number = state and split_part(e.kind, ':', 1) = any(kinds)
+    where e.state_number = state and split_part(e.kind, ':', 1) = any(kinds) and e.alliance_id = alliance
       and (case when to_plan then e.map = 'current' else e.map = 'plan' and e.plan_of = alliance end)
     order by e.created_at
   loop
