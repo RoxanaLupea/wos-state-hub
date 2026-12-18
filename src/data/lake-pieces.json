@@ -41,6 +41,7 @@
 "piece_23",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_11",
 "piece_21",
 "piece_63"
@@ -52,6 +53,7 @@
 "piece_18",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_11",
 "piece_21",
 "piece_63"
@@ -104,6 +106,7 @@
 "piece_23",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_11",
 "piece_21",
 "piece_63"
@@ -115,6 +118,7 @@
 "piece_18",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_11",
 "piece_21",
 "piece_63"
@@ -298,6 +302,7 @@
 "piece_18",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_11",
 "piece_21",
 "piece_63"
@@ -360,6 +365,7 @@
 "piece_18",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_11",
 "piece_21",
 "piece_63"
@@ -391,6 +397,7 @@
 "piece_10",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_06",
 "piece_60"
 ],
@@ -399,6 +406,7 @@
 "piece_02",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_09",
 "piece_17",
 "piece_06",
@@ -449,6 +457,7 @@
 "piece_10",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_06",
 "piece_60"
 ],
@@ -457,6 +466,7 @@
 "piece_02",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_09",
 "piece_17",
 "piece_06",
@@ -507,6 +517,7 @@
 "piece_10",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_06",
 "piece_60"
 ],
@@ -515,6 +526,7 @@
 "piece_02",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_09",
 "piece_17",
 "piece_06",
@@ -529,6 +541,7 @@
 "piece_23",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_11",
 "piece_21",
 "piece_63"
@@ -540,6 +553,7 @@
 "piece_18",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_11",
 "piece_21",
 "piece_63"
@@ -569,6 +583,7 @@
 "piece_10",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_06",
 "piece_60"
 ],
@@ -577,6 +592,7 @@
 "piece_02",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_09",
 "piece_17",
 "piece_06",
@@ -591,6 +607,7 @@
 "piece_23",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_11",
 "piece_21",
 "piece_63"
@@ -602,6 +619,7 @@
 "piece_18",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_11",
 "piece_21",
 "piece_63"
@@ -631,6 +649,7 @@
 "piece_10",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_06",
 "piece_60"
 ],
@@ -692,6 +711,7 @@
 "piece_10",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_06",
 "piece_60"
 ],
@@ -753,6 +773,7 @@
 "piece_10",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_06",
 "piece_60"
 ],
@@ -786,6 +807,7 @@
 "piece_18",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_11",
 "piece_21",
 "piece_63"
@@ -815,6 +837,7 @@
 "piece_10",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_06",
 "piece_60"
 ],
@@ -848,6 +871,7 @@
 "piece_18",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_11",
 "piece_21",
 "piece_63"
@@ -1057,6 +1081,7 @@
 "piece_23",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_11",
 "piece_21",
 "piece_63"
@@ -1119,6 +1144,7 @@
 "piece_23",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_11",
 "piece_21",
 "piece_63"
@@ -1181,6 +1207,7 @@
 "piece_23",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_11",
 "piece_21",
 "piece_63"
@@ -1272,6 +1299,65 @@
 "RT": "000000000000000000000000000000111111111111111111",
 "LT": "000000000000000000000000000000000111111111111111",
 "BR": "111111111111111111000000000000000000000000000000"
+},
+"fits": {
+"TR": [
+"piece_12",
+"piece_13",
+"piece_59",
+"piece_62",
+"piece_08",
+"piece_22",
+"piece_23",
+"piece_01",
+"piece_15"
+],
+"RB": [
+"piece_12",
+"piece_13",
+"piece_05",
+"piece_18",
+"piece_59",
+"piece_62",
+"piece_07",
+"piece_19"
+],
+"BL": [
+"piece_16",
+"piece_20",
+"piece_59",
+"piece_62",
+"piece_04",
+"piece_10",
+"piece_07",
+"piece_19"
+],
+"LT": [
+"piece_16",
+"piece_20",
+"piece_59",
+"piece_62",
+"piece_09",
+"piece_17",
+"piece_01",
+"piece_15"
+]
+},
+"open": []
+},
+{
+"name": "piece_64",
+"corners": "1010",
+"copies": 1,
+"edges": {
+"TR": "111111111111111111000000000000000000000000000000",
+"LB": "000000000000000000000000000000000011111111111111",
+"RB": "000000000000000000000000000001111111111111111111",
+"TL": "111111111111111000000000000000000000000000000000",
+"BL": "111111111111110000000000000000000000000000000000",
+"RT": "000000000000000000000000000000111111111111111111",
+"LT": "000000000000000000000000000000000111111111111111",
+"BR": "111111111111111111100000000000000000000000000000"
 },
 "fits": {
 "TR": [
@@ -1591,6 +1677,7 @@
 "piece_02",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_09",
 "piece_17",
 "piece_06",
@@ -1650,6 +1737,7 @@
 "piece_02",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_09",
 "piece_17",
 "piece_06",
@@ -1755,6 +1843,7 @@
 "piece_02",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_09",
 "piece_17",
 "piece_06",
@@ -1769,6 +1858,7 @@
 "piece_23",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_11",
 "piece_21",
 "piece_63"
@@ -1817,6 +1907,7 @@
 "piece_02",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_09",
 "piece_17",
 "piece_06",
@@ -1831,6 +1922,7 @@
 "piece_23",
 "piece_25",
 "piece_61",
+"piece_64",
 "piece_11",
 "piece_21",
 "piece_63"
