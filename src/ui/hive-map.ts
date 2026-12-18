@@ -19,7 +19,7 @@ const OPENING_TILE_PIXELS = 76;
 import { imageUrl } from './event-icon.ts';
 import { type Corner, readLakeCorners, addLakeCorners, removeLakeCorners } from '../data/lake-corners.ts';
 import { readLakePieces, saveLakePieces, removeLakePiece } from '../data/lake-pieces.ts';
-import { type PlacedElement, type MapSelection, shareMapSelections, watchMapElements, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt, setMapElementsLocked, askToUnlock, lockShape, unlockShape, setShapeLocked } from '../data/map-elements.ts';
+import { type PlacedElement, type MapSelection, shareMapSelections, watchMapElements, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt, setMapElementsLocked, askToUnlock, lockShape, unlockShape, setShapeLocked, importMapItems } from '../data/map-elements.ts';
 
 export interface MapCity { id: string; name: string; tag: string; x: number; y: number }
 
@@ -85,7 +85,7 @@ const isFixed = (kind?: string) => ['fortress', 'stronghold'].includes(baseKind(
 // "if they can change anything, it's just who holds that facility").
 const isFacility = (kind?: string) => (kind ?? '').startsWith('facility');
 const mayMove = (item: { kind: string; allianceId: string | null; locked?: boolean }) =>
-  !isFixed(item.kind) && (!isFacility(item.kind) || !!hooks?.isOwner) && (hooks?.canPlace(item.allianceId) ?? false) && !stoppedByLock(item);
+  !isFixed(item.kind) && (!isFacility(item.kind) || !!hooks?.isOwner) && mayChange(item) && !stoppedByLock(item);
 // Locks (her, 18 Dec 01:02): only what all maps share - lakes, mountains, facilities, forts, strongholds, resources.
 // A lake or a mountain locks whole: every tile of its kind joined to it by a side (her, 18 Dec 01:22).
 const isResource = (kind: string) => categories().find(one => one.id === 'resources')?.options.some(option => option.kind === baseKind(kind)) ?? false;
@@ -177,6 +177,8 @@ export interface HiveHooks {
   // Map keepers lock and unlock; admins are never stopped by a lock (supabase/map-locks.sql).
   isMapKeeper?: boolean;
   isAdmin?: boolean;
+  // The alliance whose plan this is (My alliance › Hive); none on State › Map.
+  planOf?: string;
 }
 let hooks: HiveHooks | null = null;
 let placed: PlacedElement[] | null = null;
@@ -192,13 +194,14 @@ let selectedCity = '';
 let pickedTile: [number, number] | null = null;
 let problem = '';
 const SIDE_KEY = 'hiveControlsRight';
-// Two views (her, 15 Dec 16:15): Now, the castles where they are in the game; Plan, where the territory is rebuilt.
-// Banners, HQs and traps belong to the view they are placed on; resources and facilities ('both') show on both.
-const VIEW_KEY = 'hiveView';
-function viewIsPlan(): boolean {
-  try { return window.localStorage.getItem(VIEW_KEY) === 'plan'; } catch { return false; }
-}
-const inThisView = (item: PlacedElement) => item.map === 'both' || item.map === (viewIsPlan() ? 'plan' : 'current');
+// Two maps (her, 18 Dec 23:16): State › Map, the map as it is, the same for everyone; My alliance › Hive, the alliance's
+// own plan. Banners, HQs and traps belong to the map they are placed on; what the game fixes ('both') shows on both.
+const viewIsPlan = () => !!hooks?.planOf;
+const inThisView = (item: PlacedElement) => item.map === 'both' || (hooks?.planOf ? item.map === 'plan' && item.planOf === hooks.planOf : item.map === 'current');
+// Who changes what: a plan's items its alliance's R4s and R5s; the rest as before.
+const mayChange = (item: { allianceId: string | null; planOf?: string }) => !!hooks && hooks.canPlace(item.planOf ?? item.allianceId);
+// Placing something new on this map: on a plan, its alliance's leaders, whoever the item is for.
+const mayPlaceFor = (allianceId: string | null) => !!hooks && hooks.canPlace(hooks.planOf ?? allianceId);
 function controlsRight(): boolean {
   try { return window.localStorage.getItem(SIDE_KEY) === 'yes'; } catch { return false; }
 }
@@ -499,17 +502,28 @@ function coordinatesMarkup(): string {
     `<label>Y<input type="text" inputmode="numeric" maxlength="4" class="hm-y" value="${escapeForPage(typedY)}" aria-label="Y"></label></div>`;
 }
 
-// Now and Plan start the strip on top of the map (her, 17 Dec: "along with like showing the plan now, territory squares").
-// Beside them, Territory or Squares (her, 16 Dec 16:44): each alliance's territory as one, or every banner's and HQ's
+// Territory or Squares (her, 16 Dec 16:44): each alliance's territory as one, or every banner's and HQ's
 // own square, for planning banners; at any zoom, kept in this browser.
 const SQUARES_KEY = 'hiveSquares';
 function squaresShown(): boolean {
   try { return window.localStorage.getItem(SQUARES_KEY) === 'yes'; } catch { return false; }
 }
-function viewsMarkup(): string {
-  const two = (first: [string, string, boolean], second: [string, string, boolean]) => '<div class="hm-views">' +
-    [first, second].map(([action, word, open]) => `<button type="button" class="hm-view${open ? ' open' : ''}" data-hm-action="${action}">${word}</button>`).join('') + '</div>';
-  return '<div class="hm-switches">' + two(['view-now', 'Now', !viewIsPlan()], ['view-plan', 'Plan', viewIsPlan()]) + '</div>';
+// Import (her, 18 Dec 23:19): on the Hive, from the State map into our plan; on the State map, from our plan onto it,
+// only onto empty tiles. Chosen by kind; what was skipped is listed. For the alliance's R4s and R5s, and admins.
+const IMPORT_KINDS: [string, string][] = [['banner', 'Banners'], ['hq', 'HQs'], ['bear-trap', 'Bear traps']];
+const IMPORT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg>';
+let importOpen = false;
+const importKinds = new Set<string>(['banner']);
+let importing = false;
+const importAlliance = () => hooks?.planOf ?? hooks?.defaultAllianceId ?? '';
+function importMarkup(): string {
+  const alliance = importAlliance();
+  if (!hooks || !alliance || !hooks.canPlace(alliance)) return '';
+  const title = hooks.planOf ? 'Import from the State map' : 'Import from our plan';
+  const list = !importOpen ? '' : '<div class="hm-import-list">' +
+    IMPORT_KINDS.map(([kind, word]) => `<button type="button" class="fort-choice${importKinds.has(kind) ? ' held' : ''}" data-hm-import-kind="${kind}">${word}</button>`).join('') +
+    `<button type="button" class="fort-choice hm-import-go" data-hm-action="import-go"${importing || !importKinds.size ? ' disabled' : ''}>Import</button></div>`;
+  return `<div class="hm-import"><button type="button" class="hm-strip-button hm-look${importOpen ? ' open' : ''}" data-hm-action="import" title="${title}" aria-label="${title}">${IMPORT_ICON}</button>${list}</div>`;
 }
 // Territory and Squares as drawn icons on the right of the bar (her, 18 Dec 23:11-23:14): territory as a few square
 // blocks joined into one shape, squares as two squares overlapping.
@@ -556,7 +570,7 @@ function flyoutMarkup(category: Category): string {
   if (ALLIANCE_CATEGORIES.includes(category.id)) return allianceChoices('data-hm-place-alliance', chosen && categoryOf(chosen)?.id === category.id ? chosen.allianceId ?? '' : '');
   const optionButton = (one: PlaceOption, index: number) =>
     `<button type="button" class="hm-option${chosen?.kind === one.kind ? ' open' : ''}" data-hm-pick="${category.id}:${index}"` +
-    `${!isFixed(one.kind) && (hooks?.canPlace(null) ?? false) ? '' : ' disabled'} title="${escapeForPage(one.label)}">` +
+    `${!isFixed(one.kind) && mayPlaceFor(null) ? '' : ' disabled'} title="${escapeForPage(one.label)}">` +
     `${pictureMarkup(one.picture)}<small>${escapeForPage(one.label)}</small></button>`;
   if (category.id === 'facilities') {
     if (!FACILITY_LEVELS[facilityType])
@@ -569,7 +583,7 @@ function flyoutMarkup(category: Category): string {
 
 // The alliances to choose from, as the forts' choices (her, 16 Dec 15:54): tags in the site's order, a row per group,
 // only those the viewer may place for; and a box to type a new alliance's tag (admins).
-const placeable = () => (hooks?.pickList ?? []).filter(one => hooks?.canPlace(one.id));
+const placeable = () => (hooks?.pickList ?? []).filter(one => mayPlaceFor(one.id));
 // Typing a tag keeps only the alliances it fits; Enter picks the one it names (or the only one left), or, for admins,
 // adds a new alliance with that tag (her, 17 Dec: "there's way too many").
 // The map is not a state event: no state alliance, the mains first, then the academies and the rest, four tags of one
@@ -643,7 +657,7 @@ function objectBarMarkup(): string {
   // A lake not yet locked: map keepers and admins change its look; its tiles never move or go (her, 18 Dec 22:40).
   if (item.kind === 'lake' && item.shapeId && !item.locked && (hooks.isMapKeeper || hooks.isAdmin))
     return `<div class="hm-object-bar" data-for="${escapeForPage(item.id)}"><div class="hm-object-row">${lock}</div>${lakePieceChoices(item)}</div>`;
-  if (isFixed(item.kind) || !hooks.canPlace(item.allianceId) || stoppedByLock(item)) {
+  if (isFixed(item.kind) || !mayChange(item) || stoppedByLock(item)) {
     return lock ? `<div class="hm-object-bar" data-for="${escapeForPage(item.id)}"><div class="hm-object-row">${lock}</div></div>` : '';
   }
   const movable = mayMove(item);
@@ -915,10 +929,10 @@ function railMarkup(): string {
 function stripMarkup(): string {
   // Territory and Squares, a gap, then the shortcuts and full screen (her, 18 Dec 23:18-23:20). No zoom buttons and no
   // whole map: the mouse and the fingers zoom (Ctrl +, Ctrl − and Ctrl 0 stay as keys).
-  const end = '<div class="hm-strip-end">' + territorySquaresMarkup() +
+  const end = '<div class="hm-strip-end">' + importMarkup() + territorySquaresMarkup() +
     `<button type="button" class="hm-strip-button hm-help${shortcutsOpen ? ' on' : ''}" data-hm-action="shortcuts" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>` +
     `<button type="button" class="hm-strip-button" data-hm-action="full-screen" aria-label="Full screen" title="Full screen (F)">${FULL_ICON}</button></div>`;
-  return `<div class="hm-strip">${viewsMarkup()}<span class="hm-strip-line"></span>${chosen ? placingMarkup() : (waterTool ? lakesMarkup() : '') + coordinatesMarkup()}` +
+  return `<div class="hm-strip">${chosen ? placingMarkup() : (waterTool ? lakesMarkup() : '') + coordinatesMarkup()}` +
     (problem ? `<p class="hm-problem">${escapeForPage(problem)}</p>` : '') + end + '</div>';
 }
 // With Water picked, before X and Y: the tool's own picture, how many lakes are locked, and a search for the next one
@@ -1109,7 +1123,7 @@ async function placeNow(option: PlaceOption, x: number, y: number): Promise<bool
     kind = `hq:${zone}`;
   }
   try {
-    const item = await placeMapElement(hooks.stateNumber, { kind, x, y, allianceId, map: option.map === 'both' ? 'both' : viewIsPlan() ? 'plan' : 'current' });
+    const item = await placeMapElement(hooks.stateNumber, { kind, x, y, allianceId, map: option.map === 'both' ? 'both' : viewIsPlan() ? 'plan' : 'current', planOf: option.map === 'both' ? undefined : hooks.planOf });
     placed = [...(placed ?? []), item];
     // Banners go down one after another until a right click (her, 16 Dec 15:18: "only for banners"); everything else
     // ends build mode once placed.
@@ -1733,7 +1747,7 @@ function watchClicks(): void {
     const toolButton = target.closest<HTMLElement>('[data-hm-tool]');
     if (toolButton) { tools().find(one => one.id === toolButton.dataset.hmTool)?.use(); return; }
     // The strip's right end: the shortcuts, the zoom, the whole map, full screen.
-    const stripAction = target.closest<HTMLElement>('.hm-strip-end [data-hm-action]:not(.hm-look)')?.dataset.hmAction;
+    const stripAction = target.closest<HTMLElement>('.hm-strip-end [data-hm-action]:not(.hm-look):not(.hm-import-go)')?.dataset.hmAction;
     if (stripAction) {
       if (stripAction === 'shortcuts') { shortcutsOpen = !shortcutsOpen; redraw(); }
       if (stripAction === 'full-screen') toggleFullScreen();
@@ -1762,9 +1776,24 @@ function watchClicks(): void {
       if (option) pickOption(option, true);
       return;
     }
+    const importKind = target.closest<HTMLElement>('[data-hm-import-kind]')?.dataset.hmImportKind;
+    if (importKind) { if (importKinds.has(importKind)) importKinds.delete(importKind); else importKinds.add(importKind); redraw(); return; }
     const action = target.closest<HTMLElement>('[data-hm-action]')?.dataset.hmAction;
     if (action === 'alliance') {
       pickingFor = pickingFor === selectedId ? '' : selectedId; removeAsking = false; redraw();
+      return;
+    }
+    if (action === 'import') { importOpen = !importOpen; redraw(); return; }
+    if (action === 'import-go') {
+      const alliance = importAlliance();
+      if (!hooks || !alliance || importing) return;
+      importing = true; redraw();
+      importMapItems(hooks.stateNumber, alliance, !!hooks.planOf, Array.from(importKinds)).then(skipped => {
+        importOpen = false;
+        const word = (kind: string) => IMPORT_KINDS.find(([one]) => one === kind.split(':')[0])?.[1].replace(/s$/, '') ?? kind;
+        problem = skipped.length ? `Skipped, the tile is taken: ${skipped.map(one => `${word(one.kind)} X:${one.x} Y:${one.y}`).join(', ')}` : '';
+        return reloadPlaced();
+      }).catch(error => { problem = `Not imported: ${(error as Error).message}`; }).finally(() => { importing = false; redraw(); });
       return;
     }
     // Find next: the next lake not yet locked, after the one selected, centred and selected (her, 18 Dec 22:58).
@@ -1788,12 +1817,6 @@ function watchClicks(): void {
       document.querySelector('.hive-page')?.classList.toggle('squares-view', action === 'squares');
       for (const button of Array.from(document.querySelectorAll<HTMLElement>('.hive-page [data-hm-action="territory"], .hive-page [data-hm-action="squares"]')))
         button.classList.toggle('open', button.dataset.hmAction === action);
-      return;
-    }
-    if (action === 'view-now' || action === 'view-plan') {
-      try { window.localStorage.setItem(VIEW_KEY, action === 'view-plan' ? 'plan' : 'now'); } catch { /* this view only */ }
-      selectedId = ''; selectedCity = ''; pickedTile = null;
-      redraw();
       return;
     }
     if (action === 'side') {

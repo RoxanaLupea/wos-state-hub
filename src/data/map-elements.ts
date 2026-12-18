@@ -14,12 +14,15 @@ export interface PlacedElement {
   locked: boolean;
   // A tile of a locked lake or mountain kept whole (supabase/map-shapes.sql): the shape it belongs to.
   shapeId?: string;
+  // On a plan: the alliance whose plan it is (supabase/map-plans.sql); none on the State map.
+  planOf?: string;
 }
 
 function placedOf(row: Record<string, unknown>): PlacedElement {
   return {
     id: String(row.id), map: String(row.map ?? 'current'), kind: String(row.kind ?? ''), x: Number(row.x), y: Number(row.y),
-    allianceId: row.alliance_id ? String(row.alliance_id) : null, createdAt: String(row.created_at ?? ''), locked: row.locked === true
+    allianceId: row.alliance_id ? String(row.alliance_id) : null, createdAt: String(row.created_at ?? ''), locked: row.locked === true,
+    planOf: row.plan_of ? String(row.plan_of) : undefined
   };
 }
 
@@ -30,7 +33,7 @@ export async function readMapElements(stateNumber: number): Promise<PlacedElemen
   const rows: Record<string, unknown>[] = [];
   for (let from = 0; ; from += PAGE_SIZE) {
     const { data, error } = await database().from('map_elements')
-      .select('id, map, kind, x, y, alliance_id, created_at, locked').eq('state_number', stateNumber)
+      .select('id, map, kind, x, y, alliance_id, created_at, locked, plan_of').eq('state_number', stateNumber)
       .order('id').range(from, from + PAGE_SIZE - 1);
     if (error) throw new Error(error.message);
     rows.push(...((data ?? []) as Record<string, unknown>[]));
@@ -67,10 +70,10 @@ export async function unlockShape(shapeId: string): Promise<void> {
   if (error) throw new Error(error.message);
 }
 
-export async function placeMapElement(stateNumber: number, item: { kind: string; x: number; y: number; allianceId: string | null; map: string }): Promise<PlacedElement> {
+export async function placeMapElement(stateNumber: number, item: { kind: string; x: number; y: number; allianceId: string | null; map: string; planOf?: string }): Promise<PlacedElement> {
   const { data, error } = await database().from('map_elements')
-    .insert({ state_number: stateNumber, kind: item.kind, x: item.x, y: item.y, alliance_id: item.allianceId, map: item.map })
-    .select('id, map, kind, x, y, alliance_id, created_at, locked').single();
+    .insert({ state_number: stateNumber, kind: item.kind, x: item.x, y: item.y, alliance_id: item.allianceId, map: item.map, plan_of: item.planOf ?? null })
+    .select('id, map, kind, x, y, alliance_id, created_at, locked, plan_of').single();
   if (error) throw new Error(error.message);
   return placedOf(data as Record<string, unknown>);
 }
@@ -79,9 +82,17 @@ export async function placeMapElement(stateNumber: number, item: { kind: string;
 export async function placeMapElements(stateNumber: number, items: { kind: string; x: number; y: number; map: string }[]): Promise<PlacedElement[]> {
   const { data, error } = await database().from('map_elements')
     .insert(items.map(item => ({ state_number: stateNumber, kind: item.kind, x: item.x, y: item.y, alliance_id: null, map: item.map })))
-    .select('id, map, kind, x, y, alliance_id, created_at, locked');
+    .select('id, map, kind, x, y, alliance_id, created_at, locked, plan_of');
   if (error) throw new Error(error.message);
   return ((data ?? []) as Record<string, unknown>[]).map(row => placedOf(row));
+}
+
+// Copies items of these kinds between the State map and an alliance's plan, only onto empty tiles; gives back those
+// skipped (supabase/map-plans.sql).
+export async function importMapItems(stateNumber: number, allianceId: string, toPlan: boolean, kinds: string[]): Promise<{ kind: string; x: number; y: number }[]> {
+  const { data, error } = await database().rpc('import_map_items', { state: stateNumber, alliance: allianceId, to_plan: toPlan, kinds });
+  if (error) throw new Error(error.message);
+  return ((data ?? []) as Record<string, unknown>[]).map(row => ({ kind: String(row.kind), x: Number(row.x), y: Number(row.y) }));
 }
 
 export async function moveMapElement(id: string, x: number, y: number): Promise<void> {

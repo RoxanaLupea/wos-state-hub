@@ -88,7 +88,9 @@ export const PAGES: Page[] = [
   // The state at a glance, and its leaderboards (Roxanne, 29 Nov).
   { id: 'state', label: 'State', forGuests: true,
     pages: [{ id: 'overview', label: 'Alliances', forGuests: true }, { id: 'results', label: 'Results', forLimited: true },
-      { id: 'leaderboards', label: 'Leaderboards' }] },
+      { id: 'leaderboards', label: 'Leaderboards' },
+      // The map as it is, the same for everyone; each alliance plans on its own Hive (her, 18 Dec 23:16).
+      { id: 'map', label: 'Map' }] },
   {
     // The alliance's own pages (Roxanne, 3 Dec): Times is its card (logo, name, leader, event times), Members its
     // members as cards. Academies and Opponents are hidden for now, not deleted ("just hide it for now ... Ask me

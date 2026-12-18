@@ -2606,7 +2606,8 @@ function workingPageMarkup(openPage: string, subPage: string): string {
   if (key === 'event|plan') return planPage(workContext());
   if (key === 'alliance|members') return allianceMembersPage(workContext(), allianceFamilyOf(viewedAllianceId()));
   if (key === 'alliance|academies') return academiesPage(workContext());
-  if (key === 'alliance|hive') {
+  // State › Map, the map as it is; My alliance › Hive, the alliance's own plan (her, 18 Dec 23:16).
+  if (key === 'alliance|hive' || key === 'state|map') {
     if (!mapCitiesAsked) {
       mapCitiesAsked = true;
       readMapCities(Number(STATE_NUMBER)).then(rows => {
@@ -2643,6 +2644,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
       isOwner: isOwner(person), isMapKeeper: isMapKeeper(person), isAdmin: isAdmin(person),
       viewer: person ? { id: person.userId, name: (() => { const main = myGameAccounts().find(one => one.kind === 'main'); return main ? barAccountOf(main).name : person.loginName; })() } : undefined,
       pickList: ordered,
+      planOf: key === 'alliance|hive' ? viewedAllianceId() ?? undefined : undefined,
       defaultAllianceId: viewedAllianceId() ?? undefined,
       // A new alliance typed on the Hive map by its tag (her, 16 Dec 15:54): admins add it, approved, after the others.
       addAlliance: isAdmin(person) ? async (tag: string) => {
@@ -3707,6 +3709,7 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'admin' && subPage === 'compare' && comparesStates(person) ? leaderboardsMarkup('compare') :
       view.openPage === 'state' && subPage === 'results'
         ? '<div class="state-results">' + svsHistorySection(workContext()) + sunfireHistorySection(workContext()) + tyrantHistorySection(workContext()) + '</div>' :
+      view.openPage === 'state' && subPage === 'map' ? workingPageMarkup('state', 'map') :
       view.openPage === 'state'
         ? '<div class="work-page state-overview">' + statePage({ alliances: alliancesStillHere(alliances), schedules,
             cardOf: alliance => allianceCard(workContext(), alliance, schedules) }) + '</div>' :
