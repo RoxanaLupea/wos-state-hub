@@ -155,8 +155,8 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     // The two bonuses' name in the game (her, 18 Dec 14:21): Frostdragon Battlefield Alliance bonus.
     // The name on two rows, the two bonuses side by side beside it, each its picture and "Healing" over SPEED or COST (her, 18 Dec 14:46, A).
     '<div class="ts-lv-key">' +
-    '<span class="ts-lv-key-buff"><img src="' + img('healing-speed') + '" alt=""><span>Healing<b>SPEED</b></span></span>' +
-    '<span class="ts-lv-key-buff"><img src="' + img('healing-cost') + '" alt=""><span>Healing<b>COST</b></span></span></div>';
+    '<span class="ts-lv-key-buff"><img src="' + img('healing-speed') + '" alt=""><span>Healing <b>SPEED</b></span></span>' +
+    '<span class="ts-lv-key-buff"><img src="' + img('healing-cost') + '" alt=""><span>Healing <b>COST</b></span></span></div>';
   const LEVELS_TRACK = levelsTrack();
   // The level reached only, with what it gives (her, 12 Dec 07:49: "I said current level"); maxed at 6.
   const levelNow = level => !level ? '' : `<div class="ts-level-now"><strong>Level ${level}</strong>` +
