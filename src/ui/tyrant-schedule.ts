@@ -379,8 +379,9 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const champions = card('Champions’ Eve',
     (playing.length && !stillOpening.length ? '' : `<div class="ts-key">Open your Chief Chests only in ${stillOpening.length ? stillOpening.join(' or ') : joinWords}.</div>`) +
     '<div class="ts-facts">' +
-    `<div class="ts-fact"><img src="${BASE}images/items/chief-chest.png" alt=""><span>A Chief Chest for every <b>20,000</b> Personal Preparation Points.</span></div>` +
-    '<div class="ts-fact"><span class="ts-fact-pad"></span><span>Each chest you open adds Alliance Preparation Points to the alliance you are in. They stay there if you leave.</span></div>' +
+    // Both sentences in one block by the chest, the second straight under the first (her, 18 Dec 14:27: no empty row between them).
+    `<div class="ts-fact"><img src="${BASE}images/items/chief-chest.png" alt=""><span class="ts-fact-lines"><span>A Chief Chest for every <b>20,000</b> Personal Preparation Points.</span>` +
+    '<span>Each chest you open adds Alliance Preparation Points to the alliance you are in. They stay there if you leave.</span></span></div>' +
     '</div>' + POINTS_LIST + '<div class="ts-levels-title">Alliance Preparation Level</div>' + LEVELS_TRACK);
   // The game's Championship Prediction: the Tyrant and the trivia, one card; what they cost and pay drawn as on the
   // first version (three bets of 1K, right 10K, wrong 500; 1K for each right answer).
