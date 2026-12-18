@@ -134,6 +134,12 @@ async function rpc(name, args) {
   if (/^(set_|start_|publish_|mark_|ask_)/.test(name)) (window.__standInWrites = window.__standInWrites ?? []).push('rpc ' + name);
   const players = tables.game_players ?? [];
   // The attendance answers with each player's troops (add-test-tyrant.py puts made-up ones in the copy).
+  // Tyrant: an alliance's Level 6 reached, as supabase/tyrant-level-six.sql does.
+  if (name === 'set_roster_level_six') {
+    const roster = (tables.rosters ?? []).find(one => Number(one.id) === Number(args.roster));
+    if (roster) roster.chest_level_six = args.reached;
+    return { data: null, error: roster ? null : { message: 'No such roster' } };
+  }
   // A nickname set or cleared, as supabase/player-nicknames.sql does.
   if (name === 'set_nickname') {
     tables.player_nicknames = (tables.player_nicknames ?? []).filter(one => one.player_id !== args.player_number);

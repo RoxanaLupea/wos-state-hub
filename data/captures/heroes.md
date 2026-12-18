@@ -42,3 +42,10 @@ Skills:
   Lv. 20); power 156,000 per level (3,120,000 at Lv. 20).
 - Crushing Force: Rally Capacity in State of Power Battle Phase +7,500 per level (7,500 to 150,000 at Lv. 20); power
   156,000 per level.
+
+## Hero skills from the WOS Wiki (read 18 Dec 2026, a guide)
+
+- data/captures/hero-skills-wiki.json: all 68 heroes on the wiki, every exploration and expedition skill in the wiki's
+  order with levels 1-5, and each widget ("Exclusive gear") with its two skills. Wording copied exactly, typos included.
+- The Fitz hero-skills registry (WOS Nerds' simulator, last updated July 2025, Gen 1-5 only) has a different first or
+  third skill for several Gen 1-3 heroes; the wiki matches later WOS Nerds findings, so the game probably reworked them.

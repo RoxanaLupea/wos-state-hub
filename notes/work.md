@@ -3,6 +3,26 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: hero database and joiner groups (18 Dec 18:40)
+- Goal (her): a picker. Pick 3 rally lead heroes (9 expedition skills, all at Lv. 5), then rank joiners by what their
+  first expedition skill adds on top. Same group adds, different groups multiply; groups only count once confirmed.
+  Garrison the same way (hold against several rallies). Hero pages show all 5 levels; math always Lv. 5; tests keep the
+  level used. Chance / every-N-turns skills stored as worded, never averaged, until tested. Exploration skills stored,
+  not used.
+- Step 1 done: data/captures/hero-skills-wiki.json, every WOS Wiki hero page (68 heroes incl. S18 Jordan, Nikola,
+  Aisha), all skills in order and the widgets, wording exact.
+- Step 2 started (18 Dec 18:55): data/captures/skill-labels.json sorts every expedition skill into a wording kind; the
+  game labels for 30 skills she read (18 Dec 19:25, her ok) cover every kind; the other skills carry their kind's
+  label. Mia S2's game text differs from the wiki (Attack, not damage). Test plan: notes/hero-tests.md (18 Dec 19:40). Next: step 3, check every WOS Nerds test (only those whose numbers hold go in, rejected ones with reason).
+- Her tests: Claude Sheet "WOS rally tests" (claude.ai/artifact/XnttRNjR14x45N4WcSaTkh, Facility tests tab = clean runs).
+
+## Now: Tyrant level 6 and predictions (18 Dec 13:55)
+- Built on branch tyrant-level-six (4cbdca1; not on the preview or live yet): Settings on the Timeline's line (R4s/R5s of
+  the registered alliances, admins) with a Level 6 tick each; chests go to the others; "Level 6 reached in DVL" + bonuses
+  in line with "Open"; "PREDICTIONS are open." in dispatch and Eve; Export on dark glass. Needs supabase/tyrant-level-six.sql
+  applied (her ok 13:56); DVL saved as reached. Trivia answers shown picked (her 13:59; TRIVIA_PICKS by run). Info on 6, 5, 5 columns (her 14:05). Levels as a ladder: bonuses just under the bar, centred between dots, Lv. 5-6 gives both, nothing after 6 (her 14:20-14:25). Battlefield: Capital, Spires (names, bonuses), Dragonite with sources; no clock times (timeline has them); Personal Points only once every source is known. Her Dragonite picture in (18 Dec 17:44), on Dragonite and the Crystal Skill costs. Next: preview or live (ask).
+  Predictions end 23 Dec 00:00 UTC (her game timer). Live still has the old trivia answers (preview has 16 Dec's).
+
 ## Now: Hive map on the PREVIEW (15 Dec; nothing live until she says)
 - 18 Dec 03:00 (newest; read first): on the preview: lake/mountain locks (keepers lock, others ask; Submissions),
   Lock C shown only when selected, ice corners by hand, neck pieces 61-64, facility alliance in the top bar (left
@@ -298,3 +318,5 @@ and Alliance requests as three cards on one page.
 - 17 Dec 03:15: live and preview: shared-draft view (eye), Rewards/Bars switch, bars beside the season only while editing, not editing the side is ranking, Fort, SH, forts per phase (forts only, ranking order), prep points in full, ranking without academies. Open: "a slight space at the top" (not done, unclear).
 - Next (her, 17 Dec 03:14): anyone may edit someone else's shared draft, but saving never overwrites the maker's draft (save as their own copy). Mockup first.
 - 17 Dec 03:28: live and preview: Rank/Tag while viewing a draft; TIF (lord_tif) given DVL R4 + state manager (keeps Compare); Bombastic given Compare. She said "we're gonna fix it another time" about the season page.
+
+- 18 Dec 20:05: live fix: a player's furnace level was dropped when the alliance member list was newer than their own read, so most members got the reduced (under 100M / Furnace 30) view. Fixed on main (35e2b62); preview gets it at the next merge of main.

@@ -300,6 +300,9 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
   (sword): named by matching them to the game's Building Details pictures, which carry the same weapons.
 - frostdragon-escort.webp: the armoured beast, as on the game's Battlefield Guide page.
 - dragonite-ore-small.webp and dragonite-ore-large.webp: my names; which is a Lv. 1 and which a Lv. 2 Ore is not known.
+  They are the Ore tiles on the map, not Dragonite itself (her, 18 Dec).
+- dragonite.webp: her Dragonite picture (18 Dec, the crystal shown when gathering Ore). Its white background and
+  shadow removed by a flood fill from the corners (cut-on-white.py punched holes in its white facets), 512 tall.
 - capital.webp: the Capital with the dragon.
 - skills/*.webp: her 8 Crystal Skill icons (Gemini, 11 Dec 20:30; originals her-pictures/frostdragon-tyrant/
   2026-12-11-skill-*.jpg), cut off black with cut-on-white.py, 512 wide, the white frame kept. Named by matching them to
@@ -355,3 +358,4 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
   cut with cut-on-white.py; on Dragon Pagoda that tool left white specks and lost the black outline at the lower left,
   so it was cut by flood-filling the white from the edges instead (outline kept). Originals: her-pictures/frostdragon-tyrant/.
 - items/triumph-of-tyrant.png: her clean picture on white (16 Dec 12:34), 256x256, cut by flood-filling the white and grey shadow from the edges (outline kept, the shadow line under the base removed). Original: her-pictures/frostdragon-tyrant/triumph-of-tyrant.jpg.
+- 18 Dec 15:16: public/images/results/championship-points.png: her Championship points picture (blue shield with a white flag), her upload 1000132695.jpg; cut-on-white.py, then the grey shadow under it removed; 502 x 471.

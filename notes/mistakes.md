@@ -242,3 +242,16 @@ Mistakes: 50
 
 - 17 Dec 20:15: the map drew the lake without the picked pieces, so different picker choices looked the same; found only after she asked.
 - 18 Dec 05:07: she asked me to check which facilities were missing; I saved 4 facilities, changed 1068:486's alliance and pushed a colour change to the preview without telling her anything first.
+- 18 Dec 14:27: she asked to remove the empty row under the first chest sentence on Tyrant Info; I moved the chest picture too ("i said don't add an empty row, not move the chest").
+- 18 Dec 14:36: sent pictures of the Champions' Eve card cut out of the page; she could not tell they were crops ("you're taking it out of the context it's in"). Send the whole screen.
+- 18 Dec 14:40: asked to mention DVL's level 6 on Info, I added two lines with the bonuses again ("i did not ask for that, you added 2 more lines for nothing").
+- 18 Dec 14:42: changed the phone's Lv. 5-6 spacing too when she asked for more space after looking at the computer; the phone was settled ("why is it changing for the phone too? that was settled").
+- 18 Dec 14:45: put "Frostdragon Battlefield" / "Alliance bonus" each beside one bonus, so it read as one bonus for the battlefield and one for the alliance; guessed instead of asking ("fucking ask me if you're clueless!").
+- 18 Dec 15:16-15:22: guessed her points picture was for Championship points; it is the Tyrant points picture (the points tasks, chests and thresholds give). Asked her instead of reading her own words ("What kind of points are we gaining for those chests?").
+- 18 Dec 15:36-15:40: Battlefield card: wordy, wrong rules text (rally captain, fought alone, can be attacked), a label after the points icon, pills, values not aligned.
+- 18 Dec 15:44: asked for the Spire icon with name over buff, I also made it bold and put every row on a grid ("did i say to bold everything and put them on a grid?").
+- 18 Dec 17:48: she had said for days the Dragonite icon would go after the amounts (300, 600, 1,200); when her picture came I put it everywhere but there, then asked instead of doing it.
+- 18 Dec 19:09: hero tests: proposed runs with T12 troops, whose troop skills are random; her tests use small accounts with T1 so nothing random plays a part.
+- 18 Dec 19:57: told her tapping an alliance unpicks it, from one line of code, without checking where that button shows (only when no alliance is picked).
+- 18 Dec 20:09: said a battle has "hundreds" of attacks per run; never checked, turn and attack counts are still unknown (test 6).
+- 18 Dec 20:11: then said rolls = turns x troop types, also never checked; how the game counts attacks is unknown.
