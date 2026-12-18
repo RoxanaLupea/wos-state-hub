@@ -380,6 +380,9 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     // CHIEF CHESTS and the alliances in capitals in the event's colour, as on the timeline (her, 18 Dec 14:31).
     (playing.length && !stillOpening.length ? '' : `<div class="ts-key">Open your <b class="ts-chest-word">CHIEF CHESTS</b> only in ${stillOpening.length
       ? stillOpening.map(tag => `<b class="ts-chest-word">${escapeText(tag)}</b>`).join(' or ') : joinWords}.</div>`) +
+    // Where level 6 was reached, as on the timeline (her, 18 Dec 14:38: "if we say to open in TOP and SKY we have to say
+    // that DVL is lvl 6").
+    levelSixWords +
     '<div class="ts-facts">' +
     `<div class="ts-fact"><img src="${BASE}images/items/chief-chest.png" alt=""><span>A Chief Chest for every <b>20,000</b> Personal Preparation Points.</span></div>` +
     '<div class="ts-fact"><span class="ts-fact-pad"></span><span>Each chest you open adds Alliance Preparation Points to the alliance you are in. They stay there if you leave.</span></div>' +
