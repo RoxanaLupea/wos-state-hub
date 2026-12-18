@@ -121,7 +121,9 @@ export const ADMIN_PAGE: Page = {
   id: 'admin', label: 'Admin', pages: [
     { id: 'compare', label: 'Compare' },
     // Settings, Roles and Alliance requests on one page, a card each (her, 12 Dec).
-    { id: 'settings', label: 'Settings', adminOnly: true }
+    { id: 'settings', label: 'Settings', adminOnly: true },
+    // Every hero skill sorted into its group, what is confirmed and what only by label (her, 18 Dec 21:34; admins only).
+    { id: 'skills', label: 'Skills', adminOnly: true }
   ]
 };
 

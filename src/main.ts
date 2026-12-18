@@ -125,6 +125,7 @@ import {
   rosterPage, adminPage, territoryPage, type WorkContext,
   ROLE_NAMES
 } from './ui/working-pages.ts';
+import { skillsPage } from './ui/skills-page.ts';
 import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.ts';
 import { evenColour } from './ui/even-colour.ts';
 import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, limitedMayOpen, pageById, isPreview, sectionNav, setViewerLeads, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
@@ -2670,6 +2671,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
   if (key === 'map|facilities') return facilitiesPage(workContext());
   if (openPage === 'admin' && isAdmin(person)) {
     if (subPage === 'settings') return adminPage(workContext());
+    if (subPage === 'skills') return skillsPage(rowsOf);
   }
   return '';
 }
