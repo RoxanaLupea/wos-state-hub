@@ -13,7 +13,7 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   Aisha), all skills in order and the widgets, wording exact.
 - Step 2 started (18 Dec 18:55): data/captures/skill-labels.json sorts every expedition skill into a wording kind; the
   game labels for 30 skills she read (18 Dec 19:25, her ok) cover every kind; the other skills carry their kind's
-  label. Mia S2's game text differs from the wiki (Attack, not damage). Test plan: notes/hero-tests.md (18 Dec 19:40). Next: step 3, check every WOS Nerds test (only those whose numbers hold go in, rejected ones with reason).
+  label. Mia S2's game text differs from the wiki (Attack, not damage). Test plan: notes/hero-tests.md (18 Dec 19:40). Database (18 Dec 21:45, her yes; admins only): heroes, hero_skills, skill_groups, skill_effects, skill_tests, skill_test_skills, filled by tools/heroes/fill-skills.py. Admin › Skills on the preview (18 Dec 22:10): groups, confirmed or by label, and the tests. Next: step 3, check every WOS Nerds test (only those whose numbers hold go in, rejected ones with reason).
 - Her tests: Claude Sheet "WOS rally tests" (claude.ai/artifact/XnttRNjR14x45N4WcSaTkh, Facility tests tab = clean runs).
 
 ## Now: Tyrant level 6 and predictions (18 Dec 13:55)
