@@ -151,10 +151,13 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // pictures on the bar, the values under them. The game (her screenshot 18 Dec): Lv. 6 gives both bonuses at their Lv. 3.
   const GAINS = [[['healing-speed', '+100%']], [['healing-cost', '\u221210%']], [['healing-speed', '+150%']], [['healing-cost', '\u221220%']],
     [['healing-speed', '+200%'], ['healing-cost', '\u221230%']]];
+  // Each bonus has its own level, 1 to 3, as the game's badge on its picture (her screenshot, 18 Dec 16:14: Lv. 6 gives both at Lv. 3).
+  const bonusLevel = (index, file) => GAINS.slice(0, index + 1).flat().filter(([one]) => one === file).length;
   const levelsTrack = (reached = 0) => `<div class="ts-ladder${reached ? ' ts-progress' : ''}">` + LEVELS.map(([level, points], index) =>
     `<span class="ts-ladder-lv${Number(level) <= reached ? ' ts-reached' : ''}${Number(level) === reached ? ' ts-here' : ''}"><strong>Lv. ${level}</strong><small>${points}${/\d/.test(points) ? POINTS_ICON : ''}</small><i></i></span>` +
     (GAINS[index] ? `<span class="ts-ladder-gain${GAINS[index].length > 1 ? ' ts-ladder-two' : ''}${Number(level) < reached ? ' ts-reached' : ''}">` +
-      GAINS[index].map(([file, amount]) => `<span><img src="${img(file)}" alt=""><b>${amount}</b></span>`).join('') + '</span>' : '')).join('') + '</div>' +
+      GAINS[index].map(([file, amount]) => `<span><span class="ts-gain-pic"><img src="${img(file)}" alt=""><i class="ts-gain-lv">Lv. ${bonusLevel(index, file)}</i></span>` +
+        `<b>${amount}</b></span>`).join('') + '</span>' : '')).join('') + '</div>' +
     // The two bonuses' name in the game (her, 18 Dec 14:21): Frostdragon Battlefield Alliance bonus.
     // The name on two rows, the two bonuses side by side beside it, each its picture and "Healing" over SPEED or COST (her, 18 Dec 14:46, A).
     '<div class="ts-lv-key">' +
