@@ -256,3 +256,4 @@ Mistakes: 50
 - 18 Dec 20:09: said a battle has "hundreds" of attacks per run; never checked, turn and attack counts are still unknown (test 6).
 - 18 Dec 20:11: then said rolls = turns x troop types, also never checked; how the game counts attacks is unknown.
 - 18 Dec 21:49: Training facilities: only 2 of 8 are saved as Lv. 2 (1068:486, 486:957); 6 are still Lv. 1 although she had said Training is Lv. 2 and expected all fixed. WOS Nerds has all 8 at Lv. 2.
+- 18 Dec 22:05: she asked how lakes/mountains would be picked without the buttons; I removed the 7 tiles and started reading code before answering.
