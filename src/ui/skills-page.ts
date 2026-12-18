@@ -38,7 +38,10 @@ class SkillEffect {
     return (chance ? ` · ${chance[1]}% chance` : '') + (every ? ` · ${every[0].toLowerCase()}` : '');
   }
 
-  get isConfirmed(): boolean { return this.effect.in_group === 'confirmed'; }
+  get isTested(): boolean { return this.effect.in_group === 'confirmed'; }
+  // Set by its category: tested, or says exactly what a tested skill says.
+  isConfirmed = false;
+  get hasCondition(): boolean { return this.whenItWorks !== ''; }
   get skillNumber(): number { return Number(this.skill.slot); }
   // The skill's own text: the game's where it was read and differs, else the wiki's.
   get wording(): string { return String(this.skill.game_text ?? this.skill.wiki_text); }
@@ -51,7 +54,15 @@ class SkillGroup {
 
   get name(): string { return String(this.group.name); }
   get note(): string | null { return this.group.note ? String(this.group.note) : null; }
-  get isConfirmed(): boolean { return this.effects.some(effect => effect.isConfirmed); }
+  get isConfirmed(): boolean { return this.effects.some(effect => effect.isTested); }
+
+  // Every skill that says the same thing as a tested one is confirmed too; the rest stay suspected.
+  settle(): void {
+    const testedWordings = new Set(this.effects.filter(one => one.isTested).map(one => String(one.effect.wording_kind)));
+    for (const one of this.effects) {
+      one.isConfirmed = one.isTested || (testedWordings.has(String(one.effect.wording_kind)) && !one.hasCondition);
+    }
+  }
   // A category with no joiner skill and no leader's skill in it has nothing to show.
   get hasSkills(): boolean { return this.effects.some(effect => effect.counts); }
 
@@ -94,6 +105,7 @@ export class SkillsPage {
       if (skill && hero && group) group.effects.push(new SkillEffect(effect, skill, hero));
     }
     this.groups = Array.from(groupsById.values());
+    for (const group of this.groups) group.settle();
   }
 
   markup(): string {
