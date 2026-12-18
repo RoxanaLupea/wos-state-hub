@@ -403,15 +403,19 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // What the battlefield gives (WoSTools): Escorts every 30 minutes, the Ores 15 minutes after them; the skills' own
   // "every" timer and their Dragonite picture.
   const every = minutes => `<span class="ts-every">${lineIcon(cooldownPath)}${minutes}m</span>`;
-  // The battlefield's three that come back (her review, 12 Dec): each on one line, its picture, its name and rule, and what it
-  // gives on the right, all lined up. Facts: data/captures/frostdragon-tyrant.md (her rules screenshots; Escort drop, WoSTools).
+  // The battlefield (her, 18 Dec 15:34: the Capital was missing, the values floated at the right): every part the same
+  // way, its picture, its name and its rule, and what it gives as small tiles under the rule. Facts: her rules screenshots
+  // (data/captures/frostdragon-tyrant.md); the Escort drop and Ore amounts are WoSTools' (a guide).
   const fieldRow = (picture, name, rule, gives = '') => `<div class="ts-field-row">${picture}<div class="ts-field-text"><strong>${name}</strong>` +
-    `<small>${rule}</small></div><div class="ts-field-gives">${gives}</div></div>`;
-  const gives = (amount, words, picture = '') => `<span class="ts-give">${picture}<b>${amount}</b><small>${words}</small></span>`;
+    `<small>${rule}</small>${gives ? `<div class="ts-field-gives">${gives}</div>` : ''}</div></div>`;
+  const gives = (amount, words, picture = '') => `<span class="ts-give">${picture}<b>${amount}</b>${words ? `<small>${words}</small>` : ''}</span>`;
   // Points: the number first, then their picture, so the pictures line up whatever the number's width (her, 18 Dec 15:26).
-  const givesPoints = (amount, words) => `<span class="ts-give ts-give-points"><b>${amount}${POINTS_ICON}</b><small>${words}</small></span>`;
+  const givesPoints = (amount, words) => `<span class="ts-give ts-give-points"><b>${amount}</b>${POINTS_ICON}<small>${words}</small></span>`;
+  const SPIRE_BONUS = [['shield', 'Defense'], ['blade', 'Attack'], ['dragonbane', 'Lethality'], ['life', 'Health']];
   const battlefield = card('Battlefield', '<div class="ts-field">' +
-    fieldRow(pic(ourSpire), 'Spires', 'Open every hour from 12:00 UTC, for 30 minutes.') +
+    fieldRow(pic('capital'), 'Capital', 'Can be taken from 12:00 to 17:00 UTC. Whoever held it longest at the end is the Tyrant.') +
+    fieldRow(pic(ourSpire), 'Spires', 'Fought for 30 minutes every hour from 12:00 UTC. The alliance holding one gets its bonus for 30 minutes.',
+      SPIRE_BONUS.map(([spire, bonus]) => gives('+50%', bonus, pic(spire + '-spire'))).join('')) +
     fieldRow(pic('frostdragon-escort'), 'Escorts', 'Every 30 minutes from 12:00 UTC. Fought alone.',
       gives('300', '', pic('dragonite-ore-large')) + givesPoints('30,000', 'Personal Points')) +
     fieldRow(pic('dragonite-ore-large'), 'Dragonite Ores', 'Every 30 minutes from 12:15 UTC. Can be attacked and taken.',
