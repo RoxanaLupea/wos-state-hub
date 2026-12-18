@@ -3,13 +3,12 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: Tyrant level 6 and predictions (18 Dec 13:41)
-- Her: DVL reached chest level 6. Settings gear on the Timeline's line, right (R4s only): "Level 6 reached" tick per
-  registered alliance; then "Open CHIEF CHESTS only in TOP or SKY." + "Level 6 reached in DVL" with the small
-  bonuses. Not on Line-up. Predictions: one line "PREDICTIONS are open." in Combatant dispatch and Eve of battle.
-  Export on the map is unreadable: darker backing mocked. Mockups 2: tools/render/mockups/tyrant-level6-mock2.py.
-  Predictions end 23 Dec 00:00 UTC (her game timer); picking likely closes at the battle (not in the game's words).
-  Next: her okay on the pictures, a database column for the tick (her yes), preview or live (ask).
+## Now: Tyrant level 6 and predictions (18 Dec 13:55)
+- Built on branch tyrant-level-six (4cbdca1; not on the preview or live yet): Settings on the Timeline's line (R4s/R5s of
+  the registered alliances, admins) with a Level 6 tick each; chests go to the others; "Level 6 reached in DVL" + bonuses
+  in line with "Open"; "PREDICTIONS are open." in dispatch and Eve; Export on dark glass. Needs supabase/tyrant-level-six.sql
+  (rosters.chest_level_six + set_roster_level_six) applied: waits on her yes; then ask preview or live, then tick DVL.
+  Predictions end 23 Dec 00:00 UTC (her game timer). Live still has the old trivia answers (preview has 16 Dec's).
 
 ## Now: Hive map on the PREVIEW (15 Dec; nothing live until she says)
 - 18 Dec 03:00 (newest; read first): on the preview: lake/mountain locks (keepers lock, others ask; Submissions),
