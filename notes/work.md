@@ -4,6 +4,12 @@ Only what is open, a few lines each. Detail lives in notes/events, notes/pages a
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
 ## Now: Hive map on the PREVIEW (15 Dec; nothing live until she says)
+- 18 Dec 03:00 (newest; read first): on the preview: lake/mountain locks (keepers lock, others ask; Submissions),
+  Lock C shown only when selected, ice corners by hand, neck pieces 61-64, facility alliance in the top bar (left
+  alliances listed last), taps patch only what changed, castles go when a tile is under ~50 phone px, and the map
+  draws only what is on and around the screen (e3814ac). Speed fix 2 (sliding) is off at her word; its code is unused.
+  Waiting on her: FUN's colour (its orange #F5A35C or another); banner pieces (frame, Base, white Badge) for facility
+  names when zoomed out. Open: facilities grow a little when zoomed out, up to their ruins.
 - Where it stands, 16 Dec 22:30 (read first in a new chat):
   - Castle, forts, strongholds grow as in the game up to their ruins' size, then shrink with the map; ruins go when
     outgrown; fortresses drawn 20% smaller; names over the base in the selected blue #74E4FB (map.md, last section).
