@@ -414,7 +414,9 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const gives = (amount, words, picture = '') => `<span class="ts-give">${picture}<b>${amount}</b>${words ? `<small>${words}</small>` : ''}</span>`;
   // Points: the number first, then their picture, so the pictures line up whatever the number's width (her, 18 Dec 15:26).
   const givesPoints = amount => `<span class="ts-give ts-give-points"><b>${amount}</b>${POINTS_ICON}</span>`;
-  const source = (picture, name, amount) => `<span class="ts-give ts-give-named">${picture}<b>${name}</b><small>${amount}</small></span>`;
+  // Each source's Dragonite, number first then her Dragonite picture, as the points are written (her, 18 Dec).
+  const DRAGONITE_ICON = `<img class="ts-points-icon" src="${img('dragonite')}" alt="Dragonite">`;
+  const source = (picture, name, amount) => `<span class="ts-give ts-give-named">${picture}<b>${name}</b><small>${amount}${DRAGONITE_ICON}</small></span>`;
   const SPIRE_BONUS = [['shield', 'Defense'], ['blade', 'Attack'], ['dragonbane', 'Lethality'], ['life', 'Health']];
   const battlefield = card('Battlefield', '<div class="ts-field">' +
     fieldRow(pic('capital'), 'Capital', 'The Chief with the longest occupation time becomes the Frostdragon Tyrant.') +
