@@ -959,6 +959,38 @@ export class AreaLook {
       `<path d="${path}" fill="${colour}" mask="url(#${id}-m)" clip-path="url(#${id}-c)"/>`;
   }
 
+  // The same glow on a square area (a facility's), cheaply (her, 18 Dec 03:23: lag in full screen): four bands, one
+  // along each edge, each filled with one gradient laid in the tiles' own directions, so it runs straight in from its
+  // edge; no mask. Null for an area of another shape.
+  private squareGlow(strength: (inTiles: number) => number, lip: (inTiles: number) => number, colour: string): string | null {
+    const xs = this.tiles.map(one => one.x), ys = this.tiles.map(one => one.y);
+    const x0 = Math.min(...xs), y0 = Math.min(...ys), size = Math.max(...xs) - x0 + 1;
+    if (Math.max(...ys) - y0 + 1 !== size || this.tiles.length !== size * size) return null;
+    const depth = Math.min(1.75, size / 2), id = `mo-area-${++lookCount}`;
+    const mix = (light: number) => {
+      const [r, g, b] = [1, 3, 5].map(i => parseInt(colour.slice(i, i + 2), 16) || 0).map(one => Math.round(one + (255 - one) * light));
+      return `rgb(${r}, ${g}, ${b})`;
+    };
+    const stops = Array.from({ length: 13 }, (_, i) => {
+      const inTiles = depth * i / 12, white = lip(inTiles), alpha = strength(inTiles);
+      // the pale lip over the colour: the two laid one on the other
+      const opacity = 1 - (1 - alpha) * (1 - white), light = opacity ? white / opacity : 0;
+      return `<stop offset="${(i / 12).toFixed(3)}" stop-color="${mix(light)}" stop-opacity="${opacity.toFixed(3)}"/>`;
+    }).join('');
+    // at() as a matrix: the gradient is given in tiles
+    const matrix = `matrix(${TILE_WIDTH / 2} -0.5 ${-TILE_WIDTH / 2} -0.5 0 0)`;
+    const x1 = x0 + size, y1 = y0 + size;
+    const point = (x: number, y: number) => at(x, y).map(one => one.toFixed(3)).join(',');
+    const sides: [number[][], number[]][] = [
+      [[[x0, y0], [x1, y0], [x1 - depth, y0 + depth], [x0 + depth, y0 + depth]], [0, y0, 0, y0 + depth]],
+      [[[x1, y0], [x1, y1], [x1 - depth, y1 - depth], [x1 - depth, y0 + depth]], [x1, 0, x1 - depth, 0]],
+      [[[x1, y1], [x0, y1], [x0 + depth, y1 - depth], [x1 - depth, y1 - depth]], [0, y1, 0, y1 - depth]],
+      [[[x0, y1], [x0, y0], [x0 + depth, y0 + depth], [x0 + depth, y1 - depth]], [x0, 0, x0 + depth, 0]]];
+    return sides.map(([corners, [ax, ay, bx, by]], i) =>
+      `<linearGradient id="${id}-${i}" gradientUnits="userSpaceOnUse" gradientTransform="${matrix}" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}">${stops}</linearGradient>` +
+      `<path d="M${corners.map(([x, y]) => point(x, y)).join('L')}Z" fill="url(#${id}-${i})"/>`).join('');
+  }
+
   // The gap of ground before the line, its own edge soft too.
   private softGap(path: string): string {
     return `<path d="${path}" fill="none" stroke="#000000" stroke-opacity="0.5" stroke-width="${(EDGE_GAP * 2 + Number(screenPixels(1))).toFixed(2)}" ${LINE}/>` +
@@ -995,7 +1027,7 @@ export class AreaLook {
       const strong = (inTiles: number) => inTiles < 0.6 ? 0.8 : 0.8 * Math.pow(Math.max(0, 1 - (inTiles - 0.6) / 1.1), 1.3);
       const lip = (inTiles: number) => 0.5 * Math.max(0, 1 - inTiles / 0.35);
       body = `<path d="${path}" fill="#101220" fill-opacity="0.42"/>` + (lift ? `<path d="${path}" fill="${colour}" fill-opacity="${lift}"/>` : '') +
-        this.glow(path, 1.75, strong, colour) + this.glow(path, 0.4, lip, '#FFFFFF') +
+        (this.squareGlow(strong, lip, colour) ?? this.glow(path, 1.75, strong, colour, 10) + this.glow(path, 0.4, lip, '#FFFFFF', 4)) +
         `<path d="${path}" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="${screenPixels(2.5)}" stroke-dasharray="${screenPixels(9)} ${screenPixels(6)}" ${LINE}/>`;
     } else if (this.effect === 'buff') {
       body = `<path d="${path}" fill="${colour}" fill-opacity="${0.1 + lift}"/>` +
