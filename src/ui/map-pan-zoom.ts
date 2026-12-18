@@ -112,23 +112,27 @@ export function shownViewOf(map: SVGSVGElement): View | null {
 }
 
 // What depends on how close the map is: its unit, its classes; and who listens hears that it moved.
-function closeness(map: SVGSVGElement, view: View): void {  // How many of the map's units one screen pixel is, so its labels can keep their size on the screen at any zoom.
-  // (set only when it changes: setting it again restyles every label)
-  if (map.clientWidth) {
-    const unit = String(view.width / map.clientWidth);
-    if (map.style.getPropertyValue('--map-unit') !== unit) map.style.setProperty('--map-unit', unit);
-  }
+function closeness(map: SVGSVGElement, view: View): void {
+  // The map's width read once, before anything is written: a read after a write makes the browser restyle the whole map
+  // first (19 Dec: most of the time spent zooming the Hive map).
+  const width = map.clientWidth;
+  if (!width) { map.dispatchEvent(new Event('mapview')); return; }
+  const perPixel = view.width / width;
+  // How many of the map's units one screen pixel is, so its labels can keep their size on the screen at any zoom. Set
+  // in steps of 3%, and only when it changes: each change restyles every label (the step is too small to see).
+  const unit = String(Math.exp(Math.round(Math.log(perPixel) / 0.03) * 0.03));
+  if (map.style.getPropertyValue('--map-unit') !== unit) map.style.setProperty('--map-unit', unit);
   // A map can show its small labels only when close enough (data-close-below: map units per screen pixel), the same on a
   // phone as on a monitor.
-  if (map.dataset.closeBelow && map.clientWidth) map.classList.toggle('close-view', view.width / map.clientWidth <= Number(map.dataset.closeBelow));
+  if (map.dataset.closeBelow) map.classList.toggle('close-view', perPixel <= Number(map.dataset.closeBelow));
   // And it can know when it is closer than a given closeness (data-very-close-below), as the Hive map past its opening zoom.
-  if (map.dataset.veryCloseBelow && map.clientWidth) map.classList.toggle('very-close', view.width / map.clientWidth < Number(map.dataset.veryCloseBelow));
+  if (map.dataset.veryCloseBelow) map.classList.toggle('very-close', perPixel < Number(map.dataset.veryCloseBelow));
   // And when it is farther than a given closeness (data-very-far-above), as the Hive map where a tile is a few pixels.
-  if (map.dataset.veryFarAbove && map.clientWidth) map.classList.toggle('very-far', view.width / map.clientWidth > Number(map.dataset.veryFarAbove));
+  if (map.dataset.veryFarAbove) map.classList.toggle('very-far', perPixel > Number(map.dataset.veryFarAbove));
   // And any other steps of closeness it names (data-steps="class:units per pixel,..."): the class is on past that point.
-  if (map.dataset.steps && map.clientWidth) for (const step of map.dataset.steps.split(',')) {
+  if (map.dataset.steps) for (const step of map.dataset.steps.split(',')) {
     const [name, above] = step.split(':');
-    map.classList.toggle(name, view.width / map.clientWidth > Number(above));
+    map.classList.toggle(name, perPixel > Number(above));
   }
   // Whoever shows where the map is (the Hive map's bar) hears that it moved.
   map.dispatchEvent(new Event('mapview'));

@@ -407,32 +407,10 @@ function buildObjects(items: PlacedElement[], cities: MapCity[]) {
   return { placedObjects, cityObjects, grid: new MapGrid(placedObjects.map(one => one.object)) };
 }
 let keptCities: MapCity[] | null = null;
-let regionAsked = false;
-// The part of the map drawn (her, 18 Dec 04:38): the screen and a screen around it on every side, so moving and zooming
-// lay out only what is near; drawn again when the view nears its edge or the zoom changes a lot. Zoomed out past a tile
-// of about 50 phone pixels the players' castles are not drawn at all (her, 18 Dec 04:42-04:48).
+// The part of the map drawn: since 19 Dec 00:45 the whole map, once (region stays null); what a zoom does not show is
+// hidden by the map's classes (castles-gone, names-gone), never drawn again.
 interface Region { x0: number; y0: number; x1: number; y1: number; castlesGone: boolean; key: string }
 let region: Region | null = null;
-function regionNow(): Region | null {
-  const map = document.querySelector<SVGSVGElement>('.hive-page svg.hm-map');
-  const view = map ? shownViewOf(map) : null;
-  if (!map || !view || !map.clientWidth) return null;
-  const castlesGone = view.width / map.clientWidth > CASTLES_GONE;
-  const r = { x0: view.x - view.width, y0: view.y - view.height, x1: view.x + 2 * view.width, y1: view.y + 2 * view.height };
-  return { ...r, castlesGone, key: `${r.x0.toFixed(1)},${r.y0.toFixed(1)},${r.x1.toFixed(1)},${r.y1.toFixed(1)},${castlesGone}` };
-}
-// Whether the map's view has moved far enough from the drawn part to draw it again.
-function regionStale(map: SVGSVGElement): boolean {
-  const view = shownViewOf(map);
-  if (!view || !map.clientWidth) return false;
-  // drawn whole before the map had a view: drawn again near the view
-  if (!region) return true;
-  const width = region.x1 - region.x0;
-  if (view.width / map.clientWidth > CASTLES_GONE !== region.castlesGone) return true;
-  if (view.width > width / 2 || view.width < width / 9) return true;
-  return view.x < region.x0 + view.width / 2 || view.x + view.width > region.x1 - view.width / 2 ||
-    view.y < region.y0 + view.height / 2 || view.y + view.height > region.y1 - view.height / 2;
-}
 // Tiles x, y (size across) near the drawn part, with room around for tall pictures and areas.
 function nearRegion(x: number, y: number, size: number, room = 16): boolean {
   if (!region) return true;
@@ -1074,6 +1052,7 @@ function allianceUnder(x: number, y: number, size: number, ignoreId = ''): strin
 // Where the map's units fall on the screen, worked out from its viewBox and its box, which is kept until the page
 // scrolls, resizes or is drawn again: asking the browser (getScreenCTM) on every move of the pointer made it lay out
 // the whole map each time (her, 18 Dec 03:47: lag).
+let followAsked = false;
 let mapBox: { map: SVGSVGElement; box: DOMRect } | null = null;
 function forgetMapBox(): void { mapBox = null; }
 window.addEventListener('scroll', forgetMapBox, true);
@@ -1255,44 +1234,50 @@ function workedLakes(items: PlacedElement[]) {
   lakesWorked = { key, lakeTiles, pieces, groups: lakesOf(pieces), puddles: shape.puddleTiles() };
   return lakesWorked;
 }
+// The map is drawn once (her, 19 Dec 00:45): every lake is one picture, a small one for the whole map and, for the lakes
+// seen up close, a sharp one over it (with the ice's cracks and light), made in workers so the page keeps answering.
+// A lake whose look changes, or that is locked, gets new pictures in place of the old ones (her, 19 Dec 00:03).
+const lakePlaceOf = (piece: { x: number; y: number; file: string }): LakePiecePlace => {
+  const [middleX, middleY] = at(piece.x + 0.5, piece.y + 0.5);
+  return { file: imageUrl(piece.file), left: middleX - HALF_WIDTH, top: middleY - HALF_HEIGHT, width: TILE_WIDTH, height: 1 };
+};
+// The lakes seen up close so far, by their first piece: their sharp pictures are made and kept.
+const sharpLakes = new Set<string>();
+const lakeKey = (group: { x: number; y: number }[]) => `${group[0].x},${group[0].y}`;
 function lakesMarkup(items: PlacedElement[]): string {
-  const { lakeTiles, groups: allGroups, puddles } = workedLakes(items);
-  const placeOf = (piece: { x: number; y: number; file: string }): LakePiecePlace => {
-    const [middleX, middleY] = at(piece.x + 0.5, piece.y + 0.5);
-    return { file: imageUrl(piece.file), left: middleX - HALF_WIDTH, top: middleY - HALF_HEIGHT, width: TILE_WIDTH, height: 1 };
-  };
-  // the cracks and light on the ice, made in the browser from each lake's shape (one picture per lake: pieces that
-  // touch, sides or corners); drawn once ready
-  // A locked lake kept whole is one picture, its pieces with the cracks over them (her, 18 Dec 05:33), once it is made;
-  // until then, and for any other lake, its pieces and a picture of its cracks.
-  const lockedWhole = new Set(items.filter(one => one.kind === 'lake' && one.shapeId).map(one => `${one.x},${one.y}`));
-  const asPicture = (one: { href: string; left: number; top: number; width: number; height: number }) =>
-    `<image href="${one.href}" x="${one.left.toFixed(3)}" y="${one.top.toFixed(3)}" width="${one.width.toFixed(3)}" height="${one.height.toFixed(3)}" preserveAspectRatio="none"/>`;
-  const shownWhole = new Set<string>();
-  // Only lakes on and around the screen are drawn; each worked out whole, so its picture stays the same as the map moves.
-  const near = (one: { x: number; y: number }) => nearRegion(one.x, one.y, 1, 3);
-  const groups = allGroups.filter(group => group.some(near));
-  // Far out every lake is one picture, made away from the page (a worker) so it never stops answering (her, 18 Dec
-  // 06:24); its pieces show until it is ready. A lake whose look changes, or that is locked, gets a new picture in
-  // place of the old one (her, 19 Dec 00:03).
-  const farOut = !region || region.castlesGone;
-  const cracks = groups.map(group => {
-    // a locked lake, or any lake far out: only its whole picture is made; its pieces show until it is ready
-    if (farOut || group.every(piece => lockedWhole.has(`${piece.x},${piece.y}`))) {
-      // far out a small picture is enough (a tile a few pixels wide): quick to make
-      const whole = LakeCracks.picture(group.map(placeOf), farOut ? 16 : 1, () => soonRedrawObstacles(), true);
-      if (whole) for (const piece of group) shownWhole.add(`${piece.x},${piece.y}`);
-      return whole ? asPicture(whole) : '';
-    }
-    const picture = LakeCracks.picture(group.map(placeOf), 1, () => soonRedrawObstacles());
-    return picture ? asPicture(picture) : '';
+  const { lakeTiles, groups, puddles } = workedLakes(items);
+  const asPicture = (one: { href: string; left: number; top: number; width: number; height: number }, className: string) =>
+    `<image class="${className}" href="${one.href}" x="${one.left.toFixed(3)}" y="${one.top.toFixed(3)}" width="${one.width.toFixed(3)}" height="${one.height.toFixed(3)}" preserveAspectRatio="none"/>`;
+  const pictures = groups.map(group => {
+    const places = group.map(lakePlaceOf);
+    const small = LakeCracks.picture(places, 16, () => soonRedrawObstacles(), true);
+    const sharp = sharpLakes.has(lakeKey(group)) ? LakeCracks.picture(places, 2, () => soonRedrawObstacles(), true) : null;
+    return (small ? asPicture(small, 'hm-lake-small') : '') + (sharp ? asPicture(sharp, 'hm-lake-sharp') : '');
   }).join('');
-  const lake = groups.flat().filter(piece => near(piece) && !shownWhole.has(`${piece.x},${piece.y}`)).map(placeOf)
-    .map(p => `<image href="${p.file}" x="${p.left.toFixed(3)}" y="${p.top.toFixed(3)}" width="${TILE_WIDTH}" height="1" preserveAspectRatio="none"/>`).join('') +
-    // Water too small for ice corners (1-3 tiles, a line one tile wide): the game's puddle on each tile, a shape
-    // players know from the first tile (her, 18 Dec 00:03: one tile made "a rectangle instead of a puddle").
-    cracks + puddlesMarkup(puddles.filter(near), lakeTiles);
+  // Water too small for ice corners (1-3 tiles, a line one tile wide): the game's puddle on each tile, a shape
+  // players know from the first tile (her, 18 Dec 00:03: one tile made "a rectangle instead of a puddle").
+  const lake = pictures + puddlesMarkup(puddles, lakeTiles);
   return lake ? `<g class="hm-obstacle hm-lake">${lake}</g>` : '';
+}
+// The lakes on the screen once it is close enough to see them sharp: their sharp pictures are asked for.
+let sharpTimer = 0;
+function askSharpLakes(map: SVGSVGElement): void {
+  window.clearTimeout(sharpTimer);
+  sharpTimer = window.setTimeout(() => {
+    const view = shownViewOf(map);
+    if (!view || !map.clientWidth || view.width / map.clientWidth > CASTLES_GONE || !lakesWorked) return;
+    let added = false;
+    for (const group of lakesWorked.groups) {
+      const key = lakeKey(group);
+      if (sharpLakes.has(key)) continue;
+      const places = group.map(lakePlaceOf);
+      const left = Math.min(...places.map(p => p.left)), right = Math.max(...places.map(p => p.left + p.width));
+      const top = Math.min(...places.map(p => p.top)), bottom = Math.max(...places.map(p => p.top + p.height));
+      if (right < view.x || left > view.x + view.width || bottom < view.y || top > view.y + view.height) continue;
+      sharpLakes.add(key); added = true;
+    }
+    if (added) redrawObstacles();
+  }, 250);
 }
 function mountainsMarkup(items: PlacedElement[]): string {
   const mountains = items.filter(one => one.kind === 'mountain' && nearRegion(one.x, one.y, 1, 3));
@@ -1751,10 +1736,12 @@ function watchClicks(): void {
   document.addEventListener('fullscreenchange', () => document.documentElement.classList.toggle('hm-full-screen', !!document.fullscreenElement));
   document.addEventListener('mapview', event => {
     const map = (event.target as Element | null)?.closest?.<SVGSVGElement>('.hive-page svg.hm-map');
-    if (map) {
-      showWhere(map); placeObjectBar(map);
-      if (!regionAsked && regionStale(map)) { regionAsked = true; requestAnimationFrame(() => { regionAsked = false; if (regionStale(map)) redraw(); }); }
-    }
+    if (!map) return;
+    askSharpLakes(map);
+    // the bar and the selected thing's buttons once a frame, after the map has moved, not once per step of a zoom
+    if (followAsked) return;
+    followAsked = true;
+    requestAnimationFrame(() => { followAsked = false; if (map.isConnected) { showWhere(map); placeObjectBar(map); } });
   }, true);
   document.addEventListener('contextmenu', event => {
     if ((event.target as Element | null)?.closest?.('.hive-page svg.hm-map, .hive-page .hm-rail, .hive-page .hm-strip') && cancel()) event.preventDefault();
@@ -2090,7 +2077,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   built = null;
   startLookIds();
   ruinsCount = 0;
-  region = regionNow();
+  region = null;
   hooks = given;
   shownCities = cities ?? [];
   watchClicks();
