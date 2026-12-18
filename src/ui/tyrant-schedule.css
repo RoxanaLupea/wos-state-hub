@@ -760,3 +760,14 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
    under the first (her, 18 Dec 14:27: no empty row between them). */
 .ts-facts .ts-fact img { margin-block: -0.5rem; }
 .ts-facts { row-gap: 0.25rem; }
+/* Champions' Eve (her, 18 Dec 14:31): How to get points as far from the chest lines as from what follows it; Alliance
+   Preparation Level as bold as the bonuses' name; the points line smaller and closer to the levels and the bar. */
+.ts-info .ts-facts { margin-bottom: 0.75rem; }
+.ts-info .ts-facts + .ts-points { margin-top: 0; }
+.ts-info .ts-facts + .ts-points > summary { margin-top: 0; }
+.ts-info .ts-levels-title { margin-top: 0.75rem; font-weight: 700; color: var(--text); }
+.ts-ladder > span { grid-template-rows: 1.25rem 0.875rem 1.75rem auto; }
+.ts-ladder::before { top: calc(1.25rem + 0.875rem + 0.875rem - 1px); }
+.ts-ladder small { font-size: 0.625rem; line-height: 1; }
+.ts-ladder .ts-ladder-gain { padding-top: calc(1.25rem + 0.875rem + 0.875rem + 0.375rem); }
+@media (max-width: 999.98px) { .ts-ladder small { font-size: 0.5625rem; } }

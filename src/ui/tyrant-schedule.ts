@@ -138,7 +138,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // points under each and what each gives, every bonus with its picture; the level reached lit (her, 12 Dec 07:19).
   // Each level shows only what it adds (her, 12 Dec 18:17: "we get plus 100, then a minus 10, then a plus 150, then ...
   // 20, then the 2 of them"); the totals are WoSTools' (a guide). Which level gives the first one she confirms this week.
-  const LEVELS = [['1', 'Start', '', ''], ['2', '50K', '+100%', ''], ['3', '100K', '', '−10%'], ['4', '150K', '+150%', ''],
+  const LEVELS = [['1', 'START', '', ''], ['2', '50K', '+100%', ''], ['3', '100K', '', '−10%'], ['4', '150K', '+150%', ''],
     ['5', '200K', '', '−20%'], ['6', '250K', '+200%', '−30%']];
   // What a level gives in all, for the level reached on the timeline (WoSTools).
   const LEVEL_TOTALS = [['', ''], ['+100%', ''], ['+100%', '−10%'], ['+150%', '−10%'], ['+150%', '−20%'], ['+200%', '−30%']];
@@ -377,7 +377,9 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const card = (title, body, extra = '') => `<section class="ts-phase ts-info ${extra}"><h3>${title}</h3>${body}</section>`;
   // The game's own explanation (Help Center, "What is Champions' Eve?"); what the levels give sits on the levels.
   const champions = card('Champions’ Eve',
-    (playing.length && !stillOpening.length ? '' : `<div class="ts-key">Open your Chief Chests only in ${stillOpening.length ? stillOpening.join(' or ') : joinWords}.</div>`) +
+    // CHIEF CHESTS and the alliances in capitals in the event's colour, as on the timeline (her, 18 Dec 14:31).
+    (playing.length && !stillOpening.length ? '' : `<div class="ts-key">Open your <b class="ts-chest-word">CHIEF CHESTS</b> only in ${stillOpening.length
+      ? stillOpening.map(tag => `<b class="ts-chest-word">${escapeText(tag)}</b>`).join(' or ') : joinWords}.</div>`) +
     '<div class="ts-facts">' +
     `<div class="ts-fact"><img src="${BASE}images/items/chief-chest.png" alt=""><span>A Chief Chest for every <b>20,000</b> Personal Preparation Points.</span></div>` +
     '<div class="ts-fact"><span class="ts-fact-pad"></span><span>Each chest you open adds Alliance Preparation Points to the alliance you are in. They stay there if you leave.</span></div>' +
