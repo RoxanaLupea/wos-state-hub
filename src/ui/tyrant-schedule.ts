@@ -154,7 +154,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
       GAINS[index].map(([file, amount]) => `<span><img src="${img(file)}" alt=""><b>${amount}</b></span>`).join('') + '</span>' : '')).join('') + '</div>' +
     // The two bonuses' name in the game (her, 18 Dec 14:21): Frostdragon Battlefield Alliance bonus.
     // The name on two rows, the two bonuses side by side beside it, each its picture and "Healing" over SPEED or COST (her, 18 Dec 14:46, A).
-    '<div class="ts-lv-key"><b class="ts-lv-key-name">Frostdragon Battlefield<br>Alliance bonus</b>' +
+    '<div class="ts-lv-key">' +
     '<span class="ts-lv-key-buff"><img src="' + img('healing-speed') + '" alt=""><span>Healing<br>SPEED</span></span>' +
     '<span class="ts-lv-key-buff"><img src="' + img('healing-cost') + '" alt=""><span>Healing<br>COST</span></span></div>';
   const LEVELS_TRACK = levelsTrack();
@@ -388,7 +388,9 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     '<div class="ts-facts">' +
     `<div class="ts-fact"><img src="${BASE}images/items/chief-chest.png" alt=""><span>A Chief Chest for every <b>20,000</b> Personal Preparation Points.</span></div>` +
     '<div class="ts-fact"><span class="ts-fact-pad"></span><span>Each chest you open adds Alliance Preparation Points to the alliance you are in. They stay there if you leave.</span></div>' +
-    '</div>' + POINTS_LIST + '<div class="ts-levels-title">Alliance Preparation Level</div>' + LEVELS_TRACK);
+    // Frostdragon Battlefield Alliance bonus in place of Alliance Preparation Level; How to get points at the bottom
+    // (her, 18 Dec 14:50).
+    '</div>' + '<div class="ts-levels-title">Frostdragon Battlefield Alliance bonus</div>' + LEVELS_TRACK + POINTS_LIST);
   // The game's Championship Prediction: the Tyrant and the trivia, one card; what they cost and pay drawn as on the
   // first version (three bets of 1K, right 10K, wrong 500; 1K for each right answer).
   const prediction = card('Championship Prediction',
