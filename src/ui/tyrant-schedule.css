@@ -899,3 +899,11 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-field-gives .ts-give-named b, .ts-field-gives .ts-give-named small { font-weight: 400; }
 /* The four Spires on the phone in two equal columns, so the second column lines up (her, 18 Dec 16:12). */
 @media (max-width: 999.98px) { .ts-field-gives:has(.ts-spire) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; } }
+/* A bonus's own level on its picture, as the game's badge at the picture's foot (her screenshot, 18 Dec). */
+.ts-ladder .ts-gain-pic { position: relative; display: inline-block; line-height: 0; }
+.ts-ladder i.ts-gain-lv { position: absolute; left: 50%; bottom: -0.3rem; transform: translateX(-50%); width: auto; height: auto; padding: 0.0625rem 0.25rem;
+  border-radius: 0.375rem; background: #4a6a9a; border: 1px solid rgba(255,255,255,0.55); color: #fff; font-style: normal; font-size: 0.5rem;
+  font-weight: 800; line-height: 1; white-space: nowrap; }
+.ts-ladder .ts-ladder-gain b { margin-top: 0.375rem; }
+@media (max-width: 999.98px) { .ts-ladder i.ts-gain-lv { font-size: 0.4375rem; padding: 0.0625rem 0.1875rem; } }
+@media (min-width: 1000px) { .ts-ladder i.ts-gain-lv { font-size: 0.5625rem; padding: 0.0625rem 0.25rem; } }
