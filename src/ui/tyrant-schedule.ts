@@ -417,7 +417,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     fieldRow(pic('capital'), 'Capital', 'The Chief with the longest occupation time becomes the Frostdragon Tyrant.') +
     fieldRow(pic(ourSpire), 'Spires', 'Open for 30 minutes every 30 minutes. The alliance with the longest hold gets the bonus for the next 30 minutes.',
       // Each Spire by its game name, white, and what it gives under it in the page's colour (her, 18 Dec 15:42-15:43).
-      SPIRE_BONUS.map(([spire, bonus]) => `<span class="ts-give ts-give-named">${pic(spire + '-spire')}<b>${spire[0].toUpperCase() + spire.slice(1)} Spire</b>` +
+      SPIRE_BONUS.map(([spire, bonus]) => `<span class="ts-give ts-give-named ts-spire">${pic(spire + '-spire')}<b>${spire[0].toUpperCase() + spire.slice(1)} Spire</b>` +
         `<small>+50% ${bonus}</small></span>`).join('')) +
     // Dragonite as one part with its sources, Escorts and Ores not repeated; no clock times, the timeline has them; no
     // Personal Points until every source's amount is known (her, 18 Dec 16:05-16:11). Her Dragonite picture is to come;
