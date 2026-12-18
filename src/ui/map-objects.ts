@@ -721,12 +721,14 @@ let lookPrefix = 'mo-area';
 // The ids of the map's masks and gradients start again with each build of the map, so a part drawn the same has the
 // same text and need not be put in again (hive-map patchPage); what is drawn between builds (the ghost under the
 // pointer) takes ids of its own.
-export function startLookIds(): void { lookCount = 0; lookPrefix = 'mo-area'; }
+export function startLookIds(): void { lookCount = 0; lookPrefix = 'mo-area'; sharedStops = new Set(); }
 export function withOwnLookIds<T>(prefix: string, draw: () => T): T {
-  const [count, before] = [lookCount, lookPrefix];
-  lookCount = 0; lookPrefix = prefix;
-  try { return draw(); } finally { lookCount = count; lookPrefix = before; }
+  const [count, before, stops] = [lookCount, lookPrefix, sharedStops];
+  lookCount = 0; lookPrefix = prefix; sharedStops = new Set();
+  try { return draw(); } finally { lookCount = count; lookPrefix = before; sharedStops = stops; }
 }
+// A facility glow's colour stops, written once per colour in each drawing and shared by every glow of that colour.
+let sharedStops = new Set<string>();
 
 // A diamond scaled about its own middle, and one moved inwards by a distance (map units) on every side.
 function scaledDiamond(x: number, y: number, size: number, scale: number): string {
@@ -981,12 +983,16 @@ export class AreaLook {
       const [r, g, b] = [1, 3, 5].map(i => parseInt(colour.slice(i, i + 2), 16) || 0).map(one => Math.round(one + (255 - one) * light));
       return `rgb(${r}, ${g}, ${b})`;
     };
-    const stops = Array.from({ length: 13 }, (_, i) => {
+    const stopsId = `${lookPrefix}-glow-${colour.replace(/[^0-9a-zA-Z]/g, '')}`;
+    const stops = sharedStops.has(stopsId) ? '' : Array.from({ length: 13 }, (_, i) => {
       const inTiles = depth * i / 12, white = lip(inTiles), alpha = strength(inTiles);
       // the pale lip over the colour: the two laid one on the other
       const opacity = 1 - (1 - alpha) * (1 - white), light = opacity ? white / opacity : 0;
       return `<stop offset="${(i / 12).toFixed(3)}" stop-color="${mix(light)}" stop-opacity="${opacity.toFixed(3)}"/>`;
     }).join('');
+    // the stops once, in a gradient of their own the four sides point to
+    const shared = stops ? `<linearGradient id="${stopsId}">${stops}</linearGradient>` : '';
+    sharedStops.add(stopsId);
     // at() as a matrix: the gradient is given in tiles
     const matrix = `matrix(${TILE_WIDTH / 2} -0.5 ${-TILE_WIDTH / 2} -0.5 0 0)`;
     const x1 = x0 + size, y1 = y0 + size;
@@ -996,8 +1002,8 @@ export class AreaLook {
       [[[x1, y0], [x1, y1], [x1 - depth, y1 - depth], [x1 - depth, y0 + depth]], [x1, 0, x1 - depth, 0]],
       [[[x1, y1], [x0, y1], [x0 + depth, y1 - depth], [x1 - depth, y1 - depth]], [0, y1, 0, y1 - depth]],
       [[[x0, y1], [x0, y0], [x0 + depth, y0 + depth], [x0 + depth, y1 - depth]], [x0, 0, x0 + depth, 0]]];
-    return sides.map(([corners, [ax, ay, bx, by]], i) =>
-      `<linearGradient id="${id}-${i}" gradientUnits="userSpaceOnUse" gradientTransform="${matrix}" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}">${stops}</linearGradient>` +
+    return shared + sides.map(([corners, [ax, ay, bx, by]], i) =>
+      `<linearGradient id="${id}-${i}" href="#${stopsId}" gradientUnits="userSpaceOnUse" gradientTransform="${matrix}" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}"/>` +
       `<path d="M${corners.map(([x, y]) => point(x, y)).join('L')}Z" fill="url(#${id}-${i})"/>`).join('');
   }
 

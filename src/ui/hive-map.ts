@@ -374,6 +374,39 @@ function buildObjects(items: PlacedElement[], cities: MapCity[]) {
   return { placedObjects, cityObjects, grid: new MapGrid(placedObjects.map(one => one.object)) };
 }
 let keptCities: MapCity[] | null = null;
+let regionAsked = false;
+// The part of the map drawn (her, 18 Dec 04:38): the screen and a screen around it on every side, so moving and zooming
+// lay out only what is near; drawn again when the view nears its edge or the zoom changes a lot. Zoomed out past a tile
+// of about 50 phone pixels the players' castles are not drawn at all (her, 18 Dec 04:42-04:48).
+interface Region { x0: number; y0: number; x1: number; y1: number; castlesGone: boolean; key: string }
+let region: Region | null = null;
+function regionNow(): Region | null {
+  const map = document.querySelector<SVGSVGElement>('.hive-page svg.hm-map');
+  const view = map ? shownViewOf(map) : null;
+  if (!map || !view || !map.clientWidth) return null;
+  const castlesGone = view.width / map.clientWidth > CASTLES_GONE;
+  const r = { x0: view.x - view.width, y0: view.y - view.height, x1: view.x + 2 * view.width, y1: view.y + 2 * view.height };
+  return { ...r, castlesGone, key: `${r.x0.toFixed(1)},${r.y0.toFixed(1)},${r.x1.toFixed(1)},${r.y1.toFixed(1)},${castlesGone}` };
+}
+// Whether the map's view has moved far enough from the drawn part to draw it again.
+function regionStale(map: SVGSVGElement): boolean {
+  const view = shownViewOf(map);
+  if (!view || !map.clientWidth) return false;
+  // drawn whole before the map had a view: drawn again near the view
+  if (!region) return true;
+  const width = region.x1 - region.x0;
+  if (view.width / map.clientWidth > CASTLES_GONE !== region.castlesGone) return true;
+  if (view.width > width / 2 || view.width < width / 9) return true;
+  return view.x < region.x0 + view.width / 2 || view.x + view.width > region.x1 - view.width / 2 ||
+    view.y < region.y0 + view.height / 2 || view.y + view.height > region.y1 - view.height / 2;
+}
+// Tiles x, y (size across) near the drawn part, with room around for tall pictures and areas.
+function nearRegion(x: number, y: number, size: number, room = 16): boolean {
+  if (!region) return true;
+  const left = (x - y - size - room) * HALF_WIDTH, right = (x + size - y + room) * HALF_WIDTH;
+  const top = -(x + y + 2 * size + room) * HALF_HEIGHT, bottom = -(x + y - room) * HALF_HEIGHT;
+  return right >= region.x0 && left <= region.x1 && bottom >= region.y0 && top <= region.y1;
+}
 function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
   // what the objects are built from: every placed item, the cities, the alliances and their tags
   const key = items.map(one => `${one.id}|${one.kind}|${one.x}|${one.y}|${one.allianceId}|${one.createdAt}|${one.locked}`).join(';') +
@@ -383,14 +416,17 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
     keptCities = cities;
     kept = { key, layers: new Map() };
   }
-  const { placedObjects, cityObjects, grid } = keptObjects;
+  const { grid } = keptObjects;
+  const placedObjects = keptObjects.placedObjects.filter(one => one.id === selectedId || nearRegion(one.object.x, one.object.y, one.object.size));
+  const cityObjects = region?.castlesGone ? keptObjects.cityObjects.filter(one => one.id === selectedCity)
+    : keptObjects.cityObjects.filter(one => one.id === selectedCity || nearRegion(one.object.x, one.object.y, one.object.size, 4));
   const selected = placedObjects.find(one => one.id === selectedId)?.object ?? cityObjects.find(one => one.id === selectedCity)?.object;
   const stateOf = (object: MapObject): State => object === selected ? 'selected' : 'onMap';
   // Zoomed in and zoomed out are drawn once each; the map shows the one for how close it is (CSS: .close-view).
   // Territory (one shape per alliance) or Squares (each banner's and HQ's own square), at any zoom (her, 16 Dec 16:44).
   // kept per selection: the selected object's area and territory are drawn differently
   const layer = (zoom: 'near' | 'far', name: string = zoom, eachSquare = false) => {
-    const layerKey = `${name}|${selectedId}|${selectedCity}`;
+    const layerKey = `${name}|${selectedId}|${selectedCity}|${region?.key ?? ''}`;
     let markup = kept!.layers.get(layerKey);
     if (markup === undefined) {
       // ids of its own, so a kept layer never shares one with what is drawn after it
@@ -439,7 +475,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
     placedObjects.filter(one => FORT_COUNTS[one.object.kind]).map(one => landmarkName(one.object.x, one.object.y, one.object.size, FORT_RUINS_TIMES, one.object.label()?.[0] ?? '', one.object.kind.startsWith('fortress') ? FORTRESS_LOOK : 1)).join('') + '</g>';
   const labels = landmarkNames + '<g class="hm-city-names">' + placedObjects.filter(one => !(one.object instanceof NoPorting) && !FORT_COUNTS[one.object.kind]).map(nameUnder).join('') + '</g>' +
     '<g class="hm-facility-names">' + placedObjects.filter(one => one.object instanceof NoPorting).map(nameUnder).join('') + '</g>';
-  return [layer('near'), layer('far'), layer('far', 'squares', true), `<g class="hm-obstacles">${obstaclesMarkup(items)}</g>`, `<g class="hm-not-needed">${notNeededMarks}</g>`,
+  return [layer('near'), layer('far'), layer('far', 'squares', true), `<g class="hm-obstacles">${obstaclesMarkup(items.filter(one => !isObstacle(one.kind) || nearRegion(one.x, one.y, 1, 3)))}</g>`, `<g class="hm-not-needed">${notNeededMarks}</g>`,
     '<g class="hm-hover-mark"></g>', `<g class="hm-selected-mark">${mark}</g>`, `<g class="hm-others">${othersMarkup()}</g>`, pictures, labels];
 }
 
@@ -561,7 +597,7 @@ function redraw(): void {
 function redrawObstacles(): void {
   const group = mapOf()?.querySelector<SVGGElement>('.hm-obstacles');
   if (!group) { redraw(); return; }
-  group.innerHTML = obstaclesMarkup((placed ?? []).filter(inThisView));
+  group.innerHTML = obstaclesMarkup((placed ?? []).filter(inThisView).filter(one => !isObstacle(one.kind) || nearRegion(one.x, one.y, 1, 3)));
   forgetShownPart('hm-obstacles');
 }
 const ON_TOP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">' +
@@ -1563,7 +1599,10 @@ function watchClicks(): void {
   document.addEventListener('fullscreenchange', () => document.documentElement.classList.toggle('hm-full-screen', !!document.fullscreenElement));
   document.addEventListener('mapview', event => {
     const map = (event.target as Element | null)?.closest?.<SVGSVGElement>('.hive-page svg.hm-map');
-    if (map) { showWhere(map); placeObjectBar(map); showZoom(map); }
+    if (map) {
+      showWhere(map); placeObjectBar(map); showZoom(map);
+      if (!regionAsked && regionStale(map)) { regionAsked = true; requestAnimationFrame(() => { regionAsked = false; if (regionStale(map)) redraw(); }); }
+    }
   }, true);
   document.addEventListener('contextmenu', event => {
     if ((event.target as Element | null)?.closest?.('.hive-page svg.hm-map, .hive-page .hm-rail, .hive-page .hm-strip') && cancel()) event.preventDefault();
@@ -1868,6 +1907,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   built = null;
   startLookIds();
   ruinsCount = 0;
+  region = regionNow();
   hooks = given;
   shownCities = cities ?? [];
   watchClicks();
@@ -1903,7 +1943,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   // City names: shown once the map is close enough to read them (her, 16:08), our family's in blue.
   const allies = new Set(given.allyTags);
   const sorted = [...cities].sort((a, b) => (b.x + b.y) - (a.x + a.y));
-  const cityNames = '<g class="hm-city-names">' + sorted.map(city => {
+  const cityNames = '<g class="hm-city-names">' + sorted.filter(city => !region?.castlesGone && nearRegion(city.x, city.y, 2, 4)).map(city => {
     const [middleX, middleY] = at(city.x + 1, city.y + 1);
     return `<text class="hm-city-name${allies.has(city.tag) ? ' ally' : ''}" x="${middleX.toFixed(2)}" y="${(middleY + 0.2).toFixed(2)}">${escapeForPage(city.name)}</text>`;
   }).join('') + '</g>';
