@@ -26,9 +26,10 @@ self.addEventListener('fetch', event => {
   if (url.pathname.startsWith('/preview/') || url.pathname === '/preview') return;
 
   if (request.mode === 'navigate') {
-    // The page: fresh from the network, the kept copy only when offline.
+    // The page: fresh from the network, the kept copy only when offline. 'no-cache' asks GitHub every time whether it
+    // changed, so a release shows at the next reload instead of after the browser's own 10 minutes (18 Dec).
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-cache' })
         .then(response => {
           const copy = response.clone();
           caches.open(CACHE).then(cache => cache.put('/', copy));
