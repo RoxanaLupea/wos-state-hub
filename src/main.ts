@@ -154,6 +154,25 @@ import { watchInstall, installOffered, installApp } from './app-install.ts';
 // reloaded page back where it was (the site places every scroll itself).
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
+
+// On the Hive map grey means a facility no alliance holds (her, 18 Dec 05:00), so an alliance without its own colour,
+// or with a grey one, takes a colour no other alliance has, in the site's alliance order.
+const FREE_MAP_COLOURS = ['#4FB86A', '#E8C547', '#2BB5A8', '#9BCB3C', '#B07A4A', '#E07BC4', '#6E8B3D', '#C9A227', '#5FA8A0', '#A86CC1'];
+function isGrey(hex: string): boolean {
+  const parts = hex.match(/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+  if (!parts) return false;
+  const [red, green, blue] = parts.slice(1).map(part => parseInt(part, 16));
+  return Math.max(red, green, blue) - Math.min(red, green, blue) < 24;
+}
+function mapColourOf(alliance: Alliance): string {
+  const own = alliance.accentColor || alliance.baseColor;
+  if (own && !isGrey(own)) return own;
+  const taken = new Set(alliances.flatMap(one => [one.baseColor, one.accentColor]).filter((one): one is string => !!one).map(one => one.toUpperCase()));
+  const free = FREE_MAP_COLOURS.filter(one => !taken.has(one.toUpperCase()));
+  const without = inAllianceOrder(alliances).filter(one => { const colour = one.accentColor || one.baseColor; return !colour || isGrey(colour); });
+  return free[without.findIndex(one => one.id === alliance.id) % Math.max(free.length, 1)] ?? '#8C96A8';
+}
+
 const STATE_NUMBER = '1458';
 // The season the first written-down battle day belongs to, so later seasons can be
 // counted forward from it.
@@ -2598,7 +2617,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
     const ourTag = allianceById(viewedAllianceId() ?? '')?.tag ?? '';
     const colourOf = (tag: string) => {
       const alliance = alliances.find(one => one.tag === tag) ?? alliances.find(one => one.tag.toUpperCase() === tag.toUpperCase());
-      return alliance?.accentColor || alliance?.baseColor || '#8C96A8';
+      return alliance ? mapColourOf(alliance) : '#8C96A8';
     };
     // Who may place an item: admins and alliance leaders; an alliance's items its own leaders or those of its main
     // alliance (an academy, a connected alliance), as the database allows (supabase/map-elements.sql).
@@ -2610,7 +2629,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
     };
     const allianceColour = (allianceId: string) => {
       const alliance = allianceById(allianceId);
-      return alliance?.accentColor || alliance?.baseColor || '#8C96A8';
+      return alliance ? mapColourOf(alliance) : '#8C96A8';
     };
     const family = allianceFamilyOf(viewedAllianceId());
     const allyTags = alliances.filter(one => family.includes(one.id) || (!!one.connectedToId && family.includes(one.connectedToId))).map(one => one.tag);
