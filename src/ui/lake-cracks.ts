@@ -100,20 +100,21 @@ export class LakeCracks {
   private static made = new Map<string, string>();      // lake (its pieces and places) -> the finished picture
 
   // The picture for these pieces if it is ready; otherwise null, and it starts being made (then `whenReady` runs).
-  static picture(places: LakePiecePlace[], unitsPerTile: number, whenReady: () => void): { href: string; left: number; top: number; width: number; height: number } | null {
+  // Whole: the pieces too, under the cracks, so a locked lake is one picture (her, 18 Dec 05:33).
+  static picture(places: LakePiecePlace[], unitsPerTile: number, whenReady: () => void, whole = false): { href: string; left: number; top: number; width: number; height: number } | null {
     if (!places.length) return null;
     const left = Math.min(...places.map(p => p.left)), top = Math.min(...places.map(p => p.top));
     const right = Math.max(...places.map(p => p.left + p.width)), bottom = Math.max(...places.map(p => p.top + p.height));
-    const key = places.map(p => `${p.file}@${p.left.toFixed(3)},${p.top.toFixed(3)}`).sort().join('|');
+    const key = (whole ? 'whole|' : '') + places.map(p => `${p.file}@${p.left.toFixed(3)},${p.top.toFixed(3)}`).sort().join('|');
     const href = LakeCracks.made.get(key);
     const box = { left, top, width: right - left, height: bottom - top };
     if (href !== undefined) return href ? { href, ...box } : null;
     LakeCracks.made.set(key, '');                         // being made
-    LakeCracks.make(places, box, unitsPerTile).then(url => { LakeCracks.made.set(key, url); whenReady(); }).catch(() => undefined);
+    LakeCracks.make(places, box, unitsPerTile, whole).then(url => { LakeCracks.made.set(key, url); whenReady(); }).catch(() => undefined);
     return null;
   }
 
-  private static async make(places: LakePiecePlace[], box: { left: number; top: number; width: number; height: number }, unitsPerTile: number): Promise<string> {
+  private static async make(places: LakePiecePlace[], box: { left: number; top: number; width: number; height: number }, unitsPerTile: number, whole: boolean): Promise<string> {
     const perUnit = DRAW_PER_TILE / unitsPerTile;
     const w = Math.ceil(box.width * perUnit), h = Math.ceil(box.height * perUnit);
     const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
@@ -137,7 +138,7 @@ export class LakeCracks {
       const r = Math.min(Math.max(half[i] * 2.9, 290 * K), 1000 * K) * 0.85;
       if (seeds.every(([sx, sy]) => (sx - x) ** 2 + (sy - y) ** 2 > r * r)) seeds.push([x, y]);
     }
-    if (!seeds.length) return '';
+    if (!seeds.length) return whole ? canvas.toDataURL('image/png') : '';
     const kinkX = coarseNoise(w, h, 70 * K, random), kinkY = coarseNoise(w, h, 70 * K, random);
     const plate = new Int32Array(w * h).fill(-1);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
@@ -186,7 +187,11 @@ export class LakeCracks {
       // never outside the pieces themselves: the picture is cut to their exact outline
       o[i * 4 + 3] = Math.round(255 * inside * (pixels[i * 4 + 3] / 255));
     }
-    pen.putImageData(out, 0, 0);
+    if (!whole) { pen.putImageData(out, 0, 0); return canvas.toDataURL('image/png'); }
+    // the cracks laid over the pieces still drawn on the canvas
+    const cracks = document.createElement('canvas'); cracks.width = w; cracks.height = h;
+    cracks.getContext('2d')!.putImageData(out, 0, 0);
+    pen.drawImage(cracks, 0, 0);
     return canvas.toDataURL('image/png');
   }
 }

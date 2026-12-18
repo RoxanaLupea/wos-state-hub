@@ -140,6 +140,27 @@ async function rpc(name, args) {
     if (String(args.nickname ?? '').trim()) tables.player_nicknames.push({ player_id: args.player_number, nickname: String(args.nickname).trim() });
     return { data: null, error: null };
   }
+  // Locked lakes and mountains kept whole, as supabase/map-shapes.sql does.
+  if (name === 'lock_shape') {
+    const rows = (tables.map_elements ?? []).filter(one => args.ids.includes(one.id));
+    const joined = (tables.map_shapes ?? []).filter(one => (args.joined ?? []).includes(one.id));
+    const tiles = [...rows.map(one => one.x * 1200 + one.y), ...joined.flatMap(one => one.tiles)];
+    tables.map_shapes = [...(tables.map_shapes ?? []).filter(one => !joined.includes(one)),
+      { id: 'shape-' + Math.random().toString(36).slice(2), state_number: args.state, kind: args.shape_kind, tiles, locked_at: new Date().toISOString() }];
+    tables.map_elements = (tables.map_elements ?? []).filter(one => !args.ids.includes(one.id));
+    (window.__standInWrites = window.__standInWrites ?? []).push('rpc lock_shape ' + tiles.length);
+    return { data: null, error: null };
+  }
+  if (name === 'unlock_shape') {
+    const shape = (tables.map_shapes ?? []).find(one => one.id === args.shape);
+    if (shape) {
+      tables.map_shapes = tables.map_shapes.filter(one => one !== shape);
+      tables.map_elements = [...(tables.map_elements ?? []), ...shape.tiles.map(tile => ({ id: 'row-' + Math.random().toString(36).slice(2),
+        state_number: shape.state_number, map: 'both', kind: shape.kind, x: Math.floor(tile / 1200), y: tile % 1200, alliance_id: null, locked: false, created_at: new Date().toISOString() }))];
+    }
+    (window.__standInWrites = window.__standInWrites ?? []).push('rpc unlock_shape');
+    return { data: null, error: null };
+  }
   if (name === 'battle_attendance') return { data: tables.battle_attendance_rows ?? [], error: null };
   if (name === 'look_up_game_account') {
     const row = players.find(one => one.player_id === args.player_number);

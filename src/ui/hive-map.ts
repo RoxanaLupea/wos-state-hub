@@ -19,7 +19,7 @@ const OPENING_TILE_PIXELS = 76;
 import { imageUrl } from './event-icon.ts';
 import { type Corner, readLakeCorners, addLakeCorners, removeLakeCorners } from '../data/lake-corners.ts';
 import { readLakePieces, saveLakePieces, removeLakePiece } from '../data/lake-pieces.ts';
-import { type PlacedElement, type MapSelection, shareMapSelections, watchMapElements, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt, setMapElementsLocked, askToUnlock } from '../data/map-elements.ts';
+import { type PlacedElement, type MapSelection, shareMapSelections, watchMapElements, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt, setMapElementsLocked, askToUnlock, lockShape, unlockShape } from '../data/map-elements.ts';
 
 export interface MapCity { id: string; name: string; tag: string; x: number; y: number }
 
@@ -90,8 +90,9 @@ const mayMove = (item: { kind: string; allianceId: string | null; locked?: boole
 // A lake or a mountain locks whole: every tile of its kind joined to it by a side (her, 18 Dec 01:22).
 const isResource = (kind: string) => categories().find(one => one.id === 'resources')?.options.some(option => option.kind === baseKind(kind)) ?? false;
 const isLockable = (kind: string) => kind === 'lake' || kind === 'mountain' || isFacility(kind) || isFixed(kind) || isResource(kind);
-// Keepers and admins are never stopped by a lock; anyone else is.
-const stoppedByLock = (item: { locked?: boolean }) => !!item.locked && !hooks?.isMapKeeper && !hooks?.isAdmin;
+// Keepers and admins are never stopped by a lock; anyone else is. A lake or mountain kept whole has no row per tile to
+// change: it is unlocked first.
+const stoppedByLock = (item: { locked?: boolean; shapeId?: string }) => !!item.shapeId || (!!item.locked && !hooks?.isMapKeeper && !hooks?.isAdmin);
 function lockGroupOf(item: PlacedElement): PlacedElement[] {
   if (item.kind !== 'lake' && item.kind !== 'mountain') return [item];
   const byTile = new Map((placed ?? []).filter(one => one.kind === item.kind).map(one => [`${one.x},${one.y}`, one] as [string, PlacedElement]));
@@ -475,7 +476,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
     placedObjects.filter(one => FORT_COUNTS[one.object.kind]).map(one => landmarkName(one.object.x, one.object.y, one.object.size, FORT_RUINS_TIMES, one.object.label()?.[0] ?? '', one.object.kind.startsWith('fortress') ? FORTRESS_LOOK : 1)).join('') + '</g>';
   const labels = landmarkNames + '<g class="hm-city-names">' + placedObjects.filter(one => !(one.object instanceof NoPorting) && !FORT_COUNTS[one.object.kind]).map(nameUnder).join('') + '</g>' +
     '<g class="hm-facility-names">' + placedObjects.filter(one => one.object instanceof NoPorting).map(nameUnder).join('') + '</g>';
-  return [layer('near'), layer('far'), layer('far', 'squares', true), `<g class="hm-obstacles">${obstaclesMarkup(items.filter(one => !isObstacle(one.kind) || nearRegion(one.x, one.y, 1, 3)))}</g>`, `<g class="hm-not-needed">${notNeededMarks}</g>`,
+  return [layer('near'), layer('far'), layer('far', 'squares', true), `<g class="hm-obstacles">${obstaclesMarkup(items)}</g>`, `<g class="hm-not-needed">${notNeededMarks}</g>`,
     '<g class="hm-hover-mark"></g>', `<g class="hm-selected-mark">${mark}</g>`, `<g class="hm-others">${othersMarkup()}</g>`, pictures, labels];
 }
 
@@ -597,7 +598,7 @@ function redraw(): void {
 function redrawObstacles(): void {
   const group = mapOf()?.querySelector<SVGGElement>('.hm-obstacles');
   if (!group) { redraw(); return; }
-  group.innerHTML = obstaclesMarkup((placed ?? []).filter(inThisView).filter(one => !isObstacle(one.kind) || nearRegion(one.x, one.y, 1, 3)));
+  group.innerHTML = obstaclesMarkup((placed ?? []).filter(inThisView));
   forgetShownPart('hm-obstacles');
 }
 const ON_TOP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">' +
@@ -1137,13 +1138,29 @@ function obstaclesMarkup(items: PlacedElement[]): string {
   };
   // the cracks and light on the ice, made in the browser from each lake's shape (one picture per lake: pieces that
   // touch, sides or corners); drawn once ready
-  const cracks = lakesOf(pieces).map(group => LakeCracks.picture(group.map(placeOf), 1, () => redrawObstacles())).filter(one => one !== null)
-    .map(one => `<image href="${one!.href}" x="${one!.left.toFixed(3)}" y="${one!.top.toFixed(3)}" width="${one!.width.toFixed(3)}" height="${one!.height.toFixed(3)}" preserveAspectRatio="none"/>`).join('');
-  const lake = pieces.map(placeOf).map(p => `<image href="${p.file}" x="${p.left.toFixed(3)}" y="${p.top.toFixed(3)}" width="${TILE_WIDTH}" height="1" preserveAspectRatio="none"/>`).join('') +
+  // A locked lake kept whole is one picture, its pieces with the cracks over them (her, 18 Dec 05:33), once it is made;
+  // until then, and for any other lake, its pieces and a picture of its cracks.
+  const lockedWhole = new Set(items.filter(one => one.kind === 'lake' && one.shapeId).map(one => `${one.x},${one.y}`));
+  const asPicture = (one: { href: string; left: number; top: number; width: number; height: number }) =>
+    `<image href="${one.href}" x="${one.left.toFixed(3)}" y="${one.top.toFixed(3)}" width="${one.width.toFixed(3)}" height="${one.height.toFixed(3)}" preserveAspectRatio="none"/>`;
+  const shownWhole = new Set<string>();
+  // Only lakes on and around the screen are drawn; each worked out whole, so its picture stays the same as the map moves.
+  const near = (one: { x: number; y: number }) => nearRegion(one.x, one.y, 1, 3);
+  const groups = lakesOf(pieces).filter(group => group.some(near));
+  const cracks = groups.map(group => {
+    if (group.every(piece => lockedWhole.has(`${piece.x},${piece.y}`))) {
+      const whole = LakeCracks.picture(group.map(placeOf), 1, () => redrawObstacles(), true);
+      if (whole) { for (const piece of group) shownWhole.add(`${piece.x},${piece.y}`); return asPicture(whole); }
+    }
+    const picture = LakeCracks.picture(group.map(placeOf), 1, () => redrawObstacles());
+    return picture ? asPicture(picture) : '';
+  }).join('');
+  const lake = groups.flat().filter(piece => near(piece) && !shownWhole.has(`${piece.x},${piece.y}`)).map(placeOf)
+    .map(p => `<image href="${p.file}" x="${p.left.toFixed(3)}" y="${p.top.toFixed(3)}" width="${TILE_WIDTH}" height="1" preserveAspectRatio="none"/>`).join('') +
     // Water too small for ice corners (1-3 tiles, a line one tile wide): the game's puddle on each tile, a shape
     // players know from the first tile (her, 18 Dec 00:03: one tile made "a rectangle instead of a puddle").
-    cracks + puddlesMarkup(shape.puddleTiles(), lakeTiles);
-  const mountains = items.filter(one => one.kind === 'mountain');
+    cracks + puddlesMarkup(shape.puddleTiles().filter(near), lakeTiles);
+  const mountains = items.filter(one => one.kind === 'mountain' && near(one));
   const mountainPath = mountains.map(one => `M${corners(one.x, one.y, 1)}Z`).join(' ');
   return (lake ? `<g class="hm-obstacle hm-lake">${lake}</g>` : '') +
     (mountains.length ? `<g class="hm-obstacle hm-mountain" filter="url(#hm-ragged-small)"><path d="${mountainPath}" fill="#8C90A6" stroke="#8C90A6" stroke-width="0.06"/></g>` : '');
@@ -1759,7 +1776,14 @@ function watchClicks(): void {
       // shown at once, put back if the database refuses
       for (const one of group) one.locked = locked;
       redraw();
-      setMapElementsLocked(group.map(one => one.id), locked).then(() => { problem = ''; }).catch(error => {
+      // A lake or mountain is kept whole once locked, one row (supabase/map-shapes.sql); unlocked, row by row again.
+      const whole = item.kind === 'lake' || item.kind === 'mountain';
+      const rows = group.filter(one => !one.shapeId).map(one => one.id);
+      const shapes = Array.from(new Set(group.map(one => one.shapeId).filter((one): one is string => !!one)));
+      const saving = !whole ? setMapElementsLocked(group.map(one => one.id), locked)
+        : locked ? lockShape(hooks.stateNumber, item.kind, rows, shapes)
+        : Promise.all(shapes.map(unlockShape)).then(() => setMapElementsLocked(rows, false));
+      saving.then(() => { problem = ''; if (whole) return reloadPlaced(); }).catch(error => {
         for (const one of group) one.locked = !locked;
         problem = `Not saved: ${(error as Error).message}`;
       }).finally(() => redraw());
@@ -1830,6 +1854,17 @@ function mostPlayers(everyone: number[][], candidates: number[][], width: number
 // whole map. A row already held (one's own change, already shown) changes nothing.
 let liveStateNumber = 0;
 let lakesTimer = 0;
+let shapesTimer = 0;
+// Everything on the map read again (a shape locked or unlocked changes many rows at once); the selection follows its
+// tile when the item's id changed with it.
+async function reloadPlaced(): Promise<void> {
+  if (!hooks) return;
+  const was = placed?.find(one => one.id === selectedId);
+  const rows = await readMapElements(hooks.stateNumber);
+  placed = rows;
+  if (was && !rows.some(one => one.id === selectedId)) selectedId = rows.find(one => one.x === was.x && one.y === was.y && one.kind === was.kind)?.id ?? '';
+  redraw();
+}
 function watchLive(stateNumber: number): void {
   if (liveStateNumber === stateNumber) return;
   liveStateNumber = stateNumber;
@@ -1850,6 +1885,8 @@ function watchLive(stateNumber: number): void {
       if (selectedId === id) selectedId = '';
       after(gone.kind);
     },
+    // a lake or mountain locked or unlocked whole: its rows come and go together, read once they have settled
+    shapes: () => { window.clearTimeout(shapesTimer); shapesTimer = window.setTimeout(() => void reloadPlaced(), 150); },
     // several rows change together: read once they have settled
     lakes: () => {
       window.clearTimeout(lakesTimer);
