@@ -415,9 +415,11 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const battlefield = card('Battlefield', '<div class="ts-field">' +
     fieldRow(pic('capital'), 'Capital', 'Contested from 12:00 to 17:00 UTC. The Chief with the longest occupation time becomes the Frostdragon Tyrant.') +
     fieldRow(pic(ourSpire), 'Spires', 'Open every 30 minutes, for 30 minutes, from 12:00 UTC. The alliance with the longest hold gets the bonus for the next 30 minutes.',
-      SPIRE_BONUS.map(([spire, bonus]) => gives('+50%', bonus, pic(spire + '-spire'))).join('')) +
+      // Each Spire by its game name, white, and what it gives under it in the page's colour (her, 18 Dec 15:42-15:43).
+      SPIRE_BONUS.map(([spire, bonus]) => `<span class="ts-give ts-give-named">${pic(spire + '-spire')}<b>${spire[0].toUpperCase() + spire.slice(1)} Spire</b>` +
+        `<small>+50% ${bonus}</small></span>`).join('')) +
     fieldRow(pic('frostdragon-escort'), 'Escorts', 'Appear in the Border Region every 30 minutes from 12:00 UTC.',
-      gives('300', '', pic('dragonite-ore-large')) + givesPoints('30,000')) +
+      gives('300', 'Dragonite', pic('dragonite-ore-large')) + givesPoints('30,000')) +
     fieldRow(pic('dragonite-ore-large'), 'Dragonite Ores', 'Appear in the Border Region every 30 minutes from 12:15 UTC.',
       gives('600', 'Lv. 1', pic('dragonite-ore-small')) + gives('1,200', 'Lv. 2', pic('dragonite-ore-large'))) + '</div>');
   // Rearmament: the infirmary rule from her rules screenshots and the two bonuses, as on the timeline.
