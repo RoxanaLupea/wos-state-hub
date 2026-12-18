@@ -62,6 +62,27 @@ export async function setMapElementsLocked(ids: string[], locked: boolean): Prom
   if (error) throw new Error(error.message);
 }
 
+// Unlocks what a request names (an approved request): a lake or mountain whole, as it was locked; anything else, the
+// item at that tile.
+export async function unlockThingAt(stateNumber: number, thing: { x: number; y: number; kind: string }): Promise<void> {
+  const items = await readMapElements(stateNumber);
+  const start = items.find(one => one.x === thing.x && one.y === thing.y && one.kind.split(':')[0] === thing.kind);
+  if (!start) return;
+  const group = new Map([[`${start.x},${start.y}`, start]]);
+  if (start.kind === 'lake' || start.kind === 'mountain') {
+    const byTile = new Map(items.filter(one => one.kind === start.kind).map(one => [`${one.x},${one.y}`, one] as [string, PlacedElement]));
+    const todo = [start];
+    while (todo.length) {
+      const one = todo.pop()!;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const key = `${one.x + dx},${one.y + dy}`, next = byTile.get(key);
+        if (next && !group.has(key)) { group.set(key, next); todo.push(next); }
+      }
+    }
+  }
+  await setMapElementsLocked(Array.from(group.values()).map(one => one.id), false);
+}
+
 // Asking a map keeper to unlock a locked thing, given by one of its tiles (supabase/map-locks.sql).
 export interface UnlockRequest { id: string; x: number; y: number; kind: string; askedBy: string; askedAt: string; answer: string | null; }
 export async function askToUnlock(stateNumber: number, thing: { x: number; y: number; kind: string }): Promise<void> {

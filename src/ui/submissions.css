@@ -9,6 +9,11 @@
 .sub-status.open { color: var(--ours); }
 .sub-status.approved { color: #7FD39A; }
 .sub-status.rejected { color: var(--theirs); }
+.sub-unlock { cursor: default; }
+.sub-answers { display: flex; gap: 0.5rem; margin-top: 0.25rem; }
+.sub-answer { padding: 0.25rem 0.75rem; border: none; border-radius: 0.5rem; font: inherit; font-size: 0.78125rem; font-weight: 800; cursor: pointer; }
+.sub-answer.approve { background: rgba(127, 211, 154, 0.18); color: #7FD39A; }
+.sub-answer.reject { background: rgba(255, 255, 255, 0.06); color: var(--text-muted); }
 .sub-dot, .menu-dot { display: inline-block; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--notice-red); }
 .me-button { position: relative; }
 .me-button .menu-dot { position: absolute; top: 0.125rem; right: 0.125rem; box-shadow: 0 0 0 0.125rem #121A2B; }

@@ -118,6 +118,7 @@ import { planFirstRow, planNoteEdit } from './ui/plan-note.ts';
 import { svsOpponentEdit, svsOpponentFirstRow } from './ui/svs-opponent.ts';
 import { SUBMITTED_EVENTS, fieldsOfForm, hasSubmissionsDot, submissionsPage } from './ui/submissions.ts';
 import { markOwnSubmissionsSeen } from './data/submissions.ts';
+import { answerUnlockRequest, readUnlockRequests, unlockThingAt, type UnlockRequest } from './data/map-elements.ts';
 import { personalEntryForm, personalEntryOf } from './ui/personal-entry.ts';
 import {
   academiesPage, availabilityPage, facilitiesPage, planPage,
@@ -2422,9 +2423,31 @@ const closedSubmissionSections = new Set<string>(['approved', 'rejected']);
 
 // A red dot on the menu: a ticket waits for this R4, or one of this member's was resolved
 // and they have not opened Submissions since.
+// Requests to unlock something on the Hive map, read once signed in (map keepers see all, others their own).
+let unlockRequests: UnlockRequest[] | null = null;
+let unlockRequestsAsked = false;
+function readUnlocksOnce(): void {
+  if (!person || unlockRequestsAsked) return;
+  unlockRequestsAsked = true;
+  readUnlockRequests(Number(STATE_NUMBER)).then(rows => { unlockRequests = rows; draw(); }).catch(() => { unlockRequestsAsked = false; });
+}
+// A map keeper's answer: approved unlocks it, then the request is marked.
+function answerUnlock(id: string, answer: 'approved' | 'declined'): void {
+  const one = unlockRequests?.find(row => row.id === id);
+  if (!one || !person || !isMapKeeper(person)) return;
+  const by = person.userId;
+  one.answer = answer;
+  draw();
+  (answer === 'approved' ? unlockThingAt(Number(STATE_NUMBER), one) : Promise.resolve())
+    .then(() => answerUnlockRequest(id, answer, by))
+    .catch(error => { one.answer = null; window.alert(`Not saved: ${(error as Error).message}`); })
+    .finally(() => draw());
+}
 function submissionsDot(): boolean {
   if (!person) return false;
   const signedIn = person;
+  readUnlocksOnce();
+  if (isMapKeeper(signedIn) && (unlockRequests ?? []).some(one => !one.answer)) return true;
   return hasSubmissionsDot(rowsOf('result_submissions'), signedIn.userId, allianceId => leadsAlliance(signedIn, allianceId));
 }
 
@@ -2618,9 +2641,10 @@ function workingPageMarkup(openPage: string, subPage: string): string {
     const signedIn = person;
     markSubmissionsSeen();
     return submissionsPage({ rows: rowsOf('result_submissions'), userId: signedIn.userId, playerOf,
-      isReviewer: isAdmin(signedIn) || signedIn.roles.some(one => one.role === 'alliance_manager'),
+      isReviewer: isAdmin(signedIn) || isMapKeeper(signedIn) || signedIn.roles.some(one => one.role === 'alliance_manager'),
       closedSections: closedSubmissionSections,
-      leads: allianceId => leadsAlliance(signedIn, allianceId) });
+      leads: allianceId => leadsAlliance(signedIn, allianceId),
+      unlocks: unlockRequests ?? [], isMapKeeper: isMapKeeper(signedIn) });
   }
   if (key === 'map|territory') return territoryPage(workContext());
   if (key === 'map|facilities') return facilitiesPage(workContext());
@@ -4072,6 +4096,12 @@ function handleClicks(event: MouseEvent): void {
     if (closedSubmissionSections.has(section)) closedSubmissionSections.delete(section);
     else closedSubmissionSections.add(section);
     draw();
+    return;
+  }
+  const unlockAnswer = target.closest<HTMLElement>('[data-unlock-answer]');
+  if (unlockAnswer) {
+    const [id, answer] = (unlockAnswer.dataset.unlockAnswer as string).split('|');
+    answerUnlock(id, answer === 'approved' ? 'approved' : 'declined');
     return;
   }
   const submissionButton = target.closest<HTMLElement>('[data-open-submission]');

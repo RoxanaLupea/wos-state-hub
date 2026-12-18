@@ -12,6 +12,7 @@ import { longDayText } from './day-names.ts';
 import { dayFromText } from '../calendar/days.ts';
 import './submissions.css';
 import { personChip, type PersonShown } from './person-chip.ts';
+import type { UnlockRequest } from '../data/map-elements.ts';
 
 // The events whose results members can submit.
 export const SUBMITTED_EVENTS = ['alliance-championship'];
@@ -48,6 +49,10 @@ export interface SubmissionsPageOptions {
   userId: string;
   playerOf: (userId: string) => PersonShown;
   leads: (allianceId: string) => boolean;
+  // Requests to unlock something on the Hive map (her, 18 Dec 02:02: "like the rest of submissions"): map keepers
+  // answer them here; the one who asked sees theirs.
+  unlocks?: UnlockRequest[];
+  isMapKeeper?: boolean;
 }
 
 function statusText(row: Row, playerOf: (userId: string) => PersonShown): string {
@@ -69,6 +74,22 @@ function ticket(row: Row, options: SubmissionsPageOptions, withStatus: boolean):
     (withStatus || !isOpen(row) ? statusText(row, options.playerOf) : '') + '</button>';
 }
 
+const UNLOCK_THING: Record<string, string> = { lake: 'lake', mountain: 'mountain', fortress: 'fortress', stronghold: 'stronghold' };
+const statusOfUnlock = (one: UnlockRequest) => one.answer === 'approved' ? 'approved' : one.answer === 'declined' ? 'rejected' : 'open';
+// One request to unlock: what and where, who asked; a map keeper approves (it is unlocked) or rejects it in place.
+function unlockTicket(one: UnlockRequest, options: SubmissionsPageOptions): string {
+  const thing = UNLOCK_THING[one.kind] ?? (one.kind.startsWith('facility') ? 'facility' : 'resource');
+  const open = !one.answer, answers = open && options.isMapKeeper;
+  const status = open ? '<span class="sub-status open">Waiting for a map keeper</span>'
+    : `<span class="sub-status ${statusOfUnlock(one)}">${one.answer === 'approved' ? 'Unlocked' : 'Rejected'}</span>`;
+  return `<div class="sub-item${open ? ' open' : ''} sub-unlock">` +
+    `<span class="sub-event">${answers ? '<i class="sub-dot" aria-label="To review"></i>' : ''}Unlock the ${thing} at X:${one.x} Y:${one.y}</span>` +
+    `<span class="sub-who">Asked by ${personChip(options.playerOf(one.askedBy))}</span>` +
+    (answers ? `<span class="sub-answers"><button type="button" class="sub-answer approve" data-unlock-answer="${escapeForPage(one.id)}|approved">Approve</button>` +
+      `<button type="button" class="sub-answer reject" data-unlock-answer="${escapeForPage(one.id)}|declined">Reject</button></span>` : status) +
+    '</div>';
+}
+
 // The Submissions page (Roxanne, 27 Nov): three columns like Jira on a computer, three
 // sections that open and close on a phone. New, Approved and Rejected for an R4; Pending,
 // Approved and Rejected for a member. Newest first in each.
@@ -77,7 +98,8 @@ export function submissionsPage(options: SubmissionsPageOptions): string {
   const newestFirst = (left: Row, right: Row) => String(right.submitted_at).localeCompare(String(left.submitted_at));
   const columns: [string, string][] = [['open', options.isReviewer ? 'New' : 'Pending'], ['approved', 'Approved'], ['rejected', 'Rejected']];
   const board = columns.map(([status, title]) => {
-    const tickets = options.rows!.filter(row => row.status === status).sort(newestFirst).map(row => ticket(row, options, false)).join('');
+    const tickets = options.rows!.filter(row => row.status === status).sort(newestFirst).map(row => ticket(row, options, false)).join('') +
+      (options.unlocks ?? []).filter(one => statusOfUnlock(one) === status).map(one => unlockTicket(one, options)).join('');
     const closed = options.closedSections.has(status);
     return `<section class="sub-column ${status}${closed ? ' closed' : ''}">` +
       `<button type="button" class="sub-column-title" data-sub-section="${status}" aria-expanded="${!closed}">${title}` +
