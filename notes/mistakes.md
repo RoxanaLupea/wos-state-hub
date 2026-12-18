@@ -248,3 +248,4 @@ Mistakes: 50
 - 18 Dec 14:42: changed the phone's Lv. 5-6 spacing too when she asked for more space after looking at the computer; the phone was settled ("why is it changing for the phone too? that was settled").
 - 18 Dec 14:45: put "Frostdragon Battlefield" / "Alliance bonus" each beside one bonus, so it read as one bonus for the battlefield and one for the alliance; guessed instead of asking ("fucking ask me if you're clueless!").
 - 18 Dec 15:16-15:22: guessed her points picture was for Championship points; it is the Tyrant points picture (the points tasks, chests and thresholds give). Asked her instead of reading her own words ("What kind of points are we gaining for those chests?").
+- 18 Dec 15:36-15:40: Battlefield card: wordy, wrong rules text (rally captain, fought alone, can be attacked), a label after the points icon, pills, values not aligned.
