@@ -358,3 +358,4 @@ Differences from the game: WoSTools gives Rearmament 54 h (game 55 h); mobi.gg g
 - DVL reached Alliance Preparation Level 6 in this run (battle 20 Dec): saved as rosters.chest_level_six on DVL's
   2026-12-20 Tyrant roster (id 5), her as the source. Championship Prediction's timer, her screenshots 18 Dec 11:39 UTC:
   4d 12:25, so it ends 23 Dec 00:00 UTC; bar points 12/16 00:00, 12/18 00:00, 12/20 11:00, 12/20 17:00.
+- Trivia, the state's answers for this run (her decision, 18 Dec 13:59): under 1 h, No, over 70M, over 0.5 h, under 1 h.
