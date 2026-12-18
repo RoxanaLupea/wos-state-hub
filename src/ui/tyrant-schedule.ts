@@ -409,7 +409,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     `<small>${rule}</small></div><div class="ts-field-gives">${gives}</div></div>`;
   const gives = (amount, words, picture = '') => `<span class="ts-give">${picture}<b>${amount}</b><small>${words}</small></span>`;
   // Points: the number first, then their picture, so the pictures line up whatever the number's width (her, 18 Dec 15:26).
-  const givesPoints = (amount, words) => `<span class="ts-give"><b>${amount}</b>${POINTS_ICON}<small>${words}</small></span>`;
+  const givesPoints = (amount, words) => `<span class="ts-give ts-give-points"><b>${amount}${POINTS_ICON}</b><small>${words}</small></span>`;
   const battlefield = card('Battlefield', '<div class="ts-field">' +
     fieldRow(pic(ourSpire), 'Spires', 'Open every hour from 12:00 UTC, for 30 minutes.') +
     fieldRow(pic('frostdragon-escort'), 'Escorts', 'Every 30 minutes from 12:00 UTC. Fought alone.',

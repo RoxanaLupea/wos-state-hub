@@ -852,3 +852,7 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-fact img.ts-points-icon { margin: 0 0 0 0.25em; }
 .ts-ladder small .ts-points-icon { margin: 0 0 0 0.15em; }
 .ts-give .ts-points-icon { margin-left: 0.25rem; }
+/* Points in the Battlefield: the number with its picture after it on one line, the words under them. */
+.ts-give-points { grid-template-columns: auto; }
+.ts-give-points b { display: inline-flex; align-items: center; }
+.ts-give-points .ts-points-icon { grid-row: auto; width: 1.125rem; height: 1.125rem; margin-left: 0.25rem; }
