@@ -778,3 +778,9 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
   .ts-ladder i { width: 0.5625rem; height: 0.5625rem; }
   .ts-ladder .ts-ladder-gain { padding-top: calc(1rem + 0.75rem + 0.625rem + 0.375rem); }
 }
+/* Lv. 5 to Lv. 6 as wide as its two bonuses need, the rest shared evenly by Lv. 1 to Lv. 5 (her, 18 Dec 14:34). */
+.ts-ladder { grid-template-columns: repeat(4, 2.75rem minmax(0, 1fr)) 2.75rem max-content 2.75rem; }
+.ts-ladder .ts-ladder-gain:last-of-type { padding-inline: 0.25rem; }
+@media (max-width: 999.98px) {
+  .ts-ladder { grid-template-columns: repeat(4, 2.125rem minmax(0, 1fr)) 2.125rem max-content 2.125rem; }
+}
