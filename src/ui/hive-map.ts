@@ -5,7 +5,7 @@
 import { PuddleWater } from './puddle-water.ts';
 import './hive-map.css';
 import { escapeForPage } from './escape.ts';
-import { centreMapView, startMapViewAt, zoomMapBy, showWholeMap } from './map-pan-zoom.ts';
+import { centreMapView, startMapViewAt, zoomMapBy, showWholeMap, mapBoxOf, shownViewOf } from './map-pan-zoom.ts';
 import { bannerStyle, choiceChip } from './fortress.ts';
 import { CANCEL_ICON, REMOVE_ICON, SAVE_ICON } from './data-table.ts';
 import { LOCK_ICON } from './lock-icon.ts';
@@ -477,7 +477,7 @@ function barTile(map: SVGSVGElement): [number, number] | null {
   if (item) return [item.x, item.y];
   if (city) return [city.x, city.y];
   if (pickedTile) return pickedTile;
-  const box = map.getBoundingClientRect();
+  const box = mapBoxOf(map);
   return tileAt(map, box.left + box.width / 2, box.bottom - 2);
 }
 function showWhere(map: SVGSVGElement): void {
@@ -684,7 +684,7 @@ function setLakeOption(item: PlacedElement, option: LakeOption | null, action: '
 function placeObjectBar(map: SVGSVGElement): void {
   const bar = map.closest('.hm-card')?.querySelector<HTMLElement>('.hm-object-bar');
   const item = placed?.find(one => one.id === bar?.dataset.for);
-  const matrix = map.getScreenCTM();
+  const matrix = screenMatrix(map);
   const card = map.closest('.hm-card')?.getBoundingClientRect();
   if (!bar || !item || !matrix || !card) return;
   const [x, y] = at(item.x, item.y);
@@ -889,8 +889,8 @@ function shortcutsMarkup(): string {
 }
 // How close the map is, against the zoom it opens at (100%).
 function showZoom(map: SVGSVGElement): void {
-  const box = map.getBoundingClientRect();
-  const width = Number(map.getAttribute('viewBox')?.split(' ')[2]);
+  const box = mapBoxOf(map);
+  const width = shownViewOf(map)?.width ?? Number(map.getAttribute('viewBox')?.split(' ')[2]);
   const text = map.closest('.hm-card')?.querySelector('.hm-zoom');
   if (!text || !box.width || !width) return;
   text.textContent = `${Math.round((TILE_WIDTH / OPENING_TILE_PIXELS) / (width / box.width) * 100)}%`;
@@ -925,8 +925,9 @@ window.addEventListener('scroll', forgetMapBox, true);
 window.addEventListener('resize', forgetMapBox);
 document.addEventListener('fullscreenchange', forgetMapBox);
 function screenMatrix(map: SVGSVGElement): DOMMatrix | null {
-  if (!mapBox || mapBox.map !== map || !map.isConnected) mapBox = { map, box: map.getBoundingClientRect() };
-  const box = mapBox.box, view = map.viewBox.baseVal;
+  if (!mapBox || mapBox.map !== map || !map.isConnected) mapBox = { map, box: mapBoxOf(map) };
+  // what it shows now, slid or drawn
+  const box = mapBox.box, view = shownViewOf(map) ?? map.viewBox.baseVal;
   if (!view || !view.width || !view.height || !box.width || !box.height) return map.getScreenCTM();
   // the default fit (xMidYMid meet): the whole viewBox inside the box, centred
   const scale = Math.min(box.width / view.width, box.height / view.height);
@@ -1284,7 +1285,7 @@ function watchClicks(): void {
   if (watching) return;
   watching = true;
   const isOver = (map: SVGSVGElement, clientX: number, clientY: number) => {
-    const box = map.getBoundingClientRect();
+    const box = mapBoxOf(map);
     return clientX >= box.left && clientX <= box.right && clientY >= box.top && clientY <= box.bottom;
   };
   // Under the pointer: in build mode the chosen element's ghost; otherwise, with nothing selected, a faint square, the
@@ -1905,7 +1906,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   // Closer than the opening zoom the territory loses its tint (her, 16 Dec 15:17): a little past it, so the opening
   // view itself keeps it.
   const veryClose = (TILE_WIDTH / OPENING_TILE_PIXELS) * 0.97;
-  const map = `<svg class="hm-map" data-fill="yes" data-remember-view="yes" data-wheel="scroll" data-close-below="0.045" data-very-close-below="${veryClose.toFixed(5)}" data-very-far-above="${(TILE_WIDTH / 8).toFixed(5)}" data-steps="fort-ruins-gone:${FORT_RUINS_GONE.toFixed(4)},castle-zone-gone:${CASTLE_RUINS_GONE.toFixed(4)}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
+  const map = `<svg class="hm-map" data-fill="yes" data-slide="yes" data-remember-view="yes" data-wheel="scroll" data-close-below="0.045" data-very-close-below="${veryClose.toFixed(5)}" data-very-far-above="${(TILE_WIDTH / 8).toFixed(5)}" data-steps="fort-ruins-gone:${FORT_RUINS_GONE.toFixed(4)},castle-zone-gone:${CASTLE_RUINS_GONE.toFixed(4)}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
     ` viewBox="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}" role="img" aria-label="State map">` +
     // Her ice field (15 Dec 15:02) over the whole state, about the game's size: one copy about 10 tiles across. Her
     // picture's edges did not join, so ice-field.webp is her picture blended with itself shifted by half (edges from its
@@ -1927,7 +1928,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   // drawn by the whole page: this is what will be shown
   if (!patching) shown = built;
   return `<div class="${built.page}"><div class="${built.card}">` +
-    `${built.strip}${built.rail}${map}${built.bar}${built.shortcuts}<div class="hm-readout" aria-live="off"></div></div></div>`;
+    `${built.strip}${built.rail}<div class="hm-window">${map}</div>${built.bar}${built.shortcuts}<div class="hm-readout" aria-live="off"></div></div></div>`;
 }
 
 // What the map's page was last built of, so a change draws again only what changed (her, 18 Dec 03:47: "is it really
@@ -1964,8 +1965,9 @@ function patchPage(): boolean {
     card.querySelector(selector)?.remove();
     if (after) (beforeNode ?? map).insertAdjacentHTML(beforeNode ? 'beforebegin' : 'afterend', after);
   };
-  swap('.hm-strip', shown.strip, fresh.strip, card.querySelector('.hm-rail') ?? map);
-  swap('.hm-rail', shown.rail, fresh.rail, map);
+  const frame = map.parentElement as HTMLElement;
+  swap('.hm-strip', shown.strip, fresh.strip, card.querySelector('.hm-rail') ?? frame);
+  swap('.hm-rail', shown.rail, fresh.rail, frame);
   swap('.hm-object-bar', shown.bar, fresh.bar, card.querySelector('.hm-shortcuts') ?? card.querySelector('.hm-readout'));
   swap('.hm-shortcuts', shown.shortcuts, fresh.shortcuts, card.querySelector('.hm-readout'));
   shown = fresh;

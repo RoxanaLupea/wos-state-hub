@@ -72,16 +72,52 @@ function remembered(key: string): CloseView | null {
   } catch { return null; }
 }
 
-function show(map: SVGSVGElement, view: View): void {
+// A map with data-slide (the Hive map; her, 18 Dec 03:47: lag) moves and zooms by sliding and scaling the picture the
+// browser already drew while it is being moved, and draws itself again at the new view once it stops (or once the
+// picture would grow blurry): laying out its thousands of shapes on every step of a move was the lag. The map sits in a
+// box of its own that hides what slides past its edges.
+const drawnViews = new Map<SVGSVGElement, View>();
+const SETTLE_MS = 160;
+let settleTimer = 0;
+function show(map: SVGSVGElement, view: View, moving = false): void {
   views.set(map.dataset.panKey ?? '', view);
   remember(map, view);
+  const drawn = drawnViews.get(map);
+  if (moving && map.dataset.slide && drawn && map.isConnected) {
+    const scale = drawn.width / view.width;
+    if (scale > 0.6 && scale < 1.6) {
+      const pixels = map.clientWidth / view.width;
+      // plain ice where the map slides in, once it is close enough that the state fills the box
+      const base = baseOf(map);
+      map.parentElement?.classList.toggle('sliding', !!base && view.width < base.width / 2);
+      map.style.transform = `translate(${((drawn.x - view.x) * pixels).toFixed(2)}px, ${((drawn.y - view.y) * pixels).toFixed(2)}px) scale(${scale.toFixed(5)})`;
+      map.dispatchEvent(new Event('mapview'));
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(() => { const now = views.get(map.dataset.panKey ?? ''); if (now && map.isConnected) show(map, now); }, SETTLE_MS);
+      return;
+    }
+  }
   map.setAttribute('viewBox', `${view.x.toFixed(2)} ${view.y.toFixed(2)} ${view.width.toFixed(2)} ${view.height.toFixed(2)}`);
+  if (map.style.transform) { map.style.transform = ''; map.parentElement?.classList.remove('sliding'); }
+  drawnViews.set(map, view);
   closeness(map, view);
+}
+// The map's box on the screen as laid out, not as slid: for a sliding map, the box it sits in.
+export function mapBoxOf(map: SVGSVGElement): DOMRect {
+  return (map.dataset.slide && map.parentElement ? map.parentElement : map).getBoundingClientRect();
+}
+// What the map shows now, slid or drawn.
+export function shownViewOf(map: SVGSVGElement): View | null {
+  return viewOf(map);
 }
 
 // What depends on how close the map is: its unit, its classes; and who listens hears that it moved.
 function closeness(map: SVGSVGElement, view: View): void {  // How many of the map's units one screen pixel is, so its labels can keep their size on the screen at any zoom.
-  if (map.clientWidth) map.style.setProperty('--map-unit', String(view.width / map.clientWidth));
+  // (set only when it changes: setting it again restyles every label)
+  if (map.clientWidth) {
+    const unit = String(view.width / map.clientWidth);
+    if (map.style.getPropertyValue('--map-unit') !== unit) map.style.setProperty('--map-unit', unit);
+  }
   // A map can show its small labels only when close enough (data-close-below: map units per screen pixel), the same on a
   // phone as on a monitor.
   if (map.dataset.closeBelow && map.clientWidth) map.classList.toggle('close-view', view.width / map.clientWidth <= Number(map.dataset.closeBelow));
@@ -146,7 +182,7 @@ export function applyMapViews(): void {
 
 // Zooms a map around its middle (the Hive map's − and +, Ctrl + and Ctrl −).
 export function zoomMapBy(map: SVGSVGElement, factor: number): void {
-  const box = map.getBoundingClientRect();
+  const box = mapBoxOf(map);
   zoomAround(map, factor, box.left + box.width / 2, box.top + box.height / 2);
 }
 // Shows a map whole (the Hive map's whole-map button, Ctrl 0).
@@ -158,17 +194,17 @@ export function showWholeMap(map: SVGSVGElement): void {
 }
 
 // Zooms a map by a factor around a point on the screen.
-function zoomAround(map: SVGSVGElement, factor: number, clientX: number, clientY: number): void {
+function zoomAround(map: SVGSVGElement, factor: number, clientX: number, clientY: number, sliding = false): void {
   const base = baseOf(map);
   const view = viewOf(map);
   if (!base || !view) return;
-  const box = map.getBoundingClientRect();
+  const box = mapBoxOf(map);
   if (!box.width) return;
   const pointX = view.x + (clientX - box.left) / box.width * view.width;
   const pointY = view.y + (clientY - box.top) / box.height * view.height;
   const width = view.width / factor;
   const height = view.height / factor;
-  show(map, kept({ x: pointX - (pointX - view.x) / factor, y: pointY - (pointY - view.y) / factor, width, height }, base, map));
+  show(map, kept({ x: pointX - (pointX - view.x) / factor, y: pointY - (pointY - view.y) / factor, width, height }, base, map), sliding);
   whenMoved();
 }
 
@@ -222,7 +258,7 @@ export function watchMapPanZoom(onMoved: () => void, busy: () => boolean): void 
     if (map.dataset.wheel === 'scroll' && !event.ctrlKey) {
       const view = viewOf(map);
       const base = baseOf(map);
-      const box = map.getBoundingClientRect();
+      const box = mapBoxOf(map);
       if (!view || !base || !box.width) return;
       // The side wheel moves it sideways, and so does Shift with the wheel, as in Figma (her, 17 Dec 21:57, in place
       // of 16 Dec 16:51).
@@ -230,11 +266,11 @@ export function watchMapPanZoom(onMoved: () => void, busy: () => boolean): void 
       const across = sideways ? event.deltaY : event.deltaX;
       const down = sideways ? 0 : event.deltaY;
       const unit = view.width / box.width;
-      show(map, kept({ ...view, x: view.x + across * lines * unit, y: view.y + down * lines * unit }, base, map));
+      show(map, kept({ ...view, x: view.x + across * lines * unit, y: view.y + down * lines * unit }, base, map), true);
       whenMoved();
       return;
     }
-    zoomAround(map, Math.exp(-event.deltaY * (event.deltaMode === 1 ? 0.05 : 0.0015)), event.clientX, event.clientY);
+    zoomAround(map, Math.exp(-event.deltaY * (event.deltaMode === 1 ? 0.05 : 0.0015)), event.clientX, event.clientY, true);
   }, { passive: false });
   document.addEventListener('pointerdown', event => {
     const map = (event.target as Element | null)?.closest?.<SVGSVGElement>('svg[data-pan-key]');
@@ -248,7 +284,7 @@ export function watchMapPanZoom(onMoved: () => void, busy: () => boolean): void 
     if (busy()) { pointers.clear(); held = null; return; }
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     const base = baseOf(held.map);
-    const box = held.map.getBoundingClientRect();
+    const box = mapBoxOf(held.map);
     if (!base || !box.width) return;
     const { x, y, spread } = middleAndSpread();
     if (!held.moved && Math.hypot(x - held.middleX, y - held.middleY) < 5 && Math.abs(spread - held.spread) < 5) return;
@@ -264,7 +300,7 @@ export function watchMapPanZoom(onMoved: () => void, busy: () => boolean): void 
       y: startY - (y - box.top) / box.height * height,
       width, height
     };
-    show(held.map, kept(view, base, held.map));
+    show(held.map, kept(view, base, held.map), true);
     whenMoved();
   });
   const release = (event: PointerEvent) => {

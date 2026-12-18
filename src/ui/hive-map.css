@@ -291,7 +291,11 @@
    map; on a phone the tools are a bar along the bottom. */
 .hive-page .hm-card { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
   grid-template-areas: "strip strip" "rail map"; }
-.hive-page .hm-card > .hm-map { grid-area: map; min-height: 0; }
+.hive-page .hm-card > .hm-window { grid-area: map; min-height: 0; overflow: hidden; position: relative; }
+/* What slides into view shows as plain ice until the map is drawn there. */
+.hive-page .hm-window.sliding { background: #CDD3E6; }
+/* The map slides inside its box while it is moved, then is drawn again where it stopped (map-pan-zoom data-slide). */
+.hive-page .hm-window > .hm-map { transform-origin: 0 0; will-change: transform; }
 .hive-page .hm-card.tools-hidden { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-template-areas: "map"; }
 .hm-card.tools-hidden .hm-strip, .hm-card.tools-hidden .hm-rail { display: none; }
 .hm-card.hand .hm-map { cursor: grab; }
