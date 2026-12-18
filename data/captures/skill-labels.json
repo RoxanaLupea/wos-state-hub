@@ -1,0 +1,2518 @@
+{
+ "source": "Labels for the expedition skills in hero-skills-wiki.json, sorted by wording. A label is filled only where the game's Upgrade Preview label for that same wording was seen on Roxanne's screenshots of 18 Dec 2026 (Natalia, Molly, Jeronimo, Flint, Philly, Alonso, Logan, Greg, Lynn); everything else is null until a screenshot shows it. Labels say what kind of effect a skill is; they do not prove how groups combine, only tests do.",
+ "made": "2026-12-18",
+ "kinds": {
+  "dmg_up": {
+   "wording": "all troops' damage dealt up",
+   "label": "Damage Up"
+  },
+  "leth_up": {
+   "wording": "all troops' Lethality up",
+   "label": "Lethality Up"
+  },
+  "atk_up": {
+   "wording": "all troops' Attack up",
+   "label": "Attack Up"
+  },
+  "def_up": {
+   "wording": "all troops' Defense up",
+   "label": "Defense Up"
+  },
+  "taken_down": {
+   "wording": "all troops' damage taken down",
+   "label": "Damage Taken Down"
+  },
+  "enemy_atk_down": {
+   "wording": "all enemy troops' Attack down",
+   "label": "Enemy Troops Attack Down"
+  },
+  "health_up": {
+   "wording": "all troops' Health up",
+   "label": null
+  },
+  "enemy_dmg_down": {
+   "wording": "enemy troops' damage dealt down",
+   "label": null
+  },
+  "enemy_def_down": {
+   "wording": "enemy troops' Defense down",
+   "label": null
+  },
+  "enemy_leth_down": {
+   "wording": "enemy troops' Lethality down",
+   "label": null
+  },
+  "enemy_taken_up": {
+   "wording": "target's / enemies' damage taken up",
+   "label": null
+  },
+  "normal_atk_up": {
+   "wording": "normal attack damage up",
+   "label": null
+  },
+  "skill_dmg_up": {
+   "wording": "skill damage dealt up",
+   "label": null
+  },
+  "crit": {
+   "wording": "crit rate",
+   "label": null
+  },
+  "dodge": {
+   "wording": "chance to dodge normal attacks",
+   "label": null
+  },
+  "chance_more": {
+   "wording": "chance of dealing +X% more damage",
+   "label": null
+  },
+  "chance_hit": {
+   "wording": "chance of dealing a 120-200% damage hit",
+   "label": null
+  },
+  "extra_attack": {
+   "wording": "all troops' extra attack / extra damage",
+   "label": null
+  },
+  "type_dmg_up": {
+   "wording": "one troop type's damage dealt up",
+   "label": null
+  },
+  "type_taken_down": {
+   "wording": "one troop type's damage taken down",
+   "label": null
+  },
+  "type_normal_skill_down": {
+   "wording": "one troop type's damage taken from normal attacks and skills down",
+   "label": null
+  },
+  "type_def_up": {
+   "wording": "one troop type's Defense up",
+   "label": null
+  },
+  "type_atk_up": {
+   "wording": "one troop type's Attack up",
+   "label": null
+  },
+  "type_leth_up": {
+   "wording": "Lancer and Marksman Lethality up",
+   "label": null
+  },
+  "type_extra": {
+   "wording": "one troop type deals extra damage",
+   "label": null
+  },
+  "dmg_vs_type": {
+   "wording": "damage dealt to a given enemy troop type",
+   "label": null
+  },
+  "enemy_type_taken_up": {
+   "wording": "one enemy troop type's damage taken up",
+   "label": null
+  },
+  "enemy_type_dmg_down": {
+   "wording": "one enemy troop type's damage dealt down",
+   "label": null
+  },
+  "enemy_type_atk_down": {
+   "wording": "enemy Marksman and Lancer Attack down",
+   "label": null
+  },
+  "enemy_type_def_down": {
+   "wording": "enemy Infantry and Lancer Defense down",
+   "label": null
+  },
+  "own_type_atk_down": {
+   "wording": "own Infantry's Attack down",
+   "label": null
+  },
+  "shield": {
+   "wording": "Infantry shield equal to a share of Attack",
+   "label": null
+  },
+  "stun": {
+   "wording": "stun",
+   "label": null
+  },
+  "not_combat": {
+   "wording": "not a battle skill (gathering, research, speed...)",
+   "label": "-"
+  }
+ },
+ "screenshots_needed": [
+  "Patrick expedition skill 1 (Super Nutrients)",
+  "Lumak Bokan expedition skill 1 (Tactical Deception)",
+  "Hendrik expedition skill 1 (Worm's Ravage)",
+  "Lloyd expedition skill 1 (Bird Invasion)",
+  "Mia expedition skill 1 (Bad Luck Streak)",
+  "Mia expedition skill 2 (Lucky Charm)",
+  "Philly expedition skill 2 (Dosage Boost)",
+  "Reina expedition skill 1 (Assassin's Instinct)",
+  "Reina expedition skill 2 (Swift Jive)",
+  "Wu Ming expedition skill 1 (Shadow's Evasion)",
+  "Wu Ming expedition skill 3 (Elemental Resonance)",
+  "Wayne expedition skill 1 (Thunder Strike)",
+  "Wayne expedition skill 2 (Roundabout Hit)",
+  "Wayne expedition skill 3 (Fleet)",
+  "Edith expedition skill 1 (Strategic Balance)",
+  "Gatot expedition skill 1 (Golden Guard)",
+  "Gatot expedition skill 2 (King's Bestowal)",
+  "Gordon expedition skill 3 (Toxic Release)",
+  "Seigel expedition skill 2 (Night's Defense)",
+  "Vulcanus expedition skill 3 (True Strike)",
+  "Ursar expedition skill 2 (Horn of the Ancients)",
+  "Sonya expedition skill 3 (Torrential Impact)"
+ ],
+ "heroes": [
+  {
+   "name": "Cloris",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Top Hunter",
+     "kinds": [
+      "not_combat"
+     ],
+     "labels": [
+      "-"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Predator",
+     "kinds": [
+      "not_combat"
+     ],
+     "labels": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Charlie",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Demolitions Expert",
+     "kinds": [
+      "not_combat"
+     ],
+     "labels": [
+      "-"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Coal Extraction",
+     "kinds": [
+      "not_combat"
+     ],
+     "labels": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Smith",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Burnished Iron",
+     "kinds": [
+      "not_combat"
+     ],
+     "labels": [
+      "-"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Craftsmanship",
+     "kinds": [
+      "not_combat"
+     ],
+     "labels": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Eugene",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Woodland Inheritor",
+     "kinds": [
+      "not_combat"
+     ],
+     "labels": [
+      "-"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Master Woodcutter",
+     "kinds": [
+      "not_combat"
+     ],
+     "labels": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Jessie",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Stand of Arms",
+     "kinds": [
+      "dmg_up"
+     ],
+     "labels": [
+      "Damage Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Bulwarks",
+     "kinds": [
+      "taken_down"
+     ],
+     "labels": [
+      "Damage Taken Down"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gina",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Endurance Training",
+     "kinds": [
+      "not_combat"
+     ],
+     "labels": [
+      "-"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Quick Paced",
+     "kinds": [
+      "not_combat"
+     ],
+     "labels": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sergey",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Defenders' Edge",
+     "kinds": [
+      "taken_down"
+     ],
+     "labels": [
+      "Damage Taken Down"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Weaken",
+     "kinds": [
+      "enemy_atk_down"
+     ],
+     "labels": [
+      "Enemy Troops Attack Down"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Patrick",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Super Nutrients",
+     "kinds": [
+      "health_up"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Caloric Booster",
+     "kinds": [
+      "atk_up"
+     ],
+     "labels": [
+      "Attack Up"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bahiti",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Sixth Sense",
+     "kinds": [
+      "taken_down"
+     ],
+     "labels": [
+      "Damage Taken Down"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Fluorescence",
+     "kinds": [
+      "dmg_up"
+     ],
+     "labels": [
+      "Damage Up"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Jasser",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Tactical Genius",
+     "kinds": [
+      "dmg_up"
+     ],
+     "labels": [
+      "Damage Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Enlightened Warfare",
+     "kinds": [
+      "not_combat"
+     ],
+     "labels": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Seo-yoon",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Rallying Beat",
+     "kinds": [
+      "atk_up"
+     ],
+     "labels": [
+      "Attack Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Soothing Dance",
+     "kinds": [
+      "not_combat"
+     ],
+     "labels": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Lumak Bokan",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Tactical Deception",
+     "kinds": [
+      "enemy_dmg_down"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Emerald Warrior",
+     "kinds": [
+      "not_combat"
+     ],
+     "labels": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ling Xue",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Fearsome Aura",
+     "kinds": [
+      "enemy_atk_down"
+     ],
+     "labels": [
+      "Enemy Troops Attack Down"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Total Control",
+     "kinds": [
+      "not_combat"
+     ],
+     "labels": [
+      "-"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Natalia",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Feral Protection",
+     "kinds": [
+      "taken_down"
+     ],
+     "labels": [
+      "Damage Taken Down"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Queen of the Wild",
+     "kinds": [
+      "atk_up"
+     ],
+     "labels": [
+      "Attack Up"
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Call of the Wild",
+     "kinds": [
+      "dmg_up"
+     ],
+     "labels": [
+      "Damage Up"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Zinman",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Implacable",
+     "kinds": [
+      "def_up",
+      "health_up"
+     ],
+     "labels": [
+      "Defense Up",
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Bastionist",
+     "kinds": [
+      "not_combat"
+     ],
+     "labels": [
+      "-"
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Positional Battler",
+     "kinds": [
+      "leth_up"
+     ],
+     "labels": [
+      "Lethality Up"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Molly",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Snow's Grace",
+     "kinds": [
+      "taken_down"
+     ],
+     "labels": [
+      "Damage Taken Down"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Ice Dominion",
+     "kinds": [
+      "dmg_up"
+     ],
+     "labels": [
+      "Damage Up"
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Youthful Rage",
+     "kinds": [
+      "dmg_up"
+     ],
+     "labels": [
+      "Damage Up"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Jeronimo",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Battle Manifesto",
+     "kinds": [
+      "dmg_up"
+     ],
+     "labels": [
+      "Damage Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Swordmentor",
+     "kinds": [
+      "atk_up"
+     ],
+     "labels": [
+      "Attack Up"
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Expert Swordsmanship",
+     "kinds": [
+      "dmg_up"
+     ],
+     "labels": [
+      "Damage Up"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Flint",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Pyromaniac",
+     "kinds": [
+      "type_dmg_up"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Burning Resolve",
+     "kinds": [
+      "atk_up"
+     ],
+     "labels": [
+      "Attack Up"
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Immolation",
+     "kinds": [
+      "leth_up"
+     ],
+     "labels": [
+      "Lethality Up"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Philly",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Vigor Tactics",
+     "kinds": [
+      "atk_up",
+      "def_up"
+     ],
+     "labels": [
+      "Attack Up",
+      "Defense Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Dosage Boost",
+     "kinds": [
+      "chance_hit"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Energizing Shot",
+     "kinds": [
+      "taken_down"
+     ],
+     "labels": [
+      "Damage Taken Down"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Alonso",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Onslaught",
+     "kinds": [
+      "leth_up"
+     ],
+     "labels": [
+      "Lethality Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Iron Strength",
+     "kinds": [
+      "enemy_dmg_down"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Poison Harpoon",
+     "kinds": [
+      "chance_more"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Greg",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Sword of Justice",
+     "kinds": [
+      "dmg_up"
+     ],
+     "labels": [
+      "Damage Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Deterrence of Law",
+     "kinds": [
+      "enemy_dmg_down"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Law and Order",
+     "kinds": [
+      "health_up"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Mia",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Bad Luck Streak",
+     "kinds": [
+      "enemy_taken_up"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Lucky Charm",
+     "kinds": [
+      "chance_more"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Ritual Deciphering",
+     "kinds": [
+      "taken_down"
+     ],
+     "labels": [
+      "Damage Taken Down"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Logan",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Lion's Might",
+     "kinds": [
+      "enemy_atk_down"
+     ],
+     "labels": [
+      "Enemy Troops Attack Down"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Lion Intimidation",
+     "kinds": [
+      "taken_down"
+     ],
+     "labels": [
+      "Damage Taken Down"
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Leader Inspiration",
+     "kinds": [
+      "health_up"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ahmose",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Viper Formation",
+     "kinds": [
+      "type_taken_down"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Prayer of Flame",
+     "kinds": [
+      "type_dmg_up"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Blade of Light",
+     "kinds": [
+      "type_extra",
+      "enemy_taken_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Reina",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Assassin's Instinct",
+     "kinds": [
+      "normal_atk_up"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Swift Jive",
+     "kinds": [
+      "dodge"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Shadow Blade",
+     "kinds": [
+      "type_extra"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Lynn",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Song of Lion",
+     "kinds": [
+      "dmg_up"
+     ],
+     "labels": [
+      "Damage Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Melancholic Ballad",
+     "kinds": [
+      "enemy_dmg_down"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Oonai Cadenza",
+     "kinds": [
+      "type_atk_up"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Hector",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Survival Instincts",
+     "kinds": [
+      "taken_down"
+     ],
+     "labels": [
+      "Damage Taken Down"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Rampant",
+     "kinds": [
+      "type_dmg_up"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Blitz",
+     "kinds": [
+      "chance_hit"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Norah",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Combined Arms",
+     "kinds": [
+      "type_taken_down",
+      "type_dmg_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Sneak Strike",
+     "kinds": [
+      "type_extra"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Momentum",
+     "kinds": [
+      "dmg_up",
+      "taken_down"
+     ],
+     "labels": [
+      "Damage Up",
+      "Damage Taken Down"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gwen",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Eagle Vision",
+     "kinds": [
+      "enemy_taken_up"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Air Dominance",
+     "kinds": [
+      "extra_attack",
+      "enemy_taken_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Blastmaster",
+     "kinds": [
+      "extra_attack"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wayne",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Thunder Strike",
+     "kinds": [
+      "extra_attack"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Roundabout Hit",
+     "kinds": [
+      "dmg_vs_type"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Fleet",
+     "kinds": [
+      "crit"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Renee",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Nightmare Trace",
+     "kinds": [
+      "type_extra"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Dreamcatcher",
+     "kinds": [
+      "type_extra"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Dreamslice",
+     "kinds": [
+      "dmg_up"
+     ],
+     "labels": [
+      "Damage Up"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wu Ming",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Shadow's Evasion",
+     "kinds": [
+      "type_normal_skill_down"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Crescent Uplift",
+     "kinds": [
+      "dmg_up"
+     ],
+     "labels": [
+      "Damage Up"
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Elemental Resonance",
+     "kinds": [
+      "skill_dmg_up"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Edith",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Strategic Balance",
+     "kinds": [
+      "type_taken_down",
+      "type_dmg_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Ironclad",
+     "kinds": [
+      "type_taken_down"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Steel Sentinel",
+     "kinds": [
+      "health_up"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bradley",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Veteran's Might",
+     "kinds": [
+      "atk_up"
+     ],
+     "labels": [
+      "Attack Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Power Shot",
+     "kinds": [
+      "dmg_vs_type"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Tactical Assistance",
+     "kinds": [
+      "dmg_up"
+     ],
+     "labels": [
+      "Damage Up"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gordon",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Venom Infusion",
+     "kinds": [
+      "type_extra",
+      "enemy_dmg_down"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Chemical Terror",
+     "kinds": [
+      "type_dmg_up",
+      "enemy_dmg_down"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Toxic Release",
+     "kinds": [
+      "enemy_type_taken_up",
+      "enemy_type_dmg_down"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gatot",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Golden Guard",
+     "kinds": [
+      "type_def_up"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "King's Bestowal",
+     "kinds": [
+      "shield"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Royal Legion",
+     "kinds": [
+      "enemy_atk_down"
+     ],
+     "labels": [
+      "Enemy Troops Attack Down"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sonya",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Treasure Hunter",
+     "kinds": [
+      "dmg_up"
+     ],
+     "labels": [
+      "Damage Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Bounty Temptation",
+     "kinds": [
+      "type_extra",
+      "atk_up"
+     ],
+     "labels": [
+      null,
+      "Attack Up"
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Torrential Impact",
+     "kinds": [
+      "type_extra",
+      "stun"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Hendrik",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Worm's Ravage",
+     "kinds": [
+      "enemy_def_down"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Armor of Barnacles",
+     "kinds": [
+      "def_up"
+     ],
+     "labels": [
+      "Defense Up"
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Dagon's Heir",
+     "kinds": [
+      "type_extra"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Xura",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Fungal Fog",
+     "kinds": [
+      "enemy_dmg_down"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Piercing Arrow",
+     "kinds": [
+      "type_extra",
+      "enemy_taken_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Unorthodoxy",
+     "kinds": [
+      "type_dmg_up",
+      "type_taken_down"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Fred",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Hydraulic Suppression",
+     "kinds": [
+      "enemy_leth_down"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Acidification",
+     "kinds": [
+      "enemy_type_taken_up"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Floodbringer",
+     "kinds": [
+      "type_extra",
+      "enemy_dmg_down"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Magnus",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Rapacious",
+     "kinds": [
+      "atk_up"
+     ],
+     "labels": [
+      "Attack Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Iron Phalanx",
+     "kinds": [
+      "type_def_up"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Iceman",
+     "kinds": [
+      "type_taken_down",
+      "type_dmg_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gregory",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Legion of the Sun",
+     "kinds": [
+      "atk_up",
+      "def_up"
+     ],
+     "labels": [
+      "Attack Up",
+      "Defense Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Charged Assault",
+     "kinds": [
+      "crit"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Unbroken",
+     "kinds": [
+      "type_taken_down"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Freya",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Fog of War",
+     "kinds": [
+      "enemy_atk_down"
+     ],
+     "labels": [
+      "Enemy Troops Attack Down"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Blood Moon Scythe",
+     "kinds": [
+      "type_extra"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Night's Vengeance",
+     "kinds": [
+      "type_taken_down",
+      "type_dmg_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Blanchette",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Armed to the Teeth",
+     "kinds": [
+      "leth_up"
+     ],
+     "labels": [
+      "Lethality Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Blood Hunter",
+     "kinds": [
+      "type_extra"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Crimson Sniper",
+     "kinds": [
+      "dmg_vs_type"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rufus",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Inferno Regiment",
+     "kinds": [
+      "atk_up"
+     ],
+     "labels": [
+      "Attack Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Armor Crush",
+     "kinds": [
+      "type_extra",
+      "enemy_taken_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Wrathful Quake",
+     "kinds": [
+      "enemy_leth_down"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Eleonora",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Scorching Sun",
+     "kinds": [
+      "health_up"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Solaris Nexus",
+     "kinds": [
+      "type_taken_down",
+      "type_dmg_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Soaring Flame",
+     "kinds": [
+      "dmg_up",
+      "taken_down"
+     ],
+     "labels": [
+      "Damage Up",
+      "Damage Taken Down"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Lloyd",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Bird Invasion",
+     "kinds": [
+      "enemy_leth_down"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Iceflare Bomb",
+     "kinds": [
+      "type_atk_up",
+      "enemy_leth_down"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Ingenious Mastery",
+     "kinds": [
+      "leth_up"
+     ],
+     "labels": [
+      "Lethality Up"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ligeia",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Nerf Poison",
+     "kinds": [
+      "enemy_def_down"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Corrosion",
+     "kinds": [
+      "type_extra",
+      "enemy_taken_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Toxic Tip",
+     "kinds": [
+      "type_extra",
+      "enemy_dmg_down"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Karol",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "In the Wings",
+     "kinds": [
+      "taken_down"
+     ],
+     "labels": [
+      "Damage Taken Down"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Shieldbreaker",
+     "kinds": [
+      "dmg_vs_type"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Standard of Ages",
+     "kinds": [
+      "atk_up",
+      "def_up"
+     ],
+     "labels": [
+      "Attack Up",
+      "Defense Up"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Hervor",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Call For Blood",
+     "kinds": [
+      "leth_up"
+     ],
+     "labels": [
+      "Lethality Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Undying",
+     "kinds": [
+      "type_normal_skill_down"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Battlethirsty",
+     "kinds": [
+      "type_taken_down",
+      "type_dmg_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gisela",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Alloyed Defense",
+     "kinds": [
+      "type_def_up"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Scavengeworks",
+     "kinds": [
+      "def_up"
+     ],
+     "labels": [
+      "Defense Up"
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Trial Shield",
+     "kinds": [
+      "taken_down"
+     ],
+     "labels": [
+      "Damage Taken Down"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Flora",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Enmiring Vines",
+     "kinds": [
+      "enemy_taken_up"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Plantage",
+     "kinds": [
+      "type_taken_down",
+      "type_extra"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Confusion Pollen",
+     "kinds": [
+      "enemy_type_taken_up",
+      "enemy_type_dmg_down"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Vulcanus",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Raging Storm",
+     "kinds": [
+      "enemy_atk_down"
+     ],
+     "labels": [
+      "Enemy Troops Attack Down"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Breaker Steel",
+     "kinds": [
+      "extra_attack",
+      "enemy_taken_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "True Strike",
+     "kinds": [
+      "enemy_type_def_down",
+      "type_atk_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cara",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Smoky Encounter",
+     "kinds": [
+      "enemy_leth_down"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Mech Pet",
+     "kinds": [
+      "normal_atk_up"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Witch's Wrath",
+     "kinds": [
+      "dmg_vs_type"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Dominic",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Mystic Mechanism",
+     "kinds": [
+      "dmg_up"
+     ],
+     "labels": [
+      "Damage Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Spiky Assault",
+     "kinds": [
+      "type_extra",
+      "enemy_taken_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Mirror Maze",
+     "kinds": [
+      "type_taken_down",
+      "type_dmg_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Elif",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Shackling Veil Lv.5",
+     "kinds": [
+      "enemy_atk_down"
+     ],
+     "labels": [
+      "Enemy Troops Attack Down"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Slash Formation Lv.5",
+     "kinds": [
+      "atk_up",
+      "def_up"
+     ],
+     "labels": [
+      "Attack Up",
+      "Defense Up"
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Enchanting Tapestry Lv.5",
+     "kinds": [
+      "shield"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Hank",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Roaring Rage",
+     "kinds": [
+      "leth_up"
+     ],
+     "labels": [
+      "Lethality Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Flying Sparks",
+     "kinds": [
+      "dmg_up",
+      "taken_down"
+     ],
+     "labels": [
+      "Damage Up",
+      "Damage Taken Down"
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Raging Force",
+     "kinds": [
+      "enemy_type_taken_up",
+      "enemy_type_dmg_down"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Viveca",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Nightfall Legion",
+     "kinds": [
+      "atk_up"
+     ],
+     "labels": [
+      "Attack Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Shadow World",
+     "kinds": [
+      "type_extra"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Children of the Mist",
+     "kinds": [
+      "type_taken_down",
+      "type_dmg_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Estrella",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Corrosive Color",
+     "kinds": [
+      "enemy_def_down"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Dawn Canvas",
+     "kinds": [
+      "atk_up",
+      "def_up"
+     ],
+     "labels": [
+      "Attack Up",
+      "Defense Up"
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Splendid Scene",
+     "kinds": [
+      "type_taken_down",
+      "type_dmg_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Seigel",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Armor of Night",
+     "kinds": [
+      "health_up"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Night's Defense",
+     "kinds": [
+      "own_type_atk_down",
+      "enemy_type_atk_down"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Vanguard of Eternity",
+     "kinds": [
+      "type_normal_skill_down"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Aisling",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Songs of the Ancestors",
+     "kinds": [
+      "dmg_up"
+     ],
+     "labels": [
+      "Damage Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Rock Storm",
+     "kinds": [
+      "type_extra",
+      "enemy_dmg_down"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Forest Fury",
+     "kinds": [
+      "type_extra"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ursar",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Forest Spores",
+     "kinds": [
+      "enemy_atk_down"
+     ],
+     "labels": [
+      "Enemy Troops Attack Down"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Horn of the Ancients",
+     "kinds": [
+      "type_leth_up",
+      "enemy_def_down"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Poison Tips",
+     "kinds": [
+      "type_extra",
+      "enemy_taken_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Aiden",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Starfire Wall",
+     "kinds": [
+      "def_up"
+     ],
+     "labels": [
+      "Defense Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Scarlet Brigade",
+     "kinds": [
+      "atk_up",
+      "def_up"
+     ],
+     "labels": [
+      "Attack Up",
+      "Defense Up"
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Rush",
+     "kinds": [
+      "atk_up"
+     ],
+     "labels": [
+      "Attack Up"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Eleanor",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Theoretical Advantage",
+     "kinds": [
+      "enemy_def_down"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Pierce Caliber",
+     "kinds": [
+      "type_extra",
+      "type_dmg_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Trajectoids",
+     "kinds": [
+      "dmg_vs_type"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bertha",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Dissection",
+     "kinds": [
+      "leth_up"
+     ],
+     "labels": [
+      "Lethality Up"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Vengeance",
+     "kinds": [
+      "type_extra",
+      "type_atk_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Lethal Precision",
+     "kinds": [
+      "type_extra",
+      "enemy_taken_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Jordan",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Blessings of the Deep",
+     "kinds": [
+      "health_up"
+     ],
+     "labels": [
+      null
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Tsunami Strike",
+     "kinds": [
+      "type_leth_up",
+      "enemy_def_down"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Unbreakable Dam",
+     "kinds": [
+      "type_normal_skill_down"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Nikola",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Static Frailty",
+     "kinds": [
+      "enemy_atk_down"
+     ],
+     "labels": [
+      "Enemy Troops Attack Down"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Static Tips",
+     "kinds": [
+      "type_extra",
+      "enemy_def_down"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Resonance Upgrade",
+     "kinds": [
+      "type_taken_down",
+      "type_dmg_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Aisha",
+   "expedition": [
+    {
+     "skill": 1,
+     "name": "Fire Armor",
+     "kinds": [
+      "taken_down"
+     ],
+     "labels": [
+      "Damage Taken Down"
+     ]
+    },
+    {
+     "skill": 2,
+     "name": "Scorching Tides",
+     "kinds": [
+      "enemy_type_def_down",
+      "type_atk_up"
+     ],
+     "labels": [
+      null,
+      null
+     ]
+    },
+    {
+     "skill": 3,
+     "name": "Light Blast",
+     "kinds": [
+      "type_extra"
+     ],
+     "labels": [
+      null
+     ]
+    }
+   ]
+  }
+ ]
+}

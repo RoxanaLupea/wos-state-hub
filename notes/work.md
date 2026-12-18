@@ -10,8 +10,10 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   level used. Chance / every-N-turns skills stored as worded, never averaged, until tested. Exploration skills stored,
   not used.
 - Step 1 done: data/captures/hero-skills-wiki.json, every WOS Wiki hero page (68 heroes incl. S18 Jordan, Nikola,
-  Aisha), all skills in order and the widgets, wording exact. Next: step 2, sort each skill by wording against the groups
-  already confirmed; step 3, check every WOS Nerds test (only those whose numbers hold go in, rejected ones with reason).
+  Aisha), all skills in order and the widgets, wording exact.
+- Step 2 started (18 Dec 18:55): data/captures/skill-labels.json sorts every expedition skill into a wording kind; the
+  6 kinds seen in her screenshots carry the game label, the rest are null. Waits on her: one screenshot per unknown
+  kind (22 skills, listed in the file). Next: step 3, check every WOS Nerds test (only those whose numbers hold go in, rejected ones with reason).
 - Her tests: Claude Sheet "WOS rally tests" (claude.ai/artifact/XnttRNjR14x45N4WcSaTkh, Facility tests tab = clean runs).
 
 ## Now: Tyrant level 6 and predictions (18 Dec 13:55)
