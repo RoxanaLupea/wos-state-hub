@@ -1,11 +1,12 @@
-// Admin › Skills (Roxanne, 18 Dec 21:34): every expedition skill sorted into the groups its game label puts it in,
-// what is confirmed by a test and what only by its label, and the tests themselves. A plain page for admins, built
+// Admin › Skills (Roxanne, 18 Dec 21:34 and 22:37): each category, what is confirmed, the confirmed heroes with
+// their skill, then those suspected to be in it from their skill's description. A plain page for admins, built
 // from the shared working-page parts; the tables are in supabase/hero-skills.sql.
-import { dataTable, text, workSection, type Column } from './data-table.ts';
+import './skills-page.css';
+import { workSection } from './data-table.ts';
 import { escapeForPage } from './escape.ts';
 import type { Row } from '../data/records.ts';
 
-const SKILL_TABLES = ['heroes', 'hero_skills', 'skill_groups', 'skill_effects', 'skill_tests', 'skill_test_skills'];
+const SKILL_TABLES = ['heroes', 'hero_skills', 'skill_groups', 'skill_effects'];
 
 // One label of one skill, with the hero and skill it belongs to.
 class SkillEffect {
@@ -26,32 +27,31 @@ class SkillGroup {
   get note(): string | null { return this.group.note ? String(this.group.note) : null; }
   get isConfirmed(): boolean { return this.effects.some(effect => effect.isConfirmed); }
 
-  sorted(): SkillEffect[] {
-    return this.effects.slice().sort((left, right) =>
-      Number(right.isConfirmed) - Number(left.isConfirmed) ||
-      String(left.hero.name).localeCompare(String(right.hero.name)) || left.skillNumber - right.skillNumber);
+  // Each skill once, by hero then skill number.
+  private listOf(isConfirmed: boolean): SkillEffect[] {
+    const seen = new Set<string>();
+    return this.effects
+      .filter(one => one.isConfirmed === isConfirmed)
+      .sort((left, right) => String(left.hero.name).localeCompare(String(right.hero.name)) || left.skillNumber - right.skillNumber)
+      .filter(one => !seen.has(String(one.skill.id)) && Boolean(seen.add(String(one.skill.id))));
   }
 
+  // The category: its name, what is confirmed, the confirmed heroes, then the suspected ones (her, 18 Dec 22:37).
   markup(): string {
-    const columns: Column<SkillEffect>[] = [
-      { label: 'Hero', cell: one => text(one.hero.name) },
-      { label: 'Skill', cell: one => `${one.skillNumber}. ${text(one.skill.name)}` +
-        (one.skillNumber === 1 ? ' · joiner skill' : '') + `<small>${text(one.wording)}</small>`, isLong: true },
-      { label: 'Label', cell: one => (one.isConfirmed ? 'Confirmed' : 'By label') +
-        `<small>${text(one.effect.label)}</small><small>${one.effect.label_from === 'game' ? 'read in the game' : 'from the wording'}</small>` }
-    ];
-    const note = this.note ? `<p class="work-line">${escapeForPage(this.note)}</p>`
-      : '<p class="work-line">Not tested yet: the skills are here by their label only.</p>';
-    return workSection(this.name, note + dataTable(columns, this.sorted(), 'No skill has this label.'));
+    const entry = (one: SkillEffect) =>
+      `<li><span class="skill-hero">${escapeForPage(String(one.hero.name))}</span> ${one.skillNumber}. ${escapeForPage(String(one.skill.name))}</li>`;
+    const list = (title: string, effects: SkillEffect[], emptyText: string) =>
+      `<div class="skill-list"><h3>${title}</h3>` +
+      (effects.length ? `<ul>${effects.map(entry).join('')}</ul>` : `<p class="work-line">${emptyText}</p>`) + '</div>';
+    const explanation = this.note ?? 'No test yet: the skills below are suspected to stack together from their description.';
+    return workSection(this.name, `<p class="work-line">${escapeForPage(explanation)}</p>` +
+      list('Confirmed', this.listOf(true), 'None yet.') + list('Suspected', this.listOf(false), 'None.'));
   }
 }
 
 // The whole page, built once the tables are read.
 export class SkillsPage {
   private readonly groups: SkillGroup[];
-  private readonly tests: Row[];
-  // Each test's skills, as 'Hero 1'.
-  private readonly skillsByTest = new Map<string, string[]>();
 
   constructor(rows: Record<string, Row[]>) {
     const heroesById = new Map(rows.heroes.map(hero => [String(hero.id), hero]));
@@ -66,28 +66,13 @@ export class SkillsPage {
       if (skill && hero && group) group.effects.push(new SkillEffect(effect, skill, hero));
     }
     this.groups = Array.from(groupsById.values());
-    this.tests = rows.skill_tests.slice().sort((left, right) => Number(left.id) - Number(right.id));
-    for (const link of rows.skill_test_skills) {
-      const skill = skillsById.get(String(link.skill_id));
-      const hero = skill ? heroesById.get(String(skill.hero_id)) : undefined;
-      if (!skill || !hero) continue;
-      const names = this.skillsByTest.get(String(link.test_id)) ?? [];
-      names.push(`${hero.name} ${skill.slot}`);
-      this.skillsByTest.set(String(link.test_id), names);
-    }
   }
 
   markup(): string {
     const confirmed = this.groups.filter(group => group.isConfirmed);
     const untested = this.groups.filter(group => !group.isConfirmed);
-    const testColumns: Column[] = [
-      { label: 'Test', cell: test => text(test.title) + `<small>${text(test.source)}</small>` },
-      { label: 'Numbers', cell: test => text(test.numbers) +
-        `<small>${text((this.skillsByTest.get(String(test.id)) ?? []).join(', '))}. ${text(test.setup)}</small>`, isLong: true },
-      { label: 'Conclusion', cell: test => text(test.conclusion), isLong: true }
-    ];
-    return '<div class="work-page">' + confirmed.concat(untested).map(group => group.markup()).join('') +
-      workSection('Tests', dataTable(testColumns, this.tests, 'No test is stored.')) + '</div>';
+    return '<div class="work-page skills-page"><div class="skill-groups">' +
+      confirmed.concat(untested).map(group => group.markup()).join('') + '</div></div>';
   }
 }
 
