@@ -2614,8 +2614,9 @@ function workingPageMarkup(openPage: string, subPage: string): string {
     };
     const family = allianceFamilyOf(viewedAllianceId());
     const allyTags = alliances.filter(one => family.includes(one.id) || (!!one.connectedToId && family.includes(one.connectedToId))).map(one => one.tag);
-    // The alliances an item can belong to: the viewer's family first (her, 16:21), then the others in the site's order.
-    const ordered = inAllianceOrder(alliancesStillHere(alliances));
+    // The alliances an item can belong to: the viewer's family first (her, 16:21), then the others in the site's order;
+    // those marked as gone last, as they still stand on the map and may come back (her, 18 Dec 03:40: FUN).
+    const ordered = [...inAllianceOrder(alliancesStillHere(alliances)), ...inAllianceOrder(alliances.filter(one => one.leftOn))];
     const familyFirst = [...ordered.filter(one => allyTags.includes(one.tag)), ...ordered.filter(one => !allyTags.includes(one.tag))]
       .map(one => ({ id: one.id, tag: one.tag }));
     return hiveMapPage(mapCities, ourTag, colourOf, { stateNumber: Number(STATE_NUMBER), redraw: draw, canPlace, allianceColour, allyTags, alliances: familyFirst,
