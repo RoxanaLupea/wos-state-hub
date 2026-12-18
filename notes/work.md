@@ -3,6 +3,17 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: hero database and joiner groups (18 Dec 18:40)
+- Goal (her): a picker. Pick 3 rally lead heroes (9 expedition skills, all at Lv. 5), then rank joiners by what their
+  first expedition skill adds on top. Same group adds, different groups multiply; groups only count once confirmed.
+  Garrison the same way (hold against several rallies). Hero pages show all 5 levels; math always Lv. 5; tests keep the
+  level used. Chance / every-N-turns skills stored as worded, never averaged, until tested. Exploration skills stored,
+  not used.
+- Step 1 done: data/captures/hero-skills-wiki.json, every WOS Wiki hero page (68 heroes incl. S18 Jordan, Nikola,
+  Aisha), all skills in order and the widgets, wording exact. Next: step 2, sort each skill by wording against the groups
+  already confirmed; step 3, check every WOS Nerds test (only those whose numbers hold go in, rejected ones with reason).
+- Her tests: Claude Sheet "WOS rally tests" (claude.ai/artifact/XnttRNjR14x45N4WcSaTkh, Facility tests tab = clean runs).
+
 ## Now: Tyrant level 6 and predictions (18 Dec 13:55)
 - Built on branch tyrant-level-six (4cbdca1; not on the preview or live yet): Settings on the Timeline's line (R4s/R5s of
   the registered alliances, admins) with a Level 6 tick each; chests go to the others; "Level 6 reached in DVL" + bonuses
