@@ -34,6 +34,12 @@ export function tyrantPlacePoint(place) {
 // startMinute: the event's start in minutes since 1970 (UTC); nowMinute: the time now, the same way.
 // part: the whole page on a computer; on the phone each in its own tab (her, 11 Dec 23:17): 'schedule', 'skills', 'map'.
 // map: the alliances placed on the map and its drafts bar (battle-planning.ts, tyrantMapMarkup).
+// The state's trivia answers per run, by its first day (UTC), 0 the left answer and 1 the right, as in the game (her).
+const TRIVIA_PICKS: Record<string, number[]> = {
+  // 18 Dec 13:59: under 1 h, no, over 70M, over 0.5 h, under 1 h.
+  '2026-12-14': [0, 1, 1, 1, 0]
+};
+
 export function tyrantSchedulePage(startMinute: number, nowMinute: number, part = 'all', map: any = null): string {
   // Her test slider (12 Dec 07:20, 14:05): a moment picked stands in for now, in minutes after the start, so every part shows it.
   const testMinute = typeof window !== 'undefined' ? window.TS_TEST_MINUTE : undefined;
@@ -334,12 +340,16 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
          ['Gather 50 Iron in the Wilderness', '1'], ...[1, 1, 2, 3, 4, 7, 10, 14, 18, 24, 30].map((points, level) => [`Train 1 Lv. ${level + 1} Troop`, String(points)])]
         .map(([task, points]) => `<div class="points-row"><span>${task}</span><span class="points-value">${points}</span></div>`).join('') +
         '<p class="points-note">A Chief Chest for every 20,000 points. Promoting troops earns the difference between the levels.</p></details>';
+  // The state's answers to the trivia, shown picked to everyone (her, 18 Dec 13:59), by the run's first day.
+  const runDay = new Date(startMinute * 60000).toISOString().slice(0, 10);
+  const triviaPicks = TRIVIA_PICKS[runDay];
   const TRIVIA = '<div class="ts-trivia">' + [['How long will the Frostdragon Tyrant in your Zone occupy the Capital?', '≤ 1 hours', '> 1 hours'],
         ['Will the first Chief to occupy the Capital of your Zone be the Frostdragon Tyrant in the end?', 'Yes', 'No'],
         ['How many enemy troops will the deadliest Chief defeat in your Frostdragon Tyrant zone?', '≤ 70M', '> 70M'],
         ['What will be the longest single-occupation of a Capital by a Frostdragon Tyrant across all Zones?', '≤ 0.5 hour', '> 0.5 hour'],
         ['What will be the shortest occupation of a Capital by a Frostdragon Tyrant across all Zones?', '≤ 1 hours', '> 1 hours']]
-        .map(([question, one, two]) => `<div class="ts-q"><span>${question}</span><p><i>${one}</i><i>${two}</i></p></div>`).join('') + '</div>';
+        .map(([question, one, two], index) => { const pick = triviaPicks?.[index];
+          return `<div class="ts-q"><span>${question}</span><p><i${pick === 0 ? ' class="ts-picked"' : ''}>${one}</i><i${pick === 1 ? ' class="ts-picked"' : ''}>${two}</i></p></div>`; }).join('') + '</div>';
 
   const skills = [['dragonic-revival', 'Dragonic Revival', '10,000', '30', '10'], ['wyrmbreath-hold', 'Wyrmbreath Hold', '20,000', '30', '10'],
     ['swift-emberwing', 'Swift Emberwing', '20,000', '30', '10'], ['dragonclaw-rupture', 'Dragonclaw Rupture', '20,000', '30', '10'],
@@ -360,7 +370,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const card = (title, body, extra = '') => `<section class="ts-phase ts-info ${extra}"><h3>${title}</h3>${body}</section>`;
   // The game's own explanation (Help Center, "What is Champions' Eve?"); what the levels give sits on the levels.
   const champions = card('Champions’ Eve',
-    `<div class="ts-key">Open your Chief Chests only in ${joinWords}.</div>` +
+    (playing.length && !stillOpening.length ? '' : `<div class="ts-key">Open your Chief Chests only in ${stillOpening.length ? stillOpening.join(' or ') : joinWords}.</div>`) +
     '<div class="ts-facts">' +
     `<div class="ts-fact"><img src="${BASE}images/items/chief-chest.png" alt=""><span>A Chief Chest for every <b>20,000</b> Personal Preparation Points.</span></div>` +
     '<div class="ts-fact"><span class="ts-fact-pad"></span><span>Each chest you open adds Alliance Preparation Points to the alliance you are in. They stay there if you leave.</span></div>' +

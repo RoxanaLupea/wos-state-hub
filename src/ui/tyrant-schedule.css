@@ -757,3 +757,6 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
   .ts-page > .ts-col > .ts-timeline-head.ts-has-gear { display: flex; justify-content: flex-end; margin: 0 0 0.5rem; }
   .ts-timeline-head.ts-has-gear .ts-head-word { display: none; }
 }
+/* The state's trivia answer, picked as in the game: filled in the page's colour; the other answer stays quiet. */
+.ts-q i.ts-picked { background: var(--section); color: #0b1020; box-shadow: none; }
+.ts-q p:has(.ts-picked) > i:not(.ts-picked) { opacity: 0.55; }
