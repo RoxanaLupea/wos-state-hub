@@ -6,6 +6,12 @@ import { readEveryRow } from './read-every-row.ts';
 
 export type Row = Record<string, unknown>;
 
+// Frostdragon Tyrant: an alliance's "Level 6 reached", set by its R4s and R5s (supabase/tyrant-level-six.sql).
+export async function setRosterLevelSix(rosterId: number, reached: boolean): Promise<void> {
+  const { error } = await database().rpc('set_roster_level_six', { roster: rosterId, reached });
+  if (error) throw new Error(error.message);
+}
+
 // The columns that put a table's rows in a fixed order, for reading it in pages: its key.
 const KEY_COLUMNS: Record<string, string[]> = {
   result_details: ['result_id', 'detail_key'],

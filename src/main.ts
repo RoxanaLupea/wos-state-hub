@@ -92,7 +92,7 @@ import {
   type AllianceTimesRowsOptions, type TimesTimelineRow
 } from './ui/alliance-times-rows.ts';
 import { EDIT_ICON, allianceTimeForm, dateChangeForm, editButton, fortForm, pencilButton, scheduleForm } from './ui/edit-forms.ts';
-import { deleteRow, loadRows, saveRow, type Row } from './data/records.ts';
+import { deleteRow, loadRows, saveRow, setRosterLevelSix, type Row } from './data/records.ts';
 import { keepRead, keepReadsFor, keptRead } from './data/kept-reads.ts';
 import { removeGameAccount, saveGameAccount, setGameAccountKinds } from './data/player-profile.ts';
 import {
@@ -5018,9 +5018,10 @@ function tyrantMap(run: BattleWindow) {
   const main = person ? myGameAccounts().find(one => one.kind === 'main') : undefined;
   // The alliances picked in Line-up, in the site's order: "Join ICE" or "Join ICE or TFS" (her, 12 Dec).
   const rosters = tyrantRun()?.rosters ?? [];
-  const playing = inAllianceOrder(rosters, roster => allianceById(String(roster.alliance_id)) ??
-    { id: String(roster.alliance_id), tag: String(roster.alliance_id), sortOrder: 999, isMain: false, isStateAlliance: false, mainAllianceId: null } as Alliance)
-    .map(roster => allianceById(String(roster.alliance_id))?.tag ?? String(roster.alliance_id));
+  const ordered = inAllianceOrder(rosters, roster => allianceById(String(roster.alliance_id)) ??
+    { id: String(roster.alliance_id), tag: String(roster.alliance_id), sortOrder: 999, isMain: false, isStateAlliance: false, mainAllianceId: null } as Alliance);
+  const tagOf = (roster: Row) => allianceById(String(roster.alliance_id))?.tag ?? String(roster.alliance_id);
+  const playing = ordered.map(tagOf);
   // None picked yet: the state alliance (her, 12 Dec 07:49: "the state alliance, which is ICE").
   const stateTag = alliancesStillHere(alliances).find(one => one.isStateAlliance)?.tag;
   if (!playing.length && stateTag) playing.push(stateTag);
@@ -5034,7 +5035,10 @@ function tyrantMap(run: BattleWindow) {
   };
   // The map and the instructions (the SvS plan's pieces), both drafted by the battle roles.
   const map = tyrantMapMarkup(context);
-  return { playing, admin: isAdmin(person), ...map, plan: tyrantPlanMarkup(context) };
+  // Level 6 reached per registered alliance (her, 18 Dec 13:39), in the alliances' order; each ticked by its own R4s and R5s.
+  const levelSix = ordered.map(roster => ({ rosterId: Number(roster.id), tag: tagOf(roster),
+      reached: roster.chest_level_six === true, mayTick: leadsAlliance(person, String(roster.alliance_id)) }));
+  return { playing, admin: isAdmin(person), ...map, plan: tyrantPlanMarkup(context), levelSix, levelSixOpen: workChoices.get('ts-six') === 'open' };
 }
 
 function battleContext(): BattleContext | null {
@@ -5136,6 +5140,17 @@ function attendanceOf(eventTypeId: string, battleDate: string): AttendanceLine[]
 // Frostdragon Tyrant's Roster (tyrant-roster.ts): its rosters are kept per alliance under the run's battle day.
 
 interface TyrantRun { battleDate: string; rosters: Row[]; members: Row[] }
+
+// An alliance's "Level 6 reached" on the Tyrant timeline, by its R4s and R5s (her, 18 Dec 13:39).
+async function tickLevelSix(rosterId: number, reached: boolean): Promise<void> {
+  try {
+    await setRosterLevelSix(rosterId, reached);
+    await rereadTables('rosters');
+  } catch (error) {
+    window.alert(`Not saved: ${(error as Error).message}`);
+  }
+  draw();
+}
 
 function tyrantRun(): TyrantRun | null {
   const run = tyrantRunNow();
@@ -7433,6 +7448,11 @@ function startListening(): void {
       const view = target?.closest<HTMLElement>('[data-ts-view]');
       if (view) { (window as any).TS_BATTLE_VIEW = view.dataset.tsView; draw(); }
       if (target?.closest('[data-ts-slider-off]')) { delete (window as any).TS_TEST_MINUTE; draw(); }
+      // Timeline › Settings: open or close it, tick an alliance's Level 6, or close it with a click elsewhere.
+      const six = target?.closest<HTMLElement>('[data-ts-six]')?.dataset.tsSix;
+      if (six === 'open') { workChoices.set('ts-six', workChoices.get('ts-six') === 'open' ? '' : 'open'); draw(); }
+      else if (six?.startsWith('tick|')) void tickLevelSix(Number(six.split('|')[1]), six.split('|')[2] === 'yes');
+      else if (workChoices.get('ts-six') === 'open' && !target?.closest('.ts-six-panel')) { workChoices.set('ts-six', ''); draw(); }
     });
     document.addEventListener('change', event => { if (event.target instanceof HTMLElement) fortPlaceChange(event.target); });
     // Frostdragon Tyrant's Roster: this run's qualifying power, kept for the next run.
