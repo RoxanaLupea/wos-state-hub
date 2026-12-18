@@ -614,7 +614,7 @@ function lakePieceChoices(item: PlacedElement): string {
 }
 // A choice made: its corners turned (saved, lake_corners: to land, or to ice where it may be), its piece kept; Auto: the
 // tile's corners and piece back to the rule.
-function setLakeOption(item: PlacedElement, option: LakeOption | null): void {
+function setLakeOption(item: PlacedElement, option: LakeOption | null, action: 'pick' | 'auto' = 'pick'): void {
   if (!hooks) return;
   const corners = LakeShape.cornersOf(item.x, item.y), key = `${item.x},${item.y}`;
   const wanted: Corner[] = option ? [...option.land.map(c => ({ ...c, ice: false })), ...option.ice.map(c => ({ ...c, ice: true }))] : [];
@@ -625,8 +625,12 @@ function setLakeOption(item: PlacedElement, option: LakeOption | null): void {
   const toRemove = savedNow.filter(one => !wanted.some(c => same(one, c) && !!one.ice === !!c.ice));
   // the tile and its neighbours as the choice showed them; a tile on its default piece needs no row
   const tiles = option ? [{ x: item.x, y: item.y, piece: option.piece }, ...option.neighbours] : [];
-  const toSave = tiles.filter(one => !LakePieceSet.isDefault(one.piece) && lakePicks.get(`${one.x},${one.y}`) !== one.piece);
-  const toForget = option ? tiles.filter(one => LakePieceSet.isDefault(one.piece) && lakePicks.has(`${one.x},${one.y}`))
+  // The tile itself always keeps the piece picked: the game's most common piece is not always what the rule shows
+  // there, as the rule picks the one whose edges meet best (734:451, her 18 Dec 02:24: "the 2nd one won't be selected").
+  const isTile = (one: { x: number; y: number }) => one.x === item.x && one.y === item.y;
+  const pinned = (one: { x: number; y: number; piece: string }) => (isTile(one) && action !== 'auto') || !LakePieceSet.isDefault(one.piece);
+  const toSave = tiles.filter(one => pinned(one) && lakePicks.get(`${one.x},${one.y}`) !== one.piece);
+  const toForget = option ? tiles.filter(one => !pinned(one) && lakePicks.has(`${one.x},${one.y}`))
     : lakePicks.has(key) ? [{ x: item.x, y: item.y, piece: '' }] : [];
   const state = hooks.stateNumber;
   // Shown at once; the database is told after.
@@ -1647,7 +1651,7 @@ function watchClicks(): void {
       const item = placed?.find(one => one.id === selectedId);
       const option = lakeOptions[Number(target.closest<HTMLElement>('[data-option]')?.dataset.option)];
       // Auto: the rule's piece, the first choice (her, 17 Dec 20:27)
-      if (item) setLakeOption(item, action === 'lake-auto' ? lakeOptions[0] ?? null : option ?? null);
+      if (item) setLakeOption(item, action === 'lake-auto' ? lakeOptions[0] ?? null : option ?? null, action === 'lake-auto' ? 'auto' : 'pick');
       return;
     }
     if (action === 'lock') {
