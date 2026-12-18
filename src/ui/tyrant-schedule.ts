@@ -389,7 +389,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
       // Where level 6 was reached, in the same line and without its bonuses, already on the card (her, 18 Dec 14:38-14:40).
       (levelSix.length ? ` Level 6 reached in ${levelSix.map(tag => `<b class="ts-chest-word">${escapeText(tag)}</b>`).join(' and ')}.` : '') + '</div>') +
     '<div class="ts-facts">' +
-    `<div class="ts-fact"><img src="${BASE}images/items/chief-chest.png" alt=""><span>A Chief Chest for every <b>20,000</b>${POINTS_ICON} Personal Preparation Points.</span></div>` +
+    `<div class="ts-fact"><img src="${BASE}images/items/chief-chest.png" alt=""><span>A Chief Chest for every <b>20,000</b>${POINTS_ICON}.</span></div>` +
     '<div class="ts-fact"><span class="ts-fact-pad"></span><span>Each chest you open adds Alliance Preparation Points to the alliance you are in. They stay there if you leave.</span></div>' +
     // Frostdragon Battlefield Alliance bonus in place of Alliance Preparation Level; How to get points at the bottom
     // (her, 18 Dec 14:50).
