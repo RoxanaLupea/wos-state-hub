@@ -7,7 +7,7 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Built on branch tyrant-level-six (4cbdca1; not on the preview or live yet): Settings on the Timeline's line (R4s/R5s of
   the registered alliances, admins) with a Level 6 tick each; chests go to the others; "Level 6 reached in DVL" + bonuses
   in line with "Open"; "PREDICTIONS are open." in dispatch and Eve; Export on dark glass. Needs supabase/tyrant-level-six.sql
-  applied (her ok 13:56); DVL saved as reached. Trivia answers shown picked (her 13:59; TRIVIA_PICKS by run). Info on 6, 5, 5 columns (her 14:05). Levels as a ladder: bonuses just under the bar, centred between dots, Lv. 5-6 gives both, nothing after 6 (her 14:20-14:25). Battlefield: Capital, Spires (names, bonuses), Dragonite with sources; no clock times (timeline has them); Personal Points only once every source is known. Waits on her Dragonite picture (the large ore stands in). Next: preview or live (ask).
+  applied (her ok 13:56); DVL saved as reached. Trivia answers shown picked (her 13:59; TRIVIA_PICKS by run). Info on 6, 5, 5 columns (her 14:05). Levels as a ladder: bonuses just under the bar, centred between dots, Lv. 5-6 gives both, nothing after 6 (her 14:20-14:25). Battlefield: Capital, Spires (names, bonuses), Dragonite with sources; no clock times (timeline has them); Personal Points only once every source is known. Her Dragonite picture in (18 Dec 17:44), on Dragonite and the Crystal Skill costs. Next: preview or live (ask).
   Predictions end 23 Dec 00:00 UTC (her game timer). Live still has the old trivia answers (preview has 16 Dec's).
 
 ## Now: Hive map on the PREVIEW (15 Dec; nothing live until she says)

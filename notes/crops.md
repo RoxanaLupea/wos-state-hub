@@ -300,6 +300,9 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
   (sword): named by matching them to the game's Building Details pictures, which carry the same weapons.
 - frostdragon-escort.webp: the armoured beast, as on the game's Battlefield Guide page.
 - dragonite-ore-small.webp and dragonite-ore-large.webp: my names; which is a Lv. 1 and which a Lv. 2 Ore is not known.
+  They are the Ore tiles on the map, not Dragonite itself (her, 18 Dec).
+- dragonite.webp: her Dragonite picture (18 Dec, the crystal shown when gathering Ore). Its white background and
+  shadow removed by a flood fill from the corners (cut-on-white.py punched holes in its white facets), 512 tall.
 - capital.webp: the Capital with the dragon.
 - skills/*.webp: her 8 Crystal Skill icons (Gemini, 11 Dec 20:30; originals her-pictures/frostdragon-tyrant/
   2026-12-11-skill-*.jpg), cut off black with cut-on-white.py, 512 wide, the white frame kept. Named by matching them to
