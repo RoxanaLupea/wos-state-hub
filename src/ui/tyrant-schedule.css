@@ -907,3 +907,9 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-ladder .ts-ladder-gain b { margin-top: 0.375rem; }
 @media (max-width: 999.98px) { .ts-ladder i.ts-gain-lv { font-size: 0.4375rem; padding: 0.0625rem 0.1875rem; } }
 @media (min-width: 1000px) { .ts-ladder i.ts-gain-lv { font-size: 0.5625rem; padding: 0.0625rem 0.25rem; } }
+/* Championship Prediction in the third column, Crystal Skills in the second (her, 18 Dec 16:18). The phone keeps its tabs. */
+@media (min-width: 1000px) {
+  .ts-info-page > .ts-info-col:nth-child(2) { grid-column: 12 / 17; grid-row: 1; }
+  .ts-info-page > .ts-info-col:nth-child(3) { grid-column: 7 / 12; grid-row: 1; }
+  .ts-info-page > .ts-info-col:nth-child(1) { grid-row: 1; }
+}
