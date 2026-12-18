@@ -258,3 +258,4 @@ Mistakes: 50
 - 18 Dec 21:49: Training facilities: only 2 of 8 are saved as Lv. 2 (1068:486, 486:957); 6 are still Lv. 1 although she had said Training is Lv. 2 and expected all fixed. WOS Nerds has all 8 at Lv. 2.
 - 18 Dec 22:05: she asked how lakes/mountains would be picked without the buttons; I removed the 7 tiles and started reading code before answering.
 - 18 Dec 22:13: told her our map has no zones; the Hive map defines them (zoneOf: Fertile 450-749, Tundra 300-899, Icefield outside), only not drawn as ground.
+- 18 Dec 22:15: cut the 6x6 mountain as a 2:1 rectangle by guess instead of the way the lake pieces were made (game grid from the red tile, tile 550 x 389, several screenshots joined, cut along the diamonds).
