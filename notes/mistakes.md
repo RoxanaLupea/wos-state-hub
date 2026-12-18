@@ -250,3 +250,4 @@ Mistakes: 50
 - 18 Dec 15:16-15:22: guessed her points picture was for Championship points; it is the Tyrant points picture (the points tasks, chests and thresholds give). Asked her instead of reading her own words ("What kind of points are we gaining for those chests?").
 - 18 Dec 15:36-15:40: Battlefield card: wordy, wrong rules text (rally captain, fought alone, can be attacked), a label after the points icon, pills, values not aligned.
 - 18 Dec 15:44: asked for the Spire icon with name over buff, I also made it bold and put every row on a grid ("did i say to bold everything and put them on a grid?").
+- 18 Dec 17:48: she had said for days the Dragonite icon would go after the amounts (300, 600, 1,200); when her picture came I put it everywhere but there, then asked instead of doing it.
