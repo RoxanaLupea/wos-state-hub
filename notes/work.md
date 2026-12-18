@@ -3,13 +3,15 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: Hive map from WOS Nerds (18 Dec 23:50, on the preview)
-- Resources (6,624, locked) and Training Lv. 2 saved; resources 80% size, hidden with the castles.
-- Lakes: all 538 as shapes (supabase/map-lakes.sql), 30 locked; Water tool with Locked N/538 and Find next; tiles never
-  added. Mountains (1,929) not imported; she handles mountains herself.
-- Toolbar: no Now/Plan, no zoom, no #1458; Import, Territory, Squares, gap, ?, Full screen.
-- State › Map (the map as it is) and My alliance › Hive (each alliance's own plan, supabase/map-plans.sql) with Import
-  by kind, only onto empty tiles. Waiting on her look.
+## Now: Hive map (19 Dec 01:05, on the preview)
+- Lakes: all 538 as shapes (supabase/map-lakes.sql), 30 locked; Water tool, Locked N/538, Find next (random). Mountains
+  not imported; she handles them.
+- State › Map and My alliance › Hive (one plan per alliance, supabase/map-plans.sql); Import (E) of our own banners/HQs/traps.
+- Zoom: castles + resources go at a 13 px tile, names shrink and go at 17 px. Forts show their holder Fri-Sun, then
+  the next planned phase.
+- Drawn once (no region rebuild): lakes one small picture each + a sharp one for lakes seen close; lakes under
+  territory, mountains over. Zoom steps ~0.13 s here (were up to 0.9 s). Left: resources are still 6,600 SVG pictures
+  (squares/canvas would be next if her laptop still lags).
 
 ## Now: hero database and joiner groups (18 Dec 18:40)
 - Goal (her): a picker. Pick 3 rally lead heroes (9 expedition skills, all at Lv. 5), then rank joiners by what their
