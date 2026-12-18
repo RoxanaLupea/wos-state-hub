@@ -376,11 +376,11 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const ring = [['dragonclaw-rupture', 'dragonblood-ward', 'dragonic-revival'], ['swift-emberwing', null, 'dragonbone-shackle'],
     ['drakecrest-banner', 'dragonscale-aegis', 'wyrmbreath-hold']];
   const skillTile = file => { const [, name, cost, cd, last] = byName[file];
-    return `<div class="ts-ring-skill">${pic('skills/' + file)}<b>${pic('dragonite-ore-large')}${cost}</b><small>${name}</small>` +
+    return `<div class="ts-ring-skill">${pic('skills/' + file)}<b>${pic('dragonite')}${cost}</b><small>${name}</small>` +
       `<span class="ts-times"><span>${lineIcon(cooldownPath)}${cd}m</span><span>${lineIcon(lastsPath)}${last}m</span></span></div>`; };
   const skillCol = '<div class="ts-col ts-sidecol"><div class="ts-colhead">Crystal Skills</div><div class="ts-ring">' +
-    ring.flat().map(file => file ? skillTile(file) : `<div class="ts-ring-core">${pic('dragonite-ore-large')}</div>`).join('') + '</div>';
-  const SKILL_RING = '<div class="ts-ring">' + ring.flat().map(file => file ? skillTile(file) : `<div class="ts-ring-core">${pic('dragonite-ore-large')}</div>`).join('') + '</div>';
+    ring.flat().map(file => file ? skillTile(file) : `<div class="ts-ring-core">${pic('dragonite')}</div>`).join('') + '</div>';
+  const SKILL_RING = '<div class="ts-ring">' + ring.flat().map(file => file ? skillTile(file) : `<div class="ts-ring-core">${pic('dragonite')}</div>`).join('') + '</div>';
   // Info (her, 12 Dec): Champions' Eve on the left, the Championship Prediction in the middle, the battlefield then the
   // Crystal Skills on the right; values drawn, not spelled out ("It's about graphics. Show me, draw it").
   const card = (title, body, extra = '') => `<section class="ts-phase ts-info ${extra}"><h3>${title}</h3>${body}</section>`;
@@ -423,9 +423,8 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
       SPIRE_BONUS.map(([spire, bonus]) => `<span class="ts-give ts-give-named ts-spire">${pic(spire + '-spire')}<b>${spire[0].toUpperCase() + spire.slice(1)} Spire</b>` +
         `<small>+50% ${bonus}</small></span>`).join('')) +
     // Dragonite as one part with its sources, Escorts and Ores not repeated; no clock times, the timeline has them; no
-    // Personal Points until every source's amount is known (her, 18 Dec 16:05-16:11). Her Dragonite picture is to come;
-    // the large ore stands in.
-    fieldRow(pic('dragonite-ore-large'), 'Dragonite', 'The alliance’s currency for Crystal Skills.',
+    // Personal Points until every source's amount is known (her, 18 Dec 16:05-16:11). Her Dragonite picture (18 Dec).
+    fieldRow(pic('dragonite'), 'Dragonite', 'The alliance’s currency for Crystal Skills.',
       source(pic('frostdragon-escort'), 'Escort', '300') + source(pic('dragonite-ore-small'), 'Lv. 1 Ore', '600') +
       source(pic('dragonite-ore-large'), 'Lv. 2 Ore', '1,200')) + '</div>');
   // Rearmament: the infirmary rule from her rules screenshots and the two bonuses, as on the timeline.
