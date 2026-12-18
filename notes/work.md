@@ -13,6 +13,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   colour (olive) until she says. Still possibly missing: one Lv. 1 Gathering, near the top edge past 666:1068.
   12:42: lake pictures made in a background worker and none far out (the page stopped answering); on the preview
   (356ea25, branch lake-shapes). Facilities complete (74) and locked with forts and strongholds.
+  18 Dec 13:15 freeze check (workspace, her laptop window 1864x950, preview code): opening, zooming out to the whole
+  state and in over the 4 biggest lakes, scrolling: the page always answered; longest stall 0.15 s (0.4 s opening).
+  With the CPU slowed 4x: up to 0.6 s zooming over lakes, 2 s opening. Not yet checked on her laptop itself.
   Waiting on her: FUN's colour (its orange #F5A35C or another); banner pieces (frame, Base, white Badge) for facility
   names when zoomed out. Open: facilities grow a little when zoomed out, up to their ruins.
 - Where it stands, 16 Dec 22:30 (read first in a new chat):
