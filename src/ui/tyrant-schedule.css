@@ -799,6 +799,7 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
   .ts-ladder .ts-ladder-gain { padding-top: calc(1rem + 0.75rem + 0.625rem + 0.375rem); }
   .ts-ladder small { font-size: 0.5rem; }
 }
-/* The bonuses' name on two rows, each row beside one bonus (her, 18 Dec 14:43). */
-.ts-lv-key { display: grid; grid-template-columns: max-content max-content; column-gap: 1.25rem; row-gap: 0.375rem; align-items: center; }
-.ts-lv-key .ts-lv-key-name { flex: none; }
+/* The bonuses' name on two rows, both bonuses side by side beside it, each "Healing" over SPEED or COST (her, 18 Dec 14:46). */
+.ts-lv-key { display: flex; flex-wrap: nowrap; align-items: center; column-gap: 1.25rem; }
+.ts-lv-key .ts-lv-key-name { flex: none; line-height: 1.25; }
+.ts-lv-key .ts-lv-key-buff { display: inline-flex; align-items: center; gap: 0.375rem; line-height: 1.2; }
