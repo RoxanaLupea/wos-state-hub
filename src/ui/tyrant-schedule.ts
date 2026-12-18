@@ -390,7 +390,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     '<div class="ts-fact"><span class="ts-fact-pad"></span><span>Each chest you open adds Alliance Preparation Points to the alliance you are in. They stay there if you leave.</span></div>' +
     // Frostdragon Battlefield Alliance bonus in place of Alliance Preparation Level; How to get points at the bottom
     // (her, 18 Dec 14:50).
-    '</div>' + '<div class="ts-levels-title">Frostdragon Battlefield Alliance bonus</div>' + LEVELS_TRACK + POINTS_LIST);
+    '</div>' + '<div class="ts-part-title ts-bonus-title">Frostdragon Battlefield Alliance bonus</div>' + LEVELS_TRACK + POINTS_LIST);
   // The game's Championship Prediction: the Tyrant and the trivia, one card; what they cost and pay drawn as on the
   // first version (three bets of 1K, right 10K, wrong 500; 1K for each right answer).
   const prediction = card('Championship Prediction',
