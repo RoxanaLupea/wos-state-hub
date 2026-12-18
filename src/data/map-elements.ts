@@ -21,11 +21,20 @@ function placedOf(row: Record<string, unknown>): PlacedElement {
   };
 }
 
+// Read in pages: the database gives at most 1000 rows a request, and the map has more (18 Dec: 1005, five of them
+// unseen but still blocking their tiles).
+const PAGE_SIZE = 1000;
 export async function readMapElements(stateNumber: number): Promise<PlacedElement[]> {
-  const { data, error } = await database().from('map_elements')
-    .select('id, map, kind, x, y, alliance_id, created_at, locked').eq('state_number', stateNumber);
-  if (error) throw new Error(error.message);
-  return ((data ?? []) as Record<string, unknown>[]).map(placedOf);
+  const rows: Record<string, unknown>[] = [];
+  for (let from = 0; ; from += PAGE_SIZE) {
+    const { data, error } = await database().from('map_elements')
+      .select('id, map, kind, x, y, alliance_id, created_at, locked').eq('state_number', stateNumber)
+      .order('id').range(from, from + PAGE_SIZE - 1);
+    if (error) throw new Error(error.message);
+    rows.push(...((data ?? []) as Record<string, unknown>[]));
+    if ((data ?? []).length < PAGE_SIZE) break;
+  }
+  return rows.map(placedOf);
 }
 
 export async function placeMapElement(stateNumber: number, item: { kind: string; x: number; y: number; allianceId: string | null; map: string }): Promise<PlacedElement> {
