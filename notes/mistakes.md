@@ -242,3 +242,4 @@ Mistakes: 50
 
 - 17 Dec 20:15: the map drew the lake without the picked pieces, so different picker choices looked the same; found only after she asked.
 - 18 Dec 05:07: she asked me to check which facilities were missing; I saved 4 facilities, changed 1068:486's alliance and pushed a colour change to the preview without telling her anything first.
+- 18 Dec 14:27: she asked to remove the empty row under the first chest sentence on Tyrant Info; I moved the chest picture too ("i said don't add an empty row, not move the chest").
