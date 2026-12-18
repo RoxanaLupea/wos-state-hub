@@ -359,3 +359,6 @@ Differences from the game: WoSTools gives Rearmament 54 h (game 55 h); mobi.gg g
   2026-12-20 Tyrant roster (id 5), her as the source. Championship Prediction's timer, her screenshots 18 Dec 11:39 UTC:
   4d 12:25, so it ends 23 Dec 00:00 UTC; bar points 12/16 00:00, 12/18 00:00, 12/20 11:00, 12/20 17:00.
 - Trivia, the state's answers for this run (her decision, 18 Dec 13:59): under 1 h, No, over 70M, over 0.5 h, under 1 h.
+- Champions' Eve, DVL (her screenshot 18 Dec, 1d 11:39:06 left): Lv. 6, bar full, Total Points 284,750; "Unlocks Frostdragon
+  Battlefield Alliance bonus", healing speed Lv. 3 and healing cost Lv. 3. Her words: a bonus comes when a level's bar is full;
+  the last one when level 6's bar is full, not on unlocking level 6. Total Personal Points 711,385; next chest 11,385/20,000.
