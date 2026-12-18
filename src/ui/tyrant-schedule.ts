@@ -413,12 +413,12 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const givesPoints = (amount, words) => `<span class="ts-give ts-give-points"><b>${amount}</b>${POINTS_ICON}<small>${words}</small></span>`;
   const SPIRE_BONUS = [['shield', 'Defense'], ['blade', 'Attack'], ['dragonbane', 'Lethality'], ['life', 'Health']];
   const battlefield = card('Battlefield', '<div class="ts-field">' +
-    fieldRow(pic('capital'), 'Capital', 'Can be taken from 12:00 to 17:00 UTC. Whoever held it longest at the end is the Tyrant.') +
-    fieldRow(pic(ourSpire), 'Spires', 'Fought for 30 minutes every hour from 12:00 UTC. The alliance holding one gets its bonus for 30 minutes.',
+    fieldRow(pic('capital'), 'Capital', 'Contested from 12:00 to 17:00 UTC. The Chief who has held it longest when it closes becomes the Frostdragon Tyrant; only the rally captain’s time counts.') +
+    fieldRow(pic(ourSpire), 'Spires', 'Open for 30 minutes at the start of every hour from 12:00 UTC, then protected for 30. The alliance in control at the end of a round gains its bonus for 30 minutes.',
       SPIRE_BONUS.map(([spire, bonus]) => gives('+50%', bonus, pic(spire + '-spire'))).join('')) +
-    fieldRow(pic('frostdragon-escort'), 'Escorts', 'Every 30 minutes from 12:00 UTC. Fought alone.',
+    fieldRow(pic('frostdragon-escort'), 'Escorts', 'Appear in the Border Region every 30 minutes from 12:00 UTC. Each is fought by one Chief alone.',
       gives('300', '', pic('dragonite-ore-large')) + givesPoints('30,000', 'Personal Points')) +
-    fieldRow(pic('dragonite-ore-large'), 'Dragonite Ores', 'Every 30 minutes from 12:15 UTC. Can be attacked and taken.',
+    fieldRow(pic('dragonite-ore-large'), 'Dragonite Ores', 'Appear in the Border Region every 30 minutes from 12:15 UTC. Mine them for Dragonite, but other Chiefs can attack and take them.',
       gives('600', 'Lv. 1', pic('dragonite-ore-small')) + gives('1,200', 'Lv. 2', pic('dragonite-ore-large'))) + '</div>');
   // Rearmament: the infirmary rule from her rules screenshots and the two bonuses, as on the timeline.
   const rearmament = card('Rearmament', '<div class="ts-sub">In battle the infirmary has no limit. When you leave the battlefield it goes ' +
