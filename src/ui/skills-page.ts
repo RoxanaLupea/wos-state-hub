@@ -38,7 +38,7 @@ class SkillGroup {
       { label: 'Skill', cell: one => `${one.skillNumber}. ${text(one.skill.name)}` +
         (one.skillNumber === 1 ? ' · joiner skill' : '') + `<small>${text(one.wording)}</small>`, isLong: true },
       { label: 'Label', cell: one => (one.isConfirmed ? 'Confirmed' : 'By label') +
-        `<small>${text(one.effect.label)}, ${one.effect.label_from === 'game' ? 'read in the game' : 'from the wording'}</small>`, isLong: true }
+        `<small>${text(one.effect.label)}</small><small>${one.effect.label_from === 'game' ? 'read in the game' : 'from the wording'}</small>` }
     ];
     const note = this.note ? `<p class="work-line">${escapeForPage(this.note)}</p>`
       : '<p class="work-line">Not tested yet: the skills are here by their label only.</p>';
