@@ -1797,13 +1797,14 @@ function watchClicks(): void {
       return;
     }
     if (action === 'import') { importOpen = !importOpen; redraw(); return; }
-    // Find next: the next lake not yet locked, after the one selected, centred and selected (her, 18 Dec 22:58).
+    // Find next: a random lake not yet locked, never the one selected, centred and selected (her, 18 Dec 23:54:
+    // "don't take them in an order", so people are not all sent to the same lake).
     if (action === 'find-lake') {
-      const lakes = lakeShapes(), open = lakes.filter(one => !one.locked);
-      if (!open.length) { problem = 'Every lake is locked.'; redraw(); return; }
       const now = placed?.find(one => one.id === selectedId)?.shapeId;
-      const from = now ? lakes.findIndex(one => one.shapeId === now) : -1;
-      const next = lakes.slice(from + 1).find(one => !one.locked) ?? open[0];
+      const open = lakeShapes().filter(one => !one.locked);
+      if (!open.length) { problem = 'Every lake is locked.'; redraw(); return; }
+      const others = open.length > 1 ? open.filter(one => one.shapeId !== now) : open;
+      const next = others[Math.floor(Math.random() * others.length)];
       const tiles = (placed ?? []).filter(one => one.shapeId === next.shapeId);
       const middle = tiles.reduce((sum, one) => [sum[0] + one.x + 0.5, sum[1] + one.y + 0.5], [0, 0]).map(one => one / tiles.length);
       const map = mapOf();
