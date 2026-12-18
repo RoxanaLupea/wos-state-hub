@@ -12,8 +12,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Step 1 done: data/captures/hero-skills-wiki.json, every WOS Wiki hero page (68 heroes incl. S18 Jordan, Nikola,
   Aisha), all skills in order and the widgets, wording exact.
 - Step 2 started (18 Dec 18:55): data/captures/skill-labels.json sorts every expedition skill into a wording kind; the
-  6 kinds seen in her screenshots carry the game label, the rest are null. Waits on her: one screenshot per unknown
-  kind (22 skills, listed in the file). Next: step 3, check every WOS Nerds test (only those whose numbers hold go in, rejected ones with reason).
+  game labels for 30 skills she read (18 Dec 19:25, her ok) cover every kind; the other skills carry their kind's
+  label. Mia S2's game text differs from the wiki (Attack, not damage). Next: a test plan file (asked, not answered); step 3, check every WOS Nerds test (only those whose numbers hold go in, rejected ones with reason).
 - Her tests: Claude Sheet "WOS rally tests" (claude.ai/artifact/XnttRNjR14x45N4WcSaTkh, Facility tests tab = clean runs).
 
 ## Now: Tyrant level 6 and predictions (18 Dec 13:55)

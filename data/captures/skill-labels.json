@@ -1,5 +1,5 @@
 {
- "source": "Labels for the expedition skills in hero-skills-wiki.json, sorted by wording. A label is filled only where the game's Upgrade Preview label for that same wording was seen on Roxanne's screenshots of 18 Dec 2026 (Natalia, Molly, Jeronimo, Flint, Philly, Alonso, Logan, Greg, Lynn); everything else is null until a screenshot shows it. Labels say what kind of effect a skill is; they do not prove how groups combine, only tests do.",
+ "source": "Labels for the expedition skills in hero-skills-wiki.json, sorted by wording kind. game_labels: read in the game by Roxanne on 18 Dec 2026 (screenshots and read aloud). Other skills carry the label of their wording kind (label_source 'from wording'). Where a label leaves out troop types, the wording says which troops. Labels say what a skill gives; they do not prove how groups combine, only tests do.",
  "made": "2026-12-18",
  "kinds": {
   "dmg_up": {
@@ -28,141 +28,145 @@
   },
   "health_up": {
    "wording": "all troops' Health up",
-   "label": null
+   "label": "Health Up",
+   "seen_on": "Patrick S1, Greg S3"
   },
   "enemy_dmg_down": {
    "wording": "enemy troops' damage dealt down",
-   "label": null
+   "label": "Enemy Damage Down",
+   "seen_on": "Lumak Bokan S1, Greg S2"
   },
   "enemy_def_down": {
    "wording": "enemy troops' Defense down",
-   "label": null
+   "label": "Enemy Defense Down",
+   "seen_on": "Hendrik S1"
   },
   "enemy_leth_down": {
    "wording": "enemy troops' Lethality down",
-   "label": null
+   "label": "Enemy Lethality Down",
+   "seen_on": "Lloyd S1"
   },
   "enemy_taken_up": {
    "wording": "target's / enemies' damage taken up",
-   "label": null
+   "label": "Enemy Damage Taken Up",
+   "seen_on": "Mia S1"
   },
   "normal_atk_up": {
    "wording": "normal attack damage up",
-   "label": null
+   "label": "Normal Attack Damage Up",
+   "seen_on": "Reina S1"
   },
   "skill_dmg_up": {
    "wording": "skill damage dealt up",
-   "label": null
+   "label": "Skill Damage Up",
+   "seen_on": "Wu Ming S3"
   },
   "crit": {
    "wording": "crit rate",
-   "label": null
+   "label": "Critical Rate",
+   "seen_on": "Wayne S3"
   },
   "dodge": {
    "wording": "chance to dodge normal attacks",
-   "label": null
+   "label": "Dodge Rate Up",
+   "seen_on": "Reina S2"
   },
   "chance_more": {
    "wording": "chance of dealing +X% more damage",
-   "label": null
+   "label": "Damage Up",
+   "seen_on": "Mia S2"
   },
   "chance_hit": {
    "wording": "chance of dealing a 120-200% damage hit",
-   "label": null
+   "label": "Damage Up",
+   "seen_on": "Philly S2"
   },
   "extra_attack": {
    "wording": "all troops' extra attack / extra damage",
-   "label": null
+   "label": "Damage Up",
+   "seen_on": "Wayne S1"
   },
   "type_dmg_up": {
    "wording": "one troop type's damage dealt up",
-   "label": null
+   "label": "Damage Up (no troop type in the label)",
+   "seen_on": "Edith S1"
   },
   "type_taken_down": {
    "wording": "one troop type's damage taken down",
-   "label": null
+   "label": "Damage Taken Down (no troop type in the label)",
+   "seen_on": "Edith S1"
   },
   "type_normal_skill_down": {
    "wording": "one troop type's damage taken from normal attacks and skills down",
-   "label": null
+   "label": "Normal Attack Damage Taken Down + Skill Damage Taken Down",
+   "seen_on": "Wu Ming S1"
   },
   "type_def_up": {
    "wording": "one troop type's Defense up",
-   "label": null
+   "label": "Defense Up (no troop type in the label)",
+   "seen_on": "Gatot S1"
   },
   "type_atk_up": {
    "wording": "one troop type's Attack up",
-   "label": null
+   "label": "<troop> Attack Up",
+   "seen_on": "Vulcanus S3"
   },
   "type_leth_up": {
    "wording": "Lancer and Marksman Lethality up",
-   "label": null
+   "label": "Lancer and Marksman Lethality Up",
+   "seen_on": "Ursar S2"
   },
   "type_extra": {
    "wording": "one troop type deals extra damage",
-   "label": null
+   "label": "Damage Up",
+   "seen_on": "Sonya S3, Gordon S1"
   },
   "dmg_vs_type": {
    "wording": "damage dealt to a given enemy troop type",
-   "label": null
+   "label": "Extra Damage to <troop> Up, one per troop type",
+   "seen_on": "Wayne S2"
   },
   "enemy_type_taken_up": {
    "wording": "one enemy troop type's damage taken up",
-   "label": null
+   "label": "Enemy <troop> Damage Taken Up",
+   "seen_on": "Gordon S3"
   },
   "enemy_type_dmg_down": {
    "wording": "one enemy troop type's damage dealt down",
-   "label": null
+   "label": "Enemy <troop> Damage Dealt Down",
+   "seen_on": "Gordon S3"
   },
   "enemy_type_atk_down": {
    "wording": "enemy Marksman and Lancer Attack down",
-   "label": null
+   "label": "Enemy Lancer and Marksman Attack Down",
+   "seen_on": "Seigel S2"
   },
   "enemy_type_def_down": {
    "wording": "enemy Infantry and Lancer Defense down",
-   "label": null
+   "label": "Enemy Defense Down (no troop type in the label)",
+   "seen_on": "Vulcanus S3"
   },
   "own_type_atk_down": {
    "wording": "own Infantry's Attack down",
-   "label": null
+   "label": "Infantry Attack Down",
+   "seen_on": "Seigel S2"
   },
   "shield": {
    "wording": "Infantry shield equal to a share of Attack",
-   "label": null
+   "label": "Shield Value Up",
+   "seen_on": "Gatot S2"
   },
   "stun": {
    "wording": "stun",
-   "label": null
+   "label": "no label shown (Sonya S3 shows only Damage Up)",
+   "seen_on": "Sonya S3"
   },
   "not_combat": {
    "wording": "not a battle skill (gathering, research, speed...)",
    "label": "-"
   }
  },
- "screenshots_needed": [
-  "Patrick expedition skill 1 (Super Nutrients)",
-  "Lumak Bokan expedition skill 1 (Tactical Deception)",
-  "Hendrik expedition skill 1 (Worm's Ravage)",
-  "Lloyd expedition skill 1 (Bird Invasion)",
-  "Mia expedition skill 1 (Bad Luck Streak)",
-  "Mia expedition skill 2 (Lucky Charm)",
-  "Philly expedition skill 2 (Dosage Boost)",
-  "Reina expedition skill 1 (Assassin's Instinct)",
-  "Reina expedition skill 2 (Swift Jive)",
-  "Wu Ming expedition skill 1 (Shadow's Evasion)",
-  "Wu Ming expedition skill 3 (Elemental Resonance)",
-  "Wayne expedition skill 1 (Thunder Strike)",
-  "Wayne expedition skill 2 (Roundabout Hit)",
-  "Wayne expedition skill 3 (Fleet)",
-  "Edith expedition skill 1 (Strategic Balance)",
-  "Gatot expedition skill 1 (Golden Guard)",
-  "Gatot expedition skill 2 (King's Bestowal)",
-  "Gordon expedition skill 3 (Toxic Release)",
-  "Seigel expedition skill 2 (Night's Defense)",
-  "Vulcanus expedition skill 3 (True Strike)",
-  "Ursar expedition skill 2 (Horn of the Ancients)",
-  "Sonya expedition skill 3 (Torrential Impact)"
- ],
+ "screenshots_needed": [],
  "heroes": [
   {
    "name": "Cloris",
@@ -175,7 +179,8 @@
      ],
      "labels": [
       "-"
-     ]
+     ],
+     "label_source": "-"
     },
     {
      "skill": 2,
@@ -185,7 +190,8 @@
      ],
      "labels": [
       "-"
-     ]
+     ],
+     "label_source": "-"
     }
    ]
   },
@@ -200,7 +206,8 @@
      ],
      "labels": [
       "-"
-     ]
+     ],
+     "label_source": "-"
     },
     {
      "skill": 2,
@@ -210,7 +217,8 @@
      ],
      "labels": [
       "-"
-     ]
+     ],
+     "label_source": "-"
     }
    ]
   },
@@ -225,7 +233,8 @@
      ],
      "labels": [
       "-"
-     ]
+     ],
+     "label_source": "-"
     },
     {
      "skill": 2,
@@ -235,7 +244,8 @@
      ],
      "labels": [
       "-"
-     ]
+     ],
+     "label_source": "-"
     }
    ]
   },
@@ -250,7 +260,8 @@
      ],
      "labels": [
       "-"
-     ]
+     ],
+     "label_source": "-"
     },
     {
      "skill": 2,
@@ -260,7 +271,8 @@
      ],
      "labels": [
       "-"
-     ]
+     ],
+     "label_source": "-"
     }
    ]
   },
@@ -275,7 +287,8 @@
      ],
      "labels": [
       "Damage Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -285,7 +298,8 @@
      ],
      "labels": [
       "Damage Taken Down"
-     ]
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -300,7 +314,8 @@
      ],
      "labels": [
       "-"
-     ]
+     ],
+     "label_source": "-"
     },
     {
      "skill": 2,
@@ -310,7 +325,8 @@
      ],
      "labels": [
       "-"
-     ]
+     ],
+     "label_source": "-"
     }
    ]
   },
@@ -325,7 +341,8 @@
      ],
      "labels": [
       "Damage Taken Down"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -335,7 +352,8 @@
      ],
      "labels": [
       "Enemy Troops Attack Down"
-     ]
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -349,8 +367,12 @@
       "health_up"
      ],
      "labels": [
-      null
-     ]
+      "Health Up"
+     ],
+     "game_labels": [
+      "Health Up"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     },
     {
      "skill": 2,
@@ -360,7 +382,11 @@
      ],
      "labels": [
       "Attack Up"
-     ]
+     ],
+     "game_labels": [
+      "Attack Up"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     }
    ]
   },
@@ -375,7 +401,8 @@
      ],
      "labels": [
       "Damage Taken Down"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -385,7 +412,8 @@
      ],
      "labels": [
       "Damage Up"
-     ]
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -400,7 +428,8 @@
      ],
      "labels": [
       "Damage Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -410,7 +439,8 @@
      ],
      "labels": [
       "-"
-     ]
+     ],
+     "label_source": "-"
     }
    ]
   },
@@ -425,7 +455,8 @@
      ],
      "labels": [
       "Attack Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -435,7 +466,8 @@
      ],
      "labels": [
       "-"
-     ]
+     ],
+     "label_source": "-"
     }
    ]
   },
@@ -449,8 +481,12 @@
       "enemy_dmg_down"
      ],
      "labels": [
-      null
-     ]
+      "Enemy Damage Down"
+     ],
+     "game_labels": [
+      "Enemy Damage Down"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     },
     {
      "skill": 2,
@@ -460,7 +496,8 @@
      ],
      "labels": [
       "-"
-     ]
+     ],
+     "label_source": "-"
     }
    ]
   },
@@ -475,7 +512,8 @@
      ],
      "labels": [
       "Enemy Troops Attack Down"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -485,7 +523,8 @@
      ],
      "labels": [
       "-"
-     ]
+     ],
+     "label_source": "-"
     }
    ]
   },
@@ -500,7 +539,8 @@
      ],
      "labels": [
       "Damage Taken Down"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -510,7 +550,8 @@
      ],
      "labels": [
       "Attack Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -520,7 +561,8 @@
      ],
      "labels": [
       "Damage Up"
-     ]
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -536,8 +578,9 @@
      ],
      "labels": [
       "Defense Up",
-      null
-     ]
+      "Health Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -547,7 +590,8 @@
      ],
      "labels": [
       "-"
-     ]
+     ],
+     "label_source": "-"
     },
     {
      "skill": 3,
@@ -557,7 +601,8 @@
      ],
      "labels": [
       "Lethality Up"
-     ]
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -572,7 +617,8 @@
      ],
      "labels": [
       "Damage Taken Down"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -582,7 +628,8 @@
      ],
      "labels": [
       "Damage Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -592,7 +639,8 @@
      ],
      "labels": [
       "Damage Up"
-     ]
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -607,7 +655,8 @@
      ],
      "labels": [
       "Damage Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -617,7 +666,8 @@
      ],
      "labels": [
       "Attack Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -627,7 +677,8 @@
      ],
      "labels": [
       "Damage Up"
-     ]
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -641,8 +692,9 @@
       "type_dmg_up"
      ],
      "labels": [
-      null
-     ]
+      "Damage Up (no troop type in the label)"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -652,7 +704,8 @@
      ],
      "labels": [
       "Attack Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -662,7 +715,8 @@
      ],
      "labels": [
       "Lethality Up"
-     ]
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -679,7 +733,12 @@
      "labels": [
       "Attack Up",
       "Defense Up"
-     ]
+     ],
+     "game_labels": [
+      "Attack Up",
+      "Defense Up"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     },
     {
      "skill": 2,
@@ -688,8 +747,12 @@
       "chance_hit"
      ],
      "labels": [
-      null
-     ]
+      "Damage Up"
+     ],
+     "game_labels": [
+      "Damage Up"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     },
     {
      "skill": 3,
@@ -699,7 +762,11 @@
      ],
      "labels": [
       "Damage Taken Down"
-     ]
+     ],
+     "game_labels": [
+      "Damage Taken Down"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     }
    ]
   },
@@ -714,7 +781,8 @@
      ],
      "labels": [
       "Lethality Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -723,8 +791,9 @@
       "enemy_dmg_down"
      ],
      "labels": [
-      null
-     ]
+      "Enemy Damage Down"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -733,8 +802,9 @@
       "chance_more"
      ],
      "labels": [
-      null
-     ]
+      "Damage Up"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -749,7 +819,11 @@
      ],
      "labels": [
       "Damage Up"
-     ]
+     ],
+     "game_labels": [
+      "Damage Up"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     },
     {
      "skill": 2,
@@ -758,8 +832,12 @@
       "enemy_dmg_down"
      ],
      "labels": [
-      null
-     ]
+      "Enemy Damage Down"
+     ],
+     "game_labels": [
+      "Enemy Damage Down"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     },
     {
      "skill": 3,
@@ -768,8 +846,12 @@
       "health_up"
      ],
      "labels": [
-      null
-     ]
+      "Health Up"
+     ],
+     "game_labels": [
+      "Health Up"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     }
    ]
   },
@@ -783,8 +865,12 @@
       "enemy_taken_up"
      ],
      "labels": [
-      null
-     ]
+      "Enemy Damage Taken Up"
+     ],
+     "game_labels": [
+      "Enemy Damage Taken Up"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     },
     {
      "skill": 2,
@@ -793,8 +879,14 @@
       "chance_more"
      ],
      "labels": [
-      null
-     ]
+      "Damage Up"
+     ],
+     "game_labels": [
+      "Damage Up"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026",
+     "game_text": "Mia brings good luck to the Troops, granting a 50% chance of boosting troops' Attack by 10%/20%/30%/40%/50%.",
+     "game_text_note": "differs from the wiki (wiki: chance of dealing more damage on each attack)"
     },
     {
      "skill": 3,
@@ -804,7 +896,11 @@
      ],
      "labels": [
       "Damage Taken Down"
-     ]
+     ],
+     "game_labels": [
+      "Damage Taken Down"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     }
    ]
   },
@@ -819,7 +915,8 @@
      ],
      "labels": [
       "Enemy Troops Attack Down"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -829,7 +926,8 @@
      ],
      "labels": [
       "Damage Taken Down"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -838,8 +936,9 @@
       "health_up"
      ],
      "labels": [
-      null
-     ]
+      "Health Up"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -853,8 +952,9 @@
       "type_taken_down"
      ],
      "labels": [
-      null
-     ]
+      "Damage Taken Down (no troop type in the label)"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -863,8 +963,9 @@
       "type_dmg_up"
      ],
      "labels": [
-      null
-     ]
+      "Damage Up (no troop type in the label)"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -874,9 +975,10 @@
       "enemy_taken_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Up",
+      "Enemy Damage Taken Up"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -890,8 +992,12 @@
       "normal_atk_up"
      ],
      "labels": [
-      null
-     ]
+      "Normal Attack Damage Up"
+     ],
+     "game_labels": [
+      "Normal Attack Damage Up"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     },
     {
      "skill": 2,
@@ -900,8 +1006,12 @@
       "dodge"
      ],
      "labels": [
-      null
-     ]
+      "Dodge Rate Up"
+     ],
+     "game_labels": [
+      "Dodge Rate Up"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     },
     {
      "skill": 3,
@@ -910,8 +1020,9 @@
       "type_extra"
      ],
      "labels": [
-      null
-     ]
+      "Damage Up"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -926,7 +1037,8 @@
      ],
      "labels": [
       "Damage Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -935,8 +1047,9 @@
       "enemy_dmg_down"
      ],
      "labels": [
-      null
-     ]
+      "Enemy Damage Down"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -945,8 +1058,9 @@
       "type_atk_up"
      ],
      "labels": [
-      null
-     ]
+      "<troop> Attack Up"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -961,7 +1075,8 @@
      ],
      "labels": [
       "Damage Taken Down"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -970,8 +1085,9 @@
       "type_dmg_up"
      ],
      "labels": [
-      null
-     ]
+      "Damage Up (no troop type in the label)"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -980,8 +1096,9 @@
       "chance_hit"
      ],
      "labels": [
-      null
-     ]
+      "Damage Up"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -996,9 +1113,10 @@
       "type_dmg_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Taken Down (no troop type in the label)",
+      "Damage Up (no troop type in the label)"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -1007,8 +1125,9 @@
       "type_extra"
      ],
      "labels": [
-      null
-     ]
+      "Damage Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1020,7 +1139,8 @@
      "labels": [
       "Damage Up",
       "Damage Taken Down"
-     ]
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1034,8 +1154,9 @@
       "enemy_taken_up"
      ],
      "labels": [
-      null
-     ]
+      "Enemy Damage Taken Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -1045,9 +1166,10 @@
       "enemy_taken_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Up",
+      "Enemy Damage Taken Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1056,8 +1178,9 @@
       "extra_attack"
      ],
      "labels": [
-      null
-     ]
+      "Damage Up"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1071,8 +1194,12 @@
       "extra_attack"
      ],
      "labels": [
-      null
-     ]
+      "Damage Up"
+     ],
+     "game_labels": [
+      "Damage Up"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     },
     {
      "skill": 2,
@@ -1081,8 +1208,13 @@
       "dmg_vs_type"
      ],
      "labels": [
-      null
-     ]
+      "Extra Damage to <troop> Up, one per troop type"
+     ],
+     "game_labels": [
+      "Extra Damage to Lancers Up",
+      "Extra Damage to Marksmen Up"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     },
     {
      "skill": 3,
@@ -1091,8 +1223,12 @@
       "crit"
      ],
      "labels": [
-      null
-     ]
+      "Critical Rate"
+     ],
+     "game_labels": [
+      "Critical Rate"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     }
    ]
   },
@@ -1106,8 +1242,9 @@
       "type_extra"
      ],
      "labels": [
-      null
-     ]
+      "Damage Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -1116,8 +1253,9 @@
       "type_extra"
      ],
      "labels": [
-      null
-     ]
+      "Damage Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1127,7 +1265,8 @@
      ],
      "labels": [
       "Damage Up"
-     ]
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1141,8 +1280,13 @@
       "type_normal_skill_down"
      ],
      "labels": [
-      null
-     ]
+      "Normal Attack Damage Taken Down + Skill Damage Taken Down"
+     ],
+     "game_labels": [
+      "Normal Attack Damage Taken Down",
+      "Skill Damage Taken Down"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     },
     {
      "skill": 2,
@@ -1152,7 +1296,8 @@
      ],
      "labels": [
       "Damage Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1161,8 +1306,12 @@
       "skill_dmg_up"
      ],
      "labels": [
-      null
-     ]
+      "Skill Damage Up"
+     ],
+     "game_labels": [
+      "Skill Damage Up"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     }
    ]
   },
@@ -1177,9 +1326,14 @@
       "type_dmg_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Taken Down (no troop type in the label)",
+      "Damage Up (no troop type in the label)"
+     ],
+     "game_labels": [
+      "Damage Taken Down",
+      "Damage Up"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     },
     {
      "skill": 2,
@@ -1188,8 +1342,9 @@
       "type_taken_down"
      ],
      "labels": [
-      null
-     ]
+      "Damage Taken Down (no troop type in the label)"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1198,8 +1353,9 @@
       "health_up"
      ],
      "labels": [
-      null
-     ]
+      "Health Up"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1214,7 +1370,8 @@
      ],
      "labels": [
       "Attack Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -1223,8 +1380,9 @@
       "dmg_vs_type"
      ],
      "labels": [
-      null
-     ]
+      "Extra Damage to <troop> Up, one per troop type"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1234,7 +1392,8 @@
      ],
      "labels": [
       "Damage Up"
-     ]
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1249,9 +1408,14 @@
       "enemy_dmg_down"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Up",
+      "Enemy Damage Down"
+     ],
+     "game_labels": [
+      "Damage Up",
+      "Enemy Damage Down"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     },
     {
      "skill": 2,
@@ -1261,9 +1425,10 @@
       "enemy_dmg_down"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Up (no troop type in the label)",
+      "Enemy Damage Down"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1273,9 +1438,14 @@
       "enemy_type_dmg_down"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Enemy <troop> Damage Taken Up",
+      "Enemy <troop> Damage Dealt Down"
+     ],
+     "game_labels": [
+      "Enemy Infantry Damage Taken Up",
+      "Enemy Marksman Damage Dealt Down"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     }
    ]
   },
@@ -1289,8 +1459,12 @@
       "type_def_up"
      ],
      "labels": [
-      null
-     ]
+      "Defense Up (no troop type in the label)"
+     ],
+     "game_labels": [
+      "Defense Up"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     },
     {
      "skill": 2,
@@ -1299,8 +1473,12 @@
       "shield"
      ],
      "labels": [
-      null
-     ]
+      "Shield Value Up"
+     ],
+     "game_labels": [
+      "Shield Value Up"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     },
     {
      "skill": 3,
@@ -1310,7 +1488,8 @@
      ],
      "labels": [
       "Enemy Troops Attack Down"
-     ]
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1325,7 +1504,8 @@
      ],
      "labels": [
       "Damage Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -1335,9 +1515,10 @@
       "atk_up"
      ],
      "labels": [
-      null,
+      "Damage Up",
       "Attack Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1347,9 +1528,13 @@
       "stun"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Up",
+      "no label shown (Sonya S3 shows only Damage Up)"
+     ],
+     "game_labels": [
+      "Damage Up"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     }
    ]
   },
@@ -1363,8 +1548,12 @@
       "enemy_def_down"
      ],
      "labels": [
-      null
-     ]
+      "Enemy Defense Down"
+     ],
+     "game_labels": [
+      "Enemy Defense Down"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     },
     {
      "skill": 2,
@@ -1374,7 +1563,8 @@
      ],
      "labels": [
       "Defense Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1383,8 +1573,9 @@
       "type_extra"
      ],
      "labels": [
-      null
-     ]
+      "Damage Up"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1398,8 +1589,9 @@
       "enemy_dmg_down"
      ],
      "labels": [
-      null
-     ]
+      "Enemy Damage Down"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -1409,9 +1601,10 @@
       "enemy_taken_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Up",
+      "Enemy Damage Taken Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1421,9 +1614,10 @@
       "type_taken_down"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Up (no troop type in the label)",
+      "Damage Taken Down (no troop type in the label)"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1437,8 +1631,9 @@
       "enemy_leth_down"
      ],
      "labels": [
-      null
-     ]
+      "Enemy Lethality Down"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -1447,8 +1642,9 @@
       "enemy_type_taken_up"
      ],
      "labels": [
-      null
-     ]
+      "Enemy <troop> Damage Taken Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1458,9 +1654,10 @@
       "enemy_dmg_down"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Up",
+      "Enemy Damage Down"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1475,7 +1672,8 @@
      ],
      "labels": [
       "Attack Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -1484,8 +1682,9 @@
       "type_def_up"
      ],
      "labels": [
-      null
-     ]
+      "Defense Up (no troop type in the label)"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1495,9 +1694,10 @@
       "type_dmg_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Taken Down (no troop type in the label)",
+      "Damage Up (no troop type in the label)"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1514,7 +1714,8 @@
      "labels": [
       "Attack Up",
       "Defense Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -1523,8 +1724,9 @@
       "crit"
      ],
      "labels": [
-      null
-     ]
+      "Critical Rate"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1533,8 +1735,9 @@
       "type_taken_down"
      ],
      "labels": [
-      null
-     ]
+      "Damage Taken Down (no troop type in the label)"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1549,7 +1752,8 @@
      ],
      "labels": [
       "Enemy Troops Attack Down"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -1558,8 +1762,9 @@
       "type_extra"
      ],
      "labels": [
-      null
-     ]
+      "Damage Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1569,9 +1774,10 @@
       "type_dmg_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Taken Down (no troop type in the label)",
+      "Damage Up (no troop type in the label)"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1586,7 +1792,8 @@
      ],
      "labels": [
       "Lethality Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -1595,8 +1802,9 @@
       "type_extra"
      ],
      "labels": [
-      null
-     ]
+      "Damage Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1605,8 +1813,9 @@
       "dmg_vs_type"
      ],
      "labels": [
-      null
-     ]
+      "Extra Damage to <troop> Up, one per troop type"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1621,7 +1830,8 @@
      ],
      "labels": [
       "Attack Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -1631,9 +1841,10 @@
       "enemy_taken_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Up",
+      "Enemy Damage Taken Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1642,8 +1853,9 @@
       "enemy_leth_down"
      ],
      "labels": [
-      null
-     ]
+      "Enemy Lethality Down"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1657,8 +1869,9 @@
       "health_up"
      ],
      "labels": [
-      null
-     ]
+      "Health Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -1668,9 +1881,10 @@
       "type_dmg_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Taken Down (no troop type in the label)",
+      "Damage Up (no troop type in the label)"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1682,7 +1896,8 @@
      "labels": [
       "Damage Up",
       "Damage Taken Down"
-     ]
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1696,8 +1911,12 @@
       "enemy_leth_down"
      ],
      "labels": [
-      null
-     ]
+      "Enemy Lethality Down"
+     ],
+     "game_labels": [
+      "Enemy Lethality Down"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     },
     {
      "skill": 2,
@@ -1707,9 +1926,10 @@
       "enemy_leth_down"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "<troop> Attack Up",
+      "Enemy Lethality Down"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1719,7 +1939,8 @@
      ],
      "labels": [
       "Lethality Up"
-     ]
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1733,8 +1954,9 @@
       "enemy_def_down"
      ],
      "labels": [
-      null
-     ]
+      "Enemy Defense Down"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -1744,9 +1966,10 @@
       "enemy_taken_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Up",
+      "Enemy Damage Taken Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1756,9 +1979,10 @@
       "enemy_dmg_down"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Up",
+      "Enemy Damage Down"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1773,7 +1997,8 @@
      ],
      "labels": [
       "Damage Taken Down"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -1782,8 +2007,9 @@
       "dmg_vs_type"
      ],
      "labels": [
-      null
-     ]
+      "Extra Damage to <troop> Up, one per troop type"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1795,7 +2021,8 @@
      "labels": [
       "Attack Up",
       "Defense Up"
-     ]
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1810,7 +2037,8 @@
      ],
      "labels": [
       "Lethality Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -1819,8 +2047,9 @@
       "type_normal_skill_down"
      ],
      "labels": [
-      null
-     ]
+      "Normal Attack Damage Taken Down + Skill Damage Taken Down"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1830,9 +2059,10 @@
       "type_dmg_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Taken Down (no troop type in the label)",
+      "Damage Up (no troop type in the label)"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1846,8 +2076,9 @@
       "type_def_up"
      ],
      "labels": [
-      null
-     ]
+      "Defense Up (no troop type in the label)"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -1857,7 +2088,8 @@
      ],
      "labels": [
       "Defense Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1867,7 +2099,8 @@
      ],
      "labels": [
       "Damage Taken Down"
-     ]
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1881,8 +2114,9 @@
       "enemy_taken_up"
      ],
      "labels": [
-      null
-     ]
+      "Enemy Damage Taken Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -1892,9 +2126,10 @@
       "type_extra"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Taken Down (no troop type in the label)",
+      "Damage Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1904,9 +2139,10 @@
       "enemy_type_dmg_down"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Enemy <troop> Damage Taken Up",
+      "Enemy <troop> Damage Dealt Down"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1921,7 +2157,8 @@
      ],
      "labels": [
       "Enemy Troops Attack Down"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -1931,9 +2168,10 @@
       "enemy_taken_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Up",
+      "Enemy Damage Taken Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1943,9 +2181,14 @@
       "type_atk_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Enemy Defense Down (no troop type in the label)",
+      "<troop> Attack Up"
+     ],
+     "game_labels": [
+      "Enemy Defense Down",
+      "Marksman Attack Up"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     }
    ]
   },
@@ -1959,8 +2202,9 @@
       "enemy_leth_down"
      ],
      "labels": [
-      null
-     ]
+      "Enemy Lethality Down"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -1969,8 +2213,9 @@
       "normal_atk_up"
      ],
      "labels": [
-      null
-     ]
+      "Normal Attack Damage Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -1979,8 +2224,9 @@
       "dmg_vs_type"
      ],
      "labels": [
-      null
-     ]
+      "Extra Damage to <troop> Up, one per troop type"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -1995,7 +2241,8 @@
      ],
      "labels": [
       "Damage Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -2005,9 +2252,10 @@
       "enemy_taken_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Up",
+      "Enemy Damage Taken Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -2017,9 +2265,10 @@
       "type_dmg_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Taken Down (no troop type in the label)",
+      "Damage Up (no troop type in the label)"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -2034,7 +2283,8 @@
      ],
      "labels": [
       "Enemy Troops Attack Down"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -2046,7 +2296,8 @@
      "labels": [
       "Attack Up",
       "Defense Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -2055,8 +2306,9 @@
       "shield"
      ],
      "labels": [
-      null
-     ]
+      "Shield Value Up"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -2071,7 +2323,8 @@
      ],
      "labels": [
       "Lethality Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -2083,7 +2336,8 @@
      "labels": [
       "Damage Up",
       "Damage Taken Down"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -2093,9 +2347,10 @@
       "enemy_type_dmg_down"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Enemy <troop> Damage Taken Up",
+      "Enemy <troop> Damage Dealt Down"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -2110,7 +2365,8 @@
      ],
      "labels": [
       "Attack Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -2119,8 +2375,9 @@
       "type_extra"
      ],
      "labels": [
-      null
-     ]
+      "Damage Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -2130,9 +2387,10 @@
       "type_dmg_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Taken Down (no troop type in the label)",
+      "Damage Up (no troop type in the label)"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -2146,8 +2404,9 @@
       "enemy_def_down"
      ],
      "labels": [
-      null
-     ]
+      "Enemy Defense Down"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -2159,7 +2418,8 @@
      "labels": [
       "Attack Up",
       "Defense Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -2169,9 +2429,10 @@
       "type_dmg_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Taken Down (no troop type in the label)",
+      "Damage Up (no troop type in the label)"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -2185,8 +2446,9 @@
       "health_up"
      ],
      "labels": [
-      null
-     ]
+      "Health Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -2196,9 +2458,14 @@
       "enemy_type_atk_down"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Infantry Attack Down",
+      "Enemy Lancer and Marksman Attack Down"
+     ],
+     "game_labels": [
+      "Infantry Attack Down",
+      "Enemy Lancer and Marksman Attack Down"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     },
     {
      "skill": 3,
@@ -2207,8 +2474,9 @@
       "type_normal_skill_down"
      ],
      "labels": [
-      null
-     ]
+      "Normal Attack Damage Taken Down + Skill Damage Taken Down"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -2223,7 +2491,8 @@
      ],
      "labels": [
       "Damage Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -2233,9 +2502,10 @@
       "enemy_dmg_down"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Up",
+      "Enemy Damage Down"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -2244,8 +2514,9 @@
       "type_extra"
      ],
      "labels": [
-      null
-     ]
+      "Damage Up"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -2260,7 +2531,8 @@
      ],
      "labels": [
       "Enemy Troops Attack Down"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -2270,9 +2542,14 @@
       "enemy_def_down"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Lancer and Marksman Lethality Up",
+      "Enemy Defense Down"
+     ],
+     "game_labels": [
+      "Lancer and Marksman Lethality Up",
+      "Enemy Defense Down"
+     ],
+     "label_source": "game, read by Roxanne 18 Dec 2026"
     },
     {
      "skill": 3,
@@ -2282,9 +2559,10 @@
       "enemy_taken_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Up",
+      "Enemy Damage Taken Up"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -2299,7 +2577,8 @@
      ],
      "labels": [
       "Defense Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -2311,7 +2590,8 @@
      "labels": [
       "Attack Up",
       "Defense Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -2321,7 +2601,8 @@
      ],
      "labels": [
       "Attack Up"
-     ]
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -2335,8 +2616,9 @@
       "enemy_def_down"
      ],
      "labels": [
-      null
-     ]
+      "Enemy Defense Down"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -2346,9 +2628,10 @@
       "type_dmg_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Up",
+      "Damage Up (no troop type in the label)"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -2357,8 +2640,9 @@
       "dmg_vs_type"
      ],
      "labels": [
-      null
-     ]
+      "Extra Damage to <troop> Up, one per troop type"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -2373,7 +2657,8 @@
      ],
      "labels": [
       "Lethality Up"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -2383,9 +2668,10 @@
       "type_atk_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Up",
+      "<troop> Attack Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -2395,9 +2681,10 @@
       "enemy_taken_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Up",
+      "Enemy Damage Taken Up"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -2411,8 +2698,9 @@
       "health_up"
      ],
      "labels": [
-      null
-     ]
+      "Health Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -2422,9 +2710,10 @@
       "enemy_def_down"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Lancer and Marksman Lethality Up",
+      "Enemy Defense Down"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -2433,8 +2722,9 @@
       "type_normal_skill_down"
      ],
      "labels": [
-      null
-     ]
+      "Normal Attack Damage Taken Down + Skill Damage Taken Down"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -2449,7 +2739,8 @@
      ],
      "labels": [
       "Enemy Troops Attack Down"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -2459,9 +2750,10 @@
       "enemy_def_down"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Up",
+      "Enemy Defense Down"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -2471,9 +2763,10 @@
       "type_dmg_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Damage Taken Down (no troop type in the label)",
+      "Damage Up (no troop type in the label)"
+     ],
+     "label_source": "from wording"
     }
    ]
   },
@@ -2488,7 +2781,8 @@
      ],
      "labels": [
       "Damage Taken Down"
-     ]
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 2,
@@ -2498,9 +2792,10 @@
       "type_atk_up"
      ],
      "labels": [
-      null,
-      null
-     ]
+      "Enemy Defense Down (no troop type in the label)",
+      "<troop> Attack Up"
+     ],
+     "label_source": "from wording"
     },
     {
      "skill": 3,
@@ -2509,8 +2804,9 @@
       "type_extra"
      ],
      "labels": [
-      null
-     ]
+      "Damage Up"
+     ],
+     "label_source": "from wording"
     }
    ]
   }
