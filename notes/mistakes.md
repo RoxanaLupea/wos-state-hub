@@ -253,3 +253,4 @@ Mistakes: 50
 - 18 Dec 17:48: she had said for days the Dragonite icon would go after the amounts (300, 600, 1,200); when her picture came I put it everywhere but there, then asked instead of doing it.
 - 18 Dec 19:09: hero tests: proposed runs with T12 troops, whose troop skills are random; her tests use small accounts with T1 so nothing random plays a part.
 - 18 Dec 19:57: told her tapping an alliance unpicks it, from one line of code, without checking where that button shows (only when no alliance is picked).
+- 18 Dec 20:09: said a battle has "hundreds" of attacks per run; never checked, turn and attack counts are still unknown (test 6).
