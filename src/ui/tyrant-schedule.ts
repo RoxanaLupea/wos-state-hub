@@ -153,7 +153,8 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     (GAINS[index] ? `<span class="ts-ladder-gain${GAINS[index].length > 1 ? ' ts-ladder-two' : ''}${Number(level) < reached ? ' ts-reached' : ''}">` +
       GAINS[index].map(([file, amount]) => `<span><img src="${img(file)}" alt=""><b>${amount}</b></span>`).join('') + '</span>' : '')).join('') + '</div>' +
     // The two bonuses' name in the game (her, 18 Dec 14:21): Frostdragon Battlefield Alliance bonus.
-    '<div class="ts-lv-key"><b class="ts-lv-key-name">Frostdragon Battlefield Alliance bonus</b><span><img src="' + img('healing-speed') + '" alt="">Healing speed</span><span><img src="' + img('healing-cost') + '" alt="">Healing cost</span></div>';
+    // On two rows, each beside one of the two bonuses (her, 18 Dec 14:43).
+    '<div class="ts-lv-key"><b class="ts-lv-key-name">Frostdragon Battlefield</b><span><img src="' + img('healing-speed') + '" alt="">Healing speed</span><b class="ts-lv-key-name">Alliance bonus</b><span><img src="' + img('healing-cost') + '" alt="">Healing cost</span></div>';
   const LEVELS_TRACK = levelsTrack();
   // The level reached only, with what it gives (her, 12 Dec 07:49: "I said current level"); maxed at 6.
   const levelNow = level => !level ? '' : `<div class="ts-level-now"><strong>Level ${level}</strong>` +
