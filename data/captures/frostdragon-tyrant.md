@@ -352,3 +352,9 @@ Differences from the game: WoSTools gives Rearmament 54 h (game 55 h); mobi.gg g
   5 [M90] #1377 98,585,551,403; 6 [CAT] #1426 97,764,348,336; 7 [N17] #1417 97,710,766,210; 8 [MAD] #1358 94,593,408,980.
 - Saved 16 Dec: event_run_alliances qualifying_power 59,813,611,399 for the run of 20 Dec; the line-up's alliances set to
   DVL, SKY and TOP (ICE's empty list removed, SKY's added). The alliances' powers wait on a column (asked her).
+
+## DVL chest level 6 (her, in the chat, 18 Dec 13:31 EET)
+
+- DVL reached Alliance Preparation Level 6 in this run (battle 20 Dec): saved as rosters.chest_level_six on DVL's
+  2026-12-20 Tyrant roster (id 5), her as the source. Championship Prediction's timer, her screenshots 18 Dec 11:39 UTC:
+  4d 12:25, so it ends 23 Dec 00:00 UTC; bar points 12/16 00:00, 12/18 00:00, 12/20 11:00, 12/20 17:00.
