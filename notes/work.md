@@ -3,6 +3,13 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: Tyrant level 6 and predictions (18 Dec 13:33)
+- Her: DVL reached chest level 6; chests go to the other registered alliances, timeline says so. A "Level 6 reached"
+  tick per registered alliance, set by that alliance's R4s. Mockups shown (tools/render/mockups/tyrant-level6-mock.py):
+  A on each Line-up alliance card, B on the timeline's chests part; result line; Championship Prediction inside
+  Combatant dispatch (game: predictions open when sign-up ends). Waits on her pick. Saving needs a column
+  (rosters.chest_level_6 or similar): ask her yes. Live still has the old trivia answers (preview has 16 Dec's).
+
 ## Now: Hive map on the PREVIEW (15 Dec; nothing live until she says)
 - 18 Dec 03:00 (newest; read first): on the preview: lake/mountain locks (keepers lock, others ask; Submissions),
   Lock C shown only when selected, ice corners by hand, neck pieces 61-64, facility alliance in the top bar (left
