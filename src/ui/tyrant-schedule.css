@@ -729,22 +729,25 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 /* Alliance Preparation Level as a ladder (her, 18 Dec 14:20): levels on the bar, each bonus between its level and the
    next (it comes when the level's bar is full), the last after level 6. Over each dot its level and points; on the bar
    between them the bonus's picture, its value under it. */
-.ts-ladder { position: relative; display: grid; grid-template-columns: repeat(6, 2.75rem minmax(0, 1fr)) 0.75rem; margin-top: 0.75rem; }
-.ts-ladder::before { content: ''; position: absolute; left: 1.375rem; right: 0.375rem; top: calc(1.375rem + 1.125rem + 0.875rem - 1px); height: 2px;
+.ts-ladder { position: relative; display: grid; grid-template-columns: repeat(5, 2.75rem minmax(0, 1fr)) 2.75rem; margin-top: 0.75rem; }
+.ts-ladder::before { content: ''; position: absolute; left: 1.375rem; right: 1.375rem; top: calc(1.375rem + 1.125rem + 0.875rem - 1px); height: 2px;
   background: color-mix(in srgb, var(--section) 40%, transparent); }
 .ts-ladder > span { position: relative; display: grid; grid-template-rows: 1.375rem 1.125rem 1.75rem auto; justify-items: center; align-items: center; }
 .ts-ladder strong { grid-row: 1; font-size: 0.9375rem; font-weight: 800; color: var(--text); white-space: nowrap; }
 .ts-ladder small { grid-row: 2; font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; }
 .ts-ladder i { grid-row: 3; width: 0.875rem; height: 0.875rem; border-radius: 50%; background: var(--section); }
-.ts-ladder .ts-ladder-end i { width: 0.5rem; height: 0.5rem; }
-.ts-ladder .ts-ladder-gain img { grid-row: 3; width: 1.75rem; height: 1.75rem; border-radius: 0.3125rem; }
-.ts-ladder .ts-ladder-gain b { grid-row: 4; margin-top: 0.25rem; font-size: 0.875rem; font-weight: 900; color: var(--section); white-space: nowrap; }
+/* Level 6 brings two bonuses: side by side in its gap, each with its value under it. */
+.ts-ladder .ts-ladder-gain { grid-template-rows: none; grid-auto-flow: column; column-gap: 0.5rem; align-items: start; justify-content: center; padding-top: calc(1.375rem + 1.125rem + 0.875rem + 0.375rem); } /* just under the bar (her, 14:25) */
+.ts-ladder .ts-ladder-gain > span { display: grid; justify-items: center; }
+.ts-ladder .ts-ladder-gain img { width: 1.75rem; height: 1.75rem; border-radius: 0.3125rem; }
+.ts-ladder .ts-ladder-gain b { margin-top: 0.25rem; font-size: 0.875rem; font-weight: 900; color: var(--section); white-space: nowrap; }
 .ts-ladder.ts-progress > span:not(.ts-reached) { opacity: 0.45; }
 .ts-ladder .ts-here strong { color: var(--section); }
 .ts-ladder .ts-here i { box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--section) 35%, transparent); }
 @media (max-width: 999.98px) {
-  .ts-ladder { grid-template-columns: repeat(6, 2.125rem minmax(0, 1fr)) 0.5rem; }
-  .ts-ladder::before { left: 1.0625rem; right: 0.25rem; }
+  .ts-ladder { grid-template-columns: repeat(5, 2.125rem minmax(0, 1fr)) 2.125rem; }
+  .ts-ladder::before { left: 1.0625rem; right: 1.0625rem; }
+  .ts-ladder .ts-ladder-gain { column-gap: 0.375rem; }
   .ts-ladder strong { font-size: 0.75rem; }
   .ts-ladder small { font-size: 0.6875rem; }
   .ts-ladder .ts-ladder-gain img { width: 1.375rem; height: 1.375rem; }

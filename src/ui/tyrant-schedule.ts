@@ -143,15 +143,15 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // What a level gives in all, for the level reached on the timeline (WoSTools).
   const LEVEL_TOTALS = [['', ''], ['+100%', ''], ['+100%', '−10%'], ['+150%', '−10%'], ['+150%', '−20%'], ['+200%', '−30%']];
   const bonus = (file, amount) => amount ? `<b class="ts-lv-bonus"><img src="${img(file)}" alt="">${amount}</b>` : '';
-  // The levels on their bar (her, 18 Dec 14:20): a bonus comes when a level's bar is full, so each bonus sits between
-  // its level and the next, the last one after level 6, where the bar ends; its picture on the bar, the value under it.
-  // The game (her screenshot 18 Dec): Lv. 6 with the bar full gives both bonuses at their Lv. 3.
-  const GAINS = [['healing-speed', '+100%'], ['healing-cost', '\u221210%'], ['healing-speed', '+150%'], ['healing-cost', '\u221220%'],
-    ['healing-speed', '+200%'], ['healing-cost', '\u221230%']];
+  // The levels on their bar (her, 18 Dec 14:20-14:25): from level 1 to level 6 and nothing after it; a bonus comes when
+  // a level's bar is full, so each sits between its level and the next, and level 6 brings both its bonuses. Their
+  // pictures on the bar, the values under them. The game (her screenshot 18 Dec): Lv. 6 gives both bonuses at their Lv. 3.
+  const GAINS = [[['healing-speed', '+100%']], [['healing-cost', '\u221210%']], [['healing-speed', '+150%']], [['healing-cost', '\u221220%']],
+    [['healing-speed', '+200%'], ['healing-cost', '\u221230%']]];
   const levelsTrack = (reached = 0) => `<div class="ts-ladder${reached ? ' ts-progress' : ''}">` + LEVELS.map(([level, points], index) =>
     `<span class="ts-ladder-lv${Number(level) <= reached ? ' ts-reached' : ''}${Number(level) === reached ? ' ts-here' : ''}"><strong>Lv. ${level}</strong><small>${points}</small><i></i></span>` +
-    `<span class="ts-ladder-gain${Number(level) < reached ? ' ts-reached' : ''}"><img src="${img(GAINS[index][0])}" alt=""><b>${GAINS[index][1]}</b></span>`).join('') +
-    '<span class="ts-ladder-lv ts-ladder-end"><strong></strong><small></small><i></i></span></div>' +
+    (GAINS[index] ? `<span class="ts-ladder-gain${Number(level) < reached ? ' ts-reached' : ''}">` +
+      GAINS[index].map(([file, amount]) => `<span><img src="${img(file)}" alt=""><b>${amount}</b></span>`).join('') + '</span>' : '')).join('') + '</div>' +
     // The two bonuses' name in the game (her, 18 Dec 14:21): Frostdragon Battlefield Alliance bonus.
     '<div class="ts-lv-key"><b class="ts-lv-key-name">Frostdragon Battlefield Alliance bonus</b><span><img src="' + img('healing-speed') + '" alt="">Healing speed</span><span><img src="' + img('healing-cost') + '" alt="">Healing cost</span></div>';
   const LEVELS_TRACK = levelsTrack();
