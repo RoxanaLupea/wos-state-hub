@@ -19,6 +19,12 @@ select json_build_object(
   'facilities',          coalesce((select json_agg(t) from facilities t), '[]'),
   'facility_buffs',      coalesce((select json_agg(t) from facility_buffs t), '[]'),
   'account_roles',       coalesce((select json_agg(t) from account_roles t), '[]'),
+  'heroes',             coalesce((select json_agg(t) from heroes t), '[]'),
+  'hero_skills',        coalesce((select json_agg(t) from hero_skills t), '[]'),
+  'skill_groups',       coalesce((select json_agg(t) from skill_groups t), '[]'),
+  'skill_effects',      coalesce((select json_agg(t) from skill_effects t), '[]'),
+  'skill_tests',        coalesce((select json_agg(t) from skill_tests t), '[]'),
+  'skill_test_skills',  coalesce((select json_agg(t) from skill_test_skills t), '[]'),
   'transfer_groups',     coalesce((select json_agg(t) from transfer_groups t
                                    where from_state <= 1458 and to_state >= 1458), '[]')
 ) as tables;
