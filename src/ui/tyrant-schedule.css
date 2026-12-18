@@ -811,3 +811,4 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 /* How to get points: not in capitals, smaller (her, 18 Dec 14:51). */
 .ts-info details.ts-points > summary { text-transform: none; letter-spacing: 0; font-size: 0.9375rem; font-weight: 700; }
 @media (max-width: 999.98px) { .ts-info details.ts-points > summary { font-size: 0.6875rem; } }
+@media (max-width: 999.98px) { .ts-info .ts-bonus-title { font-size: 0.75rem; letter-spacing: 0.05em; } }
