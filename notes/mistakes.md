@@ -260,3 +260,5 @@ Mistakes: 50
 - 18 Dec 22:13: told her our map has no zones; the Hive map defines them (zoneOf: Fertile 450-749, Tundra 300-899, Icefield outside), only not drawn as ground.
 - 18 Dec 22:15: cut the 6x6 mountain as a 2:1 rectangle by guess instead of the way the lake pieces were made (game grid from the red tile, tile 550 x 389, several screenshots joined, cut along the diamonds).
 - 18 Dec 22:37: Admin › Skills built as a long table per group with every skill's full text: one group filled screens, the groups could not be seen, half the width empty; she asked for category, then confirmed heroes, then suspected ones.
+- 18 Dec 22:58: Admin › Skills listed every hero's 2nd and 3rd skill and the skill names; she only needs what each skill does, joiner skills, and 2nd/3rd only for heroes that can lead rallies. The 1-3 numbers were not explained.
+- 18 Dec 23:05: called the blue tile in the lake mock-up a hover mark without checking; it was the tile chosen by typing X and Y, which the preview always marks blue, even on water.
