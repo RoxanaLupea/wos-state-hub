@@ -5,6 +5,7 @@
 import { PuddleWater } from './puddle-water.ts';
 import './hive-map.css';
 import { escapeForPage } from './escape.ts';
+import { SquareSet } from './fixed-squares.ts';
 import { centreMapView, startMapViewAt, zoomMapBy, showWholeMap, mapBoxOf, shownViewOf } from './map-pan-zoom.ts';
 import { bannerStyle, choiceChip } from './fortress.ts';
 import { CANCEL_ICON, REMOVE_ICON, SAVE_ICON } from './data-table.ts';
@@ -88,6 +89,33 @@ const mayMove = (item: { kind: string; allianceId: string | null; locked?: boole
   !isFixed(item.kind) && (!isFacility(item.kind) || !!hooks?.isOwner) && mayChange(item) && !stoppedByLock(item);
 // Locks (her, 18 Dec 01:02): only what all maps share - lakes, mountains, facilities, forts, strongholds, resources.
 // A lake or a mountain locks whole: every tile of its kind joined to it by a side (her, 18 Dec 01:22).
+// The resources' two sets of squares: sharp up close, light farther out (CSS: .resources-light).
+const RESOURCE_SQUARES = [new SquareSet('hm-squares-sharp', 16, 1024), new SquareSet('hm-squares-light', 64, 1024)];
+const RESOURCES_LIGHT = 1 / 16;
+let squaresTimer = 0;
+function askResourceSquares(map: SVGSVGElement): void {
+  window.clearTimeout(squaresTimer);
+  squaresTimer = window.setTimeout(() => {
+    const view = shownViewOf(map);
+    if (!view || !map.clientWidth) return;
+    const perPixel = view.width / map.clientWidth;
+    if (perPixel > CASTLES_GONE) return;
+    const set = RESOURCE_SQUARES[perPixel > RESOURCES_LIGHT ? 1 : 0];
+    // the screen and half a screen round it, so moving shows no empty squares
+    set.askFor({ x: view.x - view.width / 2, y: view.y - view.height / 2, width: view.width * 2, height: view.height * 2 }, () => soonRedrawResources());
+  }, 120);
+}
+let resourcesRedrawTimer = 0;
+function soonRedrawResources(): void {
+  if (resourcesRedrawTimer) return;
+  resourcesRedrawTimer = window.setTimeout(() => {
+    resourcesRedrawTimer = 0;
+    const group = mapOf()?.querySelector<SVGGElement>('.hm-resources');
+    if (!group) return;
+    group.innerHTML = RESOURCE_SQUARES.map(set => set.markup()).join('');
+    forgetShownPart('hm-resources');
+  }, 150);
+}
 const isResource = (kind: string) => categories().find(one => one.id === 'resources')?.options.some(option => option.kind === baseKind(kind)) ?? false;
 const isLockable = (kind: string) => kind === 'lake' || kind === 'mountain' || isFacility(kind) || isFixed(kind) || isResource(kind);
 // Keepers and admins are never stopped by a lock; anyone else is. A lake or mountain kept whole has no row per tile to
@@ -458,15 +486,14 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
   const notNeededMarks = placedObjects.filter(one => notNeeded(one.object) && one.object !== selected)
     .map(one => new Mark(one.object.x, one.object.y, one.object.size, NOT_NEEDED_STYLE).markup()).join('');
   const title = (text: string) => `<title>${escapeForPage(text)}</title>`;
-  // Alliance resources never change (her, 19 Dec 00:07): their own layer over the territory, drawn once for the part of
-  // the map shown, not there once the castles are gone, never picked (a tap goes to the tile under them).
-  const resourcesKey = `resources|${region?.key ?? ''}`;
-  let resources = region?.castlesGone ? '' : kept!.layers.get(resourcesKey);
-  if (resources === undefined) {
-    resources = placedObjects.filter(one => isResource(one.object.kind)).map(one => one.object.pictureMarkup()).join('');
-    for (const old of Array.from(kept!.layers.keys())) if (old.startsWith('resources|')) kept!.layers.delete(old);
-    kept!.layers.set(resourcesKey, resources);
-  }
+  // Alliance resources never change (her, 19 Dec 00:07): built into the map as squares of pictures (fixed-squares.ts,
+  // her 19 Dec 01:07), over the territory, never picked (a tap goes to the tile under them).
+  const resourcePieces = keptObjects.placedObjects.filter(one => isResource(one.object.kind) && one.object.shownPicture.file)
+    .sort((a, b) => depthOf(a.object) - depthOf(b.object))
+    .map(one => ({ file: imageUrl(one.object.shownPicture.file), ...one.object.pictureBox() }));
+  const resourcesKey = `${resourcePieces.length}|${resourcePieces.reduce((sum, one) => sum + one.x * 7 + one.y, 0).toFixed(3)}`;
+  for (const set of RESOURCE_SQUARES) set.setPieces(resourcesKey, resourcePieces);
+  const resources = RESOURCE_SQUARES.map(set => set.markup()).join('');
   const pictures = [
     // water and mountains are drawn in their own layers and picked by their tile: nothing of theirs here
     ...placedObjects.filter(one => !isResource(one.object.kind) && !isObstacle(one.object.kind)).map(one => ({ depth: depthOf(one.object), markup: `<g class="hm-placed" data-placed="${escapeForPage(one.id)}">` +
@@ -1738,6 +1765,7 @@ function watchClicks(): void {
     const map = (event.target as Element | null)?.closest?.<SVGSVGElement>('.hive-page svg.hm-map');
     if (!map) return;
     askSharpLakes(map);
+    askResourceSquares(map);
     // the bar and the selected thing's buttons once a frame, after the map has moved, not once per step of a zoom
     if (followAsked) return;
     followAsked = true;
@@ -2130,7 +2158,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   // Closer than the opening zoom the territory loses its tint (her, 16 Dec 15:17): a little past it, so the opening
   // view itself keeps it.
   const veryClose = (TILE_WIDTH / OPENING_TILE_PIXELS) * 0.97;
-  const map = `<svg class="hm-map" data-fill="yes" data-remember-view="yes" data-wheel="scroll" data-close-below="0.045" data-very-close-below="${veryClose.toFixed(5)}" data-very-far-above="${(TILE_WIDTH / 8).toFixed(5)}" data-steps="fort-ruins-gone:${FORT_RUINS_GONE.toFixed(4)},castle-zone-gone:${CASTLE_RUINS_GONE.toFixed(4)},castles-gone:${CASTLES_GONE.toFixed(5)},names-gone:${NAMES_GONE.toFixed(5)}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
+  const map = `<svg class="hm-map" data-fill="yes" data-remember-view="yes" data-wheel="scroll" data-close-below="0.045" data-very-close-below="${veryClose.toFixed(5)}" data-very-far-above="${(TILE_WIDTH / 8).toFixed(5)}" data-steps="fort-ruins-gone:${FORT_RUINS_GONE.toFixed(4)},castle-zone-gone:${CASTLE_RUINS_GONE.toFixed(4)},castles-gone:${CASTLES_GONE.toFixed(5)},resources-light:${RESOURCES_LIGHT.toFixed(5)},names-gone:${NAMES_GONE.toFixed(5)}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
     ` viewBox="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}" role="img" aria-label="State map">` +
     // Her ice field (15 Dec 15:02) over the whole state, about the game's size: one copy about 10 tiles across. Her
     // picture's edges did not join, so ice-field.webp is her picture blended with itself shifted by half (edges from its
