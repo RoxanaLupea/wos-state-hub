@@ -1038,6 +1038,18 @@ function fortBattlesHtmlOf(firstDay: number, lastDay: number, myAllianceIds: str
   return '';
 }
 
+// Who holds each fort on the map (her, 19 Dec 00:45): from the battle's Friday to that Sunday, the phase just fought;
+// the rest of the week, the next phase if it is planned, and nothing if it is not.
+function fortHoldersNow(): Record<string, string> {
+  if (!Number.isFinite(firstFortBattleDay)) return {};
+  const today = todayNumber();
+  const lastBattle = firstFortBattleDay + Math.floor((today - firstFortBattleDay) / 7) * 7;
+  const place = fortPlaceOf(today - lastBattle <= 2 ? lastBattle : lastBattle + 7);
+  const holders: Record<string, string> = {};
+  for (const one of fortAssignments) if (one.season === place.season && one.phase === place.phase && one.allianceId) holders[one.fort] = one.allianceId;
+  return holders;
+}
+
 // The battle day of the fortress phase being played: the first that has not passed.
 function playedFortBattleDay(): number {
   const today = todayNumber();
@@ -2645,6 +2657,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
       viewer: person ? { id: person.userId, name: (() => { const main = myGameAccounts().find(one => one.kind === 'main'); return main ? barAccountOf(main).name : person.loginName; })() } : undefined,
       pickList: ordered,
       planOf: key === 'alliance|hive' ? viewedAllianceId() ?? undefined : undefined,
+      fortHolders: fortHoldersNow(),
       defaultAllianceId: viewedAllianceId() ?? undefined,
       // A new alliance typed on the Hive map by its tag (her, 16 Dec 15:54): admins add it, approved, after the others.
       addAlliance: isAdmin(person) ? async (tag: string) => {

@@ -179,6 +179,8 @@ export interface HiveHooks {
   isAdmin?: boolean;
   // The alliance whose plan this is (My alliance › Hive); none on State › Map.
   planOf?: string;
+  // Who holds each fort now, by its code (F1-F12, SH1-SH4), from the forts planning (main.ts fortHoldersNow).
+  fortHolders?: Record<string, string>;
 }
 let hooks: HiveHooks | null = null;
 let placed: PlacedElement[] | null = null;
@@ -231,10 +233,31 @@ function landmark(x: number, y: number, size: number, most: number, inner: strin
   return `<g style="transform-origin: ${middleX.toFixed(2)}px ${middleY.toFixed(2)}px; transform: scale(calc(${look} * ${growOf(size, most)}))">${inner}</g>`;
 }
 // The name over the building's base, below its middle, however much it has grown.
-function landmarkName(x: number, y: number, size: number, most: number, words: string, look = 1): string {
+// A fort's holder under its name, in the alliance's colour, as a facility's (her, 19 Dec 00:45).
+function landmarkName(x: number, y: number, size: number, most: number, words: string, look = 1, holder?: { tag: string; colour: string }): string {
   const [middleX, middleY] = at(x + size / 2, y + size / 2);
+  const tag = holder?.tag ? `<tspan x="${middleX.toFixed(2)}" dy="1.15em"${holder.colour ? ` style="fill: ${holder.colour}"` : ''}>${escapeForPage(holder.tag)}</tspan>` : '';
   return `<text class="hm-city-name hm-landmark-name" x="${middleX.toFixed(2)}" y="${middleY.toFixed(2)}" dy="0.2em"` +
-    ` style="transform: translateY(calc(${(size / 4).toFixed(2)}px * ${look} * ${growOf(size, most)} - var(--map-unit, 1) * 8px * var(--label-scale)))">${escapeForPage(words)}</text>`;
+    ` style="transform: translateY(calc(${(size / 4).toFixed(2)}px * ${look} * ${growOf(size, most)} - var(--map-unit, 1) * 8px * var(--label-scale)))"><tspan x="${middleX.toFixed(2)}">${escapeForPage(words)}</tspan>${tag}</text>`;
+}
+// The fort's code in the forts planning (F1-F12, SH1-SH4) from its kind on the map ('fortress:3', 'stronghold:2').
+function fortHolderOf(kind: string): string | undefined {
+  const [base, number] = kind.split(':');
+  if (!number) return undefined;
+  return hooks?.fortHolders?.[(base === 'stronghold' ? 'SH' : 'F') + number];
+}
+// The ground a fort holds, 60 tiles across round it as the game has it (WOS Nerds' fort areas), in its holder's colour,
+// drawn the way a facility's square is.
+const FORT_AREA_REACH = 27;
+function fortAreasMarkup(objects: { item: PlacedElement; object: MapObject }[], zoom: 'near' | 'far'): string {
+  return objects.filter(one => FORT_COUNTS[one.object.kind]).map(one => {
+    const holder = fortHolderOf(one.item.kind);
+    if (!holder) return '';
+    const tiles: Tile[] = [];
+    const from = { x: one.object.x - FORT_AREA_REACH, y: one.object.y - FORT_AREA_REACH }, across = one.object.size + FORT_AREA_REACH * 2;
+    for (let dx = 0; dx < across; dx++) for (let dy = 0; dy < across; dy++) tiles.push({ x: from.x + dx, y: from.y + dy });
+    return new AreaLook('noPorting', colourFor(holder) ?? '#8C96A8', tiles, [tiles], zoom, 'onMap').markup();
+  }).join('');
 }
 // When a fortress, grown, is as big as its ruins, the ruins go (her, 16 Dec 18:58): with the ruins 10 times its width
 // (60 tiles to 6) that is a true width of 17 CSS pixels; the castle's ruins, 16 times, at 8.3 pixels. In map units per
@@ -420,7 +443,7 @@ function nearRegion(x: number, y: number, size: number, room = 16): boolean {
 function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
   // what the objects are built from: every placed item, the cities, the alliances and their tags
   const key = items.map(one => `${one.id}|${one.kind}|${one.x}|${one.y}|${one.allianceId}|${one.createdAt}|${one.locked}`).join(';') +
-    `#${cities.length}#${(hooks?.allyTags ?? []).join(',')}#${(hooks?.alliances ?? []).map(one => one.id + one.tag).join(',')}`;
+    `#${JSON.stringify(hooks?.fortHolders ?? {})}#${cities.length}#${(hooks?.allyTags ?? []).join(',')}#${(hooks?.alliances ?? []).map(one => one.id + one.tag).join(',')}`;
   if (!kept || kept.key !== key || keptCities !== cities || !keptObjects) {
     keptObjects = buildObjects(items, cities);
     keptCities = cities;
@@ -441,7 +464,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
     if (markup === undefined) {
       // ids of its own, so a kept layer never shares one with what is drawn after it
       markup = withOwnLookIds(`hm-${name}`, () => `<g class="hm-${name}">${grid.territoryMarkup(zoom, ownerColour, selected, eachSquare)}` +
-        placedObjects.map(one => one.object.areaMarkup(stateOf(one.object), zoom, ownerColour)).join('') + '</g>');
+        placedObjects.map(one => one.object.areaMarkup(stateOf(one.object), zoom, ownerColour)).join('') + fortAreasMarkup(placedObjects, zoom) + '</g>');
       // only the last selection's layers are kept
       for (const old of Array.from(kept!.layers.keys())) if (old.startsWith(name + '|')) kept!.layers.delete(old);
       kept!.layers.set(layerKey, markup);
@@ -492,7 +515,11 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
       lines.map((line, index) => `<tspan x="${middleX.toFixed(2)}" dy="${index ? '1.15em' : '0'}"${facility ? (index && colour ? ` style="fill: ${colour}"` : ' style="fill: #FFFFFF"') : ''}>${escapeForPage(line)}</tspan>`).join('') + '</text>';
   };
   const landmarkNames = '<g class="hm-landmark-names">' + landmarkName(CASTLE.x, CASTLE.y, CASTLE.size, CASTLE_RUINS_TIMES, 'Sunfire Castle') +
-    placedObjects.filter(one => FORT_COUNTS[one.object.kind]).map(one => landmarkName(one.object.x, one.object.y, one.object.size, FORT_RUINS_TIMES, one.object.label()?.[0] ?? '', one.object.kind.startsWith('fortress') ? FORTRESS_LOOK : 1)).join('') + '</g>';
+    placedObjects.filter(one => FORT_COUNTS[one.object.kind]).map(one => {
+      const holder = fortHolderOf(one.item.kind);
+      return landmarkName(one.object.x, one.object.y, one.object.size, FORT_RUINS_TIMES, one.object.label()?.[0] ?? '', one.object.kind.startsWith('fortress') ? FORTRESS_LOOK : 1,
+        holder ? { tag: hooks?.alliances.find(a => a.id === holder)?.tag ?? hooks?.pickList.find(a => a.id === holder)?.tag ?? '', colour: colourFor(holder) ?? '' } : undefined);
+    }).join('') + '</g>';
   const labels = landmarkNames + '<g class="hm-city-names">' + placedObjects.filter(one => !(one.object instanceof NoPorting) && !FORT_COUNTS[one.object.kind]).map(nameUnder).join('') + '</g>' +
     '<g class="hm-facility-names">' + placedObjects.filter(one => one.object instanceof NoPorting).map(nameUnder).join('') + '</g>';
   // Lakes under the territory, mountains over it (her, 19 Dec 00:03).
