@@ -70,12 +70,12 @@ begin
   return made;
 end $$;
 
--- Unlocks a shape: its tiles become rows again, unlocked. Map keepers only.
+-- Unlocks a shape: its tiles become rows again, unlocked. Map keepers, and admins (never blocked).
 create or replace function public.unlock_shape(shape uuid) returns void
   language plpgsql security definer set search_path to 'public' as $$
 declare one map_shapes;
 begin
-  if not public.is_map_keeper() then raise exception 'Only map keepers unlock things on the map.'; end if;
+  if not public.passes_map_locks() then raise exception 'Only map keepers unlock things on the map.'; end if;
   delete from map_shapes where id = shape returning * into one;
   if one.id is null then return; end if;
   insert into map_elements (state_number, map, kind, x, y, locked)

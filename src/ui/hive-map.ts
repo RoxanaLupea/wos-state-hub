@@ -614,7 +614,8 @@ const squaresOverlap = (a: { x: number; y: number; size: number }, b: { x: numbe
 // thing, asks a keeper to unlock it. A lake or mountain locks whole.
 function lockButtonOf(item: PlacedElement): string {
   if (!isLockable(item.kind) || !hooks) return '';
-  if (hooks.isMapKeeper) {
+  // Admins are never blocked (her, 16 Dec 22:49): a lake kept whole they can unlock to change it.
+  if (hooks.isMapKeeper || (hooks.isAdmin && item.shapeId)) {
     return `<button type="button" class="hm-lock${item.locked ? ' held' : ''}" data-hm-action="lock" title="${item.locked ? 'Unlock' : 'Lock'}"` +
       ` aria-label="${item.locked ? 'Unlock' : 'Lock'}" aria-pressed="${item.locked}">${LOCK_ICON}</button>`;
   }
@@ -1771,7 +1772,7 @@ function watchClicks(): void {
     }
     if (action === 'lock') {
       const item = placed?.find(one => one.id === selectedId);
-      if (!item || !hooks?.isMapKeeper) return;
+      if (!item || !(hooks?.isMapKeeper || (hooks?.isAdmin && item.shapeId))) return;
       const group = lockGroupOf(item), locked = !item.locked;
       // shown at once, put back if the database refuses
       for (const one of group) one.locked = locked;
