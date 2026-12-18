@@ -865,7 +865,11 @@ function placingMarkup(): string {
   const alliance = chosen.allianceId ? hooks.pickList.find(one => one.id === chosen?.allianceId) : undefined;
   // The alliance: tapping it opens the tool's pop-up to choose another.
   const chip = forAlliance && category ? `<button type="button" class="fort-choice held hm-strip-alliance" data-hm-category="${category.id}"` +
-    `${alliance ? ` style="${allianceStyle(alliance)}"` : ''}>${escapeForPage(alliance?.tag ?? 'Alliance')}<span class="hm-caret" aria-hidden="true">▾</span></button>` : '';
+    `${alliance ? ` style="${allianceStyle(alliance)}"` : ''}>${escapeForPage(alliance?.tag ?? 'Alliance')}<span class="hm-caret" aria-hidden="true">▾</span></button>`
+    // A facility's alliance chosen in the top bar before it is placed (her, 18 Dec 04:18): its list opens under the chip.
+    : chosen.kind.startsWith('facility-') ? `<span class="hm-strip-pick"><button type="button" class="fort-choice held hm-strip-alliance" data-hm-action="facility-alliance"` +
+      `${alliance ? ` style="${allianceStyle(alliance)}"` : ''}>${escapeForPage(alliance?.tag ?? 'Alliance')}<span class="hm-caret" aria-hidden="true">${listOpen ? '▴' : '▾'}</span></button>` +
+      (listOpen ? `<div class="hm-object-list hm-strip-list">${allianceChoices('data-hm-place-alliance', chosen.allianceId ?? '')}</div>` : '') + '</span>' : '';
   const boxes = `<div class="hm-placer-tile"><label>X<input type="text" inputmode="numeric" maxlength="4" class="hm-place-x" value="${escapeForPage(placeX)}" aria-label="X"></label>` +
     `<label>Y<input type="text" inputmode="numeric" maxlength="4" class="hm-place-y" value="${escapeForPage(placeY)}" aria-label="Y"></label></div>`;
   const zones = chosen.kind === 'hq' ? `<div class="fort-choices hm-placer-zones">${zoneChoices()}</div>` : '';
@@ -1034,6 +1038,8 @@ async function placeNow(option: PlaceOption, x: number, y: number): Promise<bool
     // Banners go down one after another until a right click (her, 16 Dec 15:18: "only for banners"); everything else
     // ends build mode once placed.
     if (option.kind !== 'banner' && !isObstacle(option.kind)) chosen = null;
+    // After a facility, the next starts from its type again (her, 18 Dec 04:18).
+    if (option.kind.startsWith('facility-')) { facilityType = ''; delete lastPicked.facilities; }
     openCategory = ''; selectedId = ''; selectedCity = ''; pickedTile = null; problem = '';
     placeX = ''; placeY = ''; placeZone = ''; placeNumber = 0;
   } catch (error) {
@@ -1610,6 +1616,7 @@ function watchClicks(): void {
       if (tile) showPlaced(tile);
       return;
     }
+    if (target.closest('[data-hm-action="facility-alliance"]')) { listOpen = !listOpen; redraw(); return; }
     if (target.closest('.hm-placer')) {
       const placerAction = target.closest<HTMLElement>('[data-hm-action]')?.dataset.hmAction;
       if (placerAction === 'alliance-list') { listOpen = !listOpen; redraw(); }

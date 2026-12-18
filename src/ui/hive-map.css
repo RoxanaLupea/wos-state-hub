@@ -310,6 +310,8 @@
 .hm-strip .hm-problem { font-size: 0.75rem; }
 /* What is being placed: its picture, its name, its alliance, X and Y, the cross and the tick with their keys. */
 .hm-placing { display: flex; align-items: center; gap: 0.5rem; }
+.hm-strip-pick { position: relative; display: inline-flex; }
+.hm-strip-list { position: absolute; top: calc(100% + 0.375rem); left: 0; z-index: 30; }
 .hm-placing > img, .hm-placing > .hm-tile-picture { width: auto; height: 1.625rem; object-fit: contain; }
 .hm-placing-name { font-weight: 700; white-space: nowrap; }
 .hm-strip-alliance { display: inline-flex; align-items: center; gap: 0.1875rem; min-width: 0; padding: 0.125rem 0.5rem; font-size: 0.75rem; }
