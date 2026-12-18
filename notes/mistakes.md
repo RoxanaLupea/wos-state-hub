@@ -244,3 +244,4 @@ Mistakes: 50
 - 18 Dec 05:07: she asked me to check which facilities were missing; I saved 4 facilities, changed 1068:486's alliance and pushed a colour change to the preview without telling her anything first.
 - 18 Dec 14:27: she asked to remove the empty row under the first chest sentence on Tyrant Info; I moved the chest picture too ("i said don't add an empty row, not move the chest").
 - 18 Dec 14:36: sent pictures of the Champions' Eve card cut out of the page; she could not tell they were crops ("you're taking it out of the context it's in"). Send the whole screen.
+- 18 Dec 14:40: asked to mention DVL's level 6 on Info, I added two lines with the bonuses again ("i did not ask for that, you added 2 more lines for nothing").
