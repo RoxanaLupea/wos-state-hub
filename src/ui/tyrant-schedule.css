@@ -824,3 +824,14 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
   .ts-lv-key .ts-lv-key-buff > span { font-size: 0.5625rem; }
   .ts-lv-key .ts-lv-key-buff b { font-size: 0.6875rem; }
 }
+/* The two bonuses on one line each, centred under the levels, the words no taller than their picture (her, 18 Dec 15:08). */
+.ts-lv-key { justify-content: center; column-gap: 1.5rem; margin-top: 0.75rem; }
+.ts-lv-key .ts-lv-key-buff { gap: 0.375rem; }
+.ts-lv-key .ts-lv-key-buff img { width: 1.25rem; height: 1.25rem; }
+.ts-lv-key .ts-lv-key-buff > span { display: inline; line-height: 1.25rem; font-size: 0.75rem; white-space: nowrap; }
+.ts-lv-key .ts-lv-key-buff b { font-size: 0.75rem; }
+@media (max-width: 999.98px) {
+  .ts-lv-key .ts-lv-key-buff img { width: 1rem; height: 1rem; }
+  .ts-lv-key .ts-lv-key-buff > span { line-height: 1rem; font-size: 0.625rem; }
+  .ts-lv-key .ts-lv-key-buff b { font-size: 0.625rem; }
+}
