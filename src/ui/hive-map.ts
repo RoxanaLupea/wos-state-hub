@@ -513,16 +513,26 @@ function squaresShown(): boolean {
 const IMPORT_KINDS: [string, string][] = [['banner', 'Banners'], ['hq', 'HQs'], ['bear-trap', 'Bear traps']];
 const IMPORT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg>';
 let importOpen = false;
-const importKinds = new Set<string>(['banner']);
 let importing = false;
 const importAlliance = () => hooks?.planOf ?? hooks?.defaultAllianceId ?? '';
+function importOnly(kind: string): void {
+  const alliance = importAlliance();
+  if (!hooks || !alliance || importing) return;
+  importing = true; redraw();
+  const word = (one: string) => IMPORT_KINDS.find(([each]) => each === one.split(':')[0])?.[1].replace(/s$/, '') ?? one;
+  importMapItems(hooks.stateNumber, alliance, !!hooks.planOf, [kind]).then(skipped => {
+    importOpen = false;
+    problem = skipped.length ? `Skipped, the tile is taken: ${skipped.map(one => `${word(one.kind)} X:${one.x} Y:${one.y}`).join(', ')}` : '';
+    return reloadPlaced();
+  }).catch(error => { problem = `Not imported: ${(error as Error).message}`; }).finally(() => { importing = false; redraw(); });
+}
 function importMarkup(): string {
   const alliance = importAlliance();
   if (!hooks || !alliance || !hooks.canPlace(alliance)) return '';
-  const title = hooks.planOf ? 'Import from the State map' : 'Import from our plan';
+  const title = hooks.planOf ? 'Import from the State map (E)' : 'Import from our plan (E)';
+  // Our own banners, HQs or bear traps, one kind at a time (her, 18 Dec 23:50): a tap on the kind imports it.
   const list = !importOpen ? '' : '<div class="hm-import-list">' +
-    IMPORT_KINDS.map(([kind, word]) => `<button type="button" class="fort-choice${importKinds.has(kind) ? ' held' : ''}" data-hm-import-kind="${kind}">${word}</button>`).join('') +
-    `<button type="button" class="fort-choice hm-import-go" data-hm-action="import-go"${importing || !importKinds.size ? ' disabled' : ''}>Import</button></div>`;
+    IMPORT_KINDS.map(([kind, word]) => `<button type="button" class="fort-choice" data-hm-import-kind="${kind}"${importing ? ' disabled' : ''}>${word}</button>`).join('') + '</div>';
   return `<div class="hm-import"><button type="button" class="hm-strip-button hm-look${importOpen ? ' open' : ''}" data-hm-action="import" title="${title}" aria-label="${title}">${IMPORT_ICON}</button>${list}</div>`;
 }
 // Territory and Squares as drawn icons on the right of the bar (her, 18 Dec 23:11-23:14): territory as a few square
@@ -848,10 +858,12 @@ class HandTool extends MapTool {
   icon(): string { return HAND_ICON; }
   use(): void { cancelAll(); handTool = true; waterTool = false; redraw(); }
 }
+// The game's puddle for water (her, 18 Dec 23:50).
+const WATER_PICTURE = 'map/lake/puddle';
 // W: water only (her, 18 Dec 23:02: no mountains, no corner arrow). Tiles are never added or taken away: a lake is the
 // game's; only its look changes, and locking finishes it.
 class WaterTool extends MapTool {
-  icon(): string { return pictureMarkup(''); }
+  icon(): string { return pictureMarkup(WATER_PICTURE); }
   use(): void { cancelAll(); handTool = false; waterTool = true; redraw(); }
 }
 // The tools that place: each holds one category and remembers what was last picked in it (her, 17 Dec: "if they only
@@ -941,7 +953,7 @@ const FIND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 function lakesMarkup(): string {
   const lakes = lakeShapes();
   const locked = lakes.filter(one => one.locked).length;
-  return `<div class="hm-lakes"><span class="hm-lakes-icon">${pictureMarkup('')}</span><span>Locked ${locked}/${lakes.length}</span>` +
+  return `<div class="hm-lakes"><span class="hm-lakes-icon">${pictureMarkup(WATER_PICTURE)}</span><span>Locked ${locked}/${lakes.length}</span>` +
     `<button type="button" class="hm-strip-button" data-hm-action="find-lake" title="Find next" aria-label="Find next">${FIND_ICON}</button></div>`;
 }
 // Every lake once: its shape, whether it is locked, and its first tile.
@@ -986,7 +998,7 @@ function shortcutsMarkup(): string {
     '<h4>Placing</h4>' + row('Place', ['Enter']) + row('Cancel', ['Esc']) + row('Remove what is selected', ['Delete']) +
     row('Move what is selected along X / Y', ['← →', '↑ ↓']) + row('Ten tiles at a time', ['Shift', 'arrow']) + row('Undo / redo a move', ['Ctrl Z', 'Ctrl Shift Z']) +
     '<h4>Map</h4>' + row('Up and down', ['Scroll']) + row('Sideways', ['Shift', 'Scroll']) + row('Zoom', ['Ctrl', 'Scroll']) + row('Zoom in / out', ['Ctrl +', 'Ctrl −']) +
-    row('Move the map while placing', ['Space', 'drag']) + row('Whole map', ['Ctrl 0']) + row('Full screen', ['F']) + row('Hide the toolbars', ['Tab']) +
+    row('Move the map while placing', ['Space', 'drag']) + row('Whole map', ['Ctrl 0']) + row('Full screen', ['F']) + row('Import', ['E']) + row('Hide the toolbars', ['Tab']) +
     row('These shortcuts', ['?']) + '</div>';
 }
 // Full screen: the page goes full screen and only the map's card shows, so it stays when the page is drawn again.
@@ -1356,6 +1368,7 @@ function shortcut(event: KeyboardEvent): boolean {
   if (key === '?') { shortcutsOpen = !shortcutsOpen; redraw(); return true; }
   const letter = key.length === 1 ? key.toLowerCase() : '';
   if (letter === 'f') { toggleFullScreen(); return true; }
+  if (letter === 'e' && importMarkup()) { importOpen = !importOpen; redraw(); return true; }
   const tool = letter ? tools().find(one => one.key.toLowerCase() === letter && one.shown()) : undefined;
   if (tool) { if (event.shiftKey) tool.next(); else tool.use(); return true; }
   // The rest only outside the boxes, where these keys type and erase.
@@ -1777,25 +1790,13 @@ function watchClicks(): void {
       return;
     }
     const importKind = target.closest<HTMLElement>('[data-hm-import-kind]')?.dataset.hmImportKind;
-    if (importKind) { if (importKinds.has(importKind)) importKinds.delete(importKind); else importKinds.add(importKind); redraw(); return; }
+    if (importKind) { importOnly(importKind); return; }
     const action = target.closest<HTMLElement>('[data-hm-action]')?.dataset.hmAction;
     if (action === 'alliance') {
       pickingFor = pickingFor === selectedId ? '' : selectedId; removeAsking = false; redraw();
       return;
     }
     if (action === 'import') { importOpen = !importOpen; redraw(); return; }
-    if (action === 'import-go') {
-      const alliance = importAlliance();
-      if (!hooks || !alliance || importing) return;
-      importing = true; redraw();
-      importMapItems(hooks.stateNumber, alliance, !!hooks.planOf, Array.from(importKinds)).then(skipped => {
-        importOpen = false;
-        const word = (kind: string) => IMPORT_KINDS.find(([one]) => one === kind.split(':')[0])?.[1].replace(/s$/, '') ?? kind;
-        problem = skipped.length ? `Skipped, the tile is taken: ${skipped.map(one => `${word(one.kind)} X:${one.x} Y:${one.y}`).join(', ')}` : '';
-        return reloadPlaced();
-      }).catch(error => { problem = `Not imported: ${(error as Error).message}`; }).finally(() => { importing = false; redraw(); });
-      return;
-    }
     // Find next: the next lake not yet locked, after the one selected, centred and selected (her, 18 Dec 22:58).
     if (action === 'find-lake') {
       const lakes = lakeShapes(), open = lakes.filter(one => !one.locked);
@@ -2045,10 +2046,14 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   // Opens as close as her screenshot of 16 Dec 14:02 ("this is the zoom I'd like it to open at"): a tile about 76
   // screen pixels across on any screen, placed where the screen holds the most players (her, 14:07: "to get the most
   // players in the same screen"), among the alliance family's castles. The view is kept per alliance.
-  const mapKey = MAP_KEY + '|' + ourTag;
+  const mapKey = MAP_KEY + '|' + (given.planOf ? ourTag : 'state');
   const family = cities.filter(city => given.allyTags.includes(city.tag));
   const ours = family.length ? family : ourTag ? byTag.get(ourTag) ?? [] : [];
-  if (ours.length) {
+  // State › Map: Sunfire Castle in the middle, a little farther out (her, 18 Dec 23:50: "because it's the state").
+  if (!given.planOf) {
+    const [castleX, castleY] = at(CASTLE.x + CASTLE.size / 2, CASTLE.y + CASTLE.size / 2);
+    startMapViewAt(mapKey, { middleX: castleX, middleY: castleY, unitsPerPixel: TILE_WIDTH / (OPENING_TILE_PIXELS / 4) });
+  } else if (ours.length) {
     const everyone = cities.map(city => at(city.x + 1, city.y + 1));
     const candidates = ours.map(city => at(city.x + 1, city.y + 1));
     startMapViewAt(mapKey, { middleX: candidates[0][0], middleY: candidates[0][1], unitsPerPixel: TILE_WIDTH / OPENING_TILE_PIXELS,
