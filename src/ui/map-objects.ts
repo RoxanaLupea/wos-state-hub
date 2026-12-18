@@ -717,6 +717,16 @@ const gamePixels = (pixels: number) => pixels * TILE_WIDTH / GAME_TILE_PIXELS;  
 const screenPixels = (phonePixels: number) => (phonePixels / 2.8125).toFixed(2); // phone pixels to CSS pixels
 const LINE = 'vector-effect="non-scaling-stroke"';
 let lookCount = 0;
+let lookPrefix = 'mo-area';
+// The ids of the map's masks and gradients start again with each build of the map, so a part drawn the same has the
+// same text and need not be put in again (hive-map patchPage); what is drawn between builds (the ghost under the
+// pointer) takes ids of its own.
+export function startLookIds(): void { lookCount = 0; lookPrefix = 'mo-area'; }
+export function withOwnLookIds<T>(prefix: string, draw: () => T): T {
+  const [count, before] = [lookCount, lookPrefix];
+  lookCount = 0; lookPrefix = prefix;
+  try { return draw(); } finally { lookCount = count; lookPrefix = before; }
+}
 
 // A diamond scaled about its own middle, and one moved inwards by a distance (map units) on every side.
 function scaledDiamond(x: number, y: number, size: number, scale: number): string {
@@ -920,7 +930,7 @@ export class AreaLook {
   // The strokes build how strong the colour is (a mask), and the colour is laid once through it: many faint layers of
   // the colour itself would shift its shade as each layer is rounded.
   private band(path: string, lift: number): string {
-    const id = `mo-area-${++lookCount}`;
+    const id = `${lookPrefix}-${++lookCount}`;
     const layers = bandWidths.map(width => `<path d="${path}" fill="none" stroke="#FFFFFF" stroke-opacity="${(BAND_LAYER + lift / 8).toFixed(4)}"` +
       ` stroke-width="${width.toFixed(3)}" stroke-linejoin="round"/>`).join('');
     return `<clipPath id="${id}-c"><path d="${path}"/></clipPath><mask id="${id}-m">${layers}${this.gap(path)}</mask>` +
@@ -931,7 +941,7 @@ export class AreaLook {
   // meets yellow) is a full core about 3.5 phone pixels wide, softening over a pixel into the ground on the outside and
   // over about 9 pixels into the band on the inside (the strokes widen only inwards: the gap keeps the outside).
   private edge(path: string, phonePixels: number, strength = 1): string {
-    const id = `mo-area-${++lookCount}`;
+    const id = `${lookPrefix}-${++lookCount}`;
     const core = phonePixels * 0.7, soft = 4.5;
     const width = (pixels: number) => ((EDGE_GAP + Number(screenPixels(pixels))) * 2).toFixed(2);
     const stroke = (pixels: number, light: number) =>
@@ -947,7 +957,7 @@ export class AreaLook {
   // A glow along the inside of the edge whose strength at each distance in (in tiles) follows strength(): strokes of
   // the colour through a mask, the widest first, each adding what the next step in needs (as band()).
   private glow(path: string, reach: number, strength: (inTiles: number) => number, colour: string, steps = 36): string {
-    const id = `mo-area-${++lookCount}`;
+    const id = `${lookPrefix}-${++lookCount}`;
     let before = 0, layers = '';
     for (let i = steps; i >= 1; i--) {
       const inTiles = reach * (i - 0.5) / steps, wanted = Math.min(0.98, strength(inTiles));
@@ -966,7 +976,7 @@ export class AreaLook {
     const xs = this.tiles.map(one => one.x), ys = this.tiles.map(one => one.y);
     const x0 = Math.min(...xs), y0 = Math.min(...ys), size = Math.max(...xs) - x0 + 1;
     if (Math.max(...ys) - y0 + 1 !== size || this.tiles.length !== size * size) return null;
-    const depth = Math.min(1.75, size / 2), id = `mo-area-${++lookCount}`;
+    const depth = Math.min(1.75, size / 2), id = `${lookPrefix}-${++lookCount}`;
     const mix = (light: number) => {
       const [r, g, b] = [1, 3, 5].map(i => parseInt(colour.slice(i, i + 2), 16) || 0).map(one => Math.round(one + (255 - one) * light));
       return `rgb(${r}, ${g}, ${b})`;
@@ -1004,7 +1014,7 @@ export class AreaLook {
   // object holds: where another alliance holds part of its square, the border goes round that part (her video, 9 s;
   // her, 16 Dec 12:51).
   private dots(piece: Tile[]): string {
-    const path = pathOf(outline(piece)), id = `mo-area-${++lookCount}`;
+    const path = pathOf(outline(piece)), id = `${lookPrefix}-${++lookCount}`;
     const lineWidth = EDGE_GAP * 2;
     return `<path d="${path}" fill="${this.colour}" fill-opacity="0.16"/><clipPath id="${id}-c"><path d="${path}"/></clipPath>` +
       `<mask id="${id}-m"><path d="${path}" fill="#FFFFFF"/><path d="${path}" fill="none" stroke="#000000" stroke-width="${lineWidth.toFixed(2)}" ${LINE}/></mask>` +
