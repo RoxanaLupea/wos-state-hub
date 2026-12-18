@@ -454,8 +454,18 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
   const notNeededMarks = placedObjects.filter(one => notNeeded(one.object) && one.object !== selected)
     .map(one => new Mark(one.object.x, one.object.y, one.object.size, NOT_NEEDED_STYLE).markup()).join('');
   const title = (text: string) => `<title>${escapeForPage(text)}</title>`;
+  // Alliance resources never change (her, 19 Dec 00:07): their own layer over the territory, drawn once for the part of
+  // the map shown, not there once the castles are gone, never picked (a tap goes to the tile under them).
+  const resourcesKey = `resources|${region?.key ?? ''}`;
+  let resources = region?.castlesGone ? '' : kept!.layers.get(resourcesKey);
+  if (resources === undefined) {
+    resources = placedObjects.filter(one => isResource(one.object.kind)).map(one => one.object.pictureMarkup()).join('');
+    for (const old of Array.from(kept!.layers.keys())) if (old.startsWith('resources|')) kept!.layers.delete(old);
+    kept!.layers.set(resourcesKey, resources);
+  }
   const pictures = [
-    ...placedObjects.map(one => ({ depth: depthOf(one.object), markup: `<g class="hm-placed${one.object.kind.startsWith('alliance-') ? ' hm-resource' : ''}" data-placed="${escapeForPage(one.id)}">` +
+    // water and mountains are drawn in their own layers and picked by their tile: nothing of theirs here
+    ...placedObjects.filter(one => !isResource(one.object.kind) && !isObstacle(one.object.kind)).map(one => ({ depth: depthOf(one.object), markup: `<g class="hm-placed" data-placed="${escapeForPage(one.id)}">` +
       (isObstacle(one.object.kind) ? '' : one.object.shownPicture.file ? (FORT_COUNTS[one.object.kind] ? landmark(one.object.x, one.object.y, one.object.size, FORT_RUINS_TIMES, one.object.pictureMarkup(), one.object.kind.startsWith('fortress') ? FORTRESS_LOOK : 1) : one.object.pictureMarkup())
         : `<polygon class="hm-hq" points="${corners(one.object.x, one.object.y, one.object.size)}" style="--tag-colour: ${ownerColour(one.item.allianceId ?? undefined)}"/>`) +
       title(`${labelOf(one.item)} · X:${one.item.x} Y:${one.item.y}${notNeeded(one.object) ? ' · not needed' : ''}`) + '</g>' })),
@@ -482,7 +492,8 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
     placedObjects.filter(one => FORT_COUNTS[one.object.kind]).map(one => landmarkName(one.object.x, one.object.y, one.object.size, FORT_RUINS_TIMES, one.object.label()?.[0] ?? '', one.object.kind.startsWith('fortress') ? FORTRESS_LOOK : 1)).join('') + '</g>';
   const labels = landmarkNames + '<g class="hm-city-names">' + placedObjects.filter(one => !(one.object instanceof NoPorting) && !FORT_COUNTS[one.object.kind]).map(nameUnder).join('') + '</g>' +
     '<g class="hm-facility-names">' + placedObjects.filter(one => one.object instanceof NoPorting).map(nameUnder).join('') + '</g>';
-  return [layer('near'), layer('far'), layer('far', 'squares', true), `<g class="hm-obstacles">${obstaclesMarkup(items)}</g>`, `<g class="hm-not-needed">${notNeededMarks}</g>`,
+  // Lakes under the territory, mountains over it (her, 19 Dec 00:03).
+  return [`<g class="hm-obstacles">${lakesMarkup(items)}</g>`, layer('near'), layer('far'), layer('far', 'squares', true), `<g class="hm-mountains">${mountainsMarkup(items)}</g>`, `<g class="hm-resources">${resources}</g>`, `<g class="hm-not-needed">${notNeededMarks}</g>`,
     '<g class="hm-hover-mark"></g>', `<g class="hm-selected-mark">${mark}</g>`, `<g class="hm-others">${othersMarkup()}</g>`, pictures, labels];
 }
 
@@ -631,11 +642,19 @@ function redraw(): void {
 }
 // Only the water and mountains drawn again, the rest of the page as it is (her, 18 Dec 00:16: "can we redraw just the
 // changed tiles?"): painting, a lake piece picked, or someone else's change arriving.
+// Pictures finishing one after another redraw the water once for all that finished in the meantime, not once each.
+let obstaclesTimer = 0;
+function soonRedrawObstacles(): void {
+  if (obstaclesTimer) return;
+  obstaclesTimer = window.setTimeout(() => { obstaclesTimer = 0; redrawObstacles(); }, 400);
+}
 function redrawObstacles(): void {
-  const group = mapOf()?.querySelector<SVGGElement>('.hm-obstacles');
-  if (!group) { redraw(); return; }
-  group.innerHTML = obstaclesMarkup((placed ?? []).filter(inThisView));
-  forgetShownPart('hm-obstacles');
+  const lakes = mapOf()?.querySelector<SVGGElement>('.hm-obstacles'), mountains = mapOf()?.querySelector<SVGGElement>('.hm-mountains');
+  if (!lakes || !mountains) { redraw(); return; }
+  const items = (placed ?? []).filter(inThisView);
+  lakes.innerHTML = lakesMarkup(items);
+  mountains.innerHTML = mountainsMarkup(items);
+  forgetShownPart('hm-obstacles'); forgetShownPart('hm-mountains');
 }
 const ON_TOP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">' +
   '<rect x="3" y="9" width="11" height="11" rx="2" opacity="0.5"/><rect x="9" y="4" width="11" height="11" rx="2" fill="currentColor" fill-opacity="0.25"/></svg>';
@@ -944,13 +963,13 @@ function stripMarkup(): string {
   const end = '<div class="hm-strip-end">' + importMarkup() + territorySquaresMarkup() +
     `<button type="button" class="hm-strip-button hm-help${shortcutsOpen ? ' on' : ''}" data-hm-action="shortcuts" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>` +
     `<button type="button" class="hm-strip-button" data-hm-action="full-screen" aria-label="Full screen" title="Full screen (F)">${FULL_ICON}</button></div>`;
-  return `<div class="hm-strip">${chosen ? placingMarkup() : (waterTool ? lakesMarkup() : '') + coordinatesMarkup()}` +
+  return `<div class="hm-strip">${chosen ? placingMarkup() : (waterTool ? lakeCountMarkup() : '') + coordinatesMarkup()}` +
     (problem ? `<p class="hm-problem">${escapeForPage(problem)}</p>` : '') + end + '</div>';
 }
 // With Water picked, before X and Y: the tool's own picture, how many lakes are locked, and a search for the next one
 // still open (her, 18 Dec 22:58-23:05).
 const FIND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>';
-function lakesMarkup(): string {
+function lakeCountMarkup(): string {
   const lakes = lakeShapes();
   const locked = lakes.filter(one => one.locked).length;
   return `<div class="hm-lakes"><span class="hm-lakes-icon">${pictureMarkup(WATER_PICTURE)}</span><span>Locked ${locked}/${lakes.length}</span>` +
@@ -1074,7 +1093,8 @@ function tileProblem(kind: string, x: number, y: number, ignoreId = ''): string 
 }
 // The placed item covering a tile on this view, if any: a placed item is picked by any of its tiles (her, 17:17).
 function itemOnTile(x: number, y: number): PlacedElement | undefined {
-  return (placed ?? []).filter(inThisView).find(one => insideArea({ x: one.x, y: one.y, size: optionOf(one)?.size ?? 1 }, x, y));
+  // Alliance resources are never picked: a tap on one picks the tile under it (her, 19 Dec 00:07).
+  return (placed ?? []).filter(inThisView).find(one => !isResource(one.kind) && insideArea({ x: one.x, y: one.y, size: optionOf(one)?.size ?? 1 }, x, y));
 }
 function cityOnTile(x: number, y: number): MapCity | undefined {
   return viewIsPlan() ? undefined : shownCities.find(one => insideArea({ x: one.x, y: one.y, size: 2 }, x, y));
@@ -1190,10 +1210,23 @@ const isObstacle = (kind?: string) => kind === 'mountain' || kind === 'lake';
 let painting: { map: SVGSVGElement; tiles: Map<string, [number, number]>; last?: [number, number] } | null = null;
 // Mountains and water as the map draws them. Water: the game's lake pieces, one per tile (LakeShape, her screenshots
 // 17 Dec). Mountains: their tiles as one shape with a soft ragged edge, stand-in colour until her pictures come.
-function obstaclesMarkup(items: PlacedElement[]): string {
+// The lakes worked out once (her, 19 Dec 00:03): their pieces, grouped into lakes, and the puddles; worked out again
+// only when a lake's tiles, corners or picked pieces change, never because the map moved.
+let lakesWorked: { key: string; lakeTiles: Tile[]; pieces: ReturnType<LakeShape['pieces']>; groups: ReturnType<LakeShape['pieces']>[]; puddles: Tile[] } | null = null;
+function workedLakes(items: PlacedElement[]) {
   const lakeTiles = items.filter(one => one.kind === 'lake').map(one => ({ x: one.x, y: one.y }));
+  let sum = 0, mixed = 0;
+  for (const one of lakeTiles) { const code = one.x * 1200 + one.y; sum += code; mixed = (mixed * 31 + code) % 1000000007; }
+  const picks = Array.from(lakePicks).map(([key, piece]) => key + piece).sort().join(';');
+  const key = `${lakeTiles.length}|${sum}|${mixed}|${landCorners.map(one => `${one.x},${one.y},${one.ice ? 1 : 0}`).join(';')}|${picks}`;
+  if (lakesWorked?.key === key) return lakesWorked;
   const shape = new LakeShape(lakeTiles, landCorners, lakePicks);
   const pieces = shape.pieces();
+  lakesWorked = { key, lakeTiles, pieces, groups: lakesOf(pieces), puddles: shape.puddleTiles() };
+  return lakesWorked;
+}
+function lakesMarkup(items: PlacedElement[]): string {
+  const { lakeTiles, groups: allGroups, puddles } = workedLakes(items);
   const placeOf = (piece: { x: number; y: number; file: string }): LakePiecePlace => {
     const [middleX, middleY] = at(piece.x + 0.5, piece.y + 0.5);
     return { file: imageUrl(piece.file), left: middleX - HALF_WIDTH, top: middleY - HALF_HEIGHT, width: TILE_WIDTH, height: 1 };
@@ -1208,29 +1241,33 @@ function obstaclesMarkup(items: PlacedElement[]): string {
   const shownWhole = new Set<string>();
   // Only lakes on and around the screen are drawn; each worked out whole, so its picture stays the same as the map moves.
   const near = (one: { x: number; y: number }) => nearRegion(one.x, one.y, 1, 3);
-  const groups = lakesOf(pieces).filter(group => group.some(near));
-  // Far out the cracks cannot be seen (a tile a few pixels wide): no pictures are made, the pieces show the lakes
-  // (her, 18 Dec 06:24: the page stopped answering while every lake's picture was worked out at once).
+  const groups = allGroups.filter(group => group.some(near));
+  // Far out every lake is one picture, made away from the page (a worker) so it never stops answering (her, 18 Dec
+  // 06:24); its pieces show until it is ready. A lake whose look changes, or that is locked, gets a new picture in
+  // place of the old one (her, 19 Dec 00:03).
   const farOut = !region || region.castlesGone;
-  const cracks = farOut ? '' : groups.map(group => {
-    // a locked lake: only its whole picture is made; its pieces show until it is ready
-    if (group.every(piece => lockedWhole.has(`${piece.x},${piece.y}`))) {
-      const whole = LakeCracks.picture(group.map(placeOf), 1, () => redrawObstacles(), true);
+  const cracks = groups.map(group => {
+    // a locked lake, or any lake far out: only its whole picture is made; its pieces show until it is ready
+    if (farOut || group.every(piece => lockedWhole.has(`${piece.x},${piece.y}`))) {
+      // far out a small picture is enough (a tile a few pixels wide): quick to make
+      const whole = LakeCracks.picture(group.map(placeOf), farOut ? 16 : 1, () => soonRedrawObstacles(), true);
       if (whole) for (const piece of group) shownWhole.add(`${piece.x},${piece.y}`);
       return whole ? asPicture(whole) : '';
     }
-    const picture = LakeCracks.picture(group.map(placeOf), 1, () => redrawObstacles());
+    const picture = LakeCracks.picture(group.map(placeOf), 1, () => soonRedrawObstacles());
     return picture ? asPicture(picture) : '';
   }).join('');
   const lake = groups.flat().filter(piece => near(piece) && !shownWhole.has(`${piece.x},${piece.y}`)).map(placeOf)
     .map(p => `<image href="${p.file}" x="${p.left.toFixed(3)}" y="${p.top.toFixed(3)}" width="${TILE_WIDTH}" height="1" preserveAspectRatio="none"/>`).join('') +
     // Water too small for ice corners (1-3 tiles, a line one tile wide): the game's puddle on each tile, a shape
     // players know from the first tile (her, 18 Dec 00:03: one tile made "a rectangle instead of a puddle").
-    cracks + puddlesMarkup(shape.puddleTiles().filter(near), lakeTiles);
-  const mountains = items.filter(one => one.kind === 'mountain' && near(one));
+    cracks + puddlesMarkup(puddles.filter(near), lakeTiles);
+  return lake ? `<g class="hm-obstacle hm-lake">${lake}</g>` : '';
+}
+function mountainsMarkup(items: PlacedElement[]): string {
+  const mountains = items.filter(one => one.kind === 'mountain' && nearRegion(one.x, one.y, 1, 3));
   const mountainPath = mountains.map(one => `M${corners(one.x, one.y, 1)}Z`).join(' ');
-  return (lake ? `<g class="hm-obstacle hm-lake">${lake}</g>` : '') +
-    (mountains.length ? `<g class="hm-obstacle hm-mountain" filter="url(#hm-ragged-small)"><path d="${mountainPath}" fill="#8C90A6" stroke="#8C90A6" stroke-width="0.06"/></g>` : '');
+  return mountains.length ? `<g class="hm-obstacle hm-mountain" filter="url(#hm-ragged-small)"><path d="${mountainPath}" fill="#8C90A6" stroke="#8C90A6" stroke-width="0.06"/></g>` : '';
 }
 
 // Lake pieces grouped into lakes: pieces that touch, by a side or a corner.

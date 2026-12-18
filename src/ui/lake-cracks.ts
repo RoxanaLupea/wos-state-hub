@@ -106,6 +106,8 @@ function crackWorker(): void {
       const pen = canvas.getContext('2d', { willReadFrequently: true })!;
       const pictures = await Promise.all(places.map(p => loaded(p.file)));
       places.forEach((p, i) => pen.drawImage(pictures[i], (p.left - box.left) * perUnit, (p.top - box.top) * perUnit, p.width * perUnit, p.height * perUnit));
+      // far out (a small picture): the pieces only; cracks that small would only whiten the water
+      if (unitsPerTile > 1) return canvas.convertToBlob({ type: 'image/png' });
       const pixels = pen.getImageData(0, 0, w, h).data;
       // the ice: where the pieces are solid and blue (the white crack lines of the pieces count as ice too)
       const ice = new Uint8Array(w * h);
@@ -188,13 +190,17 @@ function crackWorker(): void {
   };
 }
 
-let worker: Worker | null = null;
+// Two workers: the small far-out pictures never wait behind the big close-up ones (her, 19 Dec 00:03).
+const workers = new Map<string, Worker>();
 const waiting = new Map<number, (blob: Blob | null) => void>();
 let nextId = 0;
 function inWorker(places: LakePiecePlace[], box: { left: number; top: number; width: number; height: number }, unitsPerTile: number, whole: boolean): Promise<Blob | null> {
+  const lane = unitsPerTile > 1 ? 'far' : 'near';
+  let worker = workers.get(lane);
   if (!worker) {
     worker = new Worker(URL.createObjectURL(new Blob([`(${crackWorker.toString()})()`], { type: 'text/javascript' })));
     worker.onmessage = event => { const done = waiting.get(event.data.id); waiting.delete(event.data.id); done?.(event.data.blob); };
+    workers.set(lane, worker);
   }
   const id = nextId++;
   // the worker reads the pictures by their full address
@@ -211,7 +217,7 @@ export class LakeCracks {
     if (!places.length) return null;
     const left = Math.min(...places.map(p => p.left)), top = Math.min(...places.map(p => p.top));
     const right = Math.max(...places.map(p => p.left + p.width)), bottom = Math.max(...places.map(p => p.top + p.height));
-    const key = (whole ? 'whole|' : '') + places.map(p => `${p.file}@${p.left.toFixed(3)},${p.top.toFixed(3)}`).sort().join('|');
+    const key = (whole ? 'whole|' : '') + unitsPerTile + '|' + places.map(p => `${p.file}@${p.left.toFixed(3)},${p.top.toFixed(3)}`).sort().join('|');
     const href = LakeCracks.made.get(key);
     const box = { left, top, width: right - left, height: bottom - top };
     if (href !== undefined) return href ? { href, ...box } : null;
