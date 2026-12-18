@@ -4,6 +4,20 @@ Only what is open, a few lines each. Detail lives in notes/events, notes/pages a
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
 ## Now: Hive map on the PREVIEW (15 Dec; nothing live until she says)
+- 18 Dec 03:00 (newest; read first): on the preview: lake/mountain locks (keepers lock, others ask; Submissions),
+  Lock C shown only when selected, ice corners by hand, neck pieces 61-64, facility alliance in the top bar (left
+  alliances listed last), taps patch only what changed, castles go when a tile is under ~50 phone px, and the map
+  draws only what is on and around the screen (e3814ac). Speed fix 2 (sliding) is off at her word; its code is unused.
+  Since (06:10): map elements read in pages of 1000; locked lakes and mountains kept whole (map_shapes, one row and
+  one picture; 705 locked tiles became 22 lakes, 301 rows left); 4 TOP facilities and 138:138 added; FUN takes a free
+  colour (olive) until she says. Still possibly missing: one Lv. 1 Gathering, near the top edge past 666:1068.
+  12:42: lake pictures made in a background worker and none far out (the page stopped answering); on the preview
+  (356ea25, branch lake-shapes). Facilities complete (74) and locked with forts and strongholds.
+  18 Dec 13:15 freeze check (workspace, her laptop window 1864x950, preview code): opening, zooming out to the whole
+  state and in over the 4 biggest lakes, scrolling: the page always answered; longest stall 0.15 s (0.4 s opening).
+  With the CPU slowed 4x: up to 0.6 s zooming over lakes, 2 s opening. Not yet checked on her laptop itself.
+  Waiting on her: FUN's colour (its orange #F5A35C or another); banner pieces (frame, Base, white Badge) for facility
+  names when zoomed out. Open: facilities grow a little when zoomed out, up to their ruins.
 - Where it stands, 16 Dec 22:30 (read first in a new chat):
   - Castle, forts, strongholds grow as in the game up to their ruins' size, then shrink with the map; ruins go when
     outgrown; fortresses drawn 20% smaller; names over the base in the selected blue #74E4FB (map.md, last section).
@@ -69,10 +83,15 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   tools/images/lake-pieces.py, cracks from tools/images/lake-surface.py). A corner is ice when its 4 tiles are lake;
   each tile's piece from its 4 corners; a lake tile with no ice corner shows a puddle. Selecting a water tile offers
   the pieces that fit it + Auto: the choice turns corners to land (table lake_corners, her yes 15:01), neighbours follow.
+- 17 Dec 20:11, on the preview: the picker offers only pieces that fit, looked up in the table of what may touch what
+  (fits/open in src/data/lake-pieces.json, made by tools/images/lake-from-shots/export_lake_pieces.py), thumbnails are
+  the v2 pieces. A picked shape is saved in lake_pieces (her yes 20:14;
+  supabase/lake-pieces.sql) and drawn (the map had drawn the lake without picks: fixed 20:20).
 - 17 Dec 19:30, on the preview (7ebe6be): lakes drawn from the 30 confirmed game pieces (public/images/map/lake/v2,
   src/data/lake-pieces.json from tools/images/lake-from-shots/export_lake_pieces.py); LakeShape.chosenPieces picks by
-  corners, then edges matching neighbours, ties to the default; 1-3 tile water as one puddle. Next: cracks in the
-  browser (cracks.py is the look she approved), then swapping a variant by hand (needs a table: ask her first).
+  corners, then edges matching neighbours, ties to the default; 1-3 tile water as one puddle. Cracks on the preview
+  too (2e5d521, src/ui/lake-cracks.ts, one picture per lake, made in the browser from its shape). Next: check that
+  placing tiles does not lag on her devices; swapping a variant by hand (needs a table: ask her first).
 - 17 Dec 17:00, workspace only (her rule: nothing to the site without her yes): lake pieces rebuilt from her shots
   with real game pixels. tools/images/lake-from-shots/build_lake.py lines up every set (all overlaps within ~1.5 px),
   cuts 550x390 tiles on the game grid. Sets: lake1 0-32, lake2 64-97 (+ her full picture 98), lake3 99-127,
