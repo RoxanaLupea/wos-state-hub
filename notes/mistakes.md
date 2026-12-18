@@ -254,3 +254,4 @@ Mistakes: 50
 - 18 Dec 19:09: hero tests: proposed runs with T12 troops, whose troop skills are random; her tests use small accounts with T1 so nothing random plays a part.
 - 18 Dec 19:57: told her tapping an alliance unpicks it, from one line of code, without checking where that button shows (only when no alliance is picked).
 - 18 Dec 20:09: said a battle has "hundreds" of attacks per run; never checked, turn and attack counts are still unknown (test 6).
+- 18 Dec 20:11: then said rolls = turns x troop types, also never checked; how the game counts attacks is unknown.
