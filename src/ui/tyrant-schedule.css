@@ -784,8 +784,8 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
   .ts-ladder { grid-template-columns: repeat(4, 2.125rem minmax(0, 1fr)) 2.125rem max-content 2.125rem; }
 }
 /* Lv. 5 to Lv. 6 a little tighter (her, 18 Dec 14:35): the two bonuses closer, the dots closer to them. */
-.ts-ladder .ts-ladder-two { column-gap: 0.375rem; margin-inline: -0.75rem; }
-@media (max-width: 999.98px) { .ts-ladder .ts-ladder-two { column-gap: 0.375rem; margin-inline: -0.5rem; } }
+.ts-ladder .ts-ladder-two { column-gap: 0.5rem; margin-inline: -0.25rem; }
+@media (max-width: 999.98px) { .ts-ladder .ts-ladder-two { column-gap: 0.5rem; margin-inline: 0; } }
 /* Her, 18 Dec 14:37: the computer like the phone (smaller dots, the START line tight between the levels and the bar);
    on the phone the points smaller. */
 .ts-ladder > span { grid-template-rows: 1.25rem 0.75rem 1.25rem auto; }
