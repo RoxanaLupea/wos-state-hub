@@ -449,7 +449,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
     .map(one => new Mark(one.object.x, one.object.y, one.object.size, NOT_NEEDED_STYLE).markup()).join('');
   const title = (text: string) => `<title>${escapeForPage(text)}</title>`;
   const pictures = [
-    ...placedObjects.map(one => ({ depth: depthOf(one.object), markup: `<g class="hm-placed" data-placed="${escapeForPage(one.id)}">` +
+    ...placedObjects.map(one => ({ depth: depthOf(one.object), markup: `<g class="hm-placed${one.object.kind.startsWith('alliance-') ? ' hm-resource' : ''}" data-placed="${escapeForPage(one.id)}">` +
       (isObstacle(one.object.kind) ? '' : one.object.shownPicture.file ? (FORT_COUNTS[one.object.kind] ? landmark(one.object.x, one.object.y, one.object.size, FORT_RUINS_TIMES, one.object.pictureMarkup(), one.object.kind.startsWith('fortress') ? FORTRESS_LOOK : 1) : one.object.pictureMarkup())
         : `<polygon class="hm-hq" points="${corners(one.object.x, one.object.y, one.object.size)}" style="--tag-colour: ${ownerColour(one.item.allianceId ?? undefined)}"/>`) +
       title(`${labelOf(one.item)} · X:${one.item.x} Y:${one.item.y}${notNeeded(one.object) ? ' · not needed' : ''}`) + '</g>' })),

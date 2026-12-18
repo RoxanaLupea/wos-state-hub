@@ -244,6 +244,8 @@
 .hm-castle { cursor: pointer; }
 /* Zoomed out past a tile of about 50 phone pixels: players' castles go, territory and HQs stay (her, 18 Dec 04:42). */
 .hm-map.castles-gone .hm-castle { display: none; }
+/* Alliance resources go with the castles (her, 18 Dec 23:21: dots all over the map when zoomed out). */
+.hm-map.castles-gone .hm-resource { display: none; }
 /* The X and Y boxes at the bottom of the map, as the game's coordinates (her, 16 Dec 14:07): a small dark bar in the
    middle, the state, then X and Y. */
 .hm-coordinates { position: absolute; left: 50%; bottom: 0.625rem; z-index: 3; transform: translateX(-50%); display: flex; align-items: center;
