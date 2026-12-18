@@ -944,6 +944,21 @@ export class AreaLook {
       `<path d="${path}" fill="${this.colour}" fill-opacity="${strength}" mask="url(#${id}-m)" clip-path="url(#${id}-c)"/>`;
   }
 
+  // A glow along the inside of the edge whose strength at each distance in (in tiles) follows strength(): strokes of
+  // the colour through a mask, the widest first, each adding what the next step in needs (as band()).
+  private glow(path: string, reach: number, strength: (inTiles: number) => number, colour: string, steps = 36): string {
+    const id = `mo-area-${++lookCount}`;
+    let before = 0, layers = '';
+    for (let i = steps; i >= 1; i--) {
+      const inTiles = reach * (i - 0.5) / steps, wanted = Math.min(0.98, strength(inTiles));
+      const add = wanted <= before ? 0 : 1 - (1 - wanted) / (1 - before);
+      before = Math.max(before, wanted);
+      if (add > 0.001) layers += `<path d="${path}" fill="none" stroke="#FFFFFF" stroke-opacity="${add.toFixed(4)}" stroke-width="${(reach * i / steps * TILE_WIDTH * 2).toFixed(3)}" stroke-linejoin="round"/>`;
+    }
+    return `<clipPath id="${id}-c"><path d="${path}"/></clipPath><mask id="${id}-m">${layers}</mask>` +
+      `<path d="${path}" fill="${colour}" mask="url(#${id}-m)" clip-path="url(#${id}-c)"/>`;
+  }
+
   // The gap of ground before the line, its own edge soft too.
   private softGap(path: string): string {
     return `<path d="${path}" fill="none" stroke="#000000" stroke-opacity="0.5" stroke-width="${(EDGE_GAP * 2 + Number(screenPixels(1))).toFixed(2)}" ${LINE}/>` +
@@ -973,7 +988,15 @@ export class AreaLook {
     const path = this.tiles.length ? pathOf(outline(this.tiles)) : '';
     let body = '';
     if (this.effect === 'noPorting') {
-      body = `<path d="${path}" fill="#101220" fill-opacity="0.42"/><path d="${path}" fill="${colour}" fill-opacity="${0.2 + lift}"/>` + this.edge(path, 5);
+      // As the game draws a facility held by an alliance (her screenshot, 18 Dec 02:11; her 17 Dec: "more intense on the
+      // edges and almost disappear towards the building"): the darker ground, and inside its edge the alliance's
+      // colour, strong for about 0.6 of a tile and gone at 1.7 tiles in, lightest right at the edge (a pale lip about a
+      // quarter of a tile wide), with a fine dashed line on the edge.
+      const strong = (inTiles: number) => inTiles < 0.6 ? 0.8 : 0.8 * Math.pow(Math.max(0, 1 - (inTiles - 0.6) / 1.1), 1.3);
+      const lip = (inTiles: number) => 0.5 * Math.max(0, 1 - inTiles / 0.35);
+      body = `<path d="${path}" fill="#101220" fill-opacity="0.42"/>` + (lift ? `<path d="${path}" fill="${colour}" fill-opacity="${lift}"/>` : '') +
+        this.glow(path, 1.75, strong, colour) + this.glow(path, 0.4, lip, '#FFFFFF') +
+        `<path d="${path}" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="${screenPixels(2.5)}" stroke-dasharray="${screenPixels(9)} ${screenPixels(6)}" ${LINE}/>`;
     } else if (this.effect === 'buff') {
       body = `<path d="${path}" fill="${colour}" fill-opacity="${0.1 + lift}"/>` +
         `<path d="${path}" fill="none" stroke="${colour}" stroke-opacity="0.8" stroke-width="${screenPixels(4)}" stroke-dasharray="4 3" ${LINE}/>`;
