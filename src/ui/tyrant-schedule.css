@@ -839,6 +839,8 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-points-icon { display: inline-block; width: 1.125em; height: 1.125em; object-fit: contain; vertical-align: -0.2em; margin-right: 0.25em; }
 .points-value .ts-points-icon { margin-right: 0.3em; }
 .ts-give .ts-points-icon { width: 1.25rem; height: 1.25rem; margin: 0; vertical-align: middle; }
+/* The Dragonite after each source's amount, the size of that amount. */
+.ts-give small .ts-points-icon { grid-row: auto; width: 1.1em; height: 1.1em; margin: 0 0 0 0.15em; vertical-align: -0.25em; }
 .ts-ladder small .ts-points-icon { width: 1.1em; height: 1.1em; margin-right: 0.15em; vertical-align: -0.25em; }
 /* How to get points opens downwards: a general .ts-part rule laid its title and rows side by side. */
 .ts-info details.ts-points { display: block; }
