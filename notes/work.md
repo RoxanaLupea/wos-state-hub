@@ -318,3 +318,5 @@ and Alliance requests as three cards on one page.
 - 17 Dec 03:15: live and preview: shared-draft view (eye), Rewards/Bars switch, bars beside the season only while editing, not editing the side is ranking, Fort, SH, forts per phase (forts only, ranking order), prep points in full, ranking without academies. Open: "a slight space at the top" (not done, unclear).
 - Next (her, 17 Dec 03:14): anyone may edit someone else's shared draft, but saving never overwrites the maker's draft (save as their own copy). Mockup first.
 - 17 Dec 03:28: live and preview: Rank/Tag while viewing a draft; TIF (lord_tif) given DVL R4 + state manager (keeps Compare); Bombastic given Compare. She said "we're gonna fix it another time" about the season page.
+
+- 18 Dec 20:05: live fix: a player's furnace level was dropped when the alliance member list was newer than their own read, so most members got the reduced (under 100M / Furnace 30) view. Fixed on main (35e2b62); preview gets it at the next merge of main.

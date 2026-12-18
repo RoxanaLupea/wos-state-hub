@@ -220,8 +220,6 @@ export function withRoster(game: GameRead | null, roster: RosterEntry | undefine
     avatar: member.avatar_url ? String(member.avatar_url) : game?.avatar ?? null,
     power: member.power ? Number(member.power) : game?.power ?? null,
     powerRank: game?.powerRank ?? null,
-    // The member list has no furnace level: the player's own read keeps it (18 Dec, players under the limit by mistake).
-    furnace: game?.furnace ?? null,
     state: roster.state,
     allianceTag: roster.tag,
     allianceRank: member.alliance_rank_label ? String(member.alliance_rank_label) : game?.allianceRank ?? null,
