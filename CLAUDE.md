@@ -7,6 +7,10 @@ Read this first in every chat. Her words in the chat win over every note.
 Design in objects before anything else: one class for each kind of thing, its variations inheriting from it, every
 state built the same way (object-oriented programming, inheritance, consistency). Then efficiency: no lag.
 
+## Absolute rule (her, 18 Dec 15:45)
+
+When she asks a question, answer it and discuss first. Change nothing until she says what to do.
+
 ## How we work (her, 12 Dec)
 
 We are partners. She describes; Claude builds, carefully, and helps her move forward.
