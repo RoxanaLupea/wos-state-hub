@@ -150,7 +150,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     [['healing-speed', '+200%'], ['healing-cost', '\u221230%']]];
   const levelsTrack = (reached = 0) => `<div class="ts-ladder${reached ? ' ts-progress' : ''}">` + LEVELS.map(([level, points], index) =>
     `<span class="ts-ladder-lv${Number(level) <= reached ? ' ts-reached' : ''}${Number(level) === reached ? ' ts-here' : ''}"><strong>Lv. ${level}</strong><small>${points}</small><i></i></span>` +
-    (GAINS[index] ? `<span class="ts-ladder-gain${Number(level) < reached ? ' ts-reached' : ''}">` +
+    (GAINS[index] ? `<span class="ts-ladder-gain${GAINS[index].length > 1 ? ' ts-ladder-two' : ''}${Number(level) < reached ? ' ts-reached' : ''}">` +
       GAINS[index].map(([file, amount]) => `<span><img src="${img(file)}" alt=""><b>${amount}</b></span>`).join('') + '</span>' : '')).join('') + '</div>' +
     // The two bonuses' name in the game (her, 18 Dec 14:21): Frostdragon Battlefield Alliance bonus.
     '<div class="ts-lv-key"><b class="ts-lv-key-name">Frostdragon Battlefield Alliance bonus</b><span><img src="' + img('healing-speed') + '" alt="">Healing speed</span><span><img src="' + img('healing-cost') + '" alt="">Healing cost</span></div>';
