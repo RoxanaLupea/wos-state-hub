@@ -102,9 +102,11 @@
 /* Players' names under their castles, the game's way (her, 16:07-16:08): orange for others, blue for allies, a dark
    edge to read on the ice; only when the map is close enough. */
 .hm-city-names { display: none; pointer-events: none; }
-.hm-map.close-view .hm-city-names { display: inline; }
-.hm-city-name { font-family: var(--font, sans-serif); font-weight: 700; font-size: calc(var(--map-unit, 1) * 13px * var(--label-scale) + 0.08px); text-anchor: middle;
-  dominant-baseline: hanging; fill: #FFC98A; paint-order: stroke; stroke: #1E2233; stroke-width: calc(var(--map-unit, 1) * 3px * var(--label-scale) + 0.018px);
+.hm-map:not(.names-gone) .hm-city-names { display: inline; }
+/* As big as before up close; from a tile of about 31 pixels they shrink with the map so they never pile up (her, 19 Dec
+   00:42), and they go when too small to read (data-close-below). */
+.hm-city-name { font-family: var(--font, sans-serif); font-weight: 700; font-size: min(calc(var(--map-unit, 1) * 13px * var(--label-scale) + 0.08px), 0.67px); text-anchor: middle;
+  dominant-baseline: hanging; fill: #FFC98A; paint-order: stroke; stroke: #1E2233; stroke-width: min(calc(var(--map-unit, 1) * 3px * var(--label-scale) + 0.018px), 0.155px);
   stroke-linejoin: round; letter-spacing: 0.01em; }
 .hm-city-name.ally { fill: #A9D3FF; }
 /* The ground round a fortress or stronghold: a soft ragged dark patch (her screenshots, 16 Dec 17:27). */

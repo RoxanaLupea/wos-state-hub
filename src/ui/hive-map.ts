@@ -247,9 +247,12 @@ const FORTRESS_LOOK = 0.8;
 const CASTLE_RUINS_TIMES = 16;
 const FORT_RUINS_GONE = goneAt(FORT_RUINS_TIMES);
 const CASTLE_RUINS_GONE = goneAt(CASTLE_RUINS_TIMES);
-// Players' castles go once a tile is about 50 phone pixels across, as in the game (her screenshot, 18 Dec 04:42: "This is
-// when the castles should disappear, we should only see territory and hqs"): 50 / 2.8125 screen pixels.
-const CASTLES_GONE = TILE_WIDTH / (50 / 2.8125);
+// Names shrink with the map below a tile of 31 pixels and go once they are too small to read (about 7 pixels high, a
+// tile of 17 pixels; her, 19 Dec 00:42: "when we cannot display them anymore, we have to hide them"): CSS .names-gone.
+const NAMES_GONE = TILE_WIDTH / 17;
+// Castles, banners, HQs and resources go together once a tile is about 13 screen pixels: the whole hive still shows with
+// its castles told apart (her, 19 Dec 00:42: between the 18 px and 9 px pictures).
+const CASTLES_GONE = TILE_WIDTH / 13;
 // Grey ruins ground over a square, fading into the ice at its edge (the castle's and the fortresses').
 let ruinsCount = 0;
 function ruinsMarkup(area: { x: number; y: number; size: number }): string {
@@ -2113,7 +2116,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   // Closer than the opening zoom the territory loses its tint (her, 16 Dec 15:17): a little past it, so the opening
   // view itself keeps it.
   const veryClose = (TILE_WIDTH / OPENING_TILE_PIXELS) * 0.97;
-  const map = `<svg class="hm-map" data-fill="yes" data-remember-view="yes" data-wheel="scroll" data-close-below="0.045" data-very-close-below="${veryClose.toFixed(5)}" data-very-far-above="${(TILE_WIDTH / 8).toFixed(5)}" data-steps="fort-ruins-gone:${FORT_RUINS_GONE.toFixed(4)},castle-zone-gone:${CASTLE_RUINS_GONE.toFixed(4)},castles-gone:${CASTLES_GONE.toFixed(5)}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
+  const map = `<svg class="hm-map" data-fill="yes" data-remember-view="yes" data-wheel="scroll" data-close-below="0.045" data-very-close-below="${veryClose.toFixed(5)}" data-very-far-above="${(TILE_WIDTH / 8).toFixed(5)}" data-steps="fort-ruins-gone:${FORT_RUINS_GONE.toFixed(4)},castle-zone-gone:${CASTLE_RUINS_GONE.toFixed(4)},castles-gone:${CASTLES_GONE.toFixed(5)},names-gone:${NAMES_GONE.toFixed(5)}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
     ` viewBox="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}" role="img" aria-label="State map">` +
     // Her ice field (15 Dec 15:02) over the whole state, about the game's size: one copy about 10 tiles across. Her
     // picture's edges did not join, so ice-field.webp is her picture blended with itself shifted by half (edges from its
