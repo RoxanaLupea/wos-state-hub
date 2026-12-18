@@ -2,6 +2,7 @@
 // Frostdragon Tyrant's Schedule tab: the whole event on one timeline, Crystal Skills and the map beside it.
 // Facts: data/captures/frostdragon-tyrant.md; her decisions: notes/events/frostdragon-tyrant.md.
 import { exportCorner, DRAWN_STYLES, nameFontRules, savePicture, asDataAddress } from './battle-map.ts';
+import { GEAR } from './shell.ts';
 import './tyrant-schedule.css';
 
 const BASE = (import.meta.env?.BASE_URL ?? './');
@@ -149,7 +150,15 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // while there is nowhere to save it yet.
   const chestLevel = Number(map?.chestLevel ?? (typeof window !== 'undefined' ? window.TS_CHEST_LEVEL : 0)) || 0;
   // No title of its own: CHIEF CHESTS written in capitals in the page's colour in the line itself (her, 12 Dec 19:23).
-  const chests = `<div class="ts-chestline"><img src="${BASE}images/items/chief-chest.png" alt=""><span>Open <b class="ts-chest-word">CHIEF CHESTS</b> only in ${joinWords}.</span></div>`;
+  // Level 6 per registered alliance (her, 18 Dec 13:39): ticked by that alliance's R4s; its chests then go to the other
+  // registered alliances, and the timeline says where level 6 was reached, with what it gives, in line with "Open".
+  const levelSix: string[] = (map?.levelSix ?? []).filter(row => row.reached).map(row => row.tag);
+  const stillOpening = playing.filter(tag => !levelSix.includes(tag));
+  const chests = playing.length && !stillOpening.length ? '' : `<div class="ts-chestline"><img src="${BASE}images/items/chief-chest.png" alt=""><span>Open <b class="ts-chest-word">CHIEF CHESTS</b> only in ${stillOpening.length ? stillOpening.join(' or ') : joinWords}.</span></div>`;
+  const levelSixWords = levelSix.length ? `<div class="ts-level-now ts-level-six"><strong>Level 6 reached in ${levelSix.join(' and ')}</strong>` +
+    `<div class="ts-level-buffs">${bonus('healing-speed', LEVEL_TOTALS[5][0])}${bonus('healing-cost', LEVEL_TOTALS[5][1])}</div></div>` : '';
+  // Predictions: one line in both phases before the battle (her, 18 Dec 13:41); what they are is on Info.
+  const predictionsLine = `<div class="ts-chestline ts-predline"><img src="${BASE}images/items/dragon-mark.png" alt=""><span><b class="ts-chest-word">PREDICTIONS</b> are open.</span></div>`;
   // Where level 6 was reached (dispatch or Eve of battle), set with the level by the planners; a sample until it can be saved.
   const reachedIn = typeof window !== 'undefined' ? window.TS_CHEST_REACHED : undefined;
   const levelWords = level => !level ? '' : `<div class="ts-level-now"><strong>Alliance Preparation Level ${level}</strong>` +
@@ -164,7 +173,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     // Level 6: no more chests; "Goal reached" with the level and its bonuses, kept where it was reached.
     if (reachedHere) return '<div class="ts-chestpart"><div class="ts-step-word ts-blue"><span>Goal reached</span></div>' + levelWords(6) + '</div>';
     if (chestLevel >= 6) return '';
-    return '<div class="ts-chestpart">' + chests + levelWords(chestLevel) + '</div>';
+    return '<div class="ts-chestpart">' + chests + levelSixWords + levelWords(chestLevel) + predictionsLine + '</div>';
   };
   // The Battle card (her notes of 12 Dec, 06:51 to 07:32): Capital, Spires, Escorts and Dragonite, each with its picture,
   // what it is and when it comes next; no Battle Preparation Time. Two versions while she decides (window.TS_BATTLE_VIEW):
@@ -307,7 +316,19 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     `<b data-ts-slider-clock>${typeof testMinute === 'number' ? stepWords(testMinute) : 'Now'}</b>` +
     (typeof testMinute === 'number' ? '<button type="button" class="row-word" data-ts-slider-off>Now</button>' : '') + '</div>' : '';
   // One timeline, the battle on it like every phase (her, 12 Dec 07:29: no battle-day view of its own).
-  const schedule = `<div class="ts-col ts-schedule">${slider || '<div class="ts-colhead ts-timeline-head">Timeline</div>'}${before}</div>`;
+  // Settings on the Timeline's line, at its right (her, 18 Dec 13:39), for the registered alliances' R4s and R5s: a
+  // "Level 6 reached" tick per alliance, each ticked only by its own R4s and R5s (and admins).
+  const sixRows = map?.levelSix ?? [];
+  const tickMark = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const settings = sixRows.some(row => row.mayTick)
+    ? `<span class="ts-gear-at"><button type="button" class="ts-action ts-gear" data-ts-six="open" aria-expanded="${Boolean(map?.levelSixOpen)}">${GEAR}<span>Settings</span></button>` +
+      (map?.levelSixOpen ? '<div class="ts-six-panel"><div class="ts-step-word">Level 6 reached</div><div class="ts-six-ticks">' +
+        sixRows.map(row => `<button type="button" role="checkbox" aria-checked="${Boolean(row.reached)}" class="filter-check"` +
+          `${row.mayTick ? ` data-ts-six="tick|${row.rosterId}|${row.reached ? 'no' : 'yes'}"` : ' disabled'}><span class="check-box">${tickMark}</span>${escapeText(row.tag)}</button>`).join('') +
+        '</div></div>' : '') + '</span>'
+    : '';
+  const head = `<div class="ts-colhead ts-timeline-head${settings ? ' ts-has-gear' : ''}"><span class="ts-head-word">Timeline</span>${settings}</div>`;
+  const schedule = `<div class="ts-col ts-schedule">${slider || head}${before}</div>`;
   const POINTS_LIST = '<details class="ts-part ts-points"><summary><span class="ts-part-name">How to get points' + chevron + '</span></summary>' +
         [['Gather 1,000 Meat in the Wilderness', '1'], ['Gather 1,000 Wood in the Wilderness', '1'], ['Gather 200 Coal in the Wilderness', '1'],
          ['Gather 50 Iron in the Wilderness', '1'], ...[1, 1, 2, 3, 4, 7, 10, 14, 18, 24, 30].map((points, level) => [`Train 1 Lv. ${level + 1} Troop`, String(points)])]

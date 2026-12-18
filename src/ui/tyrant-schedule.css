@@ -737,3 +737,23 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-part small, .ts-part-words small, .ts-kind-text small, .ts-field-text small, .ts-sub, .ts-fact { font-weight: 400; }
 .ts-ring-skill small, .ts-skill small, .ts-levels-title { font-weight: 500; }
 .ts-battle-note { font-weight: 400; }
+
+/* Level 6 reached (her, 18 Dec 13:39-13:51): in line with "Open", not with the chest picture (picture 1.75rem + gap 0.5rem). */
+.ts-level-six { margin-left: 2.25rem; }
+.ts-predline { margin-top: 0.5rem; }
+/* Settings on the Timeline's line, at its right, for the registered alliances' R4s and R5s; its ticks drop under it. */
+.ts-timeline-head.ts-has-gear { position: relative; z-index: 30; }
+.ts-gear-at { position: relative; }
+.ts-gear { border: 0; background: none; padding: 0; color: var(--text); cursor: pointer; font: inherit; }
+.ts-six-panel { position: absolute; z-index: 30; right: 0; top: 1.75rem; min-width: 13rem; padding: 0.875rem 1rem; border-radius: 0.875rem;
+  background: rgb(16, 22, 40); border: 1px solid var(--glass-border); box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.45);
+  text-transform: none; letter-spacing: 0; }
+.ts-six-panel .ts-step-word { margin: 0 0 0.625rem; }
+.ts-six-ticks { display: flex; flex-direction: column; align-items: flex-start; gap: 0.625rem; }
+.ts-six-ticks .filter-check { margin: 0; font-size: 0.875rem; }
+.ts-six-ticks .filter-check[disabled] { opacity: 0.45; cursor: default; }
+@media (max-width: 999px) {
+  /* The small tab says Timeline already: on the phone the line holds only Settings, at its right. */
+  .ts-page > .ts-col > .ts-timeline-head.ts-has-gear { display: flex; justify-content: flex-end; margin: 0 0 0.5rem; }
+  .ts-timeline-head.ts-has-gear .ts-head-word { display: none; }
+}
