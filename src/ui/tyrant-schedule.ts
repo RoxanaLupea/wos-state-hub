@@ -152,7 +152,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const GAINS = [[['healing-speed', '+100%']], [['healing-cost', '\u221210%']], [['healing-speed', '+150%']], [['healing-cost', '\u221220%']],
     [['healing-speed', '+200%'], ['healing-cost', '\u221230%']]];
   const levelsTrack = (reached = 0) => `<div class="ts-ladder${reached ? ' ts-progress' : ''}">` + LEVELS.map(([level, points], index) =>
-    `<span class="ts-ladder-lv${Number(level) <= reached ? ' ts-reached' : ''}${Number(level) === reached ? ' ts-here' : ''}"><strong>Lv. ${level}</strong><small>${/\d/.test(points) ? POINTS_ICON : ''}${points}</small><i></i></span>` +
+    `<span class="ts-ladder-lv${Number(level) <= reached ? ' ts-reached' : ''}${Number(level) === reached ? ' ts-here' : ''}"><strong>Lv. ${level}</strong><small>${points}${/\d/.test(points) ? POINTS_ICON : ''}</small><i></i></span>` +
     (GAINS[index] ? `<span class="ts-ladder-gain${GAINS[index].length > 1 ? ' ts-ladder-two' : ''}${Number(level) < reached ? ' ts-reached' : ''}">` +
       GAINS[index].map(([file, amount]) => `<span><img src="${img(file)}" alt=""><b>${amount}</b></span>`).join('') + '</span>' : '')).join('') + '</div>' +
     // The two bonuses' name in the game (her, 18 Dec 14:21): Frostdragon Battlefield Alliance bonus.
@@ -351,7 +351,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const POINTS_LIST = '<details class="ts-part ts-points"><summary><span class="ts-part-name">How to get points' + chevron + '</span></summary>' +
         [['Gather 1,000 Meat in the Wilderness', '1'], ['Gather 1,000 Wood in the Wilderness', '1'], ['Gather 200 Coal in the Wilderness', '1'],
          ['Gather 50 Iron in the Wilderness', '1'], ...[1, 1, 2, 3, 4, 7, 10, 14, 18, 24, 30].map((points, level) => [`Train 1 Lv. ${level + 1} Troop`, String(points)])]
-        .map(([task, points]) => `<div class="points-row"><span>${task}</span><span class="points-value">${POINTS_ICON}${points}</span></div>`).join('') +
+        .map(([task, points]) => `<div class="points-row"><span>${task}</span><span class="points-value">${points}${POINTS_ICON}</span></div>`).join('') +
         '<p class="points-note">A Chief Chest for every 20,000 points. Promoting troops earns the difference between the levels.</p></details>';
   // The state's answers to the trivia, shown picked to everyone (her, 18 Dec 13:59), by the run's first day.
   const runDay = new Date(startMinute * 60000).toISOString().slice(0, 10);
@@ -389,7 +389,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
       // Where level 6 was reached, in the same line and without its bonuses, already on the card (her, 18 Dec 14:38-14:40).
       (levelSix.length ? ` Level 6 reached in ${levelSix.map(tag => `<b class="ts-chest-word">${escapeText(tag)}</b>`).join(' and ')}.` : '') + '</div>') +
     '<div class="ts-facts">' +
-    `<div class="ts-fact"><img src="${BASE}images/items/chief-chest.png" alt=""><span>A Chief Chest for every ${POINTS_ICON}<b>20,000</b> Personal Preparation Points.</span></div>` +
+    `<div class="ts-fact"><img src="${BASE}images/items/chief-chest.png" alt=""><span>A Chief Chest for every <b>20,000</b>${POINTS_ICON} Personal Preparation Points.</span></div>` +
     '<div class="ts-fact"><span class="ts-fact-pad"></span><span>Each chest you open adds Alliance Preparation Points to the alliance you are in. They stay there if you leave.</span></div>' +
     // Frostdragon Battlefield Alliance bonus in place of Alliance Preparation Level; How to get points at the bottom
     // (her, 18 Dec 14:50).
@@ -408,10 +408,12 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const fieldRow = (picture, name, rule, gives = '') => `<div class="ts-field-row">${picture}<div class="ts-field-text"><strong>${name}</strong>` +
     `<small>${rule}</small></div><div class="ts-field-gives">${gives}</div></div>`;
   const gives = (amount, words, picture = '') => `<span class="ts-give">${picture}<b>${amount}</b><small>${words}</small></span>`;
+  // Points: the number first, then their picture, so the pictures line up whatever the number's width (her, 18 Dec 15:26).
+  const givesPoints = (amount, words) => `<span class="ts-give"><b>${amount}</b>${POINTS_ICON}<small>${words}</small></span>`;
   const battlefield = card('Battlefield', '<div class="ts-field">' +
     fieldRow(pic(ourSpire), 'Spires', 'Open every hour from 12:00 UTC, for 30 minutes.') +
     fieldRow(pic('frostdragon-escort'), 'Escorts', 'Every 30 minutes from 12:00 UTC. Fought alone.',
-      gives('300', '', pic('dragonite-ore-large')) + gives('30,000', 'Personal Points', POINTS_ICON)) +
+      gives('300', '', pic('dragonite-ore-large')) + givesPoints('30,000', 'Personal Points')) +
     fieldRow(pic('dragonite-ore-large'), 'Dragonite Ores', 'Every 30 minutes from 12:15 UTC. Can be attacked and taken.',
       gives('600', 'Lv. 1', pic('dragonite-ore-small')) + gives('1,200', 'Lv. 2', pic('dragonite-ore-large'))) + '</div>');
   // Rearmament: the infirmary rule from her rules screenshots and the two bonuses, as on the timeline.
