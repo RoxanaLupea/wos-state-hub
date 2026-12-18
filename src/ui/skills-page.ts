@@ -8,9 +8,35 @@ import type { Row } from '../data/records.ts';
 
 const SKILL_TABLES = ['heroes', 'hero_skills', 'skill_groups', 'skill_effects'];
 
+// Heroes whose 2nd and 3rd skills count: those that can lead a rally, generations 10 to 12, and Mia (her, 18 Dec 22:58).
+// Everyone else only joins, so only their first skill counts.
+function canLead(hero: Row): boolean {
+  const generation = Number(hero.generation);
+  return hero.name === 'Mia' || (generation >= 10 && generation <= 12);
+}
+
+// The level-5 value of each level series in a skill's text ('5%/10%/15%/20%/25%' gives '25%'), in the order they appear.
+function levelFiveValues(wording: string): string[] {
+  const series = /\d+(?:\.\d+)?\s*%?(?:\s*\/\s*\d+(?:\.\d+)?\s*%?){4}/g;
+  return Array.from(wording.match(series) ?? []).map(found => found.split('/').pop()!.replace(/\s/g, '').replace(/%?$/, '%'));
+}
+
 // One label of one skill, with the hero and skill it belongs to.
 class SkillEffect {
   constructor(readonly effect: Row, readonly skill: Row, readonly hero: Row) {}
+
+  get counts(): boolean { return this.skillNumber === 1 || canLead(this.hero); }
+  // What the skill does: its level-5 value and what the wording says it does.
+  get whatItDoes(): string {
+    const value = levelFiveValues(this.wording)[Number(this.effect.position) - 1];
+    return (value ? value + ' · ' : '') + String(this.effect.wording_kind) + this.whenItWorks;
+  }
+  // When it works, where the text says: a chance, or every so many turns or attacks.
+  get whenItWorks(): string {
+    const chance = this.wording.match(/(\d+)%\s*chance/i);
+    const every = this.wording.match(/every\s+(\d+|two|other)\s*(\w+)?\s*(turns?|attacks?|strikes?|rounds?)/i);
+    return (chance ? ` · ${chance[1]}% chance` : '') + (every ? ` · ${every[0].toLowerCase()}` : '');
+  }
 
   get isConfirmed(): boolean { return this.effect.in_group === 'confirmed'; }
   get skillNumber(): number { return Number(this.skill.slot); }
@@ -26,12 +52,14 @@ class SkillGroup {
   get name(): string { return String(this.group.name); }
   get note(): string | null { return this.group.note ? String(this.group.note) : null; }
   get isConfirmed(): boolean { return this.effects.some(effect => effect.isConfirmed); }
+  // A category with no joiner skill and no leader's skill in it has nothing to show.
+  get hasSkills(): boolean { return this.effects.some(effect => effect.counts); }
 
   // Each skill once, by hero then skill number.
   private listOf(isConfirmed: boolean): SkillEffect[] {
     const seen = new Set<string>();
     return this.effects
-      .filter(one => one.isConfirmed === isConfirmed)
+      .filter(one => one.isConfirmed === isConfirmed && one.counts)
       .sort((left, right) => String(left.hero.name).localeCompare(String(right.hero.name)) || left.skillNumber - right.skillNumber)
       .filter(one => !seen.has(String(one.skill.id)) && Boolean(seen.add(String(one.skill.id))));
   }
@@ -39,13 +67,13 @@ class SkillGroup {
   // The category: its name, what is confirmed, the confirmed heroes, then the suspected ones (her, 18 Dec 22:37).
   markup(): string {
     const entry = (one: SkillEffect) =>
-      `<li><span class="skill-hero">${escapeForPage(String(one.hero.name))}</span> ${one.skillNumber}. ${escapeForPage(String(one.skill.name))}</li>`;
-    const list = (title: string, effects: SkillEffect[], emptyText: string) =>
-      `<div class="skill-list"><h3>${title}</h3>` +
-      (effects.length ? `<ul>${effects.map(entry).join('')}</ul>` : `<p class="work-line">${emptyText}</p>`) + '</div>';
-    const explanation = this.note ?? 'No test yet: the skills below are suspected to stack together from their description.';
-    return workSection(this.name, `<p class="work-line">${escapeForPage(explanation)}</p>` +
-      list('Confirmed', this.listOf(true), 'None yet.') + list('Suspected', this.listOf(false), 'None.'));
+      `<li><span class="skill-hero">${escapeForPage(String(one.hero.name))}</span> ${escapeForPage(one.whatItDoes)}` +
+      (one.skillNumber > 1 ? ' <span class="skill-lead">when leading</span>' : '') + '</li>';
+    const list = (title: string, effects: SkillEffect[]) => effects.length
+      ? `<div class="skill-list"><h3>${title}</h3><ul>${effects.map(entry).join('')}</ul></div>` : '';
+    // An untested category shows only its suspected skills: no Confirmed list, no explanation.
+    const explanation = this.note ? `<p class="work-line">${escapeForPage(this.note)}</p>` : '';
+    return workSection(this.name, explanation + list('Confirmed', this.listOf(true)) + list('Suspected', this.listOf(false)));
   }
 }
 
@@ -70,7 +98,7 @@ export class SkillsPage {
 
   markup(): string {
     const confirmed = this.groups.filter(group => group.isConfirmed);
-    const untested = this.groups.filter(group => !group.isConfirmed);
+    const untested = this.groups.filter(group => !group.isConfirmed && group.hasSkills);
     return '<div class="work-page skills-page"><div class="skill-groups">' +
       confirmed.concat(untested).map(group => group.markup()).join('') + '</div></div>';
   }
