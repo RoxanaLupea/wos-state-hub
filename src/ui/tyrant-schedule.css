@@ -756,3 +756,4 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 /* The bonuses' game name on its own line over their two names. */
 .ts-lv-key { flex-wrap: wrap; row-gap: 0.375rem; }
 .ts-lv-key .ts-lv-key-name { flex: 1 1 100%; font-weight: 700; color: var(--text); }
+.ts-fact-lines { display: grid; row-gap: 0.25rem; }
