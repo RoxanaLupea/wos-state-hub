@@ -3,6 +3,9 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: Hive map from WOS Nerds (18 Dec 22:05)
+- Resources (6,624, locked) and Training Lv. 2 saved; lakes (538) and mountains (1,929) wait on the counter + Next design and its database change. data/captures/wos-nerds-map.md.
+
 ## Now: hero database and joiner groups (18 Dec 18:40)
 - Goal (her): a picker. Pick 3 rally lead heroes (9 expedition skills, all at Lv. 5), then rank joiners by what their
   first expedition skill adds on top. Same group adds, different groups multiply; groups only count once confirmed.
