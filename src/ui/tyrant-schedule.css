@@ -835,3 +835,15 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
   .ts-lv-key .ts-lv-key-buff > span { line-height: 1rem; font-size: 0.625rem; }
   .ts-lv-key .ts-lv-key-buff b { font-size: 0.625rem; }
 }
+/* Personal Preparation Points' picture before their values, the size of the text it stands by. */
+.ts-points-icon { display: inline-block; width: 1.125em; height: 1.125em; object-fit: contain; vertical-align: -0.2em; margin-right: 0.25em; }
+.points-value .ts-points-icon { margin-right: 0.3em; }
+.ts-give .ts-points-icon { width: 1.25rem; height: 1.25rem; margin: 0; vertical-align: middle; }
+.ts-ladder small .ts-points-icon { width: 1.1em; height: 1.1em; margin-right: 0.15em; vertical-align: -0.25em; }
+/* How to get points opens downwards: a general .ts-part rule laid its title and rows side by side. */
+.ts-info details.ts-points { display: block; }
+.ts-info details.ts-points > .points-row:first-of-type { margin-top: 0.375rem; }
+/* Each value with its picture on one line, the picture the height of the value. */
+.points-value { display: inline-flex; align-items: center; gap: 0.3em; }
+.points-value .ts-points-icon { width: 1.25em; height: 1.25em; margin: 0; vertical-align: 0; }
+.ts-fact img.ts-points-icon { width: 1.2em; height: 1.2em; margin: 0 0.25em 0 0; vertical-align: -0.25em; }
