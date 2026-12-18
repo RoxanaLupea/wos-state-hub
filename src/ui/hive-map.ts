@@ -109,6 +109,8 @@ function lockGroupOf(item: PlacedElement): PlacedElement[] {
 // The toolbar's own state (her, 17 Dec): the hand picked (H), Space held for the hand, the shortcuts list (?), the
 // toolbars hidden (Tab).
 let handTool = false;
+// W: the Water tool (her, 18 Dec 23:02): picks lakes to restyle; the bar shows how many are locked and finds the next.
+let waterTool = false;
 let spaceHeld = false;
 let shortcutsOpen = false;
 let toolbarsHidden = false;
@@ -490,7 +492,8 @@ function pictureMarkup(picture: string, allianceId?: string): string {
 // The X and Y boxes at the bottom of the map, as the game has its coordinates (her, 16 Dec 14:07: "maybe you should
 // add them at the bottom on the map, like in game"): the state, then X and Y, small.
 function coordinatesMarkup(): string {
-  return `<div class="hm-coordinates"><span class="hm-coordinates-state">#${hooks?.stateNumber ?? ''}</span>` +
+  // No state number: the whole site is 1458 (her, 18 Dec 23:09).
+  return `<div class="hm-coordinates">` +
     `<label>X<input type="text" inputmode="numeric" maxlength="4" class="hm-x" value="${escapeForPage(typedX)}" aria-label="X"></label>` +
     `<label>Y<input type="text" inputmode="numeric" maxlength="4" class="hm-y" value="${escapeForPage(typedY)}" aria-label="Y"></label></div>`;
 }
@@ -505,8 +508,16 @@ function squaresShown(): boolean {
 function viewsMarkup(): string {
   const two = (first: [string, string, boolean], second: [string, string, boolean]) => '<div class="hm-views">' +
     [first, second].map(([action, word, open]) => `<button type="button" class="hm-view${open ? ' open' : ''}" data-hm-action="${action}">${word}</button>`).join('') + '</div>';
-  return '<div class="hm-switches">' + two(['view-now', 'Now', !viewIsPlan()], ['view-plan', 'Plan', viewIsPlan()]) +
-    two(['territory', 'Territory', !squaresShown()], ['squares', 'Squares', squaresShown()]) + '</div>';
+  return '<div class="hm-switches">' + two(['view-now', 'Now', !viewIsPlan()], ['view-plan', 'Plan', viewIsPlan()]) + '</div>';
+}
+// Territory and Squares as drawn icons on the right of the bar (her, 18 Dec 23:11-23:14): territory as a few square
+// blocks joined into one shape, squares as two squares overlapping.
+const TERRITORY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h8v4h4V4h6v10h-4v6H8v-5H3z"/></svg>';
+const SQUARES_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="11" height="11" rx="1"/><rect x="10" y="10" width="11" height="11" rx="1"/></svg>';
+function territorySquaresMarkup(): string {
+  const one = (action: string, word: string, icon: string, open: boolean) =>
+    `<button type="button" class="hm-strip-button hm-look${open ? ' open' : ''}" data-hm-action="${action}" aria-label="${word}" title="${word}">${icon}</button>`;
+  return '<div class="hm-looks">' + one('territory', 'Territory', TERRITORY_ICON, !squaresShown()) + one('squares', 'Squares', SQUARES_ICON, squaresShown()) + '</div>';
 }
 
 // The map's bar is the game's: it shows where the map is and goes to a tile (her, 16 Dec 15:40); placing has its own
@@ -787,7 +798,6 @@ function zoneChoices(): string {
 const ARROW_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3l13 8-6 1.5L9 19z"/></svg>';
 const HAND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
   '<path d="M8 12V5.5a1.5 1.5 0 013 0V11m0-6.5a1.5 1.5 0 013 0V11m0-5a1.5 1.5 0 013 0v7c0 4-2.5 7-6 7-2.5 0-4-1.2-5.5-3.5L4 13.5a1.4 1.4 0 012.2-1.7L8 14"/></svg>';
-const WHOLE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/></svg>';
 const FULL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
   '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';
 
@@ -813,18 +823,26 @@ abstract class MapTool {
 // V: nothing picked; a tap selects, a drag on what is selected moves it.
 class SelectTool extends MapTool {
   icon(): string { return ARROW_ICON; }
-  use(): void { handTool = false; if (!cancelAll()) redraw(); }
+  use(): void { handTool = false; waterTool = false; if (!cancelAll()) redraw(); }
 }
 // H: the hand only moves the map, never touches what is on it.
 class HandTool extends MapTool {
   icon(): string { return HAND_ICON; }
-  use(): void { cancelAll(); handTool = true; redraw(); }
+  use(): void { cancelAll(); handTool = true; waterTool = false; redraw(); }
+}
+// W: water only (her, 18 Dec 23:02: no mountains, no corner arrow). Tiles are never added or taken away: a lake is the
+// game's; only its look changes, and locking finishes it.
+class WaterTool extends MapTool {
+  icon(): string { return pictureMarkup(''); }
+  use(): void { cancelAll(); handTool = false; waterTool = true; redraw(); }
 }
 // The tools that place: each holds one category and remembers what was last picked in it (her, 17 Dec: "if they only
 // use the keyboard, that should just give them the last thing they used").
 class PlaceTool extends MapTool {
   category(): Category | undefined { return categories().find(one => one.id === this.id); }
-  override shown(): boolean { return !!this.category() && (this.id !== 'facilities' || !!hooks?.isOwner); }
+  // Alliance resources and the old water-and-mountains painter stay in the code, not shown (her, 18 Dec 23:02: keep it in
+  // case the map changes).
+  override shown(): boolean { return !!this.category() && !HIDDEN_PLACE_TOOLS.includes(this.id) && (this.id !== 'facilities' || !!hooks?.isOwner); }
   override icon(): string { return pictureMarkup((lastPicked[this.id] ?? this.category())?.picture ?? ''); }
   override popUp(): string {
     const category = this.category();
@@ -853,16 +871,19 @@ class PlaceTool extends MapTool {
     pickOption(list[(index + 1) % list.length]);
   }
 }
+const HIDDEN_PLACE_TOOLS = ['resources', 'obstacles'];
 let toolList: MapTool[] | null = null;
 // The tools in their order; facilities' key is C, F being full screen as in Photoshop (her, 17 Dec 22:26).
 function tools(): MapTool[] {
   toolList ??= [new SelectTool('select', 'V', 'Select and move'), new HandTool('hand', 'H', 'Hand (or hold Space)'),
     new PlaceTool('banners', 'B', 'Banner'), new PlaceTool('hqs', 'A', 'Alliance HQ'), new PlaceTool('traps', 'T', 'Bear trap'),
-    new PlaceTool('resources', 'R', 'Alliance resources'), new PlaceTool('facilities', 'C', 'Facility'), new PlaceTool('obstacles', 'W', 'Water and mountains')];
+    new PlaceTool('resources', 'R', 'Alliance resources'), new PlaceTool('facilities', 'C', 'Facility'), new PlaceTool('obstacles', '', 'Water and mountains'),
+    new WaterTool('water', 'W', 'Water')];
   return toolList;
 }
 function activeToolId(): string {
   if (handTool) return 'hand';
+  if (waterTool && !chosen) return 'water';
   return chosen ? categoryOf(chosen)?.id ?? '' : 'select';
 }
 // An element picked, from the pop-up or by key: it is what gets placed; a tile already selected fills X and Y.
@@ -870,7 +891,7 @@ function pickOption(option: PlaceOption, focusX = false): void {
   chosen = option;
   const category = categoryOf(option);
   if (category) lastPicked[category.id] = option;
-  handTool = false; listOpen = false; openCategory = '';
+  handTool = false; waterTool = false; listOpen = false; openCategory = '';
   placeX = pickedTile ? String(pickedTile[0]) : ''; placeY = pickedTile ? String(pickedTile[1]) : ''; placeNumber = 0; placeZone = '';
   selectedId = ''; selectedCity = ''; pickedTile = null; problem = '';
   redraw();
@@ -880,22 +901,40 @@ function pickOption(option: PlaceOption, focusX = false): void {
 // Down the side: the arrow and the hand, a line, then the tools that place.
 function railMarkup(): string {
   const shown = tools().filter(one => one.shown());
-  return '<nav class="hm-rail" aria-label="Tools">' + shown.filter(one => !(one instanceof PlaceTool)).map(one => one.button()).join('') +
-    '<span class="hm-rail-line"></span>' + shown.filter(one => one instanceof PlaceTool).map(one => one.button()).join('') + '</nav>';
+  const places = (one: MapTool) => one instanceof PlaceTool || one instanceof WaterTool;
+  return '<nav class="hm-rail" aria-label="Tools">' + shown.filter(one => !places(one)).map(one => one.button()).join('') +
+    '<span class="hm-rail-line"></span>' + shown.filter(places).map(one => one.button()).join('') + '</nav>';
 }
 // On top: Now or Plan, Territory or Squares; then what is being placed (its picture, name, alliance, X, Y, the cross
 // and the tick with their keys) or, with nothing picked, the X and Y to go to; on the right the shortcuts, the zoom,
 // the whole map and full screen.
 function stripMarkup(): string {
-  const end = '<div class="hm-strip-end">' +
+  // Territory and Squares, a gap, then the shortcuts and full screen (her, 18 Dec 23:18-23:20). No zoom buttons and no
+  // whole map: the mouse and the fingers zoom (Ctrl +, Ctrl − and Ctrl 0 stay as keys).
+  const end = '<div class="hm-strip-end">' + territorySquaresMarkup() +
     `<button type="button" class="hm-strip-button hm-help${shortcutsOpen ? ' on' : ''}" data-hm-action="shortcuts" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>` +
-    '<button type="button" class="hm-strip-button" data-hm-action="zoom-out" aria-label="Zoom out" title="Zoom out (Ctrl −)">−</button>' +
-    '<span class="hm-zoom" aria-live="off"></span>' +
-    '<button type="button" class="hm-strip-button" data-hm-action="zoom-in" aria-label="Zoom in" title="Zoom in (Ctrl +)">+</button>' +
-    `<button type="button" class="hm-strip-button" data-hm-action="whole-map" aria-label="Whole map" title="Whole map (Ctrl 0)">${WHOLE_ICON}</button>` +
     `<button type="button" class="hm-strip-button" data-hm-action="full-screen" aria-label="Full screen" title="Full screen (F)">${FULL_ICON}</button></div>`;
-  return `<div class="hm-strip">${viewsMarkup()}<span class="hm-strip-line"></span>${chosen ? placingMarkup() : coordinatesMarkup()}` +
+  return `<div class="hm-strip">${viewsMarkup()}<span class="hm-strip-line"></span>${chosen ? placingMarkup() : (waterTool ? lakesMarkup() : '') + coordinatesMarkup()}` +
     (problem ? `<p class="hm-problem">${escapeForPage(problem)}</p>` : '') + end + '</div>';
+}
+// With Water picked, before X and Y: the tool's own picture, how many lakes are locked, and a search for the next one
+// still open (her, 18 Dec 22:58-23:05).
+const FIND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>';
+function lakesMarkup(): string {
+  const lakes = lakeShapes();
+  const locked = lakes.filter(one => one.locked).length;
+  return `<div class="hm-lakes"><span class="hm-lakes-icon">${pictureMarkup('')}</span><span>Locked ${locked}/${lakes.length}</span>` +
+    `<button type="button" class="hm-strip-button" data-hm-action="find-lake" title="Find next" aria-label="Find next">${FIND_ICON}</button></div>`;
+}
+// Every lake once: its shape, whether it is locked, and its first tile.
+function lakeShapes(): { shapeId: string; locked: boolean; x: number; y: number }[] {
+  const seen = new Map<string, { shapeId: string; locked: boolean; x: number; y: number }>();
+  for (const one of placed ?? []) {
+    if (one.kind !== 'lake' || !one.shapeId) continue;
+    const had = seen.get(one.shapeId);
+    if (!had || one.x * 1200 + one.y < had.x * 1200 + had.y) seen.set(one.shapeId, { shapeId: one.shapeId, locked: !!one.locked, x: one.x, y: one.y });
+  }
+  return Array.from(seen.values()).sort((a, b) => a.x * 1200 + a.y - (b.x * 1200 + b.y));
 }
 function placingMarkup(): string {
   if (!chosen || !hooks) return '';
@@ -931,14 +970,6 @@ function shortcutsMarkup(): string {
     '<h4>Map</h4>' + row('Up and down', ['Scroll']) + row('Sideways', ['Shift', 'Scroll']) + row('Zoom', ['Ctrl', 'Scroll']) + row('Zoom in / out', ['Ctrl +', 'Ctrl −']) +
     row('Move the map while placing', ['Space', 'drag']) + row('Whole map', ['Ctrl 0']) + row('Full screen', ['F']) + row('Hide the toolbars', ['Tab']) +
     row('These shortcuts', ['?']) + '</div>';
-}
-// How close the map is, against the zoom it opens at (100%).
-function showZoom(map: SVGSVGElement): void {
-  const box = mapBoxOf(map);
-  const width = shownViewOf(map)?.width ?? Number(map.getAttribute('viewBox')?.split(' ')[2]);
-  const text = map.closest('.hm-card')?.querySelector('.hm-zoom');
-  if (!text || !box.width || !width) return;
-  text.textContent = `${Math.round((TILE_WIDTH / OPENING_TILE_PIXELS) / (width / box.width) * 100)}%`;
 }
 // Full screen: the page goes full screen and only the map's card shows, so it stays when the page is drawn again.
 function toggleFullScreen(): void {
@@ -1623,7 +1654,7 @@ function watchClicks(): void {
   document.addEventListener('mapview', event => {
     const map = (event.target as Element | null)?.closest?.<SVGSVGElement>('.hive-page svg.hm-map');
     if (map) {
-      showWhere(map); placeObjectBar(map); showZoom(map);
+      showWhere(map); placeObjectBar(map);
       if (!regionAsked && regionStale(map)) { regionAsked = true; requestAnimationFrame(() => { regionAsked = false; if (regionStale(map)) redraw(); }); }
     }
   }, true);
@@ -1698,13 +1729,9 @@ function watchClicks(): void {
     const toolButton = target.closest<HTMLElement>('[data-hm-tool]');
     if (toolButton) { tools().find(one => one.id === toolButton.dataset.hmTool)?.use(); return; }
     // The strip's right end: the shortcuts, the zoom, the whole map, full screen.
-    const stripAction = target.closest<HTMLElement>('.hm-strip-end [data-hm-action]')?.dataset.hmAction;
+    const stripAction = target.closest<HTMLElement>('.hm-strip-end [data-hm-action]:not(.hm-look)')?.dataset.hmAction;
     if (stripAction) {
-      const map = mapOf();
       if (stripAction === 'shortcuts') { shortcutsOpen = !shortcutsOpen; redraw(); }
-      if (stripAction === 'zoom-in' && map) zoomMapBy(map, 1.25);
-      if (stripAction === 'zoom-out' && map) zoomMapBy(map, 0.8);
-      if (stripAction === 'whole-map' && map) showWholeMap(map);
       if (stripAction === 'full-screen') toggleFullScreen();
       return;
     }
@@ -1714,7 +1741,7 @@ function watchClicks(): void {
       // button ends what was being placed.
       const id = category.dataset.hmCategory ?? '';
       openCategory = openCategory === id ? '' : id;
-      handTool = false; shortcutsOpen = false;
+      handTool = false; waterTool = false; shortcutsOpen = false;
       if (chosen && categoryOf(chosen)?.id !== id) chosen = null;
       problem = '';
       redraw();
@@ -1734,6 +1761,22 @@ function watchClicks(): void {
     const action = target.closest<HTMLElement>('[data-hm-action]')?.dataset.hmAction;
     if (action === 'alliance') {
       pickingFor = pickingFor === selectedId ? '' : selectedId; removeAsking = false; redraw();
+      return;
+    }
+    // Find next: the next lake not yet locked, after the one selected, centred and selected (her, 18 Dec 22:58).
+    if (action === 'find-lake') {
+      const lakes = lakeShapes(), open = lakes.filter(one => !one.locked);
+      if (!open.length) { problem = 'Every lake is locked.'; redraw(); return; }
+      const now = placed?.find(one => one.id === selectedId)?.shapeId;
+      const from = now ? lakes.findIndex(one => one.shapeId === now) : -1;
+      const next = lakes.slice(from + 1).find(one => !one.locked) ?? open[0];
+      const tiles = (placed ?? []).filter(one => one.shapeId === next.shapeId);
+      const middle = tiles.reduce((sum, one) => [sum[0] + one.x + 0.5, sum[1] + one.y + 0.5], [0, 0]).map(one => one / tiles.length);
+      const map = mapOf();
+      if (map?.dataset.panKey) centreMapView(map.dataset.panKey, ...(at(middle[0], middle[1]) as [number, number]));
+      const first = tiles.find(one => one.x === next.x && one.y === next.y) ?? tiles[0];
+      selectedId = first?.id ?? ''; selectedCity = ''; pickedTile = null; problem = '';
+      redraw();
       return;
     }
     if (action === 'territory' || action === 'squares') {

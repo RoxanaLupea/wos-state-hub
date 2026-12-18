@@ -39,7 +39,9 @@
 .hm-card { border-radius: 0.75rem; overflow: hidden; background: rgba(10, 14, 26, 0.40); }
 .hive-page .hm-map { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
 /* The map is a window the shape of the room it has (her, 16:51): the rest of the screen under the page's tabs. */
-.hive-page .hm-card { height: calc(100dvh - 8.25rem); min-height: 20rem; }
+/* The map sits right under the page's tabs (her, 18 Dec 23:16: "sitting a little too low"). */
+.work-page.hive-page { padding-top: 0.25rem; }
+.hive-page .hm-card { height: calc(100dvh - 7rem); min-height: 20rem; }
 /* On a phone the elements are one row on top of the map, scrolled sideways, and the map fills the rest of the screen
    in its own (portrait) shape (her, 16:51: "controls on top of the map"). */
 @media (max-width: 999px) {
@@ -255,7 +257,6 @@
 .hm-coordinates input { width: 2.75rem; height: 1.375rem; padding: 0 0.25rem; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 0.375rem;
   background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; text-align: center; }
 .hm-coordinates input:focus { outline: none; border-color: var(--section); }
-.hm-coordinates-state { color: var(--text-faint); }
 /* Territory's faint tint (her, 16 Dec 15:17): gone only closer than the opening zoom, and back while a banner or an
    HQ is placed, selected or moved. */
 .hm-map.very-close .mo-tint { display: none; }
@@ -330,7 +331,15 @@
 .hm-strip-button:hover, .hm-strip-button.on { background: rgba(255, 255, 255, 0.1); }
 .hm-strip-button svg { width: 1rem; height: 1rem; }
 .hm-strip-button.hm-help { width: 1.375rem; height: 1.375rem; margin-right: 0.375rem; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; font-size: 0.75rem; }
-.hm-zoom { min-width: 2.75rem; text-align: center; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+/* Territory and Squares as icons, then a gap before the shortcuts and full screen (her, 18 Dec 23:18). */
+.hm-looks { display: flex; gap: 0.125rem; margin-right: 1.25rem; }
+.hm-strip-button.hm-look { color: var(--text-faint); }
+.hm-strip-button.hm-look.open { color: #1E2233; background: rgba(190, 160, 240, 0.85); border-radius: 0.375rem; }
+/* The lakes' count and Find next, with Water picked. */
+.hm-lakes { display: flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; font-weight: 700; }
+.hm-lakes-icon { display: grid; place-items: center; width: 1.375rem; height: 1.375rem; }
+.hm-lakes-icon img, .hm-lakes-icon svg { width: 100%; height: 100%; object-fit: contain; }
+.hm-strip-button.hm-look svg { width: 1.125rem; height: 1.125rem; }
 /* The tools: small square buttons, the key in the corner, the name and key on hover, a corner mark when a pop-up. */
 .hm-rail { grid-area: rail; z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; padding: 0.5rem 0.375rem;
   background: rgba(14, 18, 30, 0.94); border-right: 1px solid rgba(255, 255, 255, 0.08); }
@@ -370,7 +379,6 @@ html.hm-full-screen .hive-page .hm-card { position: fixed; inset: 0; z-index: 10
   .hm-tool-spot { position: static; }
   .hive-page .hm-tool-spot .hm-flyout { top: auto; bottom: 3.5rem; left: 0.5rem; right: 0.5rem; width: auto; }
   .hm-strip-end { margin-left: 0; }
-  .hm-strip-end .hm-zoom, .hm-strip-end [data-hm-action="zoom-in"], .hm-strip-end [data-hm-action="zoom-out"] { display: none; }
   .hive-page .hm-card > .hm-readout { left: 0.5rem; }
   .hm-sheet { left: 0.5rem; right: 0.5rem; width: auto; }
   /* No keyboard on a phone: no keys on the buttons, no Esc and Enter, no shortcuts list. */
