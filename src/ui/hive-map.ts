@@ -1148,10 +1148,15 @@ function obstaclesMarkup(items: PlacedElement[]): string {
   // Only lakes on and around the screen are drawn; each worked out whole, so its picture stays the same as the map moves.
   const near = (one: { x: number; y: number }) => nearRegion(one.x, one.y, 1, 3);
   const groups = lakesOf(pieces).filter(group => group.some(near));
-  const cracks = groups.map(group => {
+  // Far out the cracks cannot be seen (a tile a few pixels wide): no pictures are made, the pieces show the lakes
+  // (her, 18 Dec 06:24: the page stopped answering while every lake's picture was worked out at once).
+  const farOut = !region || region.castlesGone;
+  const cracks = farOut ? '' : groups.map(group => {
+    // a locked lake: only its whole picture is made; its pieces show until it is ready
     if (group.every(piece => lockedWhole.has(`${piece.x},${piece.y}`))) {
       const whole = LakeCracks.picture(group.map(placeOf), 1, () => redrawObstacles(), true);
-      if (whole) { for (const piece of group) shownWhole.add(`${piece.x},${piece.y}`); return asPicture(whole); }
+      if (whole) for (const piece of group) shownWhole.add(`${piece.x},${piece.y}`);
+      return whole ? asPicture(whole) : '';
     }
     const picture = LakeCracks.picture(group.map(placeOf), 1, () => redrawObstacles());
     return picture ? asPicture(picture) : '';
