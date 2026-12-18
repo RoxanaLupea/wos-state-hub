@@ -11,6 +11,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   Since (06:10): map elements read in pages of 1000; locked lakes and mountains kept whole (map_shapes, one row and
   one picture; 705 locked tiles became 22 lakes, 301 rows left); 4 TOP facilities and 138:138 added; FUN takes a free
   colour (olive) until she says. Still possibly missing: one Lv. 1 Gathering, near the top edge past 666:1068.
+  12:42: lake pictures made in a background worker and none far out (the page stopped answering); on the preview
+  (356ea25, branch lake-shapes). Facilities complete (74) and locked with forts and strongholds.
   Waiting on her: FUN's colour (its orange #F5A35C or another); banner pieces (frame, Base, white Badge) for facility
   names when zoomed out. Open: facilities grow a little when zoomed out, up to their ruins.
 - Where it stands, 16 Dec 22:30 (read first in a new chat):
