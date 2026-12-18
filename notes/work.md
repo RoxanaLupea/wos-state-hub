@@ -10,8 +10,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Zoom: castles + resources go at a 13 px tile, names shrink and go at 17 px. Forts show their holder Fri-Sun, then
   the next planned phase.
 - Drawn once (no region rebuild): lakes one small picture each + a sharp one for lakes seen close; lakes under
-  territory, mountains over. Zoom steps ~0.13 s here (were up to 0.9 s). Left: resources are still 6,600 SVG pictures
-  (squares/canvas would be next if her laptop still lags).
+  territory, mountains over. Zoom steps ~0.13 s here (were up to 0.9 s). Resources built in as squares of pictures
+  (src/ui/fixed-squares.ts, sharp and light sets); 8,700 pieces on the map in all.
 
 ## Now: hero database and joiner groups (18 Dec 18:40)
 - Goal (her): a picker. Pick 3 rally lead heroes (9 expedition skills, all at Lv. 5), then rank joiners by what their
