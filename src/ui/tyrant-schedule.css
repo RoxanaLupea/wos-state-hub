@@ -803,3 +803,6 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-lv-key { display: flex; flex-wrap: nowrap; align-items: center; column-gap: 1.25rem; }
 .ts-lv-key .ts-lv-key-name { flex: none; line-height: 1.25; }
 .ts-lv-key .ts-lv-key-buff { display: inline-flex; align-items: center; gap: 0.375rem; line-height: 1.2; }
+/* How to get points at the card's bottom (her, 18 Dec 14:50): as far from the bonuses as the title is from the chest lines. */
+.ts-info .ts-lv-key + .ts-points { margin-top: 0.75rem; }
+.ts-info .ts-lv-key + .ts-points > summary { margin-top: 0; }
