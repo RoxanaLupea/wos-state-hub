@@ -1056,31 +1056,49 @@ function skinsMarkup(): string {
   }).join('') + '</div>';
 }
 // A skin held under the pointer a second is shown big beside the column (her, 19 Dec 05:39: "If I hover more than a
-// second on one, I need to see a bigger image of it"). One picture for the map, outside the column so it is not cut.
-let skinBigTimer = 0, skinHoverWatched = false;
+// second on one, I need to see a bigger image of it"); on a phone, a finger held a second on it does the same, and
+// that press picks nothing. One picture for the map, outside the column so it is not cut: beside the column, or above
+// it where the column lies along the bottom (phone).
+let skinBigTimer = 0, skinHoverWatched = false, skinHeldBig = false;
+function showSkinBig(button: HTMLElement): void {
+  const window_ = button.closest<HTMLElement>('.hm-window'), column = button.closest<HTMLElement>('.hm-skins');
+  const source = button.querySelector('img')?.getAttribute('src');
+  if (!window_ || !column || !source || !button.isConnected) return;
+  const place = window_.getBoundingClientRect(), from = button.getBoundingClientRect(), side = column.getBoundingClientRect();
+  const big = document.createElement('img');
+  big.className = 'hm-skin-big'; big.src = source; big.alt = '';
+  const size = Math.min(160, place.height - 16, place.width - 16);
+  const along = side.width > side.height;
+  const left = along ? from.left + from.width / 2 - place.left - size / 2 : side.right - place.left + 8;
+  const top = along ? side.top - place.top - size - 8 : from.top + from.height / 2 - place.top - size / 2;
+  big.style.left = `${Math.max(8, Math.min(place.width - size - 8, left))}px`;
+  big.style.top = `${Math.max(8, Math.min(place.height - size - 8, top))}px`;
+  big.style.width = big.style.height = `${size}px`;
+  window_.appendChild(big);
+}
 function watchSkinHover(): void {
   const hide = () => { window.clearTimeout(skinBigTimer); document.querySelector('.hive-page .hm-skin-big')?.remove(); };
+  const buttonOf = (event: Event) => (event.target as Element | null)?.closest?.<HTMLElement>('.hive-page .hm-skin') ?? null;
   document.addEventListener('pointerover', event => {
-    const button = (event.target as Element | null)?.closest?.<HTMLElement>('.hive-page .hm-skin');
-    if (!button) return;
+    const button = buttonOf(event);
+    if (!button || event.pointerType !== 'mouse') return;
     hide();
-    skinBigTimer = window.setTimeout(() => {
-      const window_ = button.closest<HTMLElement>('.hm-window'), column = button.closest<HTMLElement>('.hm-skins');
-      const source = button.querySelector('img')?.getAttribute('src');
-      if (!window_ || !column || !source || !button.isConnected) return;
-      const place = window_.getBoundingClientRect(), from = button.getBoundingClientRect(), side = column.getBoundingClientRect();
-      const big = document.createElement('img');
-      big.className = 'hm-skin-big'; big.src = source; big.alt = '';
-      const size = Math.min(160, place.height - 16);
-      big.style.left = `${side.right - place.left + 8}px`;
-      big.style.top = `${Math.max(8, Math.min(place.height - size - 8, from.top + from.height / 2 - place.top - size / 2))}px`;
-      big.style.width = big.style.height = `${size}px`;
-      window_.appendChild(big);
-    }, 1000);
+    skinBigTimer = window.setTimeout(() => showSkinBig(button), 1000);
   });
-  document.addEventListener('pointerout', event => {
-    if ((event.target as Element | null)?.closest?.('.hive-page .hm-skin')) hide();
+  document.addEventListener('pointerdown', event => {
+    const button = buttonOf(event);
+    skinHeldBig = false;
+    if (!button || event.pointerType === 'mouse') return;
+    hide();
+    skinBigTimer = window.setTimeout(() => { skinHeldBig = true; showSkinBig(button); }, 1000);
   });
+  for (const ending of ['pointerup', 'pointercancel'] as const) document.addEventListener(ending, event => {
+    if (event.pointerType !== 'mouse') { window.clearTimeout(skinBigTimer); if (!skinHeldBig) hide(); }
+  });
+  // a held picture stays until the finger touches anywhere else
+  document.addEventListener('pointerdown', event => { if (event.pointerType !== 'mouse' && !buttonOf(event)) hide(); }, true);
+  document.addEventListener('pointerout', event => { if (buttonOf(event) && (event as PointerEvent).pointerType === 'mouse') hide(); });
+  document.addEventListener('contextmenu', event => { if (buttonOf(event)) event.preventDefault(); });
 }
 // Down the side: the arrow and the hand, a line, then the tools that place.
 function railMarkup(): string {
@@ -2003,6 +2021,7 @@ function watchClicks(): void {
       return;
     }
     if (action === 'skin') {
+      if (skinHeldBig) { skinHeldBig = false; return; }    // a long press showed it big: not a pick
       const skin = target.closest<HTMLElement>('[data-hm-skin]')?.dataset.hmSkin ?? '';
       const city = shownCities.find(one => one.id === selectedCity);
       if (!city) return;
