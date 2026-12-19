@@ -417,8 +417,8 @@ Cut note: mystic-waltz (pumpkin DJ) keeps the lower part of its light beams, cut
 | 44 | map/castle-skin/sweet-memories.png | Sweet Memories | 1000132963.jpg |
 | 45 | map/castle-skin/childrens-wonderland.png | Children's Wonderland | 1000132964.jpg |
 | 47 | map/castle-skin/high-diver.png | High Diver (WOS Wiki picture matches: diving tower, flags, pool; her see-through picture, trimmed) | 1000133032.png |
-| 48 | map/castle-skin/unnamed-ship-furnace.png | (name to come: furnace with sails; her see-through picture, trimmed) | 1000133027.png |
-| 46 | map/castle-skin/unnamed-furnace-balloons.png | (name to come: furnace tower with balloons and flags; her see-through picture, trimmed) | 1000133023.png |
+| 48 | map/castle-skin/stormhold-fortress.png | Stormhold Fortress (her game screenshot 1000133026) | 1000133027.png |
+| 46 | map/castle-skin/winter-of-plenty.png | Winter of Plenty (her game screenshot 1000133022) | 1000133023.png |
 
 golden-kingdom-ruins.png (was unnamed-beaver) is Golden Kingdom Ruins: the same tree house as items/permanent-city-skin-harvest.png (her 1 Dec game screenshot, named there).
 

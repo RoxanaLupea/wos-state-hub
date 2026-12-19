@@ -20,7 +20,7 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Next, asked by her: live map updates for every change (not only lakes); phone: taller map, full screen right
   corner with the other three before it, no arrow and hand.
 - Shown, waiting on her: names smaller on a see-through bar (mockup in workspace only, not pushed).
-- Waits on her: a better cut of Cloud Fantasy (the kitty); names of the furnace with balloons and the ship furnace.
+- Waits on her: a better cut of Cloud Fantasy (the kitty).
 - Her see-through pictures (05:49 batch) replace cuts; never measure or cut her see-through pictures.
 
 ## After that: mountains (her, 19 Dec 03:07), its own chat
