@@ -116,8 +116,8 @@ export const PICTURES: Record<string, Picture> = {
   'castle-skin-lost-city': picture('castle-skin/lost-city', 0.499, 0.684, 0.994, 1.108, 0.420), // Lost City
   'castle-skin-forgetown': picture('castle-skin/forgetown', 0.521, 0.723, 0.953, 1.085, 0.420), // Forgetown
   'castle-skin-arena-of-stars': picture('castle-skin/arena-of-stars', 0.508, 0.636, 0.984, 0.789, 0.420), // Arena of Stars
-  'castle-skin-dragonhold': picture('castle-skin/dragonhold', 0.501, 0.783, 0.985, 1.493, 0.420), // Dragonhold
-  'castle-skin-winter-watcher': picture('castle-skin/winter-watcher', 0.503, 0.701, 0.984, 1.166, 0.420), // Winter Watcher
+  'castle-skin-dragonhold': picture('castle-skin/dragonhold', 0.499, 0.795, 0.979, 1.501, 0.420), // Dragonhold
+  'castle-skin-winter-watcher': picture('castle-skin/winter-watcher', 0.499, 0.711, 0.988, 1.213, 0.420), // Winter Watcher
   // Frost Sphere I-III (her see-through pictures, 19 Dec 04:49): base = the light ring's widest row; I about a castle's
   // size, II and III slightly bigger (her 04:58), the globe 4% bigger each step.
   'castle-skin-frost-sphere-1': picture('castle-skin/frost-sphere-1', 0.519, 0.658, 0.834, 1.116, 0.354), // Frost Sphere I
@@ -129,25 +129,25 @@ export const PICTURES: Record<string, Picture> = {
   'castle-skin-childrens-wonderland': picture('castle-skin/childrens-wonderland', 0.490, 0.658, 0.979, 1.326, 0.420), // Children's Wonderland (WOS Wiki)
   'castle-skin-celestial-wonders': picture('castle-skin/celestial-wonders', 0.524, 0.377, 0.941, 1.008, 0.420), // Celestial Wonders (name from her game, 19 Dec)
   'castle-skin-world-duet': picture('castle-skin/world-duet', 0.537, 0.695, 0.883, 1.193, 0.420), // World Duet (name from her game, 19 Dec)
-  'castle-skin-umbral-labyrinth': picture('castle-skin/umbral-labyrinth', 0.500, 0.675, 0.984, 0.979, 0.420), // Umbral Labyrinth (name from her game, 19 Dec)
-  'castle-skin-icebear-saga': picture('castle-skin/icebear-saga', 0.501, 0.688, 0.946, 1.106, 0.420), // Icebear Saga (name from her game, 19 Dec)
-  'castle-skin-football-king': picture('castle-skin/football-king', 0.479, 0.527, 0.954, 1.060, 0.420), // Football King (name from her game, 19 Dec)
-  'castle-skin-mystic-waltz': picture('castle-skin/mystic-waltz', 0.516, 0.348, 0.902, 0.953, 0.420), // Mystic Waltz (name from her game, 19 Dec)
-  'castle-skin-easter-egg-plant': picture('castle-skin/easter-egg-plant', 0.507, 0.459, 0.979, 0.816, 0.420), // Easter Egg-Plant
-  'castle-skin-emperor-penguin-slopes': picture('castle-skin/emperor-penguin-slopes', 0.501, 0.482, 0.988, 1.208, 0.420), // Emperor Penguin Slopes
-  'castle-skin-abundance-farm': picture('castle-skin/abundance-farm', 0.498, 0.646, 0.992, 1.036, 0.420), // Abundance Farm
-  'castle-skin-helios-outpost': picture('castle-skin/helios-outpost', 0.511, 0.715, 0.974, 1.108, 0.420), // Helios Outpost
-  'castle-skin-phantom-waltz': picture('castle-skin/phantom-waltz', 0.525, 0.687, 0.945, 0.885, 0.420), // Phantom Waltz
-  'castle-skin-gacha-rocket': picture('castle-skin/gacha-rocket', 0.515, 0.699, 0.945, 1.045, 0.420), // Gacha Rocket
-  'castle-skin-fiery-melody': picture('castle-skin/fiery-melody', 0.521, 0.609, 0.953, 0.930, 0.420), // Fiery Melody
-  'castle-skin-bountiful-dream': picture('castle-skin/bountiful-dream', 0.493, 0.617, 0.980, 1.488, 0.420), // Bountiful Dream
-  'castle-skin-leaping-koi': picture('castle-skin/leaping-koi', 0.500, 0.727, 0.996, 1.032, 0.420), // Leaping Koi
-  'castle-skin-spring-watcher': picture('castle-skin/spring-watcher', 0.500, 0.625, 0.996, 0.938, 0.420), // Spring Watcher
+  'castle-skin-umbral-labyrinth': picture('castle-skin/umbral-labyrinth', 0.496, 0.664, 0.988, 1.024, 0.420), // Umbral Labyrinth (name from her game, 19 Dec)
+  'castle-skin-icebear-saga': picture('castle-skin/icebear-saga', 0.482, 0.656, 0.937, 1.113, 0.420), // Icebear Saga (name from her game, 19 Dec)
+  'castle-skin-football-king': picture('castle-skin/football-king', 0.551, 0.695, 0.813, 1.076, 0.420), // Football King (name from her game, 19 Dec)
+  'castle-skin-mystic-waltz': picture('castle-skin/mystic-waltz', 0.500, 0.408, 0.773, 0.990, 0.420), // Mystic Waltz (name from her game, 19 Dec)
+  'castle-skin-easter-egg-plant': picture('castle-skin/easter-egg-plant', 0.500, 0.634, 1.000, 0.918, 0.420), // Easter Egg-Plant
+  'castle-skin-emperor-penguin-slopes': picture('castle-skin/emperor-penguin-slopes', 0.502, 0.490, 0.991, 1.191, 0.420), // Emperor Penguin Slopes
+  'castle-skin-abundance-farm': picture('castle-skin/abundance-farm', 0.464, 0.652, 0.929, 1.043, 0.420), // Abundance Farm
+  'castle-skin-helios-outpost': picture('castle-skin/helios-outpost', 0.493, 0.668, 0.987, 1.140, 0.420), // Helios Outpost
+  'castle-skin-phantom-waltz': picture('castle-skin/phantom-waltz', 0.515, 0.656, 0.936, 0.885, 0.420), // Phantom Waltz
+  'castle-skin-gacha-rocket': picture('castle-skin/gacha-rocket', 0.522, 0.725, 0.952, 1.108, 0.420), // Gacha Rocket
+  'castle-skin-fiery-melody': picture('castle-skin/fiery-melody', 0.488, 0.621, 0.898, 0.902, 0.420), // Fiery Melody
+  'castle-skin-bountiful-dream': picture('castle-skin/bountiful-dream', 0.492, 0.672, 0.984, 1.365, 0.420), // Bountiful Dream
+  'castle-skin-leaping-koi': picture('castle-skin/leaping-koi', 0.497, 0.727, 0.990, 1.030, 0.420), // Leaping Koi
+  'castle-skin-spring-watcher': picture('castle-skin/spring-watcher', 0.499, 0.625, 0.998, 1.034, 0.420), // Spring Watcher
   'castle-skin-nimbus-citadel': picture('castle-skin/nimbus-citadel', 0.527, 0.689, 0.824, 0.953, 0.420), // Nimbus Citadel
   'castle-skin-dancing-lion': picture('castle-skin/dancing-lion', 0.500, 0.729, 1.000, 1.153, 0.420), // Dancing Lion
-  'castle-skin-snowman-rhapsody': picture('castle-skin/snowman-rhapsody', 0.500, 0.638, 0.996, 0.924, 0.420), // Snowman Rhapsody
-  'castle-skin-celebratory-pudding': picture('castle-skin/celebratory-pudding', 0.495, 0.729, 0.986, 1.219, 0.420), // Celebratory Pudding
-  'castle-skin-frostflame-knight': picture('castle-skin/frostflame-knight', 0.499, 0.752, 0.992, 1.296, 0.420), // Frostflame Knight
+  'castle-skin-snowman-rhapsody': picture('castle-skin/snowman-rhapsody', 0.501, 0.632, 0.998, 0.924, 0.420), // Snowman Rhapsody
+  'castle-skin-celebratory-pudding': picture('castle-skin/celebratory-pudding', 0.500, 0.662, 0.985, 1.306, 0.420), // Celebratory Pudding
+  'castle-skin-frostflame-knight': picture('castle-skin/frostflame-knight', 0.469, 0.754, 0.932, 1.391, 0.420), // Frostflame Knight
   // Measured 16 Dec from the pictures' widest row (the fortress by its ground's corners: its widest row is its
   // towers); not on the map yet.
   fortress: picture('fortress', 0.492, 0.68, 0.984, 0.978, 0),
