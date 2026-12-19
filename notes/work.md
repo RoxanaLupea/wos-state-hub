@@ -54,6 +54,7 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Her tests: Claude Sheet "WOS rally tests" (claude.ai/artifact/XnttRNjR14x45N4WcSaTkh, Facility tests tab = clean runs).
 
 ## Now: Tyrant level 6 and predictions (18 Dec 13:55)
+- 19 Dec 23:24, branch level6-all (not on preview or live; ask which): all alliances at Level 6 keeps the chest line, "Level 6 reached in ..." in plain white (timeline and Info); phone tabs' row has Test at the left, Settings gear at the right.
 - LIVE 19 Dec 22:10 (her "Live"; main dbd3993): the 16 Dec and 18 Dec Tyrant commits only, Hive map/skins/Fortress Leads not taken. The preview branch does not have the 18 Dec part yet. Built on branch tyrant-level-six: Settings on the Timeline's line (R4s/R5s of
   the registered alliances, admins) with a Level 6 tick each; chests go to the others; "Level 6 reached in DVL" + bonuses
   in line with "Open"; "PREDICTIONS are open." in dispatch and Eve; Export on dark glass. Needs supabase/tyrant-level-six.sql
