@@ -8,9 +8,11 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   under keep the plain castle. City.furnace from game_players data.player.furnace_level.
 - 40 of her pictures cut (notes/crops.md, last section): FC castle + 43 skins (37 named from the WOS Wiki, 6 from her
   game; the boxing ring unnamed), in PICTURES as castle-skin-<name> (City.skin picks one; no way to set a player's skin yet). Frost Sphere I-III pictures made (no globe on the map yet).
-- Picking skins: by hand (her 04:02), each player for themselves + admins and map keepers. Her idea (04:05): a second
-  toolbar column beside the left one, the skins in it like the colour choices, sliding back when done. Picture first;
-  database column needs her yes.
+- Skin column on the preview (19 Dec 05:15): select a castle, a second column beside the tools (two a row, as tall as
+  the map) with plain castle, FC castle, Frost Spheres I-III, then skins by name; pictures at their map size next to
+  each other (her 05:10). Admins, map keepers and the castle's own player. Picks last until reload: saving needs a
+  game_players-side column, waiting for her yes.
+- Her see-through pictures (05:49 batch) replace cuts; never measure or cut her see-through pictures.
 
 ## After that: mountains (her, 19 Dec 03:07), its own chat
 - 1,929 WOS Nerds mountains (data/captures/wos-nerds-map.md; sizes and coordinates given in the 18 Dec chat), drawn
