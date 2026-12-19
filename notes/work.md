@@ -6,8 +6,11 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 ## Now: castle skins (her, 19 Dec 03:08), on the preview (6097c23)
 - Zoomed in, every castle above furnace level 30 shows the FC castle (her FC10 picture, all FCs; her 03:14); 30 and
   under keep the plain castle. City.furnace from game_players data.player.furnace_level.
-- 40 of her pictures cut (notes/crops.md, last section): FC castle + 39 skins (33 named from the WOS Wiki, 6 from her
-  game), in PICTURES as castle-skin-<name> (City.skin picks one; no way to set a player's skin yet). She has more to send.
+- 40 of her pictures cut (notes/crops.md, last section): FC castle + 43 skins (37 named from the WOS Wiki, 6 from her
+  game; the boxing ring unnamed), in PICTURES as castle-skin-<name> (City.skin picks one; no way to set a player's skin yet). Frost Sphere I-III pictures made (no globe on the map yet).
+- Picking skins: by hand (her 04:02), each player for themselves + admins and map keepers. Her idea (04:05): a second
+  toolbar column beside the left one, the skins in it like the colour choices, sliding back when done. Picture first;
+  database column needs her yes.
 
 ## After that: mountains (her, 19 Dec 03:07), its own chat
 - 1,929 WOS Nerds mountains (data/captures/wos-nerds-map.md; sizes and coordinates given in the 18 Dec chat), drawn

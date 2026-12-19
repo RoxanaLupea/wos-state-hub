@@ -411,3 +411,18 @@ tools/images/measure-base.py.
 | 40 | map/castle-skin/frostflame-knight.png | Frostflame Knight (the fire side; the wiki picture is half ice, half fire) | 1000132019.jpg |
 
 Cut note: mystic-waltz (pumpkin DJ) keeps the lower part of its light beams, cut flat where her picture ends.
+| 41 | map/castle-skin/unnamed-41.png | (name not found: the boxing ring with the 3) | 1000132957.png |
+| 42 | map/castle-skin/crystal-christmas-tree.png | Crystal Christmas Tree | 1000132958.png |
+| 43 | map/castle-skin/deep-connection.png | Deep Connection | 1000132959.jpg |
+| 44 | map/castle-skin/sweet-memories.png | Sweet Memories | 1000132963.jpg |
+| 45 | map/castle-skin/childrens-wonderland.png | Children's Wonderland | 1000132964.jpg |
+
+41 and 42 came with their own transparency (kept). 45's smoke came out light instead of dark grey: to check.
+
+# Frost Sphere I-III (19 Dec 2026), not checked yet
+
+map/frost-sphere-1.png, -2.png, -3.png, from her 1000132954.png, 1000132952.png, 1000132956.jpg. Her words (04:04-04:06): II
+must not be smaller than I, nor III than II; the base kept only up to its light ring. Made by a one-off script (ring and
+ball measured by hand): outside the ring the base glow is cut, effects above the base fade out over 80 source px before
+its top; all three on one canvas (1024 x 876), anchored on the base's bottom middle, the sphere 10% wider each step
+(407, 448, 489 px; bases 486, 547, 616 px). III came on white: its smoke and flames made see-through against white.
