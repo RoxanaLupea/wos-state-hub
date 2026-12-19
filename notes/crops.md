@@ -438,3 +438,4 @@ all three on one canvas (1024 x 1013), anchored on the base's bottom middle, the
 - tools/images/mountains/approved/mountain-4x4.png: 4x4 at 622:562 (her 7 shots 00:42), about 286 px a tile, whole diamond, real colours, plain ground fades near the edge, 20 px fade past it. tools/images/mountains/mountain_4x4_soft.py
 - tools/images/mountains/approved/mountain-5x5.png: 5x5 at 563:567 (her 6 shots 01:01), about 201 px a tile, same method. tools/images/mountains/mountain_5x5.py, mountain_soft.py
 - Her 01:05: every mountain of one size uses the same picture, same way round.
+- tools/images/mountains/approved/mountain-5x3.png: 5x3 at 563:848 (Tundra, her 5 shots 01:07), about 202 px a tile, cut along her own outline (01:20), real rock, snow lit like our ice field and 30% see-through. Approved 01:24. tools/images/mountains/mountain_5x3.py
