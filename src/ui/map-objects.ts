@@ -94,8 +94,8 @@ export const PICTURES: Record<string, Picture> = {
   'facility-2': picture('facility-2', 0.500, 0.633, 0.981, 0.861, 0),
   'facility-3': picture('facility-3', 0.495, 0.670, 0.986, 0.963, 0),
   'facility-4': picture('facility-4', 0.499, 0.658, 0.998, 0.941, 0),
-  'castle-ally': picture('castle-ally', 0.502, 0.738, 1.000, 1.317, 0.618),
-  'castle-other': picture('castle-other', 0.497, 0.791, 1.000, 1.192, 0.636),
+  'castle-ally': picture('castle-ally', 0.502, 0.738, 1.000, 1.317, 0.376),
+  'castle-other': picture('castle-other', 0.497, 0.791, 1.000, 1.192, 0.387),
   // Castles 1.4 times their earlier size, skins with them (her video, 19 Dec 05:34: in the game a castle is about
   // as wide as an alliance iron mine; it was half. 1.75 was too big; her 05:46: 80% of it).
   // Castles and skins measured on what is seen (her, 19 Dec 12:58: "measure what you see"): each carries the same

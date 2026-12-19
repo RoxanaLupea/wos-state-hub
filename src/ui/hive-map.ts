@@ -479,6 +479,7 @@ let keptCities: MapCity[] | null = null;
 const pickedSkins = new Map<string, string>();
 // Skins saved before they had their game names (her, 19 Dec 23:29), read under those names
 const SKIN_RENAMED: Record<string, string> = { 'unnamed-furnace-balloons': 'winter-of-plenty', 'unnamed-ship-furnace': 'stormhold-fortress' };
+let cityNameOf: ((city: MapCity) => string) | null = null;
 const skinOf = (city: MapCity) => { const skin = pickedSkins.get(city.id) ?? city.skin ?? ''; return SKIN_RENAMED[skin] ?? skin; };
 // The part of the map drawn: since 19 Dec 00:45 the whole map, once (region stays null); what a zoom does not show is
 // hidden by the map's classes (castles-gone, names-gone), never drawn again.
@@ -554,7 +555,8 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
         : `<polygon class="hm-hq" points="${corners(one.object.x, one.object.y, one.object.size)}" style="--tag-colour: ${ownerColour(one.item.allianceId ?? undefined)}"/>`) +
       title(`${labelOf(one.item)} · X:${one.item.x} Y:${one.item.y}${notNeeded(one.object) ? ' · not needed' : ''}`) + '</g>' })),
     ...cityObjects.map(one => ({ depth: depthOf(one.object), markup: `<g class="hm-castle" data-city="${escapeForPage(one.id)}">${one.object.pictureMarkup()}` +
-      title(`${one.city.tag ? `[${one.city.tag}]` : ''}${one.city.name} · X:${one.city.x} Y:${one.city.y}`) + '</g>' }))
+      title(`${one.city.tag ? `[${one.city.tag}]` : ''}${one.city.name} · X:${one.city.x} Y:${one.city.y}`) +
+      (cityNameOf ? `<g class="hm-city-names">${cityNameOf(one.city)}</g>` : '') + '</g>' }))
   ].sort((a, b) => a.depth - b.depth).map(one => one.markup).filter(Boolean).join(PIECE);
   // Labels under their objects with the alliance's tag (her, 16 Dec 01:27, 15:20): "DVL BT1", "DVL Alliance HQ" over
   // "Tundra"; shown with the players' names.
@@ -2324,8 +2326,9 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   }
   // City names: shown once the map is close enough to read them (her, 16:08), our family's in blue.
   const allies = new Set(given.allyTags);
-  const sorted = [...cities].sort((a, b) => (b.x + b.y) - (a.x + a.y));
-  const cityNames = '<g class="hm-city-names">' + sorted.filter(city => !region?.castlesGone && nearRegion(city.x, city.y, 2, 4)).map(city => {
+  // Each name goes with its castle, in the castle's own place among the pictures, so the castles in front cover the
+  // names behind them as they cover the castles (her, 19 Dec 23:34: "the name and the castle are one object").
+  cityNameOf = (city: MapCity) => {
     const [middleX, middleY] = at(city.x + 1, city.y + 1);
     const name = Array.from(city.name).slice(0, NAME_MOST_LETTERS).join('');
     const squeeze = nameWidth(name) > NAME_ROOM ? ` textLength="${NAME_ROOM}" lengthAdjust="spacingAndGlyphs"` : '';
@@ -2333,7 +2336,8 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
     const barWidth = Math.min(nameWidth(name), NAME_ROOM) + NAME_SIZE * 0.6, top = middleY + 0.2;
     return `<rect class="hm-name-bar" x="${(middleX - barWidth / 2).toFixed(2)}" y="${(top - NAME_SIZE * 0.18).toFixed(2)}" width="${barWidth.toFixed(2)}" height="${(NAME_SIZE * 1.36).toFixed(2)}" rx="${(NAME_SIZE * 0.35).toFixed(2)}"/>` +
       `<text class="hm-city-name${allies.has(city.tag) ? ' ally' : ''}" x="${middleX.toFixed(2)}" y="${top.toFixed(2)}"${squeeze}>${escapeForPage(name)}</text>`;
-  }).join('') + '</g>';
+  };
+  const cityNames = '';
   // Zoomed out, the alliances' names where most of their members are (her: "we should see names, not the castles").
   const names = Array.from(byTag.entries()).filter(([tag, members]) => tag && members.length >= 3).map(([tag, members]) => {
     const [x, y] = middleOf(members);

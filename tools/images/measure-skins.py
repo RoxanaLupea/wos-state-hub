@@ -19,7 +19,7 @@ IGNORE_ABOVE = {
     'castle-skin-crystal-christmas-tree': 0.32,   # the snowflake and sparkles above the tree (her, 19 Dec 13:22)
 }
 SCALE = {
-    'castle-other': 1.15, 'castle-ally': 1.15,    # as big as the FC castle and the heart (her, 19 Dec 12:46)
+    'castle-other': 0.7, 'castle-ally': 0.7,    # the plain castles smaller than the skins (her, 19 Dec 23:34)
     # looked too big next to their neighbours on the Hive (19 Dec 13:16)
     'castle-skin-football-king': 0.85, 'castle-skin-celestial-wonders': 0.88, 'castle-skin-sweet-memories': 0.9,
 }
