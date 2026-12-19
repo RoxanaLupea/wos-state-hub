@@ -99,7 +99,7 @@ export const PICTURES: Record<string, Picture> = {
   // The FC castle: every castle above furnace level 30 shows it, zoomed in (her, 19 Dec 03:14: the game's FC10
   // castle, used for all FCs). Castle skins 40% bigger than the plain castle's 0.3 (her, 19 Dec 05:15: "still too small"): her pictures (19 Dec), names from the WOS Wiki's City Skins, the city's
   // 0.3 kept; base measured with tools/images/measure-base.py.
-  'castle-fc': picture('castle-fc', 0.493, 0.644, 0.975, 0.910, 0.3),
+  'castle-fc': picture('castle-fc', 0.486, 0.637, 0.957, 0.910, 0.3),
   'castle-skin-dreamheart': picture('castle-skin/dreamheart', 0.489, 0.701, 0.968, 1.243, 0.420), // Dreamheart
   'castle-skin-knight-of-the-watch': picture('castle-skin/knight-of-the-watch', 0.499, 0.732, 0.998, 1.246, 0.420), // Knight of the Watch
   'castle-skin-cloud-fantasy': picture('castle-skin/cloud-fantasy', 0.500, 0.682, 0.995, 1.172, 0.420), // Cloud Fantasy
