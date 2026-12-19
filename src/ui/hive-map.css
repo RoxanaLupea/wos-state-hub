@@ -407,6 +407,7 @@ html.hm-full-screen .hive-page .hm-card { position: fixed; inset: 0; z-index: 10
   background: rgba(14, 18, 30, 0.94); border-right: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0.25rem 0 0.75rem rgba(0, 0, 0, 0.35);
   scrollbar-width: none; animation: hm-skins-in 0.16s ease-out; }
 .hive-page .hm-skins::-webkit-scrollbar { display: none; }
+.hive-page .hm-skins.stays { animation: none; }
 @keyframes hm-skins-in { from { transform: translateX(-100%); } to { transform: none; } }
 .hm-skin { -webkit-touch-callout: none; user-select: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: 0.5rem; background: none; cursor: pointer; }
 .hm-skin:hover { background: rgba(255, 255, 255, 0.08); }

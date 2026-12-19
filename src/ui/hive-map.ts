@@ -1049,14 +1049,15 @@ function skinsMarkup(): string {
   const choices = skinChoices();
   const scale = Math.min(...choices.map(one => (SKIN_BOX - 4) / Math.max(mapWidth(one.picture), mapWidth(one.picture) * one.picture.heightToWidth)));
   const now = city.object.skin;
-  return '<div class="hm-skins" aria-label="Castle skin">' + choices.map(one => {
+  // it slides in only when it opens, not each time the castle changes
+  const stays = !!document.querySelector('.hive-page .hm-skins');
+  return `<div class="hm-skins${stays ? ' stays' : ''}" aria-label="Castle skin">` + choices.map(one => {
     const width = mapWidth(one.picture) * scale;
     return `<button type="button" class="hm-skin${one.skin === now ? ' open' : ''}" data-hm-action="skin" data-hm-skin="${one.skin}" title="${escapeForPage(one.name)}" aria-label="${escapeForPage(one.name)}">` +
       `<img src="${imageUrl(one.picture.file)}" alt="" style="width:${width.toFixed(1)}px"></button>`;
   }).join('') + '</div>';
 }
-// A skin held under the pointer a second is shown big beside the column (her, 19 Dec 05:39: "If I hover more than a
-// second on one, I need to see a bigger image of it"); on a phone, a finger held a second on it does the same, and
+// A skin under the pointer is shown big beside the column, at once (her, 19 Dec 05:39 and 05:52); on a phone, a finger held a second on it does the same, and
 // that press picks nothing. One picture for the map, outside the column so it is not cut: beside the column, or above
 // it where the column lies along the bottom (phone).
 let skinBigTimer = 0, skinHoverWatched = false, skinHeldBig = false;
@@ -1083,7 +1084,7 @@ function watchSkinHover(): void {
     const button = buttonOf(event);
     if (!button || event.pointerType !== 'mouse') return;
     hide();
-    skinBigTimer = window.setTimeout(() => showSkinBig(button), 1000);
+    showSkinBig(button);    // at once (her, 19 Dec 05:52: "show me the big picture when I move")
   });
   document.addEventListener('pointerdown', event => {
     const button = buttonOf(event);
@@ -2395,7 +2396,13 @@ function patchPage(): boolean {
   swap('.hm-rail', shown.rail, fresh.rail, frame);
   swap('.hm-object-bar', shown.bar, fresh.bar, card.querySelector('.hm-shortcuts') ?? card.querySelector('.hm-readout'));
   swap('.hm-shortcuts', shown.shortcuts, fresh.shortcuts, card.querySelector('.hm-readout'));
-  swap('.hm-skins', shown.skins, fresh.skins, null);
+  // the skin column stays where it is from one castle to the next (her, 19 Dec 05:52: it goes only when nothing, or
+  // something not a castle, is selected): its buttons change, the column, its place in the list and its scroll do not
+  const column = card.querySelector<HTMLElement>('.hm-skins');
+  if (column && shown.skins && fresh.skins && shown.skins !== fresh.skins) {
+    const holder = document.createElement('div'); holder.innerHTML = fresh.skins;
+    column.innerHTML = (holder.firstElementChild as HTMLElement).innerHTML;
+  } else swap('.hm-skins', shown.skins, fresh.skins, null);
   shown = fresh;
   return true;
 }
