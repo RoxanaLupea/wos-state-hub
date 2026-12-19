@@ -50,3 +50,9 @@ numbers show it. Verdicts: holds / does not hold / can't tell.
 - Flint S1 copies stack (こっこ kok, theory-crafting, 22 Dec 2025): holds as far as it goes. Rally 40,000 against
   30,000 infantry: Seo-yoon 20% + 20% and Flint 20% + 20% give the identical report (rally hit 7,376 + 13,696). Two
   Flints do what two Seo-yoon do; it does not show which group Flint's skill is in.
+- Jeronimo S1 multiplies with his S3 (chat-sim, 20 Mar 2026): likely, not proven. The tester did not know Jeronimo's
+  base stats and fitted them until rallies 3 and 4 matched, then found adding S1 and S3 did not fit while multiplying
+  did; swapping lead and joiner agreed. A fitted number makes this weaker than a direct test.
+- Turns in the bear (theory-crafting, Jul 2026): a working theory, the tester says so. Bear battles have 10 turns;
+  Wayne S1 active on turns 4 and 8, Sonya S3 on 5 and 10, Bradley S3 and Jeronimo S3 on 4, 5, 8 and 9. Wayne's turns
+  came from an older test with few troops that the tester was not fully sure of.
