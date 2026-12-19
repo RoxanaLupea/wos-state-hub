@@ -13,7 +13,7 @@ orange=cv2.dilate(((canvas[...,2]-canvas[...,0])>12).astype(np.uint8),np.ones((7
 canvas=cv2.inpaint(np.clip(canvas,0,255).astype(np.uint8),orange.astype(np.uint8),7,cv2.INPAINT_TELEA)
 # the snow (not the rock) lit like our ice field: the game's snow round it (BGR 214,189,182) becomes ours (246,215,210)
 Lm=cv2.cvtColor(canvas,cv2.COLOR_BGR2GRAY).astype(np.float32)
-snow=cv2.GaussianBlur(np.clip((Lm-140)/30,0,1),(0,0),1.5)[...,None]
+snow=cv2.GaussianBlur(np.clip((Lm-172)/14,0,1),(0,0),1.5)[...,None]   # only true snow; the grey rock faces stay as the game has them
 gain=np.array([246/214,215/189,210/182],np.float32)
 canvas=np.clip(canvas*(1-snow)+canvas*gain*snow,0,255)
 alpha=cv2.GaussianBlur(inside.astype(np.float32),(0,0),1.5)
