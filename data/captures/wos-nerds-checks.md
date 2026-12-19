@@ -42,3 +42,8 @@ numbers show it. Verdicts: holds / does not hold / can't tell.
   holds, in the bear. Base 15,043; 1 Jessie + 1 Wayne 16,427 = 15,043 x 1.05 x 1.04 (adding would give 16,397);
   1 Jessie + 2 Wayne 17,059 = 15,043 x 1.05 x 1.08. In the bear a level 1 Wayne (an extra attack every 4 turns) is
   worth exactly x1.04; what he is worth in a PvP battle of another length is not shown.
+- Edith S1 and Gordon S2 add with Greg S1 (MM46, theory-crafting, 20 Apr 2026, bear): likely, not proven. Lead 10k
+  Lancers, joiner 10k Lancers: no hero 99,638; lead Edith (S1 level 1, 4% Lancers) 103,624 (x1.04); + joiner Greg
+  108,407. Adding fits 108,406 if Greg's 8% (a 20% chance for 3 turns) was active on 6 of the 10 turns; multiplying
+  would need a fraction of a turn. Greg's active turns were not shown. pcb's summary after it: the groups are attack
+  up, lethality up, damage up, skill damage up, enemy damage taken up and enemy defense down.
