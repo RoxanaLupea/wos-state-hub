@@ -461,7 +461,9 @@ function buildObjects(items: PlacedElement[], cities: MapCity[]) {
 let keptCities: MapCity[] | null = null;
 // Skins picked in this visit, by player id: shown at once, before (or without) saving.
 const pickedSkins = new Map<string, string>();
-const skinOf = (city: MapCity) => pickedSkins.get(city.id) ?? city.skin ?? '';
+// Skins saved before they had their game names (her, 19 Dec 23:29), read under those names
+const SKIN_RENAMED: Record<string, string> = { 'unnamed-furnace-balloons': 'winter-of-plenty', 'unnamed-ship-furnace': 'stormhold-fortress' };
+const skinOf = (city: MapCity) => { const skin = pickedSkins.get(city.id) ?? city.skin ?? ''; return SKIN_RENAMED[skin] ?? skin; };
 // The part of the map drawn: since 19 Dec 00:45 the whole map, once (region stays null); what a zoom does not show is
 // hidden by the map's classes (castles-gone, names-gone), never drawn again.
 interface Region { x0: number; y0: number; x1: number; y1: number; castlesGone: boolean; key: string }

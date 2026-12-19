@@ -112,10 +112,10 @@ export const PICTURES: Record<string, Picture> = {
   'castle-skin-sporehaven': picture('castle-skin/sporehaven', 0.480, 0.713, 1.000, 1.004, 0.679), // Sporehaven
   'castle-skin-treasure-stronghold': picture('castle-skin/treasure-stronghold', 0.502, 0.714, 1.000, 0.930, 0.685), // Treasure Stronghold
   'castle-skin-golden-kingdom-ruins': picture('castle-skin/golden-kingdom-ruins', 0.500, 0.693, 1.000, 1.020, 0.624), // Golden Kingdom Ruins (her 1 Dec game screenshot)
-  'castle-skin-unnamed-furnace-balloons': picture('castle-skin/unnamed-furnace-balloons', 0.484, 0.766, 1.000, 1.399, 0.624), // name to come (her 19 Dec 05:38)
+  'castle-skin-winter-of-plenty': picture('castle-skin/winter-of-plenty', 0.484, 0.766, 1.000, 1.399, 0.624), // Winter of Plenty (her game screenshot, 19 Dec 23:29)
   'castle-skin-ring-rumble': picture('castle-skin/ring-rumble', 0.499, 0.723, 1.000, 1.313, 0.591), // Ring Rumble (her game screenshot, 19 Dec 06:15)
   'castle-skin-miracle-wanderer': picture('castle-skin/miracle-wanderer', 0.517, 0.734, 1.000, 1.058, 0.636), // Miracle Wanderer (her game screenshot, 19 Dec 06:15)
-  'castle-skin-unnamed-ship-furnace': picture('castle-skin/unnamed-ship-furnace', 0.541, 0.750, 1.000, 1.082, 0.660), // name to come (her 19 Dec 06:04)
+  'castle-skin-stormhold-fortress': picture('castle-skin/stormhold-fortress', 0.541, 0.750, 1.000, 1.082, 0.660), // Stormhold Fortress (her game screenshot, 19 Dec 23:29)
   'castle-skin-high-diver': picture('castle-skin/high-diver', 0.544, 0.721, 1.000, 0.994, 0.786), // High Diver (WOS Wiki, matched by picture; her picture 19 Dec 06:32)
   'castle-skin-dragon-invasion': picture('castle-skin/dragon-invasion', 0.501, 0.752, 1.000, 1.290, 0.538), // Dragon Invasion
   'castle-skin-snowy-bells': picture('castle-skin/snowy-bells', 0.492, 0.748, 1.000, 1.213, 0.615), // Snowy Bells
