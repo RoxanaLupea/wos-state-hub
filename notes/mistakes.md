@@ -267,3 +267,4 @@ Mistakes: 50
 - 19 Dec 04:02: on Oracle's "Castle skin" I guessed it was the globe and gave the guess as a lead; she: "you're drifting and hallucinating". Say only what was seen.
 - 19 Dec 04:09: Frost Spheres cut with one shape rule: cut into the globe and a comet, left glow on the base; and shown on white so she could not see the cut. Cut by parts, show cuts on a dark page.
 - 19 Dec 04:25: Frost Sphere III's ice smoke turned green and cut, the comets lost; sphere sizes left tiny in a big empty canvas; hearts' balloon edges and the carousel smoke cut badly (cut-on-white.py makes white blobs of soft parts). New tool: tools/images/cut-soft-on-white.py.
+- 19 Dec 04:06-05:01: measured shapes (ovals, rectangles, hand polygons, colour fits) instead of following the object's own edges, 9 times in one chat, after being told each time. Rule: with her see-through pictures, nothing is measured; a picture stands on its bottom middle.
