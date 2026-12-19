@@ -126,5 +126,16 @@ export async function readMapCities(stateNumber: number): Promise<Row[]> {
     .select('player_id, alliance_tag, name:data->player->>nick_name, x:data->player->>x, y:data->player->>y, furnace:data->player->>furnace_level')
     .eq('state_number', stateNumber).not('data->player->>x', 'is', null);
   if (error) throw new Error(error.message);
-  return (data ?? []) as Row[];
+  // Each castle's saved skin (supabase/castle-skins.sql), joined by player id.
+  const skins = await database().from('castle_skins').select('player_id, skin');
+  const skinOf = new Map(((skins.data ?? []) as Row[]).map(row => [String(row.player_id), String(row.skin)]));
+  return ((data ?? []) as Row[]).map(row => ({ ...row, skin: skinOf.get(String(row.player_id)) ?? '' }));
+}
+
+// Saving a castle's skin ('' takes it off): the player's own castles, or any for admins and map keepers.
+export async function saveCastleSkin(playerId: string, skin: string): Promise<void> {
+  const { error } = skin
+    ? await database().from('castle_skins').upsert({ player_id: Number(playerId), skin, set_at: new Date().toISOString() }, { onConflict: 'player_id' })
+    : await database().from('castle_skins').delete().eq('player_id', Number(playerId));
+  if (error) throw new Error(error.message);
 }

@@ -99,7 +99,7 @@ import {
   accountColour, stillUpdating, accountMenu, accountQuestion, playerProfile, deviceZone, type PersonDetails, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS, withRoster,
   type AllianceMove, type BarAccount, type BoardEntry, type GameRead, type LookUpState, type RosterEntry, type SkillLevels, type TroopKind
 } from './ui/player-profile.ts';
-import { askComparison, askGameRefresh, lookUpGameAccount, readComparison, readGamePictures, readGamePlayers, readGameRosters, readMapCities, readPlayerAlliances, readStateBoards, readStateRanks, readSkillLevels, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
+import { askComparison, askGameRefresh, lookUpGameAccount, readComparison, readGamePictures, readGamePlayers, readGameRosters, readMapCities, saveCastleSkin, readPlayerAlliances, readStateBoards, readStateRanks, readSkillLevels, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
 import {
   LABYRINTH_STAGES, boardDragActive, boardsFrom, endBoardDrag, leaderboardsControls, leaderboardsPage, moveBoardDrag, orderedBoardKeys,
   compareBoxesMarkup, startBoardDrag, versusMarkup, type Board
@@ -2625,7 +2625,8 @@ function workingPageMarkup(openPage: string, subPage: string): string {
       readMapCities(Number(STATE_NUMBER)).then(rows => {
         mapCities = rows.map(row => ({ id: String(row.player_id), name: String(row.name ?? ''), tag: String(row.alliance_tag ?? ''),
           x: Number(row.x), y: Number(row.y),
-          furnace: row.furnace === null || row.furnace === undefined || !Number.isFinite(Number(row.furnace)) ? null : Number(row.furnace) })).filter(city => Number.isFinite(city.x) && Number.isFinite(city.y));
+          furnace: row.furnace === null || row.furnace === undefined || !Number.isFinite(Number(row.furnace)) ? null : Number(row.furnace),
+          skin: String(row.skin ?? '') })).filter(city => Number.isFinite(city.x) && Number.isFinite(city.y));
         draw();
       }).catch(() => { mapCitiesAsked = false; });
     }
@@ -2655,6 +2656,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
       .map(one => ({ id: one.id, tag: one.tag }));
     return hiveMapPage(mapCities, ourTag, colourOf, { stateNumber: Number(STATE_NUMBER), redraw: draw, canPlace, allianceColour, allyTags, alliances: familyFirst,
       isOwner: isOwner(person), isMapKeeper: isMapKeeper(person), isAdmin: isAdmin(person),
+      saveSkin: (playerId: string, skin: string) => saveCastleSkin(playerId, skin),
       ownPlayerIds: (rowsOf('game_accounts') ?? []).filter(one => one.owner_id === person?.userId && one.in_game_id).map(one => String(one.in_game_id)),
       viewer: person ? { id: person.userId, name: (() => { const main = myGameAccounts().find(one => one.kind === 'main'); return main ? barAccountOf(main).name : person.loginName; })() } : undefined,
       pickList: ordered,
