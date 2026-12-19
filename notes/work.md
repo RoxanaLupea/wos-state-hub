@@ -12,6 +12,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Drawn once (no region rebuild): lakes one small picture each + a sharp one for lakes seen close; lakes under
   territory, mountains over. Zoom steps ~0.13 s here (were up to 0.9 s). Resources built in as squares of pictures
   (src/ui/fixed-squares.ts, sharp and light sets); 8,700 pieces on the map in all.
+- 19 Dec 03:10: territory draws only the version on screen; a change replaces only its own pieces (patchPage, PIECE).
+  A banner move is ~0.25 s here, mostly the browser repainting the one SVG. Tried: will-change per part (worse),
+  separate stacked SVG sheets (no gain here, 0.3 s): both taken out. To judge on her laptop.
 
 ## Now: hero database and joiner groups (18 Dec 18:40)
 - Goal (her): a picker. Pick 3 rally lead heroes (9 expedition skills, all at Lv. 5), then rank joiners by what their
