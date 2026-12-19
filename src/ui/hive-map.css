@@ -419,3 +419,5 @@ html.hm-full-screen .hive-page .hm-card { position: fixed; inset: 0; z-index: 10
   @keyframes hm-skins-up { from { transform: translateY(100%); } to { transform: none; } }
 }
 .hive-page .hm-card:has(.hm-skins:hover) .hm-readout { display: none; }
+.hive-page .hm-skin-big { position: absolute; z-index: 9; object-fit: contain; padding: 0.5rem; box-sizing: border-box;
+  background: rgba(14, 18, 30, 0.94); border-radius: 0.75rem; pointer-events: none; }

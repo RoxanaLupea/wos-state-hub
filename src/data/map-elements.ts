@@ -27,19 +27,24 @@ function placedOf(row: Record<string, unknown>): PlacedElement {
 }
 
 // Read in pages: the database gives at most 1000 rows a request, and the map has more (18 Dec: 1005, five of them
-// unseen but still blocking their tiles).
+// unseen but still blocking their tiles; 19 Dec: about 6,800). The first page also says how many there are, and the
+// rest are asked for all at once, not one after another (her, 19 Dec 05:26: resources took 10 to 20 seconds).
 const PAGE_SIZE = 1000;
+const ELEMENT_COLUMNS = 'id, map, kind, x, y, alliance_id, created_at, locked, plan_of';
+async function readElementsPage(stateNumber: number, from: number, counted: boolean) {
+  const { data, error, count } = await database().from('map_elements')
+    .select(ELEMENT_COLUMNS, counted ? { count: 'exact' } : undefined).eq('state_number', stateNumber)
+    .order('id').range(from, from + PAGE_SIZE - 1);
+  if (error) throw new Error(error.message);
+  return { rows: (data ?? []) as Record<string, unknown>[], count: count ?? 0 };
+}
 export async function readMapElements(stateNumber: number): Promise<PlacedElement[]> {
-  const rows: Record<string, unknown>[] = [];
-  for (let from = 0; ; from += PAGE_SIZE) {
-    const { data, error } = await database().from('map_elements')
-      .select('id, map, kind, x, y, alliance_id, created_at, locked, plan_of').eq('state_number', stateNumber)
-      .order('id').range(from, from + PAGE_SIZE - 1);
-    if (error) throw new Error(error.message);
-    rows.push(...((data ?? []) as Record<string, unknown>[]));
-    if ((data ?? []).length < PAGE_SIZE) break;
-  }
-  return [...rows.map(placedOf), ...(await readMapShapes(stateNumber))];
+  const [first, shapes] = await Promise.all([readElementsPage(stateNumber, 0, true), readMapShapes(stateNumber)]);
+  const starts: number[] = [];
+  for (let from = PAGE_SIZE; from < first.count; from += PAGE_SIZE) starts.push(from);
+  const rest = await Promise.all(starts.map(from => readElementsPage(stateNumber, from, false)));
+  const rows = [...first.rows, ...rest.flatMap(page => page.rows)];
+  return [...rows.map(placedOf), ...shapes];
 }
 
 // Lakes (and locked mountains), one row each with their tiles (x * 1200 + y), handed on as one item per tile so the

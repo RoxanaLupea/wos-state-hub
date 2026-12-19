@@ -3,6 +3,8 @@
 // the first time it comes on the screen and kept. Two sets: sharp for close up, light for farther out. The screen
 // then draws a few dozen pictures in place of thousands.
 
+import { readKept, keep, forgetKept } from '../data/kept.ts';
+
 export interface SquarePiece { file: string; x: number; y: number; width: number; height: number; }
 interface Made { href: string; left: number; top: number; size: number; }
 
@@ -60,6 +62,8 @@ export class SquareSet {
     }
     for (const one of Array.from(this.made.values())) URL.revokeObjectURL(one.href);
     this.made.clear(); this.asked.clear();
+    // squares kept for older resources are let go
+    forgetKept(`${this.className}|`, name => name.startsWith(`${this.className}|${key}|`));
     return true;
   }
 
@@ -79,7 +83,9 @@ export class SquareSet {
       if (!pieces || this.asked.has(square)) continue;
       this.asked.add(square);
       const left = sx * this.size, top = sy * this.size, key = this.piecesKey;
-      this.draw(pieces, left, top).then(blob => {
+      // kept from an earlier visit, or drawn now and kept
+      const keptName = `${this.className}|${key}|${square}`;
+      readKept<Blob>(keptName).then(kept => kept ?? this.draw(pieces, left, top).then(blob => { if (blob) keep(keptName, blob); return blob; })).then(blob => {
         if (!blob || key !== this.piecesKey) return;
         this.made.set(square, { href: URL.createObjectURL(blob), left, top, size: this.size });
         whenReady();

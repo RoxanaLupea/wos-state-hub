@@ -6,6 +6,7 @@ import { PuddleWater } from './puddle-water.ts';
 import './hive-map.css';
 import { escapeForPage } from './escape.ts';
 import { SquareSet } from './fixed-squares.ts';
+import { readKept, keep } from '../data/kept.ts';
 import { centreMapView, startMapViewAt, zoomMapBy, showWholeMap, mapBoxOf, shownViewOf } from './map-pan-zoom.ts';
 import { bannerStyle, choiceChip } from './fortress.ts';
 import { CANCEL_ICON, REMOVE_ICON, SAVE_ICON } from './data-table.ts';
@@ -520,7 +521,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
   const resourcePieces = keptObjects.placedObjects.filter(one => isResource(one.object.kind) && one.object.shownPicture.file)
     .sort((a, b) => depthOf(a.object) - depthOf(b.object))
     .map(one => ({ file: imageUrl(one.object.shownPicture.file), ...one.object.pictureBox() }));
-  const resourcesKey = `${resourcePieces.length}|${resourcePieces.reduce((sum, one) => sum + one.x * 7 + one.y, 0).toFixed(3)}`;
+  const resourcesKey = `${resourcePieces.length}|${resourcePieces.reduce((sum, one) => sum + one.x * 7 + one.y + one.width * 3 + one.height * 5, 0).toFixed(3)}`;
   // New pieces (the first read after a refresh, too): the squares on the screen are asked for at once, not at the
   // next move of the map.
   const newPieces = RESOURCE_SQUARES.map(set => set.setPieces(resourcesKey, resourcePieces)).some(Boolean);
@@ -1053,6 +1054,33 @@ function skinsMarkup(): string {
     return `<button type="button" class="hm-skin${one.skin === now ? ' open' : ''}" data-hm-action="skin" data-hm-skin="${one.skin}" title="${escapeForPage(one.name)}" aria-label="${escapeForPage(one.name)}">` +
       `<img src="${imageUrl(one.picture.file)}" alt="" style="width:${width.toFixed(1)}px"></button>`;
   }).join('') + '</div>';
+}
+// A skin held under the pointer a second is shown big beside the column (her, 19 Dec 05:39: "If I hover more than a
+// second on one, I need to see a bigger image of it"). One picture for the map, outside the column so it is not cut.
+let skinBigTimer = 0, skinHoverWatched = false;
+function watchSkinHover(): void {
+  const hide = () => { window.clearTimeout(skinBigTimer); document.querySelector('.hive-page .hm-skin-big')?.remove(); };
+  document.addEventListener('pointerover', event => {
+    const button = (event.target as Element | null)?.closest?.<HTMLElement>('.hive-page .hm-skin');
+    if (!button) return;
+    hide();
+    skinBigTimer = window.setTimeout(() => {
+      const window_ = button.closest<HTMLElement>('.hm-window'), column = button.closest<HTMLElement>('.hm-skins');
+      const source = button.querySelector('img')?.getAttribute('src');
+      if (!window_ || !column || !source || !button.isConnected) return;
+      const place = window_.getBoundingClientRect(), from = button.getBoundingClientRect(), side = column.getBoundingClientRect();
+      const big = document.createElement('img');
+      big.className = 'hm-skin-big'; big.src = source; big.alt = '';
+      const size = Math.min(160, place.height - 16);
+      big.style.left = `${side.right - place.left + 8}px`;
+      big.style.top = `${Math.max(8, Math.min(place.height - size - 8, from.top + from.height / 2 - place.top - size / 2))}px`;
+      big.style.width = big.style.height = `${size}px`;
+      window_.appendChild(big);
+    }, 1000);
+  });
+  document.addEventListener('pointerout', event => {
+    if ((event.target as Element | null)?.closest?.('.hive-page .hm-skin')) hide();
+  });
 }
 // Down the side: the arrow and the hand, a line, then the tools that place.
 function railMarkup(): string {
@@ -2198,9 +2226,13 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   hooks = given;
   shownCities = cities ?? [];
   watchClicks();
+  if (!skinHoverWatched) { skinHoverWatched = true; watchSkinHover(); }
   if (!placedAsked) {
     placedAsked = true;
-    readMapElements(given.stateNumber).then(rows => { placed = rows; redraw(); }).catch(() => { placedAsked = false; });
+    // what the last visit read shows at once; the database's answer then replaces it and is kept (her, 19 Dec 05:39)
+    const keptName = `map-elements|${given.stateNumber}`;
+    readKept<PlacedElement[]>(keptName).then(kept => { if (kept && !placed) { placed = kept; redraw(); } });
+    readMapElements(given.stateNumber).then(rows => { placed = rows; redraw(); keep(keptName, rows); }).catch(() => { placedAsked = false; });
     readLakeCorners(given.stateNumber).then(rows => { landCorners = rows; redraw(); }).catch(() => undefined);
     readLakePieces(given.stateNumber).then(rows => {
       lakePicks.clear();
