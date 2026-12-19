@@ -1,6 +1,6 @@
 # The 4x6 mountain at 10:235 (her 5 shots 01:25, centre 12:238): red tiles on 10:235, 10:240, 13:240, 13:238, 13:237.
 # Cut the 5x3's way: along an outline round the mountain and its mist, rock real, the white snow lit like our ice field
-# and 30% see-through. The outline here is drawn from the picture (no outline from her yet): rock joined, then 18 px.
+# and 30% see-through, cut along her own outline.
 import cv2, numpy as np
 SNOW_SEE=0.3
 U='/mnt/user-data/uploads/'
@@ -16,14 +16,8 @@ cor=np.array([pos(9.5,234.5),pos(13.5,234.5),pos(13.5,240.5),pos(9.5,240.5)])
 dia=np.zeros(canvas.shape[:2],np.uint8); cv2.fillPoly(dia,[cor.astype(np.int32)],255)
 L=cv2.cvtColor(np.clip(canvas,0,255).astype(np.uint8),cv2.COLOR_BGR2GRAY).astype(np.float32)
 base=np.percentile(L[dia>0],75)
-rock=((L<base-40)&(cv2.dilate(dia,np.ones((41,41),np.uint8))>0)).astype(np.uint8)
-n,lab,st,_=cv2.connectedComponentsWithStats(rock,8); rock=np.isin(lab,[i for i in range(1,n) if st[i,4]>=150]).astype(np.uint8)
-blob=cv2.morphologyEx(rock,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(61,61)))
-blob=(cv2.distanceTransform(1-blob,cv2.DIST_L2,5)<=18).astype(np.uint8)
-blob=cv2.GaussianBlur(blob.astype(np.float32),(0,0),6)>0.5     # a smooth outline
-cs,_=cv2.findContours(blob.astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
-cs=[c for c in cs if cv2.contourArea(c)>3000]   # every peak of it, the small ones too
-inside=np.zeros_like(dia); cv2.drawContours(inside,cs,-1,255,-1)
+inside=cv2.imread('/home/claude/wos-state-hub/tools/images/mountains/mountain-4x6-her-outline-mask.png',0)   # her outline (01:31, drawn on shot 3)
+cs,_=cv2.findContours(inside,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
 cv2.imwrite('outline-mask.png',inside)
 ring=(cv2.dilate(inside,np.ones((61,61),np.uint8))>0)&(inside==0)&(dia>0)
 game_snow=np.percentile(canvas[ring],75,axis=0); gain=np.array([246,215,210],np.float32)/game_snow
