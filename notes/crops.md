@@ -411,7 +411,7 @@ tools/images/measure-base.py.
 | 40 | map/castle-skin/frostflame-knight.png | Frostflame Knight (the fire side; the wiki picture is half ice, half fire) | 1000132019.jpg |
 
 Cut note: mystic-waltz (pumpkin DJ) keeps the lower part of its light beams, cut flat where her picture ends.
-| 41 | map/castle-skin/unnamed-boxing-ring.png | (name not found: the boxing ring with the 3) | 1000132957.png |
+| 41 | map/castle-skin/ring-rumble.png | Ring Rumble (her game screenshot 1000132937) | 1000132957.png |
 | 42 | map/castle-skin/crystal-christmas-tree.png | Crystal Christmas Tree | 1000132958.png |
 | 43 | map/castle-skin/deep-connection.png | Deep Connection | 1000132959.jpg |
 | 44 | map/castle-skin/sweet-memories.png | Sweet Memories | 1000132963.jpg |
