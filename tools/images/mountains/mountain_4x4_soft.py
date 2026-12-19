@@ -21,7 +21,7 @@ blob=cv2.morphologyEx(blob,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_E
 n,lab,st,_=cv2.connectedComponentsWithStats(blob,8)
 blob=np.isin(lab,[i for i in range(1,n) if st[i,4]>=4000]).astype(np.uint8)
 blob=blob&(dia>0)
-alpha=cv2.GaussianBlur(blob.astype(np.float32),(0,0),14)
+alpha=cv2.GaussianBlur(blob.astype(np.float32),(0,0),24)
 alpha=np.clip(alpha*1.15,0,1)*(cv2.GaussianBlur((dia>0).astype(np.float32),(0,0),6))
 # the game's ground under the ruins, without the ruins (wide estimate from ground pixels only)
 g=(1-cv2.dilate(s,np.ones((9,9),np.uint8))).astype(np.float32)
@@ -38,9 +38,9 @@ lift=float(np.mean(ours)/np.mean(far))
 out_struct=np.clip(f*min(lift,1.0+0.45*(lift-1)),0,255)
 Lfar=float(cv2.cvtColor(far.reshape(1,1,3).astype(np.uint8),cv2.COLOR_BGR2GRAY)[0,0])
 shade=np.clip(1-L/92.0,0,1)
-shadow_col=np.clip(ours*np.clip(L/92.0,0,1.0)[...,None]**1.4,0,255)   # the game's ground, relit to our snow
+shadow_col=np.broadcast_to(ours*0.3,f.shape)   # the ground as darkening only: where the game ground is plain, nothing
 col=shadow_col*groundish[...,None]+out_struct*(1-groundish[...,None])
-alpha=alpha*(groundish*np.clip(0.5+shade*1.6,0,0.9)+(1-groundish))
+alpha=alpha*(groundish*np.clip((1-np.clip(L/92.0,0,1)**1.4)*1.25,0,0.9)+(1-groundish))
 x0,y0,w,h=cv2.boundingRect(corners); x0=max(x0,0); y0=max(y0,0)
 rgba=np.dstack([col,alpha*255]).astype(np.uint8)[y0:y0+h,x0:x0+w]
 cv2.imwrite('mountain-4x4-soft.png',rgba)
