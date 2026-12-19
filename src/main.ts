@@ -4820,12 +4820,6 @@ function lineUpKeys(event: KeyboardEvent): void {
 // The shortcut written on its button, on a computer (her, 16 Dec: "it would be nice if we saw the shortcuts somewhere").
 const keyHint = (letter: string) => `<kbd class="key-hint">${/Mac|iPhone|iPad/.test(navigator.platform) ? '\u2318' : 'Ctrl'} ${letter}</kbd>`;
 
-// The cursor in a player box, so typing starts at once.
-function focusPlayerSearch(key: string): void {
-  window.requestAnimationFrame(() =>
-    document.querySelector<HTMLInputElement>(`[data-player-search="${key}"] [data-player-search-input]`)?.focus());
-}
-
 function answerForPicked(): void {
   const player = playerSearchChoice(ANSWER_FOR_SEARCH);
   const state = askState;
