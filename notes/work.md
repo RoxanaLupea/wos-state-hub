@@ -3,8 +3,28 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: Hive map from WOS Nerds (18 Dec 22:05)
-- Resources (6,624, locked) and Training Lv. 2 saved; lakes (538) and mountains (1,929) wait on the counter + Next design and its database change. data/captures/wos-nerds-map.md.
+## Next: castle skins (her, 19 Dec 03:08), its own chat
+- She sends castle skin pictures: crop each (tools/images/cut-on-white.py), find its name, list it on notes/crops.md,
+  add it as PICTURES['castle-skin-<name>'] (map-objects.ts City.skin is ready for it).
+- Zoomed in, every castle above furnace level 30 (FC) shows the FC castle; only castles under level 30 keep the
+  plain castle we have now.
+
+## After that: mountains (her, 19 Dec 03:07), its own chat
+- 1,929 WOS Nerds mountains (data/captures/wos-nerds-map.md; sizes and coordinates given in the 18 Dec chat), drawn
+  once in their own layer over the territory, like lakes and resources (fixed-squares.ts / lake pictures).
+
+## Now: Hive map (19 Dec 01:05, on the preview)
+- Lakes: all 538 as shapes (supabase/map-lakes.sql), 30 locked; Water tool, Locked N/538, Find next (random). Mountains
+  not imported; she handles them.
+- State › Map and My alliance › Hive (one plan per alliance, supabase/map-plans.sql); Import (E) of our own banners/HQs/traps.
+- Zoom: castles + resources go at a 13 px tile, names shrink and go at 17 px. Forts show their holder Fri-Sun, then
+  the next planned phase.
+- Drawn once (no region rebuild): lakes one small picture each + a sharp one for lakes seen close; lakes under
+  territory, mountains over. Zoom steps ~0.13 s here (were up to 0.9 s). Resources built in as squares of pictures
+  (src/ui/fixed-squares.ts, sharp and light sets); 8,700 pieces on the map in all.
+- 19 Dec 03:10: territory draws only the version on screen; a change replaces only its own pieces (patchPage, PIECE).
+  A banner move is ~0.25 s here, mostly the browser repainting the one SVG. Tried: will-change per part (worse),
+  separate stacked SVG sheets (no gain here, 0.3 s): both taken out. To judge on her laptop.
 
 ## Now: hero database and joiner groups (18 Dec 18:40)
 - Goal (her): a picker. Pick 3 rally lead heroes (9 expedition skills, all at Lv. 5), then rank joiners by what their
@@ -16,7 +36,7 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   Aisha), all skills in order and the widgets, wording exact.
 - Step 2 started (18 Dec 18:55): data/captures/skill-labels.json sorts every expedition skill into a wording kind; the
   game labels for 30 skills she read (18 Dec 19:25, her ok) cover every kind; the other skills carry their kind's
-  label. Mia S2's game text differs from the wiki (Attack, not damage). Test plan: notes/hero-tests.md (18 Dec 19:40). Database (18 Dec 21:45, her yes; admins only): heroes, hero_skills, skill_groups, skill_effects, skill_tests, skill_test_skills, filled by tools/heroes/fill-skills.py. Admin › Skills on the preview (18 Dec 22:10): groups, confirmed or by label, and the tests. Next: step 3, check every WOS Nerds test (only those whose numbers hold go in, rejected ones with reason).
+  label. Mia S2's game text differs from the wiki (Attack, not damage). Test plan: notes/hero-tests.md (18 Dec 19:40). Database (18 Dec 21:45, her yes; admins only): heroes, hero_skills, skill_groups, skill_effects, skill_tests, skill_test_skills, filled by tools/heroes/fill-skills.py. Admin › Skills on the preview (19 Dec 02:40): categories with first skills only, confirmed (tested, or saying exactly what a tested one says) then suspected; rally leads = generations 11-12, their 2nd and 3rd skills apart below. Next: step 3, check every WOS Nerds test (only those whose numbers hold go in, rejected ones with reason).
 - Her tests: Claude Sheet "WOS rally tests" (claude.ai/artifact/XnttRNjR14x45N4WcSaTkh, Facility tests tab = clean runs).
 
 ## Now: Tyrant level 6 and predictions (18 Dec 13:55)
