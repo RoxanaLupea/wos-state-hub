@@ -359,3 +359,55 @@ line marked), 512 tall, saved as WebP in public/images/frostdragon-tyrant/. Not 
   so it was cut by flood-filling the white from the edges instead (outline kept). Originals: her-pictures/frostdragon-tyrant/.
 - items/triumph-of-tyrant.png: her clean picture on white (16 Dec 12:34), 256x256, cut by flood-filling the white and grey shadow from the edges (outline kept, the shadow line under the base removed). Original: her-pictures/frostdragon-tyrant/triumph-of-tyrant.jpg.
 - 18 Dec 15:16: public/images/results/championship-points.png: her Championship points picture (blue shield with a white flag), her upload 1000132695.jpg; cut-on-white.py, then the grey shadow under it removed; 502 x 471.
+
+# Castle skins (19 Dec 2026), not checked yet
+
+Her clean pictures, cut with tools/images/cut-on-white.py; on the preview branch in public/images/map/ (the FC castle) and
+public/images/map/castle-skin/. Names from the WOS Wiki's City Skins list (whiteoutsurvival.wiki/cosmetic), matched by
+the wiki's picture. Base measured with tools/images/measure-base.py. The 6 "unnamed" have no match on the wiki: they
+are in the repo but not usable by castles until they have a name.
+
+| # | File | Name | From |
+|---|---|---|---|
+| 1 | map/castle-fc.png | FC castle (the game's FC10 castle, used for every castle above furnace 30) | 1000131925.jpg |
+| 2 | map/castle-skin/dreamheart.png | Dreamheart | 1000131926.jpg |
+| 3 | map/castle-skin/unnamed-03.png | (name not found) | 1000131927.jpg |
+| 4 | map/castle-skin/knight-of-the-watch.png | Knight of the Watch | 1000131928.jpg |
+| 5 | map/castle-skin/cloud-fantasy.png | Cloud Fantasy | 1000131929.jpg |
+| 6 | map/castle-skin/sporehaven.png | Sporehaven | 1000131930.jpg |
+| 7 | map/castle-skin/treasure-stronghold.png | Treasure Stronghold | 1000131931.jpg |
+| 8 | map/castle-skin/dragon-invasion.png | Dragon Invasion | 1000131932.jpg |
+| 9 | map/castle-skin/snowy-bells.png | Snowy Bells | 1000131933.jpg |
+| 10 | map/castle-skin/dream-of-atlantis.png | Dream of Atlantis | 1000131934.jpg |
+| 11 | map/castle-skin/fantasy-circus.png | Fantasy Circus | 1000131935.jpg |
+| 12 | map/castle-skin/nightmare-mansion.png | Nightmare Mansion | 1000131937.jpg |
+| 13 | map/castle-skin/pyrois.png | Pyrois | 1000131944.jpg |
+| 14 | map/castle-skin/bountiful-banqueter.png | Bountiful Banqueter | 1000131945.jpg |
+| 15 | map/castle-skin/windmill-village.png | Windmill Village | 1000131946.jpg |
+| 16 | map/castle-skin/lost-city.png | Lost City | 1000131947.jpg |
+| 17 | map/castle-skin/forgetown.png | Forgetown | 1000131948.jpg |
+| 18 | map/castle-skin/arena-of-stars.png | Arena of Stars | 1000131949.jpg |
+| 19 | map/castle-skin/unnamed-19.png | (name not found) | 1000131950.jpg |
+| 20 | map/castle-skin/dragonhold.png | Dragonhold | 1000131951.jpg |
+| 21 | map/castle-skin/winter-watcher.png | Winter Watcher | 1000131952.jpg |
+| 22 | map/castle-skin/easter-egg-plant.png | Easter Egg-Plant | 1000132001.jpg |
+| 23 | map/castle-skin/emperor-penguin-slopes.png | Emperor Penguin Slopes | 1000132002.jpg |
+| 24 | map/castle-skin/abundance-farm.png | Abundance Farm | 1000132003.jpg |
+| 25 | map/castle-skin/helios-outpost.png | Helios Outpost | 1000132004.jpg |
+| 26 | map/castle-skin/phantom-waltz.png | Phantom Waltz | 1000132005.jpg |
+| 27 | map/castle-skin/gacha-rocket.png | Gacha Rocket | 1000132006.jpg |
+| 28 | map/castle-skin/fiery-melody.png | Fiery Melody | 1000132007.jpg |
+| 29 | map/castle-skin/unnamed-29.png | (name not found) | 1000132008.jpg |
+| 30 | map/castle-skin/bountiful-dream.png | Bountiful Dream | 1000132009.jpg |
+| 31 | map/castle-skin/leaping-koi.png | Leaping Koi | 1000132010.jpg |
+| 32 | map/castle-skin/unnamed-32.png | (name not found) | 1000132011.jpg |
+| 33 | map/castle-skin/spring-watcher.png | Spring Watcher | 1000132012.jpg |
+| 34 | map/castle-skin/unnamed-34.png | (name not found) | 1000132013.jpg |
+| 35 | map/castle-skin/unnamed-35.png | (name not found) | 1000132014.jpg |
+| 36 | map/castle-skin/nimbus-citadel.png | Nimbus Citadel | 1000132015.jpg |
+| 37 | map/castle-skin/dancing-lion.png | Dancing Lion | 1000132016.jpg |
+| 38 | map/castle-skin/snowman-rhapsody.png | Snowman Rhapsody | 1000132017.jpg |
+| 39 | map/castle-skin/celebratory-pudding.png | Celebratory Pudding | 1000132018.jpg |
+| 40 | map/castle-skin/frostflame-knight.png | Frostflame Knight (the fire side; the wiki picture is half ice, half fire) | 1000132019.jpg |
+
+Cut note: unnamed-35 (pumpkin DJ) keeps the lower part of its light beams, cut flat where her picture ends.
