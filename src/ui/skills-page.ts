@@ -8,11 +8,11 @@ import type { Row } from '../data/records.ts';
 
 const SKILL_TABLES = ['heroes', 'hero_skills', 'skill_groups', 'skill_effects'];
 
-// Heroes whose 2nd and 3rd skills count: those that can lead a rally, generations 10 to 12, and Mia (her, 18 Dec 22:58).
-// Everyone else only joins, so only their first skill counts.
-function canLead(hero: Row): boolean {
+// Heroes whose 2nd and 3rd skills count: the rally leads, generations 11 and 12 (her, 19 Dec 02:24). Their 2nd and 3rd
+// skills sit apart from the categories, which hold first skills only.
+function isRallyLead(hero: Row): boolean {
   const generation = Number(hero.generation);
-  return hero.name === 'Mia' || (generation >= 10 && generation <= 12);
+  return generation === 11 || generation === 12;
 }
 
 // The level-5 value of each level series in a skill's text ('5%/10%/15%/20%/25%' gives '25%'), in the order they appear.
@@ -25,7 +25,8 @@ function levelFiveValues(wording: string): string[] {
 class SkillEffect {
   constructor(readonly effect: Row, readonly skill: Row, readonly hero: Row) {}
 
-  get counts(): boolean { return this.skillNumber === 1 || canLead(this.hero); }
+  get isFirstSkill(): boolean { return this.skillNumber === 1; }
+  get isLeadSkill(): boolean { return !this.isFirstSkill && isRallyLead(this.hero); }
   // What the skill does: its level-5 value and what the wording says it does.
   get whatItDoes(): string {
     const value = levelFiveValues(this.wording)[Number(this.effect.position) - 1];
@@ -64,13 +65,13 @@ class SkillGroup {
     }
   }
   // A category with no joiner skill and no leader's skill in it has nothing to show.
-  get hasSkills(): boolean { return this.effects.some(effect => effect.counts); }
+  get hasSkills(): boolean { return this.effects.some(effect => effect.isFirstSkill); }
 
   // Each skill once, by hero then skill number.
   private listOf(isConfirmed: boolean): SkillEffect[] {
     const seen = new Set<string>();
     return this.effects
-      .filter(one => one.isConfirmed === isConfirmed && one.counts)
+      .filter(one => one.isConfirmed === isConfirmed && one.isFirstSkill)
       .sort((left, right) => String(left.hero.name).localeCompare(String(right.hero.name)) || left.skillNumber - right.skillNumber)
       .filter(one => !seen.has(String(one.skill.id)) && Boolean(seen.add(String(one.skill.id))));
   }
@@ -78,8 +79,7 @@ class SkillGroup {
   // The category: its name, what is confirmed, the confirmed heroes, then the suspected ones (her, 18 Dec 22:37).
   markup(): string {
     const entry = (one: SkillEffect) =>
-      `<li><span class="skill-hero">${escapeForPage(String(one.hero.name))}</span> ${escapeForPage(one.whatItDoes)}` +
-      (one.skillNumber > 1 ? ' <span class="skill-lead">when leading</span>' : '') + '</li>';
+      `<li><span class="skill-hero">${escapeForPage(String(one.hero.name))}</span> ${escapeForPage(one.whatItDoes)}</li>`;
     const list = (title: string, effects: SkillEffect[]) => effects.length
       ? `<div class="skill-list"><h3>${title}</h3><ul>${effects.map(entry).join('')}</ul></div>` : '';
     // An untested category shows only its suspected skills: no Confirmed list, no explanation.
@@ -112,7 +112,33 @@ export class SkillsPage {
     const confirmed = this.groups.filter(group => group.isConfirmed);
     const untested = this.groups.filter(group => !group.isConfirmed && group.hasSkills);
     return '<div class="work-page skills-page"><div class="skill-groups">' +
-      confirmed.concat(untested).map(group => group.markup()).join('') + '</div></div>';
+      confirmed.concat(untested).map(group => group.markup()).join('') + '</div>' + this.leadSkillsMarkup() + '</div>';
+  }
+
+  // The rally leads' 2nd and 3rd skills, apart from the categories: each hero, then each skill once, with every
+  // category its labels fall into.
+  private leadSkillsMarkup(): string {
+    const skills = new Map<string, { hero: Row; number: number; parts: string[] }>();
+    const entries = this.groups.flatMap(group => group.effects.filter(one => one.isLeadSkill).map(one => ({ group, one })))
+      .sort((left, right) => Number(left.one.effect.position) - Number(right.one.effect.position));
+    for (const { group, one } of entries) {
+      const skill = skills.get(String(one.skill.id)) ?? { hero: one.hero, number: one.skillNumber, parts: [] };
+      skill.parts.push(`<span class="skill-hero">${escapeForPage(group.name)}</span> ${escapeForPage(one.whatItDoes)}`);
+      skills.set(String(one.skill.id), skill);
+    }
+    const byHero = new Map<string, { hero: Row; lines: string[] }>();
+    const ordered = Array.from(skills.values()).sort((left, right) =>
+      Number(right.hero.generation) - Number(left.hero.generation) ||
+      String(left.hero.name).localeCompare(String(right.hero.name)) || left.number - right.number);
+    for (const skill of ordered) {
+      const hero = byHero.get(String(skill.hero.id)) ?? { hero: skill.hero, lines: [] };
+      hero.lines.push(`<li>Skill ${skill.number} · ${skill.parts.join(' + ')}</li>`);
+      byHero.set(String(skill.hero.id), hero);
+    }
+    const heroes = Array.from(byHero.values()).map(({ hero, lines }) =>
+      `<div class="skill-list"><h3>${escapeForPage(String(hero.name))} · generation ${escapeForPage(String(hero.generation))}</h3>` +
+      `<ul>${lines.join('')}</ul></div>`).join('');
+    return `<div class="skill-leads">${workSection('Rally lead skills', `<div class="skill-lead-heroes">${heroes}</div>`)}</div>`;
   }
 }
 
