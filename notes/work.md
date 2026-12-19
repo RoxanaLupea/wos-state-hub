@@ -24,8 +24,11 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Names (her yes 23:31): smaller, clearer blue, on a see-through bar; BT labels under their building, same bar.
 - Her see-through pictures (05:49 batch) replace cuts; never measure or cut her see-through pictures.
 
-## After that: mountains (her, 19 Dec 03:07), its own chat
-- 1,929 WOS Nerds mountains (data/captures/wos-nerds-map.md; sizes and coordinates given in the 18 Dec chat), drawn
+## Now: mountains (her, 19 Dec 03:07; started 20 Dec 00:35)
+- Next (her 00:39): a picture for each of the 6 sizes, from her new mountain shots, cut the lakes' way
+  (tools/images/lake-from-shots; detect.json, the red tile in each shot, was never saved: remake it on her shots).
+- 1,929 WOS Nerds mountains saved 20 Dec (data/captures/wos-nerds-mountains.json; six sizes in wos-nerds-map.md),
+  drawn
   once in their own layer over the territory, like lakes and resources (fixed-squares.ts / lake pictures).
 
 ## Now: Hive map (19 Dec 01:05, on the preview)
