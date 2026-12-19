@@ -43,9 +43,10 @@ export class SquareSet {
 
   constructor(readonly className: string, readonly size: number, readonly pixels: number) {}
 
-  // The pieces to draw, each put in every square its picture touches; new pieces start the squares over.
-  setPieces(key: string, all: SquarePiece[]): void {
-    if (key === this.piecesKey) return;
+  // The pieces to draw, each put in every square its picture touches; new pieces start the squares over. Says
+  // whether they were new, so the squares on the screen are asked for again.
+  setPieces(key: string, all: SquarePiece[]): boolean {
+    if (key === this.piecesKey) return false;
     this.piecesKey = key;
     this.pieces = new Map();
     for (const piece of all) {
@@ -59,6 +60,7 @@ export class SquareSet {
     }
     for (const one of Array.from(this.made.values())) URL.revokeObjectURL(one.href);
     this.made.clear(); this.asked.clear();
+    return true;
   }
 
   // The squares made so far, as the map's pictures.

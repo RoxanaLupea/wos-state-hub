@@ -521,7 +521,10 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
     .sort((a, b) => depthOf(a.object) - depthOf(b.object))
     .map(one => ({ file: imageUrl(one.object.shownPicture.file), ...one.object.pictureBox() }));
   const resourcesKey = `${resourcePieces.length}|${resourcePieces.reduce((sum, one) => sum + one.x * 7 + one.y, 0).toFixed(3)}`;
-  for (const set of RESOURCE_SQUARES) set.setPieces(resourcesKey, resourcePieces);
+  // New pieces (the first read after a refresh, too): the squares on the screen are asked for at once, not at the
+  // next move of the map.
+  const newPieces = RESOURCE_SQUARES.map(set => set.setPieces(resourcesKey, resourcePieces)).some(Boolean);
+  if (newPieces) setTimeout(() => { const map = mapOf(); if (map) askResourceSquares(map); });
   const resources = RESOURCE_SQUARES.map(set => set.markup()).join('');
   const pictures = [
     // water and mountains are drawn in their own layers and picked by their tile: nothing of theirs here
