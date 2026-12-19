@@ -135,15 +135,15 @@ export const PICTURES: Record<string, Picture> = {
   'castle-skin-frost-sphere-1': picture('castle-skin/frost-sphere-1', 0.519, 0.700, 1.000, 1.116, 0.597), // Frost Sphere I
   'castle-skin-frost-sphere-2': picture('castle-skin/frost-sphere-2', 0.497, 0.668, 1.000, 0.984, 0.649), // Frost Sphere II
   'castle-skin-frost-sphere-3': picture('castle-skin/frost-sphere-3', 0.494, 0.645, 1.000, 1.036, 0.700), // Frost Sphere III
-  'castle-skin-crystal-christmas-tree': picture('castle-skin/crystal-christmas-tree', 0.491, 0.814, 1.000, 1.459, 0.570), // Crystal Christmas Tree (WOS Wiki)
+  'castle-skin-crystal-christmas-tree': picture('castle-skin/crystal-christmas-tree', 0.493, 0.832, 1.000, 1.459, 0.603), // Crystal Christmas Tree (WOS Wiki)
   'castle-skin-deep-connection': picture('castle-skin/deep-connection', 0.510, 0.699, 1.000, 1.047, 0.627), // Deep Connection (WOS Wiki)
-  'castle-skin-sweet-memories': picture('castle-skin/sweet-memories', 0.510, 0.682, 1.000, 0.988, 0.632), // Sweet Memories (WOS Wiki)
+  'castle-skin-sweet-memories': picture('castle-skin/sweet-memories', 0.510, 0.682, 1.000, 0.988, 0.569), // Sweet Memories (WOS Wiki)
   'castle-skin-childrens-wonderland': picture('castle-skin/childrens-wonderland', 0.477, 0.715, 1.000, 1.326, 0.617), // Children's Wonderland (WOS Wiki)
-  'castle-skin-celestial-wonders': picture('castle-skin/celestial-wonders', 0.406, 0.697, 1.000, 1.008, 0.606), // Celestial Wonders (name from her game, 19 Dec)
+  'castle-skin-celestial-wonders': picture('castle-skin/celestial-wonders', 0.406, 0.697, 1.000, 1.008, 0.534), // Celestial Wonders (name from her game, 19 Dec)
   'castle-skin-world-duet': picture('castle-skin/world-duet', 0.523, 0.727, 1.000, 1.193, 0.584), // World Duet (name from her game, 19 Dec)
   'castle-skin-umbral-labyrinth': picture('castle-skin/umbral-labyrinth', 0.501, 0.715, 1.000, 1.024, 0.600), // Umbral Labyrinth (name from her game, 19 Dec)
   'castle-skin-icebear-saga': picture('castle-skin/icebear-saga', 0.502, 0.717, 1.000, 1.113, 0.664), // Icebear Saga (name from her game, 19 Dec)
-  'castle-skin-football-king': picture('castle-skin/football-king', 0.551, 0.754, 1.000, 1.076, 0.649), // Football King (name from her game, 19 Dec)
+  'castle-skin-football-king': picture('castle-skin/football-king', 0.551, 0.754, 1.000, 1.076, 0.552), // Football King (name from her game, 19 Dec)
   'castle-skin-mystic-waltz': picture('castle-skin/mystic-waltz', 0.481, 0.765, 1.000, 0.990, 0.789), // Mystic Waltz (name from her game, 19 Dec)
   'castle-skin-easter-egg-plant': picture('castle-skin/easter-egg-plant', 0.501, 0.723, 1.000, 0.918, 0.611), // Easter Egg-Plant
   'castle-skin-emperor-penguin-slopes': picture('castle-skin/emperor-penguin-slopes', 0.466, 0.705, 1.000, 1.191, 0.566), // Emperor Penguin Slopes

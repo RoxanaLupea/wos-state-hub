@@ -1,29 +1,51 @@
-# Same visual weight and the same resting point for every picture.
-# Size: the square root of its solid area (alpha over 160), matched to the default castle's, so a tall narrow skin
-# and a wide flat one carry the same weight. Place: its ground point is where 72% of its solid pixels lie above
-# (the same share as for the default castle at its ground row), horizontally the middle of its lower solid half.
-import re, json, sys
+"""Measures every castle and castle skin by what is seen, and writes their numbers into src/ui/map-objects.ts.
+
+Usage: python3 -I tools/images/measure-skins.py
+Size: each picture carries the same visual weight as the default castle (the square root of its solid area,
+alpha over 160). Rest: the point where the same share of its solid pixels lies above as for the default castle at
+its ground; across, the middle of its lower solid half. In PICTURES baseWidth is 1 and fit is the share of a 2x2
+spot the whole picture spans.
+IGNORE_ABOVE: parts of a picture above this share of its height that are not the castle (a shine, a glow on top),
+left out of the measuring. SCALE: a hand correction after looking at the Hive.
+"""
+import os, re
 import numpy as np
 from PIL import Image
-import os
-root = os.path.dirname(os.path.abspath(__file__)) + '/../../'
-src = open(root + 'src/ui/map-objects.ts').read()
-entries = dict(re.findall(r"'(castle-(?:other|fc|skin-[a-z0-9-]+))': picture\('([^']+)'", src))
-def stats(file, t=160):
-    a = np.array(Image.open(root + 'public/images/map/' + file + '.png').convert('RGBA'))[..., 3] > t
-    h, w = a.shape; ys, xs = np.nonzero(a)
-    return a, h, w, ys, xs
-# the default castle: where its ground row falls among its solid pixels
-a, h, w, ys, xs = stats(entries['castle-other'])
-ground_row = 0.791 * h          # its ground's middle (its widest row)
-share = (ys < ground_row).mean()
-out = {}
-for key, file in entries.items():
-    a, h, w, ys, xs = stats(file)
-    area = np.sqrt(len(ys)) / w                        # weight, as a part of the picture's width
-    gy = np.quantile(ys, share)
+
+ROOT = os.path.dirname(os.path.abspath(__file__)) + '/../../'
+OBJECTS = ROOT + 'src/ui/map-objects.ts'
+DEFAULT_SHARE = 0.51 / 0.922      # the default castle spans 51% of its spot's width / its solid width (her 05:46)
+IGNORE_ABOVE = {
+    'castle-skin-crystal-christmas-tree': 0.32,   # the snowflake and sparkles above the tree (her, 19 Dec 13:22)
+}
+SCALE = {
+    'castle-other': 1.15, 'castle-ally': 1.15,    # as big as the FC castle and the heart (her, 19 Dec 12:46)
+    # looked too big next to their neighbours on the Hive (19 Dec 13:16)
+    'castle-skin-football-king': 0.85, 'castle-skin-celestial-wonders': 0.88, 'castle-skin-sweet-memories': 0.9,
+}
+
+def solid(path, key):
+    alpha = np.array(Image.open(path).convert('RGBA'))[..., 3] > 160
+    h, w = alpha.shape
+    cut = int(IGNORE_ABOVE.get(key, 0) * h)
+    alpha[:cut] = False
+    ys, xs = np.nonzero(alpha)
+    return h, w, ys, xs
+
+source = open(OBJECTS).read()
+pictures = dict(re.findall(r"'(castle-(?:ally|other|fc|skin-[a-z0-9-]+))': picture\('([^']+)'", source))
+path = lambda file: ROOT + 'public/images/map/' + file + '.png'
+h, w, ys, xs = solid(path(pictures['castle-other']), 'castle-other')
+share = (ys < 0.791 * h).mean()                   # the default castle's ground row among its solid pixels
+target = np.sqrt(len(ys)) / w * DEFAULT_SHARE     # its weight, at its size
+for key, file in pictures.items():
+    h, w, ys, xs = solid(path(file), key)
+    weight = np.sqrt(len(ys)) / w
+    rest_y = np.quantile(ys, share)
     lower = xs[ys > np.quantile(ys, 0.5)]
-    gx = (np.percentile(lower, 2) + np.percentile(lower, 98)) / 2
-    out[key] = {'x': gx / w, 'y': gy / h, 'weight': area, 'hw': h / w}
-json.dump({'share': share, 'pictures': out}, open(sys.argv[1], 'w'), indent=0)
-print('share', share)
+    rest_x = (np.percentile(lower, 2) + np.percentile(lower, 98)) / 2
+    fit = target / weight * SCALE.get(key, 1)
+    numbers = f"{rest_x / w:.3f}, {rest_y / h:.3f}, 1.000, {h / w:.3f}, {fit:.3f}"
+    source = re.sub(r"('" + re.escape(key) + r"': picture\('" + re.escape(file) + r"', )[0-9., ]+\)", lambda m: m.group(1) + numbers + ')', source)
+    print(key, numbers)
+open(OBJECTS, 'w').write(source)
