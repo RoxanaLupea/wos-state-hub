@@ -4,7 +4,7 @@
 # 4 corners on it (top-right edge order as pos()).
 import cv2, numpy as np
 FADE=20; LIGHT_FADE=150
-def make(canvas, have, corners, out):
+def make(canvas, have, corners, out, light_ground=False):
     HH,WW=have.shape
     dia=np.zeros((HH,WW),np.uint8); cv2.fillPoly(dia,[corners.astype(np.int32)],255)
     dist=cv2.distanceTransform((dia==0).astype(np.uint8),cv2.DIST_L2,5)
@@ -18,7 +18,12 @@ def make(canvas, have, corners, out):
     ruins=((Lc<48)|((rbc>-3)&(sd>7))|(rbc>5)).astype(np.uint8)
     n,lab,st,_=cv2.connectedComponentsWithStats(cv2.morphologyEx(ruins,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8)),8)
     ruins=np.isin(lab,[i for i in range(1,n) if st[i,4]>=80]).astype(np.float32)
-    scorch=np.clip((86-Lc)/12,0,1)
+    if light_ground:   # snow ground (Tundra, Icefield): rock and its shadows are what is darker than the snow
+        base=np.percentile(Lc[dia>0],75)
+        scorch=np.clip((base-40-Lc)/14,0,1)
+        scorch=cv2.morphologyEx(scorch,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)))
+    else:              # the castle's dark ground: scorch is what is darker than the plain ground
+        scorch=np.clip((86-Lc)/12,0,1)
     solid=cv2.GaussianBlur(np.maximum(cv2.dilate(ruins,np.ones((5,5),np.uint8)),scorch),(0,0),3)
     plain=1-np.clip(solid,0,1)
     inside=cv2.distanceTransform((dia>0).astype(np.uint8),cv2.DIST_L2,5)

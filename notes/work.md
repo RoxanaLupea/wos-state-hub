@@ -34,7 +34,10 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   in tools/images/mountains/mountain_soft.py (make), mountain_5x5.py; on_map.py shows any size on the castle ground.
   Shown 01:10. Her 01:05: every mountain of one size uses the same picture, same way round (WOS Nerds agrees: each
   size always lies the same way). 4x4 and 5x5 APPROVED (her 01:06), kept in tools/images/mountains/approved/ (not on
-  the site; ask preview or live when they go on the map). Next (her 01:06 "we move on"): 6x6, 8x8, 4x6, 5x3 from her shots. Not in public/ yet.
+  the site; ask preview or live when they go on the map). Next (her 01:06 "we move on"): 6x6, 8x8, 4x6, 5x3 from her shots.
+- 5x3 (563:848, Tundra, her 5 shots 01:07; red tiles on two opposite corners: matches WOS Nerds): per pixel the least
+  red shot; the game orange territory line along its lower right edge taken out; on snow, rock (darker than the snow by
+  40+) stays solid. tools/images/mountains/mountain_5x3.py. Shown on our ice field, waiting on her verdict. Not in public/ yet.
 - 1,929 WOS Nerds mountains saved 20 Dec (data/captures/wos-nerds-mountains.json; six sizes in wos-nerds-map.md),
   drawn
   once in their own layer over the territory, like lakes and resources (fixed-squares.ts / lake pictures).
