@@ -112,6 +112,7 @@ export const PICTURES: Record<string, Picture> = {
   'castle-skin-ring-rumble': picture('castle-skin/ring-rumble', 0.500, 0.760, 0.980, 1.313, 0.588), // Ring Rumble (her game screenshot, 19 Dec 06:15)
   'castle-skin-miracle-wanderer': picture('castle-skin/miracle-wanderer', 0.500, 0.760, 0.980, 1.058, 0.588), // Miracle Wanderer (her game screenshot, 19 Dec 06:15)
   'castle-skin-unnamed-ship-furnace': picture('castle-skin/unnamed-ship-furnace', 0.500, 0.760, 0.980, 1.082, 0.588), // name to come (her 19 Dec 06:04)
+  'castle-skin-high-diver': picture('castle-skin/high-diver', 0.551, 0.748, 0.816, 0.994, 0.588), // High Diver (WOS Wiki, matched by picture; her picture 19 Dec 06:32)
   'castle-skin-dragon-invasion': picture('castle-skin/dragon-invasion', 0.500, 0.727, 1.000, 1.290, 0.588), // Dragon Invasion
   'castle-skin-snowy-bells': picture('castle-skin/snowy-bells', 0.499, 0.721, 0.993, 1.213, 0.588), // Snowy Bells
   'castle-skin-dream-of-atlantis': picture('castle-skin/dream-of-atlantis', 0.502, 0.652, 0.996, 1.018, 0.588), // Dream of Atlantis
