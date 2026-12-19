@@ -109,8 +109,8 @@ export const PICTURES: Record<string, Picture> = {
   'castle-skin-treasure-stronghold': picture('castle-skin/treasure-stronghold', 0.500, 0.655, 1.000, 0.930, 0.588), // Treasure Stronghold
   'castle-skin-golden-kingdom-ruins': picture('castle-skin/golden-kingdom-ruins', 0.500, 0.760, 0.980, 1.020, 0.588), // Golden Kingdom Ruins (her 1 Dec game screenshot)
   'castle-skin-unnamed-furnace-balloons': picture('castle-skin/unnamed-furnace-balloons', 0.500, 0.780, 0.960, 1.399, 0.588), // name to come (her 19 Dec 05:38)
-  'castle-skin-unnamed-boxing-ring': picture('castle-skin/unnamed-boxing-ring', 0.500, 0.760, 0.980, 1.313, 0.588), // name to come (the boxing ring with the 3)
-  'castle-skin-unnamed-submarine': picture('castle-skin/unnamed-submarine', 0.500, 0.760, 0.980, 1.058, 0.588), // name to come
+  'castle-skin-ring-rumble': picture('castle-skin/ring-rumble', 0.500, 0.760, 0.980, 1.313, 0.588), // Ring Rumble (her game screenshot, 19 Dec 06:15)
+  'castle-skin-miracle-wanderer': picture('castle-skin/miracle-wanderer', 0.500, 0.760, 0.980, 1.058, 0.588), // Miracle Wanderer (her game screenshot, 19 Dec 06:15)
   'castle-skin-unnamed-ship-furnace': picture('castle-skin/unnamed-ship-furnace', 0.500, 0.760, 0.980, 1.082, 0.588), // name to come (her 19 Dec 06:04)
   'castle-skin-dragon-invasion': picture('castle-skin/dragon-invasion', 0.500, 0.727, 1.000, 1.290, 0.588), // Dragon Invasion
   'castle-skin-snowy-bells': picture('castle-skin/snowy-bells', 0.499, 0.721, 0.993, 1.213, 0.588), // Snowy Bells
