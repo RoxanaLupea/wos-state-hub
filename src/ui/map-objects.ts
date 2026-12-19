@@ -118,6 +118,12 @@ export const PICTURES: Record<string, Picture> = {
   'castle-skin-arena-of-stars': picture('castle-skin/arena-of-stars', 0.509, 0.632, 0.979, 0.791, 0.3), // Arena of Stars
   'castle-skin-dragonhold': picture('castle-skin/dragonhold', 0.501, 0.783, 0.985, 1.493, 0.3), // Dragonhold
   'castle-skin-winter-watcher': picture('castle-skin/winter-watcher', 0.503, 0.701, 0.984, 1.166, 0.3), // Winter Watcher
+  'castle-skin-celestial-wonders': picture('castle-skin/celestial-wonders', 0.524, 0.369, 0.937, 1.012, 0.3), // Celestial Wonders (name from her game, 19 Dec)
+  'castle-skin-world-duet': picture('castle-skin/world-duet', 0.501, 0.445, 0.984, 1.161, 0.3), // World Duet (name from her game, 19 Dec)
+  'castle-skin-umbral-labyrinth': picture('castle-skin/umbral-labyrinth', 0.500, 0.675, 0.984, 0.979, 0.3), // Umbral Labyrinth (name from her game, 19 Dec)
+  'castle-skin-icebear-saga': picture('castle-skin/icebear-saga', 0.501, 0.688, 0.946, 1.106, 0.3), // Icebear Saga (name from her game, 19 Dec)
+  'castle-skin-football-king': picture('castle-skin/football-king', 0.479, 0.527, 0.954, 1.060, 0.3), // Football King (name from her game, 19 Dec)
+  'castle-skin-mystic-waltz': picture('castle-skin/mystic-waltz', 0.516, 0.348, 0.902, 0.953, 0.3), // Mystic Waltz (name from her game, 19 Dec)
   'castle-skin-easter-egg-plant': picture('castle-skin/easter-egg-plant', 0.507, 0.459, 0.979, 0.816, 0.3), // Easter Egg-Plant
   'castle-skin-emperor-penguin-slopes': picture('castle-skin/emperor-penguin-slopes', 0.501, 0.482, 0.988, 1.208, 0.3), // Emperor Penguin Slopes
   'castle-skin-abundance-farm': picture('castle-skin/abundance-farm', 0.498, 0.646, 0.992, 1.036, 0.3), // Abundance Farm
