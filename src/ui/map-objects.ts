@@ -118,6 +118,11 @@ export const PICTURES: Record<string, Picture> = {
   'castle-skin-arena-of-stars': picture('castle-skin/arena-of-stars', 0.509, 0.632, 0.979, 0.791, 0.3), // Arena of Stars
   'castle-skin-dragonhold': picture('castle-skin/dragonhold', 0.501, 0.783, 0.985, 1.493, 0.3), // Dragonhold
   'castle-skin-winter-watcher': picture('castle-skin/winter-watcher', 0.503, 0.701, 0.984, 1.166, 0.3), // Winter Watcher
+  // Frost Sphere I-III (her see-through pictures, 19 Dec 04:49): base = the light ring's widest row; I about a castle's
+  // size, II and III slightly bigger (her 04:58), the globe 4% bigger each step.
+  'castle-skin-frost-sphere-1': picture('castle-skin/frost-sphere-1', 0.519, 0.658, 0.834, 1.116, 0.253), // Frost Sphere I
+  'castle-skin-frost-sphere-2': picture('castle-skin/frost-sphere-2', 0.498, 0.659, 0.753, 0.984, 0.277), // Frost Sphere II
+  'castle-skin-frost-sphere-3': picture('castle-skin/frost-sphere-3', 0.469, 0.730, 0.723, 1.036, 0.299), // Frost Sphere III
   'castle-skin-crystal-christmas-tree': picture('castle-skin/crystal-christmas-tree', 0.487, 0.766, 0.969, 1.459, 0.3), // Crystal Christmas Tree (WOS Wiki)
   'castle-skin-deep-connection': picture('castle-skin/deep-connection', 0.499, 0.646, 0.990, 1.047, 0.3), // Deep Connection (WOS Wiki)
   'castle-skin-sweet-memories': picture('castle-skin/sweet-memories', 0.500, 0.626, 0.988, 0.988, 0.3), // Sweet Memories (WOS Wiki)
@@ -610,6 +615,8 @@ export class City extends AreaObject {
   }
   // Its skin when it has one; else above furnace level 30 the FC castle; else the plain castle (her, 19 Dec 03:08-03:14).
   override get shownPicture(): Picture {
+    if (this.skin === 'plain') return this.picture;
+    if (this.skin === 'fc') return PICTURES['castle-fc'];
     const skin = this.skin && PICTURES[`castle-skin-${this.skin}`];
     if (skin) return skin;
     return this.furnace !== null && this.furnace > FC_FROM ? PICTURES['castle-fc'] : this.picture;

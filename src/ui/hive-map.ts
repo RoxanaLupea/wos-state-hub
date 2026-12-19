@@ -12,7 +12,7 @@ import { CANCEL_ICON, REMOVE_ICON, SAVE_ICON } from './data-table.ts';
 import { LOCK_ICON } from './lock-icon.ts';
 import { type Alliance, allianceGroups } from '../data/alliances.ts';
 import { LakeCracks, type LakePiecePlace } from './lake-cracks.ts';
-import { type MapObject, type State, type Tile, type LakeOption, TILE_WIDTH, LakeShape, LakePieceSet, Block, PICTURES, NO_PICTURE, Building, lockMarkup, AreaLook, startLookIds, withOwnLookIds, Territory, NoPorting, City, MapGrid, Mark,
+import { type MapObject, type Picture, type State, type Tile, type LakeOption, TILE_WIDTH, LakeShape, LakePieceSet, Block, PICTURES, NO_PICTURE, Building, lockMarkup, AreaLook, startLookIds, withOwnLookIds, Territory, NoPorting, City, MapGrid, Mark,
   MARK_STYLES, NOT_NEEDED_STYLE, zoneOf } from './map-objects.ts';
 
 // How wide a tile is on the screen when the map opens, CSS pixels (her screenshot, 16 Dec 14:02).
@@ -22,7 +22,7 @@ import { type Corner, readLakeCorners, addLakeCorners, removeLakeCorners } from 
 import { readLakePieces, saveLakePieces, removeLakePiece } from '../data/lake-pieces.ts';
 import { type PlacedElement, type MapSelection, shareMapSelections, watchMapElements, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt, setMapElementsLocked, askToUnlock, lockShape, unlockShape, setShapeLocked, importMapItems } from '../data/map-elements.ts';
 
-export interface MapCity { id: string; name: string; tag: string; x: number; y: number; furnace: number | null }
+export interface MapCity { id: string; name: string; tag: string; x: number; y: number; furnace: number | null; skin?: string }
 
 const SIDE = 1200;
 const HALF_WIDTH = TILE_WIDTH / 2, HALF_HEIGHT = 0.5;
@@ -205,6 +205,10 @@ export interface HiveHooks {
   // Map keepers lock and unlock; admins are never stopped by a lock (supabase/map-locks.sql).
   isMapKeeper?: boolean;
   isAdmin?: boolean;
+  // The viewer's own game accounts (in-game ids): each player sets the skin of their own castles (her, 19 Dec 03:36).
+  ownPlayerIds?: string[];
+  // Saving a castle's skin ('' for none); without it a pick lasts until the page reloads.
+  saveSkin?: (playerId: string, skin: string) => Promise<void>;
   // The alliance whose plan this is (My alliance › Hive); none on State › Map.
   planOf?: string;
   // Who holds each fort now, by its code (F1-F12, SH1-SH4), from the forts planning (main.ts fortHoldersNow).
@@ -424,6 +428,7 @@ function buildObjects(items: PlacedElement[], cities: MapCity[]) {
   const placedObjects = ordered.map((one, index) => ({ id: one.id, item: one, object: objectFor(one.kind, one.x, one.y, one.allianceId, index, one.kind.split(':')[1], one.locked) }));
   const cityObjects = cities.map(city => ({ id: city.id, city,
     object: new City(city.id, city.name, city.x, city.y, city.tag, PICTURES[allies.has(city.tag) ? 'castle-ally' : 'castle-other'], city.furnace) }));
+  for (const one of cityObjects) one.object.skin = skinOf(one.city);
   // An alliance's bear traps are BT1 and BT2 in the order they were placed (her, 16 Dec 01:27).
   const traps = new Map<string, number>();
   for (const one of placedObjects) if (one.object instanceof Building && one.object.kind === 'bear-trap') {
@@ -435,6 +440,9 @@ function buildObjects(items: PlacedElement[], cities: MapCity[]) {
   return { placedObjects, cityObjects, grid: new MapGrid(placedObjects.map(one => one.object)) };
 }
 let keptCities: MapCity[] | null = null;
+// Skins picked in this visit, by player id: shown at once, before (or without) saving.
+const pickedSkins = new Map<string, string>();
+const skinOf = (city: MapCity) => pickedSkins.get(city.id) ?? city.skin ?? '';
 // The part of the map drawn: since 19 Dec 00:45 the whole map, once (region stays null); what a zoom does not show is
 // hidden by the map's classes (castles-gone, names-gone), never drawn again.
 interface Region { x0: number; y0: number; x1: number; y1: number; castlesGone: boolean; key: string }
@@ -449,7 +457,7 @@ function nearRegion(x: number, y: number, size: number, room = 16): boolean {
 function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
   // what the objects are built from: every placed item, the cities, the alliances and their tags
   const key = items.map(one => `${one.id}|${one.kind}|${one.x}|${one.y}|${one.allianceId}|${one.createdAt}|${one.locked}`).join(';') +
-    `#${JSON.stringify(hooks?.fortHolders ?? {})}#${cities.length}#${(hooks?.allyTags ?? []).join(',')}#${(hooks?.alliances ?? []).map(one => one.id + one.tag).join(',')}`;
+    `#${JSON.stringify(hooks?.fortHolders ?? {})}#${cities.length}#${Array.from(pickedSkins.entries()).join(',')}#${(hooks?.allyTags ?? []).join(',')}#${(hooks?.alliances ?? []).map(one => one.id + one.tag).join(',')}`;
   if (!kept || kept.key !== key || keptCities !== cities || !keptObjects) {
     keptObjects = buildObjects(items, cities);
     keptCities = cities;
@@ -1000,6 +1008,33 @@ function pickOption(option: PlaceOption, focusX = false): void {
   if (focusX) window.setTimeout(() => document.querySelector<HTMLInputElement>('.hive-page .hm-place-x')?.focus(), 30);
 }
 
+// Castle skins: a second column beside the tools, two pictures a row, for the selected castle (her, 19 Dec 04:05,
+// 05:05). Each picture keeps its size on the map next to the others (her 05:10: the plain castle no bigger than it is).
+// The plain castle and the FC castle first, then the Frost Spheres, then the rest by name; the castle's own is lit.
+const SKIN_BOX = 40;   // one button, as the tools' 2.5rem
+function skinChoices(): { skin: string; picture: Picture; name: string }[] {
+  const named = Object.keys(PICTURES).filter(key => key.startsWith('castle-skin-')).map(key => key.slice('castle-skin-'.length));
+  const spheres = named.filter(one => one.startsWith('frost-sphere-')).sort();
+  const rest = named.filter(one => !spheres.includes(one)).sort();
+  const words = (slug: string) => slug.split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' ').replace(/ (I+|\d)$/, (_all, n) => ' ' + (/\d/.test(n) ? 'I'.repeat(Number(n)) : n));
+  return [{ skin: 'plain', picture: PICTURES['castle-other'], name: 'Castle' }, { skin: 'fc', picture: PICTURES['castle-fc'], name: 'FC castle' },
+    ...[...spheres, ...rest].map(skin => ({ skin, picture: PICTURES[`castle-skin-${skin}`], name: words(skin) }))];
+}
+// A picture's width on the map, in tiles of its 2x2: its base covers fit of the tiles, the base is baseWidth of it.
+const mapWidth = (picture: Picture) => picture.fit / picture.baseWidth;
+function skinsMarkup(): string {
+  const city = selectedCity ? keptObjects?.cityObjects.find(one => one.id === selectedCity) : undefined;
+  if (!city || !hooks) return '';
+  if (!(hooks.isAdmin || hooks.isMapKeeper || (hooks.ownPlayerIds ?? []).includes(city.id))) return '';
+  const choices = skinChoices();
+  const scale = Math.min(...choices.map(one => (SKIN_BOX - 4) / Math.max(mapWidth(one.picture), mapWidth(one.picture) * one.picture.heightToWidth)));
+  const now = city.object.skin;
+  return '<div class="hm-skins" aria-label="Castle skin">' + choices.map(one => {
+    const width = mapWidth(one.picture) * scale;
+    return `<button type="button" class="hm-skin${one.skin === now ? ' open' : ''}" data-hm-action="skin" data-hm-skin="${one.skin}" title="${escapeForPage(one.name)}" aria-label="${escapeForPage(one.name)}">` +
+      `<img src="${imageUrl(one.picture.file)}" alt="" style="width:${width.toFixed(1)}px"></button>`;
+  }).join('') + '</div>';
+}
 // Down the side: the arrow and the hand, a line, then the tools that place.
 function railMarkup(): string {
   const shown = tools().filter(one => one.shown());
@@ -1920,6 +1955,16 @@ function watchClicks(): void {
       redraw();
       return;
     }
+    if (action === 'skin') {
+      const skin = target.closest<HTMLElement>('[data-hm-skin]')?.dataset.hmSkin ?? '';
+      const city = shownCities.find(one => one.id === selectedCity);
+      if (!city) return;
+      const chosen = skinOf(city) === skin ? '' : skin;     // the lit one again: back to none
+      pickedSkins.set(city.id, chosen);
+      redraw();
+      if (hooks?.saveSkin) void hooks.saveSkin(city.id, chosen).catch(() => { problem = 'The skin was not saved.'; redraw(); });
+      return;
+    }
     if (action === 'territory' || action === 'squares') {
       try { window.localStorage.setItem(SQUARES_KEY, action === 'squares' ? 'yes' : 'no'); } catch { /* this view only */ }
       document.querySelector('.hive-page')?.classList.toggle('squares-view', action === 'squares');
@@ -2201,17 +2246,17 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   const active = claims(chosen?.kind) || claims(placed?.find(one => one.id === selectedId)?.kind) || !!pickingFor;
   built = { page: `work-page hive-page${chosen ? ' placing' : ''}${squaresShown() ? ' squares-view' : ''}${active ? ' territory-active' : ''}`,
     card: `${handActive() ? 'hm-card hand' : 'hm-card'}${toolbarsHidden ? ' tools-hidden' : ''}`,
-    strip: stripMarkup(), rail: railMarkup(), bar: objectBarMarkup(), shortcuts: shortcutsMarkup(), parts: builtParts };
+    strip: stripMarkup(), rail: railMarkup(), bar: objectBarMarkup(), shortcuts: shortcutsMarkup(), skins: skinsMarkup(), parts: builtParts };
   // drawn by the whole page: this is what will be shown
   if (!patching) shown = built;
   return `<div class="${built.page}"><div class="${built.card}">` +
-    `${built.strip}${built.rail}<div class="hm-window">${map}</div>${built.bar}${built.shortcuts}<div class="hm-readout" aria-live="off"></div></div></div>`;
+    `${built.strip}${built.rail}<div class="hm-window">${map}${built.skins}</div>${built.bar}${built.shortcuts}<div class="hm-readout" aria-live="off"></div></div></div>`;
 }
 
 // What the map's page was last built of, so a change draws again only what changed (her, 18 Dec 03:47: "is it really
 // efficient?"; a tap rebuilt all of the map's 16,000 shapes, about 370 ms). Each layer of the map sits in its own
 // group; a tap builds the page's parts again and puts in only those that differ from what is shown.
-interface BuiltPage { page: string; card: string; strip: string; rail: string; bar: string; shortcuts: string; parts: string[]; }
+interface BuiltPage { page: string; card: string; strip: string; rail: string; bar: string; shortcuts: string; skins: string; parts: string[]; }
 let built: BuiltPage | null = null;
 let shown: BuiltPage | null = null;
 let builtParts: string[] = [];
@@ -2278,6 +2323,7 @@ function patchPage(): boolean {
   swap('.hm-rail', shown.rail, fresh.rail, frame);
   swap('.hm-object-bar', shown.bar, fresh.bar, card.querySelector('.hm-shortcuts') ?? card.querySelector('.hm-readout'));
   swap('.hm-shortcuts', shown.shortcuts, fresh.shortcuts, card.querySelector('.hm-readout'));
+  swap('.hm-skins', shown.skins, fresh.skins, null);
   shown = fresh;
   return true;
 }

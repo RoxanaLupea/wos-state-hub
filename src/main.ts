@@ -2655,6 +2655,7 @@ function workingPageMarkup(openPage: string, subPage: string): string {
       .map(one => ({ id: one.id, tag: one.tag }));
     return hiveMapPage(mapCities, ourTag, colourOf, { stateNumber: Number(STATE_NUMBER), redraw: draw, canPlace, allianceColour, allyTags, alliances: familyFirst,
       isOwner: isOwner(person), isMapKeeper: isMapKeeper(person), isAdmin: isAdmin(person),
+      ownPlayerIds: (rowsOf('game_accounts') ?? []).filter(one => one.owner_id === person?.userId && one.in_game_id).map(one => String(one.in_game_id)),
       viewer: person ? { id: person.userId, name: (() => { const main = myGameAccounts().find(one => one.kind === 'main'); return main ? barAccountOf(main).name : person.loginName; })() } : undefined,
       pickList: ordered,
       planOf: key === 'alliance|hive' ? viewedAllianceId() ?? undefined : undefined,
