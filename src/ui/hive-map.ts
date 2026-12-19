@@ -1032,13 +1032,27 @@ function pickOption(option: PlaceOption, focusX = false): void {
 // 05:05). Each picture keeps its size on the map next to the others (her 05:10: the plain castle no bigger than it is).
 // The plain castle and the FC castle first, then the Frost Spheres, then the rest by name; the castle's own is lit.
 const SKIN_BOX = 40;   // one button, as the tools' 2.5rem
+const SKIN_PAIRS: [string, string][] = [['deep-connection', 'sweet-memories']];
 function skinChoices(): { skin: string; picture: Picture; name: string }[] {
   const named = Object.keys(PICTURES).filter(key => key.startsWith('castle-skin-')).map(key => key.slice('castle-skin-'.length));
   const spheres = named.filter(one => one.startsWith('frost-sphere-')).sort();
   const rest = named.filter(one => !spheres.includes(one)).sort();
   const words = (slug: string) => slug.split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' ').replace(/ (I+|\d)$/, (_all, n) => ' ' + (/\d/.test(n) ? 'I'.repeat(Number(n)) : n));
-  return [{ skin: 'plain', picture: PICTURES['castle-other'], name: 'Castle' }, { skin: 'fc', picture: PICTURES['castle-fc'], name: 'FC castle' },
+  const list = [{ skin: 'plain', picture: PICTURES['castle-other'], name: 'Castle' }, { skin: 'fc', picture: PICTURES['castle-fc'], name: 'FC castle' },
     ...[...spheres, ...rest].map(skin => ({ skin, picture: PICTURES[`castle-skin-${skin}`], name: words(skin) }))];
+  // Skins that go together sit side by side in one row, left and right (her, 19 Dec 06:02: the blue box and the
+  // pink box)
+  for (const [left, right] of SKIN_PAIRS) {
+    const second = list.findIndex(one => one.skin === right);
+    if (second < 0) continue;
+    const [moved] = list.splice(second, 1);
+    let first = list.findIndex(one => one.skin === left);
+    if (first < 0) { list.splice(second, 0, moved); continue; }
+    // the pair starts a row: the one before it moves after it
+    if (first % 2 === 1) { const [before] = list.splice(first - 1, 1); first -= 1; list.splice(first + 1, 0, before); }
+    list.splice(first + 1, 0, moved);
+  }
+  return list;
 }
 // A picture's width on the map, in tiles of its 2x2: its base covers fit of the tiles, the base is baseWidth of it.
 const mapWidth = (picture: Picture) => picture.fit / picture.baseWidth;
