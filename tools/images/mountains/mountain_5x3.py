@@ -1,6 +1,7 @@
 # The 5x3 mountain cut along her own outline (her drawing on shot 5, 01:20), from the joined shots 1-4.
 # Real colours, the edge softened by 1.5 px only.
 import cv2, numpy as np
+SNOW_SEE=0.3
 U='/mnt/user-data/uploads/'
 F=['e784d5ad','90252767','e287af6b','d6fa25de']
 I=np.stack([cv2.imread(U+f+'-image.png')[:2340,:1080] for f in F]).astype(np.float32)
@@ -17,6 +18,7 @@ snow=cv2.GaussianBlur(np.clip((Lm-172)/14,0,1),(0,0),1.5)[...,None]   # only tru
 gain=np.array([246/214,215/189,210/182],np.float32)
 canvas=np.clip(canvas*(1-snow)+canvas*gain*snow,0,255)
 alpha=cv2.GaussianBlur(inside.astype(np.float32),(0,0),1.5)
+alpha=alpha*(1-SNOW_SEE*snow[...,0])   # the white snow a little see-through, so our ground blends in (her, 01:23)
 x0,y0,w,h=cv2.boundingRect(cor.astype(np.int32)); x0-=20; y0-=20; w+=40; h+=40
 x1,y1,w1,h1=cv2.boundingRect(inside); x0=min(x0,x1-4); y0=min(y0,y1-4); w=max(x0+w,x1+w1+4)-x0; h=max(y0+h,y1+h1+4)-y0
 rgba=np.dstack([canvas,alpha]).astype(np.uint8)[y0:y0+h,x0:x0+w]
