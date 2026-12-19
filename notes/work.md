@@ -14,8 +14,13 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   (supabase/castle-skins.sql), one row a player; picking the shown skin again clears it.
 - Names: at most 16 letters, never wider than two tiles, so they never overlap (her 05:16).
 - Resources after a refresh: asked for as soon as they are read (they waited for the next move, her 05:28).
-- Waits on her: how big castles should be next to a mill; resources kept in the site (file, or finished pictures).
-- Names still missing: boxing ring (unnamed-41), beaver, submarine.
+- Sizes and places (her okay 19 Dec 23:24): every castle and skin measured on what is seen, same weight as the
+  default castle, same resting point: tools/images/measure-skins.py writes them (IGNORE_ABOVE, SCALE for hand fixes).
+- Column: big picture under the pointer (phone: hold a second); stays from castle to castle; any site role sets skins.
+- Next, asked by her: live map updates for every change (not only lakes); phone: taller map, full screen right
+  corner with the other three before it, no arrow and hand.
+- Shown, waiting on her: names smaller on a see-through bar (mockup in workspace only, not pushed).
+- Waits on her: a better cut of Cloud Fantasy (the kitty); names of the furnace with balloons and the ship furnace.
 - Her see-through pictures (05:49 batch) replace cuts; never measure or cut her see-through pictures.
 
 ## After that: mountains (her, 19 Dec 03:07), its own chat
