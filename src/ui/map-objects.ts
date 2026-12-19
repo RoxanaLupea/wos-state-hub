@@ -119,9 +119,9 @@ export const PICTURES: Record<string, Picture> = {
   'castle-skin-dragonhold': picture('castle-skin/dragonhold', 0.501, 0.783, 0.985, 1.493, 0.3), // Dragonhold
   'castle-skin-winter-watcher': picture('castle-skin/winter-watcher', 0.503, 0.701, 0.984, 1.166, 0.3), // Winter Watcher
   'castle-skin-crystal-christmas-tree': picture('castle-skin/crystal-christmas-tree', 0.487, 0.766, 0.969, 1.459, 0.3), // Crystal Christmas Tree (WOS Wiki)
-  'castle-skin-deep-connection': picture('castle-skin/deep-connection', 0.503, 0.652, 0.990, 1.053, 0.3), // Deep Connection (WOS Wiki)
-  'castle-skin-sweet-memories': picture('castle-skin/sweet-memories', 0.503, 0.633, 0.990, 0.990, 0.3), // Sweet Memories (WOS Wiki)
-  'castle-skin-childrens-wonderland': picture('castle-skin/childrens-wonderland', 0.498, 0.594, 0.996, 1.118, 0.3), // Children's Wonderland (WOS Wiki)
+  'castle-skin-deep-connection': picture('castle-skin/deep-connection', 0.499, 0.646, 0.990, 1.047, 0.3), // Deep Connection (WOS Wiki)
+  'castle-skin-sweet-memories': picture('castle-skin/sweet-memories', 0.500, 0.626, 0.988, 0.988, 0.3), // Sweet Memories (WOS Wiki)
+  'castle-skin-childrens-wonderland': picture('castle-skin/childrens-wonderland', 0.490, 0.658, 0.979, 1.326, 0.3), // Children's Wonderland (WOS Wiki)
   'castle-skin-celestial-wonders': picture('castle-skin/celestial-wonders', 0.524, 0.369, 0.937, 1.012, 0.3), // Celestial Wonders (name from her game, 19 Dec)
   'castle-skin-world-duet': picture('castle-skin/world-duet', 0.501, 0.445, 0.984, 1.161, 0.3), // World Duet (name from her game, 19 Dec)
   'castle-skin-umbral-labyrinth': picture('castle-skin/umbral-labyrinth', 0.500, 0.675, 0.984, 0.979, 0.3), // Umbral Labyrinth (name from her game, 19 Dec)
