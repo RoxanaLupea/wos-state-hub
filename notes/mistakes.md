@@ -263,3 +263,4 @@ Mistakes: 50
 - 18 Dec 22:58: Admin › Skills listed every hero's 2nd and 3rd skill and the skill names; she only needs what each skill does, joiner skills, and 2nd/3rd only for heroes that can lead rallies. The 1-3 numbers were not explained.
 - 18 Dec 23:05: called the blue tile in the lake mock-up a hover mark without checking; it was the tile chosen by typing X and Y, which the preview always marks blue, even on water.
 - 18 Dec 23:35: asked her again to approve the lake import she had already approved; the database tool's own confirmation timed out and was not hers to repeat.
+- 19 Dec 02:31: Skills page split the Damage category across two columns; a category must stay whole and move to the next column. Also sent the same page twice (monitor and laptop): send one picture.
