@@ -176,9 +176,11 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // registered alliances, and the timeline says where level 6 was reached, with what it gives, in line with "Open".
   const levelSix: string[] = (map?.levelSix ?? []).filter(row => row.reached).map(row => row.tag);
   const stillOpening = playing.filter(tag => !levelSix.includes(tag));
-  const chests = playing.length && !stillOpening.length ? '' : `<div class="ts-chestline"><img src="${BASE}images/items/chief-chest.png" alt=""><span>Open <b class="ts-chest-word">CHIEF CHESTS</b> only in ${stillOpening.length ? stillOpening.join(' or ') : joinWords}.</span></div>`;
-  const levelSixWords = levelSix.length ? `<div class="ts-level-now ts-level-six"><strong>Level 6 reached in ${levelSix.join(' and ')}</strong>` +
-    `<div class="ts-level-buffs">${bonus('healing-speed', LEVEL_TOTALS[5][0])}${bonus('healing-cost', LEVEL_TOTALS[5][1])}</div></div>` : '';
+  // Every alliance at level 6 (her, 19 Dec 23:23): the chest line stays and says so, in the line's own white.
+  const allReached = playing.length > 0 && !stillOpening.length;
+  const chests = allReached ? `<div class="ts-chestline"><img src="${BASE}images/items/chief-chest.png" alt=""><span>Level 6 reached in ${levelSix.join(' and ')}.</span></div>` : `<div class="ts-chestline"><img src="${BASE}images/items/chief-chest.png" alt=""><span>Open <b class="ts-chest-word">CHIEF CHESTS</b> only in ${stillOpening.length ? stillOpening.join(' or ') : joinWords}.</span></div>`;
+  const levelSixWords = !levelSix.length ? '' : `<div class="ts-level-now ts-level-six">${allReached ? '' : `<strong>Level 6 reached in ${levelSix.join(' and ')}</strong>`}` +
+    `<div class="ts-level-buffs">${bonus('healing-speed', LEVEL_TOTALS[5][0])}${bonus('healing-cost', LEVEL_TOTALS[5][1])}</div></div>`;
   // Predictions: one line in both phases before the battle (her, 18 Dec 13:41); what they are is on Info.
   const predictionsLine = `<div class="ts-chestline ts-predline"><img src="${BASE}images/items/dragon-mark.png" alt=""><span><b class="ts-chest-word">PREDICTIONS</b> are open.</span></div>`;
   // Where level 6 was reached (dispatch or Eve of battle), set with the level by the planners; a sample until it can be saved.
@@ -340,15 +342,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // One timeline, the battle on it like every phase (her, 12 Dec 07:29: no battle-day view of its own).
   // Settings on the Timeline's line, at its right (her, 18 Dec 13:39), for the registered alliances' R4s and R5s: a
   // "Level 6 reached" tick per alliance, each ticked only by its own R4s and R5s (and admins).
-  const sixRows = map?.levelSix ?? [];
-  const tickMark = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const settings = sixRows.some(row => row.mayTick)
-    ? `<span class="ts-gear-at"><button type="button" class="ts-action ts-gear" data-ts-six="open" aria-expanded="${Boolean(map?.levelSixOpen)}">${GEAR}<span>Settings</span></button>` +
-      (map?.levelSixOpen ? '<div class="ts-six-panel"><div class="ts-step-word">Level 6 reached</div><div class="ts-six-ticks">' +
-        sixRows.map(row => `<button type="button" role="checkbox" aria-checked="${Boolean(row.reached)}" class="filter-check"` +
-          `${row.mayTick ? ` data-ts-six="tick|${row.rosterId}|${row.reached ? 'no' : 'yes'}"` : ' disabled'}><span class="check-box">${tickMark}</span>${escapeText(row.tag)}</button>`).join('') +
-        '</div></div>' : '') + '</span>'
-    : '';
+  const settings = tyrantSettingsGear(map?.levelSix ?? [], Boolean(map?.levelSixOpen));
   const head = `<div class="ts-colhead ts-timeline-head${settings ? ' ts-has-gear' : ''}"><span class="ts-head-word">Timeline</span>${settings}</div>`;
   const schedule = `<div class="ts-col ts-schedule">${slider || head}${before}</div>`;
   const POINTS_LIST = '<details class="ts-part ts-points"><summary><span class="ts-part-name">How to get points' + chevron + '</span></summary>' +
@@ -387,7 +381,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // The game's own explanation (Help Center, "What is Champions' Eve?"); what the levels give sits on the levels.
   const champions = card('Champions’ Eve',
     // CHIEF CHESTS and the alliances in capitals in the event's colour, as on the timeline (her, 18 Dec 14:31).
-    (playing.length && !stillOpening.length ? '' : `<div class="ts-key">Open your <b class="ts-chest-word">CHIEF CHESTS</b> only in ${stillOpening.length
+    (allReached ? `<div class="ts-key">Level 6 reached in ${levelSix.map(escapeText).join(' and ')}.</div>` : `<div class="ts-key">Open your <b class="ts-chest-word">CHIEF CHESTS</b> only in ${stillOpening.length
       ? stillOpening.map(tag => `<b class="ts-chest-word">${escapeText(tag)}</b>`).join(' or ') : joinWords}.` +
       // Where level 6 was reached, in the same line and without its bonuses, already on the card (her, 18 Dec 14:38-14:40).
       (levelSix.length ? ` Level 6 reached in ${levelSix.map(tag => `<b class="ts-chest-word">${escapeText(tag)}</b>`).join(' and ')}.` : '') + '</div>') +
@@ -584,6 +578,18 @@ export async function exportTyrantMap() {
 // Where Rearmament goes on Info, a rule that stays whatever the cards hold (her, 12 Dec 19:31): under the Battlefield if it
 // fits on the screen there; if not, above the Championship Prediction if it fits there; if not, in the third column.
 // Run after the page is drawn (main.ts) and measured on the screen it is on; the phone keeps it in its own small tab.
+// The Settings gear with its "Level 6 reached" ticks (her, 18 Dec 13:39), for the registered alliances' R4s and R5s: on
+// the Timeline's line on a computer, in the tabs' row on the phone (her, 19 Dec 23:24); `place` says which one it is.
+export function tyrantSettingsGear(sixRows: any[], open: boolean, place = 'ts-line-gear'): string {
+  const tickMark = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if (!sixRows.some(row => row.mayTick)) return '';
+  return `<span class="ts-gear-at ${place}"><button type="button" class="ts-action ts-gear" data-ts-six="open" aria-expanded="${open}" aria-label="Settings">${GEAR}<span>Settings</span></button>` +
+    (open ? '<div class="ts-six-panel"><div class="ts-step-word">Level 6 reached</div><div class="ts-six-ticks">' +
+      sixRows.map(row => `<button type="button" role="checkbox" aria-checked="${Boolean(row.reached)}" class="filter-check"` +
+        `${row.mayTick ? ` data-ts-six="tick|${row.rosterId}|${row.reached ? 'no' : 'yes'}"` : ' disabled'}><span class="check-box">${tickMark}</span>${escapeText(row.tag)}</button>`).join('') +
+      '</div></div>' : '') + '</span>';
+}
+
 export function placeTyrantRearmament(): void {
   const page = document.querySelector<HTMLElement>('.ts-info-page');
   const card = page?.querySelector<HTMLElement>('.ts-rearmament');

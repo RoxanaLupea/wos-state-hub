@@ -75,7 +75,7 @@ import { dayRangeText, spanText } from './calendar/spans.ts';
 import { longDayText, shortDayText } from './ui/day-names.ts';
 import { availabilityAsk, startTimes, watchAvailabilitySlider, type AskAccount, type AskState } from './ui/availability-ask.ts';
 import { attendancePage, type AttendanceSort } from './ui/attendance-page.ts';
-import { placeTyrantRearmament, tyrantSchedulePage } from './ui/tyrant-schedule.ts';
+import { placeTyrantRearmament, tyrantSchedulePage, tyrantSettingsGear } from './ui/tyrant-schedule.ts';
 import { nextDraftName } from './ui/draft-names.ts';
 import { COMBATANT_PLACES, FILLER_PLACES, pickButtons, PICK_HEADS, qualifyingFacts, tyrantRosterPage, type RosterPerson } from './ui/tyrant-roster.ts';
 import { SVS_WINDOW, TYRANT_WINDOW, answerOf, castleClock, readAttendance, readUnanswered, saveBattleAnswer, type AttendanceLine, type BattleWindowLook } from './data/battle-availability.ts';
@@ -2640,9 +2640,13 @@ function pageControls(openPage: string, subPage: string): string {
   if (openPage === 'event' && subPage === 'battle' && currentEventTypeId() === 'svs') return battleSwitch();
   if (openPage === 'event' && subPage === 'roster' && currentEventTypeId() === 'tyrant') return tyrantRosterControls();
   // Frostdragon Tyrant's test switch for admins, a small box by the tabs (her, 12 Dec: "just put a checkbox ... It's just for
-  // debugging"): on, the Overview shows the test slider to step through the event.
-  if (openPage === 'event' && (subPage === 'schedule' || subPage === '') && currentEventTypeId() === 'tyrant' && isAdmin(person)) {
-    return `<label class="ts-test-switch" title="Test"><input type="checkbox" data-ts-test${(window as any).TS_TEST_ON ? ' checked' : ''}><span>Test</span></label>`;
+  // debugging"): on, the Overview shows the test slider to step through the event. On the phone the tabs' row also holds
+  // the Settings gear, Test at its left and the gear at its right (her, 19 Dec 23:24).
+  if (openPage === 'event' && (subPage === 'schedule' || subPage === '') && currentEventTypeId() === 'tyrant') {
+    const test = isAdmin(person)
+      ? `<label class="ts-test-switch" title="Test"><input type="checkbox" data-ts-test${(window as any).TS_TEST_ON ? ' checked' : ''}><span>Test</span></label>` : '';
+    const gear = limitedView() ? '' : tyrantSettingsGear(tyrantLevelSixRows(), workChoices.get('ts-six') === 'open', 'ts-tabs-gear');
+    return test + gear;
   }
   if (openPage === 'fortress' && isPreview && subPage !== 'leads') {
     return choiceRow('preview-forts', [['real', 'Real'], ['sample', 'Made-up alliances']], workChoices.get('preview-forts') === 'sample' ? 'sample' : 'real');
@@ -4909,13 +4913,26 @@ function battlePageMarkup(which: 'plan' | 'map' | 'bar'): string {
 
 // Frostdragon Tyrant's map, drafted and published as the SvS map (her, 12 Dec: "do it like SvS"), by the battle roles,
 // kept under the Tyrant battle's day.
-function tyrantMap(run: BattleWindow) {
-  const main = person ? myGameAccounts().find(one => one.kind === 'main') : undefined;
-  // The alliances picked in Line-up, in the site's order: "Join ICE" or "Join ICE or TFS" (her, 12 Dec).
+// The registered alliances' rosters in the site's order, with their tags.
+function tyrantRostersInOrder(): { ordered: Row[]; tagOf: (roster: Row) => string } {
   const rosters = tyrantRun()?.rosters ?? [];
   const ordered = inAllianceOrder(rosters, roster => allianceById(String(roster.alliance_id)) ??
     { id: String(roster.alliance_id), tag: String(roster.alliance_id), sortOrder: 999, isMain: false, isStateAlliance: false, mainAllianceId: null } as Alliance);
   const tagOf = (roster: Row) => allianceById(String(roster.alliance_id))?.tag ?? String(roster.alliance_id);
+  return { ordered, tagOf };
+}
+
+// Level 6 reached per registered alliance (her, 18 Dec 13:39), in the alliances' order; each ticked by its own R4s and R5s.
+function tyrantLevelSixRows() {
+  const { ordered, tagOf } = tyrantRostersInOrder();
+  return ordered.map(roster => ({ rosterId: Number(roster.id), tag: tagOf(roster),
+    reached: roster.chest_level_six === true, mayTick: leadsAlliance(person, String(roster.alliance_id)) }));
+}
+
+function tyrantMap(run: BattleWindow) {
+  const main = person ? myGameAccounts().find(one => one.kind === 'main') : undefined;
+  // The alliances picked in Line-up, in the site's order: "Join ICE" or "Join ICE or TFS" (her, 12 Dec).
+  const { ordered, tagOf } = tyrantRostersInOrder();
   const playing = ordered.map(tagOf);
   // None picked yet: the state alliance (her, 12 Dec 07:49: "the state alliance, which is ICE").
   const stateTag = alliancesStillHere(alliances).find(one => one.isStateAlliance)?.tag;
@@ -4930,10 +4947,8 @@ function tyrantMap(run: BattleWindow) {
   };
   // The map and the instructions (the SvS plan's pieces), both drafted by the battle roles.
   const map = tyrantMapMarkup(context);
-  // Level 6 reached per registered alliance (her, 18 Dec 13:39), in the alliances' order; each ticked by its own R4s and R5s.
-  const levelSix = ordered.map(roster => ({ rosterId: Number(roster.id), tag: tagOf(roster),
-      reached: roster.chest_level_six === true, mayTick: leadsAlliance(person, String(roster.alliance_id)) }));
-  return { playing, admin: isAdmin(person), ...map, plan: tyrantPlanMarkup(context), levelSix, levelSixOpen: workChoices.get('ts-six') === 'open' };
+  return { playing, admin: isAdmin(person), ...map, plan: tyrantPlanMarkup(context), levelSix: tyrantLevelSixRows(),
+    levelSixOpen: workChoices.get('ts-six') === 'open' };
 }
 
 function battleContext(): BattleContext | null {
