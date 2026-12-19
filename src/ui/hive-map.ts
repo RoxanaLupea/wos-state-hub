@@ -93,6 +93,9 @@ const mayMove = (item: { kind: string; allianceId: string | null; locked?: boole
 // The resources' two sets of squares: sharp up close, light farther out (CSS: .resources-light).
 const RESOURCE_SQUARES = [new SquareSet('hm-squares-sharp', 16, 1024), new SquareSet('hm-squares-light', 64, 1024)];
 const RESOURCES_LIGHT = 1 / 16;
+// Resources stay until two strongholds and the Sunfire Castle fit across a laptop's map (her, 20 Dec 00:16): about 8
+// screen pixels a tile, farther out than the castles go.
+const RESOURCES_GONE = TILE_WIDTH / 7.8;
 let squaresTimer = 0;
 function askResourceSquares(map: SVGSVGElement): void {
   window.clearTimeout(squaresTimer);
@@ -100,7 +103,7 @@ function askResourceSquares(map: SVGSVGElement): void {
     const view = shownViewOf(map);
     if (!view || !map.clientWidth) return;
     const perPixel = view.width / map.clientWidth;
-    if (perPixel > CASTLES_GONE) return;
+    if (perPixel > RESOURCES_GONE) return;
     const set = RESOURCE_SQUARES[perPixel > RESOURCES_LIGHT ? 1 : 0];
     // the screen and half a screen round it, so moving shows no empty squares
     set.askFor({ x: view.x - view.width / 2, y: view.y - view.height / 2, width: view.width * 2, height: view.height * 2 }, () => soonRedrawResources());
@@ -2347,7 +2350,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   // Closer than the opening zoom the territory loses its tint (her, 16 Dec 15:17): a little past it, so the opening
   // view itself keeps it.
   const veryClose = (TILE_WIDTH / OPENING_TILE_PIXELS) * 0.97;
-  const map = `<svg class="hm-map" data-fill="yes" data-remember-view="yes" data-wheel="scroll" data-close-below="${CLOSE_BELOW}" data-very-close-below="${veryClose.toFixed(5)}" data-very-far-above="${(TILE_WIDTH / 8).toFixed(5)}" data-steps="fort-ruins-gone:${FORT_RUINS_GONE.toFixed(4)},castle-zone-gone:${CASTLE_RUINS_GONE.toFixed(4)},castles-gone:${CASTLES_GONE.toFixed(5)},resources-light:${RESOURCES_LIGHT.toFixed(5)},names-gone:${NAMES_GONE.toFixed(5)}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
+  const map = `<svg class="hm-map" data-fill="yes" data-remember-view="yes" data-wheel="scroll" data-close-below="${CLOSE_BELOW}" data-very-close-below="${veryClose.toFixed(5)}" data-very-far-above="${(TILE_WIDTH / 8).toFixed(5)}" data-steps="fort-ruins-gone:${FORT_RUINS_GONE.toFixed(4)},castle-zone-gone:${CASTLE_RUINS_GONE.toFixed(4)},castles-gone:${CASTLES_GONE.toFixed(5)},resources-gone:${RESOURCES_GONE.toFixed(5)},resources-light:${RESOURCES_LIGHT.toFixed(5)},names-gone:${NAMES_GONE.toFixed(5)}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
     ` viewBox="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}" role="img" aria-label="State map">` +
     // Her ice field (15 Dec 15:02) over the whole state, about the game's size: one copy about 10 tiles across. Her
     // picture's edges did not join, so ice-field.webp is her picture blended with itself shifted by half (edges from its

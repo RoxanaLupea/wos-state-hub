@@ -258,7 +258,7 @@
 /* Alliance resources: pictures only, a tap goes to the tile under them (her, 19 Dec 00:07). */
 .hm-resources { pointer-events: none; }
 /* Drawn once (her, 19 Dec 00:45): what is not shown at a zoom is hidden, never drawn again. */
-.hm-map.castles-gone .hm-resources, .hm-map.castles-gone .hm-lake-sharp { display: none; }
+.hm-map.resources-gone .hm-resources, .hm-map.castles-gone .hm-lake-sharp { display: none; }
 /* The resources' squares: sharp ones up close, light ones farther out. */
 .hm-map.resources-light .hm-squares-sharp, .hm-map:not(.resources-light) .hm-squares-light { display: none; }
 /* The X and Y boxes at the bottom of the map, as the game's coordinates (her, 16 Dec 14:07): a small dark bar in the
