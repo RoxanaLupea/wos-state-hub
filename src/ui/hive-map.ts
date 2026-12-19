@@ -312,16 +312,32 @@ const CASTLE_RUINS_GONE = goneAt(CASTLE_RUINS_TIMES);
 // So the name is a fixed size on the map (NAME_SIZE map units, CSS .hm-city-name), a name wider than the room is
 // squeezed into it, and names go once they are under about 7 pixels high.
 const NAME_MOST_LETTERS = 16;
-const NAME_SIZE = 0.27;
+const NAME_SIZE = 0.2;
 const NAME_ROOM = +(2 * TILE_WIDTH - 0.08).toFixed(2);
 // A name's width in map units at NAME_SIZE: wide letters (CJK, fullwidth, capitals) counted wider, so it errs wide.
+// A name's width as the browser draws it, in the names' bold font (measured once a name), so its bar fits it; the
+// letter count estimate only where no canvas is there.
+const nameWidths = new Map<string, number>();
+let nameMeasurer: CanvasRenderingContext2D | null | undefined;
 function nameWidth(name: string): number {
-  let ems = 0;
-  for (const letter of Array.from(name)) {
-    const code = letter.codePointAt(0) ?? 0;
-    ems += code > 0x2E80 ? 1 : /[A-Z0-9MW@#%&]/.test(letter) ? 0.74 : 0.6;
+  const known = nameWidths.get(name);
+  if (known !== undefined) return known;
+  if (nameMeasurer === undefined) {
+    nameMeasurer = document.createElement('canvas').getContext('2d');
+    if (nameMeasurer) nameMeasurer.font = `700 100px ${getComputedStyle(document.body).fontFamily || 'sans-serif'}`;
   }
-  return ems * NAME_SIZE;
+  let width: number;
+  if (nameMeasurer) width = nameMeasurer.measureText(name).width / 100 * NAME_SIZE * 1.01;
+  else {
+    let ems = 0;
+    for (const letter of Array.from(name)) {
+      const code = letter.codePointAt(0) ?? 0;
+      ems += code > 0x2E80 ? 1 : /[A-Z0-9MW@#%&]/.test(letter) ? 0.74 : 0.6;
+    }
+    width = ems * NAME_SIZE;
+  }
+  nameWidths.set(name, width);
+  return width;
 }
 const NAMES_GONE = 1 / (7 / NAME_SIZE);
 // Castles, banners, HQs and resources go together once a tile is about 13 screen pixels: the whole hive still shows with
@@ -547,7 +563,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
     const lines = one.object.label(hooks?.alliances.find(alliance => alliance.id === one.item.allianceId)?.tag);
     if (!lines?.length) return '';
     const [middleX, middleY] = at(one.object.x + one.object.size / 2, one.object.y + one.object.size / 2);
-    const top = middleY + one.object.size * 0.3;
+    const top = middleY + one.object.size * 0.42;    // under the building, not over it (her, 19 Dec 05:41)
     // In the alliance's colour (her, 16 Dec 16:05).
     // A facility's name is white as in the game, its alliance's tag under it in the alliance's colour.
     const colour = one.item.allianceId ? colourFor(one.item.allianceId) : '';
@@ -2313,7 +2329,10 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
     const [middleX, middleY] = at(city.x + 1, city.y + 1);
     const name = Array.from(city.name).slice(0, NAME_MOST_LETTERS).join('');
     const squeeze = nameWidth(name) > NAME_ROOM ? ` textLength="${NAME_ROOM}" lengthAdjust="spacingAndGlyphs"` : '';
-    return `<text class="hm-city-name${allies.has(city.tag) ? ' ally' : ''}" x="${middleX.toFixed(2)}" y="${(middleY + 0.2).toFixed(2)}"${squeeze}>${escapeForPage(name)}</text>`;
+    // on a soft see-through bar, as the game does (her, 19 Dec 05:47: a bar, the names smaller, no thick outline)
+    const barWidth = Math.min(nameWidth(name), NAME_ROOM) + NAME_SIZE * 0.6, top = middleY + 0.2;
+    return `<rect class="hm-name-bar" x="${(middleX - barWidth / 2).toFixed(2)}" y="${(top - NAME_SIZE * 0.18).toFixed(2)}" width="${barWidth.toFixed(2)}" height="${(NAME_SIZE * 1.36).toFixed(2)}" rx="${(NAME_SIZE * 0.35).toFixed(2)}"/>` +
+      `<text class="hm-city-name${allies.has(city.tag) ? ' ally' : ''}" x="${middleX.toFixed(2)}" y="${top.toFixed(2)}"${squeeze}>${escapeForPage(name)}</text>`;
   }).join('') + '</g>';
   // Zoomed out, the alliances' names where most of their members are (her: "we should see names, not the castles").
   const names = Array.from(byTag.entries()).filter(([tag, members]) => tag && members.length >= 3).map(([tag, members]) => {
@@ -2329,6 +2348,8 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
     // Her ice field (15 Dec 15:02) over the whole state, about the game's size: one copy about 10 tiles across. Her
     // picture's edges did not join, so ice-field.webp is her picture blended with itself shifted by half (edges from its
     // middle), which repeats without seams; each copy overlaps the next a little so no hairline shows between them.
+    // the soft see-through bar behind labels such as "DVL BT1", as behind castle names (her, 19 Dec 23:31)
+    '<defs><filter id="hm-name-bar" x="-0.06" y="-0.08" width="1.12" height="1.16"><feFlood flood-color="#101626" flood-opacity="0.62"/><feComposite in="SourceGraphic" operator="over"/></filter></defs>' +
     `<defs><pattern id="hm-ground" patternUnits="userSpaceOnUse" width="${GROUND_W}" height="${GROUND_H}">` +
     `<image href="${imageUrl('map/ice-field')}" width="${GROUND_W + 0.05}" height="${GROUND_H + 0.05}" preserveAspectRatio="none"/></pattern></defs>` +
     `<polygon class="hm-ground" points="${corners(0, 0, SIDE)}" fill="url(#hm-ground)"/>` +

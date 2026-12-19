@@ -105,10 +105,14 @@
 .hm-map:not(.names-gone) .hm-city-names { display: inline; }
 /* A fixed size on the map, so a name never overlaps its neighbours' at any zoom (her, 19 Dec 05:20; NAME_SIZE in
    hive-map.ts); they go when too small to read (names-gone). */
-.hm-city-name { font-family: var(--font, sans-serif); font-weight: 700; font-size: 0.27px; text-anchor: middle;
+.hm-city-name { font-family: var(--font, sans-serif); font-weight: 700; font-size: 0.2px; text-anchor: middle;
   dominant-baseline: hanging; fill: #FFC98A; paint-order: stroke; stroke: #1E2233; stroke-width: 0.06px;
   stroke-linejoin: round; letter-spacing: 0.01em; }
-.hm-city-name.ally { fill: #A9D3FF; }
+/* Castle names on a soft see-through bar, no outline (her, 19 Dec 05:47) */
+.hm-city-names .hm-city-name { stroke: none; }
+.hm-name-bar { fill: rgba(16, 22, 38, 0.62); }
+.hive-page .hm-city-name.hm-object-label { stroke: none; filter: url(#hm-name-bar); }
+.hm-city-name.ally { fill: #6FD3FF; }
 /* Sunfire Castle's and the forts' names, and a fort's holder under it: a size bigger than players' names and never
    shrunk with them (her, 19 Dec 00:56: "not readable at that size ... It has to be bigger"). */
 .hive-page .hm-city-name.hm-landmark-name { font-size: calc(var(--map-unit, 1) * 16px * var(--label-scale) + 0.08px); stroke-width: calc(var(--map-unit, 1) * 3.5px * var(--label-scale) + 0.018px); }
