@@ -40,7 +40,7 @@ gm=f[(blob>0)&(cv2.dilate(s,np.ones((9,9),np.uint8))==0)].mean(0)
 col=f.copy()   # the game's own colours: its ground is our castle ground's
 dark=np.clip((96.0-L)/30.0,0,1)          # scorch and shadows, darker than the plain ground
 groundish=1-cv2.GaussianBlur(s.astype(np.float32),(0,0),2)
-alpha=alpha*(groundish*np.clip(0.3+0.7*dark,0,1)+(1-groundish))
+pass   # real colours everywhere; only the edge fades, by transparency
 x0,y0,w,h=cv2.boundingRect(corners); x0=max(x0,0); y0=max(y0,0)
 rgba=np.dstack([col,alpha*255]).astype(np.uint8)[y0:y0+h,x0:x0+w]
 cv2.imwrite('mountain-4x4-soft.png',rgba)
