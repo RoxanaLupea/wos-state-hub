@@ -270,3 +270,4 @@ Mistakes: 50
 - 19 Dec 04:06-05:01: measured shapes (ovals, rectangles, hand polygons, colour fits) instead of following the object's own edges, 9 times in one chat, after being told each time. Rule: with her see-through pictures, nothing is measured; a picture stands on its bottom middle.
 
 - 20 Dec 00:39: the 18 Dec chat worked out the mountains (sizes, places) and saved none of it; lakes were saved. Fixed: data/captures/wos-nerds-mountains.json.
+- 20 Dec 00:52: placed the 4x4 on the plain ice field without looking at the map there: 622:562 is inside the castle Ruins area (552-647), drawn with castle-ground.webp.

@@ -16,19 +16,19 @@ s=s.astype(np.uint8)
 n,lab,st,_=cv2.connectedComponentsWithStats(cv2.morphologyEx(s,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8)),8)
 s=np.isin(lab,[i for i in range(1,n) if st[i,4]>=80]).astype(np.uint8)
 # one soft area around the structures: grown, joined, smoothed
-blob=cv2.dilate(s,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(55,55)))
+blob=cv2.dilate(s,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(61,61)))
 blob=cv2.morphologyEx(blob,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(81,81)))
 n,lab,st,_=cv2.connectedComponentsWithStats(blob,8)
 blob=np.isin(lab,[i for i in range(1,n) if st[i,4]>=4000]).astype(np.uint8)
 blob=blob&(dia>0)
-alpha=cv2.GaussianBlur(blob.astype(np.float32),(0,0),24)
+alpha=cv2.GaussianBlur(blob.astype(np.float32),(0,0),26)
 alpha=np.clip(alpha*1.15,0,1)*(cv2.GaussianBlur((dia>0).astype(np.float32),(0,0),6))
 # the game's ground under the ruins, without the ruins (wide estimate from ground pixels only)
 g=(1-cv2.dilate(s,np.ones((9,9),np.uint8))).astype(np.float32)
 num=cv2.GaussianBlur(f*g[...,None],(0,0),40); den=cv2.GaussianBlur(g,(0,0),40)[...,None]+1e-3
 gameBg=num/den
 # far ground (outside the scorch) of the game, for the overall shift
-ours=np.array([245,214,208],np.float32)  # BGR of the ice field
+ours=np.array([129,103,98],np.float32)  # BGR of the castle ground (castle-ground.webp mean)
 far=f[(dia==0)&(ui_mask(H,W))&(L>95)].mean(0)
 # relight: ground gets our snow, keeping the game's own darker scorch relative to its far ground
 groundish=1-cv2.GaussianBlur(s.astype(np.float32),(0,0),2)
@@ -36,11 +36,11 @@ rel=f/far
 out_ground=np.clip(ours*rel,0,255)
 lift=float(np.mean(ours)/np.mean(far))
 out_struct=np.clip(f*min(lift,1.0+0.45*(lift-1)),0,255)
-Lfar=float(cv2.cvtColor(far.reshape(1,1,3).astype(np.uint8),cv2.COLOR_BGR2GRAY)[0,0])
-shade=np.clip(1-L/92.0,0,1)
-shadow_col=np.broadcast_to(ours*0.3,f.shape)   # the ground as darkening only: where the game ground is plain, nothing
-col=shadow_col*groundish[...,None]+out_struct*(1-groundish[...,None])
-alpha=alpha*(groundish*np.clip((1-np.clip(L/92.0,0,1)**1.4)*1.25,0,0.9)+(1-groundish))
+gm=f[(blob>0)&(cv2.dilate(s,np.ones((9,9),np.uint8))==0)].mean(0)
+col=f.copy()   # the game's own colours: its ground is our castle ground's
+dark=np.clip((96.0-L)/30.0,0,1)          # scorch and shadows, darker than the plain ground
+groundish=1-cv2.GaussianBlur(s.astype(np.float32),(0,0),2)
+alpha=alpha*(groundish*np.clip(0.3+0.7*dark,0,1)+(1-groundish))
 x0,y0,w,h=cv2.boundingRect(corners); x0=max(x0,0); y0=max(y0,0)
 rgba=np.dstack([col,alpha*255]).astype(np.uint8)[y0:y0+h,x0:x0+w]
 cv2.imwrite('mountain-4x4-soft.png',rgba)
