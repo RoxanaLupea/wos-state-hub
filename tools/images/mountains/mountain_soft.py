@@ -3,7 +3,7 @@
 # make(canvas, have, corners, out): canvas = her picture (BGR float), have = where it is real, corners = the diamond's
 # 4 corners on it (top-right edge order as pos()).
 import cv2, numpy as np
-FADE=20; LIGHT_FADE=150
+FADE=20; LIGHT_FADE=150; SNOW_KEEP=18; SNOW_FADE=30
 def make(canvas, have, corners, out, light_ground=False):
     HH,WW=have.shape
     dia=np.zeros((HH,WW),np.uint8); cv2.fillPoly(dia,[corners.astype(np.int32)],255)
@@ -27,7 +27,14 @@ def make(canvas, have, corners, out, light_ground=False):
     solid=cv2.GaussianBlur(np.maximum(cv2.dilate(ruins,np.ones((5,5),np.uint8)),scorch),(0,0),3)
     plain=1-np.clip(solid,0,1)
     inside=cv2.distanceTransform((dia>0).astype(np.uint8),cv2.DIST_L2,5)
-    alpha=alpha*(1-plain*(1-np.clip(inside/LIGHT_FADE,0,1)))
+    if light_ground:   # a snowy mountain: the rock, a little snow round its base kept solid, then that snow fades out
+        rock=(scorch>0.5).astype(np.uint8)
+        n,lab,st,_=cv2.connectedComponentsWithStats(rock,8)
+        rock=np.isin(lab,[i for i in range(1,n) if st[i,4]>=60]).astype(np.uint8)
+        fromrock=cv2.distanceTransform(1-rock,cv2.DIST_L2,5)
+        alpha=np.minimum(alpha,np.clip(1-(fromrock-SNOW_KEEP)/SNOW_FADE,0,1))
+    else:
+        alpha=alpha*(1-plain*(1-np.clip(inside/LIGHT_FADE,0,1)))
     x0,y0,w,h=cv2.boundingRect(corners.astype(np.int32)); x0-=FADE; y0-=FADE; w+=2*FADE; h+=2*FADE
     pad=max(0,-x0,-y0,x0+w-WW,y0+h-HH)
     rgba=np.dstack([np.clip(canvas,0,255),alpha*255]).astype(np.uint8)

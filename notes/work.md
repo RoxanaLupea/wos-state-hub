@@ -37,7 +37,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   the site; ask preview or live when they go on the map). Next (her 01:06 "we move on"): 6x6, 8x8, 4x6, 5x3 from her shots.
 - 5x3 (563:848, Tundra, her 5 shots 01:07; red tiles on two opposite corners: matches WOS Nerds): per pixel the least
   red shot; the game orange territory line along its lower right edge taken out; on snow, rock (darker than the snow by
-  40+) stays solid. tools/images/mountains/mountain_5x3.py. Shown on our ice field, waiting on her verdict. Not in public/ yet.
+  40+) stays solid. tools/images/mountains/mountain_5x3.py. Her 01:10: no fading inside the mountain; keep a little
+  snow round its base and fade that: rock solid, 18 px of snow round it solid, then 30 px fade. Waiting on her verdict. Not in public/ yet.
 - 1,929 WOS Nerds mountains saved 20 Dec (data/captures/wos-nerds-mountains.json; six sizes in wos-nerds-map.md),
   drawn
   once in their own layer over the territory, like lakes and resources (fixed-squares.ts / lake pictures).
