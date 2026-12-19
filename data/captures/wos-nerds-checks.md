@@ -38,3 +38,7 @@ numbers show it. Verdicts: holds / does not hold / can't tell.
   level 2 (15%) alone: 45,933. He predicted 49,927 for adding a level 1 Reina (10%): 45,933 x 1.25 / 1.15 = 49,927, and
   got 49,927, so copies add. Then Jessie level 4 (20%) with the level 2 Reina: 55,119 = 45,933 x 1.20; adding would
   give 53,921. Reina's Normal Attack Damage Up is a different group from Jessie's damage dealt.
+- Wayne copies add, Wayne multiplies with Jessie ('i love roar' and pcb, bear-discussions, 12 May 2025, level 1):
+  holds, in the bear. Base 15,043; 1 Jessie + 1 Wayne 16,427 = 15,043 x 1.05 x 1.04 (adding would give 16,397);
+  1 Jessie + 2 Wayne 17,059 = 15,043 x 1.05 x 1.08. In the bear a level 1 Wayne (an extra attack every 4 turns) is
+  worth exactly x1.04; what he is worth in a PvP battle of another length is not shown.
