@@ -9,9 +9,9 @@ create table if not exists public.castle_skins (
 );
 alter table public.castle_skins enable row level security;
 
-create or replace function public.may_set_castle_skin(player bigint) returns boolean language sql stable security definer
-  set search_path = public as $$
-  select public.has_any_role(array['owner', 'admin', 'map_keeper'])
+create or replace function public.may_set_castle_skin(player bigint) returns boolean language sql stable security definer set search_path to 'public' as $$
+  -- anyone with a role on the site (admins, R4s, map keepers, any role), or the castle's own player (her, 19 Dec 06:05)
+  select exists (select 1 from account_roles where account_id = auth.uid())
     or exists (select 1 from game_accounts where owner_id = auth.uid() and in_game_id = player::text);
 $$;
 
