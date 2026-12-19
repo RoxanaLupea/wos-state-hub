@@ -47,3 +47,6 @@ numbers show it. Verdicts: holds / does not hold / can't tell.
   108,407. Adding fits 108,406 if Greg's 8% (a 20% chance for 3 turns) was active on 6 of the 10 turns; multiplying
   would need a fraction of a turn. Greg's active turns were not shown. pcb's summary after it: the groups are attack
   up, lethality up, damage up, skill damage up, enemy damage taken up and enemy defense down.
+- Flint S1 copies stack (こっこ kok, theory-crafting, 22 Dec 2025): holds as far as it goes. Rally 40,000 against
+  30,000 infantry: Seo-yoon 20% + 20% and Flint 20% + 20% give the identical report (rally hit 7,376 + 13,696). Two
+  Flints do what two Seo-yoon do; it does not show which group Flint's skill is in.
