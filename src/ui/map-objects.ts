@@ -579,6 +579,15 @@ export class City extends AreaObject {
 // Hover reuses one mark that moves. What stands on a tile and who owns it are kept in two grids, built once and
 // updated when something is placed, moved or removed, so every check is one lookup. Territory and the banners'
 // connection are worked out again only when a banner or HQ changes. Zoomed in, only what is on screen is drawn.
+// A list of tiles told apart cheaply: how many, and two sums of their places.
+function tilesKey(tiles: Tile[]): string {
+  let sum = 0, mixed = 0;
+  for (const tile of tiles) { const code = tileKey(tile.x, tile.y); sum += code; mixed = (mixed + code * code) % 1000000007; }
+  return `${tiles.length}.${sum}.${mixed}`;
+}
+// Territory pieces already drawn, by what they draw.
+const drawnPieces = new Map<string, string>();
+
 export class MapGrid implements MapIndex {
   private readonly standing = new Map<number, MapObject>();
   private readonly owners = new Map<number, string>();
@@ -638,6 +647,11 @@ export class MapGrid implements MapIndex {
   // eachSquare: every banner's and HQ's square drawn on its own (her Squares view, 16 Dec 16:44); otherwise each
   // alliance's territory as one, at every zoom.
   territoryMarkup(zoom: Zoom, colourOf: (owner?: string) => string, selected?: MapObject, eachSquare = zoom === 'far'): string {
+    return this.territoryPieces(zoom, colourOf, selected, eachSquare).join('');
+  }
+  // The same, one piece per alliance (and one for the dead banners' grey), each with ids of its own and kept while its
+  // tiles, colour and selection stay the same: a banner moved draws again only its alliance's piece (her, 19 Dec 02:29).
+  territoryPieces(zoom: Zoom, colourOf: (owner?: string) => string, selected?: MapObject, eachSquare = zoom === 'far'): string[] {
     const byAlliance = new Map<string, Tile[]>();
     this.owners.forEach((owner, key) => {
       const list = byAlliance.get(owner) ?? [];
@@ -651,11 +665,22 @@ export class MapGrid implements MapIndex {
     const deadTiles = new Map<number, Tile>();
     for (const one of dead) for (const tile of one.heldTiles()) if (!this.owners.has(tileKey(tile.x, tile.y))) deadTiles.set(tileKey(tile.x, tile.y), tile);
     const deadPieces = dead.map(one => one.areaTiles().filter(tile => deadTiles.has(tileKey(tile.x, tile.y))));
-    const greyLook = deadTiles.size ? new AreaLook('territory', DEAD_GREY, Array.from(deadTiles.values()), eachSquare ? deadPieces : [Array.from(deadTiles.values())], zoom, 'onMap',
-      selected instanceof Territory && selected.isDead() ? deadPieces[dead.indexOf(selected)] : undefined).markup() : '';
-    return greyLook + Array.from(byAlliance.entries()).map(([owner, tiles]) => new AreaLook('territory', colourOf(owner), tiles,
-      eachSquare ? live.filter(one => one.owner === owner).map(one => one.heldTiles()) : [tiles], zoom, 'onMap',
-      selected instanceof Territory && selected.owner === owner ? selected.heldTiles() : undefined).markup()).join('');
+    const prefix = lookPrefix;
+    const piece = (name: string, colour: string, tiles: Tile[], pieces: Tile[][], dotted: Tile[] | undefined) => {
+      const key = [prefix, name, colour, zoom, eachSquare, tilesKey(tiles), pieces.map(tilesKey).join('/'), dotted ? tilesKey(dotted) : ''].join('|');
+      let markup = drawnPieces.get(key);
+      if (markup === undefined) {
+        markup = withOwnLookIds(`${prefix}-${name.replace(/[^\w-]/g, '_')}`, () => new AreaLook('territory', colour, tiles, pieces, zoom, 'onMap', dotted).markup());
+        if (drawnPieces.size > 400) drawnPieces.clear();
+        drawnPieces.set(key, markup);
+      }
+      return `<g>${markup}</g>`;
+    };
+    const grey = deadTiles.size ? [piece('dead', DEAD_GREY, Array.from(deadTiles.values()), eachSquare ? deadPieces : [Array.from(deadTiles.values())],
+      selected instanceof Territory && selected.isDead() ? deadPieces[dead.indexOf(selected)] : undefined)] : [];
+    return [...grey, ...Array.from(byAlliance.entries()).map(([owner, tiles]) => piece(owner, colourOf(owner), tiles,
+      eachSquare ? live.filter(one => one.owner === owner).map(one => one.heldTiles()) : [tiles],
+      selected instanceof Territory && selected.owner === owner ? selected.heldTiles() : undefined))];
   }
 
   objectAt(tile: Tile): MapObject | undefined { return this.standing.get(tileKey(tile.x, tile.y)); }

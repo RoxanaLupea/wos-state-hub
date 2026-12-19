@@ -469,8 +469,13 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
     let markup = kept!.layers.get(layerKey);
     if (markup === undefined) {
       // ids of its own, so a kept layer never shares one with what is drawn after it
-      markup = withOwnLookIds(`hm-${name}`, () => `<g class="hm-${name}">${grid.territoryMarkup(zoom, ownerColour, selected, eachSquare)}` +
-        placedObjects.map(one => one.object.areaMarkup(stateOf(one.object), zoom, ownerColour)).join('') + fortAreasMarkup(placedObjects, zoom) + '</g>');
+      // one piece per alliance and per area, each with ids of its own, so a change replaces only its pieces
+      const asPiece = (inner: string) => inner ? `<g class="hm-${name}">${inner}</g>` : '';
+      markup = withOwnLookIds(`hm-${name}`, () => [
+        ...grid.territoryPieces(zoom, ownerColour, selected, eachSquare).map(one => asPiece(one.slice(3, -4))),
+        ...placedObjects.map(one => withOwnLookIds(`hm-${name}-${one.id.replace(/[^\w-]/g, '_')}`, () => asPiece(one.object.areaMarkup(stateOf(one.object), zoom, ownerColour)))),
+        withOwnLookIds(`hm-${name}-forts`, () => asPiece(fortAreasMarkup(placedObjects, zoom)))
+      ].filter(Boolean).join(PIECE));
       // only the last selection's layers are kept
       for (const old of Array.from(kept!.layers.keys())) if (old.startsWith(name + '|')) kept!.layers.delete(old);
       kept!.layers.set(layerKey, markup);
@@ -502,7 +507,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
       title(`${labelOf(one.item)} · X:${one.item.x} Y:${one.item.y}${notNeeded(one.object) ? ' · not needed' : ''}`) + '</g>' })),
     ...cityObjects.map(one => ({ depth: depthOf(one.object), markup: `<g class="hm-castle" data-city="${escapeForPage(one.id)}">${one.object.pictureMarkup()}` +
       title(`${one.city.tag ? `[${one.city.tag}]` : ''}${one.city.name} · X:${one.city.x} Y:${one.city.y}`) + '</g>' }))
-  ].sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
+  ].sort((a, b) => a.depth - b.depth).map(one => one.markup).filter(Boolean).join(PIECE);
   // Labels under their objects with the alliance's tag (her, 16 Dec 01:27, 15:20): "DVL BT1", "DVL Alliance HQ" over
   // "Tundra"; shown with the players' names.
   // Facilities' names show zoomed out too, as in the game (her screenshots, 16 Dec 17:27); the rest with the players' names.
@@ -528,7 +533,11 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
   const labels = landmarkNames + '<g class="hm-city-names">' + placedObjects.filter(one => !(one.object instanceof NoPorting) && !FORT_COUNTS[one.object.kind]).map(nameUnder).join('') + '</g>' +
     '<g class="hm-facility-names">' + placedObjects.filter(one => one.object instanceof NoPorting).map(nameUnder).join('') + '</g>';
   // Lakes under the territory, mountains over it (her, 19 Dec 00:03).
-  return [`<g class="hm-obstacles">${lakesMarkup(items)}</g>`, layer('near'), layer('far'), layer('far', 'squares', true), `<g class="hm-mountains">${mountainsMarkup(items)}</g>`, `<g class="hm-resources">${resources}</g>`, `<g class="hm-not-needed">${notNeededMarks}</g>`,
+  // Only the territory on the screen is drawn (her, 19 Dec 02:29): close, far or Squares; another is drawn when the zoom
+  // or the view switches to it.
+  shownTerritory = territoryOnScreen();
+  const territoryLayer = (name: 'near' | 'far' | 'squares') => shownTerritory === name ? layer(name === 'squares' ? 'far' : name, name, name === 'squares') : `<g class="hm-${name}"></g>`;
+  return [`<g class="hm-obstacles">${lakesMarkup(items)}</g>`, territoryLayer('near'), territoryLayer('far'), territoryLayer('squares'), `<g class="hm-mountains">${mountainsMarkup(items)}</g>`, `<g class="hm-resources">${resources}</g>`, `<g class="hm-not-needed">${notNeededMarks}</g>`,
     '<g class="hm-hover-mark"></g>', `<g class="hm-selected-mark">${mark}</g>`, `<g class="hm-others">${othersMarkup()}</g>`, pictures, labels];
 }
 
@@ -551,6 +560,15 @@ function coordinatesMarkup(): string {
 // Territory or Squares (her, 16 Dec 16:44): each alliance's territory as one, or every banner's and HQ's
 // own square, for planning banners; at any zoom, kept in this browser.
 const SQUARES_KEY = 'hiveSquares';
+// Which territory the screen shows: Squares when picked, otherwise close or far by the zoom (CSS .close-view).
+const CLOSE_BELOW = 0.045;
+let shownTerritory: 'near' | 'far' | 'squares' = 'near';
+function territoryOnScreen(): 'near' | 'far' | 'squares' {
+  if (squaresShown()) return 'squares';
+  const map = mapOf(), view = map ? shownViewOf(map) : null;
+  if (!map || !view || !map.clientWidth) return shownTerritory === 'squares' ? 'near' : shownTerritory;
+  return view.width / map.clientWidth <= CLOSE_BELOW ? 'near' : 'far';
+}
 function squaresShown(): boolean {
   try { return window.localStorage.getItem(SQUARES_KEY) === 'yes'; } catch { return false; }
 }
@@ -1080,6 +1098,7 @@ function allianceUnder(x: number, y: number, size: number, ignoreId = ''): strin
 // scrolls, resizes or is drawn again: asking the browser (getScreenCTM) on every move of the pointer made it lay out
 // the whole map each time (her, 18 Dec 03:47: lag).
 let followAsked = false;
+let territoryAsked = false;
 let mapBox: { map: SVGSVGElement; box: DOMRect } | null = null;
 function forgetMapBox(): void { mapBox = null; }
 window.addEventListener('scroll', forgetMapBox, true);
@@ -1766,6 +1785,11 @@ function watchClicks(): void {
     if (!map) return;
     askSharpLakes(map);
     askResourceSquares(map);
+    // crossing from close to far, or back: that territory is drawn now
+    if (territoryOnScreen() !== shownTerritory && !territoryAsked) {
+      territoryAsked = true;
+      requestAnimationFrame(() => { territoryAsked = false; if (territoryOnScreen() !== shownTerritory) redraw(); });
+    }
     // the bar and the selected thing's buttons once a frame, after the map has moved, not once per step of a zoom
     if (followAsked) return;
     followAsked = true;
@@ -1901,6 +1925,7 @@ function watchClicks(): void {
       document.querySelector('.hive-page')?.classList.toggle('squares-view', action === 'squares');
       for (const button of Array.from(document.querySelectorAll<HTMLElement>('.hive-page [data-hm-action="territory"], .hive-page [data-hm-action="squares"]')))
         button.classList.toggle('open', button.dataset.hmAction === action);
+      redraw();
       return;
     }
     if (action === 'side') {
@@ -2158,7 +2183,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   // Closer than the opening zoom the territory loses its tint (her, 16 Dec 15:17): a little past it, so the opening
   // view itself keeps it.
   const veryClose = (TILE_WIDTH / OPENING_TILE_PIXELS) * 0.97;
-  const map = `<svg class="hm-map" data-fill="yes" data-remember-view="yes" data-wheel="scroll" data-close-below="0.045" data-very-close-below="${veryClose.toFixed(5)}" data-very-far-above="${(TILE_WIDTH / 8).toFixed(5)}" data-steps="fort-ruins-gone:${FORT_RUINS_GONE.toFixed(4)},castle-zone-gone:${CASTLE_RUINS_GONE.toFixed(4)},castles-gone:${CASTLES_GONE.toFixed(5)},resources-light:${RESOURCES_LIGHT.toFixed(5)},names-gone:${NAMES_GONE.toFixed(5)}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
+  const map = `<svg class="hm-map" data-fill="yes" data-remember-view="yes" data-wheel="scroll" data-close-below="${CLOSE_BELOW}" data-very-close-below="${veryClose.toFixed(5)}" data-very-far-above="${(TILE_WIDTH / 8).toFixed(5)}" data-steps="fort-ruins-gone:${FORT_RUINS_GONE.toFixed(4)},castle-zone-gone:${CASTLE_RUINS_GONE.toFixed(4)},castles-gone:${CASTLES_GONE.toFixed(5)},resources-light:${RESOURCES_LIGHT.toFixed(5)},names-gone:${NAMES_GONE.toFixed(5)}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
     ` viewBox="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}" role="img" aria-label="State map">` +
     // Her ice field (15 Dec 15:02) over the whole state, about the game's size: one copy about 10 tiles across. Her
     // picture's edges did not join, so ice-field.webp is her picture blended with itself shifted by half (edges from its
@@ -2194,7 +2219,36 @@ let lastPage: Parameters<typeof hiveMapPage> | null = null;
 let patching = false;
 function mapParts(castle: string, objects: string[], cityNames: string, names: string): string {
   builtParts = [castle, ...objects, cityNames, `<g class="hm-tags">${names}</g>`, ''];
-  return builtParts.map((part, index) => `<g data-part="${index}">${part}</g>`).join('') + '<g class="hm-hover"></g>';
+  return builtParts.map((part, index) => `<g data-part="${index}">${part.split(PIECE).join('')}</g>`).join('') + '<g class="hm-hover"></g>';
+}
+// A part of the map drawn again: only its pieces that changed are replaced, the rest stay as they are (her, 19 Dec
+// 02:29: a banner moved should not draw the whole map again). Each piece is compared by what it draws.
+// Between the pieces of a part (each one element), so a part drawn again is compared piece by piece.
+const PIECE = '\u0001';
+function replaceChanged(group: SVGGElement, before: string, after: string): void {
+  const oldPieces = before ? before.split(PIECE) : [], newPieces = after ? after.split(PIECE) : [];
+  const nodes = Array.from(group.children);
+  if (nodes.length !== oldPieces.length) { group.innerHTML = newPieces.join(''); return; }
+  const unused = new Map<string, Element[]>();
+  const wanted = new Map<string, number>();
+  for (const piece of newPieces) wanted.set(piece, (wanted.get(piece) ?? 0) + 1);
+  // the pieces already drawn that stay; the others go, and are stepped over meanwhile so nothing else has to move
+  const going = new Set<Element>();
+  nodes.forEach((node, index) => {
+    const piece = oldPieces[index];
+    if ((wanted.get(piece) ?? 0) > 0) { wanted.set(piece, wanted.get(piece)! - 1); unused.set(piece, [...(unused.get(piece) ?? []), node]); } else going.add(node);
+  });
+  const holder = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  let at: Element | null = group.firstElementChild;
+  for (const piece of newPieces) {
+    while (at && going.has(at)) at = at.nextElementSibling;
+    let placed = unused.get(piece)?.shift();
+    if (!placed) { holder.innerHTML = piece; placed = holder.firstElementChild ?? undefined; }
+    if (!placed) continue;
+    if (at === placed) { at = at.nextElementSibling; continue; }
+    group.insertBefore(placed, at);
+  }
+  going.forEach(node => node.remove());
 }
 // The map's page drawn again in place: false when it is not on the screen as built (then the whole page is drawn).
 function patchPage(): boolean {
@@ -2210,7 +2264,9 @@ function patchPage(): boolean {
   if (groups.length !== fresh.parts.length) return false;
   if (page.className !== fresh.page) page.className = fresh.page;
   if (card.className !== fresh.card) card.className = fresh.card;
-  fresh.parts.forEach((part, index) => { if (part !== shown!.parts[index]) groups[index].innerHTML = part; });
+  fresh.parts.forEach((part, index) => {
+    if (part !== shown!.parts[index]) replaceChanged(groups[index], shown!.parts[index], part);
+  });
   // the bars round the map: each put back whole when it changed (the bar under the selection may come or go)
   const swap = (selector: string, before: string, after: string, beforeNode: Element | null) => {
     if (before === after) return;
