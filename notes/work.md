@@ -27,6 +27,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 ## Now: mountains (her, 19 Dec 03:07; started 20 Dec 00:35)
 - Next (her 00:39): a picture for each of the 6 sizes, from her new mountain shots, cut the lakes' way
   (tools/images/lake-from-shots; detect.json, the red tile in each shot, was never saved: remake it on her shots).
+- 4x4 (622:562, her 7 shots 00:42): grid solved (x up-right, y up-left; her bar's 624:564 = screen centre). Her
+  00:48: no cut-out, one soft crop around the ruins faded into our map. tools/images/mountains/mountain_4x4_soft.py,
+  on_map.py; shown on our ice field 01:05, waiting on her verdict. Not in public/ yet.
 - 1,929 WOS Nerds mountains saved 20 Dec (data/captures/wos-nerds-mountains.json; six sizes in wos-nerds-map.md),
   drawn
   once in their own layer over the territory, like lakes and resources (fixed-squares.ts / lake pictures).
