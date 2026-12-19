@@ -1099,6 +1099,11 @@ function watchSkinHover(): void {
   // a held picture stays until the finger touches anywhere else
   document.addEventListener('pointerdown', event => { if (event.pointerType !== 'mouse' && !buttonOf(event)) hide(); }, true);
   document.addEventListener('pointerout', event => { if (buttonOf(event) && (event as PointerEvent).pointerType === 'mouse') hide(); });
+  // a pick draws the buttons again, so the one left under the pointer never says it was left (her, 19 Dec 05:58):
+  // the picture also goes as soon as the pointer moves anywhere off the skins
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse' && !buttonOf(event) && document.querySelector('.hive-page .hm-skin-big')) hide();
+  });
   document.addEventListener('contextmenu', event => { if (buttonOf(event)) event.preventDefault(); });
 }
 // Down the side: the arrow and the hand, a line, then the tools that place.
