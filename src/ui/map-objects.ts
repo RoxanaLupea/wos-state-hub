@@ -96,6 +96,43 @@ export const PICTURES: Record<string, Picture> = {
   'facility-4': picture('facility-4', 0.499, 0.658, 0.998, 0.941, 0),
   'castle-ally': picture('castle-ally', 0.498, 0.758, 0.991, 1.317, 0.3),
   'castle-other': picture('castle-other', 0.495, 0.733, 0.988, 1.192, 0.3),
+  // The FC castle: every castle above furnace level 30 shows it, zoomed in (her, 19 Dec 03:14: the game's FC10
+  // castle, used for all FCs). Castle skins: her pictures (19 Dec), names from the WOS Wiki's City Skins, the city's
+  // 0.3 kept; base measured with tools/images/measure-base.py.
+  'castle-fc': picture('castle-fc', 0.493, 0.644, 0.975, 0.910, 0.3),
+  'castle-skin-dreamheart': picture('castle-skin/dreamheart', 0.506, 0.773, 0.983, 1.216, 0.3), // Dreamheart
+  'castle-skin-knight-of-the-watch': picture('castle-skin/knight-of-the-watch', 0.497, 0.744, 0.966, 1.161, 0.3), // Knight of the Watch
+  'castle-skin-cloud-fantasy': picture('castle-skin/cloud-fantasy', 0.500, 0.682, 0.995, 1.172, 0.3), // Cloud Fantasy
+  'castle-skin-sporehaven': picture('castle-skin/sporehaven', 0.484, 0.581, 0.965, 0.932, 0.3), // Sporehaven
+  'castle-skin-treasure-stronghold': picture('castle-skin/treasure-stronghold', 0.502, 0.681, 0.992, 0.875, 0.3), // Treasure Stronghold
+  'castle-skin-dragon-invasion': picture('castle-skin/dragon-invasion', 0.499, 0.740, 0.993, 1.219, 0.3), // Dragon Invasion
+  'castle-skin-snowy-bells': picture('castle-skin/snowy-bells', 0.497, 0.723, 0.984, 1.151, 0.3), // Snowy Bells
+  'castle-skin-dream-of-atlantis': picture('castle-skin/dream-of-atlantis', 0.502, 0.652, 0.992, 1.004, 0.3), // Dream of Atlantis
+  'castle-skin-fantasy-circus': picture('castle-skin/fantasy-circus', 0.483, 0.699, 0.954, 1.034, 0.3), // Fantasy Circus
+  'castle-skin-nightmare-mansion': picture('castle-skin/nightmare-mansion', 0.506, 0.727, 0.976, 1.034, 0.3), // Nightmare Mansion
+  'castle-skin-pyrois': picture('castle-skin/pyrois', 0.508, 0.760, 0.979, 1.082, 0.3), // Pyrois
+  'castle-skin-bountiful-banqueter': picture('castle-skin/bountiful-banqueter', 0.515, 0.668, 0.965, 1.051, 0.3), // Bountiful Banqueter
+  'castle-skin-windmill-village': picture('castle-skin/windmill-village', 0.516, 0.660, 0.961, 0.912, 0.3), // Windmill Village
+  'castle-skin-lost-city': picture('castle-skin/lost-city', 0.497, 0.672, 0.989, 1.099, 0.3), // Lost City
+  'castle-skin-forgetown': picture('castle-skin/forgetown', 0.490, 0.648, 0.973, 1.082, 0.3), // Forgetown
+  'castle-skin-arena-of-stars': picture('castle-skin/arena-of-stars', 0.509, 0.632, 0.979, 0.791, 0.3), // Arena of Stars
+  'castle-skin-dragonhold': picture('castle-skin/dragonhold', 0.501, 0.783, 0.985, 1.493, 0.3), // Dragonhold
+  'castle-skin-winter-watcher': picture('castle-skin/winter-watcher', 0.503, 0.701, 0.984, 1.166, 0.3), // Winter Watcher
+  'castle-skin-easter-egg-plant': picture('castle-skin/easter-egg-plant', 0.507, 0.459, 0.979, 0.816, 0.3), // Easter Egg-Plant
+  'castle-skin-emperor-penguin-slopes': picture('castle-skin/emperor-penguin-slopes', 0.501, 0.482, 0.988, 1.208, 0.3), // Emperor Penguin Slopes
+  'castle-skin-abundance-farm': picture('castle-skin/abundance-farm', 0.498, 0.646, 0.992, 1.036, 0.3), // Abundance Farm
+  'castle-skin-helios-outpost': picture('castle-skin/helios-outpost', 0.511, 0.715, 0.974, 1.108, 0.3), // Helios Outpost
+  'castle-skin-phantom-waltz': picture('castle-skin/phantom-waltz', 0.525, 0.687, 0.945, 0.885, 0.3), // Phantom Waltz
+  'castle-skin-gacha-rocket': picture('castle-skin/gacha-rocket', 0.515, 0.699, 0.945, 1.045, 0.3), // Gacha Rocket
+  'castle-skin-fiery-melody': picture('castle-skin/fiery-melody', 0.521, 0.609, 0.953, 0.930, 0.3), // Fiery Melody
+  'castle-skin-bountiful-dream': picture('castle-skin/bountiful-dream', 0.493, 0.617, 0.980, 1.488, 0.3), // Bountiful Dream
+  'castle-skin-leaping-koi': picture('castle-skin/leaping-koi', 0.500, 0.727, 0.996, 1.032, 0.3), // Leaping Koi
+  'castle-skin-spring-watcher': picture('castle-skin/spring-watcher', 0.500, 0.625, 0.996, 0.938, 0.3), // Spring Watcher
+  'castle-skin-nimbus-citadel': picture('castle-skin/nimbus-citadel', 0.500, 0.695, 0.996, 0.955, 0.3), // Nimbus Citadel
+  'castle-skin-dancing-lion': picture('castle-skin/dancing-lion', 0.499, 0.725, 0.989, 1.080, 0.3), // Dancing Lion
+  'castle-skin-snowman-rhapsody': picture('castle-skin/snowman-rhapsody', 0.500, 0.638, 0.996, 0.924, 0.3), // Snowman Rhapsody
+  'castle-skin-celebratory-pudding': picture('castle-skin/celebratory-pudding', 0.495, 0.729, 0.986, 1.219, 0.3), // Celebratory Pudding
+  'castle-skin-frostflame-knight': picture('castle-skin/frostflame-knight', 0.499, 0.752, 0.992, 1.296, 0.3), // Frostflame Knight
   // Measured 16 Dec from the pictures' widest row (the fortress by its ground's corners: its widest row is its
   // towers); not on the map yet.
   fortress: picture('fortress', 0.492, 0.68, 0.984, 0.978, 0),
@@ -549,16 +586,24 @@ export class NoPorting extends AreaObject {
 // III-V reach 4, VI reach 6 (sizes not known in game yet). Globes can sit next to each other; where domains overlap
 // only the highest level counts, so the smaller buff is lost there; the map shows the areas so they are placed well
 // (her, 16 Dec 01:10). Its owner gives the buff to the players sitting in it.
+// Castles above this furnace level show the FC castle (her, 19 Dec 03:14: "everything above level 30").
+const FC_FROM = 30;
 export class City extends AreaObject {
   readonly effect = 'buff';
   globeLevel = 0;
   // A player's castle skin, to come (her, 16 Dec 14:07: "we'll be able to set castle skins for players too, but
   // later"): its name, whose picture (PICTURES['castle-skin-<name>']) replaces the plain castle once she sends it.
   skin = '';
-  constructor(readonly playerId: string, readonly name: string, x: number, y: number, owner: string | undefined, picture: Picture) {
+  constructor(readonly playerId: string, readonly name: string, x: number, y: number, owner: string | undefined, picture: Picture,
+    readonly furnace: number | null = null) {
     super('city', x, y, 2, picture, owner, false, 'now', true);
   }
-  override get shownPicture(): Picture { return (this.skin && PICTURES[`castle-skin-${this.skin}`]) || this.picture; }
+  // Its skin when it has one; else above furnace level 30 the FC castle; else the plain castle (her, 19 Dec 03:08-03:14).
+  override get shownPicture(): Picture {
+    const skin = this.skin && PICTURES[`castle-skin-${this.skin}`];
+    if (skin) return skin;
+    return this.furnace !== null && this.furnace > FC_FROM ? PICTURES['castle-fc'] : this.picture;
+  }
   reach(): number { return this.globeLevel === 0 ? 0 : [2, 2, 4, 4, 4, 6][this.globeLevel - 1]; }
   override canLock(): boolean { return false; }
   override canMove(view: 'now' | 'plan'): boolean { return view === 'plan'; }

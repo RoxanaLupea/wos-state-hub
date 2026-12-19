@@ -123,7 +123,7 @@ export async function readStateBoards(states: number[]): Promise<Row[]> {
 // positions (her, 15 Dec).
 export async function readMapCities(stateNumber: number): Promise<Row[]> {
   const { data, error } = await database().from('game_players')
-    .select('player_id, alliance_tag, name:data->player->>nick_name, x:data->player->>x, y:data->player->>y')
+    .select('player_id, alliance_tag, name:data->player->>nick_name, x:data->player->>x, y:data->player->>y, furnace:data->player->>furnace_level')
     .eq('state_number', stateNumber).not('data->player->>x', 'is', null);
   if (error) throw new Error(error.message);
   return (data ?? []) as Row[];

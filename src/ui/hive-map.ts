@@ -22,7 +22,7 @@ import { type Corner, readLakeCorners, addLakeCorners, removeLakeCorners } from 
 import { readLakePieces, saveLakePieces, removeLakePiece } from '../data/lake-pieces.ts';
 import { type PlacedElement, type MapSelection, shareMapSelections, watchMapElements, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt, setMapElementsLocked, askToUnlock, lockShape, unlockShape, setShapeLocked, importMapItems } from '../data/map-elements.ts';
 
-export interface MapCity { id: string; name: string; tag: string; x: number; y: number }
+export interface MapCity { id: string; name: string; tag: string; x: number; y: number; furnace: number | null }
 
 const SIDE = 1200;
 const HALF_WIDTH = TILE_WIDTH / 2, HALF_HEIGHT = 0.5;
@@ -423,7 +423,7 @@ function buildObjects(items: PlacedElement[], cities: MapCity[]) {
   const ordered = [...items].sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   const placedObjects = ordered.map((one, index) => ({ id: one.id, item: one, object: objectFor(one.kind, one.x, one.y, one.allianceId, index, one.kind.split(':')[1], one.locked) }));
   const cityObjects = cities.map(city => ({ id: city.id, city,
-    object: new City(city.id, city.name, city.x, city.y, city.tag, PICTURES[allies.has(city.tag) ? 'castle-ally' : 'castle-other']) }));
+    object: new City(city.id, city.name, city.x, city.y, city.tag, PICTURES[allies.has(city.tag) ? 'castle-ally' : 'castle-other'], city.furnace) }));
   // An alliance's bear traps are BT1 and BT2 in the order they were placed (her, 16 Dec 01:27).
   const traps = new Map<string, number>();
   for (const one of placedObjects) if (one.object instanceof Building && one.object.kind === 'bear-trap') {

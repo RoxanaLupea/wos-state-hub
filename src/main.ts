@@ -2624,7 +2624,8 @@ function workingPageMarkup(openPage: string, subPage: string): string {
       mapCitiesAsked = true;
       readMapCities(Number(STATE_NUMBER)).then(rows => {
         mapCities = rows.map(row => ({ id: String(row.player_id), name: String(row.name ?? ''), tag: String(row.alliance_tag ?? ''),
-          x: Number(row.x), y: Number(row.y) })).filter(city => Number.isFinite(city.x) && Number.isFinite(city.y));
+          x: Number(row.x), y: Number(row.y),
+          furnace: row.furnace === null || row.furnace === undefined || !Number.isFinite(Number(row.furnace)) ? null : Number(row.furnace) })).filter(city => Number.isFinite(city.x) && Number.isFinite(city.y));
         draw();
       }).catch(() => { mapCitiesAsked = false; });
     }
