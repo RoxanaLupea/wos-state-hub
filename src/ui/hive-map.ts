@@ -208,6 +208,8 @@ export interface HiveHooks {
   isAdmin?: boolean;
   // The viewer's own game accounts (in-game ids): each player sets the skin of their own castles (her, 19 Dec 03:36).
   ownPlayerIds?: string[];
+  // anyone with a role on the site sets any castle's skin (her, 19 Dec 06:05: "admins, R4s, map, anything")
+  setsAnySkin?: boolean;
   // Saving a castle's skin ('' for none); without it a pick lasts until the page reloads.
   saveSkin?: (playerId: string, skin: string) => Promise<void>;
   // The alliance whose plan this is (My alliance › Hive); none on State › Map.
@@ -1059,7 +1061,7 @@ const mapWidth = (picture: Picture) => picture.fit / picture.baseWidth;
 function skinsMarkup(): string {
   const city = selectedCity ? keptObjects?.cityObjects.find(one => one.id === selectedCity) : undefined;
   if (!city || !hooks) return '';
-  if (!(hooks.isAdmin || hooks.isMapKeeper || (hooks.ownPlayerIds ?? []).includes(city.id))) return '';
+  if (!(hooks.isAdmin || hooks.isMapKeeper || hooks.setsAnySkin || (hooks.ownPlayerIds ?? []).includes(city.id))) return '';
   const choices = skinChoices();
   const scale = Math.min(...choices.map(one => (SKIN_BOX - 4) / Math.max(mapWidth(one.picture), mapWidth(one.picture) * one.picture.heightToWidth)));
   const now = city.object.skin;
