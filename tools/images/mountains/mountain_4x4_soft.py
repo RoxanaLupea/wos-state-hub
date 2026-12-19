@@ -25,7 +25,7 @@ add(I7,np.float32([[1,0,86.49],[0,1,568.77]]),ok7)
 corners=np.array([pos(621.5,561.5),pos(625.5,561.5),pos(625.5,565.5),pos(621.5,565.5)])+PAD
 dia=np.zeros((HH,WW),np.uint8); cv2.fillPoly(dia,[corners.astype(np.int32)],255)
 FADE=20   # screen px past the edge
-LIGHT_FADE=110   # screen px inside the edge over which the light patches fade
+LIGHT_FADE=150   # screen px inside the edge over which the light patches fade
 dist=cv2.distanceTransform((dia==0).astype(np.uint8),cv2.DIST_L2,5)
 alpha=np.clip(1-dist/FADE,0,1)**1.5
 miss=((alpha>0)&~have).astype(np.uint8)
@@ -35,7 +35,14 @@ print('diamond pixels missing:',int(((dia>0)&~have).sum()))
 # the game's light ground patches fade out towards the diamond's edge (transparency, real colours); ruins and the
 # darker ground stay solid to the edge, so no straight line shows where a light patch meets our ground
 Lc=cv2.cvtColor(np.clip(canvas,0,255).astype(np.uint8),cv2.COLOR_BGR2GRAY).astype(np.float32)
-light=cv2.GaussianBlur(np.clip((Lc-100)/14,0,1),(0,0),3)
+fc=canvas; rbc=cv2.GaussianBlur(fc[...,2]-fc[...,0],(0,0),1.5)
+mu=cv2.blur(Lc,(5,5)); sd=np.sqrt(np.maximum(cv2.blur(Lc*Lc,(5,5))-mu*mu,0))
+ruins=((Lc<48)|((rbc>-3)&(sd>7))|(rbc>5)).astype(np.uint8)
+n,lab,st,_=cv2.connectedComponentsWithStats(cv2.morphologyEx(ruins,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8)),8)
+ruins=np.isin(lab,[i for i in range(1,n) if st[i,4]>=80]).astype(np.float32)
+scorch=np.clip((86-Lc)/12,0,1)                       # ground darker than the plain ground: scorch, shadows, craters
+solid=cv2.GaussianBlur(np.maximum(cv2.dilate(ruins,np.ones((5,5),np.uint8)),scorch),(0,0),3)
+light=1-np.clip(solid,0,1)                           # plain ground, light or dark: fades near the edge
 inside=cv2.distanceTransform((dia>0).astype(np.uint8),cv2.DIST_L2,5)
 keep=np.clip(inside/LIGHT_FADE,0,1)
 alpha=alpha*(1-light*(1-keep))
