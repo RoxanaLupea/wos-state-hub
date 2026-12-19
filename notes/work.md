@@ -10,8 +10,12 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   game; the boxing ring unnamed), in PICTURES as castle-skin-<name> (City.skin picks one; no way to set a player's skin yet). Frost Sphere I-III pictures made (no globe on the map yet).
 - Skin column on the preview (19 Dec 05:15): select a castle, a second column beside the tools (two a row, as tall as
   the map) with plain castle, FC castle, Frost Spheres I-III, then skins by name; pictures at their map size next to
-  each other (her 05:10). Admins, map keepers and the castle's own player. Picks last until reload: saving needs a
-  game_players-side column, waiting for her yes.
+  each other (her 05:10). Admins, map keepers and the castle's own player. Saved (her yes 05:20): table castle_skins
+  (supabase/castle-skins.sql), one row a player; picking the shown skin again clears it.
+- Names: at most 16 letters, never wider than two tiles, so they never overlap (her 05:16).
+- Resources after a refresh: asked for as soon as they are read (they waited for the next move, her 05:28).
+- Waits on her: how big castles should be next to a mill; resources kept in the site (file, or finished pictures).
+- Names still missing: boxing ring (unnamed-41), beaver, submarine.
 - Her see-through pictures (05:49 batch) replace cuts; never measure or cut her see-through pictures.
 
 ## After that: mountains (her, 19 Dec 03:07), its own chat
