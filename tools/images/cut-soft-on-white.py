@@ -10,6 +10,7 @@ How much a pixel differs from white (255 minus its lowest channel) decides it:
   shows on a dark page (the rule cut-on-white.py keeps for its outline).
 --keep: a black and white picture of the same size; only its white part is kept (drawn by hand around the parts).
 --size: longest side of the result (default 512, as cut-on-white.py); 0 keeps the source size.
+--trim N: the outer edge is pulled in N source pixels (a light rim left around balloons, her 04:30).
 --own-colour: every pixel keeps its own colour (for pale smoke and ice, which the rim colour would darken).
 Roxanne, 19 Dec 04:25: the carousel's smoke and the heart balloons' edges were cut badly by cut-on-white.py.
 """
@@ -57,6 +58,10 @@ soft = np.clip((diff - 8) / (solid_from - 8), 0, 1)
 alpha = np.maximum(solid.astype(np.float32), soft)
 if keep is not None:
     alpha *= keep
+if '--trim' in args:
+    n = int(args[args.index('--trim') + 1])
+    alpha = np.minimum(alpha, cv2.erode(alpha, np.ones((2 * n + 1, 2 * n + 1), np.uint8)))
+    alpha = cv2.GaussianBlur(alpha, (0, 0), 1)
 
 # Colour of see-through pixels: taken from the object just inside (filled outward from the solid part).
 colour = rgb.copy()
