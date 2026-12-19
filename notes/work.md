@@ -33,7 +33,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - 5x5 (563:567, her 6 shots 01:01, red tiles on 4 of its corners: matches WOS Nerds exactly): same method, shared
   in tools/images/mountains/mountain_soft.py (make), mountain_5x5.py; on_map.py shows any size on the castle ground.
   Shown 01:10. Her 01:05: every mountain of one size uses the same picture, same way round (WOS Nerds agrees: each
-  size always lies the same way). Left: 6x6, 8x8, 4x6, 5x3 (her shots). Not in public/ yet.
+  size always lies the same way). 4x4 and 5x5 APPROVED (her 01:06), kept in tools/images/mountains/approved/ (not on
+  the site; ask preview or live when they go on the map). Next (her 01:06 "we move on"): 6x6, 8x8, 4x6, 5x3 from her shots. Not in public/ yet.
 - 1,929 WOS Nerds mountains saved 20 Dec (data/captures/wos-nerds-mountains.json; six sizes in wos-nerds-map.md),
   drawn
   once in their own layer over the territory, like lakes and resources (fixed-squares.ts / lake pictures).

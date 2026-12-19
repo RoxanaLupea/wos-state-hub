@@ -433,3 +433,8 @@ its top. Re-cut 04:09 (her: cut into the globe and a comet, left glow on the bas
 parts, each drawn by hand on her picture (globe and base ellipses, a shape per comet/crystal/flame), all else off;
 all three on one canvas (1024 x 1013), anchored on the base's bottom middle, the sphere 10% wider each step
 (407, 448, 489 px; bases 486, 547, 616 px). III came on white: its smoke and flames made see-through against white.
+
+## Mountains (from her shots, 20 Dec; approved 01:06; not in public/ yet: preview or live asked when they go on the map)
+- tools/images/mountains/approved/mountain-4x4.png: 4x4 at 622:562 (her 7 shots 00:42), about 286 px a tile, whole diamond, real colours, plain ground fades near the edge, 20 px fade past it. tools/images/mountains/mountain_4x4_soft.py
+- tools/images/mountains/approved/mountain-5x5.png: 5x5 at 563:567 (her 6 shots 01:01), about 201 px a tile, same method. tools/images/mountains/mountain_5x5.py, mountain_soft.py
+- Her 01:05: every mountain of one size uses the same picture, same way round.
