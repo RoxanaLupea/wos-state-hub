@@ -108,7 +108,7 @@ export const PICTURES: Record<string, Picture> = {
   'castle-fc': picture('castle-fc', 0.492, 0.706, 1.000, 0.910, 0.753),
   'castle-skin-dreamheart': picture('castle-skin/dreamheart', 0.515, 0.773, 1.000, 1.243, 0.585), // Dreamheart
   'castle-skin-knight-of-the-watch': picture('castle-skin/knight-of-the-watch', 0.501, 0.785, 1.000, 1.246, 0.656), // Knight of the Watch
-  'castle-skin-cloud-fantasy': picture('castle-skin/cloud-fantasy', 0.497, 0.713, 1.000, 1.172, 0.570), // Cloud Fantasy
+  'castle-skin-cloud-fantasy': picture('castle-skin/cloud-fantasy', 0.516, 0.701, 1.000, 1.034, 0.813), // Cloud Fantasy
   'castle-skin-sporehaven': picture('castle-skin/sporehaven', 0.480, 0.713, 1.000, 1.004, 0.679), // Sporehaven
   'castle-skin-treasure-stronghold': picture('castle-skin/treasure-stronghold', 0.502, 0.714, 1.000, 0.930, 0.685), // Treasure Stronghold
   'castle-skin-golden-kingdom-ruins': picture('castle-skin/golden-kingdom-ruins', 0.500, 0.693, 1.000, 1.020, 0.624), // Golden Kingdom Ruins (her 1 Dec game screenshot)
