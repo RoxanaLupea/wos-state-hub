@@ -264,3 +264,4 @@ Mistakes: 50
 - 18 Dec 23:05: called the blue tile in the lake mock-up a hover mark without checking; it was the tile chosen by typing X and Y, which the preview always marks blue, even on water.
 - 18 Dec 23:35: asked her again to approve the lake import she had already approved; the database tool's own confirmation timed out and was not hers to repeat.
 - 19 Dec 02:31: Skills page split the Damage category across two columns; a category must stay whole and move to the next column. Also sent the same page twice (monitor and laptop): send one picture.
+- 19 Dec 04:02: on Oracle's "Castle skin" I guessed it was the globe and gave the guess as a lead; she: "you're drifting and hallucinating". Say only what was seen.
