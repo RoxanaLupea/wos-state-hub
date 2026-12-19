@@ -56,3 +56,16 @@ numbers show it. Verdicts: holds / does not hold / can't tell.
 - Turns in the bear (theory-crafting, Jul 2026): a working theory, the tester says so. Bear battles have 10 turns;
   Wayne S1 active on turns 4 and 8, Sonya S3 on 5 and 10, Bradley S3 and Jeronimo S3 on 4, 5, 8 and 9. Wayne's turns
   came from an older test with few troops that the tester was not fully sure of.
+- Mia against Jessie (hero-joiner-skills-analysis, Nov 2024, 3k troops a side, skill levels not 5): holds as an
+  observation. 39 rallies with Mia gave many different survivor counts; one Jessie rally gave 614 survivors and Mia did
+  worse in only 1 of 39. So many different results means Mia's chance is rolled many times in a battle, not once per
+  rally (once per rally would give only two results).
+
+## Not checked yet
+
+Bookmarks: joiner skills like city buffs; bear damage and the square root of troops; Hector S2 before and after its
+update; Hector and Flint; Renee before and after her update, Renee S2, Renee + Gwen; pets and buffs adding before the
+base stats; Gwen; Hector S2 and Ahmose S1 in the bear; troop stats shown in game not accurate; FC skills and Ambusher
+applying to all troops; 1,500 rounds the most shown. Channels: data-stacking-def-battle,
+chat-stats-additive-or-multiplicative, howto-battle-test, creating-a-testing-character, guide-joiner-skills. The WOS
+Nerds Drive folders: experiments, data, calculators.
