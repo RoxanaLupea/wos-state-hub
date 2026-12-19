@@ -304,7 +304,23 @@ const FORT_RUINS_GONE = goneAt(FORT_RUINS_TIMES);
 const CASTLE_RUINS_GONE = goneAt(CASTLE_RUINS_TIMES);
 // Names shrink with the map below a tile of 31 pixels and go once they are too small to read (about 7 pixels high, a
 // tile of 17 pixels; her, 19 Dec 00:42: "when we cannot display them anymore, we have to hide them"): CSS .names-gone.
-const NAMES_GONE = TILE_WIDTH / 17;
+// Castle names never overlap (her, 19 Dec 05:20: "max 16 characters and they should not overlap each other under no
+// circumstances"): each fits the width of its own 2x2 castle, the room between two castles side by side, at every zoom.
+// So the name is a fixed size on the map (NAME_SIZE map units, CSS .hm-city-name), a name wider than the room is
+// squeezed into it, and names go once they are under about 7 pixels high.
+const NAME_MOST_LETTERS = 16;
+const NAME_SIZE = 0.27;
+const NAME_ROOM = +(2 * TILE_WIDTH - 0.08).toFixed(2);
+// A name's width in map units at NAME_SIZE: wide letters (CJK, fullwidth, capitals) counted wider, so it errs wide.
+function nameWidth(name: string): number {
+  let ems = 0;
+  for (const letter of Array.from(name)) {
+    const code = letter.codePointAt(0) ?? 0;
+    ems += code > 0x2E80 ? 1 : /[A-Z0-9MW@#%&]/.test(letter) ? 0.74 : 0.6;
+  }
+  return ems * NAME_SIZE;
+}
+const NAMES_GONE = 1 / (7 / NAME_SIZE);
 // Castles, banners, HQs and resources go together once a tile is about 13 screen pixels: the whole hive still shows with
 // its castles told apart (her, 19 Dec 00:42: between the 18 px and 9 px pictures).
 const CASTLES_GONE = TILE_WIDTH / 13;
@@ -2217,7 +2233,9 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   const sorted = [...cities].sort((a, b) => (b.x + b.y) - (a.x + a.y));
   const cityNames = '<g class="hm-city-names">' + sorted.filter(city => !region?.castlesGone && nearRegion(city.x, city.y, 2, 4)).map(city => {
     const [middleX, middleY] = at(city.x + 1, city.y + 1);
-    return `<text class="hm-city-name${allies.has(city.tag) ? ' ally' : ''}" x="${middleX.toFixed(2)}" y="${(middleY + 0.2).toFixed(2)}">${escapeForPage(city.name)}</text>`;
+    const name = Array.from(city.name).slice(0, NAME_MOST_LETTERS).join('');
+    const squeeze = nameWidth(name) > NAME_ROOM ? ` textLength="${NAME_ROOM}" lengthAdjust="spacingAndGlyphs"` : '';
+    return `<text class="hm-city-name${allies.has(city.tag) ? ' ally' : ''}" x="${middleX.toFixed(2)}" y="${(middleY + 0.2).toFixed(2)}"${squeeze}>${escapeForPage(name)}</text>`;
   }).join('') + '</g>';
   // Zoomed out, the alliances' names where most of their members are (her: "we should see names, not the castles").
   const names = Array.from(byTag.entries()).filter(([tag, members]) => tag && members.length >= 3).map(([tag, members]) => {
