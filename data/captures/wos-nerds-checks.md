@@ -34,3 +34,7 @@ numbers show it. Verdicts: holds / does not hold / can't tell.
 - Jessie and Alonso add (kavislavis, chat-question-help, 26 Dec 2025): can't tell. Bear rally 7k T6: Jessie 21,450;
   Jessie + Alonso level 1 joiner 22,382. The conclusion rests on assuming 10 turns and one chance roll per turn: adding
   gives 4.997 procs (a whole number), multiplying 4.35. No Skill Details count of Alonso's procs was posted.
+- Reina copies add, Reina multiplies with Jessie (elandion, chat-question-help, 6 May 2025, bear): holds. Reina
+  level 2 (15%) alone: 45,933. He predicted 49,927 for adding a level 1 Reina (10%): 45,933 x 1.25 / 1.15 = 49,927, and
+  got 49,927, so copies add. Then Jessie level 4 (20%) with the level 2 Reina: 55,119 = 45,933 x 1.20; adding would
+  give 53,921. Reina's Normal Attack Damage Up is a different group from Jessie's damage dealt.
