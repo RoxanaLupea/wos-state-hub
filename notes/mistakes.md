@@ -265,3 +265,4 @@ Mistakes: 50
 - 18 Dec 23:35: asked her again to approve the lake import she had already approved; the database tool's own confirmation timed out and was not hers to repeat.
 - 19 Dec 02:31: Skills page split the Damage category across two columns; a category must stay whole and move to the next column. Also sent the same page twice (monitor and laptop): send one picture.
 - 19 Dec 04:02: on Oracle's "Castle skin" I guessed it was the globe and gave the guess as a lead; she: "you're drifting and hallucinating". Say only what was seen.
+- 19 Dec 04:09: Frost Spheres cut with one shape rule: cut into the globe and a comet, left glow on the base; and shown on white so she could not see the cut. Cut by parts, show cuts on a dark page.

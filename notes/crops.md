@@ -424,5 +424,7 @@ Cut note: mystic-waltz (pumpkin DJ) keeps the lower part of its light beams, cut
 map/frost-sphere-1.png, -2.png, -3.png, from her 1000132954.png, 1000132952.png, 1000132956.jpg. Her words (04:04-04:06): II
 must not be smaller than I, nor III than II; the base kept only up to its light ring. Made by a one-off script (ring and
 ball measured by hand): outside the ring the base glow is cut, effects above the base fade out over 80 source px before
-its top; all three on one canvas (1024 x 876), anchored on the base's bottom middle, the sphere 10% wider each step
+its top. Re-cut 04:09 (her: cut into the globe and a comet, left glow on the base and sides): now cut by
+parts, each drawn by hand on her picture (globe and base ellipses, a shape per comet/crystal/flame), all else off;
+all three on one canvas (1024 x 1013), anchored on the base's bottom middle, the sphere 10% wider each step
 (407, 448, 489 px; bases 486, 547, 616 px). III came on white: its smoke and flames made see-through against white.
