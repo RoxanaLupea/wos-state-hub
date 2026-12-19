@@ -3,11 +3,11 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: castle skins (her, 19 Dec 03:08), on the preview (aa63a07)
+## Now: castle skins (her, 19 Dec 03:08), on the preview (6097c23)
 - Zoomed in, every castle above furnace level 30 shows the FC castle (her FC10 picture, all FCs; her 03:14); 30 and
   under keep the plain castle. City.furnace from game_players data.player.furnace_level.
-- 40 of her pictures cut (notes/crops.md, last section): FC castle + 33 skins named from the WOS Wiki, in PICTURES as
-  castle-skin-<name> (City.skin picks one; no way to set a player's skin yet). 6 have no wiki name: asked her.
+- 40 of her pictures cut (notes/crops.md, last section): FC castle + 39 skins (33 named from the WOS Wiki, 6 from her
+  game), in PICTURES as castle-skin-<name> (City.skin picks one; no way to set a player's skin yet). She has more to send.
 
 ## After that: mountains (her, 19 Dec 03:07), its own chat
 - 1,929 WOS Nerds mountains (data/captures/wos-nerds-map.md; sizes and coordinates given in the 18 Dec chat), drawn
