@@ -25,12 +25,20 @@ add(I7,np.float32([[1,0,86.49],[0,1,568.77]]),ok7)
 corners=np.array([pos(621.5,561.5),pos(625.5,561.5),pos(625.5,565.5),pos(621.5,565.5)])+PAD
 dia=np.zeros((HH,WW),np.uint8); cv2.fillPoly(dia,[corners.astype(np.int32)],255)
 FADE=20   # screen px past the edge
+LIGHT_FADE=110   # screen px inside the edge over which the light patches fade
 dist=cv2.distanceTransform((dia==0).astype(np.uint8),cv2.DIST_L2,5)
 alpha=np.clip(1-dist/FADE,0,1)**1.5
 miss=((alpha>0)&~have).astype(np.uint8)
 hv=have.astype(np.float32); near=cv2.GaussianBlur(canvas*hv[...,None],(0,0),25)/(cv2.GaussianBlur(hv,(0,0),25)[...,None]+1e-4)
 canvas[miss>0]=near[miss>0]   # the two corner tips past every shot: plain ground filled from around them
 print('diamond pixels missing:',int(((dia>0)&~have).sum()))
+# the game's light ground patches fade out towards the diamond's edge (transparency, real colours); ruins and the
+# darker ground stay solid to the edge, so no straight line shows where a light patch meets our ground
+Lc=cv2.cvtColor(np.clip(canvas,0,255).astype(np.uint8),cv2.COLOR_BGR2GRAY).astype(np.float32)
+light=cv2.GaussianBlur(np.clip((Lc-100)/14,0,1),(0,0),3)
+inside=cv2.distanceTransform((dia>0).astype(np.uint8),cv2.DIST_L2,5)
+keep=np.clip(inside/LIGHT_FADE,0,1)
+alpha=alpha*(1-light*(1-keep))
 x0,y0,w,h=cv2.boundingRect(corners.astype(np.int32)); x0-=FADE; y0-=FADE; w+=2*FADE; h+=2*FADE
 rgba=np.dstack([canvas,alpha*255]).astype(np.uint8)[y0:y0+h,x0:x0+w]
 cv2.imwrite('mountain-4x4-soft.png',rgba); np.save('cornerpts.npy',(corners-[x0,y0]))
