@@ -13,5 +13,5 @@ canvas=cv2.inpaint(np.clip(canvas,0,255).astype(np.uint8),orange,7,cv2.INPAINT_T
 R1=np.array([434.0,1380.0]); ex=np.array([101.5,-71.5]); ey=np.array([-100.5,-71.0])
 pos=lambda x,y: R1+(x-563)*ex+(y-848)*ey
 corners=np.array([pos(562.5,847.5),pos(567.5,847.5),pos(567.5,850.5),pos(562.5,850.5)])
-c=make(canvas,np.ones(canvas.shape[:2],bool),corners,'mountain-5x3.png',light_ground=True)
+c=make(canvas,np.ones(canvas.shape[:2],bool),corners,'mountain-5x3.png',light_ground=True,our_snow=np.array([245.,214.,208.]))
 np.save('cornerpts.npy',c); print(corners.round())

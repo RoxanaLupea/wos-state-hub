@@ -4,7 +4,7 @@
 # 4 corners on it (top-right edge order as pos()).
 import cv2, numpy as np
 FADE=20; LIGHT_FADE=150; SNOW_KEEP=18; SNOW_FADE=30
-def make(canvas, have, corners, out, light_ground=False):
+def make(canvas, have, corners, out, light_ground=False, our_snow=None):
     HH,WW=have.shape
     dia=np.zeros((HH,WW),np.uint8); cv2.fillPoly(dia,[corners.astype(np.int32)],255)
     dist=cv2.distanceTransform((dia==0).astype(np.uint8),cv2.DIST_L2,5)
@@ -33,6 +33,12 @@ def make(canvas, have, corners, out, light_ground=False):
         rock=np.isin(lab,[i for i in range(1,n) if st[i,4]>=60]).astype(np.uint8)
         fromrock=cv2.distanceTransform(1-rock,cv2.DIST_L2,5)
         alpha=np.minimum(alpha,np.clip(1-(fromrock-SNOW_KEEP)/SNOW_FADE,0,1))
+        if our_snow is not None:   # the snow round the base brought to our ice field's snow; the rock keeps its colours
+            snow=(scorch<0.5)&(dia>0)
+            game_snow=np.median(canvas[snow],axis=0)
+            lift=np.clip(our_snow/game_snow,1,1.5)
+            w=np.clip(cv2.GaussianBlur(1-np.clip(scorch,0,1),(0,0),2),0,1)[...,None]
+            canvas=canvas*(1-w)+np.clip(canvas*lift,0,255)*w
     else:
         alpha=alpha*(1-plain*(1-np.clip(inside/LIGHT_FADE,0,1)))
     x0,y0,w,h=cv2.boundingRect(corners.astype(np.int32)); x0-=FADE; y0-=FADE; w+=2*FADE; h+=2*FADE
