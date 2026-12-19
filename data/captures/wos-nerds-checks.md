@@ -23,3 +23,14 @@ numbers show it. Verdicts: holds / does not hold / can't tell.
   - So: copies of each add; Lumak (enemy damage dealt down) and Sergey (damage taken down) are different groups.
   - The first Lumak post shows only the run with heroes; the no-hero run is in the follow-up post. Single runs, but
     identical repeats give identical reports (her Solo tests, Nov 2026).
+- Logan "is a Ling type joiner" (こっこ kok, theory-crafting, 22 Dec 2025): can't tell. Two rallies of 40,000 against
+  30,000 infantry; Logan 4% + Ling 4%: rally troops hit 2,613 + 7,838 + 19,403 = 29,854; Logan 4% + Lumak 4%:
+  10,372 + 19,260 = 29,632. The direction fits Logan and Ling adding (Logan + Lumak better), but the gap is 0.75%
+  where adding against multiplying predicts about 0.15%, and the first run had 2,613 deaths the second had none, so the
+  two runs are not the same battle.
+- Sonya multiplies with Jessie ('i love roar', bear-discussions, 18 May 2025, level 1): holds. Base 15,043 (the same
+  base as the Jessie and Hendrik test); 1 Jessie + 1 Sonya = 16,427 = 15,043 x 1.05 x 1.04. Sonya's first skill
+  ("increasing Damage") is a different group from Jessie's ("damage dealt").
+- Jessie and Alonso add (kavislavis, chat-question-help, 26 Dec 2025): can't tell. Bear rally 7k T6: Jessie 21,450;
+  Jessie + Alonso level 1 joiner 22,382. The conclusion rests on assuming 10 turns and one chance roll per turn: adding
+  gives 4.997 procs (a whole number), multiplying 4.35. No Skill Details count of Alonso's procs was posted.
