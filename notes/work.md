@@ -3,6 +3,16 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Next: castle skins (her, 19 Dec 03:08), its own chat
+- She sends castle skin pictures: crop each (tools/images/cut-on-white.py), find its name, list it on notes/crops.md,
+  add it as PICTURES['castle-skin-<name>'] (map-objects.ts City.skin is ready for it).
+- Zoomed in, every castle above furnace level 30 (FC) shows the FC castle; only castles under level 30 keep the
+  plain castle we have now.
+
+## After that: mountains (her, 19 Dec 03:07), its own chat
+- 1,929 WOS Nerds mountains (data/captures/wos-nerds-map.md; sizes and coordinates given in the 18 Dec chat), drawn
+  once in their own layer over the territory, like lakes and resources (fixed-squares.ts / lake pictures).
+
 ## Now: Hive map (19 Dec 01:05, on the preview)
 - Lakes: all 538 as shapes (supabase/map-lakes.sql), 30 locked; Water tool, Locked N/538, Find next (random). Mountains
   not imported; she handles them.
