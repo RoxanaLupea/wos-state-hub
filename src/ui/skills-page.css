@@ -2,18 +2,16 @@
    the full width, one column on a phone; no boxes, kept apart by space (page-style.md). */
 .work-page.skills-page { max-width: none; padding: 1rem 2rem 1rem; }
 .skill-groups { column-width: 16.5rem; column-gap: 2rem; }
-.skill-groups .work-section { display: block; margin-bottom: 1rem; }
+/* A category is never split: if it does not fit in a column, it moves whole to the next one (her, 19 Dec 02:31). */
+.skill-groups .work-section { display: block; margin-bottom: 1rem; break-inside: avoid; }
 .skill-groups .work-head, .skill-list h3 { break-after: avoid; }
 .skill-groups .work-head { margin-bottom: 0.375rem; }
-.skill-list li { break-inside: avoid; }
 .skill-groups .work-line { font-size: 0.75rem; }
 .skill-list h3 { margin: 0.125rem 0 0.125rem; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--text-faint); }
 .skill-list ul { margin: 0; padding: 0; list-style: none; font-size: 0.8125rem; line-height: 1.28; font-weight: 600; color: var(--text-muted); }
 .skill-hero { color: var(--text); font-weight: 700; }
 .skill-lead { font-size: 0.6875rem; color: var(--text-faint); }
-.skill-groups .work-head + * { break-before: avoid; }
-/* The rally leads' 2nd and 3rd skills, apart below the categories. */
-.skill-leads { margin-top: 0.25rem; }
-.skill-lead-heroes { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1rem 2rem; }
+/* The rally leads' 2nd and 3rd skills: one block after the categories. */
+.skill-lead-heroes .skill-list + .skill-list { margin-top: 0.75rem; }
 .skill-lead-heroes li + li { margin-top: 0.25rem; }

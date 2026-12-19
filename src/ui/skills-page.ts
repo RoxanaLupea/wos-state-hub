@@ -112,7 +112,7 @@ export class SkillsPage {
     const confirmed = this.groups.filter(group => group.isConfirmed);
     const untested = this.groups.filter(group => !group.isConfirmed && group.hasSkills);
     return '<div class="work-page skills-page"><div class="skill-groups">' +
-      confirmed.concat(untested).map(group => group.markup()).join('') + '</div>' + this.leadSkillsMarkup() + '</div>';
+      confirmed.concat(untested).map(group => group.markup()).join('') + this.leadSkillsMarkup() + '</div></div>';
   }
 
   // The rally leads' 2nd and 3rd skills, apart from the categories: each hero, then each skill once, with every
@@ -138,7 +138,7 @@ export class SkillsPage {
     const heroes = Array.from(byHero.values()).map(({ hero, lines }) =>
       `<div class="skill-list"><h3>${escapeForPage(String(hero.name))} · generation ${escapeForPage(String(hero.generation))}</h3>` +
       `<ul>${lines.join('')}</ul></div>`).join('');
-    return `<div class="skill-leads">${workSection('Rally lead skills', `<div class="skill-lead-heroes">${heroes}</div>`)}</div>`;
+    return workSection('Rally lead skills', `<div class="skill-lead-heroes">${heroes}</div>`);
   }
 }
 
