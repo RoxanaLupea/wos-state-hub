@@ -411,14 +411,14 @@ tools/images/measure-base.py.
 | 40 | map/castle-skin/frostflame-knight.png | Frostflame Knight (the fire side; the wiki picture is half ice, half fire) | 1000132019.jpg |
 
 Cut note: mystic-waltz (pumpkin DJ) keeps the lower part of its light beams, cut flat where her picture ends.
-| 41 | map/castle-skin/unnamed-41.png | (name not found: the boxing ring with the 3) | 1000132957.png |
+| 41 | map/castle-skin/unnamed-boxing-ring.png | (name not found: the boxing ring with the 3) | 1000132957.png |
 | 42 | map/castle-skin/crystal-christmas-tree.png | Crystal Christmas Tree | 1000132958.png |
 | 43 | map/castle-skin/deep-connection.png | Deep Connection | 1000132959.jpg |
 | 44 | map/castle-skin/sweet-memories.png | Sweet Memories | 1000132963.jpg |
 | 45 | map/castle-skin/childrens-wonderland.png | Children's Wonderland | 1000132964.jpg |
 | 46 | map/castle-skin/unnamed-furnace-balloons.png | (name to come: furnace tower with balloons and flags; her see-through picture, trimmed) | 1000133023.png |
 
-unnamed-beaver is Golden Kingdom Ruins: the same tree house as items/permanent-city-skin-harvest.png (her 1 Dec game screenshot, named there).
+golden-kingdom-ruins.png (was unnamed-beaver) is Golden Kingdom Ruins: the same tree house as items/permanent-city-skin-harvest.png (her 1 Dec game screenshot, named there).
 
 41 and 42 came with their own transparency (kept). 45's smoke came out light instead of dark grey: to check.
 
