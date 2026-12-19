@@ -111,6 +111,7 @@ export const PICTURES: Record<string, Picture> = {
   'castle-skin-unnamed-furnace-balloons': picture('castle-skin/unnamed-furnace-balloons', 0.500, 0.780, 0.960, 1.399, 0.588), // name to come (her 19 Dec 05:38)
   'castle-skin-unnamed-boxing-ring': picture('castle-skin/unnamed-boxing-ring', 0.500, 0.760, 0.980, 1.313, 0.588), // name to come (the boxing ring with the 3)
   'castle-skin-unnamed-submarine': picture('castle-skin/unnamed-submarine', 0.500, 0.760, 0.980, 1.058, 0.588), // name to come
+  'castle-skin-unnamed-ship-furnace': picture('castle-skin/unnamed-ship-furnace', 0.500, 0.760, 0.980, 1.082, 0.588), // name to come (her 19 Dec 06:04)
   'castle-skin-dragon-invasion': picture('castle-skin/dragon-invasion', 0.500, 0.727, 1.000, 1.290, 0.588), // Dragon Invasion
   'castle-skin-snowy-bells': picture('castle-skin/snowy-bells', 0.499, 0.721, 0.993, 1.213, 0.588), // Snowy Bells
   'castle-skin-dream-of-atlantis': picture('castle-skin/dream-of-atlantis', 0.502, 0.652, 0.996, 1.018, 0.588), // Dream of Atlantis
