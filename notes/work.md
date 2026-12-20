@@ -25,6 +25,7 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Her see-through pictures (05:49 batch) replace cuts; never measure or cut her see-through pictures.
 
 ## Now: drawn ground
+- 20 Dec 07:25: castle approved (her 07:10): approved size zoomed in, old size zoomed out; commit 6f3679c0 on preview, not pushed. Castle ground: solid diamond 594-605 from her two castle shots (castle_square.py), crystals and cores kept; shown, waits on her.
 - 20 Dec 06:40: on the preview: ground in layers (map-ground.ts groundMarkup): base colours fading between areas, shade patches from her shots (make_layers.py, quilt.py, make_site_layers.py), near=middle texture, far from her Icefield video. Middle zoom shows a block grid (too little clean source); she judges on the map.
 - 20 Dec 06:05: her "Everything" is wrong with the drawn ground; now taking the ground from her shots (clean_ground.py: objects painted out). Next: stitch pieces along the patch edges (a plain half-shift blend ghosts). Commit 04d9f905 on preview not pushed and superseded.
 - 20 Dec 06:00: castle grows like the forts up to the red area, turrets go when reached: on the preview (02e29cc8). Her "Horrible" (05:49, whole-state view): next build committed, not pushed (waits on her): bigger patches (make_ground_tiles_big.py), far level one picture per kind (make_far_ground.py), zones fade over 24 tiles through fade-600/300 masks.
