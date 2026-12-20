@@ -271,3 +271,5 @@ Mistakes: 50
 
 - 20 Dec 00:39: the 18 Dec chat worked out the mountains (sizes, places) and saved none of it; lakes were saved. Fixed: data/captures/wos-nerds-mountains.json.
 - 20 Dec 00:52: placed the 4x4 on the plain ice field without looking at the map there: 622:562 is inside the castle Ruins area (552-647), drawn with castle-ground.webp.
+
+- 20 Dec 03:55: the ground comparison pictures were put together from pieces whose ends do not match, so a straight cut showed that is not on the map; she found it.
