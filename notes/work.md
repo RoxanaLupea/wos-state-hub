@@ -41,6 +41,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   Plain edges between zones (her blend shots not yet). Forts' ruins keep castle-ground. Not yet measured for speed.
   Preview was NOT merged with main (conflicts in main.ts, tyrant-schedule.ts, castle-skins.sql from the live Tyrant
   release): left for a careful merge.
+- 03:40 her on the preview (733423a7): "Not ok, the difference in colour too big, wait for in game screenshots".
+  Waiting on her border shots; nothing more changed until they come.
   Not on the site. Then mountains go back to real colours on their own zone's ground.
 
 ## Now: mountains (her, 19 Dec 03:07; started 20 Dec 00:35)
