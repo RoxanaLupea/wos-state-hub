@@ -6,7 +6,7 @@
 import cv2, numpy as np
 U = '/mnt/user-data/uploads/'
 A = cv2.resize(cv2.imread(U + 'b8b61169-image.png'), (1080, 2340)); B = cv2.resize(cv2.imread(U + 'b7bf3f3b-image.png'), (1080, 2340))
-W_TILE = 155.0; CX, CY = 528.0, 1330.0             # A: a tile's width; the screen spot of tile 600,600 (the castle's middle)
+W_TILE = 155.0; CX, CY = 528.0, 1425.0             # A: a tile's width; the screen spot of tile 600,600 (the castle's middle)
 X0, SIZE, PX = 594, 12, 64                         # the square, and the picture's pixels a tile
 n = SIZE*PX
 u, v = np.meshgrid(X0 + (np.arange(n) + .5)/PX, X0 + (np.arange(n) + .5)/PX)   # u = tile x (columns), v = tile y (rows)
@@ -25,7 +25,7 @@ f = out.astype(np.float32); hs = cv2.cvtColor(out, cv2.COLOR_BGR2HSV)
 red = (f[..., 2] > f[..., 0] + 20) & (f[..., 2] > f[..., 1] + 25) & (f[..., 2] > 80)                   # crystals, lava, embers: ground, kept
 junk = (((hs[..., 1] > 70) | (f.mean(2) > 140)) & ~red)
 def square(x, y, s): return (u >= x) & (u < x + s) & (v >= y) & (v < y + s)
-under = square(597, 597, 6) | (square(596.3, 596.3, 7.4) & (u + v < 1200))   # its front edge reaches a little further                                       # the castle
+under = square(597, 597, 6) | (square(596.2, 596.2, 7.6) & (u + v > 1200) & (np.abs(u - v) < 3.6))   # the castle, and its tower standing up behind it
 for x, y in [(594, 594), (594, 604), (604, 594), (604, 604)]: under |= square(x, y, 2)   # the turrets
 junk |= under
 gold = (hs[..., 0] >= 12) & (hs[..., 0] <= 40) & (hs[..., 1] > 60) & (f.mean(2) > 90)   # the castle's gold: not ground
