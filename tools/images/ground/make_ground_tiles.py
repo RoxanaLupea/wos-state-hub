@@ -15,13 +15,14 @@ PX = 64                       # picture pixels a game tile (across)
 T = 12                        # game tiles a piece
 W, H = T*PX, round(T*PX/np.sqrt(2))   # 768 x 543
 B = 1.0*PX                    # edge band where a piece turns into its edge's noise
-KINDS = {   # name: [(tone RGB, share of the ground)], darkest first
-    'icefield': [((202,210,230),.42),((222,224,246),.58)],
-    'tundra':   [((146,140,178),.34),((186,175,210),.66)],
-    'fertile':  [((155,122,145),.14),((162,146,190),.30),((166,150,194),.56)],   # reddish patches (her shots)
-    'ruins':    [((190,198,220),.25),((202,210,230),.35),((222,224,246),.40)],
-    'redzone':  [((187,198,217),.45),((222,224,246),.55)],
+KINDS = {   # name: [(tone RGB, share of the ground)], darkest first. Her video (20 Dec 03:48): one snow everywhere,
+            # darker towards the castle (zone shades in map-ground.ts), the castle's ground dark with lighter patches
+    'icefield': [((195,201,225),.42),((216,221,243),.58)],
+    'ruins':    [((93,93,117),.55),((105,111,135),.45)],
+    'redzone':  [((93,93,117),.55),((105,111,135),.45)],
 }
+# Fertile Land's soft reddish smudges: pictures that are see-through except for the smudges, laid over the snow
+SMUDGE = dict(rgb=(150,100,110), share=.12, most=.30, softness=30)
 def field(X, Y, ox, oy, seed=7, tile_px=PX):
     """The noise the patches are cut from, at screen pixels X, Y moved by (ox, oy): one place of an endless ground."""
     X = X + ox; Y = (Y + oy)*1.41
@@ -61,4 +62,10 @@ if __name__ == '__main__':
         os.makedirs(f'{out}/{kind}', exist_ok=True)
         for c, f in fields.items():
             cv2.imwrite(f'{out}/{kind}/g-{"".join(map(str, c))}.webp', paint(f, tones), [cv2.IMWRITE_WEBP_QUALITY, 92])
+    os.makedirs(f'{out}/smudge', exist_ok=True)
+    cut = np.quantile(field(*np.meshgrid(np.arange(1024.), np.arange(1024.)), 3e6, 3e6), SMUDGE['share'])
+    for c, f in fields.items():
+        a = np.clip((cut - f)*SMUDGE['softness'], 0, 1)*SMUDGE['most']      # soft edges, at most 30% strong
+        rgba = np.dstack([np.full(f.shape+(3,), SMUDGE['rgb'][::-1], np.float32), a*255]).astype(np.uint8)
+        cv2.imwrite(f'{out}/smudge/g-{"".join(map(str, c))}.webp', rgba, [cv2.IMWRITE_WEBP_QUALITY, 92])
     print('pieces', len(fields), 'kinds', len(KINDS), W, 'x', H)
