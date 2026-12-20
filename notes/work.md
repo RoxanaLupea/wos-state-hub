@@ -87,6 +87,7 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   separate stacked SVG sheets (no gain here, 0.3 s): both taken out. To judge on her laptop.
 
 ## Now: hero database and joiner groups (18 Dec 18:40)
+- 20 Dec 19:50, live: Tyrant timeline: Battle 11:00-17:00, Rearmament from 17:00 (Capital close) for 55 h.
 - 20 Dec 16:40, live: Tyrant timeline counts down on the real clock to the second (it ran up to a minute late) and
   moves on by itself at 0.
 - 20 Dec 12:55, live: Tyrant cards' joiner hero list saved the pick into the SvS plan; now the page's own plan.

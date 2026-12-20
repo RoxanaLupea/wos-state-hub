@@ -278,3 +278,4 @@ Mistakes: 50
 - 20 Dec 06:10: went over 10 minutes building the layered ground without checking in; she said it was drifting away from what we had and the game.
 - 20 Dec 06:42: pushed the layered ground to the preview with an unused function left in, so the first build failed; fixed in the next push.
 - 20 Dec 07:36: the 6x6 snapped to "the exact snow edge" by a script came out worse than her own line; she had to say to cut by hand.
+- 20 Dec 19:50: Rearmament fix put live without asking preview or live (she had asked live for the earlier Tyrant timeline fixes; still her call each time).
