@@ -33,6 +33,14 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   Speed (her 02:24 "test it"): drawn live on the graphics chip, tools/images/ground/speed-test.html, also her artifact
   claude.ai/artifact/Fe3BgWRQG9tZrcmdiDyLxz. Workspace has no graphics chip (software: 135 ms a frame), so the real
   number is from her devices. Her idea 02:25: a small set of pictures whose edges match (tiles that fit any way).
+- 03:04 her: use her idea, make every kind of ground, put it on the preview. 03:22: daylight. BUILT on the preview
+  (e08c4c82): src/ui/map-ground.ts (GroundKind), 16 pieces a kind in public/images/map/ground/<kind>/g-<corners>.webp
+  (tools/images/ground/make_ground_tiles.py; corner-kind pieces, 12x12 tiles, laid 4x4 in an SVG pattern, so it
+  repeats only every 48 tiles). Zones: Icefield, Tundra square 300-899, Fertile Land 450-749, the castle's grey area
+  (RUINS, fade kept) and the red zone (under its red glass). Night shots to daylight by the Icefield in both lights.
+  Plain edges between zones (her blend shots not yet). Forts' ruins keep castle-ground. Not yet measured for speed.
+  Preview was NOT merged with main (conflicts in main.ts, tyrant-schedule.ts, castle-skins.sql from the live Tyrant
+  release): left for a careful merge.
   Not on the site. Then mountains go back to real colours on their own zone's ground.
 
 ## Now: mountains (her, 19 Dec 03:07; started 20 Dec 00:35)

@@ -1,0 +1,64 @@
+# The Hive map's ground (her idea, 20 Dec 03:04): for each kind of ground a small set of pictures whose edges all
+# match, so pieces that share their corner kinds can sit next to each other and the map never shows one picture repeating.
+#   16 pieces a kind: each corner is one of 2 kinds; a piece's name is its 4 corners, top-left top-right
+#   bottom-right bottom-left, e.g. g-0110.webp. An edge's ground follows its two corners, so pieces that share
+#   corners share edges. A piece is 12 x 12 game tiles (16.97 x 12 map units).
+# How the edges match: the ground is drawn from noise (the game's tones in soft-edged patches, tools/images/ground/
+# draw_ground.py). Near each edge the piece blends into that edge kind's own noise, near each corner into that corner
+# kind's noise, so two pieces that meet draw exactly the same ground along their common edge.
+# Colours: daylight, measured from her shots (20 Dec 01:36-01:37 daylight account; 03:04 night shots brought to
+# daylight with the Icefield measured in both lights: day = 222,224,246 / 202,210,230 for night 110,114,142 / 86,90,110).
+import cv2, numpy as np, os, sys, itertools
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from draw_ground import fbm
+PX = 64                       # picture pixels a game tile (across)
+T = 12                        # game tiles a piece
+W, H = T*PX, round(T*PX/np.sqrt(2))   # 768 x 543
+B = 1.0*PX                    # edge band where a piece turns into its edge's noise
+KINDS = {   # name: [(tone RGB, share of the ground)], darkest first
+    'icefield': [((202,210,230),.42),((222,224,246),.58)],
+    'tundra':   [((146,140,178),.34),((186,175,210),.66)],
+    'fertile':  [((155,122,145),.14),((162,146,190),.30),((166,150,194),.56)],   # reddish patches (her shots)
+    'ruins':    [((190,198,220),.25),((202,210,230),.35),((222,224,246),.40)],
+    'redzone':  [((187,198,217),.45),((222,224,246),.55)],
+}
+def field(X, Y, ox, oy, seed=7, tile_px=PX):
+    """The noise the patches are cut from, at screen pixels X, Y moved by (ox, oy): one place of an endless ground."""
+    X = X + ox; Y = (Y + oy)*1.41
+    cell = tile_px*1.6
+    wx = (fbm(X, Y, cell/3, seed+11)-0.5)*cell*0.28; wy = (fbm(X, Y, cell/3, seed+23)-0.5)*cell*0.28
+    return fbm(X+wx, Y+wy, cell, seed) + (fbm(X, Y, cell*6, seed+57, oct=2)-0.5)*0.22
+def smooth(t): t = np.clip(t, 0, 1); return t*t*(3-2*t)
+def piece(tl, tr, br, bl, number):
+    X, Y = np.meshgrid(np.arange(W, dtype=np.float32)+0.5, np.arange(H, dtype=np.float32)+0.5)
+    b = lambda d: smooth(1 - d/B)
+    bx0, bx1, by0, by1 = b(X), b(W-X), b(Y), b(H-Y)
+    F = 1e5   # far apart places of the endless noise: each corner kind, each edge kind and every middle its own
+    h = lambda a, c: 1 + 2*a + c          # an edge's kind from its two corners (left/top one first)
+    parts = [   # (weight, field)
+        ((1-bx0)*(1-bx1)*(1-by0)*(1-by1), field(X, Y, F*(20+number), 0)),               # middle: its own ground
+        (by0*(1-bx0)*(1-bx1), field(X, Y, F*h(tl, tr), 0)),                              # top edge, v = y
+        (by1*(1-bx0)*(1-bx1), field(X, Y-H, F*h(bl, br), 0)),                            # bottom edge, v = y-H
+        (bx0*(1-by0)*(1-by1), field(X, Y, F*(5+h(tl, bl)), F)),                          # left edge, u = x
+        (bx1*(1-by0)*(1-by1), field(X-W, Y, F*(5+h(tr, br)), F)),                        # right edge, u = x-W
+        (bx0*by0, field(X, Y, F*(12+tl), 2*F)), (bx1*by0, field(X-W, Y, F*(12+tr), 2*F)),     # corners: by kind
+        (bx0*by1, field(X, Y-H, F*(12+bl), 2*F)), (bx1*by1, field(X-W, Y-H, F*(12+br), 2*F)),
+    ]
+    wsum = sum(w for w, _ in parts); return sum(w*f for w, f in parts)/wsum
+def paint(f, tones):
+    # cut the noise at the shares of each tone, with an edge about 2 px soft
+    cuts = np.quantile(field(*np.meshgrid(np.arange(1024.), np.arange(1024.)), 3e6, 3e6), np.cumsum([s for _, s in tones])[:-1])
+    out = np.zeros(f.shape+(3,), np.float32); col = np.array(tones[0][0], np.float32)[::-1]; out[:] = col
+    for c, (rgb, _) in zip(cuts, tones[1:]):
+        m = np.clip((f-c)*420+0.5, 0, 1)[..., None]; out = out*(1-m) + np.array(rgb, np.float32)[::-1]*m
+    return out.astype(np.uint8)
+if __name__ == '__main__':
+    out = sys.argv[1]
+    fields = {}
+    for n, c in enumerate(itertools.product((0, 1), repeat=4)):
+        fields[c] = piece(*c, n)
+    for kind, tones in KINDS.items():
+        os.makedirs(f'{out}/{kind}', exist_ok=True)
+        for c, f in fields.items():
+            cv2.imwrite(f'{out}/{kind}/g-{"".join(map(str, c))}.webp', paint(f, tones), [cv2.IMWRITE_WEBP_QUALITY, 92])
+    print('pieces', len(fields), 'kinds', len(KINDS), W, 'x', H)
