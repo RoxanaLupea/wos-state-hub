@@ -19,19 +19,20 @@ KINDS = {   # name: [(tone RGB, share of the ground)], darkest first. Each zone'
             # from her video (20 Dec 03:48) one frame per second, ground pixels only
     'icefield': [((195,200,224),.45),((215,218,240),.55)],
     'tundra':   [((143,152,183),.30),((179,187,214),.70)],
-    'fertile':  [((160,169,201),1.0)],          # one flat colour; the smudges carry its pattern
-    'ruins':    [((90,93,117),.50),((106,109,136),.50)],
-    'redzone':  [((52,52,65),.50),((71,72,88),.50)],
+    'fertile':  [((160,169,196),1.0)],          # one flat colour; the smudges carry its pattern
+    'ruins':    [((86,87,108),.62),((111,115,139),.38)],   # grey area, her 570:570 shots (20 Dec 05:02)
+    'redzone':  [((86,87,108),.62),((111,115,139),.38)],   # the red area's ground is the grey area's (her, 05:04); only the castle's own ground differs
 }
 # Fertile Land's soft reddish smudges (game: about 157,135,136 at their strongest): pictures that are see-through
 # except for the smudges, laid over the Fertile Land ground
-SMUDGE = dict(rgb=(165,115,115), share=.22, most=.60, softness=8)   # soft, hazy edges like the game's
+SMUDGE = dict(rgb=(185,140,130), share=.12, most=.40, softness=6)   # game, strongest: about 170,150,150 (her 500:500 shots)   # soft, hazy edges like the game's
+CELL = 1.0
 SEED = 7   # which endless ground the pieces come from; the far and near levels use different ones
 def field(X, Y, ox, oy, seed=None, tile_px=PX):
     seed = SEED if seed is None else seed
     """The noise the patches are cut from, at screen pixels X, Y moved by (ox, oy): one place of an endless ground."""
     X = X + ox; Y = (Y + oy)*1.41
-    cell = tile_px*1.6
+    cell = tile_px*1.6*CELL   # CELL: how big the patches are on screen at this level
     wx = (fbm(X, Y, cell/3, seed+11)-0.5)*cell*0.28; wy = (fbm(X, Y, cell/3, seed+23)-0.5)*cell*0.28
     return fbm(X+wx, Y+wy, cell, seed) + (fbm(X, Y, cell*6, seed+57, oct=2)-0.5)*0.22
 def smooth(t): t = np.clip(t, 0, 1); return t*t*(3-2*t)
@@ -58,29 +59,47 @@ def paint(f, tones):
     for c, (rgb, _) in zip(cuts, tones[1:]):
         m = np.clip((f-c)*180+0.5, 0, 1)[..., None]; out = out*(1-m) + np.array(rgb, np.float32)[::-1]*m
     return out.astype(np.uint8)
-# Two levels, like the game (her, 20 Dec 04:15): zoomed out only big soft patches, zoomed in more detail added on top.
-#   far:  opaque pieces of 48 x 48 tiles (16 px a tile), the zone's two tones in big patches, smudges on Fertile Land
-#   near: see-through pieces of 12 x 12 tiles (64 px a tile), small patches of the zone's shade over the far level
-NEAR = dict(share=.35, most=.55)
+# Three levels, like the game (her, 20 Dec 04:55; her Icefield zoom video 04:53): the map draws one level at a time
+# and swaps at set zooms, so the screen always shows about the same amount of detail.
+#   near:   12 x 12 tiles a piece (64 px a tile), small sharp patches
+#   middle: 24 x 24 tiles a piece (32 px a tile), the same patches twice as big
+#   far:    96 x 96 tiles a piece (8 px a tile), very big soft patches with little contrast
+# All pieces are 768 x 543 px; the patches are the same size in pixels, so in tiles they grow with the level.
+# Far colours (Icefield, measured: 201,206,228 / 188,193,220 against near 215,218,240 / 193,199,221): the light tone
+# comes down to shade + 0.36 of the gap, the shade goes 0.25 of the gap darker; the other zones use the same rule
+# until there are zoom shots of them.
+LEVELS = {'near': dict(seed=7, edge=180, cell=1.0), 'middle': dict(seed=31, edge=180, cell=1.0), 'far': dict(seed=53, edge=60, cell=3.0)}   # far: game's far patches are about 3x bigger on screen
+FAR = {   # measured far colours where she sent zoomed-out shots
+    'icefield': [((188,193,220),.30),((201,206,228),.70)],   # her 200:200 video
+    'fertile':  [((146,152,179),.36),((162,170,201),.64)],   # her 500:500 shots
+    'ruins':    [((146,152,181),.40),((152,159,189),.60)],   # grey area: fully zoomed out it all but disappears (her 570:570)
+    'redzone':  [((146,152,181),.40),((152,159,189),.60)],   # same light ground round the castle fully zoomed out
+}
+def far_tones(tones, kind=None):
+    if kind in FAR: return FAR[kind]
+    if len(tones) < 2: return tones
+    (s, ss), (l, ls) = tones[0], tones[-1]
+    gap = [b - a for a, b in zip(s, l)]
+    return [(tuple(round(a - .25*g) for a, g in zip(s, gap)), ss), (tuple(round(a + .36*g) for a, g in zip(s, gap)), ls)]
 if __name__ == '__main__':
     out = sys.argv[1]
-    def all_pieces(seed):
-        global SEED; SEED = seed
-        return {c: piece(*c, n) for n, c in enumerate(itertools.product((0, 1), repeat=4))}
     def save(path, img): os.makedirs(os.path.dirname(path), exist_ok=True); cv2.imwrite(path, img, [cv2.IMWRITE_WEBP_QUALITY, 92])
     name = lambda c: "".join(map(str, c))
-    far, near = all_pieces(7), all_pieces(31)
     grid = np.meshgrid(np.arange(1024.), np.arange(1024.))
-    SEED = 31; near_cut = np.quantile(field(*grid, 3e6, 3e6), NEAR['share'])
-    SEED = 7;  smudge_cut = np.quantile(field(*grid, 3e6, 3e6), SMUDGE['share'])
-    for kind, tones in KINDS.items():
-        shade = np.array(tones[0][0][::-1], np.float32)
-        for c in far:
-            save(f'{out}/{kind}/far/g-{name(c)}.webp', paint(far[c], tones))
-            if kind != 'fertile':   # Fertile Land is flat; its detail is the smudges
-                a = np.clip((near_cut - near[c])*180+0.5, 0, 1)*NEAR['most']
-                save(f'{out}/{kind}/near/g-{name(c)}.webp', np.dstack([np.broadcast_to(shade, a.shape+(3,)), a*255]).astype(np.uint8))
-    for c in far:
-        a = np.clip((smudge_cut - far[c])*SMUDGE['softness'], 0, 1)*SMUDGE['most']
-        save(f'{out}/fertile/smudge/g-{name(c)}.webp', np.dstack([np.full(a.shape+(3,), SMUDGE['rgb'][::-1], np.float32), a*255]).astype(np.uint8))
-    print('pieces', len(far), 'kinds', len(KINDS), W, 'x', H)
+    for level, opt in LEVELS.items():
+        SEED = opt['seed']; CELL = opt['cell']
+        fields = {c: piece(*c, n) for n, c in enumerate(itertools.product((0, 1), repeat=4))}
+        cuts_field = field(*grid, 3e6, 3e6)
+        for kind, tones in KINDS.items():
+            t = far_tones(tones, kind) if level == 'far' else tones
+            cuts = np.quantile(cuts_field, np.cumsum([s for _, s in t])[:-1])
+            for c, f in fields.items():
+                img = np.zeros(f.shape+(3,), np.float32); img[:] = np.array(t[0][0][::-1], np.float32)
+                for cut, (rgb, _) in zip(cuts, t[1:]):
+                    m = np.clip((f-cut)*opt['edge']+0.5, 0, 1)[..., None]; img = img*(1-m) + np.array(rgb[::-1], np.float32)*m
+                if kind == 'fertile':   # Fertile Land's smudges, drawn into its pieces
+                    sc = np.quantile(cuts_field, SMUDGE['share'])
+                    a = (np.clip((sc - f)*SMUDGE['softness'], 0, 1)*SMUDGE['most'])[..., None]
+                    img = img*(1-a) + np.array(SMUDGE['rgb'][::-1], np.float32)*a
+                save(f'{out}/{kind}/{level}/g-{name(c)}.webp', img.astype(np.uint8))
+    print('levels', len(LEVELS), 'kinds', len(KINDS), 'pieces 16 each', W, 'x', H)
