@@ -260,7 +260,8 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const before665 = battleMinute < 665, before720 = battleMinute < 720;
   rowsOut.push(brow(665, line('securing', 'Secure spots'), battleMinute >= 665 && before720 ? 'ts-step-current' : before665 ? 'ts-step-next' : '',
     before665 ? 'Next' : '', before665 && battleDayNow ? countdown(665) : ''));
-  rowsOut.push(brow(720, capitalBody, !before665 && before720 ? 'ts-step-next' : '', before665 ? 'Then' : before720 ? 'Next' : '',
+  // Once closed, the Capital's row shows its closing time, 17:00 (her, 20 Dec 20:03: it showed 12:00).
+  rowsOut.push(brow(battleMinute >= 1020 ? 1020 : 720, capitalBody, !before665 && before720 ? 'ts-step-next' : '', before665 ? 'Then' : before720 ? 'Next' : '',
     !before665 && before720 && battleDayNow ? countdown(720) : ''));
   // The cycle: what is happening now, then Next and Then.
   const nextIndex = CYCLE.findIndex(([at]) => at > battleMinute);
