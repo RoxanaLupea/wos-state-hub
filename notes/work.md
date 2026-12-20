@@ -24,6 +24,13 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Names (her yes 23:31): smaller, clearer blue, on a see-through bar; BT labels under their building, same bar.
 - Her see-through pictures (05:49 batch) replace cuts; never measure or cut her see-through pictures.
 
+## Now: drawn ground for the Hive map (her, 20 Dec 01:39-02:16)
+- Our ice field is a washed-out, bluer copy of the game snow; the game has 3 zones (her shots 01:36-01:37, other
+  account): Icefield light 221,225,245 / shade 203,209,231; Tundra lavender 187,178,211 + darker patches; Fertile Land
+  164,150,193 + reddish patches 155,122,145. She asked for a ground that never repeats: drawn with code
+  (tools/images/ground/draw_ground.py: two tones in noise-shaped patches, edges wobbled). Icefield test shown 02:20.
+  Not on the site. Then mountains go back to real colours on their own zone's ground.
+
 ## Now: mountains (her, 19 Dec 03:07; started 20 Dec 00:35)
 - Next (her 00:39): a picture for each of the 6 sizes, from her new mountain shots, cut the lakes' way
   (tools/images/lake-from-shots; detect.json, the red tile in each shot, was never saved: remake it on her shots).
