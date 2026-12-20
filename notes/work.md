@@ -30,6 +30,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   164,150,193 + reddish patches 155,122,145. She asked for a ground that never repeats: drawn with code
   (tools/images/ground/draw_ground.py: two tones in noise-shaped patches, edges wobbled). Icefield test shown; her
   "It's good" (02:17). Then "seamless": each pixel drawn from its map place, so pieces join exactly (checked: 0 diff).
+  Speed (her 02:24 "test it"): drawn live on the graphics chip, tools/images/ground/speed-test.html, also her artifact
+  claude.ai/artifact/Fe3BgWRQG9tZrcmdiDyLxz. Workspace has no graphics chip (software: 135 ms a frame), so the real
+  number is from her devices. Her idea 02:25: a small set of pictures whose edges match (tiles that fit any way).
   Not on the site. Then mountains go back to real colours on their own zone's ground.
 
 ## Now: mountains (her, 19 Dec 03:07; started 20 Dec 00:35)

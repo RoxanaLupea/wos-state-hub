@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Ground speed test</title>
+<meta name="claude:search" content="A full-screen map ground of snowy patches drawn live by the graphics chip, never repeating. Drag to move and zoom with the wheel or a pinch. A button runs a speed test that zooms in and out and reports how long each frame takes to draw.">
+<style>
+html,body{margin:0;height:100%;background:#101626;overflow:hidden;font:14px Roboto,system-ui,sans-serif;color:#fff}
+canvas{display:block;width:100vw;height:100vh;touch-action:none;cursor:grab}
+#hud{position:fixed;left:10px;top:10px;background:rgba(16,22,38,.78);padding:8px 10px;border-radius:8px;line-height:1.5}
+#hud b{color:#74E4FB}
+button{font:inherit;margin-top:6px;padding:6px 10px;border-radius:6px;border:0;background:#2f5fa8;color:#fff}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud">Drag to move, wheel or pinch to zoom<br>
+Tile: <b id="tile">-</b> px · Frame: <b id="ft">-</b> ms · Drawing: <b id="gpu">-</b><br>
+<button id="run">Run speed test</button> <span id="res"></span></div>
+<script>
+// The drawn Icefield ground, computed on the graphics chip from each pixel's place on the map (same maths as
+// tools/images/ground/draw_ground.py): two game tones in noise-shaped patches, wobbled edges, no repeats, no seams.
+const cv=document.getElementById('c'), gl=cv.getContext('webgl2',{antialias:false});
+const vs=`#version 300 es
+in vec2 p; void main(){gl_Position=vec4(p,0.,1.);}`;
+const fs=`#version 300 es
+precision highp float; precision highp int;
+uniform vec2 origin; uniform float tilePx, dpr; uniform vec2 size; out vec4 o;
+const vec3 LIGHT=vec3(221.,225.,245.)/255., SHADE=vec3(203.,209.,231.)/255.;
+float lat(vec2 i,int seed){
+  uint h=uint(int(i.x))*374761393u+uint(int(i.y))*668265263u+uint(seed)*1442695041u;
+  h=(h^(h>>13))*1274126177u; return float((h^(h>>16))&65535u)/65535.;}
+float vn(vec2 q,float cell,int seed){
+  vec2 g=q/cell, i=floor(g), f=g-i, u=f*f*f*(f*(f*6.-15.)+10.);
+  float a=lat(i,seed),b=lat(i+vec2(1,0),seed),c=lat(i+vec2(0,1),seed),d=lat(i+vec2(1,1),seed);
+  return mix(mix(a,b,u.x),mix(c,d,u.x),u.y);}
+float fbm(vec2 q,float cell,int seed,int oct){
+  float s=0.,a=1.,t=0.;
+  for(int k=0;k<4;k++){ if(k>=oct)break; float ang=.61+float(k)*1.13, c=cos(ang), sn=sin(ang);
+    vec2 r=vec2(c*q.x-sn*q.y+float(k)*911.3, sn*q.x+c*q.y-float(k)*577.1);
+    s+=a*vn(r,cell/exp2(float(k)),seed+k*101); t+=a; a*=.5; }
+  return s/t;}
+void main(){
+  // screen pixel -> map pixel at 201 px a tile (the scale the shapes were measured at)
+  vec2 sp=vec2(gl_FragCoord.x, size.y-gl_FragCoord.y)/dpr;
+  vec2 q=(origin+sp)*(201./tilePx); q.y*=1.41;
+  float cell=201.*1.6;
+  vec2 w=(vec2(fbm(q,cell/3.,7+11,4),fbm(q,cell/3.,7+23,4))-.5)*cell*.28;
+  float f=fbm(q+w,cell,7,4), region=(fbm(q,cell*6.,7+57,2)-.5)*.22;
+  float aa=max(1.,201./tilePx);                       // edge softness: about 2 screen px at any zoom
+  float m=clamp((f-.5+region)*420./aa+.5,0.,1.);
+  o=vec4(mix(SHADE,LIGHT,m),1.);}`;
+function sh(t,s){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x;}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pr,n); const px1=new Uint8Array(4);   // reading one pixel back waits for the drawing to finish, so the time is real
+let tilePx=100, ox=50000, oy=30000, dpr=Math.min(devicePixelRatio||1,3), last=0, need=true;
+function resize(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;gl.viewport(0,0,cv.width,cv.height);need=true;}
+addEventListener('resize',resize);resize();
+function draw(){gl.uniform2f(U('origin'),ox,oy);gl.uniform1f(U('tilePx'),tilePx);gl.uniform1f(U('dpr'),dpr);gl.uniform2f(U('size'),cv.width,cv.height);gl.drawArrays(gl.TRIANGLES,0,3);}
+function frame(t){if(need){const a=performance.now();draw();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px1);document.getElementById('gpu').textContent=(performance.now()-a).toFixed(2)+' ms';need=false;}
+  if(last)document.getElementById('ft').textContent=(t-last).toFixed(1);last=t;document.getElementById('tile').textContent=tilePx.toFixed(1);requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+// drag and zoom, as on the map
+let drag=null,pts=new Map(),pinch=0;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);};
+cv.onpointermove=e=>{if(!pts.has(e.pointerId))return;const [px,py]=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===1){ox-=e.clientX-px;oy-=e.clientY-py;need=true;}
+  else if(pts.size===2){const v=[...pts.values()],d=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]);if(pinch)zoom(d/pinch,(v[0][0]+v[1][0])/2,(v[0][1]+v[1][1])/2);pinch=d;}};
+cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);pinch=0;};
+function zoom(k,cx,cy){const n=Math.max(2,Math.min(400,tilePx*k));k=n/tilePx;ox=(ox+cx)*k-cx;oy=(oy+cy)*k-cy;tilePx=n;need=true;}
+cv.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*0.0015),e.clientX,e.clientY);};
+// the speed test: 240 frames of zooming out and in and moving, each drawn and waited for
+document.getElementById('run').onclick=()=>{const r=[];let i=0;const t0=tilePx;
+  function step(){if(i>=240){r.sort((a,b)=>a-b);const avg=r.reduce((a,b)=>a+b,0)/r.length;
+      document.getElementById('res').textContent=`average ${avg.toFixed(2)} ms, slowest ${r[r.length-1].toFixed(2)} ms a frame`;tilePx=t0;need=true;window.__result={avg,max:r[r.length-1],p95:r[Math.floor(r.length*.95)]};return;}
+    tilePx=t0*Math.pow(2,Math.sin(i/240*Math.PI*2)*4.5);ox+=7;oy+=3;const a=performance.now();draw();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px1);r.push(performance.now()-a);i++;requestAnimationFrame(step);}
+  requestAnimationFrame(step);};
+</script></body></html>
