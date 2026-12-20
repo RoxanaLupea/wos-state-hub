@@ -25,6 +25,7 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Her see-through pictures (05:49 batch) replace cuts; never measure or cut her see-through pictures.
 
 ## Now: drawn ground
+- 20 Dec 06:05: her "Everything" is wrong with the drawn ground; now taking the ground from her shots (clean_ground.py: objects painted out). Next: stitch pieces along the patch edges (a plain half-shift blend ghosts). Commit 04d9f905 on preview not pushed and superseded.
 - 20 Dec 06:00: castle grows like the forts up to the red area, turrets go when reached: on the preview (02e29cc8). Her "Horrible" (05:49, whole-state view): next build committed, not pushed (waits on her): bigger patches (make_ground_tiles_big.py), far level one picture per kind (make_far_ground.py), zones fade over 24 tiles through fade-600/300 masks.
 - 20 Dec 05:45: on the preview (233a7aa2): three ground levels (first version, tools/images/ground/make_ground_tiles.py at 7c6552de); red area uses the grey ground; zone edges still straight. Second version ready if too detailed: make_ground_tiles_big.py. Castle growing when zoomed out: preview code has no growing since 00:31; asked her to reopen, screenshot if it remains.
 - 20 Dec 05:05: three levels (near, middle, far) built from her zoom shots: Icefield 200:200 video, Fertile 500:500, grey area 570:570; red area ground = grey area (her); the castle's own dark ground differs (a picture of it to ask her for). Tundra from her 360:360 shots (05:20). 9 pictures shown, waits on her.

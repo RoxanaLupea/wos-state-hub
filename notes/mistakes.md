@@ -273,3 +273,5 @@ Mistakes: 50
 - 20 Dec 00:52: placed the 4x4 on the plain ice field without looking at the map there: 622:562 is inside the castle Ruins area (552-647), drawn with castle-ground.webp.
 
 - 20 Dec 03:55: the ground comparison pictures were put together from pieces whose ends do not match, so a straight cut showed that is not on the map; she found it.
+
+- 20 Dec 05:52: built the map ground from my own noise for an hour when her game shots were there to use; she had to point it out ("You have the in game shots").
