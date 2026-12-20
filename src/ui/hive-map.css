@@ -126,6 +126,8 @@
 .hm-landmark-names { pointer-events: none; }
 .hm-landmark-name { fill: #74E4FB; } /* the selected mark's blue (map-objects.ts MARK_STYLES), her 19:42 */
 .hm-map.fort-ruins-gone .hm-fort-ruins, .hm-map.castle-zone-gone .hm-castle-zone { display: none; }
+/* The turrets go once the grown castle reaches them, as in the game (her, 20 Dec 05:41-05:47). */
+.hm-map.turrets-gone .hm-turret { display: none; }
 .hm-fort-patch { fill: rgba(62, 66, 92, 0.62); pointer-events: none; }
 .hm-object-number { display: flex; align-items: center; gap: 0.1875rem; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
 .hm-object-number input { width: 1.75rem; height: 1.25rem; padding: 0; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 0.375rem;
