@@ -440,4 +440,4 @@ all three on one canvas (1024 x 1013), anchored on the base's bottom middle, the
 - Her 01:05: every mountain of one size uses the same picture, same way round.
 - tools/images/mountains/approved/mountain-5x3.png: 5x3 at 563:848 (Tundra, her 5 shots 01:07), about 202 px a tile, cut along her own outline (01:20), real rock, snow lit like our ice field and 30% see-through. Approved 01:24. tools/images/mountains/mountain_5x3.py
 - tools/images/mountains/approved/mountain-4x6.png: 4x6 at 10:235 (her 5 shots 01:25), cut along her own outline (01:31), snow lit like our ice field and 30% see-through. Approved 20 Dec 07:27 ("put them like that"); we may come back to it, so its shots are kept. tools/images/mountains/mountain_4x6.py
-- 6x6: her 6 shots of the 6x6 at 639:979 (19 Dec 00:40, re-sent 20 Dec 07:27).
+- tools/images/mountains/approved/mountain-6x6.png: 6x6 at 639:979 (her 6 shots, 19 Dec 00:40, re-sent 20 Dec 07:27), cut on every point of her purple trace (tools/images/mountains/mountain-6x6-her-trace.png), snow lit like our ice field and 30% see-through. Added 20 Dec 07:44 ("just add it"); she may fix it herself by hand. tools/images/mountains/mountain_6x6.py
