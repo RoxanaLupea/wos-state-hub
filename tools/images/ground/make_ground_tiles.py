@@ -15,14 +15,17 @@ PX = 64                       # picture pixels a game tile (across)
 T = 12                        # game tiles a piece
 W, H = T*PX, round(T*PX/np.sqrt(2))   # 768 x 543
 B = 1.0*PX                    # edge band where a piece turns into its edge's noise
-KINDS = {   # name: [(tone RGB, share of the ground)], darkest first. Her video (20 Dec 03:48): one snow everywhere,
-            # darker towards the castle (zone shades in map-ground.ts), the castle's ground dark with lighter patches
-    'icefield': [((195,201,225),.42),((216,221,243),.58)],
-    'ruins':    [((93,93,117),.55),((105,111,135),.45)],
-    'redzone':  [((93,93,117),.55),((105,111,135),.45)],
+KINDS = {   # name: [(tone RGB, share of the ground)], darkest first. Each zone's own colours, measured
+            # from her video (20 Dec 03:48) one frame per second, ground pixels only
+    'icefield': [((195,200,224),.45),((215,218,240),.55)],
+    'tundra':   [((143,152,183),.30),((179,187,214),.70)],
+    'fertile':  [((160,169,201),1.0)],          # one flat colour; the smudges carry its pattern
+    'ruins':    [((90,93,117),.50),((106,109,136),.50)],
+    'redzone':  [((52,52,65),.50),((71,72,88),.50)],
 }
-# Fertile Land's soft reddish smudges: pictures that are see-through except for the smudges, laid over the snow
-SMUDGE = dict(rgb=(150,100,110), share=.12, most=.30, softness=30)
+# Fertile Land's soft reddish smudges (game: about 157,135,136 at their strongest): pictures that are see-through
+# except for the smudges, laid over the Fertile Land ground
+SMUDGE = dict(rgb=(165,115,115), share=.22, most=.60, softness=8)   # soft, hazy edges like the game's
 def field(X, Y, ox, oy, seed=7, tile_px=PX):
     """The noise the patches are cut from, at screen pixels X, Y moved by (ox, oy): one place of an endless ground."""
     X = X + ox; Y = (Y + oy)*1.41
@@ -47,11 +50,11 @@ def piece(tl, tr, br, bl, number):
     ]
     wsum = sum(w for w, _ in parts); return sum(w*f for w, f in parts)/wsum
 def paint(f, tones):
-    # cut the noise at the shares of each tone, with an edge about 2 px soft
+    # cut the noise at the shares of each tone, with a soft edge like the game's (about 4 px here)
     cuts = np.quantile(field(*np.meshgrid(np.arange(1024.), np.arange(1024.)), 3e6, 3e6), np.cumsum([s for _, s in tones])[:-1])
     out = np.zeros(f.shape+(3,), np.float32); col = np.array(tones[0][0], np.float32)[::-1]; out[:] = col
     for c, (rgb, _) in zip(cuts, tones[1:]):
-        m = np.clip((f-c)*420+0.5, 0, 1)[..., None]; out = out*(1-m) + np.array(rgb, np.float32)[::-1]*m
+        m = np.clip((f-c)*180+0.5, 0, 1)[..., None]; out = out*(1-m) + np.array(rgb, np.float32)[::-1]*m
     return out.astype(np.uint8)
 if __name__ == '__main__':
     out = sys.argv[1]
