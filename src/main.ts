@@ -7310,15 +7310,27 @@ function startListening(): void {
     // The Tyrant Schedule's Next countdown, in minutes and seconds, every second (her, 12 Dec 08:19). Each keeps the
     // page's own now (a test time too) as its start.
     const startedAt = Date.now();
+    // A countdown that reaches 0 draws the page again, once for each moment, so the timeline moves on by itself (her,
+    // 20 Dec 16:34: "when the timer hits 0 it gets stuck"); not while her test time stands in for now.
+    const redrawnAt = new Set<string>();
     setInterval(() => {
+      let reachedZero = false;
       for (const element of Array.from(document.querySelectorAll<HTMLElement>('[data-ts-countdown]'))) {
-        const pageNow = Number(element.dataset.tsOffset) + (Date.now() - Number(element.dataset.tsShownAt || (element.dataset.tsShownAt = String(Date.now())))) ;
+        // The real clock to the second; her test time counts on from the moment it stands for.
+        const testing = typeof (window as any).TS_TEST_MINUTE === 'number';
+        const pageNow = testing ? Number(element.dataset.tsOffset) + (Date.now() - Number(element.dataset.tsShownAt || (element.dataset.tsShownAt = String(Date.now())))) : Date.now();
         const seconds = Math.max(0, Math.round((Number(element.dataset.tsCountdown) - pageNow) / 1000));
         const hours = Math.floor(seconds / 3600), minutes = Math.floor(seconds % 3600 / 60), rest = seconds % 60;
         element.textContent = hours ? `${hours}h ${minutes}m ${rest}s` : `${minutes}m ${rest}s`;
         // The last 3 minutes: the row is lit, so the next action gets announced (her, 12 Dec 08:22).
         element.closest('.ts-brow')?.classList.toggle('ts-soon', seconds <= 180);
+        const moment = element.dataset.tsCountdown ?? '';
+        if (seconds === 0 && !redrawnAt.has(moment) && !testing) {
+          redrawnAt.add(moment);
+          reachedZero = true;
+        }
       }
+      if (reachedZero) draw();
     }, 1000);
     void startedAt;
     // Her test slider on the Tyrant Schedule (12 Dec): the clock under it follows while it moves; the page when let go.
