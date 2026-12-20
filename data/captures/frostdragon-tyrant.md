@@ -362,3 +362,4 @@ Differences from the game: WoSTools gives Rearmament 54 h (game 55 h); mobi.gg g
 - Champions' Eve, DVL (her screenshot 18 Dec, 1d 11:39:06 left): Lv. 6, bar full, Total Points 284,750; "Unlocks Frostdragon
   Battlefield Alliance bonus", healing speed Lv. 3 and healing cost Lv. 3. Her words: a bonus comes when a level's bar is full;
   the last one when level 6's bar is full, not on unlocking level 6. Total Personal Points 711,385; next chest 11,385/20,000.
+- Rearmament starts as soon as the Capital closes, 17:00 UTC on battle day (Roxanne, in game, 20 Dec 2026).

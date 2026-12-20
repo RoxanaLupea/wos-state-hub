@@ -52,9 +52,10 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   };
   // Whether now falls between two moments, in minutes after the start.
   const within = (from, to) => nowMinute >= startMinute + from && nowMinute < startMinute + to;
-  // Each phase's window, in minutes after the start (the game's hours: 48, 48, 59, 7, 55).
+  // Each phase's window, in minutes after the start (the game's hours: 48, 48, 59, then the battle 11:00 to 17:00, then 55).
   const PHASE_WINDOWS = { 'Alliance sign-up': [0, 2 * DAY], 'Combatant dispatch': [2 * DAY, 4 * DAY],
-    'Eve of battle': [4 * DAY, 6 * DAY + 660], 'Battle': [6 * DAY + 660, 6 * DAY + 1080], 'Rearmament': [6 * DAY + 1080, 9 * DAY + 60] };
+    'Eve of battle': [4 * DAY, 6 * DAY + 660], 'Battle': [6 * DAY + 660, 6 * DAY + 1020], 'Rearmament': [6 * DAY + 1020, 9 * DAY] };
+  // Rearmament starts when the Capital closes, 17:00 UTC (her, 20 Dec 19:48), and lasts the game's 55 h.
   // Time left, short: "1d 4h", "3h 12m", "12m".
   const left = minutes => { const days = Math.floor(minutes / DAY), hours = Math.floor(minutes % DAY / 60), mins = minutes % 60;
     return days ? `${days}d ${hours}h` : hours ? `${hours}h ${mins}m` : `${mins}m`; };
@@ -220,7 +221,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const KINDS = [['spires', pic(ourSpire), 'Spires', 'Open every hour from 12:00 UTC, for 30 minutes.'],
     ['escorts', pic('frostdragon-escort'), 'Escorts', 'Every 30 minutes.'],
     ['dragonite', pic('dragonite-ore-large'), 'Dragonite Ores', 'Every 30 minutes, 15 minutes after the Escorts.']];
-  const battleDayNow = battleMinute >= 0 && battleMinute < 1080;
+  const battleDayNow = battleMinute >= 0 && battleMinute < 1020;
   const kindRow = ([, picture, name, how]) => `<div class="ts-kind">${picture}<div class="ts-kind-text"><strong>${name}</strong><small>${how}</small></div></div>`;
   // The battle's full list of steps from 12:00 (her, 12 Dec 08:00): every Spire opening, every Escort and Dragonite Ores
   // time, the Capital closing; three show at once and move along with the clock: the step happening now, lit and in the
@@ -298,13 +299,13 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
     // The Battle and its note are one item, lit together until 11:05 (her, 12 Dec 08:20).
     `<section class="ts-phase ts-battle"><div class="ts-when">${when(6, 660)}</div>` +
       `<div class="ts-battle-head${battleMinute >= 660 && battleMinute < 665 ? ' ts-step-current' : ''}"><h3>Battle<span>` +
-      `${within(6 * DAY + 660, 6 * DAY + 1080) ? `<span class="ts-phase-timer">${lineIcon(timerPath)}${left(startMinute + 6 * DAY + 1080 - nowMinute)}</span>` : '7 hours'}</span></h3>` +
+      `${within(6 * DAY + 660, 6 * DAY + 1020) ? `<span class="ts-phase-timer">${lineIcon(timerPath)}${left(startMinute + 6 * DAY + 1020 - nowMinute)}</span>` : '6 hours'}</span></h3>` +
       '<div class="ts-battle-note">Enter battlefield</div></div>' + battleBody + '</section>' +
-    phase(when(6, 1080), 'Rearmament', '2 days 7 h', `<div class="ts-buffs">${healingBuffs}</div>`) +
-    '<div class="ts-cap">' + when(9, 60) + '</div></div>';
+    phase(when(6, 1020), 'Rearmament', '2 days 7 h', `<div class="ts-buffs">${healingBuffs}</div>`) +
+    '<div class="ts-cap">' + when(9, 0) + '</div></div>';
   // Battle day (her, 12 Dec: "on battle day we only see the battle, the view swaps"): from Sunday 00:00 until Rearmament,
   // a timeline of the battle alone, a card per time, the current one lit, with the Escorts and the Dragonite.
-  const battleDay = within(6 * DAY, 6 * DAY + 1080);
+  const battleDay = within(6 * DAY, 6 * DAY + 1020);
   const moments = [[660, [item(enter, 'Battle Preparation Time', 'No teleport, attack, scout or garrison')]], [665, [item(move, 'Preparation Time ends')]],
     [720, [item(pic('capital'), 'Capital opens'), spireOpen(1), escorts()]], [735, [dragonite()]], [750, [escorts()]], [765, [dragonite()]]];
   for (let hour = 13; hour <= 16; hour++) moments.push([hour * 60, [spireOpen(hour - 11), escorts()]], [hour * 60 + 15, [dragonite()]],
@@ -319,13 +320,13 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   const announce = next ? `<div class="ts-announce"><b>${nextWords}</b><span>in ${left(next[0] - minuteOfBattle)}</span></div>` : '';
   const battleLine = announce + '<div class="ts-line ts-ends">' +
     // The battle starts with its Preparation Time: in the Battle card, at its own time (one time once).
-    phase(when(6, 660), 'Battle', '7 hours', `<div class="ts-items">${moments[0][1].join('')}</div>`) +
+    phase(when(6, 660), 'Battle', '6 hours', `<div class="ts-items">${moments[0][1].join('')}</div>`) +
     moments.slice(1).map(([at, items]) => step(clockOf(at), items.join(''))).join('') +
-    '<div class="ts-cap">' + when(6, 1080) + '</div></div>';
+    '<div class="ts-cap">' + when(6, 1020) + '</div></div>';
   // Her test slider (admins; her, 14:05: "steps for each of the things before battle, then for the hours during the battle"):
   // one step per phase before the battle, then battle day from 10:00, every change of the battle (each 15 minutes), Rearmament.
   const testSteps = [60, 2 * DAY + 60, 4 * DAY + 60, 6 * DAY + 600, 6 * DAY + 660, 6 * DAY + 665,
-    ...Array.from({ length: 21 }, (_, index) => 6 * DAY + 720 + index * 15), 6 * DAY + 1080];
+    ...Array.from({ length: 21 }, (_, index) => 6 * DAY + 720 + index * 15), 6 * DAY + 1020];
   const stepWords = at => { const date = new Date((startMinute + at) * 60000);
     return WEEKDAYS[date.getUTCDay()] + ' ' + String(date.getUTCHours()).padStart(2, '0') + ':' + String(date.getUTCMinutes()).padStart(2, '0'); };
   const sinceStart = nowMinute - startMinute;
