@@ -25,6 +25,7 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Her see-through pictures (05:49 batch) replace cuts; never measure or cut her see-through pictures.
 
 ## Now: drawn ground
+- 20 Dec 04:16, her rule: two levels like the game, far (big soft patches, 48-tile pieces) when zoomed out, near detail (12-tile see-through pieces) added when zoomed in; built, 10 pictures shown, waits on her.
 - 20 Dec 04:0x: each zone now has its own game colours from the video (no darkening), softer edges; Fertile flat with soft smudges; 5 zone pictures shown, waits on her.
 - 20 Dec, her video: one snow everywhere, darker towards the castle (Tundra ~18%, Fertile ~26% + reddish smudges, castle ground dark ~93,93,117), each zone fading in softly. Pieces remade (icefield, ruins/redzone, smudge); 4 game-vs-ours pictures shown; waits on her before the preview. for the Hive map (her, 20 Dec 01:39-02:16)
 - Our ice field is a washed-out, bluer copy of the game snow; the game has 3 zones (her shots 01:36-01:37, other

@@ -26,7 +26,9 @@ KINDS = {   # name: [(tone RGB, share of the ground)], darkest first. Each zone'
 # Fertile Land's soft reddish smudges (game: about 157,135,136 at their strongest): pictures that are see-through
 # except for the smudges, laid over the Fertile Land ground
 SMUDGE = dict(rgb=(165,115,115), share=.22, most=.60, softness=8)   # soft, hazy edges like the game's
-def field(X, Y, ox, oy, seed=7, tile_px=PX):
+SEED = 7   # which endless ground the pieces come from; the far and near levels use different ones
+def field(X, Y, ox, oy, seed=None, tile_px=PX):
+    seed = SEED if seed is None else seed
     """The noise the patches are cut from, at screen pixels X, Y moved by (ox, oy): one place of an endless ground."""
     X = X + ox; Y = (Y + oy)*1.41
     cell = tile_px*1.6
@@ -56,19 +58,29 @@ def paint(f, tones):
     for c, (rgb, _) in zip(cuts, tones[1:]):
         m = np.clip((f-c)*180+0.5, 0, 1)[..., None]; out = out*(1-m) + np.array(rgb, np.float32)[::-1]*m
     return out.astype(np.uint8)
+# Two levels, like the game (her, 20 Dec 04:15): zoomed out only big soft patches, zoomed in more detail added on top.
+#   far:  opaque pieces of 48 x 48 tiles (16 px a tile), the zone's two tones in big patches, smudges on Fertile Land
+#   near: see-through pieces of 12 x 12 tiles (64 px a tile), small patches of the zone's shade over the far level
+NEAR = dict(share=.35, most=.55)
 if __name__ == '__main__':
     out = sys.argv[1]
-    fields = {}
-    for n, c in enumerate(itertools.product((0, 1), repeat=4)):
-        fields[c] = piece(*c, n)
+    def all_pieces(seed):
+        global SEED; SEED = seed
+        return {c: piece(*c, n) for n, c in enumerate(itertools.product((0, 1), repeat=4))}
+    def save(path, img): os.makedirs(os.path.dirname(path), exist_ok=True); cv2.imwrite(path, img, [cv2.IMWRITE_WEBP_QUALITY, 92])
+    name = lambda c: "".join(map(str, c))
+    far, near = all_pieces(7), all_pieces(31)
+    grid = np.meshgrid(np.arange(1024.), np.arange(1024.))
+    SEED = 31; near_cut = np.quantile(field(*grid, 3e6, 3e6), NEAR['share'])
+    SEED = 7;  smudge_cut = np.quantile(field(*grid, 3e6, 3e6), SMUDGE['share'])
     for kind, tones in KINDS.items():
-        os.makedirs(f'{out}/{kind}', exist_ok=True)
-        for c, f in fields.items():
-            cv2.imwrite(f'{out}/{kind}/g-{"".join(map(str, c))}.webp', paint(f, tones), [cv2.IMWRITE_WEBP_QUALITY, 92])
-    os.makedirs(f'{out}/smudge', exist_ok=True)
-    cut = np.quantile(field(*np.meshgrid(np.arange(1024.), np.arange(1024.)), 3e6, 3e6), SMUDGE['share'])
-    for c, f in fields.items():
-        a = np.clip((cut - f)*SMUDGE['softness'], 0, 1)*SMUDGE['most']      # soft edges, at most 30% strong
-        rgba = np.dstack([np.full(f.shape+(3,), SMUDGE['rgb'][::-1], np.float32), a*255]).astype(np.uint8)
-        cv2.imwrite(f'{out}/smudge/g-{"".join(map(str, c))}.webp', rgba, [cv2.IMWRITE_WEBP_QUALITY, 92])
-    print('pieces', len(fields), 'kinds', len(KINDS), W, 'x', H)
+        shade = np.array(tones[0][0][::-1], np.float32)
+        for c in far:
+            save(f'{out}/{kind}/far/g-{name(c)}.webp', paint(far[c], tones))
+            if kind != 'fertile':   # Fertile Land is flat; its detail is the smudges
+                a = np.clip((near_cut - near[c])*180+0.5, 0, 1)*NEAR['most']
+                save(f'{out}/{kind}/near/g-{name(c)}.webp', np.dstack([np.broadcast_to(shade, a.shape+(3,)), a*255]).astype(np.uint8))
+    for c in far:
+        a = np.clip((smudge_cut - far[c])*SMUDGE['softness'], 0, 1)*SMUDGE['most']
+        save(f'{out}/fertile/smudge/g-{name(c)}.webp', np.dstack([np.full(a.shape+(3,), SMUDGE['rgb'][::-1], np.float32), a*255]).astype(np.uint8))
+    print('pieces', len(far), 'kinds', len(KINDS), W, 'x', H)
