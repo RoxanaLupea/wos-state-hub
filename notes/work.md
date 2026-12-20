@@ -28,7 +28,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Our ice field is a washed-out, bluer copy of the game snow; the game has 3 zones (her shots 01:36-01:37, other
   account): Icefield light 221,225,245 / shade 203,209,231; Tundra lavender 187,178,211 + darker patches; Fertile Land
   164,150,193 + reddish patches 155,122,145. She asked for a ground that never repeats: drawn with code
-  (tools/images/ground/draw_ground.py: two tones in noise-shaped patches, edges wobbled). Icefield test shown 02:20.
+  (tools/images/ground/draw_ground.py: two tones in noise-shaped patches, edges wobbled). Icefield test shown; her
+  "It's good" (02:17). Then "seamless": each pixel drawn from its map place, so pieces join exactly (checked: 0 diff).
   Not on the site. Then mountains go back to real colours on their own zone's ground.
 
 ## Now: mountains (her, 19 Dec 03:07; started 20 Dec 00:35)

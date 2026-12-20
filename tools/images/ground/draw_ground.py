@@ -1,27 +1,31 @@
-# A drawn Icefield ground, from the game's two tones (her shots 20 Dec 01:36): light 221,225,245 and shade
-# 203,209,231, about half each, in soft-edged blobs a few tiles across, with a fine wobble on their edges.
+# A drawn Icefield ground for the whole state, seamless: every pixel comes from its place on the map, so any two
+# pieces drawn separately join with no seam. Two game tones in noise-shaped patches, edges wobbled (her, 20 Dec).
 import cv2, numpy as np, sys
-LIGHT=np.array([245,225,221],np.float32); SHADE=np.array([231,209,203],np.float32)   # BGR
-def noise(h,w,cell,rng):
-    g=rng.random((h//cell+3,w//cell+3)).astype(np.float32)
-    return cv2.resize(g,( (w//cell+3)*cell,(h//cell+3)*cell),interpolation=cv2.INTER_CUBIC)[cell:cell+h,cell:cell+w]
-def fbm(h,w,cell,rng,oct=4):
-    s=np.zeros((h,w),np.float32); a=1; t=0
-    for i in range(oct):
-        c=max(2,cell>>i); s+=a*noise(h,w,c,rng); t+=a; a*=0.5
+LIGHT=np.array([245,225,221],np.float32); SHADE=np.array([231,209,203],np.float32)   # BGR, game Icefield
+def lattice(ix,iy,seed):
+    h=(ix.astype(np.int64)*374761393+iy.astype(np.int64)*668265263+seed*1442695041)&0xFFFFFFFF
+    h=((h^(h>>13))*1274126177)&0xFFFFFFFF
+    return ((h^(h>>16))&0xFFFF).astype(np.float32)/65535.0
+def vnoise(x,y,cell,seed):
+    gx=x/cell; gy=y/cell; ix=np.floor(gx); iy=np.floor(gy); fx=gx-ix; fy=gy-iy
+    ux=fx*fx*fx*(fx*(fx*6-15)+10); uy=fy*fy*fy*(fy*(fy*6-15)+10)
+    a=lattice(ix,iy,seed); b=lattice(ix+1,iy,seed); c=lattice(ix,iy+1,seed); d=lattice(ix+1,iy+1,seed)
+    return (a*(1-ux)+b*ux)*(1-uy)+(c*(1-ux)+d*ux)*uy
+def fbm(x,y,cell,seed,oct=4):
+    s=0; a=1; t=0
+    for i in range(oct): s=s+a*vnoise(x,y,cell/2**i,seed+i*101); t+=a; a*=0.5
     return s/t
-def ground(h,w,seed,tile_px=201):
-    rng=np.random.default_rng(seed)
-    cell=int(tile_px*1.6)                       # blobs about 1.5-3 tiles across
-    # the ground is seen at an angle: shapes are wider than tall (the tile's 1.41)
-    hh=int(h*1.41)+1
-    base=fbm(hh,w,cell,rng)
-    wx=(fbm(hh,w,cell//3,rng)-0.5)*cell*0.28; wy=(fbm(hh,w,cell//3,rng)-0.5)*cell*0.28   # wobble
-    X,Y=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(hh,dtype=np.float32))
-    f=cv2.remap(base,X+wx,Y+wy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
-    f=cv2.resize(f,(w,h),interpolation=cv2.INTER_AREA)
-    t=np.median(f)
-    m=np.clip((f-t)*260+0.5,0,1)[...,None]       # crisp edge, about 2 px soft
+def ground(x0,y0,w,h,tile_px=201,seed=7):
+    """The ground at screen pixels x0..x0+w, y0..y0+h of a map drawn at tile_px pixels a tile."""
+    X,Y=np.meshgrid(np.arange(x0,x0+w,dtype=np.float32),np.arange(y0,y0+h,dtype=np.float32))
+    Y=Y*1.41                                     # the ground seen at an angle: shapes wider than tall
+    cell=tile_px*1.6
+    wx=(fbm(X,Y,cell/3,seed+11)-0.5)*cell*0.28; wy=(fbm(X,Y,cell/3,seed+23)-0.5)*cell*0.28
+    f=fbm(X+wx,Y+wy,cell,seed)
+    m=np.clip((f-0.5)*420+0.5,0,1)[...,None]     # half light, half shade; edge about 2 px soft
     return (SHADE*(1-m)+LIGHT*m).astype(np.uint8)
 if __name__=='__main__':
-    cv2.imwrite(sys.argv[1],ground(int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4])))
+    a=ground(0,0,1080,900); b=ground(1080,0,1080,900); whole=ground(0,0,2160,900)
+    joined=np.hstack([a,b]); print('max difference between two pieces joined and one drawn whole:',int(np.abs(joined.astype(int)-whole).max()))
+    show=joined.copy(); cv2.line(show,(1080,0),(1080,899),(0,0,255),1)
+    cv2.imwrite('seamless-two-pieces.png',joined); cv2.imwrite('seamless-two-pieces-marked.png',show)
