@@ -87,6 +87,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   separate stacked SVG sheets (no gain here, 0.3 s): both taken out. To judge on her laptop.
 
 ## Now: hero database and joiner groups (18 Dec 18:40)
+- 20 Dec 16:40, live: Tyrant timeline counts down on the real clock to the second (it ran up to a minute late) and
+  moves on by itself at 0.
 - 20 Dec 12:55, live: Tyrant cards' joiner hero list saved the pick into the SvS plan; now the page's own plan.
 - Goal (her): a picker. Pick 3 rally lead heroes (9 expedition skills, all at Lv. 5), then rank joiners by what their
   first expedition skill adds on top. Same group adds, different groups multiply; groups only count once confirmed.
