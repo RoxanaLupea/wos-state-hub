@@ -18,7 +18,7 @@ B = 1.0*PX                    # edge band where a piece turns into its edge's no
 KINDS = {   # name: [(tone RGB, share of the ground)], darkest first. Each zone's own colours, measured
             # from her video (20 Dec 03:48) one frame per second, ground pixels only
     'icefield': [((195,200,224),.45),((215,218,240),.55)],
-    'tundra':   [((143,152,183),.30),((179,187,214),.70)],
+    'tundra':   [((143,151,181),.55),((181,189,215),.45)],   # her 360:360 shots (20 Dec 05:20)
     'fertile':  [((160,169,196),1.0)],          # one flat colour; the smudges carry its pattern
     'ruins':    [((86,87,108),.62),((111,115,139),.38)],   # grey area, her 570:570 shots (20 Dec 05:02)
     'redzone':  [((86,87,108),.62),((111,115,139),.38)],   # the red area's ground is the grey area's (her, 05:04); only the castle's own ground differs
@@ -71,6 +71,7 @@ def paint(f, tones):
 LEVELS = {'near': dict(seed=7, edge=180, cell=1.0), 'middle': dict(seed=31, edge=180, cell=1.0), 'far': dict(seed=53, edge=60, cell=3.0)}   # far: game's far patches are about 3x bigger on screen
 FAR = {   # measured far colours where she sent zoomed-out shots
     'icefield': [((188,193,220),.30),((201,206,228),.70)],   # her 200:200 video
+    'tundra':   [((151,158,183),.20),((187,195,218),.80)],   # her 360:360 shots
     'fertile':  [((146,152,179),.36),((162,170,201),.64)],   # her 500:500 shots
     'ruins':    [((146,152,181),.40),((152,159,189),.60)],   # grey area: fully zoomed out it all but disappears (her 570:570)
     'redzone':  [((146,152,181),.40),((152,159,189),.60)],   # same light ground round the castle fully zoomed out

@@ -8,8 +8,9 @@ vid=lambda t: cv2.imread(f'/tmp/v2/f{t}.png')
 shot=lambda f: cv2.resize(cv2.imread(f'/mnt/user-data/uploads/{f}-image.png'),(1080,2340))
 game={'icefield':{'near':vid(8),'middle':vid(13),'far':vid(21)},
       'fertile':{'near':shot('64367fb1'),'middle':shot('499cedf1'),'far':shot('de8ab5de')},
+      'tundra':{'near':shot('ad9988ad'),'middle':shot('78ab28f9'),'far':shot('6a63771c')},
       'ruins':{'near':shot('628159c2'),'middle':shot('127e21c2'),'far':shot('36352cf3')}}
-names={'icefield':'Icefield','fertile':'Fertile Land','ruins':'Grey and red area'}
+names={'icefield':'Icefield','tundra':'Tundra','fertile':'Fertile Land','ruins':'Grey and red area'}
 for f in glob.glob('/tmp/wang/lvl*.png'): os.remove(f)
 n=0
 for k in game:
@@ -20,4 +21,4 @@ for k in game:
         cv2.putText(img,f'{names[k]}, {lvl}: game (left), ours (right)',(10,42),cv2.FONT_HERSHEY_SIMPLEX,1.2,(0,0,0),3)
         cv2.imwrite(f'/tmp/wang/lvl{n}-{k}-{lvl}.png',img)
 ims=[cv2.resize(cv2.imread(f),(656,472)) for f in sorted(glob.glob('/tmp/wang/lvl*.png'))]
-cv2.imwrite('/tmp/wang/check.png',np.vstack([np.hstack(ims[i:i+3]) for i in range(0,9,3)]))
+cv2.imwrite('/tmp/wang/check.png',np.vstack([np.hstack(ims[i:i+3]) for i in range(0,len(ims),3)]))
