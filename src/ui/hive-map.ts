@@ -19,6 +19,7 @@ import { type MapObject, type Picture, type State, type Tile, type LakeOption, T
 // How wide a tile is on the screen when the map opens, CSS pixels (her screenshot, 16 Dec 14:02).
 const OPENING_TILE_PIXELS = 76;
 import { imageUrl } from './event-icon.ts';
+import { GROUNDS, groundPatterns } from './map-ground.ts';
 import { type Corner, readLakeCorners, addLakeCorners, removeLakeCorners } from '../data/lake-corners.ts';
 import { readLakePieces, saveLakePieces, removeLakePiece } from '../data/lake-pieces.ts';
 import { type PlacedElement, type MapSelection, shareMapSelections, watchMapElements, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt, setMapElementsLocked, askToUnlock, lockShape, unlockShape, setShapeLocked, importMapItems } from '../data/map-elements.ts';
@@ -32,8 +33,6 @@ const at = (x: number, y: number) => [(x - y) * HALF_WIDTH, -(x + y) * HALF_HEIG
 const corners = (x: number, y: number, size: number) =>
   [at(x, y), at(x + size, y), at(x + size, y + size), at(x, y + size)].map(([a, b]) => `${a.toFixed(2)},${b.toFixed(2)}`).join(' ');
 const MAP_KEY = 'hive-map';
-// One copy of her ice field (1190 x 2576): in her screenshots at the same size a tile is about 115 pixels across.
-const GROUND_W = +(1190 / 115 * TILE_WIDTH).toFixed(3), GROUND_H = +(GROUND_W * 2576 / 1190).toFixed(3);
 // One copy of the castle zones' ground: about 30 tiles across, so its patches are a few tiles wide as in her
 // screenshots of the red zone (her, 15:43: the pattern was too dense at the SvS castle map's 10 tiles).
 const CASTLE_GROUND = +(30 * TILE_WIDTH).toFixed(3);
@@ -351,11 +350,11 @@ const NAMES_GONE = 1 / (7 / NAME_SIZE);
 const CASTLES_GONE = TILE_WIDTH / 13;
 // Grey ruins ground over a square, fading into the ice at its edge (the castle's and the fortresses').
 let ruinsCount = 0;
-function ruinsMarkup(area: { x: number; y: number; size: number }): string {
+function ruinsMarkup(area: { x: number; y: number; size: number }, fill = 'url(#hm-castle-ground)'): string {
   const id = `hm-ruins-fade-${++ruinsCount}`;
   return `<mask id="${id}" maskUnits="userSpaceOnUse" x="${BASE.x}" y="${BASE.y}" width="${BASE.width}" height="${BASE.height}">` +
     `<polygon fill="#FFFFFF" points="${corners(area.x + 2, area.y + 2, area.size - 4)}" filter="url(#hm-fade)"/></mask>` +
-    `<polygon fill="url(#hm-castle-ground)" points="${corners(area.x, area.y, area.size)}" mask="url(#${id})" pointer-events="none"/>`;
+    `<polygon fill="${fill}" points="${corners(area.x, area.y, area.size)}" mask="url(#${id})" pointer-events="none"/>`;
 }
 // The game's ground around a fortress or stronghold, its ruins: a dark slate square with a soft, ragged edge (her video,
 // 16 Dec 18:19), 27 tiles out from the building all round: Fortress No. 1 at X:237 Y:828 has its ruins' bottom corner at
@@ -403,7 +402,9 @@ function castleMarkup(): string {
     `<filter id="hm-red-glow" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="1.6"/></filter>` +
     `<filter id="hm-glow" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="0.09" result="soft"/>` +
     `<feMerge><feMergeNode in="soft"/><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
-    fortRuinsMarkup((placed ?? []).filter(inThisView)) + '<g class="hm-castle-zone">' + ruinsMarkup(RUINS) +
+    fortRuinsMarkup((placed ?? []).filter(inThisView)) + '<g class="hm-castle-zone">' + ruinsMarkup(RUINS, GROUNDS.ruins.fill()) +
+    // the red zone's own ground (her night shots brought to daylight, 20 Dec) under its red glass
+    `<path fill="${GROUNDS.redzone.fill()}" fill-rule="evenodd" d="${ring}" pointer-events="none"/>` +
     `<path class="hm-red-zone" fill-rule="evenodd" d="${ring}"/>` +
     `<polygon class="hm-red-glow" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}" clip-path="url(#hm-red-ring)" filter="url(#hm-red-glow)"/>` +
     `<polygon class="hm-red-edge" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}"/>` +
@@ -2365,9 +2366,12 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
     // middle), which repeats without seams; each copy overlaps the next a little so no hairline shows between them.
     // the soft see-through bar behind labels such as "DVL BT1", as behind castle names (her, 19 Dec 23:31)
     '<defs><filter id="hm-name-bar" x="-0.06" y="-0.08" width="1.12" height="1.16"><feFlood flood-color="#101626" flood-opacity="0.62"/><feComposite in="SourceGraphic" operator="over"/></filter></defs>' +
-    `<defs><pattern id="hm-ground" patternUnits="userSpaceOnUse" width="${GROUND_W}" height="${GROUND_H}">` +
-    `<image href="${imageUrl('map/ice-field')}" width="${GROUND_W + 0.05}" height="${GROUND_H + 0.05}" preserveAspectRatio="none"/></pattern></defs>` +
-    `<polygon class="hm-ground" points="${corners(0, 0, SIDE)}" fill="url(#hm-ground)"/>` +
+    // The ground by zone (her, 20 Dec 03:04): Icefield, then the Tundra square (300-899) and Fertile Land (450-749) on it,
+    // each from its own matching pieces (map-ground.ts); a plain edge between zones until the game's blend is seen.
+    groundPatterns() +
+    `<polygon class="hm-ground" points="${corners(0, 0, SIDE)}" fill="${GROUNDS.icefield.fill()}"/>` +
+    `<polygon class="hm-ground" points="${corners(300, 300, 600)}" fill="${GROUNDS.tundra.fill()}"/>` +
+    `<polygon class="hm-ground" points="${corners(450, 450, 300)}" fill="${GROUNDS.fertile.fill()}"/>` +
     `<polygon class="hm-state" points="${corners(0, 0, SIDE)}"/>` +
     // The tiles' lines, only noticed when zoomed in: one line every tile along both edges of the diamond.
     `<defs><pattern id="hm-tiles" patternUnits="userSpaceOnUse" width="1" height="1"><path d="M1 0 L0 0 L0 1" class="hm-tile"/></pattern></defs>` +
