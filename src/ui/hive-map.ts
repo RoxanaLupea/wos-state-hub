@@ -353,14 +353,6 @@ const NAMES_GONE = 1 / (7 / NAME_SIZE);
 // Castles, banners, HQs and resources go together once a tile is about 13 screen pixels: the whole hive still shows with
 // its castles told apart (her, 19 Dec 00:42: between the 18 px and 9 px pictures).
 const CASTLES_GONE = TILE_WIDTH / 13;
-// Grey ruins ground over a square, fading into the ice at its edge (the castle's and the fortresses').
-let ruinsCount = 0;
-function ruinsMarkup(area: { x: number; y: number; size: number }, fill = 'url(#hm-castle-ground)', cls = ''): string {
-  const id = `hm-ruins-fade-${++ruinsCount}`;
-  return `<mask id="${id}" maskUnits="userSpaceOnUse" x="${BASE.x}" y="${BASE.y}" width="${BASE.width}" height="${BASE.height}">` +
-    `<polygon fill="#FFFFFF" points="${corners(area.x + 2, area.y + 2, area.size - 4)}" filter="url(#hm-fade)"/></mask>` +
-    `<polygon${cls ? ` class="${cls}"` : ''} fill="${fill}" points="${corners(area.x, area.y, area.size)}" mask="url(#${id})" pointer-events="none"/>`;
-}
 // The game's ground around a fortress or stronghold, its ruins: a dark slate square with a soft, ragged edge (her video,
 // 16 Dec 18:19), 27 tiles out from the building all round: Fortress No. 1 at X:237 Y:828 has its ruins' bottom corner at
 // X:210 Y:801, Stronghold No. 2 at X:400 Y:597 at X:373 Y:570 (her screenshots, 17:29, 17:37). Cities port into it.
@@ -2301,7 +2293,6 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   lastPage = [cities, ourTag, colourOf, given];
   built = null;
   startLookIds();
-  ruinsCount = 0;
   region = null;
   hooks = given;
   shownCities = cities ?? [];
