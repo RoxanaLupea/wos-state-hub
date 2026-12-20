@@ -8,25 +8,27 @@ F = ['f65374b8', '62db0443', 'cb4d9fc1', 'ecb4fd31', 'a9e29395']
 I = np.stack([cv2.resize(cv2.imread(U + f + '-image.png'), (1080, 2340)) for f in F]).astype(np.float32)
 canvas = np.take_along_axis(I, np.argmin(I[..., 2] - I[..., 1], axis=0)[None, ..., None], axis=0)[0]
 f = canvas; L = f.mean(2)
-# The snow line at pixel level (her, 07:30): the ground here is two flat colours (216,220,240 and 199,205,227); the
-# snow base is never flat. The mountain is what is not flat ground, joined to the mountain, without the smooth fog.
+# Her trace (07:34, the purple line on the high-contrast view, which sits 1010 px down in her shots) tells where the
+# snow line is; the exact edge is then found pixel by pixel within 10 px of her line: where the ground next to it is
+# one of its two flat colours (216,220,240 and 199,205,227), the mountain stops where that flat ground starts; in the
+# fog, where the ground is not flat, her line is kept.
+trace = cv2.imread('/home/claude/wos-state-hub/tools/images/mountains/mountain-6x6-her-trace.png'); tb, tg, tr = [trace[..., i].astype(int) for i in range(3)]
+purple = ((tr > 120) & (tb > 180) & (tg < 130) & (tr - tg > 50) & (tb - tg > 80)).astype(np.uint8)
+# her line has small gaps: walk round it by angle from the mountain's middle and join the gaps straight
+ys, xs = np.nonzero(purple); cx0, cy0 = 550, 370
+ang = np.arctan2(ys - cy0, xs - cx0); order = np.argsort(ang)
+pts = np.stack([xs[order], ys[order] + 1010], 1).astype(np.int32)
+her = np.zeros(L.shape, np.uint8); cv2.fillPoly(her, [pts], 1)
 c = canvas.astype(np.int32)
 flat = np.zeros(L.shape, bool)
 for t in [(240, 220, 216), (227, 205, 199)]: flat |= np.abs(c - np.array(t)).max(2) <= 3
-mu = cv2.blur(L, (5, 5)); sd = np.sqrt(np.maximum(cv2.blur(L*L, (5, 5)) - mu*mu, 0))
-# an outer limit drawn loosely round the mountain, only so the fog and the road lines beside it are not taken in
-LIMIT = [(60,1385),(130,1310),(240,1265),(330,1215),(360,1150),(410,1085),(470,1060),(560,1050),(620,1040),(700,1060),
-         (790,1150),(880,1250),(960,1280),(1040,1340),(1045,1420),(980,1470),(900,1480),(860,1540),(790,1600),(740,1690),
-         (640,1735),(520,1730),(420,1680),(330,1600),(220,1530),(110,1470)]
-limit = np.zeros(L.shape, np.uint8); cv2.fillPoly(limit, [np.array(LIMIT, np.int32)], 1)
-yy, xx = np.mgrid[0:L.shape[0], 0:L.shape[1]]
-fog = (yy - 1380) > (xx - 100)*0.62 - 40                 # below the line from the left tip down-right: the fog's side
-m = (~flat & (limit > 0) & ~(fog & (L < 198))).astype(np.uint8)   # in the fog only the bright snow base counts
-m[:1000] = 0; m[1760:] = 0
-m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))   # the thin road lines out
-m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
-n, lab, st, _ = cv2.connectedComponentsWithStats(m)
-k = lab[1380, 600] or (1 + np.argmax(st[1:, cv2.CC_STAT_AREA])); inside = (lab == k).astype(np.uint8)*255
+k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21))
+near = cv2.dilate(her, k).astype(bool) & ~cv2.erode(her, k).astype(bool)             # within 10 px of her line
+flat_near = cv2.dilate(flat.astype(np.uint8), np.ones((25, 25), np.uint8)).astype(bool)   # flat ground close by
+inside = (cv2.erode(her, k).astype(bool) | (near & flat_near & ~flat) | (near & ~flat_near & her.astype(bool)))
+inside = cv2.morphologyEx(inside.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+n, lab, st, _ = cv2.connectedComponentsWithStats(inside)
+inside = (lab == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])).astype(np.uint8)*255
 cs, _ = cv2.findContours(inside, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
 inside = np.zeros_like(inside); cv2.drawContours(inside, cs, -1, 255, -1)
 ring = (cv2.dilate(inside, np.ones((61, 61), np.uint8)) > 0) & (inside == 0)
