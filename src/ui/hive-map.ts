@@ -19,7 +19,7 @@ import { type MapObject, type Picture, type State, type Tile, type LakeOption, T
 // How wide a tile is on the screen when the map opens, CSS pixels (her screenshot, 16 Dec 14:02).
 const OPENING_TILE_PIXELS = 76;
 import { imageUrl } from './event-icon.ts';
-import { GROUNDS, groundPatterns, GROUND_MIDDLE_ABOVE, GROUND_FAR_ABOVE } from './map-ground.ts';
+import { groundMarkup, GROUND_MIDDLE_ABOVE, GROUND_FAR_ABOVE } from './map-ground.ts';
 import { type Corner, readLakeCorners, addLakeCorners, removeLakeCorners } from '../data/lake-corners.ts';
 import { readLakePieces, saveLakePieces, removeLakePiece } from '../data/lake-pieces.ts';
 import { type PlacedElement, type MapSelection, shareMapSelections, watchMapElements, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt, setMapElementsLocked, askToUnlock, lockShape, unlockShape, setShapeLocked, importMapItems } from '../data/map-elements.ts';
@@ -407,10 +407,8 @@ function castleMarkup(): string {
     `<filter id="hm-red-glow" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="1.6"/></filter>` +
     `<filter id="hm-glow" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="0.09" result="soft"/>` +
     `<feMerge><feMergeNode in="soft"/><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
-    fortRuinsMarkup((placed ?? []).filter(inThisView)) + '<g class="hm-castle-zone">' + ruinsMarkup(RUINS, GROUNDS.ruins.base) + ruinsMarkup(RUINS, GROUNDS.ruins.fill(), GROUNDS.ruins.className) +
-    // the red zone's ground is the grey area's (her, 20 Dec 05:04), under its red glass
-    `<path fill="${GROUNDS.ruins.base}" fill-rule="evenodd" d="${ring}" pointer-events="none"/>` +
-    `<path class="${GROUNDS.ruins.className}" fill="${GROUNDS.ruins.fill()}" fill-rule="evenodd" d="${ring}" pointer-events="none"/>` +
+    fortRuinsMarkup((placed ?? []).filter(inThisView)) + '<g class="hm-castle-zone">' + 
+    // the grey and red areas' ground is drawn with the rest of the ground (map-ground.ts); the red glass over it
     `<path class="hm-red-zone" fill-rule="evenodd" d="${ring}"/>` +
     `<polygon class="hm-red-glow" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}" clip-path="url(#hm-red-ring)" filter="url(#hm-red-glow)"/>` +
     `<polygon class="hm-red-edge" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}"/>` +
@@ -2377,10 +2375,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
     '<defs><filter id="hm-name-bar" x="-0.06" y="-0.08" width="1.12" height="1.16"><feFlood flood-color="#101626" flood-opacity="0.62"/><feComposite in="SourceGraphic" operator="over"/></filter></defs>' +
     // The ground by zone (her, 20 Dec 03:04): Icefield, then the Tundra square (300-899) and Fertile Land (450-749) on it,
     // each from its own matching pieces (map-ground.ts); a plain edge between zones until the game's blend is seen.
-    groundPatterns() +
-    GROUNDS.icefield.area({ x: 0, y: 0, size: SIDE }, corners, ' class="hm-ground"') +
-    GROUNDS.tundra.area({ x: 300, y: 300, size: 600 }, corners, ' class="hm-ground"', ZONE_FADE) +
-    GROUNDS.fertile.area({ x: 450, y: 450, size: 300 }, corners, ' class="hm-ground"', ZONE_FADE) +
+    groundMarkup(ZONE_FADE.grid, BASE) +
     `<polygon class="hm-state" points="${corners(0, 0, SIDE)}"/>` +
     // The tiles' lines, only noticed when zoomed in: one line every tile along both edges of the diamond.
     `<defs><pattern id="hm-tiles" patternUnits="userSpaceOnUse" width="1" height="1"><path d="M1 0 L0 0 L0 1" class="hm-tile"/></pattern></defs>` +
