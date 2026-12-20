@@ -12,7 +12,9 @@ export class GroundKind {
   static readonly TILES = 12;                      // game tiles a piece
   static readonly GRID = 4;                        // pieces a side in the pattern: it repeats only every 48 tiles
   readonly patternId: string;
-  constructor(readonly name: GroundName) { this.patternId = `hm-ground-${name}`; }
+  // base: the kind's main colour, drawn under its pieces so the hairline a browser can leave where the pattern repeats
+  // shows the same colour, not the ground beneath
+  constructor(readonly name: GroundName, readonly base: string) { this.patternId = `hm-ground-${name}`; }
 
   // The kind of the grid's corner (x, y): mixed from its place, the same around the pattern's edge so it joins itself.
   private static corner(x: number, y: number): number {
@@ -35,10 +37,15 @@ export class GroundKind {
   }
 
   fill(): string { return `url(#${this.patternId})`; }
+
+  // An area of this ground: its main colour, then its pieces over it.
+  area(points: string, extra = ''): string {
+    return `<polygon points="${points}" fill="${this.base}"${extra}/><polygon points="${points}" fill="${this.fill()}"${extra}/>`;
+  }
 }
 
 export const GROUNDS: Record<GroundName, GroundKind> = {
-  icefield: new GroundKind('icefield'), tundra: new GroundKind('tundra'), fertile: new GroundKind('fertile'),
-  ruins: new GroundKind('ruins'), redzone: new GroundKind('redzone'),
+  icefield: new GroundKind('icefield', '#DEE0F6'), tundra: new GroundKind('tundra', '#BAAFD2'),
+  fertile: new GroundKind('fertile', '#A696C2'), ruins: new GroundKind('ruins', '#CAD2E6'), redzone: new GroundKind('redzone', '#DEE0F6'),
 };
 export const groundPatterns = (): string => '<defs>' + Object.values(GROUNDS).map(one => one.pattern()).join('') + '</defs>';

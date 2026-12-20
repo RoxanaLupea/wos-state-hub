@@ -402,8 +402,9 @@ function castleMarkup(): string {
     `<filter id="hm-red-glow" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="1.6"/></filter>` +
     `<filter id="hm-glow" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="0.09" result="soft"/>` +
     `<feMerge><feMergeNode in="soft"/><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
-    fortRuinsMarkup((placed ?? []).filter(inThisView)) + '<g class="hm-castle-zone">' + ruinsMarkup(RUINS, GROUNDS.ruins.fill()) +
+    fortRuinsMarkup((placed ?? []).filter(inThisView)) + '<g class="hm-castle-zone">' + ruinsMarkup(RUINS, GROUNDS.ruins.base) + ruinsMarkup(RUINS, GROUNDS.ruins.fill()) +
     // the red zone's own ground (her night shots brought to daylight, 20 Dec) under its red glass
+    `<path fill="${GROUNDS.redzone.base}" fill-rule="evenodd" d="${ring}" pointer-events="none"/>` +
     `<path fill="${GROUNDS.redzone.fill()}" fill-rule="evenodd" d="${ring}" pointer-events="none"/>` +
     `<path class="hm-red-zone" fill-rule="evenodd" d="${ring}"/>` +
     `<polygon class="hm-red-glow" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}" clip-path="url(#hm-red-ring)" filter="url(#hm-red-glow)"/>` +
@@ -2369,9 +2370,8 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
     // The ground by zone (her, 20 Dec 03:04): Icefield, then the Tundra square (300-899) and Fertile Land (450-749) on it,
     // each from its own matching pieces (map-ground.ts); a plain edge between zones until the game's blend is seen.
     groundPatterns() +
-    `<polygon class="hm-ground" points="${corners(0, 0, SIDE)}" fill="${GROUNDS.icefield.fill()}"/>` +
-    `<polygon class="hm-ground" points="${corners(300, 300, 600)}" fill="${GROUNDS.tundra.fill()}"/>` +
-    `<polygon class="hm-ground" points="${corners(450, 450, 300)}" fill="${GROUNDS.fertile.fill()}"/>` +
+    GROUNDS.icefield.area(corners(0, 0, SIDE), ' class="hm-ground"') + GROUNDS.tundra.area(corners(300, 300, 600), ' class="hm-ground"') +
+    GROUNDS.fertile.area(corners(450, 450, 300), ' class="hm-ground"') +
     `<polygon class="hm-state" points="${corners(0, 0, SIDE)}"/>` +
     // The tiles' lines, only noticed when zoomed in: one line every tile along both edges of the diamond.
     `<defs><pattern id="hm-tiles" patternUnits="userSpaceOnUse" width="1" height="1"><path d="M1 0 L0 0 L0 1" class="hm-tile"/></pattern></defs>` +
