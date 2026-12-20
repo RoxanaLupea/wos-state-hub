@@ -9,7 +9,10 @@ import { TILE_WIDTH } from './map-objects.ts';
 
 export type GroundName = 'icefield' | 'tundra' | 'fertile' | 'ruins';
 export type GroundLevel = 'near' | 'middle' | 'far';
-export const GROUND_LEVELS: Record<GroundLevel, number> = { near: 12, middle: 24, far: 96 };   // game tiles a piece
+export const GROUND_LEVELS: Record<GroundLevel, number> = { near: 12, middle: 24, far: 1200 };   // game tiles a piece
+// The far level is one picture for the whole state (her, 20 Dec 05:49: small repeating patches zoomed out looked
+// horrible), so nothing repeats; near and middle are matching pieces.
+const SIDE = 1200;
 
 // Where the map swaps levels, in map units a screen pixel: middle once a tile is under 40 pixels, far under 10.
 export const GROUND_MIDDLE_ABOVE = TILE_WIDTH / 40;
@@ -34,6 +37,11 @@ export class GroundKind {
   }
 
   pattern(level: GroundLevel): string {
+    if (level === 'far') {
+      const w = +(SIDE * TILE_WIDTH).toFixed(4), left = -(SIDE * TILE_WIDTH / 2).toFixed(4);
+      return `<pattern id="${this.patternId(level)}" patternUnits="userSpaceOnUse" x="${left}" y="${-SIDE}" width="${w}" height="${SIDE}">` +
+        `<image href="${imageUrl(`map/ground/${this.name}/far`)}" width="${w}" height="${SIDE}" preserveAspectRatio="none"/></pattern>`;
+    }
     const tiles = GROUND_LEVELS[level], w = +(tiles * TILE_WIDTH).toFixed(4), h = tiles, g = GroundKind.GRID, c = GroundKind.corner;
     const over = tiles / 400;                      // a hair wider than the piece, so no hairline shows between two pieces
     let images = '';
@@ -48,9 +56,17 @@ export class GroundKind {
   // The fill: the near pattern; the map's CSS swaps it for the middle or far one by its zoom (groundLevelStyle).
   fill(): string { return `url(#${this.patternId('near')})`; }
 
-  // An area of this ground: its main colour, then its pieces over it.
-  area(points: string, extra = ''): string {
-    return `<polygon points="${points}" fill="${this.base}"${extra}/><polygon class="${this.className}" points="${points}" fill="${this.fill()}"${extra}/>`;
+  // An area of this ground (a square of tiles), its pieces over its main colour. With fade, it fades in from its edge
+  // (her, 20 Dec 03:45: the game's zones go softly into each other) through a soft-edged mask picture laid on the tiles
+  // (grid: the map's tile-to-map matrix), smooth and with no filter, so the map stays as quick to move.
+  area(square: { x: number; y: number; size: number }, corners: (x: number, y: number, size: number) => string, extra = '', fade?: { grid: string }): string {
+    const points = corners(square.x, square.y, square.size);
+    const body = `<polygon points="${points}" fill="${this.base}"/><polygon class="${this.className}" points="${points}" fill="${this.fill()}"/>`;
+    if (!fade) return `<g${extra}>${body}</g>`;
+    const id = `hm-fade-${this.name}`;
+    return `<mask id="${id}" maskUnits="userSpaceOnUse" x="-100000" y="-100000" width="200000" height="200000">` +
+      `<image href="${imageUrl(`map/ground/fade-${square.size}`)}" x="${square.x}" y="${square.y}" width="${square.size}" height="${square.size}" ` +
+      `preserveAspectRatio="none" transform="${fade.grid}"/></mask><g mask="url(#${id})"${extra}>${body}</g>`;
   }
 }
 

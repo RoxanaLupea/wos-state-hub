@@ -630,6 +630,9 @@ function coordinatesMarkup(): string {
 const SQUARES_KEY = 'hiveSquares';
 // Which territory the screen shows: Squares when picked, otherwise close or far by the zoom (CSS .close-view).
 const CLOSE_BELOW = 0.045;
+// Zones fade into the one around them over 24 tiles (her video, 20 Dec 03:45: soft, over many tiles; the fade-600 and
+// fade-300 pictures), laid on the tiles with the map's tile matrix.
+const ZONE_FADE = { grid: `matrix(${HALF_WIDTH} ${-HALF_HEIGHT} ${-HALF_WIDTH} ${-HALF_HEIGHT} 0 0)` };
 let shownTerritory: 'near' | 'far' | 'squares' = 'near';
 function territoryOnScreen(): 'near' | 'far' | 'squares' {
   if (squaresShown()) return 'squares';
@@ -2375,8 +2378,9 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
     // The ground by zone (her, 20 Dec 03:04): Icefield, then the Tundra square (300-899) and Fertile Land (450-749) on it,
     // each from its own matching pieces (map-ground.ts); a plain edge between zones until the game's blend is seen.
     groundPatterns() +
-    GROUNDS.icefield.area(corners(0, 0, SIDE), ' class="hm-ground"') + GROUNDS.tundra.area(corners(300, 300, 600), ' class="hm-ground"') +
-    GROUNDS.fertile.area(corners(450, 450, 300), ' class="hm-ground"') +
+    GROUNDS.icefield.area({ x: 0, y: 0, size: SIDE }, corners, ' class="hm-ground"') +
+    GROUNDS.tundra.area({ x: 300, y: 300, size: 600 }, corners, ' class="hm-ground"', ZONE_FADE) +
+    GROUNDS.fertile.area({ x: 450, y: 450, size: 300 }, corners, ' class="hm-ground"', ZONE_FADE) +
     `<polygon class="hm-state" points="${corners(0, 0, SIDE)}"/>` +
     // The tiles' lines, only noticed when zoomed in: one line every tile along both edges of the diamond.
     `<defs><pattern id="hm-tiles" patternUnits="userSpaceOnUse" width="1" height="1"><path d="M1 0 L0 0 L0 1" class="hm-tile"/></pattern></defs>` +
