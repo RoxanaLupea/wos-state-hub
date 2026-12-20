@@ -19,7 +19,7 @@ import { type MapObject, type Picture, type State, type Tile, type LakeOption, T
 // How wide a tile is on the screen when the map opens, CSS pixels (her screenshot, 16 Dec 14:02).
 const OPENING_TILE_PIXELS = 76;
 import { imageUrl } from './event-icon.ts';
-import { GROUNDS, groundPatterns } from './map-ground.ts';
+import { GROUNDS, groundPatterns, GROUND_MIDDLE_ABOVE, GROUND_FAR_ABOVE } from './map-ground.ts';
 import { type Corner, readLakeCorners, addLakeCorners, removeLakeCorners } from '../data/lake-corners.ts';
 import { readLakePieces, saveLakePieces, removeLakePiece } from '../data/lake-pieces.ts';
 import { type PlacedElement, type MapSelection, shareMapSelections, watchMapElements, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt, setMapElementsLocked, askToUnlock, lockShape, unlockShape, setShapeLocked, importMapItems } from '../data/map-elements.ts';
@@ -350,11 +350,11 @@ const NAMES_GONE = 1 / (7 / NAME_SIZE);
 const CASTLES_GONE = TILE_WIDTH / 13;
 // Grey ruins ground over a square, fading into the ice at its edge (the castle's and the fortresses').
 let ruinsCount = 0;
-function ruinsMarkup(area: { x: number; y: number; size: number }, fill = 'url(#hm-castle-ground)'): string {
+function ruinsMarkup(area: { x: number; y: number; size: number }, fill = 'url(#hm-castle-ground)', cls = ''): string {
   const id = `hm-ruins-fade-${++ruinsCount}`;
   return `<mask id="${id}" maskUnits="userSpaceOnUse" x="${BASE.x}" y="${BASE.y}" width="${BASE.width}" height="${BASE.height}">` +
     `<polygon fill="#FFFFFF" points="${corners(area.x + 2, area.y + 2, area.size - 4)}" filter="url(#hm-fade)"/></mask>` +
-    `<polygon fill="${fill}" points="${corners(area.x, area.y, area.size)}" mask="url(#${id})" pointer-events="none"/>`;
+    `<polygon${cls ? ` class="${cls}"` : ''} fill="${fill}" points="${corners(area.x, area.y, area.size)}" mask="url(#${id})" pointer-events="none"/>`;
 }
 // The game's ground around a fortress or stronghold, its ruins: a dark slate square with a soft, ragged edge (her video,
 // 16 Dec 18:19), 27 tiles out from the building all round: Fortress No. 1 at X:237 Y:828 has its ruins' bottom corner at
@@ -402,10 +402,10 @@ function castleMarkup(): string {
     `<filter id="hm-red-glow" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="1.6"/></filter>` +
     `<filter id="hm-glow" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="0.09" result="soft"/>` +
     `<feMerge><feMergeNode in="soft"/><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
-    fortRuinsMarkup((placed ?? []).filter(inThisView)) + '<g class="hm-castle-zone">' + ruinsMarkup(RUINS, GROUNDS.ruins.base) + ruinsMarkup(RUINS, GROUNDS.ruins.fill()) +
-    // the red zone's own ground (her night shots brought to daylight, 20 Dec) under its red glass
-    `<path fill="${GROUNDS.redzone.base}" fill-rule="evenodd" d="${ring}" pointer-events="none"/>` +
-    `<path fill="${GROUNDS.redzone.fill()}" fill-rule="evenodd" d="${ring}" pointer-events="none"/>` +
+    fortRuinsMarkup((placed ?? []).filter(inThisView)) + '<g class="hm-castle-zone">' + ruinsMarkup(RUINS, GROUNDS.ruins.base) + ruinsMarkup(RUINS, GROUNDS.ruins.fill(), GROUNDS.ruins.className) +
+    // the red zone's ground is the grey area's (her, 20 Dec 05:04), under its red glass
+    `<path fill="${GROUNDS.ruins.base}" fill-rule="evenodd" d="${ring}" pointer-events="none"/>` +
+    `<path class="${GROUNDS.ruins.className}" fill="${GROUNDS.ruins.fill()}" fill-rule="evenodd" d="${ring}" pointer-events="none"/>` +
     `<path class="hm-red-zone" fill-rule="evenodd" d="${ring}"/>` +
     `<polygon class="hm-red-glow" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}" clip-path="url(#hm-red-ring)" filter="url(#hm-red-glow)"/>` +
     `<polygon class="hm-red-edge" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}"/>` +
@@ -2360,7 +2360,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   // Closer than the opening zoom the territory loses its tint (her, 16 Dec 15:17): a little past it, so the opening
   // view itself keeps it.
   const veryClose = (TILE_WIDTH / OPENING_TILE_PIXELS) * 0.97;
-  const map = `<svg class="hm-map" data-fill="yes" data-remember-view="yes" data-wheel="scroll" data-close-below="${CLOSE_BELOW}" data-very-close-below="${veryClose.toFixed(5)}" data-very-far-above="${(TILE_WIDTH / 8).toFixed(5)}" data-steps="fort-ruins-gone:${FORT_RUINS_GONE.toFixed(4)},castle-zone-gone:${CASTLE_RUINS_GONE.toFixed(4)},castles-gone:${CASTLES_GONE.toFixed(5)},resources-gone:${RESOURCES_GONE.toFixed(5)},resources-light:${RESOURCES_LIGHT.toFixed(5)},names-gone:${NAMES_GONE.toFixed(5)}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
+  const map = `<svg class="hm-map" data-fill="yes" data-remember-view="yes" data-wheel="scroll" data-close-below="${CLOSE_BELOW}" data-very-close-below="${veryClose.toFixed(5)}" data-very-far-above="${(TILE_WIDTH / 8).toFixed(5)}" data-steps="fort-ruins-gone:${FORT_RUINS_GONE.toFixed(4)},castle-zone-gone:${CASTLE_RUINS_GONE.toFixed(4)},castles-gone:${CASTLES_GONE.toFixed(5)},resources-gone:${RESOURCES_GONE.toFixed(5)},resources-light:${RESOURCES_LIGHT.toFixed(5)},names-gone:${NAMES_GONE.toFixed(5)},ground-middle:${GROUND_MIDDLE_ABOVE.toFixed(5)},ground-far:${GROUND_FAR_ABOVE.toFixed(5)}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
     ` viewBox="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}" role="img" aria-label="State map">` +
     // Her ice field (15 Dec 15:02) over the whole state, about the game's size: one copy about 10 tiles across. Her
     // picture's edges did not join, so ice-field.webp is her picture blended with itself shifted by half (edges from its
