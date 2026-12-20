@@ -256,10 +256,8 @@ const TURRET_SIZE = 2;
 // The castle's and turrets' pictures fill their squares as the other buildings do theirs (a bear trap 62%), not
 // more (her, 20 Dec 00:29: the same rule as for everything else).
 const CASTLE_LOOK = 0.62;
-// The castle grows at most to the red area's width (28 tiles; its picture is 6 x 0.62 tiles wide); the turrets go once it
-// is as wide as the square between them (12 tiles): CSS .turrets-gone.
-const CASTLE_MOST = 28 / (6 * CASTLE_LOOK);
-const TURRETS_GONE_AT = 12 / (6 * CASTLE_LOOK);
+// Before the zoomed-in fix the castle's picture filled 0.9 of its square; zoomed out it is drawn as it was then.
+const CASTLE_BEFORE = 0.9;
 const TURRETS = [[594, 594], [594, 604], [604, 594], [604, 604]];
 const CASTLE_SQUARE = { x: 594, y: 594, size: 12 };
 const RED_ZONE = { x: 586, y: 586, size: 28 };
@@ -270,6 +268,11 @@ const FORT_COUNTS: Record<string, number> = { fortress: 12, stronghold: 4 };
 // true; grown about the middle of their base, so they stay on their square. Their names under them at every zoom (her
 // one change from the game).
 const GROW_A = 63.3, GROW_POWER = 0.65;
+// How fast it grows from the approved size to the old size between the close view and a tile of 13 px (see castleMarkup).
+const CASTLE_CATCH_UP = (() => {
+  const at13 = TILE_WIDTH / 13, old13 = (CASTLE_BEFORE / CASTLE_LOOK) * GROW_A * Math.pow(at13 / (6 * TILE_WIDTH), GROW_POWER);
+  return Math.log(old13) / Math.log(at13 / 0.045);
+})();
 // Past the point where it is as big as its ruins it grows no more: from there it shrinks with the map, the size of its ruins.
 const growOf = (size: number, most: number) => `min(${most}, max(1, calc(${GROW_A} * pow(calc(var(--map-unit, 1) / ${(size * TILE_WIDTH).toFixed(4)}), ${GROW_POWER}))))`;
 function landmark(x: number, y: number, size: number, most: number, inner: string, look = 1): string {
@@ -314,7 +317,6 @@ const FORTRESS_LOOK = 0.8;
 const CASTLE_RUINS_TIMES = 16;
 const FORT_RUINS_GONE = goneAt(FORT_RUINS_TIMES);
 const CASTLE_RUINS_GONE = goneAt(CASTLE_RUINS_TIMES);
-const TURRETS_GONE = 6 * TILE_WIDTH * Math.pow(TURRETS_GONE_AT / GROW_A, 1 / GROW_POWER);
 // Names shrink with the map below a tile of 31 pixels and go once they are too small to read (about 7 pixels high, a
 // tile of 17 pixels; her, 19 Dec 00:42: "when we cannot display them anymore, we have to hide them"): CSS .names-gone.
 // Castle names never overlap (her, 19 Dec 05:20: "max 16 characters and they should not overlap each other under no
@@ -372,14 +374,19 @@ function standing(x: number, y: number, size: number, picture: string, heightToW
     ` width="${width.toFixed(2)}" height="${height.toFixed(2)}" pointer-events="none"/>` };
 }
 function castleMarkup(): string {
-  // The castle at its true size zoomed in and growing as the map zooms out, as the forts do, up to the red area's width
-  // fully zoomed out (her, 20 Dec 05:47); the turrets at their true size, gone once the grown castle reaches them.
-  const buildings = TURRETS.map(([x, y]) => {
-    const turret = standing(x, y, TURRET_SIZE, 'map/turret', 640 / 553, CASTLE_LOOK);
-    return { depth: turret.depth, markup: `<g class="hm-turret">${turret.markup}</g>` };
-  });
+  // Zoomed in: the castle and the turrets at their approved size on their own tiles (her, 20 Dec 00:29). Zoomed out:
+  // the castle as it was before that fix, grown as the forts are, as big as before (her, 20 Dec 07:06): whichever is
+  // bigger. The turrets as before when zoomed out: they stay, the grown castle covers them.
+  const buildings = TURRETS.map(([x, y]) => standing(x, y, TURRET_SIZE, 'map/turret', 640 / 553, CASTLE_LOOK));
   const castle = standing(CASTLE.x, CASTLE.y, CASTLE.size, 'map/sunfire-castle', 1024 / 991, CASTLE_LOOK);
-  buildings.push({ depth: castle.depth, markup: landmark(CASTLE.x, CASTLE.y, CASTLE.size, CASTLE_MOST, castle.markup) });
+  const [middleX, middleY] = at(CASTLE.x + CASTLE.size / 2, CASTLE.y + CASTLE.size / 2);
+  // how much the castle had grown before the fix (without its floor of 1), as a share of today's picture
+  const before = `min(${CASTLE_RUINS_TIMES}, calc(${GROW_A} * pow(calc(var(--map-unit, 1) / ${(CASTLE.size * TILE_WIDTH).toFixed(4)}), ${GROW_POWER})))`;
+  // Zoomed in (a tile of 31 px or more, the map's close view) it keeps the approved size; from there it grows quickly
+  // and is back on the old size by a tile of 13 px, then follows it all the way out.
+  const catchUp = `pow(calc(var(--map-unit, 1) / ${CLOSE_BELOW}), ${CASTLE_CATCH_UP.toFixed(3)})`;
+  const grown = `max(1, min(${catchUp}, calc(${(CASTLE_BEFORE / CASTLE_LOOK).toFixed(4)} * ${before})))`;
+  buildings.push({ depth: castle.depth, markup: `<g style="transform-origin: ${middleX.toFixed(2)}px ${middleY.toFixed(2)}px; transform: scale(${grown})">${castle.markup}</g>` });
   // From the back (top of the map) to the front, so the nearer ones stand in front.
   // The grey area darkens the ground and fades out at its edge; the red zone is red over it with a hard edge; the
   // square between the turrets is the darkest.
@@ -582,7 +589,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
     return `<text class="hm-city-name hm-object-label" x="${middleX.toFixed(2)}" y="${top.toFixed(2)}"${colour && !facility ? ` style="fill: ${colour}"` : ''}>` +
       lines.map((line, index) => `<tspan x="${middleX.toFixed(2)}" dy="${index ? '1.15em' : '0'}"${facility ? (index && colour ? ` style="fill: ${colour}"` : ' style="fill: #FFFFFF"') : ''}>${escapeForPage(line)}</tspan>`).join('') + '</text>';
   };
-  const landmarkNames = '<g class="hm-landmark-names">' + landmarkName(CASTLE.x, CASTLE.y, CASTLE.size, CASTLE_MOST, 'Sunfire Castle') +
+  const landmarkNames = '<g class="hm-landmark-names">' + landmarkName(CASTLE.x, CASTLE.y, CASTLE.size, CASTLE_RUINS_TIMES, 'Sunfire Castle') +
     placedObjects.filter(one => FORT_COUNTS[one.object.kind]).map(one => {
       const holder = fortHolderOf(one.item.kind);
       return landmarkName(one.object.x, one.object.y, one.object.size, FORT_RUINS_TIMES, one.object.label()?.[0] ?? '', one.object.kind.startsWith('fortress') ? FORTRESS_LOOK : 1,
@@ -2357,7 +2364,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   // Closer than the opening zoom the territory loses its tint (her, 16 Dec 15:17): a little past it, so the opening
   // view itself keeps it.
   const veryClose = (TILE_WIDTH / OPENING_TILE_PIXELS) * 0.97;
-  const map = `<svg class="hm-map" data-fill="yes" data-remember-view="yes" data-wheel="scroll" data-close-below="${CLOSE_BELOW}" data-very-close-below="${veryClose.toFixed(5)}" data-very-far-above="${(TILE_WIDTH / 8).toFixed(5)}" data-steps="fort-ruins-gone:${FORT_RUINS_GONE.toFixed(4)},castle-zone-gone:${CASTLE_RUINS_GONE.toFixed(4)},castles-gone:${CASTLES_GONE.toFixed(5)},resources-gone:${RESOURCES_GONE.toFixed(5)},resources-light:${RESOURCES_LIGHT.toFixed(5)},names-gone:${NAMES_GONE.toFixed(5)},turrets-gone:${TURRETS_GONE.toFixed(5)},ground-middle:${GROUND_MIDDLE_ABOVE.toFixed(5)},ground-far:${GROUND_FAR_ABOVE.toFixed(5)}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
+  const map = `<svg class="hm-map" data-fill="yes" data-remember-view="yes" data-wheel="scroll" data-close-below="${CLOSE_BELOW}" data-very-close-below="${veryClose.toFixed(5)}" data-very-far-above="${(TILE_WIDTH / 8).toFixed(5)}" data-steps="fort-ruins-gone:${FORT_RUINS_GONE.toFixed(4)},castle-zone-gone:${CASTLE_RUINS_GONE.toFixed(4)},castles-gone:${CASTLES_GONE.toFixed(5)},resources-gone:${RESOURCES_GONE.toFixed(5)},resources-light:${RESOURCES_LIGHT.toFixed(5)},names-gone:${NAMES_GONE.toFixed(5)},ground-middle:${GROUND_MIDDLE_ABOVE.toFixed(5)},ground-far:${GROUND_FAR_ABOVE.toFixed(5)}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
     ` viewBox="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}" role="img" aria-label="State map">` +
     // Her ice field (15 Dec 15:02) over the whole state, about the game's size: one copy about 10 tiles across. Her
     // picture's edges did not join, so ice-field.webp is her picture blended with itself shifted by half (edges from its
