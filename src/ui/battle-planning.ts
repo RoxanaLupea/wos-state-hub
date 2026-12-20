@@ -723,7 +723,8 @@ function typedChoices(search: string, typed: string): string {
   const [kind, key, path] = search.split('|');
   if (kind === 'hero') {
     const found = joinerHeroes(current.generation, typed).slice(0, 8);
-    return pickChoices('plan', `hero:${key}:${path}`, found.map(hero => ({ value: hero.id, label: hero.name,
+    // The page's own plan: the SvS plan, or the Tyrant plan on the Tyrant page.
+    return pickChoices(planPart, `hero:${key}:${path}`, found.map(hero => ({ value: hero.id, label: hero.name,
       icon: hero.hasPicture ? `<img src="${imageUrl('heroes/' + hero.id)}" alt="">` : `<span class="bt-letter">${hero.name[0]}</span>` })));
   }
   const text = typed.trim().toLowerCase();
