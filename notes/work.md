@@ -75,7 +75,10 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   plain 161,170,199, no dark shapes, reddish smudges on top; grey area by the castle plain 95,97,118: the shapes fade
   out towards the middle. Layer 4 came out 18% dark (game 30%). 12:42 her: grey area's ragged edge ok; fix layer 4; do the middle. Done: grey area
   out to the Ruins (552-648) with a ragged edge, shapes in 106,110,135 / 95,97,118 (her shot 15 Dec -28); red zone
-  glass over it as before. Layer 4 rebuilding with the dark share held harder (ground-work/V4b). Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
+  glass over it as before. Layer 4 rebuilt at 30% dark (ground-work/V4c, AIM=0.37). 12:48 her: grey area a diamond
+  (done: square 552-648, edge a little ragged); dark patches far too small close up: her shot -28 is about 42 px a
+  tile (from the Ruins edge) and shows big patches; we draw layer 1 there (from the 206 px shots). A layer between
+  206 and 8.3 px a tile is missing: shots at those zooms asked of her. Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
   ground of its zone (Icefield 218,222,238; Tundra 184,191,214; on the border in between, 209,214,235), the rock darkens
   with it (darkest Icefield 90,97,128, Tundra 64,69,103), soft skirt into the ground. Ours (preview): one colouring per
   picture, no zone tint; 8x8 carries Tundra snow 184,192,214 everywhere; 4x4 far too dark (brightest 90,94,110); hard edges. Next: other zones, middle/far, fades. Not on the site.
