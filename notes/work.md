@@ -54,7 +54,11 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   Then quilt_screen.py (screen view, 640 px pieces): big shapes kept. On branch tundra-ground (publishes nothing):
   map-ground.ts ZoneGround/GroundLayer, Tundra layers 1-6 (public/images/map/ground/tundra), fades by zoom
   (map-pan-zoom data-fades, her phone pixels a tile: 2 at 30-20 (a guess), 3 at 8.6-7.6, 4 at 7.1-6.5, 5 at 5.4-4.4,
-  6 at 3.6-2.6). Pairs from our map shown 11:2x; preview or live not asked yet. Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
+  6 at 3.6-2.6). Pairs from our map shown 11:2x; preview or live not asked yet. 11:19 her: Tundra liked ("almost everything, maybe all"), build
+  the Icefield the same way. Done on tundra-ground: the layers grown over the whole state around the kept Tundra
+  (quilt_screen.py KEEP=), files public/images/map/ground/layers (white shapes, a mask), map-ground.ts LayeredGround +
+  GroundZone (Icefield 216,220,240 / 199,205,227; Tundra 181,189,214 / 144,153,182), Fertile and grey keep the old
+  ground. Our flat map shows the state's edge at X:222 Y:130 step 2 where the game does not (to look into). Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
   ground of its zone (Icefield 218,222,238; Tundra 184,191,214; on the border in between, 209,214,235), the rock darkens
   with it (darkest Icefield 90,97,128, Tundra 64,69,103), soft skirt into the ground. Ours (preview): one colouring per
   picture, no zone tint; 8x8 carries Tundra snow 184,192,214 everywhere; 4x4 far too dark (brightest 90,94,110); hard edges. Next: other zones, middle/far, fades. Not on the site.

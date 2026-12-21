@@ -1,7 +1,7 @@
 # Writes a zone's ground layers for the site (map-ground.ts ZoneGround): one SVG a layer, in tile units (viewBox 0 0 1200
 # 1200, x and y as the map's tiles), its dark shapes as outlines. Outlines are thinned to what shows at the zoom the
 # layer is seen at (under a screen pixel), so the files stay small.
-#   python3 make_zone_layers.py OUT_DIR DARK_COLOUR layer.json:px_a_tile [...]
+#   python3 make_zone_layers.py OUT_DIR COLOUR layer.json:px_a_tile [...]   (COLOUR #fff: the shapes as a mask, coloured by zone)
 #     layer.json from quilt_screen.py (paths in tile units), or from outline_mask.py (a repeating square: 'period')
 import sys, os, json, re, numpy as np
 from skimage import measure

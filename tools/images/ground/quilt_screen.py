@@ -6,6 +6,8 @@
 #     LAYER_PX_A_TILE: the zoom the layer is built at (the shots are scaled to it); PIECE_PX: piece size at that zoom
 #     X0 Y0 X1 Y1: the tile square to cover (the Tundra: 300 300 900 900)
 #   -> OUT.png (the layer as seen from the game's angle at that zoom) and OUT.json (its outlines in tile units)
+#   KEEP=layer.png:X0,Y0,X1,Y1 before the samples: ground already approved (her Tundra, 21 Dec 11:19) stays exactly as it
+#   is, and the new ground is built around it, agreeing with it at its edge.
 import sys, json, cv2, numpy as np
 from quilt_layer import cut
 
@@ -21,7 +23,7 @@ def positions(known, n, every):
     h, w = known.shape
     return [(y, x) for y in range(0, h - n + 1, every) for x in range(0, w - n + 1, every) if share[y, x] >= 0.9]
 
-def quilt(samples, H, W, n, rng, target):
+def quilt(samples, H, W, n, rng, target, fixed=None, fixed_value=None):
     ov = n // 3; step = n - ov
     bank = [(k, y, x, flip) for k, (m, kn) in enumerate(samples) for y, x in positions(kn, n, max(8, n // 24)) for flip in (0, 1)]
     print(len(bank), 'pieces')
@@ -29,34 +31,59 @@ def quilt(samples, H, W, n, rng, target):
         k, y, x, flip = b; p = samples[k][0][y: y + n, x: x + n]
         p = p[:, ::-1] if flip else p
         return p[:h, :w].astype(np.float32)
-    out = np.zeros((H, W), np.float32)
+    out = np.zeros((H, W), np.float16); placed = np.zeros((H, W), bool)
+    if fixed is not None:
+        out[fixed] = fixed_value[fixed]; placed |= fixed
     for y0 in range(0, H - ov, step):
         for x0 in range(0, W - ov, step):
-            h, w = min(n, H - y0), min(n, W - x0); here = out[y0: y0 + h, x0: x0 + w]
+            h, w = min(n, H - y0), min(n, W - x0); here = out[y0: y0 + h, x0: x0 + w].astype(np.float32)
+            if fixed is not None:
+                held = fixed[y0: y0 + h, x0: x0 + w]
+                if held.all(): continue                                   # all kept ground: nothing to lay here
             pick = [bank[i] for i in rng.choice(len(bank), min(len(bank), 300), replace=False)]
             cand = np.array([piece(b, h, w) for b in pick])
             err = np.zeros(len(cand))
-            if x0: err += ((cand[:, :, :ov] - here[None, :, :ov]) ** 2).sum((1, 2))
-            if y0: err += ((cand[:, :ov, :] - here[None, :ov, :]) ** 2).sum((1, 2))
-            done = out[: y0 + h].mean() if (x0 or y0) else target                 # keep the game's share of dark
+            was = placed[y0: y0 + h, x0: x0 + w]
+            err += (((cand - here[None]) ** 2) * was[None]).sum((1, 2))    # agree with all that is laid (kept ground too)
+            done = float(out[placed].astype(np.float32).mean()) if placed.any() else target                 # keep the game's share of dark
             err += (cand.mean((1, 2)) - np.clip(2 * target - done, 0, 1)) ** 2 * h * w * 2
             p = cand[rng.choice(np.argsort(err)[:3])]
             keep = np.zeros((h, w), bool)
-            if x0: keep[:, :ov] |= cut((p[:, :ov] - here[:, :ov]) ** 2)
-            if y0: keep[:ov, :] |= cut(((p[:ov, :] - here[:ov, :]) ** 2).T).T
-            out[y0: y0 + h, x0: x0 + w] = np.where(keep, here, p)
+            if x0 and was[:, :ov].all(): keep[:, :ov] |= cut((p[:, :ov] - here[:, :ov]) ** 2)
+            if y0 and was[:ov, :].all(): keep[:ov, :] |= cut(((p[:ov, :] - here[:ov, :]) ** 2).T).T
+            if fixed is not None: keep |= held
+            out[y0: y0 + h, x0: x0 + w] = np.where(keep & was, here, p)
+            placed[y0: y0 + h, x0: x0 + w] = True
     return out > 0.5
 
 if __name__ == '__main__':
     out, W0, n = sys.argv[1], float(sys.argv[2]), int(sys.argv[3])
     X0, Y0, X1, Y1 = map(float, sys.argv[4:8])
-    samples = [load(s, W0) for s in sys.argv[8:]]
+    rest = sys.argv[8:]; keep_spec = None
+    if rest and rest[0].startswith('KEEP='): keep_spec, rest = rest[0][5:], rest[1:]
+    samples = [load(s, W0) for s in rest]
     target = float(np.mean([m[k].mean() for m, k in samples]))
     H0 = W0 / np.sqrt(2)
     # the screen box of the tile square: u = (x - y) W/2, v = -(x + y) H/2, around its middle tile
     cx, cy = (X0 + X1) / 2, (Y0 + Y1) / 2; half = (X1 - X0) / 2
     Wpx, Hpx = int(2 * half * W0) + n, int(2 * half * H0) + n
-    res = quilt(samples, Hpx, Wpx, n, np.random.default_rng(1458), target)
+    fixed = value = None
+    if keep_spec:
+        # the kept layer was built over its own tile square at this zoom, around that square's middle tile
+        f, box = keep_spec.split(':'); kx0, ky0, kx1, ky1 = map(float, box.split(','))
+        k = cv2.imread(f, 0) > 127; kh, kw = k.shape
+        # where the kept square's middle lands in this picture
+        du = ((kx0 + kx1) / 2 - (ky0 + ky1) / 2 - (cx - cy)) * W0 / 2
+        dv = -((kx0 + kx1) / 2 + (ky0 + ky1) / 2 - (cx + cy)) * H0 / 2
+        top, left = int(round(Hpx / 2 + dv - kh / 2)), int(round(Wpx / 2 + du - kw / 2))
+        value = np.zeros((Hpx, Wpx), np.float16); fixed = np.zeros((Hpx, Wpx), bool)
+        value[top: top + kh, left: left + kw] = k
+        # only the kept square's own tiles are kept (the picture's corners outside them were extra)
+        corner = lambda x, y: (Wpx / 2 + (x - y - (cx - cy)) * W0 / 2, Hpx / 2 - (x + y - (cx + cy)) * H0 / 2)
+        diamond = np.array([corner(kx0, ky0), corner(kx1, ky0), corner(kx1, ky1), corner(kx0, ky1)], np.int32)
+        held = np.zeros((Hpx, Wpx), np.uint8); cv2.fillConvexPoly(held, diamond, 1)
+        fixed = held > 0
+    res = quilt(samples, Hpx, Wpx, n, np.random.default_rng(1458), target, fixed, value)
     cv2.imwrite(out + '.png', res.astype(np.uint8) * 255)
     print('dark', round(res.mean() * 100), '% (game', round(target * 100), '%)')
     # outlines, turned back onto the tile grid
