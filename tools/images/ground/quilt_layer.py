@@ -53,31 +53,37 @@ def cut(err):
     return keep_old
 
 def quilt(bank, size, n, ov, rng, steps_dir=None, target=None):
-    out = np.zeros((size, size), np.float32); step = n - ov; k = 0
+    """New ground, size x size cells, that repeats seamlessly: it is built on a ring (what leaves at the right comes back
+    at the left), so the last patches of a row and column meet the first ones with a cut seam too."""
+    step = n - ov; count = max(2, round(size / step)); size = count * step
+    out = np.zeros((size, size), np.float32); placed = np.zeros((size, size), bool); k = 0
     share = bank.reshape(len(bank), -1).mean(1)
-    for y0 in range(0, size - ov, step):
-        for x0 in range(0, size - ov, step):
-            h, w = min(n, size - y0), min(n, size - x0)
-            here = out[y0: y0 + h, x0: x0 + w]
+    for j in range(count):
+        for i in range(count):
+            y0, x0 = j * step, i * step
+            rows = (np.arange(n) + y0) % size; cols = (np.arange(n) + x0) % size
+            here = out[np.ix_(rows, cols)]; was = placed[np.ix_(rows, cols)]
             idx = rng.choice(len(bank), min(len(bank), 500), replace=False)
-            cand = bank[idx][:, :h, :w].astype(np.float32)
-            err = np.zeros(len(cand))
-            if x0: err += ((cand[:, :, :ov] - here[None, :, :ov]) ** 2).sum((1, 2))
-            if y0: err += ((cand[:, :ov, :] - here[None, :ov, :]) ** 2).sum((1, 2))
+            cand = bank[idx].astype(np.float32)
+            err = (((cand - here[None]) ** 2) * was[None]).sum((1, 2))
             if target is not None:
                 # the game's share of dark, kept over the ground placed so far (no drift to all light or all dark)
-                done = out[: y0 + h, :].mean() if (x0 or y0) else target
+                done = out[placed].mean() if placed.any() else target
                 want = np.clip(2 * target - done, 0, 1)
                 err += (share[idx] - want) ** 2 * n * n * 4
             best = np.argsort(err)[: max(1, int(len(err) * 0.02))]       # among the best few, at random
             p = cand[rng.choice(best)].copy()
-            keep = np.zeros((h, w), bool)
-            if x0: keep[:, :ov] |= cut((p[:, :ov] - here[:, :ov]) ** 2)
-            if y0: keep[:ov, :] |= cut(((p[:ov, :] - here[:ov, :]) ** 2).T).T
-            out[y0: y0 + h, x0: x0 + w] = np.where(keep, here, p)
+            keep = np.zeros((n, n), bool)
+            d = (p - here) ** 2
+            if was[:, :ov].all(): keep[:, :ov] |= cut(d[:, :ov])                                  # left
+            if was[:ov, :].all(): keep[:ov, :] |= cut(d[:ov, :].T).T                              # top
+            if was[:, -ov:].all(): keep[:, -ov:] |= cut(d[:, -ov:][:, ::-1])[:, ::-1]             # right (ring)
+            if was[-ov:, :].all(): keep[-ov:, :] |= cut(d[-ov:, :][::-1].T).T[::-1]               # bottom (ring)
+            out[np.ix_(rows, cols)] = np.where(keep & was, here, p)
+            placed[np.ix_(rows, cols)] = True
             k += 1
             if steps_dir and k <= 12:
-                cv2.imwrite(f'{steps_dir}/{k:02d}.png', ((1 - out) * 255).astype(np.uint8))
+                cv2.imwrite(f'{steps_dir}/{k:02d}.png', np.where(placed, (1 - out) * 255, 128).astype(np.uint8))
     return out
 
 if __name__ == '__main__':
