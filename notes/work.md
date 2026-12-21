@@ -416,3 +416,11 @@ and Alliance requests as three cards on one page.
   tools/images/mountains/mountain_asset.py). A mountain whose tiles fill no such size keeps the stand-in shape.
 - Next: she goes over the 4x4 and 5x5. Originals and every cut: screenshots branch, mountains/.
 - Castle (approved 20 Dec 07:10) is now on the preview too.
+- 21 Dec 03:56: the six mountains saved in map_elements (180 tiles, kind mountain, map both), her shots as the source:
+  4x4 622:562, 5x5 563:567, 5x3 563:848, 4x6 10:235, 6x6 639:979, 8x8 598:834 (corner tile, x then y).
+
+## Sharpness, pixels a tile (21 Dec 03:58, her: compare the lakes, cities, buildings with the ground)
+- Lake pieces: 550 px a tile. Buildings: 490-640 px pictures for 2-3 tiles (about 200-300 px a tile).
+  Mountains: about 150-200 px a tile. Sunfire Castle 1024 px.
+- Ground (map-ground.ts): near and middle 24 px a tile, far 4 px; base and weight pictures 600 px for the whole map.
+  So the ground is 8-20 times softer than everything on it: blurry next to sharp lakes and buildings.
