@@ -43,8 +43,9 @@ class GroundLayer {
   constructor(readonly file: string, readonly fadeIn: [number, number] | null) {}
 }
 
-// A zone's two colours, measured on her game shots, and where it is (its weight picture: 1 inside, fading out at the
-// edge as the next zone's fades in, so the colours slide across the border as in the game).
+// A zone's two colours, measured on her game shots, and where it is (zone-NAME.webp, tools/images/ground/
+// make_zone_weights.py: 1 inside the game's square for the zone, sliding to the next zone's over about 90 tiles at the
+// border as in her border shots).
 class GroundZone {
   constructor(readonly name: string, readonly light: string, readonly dark: string) {}
   get where(): string { return `hm-gl-${this.name}-where`; }
@@ -62,7 +63,7 @@ class LayeredGround {
 
   markup(grid: string, area: string): { defs: string; body: string } {
     let defs = this.zones.map(zone =>
-      `<mask id="${zone.where}" maskUnits="userSpaceOnUse" ${area}>${onTiles(`map/ground/weight-${zone.name}-near`, grid)}</mask>`).join('');
+      `<mask id="${zone.where}" maskUnits="userSpaceOnUse" ${area}>${onTiles(`map/ground/zone-${zone.name}`, grid)}</mask>`).join('');
     defs += this.layers.map((layer, i) =>
       `<mask id="hm-gl-shapes-${i + 1}" maskUnits="userSpaceOnUse" ${area}>` +
       `<image href="${imageUrl(layer.file)}" x="0" y="0" width="${SIDE}" height="${SIDE}" preserveAspectRatio="none" transform="${grid}"/></mask>`).join('');
