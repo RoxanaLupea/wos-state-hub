@@ -300,3 +300,5 @@ Mistakes: 50
 - 21 Dec 18:06: browser tooltips (name and X Y) were on every Hive map element and city, against her rule 'no browser tooltips'; removed.
 - 21 Dec 18:41: four tries at extra Tundra shapes (balance, small pieces, crossing pieces, two shapes) each pushed without being good; straight-cut and small pieces. Back to the approved layer.
 - 21 Dec 18:53: patched the step-1 Tundra again and again (pieces, crossing bits, textured wear) without understanding the problem; each change spoilt approved work. One understood solution, agreed first.
+
+- 21 Dec 19:23: said the rebuilt Tundra ring had no straight cuts; it had six (west of Fortress 1, by Stronghold 4, on the east side). Found by checking the outlines in code, not by looking.
