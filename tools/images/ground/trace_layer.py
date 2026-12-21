@@ -7,7 +7,11 @@
 #   -> SVG in the shot's pixels: the layer's dark shapes as paths, and the covered area as a path, for checking;
 #      OUT.mask.png and OUT.covered.png: the same as pictures (cropped to the region), for quilt_layer.py
 import sys, cv2, numpy as np
-shot, out, tones = sys.argv[1], sys.argv[2], [tuple(map(int, t.split(','))) for t in sys.argv[3].split(';')]
+shot, out = sys.argv[1], sys.argv[2]
+# tones: 'R,G,B;R,G,B', or 'half': every pixel past halfway from the zone's light to its dark (a layer alone where
+# the colours slide across a zone border)
+half = sys.argv[3] == 'half'
+tones = [] if half else [tuple(map(int, t.split(','))) for t in sys.argv[3].split(';')]
 x0, y0, x1, y1 = map(int, sys.argv[4].split(',')) if len(sys.argv) > 4 else (0, 0, 0, 0)
 a = cv2.imread(shot)[..., ::-1].astype(int)
 H, W = a.shape[:2]; x1 = x1 or W; y1 = y1 or H
@@ -33,7 +37,8 @@ for t in GROUND: known |= near(None, t, 3)
 known |= (k < -0.15) & (k > -1.2) & (np.ptp(a, 2) < 45)
 known = cv2.morphologyEx(known.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)) > 0
 covered = ~known
-covered = cv2.dilate(covered.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0       # icon edges and shadows
+covered = cv2.dilate(covered.astype(np.uint8), np.ones((11, 11), np.uint8)) > 0     # icon edges, halos and shadows
+if half: shape |= on_line & (k > 0.5) & (k < 1.15)
 # the anti-aliased seam between two of this layer's tones (full dark next to a fade tone) belongs to the shape
 shape = cv2.morphologyEx(shape.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)) > 0
 m = np.where(shape & ~covered, 255, 0).astype(np.uint8)

@@ -74,7 +74,7 @@ if __name__ == '__main__':
     samples = []
     for s in sys.argv[5:]:
         f, ppt, cy = s.split(':'); samples.append(flat(f, float(ppt), float(cy), cells))
-    n = int(patch_tiles * cells); ov = n // 4
+    n = int(patch_tiles * cells); ov = n // 3
     bank = patches(samples, n)
     print(f'{len(bank)} patches of {patch_tiles} tiles from {len(samples)} shots')
     steps = out[:-4] + '.steps'; os.makedirs(steps, exist_ok=True)
