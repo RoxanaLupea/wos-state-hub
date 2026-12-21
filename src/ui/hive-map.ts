@@ -19,6 +19,7 @@ import { type MapObject, type Picture, type State, type Tile, type LakeOption, T
 // How wide a tile is on the screen when the map opens, CSS pixels (her screenshot, 16 Dec 14:02).
 const OPENING_TILE_PIXELS = 76;
 import { imageUrl } from './event-icon.ts';
+import { MountainPicture } from './mountain-pictures.ts';
 import { groundMarkup, GROUND_MIDDLE_ABOVE, GROUND_FAR_ABOVE } from './map-ground.ts';
 import { type Corner, readLakeCorners, addLakeCorners, removeLakeCorners } from '../data/lake-corners.ts';
 import { readLakePieces, saveLakePieces, removeLakePiece } from '../data/lake-pieces.ts';
@@ -1485,10 +1486,21 @@ function askSharpLakes(map: SVGSVGElement): void {
     if (added) redrawObstacles();
   }, 250);
 }
+// A mountain whose tiles fill a size she sent a picture for is drawn with that picture (her, 21 Dec 03:46); any other
+// keeps the stand-in shape.
 function mountainsMarkup(items: PlacedElement[]): string {
-  const mountains = items.filter(one => one.kind === 'mountain' && nearRegion(one.x, one.y, 1, 3));
-  const mountainPath = mountains.map(one => `M${corners(one.x, one.y, 1)}Z`).join(' ');
-  return mountains.length ? `<g class="hm-obstacle hm-mountain" filter="url(#hm-ragged-small)"><path d="${mountainPath}" fill="#8C90A6" stroke="#8C90A6" stroke-width="0.06"/></g>` : '';
+  const all = items.filter(one => one.kind === 'mountain').map(one => ({ x: one.x, y: one.y }));
+  let pictures = '';
+  const plain: { x: number; y: number }[] = [];
+  for (const mountain of MountainPicture.mountainsOf(all)) {
+    if (!mountain.some(one => nearRegion(one.x, one.y, 1, 12))) continue;
+    const found = MountainPicture.forTiles(mountain);
+    if (found) pictures += found.picture.markup(found.x, found.y, at);
+    else plain.push(...mountain.filter(one => nearRegion(one.x, one.y, 1, 3)));
+  }
+  const mountainPath = plain.map(one => `M${corners(one.x, one.y, 1)}Z`).join(' ');
+  const stand = plain.length ? `<g class="hm-obstacle hm-mountain" filter="url(#hm-ragged-small)"><path d="${mountainPath}" fill="#8C90A6" stroke="#8C90A6" stroke-width="0.06"/></g>` : '';
+  return (pictures ? `<g class="hm-obstacle hm-mountain-pictures">${pictures}</g>` : '') + stand;
 }
 
 // Lake pieces grouped into lakes: pieces that touch, by a side or a corner.
