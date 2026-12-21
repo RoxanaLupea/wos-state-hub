@@ -93,7 +93,9 @@ const GROUND = new LayeredGround([
   new GroundLayer('map/ground/layers/layer-4.svg', [tileOf(7.1), tileOf(6.5)]),
   // Far out the game's shapes are bigger and wider (her, 21 Dec 12:17): the same shapes as layer 3, 2.5 and 5 times as
   // big, until her far shots teach the game's own far layers
-  new GroundLayer('map/ground/layers/layer-5.svg', [tileOf(5.4), tileOf(4.4)]),
+  // full by the whole-state view (a tile about 4.6 of her phone's pixels), so every dark spot there is the zone's own dark
+  // colour, never a mix of two layers between dark and snow (her, 21 Dec 14:08)
+  new GroundLayer('map/ground/layers/layer-5.svg', [tileOf(5.4), tileOf(4.8)]),
   new GroundLayer('map/ground/layers/layer-6.svg', [tileOf(3.6), tileOf(2.6)]),
 ], [
   new GroundZone('icefield', 'rgb(216,220,240)', 'rgb(199,205,227)'),

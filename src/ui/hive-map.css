@@ -135,7 +135,7 @@
 .hm-smudge-2, .hm-smudge-3 { display: none; }
 .hm-map.gl-5-on .hm-smudge-1 { opacity: calc(1 - 2 * var(--gl-5, 0)); }
 .hm-map.gl-5-on .hm-smudge-2 { display: inline; opacity: calc(0.8 * min(1, 2 * var(--gl-5, 0))); }
-.hm-map.gl-5-on .hm-smudge-3 { display: inline; opacity: calc(0.6 * var(--gl-5, 0)); }
+.hm-map.gl-5-on .hm-smudge-3 { display: inline; opacity: calc(0.48 * var(--gl-5, 0)); }
 .hm-map.gl-5-full .hm-smudge-1 { display: none; }
 /* The ground's near and far versions (map-ground.ts), swapped by zoom as in the game. */
 .hm-ground-middle, .hm-ground-far, .hm-map.ground-middle .hm-ground-near, .hm-map.ground-far .hm-ground-middle { display: none; }
