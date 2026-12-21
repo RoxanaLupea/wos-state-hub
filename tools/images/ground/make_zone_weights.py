@@ -25,9 +25,9 @@ def noise(scale):
     f = np.fft.fftfreq(1200); k = np.hypot(*np.meshgrid(f, f)) * scale
     z = np.fft.ifft2(np.fft.fft2(rng.standard_normal((1200, 1200))) * np.exp(-(k * 6) ** 2)).real
     return z / z.std()
-ragged = 6 * noise(8) + 2 * noise(2)
-qx, qy = np.abs(X - 600) - 38, np.abs(Y - 600) - 38
-reach = np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - 10   # 48 from the middle
+ragged = 1.5 * noise(1.5)   # a diamond on screen, its edge only a little ragged (her, 21 Dec 12:48)
+qx, qy = np.abs(X - 600) - 46, np.abs(Y - 600) - 46
+reach = np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - 2   # 48 from the middle, corners barely rounded
 grey = 1 - smooth(-1, 1, (reach - ragged) / 1.2)
 fertile = fertile_all * (1 - grey)
 tundra = tundra_all * (1 - fertile_all) * (1 - grey)

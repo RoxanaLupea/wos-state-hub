@@ -73,6 +73,9 @@ if __name__ == '__main__':
     if rest and rest[0].startswith('KEEP='): keep_spec, rest = rest[0][5:], rest[1:]
     samples = [load(s, W0) for s in rest]
     target = float(np.mean([m[k].mean() for m, k in samples]))
+    game = target
+    # AIM: what the builder steers for, when the seams leave a layer lighter than the shots (layer 4 aimed 36 for 30)
+    target = float(os.environ.get('AIM', target))
     H0 = W0 / np.sqrt(2)
     # the screen box of the tile square: u = (x - y) W/2, v = -(x + y) H/2, around its middle tile
     cx, cy = (X0 + X1) / 2, (Y0 + Y1) / 2; half = (X1 - X0) / 2
@@ -95,7 +98,7 @@ if __name__ == '__main__':
         fixed = held > 0
     res = quilt(samples, Hpx, Wpx, n, np.random.default_rng(1458), target, fixed, value)
     cv2.imwrite(out + '.png', res.astype(np.uint8) * 255)
-    print('dark', round(res.mean() * 100), '% (game', round(target * 100), '%)')
+    print('dark', round(res.mean() * 100), '% (game', round(game * 100), '%)')
     # outlines, turned back onto the tile grid
     big = cv2.GaussianBlur(cv2.resize(res.astype(np.uint8) * 255, None, fx=2, fy=2, interpolation=cv2.INTER_LINEAR), (5, 5), 0)
     cs, _ = cv2.findContours((big > 127).astype(np.uint8), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
