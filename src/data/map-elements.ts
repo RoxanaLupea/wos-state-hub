@@ -50,10 +50,21 @@ export async function readMapElements(stateNumber: number): Promise<PlacedElemen
 // Lakes (and locked mountains), one row each with their tiles (x * 1200 + y), handed on as one item per tile so the
 // map checks and draws them as it does every tile; their ids name the shape and the tile.
 const TILE_KEY = 1200;
-async function readMapShapes(stateNumber: number): Promise<PlacedElement[]> {
-  const { data, error } = await database().from('map_shapes').select('id, kind, tiles, locked, locked_at').eq('state_number', stateNumber);
+// Read in pages too: the database gives at most 1000 rows a request, and lakes and mountains are 2,467 (21 Dec).
+async function readShapesPage(stateNumber: number, from: number, counted: boolean) {
+  const { data, error, count } = await database().from('map_shapes')
+    .select('id, kind, tiles, locked, locked_at', counted ? { count: 'exact' } : undefined).eq('state_number', stateNumber)
+    .order('id').range(from, from + PAGE_SIZE - 1);
   if (error) throw new Error(error.message);
-  return ((data ?? []) as Record<string, unknown>[]).flatMap(row => ((row.tiles ?? []) as number[]).map(tile => {
+  return { rows: (data ?? []) as Record<string, unknown>[], count: count ?? 0 };
+}
+async function readMapShapes(stateNumber: number): Promise<PlacedElement[]> {
+  const first = await readShapesPage(stateNumber, 0, true);
+  const starts: number[] = [];
+  for (let from = PAGE_SIZE; from < first.count; from += PAGE_SIZE) starts.push(from);
+  const rest = await Promise.all(starts.map(from => readShapesPage(stateNumber, from, false)));
+  const rows = [...first.rows, ...rest.flatMap(page => page.rows)];
+  return rows.flatMap(row => ((row.tiles ?? []) as number[]).map(tile => {
     const x = Math.floor(tile / TILE_KEY), y = tile % TILE_KEY;
     return { id: `shape:${row.id}:${x},${y}`, map: 'both', kind: String(row.kind), x, y, allianceId: null,
       createdAt: String(row.locked_at ?? ''), locked: row.locked !== false, shapeId: String(row.id) };
