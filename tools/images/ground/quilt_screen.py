@@ -91,8 +91,8 @@ if __name__ == '__main__':
     cs, _ = cv2.findContours((big > 127).astype(np.uint8), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
     paths = []
     for c in cs:
-        if len(c) < 8: continue
-        c = c[::2, 0, :] / 2.0
+        if len(c) < 4: continue
+        c = c[:, 0, :] / 2.0
         u = c[:, 0] - Wpx / 2; v = c[:, 1] - Hpx / 2
         a = u / (W0 / 2); b = -v / (H0 / 2)                   # x - y, x + y around the middle tile
         x = (a + b) / 2 + cx; y = (b - a) / 2 + cy

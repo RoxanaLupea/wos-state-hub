@@ -9,13 +9,17 @@ from skimage import measure
 out_dir, dark = sys.argv[1], sys.argv[2]
 os.makedirs(out_dir, exist_ok=True)
 for n, spec in enumerate(sys.argv[3:], start=1):
-    f, ppt = spec.rsplit(':', 1); tol = 0.8 / float(ppt)            # under a screen pixel, in tiles
+    f, ppt = spec.rsplit(':', 1); tol = 0.25 / float(ppt)           # a quarter of a screen pixel, in tiles
     d = json.load(open(f))
     paths = d.get('paths') or d['layers']['shade']
     digits = max(1, int(np.ceil(-np.log10(tol))) + 1)
     thin = []
     for p in paths:
         pts = np.array([[float(a), float(b)] for a, b in re.findall(r'(-?[\d.]+) (-?[\d.]+)', p)])
+        # the far layers' outlines come from few pixels a tile: rounded like the game's edges (corner cutting), not
+        # straight cuts (her, 21 Dec 12:00: "too geometric"); small islands kept
+        for _ in range(2):
+            q = np.roll(pts, -1, 0); pts = np.concatenate([0.75 * pts + 0.25 * q, 0.25 * pts + 0.75 * q], 1).reshape(-1, 2)
         pts = measure.approximate_polygon(np.vstack([pts, pts[:1]]), tolerance=tol)
         if len(pts) < 4: continue
         thin.append('M' + 'L'.join(f'{a:.{digits}f} {b:.{digits}f}' for a, b in pts[:-1]) + 'Z')
