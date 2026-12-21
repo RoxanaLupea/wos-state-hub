@@ -24,7 +24,7 @@ const SMUDGE = { pxPerTile: 24, size: 768 };
 const SMUDGE_STEPS = [
   { file: 'smudge-fertile-specks', times: 0.35 },
   { file: 'smudge-fertile-spread', times: 1.1 },
-  { file: 'smudge-fertile-spread', times: 6.5 },
+  { file: 'smudge-fertile-mid', times: 9.5 },
   { file: 'smudge-fertile-far', times: 9.5 },
 ];
 const SIDE = 1200;
@@ -146,7 +146,7 @@ export function groundMarkup(grid: string, box: { x: number; y: number; width: n
   // about the same size at every zoom) and as the Icefield's and Tundra's shapes do (her, 21 Dec 13:45).
   defs += `<mask id="hm-ground-smudge-where" maskUnits="userSpaceOnUse" ${area}>${onTiles('map/ground/weight-fertile-near', grid)}</mask>`;
   SMUDGE_STEPS.forEach((step, i) => {
-    defs += pattern(`hm-ground-smudge-${i + 1}`, `map/ground/${step.file}`, SMUDGE.pxPerTile / step.times, SMUDGE.size, i === SMUDGE_STEPS.length - 1);
+    defs += pattern(`hm-ground-smudge-${i + 1}`, `map/ground/${step.file}`, SMUDGE.pxPerTile / step.times, SMUDGE.size, i >= 2);
     smudges += `<g class="hm-smudge hm-smudge-${i + 1}" pointer-events="none"><rect ${area} fill="url(#hm-ground-smudge-${i + 1})" mask="url(#hm-ground-smudge-where)"/></g>`;
   });
   const layered = GROUND.markup(grid, area);
