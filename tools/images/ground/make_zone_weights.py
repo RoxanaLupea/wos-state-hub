@@ -30,7 +30,7 @@ ragged = 1.5 * noise(1.5)   # a diamond on screen, its edge only a little ragged
 qx, qy = np.abs(X - 600) - 46, np.abs(Y - 600) - 46
 reach = np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - 2   # 48 from the middle, corners barely rounded
 grey = 1 - smooth(-1, 1, (reach - ragged) / 1.2)
-fertile = fertile_all * (1 - grey)
+fertile = fertile_all   # whole: the grey area is drawn over it and goes when zoomed out (her, 21 Dec 13:40)
 tundra = tundra_all * (1 - fertile_all) * (1 - grey)
 icefield = 1 - tundra_all
 for name, w in (('icefield', icefield), ('tundra', tundra), ('fertile', fertile), ('grey', grey)):
