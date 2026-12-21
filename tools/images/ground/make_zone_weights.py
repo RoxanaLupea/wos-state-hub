@@ -35,4 +35,39 @@ tundra = tundra_all * (1 - fertile_all) * (1 - grey)
 icefield = 1 - tundra_all
 for name, w in (('icefield', icefield), ('tundra', tundra), ('fertile', fertile), ('grey', grey)):
     cv2.imwrite(f'{d}/zone-{name}.webp', np.round(w * 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 100])
+
+# Zoomed out, the zones' borders are drawn along shapes, not as a gradient (her, 21 Dec 13:56: a colour fading into the
+# snow with no edge is a shape the game does not have): across the border's 90 tiles each place is one zone or the
+# other, the line between them following the outlines of the game's big shapes (the far layer's, before thinning).
+# Two pixels a tile.   python3 make_zone_weights.py GROUND_DIR SHAPES.svg
+if len(sys.argv) > 2:
+    import re, cairocffi as cairo
+    side = 2400
+    surface = cairo.ImageSurface(cairo.FORMAT_A8, side, side)
+    pen = cairo.Context(surface); pen.scale(2, 2); pen.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
+    for piece in re.search(r' d="([^"]*)"', open(sys.argv[2]).read()).group(1).split('Z'):
+        points = re.findall(r'(-?[\d.]+) (-?[\d.]+)', piece)
+        if len(points) < 3: continue
+        pen.move_to(float(points[0][0]), float(points[0][1]))
+        for a, b in points[1:]: pen.line_to(float(a), float(b))
+        pen.close_path()
+    pen.fill(); surface.flush()
+    shapes = np.ndarray((side, surface.get_stride()), np.uint8, surface.get_data())[:, :side].astype(np.float32) / 255
+    big = lambda w: cv2.resize(w.astype(np.float32), (side, side), interpolation=cv2.INTER_LINEAR)
+    def along(w, shapes):
+        # how far inside (+) or outside (-) a shape each place is, in tiles: the border sits where that matches how far
+        # across the 90 tiles it is, so it runs along the shapes' outlines, a little in or out of them
+        inside = shapes > 0.5
+        signed = (cv2.distanceTransform(inside.astype(np.uint8), cv2.DIST_L2, 5) -
+                  cv2.distanceTransform((~inside).astype(np.uint8), cv2.DIST_L2, 5)) / 2
+        line = 0.5 - np.clip(signed / 24, -0.48, 0.48)
+        return smooth(-0.01, 0.01, big(w) - line)
+    tundra_all_far = along(tundra_all, shapes)
+    fertile_all_far = along(fertile_all, shapes.T)             # another part of the shapes for the inner border
+    grey_far = big(grey)
+    far = {'icefield': 1 - tundra_all_far, 'tundra': tundra_all_far * (1 - fertile_all_far) * (1 - grey_far),
+           'fertile': fertile_all_far, 'grey': grey_far}
+    for name, w in far.items():
+        cv2.imwrite(f'{d}/zone-{name}-far.webp', np.round(w * 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 100])
+    print('far written')
 print('written')
