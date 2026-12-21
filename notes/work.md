@@ -90,7 +90,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   the ground stays a quiet texture, mountains, lakes, mills, cities must read. WAIT for her shots per level; touch
   nothing (Fertile included) until she says. Zoom by zoom (her 13:39). Whole state (monitor, ~1.6 px a tile) approved
   13:45-13:50: Tundra shapes thinned towards Fertile (thin_towards_middle.py, layers 2-6), castle ruin ground fades
-  out with layer 4, Fertile smudges bigger only from layer 5 out. On tundra-ground; preview not yet asked. Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
+  out with layer 4, Fertile smudges bigger only from layer 5 out. Fixed 14:08 (layer 5 full by then: dark spots
+  only 199,205,227). 14:10 her: right at that zoom; on the preview (e8cefb7). Next: the zoom in (layer 4, ~2.1 px a
+  tile on her monitor) and the fade 4 to 5 (~1.8): shots sent, waits on her. Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
   ground of its zone (Icefield 218,222,238; Tundra 184,191,214; on the border in between, 209,214,235), the rock darkens
   with it (darkest Icefield 90,97,128, Tundra 64,69,103), soft skirt into the ground. Ours (preview): one colouring per
   picture, no zone tint; 8x8 carries Tundra snow 184,192,214 everywhere; 4x4 far too dark (brightest 90,94,110); hard edges. Next: other zones, middle/far, fades. Not on the site.
