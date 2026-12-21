@@ -68,7 +68,12 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   layers 5 and 6 dropped (they were one piece in rows, from far shots whose zone slide was traced as shapes), layer 4
   shows to the farthest zoom; Fertile (160,170,196 / 146,153,180) and grey area (110,115,139 / 86,88,108, the old
   ground's colours from her 20 Dec shots) on the same layers; Fertile's smudges kept on top. Far layers wait on her far
-  shots (Icefield steps 8 and 10 zooms at X:150 Y:1050, X:1050 Y:150, X:600 Y:380, Threats and Resources off). Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
+  shots (Icefield steps 8 and 10 zooms at X:150 Y:1050, X:1050 Y:150, X:600 Y:380, Threats and Resources off). 12:17
+  her: seam at the Tundra, square corners, far too crowded. Done: layers 2-4 rebuilt as one picture over the state
+  (nothing kept); far layers 5 and 6 = layer 3's shapes 2.5x and 5x as big (her 12:27: better, retouch at the end);
+  zones as rounded squares with soft wide fades (make_zone_weights.py). Fertile Land (her shots X:691 Y:685, saved):
+  plain 161,170,199, no dark shapes, reddish smudges on top; grey area by the castle plain 95,97,118: the shapes fade
+  out towards the middle. Layer 4 came out 18% dark (game 30%). Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
   ground of its zone (Icefield 218,222,238; Tundra 184,191,214; on the border in between, 209,214,235), the rock darkens
   with it (darkest Icefield 90,97,128, Tundra 64,69,103), soft skirt into the ground. Ours (preview): one colouring per
   picture, no zone tint; 8x8 carries Tundra snow 184,192,214 everywhere; 4x4 far too dark (brightest 90,94,110); hard edges. Next: other zones, middle/far, fades. Not on the site.
