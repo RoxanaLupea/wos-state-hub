@@ -4,7 +4,8 @@
 # label covers the ground the shape is unknown: those pixels are filled from the outline around them (marked in the
 # report). The outlines are traced at twice the shot's resolution, so the edges keep every bump.
 #   python3 trace_layer.py SHOT.png OUT.svg 'R,G,B;R,G,B' [x0,y0,x1,y1]
-#   -> SVG in the shot's pixels: the layer's dark shapes as paths, and the covered area as a path, for checking
+#   -> SVG in the shot's pixels: the layer's dark shapes as paths, and the covered area as a path, for checking;
+#      OUT.mask.png and OUT.covered.png: the same as pictures (cropped to the region), for quilt_layer.py
 import sys, cv2, numpy as np
 shot, out, tones = sys.argv[1], sys.argv[2], [tuple(map(int, t.split(','))) for t in sys.argv[3].split(';')]
 x0, y0, x1, y1 = map(int, sys.argv[4].split(',')) if len(sys.argv) > 4 else (0, 0, 0, 0)
@@ -50,4 +51,6 @@ cv = cv2.findContours(covered.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APP
 cover = ' '.join('M' + 'L'.join(f'{p[0][0] + x0} {p[0][1] + y0}' for p in c) + 'Z' for c in cv if len(c) >= 3)
 open(out, 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}"><path id="shapes" d="{shapes}" '
                      f'fill-rule="evenodd"/><path id="covered" d="{cover}"/></svg>')
+cv2.imwrite(out[:-4] + '.mask.png', mask.astype(np.uint8) * 255)
+cv2.imwrite(out[:-4] + '.covered.png', covered.astype(np.uint8) * 255)
 print(f'{len(cs)} outlines; covered {covered.mean() * 100:.1f}% of the area')
