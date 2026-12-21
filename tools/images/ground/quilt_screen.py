@@ -32,6 +32,7 @@ def quilt(samples, H, W, n, rng, target, fixed=None, fixed_value=None):
         p = p[:, ::-1] if flip else p
         return p[:h, :w].astype(np.float32)
     out = np.zeros((H, W), np.float16); placed = np.zeros((H, W), bool)
+    used = np.zeros(len(bank))                                    # how often each piece was laid (no rows of one piece)
     if fixed is not None:
         out[fixed] = fixed_value[fixed]; placed |= fixed
     for y0 in range(0, H - ov, step):
@@ -40,14 +41,19 @@ def quilt(samples, H, W, n, rng, target, fixed=None, fixed_value=None):
             if fixed is not None:
                 held = fixed[y0: y0 + h, x0: x0 + w]
                 if held.all(): continue                                   # all kept ground: nothing to lay here
-            pick = [bank[i] for i in rng.choice(len(bank), min(len(bank), 300), replace=False)]
+            idx = rng.choice(len(bank), min(len(bank), 300), replace=False); pick = [bank[i] for i in idx]
             cand = np.array([piece(b, h, w) for b in pick])
             err = np.zeros(len(cand))
             was = placed[y0: y0 + h, x0: x0 + w]
             err += (((cand - here[None]) ** 2) * was[None]).sum((1, 2))    # agree with all that is laid (kept ground too)
             done = float(out[placed].astype(np.float32).mean()) if placed.any() else target                 # keep the game's share of dark
             err += (cand.mean((1, 2)) - np.clip(2 * target - done, 0, 1)) ** 2 * h * w * 2
-            p = cand[rng.choice(np.argsort(err)[:3])]
+            # a piece laid before costs more each time (her, 21 Dec 12:06: one piece in rows read as stripes)
+            err += used[idx] * (h * w * 0.08)
+            choice = rng.choice(np.argsort(err)[:5]); p = cand[choice]
+            k_, y_, x_, _ = bank[idx[choice]]
+            for j, (k2, y2, x2, _f) in enumerate(bank):                    # the piece and its near neighbours
+                if k2 == k_ and abs(y2 - y_) < n // 3 and abs(x2 - x_) < n // 3: used[j] += 1
             keep = np.zeros((h, w), bool)
             if x0 and was[:, :ov].all(): keep[:, :ov] |= cut((p[:, :ov] - here[:, :ov]) ** 2)
             if y0 and was[:ov, :].all(): keep[:ov, :] |= cut(((p[:ov, :] - here[:ov, :]) ** 2).T).T

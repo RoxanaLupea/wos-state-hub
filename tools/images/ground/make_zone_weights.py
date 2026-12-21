@@ -10,8 +10,9 @@ def smooth(a, b, v): s = np.clip((v - a) / (b - a), 0, 1); return s * s * (3 - 2
 side = smooth(255, 345, t) * (1 - smooth(855, 945, t))                  # along X (columns) and Y (rows)
 square = side[None, :] * side[:, None]
 old = lambda name: cv2.imread(f'{d}/weight-{name}-near.webp', 0).astype(np.float32) / 255
-tundra = square * (1 - old('fertile')) * (1 - old('grey'))
+grey = old('grey'); fertile = old('fertile') * (1 - grey)
+tundra = square * (1 - old('fertile')) * (1 - grey)
 icefield = 1 - square
-for name, w in (('icefield', icefield), ('tundra', tundra)):
+for name, w in (('icefield', icefield), ('tundra', tundra), ('fertile', fertile), ('grey', grey)):
     cv2.imwrite(f'{d}/zone-{name}.webp', np.round(w * 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 100])
 print('written')
