@@ -27,9 +27,8 @@ function pattern(id: string, file: string, pxPerTile: number, size: number): str
 const onTiles = (file: string, grid: string, extra = '') =>
   `<image href="${imageUrl(file)}" x="0" y="0" width="${SIDE}" height="${SIDE}" preserveAspectRatio="none" transform="${grid}"${extra}/>`;
 
-// The Icefield and the Tundra have the game's own layers now (LayeredGround below), so their old shade pictures are
-// left out.
-const SHADES: Record<Level, string[]> = { near: ['grey'], middle: ['grey'], far: ['fertile'] };
+// Every zone has the game's own layers now (LayeredGround below), so the old shade pictures are left out.
+const SHADES: Record<Level, string[]> = { near: [], middle: [], far: [] };
 // middle shares near's base colours and areas
 const AREAS: Record<Level, 'near' | 'far'> = { near: 'near', middle: 'near', far: 'far' };
 
@@ -88,19 +87,22 @@ const GROUND = new LayeredGround([
   new GroundLayer('map/ground/layers/layer-1.svg', null),
   new GroundLayer('map/ground/layers/layer-2.svg', [tileOf(30), tileOf(20)]),
   new GroundLayer('map/ground/layers/layer-3.svg', [tileOf(8.6), tileOf(7.6)]),
+  // the farthest layer until her far shots teach the game's far layers (her, 21 Dec 12:08: one continuous pattern from the
+  // edges to the centre, the same detail everywhere, only the colours by zone)
   new GroundLayer('map/ground/layers/layer-4.svg', [tileOf(7.1), tileOf(6.5)]),
-  new GroundLayer('map/ground/layers/layer-5.svg', [tileOf(5.4), tileOf(4.4)]),
-  new GroundLayer('map/ground/layers/layer-6.svg', [tileOf(3.6), tileOf(2.6)]),
 ], [
   new GroundZone('icefield', 'rgb(216,220,240)', 'rgb(199,205,227)'),
   new GroundZone('tundra', 'rgb(181,189,214)', 'rgb(144,153,182)'),
+  // Fertile Land and the grey area: the colours the old ground had for them (her 20 Dec shots, 500:500 and 570:570)
+  new GroundZone('fertile', 'rgb(160,170,196)', 'rgb(146,153,180)'),
+  new GroundZone('grey', 'rgb(110,115,139)', 'rgb(86,88,108)'),
 ]);
 export const GROUND_FADES = GROUND.fades().join(',');
 
 // Everything of the ground, for the map's SVG: box is the state's box in map units, grid its tile matrix.
 export function groundMarkup(grid: string, box: { x: number; y: number; width: number; height: number }): string {
   const area = `x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}"`;
-  let defs = '', body = '';
+  let defs = '', body = '', smudges = '';
   for (const level of ['near', 'middle', 'far'] as Level[]) {
     let layer = onTiles(`map/ground/base-${AREAS[level]}`, grid);
     for (const kind of SHADES[level]) {
@@ -111,9 +113,10 @@ export function groundMarkup(grid: string, box: { x: number; y: number; width: n
     }
     if (level === 'near') defs += pattern('hm-ground-smudge', 'map/ground/smudge-fertile-near', SMUDGE.pxPerTile, SMUDGE.size) +
       `<mask id="hm-ground-smudge-where" maskUnits="userSpaceOnUse" ${area}>${onTiles('map/ground/weight-fertile-near', grid)}</mask>`;
-    if (level !== 'far') layer += `<rect ${area} fill="url(#hm-ground-smudge)" mask="url(#hm-ground-smudge-where)"/>`;
     body += `<g class="hm-ground hm-ground-${level}" pointer-events="none">${layer}</g>`;
+    // Fertile Land's reddish smudges stay on top of the layers, as before
+    if (level !== 'far') smudges += `<g class="hm-ground hm-ground-${level}" pointer-events="none"><rect ${area} fill="url(#hm-ground-smudge)" mask="url(#hm-ground-smudge-where)"/></g>`;
   }
   const layered = GROUND.markup(grid, area);
-  return `<defs>${defs}${layered.defs}</defs>` + body + layered.body;
+  return `<defs>${defs}${layered.defs}</defs>` + body + layered.body + smudges;
 }

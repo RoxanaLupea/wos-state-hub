@@ -140,10 +140,6 @@
 .hm-map.gl-3-full .gl-2 { display: none; }
 .hm-map.gl-4-on .gl-4 { display: inline; opacity: var(--gl-4, 0); }
 .hm-map.gl-4-full .gl-3 { display: none; }
-.hm-map.gl-5-on .gl-5 { display: inline; opacity: var(--gl-5, 0); }
-.hm-map.gl-5-full .gl-4 { display: none; }
-.hm-map.gl-6-on .gl-6 { display: inline; opacity: var(--gl-6, 0); }
-.hm-map.gl-6-full .gl-5 { display: none; }
 .hm-fort-patch { fill: rgba(62, 66, 92, 0.62); pointer-events: none; }
 .hm-object-number { display: flex; align-items: center; gap: 0.1875rem; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
 .hm-object-number input { width: 1.75rem; height: 1.25rem; padding: 0; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 0.375rem;
