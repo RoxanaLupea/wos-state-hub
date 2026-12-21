@@ -98,7 +98,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   to 06 far), 4 stages: 01 small crisp reddish streaks, strongest; 02 small soft blobs, many, faint; 03-04 bigger soft
   blobs (about twice 02 on screen), few, medium; 05 very faint; 06 almost none. Step 2 is near shot 04. 17:24 her: match the stages to our layers (no zoom readings needed): smudges now one
   stage a layer (map-ground.ts SMUDGE_STEPS: specks x0.35 layer 1, few x1.3 layers 2-3, few x7 layer 4, few x10 faint
-  layer 5, none layer 6). On tundra-ground; step 2 shown. Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
+  layer 5, none layer 6). On tundra-ground; step 2 shown. 17:49 her: the steps go by zoom level (1 fully zoomed out), the same on every screen: done
+  (data-fades-by="zoom", map-ground.ts zoomOf: her monitor full screen fully out = 0.8665 units a pixel = zoom 1).
+  Site work goes straight on the preview branch (her 17:30). Next: all steps again, one by one, one image each. Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
   ground of its zone (Icefield 218,222,238; Tundra 184,191,214; on the border in between, 209,214,235), the rock darkens
   with it (darkest Icefield 90,97,128, Tundra 64,69,103), soft skirt into the ground. Ours (preview): one colouring per
   picture, no zone tint; 8x8 carries Tundra snow 184,192,214 everywhere; 4x4 far too dark (brightest 90,94,110); hard edges. Next: other zones, middle/far, fades. Not on the site.
