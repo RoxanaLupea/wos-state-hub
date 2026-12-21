@@ -2,10 +2,10 @@
 # sliding to the next zone's over the border as in the game. Her border shots (21 Dec, X:329 Y:521, steps 4 and 5):
 # Icefield to Tundra slides over about 90 tiles around X (and Y) 300 and 900. Fertile Land and the grey area are left
 # to their old ground (their old weights are cut out of the Tundra's) until she shoots them.
-#   python3 make_zone_weights.py GROUND_DIR    (pictures 600 x 600, one pixel = 2 x 2 tiles, as the old weights)
+#   python3 make_zone_weights.py GROUND_DIR    (pictures 1200 x 1200, one pixel a tile)
 import sys, cv2, numpy as np
 d = sys.argv[1]
-t = (np.arange(600) * 2 + 1).astype(np.float32)
+t = (np.arange(1200) + 0.5).astype(np.float32)
 def smooth(a, b, v): s = np.clip((v - a) / (b - a), 0, 1); return s * s * (3 - 2 * s)
 X, Y = np.meshgrid(t, t)
 def rounded_square(middle, half, radius, width):
@@ -18,7 +18,17 @@ def rounded_square(middle, half, radius, width):
 # (her, 15 Dec: the red zone 4 rows around the castle's square, then about 15 rows of grey fading out)
 tundra_all = rounded_square(600, 300, 180, 50)
 fertile_all = rounded_square(600, 150, 110, 45)
-grey = rounded_square(600, 20, 10, 9)
+# The grey area round the castle, the Ruins, out to X:552 Y:552 (her screenshot, 16 Dec 17:31), 48 tiles from the middle;
+# its edge ragged and visible where the areas end (her, 21 Dec 12:42): pushed in and out by smooth noise, a tile or two soft
+rng = np.random.default_rng(1458)
+def noise(scale):
+    f = np.fft.fftfreq(1200); k = np.hypot(*np.meshgrid(f, f)) * scale
+    z = np.fft.ifft2(np.fft.fft2(rng.standard_normal((1200, 1200))) * np.exp(-(k * 6) ** 2)).real
+    return z / z.std()
+ragged = 6 * noise(8) + 2 * noise(2)
+qx, qy = np.abs(X - 600) - 38, np.abs(Y - 600) - 38
+reach = np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - 10   # 48 from the middle
+grey = 1 - smooth(-1, 1, (reach - ragged) / 1.2)
 fertile = fertile_all * (1 - grey)
 tundra = tundra_all * (1 - fertile_all) * (1 - grey)
 icefield = 1 - tundra_all

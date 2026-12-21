@@ -23,6 +23,8 @@ def positions(known, n, every):
     h, w = known.shape
     return [(y, x) for y in range(0, h - n + 1, every) for x in range(0, w - n + 1, every) if share[y, x] >= 0.9]
 
+DARK_WEIGHT = 2.0   # how strongly the share of dark is held to the game's (raise it when a layer comes out too light)
+
 def quilt(samples, H, W, n, rng, target, fixed=None, fixed_value=None):
     ov = n // 3; step = n - ov
     bank = [(k, y, x, flip) for k, (m, kn) in enumerate(samples) for y, x in positions(kn, n, max(8, n // 24)) for flip in (0, 1)]
@@ -47,7 +49,7 @@ def quilt(samples, H, W, n, rng, target, fixed=None, fixed_value=None):
             was = placed[y0: y0 + h, x0: x0 + w]
             err += (((cand - here[None]) ** 2) * was[None]).sum((1, 2))    # agree with all that is laid (kept ground too)
             done = float(out[placed].astype(np.float32).mean()) if placed.any() else target                 # keep the game's share of dark
-            err += (cand.mean((1, 2)) - np.clip(2 * target - done, 0, 1)) ** 2 * h * w * 2
+            err += (cand.mean((1, 2)) - np.clip(2 * target - done, 0, 1)) ** 2 * h * w * DARK_WEIGHT
             # a piece laid before costs more each time (her, 21 Dec 12:06: one piece in rows read as stripes)
             err += used[idx] * (h * w * 0.08)
             choice = rng.choice(np.argsort(err)[:5]); p = cand[choice]
@@ -63,6 +65,8 @@ def quilt(samples, H, W, n, rng, target, fixed=None, fixed_value=None):
     return out > 0.5
 
 if __name__ == '__main__':
+    import os
+    DARK_WEIGHT = float(os.environ.get('DARK_WEIGHT', DARK_WEIGHT))
     out, W0, n = sys.argv[1], float(sys.argv[2]), int(sys.argv[3])
     X0, Y0, X1, Y1 = map(float, sys.argv[4:8])
     rest = sys.argv[8:]; keep_spec = None
