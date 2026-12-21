@@ -57,8 +57,10 @@ def quilt(samples, H, W, n, rng, target, fixed=None, fixed_value=None):
             for j, (k2, y2, x2, _f) in enumerate(bank):                    # the piece and its near neighbours
                 if k2 == k_ and abs(y2 - y_) < n // 3 and abs(x2 - x_) < n // 3: used[j] += 1
             keep = np.zeros((h, w), bool)
-            if x0 and was[:, :ov].all(): keep[:, :ov] |= cut((p[:, :ov] - here[:, :ov]) ** 2)
-            if y0 and was[:ov, :].all(): keep[:ov, :] |= cut(((p[:ov, :] - here[:ov, :]) ** 2).T).T
+            # the seam is cut wherever the overlap is partly laid too (next to kept ground): unlaid cells cost nothing, so
+            # the piece never meets what is laid along its straight box edge (her, 21 Dec 19:10: no straight lines)
+            if x0 and was[:, :ov].any(): keep[:, :ov] |= cut((p[:, :ov] - here[:, :ov]) ** 2 * was[:, :ov]) & was[:, :ov]
+            if y0 and was[:ov, :].any(): keep[:ov, :] |= (cut(((p[:ov, :] - here[:ov, :]) ** 2 * was[:ov, :]).T).T) & was[:ov, :]
             if fixed is not None: keep |= held
             out[y0: y0 + h, x0: x0 + w] = np.where(keep & was, here, p)
             placed[y0: y0 + h, x0: x0 + w] = True
@@ -96,6 +98,15 @@ if __name__ == '__main__':
         diamond = np.array([corner(kx0, ky0), corner(kx1, ky0), corner(kx1, ky1), corner(kx0, ky1)], np.int32)
         held = np.zeros((Hpx, Wpx), np.uint8); cv2.fillConvexPoly(held, diamond, 1)
         fixed = held > 0
+        # RING=inner,outer: only the Tundra's ring (tiles from the middle) is laid again, all the rest of the kept layer
+        # stays (her, 21 Dec 18:59: a balanced Tundra, everything else as approved)
+        if os.environ.get('RING'):
+            inner, outer = map(float, os.environ['RING'].split(','))
+            yy, xx = np.mgrid[0:Hpx, 0:Wpx].astype(np.float32)
+            a = (xx - Wpx / 2) / (W0 / 2); b = -(yy - Hpx / 2) / (H0 / 2)
+            tx, ty = (a + b) / 2 + cx, (b - a) / 2 + cy
+            reach = np.maximum(np.abs(tx - 600), np.abs(ty - 600))
+            fixed &= ~((reach >= inner) & (reach < outer))
     res = quilt(samples, Hpx, Wpx, n, np.random.default_rng(1458), target, fixed, value)
     cv2.imwrite(out + '.png', res.astype(np.uint8) * 255)
     print('dark', round(res.mean() * 100), '% (game', round(game * 100), '%)')
