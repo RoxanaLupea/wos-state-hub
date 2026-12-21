@@ -68,7 +68,7 @@ class LayeredGround {
       `<image href="${imageUrl(layer.file)}" x="0" y="0" width="${SIDE}" height="${SIDE}" preserveAspectRatio="none" transform="${grid}"/></mask>`).join('');
     const body = this.layers.map((_, i) =>
       `<g class="hm-gl ${LayeredGround.name(i)}" pointer-events="none">` + this.zones.map(zone =>
-        `<g mask="url(#${zone.where})"><rect ${area} fill="${zone.light}"/><rect ${area} fill="${zone.dark}" mask="url(#hm-gl-shapes-${i + 1})"/></g>`).join('') +
+        `<g class="hm-gz-${zone.name}" mask="url(#${zone.where})"><rect ${area} fill="${zone.light}"/><rect ${area} fill="${zone.dark}" mask="url(#hm-gl-shapes-${i + 1})"/></g>`).join('') +
       '</g>').join('');
     return { defs, body };
   }

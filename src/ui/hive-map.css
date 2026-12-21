@@ -126,6 +126,9 @@
 .hm-landmark-names { pointer-events: none; }
 .hm-landmark-name { fill: #74E4FB; } /* the selected mark's blue (map-objects.ts MARK_STYLES), her 19:42 */
 .hm-map.fort-ruins-gone .hm-fort-ruins, .hm-map.castle-zone-gone .hm-castle-zone { display: none; }
+/* The castle's ruin ground goes with its red zone once the castle is as big as its ruins, Fertile Land under it
+   (her, 21 Dec 13:40: "i shouldn't see the ruin ground under the castle at this zoom"). */
+.hm-map.castle-zone-gone .hm-gz-grey { display: none; }
 /* The ground's near and far versions (map-ground.ts), swapped by zoom as in the game. */
 .hm-ground-middle, .hm-ground-far, .hm-map.ground-middle .hm-ground-near, .hm-map.ground-far .hm-ground-middle { display: none; }
 .hm-map.ground-middle .hm-ground-middle { display: inline; }
