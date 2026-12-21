@@ -73,7 +73,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   (nothing kept); far layers 5 and 6 = layer 3's shapes 2.5x and 5x as big (her 12:27: better, retouch at the end);
   zones as rounded squares with soft wide fades (make_zone_weights.py). Fertile Land (her shots X:691 Y:685, saved):
   plain 161,170,199, no dark shapes, reddish smudges on top; grey area by the castle plain 95,97,118: the shapes fade
-  out towards the middle. Layer 4 came out 18% dark (game 30%). Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
+  out towards the middle. Layer 4 came out 18% dark (game 30%). 12:42 her: grey area's ragged edge ok; fix layer 4; do the middle. Done: grey area
+  out to the Ruins (552-648) with a ragged edge, shapes in 106,110,135 / 95,97,118 (her shot 15 Dec -28); red zone
+  glass over it as before. Layer 4 rebuilding with the dark share held harder (ground-work/V4b). Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
   ground of its zone (Icefield 218,222,238; Tundra 184,191,214; on the border in between, 209,214,235), the rock darkens
   with it (darkest Icefield 90,97,128, Tundra 64,69,103), soft skirt into the ground. Ours (preview): one colouring per
   picture, no zone tint; 8x8 carries Tundra snow 184,192,214 everywhere; 4x4 far too dark (brightest 90,94,110); hard edges. Next: other zones, middle/far, fades. Not on the site.
