@@ -37,7 +37,10 @@ const MAP_KEY = 'hive-map';
 // One copy of the castle zones' ground: about 30 tiles across, so its patches are a few tiles wide as in her
 // screenshots of the red zone (her, 15:43: the pattern was too dense at the SvS castle map's 10 tiles).
 const CASTLE_GROUND = +(30 * TILE_WIDTH).toFixed(3);
-const BASE = { x: -SIDE * HALF_WIDTH, y: -SIDE, width: SIDE * TILE_WIDTH, height: SIDE };
+// The whole view, with a little room round the state so its corners are never cut by the window when fully zoomed out
+// (her, 21 Dec 18:14: "the bottom corner of the map is cut").
+const BASE_ROOM = SIDE * 0.02;
+const BASE = { x: -SIDE * HALF_WIDTH - BASE_ROOM, y: -SIDE - BASE_ROOM, width: SIDE * TILE_WIDTH + 2 * BASE_ROOM, height: SIDE + 2 * BASE_ROOM };
 
 // The items to place (her, 15 Dec 15:32): one entry per category; picking a category shows which ones it holds, and
 // picking one of those places it. Her pictures (public/images/map); sizes in tiles as she gave them. Forts are left
