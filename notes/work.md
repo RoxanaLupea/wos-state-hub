@@ -63,7 +63,12 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   mismatched at the border). Done: layers 5 and 6 rebuilt as one picture (no kept Tundra), outlines from 4x with rounded
   corners and small islands kept (12:00 her: far shapes too geometric); zone colours from make_zone_weights.py (game
   squares, ~90-tile slide measured on her border shots 4 and 5). Open: the game's far view has several tones (layers
-  overlapping), ours two; our far shots show more ground than hers (minimap zoom reading may be off far out). Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
+  overlapping), ours two; our far shots show more ground than hers (minimap zoom reading may be off far out). 12:08 her: one continuous pattern
+  from the edges to the centre, same shapes and detail in every zone, only colours differ; follow the Icefield. Done:
+  layers 5 and 6 dropped (they were one piece in rows, from far shots whose zone slide was traced as shapes), layer 4
+  shows to the farthest zoom; Fertile (160,170,196 / 146,153,180) and grey area (110,115,139 / 86,88,108, the old
+  ground's colours from her 20 Dec shots) on the same layers; Fertile's smudges kept on top. Far layers wait on her far
+  shots (Icefield steps 8 and 10 zooms at X:150 Y:1050, X:1050 Y:150, X:600 Y:380, Threats and Resources off). Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
   ground of its zone (Icefield 218,222,238; Tundra 184,191,214; on the border in between, 209,214,235), the rock darkens
   with it (darkest Icefield 90,97,128, Tundra 64,69,103), soft skirt into the ground. Ours (preview): one colouring per
   picture, no zone tint; 8x8 carries Tundra snow 184,192,214 everywhere; 4x4 far too dark (brightest 90,94,110); hard edges. Next: other zones, middle/far, fades. Not on the site.
