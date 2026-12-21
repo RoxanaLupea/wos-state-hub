@@ -34,7 +34,10 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   watercolour edges, lines): at least three layers with fades between, not two. Border (map/2026-12-21-icefield-tundra-
   border-x329-y521): the same shapes cross the zone edge, only the colours slide, over many tiles. Fades (her 10:14, measured on shot 3): the two layers cross-fade as whole pictures (light ground + dark shapes
   each); shapes in both stay the full dark, shapes only in the going layer turn lighter (169,177,203), only in the coming
-  one 159,167,194; never darker than the dark tone. 10:13 her: don't draw yet. Next: other zones, middle/far, fades. Not on the site.
+  one 159,167,194; never darker than the dark tone. 10:13 her: don't draw yet. Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
+  ground of its zone (Icefield 218,222,238; Tundra 184,191,214; on the border in between, 209,214,235), the rock darkens
+  with it (darkest Icefield 90,97,128, Tundra 64,69,103), soft skirt into the ground. Ours (preview): one colouring per
+  picture, no zone tint; 8x8 carries Tundra snow 184,192,214 everywhere; 4x4 far too dark (brightest 90,94,110); hard edges. Next: other zones, middle/far, fades. Not on the site.
   Her 20 Dec shots and videos are lost; ground-texture.jpg (10 Dec) is a Gemini picture, not the game's.
 - 20 Dec 07:25: castle approved (her 07:10): approved size zoomed in, old size zoomed out; commit 6f3679c0 on preview, not pushed. Castle ground: solid diamond 594-605 from her two castle shots (castle_square.py), crystals and cores kept; shown, waits on her.
 - 20 Dec 06:40: on the preview: ground in layers (map-ground.ts groundMarkup): base colours fading between areas, shade patches from her shots (make_layers.py, quilt.py, make_site_layers.py), near=middle texture, far from her Icefield video. Middle zoom shows a block grid (too little clean source); she judges on the map.
