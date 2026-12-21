@@ -13,11 +13,19 @@ type Level = 'near' | 'middle' | 'far';
 // The patterns' sizes: the pictures' pixels a tile, as made, and their size in pixels.
 const PATTERN: Record<Level, { pxPerTile: number; size: number }> = { near: { pxPerTile: 24, size: 2176 }, middle: { pxPerTile: 24, size: 2176 }, far: { pxPerTile: 4, size: 1360 } };
 const SMUDGE = { pxPerTile: 24, size: 768 };
-// The smudges' sizes by zoom (times the picture's) and how strong: as before up to layer 5; zoomed out (layers 5 and 6)
-// two bigger sizes together, as she approved them on the whole state (her, 21 Dec 13:50: only that zoom so far).
-// Step 2 (layer 4): one size about 40 tiles across, a few on the screen, as in her Fertile step 4 (21 Dec 16:32: "too
-// crowded, not the right size, not looking like the reference").
-const SMUDGE_STEPS = [{ times: 1, opacity: 1 }, { times: 4, opacity: 0.8 }, { times: 11, opacity: 0.6 }, { times: 9, opacity: 0.7 }];
+// Fertile Land's smudges in the game's four stages (her Fertile shots, 21 Dec, X:691 Y:685, 01 close to 06 far; her
+// 17:18 "fix it"): picture, size (times the picture's, 4.4-tile smudges) and strength. Each comes in with a layer and
+// fades out as the next stage comes in (hive-map.css .hm-smudge-N).
+//   1 close (shot 01): small crisp reddish streaks, half a tile, the strongest
+//   2 middle (shot 02): small soft smudges, about 12 tiles, many, faint
+//   3 step 2 (shots 03-04): bigger soft smudges, about 30 tiles, few, medium
+//   4 zoomed out (shot 05): the big ones very faint; gone by the farthest layer (shot 06)
+const SMUDGE_STEPS = [
+  { file: 'smudge-fertile-crisp', times: 0.12 },
+  { file: 'smudge-fertile-near', times: 2.7 },
+  { file: 'smudge-fertile-few', times: 7 },
+  { file: 'smudge-fertile-few', times: 11 },
+];
 const SIDE = 1200;
 // Where the map swaps versions, in map units a screen pixel: middle once a tile is under 40 pixels, far under 10.
 export const GROUND_MIDDLE_ABOVE = TILE_WIDTH / 40;
@@ -129,8 +137,8 @@ export function groundMarkup(grid: string, box: { x: number; y: number; width: n
   // about the same size at every zoom) and as the Icefield's and Tundra's shapes do (her, 21 Dec 13:45).
   defs += `<mask id="hm-ground-smudge-where" maskUnits="userSpaceOnUse" ${area}>${onTiles('map/ground/weight-fertile-near', grid)}</mask>`;
   SMUDGE_STEPS.forEach((step, i) => {
-    defs += pattern(`hm-ground-smudge-${i + 1}`, 'map/ground/smudge-fertile-near', SMUDGE.pxPerTile / step.times, SMUDGE.size);
-    smudges += `<g class="hm-smudge hm-smudge-${i + 1}" pointer-events="none" opacity="${step.opacity}"><rect ${area} fill="url(#hm-ground-smudge-${i + 1})" mask="url(#hm-ground-smudge-where)"/></g>`;
+    defs += pattern(`hm-ground-smudge-${i + 1}`, `map/ground/${step.file}`, SMUDGE.pxPerTile / step.times, SMUDGE.size);
+    smudges += `<g class="hm-smudge hm-smudge-${i + 1}" pointer-events="none"><rect ${area} fill="url(#hm-ground-smudge-${i + 1})" mask="url(#hm-ground-smudge-where)"/></g>`;
   });
   const layered = GROUND.markup(grid, area);
   return `<defs>${defs}${layered.defs}</defs>` + body + layered.body + smudges;
