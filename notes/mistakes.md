@@ -297,3 +297,4 @@ Mistakes: 50
 - 21 Dec 16:27: for 'back to the 2nd zoom' chose a zoom myself (twice as close) and sent 12 pictures without asking which zoom she meant.
 - 21 Dec 17:30: kept site work on a side branch (tundra-ground) without asking, so she could not see it on the preview. Work on the preview branch.
 - 21 Dec 17:48: tied the ground layers to tile size on screen (from her phone shots) without discussing it; fully zoomed out looks different on phone, window and monitor. Rules for how something works are discussed with her first.
+- 21 Dec 18:06: browser tooltips (name and X Y) were on every Hive map element and city, against her rule 'no browser tooltips'; removed.
