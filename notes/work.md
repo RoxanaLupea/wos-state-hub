@@ -409,3 +409,10 @@ and Alliance requests as three cards on one page.
 - 17 Dec 03:28: live and preview: Rank/Tag while viewing a draft; TIF (lord_tif) given DVL R4 + state manager (keeps Compare); Bombastic given Compare. She said "we're gonna fix it another time" about the season page.
 
 - 18 Dec 20:05: live fix: a player's furnace level was dropped when the alliance member list was newer than their own read, so most members got the reduced (under 100M / Furnace 30) view. Fixed on main (35e2b62); preview gets it at the next merge of main.
+
+## Mountains (21 Dec 03:50)
+- On the preview: mountains drawn with her pictures (src/ui/mountain-pictures.ts), one per size, laid on their tile
+  diamonds (corners from the red tiles in her shots). Sizes: 4x4, 5x5 (her approved), 5x3, 4x6, 6x6, 8x8 (21 Dec method,
+  tools/images/mountains/mountain_asset.py). A mountain whose tiles fill no such size keeps the stand-in shape.
+- Next: she goes over the 4x4 and 5x5. Originals and every cut: screenshots branch, mountains/.
+- Castle (approved 20 Dec 07:10) is now on the preview too.
