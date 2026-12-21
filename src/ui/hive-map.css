@@ -130,20 +130,20 @@
 .hm-ground-middle, .hm-ground-far, .hm-map.ground-middle .hm-ground-near, .hm-map.ground-far .hm-ground-middle { display: none; }
 .hm-map.ground-middle .hm-ground-middle { display: inline; }
 .hm-map.ground-far .hm-ground-far { display: inline; }
-/* A zone's ground layers (map-ground.ts ZoneGround): the closest always, each next one fading in over it as the map
+/* The ground's layers (map-ground.ts LayeredGround): the closest always, each next one fading in over it as the map
  * zooms out (--gl-...: 0 to 1), and the ones under a layer that is full are not drawn. */
 .hm-gl { display: none; }
-.gl-tundra-1 { display: inline; }
-.hm-map.gl-tundra-2-on .gl-tundra-2 { display: inline; opacity: var(--gl-tundra-2, 0); }
-.hm-map.gl-tundra-2-full .gl-tundra-1 { display: none; }
-.hm-map.gl-tundra-3-on .gl-tundra-3 { display: inline; opacity: var(--gl-tundra-3, 0); }
-.hm-map.gl-tundra-3-full .gl-tundra-2 { display: none; }
-.hm-map.gl-tundra-4-on .gl-tundra-4 { display: inline; opacity: var(--gl-tundra-4, 0); }
-.hm-map.gl-tundra-4-full .gl-tundra-3 { display: none; }
-.hm-map.gl-tundra-5-on .gl-tundra-5 { display: inline; opacity: var(--gl-tundra-5, 0); }
-.hm-map.gl-tundra-5-full .gl-tundra-4 { display: none; }
-.hm-map.gl-tundra-6-on .gl-tundra-6 { display: inline; opacity: var(--gl-tundra-6, 0); }
-.hm-map.gl-tundra-6-full .gl-tundra-5 { display: none; }
+.gl-1 { display: inline; }
+.hm-map.gl-2-on .gl-2 { display: inline; opacity: var(--gl-2, 0); }
+.hm-map.gl-2-full .gl-1 { display: none; }
+.hm-map.gl-3-on .gl-3 { display: inline; opacity: var(--gl-3, 0); }
+.hm-map.gl-3-full .gl-2 { display: none; }
+.hm-map.gl-4-on .gl-4 { display: inline; opacity: var(--gl-4, 0); }
+.hm-map.gl-4-full .gl-3 { display: none; }
+.hm-map.gl-5-on .gl-5 { display: inline; opacity: var(--gl-5, 0); }
+.hm-map.gl-5-full .gl-4 { display: none; }
+.hm-map.gl-6-on .gl-6 { display: inline; opacity: var(--gl-6, 0); }
+.hm-map.gl-6-full .gl-5 { display: none; }
 .hm-fort-patch { fill: rgba(62, 66, 92, 0.62); pointer-events: none; }
 .hm-object-number { display: flex; align-items: center; gap: 0.1875rem; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
 .hm-object-number input { width: 1.75rem; height: 1.25rem; padding: 0; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 0.375rem;

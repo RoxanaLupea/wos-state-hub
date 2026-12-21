@@ -27,58 +27,74 @@ function pattern(id: string, file: string, pxPerTile: number, size: number): str
 const onTiles = (file: string, grid: string, extra = '') =>
   `<image href="${imageUrl(file)}" x="0" y="0" width="${SIDE}" height="${SIDE}" preserveAspectRatio="none" transform="${grid}"${extra}/>`;
 
-// The Tundra has the game's own layers now (ZoneGround below), so its old shade pictures are left out.
-const SHADES: Record<Level, string[]> = { near: ['icefield', 'grey'], middle: ['icefield', 'grey'], far: ['icefield', 'fertile'] };
+// The Icefield and the Tundra have the game's own layers now (LayeredGround below), so their old shade pictures are
+// left out.
+const SHADES: Record<Level, string[]> = { near: ['grey'], middle: ['grey'], far: ['fertile'] };
 // middle shares near's base colours and areas
 const AREAS: Record<Level, 'near' | 'far'> = { near: 'near', middle: 'near', far: 'far' };
 
-// One of a zone's ground layers as the game draws it (her, 21 Dec): the zone's light ground and the layer's dark shapes,
-// a whole picture. Going out, the layer above fades in over it (shapes in both stay full dark, shapes only in the
-// going one turn lighter, only in the coming one darker: the game's fade, measured on her shots).
+// One of the ground's layers as the game draws it (her, 21 Dec): its shapes, the same in every zone (her border shots:
+// the shapes cross a zone's edge, only their colours change). Going out, the layer above fades in over it as a whole
+// picture (shapes in both stay full dark, shapes only in the going one turn lighter, only in the coming one darker: the
+// game's fade, measured on her shots). The file is the shapes in white, in tile units, used as a mask.
 class GroundLayer {
   // fadeIn: how close the map is (map units a screen pixel) where this layer starts to show and where it covers the
-  // one below; null for the zone's closest layer, always there.
+  // one below; null for the closest layer, always there.
   constructor(readonly file: string, readonly fadeIn: [number, number] | null) {}
 }
 
-// A zone's layers, close to far, made by tools/images/ground (main branch): quilt_layer.py (close) and quilt_screen.py
-// from her game shots, make_zone_layers.py for the files.
-class ZoneGround {
-  constructor(readonly zone: string, readonly light: string, readonly layers: GroundLayer[]) {}
+// A zone's two colours, measured on her game shots, and where it is (its weight picture: 1 inside, fading out at the
+// edge as the next zone's fades in, so the colours slide across the border as in the game).
+class GroundZone {
+  constructor(readonly name: string, readonly light: string, readonly dark: string) {}
+  get where(): string { return `hm-gl-${this.name}-where`; }
+}
+
+// The ground's layers, close to far, coloured by zone. Made by tools/images/ground (main branch): quilt_layer.py
+// (close) and quilt_screen.py from her game shots, make_zone_layers.py for the files.
+class LayeredGround {
+  constructor(readonly layers: GroundLayer[], readonly zones: GroundZone[]) {}
 
   // The map's fades for its data-fades: name, where it starts, where it is full.
   fades(): string[] {
-    return this.layers.flatMap((layer, i) => layer.fadeIn ? [`${this.name(i)}:${layer.fadeIn[0].toFixed(5)}:${layer.fadeIn[1].toFixed(5)}`] : []);
+    return this.layers.flatMap((layer, i) => layer.fadeIn ? [`${LayeredGround.name(i)}:${layer.fadeIn[0].toFixed(5)}:${layer.fadeIn[1].toFixed(5)}`] : []);
   }
 
   markup(grid: string, area: string): { defs: string; body: string } {
-    const where = `hm-gl-${this.zone}-where`;
-    const defs = `<mask id="${where}" maskUnits="userSpaceOnUse" ${area}>${onTiles(`map/ground/weight-${this.zone}-near`, grid)}</mask>`;
-    const body = this.layers.map((layer, i) =>
-      `<g class="hm-gl ${this.name(i)}" mask="url(#${where})" pointer-events="none">` +
-      `<rect ${area} fill="${this.light}"/>` +
-      `<image href="${imageUrl(layer.file)}" x="0" y="0" width="${SIDE}" height="${SIDE}" preserveAspectRatio="none" transform="${grid}"/></g>`).join('');
+    let defs = this.zones.map(zone =>
+      `<mask id="${zone.where}" maskUnits="userSpaceOnUse" ${area}>${onTiles(`map/ground/weight-${zone.name}-near`, grid)}</mask>`).join('');
+    defs += this.layers.map((layer, i) =>
+      `<mask id="hm-gl-shapes-${i + 1}" maskUnits="userSpaceOnUse" ${area}>` +
+      `<image href="${imageUrl(layer.file)}" x="0" y="0" width="${SIDE}" height="${SIDE}" preserveAspectRatio="none" transform="${grid}"/></mask>`).join('');
+    const body = this.layers.map((_, i) =>
+      `<g class="hm-gl ${LayeredGround.name(i)}" pointer-events="none">` + this.zones.map(zone =>
+        `<g mask="url(#${zone.where})"><rect ${area} fill="${zone.light}"/><rect ${area} fill="${zone.dark}" mask="url(#hm-gl-shapes-${i + 1})"/></g>`).join('') +
+      '</g>').join('');
     return { defs, body };
   }
 
-  private name(i: number): string { return `gl-${this.zone}-${i + 1}`; }
+  private static name(i: number): string { return `gl-${i + 1}`; }
 }
 
 // Map units a screen pixel where a tile is this many of her phone's pixels across (her shots: a phone of 384 x 832
 // screen pixels at 2.8125 of its own pixels each; the map counts screen pixels).
 const PHONE_SCALE = 2.8125;
 const tileOf = (phonePixels: number) => TILE_WIDTH / (phonePixels / PHONE_SCALE);
-// Tundra (her shots 21 Dec, X:360 Y:360 and Icefield X:222 Y:130 zoom steps; zooms read on the minimap): each fade
-// where her shots catch it. Close to the next layer: not seen in her shots yet (a guess, 30 to 20 pixels a tile).
-const TUNDRA = new ZoneGround('tundra', 'rgb(181,189,214)', [
-  new GroundLayer('map/ground/tundra/layer-1.svg', null),
-  new GroundLayer('map/ground/tundra/layer-2.svg', [tileOf(30), tileOf(20)]),
-  new GroundLayer('map/ground/tundra/layer-3.svg', [tileOf(8.6), tileOf(7.6)]),
-  new GroundLayer('map/ground/tundra/layer-4.svg', [tileOf(7.1), tileOf(6.5)]),
-  new GroundLayer('map/ground/tundra/layer-5.svg', [tileOf(5.4), tileOf(4.4)]),
-  new GroundLayer('map/ground/tundra/layer-6.svg', [tileOf(3.6), tileOf(2.6)]),
+// Each fade where her shots catch it (21 Dec: Tundra X:360 Y:360 and Icefield X:222 Y:130 zoom steps, zooms read on
+// the minimap). Close to the next layer: not seen in her shots yet (a guess, 30 to 20 pixels a tile).
+// Zones (her PNG shots 21 Dec): Icefield and Tundra; Fertile Land and the grey area keep their old ground until shot.
+const GROUND = new LayeredGround([
+  new GroundLayer('map/ground/layers/layer-1.svg', null),
+  new GroundLayer('map/ground/layers/layer-2.svg', [tileOf(30), tileOf(20)]),
+  new GroundLayer('map/ground/layers/layer-3.svg', [tileOf(8.6), tileOf(7.6)]),
+  new GroundLayer('map/ground/layers/layer-4.svg', [tileOf(7.1), tileOf(6.5)]),
+  new GroundLayer('map/ground/layers/layer-5.svg', [tileOf(5.4), tileOf(4.4)]),
+  new GroundLayer('map/ground/layers/layer-6.svg', [tileOf(3.6), tileOf(2.6)]),
+], [
+  new GroundZone('icefield', 'rgb(216,220,240)', 'rgb(199,205,227)'),
+  new GroundZone('tundra', 'rgb(181,189,214)', 'rgb(144,153,182)'),
 ]);
-export const GROUND_FADES = TUNDRA.fades().join(',');
+export const GROUND_FADES = GROUND.fades().join(',');
 
 // Everything of the ground, for the map's SVG: box is the state's box in map units, grid its tile matrix.
 export function groundMarkup(grid: string, box: { x: number; y: number; width: number; height: number }): string {
@@ -97,6 +113,6 @@ export function groundMarkup(grid: string, box: { x: number; y: number; width: n
     if (level !== 'far') layer += `<rect ${area} fill="url(#hm-ground-smudge)" mask="url(#hm-ground-smudge-where)"/>`;
     body += `<g class="hm-ground hm-ground-${level}" pointer-events="none">${layer}</g>`;
   }
-  const tundra = TUNDRA.markup(grid, area);
-  return `<defs>${defs}${tundra.defs}</defs>` + body + tundra.body;
+  const layered = GROUND.markup(grid, area);
+  return `<defs>${defs}${layered.defs}</defs>` + body + layered.body;
 }
