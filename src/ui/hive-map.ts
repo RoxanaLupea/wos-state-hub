@@ -103,7 +103,7 @@ function askResourceSquares(map: SVGSVGElement): void {
     const view = shownViewOf(map);
     if (!view || !map.clientWidth) return;
     const perPixel = view.width / map.clientWidth;
-    if (perPixel > RESOURCES_GONE && hiddenWhenFar().includes('resources')) return;
+    if (perPixel > RESOURCES_GONE && !shownWhenFar().includes('resources')) return;
     const set = RESOURCE_SQUARES[perPixel > RESOURCES_LIGHT ? 1 : 0];
     // the screen and half a screen round it, so moving shows no empty squares
     set.askFor({ x: view.x - view.width / 2, y: view.y - view.height / 2, width: view.width * 2, height: view.height * 2 }, () => soonRedrawResources());
@@ -672,32 +672,32 @@ function importMarkup(): string {
 // blocks joined into one shape, squares as two squares overlapping.
 const TERRITORY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h8v4h4V4h6v10h-4v6H8v-5H3z"/></svg>';
 const SQUARES_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="11" height="11" rx="1"/><rect x="10" y="10" width="11" height="11" rx="1"/></svg>';
-// Hide when zoomed out (her, 21 Dec 14:41-14:51): a mountain button opens a list to tick mountains, lakes and resources;
-// each ticked one goes at the zoom the alliance resources went before (RESOURCES_GONE). Nothing ticked at the start:
-// everything shows at every zoom. Kept per person in this browser.
+// Show when zoomed out (her, 21 Dec 15:40): by default mountains, lakes and resources all go at the zoom the alliance
+// resources always went (RESOURCES_GONE). The mountain button opens a list to tick them: a ticked one stays at every
+// zoom. Nothing ticked at the start. Kept per person in this browser.
 type FarKind = 'mountains' | 'lakes' | 'resources';
 const FAR_KINDS: [FarKind, string][] = [['mountains', 'Mountains'], ['lakes', 'Lakes'], ['resources', 'Resources']];
-const HIDE_FAR_KEY = 'hiveHideWhenFar';
-let hideFarOpen = false;
-function hiddenWhenFar(): FarKind[] {
+const SHOW_FAR_KEY = 'hiveShowWhenFar';
+let showFarOpen = false;
+function shownWhenFar(): FarKind[] {
   try {
-    const saved = JSON.parse(window.localStorage.getItem(HIDE_FAR_KEY) ?? '[]') as string[];
+    const saved = JSON.parse(window.localStorage.getItem(SHOW_FAR_KEY) ?? '[]') as string[];
     return FAR_KINDS.map(([kind]) => kind).filter(kind => saved.includes(kind));
   } catch { return []; }
 }
-function setHiddenWhenFar(kinds: FarKind[]): void {
-  try { window.localStorage.setItem(HIDE_FAR_KEY, JSON.stringify(kinds)); } catch { /* kept for this visit only */ }
+function setShownWhenFar(kinds: FarKind[]): void {
+  try { window.localStorage.setItem(SHOW_FAR_KEY, JSON.stringify(kinds)); } catch { /* kept for this visit only */ }
 }
-// The map's classes for what is hidden when zoomed out (hive-map.css: .hide-far-KIND with .resources-gone).
-const hideFarClasses = () => hiddenWhenFar().map(kind => ` hide-far-${kind}`).join('');
+// The map's classes for what stays when zoomed out (hive-map.css: .show-far-KIND against .resources-gone).
+const showFarClasses = () => shownWhenFar().map(kind => ` show-far-${kind}`).join('');
 const MOUNTAIN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 19l6-10 4 6 3-4 7 8z"/></svg>';
 const TICK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function hideFarMarkup(): string {
-  const hidden = hiddenWhenFar();
-  const list = !hideFarOpen ? '' : '<div class="hm-import-list hm-hide-far-list">' + FAR_KINDS.map(([kind, word]) =>
-    `<button type="button" role="checkbox" aria-checked="${hidden.includes(kind)}" class="filter-check" data-hm-hide-far="${kind}"><span class="check-box">${TICK_ICON}</span>${word}</button>`).join('') + '</div>';
-  const title = 'Hide when zoomed out';
-  return `<div class="hm-import hm-hide-far"><button type="button" class="hm-strip-button hm-look${hidden.length ? ' open' : ''}" data-hm-action="hide-far" title="${title}" aria-label="${title}">${MOUNTAIN_ICON}</button>${list}</div>`;
+function showFarMarkup(): string {
+  const shown = shownWhenFar();
+  const list = !showFarOpen ? '' : '<div class="hm-import-list hm-show-far-list">' + FAR_KINDS.map(([kind, word]) =>
+    `<button type="button" role="checkbox" aria-checked="${shown.includes(kind)}" class="filter-check" data-hm-show-far="${kind}"><span class="check-box">${TICK_ICON}</span>${word}</button>`).join('') + '</div>';
+  const title = 'Show when zoomed out';
+  return `<div class="hm-import hm-show-far"><button type="button" class="hm-strip-button hm-look${shown.length ? ' open' : ''}" data-hm-action="show-far" title="${title}" aria-label="${title}">${MOUNTAIN_ICON}</button>${list}</div>`;
 }
 function territorySquaresMarkup(): string {
   const one = (action: string, word: string, icon: string, open: boolean) =>
@@ -1201,7 +1201,7 @@ function railMarkup(): string {
 function stripMarkup(): string {
   // Territory and Squares, a gap, then the shortcuts and full screen (her, 18 Dec 23:18-23:20). No zoom buttons and no
   // whole map: the mouse and the fingers zoom (Ctrl +, Ctrl − and Ctrl 0 stay as keys).
-  const end = '<div class="hm-strip-end">' + importMarkup() + territorySquaresMarkup() + hideFarMarkup() +
+  const end = '<div class="hm-strip-end">' + importMarkup() + territorySquaresMarkup() + showFarMarkup() +
     `<button type="button" class="hm-strip-button hm-help${shortcutsOpen ? ' on' : ''}" data-hm-action="shortcuts" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>` +
     `<button type="button" class="hm-strip-button" data-hm-action="full-screen" aria-label="Full screen" title="Full screen (F)">${FULL_ICON}</button></div>`;
   return `<div class="hm-strip">${chosen ? placingMarkup() : (waterTool ? lakeCountMarkup() : '') + coordinatesMarkup()}` +
@@ -2094,13 +2094,13 @@ function watchClicks(): void {
       if (option) pickOption(option, true);
       return;
     }
-    const farKind = target.closest<HTMLElement>('[data-hm-hide-far]')?.dataset.hmHideFar as FarKind | undefined;
+    const farKind = target.closest<HTMLElement>('[data-hm-show-far]')?.dataset.hmShowFar as FarKind | undefined;
     if (farKind) {
-      const hidden = hiddenWhenFar();
-      setHiddenWhenFar(hidden.includes(farKind) ? hidden.filter(one => one !== farKind) : [...hidden, farKind]);
+      const shown = shownWhenFar();
+      setShownWhenFar(shown.includes(farKind) ? shown.filter(one => one !== farKind) : [...shown, farKind]);
       const map = mapOf();
       if (map) {
-        for (const [kind] of FAR_KINDS) map.classList.toggle(`hide-far-${kind}`, hiddenWhenFar().includes(kind));
+        for (const [kind] of FAR_KINDS) map.classList.toggle(`show-far-${kind}`, shownWhenFar().includes(kind));
         askResourceSquares(map);
       }
       redraw();
@@ -2114,7 +2114,7 @@ function watchClicks(): void {
       return;
     }
     if (action === 'import') { importOpen = !importOpen; redraw(); return; }
-    if (action === 'hide-far') { hideFarOpen = !hideFarOpen; redraw(); return; }
+    if (action === 'show-far') { showFarOpen = !showFarOpen; redraw(); return; }
     // Find next: a random lake not yet locked, never the one selected, centred and selected (her, 18 Dec 23:54:
     // "don't take them in an order", so people are not all sent to the same lake).
     if (action === 'find-lake') {
@@ -2416,7 +2416,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   // Closer than the opening zoom the territory loses its tint (her, 16 Dec 15:17): a little past it, so the opening
   // view itself keeps it.
   const veryClose = (TILE_WIDTH / OPENING_TILE_PIXELS) * 0.97;
-  const map = `<svg class="hm-map${hideFarClasses()}" data-fill="yes" data-remember-view="yes" data-wheel="scroll" data-close-below="${CLOSE_BELOW}" data-very-close-below="${veryClose.toFixed(5)}" data-very-far-above="${(TILE_WIDTH / 8).toFixed(5)}" data-steps="fort-ruins-gone:${FORT_RUINS_GONE.toFixed(4)},castle-zone-gone:${CASTLE_RUINS_GONE.toFixed(4)},castles-gone:${CASTLES_GONE.toFixed(5)},resources-gone:${RESOURCES_GONE.toFixed(5)},resources-light:${RESOURCES_LIGHT.toFixed(5)},names-gone:${NAMES_GONE.toFixed(5)},ground-middle:${GROUND_MIDDLE_ABOVE.toFixed(5)},ground-far:${GROUND_FAR_ABOVE.toFixed(5)}" data-fades="${GROUND_FADES}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
+  const map = `<svg class="hm-map${showFarClasses()}" data-fill="yes" data-remember-view="yes" data-wheel="scroll" data-close-below="${CLOSE_BELOW}" data-very-close-below="${veryClose.toFixed(5)}" data-very-far-above="${(TILE_WIDTH / 8).toFixed(5)}" data-steps="fort-ruins-gone:${FORT_RUINS_GONE.toFixed(4)},castle-zone-gone:${CASTLE_RUINS_GONE.toFixed(4)},castles-gone:${CASTLES_GONE.toFixed(5)},resources-gone:${RESOURCES_GONE.toFixed(5)},resources-light:${RESOURCES_LIGHT.toFixed(5)},names-gone:${NAMES_GONE.toFixed(5)},ground-middle:${GROUND_MIDDLE_ABOVE.toFixed(5)},ground-far:${GROUND_FAR_ABOVE.toFixed(5)}" data-fades="${GROUND_FADES}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
     ` viewBox="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}" role="img" aria-label="State map">` +
     // Her ice field (15 Dec 15:02) over the whole state, about the game's size: one copy about 10 tiles across. Her
     // picture's edges did not join, so ice-field.webp is her picture blended with itself shifted by half (edges from its

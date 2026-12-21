@@ -288,12 +288,13 @@
 .hm-resources { pointer-events: none; }
 /* Drawn once (her, 19 Dec 00:45): what is not shown at a zoom is hidden, never drawn again. */
 .hm-map.castles-gone .hm-lake-sharp { display: none; }
-/* What she ticks under the mountain button goes when zoomed out, where the resources went before (her, 21 Dec 14:51). */
-.hm-map.resources-gone.hide-far-resources .hm-resources, .hm-map.resources-gone.hide-far-lakes .hm-obstacles,
-.hm-map.resources-gone.hide-far-mountains .hm-mountains { display: none; }
-.hm-hide-far { margin-right: 1.25rem; }
-.hm-hide-far-list { flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 0.625rem 0.75rem; }
-.hm-hide-far-list .filter-check + .filter-check { margin-left: 0; }
+/* Mountains, lakes and resources go when zoomed out, where the resources always went, unless ticked under the mountain
+   button (her, 21 Dec 15:40). */
+.hm-map.resources-gone:not(.show-far-resources) .hm-resources, .hm-map.resources-gone:not(.show-far-lakes) .hm-obstacles,
+.hm-map.resources-gone:not(.show-far-mountains) .hm-mountains { display: none; }
+.hm-show-far { margin-right: 1.25rem; }
+.hm-show-far-list { flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 0.625rem 0.75rem; }
+.hm-show-far-list .filter-check + .filter-check { margin-left: 0; }
 /* The resources' squares: sharp ones up close, light ones farther out. */
 .hm-map.resources-light .hm-squares-sharp, .hm-map:not(.resources-light) .hm-squares-light { display: none; }
 /* The X and Y boxes at the bottom of the map, as the game's coordinates (her, 16 Dec 14:07): a small dark bar in the
