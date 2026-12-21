@@ -131,13 +131,13 @@
 .hm-map.gl-4-on .hm-gz-grey { opacity: calc(1 - var(--gl-4, 0)); }
 .hm-map.gl-4-full .hm-gz-grey, .hm-map.castle-zone-gone .hm-gz-grey { display: none; }
 /* Fertile Land's smudges in the game's four stages (map-ground.ts SMUDGE_STEPS): each comes in with a layer and the one
-   before it fades out; nothing left by the farthest layer (her Fertile shots 01-06, 21 Dec 17:18). */
+   before it fades out; the last one stays to the farthest zoom (her, 21 Dec 17:43). */
 .hm-smudge-2, .hm-smudge-3, .hm-smudge-4 { display: none; }
 .hm-map.gl-2-on .hm-smudge-1 { opacity: calc(1 - var(--gl-2, 0)); }
 .hm-map.gl-2-on .hm-smudge-2 { display: inline; opacity: calc(0.5 * var(--gl-2, 0) * (1 - var(--gl-4, 0))); }
 .hm-map.gl-4-on .hm-smudge-3 { display: inline; opacity: calc(0.75 * var(--gl-4, 0) * (1 - var(--gl-5, 0))); }
-.hm-map.gl-5-on .hm-smudge-4 { display: inline; opacity: calc(0.45 * var(--gl-5, 0) * (1 - var(--gl-6, 0))); }
-.hm-map.gl-2-full .hm-smudge-1, .hm-map.gl-4-full .hm-smudge-2, .hm-map.gl-5-full .hm-smudge-3, .hm-map.gl-6-full .hm-smudge-4 { display: none; }
+.hm-map.gl-5-on .hm-smudge-4 { display: inline; opacity: calc(0.45 * var(--gl-5, 0)); }
+.hm-map.gl-2-full .hm-smudge-1, .hm-map.gl-4-full .hm-smudge-2, .hm-map.gl-5-full .hm-smudge-3 { display: none; }
 /* The ground's near and far versions (map-ground.ts), swapped by zoom as in the game. */
 .hm-ground-middle, .hm-ground-far, .hm-map.ground-middle .hm-ground-near, .hm-map.ground-far .hm-ground-middle { display: none; }
 .hm-map.ground-middle .hm-ground-middle { display: inline; }
