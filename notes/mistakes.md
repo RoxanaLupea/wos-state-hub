@@ -285,3 +285,4 @@ Mistakes: 50
 - 21 Dec 10:10: said the game has two ground drawings (close and far); her shots show at least three layers with fades between (her, 10:12).
 - 21 Dec 10:20: drew the four layers in Tundra and skipped the Icefield she was working on; shapes from noise instead of the game's contours (no detail); layer 2 drawn alone though her shot 3 is two layers fading; far layer blurred, but the game's far look is layers overlapping in several colours, never blur (her, 10:23).
 - 21 Dec 11:03: showed an Icefield game shot next to our Tundra-coloured layer as if the same thing (different zone, colours); compare only same zone, same zoom (her, 11:04).
+- 21 Dec 12:17 (her): kept the Tundra's shapes and built the Icefield around them, so a straight seam shows at the Tundra's square; zone corners show as squares/diamonds; far zooms too many small shapes (layer 4 shown far out), repeated splashes.
