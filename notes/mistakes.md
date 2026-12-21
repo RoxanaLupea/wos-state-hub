@@ -289,3 +289,4 @@ Mistakes: 50
 - 21 Dec 12:57: asked her for in-between zoom shots she had already sent (Tundra x360 step 2 is that zoom); check saved shots before asking.
 - 21 Dec 13:04: told her a layer was missing; it was my close castle picture shot farther out than hers (zoom guessed from the Ruins edge), so our patches looked small. Talked in zoom numbers she couldn't follow.
 - 21 Dec 13:41: retold her farthest-zoom notes in my words and added 'none left by its edge', which she never said. Quote her words.
+- 21 Dec 13:48: told her the castle's ruin ground was gone at the whole-state zoom without looking at my own picture: it was still there (the castle-zone step comes later). Look before saying.
