@@ -29,16 +29,20 @@ def patches(samples, n):
         share = cv2.boxFilter(known.astype(np.float32), -1, (n, n), anchor=(0, 0), normalize=True,
                               borderType=cv2.BORDER_CONSTANT)
         on_shot = cv2.boxFilter((m >= 0).astype(np.float32) * 0 + 1, -1, (n, n), anchor=(0, 0), normalize=True)
-        ok = share >= 0.85
+        ok = share >= 0.9
         ys, xs = np.nonzero(ok[: m.shape[0] - n, : m.shape[1] - n])
-        for y, x in zip(ys[:: max(1, len(ys) // 4000)], xs[:: max(1, len(xs) // 4000)]):
-            p = m[y: y + n, x: x + n]
+        pick = np.linspace(0, len(ys) - 1, min(len(ys), 700)).astype(int) if len(ys) else []
+        for y, x in zip(ys[pick], xs[pick]):
+            p = (m[y: y + n, x: x + n] > 0.5).astype(np.uint8)        # small in memory
             out += [p, p.T.copy()]
     return np.array(out)
 
 def cut(err):
     """Cheapest top-to-bottom path through an overlap's error (columns); 1 left of it keeps the old, right the new."""
     h, w = err.shape; cost = err.copy(); back = np.zeros((h, w), int)
+    # a seam along the overlap's own edge would show as a straight line: keep it away from the two edges
+    edge = np.minimum(np.arange(w), np.arange(w)[::-1]).astype(np.float32)
+    cost += np.where(edge < w // 6, 4.0, 0.0)[None, :]; err = cost.copy()
     for y in range(1, h):
         for x in range(w):
             lo, hi = max(0, x - 1), min(w, x + 2); j = lo + np.argmin(cost[y - 1, lo:hi])
@@ -48,16 +52,23 @@ def cut(err):
         keep_old[y, :x] = True; x = back[y, x]
     return keep_old
 
-def quilt(bank, size, n, ov, rng, steps_dir=None):
+def quilt(bank, size, n, ov, rng, steps_dir=None, target=None):
     out = np.zeros((size, size), np.float32); step = n - ov; k = 0
+    share = bank.reshape(len(bank), -1).mean(1)
     for y0 in range(0, size - ov, step):
         for x0 in range(0, size - ov, step):
             h, w = min(n, size - y0), min(n, size - x0)
             here = out[y0: y0 + h, x0: x0 + w]
-            cand = bank[rng.choice(len(bank), min(len(bank), 600), replace=False)][:, :h, :w]
+            idx = rng.choice(len(bank), min(len(bank), 500), replace=False)
+            cand = bank[idx][:, :h, :w].astype(np.float32)
             err = np.zeros(len(cand))
             if x0: err += ((cand[:, :, :ov] - here[None, :, :ov]) ** 2).sum((1, 2))
             if y0: err += ((cand[:, :ov, :] - here[None, :ov, :]) ** 2).sum((1, 2))
+            if target is not None:
+                # the game's share of dark, kept over the ground placed so far (no drift to all light or all dark)
+                done = out[: y0 + h, :].mean() if (x0 or y0) else target
+                want = np.clip(2 * target - done, 0, 1)
+                err += (share[idx] - want) ** 2 * n * n * 4
             best = np.argsort(err)[: max(1, int(len(err) * 0.02))]       # among the best few, at random
             p = cand[rng.choice(best)].copy()
             keep = np.zeros((h, w), bool)
@@ -74,12 +85,13 @@ if __name__ == '__main__':
     samples = []
     for s in sys.argv[5:]:
         f, ppt, cy = s.split(':'); samples.append(flat(f, float(ppt), float(cy), cells))
-    n = int(patch_tiles * cells); ov = n // 3
+    n = int(patch_tiles * cells); ov = n // 2
     bank = patches(samples, n)
     print(f'{len(bank)} patches of {patch_tiles} tiles from {len(samples)} shots')
     steps = out[:-4] + '.steps'; os.makedirs(steps, exist_ok=True)
     for i, (m, known) in enumerate(samples):
         cv2.imwrite(f'{steps}/sample{i}.png', np.where(known, (1 - m) * 255, 128).astype(np.uint8))
-    res = quilt(bank, tiles * cells, n, ov, np.random.default_rng(1458), steps)
+    target = float(np.mean([m[k].mean() for m, k in samples]))
+    res = quilt(bank, tiles * cells, n, ov, np.random.default_rng(1458), steps, target)
     cv2.imwrite(out, (res > 0.5).astype(np.uint8) * 255)
     print('dark', round(float((res > 0.5).mean()) * 100), '% (sample', round(float(np.mean([m[k].mean() for m, k in samples])) * 100), '%)')

@@ -44,7 +44,10 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   until right, then the Icefield the same way, game and ours side by side. 10:32 her: yes to quilting from the game's traced
   shapes, show how it happens (pictures, or on the site with only the Tundra changing). quilt_layer.py: close layer from
   Tundra shot 2 (206 px a tile) and border shot 1 (203, measured on the lake): works, but the samples are small and a
-  third covered, so holes and patches repeat; waits on clean close shots from her. Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
+  third covered. 10:38 her five close Tundra shots
+  (map/2026-12-21-tundra-close-x368-y388-to-x372-y430), 206 px a tile (checked on the alliance buildings). Run 2: seven
+  shots, patches 5 tiles, cells 32, dark share kept at the game's 42%, seams kept off patch edges; outline_mask.py makes
+  the outlines. Close view looks like the game; 60-tile square still shows its edge when repeated. Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
   ground of its zone (Icefield 218,222,238; Tundra 184,191,214; on the border in between, 209,214,235), the rock darkens
   with it (darkest Icefield 90,97,128, Tundra 64,69,103), soft skirt into the ground. Ours (preview): one colouring per
   picture, no zone tint; 8x8 carries Tundra snow 184,192,214 everywhere; 4x4 far too dark (brightest 90,94,110); hard edges. Next: other zones, middle/far, fades. Not on the site.
