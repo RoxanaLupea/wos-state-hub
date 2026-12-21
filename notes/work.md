@@ -424,3 +424,7 @@ and Alliance requests as three cards on one page.
   Mountains: about 150-200 px a tile. Sunfire Castle 1024 px.
 - Ground (map-ground.ts): near and middle 24 px a tile, far 4 px; base and weight pictures 600 px for the whole map.
   So the ground is 8-20 times softer than everything on it: blurry next to sharp lakes and buildings.
+- 21 Dec 04:35: all 1,929 WOS Nerds mountains imported as map_shapes (kind mountain, locked, 67,699 tiles; the 180 hand
+  tiles replaced). The map now reads map_shapes in pages (it got only the first 1000: 462 mountains). Every mountain shows
+  with its picture. Cost: a jump on the map about 0.7 s more at 4x slowed CPU (open 17 s, worst task 6 s at 4x).
+  The old line "Mountains not imported; she handles them" (19 Dec) had no words of hers behind it.
