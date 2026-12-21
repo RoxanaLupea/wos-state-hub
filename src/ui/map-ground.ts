@@ -95,9 +95,10 @@ const GROUND = new LayeredGround([
 ], [
   new GroundZone('icefield', 'rgb(216,220,240)', 'rgb(199,205,227)'),
   new GroundZone('tundra', 'rgb(181,189,214)', 'rgb(144,153,182)'),
-  // Fertile Land and the grey area: the colours the old ground had for them (her 20 Dec shots, 500:500 and 570:570)
-  new GroundZone('fertile', 'rgb(160,170,196)', 'rgb(146,153,180)'),
-  new GroundZone('grey', 'rgb(110,115,139)', 'rgb(86,88,108)'),
+  // Fertile Land is plain, no dark shapes, only its reddish smudges on top, and the grey area round the castle a plain
+  // darker grey: the shapes fade out towards the middle (her shots 21 Dec, X:691 Y:685, all zooms)
+  new GroundZone('fertile', 'rgb(161,170,199)', 'rgb(161,170,199)'),
+  new GroundZone('grey', 'rgb(95,97,118)', 'rgb(95,97,118)'),
 ]);
 export const GROUND_FADES = GROUND.fades().join(',');
 
