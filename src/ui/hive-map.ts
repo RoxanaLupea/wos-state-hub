@@ -552,7 +552,7 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
   const notNeeded = (object: MapObject) => object instanceof Territory && !object.needed;
   const notNeededMarks = placedObjects.filter(one => notNeeded(one.object) && one.object !== selected)
     .map(one => new Mark(one.object.x, one.object.y, one.object.size, NOT_NEEDED_STYLE).markup()).join('');
-  const title = (text: string) => `<title>${escapeForPage(text)}</title>`;
+  // No browser tooltips on the map (her, notes/pages/map.md; 21 Dec 18:06): the X Y box by the pointer is the only one.
   // Alliance resources never change (her, 19 Dec 00:07): built into the map as squares of pictures (fixed-squares.ts,
   // her 19 Dec 01:07), over the territory, never picked (a tap goes to the tile under them).
   const resourcePieces = keptObjects.placedObjects.filter(one => isResource(one.object.kind) && one.object.shownPicture.file)
@@ -569,9 +569,8 @@ function objectsMarkup(items: PlacedElement[], cities: MapCity[]): string[] {
     ...placedObjects.filter(one => !isResource(one.object.kind) && !isObstacle(one.object.kind)).map(one => ({ depth: depthOf(one.object), markup: `<g class="hm-placed" data-placed="${escapeForPage(one.id)}">` +
       (isObstacle(one.object.kind) ? '' : one.object.shownPicture.file ? (FORT_COUNTS[one.object.kind] ? landmark(one.object.x, one.object.y, one.object.size, FORT_RUINS_TIMES, one.object.pictureMarkup(), one.object.kind.startsWith('fortress') ? FORTRESS_LOOK : 1) : one.object.pictureMarkup())
         : `<polygon class="hm-hq" points="${corners(one.object.x, one.object.y, one.object.size)}" style="--tag-colour: ${ownerColour(one.item.allianceId ?? undefined)}"/>`) +
-      title(`${labelOf(one.item)} · X:${one.item.x} Y:${one.item.y}${notNeeded(one.object) ? ' · not needed' : ''}`) + '</g>' })),
+      '</g>' })),
     ...cityObjects.map(one => ({ depth: depthOf(one.object), markup: `<g class="hm-castle" data-city="${escapeForPage(one.id)}">${one.object.pictureMarkup()}` +
-      title(`${one.city.tag ? `[${one.city.tag}]` : ''}${one.city.name} · X:${one.city.x} Y:${one.city.y}`) +
       (cityNameOf ? `<g class="hm-city-names">${cityNameOf(one.city)}</g>` : '') + '</g>' }))
   ].sort((a, b) => a.depth - b.depth).map(one => one.markup).filter(Boolean).join(PIECE);
   // Labels under their objects with the alliance's tag (her, 16 Dec 01:27, 15:20): "DVL BT1", "DVL Alliance HQ" over
