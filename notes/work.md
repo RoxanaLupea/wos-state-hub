@@ -80,7 +80,15 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   tile (from the Ruins edge) and shows big patches; we draw layer 1 there (from the 206 px shots). A layer between
   (Wrong: that pair was at the wrong zoom; nothing missing.) 13:11 her: zones keep shape and
   corners, blend evenly both sides (done, 90 tiles). 13:17 her: put it on the preview: tundra-ground pushed to preview
-  (7de2983), built and published. Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
+  (7de2983), built and published. 13:37 her (monitor shots of the preview): her shot of
+  X:614 Y:544 has the right mix for Icefield and Tundra (connected shapes, much white); one zoom out still ok (a bit
+  crowded); fully out the big patch in the middle is bad ("spilled coffee"). The maze (diagonal branching strips) is
+  from no shot of hers: never. Detail changes by zoom in steps (about 4 in game); ours keep one size, so tiny far,
+  big and blurry close. Fertile in that shot: patches should be bigger and dimmer. Shapes start in the Icefield and
+  end at the Tundra's border, nothing crowded added inside. Ruins (forts, strongholds, castle) are their own kind of
+  area: straight edges, ragged only at the farthest zoom; she sends zoom steps for each. The monitor shows more map:
+  the ground stays a quiet texture, mountains, lakes, mills, cities must read. WAIT for her shots per level; touch
+  nothing (Fertile included) until she says. Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
   ground of its zone (Icefield 218,222,238; Tundra 184,191,214; on the border in between, 209,214,235), the rock darkens
   with it (darkest Icefield 90,97,128, Tundra 64,69,103), soft skirt into the ground. Ours (preview): one colouring per
   picture, no zone tint; 8x8 carries Tundra snow 184,192,214 everywhere; 4x4 far too dark (brightest 90,94,110); hard edges. Next: other zones, middle/far, fades. Not on the site.
