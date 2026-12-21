@@ -27,8 +27,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 ## Now: drawn ground
 - 21 Dec 05:00 her: draw the ground as the game does, a flat colour and shape layers, clean, matching the game; keep the
   map's speed work. Way chosen: vector shapes (tools/images/ground/draw_shapes.py, render_shapes.py), sharp at every
-  zoom, one set of shapes coloured per zone. Icefield close up: snow 217,219,240 (1,186 flat patches, video frames 30,
-  32, 36, 37), shade 198,204,226 (1,796 patches); her 05:05 "seems good". Next: other zones, middle/far, fades. Not on the site.
+  zoom, one set of shapes coloured per zone. Icefield close up (her PNG shots 21 Dec, screenshots branch map/2026-12-21-icefield-x258-y69, same in all five):
+  snow 216,220,240, shade 199,205,227; zoomed out two more tones show, 203,208,230 and 213,217,238. Next: other zones, middle/far, fades. Not on the site.
   Her 20 Dec shots and videos are lost; ground-texture.jpg (10 Dec) is a Gemini picture, not the game's.
 - 20 Dec 07:25: castle approved (her 07:10): approved size zoomed in, old size zoomed out; commit 6f3679c0 on preview, not pushed. Castle ground: solid diamond 594-605 from her two castle shots (castle_square.py), crystals and cores kept; shown, waits on her.
 - 20 Dec 06:40: on the preview: ground in layers (map-ground.ts groundMarkup): base colours fading between areas, shade patches from her shots (make_layers.py, quilt.py, make_site_layers.py), near=middle texture, far from her Icefield video. Middle zoom shows a block grid (too little clean source); she judges on the map.
