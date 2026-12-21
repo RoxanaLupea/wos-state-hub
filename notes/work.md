@@ -37,7 +37,11 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   one 159,167,194; never darker than the dark tone. 10:13 her: don't draw yet. 10:16 her: draw and show each layer. Zoom of her Tundra shots: shot 2 about 206 px a tile (buildings), 3-9 about
   8.3, 7.8, 6.8, 6.5, 4.9, 4.2, 3.1 (minimap frame); big jump between 2 and 3. Drawn (draw_shapes.py args): layer 1
   period 48 cells 12 blot 3.2 bump 1.1/.35 cover .27; layer 2: 360 1.2 32 11 .35 .40; layer 3: 960 .5 75 25 .35 .40;
-  layer 4: 1200 .3 150 50 .35 .40, soft edges. Shown 10:30, waits on her. Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
+  (noise layers rejected 10:23: generic shapes, blur.) Now traced from her shots (trace_layer.py,
+  show_traced.py): Tundra layers 1 (shot 2), 2 and 3 (shot 3, the fade rebuilt matches), 3 (shot 4), 4 (shot 6), 5
+  (shot 8); covered ground filled and outlined pink. Shot 9 (far) is several layers fading at once plus the zone slide:
+  not traced yet. Icefield zoom steps saved (map/2026-12-21-icefield-x222-y130-zoom-steps), her 10:27: Tundra first
+  until right, then the Icefield the same way, game and ours side by side. Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
   ground of its zone (Icefield 218,222,238; Tundra 184,191,214; on the border in between, 209,214,235), the rock darkens
   with it (darkest Icefield 90,97,128, Tundra 64,69,103), soft skirt into the ground. Ours (preview): one colouring per
   picture, no zone tint; 8x8 carries Tundra snow 184,192,214 everywhere; 4x4 far too dark (brightest 90,94,110); hard edges. Next: other zones, middle/far, fades. Not on the site.
