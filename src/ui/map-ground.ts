@@ -15,7 +15,9 @@ const PATTERN: Record<Level, { pxPerTile: number; size: number }> = { near: { px
 const SMUDGE = { pxPerTile: 24, size: 768 };
 // The smudges' sizes by zoom (times the picture's) and how strong: as before up to layer 5; zoomed out (layers 5 and 6)
 // two bigger sizes together, as she approved them on the whole state (her, 21 Dec 13:50: only that zoom so far).
-const SMUDGE_STEPS = [{ times: 1, opacity: 1 }, { times: 4, opacity: 0.8 }, { times: 11, opacity: 0.6 }];
+// Step 2 (layer 4): one size about 40 tiles across, a few on the screen, as in her Fertile step 4 (21 Dec 16:32: "too
+// crowded, not the right size, not looking like the reference").
+const SMUDGE_STEPS = [{ times: 1, opacity: 1 }, { times: 4, opacity: 0.8 }, { times: 11, opacity: 0.6 }, { times: 9, opacity: 0.7 }];
 const SIDE = 1200;
 // Where the map swaps versions, in map units a screen pixel: middle once a tile is under 40 pixels, far under 10.
 export const GROUND_MIDDLE_ABOVE = TILE_WIDTH / 40;
