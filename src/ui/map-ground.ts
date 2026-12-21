@@ -87,9 +87,11 @@ const GROUND = new LayeredGround([
   new GroundLayer('map/ground/layers/layer-1.svg', null),
   new GroundLayer('map/ground/layers/layer-2.svg', [tileOf(30), tileOf(20)]),
   new GroundLayer('map/ground/layers/layer-3.svg', [tileOf(8.6), tileOf(7.6)]),
-  // the farthest layer until her far shots teach the game's far layers (her, 21 Dec 12:08: one continuous pattern from the
-  // edges to the centre, the same detail everywhere, only the colours by zone)
   new GroundLayer('map/ground/layers/layer-4.svg', [tileOf(7.1), tileOf(6.5)]),
+  // Far out the game's shapes are bigger and wider (her, 21 Dec 12:17): the same shapes as layer 3, 2.5 and 5 times as
+  // big, until her far shots teach the game's own far layers
+  new GroundLayer('map/ground/layers/layer-5.svg', [tileOf(5.4), tileOf(4.4)]),
+  new GroundLayer('map/ground/layers/layer-6.svg', [tileOf(3.6), tileOf(2.6)]),
 ], [
   new GroundZone('icefield', 'rgb(216,220,240)', 'rgb(199,205,227)'),
   new GroundZone('tundra', 'rgb(181,189,214)', 'rgb(144,153,182)'),
