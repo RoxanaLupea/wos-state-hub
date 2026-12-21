@@ -20,7 +20,7 @@ import { type MapObject, type Picture, type State, type Tile, type LakeOption, T
 const OPENING_TILE_PIXELS = 76;
 import { imageUrl } from './event-icon.ts';
 import { MountainPicture } from './mountain-pictures.ts';
-import { groundMarkup, GROUND_MIDDLE_ABOVE, GROUND_FAR_ABOVE } from './map-ground.ts';
+import { groundMarkup, GROUND_MIDDLE_ABOVE, GROUND_FAR_ABOVE, GROUND_FADES } from './map-ground.ts';
 import { type Corner, readLakeCorners, addLakeCorners, removeLakeCorners } from '../data/lake-corners.ts';
 import { readLakePieces, saveLakePieces, removeLakePiece } from '../data/lake-pieces.ts';
 import { type PlacedElement, type MapSelection, shareMapSelections, watchMapElements, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt, setMapElementsLocked, askToUnlock, lockShape, unlockShape, setShapeLocked, importMapItems } from '../data/map-elements.ts';
@@ -2376,7 +2376,7 @@ export function hiveMapPage(cities: MapCity[] | null, ourTag: string, colourOf: 
   // Closer than the opening zoom the territory loses its tint (her, 16 Dec 15:17): a little past it, so the opening
   // view itself keeps it.
   const veryClose = (TILE_WIDTH / OPENING_TILE_PIXELS) * 0.97;
-  const map = `<svg class="hm-map" data-fill="yes" data-remember-view="yes" data-wheel="scroll" data-close-below="${CLOSE_BELOW}" data-very-close-below="${veryClose.toFixed(5)}" data-very-far-above="${(TILE_WIDTH / 8).toFixed(5)}" data-steps="fort-ruins-gone:${FORT_RUINS_GONE.toFixed(4)},castle-zone-gone:${CASTLE_RUINS_GONE.toFixed(4)},castles-gone:${CASTLES_GONE.toFixed(5)},resources-gone:${RESOURCES_GONE.toFixed(5)},resources-light:${RESOURCES_LIGHT.toFixed(5)},names-gone:${NAMES_GONE.toFixed(5)},ground-middle:${GROUND_MIDDLE_ABOVE.toFixed(5)},ground-far:${GROUND_FAR_ABOVE.toFixed(5)}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
+  const map = `<svg class="hm-map" data-fill="yes" data-remember-view="yes" data-wheel="scroll" data-close-below="${CLOSE_BELOW}" data-very-close-below="${veryClose.toFixed(5)}" data-very-far-above="${(TILE_WIDTH / 8).toFixed(5)}" data-steps="fort-ruins-gone:${FORT_RUINS_GONE.toFixed(4)},castle-zone-gone:${CASTLE_RUINS_GONE.toFixed(4)},castles-gone:${CASTLES_GONE.toFixed(5)},resources-gone:${RESOURCES_GONE.toFixed(5)},resources-light:${RESOURCES_LIGHT.toFixed(5)},names-gone:${NAMES_GONE.toFixed(5)},ground-middle:${GROUND_MIDDLE_ABOVE.toFixed(5)},ground-far:${GROUND_FAR_ABOVE.toFixed(5)}" data-fades="${GROUND_FADES}" data-pan-key="${escapeForPage(mapKey)}" data-most-zoom="150" data-base-view="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}"` +
     ` viewBox="${BASE.x} ${BASE.y} ${BASE.width} ${BASE.height}" role="img" aria-label="State map">` +
     // Her ice field (15 Dec 15:02) over the whole state, about the game's size: one copy about 10 tiles across. Her
     // picture's edges did not join, so ice-field.webp is her picture blended with itself shifted by half (edges from its

@@ -134,6 +134,17 @@ function closeness(map: SVGSVGElement, view: View): void {
     const [name, above] = step.split(':');
     map.classList.toggle(name, perPixel > Number(above));
   }
+  // And any fades it names (data-fades="name:start:full,..." in map units a screen pixel): --name goes from 0 where the
+  // fade starts to 1 where it is full, in steps of 5% (each change restyles what uses it); the class name-on is set
+  // once it has started and name-full once it is full (the Hive map's ground layers, 21 Dec).
+  if (map.dataset.fades) for (const fade of map.dataset.fades.split(',')) {
+    const [name, start, full] = fade.split(':');
+    const t = Math.min(1, Math.max(0, Math.log(perPixel / Number(start)) / Math.log(Number(full) / Number(start))));
+    const value = String(Math.round(t * 20) / 20);
+    if (map.style.getPropertyValue(`--${name}`) !== value) map.style.setProperty(`--${name}`, value);
+    map.classList.toggle(`${name}-on`, t > 0);
+    map.classList.toggle(`${name}-full`, t >= 1);
+  }
   // Whoever shows where the map is (the Hive map's bar) hears that it moved.
   map.dispatchEvent(new Event('mapview'));
 }
