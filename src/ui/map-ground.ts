@@ -13,8 +13,8 @@ type Level = 'near' | 'middle' | 'far';
 // The patterns' sizes: the pictures' pixels a tile, as made, and their size in pixels.
 const PATTERN: Record<Level, { pxPerTile: number; size: number }> = { near: { pxPerTile: 24, size: 2176 }, middle: { pxPerTile: 24, size: 2176 }, far: { pxPerTile: 4, size: 1360 } };
 const SMUDGE = { pxPerTile: 24, size: 768 };
-// The smudges' sizes by zoom (times the picture's) and how strong: close (with layers 1 and 2), middle (layers 3 and 4,
-// her Fertile step 2: about 19 tiles across), far (layers 5 and 6, her steps 5 and 6: about 50 tiles, faint).
+// The smudges' sizes by zoom (times the picture's) and how strong: as before up to layer 5; zoomed out (layers 5 and 6)
+// two bigger sizes together, as she approved them on the whole state (her, 21 Dec 13:50: only that zoom so far).
 const SMUDGE_STEPS = [{ times: 1, opacity: 1 }, { times: 4, opacity: 0.8 }, { times: 11, opacity: 0.6 }];
 const SIDE = 1200;
 // Where the map swaps versions, in map units a screen pixel: middle once a tile is under 40 pixels, far under 10.
@@ -120,8 +120,8 @@ export function groundMarkup(grid: string, box: { x: number; y: number; width: n
     }
     body += `<g class="hm-ground hm-ground-${level}" pointer-events="none">${layer}</g>`;
   }
-  // Fertile Land's reddish smudges on top of the layers, in three sizes swapped with the layers as the map zooms out:
-  // bigger, fewer and dimmer the farther out, as in her Fertile shots (21 Dec, X:691 Y:685: on her screen they stay
+  // Fertile Land's reddish smudges on top of the layers, swapped with the layers as the map zooms out: bigger, fewer
+  // and dimmer when zoomed out, as in her Fertile shots (21 Dec, X:691 Y:685: on her screen they stay
   // about the same size at every zoom) and as the Icefield's and Tundra's shapes do (her, 21 Dec 13:45).
   defs += `<mask id="hm-ground-smudge-where" maskUnits="userSpaceOnUse" ${area}>${onTiles('map/ground/weight-fertile-near', grid)}</mask>`;
   SMUDGE_STEPS.forEach((step, i) => {
