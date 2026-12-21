@@ -508,3 +508,5 @@ and Alliance requests as three cards on one page.
   tiles replaced). The map now reads map_shapes in pages (it got only the first 1000: 462 mountains). Every mountain shows
   with its picture. Cost: a jump on the map about 0.7 s more at 4x slowed CPU (open 17 s, worst task 6 s at 4x).
   The old line "Mountains not imported; she handles them" (19 Dec) had no words of hers behind it.
+
+- 21 Dec 20:40: step 1 (fully out) accepted by her ("this will be it"): layer-5 Tundra rebuilt (tools/images/ground/tundra), Fertile far smudges round the castle (smudge-fertile-far). Committed on the preview branch locally (7262ac9), not pushed: asked her preview yes. Now step 2 (layer 4 alone, editor tile 2.12 css px).
