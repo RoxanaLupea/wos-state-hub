@@ -13,18 +13,18 @@ type Level = 'near' | 'middle' | 'far';
 // The patterns' sizes: the pictures' pixels a tile, as made, and their size in pixels.
 const PATTERN: Record<Level, { pxPerTile: number; size: number }> = { near: { pxPerTile: 24, size: 2176 }, middle: { pxPerTile: 24, size: 2176 }, far: { pxPerTile: 4, size: 1360 } };
 const SMUDGE = { pxPerTile: 24, size: 768 };
-// Fertile Land's smudges in the game's four stages (her Fertile shots, 21 Dec, X:691 Y:685, 01 close to 06 far; her
-// 17:18 "fix it"): picture, size (times the picture's, 4.4-tile smudges) and strength. Each comes in with a layer and
-// fades out as the next stage comes in (hive-map.css .hm-smudge-N).
-//   1 close (shot 01): small crisp reddish streaks, half a tile, the strongest
-//   2 middle (shot 02): small soft smudges, about 12 tiles, many, faint
-//   3 step 2 (shots 03-04): bigger soft smudges, about 30 tiles, few, medium
-//   4 zoomed out (shot 05): the big ones very faint; gone by the farthest layer (shot 06)
+// Fertile Land's smudges in the game's four stages, one to a layer as the Icefield's and Tundra's shapes (her Fertile
+// shots 21 Dec, X:691 Y:685, 01 close to 06 far; her 17:24). Sizes kept as they look on her screen in each shot, at our
+// layer's zoom; how many on a screen as there; strength by eye (hive-map.css). Picture, size (times its 32-tile square).
+//   1 layer 1 (shot 01): a few small crisp reddish streaks, the strongest
+//   2 layer 2-3 (shot 02): small soft smudges, faint
+//   3 layer 4 (shots 03-04): bigger soft smudges, few, medium
+//   4 layer 5 (shot 05): the big ones very faint; none by layer 6 (shot 06)
 const SMUDGE_STEPS = [
-  { file: 'smudge-fertile-crisp', times: 0.12 },
-  { file: 'smudge-fertile-near', times: 2.7 },
+  { file: 'smudge-fertile-specks', times: 0.35 },
+  { file: 'smudge-fertile-few', times: 1.3 },
   { file: 'smudge-fertile-few', times: 7 },
-  { file: 'smudge-fertile-few', times: 11 },
+  { file: 'smudge-fertile-few', times: 10 },
 ];
 const SIDE = 1200;
 // Where the map swaps versions, in map units a screen pixel: middle once a tile is under 40 pixels, far under 10.
