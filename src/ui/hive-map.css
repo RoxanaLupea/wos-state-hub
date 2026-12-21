@@ -129,6 +129,12 @@
 /* The castle's ruin ground goes with its red zone once the castle is as big as its ruins, Fertile Land under it
    (her, 21 Dec 13:40: "i shouldn't see the ruin ground under the castle at this zoom"). */
 .hm-map.castle-zone-gone .hm-gz-grey { display: none; }
+/* Fertile Land's smudges by zoom, swapped as the layers are: the middle size comes in with layer 3, the far with layer 5. */
+.hm-smudge-2, .hm-smudge-3 { display: none; }
+.hm-map.gl-3-on .hm-smudge-2 { display: inline; opacity: calc(0.8 * var(--gl-3, 0)); }
+.hm-map.gl-3-full .hm-smudge-1 { display: none; }
+.hm-map.gl-5-on .hm-smudge-3 { display: inline; opacity: calc(0.6 * var(--gl-5, 0)); }
+.hm-map.gl-5-full .hm-smudge-2 { display: none; }
 /* The ground's near and far versions (map-ground.ts), swapped by zoom as in the game. */
 .hm-ground-middle, .hm-ground-far, .hm-map.ground-middle .hm-ground-near, .hm-map.ground-far .hm-ground-middle { display: none; }
 .hm-map.ground-middle .hm-ground-middle { display: inline; }

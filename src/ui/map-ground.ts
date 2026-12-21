@@ -13,6 +13,9 @@ type Level = 'near' | 'middle' | 'far';
 // The patterns' sizes: the pictures' pixels a tile, as made, and their size in pixels.
 const PATTERN: Record<Level, { pxPerTile: number; size: number }> = { near: { pxPerTile: 24, size: 2176 }, middle: { pxPerTile: 24, size: 2176 }, far: { pxPerTile: 4, size: 1360 } };
 const SMUDGE = { pxPerTile: 24, size: 768 };
+// The smudges' sizes by zoom (times the picture's) and how strong: close (with layers 1 and 2), middle (layers 3 and 4,
+// her Fertile step 2: about 19 tiles across), far (layers 5 and 6, her steps 5 and 6: about 50 tiles, faint).
+const SMUDGE_STEPS = [{ times: 1, opacity: 1 }, { times: 4, opacity: 0.8 }, { times: 11, opacity: 0.6 }];
 const SIDE = 1200;
 // Where the map swaps versions, in map units a screen pixel: middle once a tile is under 40 pixels, far under 10.
 export const GROUND_MIDDLE_ABOVE = TILE_WIDTH / 40;
@@ -115,12 +118,16 @@ export function groundMarkup(grid: string, box: { x: number; y: number; width: n
         `<mask id="${id}-where" maskUnits="userSpaceOnUse" ${area}>${onTiles(`map/ground/weight-${kind}-${AREAS[level]}`, grid)}</mask>`;
       layer += `<rect ${area} fill="url(#${id})" mask="url(#${id}-where)"/>`;
     }
-    if (level === 'near') defs += pattern('hm-ground-smudge', 'map/ground/smudge-fertile-near', SMUDGE.pxPerTile, SMUDGE.size) +
-      `<mask id="hm-ground-smudge-where" maskUnits="userSpaceOnUse" ${area}>${onTiles('map/ground/weight-fertile-near', grid)}</mask>`;
     body += `<g class="hm-ground hm-ground-${level}" pointer-events="none">${layer}</g>`;
-    // Fertile Land's reddish smudges stay on top of the layers, as before
-    if (level !== 'far') smudges += `<g class="hm-ground hm-ground-${level}" pointer-events="none"><rect ${area} fill="url(#hm-ground-smudge)" mask="url(#hm-ground-smudge-where)"/></g>`;
   }
+  // Fertile Land's reddish smudges on top of the layers, in three sizes swapped with the layers as the map zooms out:
+  // bigger, fewer and dimmer the farther out, as in her Fertile shots (21 Dec, X:691 Y:685: on her screen they stay
+  // about the same size at every zoom) and as the Icefield's and Tundra's shapes do (her, 21 Dec 13:45).
+  defs += `<mask id="hm-ground-smudge-where" maskUnits="userSpaceOnUse" ${area}>${onTiles('map/ground/weight-fertile-near', grid)}</mask>`;
+  SMUDGE_STEPS.forEach((step, i) => {
+    defs += pattern(`hm-ground-smudge-${i + 1}`, 'map/ground/smudge-fertile-near', SMUDGE.pxPerTile / step.times, SMUDGE.size);
+    smudges += `<g class="hm-smudge hm-smudge-${i + 1}" pointer-events="none" opacity="${step.opacity}"><rect ${area} fill="url(#hm-ground-smudge-${i + 1})" mask="url(#hm-ground-smudge-where)"/></g>`;
+  });
   const layered = GROUND.markup(grid, area);
   return `<defs>${defs}${layered.defs}</defs>` + body + layered.body + smudges;
 }
