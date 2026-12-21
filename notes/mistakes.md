@@ -287,3 +287,4 @@ Mistakes: 50
 - 21 Dec 11:03: showed an Icefield game shot next to our Tundra-coloured layer as if the same thing (different zone, colours); compare only same zone, same zoom (her, 11:04).
 - 21 Dec 12:17 (her): kept the Tundra's shapes and built the Icefield around them, so a straight seam shows at the Tundra's square; zone corners show as squares/diamonds; far zooms too many small shapes (layer 4 shown far out), repeated splashes.
 - 21 Dec 12:57: asked her for in-between zoom shots she had already sent (Tundra x360 step 2 is that zoom); check saved shots before asking.
+- 21 Dec 13:04: told her a layer was missing; it was my close castle picture shot farther out than hers (zoom guessed from the Ruins edge), so our patches looked small. Talked in zoom numbers she couldn't follow.
