@@ -51,7 +51,10 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   whole Tundra. Icefield steps (x222 y130): 2, 4, 6, 8, 10 one layer alone; 3, 5, 7, 9 fades; zooms 8.3, 8.0, 7.5, 6.7,
   6.5, 4.9, 4.3, 3.2, 2.1 px a tile (minimap), like the Tundra steps. Layers 2-6 quilted on the tile grid (seamless
   ring): big shapes break into small pieces, because a patch on the tile grid can be at most ~60 tiles inside one shot.
-  Next: quilt on the screen view (game angle) with patches bigger than the shapes; needs more shots of each layer. Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
+  Then quilt_screen.py (screen view, 640 px pieces): big shapes kept. On branch tundra-ground (publishes nothing):
+  map-ground.ts ZoneGround/GroundLayer, Tundra layers 1-6 (public/images/map/ground/tundra), fades by zoom
+  (map-pan-zoom data-fades, her phone pixels a tile: 2 at 30-20 (a guess), 3 at 8.6-7.6, 4 at 7.1-6.5, 5 at 5.4-4.4,
+  6 at 3.6-2.6). Pairs from our map shown 11:2x; preview or live not asked yet. Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
   ground of its zone (Icefield 218,222,238; Tundra 184,191,214; on the border in between, 209,214,235), the rock darkens
   with it (darkest Icefield 90,97,128, Tundra 64,69,103), soft skirt into the ground. Ours (preview): one colouring per
   picture, no zone tint; 8x8 carries Tundra snow 184,192,214 everywhere; 4x4 far too dark (brightest 90,94,110); hard edges. Next: other zones, middle/far, fades. Not on the site.
