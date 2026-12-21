@@ -284,3 +284,4 @@ Mistakes: 50
 - 21 Dec 04:55: called her 10 Dec ground-texture.jpg "the game's own tile"; it is a Gemini picture (crops.md said where it came from). Her 20 Dec ground shots and videos were never saved in the repo and are gone.
 - 21 Dec 10:10: said the game has two ground drawings (close and far); her shots show at least three layers with fades between (her, 10:12).
 - 21 Dec 10:20: drew the four layers in Tundra and skipped the Icefield she was working on; shapes from noise instead of the game's contours (no detail); layer 2 drawn alone though her shot 3 is two layers fading; far layer blurred, but the game's far look is layers overlapping in several colours, never blur (her, 10:23).
+- 21 Dec 11:03: showed an Icefield game shot next to our Tundra-coloured layer as if the same thing (different zone, colours); compare only same zone, same zoom (her, 11:04).
