@@ -287,7 +287,13 @@
 /* Alliance resources: pictures only, a tap goes to the tile under them (her, 19 Dec 00:07). */
 .hm-resources { pointer-events: none; }
 /* Drawn once (her, 19 Dec 00:45): what is not shown at a zoom is hidden, never drawn again. */
-.hm-map.resources-gone .hm-resources, .hm-map.castles-gone .hm-lake-sharp { display: none; }
+.hm-map.castles-gone .hm-lake-sharp { display: none; }
+/* What she ticks under the mountain button goes when zoomed out, where the resources went before (her, 21 Dec 14:51). */
+.hm-map.resources-gone.hide-far-resources .hm-resources, .hm-map.resources-gone.hide-far-lakes .hm-obstacles,
+.hm-map.resources-gone.hide-far-mountains .hm-mountains { display: none; }
+.hm-hide-far { margin-right: 1.25rem; }
+.hm-hide-far-list { flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 0.625rem 0.75rem; }
+.hm-hide-far-list .filter-check + .filter-check { margin-left: 0; }
 /* The resources' squares: sharp ones up close, light ones farther out. */
 .hm-map.resources-light .hm-squares-sharp, .hm-map:not(.resources-light) .hm-squares-light { display: none; }
 /* The X and Y boxes at the bottom of the map, as the game's coordinates (her, 16 Dec 14:07): a small dark bar in the
@@ -378,7 +384,7 @@
 .hm-import-list { position: absolute; top: calc(100% + 0.375rem); right: 0; z-index: 30; display: flex; flex-wrap: wrap; gap: 0.25rem; width: max-content;
   max-width: 16rem; padding: 0.375rem; border-radius: 0.5rem; background: #1A1F2E; box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.45); }
 /* Territory and Squares as icons, then a gap before the shortcuts and full screen (her, 18 Dec 23:18). */
-.hm-looks { display: flex; gap: 0.125rem; margin-right: 1.25rem; }
+.hm-looks { display: flex; gap: 0.125rem; margin-right: 0.25rem; }
 .hm-strip-button.hm-look { color: var(--text-faint); }
 .hm-strip-button.hm-look.open { color: #1E2233; background: rgba(190, 160, 240, 0.85); border-radius: 0.375rem; }
 /* The lakes' count and Find next, with Water picked. */
