@@ -58,7 +58,12 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   the Icefield the same way. Done on tundra-ground: the layers grown over the whole state around the kept Tundra
   (quilt_screen.py KEEP=), files public/images/map/ground/layers (white shapes, a mask), map-ground.ts LayeredGround +
   GroundZone (Icefield 216,220,240 / 199,205,227; Tundra 181,189,214 / 144,153,182), Fertile and grey keep the old
-  ground. Our flat map shows the state's edge at X:222 Y:130 step 2 where the game does not (to look into). Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
+  ground. Our flat map shows the state's edge at X:222 Y:130 step 2 where the game does not (to look into). 11:58 her: one complete
+  picture for the whole state, zones differ only in colour; 14 and 16 wrong (Tundra flat, shapes too few and geometric,
+  mismatched at the border). Done: layers 5 and 6 rebuilt as one picture (no kept Tundra), outlines from 4x with rounded
+  corners and small islands kept (12:00 her: far shapes too geometric); zone colours from make_zone_weights.py (game
+  squares, ~90-tile slide measured on her border shots 4 and 5). Open: the game's far view has several tones (layers
+  overlapping), ours two; our far shots show more ground than hers (minimap zoom reading may be off far out). Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
   ground of its zone (Icefield 218,222,238; Tundra 184,191,214; on the border in between, 209,214,235), the rock darkens
   with it (darkest Icefield 90,97,128, Tundra 64,69,103), soft skirt into the ground. Ours (preview): one colouring per
   picture, no zone tint; 8x8 carries Tundra snow 184,192,214 everywhere; 4x4 far too dark (brightest 90,94,110); hard edges. Next: other zones, middle/far, fades. Not on the site.
