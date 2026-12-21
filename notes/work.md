@@ -94,7 +94,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   only 199,205,227). 14:10 her: right at that zoom; on the preview (e8cefb7). Next: the zoom in (layer 4, ~2.1 px a
   tile on her monitor) and the fade 4 to 5 (~1.8): shots sent, waits on her. 15:40 her (corrected): a mountain button (top bar, after Territory and
   Squares) with a tick list Mountains / Lakes / Resources; by default all go at RESOURCES_GONE, ticked ones stay;
-  nothing ticked at start; per browser (hiveShowWhenFar). Built and on the preview. Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
+  nothing ticked at start; per browser (hiveShowWhenFar). Built and on the preview. Fertile smudges in her shots (X:691 Y:685, 01 close
+  to 06 far), 4 stages: 01 small crisp reddish streaks, strongest; 02 small soft blobs, many, faint; 03-04 bigger soft
+  blobs (about twice 02 on screen), few, medium; 05 very faint; 06 almost none. Step 2 is near shot 04. Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
   ground of its zone (Icefield 218,222,238; Tundra 184,191,214; on the border in between, 209,214,235), the rock darkens
   with it (darkest Icefield 90,97,128, Tundra 64,69,103), soft skirt into the ground. Ours (preview): one colouring per
   picture, no zone tint; 8x8 carries Tundra snow 184,192,214 everywhere; 4x4 far too dark (brightest 90,94,110); hard edges. Next: other zones, middle/far, fades. Not on the site.
