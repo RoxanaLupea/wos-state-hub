@@ -292,3 +292,4 @@ Mistakes: 50
 - 21 Dec 13:48: told her the castle's ruin ground was gone at the whole-state zoom without looking at my own picture: it was still there (the castle-zone step comes later). Look before saying.
 - 21 Dec 13:50: changed Fertile smudges at middle zooms too and showed her pairs from other zooms; only the zoomed-out view was under review. One zoom at a time.
 - 21 Dec 14:00: replaced the approved whole-state thinning with a new method she had not seen ('much worse'); reverted to the approved version. Show a trial first, keep the approved one in place.
+- 21 Dec 14:08: blamed the border length for the fog; she found the real cause: the Icefield dark spots landed on in-between colours (two layers half faded). Measure the colours first.
