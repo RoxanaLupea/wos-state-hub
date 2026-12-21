@@ -115,9 +115,13 @@ export function shownViewOf(map: SVGSVGElement): View | null {
 function closeness(map: SVGSVGElement, view: View): void {
   // The map's width read once, before anything is written: a read after a write makes the browser restyle the whole map
   // first (19 Dec: most of the time spent zooming the Hive map).
-  const width = map.clientWidth;
+  const width = map.clientWidth, height = map.clientHeight;
   if (!width) { map.dispatchEvent(new Event('mapview')); return; }
   const perPixel = view.width / width;
+  // How far zoomed in: 1 fully zoomed out on any screen, 2 at twice that (the widest view kept() allows over this view).
+  const base = baseOf(map);
+  const widest = base ? (map.dataset.fill && height ? Math.max(base.width, base.height / (height / width)) : base.width) : view.width;
+  const zoom = widest / view.width;
   // How many of the map's units one screen pixel is, so its labels can keep their size on the screen at any zoom. Set
   // in steps of 3%, and only when it changes: each change restyles every label (the step is too small to see).
   const unit = String(Math.exp(Math.round(Math.log(perPixel) / 0.03) * 0.03));
@@ -134,12 +138,15 @@ function closeness(map: SVGSVGElement, view: View): void {
     const [name, above] = step.split(':');
     map.classList.toggle(name, perPixel > Number(above));
   }
-  // And any fades it names (data-fades="name:start:full,..." in map units a screen pixel): --name goes from 0 where the
+  // And any fades it names (data-fades="name:start:full,...", in map units a screen pixel or zoom levels): --name goes from 0 where the
   // fade starts to 1 where it is full, in steps of 5% (each change restyles what uses it); the class name-on is set
   // once it has started and name-full once it is full (the Hive map's ground layers, 21 Dec).
+  // data-fades-by="zoom": the fades' points are zoom levels (1 fully zoomed out), the same steps on every screen (her,
+  // 21 Dec 17:49: "it should depend on the zoom level of course"); otherwise map units a screen pixel.
+  const measure = map.dataset.fadesBy === 'zoom' ? zoom : perPixel;
   if (map.dataset.fades) for (const fade of map.dataset.fades.split(',')) {
     const [name, start, full] = fade.split(':');
-    const t = Math.min(1, Math.max(0, Math.log(perPixel / Number(start)) / Math.log(Number(full) / Number(start))));
+    const t = Math.min(1, Math.max(0, Math.log(measure / Number(start)) / Math.log(Number(full) / Number(start))));
     const value = String(Math.round(t * 20) / 20);
     if (map.style.getPropertyValue(`--${name}`) !== value) map.style.setProperty(`--${name}`, value);
     map.classList.toggle(`${name}-on`, t > 0);
@@ -176,8 +183,18 @@ export function forgetMapView(key: string): void {
 }
 
 // Puts each map back where the person left it after the page is drawn again.
+// A map whose steps go by zoom level (data-fades-by="zoom") counts again when its box changes size, as on going full
+// screen: how far zoomed out it can be depends on its shape.
+const watchedSizes = new WeakSet<SVGSVGElement>();
+const sizeWatcher = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(entries => {
+  for (const entry of entries) {
+    const map = entry.target as SVGSVGElement, drawn = drawnViews.get(map);
+    if (drawn && map.isConnected) closeness(map, drawn);
+  }
+});
 export function applyMapViews(): void {
   for (const map of Array.from(document.querySelectorAll<SVGSVGElement>('svg[data-pan-key]'))) {
+    if (map.dataset.fadesBy === 'zoom' && sizeWatcher && !watchedSizes.has(map)) { watchedSizes.add(map); sizeWatcher.observe(map); }
     const base = baseOf(map);
     const key = map.dataset.panKey ?? '';
     const close = (map.dataset.rememberView && !views.has(key) ? remembered(key) : null) ?? closeViews.get(key);

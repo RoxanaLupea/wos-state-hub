@@ -94,20 +94,25 @@ class LayeredGround {
 // screen pixels at 2.8125 of its own pixels each; the map counts screen pixels).
 const PHONE_SCALE = 2.8125;
 const tileOf = (phonePixels: number) => TILE_WIDTH / (phonePixels / PHONE_SCALE);
+// The layers change by zoom level, 1 fully zoomed out, the same on every screen (her, 21 Dec 17:49). Each layer's zoom
+// is where it was on her monitor in the full-screen editor, where fully zoomed out is 0.8665 map units a pixel (step 1,
+// as she approved it at 14:10).
+const FULL_OUT_ON_HER_MONITOR = 0.8665;
+const zoomOf = (phonePixels: number) => FULL_OUT_ON_HER_MONITOR / tileOf(phonePixels);
 // Each fade where her shots catch it (21 Dec: Tundra X:360 Y:360 and Icefield X:222 Y:130 zoom steps, zooms read on
 // the minimap). Close to the next layer: not seen in her shots yet (a guess, 30 to 20 pixels a tile).
 // Zones (her PNG shots 21 Dec): Icefield and Tundra; Fertile Land and the grey area keep their old ground until shot.
 const GROUND = new LayeredGround([
   new GroundLayer('map/ground/layers/layer-1.svg', null),
-  new GroundLayer('map/ground/layers/layer-2.svg', [tileOf(30), tileOf(20)]),
-  new GroundLayer('map/ground/layers/layer-3.svg', [tileOf(8.6), tileOf(7.6)]),
-  new GroundLayer('map/ground/layers/layer-4.svg', [tileOf(7.1), tileOf(6.5)]),
+  new GroundLayer('map/ground/layers/layer-2.svg', [zoomOf(30), zoomOf(20)]),
+  new GroundLayer('map/ground/layers/layer-3.svg', [zoomOf(8.6), zoomOf(7.6)]),
+  new GroundLayer('map/ground/layers/layer-4.svg', [zoomOf(7.1), zoomOf(6.5)]),
   // Far out the game's shapes are bigger and wider (her, 21 Dec 12:17): the same shapes as layer 3, 2.5 and 5 times as
   // big, until her far shots teach the game's own far layers
   // full by the whole-state view (a tile about 4.6 of her phone's pixels), so every dark spot there is the zone's own dark
   // colour, never a mix of two layers between dark and snow (her, 21 Dec 14:08)
-  new GroundLayer('map/ground/layers/layer-5.svg', [tileOf(5.4), tileOf(4.8)]),
-  new GroundLayer('map/ground/layers/layer-6.svg', [tileOf(3.6), tileOf(2.6)]),
+  new GroundLayer('map/ground/layers/layer-5.svg', [zoomOf(5.4), zoomOf(4.8)]),
+  new GroundLayer('map/ground/layers/layer-6.svg', [zoomOf(3.6), zoomOf(2.6)]),
 ], [
   new GroundZone('icefield', 'rgb(216,220,240)', 'rgb(199,205,227)'),
   new GroundZone('tundra', 'rgb(181,189,214)', 'rgb(144,153,182)'),
