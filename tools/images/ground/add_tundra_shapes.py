@@ -32,7 +32,9 @@ dark = draw(d)
 t = (np.arange(side) + 0.5) / SCALE
 reach = np.maximum(np.abs(t[None, :] - 600), np.abs(t[:, None] - 600))
 # islands of the source layer, scaled up: whole shapes without holes, about the size of this layer's patches
-src = draw(re.search(r' d="([^"]*)"', open(source).read()).group(1))
+source_data = re.search(r' d="([^"]*)"', open(source).read()).group(1)
+source_pieces = [np.array(re.findall(r'(-?[\d.]+) (-?[\d.]+)', piece), float) for piece in source_data.split('Z')]
+src = draw(source_data)
 n, labels, stats, _ = cv2.connectedComponentsWithStats(src.astype(np.uint8))
 islands = []
 for i in range(1, n):
@@ -43,8 +45,20 @@ for i in range(1, n):
     padded = np.pad(piece, 1); outside = (1 - padded).copy()
     cv2.floodFill(outside, None, (0, 0), 2)
     if ((outside == 1) & (padded == 0)).any(): continue                     # has a hole
-    big = cv2.resize(piece * 255, (int(w * times), int(h * times)), interpolation=cv2.INTER_LINEAR) > 127
-    islands.append(big)
+    # drawn again from its own outline at the new size, so its edges stay as fine as the game's (not a stretched picture)
+    x0, y0 = x / SCALE, y / SCALE
+    inside_box = [p for p in source_pieces if len(p) >= 3 and p[:, 0].min() >= x0 - 0.5 and p[:, 0].max() <= x0 + w / SCALE + 0.5
+                  and p[:, 1].min() >= y0 - 0.5 and p[:, 1].max() <= y0 + h / SCALE + 0.5]
+    W, H = int(w * times) + 2, int(h * times) + 2
+    surface = cairo.ImageSurface(cairo.FORMAT_A8, W, H)
+    pen = cairo.Context(surface); pen.scale(SCALE * times, SCALE * times); pen.translate(-x0, -y0); pen.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
+    for p in inside_box:
+        pen.move_to(*p[0])
+        for a, b in p[1:]: pen.line_to(a, b)
+        pen.close_path()
+    pen.fill(); surface.flush()
+    big = np.ndarray((H, surface.get_stride()), np.uint8, surface.get_data())[:, :W] > 127
+    if big.any(): islands.append(big)
 rng = np.random.default_rng(1458); rng.shuffle(islands)
 # where there is room: away from every dark shape, inside the Tundra, more often next to the Icefield
 room = cv2.distanceTransform((~dark).astype(np.uint8), cv2.DIST_L2, 5) / SCALE
