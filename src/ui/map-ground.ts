@@ -25,7 +25,7 @@ const SMUDGE_STEPS = [
   { file: 'smudge-fertile-specks', times: 0.35 },
   { file: 'smudge-fertile-spread', times: 1.1 },
   { file: 'smudge-fertile-spread', times: 6.5 },
-  { file: 'smudge-fertile-spread', times: 9.5 },
+  { file: 'smudge-fertile-far', times: 9.5 },
 ];
 const SIDE = 1200;
 // Where the map swaps versions, in map units a screen pixel: middle once a tile is under 40 pixels, far under 10.
@@ -33,9 +33,12 @@ export const GROUND_MIDDLE_ABOVE = TILE_WIDTH / 40;
 export const GROUND_FAR_ABOVE = TILE_WIDTH / 10;
 
 // One see-through pattern from a picture, repeating, at its true size on the map.
-function pattern(id: string, file: string, pxPerTile: number, size: number): string {
+function pattern(id: string, file: string, pxPerTile: number, size: number, centred = false): string {
   const w = (size / pxPerTile * TILE_WIDTH).toFixed(4);
-  return `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${w}" height="${w}"><image href="${imageUrl(file)}" width="${w}" height="${w}" preserveAspectRatio="none"/></pattern>`;
+  // centred: one of its squares sits on the state's middle (map units 0, -600), so what it holds lies evenly round the
+  // castle (her, 21 Dec 19:19: Fertile Land's smudges placed more balanced)
+  const at = centred ? ` x="${(-Number(w) / 2).toFixed(4)}" y="${(-SIDE / 2 - Number(w) / 2).toFixed(4)}"` : '';
+  return `<pattern id="${id}" patternUnits="userSpaceOnUse"${at} width="${w}" height="${w}"><image href="${imageUrl(file)}" width="${w}" height="${w}" preserveAspectRatio="none"/></pattern>`;
 }
 // A picture laid over the whole state's tiles (grid: the map's tile-to-map matrix).
 const onTiles = (file: string, grid: string, extra = '') =>
@@ -143,7 +146,7 @@ export function groundMarkup(grid: string, box: { x: number; y: number; width: n
   // about the same size at every zoom) and as the Icefield's and Tundra's shapes do (her, 21 Dec 13:45).
   defs += `<mask id="hm-ground-smudge-where" maskUnits="userSpaceOnUse" ${area}>${onTiles('map/ground/weight-fertile-near', grid)}</mask>`;
   SMUDGE_STEPS.forEach((step, i) => {
-    defs += pattern(`hm-ground-smudge-${i + 1}`, `map/ground/${step.file}`, SMUDGE.pxPerTile / step.times, SMUDGE.size);
+    defs += pattern(`hm-ground-smudge-${i + 1}`, `map/ground/${step.file}`, SMUDGE.pxPerTile / step.times, SMUDGE.size, i === SMUDGE_STEPS.length - 1);
     smudges += `<g class="hm-smudge hm-smudge-${i + 1}" pointer-events="none"><rect ${area} fill="url(#hm-ground-smudge-${i + 1})" mask="url(#hm-ground-smudge-where)"/></g>`;
   });
   const layered = GROUND.markup(grid, area);
