@@ -302,3 +302,5 @@ Mistakes: 50
 - 21 Dec 18:53: patched the step-1 Tundra again and again (pieces, crossing bits, textured wear) without understanding the problem; each change spoilt approved work. One understood solution, agreed first.
 
 - 21 Dec 19:23: said the rebuilt Tundra ring had no straight cuts; it had six (west of Fortress 1, by Stronghold 4, on the east side). Found by checking the outlines in code, not by looking.
+
+- 21 Dec 20:41: sent "step 2" shot at a zoom where layer 3 was on (layer 4 only fading in); step 2 (layer 4 alone) is editor tile 1.85. Checked the layer classes only after her feedback.
