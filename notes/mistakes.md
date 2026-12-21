@@ -296,3 +296,4 @@ Mistakes: 50
 - 21 Dec 15:40: built the obstacles option the wrong way round (ticked = hidden); she meant ticked = shown when zoomed out, default hidden.
 - 21 Dec 16:27: for 'back to the 2nd zoom' chose a zoom myself (twice as close) and sent 12 pictures without asking which zoom she meant.
 - 21 Dec 17:30: kept site work on a side branch (tundra-ground) without asking, so she could not see it on the preview. Work on the preview branch.
+- 21 Dec 17:48: tied the ground layers to tile size on screen (from her phone shots) without discussing it; fully zoomed out looks different on phone, window and monitor. Rules for how something works are discussed with her first.
