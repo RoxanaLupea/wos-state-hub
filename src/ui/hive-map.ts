@@ -434,7 +434,25 @@ const OWN_BLUE = '#28B8FA';   // the game's blue for your own alliance (her vide
 // colour (her, 16 Dec 17:13: "dvl and DVL are different alliances").
 function colourFor(allianceId: string): string {
   if (allianceId === hooks?.defaultAllianceId) return OWN_BLUE;
-  return hooks?.allianceColour(allianceId) ?? '#8C96A8';
+  const colour = hooks?.allianceColour(allianceId);
+  return colour ? vividOnSnow(colour) : '#8C96A8';
+}
+
+// An alliance's colour as drawn on the map (her, 22 Dec 16:13-16:16): pale colours, as the academies' tints, vanish on
+// the snow, so on the map every colour is made deep and vivid enough to read, keeping its family (hue); a colour near
+// our own blue turns away from it, so only our alliance reads as blue. The alliance's own colour elsewhere is unchanged.
+function vividOnSnow(hex: string): string {
+  const n = parseInt(hex.replace('#', ''), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), light = (max + min) / 2, d = max - min;
+  let hue = d === 0 ? 0 : max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  hue *= 60;
+  const ownHue = 199, away = ((hue - ownHue + 540) % 360) - 180;
+  if (Math.abs(away) < 32) hue = (ownHue + (away < 0 ? -32 : 32) + 360) % 360;
+  const own = d === 0 ? 0 : d / (1 - Math.abs(2 * light - 1)), sat = own < 0.15 ? own : Math.max(own, 0.62);   // greys stay grey
+  const lit = Math.min(Math.max(0.28 + (light - 0.35) * 0.75, 0.34), 0.6);   // paler colours (academies) stay lighter than their main
+  const c = (1 - Math.abs(2 * lit - 1)) * sat, x = c * (1 - Math.abs((hue / 60) % 2 - 1)), m = lit - c / 2;
+  const [rr, gg, bb] = hue < 60 ? [c, x, 0] : hue < 120 ? [x, c, 0] : hue < 180 ? [0, c, x] : hue < 240 ? [0, x, c] : hue < 300 ? [x, 0, c] : [c, 0, x];
+  return '#' + [rr, gg, bb].map(v => Math.round((v + m) * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
 }
 
 // Every element and city on the map is one of the map's objects (map-objects.ts: her first rule, objects first), drawn
