@@ -18,7 +18,8 @@ def square(middle, half, slide):
 # The zones by the game's squares (her, 16 Dec): Tundra 300-899, Fertile Land 450-749; the grey area round the castle
 # (her, 15 Dec: the red zone 4 rows around the castle's square, then about 15 rows of grey fading out)
 tundra_all = square(600, 300, 90)
-fertile_all = square(600, 150, 90)   # its slide not measured yet: the Tundra's
+fertile_all = square(600, 105, 90)   # the Tundra keeps its look up to Fertile Land's edge (150) and fades into Fertile only
+                                     # inside it, over 90 tiles (her, 22 Dec 16:10, 16:17)
 # The grey area round the castle, the Ruins, out to X:552 Y:552 (her screenshot, 16 Dec 17:31), 48 tiles from the middle;
 # its edge ragged and visible where the areas end (her, 21 Dec 12:42): pushed in and out by smooth noise, a tile or two soft
 rng = np.random.default_rng(1458)
