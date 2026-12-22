@@ -58,7 +58,19 @@ const AREAS: Record<Level, 'near' | 'far'> = { near: 'near', middle: 'near', far
 class GroundLayer {
   // fadeIn: how close the map is (map units a screen pixel) where this layer starts to show and where it covers the
   // one below; null for the closest layer, always there.
-  constructor(readonly file: string, readonly fadeIn: [number, number] | null) {}
+  // repeat: a square of this many tiles laid over the whole map like a tiled floor (step 6's small shapes, too many for
+  // one picture of the state); without it one picture of the whole state.
+  constructor(readonly file: string, readonly fadeIn: [number, number] | null, readonly repeat?: number) {}
+
+  shapes(i: number, area: string, grid: string): string {
+    const id = `hm-gl-shapes-${i + 1}`;
+    if (!this.repeat) return `<mask id="${id}" maskUnits="userSpaceOnUse" ${area}>` +
+      `<image href="${imageUrl(this.file)}" x="0" y="0" width="${SIDE}" height="${SIDE}" preserveAspectRatio="none" transform="${grid}"/></mask>`;
+    const n = this.repeat;
+    return `<pattern id="${id}-floor" patternUnits="userSpaceOnUse" width="${n}" height="${n}">` +
+      `<image href="${imageUrl(this.file)}" width="${n}" height="${n}" preserveAspectRatio="none"/></pattern>` +
+      `<mask id="${id}" maskUnits="userSpaceOnUse" ${area}><rect x="0" y="0" width="${SIDE}" height="${SIDE}" fill="url(#${id}-floor)" transform="${grid}"/></mask>`;
+  }
 }
 
 // A zone's two colours, measured on her game shots, and where it is (zone-NAME.webp, tools/images/ground/
@@ -82,9 +94,7 @@ class LayeredGround {
   markup(grid: string, area: string): { defs: string; body: string } {
     let defs = this.zones.map(zone =>
       `<mask id="${zone.where}" maskUnits="userSpaceOnUse" ${area}>${onTiles(`map/ground/zone-${zone.name}`, grid)}</mask>`).join('');
-    defs += this.layers.map((layer, i) =>
-      `<mask id="hm-gl-shapes-${i + 1}" maskUnits="userSpaceOnUse" ${area}>` +
-      `<image href="${imageUrl(layer.file)}" x="0" y="0" width="${SIDE}" height="${SIDE}" preserveAspectRatio="none" transform="${grid}"/></mask>`).join('');
+    defs += this.layers.map((layer, i) => layer.shapes(i, area, grid)).join('');
     const body = this.layers.map((_, i) =>
       `<g class="hm-gl ${LayeredGround.name(i)}" pointer-events="none">` + this.zones.map(zone =>
         `<g class="hm-gz-${zone.name}" mask="url(#${zone.where})"><rect ${area} fill="${zone.light}"/><rect ${area} fill="${zone.dark}" mask="url(#hm-gl-shapes-${i + 1})"/></g>`).join('') +
@@ -118,6 +128,10 @@ const GROUND = new LayeredGround([
   // colour, never a mix of two layers between dark and snow (her, 21 Dec 14:08)
   new GroundLayer('map/ground/layers/layer-5.svg', [zoomOf(5.4), zoomOf(4.8)]),
   new GroundLayer('map/ground/layers/layer-6.svg', [zoomOf(3.6), zoomOf(2.6)]),
+  // Step 6, the closest zooms (her Tundra shot 03, about 111 of her phone's pixels a tile; shots 04-06 keep step 5): step
+  // 5's masses with the game's close detail. Listed last so the farther layers keep their names; drawn over layer 1 and
+  // fading OUT as the map zooms out, between 95 and 80 pixels a tile (hive-map.css .gl-7).
+  new GroundLayer('map/ground/layers/layer-7', [zoomOf(95), zoomOf(78)], 128),
 ], [
   new GroundZone('icefield', 'rgb(216,220,240)', 'rgb(199,205,227)'),
   new GroundZone('tundra', 'rgb(181,189,214)', 'rgb(144,153,182)'),
