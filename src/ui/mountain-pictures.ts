@@ -14,6 +14,7 @@ export class MountainPicture {
 
   // The picture on the map over the tiles from (x, y), drawn with `at` (a tile corner on the drawing).
   markup(x: number, y: number, at: (x: number, y: number) => number[]): string {
+    const zone = MountainPicture.zoneOf(x + this.across / 2, y + this.deep / 2);
     const [p0, p1, , p3] = this.corners;
     const q0 = at(x, y), q1 = at(x + this.across, y), q3 = at(x, y + this.deep);
     // The picture's two diamond sides onto the map's two sides: p → q0 + M (p - p0).
@@ -24,7 +25,7 @@ export class MountainPicture {
     const b = (Ay * vy - By * uy) / det, d = (By * ux - Ay * vx) / det;
     const e = q0[0] - a * p0[0] - c * p0[1], f = q0[1] - b * p0[0] - d * p0[1];
     const m = [a, b, c, d, e, f].map(one => +one.toFixed(6)).join(' ');
-    return `<image class="hm-mountain-picture" href="${imageUrl(this.file)}" width="${this.width}" height="${this.height}" transform="matrix(${m})" preserveAspectRatio="none"/>`;
+    return `<image class="hm-mountain-picture" href="${imageUrl(`${this.file}-${zone}`)}" width="${this.width}" height="${this.height}" transform="matrix(${m})" preserveAspectRatio="none"/>`;
   }
 
   static readonly ALL: MountainPicture[] = [
@@ -35,6 +36,13 @@ export class MountainPicture {
     new MountainPicture(6, 6, 'map/mountains/mountain-6x6', 901, 655, [[439.9, 706.0], [967.2, 333.0], [439.9, -40.0], [-87.4, 333.0]]),
     new MountainPicture(8, 8, 'map/mountains/mountain-8x8', 1626, 1198, [[785.5, 1217.9], [1684.4, 580.5], [785.5, -56.9], [-113.4, 580.5]]),
   ];
+
+  // The zone a mountain stands in, by its middle (the state's squares round the castle, as the ground's zones): its
+  // snow takes that zone's colour (her, 22 Dec 16:04; tools/images/mountains/snow_by_zone.py).
+  static zoneOf(x: number, y: number): 'icefield' | 'tundra' | 'fertile' {
+    const reach = Math.max(Math.abs(x - 600), Math.abs(y - 600));
+    return reach >= 300 ? 'icefield' : reach >= 150 ? 'tundra' : 'fertile';
+  }
 
   // The picture for a mountain: its tiles must fill a rectangle of a size with a picture.
   static forTiles(tiles: Tile[]): { picture: MountainPicture; x: number; y: number } | null {
