@@ -22,7 +22,8 @@ const SMUDGE = { pxPerTile: 24, size: 768 };
 //   3 layer 4 (shots 03-04): bigger soft smudges, few, medium
 //   4 layer 5 (shot 05): the big ones very faint; none by layer 6 (shot 06)
 const SMUDGE_STEPS: { file: string; times: number; size?: number }[] = [
-  { file: 'smudge-fertile-specks', times: 0.35 },
+  // closest (her, 22 Dec 05:16 step 5): the same clouds, fixed on the ground as in the game (her shot 01)
+  { file: 'smudge-fertile-ground', times: 4.21875, size: 2048 },
   // steps 2-3 in from fully out: the same soft clouds fixed on the ground, 2048 px for 360 tile widths, past Fertile's edge so they fade into the Tundra (her shots 03-05)
   { file: 'smudge-fertile-ground', times: 4.21875, size: 2048 },
   { file: 'smudge-fertile-ground', times: 4.21875, size: 2048 },
@@ -147,7 +148,7 @@ export function groundMarkup(grid: string, box: { x: number; y: number; width: n
   // about the same size at every zoom) and as the Icefield's and Tundra's shapes do (her, 21 Dec 13:45).
   defs += `<mask id="hm-ground-smudge-where" maskUnits="userSpaceOnUse" ${area}>${onTiles('map/ground/weight-fertile-near', grid)}</mask>`;
   SMUDGE_STEPS.forEach((step, i) => {
-    defs += pattern(`hm-ground-smudge-${i + 1}`, `map/ground/${step.file}`, SMUDGE.pxPerTile / step.times, step.size ?? SMUDGE.size, i >= 1);
+    defs += pattern(`hm-ground-smudge-${i + 1}`, `map/ground/${step.file}`, SMUDGE.pxPerTile / step.times, step.size ?? SMUDGE.size, step.file !== 'smudge-fertile-specks');
     smudges += `<g class="hm-smudge hm-smudge-${i + 1}" pointer-events="none"><rect ${area} fill="url(#hm-ground-smudge-${i + 1})" mask="url(#hm-ground-smudge-where)"/></g>`;
   });
   const layered = GROUND.markup(grid, area);
