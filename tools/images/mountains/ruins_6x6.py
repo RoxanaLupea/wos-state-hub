@@ -19,11 +19,10 @@ mu=cv2.blur(L,(5,5)); sd=np.sqrt(np.maximum(cv2.blur(L*L,(5,5))-mu*mu,0))
 wreck=((L<70)|(sd>9)|(rb>4)).astype(np.uint8)
 n,lab,st,_=cv2.connectedComponentsWithStats(cv2.morphologyEx(wreck,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8)),8)
 wreck=np.isin(lab,[i for i in range(1,n) if st[i,4]>=60]).astype(np.float32)
-solid=cv2.GaussianBlur(wreck,(0,0),1.2)
-# the ruin ground (L about 74-81) stays; the game's own snow and dark patches (L 96 and 122) are our ground's job, so
-# they go clear: only the wreckage and its dark ground are the mountain
-ground=cv2.GaussianBlur(np.clip((92-L)/10,0,1).astype(np.float32),(0,0),3)
-alpha=alpha*np.clip(np.maximum(solid,ground),0,1)
+solid=cv2.GaussianBlur(cv2.dilate(wreck,np.ones((9,9),np.uint8)),(0,0),4)
+plain=1-np.clip(solid,0,1)
+inside=cv2.distanceTransform(dia,cv2.DIST_L2,5); keep=np.clip(inside/LIGHT_FADE,0,1)
+alpha=alpha*(1-plain*(1-keep))   # her 16:05: this first cut, the whole diamond with its ground, is the one
 x0,y0,w,h=cv2.boundingRect(corners.astype(np.int32)); x0=max(0,x0-FADE); y0-=FADE; w+=2*FADE; h+=2*FADE; w=min(w,W-x0)
 rgba=np.dstack([I,alpha*255]).astype(np.uint8)[y0:y0+h,x0:x0+w]
 cv2.imwrite('/home/claude/wos-state-hub/tools/images/mountains/ruins-6x6.png',rgba)
