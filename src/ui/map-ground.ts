@@ -174,12 +174,18 @@ export function groundMarkup(grid: string, box: { x: number; y: number; width: n
     defs += pattern(`hm-ground-smudge-${i + 1}`, `map/ground/${step.file}`, SMUDGE.pxPerTile / step.times, step.size ?? SMUDGE.size, step.centred === true);
     smudges += `<g class="hm-smudge hm-smudge-${i + 1}" pointer-events="none"><rect ${area} fill="url(#hm-ground-smudge-${i + 1})" mask="url(#hm-ground-smudge-where)"/></g>`;
   });
-  // The castle's second kind of dark spot up close: darker blobs holding the crater rings and wreckage (her shots 01-03;
-  // tools/images/ground/castle_craters.py), a floor of 32 tiles laid in the tiles' own plane over the castle's grey area.
-  defs += `<pattern id="hm-castle-wreckage" patternUnits="userSpaceOnUse" width="32" height="32">` +
+  // The castle's darker kind of patch up close (her, 22 Dec 18:43-18:58; her shots 01-03; tools/images/ground/
+  // castle_craters.py): about a third of step 6's own dark patches turn darker and show the craters and wreckage cut
+  // from her shots; farther out they are the plain patches. The texture is a floor of 32 tiles; where it shows is a
+  // floor of 128 tiles laid exactly over step 6's shapes, within the castle's grey area.
+  defs += `<pattern id="hm-castle-texture" patternUnits="userSpaceOnUse" width="32" height="32">` +
     `<image href="${imageUrl('map/ground/castle-wreckage')}" width="32" height="32" preserveAspectRatio="none"/></pattern>` +
+    `<pattern id="hm-castle-textured-floor" patternUnits="userSpaceOnUse" width="128" height="128">` +
+    `<image href="${imageUrl('map/ground/castle-textured')}" width="128" height="128" preserveAspectRatio="none"/></pattern>` +
+    `<mask id="hm-castle-textured-where" maskUnits="userSpaceOnUse" ${area}><rect x="0" y="0" width="${SIDE}" height="${SIDE}" fill="url(#hm-castle-textured-floor)" transform="${grid}"/></mask>` +
     `<mask id="hm-castle-wreckage-where" maskUnits="userSpaceOnUse" ${area}>${onTiles('map/ground/zone-grey', grid)}</mask>`;
-  smudges += `<g class="hm-castle-wreckage" pointer-events="none" mask="url(#hm-castle-wreckage-where)"><rect x="0" y="0" width="${SIDE}" height="${SIDE}" fill="url(#hm-castle-wreckage)" transform="${grid}"/></g>`;
+  smudges += `<g class="hm-castle-wreckage" pointer-events="none" mask="url(#hm-castle-wreckage-where)"><g mask="url(#hm-castle-textured-where)">` +
+    `<rect x="0" y="0" width="${SIDE}" height="${SIDE}" fill="url(#hm-castle-texture)" transform="${grid}"/></g></g>`;
   const layered = GROUND.markup(grid, area);
   return `<defs>${defs}${layered.defs}</defs>` + body + layered.body + smudges;
 }

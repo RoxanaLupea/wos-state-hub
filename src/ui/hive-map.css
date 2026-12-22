@@ -475,6 +475,6 @@ html.hm-full-screen .hive-page .hm-card { position: fixed; inset: 0; z-index: 10
   background: rgba(14, 18, 30, 0.94); border-radius: 0.75rem; pointer-events: none; }
 
 /* The castle's wreckage: only close up, gone with the castle's grey area's own step out (layer 4). */
-/* The castle's darker crater blobs: up close only, coming in over step 5b as the detail grows (her, 22 Dec 18:14). */
-.hm-map.gl-7-on .hm-castle-wreckage { opacity: calc(1 - var(--gl-7, 0)); }
-.hm-map.gl-7-full .hm-castle-wreckage, .hm-map.castle-zone-gone .hm-castle-wreckage { display: none; }
+/* The castle's darker textured patches: part of step 6's own patches, coming in with step 6 (her, 22 Dec 18:57). */
+.hm-map.gl-8-on .hm-castle-wreckage { opacity: calc(1 - var(--gl-8, 0)); }
+.hm-map.gl-8-full .hm-castle-wreckage, .hm-map.castle-zone-gone .hm-castle-wreckage { display: none; }
