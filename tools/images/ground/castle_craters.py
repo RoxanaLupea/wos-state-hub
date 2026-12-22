@@ -64,49 +64,87 @@ for name in ('01', '02', '03'):
         clusters.append((c[y0:y1, x0:x1], np.clip(m * 1.3, 0, 1)))
 
 TILES, PPT = 32, 48; SZ = TILES * PPT; K = PPT / 176
-# Her 18:43: two kinds of dark patches, one plain (the ground's own), one darker with the craters and wreckage in it;
-# the texture is only inside those, nowhere else. The darker patches are drawn here as whole shapes about as big as the
-# game's (up to 2 tiles, rounded, edges bitten in round scallops), covering 12% of the ground; inside each, the
-# texture is the game's own, cut from her blobs.
-TONE = BLOB_TONE[::-1]                                            # RGB 79,81,99
-sheet = np.zeros((SZ, SZ, 3), np.float32); sheet_a = np.zeros((SZ, SZ), np.float32)
-for _ in range(900):                                              # the inside texture: her blobs' own pixels, tiled
-    p, m = blobs[rng.integers(len(blobs))]
-    if rng.random() < .5: p, m = p[:, ::-1], m[:, ::-1]
-    p = cv2.resize(np.ascontiguousarray(p), None, fx=K, fy=K, interpolation=cv2.INTER_AREA)[..., ::-1]
-    m = cv2.resize(np.ascontiguousarray(m), None, fx=K, fy=K, interpolation=cv2.INTER_AREA)
-    h, w = m.shape; y0, x0 = rng.integers(0, SZ, 2); ys = (np.arange(h) + y0) % SZ; xs = (np.arange(w) + x0) % SZ
-    cur = sheet_a[np.ix_(ys, xs)]
-    sheet[np.ix_(ys, xs)] = sheet[np.ix_(ys, xs)] * (1 - m[..., None]) + p * m[..., None]
-    sheet_a[np.ix_(ys, xs)] = cur + m * (1 - cur)
-inside = sheet * sheet_a[..., None] + TONE * (1 - sheet_a[..., None])
+# Her 19:08 and shot 01: the textured kind is a whole patch of its own, about as big as the plain ones (at least half of
+# one), with its own scalloped edge, beside the plain patches and never inside or over them; the craters (darker round
+# blobs with rings) and the wreckage spread across all of it. The plain ones stay smooth and bare.
 
-# The texture fills the whole floor; where it shows is decided by castle-textured.webp below.
-Image.fromarray(np.clip(inside, 0, 255).astype(np.uint8)).save(sys.argv[1], quality=92)
+# The texture: chunks of her shots' textured patches (inside them: the patch's grey with craters and wreckage, found
+# as ground of the patches' tones with dense detail), laid until they fill a seamless floor of 32 tiles.
+chunks = []
+for name in ('01', '02', '03'):
+    I = cv2.imread(D + name + '.png').astype(np.float32)
+    h, w = I.shape[:2]; c = I[int(h * .2):int(h * .8), int(w * .03):int(w * .85)]
+    L = c.sum(2); Lb = cv2.GaussianBlur(L, (0, 0), 10)
+    mu = cv2.blur(L, (5, 5)); sd = np.sqrt(np.maximum(cv2.blur(L * L, (5, 5)) - mu * mu, 0))
+    marker = cv2.dilate(((L > 420) | (c[..., 0] - c[..., 2] > 35)).astype(np.uint8), np.ones((15, 15), np.uint8)).astype(bool)
+    busy = cv2.blur((sd > 10).astype(np.float32), (121, 121))
+    textured = (Lb < 315) & (busy > 0.05) & ~marker
+    textured = cv2.erode(textured.astype(np.uint8), np.ones((21, 21), np.uint8)).astype(bool)
+    for y in range(0, c.shape[0] - 160, 40):
+        for x in range(0, c.shape[1] - 160, 40):
+            if textured[y:y + 160, x:x + 160].mean() > 0.97 and not marker[y:y + 160, x:x + 160].any(): chunks.append(c[y:y + 160, x:x + 160])
+print(len(chunks), 'texture chunks')
+yy, xx = np.mgrid[0:160, 0:160]; soft = np.clip(np.minimum.reduce([yy, xx, 159 - yy, 159 - xx]) / 35, 0, 1)
+# laid edge to edge on a grid, each chunk whole (no mixing of two over each other, which blurred the detail into mush),
+# with only a thin soft seam where neighbours meet
+cs = int(160 * K); step = cs // 2; n = int(np.ceil(SZ / step))   # half-overlapping, so no chunk's square shows
+tex = np.zeros((SZ, SZ, 3), np.float32); tw = np.zeros((SZ, SZ), np.float32)
+ramp = np.sin(np.linspace(0, np.pi, cs)) ** 2 + 1e-3; seam = np.outer(ramp, ramp)
+for gy in range(n):
+    for gx in range(n):
+        p = chunks[rng.integers(len(chunks))]
+        if rng.random() < .5: p = p[:, ::-1]
+        p = cv2.resize(np.ascontiguousarray(p), (cs, cs), interpolation=cv2.INTER_AREA)[..., ::-1]
+        yi = (np.arange(cs) + gy * step) % SZ; xi = (np.arange(cs) + gx * step) % SZ
+        tex[np.ix_(yi, xi)] += p * seam[..., None]; tw[np.ix_(yi, xi)] += seam
+tex = tex / np.maximum(tw[..., None], 1e-3)
+# her shot 01's textured patch, measured where it has no detail: the plain patches' grey (89,91,112); the craters and
+# wreckage are what is darker, so the texture's ground is brought to that grey and its detail kept as it is
+base = np.median(tex.reshape(-1, 3), axis=0)
+tex = tex + (np.array([89, 91, 112], np.float32) - base)
+# the game's textured patches read calmer than her busiest corners: detail at 70% of its contrast
+tex = np.array([89, 91, 112], np.float32) + (tex - np.array([89, 91, 112], np.float32)) * 0.7
+Image.fromarray(np.clip(tex, 0, 255).astype(np.uint8)).save(sys.argv[1], quality=92)
+print('texture ground was', base.round(), 'now 89,91,112')
 
-# Which parts of the ground's own dark patches turn into the darker, textured kind up close (her 18:57: farther out
-# there is one kind of patch, so our patches stand for both; up close some of them turn darker). Measured in her shots
-# 01-03: the darker kind covers 11-22% of the ground while all the dark is 50-70%, so about a third of the dark; the
-# darker ones reach about 2 tiles, one or two that big on a screen of 40 square tiles, the rest smaller, each with its
-# own round, scalloped edge inside the plain patch. Laid in the plane of step 6's floor (layer-8, 128 tiles repeating).
-N, P = 128, 32                                                    # tiles, px a tile
+# Where: whole patches in the open ground of step 6's floor (layer-8, 128 tiles repeating), 2.5 to 4 tiles across like
+# the plain ones, kept a little apart from them, until they are about a fifth of the ground as in her shots (01: 22%,
+# 02-03: 12%; the plain ones 33-38%).
+N, P = 128, 32
 layer = np.asarray(Image.open('/home/claude/wsh-preview/public/images/map/ground/layers/layer-8.webp').convert('L'))
 dark = cv2.resize(layer, (N * P, N * P), interpolation=cv2.INTER_LINEAR) > 127
-inner = cv2.erode(dark.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(P * 0.5), int(P * 0.5)))).astype(bool)
-pick = np.zeros((N * P, N * P), np.uint8); S2 = N * P
-def disc2(cx, cy, r, v):
+# The dark ground cut into patches about as big as the game's (2.5-4 tiles): seeds about 3 tiles apart, each dark
+# pixel going to its nearest seed along the dark ground (watershed). About a third of the patches, by area, are the
+# textured kind, each whole; the others stay plain. They touch side by side and never overlap.
+S2 = N * P
+# each dark pixel goes to its nearest seed (seeds about 3 tiles apart), the cells' borders bent by smooth noise so the
+# line between a textured patch and a plain one curves like the game's, not a straight cut
+gap = int(P * 3.2); pts = []
+for gy in range(0, S2, gap):
+    for gx in range(0, S2, gap): pts.append((gx + rng.integers(0, gap), gy + rng.integers(0, gap)))
+pts = np.array(pts); k = len(pts)
+lab_small = np.zeros((S2 // 8, S2 // 8), np.int32)
+yy, xx = np.mgrid[0:S2 // 8, 0:S2 // 8] * 8
+noise = [cv2.resize(cv2.GaussianBlur(rng.normal(size=(S2 // 64, S2 // 64)).astype(np.float32), (0, 0), 1.5), (S2 // 8, S2 // 8)) for _ in range(2)]
+wx = xx + noise[0] * P * 2.5; wy = yy + noise[1] * P * 2.5
+best = np.full(wx.shape, np.inf)
+for i, (px, py) in enumerate(pts):
+    dx = np.abs(wx - px); dx = np.minimum(dx, S2 - dx); dy = np.abs(wy - py); dy = np.minimum(dy, S2 - dy)
+    d = dx * dx + dy * dy; better = d < best; best[better] = d[better]; lab_small[better] = i + 1
+markers = cv2.resize(lab_small, (S2, S2), interpolation=cv2.INTER_NEAREST)
+area = np.bincount((markers * dark).ravel(), minlength=k + 1); area[0] = 0
+order = rng.permutation(np.arange(1, k + 1)); chosen = []; total = 0; want = 0.33 * dark.sum()
+for i in order:
+    if total >= want: break
+    if area[i] == 0: continue
+    chosen.append(i); total += area[i]
+pick = (np.isin(markers, chosen) & dark).astype(np.uint8) * 255
+def disc2(img, cx, cy, r, v):
     for dx in (-S2, 0, S2):
-        for dy in (-S2, 0, S2): cv2.circle(pick, (int(cx + dx), int(cy + dy)), max(1, int(r)), v, -1, cv2.LINE_AA)
-ys, xs = np.nonzero(inner); target = 0.33 * dark.mean(); tries = 0
-while ((pick > 127) & dark).mean() < target and tries < 20000:
-    tries += 1; j = rng.integers(len(xs)); cx, cy = xs[j], ys[j]
-    size = P * (2.0 if rng.random() < 0.12 else rng.uniform(0.5, 1.3))       # tiles across: a few big, the rest smaller
-    for _ in range(rng.integers(4, 9)):
-        a = rng.uniform(0, 2 * np.pi); d = rng.uniform(0, size * 0.35)
-        disc2(cx + d * np.cos(a), cy + d * np.sin(a), rng.uniform(0.22, 0.4) * size, 255)
-edge = cv2.Canny(pick, 50, 150); ey, ex = np.nonzero(edge)                   # round scallops bitten into the edge
-for i in rng.choice(len(ex), size=len(ex) // 20, replace=False):
-    disc2(ex[i], ey[i], rng.uniform(0.06, 0.12) * P, 0)
-sel = cv2.GaussianBlur(((pick > 127) & dark).astype(np.float32), (0, 0), 1.0)
+        for dy in (-S2, 0, S2): cv2.circle(img, (int(cx + dx), int(cy + dy)), max(1, int(r)), v, -1, cv2.LINE_AA)
+edge = cv2.Canny(pick, 50, 150); ey, ex = np.nonzero(edge)       # the textured patches' round, scalloped edge
+for i in rng.choice(len(ex), size=len(ex) // 90, replace=False):
+    disc2(pick, ex[i], ey[i], rng.uniform(0.12, 0.2) * P, 0)
+sel = cv2.GaussianBlur((pick > 127).astype(np.float32), (0, 0), 1.2)
 Image.fromarray((sel * 255).astype(np.uint8)).save(sys.argv[2], lossless=True)
-print('textured share of the dark', round(float((sel > .5).mean() / dark.mean()), 2), 'of the ground', round(float((sel > .5).mean()), 2))
+print(k, 'patches,', len(chosen), 'textured; ground: textured', round(float((sel > .5).mean()), 2), 'plain', round(float(dark.mean() - (sel > .5).mean()), 2), 'open', round(float(1 - dark.mean()), 2))
