@@ -1142,7 +1142,8 @@ export class AreaLook {
       // quarter of a tile wide), with a fine dashed line on the edge.
       const strong = (inTiles: number) => inTiles < 0.6 ? 0.8 : 0.8 * Math.pow(Math.max(0, 1 - (inTiles - 0.6) / 1.1), 1.3);
       const lip = (inTiles: number) => 0.5 * Math.max(0, 1 - inTiles / 0.35);
-      body = `<path d="${path}" fill="#101220" fill-opacity="0.42"/>` + (lift ? `<path d="${path}" fill="${colour}" fill-opacity="${lift}"/>` : '') +
+      // the darker ground is the ground's ruins zone now (map-ground.ts; her, 22 Dec 16:21)
+      body = (lift ? `<path d="${path}" fill="${colour}" fill-opacity="${lift}"/>` : '') +
         (this.squareGlow(strong, lip, colour) ?? this.glow(path, 1.75, strong, colour, 10) + this.glow(path, 0.4, lip, '#FFFFFF', 4)) +
         `<path d="${path}" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="${screenPixels(2.5)}" stroke-dasharray="${screenPixels(9)} ${screenPixels(6)}" ${LINE}/>`;
     } else if (this.effect === 'buff') {

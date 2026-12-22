@@ -349,16 +349,9 @@ const NAMES_GONE = 1 / (7 / NAME_SIZE);
 // Castles, banners, HQs and resources go together once a tile is about 13 screen pixels: the whole hive still shows with
 // its castles told apart (her, 19 Dec 00:42: between the 18 px and 9 px pictures).
 const CASTLES_GONE = TILE_WIDTH / 13;
-// The game's ground around a fortress or stronghold, its ruins: a dark slate square with a soft, ragged edge (her video,
+// The game's ground around a fortress or stronghold, its ruins (drawn by the ground: map-ground.ts zone 'ruins'; her video,
 // 16 Dec 18:19), 27 tiles out from the building all round: Fortress No. 1 at X:237 Y:828 has its ruins' bottom corner at
 // X:210 Y:801, Stronghold No. 2 at X:400 Y:597 at X:373 Y:570 (her screenshots, 17:29, 17:37). Cities port into it.
-const FORT_PATCH_REACH = 27;
-function fortRuinsMarkup(items: PlacedElement[]): string {
-  return items.filter(one => FORT_COUNTS[baseKind(one.kind)]).map(one => {
-    const size = 6 + FORT_PATCH_REACH * 2;
-    return `<polygon class="hm-fort-patch hm-fort-ruins" points="${corners(one.x - FORT_PATCH_REACH, one.y - FORT_PATCH_REACH, size)}" filter="url(#hm-ragged)"/>`;
-  }).join('');
-}
 // A picture standing on its footprint as on the castle map: its base fits the footprint's diamond, centred on it.
 function standing(x: number, y: number, size: number, picture: string, heightToWidth: number, fit: number): { depth: number; markup: string } {
   const [middleX, middleY] = at(x + size / 2, y + size / 2);
@@ -400,7 +393,7 @@ function castleMarkup(): string {
     `<filter id="hm-red-glow" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="1.6"/></filter>` +
     `<filter id="hm-glow" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="0.09" result="soft"/>` +
     `<feMerge><feMergeNode in="soft"/><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
-    fortRuinsMarkup((placed ?? []).filter(inThisView)) + '<g class="hm-castle-zone">' + 
+    '<g class="hm-castle-zone">' + 
     // the grey and red areas' ground is drawn with the rest of the ground (map-ground.ts); the red glass over it
     `<path class="hm-red-zone" fill-rule="evenodd" d="${ring}"/>` +
     `<polygon class="hm-red-glow" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}" clip-path="url(#hm-red-ring)" filter="url(#hm-red-glow)"/>` +

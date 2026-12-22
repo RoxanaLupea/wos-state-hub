@@ -125,7 +125,7 @@
 .hm-obstacle { pointer-events: none; }
 .hm-landmark-names { pointer-events: none; }
 .hm-landmark-name { fill: #74E4FB; } /* the selected mark's blue (map-objects.ts MARK_STYLES), her 19:42 */
-.hm-map.fort-ruins-gone .hm-fort-ruins, .hm-map.castle-zone-gone .hm-castle-zone { display: none; }
+.hm-map.fort-ruins-gone .hm-gz-ruins, .hm-map.castle-zone-gone .hm-castle-zone { display: none; }
 /* The castle's ruin ground fades out as layer 4 comes in, Fertile Land under it (her, 21 Dec 13:40: "i shouldn't see
    the ruin ground under the castle at this zoom", the whole state; the castle-zone step alone came too late). */
 .hm-map.gl-4-on .hm-gz-grey { opacity: calc(1 - var(--gl-4, 0)); }

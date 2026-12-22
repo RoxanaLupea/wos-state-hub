@@ -126,6 +126,9 @@ const GROUND = new LayeredGround([
   // map/2026-12-15-28-castle-grey-area); the red zone is this ground under its red glass.
   new GroundZone('fertile', 'rgb(161,170,199)', 'rgb(161,170,199)'),
   new GroundZone('grey', 'rgb(106,110,135)', 'rgb(95,97,118)'),
+  // The ruins round every fortress, stronghold and facility (her, 22 Dec 16:20-16:21): the Tundra's shapes in the ruins'
+  // two greys, a plain soft fade at the edge (tools/images/ground/make_ruins_weight.py; her Tundra shot 06's facility).
+  new GroundZone('ruins', 'rgb(116,119,141)', 'rgb(94,96,116)'),
 ]);
 export const GROUND_FADES = GROUND.fades().join(',');
 
