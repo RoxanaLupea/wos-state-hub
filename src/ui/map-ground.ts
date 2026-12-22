@@ -21,13 +21,16 @@ const SMUDGE = { pxPerTile: 24, size: 768 };
 //   2 layer 2-3 (shot 02): small soft smudges, faint
 //   3 layer 4 (shots 03-04): bigger soft smudges, few, medium
 //   4 layer 5 (shot 05): the big ones very faint; none by layer 6 (shot 06)
-const SMUDGE_STEPS: { file: string; times: number; size?: number }[] = [
-  // closest (her, 22 Dec 05:16 step 5): the same clouds, fixed on the ground as in the game (her shot 01)
-  { file: 'smudge-fertile-ground', times: 4.21875, size: 2048 },
-  // steps 2-3 in from fully out: the same soft clouds fixed on the ground, 2048 px for 360 tile widths, past Fertile's edge so they fade into the Tundra (her shots 03-05)
-  { file: 'smudge-fertile-ground', times: 4.21875, size: 2048 },
-  { file: 'smudge-fertile-ground', times: 4.21875, size: 2048 },
-  { file: 'smudge-fertile-far', times: 9.5 },
+const SMUDGE_STEPS: { file: string; times: number; size?: number; centred?: boolean }[] = [
+  // steps 5-6, closest (her shot 01; her 17:42): short soft streaks, strongest, a seamless floor of 48 tiles on the screen's
+  // plane (tools/images/ground/smudge_floor.py)
+  { file: 'smudge-fertile-streaks', times: 24 * 48 / 1024, size: 1024 },
+  // steps 3-4 (her shot 02): small soft smudges, many, faint, a floor of 160 tiles
+  { file: 'smudge-fertile-small', times: 24 * 160 / 1024, size: 1024 },
+  // step 2 (her shots 03-04): bigger soft clouds round the castle, 2048 px for 360 tile widths
+  { file: 'smudge-fertile-ground', times: 4.21875, size: 2048, centred: true },
+  // step 1, fully out
+  { file: 'smudge-fertile-far', times: 9.5, centred: true },
 ];
 const SIDE = 1200;
 // Where the map swaps versions, in map units a screen pixel: middle once a tile is under 40 pixels, far under 10.
@@ -128,10 +131,13 @@ const GROUND = new LayeredGround([
   // colour, never a mix of two layers between dark and snow (her, 21 Dec 14:08)
   new GroundLayer('map/ground/layers/layer-5.svg', [zoomOf(5.4), zoomOf(4.8)]),
   new GroundLayer('map/ground/layers/layer-6.svg', [zoomOf(3.6), zoomOf(2.6)]),
-  // Step 6, the closest zooms (her Tundra shot 03, about 111 of her phone's pixels a tile; shots 04-06 keep step 5): step
-  // 5's masses with the game's close detail. Listed last so the farther layers keep their names; drawn over layer 1 and
-  // fading OUT as the map zooms out, between 95 and 80 pixels a tile (hive-map.css .gl-7).
-  new GroundLayer('map/ground/layers/layer-7', [zoomOf(95), zoomOf(78)], 128),
+  // Closer than step 5, listed last so the farther layers keep their names; each drawn over the one before and fading
+  // OUT as the map zooms out (hive-map.css .gl-7, .gl-8): small game shapes laid as a repeating floor of 128 tiles.
+  // Step 5b (her 17:39: the jump from step 5 was too big): pieces twice step 6's, from her shot 05's zoom.
+  new GroundLayer('map/ground/layers/layer-7', [zoomOf(58), zoomOf(48)], 128),
+  // Step 6, the closest zooms (her Tundra shot 03, about 111 of her phone's pixels a tile); pieces a little bigger than
+  // the first try (her 17:44).
+  new GroundLayer('map/ground/layers/layer-8', [zoomOf(95), zoomOf(78)], 128),
 ], [
   new GroundZone('icefield', 'rgb(216,220,240)', 'rgb(199,205,227)'),
   new GroundZone('tundra', 'rgb(181,189,214)', 'rgb(144,153,182)'),
@@ -163,11 +169,17 @@ export function groundMarkup(grid: string, box: { x: number; y: number; width: n
   // Fertile Land's reddish smudges on top of the layers, swapped with the layers as the map zooms out: bigger, fewer
   // and dimmer when zoomed out, as in her Fertile shots (21 Dec, X:691 Y:685: on her screen they stay
   // about the same size at every zoom) and as the Icefield's and Tundra's shapes do (her, 21 Dec 13:45).
-  defs += `<mask id="hm-ground-smudge-where" maskUnits="userSpaceOnUse" ${area}>${onTiles('map/ground/weight-fertile-near', grid)}</mask>`;
+  defs += `<mask id="hm-ground-smudge-where" maskUnits="userSpaceOnUse" ${area}>${onTiles('map/ground/smudge-where', grid)}</mask>`;   // only where the ground is Fertile Land's (her 17:40): its weight without the castle's and the forts' ruins
   SMUDGE_STEPS.forEach((step, i) => {
-    defs += pattern(`hm-ground-smudge-${i + 1}`, `map/ground/${step.file}`, SMUDGE.pxPerTile / step.times, step.size ?? SMUDGE.size, step.file !== 'smudge-fertile-specks');
+    defs += pattern(`hm-ground-smudge-${i + 1}`, `map/ground/${step.file}`, SMUDGE.pxPerTile / step.times, step.size ?? SMUDGE.size, step.centred === true);
     smudges += `<g class="hm-smudge hm-smudge-${i + 1}" pointer-events="none"><rect ${area} fill="url(#hm-ground-smudge-${i + 1})" mask="url(#hm-ground-smudge-where)"/></g>`;
   });
+  // The castle's wreckage and crater rings up close (her shots 01-03; tools/images/ground/castle_wreckage.py): a floor of
+  // 32 tiles strewn with clusters cut from her shot 02, laid in the tiles' own plane over the castle's grey area.
+  defs += `<pattern id="hm-castle-wreckage" patternUnits="userSpaceOnUse" width="32" height="32">` +
+    `<image href="${imageUrl('map/ground/castle-wreckage')}" width="32" height="32" preserveAspectRatio="none"/></pattern>` +
+    `<mask id="hm-castle-wreckage-where" maskUnits="userSpaceOnUse" ${area}>${onTiles('map/ground/zone-grey', grid)}</mask>`;
+  smudges += `<g class="hm-castle-wreckage" pointer-events="none" mask="url(#hm-castle-wreckage-where)"><rect x="0" y="0" width="${SIDE}" height="${SIDE}" fill="url(#hm-castle-wreckage)" transform="${grid}"/></g>`;
   const layered = GROUND.markup(grid, area);
   return `<defs>${defs}${layered.defs}</defs>` + body + layered.body + smudges;
 }

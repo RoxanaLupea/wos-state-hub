@@ -157,10 +157,11 @@
 .hm-map.gl-5-full .gl-4 { display: none; }
 .hm-map.gl-6-on .gl-6 { display: inline; opacity: var(--gl-6, 0); }
 .hm-map.gl-6-full .gl-5 { display: none; }
-/* Layer 7 is the closest (step 6): over layer 1 when zoomed in, fading out as the map zooms out (map-ground.ts). */
-.gl-7 { display: inline; }
+/* Layers 7 and 8 are closer than layer 1 (steps 5b and 6): over it when zoomed in, fading out as the map zooms out. */
+.gl-7, .gl-8 { display: inline; }
 .hm-map.gl-7-on .gl-7 { opacity: calc(1 - var(--gl-7, 0)); }
-.hm-map.gl-7-full .gl-7 { display: none; }
+.hm-map.gl-8-on .gl-8 { opacity: calc(1 - var(--gl-8, 0)); }
+.hm-map.gl-7-full .gl-7, .hm-map.gl-8-full .gl-8 { display: none; }
 .hm-fort-patch { fill: rgba(62, 66, 92, 0.62); pointer-events: none; }
 .hm-object-number { display: flex; align-items: center; gap: 0.1875rem; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
 .hm-object-number input { width: 1.75rem; height: 1.25rem; padding: 0; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 0.375rem;
@@ -472,3 +473,6 @@ html.hm-full-screen .hive-page .hm-card { position: fixed; inset: 0; z-index: 10
 .hive-page .hm-card:has(.hm-skins:hover) .hm-readout { display: none; }
 .hive-page .hm-skin-big { position: absolute; z-index: 9; object-fit: contain; padding: 0.5rem; box-sizing: border-box;
   background: rgba(14, 18, 30, 0.94); border-radius: 0.75rem; pointer-events: none; }
+
+/* The castle's wreckage: only close up, gone with the castle's grey area's own step out (layer 4). */
+.hm-map.gl-2-full .hm-castle-wreckage, .hm-map.castle-zone-gone .hm-castle-wreckage { display: none; }

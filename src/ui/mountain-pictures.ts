@@ -44,12 +44,19 @@ export class MountainPicture {
     return reach >= 300 ? 'icefield' : reach >= 150 ? 'tundra' : 'fertile';
   }
 
+  // The 6x6 ruins mountain (her shot 08, 22 Dec 15:59; tools/images/mountains/ruins_6x6.py): the two 6x6 mountains by the
+  // castle are ruins in the game (her 15:59), drawn with it instead of the snowy 6x6.
+  static readonly RUINS = new MountainPicture(6, 6, 'map/mountains/ruins-6x6', 1080, 785, [[540, 764], [1068, 392], [540, 20], [12, 392]]);
+  static readonly RUINS_AT: Point[] = [[570, 579], [621, 595]];
+
   // The picture for a mountain: its tiles must fill a rectangle of a size with a picture.
   static forTiles(tiles: Tile[]): { picture: MountainPicture; x: number; y: number } | null {
     const xs = tiles.map(one => one.x), ys = tiles.map(one => one.y);
     const x = Math.min(...xs), y = Math.min(...ys), across = Math.max(...xs) - x + 1, deep = Math.max(...ys) - y + 1;
     if (across * deep !== new Set(tiles.map(one => `${one.x},${one.y}`)).size) return null;
-    const picture = MountainPicture.ALL.find(one => one.across === across && one.deep === deep);
+    const ruins = MountainPicture.RUINS_AT.some(([rx, ry]) => rx === x && ry === y) ? MountainPicture.RUINS : undefined;
+    const picture = ruins && ruins.across === across && ruins.deep === deep ? ruins
+      : MountainPicture.ALL.find(one => one.across === across && one.deep === deep);
     return picture ? { picture, x, y } : null;
   }
 
