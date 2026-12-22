@@ -308,3 +308,5 @@ Mistakes: 50
 - 22 Dec 05:05: smudge picture laid with a tile half as high as wide; the map uses sqrt(2) to 1, so the smudges stopped short of Fertile's top and bottom.
 
 - 21 Dec 18:5x: removing the tooltips left labelOf unused; the preview build failed from then until 22 Dec 15:52, so her preview showed none of the later pushes. Check the Build and publish run after every push.
+- 22 Dec 18:43-18:57: castle ruins texture built as separate small spots, sizes not measured against her shots; she had to point out that the textured patches are part of the ordinary patches (same shapes, darker up close).
+- 22 Dec 18:50: told her the ruins mountains were not showing, from reading tile numbers as y*1200+x; the site stores x*1200+y and both were drawn all along. Check how the site reads data before saying something is broken.
