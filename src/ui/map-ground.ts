@@ -23,9 +23,9 @@ const SMUDGE = { pxPerTile: 24, size: 768 };
 //   4 layer 5 (shot 05): the big ones very faint; none by layer 6 (shot 06)
 const SMUDGE_STEPS: { file: string; times: number; size?: number }[] = [
   { file: 'smudge-fertile-specks', times: 0.35 },
-  // steps 2-3 in from fully out: the same soft clouds fixed on the ground, 2048 px for 304 tile widths (her shots 03-05)
-  { file: 'smudge-fertile-ground', times: 3.5625, size: 2048 },
-  { file: 'smudge-fertile-ground', times: 3.5625, size: 2048 },
+  // steps 2-3 in from fully out: the same soft clouds fixed on the ground, 2048 px for 360 tile widths, past Fertile's edge so they fade into the Tundra (her shots 03-05)
+  { file: 'smudge-fertile-ground', times: 4.21875, size: 2048 },
+  { file: 'smudge-fertile-ground', times: 4.21875, size: 2048 },
   { file: 'smudge-fertile-far', times: 9.5 },
 ];
 const SIDE = 1200;
