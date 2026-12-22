@@ -173,16 +173,6 @@ const baseKind = (kind: string) => kind.split(':')[0];
 const takesAlliance = (kind?: string) => ['banner', 'hq', 'bear-trap'].includes(baseKind(kind ?? '')) || baseKind(kind ?? '').startsWith('facility-');
 const optionOf = (item: PlacedElement): PlaceOption | undefined => categories().flatMap(one => one.options)
   .find(one => one.kind === baseKind(item.kind));
-const labelOf = (item: PlacedElement): string => {
-  if (takesAlliance(item.kind)) {
-    const tag = hooks?.alliances.find(one => one.id === item.allianceId)?.tag;
-    const base = baseKind(item.kind);
-    const name = base === 'hq' ? 'HQ' : base === 'banner' ? 'banner' : base === 'bear-trap' ? 'bear trap' : `${optionOf(item)?.label ?? ''} ${item.kind.split(':')[1] ?? ''}`.trim();
-    return `${tag ?? 'No alliance yet'} ${name}`;
-  }
-  const type = item.kind.split(':')[1];
-  return (optionOf(item)?.label ?? item.kind) + (type ? ` ${type}` : '');
-};
 // A banner's territory: 7x7 centred on it; a facility's no-teleport area: 15x15 with the facility in the middle.
 const BANNER_REACH = 3;
 const HQ_REACH = 6;
