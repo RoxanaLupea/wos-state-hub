@@ -304,3 +304,5 @@ Mistakes: 50
 - 21 Dec 19:23: said the rebuilt Tundra ring had no straight cuts; it had six (west of Fortress 1, by Stronghold 4, on the east side). Found by checking the outlines in code, not by looking.
 
 - 21 Dec 20:41: sent "step 2" shot at a zoom where layer 3 was on (layer 4 only fading in); step 2 (layer 4 alone) is editor tile 1.85. Checked the layer classes only after her feedback.
+
+- 22 Dec 05:05: smudge picture laid with a tile half as high as wide; the map uses sqrt(2) to 1, so the smudges stopped short of Fertile's top and bottom.

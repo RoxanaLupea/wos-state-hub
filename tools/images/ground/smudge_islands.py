@@ -16,7 +16,7 @@ for L in (5,4,3,2):
 print(len(isl),'islands to draw from')
 T=np.zeros((2*R*P,2*R*P),np.float32); pts=[]; tries=0
 while len(pts)<N and tries<30000:
-  tries+=1; x,y=rng.uniform(-140,140,2)
+  tries+=1; x,y=rng.uniform(-168,168,2)
   if max(abs(x),abs(y))<40: continue
   if all(np.hypot(x-a,y-b)>30 for a,b in pts): pts.append((x,y))
 for x,y in pts:
@@ -28,8 +28,9 @@ for x,y in pts:
   b=np.clip(b,0,1)*rng.uniform(0.5,1.0)
   px,py=int((x+R)*P-b.shape[1]/2),int((R-y)*P-b.shape[0]/2)
   T[py:py+b.shape[0],px:px+b.shape[1]]=np.maximum(T[py:py+b.shape[0],px:px+b.shape[1]],b)
-S=2048; k=S/304; c=S/2
-M=np.array([[k/(2*P), k/(2*P), c-R*k],[-k/(4*P), k/(4*P), c]],np.float32)
+S=2048; k=S/360; c=S/2
+V=k/(2*np.sqrt(2))   # a tile is sqrt(2) wide to 1 high on the map (map-objects.ts TILE_WIDTH)
+M=np.array([[k/(2*P), k/(2*P), c-R*k],[-V/P, V/P, c]],np.float32)
 A=cv2.warpAffine(T,M,(S,S),flags=cv2.INTER_LINEAR)
 img=np.zeros((S,S,4),np.uint8); img[...,0]=168; img[...,1]=138; img[...,2]=140; img[...,3]=np.clip(A*0.67*255,0,255).astype(np.uint8)
 Image.fromarray(img).save(out,quality=90); print(len(pts),'smudges')
