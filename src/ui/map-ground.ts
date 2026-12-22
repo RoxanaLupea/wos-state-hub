@@ -177,15 +177,15 @@ export function groundMarkup(grid: string, box: { x: number; y: number; width: n
   // The castle's darker kind of patch up close (her, 22 Dec 18:43-18:58; her shots 01-03; tools/images/ground/
   // castle_craters.py): about a third of step 6's own dark patches turn darker and show the craters and wreckage cut
   // from her shots; farther out they are the plain patches. The texture is a floor of 32 tiles; where it shows is a
-  // floor of 128 tiles laid exactly over step 6's shapes, within the castle's grey area.
-  defs += `<pattern id="hm-castle-texture" patternUnits="userSpaceOnUse" width="32" height="32">` +
-    `<image href="${imageUrl('map/ground/castle-wreckage')}" width="32" height="32" preserveAspectRatio="none"/></pattern>` +
+  // floor of 128 tiles laid exactly over step 6's shapes, within the castle's grey area. Texture: castle_craters.py.
+  // the texture is in the screen's own plane, as her shots are (48 px a tile width; the craters stay round)
+  defs += pattern('hm-castle-texture', 'map/ground/castle-wreckage', 48, 1536) +
     `<pattern id="hm-castle-textured-floor" patternUnits="userSpaceOnUse" width="128" height="128">` +
     `<image href="${imageUrl('map/ground/castle-textured')}" width="128" height="128" preserveAspectRatio="none"/></pattern>` +
     `<mask id="hm-castle-textured-where" maskUnits="userSpaceOnUse" ${area}><rect x="0" y="0" width="${SIDE}" height="${SIDE}" fill="url(#hm-castle-textured-floor)" transform="${grid}"/></mask>` +
     `<mask id="hm-castle-wreckage-where" maskUnits="userSpaceOnUse" ${area}>${onTiles('map/ground/zone-grey', grid)}</mask>`;
   smudges += `<g class="hm-castle-wreckage" pointer-events="none" mask="url(#hm-castle-wreckage-where)"><g mask="url(#hm-castle-textured-where)">` +
-    `<rect x="0" y="0" width="${SIDE}" height="${SIDE}" fill="url(#hm-castle-texture)" transform="${grid}"/></g></g>`;
+    `<rect ${area} fill="url(#hm-castle-texture)"/></g></g>`;
   const layered = GROUND.markup(grid, area);
   return `<defs>${defs}${layered.defs}</defs>` + body + layered.body + smudges;
 }
