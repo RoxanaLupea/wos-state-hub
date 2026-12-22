@@ -68,44 +68,69 @@ TILES, PPT = 32, 48; SZ = TILES * PPT; K = PPT / 176
 # one), with its own scalloped edge, beside the plain patches and never inside or over them; the craters (darker round
 # blobs with rings) and the wreckage spread across all of it. The plain ones stay smooth and bare.
 
-# The texture: chunks of her shots' textured patches (inside them: the patch's grey with craters and wreckage, found
-# as ground of the patches' tones with dense detail), laid until they fill a seamless floor of 32 tiles.
-chunks = []
+# The texture inside a textured patch, measured in her shot 01's (20:15: "too much and not accurate"), in the
+# screen's own plane as her shots are (map-ground.ts lays it so; 48 px a tile width, her shots 176):
+#   the plain patches' grey 89,91,112, about a third
+#   medium-dark soft blobs 82,84,102 on top, about a third, 0.6-1.5 tiles
+#   darker blobs 77,79,95, about an eighth, smaller
+#   crater rings (dark ring, short streaks), about 0.4 tile, about one in 10 tiles
+#   wreckage clusters spread fairly evenly, about one in 3 tiles; the pieces cover about 7%
+PX = 48; SZ = 32 * PX; K = PX / 176
+def periodic(feature_px):
+    f = np.sqrt(np.fft.fftfreq(SZ)[:, None] ** 2 + np.fft.fftfreq(SZ)[None, :] ** 2); f[0, 0] = 1
+    sp = (rng.normal(size=(SZ, SZ)) + 1j * rng.normal(size=(SZ, SZ))) * np.exp(-(f * feature_px) ** 2) * f ** -0.6
+    sp[0, 0] = 0; n = np.real(np.fft.ifft2(sp)); return (n - n.mean()) / n.std()
+def share(noise, part):                                           # the level above which `part` of the floor lies
+    return noise > np.quantile(noise, 1 - part)
+tex = np.empty((SZ, SZ, 3), np.float32); tex[:] = (89, 91, 112)
+mid = share(periodic(PX * 0.35) + 0.35 * periodic(PX * 0.08), 0.34)
+dark = share(periodic(PX * 0.2) + 0.4 * periodic(PX * 0.05) + 1.2 * mid, 0.12)
+for m, col in ((mid, (82, 84, 102)), (dark, (77, 79, 95))):
+    soft = cv2.GaussianBlur(np.pad(m.astype(np.float32), 8, mode='wrap'), (0, 0), 1.2)[8:-8, 8:-8]
+    tex = tex * (1 - soft[..., None]) + np.array(col, np.float32) * soft[..., None]
+def stamp(p, m, cy, cx):
+    h, w = m.shape; yi = (np.arange(h) + cy - h // 2) % SZ; xi = (np.arange(w) + cx - w // 2) % SZ
+    tex[np.ix_(yi, xi)] = tex[np.ix_(yi, xi)] * (1 - m[..., None]) + p * m[..., None]
+# crater rings, cut whole from her shot 01 (three seen there), each with a soft round edge
+craters = []
+for x, y, r in ((580, 1180, 40), (680, 1290, 60), (570, 1500, 55)):
+    I = cv2.imread(D + '01.png').astype(np.float32)[..., ::-1]; R = int(r * 1.5)
+    p = I[y - R:y + R, x - R:x + R]; yy, xx = np.mgrid[-R:R, -R:R]; d = np.sqrt(xx ** 2 + yy ** 2) / r
+    m = np.clip((1.4 - d) / 0.3, 0, 1)
+    craters.append((cv2.resize(p, None, fx=K, fy=K, interpolation=cv2.INTER_AREA), cv2.resize(m, None, fx=K, fy=K, interpolation=cv2.INTER_AREA)))
+tiles_on_floor = SZ * SZ / (PX * PX / 2)                          # a tile's diamond is a width by half a width, halved
+for _ in range(int(tiles_on_floor / 10)):
+    p, m = craters[rng.integers(len(craters))]
+    if rng.random() < .5: p, m = p[:, ::-1], m[:, ::-1]
+    stamp(p, m, *rng.integers(0, SZ, 2))
+# wreckage clusters on a jittered grid, each cut whole from her shots (its own pixels)
+clusters = []
 for name in ('01', '02', '03'):
     I = cv2.imread(D + name + '.png').astype(np.float32)
-    h, w = I.shape[:2]; c = I[int(h * .2):int(h * .8), int(w * .03):int(w * .85)]
-    L = c.sum(2); Lb = cv2.GaussianBlur(L, (0, 0), 10)
+    h, w = I.shape[:2]; c = I[int(h * .2):int(h * .8), int(w * .03):int(w * .85)]; L = c.sum(2)
     mu = cv2.blur(L, (5, 5)); sd = np.sqrt(np.maximum(cv2.blur(L * L, (5, 5)) - mu * mu, 0))
     marker = cv2.dilate(((L > 420) | (c[..., 0] - c[..., 2] > 35)).astype(np.uint8), np.ones((15, 15), np.uint8)).astype(bool)
-    busy = cv2.blur((sd > 10).astype(np.float32), (121, 121))
-    textured = (Lb < 315) & (busy > 0.05) & ~marker
-    textured = cv2.erode(textured.astype(np.uint8), np.ones((21, 21), np.uint8)).astype(bool)
-    for y in range(0, c.shape[0] - 160, 40):
-        for x in range(0, c.shape[1] - 160, 40):
-            if textured[y:y + 160, x:x + 160].mean() > 0.97 and not marker[y:y + 160, x:x + 160].any(): chunks.append(c[y:y + 160, x:x + 160])
-print(len(chunks), 'texture chunks')
-yy, xx = np.mgrid[0:160, 0:160]; soft = np.clip(np.minimum.reduce([yy, xx, 159 - yy, 159 - xx]) / 35, 0, 1)
-# laid edge to edge on a grid, each chunk whole (no mixing of two over each other, which blurred the detail into mush),
-# with only a thin soft seam where neighbours meet
-cs = int(160 * K); step = cs // 2; n = int(np.ceil(SZ / step))   # half-overlapping, so no chunk's square shows
-tex = np.zeros((SZ, SZ, 3), np.float32); tw = np.zeros((SZ, SZ), np.float32)
-ramp = np.sin(np.linspace(0, np.pi, cs)) ** 2 + 1e-3; seam = np.outer(ramp, ramp)
-for gy in range(n):
-    for gx in range(n):
-        p = chunks[rng.integers(len(chunks))]
-        if rng.random() < .5: p = p[:, ::-1]
-        p = cv2.resize(np.ascontiguousarray(p), (cs, cs), interpolation=cv2.INTER_AREA)[..., ::-1]
-        yi = (np.arange(cs) + gy * step) % SZ; xi = (np.arange(cs) + gx * step) % SZ
-        tex[np.ix_(yi, xi)] += p * seam[..., None]; tw[np.ix_(yi, xi)] += seam
-tex = tex / np.maximum(tw[..., None], 1e-3)
-# her shot 01's textured patch, measured where it has no detail: the plain patches' grey (89,91,112); the craters and
-# wreckage are what is darker, so the texture's ground is brought to that grey and its detail kept as it is
-base = np.median(tex.reshape(-1, 3), axis=0)
-tex = tex + (np.array([89, 91, 112], np.float32) - base)
-# the game's textured patches read calmer than her busiest corners: detail at 70% of its contrast
-tex = np.array([89, 91, 112], np.float32) + (tex - np.array([89, 91, 112], np.float32)) * 0.7
+    piece = ((sd > 12) & ~marker).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(piece, np.ones((21, 21), np.uint8)))
+    for i in range(1, n):
+        x, y, bw, bh, a2 = st[i]
+        if a2 < 800 or bw > 220 or bh > 220 or x < 3 or y < 3 or x + bw > c.shape[1] - 3 or y + bh > c.shape[0] - 3: continue
+        if marker[y:y + bh, x:x + bw].any(): continue
+        own = piece[y:y + bh, x:x + bw] * (lab[y:y + bh, x:x + bw] == i)
+        m = np.clip(cv2.GaussianBlur(cv2.dilate(own, np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 1.2) * 1.4, 0, 1)
+        clusters.append((cv2.resize(c[y:y + bh, x:x + bw][..., ::-1], None, fx=K, fy=K, interpolation=cv2.INTER_AREA),
+                         cv2.resize(m, None, fx=K, fy=K, interpolation=cv2.INTER_AREA)))
+print(len(clusters), 'wreckage clusters cut')
+gap = np.sqrt(3 * PX * PX / 2)                                    # one in about 3 tiles
+for gy in np.arange(0, SZ, gap):
+    for gx in np.arange(0, SZ, gap):
+        p, m = clusters[rng.integers(len(clusters))]
+        if rng.random() < .5: p, m = p[:, ::-1], m[:, ::-1]
+        stamp(p, m, int(gy + rng.uniform(0, gap)), int(gx + rng.uniform(0, gap)))
 Image.fromarray(np.clip(tex, 0, 255).astype(np.uint8)).save(sys.argv[1], quality=92)
-print('texture ground was', base.round(), 'now 89,91,112')
+L = tex.sum(2); mu = cv2.blur(L, (5, 5)); sdv = np.sqrt(np.maximum(cv2.blur(L * L, (5, 5)) - mu * mu, 0))
+print('texture: detail share', round(float((sdv > 12).mean()), 3))
+N, P = 128, 32
 
 # Where: whole patches in the open ground of step 6's floor (layer-8, 128 tiles repeating), 2.5 to 4 tiles across like
 # the plain ones, kept a little apart from them, until they are about a fifth of the ground as in her shots (01: 22%,
