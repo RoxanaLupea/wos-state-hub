@@ -475,4 +475,4 @@ html.hm-full-screen .hive-page .hm-card { position: fixed; inset: 0; z-index: 10
   background: rgba(14, 18, 30, 0.94); border-radius: 0.75rem; pointer-events: none; }
 
 /* The castle's wreckage: only close up, gone with the castle's grey area's own step out (layer 4). */
-.hm-map.gl-2-full .hm-castle-wreckage, .hm-map.castle-zone-gone .hm-castle-wreckage { display: none; }
+.hm-castle-wreckage { display: none; } /* off until it is rebuilt as the game draws it (her, 22 Dec 17:58) */
