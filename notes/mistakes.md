@@ -306,3 +306,5 @@ Mistakes: 50
 - 21 Dec 20:41: sent "step 2" shot at a zoom where layer 3 was on (layer 4 only fading in); step 2 (layer 4 alone) is editor tile 1.85. Checked the layer classes only after her feedback.
 
 - 22 Dec 05:05: smudge picture laid with a tile half as high as wide; the map uses sqrt(2) to 1, so the smudges stopped short of Fertile's top and bottom.
+
+- 21 Dec 18:5x: removing the tooltips left labelOf unused; the preview build failed from then until 22 Dec 15:52, so her preview showed none of the later pushes. Check the Build and publish run after every push.
