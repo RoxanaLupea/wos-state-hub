@@ -18,12 +18,14 @@ m = np.zeros((S, S), np.uint8)
 while (m > 127).mean() < 0.45:
     p = np.rot90(isl[rng.integers(len(isl))], rng.integers(4))
     if rng.random() < .5: p = p[:, ::-1]
-    size = rng.choice([rng.uniform(2, 4), rng.uniform(4, 9)], p=[.45, .55]) * P
-    f = size / max(p.shape); q = cv2.resize(p, None, fx=f, fy=f, interpolation=cv2.INTER_AREA)
+    SCALE = float(sys.argv[3]) if len(sys.argv) > 3 else 1.5   # her 17:44: a little bigger than the first try (1.0)
+    size = rng.choice([rng.uniform(2, 4), rng.uniform(4, 9)], p=[.45, .55]) * P * SCALE
+    f = size / max(p.shape); q = cv2.resize(p, None, fx=f, fy=f, interpolation=cv2.INTER_LINEAR)
+    if f > 1: q = np.where(cv2.GaussianBlur(q, (0, 0), f * 0.7) > 127, 255, 0).astype(np.uint8)   # the traced tile steps rounded off
     h, w = q.shape; y0, x0 = rng.integers(0, S, 2)
     ys = (np.arange(h) + y0) % S; xs = (np.arange(w) + x0) % S
     m[np.ix_(ys, xs)] = np.maximum(m[np.ix_(ys, xs)], q)
-m = cv2.GaussianBlur(m, (0, 0), 2.5)                   # smooth edges at 16 px a tile, the threshold done by the mask
+m = cv2.GaussianBlur(m, (0, 0), 2.5, borderType=cv2.BORDER_WRAP)   # wrapped, so the floor has no seams                   # smooth edges at 16 px a tile, the threshold done by the mask
 m = np.where(m > 127, 255, np.clip((m.astype(int) - 100) * 4, 0, 255)).astype(np.uint8)
 cv2.imwrite(sys.argv[1], m, [cv2.IMWRITE_WEBP_QUALITY, 90])
 print('dark', round((m > 127).mean() * 100), 'islands', len(isl))
