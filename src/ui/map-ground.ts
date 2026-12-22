@@ -145,7 +145,7 @@ const GROUND = new LayeredGround([
   // The grey area round the castle (the Ruins) has the shapes again, in its own two greys (her shot 15 Dec,
   // map/2026-12-15-28-castle-grey-area); the red zone is this ground under its red glass.
   new GroundZone('fertile', 'rgb(161,170,199)', 'rgb(161,170,199)'),
-  new GroundZone('grey', 'rgb(106,110,135)', 'rgb(95,97,118)'),
+  new GroundZone('grey', 'rgb(111,115,139)', 'rgb(89,91,112)'),
   // The ruins round every fortress, stronghold and facility (her, 22 Dec 16:20-16:21): the Tundra's shapes in the ruins'
   // two greys, a plain soft fade at the edge (tools/images/ground/make_ruins_weight.py; her Tundra shot 06's facility).
   new GroundZone('ruins', 'rgb(116,119,141)', 'rgb(94,96,116)'),
@@ -174,8 +174,8 @@ export function groundMarkup(grid: string, box: { x: number; y: number; width: n
     defs += pattern(`hm-ground-smudge-${i + 1}`, `map/ground/${step.file}`, SMUDGE.pxPerTile / step.times, step.size ?? SMUDGE.size, step.centred === true);
     smudges += `<g class="hm-smudge hm-smudge-${i + 1}" pointer-events="none"><rect ${area} fill="url(#hm-ground-smudge-${i + 1})" mask="url(#hm-ground-smudge-where)"/></g>`;
   });
-  // The castle's wreckage and crater rings up close (her shots 01-03; tools/images/ground/castle_wreckage.py): a floor of
-  // 32 tiles strewn with clusters cut from her shot 02, laid in the tiles' own plane over the castle's grey area.
+  // The castle's second kind of dark spot up close: darker blobs holding the crater rings and wreckage (her shots 01-03;
+  // tools/images/ground/castle_craters.py), a floor of 32 tiles laid in the tiles' own plane over the castle's grey area.
   defs += `<pattern id="hm-castle-wreckage" patternUnits="userSpaceOnUse" width="32" height="32">` +
     `<image href="${imageUrl('map/ground/castle-wreckage')}" width="32" height="32" preserveAspectRatio="none"/></pattern>` +
     `<mask id="hm-castle-wreckage-where" maskUnits="userSpaceOnUse" ${area}>${onTiles('map/ground/zone-grey', grid)}</mask>`;
