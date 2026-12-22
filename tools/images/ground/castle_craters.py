@@ -64,29 +64,37 @@ for name in ('01', '02', '03'):
         clusters.append((c[y0:y1, x0:x1], np.clip(m * 1.3, 0, 1)))
 
 TILES, PPT = 32, 48; SZ = TILES * PPT; K = PPT / 176
-rgb_all = np.zeros((SZ, SZ, 3), np.float32); al = np.zeros((SZ, SZ), np.float32)
-def lay(p, m, y0, x0):
+# Her 18:43: two kinds of dark patches, one plain (the ground's own), one darker with the craters and wreckage in it;
+# the texture is only inside those, nowhere else. The darker patches are drawn here as whole shapes about as big as the
+# game's (up to 2 tiles, rounded, edges bitten in round scallops), covering 12% of the ground; inside each, the
+# texture is the game's own, cut from her blobs.
+TONE = BLOB_TONE[::-1]                                            # RGB 79,81,99
+sheet = np.zeros((SZ, SZ, 3), np.float32); sheet_a = np.zeros((SZ, SZ), np.float32)
+for _ in range(900):                                              # the inside texture: her blobs' own pixels, tiled
+    p, m = blobs[rng.integers(len(blobs))]
     if rng.random() < .5: p, m = p[:, ::-1], m[:, ::-1]
-    p = cv2.resize(np.ascontiguousarray(p), None, fx=K, fy=K, interpolation=cv2.INTER_AREA)
+    p = cv2.resize(np.ascontiguousarray(p), None, fx=K, fy=K, interpolation=cv2.INTER_AREA)[..., ::-1]
     m = cv2.resize(np.ascontiguousarray(m), None, fx=K, fy=K, interpolation=cv2.INTER_AREA)
-    h, w = m.shape; ys = (np.arange(h) + y0) % SZ; xs = (np.arange(w) + x0) % SZ
-    cur = al[np.ix_(ys, xs)]
-    rgb_all[np.ix_(ys, xs)] = rgb_all[np.ix_(ys, xs)] * (1 - m[..., None]) + p * m[..., None]
-    al[np.ix_(ys, xs)] = cur + m * (1 - cur)
-# clusters first, evenly: a jittered grid at the game's 0.28 a square tile
-step = SZ / np.sqrt(0.28 * TILES * TILES)
-for gy in np.arange(0, SZ, step):
-    for gx in np.arange(0, SZ, step):
-        p, m = clusters[rng.integers(len(clusters))]
-        lay(p, m, int(gy + rng.uniform(0, step)), int(gx + rng.uniform(0, step)))
-# then the darker blobs until they cover the game's share; a big one is picked as often as in the game (each by its
-# share of the ground), so one big cluster does not repeat across the screen
-weight = np.array([1 / np.sqrt(m.sum()) for _, m in blobs]); weight /= weight.sum()
-k = 0; covered = np.zeros_like(al)
-while (covered > 0.5).mean() < 0.12 and k < 3000:
-    p, m = blobs[rng.choice(len(blobs), p=weight)]; k += 1
-    y0, x0 = rng.integers(0, SZ, 2)
-    before = al.copy(); lay(p, m, y0, x0); covered = np.maximum(covered, al - before)
-out = np.dstack([np.clip(rgb_all / np.maximum(al[..., None], 1e-3), 0, 255)[..., ::-1], al * 255]).astype(np.uint8)
+    h, w = m.shape; y0, x0 = rng.integers(0, SZ, 2); ys = (np.arange(h) + y0) % SZ; xs = (np.arange(w) + x0) % SZ
+    cur = sheet_a[np.ix_(ys, xs)]
+    sheet[np.ix_(ys, xs)] = sheet[np.ix_(ys, xs)] * (1 - m[..., None]) + p * m[..., None]
+    sheet_a[np.ix_(ys, xs)] = cur + m * (1 - cur)
+inside = sheet * sheet_a[..., None] + TONE * (1 - sheet_a[..., None])
+
+shape = np.zeros((SZ, SZ), np.uint8)
+def disc(cx, cy, r, v):
+    for dx in (-SZ, 0, SZ):
+        for dy in (-SZ, 0, SZ): cv2.circle(shape, (int(cx + dx), int(cy + dy)), int(r), v, -1, cv2.LINE_AA)
+while (shape > 127).mean() < 0.12:
+    cx, cy = rng.uniform(0, SZ, 2); size = rng.uniform(0.5, 1.0) * PPT          # 1-2 tiles across
+    for _ in range(rng.integers(4, 10)):
+        a = rng.uniform(0, 2 * np.pi); d = rng.uniform(0, size * 0.6)
+        disc(cx + d * np.cos(a), cy + d * np.sin(a) * 0.75, rng.uniform(0.25, 0.5) * size, 255)
+# round scallops bitten out of the edges, as the game's crater-edged patches
+edge = cv2.Canny(shape, 50, 150); ys, xs = np.nonzero(edge)
+for i in rng.choice(len(xs), size=len(xs) // 25, replace=False):
+    disc(xs[i] + rng.uniform(-3, 3), ys[i] + rng.uniform(-3, 3), rng.uniform(2.5, 5), 0)
+alpha = cv2.GaussianBlur(shape.astype(np.float32) / 255, (0, 0), 1.2)
+out = np.dstack([np.clip(inside, 0, 255), alpha * 255]).astype(np.uint8)
 Image.fromarray(out).save(sys.argv[1], quality=92)
-print(len(blobs), 'blobs and', len(clusters), 'clusters cut;', k, 'blobs laid')
+print(len(blobs), 'blobs cut for the texture; darker patches cover', round(float((alpha > 0.5).mean()), 2))
