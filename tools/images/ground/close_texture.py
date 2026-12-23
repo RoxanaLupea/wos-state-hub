@@ -15,7 +15,8 @@ for L in (5, 4, 3, 2):
         if 120 < a < 6000 and x > 1 and y > 1 and x + w < 1199 and y + h < 1199 and 0.35 < w / h < 2.8:
             isl.append((l[y:y + h, x:x + w] == i).astype(np.uint8) * 255)
 m = np.zeros((S, S), np.uint8)
-while (m > 127).mean() < 0.45:
+SHARE = float(sys.argv[4]) if len(sys.argv) > 4 else 0.45          # how much is dark (her shots 23 Dec: 45% at step 5b, 37% at 6)
+while (m > 127).mean() < SHARE:
     p = np.rot90(isl[rng.integers(len(isl))], rng.integers(4))
     if rng.random() < .5: p = p[:, ::-1]
     SCALE = float(sys.argv[3]) if len(sys.argv) > 3 else 1.5   # her 17:44: a little bigger than the first try (1.0)
