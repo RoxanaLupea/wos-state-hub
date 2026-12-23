@@ -12,7 +12,7 @@ import { GEAR } from './shell.ts';
 import { ADD_ICON } from './invite-row.ts';
 import { imageUrl } from './event-icon.ts';
 
-const ITEM = (name: string) => imageUrl('items/' + name);
+const ITEM = (name: string) => imageUrl(name.includes('/') ? name : 'items/' + name);
 
 type Buff = 'construction' | 'research' | 'training';
 type Day = 'mon' | 'tue' | 'thu';
@@ -59,9 +59,9 @@ class ConstructionBuff extends BuffKind {
   readonly id = 'construction' as const;
   readonly name = 'Construction';
   fields(): Field[] {
-    return [{ key: 'constructionDays', icon: 'speedup-construction', colour: 'blue', name: 'Construction speedups', unit: 'days', short: 'Constr.' },
-      { key: 'fireCrystals', icon: 'fire-crystals', colour: 'orange', name: 'Fire Crystals', short: 'FC' },
-      { key: 'refined', icon: 'refined-fire-crystal', colour: 'orange', name: 'Refined Fire Crystals', short: 'RFC' }];
+    return [{ key: 'constructionDays', icon: 'form/speeds', colour: '', name: 'Construction speedups', unit: 'days', short: 'Constr.' },
+      { key: 'fireCrystals', icon: 'form/FC', colour: '', name: 'Fire Crystals', short: 'FC' },
+      { key: 'refined', icon: 'form/RFC', colour: '', name: 'Refined Fire Crystals', short: 'RFC' }];
   }
   points(a: Amounts, counted: Set<keyof Amounts>): number {
     return this.minutes(a.constructionDays) + this.once(counted, 'fireCrystals', a.fireCrystals * POINTS.fireCrystal) +
@@ -72,9 +72,9 @@ class ResearchBuff extends BuffKind {
   readonly id = 'research' as const;
   readonly name = 'Research';
   fields(): Field[] {
-    return [{ key: 'researchDays', icon: 'speedup-research', colour: 'blue', name: 'Research speedups', unit: 'days', short: 'Research' },
-      { key: 'shards', icon: 'fire-crystal-shard', colour: 'orange', name: 'Fire Crystal Shards', short: 'FCS' },
-      { key: 'refined', icon: 'refined-fire-crystal', colour: 'orange', name: 'Refined Fire Crystals', short: 'RFC' }];
+    return [{ key: 'researchDays', icon: 'form/speeds', colour: '', name: 'Research speedups', unit: 'days', short: 'Research' },
+      { key: 'shards', icon: 'form/FCS', colour: '', name: 'Fire Crystal Shards', short: 'FCS' },
+      { key: 'refined', icon: 'form/RFC', colour: '', name: 'Refined Fire Crystals', short: 'RFC' }];
   }
   points(a: Amounts, counted: Set<keyof Amounts>): number {
     return this.minutes(a.researchDays) + this.once(counted, 'shards', a.shards * POINTS.shard) +
@@ -85,7 +85,7 @@ class TrainingBuff extends BuffKind {
   readonly id = 'training' as const;
   readonly name = 'Training';
   fields(): Field[] {
-    return [{ key: 'trainingDays', icon: 'speedup-training', colour: 'blue', name: 'Training speedups', unit: 'days', short: 'Training' }];
+    return [{ key: 'trainingDays', icon: 'form/speeds', colour: '', name: 'Training speedups', unit: 'days', short: 'Training' }];
   }
   points(a: Amounts): number { return this.minutes(a.trainingDays); }
 }
@@ -196,7 +196,7 @@ function formPart(): string {
     const shown = section.fields().filter(field => !(field.key === 'shards' && prep.mine.research === 'Normal') &&
       !(field.key === 'refined' && !section.has('construction') && prep.mine.research !== 'Exalted'));
     const amounts = shown.map(field => `<label class="sp-field"><span class="sp-label">${field.name}</span>` +
-      `<span class="sp-row">${tile(field.icon, field.colour)}<input class="text-input" inputmode="numeric">${field.unit ? `<i>${field.unit}</i>` : ''}</span></label>`).join('');
+      `<span class="sp-row"><img class="sp-pic-item" src="${ITEM(field.icon)}" alt=""><input class="text-input" inputmode="numeric">${field.unit ? `<i>${field.unit}</i>` : ''}</span></label>`).join('');
     const mine = section.titles.flatMap(title => prep.mine.spots[section.key + '|' + title] ?? []).sort((x, y) => x - y);
     return `<section class="sp-group"><h3 class="sp-group-title">${DAY_NAME[section.day]} · ${section.name}</h3>` +
       `<p class="sp-group-role">${section.titles.map(title => TITLE_NAME[title]).join(' / ')}</p><p class="sp-group-note">${section.note}</p>` +
