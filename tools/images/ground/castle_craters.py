@@ -164,7 +164,7 @@ for i, (px, py) in enumerate(pts):
     d = dx * dx + dy * dy; better = d < best; best[better] = d[better]; lab_small[better] = i + 1
 markers = cv2.resize(lab_small, (S2, S2), interpolation=cv2.INTER_NEAREST)
 area = np.bincount((markers * dark).ravel(), minlength=k + 1); area[0] = 0
-order = rng.permutation(np.arange(1, k + 1)); chosen = []; total = 0; want = 0.4 * dark.sum()    # her castle shots: 12-22% textured
+order = rng.permutation(np.arange(1, k + 1)); chosen = []; total = 0; want = 0.3 * dark.sum()    # her castle shots: 12-22% textured (lighter for the map, 23 Dec)
 for i in order:
     if total >= want: break
     if area[i] == 0: continue
