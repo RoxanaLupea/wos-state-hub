@@ -1,10 +1,11 @@
 // SvS > Preparation: the title appointments of the preparation days (her, 23 Dec), from her old form ("SvS Appointments
 // Form", saving to "1060_SVS Prep"). R4s set the day each buff is used (the gear); that gives the page its lists:
 // Construction and Research may share a day, Training stays on its own.
-// On a computer, as SvS Battle sits on the grid: who applied and what they have on the left (6 columns), then a list
-// per buff day (5 columns each), each a card that scrolls on its own. A list is the title's spots as the game shows
-// them: the time, the player once an R4 confirms him, the applications (a tap opens them), Apply. Apply opens the form
-// (her form's design) on the left, with Cancel and Save; the lists stay on the right.
+// On a computer everything at once, no switch (her, 23 Dec: "There's enough space to display everything"): the buff days
+// announced on a timeline as Tyrant's Overview, the player's application (her form's design, Save; once saved its values
+// with Edit), then a list per buff day. A list is the title's spots as the game shows them: the time, the player once an
+// R4 confirms him, the applications (a tap opens them with what each has and his points, the best first), Apply.
+// On a phone the same cards one at a time, picked with the tabs.
 // First build on the preview with made-up applications; nothing is saved yet.
 import './svs-prep.css';
 import { escapeForPage } from './escape.ts';
@@ -19,6 +20,7 @@ type Day = 'mon' | 'tue' | 'thu';
 type Title = 'vp' | 'moe';
 
 const DAY_NAME: Record<Day, string> = { mon: 'Monday', tue: 'Tuesday', thu: 'Thursday' };
+const DAY_OFFSET: Record<Day, number> = { mon: 0, tue: 1, thu: 3 };
 const TITLE_NAME: Record<Title, string> = { vp: 'Vice President', moe: 'Minister of Education' };
 const TITLE_BUFFS: Record<Title, [string, string][]> = {
   vp: [['Construction', '+10%'], ['Research', '+10%'], ['Training', '+10%']],
@@ -33,61 +35,80 @@ const NOTE_TRAINING = 'Pick one Preferred Time. Priority is given to high speedu
 // Points per item on the preparation days, from the guides (Out of Games, 23 Dec): a minute of speedups 30, a Fire
 // Crystal 2,000, a Refined Fire Crystal 30,000, a Fire Crystal Shard 1,000.
 const POINTS = { speedupMinute: 30, fireCrystal: 2000, refined: 30000, shard: 1000 };
+// Training (her, 23 Dec): points per troop by tier, and the original seconds a troop takes (the same for infantry,
+// lancers and marksmen), checked against her training screens at 296.20%.
+const TROOP_POINTS: Record<number, number> = { 10: 60, 11: 75, 12: 94 };
+const TROOP_SECONDS: Record<number, number> = { 1: 12, 2: 17, 3: 24, 4: 32, 5: 44, 6: 60, 7: 83, 8: 113, 9: 131, 10: 152, 11: 180, 12: 215 };
+// The title's training buff: Minister of Education +50%, Vice President +10%.
+const TITLE_TRAINING: Record<Title, number> = { moe: 0.5, vp: 0.1 };
+// Normal training's tier until the player's top tier comes from his account.
+const NORMAL_TIER = 11;
 
 interface Amounts { constructionDays: number; researchDays: number; trainingDays: number; fireCrystals: number; refined: number;
-  shards: number; researchType: string; trainingType: string }
+  shards: number; trainingSpeed: number; toPromote: number; researchType: string; trainingType: string }
 interface Applicant { id: string; name: string; playerId: string; tag: string; amounts: Amounts; spots: Partial<Record<Buff, number[]>> }
 
 // Each buff is a kind of thing with its own amounts and points; a section is a day's buffs together, so Construction and
 // Research on one day share one form part and one list (their Refined Fire Crystals asked once).
-interface Field { key: keyof Amounts; icon: string; colour: string; name: string; unit?: string; short: string }
+interface Field { key: keyof Amounts; icon: string; name: string; unit?: string; speedup?: boolean }
 abstract class BuffKind {
   abstract readonly id: Buff;
   abstract readonly name: string;
   // The amounts this buff asks for, in her form's order.
   abstract fields(): Field[];
-  // The points those amounts make on its day; an amount another buff of the day already counted is not counted again.
-  abstract points(amounts: Amounts, counted: Set<keyof Amounts>): number;
+  // The points those amounts make on its day, exact; only the total is rounded.
+  abstract points(amounts: Amounts, title: Title): number;
   protected minutes(days: number): number { return days * 1440 * POINTS.speedupMinute; }
-  protected once(counted: Set<keyof Amounts>, key: keyof Amounts, value: number): number {
-    if (counted.has(key)) return 0;
-    counted.add(key);
-    return value;
-  }
 }
 class ConstructionBuff extends BuffKind {
   readonly id = 'construction' as const;
   readonly name = 'Construction';
   fields(): Field[] {
-    return [{ key: 'constructionDays', icon: 'form/speeds', colour: '', name: 'Construction speedups', unit: 'days', short: 'Constr.' },
-      { key: 'fireCrystals', icon: 'form/FC', colour: '', name: 'Fire Crystals', short: 'FC' },
-      { key: 'refined', icon: 'form/RFC', colour: '', name: 'Refined Fire Crystals', short: 'RFC' }];
+    return [{ key: 'constructionDays', icon: 'form/speeds', name: 'Construction speedups', unit: 'days', speedup: true },
+      { key: 'fireCrystals', icon: 'form/FC', name: 'Fire Crystals' },
+      { key: 'refined', icon: 'form/RFC', name: 'Refined Fire Crystals' }];
   }
-  points(a: Amounts, counted: Set<keyof Amounts>): number {
-    return this.minutes(a.constructionDays) + this.once(counted, 'fireCrystals', a.fireCrystals * POINTS.fireCrystal) +
-      this.once(counted, 'refined', a.refined * POINTS.refined);
+  // Refined counts each time it is used (her, 23 Dec): on a shared day it counts for Construction and for Research.
+  points(a: Amounts): number {
+    return this.minutes(a.constructionDays) + a.fireCrystals * POINTS.fireCrystal + a.refined * POINTS.refined;
   }
 }
 class ResearchBuff extends BuffKind {
   readonly id = 'research' as const;
   readonly name = 'Research';
   fields(): Field[] {
-    return [{ key: 'researchDays', icon: 'form/speeds', colour: '', name: 'Research speedups', unit: 'days', short: 'Research' },
-      { key: 'shards', icon: 'form/FCS', colour: '', name: 'Fire Crystal Shards', short: 'FCS' },
-      { key: 'refined', icon: 'form/RFC', colour: '', name: 'Refined Fire Crystals', short: 'RFC' }];
+    return [{ key: 'researchDays', icon: 'form/speeds', name: 'Research speedups', unit: 'days', speedup: true },
+      { key: 'shards', icon: 'form/FCS', name: 'Fire Crystal Shards' },
+      { key: 'refined', icon: 'form/RFC', name: 'Refined Fire Crystals' }];
   }
-  points(a: Amounts, counted: Set<keyof Amounts>): number {
-    return this.minutes(a.researchDays) + this.once(counted, 'shards', a.shards * POINTS.shard) +
-      this.once(counted, 'refined', a.refined * POINTS.refined);
+  // Her form's rule: Shards with Helios or Exalted research, Refined for research only with Exalted.
+  points(a: Amounts): number {
+    return this.minutes(a.researchDays) + (a.researchType === 'Normal' ? 0 : a.shards * POINTS.shard) +
+      (a.researchType === 'Exalted' ? a.refined * POINTS.refined : 0);
   }
 }
 class TrainingBuff extends BuffKind {
   readonly id = 'training' as const;
   readonly name = 'Training';
   fields(): Field[] {
-    return [{ key: 'trainingDays', icon: 'form/speeds', colour: '', name: 'Training speedups', unit: 'days', short: 'Training' }];
+    return [{ key: 'trainingDays', icon: 'form/speeds', name: 'Training speedups', unit: 'days', speedup: true },
+      { key: 'trainingSpeed', icon: '', name: 'Training speed', unit: '%' },
+      { key: 'toPromote', icon: '', name: 'Troops to promote' }];
   }
-  points(a: Amounts): number { return this.minutes(a.trainingDays); }
+  // Troops, not speedups, make the points (her, 23 Dec). The time a troop takes is its original time divided by
+  // 1 + training speed + the title's buff; promotions first, as many as the player has to promote, the rest of the
+  // speedups train at the top tier. A promotion scores, and takes, the difference between the two tiers.
+  points(a: Amounts, title: Title): number {
+    const speed = 1 + a.trainingSpeed / 100 + TITLE_TRAINING[title];
+    const seconds = a.trainingDays * 86400;
+    const promote = a.trainingType.startsWith('Promote');
+    const top = promote ? Number(a.trainingType.slice(-2)) : NORMAL_TIER;
+    if (!promote) return seconds / (TROOP_SECONDS[top] / speed) * TROOP_POINTS[top];
+    const promotionTime = (TROOP_SECONDS[top] - TROOP_SECONDS[top - 1]) / speed;
+    const promoted = Math.min(a.toPromote, seconds / promotionTime);
+    const trained = (seconds - promoted * promotionTime) / (TROOP_SECONDS[top] / speed);
+    return promoted * (TROOP_POINTS[top] - TROOP_POINTS[top - 1]) + trained * TROOP_POINTS[top];
+  }
 }
 const BUFF_KINDS: Record<Buff, BuffKind> = { construction: new ConstructionBuff(), research: new ResearchBuff(), training: new TrainingBuff() };
 
@@ -104,16 +125,24 @@ class Section {
   fields(): Field[] {
     const seen = new Set<keyof Amounts>();
     const all = this.buffs.flatMap(buff => buff.fields()).filter(field => !seen.has(field.key) && seen.add(field.key));
-    return all.filter(field => field.unit).concat(all.filter(field => !field.unit));
+    return all.filter(field => field.speedup).concat(all.filter(field => !field.speedup));
   }
-  points(applicant: Applicant): number {
-    const counted = new Set<keyof Amounts>();
-    return this.buffs.reduce((sum, buff) => sum + buff.points(applicant.amounts, counted), 0);
+  points(amounts: Amounts, title: Title = this.titles[0]): number {
+    return Math.round(this.buffs.reduce((sum, buff) => sum + buff.points(amounts, title), 0));
+  }
+  // The amounts her form asks for with the types picked: Shards with Helios or Exalted, Refined for research with Exalted
+  // (Construction always uses it), troops to promote only when promoting.
+  shownFields(amounts: Amounts): Field[] {
+    return this.fields().filter(field => !(field.key === 'shards' && amounts.researchType === 'Normal') &&
+      !(field.key === 'refined' && !this.has('construction') && amounts.researchType !== 'Exalted') &&
+      !(field.key === 'toPromote' && !amounts.trainingType.startsWith('Promote')));
   }
   spotsOf(applicant: Applicant): number[] {
     return Array.from(new Set(this.buffs.flatMap(buff => applicant.spots[buff.id] ?? []))).sort((x, y) => x - y);
   }
   applicants(): Applicant[] { return SAMPLE.filter(one => this.spotsOf(one).length); }
+  // The day's date: the preparation's first day is Monday.
+  dayNumber(prepStart: number): number { return prepStart + DAY_OFFSET[this.day]; }
 }
 
 // Made-up applications, to see the page with people in it.
@@ -129,20 +158,25 @@ const SAMPLE: Applicant[] = [
 ].map(([name, playerId, tag, c, r, t, fc, rfc, fcs, rtype, ttype, cs, rs, ts], index) => ({
   id: 'p' + index, name: name as string, playerId: playerId as string, tag: tag as string,
   amounts: { constructionDays: c as number, researchDays: r as number, trainingDays: t as number, fireCrystals: fc as number,
-    refined: rfc as number, shards: fcs as number, researchType: rtype as string, trainingType: ttype as string },
+    refined: rfc as number, shards: fcs as number, trainingSpeed: 180 + index * 15, toPromote: 150000 + index * 20000,
+    researchType: rtype as string, trainingType: ttype as string },
   spots: { construction: cs as number[], research: rs as number[], training: ts as number[] }
 }));
+
+
+const BLANK: Amounts = { constructionDays: 0, researchDays: 0, trainingDays: 0, fireCrystals: 0, refined: 0, shards: 0, trainingSpeed: 0,
+  toPromote: 0, researchType: 'Helios', trainingType: 'Promote T12' };
 
 // What the page keeps while it is open (nothing is saved yet).
 const prep = {
   days: { construction: 'mon', research: 'mon', training: 'thu' } as Record<Buff, Day>,
   settingsOpen: false,
-  left: 'form' as 'form' | 'applied', // the left card: the player's application, or who applied
   opened: '' as string,            // "<section>|<title>|<spot>": the spot whose applications are shown
   thursdayTitle: 'moe' as Title,   // Training's title shown: Minister of Education, or Vice President for the overflow
-  phoneCard: 'applications' as string, // on a phone: which card shows
+  phoneCard: 'buffs' as string,    // on a phone: which card shows
   confirmed: { 'construction-research|vp|2': 'p4' } as Record<string, string>,
-  mine: { research: 'Helios', training: 'Promote T12', spots: {} as Record<string, number[]> }
+  // The player's application: the form until he saves it, then its values with Edit (editing.md).
+  mine: { amounts: { ...BLANK }, comments: {} as Record<string, string>, spots: {} as Record<string, number[]>, saved: false, editing: false }
 };
 
 function sections(): Section[] {
@@ -154,77 +188,89 @@ function sections(): Section[] {
   return (['mon', 'tue', 'thu'] as Day[]).filter(day => byDay.has(day)).map(day => new Section(day, byDay.get(day) as BuffKind[]));
 }
 
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dateOf = (day: number) => new Date(day * 86400000);
 const shortPoints = (points: number) => points >= 1e6 ? (points / 1e6).toFixed(points >= 1e8 ? 0 : 1) + 'M' : Math.round(points / 1000) + 'K';
 const shortAmount = (value: number) => value >= 10000 ? (value / 1000).toFixed(value >= 100000 ? 0 : 1).replace(/\.0$/, '') + 'K' : value.toLocaleString('en-US');
+const amountText = (field: Field, value: number) => field.speedup ? value + 'd' : field.unit === '%' ? value + '%' : shortAmount(value);
 const clock = (spot: number) => String(Math.floor(spot / 2)).padStart(2, '0') + ':' + (spot % 2 ? '30' : '00');
 const spotText = (spot: number) => clock(spot) + '-' + (spot === 47 ? '24:00' : clock(spot + 1));
-const pic = (name: string, kind = 'att-pic') => `<span class="${kind}">${escapeForPage(Array.from(name)[0] ?? '?')}</span>`;
-const tile = (icon: string, colour: string) => `<span class="reward-tile tile-${colour}"><img src="${ITEM(icon)}" alt=""></span>`;
-// Her title pictures replace these (she sends them).
-const titleLogo = (title: Title) => `<span class="sp-title-logo" aria-hidden="true">${title === 'vp' ? 'VP' : 'ME'}</span>`;
+const itemPic = (field: Field, kind: string) => field.icon ? `<img class="${kind}" src="${ITEM(field.icon)}" alt="${field.name}" title="${field.name}">` : '';
 const PERSON = '<svg class="sp-person" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5Z"/></svg>';
 const ARROW = (way: 'left' | 'right') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${way === 'left' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg>`;
-const TICK = '<svg class="edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const PENCIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>';
+// A card's head as a Tyrant column's: the name in spaced caps, its action at the right.
+const head = (name: string, action = '') => `<h2 class="ts-colhead"><span>${name}</span>${action}</h2>`;
 
-// Who applied and what they have: a part per section, one line per player as Attendance's rows, the best first.
-function applicationsCard(): string {
-  return `<div class="work-page inv inset att sp-who-applied">` + sections().map(section => {
-    const fields = section.fields();
-    const rows = section.applicants().map(one => ({ one, points: section.points(one) })).sort((x, y) => y.points - x.points);
-    // The amounts' heads are their game pictures, named on hover.
-    const head = `<div class="att-row att-head" style="--sp-cols:${fields.length}"><span></span><span class="att-player-head">Player</span>` +
-      fields.map(field => `<span class="sp-head-pic" title="${field.name}"><img src="${ITEM(field.icon)}" alt="${field.name}"></span>`).join('') + '<span>Points</span></div>';
-    return `<section class="sp-part"><h3 class="sp-part-title">${DAY_NAME[section.day]} <span>${section.name}</span></h3><div class="att-list">${head}<div class="att-rows">` +
-      (rows.length ? rows.map(({ one, points }, index) => `<div class="att-row${index < 3 ? ' best' : ''}" style="--sp-cols:${fields.length}">` +
-        pic(one.name) + `<span class="att-who"><b>${escapeForPage(one.name)}</b><i>${escapeForPage(one.tag)} · ${escapeForPage(one.playerId)}</i></span>` +
-        fields.map(field => `<span class="sp-amt">${field.unit ? one.amounts[field.key] + 'd' : shortAmount(one.amounts[field.key] as number)}</span>`).join('') +
-        `<span class="sp-pts">${shortPoints(points)}</span></div>`).join('') : '<p class="empty">No one has applied yet.</p>') +
-      `</div></div></section>`;
+// The buff days announced (her, 23 Dec: "We have no place that announces when the titles are gonna be"): a timeline as
+// Tyrant's Overview, a card per buff day with its date, the title and what it gives.
+function buffsCard(prepStart: number, today: number): string {
+  return head('Buffs') + '<div class="ts-line">' + sections().map(section => {
+    const day = section.dayNumber(prepStart);
+    const date = dateOf(day);
+    const title = section.titles[0];
+    const boosts = TITLE_BUFFS[title].filter(([name]) => name === 'Capacity' || section.has(name.toLowerCase() as Buff));
+    const confirmed = Object.keys(prep.confirmed).filter(key => key.startsWith(section.key + '|')).length;
+    return `<section class="ts-phase${day === today ? ' ts-now' : ''}"><div class="ts-when">${WEEKDAYS[date.getUTCDay()]} ${date.getUTCDate()}<br>${MONTHS[date.getUTCMonth()]}</div>` +
+      `<h3>${section.name}</h3><div class="ts-key">${TITLE_NAME[title]}</div>` +
+      `<div class="ts-boosts sp-boosts">${boosts.map(([name, value]) => `<div><b>${value}</b><span>${name}</span></div>`).join('')}</div>` +
+      (section.has('training') ? `<div class="ts-sub">Vice President <b>+10%</b> Training for the overflow.</div>` : '') +
+      `<div class="ts-sub"><b>${section.applicants().length}</b> applied · <b>${confirmed}</b> confirmed</div></section>`;
   }).join('') + '</div>';
 }
 
-// The application form, her form's layout (her, 23 Dec: "Everything was grouped together. The images for things were
-// placed in a certain spot. The numbers were in a certain spot. I designed that on purpose"): a group per day with its
-// title, the title's name and her note; the type first; each amount with its name above and its picture, the number and
-// its unit on one line, side by side where they fit. It shows whether or not the player has applied yet.
-function formPart(): string {
-  return sections().map(section => {
-    const picks = (kind: 'research' | 'training', words: string[]) => `<div class="sp-field wide"><span class="sp-label">${kind === 'research' ? 'Research type' : 'Training type'}</span>` +
-      `<div class="pick-words">${words.map(word => `<button type="button" class="pick-word${prep.mine[kind] === word ? ' on' : ''}" data-prep="type|${kind}|${word}">${word}</button>`).join('')}</div></div>`;
-    // Her form's rule: Shards with Helios or Exalted research, Refined for research with Exalted (Construction always
-    // uses it, so on a shared day it stays).
-    const shown = section.fields().filter(field => !(field.key === 'shards' && prep.mine.research === 'Normal') &&
-      !(field.key === 'refined' && !section.has('construction') && prep.mine.research !== 'Exalted'));
-    const amounts = shown.map(field => `<label class="sp-field"><span class="sp-label">${field.name}</span>` +
-      `<span class="sp-row"><img class="sp-pic-item" src="${ITEM(field.icon)}" alt=""><input class="text-input" inputmode="numeric">${field.unit ? `<i>${field.unit}</i>` : ''}</span></label>`).join('');
+// The player's application, her form's layout (her, 23 Dec: "Everything was grouped together. The images for things were
+// placed in a certain spot. The numbers were in a certain spot. I designed that on purpose"): a group per buff day with
+// its title, the title's name and her note; the type first; each amount with its name above and its picture, the number
+// and its unit on one line, side by side; the comment; the spots picked. Shown before applying, with Save; once saved,
+// the same groups as values with Edit.
+function applicationCard(): string {
+  const a = prep.mine.amounts;
+  const editing = !prep.mine.saved || prep.mine.editing;
+  const action = editing
+    ? `<button type="button" class="ts-action sp-save" data-prep="save">${TICK}Save</button>`
+    : `<button type="button" class="ts-action" data-prep="edit">${PENCIL}Edit</button>`;
+  const groups = sections().map(section => {
     const mine = section.titles.flatMap(title => prep.mine.spots[section.key + '|' + title] ?? []).sort((x, y) => x - y);
-    return `<section class="sp-group"><h3 class="sp-group-title">${DAY_NAME[section.day]} · ${section.name}</h3>` +
-      `<p class="sp-group-role">${section.titles.map(title => TITLE_NAME[title]).join(' / ')}</p><p class="sp-group-note">${section.note}</p>` +
-      (section.has('research') ? picks('research', ['Normal', 'Helios', 'Exalted']) : '') +
-      (section.has('training') ? picks('training', ['Promote T11', 'Promote T12', 'Normal']) : '') +
+    const top = `<section class="sp-group"><h3 class="sp-group-title">${DAY_NAME[section.day]} · ${section.name}</h3>` +
+      `<p class="sp-group-role">${section.titles.map(title => TITLE_NAME[title]).join(' / ')}</p>`;
+    const spots = `<p class="sp-group-spots${mine.length ? ' has' : ''}">${mine.length ? mine.map(spotText).join(' · ') : 'No spot picked yet: Apply on a spot in the list.'}</p>`;
+    const estimate = `<p class="sp-estimate">Estimated points <b>${section.points(a).toLocaleString('en-US')}</b></p>`;
+    const comment = prep.mine.comments[section.key] ?? '';
+    if (!editing) {
+      const types = [section.has('research') ? a.researchType + ' research' : '', section.has('training') ? a.trainingType : ''].filter(Boolean).join(' · ');
+      return top + (types ? `<p class="sp-type">${types}</p>` : '') +
+        `<div class="sp-values">${section.shownFields(a).map(field => `<span class="sp-value">${itemPic(field, 'sp-value-pic')}` +
+          `<b>${amountText(field, a[field.key] as number)}</b>${field.icon ? '' : `<i>${field.name}</i>`}</span>`).join('')}</div>` +
+        (comment ? `<p class="sp-comment">${escapeForPage(comment)}</p>` : '') + estimate + spots + '</section>';
+    }
+    const picks = (kind: 'researchType' | 'trainingType', words: string[]) => `<div class="sp-field wide"><span class="sp-label">${kind === 'researchType' ? 'Research type' : 'Training type'}</span>` +
+      `<div class="pick-words">${words.map(word => `<button type="button" class="pick-word${a[kind] === word ? ' on' : ''}" data-prep="type|${kind}|${word}">${word}</button>`).join('')}</div></div>`;
+    const amounts = section.shownFields(a).map(field => `<label class="sp-field"><span class="sp-label">${field.name}</span>` +
+      `<span class="sp-row">${itemPic(field, 'sp-pic-item')}<input class="text-input" inputmode="numeric" data-amount="${field.key}" value="${a[field.key] || ''}">` +
+      `${field.unit ? `<i>${field.unit}</i>` : ''}</span></label>`).join('');
+    return top + `<p class="sp-group-note">${section.note}</p>` +
+      (section.has('research') ? picks('researchType', ['Normal', 'Helios', 'Exalted']) : '') +
+      (section.has('training') ? picks('trainingType', ['Promote T11', 'Promote T12', 'Normal']) : '') +
       `<div class="sp-fields">${amounts}</div>` +
-      `<label class="sp-field wide"><span class="sp-label">Comment</span><input class="text-input"></label>` +
-      `<p class="sp-group-spots${mine.length ? ' has' : ''}">${mine.length ? mine.map(spotText).join(' · ') : 'No spot picked yet: Apply on a spot in the list.'}</p></section>`;
+      `<label class="sp-field wide"><span class="sp-label">Comment</span><input class="text-input sp-comment-input" data-comment="${section.key}" value="${escapeForPage(comment)}"></label>` +
+      estimate + spots + '</section>';
   }).join('');
-}
-function leftCard(): string {
-  const showing = prep.left;
-  const switcher = `<div class="sp-left-head"><div class="work-choices">` +
-    [['form', 'Your application'], ['applied', 'Who applied']].map(([key, word]) =>
-      `<button type="button" class="work-choice${showing === key ? ' on' : ''}" data-prep="left|${key}" data-label="${word}"><span>${word}</span></button>`).join('') +
-    `</div>${showing === 'form' ? `<span class="form-actions"><button type="button" class="edit-button sp-save" data-prep="save">${TICK}<span><span class="words">Save</span></span></button></span>` : ''}</div>`;
-  return switcher + (showing === 'form' ? `<div class="sp-form">${formPart()}</div>` : applicationsCard());
+  return head('Your application', action) + `<div class="sp-form">${groups}</div>`;
 }
 
-// A buff day's list: the day and its buffs, the title as the game shows it, then its spots.
-function listCard(section: Section, admin: boolean): string {
+// A buff day's list: the day, the title as the game shows it, then its spots. A spot opens to who applied for it, what
+// each has and his points, the best first as the recommendation; R4s confirm one, or add a player.
+function listCard(section: Section, admin: boolean, prepStart: number): string {
   const title: Title = section.has('training') ? prep.thursdayTitle : 'vp';
   const step = (way: 'left' | 'right') => section.titles.length > 1
     ? `<button type="button" class="sp-title-step" data-prep="title" aria-label="${TITLE_NAME[title === 'moe' ? 'vp' : 'moe']}">${ARROW(way)}</button>` : '<span></span>';
   const mineKey = section.key + '|' + title;
   const mine = prep.mine.spots[mineKey] ?? [];
   const ranked = (spot: number) => section.applicants().filter(one => section.spotsOf(one).includes(spot))
-    .map(one => ({ one, points: section.points(one) })).sort((x, y) => y.points - x.points);
+    .map(one => ({ one, points: section.points(one.amounts, title) })).sort((x, y) => y.points - x.points);
   let rows = '';
   for (let spot = 0; spot < 48; spot++) {
     const key = `${section.key}|${title}|${spot}`;
@@ -235,77 +281,93 @@ function listCard(section: Section, admin: boolean): string {
     const open = prep.opened === key;
     rows += `<div class="sp-spot${isMine ? ' mine' : ''}${open ? ' open' : ''}">` +
       `<button type="button" class="sp-spot-line" data-prep="open|${key}" aria-expanded="${open}"><span class="sp-time">${spotText(spot)}</span>` +
-      `<span class="sp-who">${confirmed ? `${pic(confirmed.name, 'sp-pic')}<b>${escapeForPage(confirmed.name)}</b>` : '<span class="sp-none">None</span>'}</span>` +
+      `<span class="sp-who">${confirmed ? `<b>${escapeForPage(confirmed.name)}</b>` : '<span class="sp-none">None</span>'}</span>` +
       `<span class="sp-count">${PERSON}${applications.length}</span></button>` +
       `<button type="button" class="${isMine ? 'sp-applied' : 'sp-apply'}" data-prep="apply|${mineKey}|${spot}">${isMine ? 'Applied' : 'Apply'}</button>`;
     if (open) {
-      rows += `<div class="sp-applications">` + (applications.length ? applications.map(({ one, points }) => {
+      rows += `<div class="sp-applications">` + (applications.length ? applications.map(({ one, points }, index) => {
         const isConfirmed = prep.confirmed[key] === one.id;
-        const others = section.spotsOf(one).filter(other => other !== spot);
-        return `<div class="sp-application${isConfirmed ? ' confirmed' : ''}">${pic(one.name, 'sp-pic')}` +
-          `<span class="sp-app-name"><b>${escapeForPage(one.name)}</b><small>${others.length ? 'Also ' + others.map(clock).join(', ') : 'Only this spot'}</small></span>` +
-          `<span class="sp-points">${shortPoints(points)}</span>` +
+        const has = section.shownFields(one.amounts).map(field => `<span>${itemPic(field, 'sp-has-pic')}${amountText(field, one.amounts[field.key] as number)}</span>`).join('');
+        return `<div class="sp-application${isConfirmed ? ' confirmed' : ''}${index === 0 ? ' best' : ''}">` +
+          `<span class="sp-app-name"><b>${escapeForPage(one.name)}</b><small class="sp-has">${has}</small></span>` +
+          `<span class="sp-points"><b>${shortPoints(points)}</b>${index === 0 ? '<small>Recommended</small>' : ''}</span>` +
           (admin ? `<button type="button" class="sp-confirm${isConfirmed ? ' on' : ''}" data-prep="confirm|${key}|${isConfirmed ? '' : one.id}">${isConfirmed ? 'Confirmed' : 'Confirm'}</button>` : '') + '</div>';
       }).join('') : '<p class="sp-empty">No applications.</p>') +
         (admin ? `<button type="button" class="edit-button sp-add">${ADD_ICON}<span><span class="words">Add a player</span></span></button>` : '') + `</div>`;
     }
     rows += '</div>';
   }
-  return `<div class="sp-list"><div class="sp-list-head"><span class="sp-list-day">${DAY_NAME[section.day]}</span><span class="sp-list-buffs">${section.name}</span></div>` +
-    `<div class="sp-title">${step('left')}<div class="sp-title-mid">${titleLogo(title)}<div><b>${TITLE_NAME[title]}</b>` +
-    `<span>${TITLE_BUFFS[title].map(([name, value]) => `${name} <em>${value}</em>`).join('<i>·</i>')}</span></div></div>${step('right')}</div>` +
-    `<div class="sp-spots">${rows}</div></div>`;
+  const date = dateOf(section.dayNumber(prepStart));
+  return head(`${DAY_NAME[section.day]} <i>${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}</i>`) +
+    `<div class="sp-title">${step('left')}<div class="sp-title-mid"><b>${TITLE_NAME[title]}</b>` +
+    `<span>${TITLE_BUFFS[title].map(([name, value]) => `${name} <em>${value}</em>`).join('<i>·</i>')}</span></div>${step('right')}</div>` +
+    `<div class="sp-spots">${rows}</div>`;
 }
 
 // The R4s' settings: the day each buff is used. Construction and Research on the preparation's first two days,
 // Training on Thursday.
 function settingsPopup(): string {
   if (!prep.settingsOpen) return '';
-  const row = (buff: Buff, days: Day[]) => `<div class="sp-set-row">${tile('speedup-' + buff, 'blue')}<b>${BUFF_KINDS[buff].name}</b><div class="pick-words">` +
+  const row = (buff: Buff, days: Day[]) => `<div class="sp-set-row"><img class="sp-pic-item" src="${ITEM('form/speeds')}" alt=""><b>${BUFF_KINDS[buff].name}</b><div class="pick-words">` +
     days.map(day => `<button type="button" class="pick-word${prep.days[buff] === day ? ' on' : ''}" data-prep="day|${buff}|${day}">${DAY_NAME[day]}</button>`).join('') + '</div></div>';
   return `<div class="sp-backdrop" data-prep="close"></div><div class="sp-settings" role="dialog" aria-label="Settings">` +
-    `<div class="sp-settings-head"><b>Buffs</b><button type="button" class="sp-close" data-prep="close" aria-label="Close">×</button></div>` +
+    `<div class="sp-settings-head"><b>Settings</b><button type="button" class="sp-close" data-prep="close" aria-label="Close">×</button></div>` +
     row('construction', ['mon', 'tue']) + row('research', ['mon', 'tue']) + row('training', ['thu']) + '</div>';
 }
 
 // The page's controls: on a phone the cards one at a time, as SvS Battle's (her, 10 Dec); for R4s the gear.
 export function prepControls(admin: boolean): string {
-  const cards = [['applications', 'Application'], ...sections().map(section => [section.key, DAY_NAME[section.day]])];
+  const cards = [['buffs', 'Buffs'], ['application', 'Application'], ...sections().map(section => [section.key, DAY_NAME[section.day]])];
   const tabs = `<div class="info-tabs rank-tabs sub-tabs ts-phone-tabs battle-switch on-phone sp-phone-tabs" role="tablist">` + cards.map(([key, word]) =>
     `<button type="button" class="info-tab" role="tab" aria-selected="${prep.phoneCard === key}" data-prep="card|${key}">${word}</button>`).join('') + '</div>';
   const gear = admin ? `<button type="button" class="sp-gear" data-prep="settings" aria-label="Settings" title="Settings">${GEAR}</button>` : '';
   return `<div class="sp-controls">${tabs}${gear}</div>`;
 }
 
-export function prepPage(admin: boolean): string {
+// prepStart: the day number of the preparation's Monday; today: today's day number.
+export function prepPage(admin: boolean, prepStart: number, today: number): string {
   const list = sections();
-  if (prep.phoneCard !== 'applications' && !list.some(section => section.key === prep.phoneCard)) prep.phoneCard = 'applications';
+  if (!['buffs', 'application'].includes(prep.phoneCard) && !list.some(section => section.key === prep.phoneCard)) prep.phoneCard = 'buffs';
   const card = (key: string, kind: string, inner: string) => `<div class="sp-card glass ${kind}${prep.phoneCard === key ? ' shown' : ''}">${inner}</div>`;
   return `<div class="sp-page lists-${list.length}">${settingsPopup()}` +
-    card('applications', 'sp-left', leftCard()) +
-    list.map(section => card(section.key, 'sp-day-card', listCard(section, admin))).join('') + `</div>`;
+    card('buffs', 'sp-buffs', buffsCard(prepStart, today)) +
+    card('application', 'sp-mine', applicationCard()) +
+    list.map(section => card(section.key, 'sp-day-card', listCard(section, admin, prepStart))).join('') + `</div>`;
+}
+
+// What the player typed, kept before the page draws again.
+function keepTyped(): void {
+  if (typeof document === 'undefined') return;
+  Array.from(document.querySelectorAll<HTMLInputElement>('.sp-page [data-amount]')).forEach(input => {
+    const value = Number(input.value.replace(/[^\d.]/g, ''));
+    (prep.mine.amounts as unknown as Record<string, number>)[input.dataset.amount as string] = Number.isFinite(value) ? value : 0;
+  });
+  Array.from(document.querySelectorAll<HTMLInputElement>('.sp-page [data-comment]')).forEach(input => {
+    prep.mine.comments[input.dataset.comment as string] = input.value;
+  });
 }
 
 // A click on the page; true when it was the page's, so the caller draws again.
 export function prepClick(target: HTMLElement): boolean {
   const button = target.closest<HTMLElement>('[data-prep]');
   if (!button) return false;
+  keepTyped();
   const [what, ...rest] = (button.dataset.prep as string).split('|');
   if (what === 'settings') prep.settingsOpen = true;
   else if (what === 'close') prep.settingsOpen = false;
   else if (what === 'day') { prep.days[rest[0] as Buff] = rest[1] as Day; prep.opened = ''; }
-  else if (what === 'type') prep.mine[rest[0] as 'research' | 'training'] = rest[1];
+  else if (what === 'type') prep.mine.amounts[rest[0] as 'researchType' | 'trainingType'] = rest[1];
   else if (what === 'title') { prep.thursdayTitle = prep.thursdayTitle === 'moe' ? 'vp' : 'moe'; prep.opened = ''; }
   else if (what === 'open') prep.opened = prep.opened === rest.join('|') ? '' : rest.join('|');
   else if (what === 'card') prep.phoneCard = rest[0];
   else if (what === 'apply') {
-    // Apply picks the spot (again: takes it back); the amounts are in the form on the left.
+    // Apply picks the spot (again: takes it back); the amounts are in the application.
     const key = rest[0] + '|' + rest[1];
     const spot = Number(rest[2]);
     const list = prep.mine.spots[key] ?? [];
     prep.mine.spots[key] = list.includes(spot) ? list.filter(one => one !== spot) : [...list, spot];
-  } else if (what === 'left') prep.left = rest[0] as 'form' | 'applied';
-  else if (what === 'save') { /* nothing is saved yet: the first build */ }
+  } else if (what === 'save') { prep.mine.saved = true; prep.mine.editing = false; }
+  else if (what === 'edit') prep.mine.editing = true;
   else if (what === 'confirm') {
     const key = rest.slice(0, 3).join('|');
     if (rest[3]) prep.confirmed[key] = rest[3]; else delete prep.confirmed[key];

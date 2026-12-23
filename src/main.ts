@@ -3745,7 +3745,7 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'transfers' && subPage === 'invites' ? invitesPage(invitesContext()) :
       view.openPage === 'transfers' && subPage === 'records' ? recordsPage(invitesContext()) :
       view.openPage === 'event' && subPage === 'preparation' && currentEventTypeId() === 'svs'
-        ? prepPage(isAdmin(person)) :
+        ? prepPage(isAdmin(person), prepStartDay(), todayNumber()) :
       view.openPage === 'event' && subPage === 'battle' && currentEventTypeId() === 'svs' ? svsBattleMarkup() :
       view.openPage === 'event' && subPage === 'battle-map' && currentEventTypeId() === 'svs' ? battlePageMarkup('map') :
       workingPageMarkup(view.openPage, subPage);
@@ -3854,6 +3854,14 @@ function currentEventRun(): Occurrence | null {
   const runs = plannedEventRuns();
   const viewed = switchesEvents(person) ? view.viewedEventTypeId : null;
   return (viewed ? runNowOrNext(runs.filter(one => one.eventTypeId === viewed)) : null) ?? runNowOrNext(runs);
+}
+
+// SvS Preparation's Monday: the preparation running now, or the next.
+function prepStartDay(): number {
+  const now = nowMinute();
+  const run = runsBetween(todayNumber() - 7, todayNumber() + 60).filter(one => one.eventTypeId === 'svs-prep' && one.endMinute > now)
+    .sort((left, right) => left.startMinute - right.startMinute)[0];
+  return run ? run.startDay : todayNumber();
 }
 
 // The run running now, or else the next to start.
