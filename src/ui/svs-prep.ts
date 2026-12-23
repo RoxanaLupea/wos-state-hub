@@ -222,7 +222,7 @@ function buffCard(section: Section, prepStart: number, today: number): string {
   const skills = section.buffs.map(buff => SKILL[buff.id]).map(skill => `<div class="sp-skill"><img src="${ITEM(skill.picture)}" alt="">` +
     `<span><b>${skill.name}</b><i><em>${skill.value}</em> ${skill.speed}</i></span></div>`).join('');
   return `<div class="sp-buff-line"><section class="ts-phase${day === today ? ' ts-now' : ''}">` +
-    `<div class="sp-buff-date"><b>${WEEKDAYS[date.getUTCDay()]} ${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}</b><span>24 h</span></div>` +
+    `<div class="sp-buff-date"><b>${WEEKDAYS[date.getUTCDay()]} ${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}</b></div>` +
     `<div class="sp-skills">${skills}</div></section></div>`;
 }
 

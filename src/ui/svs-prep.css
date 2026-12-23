@@ -24,15 +24,15 @@
 /* The timeline's card as it was (tyrant-schedule.css .ts-phase), no dot; the date at its top, its length at the right. */
 .sp-buff-line .ts-phase::before { display: none; }
 .sp-buff-line .ts-phase { margin: 0; height: 100%; box-sizing: border-box; }
-.sp-buff-date { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 0.625rem; }
+.sp-buff-date { margin-bottom: 0.625rem; }
 .sp-buff-date b { font-size: 1.0625rem; font-weight: 800; color: var(--text); }
-.sp-buff-date span { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
 .sp-count-line { font-size: 0.75rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
 .sp-count-line b { color: var(--text); font-weight: 800; }
 
 /* A skill or a title: its picture, then its name and what it gives. */
 .sp-skills { display: flex; flex-direction: column; gap: 0.5rem; }
-.sp-skill { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: 0.625rem; align-items: center; }
+/* The picture stays at the top of its line when the words wrap (her, 23 Dec: "the icons shouldn't move"). */
+.sp-skill { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: 0.625rem; align-items: start; }
 .sp-skill img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
 .sp-skill span { display: flex; flex-direction: column; min-width: 0; }
 .sp-skill b { font-size: 0.875rem; font-weight: 800; color: var(--text); }
