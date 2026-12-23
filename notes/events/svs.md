@@ -405,3 +405,17 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   screenshot: "Yes. And I'll send a ss later"). All three show in the red-tinted card; an unknown price shows "?".
 - SvS Rules (Roxanne, 29 Nov: "Yes" to the Rules tab written from her Rules screenshots): Overview, Matchmaking,
   Preparation, Battle, Winning, Presidents, Field Triage, Other rules; every SvS phase panel shows the whole event's rules.
+
+## Preparation page (title appointments), on the preview
+
+- Brings her old "SvS Appointments Form" (sheet "1060_SVS Prep") onto the site, under SvS > Preparation (src/ui/svs-prep.ts).
+- The buffs are the state buffs: the President's skills (her, 23 Dec 19:48: "Yes, those are the state buffs I was talking
+  about"). Mercantilism +10% construction speed, Research Advancement +10% research speed, Mobilize +30% training speed,
+  all State Chiefs for 24 hours (her President Skills screenshot). R4s set the day of each with the gear; Construction and
+  Research may share a day, Training stays on Thursday.
+- Titles: Vice President for Construction and Research; Minister of Education for Training, Vice President for the overflow.
+  Her pictures: public/images/titles, public/images/president-skills.
+- Points: Construction speedup minutes x 30 + FC x 2,000 + RFC x 30,000; Research speedup minutes x 30 + FCS x 1,000 +
+  RFC (Exalted) x 30,000, Refined counted each use. Training: troops x points per tier (T10 60, T11 75, T12 94), a troop's
+  time = original / (1 + training speed + title buff), promotions first up to the troops to promote; exact, only the total
+  rounded. Open: whether Mobilize's +30% adds to the training speed players enter.
