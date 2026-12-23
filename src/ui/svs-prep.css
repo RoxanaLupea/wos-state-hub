@@ -1,7 +1,7 @@
 /* SvS > Preparation (svs-prep.ts). On a computer every card at once on the grid, 4 columns each: the buff days, the
    application, a list per buff day; each card as Battle's attendance card, scrolling on its own. On a phone one card at
    a time, picked with the tabs, as Battle's. Our blue (tokens.css --ours) is SvS's colour. */
-.sp-page { --sp-blue: var(--ours); --sp-deep: var(--ours-deep); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); padding-bottom: 1.5rem; }
+.sp-page { --sp-buff-gap: 0.75rem; --sp-blue: var(--ours); --sp-deep: var(--ours-deep); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); padding-bottom: 1.5rem; }
 .sp-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius); box-shadow: var(--glass-shadow);
   padding: 0.75rem 0.875rem; min-height: 0; display: none; }
 .sp-card.shown { display: block; }
@@ -20,7 +20,8 @@
 .sp-first { display: none; flex-direction: column; min-height: 0; }
 .sp-first.shown { display: flex; }
 .sp-first > .sp-card { display: block; }
-.sp-buff-row { flex: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--gutter); margin-bottom: var(--gutter); }
+/* The buff cards close together, and close to the application (her, 23 Dec: too much space between the cards). */
+.sp-buff-row { flex: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--sp-buff-gap); margin-bottom: var(--sp-buff-gap); }
 /* The timeline's card as it was (tyrant-schedule.css .ts-phase), no dot; the date at its top, its length at the right. */
 .sp-buff-line .ts-phase::before { display: none; }
 .sp-buff-line .ts-phase { margin: 0; height: 100%; box-sizing: border-box; }
@@ -140,10 +141,10 @@
      timeline's 4.75rem); two side by side give the first column its width, always; the lists share the rest (her, 23 Dec). */
   .sp-page { --sp-buff-w: calc(var(--column) * 4 + var(--gutter) * 3 - 6.5rem - 2px);
     height: calc(100dvh - 5.75rem - var(--gutter)); padding-bottom: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch;
-    grid-template-columns: calc(var(--sp-buff-w) * 2 + var(--gutter)) repeat(2, minmax(0, 1fr)); }
+    grid-template-columns: calc(var(--sp-buff-w) * 2 + var(--sp-buff-gap)) repeat(2, minmax(0, 1fr)); }
   /* Three days keep the two cards' width as the column's width, the three cards resized to share it (her, 23 Dec). */
-  .sp-page.lists-3 { grid-template-columns: calc(var(--sp-buff-w) * 2 + var(--gutter)) repeat(3, minmax(0, 1fr)); }
-  .sp-page.lists-1 { grid-template-columns: calc(var(--sp-buff-w) * 2 + var(--gutter)) minmax(0, 1fr); }
+  .sp-page.lists-3 { grid-template-columns: calc(var(--sp-buff-w) * 2 + var(--sp-buff-gap)) repeat(3, minmax(0, 1fr)); }
+  .sp-page.lists-1 { grid-template-columns: calc(var(--sp-buff-w) * 2 + var(--sp-buff-gap)) minmax(0, 1fr); }
   .sp-buff-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   .sp-card, .sp-card.shown { display: block; height: 100%; overflow-y: auto; scrollbar-width: thin; }
   .sp-first, .sp-first.shown { display: flex; height: 100%; }
