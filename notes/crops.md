@@ -449,3 +449,7 @@ In public/images/map/ on the preview branch; her originals in tools/images/castl
 - turret-north.webp, turret-east.webp, turret-south.webp, turret-west.webp: her four turret pictures (23 Dec 03:48), each gun turned to the castle as in her castle shot (sources/game-castle-shot.png): north faces down, south's barrel points up. On our map 604,604 top, 604,594 left (turret-east picture), 594,604 right (turret-west picture), 594,594 bottom: her 04:34, the side ones swapped. Not checked yet.
 - sunfire-castle.webp: her castle picture (23 Dec 03:48), replaces the old one. Not checked yet.
 - castle-centre-ground.webp: the ground round the castle, her square Gemini version (sources/castle-centre-ground-square.jpg, 23 Dec 03:49; her 04:34: use it), 640 px mirrored round every side so it reaches the castle square's corners, filling that square with a soft edge; outer ring 1.73 times the castle's width as in her game shot. Not checked yet.
+
+# FC1 to FC9 castles (23 Dec 2026, her 12:30), already see-through: cropped only
+
+map/castle-fc1.png ... castle-fc9.png on the preview branch, 512 wide; originals in tools/images/castle/sources/fc/. Shown on a player's castle by their FC level when they have no skin (her 12:31); FC10 stays map/castle-fc.png. Same visual weight as the FC10 castle. Not checked yet.
