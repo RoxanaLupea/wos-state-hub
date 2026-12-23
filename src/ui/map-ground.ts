@@ -89,12 +89,12 @@ class TonedGroundLayer extends GroundLayer {
     super(file, fadeIn, repeat);
   }
 
-  shapes(i: number, area: string, grid: string): string {
+  override shapes(i: number, area: string, grid: string): string {
     const toned = new GroundLayer(this.tonedFile, null, this.repeat).shapes(i, area, grid).split(`hm-gl-shapes-${i + 1}`).join(`hm-gl-toned-${i + 1}`);
     return super.shapes(i, area, grid) + toned;
   }
 
-  inZone(i: number, zone: GroundZone, area: string): string {
+  override inZone(i: number, zone: GroundZone, area: string): string {
     return `<rect ${area} fill="${zone.light}"/><rect ${area} fill="${zone.toned}" mask="url(#hm-gl-toned-${i + 1})"/>` +
       `<rect ${area} fill="${zone.dark}" mask="url(#hm-gl-shapes-${i + 1})"/>`;
   }
