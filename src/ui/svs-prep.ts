@@ -220,8 +220,10 @@ const head = (name: string, action = '') => `<h2 class="ts-colhead"><span>${name
 function buffCard(section: Section, prepStart: number, today: number): string {
   const day = section.dayNumber(prepStart);
   const date = dateOf(day);
+  // With three cards, narrower, Research Advancement is written Research (her, 23 Dec).
+  const short = sections().length > 2;
   const skills = section.buffs.map(buff => SKILL[buff.id]).map(skill => `<div class="sp-skill"><img src="${ITEM(skill.picture)}" alt="">` +
-    `<span><b>${skill.name}</b><i><em>${skill.value}</em> ${skill.speed}</i></span></div>`).join('');
+    `<span><b>${short && skill.name === 'Research Advancement' ? 'Research' : skill.name}</b><i><em>${skill.value}</em> ${skill.speed}</i></span></div>`).join('');
   return `<div class="sp-buff-line"><section class="ts-phase${day === today ? ' ts-now' : ''}">` +
     `<div class="sp-buff-date"><b>${FULL_WEEKDAYS[date.getUTCDay()].toUpperCase()} ${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}</b></div>` +
     `<div class="sp-skills">${skills}</div></section></div>`;
