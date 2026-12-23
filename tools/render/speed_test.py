@@ -9,7 +9,7 @@ measure = '''
         if s.get('hide'): pg.add_style_tag(content=s['hide'] + '{display:none !important}'); pg.wait_for_timeout(1500)
         box = pg.eval_on_selector('svg.hm-map', 'e => { const r = e.getBoundingClientRect(); return [r.x + r.width/2, r.y + r.height/2]; }')
         pg.evaluate("window.__f = []; (function loop(t){ window.__f.push(t); requestAnimationFrame(loop); })(performance.now())")
-        pg.mouse.move(box[0], box[1]); pg.mouse.down()
+        pg.keyboard.press('h'); pg.wait_for_timeout(300); pg.mouse.move(box[0], box[1]); pg.mouse.down()
         for k in range(40): pg.mouse.move(box[0] + 12 * k, box[1] + 6 * k)
         for k in range(40): pg.mouse.move(box[0] + 480 - 12 * k, box[1] + 240 - 6 * k)
         pg.mouse.up(); pg.wait_for_timeout(300)
