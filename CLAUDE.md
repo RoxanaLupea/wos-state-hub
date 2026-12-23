@@ -51,6 +51,8 @@ We are partners. She describes; Claude builds, carefully, and helps her move for
 - Where site changes go: the preview (site address + /preview/, preview branch) or main (live), as she last said for
   that work. A new look she has not seen goes to the preview first, even on a live page (her, 12 Dec: "why is it live?"). Merge main into preview before working on it. Notes, tools and
   SQL go on main and publish nothing.
+- A preview push runs "Publish the preview", which asks for "Build and publish": check both for your own push (by
+  time), never just the newest run.
 - Every change is committed and pushed as soon as it is made; nothing lives only in the workspace. Branches are never
   deleted. tools/render/data/ is never committed (the repo is public). TypeScript 5: loop over Array.from(...).
 - Game facts: the game is always right. Facts go into the database with their source; data/captures/ records where
