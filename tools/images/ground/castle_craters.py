@@ -136,8 +136,14 @@ N, P = 128, 32
 # the plain ones, kept a little apart from them, until they are about a fifth of the ground as in her shots (01: 22%,
 # 02-03: 12%; the plain ones 33-38%).
 N, P = 128, 32
-layer = np.asarray(Image.open('/home/claude/wsh-preview/public/images/map/ground/layers/layer-8.webp').convert('L'))
-dark = cv2.resize(layer, (N * P, N * P), interpolation=cv2.INTER_LINEAR) > 127
+# the castle has no toned-down shade (her castle shots: two greys and the textured kind): there step 6's dark patches
+# are its plain ones (28%), and the textured ones are picked from step 6's toned-down patches beside them (23 Dec), so
+# they sit beside the plain ones as in her shot 01; the rest of the toned shade is the castle's light ground
+L8 = '/home/claude/wsh-preview/public/images/map/ground/layers/'
+plain8 = cv2.resize(np.asarray(Image.open(L8 + 'layer-8.webp').convert('L')), (128 * 32, 128 * 32)) > 127
+toned8 = cv2.resize(np.asarray(Image.open(L8 + 'layer-8-toned.webp').convert('L')), (128 * 32, 128 * 32)) > 127
+layer = ((toned8 & ~plain8) * 255).astype(np.uint8)
+dark = layer > 127
 # The dark ground cut into patches about as big as the game's (2.5-4 tiles): seeds about 3 tiles apart, each dark
 # pixel going to its nearest seed along the dark ground (watershed). About a third of the patches, by area, are the
 # textured kind, each whole; the others stay plain. They touch side by side and never overlap.
@@ -158,7 +164,7 @@ for i, (px, py) in enumerate(pts):
     d = dx * dx + dy * dy; better = d < best; best[better] = d[better]; lab_small[better] = i + 1
 markers = cv2.resize(lab_small, (S2, S2), interpolation=cv2.INTER_NEAREST)
 area = np.bincount((markers * dark).ravel(), minlength=k + 1); area[0] = 0
-order = rng.permutation(np.arange(1, k + 1)); chosen = []; total = 0; want = 0.33 * dark.sum()
+order = rng.permutation(np.arange(1, k + 1)); chosen = []; total = 0; want = 0.4 * dark.sum()    # her castle shots: 12-22% textured
 for i in order:
     if total >= want: break
     if area[i] == 0: continue
@@ -172,4 +178,4 @@ for i in rng.choice(len(ex), size=len(ex) // 90, replace=False):
     disc2(pick, ex[i], ey[i], rng.uniform(0.12, 0.2) * P, 0)
 sel = cv2.GaussianBlur((pick > 127).astype(np.float32), (0, 0), 1.2)
 Image.fromarray((sel * 255).astype(np.uint8)).save(sys.argv[2], lossless=True)
-print(k, 'patches,', len(chosen), 'textured; ground: textured', round(float((sel > .5).mean()), 2), 'plain', round(float(dark.mean() - (sel > .5).mean()), 2), 'open', round(float(1 - dark.mean()), 2))
+print(len(chosen), 'textured; castle ground: textured', round(float((sel > .5).mean()), 2), 'plain', round(float(plain8.mean()), 2), 'open', round(float(1 - plain8.mean() - (sel > .5).mean()), 2))
