@@ -370,14 +370,14 @@ function standing(x: number, y: number, size: number, picture: string, heightToW
 }
 // The castle's own ground, generated like the rest of the map's (her, 23 Dec 04:43: "Generate it yourself";
 // tools/images/castle/castle_centre.py, measured on her castle shot): its dark ground is a zone of the layered ground
-// (map-ground.ts 'castle'); on it the two stone rings, in the tiles' plane, and the lava cracks and red crystals from
-// her clean picture, in the screen's plane: its outer ring 1560 of its 2048 pixels wide, its middle at 1030, 1025; that
+// (map-ground.ts 'castle'); on it everything from her clean picture without its ground (her 06:01: "make it look like
+// the picture"): the stone rings, the lava cracks, the red crystals, the craters and the wreckage, in the screen's plane:
+// its outer ring 1560 of its 2048 pixels wide, its middle at 1030, 1025; that
 // ring is 10.9 tiles across (her shot: 0.77 of the north-to-south turret span), which on the screen is 7.7 tile widths.
 function centreGround(): string {
   const [middleX, middleY] = at(CASTLE.x + CASTLE.size / 2, CASTLE.y + CASTLE.size / 2);
   const perPixel = 10.9 / Math.SQRT2 * TILE_WIDTH / 1560, side = 2048 * perPixel;
-  return `<image href="${imageUrl('map/castle-rings')}" x="593" y="593" width="14" height="14" preserveAspectRatio="none" transform="${ZONE_FADE.grid}" pointer-events="none"/>` +
-    `<image href="${imageUrl('map/castle-lava')}" x="${(middleX - 1030 * perPixel).toFixed(3)}" y="${(middleY - 1025 * perPixel).toFixed(3)}"` +
+  return `<image href="${imageUrl('map/castle-lava')}" x="${(middleX - 1030 * perPixel).toFixed(3)}" y="${(middleY - 1025 * perPixel).toFixed(3)}"` +
     ` width="${side.toFixed(3)}" height="${side.toFixed(3)}" preserveAspectRatio="none" pointer-events="none"/>`;
 }
 function castleMarkup(): string {

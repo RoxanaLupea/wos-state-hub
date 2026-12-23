@@ -181,9 +181,9 @@ const GROUND = new LayeredGround([
   // The ruins round every fortress, stronghold and facility (her, 22 Dec 16:20-16:21): the Tundra's shapes in the ruins'
   // two greys, a plain soft fade at the edge (tools/images/ground/make_ruins_weight.py; her Tundra shot 06's facility).
   new GroundZone('ruins', 'rgb(116,119,141)', 'rgb(94,96,116)', 'rgb(116,119,141)'),   // none here either (her video, Stronghold No. 3)
-  // The castle's own dark ground round its rings (her castle shot, 23 Dec; tools/images/castle/castle_centre.py): ground
-  // 57,57,67 about 60%, lighter blotches 70,71,86 (the shapes' dark is its ground here, the light its blotches)
-  new GroundZone('castle', 'rgb(70,71,86)', 'rgb(57,57,67)', 'rgb(70,71,86)'),
+  // The castle's own dark ground round its rings (her castle shot, 23 Dec; tools/images/castle/castle_centre.py): the
+  // ground 57,57,67 on about 70% of it, lighter blotches 70,71,86 (here the patches are the lighter ones)
+  new GroundZone('castle', 'rgb(57,57,67)', 'rgb(70,71,86)', 'rgb(57,57,67)'),
 ]);
 export const GROUND_FADES = GROUND.fades().join(',');
 
@@ -218,7 +218,7 @@ export function groundMarkup(grid: string, box: { x: number; y: number; width: n
     `<pattern id="hm-castle-textured-floor" patternUnits="userSpaceOnUse" width="128" height="128">` +
     `<image href="${imageUrl('map/ground/castle-textured')}" width="128" height="128" preserveAspectRatio="none"/></pattern>` +
     `<mask id="hm-castle-textured-where" maskUnits="userSpaceOnUse" ${area}><rect x="0" y="0" width="${SIDE}" height="${SIDE}" fill="url(#hm-castle-textured-floor)" transform="${grid}"/></mask>` +
-    `<mask id="hm-castle-wreckage-where" maskUnits="userSpaceOnUse" ${area}>${onTiles('map/ground/zone-grey', grid)}</mask>`;
+    `<mask id="hm-castle-wreckage-where" maskUnits="userSpaceOnUse" ${area}>${onTiles('map/ground/zone-grey-not-castle', grid)}</mask>`;   // not on the castle's own ground
   smudges += `<g class="hm-castle-wreckage" pointer-events="none" mask="url(#hm-castle-wreckage-where)"><g mask="url(#hm-castle-textured-where)">` +
     `<rect ${area} fill="url(#hm-castle-texture)"/></g></g>`;
   const layered = GROUND.markup(grid, area);
