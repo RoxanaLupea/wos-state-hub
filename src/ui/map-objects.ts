@@ -106,6 +106,17 @@ export const PICTURES: Record<string, Picture> = {
   // castle, used for all FCs). Castle skins 40% bigger than the plain castle's 0.3 (her, 19 Dec 05:15: "still too small"): her pictures (19 Dec), names from the WOS Wiki's City Skins, the city's
   // 0.3 kept; base measured with tools/images/measure-base.py.
   'castle-fc': picture('castle-fc', 0.492, 0.706, 1.000, 0.910, 0.753),
+  // FC1 to FC9 castles (her pictures, 23 Dec 12:30; castle-fc above is FC10), measured the same way: the same visual
+  // weight as the FC10 castle, resting where 73% of its solid pixels lie above.
+  'castle-fc1': picture('castle-fc1', 0.499, 0.729, 1.000, 1.104, 0.665),
+  'castle-fc2': picture('castle-fc2', 0.499, 0.758, 1.000, 1.059, 0.662),
+  'castle-fc3': picture('castle-fc3', 0.498, 0.712, 1.000, 1.023, 0.608),
+  'castle-fc4': picture('castle-fc4', 0.499, 0.762, 1.000, 1.182, 0.665),
+  'castle-fc5': picture('castle-fc5', 0.499, 0.781, 1.000, 1.260, 0.618),
+  'castle-fc6': picture('castle-fc6', 0.498, 0.741, 1.000, 1.154, 0.653),
+  'castle-fc7': picture('castle-fc7', 0.498, 0.760, 1.000, 1.164, 0.605),
+  'castle-fc8': picture('castle-fc8', 0.500, 0.757, 1.000, 1.070, 0.653),
+  'castle-fc9': picture('castle-fc9', 0.500, 0.738, 1.000, 1.035, 0.695),
   'castle-skin-dreamheart': picture('castle-skin/dreamheart', 0.515, 0.773, 1.000, 1.243, 0.585), // Dreamheart
   'castle-skin-knight-of-the-watch': picture('castle-skin/knight-of-the-watch', 0.501, 0.785, 1.000, 1.246, 0.656), // Knight of the Watch
   'castle-skin-cloud-fantasy': picture('castle-skin/cloud-fantasy', 0.516, 0.701, 1.000, 1.034, 0.813), // Cloud Fantasy
@@ -613,8 +624,13 @@ export class NoPorting extends AreaObject {
 // III-V reach 4, VI reach 6 (sizes not known in game yet). Globes can sit next to each other; where domains overlap
 // only the highest level counts, so the smaller buff is lost there; the map shows the areas so they are placed well
 // (her, 16 Dec 01:10). Its owner gives the buff to the players sitting in it.
-// Castles above this furnace level show the FC castle (her, 19 Dec 03:14: "everything above level 30").
-const FC_FROM = 30;
+// A castle shows its own FC level's castle (her, 23 Dec 12:30-12:31: FC1 to FC9, FC10 already in use; only when the
+// player has no castle skin of their own). The game's furnace number: 30, then four steps (30-1 to 30-4, 31-34), FC1 at
+// 35, and so on, five a level, FC10 at 80.
+function fcLevel(furnace: number | null): number {
+  if (furnace === null || furnace < 35) return 0;
+  return Math.min(10, Math.floor((furnace - 30) / 5));
+}
 export class City extends AreaObject {
   readonly effect = 'buff';
   globeLevel = 0;
@@ -625,13 +641,15 @@ export class City extends AreaObject {
     readonly furnace: number | null = null) {
     super('city', x, y, 2, picture, owner, false, 'now', true);
   }
-  // Its skin when it has one; else above furnace level 30 the FC castle; else the plain castle (her, 19 Dec 03:08-03:14).
+  // Its skin when it has one; else its FC level's castle; else the plain castle (her, 19 Dec 03:08-03:14; 23 Dec 12:31).
   override get shownPicture(): Picture {
     if (this.skin === 'plain') return this.picture;
     if (this.skin === 'fc') return PICTURES['castle-fc'];
     const skin = this.skin && PICTURES[`castle-skin-${this.skin}`];
     if (skin) return skin;
-    return this.furnace !== null && this.furnace > FC_FROM ? PICTURES['castle-fc'] : this.picture;
+    const level = fcLevel(this.furnace);
+    if (level === 0) return this.picture;
+    return level === 10 ? PICTURES['castle-fc'] : PICTURES[`castle-fc${level}`];
   }
   reach(): number { return this.globeLevel === 0 ? 0 : [2, 2, 4, 4, 4, 6][this.globeLevel - 1]; }
   override canLock(): boolean { return false; }
