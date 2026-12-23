@@ -75,9 +75,10 @@ class GroundLayer {
       `<mask id="${id}" maskUnits="userSpaceOnUse" ${area}><rect x="0" y="0" width="${SIDE}" height="${SIDE}" fill="url(#${id}-floor)" transform="${grid}"/></mask>`;
   }
 
-  // The layer in one zone: the zone's light ground, its dark shapes on top.
-  inZone(i: number, zone: GroundZone, area: string): string {
-    return `<rect ${area} fill="${zone.light}"/><rect ${area} fill="${zone.dark}" mask="url(#hm-gl-shapes-${i + 1})"/>`;
+  // The layer drawn from the zones' fields of colour (tools/images/ground/bake_zone_fields.py; her, 23 Dec 12:46: the map
+  // must be fast): the light field, the dark field under its shapes.
+  drawn(i: number, fields: (kind: string) => string): string {
+    return fields('light') + `<g mask="url(#hm-gl-shapes-${i + 1})">${fields('dark')}</g>`;
   }
 }
 
@@ -94,9 +95,9 @@ class TonedGroundLayer extends GroundLayer {
     return super.shapes(i, area, grid) + toned;
   }
 
-  override inZone(i: number, zone: GroundZone, area: string): string {
-    return `<rect ${area} fill="${zone.light}"/><rect ${area} fill="${zone.toned}" mask="url(#hm-gl-toned-${i + 1})"/>` +
-      `<rect ${area} fill="${zone.dark}" mask="url(#hm-gl-shapes-${i + 1})"/>`;
+  override drawn(i: number, fields: (kind: string) => string): string {
+    return fields('light') + `<g mask="url(#hm-gl-toned-${i + 1})">${fields('toned')}</g>` +
+      `<g mask="url(#hm-gl-shapes-${i + 1})">${fields('dark')}</g>`;
   }
 }
 
@@ -120,16 +121,19 @@ class LayeredGround {
     return this.layers.flatMap((layer, i) => layer.fadeIn ? [`${LayeredGround.name(i)}:${layer.fadeIn[0].toFixed(5)}:${layer.fadeIn[1].toFixed(5)}`] : []);
   }
 
+  // Each layer is three fields of colour laid once (her, 23 Dec 12:46: speed; before, each of the six zones was masked
+  // and filled three times for every layer): the zones' colours blended by their weights. The zones a zoom hides or
+  // fades keep their own see-through field and class (hive-map.css .hm-gz-grey and the others), over the rest.
   markup(grid: string, area: string): { defs: string; body: string } {
-    let defs = this.zones.map(zone =>
-      `<mask id="${zone.where}" maskUnits="userSpaceOnUse" ${area}>${onTiles(`map/ground/zone-${zone.name}`, grid)}</mask>`).join('');
-    defs += this.layers.map((layer, i) => layer.shapes(i, area, grid)).join('');
+    const defs = this.layers.map((layer, i) => layer.shapes(i, area, grid)).join('');
+    const fields = (kind: string) => onTiles(`map/ground/field-${kind}-base`, grid) +
+      LayeredGround.OWN.map(name => `<g class="hm-gz-${name}">${onTiles(`map/ground/field-${kind}-${name}`, grid)}</g>`).join('');
     const body = this.layers.map((layer, i) =>
-      `<g class="hm-gl ${LayeredGround.name(i)}" pointer-events="none">` + this.zones.map(zone =>
-        `<g class="hm-gz-${zone.name}" mask="url(#${zone.where})">${layer.inZone(i, zone, area)}</g>`).join('') +
-      '</g>').join('');
+      `<g class="hm-gl ${LayeredGround.name(i)}" pointer-events="none">${layer.drawn(i, fields)}</g>`).join('');
     return { defs, body };
   }
+  // The zones a zoom hides or fades, each its own field (tools/images/ground/bake_zone_fields.py OWN), in their order.
+  private static readonly OWN = ['grey', 'ruins', 'castle'];
 
   private static name(i: number): string { return `gl-${i + 1}`; }
 }
