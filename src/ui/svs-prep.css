@@ -19,7 +19,8 @@
    application under them. */
 .sp-first { display: none; flex-direction: column; min-height: 0; }
 .sp-first.shown { display: flex; }
-.sp-first > .sp-card { display: block; }
+.sp-forms { display: flex; flex-direction: column; gap: var(--sp-buff-gap); }
+.sp-forms > .sp-card { display: block; flex: none; }
 /* The buff cards close together, and close to the application (her, 23 Dec: too much space between the cards). */
 .sp-buff-row { flex: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--sp-buff-gap); margin-bottom: var(--sp-buff-gap); }
 /* The timeline's card as it was (tyrant-schedule.css .ts-phase), no dot; the date at its top, its length at the right. */
@@ -60,7 +61,7 @@
 .sp-row { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
 .sp-pic-item { width: 2.25rem; height: 2.25rem; object-fit: contain; flex: none; }
 /* Number boxes as small as a number needs (her, 23 Dec: no huge input boxes); the comment one line of the same height. */
-.sp-form .text-input { min-height: 0; height: 2rem; padding: 0 0.5rem; font-size: 0.875rem; border-radius: 0.5rem; }
+.sp-mine .text-input { min-height: 0; height: 2rem; padding: 0 0.5rem; font-size: 0.875rem; border-radius: 0.5rem; }
 .sp-row .text-input { width: 4.75rem; flex: none; text-align: center; }
 .sp-row i { flex: none; font-style: normal; font-size: 0.75rem; font-weight: 700; color: var(--text-faint); }
 .sp-field .pick-words { justify-content: center; gap: 0.125rem 1.25rem; }
@@ -148,7 +149,9 @@
   .sp-buff-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   .sp-card, .sp-card.shown { display: block; height: 100%; overflow-y: auto; scrollbar-width: thin; }
   .sp-first, .sp-first.shown { display: flex; height: 100%; }
-  .sp-first > .sp-mine { flex: 1; height: auto; min-height: 0; }
+  /* The application's cards scroll together under the buff cards; each card is as tall as its contents. */
+  .sp-first > .sp-forms { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+  .sp-forms > .sp-card { height: auto; overflow: visible; }
   .sp-settings { left: 50%; right: auto; bottom: auto; top: 22%; transform: translateX(-50%); width: 26rem; border-radius: 1rem; }
 }
 

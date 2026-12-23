@@ -184,7 +184,8 @@ const prep = {
   phoneCard: 'application' as string, // on a phone: which card shows
   confirmed: { 'construction-research|vp|2': 'p4' } as Record<string, string>,
   // The player's application: the form until he saves it, then its values with Edit (editing.md).
-  mine: { amounts: { ...BLANK }, comments: {} as Record<string, string>, spots: {} as Record<string, number[]>, saved: false, editing: false }
+  mine: { amounts: { ...BLANK }, comments: {} as Record<string, string>, spots: {} as Record<string, number[]>,
+    saved: {} as Record<string, boolean>, editing: {} as Record<string, boolean> }
 };
 
 function sections(): Section[] {
@@ -229,44 +230,44 @@ function buffCard(section: Section, prepStart: number, today: number): string {
     `<div class="sp-skills">${skills}</div></section></div>`;
 }
 
-// The player's application, her form's layout (her, 23 Dec: "Everything was grouped together. The images for things were
-// placed in a certain spot. The numbers were in a certain spot. I designed that on purpose"): a group per buff day with
-// its title, the title's name and her note; the type first; each amount with its name above and its picture, the number
-// and its unit on one line, side by side; the comment; the spots picked. Shown before applying, with Save; once saved,
-// the same groups as values with Edit.
-function applicationCard(): string {
+// The player's application, a card per buff day (her, 23 Dec: a panel for each section, the combined day one panel), in
+// her form's layout ("Everything was grouped together. The images for things were placed in a certain spot. The numbers
+// were in a certain spot. I designed that on purpose"): the title's name and her note; the type first; each amount with
+// its name above and its picture, the number and its unit on one line, side by side; the comment; the estimate and the
+// spots picked. Each card is shown before applying, with its own Save; once saved, its values with Edit (editing.md).
+function applicationCard(section: Section): string {
   const a = prep.mine.amounts;
-  const editing = !prep.mine.saved || prep.mine.editing;
+  const key = section.key;
+  const editing = !prep.mine.saved[key] || prep.mine.editing[key];
   const action = editing
-    ? `<button type="button" class="ts-action sp-save" data-prep="save">${TICK}Save</button>`
-    : `<button type="button" class="ts-action" data-prep="edit">${PENCIL}Edit</button>`;
-  const groups = sections().map(section => {
-    const mine = section.titles.flatMap(title => prep.mine.spots[section.key + '|' + title] ?? []).sort((x, y) => x - y);
-    const top = `<section class="sp-group"><h3 class="sp-group-title">${DAY_NAME[section.day]} · ${section.name}</h3>` +
-      `<p class="sp-group-role">${section.titles.map(title => TITLE_NAME[title]).join(' / ')}</p>`;
-    const spots = `<p class="sp-group-spots${mine.length ? ' has' : ''}">${mine.length ? mine.map(spotText).join(' · ') : 'No spot picked yet: Apply on a spot in the list.'}</p>`;
-    const estimate = `<p class="sp-estimate">Estimated points <b>${section.points(a).toLocaleString('en-US')}</b></p>`;
-    const comment = prep.mine.comments[section.key] ?? '';
-    if (!editing) {
-      const types = [section.has('research') ? a.researchType + ' research' : '', section.has('training') ? a.trainingType : ''].filter(Boolean).join(' · ');
-      return top + (types ? `<p class="sp-type">${types}</p>` : '') +
-        `<div class="sp-values">${section.shownFields(a).map(field => `<span class="sp-value">${itemPic(field, 'sp-value-pic')}` +
-          `<b>${amountText(field, a[field.key] as number)}</b>${field.icon ? '' : `<i>${field.name}</i>`}</span>`).join('')}</div>` +
-        (comment ? `<p class="sp-comment">${escapeForPage(comment)}</p>` : '') + estimate + spots + '</section>';
-    }
+    ? `<button type="button" class="ts-action sp-save" data-prep="save|${key}">${TICK}Save</button>`
+    : `<button type="button" class="ts-action" data-prep="edit|${key}">${PENCIL}Edit</button>`;
+  const mine = section.titles.flatMap(title => prep.mine.spots[key + '|' + title] ?? []).sort((x, y) => x - y);
+  const role = `<p class="sp-group-role">${section.titles.map(title => TITLE_NAME[title]).join(' / ')}</p>`;
+  const spots = `<p class="sp-group-spots${mine.length ? ' has' : ''}">${mine.length ? mine.map(spotText).join(' · ') : 'No spot picked yet: Apply on a spot in the list.'}</p>`;
+  const estimate = `<p class="sp-estimate">Estimated points <b>${section.points(a).toLocaleString('en-US')}</b></p>`;
+  const comment = prep.mine.comments[key] ?? '';
+  let body: string;
+  if (!editing) {
+    const types = [section.has('research') ? a.researchType + ' research' : '', section.has('training') ? a.trainingType : ''].filter(Boolean).join(' · ');
+    body = role + (types ? `<p class="sp-type">${types}</p>` : '') +
+      `<div class="sp-values">${section.shownFields(a).map(field => `<span class="sp-value">${itemPic(field, 'sp-value-pic')}` +
+        `<b>${amountText(field, a[field.key] as number)}</b>${field.icon ? '' : `<i>${field.name}</i>`}</span>`).join('')}</div>` +
+      (comment ? `<p class="sp-comment">${escapeForPage(comment)}</p>` : '') + estimate + spots;
+  } else {
     const picks = (kind: 'researchType' | 'trainingType', words: string[]) => `<div class="sp-field wide"><span class="sp-label">${kind === 'researchType' ? 'Research type' : 'Training type'}</span>` +
       `<div class="pick-words">${words.map(word => `<button type="button" class="pick-word${a[kind] === word ? ' on' : ''}" data-prep="type|${kind}|${word}">${word}</button>`).join('')}</div></div>`;
     const amounts = section.shownFields(a).map(field => `<label class="sp-field"><span class="sp-label">${field.name}</span>` +
       `<span class="sp-row">${itemPic(field, 'sp-pic-item')}<input class="text-input" inputmode="numeric" data-amount="${field.key}" value="${a[field.key] || ''}">` +
       `${field.unit ? `<i>${field.unit}</i>` : ''}</span></label>`).join('');
-    return top + `<p class="sp-group-note">${section.note}</p>` +
+    body = role + `<p class="sp-group-note">${section.note}</p>` +
       (section.has('research') ? picks('researchType', ['Normal', 'Helios', 'Exalted']) : '') +
       (section.has('training') ? picks('trainingType', ['Promote T11', 'Promote T12', 'Normal']) : '') +
       `<div class="sp-fields">${amounts}</div>` +
-      `<label class="sp-field wide"><span class="sp-label">Comment</span><input class="text-input sp-comment-input" data-comment="${section.key}" value="${escapeForPage(comment)}"></label>` +
-      estimate + spots + '</section>';
-  }).join('');
-  return head('Your application', action) + `<div class="sp-form">${groups}</div>`;
+      `<label class="sp-field wide"><span class="sp-label">Comment</span><input class="text-input sp-comment-input" data-comment="${key}" value="${escapeForPage(comment)}"></label>` +
+      estimate + spots;
+  }
+  return `<div class="sp-card glass sp-mine">${head(`${DAY_NAME[section.day]} <i>${section.name}</i>`, action)}<section class="sp-group">${body}</section></div>`;
 }
 
 // A buff day's list: the day, the title as the game shows it, then its spots. A spot opens to who applied for it, what
@@ -341,7 +342,7 @@ export function prepPage(admin: boolean, prepStart: number, today: number): stri
   const shown = (key: string) => prep.phoneCard === key ? ' shown' : '';
   return `<div class="sp-page lists-${list.length}">${settingsPopup()}` +
     `<div class="sp-first${shown('application')}"><div class="sp-buff-row">${list.map(section => buffCard(section, prepStart, today)).join('')}</div>` +
-    `<div class="sp-card glass sp-mine">${applicationCard()}</div></div>` +
+    `<div class="sp-forms">${list.map(applicationCard).join('')}</div></div>` +
     list.map(section => `<div class="sp-card glass sp-day-card${shown(section.key)}">${listCard(section, admin)}</div>`).join('') + `</div>`;
 }
 
@@ -376,8 +377,8 @@ export function prepClick(target: HTMLElement): boolean {
     const spot = Number(rest[2]);
     const list = prep.mine.spots[key] ?? [];
     prep.mine.spots[key] = list.includes(spot) ? list.filter(one => one !== spot) : [...list, spot];
-  } else if (what === 'save') { prep.mine.saved = true; prep.mine.editing = false; }
-  else if (what === 'edit') prep.mine.editing = true;
+  } else if (what === 'save') { prep.mine.saved[rest[0]] = true; prep.mine.editing[rest[0]] = false; }
+  else if (what === 'edit') prep.mine.editing[rest[0]] = true;
   else if (what === 'confirm') {
     const key = rest.slice(0, 3).join('|');
     if (rest[3]) prep.confirmed[key] = rest[3]; else delete prep.confirmed[key];
