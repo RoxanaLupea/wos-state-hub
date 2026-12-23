@@ -25,31 +25,34 @@
 .sp-who-applied .sp-pts { justify-self: end; font-size: 0.875rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
 .sp-who-applied .att-row.best .sp-pts { color: #7DD69B; }
 
-/* The form, her form's design in the site's look: a part per day, its title and role centred, her note, the type,
-   then each amount beside its picture, two to a line. Cancel and Save on the title line. */
-.sp-form-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
-.sp-form-name { font-size: 0.875rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text); }
-.sp-form-head .form-actions { display: inline-flex; gap: 1rem; }
-.sp-cancel { --edit-colour: var(--danger); }
+/* The left card's head: the switch between the player's application and who applied, Save at the right. */
+.sp-left-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.875rem; }
 .sp-save { --edit-colour: #4FC37A; }
-.sp-cancel .edit-icon { color: var(--danger); }
 .sp-save .edit-icon { color: #4FC37A; }
-.sp-form-part { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.sp-form-part + .sp-form-part { margin-top: 1.5625rem; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--sp-blue) 28%, transparent); }
-.sp-form-role { margin: 0.25rem 0 0; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); }
-.sp-form-note { margin: 0.5rem 0 0; max-width: 30rem; font-size: 0.78125rem; font-weight: 600; line-height: 1.45; color: var(--text-muted); }
-.sp-form-fields { align-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.875rem; margin-top: 0.9375rem; text-align: left; }
-.sp-form-field { display: flex; flex-direction: column; gap: 0.375rem; min-width: 0; }
-.sp-form-field.wide { grid-column: 1 / -1; align-items: center; }
-.sp-form-field.wide .text-input { align-self: stretch; }
-.sp-label { font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, var(--sp-blue) 55%, var(--text-muted)); }
-.sp-input { position: relative; display: flex; align-items: center; gap: 0.5rem; }
-.sp-input .reward-tile { width: 2.375rem; height: 2.375rem; }
-.sp-input .text-input { min-height: 2.375rem; }
-.sp-input:has(i) .text-input { padding-right: 2.5rem; }
-.sp-input i { position: absolute; right: 0.625rem; font-style: normal; font-size: 0.6875rem; font-weight: 700; color: var(--text-faint); }
-.sp-form-field .pick-words { justify-content: center; gap: 0.125rem 1.25rem; }
-.sp-form-spots { margin: 0.75rem 0 0; font-size: 0.78125rem; font-weight: 700; color: var(--text-muted); }
+
+/* The form, her form's layout in the site's look: a group per day, its title, title name and note centred; the type;
+   the amounts side by side (each its name above, then picture, number and unit on one line); the comment; the spots
+   picked. Groups are kept apart by space and a thin line in the page's colour. */
+.sp-group { display: flex; flex-direction: column; gap: 0.75rem; }
+.sp-group + .sp-group { margin-top: 1.5625rem; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--sp-blue) 28%, transparent); }
+.sp-group-title { margin: 0; text-align: center; font-size: 0.9375rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text); }
+.sp-group-role { margin: -0.5rem 0 0; text-align: center; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--sp-blue) 70%, var(--text)); }
+.sp-group-note { margin: -0.25rem auto 0; max-width: 32rem; text-align: center; font-size: 0.78125rem; font-weight: 600; line-height: 1.45; color: var(--text-muted); }
+.sp-fields { display: flex; flex-wrap: wrap; gap: 0.875rem; }
+.sp-fields > .sp-field { flex: 1 1 9.5rem; }
+.sp-field { display: flex; flex-direction: column; gap: 0.375rem; min-width: 0; }
+.sp-field.wide { align-items: center; }
+.sp-field.wide > .text-input { align-self: stretch; }
+.sp-label { text-align: center; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--sp-blue) 55%, var(--text-muted)); }
+.sp-row { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.sp-row .reward-tile { width: 2.375rem; height: 2.375rem; }
+.sp-row .text-input { flex: 1; min-width: 0; min-height: 2.375rem; }
+.sp-row i { flex: none; font-style: normal; font-size: 0.75rem; font-weight: 700; color: var(--text-faint); }
+.sp-field .pick-words { justify-content: center; gap: 0.125rem 1.25rem; }
+.sp-group-spots { margin: 0; text-align: center; font-size: 0.78125rem; font-weight: 700; color: var(--text-faint); }
+.sp-group-spots.has { color: #7DD69B; }
 
 /* A day's list: the day and its buffs, the title as the game shows it, then the spots as the game's list. */
 .sp-list-head { display: flex; align-items: baseline; justify-content: center; gap: 0.5rem; }
@@ -110,11 +113,11 @@
 @media (min-width: 1000px) {
   .sp-phone-tabs { display: none; }
   .sp-controls { margin-left: auto; display: flex; align-items: center; }
-  .sp-page { height: calc(100vh - 9.375rem); padding-bottom: 0; grid-template-rows: minmax(0, 1fr); align-items: start;
+  .sp-page { height: calc(100dvh - 5.75rem - var(--gutter)); padding-bottom: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch;
     grid-template-columns: calc(var(--column) * 6 + var(--gutter) * 5) repeat(2, calc(var(--column) * 5 + var(--gutter) * 4)); }
   .sp-page.lists-3 { grid-template-columns: repeat(4, calc(var(--column) * 4 + var(--gutter) * 3)); }
   .sp-page.lists-1 { grid-template-columns: repeat(2, calc(var(--column) * 8 + var(--gutter) * 7)); }
-  .sp-card, .sp-card.shown { display: block; max-height: 100%; overflow-y: auto; scrollbar-width: thin; }
+  .sp-card, .sp-card.shown { display: block; height: 100%; overflow-y: auto; scrollbar-width: thin; }
   .sp-settings { left: 50%; right: auto; bottom: auto; top: 22%; transform: translateX(-50%); width: 26rem; border-radius: 1rem; }
 }
 
