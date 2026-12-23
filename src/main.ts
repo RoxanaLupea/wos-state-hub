@@ -3745,7 +3745,7 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'transfers' && subPage === 'invites' ? invitesPage(invitesContext()) :
       view.openPage === 'transfers' && subPage === 'records' ? recordsPage(invitesContext()) :
       view.openPage === 'event' && subPage === 'preparation' && currentEventTypeId() === 'svs'
-        ? prepPage(isAdmin(person), prepStartDay(), todayNumber()) :
+        ? prepPage(isAdmin(person), prepStartDay(), todayNumber(), myTopTroopTier()) :
       view.openPage === 'event' && subPage === 'battle' && currentEventTypeId() === 'svs' ? svsBattleMarkup() :
       view.openPage === 'event' && subPage === 'battle-map' && currentEventTypeId() === 'svs' ? battlePageMarkup('map') :
       workingPageMarkup(view.openPage, subPage);
@@ -3854,6 +3854,14 @@ function currentEventRun(): Occurrence | null {
   const runs = plannedEventRuns();
   const viewed = switchesEvents(person) ? view.viewedEventTypeId : null;
   return (viewed ? runNowOrNext(runs.filter(one => one.eventTypeId === viewed)) : null) ?? runNowOrNext(runs);
+}
+
+// The highest troop tier of the person's accounts, from their game reads (0 until read): SvS Preparation counts training
+// points with it.
+function myTopTroopTier(): number {
+  const mine = (rowsOf('game_accounts') ?? []).filter(one => one.owner_id === person?.userId);
+  const tiers = mine.flatMap(one => Object.values(gameReads.get(String(one.in_game_id ?? ''))?.troops ?? {}).map(troop => Number((troop as { tier?: number })?.tier) || 0));
+  return tiers.length ? Math.max(...tiers) : 0;
 }
 
 // SvS Preparation's Monday: the preparation running now, or the next.

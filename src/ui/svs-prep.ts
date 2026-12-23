@@ -44,11 +44,12 @@ const TROOP_POINTS: Record<number, number> = { 10: 60, 11: 75, 12: 94 };
 const TROOP_SECONDS: Record<number, number> = { 1: 12, 2: 17, 3: 24, 4: 32, 5: 44, 6: 60, 7: 83, 8: 113, 9: 131, 10: 152, 11: 180, 12: 215 };
 // The title's training buff: Minister of Education +50%, Vice President +10%.
 const TITLE_TRAINING: Record<Title, number> = { moe: 0.5, vp: 0.1 };
-// Normal training's tier until the player's top tier comes from his account.
-const NORMAL_TIER = 11;
+// What the player does with his speedups on Training day (her, 23 Dec: "we only need to know if it's training or
+// promotion or both"); his troops' tier comes from his account's game read, not from him.
+const TRAINING_KINDS = ['Training', 'Promotion', 'Both'];
 
 interface Amounts { constructionDays: number; researchDays: number; trainingDays: number; fireCrystals: number; refined: number;
-  shards: number; trainingSpeed: number; toPromote: number; researchType: string; trainingType: string }
+  shards: number; trainingSpeed: number; toPromote: number; topTier: number; researchType: string; trainingType: string }
 interface Applicant { id: string; name: string; playerId: string; tag: string; amounts: Amounts; spots: Partial<Record<Buff, number[]>> }
 
 // Each buff is a kind of thing with its own amounts and points; a section is a day's buffs together, so Construction and
@@ -99,17 +100,21 @@ class TrainingBuff extends BuffKind {
       { key: 'toPromote', icon: '', name: 'Troops to promote' }];
   }
   // Troops, not speedups, make the points (her, 23 Dec). The time a troop takes is its original time divided by
-  // 1 + training speed + the title's buff; promotions first, as many as the player has to promote, the rest of the
-  // speedups train at the top tier. A promotion scores, and takes, the difference between the two tiers.
+  // 1 + training speed + the title's buff. Training: all the speedups train troops of his top tier. Promotion: troops of
+  // the tier under it promoted to it, as many as he has to promote (a promotion scores, and takes, the difference between
+  // the two tiers). Both: the promotions first, the rest of the speedups train. Not known (no tier read, or a tier without
+  // points): NaN.
   points(a: Amounts, title: Title): number {
+    const top = a.topTier;
+    if (!TROOP_POINTS[top]) return NaN;
     const speed = 1 + a.trainingSpeed / 100 + TITLE_TRAINING[title];
     const seconds = a.trainingDays * 86400;
-    const promote = a.trainingType.startsWith('Promote');
-    const top = promote ? Number(a.trainingType.slice(-2)) : NORMAL_TIER;
-    if (!promote) return seconds / (TROOP_SECONDS[top] / speed) * TROOP_POINTS[top];
+    const trainTime = TROOP_SECONDS[top] / speed;
+    if (a.trainingType === 'Training') return seconds / trainTime * TROOP_POINTS[top];
+    if (!TROOP_POINTS[top - 1]) return NaN;
     const promotionTime = (TROOP_SECONDS[top] - TROOP_SECONDS[top - 1]) / speed;
     const promoted = Math.min(a.toPromote, seconds / promotionTime);
-    const trained = (seconds - promoted * promotionTime) / (TROOP_SECONDS[top] / speed);
+    const trained = a.trainingType === 'Both' ? (seconds - promoted * promotionTime) / trainTime : 0;
     return promoted * (TROOP_POINTS[top] - TROOP_POINTS[top - 1]) + trained * TROOP_POINTS[top];
   }
 }
@@ -137,7 +142,7 @@ class Section {
   shownFields(amounts: Amounts): Field[] {
     return this.fields().filter(field => !(field.key === 'shards' && amounts.researchType === 'Normal') &&
       !(field.key === 'refined' && !this.has('construction') && amounts.researchType !== 'Exalted') &&
-      !(field.key === 'toPromote' && !amounts.trainingType.startsWith('Promote')));
+      !(field.key === 'toPromote' && amounts.trainingType === 'Training'));
   }
   spotsOf(applicant: Applicant): number[] {
     return Array.from(new Set(this.buffs.flatMap(buff => applicant.spots[buff.id] ?? []))).sort((x, y) => x - y);
@@ -149,25 +154,25 @@ class Section {
 
 // Made-up applications, to see the page with people in it.
 const SAMPLE: Applicant[] = [
-  ['JumpMstr', '177097599', 'DVL', 210, 120, 260, 31000, 420, 2400, 'Helios', 'Promote T12', [24, 25], [], [28, 29]],
-  ['BosS_Tiger', '147921859', 'DVL', 160, 140, 180, 22000, 300, 2100, 'Normal', 'Normal', [24, 26], [27], [30]],
-  ['Zike', '217734859', 'DVL', 95, 60, 340, 12000, 150, 900, 'Exalted', 'Promote T12', [26], [26], [28, 29, 30]],
-  ['HabibiTokemi', '219292764', 'TOP', 300, 220, 410, 45000, 610, 3900, 'Helios', 'Promote T11', [29, 30], [31], [33]],
-  ['Jazz', '214966717', 'TOP', 75, 40, 120, 8000, 90, 600, 'Normal', 'Normal', [2], [], [2, 3]],
-  ['Lordy', '171969415', 'DVL', 60, 30, 210, 6000, 70, 300, 'Normal', 'Promote T11', [], [], [40, 41]],
-  ['Durzo', '179187861', 'DVL', 45, 50, 90, 9000, 110, 700, 'Exalted', 'Normal', [33, 34], [34], []],
-  ['St¡tch', '274240133', 'DVL', 110, 80, 0, 14000, 160, 1200, 'Normal', 'Normal', [29], [29], []]
+  ['JumpMstr', '177097599', 'DVL', 210, 120, 260, 31000, 420, 2400, 'Helios', 'Both', [24, 25], [], [28, 29]],
+  ['BosS_Tiger', '147921859', 'DVL', 160, 140, 180, 22000, 300, 2100, 'Normal', 'Training', [24, 26], [27], [30]],
+  ['Zike', '217734859', 'DVL', 95, 60, 340, 12000, 150, 900, 'Exalted', 'Both', [26], [26], [28, 29, 30]],
+  ['HabibiTokemi', '219292764', 'TOP', 300, 220, 410, 45000, 610, 3900, 'Helios', 'Promotion', [29, 30], [31], [33]],
+  ['Jazz', '214966717', 'TOP', 75, 40, 120, 8000, 90, 600, 'Normal', 'Training', [2], [], [2, 3]],
+  ['Lordy', '171969415', 'DVL', 60, 30, 210, 6000, 70, 300, 'Normal', 'Both', [], [], [40, 41]],
+  ['Durzo', '179187861', 'DVL', 45, 50, 90, 9000, 110, 700, 'Exalted', 'Training', [33, 34], [34], []],
+  ['St¡tch', '274240133', 'DVL', 110, 80, 0, 14000, 160, 1200, 'Normal', 'Training', [29], [29], []]
 ].map(([name, playerId, tag, c, r, t, fc, rfc, fcs, rtype, ttype, cs, rs, ts], index) => ({
   id: 'p' + index, name: name as string, playerId: playerId as string, tag: tag as string,
   amounts: { constructionDays: c as number, researchDays: r as number, trainingDays: t as number, fireCrystals: fc as number,
-    refined: rfc as number, shards: fcs as number, trainingSpeed: 180 + index * 15, toPromote: 150000 + index * 20000,
+    refined: rfc as number, shards: fcs as number, trainingSpeed: 180 + index * 15, toPromote: 150000 + index * 20000, topTier: index % 3 ? 11 : 12,
     researchType: rtype as string, trainingType: ttype as string },
   spots: { construction: cs as number[], research: rs as number[], training: ts as number[] }
 }));
 
 
 const BLANK: Amounts = { constructionDays: 0, researchDays: 0, trainingDays: 0, fireCrystals: 0, refined: 0, shards: 0, trainingSpeed: 0,
-  toPromote: 0, researchType: 'Helios', trainingType: 'Promote T12' };
+  toPromote: 0, topTier: 0, researchType: 'Helios', trainingType: 'Training' };
 
 // What the page keeps while it is open (nothing is saved yet).
 const prep = {
@@ -195,7 +200,7 @@ function sections(): Section[] {
 const FULL_WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const dateOf = (day: number) => new Date(day * 86400000);
-const shortPoints = (points: number) => points >= 1e6 ? (points / 1e6).toFixed(points >= 1e8 ? 0 : 1) + 'M' : Math.round(points / 1000) + 'K';
+const shortPoints = (points: number) => !Number.isFinite(points) ? '—' : points >= 1e6 ? (points / 1e6).toFixed(points >= 1e8 ? 0 : 1) + 'M' : Math.round(points / 1000) + 'K';
 const shortAmount = (value: number) => value >= 10000 ? (value / 1000).toFixed(value >= 100000 ? 0 : 1).replace(/\.0$/, '') + 'K' : value.toLocaleString('en-US');
 const amountText = (field: Field, value: number) => field.speedup ? value + 'd' : field.unit === '%' ? value + '%' : shortAmount(value);
 const clock = (spot: number) => String(Math.floor(spot / 2)).padStart(2, '0') + ':' + (spot % 2 ? '30' : '00');
@@ -240,12 +245,15 @@ function applicationCard(section: Section): string {
     : `<button type="button" class="ts-action" data-prep="edit|${key}">${PENCIL}Edit</button>`;
   const mine = section.titles.flatMap(title => prep.mine.spots[key + '|' + title] ?? []).sort((x, y) => x - y);
   const spots = mine.length ? `<p class="sp-group-spots">Your spots <b>${mine.map(spotText).join(' · ')}</b></p>` : '';
-  const estimate = `<p class="sp-estimate">Estimated points <b>${section.points(a).toLocaleString('en-US')}</b></p>`;
+  const points = section.points(a);
+  const estimate = `<p class="sp-estimate">Estimated points <b>${Number.isFinite(points) ? points.toLocaleString('en-US') : '—'}</b></p>`;
+  // His troops' tier, from his account's game read (her, 23 Dec: "we said we would determine the troops").
+  const tierLine = `<p class="sp-type">${a.topTier ? `Your troops <b>T${a.topTier}</b>` : 'Your troops’ tier is not read yet'}</p>`;
   const comment = prep.mine.comments[key] ?? '';
   let body: string;
   if (!editing) {
     const types = [section.has('research') ? a.researchType + ' research' : '', section.has('training') ? a.trainingType : ''].filter(Boolean).join(' · ');
-    body = (types ? `<p class="sp-type">${types}</p>` : '') +
+    body = (types ? `<p class="sp-type">${types}</p>` : '') + (section.has('training') ? tierLine : '') +
       `<div class="sp-values">${section.shownFields(a).map(field => `<span class="sp-value">${itemPic(field, 'sp-value-pic')}` +
         `<b>${amountText(field, a[field.key] as number)}</b>${field.icon ? '' : `<i>${field.name}</i>`}</span>`).join('')}</div>` +
       (comment ? `<p class="sp-comment">${escapeForPage(comment)}</p>` : '') + estimate + spots;
@@ -256,7 +264,7 @@ function applicationCard(section: Section): string {
       `<span class="sp-row">${itemPic(field, 'sp-pic-item')}<input class="text-input" inputmode="numeric" data-amount="${field.key}" value="${a[field.key] || ''}">` +
       `${field.unit ? `<i>${field.unit}</i>` : ''}</span></label>`).join('');
     body = (section.has('research') ? picks('researchType', ['Normal', 'Helios', 'Exalted']) : '') +
-      (section.has('training') ? picks('trainingType', ['Promote T11', 'Promote T12', 'Normal']) : '') +
+      (section.has('training') ? picks('trainingType', TRAINING_KINDS) + tierLine : '') +
       `<div class="sp-fields">${amounts}</div>` +
       `<label class="sp-field wide"><span class="sp-label">Comment</span><input class="text-input sp-comment-input" data-comment="${key}" value="${escapeForPage(comment)}"></label>` +
       estimate + spots;
@@ -330,7 +338,8 @@ export function prepControls(admin: boolean): string {
 // prepStart: the day number of the preparation's Monday. On a computer the first column holds the buff days' cards side by
 // side at the top and the application under them (her, 23 Dec: "put the fucking cards at the top of the first column and
 // the applications under them"); then a list per buff day.
-export function prepPage(admin: boolean, prepStart: number, today: number): string {
+export function prepPage(admin: boolean, prepStart: number, today: number, topTier = 0): string {
+  prep.mine.amounts.topTier = topTier;
   const list = sections();
   if (prep.phoneCard !== 'application' && !list.some(section => section.key === prep.phoneCard)) prep.phoneCard = 'application';
   const shown = (key: string) => prep.phoneCard === key ? ' shown' : '';
