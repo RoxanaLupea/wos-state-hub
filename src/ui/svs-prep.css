@@ -1,0 +1,132 @@
+/* SvS > Preparation (svs-prep.ts): a panel per buff day, side by side on a computer; under them, for admins, the
+   applications. Our blue (tokens.css --ours) is SvS's colour here. */
+.sp-page { --sp-blue: var(--ours); --sp-deep: var(--ours-deep); display: flex; flex-direction: column; gap: 1.875rem; padding: 0.25rem 0.5rem 2rem; }
+.sp-panels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.sp-panel { padding: 0 0 0.75rem; overflow: hidden; }
+
+/* The panel's head: the day and its buffs, as a Fortress phase card's head. */
+.sp-head { display: flex; flex-direction: column; align-items: center; gap: 0.125rem; padding: 0.6875rem 1rem 0.625rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--sp-deep) 50%, transparent), color-mix(in srgb, var(--sp-deep) 16%, transparent));
+  border-bottom: 1px solid color-mix(in srgb, var(--sp-blue) 40%, transparent); }
+.sp-day { font-size: 0.9375rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); }
+.sp-buffs { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; color: color-mix(in srgb, var(--sp-blue) 65%, var(--text)); }
+
+/* What the player has: the type first, then each amount in a column under its game picture. */
+.sp-form { display: flex; flex-direction: column; align-items: stretch; gap: 0.75rem; padding: 0.875rem 0.875rem 0.25rem; }
+.sp-picks { justify-content: center; gap: 0.125rem 1.25rem; }
+.sp-amounts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 0.5rem; }
+.sp-amounts > .sp-amount { width: calc((100% - 1rem) / 3); }
+.sp-amount { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; min-width: 0; }
+.sp-amount .reward-tile { width: 2.75rem; height: 2.75rem; }
+.sp-amount-name { font-size: 0.6875rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+.sp-field { position: relative; width: 100%; display: flex; align-items: center; }
+.sp-field .text-input { min-height: 2.25rem; padding: 0 0.5rem; text-align: center; font-size: 0.875rem; }
+.sp-field:has(i) .text-input { padding-right: 1.75rem; }
+.sp-field i { position: absolute; right: 0.4375rem; font-style: normal; font-size: 0.625rem; font-weight: 700; color: var(--text-faint); }
+.sp-comment.text-input { min-height: 2.25rem; font-size: 0.8125rem; font-weight: 600; }
+
+/* The title, as in the game: its picture, its name and buffs on one line; the arrows go to the overflow title. */
+.sp-title { display: flex; align-items: center; justify-content: center; gap: 0.25rem; margin: 0.875rem 0.625rem 0.375rem; padding: 0.5rem 0.25rem;
+  border-radius: 0.625rem; background: color-mix(in srgb, var(--sp-deep) 22%, transparent); }
+.sp-title-mid { flex: 1; display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 0; }
+.sp-title-mid > div { display: flex; flex-direction: column; gap: 0.0625rem; min-width: 0; }
+.sp-title-mid b { font-size: 0.875rem; font-weight: 800; color: var(--text); }
+.sp-title-mid span { font-size: 0.6875rem; font-weight: 600; color: var(--text-muted); }
+.sp-title-mid em { font-style: normal; font-weight: 800; color: #7DD69B; }
+.sp-title-logo { flex: none; width: 2rem; height: 2rem; border-radius: 25%; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.6875rem; font-weight: 800; color: var(--text-muted); background: var(--glass-strong); }
+.sp-title-step { flex: none; width: 1.75rem; height: 1.75rem; display: inline-flex; align-items: center; justify-content: center; border: none; background: none;
+  color: color-mix(in srgb, var(--sp-blue) 70%, var(--text)); cursor: pointer; padding: 0; }
+.sp-title-step svg { width: 1.25rem; height: 1.25rem; }
+
+/* The spots, as the game's list: a band on every other line. */
+.sp-spots { display: flex; flex-direction: column; padding: 0 0.625rem; }
+.sp-spot { display: grid; grid-template-columns: minmax(0, 1fr) 3.75rem; align-items: center; border-radius: 0.4375rem; }
+.sp-spot:nth-child(odd) { background: color-mix(in srgb, var(--sp-deep) 13%, transparent); }
+.sp-spot-line { display: grid; grid-template-columns: 5.75rem minmax(0, 1fr) 2.25rem 1rem; align-items: center; gap: 0 0.375rem; min-height: 2.375rem;
+  padding: 0 0.25rem 0 0.5rem; border: none; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.sp-time { font-size: 0.8125rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text); }
+.sp-who { display: flex; align-items: center; gap: 0.375rem; min-width: 0; }
+.sp-who b { font-size: 0.8125rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-none { font-size: 0.78125rem; font-weight: 600; color: var(--text-faint); }
+.sp-count { display: inline-flex; align-items: center; gap: 0.1875rem; font-size: 0.78125rem; font-weight: 700; color: var(--text-muted); }
+.sp-person { width: 0.8125rem; height: 0.8125rem; opacity: .8; }
+.sp-chevron { width: 0.875rem; height: 0.875rem; color: var(--text-faint); transition: transform .15s; }
+.sp-spot.open .sp-chevron { transform: rotate(180deg); }
+.sp-pic { flex: none; width: 1.5rem; height: 1.5rem; border-radius: 25%; display: inline-flex; align-items: center; justify-content: center;
+  font-style: normal; font-size: 0.6875rem; font-weight: 800; color: var(--text-muted); background: var(--glass-strong); }
+.sp-apply, .sp-applied, .sp-quick, .sp-confirm { border: none; background: none; font: inherit; cursor: pointer; padding: 0.375rem 0.5rem; justify-self: end;
+  font-size: 0.8125rem; font-weight: 800; }
+.sp-apply, .sp-quick, .sp-confirm { background: linear-gradient(90deg, color-mix(in srgb, var(--sp-blue) 75%, var(--text)), var(--text));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.sp-applied, .sp-confirm.on { color: #7DD69B; }
+.sp-spot.mine { background: color-mix(in srgb, #4FC37A 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, #4FC37A 40%, transparent); }
+.sp-spot.in-window:not(.mine) { background: color-mix(in srgb, var(--sp-blue) 16%, transparent); }
+
+/* A spot's applications, opened under it: ranked by points, the best marked; admins confirm one or add a player. */
+.sp-applications { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 0.25rem; padding: 0.25rem 0.5rem 0.625rem 0.75rem; }
+.sp-application { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto auto; align-items: center; gap: 0 0.5rem; min-height: 2.25rem; }
+.sp-app-name { display: flex; flex-direction: column; min-width: 0; }
+.sp-app-name b { font-size: 0.8125rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-app-name small { font-size: 0.6875rem; font-weight: 600; color: var(--text-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-points { display: inline-flex; align-items: baseline; gap: 0.3125rem; font-size: 0.8125rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+.sp-points em { font-style: normal; font-size: 0.6875rem; font-weight: 800; color: #7DD69B; }
+.sp-application.confirmed .sp-app-name b { color: #7DD69B; }
+.sp-empty { margin: 0.25rem 0; font-size: 0.78125rem; color: var(--text-faint); }
+.sp-add { align-self: flex-start; margin-top: 0.25rem; }
+
+/* Quick Apply: from and to, then Apply; the game's button. */
+.sp-quick { display: block; margin: 0.625rem auto 0; font-size: 0.875rem; }
+.sp-quick-open { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.625rem; padding: 0 0.625rem;
+  font-size: 0.78125rem; font-weight: 700; color: var(--text-muted); }
+.sp-quick-open .text-input { width: 5.5rem; min-height: 2.25rem; font-size: 0.8125rem; }
+
+/* The other way to pick times, to compare: the window they can do, over the day. */
+.sp-window { margin: 0 0.875rem 0.625rem; }
+.sp-window-times { display: flex; align-items: baseline; justify-content: center; gap: 0.375rem; font-size: 0.78125rem; color: var(--text-muted); }
+.sp-window-times b { font-size: 0.9375rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+.sp-window-times small { font-size: 0.6875rem; color: var(--text-faint); }
+.sp-window-track { position: relative; height: 0.375rem; margin: 0.75rem 0.5rem 0.375rem; border-radius: 1rem; background: rgba(255, 255, 255, 0.1); }
+.sp-window-fill { position: absolute; top: 0; bottom: 0; border-radius: 1rem; background: linear-gradient(90deg, var(--sp-deep), var(--sp-blue)); }
+.sp-window-handle { position: absolute; top: 50%; width: 1.125rem; height: 1.125rem; border-radius: 50%; transform: translate(-50%, -50%);
+  background: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--sp-blue) 55%, transparent); }
+.sp-window-hours { display: flex; justify-content: space-between; padding: 0 0.25rem; font-size: 0.625rem; font-weight: 700; color: var(--text-faint); }
+
+/* The admins' settings: a sheet from the bottom on a phone, a panel on a computer, in the page's glass. */
+.sp-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(4, 8, 16, 0.55); }
+.sp-settings { position: fixed; left: 0; right: 0; bottom: 0; z-index: 81; padding: 1rem 1.25rem 1.5rem; border-radius: 1.125rem 1.125rem 0 0;
+  background: var(--popup-glass); box-shadow: var(--popup-edge); backdrop-filter: blur(18px); display: flex; flex-direction: column; gap: 0.875rem; }
+.sp-settings-head { display: flex; align-items: center; justify-content: space-between; }
+.sp-settings-head b { font-size: 0.875rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); }
+.sp-close { border: none; background: none; color: var(--text-muted); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.sp-set-row { display: grid; grid-template-columns: 2.5rem 6.5rem minmax(0, 1fr); align-items: center; gap: 0.75rem; }
+.sp-set-row .reward-tile { width: 2.5rem; height: 2.5rem; }
+.sp-set-row b { font-size: 0.875rem; font-weight: 800; color: var(--text); }
+
+/* The applications, for admins: one table per panel, the best three lit. */
+.sp-part-title { margin: 0 0 0.75rem; font-size: 0.875rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--sp-blue) 55%, var(--text-muted)); }
+.sp-part-title.main { text-align: center; }
+.sp-table-part + .sp-table-part { margin-top: 1.5rem; }
+.sp-table-part .sp-part-title { font-size: 0.75rem; letter-spacing: 0.1em; color: var(--text); }
+.sp-table-scroll { overflow-x: auto; scrollbar-width: thin; }
+.sp-table { border-collapse: collapse; white-space: nowrap; font-size: 0.8125rem; }
+.sp-table th { padding: 0 0.625rem 0.375rem; text-align: right; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-faint); }
+.sp-table th:nth-child(2) { text-align: left; }
+.sp-table td { padding: 0.3125rem 0.625rem; text-align: right; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.sp-table tbody tr:nth-child(odd) td { background: color-mix(in srgb, var(--sp-deep) 10%, transparent); }
+.sp-table .sp-rank { color: var(--text-faint); padding-right: 0.25rem; }
+.sp-table .sp-player { text-align: left; display: flex; align-items: center; gap: 0.4375rem; }
+.sp-table .sp-player span { display: flex; flex-direction: column; }
+.sp-table .sp-player b { color: var(--text); font-weight: 700; }
+.sp-table .sp-player small { font-size: 0.625rem; color: var(--text-faint); }
+.sp-table .sp-pts { color: var(--text); font-weight: 800; }
+.sp-table tr.best .sp-pts { color: #7DD69B; }
+.sp-table .sp-spots-cell { text-align: left; color: var(--text-faint); }
+
+@media (min-width: 900px) {
+  .sp-page { max-width: 73.75rem; width: 100%; margin: 0 auto; padding: 0.5rem 0 2.5rem; gap: 2.75rem; }
+  .sp-panels.count-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sp-panels.count-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sp-settings { left: 50%; right: auto; bottom: auto; top: 22%; transform: translateX(-50%); width: 26rem; border-radius: 1rem; }
+}
