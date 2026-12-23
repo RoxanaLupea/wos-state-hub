@@ -9,7 +9,7 @@ P = 16; S = dark.shape[0]; rng = np.random.default_rng(1458)
 def wrap_blur(m, s):
     pad = int(s * 4); return cv2.GaussianBlur(np.pad(m, pad, mode='wrap'), (0, 0), s)[pad:-pad, pad:-pad]
 noise = wrap_blur(rng.normal(size=(S, S)).astype(np.float32), P * 0.6); noise /= noise.std()
-reach = wrap_blur(dark.astype(np.float32), P * 0.5)                      # how near a dark patch
+reach = wrap_blur(dark.astype(np.float32), P * 0.8)                      # how near a dark patch
 for level in np.linspace(0.6, 0.02, 60):
     toned = (reach + 0.08 * noise > level) | coarse
     if (toned & ~dark).mean() >= 0.38: break
