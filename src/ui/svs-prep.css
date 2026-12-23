@@ -15,16 +15,17 @@
 .sp-card .ts-action { border: none; background: none; cursor: pointer; padding: 0; }
 .sp-save svg { color: #4FC37A; filter: none; }
 
-/* A buff day's card, on top of its list: the day and date, who applied, the skills used. */
-.sp-day { display: none; flex-direction: column; gap: var(--gutter); min-height: 0; }
+/* A buff day: the timeline's card (Tyrant's Overview, tyrant-schedule.css) at the top, its list under it. */
+.sp-day { display: none; flex-direction: column; gap: 0; min-height: 0; }
 .sp-day.shown { display: flex; }
 .sp-day > .sp-card { display: block; }
-.sp-buff-card { flex: none; }
-.sp-count-line { font-size: 0.75rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
-.sp-count-line b { color: var(--text); font-weight: 800; }
+.sp-buff-line { flex: none; }
+.sp-buff-line .ts-phase h3 { font-size: 0.9375rem; }
+.sp-buff-line .ts-phase h3 span { white-space: nowrap; margin-left: auto; }
 
 /* A skill or a title: its picture, then its name and what it gives. */
-.sp-skills { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.sp-skills { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.625rem; }
+.sp-title-line { margin-bottom: 0.5rem; padding-top: 0.625rem; border-top: 1px solid rgba(255,255,255,0.07); }
 .sp-skill { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: 0.625rem; align-items: center; }
 .sp-skill img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
 .sp-skill span { display: flex; flex-direction: column; min-width: 0; }
@@ -134,9 +135,14 @@
   .sp-page.lists-3 { grid-template-columns: repeat(4, calc(var(--column) * 4 + var(--gutter) * 3)); }
   .sp-page.lists-1 { grid-template-columns: repeat(2, calc(var(--column) * 8 + var(--gutter) * 7)); }
   .sp-card, .sp-card.shown { display: block; height: 100%; overflow-y: auto; scrollbar-width: thin; }
-  .sp-day, .sp-day.shown { display: flex; height: 100%; }
-  .sp-day > .sp-buff-card { height: auto; overflow: visible; }
-  .sp-day > .sp-day-card { flex: 1; height: auto; min-height: 0; }
+  /* The buff cards side by side in one row, as tall as the tallest; the lists under them start on one line. */
+  .sp-page { grid-template-rows: auto minmax(0, 1fr); }
+  .sp-page > .sp-mine { grid-column: 1; grid-row: 1 / 3; }
+  .sp-day, .sp-day.shown { display: contents; }
+  .sp-day > * { grid-column: var(--sp-col); }
+  .sp-day > .sp-buff-line { grid-row: 1; }
+  .sp-buff-line .ts-phase { height: calc(100% - 0.875rem); box-sizing: border-box; }
+  .sp-day > .sp-day-card { grid-row: 2; }
   .sp-settings { left: 50%; right: auto; bottom: auto; top: 22%; transform: translateX(-50%); width: 26rem; border-radius: 1rem; }
 }
 

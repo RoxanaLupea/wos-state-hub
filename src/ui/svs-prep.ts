@@ -196,6 +196,7 @@ function sections(): Section[] {
   return (['mon', 'tue', 'thu'] as Day[]).filter(day => byDay.has(day)).map(day => new Section(day, byDay.get(day) as BuffKind[]));
 }
 
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const dateOf = (day: number) => new Date(day * 86400000);
 const shortPoints = (points: number) => points >= 1e6 ? (points / 1e6).toFixed(points >= 1e8 ? 0 : 1) + 'M' : Math.round(points / 1000) + 'K';
@@ -211,17 +212,23 @@ const PENCIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 // A card's head as a Tyrant column's: the name in spaced caps, its action at the right.
 const head = (name: string, action = '') => `<h2 class="ts-colhead"><span>${name}</span>${action}</h2>`;
 
-// A buff day announced (her, 23 Dec: "the buffs should be 2 cards at the top, then a card for each buff day"): a card on
-// top of the day's list with its date, the President's skills used that day (the state buffs, all State Chiefs, 24 hours)
-// and the title appointed, with what it gives.
-function buffCard(section: Section, prepStart: number): string {
-  const date = dateOf(section.dayNumber(prepStart));
+// A buff day announced (her, 23 Dec): the timeline's card as she approved it, with its date and dot, its President's
+// skills (the state buffs, all State Chiefs, 24 hours) and the title appointed; the cards side by side at the top, each
+// over its day's list (her, 23 Dec: "here they are, side by side at the top").
+function buffCard(section: Section, prepStart: number, today: number): string {
+  const day = section.dayNumber(prepStart);
+  const date = dateOf(day);
+  const title = section.titles[0];
   const skills = section.buffs.map(buff => SKILL[buff.id]).map(skill => `<div class="sp-skill"><img src="${ITEM(skill.picture)}" alt="">` +
-    `<span><b>${skill.name}</b><i><em>${skill.value}</em> ${skill.speed} · 24 h</i></span></div>`).join('');
+    `<span><b>${skill.name}</b><i><em>${skill.value}</em> ${skill.speed}</i></span></div>`).join('');
+  const boosts = TITLE_BUFFS[title].filter(([name]) => name === 'Capacity' || section.has(name.toLowerCase() as Buff));
   const confirmed = Object.keys(prep.confirmed).filter(key => key.startsWith(section.key + '|')).length;
-  return head(`${DAY_NAME[section.day]} <i>${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}</i>`,
-    `<span class="sp-count-line"><b>${section.applicants().length}</b> applied · <b>${confirmed}</b> confirmed</span>`) +
-    `<div class="sp-skills">${skills}</div>`;
+  return `<div class="ts-line sp-buff-line"><section class="ts-phase${day === today ? ' ts-now' : ''}"><div class="ts-when">${WEEKDAYS[date.getUTCDay()]} ${date.getUTCDate()}<br>${MONTHS[date.getUTCMonth()]}</div>` +
+    `<h3>${section.name}<span>24 h</span></h3><div class="sp-skills">${skills}</div>` +
+    `<div class="sp-skill sp-title-line"><img src="${ITEM(TITLE_PICTURE[title])}" alt=""><span><b>${TITLE_NAME[title]}</b>` +
+    `<i>${boosts.map(([name, value]) => `<em>${value}</em> ${name}`).join(' · ')}</i></span></div>` +
+    (section.has('training') ? `<div class="ts-sub">Vice President <b>+10%</b> Training for the overflow.</div>` : '') +
+    `<div class="ts-sub"><b>${section.applicants().length}</b> applied · <b>${confirmed}</b> confirmed</div></section></div>`;
 }
 
 // The player's application, her form's layout (her, 23 Dec: "Everything was grouped together. The images for things were
@@ -327,13 +334,13 @@ export function prepControls(admin: boolean): string {
 
 // prepStart: the day number of the preparation's Monday. On a computer the application on the left, then a column per
 // buff day: its card at the top, its list under it.
-export function prepPage(admin: boolean, prepStart: number): string {
+export function prepPage(admin: boolean, prepStart: number, today: number): string {
   const list = sections();
   if (prep.phoneCard !== 'application' && !list.some(section => section.key === prep.phoneCard)) prep.phoneCard = 'application';
   const shown = (key: string) => prep.phoneCard === key ? ' shown' : '';
   return `<div class="sp-page lists-${list.length}">${settingsPopup()}` +
     `<div class="sp-card glass sp-mine${shown('application')}">${applicationCard()}</div>` +
-    list.map(section => `<div class="sp-day${shown(section.key)}"><div class="sp-card glass sp-buff-card">${buffCard(section, prepStart)}</div>` +
+    list.map((section, index) => `<div class="sp-day${shown(section.key)}" style="--sp-col:${index + 2}">${buffCard(section, prepStart, today)}` +
       `<div class="sp-card glass sp-day-card">${listCard(section, admin)}</div></div>`).join('') + `</div>`;
 }
 
