@@ -74,13 +74,39 @@ class GroundLayer {
       `<image href="${imageUrl(this.file)}" width="${n}" height="${n}" preserveAspectRatio="none"/></pattern>` +
       `<mask id="${id}" maskUnits="userSpaceOnUse" ${area}><rect x="0" y="0" width="${SIDE}" height="${SIDE}" fill="url(#${id}-floor)" transform="${grid}"/></mask>`;
   }
+
+  // The layer in one zone: the zone's light ground, its dark shapes on top.
+  inZone(i: number, zone: GroundZone, area: string): string {
+    return `<rect ${area} fill="${zone.light}"/><rect ${area} fill="${zone.dark}" mask="url(#hm-gl-shapes-${i + 1})"/>`;
+  }
+}
+
+// A layer with a second, toned-down shade of patch between the light and the dark (her, 23 Dec 03:13: "different
+// shades when you zoom in, much more toned down"; her Tundra shot 02 at X758 Y491: dark 28% of the ground, the toned-down
+// shade 38%, round and beside the dark ones, light 34%). The second shade is its own floor, drawn under the dark.
+class TonedGroundLayer extends GroundLayer {
+  constructor(file: string, fadeIn: [number, number] | null, repeat: number, readonly tonedFile: string) {
+    super(file, fadeIn, repeat);
+  }
+
+  shapes(i: number, area: string, grid: string): string {
+    const toned = new GroundLayer(this.tonedFile, null, this.repeat).shapes(i, area, grid).split(`hm-gl-shapes-${i + 1}`).join(`hm-gl-toned-${i + 1}`);
+    return super.shapes(i, area, grid) + toned;
+  }
+
+  inZone(i: number, zone: GroundZone, area: string): string {
+    return `<rect ${area} fill="${zone.light}"/><rect ${area} fill="${zone.toned}" mask="url(#hm-gl-toned-${i + 1})"/>` +
+      `<rect ${area} fill="${zone.dark}" mask="url(#hm-gl-shapes-${i + 1})"/>`;
+  }
 }
 
 // A zone's two colours, measured on her game shots, and where it is (zone-NAME.webp, tools/images/ground/
 // make_zone_weights.py: 1 inside the game's square for the zone, sliding to the next zone's over about 90 tiles at the
 // border as in her border shots).
 class GroundZone {
-  constructor(readonly name: string, readonly light: string, readonly dark: string) {}
+  // toned: the toned-down shade close up (TonedGroundLayer); a zone without one shows its dark there, as before.
+  constructor(readonly name: string, readonly light: string, readonly dark: string, readonly tonedShade?: string) {}
+  get toned(): string { return this.tonedShade ?? this.dark; }
   get where(): string { return `hm-gl-${this.name}-where`; }
 }
 
@@ -98,9 +124,9 @@ class LayeredGround {
     let defs = this.zones.map(zone =>
       `<mask id="${zone.where}" maskUnits="userSpaceOnUse" ${area}>${onTiles(`map/ground/zone-${zone.name}`, grid)}</mask>`).join('');
     defs += this.layers.map((layer, i) => layer.shapes(i, area, grid)).join('');
-    const body = this.layers.map((_, i) =>
+    const body = this.layers.map((layer, i) =>
       `<g class="hm-gl ${LayeredGround.name(i)}" pointer-events="none">` + this.zones.map(zone =>
-        `<g class="hm-gz-${zone.name}" mask="url(#${zone.where})"><rect ${area} fill="${zone.light}"/><rect ${area} fill="${zone.dark}" mask="url(#hm-gl-shapes-${i + 1})"/></g>`).join('') +
+        `<g class="hm-gz-${zone.name}" mask="url(#${zone.where})">${layer.inZone(i, zone, area)}</g>`).join('') +
       '</g>').join('');
     return { defs, body };
   }
@@ -137,18 +163,24 @@ const GROUND = new LayeredGround([
   new GroundLayer('map/ground/layers/layer-7', [zoomOf(58), zoomOf(48)], 128),
   // Step 6, the closest zooms (her Tundra shot 03, about 111 of her phone's pixels a tile); pieces a little bigger than
   // the first try (her 17:44).
-  new GroundLayer('map/ground/layers/layer-8', [zoomOf(95), zoomOf(78)], 128),
+  // Her shot 02 at X758 Y491 (23 Dec): the dark patches 28% of the ground, 4.5 in 100 tiles, about 3 tiles each; the
+  // toned-down shade round and beside them, 38%.
+  new TonedGroundLayer('map/ground/layers/layer-8', [zoomOf(95), zoomOf(78)], 128, 'map/ground/layers/layer-8-toned'),
 ], [
-  new GroundZone('icefield', 'rgb(216,220,240)', 'rgb(199,205,227)'),
-  new GroundZone('tundra', 'rgb(181,189,214)', 'rgb(144,153,182)'),
+  // toned (step 6): the Tundra's measured on her shot 02 at X758 Y491 (169,177,204, two thirds of the way from its dark
+  // to its light); the Icefield's at the same place between its two, until she has an Icefield shot at that zoom
+  new GroundZone('icefield', 'rgb(216,220,240)', 'rgb(199,205,227)', 'rgb(210,215,236)'),
+  new GroundZone('tundra', 'rgb(181,189,214)', 'rgb(144,153,182)', 'rgb(169,177,204)'),
   // Fertile Land is plain, no dark shapes, only its reddish smudges on top (her shots 21 Dec, X:691 Y:685, all zooms).
   // The grey area round the castle (the Ruins) has the shapes again, in its own two greys (her shot 15 Dec,
   // map/2026-12-15-28-castle-grey-area); the red zone is this ground under its red glass.
   new GroundZone('fertile', 'rgb(161,170,199)', 'rgb(161,170,199)'),
-  new GroundZone('grey', 'rgb(111,115,139)', 'rgb(89,91,112)'),
+  // no toned-down shade in the castle's ground (her castle shots): there step 6's toned patches are its light ground, and
+  // its textured patches are picked from them (castle_craters.py)
+  new GroundZone('grey', 'rgb(111,115,139)', 'rgb(89,91,112)', 'rgb(111,115,139)'),
   // The ruins round every fortress, stronghold and facility (her, 22 Dec 16:20-16:21): the Tundra's shapes in the ruins'
   // two greys, a plain soft fade at the edge (tools/images/ground/make_ruins_weight.py; her Tundra shot 06's facility).
-  new GroundZone('ruins', 'rgb(116,119,141)', 'rgb(94,96,116)'),
+  new GroundZone('ruins', 'rgb(116,119,141)', 'rgb(94,96,116)', 'rgb(116,119,141)'),   // none here either (her video, Stronghold No. 3)
 ]);
 export const GROUND_FADES = GROUND.fades().join(',');
 
