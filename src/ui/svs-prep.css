@@ -141,10 +141,10 @@
   .sp-page { --sp-buff-w: calc(var(--column) * 4 + var(--gutter) * 3 - 6.5rem - 2px);
     height: calc(100dvh - 5.75rem - var(--gutter)); padding-bottom: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch;
     grid-template-columns: calc(var(--sp-buff-w) * 2 + var(--gutter)) repeat(2, minmax(0, 1fr)); }
-  /* Three days keep the two cards' width (her, 23 Dec): Monday and Tuesday side by side, Thursday under Monday. */
+  /* Three days keep the two cards' width as the column's width, the three cards resized to share it (her, 23 Dec). */
   .sp-page.lists-3 { grid-template-columns: calc(var(--sp-buff-w) * 2 + var(--gutter)) repeat(3, minmax(0, 1fr)); }
   .sp-page.lists-1 { grid-template-columns: calc(var(--sp-buff-w) * 2 + var(--gutter)) minmax(0, 1fr); }
-  .sp-buff-row { grid-template-columns: repeat(2, var(--sp-buff-w)); }
+  .sp-buff-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   .sp-card, .sp-card.shown { display: block; height: 100%; overflow-y: auto; scrollbar-width: thin; }
   .sp-first, .sp-first.shown { display: flex; height: 100%; }
   .sp-first > .sp-mine { flex: 1; height: auto; min-height: 0; }
