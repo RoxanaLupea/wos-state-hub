@@ -1,7 +1,9 @@
-/* SvS > Preparation (svs-prep.ts). On a computer every card at once on the grid, 4 columns each: the buff days, the
-   application, a list per buff day; each card as Battle's attendance card, scrolling on its own. On a phone one card at
-   a time, picked with the tabs, as Battle's. Our blue (tokens.css --ours) is SvS's colour. */
-.sp-page { --sp-buff-gap: 0.75rem; --sp-blue: var(--ours); --sp-deep: var(--ours-deep); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); padding-bottom: 1.5rem; }
+/* SvS > Preparation (svs-prep.ts). On a computer: the first column holds the buff days' cards side by side and the
+   player's application under them; then a list per buff day, each card scrolling on its own. On a phone a buff day at a
+   time (its buffs, the application, its list), picked with the tabs, as SvS Battle's. Our blue (tokens.css --ours) is
+   SvS's colour; green says what is the player's or confirmed. */
+.sp-page { --sp-buff-gap: 0.75rem; --sp-blue: var(--ours); --sp-deep: var(--ours-deep); --sp-green: #7DD69B;
+  display: flex; flex-direction: column; gap: var(--sp-buff-gap); padding-bottom: 1.5rem; }
 .sp-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius); box-shadow: var(--glass-shadow);
   padding: 0.75rem 0.875rem; min-height: 0; display: none; }
 .sp-card.shown { display: block; }
@@ -9,121 +11,99 @@
   color: color-mix(in srgb, var(--section) 70%, var(--text)); filter: drop-shadow(0 0 0.1875rem color-mix(in srgb, var(--section) 50%, transparent)); margin-left: auto; }
 .sp-gear svg { width: 1.25rem; height: 1.25rem; }
 
-/* Card heads: Tyrant's column heads (tyrant-schedule.css .ts-colhead), the date or a word beside the name muted. */
+/* Card heads: Tyrant's column heads (tyrant-schedule.css .ts-colhead); a word after the name muted; the action at the right. */
 .sp-card > .ts-colhead { margin-bottom: 0.75rem; }
 .sp-card > .ts-colhead i { font-style: normal; margin-left: 0.5rem; letter-spacing: 0.06em; color: var(--text-muted); }
-.sp-card .ts-action { border: none; background: none; cursor: pointer; padding: 0; }
-.sp-save svg { color: #4FC37A; filter: none; }
-
-/* The first column: the buff days' cards (the timeline's cards, Tyrant's Overview) side by side at the top, the
-   application under them. */
-.sp-first { display: none; flex-direction: column; min-height: 0; }
-.sp-first.shown { display: flex; }
-.sp-forms { display: flex; flex-direction: column; gap: var(--sp-buff-gap); }
-.sp-forms > .sp-card { display: block; flex: none; }
-/* The buff cards close together, and close to the application (her, 23 Dec: too much space between the cards). */
-.sp-buff-row { flex: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--sp-buff-gap); margin-bottom: var(--sp-buff-gap); }
-/* The timeline's card as it was (tyrant-schedule.css .ts-phase), no dot; the date at its top, its length at the right. */
-.sp-buff-line .ts-phase::before { display: none; }
-.sp-buff-line .ts-phase { margin: 0; height: 100%; box-sizing: border-box; }
-.sp-buff-date { margin-bottom: 0.625rem; }
-.sp-buff-date b { font-size: 0.9375rem; font-weight: 800; color: var(--text); }
+.sp-card .ts-action { border: none; background: none; cursor: pointer; padding: 0; font: inherit; font-size: 0.8125rem; font-weight: 700; }
 .sp-count-line { font-size: 0.75rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
 .sp-count-line b { color: var(--text); font-weight: 800; }
 
-/* A skill or a title: its picture, then its name and what it gives. */
+/* A buff day's card: the date as its head, the President's skills, each its picture (staying at the top when the
+   words wrap, her 23 Dec) and what it gives. Lit while its day is on. */
+.sp-buff.now { box-shadow: var(--glass-shadow), 0 0 0 1px color-mix(in srgb, var(--section) 55%, transparent); }
 .sp-skills { display: flex; flex-direction: column; gap: 0.5rem; }
-/* The picture stays at the top of its line when the words wrap (her, 23 Dec: "the icons shouldn't move"). */
 .sp-skill { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: 0.625rem; align-items: start; }
 .sp-skill img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
 .sp-skill span { display: flex; flex-direction: column; min-width: 0; }
 .sp-skill b { font-size: 0.875rem; font-weight: 800; color: var(--text); }
 .sp-skill i { font-style: normal; font-size: 0.78125rem; font-weight: 600; color: var(--text-muted); }
-.sp-skill em { font-style: normal; font-weight: 800; color: #7DD69B; }
+.sp-skill em { font-style: normal; font-weight: 800; color: var(--sp-green); }
 
-/* The form, her form's layout in the site's look: a group per day, its title, title name and note centred; the type;
-   the amounts side by side (each its name above, then picture, number and unit on one line); the comment; the estimate
-   and the spots picked. Groups are kept apart by space and a thin line in the page's colour. */
-.sp-group { display: flex; flex-direction: column; gap: 0.75rem; }
-.sp-group + .sp-group { margin-top: 1.5625rem; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--sp-blue) 28%, transparent); }
-.sp-group-title { margin: 0; text-align: center; font-size: 0.9375rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text); }
-.sp-group-role { margin: -0.5rem 0 0; text-align: center; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
-  color: color-mix(in srgb, var(--sp-blue) 70%, var(--text)); }
-.sp-group-note { margin: -0.25rem auto 0; max-width: 32rem; text-align: center; font-size: 0.78125rem; font-weight: 600; line-height: 1.45; color: var(--text-muted); }
-/* As in her form: the amounts side by side, each as wide as it needs (picture, a number box, its unit), centred. */
-.sp-fields { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.875rem 1.25rem; }
-.sp-fields > .sp-field { flex: 0 0 auto; }
-.sp-field { display: flex; flex-direction: column; gap: 0.375rem; min-width: 0; }
-.sp-field.wide { align-items: center; }
-.sp-field.wide > .text-input { width: min(100%, 18rem); }
-.sp-label { text-align: center; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
-  color: color-mix(in srgb, var(--sp-blue) 55%, var(--text-muted)); }
+/* The application: the site's form (data-table.css .work-fields), each amount a picture and a number box with its unit
+   inside; the hint muted; at the foot the estimate and the spots applied for, each a name and its value on one line.
+   Save turns to Saved, green, once saved. */
+.sp-mine .work-fields { gap: 0.875rem 1rem; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
 .sp-row { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
-.sp-pic-item { width: 2.25rem; height: 2.25rem; object-fit: contain; flex: none; }
-/* Number boxes as small as a number needs (her, 23 Dec: no huge input boxes); the comment one line of the same height. */
-.sp-mine .text-input { min-height: 0; height: 2rem; padding: 0 0.5rem; font-size: 0.875rem; border-radius: 0.5rem; }
-.sp-row .text-input { width: 4.75rem; flex: none; text-align: center; }
-.sp-row i { flex: none; font-style: normal; font-size: 0.75rem; font-weight: 700; color: var(--text-faint); }
-.sp-field .pick-words { justify-content: center; gap: 0.125rem 1.25rem; }
-.sp-group-spots { margin: 0; text-align: center; font-size: 0.8125rem; font-weight: 700; color: var(--text-muted); }
-.sp-group-spots b { margin-left: 0.375rem; font-weight: 800; color: #7DD69B; }
-.sp-estimate { margin: 0; text-align: center; font-size: 0.8125rem; font-weight: 700; color: var(--text-muted); }
-.sp-estimate b { margin-left: 0.375rem; font-size: 0.9375rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
-/* Saved: the same groups as values, picture + number (page-style.md). */
-.sp-type { margin: 0; text-align: center; font-size: 0.8125rem; font-weight: 700; color: var(--text); }
-.sp-values { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.25rem; }
-.sp-value { display: inline-flex; align-items: center; gap: 0.375rem; }
-.sp-value-pic { width: 1.75rem; height: 1.75rem; object-fit: contain; }
-.sp-value b { font-size: 0.9375rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
-.sp-value i { font-style: normal; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
-.sp-comment { margin: 0; text-align: center; font-size: 0.8125rem; color: var(--text-muted); }
+.sp-pic-item { width: 2rem; height: 2rem; object-fit: contain; flex: none; }
+.sp-box { position: relative; flex: 1; min-width: 0; }
+.sp-mine .text-input { min-height: 0; height: 2.125rem; width: 100%; padding: 0 0.625rem; font-size: 0.875rem; border-radius: 0.5rem; box-sizing: border-box; }
+.sp-box .text-input { padding-right: 2.5rem; font-variant-numeric: tabular-nums; }
+.sp-box i { position: absolute; right: 0.625rem; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 0.75rem; font-weight: 700;
+  color: var(--text-muted); pointer-events: none; }
+.sp-hint { margin: -0.5rem 0 0; font-size: 0.75rem; font-weight: 600; color: var(--text-faint); }
+.sp-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: 0.875rem; padding-top: 0.625rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 0.78125rem; font-weight: 700; color: var(--text-muted); }
+.sp-foot b { font-size: 0.9375rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; text-align: right; }
+.sp-foot + .sp-foot { margin-top: 0.375rem; padding-top: 0; border-top: none; }
+.sp-my-spots b { font-size: 0.8125rem; color: var(--sp-green); }
+.sp-save svg { color: var(--section); }
+.sp-save.saved { color: var(--sp-green); }
+.sp-save.saved svg { color: var(--sp-green); filter: none; }
 
-/* A day's list: the day and its buffs, the title as the game shows it, then the spots as the game's list. */
-.sp-title { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) 1.75rem; align-items: center; margin: 0 0 0.5rem; padding: 0.4375rem 0.125rem;
+/* A buff day's list: the title as the game shows it, with what it gives that day; then the spots. A free spot is quiet:
+   its time faint and a small Apply. Applications say how many, in blue, with a mark at the left; a confirmed spot shows
+   the player, white; the player's own spots are green. */
+.sp-title { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) 1.75rem; align-items: center; margin: 0 0 0.375rem; padding: 0.4375rem 0.125rem;
   border-radius: 0.625rem; background: color-mix(in srgb, var(--sp-deep) 22%, transparent); }
 .sp-title-mid { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 0; }
 .sp-title-mid > div { display: flex; flex-direction: column; gap: 0.0625rem; min-width: 0; }
 .sp-title-pic { flex: none; width: 2.25rem; height: 2.25rem; object-fit: contain; }
 .sp-title-mid b { font-size: 0.875rem; font-weight: 800; color: var(--text); }
-.sp-title-mid span { font-size: 0.6875rem; font-weight: 600; color: var(--text-muted); }
+.sp-title-mid span { font-size: 0.71875rem; font-weight: 600; color: var(--text-muted); }
 .sp-title-mid span > span { white-space: nowrap; }
-.sp-title-mid em { font-style: normal; font-weight: 800; color: #7DD69B; }
-.sp-title-mid i { font-style: normal; margin: 0 0.0625rem; color: var(--text-faint); }
+.sp-title-mid em { font-style: normal; font-weight: 800; color: var(--sp-green); }
+.sp-title-mid i { font-style: normal; color: var(--text-faint); }
 .sp-title-step { width: 1.75rem; height: 1.75rem; display: inline-flex; align-items: center; justify-content: center; border: none; background: none; padding: 0;
   color: color-mix(in srgb, var(--sp-blue) 70%, var(--text)); cursor: pointer; }
 .sp-title-step svg { width: 1.125rem; height: 1.125rem; }
 .sp-spots { display: flex; flex-direction: column; }
-.sp-spot { display: grid; grid-template-columns: minmax(0, 1fr) 4rem; align-items: center; border-radius: 0.4375rem; }
-.sp-spot:nth-child(odd) { background: color-mix(in srgb, var(--sp-deep) 13%, transparent); }
-.sp-spot-line { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 2.25rem; align-items: center; gap: 0 0.375rem; min-height: 2.25rem;
+.sp-spot { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+  box-shadow: inset 2px 0 0 transparent; }
+.sp-spot-line { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); align-items: center; gap: 0 0.5rem; min-height: 2rem;
   padding: 0 0.25rem 0 0.5rem; border: none; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
-.sp-time { font-size: 0.8125rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text); }
-.sp-who { display: flex; align-items: center; gap: 0.375rem; min-width: 0; }
-.sp-who b { font-size: 0.8125rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sp-none { font-size: 0.78125rem; font-weight: 600; color: var(--text-faint); }
-.sp-count { display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.1875rem; font-size: 0.78125rem; font-weight: 700; color: var(--text-muted); }
-.sp-person { width: 0.8125rem; height: 0.8125rem; opacity: .8; }
-.sp-apply, .sp-applied, .sp-confirm { justify-self: end; border: none; background: none; font: inherit; cursor: pointer; padding: 0.375rem 0.5rem;
-  font-size: 0.8125rem; font-weight: 800; }
-.sp-apply, .sp-confirm { background: linear-gradient(90deg, color-mix(in srgb, var(--sp-blue) 75%, var(--text)), var(--text));
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.sp-applied, .sp-confirm.on { color: #7DD69B; }
-.sp-spot.mine { background: color-mix(in srgb, #4FC37A 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, #4FC37A 40%, transparent); }
-.sp-applications { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 0.125rem; padding: 0.125rem 0.5rem 0.5rem 0.75rem; }
-.sp-application { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0 0.5rem; min-height: 2.375rem; padding: 0.1875rem 0; }
-.sp-application + .sp-application { border-top: 1px solid rgba(255,255,255,0.06); }
-.sp-app-name { display: flex; flex-direction: column; min-width: 0; }
-.sp-app-name b { font-size: 0.8125rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sp-has { display: flex; flex-wrap: wrap; gap: 0 0.625rem; margin-top: 0.125rem; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.sp-spot-line:disabled { cursor: default; }
+.sp-time { font-size: 0.78125rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-faint); }
+.sp-who { display: flex; align-items: baseline; gap: 0.375rem; min-width: 0; }
+.sp-who b { font-size: 0.8125rem; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-who small, .sp-app-name small { font-size: 0.6875rem; font-weight: 700; color: var(--text-faint); }
+.sp-asked { font-size: 0.75rem; font-weight: 700; color: color-mix(in srgb, var(--sp-blue) 75%, var(--text)); }
+.sp-spot.asked, .sp-spot.taken { box-shadow: inset 2px 0 0 color-mix(in srgb, var(--sp-blue) 70%, transparent); }
+.sp-spot.asked .sp-time, .sp-spot.taken .sp-time { color: var(--text); }
+.sp-spot.open { background: color-mix(in srgb, var(--sp-deep) 18%, transparent); }
+.sp-apply { display: inline-flex; align-items: center; gap: 0.25rem; justify-self: end; border: none; background: none; font: inherit; cursor: pointer;
+  padding: 0.25rem 0.5rem; font-size: 0.75rem; font-weight: 700; color: var(--text-faint); }
+@media (hover: hover) { .sp-apply:hover { color: var(--text); } }
+.sp-apply svg { width: 0.875rem; height: 0.875rem; }
+.sp-apply.on { color: var(--sp-green); }
+.sp-spot.mine { box-shadow: inset 2px 0 0 var(--sp-green); }
+.sp-spot.mine .sp-time { color: var(--sp-green); }
+/* A spot's applications: each player (alliance muted, Best on the first when there are several), his points, Confirm
+   for R4s; under them what he has, picture + number. */
+.sp-applications { grid-column: 1 / -1; display: flex; flex-direction: column; padding: 0 0.5rem 0.5rem 0.75rem; }
+.sp-application { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: baseline; gap: 0.125rem 0.75rem; padding: 0.4375rem 0; }
+.sp-application + .sp-application { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.sp-app-name { display: flex; align-items: baseline; gap: 0.375rem; min-width: 0; }
+.sp-app-name b { font-size: 0.8125rem; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-best { font-style: normal; font-size: 0.625rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sp-green); }
+.sp-points { font-size: 0.8125rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+.sp-confirm { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--text); }
+.sp-confirm svg { width: 0.875rem; height: 0.875rem; color: var(--section); }
+.sp-confirm.on, .sp-confirm.on svg { color: var(--sp-green); }
+.sp-application.confirmed .sp-app-name b { color: var(--sp-green); }
+.sp-has { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.125rem 0.75rem; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .sp-has span { display: inline-flex; align-items: center; gap: 0.1875rem; }
 .sp-has-pic { width: 1rem; height: 1rem; object-fit: contain; }
-.sp-points { display: flex; flex-direction: column; align-items: flex-end; }
-.sp-points b { font-size: 0.875rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
-.sp-points small { font-size: 0.625rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #7DD69B; }
-.sp-application.best .sp-points b { color: #7DD69B; }
-.sp-application.confirmed .sp-app-name b { color: #7DD69B; }
-.sp-empty { margin: 0.25rem 0; font-size: 0.78125rem; color: var(--text-faint); }
-.sp-add { align-self: flex-start; margin-top: 0.25rem; }
+.sp-add { align-self: flex-start; margin-top: 0.375rem; }
 
 /* The R4s' settings: a sheet from the bottom on a phone, a panel on a computer, in the page's glass. */
 .sp-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(4, 8, 16, 0.55); }
@@ -134,29 +114,34 @@
 .sp-close { border: none; background: none; color: var(--text-muted); font-size: 1.5rem; line-height: 1; cursor: pointer; }
 .sp-set-row { display: grid; grid-template-columns: 2.5rem 10.5rem minmax(0, 1fr); align-items: center; gap: 0.75rem; }
 .sp-set-row b { font-size: 0.875rem; font-weight: 800; color: var(--text); }
+.sp-set-row .sp-pic-item { width: 2.5rem; height: 2.5rem; }
+.sp-set-fixed { font-size: 0.84375rem; font-weight: 700; color: var(--text-muted); }
 
 @media (min-width: 1000px) {
   .sp-phone-tabs { display: none; }
   .sp-controls { margin-left: auto; display: flex; align-items: center; }
   /* The buff cards keep the width they had on the Buffs column's timeline (4 columns less its card's padding and the
-     timeline's 4.75rem); two side by side give the first column its width, always; the lists share the rest (her, 23 Dec). */
-  .sp-page { --sp-buff-w: calc(var(--column) * 4 + var(--gutter) * 3 - 6.5rem - 2px);
+     timeline's 4.75rem); two side by side give the first column its width, always; three share it (her, 23 Dec). The
+     lists share the rest. */
+  .sp-page { --sp-buff-w: calc(var(--column) * 4 + var(--gutter) * 3 - 6.5rem - 2px); display: grid; gap: var(--gutter);
     height: calc(100dvh - 5.75rem - var(--gutter)); padding-bottom: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch;
     grid-template-columns: calc(var(--sp-buff-w) * 2 + var(--sp-buff-gap)) repeat(2, minmax(0, 1fr)); }
-  /* Three days keep the two cards' width as the column's width, the three cards resized to share it (her, 23 Dec). */
   .sp-page.lists-3 { grid-template-columns: calc(var(--sp-buff-w) * 2 + var(--sp-buff-gap)) repeat(3, minmax(0, 1fr)); }
   .sp-page.lists-1 { grid-template-columns: calc(var(--sp-buff-w) * 2 + var(--sp-buff-gap)) minmax(0, 1fr); }
-  .sp-buff-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   .sp-card, .sp-card.shown { display: block; height: 100%; overflow-y: auto; scrollbar-width: thin; }
-  .sp-first, .sp-first.shown { display: flex; height: 100%; }
+  .sp-first { display: flex; flex-direction: column; gap: var(--sp-buff-gap); height: 100%; min-height: 0; }
+  .sp-buff-row { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--sp-buff-gap); }
+  .sp-buff-row > .sp-card { height: auto; overflow: visible; }
   /* The application's cards scroll together under the buff cards; each card is as tall as its contents. */
-  .sp-first > .sp-forms { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
-  .sp-forms > .sp-card { height: auto; overflow: visible; }
+  .sp-forms { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; display: flex; flex-direction: column; gap: var(--sp-buff-gap); }
+  .sp-forms > .sp-card { flex: none; height: auto; overflow: visible; }
   .sp-settings { left: 50%; right: auto; bottom: auto; top: 22%; transform: translateX(-50%); width: 26rem; border-radius: 1rem; }
 }
 
-/* Phone: the gear sits at the end of the tabs' row, not on a row of its own. */
+/* Phone: the cards of the buff day picked, in order (its buffs, the application, its list); the gear at the end of the
+   tabs' row. */
 @media (max-width: 999px) {
+  .sp-first, .sp-buff-row, .sp-forms { display: contents; }
   .sp-controls { display: flex; align-items: center; width: calc(100% + 1.5rem); margin: 0 -0.75rem; }
   .sp-controls > .sp-phone-tabs.battle-switch.ts-phone-tabs { flex: 1; width: auto; margin: 0; }
   .sp-controls > .sp-gear { flex: none; margin: 0 0.25rem; }
