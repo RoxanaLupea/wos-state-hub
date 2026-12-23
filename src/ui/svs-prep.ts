@@ -184,7 +184,7 @@ const prep = {
   confirmed: { 'construction-research|vp|2': 'p4' } as Record<string, string>,
   // The player's application: the form until he saves it, then its values with Edit (editing.md).
   mine: { amounts: { ...BLANK }, comments: {} as Record<string, string>, spots: {} as Record<string, number[]>,
-    saved: {} as Record<string, boolean>, editing: {} as Record<string, boolean> }
+    saved: {} as Record<string, boolean> }
 };
 
 function sections(): Section[] {
@@ -209,7 +209,6 @@ const itemPic = (field: Field, kind: string) => field.icon ? `<img class="${kind
 const PERSON = '<svg class="sp-person" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5Z"/></svg>';
 const ARROW = (way: 'left' | 'right') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${way === 'left' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg>`;
 const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-const PENCIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>';
 // A card's head as a Tyrant column's: the name in spaced caps, its action at the right.
 const head = (name: string, action = '') => `<h2 class="ts-colhead"><span>${name}</span>${action}</h2>`;
 
@@ -239,10 +238,8 @@ function buffCard(section: Section, prepStart: number, today: number): string {
 function applicationCard(section: Section): string {
   const a = prep.mine.amounts;
   const key = section.key;
-  const editing = !prep.mine.saved[key] || prep.mine.editing[key];
-  const action = editing
-    ? `<button type="button" class="ts-action sp-save" data-prep="save|${key}">${TICK}Save</button>`
-    : `<button type="button" class="ts-action" data-prep="edit|${key}">${PENCIL}Edit</button>`;
+  // Saving hides nothing (her, 23 Dec): the card stays as it is, with Save.
+  const action = `<button type="button" class="ts-action sp-save" data-prep="save|${key}">${TICK}Save</button>`;
   const mine = section.titles.flatMap(title => prep.mine.spots[key + '|' + title] ?? []).sort((x, y) => x - y);
   const spots = mine.length ? `<p class="sp-group-spots">Your spots <b>${mine.map(spotText).join(' · ')}</b></p>` : '';
   const points = section.points(a);
@@ -250,25 +247,16 @@ function applicationCard(section: Section): string {
   // His troops' tier, from his account's game read (her, 23 Dec: "we said we would determine the troops").
   const tierLine = `<p class="sp-type">${a.topTier ? `Your troops <b>T${a.topTier}</b>` : 'Your troops’ tier is not read yet'}</p>`;
   const comment = prep.mine.comments[key] ?? '';
-  let body: string;
-  if (!editing) {
-    const types = [section.has('research') ? a.researchType + ' research' : '', section.has('training') ? a.trainingType : ''].filter(Boolean).join(' · ');
-    body = (types ? `<p class="sp-type">${types}</p>` : '') + (section.has('training') ? tierLine : '') +
-      `<div class="sp-values">${section.shownFields(a).map(field => `<span class="sp-value">${itemPic(field, 'sp-value-pic')}` +
-        `<b>${amountText(field, a[field.key] as number)}</b>${field.icon ? '' : `<i>${field.name}</i>`}</span>`).join('')}</div>` +
-      (comment ? `<p class="sp-comment">${escapeForPage(comment)}</p>` : '') + estimate + spots;
-  } else {
-    const picks = (kind: 'researchType' | 'trainingType', words: string[]) => `<div class="sp-field wide"><span class="sp-label">${kind === 'researchType' ? 'Research type' : 'Training type'}</span>` +
+  const picks = (kind: 'researchType' | 'trainingType', words: string[]) => `<div class="sp-field wide"><span class="sp-label">${kind === 'researchType' ? 'Research type' : 'Training type'}</span>` +
       `<div class="pick-words">${words.map(word => `<button type="button" class="pick-word${a[kind] === word ? ' on' : ''}" data-prep="type|${kind}|${word}">${word}</button>`).join('')}</div></div>`;
-    const amounts = section.shownFields(a).map(field => `<label class="sp-field"><span class="sp-label">${field.name}</span>` +
+  const amounts = section.shownFields(a).map(field => `<label class="sp-field"><span class="sp-label">${field.name}</span>` +
       `<span class="sp-row">${itemPic(field, 'sp-pic-item')}<input class="text-input" inputmode="numeric" data-amount="${field.key}" value="${a[field.key] || ''}">` +
       `${field.unit ? `<i>${field.unit}</i>` : ''}</span></label>`).join('');
-    body = (section.has('research') ? picks('researchType', ['Normal', 'Helios', 'Exalted']) : '') +
+  const body = (section.has('research') ? picks('researchType', ['Normal', 'Helios', 'Exalted']) : '') +
       (section.has('training') ? picks('trainingType', TRAINING_KINDS) + tierLine : '') +
       `<div class="sp-fields">${amounts}</div>` +
       `<label class="sp-field wide"><span class="sp-label">Comment</span><input class="text-input sp-comment-input" data-comment="${key}" value="${escapeForPage(comment)}"></label>` +
       estimate + spots;
-  }
   return `<div class="sp-card glass sp-mine">${head(`${DAY_NAME[section.day]} <i>${section.name}</i>`, action)}<section class="sp-group">${body}</section></div>`;
 }
 
@@ -380,8 +368,7 @@ export function prepClick(target: HTMLElement): boolean {
     const spot = Number(rest[2]);
     const list = prep.mine.spots[key] ?? [];
     prep.mine.spots[key] = list.includes(spot) ? list.filter(one => one !== spot) : [...list, spot];
-  } else if (what === 'save') { prep.mine.saved[rest[0]] = true; prep.mine.editing[rest[0]] = false; }
-  else if (what === 'edit') prep.mine.editing[rest[0]] = true;
+  } else if (what === 'save') prep.mine.saved[rest[0]] = true;
   else if (what === 'confirm') {
     const key = rest.slice(0, 3).join('|');
     if (rest[3]) prep.confirmed[key] = rest[3]; else delete prep.confirmed[key];
