@@ -305,7 +305,7 @@ function listCard(section: Section, admin: boolean): string {
   const confirmed = Object.keys(prep.confirmed).filter(one => one.startsWith(section.key + '|')).length;
   return head(DAY_NAME[section.day], `<span class="sp-count-line"><b>${section.applicants().length}</b> applied · <b>${confirmed}</b> confirmed</span>`) +
     `<div class="sp-title">${step('left')}<div class="sp-title-mid"><img class="sp-title-pic" src="${ITEM(TITLE_PICTURE[title])}" alt=""><div><b>${TITLE_NAME[title]}</b>` +
-    `<span>${TITLE_BUFFS[title].map(([name, value]) => `${name} <em>${value}</em>`).join('<i>·</i>')}</span></div></div>${step('right')}</div>` +
+    `<span>${TITLE_BUFFS[title].map(([name, value]) => `<span>${name} <em>${value}</em></span>`).join(' <i>·</i> ')}</span></div></div>${step('right')}</div>` +
     `<div class="sp-spots">${rows}</div>`;
 }
 
