@@ -2749,11 +2749,8 @@ function usePreviewSample(): void {
 
 function pageControls(openPage: string, subPage: string): string {
   if (openPage === 'event' && subPage === 'battle' && currentEventTypeId() === 'svs') return battleSwitch();
-  // Preparation: the two ways to pick times, to compare on the preview (her, 23 Dec), and the admins' gear.
-  if (openPage === 'event' && subPage === 'preparation' && currentEventTypeId() === 'svs') {
-    return choiceRow('prep-apply', [['spots', 'Apply'], ['window', 'Time window']], workChoices.get('prep-apply') === 'window' ? 'window' : 'spots') +
-      prepControls(isAdmin(person));
-  }
+  // Preparation: the phone's card tabs and the R4s' gear.
+  if (openPage === 'event' && subPage === 'preparation' && currentEventTypeId() === 'svs') return prepControls(isAdmin(person));
   if (openPage === 'event' && subPage === 'roster' && currentEventTypeId() === 'tyrant') return tyrantRosterControls();
   // Frostdragon Tyrant's test switch for admins, a small box by the tabs (her, 12 Dec: "just put a checkbox ... It's just for
   // debugging"): on, the Overview shows the test slider to step through the event.
@@ -3748,7 +3745,7 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'transfers' && subPage === 'invites' ? invitesPage(invitesContext()) :
       view.openPage === 'transfers' && subPage === 'records' ? recordsPage(invitesContext()) :
       view.openPage === 'event' && subPage === 'preparation' && currentEventTypeId() === 'svs'
-        ? prepPage(workChoices.get('prep-apply') === 'window' ? 'window' : 'spots', isAdmin(person)) :
+        ? prepPage(isAdmin(person)) :
       view.openPage === 'event' && subPage === 'battle' && currentEventTypeId() === 'svs' ? svsBattleMarkup() :
       view.openPage === 'event' && subPage === 'battle-map' && currentEventTypeId() === 'svs' ? battlePageMarkup('map') :
       workingPageMarkup(view.openPage, subPage);
