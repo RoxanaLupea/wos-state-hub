@@ -332,16 +332,17 @@ export function prepControls(admin: boolean): string {
   return `<div class="sp-controls">${tabs}${gear}</div>`;
 }
 
-// prepStart: the day number of the preparation's Monday. On a computer the application on the left, then a column per
-// buff day: its card at the top, its list under it.
+// prepStart: the day number of the preparation's Monday. On a computer the first column holds the buff days' cards side by
+// side at the top and the application under them (her, 23 Dec: "put the fucking cards at the top of the first column and
+// the applications under them"); then a list per buff day.
 export function prepPage(admin: boolean, prepStart: number, today: number): string {
   const list = sections();
   if (prep.phoneCard !== 'application' && !list.some(section => section.key === prep.phoneCard)) prep.phoneCard = 'application';
   const shown = (key: string) => prep.phoneCard === key ? ' shown' : '';
   return `<div class="sp-page lists-${list.length}">${settingsPopup()}` +
-    `<div class="sp-card glass sp-mine${shown('application')}">${applicationCard()}</div>` +
-    list.map((section, index) => `<div class="sp-day${shown(section.key)}" style="--sp-col:${index + 2}">${buffCard(section, prepStart, today)}` +
-      `<div class="sp-card glass sp-day-card">${listCard(section, admin)}</div></div>`).join('') + `</div>`;
+    `<div class="sp-first${shown('application')}"><div class="sp-buff-row">${list.map(section => buffCard(section, prepStart, today)).join('')}</div>` +
+    `<div class="sp-card glass sp-mine">${applicationCard()}</div></div>` +
+    list.map(section => `<div class="sp-card glass sp-day-card${shown(section.key)}">${listCard(section, admin)}</div>`).join('') + `</div>`;
 }
 
 // What the player typed, kept before the page draws again.

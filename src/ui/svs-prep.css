@@ -15,11 +15,13 @@
 .sp-card .ts-action { border: none; background: none; cursor: pointer; padding: 0; }
 .sp-save svg { color: #4FC37A; filter: none; }
 
-/* A buff day: the timeline's card (Tyrant's Overview, tyrant-schedule.css) at the top, its list under it. */
-.sp-day { display: none; flex-direction: column; gap: 0; min-height: 0; }
-.sp-day.shown { display: flex; }
-.sp-day > .sp-card { display: block; }
-.sp-buff-line { flex: none; }
+/* The first column: the buff days' cards (the timeline's cards, Tyrant's Overview) side by side at the top, the
+   application under them. */
+.sp-first { display: none; flex-direction: column; min-height: 0; }
+.sp-first.shown { display: flex; }
+.sp-first > .sp-card { display: block; }
+.sp-buff-row { flex: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); column-gap: var(--gutter); }
+.sp-buff-line .ts-phase { height: calc(100% - 0.875rem); box-sizing: border-box; }
 .sp-buff-line .ts-phase h3 { font-size: 0.9375rem; }
 .sp-buff-line .ts-phase h3 span { white-space: nowrap; margin-left: auto; }
 
@@ -129,20 +131,15 @@
 @media (min-width: 1000px) {
   .sp-phone-tabs { display: none; }
   .sp-controls { margin-left: auto; display: flex; align-items: center; }
-  /* The application on 6 columns, each buff day on 5, as SvS Battle (6|5|5); three days 4 each; one day 8 and 8. */
+  /* The first column is the earlier Buffs and application columns made one (her, 23 Dec: "the first 2 columns that we
+     have now will become 1"): 8 columns, then each buff day's list on 4; three days 7 and 3 each; one day 8 and 8. */
   .sp-page { height: calc(100dvh - 5.75rem - var(--gutter)); padding-bottom: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch;
-    grid-template-columns: calc(var(--column) * 6 + var(--gutter) * 5) repeat(2, calc(var(--column) * 5 + var(--gutter) * 4)); }
-  .sp-page.lists-3 { grid-template-columns: repeat(4, calc(var(--column) * 4 + var(--gutter) * 3)); }
+    grid-template-columns: calc(var(--column) * 8 + var(--gutter) * 7) repeat(2, calc(var(--column) * 4 + var(--gutter) * 3)); }
+  .sp-page.lists-3 { grid-template-columns: calc(var(--column) * 7 + var(--gutter) * 6) repeat(3, calc(var(--column) * 3 + var(--gutter) * 2)); }
   .sp-page.lists-1 { grid-template-columns: repeat(2, calc(var(--column) * 8 + var(--gutter) * 7)); }
   .sp-card, .sp-card.shown { display: block; height: 100%; overflow-y: auto; scrollbar-width: thin; }
-  /* The buff cards side by side in one row, as tall as the tallest; the lists under them start on one line. */
-  .sp-page { grid-template-rows: auto minmax(0, 1fr); }
-  .sp-page > .sp-mine { grid-column: 1; grid-row: 1 / 3; }
-  .sp-day, .sp-day.shown { display: contents; }
-  .sp-day > * { grid-column: var(--sp-col); }
-  .sp-day > .sp-buff-line { grid-row: 1; }
-  .sp-buff-line .ts-phase { height: calc(100% - 0.875rem); box-sizing: border-box; }
-  .sp-day > .sp-day-card { grid-row: 2; }
+  .sp-first, .sp-first.shown { display: flex; height: 100%; }
+  .sp-first > .sp-mine { flex: 1; height: auto; min-height: 0; }
   .sp-settings { left: 50%; right: auto; bottom: auto; top: 22%; transform: translateX(-50%); width: 26rem; border-radius: 1rem; }
 }
 
