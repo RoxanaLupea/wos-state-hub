@@ -42,10 +42,19 @@ sh = cv2.GaussianBlur(img[..., 3], (0, 0), 3) * 0.35
 out = np.dstack([img[..., :3], np.maximum(img[..., 3], sh) * 255])
 Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(f'{M}/castle-rings.webp', 'WEBP', quality=92)
 
+# Her 06:01: "make it look like the picture". Everything on her clean picture's ground is taken, without that ground:
+# the lava and crystals by their red and orange, and every dark thing on it (the rings, the cog-shaped craters, the
+# wreckage, the ruined walls) by how much darker it is than the ground right round it.
 I = np.asarray(Image.open('/home/claude/wos-state-hub/tools/images/castle/sources/castle-centre-ground.png').convert('RGBA')).astype(np.float32)
 r, g, b, a = I[..., 0], I[..., 1], I[..., 2], I[..., 3]
-warm = np.clip((r - np.maximum(g, b) - 18) / 70, 0, 1) * (a / 255)        # lava and crystals: red over its green and blue
+warm = np.clip((r - np.maximum(g, b) - 18) / 70, 0, 1) * (a / 255)
 glow = cv2.GaussianBlur(warm, (0, 0), 2)
-alpha = np.clip(np.maximum(warm, glow * 0.8), 0, 1)
+L = (r + g + b) / 3
+ground = cv2.medianBlur(np.clip(L, 0, 255).astype(np.uint8), 41).astype(np.float32)   # the ground right round each spot
+dark = np.clip((ground - L - 6) / 28, 0, 1) * (a > 200)
+alpha = np.clip(np.maximum.reduce([warm, glow * 0.8, dark]), 0, 1)
 Image.fromarray(np.dstack([I[..., :3], alpha * 255]).astype(np.uint8)).save(f'{M}/castle-lava.webp', 'WEBP', quality=92)
-print('zone, rings, lava saved; lava covers', round(float((alpha > 0.3).mean()), 3))
+zg = cv2.imread(f'{G}/zone-grey.webp', 0).astype(np.float32) / 255
+zo = np.round(zg * (1 - w) * 255).astype(np.uint8)
+cv2.imwrite(f'{G}/zone-grey-not-castle.webp', np.dstack([zo, zo, zo]), [cv2.IMWRITE_WEBP_QUALITY, 100])
+print('details cover', round(float((alpha > 0.3).mean()), 3))
