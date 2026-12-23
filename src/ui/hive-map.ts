@@ -253,6 +253,13 @@ const CASTLE_LOOK = 0.62;
 // Before the zoomed-in fix the castle's picture filled 0.9 of its square; zoomed out it is drawn as it was then.
 const CASTLE_BEFORE = 0.9;
 const TURRETS = [[594, 594], [594, 604], [604, 594], [604, 604]];
+// Each turret has its own picture, its gun turned to the castle as in the game (her clean pictures, 23 Dec; her castle
+// shot: the north one faces down, the south one's barrel points up): on our map 604,604 is at the top, 604,594 left,
+// 594,604 right, 594,594 at the bottom; [file, height to width].
+const TURRET_PICTURES: Record<string, [string, number]> = {
+  '604,604': ['map/turret-north', 640 / 619], '604,594': ['map/turret-west', 640 / 576],
+  '594,604': ['map/turret-east', 640 / 559], '594,594': ['map/turret-south', 640 / 464],
+};
 const CASTLE_SQUARE = { x: 594, y: 594, size: 12 };
 const RED_ZONE = { x: 586, y: 586, size: 28 };
 const RUINS = { x: 552, y: 552, size: 96 };
@@ -360,12 +367,22 @@ function standing(x: number, y: number, size: number, picture: string, heightToW
   return { depth: middleY, markup: `<image href="${imageUrl(picture)}" x="${(middleX - width / 2).toFixed(2)}" y="${(bottom - height).toFixed(2)}"` +
     ` width="${width.toFixed(2)}" height="${height.toFixed(2)}" pointer-events="none"/>` };
 }
+// The ground round the castle as the game draws it (her clean picture, made with Gemini from her castle shot, 23 Dec:
+// the two stone rings, the lava cracks, the red crystals), on the screen's own plane, its rings' middle on the castle's
+// middle. Her castle shot: the outer ring is about 7.2 tiles across, which in the picture is 1560 of its 2034 pixels'
+// width (castle-centre-ground.webp: 2048 x 1594, the rings' middle at 1027, 766).
+function centreGround(): string {
+  const [middleX, middleY] = at(CASTLE.x + CASTLE.size / 2, CASTLE.y + CASTLE.size / 2);
+  const width = 2034 / (1560 / 7.2) * TILE_WIDTH, perPixel = width / 2048;
+  return `<image href="${imageUrl('map/castle-centre-ground')}" x="${(middleX - 1027 * perPixel).toFixed(3)}" y="${(middleY - 766 * perPixel).toFixed(3)}"` +
+    ` width="${width.toFixed(3)}" height="${(1594 * perPixel).toFixed(3)}" pointer-events="none"/>`;
+}
 function castleMarkup(): string {
   // Zoomed in: the castle and the turrets at their approved size on their own tiles (her, 20 Dec 00:29). Zoomed out:
   // the castle as it was before that fix, grown as the forts are, as big as before (her, 20 Dec 07:06): whichever is
   // bigger. The turrets as before when zoomed out: they stay, the grown castle covers them.
-  const buildings = TURRETS.map(([x, y]) => standing(x, y, TURRET_SIZE, 'map/turret', 640 / 553, CASTLE_LOOK));
-  const castle = standing(CASTLE.x, CASTLE.y, CASTLE.size, 'map/sunfire-castle', 1024 / 991, CASTLE_LOOK);
+  const buildings = TURRETS.map(([x, y]) => standing(x, y, TURRET_SIZE, ...TURRET_PICTURES[`${x},${y}`], CASTLE_LOOK));
+  const castle = standing(CASTLE.x, CASTLE.y, CASTLE.size, 'map/sunfire-castle', 987 / 1024, CASTLE_LOOK);
   const [middleX, middleY] = at(CASTLE.x + CASTLE.size / 2, CASTLE.y + CASTLE.size / 2);
   // how much the castle had grown before the fix (without its floor of 1), as a share of today's picture
   const before = `min(${CASTLE_RUINS_TIMES}, calc(${GROW_A} * pow(calc(var(--map-unit, 1) / ${(CASTLE.size * TILE_WIDTH).toFixed(4)}), ${GROW_POWER})))`;
@@ -398,7 +415,8 @@ function castleMarkup(): string {
     `<path class="hm-red-zone" fill-rule="evenodd" d="${ring}"/>` +
     `<polygon class="hm-red-glow" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}" clip-path="url(#hm-red-ring)" filter="url(#hm-red-glow)"/>` +
     `<polygon class="hm-red-edge" points="${corners(RED_ZONE.x, RED_ZONE.y, RED_ZONE.size)}"/>` +
-    `<polygon class="hm-castle-ground" points="${corners(CASTLE_SQUARE.x, CASTLE_SQUARE.y, CASTLE_SQUARE.size)}"/></g>` +
+    `<polygon class="hm-castle-ground" points="${corners(CASTLE_SQUARE.x, CASTLE_SQUARE.y, CASTLE_SQUARE.size)}"/>` +
+    centreGround() + '</g>' +
     buildings.sort((a, b) => a.depth - b.depth).map(one => one.markup).join('');
 }
 

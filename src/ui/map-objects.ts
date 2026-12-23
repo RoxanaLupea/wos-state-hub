@@ -164,7 +164,7 @@ export const PICTURES: Record<string, Picture> = {
   // towers); not on the map yet.
   fortress: picture('fortress', 0.492, 0.68, 0.984, 0.978, 0),
   stronghold: picture('stronghold', 0.495, 0.554, 0.984, 0.798, 0),
-  'sunfire-castle': picture('sunfire-castle', 0.505, 0.660, 0.989, 1.033, 0),
+  'sunfire-castle': picture('sunfire-castle', 0.500, 0.660, 0.970, 0.964, 0),   // her clean picture, 23 Dec
   turret: picture('turret', 0.499, 0.681, 0.998, 1.157, 0)
 };
 
