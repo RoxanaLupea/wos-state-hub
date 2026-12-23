@@ -128,8 +128,9 @@
 .hm-map.fort-ruins-gone .hm-gz-ruins, .hm-map.castle-zone-gone .hm-castle-zone { display: none; }
 /* The castle's ruin ground fades out as layer 4 comes in, Fertile Land under it (her, 21 Dec 13:40: "i shouldn't see
    the ruin ground under the castle at this zoom", the whole state; the castle-zone step alone came too late). */
-.hm-map.gl-4-on .hm-gz-grey { opacity: calc(1 - var(--gl-4, 0)); }
-.hm-map.gl-4-full .hm-gz-grey, .hm-map.castle-zone-gone .hm-gz-grey { display: none; }
+.hm-map.gl-4-on .hm-gz-grey, .hm-map.gl-4-on .hm-gz-castle { opacity: calc(1 - var(--gl-4, 0)); }
+.hm-map.gl-4-full .hm-gz-grey, .hm-map.castle-zone-gone .hm-gz-grey,
+.hm-map.gl-4-full .hm-gz-castle, .hm-map.castle-zone-gone .hm-gz-castle { display: none; }
 /* Fertile Land's smudges in the game's four stages (map-ground.ts SMUDGE_STEPS): each comes in with a layer and the one
    before it fades out; the last one stays to the farthest zoom (her, 21 Dec 17:43). */
 .hm-smudge-2, .hm-smudge-3, .hm-smudge-4 { display: none; }

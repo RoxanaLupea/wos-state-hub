@@ -368,21 +368,17 @@ function standing(x: number, y: number, size: number, picture: string, heightToW
   return { depth: middleY, markup: `<image href="${imageUrl(picture)}" x="${(middleX - width / 2).toFixed(2)}" y="${(bottom - height).toFixed(2)}"` +
     ` width="${width.toFixed(2)}" height="${height.toFixed(2)}" pointer-events="none"/>` };
 }
-// The ground round the castle as the game draws it (her pictures, 23 Dec: made with Gemini from her castle shot, the
-// square one, with the grey ground and dark patches round the rings; her 04:34: make it from that), on the screen's own
-// plane, filling the square between the turrets with a soft edge into the red zone round it. Sized from her castle shot
-// (tools/images/castle/sources/game-castle-shot.png): the outer ring is 1.73 times as wide as the castle's picture
-// (1030 against 595 pixels); in the picture (castle-centre-ground.webp: her 2048 square with 640 pixels of it mirrored
-// round every side, so it reaches the square's corners: 3328 square) the ring is 1623 pixels wide, its middle at
-// 1644, 1672.
+// The castle's own ground, generated like the rest of the map's (her, 23 Dec 04:43: "Generate it yourself";
+// tools/images/castle/castle_centre.py, measured on her castle shot): its dark ground is a zone of the layered ground
+// (map-ground.ts 'castle'); on it the two stone rings, in the tiles' plane, and the lava cracks and red crystals from
+// her clean picture, in the screen's plane: its outer ring 1560 of its 2048 pixels wide, its middle at 1030, 1025; that
+// ring is 10.9 tiles across (her shot: 0.77 of the north-to-south turret span), which on the screen is 7.7 tile widths.
 function centreGround(): string {
   const [middleX, middleY] = at(CASTLE.x + CASTLE.size / 2, CASTLE.y + CASTLE.size / 2);
-  const perPixel = 1.73 * CASTLE.size * TILE_WIDTH * CASTLE_LOOK / 1623, side = 3328 * perPixel;
-  return `<mask id="hm-centre-ground-where" maskUnits="userSpaceOnUse" x="${(middleX - side).toFixed(2)}" y="${(middleY - side).toFixed(2)}" width="${(side * 2).toFixed(2)}" height="${(side * 2).toFixed(2)}">` +
-    `<filter id="hm-centre-ground-fade" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="0.35"/></filter>` +
-    `<polygon fill="white" points="${corners(CASTLE_SQUARE.x + 0.4, CASTLE_SQUARE.y + 0.4, CASTLE_SQUARE.size - 0.8)}" filter="url(#hm-centre-ground-fade)"/></mask>` +
-    `<image href="${imageUrl('map/castle-centre-ground')}" x="${(middleX - 1644 * perPixel).toFixed(3)}" y="${(middleY - 1672 * perPixel).toFixed(3)}"` +
-    ` width="${side.toFixed(3)}" height="${side.toFixed(3)}" preserveAspectRatio="none" mask="url(#hm-centre-ground-where)" pointer-events="none"/>`;
+  const perPixel = 10.9 / Math.SQRT2 * TILE_WIDTH / 1560, side = 2048 * perPixel;
+  return `<image href="${imageUrl('map/castle-rings')}" x="593" y="593" width="14" height="14" preserveAspectRatio="none" transform="${ZONE_FADE.grid}" pointer-events="none"/>` +
+    `<image href="${imageUrl('map/castle-lava')}" x="${(middleX - 1030 * perPixel).toFixed(3)}" y="${(middleY - 1025 * perPixel).toFixed(3)}"` +
+    ` width="${side.toFixed(3)}" height="${side.toFixed(3)}" preserveAspectRatio="none" pointer-events="none"/>`;
 }
 function castleMarkup(): string {
   // Zoomed in: the castle and the turrets at their approved size on their own tiles (her, 20 Dec 00:29). Zoomed out:
