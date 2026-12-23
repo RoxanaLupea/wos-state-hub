@@ -191,6 +191,13 @@ const GROUND = new LayeredGround([
 ]);
 export const GROUND_FADES = GROUND.fades().join(',');
 
+// The box on the map, in its units, round the tiles from..to on both axes (a tile x, y lies at ((x - y) * TILE_WIDTH / 2,
+// -(x + y) / 2)).
+function tileBox(from: number, to: number): string {
+  const half = TILE_WIDTH / 2;
+  return `x="${((from - to) * half).toFixed(2)}" y="${(-(to + to) / 2).toFixed(2)}" width="${((to - from) * 2 * half).toFixed(2)}" height="${(to - from).toFixed(2)}"`;
+}
+
 // Everything of the ground, for the map's SVG: box is the state's box in map units, grid its tile matrix.
 export function groundMarkup(grid: string, box: { x: number; y: number; width: number; height: number }): string {
   const area = `x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}"`;
@@ -208,10 +215,13 @@ export function groundMarkup(grid: string, box: { x: number; y: number; width: n
   // Fertile Land's reddish smudges on top of the layers, swapped with the layers as the map zooms out: bigger, fewer
   // and dimmer when zoomed out, as in her Fertile shots (21 Dec, X:691 Y:685: on her screen they stay
   // about the same size at every zoom) and as the Icefield's and Tundra's shapes do (her, 21 Dec 13:45).
-  defs += `<mask id="hm-ground-smudge-where" maskUnits="userSpaceOnUse" ${area}>${onTiles('map/ground/smudge-where', grid)}</mask>`;   // only where the ground is Fertile Land's (her 17:40): its weight without the castle's and the forts' ruins
+  // Speed (her, 23 Dec 12:46): the smudges and the castle's texture are drawn only over the tiles where they can be
+  // (smudge-where.webp: tiles 455-744; zone-grey-not-castle.webp: 550-649), not over the whole map.
+  const smudgeBox = tileBox(455, 745), castleBox = tileBox(550, 650);
+  defs += `<mask id="hm-ground-smudge-where" maskUnits="userSpaceOnUse" ${smudgeBox}>${onTiles('map/ground/smudge-where', grid)}</mask>`;   // only where the ground is Fertile Land's (her 17:40): its weight without the castle's and the forts' ruins
   SMUDGE_STEPS.forEach((step, i) => {
     defs += pattern(`hm-ground-smudge-${i + 1}`, `map/ground/${step.file}`, SMUDGE.pxPerTile / step.times, step.size ?? SMUDGE.size, step.centred === true);
-    smudges += `<g class="hm-smudge hm-smudge-${i + 1}" pointer-events="none"><rect ${area} fill="url(#hm-ground-smudge-${i + 1})" mask="url(#hm-ground-smudge-where)"/></g>`;
+    smudges += `<g class="hm-smudge hm-smudge-${i + 1}" pointer-events="none"><rect ${smudgeBox} fill="url(#hm-ground-smudge-${i + 1})" mask="url(#hm-ground-smudge-where)"/></g>`;
   });
   // The castle's darker kind of patch up close (her, 22 Dec 18:43-18:58; her shots 01-03; tools/images/ground/
   // castle_craters.py): about a third of step 6's own dark patches turn darker and show the craters and wreckage cut
@@ -221,10 +231,10 @@ export function groundMarkup(grid: string, box: { x: number; y: number; width: n
   defs += pattern('hm-castle-texture', 'map/ground/castle-wreckage', 48, 1536) +
     `<pattern id="hm-castle-textured-floor" patternUnits="userSpaceOnUse" width="128" height="128">` +
     `<image href="${imageUrl('map/ground/castle-textured')}" width="128" height="128" preserveAspectRatio="none"/></pattern>` +
-    `<mask id="hm-castle-textured-where" maskUnits="userSpaceOnUse" ${area}><rect x="0" y="0" width="${SIDE}" height="${SIDE}" fill="url(#hm-castle-textured-floor)" transform="${grid}"/></mask>` +
-    `<mask id="hm-castle-wreckage-where" maskUnits="userSpaceOnUse" ${area}>${onTiles('map/ground/zone-grey-not-castle', grid)}</mask>`;   // not on the castle's own ground
+    `<mask id="hm-castle-textured-where" maskUnits="userSpaceOnUse" ${castleBox}><rect x="0" y="0" width="${SIDE}" height="${SIDE}" fill="url(#hm-castle-textured-floor)" transform="${grid}"/></mask>` +
+    `<mask id="hm-castle-wreckage-where" maskUnits="userSpaceOnUse" ${castleBox}>${onTiles('map/ground/zone-grey-not-castle', grid)}</mask>`;   // not on the castle's own ground
   smudges += `<g class="hm-castle-wreckage" pointer-events="none" mask="url(#hm-castle-wreckage-where)"><g mask="url(#hm-castle-textured-where)">` +
-    `<rect ${area} fill="url(#hm-castle-texture)"/></g></g>`;
+    `<rect ${castleBox} fill="url(#hm-castle-texture)"/></g></g>`;
   const layered = GROUND.markup(grid, area);
   return `<defs>${defs}${layered.defs}</defs>` + body + layered.body + smudges;
 }
