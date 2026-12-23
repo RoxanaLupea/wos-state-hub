@@ -22,6 +22,14 @@ type Title = 'vp' | 'moe';
 const DAY_NAME: Record<Day, string> = { mon: 'Monday', tue: 'Tuesday', thu: 'Thursday' };
 const DAY_OFFSET: Record<Day, number> = { mon: 0, tue: 1, thu: 3 };
 const TITLE_NAME: Record<Title, string> = { vp: 'Vice President', moe: 'Minister of Education' };
+// Her title pictures (23 Dec).
+const TITLE_PICTURE: Record<Title, string> = { vp: 'titles/vice-president', moe: 'titles/minister-of-education' };
+// The buffs are the President's skills, for all State Chiefs for 24 hours (her screenshot of President Skills, 23 Dec).
+const SKILL: Record<Buff, { name: string; value: string; speed: string; picture: string }> = {
+  construction: { name: 'Mercantilism', value: '+10%', speed: 'Construction speed', picture: 'president-skills/mercantilism' },
+  research: { name: 'Research Advancement', value: '+10%', speed: 'Research speed', picture: 'president-skills/research-advancement' },
+  training: { name: 'Mobilize', value: '+30%', speed: 'Training speed', picture: 'president-skills/mobilize' }
+};
 const TITLE_BUFFS: Record<Title, [string, string][]> = {
   vp: [['Construction', '+10%'], ['Research', '+10%'], ['Training', '+10%']],
   moe: [['Training', '+50%'], ['Capacity', '+200']]
@@ -205,17 +213,21 @@ const PENCIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 const head = (name: string, action = '') => `<h2 class="ts-colhead"><span>${name}</span>${action}</h2>`;
 
 // The buff days announced (her, 23 Dec: "We have no place that announces when the titles are gonna be"): a timeline as
-// Tyrant's Overview, a card per buff day with its date, the title and what it gives.
+// Tyrant's Overview, a card per buff day with its date, the President's skills used that day (for all State Chiefs,
+// 24 hours) and the title appointed with what it gives.
 function buffsCard(prepStart: number, today: number): string {
   return head('Buffs') + '<div class="ts-line">' + sections().map(section => {
     const day = section.dayNumber(prepStart);
     const date = dateOf(day);
     const title = section.titles[0];
+    const skills = section.buffs.map(buff => SKILL[buff.id]).map(skill => `<div class="sp-skill"><img src="${ITEM(skill.picture)}" alt="">` +
+      `<span><b>${skill.name}</b><i><em>${skill.value}</em> ${skill.speed}</i></span></div>`).join('');
     const boosts = TITLE_BUFFS[title].filter(([name]) => name === 'Capacity' || section.has(name.toLowerCase() as Buff));
     const confirmed = Object.keys(prep.confirmed).filter(key => key.startsWith(section.key + '|')).length;
     return `<section class="ts-phase${day === today ? ' ts-now' : ''}"><div class="ts-when">${WEEKDAYS[date.getUTCDay()]} ${date.getUTCDate()}<br>${MONTHS[date.getUTCMonth()]}</div>` +
-      `<h3>${section.name}</h3><div class="ts-key">${TITLE_NAME[title]}</div>` +
-      `<div class="ts-boosts sp-boosts">${boosts.map(([name, value]) => `<div><b>${value}</b><span>${name}</span></div>`).join('')}</div>` +
+      `<h3>${section.name}<span>24 h</span></h3><div class="sp-skills">${skills}</div>` +
+      `<div class="sp-skill sp-title-line"><img src="${ITEM(TITLE_PICTURE[title])}" alt=""><span><b>${TITLE_NAME[title]}</b>` +
+      `<i>${boosts.map(([name, value]) => `<em>${value}</em> ${name}`).join(' · ')}</i></span></div>` +
       (section.has('training') ? `<div class="ts-sub">Vice President <b>+10%</b> Training for the overflow.</div>` : '') +
       `<div class="ts-sub"><b>${section.applicants().length}</b> applied · <b>${confirmed}</b> confirmed</div></section>`;
   }).join('') + '</div>';
@@ -299,8 +311,8 @@ function listCard(section: Section, admin: boolean, prepStart: number): string {
   }
   const date = dateOf(section.dayNumber(prepStart));
   return head(`${DAY_NAME[section.day]} <i>${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}</i>`) +
-    `<div class="sp-title">${step('left')}<div class="sp-title-mid"><b>${TITLE_NAME[title]}</b>` +
-    `<span>${TITLE_BUFFS[title].map(([name, value]) => `${name} <em>${value}</em>`).join('<i>·</i>')}</span></div>${step('right')}</div>` +
+    `<div class="sp-title">${step('left')}<div class="sp-title-mid"><img class="sp-title-pic" src="${ITEM(TITLE_PICTURE[title])}" alt=""><div><b>${TITLE_NAME[title]}</b>` +
+    `<span>${TITLE_BUFFS[title].map(([name, value]) => `${name} <em>${value}</em>`).join('<i>·</i>')}</span></div></div>${step('right')}</div>` +
     `<div class="sp-spots">${rows}</div>`;
 }
 
@@ -308,7 +320,7 @@ function listCard(section: Section, admin: boolean, prepStart: number): string {
 // Training on Thursday.
 function settingsPopup(): string {
   if (!prep.settingsOpen) return '';
-  const row = (buff: Buff, days: Day[]) => `<div class="sp-set-row"><img class="sp-pic-item" src="${ITEM('form/speeds')}" alt=""><b>${BUFF_KINDS[buff].name}</b><div class="pick-words">` +
+  const row = (buff: Buff, days: Day[]) => `<div class="sp-set-row"><img class="sp-pic-item" src="${ITEM(SKILL[buff].picture)}" alt=""><b>${SKILL[buff].name}</b><div class="pick-words">` +
     days.map(day => `<button type="button" class="pick-word${prep.days[buff] === day ? ' on' : ''}" data-prep="day|${buff}|${day}">${DAY_NAME[day]}</button>`).join('') + '</div></div>';
   return `<div class="sp-backdrop" data-prep="close"></div><div class="sp-settings" role="dialog" aria-label="Settings">` +
     `<div class="sp-settings-head"><b>Settings</b><button type="button" class="sp-close" data-prep="close" aria-label="Close">×</button></div>` +

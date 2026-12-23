@@ -18,8 +18,17 @@
 /* The buff days: Tyrant's Overview timeline inside the card. */
 .sp-buffs .ts-line { padding-top: 0.25rem; }
 .sp-buffs .ts-phase h3 { font-size: 0.9375rem; }
+.sp-buffs .ts-phase h3 span { white-space: nowrap; margin-left: auto; }
 .sp-buffs .ts-key { margin-bottom: 0.5rem; }
-.sp-boosts { flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-bottom: 0.375rem; }
+/* A skill or a title: its picture, then its name and what it gives. */
+.sp-skills { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.625rem; }
+.sp-skill { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: 0.625rem; align-items: center; }
+.sp-skill img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
+.sp-skill span { display: flex; flex-direction: column; min-width: 0; }
+.sp-skill b { font-size: 0.875rem; font-weight: 800; color: var(--text); }
+.sp-skill i { font-style: normal; font-size: 0.78125rem; font-weight: 600; color: var(--text-muted); }
+.sp-skill em { font-style: normal; font-weight: 800; color: #7DD69B; }
+.sp-title-line { margin-bottom: 0.5rem; padding-top: 0.625rem; border-top: 1px solid rgba(255,255,255,0.07); }
 
 /* The form, her form's layout in the site's look: a group per day, its title, title name and note centred; the type;
    the amounts side by side (each its name above, then picture, number and unit on one line); the comment; the estimate
@@ -61,7 +70,9 @@
 /* A day's list: the day and its buffs, the title as the game shows it, then the spots as the game's list. */
 .sp-title { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) 1.75rem; align-items: center; margin: 0 0 0.5rem; padding: 0.4375rem 0.125rem;
   border-radius: 0.625rem; background: color-mix(in srgb, var(--sp-deep) 22%, transparent); }
-.sp-title-mid { display: flex; flex-direction: column; align-items: center; gap: 0.0625rem; min-width: 0; }
+.sp-title-mid { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 0; }
+.sp-title-mid > div { display: flex; flex-direction: column; gap: 0.0625rem; min-width: 0; }
+.sp-title-pic { flex: none; width: 2.25rem; height: 2.25rem; object-fit: contain; }
 .sp-title-mid b { font-size: 0.875rem; font-weight: 800; color: var(--text); }
 .sp-title-mid span { font-size: 0.6875rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
 .sp-title-mid em { font-style: normal; font-weight: 800; color: #7DD69B; }
@@ -109,7 +120,7 @@
 .sp-settings-head { display: flex; align-items: center; justify-content: space-between; }
 .sp-settings-head b { font-size: 0.875rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text); }
 .sp-close { border: none; background: none; color: var(--text-muted); font-size: 1.5rem; line-height: 1; cursor: pointer; }
-.sp-set-row { display: grid; grid-template-columns: 2.5rem 6.5rem minmax(0, 1fr); align-items: center; gap: 0.75rem; }
+.sp-set-row { display: grid; grid-template-columns: 2.5rem 10.5rem minmax(0, 1fr); align-items: center; gap: 0.75rem; }
 .sp-set-row b { font-size: 0.875rem; font-weight: 800; color: var(--text); }
 
 @media (min-width: 1000px) {
