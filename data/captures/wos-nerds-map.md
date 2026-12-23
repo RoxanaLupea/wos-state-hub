@@ -14,4 +14,10 @@ Saved:
 - 18 Dec 21:58 local: 6 Training facilities set to Lv. 2; coal 711:477 became iron 709:478.
 - 18 Dec 22:05 local: all 6,624 alliance resource nodes (2x2, typed wood/meat/coal/iron) in map_elements, locked
   (her: typed resources never need changing); 10 were ours already, 6,614 added.
-- Not yet: 538 lakes and 1,929 mountains (waiting on the lake/mountain design).
+- Not yet in the database: 538 lakes and 1,929 mountains (waiting on the lake/mountain design).
+
+Mountains (saved 20 Dec 00:40 local, data/captures/wos-nerds-mountains.json, from data/worldmap/mountain.json):
+- 1,929 mountains, 67,699 tiles. Every one is a full rectangle, so each is saved as {x, y, w, h}: x, y the smallest
+  corner, w tiles along x, h along y. None touch another.
+- Six sizes (w x h): 6x6 504, 8x8 487, 4x6 466, 5x3 457, 5x5 12, 4x4 3. Each size always lies the same way.
+- Check: the 8x8 at 13:928 (her shots) is x 10-17, y 925-932.

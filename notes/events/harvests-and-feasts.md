@@ -14,6 +14,5 @@ Listed as open on 2 Dec 02:13-15:23; not checked against the live site since.
 - The Menu's and King of the Meadows' own lines on the event's timeline (her 1 Dec 17:53 review), screenshot first.
 - Kasia's 400-wish milestone: cut off in every screenshot; unknown, ask her.
 - The Rally's troop items with arrows: no names in any screenshot.
-- Kasia's own schedule (s-kasias-wish-house) repeats every 28 days from Torxim; now that Kasia is a part of the
-  festival, its standalone runs may be wrong. Not raised with her yet.
+- Kasia's own schedule: no longer repeats (23 Dec), notes/events/kasias-wish-house.md.
 - Her pictures not placed yet: the maple leaf, the scroll with a tower, the turkey-shaped bag (screenshots branch).

@@ -18,3 +18,10 @@ Follows notes/standards/. This file holds only what is particular to this event.
   in the harvest". Its own runs show as Kasia's Wish House with the bear logo; a run inside a festival is that
   festival's part, as in Harvests and Feasts.
 - Its schedule (s-kasias-wish-house, every 28 days from 25 Nov, from Torxim) stays marked as estimated (her, 2 Dec).
+
+## Dates (23 Dec)
+
+- Not there on 23 Dec 2026 (her, in game), so the 28-day repeat was wrong; Torxim says it has no fixed schedule.
+- Her, 23 Dec: "Let's keep the older 2 dates and see if we find a pattern in the future". Saved as two single runs:
+  28 Oct – 1 Nov (s-kasias-wish-house-2026-10, from Torxim) and 25–29 Nov (s-kasias-wish-house). No repeat; a new run
+  is added when she sees it.

@@ -278,20 +278,6 @@
 .ts-phase details.points-list { margin-top: 0.625rem; }
 /* The healing levels: a track with a dot per level, its points under it, then the healing it gives in total. */
 .ts-levels-title { margin-top: 1rem; font-size: 0.8125rem; font-weight: 700; color: var(--text-muted); }
-.ts-track { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 0.5rem; }
-.ts-track > span { display: grid; justify-items: center; row-gap: 0.25rem; position: relative; }
-.ts-track strong { font-size: 0.8125rem; font-weight: 800; color: var(--text); }
-.ts-track i { width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--section); position: relative; z-index: 1; }
-.ts-track > span::before { content: ''; position: absolute; top: calc(1.25rem + 0.3rem); left: 0; right: 0; height: 2px; background: color-mix(in srgb, var(--section) 40%, transparent); }
-.ts-track > span:first-child::before { left: 50%; }
-.ts-track > span:last-child::before { right: 50%; }
-.ts-track small { font-size: 0.75rem; color: var(--text-muted); }
-.ts-track b { min-height: 1.125rem; font-size: 0.875rem; font-weight: 900; color: var(--section); white-space: nowrap; }
-.ts-track b em { font-style: normal; margin-left: 0.25rem; font-size: 0.6875rem; font-weight: 700; color: var(--text-muted); }
-/* Level columns stay equal; each gain shows its number with its word under it. */
-.ts-track { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.ts-track b { display: grid; justify-items: center; line-height: 1.1; min-height: 2.25rem; }
-.ts-track b em { margin-left: 0; }
 .ts-pay:first-child { margin-left: 0; }
 /* Tyrant prediction in one row: the title, the bet, right and wrong. */
 .ts-part-title { display: flex; align-items: center; flex-wrap: wrap; }
@@ -353,9 +339,10 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-page > .ts-mapside { grid-column: 12 / 17; }
 .ts-mapside .ts-board { width: 100%; height: auto; }
 /* Info (her, 12 Dec): the event's facts in three columns on a computer, one under the other on a phone. */
+/* Info on 6, 5, 5 columns (her, 18 Dec 14:05): Champions' Eve 1-6, Prediction 7-11, the third 12-16. */
 .ts-info-page { height: auto; }
-.ts-info-page > .ts-info-col:nth-child(1) { grid-column: 1 / 6; padding-top: 0.75rem; }
-.ts-info-page > .ts-info-col:nth-child(2) { grid-column: 6 / 12; padding-top: 0.75rem; }
+.ts-info-page > .ts-info-col:nth-child(1) { grid-column: 1 / 7; padding-top: 0.75rem; }
+.ts-info-page > .ts-info-col:nth-child(2) { grid-column: 7 / 12; padding-top: 0.75rem; }
 .ts-info-page > .ts-sidecol { grid-column: 12 / 17; }
 .ts-phase.ts-info::before { display: none; }
 @media (max-width: 999.98px) {
@@ -414,9 +401,6 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 
 /* 12 Dec 06:33: the levels' bonuses on their bar, each with its picture; the Championship Prediction's parts; the
    battlefield's timers; the instructions in the middle of the Schedule. */
-.ts-track .ts-lv-bonus { display: flex; align-items: center; justify-content: center; gap: 0.1875rem; margin-top: 0.25rem;
-  font-size: 0.75rem; font-weight: 800; color: var(--section); }
-.ts-track .ts-lv-bonus img { width: 1rem; height: 1rem; }
 .ts-trivia-title { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
 .ts-trivia-title .ts-pay { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.8125rem; letter-spacing: 0; text-transform: none; color: var(--text); }
 .ts-every { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
@@ -426,11 +410,6 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-guide .ts-info h3 span { font-size: 0.75rem; }
 .ts-guide .ts-sub + .ts-sub { margin-top: 0.375rem; }
 .ts-info-page > .ts-info-col .ts-info:last-child { margin-bottom: 0; }
-.ts-track > span { align-content: start; } /* every level's dot on the line, whatever it gives */
-@media (max-width: 999.98px) {
-  /* On a phone each bonus's picture sits above its value, so six levels fit. */
-  .ts-track .ts-lv-bonus { flex-direction: column; gap: 0.125rem; font-size: 0.6875rem; }
-}
 
 /* Battle day's announcement at the top: what comes next and in how long (new element, her idea 12 Dec). */
 .ts-announce { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 0 0 0.875rem 4.75rem;
@@ -443,9 +422,6 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-chestline { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem; font-size: 0.875rem; font-weight: 700; }
 .ts-chestline img { width: 1.75rem; height: 1.75rem; object-fit: contain; }
 .ts-phase.ts-follow::before { display: none; }
-.ts-track.ts-progress > span:not(.ts-reached) { opacity: 0.45; }
-.ts-track > span.ts-here strong { color: var(--section); }
-.ts-track > span.ts-here i { box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--section) 35%, transparent); }
 .ts-maxed { margin-top: 0.375rem; font-size: 0.8125rem; font-weight: 800; color: var(--section); }
 .ts-test { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0 0 0.875rem 4.75rem; }
 .ts-test input[type="range"] { flex: 1 1 12rem; accent-color: var(--section); }
@@ -650,13 +626,6 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
   line-height: 1.4; color: var(--text-muted); }
 .ts-fact img { width: 2.25rem; height: 2.25rem; object-fit: contain; }
 .ts-fact b { color: var(--text); }
-.ts-info .ts-track { margin-top: 0.75rem; }
-.ts-info .ts-track strong { font-size: 0.9375rem; }
-.ts-info .ts-track i { width: 0.875rem; height: 0.875rem; }
-.ts-info .ts-track > span::before { top: calc(1.4rem + 0.4rem); }
-.ts-info .ts-track small { font-size: 0.8125rem; }
-.ts-info .ts-track .ts-lv-bonus { font-size: 1rem; gap: 0.25rem; margin-top: 0.375rem; }
-.ts-info .ts-track .ts-lv-bonus img { width: 1.25rem; height: 1.25rem; }
 .ts-info .ts-lv-key { font-size: 0.75rem; margin-top: 0.75rem; }
 .ts-info .ts-lv-key img { width: 1.25rem; height: 1.25rem; }
 /* Battlefield: one line each, picture, name and rule, and what it gives on the right, lined up. */
@@ -715,9 +684,6 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 @media (min-width: 1000px) { main .info-tabs.ts-phone-tabs { display: none !important; } }
 .ts-page.ts-info-page .ts-col .ts-phase.ts-info { background: color-mix(in srgb, var(--section) 6%, rgba(255,255,255,0.03)); border: none;
   box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
-/* Each level's gain under its own level, the size that fits the level's column. */
-.ts-info .ts-track .ts-lv-bonus { font-size: 0.875rem; gap: 0.125rem; }
-.ts-info .ts-track .ts-lv-bonus img { width: 1rem; height: 1rem; }
 /* Each instruction is a card of its own in the timeline's card look (her, 12 Dec 18:28); inside it, the SvS rules' own
    titles, icons and text (her, 19:33: "That is how our instructions should be"). No card around them all. */
 .ts-page .ts-guide-card { padding: 0; background: none; border-radius: 0; }
@@ -737,3 +703,222 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-part small, .ts-part-words small, .ts-kind-text small, .ts-field-text small, .ts-sub, .ts-fact { font-weight: 400; }
 .ts-ring-skill small, .ts-skill small, .ts-levels-title { font-weight: 500; }
 .ts-battle-note { font-weight: 400; }
+
+/* Level 6 reached (her, 18 Dec 13:39-13:51): in line with "Open", not with the chest picture (picture 1.75rem + gap 0.5rem). */
+.ts-level-six { margin-left: 2.25rem; }
+.ts-predline { margin-top: 0.5rem; }
+/* Settings on the Timeline's line, at its right, for the registered alliances' R4s and R5s; its ticks drop under it. */
+.ts-timeline-head.ts-has-gear { position: relative; z-index: 30; }
+.ts-gear-at { position: relative; }
+.ts-gear { border: 0; background: none; padding: 0; color: var(--text); cursor: pointer; font: inherit; }
+.ts-six-panel { position: absolute; z-index: 30; right: 0; top: 1.75rem; min-width: 13rem; padding: 0.875rem 1rem; border-radius: 0.875rem;
+  background: rgb(16, 22, 40); border: 1px solid var(--glass-border); box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.45);
+  text-transform: none; letter-spacing: 0; }
+.ts-six-panel .ts-step-word { margin: 0 0 0.625rem; }
+.ts-six-ticks { display: flex; flex-direction: column; align-items: flex-start; gap: 0.625rem; }
+.ts-six-ticks .filter-check { margin: 0; font-size: 0.875rem; }
+.ts-six-ticks .filter-check[disabled] { opacity: 0.45; cursor: default; }
+@media (max-width: 999px) {
+  /* The small tab says Timeline already: on the phone the line holds only Settings, at its right. */
+  .ts-page > .ts-col > .ts-timeline-head.ts-has-gear { display: flex; justify-content: flex-end; margin: 0 0 0.5rem; }
+  .ts-timeline-head.ts-has-gear .ts-head-word { display: none; }
+}
+/* The state's trivia answer, picked as in the game: filled in the page's colour; the other answer stays quiet. */
+.ts-q i.ts-picked { background: var(--section); color: #0b1020; box-shadow: none; }
+.ts-q p:has(.ts-picked) > i:not(.ts-picked) { opacity: 0.55; }
+/* Alliance Preparation Level as a ladder (her, 18 Dec 14:20): levels on the bar, each bonus between its level and the
+   next (it comes when the level's bar is full), the last after level 6. Over each dot its level and points; on the bar
+   between them the bonus's picture, its value under it. */
+.ts-ladder { position: relative; display: grid; grid-template-columns: repeat(5, 2.75rem minmax(0, 1fr)) 2.75rem; margin-top: 0.75rem; }
+.ts-ladder::before { content: ''; position: absolute; left: 1.375rem; right: 1.375rem; top: calc(1.375rem + 1.125rem + 0.875rem - 1px); height: 2px;
+  background: color-mix(in srgb, var(--section) 40%, transparent); }
+.ts-ladder > span { position: relative; display: grid; grid-template-rows: 1.375rem 1.125rem 1.75rem auto; justify-items: center; align-items: center; }
+.ts-ladder strong { grid-row: 1; font-size: 0.9375rem; font-weight: 800; color: var(--text); white-space: nowrap; }
+.ts-ladder small { grid-row: 2; font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; }
+.ts-ladder i { grid-row: 3; width: 0.875rem; height: 0.875rem; border-radius: 50%; background: var(--section); }
+/* Level 6 brings two bonuses: side by side in its gap, each with its value under it. */
+.ts-ladder .ts-ladder-gain { grid-template-rows: none; grid-auto-flow: column; column-gap: 0.5rem; align-items: start; justify-content: center; padding-top: calc(1.375rem + 1.125rem + 0.875rem + 0.375rem); } /* just under the bar (her, 14:25) */
+.ts-ladder .ts-ladder-gain > span { display: grid; justify-items: center; }
+.ts-ladder .ts-ladder-gain img { width: 1.75rem; height: 1.75rem; border-radius: 0.3125rem; }
+.ts-ladder .ts-ladder-gain b { margin-top: 0.25rem; font-size: 0.875rem; font-weight: 900; color: var(--section); white-space: nowrap; }
+.ts-ladder.ts-progress > span:not(.ts-reached) { opacity: 0.45; }
+.ts-ladder .ts-here strong { color: var(--section); }
+.ts-ladder .ts-here i { box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--section) 35%, transparent); }
+@media (max-width: 999.98px) {
+  .ts-ladder { grid-template-columns: repeat(5, 2.125rem minmax(0, 1fr)) 2.125rem; }
+  .ts-ladder::before { left: 1.0625rem; right: 1.0625rem; }
+  .ts-ladder .ts-ladder-gain { column-gap: 0.375rem; }
+  .ts-ladder strong { font-size: 0.75rem; }
+  .ts-ladder small { font-size: 0.6875rem; }
+  .ts-ladder .ts-ladder-gain img { width: 1.375rem; height: 1.375rem; }
+  .ts-ladder .ts-ladder-gain b { font-size: 0.6875rem; }
+}
+/* The bonuses' game name on its own line over their two names. */
+.ts-lv-key { flex-wrap: wrap; row-gap: 0.375rem; }
+.ts-lv-key .ts-lv-key-name { flex: 1 1 100%; font-weight: 700; color: var(--text); }
+/* The chest stays by the first sentence; it no longer makes that row taller, so the second sentence follows straight
+   under the first (her, 18 Dec 14:27: no empty row between them). */
+.ts-facts .ts-fact img { margin-block: -0.5rem; }
+.ts-facts { row-gap: 0.25rem; }
+/* Champions' Eve (her, 18 Dec 14:31): How to get points as far from the chest lines as from what follows it; Alliance
+   Preparation Level as bold as the bonuses' name; the points line smaller and closer to the levels and the bar. */
+.ts-info .ts-facts { margin-bottom: 0.75rem; }
+.ts-info .ts-facts + .ts-points { margin-top: 0; }
+.ts-info .ts-facts + .ts-points > summary { margin-top: 0; }
+.ts-info .ts-levels-title { margin-top: 0.75rem; font-weight: 700; color: var(--text); }
+.ts-ladder > span { grid-template-rows: 1.25rem 0.875rem 1.75rem auto; }
+.ts-ladder::before { top: calc(1.25rem + 0.875rem + 0.875rem - 1px); }
+.ts-ladder small { font-size: 0.625rem; line-height: 1; }
+.ts-ladder .ts-ladder-gain { padding-top: calc(1.25rem + 0.875rem + 0.875rem + 0.375rem); }
+@media (max-width: 999.98px) { .ts-ladder small { font-size: 0.5625rem; } }
+/* Phone (her, 18 Dec 14:32): smaller dots, and the START line tight between the levels and the bar. */
+@media (max-width: 999.98px) {
+  .ts-ladder > span { grid-template-rows: 1rem 0.75rem 1.25rem auto; }
+  .ts-ladder::before { top: calc(1rem + 0.75rem + 0.625rem - 1px); }
+  .ts-ladder i { width: 0.5625rem; height: 0.5625rem; }
+  .ts-ladder .ts-ladder-gain { padding-top: calc(1rem + 0.75rem + 0.625rem + 0.375rem); }
+}
+/* Lv. 5 to Lv. 6 as wide as its two bonuses need, the rest shared evenly by Lv. 1 to Lv. 5 (her, 18 Dec 14:34). */
+.ts-ladder { grid-template-columns: repeat(4, 2.75rem minmax(0, 1fr)) 2.75rem max-content 2.75rem; }
+@media (max-width: 999.98px) {
+  .ts-ladder { grid-template-columns: repeat(4, 2.125rem minmax(0, 1fr)) 2.125rem max-content 2.125rem; }
+}
+/* Lv. 5 to Lv. 6 a little tighter (her, 18 Dec 14:35): the two bonuses closer, the dots closer to them. */
+.ts-ladder .ts-ladder-two { column-gap: 0.5rem; margin-inline: -0.25rem; }
+@media (max-width: 999.98px) { .ts-ladder .ts-ladder-two { column-gap: 0.375rem; margin-inline: -0.5rem; } }
+/* Her, 18 Dec 14:37: the computer like the phone (smaller dots, the START line tight between the levels and the bar);
+   on the phone the points smaller. */
+.ts-ladder > span { grid-template-rows: 1.25rem 0.75rem 1.25rem auto; }
+.ts-ladder::before { top: calc(1.25rem + 0.75rem + 0.625rem - 1px); }
+.ts-ladder i { width: 0.625rem; height: 0.625rem; }
+.ts-ladder .ts-ladder-gain { padding-top: calc(1.25rem + 0.75rem + 0.625rem + 0.375rem); }
+@media (max-width: 999.98px) {
+  .ts-ladder > span { grid-template-rows: 1rem 0.75rem 1.25rem auto; }
+  .ts-ladder::before { top: calc(1rem + 0.75rem + 0.625rem - 1px); }
+  .ts-ladder i { width: 0.5625rem; height: 0.5625rem; }
+  .ts-ladder .ts-ladder-gain { padding-top: calc(1rem + 0.75rem + 0.625rem + 0.375rem); }
+  .ts-ladder small { font-size: 0.5rem; }
+}
+/* The bonuses' name on two rows, both bonuses side by side beside it, each "Healing" over SPEED or COST (her, 18 Dec 14:46). */
+.ts-lv-key { display: flex; flex-wrap: nowrap; align-items: center; column-gap: 1.25rem; }
+.ts-lv-key .ts-lv-key-name { flex: none; line-height: 1.25; }
+.ts-lv-key .ts-lv-key-buff { display: inline-flex; align-items: center; gap: 0.375rem; line-height: 1.2; }
+/* How to get points at the card's bottom (her, 18 Dec 14:50): as far from the bonuses as the title is from the chest lines. */
+.ts-info .ts-lv-key + .ts-points { margin-top: 0.75rem; }
+.ts-info .ts-lv-key + .ts-points > summary { margin-top: 0; }
+/* The bonuses title in the card's sub-title look, as TYRANT and TRIVIA (her, 18 Dec 14:51: small and bold was awkward). */
+.ts-info .ts-bonus-title { margin-top: 0.75rem; }
+/* How to get points: not in capitals, smaller (her, 18 Dec 14:51). */
+.ts-info details.ts-points > summary { text-transform: none; letter-spacing: 0; font-size: 0.9375rem; font-weight: 700; }
+@media (max-width: 999.98px) { .ts-info details.ts-points > summary { font-size: 0.6875rem; } }
+@media (max-width: 999.98px) { .ts-info .ts-bonus-title { font-size: 0.75rem; letter-spacing: 0.05em; } }
+/* The two bonuses under the bar as a small legend: picture as tall as its two rows, "Healing" quiet over SPEED or COST
+   in the event's colour, the same size as the values on the bar (her, 18 Dec 14:55). */
+.ts-lv-key { margin-top: 0.625rem; }
+.ts-lv-key .ts-lv-key-buff { gap: 0.4375rem; }
+.ts-lv-key .ts-lv-key-buff img { width: 1.75rem; height: 1.75rem; }
+.ts-lv-key .ts-lv-key-buff > span { display: grid; line-height: 1.1; font-size: 0.6875rem; color: var(--text-muted); }
+.ts-lv-key .ts-lv-key-buff b { font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.06em; color: var(--section); }
+@media (max-width: 999.98px) {
+  .ts-lv-key .ts-lv-key-buff img { width: 1.375rem; height: 1.375rem; }
+  .ts-lv-key .ts-lv-key-buff > span { font-size: 0.5625rem; }
+  .ts-lv-key .ts-lv-key-buff b { font-size: 0.6875rem; }
+}
+/* The two bonuses on one line each, centred under the levels, the words no taller than their picture (her, 18 Dec 15:08). */
+.ts-lv-key { justify-content: center; column-gap: 1.5rem; margin-top: 0.75rem; }
+.ts-lv-key .ts-lv-key-buff { gap: 0.375rem; }
+.ts-lv-key .ts-lv-key-buff img { width: 1.25rem; height: 1.25rem; }
+.ts-lv-key .ts-lv-key-buff > span { display: inline; line-height: 1.25rem; font-size: 0.75rem; white-space: nowrap; }
+.ts-lv-key .ts-lv-key-buff b { font-size: 0.75rem; }
+@media (max-width: 999.98px) {
+  .ts-lv-key .ts-lv-key-buff img { width: 1rem; height: 1rem; }
+  .ts-lv-key .ts-lv-key-buff > span { line-height: 1rem; font-size: 0.625rem; }
+  .ts-lv-key .ts-lv-key-buff b { font-size: 0.625rem; }
+}
+/* Personal Preparation Points' picture before their values, the size of the text it stands by. */
+.ts-points-icon { display: inline-block; width: 1.125em; height: 1.125em; object-fit: contain; vertical-align: -0.2em; margin-right: 0.25em; }
+.points-value .ts-points-icon { margin-right: 0.3em; }
+.ts-give .ts-points-icon { width: 1.25rem; height: 1.25rem; margin: 0; vertical-align: middle; }
+/* The Dragonite after each source's amount, the size of that amount. */
+.ts-give small .ts-points-icon { grid-row: auto; width: 1.1em; height: 1.1em; margin: 0 0 0 0.15em; vertical-align: -0.25em; }
+.ts-ladder small .ts-points-icon { width: 1.1em; height: 1.1em; margin-right: 0.15em; vertical-align: -0.25em; }
+/* How to get points opens downwards: a general .ts-part rule laid its title and rows side by side. */
+.ts-info details.ts-points { display: block; }
+.ts-info details.ts-points > .points-row:first-of-type { margin-top: 0.375rem; }
+/* Each value with its picture on one line, the picture the height of the value. */
+.points-value { display: inline-flex; align-items: center; gap: 0.3em; }
+.points-value .ts-points-icon { width: 1.25em; height: 1.25em; margin: 0; vertical-align: 0; }
+.ts-fact img.ts-points-icon { width: 1.2em; height: 1.2em; margin: 0 0.25em 0 0; vertical-align: -0.25em; }
+/* The number first, then the picture (her, 18 Dec 15:26): the pictures line up at the right of the points list. */
+.points-value .ts-points-icon { order: 2; }
+.ts-fact img.ts-points-icon { margin: 0 0 0 0.25em; }
+.ts-ladder small .ts-points-icon { margin: 0 0 0 0.15em; }
+.ts-give .ts-points-icon { margin-left: 0.25rem; }
+/* Points in the Battlefield: the number with its picture after it on one line, the words under them. */
+.ts-give-points { grid-template-columns: auto; }
+.ts-give-points b { display: inline-flex; align-items: center; }
+.ts-give-points .ts-points-icon { grid-row: auto; width: 1.125rem; height: 1.125rem; margin-left: 0.25rem; }
+/* Battlefield (her, 18 Dec 15:34): each part its picture, name and rule, what it gives as small tiles under the rule. */
+.ts-field { gap: 0.875rem; }
+.ts-field-row { grid-template-columns: 2.75rem minmax(0, 1fr); align-items: start; }
+.ts-field-text .ts-field-gives { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.375rem; }
+.ts-field-gives .ts-give { display: inline-flex; align-items: center; gap: 0.3125rem; padding: 0.25rem 0.5rem 0.25rem 0.375rem; border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--section) 10%, rgba(255, 255, 255, 0.03)); }
+.ts-field-gives .ts-give img:not(.ts-points-icon) { width: 1.25rem; height: 1.25rem; object-fit: contain; }
+.ts-field-gives .ts-give b { font-size: 0.8125rem; }
+.ts-field-gives .ts-give small { font-size: 0.6875rem; }
+.ts-field-gives .ts-give-points .ts-points-icon { width: 1rem; height: 1rem; margin: 0 0.125rem 0 -0.125rem; }
+@media (max-width: 999.98px) { .ts-field-gives { grid-column: auto; } }
+/* No pills (her, 18 Dec 15:40): what each part gives in the Rearmament bonuses' plain look, a picture beside its value
+   and the value's word under it, smaller, side by side. */
+.ts-field-text .ts-field-gives { gap: 0.5rem 1.25rem; margin-top: 0.5rem; }
+.ts-field-gives .ts-give { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 0.375rem; align-items: center;
+  padding: 0; border-radius: 0; background: none; }
+.ts-field-gives .ts-give img:not(.ts-points-icon) { grid-row: 1 / 3; width: 1.75rem; height: 1.75rem; }
+.ts-field-gives .ts-give b { font-size: 0.9375rem; font-weight: 900; color: var(--section); line-height: 1.1; }
+.ts-field-gives .ts-give small { font-size: 0.6875rem; color: var(--text-muted); line-height: 1.1; }
+.ts-field-gives .ts-give-points { display: inline-flex; align-items: center; gap: 0.25rem; }
+.ts-field-gives .ts-give-points .ts-points-icon { width: 1.125rem; height: 1.125rem; margin: 0; }
+/* Aligned (her, 18 Dec 15:40): the values of every part start on the same columns, and a value with no word under it
+   sits in the middle of its picture's height, level with its neighbours. */
+.ts-field-text .ts-field-gives { display: grid; grid-template-columns: repeat(4, 5.25rem); gap: 0.5rem 0.75rem; align-items: center; }
+.ts-field-gives .ts-give { min-height: 1.75rem; }
+.ts-field-gives .ts-give:not(:has(small)) b { grid-row: 1 / 3; }
+.ts-field-gives .ts-give-points { display: inline-flex; min-height: 1.75rem; }
+@media (max-width: 999.98px) { .ts-field-text .ts-field-gives { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem 0.5rem; } }
+@media (max-width: 999.98px) { .ts-field-text .ts-field-gives { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem 0.75rem; } }
+.ts-field-gives .ts-give { justify-content: start; justify-self: start; }
+/* A Spire: its name in white, its bonus under it in the page's colour (her, 18 Dec 15:43). */
+.ts-field-gives .ts-give-named b { font-size: 0.75rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+.ts-field-gives .ts-give-named small { font-size: 0.75rem; font-weight: 800; color: var(--section); white-space: nowrap; }
+.ts-field-text .ts-field-gives { grid-template-columns: repeat(4, max-content); column-gap: 1rem; }
+@media (max-width: 999.98px) { .ts-field-text .ts-field-gives { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* The same two equal columns in every row, computer and phone, so the values line up (her, 18 Dec 15:40). */
+.ts-field-text .ts-field-gives { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem 1rem; }
+/* Not bold, not on a grid (her, 18 Dec 15:44): the parts' items side by side as they come; a Spire's name and bonus in
+   the card's regular weight. */
+.ts-field-text .ts-field-gives { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.ts-field-gives .ts-give-named b, .ts-field-gives .ts-give-named small { font-weight: 400; }
+/* The four Spires on the phone in two equal columns, so the second column lines up (her, 18 Dec 16:12). */
+@media (max-width: 999.98px) { .ts-field-gives:has(.ts-spire) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; } }
+/* A bonus's own level on its picture, as the game's badge at the picture's foot (her screenshot, 18 Dec). */
+.ts-ladder .ts-gain-pic { position: relative; display: inline-block; line-height: 0; }
+.ts-ladder i.ts-gain-lv { position: absolute; left: 50%; bottom: -0.3rem; transform: translateX(-50%); width: auto; height: auto; padding: 0.0625rem 0.25rem;
+  border-radius: 0.375rem; background: #4a6a9a; border: 1px solid rgba(255,255,255,0.55); color: #fff; font-style: normal; font-size: 0.5rem;
+  font-weight: 800; line-height: 1; white-space: nowrap; }
+.ts-ladder .ts-ladder-gain b { margin-top: 0.375rem; }
+@media (max-width: 999.98px) { .ts-ladder i.ts-gain-lv { font-size: 0.4375rem; padding: 0.0625rem 0.1875rem; } }
+@media (min-width: 1000px) { .ts-ladder i.ts-gain-lv { font-size: 0.5625rem; padding: 0.0625rem 0.25rem; } }
+/* Championship Prediction in the third column, Crystal Skills in the second (her, 18 Dec 16:18). The phone keeps its tabs. */
+@media (min-width: 1000px) {
+  .ts-info-page > .ts-info-col:nth-child(2) { grid-column: 12 / 17; grid-row: 1; }
+  .ts-info-page > .ts-info-col:nth-child(3) { grid-column: 7 / 12; grid-row: 1; }
+  .ts-info-page > .ts-info-col:nth-child(1) { grid-row: 1; }
+}
+/* Prediction questions as dense as the rest of the Info page: text the size of the other cards' text, slimmer blocks
+   and answer buttons (her, 18 Dec 18:37-18:38). */
+.ts-trivia { gap: 0.375rem; margin-top: 0.5rem; }
+.ts-q { gap: 0.3125rem; padding: 0.4375rem 0.5625rem; }
+.ts-q > span { font-size: 0.8125rem; line-height: 1.3; }
+.ts-q p { gap: 0.375rem; }
+.ts-q i { min-height: 1.5rem; font-size: 0.8125rem; }

@@ -181,3 +181,6 @@
   gap: 0.3125rem; padding: 0.3125rem 0.625rem; border-radius: 0.625rem; color: var(--text);
   background: color-mix(in srgb, var(--section) 75%, transparent); border: 1px solid color-mix(in srgb, var(--text) 25%, transparent); }
 .bt-map-frame > .bt-export-corner svg { width: 1rem; height: 1rem; }
+/* Export readable on any map (her, 18 Dec 13:39: "I cannot see it"): the site's dark glass under white words. */
+.bt-map-frame > .bt-export-corner { background: rgba(10, 14, 26, 0.72); border-color: rgba(255, 255, 255, 0.18); color: #fff;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }

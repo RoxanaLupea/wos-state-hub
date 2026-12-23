@@ -264,3 +264,51 @@ Mistakes: 50
 - 18 Dec 23:05: called the blue tile in the lake mock-up a hover mark without checking; it was the tile chosen by typing X and Y, which the preview always marks blue, even on water.
 - 18 Dec 23:35: asked her again to approve the lake import she had already approved; the database tool's own confirmation timed out and was not hers to repeat.
 - 19 Dec 02:31: Skills page split the Damage category across two columns; a category must stay whole and move to the next column. Also sent the same page twice (monitor and laptop): send one picture.
+- 19 Dec 04:02: on Oracle's "Castle skin" I guessed it was the globe and gave the guess as a lead; she: "you're drifting and hallucinating". Say only what was seen.
+- 19 Dec 04:09: Frost Spheres cut with one shape rule: cut into the globe and a comet, left glow on the base; and shown on white so she could not see the cut. Cut by parts, show cuts on a dark page.
+- 19 Dec 04:25: Frost Sphere III's ice smoke turned green and cut, the comets lost; sphere sizes left tiny in a big empty canvas; hearts' balloon edges and the carousel smoke cut badly (cut-on-white.py makes white blobs of soft parts). New tool: tools/images/cut-soft-on-white.py.
+- 19 Dec 04:06-05:01: measured shapes (ovals, rectangles, hand polygons, colour fits) instead of following the object's own edges, 9 times in one chat, after being told each time. Rule: with her see-through pictures, nothing is measured; a picture stands on its bottom middle.
+
+- 20 Dec 00:39: the 18 Dec chat worked out the mountains (sizes, places) and saved none of it; lakes were saved. Fixed: data/captures/wos-nerds-mountains.json.
+- 20 Dec 00:52: placed the 4x4 on the plain ice field without looking at the map there: 622:562 is inside the castle Ruins area (552-647), drawn with castle-ground.webp.
+
+- 20 Dec 03:55: the ground comparison pictures were put together from pieces whose ends do not match, so a straight cut showed that is not on the map; she found it.
+
+- 20 Dec 05:52: built the map ground from my own noise for an hour when her game shots were there to use; she had to point it out ("You have the in game shots").
+- 20 Dec 06:10: went over 10 minutes building the layered ground without checking in; she said it was drifting away from what we had and the game.
+- 20 Dec 06:42: pushed the layered ground to the preview with an unused function left in, so the first build failed; fixed in the next push.
+- 20 Dec 07:36: the 6x6 snapped to "the exact snow edge" by a script came out worse than her own line; she had to say to cut by hand.
+- 20 Dec 19:50: Rearmament fix put live without asking preview or live (she had asked live for the earlier Tyrant timeline fixes; still her call each time).
+- 21 Dec 03:56: she had said (20 Dec, mountain sizes) "Yes, we need them"; the mountains were never saved in the database, and I put pictures on the preview for mountains that did not exist there, then asked her again. Saved the six at 03:56.
+- 21 Dec 04:25: the 1,929 mountains were in data/captures since 20 Dec and never imported; I did not read the notes, told her I could not find "2,000", and a note without her words ("she handles them") stood in for a decision. Also gave a preview/live warning for a map that is only on the preview.
+- 21 Dec 04:55: called her 10 Dec ground-texture.jpg "the game's own tile"; it is a Gemini picture (crops.md said where it came from). Her 20 Dec ground shots and videos were never saved in the repo and are gone.
+- 21 Dec 10:10: said the game has two ground drawings (close and far); her shots show at least three layers with fades between (her, 10:12).
+- 21 Dec 10:20: drew the four layers in Tundra and skipped the Icefield she was working on; shapes from noise instead of the game's contours (no detail); layer 2 drawn alone though her shot 3 is two layers fading; far layer blurred, but the game's far look is layers overlapping in several colours, never blur (her, 10:23).
+- 21 Dec 11:03: showed an Icefield game shot next to our Tundra-coloured layer as if the same thing (different zone, colours); compare only same zone, same zoom (her, 11:04).
+- 21 Dec 12:17 (her): kept the Tundra's shapes and built the Icefield around them, so a straight seam shows at the Tundra's square; zone corners show as squares/diamonds; far zooms too many small shapes (layer 4 shown far out), repeated splashes.
+- 21 Dec 12:57: asked her for in-between zoom shots she had already sent (Tundra x360 step 2 is that zoom); check saved shots before asking.
+- 21 Dec 13:04: told her a layer was missing; it was my close castle picture shot farther out than hers (zoom guessed from the Ruins edge), so our patches looked small. Talked in zoom numbers she couldn't follow.
+- 21 Dec 13:41: retold her farthest-zoom notes in my words and added 'none left by its edge', which she never said. Quote her words.
+- 21 Dec 13:48: told her the castle's ruin ground was gone at the whole-state zoom without looking at my own picture: it was still there (the castle-zone step comes later). Look before saying.
+- 21 Dec 13:50: changed Fertile smudges at middle zooms too and showed her pairs from other zooms; only the zoomed-out view was under review. One zoom at a time.
+- 21 Dec 14:00: replaced the approved whole-state thinning with a new method she had not seen ('much worse'); reverted to the approved version. Show a trial first, keep the approved one in place.
+- 21 Dec 14:08: blamed the border length for the fog; she found the real cause: the Icefield dark spots landed on in-between colours (two layers half faded). Measure the colours first.
+- 21 Dec 15:40: built the obstacles option the wrong way round (ticked = hidden); she meant ticked = shown when zoomed out, default hidden.
+- 21 Dec 16:27: for 'back to the 2nd zoom' chose a zoom myself (twice as close) and sent 12 pictures without asking which zoom she meant.
+- 21 Dec 17:30: kept site work on a side branch (tundra-ground) without asking, so she could not see it on the preview. Work on the preview branch.
+- 21 Dec 17:48: tied the ground layers to tile size on screen (from her phone shots) without discussing it; fully zoomed out looks different on phone, window and monitor. Rules for how something works are discussed with her first.
+- 21 Dec 18:06: browser tooltips (name and X Y) were on every Hive map element and city, against her rule 'no browser tooltips'; removed.
+- 21 Dec 18:41: four tries at extra Tundra shapes (balance, small pieces, crossing pieces, two shapes) each pushed without being good; straight-cut and small pieces. Back to the approved layer.
+- 21 Dec 18:53: patched the step-1 Tundra again and again (pieces, crossing bits, textured wear) without understanding the problem; each change spoilt approved work. One understood solution, agreed first.
+
+- 21 Dec 19:23: said the rebuilt Tundra ring had no straight cuts; it had six (west of Fortress 1, by Stronghold 4, on the east side). Found by checking the outlines in code, not by looking.
+
+- 21 Dec 20:41: sent "step 2" shot at a zoom where layer 3 was on (layer 4 only fading in); step 2 (layer 4 alone) is editor tile 1.85. Checked the layer classes only after her feedback.
+
+- 22 Dec 05:05: smudge picture laid with a tile half as high as wide; the map uses sqrt(2) to 1, so the smudges stopped short of Fertile's top and bottom.
+
+- 21 Dec 18:5x: removing the tooltips left labelOf unused; the preview build failed from then until 22 Dec 15:52, so her preview showed none of the later pushes. Check the Build and publish run after every push.
+- 22 Dec 18:43-18:57: castle ruins texture built as separate small spots, sizes not measured against her shots; she had to point out that the textured patches are part of the ordinary patches (same shapes, darker up close).
+- 22 Dec 18:50: told her the ruins mountains were not showing, from reading tile numbers as y*1200+x; the site stores x*1200+y and both were drawn all along. Check how the site reads data before saying something is broken.
+- 23 Dec 03:47-12:50: the preview build failed (TS4114, missing override on TonedGroundLayer) and I told her it was on the preview: I watched the wrong run and my local check only looked for TS6133. Check the run of my own push (by its commit) and grep the type check for every error in the files I changed.
+- 23 Dec: spent the speed work making the SVG faster and asked about sliding, though we had agreed the SVG only makes pictures and the site shows pictures. Told her the mountains' snow matched each zone without measuring: 5x3 and 8x8 had Tundra snow on the Icefield. Then asked her for 4x4/5x5 shots without counting first (none exist off the castle ground).

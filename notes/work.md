@@ -3,14 +3,154 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Next: castle skins (her, 19 Dec 03:08), its own chat
-- She sends castle skin pictures: crop each (tools/images/cut-on-white.py), find its name, list it on notes/crops.md,
-  add it as PICTURES['castle-skin-<name>'] (map-objects.ts City.skin is ready for it).
-- Zoomed in, every castle above furnace level 30 (FC) shows the FC castle; only castles under level 30 keep the
-  plain castle we have now.
+## Now: castle skins (her, 19 Dec 03:08), on the preview (6097c23)
+- Zoomed in, every castle above furnace level 30 shows the FC castle (her FC10 picture, all FCs; her 03:14); 30 and
+  under keep the plain castle. City.furnace from game_players data.player.furnace_level.
+- 40 of her pictures cut (notes/crops.md, last section): FC castle + 43 skins (37 named from the WOS Wiki, 6 from her
+  game; the boxing ring unnamed), in PICTURES as castle-skin-<name> (City.skin picks one; no way to set a player's skin yet). Frost Sphere I-III pictures made (no globe on the map yet).
+- Skin column on the preview (19 Dec 05:15): select a castle, a second column beside the tools (two a row, as tall as
+  the map) with plain castle, FC castle, Frost Spheres I-III, then skins by name; pictures at their map size next to
+  each other (her 05:10). Admins, map keepers and the castle's own player. Saved (her yes 05:20): table castle_skins
+  (supabase/castle-skins.sql), one row a player; picking the shown skin again clears it.
+- Names: at most 16 letters, never wider than two tiles, so they never overlap (her 05:16).
+- Resources after a refresh: asked for as soon as they are read (they waited for the next move, her 05:28).
+- Sizes and places (her okay 19 Dec 23:24): every castle and skin measured on what is seen, same weight as the
+  default castle, same resting point: tools/images/measure-skins.py writes them (IGNORE_ABOVE, SCALE for hand fixes).
+- Column: big picture under the pointer (phone: hold a second); stays from castle to castle; any site role sets skins.
+- Next, asked by her: live map updates for every change (not only lakes); phone: taller map, full screen right
+  corner with the other three before it, no arrow and hand.
+- Resources stay until two strongholds and the castle fit across a laptop's map (her 20 Dec 00:16).
+- Sunfire Castle and turrets: true place, no growing, 62% of their squares like other buildings (her okay 00:30).
+- Names (her yes 23:31): smaller, clearer blue, on a see-through bar; BT labels under their building, same bar.
+- Her see-through pictures (05:49 batch) replace cuts; never measure or cut her see-through pictures.
 
-## After that: mountains (her, 19 Dec 03:07), its own chat
-- 1,929 WOS Nerds mountains (data/captures/wos-nerds-map.md; sizes and coordinates given in the 18 Dec chat), drawn
+## Now: drawn ground
+- 21 Dec 05:00 her: draw the ground as the game does, a flat colour and shape layers, clean, matching the game; keep the
+  map's speed work. Way chosen: vector shapes (tools/images/ground/draw_shapes.py, render_shapes.py), sharp at every
+  zoom, one set of shapes coloured per zone. Icefield close up (her PNG shots 21 Dec, screenshots branch map/2026-12-21-icefield-x258-y69, same in all five):
+  snow 216,220,240, shade 199,205,227; zoomed out two more tones show, 203,208,230 and 213,217,238. Tundra 21 Dec (screenshots map/2026-12-21-tundra-x360-y360-zoom-steps, numbered in the order she sent = close to far):
+  light 181,189,214, dark 144,153,182; layers by shot: 1-2 close (small crisp shapes, glitter), 3 close + middle
+  crowded, 4 middle only, 5 middle + a bigger layer fading in, 6 that layer, 7 overlap again, 8-9 far (soft,
+  watercolour edges, lines): at least three layers with fades between, not two. Border (map/2026-12-21-icefield-tundra-
+  border-x329-y521): the same shapes cross the zone edge, only the colours slide, over many tiles. Fades (her 10:14, measured on shot 3): the two layers cross-fade as whole pictures (light ground + dark shapes
+  each); shapes in both stay the full dark, shapes only in the going layer turn lighter (169,177,203), only in the coming
+  one 159,167,194; never darker than the dark tone. 10:13 her: don't draw yet. 10:16 her: draw and show each layer. Zoom of her Tundra shots: shot 2 about 206 px a tile (buildings), 3-9 about
+  8.3, 7.8, 6.8, 6.5, 4.9, 4.2, 3.1 (minimap frame); big jump between 2 and 3. Drawn (draw_shapes.py args): layer 1
+  period 48 cells 12 blot 3.2 bump 1.1/.35 cover .27; layer 2: 360 1.2 32 11 .35 .40; layer 3: 960 .5 75 25 .35 .40;
+  (noise layers rejected 10:23: generic shapes, blur.) Now traced from her shots (trace_layer.py,
+  show_traced.py): Tundra layers 1 (shot 2), 2 and 3 (shot 3, the fade rebuilt matches), 3 (shot 4), 4 (shot 6), 5
+  (shot 8); covered ground filled and outlined pink. Shot 9 (far) is several layers fading at once plus the zone slide:
+  not traced yet. Icefield zoom steps saved (map/2026-12-21-icefield-x222-y130-zoom-steps), her 10:27: Tundra first
+  until right, then the Icefield the same way, game and ours side by side. 10:32 her: yes to quilting from the game's traced
+  shapes, show how it happens (pictures, or on the site with only the Tundra changing). quilt_layer.py: close layer from
+  Tundra shot 2 (206 px a tile) and border shot 1 (203, measured on the lake): works, but the samples are small and a
+  third covered. 10:38 her five close Tundra shots
+  (map/2026-12-21-tundra-close-x368-y388-to-x372-y430), 206 px a tile (checked on the alliance buildings). Run 2: seven
+  shots, patches 5 tiles, cells 32, dark share kept at the game's 42%, seams kept off patch edges; outline_mask.py makes
+  the outlines. Close view looks like the game; 60-tile square still shows its edge when repeated. 10:56 her: build the
+  whole Tundra. Icefield steps (x222 y130): 2, 4, 6, 8, 10 one layer alone; 3, 5, 7, 9 fades; zooms 8.3, 8.0, 7.5, 6.7,
+  6.5, 4.9, 4.3, 3.2, 2.1 px a tile (minimap), like the Tundra steps. Layers 2-6 quilted on the tile grid (seamless
+  ring): big shapes break into small pieces, because a patch on the tile grid can be at most ~60 tiles inside one shot.
+  Then quilt_screen.py (screen view, 640 px pieces): big shapes kept. On branch tundra-ground (publishes nothing):
+  map-ground.ts ZoneGround/GroundLayer, Tundra layers 1-6 (public/images/map/ground/tundra), fades by zoom
+  (map-pan-zoom data-fades, her phone pixels a tile: 2 at 30-20 (a guess), 3 at 8.6-7.6, 4 at 7.1-6.5, 5 at 5.4-4.4,
+  6 at 3.6-2.6). Pairs from our map shown 11:2x; preview or live not asked yet. 11:19 her: Tundra liked ("almost everything, maybe all"), build
+  the Icefield the same way. Done on tundra-ground: the layers grown over the whole state around the kept Tundra
+  (quilt_screen.py KEEP=), files public/images/map/ground/layers (white shapes, a mask), map-ground.ts LayeredGround +
+  GroundZone (Icefield 216,220,240 / 199,205,227; Tundra 181,189,214 / 144,153,182), Fertile and grey keep the old
+  ground. Our flat map shows the state's edge at X:222 Y:130 step 2 where the game does not (to look into). 11:58 her: one complete
+  picture for the whole state, zones differ only in colour; 14 and 16 wrong (Tundra flat, shapes too few and geometric,
+  mismatched at the border). Done: layers 5 and 6 rebuilt as one picture (no kept Tundra), outlines from 4x with rounded
+  corners and small islands kept (12:00 her: far shapes too geometric); zone colours from make_zone_weights.py (game
+  squares, ~90-tile slide measured on her border shots 4 and 5). Open: the game's far view has several tones (layers
+  overlapping), ours two; our far shots show more ground than hers (minimap zoom reading may be off far out). 12:08 her: one continuous pattern
+  from the edges to the centre, same shapes and detail in every zone, only colours differ; follow the Icefield. Done:
+  layers 5 and 6 dropped (they were one piece in rows, from far shots whose zone slide was traced as shapes), layer 4
+  shows to the farthest zoom; Fertile (160,170,196 / 146,153,180) and grey area (110,115,139 / 86,88,108, the old
+  ground's colours from her 20 Dec shots) on the same layers; Fertile's smudges kept on top. Far layers wait on her far
+  shots (Icefield steps 8 and 10 zooms at X:150 Y:1050, X:1050 Y:150, X:600 Y:380, Threats and Resources off). 12:17
+  her: seam at the Tundra, square corners, far too crowded. Done: layers 2-4 rebuilt as one picture over the state
+  (nothing kept); far layers 5 and 6 = layer 3's shapes 2.5x and 5x as big (her 12:27: better, retouch at the end);
+  zones as rounded squares with soft wide fades (make_zone_weights.py). Fertile Land (her shots X:691 Y:685, saved):
+  plain 161,170,199, no dark shapes, reddish smudges on top; grey area by the castle plain 95,97,118: the shapes fade
+  out towards the middle. Layer 4 came out 18% dark (game 30%). 12:42 her: grey area's ragged edge ok; fix layer 4; do the middle. Done: grey area
+  out to the Ruins (552-648) with a ragged edge, shapes in 106,110,135 / 95,97,118 (her shot 15 Dec -28); red zone
+  glass over it as before. Layer 4 rebuilt at 30% dark (ground-work/V4c, AIM=0.37). 12:48 her: grey area a diamond
+  (done: square 552-648, edge a little ragged); dark patches far too small close up: her shot -28 is about 42 px a
+  tile (from the Ruins edge) and shows big patches; we draw layer 1 there (from the 206 px shots). A layer between
+  (Wrong: that pair was at the wrong zoom; nothing missing.) 13:11 her: zones keep shape and
+  corners, blend evenly both sides (done, 90 tiles). 13:17 her: put it on the preview: tundra-ground pushed to preview
+  (7de2983), built and published. 13:37 her (monitor shots of the preview): her shot of
+  X:614 Y:544 has the right mix for Icefield and Tundra (connected shapes, much white); one zoom out still ok (a bit
+  crowded); fully out the big patch in the middle is bad ("spilled coffee"). The maze (diagonal branching strips) is
+  from no shot of hers: never. Detail changes by zoom in steps (about 4 in game); ours keep one size, so tiny far,
+  big and blurry close. Fertile in that shot: patches should be bigger and dimmer. Shapes start in the Icefield and
+  end at the Tundra's border, nothing crowded added inside. Ruins (forts, strongholds, castle) are their own kind of
+  area: straight edges, ragged only at the farthest zoom; she sends zoom steps for each. The monitor shows more map:
+  the ground stays a quiet texture, mountains, lakes, mills, cities must read. WAIT for her shots per level; touch
+  nothing (Fertile included) until she says. Zoom by zoom (her 13:39). Whole state (monitor, ~1.6 px a tile) approved
+  13:45-13:50: Tundra shapes thinned towards Fertile (thin_towards_middle.py, layers 2-6), castle ruin ground fades
+  out with layer 4, Fertile smudges bigger only from layer 5 out. Fixed 14:08 (layer 5 full by then: dark spots
+  only 199,205,227). 14:10 her: right at that zoom; on the preview (e8cefb7). Next: the zoom in (layer 4, ~2.1 px a
+  tile on her monitor) and the fade 4 to 5 (~1.8): shots sent, waits on her. 15:40 her (corrected): a mountain button (top bar, after Territory and
+  Squares) with a tick list Mountains / Lakes / Resources; by default all go at RESOURCES_GONE, ticked ones stay;
+  nothing ticked at start; per browser (hiveShowWhenFar). Built and on the preview. Fertile smudges in her shots (X:691 Y:685, 01 close
+  to 06 far), 4 stages: 01 small crisp reddish streaks, strongest; 02 small soft blobs, many, faint; 03-04 bigger soft
+  blobs (about twice 02 on screen), few, medium; 05 very faint; 06 almost none. Step 2 is near shot 04. 17:24 her: match the stages to our layers (no zoom readings needed): smudges now one
+  stage a layer (map-ground.ts SMUDGE_STEPS: specks x0.35 layer 1, few x1.3 layers 2-3, few x7 layer 4, few x10 faint
+  layer 5, none layer 6). On tundra-ground; step 2 shown. 17:49 her: the steps go by zoom level (1 fully zoomed out), the same on every screen: done
+  (data-fades-by="zoom", map-ground.ts zoomOf: her monitor full screen fully out = 0.8665 units a pixel = zoom 1).
+  Site work goes straight on the preview branch (her 17:30). Next: all steps again, one by one, one image each. Mountains (her 10:15: ours look like stickers): in game the brightest snow on a mountain = the light
+  ground of its zone (Icefield 218,222,238; Tundra 184,191,214; on the border in between, 209,214,235), the rock darkens
+  with it (darkest Icefield 90,97,128, Tundra 64,69,103), soft skirt into the ground. Ours (preview): one colouring per
+  picture, no zone tint; 8x8 carries Tundra snow 184,192,214 everywhere; 4x4 far too dark (brightest 90,94,110); hard edges. Next: other zones, middle/far, fades. Not on the site.
+  Her 20 Dec shots and videos are lost; ground-texture.jpg (10 Dec) is a Gemini picture, not the game's.
+- 20 Dec 07:25: castle approved (her 07:10): approved size zoomed in, old size zoomed out; commit 6f3679c0 on preview, not pushed. Castle ground: solid diamond 594-605 from her two castle shots (castle_square.py), crystals and cores kept; shown, waits on her.
+- 20 Dec 06:40: on the preview: ground in layers (map-ground.ts groundMarkup): base colours fading between areas, shade patches from her shots (make_layers.py, quilt.py, make_site_layers.py), near=middle texture, far from her Icefield video. Middle zoom shows a block grid (too little clean source); she judges on the map.
+- 20 Dec 06:05: her "Everything" is wrong with the drawn ground; now taking the ground from her shots (clean_ground.py: objects painted out). Next: stitch pieces along the patch edges (a plain half-shift blend ghosts). Commit 04d9f905 on preview not pushed and superseded.
+- 20 Dec 06:00: castle grows like the forts up to the red area, turrets go when reached: on the preview (02e29cc8). Her "Horrible" (05:49, whole-state view): next build committed, not pushed (waits on her): bigger patches (make_ground_tiles_big.py), far level one picture per kind (make_far_ground.py), zones fade over 24 tiles through fade-600/300 masks.
+- 20 Dec 05:45: on the preview (233a7aa2): three ground levels (first version, tools/images/ground/make_ground_tiles.py at 7c6552de); red area uses the grey ground; zone edges still straight. Second version ready if too detailed: make_ground_tiles_big.py. Castle growing when zoomed out: preview code has no growing since 00:31; asked her to reopen, screenshot if it remains.
+- 20 Dec 05:05: three levels (near, middle, far) built from her zoom shots: Icefield 200:200 video, Fertile 500:500, grey area 570:570; red area ground = grey area (her); the castle's own dark ground differs (a picture of it to ask her for). Tundra from her 360:360 shots (05:20). 9 pictures shown, waits on her.
+- 20 Dec 04:16, her rule: two levels like the game, far (big soft patches, 48-tile pieces) when zoomed out, near detail (12-tile see-through pieces) added when zoomed in; built, 10 pictures shown, waits on her.
+- 20 Dec 04:0x: each zone now has its own game colours from the video (no darkening), softer edges; Fertile flat with soft smudges; 5 zone pictures shown, waits on her.
+- 20 Dec, her video: one snow everywhere, darker towards the castle (Tundra ~18%, Fertile ~26% + reddish smudges, castle ground dark ~93,93,117), each zone fading in softly. Pieces remade (icefield, ruins/redzone, smudge); 4 game-vs-ours pictures shown; waits on her before the preview. for the Hive map (her, 20 Dec 01:39-02:16)
+- Our ice field is a washed-out, bluer copy of the game snow; the game has 3 zones (her shots 01:36-01:37, other
+  account): Icefield light 221,225,245 / shade 203,209,231; Tundra lavender 187,178,211 + darker patches; Fertile Land
+  164,150,193 + reddish patches 155,122,145. She asked for a ground that never repeats: drawn with code
+  (tools/images/ground/draw_ground.py: two tones in noise-shaped patches, edges wobbled). Icefield test shown; her
+  "It's good" (02:17). Then "seamless": each pixel drawn from its map place, so pieces join exactly (checked: 0 diff).
+  Speed (her 02:24 "test it"): drawn live on the graphics chip, tools/images/ground/speed-test.html, also her artifact
+  claude.ai/artifact/Fe3BgWRQG9tZrcmdiDyLxz. Workspace has no graphics chip (software: 135 ms a frame), so the real
+  number is from her devices. Her idea 02:25: a small set of pictures whose edges match (tiles that fit any way).
+- 03:04 her: use her idea, make every kind of ground, put it on the preview. 03:22: daylight. BUILT on the preview
+  (e08c4c82): src/ui/map-ground.ts (GroundKind), 16 pieces a kind in public/images/map/ground/<kind>/g-<corners>.webp
+  (tools/images/ground/make_ground_tiles.py; corner-kind pieces, 12x12 tiles, laid 4x4 in an SVG pattern, so it
+  repeats only every 48 tiles). Zones: Icefield, Tundra square 300-899, Fertile Land 450-749, the castle's grey area
+  (RUINS, fade kept) and the red zone (under its red glass). Night shots to daylight by the Icefield in both lights.
+  Plain edges between zones (her blend shots not yet). Forts' ruins keep castle-ground. Not yet measured for speed.
+  Preview was NOT merged with main (conflicts in main.ts, tyrant-schedule.ts, castle-skins.sql from the live Tyrant
+  release): left for a careful merge.
+- 03:40 her on the preview (733423a7): "Not ok, the difference in colour too big, wait for in game screenshots".
+  Waiting on her border shots; nothing more changed until they come.
+  Not on the site. Then mountains go back to real colours on their own zone's ground.
+
+## Now: mountains (her, 19 Dec 03:07; started 20 Dec 00:35)
+- Next (her 00:39): a picture for each of the 6 sizes, from her new mountain shots, cut the lakes' way
+  (tools/images/lake-from-shots; detect.json, the red tile in each shot, was never saved: remake it on her shots).
+- 4x4 (622:562, her 7 shots 00:42): grid solved (x up-right, y up-left; her bar's 624:564 = screen centre). Her
+  00:48: no cut-out, one soft crop around the ruins faded into our map. tools/images/mountains/mountain_4x4_soft.py,
+  on_map.py; shown on our ice field; her 00:50 "keep more of the ground": kept the game ground relit to our snow, wider area, then her 00:51 "smooth transition with the exterior": the ground only darkens our snow (plain ground = see-through), wider fade; her 00:52: the map there is the castle Ruins ground (RUINS 552-647, castle-ground.webp), not the ice field: redone on it. Her 00:55: real colours, fade by transparency; 00:57: nothing cut inside the diamond, a more abrupt fade (20 px past the edge); the two corner tips past every shot filled with the nearby ground colour. 00:58 (her "try"): the light ground patches fade out over 110 px inside the edge. 00:59 (her "I need a 10 out of 10"): all plain ground fades over 150 px inside the edge, ruins and scorch solid to it; checked at all three 4x4s (622:562, 583:628, 633:632). Unknown: whether the other two look the same in the game.
+- 5x5 (563:567, her 6 shots 01:01, red tiles on 4 of its corners: matches WOS Nerds exactly): same method, shared
+  in tools/images/mountains/mountain_soft.py (make), mountain_5x5.py; on_map.py shows any size on the castle ground.
+  Shown 01:10. Her 01:05: every mountain of one size uses the same picture, same way round (WOS Nerds agrees: each
+  size always lies the same way). 4x4 and 5x5 APPROVED (her 01:06), kept in tools/images/mountains/approved/ (not on
+  the site; ask preview or live when they go on the map). Next (her 01:06 "we move on"): 6x6, 8x8, 4x6, 5x3 from her shots.
+- 5x3 (563:848, Tundra, her 5 shots 01:07; red tiles on two opposite corners: matches WOS Nerds): per pixel the least
+  red shot; the game orange territory line along its lower right edge taken out; on snow, rock (darker than the snow by
+  40+) stays solid. tools/images/mountains/mountain_5x3.py. Her 01:10: no fading inside the mountain; keep a little
+  snow round its base and fade that: rock solid, 18 px of snow round it solid, then 30 px fade. Waiting on her verdict. Not in public/ yet.
+- 1,929 WOS Nerds mountains saved 20 Dec (data/captures/wos-nerds-mountains.json; six sizes in wos-nerds-map.md),
+  drawn
   once in their own layer over the territory, like lakes and resources (fixed-squares.ts / lake pictures).
 
 ## Now: Hive map (19 Dec 01:05, on the preview)
@@ -27,6 +167,11 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   separate stacked SVG sheets (no gain here, 0.3 s): both taken out. To judge on her laptop.
 
 ## Now: hero database and joiner groups (18 Dec 18:40)
+- 20 Dec 20:25, live: the battle card's closed Capital row shows 17:00 (it kept 12:00).
+- 20 Dec 19:50, live: Tyrant timeline: Battle 11:00-17:00, Rearmament from 17:00 (Capital close) for 55 h.
+- 20 Dec 16:40, live: Tyrant timeline counts down on the real clock to the second (it ran up to a minute late) and
+  moves on by itself at 0.
+- 20 Dec 12:55, live: Tyrant cards' joiner hero list saved the pick into the SvS plan; now the page's own plan.
 - Goal (her): a picker. Pick 3 rally lead heroes (9 expedition skills, all at Lv. 5), then rank joiners by what their
   first expedition skill adds on top. Same group adds, different groups multiply; groups only count once confirmed.
   Garrison the same way (hold against several rallies). Hero pages show all 5 levels; math always Lv. 5; tests keep the
@@ -40,11 +185,12 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Her tests: Claude Sheet "WOS rally tests" (claude.ai/artifact/XnttRNjR14x45N4WcSaTkh, Facility tests tab = clean runs).
 
 ## Now: Tyrant level 6 and predictions (18 Dec 13:55)
-- Built on branch tyrant-level-six (4cbdca1; not on the preview or live yet): Settings on the Timeline's line (R4s/R5s of
+- 19 Dec 23:24, branch level6-all (not on preview or live; ask which): all alliances at Level 6 keeps the chest line, "Level 6 reached in ..." in plain white (timeline and Info); phone tabs' row has Test at the left, Settings gear at the right.
+- LIVE 19 Dec 22:10 (her "Live"; main dbd3993): the 16 Dec and 18 Dec Tyrant commits only, Hive map/skins/Fortress Leads not taken. The preview branch does not have the 18 Dec part yet. Built on branch tyrant-level-six: Settings on the Timeline's line (R4s/R5s of
   the registered alliances, admins) with a Level 6 tick each; chests go to the others; "Level 6 reached in DVL" + bonuses
   in line with "Open"; "PREDICTIONS are open." in dispatch and Eve; Export on dark glass. Needs supabase/tyrant-level-six.sql
-  applied (her ok 13:56); DVL saved as reached. Trivia answers shown picked (her 13:59; TRIVIA_PICKS by run). Info on 6, 5, 5 columns (her 14:05). Levels as a ladder: bonuses just under the bar, centred between dots, Lv. 5-6 gives both, nothing after 6 (her 14:20-14:25). Battlefield: Capital, Spires (names, bonuses), Dragonite with sources; no clock times (timeline has them); Personal Points only once every source is known. Her Dragonite picture in (18 Dec 17:44), on Dragonite and the Crystal Skill costs. Next: preview or live (ask).
-  Predictions end 23 Dec 00:00 UTC (her game timer). Live still has the old trivia answers (preview has 16 Dec's).
+  applied (her ok 13:56); DVL saved as reached. Trivia answers shown picked (her 13:59; TRIVIA_PICKS by run). Info on 6, 5, 5 columns (her 14:05). Levels as a ladder: bonuses just under the bar, centred between dots, Lv. 5-6 gives both, nothing after 6 (her 14:20-14:25). Battlefield: Capital, Spires (names, bonuses), Dragonite with sources; no clock times (timeline has them); Personal Points only once every source is known. Her Dragonite picture in (18 Dec 17:44), on Dragonite and the Crystal Skill costs.
+  Predictions end 23 Dec 00:00 UTC (her game timer). Live has the 16 Dec trivia answers now.
 
 ## Now: Hive map on the PREVIEW (15 Dec; nothing live until she says)
 - 18 Dec 03:00 (newest; read first): on the preview: lake/mountain locks (keepers lock, others ask; Submissions),
@@ -304,6 +450,8 @@ and Alliance requests as three cards on one page.
 
 - Armament and Officer Project: one row on the calendar (her, 12 Dec, live). Runs of 11 and 13 Dec confirmed from her
   in-game calendar (event_occurrences). Still to build: one event each, a tab per version.
+  21–26 Dec confirmed and a Monday Armament estimate added (22 Dec); her check every 2 weeks (reminder 4 Jan).
+- Kasia's Wish House: two single runs, no repeat (her, 23 Dec); a new run when she sees it.
 - Ice Traveler and Ice Conqueror: a pair, on one row (her, 12 Dec; ids glacial-traveller and conqueror-pack). Ice
   Traveler's 5 packs and their items: to search on the web (live: its logo, 3-5 Dec, pack 1's gems and points).
 - Trial admin (12 Dec): Discord "ice2thecore" sees all an admin sees, saves nothing (src/data/trial-sandbox.ts).
@@ -343,3 +491,34 @@ and Alliance requests as three cards on one page.
 - 17 Dec 03:28: live and preview: Rank/Tag while viewing a draft; TIF (lord_tif) given DVL R4 + state manager (keeps Compare); Bombastic given Compare. She said "we're gonna fix it another time" about the season page.
 
 - 18 Dec 20:05: live fix: a player's furnace level was dropped when the alliance member list was newer than their own read, so most members got the reduced (under 100M / Furnace 30) view. Fixed on main (35e2b62); preview gets it at the next merge of main.
+
+## Mountains (21 Dec 03:50)
+- On the preview: mountains drawn with her pictures (src/ui/mountain-pictures.ts), one per size, laid on their tile
+  diamonds (corners from the red tiles in her shots). Sizes: 4x4, 5x5 (her approved), 5x3, 4x6, 6x6, 8x8 (21 Dec method,
+  tools/images/mountains/mountain_asset.py). A mountain whose tiles fill no such size keeps the stand-in shape.
+- Next: she goes over the 4x4 and 5x5. Originals and every cut: screenshots branch, mountains/.
+- Castle (approved 20 Dec 07:10) is now on the preview too.
+- 21 Dec 03:56: the six mountains saved in map_elements (180 tiles, kind mountain, map both), her shots as the source:
+  4x4 622:562, 5x5 563:567, 5x3 563:848, 4x6 10:235, 6x6 639:979, 8x8 598:834 (corner tile, x then y).
+
+## Sharpness, pixels a tile (21 Dec 03:58, her: compare the lakes, cities, buildings with the ground)
+- Lake pieces: 550 px a tile. Buildings: 490-640 px pictures for 2-3 tiles (about 200-300 px a tile).
+  Mountains: about 150-200 px a tile. Sunfire Castle 1024 px.
+- Ground (map-ground.ts): near and middle 24 px a tile, far 4 px; base and weight pictures 600 px for the whole map.
+  So the ground is 8-20 times softer than everything on it: blurry next to sharp lakes and buildings.
+- 21 Dec 04:35: all 1,929 WOS Nerds mountains imported as map_shapes (kind mountain, locked, 67,699 tiles; the 180 hand
+  tiles replaced). The map now reads map_shapes in pages (it got only the first 1000: 462 mountains). Every mountain shows
+  with its picture. Cost: a jump on the map about 0.7 s more at 4x slowed CPU (open 17 s, worst task 6 s at 4x).
+  The old line "Mountains not imported; she handles them" (19 Dec) had no words of hers behind it.
+
+- 21 Dec 20:40: step 1 (fully out) accepted by her ("this will be it"): layer-5 Tundra rebuilt (tools/images/ground/tundra), Fertile far smudges round the castle (smudge-fertile-far). Committed on the preview branch locally (7262ac9), not pushed: asked her preview yes. Now step 2 (layer 4 alone, editor tile 2.12 css px).
+- 21 Dec 23:50: step 2 accepted ("next step"). Steps by editor tile (css px, her monitor): 1 = 1.63 (layer 5), 2 = 1.85 (layer 4), 3 = 2.25 (layer 3), 4 = 2.6+ (layer 2). Every step is step 1's ground (orig layer-5 shapes) at a smaller scale: 0.75, 0.55, 0.41 (step 4, tile 3.0), 0.14 quilted (step 5, layer 1, tile 9); tools/images/ground/step2. Steps 1-5 on the preview since 22 Dec 15:55 (her yes 15:50). Smudges per step still open: asked her clean cut or drawn.
+- 22 Dec 15:50: zoom of her Tundra x360 shots (phone px per tile width, from the Lv3 Tech Facility at 327,327): 03 111, 04 72, 05 51, 06 37, 07 18, 08 13, 09 8.2. Ours on her phone: step 1 4.6, 2 5.2, 3 6.3, 4 8.4 (= shot 09), 5 at editor tile 13.27 css = shot 06. Step 5 rebuilt to match shot 06 (quilt 0.22, outlines smoothed 1.3). Her 15:44: fix each step now, check the shapes-stay-in-place idea at the end.
+- 22 Dec 17:35: on the preview: steps 1-6 (step 6 = layer-7.webp, a 128-tile repeating floor of small game shapes, closest zooms from ~95 px a tile, her shot 03), Fertile clouds, Tundra-Fertile fade inside Fertile, ruins zone (forts, strongholds, facilities: Tundra shapes in greys, soft fade), castle grey soft edge, mountain snow per zone, vivid territory colours. Waiting: castle wreckage texture (cut from shots 01-03), ruins mountain on map (needs DB kind change, ask), two-tone detail at step 6 (not done), speed (bake into tiles once settled).
+
+- 22 Dec 18:30: on the preview: step 5b, bigger step 6, smudges by zoom and only on Fertile ground, smudges mottled with soft uneven edges, ruins mountains by the castle. Castle wreckage built but off: she wants it as the game draws it (two tones, layered patches, darker crater blobs with the wreckage inside, castle colours differ from other ruins). Next: measure intensity, frequency and size per zoom from her shots into notes (her 18:15), then the castle ruins.
+- 22 Dec 21:05: on the preview: castle ruins in the game's greys; up close a third of step 6's dark patches are textured whole (layered blobs, crater rings, wreckage cut from her shots 01-03, laid in the screen plane), the rest plain; Fertile smudges mottled. Tools: castle_craters.py, mottle_smudges.py, measure_ground.py. Still to do: intensity/frequency/size notes per zoom (her 18:15); facilities' colour over the whole square far out, white dotted border kept (her 17:57, not started).
+- 23 Dec 03:50: on the preview: close steps measured on her X758 Y491 shots (01 = step 5b, 02 = step 6; zoom from her bear traps' spacing), then lightened for the map and scaled about 2x for the monitor (her 03:40: a mix, same feel, more of the lighter ones): 5b dark 32%; 6 dark 18% + toned-down shade 46% (TonedGroundLayer, layer-8-toned); castle 13% textured, 18% plain. Still to do: facilities' colour over the whole square far out, white dotted border kept (her 17:57 on 22 Dec).
+- 23 Dec 13:25: speed, step 1 on the preview: the ground's layers drawn from baked zone fields (bake_zone_fields.py), layers under a whole close layer not drawn. One full draw at the closest zoom 1950 -> 480 ms, middle 550 -> 300 ms (headless, no GPU); pictures identical. Next: smudges and the castle texture, then the rest of the map.
+- 23 Dec 15:28: on the preview: step 6's lighter patches as their own set (tools/images/ground/separate_toned_floor.py; dark 18%, lighter 46%, plain 36%, as before), and the 5x3 and 8x8 mountains lit for Tundra in snow_by_zone.py (their Icefield snow was Tundra's). 4x4 and 5x5 stand only round the castle. Agreed (her 15:17): the SVG only makes the pictures; the site will show pictures per zoom step (tiles), only live things drawn. Waits on her look at the preview.
+- 23 Dec 16:05: on the preview: far and middle ground (layers 1-6 with their smudge stages) shown as baked pictures, src/ui/map-ground-tiles.ts, made by tools/images/ground/bake_ground_tiles.py from the site at ?ground=drawn (7 min, 24 MB, public/images/map/ground/tiles; copy its index.json to src/ui/map-ground-tiles.json). Zones ruins/grey/castle are their own see-through squares. Same look (mean pixel difference under 1). One draw at middle zooms ~280 -> ~105 ms headless. Next: the close layers 7-8 (masks over repeat floors), then objects. Re-bake after any change to layers 1-6, zone colours or smudges.
