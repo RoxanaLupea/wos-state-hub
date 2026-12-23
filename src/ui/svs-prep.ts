@@ -34,11 +34,6 @@ const TITLE_BUFFS: Record<Title, [string, string][]> = {
   vp: [['Construction', '+10%'], ['Research', '+10%'], ['Training', '+10%']],
   moe: [['Training', '+50%'], ['Capacity', '+200']]
 };
-// Her form's notes, by section.
-const NOTE_SPOTS = 'Pick one Preferred Time. Spots go to the highest amounts first, so also list a few Backup Times in case yours is taken.';
-const NOTE_TRAINING = 'Pick one Preferred Time. Priority is given to high speedup amounts and those promoting a troop tier, so also list a ' +
-  'few Backup Times in case yours is taken. If you don’t qualify for Minister of Education, Vice President is the backup - say so in the ' +
-  'comment if you’d rather not be considered for it.';
 
 // Points per item on the preparation days, from the guides (Out of Games, 23 Dec): a minute of speedups 30, a Fire
 // Crystal 2,000, a Refined Fire Crystal 30,000, a Fire Crystal Shard 1,000.
@@ -72,7 +67,7 @@ class ConstructionBuff extends BuffKind {
   readonly id = 'construction' as const;
   readonly name = 'Construction';
   fields(): Field[] {
-    return [{ key: 'constructionDays', icon: 'form/speeds', name: 'Construction speedups', unit: 'days', speedup: true },
+    return [{ key: 'constructionDays', icon: 'speedup-construction', name: 'Construction speedups', unit: 'days', speedup: true },
       { key: 'fireCrystals', icon: 'form/FC', name: 'Fire Crystals' },
       { key: 'refined', icon: 'form/RFC', name: 'Refined Fire Crystals' }];
   }
@@ -85,7 +80,7 @@ class ResearchBuff extends BuffKind {
   readonly id = 'research' as const;
   readonly name = 'Research';
   fields(): Field[] {
-    return [{ key: 'researchDays', icon: 'form/speeds', name: 'Research speedups', unit: 'days', speedup: true },
+    return [{ key: 'researchDays', icon: 'speedup-research', name: 'Research speedups', unit: 'days', speedup: true },
       { key: 'shards', icon: 'form/FCS', name: 'Fire Crystal Shards' },
       { key: 'refined', icon: 'form/RFC', name: 'Refined Fire Crystals' }];
   }
@@ -99,7 +94,7 @@ class TrainingBuff extends BuffKind {
   readonly id = 'training' as const;
   readonly name = 'Training';
   fields(): Field[] {
-    return [{ key: 'trainingDays', icon: 'form/speeds', name: 'Training speedups', unit: 'days', speedup: true },
+    return [{ key: 'trainingDays', icon: 'speedup-training', name: 'Training speedups', unit: 'days', speedup: true },
       { key: 'trainingSpeed', icon: '', name: 'Training speed', unit: '%' },
       { key: 'toPromote', icon: '', name: 'Troops to promote' }];
   }
@@ -128,7 +123,6 @@ class Section {
   has(buff: Buff): boolean { return this.buffs.some(one => one.id === buff); }
   // Training has its own title, with the Vice President for the overflow; the other buffs have the Vice President.
   get titles(): Title[] { return this.has('training') ? ['moe', 'vp'] : ['vp']; }
-  get note(): string { return this.has('training') ? NOTE_TRAINING : NOTE_SPOTS; }
   // The amounts asked, each once, the speedups first.
   fields(): Field[] {
     const seen = new Set<keyof Amounts>();
@@ -232,9 +226,11 @@ function buffCard(section: Section, prepStart: number, today: number): string {
 
 // The player's application, a card per buff day (her, 23 Dec: a panel for each section, the combined day one panel), in
 // her form's layout ("Everything was grouped together. The images for things were placed in a certain spot. The numbers
-// were in a certain spot. I designed that on purpose"): the title's name and her note; the type first; each amount with
-// its name above and its picture, the number and its unit on one line, side by side; the comment; the estimate and the
-// spots picked. Each card is shown before applying, with its own Save; once saved, its values with Edit (editing.md).
+// were in a certain spot. I designed that on purpose"): the type first; each amount with its name above and its picture,
+// the number and its unit on one line, side by side; the comment; the estimate. Only what this page needs: the title is
+// on the list, and spots are picked there with Apply, so the card shows the spots only once some are picked (her old
+// form's notes on Preferred and Backup times are gone with them). Each card has its own Save; once saved, its values with
+// Edit (editing.md).
 function applicationCard(section: Section): string {
   const a = prep.mine.amounts;
   const key = section.key;
@@ -243,14 +239,13 @@ function applicationCard(section: Section): string {
     ? `<button type="button" class="ts-action sp-save" data-prep="save|${key}">${TICK}Save</button>`
     : `<button type="button" class="ts-action" data-prep="edit|${key}">${PENCIL}Edit</button>`;
   const mine = section.titles.flatMap(title => prep.mine.spots[key + '|' + title] ?? []).sort((x, y) => x - y);
-  const role = `<p class="sp-group-role">${section.titles.map(title => TITLE_NAME[title]).join(' / ')}</p>`;
-  const spots = `<p class="sp-group-spots${mine.length ? ' has' : ''}">${mine.length ? mine.map(spotText).join(' · ') : 'No spot picked yet: Apply on a spot in the list.'}</p>`;
+  const spots = mine.length ? `<p class="sp-group-spots">Your spots <b>${mine.map(spotText).join(' · ')}</b></p>` : '';
   const estimate = `<p class="sp-estimate">Estimated points <b>${section.points(a).toLocaleString('en-US')}</b></p>`;
   const comment = prep.mine.comments[key] ?? '';
   let body: string;
   if (!editing) {
     const types = [section.has('research') ? a.researchType + ' research' : '', section.has('training') ? a.trainingType : ''].filter(Boolean).join(' · ');
-    body = role + (types ? `<p class="sp-type">${types}</p>` : '') +
+    body = (types ? `<p class="sp-type">${types}</p>` : '') +
       `<div class="sp-values">${section.shownFields(a).map(field => `<span class="sp-value">${itemPic(field, 'sp-value-pic')}` +
         `<b>${amountText(field, a[field.key] as number)}</b>${field.icon ? '' : `<i>${field.name}</i>`}</span>`).join('')}</div>` +
       (comment ? `<p class="sp-comment">${escapeForPage(comment)}</p>` : '') + estimate + spots;
@@ -260,8 +255,7 @@ function applicationCard(section: Section): string {
     const amounts = section.shownFields(a).map(field => `<label class="sp-field"><span class="sp-label">${field.name}</span>` +
       `<span class="sp-row">${itemPic(field, 'sp-pic-item')}<input class="text-input" inputmode="numeric" data-amount="${field.key}" value="${a[field.key] || ''}">` +
       `${field.unit ? `<i>${field.unit}</i>` : ''}</span></label>`).join('');
-    body = role + `<p class="sp-group-note">${section.note}</p>` +
-      (section.has('research') ? picks('researchType', ['Normal', 'Helios', 'Exalted']) : '') +
+    body = (section.has('research') ? picks('researchType', ['Normal', 'Helios', 'Exalted']) : '') +
       (section.has('training') ? picks('trainingType', ['Promote T11', 'Promote T12', 'Normal']) : '') +
       `<div class="sp-fields">${amounts}</div>` +
       `<label class="sp-field wide"><span class="sp-label">Comment</span><input class="text-input sp-comment-input" data-comment="${key}" value="${escapeForPage(comment)}"></label>` +
