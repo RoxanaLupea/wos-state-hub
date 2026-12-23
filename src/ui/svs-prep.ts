@@ -196,7 +196,8 @@ function sections(): Section[] {
   return (['mon', 'tue', 'thu'] as Day[]).filter(day => byDay.has(day)).map(day => new Section(day, byDay.get(day) as BuffKind[]));
 }
 
-const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+// The weekday written in full, in capitals (her, 23 Dec).
+const FULL_WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const dateOf = (day: number) => new Date(day * 86400000);
 const shortPoints = (points: number) => points >= 1e6 ? (points / 1e6).toFixed(points >= 1e8 ? 0 : 1) + 'M' : Math.round(points / 1000) + 'K';
@@ -222,7 +223,7 @@ function buffCard(section: Section, prepStart: number, today: number): string {
   const skills = section.buffs.map(buff => SKILL[buff.id]).map(skill => `<div class="sp-skill"><img src="${ITEM(skill.picture)}" alt="">` +
     `<span><b>${skill.name}</b><i><em>${skill.value}</em> ${skill.speed}</i></span></div>`).join('');
   return `<div class="sp-buff-line"><section class="ts-phase${day === today ? ' ts-now' : ''}">` +
-    `<div class="sp-buff-date"><b>${WEEKDAYS[date.getUTCDay()]} ${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}</b></div>` +
+    `<div class="sp-buff-date"><b>${FULL_WEEKDAYS[date.getUTCDay()].toUpperCase()} ${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}</b></div>` +
     `<div class="sp-skills">${skills}</div></section></div>`;
 }
 
