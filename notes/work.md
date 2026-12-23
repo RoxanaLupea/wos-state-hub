@@ -450,6 +450,8 @@ and Alliance requests as three cards on one page.
 
 - Armament and Officer Project: one row on the calendar (her, 12 Dec, live). Runs of 11 and 13 Dec confirmed from her
   in-game calendar (event_occurrences). Still to build: one event each, a tab per version.
+  21–26 Dec confirmed and a Monday Armament estimate added (22 Dec); her check every 2 weeks (reminder 4 Jan).
+- Kasia's Wish House: two single runs, no repeat (her, 23 Dec); a new run when she sees it.
 - Ice Traveler and Ice Conqueror: a pair, on one row (her, 12 Dec; ids glacial-traveller and conqueror-pack). Ice
   Traveler's 5 packs and their items: to search on the web (live: its logo, 3-5 Dec, pack 1's gems and points).
 - Trial admin (12 Dec): Discord "ice2thecore" sees all an admin sees, saves nothing (src/data/trial-sandbox.ts).
