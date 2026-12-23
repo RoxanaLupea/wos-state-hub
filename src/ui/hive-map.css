@@ -140,6 +140,10 @@
 .hm-map.gl-4-on .hm-smudge-3 { display: inline; opacity: calc(0.75 * var(--gl-4, 0) * (1 - var(--gl-5, 0))); }
 .hm-map.gl-5-on .hm-smudge-4 { display: inline; opacity: calc(0.6 * var(--gl-5, 0)); }
 .hm-map.gl-2-full .hm-smudge-1, .hm-map.gl-4-full .hm-smudge-2, .hm-map.gl-5-full .hm-smudge-3 { display: none; }
+/* The far and middle steps are pictures with their smudges in them (map-ground-tiles.ts): the closest stage is drawn
+   only over the close layers, fading with them. */
+.hm-map.gl-7-on .hm-smudge-1 { opacity: calc(0.75 * (1 - var(--gl-7, 0))); }
+.hm-map.gl-7-full .hm-smudge-1 { display: none; }
 /* The ground's near and far versions (map-ground.ts), swapped by zoom as in the game. */
 .hm-ground-middle, .hm-ground-far, .hm-map.ground-middle .hm-ground-near, .hm-map.ground-far .hm-ground-middle { display: none; }
 .hm-map.ground-middle .hm-ground-middle { display: inline; }

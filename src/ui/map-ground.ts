@@ -8,6 +8,7 @@
 // Made by tools/images/ground/make_layers.py and make_site_layers.py (main branch).
 import { imageUrl } from './event-icon.ts';
 import { TILE_WIDTH } from './map-objects.ts';
+import { groundStep } from './map-ground-tiles.ts';
 
 type Level = 'near' | 'middle' | 'far';
 // The patterns' sizes: the pictures' pixels a tile, as made, and their size in pixels.
@@ -82,6 +83,26 @@ class GroundLayer {
   }
 }
 
+// The site draws the SVG only to make the ground's pictures (her, 23 Dec 15:17); the address ?ground=drawn draws it,
+// for tools/images/ground/bake_ground_tiles.py.
+const GROUND_DRAWN = typeof location !== 'undefined' && new URLSearchParams(location.search).get('ground') === 'drawn';
+
+// A far or middle layer shown as its finished pictures (map-ground-tiles.ts), with its Fertile smudges in them; drawn
+// from its shapes only for making those pictures.
+class TiledGroundLayer extends GroundLayer {
+  constructor(readonly step: number, file: string, fadeIn: [number, number] | null) {
+    super(file, fadeIn);
+  }
+
+  override shapes(i: number, area: string, grid: string): string {
+    return GROUND_DRAWN ? super.shapes(i, area, grid) : '';
+  }
+
+  override drawn(i: number, fields: (kind: string) => string): string {
+    return GROUND_DRAWN ? super.drawn(i, fields) : groundStep(this.step).markup();
+  }
+}
+
 // A layer with a second, toned-down shade of patch between the light and the dark (her, 23 Dec 03:13: "different
 // shades when you zoom in, much more toned down"; her Tundra shot 02 at X758 Y491: dark 28% of the ground, the toned-down
 // shade 38%, round and beside the dark ones, light 34%). The second shade is its own floor, drawn under the dark.
@@ -151,16 +172,16 @@ const zoomOf = (phonePixels: number) => FULL_OUT_ON_HER_MONITOR / tileOf(phonePi
 // the minimap). Close to the next layer: not seen in her shots yet (a guess, 30 to 20 pixels a tile).
 // Zones (her PNG shots 21 Dec): Icefield and Tundra; Fertile Land and the grey area keep their old ground until shot.
 const GROUND = new LayeredGround([
-  new GroundLayer('map/ground/layers/layer-1.svg', null),
-  new GroundLayer('map/ground/layers/layer-2.svg', [zoomOf(30), zoomOf(20)]),
-  new GroundLayer('map/ground/layers/layer-3.svg', [zoomOf(8.6), zoomOf(7.6)]),
-  new GroundLayer('map/ground/layers/layer-4.svg', [zoomOf(7.1), zoomOf(6.5)]),
+  new TiledGroundLayer(1, 'map/ground/layers/layer-1.svg', null),
+  new TiledGroundLayer(2, 'map/ground/layers/layer-2.svg', [zoomOf(30), zoomOf(20)]),
+  new TiledGroundLayer(3, 'map/ground/layers/layer-3.svg', [zoomOf(8.6), zoomOf(7.6)]),
+  new TiledGroundLayer(4, 'map/ground/layers/layer-4.svg', [zoomOf(7.1), zoomOf(6.5)]),
   // Far out the game's shapes are bigger and wider (her, 21 Dec 12:17): the same shapes as layer 3, 2.5 and 5 times as
   // big, until her far shots teach the game's own far layers
   // full by the whole-state view (a tile about 4.6 of her phone's pixels), so every dark spot there is the zone's own dark
   // colour, never a mix of two layers between dark and snow (her, 21 Dec 14:08)
-  new GroundLayer('map/ground/layers/layer-5.svg', [zoomOf(5.4), zoomOf(4.8)]),
-  new GroundLayer('map/ground/layers/layer-6.svg', [zoomOf(3.6), zoomOf(2.6)]),
+  new TiledGroundLayer(5, 'map/ground/layers/layer-5.svg', [zoomOf(5.4), zoomOf(4.8)]),
+  new TiledGroundLayer(6, 'map/ground/layers/layer-6.svg', [zoomOf(3.6), zoomOf(2.6)]),
   // Closer than step 5, listed last so the farther layers keep their names; each drawn over the one before and fading
   // OUT as the map zooms out (hive-map.css .gl-7, .gl-8): small game shapes laid as a repeating floor of 128 tiles.
   // Step 5b (her 17:39: the jump from step 5 was too big): pieces twice step 6's, from her shot 05's zoom.
@@ -219,7 +240,10 @@ export function groundMarkup(grid: string, box: { x: number; y: number; width: n
   // (smudge-where.webp: tiles 455-744; zone-grey-not-castle.webp: 550-649), not over the whole map.
   const smudgeBox = tileBox(455, 745), castleBox = tileBox(550, 650);
   defs += `<mask id="hm-ground-smudge-where" maskUnits="userSpaceOnUse" ${smudgeBox}>${onTiles('map/ground/smudge-where', grid)}</mask>`;   // only where the ground is Fertile Land's (her 17:40): its weight without the castle's and the forts' ruins
+  // Shown as pictures, the far and middle steps hold their smudges; only the closest stage is drawn, over the close
+  // layers (hive-map.css).
   SMUDGE_STEPS.forEach((step, i) => {
+    if (!GROUND_DRAWN && i > 0) return;
     defs += pattern(`hm-ground-smudge-${i + 1}`, `map/ground/${step.file}`, SMUDGE.pxPerTile / step.times, step.size ?? SMUDGE.size, step.centred === true);
     smudges += `<g class="hm-smudge hm-smudge-${i + 1}" pointer-events="none"><rect ${smudgeBox} fill="url(#hm-ground-smudge-${i + 1})" mask="url(#hm-ground-smudge-where)"/></g>`;
   });

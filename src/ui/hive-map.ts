@@ -21,6 +21,7 @@ const OPENING_TILE_PIXELS = 76;
 import { imageUrl } from './event-icon.ts';
 import { MountainPicture } from './mountain-pictures.ts';
 import { groundMarkup, GROUND_MIDDLE_ABOVE, GROUND_FAR_ABOVE, GROUND_FADES } from './map-ground.ts';
+import { showGroundTiles } from './map-ground-tiles.ts';
 import { type Corner, readLakeCorners, addLakeCorners, removeLakeCorners } from '../data/lake-corners.ts';
 import { readLakePieces, saveLakePieces, removeLakePiece } from '../data/lake-pieces.ts';
 import { type PlacedElement, type MapSelection, shareMapSelections, watchMapElements, readMapElements, placeMapElement, moveMapElement, removeMapElement, placeMapElements, setMapElementAlliance, setMapElementKind, setMapElementPlacedAt, setMapElementsLocked, askToUnlock, lockShape, unlockShape, setShapeLocked, importMapItems } from '../data/map-elements.ts';
@@ -99,6 +100,17 @@ const RESOURCES_LIGHT = 1 / 16;
 // Resources stay until two strongholds and the Sunfire Castle fit across a laptop's map (her, 20 Dec 00:16): about 8
 // screen pixels a tile, farther out than the castles go.
 const RESOURCES_GONE = TILE_WIDTH / 7.8;
+// The ground's pictures on and round the screen (map-ground-tiles.ts), once a frame while the map moves.
+let groundTilesAsked = false;
+function askGroundTiles(map: SVGSVGElement): void {
+  if (groundTilesAsked) return;
+  groundTilesAsked = true;
+  requestAnimationFrame(() => {
+    groundTilesAsked = false;
+    const view = shownViewOf(map);
+    if (view && map.isConnected) showGroundTiles(map, view);
+  });
+}
 let squaresTimer = 0;
 function askResourceSquares(map: SVGSVGElement): void {
   window.clearTimeout(squaresTimer);
@@ -2005,6 +2017,7 @@ function watchClicks(): void {
   document.addEventListener('mapview', event => {
     const map = (event.target as Element | null)?.closest?.<SVGSVGElement>('.hive-page svg.hm-map');
     if (!map) return;
+    askGroundTiles(map);
     askSharpLakes(map);
     askResourceSquares(map);
     // crossing from close to far, or back: that territory is drawn now
