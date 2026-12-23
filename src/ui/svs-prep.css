@@ -20,14 +20,14 @@
 .sp-first { display: none; flex-direction: column; min-height: 0; }
 .sp-first.shown { display: flex; }
 .sp-first > .sp-card { display: block; }
-.sp-buff-row { flex: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); column-gap: var(--gutter); }
-.sp-buff-line .ts-phase { height: calc(100% - 0.875rem); box-sizing: border-box; }
-.sp-buff-line .ts-phase h3 { font-size: 0.9375rem; }
-.sp-buff-line .ts-phase h3 span { white-space: nowrap; margin-left: auto; }
+.sp-buff-row { flex: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--gutter); margin-bottom: var(--gutter); }
+.sp-first .sp-buff { display: block; height: auto; overflow: visible; }
+.sp-buff.now { box-shadow: var(--glass-shadow), 0 0 0 1px color-mix(in srgb, var(--section) 55%, transparent), 0 0 1.5rem color-mix(in srgb, var(--section) 35%, transparent); }
+.sp-count-line { font-size: 0.75rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
+.sp-count-line b { color: var(--text); font-weight: 800; }
 
 /* A skill or a title: its picture, then its name and what it gives. */
-.sp-skills { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.625rem; }
-.sp-title-line { margin-bottom: 0.5rem; padding-top: 0.625rem; border-top: 1px solid rgba(255,255,255,0.07); }
+.sp-skills { display: flex; flex-direction: column; gap: 0.5rem; }
 .sp-skill { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: 0.625rem; align-items: center; }
 .sp-skill img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
 .sp-skill span { display: flex; flex-direction: column; min-width: 0; }

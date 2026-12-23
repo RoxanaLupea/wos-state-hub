@@ -212,23 +212,18 @@ const PENCIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 // A card's head as a Tyrant column's: the name in spaced caps, its action at the right.
 const head = (name: string, action = '') => `<h2 class="ts-colhead"><span>${name}</span>${action}</h2>`;
 
-// A buff day announced (her, 23 Dec): the timeline's card as she approved it, with its date and dot, its President's
-// skills (the state buffs, all State Chiefs, 24 hours) and the title appointed; the cards side by side at the top, each
-// over its day's list (her, 23 Dec: "here they are, side by side at the top").
+// A buff day's state buffs announced (her, 23 Dec: "the buffs should be 2 cards at the top"): the President's skills used
+// that day, all State Chiefs for 24 hours, with the day's date in the card's head. Side by side there is no timeline, so
+// no line, dot or date beside the card; the title and who applied belong to the day's list, so they are said there once.
 function buffCard(section: Section, prepStart: number, today: number): string {
   const day = section.dayNumber(prepStart);
   const date = dateOf(day);
-  const title = section.titles[0];
   const skills = section.buffs.map(buff => SKILL[buff.id]).map(skill => `<div class="sp-skill"><img src="${ITEM(skill.picture)}" alt="">` +
     `<span><b>${skill.name}</b><i><em>${skill.value}</em> ${skill.speed}</i></span></div>`).join('');
-  const boosts = TITLE_BUFFS[title].filter(([name]) => name === 'Capacity' || section.has(name.toLowerCase() as Buff));
-  const confirmed = Object.keys(prep.confirmed).filter(key => key.startsWith(section.key + '|')).length;
-  return `<div class="ts-line sp-buff-line"><section class="ts-phase${day === today ? ' ts-now' : ''}"><div class="ts-when">${WEEKDAYS[date.getUTCDay()]} ${date.getUTCDate()}<br>${MONTHS[date.getUTCMonth()]}</div>` +
-    `<h3>${section.name}<span>24 h</span></h3><div class="sp-skills">${skills}</div>` +
-    `<div class="sp-skill sp-title-line"><img src="${ITEM(TITLE_PICTURE[title])}" alt=""><span><b>${TITLE_NAME[title]}</b>` +
-    `<i>${boosts.map(([name, value]) => `<em>${value}</em> ${name}`).join(' · ')}</i></span></div>` +
-    (section.has('training') ? `<div class="ts-sub">Vice President <b>+10%</b> Training for the overflow.</div>` : '') +
-    `<div class="ts-sub"><b>${section.applicants().length}</b> applied · <b>${confirmed}</b> confirmed</div></section></div>`;
+  // Drawn as the page's other cards (glass, the same head), lit while its day is on.
+  return `<section class="sp-card glass sp-buff${day === today ? ' now' : ''}">` +
+    head(section.name, `<span class="sp-count-line">${WEEKDAYS[date.getUTCDay()]} ${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]} · 24 h</span>`) +
+    `<div class="sp-skills">${skills}</div></section>`;
 }
 
 // The player's application, her form's layout (her, 23 Dec: "Everything was grouped together. The images for things were
@@ -307,7 +302,9 @@ function listCard(section: Section, admin: boolean): string {
     }
     rows += '</div>';
   }
-  return `<div class="sp-title">${step('left')}<div class="sp-title-mid"><img class="sp-title-pic" src="${ITEM(TITLE_PICTURE[title])}" alt=""><div><b>${TITLE_NAME[title]}</b>` +
+  const confirmed = Object.keys(prep.confirmed).filter(one => one.startsWith(section.key + '|')).length;
+  return head(DAY_NAME[section.day], `<span class="sp-count-line"><b>${section.applicants().length}</b> applied · <b>${confirmed}</b> confirmed</span>`) +
+    `<div class="sp-title">${step('left')}<div class="sp-title-mid"><img class="sp-title-pic" src="${ITEM(TITLE_PICTURE[title])}" alt=""><div><b>${TITLE_NAME[title]}</b>` +
     `<span>${TITLE_BUFFS[title].map(([name, value]) => `${name} <em>${value}</em>`).join('<i>·</i>')}</span></div></div>${step('right')}</div>` +
     `<div class="sp-spots">${rows}</div>`;
 }
