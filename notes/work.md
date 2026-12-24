@@ -539,3 +539,12 @@ and Alliance requests as three cards on one page.
     Games, quackulator.com as the closest example); phone after the computer; alts cannot apply yet.
   - Never move what is established without her okay; show a picture (and one with the columns) of every change; ask before
     building anything she did not ask for.
+- 24 Dec 05:45, SvS Preparation rebuilt in a new chat (branch prep-page, on the preview; replaces prep-work, which stays as it was).
+  Her words: "easy to access, easy to change, easy to check"; not only applying: when the buffs are, what they have, a calculator, the free
+  times. Left (columns 1-4): the character (main, alt, farm), what it has per buff day with the points live, planned upgrades (what can be
+  finished, what is missing). Right (5-16): the whole day in columns (2 lists x 3, 3 lists x 2, 4 lists x 1, scrolling). Apply with or
+  without data, Undo, Cancel, Move to another character (the data too, if wanted; a confirmation goes with it). R4s: a time opens to who
+  applied, the best first. Made-up players and nothing saved: her, no database until the page is right.
+  Code: src/ui/svs-prep.ts (page), svs-prep-plan.ts (calculator), svs-prep-book.ts (what is kept), src/data/prep-costs.ts (costs, sources).
+  Costs: buildings and research from guides, not checked in the game; training times match her screenshots of 23 Dec 18:07-18:15 (Drive).
+  No T12 research levels yet. She has building and research cost screenshots in the old chat, not saved anywhere.

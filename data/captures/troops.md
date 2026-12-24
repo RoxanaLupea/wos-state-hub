@@ -57,3 +57,11 @@ boost the power of your Troops."
   FC8 violet stars, FC9 and FC10 gold stars.
 - All ten badges are saved in public/images/troops/ as fc1.png to fc10.png, cut from
   this screenshot (they replace the older fc8 to fc10 copies).
+
+## Training times and costs (her camp screenshots, 23 Dec 2026 18:07-18:15, Drive; training speed 296.20%)
+
+- Original seconds a troop, T1 to T12, the same for infantry and lancers: 12, 17, 24, 32, 44, 60, 83, 113, 131, 152, 180, 215.
+- Time = original / (1 + training speed); a promotion takes the difference between the two tiers: 196 T12 2:57:16, 196 T11 to T12 28:51.
+- WOS Nerds' costs match up to T10. T11 costs less on her account (infantry 40%, lancers 30%: a discount, probably research).
+  WOS Nerds' T12 costs are a copy of T11, not to be used.
+- Mobilize's +30% adds to the player's speed like the title's (WoSTools and WOS Nerds agree; not checked in the game).
