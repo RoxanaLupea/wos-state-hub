@@ -415,7 +415,16 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   Research may share a day, Training stays on Thursday.
 - Titles: Vice President for Construction and Research; Minister of Education for Training, Vice President for the overflow.
   Her pictures: public/images/titles, public/images/president-skills.
-- Points: Construction speedup minutes x 30 + FC x 2,000 + RFC x 30,000; Research speedup minutes x 30 + FCS x 1,000 +
-  RFC (Exalted) x 30,000, Refined counted each use. Training: troops x points per tier (T10 60, T11 75, T12 94), a troop's
+- Points: speedup minutes x 30 + FC x 2,000 + RFC x 30,000 + FCS x 1,000, each item counted once; no Normal / Helios /
+  Exalted (her, 24 Dec 03:28: "It's only about how many of those items they use"). Training: troops x points per tier (T10 60, T11 75, T12 94), a troop's
   time = original / (1 + training speed + title buff), promotions first up to the troops to promote; exact, only the total
-  rounded. Open: whether Mobilize's +30% adds to the training speed players enter.
+  rounded; the promotions' points shown on their own (her, 24 Dec 03:33). Open: whether Mobilize's +30% adds to the
+  training speed players enter.
+- Her decisions of 24 Dec 03:28-03:40: the banner "State buffs" at the left, the days centred, each day once with its
+  buffs. Players apply without filling anything in; their application follows what they type, and opens under the spot
+  they applied for. No steps, no Taking part switch: everything at once, speeds on one line, items on the next, "days"
+  inside the box. One way to place: R4s open a spot and confirm; Add appointment (player search, title, day when the
+  title has two, time) is for anyone who did not apply. After a spot is confirmed, R4s still see how many applied when
+  more than one, faint. Every list header three lines, the title picture as tall as them. Lists on 4 columns, on 3 only
+  with four lists. Each buff day its colour from its skill picture, shared by its card and lists. The computer first;
+  the phone follows.
