@@ -61,6 +61,9 @@ We are partners. She describes; Claude builds, carefully, and helps her move for
 - Her screenshots: the screenshots branch (`git fetch --depth=1 origin screenshots:screenshots`, then
   `git worktree add /home/claude/wos-screenshots screenshots`), from several accounts; results are saved only when she
   says whose they are. Read them with tesseract and tools/items/match-items.py.
+- Renders: every picture Claude makes of a change is sent to her in the chat as soon as it is made, before the preview
+  build finishes (her, 24 Dec 02:43: "if you're making them anyway, just fucking send them so I can look at them before I
+  have to wait for the build to finish").
 - Pictures: Claude does not cut pictures from the game; ask her for each by name. Her clean pictures go into the repo
   in the same chat (tools/images/cut-on-white.py once; listed on notes/crops.md).
 - Connectors are off; she switches one on when it is needed. Jira: cloudId 60a08eef-fc1d-44cc-92ba-072907f5e96a,
