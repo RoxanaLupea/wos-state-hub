@@ -428,3 +428,27 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   more than one, faint. Every list header three lines, the title picture as tall as them. Lists on 4 columns, on 3 only
   with four lists. Each buff day its colour from its skill picture, shared by its card and lists. The computer first;
   the phone follows.
+
+### Preparation: her needs, checked before every picture (24 Dec 04:38)
+
+Every change is checked line by line against this list before it is shown; a line that fails is fixed or said.
+- Buff schedule: an announcement, apart from the application, no box; dead centre; "Buff schedule" at the left, bigger,
+  centred with the buffs; one thin line under; each day once, written in front of its buffs; weekday and date two pieces.
+- Settings (gear, R4s): the day of each buff (Construction and Research Monday or Tuesday, Training Thursday); Training day
+  Vice President on/off.
+- The application is her form's card per day: the day and its title, the role, the amounts in one row, Preferred Time and
+  Backup Times, comment, Clear, a save that shows it is saved. No steps. A player can skip a day. Speeds on one line, items
+  on the next; "days" inside the box; general speedups every day; Training: speed %, troops to promote, promotion points
+  on their own; no Normal/Helios/Exalted, no Training/Promotion/Both, no troop tier text.
+- Players can apply with nothing filled in; their application follows what they type; it opens under the spot they
+  applied for.
+- Lists as the game's appointments: half-hour spots, Apply on each, R4s open a spot and confirm one of those who applied.
+  Header 3 lines, same height on every list, the picture as tall as the 3 lines; the Vice President's Construction and
+  Research on Monday and Tuesday. Applicant count for R4s only, a circle at the right; once confirmed, faint, when more than
+  one. No names for players until confirmed. Lists on 4 columns, 3 only with four lists (open: "4 is too wide").
+- Add appointment (R4s), once for the page: player search, title, the day when the title has two, the time.
+- No empty space on the page (no L under short cards; no big card with nothing in it).
+- Estimates only from what a player can actually do with what he has (open: the calculator).
+- Colours: heads blue as at the start, cards at most a hint of red, rows alternating, neutral. No day colours.
+- Buttons look like buttons; readable text, not grey; no extra rows, labels or lines she did not ask for.
+- The computer first; the phone follows. Never move what is established without her okay.
