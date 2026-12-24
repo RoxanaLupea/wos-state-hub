@@ -292,3 +292,64 @@
 .sp-toast svg { width: 1.125rem; height: 1.125rem; color: #7DD69B; }
 .sp-toast button { border: none; background: none; font: inherit; font-weight: 800; color: #9BE6B3; cursor: pointer; text-decoration: underline; }
 @keyframes sp-toast { from { opacity: 0; transform: translate(-50%, 0.75rem); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* Compact application cards, designed for three buff days (her, 24 Dec): under each buff card, as wide as it. */
+.sp-mine { position: static; padding: 0.75rem 0.875rem; text-align: left; }
+.sp-mine > .ts-colhead { margin-bottom: 0.5rem; }
+.sp-steps { margin: 0 0 0.625rem; gap: 0.25rem; }
+.sp-steps li { flex-direction: row; justify-content: center; gap: 0.3125rem; padding-top: 0.375rem; border-top-width: 2px; font-size: 0.75rem; }
+.sp-steps li i { width: 1.125rem; height: 1.125rem; font-size: 0.6875rem; }
+.sp-steps li.now i { box-shadow: 0 0 0 3px color-mix(in srgb, var(--section) 25%, transparent); }
+.sp-steps li i svg { width: 0.6875rem; height: 0.6875rem; }
+.sp-step-body { display: flex; flex-direction: column; gap: 0.5rem; }
+.sp-amount { display: flex; flex-direction: column; gap: 0.1875rem; min-width: 0; }
+.sp-amount-name { font-size: 0.75rem; font-weight: 700; color: #C9D3EA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-mine .sp-row { gap: 0.4375rem; }
+.sp-mine .sp-pic-item { width: 1.75rem; height: 1.75rem; }
+.sp-mine .text-input { height: 2.125rem; padding: 0 0.5rem; font-size: 0.875rem; border-radius: 0.5rem; }
+.sp-mine .sp-addon { padding: 0 0.5rem; font-size: 0.75rem; border-radius: 0 0.5rem 0.5rem 0; }
+.sp-mine .sp-seg { border-radius: 0.5rem; }
+.sp-mine .sp-seg-btn { height: 2rem; padding: 0 0.25rem; font-size: 0.78125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-mine .sp-help { text-align: left; font-size: 0.75rem; margin: 0; }
+.sp-pts { display: flex; align-items: baseline; justify-content: space-between; padding-top: 0.5rem; border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.78125rem; font-weight: 700; color: #C9D3EA; }
+.sp-pts b { font-size: 1.0625rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+.sp-pts b.bump { animation: sp-bump .35s ease-out; }
+.sp-mine .sp-save { height: 2.375rem; margin: 0; font-size: 0.875rem; }
+.sp-mine .sp-nav { margin: 0; gap: 0.5rem; }
+.sp-mine .sp-nav .sp-save { max-width: none; flex: 1; padding: 0 0.75rem; }
+.sp-back { min-width: 0; width: 2.375rem; height: 2.375rem !important; padding: 0 !important; }
+.sp-mine .sp-tray { margin: 0; min-height: 2.5rem; padding: 0.375rem; gap: 0.3125rem; }
+.sp-mine .sp-chip { padding: 0.25rem 0.4375rem; font-size: 0.78125rem; }
+.sp-mine .sp-values { justify-content: flex-start; gap: 0.25rem 0.75rem; margin: 0; }
+.sp-mine .sp-value-pic { width: 1.375rem; height: 1.375rem; }
+.sp-mine .sp-value b { font-size: 0.875rem; }
+.sp-mine .sp-values em { font-style: normal; font-size: 0.8125rem; color: #C9D3EA; }
+.sp-mine .sp-type { margin: 0; text-align: left; font-size: 0.8125rem; }
+.sp-mine .sp-comment { height: 2.125rem; }
+.sp-mine .sp-state { margin: 0; padding: 0.625rem 0.75rem; }
+.sp-mine .sp-state b { font-size: 1.0625rem; }
+.sp-mine .sp-state.conf b { font-size: 1.125rem; }
+.sp-mine .sp-state.conf > svg { width: 1.5rem; height: 1.5rem; }
+.sp-mine .sp-ranks { margin-top: 0.5rem; grid-template-columns: 1fr; gap: 0.25rem; }
+.sp-mine .sp-ranks div { padding: 0.375rem 0.625rem; }
+.sp-mine .sp-wide { height: 2.125rem; margin-top: 0.5rem; }
+@media (min-width: 1000px) {
+  /* The application cards in one row under the buff cards, each under its own, the same width. */
+  .sp-forms { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: start; gap: var(--sp-buff-gap); overflow-y: auto; }
+}
+
+/* Three buff days: narrower cards. The steps name only the one now; the choices take the width their words need; the list
+   header puts the day under the title. */
+.sp-mine .sp-seg { display: flex; }
+.sp-mine .sp-seg-btn { flex: 1 1 auto; overflow: visible; text-overflow: clip; }
+.sp-page.lists-3 .sp-steps li:not(.now) span { display: none; }
+.sp-page.lists-3 .sp-mine .sp-seg-btn { padding: 0 0.3125rem; font-size: 0.75rem; }
+@media (min-width: 1000px) {
+  .sp-page.lists-3 .sp-head { grid-template-columns: 2.75rem minmax(0, 1fr); row-gap: 0.375rem; }
+  .sp-page.lists-3 .sp-head-pic { width: 2.75rem; height: 2.75rem; }
+  .sp-page.lists-3 .sp-head-day { grid-column: 2; align-items: flex-start; text-align: left; }
+  .sp-page.lists-3 .sp-head.steps { grid-template-columns: 1.5rem 2.75rem minmax(0, 1fr) 1.5rem; }
+  .sp-page.lists-3 .sp-head.steps .sp-head-day { grid-column: 3; grid-row: 2; }
+  .sp-page.lists-3 .sp-head.steps .sp-title-step:last-child { grid-column: 4; grid-row: 1; }
+}
