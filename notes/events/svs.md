@@ -436,8 +436,9 @@ Every change is checked line by line against this list before it is shown; a lin
   centred with the buffs; one thin line under; each day once, written in front of its buffs; weekday and date two pieces.
 - Settings (gear, R4s): the day of each buff (Construction and Research Monday or Tuesday, Training Thursday); Training day
   Vice President on/off.
-- The application is her form's card per day: the day and its title, the role, the amounts in one row, Preferred Time and
-  Backup Times, comment, Clear, a save that shows it is saved. No steps. A player can skip a day. Speeds on one line, items
+- The application card per day keeps what she asked after the form (04:40: "If you're just gonna copy the form I already
+  had and ignore everything I said after that, how is it gonna be helpful"): times are picked with Apply on the lists, not
+  in the card. Missing from her form, open: the title it is for, seeing that it is saved. No steps. A player can skip a day. Speeds on one line, items
   on the next; "days" inside the box; general speedups every day; Training: speed %, troops to promote, promotion points
   on their own; no Normal/Helios/Exalted, no Training/Promotion/Both, no troop tier text.
 - Players can apply with nothing filled in; their application follows what they type; it opens under the spot they
