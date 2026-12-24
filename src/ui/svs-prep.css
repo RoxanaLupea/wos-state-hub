@@ -5,7 +5,7 @@
    player's own. */
 .sp-page { --sp-gap: 0.75rem; --sp-green: #7DD69B; --sp-head-line: 1.0625rem;
   display: flex; flex-direction: column; gap: var(--sp-gap); padding-bottom: 1.5rem; }
-.sp-card { --section: var(--day, var(--ours)); background: var(--glass); border: 1px solid color-mix(in srgb, var(--section) 40%, var(--glass-border));
+.sp-card { --section: var(--day, var(--ours)); background: var(--glass); border: 1px solid var(--glass-border);
   border-radius: var(--radius); box-shadow: var(--glass-shadow); padding: 0 0.875rem 0.75rem; min-height: 0; display: none; }
 .sp-card.shown { display: block; }
 
@@ -23,11 +23,10 @@
 .sp-btn svg { width: 0.875rem; height: 0.875rem; }
 .sp-btn.on { border-color: #4FC37A; background: #3E9E63; color: #fff; }
 
-/* The heads of the cards, the same on the application and on the lists: a band in the day's colour across the card's
-   top. */
+/* The heads of the cards, the same on the application and on the lists: on the card's own tinted background, a line in the
+   day's colour under them. */
 .sp-mine-head, .sp-head { display: grid; align-items: center; box-sizing: border-box; margin: 0 -0.875rem 0.5rem; padding: 0.5rem 0.875rem;
-  border-radius: var(--radius) var(--radius) 0 0; background: color-mix(in srgb, var(--section) 27%, #131a2b);
-  border-bottom: 1px solid color-mix(in srgb, var(--section) 45%, transparent); }
+  border-bottom: 1px solid color-mix(in srgb, var(--section) 50%, transparent); }
 
 /* The state buffs announced: one band across the top in the President's gold (an announcement, not part of the
    application): "State buffs" at the left; the days centred in the rest, the same space between them; each day its
@@ -38,8 +37,10 @@
 .sp-ann-title { display: flex; flex-direction: column; }
 .sp-ann-title b { font-size: 0.9375rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #F2C86A; white-space: nowrap; }
 .sp-ann-title span { font-size: 0.75rem; font-weight: 600; color: #E9DFC6; white-space: nowrap; }
-.sp-ann-days { display: flex; justify-content: center; align-items: flex-start; gap: 0.75rem 4.5rem; flex-wrap: wrap; }
-.sp-ann-day { --section: var(--day); display: flex; flex-direction: column; gap: 0.3125rem; }
+.sp-ann-days { display: flex; justify-content: center; align-items: center; gap: 0.75rem 4.5rem; flex-wrap: wrap; }
+.sp-ann-day { --section: var(--day); display: flex; align-items: center; gap: 1.125rem; }
+.sp-ann-day > .sp-date { flex-direction: column; align-items: flex-start; gap: 0; }
+.sp-ann-day .sp-daymonth { font-size: 1.0625rem; }
 .sp-ann-skills { display: flex; gap: 1.75rem; }
 .sp-ann-skill { display: flex; align-items: center; gap: 0.5rem; }
 .sp-ann-skill img { width: 2.25rem; height: 2.25rem; object-fit: contain; flex: none; }
@@ -78,7 +79,7 @@
 
 /* A list's header, three lines and the same height on every list: the title's picture as tall as the three lines; the
    title and its buffs; at the right the weekday, the date and how many are confirmed. Stays on top while the spots scroll. */
-.sp-head { position: sticky; top: 0; z-index: 2; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 0.5rem; }
+.sp-head { flex: none; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 0.5rem; }
 .sp-head-pic { width: calc(var(--sp-head-line) * 3); height: calc(var(--sp-head-line) * 3); object-fit: contain; }
 .sp-head-title, .sp-head-day { display: grid; grid-template-rows: repeat(3, var(--sp-head-line)); align-items: center; min-width: 0; }
 .sp-head-title b { font-size: 0.8125rem; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -186,6 +187,9 @@
   .sp-page.lists-4 { --sp-list-w: calc(var(--column) * 3 + var(--gutter) * 2); grid-template-columns: minmax(0, 1fr) repeat(4, var(--sp-list-w)); }
   .sp-announce { grid-column: 1 / -1; }
   .sp-card, .sp-card.shown { display: block; height: 100%; overflow-y: auto; scrollbar-width: thin; }
+  /* A list keeps its header and scrolls its spots under it, on the card's tinted background. */
+  .sp-day-card, .sp-day-card.shown { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
+  .sp-day-card .sp-spots { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; margin: 0 -0.875rem; padding: 0 0.875rem 0.75rem; }
   .sp-forms { min-height: 0; overflow-y: auto; scrollbar-width: thin; display: flex; flex-direction: column; gap: var(--gutter); }
   .sp-page.lists-2 .sp-forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .sp-forms > .sp-card { flex: none; height: auto; overflow: visible; }

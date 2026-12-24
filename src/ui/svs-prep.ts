@@ -12,6 +12,7 @@ import { escapeForPage } from './escape.ts';
 import { GEAR } from './shell.ts';
 import { ADD_ICON } from './invite-row.ts';
 import { imageUrl } from './event-icon.ts';
+import { tintedPanelStyle } from './next-up.ts';
 import { forgetPlayerSearch, playerSearchChoice, playerSearchField } from './player-search.ts';
 
 const ITEM = (name: string) => imageUrl(name.includes('/') ? name : 'items/' + name);
@@ -26,12 +27,14 @@ const TITLE_NAME: Record<Title, string> = { vp: 'Vice President', moe: 'Minister
 // Her title pictures (23 Dec).
 const TITLE_PICTURE: Record<Title, string> = { vp: 'titles/vice-president', moe: 'titles/minister-of-education' };
 // The buffs are the President's skills, for all State Chiefs for 24 hours (her screenshot of President Skills, 23 Dec).
-// Each has the colour of its picture (her, 24 Dec 03:39: "use like mercantilism, research advancement, and mobilize logos
-// to come up with a color scheme"): Mercantilism's copper, Research Advancement's teal, Mobilize's gold.
-const SKILL: Record<Buff, { name: string; value: string; speed: string; picture: string; colour: string }> = {
-  construction: { name: 'Mercantilism', value: '+10%', speed: 'Construction speed', picture: 'president-skills/mercantilism', colour: '#EE7A3C' },
-  research: { name: 'Research Advancement', value: '+10%', speed: 'Research speed', picture: 'president-skills/research-advancement', colour: '#4FB0D0' },
-  training: { name: 'Mobilize', value: '+30%', speed: 'Training speed', picture: 'president-skills/mobilize', colour: '#EAC84E' }
+// Each has the two colours of its picture (her, 24 Dec 03:39: "use like mercantilism, research advancement, and mobilize
+// logos to come up with a color scheme"), taken from the pictures: they tint its day's cards as the event panels are tinted
+// (tintedPanelStyle, her 25 Nov), the first from the top left, the second from the bottom right; the accent, the first made
+// bright enough to read, is in the lines, the buttons and the weekday.
+const SKILL: Record<Buff, { name: string; value: string; speed: string; picture: string; colour: string; colourEnd: string; accent: string }> = {
+  construction: { name: 'Mercantilism', value: '+10%', speed: 'Construction speed', picture: 'president-skills/mercantilism', colour: '#BA5D27', colourEnd: '#9F421A', accent: '#E8894A' },
+  research: { name: 'Research Advancement', value: '+10%', speed: 'Research speed', picture: 'president-skills/research-advancement', colour: '#3C90AA', colourEnd: '#8D6334', accent: '#5CB8D6' },
+  training: { name: 'Mobilize', value: '+30%', speed: 'Training speed', picture: 'president-skills/mobilize', colour: '#F2CE7A', colourEnd: '#99582C', accent: '#F2CE7A' }
 };
 const TITLE_BUFFS: Record<Title, [string, string][]> = {
   vp: [['Construction', '+10%'], ['Research', '+10%'], ['Training', '+10%']],
@@ -124,8 +127,8 @@ class Section {
   get key(): string { return this.buffs.map(buff => buff.id).join('-'); }
   get name(): string { return this.buffs.map(buff => buff.name).join(' & '); }
   has(buff: Buff): boolean { return this.buffs.some(one => one.id === buff); }
-  // The day's colour: its first buff's.
-  get colour(): string { return SKILL[this.buffs[0].id].colour; }
+  // The day's colours: its first buff's.
+  get skill() { return SKILL[this.buffs[0].id]; }
   // Training has the Minister of Education, and the Vice President too only when the R4s turn him on in the settings
   // (her, 24 Dec: "it's gonna be an option in settings ... vice president for training day"); the other buffs have the
   // Vice President.
@@ -236,17 +239,20 @@ const dateText = (day: number) => { const date = dateOf(day);
 // research day, his Training on Thursday; the Minister of Education's Training and Capacity.
 const titleBuffs = (title: Title, section: Section) =>
   TITLE_BUFFS[title].filter(([name]) => name === 'Capacity' || section.has(name.toLowerCase() as Buff));
-const dayStyle = (section: Section) => `--day:${section.colour}`;
+// A day's card: tinted with its skill's two colours as the event panels are, its accent for the lines and buttons.
+const dayStyle = (section: Section) => `--day:${section.skill.accent};` + tintedPanelStyle(section.skill.colour, section.skill.colourEnd);
+const dayAccent = (section: Section) => `--day:${section.skill.accent}`;
 
 // The state buffs announced (her, 24 Dec: "That's an announcement ... They have to look different"): one band across the
-// top, "State buffs" at the left; the days centred in the rest with the same space between them, each day once with its
-// skills (her, 24 Dec 03:28: "one day with 2 buffs and another day with 1 buff"). The weekday in the day's colour.
+// top, "State buffs" at the left; the days centred in the rest with the same space between them, each day once, written in
+// front of its skills (her, 24 Dec 03:28: "one day with 2 buffs and another day with 1 buff"; 03:55: the date stays in
+// front, the band no taller than it needs). The weekday in the day's colour.
 function announcement(prepStart: number, today: number): string {
   const days = sections().map(section => {
     const day = section.dayNumber(prepStart);
     const skills = section.buffs.map(buff => { const skill = SKILL[buff.id];
       return `<div class="sp-ann-skill"><img src="${ITEM(skill.picture)}" alt=""><span><b>${skill.name}</b><i><em>${skill.value}</em> ${skill.speed}</i></span></div>`; }).join('');
-    return `<div class="sp-ann-day${day === today ? ' now' : ''}" style="${dayStyle(section)}">${dateText(day)}<div class="sp-ann-skills">${skills}</div></div>`;
+    return `<div class="sp-ann-day${day === today ? ' now' : ''}" style="${dayAccent(section)}">${dateText(day)}<div class="sp-ann-skills">${skills}</div></div>`;
   }).join('');
   return `<section class="sp-announce" aria-label="State buffs"><div class="sp-ann-title"><b>State buffs</b><span>All State Chiefs · 24 h</span></div>` +
     `<div class="sp-ann-days">${days}</div></section>`;
