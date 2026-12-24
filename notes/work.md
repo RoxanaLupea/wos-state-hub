@@ -539,12 +539,24 @@ and Alliance requests as three cards on one page.
     Games, quackulator.com as the closest example); phone after the computer; alts cannot apply yet.
   - Never move what is established without her okay; show a picture (and one with the columns) of every change; ask before
     building anything she did not ask for.
-- 24 Dec 05:45, SvS Preparation rebuilt in a new chat (branch prep-page, on the preview; replaces prep-work, which stays as it was).
-  Her words: "easy to access, easy to change, easy to check"; not only applying: when the buffs are, what they have, a calculator, the free
-  times. Left (columns 1-4): the character (main, alt, farm), what it has per buff day with the points live, planned upgrades (what can be
-  finished, what is missing). Right (5-16): the whole day in columns (2 lists x 3, 3 lists x 2, 4 lists x 1, scrolling). Apply with or
-  without data, Undo, Cancel, Move to another character (the data too, if wanted; a confirmation goes with it). R4s: a time opens to who
-  applied, the best first. Made-up players and nothing saved: her, no database until the page is right.
-  Code: src/ui/svs-prep.ts (page), svs-prep-plan.ts (calculator), svs-prep-book.ts (what is kept), src/data/prep-costs.ts (costs, sources).
+- 24 Dec 13:40, SvS Preparation (preview, 836dc3d2): the page she steered sketch by sketch from 06:55 to 13:20, built and saving.
+  My 05:37 rebuild (prep-page, pushed without her yes) was rejected and is replaced; branch prep-work stays as it was.
+  Left, five columns: a card per buff (Construction, Research, Training, apart even on one day). The card is what the player has:
+  boxes with the picture inside; general speedups and Refined typed once in Construction, the next cards say what is left (dashed).
+  Under it "Calculator", closed until pressed: speed, rows (building or research from a level to as far as it goes, green; Promote
+  T11 to T12 so many troops; Train, how many the speedups left allow), Add building / research / troops, a cross per row.
+  Estimated points at the card's bottom. Not calculated: only the items count (her), Training shows its days of speedups (her 13:20).
+  Right: the lists share the other columns. Head: both sides and the picture the same height, the weekday as big as the title's name.
+  A row: the time, who has it (tick), who applied with their estimate (as many as fit, "+2 more"), Apply. Everyone opens a row and sees
+  who applied; only admins have Confirm (a tap on Confirmed takes it back, Undo in the toast). His own: Applied / Confirmed, a tap asks
+  before withdrawing or cancelling. Add appointment and the gear as before.
+  Code: src/ui/svs-prep.ts (page; BuffKind > UpgradeKind > Construction/Research, Training; Section), svs-prep-plan.ts (calculator:
+  Work > UpgradeWork, TrainingWork; outcomes()), src/data/prep-costs.ts (costs, sources), src/data/svs-prep.ts (saving).
+  Database: supabase/svs-prep.sql (three tables). NOT RUN YET at 13:40: Supabase asked her to confirm and got no answer; she has said
+  yes to the tables. Until it runs nothing saves on the preview.
+  Waits on her: the confirmation for the tables; then the test in her Chrome (apply, confirm, withdraw, unconfirm, calculators).
+  Not done, hers to say when: notifications (confirmed -> the player; a confirmed player cancels -> the admins), the phone ("no phone
+  renders until we have it set up"), the picker for buildings and research with game pictures (she would have to send them), normal
+  and Exalted research in the calculator (Exalted: no level costs found), which character applies (now the main account), comments
+  (saved column kept, no box on the page).
   Costs: buildings and research from guides, not checked in the game; training times match her screenshots of 23 Dec 18:07-18:15 (Drive).
-  No T12 research levels yet. She has building and research cost screenshots in the old chat, not saved anywhere.

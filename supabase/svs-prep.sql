@@ -1,0 +1,78 @@
+-- SvS Preparation's title appointments (Roxanne, 23-24 Dec 2026; src/ui/svs-prep.ts). Per preparation week (its
+-- Monday): the R4s' settings (the day of each buff, the Vice President on Training day), each account's application
+-- (what it has, its calculator's plans, its comments, the spots it applied for per list) and the confirmed spots.
+-- A list is a day and a title: 'mon|vp', 'tue|vp', 'thu|moe', 'thu|vp'. A spot is a half hour of the day, 0 to 47 (UTC).
+-- Everyone signed in reads everything; a player changes only his own accounts' applications; admins change the settings
+-- and the confirmed spots, and can change any application; a player can give up his own confirmed spot (her, 24 Dec:
+-- "They can cancel by themselves after they were confirmed").
+
+create table if not exists svs_prep_settings (
+  prep_date         date primary key,                       -- the preparation's Monday
+  construction_day  text not null default 'mon' check (construction_day in ('mon', 'tue')),
+  research_day      text not null default 'mon' check (research_day in ('mon', 'tue')),
+  vp_training       boolean not null default false,
+  updated_by        uuid default auth.uid() references accounts (id) on delete set null,
+  updated_at        timestamptz not null default now()
+);
+
+create table if not exists svs_prep_applications (
+  id            bigint generated always as identity primary key,
+  prep_date     date not null,
+  player_id     text not null,                              -- the in-game ID applying
+  player_name   text not null default '',
+  alliance_tag  text not null default '',
+  account_id    uuid not null default auth.uid() references accounts (id) on delete cascade,
+  amounts       jsonb not null default '{}'::jsonb,         -- days of speedups, items, training speed, troops to promote
+  plans         jsonb not null default '{}'::jsonb,         -- the calculator: per buff, whether it is open and its rows
+  comments      jsonb not null default '{}'::jsonb,         -- per day: 'mon', 'tue', 'thu'
+  spots         jsonb not null default '{}'::jsonb,         -- per list: { "mon|vp": [24, 25] }
+  updated_at    timestamptz not null default now(),
+  unique (prep_date, player_id)
+);
+
+create table if not exists svs_prep_confirmed (
+  prep_date     date not null,
+  list          text not null check (list in ('mon|vp', 'tue|vp', 'thu|moe', 'thu|vp')),
+  spot          integer not null check (spot between 0 and 47),
+  player_id     text not null,
+  player_name   text not null default '',
+  alliance_tag  text not null default '',
+  confirmed_by  uuid default auth.uid() references accounts (id) on delete set null,
+  confirmed_at  timestamptz not null default now(),
+  primary key (prep_date, list, spot)
+);
+
+alter table svs_prep_settings enable row level security;
+alter table svs_prep_applications enable row level security;
+alter table svs_prep_confirmed enable row level security;
+
+drop policy if exists "signed in read" on svs_prep_settings;
+create policy "signed in read" on svs_prep_settings for select to authenticated using (true);
+drop policy if exists "admins write" on svs_prep_settings;
+create policy "admins write" on svs_prep_settings for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "signed in read" on svs_prep_applications;
+create policy "signed in read" on svs_prep_applications for select to authenticated using (true);
+drop policy if exists "players apply for their accounts" on svs_prep_applications;
+create policy "players apply for their accounts" on svs_prep_applications for insert to authenticated
+  with check (public.is_admin() or public.owns_game_account(player_id));
+drop policy if exists "players change their applications" on svs_prep_applications;
+create policy "players change their applications" on svs_prep_applications for update to authenticated
+  using (public.is_admin() or public.owns_game_account(player_id)) with check (public.is_admin() or public.owns_game_account(player_id));
+drop policy if exists "players take back their applications" on svs_prep_applications;
+create policy "players take back their applications" on svs_prep_applications for delete to authenticated
+  using (public.is_admin() or public.owns_game_account(player_id));
+
+drop policy if exists "signed in read" on svs_prep_confirmed;
+create policy "signed in read" on svs_prep_confirmed for select to authenticated using (true);
+drop policy if exists "admins confirm" on svs_prep_confirmed;
+create policy "admins confirm" on svs_prep_confirmed for all to authenticated using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "players give up their spots" on svs_prep_confirmed;
+create policy "players give up their spots" on svs_prep_confirmed for delete to authenticated using (public.owns_game_account(player_id));
+
+create or replace function public.svs_prep_touch() returns trigger language plpgsql as $$
+begin new.updated_at := now(); return new; end $$;
+drop trigger if exists svs_prep_applications_touch on svs_prep_applications;
+create trigger svs_prep_applications_touch before update on svs_prep_applications for each row execute function public.svs_prep_touch();
+drop trigger if exists svs_prep_settings_touch on svs_prep_settings;
+create trigger svs_prep_settings_touch before update on svs_prep_settings for each row execute function public.svs_prep_touch();
