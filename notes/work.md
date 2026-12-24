@@ -569,6 +569,13 @@ and Alliance requests as three cards on one page.
   The points are the ones already captured (data/captures/wostools-daily-brief.json, "svs"): speedups 30 a minute for construction,
   research and training on days 1, 2 and 5; Shards 1,000; Refined 30,000 for buildings and for research; troops per tier on day 4.
   No points there for research power, so the general research scores its speedups only.
+  24 Dec 22:24-22:52, her on the preview (abc8dd89): the estimate sits inside the open calculator, on the Add button's line, 18px
+  (was 24, outside); names and pictures come from the state's rosters by in-game ID (the accounts table has no name: she saw her
+  ID); for admins the one who has the spot has Remove, not a second Confirmed, with Undo in the toast; the lists follow what the
+  player types (his estimate live, the rest when he leaves a box). Seen in her Chrome after a reload: her saved amounts came back,
+  her row shows her name, picture and 3.3M. So saving works on the preview.
+  Shown as a sketch only, waits for her word: the times in two columns per list when there are two lists; the dashed "left" boxes
+  drawn as normal boxes.
   Still missing: notifications (need a table: described to her, waits for her yes); farms applying (she: "they can apply because I
   say so"; the site's switcher has no farms: asked her whether it should list them, the other pages treating a farm as its main);
   game pictures for the picker (she would send them); Helios Healing / First Aid / Training (outof.games rounds their last two levels).
