@@ -51,7 +51,7 @@
 
 /* What the player has, a card per buff: its name; a line of boxes, the item's picture inside each at the left, the
    number, the unit after it (what the buffs before left is said in a dashed box, not typed); then its calculator, closed
-   until he opens it, and its estimate at the right. */
+   until he opens it, and its estimate at the right: beside the button, or inside the open calculator on the line of its Add button. */
 .sp-buff { padding: 0.75rem 0.875rem; }
 .sp-buff-name { display: block; margin-bottom: 0.5rem; font-size: 1.0625rem; font-weight: 800; color: #fff; }
 .sp-have { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
@@ -79,9 +79,10 @@
 .sp-comment:focus { border-color: var(--section); background: rgba(255, 255, 255, 0.14); }
 .sp-pick optgroup { background: #18223a; color: #DCE3F2; font-weight: 700; }
 .sp-card-foot { display: flex; align-items: center; gap: 0.75rem; min-height: 2rem; margin-top: 0.5rem; }
-.sp-estimate { margin-left: auto; display: flex; align-items: baseline; gap: 0.625rem; }
-.sp-estimate span { font-size: 0.9375rem; font-weight: 700; color: #fff; }
-.sp-estimate b { font-size: 1.5rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+.sp-estimate { margin-left: auto; display: flex; align-items: baseline; gap: 0.5rem; }
+.sp-calc-foot { display: flex; align-items: center; gap: 0.75rem; }
+.sp-estimate span { font-size: 0.875rem; font-weight: 700; color: #fff; }
+.sp-estimate b { font-size: 1.125rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
 
 /* The calculator: a button while it is closed; open, a darker box inside the card, apart from what he has: its name (a tap
    closes it) and his speed, a row per upgrade or troops, the button that adds one. A row: its picks, its points in green,
@@ -124,7 +125,7 @@
 .sp-row-uses span { display: inline-flex; align-items: center; gap: 0.25rem; }
 .sp-row-uses img { width: 1.125rem; height: 1.125rem; object-fit: contain; }
 .sp-soft { color: #DCE3F2; font-weight: 600; }
-.sp-add-row { align-self: flex-start; min-width: 0; height: 2rem; padding: 0 0.75rem; gap: 0.375rem; font-size: 0.875rem; }
+.sp-add-row { min-width: 0; height: 2rem; padding: 0 0.75rem; gap: 0.375rem; font-size: 0.875rem; }
 [data-live].bump { animation: sp-bump .35s ease-out; }
 @keyframes sp-bump { 0% { transform: scale(1); } 40% { transform: scale(1.1); color: #9BE6B3; } 100% { transform: scale(1); } }
 

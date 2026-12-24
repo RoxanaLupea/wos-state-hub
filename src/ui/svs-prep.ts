@@ -88,7 +88,8 @@ function generalShareBox(key: OwnShare, a: Amounts, seconds: number): string {
 const chip = (icon: string, full: string, words: string) => `<span title="${full}"><img src="${ITEM(icon)}" alt="">${words}</span>`;
 
 // Each buff is a kind of thing with its own card: what the player has for it, a comment as on her old form, then its
-// calculator, closed until he opens it, then its estimate. The cards are built the same way; the buffs differ in their boxes and in their calculator's rows.
+// calculator, closed until he opens it, with its estimate: beside the button while it is closed, inside the calculator, as
+// its rows' total, once it is open (her, 24 Dec 22:26: "outside when they should be inside"). The cards are built the same way; the buffs differ in their boxes and in their calculator's rows.
 abstract class BuffKind {
   abstract readonly id: Buff;
   abstract readonly name: string;
@@ -118,7 +119,7 @@ abstract class BuffKind {
       ? `<div class="sp-calc"><div class="sp-calc-head">${toggle}<label class="sp-box speed" title="${this.name} speed, from Bonus Overview"><em>Speed</em>` +
         `<input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${this.name} speed" data-amount="${this.speedKey}" value="${typed(a[this.speedKey])}"><i>%</i></label></div>` +
         plan.rows.map((_, index) => outcome.rows[index] ? this.row(index, plans, outcome.rows[index]) : '').join('') +
-        `<button type="button" class="sp-btn sp-add-row" data-prep="addrow|${this.id}">${PLUS}${this.addWords}</button></div><div class="sp-card-foot">${total}</div>`
+        `<div class="sp-calc-foot"><button type="button" class="sp-btn sp-add-row" data-prep="addrow|${this.id}">${PLUS}${this.addWords}</button>${total}</div></div>`
       : `<div class="sp-card-foot">${toggle}${total}</div>`;
     return `<div class="sp-card glass sp-mine sp-buff${shown}" data-buff="${this.id}" style="order:${order}"><b class="sp-buff-name">${this.name}</b>` +
       `<div class="sp-have">${this.have(a, outcome)}</div>` +

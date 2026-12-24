@@ -196,7 +196,11 @@ export function outcomes(amounts: Amounts, plans: Plans, trainingTitle: number =
   const stock: Stock = { crystals: amounts.fireCrystals, refined: 0, shards: amounts.shards, own: 0, general: 0 };
   const calculated = (buff: BuffId) => plans[buff].open && plans[buff].rows.length > 0;
   const worked: Partial<Outcomes> = {};
+  // What a card not calculated is told is left of the general speedups: what the cards before it left, whatever a later
+  // card's plan takes afterwards (it uses none itself).
+  const told: Partial<Record<BuffId, number>> = {};
   for (const buff of [...BUFF_ORDER.filter(calculated), ...BUFF_ORDER.filter(one => !calculated(one))]) {
+    for (const before of BUFF_ORDER.slice(0, BUFF_ORDER.indexOf(buff))) if (!calculated(before) && told[before] === undefined) told[before] = general[before].left;
     stock.general = general[buff].left;
     stock.refined = refined[buff].left;
     worked[buff] = buff === 'training' ? WORKS.training.outcome(stock, amounts, plans.training, trainingTitle)
@@ -204,6 +208,7 @@ export function outcomes(amounts: Amounts, plans: Plans, trainingTitle: number =
     general[buff].left = stock.general;
     refined[buff].left = stock.refined;
   }
+  for (const buff of BUFF_ORDER) if (buff !== 'training' && told[buff] !== undefined) (worked[buff] as BuffOutcome).generalLeft = told[buff] as number;
   return worked as Outcomes;
 }
 
