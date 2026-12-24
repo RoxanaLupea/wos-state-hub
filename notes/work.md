@@ -562,8 +562,14 @@ and Alliance requests as three cards on one page.
   and tech (Infantry, Helios ...); the phone (a buff day at a time, two boxes a line, the people on their own line under the time);
   the 66 Exalted researches (outof.games, sums checked; src/data/prep-costs.ts). A calculated buff takes the Refined and the general
   speedups first; the others count what is left.
-  Still missing: notifications (need a table: described to her, waits for her yes); farms applying (the site's "account you are on"
-  has no farms: hers to say how they are picked); game pictures for the picker (she would send them); normal research (no point
-  rule known for it); Helios Healing / First Aid / Training (outof.games rounds their last two levels); whether Refined scores on
-  Research day (the calculator counts 30,000 each, as on Construction day: not checked).
+  24 Dec 22:13 "fix it": the general speedups and the Refined can be typed on every card (Research: both; Training: general). Left
+  alone the box says what the cards before left (dashed); typed, it is that card's own number and the next card follows it; emptied,
+  it goes back. Someone who only researches fills only the Research card. The research pick, in her order: Research Center (the
+  general research, by tree: Growth, Economy, Battle; WOS Nerds wos-data 6f781f6, 191 researches), Helios by troop, Exalted by troop.
+  The points are the ones already captured (data/captures/wostools-daily-brief.json, "svs"): speedups 30 a minute for construction,
+  research and training on days 1, 2 and 5; Shards 1,000; Refined 30,000 for buildings and for research; troops per tier on day 4.
+  No points there for research power, so the general research scores its speedups only.
+  Still missing: notifications (need a table: described to her, waits for her yes); farms applying (she: "they can apply because I
+  say so"; the site's switcher has no farms: asked her whether it should list them, the other pages treating a farm as its main);
+  game pictures for the picker (she would send them); Helios Healing / First Aid / Training (outof.games rounds their last two levels).
   Costs: buildings and research from guides, not checked in the game; training times match her screenshots of 23 Dec 18:07-18:15 (Drive).
