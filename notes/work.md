@@ -574,8 +574,13 @@ and Alliance requests as three cards on one page.
   ID); for admins the one who has the spot has Remove, not a second Confirmed, with Undo in the toast; the lists follow what the
   player types (his estimate live, the rest when he leaves a box). Seen in her Chrome after a reload: her saved amounts came back,
   her row shows her name, picture and 3.3M. So saving works on the preview.
-  Shown as a sketch only, waits for her word: the times in two columns per list when there are two lists; the dashed "left" boxes
-  drawn as normal boxes.
+  24 Dec 22:59 (her: "Why the fuck are not all the changes I'm talking about on the preview right now?" - what she describes is
+  built and pushed to the preview, not asked about again), on the preview (1cd7cf85): no Undo in the messages; who applies is
+  picked on the page, a line above the cards ("Applying as", only for a person with several characters of this state: main, alts,
+  farms; main.ts prepSource gives them, the page keeps the pick); two lists show their times in two columns, the people on their
+  own line under the time, an opened spot's applications above the times; the boxes that start with what is left are boxes as the
+  others, the green "left" saying where the number came from. The lists are drawn again a moment after a box is left, never
+  during a press.
   Still missing: notifications (need a table: described to her, waits for her yes); farms applying (she: "they can apply because I
   say so"; the site's switcher has no farms: asked her whether it should list them, the other pages treating a farm as its main);
   game pictures for the picker (she would send them); Helios Healing / First Aid / Training (outof.games rounds their last two levels).
