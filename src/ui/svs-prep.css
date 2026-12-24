@@ -237,12 +237,11 @@
 .sp-btn.stop { border-color: #E57373; background: #B84A4A; color: #fff; }
 @media (hover: hover) { .sp-btn.stop:hover { background: #CC5656; } }
 
-/* A toast for what just happened, with Undo where it can be taken back. */
+/* A toast for what just happened (no Undo: Remove and Confirm take a thing back; her, 24 Dec 22:54: "Then we don't need it"). */
 .sp-toast { position: fixed; left: 50%; bottom: 1.5rem; z-index: 90; transform: translateX(-50%); display: flex; align-items: center; gap: 0.625rem;
   padding: 0.75rem 1rem; border-radius: 0.75rem; background: #1e3a2a; box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, .45), inset 0 0 0 1px #4FC37A;
   font-size: 0.875rem; font-weight: 700; color: #fff; animation: sp-toast .3s ease-out; }
 .sp-toast svg { width: 1.125rem; height: 1.125rem; color: #7DD69B; }
-.sp-toast button { border: none; background: none; font: inherit; font-weight: 800; color: #9BE6B3; cursor: pointer; text-decoration: underline; }
 @keyframes sp-toast { from { opacity: 0; transform: translate(-50%, 0.75rem); } to { opacity: 1; transform: translate(-50%, 0); } }
 
 @media (min-width: 1000px) {

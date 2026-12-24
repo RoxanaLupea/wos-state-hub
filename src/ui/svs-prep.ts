@@ -280,7 +280,7 @@ const prep = {
   asking: null as null | { what: 'withdraw' | 'giveup'; key: string },
   // Add appointment (R4s): open, the title and the list picked, a word when something is missing.
   adding: { open: false, title: '' as '' | Title, list: '', missing: '' },
-  toast: null as null | { words: string; undo?: { key: string; was: Holder | null } }
+  toast: null as null | { words: string }
 };
 const ADD_SEARCH = 'sp-add-appointment';
 
@@ -591,7 +591,7 @@ export function prepPage(admin: boolean, prepStart: number, today: number, topTi
   return `<div class="sp-page lists-${lists.length}">${settingsPopup()}${askPopup()}${announcement(prepStart, today)}` +
     `<div class="sp-forms">${formsMarkup()}</div>` +
     lists.map(({ section, title, index }) => listCard(section, title, admin, index, prepStart, lists.length <= 2)).join('') +
-    (prep.toast ? `<div class="sp-toast" role="status">${TICK}<span>${prep.toast.words}</span>${prep.toast.undo ? '<button type="button" data-prep="undo">Undo</button>' : ''}</div>` : '') + `</div>`;
+    (prep.toast ? `<div class="sp-toast" role="status">${TICK}<span>${prep.toast.words}</span></div>` : '') + `</div>`;
 }
 
 // A number typed in a box, with or without its thousands.
@@ -679,7 +679,7 @@ export function prepClick(target: HTMLElement): boolean {
   const button = target.closest<HTMLElement>('[data-prep]');
   if (!button || button.tagName === 'SELECT') return false;
   const [what, ...rest] = (button.dataset.prep as string).split('|');
-  if (what !== 'undo') prep.toast = null;
+  prep.toast = null;
   if (what === 'settings') prep.settingsOpen = true;
   else if (what === 'close') prep.settingsOpen = false;
   else if (what === 'day') { prep.days[rest[0] as Buff] = rest[1] as Day; prep.opened = ''; saveSettings(); }
@@ -720,11 +720,8 @@ export function prepClick(target: HTMLElement): boolean {
     const was = prep.confirmed[key] ?? null;
     const holder = rest[3] ? holderOf(rest[3]) : null;
     saveSpot(key, holder);
-    prep.toast = holder ? { words: `${escapeForPage(holder.name)} confirmed for ${spotText(Number(rest[2]))}`, undo: { key, was } }
-      : was ? { words: `${escapeForPage(faceOf(was).name)} removed from ${spotText(Number(rest[2]))}`, undo: { key, was } } : null;
-  } else if (what === 'undo') {
-    if (prep.toast?.undo) saveSpot(prep.toast.undo.key, prep.toast.undo.was);
-    prep.toast = null;
+    prep.toast = holder ? { words: `${escapeForPage(holder.name)} confirmed for ${spotText(Number(rest[2]))}` }
+      : was ? { words: `${escapeForPage(faceOf(was).name)} removed from ${spotText(Number(rest[2]))}` } : null;
   } else if (what === 'add') {
     prep.adding = { open: !prep.adding.open, title: '', list: '', missing: '' };
     forgetPlayerSearch(ADD_SEARCH);
@@ -737,7 +734,7 @@ export function prepClick(target: HTMLElement): boolean {
     prep.adding.missing = !player ? 'Pick the player.' : !prep.adding.list ? 'Pick the title and the day.' : time === '' ? 'Pick the time.' : '';
     if (prep.adding.missing || !player) return true;
     const key = prep.adding.list + '|' + time;
-    prep.toast = { words: `${escapeForPage(player.name)} added for ${spotText(Number(time))}`, undo: { key, was: prep.confirmed[key] ?? null } };
+    prep.toast = { words: `${escapeForPage(player.name)} added for ${spotText(Number(time))}` };
     saveSpot(key, { id: player.id, name: player.name, tag: player.alliance ?? '' });
     prep.adding.open = false;
     forgetPlayerSearch(ADD_SEARCH);
