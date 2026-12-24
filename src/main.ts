@@ -1,4 +1,5 @@
-import { prepClick, prepControls, prepPage } from './ui/svs-prep.ts';
+import { prepClick, prepControls, prepPage, type PrepSource } from './ui/svs-prep.ts';
+import type { PrepApplicationRow, PrepConfirmedRow, PrepSettingsRow } from './data/svs-prep.ts';
 import './ui/tokens.css';
 import { hiveCarries, hiveMapPage, type MapCity } from './ui/hive-map.ts';
 import './ui/layout.css';
@@ -3745,7 +3746,7 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'transfers' && subPage === 'invites' ? invitesPage(invitesContext()) :
       view.openPage === 'transfers' && subPage === 'records' ? recordsPage(invitesContext()) :
       view.openPage === 'event' && subPage === 'preparation' && currentEventTypeId() === 'svs'
-        ? prepPage(isAdmin(person), prepStartDay(), todayNumber(), myTopTroopTier()) :
+        ? prepPage(isAdmin(person), prepStartDay(), todayNumber(), myTopTroopTier(), prepSource()) :
       view.openPage === 'event' && subPage === 'battle' && currentEventTypeId() === 'svs' ? svsBattleMarkup() :
       view.openPage === 'event' && subPage === 'battle-map' && currentEventTypeId() === 'svs' ? battlePageMarkup('map') :
       workingPageMarkup(view.openPage, subPage);
@@ -3862,6 +3863,27 @@ function myTopTroopTier(): number {
   const mine = (rowsOf('game_accounts') ?? []).filter(one => one.owner_id === person?.userId);
   const tiers = mine.flatMap(one => Object.values(gameReads.get(String(one.in_game_id ?? ''))?.troops ?? {}).map(troop => Number((troop as { tier?: number })?.tier) || 0));
   return tiers.length ? Math.max(...tiers) : 0;
+}
+
+// SvS Preparation's saved rows for its week, and the person's main account, which applies (supabase/svs-prep.sql).
+// After a save the tables are read again; the page draws again unless the player is typing.
+function prepSource(): PrepSource {
+  const prepDate = textFromDay(prepStartDay());
+  const main = myGameAccounts()[0];
+  const me = main?.in_game_id ? { id: String(main.in_game_id), name: String(main.in_game_name ?? main.in_game_id),
+    tag: alliances.find(one => one.id === main.alliance_id)?.tag ?? '' } : null;
+  const ofWeek = (table: string) => (rowsOf(table) ?? []).filter(row => String(row.prep_date) === prepDate);
+  return {
+    prepDate, me,
+    settings: (ofWeek('svs_prep_settings')[0] ?? null) as unknown as PrepSettingsRow | null,
+    applications: ofWeek('svs_prep_applications') as unknown as PrepApplicationRow[],
+    confirmed: ofWeek('svs_prep_confirmed') as unknown as PrepConfirmedRow[],
+    saved: () => {
+      void rereadTables('svs_prep_settings', 'svs_prep_applications', 'svs_prep_confirmed').then(() => {
+        if (!(document.activeElement instanceof HTMLElement && document.activeElement.closest('.sp-mine'))) draw();
+      });
+    }
+  };
 }
 
 // SvS Preparation's Monday: the preparation running now, or the next.

@@ -1,11 +1,10 @@
 /* SvS > Preparation (svs-prep.ts). On a computer: the state buffs in a band across the top; under it the player's
    application, a card per buff day, at the left; then a list per title, each scrolling on its own. On a phone a buff day
-   at a time, picked with the tabs, as SvS Battle's. Each buff day has its colour (--day, from its President's skill
-   picture) on its card and its lists: the head's band, the weekday, the buttons; green says what is confirmed or the
-   player's own. */
+   at a time, picked with the tabs, as SvS Battle's. Every card in SvS's colours as the event panels (eventCardStyle);
+   green says what is confirmed or the player's own. */
 .sp-page { --sp-gap: 0.75rem; --sp-green: #7DD69B; --sp-head-line: 1.0625rem;
   display: flex; flex-direction: column; gap: var(--sp-gap); padding-bottom: 1.5rem; }
-.sp-card { --section: var(--day, var(--ours)); background: var(--glass); border: 1px solid var(--glass-border);
+.sp-card { --section: var(--ours); background: var(--glass); border: 1px solid var(--glass-border);
   border-radius: var(--radius); box-shadow: var(--glass-shadow); padding: 0 0.875rem 0.75rem; min-height: 0; display: none; }
 .sp-card.shown { display: block; }
 
@@ -38,9 +37,10 @@
 .sp-ann-title b { font-size: 0.9375rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #F2C86A; white-space: nowrap; }
 .sp-ann-title span { font-size: 0.75rem; font-weight: 600; color: #E9DFC6; white-space: nowrap; }
 .sp-ann-days { display: flex; justify-content: center; align-items: center; gap: 0.75rem 4.5rem; flex-wrap: wrap; }
-.sp-ann-day { --section: var(--day); display: flex; align-items: center; gap: 1.125rem; }
+.sp-ann-day { display: flex; align-items: center; gap: 1.125rem; }
 .sp-ann-day > .sp-date { flex-direction: column; align-items: flex-start; gap: 0; }
 .sp-ann-day .sp-daymonth { font-size: 1.0625rem; }
+.sp-ann-day .sp-weekday { color: #F2C86A; }
 .sp-ann-skills { display: flex; gap: 1.75rem; }
 .sp-ann-skill { display: flex; align-items: center; gap: 0.5rem; }
 .sp-ann-skill img { width: 2.25rem; height: 2.25rem; object-fit: contain; flex: none; }
