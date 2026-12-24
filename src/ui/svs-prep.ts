@@ -250,12 +250,16 @@ const estimateText = (one: Estimate) => one.days && !one.points ? daysText(one.d
 const byEstimate = (x: Estimate, y: Estimate) => y.points - x.points || y.days - x.days;
 
 // What the page reads and saves, given by the site each time it draws: the preparation's Monday, the person's account
-// that applies (null when he has none), the rows saved, what to do after a save, and a player's name, picture and
-// alliance from the state's rosters by his in-game ID (null while they are not read or he is not in them).
-export interface PrepSource { prepDate: string; ready: boolean; me: Holder | null; settings: PrepSettingsRow | null; applications: PrepApplicationRow[];
+// that applies (null when he has none), the rows saved, what to do after a save, a player's name, picture and alliance
+// from the state's rosters by his in-game ID (null while they are not read or he is not in them), and every character of
+// the person that can apply (main, alts, farms of this state).
+export interface PrepSource { prepDate: string; ready: boolean; me: Holder | null; characters: (Holder & { kind: string })[]; settings: PrepSettingsRow | null; applications: PrepApplicationRow[];
   confirmed: PrepConfirmedRow[]; saved(): void; known(id: string): { name: string; avatar: string | null; tag: string } | null }
 let source: PrepSource | null = null;
-const myId = () => source?.me?.id ?? 'me';
+// The character that applies: the one picked on the page (her, 24 Dec 22:55: picked here, without leaving the page), or
+// the account the player is on in the site.
+const meNow = (): Holder | null => source?.characters.find(one => one.id === prep.character) ?? source?.me ?? null;
+const myId = () => meNow()?.id ?? 'me';
 // The other accounts' applications, as saved.
 function othersApplications(): Applicant[] {
   return (source?.applications ?? []).filter(row => String(row.player_id) !== myId()).map(row => ({ id: String(row.player_id),
@@ -272,6 +276,8 @@ const prep = {
   confirmed: {} as Record<string, Holder>,  // "<day>|<title>|<spot>": who holds it
   saving: 0,                       // saves on their way; until they are back the page keeps its own copy
   loadedFor: '',                   // the preparation and account the player's application was read for
+  character: '' as string,         // the character picked on the page to apply with ('' = the account he is on in the site)
+  characterOpen: false,            // its pick is open
   prepStart: 0,                    // the day number of the preparation's Monday
   topTier: 0,                      // the person's highest troop tier, 0 until read
   // The player's application: what he has, his calculators, his comments, his spots per list.
@@ -299,7 +305,7 @@ const allLists = () => sections().flatMap(section => section.titles.map(title =>
 const FULL_WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const dateOf = (day: number) => new Date(day * 86400000);
-const shortPoints = (points: number) => !Number.isFinite(points) ? '—' : points <= 0 ? '0' : points >= 1e6 ? (points / 1e6).toFixed(points >= 1e8 ? 0 : 1) + 'M' : Math.round(points / 1000) + 'K';
+const shortPoints = (points: number) => !Number.isFinite(points) ? '—' : points <= 0 ? '0' : points >= 1e6 ? (points / 1e6).toFixed(points >= 1e8 ? 0 : 1) + 'M' : points >= 1000 ? Math.round(points / 1000) + 'K' : String(Math.round(points));
 const clock = (spot: number) => String(Math.floor(spot / 2)).padStart(2, '0') + ':' + (spot % 2 ? '30' : '00');
 const spotText = (spot: number) => clock(spot) + '-' + (spot === 47 ? '24:00' : clock(spot + 1));
 const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -332,11 +338,26 @@ function announcement(prepStart: number, today: number): string {
     `<div class="sp-ann-days">${days}</div></section>`;
 }
 
-// What the player has and his calculators: a card per buff, in the order they are worked.
+// Who applies, for a person with several characters in the state (her, 24 Dec 22:55: "how are we gonna select the player?
+// And that's only for those who have multiple accounts"): one line above the cards, the character's picture and name; a tap
+// opens the list of his characters, each with what it is (main, alt, farm). Picking one stays on the page.
+function characterPick(): string {
+  const all = source?.characters ?? [];
+  const me = meNow();
+  if (all.length < 2 || !me) return '';
+  const face = faceOf(me);
+  const list = !prep.characterOpen ? '' : `<div class="sp-backdrop clear" data-prep="asclose"></div><div class="sp-as-list" role="listbox">` +
+    all.map(one => `<button type="button" role="option" class="sp-as-one${one.id === me.id ? ' on' : ''}" aria-selected="${one.id === me.id}" data-prep="as|${one.id}">` +
+      `${faceOf(one).picture}<b>${escapeForPage(faceOf(one).name)}</b><small>${escapeForPage(one.kind)}</small></button>`).join('') + `</div>`;
+  return `<div class="sp-as-wrap" style="order:0"><button type="button" class="sp-as" data-prep="asopen" aria-expanded="${prep.characterOpen}">${face.picture}` +
+    `<small>Applying as</small><b>${escapeForPage(face.name)}</b>${CHEVRON}</button>${list}</div>`;
+}
+
+// What the player has and his calculators: a card per buff, in the order they are worked; above them who applies.
 function formsMarkup(): string {
   const all = outcomes(prep.mine.amounts, prep.mine.plans);
   const list = sections();
-  return BUFF_ORDER.map(id => {
+  return characterPick() + BUFF_ORDER.map(id => {
     const section = list.find(one => one.has(id)) as Section;
     return BUFF_KINDS[id].card(prep.mine.amounts, prep.mine.plans, all, prep.mine.comments[id] ?? '', phoneShown(section), list.indexOf(section) * 3 + 1);
   }).join('');
@@ -345,7 +366,8 @@ function formsMarkup(): string {
 // Everyone who applied anywhere, the player with what is on the page now: by in-game ID.
 function applicants(): Map<string, Applicant> {
   const all = new Map(othersApplications().map(one => [one.id, one] as [string, Applicant]));
-  if (source?.me) all.set(source.me.id, { ...source.me, amounts: prep.mine.amounts, plans: prep.mine.plans, comments: prep.mine.comments, spots: prep.mine.spots });
+  const me = meNow();
+  if (me) all.set(me.id, { ...me, amounts: prep.mine.amounts, plans: prep.mine.plans, comments: prep.mine.comments, spots: prep.mine.spots });
   return all;
 }
 
@@ -398,7 +420,8 @@ function applicationLine(section: Section, one: Applicant | Holder, estimate: st
 // A list, as the game's appointments (her screenshots): the header, then the 48 half-hour spots. A row: the time; who has
 // the spot, with a tick; who applied, the best first, as many as fit, then how many more; Apply. His own application says
 // Applied, his own spot Confirmed: a tap on either asks before taking it back. A tap on a row with people opens it:
-// everyone who applied, with what they have; R4s have Confirm there. wide: the lists have room for more than one name.
+// everyone who applied, with what they have; R4s have Confirm there. wide: two lists only, each with its times in two
+// columns, the people on their own line under the time (her, 24 Dec 22:27: "Can we fit 2 columns when we're only displaying 2?").
 function listCard(section: Section, title: Title, admin: boolean, index: number, prepStart: number, wide: boolean): string {
   const listKey = section.listKey(title);
   const mine = prep.mine.spots[listKey] ?? [];
@@ -412,9 +435,11 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
   const people = new Set([...all.map(one => one.id), ...placed]);
   // As many names as the row has room for, counted in letters (on a phone they have their own line under the time); the rest is "+2 more".
   const narrow = typeof matchMedia === 'function' && matchMedia('(max-width: 999px)').matches;
-  const room = narrow ? 28 : wide ? 35 : 17;
+  const room = narrow ? 28 : wide ? 27 : 17;
   const letters = (one: Holder) => faceOf(one).name.length + words(one.id).length + 5;
   let rows = '';
+  // wide: the opened spot's applications sit above the times, as wide as the list, with the time and a cross to close.
+  let opened = '';
   for (let spot = 0; spot < 48; spot++) {
     const key = `${listKey}|${spot}`;
     const applications = ranked(spot);
@@ -441,8 +466,11 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
       `<span class="sp-time">${spotText(spot)}</span><span class="sp-who">${who}</span></button>${button}`;
     if (open) {
       const holder = confirmed && !applications.some(one => one.id === confirmed.id) ? [everyone.get(confirmed.id) ?? confirmed] : [];
-      rows += `<div class="sp-applications">` + [...holder, ...applications].map((one, place) => applicationLine(section, one, words(one.id),
-        { listKey, best: place === 0 && !holder.length && applications.length > 1, confirmKey: admin ? key : undefined, confirmed: confirmed?.id === one.id })).join('') + `</div>`;
+      const lines = [...holder, ...applications].map((one, place) => applicationLine(section, one, words(one.id),
+        { listKey, best: place === 0 && !holder.length && applications.length > 1, confirmKey: admin ? key : undefined, confirmed: confirmed?.id === one.id })).join('');
+      if (wide && !narrow) opened = `<div class="sp-opened"><div class="sp-opened-head"><b>${spotText(spot)}</b>` +
+        `<button type="button" class="sp-close" data-prep="open|${key}" aria-label="Close">×</button></div><div class="sp-applications">${lines}</div></div>`;
+      else rows += `<div class="sp-applications">${lines}</div>`;
     }
     rows += '</div>';
   }
@@ -451,11 +479,11 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
   // weekday, the date and "1 of 7 confirmed".
   const buffs = titleBuffs(title, section);
   const lines = buffs.length === 1 ? [buffs[0][0], `<em>${buffs[0][1]}</em>`] : buffs.slice(0, 2).map(([name, value]) => `${name} <em>${value}</em>`);
-  return `<div class="sp-card glass sp-day-card${phoneShown(section)}" style="${dayStyle(section)};order:${index * 3 + 2}">` +
+  return `<div class="sp-card glass sp-day-card${wide ? ' halves' : ''}${phoneShown(section)}" style="${dayStyle(section)};order:${index * 3 + 2}">` +
     `<div class="sp-head"><img class="sp-head-pic" src="${ITEM(TITLE_PICTURE[title])}" alt="">` +
     `<div class="sp-head-title"><b>${TITLE_NAME[title]}</b>${lines.map(text => `<span>${text}</span>`).join('')}</div>` +
     `<div class="sp-head-day">${dateText(section.dayNumber(prepStart))}<span class="sp-head-count"><em>${placed.length}</em> of <em>${people.size}</em> confirmed</span></div></div>` +
-    `<div class="sp-spots">${rows}</div></div>`;
+    `${opened}<div class="sp-spots">${rows}</div></div>`;
 }
 
 // The question before a player takes back his application or gives up his confirmed spot (her, 24 Dec: "make sure that is
@@ -535,8 +563,9 @@ function saving(work: Promise<void>, failWords: string): void {
     .finally(() => { prep.saving--; source?.saved(); });
 }
 function saveMine(): void {
-  if (!source?.me) return;
-  saving(savePrepApplication({ prep_date: source.prepDate, player_id: source.me.id, player_name: source.me.name, alliance_tag: source.me.tag,
+  const me = meNow();
+  if (!source || !me) return;
+  saving(savePrepApplication({ prep_date: source.prepDate, player_id: me.id, player_name: me.name, alliance_tag: me.tag,
     amounts: { ...prep.mine.amounts } as unknown as Record<string, number>, plans: JSON.parse(JSON.stringify(prep.mine.plans)) as Record<string, unknown>,
     comments: { ...prep.mine.comments }, spots: { ...prep.mine.spots } }), 'Your application was not saved');
 }
@@ -545,7 +574,7 @@ let typingTimer = 0;
 function saveMineSoon(): void {
   if (typeof window === 'undefined') return;
   window.clearTimeout(typingTimer);
-  typingTimer = window.setTimeout(saveMine, 700);
+  typingTimer = window.setTimeout(() => { typingTimer = 0; saveMine(); }, 700);
 }
 function saveSettings(): void {
   if (!source) return;
@@ -571,11 +600,12 @@ function takeSaved(next: PrepSource): void {
   }
   prep.confirmed = Object.fromEntries(next.confirmed.map(row => [`${row.list}|${row.spot}`,
     { id: String(row.player_id), name: row.player_name || String(row.player_id), tag: row.alliance_tag || '' }]));
-  const loadKey = next.prepDate + '|' + (next.me?.id ?? '');
-  // Read once the applications and the person's accounts have arrived.
+  if (prep.character && !next.characters.some(one => one.id === prep.character)) prep.character = '';
+  const loadKey = next.prepDate + '|' + (meNow()?.id ?? '');
+  // Read once the applications and the person's accounts have arrived, and again when another character is picked.
   if (next.ready && prep.loadedFor !== loadKey) {
     prep.loadedFor = loadKey;
-    const mine = next.applications.find(row => String(row.player_id) === next.me?.id);
+    const mine = next.applications.find(row => String(row.player_id) === meNow()?.id);
     prep.mine = { amounts: readAmounts(mine?.amounts), plans: readPlans(mine?.plans), comments: { ...(mine?.comments ?? {}) }, spots: { ...(mine?.spots ?? {}) } };
   }
 }
@@ -645,8 +675,23 @@ function redrawMine(): void {
   }));
 }
 
+// The lists drawn again a moment after the player leaves a box, never in the middle of a press: drawing the page between
+// the press and the release of a button would lose that tap.
+let pressing = false;
+let listsTimer = 0;
+function listsSoon(): void {
+  window.clearTimeout(listsTimer);
+  listsTimer = window.setTimeout(() => {
+    if (pressing) { listsSoon(); return; }
+    source?.saved();
+  }, 250);
+}
+
 // Typing and picking in the player's cards: taken at once, saved a moment after he stops.
 if (typeof document !== 'undefined') {
+  document.addEventListener('pointerdown', () => { pressing = true; }, true);
+  document.addEventListener('pointerup', () => { pressing = false; }, true);
+  document.addEventListener('pointercancel', () => { pressing = false; }, true);
   document.addEventListener('input', event => {
     const input = event.target as HTMLInputElement;
     if (input.tagName !== 'INPUT' || !input.closest('.sp-forms')) return;
@@ -660,7 +705,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('change', event => {
     const select = event.target as HTMLSelectElement;
     // Done with a box: the lists are drawn again with what he typed (their order, the opened spot).
-    if (select.tagName === 'INPUT' && select.closest('.sp-forms')) { source?.saved(); return; }
+    if (select.tagName === 'INPUT' && select.closest('.sp-forms')) { listsSoon(); return; }
     if (select.tagName !== 'SELECT' || !select.dataset.plan || !select.closest('.sp-forms')) return;
     setPlan(select.dataset.plan, select.value);
     redrawMine();
@@ -686,6 +731,15 @@ export function prepClick(target: HTMLElement): boolean {
   else if (what === 'vptraining') { prep.vpTraining = !prep.vpTraining; prep.opened = ''; saveSettings(); }
   else if (what === 'open') prep.opened = prep.opened === rest.join('|') ? '' : rest.join('|');
   else if (what === 'card') prep.phoneCard = rest[0];
+  else if (what === 'asopen') prep.characterOpen = !prep.characterOpen;
+  else if (what === 'asclose') prep.characterOpen = false;
+  else if (what === 'as') {
+    // Another character: what was typed for this one is saved first; the page then reads the other's application.
+    if (typingTimer) { window.clearTimeout(typingTimer); typingTimer = 0; saveMine(); }
+    prep.character = rest[0];
+    prep.characterOpen = false;
+    prep.opened = '';
+  }
   else if (what === 'calc') {
     // The calculator opens with its first rows, and closes keeping them.
     const plan = prep.mine.plans[rest[0] as Buff];
@@ -696,7 +750,7 @@ export function prepClick(target: HTMLElement): boolean {
   else if (what === 'delrow') { prep.mine.plans[rest[0] as Buff].rows.splice(Number(rest[1]), 1); saveMineSoon(); }
   else if (what === 'apply') {
     // Apply takes the spot, saved at once. Taking it back is asked first (ask).
-    if (!source?.me) { prep.toast = { words: 'Add your game account on your profile to apply.' }; return true; }
+    if (!meNow()) { prep.toast = { words: 'Add your game account on your profile to apply.' }; return true; }
     const key = rest[0] + '|' + rest[1];
     const spot = Number(rest[2]);
     const list = prep.mine.spots[key] ?? [];
@@ -708,7 +762,7 @@ export function prepClick(target: HTMLElement): boolean {
     // Yes: the application for that spot goes; a confirmed spot is given up too.
     const asked = prep.asking;
     prep.asking = null;
-    if (!asked || !source?.me) return true;
+    if (!asked || !meNow()) return true;
     const [day, title, spot] = asked.key.split('|');
     const listKey = day + '|' + title;
     prep.mine.spots[listKey] = (prep.mine.spots[listKey] ?? []).filter(one => one !== Number(spot));

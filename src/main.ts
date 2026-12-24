@@ -3880,9 +3880,15 @@ function prepSource(): PrepSource {
   };
   const me = main?.in_game_id ? { id: String(main.in_game_id), name: known(String(main.in_game_id))?.name || String(main.in_game_id),
     tag: alliances.find(one => one.id === main.alliance_id)?.tag ?? known(String(main.in_game_id))?.tag ?? '' } : null;
+  // Every character of the person that can apply (her, 24 Dec 22:11: farms too, "they can apply because I say so"): the
+  // main, the alts and the farms, those of this state; one the rosters do not know is kept, by its ID.
+  const characters = allMyAccounts().filter(one => one.in_game_id).map(one => {
+    const id = String(one.in_game_id);
+    return { id, name: known(id)?.name || id, tag: known(id)?.tag ?? '', kind: String(one.kind ?? ''), state: rosterEntries.get(id)?.state ?? null };
+  }).filter(one => one.state === null || one.state === Number(STATE_NUMBER));
   const ofWeek = (table: string) => (rowsOf(table) ?? []).filter(row => String(row.prep_date) === prepDate);
   return {
-    prepDate, me, known, ready: rowsOf('svs_prep_applications') !== null && rowsOf('game_accounts') !== null,
+    prepDate, me, known, characters, ready: rowsOf('svs_prep_applications') !== null && rowsOf('game_accounts') !== null,
     settings: (ofWeek('svs_prep_settings')[0] ?? null) as unknown as PrepSettingsRow | null,
     applications: ofWeek('svs_prep_applications') as unknown as PrepApplicationRow[],
     confirmed: ofWeek('svs_prep_confirmed') as unknown as PrepConfirmedRow[],

@@ -50,7 +50,7 @@
 .sp-ann-skill em { font-style: normal; font-weight: 800; color: var(--sp-green); }
 
 /* What the player has, a card per buff: its name; a line of boxes, the item's picture inside each at the left, the
-   number, the unit after it (what the buffs before left is said in a dashed box, not typed); then its calculator, closed
+   number, the unit after it (on a later card the general speedups and the Refined start with what the cards before left, the unit green and saying so, until he types his own); then its calculator, closed
    until he opens it, and its estimate at the right: beside the button, or inside the open calculator on the line of its Add button. */
 .sp-buff { padding: 0.75rem 0.875rem; }
 .sp-buff-name { display: block; margin-bottom: 0.5rem; font-size: 1.0625rem; font-weight: 800; color: #fff; }
@@ -67,10 +67,27 @@
 .sp-box-in { flex: 1; min-width: 0; width: 100%; height: 100%; padding: 0; border: none; background: none; outline: none; color: #fff; font: inherit;
   font-size: 1rem; font-weight: 800; font-variant-numeric: tabular-nums; color-scheme: dark; }
 .sp-box-in::placeholder { color: #B9C2D9; font-weight: 700; }
-.sp-box.left { background: none; border-style: dashed; border-color: rgba(255, 255, 255, 0.3); }
 .sp-box.left .sp-box-in::placeholder { color: #fff; font-weight: 800; }
-.sp-box.left:focus-within { border-style: solid; }
 .sp-box.left i { color: var(--sp-green); font-weight: 700; }
+/* Who applies: one line above the cards, as wide as they are, in the day's own blue: the picture, "Applying as", the name,
+   the chevron; open, the list of the person's characters under it, the one applying lit, each with what it is. */
+.sp-as-wrap { position: relative; }
+.sp-as { display: flex; align-items: center; gap: 0.5rem; width: 100%; height: 2.5rem; padding: 0 0.75rem 0 0.5rem; box-sizing: border-box; border-radius: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--section) 55%, transparent); background: color-mix(in srgb, var(--section) 14%, transparent); font: inherit; color: #fff; cursor: pointer; }
+@media (hover: hover) { .sp-as:hover { background: color-mix(in srgb, var(--section) 26%, transparent); } }
+.sp-as small { font-size: 0.75rem; font-weight: 600; color: #DCE3F2; }
+.sp-as b { min-width: 0; font-size: 0.9375rem; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-as .sp-chevron { flex: none; width: 0.875rem; height: 0.875rem; margin-left: auto; }
+.sp-as .sp-face, .sp-as .sp-initial, .sp-as-one .sp-face, .sp-as-one .sp-initial { width: 1.625rem; height: 1.625rem; }
+.sp-as-list { position: absolute; left: 0; right: 0; top: calc(100% + 0.25rem); z-index: 30; display: grid; gap: 0.125rem; max-height: 20rem; overflow-y: auto; padding: 0.375rem;
+  border-radius: 0.75rem; border: 1px solid rgba(255, 255, 255, 0.2); background: #18223a; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
+.sp-as-one { display: flex; align-items: center; gap: 0.5rem; height: 2.25rem; padding: 0 0.5rem; border: none; border-radius: 0.5rem; background: none; font: inherit;
+  font-size: 0.9375rem; color: #fff; cursor: pointer; text-align: left; }
+.sp-as-one b { min-width: 0; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-as-one small { margin-left: auto; font-size: 0.75rem; font-weight: 600; color: #DCE3F2; }
+.sp-as-one.on { background: color-mix(in srgb, var(--section) 26%, transparent); }
+@media (hover: hover) { .sp-as-one:hover { background: rgba(255, 255, 255, 0.1); } }
+
 /* His comment for the buff: one line under the boxes, a box as they are. */
 .sp-comment { display: block; width: 100%; height: 2.25rem; margin-top: 0.5rem; padding: 0 0.625rem; box-sizing: border-box; border-radius: 0.625rem;
   border: 1px solid rgba(255, 255, 255, 0.26); background: rgba(255, 255, 255, 0.1); outline: none; font: inherit; font-size: 0.9375rem; font-weight: 600; color: #fff; }
@@ -210,6 +227,7 @@
 /* The R4s' settings: a sheet from the bottom on a phone, a panel on a computer. Each row the picture, the name, the
    choice, on one grid so the choices line up. */
 .sp-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(4, 8, 16, 0.55); }
+.sp-backdrop.clear { background: none; z-index: 28; }
 .sp-settings { position: fixed; left: 0; right: 0; bottom: 0; z-index: 81; padding: 1rem 1.25rem 1.25rem; border-radius: 1.125rem 1.125rem 0 0;
   background: var(--popup-glass); box-shadow: var(--popup-edge); backdrop-filter: blur(18px); display: flex; flex-direction: column; gap: 0.75rem; }
 .sp-settings-head { display: flex; align-items: center; justify-content: space-between; }
@@ -261,6 +279,21 @@
   .sp-day-card .sp-spots { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; margin: 0 -0.875rem; padding: 0 0.875rem 0.75rem; }
   .sp-forms { min-height: 0; overflow-y: auto; scrollbar-width: thin; display: flex; flex-direction: column; gap: var(--sp-gap); }
   .sp-forms > .sp-card { flex: none; height: auto; overflow: visible; }
+  /* Two lists only: each shows its times in two columns, the morning at the left, the rest of the day at the right. A spot:
+     the time and Apply on a line, who has it and who applied on their own line under the time. */
+  .sp-day-card.halves .sp-spots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(24, auto); grid-auto-flow: column; align-content: start; }
+  .sp-day-card.halves .sp-spot:nth-child(-n+24) { border-right: 1px solid rgba(255, 255, 255, 0.1); }
+  .sp-day-card.halves .sp-spot { display: block; position: relative; }
+  .sp-day-card.halves .sp-spot-line { grid-template-columns: minmax(0, 1fr); gap: 0.125rem 0; width: 100%; min-height: 2.4375rem; padding-top: 0.3125rem; padding-bottom: 0.3125rem; align-content: center; }
+  .sp-day-card.halves .sp-who:empty { display: none; }
+  .sp-day-card.halves .sp-spot > .sp-btn { position: absolute; top: 0.3125rem; right: 0.75rem; }
+  .sp-day-card.halves .sp-time { display: flex; align-items: center; min-height: 1.75rem; }
+  /* An opened spot: its applications above the times, as wide as the list: the time, a cross to close, then the lines. */
+  .sp-opened { flex: none; max-height: 45%; overflow-y: auto; scrollbar-width: thin; border-bottom: 2px solid color-mix(in srgb, var(--ours) 55%, transparent);
+    background: color-mix(in srgb, var(--ours) 12%, transparent); }
+  .sp-opened-head { display: flex; align-items: center; justify-content: space-between; padding: 0.375rem 0.5rem 0 0.875rem; }
+  .sp-opened-head b { font-size: 0.9375rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+  .sp-opened .sp-applications { padding: 0 0.75rem 0.375rem 0.875rem; }
   .sp-ask.sp-settings { width: 22rem; }
   .sp-settings { left: 50%; right: auto; bottom: auto; top: 22%; transform: translateX(-50%); width: 27rem; border-radius: 1rem; }
 }
