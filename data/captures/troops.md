@@ -65,3 +65,12 @@ boost the power of your Troops."
 - WOS Nerds' costs match up to T10. T11 costs less on her account (infantry 40%, lancers 30%: a discount, probably research).
   WOS Nerds' T12 costs are a copy of T11, not to be used.
 - Mobilize's +30% adds to the player's speed like the title's (WoSTools and WOS Nerds agree; not checked in the game).
+
+## War Academy research for the SvS Preparation calculator (24 Dec 2026, guides, not checked in the game)
+
+- Helios (Fire Crystal Tech): whiteoutdata.com, per level; the branch's 13,421 shards match the published total.
+- Exalted (Flame Tech): outof.games/realms/whiteoutsurvival/database/research/flame-tech/, per level, one page read per shape
+  (Exalted Helm; Exalted Shoulderguard; Molten Blades I, II, III; Indomitable Wall; Exalted Infantry Training; Solar Supremacy).
+  The index gives the same totals for every research of a shape and for the three troops. Refined and Shards sum to the pages'
+  totals; Molten I's times sum to 14d 4h 30m (page: 14d 4h), Solar Supremacy's to 12d 5h 24m (page: 12d 5h).
+- Not in: Helios Healing, First Aid, Training (their levels 9 and 10 are rounded there: "1.12K", "1.53K").

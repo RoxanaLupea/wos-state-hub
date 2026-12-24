@@ -557,8 +557,13 @@ and Alliance requests as three cards on one page.
   confirm, unconfirm and save the settings.
   Checked in her Chrome on the preview (13:43, before the tables): the page loads, the calculators give the sketch's numbers.
   Not yet checked there: the clicks that save (apply, confirm, withdraw, unconfirm); her Chrome was disconnected at 17:20.
-  Not done, hers to say when: notifications (confirmed -> the player; a confirmed player cancels -> the admins), the phone ("no phone
-  renders until we have it set up"), the picker for buildings and research with game pictures (she would have to send them), normal
-  and Exalted research in the calculator (Exalted: no level costs found), which character applies (now the main account), comments
-  (saved column kept, no box on the page).
+  24 Dec 17:34 "Add what is missing"; done and on the preview (d2cb9361, then the Exalted commit): the account the player is on
+  applies (myAccountRow, not always the main); a Comment box per buff card, shown in an opened row; research picked under its troop
+  and tech (Infantry, Helios ...); the phone (a buff day at a time, two boxes a line, the people on their own line under the time);
+  the 66 Exalted researches (outof.games, sums checked; src/data/prep-costs.ts). A calculated buff takes the Refined and the general
+  speedups first; the others count what is left.
+  Still missing: notifications (need a table: described to her, waits for her yes); farms applying (the site's "account you are on"
+  has no farms: hers to say how they are picked); game pictures for the picker (she would send them); normal research (no point
+  rule known for it); Helios Healing / First Aid / Training (outof.games rounds their last two levels); whether Refined scores on
+  Research day (the calculator counts 30,000 each, as on Construction day: not checked).
   Costs: buildings and research from guides, not checked in the game; training times match her screenshots of 23 Dec 18:07-18:15 (Drive).
