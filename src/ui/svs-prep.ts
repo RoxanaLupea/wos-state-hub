@@ -237,7 +237,7 @@ function announcement(prepStart: number, today: number): string {
       return `<div class="sp-ann-skill"><img src="${ITEM(skill.picture)}" alt=""><span><b>${skill.name}</b><i><em>${skill.value}</em> ${skill.speed}</i></span></div>`; }).join('');
     return `<div class="sp-ann-day${day === today ? ' now' : ''}">${dateText(day)}<div class="sp-ann-skills">${skills}</div></div>`;
   }).join('');
-  return `<section class="sp-announce" aria-label="State buffs"><div class="sp-ann-title"><b>State buffs</b><span>All State Chiefs · 24 h</span></div>` +
+  return `<section class="sp-announce" aria-label="Buff schedule"><div class="sp-ann-title"><b>Buff schedule</b><span>All State Chiefs · 24 h</span></div>` +
     `<div class="sp-ann-days">${days}</div></section>`;
 }
 
@@ -260,25 +260,15 @@ function applicationCard(section: Section, index: number, prepStart: number): st
   const fields = section.fields();
   const line = (n: 1 | 2) => fields.filter(field => field.line === n).map(field => amountBox(field, a[field.key])).join('');
   const promotion = section.has('training') ? readout('Promotion points', shortPoints(section.promotionPoints(a)), 'promotion') : '';
-  return `<section class="sp-mine${phoneShown(section)}" data-section="${section.key}" style="order:${index * 3 + 1}">` +
+  // As many boxes to a line as the card's longest line has: the two lines line up and fill the card.
+  const columns = Math.max(fields.filter(field => field.line === 1).length, fields.filter(field => field.line === 2).length + (promotion ? 1 : 0));
+  // A card per appointment day, at the top of its day's column, as wide as its lists (her, 24 Dec 04:28: "3 clear different
+  // appointments"); the lists fill the rest of the height.
+  return `<section class="sp-card glass sp-mine${phoneShown(section)}" data-section="${section.key}" style="${eventCardStyle('svs')};order:${index * 3 + 1};--sp-span:${section.titles.length}">` +
     `<div class="sp-mine-head">${dateText(section.dayNumber(prepStart))}<b>${section.name}</b>` +
     `<span class="sp-mine-pts"><small>Estimated</small><b data-live="points">${shortPoints(section.points(a))}</b></span></div>` +
-    `<div class="sp-amounts">${line(1)}</div><div class="sp-amounts">${line(2)}${promotion}</div>` +
+    `<div class="sp-amounts" style="--sp-cols:${columns}">${line(1)}</div><div class="sp-amounts" style="--sp-cols:${columns}">${line(2)}${promotion}</div>` +
     `<input class="sp-box-in sp-comment" placeholder="Comment for the R4s" data-comment="${section.day}" value="${escapeForPage(prep.mine.comments[section.day] ?? '')}"></section>`;
-}
-
-// The player's spots, under his application: every spot he applied for or holds, its list, and whether it is confirmed.
-function mySpotsPart(prepStart: number): string {
-  const rows = allLists().flatMap(({ section, title, key }) => {
-    const spots = new Set([...(prep.mine.spots[key] ?? []), ...Object.entries(prep.confirmed).filter(([spotKey, one]) => spotKey.startsWith(key + '|') && one.id === myId()).map(([spotKey]) => Number(spotKey.split('|')[2]))]);
-    return Array.from(spots).sort((x, y) => x - y).map(spot => {
-      const holder = prep.confirmed[`${key}|${spot}`];
-      const state = holder?.id === myId() ? `<em class="sp-my-state ok">${TICK}Confirmed</em>` : holder ? '<em class="sp-my-state taken">Given to another</em>' : '<em class="sp-my-state">Applied</em>';
-      return `<div class="sp-my-spot"><img src="${ITEM(TITLE_PICTURE[title])}" alt=""><span><b>${TITLE_NAME[title]}</b><small>${dateText(section.dayNumber(prepStart))}</small></span>` +
-        `<span class="sp-time">${spotText(spot)}</span>${state}</div>`;
-    });
-  });
-  return `<section class="sp-my-spots"><div class="sp-mine-head sp-my-head"><b>Your spots</b></div>${rows.join('') || '<p class="sp-my-none">No spots yet</p>'}</section>`;
 }
 
 // Who applied on a list: the made-up players, and the player once he has applied there (with nothing filled in, his
@@ -468,7 +458,7 @@ export function prepPage(admin: boolean, prepStart: number, today: number, topTi
   if (!list.some(section => section.key === prep.phoneCard)) prep.phoneCard = list[0].key;
   const lists = list.flatMap((section, index) => section.titles.map(title => ({ section, title, index })));
   return `<div class="sp-page lists-${lists.length}">${settingsPopup()}${announcement(prepStart, today)}` +
-    `<div class="sp-card glass sp-forms shown" style="${eventCardStyle('svs')}"><div class="sp-forms-days">${list.map((section, index) => applicationCard(section, index, prepStart)).join('')}</div>${mySpotsPart(prepStart)}</div>` +
+    `<div class="sp-forms">${list.map((section, index) => applicationCard(section, index, prepStart)).join('')}</div>` +
     lists.map(({ section, title, index }) => listCard(section, title, admin, index, prepStart)).join('') +
     (prep.toast ? `<div class="sp-toast" role="status">${TICK}<span>${prep.toast.words}</span>${prep.toast.undo ? '<button type="button" data-prep="undo">Undo</button>' : ''}</div>` : '') + `</div>`;
 }

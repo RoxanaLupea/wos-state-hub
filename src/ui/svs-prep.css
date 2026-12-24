@@ -30,11 +30,13 @@
 /* The state buffs announced: one band across the top in the President's gold (an announcement, not part of the
    application): "State buffs" at the left; the days centred in the rest, the same space between them; each day its
    weekday and date, then its skills, picture, name and what it gives. */
-.sp-announce { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.75rem 1.5rem; padding: 0.125rem 0 0.75rem;
+/* The buff schedule: the days and their buffs dead centre on the page's width; "Buff schedule" at the left, bigger, as tall
+   as the buffs and centred with them (her, 24 Dec 04:28); one thin line under it all, no box. */
+.sp-announce { position: relative; display: flex; justify-content: center; align-items: center; min-height: 3.25rem; padding: 0.125rem 0 0.75rem;
   border-bottom: 1px solid rgba(232, 185, 90, 0.35); }
-.sp-ann-title { display: flex; flex-direction: column; }
-.sp-ann-title b { font-size: 0.9375rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #F2C86A; white-space: nowrap; }
-.sp-ann-title span { font-size: 0.75rem; font-weight: 600; color: #E9DFC6; white-space: nowrap; }
+.sp-ann-title { position: absolute; left: 0; top: calc(50% - 0.3125rem); transform: translateY(-50%); display: flex; flex-direction: column; justify-content: center; }
+.sp-ann-title b { font-size: 1.375rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #F2C86A; white-space: nowrap; line-height: 1.2; }
+.sp-ann-title span { font-size: 0.8125rem; font-weight: 600; color: #E9DFC6; white-space: nowrap; }
 .sp-ann-days { display: flex; justify-content: center; align-items: center; gap: 0.75rem 7rem; flex-wrap: wrap; }
 .sp-ann-day { display: flex; align-items: center; gap: 1.125rem; }
 .sp-ann-day > .sp-date { flex-direction: column; align-items: flex-start; gap: 0; }
@@ -56,7 +58,7 @@
 .sp-mine-pts { display: flex; align-items: baseline; gap: 0.375rem; }
 .sp-mine-pts small { font-size: 0.75rem; font-weight: 700; color: #C9D3EA; }
 .sp-mine-pts b { font-size: 0.9375rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
-.sp-amounts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 0.625rem; margin-bottom: 0.75rem; }
+.sp-amounts { display: grid; grid-template-columns: repeat(var(--sp-cols, 3), minmax(0, 1fr)); gap: 0 0.625rem; margin-bottom: 0.75rem; }
 .sp-amount { display: flex; flex-direction: column; gap: 0.3125rem; min-width: 0; }
 .sp-amount-name { font-size: 0.71875rem; font-weight: 700; color: #C9D3EA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sp-box { display: flex; align-items: center; gap: 0.25rem; height: 2.125rem; padding: 0 0.5rem; box-sizing: border-box; border-radius: 0.5rem;
@@ -179,11 +181,15 @@
   .sp-controls { margin-left: auto; }
   /* Every list on four columns, three only with four lists (her, 24 Dec 03:39); the applications take what is left: four
      columns, their cards one under the other, or with two lists eight, the two cards side by side. */
-  .sp-page { --sp-list-w: calc(var(--column) * 4 + var(--gutter) * 3); display: grid; gap: var(--gutter); padding-bottom: 0;
-    height: calc(100dvh - 5.75rem - var(--gutter)); grid-template-rows: auto minmax(0, 1fr); align-items: stretch;
-    grid-template-columns: minmax(0, 1fr) repeat(2, var(--sp-list-w)); }
-  .sp-page.lists-3 { grid-template-columns: minmax(0, 1fr) repeat(3, var(--sp-list-w)); }
-  .sp-page.lists-4 { --sp-list-w: calc(var(--column) * 3 + var(--gutter) * 2); grid-template-columns: minmax(0, 1fr) repeat(4, var(--sp-list-w)); }
+  /* A column per appointment day (her, 24 Dec 04:28): its application card at the top, as wide as its lists, its lists
+     under it filling the height; every list the same width. */
+  .sp-page { display: grid; gap: var(--gutter); padding-bottom: 0; height: calc(100dvh - 5.75rem - var(--gutter));
+    grid-template-rows: auto auto minmax(0, 1fr); align-items: stretch; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sp-page.lists-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sp-page.lists-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sp-forms { display: contents; }
+  .sp-mine, .sp-mine.shown { grid-row: 2; grid-column: span var(--sp-span, 1); height: auto; overflow: visible; }
+  .sp-day-card, .sp-day-card.shown { grid-row: 3; }
   .sp-announce { grid-column: 1 / -1; }
   .sp-card, .sp-card.shown { display: block; height: 100%; overflow-y: auto; scrollbar-width: thin; }
   /* A list keeps its header and scrolls its spots under it, on the card's tinted background. */
@@ -211,39 +217,10 @@
   .sp-page.lists-4 .sp-head-count { font-size: 0.65625rem; }
 }
 
-/* The application: one panel as tall as the lists. Its days, each a part with its head; under them the player's spots. */
-.sp-forms > .sp-forms-days { display: flex; flex-direction: column; gap: 1.5rem; }
-.sp-forms .sp-mine-head { margin-top: 0; }
-.sp-my-spots { margin-top: 1.5rem; }
-.sp-my-head { grid-template-columns: minmax(0, 1fr); }
-.sp-my-head b { font-size: 0.875rem; font-weight: 800; color: #fff; }
-.sp-my-spot { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto auto; align-items: center; gap: 0 0.625rem; padding: 0.375rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-.sp-my-spot img { width: 2rem; height: 2rem; object-fit: contain; }
-.sp-my-spot > span:first-of-type { display: flex; flex-direction: column; min-width: 0; }
-.sp-my-spot b { font-size: 0.8125rem; font-weight: 800; color: #fff; }
-.sp-my-spot small .sp-weekday { font-size: 0.6875rem; }
-.sp-my-spot small .sp-daymonth { font-size: 0.8125rem; }
-.sp-my-state { display: inline-flex; align-items: center; gap: 0.25rem; font-style: normal; font-size: 0.8125rem; font-weight: 700; color: #C9D3EA; }
-.sp-my-state.ok { color: #9BE6B3; }
-.sp-my-state svg { width: 0.875rem; height: 0.875rem; }
-.sp-my-none { margin: 0.25rem 0 0; font-size: 0.8125rem; font-weight: 600; color: #C9D3EA; }
-@media (min-width: 1000px) {
-  .sp-forms, .sp-forms.shown { display: block; height: 100%; overflow-y: auto; padding-top: 0; }
-  .sp-page.lists-2 .sp-forms { display: block; }
-  .sp-page.lists-2 .sp-forms > .sp-forms-days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem var(--gutter); }
-}
-@media (max-width: 999px) {
-  .sp-forms, .sp-forms > .sp-forms-days { display: contents; }
-  .sp-mine { display: none; }
-  .sp-mine.shown { display: block; }
-  .sp-my-spots { display: none; }
-}
-
 /* The application's head on one line even with "Construction & Research" and a big estimate. */
-.sp-forms .sp-mine-head { gap: 0 0.5rem; }
-.sp-forms .sp-mine-head > b { font-size: 0.8125rem; }
-.sp-forms .sp-mine-head .sp-weekday { font-size: 0.6875rem; letter-spacing: 0.1em; }
-.sp-forms .sp-mine-head .sp-daymonth { font-size: 0.9375rem; }
-.sp-forms .sp-mine-pts small { font-size: 0.6875rem; }
-.sp-forms .sp-mine-pts b { font-size: 0.875rem; }
+.sp-mine .sp-mine-head { gap: 0 0.5rem; }
+.sp-mine .sp-mine-head > b { font-size: 0.8125rem; }
+.sp-mine .sp-mine-head .sp-weekday { font-size: 0.6875rem; letter-spacing: 0.1em; }
+.sp-mine .sp-mine-head .sp-daymonth { font-size: 0.9375rem; }
+.sp-mine .sp-mine-pts small { font-size: 0.6875rem; }
+.sp-mine .sp-mine-pts b { font-size: 0.875rem; }
