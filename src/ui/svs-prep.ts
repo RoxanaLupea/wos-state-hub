@@ -218,10 +218,11 @@ const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 // day's colour; the date bigger, white.
 const dateText = (day: number) => { const date = dateOf(day);
   return `<span class="sp-date"><span class="sp-weekday">${FULL_WEEKDAYS[date.getUTCDay()]}</span><span class="sp-daymonth">${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}</span></span>`; };
-// The buffs a title gives that count on its day: the Vice President's Construction and Research on a construction and
-// research day, his Training on Thursday; the Minister of Education's Training and Capacity.
+// The buffs a title gives on its day: the Vice President's Construction and Research on Monday and Tuesday, whichever buff
+// the day has (her, 24 Dec 04:36: "Maybe someone will do construction on research day. The buff still works"), his Training
+// on Thursday; the Minister of Education's Training and Capacity.
 const titleBuffs = (title: Title, section: Section) =>
-  TITLE_BUFFS[title].filter(([name]) => name === 'Capacity' || section.has(name.toLowerCase() as Buff));
+  TITLE_BUFFS[title].filter(([name]) => name === 'Capacity' || (section.has('training') ? name === 'Training' : name !== 'Training'));
 // Every card in SvS's blue with only a hint of its red (her, 24 Dec 04:32: "at most ... one tiny little tint of red"):
 // the card's own look in svs-prep.css.
 const dayStyle = (_section: Section) => '';
