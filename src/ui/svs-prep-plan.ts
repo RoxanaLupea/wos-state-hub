@@ -1,40 +1,61 @@
-// The calculator of SvS > Preparation: what an account has, what it wants to do with it, and the points that makes.
-// Her, 24 Dec 05:01: "use a calculator to help them figure out how many points they can get for their research or
-// construction or training troops or promoting them or promoting and training". With nothing planned, everything typed
-// counts. With upgrades planned, only what they can really start counts: a step needs its Fire Crystals, Refined Fire
-// Crystals or Shards in hand; the speedups count as far as the steps can use them.
+// The calculator of SvS > Preparation: what an account has, what it plans to do with it, and the points that makes.
+// Her, 24 Dec: "use a calculator to help them figure out how many points they can get for their research or construction
+// or training troops or promoting them"; "this is my starting point, this is what I have, and it should be able to tell
+// you like how far you can go". What they have is one thing, the calculator another, opened only by those who want it
+// (her, 24 Dec 13:11: "maybe they won't want to calculate it every time").
+// The buffs are worked in one order, Construction, Research, Training: the general speedups and the Refined Fire Crystals
+// are typed once, and each buff finds what the ones before it left (her, 24 Dec 06:55: "on the next one it will have like
+// remaining general days").
+// A buff not calculated (her, 24 Dec 06:2x: "we're probably gonna ignore the speeds and only count the amounts of other
+// items"): its items count, its speedups do not. Training has no items, so it shows its days of speedups (13:20).
 import { BUILDINGS, RESEARCHES, TROOPS } from '../data/prep-costs.ts';
 
 export type BuffId = 'construction' | 'research' | 'training';
-export type Day = 'mon' | 'tue' | 'thu';
+export const BUFF_ORDER: BuffId[] = ['construction', 'research', 'training'];
 
 // Points of an item on the preparation days: a minute of speedups, a Fire Crystal, a Refined one, a Shard.
-const POINTS = { minute: 30, crystal: 2000, refined: 30000, shard: 1000 };
-const DAY_SECONDS = 86400;
-// What the day gives everyone (the President's skill) and what the title gives, both added to the player's own speed.
-export const STATE_SPEED: Record<BuffId, number> = { construction: 0.1, research: 0.1, training: 0.3 };
-export const TITLE_SPEED: Record<BuffId, number> = { construction: 0.1, research: 0.1, training: 0.5 };
+const POINTS = { minute: 30, crystals: 2000, refined: 30000, shards: 1000 };
+export const DAY_SECONDS = 86400;
+// What the day gives everyone (the President's skill), added to the player's own speed with the title's buff.
+const STATE_SPEED: Record<BuffId, number> = { construction: 0.1, research: 0.1, training: 0.3 };
+// The Vice President's buff on Construction and Research; Training's title is given by the list (Minister of Education
+// 50%, Vice President 10%).
+const VICE_PRESIDENT = 0.1;
+export const MINISTER_TRAINING = 0.5;
 
-// What an account has. The general speedups and the Refined are typed per day, as they are used once.
-export type AmountKey = 'constructionDays' | 'researchDays' | 'trainingDays' | 'generalMon' | 'generalTue' | 'generalThu' |
-  'constructionSpeed' | 'researchSpeed' | 'trainingSpeed' | 'crystals' | 'refinedMon' | 'refinedTue' | 'shards' | 'promote' | 'tier';
-export type Amounts = Partial<Record<AmountKey, number>>;
-export interface PlannedUpgrade { buff: BuffId; what: number; from: number; to: number }
+// What an account has, and its own speeds (used by the calculator only).
+export interface Amounts { constructionDays: number; researchDays: number; trainingDays: number; generalDays: number;
+  fireCrystals: number; refined: number; shards: number; constructionSpeed: number; researchSpeed: number; trainingSpeed: number }
+export const BLANK_AMOUNTS: Amounts = { constructionDays: 0, researchDays: 0, trainingDays: 0, generalDays: 0, fireCrystals: 0, refined: 0, shards: 0,
+  constructionSpeed: 0, researchSpeed: 0, trainingSpeed: 0 };
 
-interface Purse { crystals: number; refined: number; shards: number; ownSeconds: number; generalSeconds: number }
-interface Step { crystals: number; refined: number; shards: number; seconds: number }
-export interface Missing { crystals: number; refined: number; shards: number; seconds: number }
-export interface UpgradeOutcome { steps: number; done: number; missing: Missing }
-export interface TroopOutcome { promoted: number; promotedPoints: number; trained: number; trainedPoints: number }
-export interface DayOutcome { points: number; upgrades: Map<PlannedUpgrade, UpgradeOutcome>; troops: TroopOutcome | null }
+// A row of a calculator. An upgrade: what, the level it starts from, the level it stops at (-1: as far as it goes).
+// Troops: promoted from a tier to another, so many of them; or trained, of a tier, as many as the speedups left allow.
+export interface UpgradeRow { what: number; from: number; to: number }
+export interface TroopRow { kind: 'promote' | 'train'; from: number; to: number; count: number }
+export interface BuffPlan<Row> { open: boolean; rows: Row[] }
+export interface Plans { construction: BuffPlan<UpgradeRow>; research: BuffPlan<UpgradeRow>; training: BuffPlan<TroopRow> }
+export const blankPlans = (): Plans => ({ construction: { open: false, rows: [] }, research: { open: false, rows: [] }, training: { open: false, rows: [] } });
+
+// What is still in hand while the buffs are worked: the items, the buff's own speedups and the general ones (seconds).
+interface Stock { crystals: number; refined: number; shards: number; own: number; general: number }
+// What a row used, or what it lacks for its next step: items, and seconds of the buff's own and of the general speedups.
+export interface Used { crystals: number; refined: number; shards: number; own: number; general: number }
+// A row worked: the level reached (or how many troops), its points, what it used, what its next step still needs.
+export interface RowOutcome { reached: number; points: number; used: Used; missing: Used | null }
+// A buff worked: calculated or not, its points, its days of speedups (Training not calculated), its rows, and what the
+// buffs before it left: seconds of general speedups and Refined Fire Crystals.
+export interface BuffOutcome { calculated: boolean; points: number; days: number; rows: RowOutcome[]; generalLeft: number; refinedLeft: number }
+export type Outcomes = Record<BuffId, BuffOutcome>;
+
+const nothing = (): Used => ({ crystals: 0, refined: 0, shards: 0, own: 0, general: 0 });
 
 // Something upgraded level by level: its levels' names and what the step up to each costs.
-abstract class Upgradable {
+interface Step { crystals: number; refined: number; shards: number; seconds: number }
+export abstract class Upgradable {
   constructor(readonly name: string) {}
   abstract readonly levels: string[];
   abstract stepTo(level: number): Step;
-  // The level a plan goes to when only its start is picked.
-  nextFrom(from: number): number { return Math.min(from + 1, this.levels.length - 1); }
 }
 class Building extends Upgradable {
   readonly levels: string[];
@@ -53,7 +74,6 @@ class Building extends Upgradable {
     });
   }
   stepTo(level: number): Step { return this.steps[level - 1]; }
-  override nextFrom(from: number): number { return Math.min((Math.floor(from / 5) + 1) * 5, this.levels.length - 1); }
 }
 class Research extends Upgradable {
   readonly levels: string[];
@@ -63,108 +83,125 @@ class Research extends Upgradable {
   }
   stepTo(level: number): Step { const [shards, seconds] = this.costs[level - 1]; return { crystals: 0, refined: 0, shards, seconds }; }
 }
-
-export const UPGRADES: Record<BuffId, Upgradable[]> = {
+export const UPGRADES: { construction: Upgradable[]; research: Upgradable[] } = {
   construction: BUILDINGS.map(one => new Building(one.name, one.firstTier, one.tiers)),
-  research: RESEARCHES.map(one => new Research(one.name, one.levels)),
-  training: []
+  research: RESEARCHES.map(one => new Research(one.name, one.levels))
 };
+export const TROOP_TIERS: number[] = Object.keys(TROOPS).map(Number).sort((x, y) => x - y);
 
-const of = (amounts: Amounts, key: AmountKey) => amounts[key] ?? 0;
-
-// What a buff's day makes of what the account has. Each buff is one of these.
-abstract class Work {
-  constructor(readonly id: BuffId, readonly ownDays: AmountKey, readonly ownSpeed: AmountKey) {}
-  abstract use(purse: Purse, amounts: Amounts, plans: PlannedUpgrade[], outcome: DayOutcome): void;
-  protected speed(amounts: Amounts): number { return 1 + of(amounts, this.ownSpeed) / 100 + STATE_SPEED[this.id] + TITLE_SPEED[this.id]; }
-  // Takes seconds of speedups, the buff's own first, then the general ones; gives back how many there were.
-  protected takeSeconds(purse: Purse, wanted: number): number {
-    const own = Math.min(purse.ownSeconds, wanted);
-    const general = Math.min(purse.generalSeconds, wanted - own);
-    purse.ownSeconds -= own;
-    purse.generalSeconds -= general;
+// What a buff makes of what the account has. Each buff is one of these; they differ in their rows and in what counts
+// when nothing is calculated.
+abstract class Work<Row> {
+  constructor(readonly id: BuffId, private readonly ownDays: keyof Amounts, private readonly ownSpeed: keyof Amounts) {}
+  outcome(stock: Stock, amounts: Amounts, plan: BuffPlan<Row>, title: number): BuffOutcome {
+    stock.own = amounts[this.ownDays] * DAY_SECONDS;
+    const outcome: BuffOutcome = { calculated: plan.open && plan.rows.length > 0, points: 0, days: 0, rows: [], generalLeft: stock.general, refinedLeft: stock.refined };
+    if (outcome.calculated) {
+      const speed = 1 + amounts[this.ownSpeed] / 100 + STATE_SPEED[this.id] + title;
+      for (const row of plan.rows) { const one = this.row(stock, row, speed); outcome.rows.push(one); outcome.points += one.points; }
+    } else this.notCalculated(stock, outcome);
+    outcome.points = Math.round(outcome.points);
+    return outcome;
+  }
+  protected abstract row(stock: Stock, row: Row, speed: number): RowOutcome;
+  protected abstract notCalculated(stock: Stock, outcome: BuffOutcome): void;
+  // Takes seconds of speedups, the buff's own first, then the general ones; says how many there were.
+  protected take(stock: Stock, used: Used, wanted: number): number {
+    const own = Math.min(stock.own, wanted);
+    const general = Math.min(stock.general, wanted - own);
+    stock.own -= own; stock.general -= general;
+    used.own += own; used.general += general;
     return own + general;
   }
 }
-// Construction and Research: planned upgrades, or everything typed when nothing is planned.
-class UpgradeWork extends Work {
-  use(purse: Purse, amounts: Amounts, plans: PlannedUpgrade[], outcome: DayOutcome): void {
-    const mine = plans.filter(plan => plan.buff === this.id);
-    if (!mine.length) { outcome.points += this.everything(purse); return; }
-    const speed = this.speed(amounts);
-    for (const plan of mine) {
-      const thing = UPGRADES[this.id][plan.what];
-      const missing: Missing = { crystals: 0, refined: 0, shards: 0, seconds: 0 };
-      let done = 0, stopped = false;
-      for (let level = plan.from + 1; level <= plan.to; level++) {
-        const step = thing.stepTo(level);
-        const seconds = step.seconds / speed;
-        if (!stopped && purse.crystals >= step.crystals && purse.refined >= step.refined && purse.shards >= step.shards) {
-          purse.crystals -= step.crystals; purse.refined -= step.refined; purse.shards -= step.shards;
-          const used = this.takeSeconds(purse, seconds);
-          outcome.points += step.crystals * POINTS.crystal + step.refined * POINTS.refined + step.shards * POINTS.shard + used / 60 * POINTS.minute;
-          if (used >= seconds - 1) { done++; continue; }
-          // Started, not finished: the next step waits for it.
-          missing.seconds += seconds - used;
-          stopped = true;
-        } else {
-          stopped = true;
-          missing.crystals += step.crystals; missing.refined += step.refined; missing.shards += step.shards; missing.seconds += seconds;
-        }
+// Construction and Research: upgrades, step by step. A step needs its items in hand; the speedups count as far as the
+// step can use them, and a step started but not finished stops the row.
+class UpgradeWork extends Work<UpgradeRow> {
+  constructor(id: 'construction' | 'research', ownDays: keyof Amounts, ownSpeed: keyof Amounts, private readonly item: 'crystals' | 'shards') { super(id, ownDays, ownSpeed); }
+  protected row(stock: Stock, row: UpgradeRow, speed: number): RowOutcome {
+    const thing = UPGRADES[this.id as 'construction' | 'research'][row.what];
+    const one: RowOutcome = { reached: row.from, points: 0, used: nothing(), missing: null };
+    if (!thing) return one;
+    const last = row.to < 0 ? thing.levels.length - 1 : Math.min(row.to, thing.levels.length - 1);
+    for (let level = row.from + 1; level <= last; level++) {
+      const step = thing.stepTo(level);
+      const seconds = step.seconds / speed;
+      if (stock.crystals < step.crystals || stock.refined < step.refined || stock.shards < step.shards) {
+        one.missing = { crystals: Math.max(0, step.crystals - stock.crystals), refined: Math.max(0, step.refined - stock.refined),
+          shards: Math.max(0, step.shards - stock.shards), own: Math.max(0, seconds - stock.own - stock.general), general: 0 };
+        break;
       }
-      if (stopped) {
-        missing.crystals = Math.max(0, missing.crystals - purse.crystals);
-        missing.refined = Math.max(0, missing.refined - purse.refined);
-        missing.shards = Math.max(0, missing.shards - purse.shards);
-        missing.seconds = Math.max(0, missing.seconds - purse.ownSeconds - purse.generalSeconds);
-      }
-      outcome.upgrades.set(plan, { steps: plan.to - plan.from, done, missing });
+      stock.crystals -= step.crystals; stock.refined -= step.refined; stock.shards -= step.shards;
+      one.used.crystals += step.crystals; one.used.refined += step.refined; one.used.shards += step.shards;
+      const sped = this.take(stock, one.used, seconds);
+      one.points += step.crystals * POINTS.crystals + step.refined * POINTS.refined + step.shards * POINTS.shards + sped / 60 * POINTS.minute;
+      if (sped < seconds - 1) { one.missing = { ...nothing(), own: seconds - sped }; break; }
+      one.reached = level;
     }
+    one.points = Math.round(one.points);
+    return one;
   }
-  private everything(purse: Purse): number {
-    const seconds = this.takeSeconds(purse, Infinity);
-    const refined = purse.refined;
-    purse.refined = 0;
-    const items = this.id === 'construction' ? purse.crystals * POINTS.crystal : purse.shards * POINTS.shard;
-    return seconds / 60 * POINTS.minute + items + refined * POINTS.refined;
-  }
-}
-// Training: the troops make the points, not the speedups. The troops to promote come first, up to the tier picked; what
-// is left of the speedups trains new troops of that tier.
-class TrainingWork extends Work {
-  use(purse: Purse, amounts: Amounts, _plans: PlannedUpgrade[], outcome: DayOutcome): void {
-    const tier = of(amounts, 'tier');
-    const top = TROOPS[tier], under = TROOPS[tier - 1];
-    if (!top) return;
-    const speed = this.speed(amounts);
-    let seconds = this.takeSeconds(purse, Infinity);
-    const promotionSeconds = (top.seconds - (under?.seconds ?? 0)) / speed;
-    const promoted = under ? Math.min(of(amounts, 'promote'), Math.floor(seconds / promotionSeconds)) : 0;
-    seconds -= promoted * promotionSeconds;
-    const trained = Math.floor(seconds / (top.seconds / speed));
-    const troops = { promoted, promotedPoints: promoted * (top.points - (under?.points ?? 0)), trained, trainedPoints: trained * top.points };
-    outcome.troops = troops;
-    outcome.points += troops.promotedPoints + troops.trainedPoints;
+  // Not calculated: the buff's item and the Refined count, all of them; the speedups stay for the next buff.
+  protected notCalculated(stock: Stock, outcome: BuffOutcome): void {
+    outcome.points = stock[this.item] * POINTS[this.item] + stock.refined * POINTS.refined;
+    stock[this.item] = 0; stock.refined = 0;
   }
 }
-const WORKS: Record<BuffId, Work> = {
-  construction: new UpgradeWork('construction', 'constructionDays', 'constructionSpeed'),
-  research: new UpgradeWork('research', 'researchDays', 'researchSpeed'),
+// Training: the troops make the points, not the speedups. A promotion scores, and takes, the difference between the two
+// tiers; training takes all the speedups left.
+class TrainingWork extends Work<TroopRow> {
+  protected row(stock: Stock, row: TroopRow, speed: number): RowOutcome {
+    const one: RowOutcome = { reached: 0, points: 0, used: nothing(), missing: null };
+    const top = TROOPS[row.to], under = row.kind === 'promote' ? TROOPS[row.from] : { points: 0, seconds: 0 };
+    if (!top || !under || top.seconds <= under.seconds) return one;
+    const each = (top.seconds - under.seconds) / speed;
+    const fits = Math.floor((stock.own + stock.general) / each);
+    one.reached = row.kind === 'promote' ? Math.min(Math.max(0, Math.floor(row.count)), fits) : fits;
+    this.take(stock, one.used, one.reached * each);
+    one.points = one.reached * (top.points - under.points);
+    if (row.kind === 'promote' && one.reached < row.count) one.missing = { ...nothing(), own: (row.count - one.reached) * each - stock.own - stock.general };
+    return one;
+  }
+  // Not calculated: its days of speedups, its own and the general ones left, as her old sheet showed them.
+  protected notCalculated(stock: Stock, outcome: BuffOutcome): void { outcome.days = (stock.own + stock.general) / DAY_SECONDS; }
+}
+const WORKS = {
+  construction: new UpgradeWork('construction', 'constructionDays', 'constructionSpeed', 'crystals'),
+  research: new UpgradeWork('research', 'researchDays', 'researchSpeed', 'shards'),
   training: new TrainingWork('training', 'trainingDays', 'trainingSpeed')
 };
 
-export const generalKey = (day: Day): AmountKey => day === 'mon' ? 'generalMon' : day === 'tue' ? 'generalTue' : 'generalThu';
-export const refinedKey = (day: Day): AmountKey => day === 'tue' ? 'refinedTue' : 'refinedMon';
+// An account's three buffs worked in order. trainingTitle: the buff of the title held on Training day.
+export function outcomes(amounts: Amounts, plans: Plans, trainingTitle: number = MINISTER_TRAINING): Outcomes {
+  const stock: Stock = { crystals: amounts.fireCrystals, refined: amounts.refined, shards: amounts.shards, own: 0, general: amounts.generalDays * DAY_SECONDS };
+  return {
+    construction: WORKS.construction.outcome(stock, amounts, plans.construction, VICE_PRESIDENT),
+    research: WORKS.research.outcome(stock, amounts, plans.research, VICE_PRESIDENT),
+    training: WORKS.training.outcome(stock, amounts, plans.training, trainingTitle)
+  };
+}
 
-// One day's points for an account: the day's buffs in turn, sharing the day's general speedups and Refined.
-export function dayOutcome(day: Day, buffs: BuffId[], amounts: Amounts, plans: PlannedUpgrade[]): DayOutcome {
-  const outcome: DayOutcome = { points: 0, upgrades: new Map(), troops: null };
-  const purse: Purse = { crystals: of(amounts, 'crystals'), refined: of(amounts, refinedKey(day)), shards: of(amounts, 'shards'), ownSeconds: 0,
-    generalSeconds: of(amounts, generalKey(day)) * DAY_SECONDS };
-  for (const buff of buffs) {
-    purse.ownSeconds = of(amounts, WORKS[buff].ownDays) * DAY_SECONDS;
-    WORKS[buff].use(purse, amounts, plans, outcome);
-  }
-  outcome.points = Math.round(outcome.points);
-  return outcome;
+// A calculator's first rows when it is opened: one upgrade; for Training the promotion to the top tier and its training.
+export const newUpgradeRow = (): UpgradeRow => ({ what: 0, from: 0, to: -1 });
+export function newTroopRows(topTier: number): TroopRow[] {
+  const top = TROOPS[topTier] ? topTier : TROOP_TIERS[TROOP_TIERS.length - 1];
+  return TROOPS[top - 1] ? [{ kind: 'promote', from: top - 1, to: top, count: 0 }, { kind: 'train', from: top, to: top, count: 0 }] : [{ kind: 'train', from: top, to: top, count: 0 }];
+}
+
+// What was saved, read back safely: numbers only, rows of the right shape.
+const number = (value: unknown, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
+export function readAmounts(saved: unknown): Amounts {
+  const from = (saved ?? {}) as Record<string, unknown>;
+  const amounts = { ...BLANK_AMOUNTS };
+  (Object.keys(amounts) as (keyof Amounts)[]).forEach(key => { amounts[key] = Math.max(0, number(from[key])); });
+  return amounts;
+}
+export function readPlans(saved: unknown): Plans {
+  const from = (saved ?? {}) as Record<string, { open?: unknown; rows?: unknown }>;
+  const rows = (buff: BuffId) => Array.isArray(from[buff]?.rows) ? from[buff].rows as Record<string, unknown>[] : [];
+  const upgrades = (buff: 'construction' | 'research'): BuffPlan<UpgradeRow> => ({ open: from[buff]?.open === true,
+    rows: rows(buff).map(row => ({ what: number(row.what), from: number(row.from), to: number(row.to, -1) })).filter(row => UPGRADES[buff][row.what]) });
+  return { construction: upgrades('construction'), research: upgrades('research'),
+    training: { open: from.training?.open === true, rows: rows('training').map(row => ({ kind: row.kind === 'train' ? 'train' as const : 'promote' as const,
+      from: number(row.from), to: number(row.to), count: Math.max(0, number(row.count)) })).filter(row => TROOPS[row.to]) } };
 }
