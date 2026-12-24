@@ -29,78 +29,121 @@
 .sp-skill i { font-style: normal; font-size: 0.78125rem; font-weight: 600; color: var(--text-muted); }
 .sp-skill em { font-style: normal; font-weight: 800; color: var(--sp-green); }
 
-/* The application: the site's form (data-table.css .work-fields), each amount a picture and a number box with its unit
-   inside; the hint muted; at the foot the estimate and the spots applied for, each a name and its value on one line.
-   Save turns to Saved, green, once saved. */
-.sp-mine .work-fields { gap: 0.875rem 1rem; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
-.sp-row { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
-.sp-pic-item { width: 2rem; height: 2rem; object-fit: contain; flex: none; }
-.sp-box { position: relative; flex: 1; min-width: 0; }
-.sp-mine .text-input { min-height: 0; height: 2.125rem; width: 100%; padding: 0 0.625rem; font-size: 0.875rem; border-radius: 0.5rem; box-sizing: border-box; }
-.sp-box .text-input { padding-right: 2.5rem; font-variant-numeric: tabular-nums; }
-.sp-box i { position: absolute; right: 0.625rem; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 0.75rem; font-weight: 700;
-  color: var(--text-muted); pointer-events: none; }
-.sp-hint { margin: -0.5rem 0 0; font-size: 0.75rem; font-weight: 600; color: var(--text-faint); }
-.sp-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: 0.875rem; padding-top: 0.625rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 0.78125rem; font-weight: 700; color: var(--text-muted); }
-.sp-foot b { font-size: 0.9375rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; text-align: right; }
-.sp-foot + .sp-foot { margin-top: 0.375rem; padding-top: 0; border-top: none; }
-.sp-my-spots b { font-size: 0.8125rem; color: var(--sp-green); }
-.sp-save svg { color: var(--section); }
-.sp-save.saved { color: var(--sp-green); }
-.sp-save.saved svg { color: var(--sp-green); filter: none; }
+/* Interactive elements as Bootstrap draws them (her, 24 Dec: "Go study Bootstrap. Go see how interactive elements work"):
+   one look per kind of action, used everywhere on the page.
+   - .sp-btn: a small action in a row (Apply, Confirm): outlined in the page's colour, white words; done (Applied,
+     Confirmed): filled green with a tick.
+   - .sp-save: the card's main action, last, filled in the page's colour; Saved: green.
+   - .sp-seg: one choice among a few, joined buttons; the chosen one filled.
+   - .sp-badge: a count, a pill.
+   - .sp-group-in: a number box with its unit attached at the right, tinted, as Bootstrap's input group. */
+.sp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; min-width: 5.25rem; height: 1.875rem; padding: 0 0.75rem;
+  border-radius: 0.5rem; border: 1px solid color-mix(in srgb, var(--section) 50%, transparent); background: transparent;
+  font: inherit; font-size: 0.8125rem; font-weight: 700; color: #E6ECF8; cursor: pointer; white-space: nowrap; }
+@media (hover: hover) { .sp-btn:hover { background: color-mix(in srgb, var(--section) 28%, transparent); } }
+.sp-btn svg { width: 0.875rem; height: 0.875rem; }
+.sp-btn.on { border-color: #4FC37A; background: #3E9E63; color: #fff; }
+.sp-save { display: flex; align-items: center; justify-content: center; gap: 0.375rem; width: 100%; height: 2.75rem; margin-top: 0.875rem; border: none; border-radius: 0.625rem;
+  background: color-mix(in srgb, var(--section) 70%, #0d1424); font: inherit; font-size: 0.9375rem; font-weight: 800; color: #fff; cursor: pointer; }
+@media (hover: hover) { .sp-save:hover { background: var(--section); } }
+.sp-save svg { width: 1.125rem; height: 1.125rem; }
+.sp-save.saved { background: color-mix(in srgb, #4FC37A 22%, transparent); box-shadow: inset 0 0 0 1px #4FC37A; color: #9BE6B3; }
+.sp-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border: 1px solid color-mix(in srgb, var(--section) 60%, transparent); border-radius: 0.625rem; overflow: hidden; }
+.sp-seg-btn { height: 2.5rem; border: none; border-left: 1px solid color-mix(in srgb, var(--section) 45%, transparent); background: transparent; cursor: pointer;
+  font: inherit; font-size: 0.9375rem; font-weight: 700; color: #C9D3EA; }
+.sp-seg-btn:first-child { border-left: none; }
+@media (hover: hover) { .sp-seg-btn:not(.on):hover { background: rgba(255, 255, 255, 0.05); color: #fff; } }
+.sp-seg-btn.on { background: color-mix(in srgb, var(--section) 55%, transparent); color: #fff; font-weight: 800; }
+.sp-help { display: block; text-align: center; font-size: 0.8125rem; font-weight: 600; color: #C9D3EA; }
+.sp-help b { color: #fff; }
+.sp-group-in { display: flex; flex: 1; min-width: 0; }
+.sp-group-in .text-input { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; }
+.sp-group-in.unit .text-input { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.sp-addon { display: inline-flex; align-items: center; padding: 0 0.75rem; border-radius: 0 0.625rem 0.625rem 0; font-size: 0.8125rem; font-weight: 700; color: #E6ECF8;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); border-left: none; }
+.sp-badge { justify-self: start; padding: 0.125rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 800; color: #fff; white-space: nowrap;
+  background: color-mix(in srgb, var(--section) 45%, transparent); }
+
+/* The application: her form's card (Index.html), in the site's colours: everything centred; the title big in spaced
+   capitals, the title appointed in the page's colour, her note; each field's name in spaced capitals in the page's colour
+   above it (her gold), the amounts two to a row, picture beside its box; the types as her pills; Save in the corner. */
+.sp-mine { position: relative; padding: 1.125rem 1.125rem 1rem; text-align: center; }
+.sp-ttl { margin: 0; font-size: 1.25rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; line-height: 1.25; }
+.sp-role { margin: 0.25rem 0 0; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--section); }
+.sp-note { margin: 0.5rem auto 0; max-width: 34rem; font-size: 0.875rem; font-weight: 500; line-height: 1.45; color: #C9D3EA; }
+.sp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 1rem 1.25rem; margin-top: 1rem; text-align: left; }
+.sp-f { display: flex; flex-direction: column; gap: 0.4375rem; min-width: 0; }
+.sp-f.wide { grid-column: 1 / -1; }
+.sp-l { text-align: center; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--section) 80%, #fff); }
+.sp-row { display: flex; align-items: center; gap: 0.625rem; min-width: 0; }
+.sp-pic-item { width: 2.375rem; height: 2.375rem; object-fit: contain; flex: none; }
+.sp-mine .text-input { min-height: 0; height: 2.5rem; width: 100%; padding: 0 0.75rem; font-size: 0.9375rem; color: #fff; border-radius: 0.625rem; box-sizing: border-box; }
+.sp-box i { position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 0.8125rem; font-weight: 700;
+  color: #C9D3EA; pointer-events: none; }
+.sp-spots-picked { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.375rem; min-height: 2.5rem; align-items: center; }
+.sp-spots-picked span { padding: 0.375rem 0.625rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, #4FC37A 22%, transparent); border: 1px solid color-mix(in srgb, #4FC37A 60%, transparent); }
+.sp-spots-picked em { font-style: normal; font-size: 0.875rem; font-weight: 600; color: #C9D3EA; }
+.sp-points-line { margin: 1rem 0 0; padding-top: 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.875rem; font-weight: 700; color: #C9D3EA; }
+.sp-points-line b { margin-left: 0.5rem; font-size: 1.125rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
 
 /* A buff day's list: the title as the game shows it, with what it gives that day; then the spots. A free spot is quiet:
    its time faint and a small Apply. Applications say how many, in blue, with a mark at the left; a confirmed spot shows
    the player, white; the player's own spots are green. */
-.sp-title { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) 1.75rem; align-items: center; margin: 0 0 0.375rem; padding: 0.4375rem 0.125rem;
-  border-radius: 0.625rem; background: color-mix(in srgb, var(--sp-deep) 22%, transparent); }
-.sp-title-mid { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 0; }
-.sp-title-mid > div { display: flex; flex-direction: column; gap: 0.0625rem; min-width: 0; }
-.sp-title-pic { flex: none; width: 2.25rem; height: 2.25rem; object-fit: contain; }
-.sp-title-mid b { font-size: 0.875rem; font-weight: 800; color: var(--text); }
-.sp-title-mid span { font-size: 0.71875rem; font-weight: 600; color: var(--text-muted); }
-.sp-title-mid span > span { white-space: nowrap; }
-.sp-title-mid em { font-style: normal; font-weight: 800; color: var(--sp-green); }
-.sp-title-mid i { font-style: normal; color: var(--text-faint); }
+/* The list's header, as a table's and the game's title bar: the title's picture, its name and buffs that day; at the
+   right the day and date, applied and confirmed; Thursday's arrows at the ends. It stays on top while the spots scroll. */
+.sp-head { position: sticky; top: -0.75rem; z-index: 2; display: grid; grid-template-columns: 3.25rem minmax(0, 1fr) auto; align-items: center;
+  gap: 0 0.75rem; margin: -0.75rem -0.875rem 0.375rem; padding: 0.75rem 0.875rem; border-radius: var(--radius) var(--radius) 0 0;
+  background: color-mix(in srgb, var(--sp-deep) 40%, #121a2e); border-bottom: 1px solid color-mix(in srgb, var(--sp-blue) 30%, transparent); }
+.sp-head.steps { grid-template-columns: 1.75rem 3.25rem minmax(0, 1fr) auto 1.75rem; }
+.sp-head-pic { width: 3.25rem; height: 3.25rem; object-fit: contain; }
+.sp-head-title { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0; }
+.sp-head-title b { font-size: 1.0625rem; font-weight: 800; color: #fff; }
+.sp-head-title > span { font-size: 0.8125rem; font-weight: 600; color: #C9D3EA; }
+.sp-head-title span > span { white-space: nowrap; }
+.sp-head-title em, .sp-head-day em { font-style: normal; font-weight: 800; }
+.sp-head-title em { color: var(--sp-green); }
+.sp-head-title i { font-style: normal; color: #8E9AB8; }
+.sp-head-day { display: flex; flex-direction: column; align-items: flex-end; gap: 0.1875rem; text-align: right; }
+.sp-head-day b { font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.1em; color: var(--section); white-space: nowrap; }
+.sp-head-day span { font-size: 0.8125rem; font-weight: 600; color: #C9D3EA; white-space: nowrap; }
+.sp-head-day em { color: #fff; }
 .sp-title-step { width: 1.75rem; height: 1.75rem; display: inline-flex; align-items: center; justify-content: center; border: none; background: none; padding: 0;
   color: color-mix(in srgb, var(--sp-blue) 70%, var(--text)); cursor: pointer; }
 .sp-title-step svg { width: 1.125rem; height: 1.125rem; }
 .sp-spots { display: flex; flex-direction: column; }
-.sp-spot { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.045);
-  box-shadow: inset 2px 0 0 transparent; }
-.sp-spot-line { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); align-items: center; gap: 0 0.5rem; min-height: 2rem;
+.sp-spot { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 0.5rem; padding-right: 0.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05); border-left: 3px solid transparent; }
+.sp-spot-line { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto 1rem; align-items: center; gap: 0 0.5rem; min-height: 2.5rem;
   padding: 0 0.25rem 0 0.5rem; border: none; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .sp-spot-line:disabled { cursor: default; }
-.sp-time { font-size: 0.78125rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-faint); }
-.sp-who { display: flex; align-items: baseline; gap: 0.375rem; min-width: 0; }
-.sp-who b { font-size: 0.8125rem; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sp-who small, .sp-app-name small { font-size: 0.6875rem; font-weight: 700; color: var(--text-faint); }
-.sp-asked { font-size: 0.75rem; font-weight: 700; color: color-mix(in srgb, var(--sp-blue) 75%, var(--text)); }
-.sp-spot.asked, .sp-spot.taken { box-shadow: inset 2px 0 0 color-mix(in srgb, var(--sp-blue) 70%, transparent); }
-.sp-spot.asked .sp-time, .sp-spot.taken .sp-time { color: var(--text); }
-.sp-spot.open { background: color-mix(in srgb, var(--sp-deep) 18%, transparent); }
-.sp-apply { display: inline-flex; align-items: center; gap: 0.25rem; justify-self: end; border: none; background: none; font: inherit; cursor: pointer;
-  padding: 0.25rem 0.5rem; font-size: 0.75rem; font-weight: 700; color: var(--text-faint); }
-@media (hover: hover) { .sp-apply:hover { color: var(--text); } }
-.sp-apply svg { width: 0.875rem; height: 0.875rem; }
-.sp-apply.on { color: var(--sp-green); }
-.sp-spot.mine { box-shadow: inset 2px 0 0 var(--sp-green); }
-.sp-spot.mine .sp-time { color: var(--sp-green); }
+@media (hover: hover) { .sp-spot-line:not(:disabled):hover { background: rgba(255, 255, 255, 0.04); } }
+.sp-time { font-size: 0.875rem; font-weight: 700; font-variant-numeric: tabular-nums; color: #C9D3EA; }
+.sp-who { display: flex; align-items: center; gap: 0.375rem; min-width: 0; }
+.sp-who svg { width: 0.9375rem; height: 0.9375rem; color: #7DD69B; flex: none; }
+.sp-who b { font-size: 0.875rem; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-who small, .sp-app-name small { font-size: 0.75rem; font-weight: 700; color: #A9B5D2; }
+.sp-chev { display: inline-flex; color: #A9B5D2; transition: transform .15s; }
+.sp-chev svg { width: 0.875rem; height: 0.875rem; }
+.sp-spot.open .sp-chev { transform: rotate(90deg); }
+.sp-spot.asked .sp-time, .sp-spot.taken .sp-time { color: #fff; }
+.sp-spot.taken { border-left-color: #4FC37A; }
+.sp-spot.asked { border-left-color: color-mix(in srgb, var(--section) 80%, transparent); }
+.sp-spot.open { background: color-mix(in srgb, var(--section) 12%, transparent); }
+.sp-spot.mine { border-left-color: #4FC37A; background: color-mix(in srgb, #4FC37A 8%, transparent); }
 /* A spot's applications: each player (alliance muted, Best on the first when there are several), his points, Confirm
    for R4s; under them what he has, picture + number. */
 .sp-applications { grid-column: 1 / -1; display: flex; flex-direction: column; padding: 0 0.5rem 0.5rem 0.75rem; }
-.sp-application { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: baseline; gap: 0.125rem 0.75rem; padding: 0.4375rem 0; }
+.sp-application { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0.125rem 0.75rem; padding: 0.4375rem 0; }
 .sp-application + .sp-application { border-top: 1px solid rgba(255, 255, 255, 0.06); }
 .sp-app-name { display: flex; align-items: baseline; gap: 0.375rem; min-width: 0; }
 .sp-app-name b { font-size: 0.8125rem; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sp-best { font-style: normal; font-size: 0.625rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sp-green); }
-.sp-points { font-size: 0.8125rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
-.sp-confirm { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--text); }
-.sp-confirm svg { width: 0.875rem; height: 0.875rem; color: var(--section); }
-.sp-confirm.on, .sp-confirm.on svg { color: var(--sp-green); }
+.sp-best { font-style: normal; padding: 0.0625rem 0.4375rem; border-radius: 999px; font-size: 0.6875rem; font-weight: 800; color: #0f1a12; background: #7DD69B; }
+.sp-points { display: flex; flex-direction: column; align-items: flex-end; font-size: 0.9375rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.sp-points small { font-size: 0.6875rem; font-weight: 700; color: #A9B5D2; }
 .sp-application.confirmed .sp-app-name b { color: var(--sp-green); }
-.sp-has { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.125rem 0.75rem; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.sp-has { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.125rem 0.75rem; font-size: 0.8125rem; font-weight: 700; color: #E6ECF8; font-variant-numeric: tabular-nums; }
 .sp-has span { display: inline-flex; align-items: center; gap: 0.1875rem; }
 .sp-has-pic { width: 1rem; height: 1rem; object-fit: contain; }
 .sp-add { align-self: flex-start; margin-top: 0.375rem; }
