@@ -12,7 +12,6 @@ import { escapeForPage } from './escape.ts';
 import { GEAR } from './shell.ts';
 import { ADD_ICON } from './invite-row.ts';
 import { imageUrl } from './event-icon.ts';
-import { eventCardStyle } from './next-up.ts';
 import { forgetPlayerSearch, playerSearchChoice, playerSearchField } from './player-search.ts';
 import { savePrepApplication, savePrepConfirmed, savePrepSettings, type PrepApplicationRow, type PrepConfirmedRow, type PrepSettingsRow } from '../data/svs-prep.ts';
 
@@ -223,8 +222,9 @@ const dateText = (day: number) => { const date = dateOf(day);
 // research day, his Training on Thursday; the Minister of Education's Training and Capacity.
 const titleBuffs = (title: Title, section: Section) =>
   TITLE_BUFFS[title].filter(([name]) => name === 'Capacity' || section.has(name.toLowerCase() as Buff));
-// Every card in SvS's colours, as every event panel is (her, 24 Dec 03:57: the day colours did not work).
-const dayStyle = (_section: Section) => eventCardStyle('svs');
+// Every card in SvS's blue with only a hint of its red (her, 24 Dec 04:32: "at most ... one tiny little tint of red"):
+// the card's own look in svs-prep.css.
+const dayStyle = (_section: Section) => '';
 
 // The state buffs announced (her, 24 Dec: "That's an announcement ... They have to look different"): one band across the
 // top, "State buffs" at the left; the days centred in the rest with the same space between them, each day once, written in
