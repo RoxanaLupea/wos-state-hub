@@ -1,5 +1,4 @@
-import { prepClick, prepControls, prepPage, type PrepSource } from './ui/svs-prep.ts';
-import type { PrepApplicationRow, PrepConfirmedRow, PrepSettingsRow } from './data/svs-prep.ts';
+import { prepChange, prepClick, prepControls, prepPage, type PrepSource } from './ui/svs-prep.ts';
 import './ui/tokens.css';
 import { hiveCarries, hiveMapPage, type MapCity } from './ui/hive-map.ts';
 import './ui/layout.css';
@@ -2803,7 +2802,7 @@ const startAtTop = { calendar: false, panel: false, wholePage: false };
 // lists, Records, a profile, the New group list, the filters, a pop-up's list, and a
 // working page on a computer. Each is put back where it was after a drawing.
 const KEPT_BOXES = '.inv .lists, .inv .rscroll, .inv .prof-card, .inv .sheet, .inv .ng-list, .inv .ng-who, ' +
-  '.filters-scroll, .leave-prompt-box, .fort-board.fort-season, .season-merge .fp-side, .work-page, .admin-page';
+  '.filters-scroll, .leave-prompt-box, .fort-board.fort-season, .season-merge .fp-side, .work-page, .admin-page, .sp-mine-days, .sp-spots';
 
 // The kept boxes, each named by its classes (the ones that change with what is shown,
 // like the faded edges, left out) and its place among the boxes named the same.
@@ -3746,7 +3745,7 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'transfers' && subPage === 'invites' ? invitesPage(invitesContext()) :
       view.openPage === 'transfers' && subPage === 'records' ? recordsPage(invitesContext()) :
       view.openPage === 'event' && subPage === 'preparation' && currentEventTypeId() === 'svs'
-        ? prepPage(isAdmin(person), prepStartDay(), todayNumber(), myTopTroopTier(), prepSource()) :
+        ? prepPage(isAdmin(person), prepStartDay(), todayNumber(), prepSource()) :
       view.openPage === 'event' && subPage === 'battle' && currentEventTypeId() === 'svs' ? svsBattleMarkup() :
       view.openPage === 'event' && subPage === 'battle-map' && currentEventTypeId() === 'svs' ? battlePageMarkup('map') :
       workingPageMarkup(view.openPage, subPage);
@@ -3857,33 +3856,19 @@ function currentEventRun(): Occurrence | null {
   return (viewed ? runNowOrNext(runs.filter(one => one.eventTypeId === viewed)) : null) ?? runNowOrNext(runs);
 }
 
-// The highest troop tier of the person's accounts, from their game reads (0 until read): SvS Preparation counts training
-// points with it.
-function myTopTroopTier(): number {
-  const mine = (rowsOf('game_accounts') ?? []).filter(one => one.owner_id === person?.userId);
-  const tiers = mine.flatMap(one => Object.values(gameReads.get(String(one.in_game_id ?? ''))?.troops ?? {}).map(troop => Number((troop as { tier?: number })?.tier) || 0));
-  return tiers.length ? Math.max(...tiers) : 0;
-}
-
-// SvS Preparation's saved rows for its week, and the person's main account, which applies (supabase/svs-prep.sql).
-// After a save the tables are read again; the page draws again unless the player is typing.
+// The person's accounts for SvS Preparation, main first, farms too: each with its name and picture from the game and the
+// highest troop tier read (0 until read).
 function prepSource(): PrepSource {
-  const prepDate = textFromDay(prepStartDay());
-  const main = myGameAccounts()[0];
-  const me = main?.in_game_id ? { id: String(main.in_game_id), name: String(main.in_game_name ?? main.in_game_id),
-    tag: alliances.find(one => one.id === main.alliance_id)?.tag ?? '' } : null;
-  const ofWeek = (table: string) => (rowsOf(table) ?? []).filter(row => String(row.prep_date) === prepDate);
-  return {
-    prepDate, me, ready: rowsOf('svs_prep_applications') !== null && rowsOf('game_accounts') !== null,
-    settings: (ofWeek('svs_prep_settings')[0] ?? null) as unknown as PrepSettingsRow | null,
-    applications: ofWeek('svs_prep_applications') as unknown as PrepApplicationRow[],
-    confirmed: ofWeek('svs_prep_confirmed') as unknown as PrepConfirmedRow[],
-    saved: () => {
-      void rereadTables('svs_prep_settings', 'svs_prep_applications', 'svs_prep_confirmed').then(() => {
-        if (!(document.activeElement instanceof HTMLElement && document.activeElement.closest('.sp-mine'))) draw();
-      });
-    }
-  };
+  const order = (row: Row) => ['main', 'alt', 'farm'].indexOf(String(row.kind));
+  const rows = (rowsOf('game_accounts') ?? []).filter(one => person && one.owner_id === person.userId && one.in_game_id)
+    .sort((left, right) => order(left) - order(right) || Number(left.sort_order ?? 0) - Number(right.sort_order ?? 0));
+  return { characters: rows.map(row => {
+    const read = gameReads.get(String(row.in_game_id));
+    const tiers = Object.values(read?.troops ?? {}).map(troop => Number((troop as { tier?: number })?.tier) || 0);
+    return { id: String(row.in_game_id), name: String(read?.name ?? row.in_game_name ?? row.in_game_id), avatar: read?.avatar ?? null,
+      tag: alliances.find(one => one.id === row.alliance_id)?.tag ?? '', kindWord: row.kind === 'main' ? 'Main' : row.kind === 'farm' ? 'Farm' : 'Alt',
+      topTier: Math.max(0, ...tiers) };
+  }) };
 }
 
 // SvS Preparation's Monday: the preparation running now, or the next.
@@ -7478,6 +7463,8 @@ function startListening(): void {
     setBattleRedraw(draw);
     // SvS Plan and Battle map: a field left or a choice picked in a draft.
     document.addEventListener('change', event => { if (event.target instanceof HTMLElement) battleChange(event.target); });
+    // SvS Preparation: a planned upgrade's pick changes the levels after it, so the page draws again.
+    document.addEventListener('change', event => { if (event.target instanceof HTMLElement && prepChange(event.target)) draw(); });
     // The Tyrant Schedule's Next countdown, in minutes and seconds, every second (her, 12 Dec 08:19). Each keeps the
     // page's own now (a test time too) as its start.
     const startedAt = Date.now();
