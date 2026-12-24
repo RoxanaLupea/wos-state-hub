@@ -383,13 +383,14 @@ function person(one: Holder, estimate: string, listKey: string, held: boolean): 
 
 // One application under an opened spot: the name and alliance (Best on the first of several), the estimate, Confirm for
 // R4s; under them what he has and his comments for the day's buffs.
-function applicationLine(section: Section, one: Applicant | Holder, estimate: string, extra: { best?: boolean; confirmKey?: string; confirmed?: boolean }): string {
+function applicationLine(section: Section, one: Applicant | Holder, estimate: string, extra: { listKey: string; best?: boolean; confirmKey?: string; confirmed?: boolean }): string {
+  // R4s: Confirm; on the one who has the spot it is Remove (her, 24 Dec 22:49: "The second button should turn into remove").
   const confirm = extra.confirmKey === undefined ? '' :
-    `<button type="button" class="sp-btn${extra.confirmed ? ' on' : ''}" data-prep="confirm|${extra.confirmKey}|${extra.confirmed ? '' : one.id}">${extra.confirmed ? TICK + 'Confirmed' : 'Confirm'}</button>`;
+    `<button type="button" class="sp-btn" data-prep="confirm|${extra.confirmKey}|${extra.confirmed ? '' : one.id}">${extra.confirmed ? 'Remove' : 'Confirm'}</button>`;
   const face = faceOf(one);
   return `<div class="sp-application${extra.confirmed ? ' confirmed' : ''}${one.id === myId() ? ' me' : ''}">` +
     `<span class="sp-app-name">${face.picture}<b>${escapeForPage(face.name)}</b><small>${escapeForPage(face.tag)}</small>${extra.best ? '<em class="sp-best">Best</em>' : ''}</span>` +
-    `<span class="sp-points"><b>${estimate || '—'}</b><small>estimate</small></span>${confirm}` +
+    `<span class="sp-points"><b${one.id === myId() ? ` data-live="list-${extra.listKey}"` : ''}>${estimate || '—'}</b><small>estimate</small></span>${confirm}` +
     `<span class="sp-has">${'amounts' in one ? hasLine(section, one.amounts) : ''}</span>` +
     ('comments' in one ? section.buffs.map(buff => (one.comments[buff.id] ?? '').trim()).filter(Boolean).map(words => `<span class="sp-app-comment">${escapeForPage(words)}</span>`).join('') : '') + `</div>`;
 }
@@ -441,7 +442,7 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
     if (open) {
       const holder = confirmed && !applications.some(one => one.id === confirmed.id) ? [everyone.get(confirmed.id) ?? confirmed] : [];
       rows += `<div class="sp-applications">` + [...holder, ...applications].map((one, place) => applicationLine(section, one, words(one.id),
-        { best: place === 0 && !holder.length && applications.length > 1, confirmKey: admin ? key : undefined, confirmed: confirmed?.id === one.id })).join('') + `</div>`;
+        { listKey, best: place === 0 && !holder.length && applications.length > 1, confirmKey: admin ? key : undefined, confirmed: confirmed?.id === one.id })).join('') + `</div>`;
     }
     rows += '</div>';
   }
@@ -658,6 +659,8 @@ if (typeof document !== 'undefined') {
   });
   document.addEventListener('change', event => {
     const select = event.target as HTMLSelectElement;
+    // Done with a box: the lists are drawn again with what he typed (their order, the opened spot).
+    if (select.tagName === 'INPUT' && select.closest('.sp-forms')) { source?.saved(); return; }
     if (select.tagName !== 'SELECT' || !select.dataset.plan || !select.closest('.sp-forms')) return;
     setPlan(select.dataset.plan, select.value);
     redrawMine();
@@ -717,7 +720,8 @@ export function prepClick(target: HTMLElement): boolean {
     const was = prep.confirmed[key] ?? null;
     const holder = rest[3] ? holderOf(rest[3]) : null;
     saveSpot(key, holder);
-    prep.toast = holder ? { words: `${escapeForPage(holder.name)} confirmed for ${spotText(Number(rest[2]))}`, undo: { key, was } } : null;
+    prep.toast = holder ? { words: `${escapeForPage(holder.name)} confirmed for ${spotText(Number(rest[2]))}`, undo: { key, was } }
+      : was ? { words: `${escapeForPage(faceOf(was).name)} removed from ${spotText(Number(rest[2]))}`, undo: { key, was } } : null;
   } else if (what === 'undo') {
     if (prep.toast?.undo) saveSpot(prep.toast.undo.key, prep.toast.undo.was);
     prep.toast = null;
