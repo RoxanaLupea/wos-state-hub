@@ -552,9 +552,11 @@ and Alliance requests as three cards on one page.
   before withdrawing or cancelling. Add appointment and the gear as before.
   Code: src/ui/svs-prep.ts (page; BuffKind > UpgradeKind > Construction/Research, Training; Section), svs-prep-plan.ts (calculator:
   Work > UpgradeWork, TrainingWork; outcomes()), src/data/prep-costs.ts (costs, sources), src/data/svs-prep.ts (saving).
-  Database: supabase/svs-prep.sql (three tables). NOT RUN YET at 13:40: Supabase asked her to confirm and got no answer; she has said
-  yes to the tables. Until it runs nothing saves on the preview.
-  Waits on her: the confirmation for the tables; then the test in her Chrome (apply, confirm, withdraw, unconfirm, calculators).
+  Database: supabase/svs-prep.sql (three tables), run 24 Dec 17:20 on her yes. The rules checked in the database as a player and as
+  an admin, rolled back: a player applies and changes only his own, cannot confirm, cancels only his own confirmed spot; admins
+  confirm, unconfirm and save the settings.
+  Checked in her Chrome on the preview (13:43, before the tables): the page loads, the calculators give the sketch's numbers.
+  Not yet checked there: the clicks that save (apply, confirm, withdraw, unconfirm); her Chrome was disconnected at 17:20.
   Not done, hers to say when: notifications (confirmed -> the player; a confirmed player cancels -> the admins), the phone ("no phone
   renders until we have it set up"), the picker for buildings and research with game pictures (she would have to send them), normal
   and Exalted research in the calculator (Exalted: no level costs found), which character applies (now the main account), comments
