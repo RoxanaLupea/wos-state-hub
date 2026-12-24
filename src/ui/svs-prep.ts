@@ -184,8 +184,16 @@ const prep = {
   confirmed: { 'construction-research|vp|2': 'p4' } as Record<string, string>,
   // The player's application.
   mine: { amounts: { ...BLANK }, comments: {} as Record<string, string>, spots: {} as Record<string, number[]>,
-    saved: {} as Record<string, boolean> }
+    saved: {} as Record<string, boolean> },
+  // The guided path per buff day (her, 24 Dec: "guide you so you feel it out without having to find things"): 1 what you
+  // will use, 2 your times, 3 check and send; sent: the application is with the R4s.
+  step: {} as Record<string, number>,
+  sent: {} as Record<string, boolean>,
+  picked: '' as string,            // the spot just picked, drawn landing in the tray
+  toast: null as null | { words: string; undo?: { key: string; was: string } },
+  me: { name: 'You', tag: 'DVL' }
 };
+const stepOf = (key: string) => prep.step[key] ?? 1;
 
 function sections(): Section[] {
   const byDay = new Map<Day, BuffKind[]>();
@@ -215,7 +223,6 @@ const dateText = (day: number) => { const date = dateOf(day); return `${FULL_WEE
 // research day, his Training on Thursday; the Minister of Education's Training and Capacity.
 const titleBuffs = (title: Title, section: Section) =>
   TITLE_BUFFS[title].filter(([name]) => name === 'Capacity' || section.has(name.toLowerCase() as Buff));
-const confirmedCount = (section: Section) => Object.keys(prep.confirmed).filter(key => key.startsWith(section.key + '|')).length;
 
 // A buff day's state buffs (her, 23 Dec: "let's keep the state buffs for the state buffs and the minister position to the
 // minister positions"): the date, the most important, as the card's head; then the President's skills used that day (all
@@ -231,80 +238,136 @@ function buffCard(section: Section, prepStart: number, today: number, index: num
     head(dateText(day)) + `<div class="sp-skills">${skills}</div></section>`;
 }
 
-// The player's application for a buff day: her form's card (her, 23-24 Dec: "Everything was grouped together. The images
-// for things were placed in a certain spot. The numbers were in a certain spot. I designed that on purpose"; "that one
-// was structured, had purpose, had intent for every single row"). Centred, in her form's order: the day and buffs as the
-// card's title, the title appointed, her note saying what to do and how spots are given (Preferred and Backup times are
-// now the spots applied for on the list), the type as her pills, each amount its name above and its picture beside its
-// box, two to a row, the spots applied for, the comment, and the points it makes. Save in the corner where her Clear was.
-const NOTE_SPOTS = 'Fill in what you will use, then Apply on the spots you want in the list. Spots go to the highest amounts first, so apply for a few in case yours is taken.';
-const NOTE_TRAINING = 'Fill in what you will use, then Apply on the spots you want in the list. Priority is given to high speedup amounts and those promoting a troop tier, so apply for a few in case yours is taken. If you don’t qualify for Minister of Education, Vice President is the backup: say so in the comment if you’d rather not be considered for it.';
-function applicationCard(section: Section, index: number): string {
+// The player's application for a buff day, a guided path (her, 24 Dec: "guide you so you feel it out without having to
+// find things and look for them"; "It's poor design when you look at a thing and you wonder, do I have to do anything?").
+// The steps show at the top, done ones ticked; each step says what to do, has one filled button to go on and an outlined
+// one to go back. 1: the amounts (her form's fields, each saying what it means), the points counting live. 2: the times,
+// picked on the list, which opens up for it; the picks land in a tray. 3: everything to check, the comment, Send. Once sent,
+// the card is the player's status: waiting with his rank on each spot, or confirmed with the countdown.
+const HELP: Partial<Record<keyof Amounts, string>> = {
+  constructionDays: 'Days of construction speedups you will use', researchDays: 'Days of research speedups you will use',
+  fireCrystals: 'Fire Crystals you will spend on buildings', refined: 'Refined Fire Crystals you will spend',
+  shards: 'Shards for Helios or Exalted research', trainingDays: 'Days of training speedups you will use',
+  trainingSpeed: 'Your training speed, from Bonus Overview', toPromote: 'Troops of the tier below that you can promote'
+};
+const STEP_NAMES = ['What you will use', 'Your times', 'Check and send'];
+function mySpots(section: Section): number[] {
+  return section.titles.flatMap(title => prep.mine.spots[section.key + '|' + title] ?? []).sort((x, y) => x - y);
+}
+// The player's rank on a spot: 1 + those who applied there with more points.
+function myRank(section: Section, spot: number): number {
+  const mine = section.points(prep.mine.amounts);
+  return 1 + section.applicants().filter(one => section.spotsOf(one).includes(spot) && section.points(one.amounts) > mine).length;
+}
+const pointsText = (points: number) => Number.isFinite(points) && points > 0 ? points.toLocaleString('en-US') : '0';
+function applicationCard(section: Section, index: number, prepStart: number): string {
   const a = prep.mine.amounts;
   const key = section.key;
-  const saved = prep.mine.saved[key];
-  // The card's one main action, last, as her form's Submit: a filled button; Saved, green, until something changes.
-  const save = `<button type="button" class="sp-save${saved ? ' saved' : ''}" data-prep="save|${key}">${saved ? TICK : ''}<span>${saved ? 'Saved' : 'Save application'}</span></button>`;
-  const mine = section.titles.flatMap(title => prep.mine.spots[key + '|' + title] ?? []).sort((x, y) => x - y);
+  const step = stepOf(key);
+  const spots = mySpots(section);
   const points = section.points(a);
-  // His troops' tier comes from his account's game read (her, 23 Dec: "we said we would determine the troops"): help text
-  // under the training type.
-  const tierText = `<span class="sp-help">${a.topTier ? `Your troops: <b>T${a.topTier}</b>, from your account` : 'Your troops’ tier comes from your account once it is read'}</span>`;
-  const pills = (kind: 'researchType' | 'trainingType', label: string, words: string[]) => `<div class="sp-f wide"><span class="sp-l">${label}</span>` +
-    `<div class="sp-seg" role="radiogroup">${words.map(word => `<button type="button" role="radio" aria-checked="${a[kind] === word}" class="sp-seg-btn${a[kind] === word ? ' on' : ''}" data-prep="type|${kind}|${word}">${word}</button>`).join('')}</div>${kind === 'trainingType' ? tierText : ''}</div>`;
-  const fields = section.shownFields(a);
-  const amounts = fields.map((field, i) => `<label class="sp-f${fields.length % 2 && i === fields.length - 1 ? ' wide' : ''}"><span class="sp-l">${field.name}</span>` +
-    `<span class="sp-row">${itemPic(field, 'sp-pic-item')}<span class="sp-group-in${field.unit ? ' unit' : ''}"><input class="text-input" inputmode="numeric" placeholder="0" data-amount="${field.key}" value="${a[field.key] || ''}">` +
-    `${field.unit ? `<span class="sp-addon">${field.unit}</span>` : ''}</span></span></label>`).join('');
-  const comment = prep.mine.comments[key] ?? '';
-  return `<div class="sp-card glass sp-mine${phoneShown(section)}" style="order:${index * 3 + 1}">` +
-    `<h3 class="sp-ttl">${DAY_NAME[section.day]} – ${section.name}</h3>` +
-    `<p class="sp-role">${section.titles.map(title => TITLE_NAME[title]).join(' / ')}</p>` +
-    `<p class="sp-note">${section.has('training') ? NOTE_TRAINING : NOTE_SPOTS}</p>` +
-    `<div class="sp-grid">` +
-    (section.has('research') ? pills('researchType', 'Research type', ['Normal', 'Helios', 'Exalted']) : '') +
-    (section.has('training') ? pills('trainingType', 'Training type', TRAINING_KINDS) : '') + amounts +
-    `<div class="sp-f wide"><span class="sp-l">Your spots</span><div class="sp-spots-picked">${mine.length ? mine.map(spot => `<span>${spotText(spot)}</span>`).join('') : '<em>None yet: Apply on the list</em>'}</div></div>` +
-    `<label class="sp-f wide"><span class="sp-l">Comment</span><input class="text-input" data-comment="${key}" value="${escapeForPage(comment)}"></label>` +
-    `</div>` +
-    `<p class="sp-points-line">Estimated points <b>${Number.isFinite(points) && points > 0 ? points.toLocaleString('en-US') : '—'}</b></p>${save}</div>`;
+  const card = (inner: string) => `<div class="sp-card glass sp-mine${phoneShown(section)}" data-section="${key}" style="order:${index * 3 + 1}">` +
+    `<h3 class="sp-ttl">${DAY_NAME[section.day]} – ${section.name}</h3><p class="sp-role">${section.titles.map(title => TITLE_NAME[title]).join(' / ')}</p>${inner}</div>`;
+  if (prep.sent[key]) {
+    const mineConfirmed = Object.entries(prep.confirmed).find(([spotKey, id]) => spotKey.startsWith(key + '|') && id === 'me');
+    if (mineConfirmed) {
+      const spot = Number(mineConfirmed[0].split('|')[2]);
+      const startsIn = (section.dayNumber(prepStart) * 1440 + spot * 30) - Math.floor(Date.now() / 60000);
+      const wait = startsIn > 0 ? `in ${Math.floor(startsIn / 1440)} days ${Math.floor(startsIn % 1440 / 60)} h` : 'now';
+      return card(`<div class="sp-state conf">${TICK}<div><small>Your spot is confirmed</small><b>${DAY_NAME[section.day]} ${spotText(spot)} UTC</b><span>Starts ${wait}. Be online with your speedups ready.</span></div></div>` +
+        `<button type="button" class="sp-btn sp-wide" data-prep="edit|${key}">Change my application</button>`);
+    }
+    return card(`<div class="sp-state wait"><div><small>Sent · waiting for the R4s</small><b>${pointsText(points)} points</b>` +
+      `<span>The R4s give each spot to the most points. Where you stand now:</span></div></div>` +
+      `<div class="sp-ranks">${spots.map(spot => `<div><span>${spotText(spot)}</span><b>#${myRank(section, spot)}</b></div>`).join('')}</div>` +
+      `<button type="button" class="sp-btn sp-wide" data-prep="edit|${key}">Change my application</button>`);
+  }
+  const bar = `<ol class="sp-steps">${STEP_NAMES.map((name, i) => `<li class="${i + 1 < step ? 'done' : i + 1 === step ? 'now' : ''}"><i>${i + 1 < step ? TICK : i + 1}</i><span>${name}</span></li>`).join('')}</ol>`;
+  const live = `<p class="sp-live">Estimated points <b>${pointsText(points)}</b></p>`;
+  let body = '';
+  if (step === 1) {
+    const pills = (kind: 'researchType' | 'trainingType', label: string, words: string[], help: string) => `<div class="sp-f wide"><span class="sp-l">${label}</span>` +
+      `<div class="sp-seg" role="radiogroup">${words.map(word => `<button type="button" role="radio" aria-checked="${a[kind] === word}" class="sp-seg-btn${a[kind] === word ? ' on' : ''}" data-prep="type|${kind}|${word}">${word}</button>`).join('')}</div>` +
+      `<span class="sp-help">${help}</span></div>`;
+    const fields = section.shownFields(a);
+    const amounts = fields.map((field, i) => `<label class="sp-f${fields.length % 2 && i === fields.length - 1 ? ' wide' : ''}"><span class="sp-l">${field.name}</span>` +
+      `<span class="sp-row">${itemPic(field, 'sp-pic-item')}<span class="sp-group-in${field.unit ? ' unit' : ''}"><input class="text-input" inputmode="numeric" placeholder="0" data-amount="${field.key}" value="${a[field.key] || ''}">` +
+      `${field.unit ? `<span class="sp-addon">${field.unit}</span>` : ''}</span></span><span class="sp-help">${HELP[field.key] ?? ''}</span></label>`).join('');
+    const tier = a.topTier ? `Your troops: <b>T${a.topTier}</b>, from your account` : 'Your troops’ tier comes from your account once it is read';
+    body = `<p class="sp-note">How much will you use on ${DAY_NAME[section.day]}? The R4s give spots to the most points first.</p><div class="sp-grid">` +
+      (section.has('research') ? pills('researchType', 'Research type', ['Normal', 'Helios', 'Exalted'], 'Helios and Exalted also use Shards; Exalted uses Refined') : '') +
+      (section.has('training') ? pills('trainingType', 'Speedups for', TRAINING_KINDS, tier) : '') + amounts + `</div>` + live +
+      `<div class="sp-nav"><span></span><button type="button" class="sp-save" data-prep="next|${key}">Next: pick your times ${ARROW('right')}</button></div>`;
+  } else if (step === 2) {
+    body = `<p class="sp-note">Tap <b>Apply</b> on the spots you can be online for in the ${DAY_NAME[section.day]} list. Pick 2 or 3, so you have a backup if one goes to someone with more points.</p>` +
+      `<div class="sp-tray${spots.length ? '' : ' empty'}">${spots.length ? spots.map(spot => `<button type="button" class="sp-chip${prep.picked === key + '|' + spot ? ' land' : ''}" data-prep="unpick|${key}|${spot}">${spotText(spot)}<i>×</i></button>`).join('') : '<em>No spots yet: use Apply in the list</em>'}</div>` + live +
+      `<div class="sp-nav"><button type="button" class="sp-btn" data-prep="back|${key}">${ARROW('left')}Back</button>` +
+      `<button type="button" class="sp-save" data-prep="next|${key}"${spots.length ? '' : ' disabled'}>Next: check and send ${ARROW('right')}</button></div>`;
+  } else {
+    // Only what he filled in; nothing at 0.
+    const has = section.shownFields(a).filter(field => (a[field.key] as number) > 0).map(field => `<span class="sp-value">${itemPic(field, 'sp-value-pic')}<b>${amountText(field, a[field.key] as number)}</b>${field.icon ? '' : `<i>${field.name}</i>`}</span>`).join('');
+    const types = [section.has('research') ? a.researchType + ' research' : '', section.has('training') ? a.trainingType : ''].filter(Boolean).join(' · ');
+    body = `<div class="sp-review"><div><span class="sp-l">You will use</span>${types ? `<p class="sp-type">${types}</p>` : ''}<div class="sp-values">${has}</div></div>` +
+      `<div><span class="sp-l">Your spots</span><div class="sp-tray">${spots.map(spot => `<span class="sp-chip">${spotText(spot)}</span>`).join('')}</div></div>` +
+      `<div class="sp-big-points"><span>Estimated points</span><b>${pointsText(points)}</b></div>` +
+      `<label class="sp-f wide"><span class="sp-l">Comment for the R4s <small>(optional)</small></span><input class="text-input" data-comment="${key}" value="${escapeForPage(prep.mine.comments[key] ?? '')}"></label></div>` +
+      `<div class="sp-nav"><button type="button" class="sp-btn" data-prep="back|${key}">${ARROW('left')}Back</button>` +
+      `<button type="button" class="sp-save" data-prep="send|${key}">${TICK}Send application</button></div>`;
+  }
+  return card(bar + `<div class="sp-step-body" data-step="${step}">${body}</div>`);
 }
 
-// A buff day's list, as the game's appointments: the title with what it gives that day, then its 48 half-hour spots.
-// A free spot stays quiet (its time, Apply); a spot with applications says how many; a confirmed spot shows the player.
-// A tap opens its applications: each player, what he has and his points, the best first; R4s confirm one, or add one.
+// Who applied on a buff day, the player too once he has sent his application.
+interface Entry { id: string; name: string; tag: string; amounts: Amounts; spots: number[] }
+function entries(section: Section, title: Title): Entry[] {
+  const list: Entry[] = section.applicants().map(one => ({ id: one.id, name: one.name, tag: one.tag, amounts: one.amounts, spots: section.spotsOf(one) }));
+  if (prep.sent[section.key]) list.push({ id: 'me', name: prep.me.name, tag: prep.me.tag, amounts: prep.mine.amounts, spots: prep.mine.spots[section.key + '|' + title] ?? [] });
+  return list;
+}
+
+// A buff day's list, as the game's appointments (her screenshots): one header with the title, its buffs that day, the day,
+// applied and confirmed; then its 48 half-hour spots. Under the header a line says what to do now: fill in step 1 first,
+// or Apply on 2 or 3 spots (only then do the Apply buttons show, with where the player would rank), or that it is sent.
+// For R4s, a queue instead: how many are placed, the best player not placed yet with the times he asked for; a tap on one
+// confirms him there, with Undo. A spot with applicants opens to them, the best first, with Confirm for R4s.
 function listCard(section: Section, admin: boolean, index: number, prepStart: number): string {
   const title: Title = section.has('training') ? prep.thursdayTitle : 'vp';
   const step = (way: 'left' | 'right') => section.titles.length > 1
     ? `<button type="button" class="sp-title-step" data-prep="title" aria-label="${TITLE_NAME[title === 'moe' ? 'vp' : 'moe']}">${ARROW(way)}</button>` : '';
   const mineKey = section.key + '|' + title;
   const mine = prep.mine.spots[mineKey] ?? [];
-  const ranked = (spot: number) => section.applicants().filter(one => section.spotsOf(one).includes(spot))
+  const picking = stepOf(section.key) === 2 && !prep.sent[section.key];
+  const all = entries(section, title);
+  const overflow = title === 'vp' && section.has('training');
+  const ranked = (spot: number) => overflow ? [] : all.filter(one => one.spots.includes(spot))
     .map(one => ({ one, points: section.points(one.amounts, title) })).sort((x, y) => y.points - x.points);
+  const placedIds = new Set(Object.entries(prep.confirmed).filter(([spotKey]) => spotKey.startsWith(section.key + '|')).map(([, id]) => id));
   let rows = '';
   for (let spot = 0; spot < 48; spot++) {
     const key = `${section.key}|${title}|${spot}`;
-    // Training's overflow title takes no applications of its own: R4s move people there.
-    const applications = title === 'vp' && section.has('training') ? [] : ranked(spot);
-    const confirmed = SAMPLE.find(one => one.id === prep.confirmed[key]);
+    const applications = ranked(spot);
+    const confirmed = all.find(one => one.id === prep.confirmed[key]);
     const isMine = mine.includes(spot);
     const open = prep.opened === key;
     const state = confirmed ? ' taken' : applications.length ? ' asked' : '';
-    // Only what can be done looks like it can (Bootstrap's list groups): a spot opens only when it has applications or a
-    // player; its count is a badge; Apply is a button, Applied a filled green one.
     const who = confirmed ? `${TICK}<b>${escapeForPage(confirmed.name)}</b><small>${confirmed.tag}</small>` : '';
     const badge = applications.length ? `<span class="sp-badge">${applications.length} applied</span>` : '';
     const opens = applications.length || confirmed;
-    rows += `<div class="sp-spot${state}${isMine ? ' mine' : ''}${open ? ' open' : ''}">` +
+    // Picking: Apply on each free spot, with where the player would rank there; otherwise only his own spots are marked.
+    // Where the player would stand, only where others applied (an empty spot would be his).
+    const rank = picking && !confirmed && !isMine && applications.length ? `<span class="sp-rank">you’d be #${myRank(section, spot)} of ${applications.length + 1}</span>` : '';
+    const action = picking && !confirmed
+      ? `<button type="button" class="sp-btn${isMine ? ' on' : ''}" data-prep="apply|${mineKey}|${spot}">${isMine ? TICK + 'Applied' : 'Apply'}</button>`
+      : isMine ? `<span class="sp-mark">${TICK}Yours</span>` : '<span></span>';
+    rows += `<div class="sp-spot${state}${isMine ? ' mine' : ''}${open ? ' open' : ''}${prep.picked === section.key + '|' + spot ? ' land' : ''}">` +
       `<button type="button" class="sp-spot-line" data-prep="open|${key}" aria-expanded="${open}"${opens ? '' : ' disabled'}>` +
-      `<span class="sp-time">${spotText(spot)}</span><span class="sp-who">${who}</span>${badge}${opens ? `<span class="sp-chev">${ARROW('right')}</span>` : '<span></span>'}</button>` +
-      `<button type="button" class="sp-btn${isMine ? ' on' : ''}" data-prep="apply|${mineKey}|${spot}">${isMine ? TICK + 'Applied' : 'Apply'}</button>`;
+      `<span class="sp-time">${spotText(spot)}</span><span class="sp-who">${who}${rank}</span>${badge}${opens ? `<span class="sp-chev">${ARROW('right')}</span>` : '<span></span>'}</button>` + action;
     if (open) {
-      rows += `<div class="sp-applications">` + applications.map(({ one, points }, rank) => {
+      rows += `<div class="sp-applications">` + applications.map(({ one, points }, place) => {
         const isConfirmed = prep.confirmed[key] === one.id;
         const has = section.shownFields(one.amounts).map(field => `<span>${itemPic(field, 'sp-has-pic')}${amountText(field, one.amounts[field.key] as number)}</span>`).join('');
-        return `<div class="sp-application${isConfirmed ? ' confirmed' : ''}">` +
-          `<span class="sp-app-name"><b>${escapeForPage(one.name)}</b><small>${one.tag}</small>${rank === 0 && applications.length > 1 ? '<em class="sp-best">Best</em>' : ''}</span>` +
+        return `<div class="sp-application${isConfirmed ? ' confirmed' : ''}${one.id === 'me' ? ' me' : ''}">` +
+          `<span class="sp-app-name"><b>${escapeForPage(one.name)}</b><small>${one.tag}</small>${place === 0 && applications.length > 1 ? '<em class="sp-best">Best</em>' : ''}</span>` +
           `<span class="sp-points">${shortPoints(points)}<small>points</small></span>` +
           (admin ? `<button type="button" class="sp-btn${isConfirmed ? ' on' : ''}" data-prep="confirm|${key}|${isConfirmed ? '' : one.id}">${isConfirmed ? TICK + 'Confirmed' : 'Confirm'}</button>` : '') +
           `<span class="sp-has">${has}</span></div>`;
@@ -313,14 +376,28 @@ function listCard(section: Section, admin: boolean, index: number, prepStart: nu
     }
     rows += '</div>';
   }
-  // One header for the list, as a table's (her, 24 Dec: "All of that should be in a table header... With a position, with a
-  // buff, with the day, with how many applied and confirmed, then applications"): the title's picture, name and buffs
-  // that day, the day and date, applied and confirmed. It stays on top while the spots scroll.
-  return `<div class="sp-card glass sp-day-card${phoneShown(section)}" style="order:${index * 3 + 2}">` +
+  // What to do now, under the header.
+  let guide = '';
+  if (admin && !overflow) {
+    const waiting = all.filter(one => !placedIds.has(one.id)).map(one => ({ one, points: section.points(one.amounts, title) })).sort((x, y) => y.points - x.points);
+    const total = all.length, placed = total - waiting.length;
+    const next = waiting[0];
+    guide = `<div class="sp-queue"><div class="sp-progress"><span><b>${placed}</b> of ${total} placed</span><i style="--done:${total ? placed / total * 100 : 0}%"></i></div>` +
+      (next ? `<div class="sp-next"><small>Next to place · best not placed</small><div><b>${escapeForPage(next.one.name)}</b> <span>${next.one.tag}</span><strong>${shortPoints(next.points)}</strong></div>` +
+        `<div class="sp-next-times">${next.one.spots.map(spot => {
+          const taken = prep.confirmed[`${section.key}|${title}|${spot}`];
+          return `<button type="button" class="sp-btn${taken ? ' gone' : ''}" data-prep="confirm|${section.key}|${title}|${spot}|${next.one.id}"${taken ? ' disabled' : ''}>${spotText(spot)}</button>`;
+        }).join('')}<span class="sp-help">Tap a time to confirm ${escapeForPage(next.one.name)} there</span></div></div>` : '<div class="sp-next done">Everyone who applied is placed.</div>') + '</div>';
+  } else if (!prep.sent[section.key]) {
+    guide = picking
+      ? `<div class="sp-guide go"><b>Step 2</b> Tap <b>Apply</b> on 2 or 3 spots you can be online for.</div>`
+      : `<div class="sp-guide"><b>Step 1 first</b> Fill in what you will use, then you can apply for spots here.</div>`;
+  }
+  return `<div class="sp-card glass sp-day-card${phoneShown(section)}${picking ? ' picking' : ''}" style="order:${index * 3 + 2}">` +
     `<div class="sp-head${section.titles.length > 1 ? ' steps' : ''}">${step('left')}<img class="sp-head-pic" src="${ITEM(TITLE_PICTURE[title])}" alt="">` +
     `<div class="sp-head-title"><b>${TITLE_NAME[title]}</b><span>${titleBuffs(title, section).map(([name, value]) => `<span>${name} <em>${value}</em></span>`).join(' <i>·</i> ')}</span></div>` +
-    `<div class="sp-head-day"><b>${dateText(section.dayNumber(prepStart))}</b><span><em>${section.applicants().length}</em> applied · <em>${confirmedCount(section)}</em> confirmed</span></div>${step('right')}</div>` +
-    `<div class="sp-spots">${rows}</div></div>`;
+    `<div class="sp-head-day"><b>${dateText(section.dayNumber(prepStart))}</b><span><em>${all.length}</em> applied · <em>${placedIds.size}</em> confirmed</span></div>${step('right')}</div>` +
+    guide + `<div class="sp-spots">${rows}</div></div>`;
 }
 
 // The R4s' settings: the day each buff is used. Construction and Research on the preparation's first two days, Training
@@ -355,8 +432,9 @@ export function prepPage(admin: boolean, prepStart: number, today: number, topTi
   if (!list.some(section => section.key === prep.phoneCard)) prep.phoneCard = list[0].key;
   return `<div class="sp-page lists-${list.length}">${settingsPopup()}` +
     `<div class="sp-first"><div class="sp-buff-row">${list.map((section, index) => buffCard(section, prepStart, today, index)).join('')}</div>` +
-    `<div class="sp-forms">${list.map(applicationCard).join('')}</div></div>` +
-    list.map((section, index) => listCard(section, admin, index, prepStart)).join('') + `</div>`;
+    `<div class="sp-forms">${list.map((section, index) => applicationCard(section, index, prepStart)).join('')}</div></div>` +
+    list.map((section, index) => listCard(section, admin, index, prepStart)).join('') +
+    (prep.toast ? `<div class="sp-toast" role="status">${TICK}<span>${prep.toast.words}</span>${prep.toast.undo ? '<button type="button" data-prep="undo">Undo</button>' : ''}</div>` : '') + `</div>`;
 }
 
 // What the player typed, kept before the page draws again.
@@ -371,15 +449,16 @@ function keepTyped(): void {
   });
 }
 
-// Typing in a saved card makes its Save say Save again.
+// Typing an amount: the points count live, without drawing the page again.
 if (typeof document !== 'undefined') document.addEventListener('input', event => {
-  const card = (event.target as HTMLElement).closest('.sp-mine');
-  const save = card?.querySelector<HTMLElement>('.sp-save.saved');
-  if (!save) return;
-  prep.mine.saved[(save.dataset.prep as string).split('|')[1]] = false;
-  save.classList.remove('saved');
-  (save.querySelector('span') as HTMLElement).textContent = 'Save application';
-  save.querySelector('svg')?.remove();
+  const card = (event.target as HTMLElement).closest<HTMLElement>('.sp-mine');
+  if (!card) return;
+  keepTyped();
+  const section = sections().find(one => one.key === card.dataset.section);
+  const out = card.querySelector<HTMLElement>('.sp-live b');
+  if (!section || !out) return;
+  out.textContent = pointsText(section.points(prep.mine.amounts));
+  out.classList.remove('bump'); void out.offsetWidth; out.classList.add('bump');
 });
 
 // A click on the page; true when it was the page's, so the caller draws again.
@@ -388,6 +467,8 @@ export function prepClick(target: HTMLElement): boolean {
   if (!button) return false;
   keepTyped();
   const [what, ...rest] = (button.dataset.prep as string).split('|');
+  prep.picked = '';
+  if (what !== 'undo') prep.toast = null;
   if (what === 'settings') prep.settingsOpen = true;
   else if (what === 'close') prep.settingsOpen = false;
   else if (what === 'day') { prep.days[rest[0] as Buff] = rest[1] as Day; prep.opened = ''; }
@@ -399,15 +480,28 @@ export function prepClick(target: HTMLElement): boolean {
   else if (what === 'open') prep.opened = prep.opened === rest.join('|') ? '' : rest.join('|');
   else if (what === 'card') prep.phoneCard = rest[0];
   else if (what === 'apply') {
-    // Apply picks the spot (again: takes it back); the amounts are in the application.
+    // Apply picks the spot (again: takes it back); it lands in the step's tray.
     const key = rest[0] + '|' + rest[1];
     const spot = Number(rest[2]);
     const list = prep.mine.spots[key] ?? [];
-    prep.mine.spots[key] = list.includes(spot) ? list.filter(one => one !== spot) : [...list, spot];
-  } else if (what === 'save') prep.mine.saved[rest[0]] = true;
+    const adding = !list.includes(spot);
+    prep.mine.spots[key] = adding ? [...list, spot] : list.filter(one => one !== spot);
+    if (adding) prep.picked = rest[0] + '|' + spot;
+  } else if (what === 'unpick') {
+    Object.keys(prep.mine.spots).filter(key => key.startsWith(rest[0] + '|')).forEach(key => { prep.mine.spots[key] = prep.mine.spots[key].filter(one => one !== Number(rest[1])); });
+  } else if (what === 'next') prep.step[rest[0]] = stepOf(rest[0]) + 1;
+  else if (what === 'back') prep.step[rest[0]] = Math.max(1, stepOf(rest[0]) - 1);
+  else if (what === 'send') { prep.sent[rest[0]] = true; prep.toast = { words: 'Application sent. The R4s will confirm your spot.' }; }
+  else if (what === 'edit') { prep.sent[rest[0]] = false; prep.step[rest[0]] = 1; }
   else if (what === 'confirm') {
     const key = rest.slice(0, 3).join('|');
+    const was = prep.confirmed[key] ?? '';
     if (rest[3]) prep.confirmed[key] = rest[3]; else delete prep.confirmed[key];
+    const name = rest[3] === 'me' ? prep.me.name : SAMPLE.find(one => one.id === rest[3])?.name;
+    prep.toast = rest[3] ? { words: `${escapeForPage(name ?? '')} confirmed for ${spotText(Number(rest[2]))}`, undo: { key, was } } : null;
+  } else if (what === 'undo') {
+    if (prep.toast?.undo) { if (prep.toast.undo.was) prep.confirmed[prep.toast.undo.key] = prep.toast.undo.was; else delete prep.confirmed[prep.toast.undo.key]; }
+    prep.toast = null;
   } else return false;
   return true;
 }
