@@ -260,15 +260,11 @@ function applicationCard(section: Section, index: number, prepStart: number): st
   const fields = section.fields();
   const line = (n: 1 | 2) => fields.filter(field => field.line === n).map(field => amountBox(field, a[field.key])).join('');
   const promotion = section.has('training') ? readout('Promotion points', shortPoints(section.promotionPoints(a)), 'promotion') : '';
-  // As many boxes to a line as the card's longest line has: the two lines line up and fill the card.
-  const columns = Math.max(fields.filter(field => field.line === 1).length, fields.filter(field => field.line === 2).length + (promotion ? 1 : 0));
-  // A card per appointment day, at the top of its day's column, as wide as its lists (her, 24 Dec 04:28: "3 clear different
-  // appointments"); the lists fill the rest of the height.
-  return `<section class="sp-card glass sp-mine${phoneShown(section)}" data-section="${section.key}" style="${eventCardStyle('svs')};order:${index * 3 + 1};--sp-span:${section.titles.length}">` +
+  return `<div class="sp-card glass sp-mine${phoneShown(section)}" data-section="${section.key}" style="${dayStyle(section)};order:${index * 3 + 1}">` +
     `<div class="sp-mine-head">${dateText(section.dayNumber(prepStart))}<b>${section.name}</b>` +
     `<span class="sp-mine-pts"><small>Estimated</small><b data-live="points">${shortPoints(section.points(a))}</b></span></div>` +
-    `<div class="sp-amounts" style="--sp-cols:${columns}">${line(1)}</div><div class="sp-amounts" style="--sp-cols:${columns}">${line(2)}${promotion}</div>` +
-    `<input class="sp-box-in sp-comment" placeholder="Comment for the R4s" data-comment="${section.day}" value="${escapeForPage(prep.mine.comments[section.day] ?? '')}"></section>`;
+    `<div class="sp-amounts">${line(1)}</div><div class="sp-amounts">${line(2)}${promotion}</div>` +
+    `<input class="sp-box-in sp-comment" placeholder="Comment for the R4s" data-comment="${section.day}" value="${escapeForPage(prep.mine.comments[section.day] ?? '')}"></div>`;
 }
 
 // Who applied on a list: the made-up players, and the player once he has applied there (with nothing filled in, his
