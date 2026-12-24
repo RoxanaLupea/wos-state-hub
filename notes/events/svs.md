@@ -405,3 +405,51 @@ Plan (her, 3 Dec; how it looks starts from her Discord posts, "I have no idea" y
   screenshot: "Yes. And I'll send a ss later"). All three show in the red-tinted card; an unknown price shows "?".
 - SvS Rules (Roxanne, 29 Nov: "Yes" to the Rules tab written from her Rules screenshots): Overview, Matchmaking,
   Preparation, Battle, Winning, Presidents, Field Triage, Other rules; every SvS phase panel shows the whole event's rules.
+
+## Preparation page (title appointments), on the preview
+
+- Brings her old "SvS Appointments Form" (sheet "1060_SVS Prep") onto the site, under SvS > Preparation (src/ui/svs-prep.ts).
+- The buffs are the state buffs: the President's skills (her, 23 Dec 19:48: "Yes, those are the state buffs I was talking
+  about"). Mercantilism +10% construction speed, Research Advancement +10% research speed, Mobilize +30% training speed,
+  all State Chiefs for 24 hours (her President Skills screenshot). R4s set the day of each with the gear; Construction and
+  Research may share a day, Training stays on Thursday.
+- Titles: Vice President for Construction and Research; Minister of Education for Training, Vice President for the overflow.
+  Her pictures: public/images/titles, public/images/president-skills.
+- Points: speedup minutes x 30 + FC x 2,000 + RFC x 30,000 + FCS x 1,000, each item counted once; no Normal / Helios /
+  Exalted (her, 24 Dec 03:28: "It's only about how many of those items they use"). Training: troops x points per tier (T10 60, T11 75, T12 94), a troop's
+  time = original / (1 + training speed + title buff), promotions first up to the troops to promote; exact, only the total
+  rounded; the promotions' points shown on their own (her, 24 Dec 03:33). Open: whether Mobilize's +30% adds to the
+  training speed players enter.
+- Her decisions of 24 Dec 03:28-03:40: the banner "State buffs" at the left, the days centred, each day once with its
+  buffs. Players apply without filling anything in; their application follows what they type, and opens under the spot
+  they applied for. No steps, no Taking part switch: everything at once, speeds on one line, items on the next, "days"
+  inside the box. One way to place: R4s open a spot and confirm; Add appointment (player search, title, day when the
+  title has two, time) is for anyone who did not apply. After a spot is confirmed, R4s still see how many applied when
+  more than one, faint. Every list header three lines, the title picture as tall as them. Lists on 4 columns, on 3 only
+  with four lists. Each buff day its colour from its skill picture, shared by its card and lists. The computer first;
+  the phone follows.
+
+### Preparation: her needs, checked before every picture (24 Dec 04:38)
+
+Every change is checked line by line against this list before it is shown; a line that fails is fixed or said.
+- Buff schedule: an announcement, apart from the application, no box; dead centre; "Buff schedule" at the left, bigger,
+  centred with the buffs; one thin line under; each day once, written in front of its buffs; weekday and date two pieces.
+- Settings (gear, R4s): the day of each buff (Construction and Research Monday or Tuesday, Training Thursday); Training day
+  Vice President on/off.
+- The application card per day keeps what she asked after the form (04:40: "If you're just gonna copy the form I already
+  had and ignore everything I said after that, how is it gonna be helpful"): times are picked with Apply on the lists, not
+  in the card. Missing from her form, open: the title it is for, seeing that it is saved. No steps. A player can skip a day. Speeds on one line, items
+  on the next; "days" inside the box; general speedups every day; Training: speed %, troops to promote, promotion points
+  on their own; no Normal/Helios/Exalted, no Training/Promotion/Both, no troop tier text.
+- Players can apply with nothing filled in; their application follows what they type; it opens under the spot they
+  applied for.
+- Lists as the game's appointments: half-hour spots, Apply on each, R4s open a spot and confirm one of those who applied.
+  Header 3 lines, same height on every list, the picture as tall as the 3 lines; the Vice President's Construction and
+  Research on Monday and Tuesday. Applicant count for R4s only, a circle at the right; once confirmed, faint, when more than
+  one. No names for players until confirmed. Lists on 4 columns, 3 only with four lists (open: "4 is too wide").
+- Add appointment (R4s), once for the page: player search, title, the day when the title has two, the time.
+- No empty space on the page (no L under short cards; no big card with nothing in it).
+- Estimates only from what a player can actually do with what he has (open: the calculator).
+- Colours: heads blue as at the start, cards at most a hint of red, rows alternating, neutral. No day colours.
+- Buttons look like buttons; readable text, not grey; no extra rows, labels or lines she did not ask for.
+- The computer first; the phone follows. Never move what is established without her okay.

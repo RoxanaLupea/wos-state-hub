@@ -522,3 +522,29 @@ and Alliance requests as three cards on one page.
 - 23 Dec 13:25: speed, step 1 on the preview: the ground's layers drawn from baked zone fields (bake_zone_fields.py), layers under a whole close layer not drawn. One full draw at the closest zoom 1950 -> 480 ms, middle 550 -> 300 ms (headless, no GPU); pictures identical. Next: smudges and the castle texture, then the rest of the map.
 - 23 Dec 15:28: on the preview: step 6's lighter patches as their own set (tools/images/ground/separate_toned_floor.py; dark 18%, lighter 46%, plain 36%, as before), and the 5x3 and 8x8 mountains lit for Tundra in snow_by_zone.py (their Icefield snow was Tundra's). 4x4 and 5x5 stand only round the castle. Agreed (her 15:17): the SVG only makes the pictures; the site will show pictures per zoom step (tiles), only live things drawn. Waits on her look at the preview.
 - 23 Dec 16:05: on the preview: far and middle ground (layers 1-6 with their smudge stages) shown as baked pictures, src/ui/map-ground-tiles.ts, made by tools/images/ground/bake_ground_tiles.py from the site at ?ground=drawn (7 min, 24 MB, public/images/map/ground/tiles; copy its index.json to src/ui/map-ground-tiles.json). Zones ruins/grey/castle are their own see-through squares. Same look (mean pixel difference under 1). One draw at middle zooms ~280 -> ~105 ms headless. Next: the close layers 7-8 (masks over repeat floors), then objects. Re-bake after any change to layers 1-6, zone colours or smudges.
+- 23 Dec 19:50: on the preview: SvS Preparation with the buff days announced as the President's skills (her pictures), titles with her pictures, everything on screen at once on a computer, application with Save then Edit, training points. Sample data only; not saved, no notifications yet. Open: Mobilize in the training time; training speed per game account (DB column).
+- 24 Dec 04:44, SvS Preparation, where it stands (handed to a new chat; she is exhausted after a very bad night with this work):
+  - Code: branch prep-work (pushed, publishes nothing; d99fceaa), not on the preview. The preview still has 23 Dec's version.
+    Merge main into it before working; push to the preview only when she says preview.
+  - What the page has: Buff schedule band (no box, dead centre, "Buff schedule" left); application cards at the left (3 days:
+    Construction Mon, Research Tue, Training Thu; or 2 days), lists at the right (4 columns, 3 with four lists), game-style
+    spots with Apply, R4s open a spot and Confirm, Add appointment (player search, title, day, time), settings gear (buff days,
+    Training-day Vice President). Heads blue, hint of red, alternating rows. Saving code written (src/data/svs-prep.ts,
+    main.ts prepSource) for three tables in supabase/svs-prep.sql: NOT created; auto mode blocked it, needs her clear yes.
+  - Her needs, checked before every picture: notes/events/svs.md "Preparation: her needs". Her mistakes list: notes/mistakes.md.
+  - Open, in her words where she gave them: the application cards ("absolutely hate those cards ... nothing and everything is
+    crowded"; empty space under them is never acceptable, nor a big card with nothing in it; it must not copy her old form
+    nor drop what she decided after it); "4 is too wide" (which part not answered); the estimate must count only what a
+    player can actually do with what he has (a calculator: buildings/research from-to levels, costs per level from Out of
+    Games, quackulator.com as the closest example); phone after the computer; alts cannot apply yet.
+  - Never move what is established without her okay; show a picture (and one with the columns) of every change; ask before
+    building anything she did not ask for.
+- 24 Dec 05:45, SvS Preparation rebuilt in a new chat (branch prep-page, on the preview; replaces prep-work, which stays as it was).
+  Her words: "easy to access, easy to change, easy to check"; not only applying: when the buffs are, what they have, a calculator, the free
+  times. Left (columns 1-4): the character (main, alt, farm), what it has per buff day with the points live, planned upgrades (what can be
+  finished, what is missing). Right (5-16): the whole day in columns (2 lists x 3, 3 lists x 2, 4 lists x 1, scrolling). Apply with or
+  without data, Undo, Cancel, Move to another character (the data too, if wanted; a confirmation goes with it). R4s: a time opens to who
+  applied, the best first. Made-up players and nothing saved: her, no database until the page is right.
+  Code: src/ui/svs-prep.ts (page), svs-prep-plan.ts (calculator), svs-prep-book.ts (what is kept), src/data/prep-costs.ts (costs, sources).
+  Costs: buildings and research from guides, not checked in the game; training times match her screenshots of 23 Dec 18:07-18:15 (Drive).
+  No T12 research levels yet. She has building and research cost screenshots in the old chat, not saved anywhere.
