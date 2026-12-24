@@ -523,4 +523,19 @@ and Alliance requests as three cards on one page.
 - 23 Dec 15:28: on the preview: step 6's lighter patches as their own set (tools/images/ground/separate_toned_floor.py; dark 18%, lighter 46%, plain 36%, as before), and the 5x3 and 8x8 mountains lit for Tundra in snow_by_zone.py (their Icefield snow was Tundra's). 4x4 and 5x5 stand only round the castle. Agreed (her 15:17): the SVG only makes the pictures; the site will show pictures per zoom step (tiles), only live things drawn. Waits on her look at the preview.
 - 23 Dec 16:05: on the preview: far and middle ground (layers 1-6 with their smudge stages) shown as baked pictures, src/ui/map-ground-tiles.ts, made by tools/images/ground/bake_ground_tiles.py from the site at ?ground=drawn (7 min, 24 MB, public/images/map/ground/tiles; copy its index.json to src/ui/map-ground-tiles.json). Zones ruins/grey/castle are their own see-through squares. Same look (mean pixel difference under 1). One draw at middle zooms ~280 -> ~105 ms headless. Next: the close layers 7-8 (masks over repeat floors), then objects. Re-bake after any change to layers 1-6, zone colours or smudges.
 - 23 Dec 19:50: on the preview: SvS Preparation with the buff days announced as the President's skills (her pictures), titles with her pictures, everything on screen at once on a computer, application with Save then Edit, training points. Sample data only; not saved, no notifications yet. Open: Mobilize in the training time; training speed per game account (DB column).
-- 24 Dec 04:xx: SvS Preparation rebuilt on her notes of 03:28-03:40 (notes/events/svs.md), committed on local branch prep-work (7786be3f), not pushed: waiting for her to say preview. Phone not reviewed yet (computer first).
+- 24 Dec 04:44, SvS Preparation, where it stands (handed to a new chat; she is exhausted after a very bad night with this work):
+  - Code: branch prep-work (pushed, publishes nothing; d99fceaa), not on the preview. The preview still has 23 Dec's version.
+    Merge main into it before working; push to the preview only when she says preview.
+  - What the page has: Buff schedule band (no box, dead centre, "Buff schedule" left); application cards at the left (3 days:
+    Construction Mon, Research Tue, Training Thu; or 2 days), lists at the right (4 columns, 3 with four lists), game-style
+    spots with Apply, R4s open a spot and Confirm, Add appointment (player search, title, day, time), settings gear (buff days,
+    Training-day Vice President). Heads blue, hint of red, alternating rows. Saving code written (src/data/svs-prep.ts,
+    main.ts prepSource) for three tables in supabase/svs-prep.sql: NOT created; auto mode blocked it, needs her clear yes.
+  - Her needs, checked before every picture: notes/events/svs.md "Preparation: her needs". Her mistakes list: notes/mistakes.md.
+  - Open, in her words where she gave them: the application cards ("absolutely hate those cards ... nothing and everything is
+    crowded"; empty space under them is never acceptable, nor a big card with nothing in it; it must not copy her old form
+    nor drop what she decided after it); "4 is too wide" (which part not answered); the estimate must count only what a
+    player can actually do with what he has (a calculator: buildings/research from-to levels, costs per level from Out of
+    Games, quackulator.com as the closest example); phone after the computer; alts cannot apply yet.
+  - Never move what is established without her okay; show a picture (and one with the columns) of every change; ask before
+    building anything she did not ask for.
