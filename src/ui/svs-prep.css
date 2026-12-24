@@ -58,7 +58,7 @@
 .sp-box { display: flex; align-items: center; gap: 0.25rem; min-width: 0; height: 2.25rem; padding: 0 0.5rem; box-sizing: border-box; border-radius: 0.625rem;
   border: 1px solid rgba(255, 255, 255, 0.26); background: rgba(255, 255, 255, 0.1); cursor: text; }
 .sp-box.pic { padding-left: 0.3125rem; }
-@media (hover: hover) { .sp-box:not(.left):hover { border-color: rgba(255, 255, 255, 0.5); } }
+@media (hover: hover) { .sp-box:hover { border-color: rgba(255, 255, 255, 0.5); } }
 .sp-box:focus-within { border-color: var(--section); background: rgba(255, 255, 255, 0.14); }
 .sp-box img { width: 1.5rem; height: 1.5rem; object-fit: contain; flex: none; }
 .sp-box i { font-style: normal; font-size: 0.75rem; font-weight: 600; color: #DCE3F2; flex: none; }
@@ -67,7 +67,9 @@
 .sp-box-in { flex: 1; min-width: 0; width: 100%; height: 100%; padding: 0; border: none; background: none; outline: none; color: #fff; font: inherit;
   font-size: 1rem; font-weight: 800; font-variant-numeric: tabular-nums; color-scheme: dark; }
 .sp-box-in::placeholder { color: #B9C2D9; font-weight: 700; }
-.sp-box.left { background: none; border-style: dashed; border-color: rgba(255, 255, 255, 0.3); cursor: default; }
+.sp-box.left { background: none; border-style: dashed; border-color: rgba(255, 255, 255, 0.3); }
+.sp-box.left .sp-box-in::placeholder { color: #fff; font-weight: 800; }
+.sp-box.left:focus-within { border-style: solid; }
 .sp-box.left i { color: var(--sp-green); font-weight: 700; }
 /* His comment for the buff: one line under the boxes, a box as they are. */
 .sp-comment { display: block; width: 100%; height: 2.25rem; margin-top: 0.5rem; padding: 0 0.625rem; box-sizing: border-box; border-radius: 0.625rem;

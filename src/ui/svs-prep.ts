@@ -17,7 +17,7 @@ import { imageUrl } from './event-icon.ts';
 import { forgetPlayerSearch, playerSearchChoice, playerSearchField } from './player-search.ts';
 import { savePrepApplication, savePrepConfirmed, savePrepSettings, type PrepApplicationRow, type PrepConfirmedRow, type PrepSettingsRow } from '../data/svs-prep.ts';
 import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans,
-  type Amounts, type BuffOutcome, type Outcomes, type Plans, type RowOutcome, type Used } from './svs-prep-plan.ts';
+  type Amounts, type BuffOutcome, type Outcomes, type OwnShare, type PlainAmount, type Plans, type RowOutcome, type Used } from './svs-prep-plan.ts';
 
 const ITEM = (name: string) => imageUrl(name.includes('/') ? name : 'items/' + name);
 
@@ -67,17 +67,22 @@ const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const typed = (value: number) => value ? value.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '';
 // What the player has: one box, the item's picture inside at the left, the number, the unit after it (her, 24 Dec: "I liked
 // how we had the icons inside the input things and the days at the end").
-function amountBox(icon: string, full: string, key: keyof Amounts, a: Amounts, unit = ''): string {
+function amountBox(icon: string, full: string, key: PlainAmount, a: Amounts, unit = ''): string {
   return `<label class="sp-box pic" title="${full}"><img src="${ITEM(icon)}" alt="">` +
     `<input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${full}" data-amount="${key}" value="${typed(a[key])}">${unit ? `<i>${unit}</i>` : ''}</label>`;
 }
-// What the buffs before left of something typed once: said, not typed.
-const leftBox = (icon: string, full: string, value: string, unit: string) =>
-  `<span class="sp-box pic left" title="${full}"><img src="${ITEM(icon)}" alt=""><b>${value}</b><i>${unit}</i></span>`;
-function generalLeftBox(seconds: number): string {
+// The general speedups or the Refined on a later card: left alone, the box says what the cards before it left, dashed; once
+// he types, it is his own number for this card, a box as the others (her, 24 Dec 22:11-22:12).
+function shareBox(icon: string, full: string, key: OwnShare, a: Amounts, left: string, leftUnit: string, unit: string): string {
+  const own = a[key];
+  return `<label class="sp-box pic${own === null ? ' left' : ''}" title="${full}${own === null ? ' left; type your own number to change it' : ''}"><img src="${ITEM(icon)}" alt="">` +
+    `<input class="sp-box-in" inputmode="decimal" placeholder="${own === null ? left : '0'}" aria-label="${full}" data-amount="${key}" value="${own === null ? '' : own.toLocaleString('en-US', { maximumFractionDigits: 2 })}">` +
+    `${(own === null ? leftUnit : unit) ? `<i>${own === null ? leftUnit : unit}</i>` : ''}</label>`;
+}
+function generalShareBox(key: OwnShare, a: Amounts, seconds: number): string {
   const days = seconds / DAY_SECONDS;
-  return Math.abs(days - Math.round(days)) < 0.001 ? leftBox('speedup-general', 'General speedups left', String(Math.round(days)), 'days left')
-    : leftBox('speedup-general', 'General speedups left', timeText(seconds), 'left');
+  const whole = Math.abs(days - Math.round(days)) < 0.001;
+  return shareBox('speedup-general', 'General speedups', key, a, whole ? String(Math.round(days)) : timeText(seconds), whole ? 'days left' : 'left', 'days');
 }
 // An item and its amount, said in a line: its picture, the number.
 const chip = (icon: string, full: string, words: string) => `<span title="${full}"><img src="${ITEM(icon)}" alt="">${words}</span>`;
@@ -94,7 +99,7 @@ abstract class BuffKind {
   // A row of its calculator, and a new one.
   abstract row(index: number, plans: Plans, outcome: RowOutcome): string;
   abstract addRow(plans: Plans, topTier: number): void;
-  get speedKey(): keyof Amounts { return (this.id + 'Speed') as keyof Amounts; }
+  get speedKey(): PlainAmount { return (this.id + 'Speed') as PlainAmount; }
   get speedup(): string { return 'speedup-' + this.id; }
   estimate(outcome: BuffOutcome): { words: string; value: string } { return { words: 'Estimated points', value: whole(outcome.points) }; }
   // What a row used, and what its next step still needs.
@@ -168,8 +173,8 @@ class ResearchBuff extends UpgradeKind {
   readonly addWords = 'Add research';
   readonly whatWords = 'Research';
   have(a: Amounts, outcome: BuffOutcome): string {
-    return amountBox(this.speedup, 'Research speedups', 'researchDays', a, 'days') + generalLeftBox(outcome.generalLeft) +
-      amountBox('form/FCS', 'Fire Crystal Shards', 'shards', a) + leftBox('form/RFC', 'Refined Fire Crystals left', whole(outcome.refinedLeft), 'left');
+    return amountBox(this.speedup, 'Research speedups', 'researchDays', a, 'days') + generalShareBox('researchGeneralDays', a, outcome.generalLeft) +
+      amountBox('form/FCS', 'Fire Crystal Shards', 'shards', a) + shareBox('form/RFC', 'Refined Fire Crystals', 'researchRefined', a, whole(outcome.refinedLeft), 'left', '');
   }
 }
 // Training: troops promoted from a tier to another, so many of them, and troops trained with the speedups left: how many
@@ -180,7 +185,7 @@ class TrainingBuff extends BuffKind {
   readonly name = 'Training';
   readonly addWords = 'Add troops';
   have(a: Amounts, outcome: BuffOutcome): string {
-    return amountBox(this.speedup, 'Training speedups', 'trainingDays', a, 'days') + generalLeftBox(outcome.generalLeft);
+    return amountBox(this.speedup, 'Training speedups', 'trainingDays', a, 'days') + generalShareBox('trainingGeneralDays', a, outcome.generalLeft);
   }
   override estimate(outcome: BuffOutcome): { words: string; value: string } {
     return outcome.calculated ? super.estimate(outcome) : { words: 'Speedups', value: daysText(outcome.days) };
@@ -346,9 +351,10 @@ function hasLine(section: Section, a: Amounts): string {
   const days = (icon: string, full: string, value: number) => value ? chip(icon, full, value + 'd') : '';
   return (section.has('construction') ? days('speedup-construction', 'Construction speedups', a.constructionDays) : '') +
     (section.has('research') ? days('speedup-research', 'Research speedups', a.researchDays) : '') +
-    (section.has('training') ? days('speedup-training', 'Training speedups', a.trainingDays) : '') + days('speedup-general', 'General speedups', a.generalDays) +
+    (section.has('training') ? days('speedup-training', 'Training speedups', a.trainingDays) : '') +
+    days('speedup-general', 'General speedups', (section.has('training') ? a.trainingGeneralDays : section.has('construction') ? null : a.researchGeneralDays) ?? a.generalDays) +
     (section.has('construction') && a.fireCrystals ? chip('form/FC', 'Fire Crystals', whole(a.fireCrystals)) : '') +
-    (!section.has('training') && a.refined ? chip('form/RFC', 'Refined Fire Crystals', whole(a.refined)) : '') +
+    (!section.has('training') && (a.refined || a.researchRefined) ? chip('form/RFC', 'Refined Fire Crystals', whole(section.has('construction') ? a.refined : a.researchRefined ?? a.refined)) : '') +
     (section.has('research') && a.shards ? chip('form/FCS', 'Fire Crystal Shards', whole(a.shards)) : '');
 }
 
@@ -574,6 +580,13 @@ export function prepPage(admin: boolean, prepStart: number, today: number, topTi
 // A number typed in a box, with or without its thousands.
 function typedNumber(text: string): number { const value = Number(text.replace(/[^\d.]/g, '')); return Number.isFinite(value) ? value : 0; }
 
+// A number typed in one of the player's boxes. The general speedups and the Refined of a later card, emptied, go back to
+// what the cards before left.
+function setAmount(key: keyof Amounts, text: string): void {
+  if (key === 'researchGeneralDays' || key === 'trainingGeneralDays' || key === 'researchRefined') prep.mine.amounts[key] = text.trim() === '' ? null : typedNumber(text);
+  else prep.mine.amounts[key] = typedNumber(text);
+}
+
 // A pick or a number of a calculator's row, "<buff>|<row>|<what>", taken into the plan; what no longer fits follows.
 function setPlan(path: string, value: string): void {
   const [buff, at, field] = path.split('|');
@@ -621,7 +634,7 @@ if (typeof document !== 'undefined') {
     const input = event.target as HTMLInputElement;
     if (input.tagName !== 'INPUT' || !input.closest('.sp-forms')) return;
     if (input.dataset.comment) { prep.mine.comments[input.dataset.comment] = input.value; saveMineSoon(); return; }
-    if (input.dataset.amount) prep.mine.amounts[input.dataset.amount as keyof Amounts] = typedNumber(input.value);
+    if (input.dataset.amount) setAmount(input.dataset.amount as keyof Amounts, input.value);
     else if (input.dataset.plan) setPlan(input.dataset.plan, input.value);
     else return;
     redrawMine();

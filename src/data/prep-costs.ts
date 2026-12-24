@@ -3,6 +3,7 @@
 // is free to copy and use"), with its Furnace FC9 last step corrected from 280 to 140 Fire Crystals (the published total of
 // FC8 to FC9 is 1,260); War Academy from wiki.wosforge.org; Helios from whiteoutdata.com; Exalted from outof.games. Not yet checked against the game.
 // Troops: the times are the game's (her camp screenshots, 23 Dec 18:07-18:15, T1 to T12); the points from the guides.
+import { RESEARCH_CENTER } from './prep-research-center.ts';
 
 // A Fire Crystal tier's steps: four small ones, then the last, which reaches the tier. Each: Fire Crystals and Refined of a
 // small step, of the last one, and the seconds of every step before any speed.
@@ -46,13 +47,16 @@ const exaltedOf = (troop: string, crown: string, gear: [string, string, string, 
   { name: crown, levels: X_CROWN }, ...gear.map(name => ({ name, levels: X_GEAR })), ...molten.map(name => ({ name: name + ' I', levels: X_MOLTEN_1 })),
   { name: wall, levels: X_WALL }, ...['Healing', 'First Aid', 'Training'].map(name => ({ name: `Exalted ${troop} ${name}`, levels: X_TEN })),
   ...molten.map(name => ({ name: name + ' II', levels: X_MOLTEN_2 })), { name: 'Solar Supremacy', levels: X_SOLAR },
-  ...molten.map(name => ({ name: name + ' III', levels: X_MOLTEN_3 }))].map(one => ({ name: `${troop}: ${one.name}`, group: `${troop}, Exalted`, levels: one.levels }));
+  ...molten.map(name => ({ name: name + ' III', levels: X_MOLTEN_3 }))].map(one => ({ name: `${troop}: ${one.name}`, group: `Exalted, ${troop}`, levels: one.levels }));
 const heliosOf = (troop: string, names: [string, string, string, string]) => [
   { name: `${troop}: Flame Squad`, levels: SQUAD }, { name: `${troop}: ${names[0]}`, levels: EIGHT }, { name: `${troop}: ${names[1]}`, levels: EIGHT },
   { name: `${troop}: ${names[2]}`, levels: TWELVE }, { name: `${troop}: ${names[3]}`, levels: TWELVE }, { name: `${troop}: Flame Legion`, levels: LEGION },
-  { name: `Helios ${troop}`, levels: UNLOCK }].map(one => ({ ...one, group: `${troop}, Helios` }));
-// A calculator's row keeps a research by its place in this list: add at the end, never in the middle.
+  { name: `Helios ${troop}`, levels: UNLOCK }].map(one => ({ ...one, group: `Helios, ${troop}` }));
+// The researches as they are picked (her, 24 Dec 22:12): the Research Center's general research by its tree, then Helios,
+// then Exalted, each of those two by troop. A calculator's row keeps a research by its place in this list: from here on add
+// at the end of a group's own list only if nothing is saved yet, otherwise at the very end.
 export const RESEARCHES: { name: string; group: string; levels: ResearchLevel[] }[] = [
+  ...RESEARCH_CENTER.map(one => ({ name: one.name, group: `Research Center, ${one.tree}`, levels: one.seconds.map(seconds => [0, seconds] as ResearchLevel) })),
   ...heliosOf('Infantry', ['Flame Shield', 'Flame Strike', 'Flame Tomahawk', 'Flame Protection']),
   ...heliosOf('Lancer', ['Blazing Armor', 'Blazing Charge', 'Blazing Lance', 'Blazing Guardian']),
   ...heliosOf('Marksman', ['Crystal Armor', 'Crystal Vision', 'Crystal Arrow', 'Crystal Protection']),

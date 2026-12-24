@@ -23,11 +23,19 @@ const STATE_SPEED: Record<BuffId, number> = { construction: 0.1, research: 0.1, 
 const VICE_PRESIDENT = 0.1;
 export const MINISTER_TRAINING = 0.5;
 
-// What an account has, and its own speeds (used by the calculator only).
+// What an account has, and its own speeds (used by the calculator only). The general speedups and the Refined can be typed
+// on each card that uses them (her, 24 Dec 22:11: "can they adjust the number of general speeds, because maybe they have more
+// and they divided it by themselves first"): Construction's are generalDays and refined; Research's and Training's own are
+// null until typed, and until then the card has what the cards before it left.
 export interface Amounts { constructionDays: number; researchDays: number; trainingDays: number; generalDays: number;
-  fireCrystals: number; refined: number; shards: number; constructionSpeed: number; researchSpeed: number; trainingSpeed: number }
+  fireCrystals: number; refined: number; shards: number; constructionSpeed: number; researchSpeed: number; trainingSpeed: number;
+  researchGeneralDays: number | null; trainingGeneralDays: number | null; researchRefined: number | null }
+// The amounts typed on a later card in place of what was left.
+export type OwnShare = 'researchGeneralDays' | 'trainingGeneralDays' | 'researchRefined';
+export type PlainAmount = Exclude<keyof Amounts, OwnShare>;
+const OWN_SHARES: OwnShare[] = ['researchGeneralDays', 'trainingGeneralDays', 'researchRefined'];
 export const BLANK_AMOUNTS: Amounts = { constructionDays: 0, researchDays: 0, trainingDays: 0, generalDays: 0, fireCrystals: 0, refined: 0, shards: 0,
-  constructionSpeed: 0, researchSpeed: 0, trainingSpeed: 0 };
+  constructionSpeed: 0, researchSpeed: 0, trainingSpeed: 0, researchGeneralDays: null, trainingGeneralDays: null, researchRefined: null };
 
 // A row of a calculator. An upgrade: what, the level it starts from, the level it stops at (-1: as far as it goes).
 // Troops: promoted from a tier to another, so many of them; or trained, of a tier, as many as the speedups left allow.
@@ -93,7 +101,7 @@ export const TROOP_TIERS: number[] = Object.keys(TROOPS).map(Number).sort((x, y)
 // What a buff makes of what the account has. Each buff is one of these; they differ in their rows and in what counts
 // when nothing is calculated.
 abstract class Work<Row> {
-  constructor(readonly id: BuffId, private readonly ownDays: keyof Amounts, private readonly ownSpeed: keyof Amounts) {}
+  constructor(readonly id: BuffId, private readonly ownDays: PlainAmount, private readonly ownSpeed: PlainAmount) {}
   outcome(stock: Stock, amounts: Amounts, plan: BuffPlan<Row>, title: number): BuffOutcome {
     stock.own = amounts[this.ownDays] * DAY_SECONDS;
     const outcome: BuffOutcome = { calculated: plan.open && plan.rows.length > 0, points: 0, days: 0, rows: [], generalLeft: stock.general, refinedLeft: stock.refined };
@@ -118,7 +126,7 @@ abstract class Work<Row> {
 // Construction and Research: upgrades, step by step. A step needs its items in hand; the speedups count as far as the
 // step can use them, and a step started but not finished stops the row.
 class UpgradeWork extends Work<UpgradeRow> {
-  constructor(id: 'construction' | 'research', ownDays: keyof Amounts, ownSpeed: keyof Amounts, private readonly item: 'crystals' | 'shards') { super(id, ownDays, ownSpeed); }
+  constructor(id: 'construction' | 'research', ownDays: PlainAmount, ownSpeed: PlainAmount, private readonly item: 'crystals' | 'shards') { super(id, ownDays, ownSpeed); }
   protected row(stock: Stock, row: UpgradeRow, speed: number): RowOutcome {
     const thing = UPGRADES[this.id as 'construction' | 'research'][row.what];
     const one: RowOutcome = { reached: row.from, points: 0, used: nothing(), missing: null };
@@ -172,16 +180,29 @@ const WORKS = {
   training: new TrainingWork('training', 'trainingDays', 'trainingSpeed')
 };
 
-// An account's three buffs worked. The calculated ones first, in order, take what their rows need; then the others, in
-// order, count what is left: a plan has the first claim on the Refined and the general speedups, wherever they were typed.
+// An account's three buffs worked. Each card draws the general speedups and the Refined from a pool: Construction's is
+// what is typed there; a later card shares the pool of the card before it, unless its own amount is typed, which starts a
+// pool of its own from there on. The calculated buffs first, in order, take what their rows need; then the others, in
+// order, count what is left: a plan has the first claim, wherever the amounts were typed.
 // trainingTitle: the buff of the title held on Training day.
+interface Pool { left: number }
 export function outcomes(amounts: Amounts, plans: Plans, trainingTitle: number = MINISTER_TRAINING): Outcomes {
-  const stock: Stock = { crystals: amounts.fireCrystals, refined: amounts.refined, shards: amounts.shards, own: 0, general: amounts.generalDays * DAY_SECONDS };
+  const own = (typed: number | null, before: Pool, each = 1): Pool => typed === null ? before : { left: typed * each };
+  const generalFirst: Pool = { left: amounts.generalDays * DAY_SECONDS };
+  const generalSecond = own(amounts.researchGeneralDays, generalFirst, DAY_SECONDS);
+  const general: Record<BuffId, Pool> = { construction: generalFirst, research: generalSecond, training: own(amounts.trainingGeneralDays, generalSecond, DAY_SECONDS) };
+  const refinedFirst: Pool = { left: amounts.refined };
+  const refined: Record<BuffId, Pool> = { construction: refinedFirst, research: own(amounts.researchRefined, refinedFirst), training: { left: 0 } };
+  const stock: Stock = { crystals: amounts.fireCrystals, refined: 0, shards: amounts.shards, own: 0, general: 0 };
   const calculated = (buff: BuffId) => plans[buff].open && plans[buff].rows.length > 0;
   const worked: Partial<Outcomes> = {};
   for (const buff of [...BUFF_ORDER.filter(calculated), ...BUFF_ORDER.filter(one => !calculated(one))]) {
+    stock.general = general[buff].left;
+    stock.refined = refined[buff].left;
     worked[buff] = buff === 'training' ? WORKS.training.outcome(stock, amounts, plans.training, trainingTitle)
       : WORKS[buff].outcome(stock, amounts, plans[buff], VICE_PRESIDENT);
+    general[buff].left = stock.general;
+    refined[buff].left = stock.refined;
   }
   return worked as Outcomes;
 }
@@ -198,7 +219,10 @@ const number = (value: unknown, fallback = 0) => Number.isFinite(Number(value)) 
 export function readAmounts(saved: unknown): Amounts {
   const from = (saved ?? {}) as Record<string, unknown>;
   const amounts = { ...BLANK_AMOUNTS };
-  (Object.keys(amounts) as (keyof Amounts)[]).forEach(key => { amounts[key] = Math.max(0, number(from[key])); });
+  (Object.keys(amounts) as (keyof Amounts)[]).forEach(key => {
+    if (OWN_SHARES.includes(key as OwnShare)) amounts[key as OwnShare] = from[key] === null || from[key] === undefined || from[key] === '' ? null : Math.max(0, number(from[key]));
+    else amounts[key as PlainAmount] = Math.max(0, number(from[key]));
+  });
   return amounts;
 }
 export function readPlans(saved: unknown): Plans {
