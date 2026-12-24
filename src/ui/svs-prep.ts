@@ -43,8 +43,8 @@ const TITLE_BUFFS: Record<Title, [string, string][]> = {
 // The title's training buff: Minister of Education +50%, Vice President +10%.
 const TITLE_TRAINING: Record<Title, number> = { moe: 0.5, vp: 0.1 };
 
-// Who applied: his account, what he has and his calculators, the spots he applied for per list.
-interface Applicant { id: string; name: string; tag: string; amounts: Amounts; plans: Plans; spots: Partial<Record<string, number[]>> }
+// Who applied: his account, what he has and his calculators, his comment per buff, the spots he applied for per list.
+interface Applicant { id: string; name: string; tag: string; amounts: Amounts; plans: Plans; comments: Record<string, string>; spots: Partial<Record<string, number[]>> }
 // Who holds a spot.
 interface Holder { id: string; name: string; tag: string }
 // What an account is estimated to make on a day: points; Training not calculated has only its days of speedups.
@@ -82,8 +82,8 @@ function generalLeftBox(seconds: number): string {
 // An item and its amount, said in a line: its picture, the number.
 const chip = (icon: string, full: string, words: string) => `<span title="${full}"><img src="${ITEM(icon)}" alt="">${words}</span>`;
 
-// Each buff is a kind of thing with its own card: what the player has for it, then its calculator, closed until he opens
-// it, then its estimate. The cards are built the same way; the buffs differ in their boxes and in their calculator's rows.
+// Each buff is a kind of thing with its own card: what the player has for it, a comment as on her old form, then its
+// calculator, closed until he opens it, then its estimate. The cards are built the same way; the buffs differ in their boxes and in their calculator's rows.
 abstract class BuffKind {
   abstract readonly id: Buff;
   abstract readonly name: string;
@@ -104,7 +104,7 @@ abstract class BuffKind {
       (used.general >= 30 ? chip('speedup-general', 'General speedups', timeText(used.general)) : '');
   }
   protected uses(used: Used): string { const items = this.items(used); return items ? `<span class="sp-soft">Uses</span>${items}` : ''; }
-  card(a: Amounts, plans: Plans, all: Outcomes, shown: string, order: number): string {
+  card(a: Amounts, plans: Plans, all: Outcomes, comment: string, shown: string, order: number): string {
     const plan = plans[this.id], outcome = all[this.id];
     const estimate = this.estimate(outcome);
     const total = `<span class="sp-estimate"><span>${estimate.words}</span><b data-live="estimate-${this.id}">${estimate.value}</b></span>`;
@@ -116,7 +116,8 @@ abstract class BuffKind {
         `<button type="button" class="sp-btn sp-add-row" data-prep="addrow|${this.id}">${PLUS}${this.addWords}</button></div><div class="sp-card-foot">${total}</div>`
       : `<div class="sp-card-foot">${toggle}${total}</div>`;
     return `<div class="sp-card glass sp-mine sp-buff${shown}" data-buff="${this.id}" style="order:${order}"><b class="sp-buff-name">${this.name}</b>` +
-      `<div class="sp-have">${this.have(a, outcome)}</div>${calculator}</div>`;
+      `<div class="sp-have">${this.have(a, outcome)}</div>` +
+      `<input class="sp-comment" type="text" maxlength="200" placeholder="Comment" aria-label="${this.name} comment" data-comment="${this.id}" value="${escapeForPage(comment)}">${calculator}</div>`;
   }
 }
 // Construction and Research: upgrades. A row: what, the level it starts from, the level it gets to, green once reached:
@@ -125,6 +126,8 @@ abstract class BuffKind {
 abstract class UpgradeKind extends BuffKind {
   abstract override readonly id: 'construction' | 'research';
   abstract readonly whatWords: string;
+  // The group a thing is listed under in its pick; none unless the buff has groups.
+  protected groupOf(_name: string): string { return ''; }
   addRow(plans: Plans): void { plans[this.id].rows.push(newUpgradeRow()); }
   row(index: number, plans: Plans, outcome: RowOutcome): string {
     const row = plans[this.id].rows[index];
@@ -139,8 +142,11 @@ abstract class UpgradeKind extends BuffKind {
     const got = outcome.reached > row.from && outcome.reached >= shown;
     const short = !auto && outcome.reached < row.to ? `<span class="sp-soft">Reaches</span><span>${thing.levels[outcome.reached]}</span>` : '';
     const needs = outcome.missing ? this.items(outcome.missing) : '';
-    return `<div class="sp-row"><div class="sp-row-picks"><select class="sp-pick" aria-label="${this.whatWords}" data-plan="${key}|what">` +
-      UPGRADES[this.id].map((one, at) => option(at, one.name, at === row.what)).join('') + `</select>` +
+    // What can be picked, under its group's name when it has one (research: the troop type).
+    const groups = new Map<string, string[]>();
+    UPGRADES[this.id].forEach((one, at) => { const group = this.groupOf(one.name); groups.set(group, [...(groups.get(group) ?? []), option(at, one.name, at === row.what)]); });
+    const what = Array.from(groups.entries()).map(([group, options]) => group ? `<optgroup label="${group}">${options.join('')}</optgroup>` : options.join('')).join('');
+    return `<div class="sp-row"><div class="sp-row-picks"><select class="sp-pick" aria-label="${this.whatWords}" data-plan="${key}|what">${what}</select>` +
       `<select class="sp-pick" aria-label="From level" data-plan="${key}|from">${thing.levels.slice(0, -1).map((name, at) => option(at, name, at === row.from)).join('')}</select>` +
       `<span class="sp-arrow">→</span><select class="sp-pick${got ? ' reach' : ''}" aria-label="To level" data-plan="${key}|to">${to}</select></div>` +
       `<b class="sp-row-points">+${whole(outcome.points)}</b><div class="sp-row-uses">${this.uses(outcome.used)}</div>` +
@@ -163,6 +169,8 @@ class ResearchBuff extends UpgradeKind {
   readonly name = 'Research';
   readonly addWords = 'Add research';
   readonly whatWords = 'Research';
+  // By troop type: "Infantry: Flame Shield" and "Helios Infantry" are Infantry's.
+  protected override groupOf(name: string): string { return name.includes(':') ? name.split(':')[0] : name.split(' ').pop() ?? ''; }
   have(a: Amounts, outcome: BuffOutcome): string {
     return amountBox(this.speedup, 'Research speedups', 'researchDays', a, 'days') + generalLeftBox(outcome.generalLeft) +
       amountBox('form/FCS', 'Fire Crystal Shards', 'shards', a) + leftBox('form/RFC', 'Refined Fire Crystals left', whole(outcome.refinedLeft), 'left');
@@ -247,7 +255,7 @@ const myId = () => source?.me?.id ?? 'me';
 // The other accounts' applications, as saved.
 function othersApplications(): Applicant[] {
   return (source?.applications ?? []).filter(row => String(row.player_id) !== myId()).map(row => ({ id: String(row.player_id),
-    name: row.player_name || String(row.player_id), tag: row.alliance_tag || '', amounts: readAmounts(row.amounts), plans: readPlans(row.plans), spots: row.spots ?? {} }));
+    name: row.player_name || String(row.player_id), tag: row.alliance_tag || '', amounts: readAmounts(row.amounts), plans: readPlans(row.plans), comments: row.comments ?? {}, spots: row.spots ?? {} }));
 }
 
 // What the page keeps while it is open.
@@ -326,14 +334,14 @@ function formsMarkup(): string {
   const list = sections();
   return BUFF_ORDER.map(id => {
     const section = list.find(one => one.has(id)) as Section;
-    return BUFF_KINDS[id].card(prep.mine.amounts, prep.mine.plans, all, phoneShown(section), list.indexOf(section) * 3 + 1);
+    return BUFF_KINDS[id].card(prep.mine.amounts, prep.mine.plans, all, prep.mine.comments[id] ?? '', phoneShown(section), list.indexOf(section) * 3 + 1);
   }).join('');
 }
 
 // Everyone who applied anywhere, the player with what is on the page now: by in-game ID.
 function applicants(): Map<string, Applicant> {
   const all = new Map(othersApplications().map(one => [one.id, one] as [string, Applicant]));
-  if (source?.me) all.set(source.me.id, { ...source.me, amounts: prep.mine.amounts, plans: prep.mine.plans, spots: prep.mine.spots });
+  if (source?.me) all.set(source.me.id, { ...source.me, amounts: prep.mine.amounts, plans: prep.mine.plans, comments: prep.mine.comments, spots: prep.mine.spots });
   return all;
 }
 
@@ -357,14 +365,15 @@ function person(one: Holder, estimate: string, listKey: string, held: boolean): 
 }
 
 // One application under an opened spot: the name and alliance (Best on the first of several), the estimate, Confirm for
-// R4s; under them what he has.
+// R4s; under them what he has and his comments for the day's buffs.
 function applicationLine(section: Section, one: Applicant | Holder, estimate: string, extra: { best?: boolean; confirmKey?: string; confirmed?: boolean }): string {
   const confirm = extra.confirmKey === undefined ? '' :
     `<button type="button" class="sp-btn${extra.confirmed ? ' on' : ''}" data-prep="confirm|${extra.confirmKey}|${extra.confirmed ? '' : one.id}">${extra.confirmed ? TICK + 'Confirmed' : 'Confirm'}</button>`;
   return `<div class="sp-application${extra.confirmed ? ' confirmed' : ''}${one.id === myId() ? ' me' : ''}">` +
     `<span class="sp-app-name"><b>${escapeForPage(one.name)}</b><small>${one.tag}</small>${extra.best ? '<em class="sp-best">Best</em>' : ''}</span>` +
     `<span class="sp-points"><b>${estimate || '—'}</b><small>estimate</small></span>${confirm}` +
-    `<span class="sp-has">${'amounts' in one ? hasLine(section, one.amounts) : ''}</span></div>`;
+    `<span class="sp-has">${'amounts' in one ? hasLine(section, one.amounts) : ''}</span>` +
+    ('comments' in one ? section.buffs.map(buff => (one.comments[buff.id] ?? '').trim()).filter(Boolean).map(words => `<span class="sp-app-comment">${escapeForPage(words)}</span>`).join('') : '') + `</div>`;
 }
 
 // A list, as the game's appointments (her screenshots): the header, then the 48 half-hour spots. A row: the time; who has
@@ -382,8 +391,9 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
     .sort((x, y) => byEstimate(estimates.get(x.id) as Estimate, estimates.get(y.id) as Estimate));
   const placed = Object.entries(prep.confirmed).filter(([spotKey]) => spotKey.startsWith(listKey + '|')).map(([, one]) => one.id);
   const people = new Set([...all.map(one => one.id), ...placed]);
-  // As many names as the row has room for, counted in letters; the rest is "+2 more".
-  const room = wide ? 34 : 15;
+  // As many names as the row has room for, counted in letters (on a phone they have their own line under the time); the rest is "+2 more".
+  const narrow = typeof matchMedia === 'function' && matchMedia('(max-width: 999px)').matches;
+  const room = narrow ? 28 : wide ? 35 : 17;
   const letters = (one: Holder) => one.name.length + words(one.id).length + 5;
   let rows = '';
   for (let spot = 0; spot < 48; spot++) {
@@ -393,8 +403,14 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
     const isMine = mine.includes(spot);
     const open = prep.opened === key;
     const others = applications.filter(one => one.id !== confirmed?.id);
-    let left = room - (confirmed ? letters(confirmed) : 0);
-    const fit = others.filter((one, place) => (left -= letters(one)) >= 0 || (place === 0 && !confirmed));
+    let used = confirmed ? letters(confirmed) : 0;
+    const fit: Applicant[] = [];
+    for (const one of others) {
+      const rest = others.length - fit.length - 1;
+      if (used + letters(one) + (rest ? 7 : 0) > room && (fit.length || confirmed)) break;
+      fit.push(one);
+      used += letters(one);
+    }
     const who = (confirmed ? person(confirmed, words(confirmed.id), listKey, true) : '') + fit.map(one => person(one, words(one.id), listKey, false)).join('') +
       (others.length > fit.length ? `<span class="sp-more">+${others.length - fit.length} more</span>` : '');
     const button = confirmed?.id === myId() ? `<button type="button" class="sp-btn on" data-prep="ask|giveup|${key}">${TICK}Confirmed</button>`
@@ -608,6 +624,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('input', event => {
     const input = event.target as HTMLInputElement;
     if (input.tagName !== 'INPUT' || !input.closest('.sp-forms')) return;
+    if (input.dataset.comment) { prep.mine.comments[input.dataset.comment] = input.value; saveMineSoon(); return; }
     if (input.dataset.amount) prep.mine.amounts[input.dataset.amount as keyof Amounts] = typedNumber(input.value);
     else if (input.dataset.plan) setPlan(input.dataset.plan, input.value);
     else return;

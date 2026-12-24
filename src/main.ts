@@ -3865,11 +3865,12 @@ function myTopTroopTier(): number {
   return tiers.length ? Math.max(...tiers) : 0;
 }
 
-// SvS Preparation's saved rows for its week, and the person's main account, which applies (supabase/svs-prep.sql).
+// SvS Preparation's saved rows for its week, and the account the player is on, which applies (supabase/svs-prep.sql);
+// her, 24 Dec: "My user is already set by the site."
 // After a save the tables are read again; the page draws again unless the player is typing.
 function prepSource(): PrepSource {
   const prepDate = textFromDay(prepStartDay());
-  const main = myGameAccounts()[0];
+  const main = myAccountRow() ?? myGameAccounts()[0];
   const me = main?.in_game_id ? { id: String(main.in_game_id), name: String(main.in_game_name ?? main.in_game_id),
     tag: alliances.find(one => one.id === main.alliance_id)?.tag ?? '' } : null;
   const ofWeek = (table: string) => (rowsOf(table) ?? []).filter(row => String(row.prep_date) === prepDate);

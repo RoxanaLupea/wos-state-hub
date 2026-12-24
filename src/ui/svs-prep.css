@@ -69,6 +69,13 @@
 .sp-box-in::placeholder { color: #B9C2D9; font-weight: 700; }
 .sp-box.left { background: none; border-style: dashed; border-color: rgba(255, 255, 255, 0.3); cursor: default; }
 .sp-box.left i { color: var(--sp-green); font-weight: 700; }
+/* His comment for the buff: one line under the boxes, a box as they are. */
+.sp-comment { display: block; width: 100%; height: 2.25rem; margin-top: 0.5rem; padding: 0 0.625rem; box-sizing: border-box; border-radius: 0.625rem;
+  border: 1px solid rgba(255, 255, 255, 0.26); background: rgba(255, 255, 255, 0.1); outline: none; font: inherit; font-size: 0.9375rem; font-weight: 600; color: #fff; }
+.sp-comment::placeholder { color: #B9C2D9; }
+@media (hover: hover) { .sp-comment:hover { border-color: rgba(255, 255, 255, 0.5); } }
+.sp-comment:focus { border-color: var(--section); background: rgba(255, 255, 255, 0.14); }
+.sp-pick optgroup { background: #18223a; color: #DCE3F2; font-weight: 700; }
 .sp-card-foot { display: flex; align-items: center; gap: 0.75rem; min-height: 2rem; margin-top: 0.5rem; }
 .sp-estimate { margin-left: auto; display: flex; align-items: baseline; gap: 0.625rem; }
 .sp-estimate span { font-size: 0.9375rem; font-weight: 700; color: #fff; }
@@ -150,8 +157,9 @@
 .sp-who svg { width: 0.9375rem; height: 0.9375rem; color: var(--sp-green); flex: none; }
 .sp-person { display: inline-flex; align-items: center; gap: 0.375rem; min-width: 0; font-size: 0.875rem; white-space: nowrap; }
 .sp-initial { flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 0.375rem; font-style: normal; font-size: 0.6875rem; font-weight: 800; color: #fff; }
-.sp-person { flex: none; }
-.sp-person b { font-weight: 600; color: #DCE3F2; }
+.sp-person { flex: 0 1 auto; }
+.sp-person b { min-width: 1.5rem; font-weight: 600; color: #DCE3F2; overflow: hidden; text-overflow: ellipsis; }
+.sp-person em, .sp-person svg { flex: none; }
 .sp-person em { font-style: normal; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
 .sp-person.held { font-size: 0.9375rem; }
 .sp-person.held b { font-weight: 800; color: #fff; }
@@ -181,6 +189,7 @@
 .sp-has span { display: inline-flex; align-items: center; gap: 0.25rem; }
 .sp-has small { font-size: 0.71875rem; font-weight: 700; color: #A9B5D2; }
 .sp-has img { width: 1rem; height: 1rem; object-fit: contain; }
+.sp-app-comment { grid-column: 1 / -1; font-size: 0.8125rem; font-weight: 600; font-style: italic; color: #DCE3F2; overflow-wrap: anywhere; }
 
 /* The controls: Add appointment (the site's Add, its panel under it) and the gear. */
 .sp-controls { display: flex; align-items: center; gap: 0.75rem; }
@@ -254,8 +263,17 @@
 /* Phone: the cards of the buff day picked; Add appointment and the gear at the end of the tabs' row. */
 @media (max-width: 999px) {
   .sp-forms { display: contents; }
-  .sp-announce { grid-template-columns: minmax(0, 1fr); }
-  .sp-ann-days { justify-content: flex-start; gap: 0.625rem; flex-direction: column; }
+  /* The schedule: its title on its own line, then a day under the other, the date at the left of its buffs. */
+  .sp-announce { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .sp-ann-title { position: static; transform: none; }
+  .sp-ann-days { justify-content: flex-start; align-items: flex-start; gap: 0.625rem; flex-direction: column; }
+  .sp-ann-day { align-items: flex-start; gap: 0.75rem; }
+  .sp-ann-day > .sp-date { flex: none; width: 5.25rem; padding-top: 0.25rem; }
+  /* A spot: the time, and under it, on their own line, who has it and who applied. */
+  .sp-spot-line { grid-template-columns: minmax(0, 1fr); gap: 0.1875rem 0; padding-top: 0.3125rem; padding-bottom: 0.3125rem; }
+  .sp-who:empty { display: none; }
+  /* What he has: two boxes a line, wide enough for the number and its unit. */
+  .sp-have { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sp-ann-skills { flex-direction: column; gap: 0.375rem; }
   .sp-controls { width: calc(100% + 1.5rem); margin: 0 -0.75rem; }
   .sp-controls > .sp-phone-tabs.battle-switch.ts-phone-tabs { flex: 1; width: auto; margin: 0; }
