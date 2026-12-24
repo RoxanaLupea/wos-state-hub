@@ -3874,7 +3874,7 @@ function prepSource(): PrepSource {
     tag: alliances.find(one => one.id === main.alliance_id)?.tag ?? '' } : null;
   const ofWeek = (table: string) => (rowsOf(table) ?? []).filter(row => String(row.prep_date) === prepDate);
   return {
-    prepDate, me,
+    prepDate, me, ready: rowsOf('svs_prep_applications') !== null && rowsOf('game_accounts') !== null,
     settings: (ofWeek('svs_prep_settings')[0] ?? null) as unknown as PrepSettingsRow | null,
     applications: ofWeek('svs_prep_applications') as unknown as PrepApplicationRow[],
     confirmed: ofWeek('svs_prep_confirmed') as unknown as PrepConfirmedRow[],

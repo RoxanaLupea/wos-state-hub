@@ -165,7 +165,7 @@ const BLANK: Amounts = { generalMon: 0, generalTue: 0, generalThu: 0, constructi
 
 // What the page reads and saves, given by the site each time it draws: the preparation's Monday, the person's account
 // that applies (null when he has none), the rows saved, and what to do after a save.
-export interface PrepSource { prepDate: string; me: Holder | null; settings: PrepSettingsRow | null; applications: PrepApplicationRow[];
+export interface PrepSource { prepDate: string; ready: boolean; me: Holder | null; settings: PrepSettingsRow | null; applications: PrepApplicationRow[];
   confirmed: PrepConfirmedRow[]; saved(): void }
 let source: PrepSource | null = null;
 const myId = () => source?.me?.id ?? 'me';
@@ -260,11 +260,25 @@ function applicationCard(section: Section, index: number, prepStart: number): st
   const fields = section.fields();
   const line = (n: 1 | 2) => fields.filter(field => field.line === n).map(field => amountBox(field, a[field.key])).join('');
   const promotion = section.has('training') ? readout('Promotion points', shortPoints(section.promotionPoints(a)), 'promotion') : '';
-  return `<div class="sp-card glass sp-mine${phoneShown(section)}" data-section="${section.key}" style="${dayStyle(section)};order:${index * 3 + 1}">` +
+  return `<section class="sp-mine${phoneShown(section)}" data-section="${section.key}" style="order:${index * 3 + 1}">` +
     `<div class="sp-mine-head">${dateText(section.dayNumber(prepStart))}<b>${section.name}</b>` +
     `<span class="sp-mine-pts"><small>Estimated</small><b data-live="points">${shortPoints(section.points(a))}</b></span></div>` +
     `<div class="sp-amounts">${line(1)}</div><div class="sp-amounts">${line(2)}${promotion}</div>` +
-    `<input class="sp-box-in sp-comment" placeholder="Comment for the R4s" data-comment="${section.day}" value="${escapeForPage(prep.mine.comments[section.day] ?? '')}"></div>`;
+    `<input class="sp-box-in sp-comment" placeholder="Comment for the R4s" data-comment="${section.day}" value="${escapeForPage(prep.mine.comments[section.day] ?? '')}"></section>`;
+}
+
+// The player's spots, under his application: every spot he applied for or holds, its list, and whether it is confirmed.
+function mySpotsPart(prepStart: number): string {
+  const rows = allLists().flatMap(({ section, title, key }) => {
+    const spots = new Set([...(prep.mine.spots[key] ?? []), ...Object.entries(prep.confirmed).filter(([spotKey, one]) => spotKey.startsWith(key + '|') && one.id === myId()).map(([spotKey]) => Number(spotKey.split('|')[2]))]);
+    return Array.from(spots).sort((x, y) => x - y).map(spot => {
+      const holder = prep.confirmed[`${key}|${spot}`];
+      const state = holder?.id === myId() ? `<em class="sp-my-state ok">${TICK}Confirmed</em>` : holder ? '<em class="sp-my-state taken">Given to another</em>' : '<em class="sp-my-state">Applied</em>';
+      return `<div class="sp-my-spot"><img src="${ITEM(TITLE_PICTURE[title])}" alt=""><span><b>${TITLE_NAME[title]}</b><small>${dateText(section.dayNumber(prepStart))}</small></span>` +
+        `<span class="sp-time">${spotText(spot)}</span>${state}</div>`;
+    });
+  });
+  return `<section class="sp-my-spots"><div class="sp-mine-head sp-my-head"><b>Your spots</b></div>${rows.join('') || '<p class="sp-my-none">No spots yet</p>'}</section>`;
 }
 
 // Who applied on a list: the made-up players, and the player once he has applied there (with nothing filled in, his
@@ -438,7 +452,8 @@ function takeSaved(next: PrepSource): void {
   prep.confirmed = Object.fromEntries(next.confirmed.map(row => [`${row.list}|${row.spot}`,
     { id: String(row.player_id), name: row.player_name || String(row.player_id), tag: row.alliance_tag || '' }]));
   const loadKey = next.prepDate + '|' + (next.me?.id ?? '');
-  if (prep.loadedFor !== loadKey) {
+  // Read once the applications and the person's accounts have arrived.
+  if (next.ready && prep.loadedFor !== loadKey) {
     prep.loadedFor = loadKey;
     const mine = next.applications.find(row => String(row.player_id) === next.me?.id);
     prep.mine = { amounts: { ...BLANK, ...(mine?.amounts ?? {}) }, comments: { ...(mine?.comments ?? {}) }, spots: { ...(mine?.spots ?? {}) } };
@@ -453,7 +468,7 @@ export function prepPage(admin: boolean, prepStart: number, today: number, topTi
   if (!list.some(section => section.key === prep.phoneCard)) prep.phoneCard = list[0].key;
   const lists = list.flatMap((section, index) => section.titles.map(title => ({ section, title, index })));
   return `<div class="sp-page lists-${lists.length}">${settingsPopup()}${announcement(prepStart, today)}` +
-    `<div class="sp-forms">${list.map((section, index) => applicationCard(section, index, prepStart)).join('')}</div>` +
+    `<div class="sp-card glass sp-forms shown" style="${eventCardStyle('svs')}"><div class="sp-forms-days">${list.map((section, index) => applicationCard(section, index, prepStart)).join('')}</div>${mySpotsPart(prepStart)}</div>` +
     lists.map(({ section, title, index }) => listCard(section, title, admin, index, prepStart)).join('') +
     (prep.toast ? `<div class="sp-toast" role="status">${TICK}<span>${prep.toast.words}</span>${prep.toast.undo ? '<button type="button" data-prep="undo">Undo</button>' : ''}</div>` : '') + `</div>`;
 }
