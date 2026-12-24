@@ -3,9 +3,9 @@
 // or training troops or promoting them"; "this is my starting point, this is what I have, and it should be able to tell
 // you like how far you can go". What they have is one thing, the calculator another, opened only by those who want it
 // (her, 24 Dec 13:11: "maybe they won't want to calculate it every time").
-// The buffs are worked in one order, Construction, Research, Training: the general speedups and the Refined Fire Crystals
-// are typed once, and each buff finds what the ones before it left (her, 24 Dec 06:55: "on the next one it will have like
-// remaining general days").
+// The general speedups and the Refined Fire Crystals are typed once, and each buff finds what the ones worked before it
+// left (her, 24 Dec 06:55: "on the next one it will have like remaining general days"). The order: Construction, Research,
+// Training, the calculated ones before the others.
 // A buff not calculated (her, 24 Dec 06:2x: "we're probably gonna ignore the speeds and only count the amounts of other
 // items"): its items count, its speedups do not. Training has no items, so it shows its days of speedups (13:20).
 import { BUILDINGS, RESEARCHES, TROOPS } from '../data/prep-costs.ts';
@@ -53,7 +53,8 @@ const nothing = (): Used => ({ crystals: 0, refined: 0, shards: 0, own: 0, gener
 // Something upgraded level by level: its levels' names and what the step up to each costs.
 interface Step { crystals: number; refined: number; shards: number; seconds: number }
 export abstract class Upgradable {
-  constructor(readonly name: string) {}
+  // group: what it is listed under in its pick, when the buff has groups (research: the troop and the tech).
+  constructor(readonly name: string, readonly group = '') {}
   abstract readonly levels: string[];
   abstract stepTo(level: number): Step;
 }
@@ -77,15 +78,15 @@ class Building extends Upgradable {
 }
 class Research extends Upgradable {
   readonly levels: string[];
-  constructor(name: string, private readonly costs: readonly (readonly number[])[]) {
-    super(name);
+  constructor(name: string, group: string, private readonly costs: readonly (readonly (number | undefined)[])[]) {
+    super(name, group);
     this.levels = costs.map((_, index) => String(index)).concat(String(costs.length));
   }
-  stepTo(level: number): Step { const [shards, seconds] = this.costs[level - 1]; return { crystals: 0, refined: 0, shards, seconds }; }
+  stepTo(level: number): Step { const [shards, seconds, refined] = this.costs[level - 1]; return { crystals: 0, refined: refined ?? 0, shards: shards ?? 0, seconds: seconds ?? 0 }; }
 }
 export const UPGRADES: { construction: Upgradable[]; research: Upgradable[] } = {
   construction: BUILDINGS.map(one => new Building(one.name, one.firstTier, one.tiers)),
-  research: RESEARCHES.map(one => new Research(one.name, one.levels))
+  research: RESEARCHES.map(one => new Research(one.name, one.group, one.levels))
 };
 export const TROOP_TIERS: number[] = Object.keys(TROOPS).map(Number).sort((x, y) => x - y);
 
@@ -171,14 +172,18 @@ const WORKS = {
   training: new TrainingWork('training', 'trainingDays', 'trainingSpeed')
 };
 
-// An account's three buffs worked in order. trainingTitle: the buff of the title held on Training day.
+// An account's three buffs worked. The calculated ones first, in order, take what their rows need; then the others, in
+// order, count what is left: a plan has the first claim on the Refined and the general speedups, wherever they were typed.
+// trainingTitle: the buff of the title held on Training day.
 export function outcomes(amounts: Amounts, plans: Plans, trainingTitle: number = MINISTER_TRAINING): Outcomes {
   const stock: Stock = { crystals: amounts.fireCrystals, refined: amounts.refined, shards: amounts.shards, own: 0, general: amounts.generalDays * DAY_SECONDS };
-  return {
-    construction: WORKS.construction.outcome(stock, amounts, plans.construction, VICE_PRESIDENT),
-    research: WORKS.research.outcome(stock, amounts, plans.research, VICE_PRESIDENT),
-    training: WORKS.training.outcome(stock, amounts, plans.training, trainingTitle)
-  };
+  const calculated = (buff: BuffId) => plans[buff].open && plans[buff].rows.length > 0;
+  const worked: Partial<Outcomes> = {};
+  for (const buff of [...BUFF_ORDER.filter(calculated), ...BUFF_ORDER.filter(one => !calculated(one))]) {
+    worked[buff] = buff === 'training' ? WORKS.training.outcome(stock, amounts, plans.training, trainingTitle)
+      : WORKS[buff].outcome(stock, amounts, plans[buff], VICE_PRESIDENT);
+  }
+  return worked as Outcomes;
 }
 
 // A calculator's first rows when it is opened: one upgrade; for Training the promotion to the top tier and its training.

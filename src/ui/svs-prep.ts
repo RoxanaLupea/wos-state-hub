@@ -126,8 +126,6 @@ abstract class BuffKind {
 abstract class UpgradeKind extends BuffKind {
   abstract override readonly id: 'construction' | 'research';
   abstract readonly whatWords: string;
-  // The group a thing is listed under in its pick; none unless the buff has groups.
-  protected groupOf(_name: string): string { return ''; }
   addRow(plans: Plans): void { plans[this.id].rows.push(newUpgradeRow()); }
   row(index: number, plans: Plans, outcome: RowOutcome): string {
     const row = plans[this.id].rows[index];
@@ -142,9 +140,9 @@ abstract class UpgradeKind extends BuffKind {
     const got = outcome.reached > row.from && outcome.reached >= shown;
     const short = !auto && outcome.reached < row.to ? `<span class="sp-soft">Reaches</span><span>${thing.levels[outcome.reached]}</span>` : '';
     const needs = outcome.missing ? this.items(outcome.missing) : '';
-    // What can be picked, under its group's name when it has one (research: the troop type).
+    // What can be picked, under its group's name when it has one (research: the troop type and the tech).
     const groups = new Map<string, string[]>();
-    UPGRADES[this.id].forEach((one, at) => { const group = this.groupOf(one.name); groups.set(group, [...(groups.get(group) ?? []), option(at, one.name, at === row.what)]); });
+    UPGRADES[this.id].forEach((one, at) => { groups.set(one.group, [...(groups.get(one.group) ?? []), option(at, one.name, at === row.what)]); });
     const what = Array.from(groups.entries()).map(([group, options]) => group ? `<optgroup label="${group}">${options.join('')}</optgroup>` : options.join('')).join('');
     return `<div class="sp-row"><div class="sp-row-picks"><select class="sp-pick" aria-label="${this.whatWords}" data-plan="${key}|what">${what}</select>` +
       `<select class="sp-pick" aria-label="From level" data-plan="${key}|from">${thing.levels.slice(0, -1).map((name, at) => option(at, name, at === row.from)).join('')}</select>` +
@@ -169,8 +167,6 @@ class ResearchBuff extends UpgradeKind {
   readonly name = 'Research';
   readonly addWords = 'Add research';
   readonly whatWords = 'Research';
-  // By troop type: "Infantry: Flame Shield" and "Helios Infantry" are Infantry's.
-  protected override groupOf(name: string): string { return name.includes(':') ? name.split(':')[0] : name.split(' ').pop() ?? ''; }
   have(a: Amounts, outcome: BuffOutcome): string {
     return amountBox(this.speedup, 'Research speedups', 'researchDays', a, 'days') + generalLeftBox(outcome.generalLeft) +
       amountBox('form/FCS', 'Fire Crystal Shards', 'shards', a) + leftBox('form/RFC', 'Refined Fire Crystals left', whole(outcome.refinedLeft), 'left');
