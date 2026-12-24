@@ -14,6 +14,7 @@ import { escapeForPage } from './escape.ts';
 import { GEAR } from './shell.ts';
 import { ADD_ICON } from './invite-row.ts';
 import { imageUrl } from './event-icon.ts';
+import { playerPictureMarkup } from './broken-picture.ts';
 import { forgetPlayerSearch, playerSearchChoice, playerSearchField } from './player-search.ts';
 import { savePrepApplication, savePrepConfirmed, savePrepSettings, type PrepApplicationRow, type PrepConfirmedRow, type PrepSettingsRow } from '../data/svs-prep.ts';
 import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans,
@@ -249,9 +250,10 @@ const estimateText = (one: Estimate) => one.days && !one.points ? daysText(one.d
 const byEstimate = (x: Estimate, y: Estimate) => y.points - x.points || y.days - x.days;
 
 // What the page reads and saves, given by the site each time it draws: the preparation's Monday, the person's account
-// that applies (null when he has none), the rows saved, and what to do after a save.
+// that applies (null when he has none), the rows saved, what to do after a save, and a player's name, picture and
+// alliance from the state's rosters by his in-game ID (null while they are not read or he is not in them).
 export interface PrepSource { prepDate: string; ready: boolean; me: Holder | null; settings: PrepSettingsRow | null; applications: PrepApplicationRow[];
-  confirmed: PrepConfirmedRow[]; saved(): void }
+  confirmed: PrepConfirmedRow[]; saved(): void; known(id: string): { name: string; avatar: string | null; tag: string } | null }
 let source: PrepSource | null = null;
 const myId = () => source?.me?.id ?? 'me';
 // The other accounts' applications, as saved.
@@ -359,12 +361,24 @@ function hasLine(section: Section, a: Amounts): string {
     (section.has('research') && a.shards ? chip('form/FCS', 'Fire Crystal Shards', whole(a.shards)) : '');
 }
 
-// Someone in a list's row: the first letter of his name on his colour, his name, his estimate; a tick once the spot is his.
+// A player as he is shown: his name and picture from the state's rosters (her, 24 Dec 22:47: "It should be my picture and
+// my name, not my ID"); the name saved with his application until the rosters are read; his ID only when nothing else is known.
+function faceOf(one: Holder): { name: string; picture: string; tag: string } {
+  const known = source?.known(one.id) ?? null;
+  const name = known?.name || one.name || one.id;
+  const hue = Array.from(name).reduce((sum, letter) => sum + letter.charCodeAt(0) * 7, 0) % 360;
+  const picture = known?.avatar ? `<span class="sp-face">${playerPictureMarkup(known.avatar)}</span>`
+    : `<i class="sp-initial" style="background:hsl(${hue} 45% 42%)">${escapeForPage(name.trim().charAt(0).toUpperCase())}</i>`;
+  return { name, picture, tag: one.tag || known?.tag || '' };
+}
+
+// Someone in a list's row: his picture (the first letter of his name on his colour when he has none), his name, his
+// estimate; a tick once the spot is his.
 function person(one: Holder, estimate: string, listKey: string, held: boolean): string {
-  const hue = Array.from(one.name).reduce((sum, letter) => sum + letter.charCodeAt(0) * 7, 0) % 360;
+  const face = faceOf(one);
   const me = one.id === myId();
-  return `<span class="sp-person${held ? ' held' : ''}${me ? ' me' : ''}"><i class="sp-initial" style="background:hsl(${hue} 45% 42%)">${escapeForPage(one.name.trim().charAt(0).toUpperCase())}</i>` +
-    `<b>${escapeForPage(one.name)}</b>${estimate ? `<em${me ? ` data-live="list-${listKey}"` : ''}>${estimate}</em>` : ''}${held ? TICK : ''}</span>`;
+  return `<span class="sp-person${held ? ' held' : ''}${me ? ' me' : ''}">${face.picture}` +
+    `<b>${escapeForPage(face.name)}</b>${estimate ? `<em${me ? ` data-live="list-${listKey}"` : ''}>${estimate}</em>` : ''}${held ? TICK : ''}</span>`;
 }
 
 // One application under an opened spot: the name and alliance (Best on the first of several), the estimate, Confirm for
@@ -372,8 +386,9 @@ function person(one: Holder, estimate: string, listKey: string, held: boolean): 
 function applicationLine(section: Section, one: Applicant | Holder, estimate: string, extra: { best?: boolean; confirmKey?: string; confirmed?: boolean }): string {
   const confirm = extra.confirmKey === undefined ? '' :
     `<button type="button" class="sp-btn${extra.confirmed ? ' on' : ''}" data-prep="confirm|${extra.confirmKey}|${extra.confirmed ? '' : one.id}">${extra.confirmed ? TICK + 'Confirmed' : 'Confirm'}</button>`;
+  const face = faceOf(one);
   return `<div class="sp-application${extra.confirmed ? ' confirmed' : ''}${one.id === myId() ? ' me' : ''}">` +
-    `<span class="sp-app-name"><b>${escapeForPage(one.name)}</b><small>${one.tag}</small>${extra.best ? '<em class="sp-best">Best</em>' : ''}</span>` +
+    `<span class="sp-app-name">${face.picture}<b>${escapeForPage(face.name)}</b><small>${escapeForPage(face.tag)}</small>${extra.best ? '<em class="sp-best">Best</em>' : ''}</span>` +
     `<span class="sp-points"><b>${estimate || '—'}</b><small>estimate</small></span>${confirm}` +
     `<span class="sp-has">${'amounts' in one ? hasLine(section, one.amounts) : ''}</span>` +
     ('comments' in one ? section.buffs.map(buff => (one.comments[buff.id] ?? '').trim()).filter(Boolean).map(words => `<span class="sp-app-comment">${escapeForPage(words)}</span>`).join('') : '') + `</div>`;
@@ -397,7 +412,7 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
   // As many names as the row has room for, counted in letters (on a phone they have their own line under the time); the rest is "+2 more".
   const narrow = typeof matchMedia === 'function' && matchMedia('(max-width: 999px)').matches;
   const room = narrow ? 28 : wide ? 35 : 17;
-  const letters = (one: Holder) => one.name.length + words(one.id).length + 5;
+  const letters = (one: Holder) => faceOf(one).name.length + words(one.id).length + 5;
   let rows = '';
   for (let spot = 0; spot < 48; spot++) {
     const key = `${listKey}|${spot}`;
@@ -653,7 +668,7 @@ if (typeof document !== 'undefined') {
 // Who an application or a confirmed spot names, by his in-game ID.
 function holderOf(id: string): Holder | null {
   const one = applicants().get(id);
-  return one ? { id: one.id, name: one.name, tag: one.tag } : null;
+  return one ? { id: one.id, name: faceOf(one).name, tag: faceOf(one).tag } : null;
 }
 
 // A click on the page; true when it was the page's, so the caller draws again.

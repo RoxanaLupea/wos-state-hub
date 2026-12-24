@@ -161,6 +161,9 @@
 .sp-person { display: inline-flex; align-items: center; gap: 0.375rem; min-width: 0; font-size: 0.875rem; white-space: nowrap; }
 .sp-initial { flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 0.375rem; font-style: normal; font-size: 0.6875rem; font-weight: 800; color: #fff; }
 .sp-person { flex: 0 1 auto; }
+.sp-face { flex: none; display: block; width: 1.5rem; height: 1.5rem; border-radius: 0.375rem; overflow: hidden; }
+.sp-face img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sp-face .pic-broken { display: block; width: 100%; height: 100%; }
 .sp-person b { min-width: 1.5rem; font-weight: 600; color: #DCE3F2; overflow: hidden; text-overflow: ellipsis; }
 .sp-person em, .sp-person svg { flex: none; }
 .sp-person em { font-style: normal; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
@@ -181,7 +184,7 @@
 .sp-applications { grid-column: 1 / -1; display: flex; flex-direction: column; padding: 0 0.5rem 0.5rem 0.75rem; }
 .sp-application { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0.125rem 0.75rem; padding: 0.4375rem 0; }
 .sp-application + .sp-application { border-top: 1px solid rgba(255, 255, 255, 0.06); }
-.sp-app-name { display: flex; align-items: baseline; gap: 0.375rem; min-width: 0; }
+.sp-app-name { display: flex; align-items: center; gap: 0.375rem; min-width: 0; }
 .sp-app-name b { font-size: 0.8125rem; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sp-best { font-style: normal; padding: 0.0625rem 0.4375rem; border-radius: 999px; font-size: 0.6875rem; font-weight: 800; color: #0f1a12; background: #7DD69B; }
 .sp-points { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }

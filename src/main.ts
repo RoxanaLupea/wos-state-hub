@@ -3871,11 +3871,18 @@ function myTopTroopTier(): number {
 function prepSource(): PrepSource {
   const prepDate = textFromDay(prepStartDay());
   const main = myAccountRow() ?? myGameAccounts()[0];
-  const me = main?.in_game_id ? { id: String(main.in_game_id), name: String(main.in_game_name ?? main.in_game_id),
-    tag: alliances.find(one => one.id === main.alliance_id)?.tag ?? '' } : null;
+  // Names and pictures come from the state's rosters, by in-game ID (the accounts table has neither); the rosters are asked
+  // for the first time they are needed and the page draws again when they are read.
+  statePlayers();
+  const known = (id: string) => {
+    const entry = rosterEntries.get(id);
+    return entry ? { name: String(entry.member.nick_name ?? ''), avatar: entry.member.avatar_url ? String(entry.member.avatar_url) : null, tag: entry.tag ?? '' } : null;
+  };
+  const me = main?.in_game_id ? { id: String(main.in_game_id), name: known(String(main.in_game_id))?.name || String(main.in_game_id),
+    tag: alliances.find(one => one.id === main.alliance_id)?.tag ?? known(String(main.in_game_id))?.tag ?? '' } : null;
   const ofWeek = (table: string) => (rowsOf(table) ?? []).filter(row => String(row.prep_date) === prepDate);
   return {
-    prepDate, me, ready: rowsOf('svs_prep_applications') !== null && rowsOf('game_accounts') !== null,
+    prepDate, me, known, ready: rowsOf('svs_prep_applications') !== null && rowsOf('game_accounts') !== null,
     settings: (ofWeek('svs_prep_settings')[0] ?? null) as unknown as PrepSettingsRow | null,
     applications: ofWeek('svs_prep_applications') as unknown as PrepApplicationRow[],
     confirmed: ofWeek('svs_prep_confirmed') as unknown as PrepConfirmedRow[],
