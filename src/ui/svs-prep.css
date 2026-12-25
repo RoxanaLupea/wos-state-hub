@@ -2084,3 +2084,12 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
   .sp-page > .sp-card.sp-day-card.shown > .sp-head { position: static; flex: none; }
   .sp-page > .sp-card.sp-day-card.shown .sp-spots { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
 }
+
+/* All MAX (26 Dec 00:09): beside a research kind's tabs, every research of the kind at its last level in one press. */
+.sp-groups > .sp-btn.sp-allmax { flex: none; min-width: 0; margin-left: auto; padding: 0 0.625rem; }
+.sp-details .sp-allmax { display: none; }
+@media (max-width: 999px) {
+  .sp-groups:has(> .sp-allmax) { display: flex; align-items: center; gap: 0.5rem; }
+  .sp-groups:has(> .sp-allmax) > .sp-tabs { flex: 1; min-width: 0; }
+  .sp-groups > .sp-btn.sp-allmax { height: 1.625rem; padding: 0 0.5rem; font-size: 0.75rem; }
+}

@@ -124,7 +124,8 @@ abstract class Work<Row> {
   constructor(readonly id: BuffId, private readonly ownDays: PlainAmount, readonly ownSpeed: PlainAmount) {}
   outcome(stock: Stock, amounts: Amounts, plan: BuffPlan<Row>, title: number): BuffOutcome {
     stock.own = amounts[this.ownDays] * DAY_SECONDS;
-    const outcome: BuffOutcome = { calculated: this.planned(plan), points: 0, days: 0, rows: [], generalLeft: stock.general, refinedLeft: stock.refined };
+    const done = this.nothingLeft(plan);
+    const outcome: BuffOutcome = { calculated: this.planned(plan) || done, points: 0, days: 0, rows: [], generalLeft: stock.general, refinedLeft: stock.refined };
     if (outcome.calculated) {
       const speed = speedOf(this.id, amounts, title);
       for (const row of plan.rows) { const one = this.row(stock, row, speed, agnesOff(this.id, amounts)); outcome.rows.push(one); outcome.points += one.points; }
@@ -139,6 +140,9 @@ abstract class Work<Row> {
   protected planned(plan: BuffPlan<Row>): boolean { return plan.rows.length > 0; }
   protected abstract row(stock: Stock, row: Row, speed: number, off: number): RowOutcome;
   protected abstract notCalculated(stock: Stock, outcome: BuffOutcome): void;
+  // Nothing left to do for the buff (every building, every research at its last level): no points, whatever is in
+  // the stockpile (her, 26 Dec 00:03: "I can get 0 points if I'm already maxed").
+  protected nothingLeft(_plan: BuffPlan<Row>): boolean { return false; }
   // Takes seconds of speedups, the buff's own first, then the general ones; says how many there were.
   protected take(stock: Stock, used: Used, wanted: number): number {
     const own = Math.min(stock.own, wanted);
@@ -154,6 +158,9 @@ class UpgradeWork extends Work<UpgradeRow> {
   constructor(id: 'construction' | 'research', ownDays: PlainAmount, ownSpeed: PlainAmount, private readonly item: 'crystals' | 'shards') { super(id, ownDays, ownSpeed); }
   // A building keeps its row while nothing is planned for it (its level now, to the same level): that is no calculation.
   protected override planned(plan: BuffPlan<UpgradeRow>): boolean { return plan.rows.some(row => row.to < 0 || row.to > row.from); }
+  protected override nothingLeft(plan: BuffPlan<UpgradeRow>): boolean {
+    return UPGRADES[this.id as 'construction' | 'research'].every((thing, at) => { const row = plan.rows.find(one => one.what === at); return !!row && row.from >= thing.levels.length - 1; });
+  }
   protected row(stock: Stock, row: UpgradeRow, speed: number, off: number): RowOutcome {
     const thing = UPGRADES[this.id as 'construction' | 'research'][row.what];
     const one: RowOutcome = { reached: row.from, points: 0, used: nothing(), missing: null };
