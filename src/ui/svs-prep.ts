@@ -361,13 +361,15 @@ abstract class BuffKind {
     const oneLine = !building;
     const shown = (name: string) => { if (!oneLine || name.length < 13) return name; const spaces = Array.from(name.matchAll(/ /g)).map(one => one.index ?? 0);
       const at = spaces.sort((x, y) => Math.abs(x - name.length / 2) - Math.abs(y - name.length / 2))[0]; return at ? `${name.slice(0, at)}<br class="sp-br"> ${name.slice(at + 1)}` : name; };
-    const card = (picture: string, name: string, control: string, gives: string, on: boolean) => `<div class="sp-setting${on ? ' on' : ''}">${picture ? `<span class="sp-setting-pic"><img src="${ITEM(picture)}" alt=""></span>` : SPEED_ICON}` +
-      `<div class="sp-setting-text"><span class="sp-setting-top"><b>${shown(name)}</b>${control}</span><span class="sp-setting-gives">${gives}</span></div></div>`;
-    const pick = (picture: string, name: string, key: PlainAmount, values: number[], gives: string) => card(picture, name,
-      `<span class="sp-set-box"><select class="sp-set-pick" aria-label="${name}" data-amount="${key}"><option value="0"${a[key] ? '' : ' selected'}>—</option>` +
-      values.map((value, at) => `<option value="${value}"${Math.round(Number(a[key])) === value ? ' selected' : ''}>Lv. ${at + 1}</option>`).join('') + `</select></span>`, gives, Number(a[key]) > 0);
+    // The whole card is what is pressed (her, 25 Dec 18:49: "it's terrible that we can only click on that tiny line.
+    // Clicking on the card should let us set it, and that works for everything").
+    const card = (picture: string, name: string, control: string, gives: string, on: boolean, press: string) => `<button type="button" class="sp-setting${on ? ' on' : ''}" aria-label="${name}" data-prep="${press}">${picture ? `<span class="sp-setting-pic"><img src="${ITEM(picture)}" alt=""></span>` : SPEED_ICON}` +
+      `<span class="sp-setting-text"><span class="sp-setting-top"><b>${shown(name)}</b>${control}</span><span class="sp-setting-gives">${gives}</span></span></button>`;
+    // A skill's level is picked in the site's own picker, opened by its card.
+    const pick = (picture: string, name: string, key: PlainAmount, values: number[], gives: string) => { const at = values.indexOf(Math.round(Number(a[key])));
+      return card(picture, name, `<span class="sp-set-box"><span class="sp-set-pick sp-level">${at < 0 ? '—' : `Lv. ${at + 1}`}</span></span>`, gives, Number(a[key]) > 0, `pop|skill|${key}|${picture}|${name}|${values.join(',')}`); };
     const flip = (picture: string, name: string, key: 'doubleTime' | 'noState' | 'noTitle', on: boolean, gives: string) => card(picture, name,
-      `<button type="button" class="sp-switch${on ? ' on' : ''}" role="switch" aria-checked="${on ? 'true' : 'false'}" aria-label="${name}" data-prep="switch|${key}"><i></i></button>`, gives, on);
+      `<i class="sp-switch${on ? ' on' : ''}" role="switch" aria-checked="${on ? 'true' : 'false'}"><i></i></i>`, gives, on, `switch|${key}`);
     // Grouped as they are alike (her, 25 Dec 05:47: "3 and 3"): first what has a level, the pet and the two experts; under
     // them what is on or off, the chief order, the state's buff and the title.
     const levels: string[] = [], switches: string[] = [];
@@ -385,9 +387,9 @@ abstract class BuffKind {
     // The buff's speed, before and after: what the account types from Bonus Overview, and what it is once everything set
     // here is added (her, 05:40: "we should be able to see the current speed after all the buffs are applied"; 05:47: "it's
     // not your speed, it's construction speed", at the right of the others).
-    const before = `<div class="sp-speedcard"><div class="sp-speedcard-name">${SPEED_ICON}<b>${this.name} speed</b></div>` +
-      `<div class="sp-speedcard-line"><span class="sp-set-box"><input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${this.name} speed, from Bonus Overview" data-amount="${this.speedKey}" value="${typed(a[this.speedKey])}"><i>%</i></span>` +
-      `<span class="sp-arrow">→</span><b class="sp-speedcard-total">${this.speedTotal(a).toLocaleString('en-US', { maximumFractionDigits: 2 })}%</b></div><em>with the buffs</em></div>`;
+    const before = `<label class="sp-speedcard"><span class="sp-speedcard-name">${SPEED_ICON}<b>${this.name} speed</b></span>` +
+      `<span class="sp-speedcard-line"><span class="sp-set-box"><input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${this.name} speed, from Bonus Overview" data-amount="${this.speedKey}" value="${typed(a[this.speedKey])}"><i>%</i></span>` +
+      `<span class="sp-arrow">→</span><b class="sp-speedcard-total">${this.speedTotal(a).toLocaleString('en-US', { maximumFractionDigits: 2 })}%</b></span><em>with the buffs</em></label>`;
     // What to do when the speed is read on a day a buff is already running, said before the settings (her, 25 Dec 06:18:
     // "if they are calculating in a day that has those buffs active already, then it's included, and they should
     // deactivate them in the calculation").
@@ -451,11 +453,19 @@ abstract class UpgradeKind extends BuffKind {
     const top = thing.levels.length - 1, building = this.id === 'construction', maxed = building && row.from >= top;
     const level = (which: 'from' | 'to', words: string, shown: string, on = false) => building
       ? `<span class="sp-set-box${on ? ' on' : ''}"><button type="button" class="sp-set-pick sp-level" aria-label="${words}" data-prep="pop|level|${key}|${which}">${shown}</button></span>` : '';
+    // A building's card, everything on its middle line (her, 25 Dec 18:47: "I don't like how things are aligned to the
+    // edges ... They're not centered", "I want the points centered too"): its picture, its name, the level it is at and
+    // the one it goes to, what that costs, the points. At its last level: the picture bigger, MAXED where the levels
+    // were (it still opens the levels), and at the bottom what it cost in all under "Total cost".
     if (maxed) { const all = upgradeNeeds(this.id, amounts, { ...row, from: 0, to: top });
-      return `<div class="sp-bcard maxed"><div class="sp-bcard-head"><img src="${ITEM(picture + '-fc10')}" alt="">` +
-        `<div class="sp-bcard-what"><b>${title}</b>${level('from', `${title}, level now`, this.levelWords(thing.levels[top]))}</div></div>` +
-        `<div class="sp-bcard-up"><span>MAX</span></div><div class="sp-bcard-needs">${chip('form/FC', 'Fire Crystals', whole(all.crystals))}${all.refined ? chip('form/RFC', 'Refined Fire Crystals', whole(all.refined)) : ''}</div>` +
-        `<b class="sp-bcard-points"></b></div>`; }
+      return `<div class="sp-bcard building maxed"><img class="sp-bcard-pic" src="${ITEM(picture + '-fc10')}" alt=""><b class="sp-bcard-name">${title}</b>` +
+        `<div class="sp-bcard-levels">${level('from', `${title}, level now`, 'MAXED')}</div>` +
+        `<div class="sp-bcard-total"><span>Total cost</span><div class="sp-bcard-needs">${chip('form/FC', 'Fire Crystals', whole(all.crystals))}${all.refined ? chip('form/RFC', 'Refined Fire Crystals', whole(all.refined)) : ''}</div></div></div>`; }
+    if (building) return `<div class="sp-bcard building${planned ? ' planned' : ''}"><img class="sp-bcard-pic" src="${ITEM(picture)}" alt=""><b class="sp-bcard-name">${title}</b>` +
+      `<div class="sp-bcard-levels">${level('from', `${title}, level now`, this.levelWords(thing.levels[row.from]))}<span class="sp-arrow">→</span>${level('to', `${title}, upgrade to`, planned ? this.levelWords(thing.levels[row.to]) : '—', planned)}</div>` +
+      `<div class="sp-bcard-needs">${planned ? need('form/FC', 'Fire Crystals', needs.crystals, short?.crystals ?? 0, whole) + need('form/FCS', 'Fire Crystal Shards', needs.shards, short?.shards ?? 0, whole) +
+        need('form/RFC', 'Refined Fire Crystals', needs.refined, short?.refined ?? 0, whole) + need(this.speedup, 'Speedups', needs.seconds, short?.seconds ?? 0, timeText) : ''}</div>` +
+      `<b class="sp-bcard-points">${planned && points > 0 ? `+${whole(points)}` : ''}</b></div>`;
     return `<div class="sp-bcard${planned ? ' planned' : ''}"><div class="sp-bcard-head">${picture ? `<img src="${ITEM(picture)}" alt="">` : ''}` +
       `<div class="sp-bcard-what"><b>${title}</b>${building ? level('from', `${title}, level now`, this.levelWords(thing.levels[row.from])) : field(`${key}|from`, `${title}, level now`, thing.levels.slice(0, -1).map((name, at) => option(at, this.levelWords(name), at === row.from)).join(''))}</div></div>` +
       `<label class="sp-bcard-up"><span>Upgrade to</span>${building ? level('to', `${title}, upgrade to`, planned ? this.levelWords(thing.levels[row.to]) : '—', planned) : field(`${key}|to`, `${title}, upgrade to`, option(row.from, '—', !planned) + thing.levels.map((name, at) => at <= row.from ? '' : option(at, this.levelWords(name), at === row.to)).join(''), planned)}</label>` +
@@ -801,7 +811,7 @@ function othersApplications(): Applicant[] {
 const prep = {
   calcOpen: false,                 // on a phone: the calculator is open over the page
   annOpen: false,                  // on a phone: the schedule shows its names, not only its pictures
-  pop: null as null | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'reject'; key: string; player: string } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number; near?: [number, number] } | { kind: 'comment'; key: string; was: string } | { kind: 'rlevel'; what: number; field: 'from' | 'to'; picture: string; was: { from: number; to: number } | null; near?: [number, number] },   // on a phone: what is open over the page to set an amount or swap the account
+  pop: null as null | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'reject'; key: string; player: string } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number; near?: [number, number] } | { kind: 'comment'; key: string; was: string } | { kind: 'skill'; key: PlainAmount; picture: string; name: string; values: number[]; was: number; near?: [number, number] } | { kind: 'rlevel'; what: number; field: 'from' | 'to'; picture: string; was: { from: number; to: number } | null; near?: [number, number] },   // on a phone: what is open over the page to set an amount or swap the account
   researchGroup: '' as string,     // the research group whose cards show: "Helios, Infantry"
   fold: { stock: false, buffs: false },   // the stockpile and the calculator's settings folded away, for more room under them
   treeAt: 0,                       // on a phone: which of the trees side by side is on the screen (Infantry, Lancer, Marksman)
@@ -994,6 +1004,15 @@ function popMarkup(outcomesNow: Outcomes): string {
       `<span class="sp-pop-what"><b>${thing.name}</b><i>${pop.field === 'from' ? 'Level now' : 'Upgrade to'}</i></span></div>` +
       `<div class="sp-tiers">${pop.field === 'to' ? `<button type="button" class="sp-tier${now < 0 ? ' on' : ''}" data-prep="lvl|${row.from}"><b>—</b></button>` : ''}${tiers.slice().reverse().map(tile).join('')}</div>` +
       (picked && picked.steps.length > 1 ? `<div class="sp-steps">${picked.steps.map(index => `<button type="button" class="tr-pick${index === now ? ' on' : ''}" aria-pressed="${index === now}"${open(index) ? ` data-prep="lvl|${index}"` : ' disabled'}>${names[index]}</button>`).join('')}</div>` : '') +
+      `<div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="pop|cancel">Cancel</button><button type="button" class="sp-pop-yes" data-prep="pop|ok">Confirm</button></div></div></div>`;
+  }
+  if (pop.kind === 'skill') {
+    // A skill's level, in the site's own picker like every other level: tiles, the highest first.
+    const now = Math.round(Number(prep.mine.amounts[pop.key]) || 0);
+    return `<div class="sp-pop${pop.near ? ' near' : ''}" data-prep="pop|cancel"><div class="sp-pop-card sp-pop-level" data-prep="pop|stay"${pop.near ? ` style="left:${Math.round(pop.near[0])}px;top:${Math.round(pop.near[1])}px"` : ''}><div class="sp-pop-head"><img src="${ITEM(pop.picture)}" alt="">` +
+      `<span class="sp-pop-what"><b>${pop.name}</b></span></div>` +
+      `<div class="sp-tiers plain six">${pop.values.map((value, at) => `<button type="button" class="sp-tier${value === now ? ' on' : ''}" data-prep="skl|${value}"><b>Lv. ${at + 1}</b></button>`).reverse().join('')}` +
+      `<button type="button" class="sp-tier${now ? '' : ' on'}" data-prep="skl|0"><b>—</b></button></div>` +
       `<div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="pop|cancel">Cancel</button><button type="button" class="sp-pop-yes" data-prep="pop|ok">Confirm</button></div></div></div>`;
   }
   if (pop.kind === 'rlevel') {
@@ -1527,6 +1546,7 @@ export function prepClick(target: HTMLElement): boolean {
   else if (what === 'treeat') prep.treeAt = Number(rest[0]);
   else if (what === 'rlvl') { if (prep.pop?.kind === 'rlevel') { const pop = prep.pop, rows = prep.mine.plans.research.rows, index = rows.findIndex(one => one.what === pop.what);
     setPlan(`research|${index < 0 ? 'n' + pop.what : index}|${pop.field}`, rest[0]); saveMineSoon(); } }
+  else if (what === 'skl') { if (prep.pop?.kind === 'skill') { setAmount(prep.pop.key, rest[0]); saveMineSoon(); } }
   else if (what === 'lvl') { if (prep.pop?.kind === 'level') { setPlan(`${prep.pop.key}|${prep.pop.field}`, rest[0]); saveMineSoon(); } }
   else if (what === 'pop') {
     if (rest[0] === 'stay') return false;
@@ -1540,6 +1560,10 @@ export function prepClick(target: HTMLElement): boolean {
         near: box && wide ? [Math.min(box.right + 12, window.innerWidth - 330), Math.max(12, Math.min(box.top - 20, window.innerHeight - 330))] : undefined }; }
     else if (rest[0] === 'cancel' && prep.pop?.kind === 'rlevel') { const pop = prep.pop, row = prep.mine.plans.research.rows.find(one => one.what === pop.what);
       if (row) { row.from = pop.was?.from ?? 0; row.to = pop.was?.to ?? 0; saveMineSoon(); } prep.pop = null; }
+    else if (rest[0] === 'skill') { const key = rest[1] as PlainAmount, card = button.getBoundingClientRect(), wide = window.innerWidth >= 1000;
+      prep.pop = { kind: 'skill', key, picture: rest[2], name: rest[3], values: rest[4].split(',').map(Number), was: Number(prep.mine.amounts[key]) || 0,
+        near: wide ? [Math.max(12, Math.min(card.left, window.innerWidth - 330)), Math.min(card.bottom + 8, window.innerHeight - 300)] : undefined }; }
+    else if (rest[0] === 'cancel' && prep.pop?.kind === 'skill') { setAmount(prep.pop.key, String(prep.pop.was)); saveMineSoon(); prep.pop = null; }
     else if (rest[0] === 'comment') { prep.pop = { kind: 'comment', key: rest[1], was: prep.mine.comments[rest[1]] ?? '' };
       window.setTimeout(() => document.querySelector<HTMLTextAreaElement>('.sp-pop [data-comment]')?.focus(), 0); }
     else if (rest[0] === 'cancel' && prep.pop?.kind === 'comment') { prep.mine.comments[prep.pop.key] = prep.pop.was; saveMineSoon(); prep.pop = null; }

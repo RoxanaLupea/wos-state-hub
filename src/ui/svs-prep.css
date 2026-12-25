@@ -1472,6 +1472,34 @@ button.sp-speed-note b { font-weight: 800; color: #fff; }
 .sp-account-on { pointer-events: none; }
 .sp-ann-set { pointer-events: none; }
 .sp-calc-cells, .sp-calc-close, .sp-item-short, .sp-dayrow, .sp-tree-tabs { display: none; }
+/* A building's card: everything on its middle line. */
+.sp-bcard.building, .sp-bcard.building.planned { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0.25rem; padding: 0.5rem 0.375rem; text-align: center; }
+.sp-bcard.building .sp-bcard-pic { width: 3.25rem; height: 3.25rem; flex: none; object-fit: contain; }
+.sp-bcard.building:not(.planned):not(.maxed) .sp-bcard-pic { opacity: 0.7; }
+.sp-bcard.building .sp-bcard-name { font-size: 0.875rem; line-height: 1.15; font-weight: 800; color: #fff; }
+.sp-bcard.building:not(.planned):not(.maxed) .sp-bcard-name { color: #C9D2E6; }
+.sp-bcard.building .sp-bcard-levels { display: flex; align-items: center; justify-content: center; gap: 0.375rem; }
+.sp-bcard.building .sp-bcard-levels .sp-arrow { font-size: 0.9375rem; color: #B9C2D9; }
+.sp-bcard.building .sp-set-box { height: 1.625rem; }
+.sp-bcard.building .sp-set-box.on { border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 30%, transparent); }
+.sp-bcard.building .sp-bcard-needs { flex-wrap: wrap; justify-content: center; gap: 0.125rem 0.4375rem; min-height: 0; white-space: normal; }
+.sp-bcard.building .sp-bcard-needs > span { white-space: nowrap; }
+.sp-bcard.building .sp-bcard-needs:empty, .sp-bcard.building .sp-bcard-points:empty { display: none; }
+.sp-bcard.building .sp-bcard-points { min-height: 0; }
+.sp-bcard.building.maxed .sp-bcard-pic { width: 4.5rem; height: 4.5rem; }
+.sp-bcard.building.maxed .sp-set-box { border-color: color-mix(in srgb, var(--sp-green) 55%, transparent); background: color-mix(in srgb, var(--sp-green) 14%, transparent); }
+.sp-bcard.building.maxed .sp-level { color: var(--sp-green); letter-spacing: 0.06em; }
+.sp-bcard-total { display: flex; flex-direction: column; align-items: center; gap: 0.125rem; margin-top: 0.125rem; }
+.sp-bcard-total > span { font-size: 0.6875rem; line-height: 1.2; font-weight: 700; color: #B9C2D9; }
+/* A skill's levels and "none" in rows of six, so five levels and none make one row. */
+.sp-tiers.plain.six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.sp-tiers.plain.six .sp-tier { padding-left: 0; padding-right: 0; }
+/* A skill's card is one button; its switch only shows which way it is. */
+.sp-buffs button.sp-setting { text-align: left; }
+.sp-buffs .sp-setting i.sp-switch { pointer-events: none; }
+.sp-buffs .sp-setting .sp-level { display: inline-flex; align-items: center; }
+@media (hover: hover) { .sp-buffs button.sp-setting:hover, label.sp-speedcard:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ours) 70%, #fff); } }
+label.sp-speedcard { cursor: text; }
 @media (max-width: 999px) {
   /* The page is as tall as the screen under the site's head, in lines that are each a panel like the lists': the
      schedule, the stockpile, the calculator, the days, and the day's list in what is left, scrolling inside itself. */
@@ -1640,4 +1668,10 @@ button.sp-speed-note b { font-weight: 800; color: #fff; }
   .sp-node-pic b { font-size: calc(var(--u) * 10); }
   .sp-node-pic b::after { content: none; }
   .sp-node.scaled .sp-node-pic b::after { content: none; }
+}
+
+@media (max-width: 999px) {
+  .sp-bcard.building, .sp-bcard.building.planned { display: flex; gap: 0.3125rem; padding: 0.625rem 0.375rem; justify-content: flex-start; }
+  .sp-bcard.building .sp-bcard-pic { width: 3.75rem; height: 3.75rem; }
+  .sp-bcard.building.maxed .sp-bcard-pic { width: 5.25rem; height: 5.25rem; }
 }
