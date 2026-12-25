@@ -5,6 +5,12 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 
 ## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:15 on her word; nothing live; git ls-remote origin preview for the commit)
 
+RELEASED to the live site 25 Dec 23:27 (her word, 23:26: "Live"): main and preview are both 3379c6b8. The warning on
+cancelling upgrades: an orange "Warning" icon button in the calculator's head (Construction and Research; the mark alone
+on a phone, in the opened calculator); pressed, an orange pop-up "Cancelling an upgrade takes its points back" with the
+game's rule in the site's words (CANCEL_RULE in svs-prep.ts; the game's update of 21 Dec 2026, patch notes point 27,
+read on whiteoutsurvival.wiki/sneak-peek/121935948en). The full official paragraph is not copied into the site.
+
 RELEASED to the live site 25 Dec 22:55 (her word, 22:54: "Live"): main and preview are both 3c5f70fd. First on
 the preview 22:48: (1) Details for R4s: a button under what an applicant has, when he planned something in the day's
 calculators; it opens his calculator as he filled it (detailsPop in svs-prep.ts), read only, the size of the page's
@@ -29,7 +35,7 @@ while one is only planned (the tree shows by itself once all five are at their l
 ASKED BY HER AND STILL NOT THERE (told her 22:15): troop resource cost on Training (20:03; T12 base costs not known);
 the "set your buffs" notice a week before and showing the page to everyone only once the buffs are set (18:41);
 testing in her real browser (only one pass, 19:40); from earlier today: More buildings, Exalted requirements between
-researches, carrying a player's numbers to the next preparation, the patch-note warning about cancelling.
+researches, carrying a player's numbers to the next preparation.
 
 21:58 she could not keep up with the questions ("I can't follow, I don't even know what you are asking"). PARKED, do not
 raise again until she does: the phone list one-line mock-up; Exalted pieces staying on show while one is planned; troop
