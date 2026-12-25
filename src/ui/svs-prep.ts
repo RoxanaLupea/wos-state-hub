@@ -327,6 +327,13 @@ const shortAmount = (value: number): string => value >= 999950 ? `${+(value / 1e
 const CLOSE_MARK = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 const RESEARCH_AT = new Map<string, number>();
 // A lock, on a piece the game has not opened yet.
+// The warning mark: a triangle with an exclamation mark, in the page's amber.
+const WARN_MARK = `<svg class="sp-warn-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.9 14.6 13.5H1.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6.2v3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.6" r="0.9" fill="currentColor"/></svg>`;
+// The game's rule on taking an upgrade back during Preparation (its update of 21 Dec 2026, patch notes point 27), said
+// in the site's words; guide: https://whiteoutsurvival.wiki/sneak-peek/121935948en (her, 25 Dec 23:12: "a warning that we can tap").
+const CANCEL_RULE = ['Three actions give materials back to you: cancelling a building upgrade, stopping a Tech research, and reforging Hero Gear Mastery.',
+  'If the returned materials had already scored in the current Preparation subphase, the game removes that score from you.',
+  'The bonus points that came with that score are removed too.'];
 const LOCK = `<svg class="sp-node-lock" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="currentColor"/></svg>`;
 const TREE_WAS = new Map<string, { at: Map<string, [number, number]>; scales: Map<string, number>; paths: string[] }>();
 
@@ -889,7 +896,7 @@ function othersApplications(): Applicant[] {
 const prep = {
   calcOpen: false,                 // on a phone: the calculator is open over the page
   annOpen: false,                  // on a phone: the schedule shows its names, not only its pictures
-  pop: null as null | { kind: 'details'; player: string; buff: Buff; buffs: Buff[]; size?: [number, number] } | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'reject'; key: string; player: string } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number; near?: [number, number] } | { kind: 'comment'; key: string; was: string } | { kind: 'tier'; path: string; words: string; list: number[]; was: number; near?: [number, number] } | { kind: 'skill'; key: PlainAmount; picture: string; name: string; values: number[]; was: number; near?: [number, number] } | { kind: 'rlevel'; what: number; field: 'from' | 'to'; picture: string; box: number; was: { from: number; to: number } | null; near?: [number, number] },   // on a phone: what is open over the page to set an amount or swap the account
+  pop: null as null | { kind: 'rule' } | { kind: 'details'; player: string; buff: Buff; buffs: Buff[]; size?: [number, number] } | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'reject'; key: string; player: string } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number; near?: [number, number] } | { kind: 'comment'; key: string; was: string } | { kind: 'tier'; path: string; words: string; list: number[]; was: number; near?: [number, number] } | { kind: 'skill'; key: PlainAmount; picture: string; name: string; values: number[]; was: number; near?: [number, number] } | { kind: 'rlevel'; what: number; field: 'from' | 'to'; picture: string; box: number; was: { from: number; to: number } | null; near?: [number, number] },   // on a phone: what is open over the page to set an amount or swap the account
   researchGroup: '' as string,     // the research group whose cards show: "Helios, Infantry"
   fold: { stock: false, buffs: false },   // the stockpile and the calculator's settings folded away, for more room under them
   treeAt: 0,                       // on a phone: which of the trees side by side is on the screen (Infantry, Lancer, Marksman)
@@ -1104,6 +1111,8 @@ function popMarkup(outcomesNow: Outcomes): string {
   const pop = prep.pop;
   if (!pop) return '';
   if (pop.kind === 'details') return detailsPop(pop);
+  if (pop.kind === 'rule') return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card sp-pop-rule" data-prep="pop|stay"><div class="sp-pop-head">${WARN_MARK}<b>Cancelling upgrades</b><button type="button" class="sp-pop-x" data-prep="pop|ok" aria-label="Close">${CLOSE_MARK}</button></div>` +
+    CANCEL_RULE.map(line => `<p class="sp-pop-line">${line}</p>`).join('') + `<p class="sp-pop-from">Game update of 21 Dec 2026</p></div></div>`;
   if (pop.kind === 'amount') return `<div class="sp-pop" data-prep="pop|cancel"><div class="sp-pop-card sp-pop-amount" data-prep="pop|stay"><img class="sp-pop-pic" src="${ITEM(pop.icon)}" alt="">` +
     `<label class="sp-pop-field"><input class="sp-box-in" inputmode="decimal" placeholder="0" maxlength="${pop.unit ? STOCK_DIGITS.days : STOCK_DIGITS.items}" aria-label="${pop.name}" data-amount="${pop.key}" data-pop-input value="${typed(prep.mine.amounts[pop.key as PlainAmount])}">${pop.unit ? '<i>days</i>' : ''}</label>` +
     `<span class="sp-pop-name">${pop.name}</span>` +
@@ -1187,6 +1196,7 @@ function calculatorCard(all: Outcomes): string {
   // phone, the calculator should open a ... pop-up"). There its line on the page is the three buffs, each with the points
   // planned for it, and a tap on one opens the calculator on it; the cells and the way back show only there.
   return `<div class="sp-calculator${prep.calcOpen ? ' open' : ''}" data-buff="${prep.calculator}"><div class="sp-calc-head" data-prep="calc|open"><span class="sp-calc-title">${CALCULATOR}<b><span class="sp-calc-go">Go to calculator</span><span class="sp-calc-name">Calculator</span></b></span><span class="sp-estimate sp-calc-total"><b>${estimate.value}</b><span>${estimate.words}</span></span>` +
+    (prep.calculator === 'training' ? '' : `<button type="button" class="sp-btn sp-rule-open" data-prep="pop|rule" title="Cancelling upgrades">${WARN_MARK}<span>Warning</span></button>`) +
     `<span class="sp-calc-cells">${BUFF_ORDER.map(id => `<button type="button" class="sp-calc-cell" data-prep="calctab|${id}"><span>${BUFF_KINDS[id].name}</span><b>${all[id].calculated ? '' : '≈ '}${shortPoints(all[id].points)}</b></button>`).join('')}</span><button type="button" class="sp-calc-close" data-prep="calc|close" aria-label="Close the calculator">${CLOSE_MARK}</button>` +
     `<div class="sp-tabs" role="tablist">${tabs}</div></div>` +
     kind.calculator(prep.mine.plans, all, prep.mine.amounts) + `</div>`;
@@ -1768,6 +1778,7 @@ export function prepClick(target: HTMLElement): boolean {
     if (rest[0] === 'amount') { prep.pop = { kind: 'amount', key: rest[1], icon: rest[2], name: rest[3], unit: rest[4] === '1', was: Number(prep.mine.amounts[rest[1] as PlainAmount]) || 0 };
       window.setTimeout(() => { const box = document.querySelector<HTMLInputElement>('[data-pop-input]'); box?.focus(); box?.select(); }, 0); }
     else if (rest[0] === 'accounts') prep.pop = { kind: 'accounts' };
+    else if (rest[0] === 'rule') prep.pop = { kind: 'rule' };
     else if (rest[0] === 'details') { const box = document.querySelector('.sp-calculator')?.getBoundingClientRect();
       prep.pop = { kind: 'details', player: rest[1], buff: rest[2] as Buff, buffs: rest[3].split(',') as Buff[],
         size: box && window.innerWidth >= 1000 ? [Math.round(box.width), Math.round(box.height)] : undefined }; }
