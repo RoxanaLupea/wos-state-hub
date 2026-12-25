@@ -698,6 +698,8 @@ function othersApplications(): Applicant[] {
 // What the page keeps while it is open.
 const prep = {
   calcOpen: false,                 // on a phone: the calculator is open over the page
+  annOpen: false,                  // on a phone: the schedule shows its names, not only its pictures
+  accountsOpen: false,             // on a phone: the other accounts show, to swap to one
   researchGroup: '' as string,     // the research group whose cards show: "Helios, Infantry"
   exaltedShows: {} as Record<string, string | undefined>,   // Exalted, by troop: 'pieces' or 'tree' when asked for; else by whether its pieces are done
   days: { construction: 'mon', research: 'mon', training: 'thu' } as Record<Buff, Day>,
@@ -767,7 +769,7 @@ function announcement(prepStart: number, today: number): string {
       return `<div class="sp-ann-skill"><img src="${ITEM(skill.picture)}" alt=""><span><b>${skill.name}</b><i><em>${skill.value}</em> ${skill.speed}</i></span></div>`; }).join('');
     return `<div class="sp-ann-day${day === today ? ' now' : ''}">${dateText(day)}<div class="sp-ann-skills">${skills}</div></div>`;
   }).join('');
-  return `<section class="sp-announce" aria-label="State buff schedule"><div class="sp-ann-title"><img src="${ITEM('events/president')}" alt=""><span><b>State buff</b><b>Schedule</b></span></div>` +
+  return `<section class="sp-announce${prep.annOpen ? ' open' : ''}" aria-label="State buff schedule" data-prep="ann|toggle"><div class="sp-ann-title"><img src="${ITEM('events/president')}" alt=""><span><b>State buff</b><b>Schedule</b></span></div>` +
     `<div class="sp-ann-days">${days}</div></section>`;
 }
 
@@ -783,7 +785,7 @@ function accountLine(): string {
   const others = all.filter(one => one.id !== me.id).map(one => { const face = faceOf(one);
     return `<button type="button" class="sp-account-other" data-prep="as|${one.id}" title="${escapeForPage(face.name)}${kind(one.id) ? ' · ' + kind(one.id) : ''}" aria-label="Answer for ${escapeForPage(face.name)}">${face.picture}</button>`; }).join('');
   const face = faceOf(me);
-  return `<div class="sp-account" style="order:0"><span class="sp-account-on">${face.picture}<span class="sp-account-text">` +
+  return `<div class="sp-account${prep.accountsOpen ? ' open' : ''}" style="order:0"><span class="sp-account-on" data-prep="who|toggle">${face.picture}<span class="sp-account-text">` +
     `<b>${escapeForPage(face.name)}</b></span></span><span class="sp-account-others">${others}</span></div>`;
 }
 
@@ -1253,6 +1255,8 @@ export function prepClick(target: HTMLElement): boolean {
 
   else if (what === 'calctab') prep.calculator = rest[0] as Buff;
   else if (what === 'calc') prep.calcOpen = rest[0] === 'open';
+  else if (what === 'ann') prep.annOpen = !prep.annOpen;
+  else if (what === 'who') prep.accountsOpen = !prep.accountsOpen;
   else if (what === 'rgroup') { prep.researchGroup = rest[0]; prep.exaltedShows = {}; }
   else if (what === 'xstep') prep.exaltedShows[rest[1]] = rest[0];
   else if (what === 'note') prep.notes = prep.notes.includes(rest[0] as Buff) ? prep.notes.filter(one => one !== rest[0]) : [...prep.notes, rest[0] as Buff];
