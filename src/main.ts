@@ -1,5 +1,5 @@
 import { prepClick, prepControls, prepPage, type PrepSource } from './ui/svs-prep.ts';
-import type { PrepApplicationRow, PrepConfirmedRow, PrepSettingsRow } from './data/svs-prep.ts';
+import type { NoticeRow, PrepApplicationRow, PrepConfirmedRow, PrepRejectedRow, PrepSettingsRow } from './data/svs-prep.ts';
 import './ui/tokens.css';
 import { hiveCarries, hiveMapPage, type MapCity } from './ui/hive-map.ts';
 import './ui/layout.css';
@@ -3896,8 +3896,10 @@ function prepSource(): PrepSource {
     settings: (ofWeek('svs_prep_settings')[0] ?? null) as unknown as PrepSettingsRow | null,
     applications: ofWeek('svs_prep_applications') as unknown as PrepApplicationRow[],
     confirmed: ofWeek('svs_prep_confirmed') as unknown as PrepConfirmedRow[],
+    rejected: ofWeek('svs_prep_rejected') as unknown as PrepRejectedRow[],
+    inbox: (rowsOf('player_inbox') ?? []) as unknown as NoticeRow[],
     saved: () => {
-      void rereadTables('svs_prep_settings', 'svs_prep_applications', 'svs_prep_confirmed').then(() => {
+      void rereadTables('svs_prep_settings', 'svs_prep_applications', 'svs_prep_confirmed', 'svs_prep_rejected', 'player_inbox').then(() => {
         if (!(document.activeElement instanceof HTMLElement && document.activeElement.closest('.sp-forms'))) draw();
       });
     }
