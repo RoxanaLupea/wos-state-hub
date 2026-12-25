@@ -1481,14 +1481,21 @@ export function prepPage(admin: boolean, prepStart: number, today: number, topTi
   const list = sections();
   // On a phone the day shown first is today's, when today is one of the days (her, 25 Dec 18:41: "the current table for today, visible too").
   if (!list.some(section => section.key === prep.phoneCard)) prep.phoneCard = (list.find(section => section.dayNumber(prepStart) === today) ?? list[0]).key;
-  const lists = list.flatMap((section, index) => section.titles.map(title => ({ section, title, index })));
-  COST.under = lists.length < 4 && typeof matchMedia === 'function' && matchMedia('(min-width: 1000px)').matches;
-  const drawn = `<div class="sp-page ${lists.length === 3 ? 'lists-three' : `lists-${lists.length}`}">${settingsPopup()}${askPopup()}${announcement(prepStart, today, admin)}` +
+  const all = list.flatMap((section, index) => section.titles.map(title => ({ section, title, index })));
+  // On a computer, four lists or more are not shown side by side: the phone's day tabs stand over the lists and the
+  // day's own lists show, one to three at a time (her, 25 Dec 20:45: "with lists with 4 or more, we show 1 to 3 at a
+  // time, and we use the tabs from the phone").
+  const wide = typeof matchMedia === 'function' && matchMedia('(min-width: 1000px)').matches;
+  const byDay = wide && all.length >= 4;
+  const lists = byDay ? all.filter(one => one.section.key === prep.phoneCard) : all;
+  COST.under = wide;
+  const drawn = `<div class="sp-page ${lists.length === 3 ? 'lists-three' : `lists-${lists.length}`}${byDay ? ' by-day' : ''}">${settingsPopup()}${askPopup()}${announcement(prepStart, today, admin)}` +
     `<div class="sp-forms">${formsMarkup()}</div>` +
     `<div class="info-tabs rank-tabs sub-tabs ts-phone-tabs battle-switch on-phone sp-dayrow" role="tablist">${sections().map(section => `<button type="button" class="info-tab" role="tab" aria-selected="${prep.phoneCard === section.key}" data-prep="card|${section.key}">${DAY_NAME[section.day]}</button>`).join('')}</div>` +
     lists.map(({ section, title, index }) => listCard(section, title, admin, index, prepStart, section.dayNumber(prepStart) === today)).join('') +
     (prep.toast ? `<div class="sp-toast${prep.toast === toastDrawn ? '' : ' fresh'}" role="status">${TICK}<span>${prep.toast.words}</span>${prep.toast.undo ? `<button type="button" class="sp-toast-act" data-prep="undo">Undo</button>` : ''}${prep.toast.comment ? `<button type="button" class="sp-toast-act" data-prep="pop|comment|${prep.toast.comment}">Add comment</button>` : ''}</div>` : '') + addPop(prepStart) + `</div>`;
   toastDrawn = prep.toast;
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(fitLists);
   return drawn;
 }
 
@@ -1530,6 +1537,17 @@ function setPlan(path: string, value: string): void {
 
 // The player's cards drawn again in place after he types or picks, the box he is in kept as he left it; his estimate in
 // the lists follows. Nothing else on the page is drawn again.
+// A list shows whole spots only: its scrolling box is made as tall as the spots that fit it, so the last one on show
+// is never cut by the card's edge (her, 25 Dec 20:45: "we cannot accept any cuts or looking like it's cut").
+function fitLists(): void {
+  document.querySelectorAll<HTMLElement>('.sp-day-card .sp-spots').forEach(spots => {
+    spots.style.flex = ''; spots.style.height = '';
+    const room = spots.getBoundingClientRect().height;
+    const one = Math.min(...Array.from(spots.querySelectorAll<HTMLElement>(':scope > .sp-spot:not(.open)')).map(spot => spot.getBoundingClientRect().height).filter(height => height > 0));
+    if (!Number.isFinite(one) || room < one) return;
+    spots.style.flex = 'none'; spots.style.height = `${Math.floor(room / one + 0.02) * one}px`;
+  });
+}
 function redrawMine(): void {
   const forms = document.querySelector<HTMLElement>('.sp-page .sp-forms');
   if (!forms) return;
@@ -1574,6 +1592,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('pointerdown', () => { pressing = true; }, true);
   document.addEventListener('pointerup', () => { pressing = false; }, true);
   document.addEventListener('pointercancel', () => { pressing = false; }, true);
+  window.addEventListener('resize', fitLists);
   document.addEventListener('input', event => {
     const input = event.target as HTMLInputElement;
     if ((input.tagName !== 'INPUT' && !(input.tagName === 'TEXTAREA' && input.dataset.comment)) || !input.closest('.sp-forms')) return;
