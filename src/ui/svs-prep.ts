@@ -105,7 +105,8 @@ const chip = (icon: string, full: string, words: string) => `<span title="${full
 // lower than its neighbours', where a row is too tight for them side by side.
 interface TreePlace { name: string; x: number; y: number; picture: string; box: number; short: string; asks: [string, number][][]; tile?: boolean; ring?: string; low?: boolean; parts?: string[]; opens?: string; big?: boolean; scale?: number; strict?: boolean }
 // lay: a tree given by its rows places them anew each time, by which rows have an upgrade planned.
-interface TreeLaid { places: TreePlace[]; paths: string[]; height: number }
+// leads: for each line, the research it leads to; the line is grey while that one cannot be researched yet.
+interface TreeLaid { places: TreePlace[]; paths: string[]; height: number; leads?: string[] }
 interface TreeLevel { from: number; to: number; top: number }
 interface TreeShape extends TreeLaid { title: string; tone: string; line: string; width: number; head: boolean; lay?: (level: (name: string) => TreeLevel) => TreeLaid }
 const TREE = { width: 260, node: 45, top: 43 };
@@ -157,12 +158,13 @@ const heliosShape = (tree: { troop: string; roles: Record<HeliosRole, string> })
     return { name: tree.roles[role], x: TREE.width / 2 + HELIOS_PLACES[role][0], y: HELIOS_PLACES[role][1], box: 53, picture: `research/helios-${tree.troop.toLowerCase()}-${role === 'firstAid' ? 'first-aid' : role}`,
       short: role === 'healing' ? 'Healing' : role === 'firstAid' ? 'First Aid' : role === 'training' ? 'Training' : role === 'squad' || role === 'legion' || role === 'unlock' ? plain : plain.split(' ').pop() ?? plain,
       asks: HELIOS_ASKS[role].map(level => level.map(([other, needed]) => [tree.roles[other], needed] as [string, number])) }; }) };
+  shape.leads = HELIOS_LINES.map(([, to]) => tree.roles[to]);
   shape.lay = level => {
     const planned = new Set(roles.filter(role => { const one = level(tree.roles[role]); return one.to > one.from; }).map(role => HELIOS_PLACES[role][1]));
     if (!planned.size) return shape;
     const down = (y: number) => HELIOS_ROOM * Array.from(planned).filter(row => row < y).length;
     const at = Object.fromEntries(roles.map(role => [role, [HELIOS_PLACES[role][0], HELIOS_PLACES[role][1] + down(HELIOS_PLACES[role][1])]])) as Record<HeliosRole, [number, number]>;
-    return { places: shape.places.map((place, index) => ({ ...place, y: at[roles[index]][1] })), paths: heliosPaths(at), height: shape.height + HELIOS_ROOM * planned.size };
+    return { places: shape.places.map((place, index) => ({ ...place, y: at[roles[index]][1] })), paths: heliosPaths(at), height: shape.height + HELIOS_ROOM * planned.size, leads: shape.leads };
   };
   return shape;
 };
@@ -189,7 +191,7 @@ const rowsShape = (title: string, tone: string, line: string, rows: Omit<TreePla
     const links: [TreePlace, TreePlace][] = pairs ? pairs.flatMap(([from, to]) => by.has(from) && by.has(to) ? [[by.get(from)!, by.get(to)!] as [TreePlace, TreePlace]] : [])
       : rows.slice(0, -1).flatMap((row, index) => row.flatMap(from => rows[index + 1].map(to => [by.get(from.name)!, by.get(to.name)!] as [TreePlace, TreePlace])));
     const bar = (to: TreePlace) => to.y - TREE.node / 2 - ROWS.gap / 2;
-    return { places, height: downs[downs.length - 1] + TREE.node / 2 + room(rows.length - 1) + 8,
+    return { places, height: downs[downs.length - 1] + TREE.node / 2 + room(rows.length - 1) + 8, leads: links.map(([, to]) => to.name),
       paths: linePaths(links.map(([from, to]) => from.y === to.y ? [[from.x + half, from.y], [to.x - half, to.y]] : from.x === to.x ? [[from.x, from.y + half], [to.x, to.y - half]]
         : [[from.x, from.y + half], [from.x, bar(to)], [to.x, bar(to)], [to.x, to.y - half]])) };
   };
@@ -231,14 +233,16 @@ const piecesShape = (troop: string, parts: Omit<TreePlace, 'x' | 'y'>[]): TreeSh
   const middle = TREE.width / 2;
   const wheel: [number, number][] = [[middle, PIECES.top], [middle + PIECES.side, PIECES.rows[0]], [middle + PIECES.side, PIECES.rows[1]], [middle - PIECES.side, PIECES.rows[1]], [middle - PIECES.side, PIECES.rows[0]]];
   const lay = (level: (name: string) => TreeLevel): TreeLaid => {
-    const waiting = parts.findIndex(one => { const now = level(one.name); return Math.max(now.from, now.to) < now.top; }), next = waiting < 0 ? parts.length - 1 : waiting;
+    const waiting = parts.findIndex(one => { const now = level(one.name); return Math.max(now.from, now.to) < now.top; }), next = waiting < 0 ? 0 : waiting;
     const places: TreePlace[] = parts.map((one, index) => { const [x, y] = wheel[(index - next + parts.length) % parts.length];
       return { ...one, x, y, big: index === next, scale: (index === next ? PIECES.big : PIECES.small) / TREE.node }; });
     const rim = (place: TreePlace) => (place.big ? PIECES.big : PIECES.small) / 2 - 3;
     const route = (from: TreePlace, to: TreePlace): [number, number][] => { const far = Math.hypot(to.x - from.x, to.y - from.y), across = (to.x - from.x) / far, down = (to.y - from.y) / far;
       return [[Math.round(from.x + across * rim(from)), Math.round(from.y + down * rim(from))], [Math.round(to.x - across * rim(to)), Math.round(to.y - down * rim(to))]]; };
     const low = places.some(place => place.y === PIECES.rows[1] && level(place.name).to > level(place.name).from);
-    return { places, height: PIECES.rows[1] + PIECES.small / 2 + (low ? ROWS.words : 4), paths: linePaths(places.slice(0, -1).map((from, index) => route(from, places[index + 1]))) };
+    // In their order, the first to the last: when the next one is the big one at the top the order runs round from it.
+    const order = parts.map((_, index) => places[index]);
+    return { places, height: PIECES.rows[1] + PIECES.small / 2 + (low ? ROWS.words : 4), leads: order.slice(1).map(place => place.name), paths: linePaths(order.slice(0, -1).map((from, index) => route(from, order[index + 1]))) };
   };
   return { title: troop, tone: troop.toLowerCase(), line: 'exalted', width: TREE.width, head: true, lay, ...lay(() => ({ from: 0, to: 0, top: 1 })) };
 };
@@ -548,7 +552,7 @@ class ResearchBuff extends UpgradeKind {
   // Over the piece to upgrade next, its levels as the game's Gear Forging shows them: a part of the arc for each level,
   // the ones it has in the tree's colour, the ones planned in the colour of what is planned, the rest dark.
   private gauge(from: number, to: number, top: number): string {
-    const radius = 54, span = 136 / top, gap = 5, point = (angle: number) => `${(radius * Math.cos(angle * Math.PI / 180)).toFixed(1)} ${(radius * Math.sin(angle * Math.PI / 180)).toFixed(1)}`;
+    const radius = 54, span = 136 / top, gap = 11, point = (angle: number) => `${(radius * Math.cos(angle * Math.PI / 180)).toFixed(1)} ${(radius * Math.sin(angle * Math.PI / 180)).toFixed(1)}`;
     return `<svg class="sp-node-gauge" viewBox="-60 -60 120 120" aria-hidden="true">${Array.from({ length: top }, (_, at) => { const start = -158 + at * span + gap / 2, end = -158 + (at + 1) * span - gap / 2;
       return `<path class="${at < from ? 'has' : at < to ? 'plans' : ''}" d="M${point(start)}A${radius} ${radius} 0 0 1 ${point(end)}"/>`; }).join('')}</svg>`;
   }
@@ -573,6 +577,19 @@ class ResearchBuff extends UpgradeKind {
       const first = middleAt(numbers[0], numbers[1]), last = middleAt(numbers[numbers.length - 2], numbers[numbers.length - 1]);
       return (first ? `M${first.x} ${first.y}L` + path.slice(1).replace(/^(-?[\d.]+) (-?[\d.]+)/, '$1 $2') : path) + (last ? `L${last.x} ${last.y}` : ''); });
     TREE_WAS.set(id, { at: new Map(laid.places.map(place => [place.name, corner(place)])), scales: new Map(laid.places.map(place => [place.name, place.scale ?? 1])), paths });
+    // A line is in the tree's colour once the research it leads to can be researched (it has a level, or nothing it asks
+    // for its next one is missing); until then it is grey (her, 25 Dec 18:31: "if the next one needs shield 6, then the
+    // line will be gray").
+    const asksOf = new Map(laid.places.map(place => [place.name, place.asks]));
+    const openTo = (name: string) => { const { row } = rowOf(name); if (Math.max(row.from, row.to) > 0) return true;
+      return !(asksOf.get(name)?.[row.from] ?? []).some(([other, needed]) => reached(other) < needed); };
+    const off = (at: number) => { const lead = laid.leads?.[at]; return !!lead && !openTo(lead); };
+    // Between the pieces, small arrows in their order instead of a line (her: "tiny cute arrows, like to show the progression").
+    const pieces = laid.places.every(place => place.strict);
+    const arrows = (path: string): string => { const [x1, y1, x2, y2] = (path.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+      const far = Math.hypot(x2 - x1, y2 - y1), across = (x2 - x1) / far, down = (y2 - y1) / far, count = Math.max(1, Math.floor((far - 6) / 9)), start = (far - (count - 1) * 9) / 2;
+      return Array.from({ length: count }, (_, at) => { const px = x1 + across * (start + at * 9), py = y1 + down * (start + at * 9), size = 3;
+        return `M${(px - across * size - down * size).toFixed(1)} ${(py - down * size + across * size).toFixed(1)}L${(px + across * 1.2).toFixed(1)} ${(py + down * 1.2).toFixed(1)}L${(px - across * size + down * size).toFixed(1)} ${(py - down * size - across * size).toFixed(1)}`; }).join(''); };
     const nodes = laid.places.map(place => {
       const [across, down] = corner(place), from = was?.at.get(place.name), moved = !!from && (from[0] !== across || from[1] !== down);
       const scaleWas = was?.scales.get(place.name), resized = scaleWas !== undefined && scaleWas !== (place.scale ?? 1);
@@ -615,8 +632,8 @@ class ResearchBuff extends UpgradeKind {
     const toTree = laid.places.every(place => place.strict) && this.partsAt(laid.places.map(place => place.name), rows, true) === laid.places.length
       ? `<button type="button" class="sp-tree-go" data-prep="xstep|tree|${shape.title}">Research ›</button>` : '';
     const head = !shape.head ? '' : `<div class="sp-tree-head">${toTree}${shape.tone === 'center' ? '' : `<i class="sp-troop-mark" style="--mask:url('${ITEM(`troops/${shape.tone === 'marksman' ? 'marksmen' : shape.tone}-class`)}')"></i>`}<span>${shape.title}</span></div>`;
-    return `<div class="sp-tree-slot"><div class="sp-tree ${shape.tone}${shape.line ? ' ' + shape.line : ''}${laid.places.every(place => place.strict) ? ' pieces' : ''}" style="--w:${shape.width};--h:${laid.height}">${head}<svg viewBox="0 0 ${shape.width} ${laid.height}" preserveAspectRatio="none" aria-hidden="true">${paths.map((path, at) => { const before = was?.paths[at];
-      return before && before !== path ? `<path class="moved" d="${path}" style="--was:path('${before}')"/>` : `<path d="${path}"/>`; }).join('')}</svg>${nodes}</div></div>`;
+    return `<div class="sp-tree-slot"><div class="sp-tree ${shape.tone}${shape.line ? ' ' + shape.line : ''}${laid.places.every(place => place.strict) ? ' pieces' : ''}" style="--w:${shape.width};--h:${laid.height}">${head}<svg viewBox="0 0 ${shape.width} ${laid.height}" preserveAspectRatio="none" aria-hidden="true">${pieces ? laid.paths.map((path, at) => `<path class="sp-arrows${off(at) ? ' off' : ''}" d="${arrows(path)}"/>`).join('') : paths.map((path, at) => { const before = was?.paths[at];
+      return before && before !== path ? `<path class="moved${off(at) ? ' off' : ''}" d="${path}" style="--was:path('${before}')"/>` : `<path${off(at) ? ' class="off"' : ''} d="${path}"/>`; }).join('')}</svg>${nodes}</div></div>`;
   }
   fromStock(a: Amounts, outcome: BuffOutcome): string {
     const refined = Math.max(0, Math.round((outcome.points - a.shards * POINTS.shards) / POINTS.refined));

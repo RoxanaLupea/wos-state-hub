@@ -1335,9 +1335,11 @@ button.sp-node-up { font: inherit; }
 .sp-troop-mark { flex: none; width: calc(var(--u) * 15); height: calc(var(--u) * 15); background: var(--troop); -webkit-mask: var(--mask) center / contain no-repeat; mask: var(--mask) center / contain no-repeat; }
 /* What opens over the page, in the site's pop-up look: an amount to set and the accounts to answer for (phone), the
    inbox (everywhere). */
-.sp-pop { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; background: rgba(4, 8, 16, 0.55); }
+/* No dark sheet over the page behind a pop-up (her, 25 Dec 18:34: "The dim is ugly, it makes the page heavy"): the page
+   stays as it is and the pop-up stands off it by its own edge and shadow. */
+.sp-pop { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; background: none; }
 .sp-pop { --sp-blue: #8CC8FF; --sp-green: #7DD69B; }
-.sp-pop-card { width: min(19rem, calc(100vw - 2.5rem)); box-sizing: border-box; padding: 1rem; border-radius: 1rem; background: var(--popup-glass); box-shadow: var(--popup-edge), 0 1rem 2.5rem rgba(0, 0, 0, 0.45); backdrop-filter: blur(18px); }
+.sp-pop-card { width: min(19rem, calc(100vw - 2.5rem)); box-sizing: border-box; padding: 1rem; border-radius: 1rem; background: var(--popup-glass); box-shadow: var(--popup-edge), 0 0 0 1px rgba(255, 255, 255, 0.16), 0 1.25rem 3rem rgba(0, 0, 0, 0.6); backdrop-filter: blur(18px); }
 .sp-pop-amount { width: 14.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1.125rem 1.125rem 1rem; }
 .sp-pop-pic { width: 4.5rem; height: 4.5rem; object-fit: contain; filter: drop-shadow(0 0.25rem 0.5rem rgba(0, 0, 0, 0.4)); }
 .sp-pop-field { display: flex; align-items: baseline; justify-content: center; gap: 0.375rem; width: 100%; box-sizing: border-box; height: 3rem; padding: 0 0.75rem; border-radius: 0.75rem; background: rgba(4, 8, 16, 0.45); border: 1px solid color-mix(in srgb, var(--ours) 70%, #fff); }
@@ -1398,11 +1400,25 @@ button.sp-node-up { font: inherit; }
 .sp-spot:has(> .sp-note) { grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 0.125rem; }
 .sp-notice-when small { font-size: 0.6875rem; font-weight: 600; color: #B9C2D9; }
 /* A research lit while its level is being picked; no arrow anywhere on it (her, 25 Dec 18:21). */
-.sp-node.picking .sp-node-pic { filter: drop-shadow(0 0 calc(var(--u) * 5) var(--sp-blue)) brightness(1.15); }
+.sp-node.picking .sp-node-pic { filter: drop-shadow(0 0 calc(var(--u) * 5) var(--line, var(--troop))) brightness(1.15); }
 .sp-node-pic:active { filter: brightness(1.2); }
-.sp-node-up { margin-top: calc(var(--u) * 5); }
+.sp-node-up { margin-top: calc(var(--u) * 2.5); }
 /* Under an upgrade: its points, then what is missing, one under the other, in a size and a red that read. */
-.sp-node-gives { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 0; width: max-content; max-width: none; margin-top: calc(var(--u) * 2); font-size: calc(var(--u) * 11); line-height: calc(var(--u) * 13.5); }
+.sp-node-gives { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 0; width: max-content; max-width: none; margin-top: calc(var(--u) * 2); padding: 0; background: none; font-size: calc(var(--u) * 11); line-height: calc(var(--u) * 13.5);
+  text-shadow: -1px -1px 0 #10172A, 1px -1px 0 #10172A, -1px 1px 0 #10172A, 1px 1px 0 #10172A, 0 0 3px #10172A; }
+/* A research that cannot be researched yet: a little fainter, its colours kept; the line to it grey. A locked piece: its
+   picture dimmed only enough for the lock to read (her, 25 Dec 18:31: "It's way too dark"; "no color at all, it kind of sucks"). */
+.sp-tree .sp-node.locked .sp-node-pic img { filter: grayscale(0.3) brightness(0.74); }
+.sp-tree .sp-node.locked .sp-node-pic img.sp-node-ring { filter: grayscale(0.2) brightness(0.85); }
+.sp-tree.center .sp-node.locked .sp-node-pic.tile::before { filter: grayscale(0.3) brightness(0.74); }
+.sp-tree .sp-node.closed.locked .sp-node-pic img:not(.sp-node-ring) { filter: grayscale(0.5) brightness(0.55); }
+.sp-tree .sp-node.closed.locked .sp-node-pic img.sp-node-ring { filter: none; }
+.sp-tree > svg path.off { stroke: #6B7386; }
+.sp-tree > svg path.sp-arrows { stroke-width: calc(var(--u) * 2); stroke-linecap: round; stroke-linejoin: round; }
+/* A tree taller than its room runs to the calculator's edge and fades out there, never cut short of it. */
+.sp-trees { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.75rem), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 1.75rem), transparent); }
+.sp-trees { margin-bottom: -0.875rem; }
+.sp-tree { margin-bottom: 1.5rem; }
 .sp-node-gives .short { color: #FFA8A0; font-weight: 800; }
 .sp-node-gives .short img { width: calc(var(--u) * 12); height: calc(var(--u) * 12); }
 /* A research's levels: plain tiles, the highest first. */
@@ -1602,9 +1618,12 @@ button.sp-speed-note b { font-weight: 800; color: #fff; }
   .sp-tree { --u: 1.2px; --trim: 16; --ux: calc(100cqw / var(--w)); --uy: max(100cqh / (var(--h) - var(--trim)), 1px); margin-top: calc(var(--uy) * var(--trim) * -1); }
   .sp-tree.pieces { --u: 1.25px; --trim: 8; --ux: calc(100cqw / 178); }
   .sp-tree.center { --trim: 6; }
+  .sp-trees { margin-bottom: -0.5rem; }
+  .sp-tree { margin-bottom: 0; }
   .sp-tree-head > :not(.sp-tree-go) { display: none; }
   .sp-tree-head { top: calc(var(--uy) * var(--trim)); height: 1.75rem; justify-content: flex-end; }
   .sp-tree-go { position: static; height: 1.75rem; padding: 0 0.625rem; font-size: 0.8125rem; }
+  .sp-tree.pieces .sp-tree-head { left: calc(50% - 50cqw); right: calc(50% - 50cqw); }
   .sp-up-arrow { display: none; }
   .sp-node.big.planned .sp-node-up { position: relative; z-index: 2; box-shadow: 0 -0.25rem 0 0.25rem #131A2E; }
   .sp-node.big .sp-node-gives { position: relative; z-index: 1; background: #131A2E; box-shadow: 0 0 0 0.375rem #131A2E; }
