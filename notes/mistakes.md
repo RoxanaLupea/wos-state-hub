@@ -367,4 +367,9 @@ Mistakes: 50
 - 25 Dec 21:42-21:43: asked to make the calculator line look tappable, added boxes inside the panel and arrows, twice (cells as buttons, then a boxed button). She had said: no panel inside a panel. Use her words ("Go to calculator") and the line itself.
 - 25 Dec 21:58: piled open questions on her while she was a day late and exhausted (five "waiting on you" points, then another question). She could not follow. Park what does not block, ask one thing, and say plainly what is ready.
 - 25 Dec 22:13-22:18: her message for the R4s: wrote a feature list, put in a rule she never said ("don't touch the gear"), called her ladybug a ladybird, then only edited words instead of rethinking it. A guide is a workflow with a real example, in her words, nothing invented.
+- 26 Dec 00:34: the phone list fix released at 00:06 let the rows shrink, so an opened spot's applicant was drawn over
+  the next rows on the live site; she found it. The test had only counted the applications, not checked that the
+  next row moved down. Check the opened state, not only the closed one, before a list change is released.
+- 25 Dec 23:56: Preparation was released without checking it as a player with the limited view; Mr Boom saw "Not
+  built yet". Check a new page as each kind of account (admin, player, limited view) before saying it is live.
 

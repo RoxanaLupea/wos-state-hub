@@ -5,6 +5,16 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 
 ## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:15 on her word; nothing live; git ls-remote origin preview for the commit)
 
+RELEASED to the live site 26 Dec 00:47 (her word: "Yes, everything"): main and preview are both e00eac63. In it:
+an opened spot keeps its height in the phone's list (it was drawn over the next rows after the 00:06 list fix); one
+site-wide rule lifts the pop-up being typed in to just above the phone's keyboard (src/ui/keyboard-lift.ts; tested
+only with a simulated keyboard, the flicker she saw is unconfirmed); a rough estimate counts speedups too, 30 points a
+minute, the general ones once for Construction and Research and again for Training; tree titles on their tree's
+middle line; Set max, small, right of each tree's title, per tab, first setup only (shows while nothing under the tab
+is set); Back closes what is open over Preparation, the top one first (backLevel/prepOpenLayers); a name breaks at its
+space (hers is a no-break space) or underscore; the picture and name centred in the phone's stockpile panel.
+Not done, she has not asked: the calculator's own tabs as Back steps; an open app noticing a new release by itself.
+
 RELEASED to the live site 26 Dec 00:16 (her word: "Yes, push it to live"): main and preview are both ac7643e0. Since
 23:27, each on her word: (25 Dec 23:59) SvS shows players Preparation only, every signed-in one, the limited view
 included (shell.ts: preparation forLimited; side-by-side, battle, battle-map adminOnly until she says when each shows);
