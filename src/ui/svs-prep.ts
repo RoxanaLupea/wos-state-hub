@@ -148,7 +148,7 @@ const heliosPaths = (at: Record<HeliosRole, [number, number]>): string[] => line
   return [[middle + x1 - Math.sign(x1) * half, y1 + leave], [middle + turn, y1 + leave], [middle + turn, y2 + arrive], [middle + x2 + Math.sign(x1) * half, y2 + arrive]];
 }));
 const HELIOS_PATHS: string[] = heliosPaths(HELIOS_PLACES);
-const HELIOS_ROOM = 24;
+const HELIOS_ROOM = 8;
 // Under a row with an upgrade planned the rows below move down, their lines growing, so that the upgrade's level, points
 // and what is missing, one under the other, never sit on the pictures below (her, 25 Dec 18:21).
 const heliosShape = (tree: { troop: string; roles: Record<HeliosRole, string> }): TreeShape => {
@@ -177,7 +177,7 @@ const heliosShape = (tree: { troop: string; roles: Record<HeliosRole, string> })
 // so much space? Why can't we just have an animation that moves things a little lower and makes the line longer when
 // we're upgrading something?"). The bar between two rows is midway in the room left between them.
 interface RowsPlan { width: number; step: number; head?: boolean }
-const ROWS = { gap: 24, words: 46 };
+const ROWS = { gap: 24, words: 30 };
 const rowsShape = (title: string, tone: string, line: string, rows: Omit<TreePlace, 'x' | 'y'>[][], plan: RowsPlan, pairs?: [string, string][]): TreeShape => {
   const half = TREE.node / 2 - 2, top = plan.head === false ? TREE.node / 2 + 2 : TREE.top;
   const lay = (level: (name: string) => TreeLevel): TreeLaid => {
@@ -533,7 +533,7 @@ class ResearchBuff extends UpgradeKind {
       return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-groups">${kindTabs}<span class="sp-kind-total"><b>${points ? '+' + whole(points) : '0'}</b><span>points</span></span></div>` +
         `<div class="sp-tabs sp-tree-tabs" role="tablist">${shapes.map((shape, at) => `<button type="button" role="tab" class="sp-tab sp-tree-tab ${shape.tone}${at === shown ? ' on' : ''}" aria-selected="${at === shown}" data-prep="treeat|${at}">` +
           `${shape.tone === 'center' ? '' : `<i class="sp-troop-mark" style="--mask:url('${ITEM(`troops/${shape.tone === 'marksman' ? 'marksmen' : shape.tone}-class`)}')"></i>`}<span>${shape.title}</span></button>`).join('')}</div>` +
-        `<div class="sp-trees">${shapes.map((shape, at) => this.tree(shape, rows, missing, outcome).replace('<div class="sp-tree-slot">', `<div class="sp-tree-slot${at === shown ? ' at' : ''}">`)).join('')}</div>`;
+        `<div class="sp-trees">${shapes.map((shape, at) => this.tree(shape, rows, missing, outcome, amounts).replace('<div class="sp-tree-slot">', `<div class="sp-tree-slot${at === shown ? ' at' : ''}">`)).join('')}</div>`;
     }
     const cards = UPGRADES.research.map((thing, what) => {
       if (thing.group !== group) return '';
@@ -561,7 +561,7 @@ class ResearchBuff extends UpgradeKind {
     if (!RESEARCH_AT.size) UPGRADES.research.forEach((one, at) => RESEARCH_AT.set(one.name, at));
     return names.filter(name => { const what = RESEARCH_AT.get(name) ?? -1; const row = rows.find(one => one.what === what); return !!row && (planned ? Math.max(row.from, row.to) : row.from) >= UPGRADES.research[what].levels.length - 1; }).length;
   }
-  private tree(shape: TreeShape, rows: UpgradeRow[], missing: Missing[], outcome: BuffOutcome): string {
+  private tree(shape: TreeShape, rows: UpgradeRow[], missing: Missing[], outcome: BuffOutcome, amounts: Amounts): string {
     if (!RESEARCH_AT.size) UPGRADES.research.forEach((one, at) => RESEARCH_AT.set(one.name, at));
     const rowOf = (name: string) => { const what = RESEARCH_AT.get(name) ?? -1; const index = rows.findIndex(row => row.what === what); return { what, index, row: index < 0 ? { what, from: 0, to: 0 } : rows[index] }; };
     const reached = (name: string) => { const { row } = rowOf(name); return Math.max(row.from, row.to); };
@@ -586,10 +586,13 @@ class ResearchBuff extends UpgradeKind {
     const off = (at: number) => { const lead = laid.leads?.[at]; return !!lead && !openTo(lead); };
     // Between the pieces, small arrows in their order instead of a line (her: "tiny cute arrows, like to show the progression").
     const pieces = laid.places.every(place => place.strict);
-    const arrows = (path: string): string => { const [x1, y1, x2, y2] = (path.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
-      const far = Math.hypot(x2 - x1, y2 - y1), across = (x2 - x1) / far, down = (y2 - y1) / far, count = Math.max(1, Math.floor((far - 6) / 9)), start = (far - (count - 1) * 9) / 2;
-      return Array.from({ length: count }, (_, at) => { const px = x1 + across * (start + at * 9), py = y1 + down * (start + at * 9), size = 3;
-        return `M${(px - across * size - down * size).toFixed(1)} ${(py - down * size + across * size).toFixed(1)}L${(px + across * 1.2).toFixed(1)} ${(py + down * 1.2).toFixed(1)}L${(px - across * size + down * size).toFixed(1)} ${(py - down * size - across * size).toFixed(1)}`; }).join(''); };
+    // Each arrow is its own small mark on the page, turned to the way its line runs on the screen (so its angle is right
+    // however the tree is spread), fainter at the piece it leaves and stronger towards the one it leads to (her, 18:37:
+    // "try going from faded to stronger and fix the angles").
+    const arrows = (path: string, grey: boolean): string => { const [x1, y1, x2, y2] = (path.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+      const far = Math.hypot(x2 - x1, y2 - y1), across = (x2 - x1) / far, down = (y2 - y1) / far, count = Math.max(2, Math.floor((far - 2) / 10)), start = (far - (count - 1) * 10) / 2;
+      return Array.from({ length: count }, (_, at) => `<i class="sp-chev${grey ? ' off' : ''}" style="left:calc(var(--ux, var(--u)) * ${(x1 + across * (start + at * 10)).toFixed(1)});top:calc(var(--uy, var(--u)) * ${(y1 + down * (start + at * 10)).toFixed(1)});` +
+        `--dx:${across.toFixed(3)};--dy:${down.toFixed(3)};--o:${(0.3 + 0.7 * at / (count - 1)).toFixed(2)}"></i>`).join(''); };
     const nodes = laid.places.map(place => {
       const [across, down] = corner(place), from = was?.at.get(place.name), moved = !!from && (from[0] !== across || from[1] !== down);
       const scaleWas = was?.scales.get(place.name), resized = scaleWas !== undefined && scaleWas !== (place.scale ?? 1);
@@ -608,12 +611,14 @@ class ResearchBuff extends UpgradeKind {
       // What it needs, in few words; the level is left out when that research has only one.
       const needs = lacks ? `needs ${shortOf.get(lacks[0]) ?? lacks[0].replace(/^\w+: /, '')}${(UPGRADES.research[RESEARCH_AT.get(lacks[0]) ?? -1]?.levels.length ?? 0) > 2 ? ' ' + lacks[1] : ''}` : '';
       const lack = planned && index >= 0 ? missing[index] : undefined;
-      const state = (planned ? ' planned' : '') + (lacks ? planned ? ' blocked' : ' locked' : '');
+      const state = (planned ? ' planned' : '') + (lacks ? planned ? ' blocked' : ' locked' : '') + (planned && !lacks && lack && (lack.shards > 0 || lack.refined > 0 || lack.seconds > 0) ? ' short' : '');
       const words = (level: number) => level === top ? 'MAX' : `${level}/${top}`;
       const points = index >= 0 ? outcome.rows[index]?.points ?? 0 : 0;
-      const gives = !planned ? '' : lacks ? `<span class="needs" title="${needs}">${needs}</span>`
-        : (points > 0 ? `<b>+${whole(points)}</b>` : '') + (lack?.shards ? this.lackChip('form/FCS', 'Fire Crystal Shards', whole(lack.shards)) : '') +
-          (lack?.refined ? this.lackChip('form/RFC', 'Refined Fire Crystals', whole(lack.refined)) : '') + (lack?.seconds ? this.lackChip(this.speedup, 'Speedups', timeText(lack.seconds)) : '');
+      // Under an upgrade only its points, or what it waits for; what it costs, with what is missing in red, shows when
+      // the pointer is on it (her, 25 Dec 18:38: "show the requirements for the upgrade we selected on hover"), and on a
+      // phone in the picker the upgrade is chosen in.
+      const gives = !planned ? '' : lacks ? `<span class="needs" title="${needs}">${needs}</span>` : points > 0 ? `<b>+${whole(points)}</b>` : '';
+      const cost = planned && !lacks ? `<span class="sp-node-cost${place.x > shape.width / 2 ? ' left' : ''}">${researchCost(amounts, row, lack)}</span>` : '';
       // One the game does not open yet cannot be set or planned: no arrow on its level, no plus.
       const closed = !!place.strict && !!lacks && !planned;
       const picking = prep.pop?.kind === 'rlevel' && prep.pop.what === what ? ' picking' : '';
@@ -624,7 +629,7 @@ class ResearchBuff extends UpgradeKind {
           : `<button type="button" ${frame} aria-label="${full}, level now" data-prep="pop|rlevel|${what}|from|${place.picture}">${inside}<b>${words(row.from)}</b></button>`) +
         (place.big ? this.gauge(row.from, row.to, top) : '') +
         (row.from < top && !closed ? `<button type="button" class="sp-node-up" aria-label="${full}, upgrade to" data-prep="pop|rlevel|${what}|to|${place.picture}"><span>${planned ? words(row.to) : place.big ? '+ Upgrade' : '+'}</span></button>` : '') +
-        `<span class="sp-node-gives">${gives}</span></div>`;
+        `<span class="sp-node-gives">${gives}</span>${cost}</div>`;
     }).join('');
     // At its head the troop's class logo in the troop's colour and the tree's name in the same colour, centred over it
     // (her, 14:54; 17:51: "use the coloured logo without the diamond but make the text the same").
@@ -632,8 +637,8 @@ class ResearchBuff extends UpgradeKind {
     const toTree = laid.places.every(place => place.strict) && this.partsAt(laid.places.map(place => place.name), rows, true) === laid.places.length
       ? `<button type="button" class="sp-tree-go" data-prep="xstep|tree|${shape.title}">Research ›</button>` : '';
     const head = !shape.head ? '' : `<div class="sp-tree-head">${toTree}${shape.tone === 'center' ? '' : `<i class="sp-troop-mark" style="--mask:url('${ITEM(`troops/${shape.tone === 'marksman' ? 'marksmen' : shape.tone}-class`)}')"></i>`}<span>${shape.title}</span></div>`;
-    return `<div class="sp-tree-slot"><div class="sp-tree ${shape.tone}${shape.line ? ' ' + shape.line : ''}${laid.places.every(place => place.strict) ? ' pieces' : ''}" style="--w:${shape.width};--h:${laid.height}">${head}<svg viewBox="0 0 ${shape.width} ${laid.height}" preserveAspectRatio="none" aria-hidden="true">${pieces ? laid.paths.map((path, at) => `<path class="sp-arrows${off(at) ? ' off' : ''}" d="${arrows(path)}"/>`).join('') : paths.map((path, at) => { const before = was?.paths[at];
-      return before && before !== path ? `<path class="moved${off(at) ? ' off' : ''}" d="${path}" style="--was:path('${before}')"/>` : `<path${off(at) ? ' class="off"' : ''} d="${path}"/>`; }).join('')}</svg>${nodes}</div></div>`;
+    return `<div class="sp-tree-slot"><div class="sp-tree ${shape.tone}${shape.line ? ' ' + shape.line : ''}${laid.places.every(place => place.strict) ? ' pieces' : ''}" style="--w:${shape.width};--h:${laid.height}">${head}<svg viewBox="0 0 ${shape.width} ${laid.height}" preserveAspectRatio="none" aria-hidden="true">${pieces ? '' : paths.map((path, at) => { const before = was?.paths[at];
+      return before && before !== path ? `<path class="moved${off(at) ? ' off' : ''}" d="${path}" style="--was:path('${before}')"/>` : `<path${off(at) ? ' class="off"' : ''} d="${path}"/>`; }).join('')}</svg>${pieces ? laid.paths.map((path, at) => arrows(path, off(at))).join('') : ''}${nodes}</div></div>`;
   }
   fromStock(a: Amounts, outcome: BuffOutcome): string {
     const refined = Math.max(0, Math.round((outcome.points - a.shards * POINTS.shards) / POINTS.refined));
@@ -884,6 +889,13 @@ function usedByPlans(all: Outcomes): { crystals: number; refined: number; shards
 // its plan the stockpile did not cover, less what is still left once everything covered is taken, the upgrades in their
 // order. Added up, it is what the whole plan needs over the stockpile.
 type Missing = { crystals: number; shards: number; refined: number; seconds: number };
+function researchCost(a: Amounts, row: UpgradeRow, lack: Missing | undefined): string {
+  const needs = upgradeNeeds('research', a, row);
+  const one = (icon: string, full: string, amount: number, lacking: number, words: (value: number) => string) => !amount ? ''
+    : lacking ? `<span class="short" title="${full}: ${words(lacking)} missing"><img src="${ITEM(icon)}" alt="">${words(lacking)}</span>` : chip(icon, full, words(amount));
+  return one('form/FCS', 'Fire Crystal Shards', needs.shards, lack?.shards ?? 0, whole) + one('form/RFC', 'Refined Fire Crystals', needs.refined, lack?.refined ?? 0, whole) +
+    one(BUFF_KINDS.research.speedup, 'Speedups', needs.seconds, lack?.seconds ?? 0, timeText);
+}
 function planMissing(id: 'construction' | 'research', a: Amounts, rows: UpgradeRow[], all: Outcomes): Missing[] {
   const used = usedByPlans(all);
   const ownDays = id === 'construction' ? a.constructionDays : a.researchDays;
@@ -923,7 +935,7 @@ function stockMarkup(a: Amounts, all: Outcomes): string {
 // On a phone, what opens over the page (her, 25 Dec 17:11: "setting elements will be done through a pop-up. We tap on
 // them, we get the pop-up, we enter the quantity, we hit confirm or cancel"): an amount of the stockpile, with its
 // picture, the amount and its name under it; or the accounts to answer for, each a tile with its picture and its name.
-function popMarkup(): string {
+function popMarkup(outcomesNow: Outcomes): string {
   const pop = prep.pop;
   if (!pop) return '';
   if (pop.kind === 'amount') return `<div class="sp-pop" data-prep="pop|cancel"><div class="sp-pop-card sp-pop-amount" data-prep="pop|stay"><img class="sp-pop-pic" src="${ITEM(pop.icon)}" alt="">` +
@@ -958,6 +970,8 @@ function popMarkup(): string {
       `<span class="sp-pop-what"><b>${name}</b><i>${pop.field === 'from' ? 'Level now' : 'Upgrade to'}</i></span></div>` +
       `<div class="sp-tiers plain">${levels.map(level => `<button type="button" class="sp-tier${level === now ? ' on' : ''}" data-prep="rlvl|${level}"><b>${words(level)}</b></button>`).join('')}` +
       `${pop.field === 'to' ? `<button type="button" class="sp-tier${now < 0 ? ' on' : ''}" data-prep="rlvl|${row.from}"><b>—</b></button>` : ''}</div>` +
+      (pop.field === 'to' && now > row.from ? (() => { const rows = prep.mine.plans.research.rows, index = rows.findIndex(one => one.what === pop.what), points = outcomesNow.research.rows[index]?.points ?? 0;
+        return `<div class="sp-pop-cost">${researchCost(prep.mine.amounts, rows[index], planMissing('research', prep.mine.amounts, rows, outcomesNow)[index])}${points > 0 ? `<b>+${whole(points)}</b>` : ''}</div>`; })() : '') +
       `<div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="pop|cancel">Cancel</button><button type="button" class="sp-pop-yes" data-prep="pop|ok">Confirm</button></div></div></div>`;
   }
   if (pop.kind === 'reject') { const [, , spot] = pop.key.split('|'), who = holderOf(pop.player);
@@ -977,7 +991,7 @@ function formsMarkup(): string {
   ConstructionBuff.everyBuilding(prep.mine.plans);
   ResearchBuff.tidy(prep.mine.plans);
   const all = outcomes(prep.mine.amounts, prep.mine.plans);
-  return accountLine() + `<div class="sp-mine-body">` + stockMarkup(prep.mine.amounts, all) + calculatorCard(all) + `</div>` + popMarkup();
+  return accountLine() + `<div class="sp-mine-body">` + stockMarkup(prep.mine.amounts, all) + calculatorCard(all) + `</div>` + popMarkup(all);
 }
 // The calculator: its name, the pick among the three buffs as words and the picked buff's total on one line (her, 25 Dec
 // 05:15: the total "at the top ... above them"); then the buff's settings, everything its time and points depend on; then

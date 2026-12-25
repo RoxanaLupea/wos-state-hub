@@ -1400,6 +1400,20 @@ button.sp-node-up { font: inherit; }
 .sp-spot:has(> .sp-note) { grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 0.125rem; }
 .sp-notice-when small { font-size: 0.6875rem; font-weight: 600; color: #B9C2D9; }
 /* A research lit while its level is being picked; no arrow anywhere on it (her, 25 Dec 18:21). */
+/* What an upgrade costs: shown beside it while the pointer is on it, each thing on its line, what is missing in red.
+   An upgrade the stockpile does not cover has its level in that red. */
+.sp-node-cost { display: none; position: absolute; left: calc(100% + var(--u) * 4); top: 0; z-index: 6; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 1); padding: calc(var(--u) * 5) calc(var(--u) * 7); border-radius: calc(var(--u) * 6);
+  background: var(--popup-glass); box-shadow: var(--popup-edge), 0 0 0 1px rgba(255, 255, 255, 0.16), 0 0.5rem 1.25rem rgba(0, 0, 0, 0.5); font-size: max(calc(var(--u) * 11), 12px); line-height: 1.45; font-weight: 800; color: #fff; white-space: nowrap; pointer-events: none; }
+.sp-node-cost.left { left: auto; right: calc(100% + var(--u) * 4); }
+.sp-node-cost > span { display: inline-flex; align-items: center; gap: 0.25rem; }
+.sp-node-cost img { width: 1rem; height: 1rem; object-fit: contain; }
+.sp-node-cost .short, .sp-pop-cost .short { color: #FFA8A0; }
+@media (hover: hover) { .sp-node-pic:hover ~ .sp-node-cost, .sp-node-up:hover ~ .sp-node-cost { display: flex; } }
+.sp-node.short .sp-node-up span { color: #FFA8A0; }
+.sp-pop-cost { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin-top: 0.625rem; font-size: 0.875rem; font-weight: 800; color: #fff; }
+.sp-pop-cost > span { display: inline-flex; align-items: center; gap: 0.25rem; }
+.sp-pop-cost img { width: 1.125rem; height: 1.125rem; object-fit: contain; }
+.sp-pop-cost b { margin-left: auto; color: var(--sp-blue); }
 .sp-node.picking .sp-node-pic { filter: drop-shadow(0 0 calc(var(--u) * 5) var(--line, var(--troop))) brightness(1.15); }
 .sp-node-pic:active { filter: brightness(1.2); }
 .sp-node-up { margin-top: calc(var(--u) * 2.5); }
@@ -1414,7 +1428,10 @@ button.sp-node-up { font: inherit; }
 .sp-tree .sp-node.closed.locked .sp-node-pic img:not(.sp-node-ring) { filter: grayscale(0.5) brightness(0.55); }
 .sp-tree .sp-node.closed.locked .sp-node-pic img.sp-node-ring { filter: none; }
 .sp-tree > svg path.off { stroke: #6B7386; }
-.sp-tree > svg path.sp-arrows { stroke-width: calc(var(--u) * 2); stroke-linecap: round; stroke-linejoin: round; }
+.sp-chev { position: absolute; width: max(calc(var(--u) * 8.5), 9px); height: max(calc(var(--u) * 8.5), 9px); margin: calc(max(calc(var(--u) * 8.5), 9px) / -2) 0 0 calc(max(calc(var(--u) * 8.5), 9px) / -2); background: var(--line, var(--troop)); opacity: var(--o, 1); pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M2 1.9L6 4L2 6.1' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M2 1.9L6 4L2 6.1' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: rotate(atan2(calc(var(--dy) * var(--uy, var(--u))), calc(var(--dx) * var(--ux, var(--u))))); }
+.sp-chev.off { background: #8A93A8; }
 /* A tree taller than its room runs to the calculator's edge and fades out there, never cut short of it. */
 .sp-trees { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.75rem), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 1.75rem), transparent); }
 .sp-trees { margin-bottom: -0.875rem; }
