@@ -2109,3 +2109,9 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
    name should be centered vertically"): the name's last line is measured to where its letters stand, not to the empty
    room a line keeps under them. */
 @media (max-width: 999px) { .sp-account-on .sp-account-text b { text-box: trim-end cap alphabetic; } .sp-account-on .sp-account-text { overflow: visible; } .sp-account > .sp-account-on { margin-right: 0; } }
+/* On a phone the list goes down to the foot of the screen, leaving only the margin the page has at its sides (her,
+   26 Dec 00:59: "the bottom of the table is still high"). */
+@media (max-width: 999px) {
+  .sp-page { height: calc(100dvh - 8.625rem); padding-bottom: 0; }
+  main.page:has(> .sp-page) { padding-bottom: 0; }
+}

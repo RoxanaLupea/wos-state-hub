@@ -1208,12 +1208,17 @@ function calculatorCard(all: Outcomes): string {
   const kind = BUFF_KINDS[prep.calculator];
   const estimate = kind.estimate(all[prep.calculator]);
   const tabs = BUFF_ORDER.map(id => `<button type="button" role="tab" class="sp-tab${id === prep.calculator ? ' on' : ''}" aria-selected="${id === prep.calculator}" data-prep="calctab|${id}">${BUFF_KINDS[id].name}</button>`).join('');
+  // A buff's points on the phone's calculator line. Training with nothing planned has no points of its own, only its
+  // days of speedups: the line shows what the calculator's head shows for it, those days as troops trained (her, 26 Dec
+  // 00:59: "Training is still 0 on the points").
+  const cellPoints = (id: Buff): number => id === 'training' && !all.training.calculated
+    ? Math.round(trainingGuess(all.training.days, prep.topTier || 11, undefined, prep.mine.amounts.trainingSpeed) * valeriaBonus(prep.mine.amounts)) : all[id].points;
   // On a phone the calculator is a line on the page that opens over it, as tall as the screen (her, 25 Dec 16:47: "for the
   // phone, the calculator should open a ... pop-up"). There its line on the page is the three buffs, each with the points
   // planned for it, and a tap on one opens the calculator on it; the cells and the way back show only there.
   return `<div class="sp-calculator${prep.calcOpen ? ' open' : ''}" data-buff="${prep.calculator}"><div class="sp-calc-head" data-prep="calc|open"><span class="sp-calc-title">${CALCULATOR}<b><span class="sp-calc-go">Go to calculator</span><span class="sp-calc-name">Calculator</span></b></span><span class="sp-estimate sp-calc-total"><b>${estimate.value}</b><span>${estimate.words}</span></span>` +
     (prep.calculator === 'training' ? '' : `<button type="button" class="edit-button sp-rule-open" data-prep="pop|rule" title="Cancelling upgrades">${WARN_MARK}<span><span class="words">Warning</span></span></button>`) +
-    `<span class="sp-calc-cells">${BUFF_ORDER.map(id => `<button type="button" class="sp-calc-cell" data-prep="calctab|${id}"><span>${BUFF_KINDS[id].name}</span><b>${all[id].calculated ? '' : '≈ '}${shortPoints(all[id].points)}</b></button>`).join('')}</span><button type="button" class="sp-calc-close" data-prep="calc|close" aria-label="Close the calculator">${CLOSE_MARK}</button>` +
+    `<span class="sp-calc-cells">${BUFF_ORDER.map(id => `<button type="button" class="sp-calc-cell" data-prep="calctab|${id}"><span>${BUFF_KINDS[id].name}</span><b>${all[id].calculated ? '' : '≈ '}${shortPoints(cellPoints(id))}</b></button>`).join('')}</span><button type="button" class="sp-calc-close" data-prep="calc|close" aria-label="Close the calculator">${CLOSE_MARK}</button>` +
     `<div class="sp-tabs" role="tablist">${tabs}</div></div>` +
     kind.calculator(prep.mine.plans, all, prep.mine.amounts) + `</div>`;
 }
