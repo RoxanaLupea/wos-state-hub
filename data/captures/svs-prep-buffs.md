@@ -24,5 +24,19 @@ calculator/js/calculators/construction.js, read 25 Dec) works a building's time 
 President + Builder's Aide) x 0.8 with Double Time, and counts 30 points a minute of it. It has no Agnes and uses Zinman
 for the resources only.
 
-Not known yet: whether the Construction Speed in the game's Bonus Overview already has Zinman's 15% in it; whether
-Agnes's hours come off before or after the speed.
+Not from the game (guide): the official wiki's Building Upgrade Calculator (whiteoutsurvival.wiki/calculator/building-upgrade,
+run 25 Dec 06:00). Its inputs: "Construction Speed Displayed" (the number on the construction screen), Chief Order x0.8,
+Agnes -2/3/4/6/8 h, Position Bonus +10%, Presidential Bonus +10%, Cave Hyena +5/7/9/12/15%, Active Debuff -%, Other
+Bonuses +%. No Zinman. Its note: every speed bonus except Double Time already shows in the displayed speed once it is
+active, so a bonus that was active when the speed was read must not be added again.
+Runs, Fire Crystal Furnace FC 5 to FC 6 at +95%: 900 Fire Crystals, 60 Refined, 38d 11h 4m 35s (base 75 days). With Agnes
+Lv.5: 36d 19h 4m 35s, so 8 h come off each of the five steps, after the speed. With Double Time as well: 29d 2h 27m 40s,
+so the time is x0.8 first and Agnes's hours come off after. Our calculator works the same way.
+Its "SvS Points" column is 10 a minute of the base time (1,080,000 for that upgrade; 648,000 for FC 1 to FC 2, base 45
+days) and does not change with speed or count crystals. The wiki's own SvS page lists the preparation tasks as using
+Fire Crystals, Refined Fire Crystals, Shards and speedups, which is what ours counts; ours is not changed to theirs.
+Its research calculators (Research Center, T11, T12) take "Displayed Research Speed", Position Bonus +10%, President
+Skill +10%, Active Debuff, Other; they say "Points are based on base research time and are not affected by speed bonuses".
+
+Not known yet: whether the Construction Speed in the game's Bonus Overview already has Zinman's 15% in it; which points
+the game gives for an upgrade (the wiki calculator's base-time number or speedups and crystals used).
