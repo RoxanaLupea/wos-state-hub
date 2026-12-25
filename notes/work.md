@@ -581,7 +581,15 @@ and Alliance requests as three cards on one page.
   own line under the time, an opened spot's applications above the times; the boxes that start with what is left are boxes as the
   others, the green "left" saying where the number came from. The lists are drawn again a moment after a box is left, never
   during a press.
-  Still missing: notifications (need a table: described to her, waits for her yes); farms applying (she: "they can apply because I
-  say so"; the site's switcher has no farms: asked her whether it should list them, the other pages treating a farm as its main);
-  game pictures for the picker (she would send them); Helios Healing / First Aid / Training (outof.games rounds their last two levels).
+  25 Dec 03:01-03:05, her: the "Applying as" list on the page is gone ("I don't like the fucking lists ... swap accounts like any
+  normal site would"). Swapping is in the bar's menu (top right): a person with several accounts has them at the top of the menu,
+  main, alts and farms, picture, what it is over the name, the one they are on ringed; a tap swaps on the page being looked at
+  (player-profile.ts accountMenu, main.ts data-switch-account, setActiveAccount). Preparation and the bar go by accountOnAny(), a
+  farm too; the other pages go by myAccountRow(), for which a farm is its main. Own accounts' names and pictures come from what
+  the game said (gameReads), others' from the rosters. Two columns of times keep every row one line ("2 columns are useless if
+  the rows are taller"): the time, one picture (who has the spot, else the best applicant) and "+2", Apply; names and estimates
+  on pointing at the picture and in the opened spot above the times. On the preview: acae86bc; seen in her Chrome (her main and
+  seven farms in the menu with names and pictures).
+  Still missing: notifications (need a table: described to her, no yes yet); game pictures for the picker (she would send them);
+  Helios Healing / First Aid / Training (outof.games rounds their last two levels).
   Costs: buildings and research from guides, not checked in the game; training times match her screenshots of 23 Dec 18:07-18:15 (Drive).
