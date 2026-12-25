@@ -342,3 +342,6 @@ Mistakes: 50
 - 25 Dec 17:50: drew the Research Center's hexagon with sharp angles when her screenshot shows round corners ("If you see a rounded corner you draw a rounded corner").
 - 25 Dec 18:26: put the inbox's bell on the account picker of the Preparation page ("My profile is at the top, not there"), and a pencil beside Applied that she had not asked for ("why is it there if we didn't request it?"). A new thing goes where the site already keeps that kind of thing (the profile's menu), and nothing she did not ask for is added.
 - 25 Dec 18:31: locked researches drawn almost black and without colour, costs on a dark box, a tree cut short of the calculator's edge with no fade ("That's a beginner move").
+- 25 Dec 18:43: the arrows between the Exalted pieces ran between the pictures' centres in the tree's units, so on a phone (where the tree is spread wider than its pictures) they neither left one piece nor arrived at the next; she had to draw it. Marks are now placed from the pictures' edges.
+- 25 Dec 18:47: the building cards were laid out to the card's edges (name left, level right) while the rest of the calculator is centred; a new card's rule did not check that the phone makes the card a grid, so the first centred try was off the middle (caught on my own picture).
+
