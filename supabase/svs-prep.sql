@@ -116,3 +116,22 @@ drop policy if exists "admins write notices" on player_inbox;
 create policy "admins write notices" on player_inbox for insert to authenticated with check (public.is_admin());
 drop policy if exists "players mark their notices read" on player_inbox;
 create policy "players mark their notices read" on player_inbox for update to authenticated using (public.owns_game_account(player_id)) with check (public.owns_game_account(player_id));
+
+-- A player who gives up his own confirmed spot: every admin is told in his inbox (her, 25 Dec 22:41). Players cannot
+-- write notices themselves ("admins write notices"), so the database writes them when the row is deleted by its own player.
+create or replace function public.tell_admins_spot_cancelled() returns trigger
+language plpgsql security definer set search_path to 'public' as $$
+begin
+  if public.owns_game_account(old.player_id) then
+    insert into player_inbox (player_id, kind, details, created_by)
+    select g.in_game_id, 'prep-cancelled',
+      jsonb_build_object('prep_date', old.prep_date, 'list', old.list, 'spot', old.spot, 'player', old.player_id, 'name', old.player_name),
+      auth.uid()
+    from account_roles r join game_accounts g on g.owner_id = r.account_id and g.kind = 'main'
+    where r.role in ('owner', 'admin') and r.account_id <> auth.uid();
+  end if;
+  return old;
+end $$;
+drop trigger if exists svs_prep_confirmed_cancelled on public.svs_prep_confirmed;
+create trigger svs_prep_confirmed_cancelled after delete on public.svs_prep_confirmed
+  for each row execute function public.tell_admins_spot_cancelled();
