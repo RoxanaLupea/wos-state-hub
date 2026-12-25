@@ -539,12 +539,57 @@ and Alliance requests as three cards on one page.
     Games, quackulator.com as the closest example); phone after the computer; alts cannot apply yet.
   - Never move what is established without her okay; show a picture (and one with the columns) of every change; ask before
     building anything she did not ask for.
-- 24 Dec 05:45, SvS Preparation rebuilt in a new chat (branch prep-page, on the preview; replaces prep-work, which stays as it was).
-  Her words: "easy to access, easy to change, easy to check"; not only applying: when the buffs are, what they have, a calculator, the free
-  times. Left (columns 1-4): the character (main, alt, farm), what it has per buff day with the points live, planned upgrades (what can be
-  finished, what is missing). Right (5-16): the whole day in columns (2 lists x 3, 3 lists x 2, 4 lists x 1, scrolling). Apply with or
-  without data, Undo, Cancel, Move to another character (the data too, if wanted; a confirmation goes with it). R4s: a time opens to who
-  applied, the best first. Made-up players and nothing saved: her, no database until the page is right.
-  Code: src/ui/svs-prep.ts (page), svs-prep-plan.ts (calculator), svs-prep-book.ts (what is kept), src/data/prep-costs.ts (costs, sources).
+- 24 Dec 13:40, SvS Preparation (preview, 836dc3d2): the page she steered sketch by sketch from 06:55 to 13:20, built and saving.
+  My 05:37 rebuild (prep-page, pushed without her yes) was rejected and is replaced; branch prep-work stays as it was.
+  Left, five columns: a card per buff (Construction, Research, Training, apart even on one day). The card is what the player has:
+  boxes with the picture inside; general speedups and Refined typed once in Construction, the next cards say what is left (dashed).
+  Under it "Calculator", closed until pressed: speed, rows (building or research from a level to as far as it goes, green; Promote
+  T11 to T12 so many troops; Train, how many the speedups left allow), Add building / research / troops, a cross per row.
+  Estimated points at the card's bottom. Not calculated: only the items count (her), Training shows its days of speedups (her 13:20).
+  Right: the lists share the other columns. Head: both sides and the picture the same height, the weekday as big as the title's name.
+  A row: the time, who has it (tick), who applied with their estimate (as many as fit, "+2 more"), Apply. Everyone opens a row and sees
+  who applied; only admins have Confirm (a tap on Confirmed takes it back, Undo in the toast). His own: Applied / Confirmed, a tap asks
+  before withdrawing or cancelling. Add appointment and the gear as before.
+  Code: src/ui/svs-prep.ts (page; BuffKind > UpgradeKind > Construction/Research, Training; Section), svs-prep-plan.ts (calculator:
+  Work > UpgradeWork, TrainingWork; outcomes()), src/data/prep-costs.ts (costs, sources), src/data/svs-prep.ts (saving).
+  Database: supabase/svs-prep.sql (three tables), run 24 Dec 17:20 on her yes. The rules checked in the database as a player and as
+  an admin, rolled back: a player applies and changes only his own, cannot confirm, cancels only his own confirmed spot; admins
+  confirm, unconfirm and save the settings.
+  Checked in her Chrome on the preview (13:43, before the tables): the page loads, the calculators give the sketch's numbers.
+  Not yet checked there: the clicks that save (apply, confirm, withdraw, unconfirm); her Chrome was disconnected at 17:20.
+  24 Dec 17:34 "Add what is missing"; done and on the preview (d2cb9361, then the Exalted commit): the account the player is on
+  applies (myAccountRow, not always the main); a Comment box per buff card, shown in an opened row; research picked under its troop
+  and tech (Infantry, Helios ...); the phone (a buff day at a time, two boxes a line, the people on their own line under the time);
+  the 66 Exalted researches (outof.games, sums checked; src/data/prep-costs.ts). A calculated buff takes the Refined and the general
+  speedups first; the others count what is left.
+  24 Dec 22:13 "fix it": the general speedups and the Refined can be typed on every card (Research: both; Training: general). Left
+  alone the box says what the cards before left (dashed); typed, it is that card's own number and the next card follows it; emptied,
+  it goes back. Someone who only researches fills only the Research card. The research pick, in her order: Research Center (the
+  general research, by tree: Growth, Economy, Battle; WOS Nerds wos-data 6f781f6, 191 researches), Helios by troop, Exalted by troop.
+  The points are the ones already captured (data/captures/wostools-daily-brief.json, "svs"): speedups 30 a minute for construction,
+  research and training on days 1, 2 and 5; Shards 1,000; Refined 30,000 for buildings and for research; troops per tier on day 4.
+  No points there for research power, so the general research scores its speedups only.
+  24 Dec 22:24-22:52, her on the preview (abc8dd89): the estimate sits inside the open calculator, on the Add button's line, 18px
+  (was 24, outside); names and pictures come from the state's rosters by in-game ID (the accounts table has no name: she saw her
+  ID); for admins the one who has the spot has Remove, not a second Confirmed, with Undo in the toast; the lists follow what the
+  player types (his estimate live, the rest when he leaves a box). Seen in her Chrome after a reload: her saved amounts came back,
+  her row shows her name, picture and 3.3M. So saving works on the preview.
+  24 Dec 22:59 (her: "Why the fuck are not all the changes I'm talking about on the preview right now?" - what she describes is
+  built and pushed to the preview, not asked about again), on the preview (1cd7cf85): no Undo in the messages; who applies is
+  picked on the page, a line above the cards ("Applying as", only for a person with several characters of this state: main, alts,
+  farms; main.ts prepSource gives them, the page keeps the pick); two lists show their times in two columns, the people on their
+  own line under the time, an opened spot's applications above the times; the boxes that start with what is left are boxes as the
+  others, the green "left" saying where the number came from. The lists are drawn again a moment after a box is left, never
+  during a press.
+  25 Dec 03:01-03:05, her: the "Applying as" list on the page is gone ("I don't like the fucking lists ... swap accounts like any
+  normal site would"). Swapping is in the bar's menu (top right): a person with several accounts has them at the top of the menu,
+  main, alts and farms, picture, what it is over the name, the one they are on ringed; a tap swaps on the page being looked at
+  (player-profile.ts accountMenu, main.ts data-switch-account, setActiveAccount). Preparation and the bar go by accountOnAny(), a
+  farm too; the other pages go by myAccountRow(), for which a farm is its main. Own accounts' names and pictures come from what
+  the game said (gameReads), others' from the rosters. Two columns of times keep every row one line ("2 columns are useless if
+  the rows are taller"): the time, one picture (who has the spot, else the best applicant) and "+2", Apply; names and estimates
+  on pointing at the picture and in the opened spot above the times. On the preview: acae86bc; seen in her Chrome (her main and
+  seven farms in the menu with names and pictures).
+  Still missing: notifications (need a table: described to her, no yes yet); game pictures for the picker (she would send them);
+  Helios Healing / First Aid / Training (outof.games rounds their last two levels).
   Costs: buildings and research from guides, not checked in the game; training times match her screenshots of 23 Dec 18:07-18:15 (Drive).
-  No T12 research levels yet. She has building and research cost screenshots in the old chat, not saved anywhere.

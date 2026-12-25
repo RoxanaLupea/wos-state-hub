@@ -1,9 +1,10 @@
 -- SvS Preparation's title appointments (Roxanne, 23-24 Dec 2026; src/ui/svs-prep.ts). Per preparation week (its
 -- Monday): the R4s' settings (the day of each buff, the Vice President on Training day), each account's application
--- (what it will use, its comments, the spots it applied for per list) and the confirmed spots.
+-- (what it has, its calculator's plans, its comments, the spots it applied for per list) and the confirmed spots.
 -- A list is a day and a title: 'mon|vp', 'tue|vp', 'thu|moe', 'thu|vp'. A spot is a half hour of the day, 0 to 47 (UTC).
 -- Everyone signed in reads everything; a player changes only his own accounts' applications; admins change the settings
--- and the confirmed spots, and can change any application.
+-- and the confirmed spots, and can change any application; a player can give up his own confirmed spot (her, 24 Dec:
+-- "They can cancel by themselves after they were confirmed").
 
 create table if not exists svs_prep_settings (
   prep_date         date primary key,                       -- the preparation's Monday
@@ -22,6 +23,7 @@ create table if not exists svs_prep_applications (
   alliance_tag  text not null default '',
   account_id    uuid not null default auth.uid() references accounts (id) on delete cascade,
   amounts       jsonb not null default '{}'::jsonb,         -- days of speedups, items, training speed, troops to promote
+  plans         jsonb not null default '{}'::jsonb,         -- the calculator: per buff, whether it is open and its rows
   comments      jsonb not null default '{}'::jsonb,         -- per day: 'mon', 'tue', 'thu'
   spots         jsonb not null default '{}'::jsonb,         -- per list: { "mon|vp": [24, 25] }
   updated_at    timestamptz not null default now(),
@@ -65,6 +67,8 @@ drop policy if exists "signed in read" on svs_prep_confirmed;
 create policy "signed in read" on svs_prep_confirmed for select to authenticated using (true);
 drop policy if exists "admins confirm" on svs_prep_confirmed;
 create policy "admins confirm" on svs_prep_confirmed for all to authenticated using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "players give up their spots" on svs_prep_confirmed;
+create policy "players give up their spots" on svs_prep_confirmed for delete to authenticated using (public.owns_game_account(player_id));
 
 create or replace function public.svs_prep_touch() returns trigger language plpgsql as $$
 begin new.updated_at := now(); return new; end $$;
