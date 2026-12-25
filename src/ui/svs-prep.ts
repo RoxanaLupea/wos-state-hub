@@ -455,11 +455,11 @@ abstract class UpgradeKind extends BuffKind {
       ? `<span class="sp-set-box${on ? ' on' : ''}"><button type="button" class="sp-set-pick sp-level" aria-label="${words}" data-prep="pop|level|${key}|${which}">${shown}</button></span>` : '';
     // A building's card, everything on its middle line (her, 25 Dec 18:47: "I don't like how things are aligned to the
     // edges ... They're not centered", "I want the points centered too"): its picture, its name, the level it is at and
-    // the one it goes to, what that costs, the points. At its last level: the picture bigger, a small "Maxed" (18:55: "it doesn't
-    // have to have that huge maxed label"; the whole card opens its levels), and at the bottom what it cost in all under "Total cost".
+    // the one it goes to, what that costs, the points. At its last level: MAX written on its picture, as on a research at its
+    // last level (19:08: "a label that's going to sit like on the building, just max on top of it, and everything will
+    // become shorter"; the whole card opens its levels), and at the bottom what it cost in all under "Total cost".
     if (maxed) { const all = upgradeNeeds(this.id, amounts, { ...row, from: 0, to: top });
-      return `<button type="button" class="sp-bcard building maxed" aria-label="${title}, level now" data-prep="pop|level|${key}|from"><img class="sp-bcard-pic" src="${ITEM(picture + '-fc10')}" alt=""><b class="sp-bcard-name">${title}</b>` +
-        `<span class="sp-bcard-maxed">Maxed</span>` +
+      return `<button type="button" class="sp-bcard building maxed" aria-label="${title}, level now" data-prep="pop|level|${key}|from"><span class="sp-bcard-shot"><img class="sp-bcard-pic" src="${ITEM(picture + '-fc10')}" alt=""><b>MAX</b></span><b class="sp-bcard-name">${title}</b>` +
         `<span class="sp-bcard-total"><span>Total cost</span><span class="sp-bcard-needs">${chip('form/FC', 'Fire Crystals', whole(all.crystals))}${all.refined ? chip('form/RFC', 'Refined Fire Crystals', whole(all.refined)) : ''}</span></span></button>`; }
     if (building) return `<div class="sp-bcard building${planned ? ' planned' : ''}"><img class="sp-bcard-pic" src="${ITEM(picture)}" alt=""><b class="sp-bcard-name">${title}</b>` +
       `<div class="sp-bcard-levels">${level('from', `${title}, level now`, this.levelWords(thing.levels[row.from]))}<span class="sp-arrow">→</span>${level('to', `${title}, upgrade to`, planned ? this.levelWords(thing.levels[row.to]) : '—', planned)}</div>` +
@@ -731,23 +731,23 @@ class TrainingBuff extends BuffKind {
   row(index: number, plans: Plans, outcome: RowOutcome): string {
     const row = plans.training.rows[index];
     const key = `training|${index}`;
-    // Everything picked here is picked the site's way (her, 25 Dec 18:55: "Every single thing that you can select has to
-    // have the site style"): promote or train as the site's two-way pick, a tier in the site's picker.
-    const tier = (field: 'from' | 'to', words: string, shown: number) =>
-      `<span class="sp-set-box"><button type="button" class="sp-set-pick sp-level" aria-label="${words}" data-prep="pop|tier|${key}|${field}|${words}">T${shown}</button></span>`;
-    const way = (value: 'promote' | 'train', words: string) => `<button type="button" class="tr-pick${row.kind === value ? ' on' : ''}" aria-pressed="${row.kind === value}" data-prep="plan|${key}|kind|${value}">${words}</button>`;
-    const kind = `<span class="tr-group" role="group" aria-label="Promote or train">${way('promote', 'Promote')}${way('train', 'Train')}</span>`;
-    const picks = row.kind === 'promote'
-      ? `${tier('from', 'From tier', row.from)}<span class="sp-arrow">→</span>${tier('to', 'To tier', row.to)}` +
-        `<label class="sp-box troops" title="Troops to promote"><input class="sp-box-in" inputmode="numeric" placeholder="0" aria-label="Troops to promote" data-plan="${key}|count" value="${typed(row.count)}"><i>troops</i></label>`
-      : `${tier('to', 'Tier', row.to)}` +
-        `<span class="sp-box troops left${outcome.reached ? ' reach' : ''}" title="Troops the speedups left can train"><b>${whole(outcome.reached)}</b><i>troops</i></span>`;
+    // A card as a building's is (her, 25 Dec 19:08: "nothing is okay here ... the color is wrong ... fix the selection"):
+    // everything on its middle line; promote or train as two chips, the one chosen lit the way a planned level is; a
+    // tier in the same chip as a building's level, picked in the site's picker; then the troops, what they use, the points.
+    const tier = (field: 'from' | 'to', words: string, shown: number, on = false) =>
+      `<span class="sp-set-box${on ? ' on' : ''}"><button type="button" class="sp-set-pick sp-level" aria-label="${words}" data-prep="pop|tier|${key}|${field}|${words}">T${shown}</button></span>`;
+    const way = (value: 'promote' | 'train', words: string) => `<button type="button" class="sp-way${row.kind === value ? ' on' : ''}" aria-pressed="${row.kind === value}" data-prep="plan|${key}|kind|${value}">${words}</button>`;
+    const troops = row.kind === 'promote'
+      ? `<label class="sp-box troops" title="Troops to promote"><input class="sp-box-in" inputmode="numeric" placeholder="0" aria-label="Troops to promote" data-plan="${key}|count" value="${typed(row.count)}"><i>troops</i></label>`
+      : `<span class="sp-box troops left${outcome.reached ? ' reach' : ''}" title="Troops the speedups left can train"><b>${whole(outcome.reached)}</b><i>troops</i></span>`;
     const lacking = row.kind === 'promote' && outcome.missing
-      ? `<span class="sp-soft">${whole(row.count - outcome.reached)} more need</span>${chip(this.speedup, 'Training speedups', timeText(outcome.missing.own))}` : '';
-    return `<div class="sp-row"><div class="sp-row-picks">${kind}${picks}</div>` +
-      `<div class="sp-row-info"><div class="sp-row-uses" title="What it uses">${this.uses(outcome.used)}</div><div class="sp-row-uses next">${lacking}</div></div>` +
-      `<b class="sp-row-points">+${whole(outcome.points)}</b>` +
-      `<button type="button" class="sp-row-remove" data-prep="delrow|${key}" aria-label="Remove" title="Remove">×</button></div>`;
+      ? `<span class="short">${whole(row.count - outcome.reached)} more need ${chip(this.speedup, 'Training speedups', timeText(outcome.missing.own))}</span>` : '';
+    const planned = outcome.points > 0;
+    return `<div class="sp-bcard building troop${planned ? ' planned' : ''}"><button type="button" class="sp-row-remove" data-prep="delrow|${key}" aria-label="Remove" title="Remove">×</button>` +
+      `<span class="sp-ways" role="group" aria-label="Promote or train">${way('promote', 'Promote')}${way('train', 'Train')}</span>` +
+      `<div class="sp-bcard-levels">${row.kind === 'promote' ? `${tier('from', 'From tier', row.from)}<span class="sp-arrow">→</span>${tier('to', 'To tier', row.to, true)}` : tier('to', 'Tier', row.to, true)}</div>` +
+      troops + `<div class="sp-bcard-needs">${this.uses(outcome.used)}${lacking}</div>` +
+      `<b class="sp-bcard-points">${planned ? `+${whole(outcome.points)}` : ''}</b></div>`;
   }
 }
 const BUFF_KINDS: Record<Buff, BuffKind> = { construction: new ConstructionBuff(), research: new ResearchBuff(), training: new TrainingBuff() };
@@ -1251,7 +1251,7 @@ function addPanel(): string {
     playerSearchField({ key: ADD_SEARCH, shown: null, placeholder: 'Name or in-game ID', label: 'Player', picture: true }) +
     (titles.length > 1 ? `<p class="add-label">Title</p><span class="tr-group">${titles.map(title => pick(TITLE_NAME[title], prep.adding.title === title, 'addtitle|' + title)).join('')}</span>` : '') +
     (ofTitle.length > 1 ? `<p class="add-label">Day</p><span class="tr-group">${ofTitle.map(list => pick(DAY_NAME[list.section.day], prep.adding.list === list.key, 'addlist|' + list.key)).join('')}</span>` : '') +
-    (prep.adding.list ? `<p class="add-label">Time</p><div class="sp-add-times">${free.map(spot => pick(clock(spot), prep.adding.time === spot, 'addtime|' + spot)).join('')}</div>` : '') +
+    (prep.adding.list ? `<p class="add-label">Time</p><div class="sp-add-times">${free.map(spot => `<button type="button" class="sp-add-slot${prep.adding.time === spot ? ' on' : ''}" aria-pressed="${prep.adding.time === spot}" data-prep="addtime|${spot}">${spotText(spot)}</button>`).join('')}</div>` : '') +
     (prep.adding.missing ? `<p class="add-note">${prep.adding.missing}</p>` : '') +
     `<span class="add-actions"><button type="button" class="quiet-word" data-prep="addclose"><span class="words">Cancel</span></button>` +
     `<button type="button" class="edit-button" data-prep="addsave"><span><span class="words">Add</span></span></button></span></div>`;
@@ -1600,7 +1600,7 @@ export function prepClick(target: HTMLElement): boolean {
     if (typingTimer) { window.clearTimeout(typingTimer); typingTimer = 0; saveMine(); }
     prep.account = rest[0];
     prep.opened = '';
-  } else if (what === 'addrow') { BUFF_KINDS[rest[0] as Buff].addRow(prep.mine.plans, prep.topTier); saveMineSoon(); }
+  } else if (what === 'addrow') { BUFF_KINDS[rest[0] as Buff].addRow(prep.mine.plans, source?.tier?.(myId()) || prep.topTier); saveMineSoon(); }
   else if (what === 'switch') { const key = rest[0] as 'doubleTime' | 'noState' | 'noTitle'; prep.mine.amounts[key] = prep.mine.amounts[key] ? 0 : 1; saveMineSoon(); }
   else if (what === 'delrow') { prep.mine.plans[rest[0] as Buff].rows.splice(Number(rest[1]), 1); saveMineSoon(); }
   else if (what === 'apply') {

@@ -1486,18 +1486,30 @@ button.sp-speed-note b { font-weight: 800; color: #fff; }
 .sp-bcard.building .sp-bcard-needs > span { white-space: nowrap; }
 .sp-bcard.building .sp-bcard-needs:empty, .sp-bcard.building .sp-bcard-points:empty { display: none; }
 .sp-bcard.building .sp-bcard-points { min-height: 0; }
-.sp-bcard.building.maxed .sp-bcard-pic { width: 4.5rem; height: 4.5rem; }
 .sp-bcard-total { display: flex; flex-direction: column; align-items: center; gap: 0.125rem; margin-top: 0.125rem; }
-.sp-bcard-total > span { font-size: 0.6875rem; line-height: 1.2; font-weight: 700; color: #B9C2D9; }
-.sp-bcard-maxed { font-size: 0.6875rem; line-height: 1.2; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sp-green); }
+.sp-bcard-total > span:first-child { font-size: 0.6875rem; line-height: 1.2; font-weight: 700; color: #B9C2D9; }
+/* MAX on a maxed building's picture, written as a research's level is on its picture. */
+.sp-bcard-shot { position: relative; display: flex; flex: none; }
+.sp-bcard-shot b { position: absolute; left: 0; right: 0; bottom: -0.125rem; text-align: center; font-size: 0.9375rem; line-height: 1; font-weight: 800; color: #fff; text-shadow: -1px -1px 0 #0B0E18, 1px -1px 0 #0B0E18, -1px 1px 0 #0B0E18, 1px 1px 0 #0B0E18, 0 2px 3px rgba(0, 0, 0, 0.6); }
 button.sp-bcard.building { border: none; font: inherit; color: inherit; cursor: pointer; }
 @media (hover: hover) { button.sp-bcard.building:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ours) 70%, #fff); } }
 /* The free times of a list, as the site's picks. */
-.sp-add-times { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.25rem; max-height: 9.5rem; overflow-y: auto; scrollbar-width: thin; }
-.sp-add-times .tr-pick { min-width: 0; padding: 0; font-size: 0.75rem; }
-/* A training row's picks. */
-.sp-row-picks .tr-group { flex: none; }
-.sp-row-picks .sp-set-box { height: 1.75rem; }
+.sp-add-times { display: flex; flex-direction: column; gap: 0.125rem; max-height: 11.5rem; padding: 0.25rem; border-radius: 0.625rem; background: rgba(6, 10, 22, 0.4); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); overflow-y: auto; scrollbar-width: thin; }
+.sp-add-slot { flex: none; height: 2rem; padding: 0; border: none; border-radius: 0.4375rem; background: none; font: inherit; font-size: 0.9375rem; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; color: #DCE3F2; cursor: pointer; }
+@media (hover: hover) { .sp-add-slot:hover { background: rgba(255, 255, 255, 0.08); color: #fff; } }
+.sp-add-slot.on { background: color-mix(in srgb, var(--ours) 34%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ours) 80%, #fff); color: #fff; }
+/* A training card: a building's card with promote or train on top. */
+.sp-calculator[data-buff="training"] .sp-rows, .sp-rows:has(> .sp-bcard.troop) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; align-content: start; gap: 0.625rem; }
+.sp-bcard.troop { position: relative; gap: 0.375rem; padding-top: 0.625rem; }
+.sp-bcard.troop .sp-row-remove { position: absolute; top: 0.125rem; right: 0.125rem; margin: 0; }
+.sp-ways { display: inline-flex; gap: 0.25rem; }
+.sp-way { height: 1.625rem; padding: 0 0.5rem; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 0.5rem; background: rgba(6, 10, 22, 0.4); font: inherit; font-size: 0.8125rem; font-weight: 800; color: #B9C2D9; cursor: pointer; }
+@media (hover: hover) { .sp-way:hover { color: #fff; border-color: rgba(255, 255, 255, 0.4); } }
+.sp-way.on { border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 30%, transparent); color: #fff; }
+.sp-bcard.troop .sp-box.troops { height: 1.75rem; width: 7rem; max-width: 100%; }
+.sp-bcard.troop .sp-box.troops .sp-box-in { min-width: 0; flex: 1; text-align: right; }
+.sp-bcard.troop .sp-box.troops.left { justify-content: center; }
+.sp-bcard.troop .sp-bcard-needs .short { display: inline-flex; align-items: center; gap: 0.25rem; color: #FFA8A0; }
 /* A skill's levels and "none" in rows of six, so five levels and none make one row. */
 .sp-tiers.plain.six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .sp-tiers.plain.six .sp-tier { padding-left: 0; padding-right: 0; }
@@ -1680,5 +1692,8 @@ label.sp-speedcard { cursor: text; }
 @media (max-width: 999px) {
   .sp-bcard.building, .sp-bcard.building.planned { display: flex; gap: 0.3125rem; padding: 0.625rem 0.375rem; justify-content: flex-start; }
   .sp-bcard.building .sp-bcard-pic { width: 3.75rem; height: 3.75rem; }
-  .sp-bcard.building.maxed .sp-bcard-pic { width: 5.25rem; height: 5.25rem; }
+}
+
+@media (max-width: 999px) {
+  .sp-calculator[data-buff="training"] .sp-rows, .sp-rows:has(> .sp-bcard.troop) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
 }

@@ -3902,6 +3902,9 @@ function prepSource(): PrepSource {
     applications: ofWeek('svs_prep_applications') as unknown as PrepApplicationRow[],
     confirmed: ofWeek('svs_prep_confirmed') as unknown as PrepConfirmedRow[],
     rejected: ofWeek('svs_prep_rejected') as unknown as PrepRejectedRow[],
+    // An account's own highest troop tier, as the game said it: what its training starts from (her, 25 Dec 19:08: "you
+    // already know what troop types the account has. That's the default").
+    tier: (id: string) => Math.max(0, ...Object.values(gameReads.get(id)?.troops ?? {}).map(troop => Number((troop as { tier?: number })?.tier) || 0)),
     saved: () => {
       void rereadTables('svs_prep_settings', 'svs_prep_applications', 'svs_prep_confirmed', 'svs_prep_rejected', 'player_inbox').then(() => {
         if (!(document.activeElement instanceof HTMLElement && document.activeElement.closest('.sp-forms'))) draw();
