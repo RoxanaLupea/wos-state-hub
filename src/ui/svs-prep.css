@@ -1324,6 +1324,11 @@ button.sp-node-up { font: inherit; }
 .sp-node.closed.locked .sp-node-pic img.sp-node-ring { filter: none; }
 .sp-node.closed.locked .sp-node-pic img:not(.sp-node-ring) { filter: grayscale(1) brightness(0.3); }
 .sp-node.closed .sp-node-pic .sp-node-lock { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 14); height: calc(var(--u) * 14); margin: calc(var(--u) * -7) 0 0 calc(var(--u) * -7); color: #F1F4FB; }
+.sp-tree-head { --troop: #5CC982; }
+.sp-tree.lancer .sp-tree-head { --troop: #6AAEF0; }
+.sp-tree.marksman .sp-tree-head { --troop: #F2A65A; }
+.sp-tree.center .sp-tree-head { --troop: #DCE3F2; }
+.sp-troop-mark { flex: none; width: calc(var(--u) * 15); height: calc(var(--u) * 15); background: var(--troop); -webkit-mask: var(--mask) center / contain no-repeat; mask: var(--mask) center / contain no-repeat; }
 .sp-calc-cells, .sp-calc-close, .sp-item-short, .sp-pop, .sp-dayrow, .sp-tree-tabs { display: none; }
 @media (max-width: 999px) {
   /* The page is as tall as the screen under the site's head, in lines that are each a panel like the lists': the
@@ -1476,12 +1481,12 @@ button.sp-node-up { font: inherit; }
   /* The trees side by side, one on the screen: their names in a row, the one shown lit; a tap or a swipe changes it. */
   .sp-tree-tabs { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; }
   .sp-tree-tabs .sp-tab { justify-self: center; display: inline-flex; align-items: center; gap: 0.3125rem; font-size: 0.8125rem; }
-  .sp-troop-mark { flex: none; width: 1.125rem; height: 1.125rem; background: var(--troop); -webkit-mask: var(--mask) center / contain no-repeat; mask: var(--mask) center / contain no-repeat; }
+  .sp-tree-tab .sp-troop-mark { width: 1.125rem; height: 1.125rem; }
   .sp-tree-tab.infantry, .sp-tree-tab.lancer, .sp-tree-tab.marksman { color: var(--troop); opacity: 0.6; }
-  .sp-tree-tab.infantry.on, .sp-tree-tab.lancer.on, .sp-tree-tab.marksman.on { color: var(--troop); opacity: 1; }
-  .sp-tree-tab { --troop: #24D33C; }
-  .sp-tree-tab.lancer { --troop: #69BDED; }
-  .sp-tree-tab.marksman { --troop: #FF8A51; }
+  .sp-tree-tab.infantry.on, .sp-tree-tab.lancer.on, .sp-tree-tab.marksman.on { color: var(--troop); border-bottom-color: var(--troop); opacity: 1; }
+  .sp-tree-tab { --troop: #5CC982; }
+  .sp-tree-tab.lancer { --troop: #6AAEF0; }
+  .sp-tree-tab.marksman { --troop: #F2A65A; }
   /* The tree on the screen is spread over what is left of it, its pictures a size that suits a phone; one far taller
      than the screen (the Research Center's) keeps its rows and scrolls. */
   .sp-trees { align-items: stretch; overflow: hidden; }
