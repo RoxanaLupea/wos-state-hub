@@ -3898,7 +3898,7 @@ function prepSource(): PrepSource {
     confirmed: ofWeek('svs_prep_confirmed') as unknown as PrepConfirmedRow[],
     saved: () => {
       void rereadTables('svs_prep_settings', 'svs_prep_applications', 'svs_prep_confirmed').then(() => {
-        if (!(document.activeElement instanceof HTMLElement && document.activeElement.closest('.sp-mine'))) draw();
+        if (!(document.activeElement instanceof HTMLElement && document.activeElement.closest('.sp-forms'))) draw();
       });
     }
   };
