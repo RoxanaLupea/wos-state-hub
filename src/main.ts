@@ -4052,7 +4052,8 @@ function handleClicks(event: MouseEvent): void {
   if (answerWhichAccount(target)) return;
   if (!target.closest('.availability-question [data-player-search]') && handleAvailabilityClick(target)) return;
   if (answerForClick(target)) return;
-  if (bugReportClick(target, openPageWords, () => { const on = person ? myAccountRow() : null; return (on ? barAccountOf(on).name : '') || 'Me'; }, () => draw())) { draw(); return; }
+  if (bugReportClick(target, openPageWords, () => { const on = person ? myAccountRow() : null; return { name: (on ? barAccountOf(on).name : '') || 'Me', player: on?.in_game_id ? String(on.in_game_id) : '' }; },
+    () => (rowsOf('player_inbox') ?? []) as unknown as { id: number; details: unknown }[], () => draw(), () => { void rereadTables('player_inbox').then(() => draw()); })) { draw(); return; }
   if (prepClick(target)) { draw(); return; }
   if (battleClick(target)) return;
   if (fortPlansClick(target)) return;

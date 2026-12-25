@@ -1,4 +1,4 @@
-import { sendBugReport } from '../data/bug-reports.ts';
+import { sendBugReport, setBugReportStatus, type BugReport } from '../data/bug-reports.ts';
 
 // Report a bug: a button in the top bar of every page, always in sight (her, 25 Dec 21:10: "it has to be visible. Not
 // hidden in the menu"). A pop-up with the page it was opened on and one box for what is
@@ -22,13 +22,30 @@ export function bugReportPop(): string {
     `</div></div>`;
 }
 
+// A report's status in the owner's inbox: three picks, the one it has marked.
+export const BUG_STATUSES: [string, string][] = [['new', 'New'], ['progress', 'In progress'], ['fixed', 'Fixed']];
+export function bugStatusPicks(id: number, status: string | undefined): string {
+  return `<span class="sp-bug-status">${BUG_STATUSES.map(([key, words]) =>
+    `<button type="button" class="sp-bug-pick ${key}${(status || 'new') === key ? ' on' : ''}" data-bug="status|${id}|${key}">${words}</button>`).join('')}</span>`;
+}
+
 // A press on anything of the report's: true when the page has to be drawn again. where: the page open now, in words;
-// who: the sender's name; redraw: draws the page again once the report is sent or has failed.
-export function bugReportClick(target: HTMLElement, where: () => string, who: () => string, redraw: () => void): boolean {
+// who: the sender's name and game account; reports: the reports in the owner's inbox; redraw: draws the page again
+// once something is sent, saved or has failed; reread: reads the inbox again, then draws.
+export function bugReportClick(target: HTMLElement, where: () => string, who: () => { name: string; player: string }, reports: () => { id: number; details: unknown }[],
+  redraw: () => void, reread: () => void): boolean {
   if (!listening) { listening = true;
     document.addEventListener('input', event => { const box = event.target as HTMLTextAreaElement; if (box?.dataset?.bugWords !== undefined) report.words = box.value; }); }
   const what = target.closest<HTMLElement>('[data-bug]')?.dataset.bug;
   if (!what || what === 'stay') return false;
+  if (what.startsWith('status|')) {
+    const [, id, status] = what.split('|'), row = reports().find(one => one.id === Number(id));
+    if (!row) return false;
+    const details = row.details as BugReport;
+    void setBugReportStatus(row.id, details, status).then(reread).catch(() => reread());
+    details.status = status;
+    return true;
+  }
   if (what === 'open') { report.open = true; report.state = ''; report.failed = ''; report.page = where();
     window.setTimeout(() => document.querySelector<HTMLTextAreaElement>('[data-bug-words]')?.focus(), 0); }
   else if (what === 'close') { report.open = false; if (report.state === 'sent') report.words = ''; report.state = ''; }
@@ -36,7 +53,7 @@ export function bugReportClick(target: HTMLElement, where: () => string, who: ()
     const words = report.words.trim();
     if (!words || report.state === 'sending') { document.querySelector<HTMLTextAreaElement>('[data-bug-words]')?.focus(); return false; }
     report.state = 'sending';
-    void sendBugReport({ words, page: report.page, address: location.pathname + location.hash, name: who(), screen: `${window.innerWidth} x ${window.innerHeight}` })
+    void sendBugReport({ words, page: report.page, address: location.pathname + location.hash, name: who().name, player: who().player || undefined, screen: `${window.innerWidth} x ${window.innerHeight}` })
       .then(() => { report.state = 'sent'; report.words = ''; window.setTimeout(() => { if (report.state === 'sent') { report.open = false; report.state = ''; redraw(); } }, 1600); })
       .catch((problem: unknown) => { report.state = 'failed'; report.failed = problem instanceof Error ? problem.message : String(problem); })
       .finally(redraw);

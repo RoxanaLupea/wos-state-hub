@@ -18,6 +18,7 @@ import { ADD_ICON } from './invite-row.ts';
 import { imageUrl } from './event-icon.ts';
 import { playerPictureMarkup } from './broken-picture.ts';
 import { forgetPlayerSearch, playerSearchChoice, playerSearchField } from './player-search.ts';
+import { bugStatusPicks } from './bug-report.ts';
 import { markNoticesRead, savePrepApplication, savePrepConfirmed, savePrepRejected, savePrepSettings, sendNotice, type NoticeRow, type PrepApplicationRow, type PrepConfirmedRow, type PrepRejectedRow, type PrepSettingsRow } from '../data/svs-prep.ts';
 import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, MINISTER_TRAINING, AGNES_HOURS, AGNES_RESEARCH, BUILDERS_AIDE, DOUBLE_TIME, ADVANCED_TRAINING, POINTS, STATE_SPEED, VICE_PRESIDENT, upgradeNeeds, valeriaBonus, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans, trainingGuess, type UpgradeRow,
   type Amounts, type BuffOutcome, type Outcomes, type OwnShare, type PlainAmount, type Plans, type RowOutcome, type Used } from './svs-prep-plan.ts';
@@ -1443,9 +1444,13 @@ export function inboxPop(rows: NoticeRow[], reread: () => void): string {
   if (!inboxOpen) return '';
   // A bug report (the owner's inbox): who sent it, from which page, and what they wrote.
   const report = (one: NoticeRow) => `<div class="sp-notice bug-report${one.read_at ? '' : ' new'}"><span class="sp-notice-bug">!</span><span><b>Bug report</b>` +
-    `<i>${escapeForPage(String(one.details.name ?? ''))}${one.details.page ? ' · ' + escapeForPage(one.details.page) : ''}</i>${one.details.words ? `<q>${escapeForPage(one.details.words)}</q>` : ''}</span>` +
+    `<i>${escapeForPage(String(one.details.name ?? ''))}${one.details.page ? ' · ' + escapeForPage(one.details.page) : ''}</i>${one.details.words ? `<q>${escapeForPage(one.details.words)}</q>` : ''}${bugStatusPicks(one.id, one.details.status)}</span>` +
     `<span class="sp-notice-when">${dateText(Math.floor(Date.parse(String(one.created_at)) / 86400000))}<em>${String(one.created_at).slice(11, 16)} UTC</em>${one.details.screen ? `<small>${escapeForPage(one.details.screen)}</small>` : ''}</span></div>`;
-  const card = (one: NoticeRow) => { if (one.kind === 'bug-report') return report(one); const [day, title] = String(one.details.list ?? '').split('|'), start = Date.parse(String(one.details.prep_date ?? '') + 'T00:00:00Z');
+  // The sender's own notice once their report is fixed.
+  const fixed = (one: NoticeRow) => `<div class="sp-notice bug-fixed${one.read_at ? '' : ' new'}"><span class="sp-notice-bug done">${TICK}</span><span><b>Your bug report is fixed</b>` +
+    `<i>${escapeForPage(String(one.details.page ?? ''))}</i>${one.details.words ? `<q>${escapeForPage(one.details.words)}</q>` : ''}</span>` +
+    `<span class="sp-notice-when">${dateText(Math.floor(Date.parse(String(one.created_at)) / 86400000))}</span></div>`;
+  const card = (one: NoticeRow) => { if (one.kind === 'bug-report') return report(one); if (one.kind === 'bug-fixed') return fixed(one); const [day, title] = String(one.details.list ?? '').split('|'), start = Date.parse(String(one.details.prep_date ?? '') + 'T00:00:00Z');
     const known = title === 'vp' || title === 'moe', when = Number.isFinite(start) && day in DAY_AFTER ? dateText(Math.round(start / 86400000) + DAY_AFTER[day]) : '';
     return `<div class="sp-notice ${one.kind}${one.read_at ? '' : ' new'}">${known ? `<img src="${ITEM(TITLE_PICTURE[title as Title])}" alt="">` : '<span></span>'}<span><b>${NOTICE_WORDS[one.kind] ?? one.kind}</b>` +
       `<i>${known ? TITLE_NAME[title as Title] : ''}</i>${one.details.words ? `<q>${escapeForPage(one.details.words)}</q>` : ''}</span><span class="sp-notice-when">${when}<em>${one.details.spot === undefined ? '' : spotText(one.details.spot)}</em>` +
