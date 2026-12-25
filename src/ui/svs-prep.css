@@ -1245,10 +1245,17 @@
   .sp-tree.exalted .sp-node-pic.tile { box-shadow: inset 0 0 0 calc(var(--u) * 2) var(--line); }
   button.sp-node-up { font: inherit; }
   .sp-node-up[data-prep] span { font-size: calc(var(--u) * 11); }
-  .sp-tree-back { position: absolute; left: 0; top: 0; height: 100%; padding: 0 calc(var(--u) * 6); border: none; border-radius: calc(var(--u) * 4); background: #1E263E; font: inherit; font-size: calc(var(--u) * 12); font-weight: 700; letter-spacing: 0; text-transform: none; color: #DCE3F2; cursor: pointer; }
-  @media (hover: hover) { .sp-tree-back:hover { color: #fff; } }
+  .sp-node-pic.tile { overflow: hidden; }
+  .sp-tree-rowhead { --troop: #24D33C; position: absolute; left: 0; display: flex; align-items: center; gap: calc(var(--u) * 6); transform: translateY(-50%); font-size: calc(var(--u) * 13); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--troop); }
+  .sp-tree-rowhead.lancer { --troop: #69BDED; }
+  .sp-tree-rowhead.marksman { --troop: #FF8A51; }
+  .sp-tree-rowhead .sp-diamond { width: calc(var(--u) * 22); height: calc(var(--u) * 22); }
   /* The troops to swap between, next to the kinds. */
-  .sp-troops { gap: 0.875rem; }
+  .sp-groups { gap: 0.75rem; }
+  .sp-groups .sp-tabs { gap: 1rem; flex: none; }
+  .sp-groups .sp-tab { white-space: nowrap; }
+  .sp-groups .sp-troops { gap: 0.625rem; }
+  .sp-groups .sp-troop { gap: 0.25rem; }
   .sp-troop { --troop: #24D33C; }
   .sp-troop.lancer { --troop: #69BDED; }
   .sp-troop.marksman { --troop: #FF8A51; }
