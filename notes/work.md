@@ -5,6 +5,14 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 
 ## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:15 on her word; nothing live; git ls-remote origin preview for the commit)
 
+21:58 she could not keep up with the questions ("I can't follow, I don't even know what you are asking"). PARKED, do not
+raise again until she does: the phone list one-line mock-up; Exalted pieces staying on show while one is planned; troop
+cost on Training; a notice when a rejected player is added back; the phone's skill tiles for three lists (her idea,
+21:55; the open point was the full-width speed line); hiding the page until the buffs are set; the "set your buffs"
+notice. Pushed 22:05 (80ab0523, preview): Apply and Add player are the site's own button with its plus (SPOT_PLUS, its
+colours defined once on the page), both on an opened free spot; "+1" is a small dim mark. What she needs now: look at
+the preview and say release, or say what is wrong. One thing at a time.
+
 Pushed 21:50-22:00 (d8f64f02, preview), her 21:33-21:43: a skill's name and bonus are a pair centred beside its picture
 (switch or level top right); three lists: Research and Training skills on the four columns; the phone top bar stays on
 one row with the bug button and a long name; the stockpile folded is one line, each amount short beside its small
