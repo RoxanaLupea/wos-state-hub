@@ -51,7 +51,7 @@ interface Applicant { id: string; name: string; tag: string; amounts: Amounts; p
 // Who holds a spot.
 interface Holder { id: string; name: string; tag: string }
 // What an account is estimated to make on a day: points; Training not calculated has only its days of speedups.
-interface Estimate { points: number; days: number }
+interface Estimate { points: number; days: number; rough?: boolean }
 
 const whole = (value: number) => Math.round(value).toLocaleString('en-US');
 // Speedups as time: days and hours, or hours and minutes under a day.
@@ -854,8 +854,9 @@ class Section {
   get titles(): Title[] { return this.has('training') ? (prep.vpTraining ? ['moe', 'vp'] : ['moe']) : ['vp']; }
   // What an account is estimated to make on this day with a title: its buffs' points together (her, 24 Dec 06:55: "we add
   // up those points for Monday"), and the days of a Training not calculated.
-  estimate(one: { amounts: Amounts; plans: Plans }, title: Title = this.titles[0]): Estimate {
-    const all = outcomes(one.amounts, one.plans, TITLE_TRAINING[title]);
+  // The day's number for one account and one set of plans; exact when every buff of the day is calculated.
+  private dayPoints(one: { amounts: Amounts; plans: Plans }, plans: Plans, title: Title): { points: number; days: number; exact: boolean } {
+    const all = outcomes(one.amounts, plans, TITLE_TRAINING[title]);
     const sum = this.buffs.reduce((so, buff) => ({ points: so.points + all[buff.id].points, days: so.days + all[buff.id].days }), { points: 0, days: 0 });
     // Training not calculated: its days of speedups as troops of the account's tier (the highest the site knows for it; the
     // eleventh while it knows none), at his training speed, the day's and the title's.
@@ -866,9 +867,23 @@ class Section {
       sum.days = 0;
     }
     // Refined works on buildings and on research. Neither calculated and on different days: each day counts it, the most
-    // he could bring to that day (25 Dec 04:07); Construction's own estimate already holds it.
+    // he could bring to that day (25 Dec 04:07); Construction's own estimate took it from Research's.
     const refinedOnly = !all.construction.calculated && !all.research.calculated && this.has('research') && !this.has('construction');
-    return refinedOnly ? { points: sum.points + all.construction.points - one.amounts.fireCrystals * POINTS.crystals, days: sum.days } : sum;
+    if (refinedOnly) sum.points += Math.round(one.amounts.refined * POINTS.refined * valeriaBonus(one.amounts));
+    return { ...sum, exact: this.buffs.every(buff => all[buff.id].calculated) };
+  }
+  // What an account is estimated to make on this day with a title: its buffs' points together (her, 24 Dec 06:55: "we add
+  // up those points for Monday"), and the days of a Training not calculated. Nothing planned: the rough estimate from
+  // the stockpile. Planned: the plan's exact points. Planned only in part, its points under seven tenths of what the
+  // stockpile alone would estimate: the stockpile's estimate, so that the best is found by what an account can bring and
+  // not by how much of it he bothered to plan (her, 26 Dec 01:01: "if the difference between the stockpile and the planned
+  // thing is big, compare stockpiles"; 01:16: "Even like 70%"). A number that is not exact is marked rough.
+  estimate(one: { amounts: Amounts; plans: Plans }, title: Title = this.titles[0]): Estimate {
+    const planned = this.dayPoints(one, one.plans, title);
+    const stock = this.dayPoints(one, unplanned(one.plans), title);
+    const partial = planned.points < PARTIAL_PLAN * stock.points;
+    const used = partial ? stock : planned;
+    return { points: used.points, days: used.days, rough: partial || !planned.exact };
   }
   // A list's key, as saved: the day and the title.
   listKey(title: Title): string { return this.day + '|' + title; }
@@ -877,7 +892,12 @@ class Section {
   dayNumber(prepStart: number): number { return prepStart + DAY_OFFSET[this.day]; }
 }
 // An estimate in a list: the points, short; days when there are no points to tell.
-const estimateText = (one: Estimate) => one.days && !one.points ? daysText(one.days) : shortPoints(one.points);
+const estimateText = (one: Estimate) => (one.rough ? '≈ ' : '') + (one.days && !one.points ? daysText(one.days) : shortPoints(one.points));
+// A plan counts as partial under this share of what the stockpile alone would estimate (her, 26 Dec 01:16).
+const PARTIAL_PLAN = 0.7;
+// The same levels with nothing planned on them: what the stockpile alone would estimate.
+const unplanned = (plans: Plans): Plans => ({ construction: { ...plans.construction, rows: plans.construction.rows.map(row => ({ ...row, to: row.from })) },
+  research: { ...plans.research, rows: plans.research.rows.map(row => ({ ...row, to: row.from })) }, training: { ...plans.training, rows: [] } });
 // The best first: by points, then by days.
 const byEstimate = (x: Estimate, y: Estimate) => y.points - x.points || y.days - x.days;
 
@@ -1281,7 +1301,7 @@ function applicationLine(section: Section, one: Applicant | Holder, estimate: st
   const details = planned.length ? `<button type="button" class="sp-btn sp-details-open" data-prep="pop|details|${one.id}|${planned[0].id}|${section.buffs.map(buff => buff.id).join(',')}">Details</button>` : '';
   return `<div class="sp-application${extra.confirmed ? ' confirmed' : ''}${extra.rejected ? ' rejected' : ''}${one.id === myId() ? ' me' : ''}">` +
     `<span class="sp-app-name">${face.picture}<b>${escapeForPage(face.name)}</b><small>${escapeForPage(face.tag)}</small>${extra.best ? '<em class="sp-best">Best</em>' : ''}</span>` +
-    `<span class="sp-points"><b${one.id === myId() ? ` data-live="list-${extra.listKey}"` : ''}>${estimate || '—'}</b><small>estimate</small></span>${confirm}` +
+    `<span class="sp-points"><b${one.id === myId() ? ` data-live="list-${extra.listKey}"` : ''}>${estimate || '—'}</b><small>${estimate && !estimate.startsWith('≈') ? 'points' : 'estimate'}</small></span>${confirm}` +
     `<span class="sp-has">${'amounts' in one ? hasLine(section, one.amounts) : ''}</span>` +
     // The player's own comment is pressed to change it, or to add one (her, 25 Dec 21:06: "tapping or clicking on the
     // comment will let us edit it"); the day's comment is kept under the day's first buff.
