@@ -1149,7 +1149,7 @@ function calculatorCard(all: Outcomes): string {
   // On a phone the calculator is a line on the page that opens over it, as tall as the screen (her, 25 Dec 16:47: "for the
   // phone, the calculator should open a ... pop-up"). There its line on the page is the three buffs, each with the points
   // planned for it, and a tap on one opens the calculator on it; the cells and the way back show only there.
-  return `<div class="sp-calculator${prep.calcOpen ? ' open' : ''}" data-buff="${prep.calculator}"><div class="sp-calc-head"><span class="sp-calc-title" data-prep="calc|open">${CALCULATOR}<b><span class="sp-calc-go">Go to calculator</span><span class="sp-calc-name">Calculator</span></b></span><span class="sp-estimate sp-calc-total"><b>${estimate.value}</b><span>${estimate.words}</span></span>` +
+  return `<div class="sp-calculator${prep.calcOpen ? ' open' : ''}" data-buff="${prep.calculator}"><div class="sp-calc-head" data-prep="calc|open"><span class="sp-calc-title">${CALCULATOR}<b><span class="sp-calc-go">Go to calculator</span><span class="sp-calc-name">Calculator</span></b></span><span class="sp-estimate sp-calc-total"><b>${estimate.value}</b><span>${estimate.words}</span></span>` +
     `<span class="sp-calc-cells">${BUFF_ORDER.map(id => `<button type="button" class="sp-calc-cell" data-prep="calctab|${id}"><span>${BUFF_KINDS[id].name}</span><b>${all[id].calculated ? '' : '≈ '}${shortPoints(all[id].points)}</b></button>`).join('')}</span><button type="button" class="sp-calc-close" data-prep="calc|close" aria-label="Close the calculator">${CLOSE_MARK}</button>` +
     `<div class="sp-tabs" role="tablist">${tabs}</div></div>` +
     kind.calculator(prep.mine.plans, all, prep.mine.amounts) + `</div>`;
@@ -1692,7 +1692,7 @@ export function prepClick(target: HTMLElement): boolean {
   else if (what === 'card') prep.phoneCard = rest[0];
 
   else if (what === 'calctab') { prep.calculator = rest[0] as Buff; if (button.classList.contains('sp-calc-cell')) prep.calcOpen = true; }
-  else if (what === 'calc') prep.calcOpen = rest[0] === 'open';
+  else if (what === 'calc') prep.calcOpen = rest[0] === 'open' && (button.classList.contains('sp-calc-close') || typeof matchMedia !== 'function' || matchMedia('(max-width: 999px)').matches);
   else if (what === 'ann') prep.annOpen = !prep.annOpen;
   else if (what === 'fold') { const part = rest[0] === 'stock' ? 'stock' : 'buffs'; prep.fold[part] = !prep.fold[part]; }
   else if (what === 'treeat') prep.treeAt = Number(rest[0]);

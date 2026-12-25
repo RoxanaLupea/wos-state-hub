@@ -1820,16 +1820,17 @@ label.sp-speedcard { cursor: text; }
   .sp-page .sp-stock.folded .sp-item > :not(img):not(.sp-item-short) { display: none; }
   .sp-page .sp-stock.folded .sp-item-short { display: block; font-size: 0.875rem; line-height: 1.25rem; font-weight: 800; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
 }
-/* On a phone the calculator's line on the page has one button, "Go to calculator", in the site's button look, where
-   its name stood; the three buffs beside it stay plain (her, 25 Dec 21:40: "It has to be go to calculator or
-   something, because I cannot even tell that I can tap on it"; 21:42: no panels inside the panel, no arrows). */
+/* On a phone the calculator's line on the page is itself the button: the whole line in the look of the site's chosen
+   buttons, reading "Go to calculator", with nothing boxed inside it and no arrows (her, 25 Dec 21:40: "It has to be go
+   to calculator or something, because I cannot even tell that I can tap on it"; 21:42-21:43: no panel inside the
+   panel, no arrows). A tap anywhere on it opens the calculator. */
 @media (max-width: 999px) {
+  .sp-calculator:not(.open) { border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 30%, transparent); cursor: pointer; }
+  .sp-calculator:not(.open):active { background: color-mix(in srgb, var(--ours) 42%, transparent); }
   .sp-calculator:not(.open) .sp-calc-go { display: inline; }
   .sp-calculator:not(.open) .sp-calc-name { display: none; }
-  .sp-calculator:not(.open) .sp-calc-title { width: auto; flex: none; flex-direction: row; align-items: center; gap: 0.375rem; margin: 0.125rem 0 0.125rem 0.375rem; padding: 0 0.625rem 0 0.375rem;
-    border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 0.625rem; background: rgba(255, 255, 255, 0.08); cursor: pointer; }
+  .sp-calculator:not(.open) .sp-calc-title { width: auto; flex: none; flex-direction: row; align-items: center; gap: 0.375rem; padding: 0 0.25rem 0 0.5rem; }
   .sp-calculator:not(.open) .sp-calc-title b { width: 4.25rem; font-size: 0.8125rem; line-height: 0.9375rem; font-weight: 800; color: #fff; text-align: left; white-space: normal; }
-  .sp-calculator:not(.open) .sp-calc-title:active { background: rgba(255, 255, 255, 0.16); }
 }
 @media (max-width: 379px) { .sp-calculator:not(.open) .sp-calc-cell span { font-size: 0.625rem; } .sp-calculator:not(.open) .sp-calc-title b { width: 3.875rem; font-size: 0.75rem; } }
 /* A list's spots fill it exactly, from right under its head to its foot: no room over the first spot or under the
