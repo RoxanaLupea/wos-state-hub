@@ -1199,8 +1199,8 @@
      wider screen it is bigger and taller. */
   .sp-trees { flex: 1; min-height: 0; display: flex; align-items: flex-start; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; }
   .sp-tree-slot { flex: 1; min-width: 0; display: flex; justify-content: center; container-type: inline-size; }
-  .sp-tree { --troop: #24D33C; --u: min(100cqw / 260, 1.4px); position: relative; flex: none; width: calc(var(--u) * 260); height: calc(var(--u) * var(--h)); }
-  .sp-tree.center { --troop: #DCE3F2; --line: #6F7C9B; }
+  .sp-tree { --troop: #24D33C; --u: min(100cqw / var(--w), var(--big, 1.4) * 1px); position: relative; flex: none; width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); }
+  .sp-tree.center { --troop: #DCE3F2; --line: var(--frame); }
   .sp-tree.exalted { --line: #F5BD54; }
   .sp-tree.lancer { --troop: #69BDED; }
   .sp-tree.marksman { --troop: #FF8A51; }
@@ -1239,6 +1239,23 @@
   .sp-node-gives .needs { max-width: calc(var(--u) * 62); overflow: hidden; text-overflow: ellipsis; color: #FFC56B; font-weight: 700; }
   /* Not open yet: the picture dark, without colour. */
   .sp-node.locked .sp-node-pic img { filter: grayscale(0.85) brightness(0.5); }
+  /* A picture with no frame of its own gets one; the lines of a tree of such pictures take its colour. */
+  .sp-tree { --frame: #5C6B8F; }
+  .sp-node-pic.tile { border: none; padding: 0; font: inherit; border-radius: 16%; background: #141B2E; box-shadow: inset 0 0 0 calc(var(--u) * 2) var(--frame); }
+  .sp-tree.exalted .sp-node-pic.tile { box-shadow: inset 0 0 0 calc(var(--u) * 2) var(--line); }
+  button.sp-node-up { font: inherit; }
+  .sp-node-up[data-prep] span { font-size: calc(var(--u) * 11); }
+  .sp-tree-back { position: absolute; left: 0; top: 0; height: 100%; padding: 0 calc(var(--u) * 6); border: none; border-radius: calc(var(--u) * 4); background: #1E263E; font: inherit; font-size: calc(var(--u) * 12); font-weight: 700; letter-spacing: 0; text-transform: none; color: #DCE3F2; cursor: pointer; }
+  @media (hover: hover) { .sp-tree-back:hover { color: #fff; } }
+  /* The troops to swap between, next to the kinds. */
+  .sp-troops { gap: 0.875rem; }
+  .sp-troop { --troop: #24D33C; }
+  .sp-troop.lancer { --troop: #69BDED; }
+  .sp-troop.marksman { --troop: #FF8A51; }
+  .sp-troop .sp-diamond { width: 1.25rem; height: 1.25rem; }
+  .sp-troop:not(.on) .sp-diamond { opacity: 0.75; }
+  .sp-page.lists-three .sp-troops { gap: 0.625rem; }
+  .sp-page.lists-three .sp-troop:not(.on) .sp-troop-name { display: none; }
   .sp-node.locked .sp-node-pic b { color: #C3CADB; }
   .sp-node-up:focus-within, .sp-node-pic:focus-within { outline: 2px solid #fff; outline-offset: 1px; }
   /* The settings apart from what is planned under them (her, 15:30: "we are not separating at all the cards for the
