@@ -15,13 +15,27 @@ export type BuffId = 'construction' | 'research' | 'training';
 export const BUFF_ORDER: BuffId[] = ['construction', 'research', 'training'];
 
 // Points of an item on the preparation days: a minute of speedups, a Fire Crystal, a Refined one, a Shard.
-const POINTS = { minute: 30, crystals: 2000, refined: 30000, shards: 1000 };
+export const POINTS = { minute: 30, crystals: 2000, refined: 30000, shards: 1000 };
 export const DAY_SECONDS = 86400;
 // What the day gives everyone (the President's skill), added to the player's own speed with the title's buff.
-const STATE_SPEED: Record<BuffId, number> = { construction: 0.1, research: 0.1, training: 0.3 };
+export const STATE_SPEED: Record<BuffId, number> = { construction: 0.1, research: 0.1, training: 0.3 };
 // The Vice President's buff on Construction and Research; Training's title is given by the list (Minister of Education
 // 50%, Vice President 10%).
-const VICE_PRESIDENT = 0.1;
+export const VICE_PRESIDENT = 0.1;
+// What changes a construction's time and the preparation's points, as the game's own panels say (her screenshots, 25 Dec
+// 05:27; data/captures/svs-prep-buffs.md). By level, from the first:
+// Zinman's Bastionist, building speed; the pet's Builder's Aide, construction speed; the expert Agnes's Project Management,
+// hours off every new build and research speed; the expert Valeria's Well Prepared, 2% of the points a level.
+export const ZINMAN_SPEED = [3, 6, 9, 12, 15];
+export const BUILDERS_AIDE = [5, 7, 9, 12, 15];
+export const AGNES_HOURS = [2, 3, 4, 6, 8];
+export const AGNES_RESEARCH = [1, 2, 3, 4, 5];
+// Double Time, the chief order: "Accelerates building constructions/upgrades started within the next 5 minutes by 20%".
+// Taken as a fifth less time, after the speed (guide: WOS Nerds' construction calculator, raw / (1 + speed) * (1 - 0.2)).
+export const DOUBLE_TIME = 0.2;
+// The most Valeria's first skill adds to the points of the preparation (the same calculator: 2% a level, ten levels).
+export const VALERIA_MOST = 20;
+export const valeriaBonus = (amounts: { valeria: number }) => 1 + Math.min(VALERIA_MOST, Math.max(0, amounts.valeria || 0)) / 100;
 export const MINISTER_TRAINING = 0.5;
 
 // What an account has, and its own speeds (used by the calculator only). The general speedups and the Refined can be typed
@@ -30,13 +44,14 @@ export const MINISTER_TRAINING = 0.5;
 // null until typed, and until then the card has what the cards before it left.
 export interface Amounts { constructionDays: number; researchDays: number; trainingDays: number; generalDays: number;
   fireCrystals: number; refined: number; shards: number; constructionSpeed: number; researchSpeed: number; trainingSpeed: number;
+  zinman: number; buildersAide: number; doubleTime: number; agnes: number; valeria: number; noState: number; noTitle: number;
   researchGeneralDays: number | null; trainingGeneralDays: number | null; researchRefined: number | null }
 // The amounts typed on a later card in place of what was left.
 export type OwnShare = 'researchGeneralDays' | 'trainingGeneralDays' | 'researchRefined';
 export type PlainAmount = Exclude<keyof Amounts, OwnShare>;
 const OWN_SHARES: OwnShare[] = ['researchGeneralDays', 'trainingGeneralDays', 'researchRefined'];
 export const BLANK_AMOUNTS: Amounts = { constructionDays: 0, researchDays: 0, trainingDays: 0, generalDays: 0, fireCrystals: 0, refined: 0, shards: 0,
-  constructionSpeed: 0, researchSpeed: 0, trainingSpeed: 0, researchGeneralDays: null, trainingGeneralDays: null, researchRefined: null };
+  constructionSpeed: 0, researchSpeed: 0, trainingSpeed: 0, zinman: 0, buildersAide: 0, doubleTime: 0, agnes: 0, valeria: 0, noState: 0, noTitle: 0, researchGeneralDays: null, trainingGeneralDays: null, researchRefined: null };
 
 // A row of a calculator. An upgrade: what, the level it starts from, the level it stops at (-1: as far as it goes).
 // Troops: promoted from a tier to another, so many of them; or trained, of a tier, as many as the speedups left allow.
@@ -105,15 +120,20 @@ abstract class Work<Row> {
   constructor(readonly id: BuffId, private readonly ownDays: PlainAmount, private readonly ownSpeed: PlainAmount) {}
   outcome(stock: Stock, amounts: Amounts, plan: BuffPlan<Row>, title: number): BuffOutcome {
     stock.own = amounts[this.ownDays] * DAY_SECONDS;
-    const outcome: BuffOutcome = { calculated: plan.rows.length > 0, points: 0, days: 0, rows: [], generalLeft: stock.general, refinedLeft: stock.refined };
+    const outcome: BuffOutcome = { calculated: this.planned(plan), points: 0, days: 0, rows: [], generalLeft: stock.general, refinedLeft: stock.refined };
     if (outcome.calculated) {
-      const speed = 1 + amounts[this.ownSpeed] / 100 + STATE_SPEED[this.id] + title;
-      for (const row of plan.rows) { const one = this.row(stock, row, speed); outcome.rows.push(one); outcome.points += one.points; }
+      const speed = speedOf(this.id, amounts, title);
+      for (const row of plan.rows) { const one = this.row(stock, row, speed, agnesOff(this.id, amounts)); outcome.rows.push(one); outcome.points += one.points; }
     } else this.notCalculated(stock, outcome);
-    outcome.points = Math.round(outcome.points);
+    // Valeria's first skill adds its percent to every point of the preparation.
+    const bonus = 1 + Math.min(VALERIA_MOST, amounts.valeria) / 100;
+    outcome.rows.forEach(row => { row.points = Math.round(row.points * bonus); });
+    outcome.points = Math.round(outcome.points * bonus);
     return outcome;
   }
-  protected abstract row(stock: Stock, row: Row, speed: number): RowOutcome;
+  // Calculated: the plan has something in it.
+  protected planned(plan: BuffPlan<Row>): boolean { return plan.rows.length > 0; }
+  protected abstract row(stock: Stock, row: Row, speed: number, off: number): RowOutcome;
   protected abstract notCalculated(stock: Stock, outcome: BuffOutcome): void;
   // Takes seconds of speedups, the buff's own first, then the general ones; says how many there were.
   protected take(stock: Stock, used: Used, wanted: number): number {
@@ -128,14 +148,16 @@ abstract class Work<Row> {
 // step can use them, and a step started but not finished stops the row.
 class UpgradeWork extends Work<UpgradeRow> {
   constructor(id: 'construction' | 'research', ownDays: PlainAmount, ownSpeed: PlainAmount, private readonly item: 'crystals' | 'shards') { super(id, ownDays, ownSpeed); }
-  protected row(stock: Stock, row: UpgradeRow, speed: number): RowOutcome {
+  // A building keeps its row while nothing is planned for it (its level now, to the same level): that is no calculation.
+  protected override planned(plan: BuffPlan<UpgradeRow>): boolean { return plan.rows.some(row => row.to < 0 || row.to > row.from); }
+  protected row(stock: Stock, row: UpgradeRow, speed: number, off: number): RowOutcome {
     const thing = UPGRADES[this.id as 'construction' | 'research'][row.what];
     const one: RowOutcome = { reached: row.from, points: 0, used: nothing(), missing: null };
     if (!thing) return one;
     const last = row.to < 0 ? thing.levels.length - 1 : Math.min(row.to, thing.levels.length - 1);
     for (let level = row.from + 1; level <= last; level++) {
       const step = thing.stepTo(level);
-      const seconds = step.seconds / speed;
+      const seconds = Math.max(0, step.seconds / speed - off);
       if (stock.crystals < step.crystals || stock.refined < step.refined || stock.shards < step.shards) {
         one.missing = { crystals: Math.max(0, step.crystals - stock.crystals), refined: Math.max(0, step.refined - stock.refined),
           shards: Math.max(0, step.shards - stock.shards), own: Math.max(0, seconds - stock.own - stock.general), general: 0 };
@@ -211,6 +233,62 @@ export function outcomes(amounts: Amounts, plans: Plans, trainingTitle: number =
   }
   for (const buff of BUFF_ORDER) if (buff !== 'training' && told[buff] !== undefined) (worked[buff] as BuffOutcome).generalLeft = told[buff] as number;
   return worked as Outcomes;
+}
+
+// Training not calculated, guessed in points from its days of speedups (her, 25 Dec 03:31: the estimate is points, with the
+// sign for about; 04:33: "we know their troop tier ... we're gonna estimate points"): troops of the account's tier trained
+// with all those days, at his own training speed, the day's and the title's.
+export function trainingGuess(days: number, tier: number, title: number = MINISTER_TRAINING, ownSpeed = 0): number {
+  const troop = TROOPS[tier];
+  return troop ? Math.floor(days * DAY_SECONDS * (1 + ownSpeed / 100 + STATE_SPEED.training + title) / troop.seconds) * troop.points : 0;
+}
+
+// The speed a buff's time is divided by: the account's own, the state's buff that day, the title's; Construction has the
+// pet's Builder's Aide too, and Double Time, which takes a fifth off the time after all of them (so the speed counts for
+// a quarter more).
+export function speedOf(id: BuffId, amounts: Amounts, title: number): number {
+  const own = id === 'construction' ? amounts.constructionSpeed : id === 'research' ? amounts.researchSpeed : amounts.trainingSpeed;
+  const agnes = Math.max(0, Math.min(5, Math.round(amounts.agnes)));
+  // The state's buff and the title count unless the account turns them off (her, 25 Dec 05:36: on by default).
+  const speed = 1 + own / 100 + (amounts.noState ? 0 : STATE_SPEED[id]) + (amounts.noTitle ? 0 : title) + (id === 'construction' ? (amounts.zinman + amounts.buildersAide) / 100 : 0) +
+    (id === 'research' && agnes ? AGNES_RESEARCH[agnes - 1] / 100 : 0);
+  return id === 'construction' && amounts.doubleTime ? speed / (1 - DOUBLE_TIME) : speed;
+}
+// The seconds Agnes takes off every new build (each step of a building is one), after its speed.
+export const agnesOff = (id: BuffId, amounts: Amounts): number => { const level = Math.max(0, Math.min(5, Math.round(amounts.agnes)));
+  return id === 'construction' && level ? AGNES_HOURS[level - 1] * 3600 : 0; };
+
+// What an upgrade planned from a level to another needs in full, whatever the account has: its items and its time at the
+// speed its buff's calculations use.
+export function upgradeNeeds(id: 'construction' | 'research', amounts: Amounts, row: UpgradeRow): { crystals: number; refined: number; shards: number; seconds: number } {
+  const speed = speedOf(id, amounts, VICE_PRESIDENT);
+  const sum = { crystals: 0, refined: 0, shards: 0, seconds: 0 };
+  const thing = UPGRADES[id][row.what];
+  if (!thing) return sum;
+  for (let level = row.from + 1; level <= Math.min(row.to, thing.levels.length - 1); level++) {
+    const step = thing.stepTo(level);
+    sum.crystals += step.crystals; sum.refined += step.refined; sum.shards += step.shards; sum.seconds += Math.max(0, step.seconds / speed - agnesOff(id, amounts));
+  }
+  return sum;
+}
+
+// How far a building's target can go with what the stockpile has left once the other buildings' plans are taken out, and
+// what its next step after that is missing (her, 25 Dec 05:07: "when they run out of materials, I need them to be able to
+// select only the level where they have enough").
+export function buildingReach(amounts: Amounts, rows: UpgradeRow[], index: number): { level: number; missing: { crystals: number; refined: number; seconds: number } | null } {
+  const speed = speedOf('construction', amounts, VICE_PRESIDENT);
+  const left = { crystals: amounts.fireCrystals, refined: amounts.refined, seconds: (amounts.constructionDays + amounts.generalDays) * DAY_SECONDS };
+  rows.forEach((row, at) => { if (at !== index) { const needs = upgradeNeeds('construction', amounts, row); left.crystals -= needs.crystals; left.refined -= needs.refined; left.seconds -= needs.seconds; } });
+  const row = rows[index], thing = UPGRADES.construction[row.what];
+  let level = row.from;
+  for (let next = row.from + 1; next < thing.levels.length; next++) {
+    const step = thing.stepTo(next), seconds = Math.max(0, step.seconds / speed - agnesOff('construction', amounts));
+    if (left.crystals < step.crystals || left.refined < step.refined || left.seconds < seconds - 1)
+      return { level, missing: { crystals: Math.max(0, step.crystals - left.crystals), refined: Math.max(0, step.refined - left.refined), seconds: Math.max(0, seconds - left.seconds) } };
+    left.crystals -= step.crystals; left.refined -= step.refined; left.seconds -= seconds;
+    level = next;
+  }
+  return { level, missing: null };
 }
 
 // A calculator's first rows when it is opened: one upgrade; for Training the promotion to the top tier and its training.

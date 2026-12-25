@@ -17,7 +17,7 @@ import { imageUrl } from './event-icon.ts';
 import { playerPictureMarkup } from './broken-picture.ts';
 import { forgetPlayerSearch, playerSearchChoice, playerSearchField } from './player-search.ts';
 import { savePrepApplication, savePrepConfirmed, savePrepSettings, type PrepApplicationRow, type PrepConfirmedRow, type PrepSettingsRow } from '../data/svs-prep.ts';
-import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans,
+import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, MINISTER_TRAINING, AGNES_HOURS, AGNES_RESEARCH, BUILDERS_AIDE, DOUBLE_TIME, POINTS, STATE_SPEED, VICE_PRESIDENT, buildingReach, upgradeNeeds, valeriaBonus, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans, trainingGuess,
   type Amounts, type BuffOutcome, type Outcomes, type OwnShare, type PlainAmount, type Plans, type RowOutcome, type Used } from './svs-prep-plan.ts';
 
 const ITEM = (name: string) => imageUrl(name.includes('/') ? name : 'items/' + name);
@@ -60,6 +60,9 @@ function timeText(seconds: number): string {
 }
 const daysText = (days: number) => `${Math.round(days * 10) / 10} days`;
 const CALCULATOR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>';
+const PENCIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
+const BUILDING_ORDER = ['Furnace', 'Embassy', 'Command Center', 'Infirmary', 'Infantry Camp', 'Lancer Camp', 'Marksman Camp', 'War Academy'];
+const SPEED_ICON = '<svg class="sp-setting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><path d="M4 19h16"/></svg>';
 const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
 // A number as it is shown in a box: with its thousands, nothing for zero.
@@ -98,38 +101,99 @@ abstract class BuffKind {
   // A row of its calculator, and a new one.
   abstract row(index: number, plans: Plans, outcome: RowOutcome): string;
   abstract addRow(plans: Plans, topTier: number): void;
+  abstract readonly emptyWords: string;
   get speedKey(): PlainAmount { return (this.id + 'Speed') as PlainAmount; }
   get speedup(): string { return 'speedup-' + this.id; }
-  estimate(outcome: BuffOutcome): { words: string; value: string } { return { words: 'Estimated points', value: whole(outcome.points) }; }
+  // The buff's points: exact for what the calculator was given; about, with its sign in front, from the amounts alone (her,
+  // 25 Dec 03:31: "Do you know the sign, the mathematical sign for approximate? Why can't that be in front of the number").
+  estimate(outcome: BuffOutcome): { words: string; value: string } { return { words: 'points', value: (outcome.calculated ? '' : '≈ ') + whole(outcome.points) }; }
   // What a row used, and what its next step still needs.
   protected items(used: Used): string {
     return (used.crystals ? chip('form/FC', 'Fire Crystals', whole(used.crystals)) : '') + (used.refined ? chip('form/RFC', 'Refined Fire Crystals', whole(used.refined)) : '') +
       (used.shards ? chip('form/FCS', 'Fire Crystal Shards', whole(used.shards)) : '') + (used.own >= 30 ? chip(this.speedup, this.name + ' speedups', timeText(used.own)) : '') +
       (used.general >= 30 ? chip('speedup-general', 'General speedups', timeText(used.general)) : '');
   }
-  protected uses(used: Used): string { const items = this.items(used); return items ? `<span class="sp-soft">Uses</span>${items}` : ''; }
+  protected uses(used: Used): string { const items = this.items(used); return items; }
   // The card: only what the player has for this buff and his comment (her, 25 Dec 03:15: "cards for construction, research,
   // and training, only to put data in"); its estimate at the right of its name, in the size of the name.
   card(a: Amounts, all: Outcomes, comment: string, shown: string, order: number): string {
     const outcome = all[this.id];
     const estimate = this.estimate(outcome);
     return `<div class="sp-card glass sp-mine sp-buff${shown}" data-buff="${this.id}" style="order:${order}">` +
-      `<div class="sp-buff-head"><b class="sp-buff-name">${this.name}</b><span class="sp-estimate"><span>${estimate.words}</span><b data-live="estimate-${this.id}">${estimate.value}</b></span></div>` +
+      `<div class="sp-buff-head"><span class="sp-buff-pic" style="background-image:url(${ITEM(this.speedup)})"></span><b class="sp-buff-name">${this.name}</b><button type="button" class="sp-note" data-prep="note|${this.id}" aria-label="${this.name} comment" title="Comment">${PENCIL}</button><span class="sp-estimate"><b data-live="estimate-${this.id}">${estimate.value}</b><span>${estimate.words}</span></span></div>` +
       `<div class="sp-have">${this.have(a, outcome)}</div>` +
-      `<input class="sp-comment" type="text" maxlength="200" placeholder="Comment" aria-label="${this.name} comment" data-comment="${this.id}" value="${escapeForPage(comment)}"></div>`;
+      `<input class="sp-comment${comment || prep.notes.includes(this.id) ? ' open' : ''}" type="text" maxlength="200" placeholder="Add a comment" aria-label="${this.name} comment" data-comment="${this.id}" value="${escapeForPage(comment)}"></div>`;
   }
   // The buff's speed in the calculator, typed by the player from his Bonus Overview.
+  // Everything the buff's time and points depend on, each a small card of two lines (her, 25 Dec 05:36: "the icon and the
+  // name, level, one row, and then whatever benefit we get from it on the second row, and you explain exactly what
+  // everything is"): its picture, its name and what is set; under them what it gives, in words. The state's buff and the
+  // title have their pictures too and are on unless the account turns them off. The account's own speed; for Construction
+  // Zinman's Bastionist, the pet's Builder's Aide, Double Time and Agnes's hours; for Research Agnes's speed; Valeria's
+  // points (her screenshots, 05:27).
   speedBox(a: Amounts): string {
-    return `<label class="sp-box speed" title="${this.name} speed, from Bonus Overview"><em>Speed</em>` +
-      `<input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${this.name} speed" data-amount="${this.speedKey}" value="${typed(a[this.speedKey])}"><i>%</i></label>`;
+    const state = Math.round(STATE_SPEED[this.id] * 100), title = Math.round((this.id === 'training' ? MINISTER_TRAINING : VICE_PRESIDENT) * 100);
+    const building = this.id === 'construction', research = this.id === 'research';
+    const agnes = Math.max(0, Math.min(5, Math.round(a.agnes)));
+    const speed = this.name.toLowerCase() + ' speed';
+    const card = (picture: string, name: string, control: string, gives: string, on: boolean) => `<div class="sp-setting${on ? ' on' : ''}">${picture ? `<img src="${ITEM(picture)}" alt="">` : SPEED_ICON}` +
+      `<b>${name}</b>${control}<span class="sp-setting-gives">${gives}</span></div>`;
+    const pick = (picture: string, name: string, key: PlainAmount, values: number[], gives: string) => card(picture, name,
+      `<span class="sp-set-box"><select class="sp-set-pick" aria-label="${name}" data-amount="${key}"><option value="0"${a[key] ? '' : ' selected'}>None</option>` +
+      values.map((value, at) => `<option value="${value}"${Math.round(Number(a[key])) === value ? ' selected' : ''}>Lv. ${at + 1}</option>`).join('') + `</select></span>`, gives, Number(a[key]) > 0);
+    const flip = (picture: string, name: string, key: 'doubleTime' | 'noState' | 'noTitle', on: boolean, gives: string) => card(picture, name,
+      `<button type="button" class="sp-switch${on ? ' on' : ''}" role="switch" aria-checked="${on ? 'true' : 'false'}" aria-label="${name}" data-prep="switch|${key}"><i></i></button>`, gives, on);
+    // Grouped as they are alike (her, 25 Dec 05:47: "3 and 3"): first what has a level, the pet and the two experts; under
+    // them what is on or off, the chief order, the state's buff and the title.
+    const levels: string[] = [], switches: string[] = [];
+    if (building) {
+      levels.push(pick('form/cave-hyena', 'Cave Hyena', 'buildersAide', BUILDERS_AIDE, a.buildersAide ? `+${typed(a.buildersAide)}% ${speed}` : `Builder's Aide: none`));
+      levels.push(pick('experts/agnes', 'Agnes', 'agnes', [1, 2, 3, 4, 5], agnes ? `${AGNES_HOURS[agnes - 1]}h off every upgrade` : 'Expert: none'));
+      switches.push(flip('form/double-time', 'Double Time', 'doubleTime', !!a.doubleTime, a.doubleTime ? `${Math.round(DOUBLE_TIME * 100)}% less build time` : 'Chief order: off'));
+    }
+    if (research) levels.push(pick('experts/agnes', 'Agnes', 'agnes', [1, 2, 3, 4, 5], agnes ? `+${AGNES_RESEARCH[agnes - 1]}% research speed` : 'Expert: none'));
+    levels.push(pick('experts/valeria', 'Valeria', 'valeria', [2, 4, 6, 8, 10, 12, 14, 16, 18, 20], a.valeria ? `+${typed(Math.min(20, a.valeria))}% points` : 'Expert: none'));
+    switches.push(flip(SKILL[this.id].picture, SKILL[this.id].name, 'noState', !a.noState, a.noState ? 'State buff: off' : `+${state}% ${speed}`));
+    const holder = this.id === 'training' ? 'moe' : 'vp';
+    switches.push(flip(TITLE_PICTURE[holder], TITLE_NAME[holder], 'noTitle', !a.noTitle, a.noTitle ? 'Title: off' : `+${title}% ${speed}`));
+    const blank = (list: string[]) => list.concat(Array.from({ length: 3 - list.length }, () => '<span></span>')).join('');
+    // The buff's speed, before and after: what the account types from Bonus Overview, and what it is once everything set
+    // here is added (her, 05:40: "we should be able to see the current speed after all the buffs are applied"; 05:47: "it's
+    // not your speed, it's construction speed", at the right of the others).
+    const before = `<div class="sp-speedcard"><div class="sp-speedcard-name">${SPEED_ICON}<b>${this.name} speed</b></div>` +
+      `<div class="sp-speedcard-line"><span class="sp-set-box"><input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${this.name} speed, from Bonus Overview" data-amount="${this.speedKey}" value="${typed(a[this.speedKey])}"><i>%</i></span>` +
+      `<span class="sp-arrow">→</span><b class="sp-speedcard-total">${this.speedTotal(a).toLocaleString('en-US', { maximumFractionDigits: 2 })}%</b></div><em>with the buffs</em></div>`;
+    // Where the number comes from, and what to do when it is read on a day a buff is already running (her, 25 Dec 06:18:
+    // "if they are calculating in a day that has those buffs active already, then it's included, and they should
+    // deactivate them in the calculation").
+    const note = `<p class="sp-speed-note">Type your ${speed} as Bonus Overview shows it. A buff that is already active there is already in that number: switch it off here.</p>`;
+    return `<div class="sp-buffs">${blank(levels)}${blank(switches)}${before}</div>${note}`;
+
+  }
+  // The speed everything set adds up to, in percent.
+  speedTotal(a: Amounts): number {
+    const agnes = Math.max(0, Math.min(5, Math.round(a.agnes)));
+    return (Number(a[this.speedKey]) || 0) + (a.noState ? 0 : Math.round(STATE_SPEED[this.id] * 100)) + (a.noTitle ? 0 : Math.round((this.id === 'training' ? MINISTER_TRAINING : VICE_PRESIDENT) * 100)) +
+      (this.id === 'construction' ? a.zinman + a.buildersAide : 0) + (this.id === 'research' && agnes ? AGNES_RESEARCH[agnes - 1] : 0);
   }
   // The buff's part of the calculator: a row per upgrade or troops, then the button that adds one and the total.
-  calculator(plans: Plans, all: Outcomes): string {
+  // The buff's calculator: the speed its rows use, added up; the rows; then Add and the buff's total on one line.
+  calculator(plans: Plans, all: Outcomes, amounts: Amounts): string {
     const outcome = all[this.id];
     const estimate = this.estimate(outcome);
-    return plans[this.id].rows.map((_, index) => outcome.rows[index] ? this.row(index, plans, outcome.rows[index]) : '').join('') +
+    return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div>` +
+      // No rows yet: the place keeps its size and says what it is for (page-style: one faint sentence, never an empty box).
+      `<div class="sp-rows">` + (plans[this.id].rows.length ? plans[this.id].rows.map((_, index) => outcome.rows[index] ? this.row(index, plans, outcome.rows[index]) : '').join('')
+        : this.fromStock(amounts, outcome) + `<div class="sp-rows-empty"><span>${this.emptyWords}</span></div>`) + `</div>` +
       `<div class="sp-calc-foot"><button type="button" class="sp-btn sp-add-row" data-prep="addrow|${this.id}">${PLUS}${this.addWords}</button>` +
-      `<span class="sp-estimate"><span>${estimate.words}</span><b>${estimate.value}</b></span></div>`;
+      `</div>`;
+  }
+  // Nothing calculated yet: where the estimate comes from, a row for each thing in the stockpile that counts for this buff,
+  // drawn as the calculator's rows are (her, 25 Dec 04:35: "make sure they know we are adding it up").
+  abstract fromStock(amounts: Amounts, outcome: BuffOutcome): string;
+  protected stockRow(icon: string, amount: string, how: string, points: number): string {
+    return `<div class="sp-row stock"><div class="sp-row-picks"><span class="sp-stock-chip"><img src="${ITEM(icon)}" alt="">${amount}</span><span class="sp-soft">${how}</span></div>` +
+      `<div class="sp-row-info"></div><b class="sp-row-points">≈ +${whole(points)}</b><span></span></div>`;
   }
 }
 // Construction and Research: upgrades. A row: what, the level it starts from, the level it gets to, green once reached:
@@ -159,15 +223,80 @@ abstract class UpgradeKind extends BuffKind {
     return `<div class="sp-row"><div class="sp-row-picks"><select class="sp-pick" aria-label="${this.whatWords}" data-plan="${key}|what">${what}</select>` +
       `<select class="sp-pick" aria-label="From level" data-plan="${key}|from">${thing.levels.slice(0, -1).map((name, at) => option(at, name, at === row.from)).join('')}</select>` +
       `<span class="sp-arrow">→</span><select class="sp-pick${got ? ' reach' : ''}" aria-label="To level" data-plan="${key}|to">${to}</select></div>` +
-      `<b class="sp-row-points">+${whole(outcome.points)}</b><div class="sp-row-uses">${this.uses(outcome.used)}</div>` +
-      `<button type="button" class="sp-row-remove" data-prep="delrow|${key}" aria-label="Remove" title="Remove">×</button>` +
-      `<div class="sp-row-uses">${short}${needs ? `<span class="sp-soft">Next step needs</span>${needs}<span class="sp-soft">more</span>` : ''}</div></div>`;
+      `<div class="sp-row-info"><div class="sp-row-uses" title="What it uses">${this.uses(outcome.used)}</div>` +
+      `<div class="sp-row-uses next">${short}${needs ? `<span class="sp-soft">Next step needs</span>${needs}<span class="sp-soft">more</span>` : ''}</div></div>` +
+      `<b class="sp-row-points">+${whole(outcome.points)}</b>` +
+      `<button type="button" class="sp-row-remove" data-prep="delrow|${key}" aria-label="Remove" title="Remove">×</button></div>`;
   }
 }
 class ConstructionBuff extends UpgradeKind {
   readonly id = 'construction' as const;
   readonly name = 'Construction';
   readonly addWords = 'Add building';
+  // Every building has its row, in the buildings' order; one with nothing planned goes from its level to the same level.
+  static everyBuilding(plans: Plans): void {
+    const rows = plans.construction.rows;
+    const kept = UPGRADES.construction.map((_, at) => rows.find(row => row.what === at) ?? { what: at, from: 0, to: 0 });
+    kept.forEach(row => { if (row.to < 0) row.to = row.from; });
+    plans.construction.rows = kept;
+  }
+  // The buildings as widgets, all of them always there (her, 25 Dec 04:49-04:57: "display kind of like widgets of each
+  // building ... warn them if they don't have enough materials ... what's left after they used ... they can also remove
+  // planned constructions"): over them what the whole plan needs against the stockpile, each either what is left (green)
+  // or what is missing (red); a widget is its name, its level now and the level planned, what that needs and its points;
+  // its × takes the plan off.
+  override calculator(plans: Plans, all: Outcomes, amounts: Amounts): string {
+    const rows = plans.construction.rows;
+    const outcome = all.construction;
+    const estimate = this.estimate(outcome);
+    const option = (value: number, words: string, picked: boolean, off = false) => `<option value="${value}"${picked ? ' selected' : ''}${off ? ' disabled' : ''}>${words}</option>`;
+    // Drawn in her order (25 Dec 05:51), whatever order the data keeps them in.
+    const place = (index: number) => { const at = BUILDING_ORDER.indexOf(UPGRADES.construction[rows[index].what].name); return at < 0 ? BUILDING_ORDER.length : at; };
+    const widgets = rows.map((_, index) => index).sort((x, y) => place(x) - place(y)).map(index => {
+      const row = rows[index];
+      const thing = UPGRADES.construction[row.what];
+      const planned = row.to > row.from;
+      const needs = upgradeNeeds('construction', amounts, row);
+      const reach = buildingReach(amounts, rows, index);
+      const got = outcome.rows[index];
+      const short = planned && row.to > reach.level;
+      const top = thing.levels.length - 1;
+      const key = `construction|${index}`;
+      const lacks = reach.missing && row.to >= reach.level ? (reach.missing.crystals ? chip('form/FC', 'Fire Crystals', whole(reach.missing.crystals)) : '') +
+        (reach.missing.refined ? chip('form/RFC', 'Refined Fire Crystals', whole(reach.missing.refined)) : '') + (reach.missing.seconds >= 30 ? chip(this.speedup, 'Speedups', timeText(reach.missing.seconds)) : '') : '';
+      // The card (her, 25 Dec 05:56: the line under it was "one extra row", "I don't like the way we set the current
+      // level", the text "too small"): the building's picture and name with its points under the name; one bar, the step
+      // down, its level now, an arrow, its target and the step up, each level picked by tapping it; and what the plan
+      // needs, with the × that takes the plan off. Where the stockpile stops it the + is off, and tapping it says what
+      // the next level is missing.
+      const nextLevel = Math.min(top, Math.max(row.to, reach.level) + 1);
+      const stopped = !short && !!lacks;
+      const pick = (field: 'from' | 'to', shown: string, options: string, words: string) => `<label class="sp-bar-level ${field}">${shown}` +
+        `<select aria-label="${thing.name}, ${words}" data-plan="${key}|${field}">${options}</select></label>`;
+      const more = row.to < reach.level && row.to < top;
+      return `<div class="sp-bcard${planned ? ' planned' : ''}${short ? ' short' : ''}">` +
+        `<div class="sp-bcard-head"><img src="${ITEM('buildings/' + thing.name.toLowerCase().replace(/[^a-z]+/g, '-'))}" alt=""><div class="sp-bcard-what"><b>${thing.name}</b>` +
+        (planned ? (short ? `<span class="sp-bcard-short">${reach.level > row.from ? 'Enough for ' + thing.levels[reach.level] : 'Not enough'}</span>` : `<b class="sp-bcard-points">+${whole(got?.points ?? 0)}</b>`) : '') + `</div>` +
+        (planned ? `<button type="button" class="sp-bcard-clear" data-prep="unplan|${index}" aria-label="Remove ${thing.name} from the plan" title="Remove from the plan">×</button>` : '') + `</div>` +
+        `<div class="sp-bcard-plan"><div class="sp-bar${planned ? ' set' : ''}">` +
+        `<button type="button" class="sp-bar-step" data-prep="step|${index}|-1" aria-label="${thing.name}, one level lower"${planned ? '' : ' disabled'}>−</button>` +
+        pick('from', `<b>${thing.levels[row.from]}</b>`, thing.levels.slice(0, -1).map((name, at) => option(at, name, at === row.from)).join(''), 'current level') +
+        `<span class="sp-arrow">→</span>` +
+        pick('to', planned ? `<b>${thing.levels[row.to]}</b>` : '<b class="none">—</b>', option(row.from, '—', !planned) +
+          thing.levels.map((name, at) => at <= row.from ? '' : option(at, name, at === row.to, at > reach.level && at !== row.to)).join(''), 'target level') +
+        (more || !stopped ? `<button type="button" class="sp-bar-step" data-prep="step|${index}|1" aria-label="${thing.name}, one level higher"${more ? '' : ' disabled'}>+</button>`
+          : `<button type="button" class="sp-bar-step off" data-prep="lacks|${index}" aria-label="${thing.name}: what the next level is missing" aria-expanded="${prep.lacks === index ? 'true' : 'false'}">+</button>`) + `</div>` +
+        `<div class="sp-bcard-needs">${planned ? chip('form/FC', 'Fire Crystals', whole(needs.crystals)) + (needs.refined ? chip('form/RFC', 'Refined Fire Crystals', whole(needs.refined)) : '') + chip(this.speedup, 'Time', timeText(needs.seconds)) : ''}</div>` +
+        (stopped && prep.lacks === index ? `<button type="button" class="sp-bcard-bubble" data-prep="lacks|${index}"><span><b>${thing.levels[nextLevel]}</b> needs</span><span>${lacks}more</span></button>` : '') + `</div></div>`;
+    }).join('');
+    return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-bgrid">${widgets}</div>`;
+  }
+  fromStock(a: Amounts, outcome: BuffOutcome): string {
+    const refined = Math.max(0, Math.round((outcome.points - a.fireCrystals * POINTS.crystals) / POINTS.refined));
+    return (a.fireCrystals ? this.stockRow('form/FC', whole(a.fireCrystals), `× ${whole(POINTS.crystals)}`, a.fireCrystals * POINTS.crystals) : '') +
+      (refined ? this.stockRow('form/RFC', whole(refined), `× ${whole(POINTS.refined)}`, refined * POINTS.refined) : '');
+  }
+  readonly emptyWords = 'Add the buildings you plan to upgrade for exact points.';
   readonly whatWords = 'Building';
   have(a: Amounts): string {
     return amountBox(this.speedup, 'Construction speedups', 'constructionDays', a, 'days') + amountBox('speedup-general', 'General speedups', 'generalDays', a, 'days') +
@@ -178,6 +307,12 @@ class ResearchBuff extends UpgradeKind {
   readonly id = 'research' as const;
   readonly name = 'Research';
   readonly addWords = 'Add research';
+  fromStock(a: Amounts, outcome: BuffOutcome): string {
+    const refined = Math.max(0, Math.round((outcome.points - a.shards * POINTS.shards) / POINTS.refined));
+    return (a.shards ? this.stockRow('form/FCS', whole(a.shards), `× ${whole(POINTS.shards)}`, a.shards * POINTS.shards) : '') +
+      (refined ? this.stockRow('form/RFC', whole(refined), `× ${whole(POINTS.refined)}`, refined * POINTS.refined) : '');
+  }
+  readonly emptyWords = 'Add the research you plan to do for exact points.';
   readonly whatWords = 'Research';
   have(a: Amounts, outcome: BuffOutcome): string {
     return amountBox(this.speedup, 'Research speedups', 'researchDays', a, 'days') + generalShareBox('researchGeneralDays', a, outcome.generalLeft) +
@@ -191,11 +326,18 @@ class TrainingBuff extends BuffKind {
   readonly id = 'training' as const;
   readonly name = 'Training';
   readonly addWords = 'Add troops';
+  fromStock(a: Amounts, outcome: BuffOutcome): string {
+    const tier = prep.topTier || 11;
+    return outcome.days > 0 ? this.stockRow('speedup-training', daysText(outcome.days), `of speedups, as T${tier} troops trained`, Math.round(trainingGuess(outcome.days, tier, undefined, a.trainingSpeed) * valeriaBonus(a))) : '';
+  }
+  readonly emptyWords = 'Add the troops you plan to train or promote for exact points.';
   have(a: Amounts, outcome: BuffOutcome): string {
     return amountBox(this.speedup, 'Training speedups', 'trainingDays', a, 'days') + generalShareBox('trainingGeneralDays', a, outcome.generalLeft);
   }
   override estimate(outcome: BuffOutcome): { words: string; value: string } {
-    return outcome.calculated ? super.estimate(outcome) : { words: 'Speedups', value: daysText(outcome.days) };
+    if (outcome.calculated) return super.estimate(outcome);
+    // Not calculated: its days of speedups as troops of his top tier; while the tier is not known, the days themselves.
+    return { words: 'points', value: '≈ ' + whole(trainingGuess(outcome.days, prep.topTier || 11, undefined, prep.mine.amounts.trainingSpeed) * valeriaBonus(prep.mine.amounts)) };
   }
   // The first rows: the promotion to his top tier and its training; after that, another promotion, before the training
   // (which takes all the speedups left).
@@ -220,9 +362,10 @@ class TrainingBuff extends BuffKind {
         `<span class="sp-box troops left${outcome.reached ? ' reach' : ''}" title="Troops the speedups left can train"><b>${whole(outcome.reached)}</b><i>troops</i></span>`;
     const lacking = row.kind === 'promote' && outcome.missing
       ? `<span class="sp-soft">${whole(row.count - outcome.reached)} more need</span>${chip(this.speedup, 'Training speedups', timeText(outcome.missing.own))}` : '';
-    return `<div class="sp-row"><div class="sp-row-picks">${kind}${picks}</div><b class="sp-row-points">+${whole(outcome.points)}</b>` +
-      `<div class="sp-row-uses">${this.uses(outcome.used)}</div><button type="button" class="sp-row-remove" data-prep="delrow|${key}" aria-label="Remove" title="Remove">×</button>` +
-      `<div class="sp-row-uses">${lacking}</div></div>`;
+    return `<div class="sp-row"><div class="sp-row-picks">${kind}${picks}</div>` +
+      `<div class="sp-row-info"><div class="sp-row-uses" title="What it uses">${this.uses(outcome.used)}</div><div class="sp-row-uses next">${lacking}</div></div>` +
+      `<b class="sp-row-points">+${whole(outcome.points)}</b>` +
+      `<button type="button" class="sp-row-remove" data-prep="delrow|${key}" aria-label="Remove" title="Remove">×</button></div>`;
   }
 }
 const BUFF_KINDS: Record<Buff, BuffKind> = { construction: new ConstructionBuff(), research: new ResearchBuff(), training: new TrainingBuff() };
@@ -241,7 +384,19 @@ class Section {
   // up those points for Monday"), and the days of a Training not calculated.
   estimate(one: { amounts: Amounts; plans: Plans }, title: Title = this.titles[0]): Estimate {
     const all = outcomes(one.amounts, one.plans, TITLE_TRAINING[title]);
-    return this.buffs.reduce((sum, buff) => ({ points: sum.points + all[buff.id].points, days: sum.days + all[buff.id].days }), { points: 0, days: 0 });
+    const sum = this.buffs.reduce((so, buff) => ({ points: so.points + all[buff.id].points, days: so.days + all[buff.id].days }), { points: 0, days: 0 });
+    // Training not calculated: its days of speedups as troops of the account's tier (the highest the site knows for it; the
+    // eleventh while it knows none), at his training speed, the day's and the title's.
+    if (this.has('training') && !all.training.calculated && all.training.days > 0) {
+      const id = (one as Partial<Applicant>).id;
+      const tier = (id && id !== myId() ? source?.tier?.(id) : prep.topTier) || 11;
+      sum.points += Math.round(trainingGuess(all.training.days, tier, TITLE_TRAINING[title], one.amounts.trainingSpeed) * valeriaBonus(one.amounts));
+      sum.days = 0;
+    }
+    // Refined works on buildings and on research. Neither calculated and on different days: each day counts it, the most
+    // he could bring to that day (25 Dec 04:07); Construction's own estimate already holds it.
+    const refinedOnly = !all.construction.calculated && !all.research.calculated && this.has('research') && !this.has('construction');
+    return refinedOnly ? { points: sum.points + all.construction.points - one.amounts.fireCrystals * POINTS.crystals, days: sum.days } : sum;
   }
   // A list's key, as saved: the day and the title.
   listKey(title: Title): string { return this.day + '|' + title; }
@@ -259,7 +414,8 @@ const byEstimate = (x: Estimate, y: Estimate) => y.points - x.points || y.days -
 // by his in-game ID (null while they are not read or he is not known), and all the person's accounts that can answer here
 // (main, alts, farms), for the swap on the page.
 export interface PrepSource { prepDate: string; ready: boolean; me: Holder | null; accounts: (Holder & { kind: string })[]; settings: PrepSettingsRow | null; applications: PrepApplicationRow[];
-  confirmed: PrepConfirmedRow[]; saved(): void; known(id: string): { name: string; avatar: string | null; tag: string } | null }
+  confirmed: PrepConfirmedRow[]; saved(): void; known(id: string): { name: string; avatar: string | null; tag: string } | null;
+  tier?(id: string): number }
 let source: PrepSource | null = null;
 // The account answered for: the one picked on this page, else the one the player is on in the site. The pick is the page's
 // own (her, 25 Dec 03:10: "I need to swap accounts strictly for this page").
@@ -273,6 +429,8 @@ function othersApplications(): Applicant[] {
 
 // What the page keeps while it is open.
 const prep = {
+  // The building whose + was tapped where the stockpile stops it: its card says what the next level is missing.
+  lacks: -1,
   days: { construction: 'mon', research: 'mon', training: 'thu' } as Record<Buff, Day>,
   settingsOpen: false,
   opened: '' as string,            // "<day>|<title>|<spot>": the spot whose applications are open
@@ -283,6 +441,7 @@ const prep = {
   loadedFor: '',                   // the preparation and account the player's application was read for
   account: '' as string,           // the account picked on the page to answer for ('' = the one he is on in the site)
   calculator: 'construction' as Buff,  // the buff the calculator shows
+  notes: [] as Buff[],             // the buffs whose comment box is open
   prepStart: 0,                    // the day number of the preparation's Monday
   topTier: 0,                      // the person's highest troop tier, 0 until read
   // The player's application: what he has, his calculators, his comments, his spots per list.
@@ -339,7 +498,7 @@ function announcement(prepStart: number, today: number): string {
       return `<div class="sp-ann-skill"><img src="${ITEM(skill.picture)}" alt=""><span><b>${skill.name}</b><i><em>${skill.value}</em> ${skill.speed}</i></span></div>`; }).join('');
     return `<div class="sp-ann-day${day === today ? ' now' : ''}">${dateText(day)}<div class="sp-ann-skills">${skills}</div></div>`;
   }).join('');
-  return `<section class="sp-announce" aria-label="Buff schedule"><div class="sp-ann-title"><b>Buff schedule</b><span>All State Chiefs · 24 h</span></div>` +
+  return `<section class="sp-announce" aria-label="State buff schedule"><div class="sp-ann-title"><img src="${ITEM('events/president')}" alt=""><span><b>State buff</b><b>Schedule</b></span></div>` +
     `<div class="sp-ann-days">${days}</div></section>`;
 }
 
@@ -350,36 +509,105 @@ const KIND_NAMES: Record<string, string> = { main: 'Main', alt: 'Alt', farm: 'Fa
 function accountLine(): string {
   const all = source?.accounts ?? [];
   const me = meNow();
-  if (all.length < 2 || !me) return '';
+  if (!me) return '';
   const kind = (id: string) => KIND_NAMES[all.find(one => one.id === id)?.kind ?? ''] ?? '';
   const others = all.filter(one => one.id !== me.id).map(one => { const face = faceOf(one);
     return `<button type="button" class="sp-account-other" data-prep="as|${one.id}" title="${escapeForPage(face.name)}${kind(one.id) ? ' · ' + kind(one.id) : ''}" aria-label="Answer for ${escapeForPage(face.name)}">${face.picture}</button>`; }).join('');
   const face = faceOf(me);
   return `<div class="sp-account" style="order:0"><span class="sp-account-on">${face.picture}<span class="sp-account-text">` +
-    `<small>Applying as${kind(me.id) ? ' · ' + kind(me.id) : ''}</small><b>${escapeForPage(face.name)}</b></span></span><span class="sp-account-others">${others}</span></div>`;
+    `<b>${escapeForPage(face.name)}</b></span></span><span class="sp-account-others">${others}</span></div>`;
 }
 
 // The calculator, one under the cards, always there (her, 25 Dec 03:15: "the calculator will be under those cards, and we
 // can swap between construction, research, and training"): its name and the speed of the buff shown, the switch between
 // the three buffs, then that buff's rows, the button that adds one and the total. A buff without a row is estimated from
 // the amounts alone.
-function calculatorCard(all: Outcomes, list: Section[]): string {
+
+// The left side: who is answered for, a card per buff for what he has, then the calculator.
+// A level as the game marks it: a Fire Crystal level is its badge (public/images/troops/fc1 to fc10), a step inside it the
+// badge and its number ("FC5-2"); the levels before the first badge are their words ("30", "30-3").
+function levelMark(name: string): string { return `<b>${name}</b>`; }
+
+// The player's stock (her, 25 Dec 04:03: "just have them insert their stockpile ... 4 types of speeds and then 3 types of
+// materials, and that's it"): seven items as the site shows items, the picture in its tile, the amount typed under it, its
+// name under that; the four speedups in days, then the three materials.
+function stockItem(icon: string, full: string, key: PlainAmount, a: Amounts, left: number | null, unit = false): string {
+  const words = left === null ? '' : unit ? timeText(Math.abs(left) * DAY_SECONDS) : whole(Math.abs(left));
+  return `<label class="sp-item" title="${full}${unit ? ', in days' : ''}"><img src="${ITEM(icon)}" alt="">` +
+    `<span class="sp-item-field"><input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${full}${unit ? ', days' : ''}" data-amount="${key}" value="${typed(a[key])}">${unit ? `<i><span>days</span><span>d</span></i>` : ''}</span>` +
+    `<em class="sp-item-left${left !== null && left < 0 ? ' short' : ''}">${left === null ? '' : `${words}<span> ${left < 0 ? 'short' : 'left'}</span>`}</em></label>`;
+}
+// What the plans leave of each thing in the stockpile (null while no plan uses it): the amount less what every calculated
+// row uses; the speedups in days.
+function stockLeft(a: Amounts, all: Outcomes): Record<'general' | 'construction' | 'research' | 'training' | 'crystals' | 'shards' | 'refined', number | null> {
+  const used = { crystals: 0, refined: 0, shards: 0, general: 0, construction: 0, research: 0, training: 0 };
+  BUFF_ORDER.forEach(id => all[id].rows.forEach(row => { used.crystals += row.used.crystals; used.refined += row.used.refined; used.shards += row.used.shards; used.general += row.used.general; used[id] += row.used.own; }));
+  const left = (have: number, taken: number) => taken > 0 ? have - taken : null;
+  return { general: left(a.generalDays, used.general / DAY_SECONDS), construction: left(a.constructionDays, used.construction / DAY_SECONDS), research: left(a.researchDays, used.research / DAY_SECONDS),
+    training: left(a.trainingDays, used.training / DAY_SECONDS), crystals: left(a.fireCrystals, used.crystals), shards: left(a.shards, used.shards), refined: left(a.refined, used.refined) };
+}
+// The player's stockpile (her, 25 Dec 04:03: "4 types of speeds and then 3 types of materials, and that's it"; 05:07: "one
+// row at the top ... how much is left after construction planning"): each item its picture, the box its amount is typed
+// in, and under it what the plans leave.
+function stockMarkup(a: Amounts, all: Outcomes): string {
+  const left = stockLeft(a, all);
+  return `<div class="sp-stock"><b class="sp-part-title">Stockpile</b><div class="sp-stock-items">` +
+    stockItem('speedup-general', 'General speedups', 'generalDays', a, left.general, true) + stockItem('speedup-construction', 'Construction speedups', 'constructionDays', a, left.construction, true) +
+    stockItem('speedup-research', 'Research speedups', 'researchDays', a, left.research, true) + stockItem('speedup-training', 'Training speedups', 'trainingDays', a, left.training, true) +
+    stockItem('form/FC', 'Fire Crystals', 'fireCrystals', a, left.crystals) + stockItem('form/FCS', 'Fire Crystal Shards', 'shards', a, left.shards) + stockItem('form/RFC', 'Refined Fire Crystals', 'refined', a, left.refined) + `</div></div>`;
+}
+// The account's spots in a list, under what it brings that day: spots in a row are one range (01:30-04:00), the confirmed
+// ones green with their tick, then the ones applied for; three of them, then how many more (her, 25 Dec 04:33: "let's say
+// someone books all 48 spots. How are you gonna display that?"). None yet: one faint sentence.
+const SPOTS_SHOWN = 1;
+function ranges(spots: number[]): string[] {
+  const sorted = [...spots].sort((a, b) => a - b), out: string[] = [];
+  for (let at = 0; at < sorted.length; at++) {
+    let last = at;
+    while (last + 1 < sorted.length && sorted[last + 1] === sorted[last] + 1) last++;
+    out.push(spotText(sorted[at]).split('-')[0] + '-' + spotText(sorted[last]).split('-')[1]);
+    at = last;
+  }
+  return out;
+}
+function mySpots(listKey: string): string {
+  const held = Object.entries(prep.confirmed).filter(([key, one]) => key.startsWith(listKey + '|') && one.id === myId()).map(([key]) => Number(key.split('|').pop()));
+  const asked = (prep.mine.spots[listKey] ?? []).filter(spot => !held.includes(spot));
+  const all = [...ranges(held).map(text => `<span class="sp-myspot held">${TICK}${text}</span>`), ...ranges(asked).map(text => `<span class="sp-myspot">${text}</span>`)];
+  if (!all.length) return `<span class="sp-nospot">No spot yet</span>`;
+  return all.slice(0, SPOTS_SHOWN).join('') + (all.length > SPOTS_SHOWN ? `<span class="sp-myspot more">+${all.length - SPOTS_SHOWN}<span> more</span></span>` : '');
+}
+// What the stock brings to each list's day, in points, large (25 Dec 04:07: the estimate belongs to the day applied for):
+// exact once the day's buffs are calculated, about (≈) from the stock alone.
+function bringMarkup(all: Outcomes, list: Section[], prepStart: number): string {
+  return `<div class="sp-bring"><b class="sp-part-title">Appointments</b><div class="sp-bring-days">` + list.map(section => section.titles.map(title => {
+    const estimate = section.estimate(prep.mine, title);
+    const about = estimate.points > 0 && section.buffs.some(buff => !all[buff.id].calculated) ? '≈ ' : '';
+    const date = dateOf(section.dayNumber(prepStart));
+    return `<div class="sp-bring-day"><small>${FULL_WEEKDAYS[date.getUTCDay()]}${section.titles.length > 1 ? ' · ' + TITLE_NAME[title] : ''}</small>` +
+      `<b data-bring="${section.listKey(title)}">${about}${whole(estimate.points)}</b><div class="sp-bring-spots">${mySpots(section.listKey(title))}</div></div>`;
+  }).join('')).join('') + `</div></div>`;
+}
+function formsMarkup(): string {
+  ConstructionBuff.everyBuilding(prep.mine.plans);
+  const all = outcomes(prep.mine.amounts, prep.mine.plans);
+  const list = sections();
+  return accountLine() + `<div class="sp-mine-body">` + stockMarkup(prep.mine.amounts, all) + calculatorCard(all) + `</div>`;
+}
+// The calculator: its name, the pick among the three buffs as words and the picked buff's total on one line (her, 25 Dec
+// 05:15: the total "at the top ... above them"); then the buff's settings, everything its time and points depend on; then
+// its content.
+function calculatorCard(all: Outcomes): string {
   const kind = BUFF_KINDS[prep.calculator];
+  const estimate = kind.estimate(all[prep.calculator]);
   const tabs = BUFF_ORDER.map(id => `<button type="button" role="tab" class="sp-tab${id === prep.calculator ? ' on' : ''}" aria-selected="${id === prep.calculator}" data-prep="calctab|${id}">${BUFF_KINDS[id].name}</button>`).join('');
-  const order = Math.max(0, list.findIndex(one => one.key === prep.phoneCard)) * 3 + 1;
-  return `<div class="sp-card glass sp-mine sp-calculator shown" style="order:${order}"><div class="sp-calc-head"><b class="sp-calc-name">${CALCULATOR}Calculator</b>${kind.speedBox(prep.mine.amounts)}</div>` +
-    `<div class="sp-tabs" role="tablist">${tabs}</div>${kind.calculator(prep.mine.plans, all)}</div>`;
+  return `<div class="sp-calculator" data-buff="${prep.calculator}"><div class="sp-calc-head"><span class="sp-calc-title">${CALCULATOR}<b>Calculator</b></span><span class="sp-estimate sp-calc-total"><b>${estimate.value}</b><span>${estimate.words}</span></span>` +
+
+    `<div class="sp-tabs" role="tablist">${tabs}</div></div>` +
+    kind.calculator(prep.mine.plans, all, prep.mine.amounts) + `</div>`;
 }
 
 // The left side: who is answered for, a card per buff for what he has, then the calculator.
-function formsMarkup(): string {
-  const all = outcomes(prep.mine.amounts, prep.mine.plans);
-  const list = sections();
-  return accountLine() + BUFF_ORDER.map(id => {
-    const section = list.find(one => one.has(id)) as Section;
-    return BUFF_KINDS[id].card(prep.mine.amounts, all, prep.mine.comments[id] ?? '', phoneShown(section), list.indexOf(section) * 3 + 1);
-  }).join('') + calculatorCard(all, list);
-}
 
 // Everyone who applied anywhere, the player with what is on the page now: by in-game ID.
 function applicants(): Map<string, Applicant> {
@@ -412,13 +640,12 @@ function faceOf(one: Holder): { name: string; picture: string; tag: string } {
   return { name, picture, tag: one.tag || known?.tag || '' };
 }
 
-// Someone in a list's row: his picture (the first letter of his name on his colour when he has none), his name, his
-// estimate; a tick once the spot is his.
-function person(one: Holder, estimate: string, listKey: string, held: boolean): string {
+// Someone in a list's row: his picture (the first letter of his name on his colour when he has none) and his name; a tick
+// once the spot is his. His estimate is in the opened spot, not in the row (her, 25 Dec 03:31: "why do we choose to display
+// the number of points instead of the person when the number will be displayed when we expand?").
+function person(one: Holder, held: boolean): string {
   const face = faceOf(one);
-  const me = one.id === myId();
-  return `<span class="sp-person${held ? ' held' : ''}${me ? ' me' : ''}">${face.picture}` +
-    `<b>${escapeForPage(face.name)}</b>${estimate ? `<em${me ? ` data-live="list-${listKey}"` : ''}>${estimate}</em>` : ''}${held ? TICK : ''}</span>`;
+  return `<span class="sp-person${held ? ' held' : ''}${one.id === myId() ? ' me' : ''}">${face.picture}<b>${escapeForPage(face.name)}</b>${held ? TICK : ''}</span>`;
 }
 
 // One application under an opened spot: the name and alliance (Best on the first of several), the estimate, Confirm for
@@ -453,8 +680,9 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
   const people = new Set([...all.map(one => one.id), ...placed]);
   // As many names as the row has room for, counted in letters (on a phone they have their own line under the time); the rest is "+2 more".
   const narrow = typeof matchMedia === 'function' && matchMedia('(max-width: 999px)').matches;
-  const room = narrow ? 28 : wide ? 35 : 17;
-  const letters = (one: Holder) => faceOf(one).name.length + words(one.id).length + 5;
+  // Three or four lists are narrow: one name, the count without its word.
+  const room = narrow ? 28 : 15;
+  const letters = (one: Holder) => faceOf(one).name.length + 4;
   let rows = '';
   for (let spot = 0; spot < 48; spot++) {
     const key = `${listKey}|${spot}`;
@@ -471,11 +699,11 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
       fit.push(one);
       used += letters(one);
     }
-    const who = (confirmed ? person(confirmed, words(confirmed.id), listKey, true) : '') + fit.map(one => person(one, words(one.id), listKey, false)).join('') +
-      (others.length > fit.length ? `<span class="sp-more">+${others.length - fit.length} more</span>` : '');
+    const who = (confirmed ? person(confirmed, true) : '') + fit.map(one => person(one, false)).join('') +
+      (others.length > fit.length ? `<span class="sp-more">+${others.length - fit.length}${narrow ? ' more' : ''}</span>` : '');
     const button = confirmed?.id === myId() ? `<button type="button" class="sp-btn on" data-prep="ask|giveup|${key}">${TICK}Confirmed</button>`
       : isMine ? `<button type="button" class="sp-btn on" data-prep="ask|withdraw|${key}">${TICK}Applied</button>`
-      : `<button type="button" class="sp-btn sp-apply" data-prep="apply|${listKey}|${spot}">Apply</button>`;
+      : `<button type="button" class="sp-btn sp-apply" data-prep="apply|${listKey}|${spot}">${PLUS}Apply</button>`;
     const state = (confirmed ? ' taken' : '') + (confirmed?.id === myId() || isMine ? ' mine' : '');
     rows += `<div class="sp-spot${state}${open ? ' open' : ''}">` +
       `<button type="button" class="sp-spot-line" data-prep="open|${key}" aria-expanded="${open}"${applications.length || confirmed ? '' : ' disabled'}>` +
@@ -667,8 +895,12 @@ function setPlan(path: string, value: string): void {
   const row = prep.mine.plans[buff as 'construction' | 'research'].rows[Number(at)];
   if (!row) return;
   if (field === 'what') { row.what = Number(value); row.from = 0; row.to = -1; }
-  else if (field === 'from') { row.from = Number(value); if (row.to >= 0 && row.to <= row.from) row.to = -1; }
-  else if (field === 'to') row.to = Number(value);
+  else if (field === 'from') { row.from = Number(value); if (row.to >= 0 && row.to <= row.from) row.to = buff === 'construction' ? row.from : -1; }
+  else if (field === 'to') {
+    row.to = Number(value);
+    // A building's target never goes past what the stockpile covers.
+    if (buff === 'construction') row.to = Math.max(row.from, Math.min(row.to, buildingReach(prep.mine.amounts, prep.mine.plans.construction.rows, Number(at)).level));
+  }
 }
 
 // The player's cards drawn again in place after he types or picks, the box he is in kept as he left it; his estimate in
@@ -679,7 +911,9 @@ function redrawMine(): void {
   const active = document.activeElement as HTMLInputElement | null;
   const place = active && forms.contains(active) ? (active.dataset.amount ? `[data-amount="${active.dataset.amount}"]` : active.dataset.plan ? `[data-plan="${active.dataset.plan}"]` : '') : '';
   const text = active?.value ?? '', caret = active?.tagName === 'INPUT' ? active.selectionStart : null;
+  const before = new Map(Array.from(forms.querySelectorAll<HTMLElement>('[data-bring]')).map(one => [one.dataset.bring, one.textContent] as [string | undefined, string | null]));
   forms.innerHTML = formsMarkup();
+  Array.from(forms.querySelectorAll<HTMLElement>('[data-bring]')).forEach(one => { if (before.has(one.dataset.bring) && before.get(one.dataset.bring) !== one.textContent) one.classList.add('changed'); });
   const again = place ? forms.querySelector<HTMLInputElement>(place) : null;
   if (again) {
     again.focus();
@@ -722,8 +956,9 @@ if (typeof document !== 'undefined') {
     const select = event.target as HTMLSelectElement;
     // Done with a box: the lists are drawn again with what he typed (their order, the opened spot).
     if (select.tagName === 'INPUT' && select.closest('.sp-forms')) { listsSoon(); return; }
-    if (select.tagName !== 'SELECT' || !select.dataset.plan || !select.closest('.sp-forms')) return;
-    setPlan(select.dataset.plan, select.value);
+    if (select.tagName !== 'SELECT' || !(select.dataset.plan || select.dataset.amount) || !select.closest('.sp-forms')) return;
+    if (select.dataset.amount) setAmount(select.dataset.amount as keyof Amounts, select.value);
+    else setPlan(select.dataset.plan as string, select.value);
     redrawMine();
     saveMineSoon();
   });
@@ -741,7 +976,10 @@ export function prepClick(target: HTMLElement): boolean {
   if (!button || button.tagName === 'SELECT') return false;
   const [what, ...rest] = (button.dataset.prep as string).split('|');
   prep.toast = null;
+  const lacksWas = prep.lacks;
+  prep.lacks = -1;
   if (what === 'settings') prep.settingsOpen = true;
+  else if (what === 'lacks') prep.lacks = lacksWas === Number(rest[0]) ? -1 : Number(rest[0]);
   else if (what === 'close') prep.settingsOpen = false;
   else if (what === 'day') { prep.days[rest[0] as Buff] = rest[1] as Day; prep.opened = ''; saveSettings(); }
   else if (what === 'vptraining') { prep.vpTraining = !prep.vpTraining; prep.opened = ''; saveSettings(); }
@@ -749,12 +987,20 @@ export function prepClick(target: HTMLElement): boolean {
   else if (what === 'card') prep.phoneCard = rest[0];
 
   else if (what === 'calctab') prep.calculator = rest[0] as Buff;
+  else if (what === 'note') prep.notes = prep.notes.includes(rest[0] as Buff) ? prep.notes.filter(one => one !== rest[0]) : [...prep.notes, rest[0] as Buff];
   else if (what === 'as') {
     // Another account: what was typed for this one is saved first; the page then reads the other's application.
     if (typingTimer) { window.clearTimeout(typingTimer); typingTimer = 0; saveMine(); }
     prep.account = rest[0];
     prep.opened = '';
   } else if (what === 'addrow') { BUFF_KINDS[rest[0] as Buff].addRow(prep.mine.plans, prep.topTier); saveMineSoon(); }
+  else if (what === 'switch') { const key = rest[0] as 'doubleTime' | 'noState' | 'noTitle'; prep.mine.amounts[key] = prep.mine.amounts[key] ? 0 : 1; saveMineSoon(); }
+  else if (what === 'step') {
+    // One level up or down on a building's target, never past what the stockpile covers.
+    const rows = prep.mine.plans.construction.rows, row = rows[Number(rest[0])];
+    if (row) { row.to = Math.max(row.from, Math.min(row.to + Number(rest[1]), Math.max(row.to, buildingReach(prep.mine.amounts, rows, Number(rest[0])).level))); saveMineSoon(); }
+  }
+  else if (what === 'unplan') { const row = prep.mine.plans.construction.rows[Number(rest[0])]; if (row) { row.to = row.from; saveMineSoon(); } }
   else if (what === 'delrow') { prep.mine.plans[rest[0] as Buff].rows.splice(Number(rest[1]), 1); saveMineSoon(); }
   else if (what === 'apply') {
     // Apply takes the spot, saved at once. Taking it back is asked first (ask).
