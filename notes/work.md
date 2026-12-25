@@ -3,7 +3,7 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:08 on her word; nothing live; git ls-remote origin preview for the commit)
+## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:15 on her word; nothing live; git ls-remote origin preview for the commit)
 
 Her 18:37-18:49 messages, built and pushed: the arrows between the Exalted pieces are marks turned along their way,
 faint to strong, from one piece's edge to the stud on the next (arrowsBetween in piecesShape; TreeMark); no picture is
@@ -63,6 +63,13 @@ research (her screenshot 19:49: 1 Exalted Marksman 3,759 meat, 5,562 wood, 933 c
 20:06: Train's troops is a box (her: "only suggestions ... input the number ourselves to check"): empty, its
 placeholder is what the speedups left can train (RowOutcome.most) and that is what counts; a number typed is counted as
 a promotion's is, with what is missing under it (TrainingWork.row in svs-prep-plan.ts).
+20:08-20:12: Training's two cards take the panel's height and every number stands over its words (.sp-troop-stat;
+"Troops your speedups can train" under the box); Double Time counts unless turned off (amounts.noDoubleTime; the old
+doubleTime is no longer read); no dash in any picker, the picked tile pressed again lets go; Construction's speed card
+is built as the other two; on a computer an opened empty spot keeps Apply, Add player is the phone's (.sp-on-phone /
+.sp-on-computer); a building's card always shows what its upgrade is worth (paler when the stockpile is short; the
+total still counts what the stockpile reaches) and all building cards are one height (grid-auto-rows 1fr, the cost and
+points lines keep their place).
 Waiting on her: whether the notice to set the buffs a week before goes to admins' inbox; the
 page hidden from players until the buffs are set is NOT built.
 
