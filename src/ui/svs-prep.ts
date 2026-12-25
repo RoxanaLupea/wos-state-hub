@@ -1192,7 +1192,9 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
       const lines = [...holder, ...applications].map((one, place) => applicationLine(section, one, words(one.id),
         { listKey, best: place === 0 && !holder.length && applications.length > 1, confirmKey: admin ? key : undefined, confirmed: confirmed?.id === one.id })).join('') +
         turnedDown.map(one => applicationLine(section, one, words(one.id), { listKey, confirmKey: admin ? key : undefined, rejected: true })).join('');
-      rows += `<div class="sp-applications">${lines}</div>`;
+      // A spot nobody applied for stays the size it was when it is opened (her, 25 Dec 19:19: "it shouldn't change size if
+      // it has no more info").
+      if (lines) rows += `<div class="sp-applications">${lines}</div>`;
     }
     rows += '</div>';
   }
