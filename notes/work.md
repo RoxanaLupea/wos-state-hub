@@ -5,6 +5,16 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 
 ## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:15 on her word; nothing live; git ls-remote origin preview for the commit)
 
+Pushed 20:40 (5be330cf, preview), her 20:15-20:37 review: four lists keep the calculator OPEN IN THE LEFT COLUMN in the
+phone's formatting (not a pop-up; rules written by tools/css/four-lists.py, run it after any phone rule of the left
+panel changes), Train and Promote both fit there; the building cards' grid sits in .sp-bscroll so every card is one
+height; cards one colour at every width (--card-on / --card-off, a little see-through); on a computer with two or three
+lists the trees are as tall as their panel (--uy; not the Exalted wheel) and the cost stands under a planned upgrade
+(COST.under, every tree's lay() gives the room), on the pointer no more there; a research's pop-up: the tree waits for
+Confirm, six levels or fewer in rows of three, picture at its tree size; Cancel/Confirm small in every pop-up; Apply
+opens the comment pop-up at once (every Apply, that day's comment in it); pop-ups close each other; days boxes fit
+9,999; "1M" not "1000K". Checked with fit.py at 1280/1491/1864/2560 for 2, 3 and 4 lists: nothing cut or outside.
+
 Her 18:37-18:49 messages, built and pushed: the arrows between the Exalted pieces are marks turned along their way,
 faint to strong, from one piece's edge to the stud on the next (arrowsBetween in piecesShape; TreeMark); no picture is
 dimmed, grey lines and the lock say what is closed; an upgrade's cost shows on hover and in the "Upgrade to" picker, not
@@ -84,8 +94,8 @@ not repeat its people; Add player is drawn as Apply; an application's buttons si
 Reject asks first with a comment for the player (kept in the notice; a reason column on svs_prep_rejected was refused
 by the session's guard and is NOT in the database); the rejected stay on show with Add back. No dark sheet behind
 pop-ups. The word at the foot goes after 2.6 s.
-- Open questions for her: where a player adds or edits a comment after the word at the foot has gone (the pencil on the
-  applied row was removed on her word); whether adding back a rejected player should tell him.
+- Open question for her: whether adding back a rejected player should tell him. (The comment is answered: its
+  pop-up opens on Apply; do not ask again.)
 
 Her review at 18:15, built and pushed 18:21: an R4 who opens a free spot gets Add player where Apply was, and its
 pop-up only looks for the player (the list and the time are the spot's); the word at the foot has Undo and goes after
