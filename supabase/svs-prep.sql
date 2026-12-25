@@ -76,3 +76,43 @@ drop trigger if exists svs_prep_applications_touch on svs_prep_applications;
 create trigger svs_prep_applications_touch before update on svs_prep_applications for each row execute function public.svs_prep_touch();
 drop trigger if exists svs_prep_settings_touch on svs_prep_settings;
 create trigger svs_prep_settings_touch before update on svs_prep_settings for each row execute function public.svs_prep_touch();
+
+-- Applications an R4 turned down, per spot (her, 25 Dec 17:58: "Add the reject button"): the same shape as the confirmed
+-- spots. The player's application stays; for that spot it no longer counts.
+create table if not exists svs_prep_rejected (
+  prep_date     date not null,
+  list          text not null check (list in ('mon|vp', 'tue|vp', 'thu|moe', 'thu|vp')),
+  spot          integer not null check (spot between 0 and 47),
+  player_id     text not null,
+  rejected_by   uuid default auth.uid() references accounts (id) on delete set null,
+  rejected_at   timestamptz not null default now(),
+  primary key (prep_date, list, spot, player_id)
+);
+-- What the R4 wrote for the player when turning the application down (her, 25 Dec 2026: "Keep the rejection comment").
+alter table svs_prep_rejected add column if not exists reason text;
+alter table svs_prep_rejected enable row level security;
+drop policy if exists "signed in read" on svs_prep_rejected;
+create policy "signed in read" on svs_prep_rejected for select to authenticated using (true);
+drop policy if exists "admins reject" on svs_prep_rejected;
+create policy "admins reject" on svs_prep_rejected for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+-- Each player's inbox (her, 25 Dec 16:48: "each user will have like an inbox and they need to get the notifications
+-- there. For now, no notifications from the app to their phone, but in the app"): one row per notice, for an in-game ID.
+-- kind says what happened ('prep-confirmed', 'prep-removed', 'prep-rejected'); details holds what it is about.
+create table if not exists player_inbox (
+  id          bigint generated always as identity primary key,
+  player_id   text not null,
+  kind        text not null,
+  details     jsonb not null default '{}'::jsonb,
+  created_by  uuid default auth.uid() references accounts (id) on delete set null,
+  created_at  timestamptz not null default now(),
+  read_at     timestamptz
+);
+create index if not exists player_inbox_player on player_inbox (player_id, created_at desc);
+alter table player_inbox enable row level security;
+drop policy if exists "players read their notices" on player_inbox;
+create policy "players read their notices" on player_inbox for select to authenticated using (public.owns_game_account(player_id) or public.is_admin());
+drop policy if exists "admins write notices" on player_inbox;
+create policy "admins write notices" on player_inbox for insert to authenticated with check (public.is_admin());
+drop policy if exists "players mark their notices read" on player_inbox;
+create policy "players mark their notices read" on player_inbox for update to authenticated using (public.owns_game_account(player_id)) with check (public.owns_game_account(player_id));

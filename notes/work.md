@@ -3,7 +3,182 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (8d75499e, pushed 16:37 on her word; nothing live)
+## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:15 on her word; nothing live; git ls-remote origin preview for the commit)
+
+Pushed 22:15 (1db8fefc, preview), on her "just fix what I said already": three lists use the PHONE'S skill layout
+(tiles in one row, speed line under; the phone's rules written again for .lists-three at the end of svs-prep.css);
+a phone list has one line per spot (names beside the time, as many as fit whole, then +N); Exalted pieces stay on show
+while one is only planned (the tree shows by itself once all five are at their last level).
+ASKED BY HER AND STILL NOT THERE (told her 22:15): troop resource cost on Training (20:03; T12 base costs not known);
+the "set your buffs" notice a week before and showing the page to everyone only once the buffs are set (18:41);
+testing in her real browser (only one pass, 19:40); from earlier today: More buildings, Exalted requirements between
+researches, carrying a player's numbers to the next preparation, the patch-note warning about cancelling.
+
+21:58 she could not keep up with the questions ("I can't follow, I don't even know what you are asking"). PARKED, do not
+raise again until she does: the phone list one-line mock-up; Exalted pieces staying on show while one is planned; troop
+cost on Training; a notice when a rejected player is added back; the phone's skill tiles for three lists (her idea,
+21:55; the open point was the full-width speed line); hiding the page until the buffs are set; the "set your buffs"
+notice. Pushed 22:05 (80ab0523, preview): Apply and Add player are the site's own button with its plus (SPOT_PLUS, its
+colours defined once on the page), both on an opened free spot; "+1" is a small dim mark. What she needs now: look at
+the preview and say release, or say what is wrong. One thing at a time.
+
+Pushed 21:50-22:00 (d8f64f02, preview), her 21:33-21:43: a skill's name and bonus are a pair centred beside its picture
+(switch or level top right); three lists: Research and Training skills on the four columns; the phone top bar stays on
+one row with the bug button and a long name; the stockpile folded is one line, each amount short beside its small
+picture; the phone's calculator line IS the button ("Go to calculator", the blue of chosen buttons, tap anywhere). She
+REFUSED boxes inside the panel and arrows there (21:42-21:43): never add a panel inside a panel, or arrows, to say
+"tappable".
+WAITS FOR HER WORD: the phone list "very wide and empty" (she does not want two columns: "fix that one column"); a
+mock-up with one line per spot (names beside the time) was sent, NOT built; Exalted pieces staying on show while one
+is only planned.
+
+Pushed 21:30-21:45 (preview), her 21:13-21:28: BUG REPORTS ARE TICKETS (her: "Build the ticket too"): tables bug_reports
+and bug_report_messages (supabase/bug-reports.sql, applied), src/ui/bug-report.ts + src/data/bug-reports.ts; the top
+bar button is her bug picture alone (public/images/site/report-a-bug.png, "Report a bug" on hover), with a mark when a
+report waits; it opens the reports as cards (Open / Fixed), a new report, and a report's thread; admins set New / In
+progress / Fixed; the sender gets an inbox notice when an admin writes and when it is fixed (pressing it opens the
+report). Lists: spots fill the list exactly (fitLists sets --spot-h; no gap over the first spot, none under the last, no
+snapping: snapping made the last spot jump). Advanced Training on by default (noAdvancedTraining). Research tabs close
+under the skills; a skill's level has no Confirm (press away keeps it); the speed box stops at 999.9; three lists:
+what a skill gives wraps so the row stays in the panel.
+OPEN: her saved plan has Infantry: Exalted Armament 0 -> MAX, so Exalted shows 1; she could not see it because a troop
+whose five pieces are at or planned to their last level shows its tree, not its pieces (told her; waits for her word).
+
+Pushed 21:10-21:25 (1b241e60, preview), her 21:05-21:11: a building card has three centred looks (nothing planned:
+larger picture; planned: the settled card; maxed: blue) and moves from one to the other (CARD_WAS / .turn); your own
+comment in an opened spot is pressed to change it; the rejection comment is KEPT (svs_prep_rejected.reason, applied
+with her yes) and shown under the rejected player; Report a bug is a button in the TOP BAR of every page (not in the
+menu: "it has to be visible"), src/ui/bug-report.ts, sends a player_inbox row (kind bug-report, player_id owner) shown
+in the owner's inbox.
+Still to do: test on the real preview (reject sent, add back, add player saved, comment, account swap); phone lists
+still end on a cut spot (spots there are of different heights).
+
+Pushed 21:03 (b213e444, preview), her 20:45-20:58: NO CUTS: the building cards' box shows whole rows only (.sp-bscroll,
+--fit/--rows, stops on a row) and every list shows whole spots only (fitLists); the building card is the settled
+two-list card at every number of lists (picture 3.25rem, never scaled up; do not change it again); Construction for
+two AND three lists stands on the same four columns: skills, the speed card (one column, beside the two skill rows)
+and the buildings; four lists or more on a computer are shown by day with the phone's day tabs (the four-list left
+column and tools/css/four-lists.py are gone).
+STILL TO DO from her 20:45: tap (phone) / double click (computer) on your own comment edits it; keep the rejection
+comment in the database (she said "Keep the rejection comment because that is needed": add the reason column and
+write it); test on the real preview: reject sent, add back, add player saved, comment, account swap; propose a
+"Report a bug" button, generic for the site, that sends her a message (mockup first).
+
+Pushed 20:40 (5be330cf, preview), her 20:15-20:37 review: four lists keep the calculator OPEN IN THE LEFT COLUMN in the
+phone's formatting (not a pop-up; rules written by tools/css/four-lists.py, run it after any phone rule of the left
+panel changes), Train and Promote both fit there; the building cards' grid sits in .sp-bscroll so every card is one
+height; cards one colour at every width (--card-on / --card-off, a little see-through); on a computer with two or three
+lists the trees are as tall as their panel (--uy; not the Exalted wheel) and the cost stands under a planned upgrade
+(COST.under, every tree's lay() gives the room), on the pointer no more there; a research's pop-up: the tree waits for
+Confirm, six levels or fewer in rows of three, picture at its tree size; Cancel/Confirm small in every pop-up; Apply
+opens the comment pop-up at once (every Apply, that day's comment in it); pop-ups close each other; days boxes fit
+9,999; "1M" not "1000K". Checked with fit.py at 1280/1491/1864/2560 for 2, 3 and 4 lists: nothing cut or outside.
+
+Her 18:37-18:49 messages, built and pushed: the arrows between the Exalted pieces are marks turned along their way,
+faint to strong, from one piece's edge to the stud on the next (arrowsBetween in piecesShape; TreeMark); no picture is
+dimmed, grey lines and the lock say what is closed; an upgrade's cost shows on hover and in the "Upgrade to" picker, not
+under the research; Preparation is SvS's first tab, and for players the other tabs come by where the week is
+(svsHiddenTabs in main.ts: before the preparation only Preparation; once it started Battle and Rules, and Side by side
+once the opponent is set; admins keep all); today's list has a border and is the one a phone opens on; building cards
+are on their middle line (levels as "now -> to"), the maxed one bigger with MAXED and "Total cost"; a skill's whole
+card is pressed and its level is picked in the site's picker (pop kind 'skill'); the speed card is a label.
+18:55: no browser list is left on the page (Training's promote/train and tiers, the Add appointment time: pop kind
+'tier', prep.adding.time); the maxed building has a small "Maxed" and its whole card opens its levels.
+19:08: MAX is written on a maxed building's picture and its card is as short as the others; Training is cards in the
+buildings' style (sp-bcard building troop; .sp-way for promote or train), new rows start from the picked account's own
+tier (PrepSource.tier, from the game read; when no read is there it still falls to the highest tier); the Add
+appointment time is a centred scrolling list of from-to times. Training's cost is a later step (her word).
+19:15-19:16: a level chip is one box on a computer too (.sp-set-box > .sp-level has no background of its own); MAX is
+a tiny pill at the right of the maxed building's picture; New appointment has its title, the preparation's pop-up look
+and the time on one line that opens the list of free times (prep.adding.times); her transparent pictures for the speeds
+are in public/images/form (construction-speed.png, research-speed.png; cropped to their content and made 512 px, not
+cut). Training's two panels: she said they make no sense; asked her whether it becomes one panel, NOT rebuilt yet.
+19:19-19:31: an opened spot nobody applied for keeps its size; Training is ONE panel with one Promote and one Train
+(the Add training button is gone once both are there; only an extra row saved before has a cross) and the chief order
+Advanced Training (+20% training speed, data/captures/svs-prep-buffs.md); a skill's level is a chip, "Lv. ?" until set;
+stockpile pictures no longer lift on hover or focus (they jumped at every key, because the page is drawn again while
+typing) and a stockpile box takes at most 9,999 days or 999,999 items (STOCK_MOST; the limit's size was my choice, she
+asked for a limit); the speed card on the one line of skills is a grid with its picture at the left; .sp-backdrop no
+longer dims. Power: the captured list of point actions (wostools-daily-brief.json, a guide) has none for building,
+research or troop power on any of the five days; told her.
+Tested on the real preview in her Chrome (1491 x 766): apply, its toast, withdraw, an empty spot opened, a confirmed
+spot opened, the building / research / skill pickers and Cancel, confirm with Undo, the reject pop-up (cancelled), the
+inbox, New appointment (opened, not saved), the settings (opened, not changed); no errors in the console; her data left
+as it was. NOT tested there: a reject sent, add back, a player added, a comment, the account swap, and the phone layout
+(her Chrome window cannot be made narrow; the phone is checked in the local renders only).
+19:41-19:44: a skill's switch or level is at the top of its card on every card (the text starts at the top, the control
+at the right end of the name's line); Promote and Train are TWO cards built as the buildings' are, with the three troop
+pictures of the tier (the site's rule for a troop's picture: 12 exalted, 11 helios); her single helmet is Training
+speed's picture; the one line of skills fits on Research and Training (tools: /tmp checks are gone with the chat, the
+check is: no child of .sp-buffs ends right of it, at 1491, 1864 and 2560). She does not like Training yet ("It's not how
+it works ... You have screenshots for in-game"): no screenshot of the game's own Train / Promote screen is in the repo
+or this chat; ask her for one before changing Training again.
+19:47-19:50: "with the buffs" is gone from the speed card (her: "Of course"); her screenshots of the game's Troop
+Promotion and of a camp are the reference for Training (uploads of this chat, not yet in data/captures): Promote shows
+the troops promoted, two green arrows and the troops they become, each tier's chip under its pictures; Train its tier's
+troops; her "game accurate" helmet is Training speed's picture (form/training-speed.png); a chief order's picture is
+shown whole.
+19:59: Train is shown first, Promote second (CSS order; the promotion is still worked out first). The skills' pictures
+have a fixed size on a computer (2.25rem) and the speed's card fills the rest of the one line again.
+20:02: the free room on the one line of skills is shared by all five cards (flex 1 1 auto each), not given to the
+speed's card. The line is full at her laptop window (618 px for five cards); asked her whether it stays one line.
+20:03, her: for troops "input the number of speeds, or at least tell the player how many troops they can train with
+those speeds and add resource cost for it too". The Train card already says how many troops the speedups left can train
+and which speedups it uses (shown to her with a picture). Resource cost NOT built: a troop's meat, wood, coal and iron
+differ by troop type at every tier (onechilledgamer.com/whiteout-survival-troop-guide, a guide, T1 to T11; matches what
+data/captures/troops.md says of WOS Nerds up to T10), no source has T12's base cost, and an account pays less by its
+research (her screenshot 19:49: 1 Exalted Marksman 3,759 meat, 5,562 wood, 933 coal, 301 iron; 1 Helios to Exalted
+926 / 1,370 / 230 / 74). Asked her which troop type the cost is for.
+20:06: Train's troops is a box (her: "only suggestions ... input the number ourselves to check"): empty, its
+placeholder is what the speedups left can train (RowOutcome.most) and that is what counts; a number typed is counted as
+a promotion's is, with what is missing under it (TrainingWork.row in svs-prep-plan.ts).
+20:08-20:12: Training's two cards take the panel's height and every number stands over its words (.sp-troop-stat;
+"Troops your speedups can train" under the box); Double Time counts unless turned off (amounts.noDoubleTime; the old
+doubleTime is no longer read); no dash in any picker, the picked tile pressed again lets go; Construction's speed card
+is built as the other two; on a computer an opened empty spot keeps Apply, Add player is the phone's (.sp-on-phone /
+.sp-on-computer); a building's card always shows what its upgrade is worth (paler when the stockpile is short; the
+total still counts what the stockpile reaches) and all building cards are one height (grid-auto-rows 1fr, the cost and
+points lines keep their place).
+Waiting on her: whether the notice to set the buffs a week before goes to admins' inbox; the
+page hidden from players until the buffs are set is NOT built.
+
+
+Her reviews at 18:21, 18:26, 18:31 and 18:34, built and pushed: research levels in the site's picker (highest first, beside
+the research on a computer), no arrows on the nodes, what is missing one under the other without a box, Helios opening
+room under an upgrade, the Exalted pieces staying until Research is asked for and joined by small arrows, the helm on
+top again when all are at MAX, lines grey until the research they lead to is open, locked ones fainter in colour; the
+stockpile and the calculator's settings fold away; trees fade out at the calculator's edge. The inbox is in the
+profile's menu (src/ui/player-profile.ts accountMenu, inboxPop in svs-prep.ts), not by the account. An opened spot does
+not repeat its people; Add player is drawn as Apply; an application's buttons sit beside what he has and his words;
+Reject asks first with a comment for the player (kept in the notice; a reason column on svs_prep_rejected was refused
+by the session's guard and is NOT in the database); the rejected stay on show with Add back. No dark sheet behind
+pop-ups. The word at the foot goes after 2.6 s.
+- Open question for her: whether adding back a rejected player should tell him. (The comment is answered: its
+  pop-up opens on Apply; do not ask again.)
+
+Her review at 18:15, built and pushed 18:21: an R4 who opens a free spot gets Add player where Apply was, and its
+pop-up only looks for the player (the list and the time are the spot's); the word at the foot has Undo and goes after
+three seconds, and notices are sent only then (a player taken off one spot and given another of the same list within
+that time gets one "Time changed" notice); Apply's word offers Add comment, and an applied row has the comment's
+pencil (comments are kept per day, under the day's first buff); the level picker opens beside its card on a computer.
+Buildings stay at 30 by default (her: "Leave it at 30"). She likes the level picker.
+
+Added 18:01-18:11 on her yes ("Yes, to everything"): tables svs_prep_rejected and player_inbox (supabase/svs-prep.sql,
+in the database); R4s reject an application for a spot; notices (confirmed, removed, rejected) to the player's inbox,
+a bell by the account on the Preparation page; on a phone R4s add a player from an opened spot; the buildings' level
+picker (FC10 down, then the steps), FC10 as a level with the maxed card. Pictures were sent as each was made; she has
+not yet answered on these looks, and the flow has not been clicked through on the preview.
+
+On the preview since 17:59 (25 Dec), reviewed by her as pictures first: the phone version (schedule line with the lion
+opening the settings, account and stockpile in one panel with pop-ups for an amount and for swapping the account, the
+calculator as one line that opens a page of its own, the site's day tabs, tight lists), the trees with lines carried to
+the pictures' middles and one tree at a time on a phone (tabs or a swipe), troop names as coloured class logos without
+the diamond, the Research Center's hexagon and line colour from her screenshots, her calculator logo, tabs as wide as
+their line, the schedule's line light blue. Her FC10 building pictures are in public/images/buildings/*-fc10.png, not used yet.
+- Asked for, not built: a "More buildings" button with the buildings before FC1 (phone and computer); the Training tab
+  redone; the Exalted requirements between researches; carrying a player's numbers into the next preparation; the inbox
+  anywhere but the Preparation page; the real click-through of the preview as a player and as an admin.
+- public/images/troops/*-exalted.png and *-helios.png exist (profile): candidates for the top of the Exalted trees.
 
 First buff day is Monday 28 Dec. She approves looks from pictures in the chat first; the preview only on her word.
 On the preview, at desktop sizes: the schedule and the lists as before; the player's panel with the stockpile row and the

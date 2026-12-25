@@ -40,3 +40,12 @@ Skill +10%, Active Debuff, Other; they say "Points are based on base research ti
 
 Not known yet: whether the Construction Speed in the game's Bonus Overview already has Zinman's 15% in it; which points
 the game gives for an upgrade (the wiki calculator's base-time number or speedups and crystals used).
+
+## Chief order Advanced Training (her screenshot from the game, sent in the chat on 25 Dec 2026 at 19:31)
+
+- "Advanced Training. Chief Order Effect: Increases troop training speed by 20% for 2 hours. Cooldown: 1 day(s) 23 hour(s)".
+- On the Training calculator as a switch, off until the player turns it on; it adds 20 to the training speed
+  (ADVANCED_TRAINING in src/ui/svs-prep-plan.ts). That it adds up with the other training speeds the way they add up with
+  each other is taken from how the speeds are already counted, not read from the game.
+- Her pictures for it and for the speeds (transparent, cropped to their content, 512 px): public/images/form/
+  advanced-training.png, training-speed.png, research-speed.png, construction-speed.png.
