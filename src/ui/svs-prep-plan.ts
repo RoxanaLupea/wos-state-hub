@@ -117,7 +117,7 @@ export const TROOP_TIERS: number[] = Object.keys(TROOPS).map(Number).sort((x, y)
 // What a buff makes of what the account has. Each buff is one of these; they differ in their rows and in what counts
 // when nothing is calculated.
 abstract class Work<Row> {
-  constructor(readonly id: BuffId, private readonly ownDays: PlainAmount, private readonly ownSpeed: PlainAmount) {}
+  constructor(readonly id: BuffId, private readonly ownDays: PlainAmount, readonly ownSpeed: PlainAmount) {}
   outcome(stock: Stock, amounts: Amounts, plan: BuffPlan<Row>, title: number): BuffOutcome {
     stock.own = amounts[this.ownDays] * DAY_SECONDS;
     const outcome: BuffOutcome = { calculated: this.planned(plan), points: 0, days: 0, rows: [], generalLeft: stock.general, refinedLeft: stock.refined };

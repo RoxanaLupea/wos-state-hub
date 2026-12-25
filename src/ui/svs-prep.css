@@ -1249,6 +1249,8 @@
   .sp-node-gauge { position: absolute; left: calc(var(--u) * -37.5); top: calc(var(--u) * -12); width: calc(var(--u) * 120); height: calc(var(--u) * 120); fill: none; stroke: #2A3350; stroke-width: 5; stroke-linecap: round; pointer-events: none; }
   .sp-node-gauge .has { stroke: var(--line, var(--troop)); }
   .sp-node-gauge .plans { stroke: color-mix(in srgb, var(--ours) 80%, #fff); }
+  .sp-tree-go { position: absolute; right: 0; top: 0; height: 100%; padding: 0 calc(var(--u) * 7); border-radius: calc(var(--u) * 5); border: 1px solid color-mix(in srgb, var(--ours) 70%, transparent); background: color-mix(in srgb, var(--ours) 14%, #1E263E);
+    font: inherit; font-size: calc(var(--u) * 11.5); font-weight: 800; letter-spacing: 0; text-transform: none; color: #fff; cursor: pointer; }
   /* A piece the game has not opened yet: there to see, dimmed, with a lock. */
   .sp-node.closed .sp-node-pic img { filter: grayscale(0.75) brightness(0.62); }
   .sp-node.closed .sp-node-pic img.sp-node-ring { filter: grayscale(0.55) brightness(0.72); }

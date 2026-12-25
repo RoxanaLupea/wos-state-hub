@@ -345,7 +345,6 @@ abstract class BuffKind {
   // The buff's calculator: the speed its rows use, added up; the rows; then Add and the buff's total on one line.
   calculator(plans: Plans, all: Outcomes, amounts: Amounts): string {
     const outcome = all[this.id];
-    const estimate = this.estimate(outcome);
     return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div>` +
       // No rows yet: the place keeps its size and says what it is for (page-style: one faint sentence, never an empty box).
       `<div class="sp-rows">` + (plans[this.id].rows.length ? plans[this.id].rows.map((_, index) => outcome.rows[index] ? this.row(index, plans, outcome.rows[index]) : '').join('')
@@ -439,7 +438,6 @@ class ConstructionBuff extends UpgradeKind {
   override calculator(plans: Plans, all: Outcomes, amounts: Amounts): string {
     const rows = plans.construction.rows;
     const outcome = all.construction;
-    const estimate = this.estimate(outcome);
     const missing = planMissing('construction', amounts, rows, all);
     const widgets = rows.map((row, index) => { const name = UPGRADES.construction[row.what].name;
       return this.upgradeCard(`construction|${index}`, row, name, 'buildings/' + name.toLowerCase().replace(/[^a-z]+/g, '-'), amounts, outcome.rows[index]?.points ?? 0, missing[index]); }).join('');
@@ -486,9 +484,11 @@ class ResearchBuff extends UpgradeKind {
       // The research total less what the other kinds give, so that it reads the same as the calculator's total when only this kind is planned.
       const points = Math.max(0, outcome.points - rows.reduce((sum, row, index) => sum + (UPGRADES.research[row.what].group.startsWith(kind + ', ') ? 0 : outcome.rows[index]?.points ?? 0), 0));
       const kindTabs = `<div class="sp-tabs" role="tablist" aria-label="Research">${kinds.map(one => tab(groups.find(name => name.startsWith(one + ', ')) ?? one, one, one === kind, plannedIn(name => name.startsWith(one + ', ')))).join('')}</div>`;
-      // Exalted: a troop's column shows its pieces until the five are at their last level, then its tree; or the one asked for.
+      // Exalted: a troop's column shows its pieces until the five are at their last level or planned up to it, then its
+      // tree, so that what comes after can be planned in the same go (her, 25 Dec 16:33: "if they select all of these to max
+      // ... they should be able to plan the next ones too"); or the one asked for.
       const shapes = kind !== 'Exalted' ? treesOf(kind) : TROOPS.map(troop => { const both = exaltedOf(troop), asked = prep.exaltedShows[troop];
-        return (asked ?? (this.partsAt(both.pieces.places.slice(0, 5).map(place => place.name), rows) < 5 ? 'pieces' : 'tree')) === 'pieces' ? both.pieces : both.tree; });
+        return (asked ?? (this.partsAt(both.pieces.places.map(place => place.name), rows, true) < both.pieces.places.length ? 'pieces' : 'tree')) === 'pieces' ? both.pieces : both.tree; });
       // One total for the trees, at the top right (her, 14:13: "we are just gonna keep one total somewhere"; 14:25: "The
       // points will be written at the top right").
       return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-groups">${kindTabs}<span class="sp-kind-total"><b>${points ? '+' + whole(points) : '0'}</b><span>points</span></span></div>` +
@@ -515,10 +515,10 @@ class ResearchBuff extends UpgradeKind {
     return `<svg class="sp-node-gauge" viewBox="-60 -60 120 120" aria-hidden="true">${Array.from({ length: top }, (_, at) => { const start = -158 + at * span + gap / 2, end = -158 + (at + 1) * span - gap / 2;
       return `<path class="${at < from ? 'has' : at < to ? 'plans' : ''}" d="M${point(start)}A${radius} ${radius} 0 0 1 ${point(end)}"/>`; }).join('')}</svg>`;
   }
-  // How many of these researches are at their last level.
-  private partsAt(names: string[], rows: UpgradeRow[]): number {
+  // How many of these researches are at their last level; or, with planned, at it or planned up to it.
+  private partsAt(names: string[], rows: UpgradeRow[], planned = false): number {
     if (!RESEARCH_AT.size) UPGRADES.research.forEach((one, at) => RESEARCH_AT.set(one.name, at));
-    return names.filter(name => { const what = RESEARCH_AT.get(name) ?? -1; const row = rows.find(one => one.what === what); return !!row && row.from >= UPGRADES.research[what].levels.length - 1; }).length;
+    return names.filter(name => { const what = RESEARCH_AT.get(name) ?? -1; const row = rows.find(one => one.what === what); return !!row && (planned ? Math.max(row.from, row.to) : row.from) >= UPGRADES.research[what].levels.length - 1; }).length;
   }
   private tree(shape: TreeShape, rows: UpgradeRow[], missing: Missing[], outcome: BuffOutcome): string {
     if (!RESEARCH_AT.size) UPGRADES.research.forEach((one, at) => RESEARCH_AT.set(one.name, at));
@@ -538,7 +538,7 @@ class ResearchBuff extends UpgradeKind {
       const grew = (resized ? ' resized' : '') + (place.scale ? ' scaled' : '');
       // The Exalted troop, standing for its five pieces: how many of them are at their last level, and it opens them.
       if (place.parts) { const done = this.partsAt(place.parts, rows), all = place.parts.length;
-        return `<div class="sp-node${done === all ? '' : ' locked'}${moved ? ' moved' : ''}" title="${place.name}" style="${at}"><button type="button" class="sp-node-pic ring" data-prep="xstep|${place.opens}|${shape.title}">${place.ring ? `<img class="sp-node-ring" src="${ITEM(place.ring)}" alt="">` : ''}<img src="${ITEM(place.picture)}" alt="${place.name}" style="--box:${place.box}"><b>${done === all ? 'MAX' : `${done}/${all}`}</b></button></div>`; }
+        return `<div class="sp-node${this.partsAt(place.parts, rows, true) === all ? '' : ' locked'}${moved ? ' moved' : ''}" title="${place.name}" style="${at}"><button type="button" class="sp-node-pic ring" data-prep="xstep|${place.opens}|${shape.title}">${place.ring ? `<img class="sp-node-ring" src="${ITEM(place.ring)}" alt="">` : ''}<img src="${ITEM(place.picture)}" alt="${place.name}" style="--box:${place.box}"><b>${done === all ? 'MAX' : `${done}/${all}`}</b></button></div>`; }
       const { what, index, row } = rowOf(place.name);
       if (what < 0) return '';
       const thing = UPGRADES.research[what], top = thing.levels.length - 1, planned = row.to > row.from;
@@ -567,7 +567,10 @@ class ResearchBuff extends UpgradeKind {
         `<span class="sp-node-gives">${gives}</span></div>`;
     }).join('');
     // At its head the troop's diamond with its class picture and the tree's name, centred over it (her, 14:54).
-    const head = !shape.head ? '' : `<div class="sp-tree-head">${shape.tone === 'center' ? '' : `<span class="sp-diamond"><img src="${ITEM(`troops/${shape.tone === 'marksman' ? 'marksmen' : shape.tone}-class`)}" alt=""></span>`}<span>${shape.title}</span></div>`;
+    // The pieces, once all of them are at their last level or planned up to it, have the way to the tree at their head.
+    const toTree = laid.places.every(place => place.strict) && this.partsAt(laid.places.map(place => place.name), rows, true) === laid.places.length
+      ? `<button type="button" class="sp-tree-go" data-prep="xstep|tree|${shape.title}">Research ›</button>` : '';
+    const head = !shape.head ? '' : `<div class="sp-tree-head">${toTree}${shape.tone === 'center' ? '' : `<span class="sp-diamond"><img src="${ITEM(`troops/${shape.tone === 'marksman' ? 'marksmen' : shape.tone}-class`)}" alt=""></span>`}<span>${shape.title}</span></div>`;
     return `<div class="sp-tree-slot"><div class="sp-tree ${shape.tone}${shape.line ? ' ' + shape.line : ''}" style="--w:${shape.width};--h:${laid.height}">${head}<svg viewBox="0 0 ${shape.width} ${laid.height}" aria-hidden="true">${laid.paths.map((path, at) => { const before = was?.paths[at];
       return before && before !== path ? `<path class="moved" d="${path}" style="--was:path('${before}')"/>` : `<path d="${path}"/>`; }).join('')}</svg>${nodes}</div></div>`;
   }
@@ -790,7 +793,6 @@ function accountLine(): string {
 // The left side: who is answered for, a card per buff for what he has, then the calculator.
 // A level as the game marks it: a Fire Crystal level is its badge (public/images/troops/fc1 to fc10), a step inside it the
 // badge and its number ("FC5-2"); the levels before the first badge are their words ("30", "30-3").
-function levelMark(name: string): string { return `<b>${name}</b>`; }
 
 // The player's stock (her, 25 Dec 04:03: "just have them insert their stockpile ... 4 types of speeds and then 3 types of
 // materials, and that's it"): seven items as the site shows items, the picture in its tile, the amount typed under it, its
@@ -849,43 +851,10 @@ function stockMarkup(a: Amounts, all: Outcomes): string {
     stockItem('speedup-research', 'Research speedups', 'researchDays', a, left.research, true) + stockItem('speedup-training', 'Training speedups', 'trainingDays', a, left.training, true) +
     stockItem('form/FC', 'Fire Crystals', 'fireCrystals', a, left.crystals) + stockItem('form/FCS', 'Fire Crystal Shards', 'shards', a, left.shards) + stockItem('form/RFC', 'Refined Fire Crystals', 'refined', a, left.refined) + `</div></div>`;
 }
-// The account's spots in a list, under what it brings that day: spots in a row are one range (01:30-04:00), the confirmed
-// ones green with their tick, then the ones applied for; three of them, then how many more (her, 25 Dec 04:33: "let's say
-// someone books all 48 spots. How are you gonna display that?"). None yet: one faint sentence.
-const SPOTS_SHOWN = 1;
-function ranges(spots: number[]): string[] {
-  const sorted = [...spots].sort((a, b) => a - b), out: string[] = [];
-  for (let at = 0; at < sorted.length; at++) {
-    let last = at;
-    while (last + 1 < sorted.length && sorted[last + 1] === sorted[last] + 1) last++;
-    out.push(spotText(sorted[at]).split('-')[0] + '-' + spotText(sorted[last]).split('-')[1]);
-    at = last;
-  }
-  return out;
-}
-function mySpots(listKey: string): string {
-  const held = Object.entries(prep.confirmed).filter(([key, one]) => key.startsWith(listKey + '|') && one.id === myId()).map(([key]) => Number(key.split('|').pop()));
-  const asked = (prep.mine.spots[listKey] ?? []).filter(spot => !held.includes(spot));
-  const all = [...ranges(held).map(text => `<span class="sp-myspot held">${TICK}${text}</span>`), ...ranges(asked).map(text => `<span class="sp-myspot">${text}</span>`)];
-  if (!all.length) return `<span class="sp-nospot">No spot yet</span>`;
-  return all.slice(0, SPOTS_SHOWN).join('') + (all.length > SPOTS_SHOWN ? `<span class="sp-myspot more">+${all.length - SPOTS_SHOWN}<span> more</span></span>` : '');
-}
-// What the stock brings to each list's day, in points, large (25 Dec 04:07: the estimate belongs to the day applied for):
-// exact once the day's buffs are calculated, about (≈) from the stock alone.
-function bringMarkup(all: Outcomes, list: Section[], prepStart: number): string {
-  return `<div class="sp-bring"><b class="sp-part-title">Appointments</b><div class="sp-bring-days">` + list.map(section => section.titles.map(title => {
-    const estimate = section.estimate(prep.mine, title);
-    const about = estimate.points > 0 && section.buffs.some(buff => !all[buff.id].calculated) ? '≈ ' : '';
-    const date = dateOf(section.dayNumber(prepStart));
-    return `<div class="sp-bring-day"><small>${FULL_WEEKDAYS[date.getUTCDay()]}${section.titles.length > 1 ? ' · ' + TITLE_NAME[title] : ''}</small>` +
-      `<b data-bring="${section.listKey(title)}">${about}${whole(estimate.points)}</b><div class="sp-bring-spots">${mySpots(section.listKey(title))}</div></div>`;
-  }).join('')).join('') + `</div></div>`;
-}
 function formsMarkup(): string {
   ConstructionBuff.everyBuilding(prep.mine.plans);
   ResearchBuff.tidy(prep.mine.plans);
   const all = outcomes(prep.mine.amounts, prep.mine.plans);
-  const list = sections();
   return accountLine() + `<div class="sp-mine-body">` + stockMarkup(prep.mine.amounts, all) + calculatorCard(all) + `</div>`;
 }
 // The calculator: its name, the pick among the three buffs as words and the picked buff's total on one line (her, 25 Dec
@@ -961,7 +930,7 @@ function applicationLine(section: Section, one: Applicant | Holder, estimate: st
 // Applied, his own spot Confirmed: a tap on either asks before taking it back. A tap on a row with people opens it:
 // everyone who applied, with what they have; R4s have Confirm there. wide: two lists only, with room for more names
 // (two columns of times were tried and dropped; her, 25 Dec 03:15: "we display nothing").
-function listCard(section: Section, title: Title, admin: boolean, index: number, prepStart: number, wide: boolean): string {
+function listCard(section: Section, title: Title, admin: boolean, index: number, prepStart: number, _wide: boolean): string {
   const listKey = section.listKey(title);
   const mine = prep.mine.spots[listKey] ?? [];
   const everyone = applicants();
