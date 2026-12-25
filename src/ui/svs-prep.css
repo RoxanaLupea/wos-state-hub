@@ -1539,6 +1539,9 @@ button.sp-bcard.building { border: none; font: inherit; color: inherit; cursor: 
 .sp-buffs.line .sp-speedcard-name img { grid-row: 1 / 3; width: 1.5rem; height: 1.5rem; }
 .sp-buffs.line .sp-speedcard-name b { grid-column: 2; grid-row: 1; white-space: nowrap; }
 .sp-buffs.line .sp-speedcard-line { grid-column: 2; grid-row: 2; }
+/* A picture that is a whole object (her chief orders' books, the pet's skill, a title) is shown whole in its card,
+   never filled to the square and cut (her, 25 Dec 19:45: "Is chief order cut"). */
+.sp-buffs .sp-setting .sp-setting-pic > img[src*="/form/"], .sp-buffs .sp-setting .sp-setting-pic > img[src*="president-skills"], .sp-buffs .sp-setting .sp-setting-pic > img[src*="/titles/"] { object-fit: contain; border-radius: 0; }
 /* A skill's levels and "none" in rows of six, so five levels and none make one row. */
 .sp-tiers.plain.six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .sp-tiers.plain.six .sp-tier { padding-left: 0; padding-right: 0; }
