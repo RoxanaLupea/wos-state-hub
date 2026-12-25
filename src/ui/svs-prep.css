@@ -1156,3 +1156,64 @@
   .sp-trees { zoom: 1.04; }
   .sp-page.lists-three .sp-trees { zoom: 0.9; }
 }
+
+/* 25 Dec 14:36, her words. A skill's card: "the image of the expert on the left and then the name and the bonus on the
+   right, and the level has to be discrete"; the picture as tall as the words; a long name on two lines with what it gives
+   under it. The trees: the troop's diamond and name at the top; the research pictures; a tree as big as its place allows,
+   every size in it counted in the tree's own unit. */
+@media (min-width: 1000px) {
+  .sp-buffs .sp-setting, .sp-buffs.line .sp-setting, .sp-page.lists-three .sp-buffs.line .sp-setting { display: flex; align-items: stretch; gap: 0.4375rem; padding: 0.3125rem 0.4375rem 0.3125rem 0.3125rem; }
+  .sp-buffs .sp-setting > img, .sp-page.lists-three .sp-buffs .sp-setting > img, .sp-page.lists-three .sp-buffs.line .sp-setting > img { align-self: stretch; width: auto; height: auto; min-height: 2rem; max-height: 2.5rem; aspect-ratio: 1; border-radius: 22%; object-fit: cover; object-position: center top; }
+  .sp-buffs .sp-setting > img[src*="/form/"], .sp-buffs .sp-setting > img[src*="president-skills"], .sp-buffs .sp-setting > img[src*="/titles/"] { object-fit: contain; border-radius: 0; }
+  .sp-setting-text { display: flex; flex-direction: column; justify-content: center; gap: 0.125rem; min-width: 0; }
+  .sp-setting-top { display: flex; align-items: baseline; justify-content: flex-start; gap: 0.375rem; }
+  .sp-setting-top b, .sp-buffs.line .sp-setting-top b, .sp-page.lists-three .sp-buffs.line .sp-setting-top b { font-size: 0.8125rem; line-height: 1.15; font-weight: 800; color: #fff; white-space: nowrap; }
+  .sp-br { display: inline; }
+  .sp-buffs .sp-setting-gives, .sp-buffs.line .sp-setting-gives, .sp-page.lists-three .sp-buffs.line .sp-setting-gives { font-size: 0.6875rem; line-height: 1.15; white-space: nowrap; }
+  /* The level: small words with their arrow, no box. */
+  .sp-buffs .sp-setting .sp-set-box, .sp-buffs.line .sp-setting .sp-set-box:has(.sp-set-pick), .sp-page.lists-three .sp-buffs.line .sp-setting .sp-set-box:has(.sp-set-pick) { width: auto; height: auto; padding: 0; border: none; background: none; }
+  .sp-buffs .sp-setting .sp-set-box { position: relative; display: inline-flex; align-items: baseline; gap: 0.125rem; }
+  .sp-buffs .sp-setting .sp-set-box::after { content: '▾'; font-size: 0.625rem; line-height: 1; color: #B9C2D9; pointer-events: none; }
+  .sp-buffs .sp-setting .sp-set-pick { width: auto; height: auto; padding: 0; font-size: 0.6875rem; line-height: 0.9375rem; font-weight: 700; color: #B9C2D9; background: none; field-sizing: content; }
+  .sp-buffs .sp-setting .sp-set-pick:hover, .sp-buffs .sp-setting.on .sp-set-pick { color: #fff; }
+  .sp-buffs .sp-setting .sp-switch { align-self: flex-start; margin-left: auto; }
+  .sp-buffs .sp-switch i { width: 1.625rem; height: 0.9375rem; }
+  .sp-buffs .sp-switch i::after { width: 0.6875rem; height: 0.6875rem; }
+  .sp-buffs .sp-switch.on i::after { transform: translateX(0.6875rem); }
+
+  .sp-trees { zoom: 1; align-items: stretch; justify-content: stretch; gap: 0.25rem; }
+  .sp-page.lists-three .sp-trees { zoom: 1; }
+  .sp-tree-slot { flex: 1; min-width: 0; min-height: 0; display: flex; justify-content: center; container-type: size; }
+  .sp-tree { --u: min(100cqh / 310, 100cqw / 244, 1.3px); width: calc(var(--u) * 244); height: calc(var(--u) * 310); }
+  .sp-tree > svg { stroke-width: 2.2; }
+  .sp-tree-head { left: 50%; top: 0; transform: none; gap: 0; }
+  .sp-tree-head i { position: absolute; left: calc(var(--u) * -11); top: 0; width: calc(var(--u) * 22); height: calc(var(--u) * 22); display: flex; align-items: center; justify-content: center; }
+  .sp-tree-head i::before { content: ''; position: absolute; inset: 14.6%; transform: rotate(45deg); border-radius: 14%; background: var(--troop); box-shadow: 0 0 calc(var(--u) * 6) color-mix(in srgb, var(--troop) 60%, transparent); }
+  .sp-tree-head img { position: relative; width: calc(var(--u) * 13); height: calc(var(--u) * 13); filter: brightness(0) invert(1); }
+  .sp-tree-head span { position: absolute; left: calc(var(--u) * 17); top: 0; font-size: calc(var(--u) * 12); line-height: calc(var(--u) * 22); letter-spacing: 0.08em; white-space: nowrap; }
+  .sp-node { width: calc(var(--u) * 34); }
+  .sp-node-pic { width: calc(var(--u) * 34); height: calc(var(--u) * 34); border: none; border-radius: 18%; background: none; box-shadow: 0 0 calc(var(--u) * 7) color-mix(in srgb, var(--troop) 40%, transparent); }
+  .sp-node-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .sp-node-pic b { position: relative; padding-bottom: calc(var(--u) * 2); font-size: calc(var(--u) * 10.5); text-shadow: 0 1px 2px #000, 0 0 3px #000, 0 0 2px #000; }
+  .sp-node-name { margin-top: calc(var(--u) * 1); font-size: calc(var(--u) * 10); line-height: calc(var(--u) * 11); }
+  .sp-node-up { min-width: calc(var(--u) * 22); height: calc(var(--u) * 12); border-radius: calc(var(--u) * 6); }
+  .sp-node-up span { font-size: calc(var(--u) * 10.5); line-height: calc(var(--u) * 12); }
+  .sp-node.locked .sp-node-pic { opacity: 0.5; filter: grayscale(0.7); box-shadow: none; }
+  /* The picture exactly as tall as the words beside it ("the icon will be the height of the text"). */
+  .sp-setting-pic { position: relative; flex: none; align-self: stretch; aspect-ratio: 1; }
+  .sp-setting-pic img, .sp-buffs .sp-setting .sp-setting-pic > img { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; max-height: none; border-radius: 22%; object-fit: cover; object-position: center top; }
+  .sp-setting-pic img[src*="/form/"], .sp-setting-pic img[src*="president-skills"], .sp-setting-pic img[src*="/titles/"] { object-fit: contain; border-radius: 0; }
+  .sp-buffs.line .sp-setting-gives { font-size: 0.65625rem; }
+  /* Three lists: the panel is narrower, so the pictures stop at a size and the words are a little smaller. */
+  .sp-page.lists-three .sp-buffs.line { gap: 0.1875rem; }
+  .sp-page.lists-three .sp-buffs.line .sp-setting { gap: 0.3125rem; padding: 0.25rem 0.3125rem 0.25rem 0.25rem; }
+  .sp-page.lists-three .sp-setting-pic { align-self: center; height: 2rem; }
+  .sp-page.lists-three .sp-buffs.line .sp-setting-top b, .sp-page.lists-three .sp-buffs.line .sp-speedcard-name b { font-size: 0.75rem; }
+  .sp-page.lists-three .sp-buffs.line .sp-setting-gives { font-size: 0.625rem; }
+  .sp-page.lists-three .sp-buffs.line .sp-speedcard { padding: 0.25rem 0.3125rem; flex: 0 1 auto; }
+  .sp-page.lists-three .sp-buffs.line .sp-setting { gap: 0.25rem; padding: 0.25rem 0.25rem 0.25rem 0.1875rem; }
+  .sp-page.lists-three .sp-buffs.line .sp-speedcard-total { font-size: 0.875rem; }
+  .sp-page.lists-three .sp-buffs.line .sp-speedcard .sp-set-box .sp-box-in { width: 1.5rem; font-size: 0.75rem; }
+  .sp-page.lists-three .sp-buffs.line .sp-speedcard .sp-set-box { padding: 0 0.1875rem; }
+  .sp-page.lists-three .sp-buffs.line .sp-speedcard-line { gap: 0.1875rem; }
+}

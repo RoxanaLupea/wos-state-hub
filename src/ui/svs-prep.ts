@@ -96,9 +96,9 @@ const chip = (icon: string, full: string, words: string) => `<span title="${full
 // we can put them from top to bottom for all three"): where each place sits, in the tree's own units, the middle of its
 // picture across from the tree's middle and its top down; and the lines between them, each leaving a picture by a side or
 // its foot so that it does not run through the words under it.
-const TREE = { width: 244, height: 284, node: 34 };
-const TREE_PLACES: Record<HeliosRole, [number, number]> = { squad: [0, 4], lethality: [-56, 41], health: [56, 41], legion: [0, 78], attack: [-92, 115], defense: [92, 115],
-  unlock: [0, 152], healing: [-64, 189], firstAid: [64, 189], training: [0, 226] };
+const TREE = { width: 244, height: 310, node: 34, head: 22 };
+const TREE_PLACES: Record<HeliosRole, [number, number]> = { squad: [0, 30], lethality: [-56, 67], health: [56, 67], legion: [0, 104], attack: [-92, 141], defense: [92, 141],
+  unlock: [0, 178], healing: [-64, 215], firstAid: [64, 215], training: [0, 252] };
 // over: out of the side, across, then down onto the next one's head; bend: out of the side, down, into the next one's side,
 // turning at the given distance from the middle; down: straight down.
 const TREE_LINES: [HeliosRole, HeliosRole, 'over' | 'down' | number][] = [['squad', 'lethality', 'over'], ['squad', 'health', 'over'], ['lethality', 'legion', 28], ['health', 'legion', 28],
@@ -112,7 +112,7 @@ const TREE_PATHS: string = TREE_LINES.map(([from, to, how]) => {
   if (how === 'over') return `M${middle + x1 + side * half} ${y1 + half}H${middle + x2}V${y2}`;
   const turn = Math.sign(x1) * how;
   return `M${middle + x1 - Math.sign(x1) * half} ${y1 + half}H${middle + turn}V${y2 + half}H${middle + x2 + Math.sign(x1) * half}`;
-}).map(path => `<path d="${path}"/>`).join('');
+}).concat(`M${TREE.width / 2} ${TREE.head}V${TREE_PLACES.squad[1]}`).map(path => `<path d="${path}"/>`).join('');
 const RESEARCH_AT = new Map<string, number>();
 
 abstract class BuffKind {
@@ -160,13 +160,15 @@ abstract class BuffKind {
     const building = this.id === 'construction', research = this.id === 'research';
     const agnes = Math.max(0, Math.min(5, Math.round(a.agnes)));
     const speed = this.name.toLowerCase() + ' speed';
-    // Four skills or fewer (Research, Training) sit on one line with the speed (her, 25 Dec 14:07: "All 5 will be on one
-    // line"); there a long name goes on two lines, broken at its middle space ("research advancement on 2").
+    // A skill's card (her, 25 Dec 14:36): "the image of the expert on the left and then the name and the bonus on the right,
+    // and the level has to be discrete"; the picture as tall as the words beside it. Four skills or fewer (Research,
+    // Training) sit on one line with the speed (14:07: "All 5 will be on one line"); there a long name goes on two lines,
+    // broken at its middle space ("research advancement on 2 lines, then the 10% research speed").
     const oneLine = !building;
     const shown = (name: string) => { if (!oneLine || name.length < 13) return name; const spaces = Array.from(name.matchAll(/ /g)).map(one => one.index ?? 0);
       const at = spaces.sort((x, y) => Math.abs(x - name.length / 2) - Math.abs(y - name.length / 2))[0]; return at ? `${name.slice(0, at)}<br class="sp-br"> ${name.slice(at + 1)}` : name; };
-    const card = (picture: string, name: string, control: string, gives: string, on: boolean) => `<div class="sp-setting${on ? ' on' : ''}">${picture ? `<img src="${ITEM(picture)}" alt="">` : SPEED_ICON}` +
-      `<b>${shown(name)}</b>${control}<span class="sp-setting-gives">${gives}</span></div>`;
+    const card = (picture: string, name: string, control: string, gives: string, on: boolean) => `<div class="sp-setting${on ? ' on' : ''}">${picture ? `<span class="sp-setting-pic"><img src="${ITEM(picture)}" alt=""></span>` : SPEED_ICON}` +
+      `<div class="sp-setting-text"><span class="sp-setting-top"><b>${shown(name)}</b>${control}</span><span class="sp-setting-gives">${gives}</span></div></div>`;
     const pick = (picture: string, name: string, key: PlainAmount, values: number[], gives: string) => card(picture, name,
       `<span class="sp-set-box"><select class="sp-set-pick" aria-label="${name}" data-amount="${key}"><option value="0"${a[key] ? '' : ' selected'}>—</option>` +
       values.map((value, at) => `<option value="${value}"${Math.round(Number(a[key])) === value ? ' selected' : ''}>Lv. ${at + 1}</option>`).join('') + `</select></span>`, gives, Number(a[key]) > 0);
@@ -372,6 +374,7 @@ class ResearchBuff extends UpgradeKind {
     const short = (role: HeliosRole) => role === 'squad' || role === 'legion' ? tree.roles[role].replace(/^\w+: /, '') : role === 'unlock' ? tree.roles[role]
       : role === 'healing' ? 'Healing' : role === 'firstAid' ? 'First Aid' : role === 'training' ? 'Training' : tree.roles[role].split(' ').pop() ?? '';
     const option = (value: number, words: string, picked: boolean) => `<option value="${value}"${picked ? ' selected' : ''}>${words}</option>`;
+    const troop = tree.troop.toLowerCase();
     const nodes = places.map(role => {
       const { what, index, row } = rowOf(role);
       if (what < 0) return '';
@@ -386,15 +389,16 @@ class ResearchBuff extends UpgradeKind {
       const key = index < 0 ? `research|n${what}` : `research|${index}`;
       const [x, y] = TREE_PLACES[role];
       const words = (level: number) => level === top ? 'MAX' : `${level}/${top}`;
-      return `<div class="sp-node${state}" style="left:${TREE.width / 2 + x - TREE.node / 2}px;top:${y}px">` +
-        `<label class="sp-node-pic" title="${full}: the level it is at"><b>${words(row.from)}</b><select aria-label="${full}, level now" data-plan="${key}|from">${thing.levels.map((_, at) => option(at, words(at), at === row.from)).join('')}</select></label>` +
+      return `<div class="sp-node${state}" style="left:calc(var(--u) * ${TREE.width / 2 + x - TREE.node / 2});top:calc(var(--u) * ${y})">` +
+        `<label class="sp-node-pic" title="${full}: the level it is at"><img src="${ITEM(`research/helios-${troop}-${role === 'firstAid' ? 'first-aid' : role}`)}" alt=""><b>${words(row.from)}</b><select aria-label="${full}, level now" data-plan="${key}|from">${thing.levels.map((_, at) => option(at, words(at), at === row.from)).join('')}</select></label>` +
         `<span class="sp-node-name"${planned && lacks ? ` title="${full}"` : ''}>${planned && lacks ? `needs ${short(lacks[0])} ${lacks[1]}` : short(role)}</span>` +
         (row.from < top ? `<label class="sp-node-up" title="${full}: upgrade to"><span>${planned ? `↑ ${row.to === top ? 'MAX' : row.to}` : '↑'}</span>` +
           `<select aria-label="${full}, upgrade to" data-plan="${key}|to">${option(row.from, '—', !planned)}${thing.levels.map((_, at) => at <= row.from ? '' : option(at, words(at), at === row.to)).join('')}</select></label>` : '') + `</div>`;
     }).join('');
-    const troop = tree.troop.toLowerCase();
-    return `<div class="sp-tree ${troop}"><div class="sp-tree-head"><img src="${ITEM(`troops/${troop === 'marksman' ? 'marksmen' : troop}-class`)}" alt="">${tree.troop}</div>` +
-      `<svg viewBox="0 0 ${TREE.width} ${TREE.height}" aria-hidden="true">${TREE_PATHS}</svg>${nodes}</div>`;
+    // At its head the troop's diamond with its class picture, as the game marks each branch, and the troop's name (her,
+    // 14:36: "I want the marksman, lancer, infantry to be at the top, and I liked the diamond shape").
+    return `<div class="sp-tree-slot"><div class="sp-tree ${troop}"><div class="sp-tree-head"><i><img src="${ITEM(`troops/${troop === 'marksman' ? 'marksmen' : troop}-class`)}" alt=""></i><span>${tree.troop}</span></div>` +
+      `<svg viewBox="0 0 ${TREE.width} ${TREE.height}" aria-hidden="true">${TREE_PATHS}</svg>${nodes}</div></div>`;
   }
   fromStock(a: Amounts, outcome: BuffOutcome): string {
     const refined = Math.max(0, Math.round((outcome.points - a.shards * POINTS.shards) / POINTS.refined));
