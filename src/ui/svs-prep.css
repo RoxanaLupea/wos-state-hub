@@ -31,9 +31,9 @@
    weekday and date, then its skills, picture, name and what it gives. */
 /* The buff schedule: the days and their buffs dead centre on the page's width; "Buff schedule" at the left, bigger, as tall
    as the buffs and centred with them (her, 24 Dec 04:28); one thin line under it all, no box (04:11). */
-.sp-announce { position: relative; display: flex; justify-content: center; align-items: center; min-height: 3.25rem; padding: 0.625rem 0 1.125rem;
-  border-bottom: 1px solid rgba(232, 185, 90, 0.35); }
-.sp-ann-title { position: absolute; left: 0; top: calc(50% - 0.25rem); transform: translateY(-50%); display: flex; align-items: center; gap: 0.625rem; }
+.sp-announce { position: relative; display: flex; justify-content: center; align-items: center; min-height: 3.25rem; padding: 0.25rem 0 0.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--sp-blue) 55%, transparent); }
+.sp-ann-title { position: absolute; left: 0; top: calc(50% - 0.125rem); transform: translateY(-50%); display: flex; align-items: center; gap: 0.625rem; }
 .sp-ann-title img { height: 3rem; width: auto; }
 .sp-ann-title span { display: flex; flex-direction: column; }
 .sp-ann-title b { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, var(--ours) 55%, #fff); white-space: nowrap; line-height: 1.15; }
@@ -1328,7 +1328,10 @@ button.sp-node-up { font: inherit; }
 .sp-tree.lancer .sp-tree-head { --troop: #6AAEF0; }
 .sp-tree.marksman .sp-tree-head { --troop: #F2A65A; }
 .sp-tree.center .sp-tree-head { --troop: #DCE3F2; }
+.sp-calc-head .sp-tabs, .sp-groups .sp-tabs { display: inline-grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; }
+.sp-calc-head .sp-tab, .sp-groups .sp-tab { display: flex; align-items: center; justify-content: center; gap: 0.3125rem; padding: 0.25rem 0.75rem 0.3125rem; text-align: center; white-space: nowrap; }
 .sp-troop-mark { flex: none; width: calc(var(--u) * 15); height: calc(var(--u) * 15); background: var(--troop); -webkit-mask: var(--mask) center / contain no-repeat; mask: var(--mask) center / contain no-repeat; }
+.sp-ann-set { pointer-events: none; }
 .sp-calc-cells, .sp-calc-close, .sp-item-short, .sp-pop, .sp-dayrow, .sp-tree-tabs { display: none; }
 @media (max-width: 999px) {
   /* The page is as tall as the screen under the site's head, in lines that are each a panel like the lists': the
@@ -1344,6 +1347,7 @@ button.sp-node-up { font: inherit; }
   .sp-announce { flex: none; display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 0.5rem; min-height: 0; margin: 0; padding: 0 0.375rem; border: none; background: none; box-shadow: none; }
   .sp-ann-title { flex: none; }
   .sp-ann-title img { width: 2.375rem; height: 2.625rem; }
+  .sp-ann-set { pointer-events: auto; cursor: pointer; }
   .sp-announce .sp-ann-title span { display: none; }
   .sp-announce .sp-ann-days { flex: 1; display: flex; flex-direction: row; flex-wrap: nowrap; justify-content: space-around; align-items: center; gap: 0.5rem; cursor: pointer; }
   .sp-announce .sp-ann-day { display: flex; flex-direction: row; align-items: center; gap: 0.5rem; }
@@ -1447,8 +1451,9 @@ button.sp-node-up { font: inherit; }
   .sp-calculator.open .sp-calc-total b { font-size: 1rem; }
   .sp-calculator.open .sp-calc-close { display: inline-flex; align-items: center; justify-content: center; margin-left: auto; width: 2rem; height: 2rem; padding: 0; border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); color: #fff; }
   .sp-calc-close svg { width: 0.875rem; height: 0.875rem; }
-  .sp-calculator.open .sp-calc-head .sp-tabs { order: 5; flex: 0 0 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; }
-  .sp-calculator.open .sp-calc-head .sp-tab { justify-self: center; font-size: 0.875rem; }
+  .sp-calculator.open .sp-tabs { display: grid; grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+  .sp-calculator.open .sp-calc-head .sp-tabs { order: 5; flex: 0 0 100%; }
+  .sp-calculator.open .sp-tab { justify-self: stretch; height: 1.75rem; padding: 0 0.125rem; margin-bottom: -1px; font-size: 0.8125rem; }
   .sp-speed-note { font-size: 0.6875rem; line-height: 1.25; margin: 0; }
   /* The settings across the whole line, even: each its picture with what it is set to written under it; a tap on one
      that is only on or off switches it (her: "it's enough to tap it to have it on and off, and we just write underneath
@@ -1475,12 +1480,10 @@ button.sp-node-up { font: inherit; }
   .sp-bcard, .sp-bcard.planned { gap: 0.25rem; padding: 0.5rem; justify-content: flex-start; }
   /* The kinds of research: the calculator's own tabs, even across the line. The total is at the calculator's head. */
   .sp-groups { display: block; margin: 0; }
-  .sp-groups .sp-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; }
-  .sp-groups .sp-tab { justify-self: center; font-size: 0.875rem; }
   .sp-kind-total { display: none; }
   /* The trees side by side, one on the screen: their names in a row, the one shown lit; a tap or a swipe changes it. */
-  .sp-tree-tabs { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; }
-  .sp-tree-tabs .sp-tab { justify-self: center; display: inline-flex; align-items: center; gap: 0.3125rem; font-size: 0.8125rem; }
+  .sp-tree-tabs { flex: none; }
+  .sp-tree-tabs .sp-tab { display: flex; align-items: center; justify-content: center; gap: 0.3125rem; }
   .sp-tree-tab .sp-troop-mark { width: 1.125rem; height: 1.125rem; }
   .sp-tree-tab.infantry, .sp-tree-tab.lancer, .sp-tree-tab.marksman { color: var(--troop); opacity: 0.6; }
   .sp-tree-tab.infantry.on, .sp-tree-tab.lancer.on, .sp-tree-tab.marksman.on { color: var(--troop); border-bottom-color: var(--troop); opacity: 1; }
