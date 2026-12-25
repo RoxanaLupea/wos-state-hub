@@ -3,7 +3,14 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (17eb13cb, pushed 18:11 on her word; nothing live)
+## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (b3bfa4c1, pushed 18:21 on her word; nothing live)
+
+Her review at 18:15, built and pushed 18:21: an R4 who opens a free spot gets Add player where Apply was, and its
+pop-up only looks for the player (the list and the time are the spot's); the word at the foot has Undo and goes after
+three seconds, and notices are sent only then (a player taken off one spot and given another of the same list within
+that time gets one "Time changed" notice); Apply's word offers Add comment, and an applied row has the comment's
+pencil (comments are kept per day, under the day's first buff); the level picker opens beside its card on a computer.
+Buildings stay at 30 by default (her: "Leave it at 30"). She likes the level picker.
 
 Added 18:01-18:11 on her yes ("Yes, to everything"): tables svs_prep_rejected and player_inbox (supabase/svs-prep.sql,
 in the database); R4s reject an application for a spot; notices (confirmed, removed, rejected) to the player's inbox,
