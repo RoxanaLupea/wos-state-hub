@@ -1150,9 +1150,10 @@ function popMarkup(outcomesNow: Outcomes): string {
     `<label class="sp-pop-field"><input class="sp-box-in" inputmode="decimal" placeholder="0" maxlength="${pop.unit ? STOCK_DIGITS.days : STOCK_DIGITS.items}" aria-label="${pop.name}" data-amount="${pop.key}" data-pop-input value="${typed(prep.mine.amounts[pop.key as PlainAmount])}">${pop.unit ? '<i>days</i>' : ''}</label>` +
     `<span class="sp-pop-name">${pop.name}</span>` +
     `<div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="pop|cancel">Cancel</button><button type="button" class="sp-pop-yes" data-prep="pop|ok">Confirm</button></div></div></div>`;
-  // The level now (a building's, a research's, a troop's tier) has no Confirm: the one pressed is the level, and a press
-  // anywhere else closes the picker and keeps it (her, 26 Dec 00:11: "I don't want confirm for the current level"). The
-  // upgrade's own level keeps Cancel and Confirm.
+  // A level's picker (a building's, a research's, a troop's tier; the level now and the upgrade's) has no Confirm: the
+  // one pressed is the level, and a press anywhere else closes the picker and keeps it (her, 26 Dec 00:11: "I don't want
+  // confirm for the current level"). An upgrade is let go by pressing its level again; with Cancel and Confirm a press
+  // away brought it back (01:29: "I cannot unselect the one I have selected").
   if (pop.kind === 'level') {
     const [, at] = pop.key.split('|'), row = prep.mine.plans.construction.rows[Number(at)];
     if (!row) return '';
@@ -1164,19 +1165,19 @@ function popMarkup(outcomesNow: Outcomes): string {
     const picked = tiers.find(tier => tier.steps.includes(now));
     const tile = (tier: { name: string; steps: number[] }) => { const first = tier.steps.find(open), badge = /^FC(\d+)$/.exec(tier.name);
       return `<button type="button" class="sp-tier${tier === picked ? ' on' : ''}"${first === undefined ? ' disabled' : ` data-prep="lvl|${first}"`}>${badge ? `<img src="${ITEM('troops/fc' + badge[1])}" alt="">` : ''}<b>${tier.name}</b></button>`; };
-    return `<div class="sp-pop${pop.near ? ' near' : ''}" data-prep="${pop.field === 'from' ? 'pop|ok' : 'pop|cancel'}"><div class="sp-pop-card sp-pop-level" data-prep="pop|stay"${pop.near ? ` style="left:${Math.round(pop.near[0])}px;top:${Math.round(pop.near[1])}px"` : ''}><div class="sp-pop-head"><img src="${ITEM('buildings/' + thing.name.toLowerCase().replace(/[^a-z]+/g, '-'))}" alt="">` +
+    return `<div class="sp-pop${pop.near ? ' near' : ''}" data-prep="pop|ok"><div class="sp-pop-card sp-pop-level" data-prep="pop|stay"${pop.near ? ` style="left:${Math.round(pop.near[0])}px;top:${Math.round(pop.near[1])}px"` : ''}><div class="sp-pop-head"><img src="${ITEM('buildings/' + thing.name.toLowerCase().replace(/[^a-z]+/g, '-'))}" alt="">` +
       `<span class="sp-pop-what"><b>${thing.name}</b><i>${pop.field === 'from' ? 'Level now' : 'Upgrade to'}</i></span></div>` +
       `<div class="sp-tiers">${tiers.slice().reverse().map(tile).join('')}</div>` +
       (picked && picked.steps.length > 1 ? `<div class="sp-steps">${picked.steps.map(index => `<button type="button" class="tr-pick${index === now ? ' on' : ''}" aria-pressed="${index === now}"${open(index) ? ` data-prep="lvl|${index}"` : ' disabled'}>${names[index]}</button>`).join('')}</div>` : '') +
-      (pop.field === 'from' ? `</div></div>` : `<div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="pop|cancel">Cancel</button><button type="button" class="sp-pop-yes" data-prep="pop|ok">Confirm</button></div></div></div>`);
+      `</div></div>`;
   }
   if (pop.kind === 'tier') {
     // A troop tier, in the site's own picker: tiles, the highest first.
     const [, at, field] = pop.path.split('|'), row = prep.mine.plans.training.rows[Number(at)], now = row ? (field === 'from' ? row.from : row.to) : -1;
-    return `<div class="sp-pop${pop.near ? ' near' : ''}" data-prep="${field === 'from' ? 'pop|ok' : 'pop|cancel'}"><div class="sp-pop-card sp-pop-level" data-prep="pop|stay"${pop.near ? ` style="left:${Math.round(pop.near[0])}px;top:${Math.round(pop.near[1])}px"` : ''}><div class="sp-pop-head">` +
+    return `<div class="sp-pop${pop.near ? ' near' : ''}" data-prep="pop|ok"><div class="sp-pop-card sp-pop-level" data-prep="pop|stay"${pop.near ? ` style="left:${Math.round(pop.near[0])}px;top:${Math.round(pop.near[1])}px"` : ''}><div class="sp-pop-head">` +
       `<span class="sp-pop-what"><b>${pop.words}</b></span></div>` +
       `<div class="sp-tiers plain six">${pop.list.slice().reverse().map(tier => `<button type="button" class="sp-tier${tier === now ? ' on' : ''}" data-prep="tier|${tier}"><b>T${tier}</b></button>`).join('')}</div>` +
-      (field === 'from' ? `</div></div>` : `<div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="pop|cancel">Cancel</button><button type="button" class="sp-pop-yes" data-prep="pop|ok">Confirm</button></div></div></div>`);
+      `</div></div>`;
   }
   if (pop.kind === 'skill') {
     // A skill's level, in the site's own picker like every other level: tiles, the highest first.
@@ -1194,13 +1195,13 @@ function popMarkup(outcomesNow: Outcomes): string {
     const name = thing.name.replace(/^\w+: /, ''), now = pop.field === 'from' ? row.from : row.to > row.from ? row.to : -1;
     const words = (level: number) => level === top ? 'MAX' : `${level}/${top}`;
     const levels = Array.from({ length: top + 1 }, (_, at) => top - at).filter(level => pop.field === 'from' || level > row.from);
-    return `<div class="sp-pop${pop.near ? ' near' : ''}" data-prep="${pop.field === 'from' ? 'pop|ok' : 'pop|cancel'}"><div class="sp-pop-card sp-pop-level" data-prep="pop|stay"${pop.near ? ` style="left:${Math.round(pop.near[0])}px;top:${Math.round(pop.near[1])}px"` : ''}><div class="sp-pop-head"><span class="sp-pop-pic"><img src="${ITEM(pop.picture)}" alt="" style="--k:${(pop.box / TREE.node).toFixed(3)}"></span>` +
+    return `<div class="sp-pop${pop.near ? ' near' : ''}" data-prep="pop|ok"><div class="sp-pop-card sp-pop-level" data-prep="pop|stay"${pop.near ? ` style="left:${Math.round(pop.near[0])}px;top:${Math.round(pop.near[1])}px"` : ''}><div class="sp-pop-head"><span class="sp-pop-pic"><img src="${ITEM(pop.picture)}" alt="" style="--k:${(pop.box / TREE.node).toFixed(3)}"></span>` +
       `<span class="sp-pop-what"><b>${name}</b><i>${pop.field === 'from' ? 'Level now' : 'Upgrade to'}</i></span></div>` +
       `<div class="sp-tiers plain${levels.length <= 6 ? ' three' : ''}">${levels.map(level => `<button type="button" class="sp-tier${level === now ? ' on' : ''}" data-prep="rlvl|${level}"><b>${words(level)}</b></button>`).join('')}` +
       `</div>` +
       (pop.field === 'to' && now > row.from ? (() => { const rows = prep.mine.plans.research.rows, index = rows.findIndex(one => one.what === pop.what), points = outcomesNow.research.rows[index]?.points ?? 0;
         return `<div class="sp-pop-cost">${researchCost(prep.mine.amounts, rows[index], planMissing('research', prep.mine.amounts, rows, outcomesNow)[index])}${points > 0 ? `<b>+${whole(points)}</b>` : ''}</div>`; })() : '') +
-      (pop.field === 'from' ? `</div></div>` : `<div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="pop|cancel">Cancel</button><button type="button" class="sp-pop-yes" data-prep="pop|ok">Confirm</button></div></div></div>`);
+      `</div></div>`;
   }
   if (pop.kind === 'reject') { const [, , spot] = pop.key.split('|'), who = holderOf(pop.player);
     return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card" data-prep="pop|stay"><div class="sp-pop-head"><b>Reject</b></div>` +

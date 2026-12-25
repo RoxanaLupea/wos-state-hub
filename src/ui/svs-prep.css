@@ -2115,3 +2115,10 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
   .sp-page { height: calc(100dvh - 8.625rem); padding-bottom: 0; }
   main.page:has(> .sp-page) { padding-bottom: 0; }
 }
+
+/* What an applicant has, on one row across the whole application (her, 26 Dec 01:29: the days and the materials were
+   split on two rows on a computer); Confirm and Reject follow on the row after, beside the comment and Details. */
+@media (min-width: 1000px) {
+  .sp-application > .sp-has { grid-column: 1 / -1; flex-wrap: nowrap; gap: 0.125rem 0.625rem; white-space: nowrap; }
+  .sp-application > .sp-app-acts { grid-row: 3 / span 4; }
+}
