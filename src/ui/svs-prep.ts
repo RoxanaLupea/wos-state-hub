@@ -630,16 +630,18 @@ class ResearchBuff extends UpgradeKind {
         if (shows === 'pieces') prep.exaltedShows[troop] = 'pieces';
         return shows === 'pieces' ? both.pieces : both.tree; });
       const shown = Math.min(prep.treeAt, shapes.length - 1);
-      // All MAX works by tab, each troop's or tree's own (her, 26 Dec 00:23: "it works per tab, so inf and lancers and each
-      // under tab"), and shows only while something under that tab is below its last level (00:22: "Hide the button
-      // after it's already set").
-      const allSet = (group: string) => UPGRADES.research.every((thing, at) => thing.group !== group || (rows.find(row => row.what === at)?.from ?? 0) >= thing.levels.length - 1);
+      // Set max works by tab, each troop's or tree's own (her, 26 Dec 00:23: "it works per tab, so inf and lancers and each
+      // under tab"), and is the first setup only: it shows while nothing under the tab is set, and not again once
+      // anything is, unless everything is put back to nothing (00:27: "That's a first setup ... it's one time"). It
+      // sits at the right of the tree's title, never bigger than the title.
+      const untouched = (group: string) => UPGRADES.research.every((thing, at) => { if (thing.group !== group) return true; const row = rows.find(one => one.what === at); return !row || (row.from <= 0 && row.to <= row.from); });
+      const setMax = (group: string) => untouched(group) ? `<button type="button" class="sp-setmax" data-prep="allmax|${group}" title="Set every research under ${group.split(', ')[1]} to its last level">Set max</button>` : '';
       // One total for the trees, at the top right (her, 14:13: "we are just gonna keep one total somewhere"; 14:25: "The
       // points will be written at the top right").
       return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-groups">${kindTabs}<span class="sp-kind-total"><b>${points ? '+' + whole(points) : '0'}</b><span>points</span></span></div>` +
         `<div class="sp-tabs sp-tree-tabs" role="tablist">${shapes.map((shape, at) => `<button type="button" role="tab" class="sp-tab sp-tree-tab ${shape.tone}${at === shown ? ' on' : ''}" aria-selected="${at === shown}" data-prep="treeat|${at}">` +
           `${shape.tone === 'center' ? '' : `<i class="sp-troop-mark" style="--mask:url('${ITEM(`troops/${shape.tone === 'marksman' ? 'marksmen' : shape.tone}-class`)}')"></i>`}<span>${shape.title}</span></button>`).join('')}</div>` +
-        `<div class="sp-trees in-${kind.toLowerCase().replace(/[^a-z]+/g, '-')}">${shapes.map((shape, at) => this.tree(shape, treeRows, missing, outcome, amounts).replace('<div class="sp-tree-slot">', `<div class="sp-tree-slot in-${kind.toLowerCase().replace(/[^a-z]+/g, '-')}-${at}${at === shown ? ' at' : ''}">${allSet(`${kind}, ${shape.title}`) ? '' : `<button type="button" class="sp-btn sp-allmax in-tree" data-prep="allmax|${kind}, ${shape.title}" title="Set every ${shape.title} research of ${kind} to its last level">All MAX</button>`}`)).join('')}</div>`;
+        `<div class="sp-trees in-${kind.toLowerCase().replace(/[^a-z]+/g, '-')}">${shapes.map((shape, at) => this.tree(shape, treeRows, missing, outcome, amounts, setMax(`${kind}, ${shape.title}`)).replace('<div class="sp-tree-slot">', `<div class="sp-tree-slot in-${kind.toLowerCase().replace(/[^a-z]+/g, '-')}-${at}${at === shown ? ' at' : ''}">`)).join('')}</div>`;
     }
     const cards = UPGRADES.research.map((thing, what) => {
       if (thing.group !== group) return '';
@@ -667,7 +669,7 @@ class ResearchBuff extends UpgradeKind {
     if (!RESEARCH_AT.size) UPGRADES.research.forEach((one, at) => RESEARCH_AT.set(one.name, at));
     return names.filter(name => { const what = RESEARCH_AT.get(name) ?? -1; const row = rows.find(one => one.what === what); return !!row && (planned ? Math.max(row.from, row.to) : row.from) >= UPGRADES.research[what].levels.length - 1; }).length;
   }
-  private tree(shape: TreeShape, rows: UpgradeRow[], missing: Missing[], outcome: BuffOutcome, amounts: Amounts): string {
+  private tree(shape: TreeShape, rows: UpgradeRow[], missing: Missing[], outcome: BuffOutcome, amounts: Amounts, beside = ''): string {
     if (!RESEARCH_AT.size) UPGRADES.research.forEach((one, at) => RESEARCH_AT.set(one.name, at));
     const rowOf = (name: string) => { const what = RESEARCH_AT.get(name) ?? -1; const index = rows.findIndex(row => row.what === what); return { what, index, row: index < 0 ? { what, from: 0, to: 0 } : rows[index] }; };
     const reached = (name: string) => { const { row } = rowOf(name); return Math.max(row.from, row.to); };
@@ -743,7 +745,7 @@ class ResearchBuff extends UpgradeKind {
     // The pieces, once all of them are at their last level or planned up to it, have the way to the tree at their head.
     const toTree = laid.places.every(place => place.strict) && this.partsAt(laid.places.map(place => place.name), rows, true) === laid.places.length
       ? `<button type="button" class="sp-tree-go" data-prep="xstep|tree|${shape.title}">Research ›</button>` : '';
-    const head = !shape.head ? '' : `<div class="sp-tree-head">${toTree}${shape.tone === 'center' ? '' : `<i class="sp-troop-mark" style="--mask:url('${ITEM(`troops/${shape.tone === 'marksman' ? 'marksmen' : shape.tone}-class`)}')"></i>`}<span>${shape.title}</span></div>`;
+    const head = !shape.head ? '' : `<div class="sp-tree-head">${toTree}${shape.tone === 'center' ? '' : `<i class="sp-troop-mark" style="--mask:url('${ITEM(`troops/${shape.tone === 'marksman' ? 'marksmen' : shape.tone}-class`)}')"></i>`}<span>${shape.title}</span>${beside}</div>`;
     return `<div class="sp-tree-slot"><div class="sp-tree ${shape.tone}${shape.line ? ' ' + shape.line : ''}${laid.places.every(place => place.strict) ? ' pieces' : ''}" style="--w:${shape.width};--h:${laid.height}">${head}<svg viewBox="0 0 ${shape.width} ${laid.height}" preserveAspectRatio="none" aria-hidden="true">${pieces ? '' : paths.map((path, at) => { const before = was?.paths[at];
       return before && before !== path ? `<path class="moved${off(at) ? ' off' : ''}" d="${path}" style="--was:path('${before}')"/>` : `<path${off(at) ? ' class="off"' : ''} d="${path}"/>`; }).join('')}</svg>${pieces ? (laid.marks ?? []).map((marks, at) => arrows(marks, off(at))).join('') : ''}${nodes}</div></div>`;
   }
@@ -1722,6 +1724,22 @@ function holderOf(id: string): Holder | null {
 // A click on the page; true when it was the page's, so the caller draws again.
 // One thing is open over the page at a time (her, 25 Dec 20:17: "when I'm clicking on something else, the open pop-ups are
 // gonna go away"): what a press opens closes the others, and a press anywhere outside New appointment closes it.
+// What is open over the page, for the phone's back button (her, 26 Dec 00:28: "it should close the open calculator ...
+// it should remember our steps"): the calculator over the screen on a phone, the settings, New appointment, a pop-up,
+// a question. Back closes the top one.
+export function prepOpenLayers(): number {
+  const narrow = typeof matchMedia === 'function' && matchMedia('(max-width: 999px)').matches;
+  return (prep.calcOpen && narrow ? 1 : 0) + (prep.settingsOpen ? 1 : 0) + (prep.adding.open ? 1 : 0) + (prep.pop ? 1 : 0) + (prep.asking ? 1 : 0);
+}
+export function prepCloseLayer(): boolean {
+  if (prep.asking) prep.asking = null;
+  else if (prep.pop) prep.pop = null;
+  else if (prep.adding.open) { prep.adding.open = false; forgetPlayerSearch(ADD_SEARCH); }
+  else if (prep.settingsOpen) prep.settingsOpen = false;
+  else if (prep.calcOpen) prep.calcOpen = false;
+  else return false;
+  return true;
+}
 function closeOpened(keep: 'settings' | 'add' | 'inbox' | 'pop' | ''): boolean {
   let closed = false;
   if (keep !== 'settings' && prep.settingsOpen) { prep.settingsOpen = false; closed = true; }
@@ -1825,7 +1843,7 @@ export function prepClick(target: HTMLElement): boolean {
     UPGRADES.research.forEach((thing, at) => { if (thing.group !== rest[0]) return; const top = thing.levels.length - 1, row = rows.find(one => one.what === at);
       if (row) { row.from = top; row.to = top; } else rows.push({ what: at, from: top, to: top }); });
     saveMineSoon();
-    prep.toast = { words: `${escapeForPage(rest[0].replace(', ', ' '))}: all set to MAX`, undo: () => { prep.mine.plans.research.rows = JSON.parse(was) as UpgradeRow[]; saveMineSoon(); } }; }
+    prep.toast = { words: `${escapeForPage(rest[0].replace(', ', ' '))}: set to max`, undo: () => { prep.mine.plans.research.rows = JSON.parse(was) as UpgradeRow[]; saveMineSoon(); } }; }
   else if (what === 'xstep') prep.exaltedShows[rest[1]] = rest[0];
   else if (what === 'note') prep.notes = prep.notes.includes(rest[0] as Buff) ? prep.notes.filter(one => one !== rest[0]) : [...prep.notes, rest[0] as Buff];
   else if (what === 'as') {

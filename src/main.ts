@@ -1,4 +1,4 @@
-import { closeInbox, inboxPop, prepClick, prepControls, prepPage, type PrepSource } from './ui/svs-prep.ts';
+import { closeInbox, inboxPop, prepClick, prepCloseLayer, prepControls, prepOpenLayers, prepPage, type PrepSource } from './ui/svs-prep.ts';
 import { bugReportClick, bugReportPop, bugReportsWaiting, type BugData } from './ui/bug-report.ts';
 import type { BugMessageRow, BugReportRow } from './data/bug-reports.ts';
 import type { NoticeRow, PrepApplicationRow, PrepConfirmedRow, PrepRejectedRow, PrepSettingsRow } from './data/svs-prep.ts';
@@ -7183,12 +7183,17 @@ function stepWithWheel(event: WheelEvent): void {
 // How deep you are: on a phone the day's panel over the calendar is one step; an event
 // opened from a day's timeline is one more, on a computer as well, because it has its
 // own way back to the day there too.
+function isOnPreparation(): boolean {
+  return view.openPage === 'event' && currentEventTypeId() === 'svs' && openSubPageId() === 'preparation';
+}
 function backLevel(): number {
   // Invites and Records: each pop-up, Details or profile open over the page is a step.
   if (isOnInvitesOrRecords()) return invitesOverlayCount();
   // The leaderboards' list is one step above the page.
   if (isOnLeaderboards()) return view.filtersOpen ? 1 : 0;
   if (view.openPage === 'alliance' && view.openSubPage === 'results') return (view.resultHistory ? 1 : 0) + (view.filtersOpen ? 1 : 0);
+  // SvS Preparation: the calculator opened over the screen and each pop-up are steps (her, 26 Dec 00:28).
+  if (isOnPreparation()) return prepOpenLayers();
   if (view.openPage !== 'calendar') return 0;
   // Open filters are one step above whatever is under them, so back closes them first.
   const filters = view.filtersOpen ? 1 : 0;
@@ -7363,6 +7368,8 @@ function returnToPlace(event: PopStateEvent): void {
     while (backLevel() > targetLevel) {
       if (isOnInvitesOrRecords()) {
         if (!closeInvitesOverlays()) break;
+      } else if (isOnPreparation()) {
+        if (!prepCloseLayer()) break;
       } else if (view.filtersOpen) {
         view.filtersOpen = false;
       } else if (view.resultHistory) {
