@@ -88,6 +88,8 @@ create table if not exists svs_prep_rejected (
   rejected_at   timestamptz not null default now(),
   primary key (prep_date, list, spot, player_id)
 );
+-- What the R4 wrote for the player when turning the application down (her, 25 Dec 2026: "Keep the rejection comment").
+alter table svs_prep_rejected add column if not exists reason text;
 alter table svs_prep_rejected enable row level security;
 drop policy if exists "signed in read" on svs_prep_rejected;
 create policy "signed in read" on svs_prep_rejected for select to authenticated using (true);
