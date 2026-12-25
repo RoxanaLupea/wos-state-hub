@@ -1783,6 +1783,15 @@ label.sp-speedcard { cursor: text; }
   .sp-buffs .sp-setting .sp-setting-top { align-items: flex-start; justify-content: space-between; }
   .sp-buffs .sp-setting .sp-switch, .sp-buffs .sp-setting .sp-skill-level { flex: none; margin-top: 0.0625rem; }
 }
+/* Research: the tabs of its kinds stand close under the skills (her, 25 Dec 21:23: "a huge padding after the skills,
+   and that is not necessary at all"). */
+@media (min-width: 1000px) { .sp-page .sp-calc-tools + .sp-groups { margin-top: -0.25rem; } }
+/* The speed box holds its largest number, 999.9. */
+.sp-page .sp-speedcard .sp-set-box .sp-box-in { width: 2.375rem !important; }
+@media (max-width: 999px) { .sp-page .sp-speedcard .sp-set-box .sp-box-in { width: 3.25rem !important; } }
+/* Three lists, Research and Training: what a skill gives goes onto a second line when it is longer than the skill's
+   name, so that the row with the speed card stays inside the panel. */
+@media (min-width: 1000px) { .sp-page.lists-three .sp-buffs.line .sp-setting-gives { width: 0; min-width: 100%; white-space: normal; } }
 /* A list's spots fill it exactly, from right under its head to its foot: no room over the first spot or under the
    last, and each spot as tall as fitLists found (--spot-h), so that a whole number of them shows. */
 .sp-page .sp-day-card { gap: 0; }

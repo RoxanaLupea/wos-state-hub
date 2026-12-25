@@ -579,9 +579,10 @@
   /* The tabs' row is centred on the screen, so the screen's right edge is half the screen right of its middle. */
   .section-side > .rs-gear { position: absolute; left: calc(50% + 50vw - 2.75rem); top: 50%; transform: translateY(-50%); margin: 0; padding: 0.25rem; }
 }
-/* Report a bug: in the top bar of every page, beside the clock; on a narrow bar only its mark. */
-.top-bar .bug-button { flex: none; display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.125rem; padding: 0 0.625rem; border-radius: 0.625rem; font-size: 0.8125rem; font-weight: 700; white-space: nowrap; }
-.top-bar .bug-button svg { flex: none; }
-@media (max-width: 1199px) { .top-bar .bug-button { width: 2.125rem; padding: 0; justify-content: center; } .top-bar .bug-button .bug-word { display: none; } }
-.top-bar .bug-button { position: relative; }
+/* Report a bug: in the top bar of every page, beside the clock: only its mark, the words on hover (her, 25 Dec 21:25:
+   "let's just keep the bug, not the whole thing. And on hover, it's gonna say report a bug"). */
+.top-bar .bug-button { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.125rem; min-height: 2.125rem; padding: 0; border-radius: 0.625rem; }
+.top-bar .bug-button img { flex: none; width: 1.625rem; height: 1.625rem; object-fit: contain; }
+.top-bar .bug-button { border-color: transparent; background: none; }
+@media (hover: hover) { .top-bar .bug-button:hover img { filter: brightness(1.12); } }
 .top-bar .bug-button .menu-dot { position: absolute; top: 0.25rem; right: 0.25rem; }

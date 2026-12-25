@@ -414,7 +414,7 @@ abstract class BuffKind {
     // Research, the three helmets for Training.
     const logo = `<img src="${ITEM(`form/${this.id}-speed`)}" alt="">`;
     const before = `<label class="sp-speedcard"><span class="sp-speedcard-name">${logo}<b>${this.name} speed</b></span>` +
-      `<span class="sp-speedcard-line"><span class="sp-set-box"><input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${this.name} speed, from Bonus Overview" data-amount="${this.speedKey}" value="${typed(a[this.speedKey])}"><i>%</i></span>` +
+      `<span class="sp-speedcard-line"><span class="sp-set-box"><input class="sp-box-in" inputmode="decimal" placeholder="0" maxlength="${SPEED_DIGITS}" aria-label="${this.name} speed, from Bonus Overview" data-amount="${this.speedKey}" value="${typed(a[this.speedKey])}"><i>%</i></span>` +
       `<span class="sp-arrow">→</span><b class="sp-speedcard-total">${this.speedTotal(a).toLocaleString('en-US', { maximumFractionDigits: 2 })}%</b></span></label>`;
     // What to do when the speed is read on a day a buff is already running, said before the settings (her, 25 Dec 06:18:
     // "if they are calculating in a day that has those buffs active already, then it's included, and they should
@@ -993,8 +993,11 @@ function accountLine(): string {
 const STOCK_DIGITS = { days: 4, items: 7 };
 const STOCK_MOST = { days: 9999, items: 999999 };
 const STOCK_ITEMS: (keyof Amounts)[] = ['fireCrystals', 'shards', 'refined', 'researchRefined'];
+// A speed from Bonus Overview is a percentage: five characters, 999.9 at most, so that a number typed on and on stays
+// in its box and in its card (her, 25 Dec 21:23: "it just lets me try to insert 1 million").
+const SPEED_DIGITS = 5, SPEED_MOST = 999.9;
 const stockNumber = (key: keyof Amounts, text: string) => { const value = typedNumber(text);
-  return String(key).endsWith('Days') ? Math.min(value, STOCK_MOST.days) : STOCK_ITEMS.includes(key) ? Math.min(value, STOCK_MOST.items) : value; };
+  return String(key).endsWith('Speed') ? Math.min(value, SPEED_MOST) : String(key).endsWith('Days') ? Math.min(value, STOCK_MOST.days) : STOCK_ITEMS.includes(key) ? Math.min(value, STOCK_MOST.items) : value; };
 function stockItem(icon: string, full: string, key: PlainAmount, a: Amounts, left: number | null, unit = false): string {
   const words = left === null ? '' : unit ? timeText(Math.abs(left) * DAY_SECONDS) : whole(Math.abs(left));
   return `<label class="sp-item" title="${full}${unit ? ', in days' : ''}"><img src="${ITEM(icon)}" alt="">` +
@@ -1096,10 +1099,11 @@ function popMarkup(outcomesNow: Outcomes): string {
   if (pop.kind === 'skill') {
     // A skill's level, in the site's own picker like every other level: tiles, the highest first.
     const now = Math.round(Number(prep.mine.amounts[pop.key]) || 0);
-    return `<div class="sp-pop${pop.near ? ' near' : ''}" data-prep="pop|cancel"><div class="sp-pop-card sp-pop-level" data-prep="pop|stay"${pop.near ? ` style="left:${Math.round(pop.near[0])}px;top:${Math.round(pop.near[1])}px"` : ''}><div class="sp-pop-head"><img src="${ITEM(pop.picture)}" alt="">` +
+    // No Confirm: the level pressed is the level, and a press anywhere else closes the picker (her, 25 Dec 21:23: "for
+    // setting skills, I really don't think we should need a confirm. Clicking away is enough").
+    return `<div class="sp-pop${pop.near ? ' near' : ''}" data-prep="pop|ok"><div class="sp-pop-card sp-pop-level" data-prep="pop|stay"${pop.near ? ` style="left:${Math.round(pop.near[0])}px;top:${Math.round(pop.near[1])}px"` : ''}><div class="sp-pop-head"><img src="${ITEM(pop.picture)}" alt="">` +
       `<span class="sp-pop-what"><b>${pop.name}</b></span></div>` +
-      `<div class="sp-tiers plain">${pop.values.map((value, at) => `<button type="button" class="sp-tier${value === now ? ' on' : ''}" data-prep="skl|${value}"><b>Lv. ${at + 1}</b></button>`).reverse().join('')}</div>` +
-      `<div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="pop|cancel">Cancel</button><button type="button" class="sp-pop-yes" data-prep="pop|ok">Confirm</button></div></div></div>`;
+      `<div class="sp-tiers plain">${pop.values.map((value, at) => `<button type="button" class="sp-tier${value === now ? ' on' : ''}" data-prep="skl|${value}"><b>Lv. ${at + 1}</b></button>`).reverse().join('')}</div></div></div>`;
   }
   if (pop.kind === 'rlevel') {
     // A research's level, in the site's own picker (her, 25 Dec 18:21: the phone's own list "is not in our style", and
@@ -1626,6 +1630,8 @@ if (typeof document !== 'undefined') {
     const input = event.target as HTMLInputElement;
     if ((input.tagName !== 'INPUT' && !(input.tagName === 'TEXTAREA' && input.dataset.comment)) || !input.closest('.sp-forms')) return;
     if (input.dataset.comment) { prep.mine.comments[input.dataset.comment] = input.value; saveMineSoon(); return; }
+    // A speed typed past its most is written back as its most, so the box never holds more than it counts.
+    if (input.dataset.amount?.endsWith('Speed') && typedNumber(input.value) > SPEED_MOST) input.value = String(SPEED_MOST);
     if (input.dataset.amount) setAmount(input.dataset.amount as keyof Amounts, input.value);
     else if (input.dataset.plan) setPlan(input.dataset.plan, input.value);
     else return;
